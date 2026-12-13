@@ -1,0 +1,220 @@
+{
+	"id": "afbfa8c6-ad87-40ed-83e9-2e29cec24480",
+	"title": "Pourcentages de pourcentages : effectifs",
+	"description": "Situation à ensembles emboîtés : effectif d'une partie d'une partie ; trois proportions successives",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n)*(p1)*(p2)/10000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n)*(p1)/100}}",
+							"message": "Tu as pris le premier pourcentage du nombre d'habitants, mais pas le second : il faut encore en prendre le pourcentage demandé.",
+							"label": "Second pourcentage oublié"
+						},
+						{
+							"answer": "{{eval:(n)*(p2)/100}}",
+							"message": "Le second pourcentage porte sur ceux qui ont un emploi, pas sur tous les habitants : calcule d'abord le nombre d'habitants qui ont un emploi.",
+							"label": "Premier pourcentage oublié"
+						},
+						{
+							"answer": "{{eval:(n)*((p1)+(p2))/100}}",
+							"message": "On n'ajoute pas les pourcentages : on prend un pourcentage d'un pourcentage, on multiplie.",
+							"label": "Pourcentages ajoutés"
+						}
+					]
+				}
+			],
+			"statement": "Une ville compte ${{n}}$ habitants. ${{p1}}\\,\\%$ d'entre eux ont un emploi ; parmi ceux qui ont un emploi, ${{p2}}\\,\\%$ travaillent dans une autre ville.\n\nCombien d'habitants travaillent dans une autre ville ?\n\n$?$ habitants",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2000|4000|5000|8000|10000|20000"
+				},
+				{
+					"name": "p1",
+					"expression": "40|50|60|75|80"
+				},
+				{
+					"name": "p2",
+					"expression": "10|20|25|30|40|60"
+				}
+			],
+			"conditions": ["mod((n)*(p1)*(p2),10000) == 0"],
+			"correction": {
+				"steps": [
+					"Habitants qui ont un emploi : $\\dfrac{ {{p1}} }{100}\\times {{n}}={{eval:(n)*(p1)/100}}$.",
+					"Parmi eux : $\\dfrac{ {{p2}} }{100}\\times {{eval:(n)*(p1)/100}}=\\textcolor{{{color:primary.0}}}{{{eval:(n)*(p1)*(p2)/10000}}}$ habitants.",
+					"On peut aussi multiplier les proportions : ${{eval:(p1)/100;d}}\\times{{eval:(p2)/100;d}}={{eval:(p1)*(p2)/10000;d}}$, et ${{eval:(p1)*(p2)/10000;d}}\\times {{n}}={{eval:(n)*(p1)*(p2)/10000}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p1)*(p2)*(p3)/10000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p1)+(p2)+(p3)}}",
+							"message": "On n'ajoute pas les pourcentages : chacun porte sur le groupe précédent, on multiplie les proportions.",
+							"label": "Pourcentages ajoutés"
+						},
+						{
+							"answer": "{{eval:(p2)*(p3)/100;d}}",
+							"message": "Les internes sont un pourcentage des filles, pas de tous les élèves : multiplie aussi par la proportion de filles.",
+							"label": "Proportion de filles oubliée"
+						},
+						{
+							"answer": "{{eval:(p1)*(p2)/100;d}}",
+							"message": "Tu t'es arrêté aux filles internes : il faut encore prendre le pourcentage de celles qui font du sport.",
+							"label": "Dernier pourcentage oublié"
+						}
+					]
+				}
+			],
+			"statement": "Dans un lycée, ${{p1}}\\,\\%$ des élèves sont des filles ; parmi les filles, ${{p2}}\\,\\%$ sont internes ; parmi les filles internes, ${{p3}}\\,\\%$ font du sport le mercredi.\n\nQuelle proportion des élèves du lycée sont des filles internes qui font du sport le mercredi ?\n\nProportion : $?\\,\\%$",
+			"variables": [
+				{
+					"name": "p1",
+					"expression": "40|50|60"
+				},
+				{
+					"name": "p2",
+					"expression": "10|20|50"
+				},
+				{
+					"name": "p3",
+					"expression": "25|50|80"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Trois ensembles emboîtés : on multiplie les trois proportions.",
+					"${{eval:(p1)/100;d}}\\times{{eval:(p2)/100;d}}\\times{{eval:(p3)/100;d}}={{eval:(p1)*(p2)*(p3)/1000000;d}}$, soit $\\textcolor{{{color:primary.0}}}{{{eval:(p1)*(p2)*(p3)/10000;d}}\\,\\%}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["900"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "5000",
+				"p1": "60",
+				"p2": "30"
+			},
+			"description": "5 000, 60 %, 30 % : 900",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"p1": "50",
+				"p2": "20",
+				"p3": "50"
+			},
+			"description": "50 %, 20 %, 50 % : 5 %",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : 3000",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5000",
+				"p1": "60",
+				"p2": "30"
+			},
+			"answers": ["3000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le premier pourcentage du nombre d'habitants, mais pas le second : il faut encore en prendre le pourcentage demandé."
+			}
+		},
+		{
+			"description": "Erreur prévue : 1500",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5000",
+				"p1": "60",
+				"p2": "30"
+			},
+			"answers": ["1500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second pourcentage porte sur ceux qui ont un emploi, pas sur tous les habitants : calcule d'abord le nombre d'habitants qui ont un emploi."
+			}
+		},
+		{
+			"description": "Erreur prévue : 4500",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5000",
+				"p1": "60",
+				"p2": "30"
+			},
+			"answers": ["4500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas les pourcentages : on prend un pourcentage d'un pourcentage, on multiplie."
+			}
+		},
+		{
+			"description": "Erreur prévue : 120 %",
+			"variationIndex": 1,
+			"variables": {
+				"p1": "50",
+				"p2": "20",
+				"p3": "50"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas les pourcentages : chacun porte sur le groupe précédent, on multiplie les proportions."
+			}
+		},
+		{
+			"description": "Erreur prévue : 10 %",
+			"variationIndex": 1,
+			"variables": {
+				"p1": "50",
+				"p2": "20",
+				"p3": "50"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les internes sont un pourcentage des filles, pas de tous les élèves : multiplie aussi par la proportion de filles."
+			}
+		},
+		{
+			"description": "Erreur prévue : 10 % (p₃ = 80)",
+			"variationIndex": 1,
+			"variables": {
+				"p1": "50",
+				"p2": "20",
+				"p3": "80"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté aux filles internes : il faut encore prendre le pourcentage de celles qui font du sport."
+			}
+		}
+	]
+}

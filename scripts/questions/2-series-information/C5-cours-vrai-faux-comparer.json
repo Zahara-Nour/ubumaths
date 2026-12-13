@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > comparaison et encadrement",
+		"point": "2-428"
+	},
+	"title": "Cours : comparer par une différence ou un rapport, vrai ou faux",
+	"description": "Vrai ou faux : différence ≠ « fois plus », rapport < 1, signe de b, rapport 1,5 = + 50 %, différence négative",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : $a-b=3$, donc $a$ est $3$ fois plus grand que $b$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La différence dit « combien de plus » : $a$ vaut $3$ **de plus** que $b$.",
+					"Par exemple $a=5$ et $b=2$ : $a-b=3$, mais $\\dfrac{a}{b}=2{,}5$."
+				]
+			},
+			"hint": "La différence dit « combien de plus », le rapport « combien de fois plus »."
+		},
+		{
+			"statement": "Vrai ou faux : $a$ et $b$ sont strictement positifs et $\\dfrac{a}{b}=0{,}8$, donc $a<b$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour $b>0$, $\\dfrac{a}{b}<1$ équivaut à $a<b$ : ici $\\textcolor{{{color:primary.0}}}{a=0{,}8\\,b<b}$."
+				]
+			},
+			"hint": "La différence dit « combien de plus », le rapport « combien de fois plus »."
+		},
+		{
+			"statement": "Vrai ou faux : $\\dfrac{a}{b}>1$, donc $a>b$, quels que soient les réels $a$ et $b$ ($b\\neq0$).\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il faut $b>0$. Avec $a=-6$ et $b=-3$ : $\\dfrac{a}{b}=2>1$, et pourtant $a<b$.",
+					"On ne compare par le rapport que des nombres strictement positifs."
+				]
+			},
+			"hint": "La différence dit « combien de plus », le rapport « combien de fois plus »."
+		},
+		{
+			"statement": "Vrai ou faux : $\\dfrac{a}{b}=1{,}5$ avec $a$ et $b$ strictement positifs, donc $a$ est $50\\,\\%$ plus grand que $b$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$a=1{,}5\\,b=b+0{,}5\\,b$ : $a$ dépasse $b$ de $\\textcolor{{{color:primary.0}}}{50\\,\\%}$ de $b$."
+				]
+			},
+			"hint": "La différence dit « combien de plus », le rapport « combien de fois plus »."
+		},
+		{
+			"statement": "Vrai ou faux : $a-b<0$, donc $a<b$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Ajouter $b$ aux deux membres de $a-b<0$ donne $\\textcolor{{{color:primary.0}}}{a<b}$."
+				]
+			},
+			"hint": "La différence dit « combien de plus », le rapport « combien de fois plus »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
