@@ -2177,6 +2177,16 @@ d'erreur) : case hors écriture mathématique ordinaire, cases appariées librem
 n'est qu'un exemple), ambiguïté. Saisie,
 Contrôle blanc et copie corrigée montrent la phrase par ce seul chemin. La note ne change pas.
 
+Type d'erreur sur une expression (chantier `erreurs-expressions`) : quand l'attendu de la case contient
+une lettre, le moteur `guessExpressionErrorKind` prend le relais de `guessErrorKind`, par le même
+chemin et avec les mêmes exclusions. Cinq familles, lues sur la relation entre l'attendu et la
+réponse, sans lire la consigne : terme oublié (`64 + 9x²` pour `64 + 48x + 9x²` : « Il te manque un
+terme. Vérifie ton calcul. »), signe d'un terme, réponse opposée, signe dans une parenthèse
+(`3(x + 4)²` pour `3(x − 4)²`), nombre en facteur oublié ou en trop. La phrase ne nomme jamais ce
+qui manque. Deux familles possibles → rien ; une réponse de bonne valeur mal écrite n'est pas une
+erreur → rien ; hors v1 : équation, inégalité, ensemble, vecteur, unité, pourcentage, réponse de
+plus de 300 caractères.
+
 Erreurs prévues (chantier `idees-format`, idée 3, `expected-errors.ts`) : une case peut porter
 `expectedErrors` (`[{ answer, message, label? }]`, 10 au plus), écrites par l'auteur. L'élève dont la
 réponse **fausse** a la même valeur qu'une erreur prévue (même juge de valeur que la correction,

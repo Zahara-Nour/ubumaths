@@ -1,0 +1,241 @@
+import { describe, expect, it } from 'vitest';
+import { guessExpressionErrorKind } from '../expression-error-kind';
+
+describe('guessExpressionErrorKind — terme oublié', () => {
+	it('un terme de la somme de premier niveau manque', () => {
+		expect(guessExpressionErrorKind('64+9x^2', '64+48x+9x^2')).toEqual({ kind: 'term-missing' });
+		expect(guessExpressionErrorKind('6x', '6x+22')).toEqual({ kind: 'term-missing' });
+		expect(guessExpressionErrorKind('7x', '7x+4')).toEqual({ kind: 'term-missing' });
+	});
+
+	it('ordre des termes de l’élève différent', () => {
+		expect(guessExpressionErrorKind('9x^2+64', '64+48x+9x^2')).toEqual({ kind: 'term-missing' });
+		expect(guessExpressionErrorKind('9x^2+48x', '64+48x+9x^2')).toEqual({ kind: 'term-missing' });
+	});
+
+	it('réponse sans lettre : seul reste le terme constant', () => {
+		expect(guessExpressionErrorKind('4', '7x+4')).toEqual({ kind: 'term-missing' });
+	});
+
+	it('attendu x + 1, réponse x : terme oublié, sans ambiguïté', () => {
+		expect(guessExpressionErrorKind('x', 'x+1')).toEqual({ kind: 'term-missing' });
+	});
+
+	it('limite : terme oublié dans un terme soustrait', () => {
+		expect(guessExpressionErrorKind('3x^2+5', '3x^2-2x+5')).toEqual({ kind: 'term-missing' });
+	});
+});
+
+describe('guessExpressionErrorKind — signe d’un seul terme', () => {
+	it('un seul terme de la somme de premier niveau change de signe', () => {
+		expect(guessExpressionErrorKind('64-48x+9x^2', '64+48x+9x^2')).toEqual({ kind: 'term-sign' });
+		expect(guessExpressionErrorKind('-2(x-5)^2-18', '-2(x-5)^2+18')).toEqual({
+			kind: 'term-sign'
+		});
+	});
+
+	it('attendu x + 2, réponse x − 2 : signe d’un terme, pas signe dans une parenthèse', () => {
+		expect(guessExpressionErrorKind('x-2', 'x+2')).toEqual({ kind: 'term-sign' });
+	});
+
+	it('ordre des termes de l’élève différent', () => {
+		expect(guessExpressionErrorKind('9x^2-48x+64', '64+48x+9x^2')).toEqual({ kind: 'term-sign' });
+	});
+
+	it('limite : parenthèses autour de toute la réponse attendue', () => {
+		expect(guessExpressionErrorKind('x-2', '(x+2)')).toEqual({ kind: 'term-sign' });
+	});
+
+	it('limite : le premier terme change de signe', () => {
+		expect(guessExpressionErrorKind('-3x+5', '3x+5')).toEqual({ kind: 'term-sign' });
+	});
+});
+
+describe('guessExpressionErrorKind — tout de signe opposé', () => {
+	it('réponse = − attendu', () => {
+		expect(guessExpressionErrorKind('48x^2', '-48x^2')).toEqual({ kind: 'opposite' });
+		expect(guessExpressionErrorKind('-2x', '2x')).toEqual({ kind: 'opposite' });
+	});
+
+	it('attendu à deux termes, les deux signes changés : opposé seul', () => {
+		expect(guessExpressionErrorKind('-x-2', 'x+2')).toEqual({ kind: 'opposite' });
+	});
+
+	it('ordre des termes de l’élève différent', () => {
+		expect(guessExpressionErrorKind('-2-x', 'x+2')).toEqual({ kind: 'opposite' });
+	});
+
+	it('limite : facteur −1 écrit en tête, et quotient au dénominateur retourné', () => {
+		expect(guessExpressionErrorKind('-3(x+4)(x-1)', '3(x+4)(x-1)')).toEqual({ kind: 'opposite' });
+		expect(guessExpressionErrorKind('\\frac{fb}{f-b}', '\\frac{fb}{b-f}')).toEqual({
+			kind: 'opposite'
+		});
+	});
+});
+
+describe('guessExpressionErrorKind — signe dans une parenthèse', () => {
+	it('un terme d’une somme imbriquée change de signe', () => {
+		expect(guessExpressionErrorKind('3(x+4)^2', '3(x-4)^2')).toEqual({
+			kind: 'parenthesis-sign'
+		});
+		expect(guessExpressionErrorKind('-2(x+5)^2+18', '-2(x-5)^2+18')).toEqual({
+			kind: 'parenthesis-sign'
+		});
+	});
+
+	it('ordre des termes de l’élève différent', () => {
+		expect(guessExpressionErrorKind('3(4+x)^2', '3(x-4)^2')).toEqual({ kind: 'parenthesis-sign' });
+	});
+
+	it('somme sous une racine, dans une fonction, au dénominateur', () => {
+		expect(guessExpressionErrorKind('\\sqrt{x-1}', '\\sqrt{x+1}')).toEqual({
+			kind: 'parenthesis-sign'
+		});
+		expect(guessExpressionErrorKind('\\ln(x-1)', '\\ln(x+1)')).toEqual({
+			kind: 'parenthesis-sign'
+		});
+		expect(guessExpressionErrorKind('\\frac{2}{x+1}', '\\frac{2}{x-1}')).toEqual({
+			kind: 'parenthesis-sign'
+		});
+	});
+
+	it('plusieurs lettres', () => {
+		expect(guessExpressionErrorKind('\\frac{fb}{b+f}', '\\frac{fb}{b-f}')).toEqual({
+			kind: 'parenthesis-sign'
+		});
+	});
+});
+
+describe('guessExpressionErrorKind — nombre en facteur', () => {
+	it('réponse = k × attendu, k ≠ 0, 1, −1', () => {
+		expect(guessExpressionErrorKind('(x+4)(x-1)', '3(x+4)(x-1)')).toEqual({
+			kind: 'numeric-factor'
+		});
+		expect(guessExpressionErrorKind('-2e^{5x}', '-10e^{5x}')).toEqual({ kind: 'numeric-factor' });
+		expect(guessExpressionErrorKind('x+2', '2x+4')).toEqual({ kind: 'numeric-factor' });
+	});
+
+	it('ordre des facteurs de l’élève différent', () => {
+		expect(guessExpressionErrorKind('(x-1)(x+4)', '3(x+4)(x-1)')).toEqual({
+			kind: 'numeric-factor'
+		});
+	});
+
+	it('limite : facteur négatif autre que −1', () => {
+		expect(guessExpressionErrorKind('-x-2', '2x+4')).toEqual({ kind: 'numeric-factor' });
+	});
+
+	it('plusieurs lettres', () => {
+		expect(guessExpressionErrorKind('\\frac{2fb}{b-f}', '\\frac{fb}{b-f}')).toEqual({
+			kind: 'numeric-factor'
+		});
+	});
+});
+
+describe('guessExpressionErrorKind — deux familles vraies à la fois : rien', () => {
+	it('terme oublié ET nombre en facteur', () => {
+		// 2x = (2x + 3x) − 3x, et 2x = (2/5)(2x + 3x)
+		expect(guessExpressionErrorKind('2x', '2x+3x')).toBeNull();
+	});
+
+	it('signe d’un terme ET nombre en facteur', () => {
+		// x − 2x = −x = (−1/3)(x + 2x)
+		expect(guessExpressionErrorKind('x-2x', 'x+2x')).toBeNull();
+	});
+
+	it('signe dans un exposant ET nombre en facteur', () => {
+		// e^{2x−1} = e^{−2} × e^{2x+1} : le rapport est constant
+		expect(guessExpressionErrorKind('3e^{2x-1}', '3e^{2x+1}')).toBeNull();
+	});
+
+	it('signe d’un terme ET signe dans une parenthèse', () => {
+		// x + (1 − x) = −x + (1 + x) = 1
+		expect(guessExpressionErrorKind('x+(1-x)', 'x+(1+x)')).toBeNull();
+	});
+});
+
+describe('guessExpressionErrorKind — rien quand ce n’est pas une erreur reconnue', () => {
+	it('réponse juste', () => {
+		expect(guessExpressionErrorKind('x+2', 'x+2')).toBeNull();
+		expect(guessExpressionErrorKind('2+x', 'x+2')).toBeNull();
+	});
+
+	it('bonne valeur, mauvaise forme', () => {
+		expect(guessExpressionErrorKind('6x^2+4x+3x+2', '6x^2+7x+2')).toBeNull();
+		expect(guessExpressionErrorKind('(2x+1)(3x+2)', '6x^2+7x+2')).toBeNull();
+	});
+
+	it('réponse sans aucun rapport', () => {
+		expect(guessExpressionErrorKind('x^3+1', '2x+3')).toBeNull();
+		expect(guessExpressionErrorKind('5x+3', '2x+3')).toBeNull();
+	});
+
+	it('attendu sans lettre : rôle de guessErrorKind', () => {
+		expect(guessExpressionErrorKind('-12', '12')).toBeNull();
+		expect(guessExpressionErrorKind('-2\\pi', '2\\pi')).toBeNull();
+		expect(guessExpressionErrorKind('e', '2e')).toBeNull();
+	});
+
+	it('attendu qui vaut 0', () => {
+		expect(guessExpressionErrorKind('x', 'x-x')).toBeNull();
+	});
+
+	it('équation, inégalité', () => {
+		expect(guessExpressionErrorKind('y=2x+6', 'y=-2x+6')).toBeNull();
+		expect(guessExpressionErrorKind('2x+6', 'y=-2x+6')).toBeNull();
+		expect(guessExpressionErrorKind('x\\le-3', 'x\\le3')).toBeNull();
+		expect(guessExpressionErrorKind('x>3', 'x+3')).toBeNull();
+	});
+
+	it('ensemble, intervalle, vecteur, unité, pourcentage', () => {
+		expect(guessExpressionErrorKind('\\mathbb{R}\\setminus\\{3;5\\}', 'x+3')).toBeNull();
+		expect(guessExpressionErrorKind(']1;x]', ']1;2x]')).toBeNull();
+		expect(
+			guessExpressionErrorKind(
+				'\\begin{pmatrix}x\\\\2\\end{pmatrix}',
+				'\\begin{pmatrix}2x\\\\2\\end{pmatrix}'
+			)
+		).toBeNull();
+		expect(guessExpressionErrorKind('16x\\text{ cm}^2', '8x\\text{ cm}^2')).toBeNull();
+		expect(guessExpressionErrorKind('2x\\%', 'x\\%')).toBeNull();
+	});
+
+	it('nombres complexes : i n’est pas une lettre', () => {
+		expect(guessExpressionErrorKind('-2ix', '2ix')).toBeNull();
+	});
+
+	it('illisible, vide, trop long', () => {
+		expect(guessExpressionErrorKind('\\frac{1}{', 'x+1')).toBeNull();
+		expect(guessExpressionErrorKind('x+1', '\\frac{1}{')).toBeNull();
+		expect(guessExpressionErrorKind('', 'x+1')).toBeNull();
+		expect(guessExpressionErrorKind('   ', 'x+1')).toBeNull();
+		const long = `${'x+'.repeat(150)}1`;
+		expect(guessExpressionErrorKind(long, 'x+1')).toBeNull();
+		expect(guessExpressionErrorKind('x', long)).toBeNull();
+	});
+
+	it('saisie arbitraire : ne lève jamais', () => {
+		const inputs = ['\\\\', '^^^', '\\frac{}{}', 'x^{x^{x^{x^{x}}}}', '(((x', '+-+-', '{}', '0^0'];
+		for (const input of inputs) {
+			expect(() => guessExpressionErrorKind(input, 'x+1')).not.toThrow();
+			expect(() => guessExpressionErrorKind('x+1', input)).not.toThrow();
+		}
+	});
+});
+
+describe('guessExpressionErrorKind — domaines de définition', () => {
+	it('logarithme : terme oublié, points hors domaine ignorés', () => {
+		expect(guessExpressionErrorKind('\\ln(x)', '\\ln(x)+1')).toEqual({ kind: 'term-missing' });
+	});
+
+	it('division par zéro possible : ne lève pas, ne conclut pas à tort', () => {
+		expect(guessExpressionErrorKind('\\frac{1}{x}', '\\frac{1}{x}+x')).toEqual({
+			kind: 'term-missing'
+		});
+		expect(guessExpressionErrorKind('\\frac{1}{x-x}', 'x+1')).toBeNull();
+	});
+
+	it('réponse définie nulle part', () => {
+		expect(guessExpressionErrorKind('\\ln(-x^2-1)', '\\ln(x^2+1)')).toBeNull();
+	});
+});

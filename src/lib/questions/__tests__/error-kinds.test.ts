@@ -337,3 +337,62 @@ describe('blankErrorGuess', () => {
 		).toBeNull();
 	});
 });
+
+describe('expressions (chantier erreurs-expressions, familles 1 à 5)', () => {
+	it.each([
+		['64+48x+9x^2', '64+9x^2', 'term-missing', 'Terme oublié'],
+		['64+48x+9x^2', '64-48x+9x^2', 'term-sign', "Signe d'un terme"],
+		['-48x^2', '48x^2', 'opposite', 'Erreur de signe'],
+		['3(x-4)^2', '3(x+4)^2', 'parenthesis-sign', 'Signe dans une parenthèse'],
+		['3(x+4)(x-1)', '(x+4)(x-1)', 'numeric-factor', 'Nombre en facteur']
+	])('attendu %s, réponse %s : %s, avec le vrai validateur', (expected, answer, kind, label) => {
+		const inst = instance([math(expected)]);
+		const detail = validateAnswerDetailed(inst, { values: [answer] });
+		expect(detail.status).toBe('incorrect');
+		const { kinds, unrecognized } = answerErrorKinds(inst, detail, [answer], 'incorrect');
+		expect(kinds).toEqual([{ blank: 1, guess: { kind } }]);
+		expect(unrecognized).toBe(0);
+		expect(blankErrorKindLabel(kinds[0])).toBe(label);
+	});
+
+	it("mauvaise forme de bonne valeur : ce n'est pas une erreur, rien", () => {
+		const inst = instance([math('6x^2+7x+2')]);
+		// Une trace de série ne garde que juste ou faux : la forme y compte fausse
+		const result = answerErrorKinds(
+			inst,
+			verdict([{ answer: '6x^2+4x+3x+2' }]),
+			['6x^2+4x+3x+2'],
+			'incorrect'
+		);
+		expect(result).toEqual({ kinds: [], unrecognized: 1 });
+	});
+
+	it('une remarque de la case prime, une erreur prévue aussi', () => {
+		const inst = instance([math('6x+22')]);
+		const one: BlankVerdict = { index: 0, status: 'incorrect', remarks: [], answer: '6x' };
+		expect(blankErrorGuess(inst, one)).toEqual({ kind: 'term-missing' });
+		expect(blankErrorGuess(inst, { ...one, remarks: ['Réduis ton écriture.'] })).toBeNull();
+	});
+
+	it('réponse de plus de 300 caractères : rien', () => {
+		const long = `6x${'+0'.repeat(150)}`;
+		expect(
+			blankErrorGuess(instance([math('6x+22')]), {
+				index: 0,
+				status: 'incorrect',
+				remarks: [],
+				answer: long
+			})
+		).toBeNull();
+	});
+
+	it("la phrase de l'élève ne nomme pas ce qui manque", () => {
+		expect(errorGuessSentence({ kind: 'term-missing' })).toBe(
+			'Il te manque un terme. Vérifie ton calcul.'
+		);
+		const kinds = ['term-missing', 'term-sign', 'parenthesis-sign', 'numeric-factor'] as const;
+		const sentences = kinds.map((kind) => errorGuessSentence({ kind }));
+		expect(new Set(sentences).size).toBe(kinds.length);
+		for (const s of sentences) expect(s).toMatch(/^[^$\\]+\. Vérifie [^$]+\.$/);
+	});
+});

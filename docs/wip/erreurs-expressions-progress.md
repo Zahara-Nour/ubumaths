@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3954._
+_Mis à jour le 2026-12-13, PR du moteur (familles 1 à 5) en cours._
 
-- **État** : PR 1 (#3947) et **lot 1 (#3954) mergés** : `scripts/erreurs-expressions/lire-erreurs-des-traces.ts` lit les cases fausses des séries et des contrôles, par modèle, sans identifiant d'élève (usage : `docs/systeme/evaluations.md`, types d'erreur). Phase 0 validée (§ 6). Rien du moteur n'est codé · **Prochaine action** : nouveau worktree (`../ubumaths-wt-erreurs-expressions`, nouvelle branche), puis le moteur, familles 1 à 5 (`mathast-expert`, tests d'abord), branché côté prof et côté élève ; ensuite 6 et 7 dans une autre PR · **En attente de David** : rien d'obligatoire ; question ouverte : en contrôle, le script lit toute réponse tapée (copie refaite ou non comptée comprise), faute de lire l'identifiant de l'élève — à changer seulement s'il préfère la règle du bilan · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme pas ce qui manque ; une trace de série ne garde que juste ou faux par case : une mauvaise forme y compte fausse (exemple : `6x^2+4x+3x+2` pour `6x^2+7x+2`), le moteur ne doit pas la prendre pour une erreur ; revue `code-reviewer` en `model: opus` pour le moteur · **Worktree / branche** : aucun (retirés au merge de #3954)
+- **État** : PR 1 (#3947) et lot 1 (#3954) mergés. **Moteur des familles 1 à 5 écrit et branché** (`src/lib/mathAST/expression-error-kind.ts`, `src/lib/questions/error-kinds.ts`) : nom côté prof, phrase côté élève, docs système à jour · **Prochaine action** : revue `code-reviewer` en `model: opus`, PR, merge ; ensuite familles 6 (un exposant différent) et 7 (quotient renversé) dans une autre PR, nouveau worktree · **En attente de David** : (1) signe changé dans un exposant (`3e^{2x−1}` pour `3e^{2x+1}`) : c'est à la fois « signe dans une parenthèse » et « nombre en facteur » (le rapport e⁻² est constant) → aujourd'hui rien ; à changer seulement s'il veut limiter le facteur aux nombres simples ; (2) les 4 phrases de l'élève hors « Il te manque un terme » sont de moi, à relire ; (3) question ouverte du lot 1 : en contrôle, le script lit toute réponse tapée (copie refaite ou non comptée comprise) · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme pas ce qui manque ; une trace de série ne garde que juste ou faux par case : une mauvaise forme y compte fausse, le moteur rend `null` (testé) · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions`, `feat/erreurs-expressions-moteur`
 
 ## Origine
 
@@ -161,6 +161,13 @@ Comportements communs proposés (reprise des décisions du § 2) :
 
 ## Historique
 
+- **2026-12-13** — Moteur des familles 1 à 5 (`guessExpressionErrorKind`, 39 tests) et branchement
+  (`error-kinds.ts`, 9 tests de plus). Méthode : évaluation numérique en 10 points fixes, candidats
+  fabriqués depuis l'arbre de l'attendu, toutes les familles vraies collectées (une seule → elle, sinon
+  rien). `opposite` porte le même nom que `sign` côté prof (« Erreur de signe ») : les comptes s'ajoutent.
+  Tranché par le moteur, à connaître : `2x+3x` → `2x` rien (terme oublié et facteur 2/5) ; `fb/(f−b)` pour
+  `fb/(b−f)` = réponse opposée ; signe changé dans un exposant = rien (question à David) ; `e^{−x}` →
+  `e^{x}` non reconnu (pas une somme) ; indices `u_n` et `f(x)` non calculés → rien.
 - **2026-12-13** — #3954 mergée (lot 1).
 - **2026-12-13** — Lot 1 codé : `erreurs-des-traces.ts` (calcul pur, 19 tests) et
   `lire-erreurs-des-traces.ts`. Passé sur la prod en lecture seule : 12 traces de série ratées → 12 cases

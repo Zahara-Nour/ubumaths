@@ -1,0 +1,281 @@
+/**
+ * Type d'erreur deviné sur une expression littérale (chantier `erreurs-expressions`)
+ * =================================================================================
+ *
+ * Pendant de `guessErrorKind` (error-kind.ts) quand l'attendu contient au moins
+ * une lettre : on compare la réponse fausse à l'attendu du MÊME tirage, sans
+ * connaître la consigne, et on reconnaît une relation connue entre les deux.
+ *
+ * Familles (décisions de David, 2026-12-13, journal `erreurs-expressions` § 5-6) :
+ * - `term-missing` : attendu privé d'UN terme de sa somme de premier niveau ;
+ * - `term-sign` : UN SEUL terme de la somme de premier niveau change de signe ;
+ * - `opposite` : réponse = −attendu ;
+ * - `parenthesis-sign` : un terme d'une somme IMBRIQUÉE (dans un facteur, sous
+ *   une puissance, une racine, au dénominateur…) change de signe ;
+ * - `numeric-factor` : réponse = k × attendu, k constant, k ≠ 0, 1, −1.
+ *
+ * Méthode : évaluation numérique (`compile`) en plusieurs points fixes. Chaque
+ * famille fabrique, à partir de l'arbre de l'attendu, les expressions qu'elle
+ * prédit (terme retiré, signe changé…) et les compare à la réponse en chaque
+ * point. L'ordre des termes ou des facteurs de l'élève ne compte donc pas.
+ * Les points où la réponse ou l'attendu n'est pas défini (log, racine,
+ * division par 0) sont ignorés ; il en faut au moins `MIN_VALID_POINTS`.
+ *
+ * Règles :
+ * - deux familles vraies à la fois → rien (on ne devine jamais entre deux) ;
+ * - réponse de même valeur que l'attendu (juste ou mal écrite) → rien ;
+ * - attendu sans lettre, constant ou nul → rien ;
+ * - équation, inégalité, ensemble, vecteur, unité, pourcentage → rien ;
+ * - illisible, vide, plus de `MAX_LENGTH` caractères → rien. Ne lève jamais.
+ *
+ * @module mathAST/expression-error-kind
+ */
+
+import type { MathNode } from './types';
+import { parseLatexSafe } from './parser';
+import { compile, type CompiledFn } from './eval/compile';
+import { normalizeDecimalComma, removeSpaces } from './cosmetic-transforms';
+import { flattenSumShallow, flipSign, unflattenSum, type FlatSum } from './flatten';
+import { findNodes, getChildren, mapNodeTopDown } from './transforms';
+import { isAddition, isDelimiter, isGreek, isSubtraction, isVariable } from './guards';
+import { opposite } from './factory';
+
+// =============================================================================
+// Types
+// =============================================================================
+
+export type ExpressionErrorKind =
+	'term-missing' | 'term-sign' | 'opposite' | 'parenthesis-sign' | 'numeric-factor';
+
+export type ExpressionErrorGuess = { kind: ExpressionErrorKind };
+
+/** Valeurs d'une expression aux points d'évaluation (`NaN` hors domaine) */
+type Values = readonly number[];
+
+/** Une valeur par variable, pour un point d'évaluation */
+type Point = Record<string, number>;
+
+// =============================================================================
+// Constantes
+// =============================================================================
+
+/** Saisie plus longue : on ne cherche pas (texte d'élève arbitraire) */
+const MAX_LENGTH = 300;
+
+/** Écart relatif toléré entre deux valeurs calculées */
+const RELATIVE_TOLERANCE = 1e-9;
+
+/**
+ * Valeurs prises par les variables, déterministes : non entières (un hasard
+ * d'entiers fait des coïncidences), de signes mêlés, sans 0, 1 ni −1.
+ * La variable n° v prend au point j la valeur n° (j + 3v) mod 10 : deux
+ * variables n'ont jamais la même valeur au même point (3 et 10 premiers entre
+ * eux), ce qui évite `b − f = 0` pour toutes les lettres à la fois.
+ */
+const SAMPLE_VALUES = [1.37, -0.83, 2.61, 0.53, -1.71, 3.19, 1.83, 0.29, 2.23, -2.47];
+
+/** Points où réponse et attendu sont définis : en dessous, on ne conclut pas */
+const MIN_VALID_POINTS = 4;
+
+/** Nœuds hors v1 : équation, inégalité, unité, pourcentage, vecteur, logique */
+const EXCLUDED_TYPES: ReadonlySet<MathNode['type']> = new Set([
+	'relation',
+	'unit',
+	'percentage',
+	'matrix',
+	'logical',
+	'logical-not',
+	'boolean',
+	'complex'
+]);
+
+// =============================================================================
+// Fonctions
+// =============================================================================
+
+/**
+ * Le type d'erreur d'une réponse fausse quand l'attendu est une expression
+ * littérale, ou `null` s'il n'est pas reconnu sans ambiguïté.
+ *
+ * @example
+ * guessExpressionErrorKind('64+9x^2', '64+48x+9x^2')  // { kind: 'term-missing' }
+ * guessExpressionErrorKind('3(x+4)^2', '3(x-4)^2')     // { kind: 'parenthesis-sign' }
+ * guessExpressionErrorKind('2x', '2x+3x')              // null (terme oublié ET facteur 2/5)
+ */
+export function guessExpressionErrorKind(
+	answerLatex: string,
+	expectedLatex: string
+): ExpressionErrorGuess | null {
+	try {
+		return guess(answerLatex, expectedLatex);
+	} catch {
+		// Texte d'élève arbitraire : une erreur interne ne doit jamais remonter
+		return null;
+	}
+}
+
+function guess(answerLatex: string, expectedLatex: string): ExpressionErrorGuess | null {
+	if (answerLatex.length > MAX_LENGTH || expectedLatex.length > MAX_LENGTH) return null;
+	const answer = parseNode(answerLatex);
+	const parsedExpected = parseNode(expectedLatex);
+	if (!answer || !parsedExpected) return null;
+	if (hasExcludedNode(answer) || hasExcludedNode(parsedExpected)) return null;
+
+	const expected = stripOuterDelimiters(parsedExpected);
+	const expectedVariables = variableNames(expected);
+	if (expectedVariables.length === 0) return null;
+	const points = samplePoints([...new Set([...expectedVariables, ...variableNames(answer)])]);
+
+	const answerValues = evaluate(answer, points);
+	const expectedValues = evaluate(expected, points);
+	if (!answerValues || !expectedValues) return null;
+
+	// Points où les deux sont définis : seuls ceux-là comptent
+	const valid = points
+		.map((_, j) => j)
+		.filter((j) => Number.isFinite(answerValues[j]) && Number.isFinite(expectedValues[j]));
+	if (valid.length < MIN_VALID_POINTS) return null;
+
+	// Attendu constant (nul compris) : ce n'est pas une expression littérale
+	if (valid.every((j) => close(expectedValues[j], expectedValues[valid[0]]))) return null;
+	// Même valeur : réponse juste, ou bonne valeur de mauvaise forme
+	if (matches(answerValues, expectedValues, valid)) return null;
+
+	const kinds = new Set<ExpressionErrorKind>();
+	const matchesTree = (candidate: MathNode | null): boolean => {
+		if (!candidate) return false;
+		const values = evaluate(candidate, points);
+		return values !== null && matches(answerValues, values, valid);
+	};
+
+	const terms = flattenSumShallow(expected);
+	if (terms.length >= 2) {
+		for (let i = 0; i < terms.length; i++) {
+			if (matchesTree(unflattenSum(terms.filter((_, k) => k !== i)))) kinds.add('term-missing');
+			if (matchesTree(unflattenSum(flipTerm(terms, i)))) kinds.add('term-sign');
+		}
+	}
+
+	if (matchesTree(opposite(expected))) kinds.add('opposite');
+
+	for (const nestedSum of nestedSums(terms)) {
+		const nestedTerms = flattenSumShallow(nestedSum);
+		for (let i = 0; i < nestedTerms.length; i++) {
+			const flipped = unflattenSum(flipTerm(nestedTerms, i));
+			if (!flipped) continue;
+			const candidate = mapNodeTopDown(expected, (node) => (node === nestedSum ? flipped : node));
+			if (matchesTree(candidate)) kinds.add('parenthesis-sign');
+		}
+	}
+
+	if (hasNumericFactor(answerValues, expectedValues, valid)) kinds.add('numeric-factor');
+
+	return kinds.size === 1 ? { kind: [...kinds][0] } : null;
+}
+
+/** Nœud d'une écriture LaTeX, `null` si elle ne se lit pas */
+function parseNode(latex: string): MathNode | null {
+	if (!latex.trim()) return null;
+	const parsed = parseLatexSafe(normalizeDecimalComma(removeSpaces(latex)));
+	if (!parsed.ast || parsed.errors.length > 0) return null;
+	return parsed.ast;
+}
+
+/** Un nœud hors v1 quelque part dans l'arbre */
+function hasExcludedNode(node: MathNode): boolean {
+	return findNodes(node, (n) => EXCLUDED_TYPES.has(n.type)).length > 0;
+}
+
+/** `(x + 2)` se lit comme `x + 2` : la somme de premier niveau est dedans */
+function stripOuterDelimiters(node: MathNode): MathNode {
+	let current = node;
+	while (isDelimiter(current)) current = current.content;
+	return current;
+}
+
+/** Noms des lettres (latines ou grecques), dans l'ordre de `compile` */
+function variableNames(node: MathNode): string[] {
+	const names = new Set<string>();
+	for (const n of findNodes(node, (m) => isVariable(m) || isGreek(m))) {
+		if (isVariable(n)) names.add(n.name);
+		else if (isGreek(n)) names.add(n.letter);
+	}
+	return [...names].sort();
+}
+
+/** Les points d'évaluation, une valeur différente par variable */
+function samplePoints(names: readonly string[]): Point[] {
+	return SAMPLE_VALUES.map((_, j) => {
+		const point: Point = {};
+		names.forEach((name, v) => {
+			point[name] = SAMPLE_VALUES[(j + 3 * v) % SAMPLE_VALUES.length];
+		});
+		return point;
+	});
+}
+
+/** Valeurs en chaque point, `null` si l'expression ne se calcule pas */
+function evaluate(node: MathNode, points: readonly Point[]): Values | null {
+	let fn: CompiledFn;
+	try {
+		fn = compile(node);
+	} catch {
+		return null;
+	}
+	return points.map((point) => {
+		try {
+			return fn(point);
+		} catch {
+			return NaN;
+		}
+	});
+}
+
+/** Mêmes valeurs en tous les points valides (candidat défini partout) */
+function matches(answer: Values, candidate: Values, valid: readonly number[]): boolean {
+	return valid.every((j) => Number.isFinite(candidate[j]) && close(answer[j], candidate[j]));
+}
+
+/**
+ * Réponse = k × attendu, k constant, k ≠ 0, 1, −1 (−1 est `opposite`, 1 la
+ * bonne valeur). Les points où l'attendu s'annule ne donnent pas de rapport.
+ */
+function hasNumericFactor(answer: Values, expected: Values, valid: readonly number[]): boolean {
+	const ratios = valid
+		.filter((j) => Math.abs(expected[j]) > RELATIVE_TOLERANCE)
+		.map((j) => answer[j] / expected[j]);
+	if (ratios.length < MIN_VALID_POINTS) return false;
+	const k = ratios[0];
+	if (!ratios.every((r) => close(r, k))) return false;
+	return !close(k, 0) && !close(k, 1) && !close(k, -1);
+}
+
+/** La somme où le terme n° i a changé de signe */
+function flipTerm(terms: FlatSum, i: number): FlatSum {
+	return terms.map((t, k) => (k === i ? { sign: flipSign(t.sign), term: t.term } : t));
+}
+
+/**
+ * Sommes imbriquées dans les termes de premier niveau : dans un facteur, sous
+ * une puissance, une racine, une fonction, au dénominateur… Une somme dans une
+ * somme imbriquée compte aussi.
+ */
+function nestedSums(terms: FlatSum): MathNode[] {
+	const sums: MathNode[] = [];
+	const visit = (node: MathNode): void => {
+		if (isAddition(node) || isSubtraction(node)) {
+			sums.push(node);
+			for (const { term } of flattenSumShallow(node)) visit(term);
+			return;
+		}
+		for (const child of getChildren(node)) visit(child);
+	};
+	for (const { term } of terms) visit(term);
+	return sums;
+}
+
+/** Égalité à l'écart relatif près */
+function close(x: number, y: number): boolean {
+	const scale = Math.max(Math.abs(x), Math.abs(y), 1);
+	return Math.abs(x - y) <= RELATIVE_TOLERANCE * scale;
+}
