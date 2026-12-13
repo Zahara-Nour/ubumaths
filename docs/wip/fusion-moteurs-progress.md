@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-13, phase 0 : relevé fait, questions posées._
 
-- **État** : relevé de la phase 0 fait (§ 3), aucun code · **Prochaine action** : après validation, PR 1 (repli de `.simplifier`), tests rouges d'abord · **En attente de David** : validation des comportements et du découpage (Q-A, Q-B et buts tranchés, § 3.4) · **Pièges en cours** : la branche distante `origin/refactor/fusion-moteurs` porte encore le commit d'octobre (suppression refusée par le classifieur) — à supprimer avant le premier push · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs`, `refactor/fusion-moteurs` (recréée depuis `origin/main` le 2026-12-13)
+- **État** : relevé de la phase 0 fait (§ 3), aucun code · **Prochaine action** : selon la réponse de David (§ 3.5) · **En attente de David** : trous du moteur pédagogique révélés par la PR 1 et décision L3 (§ 3.5) · **Pièges en cours** : la branche distante `origin/refactor/fusion-moteurs` porte encore le commit d'octobre (suppression refusée par le classifieur) — à supprimer avant le premier push · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs`, `refactor/fusion-moteurs` (recréée depuis `origin/main` le 2026-12-13)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -71,6 +71,18 @@ Le repli fabrique aussi le bouton « Simplifier pour … » (23 cas : `ln x − 
 - **Q-B** (Q29) : `.simplifier (e^x)^2` → `e^{2x}` est gardé (étape montrée).
 - Appels internes : les 4 qui montrent une valeur → `réduire` ; les 3 qui décident → `canonicalForm`.
 - Comportements détaillés et découpage en PR : proposés, **en attente de validation**.
+
+### 3.5 PR 1 en cours : la règle montre des trous du moteur pédagogique (2026-12-13)
+
+Code écrit (`pedagogical-simplify/without-steps.ts`, `simplifyWithCondition(node, { withoutSteps })`, `simplifyKeepingDomain` et `answerKeepingDomain` retirées, sans appelant) ; `simplifier-sans-etape.test.ts` vérifié rouge sans le code (11), vert avec. Mais 5 tests existants cassent — des cas où le repli cachait une étape qui manque au moteur pédagogique, absents du relevé (entrées issues d'une substitution de session) :
+
+- `.simplifier u_{n+1}−u_n` avec u(n) = 2n+1 → `2` attendu ; l'entrée devient `(2(n+1)+1)−(2n+1)` : **0 étape** (sans les parenthèses extérieures, le moteur a des étapes) ;
+- `1/(n+1) − 1/n` : 0 étape (le repli donnait la différence réduite) ;
+- `(x²)^{1/2}` → `|x|` (revue de la PR 2a) : 0 étape ;
+- `(arctan(x)−2)/(arctan(x)−2)` → `1` : **décision L3 de David du 2026-10-26** (`domaine-reglage.test.ts`), contraire à la famille G.
+- `tabuler-au-registre.test.ts` : rouge sous charge seulement, vert seul (2 fois).
+
+**En attente de David** : combler ces trous avant la PR 1, ou livrer la règle avec ces reculs ; L3.
 
 ## Historique
 

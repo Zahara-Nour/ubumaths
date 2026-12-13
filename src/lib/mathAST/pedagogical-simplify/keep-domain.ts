@@ -5,9 +5,11 @@
  * Une simplification n'a lieu que si le domaine ne change pas (ADR 0032, S3) :
  * `x/x`, `(x²−1)/(x+1)`, `ln(x) − ln(x)` restent écrits. Le calcul vient du
  * moteur pédagogique, coupé avant la première étape qui change le domaine ;
- * s'il n'a rien à dire, celui du moteur de calcul, gardé de même.
+ * s'il n'a rien à dire, l'expression reste écrite, sauf un calcul de nombres
+ * (`without-steps.ts`, ADR 0007).
  *
- * C'est la réponse brute de `.simplifier` dans le registre ; l'Atelier y
+ * C'est la réponse brute de `.simplifier` dans le registre
+ * (`simplifyWithCondition`, `under-condition.ts`) ; l'Atelier y
  * ajoute ses étapes et le bouton « Simplifier pour x ≠ 0 »
  * (`atelier/domain-guard.ts`).
  *
@@ -17,7 +19,6 @@
 import type { MathNode } from '../types';
 import { domainChange, domainChanges, tidy, type TidyCondition, type TidyOptions } from '../tidy';
 import { stripUnnecessaryBrackets } from '../transforms';
-import { simplify } from '../simplify/simplify';
 import { generatePedagogicalSimplifySteps } from './pipeline';
 import { finishedUnderCondition } from './finish';
 import type { PedagogicalSimplifyResult } from './types';
@@ -116,15 +117,6 @@ export function writtenKeepingDomain(node: MathNode, options?: TidyOptions): Mat
 }
 
 /**
- * Une réponse venue d'ailleurs que le moteur pédagogique : gardée si le
- * domaine ne change pas, sinon l'expression d'origine.
- */
-export function answerKeepingDomain(input: MathNode, answer: MathNode): MathNode {
-	const lost = domainChange(input, answer);
-	return lost !== null && lost.length === 0 ? answer : input;
-}
-
-/**
  * Le calcul du moteur pédagogique qui garde le domaine ; `null` s'il n'a
  * rien à simplifier (zéro étape), ou ne sait pas lire l'expression
  * (`PedagogicalSimplifyNotImplemented` : inéquation, matrice…).
@@ -153,15 +145,4 @@ export function simplifiedKeepingDomain(node: MathNode): SimplifiedKeepingDomain
 				? stripUnnecessaryBrackets(node)
 				: writtenKeepingDomain(node);
 	return { full, domain, answer };
-}
-
-/**
- * La réponse brute de `.simplifier` : le moteur pédagogique qui garde le
- * domaine ; à défaut, le moteur de calcul, gardé de même (`ln(x) − ln(x)`
- * reste écrit).
- */
-export function simplifyKeepingDomain(node: MathNode): MathNode {
-	const simplified = simplifiedKeepingDomain(node);
-	if (simplified !== null) return simplified.answer;
-	return answerKeepingDomain(writtenKeepingDomain(node), simplify(node).result);
 }
