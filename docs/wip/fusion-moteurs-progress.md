@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, ouverture (état des lieux, aucun code)._
+_Mis à jour le 2026-12-13, PR « étapes » écrite, revue en cours._
 
-- **État** : chantier ouvert, **phase 0 pas commencée** · **Prochaine action** : créer le worktree `../ubumaths-wt-fusion-moteurs` (branche `refactor/fusion-moteurs`), puis la phase 0 du § 3 · **En attente de David** : rien avant la phase 0 · **Pièges en cours** : ne pas repartir du plan de septembre (§ 1 : presque tout est fait) ; relire ADR 0007, 0024, 0032 et `tidy-spec.md` §C avant toute proposition · **Worktree / branche** : aucun pour l'instant
+- **État** : relevé de la phase 0 fait (§ 3), aucun code · **Prochaine action** : revue `code-reviewer` (Opus) de la PR « étapes » (§ 3.6) — lancée le 2026-12-13 ; après un `/clear`, son résultat est perdu : la relancer sur `git diff origin/main...HEAD` du worktree `etapes` ; puis PR, merge ; puis nouvelle mesure (entrées fabriquées par la session), puis PR 1 · **En attente de David** : rien · **Pièges en cours** : un worktree temporaire de preuve rouge reste enregistré (`…/scratchpad/wt-rouge`, retrait = `git worktree remove --force`, liste `ask` : le laisser à David) ; la branche distante `origin/refactor/fusion-moteurs` porte encore le commit d'octobre (suppression refusée par le classifieur) — à supprimer avant le premier push · **Worktree / branche** : PR 1 `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, 3 commits non poussés) ; étapes `../ubumaths-wt-fusion-moteurs-etapes` (`feat/fusion-moteurs-etapes`)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -36,13 +36,66 @@ Journaux : `docs/archive/wip/simplify-carte-progress.md`, `docs/archive/wip/norm
 4. **Restes** (README mathAST, points ouverts) : Q29 (`(e^x)^2` tapé → `e^{2x}` par `.simplifier`, à trancher) ; écritures de `développer` (`(x+1)/π` vs `(x+1)/√2`, `√8(x+1)`, ordre des exponentielles) ; conventions d'échec des évaluateurs (lot « 6c » jamais fait) ; `tidy` dans `evaluate` (option B, « plus tard »).
 5. **Signalé par l'étude Rust/WASM (2026-12-06)** : la dérivation fait 217 mises au propre pour un arbre de 9 nœuds (`docs/wip/etude-moteur-rust-wasm.md` § 4.3).
 
-## 3. Phase 0 (à faire)
+## 3. Phase 0
 
-- Relever les entrées qui tombent dans le repli de `.simplifier` (corpus du registre, panel, modèles publiés).
-- Pour chacun des 9 appelants de `simplify()`, nommer le **but** (ADR 0032) et ce qui le remplacerait.
-- Poser à David, en mots simples avec un exemple : la question du repli (§ 2.2) et Q29.
-- Agent : `mathast-expert` ; revue `code-reviewer` en `model: opus` (mathAST).
+### 3.1 Le repli de `.simplifier` (mesuré le 2026-12-13, `mathast-expert`)
+
+Repli = le moteur pédagogique ne rend aucune étape (ou lève) → `simplify()` donne un résultat sans étapes. 6 068 entrées (corpus du registre, lignes `.simplifier` des tests, panel, réponses des `testSpecs` de `data/` et des migrations ; base de prod non lue) : 3 394 tombent dans le repli, **39 seulement changent l'affichage**, toutes « 0 étape » ; les 44 exceptions (matrices, inéquations, logique) ne changent jamais rien.
+
+| Famille                             | n   | Exemple (repli → tel quel)                                                                                                           |
+| ----------------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| A. Calcul numérique exact           | 10  | `10!/6!` → `5040` ; `\binom{10}{2}` → `45` ; `(3+i)/(2−i)` → `1+i` ; `1/(√2−1)` → `1+√2` ; `exp(10000000 ln 2)` → entier géant (V86) |
+| B. Racine chassée du dénominateur   | 4   | `1/√x` → `√x/x`                                                                                                                      |
+| C. Développement, même dénominateur | 13  | `7y(9−2y)` → `63y−14y²` ; `1−1/e` → `(e−1)/e` ; `4(n+1)/(n+2)` → `(4n+4)/(n+2)`                                                      |
+| D. Décimal → fraction               | 4   | `0,25n+45` → `n/4+45`                                                                                                                |
+| E. Logarithmes                      | 2   | `3 ln 4` → `6 ln 2`                                                                                                                  |
+| F. Pourcentage perdu                | 4   | `100 %` → `1` ; `200/7 %` → `2/7`                                                                                                    |
+| G. Divers                           | 2   | `                                                                                                                                    | 5−x | `→` | x−5 | `;`(arctan x−2)/(arctan x−2)`→`1` |
+
+Le repli fabrique aussi le bouton « Simplifier pour … » (23 cas : `ln x − ln x`, `cos x / cos x`…), sans étapes.
+
+### 3.2 Les 9 appelants de `simplify()`, par but (ADR 0032)
+
+- **Montrer, repli de `.simplifier`** : `keep-domain.ts:166`, `under-condition.ts:283`, `conduite/line.ts:2207` → Q-A.
+- **Montrer une valeur** : `context-arguments.ts:516` (valeur d'une lettre dans un refus), `context-calls.ts:301` (appel `f(a)` remplacé), `integral-parameters.ts:359` (exposant `a−1+1` → `a`), `taylor/expand.ts:327` (coefficients de Taylor) → proposé : `réduire`.
+- **Décider, rien de montré** : `context-calls.ts:83` (dénominateur nul ?), `piecewise-solve.ts:314` (écart exact), `parameter-refusal.ts:117/202/226` → proposé : `canonicalForm` / `normalize`.
+
+### 3.3 Questions posées à David (2026-12-13)
+
+- **Q-A** : sans étape, `.simplifier` montre-t-il le résultat (aujourd'hui) ou garde-t-il l'expression (ADR 0007) ? Par famille (3.1).
+- **Q-B** (Q29) : `.simplifier (e^x)^2` rend `e^{2x}` par l'étape « (aᵐ)ⁿ = aᵐⁿ » ; à garder ?
+
+### 3.4 Décisions de David (2026-12-13, « je te suis »)
+
+- **Q-A** : sans étape, `.simplifier` garde l'expression telle quelle (ADR 0007), **sauf le calcul de nombres (famille A)** qui montre le nombre ; le % perdu (famille F) est un bug ; le bouton « Simplifier pour … » ne change pas. Les étapes manquantes du calcul de nombres → `docs/wip/outils-manquants.md`.
+- **Q-B** (Q29) : `.simplifier (e^x)^2` → `e^{2x}` est gardé (étape montrée).
+- Appels internes : les 4 qui montrent une valeur → `réduire` ; les 3 qui décident → `canonicalForm`.
+- Comportements détaillés et découpage en PR : proposés, **en attente de validation**.
+
+### 3.5 PR 1 en cours : la règle montre des trous du moteur pédagogique (2026-12-13)
+
+Code écrit (`pedagogical-simplify/without-steps.ts`, `simplifyWithCondition(node, { withoutSteps })`, `simplifyKeepingDomain` et `answerKeepingDomain` retirées, sans appelant) ; `simplifier-sans-etape.test.ts` vérifié rouge sans le code (11), vert avec. Mais 5 tests existants cassent — des cas où le repli cachait une étape qui manque au moteur pédagogique, absents du relevé (entrées issues d'une substitution de session) :
+
+- `.simplifier u_{n+1}−u_n` avec u(n) = 2n+1 → `2` attendu ; l'entrée devient `(2(n+1)+1)−(2n+1)` : **0 étape** (sans les parenthèses extérieures, le moteur a des étapes) ;
+- `1/(n+1) − 1/n` : 0 étape (le repli donnait la différence réduite) ;
+- `(x²)^{1/2}` → `|x|` (revue de la PR 2a) : 0 étape ;
+- `(arctan(x)−2)/(arctan(x)−2)` → `1` : **décision L3 de David du 2026-10-26** (`domaine-reglage.test.ts`), contraire à la famille G.
+- `tabuler-au-registre.test.ts` : rouge sous charge seulement, vert seul (2 fois).
+
+**Décision de David (2026-12-13)** : combler les trous d'abord — PR « étapes » (worktree `../ubumaths-wt-fusion-moteurs-etapes`, branche `feat/fusion-moteurs-etapes`), L3 gardé (`1`, avec une étape) ; puis refaire la mesure sur les entrées fabriquées par la session (suites, fonctions) ; puis la PR 1 sans recul.
+
+### 3.6 PR « étapes » (branche `feat/fusion-moteurs-etapes`)
+
+`mathast-expert`, tests rouges d'abord (17/144 sur l'ancien HEAD) :
+
+- `(2(n+1)+1)−(2n+1)` → `2` : `readSum` (`expand-steps.ts`) refusait une parenthèse dont un terme contient une somme ; acceptée seule derrière un signe, enlevée puis développée. Frères : `(3(x+2)−1)−(3x+1)` → 4…
+- `1/(n+1) − 1/n` → `−1/(n(n+1))` : `same-denominator.ts` neuf (`auto` seulement, si plus court et domaine gardé). Dénominateur écrit en **produit** (le repli donnait `n²+n`). Pas fait : `1/(x+1) + 1/(x−1)` (le produit est plus long que l'entrée) → reste sans étape.
+- `(x²)^{1/2}` → `|x|` : règle `half-power-of-square` (`powers.ts`).
+- `(arctan(x)−2)/(arctan(x)−2)` → `1` (L3) : `nonzero-quotient.ts`, l'étape dit pourquoi.
+
+Suites : pedagogical-simplify, atelier, conduite, mathAST/cli, tests/ecarts, mathAST/**tests** (panel inchangé) verts ; `check:incremental` 0 ; `types:cliquet` tenu.
 
 ## Historique
 
 - **2026-12-13** — Ouverture : état des lieux depuis l'ADR 0007 (session d'analyse, aucun code). Les trois bugs de septembre rejoués et corrigés.
+- **2026-12-13** — Worktree recréé ; phase 0 : relevé du repli (39 changements d'affichage sur 6 068 entrées), 9 appelants classés par but, questions Q-A et Q-B posées.
