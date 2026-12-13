@@ -13,7 +13,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { computeCost, cheapest } from '../cost';
+import { computeCost } from '../cost';
 import {
 	variable,
 	number,
@@ -111,32 +111,5 @@ describe('la puissance : le seul poids qu’on ne porte pas', () => {
 		expect(computeCost(add(power(x(), number('2')), power(x(), number('2'))))).toBeGreaterThan(
 			computeCost(add(x(), x()))
 		);
-	});
-});
-
-describe('`cheapest` porte le biais en faveur du nouveau', () => {
-	/**
-	 * ⚠️ Leur commentaire : « return the cheapest of the two, **with a bias
-	 * towards the new** (which can actually be a bit more expensive than the
-	 * old one, and still be picked) » — `cost(new) <= 1.2 * cost(old)`.
-	 *
-	 * L'ancienne version était symétrique et sans biais, et n'avait aucun
-	 * appelant : le nom avait voyagé, pas le contenu.
-	 */
-	it('le nouveau gagne s’il ne dépasse pas 20 % du coût de l’ancien', () => {
-		// ancien : x + y  → 3 + 1 + 1 = 5.  Seuil : 6.
-		const ancien = add(x(), y());
-		const aPeinePlusCher = sqrt(x()); // 5 + 1 = 6  → gardé
-		const tropCher = multiply(x(), y(), 'implicit'); // 7 + 1 + 1 = 9  → refusé
-
-		expect(cheapest(ancien, aPeinePlusCher)).toBe(aPeinePlusCher);
-		expect(cheapest(ancien, tropCher)).toBe(ancien);
-	});
-
-	it('à coût égal, le nouveau gagne', () => {
-		const ancien = add(x(), y());
-		const nouveau = add(y(), x());
-
-		expect(cheapest(ancien, nouveau)).toBe(nouveau);
 	});
 });

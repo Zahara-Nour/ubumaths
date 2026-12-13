@@ -3,7 +3,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { computeCost, cheapest } from '../cost';
+import { computeCost } from '../cost';
 import { variable, number, add, multiply, sin, sqrt, divide, func, opposite } from '../../factory';
 
 describe('computeCost', () => {
@@ -71,32 +71,5 @@ describe('computeCost', () => {
 				computeCost(variable('x'))
 			);
 		});
-	});
-});
-
-describe('cheapest', () => {
-	it('should return the simpler expression', () => {
-		const simple = variable('x');
-		const complex = add(variable('x'), number('0'));
-		expect(cheapest(simple, complex)).toBe(simple);
-		expect(cheapest(complex, simple)).toBe(simple);
-	});
-
-	it('accepte un nouveau légèrement plus cher, jusqu’à 20 %', () => {
-		// Le biais porté : `cost(new) <= 1.2 * cost(old)`.
-		const ancien = add(variable('x'), variable('y')); // 3 + 1 + 1 = 5
-		const unPeuPlusCher = sqrt(variable('x')); // 5 + 1 = 6, seuil 6
-		expect(cheapest(ancien, unPeuPlusCher)).toBe(unPeuPlusCher);
-	});
-
-	it('should return the NEW form on tie', () => {
-		// ⚠️ Sémantique portée : `cheapest(ancien, nouveau)` est DIRECTIONNEL et
-		// biaisé vers le nouveau (`cost(new) <= 1.2 * cost(old)`). La version
-		// précédente était symétrique et donnait l'égalité au premier : le nom du
-		// Compute Engine avait voyagé, son contenu non — et elle n'avait aucun
-		// appelant. Détail par détail dans `cost-portage-ce.test.ts`.
-		const ancien = variable('x');
-		const nouveau = variable('y');
-		expect(cheapest(ancien, nouveau)).toBe(nouveau);
 	});
 });

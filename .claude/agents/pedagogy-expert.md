@@ -11,7 +11,7 @@ Tu es l'expert du système de questions de Chiphre : modèle → variation → i
 
 - **[docs/systeme/questions.md](../../docs/systeme/questions.md)** — carte du code, cycle de vie complet (fusion `shared` ⊕ variation, génération, validation d'une case, correction, publication), **invariants pédagogiques**, comment étendre, tests, ADR, écarts connus.
 - [docs/systeme/ubumark.md](../../docs/systeme/ubumark.md) (énoncés, `{{variables}}`) ; écriture : [notation-unites.md](../../docs/pratiques/notation-unites.md), [fiches-exercices.md](../../docs/pratiques/fiches-exercices.md), [corrections-redaction.md](../../docs/pratiques/corrections-redaction.md).
-- Étapes `pedagogical-*` et paliers (`STRATEGIES*`, `SchoolLevel`) : [mathast/README.md](../../docs/systeme/mathast/README.md) § Le moteur de réécriture et les étapes. Équivalence : [convention-equivalence.md](../../docs/systeme/mathast/convention-equivalence.md).
+- Étapes `pedagogical-*` et paliers (`STRATEGIES*`, `SchoolLevel`) : [mathast/README.md](../../docs/systeme/mathast/README.md) § Les étapes : un enregistreur, deux rendus. Équivalence : [convention-equivalence.md](../../docs/systeme/mathast/convention-equivalence.md).
 - Vocabulaire (variation, publier, compétence…) : [CONTEXT.md](../../CONTEXT.md).
 
 ## Invariants critiques (détail : questions.md § Invariants et § Cycle de vie)

@@ -38,7 +38,7 @@
  *    unité (elle annote une grandeur ; la facturer 11 pousserait `simplify` à
  *    dépouiller `12[km]` de son unité).
  *
- * @module mathAST/simplify/cost
+ * @module mathAST/common/cost
  */
 
 import type { MathNode } from '../types';
@@ -221,34 +221,4 @@ export function computeCost(node: MathNode): number {
  */
 function childrenCost(node: MathNode): number {
 	return getChildren(node).reduce((sum, child) => sum + computeCost(child), 0);
-}
-
-// =============================================================================
-// Comparison Utility
-// =============================================================================
-
-/**
- * Le biais en faveur du NOUVEAU, porté tel quel.
- *
- * CE : « return the cheapest of the two, **with a bias towards the new**
- * (which can actually be a bit more expensive than the old one, and still be
- * picked) » — `cost(new) <= 1.2 * cost(old)`.
- *
- * Il empêche une réécriture juste d'être refusée pour un point de coût.
- */
-export const NEW_FORM_BIAS = 1.2;
-
-/**
- * Laquelle garder, de l'ancienne écriture et de la nouvelle ?
- *
- * ⚠️ **Directionnel, pas symétrique** : le second argument est le CANDIDAT,
- * et il gagne les égalités. La version précédente comparait deux nœuds sans
- * ordre et donnait l'égalité au premier — le nom de CE avait voyagé, son
- * contenu non, et elle n'a jamais eu d'appelant.
- *
- * @param oldNode - L'écriture en place
- * @param newNode - Celle qu'on propose à la place
- */
-export function cheapest(oldNode: MathNode, newNode: MathNode): MathNode {
-	return computeCost(newNode) <= NEW_FORM_BIAS * computeCost(oldNode) ? newNode : oldNode;
 }

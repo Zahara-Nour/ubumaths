@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 5 ouverte (`refactor/fusion-moteurs-suppression`)._
+_Mis à jour le 2026-12-13, après #4032 (PR 5 mergée), PR 6 ouverte._
 
-- **État** : PR 5 (suppression du module `simplify/`, § 3.17) relue par Opus, ouverte, `pr:merger` lancé · **Prochaine action** : après le merge, PR 6 validée par David (« je te suis », § 3.17) : supprimer `common/rewriting-engine.ts` (+ tests, `REWRITING.md`, commentaires) et `cheapest` (dans `cost.ts`), corriger l'en-tête `@module` de `common/cost.ts` ; puis clôture (§ 3.13), avec en futurs chantiers : hyperboliques jamais montrées, `timeoutMs` de `rewrite` sans effet sur un calcul synchrone · **En attente de David** : rien · **Pièges en cours** : étapes d'une ligne de session non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) ; `sqrt-denominator` ne traite pas `x/(2√x)` ; `√(x²y²)`, `⁴√(x⁴)` non simplifiés ; `areEquivalent(∛x·∛x, ∛(x²))` faux (main aussi, pas de cas réel) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs-suppression`, `refactor/fusion-moteurs-suppression`
+- **État** : #4032 mergée (module `simplify/` retiré) ; PR 6 (code mort, § 3.18) ouverte, `pr:merger` lancé · **Prochaine action** : après le merge, clôture (§ 3.13 : versement, journal archivé, restes dans `archives.md` § Futurs chantiers : hyperboliques jamais montrées, `timeoutMs` de `rewrite` sans effet sur un calcul synchrone, pièges ci-dessous) · **En attente de David** : rien · **Pièges en cours** : étapes d'une ligne de session non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) ; `sqrt-denominator` ne traite pas `x/(2√x)` ; `√(x²y²)`, `⁴√(x⁴)` non simplifiés ; `areEquivalent(∛x·∛x, ∛(x²))` faux (main aussi, pas de cas réel) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs-code-mort`, `refactor/fusion-moteurs-code-mort`
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -245,8 +245,13 @@ David : « fais une analyse approfondie. il faudrait garder simplify en repli po
 - **Décisions de David** (« je te suis », 2026-12-13) : (1) hyperboliques : rien, point ouvert à la clôture ; (2) `rewriteToFixpoint` et `cheapest` supprimés en PR 6 ; (3) en-tête de `cost.ts` corrigé dans la PR 6. `timeoutMs` → futurs chantiers.
 - **Défauts vus, hors PR** : `timeoutMs` de `rewrite` ne coupe pas un calcul synchrone (`setTimeout`) ; `areEquivalent(∛x·∛x, ∛(x²))` faux sur main ; `.simplifier ∛(−(−8))` → `∛8` (depuis #4013, exotique).
 
+### 3.18 PR 6 : code mort (branche `refactor/fusion-moteurs-code-mort`)
+
+Décisions du § 3.17. Supprimés : `common/rewriting-engine.ts` (`rewriteToFixpoint`), son test, `common/REWRITING.md` ; `cheapest` et `NEW_FORM_BIAS` de `common/cost.ts` (+ leurs tests et l'export de `mathAST/index.ts`). En-tête de `cost.ts` : `@module mathAST/common/cost`. Le reste de `cost.ts` est inchangé. Commentaires et README mathAST mis à jour (section « Les étapes : un enregistreur, deux rendus »).
+
 ## Historique
 
+- **2026-12-13** — #4032 mergée (PR 5) ; PR 6 (code mort) ouverte.
 - **2026-12-13** — PR 5 : module `simplify/` supprimé, revue Opus, PR ouverte.
 - **2026-12-13** — PR 5 validée ; worktree `fusion-moteurs-suppression` créé ; session relancée avant tout code.
 - **2026-12-13** — Worktrees et branche de mesure retirés par David ; PR 5 (suppression de `simplify/`) proposée.
