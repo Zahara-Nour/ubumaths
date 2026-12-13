@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 des contrôles posée._
+_Mis à jour le 2026-12-13, phase 0 des contrôles validée._
 
 - **État** : PR 1 à 5 mergées, migration `20261213135909` en prod. Défauts signalés revus (§ « Défauts signalés ») : le libellé avec `]` n'est pas une fuite ; le lien élève d'un contrôle cité est cassé, mais il est repris par la phase 0 des contrôles (recos validées par David). Phase 0 des contrôles posée (§ « PR 6 (contrôles) — phase 0 »).
-- **Prochaine action** : attendre les réponses de David (Q28–Q33, comportements, question d'accès), puis plan technique et tests rouges.
-- **En attente de David** : la phase 0 des contrôles.
+- **Prochaine action** : PR 6 (contrôles) en cours de code, plan § « PR 6 — plan technique ».
+- **En attente de David** : rien.
 - **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 ; modèle « Blocs (essai) » `b10c0000-…-0000000000e1`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin.
 - **Worktree / branche** : `ubumaths-wt-mon-travail-controles` / `feat/mon-travail-controles`.
 
@@ -336,3 +336,15 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 - Prod : **1 contrôle** publié, **jamais donné** ; aucune citation.
 
 **Questions** (message à David du 2026-12-13) : Q28 contrôle donné à la classe : reste dans « Mon travail » (reco : oui, exception aux fiches et Blocs) ; Q29 ligne qui cite un contrôle déjà donné : une seule carte (reco : oui, celle du contrôle, échéance du contrôle) ; Q30 « fait » (reco : au moins une tentative terminée ; ligne mixte = coche) ; Q31 contrôle cité non donné : « Le donner à la classe » dans l'éditeur, carte élève sans lien (reco : oui, comme les fiches) ; Q32 raccourci « Ajouter au cahier de texte » sur la page du contrôle (reco : oui) ; Q33 publication dans un chapitre (reco : non, pas dans cette PR).
+
+**Validé par David (2026-12-13, « je valide »)** : comportements 1–5 ; Q28 → oui, un contrôle donné à la classe reste dans « Mon travail » ; Q29 → une seule carte, celle du contrôle (échéance du contrôle) ; Q30 → « fait » = au moins une tentative terminée, ligne mixte = coche ; Q31 → « Le donner à la classe » dans l'éditeur, ligne sans lien pour l'élève ; Q32 → raccourci « Ajouter au cahier de texte » ; Q33 → pas de publication dans un chapitre. Question d'accès validée (l'élève apprend si le contrôle cité dans une ligne qu'il voit lui est donné ; le prof lit un nombre de plus par ligne ; personne d'autre).
+
+### PR 6 — plan technique (2026-12-13, choix de Claude dans le cadre validé)
+
+- **Calqué sur les Blocs (PR 4, #3959)** : pas de table de liens, pas de migration prévue ; tout se lit dans le texte de la ligne (`citedAssessments`). La citation `[[assessment:<id de l'évaluation>|…]]` existe déjà (vue `resources` sur `evaluations`).
+- **Donné** à l'élève = une assignation du contrôle à la classe de la ligne ou à son nom (lue sous sa RLS), contrôle publié ou archivé (jamais brouillon). Lien : celui de « Mon travail » (`/automaths/test?assignment=…`, résultats s'il est fini et sans reprise) ; sinon texte + « Pas encore donné par ton professeur ».
+- **Lien réparé** : la route élève statique de `assessment` (`registry.ts`) disparaît (elle était fausse) ; le lecteur ubumark reçoit les liens des contrôles cités par le contexte des liens internes, comme les Blocs.
+- **« Ne fait que citer »** : `assessment` rejoint les types suivis. « Fait » d'un contrôle = au moins une tentative terminée (`test_sessions.completed_at`).
+- **Une seule carte (Q29)** : une ligne qui ne fait que citer des contrôles, tous donnés à l'élève, ne fait pas de carte à part dans « Mon travail » (la carte du contrôle suffit). Une ligne mixte garde sa carte cochable.
+- **Prof** : compte « fait » des lignes automatiques étendu aux contrôles ; éditeur : état de chaque contrôle cité (donné / pas encore donné + « Le donner à la classe » / brouillon → refus) ; API de lecture et `give-assessment` (assignation à la classe par `assignEvaluation`, idempotente).
+- **Raccourci** : « Ajouter au cahier de texte » sur la page du contrôle (séance → ligne → assignation ; échec → retour arrière), comme `journal-add-blockly.ts`.
