@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3932._
+_Mis à jour le 2026-12-13, après `db:migrate`._
 
-- **État** : 21 brouillons en prod ; migration de rangement mergée (#3932), seule en attente en prod ·
-  **Prochaine action** : après `db:migrate` (David), vérifier en prod (21 rangés, 21 tagués, brouillons), relecture
-  dans `/dev/modeles?noeud=1_SPE&statut=draft`, puis `publier-lot` (David), puis fichier des séries ·
-  **En attente de David** : `pnpm db:migrate` depuis le dépôt principal · **Pièges en cours** : 2 brouillons
-  d'angles associés « littéraux » (`174e202b`, `dc4b8d08`) écartés par l1s-3 · **Worktree / branche** : aucun
-  (retirés par `pr:merger`) ; un neuf pour le fichier des séries.
+- **État** : 21 brouillons en prod, rangés et tagués (#3932, migration jouée) · **Prochaine action** : relecture de
+  David dans `/dev/modeles?noeud=1_SPE&statut=draft`, puis `publier-lot` (simulation par moi, `--publier` par David),
+  puis fichier des séries (worktree neuf) · **En attente de David** : la relecture des 21 · **Pièges en cours** :
+  2 brouillons d'angles associés « littéraux » (`174e202b`, `dc4b8d08`) écartés par l1s-3, à nommer à David s'ils
+  apparaissent dans la liste · **Worktree / branche** : aucun.
 
 ---
 
@@ -289,3 +288,5 @@ J2 reste (le choix listé, qui était aussi la recommandation).
   `migration list --linked` avant `db:migrate` ; `lock_timeout` de 5 s sans risque.
 - PR #3932 mergée (CI verte, `pr:merger`), worktree et branche retirés. `migration list --linked` : une seule
   migration en attente, la nôtre.
+- `db:migrate` lancé par David (2026-12-13). Vérifié en prod : migration `20261213001602` jouée ; 21 modèles,
+  21 rangés, 21 tagués, 21 en brouillon.
