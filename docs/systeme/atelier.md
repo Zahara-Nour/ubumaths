@@ -3781,8 +3781,10 @@ puissance ». Jamais deux images identiques de suite ; un × dès qu'un nombre s
 nombre ; chaque image est vérifiée égale à l'entrée (`areEquivalent`) ; la dernière image est la
 réponse, décimaux compris (l'atelier passe sa mise en forme à chaque image). Version résumée : la
 ligne à × fondue dans le calcul qui la suit, sans les « pourquoi ». Pas de « Comment ? » — la
-réponse reste — pour une somme sous une fonction, une racine, dans un exposant ou une fraction
-(`(x+1)(x-1)/(x+2)` se lit `(x+1)·((x-1)/(x+2))`), ni au-delà de 16 produits sur une ligne.
+réponse reste — pour une somme sous une fonction, une racine, dans un exposant ou une fraction qui
+s'y développerait (`√(2(x+1))` ; `(x+1)(x-1)/(x+2)` se lit `(x+1)·((x-1)/(x+2))`), ni au-delà de 16
+produits sur une ligne ; une telle somme qui reste écrite (`(x+1)² + √(x+1)`, `1/(n+1)`) fait un
+terme comme un autre (`isInert`, `expand-steps.ts`, 2026-12-13).
 L'ordre du manuel vit dans `pedagogical-simplify/expand-order.ts` (`orderExpanded`), partagé par
 la réponse et les étapes. Tests : `developper-commande.test.ts`,
 `pedagogical-simplify/__tests__/expand-steps.test.ts`, `expand-explained.test.ts`.

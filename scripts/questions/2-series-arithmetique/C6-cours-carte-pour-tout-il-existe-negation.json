@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation",
+		"point": "2-215"
+	},
+	"title": "Cours : pour tout, il existe, et leur négation",
+	"description": "Carte de cours : pour tout, il existe, contre-exemple, négation de x > a, de « pair », de « pour tout »",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quand une proposition « pour tout $x$, … » est-elle vraie ? Et « il existe $x$ tel que … » ? Comment les nier ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"« **Pour tout** $x$, … » est vraie si elle l'est pour **chaque** $x$ ; elle est fausse dès qu'**un** $x$ la met en défaut : c'est un **contre-exemple**.",
+					"« **Il existe** $x$ tel que … » est vraie dès qu'**un** $x$ convient.",
+					"Négation de $x>a$ : $x\\leqslant a$. Négation de « $n$ est pair » : « $n$ est impair ».",
+					"La négation de « pour tout $x$, P » est « il existe $x$ tel que non P »."
+				]
+			},
+			"hint": "Combien d'exemples faut-il pour chacune ?"
+		}
+	],
+	"testSpecs": []
+}

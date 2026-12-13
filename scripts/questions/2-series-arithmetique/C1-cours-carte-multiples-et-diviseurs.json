@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-236"
+	},
+	"title": "Cours : multiple et diviseur d'un entier, la définition",
+	"description": "Carte de cours : a = kb avec k entier, diviseur, divise, reste nul, ℕ et ℤ, 0 multiple de tout entier, diviseurs par paires",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $a$ et $b$ deux entiers. Que veut dire « $a$ est un multiple de $b$ » ? Comment le dit-on autrement ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$a$ est un **multiple** de $b$ s'il existe un **entier** $k$ tel que $a=kb$. On dit aussi que $b$ est un **diviseur** de $a$, ou que $b$ **divise** $a$.",
+					"Pour $b\\neq0$ : c'est dire que le reste de la division euclidienne de $a$ par $b$ est nul.",
+					"Les entiers naturels forment $\\mathbb{N}=\\{0;1;2;\\ldots\\}$, les entiers relatifs $\\mathbb{Z}=\\{\\ldots;-2;-1;0;1;2;\\ldots\\}$ : $-12=(-3)\\times4$ est un multiple de $4$.",
+					"$0=0\\times b$ : $0$ est un multiple de tout entier.",
+					"Les diviseurs vont par **paires** : $36=4\\times9$, donc $4$ et $9$ sont deux diviseurs de $36$."
+				]
+			},
+			"hint": "Pense à une multiplication par un entier."
+		}
+	],
+	"testSpecs": []
+}
