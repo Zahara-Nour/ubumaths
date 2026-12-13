@@ -1,0 +1,294 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "TCOMP-239"
+	},
+	"title": "Problème : seuil d'une évolution à taux fixe (ln)",
+	"description": "Plus petit n : voiture qui perd t % par an sous un montant, population sous la moitié, produit éliminé à t % par jour sous s % ; coefficient 1 − t/100, ln, sens qui change",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une voiture achetée ${{V}}$ € perd ${{t}}\\,\\%$ de sa valeur chaque année. Au bout de $n$ années, elle vaut $V_n={{V}}\\times\\left(1-\\dfrac{ {{t}} }{100}\\right)^{n}$.\n\nAu bout de combien d'années sa valeur passe-t-elle sous ${{S}}$ € ?\n\n$n=?$",
+			"variables": [
+				{
+					"name": "V",
+					"expression": "15000|20000|25000"
+				},
+				{
+					"name": "t",
+					"expression": "10|15|20"
+				},
+				{
+					"name": "S",
+					"expression": "5000|8000"
+				},
+				{
+					"name": "x",
+					"expression": "eval:ln(S/V)/ln(1-t/100)"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:ln(S/V)/ln(t/100)"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:(1-S/V)*100/t"
+				}
+			],
+			"conditions": [
+				"abs(x-round(x)) > 0.001",
+				"abs(x3-round(x3)) > 0.001",
+				"floor(x3) != floor(x)",
+				"floor(x2) != floor(x)",
+				"floor(x)+1 != floor(x2)+1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(x)+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(x)}}",
+							"message": "Au rang ${{eval:floor(x)}}$, le seuil n'est pas encore franchi : il faut l'entier **suivant**.",
+							"label": "Sans + 1"
+						},
+						{
+							"answer": "{{eval:floor(x2)+1}}",
+							"message": "Baisser de ${{t}}\\,\\%$, c'est multiplier par $1-\\dfrac{ {{t}} }{100}$, pas par $\\dfrac{ {{t}} }{100}$.",
+							"label": "Taux au lieu du coefficient"
+						},
+						{
+							"answer": "{{eval:floor(x3)+1}}",
+							"message": "Les baisses successives se **multiplient** : la valeur n'est pas « départ $-$ $n$ fois la baisse ».",
+							"label": "Évolution additive"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V_n<{{S}}\\iff\\left(1-\\dfrac{ {{t}} }{100}\\right)^{n}<\\dfrac{ {{S}} }{ {{V}} }\\iff n\\ln\\left(1-\\dfrac{ {{t}} }{100}\\right)<\\ln\\dfrac{ {{S}} }{ {{V}} }$.",
+					"$\\ln\\left(1-\\dfrac{ {{t}} }{100}\\right)<0$ : le sens change, $n>\\dfrac{\\ln\\frac{ {{S}} }{ {{V}} }}{\\ln\\left(1-\\frac{ {{t}} }{100}\\right)}\\approx{{eval:round(100*x)/100;a2}}$.",
+					"$n=\\textcolor{{{color:primary.0}}}{ {{eval:floor(x)+1}} }$ années."
+				]
+			},
+			"hint": "Baisser de $t\\,\\%$, c'est multiplier par $1-\\dfrac{t}{100}$ ; applique ensuite $\\ln$."
+		},
+		{
+			"statement": "Une ville de ${{P}}$ habitants perd ${{t}}\\,\\%$ de sa population chaque année.\n\nAu bout de combien d'années sa population passe-t-elle sous la moitié de sa population de départ ?\n\n$n=?$",
+			"variables": [
+				{
+					"name": "P",
+					"expression": "12000|30000|50000"
+				},
+				{
+					"name": "t",
+					"expression": "2..6"
+				},
+				{
+					"name": "x",
+					"expression": "eval:ln(0.5)/ln(1-t/100)"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:ln(0.5)/ln(t/100)"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:50/t"
+				}
+			],
+			"conditions": [
+				"abs(x-round(x)) > 0.001",
+				"abs(x3-round(x3)) > 0.001",
+				"floor(x3) != floor(x)",
+				"floor(x2) != floor(x)",
+				"floor(x)+1 != floor(x2)+1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(x)+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(x)}}",
+							"message": "Au rang ${{eval:floor(x)}}$, le seuil n'est pas encore franchi : il faut l'entier **suivant**.",
+							"label": "Sans + 1"
+						},
+						{
+							"answer": "{{eval:floor(x2)+1}}",
+							"message": "Baisser de ${{t}}\\,\\%$, c'est multiplier par $1-\\dfrac{ {{t}} }{100}$, pas par $\\dfrac{ {{t}} }{100}$.",
+							"label": "Taux au lieu du coefficient"
+						},
+						{
+							"answer": "{{eval:floor(x3)+1}}",
+							"message": "Les baisses successives se **multiplient** : la valeur n'est pas « départ $-$ $n$ fois la baisse ».",
+							"label": "Évolution additive"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $n$ années, la population est ${{P}}\\times\\left(1-\\dfrac{ {{t}} }{100}\\right)^{n}$ ; elle passe sous la moitié quand $\\left(1-\\dfrac{ {{t}} }{100}\\right)^{n}<0{,}5$.",
+					"$n\\ln\\left(1-\\dfrac{ {{t}} }{100}\\right)<\\ln 0{,}5$, et le logarithme est négatif : $n>\\dfrac{\\ln 0{,}5}{\\ln\\left(1-\\frac{ {{t}} }{100}\\right)}\\approx{{eval:round(100*x)/100;a2}}$.",
+					"$n=\\textcolor{{{color:primary.0}}}{ {{eval:floor(x)+1}} }$ années."
+				]
+			},
+			"hint": "Baisser de $t\\,\\%$, c'est multiplier par $1-\\dfrac{t}{100}$ ; applique ensuite $\\ln$."
+		},
+		{
+			"statement": "Chaque jour, l'organisme élimine ${{t}}\\,\\%$ de la quantité d'un produit présente dans le sang.\n\nAu bout de combien de jours reste-t-il moins de ${{s}}\\,\\%$ de la quantité de départ ?\n\n$n=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "15|20|25|30"
+				},
+				{
+					"name": "s",
+					"expression": "1|5|10"
+				},
+				{
+					"name": "x",
+					"expression": "eval:ln(s/100)/ln(1-t/100)"
+				},
+				{
+					"name": "x2",
+					"expression": "eval:ln(s/100)/ln(t/100)"
+				},
+				{
+					"name": "x3",
+					"expression": "eval:(1-s/100)*100/t"
+				}
+			],
+			"conditions": [
+				"abs(x-round(x)) > 0.001",
+				"abs(x3-round(x3)) > 0.001",
+				"floor(x3) != floor(x)",
+				"floor(x2) != floor(x)",
+				"floor(x)+1 != floor(x2)+1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(x)+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(x)}}",
+							"message": "Au rang ${{eval:floor(x)}}$, le seuil n'est pas encore franchi : il faut l'entier **suivant**.",
+							"label": "Sans + 1"
+						},
+						{
+							"answer": "{{eval:floor(x2)+1}}",
+							"message": "Baisser de ${{t}}\\,\\%$, c'est multiplier par $1-\\dfrac{ {{t}} }{100}$, pas par $\\dfrac{ {{t}} }{100}$.",
+							"label": "Taux au lieu du coefficient"
+						},
+						{
+							"answer": "{{eval:floor(x3)+1}}",
+							"message": "Les baisses successives se **multiplient** : la valeur n'est pas « départ $-$ $n$ fois la baisse ».",
+							"label": "Évolution additive"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $n$ jours, il reste la fraction $\\left(1-\\dfrac{ {{t}} }{100}\\right)^{n}$ de la quantité de départ : on veut $\\left(1-\\dfrac{ {{t}} }{100}\\right)^{n}<\\dfrac{ {{s}} }{100}$.",
+					"$n\\ln\\left(1-\\dfrac{ {{t}} }{100}\\right)<\\ln\\dfrac{ {{s}} }{100}$, et le logarithme de gauche est négatif : $n>{{eval:round(100*x)/100;a2}}$ environ.",
+					"$n=\\textcolor{{{color:primary.0}}}{ {{eval:floor(x)+1}} }$ jours."
+				]
+			},
+			"hint": "Baisser de $t\\,\\%$, c'est multiplier par $1-\\dfrac{t}{100}$ ; applique ensuite $\\ln$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Voiture 15 000 €, −10 %, sous 5 000 € : 11",
+			"variationIndex": 0,
+			"variables": {
+				"V": "15000",
+				"t": "10",
+				"S": "5000"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sans + 1",
+			"variationIndex": 0,
+			"variables": {
+				"V": "15000",
+				"t": "10",
+				"S": "5000"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Évolution additive",
+			"variationIndex": 0,
+			"variables": {
+				"V": "15000",
+				"t": "10",
+				"S": "5000"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Population −4 % : 17",
+			"variationIndex": 1,
+			"variables": {
+				"P": "30000",
+				"t": "4"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux au lieu du coefficient",
+			"variationIndex": 1,
+			"variables": {
+				"P": "30000",
+				"t": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Médicament −20 %, moins de 5 % : 14",
+			"variationIndex": 2,
+			"variables": {
+				"t": "20",
+				"s": "5"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Évolution additive",
+			"variationIndex": 2,
+			"variables": {
+				"t": "20",
+				"s": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

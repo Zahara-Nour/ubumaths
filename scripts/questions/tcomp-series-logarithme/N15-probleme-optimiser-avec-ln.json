@@ -1,0 +1,308 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > dérivée",
+		"point": "TCOMP-227"
+	},
+	"title": "Problème : optimiser une fonction avec ln",
+	"description": "Optimiser : bénéfice c ln x − ax + b (max en c/a), coût moyen x − a ln x + b (min en a), rendement c ln(t + 1) − at (max en c/a − 1) ; abscisse et valeur exacte",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une entreprise fabrique $x$ centaines d'objets par jour, avec $x\\in\\left[1\\,;20\\right]$. Son bénéfice, en milliers d'euros, est $B(x)={{c}}\\ln x-{{a}}x{{b;+}}$.\n\nPour quelle production $x_0$ le bénéfice est-il maximal ? Donne la valeur exacte de ce bénéfice maximal.\n\n$x_0=?$\n\n$B(x_0)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "x0",
+					"expression": "3..8"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*x0"
+				},
+				{
+					"name": "b",
+					"expression": "10..40"
+				}
+			],
+			"conditions": ["b != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x0}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{a}} }{ {{c}} }",
+							"message": "$B'(x)=\\dfrac{ {{c}} }{x}-{{a}}$ s'annule quand ${{a}}x={{c}}$ : vérifie le quotient.",
+							"label": "Quotient inversé"
+						},
+						{
+							"answer": "{{eval:-x0}}",
+							"message": "La dérivée de $-{{a}}x$ est $-{{a}}$ : vérifie les signes de $B'(x)$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{c}}",
+							"message": "$\\dfrac{ {{c}} }{x}={{a}}$ donne $x=\\dfrac{ {{c}} }{ {{a}} }$ : n'oublie pas de diviser par ${{a}}$.",
+							"label": "a oublié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}\\ln {{x0}}{{eval:b-c;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\ln {{x0}}-{{c}}",
+							"message": "N'oublie pas la constante ${{b}}$ dans $B(x_0)$.",
+							"label": "Constante oubliée"
+						},
+						{
+							"answer": "0",
+							"message": "$0$ est la valeur de la **dérivée** à l'optimum ; on demande la valeur de la fonction.",
+							"label": "Valeur de la dérivée"
+						},
+						{
+							"answer": "{{c}}\\ln {{x0}}{{b;+}}",
+							"message": "$B(x_0)$ contient aussi $-{{a}}\\times{{x0}}$.",
+							"label": "Terme en x oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B'(x)=\\dfrac{ {{c}} }{x}-{{a}}=\\dfrac{ {{c}}-{{a}}x}{x}$, du signe de ${{c}}-{{a}}x$ car $x>0$ : positive avant ${{x0}}$, négative après.",
+					"Le bénéfice est maximal pour $x_0=\\textcolor{{{color:primary.0}}}{ {{x0}} }$, soit ${{x0}}00$ objets.",
+					"$B({{x0}})={{c}}\\ln {{x0}}-{{eval:a*x0}}{{b;+}}=\\textcolor{{{color:primary.0}}}{{{c}}\\ln {{x0}}{{eval:b-c;+}} }$ milliers d'euros."
+				]
+			},
+			"hint": "Cherche où la dérivée s'annule et change de signe, puis calcule la valeur de la fonction en ce point."
+		},
+		{
+			"statement": "Le coût moyen de fabrication d'un objet, en euros, quand on en fabrique $x$ centaines, est $C(x)=x-{{a}}\\ln x{{b;+}}$, avec $x\\in\\left[1\\,;20\\right]$.\n\nPour quelle production $x_0$ le coût moyen est-il minimal ? Donne la valeur exacte de ce coût minimal.\n\n$x_0=?$\n\n$C(x_0)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "20..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{1}{ {{a}} }",
+							"message": "$C'(x)=1-\\dfrac{ {{a}} }{x}$ s'annule quand $x={{a}}$ : vérifie le quotient.",
+							"label": "Quotient inversé"
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"message": "La dérivée de $-{{a}}\\ln x$ est $-\\dfrac{ {{a}} }{x}$ : vérifie les signes.",
+							"label": "Signe"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a+b}}-{{a}}\\ln {{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}-{{a}}\\ln {{a}}",
+							"message": "N'oublie pas la constante ${{b}}$ dans $C(x_0)$.",
+							"label": "Constante oubliée"
+						},
+						{
+							"answer": "0",
+							"message": "$0$ est la valeur de la **dérivée** à l'optimum ; on demande la valeur de la fonction.",
+							"label": "Valeur de la dérivée"
+						},
+						{
+							"answer": "{{eval:a+b}}+{{a}}\\ln {{a}}",
+							"message": "$C(x)$ contient $-{{a}}\\ln x$ : vérifie le signe.",
+							"label": "Signe"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C'(x)=1-\\dfrac{ {{a}} }{x}=\\dfrac{x-{{a}}}{x}$, du signe de $x-{{a}}$ car $x>0$ : négative avant ${{a}}$, positive après.",
+					"Le coût moyen est minimal pour $x_0=\\textcolor{{{color:primary.0}}}{ {{a}} }$.",
+					"$C({{a}})={{a}}-{{a}}\\ln {{a}}{{b;+}}=\\textcolor{{{color:primary.0}}}{{{eval:a+b}}-{{a}}\\ln {{a}} }$ euros."
+				]
+			},
+			"hint": "Cherche où la dérivée s'annule et change de signe, puis calcule la valeur de la fonction en ce point."
+		},
+		{
+			"statement": "Le rendement d'une parcelle, en quintaux, quand on épand $t$ kilogrammes d'engrais (avec $t\\in\\left[0\\,;20\\right]$), est modélisé par $R(t)={{c}}\\ln(t+1)-{{a}}t$.\n\nPour quelle quantité $t_0$ le rendement est-il maximal ? Donne la valeur exacte de ce rendement maximal.\n\n$t_0=?$\n\n$R(t_0)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "x0",
+					"expression": "3..8"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*x0"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x0-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{x0}}",
+							"message": "$\\dfrac{ {{c}} }{t+1}={{a}}$ donne $t+1={{x0}}$ : il reste à retirer $1$.",
+							"label": "1 non retiré"
+						},
+						{
+							"answer": "{{eval:x0+1}}",
+							"message": "$t+1={{x0}}$ donne $t={{x0}}-1$ : vérifie le signe.",
+							"label": "Signe"
+						},
+						{
+							"answer": "\\dfrac{ {{a}} }{ {{c}} }-1",
+							"message": "$R'(t)=0$ quand ${{a}}(t+1)={{c}}$ : vérifie le quotient.",
+							"label": "Quotient inversé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}\\ln {{x0}}{{eval:-a*(x0-1);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\ln {{eval:x0+1}}{{eval:-a*x0;+}}",
+							"message": "Calcule $R$ en $t_0$, pas en $t_0+1$.",
+							"label": "Mauvais point"
+						},
+						{
+							"answer": "0",
+							"message": "$0$ est la valeur de la **dérivée** à l'optimum ; on demande la valeur de la fonction.",
+							"label": "Valeur de la dérivée"
+						},
+						{
+							"answer": "{{c}}\\ln {{x0}}",
+							"message": "$R(t_0)$ contient aussi $-{{a}}t_0$.",
+							"label": "Terme en t oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$R'(t)=\\dfrac{ {{c}} }{t+1}-{{a}}=\\dfrac{ {{c}}-{{a}}(t+1)}{t+1}$, du signe de ${{c}}-{{a}}(t+1)$ car $t+1>0$ : positive avant ${{eval:x0-1}}$, négative après.",
+					"Le rendement est maximal pour $t_0=\\textcolor{{{color:primary.0}}}{ {{eval:x0-1}} }$ kg.",
+					"$R({{eval:x0-1}})={{c}}\\ln {{x0}}-{{eval:a*(x0-1)}}=\\textcolor{{{color:primary.0}}}{{{c}}\\ln {{x0}}{{eval:-a*(x0-1);+}} }$ quintaux."
+				]
+			},
+			"hint": "Dérive $\\ln(t+1)$ avec $(\\ln u)'=\\dfrac{u'}{u}$, puis cherche où $R'$ change de signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "B = 12 ln x − 3x + 20 : x₀ = 4, 12 ln 4 + 8",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"x0": "4",
+				"c": "12",
+				"b": "20"
+			},
+			"answers": ["4", "12\\ln 4+8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"x0": "4",
+				"c": "12",
+				"b": "20"
+			},
+			"answers": ["\\frac{3}{12}", "12\\ln 4+8"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"x0": "4",
+				"c": "12",
+				"b": "20"
+			},
+			"answers": ["4", "12\\ln 4-12"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "C = x − 5 ln x + 25 : x₀ = 5, 30 − 5 ln 5",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "25"
+			},
+			"answers": ["5", "30-5\\ln 5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "25"
+			},
+			"answers": ["5", "30+5\\ln 5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "R = 10 ln(t+1) − 2t : t₀ = 4, 10 ln 5 − 8",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"x0": "5",
+				"c": "10"
+			},
+			"answers": ["4", "10\\ln 5-8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "1 non retiré",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"x0": "5",
+				"c": "10"
+			},
+			"answers": ["5", "10\\ln 5-8"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

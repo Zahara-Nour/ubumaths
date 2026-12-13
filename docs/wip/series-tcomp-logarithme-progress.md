@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, lot écrit (PR du lot ouverte)._
 
-- **État** : composition validée ; phase 0 du lot écrite (§ « Lot des modèles : phase 0 ») · **Prochaine action** :
-  après la validation, ouvrir le worktree `series-tcomp-logarithme`, écrire les 15 neufs et les erreurs prévues des
-  19 publiés · **En attente de David** : validation de la phase 0 · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun (journal sur `main`) ; page à cocher https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE.
+- **État** : phase 0 validée ; 15 neufs et erreurs prévues de 19 publiés écrits, vérifiés, PR ouverte ·
+  **Prochaine action** : PR mergée → David crée les 15 brouillons et écrit les erreurs prévues en prod (commandes
+  § « Lot écrit ») ; puis migration de rangement · **En attente de David** : les deux écritures en prod, après le
+  merge · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-tcomp-logarithme`,
+  `feat/series-tcomp-logarithme` ; page à cocher https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -166,8 +167,38 @@ lancé par David ; trois erreurs par case sans erreur, rien d'autre ne change :
   v1–v4 (intervalle contraire, crochet, sens non inversé quand a < 0) · `6fe11613`, `7179a3b5` ((c + b)/a, c/a − b,
   (b − c)/a ; signe de l'exposant de 1/e^(cx + d) oublié).
 
+## Lot écrit (2026-12-13)
+
+- Phase 0 validée par David (« je valide »).
+- Générateur `docs/wip/questions/series-tcomp-logarithme.py` → `scripts/questions/tcomp-series-logarithme/` (15
+  modèles). Ordre affiché des étapes à ranger (N7, N10, N14) relu par `ranger-attendus.ts` : `3, 0, 1, 2`.
+- `question:specs` 15/15 importables, sans avertissement ; chaque erreur prévue des problèmes (N9, N11, N15)
+  sondée : elle se déclenche avec son message. Retouche : `{{eval:…;d}}` ôté des messages de N9 (« 0.2 » au lieu
+  de « 0,2 »). Titres absents de la prod (MCP, lecture seule) ; `create-questions` en simulation : 15 à créer.
+- Essai local : 15 brouillons créés en base locale (copie dans le scratchpad) ; aperçus admin (`pnpm voir --chrome`,
+  port 5177) de N3, N9, N15, verso de la carte N3 retourné par un script Playwright (courbes de exp et ln, droite
+  y = x) : 0 erreur de console.
+- Erreurs prévues des 19 publiés : instantané de prod `scripts/questions/tcomp-series-logarithme-publies/`,
+  générateur `docs/wip/questions/series-tcomp-logarithme-erreurs.py` → `scripts/questions/tcomp-series-logarithme-erreurs/`,
+  lot `logarithme-erreurs-tcomp` ajouté à `update-published-questions.ts`. 146 erreurs, une spec chacune ;
+  `question:specs` 19/19 sans avertissement ; contrôle par script : seuls `expectedErrors` et les specs ajoutées
+  changent ; simulation `update-published-questions` contre la prod : 19 cibles, 146 specs neuves rouges sur le
+  contenu actuel (preuves), aucun arrêt.
+- Cases à moins de trois erreurs : une erreur prévue n'est gardée que si elle ne peut égaler la bonne réponse sur
+  aucun tirage (ex. eᵖ × e^q → e^(pq) égale e^(p + q) pour p = q = 2). `1a57c0a4` v3, `6137a555` v1,
+  `e6b429b4` v1 (1 erreur), `7179a3b5` v2, `723779c8` v1, `7f13ca89` v5 cases 4 et 8, `a6b6db45`, `f455700a`,
+  `d3301f2d` v1, `f1963ef2` v1 et v3, `ffd5c051` v1 (une par case), v4 et v5 ; N15 v2 case 1.
+
+Écritures en prod, par David, **après le merge de la PR du lot** (chemins absolus du worktree) :
+
+```bash
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/questions/tcomp-series-logarithme --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/update-published-questions.ts --lot logarithme-erreurs-tcomp --publier
+```
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
 - 2026-12-13 : composition et questions 1 à 5 validées (« je valide ») ; phase 0 du lot à écrire.
 - 2026-12-13 : phase 0 du lot proposée (15 neufs, erreurs prévues de 19 publiés, pas 36).
+- 2026-12-13 : phase 0 validée (« je valide ») ; 15 neufs et erreurs prévues de 19 publiés écrits et vérifiés ; PR du lot.

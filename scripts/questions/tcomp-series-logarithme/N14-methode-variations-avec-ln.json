@@ -1,0 +1,89 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > dérivée",
+		"point": "TCOMP-227"
+	},
+	"title": "Méthode : étudier les variations d'une fonction avec ln (étapes)",
+	"description": "Ranger les étapes : dériver, même dénominateur x, signe du numérateur (x > 0), tableau de variations ; x − a ln x et a ln x − bx",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut étudier les variations de $f(x)=x-4\\ln x$ sur $\\left]0\\,;+\\infty\\right[$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Dériver : $f'(x)=1-\\dfrac{4}{x}$.\n- Réduire au même dénominateur : $f'(x)=\\dfrac{x-4}{x}$.\n- Comme $x>0$, $f'(x)$ a le signe de $x-4$ : négatif sur $\\left]0\\,;4\\right[$, positif sur $\\left]4\\,;+\\infty\\right[$.\n- Dresser le tableau : $f$ décroît sur $\\left]0\\,;4\\right]$, croît sur $\\left[4\\,;+\\infty\\right[$, minimum $f(4)=4-4\\ln 4$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["$f'(x)=\\dfrac{x-4}{x}$ a le signe de $x-4$ : minimum en $4$."]
+			},
+			"hint": "Sur $\\left]0\\,;+\\infty\\right[$, $x>0$ : le signe de $f'(x)$ est celui de son numérateur."
+		},
+		{
+			"statement": "On veut étudier les variations de $f(x)=6\\ln x-2x$ sur $\\left]0\\,;+\\infty\\right[$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Dériver : $f'(x)=\\dfrac{6}{x}-2$.\n- Réduire au même dénominateur : $f'(x)=\\dfrac{6-2x}{x}$.\n- Comme $x>0$, $f'(x)$ a le signe de $6-2x$ : positif sur $\\left]0\\,;3\\right[$, négatif sur $\\left]3\\,;+\\infty\\right[$.\n- Dresser le tableau : $f$ croît sur $\\left]0\\,;3\\right]$, décroît sur $\\left[3\\,;+\\infty\\right[$, maximum $f(3)=6\\ln 3-6$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["$f'(x)=\\dfrac{6-2x}{x}$ a le signe de $6-2x$ : maximum en $3$."]
+			},
+			"hint": "Sur $\\left]0\\,;+\\infty\\right[$, $x>0$ : le signe de $f'(x)$ est celui de son numérateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
