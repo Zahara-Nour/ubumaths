@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, modèles créés en prod._
+_Mis à jour le 2026-12-13, après #3945._
 
-- **État** : 15 modèles `6` en prod (titres recommandés, retenus par David en passant le script) ; répartition
-  des points validée, migration écrite · **Prochaine action** : audit, PR, merge, `db:migrate`, vérif en prod ·
-  **En attente de David** : `db:migrate` après le merge de #3945 · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-sixieme`, `feat/sixieme-points` (journal sur `main`).
+- **État** : 15 modèles `6` en prod ; migration des points mergée (#3945), **pas encore en prod** · **Prochaine
+  action** : après le `db:migrate` de David, vérifier en prod (111 points reliés, 0 sans modèle :
+  11 · 11 · 5 · 4 · 12 · 6 · 6 · 11 · 5 · 12 · 3 · 7 · 5 · 7 · 6), puis `/series-chapitre 6` (ch. 1) ·
+  **En attente de David** : `pnpm db:migrate` (une autre migration attend aussi :
+  `20261213005432_questions_tcomp_continuite_rangement_tags`) · **Pièges en cours** : aucun · **Worktree /
+  branche** : aucun (journal sur `main`).
 
 ---
 
