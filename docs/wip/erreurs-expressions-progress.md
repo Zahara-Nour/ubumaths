@@ -123,8 +123,10 @@ sépare les deux écritures. Exemples pris dans le relevé.
 6. **Un exposant différent** : attendu `−4x⁵`, réponse `−4x⁶` (exposant pas baissé) ; dénominateur
    `(x + 4)²` écrit `x + 4`.
 7. **Quotient renversé** : attendu `fb/(b − f)`, réponse `(b − f)/(fb)`.
-8. **Deux nombres échangés** : attendu `6x + 22`, réponse `22x + 6` ; attendu `45 + 0,25n`, réponse
-   `0,25 + 45n`.
+   **Famille écartée par David le 2026-12-13 : « deux nombres échangés »** (`22x + 6` pour `6x + 22`).
+   6 modèles sur 102, toujours une formule `ax + b` tirée d'un énoncé ou d'un graphique : erreur de
+   lecture, que l'erreur prévue de l'auteur dit mieux (« forfait et prix au km échangés ») ; ailleurs la
+   ressemblance serait un hasard. Elle reste une erreur prévue.
 
 Ce que ces familles ne voient pas : les erreurs propres à une règle (`u′/v′`, `x × x = 2x`, « formule
 de u₁ », exposants multipliés au lieu d'additionnés). Elles restent des **erreurs prévues** écrites par
@@ -147,7 +149,7 @@ Comportements communs proposés (reprise des décisions du § 2) :
 ## 6. Questions à David (posées le 2026-12-13, sans réponse)
 
 1. **Quelles familles d'abord ?** Proposé : les familles 1 à 5 dans une première PR (terme oublié,
-   signes, nombre en facteur), 6 à 8 dans une seconde.
+   signes, nombre en facteur), 6 et 7 dans une seconde.
 2. **La phrase de l'élève nomme-t-elle ce qui manque ?** Pour `64 + 9x²` au lieu de
    `64 + 48x + 9x²` : « Il te manque un terme. Vérifie ton calcul. » ou « Il te manque le terme
    `48x`. » (le corrigé affiche déjà la bonne réponse).
@@ -159,6 +161,7 @@ Comportements communs proposés (reprise des décisions du § 2) :
 
 ## Historique
 
+- **2026-12-13** — David écarte la famille « deux nombres échangés » : 7 familles. Les 4 questions du § 6 restent sans réponse.
 - **2026-12-13** — Worktree créé ; relevé des erreurs prévues (§ 4), familles (§ 5), questions (§ 6).
 - **2026-12-13** — Lot 1 ajouté : outil de lecture des erreurs dans les traces (idée de David, « oui »).
 - **2026-12-13** — Ouverture : état des lieux depuis `type-erreur` et `idees-format` (session d'analyse,
