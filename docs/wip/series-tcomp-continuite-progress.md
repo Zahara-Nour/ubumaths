@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3934._
+_Mis à jour le 2026-12-13, après #3937._
 
-- **État** : outil « variations retenues » mergé (#3934) ; lot de 13 modèles écrit et vérifié, PR du lot ouverte
-  · **Prochaine action** : PR mergée → David crée les brouillons en prod (`create-questions --publier`, chemin
-  absolu du worktree), puis migration de rangement · **En attente de David** : création des brouillons en prod
-  après le merge · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree / branche** :
-  `../ubumaths-wt-series-tcomp-continuite`, `data/series-tcomp-continuite-lot`.
+- **État** : 13 brouillons en prod ; migration de rangement écrite, test rouge puis vert, PR de rangement
+  · **Prochaine action** : PR mergée → David lance `db:migrate` ; puis relecture des brouillons dans
+  `/dev/modeles?noeud=T_COMP&statut=draft` · **En attente de David** : `db:migrate`, puis relecture
+  · **Pièges en cours** : ln n'est vu qu'au ch. 4 · **Worktree / branche** :
+  `../ubumaths-wt-series-tcomp-continuite`, `data/series-tcomp-continuite-rangement`.
 
 ---
 
@@ -170,8 +170,18 @@ PR #3934 mergée : `versLigneSerie` transmet `variations` et `choiceVariations`,
 - Pièges : une case d'intervalle demande `shared.blankDefaults.answerKind: 'intervalles'` (sinon `bad_form` sur
   la bonne réponse) ; messages d'erreurs prévues recopiés tels que `question:specs` les « obtient ».
 
+## Brouillons en prod et rangement (2026-12-13)
+
+- #3937 mergée (lot). David a créé les 13 brouillons en prod (`create-questions --publier`) : ids écrits dans
+  les fichiers, sur la branche `data/series-tcomp-continuite-rangement`.
+- Migration `20261213005432_questions_tcomp_continuite_rangement_tags.sql` (générée par
+  `migration-rangement.ts`) : 13 modèles rangés et tagués. Question d'accès : tranchée en phase 0 (personne ne
+  lit rien de neuf). `migrations-rangement-tags.test.ts` : **rouge sans** la migration (4 échecs, corps remplacé
+  par `select 1`), **vert avec** (525 réussis).
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
 - 2026-12-13 : composition et questions 1 à 3 validées (« oui ») ; phase 0 du lot proposée ; PR d'outil « variations retenues ».
 - 2026-12-13 : #3934 mergée ; phase 0 validée ; 13 modèles écrits, vérifiés, essayés en local ; PR du lot.
+- 2026-12-13 : #3937 mergée ; 13 brouillons créés en prod par David ; migration de rangement, test rouge puis vert.
