@@ -74,7 +74,9 @@ Recommandations suivies (« Je suis tes recos »), consignées dans l'[ADR 0056]
 - Preuves : 64 tests d'intégration `grand-prix-*` verts sans retouche, 36 unitaires grand-prix, 7 unitaires neufs (`class-game`). Doc : `docs/systeme/grand-prix.md` § Le serveur.
 - Non fait : `evaluation-attempts.ts` garde sa propre copie de `cryptoRandomInt` (hors périmètre).
 
-## Phase 0 de la PR 2 (base) — écrite le 2026-12-13, à valider
+## Phase 0 de la PR 2 (base) — validée par David le 2026-12-13
+
+**Tranché par David le 2026-12-13** (« je suis tes recos ») : Q1 rejoindre en cours permis, PV inchangés ; Q2 un élève suffit pour le départ ; Q3 2 s de tolérance après le sablier ; Q4 une seule partie ouverte par classe, tous jeux confondus.
 
 Calquée sur le Grand Prix (`grand_prix_join`, `_start`, `_answer`, `_stop`, `_flag`) : une fonction réservée au serveur par geste, chacune verrouille la ligne de la bataille. Les noms (`czar_battles`…) seront fixés au code.
 

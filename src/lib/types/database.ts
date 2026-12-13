@@ -2787,6 +2787,283 @@ export type Database = {
 					}
 				];
 			};
+			czar_battles: {
+				Row: {
+					class_id: string;
+					created_at: string;
+					duration_seconds: number;
+					ends_at: string | null;
+					finished_at: string | null;
+					hits_per_student: number;
+					hp: number | null;
+					id: string;
+					join_code: string;
+					max_hp: number | null;
+					outcome: string | null;
+					question_count: number;
+					series_id: string | null;
+					started_at: string | null;
+					status: string;
+					teacher_id: string;
+					title: string;
+					wait_seconds: number;
+				};
+				ComputedFields: never;
+				Insert: {
+					class_id: string;
+					created_at?: string;
+					duration_seconds: number;
+					ends_at?: string | null;
+					finished_at?: string | null;
+					hits_per_student: number;
+					hp?: number | null;
+					id?: string;
+					join_code: string;
+					max_hp?: number | null;
+					outcome?: string | null;
+					question_count: number;
+					series_id?: string | null;
+					started_at?: string | null;
+					status?: string;
+					teacher_id: string;
+					title: string;
+					wait_seconds?: number;
+				};
+				Update: {
+					class_id?: string;
+					created_at?: string;
+					duration_seconds?: number;
+					ends_at?: string | null;
+					finished_at?: string | null;
+					hits_per_student?: number;
+					hp?: number | null;
+					id?: string;
+					join_code?: string;
+					max_hp?: number | null;
+					outcome?: string | null;
+					question_count?: number;
+					series_id?: string | null;
+					started_at?: string | null;
+					status?: string;
+					teacher_id?: string;
+					title?: string;
+					wait_seconds?: number;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'czar_battles_class_id_fkey';
+						columns: ['class_id'];
+						isOneToOne: false;
+						referencedRelation: 'classes';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'czar_battles_series_id_fkey';
+						columns: ['series_id'];
+						isOneToOne: false;
+						referencedRelation: 'series';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'czar_battles_teacher_id_fkey';
+						columns: ['teacher_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'czar_battles_teacher_id_fkey';
+						columns: ['teacher_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'czar_battles_teacher_id_fkey';
+						columns: ['teacher_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
+			czar_fighters: {
+				Row: {
+					battle_id: string;
+					hit_count: number;
+					joined_at: string;
+					next_position: number;
+					student_id: string;
+					waiting_until: string | null;
+					wrong_count: number;
+				};
+				ComputedFields: never;
+				Insert: {
+					battle_id: string;
+					hit_count?: number;
+					joined_at?: string;
+					next_position?: number;
+					student_id: string;
+					waiting_until?: string | null;
+					wrong_count?: number;
+				};
+				Update: {
+					battle_id?: string;
+					hit_count?: number;
+					joined_at?: string;
+					next_position?: number;
+					student_id?: string;
+					waiting_until?: string | null;
+					wrong_count?: number;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'czar_fighters_battle_id_fkey';
+						columns: ['battle_id'];
+						isOneToOne: false;
+						referencedRelation: 'czar_battles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'czar_fighters_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'czar_fighters_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'czar_fighters_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
+			czar_flags: {
+				Row: {
+					battle_id: string;
+					created_at: string;
+					question_position: number;
+					student_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					battle_id: string;
+					created_at?: string;
+					question_position: number;
+					student_id: string;
+				};
+				Update: {
+					battle_id?: string;
+					created_at?: string;
+					question_position?: number;
+					student_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'czar_flags_battle_id_fkey';
+						columns: ['battle_id'];
+						isOneToOne: false;
+						referencedRelation: 'czar_battles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'czar_flags_battle_id_question_position_fkey';
+						columns: ['battle_id', 'question_position'];
+						isOneToOne: false;
+						referencedRelation: 'czar_questions';
+						referencedColumns: ['battle_id', 'position'];
+					},
+					{
+						foreignKeyName: 'czar_flags_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'czar_flags_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'czar_flags_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: false;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
+			czar_questions: {
+				Row: {
+					battle_id: string;
+					bug_report_id: string | null;
+					category_key: string;
+					correct_count: number;
+					instance: Json | null;
+					position: number;
+					seed: number;
+					template_id: string;
+					wrong_count: number;
+				};
+				ComputedFields: never;
+				Insert: {
+					battle_id: string;
+					bug_report_id?: string | null;
+					category_key: string;
+					correct_count?: number;
+					instance?: Json | null;
+					position: number;
+					seed: number;
+					template_id: string;
+					wrong_count?: number;
+				};
+				Update: {
+					battle_id?: string;
+					bug_report_id?: string | null;
+					category_key?: string;
+					correct_count?: number;
+					instance?: Json | null;
+					position?: number;
+					seed?: number;
+					template_id?: string;
+					wrong_count?: number;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'czar_questions_battle_id_fkey';
+						columns: ['battle_id'];
+						isOneToOne: false;
+						referencedRelation: 'czar_battles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'czar_questions_bug_report_id_fkey';
+						columns: ['bug_report_id'];
+						isOneToOne: false;
+						referencedRelation: 'bug_reports';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'czar_questions_template_id_fkey';
+						columns: ['template_id'];
+						isOneToOne: false;
+						referencedRelation: 'question_templates';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			daily_game_rewards: {
 				Row: {
 					actual_reward: number;
@@ -16785,6 +17062,54 @@ export type Database = {
 				};
 			};
 			curriculum_point_reference_counts: { Args: { p_point_id: string }; Returns: Json };
+			czar_answer: {
+				Args: { p_battle_id: string; p_correct: boolean; p_position: number; p_student_id: string };
+				Returns: Json;
+			};
+			czar_flag: {
+				Args: {
+					p_battle_id: string;
+					p_context: Json;
+					p_description: string;
+					p_position: number;
+					p_student_id: string;
+					p_title: string;
+				};
+				Returns: Json;
+			};
+			czar_join: { Args: { p_battle_id: string; p_student_id: string }; Returns: Json };
+			czar_lock_settled: {
+				Args: { p_battle_id: string };
+				Returns: {
+					class_id: string;
+					created_at: string;
+					duration_seconds: number;
+					ends_at: string | null;
+					finished_at: string | null;
+					hits_per_student: number;
+					hp: number | null;
+					id: string;
+					join_code: string;
+					max_hp: number | null;
+					outcome: string | null;
+					question_count: number;
+					series_id: string | null;
+					started_at: string | null;
+					status: string;
+					teacher_id: string;
+					title: string;
+					wait_seconds: number;
+				};
+				SetofOptions: {
+					from: '*';
+					to: 'czar_battles';
+					isOneToOne: true;
+					isSetofReturn: false;
+				};
+			};
+			czar_settle: { Args: { p_battle_id: string }; Returns: Json };
+			czar_start: { Args: { p_battle_id: string; p_teacher_id: string }; Returns: Json };
+			czar_stop: { Args: { p_battle_id: string; p_teacher_id: string }; Returns: Json };
 			delete_all_resolved_errors: { Args: Record<PropertyKey, never>; Returns: number };
 			delete_attachment: { Args: { p_attachment_id: string }; Returns: string };
 			delete_user_account: { Args: { p_user_id: string }; Returns: Json };

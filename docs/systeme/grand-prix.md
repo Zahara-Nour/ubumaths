@@ -65,6 +65,10 @@ erreur. Chaque jeu y passe ses erreurs (`GameErrors`) : le Grand Prix lève touj
 | `GET /api/grand-prix/[id]/questions` | prof de la course | Course finie : questions répondues, correction, réussite (justes / fausses, sans nom) ; sinon 409                                                                                                        |
 | `DELETE /api/grand-prix/[id]`        | prof de la course | Abandonne : course effacée, puis annoncée ; les traces restent                                                                                                                                           |
 
+**Une seule partie ouverte par classe, Bataille contre le Czar comprise** (décision de David du
+2026-12-13, ADR 0056) : le trigger `class_game_one_open_per_class` refuse (`23P01`) une course
+quand la classe a une bataille non finie ([base-de-donnees.md](base-de-donnees.md)).
+
 Écritures en service_role par les fonctions `grand_prix_*` (verrou de la course). Chaque réponse
 laisse une trace `skill_attempts` au lieu `grand_prix` et une révision (FSRS), comme les autres
 formes de série ; aucune séance `test_sessions` (réservées aux évaluations ; écart avec la phase 0
