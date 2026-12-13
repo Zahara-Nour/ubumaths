@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-13, après #4006 et les écritures en prod._
 
 - **État** : 15 brouillons en prod, 19 publiés complétés ; migration de rangement écrite et commitée (test vert
-  avec, rouge sans) · **Prochaine action** : avis de `security-auditor` (relancer s'il manque), PR de la migration,
+  avec, rouge sans) · **Prochaine action** : PR de la migration (`security-auditor` : aucun finding),
   merge, `db:migrate` par David, relecture dans `/dev/modeles?noeud=T_COMP&statut=draft` · **En attente de David** :
   rien pour l'instant · **Pièges en cours** : `update-published-questions.ts` modifié par toutes les sessions ·
   **Worktree / branche** : `ubumaths-wt-series-tcomp-logarithme-rangement`, `data/series-tcomp-logarithme-rangement` ;
@@ -204,7 +204,9 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/sc
 - `migration-rangement.ts` : 15 « rangé », aucun refus → `20261213163652_questions_tcomp_logarithme_rangement_tags.sql`.
   `migrations-rangement-tags.test.ts` : vert avec (585 réussis), rouge sans (`select 1` : 4 échecs). Question d'accès :
   personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
-- `security-auditor` : en cours.
+- `security-auditor` : aucun finding ; structure identique à la migration sœur de la Binomiale hors données ; en
+  prod, 15 brouillons sans nœud ni tag, 10 codes de points présents. Avant `db:migrate` : `migration list --linked`,
+  seule 20261213163652 en attente.
 
 ## Journal
 
