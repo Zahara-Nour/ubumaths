@@ -182,3 +182,8 @@ extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l
 - 2026-12-13 : lot écrit (21 neufs, 10 publiés complétés), essai local, PR ouverte.
 - 2026-12-13 : #4000 mergée. Worktree de rangement ouvert sur `origin/main`
   (`data/series-3e-calcul-litteral-rangement`). Création des brouillons et mise à jour des publiés demandées à David.
+- 2026-12-13 : 21 brouillons créés en prod par David (A1 `9282919f` … S1 `59ab65d6`, ids dans les fichiers) ; 10 publiés
+  mis à jour (`calcul-litteral-erreurs-3`, 10/10 relus conformes). Migration de rangement générée
+  (`20261213140902_questions_3_series_calcul_litteral_rangement_tags.sql`) ; `migrations-rangement-tags.test.ts` vert
+  avec (575 passés), rouge sans (5 échecs). `security-auditor` : aucun finding (corps identique à la migration de
+  Thalès, prod lue : 21 brouillons sans nœud ni tag, nœuds et points résolus).
