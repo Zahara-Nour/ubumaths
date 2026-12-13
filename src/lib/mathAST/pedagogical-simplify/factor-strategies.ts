@@ -1,5 +1,5 @@
 /**
- * `factoriser` : des stratégies qui RACONTENT (ADR 0024, lot 2).
+ * `factored` : des stratégies qui RACONTENT (ADR 0024, lot 2).
  *
  * Le noyau (`mathAST/factor/`) trouve, la stratégie raconte. Enchaînement, la
  * suivante si la précédente ne factorise pas :
@@ -101,7 +101,7 @@ export interface FactoriserContext {
 	readonly level: SchoolLevel;
 	/** Stratégies 1 à 3 sur l'expression telle qu'écrite : la passe de motifs du pipeline. */
 	readonly patternStage: (node: MathNode) => Staged;
-	/** L'intention `developper` (stratégie 6). */
+	/** L'intention `expanded` (stratégie 6). */
 	readonly develop: (node: MathNode) => Staged;
 	readonly makeStep: MakeStep;
 }
@@ -151,7 +151,7 @@ interface ProductView {
  * `2x + 3x` devient `5x`.
  *
  * Les facteurs ne sont pas non plus multipliés entre eux : `x²·x³`, `√2·√8`,
- * `1·x` restent écrits (`factoriser` ne calcule pas le produit), sauf deux
+ * `1·x` restent écrits (`factored` ne calcule pas le produit), sauf deux
  * nombres côte à côte (voir plus bas). `tidy` seul ne convient donc pas : il
  * rendrait `x⁵`, `4`, `x` (mesuré, 10 tests du panel de référence rouges).
  */
@@ -171,7 +171,7 @@ export function tidyEachFactor(node: MathNode): MathNode {
 	const right = tidyEachFactor(node.right);
 	// Deux nombres côte à côte ne sont pas une factorisation à préserver : ils
 	// viennent d'une identité qui a rendu un nombre (`2\ln(e)` → `2 × 1`,
-	// `3\ln(e^2)` → `3 × 2`). Aucune règle de `factoriser` ne décompose un
+	// `3\ln(e^2)` → `3 × 2`). Aucune règle de `factored` ne décompose un
 	// entier, donc on peut les calculer sans rien défaire.
 	if (left.type === 'number' && right.type === 'number') {
 		return tidy({ ...node, left, right });
@@ -569,7 +569,7 @@ function factorWithStrategies(
 }
 
 /**
- * L'intention `factoriser` : stratégies 1 à 5, puis 6 en dernier recours.
+ * L'intention `factored` : stratégies 1 à 5, puis 6 en dernier recours.
  * Rend l'entrée (passée par la passe de motifs) si rien ne factorise.
  */
 export function runFactoriserStrategies(node: MathNode, ctx: FactoriserContext): FactoriserOutcome {
@@ -587,7 +587,7 @@ export function runFactoriserStrategies(node: MathNode, ctx: FactoriserContext):
 	const second = factorWithStrategies(developed.result, v, ctx);
 	if (!isFactored(second)) return first;
 	// Le développement tient en UNE étape : les `combine-like-terms` de
-	// `developper` partagent un même contexte figé et répètent la même ligne
+	// `expanded` partagent un même contexte figé et répètent la même ligne
 	const develop = ctx.makeStep('develop-to-factor', node, developed.result, node, developed.result);
 	return { ...second, steps: [develop, ...second.steps] };
 }

@@ -17,15 +17,16 @@ _Ménage du 2026-11-28 : n° 41 et 46 passés au § 4 ; #2914 vérifié dans la 
 
 ## 1. À faire
 
+_2026-12-13 : n° 123 passé au § 4 ; aucun outil à faire._
+
 _2026-12-12 : n° 121 passé au § 4 ; aucun outil à faire._
 
 _2026-12-11 : n° 120 passé au § 4._
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste                                                                                                                                                                                                                                                             | Points                   | Où c'est écrit                                                                                                                                                                                                                          | État    |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| 123 | Compléter une série déjà enregistrée depuis le fichier du chapitre : `creer-series-chapitre.ts` ajoute des modèles (en tête, ou à une place donnée) à une série de Préparation déjà en base, au lieu de signaler l'écart ; écriture en prod par David, simulation d'abord | — (séries, pas un point) | `premiere-spe-progress.md`, `terminale-spe-progress.md`, `terminale-comp-progress.md`, `seconde-progress.md` § « Préparations à revoir » ; décidé par David le 2026-12-13 (le fichier reste la référence, pas de retouche dans l'appli) | à faire |
+| #   | Outil / geste | Points | Où c'est écrit | État |
+| --- | ------------- | ------ | -------------- | ---- |
 
 ## 2. Transformations géométriques
 
@@ -75,6 +76,8 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 2-452, 454, 351 (Q6, `questions-2de` l. 222) ; CP-053, 063-066, 074 ; 6e (« non évaluable », `questions-6` l. 173).
 
 ## 4. Livré (pour mémoire)
+
+Compléter une série de Préparation déjà enregistrée depuis le fichier du chapitre (ancien n° 123 : ajouter les modèles dans ses `items`, en tête ou à une autre place ; `creer-series-chapitre.ts` les écrit, simulation d'abord, « à compléter : + n modèle(s) — … », `--publier` par David ; seuls des ajouts, retrait / ordre / réglage changé seulement signalés, série verrouillée par une évaluation commencée laissée) — #4003, 2026-12-13, lot `completer-serie`.
 
 Étapes de `.simplifier` pour un calcul de nombres (ancien n° 122 : `pedagogical-simplify/number-calculation.ts`, intention `auto`, sans lettre ; quotient de complexes par le conjugué `(3+i)/(2−i)` → `1 + i`, racine chassée d'un dénominateur numérique par la quantité conjuguée `1/(√2−1)` → `1 + √2`, valeurs remarquables de arcsin, arccos, arctan, factorielles et binomiaux `10!/6!` → `10 × 9 × 8 × 7` → `5040`, `binom(10;2)` → `45`, rien de calculé au-delà de `20!` ; note pour `arcsin(2)` et `(1,5)!`) — #3991, 2026-12-13, lot `122`.
 

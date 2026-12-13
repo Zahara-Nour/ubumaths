@@ -2,7 +2,7 @@
  * Atelier — développer une expression
  *
  * Comme `.factoriser`, `.développer` porte une intention de
- * `pedagogical-simplify` (`developper`), sans repli : le cas « rien à
+ * `pedagogical-simplify` (`expanded`), sans repli : le cas « rien à
  * développer » doit se DIRE.
  *
  * Développer, c'est aussi réduire (la consigne scolaire « développer et
@@ -13,7 +13,7 @@
  * corrections d'exercices générées : une intention, une seule rédaction
  * (décision de David du 2026-10-14, option B). Les étapes (section E de la
  * phase 0 `atelier-developper-phase0.md`) partent de l'expression écrite et
- * finissent sur la réponse de la ligne ; la trace de l'intention `developper`
+ * finissent sur la réponse de la ligne ; la trace de l'intention `expanded`
  * n'est pas montrée. Ce que la rédaction ne sait pas expliquer n'a pas
  * d'étapes ; la réponse reste. Ici, ce qui est propre à l'atelier : les refus,
  * les messages, le plafond de termes, le mode décimal.

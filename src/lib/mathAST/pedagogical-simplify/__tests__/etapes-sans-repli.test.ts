@@ -14,14 +14,14 @@
 import { describe, it, expect } from 'vitest';
 import { parseLatex } from '../../parser';
 import { toLatex } from '../../latex-generator';
-import { createStepFactory, generatePedagogicalSimplifySteps } from '../pipeline';
+import { createStepFactory, rewrite } from '../pipeline';
 import { cancelNonVanishingQuotients } from '../nonzero-quotient';
 import { simplifiedKeepingDomain } from '../keep-domain';
 import { simplifyWithCondition } from '../under-condition';
 
 function engine(latex: string, sameDenominator = false) {
-	return generatePedagogicalSimplifySteps(parseLatex(latex), {
-		intent: 'auto',
+	return rewrite(parseLatex(latex), {
+		toward: 'cleanest',
 		schoolLevel: 'lycee',
 		sameDenominator
 	});

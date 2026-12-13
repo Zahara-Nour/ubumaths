@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, fichier des séries prêt._
+_Mis à jour le 2026-12-13, après #4004 : chantier clos, journal archivé._
 
-- **État** : 14 modèles publiés ; fichier des 20 séries prêt sur `feat/series-6e-operations-fichier` (simulation
-  prod 0 refus, essai local vu) · **Prochaine action** : vérifier en prod (20 séries, rattachements, notions), commiter
-  le fichier avec ses ids, PR, merge, cocher le chapitre dans `sixieme-progress.md`, archiver le journal · **En
-  attente de David** : `creer-series-chapitre.ts --publier` sur le fichier du worktree (chemins absolus) · **Pièges
-  en cours** : 0 chapitre de classe lié (aucune publication tant
-  qu'une classe n'est pas liée) · **Worktree / branche** : `../ubumaths-wt-series-6e-operations-fichier` (`feat/series-6e-operations-fichier`).
+- **État** : clos : 14 modèles neufs publiés, 35 modèles complétés d'erreurs prévues (195), 20 séries écrites en prod
+  (#3997, #3998, #4004) · **Prochaine action** : aucune (chapitre suivant : `/series-chapitre 6`, ch. 3) · **En
+  attente de David** : rien · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant qu'une classe
+  n'est pas liée) ; 4aa51892, n = 3 : deux erreurs prévues donnent la même réponse · **Worktree / branche** : aucun.
 
 ---
 
@@ -56,7 +54,7 @@ befab91c (programme), 51c8a618, 5ae38a8a (choix).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
 
-Données : [`questions/series-6e-operations-composition.py`](questions/series-6e-operations-composition.py) (séries,
+Données : [`questions/series-6e-operations-composition.py`](../../wip/questions/series-6e-operations-composition.py) (séries,
 modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/JHe3rarEwknT8qyYSXXWCt (capacité `db`).
 
@@ -289,3 +287,4 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) 
 - 2026-12-13 : erreurs prévues des 35 repris écrites (195), PR #3997 mergée ; `db:migrate` passé, rangement vérifié en prod.
 - 2026-12-13 : erreurs prévues écrites en prod par David et vérifiées (35 modèles, 222 erreurs).
 - 2026-12-13 : 14 modèles publiés par David ; fichier des séries généré, simulation prod 0 refus, essai local vu ; écriture en prod demandée à David.
+- 2026-12-13 : 20 séries écrites en prod par David et vérifiées ; journal d'année coché ; #4004 mergée, chantier clos, journal archivé.

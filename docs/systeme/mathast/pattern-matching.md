@@ -249,9 +249,9 @@ Les formules somme → produit (`sin a + sin b`, `cosh a − cosh b`…, `trigFa
 `hypFactorizationRules`) et les agrégats `allTrigRules` / `allHyperbolicRules` ont été supprimés
 avec `transform/`, leur seul lecteur (ADR 0024, lot 3b). Seuls `trigSimplifyRules` et
 `hypSimplifyRules` (et, par eux, les familles pythagoriciennes et quotients), et depuis le
-2026-10-23 `trigNegativeAngleRules` et `trigPeriodicRules` (`reduire` et `auto`), et depuis le
+2026-10-23 `trigNegativeAngleRules` et `trigPeriodicRules` (`reduced` et `cleanest`), et depuis le
 2026-10-27 `trigRemarkableStepRules` (les trois dans `TRIG_REDUCTION_RULES`, `intent-rules.ts`), et depuis
-le 2026-12-01 `cotTimesSinRule` (`cot(a)·sin(a) → cos(a)`, `reduire` et `auto` seulement, L64), ont un
+le 2026-12-01 `cotTimesSinRule` (`cot(a)·sin(a) → cos(a)`, `reduced` et `cleanest` seulement, L64), ont un
 appelant ; les autres familles trigonométriques et hyperboliques n'en ont plus aucun hors de
 leur fichier (seul un test lit `trigPythagoreanRules`).
 
@@ -263,14 +263,14 @@ leur fichier (seul un test lit `trigPythagoreanRules`).
   2026-10-23 : elles factorisaient quand c'était moins cher (`x²+2x+1 → (x+1)²`), et
   `simplify` ne factorise jamais (ADR 0007, simplify-carte § 33).
 - `pedagogical-simplify` (`intent-rules.ts`, `selectRulesForIntent`) : un mélange par
-  intention — `factoriser` = `commonFactorRules` + `factoriserIdentityRules` (les règles de
+  intention — `factored` = `commonFactorRules` + `factoriserIdentityRules` (les règles de
   `algebraicFactoringRules`, les quatre numériques relues par coefficients et rangées dans
   l'ordre du noyau : `pedagogical-simplify/pedagogical-rules/polynomial-identities.ts`, ADR 0024)
   - identités, puis `commonContentFactorRules` (appliquées par le pipeline aux sommes
     maximales), puis les stratégies de `factor-strategies.ts` ;
-    `developper` = aucune règle : `expand` (`expand.ts`) répond avant toute boucle ;
-    `reduire` = `auto` = identités (dont `expFunctionRules`) + parité et période trig +
-    `absReduceRules` + `powerRules` + `sqrtRules`, puis `tidy` raconté ; `auto` y ajoute les
+    `expanded` = aucune règle : `expand` (`expand.ts`) répond avant toute boucle ;
+    `reduced` = `cleanest` = identités (dont `expFunctionRules`) + parité et période trig +
+    `absReduceRules` + `powerRules` + `sqrtRules`, puis `tidy` raconté ; `cleanest` y ajoute les
     fractions de polynômes et le développement s'il est plus court
     (`pedagogical-simplify/reduce-steps.ts`), jamais de factorisation. Les identités (trig,
     log/exp, abs, hyperboliques) sont coupées selon le niveau scolaire.

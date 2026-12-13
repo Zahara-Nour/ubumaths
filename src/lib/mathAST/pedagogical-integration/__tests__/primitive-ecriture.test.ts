@@ -352,7 +352,7 @@ describe('« On simplifie » : une explication vraie même quand on ne fait que 
  * Décision de David du 2026-10-11 (journal moteur-factorisation §9) : quand
  * TOUS les termes de la primitive portent la même exponentielle e^{u},
  * « On simplifie » développe, puis met e^{u} en facteur, par les stratégies de
- * `factoriser` (pedagogical-simplify). Sans exponentielle commune : forme
+ * `factored` (pedagogical-simplify). Sans exponentielle commune : forme
  * développée et rangée, comme avant.
  */
 const EXP_FACTOR_CASES: readonly Case[] = [
