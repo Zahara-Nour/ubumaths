@@ -1,6 +1,7 @@
 {
+	"id": "8f161127-8a8a-4cb9-b2ae-6b11f629b17e",
 	"rangement": {
-		"noeud": "Logique > Raisonnements",
+		"noeud": "Logique > Raisonnements > contre-exemple",
 		"point": "2-212"
 	},
 	"title": "Méthode : contre-exemple, exemple, disjonction des cas ou démonstration générale",
