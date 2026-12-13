@@ -2,13 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, à l’ouverture de la PR._
+_Mis à jour le 2026-12-13, après #3964._
 
-- **État** : générateurs corrigés, JSON régénérés, deux migrations de contenu (21 + 11 modèles) vertes au test d'intégration ; PR ouverte.
-- **Prochaine action** : CI verte → merge → `db:migrate` depuis `main` (migration list --linked avant) → vérifier en prod qu'aucun modèle ne garde `\'` → barrer V282, clore le lot.
-- **En attente de David** : rien.
-- **Pièges en cours** : les JSON régénérés doivent passer par `pnpm format` (sinon diff de mise en forme sur 40 fichiers).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-modeles-apostrophes` · `fix/ecarts-modeles-apostrophes`.
+- **État** : #3964 mergée (générateurs corrigés, 2 migrations de contenu, 21 + 11 modèles). Audit
+  sans finding bloquant ; rejeu des 40 modèles avec le code de `origin/production` : tous
+  importables. Seules ces 2 migrations sont en attente en prod (`migration list --linked`).
+- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal ; vérifier qu'aucun « absent,
+  saute » n'apparaît et qu'aucun modèle ne garde `\'` ; barrer V282 ; clore le lot.
+- **En attente de David** : autoriser `pnpm db:migrate` (bloqué par la vérification automatique).
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : retirés par `pr:merger`.
 
 ## Journal
 
