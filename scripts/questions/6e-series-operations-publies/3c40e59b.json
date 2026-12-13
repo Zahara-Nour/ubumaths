@@ -1,0 +1,151 @@
+{
+	"id": "3c40e59b-cde5-4eab-85b5-f8bd0f91ed80",
+	"title": "Calculer un produit",
+	"description": "Un entier par un décimal inférieur à $1$",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"statement": "Calcule.\n\n$${{expression1}}$$",
+		"conditions": ["mod(a*b,10)!=0"]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "0.b"
+				},
+				{
+					"name": "expression1",
+					"expression": "a*c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\times {{b}}={{eval:a*b}}$ donc ${{a}}\\times 0{,}\\textcolor{{{color:primary.0}}}{{{b}}}={{solution}}$ ($\\textcolor{{{color:primary.0}}}{1\\text{ décimale}} $)."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "{{eval:b/100;d}}"
+				},
+				{
+					"name": "expression1",
+					"expression": "a*c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\times {{b}}={{eval:a*b}}$ donc ${{a}}\\times 0{,}\\textcolor{{{color:primary.0}}}{0{{b}}}={{solution}}$ ($\\textcolor{{{color:primary.0}}}{2\\text{ décimales}} $)."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["6{,}3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "7 × 0,9 = 6,3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6.3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "6.3 au point",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}63"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "7 × 0,09 = 0,63",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0.63"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "0.63 au point",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["6{,}3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "mauvais nombre de décimales : 6,3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "virgule oubliée : 63",
+			"variationIndex": 0
+		}
+	]
+}

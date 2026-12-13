@@ -1,0 +1,254 @@
+{
+	"id": "6b62535b-3849-4751-8107-59e558169d85",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "6-119"
+	},
+	"title": "Méthode : choisir le calcul qui donne un ordre de grandeur",
+	"description": "Choix de la démarche : remplacer 38,7 × 5,2 par 40 × 5, 38,7 + 5,2 par 40 + 5 (nombres tirés ; pièges : mauvais arrondi, virgules oubliées, nombre gardé, opération changée)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour contrôler le résultat de ${{x}}\\times{{y}}$ par un ordre de grandeur, par quel calcul le remplacer ?\n\n```choix\n- ${{eval:10*m}}\\times{{c}}$\n- ${{eval:10*m-10}}\\times{{c}}$\n- ${{X}}\\times{{Y}}$\n- ${{eval:10*m-k}}\\times{{y}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "X",
+					"expression": "eval:100*m-10*k+b"
+				},
+				{
+					"name": "Y",
+					"expression": "eval:10*c+d"
+				},
+				{
+					"name": "x",
+					"expression": "eval:X/10;d"
+				},
+				{
+					"name": "y",
+					"expression": "eval:Y/10;d"
+				},
+				{
+					"name": "P",
+					"expression": "eval:X*Y"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{x}}$ est proche de ${{eval:10*m}}$ et ${{y}}$ est proche de ${{c}}$.",
+					"Ordre de grandeur : $\\textcolor{{{color:primary.0}}}{{{eval:10*m}}\\times{{c}}}={{eval:10*m*c}}$. ${{X}}\\times{{Y}}$ oublie les virgules ; ${{eval:10*m-k}}\\times{{y}}$ reste difficile à calculer de tête."
+				]
+			},
+			"hint": "Remplace chaque nombre par un nombre rond proche, facile à calculer de tête."
+		},
+		{
+			"statement": "Pour contrôler le résultat de ${{x}}+{{y}}$ par un ordre de grandeur, par quel calcul le remplacer ?\n\n```choix\n- ${{eval:10*m}}+{{c}}$\n- ${{eval:10*m-10}}+{{c}}$\n- ${{X}}+{{Y}}$\n- ${{eval:10*m}}\\times{{c}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "X",
+					"expression": "eval:100*m-10*k+b"
+				},
+				{
+					"name": "Y",
+					"expression": "eval:10*c+d"
+				},
+				{
+					"name": "x",
+					"expression": "eval:X/10;d"
+				},
+				{
+					"name": "y",
+					"expression": "eval:Y/10;d"
+				},
+				{
+					"name": "P",
+					"expression": "eval:X*Y"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{x}}$ est proche de ${{eval:10*m}}$ et ${{y}}$ est proche de ${{c}}$.",
+					"Ordre de grandeur : $\\textcolor{{{color:primary.0}}}{{{eval:10*m}}+{{c}}}={{eval:10*m+c}}$. On garde l'opération : une somme reste une somme."
+				]
+			},
+			"hint": "Remplace chaque nombre par un nombre rond proche, facile à calculer de tête."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "40 × 5",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 30 × 5",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans virgules",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas arrondi",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "40 + 5",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 30 + 5",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans virgules",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : opération changée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,254 @@
+{
+	"id": "33305f4f-7e84-4cdc-a8a5-7f054dc1e83b",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "6-119"
+	},
+	"title": "Méthode : juger un résultat avec un ordre de grandeur",
+	"description": "Choix : juger 38,7 × 5,2 = 20,124 (faux) ou 201,24 (vraisemblable) avec l'ordre de grandeur 40 × 5 (nombres tirés)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Léo calcule ${{x}}\\times{{y}}$ et trouve ${{eval:P/1000;d}}$. Que penser de son résultat ?\n\n```choix\n- Il est faux : le produit est proche de ${{eval:10*m}}\\times{{c}}={{eval:10*m*c}}$\n- Il est juste : il a bien $3$ chiffres après la virgule\n- Il est juste : les chiffres sont les bons\n- On ne peut pas savoir sans poser la multiplication\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "X",
+					"expression": "eval:100*m-10*k+b"
+				},
+				{
+					"name": "Y",
+					"expression": "eval:10*c+d"
+				},
+				{
+					"name": "x",
+					"expression": "eval:X/10;d"
+				},
+				{
+					"name": "y",
+					"expression": "eval:Y/10;d"
+				},
+				{
+					"name": "P",
+					"expression": "eval:X*Y"
+				}
+			],
+			"conditions": ["mod(P,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ordre de grandeur : ${{x}}\\approx{{eval:10*m}}$ et ${{y}}\\approx{{c}}$, donc le produit est proche de ${{eval:10*m*c}}$.",
+					"${{eval:P/1000;d}}$ en est très loin : la virgule est mal placée. En fait ${{x}}\\times{{y}}=\\textcolor{{{color:primary.0}}}{{{eval:P/100;d}}}$ ($1+1=2$ chiffres après la virgule)."
+				]
+			},
+			"hint": "Remplace chaque nombre par un nombre rond proche, facile à calculer de tête."
+		},
+		{
+			"statement": "Léo calcule ${{x}}\\times{{y}}$ et trouve ${{eval:P/100;d}}$. Que penser de son résultat ?\n\n```choix\n- Il est vraisemblable : le produit est proche de ${{eval:10*m}}\\times{{c}}={{eval:10*m*c}}$\n- Il est faux : un produit de décimaux est plus petit que ses facteurs\n- Il est faux : il devrait avoir $3$ chiffres après la virgule\n- On ne peut pas savoir sans poser la multiplication\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "X",
+					"expression": "eval:100*m-10*k+b"
+				},
+				{
+					"name": "Y",
+					"expression": "eval:10*c+d"
+				},
+				{
+					"name": "x",
+					"expression": "eval:X/10;d"
+				},
+				{
+					"name": "y",
+					"expression": "eval:Y/10;d"
+				},
+				{
+					"name": "P",
+					"expression": "eval:X*Y"
+				}
+			],
+			"conditions": ["mod(P,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ordre de grandeur : ${{x}}\\approx{{eval:10*m}}$ et ${{y}}\\approx{{c}}$, donc le produit est proche de ${{eval:10*m*c}}$.",
+					"${{eval:P/100;d}}$ en est proche : le résultat est $\\textcolor{{{color:primary.0}}}{\\text{vraisemblable}}$. Il a bien $1+1=2$ chiffres après la virgule."
+				]
+			},
+			"hint": "Remplace chaque nombre par un nombre rond proche, facile à calculer de tête."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "faux, ordre de grandeur",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 3 décimales",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bons chiffres",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible à savoir",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "vraisemblable",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : plus petit",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3 décimales",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible à savoir",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"k": "2",
+				"b": "7",
+				"c": "5",
+				"d": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

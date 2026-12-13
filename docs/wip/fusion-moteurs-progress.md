@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-13, après #3990._
 
-- **État** : PR 1 (#3978) et PR 2 (#3990) mergées : `simplify()` ne sert plus qu'au repli de `.simplifier` (`under-condition.ts`, `conduite/line.ts`) ; les calculs internes passent par `reduced` / `reducedUnderCondition` / `canonicalForm` (§ 3.10) · **Prochaine action** : le renommage `rewrite(node, { toward })` (§ 2.3), phase 0 d'abord (comportements, découpage) ; worktree à recréer · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe aussi un facteur négatif (`.simplifier ln(2·(−3))` → `ln(−3) + ln 2`) ; Taylor de `√(ax)` en 1 moins réduit qu'avant (§ 3.10) · **Worktree / branche** : aucun
+- **État** : PR 1 (#3978) et PR 2 (#3990) mergées : `simplify()` ne sert plus qu'au repli de `.simplifier` (`under-condition.ts`, `conduite/line.ts`) ; les calculs internes passent par `reduced` / `reducedUnderCondition` / `canonicalForm` (§ 3.10) · **Prochaine action** : renommage `rewrite(node, { toward })`, phase 0 écrite (§ 3.11) ; worktree à recréer après validation · **En attente de David** : Q-C, Q-D, Q-E et découpage (§ 3.11) · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe aussi un facteur négatif (`.simplifier ln(2·(−3))` → `ln(−3) + ln 2`) ; Taylor de `√(ax)` en 1 moins réduit qu'avant (§ 3.10) · **Worktree / branche** : aucun
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -158,8 +158,32 @@ Mise en œuvre (`without-steps.ts`) : résultat fait seulement de nombres, π, e
 - **Taylor sous condition** : comme `simplify()` avant, pas une garantie pour toutes les valeurs du paramètre (`ax/a` → `1`, même pour a = 0) ; la dérivée n'est vérifiée qu'au centre, pour une valeur d'essai.
 - `simplify()` ne sert plus qu'au repli de `.simplifier` (`under-condition.ts`, `conduite/line.ts`).
 
+### 3.11 Phase 0 du renommage `rewrite(node, { toward })` (2026-12-13)
+
+Relevé :
+
+- L'entrée du moteur pédagogique est `generatePedagogicalSimplifySteps(node, { intent, schoolLevel, … })` (`pedagogical-simplify/pipeline.ts`) : 13 fichiers l'appellent hors tests, 20 fichiers de tests.
+- Intentions `SimplifyIntent = 'factoriser' | 'developper' | 'reduire' | 'auto'` : 21 fichiers hors tests, 17 de tests ; aussi dans le schéma des modèles (`template-schema.ts:300` et `:601`, `generatedSteps.intent`). **Prod lue le 2026-12-13 : 0 modèle sur 3 657 porte une intention** (1 seul a `generatedSteps`) ; rien dans `data/` ni les migrations.
+- **Collision** : `rewrite(node, config)` existe déjà, c'est le moteur de règles bas niveau (`common/rewriting-engine.ts`, lu par `normalize.ts`, `simplify.ts`, `common/index.ts`).
+- `simplify()` sert encore à 3 endroits : la valeur d'un calcul de nombres (`number-calculation.ts:420`) et le bouton « Simplifier pour … » (`under-condition.ts:298`, `conduite/line.ts:2210`).
+
+Comportements proposés :
+
+- **Nominal** : renommage seul, aucun changement à l'écran. `.simplifier`, `.développer`, `.factoriser` et les corrections générées rendent exactement la même chose. Preuve : tests inchangés sauf les noms, et le panel (`pnpm math`) identique avant et après.
+- **Limite** : l'ancien nom disparaît, sans alias. Les types trouvent les oublis.
+- **Erreur** : aucune nouvelle.
+
+Questions à David :
+
+- **Q-C, le nom déjà pris** : `rewrite` est déjà le moteur bas niveau. Proposé : le renommer `rewriteToFixpoint` (4 fichiers) et donner `rewrite` à l'entrée, comme l'ADR. Autre choix : appeler l'entrée autrement (`rewriteToward`).
+- **Q-D, les noms d'intention** : proposé, `reduire` → `reduced`, `developper` → `expanded`, `factoriser` → `factored`, `auto` → `cleanest`, partout, schéma des modèles compris (aucun modèle en prod ne les porte). Autre choix : garder le français dans le schéma et traduire à l'entrée.
+- **Q-E, `simplify()`** : proposé, ne pas y toucher dans cette PR (renommage seul) ; son retrait (les 3 usages ci-dessus) serait une étape à part, avec son relevé.
+
+Découpage proposé : **une PR** `refactor/fusion-moteurs-rewrite` : moteur bas niveau renommé, entrée `rewrite(node, { toward, schoolLevel, … })`, 13 appelants et 20 fichiers de tests, valeurs d'intention, doc (README mathAST, statut de l'ADR 0007). Revue : `code-reviewer` en `model: opus` (gros diff).
+
 ## Historique
 
+- **2026-12-13** — Phase 0 du renommage (§ 3.11) : relevé, prod lue (aucune intention stockée), questions Q-C, Q-D, Q-E.
 - **2026-12-13** — Ouverture : état des lieux depuis l'ADR 0007 (session d'analyse, aucun code). Les trois bugs de septembre rejoués et corrigés.
 - **2026-12-13** — Worktree recréé ; phase 0 : relevé du repli (39 changements d'affichage sur 6 068 entrées), 9 appelants classés par but, questions Q-A et Q-B posées.
 - **2026-12-13** — #3990 mergée (PR 2 ; CI : tests de scripts rouges sans lien, `docs-a-reverifier` corrigé par #3992).

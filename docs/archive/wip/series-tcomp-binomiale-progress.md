@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3986 ; fichier des séries prêt._
+_Mis à jour le 2026-12-13, après #3995 — chantier clos._
 
-- **État** : rangement appliqué en prod ; relecture validée (« je valide ») ; 12 modèles publiés ; fichier des séries
-  `scripts/series/chapitres/T_COMP-binomiale.json` écrit (34 séries, 293 questions), simulé contre la prod (34
-  prêtes), essayé en local · **Prochaine action** : après l'écriture de David, vérifier en prod, commiter les ids, PR,
-  cocher le chapitre dans `terminale-comp-progress.md` · **En attente de David** : `creer-series-chapitre --publier`
-  (chemins absolus du worktree) · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-series-tcomp-binomiale`, `data/series-tcomp-binomiale-fichier`.
+- **État** : clos. 34 séries écrites en prod et rattachées au modèle de chapitre (#3995) ; 12 modèles neufs publiés ;
+  erreurs prévues sur 44 publiés ; T45 inscrit au registre · **Prochaine action** : aucune (chapitre suivant :
+  `/series-chapitre T_COMP`) · **En attente de David** : rien · **Pièges en cours** : aucun ; ceux du chapitre sont
+  versés au skill `series-chapitre` · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -44,7 +42,7 @@ case — à compléter dans le lot (règle du 2026-12-13) : bd9b293f ef34cc66 4c
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
 
-Données : [`questions/series-tcomp-binomiale-composition.py`](questions/series-tcomp-binomiale-composition.py)
+Données : [`questions/series-tcomp-binomiale-composition.py`](../../wip/questions/series-tcomp-binomiale-composition.py)
 (33 séries + 1 de Préparation, modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher,
 une fiche par modèle rangée par série : https://claude.ai/artifact/HYtvsTREg3qDBaQKWTFNxK (capacité `db`).
 
@@ -220,6 +218,10 @@ ne se prévoit est nommée dans le journal.
   `source_id`. 33 enregistrées, rattachées, publiées ; relance : 0 écriture. `pnpm voir` côté prof : Préparation
   dans sa section, trois parties, groupes, bilan en fin de partie, 0 erreur de console.
 
+- Écriture en prod par David (`--publier`) : 34 enregistrées, 34 rattachées, 0 publication (aucun chapitre lié).
+  Vérifié en prod : 34 séries, 1 en Préparation, aucune sans notion ni partie, 180 lignes et 293 questions (comme
+  le fichier), variations retenues sur 19 séries. #3995 mergée (ids des séries).
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
@@ -228,3 +230,4 @@ ne se prévoit est nommée dans le journal.
 - 2026-12-13 : erreurs prévues des 44 publiés écrites et vérifiées ; #3971 mergée ; écritures en prod demandées à David.
 - 2026-12-13 : brouillons et erreurs prévues écrits en prod par David ; #3986 (rangement) mergée ; `db:migrate` en attente de David.
 - 2026-12-13 : publication des 12 (David) ; fichier des séries écrit, simulé, essayé en local ; écriture en prod demandée à David.
+- 2026-12-13 : séries écrites en prod par David, vérifiées ; #3995 mergée ; chapitre coché dans `terminale-comp-progress.md` ; pièges versés au skill ; journal archivé.

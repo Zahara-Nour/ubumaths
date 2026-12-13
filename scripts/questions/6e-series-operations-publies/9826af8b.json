@@ -1,0 +1,163 @@
+{
+	"id": "9826af8b-0ba0-4c43-b9ed-dd6ccf552723",
+	"title": "Calculer astucieusement un produit",
+	"description": "Utiliser $2$ facteurs dont le produit est $10$ (avec $0.5$)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 15,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "3..19"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}"
+				}
+			],
+			"statement": "Calcule de manière astucieuse.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "20*{{eval:2*a}}*0.5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{20} \\times {{eval:2*a}} \\times \\textcolor{{{color:primary.0}}}{0.5} \t\t\t\t\t\t\t\t&= \\textcolor{{{color:primary.0}}}{10} \\times {{eval:2*a}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}"
+				}
+			],
+			"statement": "Calcule de manière astucieuse.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "0.5*{{eval:2*a}}*20"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{0.5} \\times {{eval:2*a}} \\times \\textcolor{{{color:primary.0}}}{20} \t\t\t\t\t\t\t\t&= \\textcolor{{{color:primary.0}}}{10} \\times {{eval:2*a}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression3}}}}"
+				}
+			],
+			"statement": "Calcule de manière astucieuse.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "{{eval:2*a}}*0.5*20"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t{{eval:2*a}} \\times \\textcolor{{{color:primary.0}}}{20} \\times \\textcolor{{{color:primary.0}}}{0.5} \t\t\t\t\t\t\t\t&= {{eval:2*a}} \\times \\textcolor{{{color:primary.0}}}{10} \\\\ \t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression4}}}}"
+				}
+			],
+			"statement": "Calcule de manière astucieuse.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "{{eval:2*a}}*20*0.5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t{{eval:2*a}} \\times \\textcolor{{{color:primary.0}}}{0.5} \\times \\textcolor{{{color:primary.0}}}{20} \t\t\t\t\t\t\t\t&= {{eval:2*a}} \\times \\textcolor{{{color:primary.0}}}{10} \\\\ \t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["300"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "v0 a=15",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3"
+			},
+			"description": "v1 borne 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["380"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "19"
+			},
+			"description": "v2 borne 19",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["200"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "10"
+			},
+			"description": "v3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "15"
+			},
+			"description": "oubli du 10",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3\\,800"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "19"
+			},
+			"description": "×100",
+			"variationIndex": 2
+		}
+	]
+}

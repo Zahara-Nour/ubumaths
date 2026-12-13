@@ -240,6 +240,15 @@ Pièges propres à ces modèles :
 - Pas de `psql` sur le Mac mini : SQL local par `docker exec -i supabase_db_ubumaths psql -U postgres -Atc "…"`.
 - `git merge origin/main` dans le worktree : commitlint refuse le message par défaut (« Merge … ») et la fusion
   reste en suspens (le commit suivant l'emporte) ; écrire `git merge -m "chore: fusion de origin/main"`.
+- **Modèle partagé entre une série et la série Algorithmes** par ses variations (une variation en Python, les autres
+  non) : `creer-series-chapitre` le refuse dans le bilan de la partie. L'écarter du bilan dès la composition (Loi
+  binomiale de Tle comp., 2026-12-13 : `bacd052e`, bilan passé de 27 à 26 questions).
+- Essai local : un modèle emprunté peut avoir en local des **niveaux en retard** sur la prod (« niveau T_TECHNO, pas
+  T_COMP… ») ; ajouter le niveau en local par SQL (`array_append(grades, …)`), base locale seulement.
+- **Erreurs prévues de beaucoup de modèles publiés** (44 en Tle comp.) : un générateur par partie, confié à un agent
+  par partie (`pedagogy-expert`, même dossier de sortie, ids disjoints) ; puis un contrôle par script que seuls
+  `expectedErrors` et les specs ajoutées changent, avant la simulation d'`update-published-questions`. Les titres
+  recopiés en commentaire dans `LOTS` peuvent porter une espace insécable : le lint du pre-push la refuse.
 - Page à cocher (`page-a-cocher.ts`) : elle ne dessine pas `vecteurs:` ni `droites:` du bloc solide, que l'appli
   dessine ; vérifier ces figures dans l'aperçu admin (Vecteurs de l'espace, 2026-12-13).
 - Fraction attendue (`{{eval:1/2}}`) : `0,5` est refusé en « mauvaise forme » sans `acceptDecimal: true` sur la case.
