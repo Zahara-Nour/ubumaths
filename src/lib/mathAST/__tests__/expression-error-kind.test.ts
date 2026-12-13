@@ -258,8 +258,18 @@ describe('guessExpressionErrorKind — croisements exposant et quotient', () => 
 		expect(guessExpressionErrorKind('2x', '2x^2')).toEqual({ kind: 'exponent' });
 	});
 
-	it('1/x² renversé en x² : quotient renversé ET exposant −2 → rien', () => {
-		expect(guessExpressionErrorKind('x^2', '\\frac{1}{x^2}')).toBeNull();
+	it('1/x² écrit x² : exposant ET quotient renversé → le quotient l’emporte (décision du 2026-12-13)', () => {
+		const inverted = { kind: 'inverted-quotient' };
+		expect(guessExpressionErrorKind('x^2', '\\frac{1}{x^2}')).toEqual(inverted);
+		expect(guessExpressionErrorKind('(x+1)^2', '\\frac{1}{(x+1)^2}')).toEqual(inverted);
+		expect(guessExpressionErrorKind('-x^3', '-\\frac{1}{x^3}')).toEqual(inverted);
+		expect(guessExpressionErrorKind('x^2+x^2', 'x^2+\\frac{1}{x^2}')).toEqual(inverted);
+	});
+
+	it('l’exception ne vaut que pour ces deux familles : une troisième → rien', () => {
+		// 2/x² écrit 2x² serait pareil ; avec un facteur simple en plus, on ne devine pas
+		expect(guessExpressionErrorKind('2x', '\\frac{1}{2}x')).toEqual({ kind: 'numeric-factor' });
+		expect(guessExpressionErrorKind('64-48x+9x^2', '64+48x+9x^2')).toEqual({ kind: 'term-sign' });
 	});
 
 	it('x² écrit 1/x² : exposant seul (l’attendu n’a pas de quotient)', () => {

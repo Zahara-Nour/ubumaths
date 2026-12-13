@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, familles 6 et 7 codées, PR pas encore ouverte._
+_Mis à jour le 2026-12-13, familles 6 et 7 prêtes, PR à ouvrir._
 
-- **État** : PR 1 (#3947), lot 1 (#3954), familles 1 à 5 (#3965) et « facteur simple et phrases » (#3976) mergés. Familles 6 (`exponent`) et 7 (`inverted-quotient`) codées, branchées, revues (Opus) et commitées sur la branche, **non poussées**. **Rien n'est en prod** (mise en prod à la demande de David) · **Prochaine action** : dès que David a validé les textes, pousser, ouvrir la PR, `pnpm pr:merger` · **En attente de David** : (1) noms et phrases des familles 6 et 7, branchés tels que proposés : « Exposant » / « Un exposant n'est pas le bon. Vérifie ton calcul. », « Quotient renversé » / « Un quotient est à l'envers. Vérifie ton calcul. » ; (2) `x²` pour `1/x²` ne dit rien (exposant ET quotient renversé) : le laisser muet ou choisir une des deux phrases ; (3) question ouverte du lot 1 : en contrôle, le script lit toute réponse tapée (copie refaite ou non comptée comprise) · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme ni ce qui manque ni où ; « nombre en facteur » = entier ou inverse seulement ; une puissance ou un quotient sans lettre est un nombre (ni exposant ni quotient renversé) ; quotient dans un exposant hors famille ; limites connues : `|x − 20|` → `x − 20` passe pour l'opposé, `16cm^2` sans `\unit` pris pour des lettres, signe dans un exposant de base entière silencieux, `5x` pour `2x² + 3x` dit « exposant », exposant de la réponse au-delà de ±9 muet · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions`, `feat/erreurs-expressions-familles-6-7`
+- **État** : PR 1 (#3947), lot 1 (#3954), familles 1 à 5 (#3965) et « facteur simple et phrases » (#3976) mergés. Familles 6 (`exponent`) et 7 (`inverted-quotient`) codées, branchées, revues (Opus), textes validés par David. **Rien n'est en prod** (mise en prod à la demande de David) · **Prochaine action** : PR des familles 6 et 7 à merger (`pnpm pr:merger`), puis mise à jour de ce bloc · **En attente de David** : marquer dans la sortie du script du lot 1 si la copie de contrôle comptait : il faudrait lire l'identifiant de l'élève (meilleure copie par élève), ce que le script s'interdit ; non fait, à décider · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien, sauf exposant + quotient renversé → quotient renversé ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme ni ce qui manque ni où ; « nombre en facteur » = entier ou inverse seulement ; une puissance ou un quotient sans lettre est un nombre (ni exposant ni quotient renversé) ; quotient dans un exposant hors famille ; limites connues : `|x − 20|` → `x − 20` passe pour l'opposé, `16cm^2` sans `\unit` pris pour des lettres, signe dans un exposant de base entière silencieux, `5x` pour `2x² + 3x` dit « exposant », exposant de la réponse au-delà de ±9 muet · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions`, `feat/erreurs-expressions-familles-6-7`
 
 ## Origine
 
@@ -161,6 +161,12 @@ Comportements communs proposés (reprise des décisions du § 2) :
 
 ## Historique
 
+- **2026-12-13** — David valide (« je valide ») : (1) noms et phrases des familles 6 et 7 : « Exposant » /
+  « Un exposant n'est pas le bon. Vérifie ton calcul. », « Quotient renversé » / « Un quotient est à
+  l'envers. Vérifie ton calcul. » ; (2) `x²` pour `1/x²` : exposant et quotient renversé collent tous les
+  deux → « quotient renversé », seule exception à « deux familles → rien » ; (3) lot 1 : le script lit
+  toute réponse tapée, copie refaite ou non comptée comprise (question close). La précision « la copie
+  comptait ou non » dans la sortie n'est pas faite : elle demande l'identifiant de l'élève.
 - **2026-12-13** — Familles 6 et 7 (`exponent`, `inverted-quotient`), 105 tests sur le moteur et son
   branchement. Exposant : un seul exposant entier écrit dans l'attendu remplacé par un entier de [−9 ; 9]
   (1 = exposant oublié) ; quotient renversé : un seul quotient de l'attendu retourné. Mesure sur le

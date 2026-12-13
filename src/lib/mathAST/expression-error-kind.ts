@@ -34,7 +34,8 @@
  * division par 0) sont ignorés ; il en faut au moins `MIN_VALID_POINTS`.
  *
  * Règles :
- * - deux familles vraies à la fois → rien (on ne devine jamais entre deux) ;
+ * - deux familles vraies à la fois → rien (on ne devine jamais entre deux), sauf
+ *   `exponent` avec `inverted-quotient` seuls : le quotient l'emporte ;
  * - réponse de même valeur que l'attendu (juste ou mal écrite) → rien ;
  * - attendu sans lettre, constant ou nul → rien ;
  * - équation, inégalité, ensemble, vecteur, unité, pourcentage → rien ;
@@ -243,6 +244,12 @@ function guess(answerLatex: string, expectedLatex: string): ExpressionErrorGuess
 		if (matchesTree(replaceNode(node, inverted))) kinds.add('inverted-quotient');
 	}
 
+	// Seule exception à « deux familles → rien » (décision de David, 2026-12-13) :
+	// `x^2` pour `\frac{1}{x^2}` est à la fois un exposant changé (−2 → 2) et un
+	// quotient renversé ; l'élève voit un quotient, c'est lui qu'on nomme
+	if (kinds.size === 2 && kinds.has('exponent') && kinds.has('inverted-quotient')) {
+		return { kind: 'inverted-quotient' };
+	}
 	return kinds.size === 1 ? { kind: [...kinds][0] } : null;
 }
 

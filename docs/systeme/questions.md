@@ -2201,7 +2201,7 @@ exposant : « Un quotient est à l'envers. Vérifie ton calcul. »). Une puissan
 lettre (`2³`, `1/2`) est un nombre : ces deux familles n'y touchent pas, `2x` pour `½x` reste un
 nombre en facteur. La phrase ne nomme jamais ce qui manque ni où : les
 deux erreurs de signe partiel disent « Un signe n'est pas le bon. Vérifie ton calcul. », exposant et
-dénominateur compris ; le prof, lui, lit les deux noms. Deux familles possibles → rien ; une réponse de bonne valeur mal écrite n'est pas une
+dénominateur compris ; le prof, lui, lit les deux noms. Deux familles possibles → rien, sauf exposant et quotient renversé ensemble (`x²` pour `1/x²`) : le quotient renversé l'emporte ; une réponse de bonne valeur mal écrite n'est pas une
 erreur → rien ; hors v1 : équation, inégalité, ensemble, vecteur, unité, pourcentage, réponse de
 plus de 300 caractères.
 
