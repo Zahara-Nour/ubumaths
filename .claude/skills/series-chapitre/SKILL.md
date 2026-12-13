@@ -273,6 +273,10 @@ Pièges propres à ces modèles :
 - Journal du chantier dans le dépôt principal : `git pull --rebase` **avant** de l'éditer. Édité sur un `main` en
   retard, il se bloque lui-même : le pre-commit refuse le commit (`main` en retard) et le pull refuse le fichier
   modifié ; le fichier bloque aussi le pull des autres sessions (Opérations 6e, 2026-12-13).
+- `pr:merger` lancé juste après le push d'une fusion de `main` peut lire l'ancien commit et dire « en conflit avec
+  main » : vérifier `gh pr view <n> --json headRefOid,mergeable`, puis relancer (Division 6e, 2026-12-13).
+- Migration de rangement mergée : la lire dans `migration list --linked` **avant** de demander `db:migrate` ; le
+  `db:migrate` d'une autre session a pu l'appliquer déjà (Division 6e, 2026-12-13). Vérifier alors le rangement en prod.
 - CI rouge sur des tests d'outillage hors sujet (`pr-merger`, `bilan-machine`, `series-chapitre`) en « Test timed out
   in 5000ms » : runner chargé ; relancer le job (`gh run rerun <id> --failed`), puis `pr:merger` (Opérations 6e).
 
