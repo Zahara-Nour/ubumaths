@@ -1,0 +1,93 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale",
+		"point": "TCOMP-367"
+	},
+	"title": "Méthode : justifier qu'une variable suit une loi binomiale (étapes)",
+	"description": "Ranger les étapes : épreuve à deux issues, probabilité du succès, répétition identique et indépendante (schéma de Bernoulli), X compte les succès donc X ~ B(n ; p)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une urne contient $3$ boules rouges et $7$ boules noires. On tire une boule, on note sa couleur et on la remet ; on fait ainsi $5$ tirages. $X$ est le nombre de boules rouges. Pour justifier la loi de $X$, remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Un tirage est une épreuve à deux issues : succès « rouge », échec « noire ».\n- La probabilité du succès est $p=\\dfrac{3}{10}=0{,}3$.\n- Les $5$ tirages sont identiques et indépendants (avec remise) : c'est un schéma de Bernoulli de taille $5$.\n- $X$ compte les succès, donc $X$ suit la loi binomiale $\\mathcal{B}(5\\,;0{,}3)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Une épreuve à deux issues, de succès $0{,}3$, répétée $5$ fois de façon identique et indépendante : $X\\sim\\mathcal{B}(5\\,;0{,}3)$."
+				]
+			},
+			"hint": "On décrit d'abord une seule épreuve, puis sa répétition, puis ce que compte X."
+		},
+		{
+			"statement": "Une usine produit $4\\,\\%$ de pièces défectueuses. On prélève $50$ pièces ; le stock est assez grand pour assimiler ce prélèvement à des tirages avec remise. $X$ est le nombre de pièces défectueuses. Pour justifier la loi de $X$, remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Prélever une pièce est une épreuve à deux issues : succès « défectueuse », échec « conforme ».\n- La probabilité du succès est $p=0{,}04$.\n- Les $50$ prélèvements sont assimilés à des tirages avec remise : identiques et indépendants, c'est un schéma de Bernoulli de taille $50$.\n- $X$ compte les succès, donc $X$ suit la loi binomiale $\\mathcal{B}(50\\,;0{,}04)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$X\\sim\\mathcal{B}(50\\,;0{,}04)$ : le « succès » est ici la pièce défectueuse, celle que $X$ compte."
+				]
+			},
+			"hint": "On décrit d'abord une seule épreuve, puis sa répétition, puis ce que compte X."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

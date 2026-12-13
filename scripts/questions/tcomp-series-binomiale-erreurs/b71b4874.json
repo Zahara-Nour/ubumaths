@@ -1,0 +1,224 @@
+{
+	"id": "b71b4874-4a12-4655-b306-e56b502414e1",
+	"title": "Loi uniforme sur {1, …, n} : espérance",
+	"description": "E(X) = (n + 1)/2, gain moyen d'un dé à n faces (piège : n/2)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+1)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/2}}",
+							"message": "Tu as pris la moitié de la dernière valeur : l'espérance est le milieu de la première et de la dernière.",
+							"label": "n/2"
+						},
+						{
+							"answer": "{{n}}",
+							"message": "Tu as donné la plus grande valeur : l'espérance est la moyenne des valeurs.",
+							"label": "n"
+						},
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"message": "Tu as fait la somme des valeurs sans diviser par leur nombre.",
+							"label": "Somme sans diviser"
+						}
+					]
+				}
+			],
+			"statement": "La variable aléatoire $X$ suit la loi uniforme sur $\\{1, 2, \\ldots, {{n}}\\}$.\n\nCalcule son espérance.\n\n$E(X)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..30"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour la loi uniforme sur $\\{1, \\ldots, n\\}$ : $E(X)=\\dfrac{n+1}{2}$.",
+					"$E(X)=\\dfrac{ {{n}}+1}{2}=\\textcolor{{{color:primary.0}}}{{{eval:(n+1)/2}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n+1)/2}}",
+							"message": "Tu as donné le numéro moyen : le gain est le double du numéro.",
+							"label": "E(X) sans doubler"
+						},
+						{
+							"answer": "{{n}}",
+							"message": "Ton numéro moyen est faux : c'est le milieu du premier et du dernier numéro.",
+							"label": "Double de n/2"
+						},
+						{
+							"answer": "{{eval:n*(n+1)}}",
+							"message": "Tu as fait la somme des gains sans diviser par le nombre de faces.",
+							"label": "Somme des gains sans diviser"
+						}
+					]
+				}
+			],
+			"statement": "On lance un dé équilibré à ${{n}}$ faces numérotées de $1$ à ${{n}}$ et on gagne, en euros, le double du numéro obtenu.\n\nQuel est le gain moyen, en euros ?\n\n$?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|6|8|10|12|20"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numéro $X$ suit la loi uniforme sur $\\{1, \\ldots, {{n}}\\}$ : $E(X)=\\dfrac{ {{n}}+1}{2}={{eval:(n+1)/2;d}}$.",
+					"Le gain est $2X$, donc $E(2X)=2E(X)=\\textcolor{{{color:primary.0}}}{{{eval:n+1}}}$ euros."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{11}{2}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "10"
+			},
+			"description": "v0 : n = 10 → 11/2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "10"
+			},
+			"description": "v0 : 5,5 accepté",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "10"
+			},
+			"description": "v0 : n/2 = 5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "6"
+			},
+			"description": "v1 : dé à 6 faces → 7",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "6"
+			},
+			"description": "v1 : E(X) seulement 3,5",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Tu as pris la moitié de la dernière valeur : l'espérance est le milieu de la première et de la dernière.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié de la dernière valeur : l'espérance est le milieu de la première et de la dernière."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la plus grande valeur : l'espérance est la moyenne des valeurs.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la plus grande valeur : l'espérance est la moyenne des valeurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as fait la somme des valeurs sans diviser par leur nombre.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la somme des valeurs sans diviser par leur nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné le numéro moyen : le gain est le double du numéro.",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["3,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le numéro moyen : le gain est le double du numéro."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ton numéro moyen est faux : c'est le milieu du premier et du dernier numéro.",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton numéro moyen est faux : c'est le milieu du premier et du dernier numéro."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as fait la somme des gains sans diviser par le nombre de faces.",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la somme des gains sans diviser par le nombre de faces."
+			}
+		}
+	]
+}

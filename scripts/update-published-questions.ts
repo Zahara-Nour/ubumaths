@@ -31,7 +31,7 @@
  *          resoudre-graphique-droite-3, somme-vecteurs-2de, triangle-cm-6, blockly-6-210,
  *          blockly-5-106, variable-e, totaux-ce, horloges-ce-zeros, motifs-allumettes,
  *          cp-demi-droite, factoriser-impossible-1spe, quotient-simplifie-1spe,
- *          decimaux-erreurs-6, series-2de-arithmetique
+ *          decimaux-erreurs-6, series-2de-arithmetique, binomiale-erreurs-tcomp
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -301,6 +301,55 @@ const SERIES_2DE_ARITHMETIQUE: readonly string[] = [
 	'6cd78094-1036-4f05-9846-f57a5e51b068' // 2de « Raisonner par disjonction des cas »
 ];
 
+/** Erreurs prévues de 44 modèles publiés repris dans les séries de la loi binomiale (Tle comp.,
+ *  chantier series-tcomp-binomiale, phase 0 validée par David le 2026-12-13) */
+const BINOMIALE_ERREURS_TCOMP: readonly string[] = [
+	'04e65a91-c47e-4aa9-a92f-aa652e03adbb', // T_TECHNO,T_COMP « Coefficients binomiaux au triangle de Pascal (n ⩽ 10) »
+	'07ebdcbe-dc7c-45cf-ad81-df70231719a2', // T_SPE,T_COMP,T_TECHNO « Coefficients binomiaux : chemins à k succès »
+	'1043c29e-4d7c-4128-a5d8-f35ec390900e', // T_SPE,T_COMP « Loi de Bernoulli : variance »
+	'1cfc575d-e122-406d-9b4e-60556d3260a5', // 2 « Probabilité d'un chemin dans un arbre pondéré »
+	'2c116f4d-d7ef-4d8c-8114-9f113a983c4c', // 1_SPE,T_TECHNO « Contrôle qualité : d'où vient la pièce défectueuse ? »
+	'38001c3f-f4e9-46ec-beb7-0d2a373f54d4', // T_SPE,T_COMP « Loi binomiale : variance et écart type »
+	'3cb90b97-2ec4-4050-973e-4b194aa65fb3', // T_COMP « Loi uniforme sur {1, …, n} : probabilités »
+	'4016b05c-f6cf-4fe1-a1e8-19067a57a931', // 2 « Tableau croisé : probabilités conditionnelles sachant A »
+	'42bb2d66-4559-4a1b-8124-de6977fbb0b1', // 1_SPE,1_GEN,1_TECHNO,T_COMP « Arbre de trois épreuves de Bernoulli »
+	'4943ca05-f96a-43cf-ab60-a89f56e88ea7', // T_SPE,T_COMP « Loi binomiale : P(X = k) avec une table »
+	'4ccf75c2-eae2-4d85-8045-50bdf26add73', // 1_TECHNO,T_COMP « Espérance d'une loi de Bernoulli »
+	'4dcbae71-f935-4792-93fe-0357b18e3511', // T_SPE,T_COMP « Coefficients binomiaux particuliers »
+	'4ff9d049-afd9-4fd2-be40-f8e242923af4', // T_SPE,T_COMP,T_TECHNO « Loi binomiale : identifier les paramètres n et p »
+	'5ba712bc-fda7-4d3c-80ee-b2aa8de6cc4f', // 1_SPE,1_TECHNO,T_TECHNO « Formule des probabilités totales »
+	'69a05f98-9dd9-4ce5-b23e-5376e85fbbaf', // 1_SPE,T_TECHNO,T_COMP « Probabilité « inverse » à partir d'un arbre »
+	'6c80b4ec-541d-47dc-a652-13b51f9b8b9b', // T_SPE,T_COMP « Loi binomiale : seuil et intervalle avec une table »
+	'6dd2f133-e203-4cf6-a422-6a0e716203f3', // 1_SPE,1_TECHNO,T_TECHNO « Construire un arbre pondéré à partir d'un énoncé »
+	'6fbc355c-aca7-4e2e-8a55-78b3a5722e17', // 1_SPE,1_TECHNO,T_TECHNO « Espérance à partir d'un énoncé »
+	'77d6fedc-1643-4451-a685-2451dc1616cb', // 2 « Parmi les… : modéliser un tableau croisé ou un sondage »
+	'7a58b19e-e3bf-4803-884c-0e0918b8cb6a', // T_SPE,T_COMP « Loi binomiale : P(a ⩽ X ⩽ b) avec une table »
+	'7e357962-aa93-43cd-a3d5-3c0020f0020b', // T_SPE,T_COMP « Probabilité d'une issue (x₁, …, xₙ) »
+	'8354a0e7-f707-48e0-ac3d-f43cc5b2e2fa', // 1_SPE,1_TECHNO,T_TECHNO « Espérance à partir de la loi »
+	'88d644e6-24b5-4971-bcc3-f4ce17251412', // T_SPE « Problème de la surréservation en Python »
+	'94b22887-26db-491d-aa5e-ca3f828eafb7', // 2 « Faux positifs : P_M(T) ou P_T(M) »
+	'96be181c-6cd4-43e9-9291-1cd526955408', // T_SPE,T_TECHNO « Python : ligne du triangle de Pascal »
+	'970dab52-4ded-45f7-988f-0ddf6e68c554', // T_SPE,T_COMP « Symétrie des coefficients binomiaux »
+	'9d7c4d98-c7fe-4c2e-8993-d162294e1dde', // 2 « Compléter une branche d'un arbre pondéré »
+	'9fa1b0e9-82b4-487d-a97b-cc7c16d29a76', // T_TECHNO,T_COMP « La loi binomiale B(n ; p) : ce que compte X »
+	'a29488bc-0a0b-4ac8-a799-3d87f9b43d55', // T_SPE,T_TECHNO « Planche de Galton en Python »
+	'a95a9c0d-0d5d-4a5a-ab50-294e12bb7f47', // T_SPE,T_COMP,T_TECHNO « Loi binomiale : P(X = k), P(X = 0), P(X ⩾ 1) à la main (n ⩽ 5) »
+	'a9c71276-30e3-406f-8082-248cce389824', // 1_SPE,T_TECHNO,T_COMP « Test de dépistage »
+	'b535b8fd-1ae5-414d-b20d-964936a307f2', // 1_SPE « Succession de plusieurs épreuves indépendantes »
+	'b71b4874-4a12-4655-b306-e56b502414e1', // T_COMP « Loi uniforme sur {1, …, n} : espérance »
+	'bacd052e-9780-4f1d-9f6a-2e97733168a9', // T_TECHNO,T_COMP « Diagramme en bâtons d'une loi binomiale »
+	'bd9b293f-ddc3-465c-8d9d-3451a897b656', // T_SPE « Univers d'une succession d'épreuves »
+	'd5780995-4cd1-49f9-af54-45edca0a27b8', // 1_SPE,1_TECHNO,1_GEN « Deux épreuves indépendantes : « au moins une fois » »
+	'd8c9cb60-e9c5-4f38-a8d9-b5c2b83de908', // 1_SPE,1_GEN,1_TECHNO,T_COMP « Probabilités d'une répétition (n ⩽ 4) »
+	'dbee4649-3ab6-49f0-8a5e-5814ce15ba43', // T_SPE,T_COMP,T_TECHNO « Loi binomiale : espérance »
+	'e82450c7-fbb5-47e4-8a97-7762b8e1c3e6', // T_SPE « Calculer en utilisant l'indépendance »
+	'ef34cc66-8aac-4e06-8cb0-d6c4acf93997', // 1_TECHNO,T_COMP « Cours : loi de Bernoulli »
+	'ef3c495c-632b-40ec-840d-fbbf7bfc879a', // T_SPE,T_COMP « Relation et triangle de Pascal »
+	'f0c8c1fc-d499-4358-aee2-3becbc099f37', // T_SPE,T_COMP « Loi binomiale : P(X > k) avec une table »
+	'f2ed0ea0-e285-49fc-93df-9e388cc36eb0', // 1_SPE,1_GEN,1_TECHNO,T_COMP « Répéter une épreuve de Bernoulli »
+	'f3e68e4b-9855-4e91-bc0d-7363b7650b86' // 2 « Tableau croisé : probabilité de A sachant B »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -363,6 +412,10 @@ const LOTS: Record<string, Lot> = {
 	'series-2de-arithmetique': {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',
 		cibles: SERIES_2DE_ARITHMETIQUE
+	},
+	'binomiale-erreurs-tcomp': {
+		dossier: 'scripts/questions/tcomp-series-binomiale-erreurs',
+		cibles: BINOMIALE_ERREURS_TCOMP
 	}
 };
 
