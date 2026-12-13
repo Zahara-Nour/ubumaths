@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, 18 séries écrites en prod._
+_Mis à jour le 2026-12-13, après #3966 : chantier clos, journal archivé._
 
-- **État** : chapitre fini : 18 séries écrites en prod par David, vérifiées (18 rattachées au modèle, types,
-  parties, groupes, notions, Préparation dans sa section) ; journal d'année coché · **Prochaine action** : merge de
-  la PR du fichier, puis versement du journal (archive) · **En attente de David** : rien · **Pièges en cours** : 0
-  chapitre de classe lié (aucune publication tant qu'une classe n'est pas liée) ; 0ce253ea a des graduations à
-  15 px sur téléphone ; `question_template_points` lisible de tout élève connecté (hors PR) · **Worktree /
-  branche** : `../ubumaths-wt-series-6e-decimaux-fichier`, `feat/series-6e-decimaux-fichier`.
+- **État** : clos : 20 modèles neufs publiés, 16 modèles complétés d'erreurs prévues, 18 séries écrites en prod
+  (#3951, #3956, #3966) · **Prochaine action** : aucune (chapitre suivant : `/series-chapitre 6`, ch. 2) · **En
+  attente de David** : rien · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant qu'une classe
+  n'est pas liée) ; 0ce253ea a des graduations à 15 px sur téléphone ; `question_template_points` lisible de tout
+  élève connecté (hors PR) · **Worktree / branche** : aucun.
 
 ---
 
@@ -33,7 +32,7 @@ contexte.** Aucun brouillon de 6e ou CM2 en cours sur ces nœuds.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
 
-Données : [`questions/series-6e-decimaux-composition.py`](questions/series-6e-decimaux-composition.py) (17 séries
+Données : [`questions/series-6e-decimaux-composition.py`](../../wip/questions/series-6e-decimaux-composition.py) (17 séries
 
 - 1 de Préparation, modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher, découpage,
   questions, composition par série et 25 fiches : https://claude.ai/artifact/2ePWhrbM2CLDEyXTYoVWNG (capacité `db`).
@@ -314,3 +313,4 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
 - 2026-12-13 : 20 modèles publiés par David, vérifié en prod.
 - 2026-12-13 : fichier des séries généré, simulation prod 0 refus, essai local vu ; écriture en prod demandée à David.
 - 2026-12-13 : 18 séries écrites en prod par David et vérifiées ; journal d'année coché.
+- 2026-12-13 : #3966 mergée ; chantier clos, journal archivé.
