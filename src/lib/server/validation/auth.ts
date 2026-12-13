@@ -42,7 +42,8 @@ export const loginFormSchema = z.object({
 		.pipe(
 			z.string().min(1, 'Adresse ou identifiant requis').email('Adresse ou identifiant invalide')
 		),
-	password: z.string().min(1, 'Mot de passe requis')
+	// bcrypt (Supabase Auth) refuse au-delà de 72 octets : aucun mot de passe enregistré n'est plus long.
+	password: z.string().min(1, 'Mot de passe requis').max(72, 'Mot de passe trop long')
 });
 
 // ============================================================================
@@ -54,7 +55,10 @@ export const loginFormSchema = z.object({
  */
 export const signupFormSchema = z.object({
 	email: formDataTransforms.email,
-	password: z.string().min(8, 'Le mot de passe doit contenir au moins 8 caractères'),
+	password: z
+		.string()
+		.min(8, 'Le mot de passe doit contenir au moins 8 caractères')
+		.max(72, 'Le mot de passe ne peut pas dépasser 72 caractères'),
 	confirmPassword: z.string().min(1, 'Confirmation du mot de passe requise')
 });
 
@@ -169,7 +173,10 @@ export const updatePasswordSchema = z
 	.object({
 		// Exigé seulement depuis une session ordinaire (cf. `requiresCurrentPassword`).
 		currentPassword: z.string().max(128, 'Mot de passe actuel invalide').optional(),
-		password: z.string().min(8, 'Le mot de passe doit contenir au moins 8 caractères'),
+		password: z
+			.string()
+			.min(8, 'Le mot de passe doit contenir au moins 8 caractères')
+			.max(72, 'Le mot de passe ne peut pas dépasser 72 caractères'),
 		confirmPassword: z.string().min(1, 'Confirmation du mot de passe requise')
 	})
 	.superRefine((d, ctx) => enforcePasswordPolicy(d.password, ctx));
