@@ -310,6 +310,14 @@ d'insertion exige une inscription). Un élève **nommé** qui quitte ensuite sa 
 (l'assignation le nomme, elle ne passe pas par la classe), publié comme archivé ; le prof retire
 l'assignation s'il ne doit plus l'avoir.
 
+**Cahier de texte** (mon-travail PR 6, ADR 0053) : un contrôle se cite dans une séance par
+`[[assessment:<id de l'évaluation>|titre]]`. Le bouton « Ajouter au cahier de texte » de sa carte
+(`EvaluationCard`, contrôle **publié** seulement) écrit la ligne (séance, échéance, « Le donner à la
+classe » : `assignEvaluation` en dernier, tout ou rien) ; l'éditeur de séance propose « Le donner à
+la classe » sous la ligne d'un contrôle publié pas encore donné (`give-assessment`, idempotent, prévient
+les élèves comme `[id]/assign`). Un contrôle donné à la classe **reste** dans « Mon travail » ; la ligne
+qui ne fait que le citer n'y a pas de carte à part. Détail : [cours-et-chapitres.md](cours-et-chapitres.md).
+
 **Archiver** (D22, 2026-12-05) : bouton « Archiver » sur un contrôle **publié** seulement
 (`setEvaluationStatus(…, 'archived', 'published')`), « Désarchiver » le remet parmi les publiés ;
 « Publier » ne vaut que pour un brouillon (`from: 'draft'`). Statut changé entre-temps (deux

@@ -94,6 +94,14 @@ export interface ResourceRouteContext {
 	 * Clé : id de l'exercice, en minuscules. Exercice absent : route générique.
 	 */
 	blocklyLinks?: Readonly<Record<string, string | null>>;
+	/**
+	 * Contrôles cités, pour la carte d'un travail à faire : où mène chacun pour l'élève
+	 * (résultats ou passation, selon son assignation), `null` quand le contrôle ne lui est pas
+	 * encore donné (référence inerte). Clé : id de l'ÉVALUATION, en minuscules. Sans table, un
+	 * élève n'a aucune route : l'adresse d'un contrôle porte l'id de l'assignation, que la
+	 * référence ne connaît pas.
+	 */
+	assessmentLinks?: Readonly<Record<string, string | null>>;
 }
 
 /**
@@ -223,11 +231,13 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 		icon: ClipboardCheck,
 		routes: {
 			// No read-only page exists; the edit page is the canonical entry point.
-			// `id` : évaluation, ou ancien assessment (la vue `resources` lit encore
-			// `assessments`) — `getEvaluation` retombe sur `legacy_assessment_id`.
+			// `id` : l'id de l'évaluation (la vue `resources` lit `evaluations`) ;
+			// `getEvaluation` retombe sur `legacy_assessment_id` pour les anciens liens.
 			teacher: (id) => resolve('/(protected)/dashboard/teacher/assessments/[id]/edit', { id }),
-			// Students only ever reach an assessment through its results.
-			student: (id) => resolve('/(protected)/dashboard/student/assessments/[id]/results', { id }),
+			// Les pages de l'élève portent l'id de l'ASSIGNATION, pas celui de l'évaluation
+			// citée : la route ne peut pas se construire seule. Le lecteur qui connaît les
+			// assignations de l'élève (carte d'un travail à faire) passe `assessmentLinks`.
+			student: (id, { assessmentLinks }) => assessmentLinks?.[id.toLowerCase()] ?? null,
 			admin: null,
 			public: null
 		}

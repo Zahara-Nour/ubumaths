@@ -71,7 +71,8 @@
 				classId: rawClassId && UUID.test(rawClassId) ? rawClassId : undefined,
 				shareToken: shareToken ?? fromContext.shareToken,
 				worksheetLinks: fromContext.worksheetLinks,
-				blocklyLinks: fromContext.blocklyLinks
+				blocklyLinks: fromContext.blocklyLinks,
+				assessmentLinks: fromContext.assessmentLinks
 			}
 		});
 	});

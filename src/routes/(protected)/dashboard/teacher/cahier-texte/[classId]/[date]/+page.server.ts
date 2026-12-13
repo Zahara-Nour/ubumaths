@@ -40,9 +40,18 @@ import {
 	countAutoDoneStudents,
 	readClassDistributions
 } from '#lib/server/journal-homework-worksheets.ts';
-import { citedBlocklyExercises, citedWorksheets } from '#lib/journal/homework-citations.ts';
+import {
+	citedAssessments,
+	citedBlocklyExercises,
+	citedWorksheets
+} from '#lib/journal/homework-citations.ts';
 import { readClassBlocklyStates } from '#lib/server/journal-homework-blockly.ts';
-import type { ClassBlocklyState, ClassDistribution } from '#lib/types/journal.ts';
+import { readClassAssessmentStates } from '#lib/server/journal-homework-assessments.ts';
+import type {
+	ClassAssessmentState,
+	ClassBlocklyState,
+	ClassDistribution
+} from '#lib/types/journal.ts';
 import { getUpcomingSessionDates } from '#lib/server/class-sessions.ts';
 import { z } from 'zod';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -179,6 +188,17 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	} catch (e) {
 		logger.error('État des exercices Blocs cités illisible :', e);
 	}
+	// Contrôles cités : donnés à la classe ou non (mon-travail PR 6)
+	let citedAssessmentStates: Record<string, ClassAssessmentState> = {};
+	try {
+		citedAssessmentStates = await readClassAssessmentStates(
+			locals.supabase,
+			classId,
+			homework.flatMap((h) => citedAssessments(h.content))
+		);
+	} catch (e) {
+		logger.error('État des contrôles cités illisible :', e);
+	}
 
 	const homeworkCounts = Object.fromEntries(
 		Object.entries(checkCounts).map(([id, count]) => [
@@ -250,6 +270,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		homeworkCounts,
 		citedDistributions,
 		citedBlocklyStates,
+		citedAssessmentStates,
 		sessionDates,
 		hasSchedule,
 		curriculumTree,

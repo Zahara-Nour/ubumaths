@@ -27,6 +27,8 @@ export interface InternalLinkReader {
 	worksheetLinks?: Readonly<Record<string, string | null>>;
 	/** Où mène chaque exercice Blocs cité (`ResourceRouteContext.blocklyLinks`). */
 	blocklyLinks?: Readonly<Record<string, string | null>>;
+	/** Où mène chaque contrôle cité (`ResourceRouteContext.assessmentLinks`). */
+	assessmentLinks?: Readonly<Record<string, string | null>>;
 }
 
 const INTERNAL_LINK_KEY = Symbol('markdown-internal-links');

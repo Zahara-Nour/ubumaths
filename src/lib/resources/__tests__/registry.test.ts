@@ -103,10 +103,20 @@ function routeExists(url: string): boolean {
 	return ROUTE_MATCHERS.some((matcher) => matcher.test(url));
 }
 
+/**
+ * Routes qui ne se construisent qu'avec le contexte du lecteur : l'élève n'a de page de contrôle
+ * que par l'id de son ASSIGNATION, que la référence ne porte pas (test dédié plus bas).
+ */
+const NEEDS_READER_CONTEXT = new Set(['assessment/student']);
+
 /** Every (kind, role) pair that declares a route. */
 const DECLARED_ROUTES: Array<{ kind: ResourceKind; role: ViewerRole }> = RESOURCE_KINDS.flatMap(
 	(kind) =>
-		ROLES.filter((role) => RESOURCE_REGISTRY[kind].routes[role] !== null).map((role) => ({
+		ROLES.filter(
+			(role) =>
+				RESOURCE_REGISTRY[kind].routes[role] !== null &&
+				!NEEDS_READER_CONTEXT.has(`${kind}/${role}`)
+		).map((role) => ({
 			kind,
 			role
 		}))
@@ -185,6 +195,21 @@ describe('resolveResource', () => {
 		expect(vers({ [id.toLowerCase()]: null })).toBeNull();
 		// Fiche absente de la table : route générique
 		expect(vers({})).toBe(`/dashboard/student/worksheets/fiche/${id}`);
+	});
+
+	it('élève : un contrôle cité mène où le lecteur le dit, jamais à une route fausse (PR 6)', () => {
+		// L'élève n'a de page que par l'id de l'ASSIGNATION : la référence (id de l'évaluation)
+		// ne peut pas construire l'adresse seule. Sans table, ou donné pas encore : du texte.
+		const id = SENTINEL.id;
+		const vers = (assessmentLinks?: Record<string, string | null>) =>
+			resolveResource('assessment', id, { role: 'student', context: { assessmentLinks } }).url;
+
+		expect(vers({ [id.toLowerCase()]: '/automaths/test?assignment=ea-1' })).toBe(
+			'/automaths/test?assignment=ea-1'
+		);
+		expect(vers({ [id.toLowerCase()]: null })).toBeNull();
+		expect(vers({})).toBeNull();
+		expect(vers()).toBeNull();
 	});
 
 	it('une série se lance par son lien, pour l’élève comme sans compte, sans jeton', () => {

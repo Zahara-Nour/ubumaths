@@ -74,6 +74,8 @@ interface MockSupabase {
 	enqueueRpc(fn: string, data: unknown): void;
 	/** Un appel `.rpc(fn)` en échec. */
 	enqueueRpcError(fn: string, message: string): void;
+	/** Une lecture de `table` en échec. */
+	enqueueError(table: string, message: string): void;
 	calls(table: string): number;
 }
 
@@ -104,6 +106,11 @@ function createMockSupabase(): MockSupabase {
 			const queue = rpcQueues.get(fn) ?? [];
 			queue.push({ data: null, error: { message } });
 			rpcQueues.set(fn, queue);
+		},
+		enqueueError(table, message) {
+			const queue = queues.get(table) ?? [];
+			queue.push({ data: null, error: { message } });
+			queues.set(table, queue);
 		},
 		enqueue(table, data) {
 			const queue = queues.get(table) ?? [];
@@ -1522,5 +1529,166 @@ describe('getStudentWorkInbox — fiche citée par un travail à faire (ADR 0053
 		const [item] = every(inbox);
 		expect(item.citedWorksheets?.notOpen).toBe(true);
 		expect(item.citedWorksheets?.links[FICHE]).toBeNull();
+	});
+});
+
+describe('getStudentWorkInbox — contrôle cité par un travail à faire (mon-travail PR 6)', () => {
+	const DAY = 24 * 60 * 60 * 1000;
+	const EVAL = '11111111-1111-4111-8111-111111111111';
+	const cite = `[[assessment:${EVAL}|Contrôle de décembre]]`;
+	const dateOf = (offsetDays: number) =>
+		new Date(FIXED_NOW.getTime() + offsetDays * DAY).toISOString().slice(0, 10);
+
+	function homeworkRow(content: string, doneAt: string | null = null) {
+		return {
+			homework_id: 'hw-1',
+			entry_id: 'entry-1',
+			class_id: CLASS_A,
+			class_name: '3e A',
+			class_grade: '3',
+			entry_date: dateOf(-1),
+			entry_published: true,
+			content,
+			due_date: dateOf(3),
+			display_order: 0,
+			done_at: doneAt
+		};
+	}
+
+	const every = (inbox: Awaited<ReturnType<typeof getStudentWorkInbox>>) => [
+		...inbox.late,
+		...inbox.thisWeek,
+		...inbox.later,
+		...inbox.noDeadline,
+		...inbox.doneRecently
+	];
+
+	/**
+	 * Une ligne qui cite le contrôle. `assigned` : assignation lue sous la RLS de l'élève (la
+	 * première lecture d'`evaluation_assignments`, celle de « Mon travail », reste vide : on
+	 * isole la ligne du cahier).
+	 */
+	async function inboxWith(options: {
+		content: string;
+		assigned?: 'class' | 'student' | 'other-class' | null;
+		status?: 'published' | 'archived';
+		sessions?: { evaluation_id: string; completed_at: string | null }[];
+		checkedAt?: string | null;
+	}) {
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+		mock.enqueueRpc('get_my_journal_homework', [
+			homeworkRow(options.content, options.checkedAt ?? null)
+		]);
+		const assigned = options.assigned === undefined ? 'class' : options.assigned;
+		mock.enqueue(
+			'evaluation_assignments',
+			assigned === null
+				? []
+				: [
+						{
+							id: 'ea-1',
+							evaluation_id: EVAL,
+							class_id:
+								assigned === 'class' ? CLASS_A : assigned === 'other-class' ? 'class-z' : null,
+							student_id: assigned === 'student' ? STUDENT : null,
+							evaluation: { status: options.status ?? 'published' }
+						}
+					]
+		);
+		mock.enqueue('test_sessions', options.sessions ?? []);
+		return getStudentWorkInbox(mock.client, STUDENT);
+	}
+
+	it('ligne qui ne fait que citer un contrôle donné et publié : pas de carte à part (Q29)', async () => {
+		const inbox = await inboxWith({ content: cite });
+		expect(every(inbox)).toEqual([]);
+	});
+
+	it('contrôle donné mais archivé : la ligne garde sa carte (le contrôle n’a plus la sienne)', async () => {
+		const inbox = await inboxWith({ content: cite, status: 'archived' });
+		const [item] = every(inbox);
+		expect(item.citedAssessments).toMatchObject({
+			automatic: true,
+			notGiven: false,
+			links: { [EVAL]: '/automaths/test?assignment=ea-1' }
+		});
+	});
+
+	it('contrôle pas encore donné : carte sans lien, « pas encore donné », jamais faite', async () => {
+		const inbox = await inboxWith({ content: cite, assigned: null });
+		const [item] = every(inbox);
+		expect(item.status).toBe('todo');
+		expect(item.citedAssessments).toMatchObject({
+			automatic: true,
+			notGiven: true,
+			links: { [EVAL]: null },
+			done: 0,
+			total: 1
+		});
+	});
+
+	it('donné à une AUTRE classe : pas donné à cet élève pour cette ligne', async () => {
+		const inbox = await inboxWith({ content: cite, assigned: 'other-class' });
+		expect(every(inbox)[0].citedAssessments?.notGiven).toBe(true);
+	});
+
+	it('donné à l’élève lui-même : donné ; une tentative terminée : fait, lien vers les résultats', async () => {
+		const completedAt = new Date(FIXED_NOW.getTime() - DAY).toISOString();
+		const inbox = await inboxWith({
+			content: cite,
+			assigned: 'student',
+			status: 'archived',
+			sessions: [{ evaluation_id: EVAL, completed_at: completedAt }]
+		});
+		expect(inbox.doneRecently).toHaveLength(1);
+		expect(inbox.doneRecently[0]).toMatchObject({
+			status: 'done',
+			doneAt: completedAt,
+			citedAssessments: {
+				notGiven: false,
+				done: 1,
+				total: 1,
+				links: { [EVAL]: '/dashboard/student/assessments/ea-1/results' }
+			}
+		});
+	});
+
+	it('tentative en cours (pas envoyée) : pas fait, le lien reprend la tentative', async () => {
+		const inbox = await inboxWith({
+			content: cite,
+			status: 'archived',
+			sessions: [
+				{ evaluation_id: EVAL, completed_at: new Date(FIXED_NOW.getTime() - DAY).toISOString() },
+				{ evaluation_id: EVAL, completed_at: null }
+			]
+		});
+		const [item] = every(inbox);
+		expect(item.citedAssessments?.links[EVAL]).toBe('/automaths/test?assignment=ea-1');
+	});
+
+	it('ligne mixte : sa carte reste, l’élève coche, l’avancement est montré', async () => {
+		const inbox = await inboxWith({
+			content: `Réviser avant ${cite}`,
+			checkedAt: new Date(FIXED_NOW.getTime() - DAY).toISOString()
+		});
+		expect(inbox.doneRecently).toHaveLength(1);
+		expect(inbox.doneRecently[0].citedAssessments).toMatchObject({
+			automatic: false,
+			done: 0,
+			total: 1
+		});
+	});
+
+	it('lecture des assignations en échec : la carte reste, à faire, sans case ni lien', async () => {
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+		mock.enqueueRpc('get_my_journal_homework', [
+			homeworkRow(cite, new Date(FIXED_NOW.getTime() - DAY).toISOString())
+		]);
+		mock.enqueueError('evaluation_assignments', 'délai dépassé');
+		mock.enqueue('test_sessions', []);
+		const [item] = every(await getStudentWorkInbox(mock.client, STUDENT));
+		expect(item).toMatchObject({ status: 'todo', homeworkAutomatic: true, doneAt: null });
 	});
 });
