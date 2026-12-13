@@ -1,0 +1,57 @@
+{
+	"id": "2ba9aca2-f657-4ac1-987f-ec8a5b825178",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-162"
+	},
+	"title": "Méthode : tracer le cercle de diamètre [AB]",
+	"description": "Étapes à ranger : placer le milieu de [AB], ouvrir le compas de I à A, tracer",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut tracer le cercle de diamètre $[AB]$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Placer le milieu $I$ du segment $[AB]$\n- Piquer la pointe du compas en $I$ et l'ouvrir jusqu'à $A$\n- Tracer le cercle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le centre d'un cercle est le milieu de chacun de ses diamètres : on place d'abord le milieu $I$ de $[AB]$.",
+					"Le rayon est $IA$, la moitié de $AB$ : on pique en $I$, on ouvre jusqu'à $A$, et le cercle passe aussi par $B$."
+				]
+			},
+			"hint": "Où est le centre d'un cercle par rapport à un de ses diamètres ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

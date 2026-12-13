@@ -1,0 +1,33 @@
+{
+	"id": "7b64a012-8fa8-4a3b-b737-79f5d43ead66",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-161"
+	},
+	"title": "Cours : le milieu d'un segment",
+	"description": "Carte de cours : le milieu I de [AB] est sur [AB] et IA = IB = AB ÷ 2, codage des longueurs égales",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le milieu $I$ d'un segment $[AB]$ ? Que dit le codage de la figure ?\n\n```figure\nfenetre: -0.8 ; 7.8 ; -1.4 ; 1.4\ndescription: Un segment [AB] et son milieu I, codé par deux traits égaux.\n---\nA = point(0, 0, etiquette=\"haut\")\nI = point(3.5, 0, etiquette=\"haut\")\nB = point(7, 0, etiquette=\"haut\")\nsegment(A, B)\nmarque_segment(A, I)\nmarque_segment(I, B)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **milieu** $I$ du segment $[AB]$ est le point **du segment** $[AB]$ qui est **à la même distance** de $A$ et de $B$ : $I$ est sur $[AB]$ et $IA=IB$.",
+					"Alors $IA=IB=AB\\div2$ : pour un segment de $7~\\unit{cm}$, $IA=IB=\\textcolor{{{color:primary.0}}}{3.5}~\\unit{cm}$.",
+					"Sur une figure, on **code** les deux longueurs égales par le même petit trait."
+				]
+			},
+			"hint": "Il y a deux conditions à vérifier."
+		}
+	],
+	"testSpecs": []
+}
