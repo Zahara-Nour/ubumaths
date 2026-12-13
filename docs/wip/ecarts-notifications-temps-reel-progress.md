@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-13, avant toute PR._
 
-- **État** : E104, L156, L187, V252, M61, L155 corrigés et commités sur la branche (tests ciblés verts, intégration notifications verte). PR pas encore ouverte, rien poussé.
-- **Prochaine action** : relancer et lire ce qui tournait au /clear : `FORCE=1 pnpm check:incremental`, `pnpm types:cliquet`, `pnpm test:integration tests/integration/realtime-chat-client-prive.test.ts tests/integration/realtime-notifications-client.test.ts`, `VERIFS_PORT=5176 pnpm test:verifs e2e/verifs/base-locale-paquet9.spec.ts --project=ordi-chrome -g "élève"` (page Notifications, E104) ; revues `code-reviewer` (Sonnet) + `security-auditor` (Opus) sur `git diff origin/main...HEAD` (canal notifications sans filtre : payload d'une notification non visée ? `target_user_ids` exposés ?) ; `git merge origin/main` (13 commits de retard) ; puis PR.
+- **État** : E104, L156, L187, V252, M61, L155 corrigés et commités ; course de désabonnement (revue) corrigée avec test (rouge sans correctif). Revues faites : `code-reviewer` (course corrigée), `security-auditor` (aucun finding bloquant). Intégration (chat + notifications) verte, `test:verifs` paquet 9 élève vert sur Chrome (dont #3011 Notifications). PR pas encore ouverte.
+- **Prochaine action** : `FORCE=1 pnpm check:incremental` = 0, `pnpm types:cliquet`, `git merge origin/main`, push, PR (`Doc` : realtime.md à jour), `pnpm pr:merger`.
 - **En attente de David** : L153 (catalogue des succès lu par un visiteur → erreur) : (a) recommandé, lecture réservée aux comptes connectés, aucun accès nouveau ; (b) visiteurs autorisés à lire les succès actifs. Migration seulement après sa réponse (voir Journal).
 - **Pièges en cours** : verrous `typecheck` et `supabase-test` très demandés (exit 2 = attendre). Toast des succès : affiché tout de suite (choix par défaut).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-notifications-temps-reel` · `fix/ecarts-notifications-temps-reel`.
@@ -46,3 +46,8 @@ Sans question : L155 (quitter le canal du chat au démontage), L153 (mesurer d'a
   - `notifications` : la policy SELECT est déjà `TO authenticated` (migration du 2026-09-12) → anon lit 0 ligne, sans erreur. **Partie déjà corrigée.**
   - `achievements` : `select count(*) from achievements` en anon → `ERROR: permission denied for table profiles` (policy « Admins can manage achievements », FOR ALL, sans `TO`, sous-requête sur `profiles` que anon ne peut pas lire). **Vrai**, mais latent : les quatre lecteurs de `achievements` dans `src` passent par un compte connecté ou le serveur.
   - Correction = migration (`alter policy … to authenticated`) → question d'accès à David avant tout SQL.
+
+### 2026-12-13 : revues
+
+- `code-reviewer` : `unsubscribeChannel` retirait le canal du registre APRÈS `removeChannel` → un `createChannel` du même nom pendant la fermeture reprenait le canal mourant. Corrigé (retrait avant l'attente) + test dans `supabaseRealtime.svelte.test.ts`, vu rouge sur l'ancien code. `cleanup()` désabonne aussi la conversation active sans historique.
+- `security-auditor` : aucun finding bloquant. RLS SELECT de `notifications` sans `using(true)`, Realtime filtre par événement (`action_filter`), personne ne gagne d'accès. Non bloquant, hors PR : un élève visé avec d'autres lit leurs UUID dans `target_user_ids` (déjà lisible par PostgREST, antérieur) ; seule la cible `users` est testée (pas de cas voisin sans cas réel).
