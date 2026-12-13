@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage et composition proposés._
+_Mis à jour le 2026-12-13, composition validée._
 
-- **État** : découpage et composition proposés (19 séries + 1 de Préparation, 14 modèles à écrire) · **Prochaine
-  action** : phase 0 du lot après la réponse de David · **En attente de David** : validations 1 et 2 réunies + 3
-  questions (§ Questions posées) · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant
+- **État** : composition validée (20 séries, 14 modèles à écrire) ; phases 0 du lot (14 neufs) et des erreurs
+  prévues (35 repris, 80 cases) proposées · **Prochaine action** : écrire le lot et les erreurs prévues, dans un
+  worktree · **En attente de David** : « oui » aux deux phases 0 · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant
   qu'une classe n'est pas liée) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -79,6 +79,135 @@ calcul contrôler, résultat vraisemblable ?, choisir l'opération). Écartés :
 4. Erreurs prévues des 35 modèles repris : les compléter dans ce chantier, en phase 0 à part (comme au ch. 1) ?
    Recommandation : oui.
 
+### Réponse de David (2026-12-13)
+
+« je valide », en réponse au message qui reprenait la composition et les quatre recommandations : composition
+validée ; **2. oui** (partie 4 sans bilan, robot et lutin au ch. 6) ; **3. oui** (Préparation, `niveauxPreparation:
+["CM2"]`) ; **4. oui** (erreurs prévues des modèles repris dans ce chantier, phase 0 à part).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-13)
+
+14 modèles neufs, en brouillon, `grades: ['6']`, un point de 6e par modèle. Formes : **Cours** = 3 cartes
+(`courseCard`, chacune un modèle à part, non évaluable) et 3 vrai/faux ; **Méthodes** = choix **simple** de la
+démarche, sans calcul, ou étapes à ranger. Chaque variation a un coup de pouce. Aucune case à saisie : pas d'erreur
+prévue à écrire, les pièges sont les propositions fausses. Titres distincts des modèles de la prod. Question
+d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof). Rangement = nœud du point :
+6-114 → « addition » ; 6-198 → « soustraction » ; 6-115, 6-117, 6-118, 6-120 → « multiplication » ; 6-116 →
+« Décimaux : calculs » ; 6-119 → « arrondis et ordres de grandeur ».
+
+**A. Additionner et soustraire · Cours**
+
+1. C1 Carte « Poser une addition ou une soustraction de décimaux » : virgules alignées, chiffres de même rang en
+   colonne, zéros ajoutés à droite (15 = 15,0 ; 15,2 = 15,20), virgule du résultat sous les autres ; exemple
+   12,7 + 3,85 = 16,55. (6-114)
+2. C2 Vrai ou faux, 3 var. : « pour poser 12,7 + 3,85, on aligne les derniers chiffres » (faux) ; « pour calculer
+   15 − 3,6, on peut écrire 15 sous la forme 15,0 » (vrai) ; « 4,5 + 2,8 = 6,13 » (faux, 7,3), nombres tirés. ×2
+   (6-198)
+
+**B. Additionner et soustraire · Méthodes**
+
+1. M1 « Calculer 3,7 + 5,8 + 6,3 astucieusement : quels nombres regrouper d'abord ? » choix simple : ceux dont la
+   somme est un entier (3,7 et 6,3) (pièges : les deux premiers ; les deux plus grands ; ceux qui ont le même
+   chiffre des unités) ; 2 var. (3 et 4 termes), nombres tirés. ×1 (6-114)
+2. M2 « Calculer 24,6 + 1,9 de tête : que faire ? » choix simple : ajouter 2 puis retirer 0,1 (pièges : ajouter 2
+   puis ajouter 0,1 ; ajouter 1 puis ajouter 9 ; ajouter 2 puis retirer 1) ; 2 var. (+ 1,9 ; − 1,9 : retirer 2
+   puis ajouter 0,1). ×2 (6-198)
+
+**C. Multiplier par 0,1 ; 0,01 ; 0,001 · Cours**
+
+1. C3 Carte « Multiplier par 0,1 ; 0,01 ; 0,001 » : c'est diviser par 10, 100, 1 000 ; chaque chiffre recule de 1,
+   2, 3 rangs (tableau des rangs) ; 45,6 × 0,01 = 0,456 ; le résultat est plus petit. (6-116)
+2. C4 Vrai ou faux, 3 var. : « multiplier par 0,1 rend un nombre plus grand » (faux) ; « 45 × 0,01 = 0,45 »
+   (vrai) ; « 3,2 × 0,1 = 3,02 » (faux, 0,32), nombres tirés. ×2 (6-115)
+
+**D. Multiplier par 0,1 ; 0,01 ; 0,001 · Méthodes**
+
+1. M3 « Calculer 34,5 × 0,01 : que faire ? » choix simple : reculer chaque chiffre de 2 rangs, comme pour diviser
+   par 100 (pièges : avancer chaque chiffre de 2 rangs ; écrire deux zéros à la fin ; écrire 0,01 devant le
+   nombre) ; 2 var. (× 0,01 ; × 0,001). ×2 (6-115)
+
+**E. Produit de deux décimaux · Cours**
+
+1. C5 Carte « Multiplier deux nombres décimaux » : multiplier sans les virgules, puis le produit a autant de chiffres
+   après la virgule que les deux facteurs ensemble ; on n'aligne pas les virgules ; 2,3 × 1,4 = 3,22, l'aire en m²
+   d'un rectangle de 2,3 m sur 1,4 m. (6-118)
+2. C6 Vrai ou faux, 4 var. : « un produit est toujours plus grand que ses facteurs » (faux : 8 × 0,5 = 4) ;
+   « 0,2 × 0,3 = 0,6 » (faux, 0,06) ; « 2,5 × 4 = 4 × 2,5 » (vrai) ; « pour poser 3,2 × 1,5, on aligne les
+   virgules » (faux), nombres tirés. ×3 (6-117)
+
+**F. Produit de deux décimaux · Méthodes**
+
+1. M4 « Calculer 2,4 × 1,35 » : 4 étapes à ranger (calculer 24 × 135 = 3 240 ; compter les chiffres après la
+   virgule : 1 + 2 = 3 ; placer la virgule : 3,240 = 3,24 ; contrôler : 2 × 1 = 2, proche de 3,24), nombres tirés.
+   ×1 (6-118)
+
+**G. Calculer astucieusement · Méthodes**
+
+1. M5 « Calculer 0,25 × 7,3 × 4 astucieusement : que faire d'abord ? » choix simple : regrouper 0,25 × 4 = 1
+   (pièges : calculer de gauche à droite ; calculer 7,3 × 4 d'abord ; regrouper 0,25 × 7,3) ; 3 var.
+   (0,5 × 2 = 1 ; 0,25 × 4 = 1 ; 2,5 × 4 = 10), facteur du milieu tiré. ×2 (6-118)
+
+**H. Ordres de grandeur · Méthodes**
+
+1. M6 « Pour contrôler 38,7 × 5,2, par quel calcul le remplacer ? » choix simple : 40 × 5 (pièges : 30 × 5 ;
+   387 × 52 ; 38 × 5,2) ; 2 var. (un produit ; une somme 38,7 + 5,2 → 40 + 5), nombres tirés. ×1 (6-119)
+2. M7 « Léo trouve 38,7 × 5,2 = 20,124. Que penser ? » choix simple : c'est faux, le produit est proche de 40 × 5 =
+   200 (pièges : c'est juste, il y a 3 chiffres après la virgule ; c'est juste, les chiffres sont les bons ; on ne
+   peut pas savoir sans poser) ; 2 var. (virgule mal placée → faux ; résultat juste → « vraisemblable »), nombres
+   tirés. ×2 (6-119)
+
+**I. Résoudre des problèmes · Méthodes**
+
+1. M8 Choisir l'opération, 3 var. : « Le kilogramme de pommes coûte 2,40 €. Léa en achète 1,5 kg. Que
+   calcule-t-on pour trouver le prix ? » choix simple : 2,40 × 1,5 (pièges : 2,40 + 1,5 ; 2,40 ÷ 1,5 ;
+   2,40 − 1,5) ; aire d'un rectangle de 3,5 m sur 2,4 m ; prix de 0,8 L de jus à 2,5 € le litre (le facteur < 1
+   piège « multiplier, c'est agrandir »), nombres tirés. ×2 (6-120)
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → C2, M1, M2 ; partie 2 → C4, M3, C6,
+M4, M5 ; partie 3 → M6, M7, M8.
+
+## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-13)
+
+35 modèles repris, **80 cases** sans erreur prévue (toutes les variations du modèle, pas seulement celles des
+séries). Chaque erreur a son message au tutoiement et sa spec `incorrect` ; une erreur qui tombe sur la bonne
+réponse d'un tirage est ignorée par le juge. Une ou deux seulement là où il n'y en a pas trois de réelles (dit au
+lot). Ensuite : export, `update-published-questions.ts` en simulation, lancé par David.
+
+**Additionner, soustraire** (b586bdf8, 4b0b03b7, 7d57fb3b, 6a16303a, ff3ee576, eca617ae ; ex. 12,7 + 3,85 ;
+15,2 − 3,47 ; 10 − 3,6 ; 5,3 − 2,7) : parties additionnées à part (12,7 + 3,85 → 15,92) ; nombres alignés à
+droite (→ 5,12) ; retenue oubliée (16,45) ; soustraction : chiffre du bas moins chiffre du haut (5,3 − 2,7 →
+3,4), retenue oubliée sur les unités (3,6), entier recopié (10 − 3,6 → 7,6).
+
+**Regrouper, compenser** (0a93ac99, 6adcd053, 85c1b573, a2ba4759) : retenue du regroupement oubliée (3,7 + 6,3 écrit
+9,10 au lieu de 10) ; compensation dans le mauvais sens (24,6 + 1,9 → 26,6 ; 24,6 −
+1,9 → 22,6) ; ajout de 1 au lieu de 2 (25,5).
+
+**× 0,1 ; 0,01 ; 0,001** (d3348c15, 7c1f54d2, bac3e110, 4a097db2, e1b540fa, e3d87166 v2-4 ; ex. 34,5 × 0,01) :
+multiplié par 100 au lieu de divisé (3 450) ; un rang de trop ou de moins (0,0345 ; 3,45) ; e3d87166 v2-3
+(compléter ÷ ? et × ?) : 10 au lieu de 100, 0,01 au lieu de 0,1. 819df2a9 (× 10, 100, 1 000, CM2) : zéro ajouté
+derrière la virgule (3,4 × 10 → 3,40), un rang de trop ou de moins.
+
+**Produit de deux décimaux** (814a46a9, 3c40e59b, ddbce820, 571ca739, 6268eb21, f5651c7d ; ex. 0,2 × 0,3 ;
+7 × 0,4 ; 2,3 × 1,4) : virgule d'un facteur seul (0,6 ; 32,2) ; virgules oubliées (28 au lieu de 2,8) ; parties
+multipliées à part (2,3 × 1,4 → 2,12) ; 571ca739 (produit déduit d'un produit connu) : un rang de trop ou de
+moins ; f5651c7d (aire cm² → dm²) : cm² recopiés, ÷ 10 au lieu de ÷ 100.
+
+**Calculer astucieusement** (9826af8b, 4b543657, 918598f5, 341cdac0, 04586513, e8db6091, 7607426e, 0fad085e,
+4643ed4a) : × 0,5 → doublé (×2) ou ÷ 5 ; × 1,5 → a + 0,5 ou a + 1,5 ; × 2,5 → 2a + 0,5 ; × 5 → × 10 sans prendre
+la moitié, ou la moitié sans × 10 ; produits groupés : un zéro de trop ou de moins (× 10 au lieu de × 100) ;
+multiples de 10 : zéros comptés de travers.
+
+**Problèmes** (32b7a9bc v1-3) : prix et masse additionnés ; virgule mal placée (un rang) ; v3 (10 kg et 100 g) :
+× 10 et ÷ 10 inversés.
+
+**Programmes** (4aa51892 v2, case « combien de fois » : n au lieu de n + 2, n + 1 ; f1295102 v1-3) : étapes faites
+dans l'ordre inverse ; dernière étape oubliée ; v3 (÷ 2) : division oubliée.
+
+### Question posée à David
+
+Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) : oui ? Recommandation : oui.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 48 modèles exportés et lus ; composition et page publiées.
+- 2026-12-13 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
