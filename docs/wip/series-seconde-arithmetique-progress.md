@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit (PR à ouvrir)._
+_Mis à jour le 2026-12-13, après #3963._
 
-- **État** : phase 0 validée (« oui ») ; lot écrit, specs vertes, essai local fait ; PR des fichiers ouverte ·
-  **Prochaine action** : PR mergée → worktree de rangement sur `origin/main`, donner à David `create-questions
---publier` (chemin absolu) et `update-published-questions --lot series-2de-arithmetique --publier`, puis migration
-  de rangement · **En attente de David** : rien avant le merge · **Pièges en cours** : modèle de chapitre en `draft`,
-  lié à aucune classe · **Worktree / branche** : `ubumaths-wt-series-seconde-arithmetique`,
-  `feat/series-seconde-arithmetique`.
+- **État** : lot mergé (#3963) : 11 neufs + erreurs prévues de 8 publiés, en fichiers ; rien en base ·
+  **Prochaine action** : quand David a lancé les deux écritures, `git status -sb` du dépôt principal propre, ids des
+  11 neufs commités sur la branche, puis migration de rangement (`migration-rangement.ts`), PR, `security-auditor` ·
+  **En attente de David** : `create-questions --publier` (11 brouillons) et `update-published-questions --lot
+series-2de-arithmetique --publier` (8 publiés), commandes dans le message de session · **Pièges en cours** : modèle
+  de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
+  `ubumaths-wt-series-seconde-arithmetique-rangement`, `feat/series-seconde-arithmetique-rangement`.
 
 ---
 
@@ -188,3 +189,5 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
   `else` (« premier bloc pris » tombait sur la même valeur que « < lu ⩽ ») ; `53c55b4a` et `6cd78094` : deux par
   case (pas de troisième erreur réelle) ; messages de `ae8fc470` et `6cd78094` écrits sous leur forme réécrite
   (`$2 k + 2$`).
+- 2026-12-13 : #3963 mergé (CI relancée une fois : conteneur Supabase du runner pas démarré, sans lien avec la PR) ;
+  worktree de rangement ouvert.
