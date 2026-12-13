@@ -1,0 +1,230 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-418"
+	},
+	"title": "Cours : vrai ou faux sur les multiples et les diviseurs",
+	"description": "Vrai ou faux : 0 multiple de 7, 1 divise tout, −12 multiple de 4, multiple ≠ diviseur, 7 divise 7, pas de multiple d'un décimal",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$0$ est un multiple de $7$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$0=0\\times7$, et $0$ est un entier.",
+					"$0$ est un multiple de tout entier."
+				]
+			},
+			"hint": "Reviens à la définition : $a$ est un multiple de $b$ s'il existe un entier $k$ tel que $a=kb$."
+		},
+		{
+			"statement": "$1$ divise tout entier.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour tout entier $a$, $a=a\\times1$, avec $a$ entier.",
+					"Donc tout entier est un multiple de $1$ : $1$ divise tout entier."
+				]
+			},
+			"hint": "Reviens à la définition : $a$ est un multiple de $b$ s'il existe un entier $k$ tel que $a=kb$."
+		},
+		{
+			"statement": "$-12$ est un multiple de $4$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$-12=(-3)\\times4$, et $-3$ est un entier (relatif).",
+					"Les multiples de $4$ sont aussi négatifs : $\\ldots;-8;-4;0;4;8;\\ldots$"
+				]
+			},
+			"hint": "Reviens à la définition : $a$ est un multiple de $b$ s'il existe un entier $k$ tel que $a=kb$."
+		},
+		{
+			"statement": "Si $a$ est un multiple de $b$, alors $b$ est un multiple de $a$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$12$ est un multiple de $4$ ($12=3\\times4$), mais $4$ n'est pas un multiple de $12$.",
+					"C'est l'inverse : si $a$ est un multiple de $b$, alors $b$ est un **diviseur** de $a$."
+				]
+			},
+			"hint": "Reviens à la définition : $a$ est un multiple de $b$ s'il existe un entier $k$ tel que $a=kb$."
+		},
+		{
+			"statement": "$7$ est un diviseur de $7$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$7=1\\times7$, avec $1$ entier.",
+					"Tout entier est un diviseur de lui-même."
+				]
+			},
+			"hint": "Reviens à la définition : $a$ est un multiple de $b$ s'il existe un entier $k$ tel que $a=kb$."
+		},
+		{
+			"statement": "$2{,}5\\times4=10$, donc $10$ est un multiple de $2{,}5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Multiple et diviseur ne se disent que pour des **entiers** : $a=kb$ avec $a$, $b$ et $k$ entiers.",
+					"$2{,}5$ n'est pas un entier : on ne dit pas que $10$ est un multiple de $2{,}5$."
+				]
+			},
+			"hint": "Reviens à la définition : $a$ est un multiple de $b$ s'il existe un entier $k$ tel que $a=kb$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
