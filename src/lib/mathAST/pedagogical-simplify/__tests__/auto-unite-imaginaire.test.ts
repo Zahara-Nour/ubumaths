@@ -8,19 +8,20 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { simplify } from '../simplify';
+import { simplifyWithCondition } from '../under-condition';
 import { parseLatex } from '../../parser';
 import { toLatex } from '../../latex-generator';
 import { normalize, denormalize } from '../../normal';
 import { areEquivalent } from '../../equivalence';
 
-const simp = (s: string) => toLatex(simplify(parseLatex(s)).result);
+/** La réponse de `.simplifier` dans l'Atelier (repris de `simplify()`, retiré). */
+const simp = (s: string) => toLatex(simplifyWithCondition(parseLatex(s)).shown);
 const norm = (s: string) => toLatex(denormalize(normalize(parseLatex(s))));
 const hash = (s: string) => normalize(parseLatex(s)).hash;
 
 // La lettre `i` est lue `complex(0, 1)` et s'écrit `\\imaginaryI` (décision de David du
 // 2026-10-11) ; elle se range comme π et e, devant les lettres (`\\pi a`).
-describe('simplify garde i dans un produit', () => {
+describe('`.simplifier` garde i dans un produit', () => {
 	it.each([
 		['a i', '\\imaginaryI a'],
 		['i a', '\\imaginaryI a'],

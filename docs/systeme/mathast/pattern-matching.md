@@ -18,7 +18,8 @@ verifie: 2026-12-08
 Décrire **une forme** d'expression et la chercher dans un `MathNode` : vérifier une forme
 (« la réponse est-elle `ax + b` ? »), extraire des sous-expressions (le coefficient de
 `sin`), écrire des **règles de réécriture** (`x + 0 → x`). C'est le vocabulaire de
-`pedagogical-simplify` et une partie de `simplify` (cf. [README §Pipeline](README.md#le-pipeline)).
+`pedagogical-simplify` (cf. [README §Pipeline](README.md#le-pipeline)) ; `simplify()`, qui en lisait
+aussi une partie, est retiré depuis le 2026-12-13 (chantier fusion-moteurs).
 
 **Règle de la maison** : quand on cherche une forme dans un arbre, on écrit un motif
 (`P.sum`, `tryMatch`), on ne réécrit pas un parcours à la main. Une session a déjà réécrit
@@ -226,8 +227,9 @@ _Vérifié le 2026-12-08._
 
 Exportés par `#lib/mathAST/pattern/index.ts` : `arithmeticRules`, `powerRules`, `absRules`,
 `allPatternRules`, `simplifyRules`. Les autres s'importent de `pattern/rule-sets`.
-`simplifyRules` (= `absSimplifyRules`) sert à l'usage direct (`applyRules`) : `simplify()`
-ne le lit **pas**, il assemble ses jeux dans `buildSimplifyRules` (voir plus bas).
+`simplifyRules` (= `absSimplifyRules`) sert à l'usage direct (`applyRules`, avec un
+`TypeContext` pour les règles sous hypothèses : `pattern/__tests__/abs-sign.test.ts`) ; le moteur
+pédagogique ne le lit **pas**, il prend `absSimplifyRules` dans `intent-rules.ts`.
 
 | Jeu                                              | Fichier                    | Règles (noms réels)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ------------------------------------------------ | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -255,13 +257,9 @@ le 2026-12-01 `cotTimesSinRule` (`cot(a)·sin(a) → cos(a)`, `reduced` et `clea
 appelant ; les autres familles trigonométriques et hyperboliques n'en ont plus aucun hors de
 leur fichier (seul un test lit `trigPythagoreanRules`).
 
-**Qui utilise quoi** (c'est l'écart que l'ADR 0007 veut résorber) :
+**Qui utilise quoi** (`simplify()`, qui chargeait `absSimplifyRules`, `trigSimplifyRules` et
+`hypSimplifyRules`, est retiré depuis le 2026-12-13, chantier fusion-moteurs ; ADR 0007) :
 
-- `simplify()` (`simplify/simplify.ts`, `buildSimplifyRules`) : `absSimplifyRules`,
-  `trigSimplifyRules`, `hypSimplifyRules` — l'arithmétique et les puissances y sont faites
-  par `tidy`/`normalize`, pas par ces règles. Plus d'identités remarquables depuis le
-  2026-10-23 : elles factorisaient quand c'était moins cher (`x²+2x+1 → (x+1)²`), et
-  `simplify` ne factorise jamais (ADR 0007, simplify-carte § 33).
 - `pedagogical-simplify` (`intent-rules.ts`, `selectRulesForIntent`) : un mélange par
   intention — `factored` = `commonFactorRules` + `factoriserIdentityRules` (les règles de
   `algebraicFactoringRules`, les quatre numériques relues par coefficients et rangées dans

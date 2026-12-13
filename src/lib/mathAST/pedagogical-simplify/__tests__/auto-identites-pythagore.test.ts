@@ -19,13 +19,25 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { simplify } from '../simplify';
+import { rewrite } from '../pipeline';
 import { parseCustom } from '../../parser/custom';
 import { toCustom } from '../../custom-generator';
 import { areEquivalent } from '../../equivalence';
 import { trigSimplifyRules } from '../../pattern/rule-sets/trig-identities';
 
-const s = (input: string) => toCustom(simplify(parseCustom(input)).result);
+/**
+ * Ce que montre le moteur pédagogique en `auto`, identités hyperboliques
+ * chargées (`enableHyperbolic`, hors programme : chargées seulement sur demande).
+ * Repris de `simplify()`, retiré (chantier fusion-moteurs), qui les chargeait toujours.
+ */
+const s = (input: string) =>
+	toCustom(
+		rewrite(parseCustom(input), {
+			toward: 'cleanest',
+			schoolLevel: 'lycee',
+			enableHyperbolic: true
+		}).result
+	);
 
 describe('une identité qui rend une constante passe avant la factorisation', () => {
 	it('cosh(x)^2-sinh(x)^2 → 1', () => {
@@ -62,7 +74,7 @@ describe('la factorisation garde sa place partout ailleurs', () => {
 });
 
 describe('sec²(a) − 1 → tan²(a) : la seule identité qui retire un sec', () => {
-	it('la règle est chargée par simplify', () => {
+	it('la règle est chargée par le jeu trigonométrique', () => {
 		expect(trigSimplifyRules.map((r) => r.name)).toContain('sec-squared-minus-one');
 	});
 

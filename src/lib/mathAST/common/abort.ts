@@ -2,12 +2,12 @@
  * Cooperative interruption primitives for long-running synchronous mathAST
  * operations.
  *
- * `simplify()`, `normalize()`, and `areEquivalent()` accept an optional
+ * `rewriteToFixpoint()`, `normalize()`, and `areEquivalent()` accept an optional
  * `AbortSignal` and/or `timeoutMs`. Internally, passes interrogate a synchronous
  * checker between phases — zero overhead when neither is provided.
  *
  * Why not just AbortSignal? `AbortSignal.timeout(ms)` schedules its abort via
- * the event loop, which is starved while a synchronous `simplify()` call runs.
+ * the event loop, which is starved while a synchronous computation runs.
  * For wall-clock bounds on CPU-bound code we use `performance.now()` against a
  * deadline computed at call entry. External `AbortSignal` (e.g. from a Web
  * Worker host or fetch combinator) still works because we read `signal.aborted`

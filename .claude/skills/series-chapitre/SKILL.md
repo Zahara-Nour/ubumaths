@@ -268,6 +268,9 @@ Pièges propres à ces modèles :
 - commitlint limite aussi les **lignes du corps** à 100 caractères, pas seulement l'en-tête.
 - Essai local : le lien modèle → chapitre (`chapter_template_instantiations`) doit être posé **avant** le `source_id`
   de la section « Préparation » du chapitre, sinon le trigger `modele_lien_garde` refuse (Produit scalaire, 2026-12-13).
+- Message d'erreur prévu qui contient une exponentielle seule (`$e^{x}$`, `$x = e^{X}$`) : `question:specs` le réécrit
+  avec `\exponentialE` et la spec reste rouge ; l'écrire en mots (« l'exponentielle de $x$ ») (Logarithme de Tle spé,
+  2026-12-13). Total de questions d'une composition : le calculer par script, jamais à la main (198 annoncé, 199 réels).
 - Réponse attendue de 5 chiffres ou plus (15 000√3) : jugée « forme non optimale » (espace des milliers) ; choisir des
   données qui la gardent sous 10 000. Commit du fichier des séries : le type `data` est refusé par commitlint
   (`feat(series): …`).

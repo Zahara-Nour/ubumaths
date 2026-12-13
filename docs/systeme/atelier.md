@@ -3363,7 +3363,7 @@ expression, le paramètre restant une lettre. Avant, la substitution des noms la
 moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.intégrer f` ½f² + C.
 
 - **Commandes qui concluent** : `.dériver f` → `a`, `.intégrer f` → ½ax² + C, `.intégrer f de 0
-à 1` → a/2 (une intégrale bornée est réduite par `simplify` quand une fonction à paramètre est
+à 1` → a/2 (une intégrale bornée est réduite par `tidy` (exposants par `reduced`) quand une fonction à paramètre est
   citée : `(e^a − 1)/a`, et non `e^{a * 0}`), `.simplifier`, `.factoriser`, `.taylor`,
   `.équivalent`.
 - **Commandes refusées** (`PARAMETER_BLOCKED` : `.résoudre`, `.variations`, `.limite`,
@@ -3374,7 +3374,7 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
 - **Ligne de calcul** (depuis la PR C3 de `registre-reference`, 2026-12-02 : le REGISTRE, à
   partir du contexte de calcul — `withContextCalls`, `mathAST/cli/core/context-calls.ts` ; avant,
   `parameterizedLine` et `expandInput` dans `calcul.ts`) : `f(2)` → `2a`, `f` seul → `a x`,
-  `f'(2)` de `a x^2` → `4a`, `g(f(2))` → `4a²` avec g prête ; appels réduits par `simplify` dans
+  `f'(2)` de `a x^2` → `4a`, `g(f(2))` → `4a²` avec g prête ; appels réduits par `reduced` dans
   l'arbre (le moteur rend tel quel un calcul qui garde des lettres ; avant : « Fonction
   inconnue : f — définis-la d'abord »). Une égalité ou une comparaison (`f(2)=4`, qui répondait
   `false`) est refusée (« Le résultat dépend de a… », code `VALUE_AWAITED`) ; un dénominateur

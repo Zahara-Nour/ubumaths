@@ -9,7 +9,6 @@
 import { describe, it, expect } from 'vitest';
 import { parseLatex } from '../../parser';
 import { toLatex } from '../../latex-generator';
-import { simplify } from '../../index';
 import { rewrite } from '../pipeline';
 
 const CASES: Array<[string, string]> = [
@@ -46,12 +45,6 @@ describe('ln / exp avec la lettre e (constante d’Euler)', () => {
 			});
 			expect(r.result).toBe(node);
 			expect(toLatex(r.result)).toContain('\\exponentialE');
-		});
-	});
-
-	describe('simplify()', () => {
-		it.each(CASES)('%s → %s', (input, expected) => {
-			expect(toLatex(simplify(parseLatex(input)).result)).toBe(expected);
 		});
 	});
 });

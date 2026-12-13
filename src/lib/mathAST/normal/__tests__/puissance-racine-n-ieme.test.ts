@@ -36,8 +36,13 @@
 import { describe, it, expect } from 'vitest';
 import { areEquivalent } from '../../equivalence';
 import { parseLatex } from '../../parser';
-import { simplify } from '../../simplify';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
+import type { MathNode } from '../../types';
 import { toLatex } from '../../index';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 const eq = (a: string, b: string) => areEquivalent(parseLatex(a), parseLatex(b));
 
@@ -88,13 +93,17 @@ describe('l’affichage cesse de se contredire', () => {
 		'\\sqrt[4]{x}\\sqrt[4]{x}',
 		'\\sqrt[3]{x}^{2}',
 		'\\sqrt{x}\\sqrt{x}'
-	])('areEquivalent(%s, simplify(…)) vaut true', (entree) => {
+	])('areEquivalent(%s, forme montrée) vaut true', (entree) => {
 		const node = parseLatex(entree);
-		expect(areEquivalent(node, simplify(node).result)).toBe(true);
+		expect(areEquivalent(node, shown(node))).toBe(true);
 	});
 
-	it('trois racines cubiques rendent bien le radicande', () => {
-		expect(toLatex(simplify(parseLatex('\\sqrt[3]{x}\\sqrt[3]{x}\\sqrt[3]{x}')).result)).toBe('x');
+	// `simplify()` (retiré) rendait `x` ; le moteur pédagogique s'arrête à
+	// `(∛x)³` : juste, mais pas réduit (écart du chantier fusion-moteurs)
+	it('trois racines cubiques valent bien le radicande', () => {
+		const result = shown(parseLatex('\\sqrt[3]{x}\\sqrt[3]{x}\\sqrt[3]{x}'));
+		expect(areEquivalent(result, parseLatex('x'))).toBe(true);
+		expect(toLatex(result)).toBe('\\sqrt[3]{x}^3');
 	});
 });
 
@@ -172,8 +181,8 @@ describe('radicande négatif d’indice impair : opaque, pas faux', () => {
 	});
 
 	it('l’affichage ne montre plus de valeur fausse', () => {
-		expect(toLatex(simplify(parseLatex('\\sqrt[3]{-8}^{2}')).result)).not.toBe('64');
-		expect(toLatex(simplify(parseLatex('\\sqrt[3]{-8}^{2}')).result)).not.toBe('-8');
+		expect(toLatex(shown(parseLatex('\\sqrt[3]{-8}^{2}')))).not.toBe('64');
+		expect(toLatex(shown(parseLatex('\\sqrt[3]{-8}^{2}')))).not.toBe('-8');
 	});
 
 	it('un radicande positif n’est pas touché', () => {
@@ -204,23 +213,23 @@ describe('une base somme est parenthésée', () => {
 	// ils enregistraient un arbre FAUX, dont l'exposant était un nombre `"3/2"`
 	// que `compile` et `normalize` lisaient `3`. Le radical reste désormais tel
 	// quel — base dans la racine, aucune base nue, valeur juste
-	// (cf. `simplify/__tests__/preserve-valeur.test.ts`).
+	// (cf. `pedagogical-simplify/__tests__/auto-preserve-valeur.test.ts`).
 	it.each([
 		['\\sqrt[3]{x+1}^{2}', '\\sqrt[3]{x + 1}^2'],
 		['\\sqrt[4]{x+1}^{6}', '\\sqrt[4]{x + 1}^6'],
 		['\\sqrt{x+1}^{3}', '\\sqrt{x + 1}^3']
 	])('%s se rend %s', (entree, attendu) => {
-		expect(toLatex(simplify(parseLatex(entree)).result)).toBe(attendu);
+		expect(toLatex(shown(parseLatex(entree)))).toBe(attendu);
 	});
 
 	it('la dérivée d’un inverse ne montre plus une base nue', () => {
-		const rendu = toLatex(simplify(parseLatex('\\frac{-1}{(x+1)^{2}}')).result);
+		const rendu = toLatex(shown(parseLatex('\\frac{-1}{(x+1)^{2}}')));
 		expect(rendu).toContain('\\left( x + 1 \\right)');
 		expect(rendu).not.toContain('x + 1^');
 	});
 
 	it('et une base qui n’est pas une somme n’est pas parenthésée', () => {
-		expect(toLatex(simplify(parseLatex('x^{2}')).result)).toBe('x^2');
-		expect(toLatex(simplify(parseLatex('\\sqrt{x}^{3}')).result)).toBe('\\sqrt{x}^3');
+		expect(toLatex(shown(parseLatex('x^{2}')))).toBe('x^2');
+		expect(toLatex(shown(parseLatex('\\sqrt{x}^{3}')))).toBe('\\sqrt{x}^3');
 	});
 });

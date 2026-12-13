@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, fichier des séries prêt._
+_Mis à jour le 2026-12-13, chantier clos (#4035)._
 
-- **État** : 3 neufs publiés ; fichier `scripts/series/chapitres/T_SPE-logarithme.json` généré
-  (`questions/series-tspe-logarithme-fichier.py`), commité sur la branche ; simulation prod : 33 séries prêtes ;
-  essai local OK · **Prochaine action** : après l'écriture de David, vérifier en prod (33 séries, 33
-  rattachements, 0 chapitre lié), commiter les ids, PR, merge ; puis finir (§ 6 du skill) · **En attente de
-  David** : `creer-series-chapitre --publier` (commande au § Journal) · **Pièges en cours** : titres du groupe
-  « Croissances comparées » avec la partie (titres courts déjà pris par l'exponentielle) · **Worktree / branche** :
-  `../ubumaths-wt-series-tspe-logarithme-fichier`, `feat/series-tspe-logarithme-fichier`.
+- **État** : **clos**. 33 séries rattachées au modèle de chapitre en prod (0 chapitre de classe lié : publiées à la
+  première liaison), fichier `scripts/series/chapitres/T_SPE-logarithme.json` (#4035) ; 3 modèles neufs publiés
+  (#4023, rangement #4027) ; erreurs prévues de 6 publiés écrites · **Prochaine action** : aucune · **En attente de
+  David** : rien · **Pièges en cours** : aucun (piège de l'exponentielle seule versé au skill) · **Worktree /
+  branche** : aucun.
 
 ---
 
@@ -45,7 +43,7 @@ Manquent, en croissances comparées seulement : une carte, une question de cours
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-tspe-logarithme-composition.py`](questions/series-tspe-logarithme-composition.py)
+Données : [`questions/series-tspe-logarithme-composition.py`](../../wip/questions/series-tspe-logarithme-composition.py)
 (séries, modèles × quantité, variations retenues, neufs N1–N3, notes, écartés). Page à cocher, une fiche par série :
 https://claude.ai/artifact/TsUSqPNimGofoN8SZ5g32F (capacité `db`).
 
@@ -170,3 +168,7 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-rangement/scr
   publiées ; relance = 0 écriture ; page du chapitre côté prof : Préparation, 3 parties, bilans, 0 erreur de console.
   David lance :
   `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-fichier/scripts/series/chapitres/T_SPE-logarithme.json --publier`
+- 2026-12-13 : écriture en prod par David (33 enregistrées, 33 rattachées, 0 chapitre lié) ; vérifiée en prod (33
+  séries, 0 série typée sans notion ni partie, 1 Préparation) ; ids commités, #4035 mergée. Fin : journal d'année
+  (chapitre 7 coché, ligne « Préparations à revoir »), piège versé au skill, rien à verser dans `docs/systeme/`.
+  Préparations des niveaux suivants : aucun (la Tle spé est la dernière année).

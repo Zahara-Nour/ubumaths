@@ -24,9 +24,6 @@ import { toLatex } from '../index';
 import { parseLatex } from '../parser';
 import { rewrite } from '../pedagogical-simplify/pipeline';
 import type { RewriteToward } from '../pedagogical-simplify/types';
-import { simplify } from '../simplify';
-
-const parSimplify = (entree: string) => toLatex(simplify(parseLatex(entree)).result);
 
 const parIntention = (entree: string, toward: RewriteToward) =>
 	toLatex(rewrite(parseLatex(entree), { toward, schoolLevel: 'lycee' }).result);
@@ -39,35 +36,18 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 				'\\dfrac{7}{12}',
 				'\\dfrac{7}{12}',
 				'\\dfrac{7}{12}',
-				'\\dfrac{7}{12}',
 				'\\dfrac{7}{12}'
 			],
-			[
-				'\\frac{3}{6}',
-				'\\dfrac{1}{2}',
-				'\\dfrac{1}{2}',
-				'\\dfrac{1}{2}',
-				'\\dfrac{1}{2}',
-				'\\dfrac{1}{2}'
-			],
+			['\\frac{3}{6}', '\\dfrac{1}{2}', '\\dfrac{1}{2}', '\\dfrac{1}{2}', '\\dfrac{1}{2}'],
 			[
 				'\\frac{2}{4}\\cdot\\frac{6}{8}',
 				'\\dfrac{3}{8}',
 				'\\dfrac{3}{8}',
 				'\\dfrac{3}{8}',
-				'\\dfrac{3}{8}',
 				'\\dfrac{1}{2} \\cdot \\dfrac{3}{4}'
 			],
-			[
-				'\\frac{6}{8}x',
-				'\\dfrac{3 x}{4}',
-				'\\dfrac{3 x}{4}',
-				'\\dfrac{3 x}{4}',
-				'\\dfrac{3}{4} x',
-				'\\dfrac{3}{4} x'
-			]
-		])('%s', (entree, attenduSimplify, auto, reduire, developper, factoriser) => {
-			expect(parSimplify(entree)).toBe(attenduSimplify);
+			['\\frac{6}{8}x', '\\dfrac{3 x}{4}', '\\dfrac{3 x}{4}', '\\dfrac{3}{4} x', '\\dfrac{3}{4} x']
+		])('%s', (entree, auto, reduire, developper, factoriser) => {
 			expect(parIntention(entree, 'cleanest')).toBe(auto);
 			expect(parIntention(entree, 'reduced')).toBe(reduire);
 			expect(parIntention(entree, 'expanded')).toBe(developper);
@@ -77,35 +57,25 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 
 	describe('Radicaux', () => {
 		it.each([
-			['\\sqrt{8}', '2 \\sqrt{2}', '2 \\sqrt{2}', '2 \\sqrt{2}', '\\sqrt{8}', '2 \\sqrt{2}'],
+			['\\sqrt{8}', '2 \\sqrt{2}', '2 \\sqrt{2}', '\\sqrt{8}', '2 \\sqrt{2}'],
 			[
 				'\\frac{1}{\\sqrt{2}}',
 				'\\dfrac{\\sqrt{2}}{2}',
 				'\\dfrac{\\sqrt{2}}{2}',
 				'\\dfrac{\\sqrt{2}}{2}',
-				'\\dfrac{\\sqrt{2}}{2}',
 				'\\dfrac{\\sqrt{2}}{2}'
 			],
-			['\\sqrt{x}\\sqrt{x}', 'x', 'x', 'x', '\\sqrt{x} \\sqrt{x}', '\\sqrt{x} \\sqrt{x}'],
-			[
-				'\\sqrt{x^2}',
-				'\\sqrt{x^2}',
-				'\\left| x \\right|',
-				'\\left| x \\right|',
-				'\\sqrt{x^2}',
-				'\\sqrt{x^2}'
-			],
+			['\\sqrt{x}\\sqrt{x}', 'x', 'x', '\\sqrt{x} \\sqrt{x}', '\\sqrt{x} \\sqrt{x}'],
+			['\\sqrt{x^2}', '\\left| x \\right|', '\\left| x \\right|', '\\sqrt{x^2}', '\\sqrt{x^2}'],
 			[
 				'\\sqrt[3]{x}\\sqrt[3]{x}',
 				'\\sqrt[3]{x}^2',
 				'\\sqrt[3]{x}^2',
 				'\\sqrt[3]{x}^2',
-				'\\sqrt[3]{x}^2',
 				'\\sqrt[3]{x} \\sqrt[3]{x}'
 			],
-			['\\sqrt{2}\\sqrt{8}', '4', '4', '4', '4', '\\sqrt{2} \\times 2 \\sqrt{2}']
-		])('%s', (entree, attenduSimplify, auto, reduire, developper, factoriser) => {
-			expect(parSimplify(entree)).toBe(attenduSimplify);
+			['\\sqrt{2}\\sqrt{8}', '4', '4', '4', '\\sqrt{2} \\times 2 \\sqrt{2}']
+		])('%s', (entree, auto, reduire, developper, factoriser) => {
 			expect(parIntention(entree, 'cleanest')).toBe(auto);
 			expect(parIntention(entree, 'reduced')).toBe(reduire);
 			expect(parIntention(entree, 'expanded')).toBe(developper);
@@ -115,12 +85,11 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 
 	describe('Termes semblables', () => {
 		it.each([
-			['2x+3x', '5 x', '5 x', '5 x', '5 x', '5 x'],
-			['x+x', '2 x', '2 x', '2 x', '2 x', '2 x'],
-			['x-x', '0', '0', '0', '0', '0'],
-			['3x+2y+x-y', '4 x + y', '4 x + y', '4 x + y', '4 x + y', '4 x + y']
-		])('%s', (entree, attenduSimplify, auto, reduire, developper, factoriser) => {
-			expect(parSimplify(entree)).toBe(attenduSimplify);
+			['2x+3x', '5 x', '5 x', '5 x', '5 x'],
+			['x+x', '2 x', '2 x', '2 x', '2 x'],
+			['x-x', '0', '0', '0', '0'],
+			['3x+2y+x-y', '4 x + y', '4 x + y', '4 x + y', '4 x + y']
+		])('%s', (entree, auto, reduire, developper, factoriser) => {
 			expect(parIntention(entree, 'cleanest')).toBe(auto);
 			expect(parIntention(entree, 'reduced')).toBe(reduire);
 			expect(parIntention(entree, 'expanded')).toBe(developper);
@@ -134,13 +103,11 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 				'(x+1)^2',
 				'\\left( x + 1 \\right)^2',
 				'\\left( x + 1 \\right)^2',
-				'\\left( x + 1 \\right)^2',
 				'x^2 + 2 x + 1',
 				'\\left( x + 1 \\right)^2'
 			],
 			[
 				'(x+1)(x-1)',
-				'x^2 - 1',
 				'x^2 - 1',
 				'\\left( x + 1 \\right) \\left( x - 1 \\right)',
 				'x^2 - 1',
@@ -150,20 +117,11 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 				'(2x-3)(x+4)',
 				'\\left( 2 x - 3 \\right) \\left( x + 4 \\right)',
 				'\\left( 2 x - 3 \\right) \\left( x + 4 \\right)',
-				'\\left( 2 x - 3 \\right) \\left( x + 4 \\right)',
 				'2 x^2 + 5 x - 12',
 				'\\left( 2 x - 3 \\right) \\left( x + 4 \\right)'
 			],
-			[
-				'x(x+1)',
-				'x^2 + x',
-				'x^2 + x',
-				'x \\left( x + 1 \\right)',
-				'x^2 + x',
-				'x \\left( x + 1 \\right)'
-			]
-		])('%s', (entree, attenduSimplify, auto, reduire, developper, factoriser) => {
-			expect(parSimplify(entree)).toBe(attenduSimplify);
+			['x(x+1)', 'x^2 + x', 'x \\left( x + 1 \\right)', 'x^2 + x', 'x \\left( x + 1 \\right)']
+		])('%s', (entree, auto, reduire, developper, factoriser) => {
 			expect(parIntention(entree, 'cleanest')).toBe(auto);
 			expect(parIntention(entree, 'reduced')).toBe(reduire);
 			expect(parIntention(entree, 'expanded')).toBe(developper);
@@ -173,27 +131,12 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 
 	describe('Factorisation', () => {
 		it.each([
-			[
-				'x^2-1',
-				'x^2 - 1',
-				'x^2 - 1',
-				'x^2 - 1',
-				'x^2 - 1',
-				'\\left( x - 1 \\right) \\left( x + 1 \\right)'
-			],
-			[
-				'x^2+2x+1',
-				'x^2 + 2 x + 1',
-				'x^2 + 2 x + 1',
-				'x^2 + 2 x + 1',
-				'x^2 + 2 x + 1',
-				'\\left( x + 1 \\right)^2'
-			],
-			['2x+4', '2 x + 4', '2 x + 4', '2 x + 4', '2 x + 4', '2 \\left( x + 2 \\right)'],
-			['x^2+2x', 'x^2 + 2 x', 'x^2 + 2 x', 'x^2 + 2 x', 'x^2 + 2 x', 'x \\left( x + 2 \\right)'],
+			['x^2-1', 'x^2 - 1', 'x^2 - 1', 'x^2 - 1', '\\left( x - 1 \\right) \\left( x + 1 \\right)'],
+			['x^2+2x+1', 'x^2 + 2 x + 1', 'x^2 + 2 x + 1', 'x^2 + 2 x + 1', '\\left( x + 1 \\right)^2'],
+			['2x+4', '2 x + 4', '2 x + 4', '2 x + 4', '2 \\left( x + 2 \\right)'],
+			['x^2+2x', 'x^2 + 2 x', 'x^2 + 2 x', 'x^2 + 2 x', 'x \\left( x + 2 \\right)'],
 			[
 				'3x^2+6x+3',
-				'3 x^2 + 6 x + 3',
 				'3 x^2 + 6 x + 3',
 				'3 x^2 + 6 x + 3',
 				'3 x^2 + 6 x + 3',
@@ -203,21 +146,12 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 				'e^{x}+xe^{x}',
 				'x \\exponentialE^x + \\exponentialE^x',
 				'x \\exponentialE^x + \\exponentialE^x',
-				'x \\exponentialE^x + \\exponentialE^x',
 				'\\exponentialE^x + x \\exponentialE^x',
 				'\\left( x + 1 \\right) \\exponentialE^x'
 			],
-			['-2x-4', '-2 x - 4', '-2 x - 4', '-2 x - 4', '-2 x - 4', '-2 \\left( x + 2 \\right)'],
-			[
-				'x^2y+xy',
-				'x^2 y + x y',
-				'x^2 y + x y',
-				'x^2 y + x y',
-				'x^2 y + x y',
-				'x \\left( x + 1 \\right) y'
-			]
-		])('%s', (entree, attenduSimplify, auto, reduire, developper, factoriser) => {
-			expect(parSimplify(entree)).toBe(attenduSimplify);
+			['-2x-4', '-2 x - 4', '-2 x - 4', '-2 x - 4', '-2 \\left( x + 2 \\right)'],
+			['x^2y+xy', 'x^2 y + x y', 'x^2 y + x y', 'x^2 y + x y', 'x \\left( x + 1 \\right) y']
+		])('%s', (entree, auto, reduire, developper, factoriser) => {
 			expect(parIntention(entree, 'cleanest')).toBe(auto);
 			expect(parIntention(entree, 'reduced')).toBe(reduire);
 			expect(parIntention(entree, 'expanded')).toBe(developper);
@@ -230,14 +164,12 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 			[
 				'\\frac{x^2-1}{x+1}',
 				'x - 1',
-				'x - 1',
 				'\\dfrac{x^2 - 1}{x + 1}',
 				'\\dfrac{x^2 - 1}{x + 1}',
 				'x - 1'
 			],
 			[
 				'\\frac{x^2-y^2}{x-y}',
-				'x + y',
 				'x + y',
 				'\\dfrac{x^2 - y^2}{x - y}',
 				'\\dfrac{x^2 - y^2}{x - y}',
@@ -246,24 +178,21 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 			[
 				'\\frac{x^2-y^2}{x^2+2xy+y^2}',
 				'\\dfrac{x - y}{x + y}',
-				'\\dfrac{x - y}{x + y}',
 				'\\dfrac{x^2 - y^2}{2 x y + x^2 + y^2}',
 				'\\dfrac{x^2 - y^2}{x^2 + 2 x y + y^2}',
 				'\\dfrac{x - y}{x + y}'
 			],
 			// S3 (2026-10-23) : `reduced` ne simplifie plus par une base qui peut
 			// s'annuler ; `cleanest` et `factored` le font en étape, condition écrite.
-			['\\frac{x}{x}', '1', '1', '\\dfrac{x}{x}', '\\dfrac{x}{x}', '1'],
+			['\\frac{x}{x}', '1', '\\dfrac{x}{x}', '\\dfrac{x}{x}', '1'],
 			[
 				'\\frac{(x+y)^2}{x+2y}',
-				'\\dfrac{\\left( x + y \\right)^2}{x + 2 y}',
 				'\\dfrac{\\left( x + y \\right)^2}{x + 2 y}',
 				'\\dfrac{\\left( x + y \\right)^2}{x + 2 y}',
 				'\\dfrac{x^2 + 2 x y + y^2}{x + 2 y}',
 				'\\dfrac{\\left( x + y \\right)^2}{x + 2 y}'
 			]
-		])('%s', (entree, attenduSimplify, auto, reduire, developper, factoriser) => {
-			expect(parSimplify(entree)).toBe(attenduSimplify);
+		])('%s', (entree, auto, reduire, developper, factoriser) => {
 			expect(parIntention(entree, 'cleanest')).toBe(auto);
 			expect(parIntention(entree, 'reduced')).toBe(reduire);
 			expect(parIntention(entree, 'expanded')).toBe(developper);
@@ -273,13 +202,12 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 
 	describe('Puissances', () => {
 		it.each([
-			['x^{2}x^{3}', 'x^5', 'x^5', 'x^5', 'x^5', 'x^2 x^3'],
-			['(x^{2})^{3}', 'x^6', 'x^6', 'x^6', 'x^6', 'x^6'],
+			['x^{2}x^{3}', 'x^5', 'x^5', 'x^5', 'x^2 x^3'],
+			['(x^{2})^{3}', 'x^6', 'x^6', 'x^6', 'x^6'],
 			// Figeait un manque (⚠️ capacité) comblé par fix/normalize-ln-exp : normalize
 			// réduit désormais les identités de e^{…} (option A, 2026-10-05).
 			[
 				'e^{x}e^{2x}',
-				'\\exponentialE^{3 x}',
 				'\\exponentialE^{3 x}',
 				'\\exponentialE^{3 x}',
 				'\\exponentialE^{3 x}',
@@ -289,15 +217,13 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 			// réduit désormais les identités de e^{…} (option A, 2026-10-05).
 			[
 				'(e^{x})^{3}',
-				'\\left( \\exponentialE^x \\right)^3',
 				'\\exponentialE^{3 x}',
 				'\\exponentialE^{3 x}',
 				'\\exponentialE^{3 x}',
 				'\\left( \\exponentialE^x \\right)^3'
 			],
-			['x^{a}x^{b}', 'x^a x^b', 'x^{a + b}', 'x^{a + b}', 'x^a x^b', 'x^a x^b']
-		])('%s', (entree, attenduSimplify, auto, reduire, developper, factoriser) => {
-			expect(parSimplify(entree)).toBe(attenduSimplify);
+			['x^{a}x^{b}', 'x^{a + b}', 'x^{a + b}', 'x^a x^b', 'x^a x^b']
+		])('%s', (entree, auto, reduire, developper, factoriser) => {
 			expect(parIntention(entree, 'cleanest')).toBe(auto);
 			expect(parIntention(entree, 'reduced')).toBe(reduire);
 			expect(parIntention(entree, 'expanded')).toBe(developper);
@@ -307,32 +233,23 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 
 	describe('Exponentielle et logarithme', () => {
 		it.each([
-			[
-				'e^{x}',
-				'\\exponentialE^x',
-				'\\exponentialE^x',
-				'\\exponentialE^x',
-				'\\exponentialE^x',
-				'\\exponentialE^x'
-			],
+			['e^{x}', '\\exponentialE^x', '\\exponentialE^x', '\\exponentialE^x', '\\exponentialE^x'],
 			// Figeait un manque (⚠️ capacité) comblé par fix/normalize-ln-exp : normalize
 			// réduit désormais les identités de e^{…} (option A, 2026-10-05).
 			// La lettre e est la constante d'Euler (2026-10-10) : les quatre intentions
 			// réduisent `ln(e^x)`. Avant, elles rendaient `x ln(e)` (e lue comme une variable).
-			['\\ln(e^{x})', 'x', 'x', 'x', '\\ln\\left( \\exponentialE^x \\right)', 'x'],
+			['\\ln(e^{x})', 'x', 'x', '\\ln\\left( \\exponentialE^x \\right)', 'x'],
 			// Quotient de puissances de même base, aᵐ/aⁿ = aᵐ⁻ⁿ (Q48, lot 5f-5 de
 			// simplify-carte) : `cleanest` et `reduced`
 			[
 				'\\frac{e^{2x}}{e^{x}}',
-				'\\dfrac{\\exponentialE^{2 x}}{\\exponentialE^x}',
 				'\\exponentialE^x',
 				'\\exponentialE^x',
 				'\\dfrac{\\exponentialE^{2 x}}{\\exponentialE^x}',
 				'\\dfrac{\\exponentialE^{2 x}}{\\exponentialE^x}'
 			],
-			['e^{0}', '1', '1', '1', '1', '1']
-		])('%s', (entree, attenduSimplify, auto, reduire, developper, factoriser) => {
-			expect(parSimplify(entree)).toBe(attenduSimplify);
+			['e^{0}', '1', '1', '1', '1']
+		])('%s', (entree, auto, reduire, developper, factoriser) => {
 			expect(parIntention(entree, 'cleanest')).toBe(auto);
 			expect(parIntention(entree, 'reduced')).toBe(reduire);
 			expect(parIntention(entree, 'expanded')).toBe(developper);
@@ -346,13 +263,11 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 				'\\sin(x)^2+\\cos(x)^2',
 				'1',
 				'1',
-				'1',
 				'\\sin\\left( x \\right)^2 + \\cos\\left( x \\right)^2',
 				'1'
 			],
 			[
 				'\\frac{\\sin(x)}{\\cos(x)}',
-				'\\tan\\left( x \\right)',
 				'\\tan\\left( x \\right)',
 				'\\tan\\left( x \\right)',
 				'\\dfrac{\\sin\\left( x \\right)}{\\cos\\left( x \\right)}',
@@ -363,19 +278,16 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 				'\\sin\\left( 2 x \\right)',
 				'\\sin\\left( 2 x \\right)',
 				'\\sin\\left( 2 x \\right)',
-				'\\sin\\left( 2 x \\right)',
 				'\\sin\\left( 2 x \\right)'
 			],
 			[
 				'\\cos(-x)',
 				'\\cos\\left( x \\right)',
 				'\\cos\\left( x \\right)',
-				'\\cos\\left( x \\right)',
 				'\\cos\\left( -x \\right)',
 				'\\cos\\left( -x \\right)'
 			]
-		])('%s', (entree, attenduSimplify, auto, reduire, developper, factoriser) => {
-			expect(parSimplify(entree)).toBe(attenduSimplify);
+		])('%s', (entree, auto, reduire, developper, factoriser) => {
 			expect(parIntention(entree, 'cleanest')).toBe(auto);
 			expect(parIntention(entree, 'reduced')).toBe(reduire);
 			expect(parIntention(entree, 'expanded')).toBe(developper);
@@ -389,16 +301,14 @@ describe('panel de référence — docs/systeme/mathast/panel-simplifications.md
 				'-(x+1)',
 				'-\\left( x + 1 \\right)',
 				'-\\left( x + 1 \\right)',
-				'-\\left( x + 1 \\right)',
 				'-x - 1',
 				'-\\left( x + 1 \\right)'
 			],
-			['0\\cdot x', '0', '0', '0', '0', '0 \\cdot x'],
-			['1\\cdot x', 'x', 'x', 'x', 'x', '1 \\cdot x'],
-			['x+0', 'x', 'x', 'x', 'x', 'x'],
-			['-x-1', '-x - 1', '-x - 1', '-x - 1', '-x - 1', '-\\left( x + 1 \\right)']
-		])('%s', (entree, attenduSimplify, auto, reduire, developper, factoriser) => {
-			expect(parSimplify(entree)).toBe(attenduSimplify);
+			['0\\cdot x', '0', '0', '0', '0 \\cdot x'],
+			['1\\cdot x', 'x', 'x', 'x', '1 \\cdot x'],
+			['x+0', 'x', 'x', 'x', 'x'],
+			['-x-1', '-x - 1', '-x - 1', '-x - 1', '-\\left( x + 1 \\right)']
+		])('%s', (entree, auto, reduire, developper, factoriser) => {
 			expect(parIntention(entree, 'cleanest')).toBe(auto);
 			expect(parIntention(entree, 'reduced')).toBe(reduire);
 			expect(parIntention(entree, 'expanded')).toBe(developper);

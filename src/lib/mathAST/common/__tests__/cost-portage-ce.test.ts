@@ -28,12 +28,6 @@ import {
 	ln,
 	func
 } from '../../factory';
-import { simplify } from '../simplify';
-import { parseCustomSafe } from '../../parser/custom';
-import { toLatex } from '../../latex-generator';
-import type { MathNode } from '../../types';
-
-const parse = (s: string): MathNode => parseCustomSafe(s).ast!;
 
 const x = () => variable('x');
 const y = () => variable('y');
@@ -95,8 +89,8 @@ describe('la puissance : le seul poids qu’on ne porte pas', () => {
 	 * ⚠️ CE ne facture pas la puissance — « we want 2q^2 to be less expensive
 	 * than 2qq, so we ignore the exponent ». Mesuré : porté tel quel, `x^2`
 	 * coûte 1 comme `x`, donc `x² + x²` coûte aussi peu que `x + x` — et
-	 * `x² + x² → 2x²` cesse d'être retenu (un test de `simplify.test.ts` est
-	 * passé au rouge sur exactement ça).
+	 * `x² + x² → 2x²` cesse d'être retenu (un test de `simplify.test.ts`, retiré
+	 * depuis avec `simplify()`, est passé au rouge sur exactement ça).
 	 *
 	 * Leur poids ne tient que dans LEUR architecture : la forme canonique y
 	 * remplace l'expression avant que le coût n'arbitre. Chez nous le coût
@@ -144,41 +138,5 @@ describe('`cheapest` porte le biais en faveur du nouveau', () => {
 		const nouveau = add(y(), x());
 
 		expect(cheapest(ancien, nouveau)).toBe(nouveau);
-	});
-});
-
-describe('la fonction de coût est injectable', () => {
-	/**
-	 * ⚠️ C'est l'échappatoire documentée du Compute Engine — la phrase qui suit
-	 * immédiatement la description du coût par défaut : « To influence how the
-	 * complexity of an expression is measured, **set the `costFunction`
-	 * property** of the compute engine ». Ils savent que leur barème est
-	 * arbitraire, et ils l'ouvrent.
-	 *
-	 * La version précédente ne l'avait pas reprise : `computeCost` était câblé
-	 * en dur, donc « simple » voulait dire la même chose pour un CAS et pour un
-	 * élève. C'est cette porte qui permettra un jour un barème scolaire, sans
-	 * toucher au barème par défaut ni à ses deux appelants.
-	 */
-	it('un coût sur mesure change la forme retenue', () => {
-		// Depuis que `simplify` repose sur `tidy` (phase 0, §B), le barème
-		// n'arbitre plus la mise au propre — `x·x` s'écrit `x²` par construction —
-		// mais seulement les règles et le développement. Un barème qui déteste
-		// une puissance de somme fait donc développer `(x+1)²`, que le barème
-		// porté garde factorisée.
-		const detesteLesPuissancesDeSommes = (node: MathNode): number =>
-			node.type === 'superscript' && node.base.type === 'delimiter' ? 1000 : computeCost(node);
-
-		const parDefaut = simplify(parse('(x+1)^2')).result;
-		const surMesure = simplify(parse('(x+1)^2'), {
-			costFunction: detesteLesPuissancesDeSommes
-		}).result;
-
-		expect(toLatex(parDefaut)).toBe('\\left( x + 1 \\right)^2');
-		expect(toLatex(surMesure)).toBe('x^2 + 2 x + 1');
-	});
-
-	it('sans option, rien ne change', () => {
-		expect(toLatex(simplify(parse('x*x')).result)).toBe(toLatex(simplify(parse('x*x'), {}).result));
 	});
 });

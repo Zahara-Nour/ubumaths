@@ -2,8 +2,9 @@
  * Pedagogical Simplify — Types
  *
  * Domain-specific types for the simplification pedagogical pipeline. Distinct
- * from the algorithmic `simplify()` orchestrator (which uses cost-fixpoint
- * over `rewriteToFixpoint()` and frequently produces non-pedagogical step traces — see
+ * from the algorithmic `simplify()` orchestrator, retired since (chantier
+ * fusion-moteurs), which used cost-fixpoint
+ * over `rewriteToFixpoint()` and frequently produced non-pedagogical step traces — see
  * `docs/wip/simplify-stepper-progress.md` § A for the empirical analysis).
  *
  * Architecture (Option C′) :

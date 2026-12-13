@@ -5,7 +5,8 @@
  *
  *   2*3*(x+1)^2   ->  2 \times 3 \times (x+1)^2
  *
- * Deux nombres ADJACENTS que `simplify` laissait tels quels. Sans le facteur
+ * Deux nombres ADJACENTS que `simplify()` (retiré depuis, chantier
+ * fusion-moteurs) laissait tels quels. Sans le facteur
  * parenthésé — `2*3*x`, `3*sin(x)*2` — le regroupement se faisait très bien.
  *
  * CAUSE : le seul chemin qui regroupait les coefficients était `normalizePass`,
@@ -19,14 +20,15 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { simplify } from '../index';
+import { simplifyWithCondition } from '../under-condition';
 import { parseCustomSafe } from '../../parser/custom';
 import { toLatex } from '../../latex-generator';
 
+/** La réponse de `.simplifier` dans l'Atelier (repris de `simplify()`, retiré). */
 function simplified(source: string): string {
 	const parsed = parseCustomSafe(source);
 	if (parsed.ast === null) throw new Error(`parse KO : ${source}`);
-	return toLatex(simplify(parsed.ast).result).replace(/\s+/g, ' ').trim();
+	return toLatex(simplifyWithCondition(parsed.ast).shown).replace(/\s+/g, ' ').trim();
 }
 
 describe('les coefficients se regroupent devant un facteur parenthésé', () => {
