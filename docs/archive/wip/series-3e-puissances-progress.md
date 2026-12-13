@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3938 et `db:migrate`._
+_Mis à jour le 2026-12-13. Chantier clos._
 
-- **État** : 18 brouillons rangés, tagués, relecture validée (« je valide ») · **Prochaine action** : après la
-  publication, fichier des séries (§ 5 du skill) · **En attente de David** : `publier-lot --publier` ; adresse de relecture :
-  `/dev/modeles?noeud=3~ba60d71a-751d-42f2-96ab-ef3d1780351e&statut=draft` (branche « Nombres et calculs » de 3e :
-  les 18 seuls) · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
+- **État** : 15 séries en prod (13 du bloc, 2 de Préparation), rattachées au modèle de chapitre ; fichier
+  `scripts/series/chapitres/3-puissances.json` sur `main` · **Prochaine action** : aucune · **En attente de David** :
+  rien · **Pièges en cours** : 0 chapitre de classe lié (les séries se diffuseront au premier lien) · **Worktree /
+  branche** : aucun.
 
 ---
 
@@ -33,7 +33,7 @@ ailleurs. Voisins de 4e (4-010, 4-011, 4-015 à 4-018) et de 5e lus variation pa
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-3e-puissances-composition.py`](questions/series-3e-puissances-composition.py).
+Données : [`questions/series-3e-puissances-composition.py`](../../wip/questions/series-3e-puissances-composition.py).
 Page unique : https://claude.ai/artifact/VqmpcvZudT3ejzjmc2E859 (page brute de `page-a-cocher.ts` sur les 26
 modèles retenus, découpage et composition en tête).
 
@@ -145,7 +145,7 @@ partie 2 → C8, C9, M4, M5, M6, M7, M8.
 - 2026-12-13 : découpage, composition et les 3 recommandations validés (« oui ») ; phase 0 du lot des 18 modèles
   proposée.
 - 2026-12-13 : phase 0 validée (« oui ») ; lot des 18 modèles écrit
-  ([`questions/series-3e-puissances.py`](questions/series-3e-puissances.py)). Specs vertes (18 fichiers, 100
+  ([`questions/series-3e-puissances.py`](../../wip/questions/series-3e-puissances.py)). Specs vertes (18 fichiers, 100
   tirages par variation ; C9 et M6 corrigés : `\textcolor` hors `$`) ; simulation contre la prod : 18 à créer,
   0 homonyme ; essai en base locale (copie du lot) : 18 brouillons créés, aperçu admin de A1, M2, C5, M7 vu à
   390 px, 0 erreur de console. Piège : l'aperçu prof (`/dashboard/teacher/contenu/templates/<id>/apercu`) rend 404
@@ -162,3 +162,14 @@ partie 2 → C8, C9, M4, M5, M6, M7, M8.
   3-005, 2 « quotient de puissances » / 3-052, 6 + 2 « notation scientifique » / 3-006, 3-007). Relecture demandée.
 - 2026-12-13 : relecture validée par David (« je valide »), aucun verdict en base. `publier-lot` en simulation : 18
   brouillons passent le contrôle ; `garde-niveaux-tags` : aucun niveau manquant.
+- 2026-12-13 : 18/18 publiés par David. Fichier des séries généré
+  ([`questions/series-3e-puissances-fichier.py`](../../wip/questions/series-3e-puissances-fichier.py)) : 15 séries, 104
+  questions. Simulation prod : 15 prêtes, 0 refus. Essai local (modèle « Puissances 3e (essai) » et son chapitre dans
+  la classe « 3e (essai) », section « Préparation » de `source_id` = celle du modèle ; 18 brouillons locaux publiés ;
+  4 problèmes absents en local et « Puissances : bases cachées » retirés de la copie, car le titre désigne en local le
+  modèle de 2de) : 15 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof : Préparation (2
+  séries), deux parties, groupes, bilans en fin de partie, 0 erreur de console. Une série sans nom de groupe
+  s'affiche sous le nom de sa notion, en minuscules (« puissances de 10 », « notation scientifique »).
+- 2026-12-13 : écriture en prod par David : 15 enregistrées, 15 rattachées, 0 publication (0 chapitre lié). Vérifié
+  en prod : 13 séries typées avec notion et partie, 2 de Préparation dans leur section. Chantier clos, journal
+  archivé.
