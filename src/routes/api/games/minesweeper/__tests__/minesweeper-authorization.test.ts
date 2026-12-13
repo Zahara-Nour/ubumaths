@@ -141,9 +141,8 @@ describe('POST /api/games/minesweeper/start', () => {
 		const mockSupabase = createMockSupabase();
 		const locals = createMockLocals(TEST_IDS.student, mockSupabase);
 
-		// requireRoles fetches profile first (.single()), then handler inserts game (.single())
+		// Le profil vient de locals.profile (posé par le hook en prod) : le handler lit seulement la partie
 		mockSequence(mockSupabase, [
-			{ data: mockProfiles.student, error: null }, // requireRoles profile check
 			{ data: mockGame as any, error: null } // insert game
 		]);
 
@@ -164,12 +163,11 @@ describe('POST /api/games/minesweeper/start', () => {
 		const { POST } = await import('../start/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.teacher, mockSupabase);
+		const locals = createMockLocals(TEST_IDS.teacher, mockSupabase, 'teacher');
 
 		// Teachers are now allowed (requireRoles(['student','teacher']))
-		// requireRoles fetches profile (.single()), then handler inserts game (.single())
+		// Le profil vient de locals.profile (posé par le hook en prod) : le handler lit seulement la partie
 		mockSequence(mockSupabase, [
-			{ data: mockProfiles.teacher, error: null }, // requireRoles profile check
 			{ data: mockGame as any, error: null } // insert game
 		]);
 
@@ -189,7 +187,7 @@ describe('POST /api/games/minesweeper/start', () => {
 		const { POST } = await import('../start/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.admin, mockSupabase);
+		const locals = createMockLocals(TEST_IDS.admin, mockSupabase, 'admin');
 
 		// Mock profile check (admin)
 		mockSuccess(mockSupabase, mockProfiles.admin);
@@ -238,9 +236,8 @@ describe('POST /api/games/minesweeper/[id]/complete', () => {
 		const mockSupabase = createMockSupabase();
 		const locals = createMockLocals(TEST_IDS.student, mockSupabase);
 
-		// requireRoles fetches profile (.single()), then handler fetches game (.single())
+		// Le profil vient de locals.profile (posé par le hook en prod) : le handler lit seulement la partie
 		mockSequence(mockSupabase, [
-			{ data: mockProfiles.student, error: null }, // requireRoles profile check
 			{
 				data: { ...mockGame, grid_state: validBeginnerGridState } as any,
 				error: null
@@ -286,11 +283,10 @@ describe('POST /api/games/minesweeper/[id]/complete', () => {
 		const { POST } = await import('../[id]/complete/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.teacher, mockSupabase);
+		const locals = createMockLocals(TEST_IDS.teacher, mockSupabase, 'teacher');
 
 		// Teachers are now allowed (requireRoles(['student','teacher']))
 		mockSequence(mockSupabase, [
-			{ data: mockProfiles.teacher, error: null }, // requireRoles profile check
 			{
 				data: {
 					...mockGame,
@@ -334,7 +330,7 @@ describe('POST /api/games/minesweeper/[id]/complete', () => {
 		const { POST } = await import('../[id]/complete/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.admin, mockSupabase);
+		const locals = createMockLocals(TEST_IDS.admin, mockSupabase, 'admin');
 
 		// Mock profile check (admin)
 		mockSuccess(mockSupabase, mockProfiles.admin);
@@ -391,9 +387,8 @@ describe('POST /api/games/minesweeper/[id]/loss', () => {
 		const mockSupabase = createMockSupabase();
 		const locals = createMockLocals(TEST_IDS.student, mockSupabase);
 
-		// requireRoles fetches profile (.single()), then handler fetches game (.single())
+		// Le profil vient de locals.profile (posé par le hook en prod) : le handler lit seulement la partie
 		mockSequence(mockSupabase, [
-			{ data: mockProfiles.student, error: null }, // requireRoles profile check
 			{
 				data: { ...mockGame, grid_state: validBeginnerGridState } as any,
 				error: null
@@ -430,11 +425,10 @@ describe('POST /api/games/minesweeper/[id]/loss', () => {
 		const { POST } = await import('../[id]/loss/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.teacher, mockSupabase);
+		const locals = createMockLocals(TEST_IDS.teacher, mockSupabase, 'teacher');
 
 		// Teachers are now allowed (requireRoles(['student','teacher']))
 		mockSequence(mockSupabase, [
-			{ data: mockProfiles.teacher, error: null }, // requireRoles profile check
 			{
 				data: {
 					...mockGame,
@@ -470,7 +464,7 @@ describe('POST /api/games/minesweeper/[id]/loss', () => {
 		const { POST } = await import('../[id]/loss/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.admin, mockSupabase);
+		const locals = createMockLocals(TEST_IDS.admin, mockSupabase, 'admin');
 
 		// Mock profile check (admin)
 		mockSuccess(mockSupabase, mockProfiles.admin);
@@ -569,7 +563,7 @@ describe('POST /api/games/minesweeper/[id]/hint', () => {
 		const { POST } = await import('../[id]/hint/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.teacher, mockSupabase);
+		const locals = createMockLocals(TEST_IDS.teacher, mockSupabase, 'teacher');
 
 		// Mock profile check (teacher)
 		mockSuccess(mockSupabase, mockProfiles.teacher);
@@ -591,7 +585,7 @@ describe('POST /api/games/minesweeper/[id]/hint', () => {
 		const { POST } = await import('../[id]/hint/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.admin, mockSupabase);
+		const locals = createMockLocals(TEST_IDS.admin, mockSupabase, 'admin');
 
 		// Mock profile check (admin)
 		mockSuccess(mockSupabase, mockProfiles.admin);
@@ -660,7 +654,7 @@ describe('GET /api/games/minesweeper/current', () => {
 		const { GET } = await import('../current/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.teacher, mockSupabase);
+		const locals = createMockLocals(TEST_IDS.teacher, mockSupabase, 'teacher');
 
 		// Teachers are now allowed (requireRoles(['student','teacher']))
 		// requireRoles fetches profile (.single()), then handler uses maybeSingle
@@ -682,7 +676,7 @@ describe('GET /api/games/minesweeper/current', () => {
 		const { GET } = await import('../current/+server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.admin, mockSupabase);
+		const locals = createMockLocals(TEST_IDS.admin, mockSupabase, 'admin');
 
 		// Mock profile check (admin)
 		mockSuccess(mockSupabase, mockProfiles.admin);

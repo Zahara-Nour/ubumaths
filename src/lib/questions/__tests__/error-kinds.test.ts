@@ -390,9 +390,18 @@ describe('expressions (chantier erreurs-expressions, familles 1 à 5)', () => {
 		expect(errorGuessSentence({ kind: 'term-missing' })).toBe(
 			'Il te manque un terme. Vérifie ton calcul.'
 		);
+		// Un signe faux : la même phrase, dans un terme ou dans une parenthèse (exposant compris)
+		expect(errorGuessSentence({ kind: 'term-sign' })).toBe(
+			"Un signe n'est pas le bon. Vérifie ton calcul."
+		);
+		expect(errorGuessSentence({ kind: 'parenthesis-sign' })).toBe(
+			errorGuessSentence({ kind: 'term-sign' })
+		);
+		expect(errorGuessSentence({ kind: 'numeric-factor' })).toBe(
+			'Il manque un nombre en facteur, ou il y en a un en trop. Vérifie ton calcul.'
+		);
 		const kinds = ['term-missing', 'term-sign', 'parenthesis-sign', 'numeric-factor'] as const;
 		const sentences = kinds.map((kind) => errorGuessSentence({ kind }));
-		expect(new Set(sentences).size).toBe(kinds.length);
 		for (const s of sentences) expect(s).toMatch(/^[^$\\]+\. Vérifie [^$]+\.$/);
 	});
 

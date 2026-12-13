@@ -653,29 +653,47 @@ export async function joinRace(actors: RaceActors, code: string): Promise<JoinRe
 
 export async function readRiderState(actors: RaceActors, raceId: string): Promise<RiderState> {
 	const { service, userId } = actors;
-	const { data: rider, error } = await service
-		.from('grand_prix_riders')
-		.select('team_index, race_name, next_position, correct_count, wrong_count, stumbled_until')
-		.eq('race_id', raceId)
-		.eq('student_id', userId)
+	// Un seul appel : la course et SON cavalier. `!inner` + filtre sur l'élève de la session :
+	// pas cavalier (ou course inconnue) = aucune ligne = 404, comme avant.
+	const { data, error } = await service
+		.from('grand_prix_races')
+		.select(
+			'id, teacher_id, status, format, question_count, winner_team, ' +
+				'grand_prix_riders!inner(team_index, race_name, next_position, correct_count, wrong_count, stumbled_until)'
+		)
+		.eq('id', raceId)
+		.eq('grand_prix_riders.student_id', userId)
 		.maybeSingle();
 	if (error) {
 		logger.error('[grand-prix] Cavalier illisible :', error);
 		throw new GrandPrixError(500, UNAVAILABLE);
 	}
-	const race = rider ? await readRace(service, raceId) : null;
-	if (!rider || !race) throw new GrandPrixError(404, 'Course introuvable');
+	const { grand_prix_riders: riders, ...race } = (data ?? {}) as unknown as Partial<RaceRow> & {
+		grand_prix_riders?: Array<{
+			team_index: number;
+			race_name: string;
+			next_position: number;
+			correct_count: number;
+			wrong_count: number;
+			stumbled_until: string | null;
+		}>;
+	};
+	const rider = riders?.[0];
+	if (!rider || !data) throw new GrandPrixError(404, 'Course introuvable');
+	const raceRow = race as RaceRow;
 
 	return {
 		raceId,
-		status: race.status,
-		format: race.format,
+		status: raceRow.status,
+		format: raceRow.format,
 		teamIndex: rider.team_index,
 		raceName: rider.race_name,
 		question:
-			race.status === 'running' ? await publicQuestionAt(service, race, rider.next_position) : null,
-		stumbledUntil: race.status === 'running' ? rider.stumbled_until : null,
-		summary: race.status === 'finished' ? await riderSummary(service, race, rider) : null
+			raceRow.status === 'running'
+				? await publicQuestionAt(service, raceRow, rider.next_position)
+				: null,
+		stumbledUntil: raceRow.status === 'running' ? rider.stumbled_until : null,
+		summary: raceRow.status === 'finished' ? await riderSummary(service, raceRow, rider) : null
 	};
 }
 
@@ -753,51 +771,60 @@ export async function abandonRace(actors: RaceActors, raceId: string): Promise<v
 // ============================================================================
 
 export async function readRaceBoard(actors: RaceActors, raceId: string): Promise<RaceBoard> {
-	await teacherRace(actors, raceId);
 	const { service } = actors;
-	const { data: race, error } = await service
+	// Un seul appel pour la course, sa classe, ses cavaliers et ses écuries (lecture en
+	// service, propriété vérifiée ici). Jamais `student_id` : le tableau est projeté devant la classe.
+	const { data, error } = await service
 		.from('grand_prix_races')
 		.select(
-			'id, status, format, join_code, title, strides_per_rider, winner_team, started_at, class_id'
+			'id, teacher_id, status, format, join_code, title, strides_per_rider, winner_team, started_at, ' +
+				'classes(name), grand_prix_riders(team_index, race_name, joined_at), ' +
+				'grand_prix_teams(team_index, strides, finish_line)'
 		)
 		.eq('id', raceId)
-		.single();
-	if (error || !race) {
+		.order('joined_at', { referencedTable: 'grand_prix_riders' })
+		.maybeSingle();
+	if (error) {
 		logger.error('[grand-prix] Course illisible :', error);
 		throw new GrandPrixError(500, UNAVAILABLE);
 	}
-	const [{ data: klass }, { data: riders, error: ridersError }, teams, flags] = await Promise.all([
-		service.from('classes').select('name').eq('id', race.class_id).maybeSingle(),
-		// Jamais `student_id` : le tableau est projeté devant la classe
-		service
-			.from('grand_prix_riders')
-			.select('team_index, race_name, joined_at')
-			.eq('race_id', raceId)
-			.order('joined_at'),
-		readStandings(service, raceId),
-		service
-			.from('grand_prix_flags')
-			.select('*', { count: 'exact', head: true })
-			.eq('race_id', raceId)
-	]);
-	if (flags.error) logger.error('[grand-prix] Signalements illisibles :', flags.error);
-	if (ridersError) {
-		logger.error('[grand-prix] Cavaliers illisibles :', ridersError);
-		throw new GrandPrixError(500, UNAVAILABLE);
+	const race = data as unknown as {
+		id: string;
+		teacher_id: string;
+		status: string;
+		format: string;
+		join_code: string;
+		title: string;
+		strides_per_rider: number;
+		winner_team: number | null;
+		started_at: string | null;
+		classes: { name: string } | null;
+		grand_prix_riders: Array<{ team_index: number; race_name: string; joined_at: string }>;
+		grand_prix_teams: Array<{ team_index: number; strides: number; finish_line: number | null }>;
+	} | null;
+	if (!race || race.teacher_id !== actors.userId) {
+		throw new GrandPrixError(404, 'Course introuvable');
 	}
+	const { count, error: flagsError } = await service
+		.from('grand_prix_flags')
+		.select('*', { count: 'exact', head: true })
+		.eq('race_id', raceId);
+	if (flagsError) logger.error('[grand-prix] Signalements illisibles :', flagsError);
 	return {
 		raceId,
 		status: race.status as RaceStatus,
 		format: race.format as RaceFormat,
 		joinCode: race.join_code,
 		title: race.title,
-		className: klass?.name ?? '',
+		className: race.classes?.name ?? '',
 		strideCount: race.strides_per_rider,
 		winnerTeam: race.winner_team,
 		startedAt: race.started_at,
-		teams: [...teams].sort((x, y) => x.teamIndex - y.teamIndex),
-		riders: (riders ?? []).map((r) => ({ teamIndex: r.team_index, raceName: r.race_name })),
-		flagCount: flags.count ?? 0
+		teams: race.grand_prix_teams
+			.map((t) => ({ teamIndex: t.team_index, strides: t.strides, finishLine: t.finish_line }))
+			.sort((x, y) => x.teamIndex - y.teamIndex),
+		riders: race.grand_prix_riders.map((r) => ({ teamIndex: r.team_index, raceName: r.race_name })),
+		flagCount: count ?? 0
 	};
 }
 

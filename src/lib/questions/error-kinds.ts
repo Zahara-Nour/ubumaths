@@ -110,11 +110,12 @@ const ERROR_KIND_SENTENCES: Record<Exclude<ErrorKind, 'power-of-ten'>, string> =
 		"Ta réponse est le carré du résultat : vérifie si tu n'as pas mis un carré en trop.",
 	// Expressions : la phrase ne nomme pas ce qui manque (décision de David, 2026-12-13)
 	'term-missing': 'Il te manque un terme. Vérifie ton calcul.',
-	'term-sign': "Un de tes termes n'a pas le bon signe. Vérifie ton calcul.",
+	// Un signe faux : même phrase dans un terme ou dans une parenthèse (exposant,
+	// dénominateur compris), elle ne dit pas où ; le prof garde les deux noms
+	'term-sign': "Un signe n'est pas le bon. Vérifie ton calcul.",
 	opposite: "Ta réponse est l'opposé du résultat : vérifie le signe.",
-	'parenthesis-sign': "Un signe dans une parenthèse n'est pas le bon. Vérifie ton calcul.",
-	'numeric-factor':
-		'Ta réponse est le résultat multiplié par un nombre. Vérifie le nombre en facteur.'
+	'parenthesis-sign': "Un signe n'est pas le bon. Vérifie ton calcul.",
+	'numeric-factor': 'Il manque un nombre en facteur, ou il y en a un en trop. Vérifie ton calcul.'
 };
 
 /** Ordre d'affichage des comptes, à égalité */

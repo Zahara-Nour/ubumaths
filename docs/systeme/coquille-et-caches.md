@@ -321,6 +321,8 @@ _Vérifié le 2026-12-08._
 
 `activityStore` de `activity.svelte.ts` lit `/api/notifications/unread-count` et
 `/api/messages/unread-count` en parallèle et écrit dans `notificationStore` et `privateMessages`.
+Les deux API ne nomment pas leur nombre pareil (`{ count }`, `{ unreadCount }`, lus par un schéma
+Zod) ; une réponse en erreur ou illisible laisse le compteur à sa valeur.
 Un seul appel : au premier montage du layout du tableau de bord. Pas de minuterie ; pour les
 notifications, le temps réel relance ensuite la lecture ([realtime.md](realtime.md)).
 

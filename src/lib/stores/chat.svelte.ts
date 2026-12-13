@@ -494,9 +494,8 @@ class ChatStore {
 		const channelName = `chat-${conversationId}`;
 
 		try {
-			await supabaseRealtimeManager.unsubscribeChannel(channelName);
-
-			// Clear reconnection state for this conversation
+			// État de reconnexion effacé AVANT l'attente : après, il pourrait déjà
+			// appartenir à un nouvel abonnement à la même conversation.
 			const reconnectTimer = this.reconnectTimers.get(conversationId);
 			if (reconnectTimer) {
 				clearTimeout(reconnectTimer);
@@ -504,6 +503,8 @@ class ChatStore {
 			}
 			this.reconnectAttempts.delete(conversationId);
 			this.isReconnecting.delete(conversationId);
+
+			await supabaseRealtimeManager.unsubscribeChannel(channelName);
 
 			logger.info(`Unsubscribed from conversation: ${conversationId}`);
 		} catch (error) {
@@ -1866,16 +1867,14 @@ class ChatStore {
 
 		logger.info('Chat store cleanup starting');
 
-		// Unsubscribe from all active conversations
-		for (const conversationId of this.messages.keys()) {
-			try {
-				await this.unsubscribeFromConversation(conversationId);
-			} catch (error) {
-				logger.error('Error unsubscribing during cleanup', { conversationId, error });
-			}
-		}
+		// Tout l'état est remis à zéro AVANT d'attendre la fermeture des canaux :
+		// une fenêtre de chat remontée aussitôt (retour arrière) peut ainsi
+		// réinitialiser le store sans que cette fin de nettoyage ne l'efface.
+		// Conversations chargées ET conversation active (abonnée avant que son
+		// historique ne soit arrivé).
+		const conversationIds = new Set(this.messages.keys());
+		if (this.activeConversationId) conversationIds.add(this.activeConversationId);
 
-		// Clear all state
 		this.messages.clear();
 		this.conversationsMap.clear();
 		this.hasMore.clear();
@@ -1900,6 +1899,15 @@ class ChatStore {
 		this.supabase = null;
 		this.userId = null;
 		this.currentUser = null;
+
+		// Unsubscribe from all active conversations
+		for (const conversationId of conversationIds) {
+			try {
+				await this.unsubscribeFromConversation(conversationId);
+			} catch (error) {
+				logger.error('Error unsubscribing during cleanup', { conversationId, error });
+			}
+		}
 
 		logger.info('Chat store cleanup complete');
 	}
