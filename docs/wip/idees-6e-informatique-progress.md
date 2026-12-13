@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit, PR 1 (fichiers du lot) à ouvrir._
+_Mis à jour le 2026-12-13, après #3931._
 
-- **État** : lot écrit et vérifié (3 neufs : F1 « Où arrive le robot ? » 4 var., F2 « Quel tracé fait le lutin ? » 3 var., F5 « Écrire une formule simple dans un tableur » 4 var. sans point ; 3 variations ajoutées à a8ec4c14, 2 à 94d75415) ; specs toutes vertes ; essai local fait et nettoyé · **Prochaine action** : PR 1 (fichiers seuls) mergée → worktree de rangement → David crée les brouillons en prod (`create-questions --publier`, chemin absolu) → migrations de rangement et de contenu générées · **En attente de David** : rien avant le merge de la PR 1 · **Pièges en cours** : un bloc entier (robot, tableur) dans un `{{if:…}}` n'est pas relu comme un bloc, et un `|` de tableur coupe le `{{if}}` : seules des lignes varient · **Worktree / branche** : `../ubumaths-wt-idees-6e-informatique`, `data/idees-6e-informatique`
+- **État** : lot mergé (#3931 : 3 neufs, 5 variations de a8ec4c14 et 94d75415) · **Prochaine action** : David crée les 3 brouillons en prod ; puis migrations de rangement (`migration-rangement.ts`) et de contenu (`migration-contenu.ts`) générées dans ce worktree, `security-auditor`, PR 2, `db:migrate` · **En attente de David** : `pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-idees-6e-informatique-rangement/scripts/questions/idees-6e-informatique-neufs --publier` (depuis le dépôt principal) · **Pièges en cours** : un bloc entier dans un `{{if:…}}` n'est pas relu comme un bloc ; un `|` de tableur coupe le `{{if}}` ; indices des choix en variables · **Worktree / branche** : `../ubumaths-wt-idees-6e-informatique-rangement`, `data/idees-6e-informatique-rangement`
 
 Page à cocher : https://claude.ai/artifact/4oxwtva7FgL8Fn1rzphoTP (Oui / Non / Autrement + note, collection `verdicts`).
 
@@ -64,3 +64,4 @@ Question d'accès de la migration : personne ne gagne d'accès, on range des mod
   caractères) mesuré alors qu'en prod il est jugé avant la garde (`answer-validator.ts`, construire
   `tableur` avant `isAnswerTooComplex`, et case de type texte) → `tableur` ajouté aux cases exemptées du
   test, comme le robot (premier modèle de tableur du corpus).
+- 2026-12-13 : #3931 mergée (CI verte après le correctif). Worktree de rangement ouvert sur `origin/main`.
