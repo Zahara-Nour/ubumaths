@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot des 18 modèles écrit._
+_Mis à jour le 2026-12-13, après #3935._
 
-- **État** : phase 0 validée ; lot des 18 modèles écrit (`scripts/questions/3-series-puissances/`), PR ouverte ·
-  **Prochaine action** : merge, puis worktree de rangement et brouillons en prod (David) · **En attente de David** :
-  rien avant le merge · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : `ubumaths-wt-series-3e-puissances`, `data/series-3e-puissances`.
+- **État** : lot des 18 modèles mergé (#3935), fichiers dans `scripts/questions/3-series-puissances/` · **Prochaine
+  action** : après la création des brouillons en prod, commiter les ids, générer la migration de rangement
+  (`migration-rangement.ts`), test rouge sans elle, `security-auditor`, PR · **En attente de David** : la commande
+  `create-questions --publier` (chemin absolu du worktree) · **Pièges en cours** : 0 chapitre de classe lié ·
+  **Worktree / branche** : `ubumaths-wt-series-3e-puissances`, `data/series-3e-puissances-rangement`.
 
 ---
 
@@ -149,3 +151,5 @@ partie 2 → C8, C9, M4, M5, M6, M7, M8.
   0 homonyme ; essai en base locale (copie du lot) : 18 brouillons créés, aperçu admin de A1, M2, C5, M7 vu à
   390 px, 0 erreur de console. Piège : l'aperçu prof (`/dashboard/teacher/contenu/templates/<id>/apercu`) rend 404
   sur un brouillon ; prendre `/dashboard/admin/questions/<id>/preview` avec `--compte admin`.
+- 2026-12-13 : #3935 mergée (lot des 18 modèles). Worktree de rangement ouvert sur `origin/main`
+  (`data/series-3e-puissances-rangement`). Création des brouillons en prod demandée à David.

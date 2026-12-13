@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage et composition validés._
+_Mis à jour le 2026-12-13, migration appliquée._
 
-- **État** : découpage et composition validés par David (3 recommandations comprises) ; phase 0 du lot (16 modèles)
-  proposée · **Prochaine action** : après sa validation, worktree `../ubumaths-wt-series-tspe-limites`, générateur
-  `docs/wip/questions/series-tspe-limites.py` → `scripts/questions/tspe-series-limites/` · **En attente de David** :
-  validation de la phase 0 · **Pièges en cours** : D1 tagué TSPE-403 (TSPE-399 est sur le nœud « opérations ») ;
-  titres de groupe distincts de ceux du ch. 1 · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 16 brouillons en prod, rangés et tagués (`db:migrate` par David) ; `publier-lot` en simulation : 16
+  passent · **Prochaine action** : après la relecture validée par David, sa publication (`publier-lot --publier`),
+  puis le fichier des séries (`scripts/series/chapitres/T_SPE-limites-de-fonctions.json`, nouveau worktree) · **En
+  attente de David** : relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` · **Pièges en cours** : D1 tagué
+  TSPE-403 · **Worktree / branche** : aucun.
 
 ---
 
@@ -146,3 +146,30 @@ rien de neuf (brouillons, visibles des seuls admin et prof).
 
 Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → A2, B2, C2 ; partie 2 → F1, F2, F3, H2,
 I1, I2 (6 ; la composition disait 7 : l'écart vient de ce que D et E n'ont qu'une carte).
+
+## Lot des modèles : écriture (2026-12-13)
+
+- Phase 0 validée par David (« oui »).
+- Générateur `docs/wip/questions/series-tspe-limites.py` → `scripts/questions/tspe-series-limites/` : **16** modèles,
+  tous `T_SPE`, brouillons. Titres vérifiés absents de la prod (simulation : 16 à créer).
+- Vérifié : `question:specs` 16/16 importables (toutes les specs vertes, tous les tirages réussis) ; créés en base
+  locale (copie, scratchpad) ; page de relecture lue en entier : seules alertes « sans point · sans nœud » (levées par
+  la migration) et le bloc ranger de F3 non dessiné ; aperçu admin de F3 (`pnpm voir --compte admin --chrome`) :
+  étapes à ranger, formules rendues, 0 erreur de console.
+- Écarts à la phase 0 : I2 v0, une bille lâchée dans l'huile (cm/s) au lieu du parachutiste (vitesse nulle à
+  l'ouverture, invraisemblable).
+- Pièges : message d'erreur prévu `$t=0$` réécrit `$t = 0$` (recopier la forme de `question:specs`) ; texte de
+  correction d'un vrai/faux sans « Vrai. » / « Faux. » en tête (`{{solution:html}}` l'affiche déjà) ; ordre affiché de
+  F3 `['3', '0', '1', '2']` (ranger-attendus.ts).
+
+## Brouillons en prod et migration de rangement (2026-12-13)
+
+- David a créé les 16 brouillons en prod (`create-questions --publier`) : 16 créés, 0 mis à jour.
+- `migration-rangement.ts` : 16 modèles « rangé », aucun refus →
+  `20261213001713_questions_tspe_series_limites_rangement_tags.sql`. Test `migrations-rangement-tags.test.ts` vert.
+  Question d'accès : personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+- `security-auditor` : aucun finding bloquant (aucune policy, aucun grant, seuls les 16 ids, corps identique à la
+  migration sœur du Dénombrement, rollback juste ; en prod, les 16 sont en brouillon sans nœud ni tag).
+- PR #3933 mergée (CI verte).
+- `db:migrate` par David (2026-12-13) : notre migration et celle de la trigonométrie de 1re spé (autre chantier).
+  Vérifié en prod : 16 modèles, 16 rangés, 16 tagués, 16 en brouillon. `publier-lot` en simulation : 16 passent.

@@ -1,0 +1,45 @@
+{
+	"id": "e74292a3-85c0-4dc7-accb-358c51e080dd",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TSPE-397"
+	},
+	"title": "Cours : limite d'une fonction en plus ou moins l'infini",
+	"description": "Carte de cours : limite finie ou infinie en plus ou moins l'infini, asymptote horizontale",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que signifie $\\displaystyle\\lim_{x\\to+\\infty}f(x)=\\ell$ ? et $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Limite finie** : $\\displaystyle\\lim_{x\\to+\\infty}f(x)=\\ell$ signifie que $f(x)$ est aussi proche de $\\ell$ qu'on veut dès que $x$ est assez grand : tout intervalle ouvert contenant $\\ell$ contient toutes les valeurs $f(x)$ pour $x$ assez grand.",
+					"**Limite infinie** : $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty$ signifie que $f(x)$ est aussi grand qu'on veut dès que $x$ est assez grand : tout intervalle $\\left]A\\,;+\\infty\\right[$ contient toutes les valeurs $f(x)$ pour $x$ assez grand. De même pour $-\\infty$, et en $-\\infty$.",
+					"Si $\\displaystyle\\lim_{x\\to+\\infty}f(x)=\\ell$ (ou en $-\\infty$), la droite d'équation $y=\\ell$ est **asymptote horizontale** à la courbe de $f$."
+				]
+			},
+			"hint": "Que fait $f(x)$ quand $x$ devient très grand ?"
+		},
+		{
+			"statement": "Une fonction $f$ a une limite finie $\\ell$ en $+\\infty$. Que peut-on dire de sa courbe ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Limite finie** : $\\displaystyle\\lim_{x\\to+\\infty}f(x)=\\ell$ signifie que $f(x)$ est aussi proche de $\\ell$ qu'on veut dès que $x$ est assez grand : tout intervalle ouvert contenant $\\ell$ contient toutes les valeurs $f(x)$ pour $x$ assez grand.",
+					"**Limite infinie** : $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty$ signifie que $f(x)$ est aussi grand qu'on veut dès que $x$ est assez grand : tout intervalle $\\left]A\\,;+\\infty\\right[$ contient toutes les valeurs $f(x)$ pour $x$ assez grand. De même pour $-\\infty$, et en $-\\infty$.",
+					"Si $\\displaystyle\\lim_{x\\to+\\infty}f(x)=\\ell$ (ou en $-\\infty$), la droite d'équation $y=\\ell$ est **asymptote horizontale** à la courbe de $f$."
+				]
+			},
+			"hint": "Pense à une droite dont la courbe se rapproche."
+		}
+	],
+	"testSpecs": []
+}

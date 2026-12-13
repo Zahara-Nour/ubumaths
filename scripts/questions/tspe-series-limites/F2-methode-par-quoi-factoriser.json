@@ -1,0 +1,177 @@
+{
+	"id": "94444aff-600d-48f2-9356-1ae52d456c00",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > formes indéterminées",
+		"point": "TSPE-583"
+	},
+	"title": "Méthode : par quoi factoriser pour lever une forme indéterminée",
+	"description": "Terme prépondérant : factoriser un polynôme, un quotient de polynômes, une somme avec l'exponentielle",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour la limite en $+\\infty$ de $f(x)=4x^3-7x^2+x$ (forme « $\\infty-\\infty$ »), par quoi factoriser ?\n\n```choix\n- par $x^3$, le terme de plus haut degré\n- par $x$, le terme de plus bas degré\n- par $x^2$\n- par $4$, le coefficient\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le terme de plus haut degré l'emporte : $f(x)=x^3\\left(4-\\dfrac{7}{x}+\\dfrac{1}{x^2}\\right)$.",
+					"La parenthèse tend vers $4$ : on conclut avec $\\textcolor{{{color:primary.0}}}{x^3}$."
+				]
+			},
+			"hint": "Quel terme grandit le plus vite quand $x$ tend vers $+\\infty$ ?"
+		},
+		{
+			"statement": "Pour la limite en $+\\infty$ de $f(x)=\\dfrac{2x^2+3}{5x^2-x}$ (forme « $\\dfrac{\\infty}{\\infty}$ »), que factoriser ?\n\n```choix\n- le numérateur par $x^2$ et le dénominateur par $x^2$\n- seulement le numérateur par $x^2$\n- le numérateur par $2$ et le dénominateur par $5$\n- le numérateur et le dénominateur par $x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chacun par son terme de plus haut degré : $f(x)=\\dfrac{x^2\\left(2+\\frac{3}{x^2}\\right)}{x^2\\left(5-\\frac{1}{x}\\right)}$.",
+					"On **simplifie par $x^2$** : il reste un quotient sans forme indéterminée."
+				]
+			},
+			"hint": "Quel terme grandit le plus vite quand $x$ tend vers $+\\infty$ ?"
+		},
+		{
+			"statement": "Pour la limite en $+\\infty$ de $f(x)=\\mathrm{e}^{x}-x^2$ (forme « $\\infty-\\infty$ »), par quoi factoriser ?\n\n```choix\n- par $\\mathrm{e}^{x}$\n- par $x^2$\n- par $x$\n- on ne peut pas factoriser\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{x}$ l'emporte sur toute puissance de $x$ : $f(x)=\\mathrm{e}^{x}\\left(1-\\dfrac{x^2}{\\mathrm{e}^{x}}\\right)$.",
+					"Par croissances comparées, la parenthèse tend vers $1$ : on factorise par $\\textcolor{{{color:primary.0}}}{\\mathrm{e}^{x}}$."
+				]
+			},
+			"hint": "Quel terme grandit le plus vite quand $x$ tend vers $+\\infty$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "x³",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "x² en haut et en bas",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : numérateur seul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2 et 5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : par x",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "eˣ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x²",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
