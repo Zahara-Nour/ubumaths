@@ -6,8 +6,10 @@
 	"grade": "6",
 	"niveauxAcceptes": [],
 	"niveauxPreparation": ["CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "0bbc9256-fd63-43b6-a34c-30ee805edb54",
 			"title": "6e · Distance entre deux points · Cours",
 			"series_type": "course",
 			"notion": "cercle",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "ae432ead-cff6-4f74-8970-559b8c7a638a",
 			"title": "6e · Distance entre deux points · Méthodes",
 			"series_type": "methods",
 			"notion": "cercle",
@@ -48,6 +51,7 @@
 			]
 		},
 		{
+			"id": "b8845d78-3a1e-415c-add8-172f1202e648",
 			"title": "6e · Distance entre deux points · Applications",
 			"series_type": "applications",
 			"notion": "cercle",
@@ -65,6 +69,7 @@
 			]
 		},
 		{
+			"id": "b0744f8b-c8ee-4fef-99a0-6811b6900b6b",
 			"title": "6e · Milieu d'un segment · Cours",
 			"series_type": "course",
 			"notion": "cercle",
@@ -88,6 +93,7 @@
 			]
 		},
 		{
+			"id": "5da0e1a2-e1da-4e63-9faf-7ade9aecf128",
 			"title": "6e · Milieu d'un segment · Méthodes",
 			"series_type": "methods",
 			"notion": "cercle",
@@ -111,6 +117,7 @@
 			]
 		},
 		{
+			"id": "3a61587e-ac3c-4916-82a2-687907f8dbee",
 			"title": "6e · Milieu d'un segment · Applications",
 			"series_type": "applications",
 			"notion": "cercle",
@@ -128,6 +135,7 @@
 			]
 		},
 		{
+			"id": "a455115a-5bcd-4bd8-b1c5-1523283d4724",
 			"title": "6e · Distances · Bilan",
 			"series_type": "review",
 			"notion": "cercle",
@@ -183,6 +191,7 @@
 			]
 		},
 		{
+			"id": "da06ef85-e107-4a4b-a557-087673f801e6",
 			"title": "6e · Vocabulaire du cercle · Cours",
 			"series_type": "course",
 			"notion": "cercle",
@@ -213,6 +222,7 @@
 			]
 		},
 		{
+			"id": "0f2f51e8-d3dd-42e5-822e-d45edc85dc1a",
 			"title": "6e · Vocabulaire du cercle · Méthodes",
 			"series_type": "methods",
 			"notion": "cercle",
@@ -236,6 +246,7 @@
 			]
 		},
 		{
+			"id": "9b6b7e1d-e711-458d-95c4-0bdafe4c3408",
 			"title": "6e · Vocabulaire du cercle · Applications",
 			"series_type": "applications",
 			"notion": "cercle",
@@ -266,6 +277,7 @@
 			]
 		},
 		{
+			"id": "4f611f37-96d3-4006-ac1b-5b67efdd684e",
 			"title": "6e · Cercle et disque : ensembles de points · Cours",
 			"series_type": "course",
 			"notion": "cercle",
@@ -290,6 +302,7 @@
 			]
 		},
 		{
+			"id": "a5e844b9-bf06-487d-a333-ea12144fc8c4",
 			"title": "6e · Cercle et disque : ensembles de points · Applications",
 			"series_type": "applications",
 			"notion": "cercle",
@@ -308,6 +321,7 @@
 			]
 		},
 		{
+			"id": "0735b568-c344-4cc4-8846-1b330a12b70d",
 			"title": "6e · Problèmes de distances à un point · Méthodes",
 			"series_type": "methods",
 			"notion": "cercle",
@@ -325,6 +339,7 @@
 			]
 		},
 		{
+			"id": "635272a2-5dd6-4da3-935a-32e59810bcc8",
 			"title": "6e · Problèmes de distances à un point · Problèmes",
 			"series_type": "problems",
 			"notion": "cercle",
@@ -342,6 +357,7 @@
 			]
 		},
 		{
+			"id": "5db30fa3-244e-44a8-a181-1bc8e3e907d7",
 			"title": "6e · Cercle et disque · Bilan",
 			"series_type": "review",
 			"notion": "cercle",
@@ -411,6 +427,7 @@
 			]
 		},
 		{
+			"id": "9454b0ff-6f4c-4182-a2b6-5a9fd09b8ff3",
 			"title": "6e · Préparation · Le cercle au CM2",
 			"section": "Préparation",
 			"items": [
