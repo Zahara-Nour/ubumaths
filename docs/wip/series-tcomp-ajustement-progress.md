@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, phase 0 du lot validée._
 
-- **État** : composition et questions 1 à 5 validées ; phase 0 du lot proposée (20 neufs, erreurs prévues de 18
-  publiés) · **Prochaine action** : réponse de David à la phase 0, puis worktree `series-tcomp-ajustement` et
-  générateur du lot · **En attente de David** : validation 3 (phase 0 du lot) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 du lot validée (« oui ») · **Prochaine action** : générateur des 20 neufs et des erreurs
+  prévues des 18 publiés, dans le worktree · **En attente de David** : rien · **Pièges en cours** : aucun ·
+  **Worktree / branche** : `../ubumaths-wt-series-tcomp-ajustement`, `feat/series-tcomp-ajustement`.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -74,7 +73,7 @@ des moindres carrés, 9). Pas de série Algorithmes (aucun exemple d'algorithme 
 (`niveauxAcceptes: ["T_TECHNO"]`) ; **3. oui** (Préparation, `niveauxPreparation: ["2"]`) ; **4. oui** (bilans :
 Statistique à deux variables ×2, déciles et rapport interdécile) ; **5. oui** (t = x² et z = 1/y hors problèmes).
 
-## Lot des modèles : phase 0 (proposée le 2026-12-13)
+## Lot des modèles : phase 0 (proposée le 2026-12-13, validée par David : « oui »)
 
 **20 modèles neufs**, brouillons, `grades: ['T_COMP']`, **un point par modèle** (tous de Tle comp.). Cartes =
 `courseCard`, chacune un modèle à part, non évaluable ; Cours et Méthodes = choix simple ou étapes à ranger, sans
@@ -183,3 +182,4 @@ moins de trois est dite au journal, avec la raison.
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition et page à cocher.
 - 2026-12-13 : composition et questions 1 à 5 validées (« oui ») ; phase 0 du lot proposée (20 neufs, erreurs prévues de 18 publiés).
+- 2026-12-13 : phase 0 du lot validée (« oui ») ; worktree `series-tcomp-ajustement` ouvert.

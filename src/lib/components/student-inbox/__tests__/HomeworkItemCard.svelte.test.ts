@@ -258,3 +258,78 @@ describe('HomeworkItemCard — exercice Blocs cité (mon-travail PR 4)', () => {
 		await expect.element(page.getByText('Réussi')).not.toBeInTheDocument();
 	});
 });
+
+describe('HomeworkItemCard — contrôle cité (mon-travail PR 6)', () => {
+	const CONTROLE = '33333333-3333-4333-8333-333333333333';
+	const cite = `[[assessment:${CONTROLE}|Contrôle de décembre]]`;
+
+	it('contrôle donné et fait : pas de case, lien vers le contrôle, « Contrôle fait »', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					homeworkAutomatic: true,
+					citedAssessments: {
+						automatic: true,
+						links: { [CONTROLE]: '/dashboard/student/assessments/ea-1/results' },
+						notGiven: false,
+						done: 1,
+						total: 1
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).not.toBeInTheDocument();
+		await expect
+			.element(page.getByRole('link', { name: /Contrôle de décembre/ }))
+			.toHaveAttribute('href', '/dashboard/student/assessments/ea-1/results');
+		await expect.element(page.getByText('Contrôle fait')).toBeVisible();
+	});
+
+	it('contrôle pas encore donné : sans lien, « Pas encore donné par ton professeur »', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					homeworkAutomatic: true,
+					citedAssessments: {
+						automatic: true,
+						links: { [CONTROLE]: null },
+						notGiven: true,
+						done: 0,
+						total: 1
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByText('Pas encore donné par ton professeur')).toBeVisible();
+		await expect.element(page.getByText('Contrôle de décembre')).toBeVisible();
+		await expect
+			.element(page.getByRole('link', { name: /Contrôle de décembre/ }))
+			.not.toBeInTheDocument();
+		await expect.element(page.getByText('Contrôle fait')).not.toBeInTheDocument();
+	});
+
+	it('ligne mixte : la case reste, l’avancement « 1 / 2 contrôles faits » est montré', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: `Réviser avant ${cite}`,
+					homeworkAutomatic: false,
+					citedAssessments: {
+						automatic: false,
+						links: { [CONTROLE]: '/automaths/test?assignment=ea-1' },
+						notGiven: false,
+						done: 1,
+						total: 2
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).toBeVisible();
+		await expect.element(page.getByText('1 / 2 contrôles faits')).toBeVisible();
+	});
+});

@@ -20,11 +20,13 @@
 
 import { resolve } from '$app/paths';
 import {
+	citedAssessments,
 	citedBlocklyExercises,
 	citedWorksheets,
 	isCitationOnly
 } from '#lib/journal/homework-citations.ts';
 import { readSolvedPairs } from '#lib/server/journal-homework-blockly.ts';
+import { readCompletedAssessmentPairs } from '#lib/server/journal-homework-assessments.ts';
 import { resolveExercisesAtDisplayNumbers } from '#lib/server/worksheets/display-number.ts';
 import { fetchStudentAssignmentViews } from '#lib/server/worksheets/student-assignment-view.ts';
 import {
@@ -372,8 +374,9 @@ export async function readStudentHomeworkWorksheets(
 // ============================================================================
 
 /**
- * Pour chaque ligne qui ne fait que citer (fiches, exercices Blocs) : le nombre d'élèves dont TOUTES
- * les fiches citées sont faites et TOUS les exercices Blocs cités réussis (point 6 ; PR 4, point 5).
+ * Pour chaque ligne qui ne fait que citer (fiches, exercices Blocs, contrôles) : le nombre d'élèves
+ * dont TOUTES les fiches citées sont faites, TOUS les exercices Blocs cités réussis et TOUS les
+ * contrôles cités faits (point 6 ; PR 4, point 5 ; PR 6 : au moins une tentative terminée).
  * Élèves comptés : membres actifs de la classe arrivés au plus tard à l'échéance (à défaut, à la
  * séance) — ceux qui voient la ligne, comme pour les coches.
  *
@@ -482,6 +485,20 @@ export async function countAutoDoneStudents(
 			logger.error('[blocs cités] Essais réussis illisibles :', cause);
 			solvedBlocks = null;
 		}
+		const assessmentsOf = new Map(
+			autoLines.map((line) => [line.id, citedAssessments(line.content)])
+		);
+		// Tentatives illisibles : même repli que les Blocs (les lignes qui citent un contrôle
+		// gardent le compte des coches)
+		let doneAssessments: Set<string> | null;
+		try {
+			doneAssessments = await readCompletedAssessmentPairs(supabase, studentIds, [
+				...new Set([...assessmentsOf.values()].flat())
+			]);
+		} catch (cause) {
+			logger.error('[contrôles cités] Tentatives terminées illisibles :', cause);
+			doneAssessments = null;
+		}
 		const positioned = new Set<string>();
 		if (studentIds.length > 0 && allExercises.size > 0) {
 			// Par pages : PostgREST rend 1 000 lignes au plus (30 élèves × 40 exercices les dépassent)
@@ -503,11 +520,13 @@ export async function countAutoDoneStudents(
 		for (const line of autoLines) {
 			const lineLinks = links.filter((l) => l.homeworkId === line.id);
 			const lineBlocks = blocksOf.get(line.id) ?? [];
+			const lineAssessments = assessmentsOf.get(line.id) ?? [];
 			if (lineBlocks.length > 0 && solvedBlocks === null) continue;
+			if (lineAssessments.length > 0 && doneAssessments === null) continue;
 			const limit = line.dueDate ?? entry.entryDate;
 			const seeing = (members ?? []).filter((m) => m.joined_at.slice(0, 10) <= limit);
 			out[line.id] =
-				lineLinks.length + lineBlocks.length === 0
+				lineLinks.length + lineBlocks.length + lineAssessments.length === 0
 					? 0
 					: seeing.filter(
 							(m) =>
@@ -519,7 +538,9 @@ export async function countAutoDoneStudents(
 										required.length > 0 &&
 										required.every((id) => positioned.has(`${m.student_id}:${id}`))
 									);
-								}) && lineBlocks.every((id) => solvedBlocks?.has(`${m.student_id}:${id}`))
+								}) &&
+								lineBlocks.every((id) => solvedBlocks?.has(`${m.student_id}:${id}`)) &&
+								lineAssessments.every((id) => doneAssessments?.has(`${m.student_id}:${id}`))
 						).length;
 		}
 	} catch (cause) {

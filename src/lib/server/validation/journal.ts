@@ -406,6 +406,18 @@ export const openBlocklySchema = z.object({
 	exerciseId: uuidSchema
 });
 
+/** État pour la classe des contrôles cités par les travaux à faire (mon-travail PR 6). */
+export const citedAssessmentsSchema = z.object({
+	classId: uuidSchema,
+	assessmentIds: z.array(uuidSchema).min(1).max(50)
+});
+
+/** « Le donner à la classe » : donner un contrôle cité à la classe de la séance. */
+export const giveAssessmentSchema = z.object({
+	classId: uuidSchema,
+	assessmentId: uuidSchema
+});
+
 /**
  * « Ajouter au cahier de texte » depuis la page d'une fiche (ADR 0053, Q5) : ce que le
  * dialogue demande pour une classe (`entryDate` absent : la séance par défaut).
@@ -423,6 +435,27 @@ export const addBlocklyFormSchema = z.object({
 	exerciseId: uuidSchema,
 	today: dateSchema,
 	entryDate: dateSchema.optional()
+});
+
+/** « Ajouter au cahier de texte » depuis un contrôle (mon-travail PR 6) : le formulaire. */
+export const addAssessmentFormSchema = z.object({
+	classId: uuidSchema,
+	assessmentId: uuidSchema,
+	today: dateSchema,
+	entryDate: dateSchema.optional()
+});
+
+/** « Ajouter au cahier de texte » depuis un contrôle : la ligne à écrire. */
+export const addAssessmentSchema = z.object({
+	classId: uuidSchema,
+	assessmentId: uuidSchema,
+	entryDate: dateSchema,
+	dueDate: homeworkDueDateSchema,
+	extraText: z
+		.string()
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.default(''),
+	giveToClass: z.boolean().default(false)
 });
 
 /** « Ajouter au cahier de texte » depuis un exercice Blocs : la ligne à écrire. */

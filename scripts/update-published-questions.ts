@@ -34,7 +34,7 @@
  *          decimaux-erreurs-6, operations-erreurs-6, series-2de-arithmetique, series-2de-calcul,
  *          binomiale-erreurs-tcomp, geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3,
  *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6, fonctions-erreurs-3,
- *          division-erreurs-6
+ *          logarithme-erreurs-tspe, series-2de-information, division-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -387,6 +387,28 @@ const SERIES_2DE_CALCUL: readonly string[] = [
 	'f5cc8558-5bca-437a-beef-e79d0f141b88' // 2 « Développer $(a+b)^3$ »
 ];
 
+/** Erreurs prévues des modèles publiés repris dans les séries de l'Information chiffrée (2de) */
+const SERIES_2DE_INFORMATION: readonly string[] = [
+	'1c443c35-ef93-4dc5-8635-b7ddcea32b77', // 2 « Retrouver la valeur initiale avant une évolution »,
+	'1d25a492-f7c9-4108-bbf7-5fbd512c0813', // 2 « Interpréter un rapport »,
+	'2562438e-4ad7-4c95-b9a4-0b3534ceaed0', // 2 « Trouver le pourcentage d'augmentation »,
+	'2dec310f-86f4-4fc3-9c74-656ed4ac1299', // 2 « Coefficients multiplicateurs successifs »,
+	'2ffa6d80-d62d-4de5-87f1-fcbb3fea7438', // 2,1_TECHNO « Boucle bornée (for) »,
+	'313ae1a2-1bfb-4da6-bcdd-8487bc4a84a2', // 2 « Comparer deux quantités par leur rapport »,
+	'36abc642-aa7a-44a2-8597-4246fc62069c', // 2 « Composer deux évolutions successives »,
+	'52516a54-40e9-48e9-ac86-8a91d388dd46', // 2 « Interpréter une différence »,
+	'5ffcde13-e2e7-43a6-8cfb-0004e7f2295d', // 2 « Comparer deux quantités par leur différence »,
+	'7a763528-d666-4d02-95ed-7fff218b9b7b', // 2 « Coefficient multiplicateur réciproque »,
+	'8b59ca4b-9a09-49df-a10c-4f3772176d46', // 2,1_SPE « Coefficient multiplicateur d'une évolution répétée »,
+	'afbfa8c6-ad87-40ed-83e9-2e29cec24480', // 2 « Pourcentages de pourcentages : effectifs »,
+	'bbd511cb-73fe-4b91-9b50-06d001f5b666', // 2 « Trouver le taux d'évolution réciproque »,
+	'c4372fd8-eb9d-4d62-a01a-7ab7618eed4b', // 2 « Appliquer une évolution en pourcentage »,
+	'd98aa53a-2a3f-4c2f-b702-9abbc5065e6a', // 2 « Trouver le coefficient multiplicateur »,
+	'de146ac1-f0fb-413c-996e-3132a1f02f7e', // 2 « Variation absolue d'une grandeur »,
+	'e05bb79b-f304-4bab-a856-ee73b5a20e6a', // 2 « Trouver le pourcentage de diminution »,
+	'e12e58cb-1630-4bfe-bb43-5726c325a918' // 2 « Trouver le coefficient multiplicateur »
+];
+
 /** Erreurs prévues des modèles publiés repris dans les séries de la Convexité (Tle spé) */
 const CONVEXITE_ERREURS_TSPE: readonly string[] = [
 	'05387201-2403-409a-8ebe-5898b6e77e3c', // 1_SPE,1_TECHNO « Équation de la tangente à un polynôme »
@@ -431,6 +453,15 @@ const LOGARITHME_ERREURS_TCOMP: readonly string[] = [
 	'f1963ef2-4618-4ae7-9491-9955dacd0258', // T_SPE,T_COMP « Seuil : plus petit entier n tel que qⁿ dépasse une valeur (logarithme) »
 	'f455700a-468b-4ca0-bf2d-2b7bde135416', // T_SPE « Algorithme de Briggs pour le logarithme en Python »
 	'ffd5c051-3db1-416b-9279-ee740ffb8d34' // T_SPE,T_COMP « Propriétés algébriques du logarithme »
+];
+
+const LOGARITHME_ERREURS_TSPE: readonly string[] = [
+	'043436d5-b6ad-4525-ab33-6b5bb0ebc48e', // T_SPE « Raisonner par équivalence »
+	'2cef3442-e79c-4be5-b139-dce2d32a9fb0', // T_SPE « Croissances comparées : logarithme et puissances »
+	'560effd0-8fce-46a7-b59e-bc4988f4f1fc', // T_SPE,T_COMP « Transformer une écriture exponentielle »
+	'8a28feb1-5d10-4f61-8215-5550568f2554', // T_SPE « Démontrer que (1 + x/n)ⁿ tend vers eˣ »
+	'97309b20-645e-403b-8531-5334374a5996', // T_SPE « Fonction x ↦ xᵃ : définition, valeurs, dérivée »
+	'f68e6a98-a41a-4f13-8c25-a5d00730f10e' // T_SPE « Démontrer la limite en 0 de x ln x »
 ];
 
 const GEOMETRIE_REPEREE_ERREURS_1SPE: readonly string[] = [
@@ -637,6 +668,14 @@ const LOTS: Record<string, Lot> = {
 	'logarithme-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-logarithme-erreurs',
 		cibles: LOGARITHME_ERREURS_TCOMP
+	},
+	'logarithme-erreurs-tspe': {
+		dossier: 'scripts/questions/tspe-series-logarithme-erreurs',
+		cibles: LOGARITHME_ERREURS_TSPE
+	},
+	'series-2de-information': {
+		dossier: 'scripts/questions/2-series-information-publies',
+		cibles: SERIES_2DE_INFORMATION
 	}
 };
 

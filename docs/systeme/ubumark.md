@@ -150,6 +150,10 @@ lecteur donné, et rien de plus (le droit de lire reste aux gardes des routes et
   encore ouverte) ; absente, la route de l'élève par défaut. `blocklyLinks` fait de même pour les
   exercices Blocs cités (clé : identifiant en minuscules ; `null` = pas encore ouvert à l'élève,
   référence inerte). L'exercice Blocs mène à `/blocs/exercices/<id>` pour tous les rôles.
+  Le contrôle (`assessment`, id de l'**évaluation**) n'a **aucune route élève propre** : ses pages portent l'id de
+  l'assignation, que la référence ne connaît pas. Seul `assessmentLinks` (id en minuscules → adresse, ou `null` =
+  pas encore donné) donne un lien à l'élève ; sans lui, texte inerte (le lien statique d'avant menait toujours à
+  un 404).
 - `references.ts` : `REFERENCE_REGEX` (même grammaire que le parser, `markdown-parser.ts`),
   `extractResourceReferences` (dédoublonnées, sélection comprise), `referenceKey` (clé d'une
   référence, sélection comprise : lue par le serveur et par les pastilles automatiques de

@@ -226,3 +226,11 @@ export interface JournalStatistics {
  * illisible pour le prof (`unknown` : supprimé, ou privé d'un autre).
  */
 export type ClassBlocklyState = 'open' | 'closed' | 'archived' | 'unknown';
+
+/**
+ * État pour une classe d'un contrôle cité par un travail à faire (mon-travail PR 6) : donné à
+ * la classe (`given`), publié et pas encore donné (`not_given`), archivé et pas donné
+ * (`archived`), brouillon (`draft`), ou illisible pour le prof (`unknown` : supprimé, ou d'un
+ * autre professeur).
+ */
+export type ClassAssessmentState = 'given' | 'not_given' | 'archived' | 'draft' | 'unknown';

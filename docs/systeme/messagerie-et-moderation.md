@@ -336,7 +336,14 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   un exercice Blocs cité (`citedBlocks` de l'élément, `readStudentHomeworkBlocks` ; ouvert =
   affecté à la classe de la ligne ou à l'élève, sinon « Pas encore ouvert par ton professeur ») ;
   `HomeworkItemCard` y affiche le badge « Réussi » ou « k / n exercices Blocs réussis » ; ligne qui
-  ne fait que citer (fiches et exercices Blocs) → « fait » automatique, sans case ; ligne mixte → case et avancement
+  ne fait que citer (fiches, exercices Blocs, contrôles) → « fait » automatique, sans case ; ligne mixte → case et avancement.
+  Un contrôle cité (`citedAssessments`, `readStudentHomeworkAssessments` de `journal-homework-assessments.ts`) est
+  « donné » quand une assignation à la classe de la ligne ou à l'élève est lisible sous sa RLS (publié ou archivé,
+  jamais brouillon), sinon texte et « Pas encore donné par ton professeur » ; « fait » = au moins une tentative
+  terminée ; lien = celui de la carte du contrôle (résultats s'il est fini et sans reprise, sinon la passation).
+  **Une seule carte** : une ligne qui ne fait que citer des contrôles tous donnés et publiés n'a pas de carte à part
+  (la carte du contrôle, avec son échéance, suffit) ; un contrôle donné à la classe reste dans « Mon travail » (à la
+  différence des fiches et des Blocs)
   (détail : [cours-et-chapitres.md](cours-et-chapitres.md)). Rien à voir avec les messages.
   Composants `src/lib/components/student-inbox/` ; appelée par
   `src/routes/(protected)/dashboard/+page.server.ts` et `dashboard/student/work/+page.server.ts`.
