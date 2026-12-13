@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 5 codée, audit et revue faits, corrections à faire, pas encore poussée._
+_Mis à jour le 2026-12-13, corrections de la revue de la PR 5 commitées, pas encore poussée._
 
-- **État** : PR 5 (Blocs dans un chapitre, § « PR 5 ») codée et commitée sur `feat/blockly-cours` (migration `20261213135909` jouée en base de dev seulement) ; tests ciblés verts, vue à l'écran. Pas de PR ouverte.
-- **Prochaine action** : relancer `pnpm test:integration` (suite complète) et les tests réécrits par oxlint (`chapters-publication`, `chapter-plan`, `ChapterSectionsEditor-blocs`, `chapitre-exercices-blocs`) ; corriger d'après la revue et l'audit (§ « PR 5 — revue de code » et « PR 5 — audit », FAITS) : R1 + test, R2, R3–R6, N1, 3 tests de l'audit ; R7 (badge « Archivé » aussi quand publiée, adapter le test `ChapterSectionsEditor-blocs`) ; corriger ; push, PR, `pr:merger` ; puis `db:migrate` si les 4 conditions (question d'accès Q27 validée).
-- **En attente de David** : rien (R7 tranché : badge « Archivé » à côté de « Retirer » sur une ligne archivée publiée).
-- **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 : 3 lignes `chapter_blockly_exercises`) ; serveur de dev du worktree sur le port 5176 (l'arrêter : `lsof -ti tcp:5176`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin ; commitlint refuse un sujet qui commence par une majuscule.
+- **État** : PR 5 (Blocs dans un chapitre) codée ; corrections R1–R7, N1 et 3 tests de l'audit commitées (`4bde5f76cf`), § « PR 5 — corrections ». Tests unitaires ciblés verts, `check:incremental` 0, `types:cliquet` tenu. Migration `20261213135909` en base de dev seulement. Pas de PR ouverte.
+- **Prochaine action** : `pnpm test:integration` complet (pile de test occupée par une autre session à 15 h 22 : exit 2, attendre) ; doc système (aperçu et compteurs des modèles, `cours-et-chapitres.md`) ; voir à l'écran l'aperçu d'un modèle avec un exercice Blocs ; `merge origin/main`, push, PR, `pr:merger` ; puis `db:migrate` si les 4 conditions (Q27 validée, audit sans bloquant).
+- **En attente de David** : rien.
+- **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 : 3 lignes `chapter_blockly_exercises`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin ; commitlint refuse un sujet qui commence par une majuscule.
 - **Worktree / branche** : `ubumaths-wt-blockly-suites-cours` / `feat/blockly-cours`.
 
 ## 1. Origine
@@ -309,3 +309,14 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 - Hors périmètre : les suggestions du cahier (`journal-resource-suggestions.ts`) ne proposent pas les Blocs d'un chapitre.
 
 **R7 tranché par David (2026-12-13, « je te suis »)** : une ligne d'exercice archivé ENCORE publiée porte aussi le badge « Archivé », à côté de « Visible par les élèves » et « Retirer ».
+
+### PR 5 — corrections (2026-12-13)
+
+- **R1 + N1** : `openChapterBlocklyRow` lit `archived_at` et `hidden` et refuse AVANT d'ouvrir (erreur typée `ChapterBlocklyError`) ; tests : publier, dépublier, archiver, republier → rien ; ligne masquée → aucune affectation.
+- **R2** : `TemplateContent.blockly` (`listTemplateContent`) ; l'aperçu « Voir comme un élève » montre les exercices Blocs non archivés (ligne « BLOCS »), lien vers `/blocs/exercices/<id>` avec retour à l'aperçu (`templatePreviewReturn` sur cette page) ; panne → « exercices Blocs » signalés.
+- **R3** : `blocklyCount` dans `TemplateContentCounts` / `TemplateSummary` ; affiché sur la page du modèle, la liste des modèles et « Créer depuis un modèle » ; `chapterHasTemplateContent` compte les Blocs.
+- **R4** : `listAvailableBlocklyExercises` rend `{ data, error }` ; panne → 500 (chapitre et modèle).
+- **R5** : l'action `setPublication` ne montre plus que les messages de `ChapterBlocklyError`, jamais le message brut de Postgres.
+- **R6** : « Faire un modèle » n'emporte pas un exercice archivé ; badge « Archivé » aussi dans l'éditeur du modèle.
+- **R7** : badge « Archivé » aussi sur une ligne publiée (test adapté).
+- **Audit** : 3 tests (adhésion archivée, ligne programmée, `delete` élève) ; `published-at-horloge-base` couvre `blockly`.
