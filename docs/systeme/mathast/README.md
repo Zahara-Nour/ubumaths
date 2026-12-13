@@ -326,10 +326,47 @@ atteinte), puis développe — `(x + cos(π/3))²` → étape de valeur, puis `x
 fait de même avant `.résoudre` (`atelier/solve-steps.ts`). Le rendu d'une étape sur une équation
 n'enchaîne pas par « = » (`renderer.ts`).
 
+**État au 2026-12-13 : `simplify()` n'a plus d'appelant hors de son module** (chantier
+fusion-moteurs, § 3.13 à 3.15 du journal). Le module `simplify/` reste (export de `index.ts`, ses
+tests, `simplify/cost.ts` que lisent le moteur pédagogique et `exact-value.ts`) ; ses trois
+derniers usages sont remplacés :
+
+- **Les étapes d'un calcul de nombres** (`number-calculation.ts`) : chaque famille vérifiait que
+  sa dernière image s'écrivait comme `simplify()`. Elle dit maintenant elle-même quand elle
+  calcule : `n!` jusqu'à 15! (`MAX_COMPUTED_FACTORIAL`, `16!` et `20!` restent écrits) ; la
+  racine chassée d'un dénominateur seulement si la réponse a + b√r (le nombre d'abord, les racines
+  par radicande croissant, un terme positif en tête) coûte moins que l'écriture tapée
+  (`computeCost`) : `1/(√2−1)` → `1 + √2`, `1/(2−√2)` → `1 + √2/2`, mais `1/(√3−1)`,
+  `4/(2+√2)`, `3/(1+2√5)` restent ; un quotient de complexes et une valeur remarquable
+  d'arcsin/arccos/arctan, toujours. Chaque image reste vérifiée égale à l'entrée (`areEquivalent`).
+- **Un calcul de nombres sans étape** (`without-steps.ts`) : la valeur exacte (`evaluate` exact,
+  `exactValueToShow`), montrée si elle évalue quelque chose ou si elle raccourcit un nombre déjà
+  exact (coût) sans le mettre au même dénominateur : `e²/2 − 1/2` et `1 − 1/e` restent (famille
+  C) ; `(1+√2)²` reste ; une factorielle au-delà de 15! reste écrite.
+- **Le bouton « Simplifier pour … » sans étape** (`simplifyWithCondition`, `under-condition.ts`,
+  et `conduite/line.ts`) et le mode `withoutSteps: 'computed'` (`sequence-variations.ts`) :
+  `reducedUnderCondition` (`reduced.ts`). Les boutons que seul `simplify()` savait faire sortent
+  maintenant du moteur pédagogique, **avec leurs étapes** (`cleanest`) :
+  - facteur à coefficients irrationnels (`reduce-steps.ts`, `readFactoredProduct` lit `x − √2`
+    par son écriture) : `(x²−2)/(x−√2)` → on factorise, puis « On simplifie par le facteur
+    commun, pour x ≠ √2 » → `x + √2` ;
+  - facteur opposé (`withOppositeFactorsTurned`) : `(x²−1)/(1−x)` → `(x−1)(x+1)/(−(x−1))`
+    (« on écrit 1 − x = −(x − 1) ») → `−(x+1)` → `−x − 1`, pour x ≠ 1 ;
+  - racine au dénominateur (`sqrt-denominator.ts`) : `x/√x` → « On écrit x = (√x)² » → « On
+    simplifie par √x, pour x > 0 » → `√x` ; `x²/√x` → `x√x`. L'étape `sqrt-write-as-square`
+    part avec la simplification sur la ligne, comme `fraction-factorise` (`PREPARATION_RULES`,
+    `keep-domain.ts`) ;
+  - `exp(n·ln x)` écrit avec la fonction `exp` (`exp-n-ln-inverse`, `rule-sets/log-exp.ts`) :
+    `exp(2 ln x)` → `x²`, pour x > 0 ; `exp(10000000 ln 2)` s'arrête à `2^{10000000}` (V86 : le
+    repli écrivait l'entier).
+
+Garde : `atelier/__tests__/simplifier-sans-moteur-de-calcul.test.ts` (53 cas « simplifier sous
+condition » et 65 calculs de nombres, réponse et bouton relevés avant le retrait).
+
 Le tableau des écarts, pinné par un test : [panel-simplifications.md](panel-simplifications.md).
 Spec de `cleanest` (colonne « attendu ») : [tidy-spec.md](tidy-spec.md) §C.
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-13._
 
 ### La valeur exacte à afficher (`eval/exact-value.ts`, lot 5c)
 
@@ -2101,8 +2138,7 @@ l'a corrigé.
   `canonicalExponent` de `normalize.ts` (import circulaire).
   **Futur chantier (David, 2026-10-27) : finir la fusion** (chantier `fusion-moteurs`,
   `docs/wip/fusion-moteurs-progress.md`). Repli de `.simplifier` tranché le 2026-12-13 (ADR 0007) : sans étape de `pedagogical-simplify`, l'expression reste écrite, sauf un calcul de
-  nombres (`without-steps.ts`) ; `simplify()` ne fabrique plus que le bouton « Simplifier pour
-  … » et la réponse d'un calcul interne (`withoutSteps: 'computed'`). Les étapes que seul le repli
+  nombres (`without-steps.ts`). Les étapes que seul le repli
   savait faire ont été écrites d'abord (#3949, #3961). Les calculs internes ne passent plus par
   `simplify()` (2026-12-13) : une valeur montrée (valeur d'une lettre dans un refus, appel `f(a)`
   remplacé, exposant à paramètre, coefficient de Taylor) par `reduced` (`pedagogical-simplify/reduced.ts` :
@@ -2113,7 +2149,9 @@ l'a corrigé.
   centre pour une valeur d'essai, puis le coefficient en chiffres ; `√(ax)` en 1 est moins réduit
   qu'avant, juste) ; une décision (dénominateur nul, écart exact
   de `piecewise-solve.ts`, degré et paramètres de `parameter-refusal.ts`) par `canonicalForm`.
-  `simplify()` ne sert plus qu'au repli de `.simplifier` (`under-condition.ts`, `conduite/line.ts`). Entrée du moteur
+  Le repli de `.simplifier` non plus (2026-12-13, voir
+  [§ Deux moteurs](#deux-moteurs-de-simplification-et-leur-fusion-adr-0007)) : `simplify()` n'a
+  plus d'appelant hors de son module ; reste à retirer le module lui-même. Entrée du moteur
   pédagogique renommée `rewrite(node, { toward })` le 2026-12-13 (le moteur de règles bas niveau,
   qui portait ce nom, est devenu `rewriteToFixpoint`).
 - Restes de simplify-carte jamais versés ici (relevés le 2026-10-27 dans

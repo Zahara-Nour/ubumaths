@@ -36,6 +36,7 @@ import { readWrittenPolynomial } from './pedagogical-rules/polynomial-identities
 import { getVariables } from '../eval/substitute';
 import { isPolynomialIn } from '../analysis/expression-classify';
 import { toCustom } from '../custom-generator';
+import { toLatex } from '../latex-generator';
 import { isMonomial, magnitudeOfNegative, orderExpanded, sumOf } from './expand-order';
 import { writeExpandSteps } from './expand-steps';
 import { writesDuration } from '../tidy/duration';
@@ -187,8 +188,13 @@ export function readFactoredProduct(
 			continue;
 		}
 		const written = readWrittenPolynomial(base, variable);
-		if (written === null) return null;
-		factors.push({ base, exponent, poly: written.poly });
+		if (written !== null) {
+			factors.push({ base, exponent, poly: written.poly });
+			continue;
+		}
+		// `x − √2` (coefficients irrationnels, § 3.15) : comparé par son écriture
+		if (!isPolynomial(base)) return null;
+		factors.push({ base, exponent, poly: null });
 	}
 	return { negative, numbers, factors };
 }
@@ -200,6 +206,35 @@ export function sameFactor(a: Factor, b: Factor): boolean {
 		return p.length === q.length && p.every((c, i) => equalRational(c, q[i]));
 	}
 	return sameWriting(tidy(a.base), tidy(b.base));
+}
+
+/** Deux facteurs opposés : `1 − x` et `x − 1` (coefficients opposés). */
+function oppositeFactor(a: Factor, b: Factor): boolean {
+	if (a.poly === null || b.poly === null) return false;
+	const [p, q] = [a.poly, b.poly];
+	return p.length === q.length && p.every((c, i) => equalRational(c, negRational(q[i])));
+}
+
+/**
+ * Le dénominateur dont un facteur est l'opposé d'un facteur du numérateur,
+ * écrit avec celui du numérateur : `1 − x` → `−(x − 1)` en face de `x − 1`
+ * (chantier fusion-moteurs, § 3.15). `null` s'il n'y en a pas.
+ */
+function withOppositeFactorsTurned(
+	top: FactoredProduct,
+	bottom: FactoredProduct
+): { bottom: FactoredProduct; turned: readonly { from: MathNode; to: MathNode }[] } | null {
+	let negative = bottom.negative;
+	const turned: { from: MathNode; to: MathNode }[] = [];
+	const factors = bottom.factors.map((factor) => {
+		if (top.factors.some((f) => sameFactor(f, factor))) return factor;
+		const match = top.factors.find((f) => oppositeFactor(f, factor));
+		if (match === undefined) return factor;
+		if (factor.exponent % 2 === 1) negative = !negative;
+		turned.push({ from: factor.base, to: match.base });
+		return { ...factor, base: match.base, poly: match.poly };
+	});
+	return turned.length === 0 ? null : { bottom: { ...bottom, negative, factors }, turned };
 }
 
 /** Un facteur écrit dans un produit : une somme entre parenthèses, une puissance. */
@@ -254,7 +289,22 @@ function conditionText(factor: Factor): string {
 		const root = divRational(negRational(written.poly[0]), written.poly[1]);
 		return `${written.variable} ≠ ${rationalText(root)}`;
 	}
+	const root = firstDegreeRoot(factor.base);
+	if (root !== null) return `$${root.variable} \\neq ${toLatex(tidy(root.value))}$`;
 	return `${plainText(factor.base)} ≠ 0`;
+}
+
+/**
+ * `x − √2` : la lettre et la racine √2 ; `x + √3` : −√3. Un facteur du premier
+ * degré à coefficients irrationnels, que `readWrittenPolynomial` ne lit pas
+ * (chantier fusion-moteurs, § 3.15). `null` sinon.
+ */
+function firstDegreeRoot(base: MathNode): { variable: string; value: MathNode } | null {
+	const bare = unwrapGrouping(base);
+	if (bare.type !== 'addition' && bare.type !== 'subtraction') return null;
+	if (bare.left.type !== 'variable' || getVariables(bare.right).size > 0) return null;
+	const value = bare.type === 'subtraction' ? bare.right : opposite(bare.right);
+	return { variable: bare.left.name, value };
 }
 
 /**
@@ -302,8 +352,14 @@ function simplifyOneFraction(
 			continue;
 		}
 		const top = readFactoredProduct(numerator, variable);
-		const bottom = readFactoredProduct(denominator, variable);
+		let bottom = readFactoredProduct(denominator, variable);
 		if (top === null || bottom === null) continue;
+		// `(x−1)(x+1)/(1−x)` : le dénominateur écrit `−(x−1)`, le facteur commun paraît
+		const opposites = withOppositeFactorsTurned(top, bottom);
+		if (opposites !== null) {
+			bottom = opposites.bottom;
+			denominator = writeProduct(bottom);
+		}
 
 		// Les facteurs communs, à la plus petite des deux puissances
 		const common: { factor: Factor; exponent: number }[] = [];
@@ -322,12 +378,13 @@ function simplifyOneFraction(
 		const keep = (f: { exponent: number }) => f.exponent > 0;
 		const remainingBottom = { ...bottom, factors: restBottom.filter(keep) };
 		const newTop = writeProduct({ ...top, factors: restTop.filter(keep) });
-		const simplified =
-			remainingBottom.factors.length === 0 &&
-			remainingBottom.numbers.length === 0 &&
-			!remainingBottom.negative
-				? newTop
-				: divide(newTop, writeProduct(remainingBottom), fraction.displayStyle);
+		// Il ne reste au dénominateur que le signe : il passe devant (`−(x + 1)`)
+		const onlySign = remainingBottom.factors.length === 0 && remainingBottom.numbers.length === 0;
+		const simplified = !onlySign
+			? divide(newTop, writeProduct(remainingBottom), fraction.displayStyle)
+			: remainingBottom.negative
+				? opposite(newTop.type === 'opposite' ? parentheses(newTop) : newTop)
+				: newTop;
 		const reduced = tidy(simplified);
 
 		// Par le haut : `mapNode` reconstruit les parents avant de les voir, et la
@@ -336,7 +393,19 @@ function simplifyOneFraction(
 		const withReduced = mapNodeTopDown(node, (n) => (n === fraction ? reduced : n));
 		const steps: PedagogicalSimplifyStep[] = [];
 		if (!nodesEqual(unwrapGrouping(factored), unwrapGrouping(fraction))) {
-			steps.push(makeStep('fraction-factorise', fraction, factored, node, withFactored));
+			const factorise = makeStep('fraction-factorise', fraction, factored, node, withFactored);
+			// Le facteur opposé se dit : `1 − x = −(x − 1)`
+			const written = (opposites?.turned ?? []).map(
+				({ from, to }) => `$${toLatex(from)} = -\\left( ${toLatex(to)} \\right)$`
+			);
+			steps.push(
+				written.length === 0
+					? factorise
+					: {
+							...factorise,
+							description: `On factorise, et on écrit ${written.join(' et ')}, pour faire apparaître un facteur commun`
+						}
+			);
 		}
 		const cancel = makeStep('fraction-cancel', factored, reduced, withFactored, withReduced);
 		const conditions = [...new Set(common.map(({ factor }) => conditionText(factor)))];

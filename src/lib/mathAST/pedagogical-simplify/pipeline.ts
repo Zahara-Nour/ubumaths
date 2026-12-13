@@ -52,6 +52,7 @@ import { TRIG_VALUE_RULE_NAMES } from '../pattern/rule-sets/trig';
 import { categorizeRule, selectRulesForIntent, TRIG_REDUCTION_RULES } from './intent-rules';
 import { expandIfShorter, simplifyPolynomialFractions, tidyAsSteps } from './reduce-steps';
 import { cancelNonVanishingQuotients } from './nonzero-quotient';
+import { cancelSquareRootDenominators } from './sqrt-denominator';
 import { reduceToSameDenominator } from './same-denominator';
 import { numberCalculationSteps } from './number-calculation';
 import { withImpliedParentheses } from '../tidy';
@@ -710,9 +711,14 @@ function runReduce(
 		);
 		steps.push(...fractions.steps);
 		result = fractions.result;
+		// Une racine au dénominateur dont le numérateur a le carré : `x/√x` → `√x`,
+		// pour x > 0 (chantier fusion-moteurs, § 3.15)
+		const roots = cancelSquareRootDenominators(result, makeStep);
+		steps.push(...roots.steps);
+		result = roots.result;
 		// Une fraction simplifiée dans une somme laisse des termes à regrouper :
 		// `(x²−1)/(x+1) + 1` → `x − 1 + 1` → `x`
-		if (fractions.steps.length > 0) {
+		if (fractions.steps.length > 0 || roots.steps.length > 0) {
 			const tidiedAgain = tidyAsSteps(result, makeStep);
 			steps.push(...tidiedAgain.steps);
 			result = tidiedAgain.result;

@@ -1808,9 +1808,12 @@ que si le domaine ne change pas (`domainLoss` de `mathAST/tidy`). `.simplifier` 
 coupent le calcul du moteur pédagogique avant la première étape qui change le domaine
 (`keepingDomain` : `fraction-cancel`, `square-sqrt`, `exp-ln`, `reduce-factors`… ; la factorisation
 qui ne servait qu'à simplifier la fraction part avec elle, le développement d'un logarithme qui ne
-servait qu'à une annulation aussi : `.simplifier ln(2x) − ln(2x)` garde l'écriture tapée, V82) ; le repli du moteur de calcul
-(`.simplifier ln(x) − ln(x)` → `0`) et l'expression tapée (`1/(1/x)`) sont gardés de même
-(`guardedAnswer`). La simplification qui change le domaine passe par le **bouton de la ligne**,
+servait qu'à une annulation aussi : `.simplifier ln(2x) − ln(2x)` garde l'écriture tapée, V82) ; le repli sans
+étape (`.simplifier ln(x) − ln(x)` → `0`, l'expression réduite puis simplifiée sous condition par
+`reducedUnderCondition` depuis le retrait de `simplify()`, chantier fusion-moteurs, 2026-12-13) et
+l'expression tapée (`1/(1/x)`) sont gardés de même (`guardedAnswer`). Les boutons que seul le
+moteur de calcul savait faire ont maintenant leurs étapes : `(x²−2)/(x−√2)`, `(x²−1)/(1−x)`,
+`x/√x`, `exp(2 ln x)` ([mathast/README.md § Deux moteurs](mathast/README.md#deux-moteurs-de-simplification-et-leur-fusion-adr-0007)). La simplification qui change le domaine passe par le **bouton de la ligne**,
 « Simplifier pour x ≠ 0 » (« Sans simplifier » une fois basculé) : la réponse et sa condition,
 `1\text{,}\quad\text{pour } x \neq 0`, et les étapes du calcul entier, montrées à la place de celles de la
 ligne (`Alternative.steps`). Le calcul entier va jusqu'au bout (`finishedUnderCondition`,

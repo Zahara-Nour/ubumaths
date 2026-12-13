@@ -14,17 +14,20 @@
  * - A. les valeurs remarquables d'arcsin, arccos et arctan ;
  * - C. les factorielles (10!/6!, 5!, 0!) et les coefficients binomiaux.
  *
- * Le nombre atteint est celui du moteur de calcul (`simplify`), le repli
- * d'avant : chaque famille s'abstient si sa dernière image ne s'écrit pas
- * comme lui, et chaque image est vérifiée égale à l'entrée. Une étape fausse
- * ne s'affiche jamais, une réponse ne change pas (sauf là où `tidy` arrêtait
- * le calcul avant le repli : `2/(√3 + 1)` → `√3 − 1`).
+ * Chaque famille dit elle-même quand elle calcule (chantier fusion-moteurs,
+ * § 3.15 ; avant, elle s'abstenait si sa dernière image ne s'écrivait pas comme
+ * le moteur de calcul, `simplify`) : `n!` jusqu'à 15! ; la racine chassée
+ * seulement si la réponse a + b√r est plus courte que l'écriture tapée ; un
+ * quotient de complexes et une valeur remarquable, toujours. Chaque image est
+ * vérifiée égale à l'entrée : une étape fausse ne s'affiche jamais.
  *
  * @module mathAST/pedagogical-simplify/number-calculation
  */
 
 import type { MathNode } from '../types';
 import type { Rational } from '../normal/types';
+import { flattenSumShallow } from '../flatten';
+import { computeCost } from '../simplify/cost';
 import {
 	add,
 	fraction,
@@ -54,7 +57,6 @@ import { toLatex } from '../latex-generator';
 import { evaluate } from '../eval/evaluate';
 import { getVariables } from '../eval/substitute';
 import { hasDecimalLiteral } from '../tidy/decimal';
-import { simplify } from '../simplify/simplify';
 import { areEquivalent } from '../equivalence';
 import { expand } from './expand';
 import { expandIfShorter, type MakeStep } from './reduce-steps';
@@ -114,8 +116,12 @@ const TOLERANCE = 1e-12;
 /** Au-delà, `n!` n'est pas écrit en produit : une étape « on calcule » (phase 0). */
 const MAX_WRITTEN_FACTORIAL = 10;
 
-/** Au-delà, `n!` n'est pas calculé : le moteur de calcul le garde écrit (`20!`). */
-const MAX_COMPUTED_FACTORIAL = 20;
+/**
+ * Au-delà, `n!` n'est pas calculé et reste écrit (`16!`, `20!`) : la limite du
+ * moteur de calcul d'avant (15! = 1 307 674 368 000), écrite ici depuis son
+ * retrait (chantier fusion-moteurs, § 3.15). Lue aussi par `without-steps.ts`.
+ */
+export const MAX_COMPUTED_FACTORIAL = 15;
 
 /** Au-delà, `n!/m!` et `binom(n, k)` ne s'écrivent pas en produit : rien ici. */
 const MAX_WRITTEN_FACTORS = 10;
@@ -414,20 +420,9 @@ function termSquaredLatex(term: MathNode): string {
 // Fonctions — garde
 // =============================================================================
 
-/** La réponse du moteur de calcul pour `node` (le repli d'avant), ou `null`. */
-function engineAnswer(node: MathNode): MathNode | null {
-	try {
-		return simplify(node).result;
-	} catch {
-		return null;
-	}
-}
-
-/** Les images sont toutes égales à l'entrée, et la dernière s'écrit comme le repli. */
+/** Les images sont toutes égales à l'entrée (au moins une). */
 function holds(input: MathNode, images: readonly MathNode[]): boolean {
-	const last = images[images.length - 1];
-	const engine = engineAnswer(input);
-	if (last === undefined || engine === null || toLatex(engine) !== toLatex(last)) return false;
+	if (images.length === 0) return false;
 	try {
 		return images.every((image) => areEquivalent(image, input));
 	} catch {
@@ -531,18 +526,104 @@ function complexQuotient(node: MathNode, makeStep: MakeStep): NumberCalculation 
 // Famille B — racine chassée d'un dénominateur
 // =============================================================================
 
-/** Une fraction dont le dénominateur a une racine. */
-function hasRadicalDenominator(node: MathNode): boolean {
-	const hasRoot = (part: MathNode) =>
-		findNodes(part, (inner) => inner.type === 'function' && inner.name === 'sqrt').length > 0;
-	return (
-		findNodes(node, (part) => part.type === 'division' && hasRoot(part.denominator)).length > 0
+/** `r = k²·s` : k et s, s sans facteur carré (`12` → 2 et 3). */
+function squareFree(r: bigint): { root: bigint; rest: bigint } {
+	let root = 1n;
+	let rest = r;
+	for (let k = 2n; k * k <= rest; k++) {
+		while (rest % (k * k) === 0n) {
+			rest /= k * k;
+			root *= k;
+		}
+	}
+	return { root, rest };
+}
+
+/** Un terme q ou q√r, r sans facteur carré (`√12` → `2√3`, `√4` n'arrive pas). */
+function reducedTerm(term: RadicalTerm): RadicalTerm {
+	if (term.radicand === null) return term;
+	const { root, rest } = squareFree(term.radicand);
+	const coefficient = mulRational(term.coefficient, fromInteger(root));
+	return rest === 1n ? { coefficient, radicand: null } : { coefficient, radicand: rest };
+}
+
+/**
+ * Une somme de termes q ou q√r (`3 + 2√2`, `2(√3 − 1)`), les termes de même
+ * radicande regroupés ; `null` si un terme n'en est pas un.
+ */
+function readRadicalSum(node: MathNode): RadicalTerm[] | null {
+	const bare = unwrapGrouping(node);
+	if (bare.type === 'multiplication') {
+		const factor = writtenInteger(bare.left);
+		if (factor !== null && isSum(unwrapGrouping(bare.right))) {
+			const inner = readRadicalSum(bare.right);
+			return inner === null
+				? null
+				: inner.map((term) => ({
+						...term,
+						coefficient: mulRational(term.coefficient, fromInteger(factor))
+					}));
+		}
+	}
+	const terms: RadicalTerm[] = [];
+	for (const { sign, term } of flattenSumShallow(bare)) {
+		const read = readRadicalTerm(term);
+		if (read === null) return null;
+		const reduced = reducedTerm(read);
+		const coefficient = sign === '-' ? negRational(reduced.coefficient) : reduced.coefficient;
+		const same = terms.findIndex((t) => t.radicand === reduced.radicand);
+		if (same === -1) terms.push({ coefficient, radicand: reduced.radicand });
+		else
+			terms[same] = {
+				...terms[same],
+				coefficient: addRational(terms[same].coefficient, coefficient)
+			};
+	}
+	return terms;
+}
+
+/** |q|√r écrit : `√2`, `2\sqrt{2}`, `\frac{\sqrt{2}}{2}`, `\frac{3\sqrt{5}}{2}`, `3`. */
+function magnitudeTermNode(term: RadicalTerm): MathNode {
+	const q = isNegative(term.coefficient) ? negRational(term.coefficient) : term.coefficient;
+	if (term.radicand === null) return rationalNode(q);
+	const root = func('sqrt', [number(term.radicand.toString())]);
+	const top = q.n === 1n ? root : implicitMultiply(number(q.n.toString()), root);
+	return q.d === 1n ? top : fraction(top, number(q.d.toString()));
+}
+
+/**
+ * a + b√r + … écrit comme l'écrivait le moteur de calcul : le nombre d'abord,
+ * puis les racines par radicande croissant (`1 + √2`, `√2 + √3`) ; un terme
+ * positif en tête plutôt qu'un signe moins (`√3 − 1`, `2√5 − 1`, mais
+ * `−3 − 2√2`). `null` si tout s'annule.
+ */
+function radicalSumNode(terms: readonly RadicalTerm[]): MathNode | null {
+	const order = (t: RadicalTerm) => (t.radicand === null ? 0n : t.radicand);
+	const sorted = terms
+		.filter((t) => !isZero(t.coefficient))
+		.sort((a, b) => (order(a) < order(b) ? -1 : order(a) > order(b) ? 1 : 0));
+	const positives = sorted.filter((t) => !isNegative(t.coefficient));
+	const ordered = [...positives, ...sorted.filter((t) => isNegative(t.coefficient))];
+	if (ordered.length === 0) return null;
+	const [first, ...rest] = ordered;
+	const head = isNegative(first.coefficient)
+		? opposite(magnitudeTermNode(first))
+		: magnitudeTermNode(first);
+	return rest.reduce<MathNode>(
+		(sum, term) =>
+			isNegative(term.coefficient)
+				? subtract(sum, magnitudeTermNode(term))
+				: add(sum, magnitudeTermNode(term)),
+		head
 	);
 }
 
 /**
  * `1/(√2 − 1)` : par la quantité conjuguée `√2 + 1`, (a − b)(a + b) = a² − b²,
- * puis le nombre du moteur de calcul (`1 + √2`).
+ * puis a + b√r. Seulement si cette réponse est plus courte que l'écriture
+ * tapée (le coût de `simplify/cost.ts`) : `1/(√3 − 1)` reste, sa réponse
+ * `1/2 + √3/2` est plus longue ; `4/(2 + √2)` aussi, `4 − 2√2` n'est pas plus
+ * court. C'est le choix du moteur de calcul d'avant, écrit (§ 3.15).
  */
 function conjugateRadical(node: MathNode, makeStep: MakeStep): NumberCalculation | null {
 	const quotient = unwrapGrouping(node);
@@ -556,10 +637,6 @@ function conjugateRadical(node: MathNode, makeStep: MakeStep): NumberCalculation
 	if (first.radicand === null && second.radicand === null) return null;
 	const value = subRational(squareOf(first), squareOf(second));
 	if (isZero(value)) return null;
-
-	const answer = engineAnswer(node);
-	// Le moteur de calcul garde une racine au dénominateur (`3/(1 + 2√5)`) : rien ici
-	if (answer === null || hasRadicalDenominator(answer)) return null;
 
 	const conj =
 		bottom.type === 'addition'
@@ -617,6 +694,15 @@ function conjugateRadical(node: MathNode, makeStep: MakeStep): NumberCalculation
 		developedTop = expanded.result;
 		images.push(placed(developedTop));
 	}
+
+	// La réponse a + b√r, chaque coefficient divisé par a² − b² ; plus longue que
+	// l'écriture tapée, elle n'est pas montrée (`3/(1 + 2√5)` reste écrit)
+	const terms = readRadicalSum(developedTop);
+	if (terms === null) return null;
+	const answer = radicalSumNode(
+		terms.map((term) => ({ ...term, coefficient: divRational(term.coefficient, value) }))
+	);
+	if (answer === null || computeCost(answer) >= computeCost(node)) return null;
 
 	const computedLatex = `$${toLatex(squares)} = ${toLatex(rationalNode(value))}$`;
 	const before = fraction(developedTop, squares);

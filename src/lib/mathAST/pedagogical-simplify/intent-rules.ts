@@ -313,6 +313,7 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	['ln-quotient-combine', 'identites-log-exp'],
 	// normalize-side log/exp steps
 	['exp-ln-inverse', 'identites-log-exp'],
+	['exp-n-ln-inverse', 'identites-log-exp'],
 	['ln-exp-inverse', 'identites-log-exp'],
 	['log-simplify', 'identites-log-exp'],
 	['exp-zero', 'identites-log-exp'],
@@ -388,6 +389,9 @@ const RULE_CATEGORY_MAP: ReadonlyMap<string, PedagogicalSimplifyCategory> = new 
 	['fraction-develop', 'distribution'],
 	// `cleanest` : A/A qui ne s'annule jamais, même dénominateur (chantier fusion-moteurs)
 	['quotient-nonzero-self', 'fractions'],
+	// `cleanest` : racine au dénominateur, `x/√x` (chantier fusion-moteurs, § 3.15)
+	['sqrt-write-as-square', 'radicaux'],
+	['sqrt-cancel', 'radicaux'],
 	['same-denominator', 'fractions'],
 	['same-denominator-merge', 'fractions'],
 	['same-denominator-numerator', 'combinaison-termes-semblables'],

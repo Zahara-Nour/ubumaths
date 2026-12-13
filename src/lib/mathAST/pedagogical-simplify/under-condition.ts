@@ -28,7 +28,7 @@ import { add } from '../factory';
 import { finishedUnderCondition, tidiedWithConditions } from './finish';
 import { toLatex } from '../latex-generator';
 import { computeCost } from '../simplify/cost';
-import { simplify } from '../simplify/simplify';
+import { reducedUnderCondition } from './reduced';
 import { stripUnnecessaryBrackets } from '../transforms';
 import { withValueInRegister } from '../integration/coefficient-register';
 import { simplifiedKeepingDomain, writtenKeepingDomain } from './keep-domain';
@@ -272,18 +272,20 @@ export function engineUnderCondition(
 /**
  * Sans étape du moteur pédagogique : `as-typed` (`.simplifier`, ADR 0007)
  * garde l'expression écrite, sauf un calcul de nombres (`without-steps.ts`) ;
- * `computed` montre le résultat du moteur de calcul (un calcul interne : la
- * différence u(n+1) − u(n) dont on étudie le signe).
+ * `computed` montre l'expression réduite (`reducedUnderCondition`, un calcul
+ * interne : la différence u(n+1) − u(n) dont on étudie le signe).
  */
 export interface SimplifyWithConditionOptions {
 	readonly withoutSteps?: 'as-typed' | 'computed';
 }
 
 /**
- * `.simplifier` : la réponse brute, qui garde le domaine, et à côté la simplification sous condition — le
- * calcul entier du moteur pédagogique ; à défaut, celui du moteur de calcul,
- * qui ne fait que le bouton (sauf `withoutSteps: 'computed'`).
- * Un seul calcul du moteur pour les deux.
+ * `.simplifier` : la réponse brute, qui garde le domaine, et à côté la
+ * simplification sous condition — le calcul entier du moteur pédagogique ;
+ * à défaut, l'expression réduite puis simplifiée sous condition
+ * (`reducedUnderCondition`, `x/x` → `1`), qui ne fait que le bouton (sauf
+ * `withoutSteps: 'computed'`). Le moteur de calcul (`simplify`) n'y sert plus
+ * (chantier fusion-moteurs, § 3.15). Un seul calcul du moteur pour les deux.
  */
 export function simplifyWithCondition(
 	node: MathNode,
@@ -295,7 +297,7 @@ export function simplifyWithCondition(
 		return { shown: simplified.answer, ...(under !== undefined && { under }) };
 	}
 	const written = writtenKeepingDomain(node);
-	const guarded = guardedKeepingDomain(written, simplify(node).result);
+	const guarded = guardedKeepingDomain(written, reducedUnderCondition(node));
 	if (options.withoutSteps === 'computed' || guarded.under !== undefined) return guarded;
-	return { shown: shownWithoutSteps(node, written, guarded.shown) };
+	return { shown: shownWithoutSteps(node, written) };
 }
