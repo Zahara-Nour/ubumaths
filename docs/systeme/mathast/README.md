@@ -2102,10 +2102,14 @@ l'a corrigé.
   `docs/wip/fusion-moteurs-progress.md`). Repli de `.simplifier` tranché le 2026-12-13 (ADR 0007) : sans étape de `pedagogical-simplify`, l'expression reste écrite, sauf un calcul de
   nombres (`without-steps.ts`) ; `simplify()` ne fabrique plus que le bouton « Simplifier pour
   … » et la réponse d'un calcul interne (`withoutSteps: 'computed'`). Les étapes que seul le repli
-  savait faire ont été écrites d'abord (#3949, #3961). `simplify()` sert encore à Taylor
-  (`taylor/expand.ts`) et à des calculs internes du registre (`cli/core/` : `context-arguments.ts`,
-  `context-calls.ts`, `integral-parameters.ts`, `parameter-refusal.ts`, `piecewise-solve.ts`) :
-  à passer à `réduire` (valeur montrée) ou `canonicalForm` (décision), puis le renommage
+  savait faire ont été écrites d'abord (#3949, #3961). Les calculs internes ne passent plus par
+  `simplify()` (2026-12-13) : une valeur montrée (valeur d'une lettre dans un refus, appel `f(a)`
+  remplacé, exposant à paramètre, coefficient de Taylor) par `reduced` (`pedagogical-simplify/reduced.ts` :
+  `réduire`, coupé avant l'étape qui change le domaine — `ln(−2a)` ne devient pas `ln a + ln(−2)` —
+  puis mis au propre) ; Taylor par `reducedUnderCondition` (`a/a` → `1` : la dérivée est définie au
+  point, et le coefficient est revérifié en chiffres) ; une décision (dénominateur nul, écart exact
+  de `piecewise-solve.ts`, degré et paramètres de `parameter-refusal.ts`) par `canonicalForm`.
+  `simplify()` ne sert plus qu'au repli de `.simplifier` (`under-condition.ts`, `conduite/line.ts`). Reste le renommage
   `rewrite(node, { toward })`.
 - Restes de simplify-carte jamais versés ici (relevés le 2026-10-27 dans
   `docs/archive/wip/simplify-carte-progress.md`) :
