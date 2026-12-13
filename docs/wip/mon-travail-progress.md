@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4008._
+_Mis à jour le 2026-12-13, après #4008 et la migration en prod._
 
-- **État** : PR 5 (Blocs dans un chapitre) mergée (#4008), corrections de la revue et de l'audit comprises (§ « PR 5 — corrections »). Migration `20261213135909_chapitre_exercices_blocs` **pas encore en prod** : `db:migrate` non lancé, car une migration d'une autre session (`20261213144842_questions_2_series_calcul_rangement_tags`, `series-seconde-calcul`) attend aussi et partirait avec. Code en prod au prochain `deploy:prod` (David), qui a besoin de la table : migrer AVANT.
-- **Prochaine action** : quand `supabase migration list --linked` ne montre plus que `20261213135909` en attente, lancer `pnpm db:migrate` depuis le dépôt principal (4 conditions réunies : Q27 validée, intégration rouge sans la table, audit sans bloquant, additive avec rollback). Puis découpage du chantier : recompter ce qui reste (§ 5) avant de proposer la suite.
+- **État** : PR 5 (Blocs dans un chapitre) mergée (#4008). Migration `20261213135909_chapitre_exercices_blocs` **en prod** (`supabase db push --include-all` lancé par David le 2026-12-13, avec `20261213144842` de `series-seconde-calcul`) ; vérifié : plus rien en attente, table `chapter_blockly_exercises` présente, RLS active, 4 policies. Code en prod au prochain `deploy:prod` (David). Découpage recompté (§ 5) : points 1 à 4 faits ; fiches (PR 2-3) et Blocs (PR 4-5) faits ; `blockly-suites` (c) livré par #4008.
+- **Prochaine action** : proposer à David le type de contenu suivant, revu « un par un » en phase 0 (ADR 0053) : exercices, Python, contrôles, séries, carnets, constructions, documents. Restes signalés : libellé contenant `]` qui échappe au masque des sujets cachés (PR 1) ; lien élève `[[assessment:…]]` probablement cassé (PR 2).
 - **En attente de David** : rien.
 - **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 ; modèle « Blocs (essai) » `b10c0000-…-0000000000e1`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin.
 - **Worktree / branche** : aucun (retiré par `pr:merger`).

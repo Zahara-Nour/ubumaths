@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, relecture validée._
+_Mis à jour le 2026-12-13, après #4010._
 
-- **État** : 21 brouillons rangés, relecture validée (« je valide ») ; `publier-lot` en simulation : 21 passent ·
-  **Prochaine action** : après la publication, générer le fichier des séries (`questions/series-3e-calcul-litteral-fichier.py`,
-  gabarit `series-3e-thales-fichier.py`), simulation, essai local, PR · **En attente de David** :
-  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/3-series-calcul-litteral --publier` depuis le dépôt
-  principal · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : 21 modèles publiés ; fichier des séries mergé (#4010 : 21 séries, 121 questions, simulé et essayé en local) ·
+  **Prochaine action** : après l'écriture par David, vérifier en prod (21 séries, rattachées au modèle de chapitre), puis
+  clôture (versement du journal) · **En attente de David** : `pnpm tsx scripts/series/creer-series-chapitre.ts --fichier
+scripts/series/chapitres/3-calcul-litteral.json --publier` depuis le dépôt principal · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ---
 
@@ -193,3 +193,11 @@ extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l
   3-016 / 3-058, 1 « variables et affectation » 3-047). Relecture demandée.
 - 2026-12-13 : relecture validée par David (« je valide »). `publier-lot` en simulation : 21 brouillons passent le
   contrôle ; `garde-niveaux-tags` : aucun niveau manquant. Publication demandée à David.
+- 2026-12-13 : 21 modèles publiés par David (`publier-lot --publier`, 21/21 relus). Fichier des séries généré
+  (`questions/series-3e-calcul-litteral-fichier.py`) : 18 séries du bloc + 3 de Préparation, 121 questions ; « Pour
+  aller plus loin » (S1) en fin de partie 2, avant le bilan, hors bilan. Simulation en prod : 21 prêtes, 0 chapitre lié.
+  Essai local (copie, modèle « Calcul littéral 3e (essai) » lié à un chapitre de « 3e (essai) », 21 brouillons locaux
+  publiés, 6 modèles absents en local retirés de la copie) : 21 enregistrées, rattachées, publiées ; relance = 0
+  écriture ; vu côté prof (`pnpm voir --compte prof`) : Préparation en tête, parties, groupes, bilans en fin de partie,
+  0 erreur de console.
+- 2026-12-13 : #4010 mergée (fichier des séries). Écriture en prod demandée à David.

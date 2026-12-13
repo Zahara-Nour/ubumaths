@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit, PR #4011 ouverte._
+_Mis à jour le 2026-12-13, après #4011._
 
-- **État** : 13 modèles écrits (`feat/series-6e-cercle`, poussée, sans PR) ; erreurs prévues de 4 modèles en PR
-  #4011 · **Prochaine action** : après les brouillons créés en prod par David, migration de rangement (tags) sur
-  `feat/series-6e-cercle` ; après le merge de #4011, `update-published-questions --lot cercle-erreurs-6 --publier`
-  par David · **En attente de David** : `create-questions --publier` sur le worktree · **Pièges en cours** : 0
-  chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-cercle` (`feat/series-6e-cercle`),
-  `../ubumaths-wt-series-6e-cercle-erreurs` (`feat/series-6e-cercle-erreurs`) ; serveur de dev sur 5177.
+- **État** : 13 modèles écrits (`feat/series-6e-cercle`, poussée, sans PR) ; erreurs prévues de 4 modèles mergées
+  (#4011) · **Prochaine action** : après les brouillons créés en prod par David, migration de rangement (tags) sur
+  `feat/series-6e-cercle` ; `update-published-questions --lot cercle-erreurs-6 --publier` par David (depuis `main`) · **En attente de David** : `create-questions --publier` sur le worktree, `update-published-questions … --publier` · **Pièges en cours** : 0
+  chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-cercle` (`feat/series-6e-cercle`) ; serveur de dev sur 5177.
 
 ---
 
@@ -187,6 +185,7 @@ Les deux phases 0 (13 modèles neufs ; erreurs prévues de 5 cases) : oui ? Reco
   `scripts/questions/6e-series-cercle-erreurs/` (4 modèles, 5 cases, **12** erreurs prévues), lot `cercle-erreurs-6`.
 - Vérifié : `question:specs` 4/4 importables, plus aucun « aucune erreur prévue » ; message cassé exprès → spec rouge ;
   simulation : 4 cibles, seuls `variations` et `testSpecs` changent.
+- #4011 mergée par `pr:merger` (worktree des erreurs retiré).
 - 4a86db27 : sans retenue, les erreurs « dixièmes comme un entier » et « retenue oubliée » rendent la bonne réponse
   (ignorées par le juge).
 

@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4009._
+_Mis à jour le 2026-12-13, après le `db push` de David._
 
-- **État** : lot mergé (#4001) ; 11 brouillons créés et 16 publiés mis à jour en prod ; migration de rangement mergée
-  (#4009), seule en attente en prod (`20261213144842`) · **Prochaine action** : après `db:migrate`, vérifier en prod
-  les 11 rangés et tagués, puis relecture par David dans `/dev/modeles?noeud=2&statut=draft`, `publier-lot` par David,
-  puis le fichier des séries (`scripts/series/chapitres/2-…json`) · **En attente de David** : `pnpm db:migrate` depuis
-  le dépôt principal · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; liste des lots de
-  `update-published-questions.ts` en conflit fréquent · **Worktree / branche** : aucun (rangement retiré).
+- **État** : 11 brouillons créés, rangés et tagués en prod (vérifié) ; 16 publiés mis à jour · **Prochaine action** :
+  relecture par David dans `/dev/modeles?noeud=2&statut=draft` (les 11 brouillons du chantier), puis `publier-lot` par
+  David, puis le fichier des séries (`scripts/series/chapitres/2-…json`) : simulation, essai local, `--publier` par
+  David, PR · **En attente de David** : `publier-lot --publier` (relecture validée) · **Pièges en cours** : modèle de chapitre en
+  `draft`, lié à aucune classe · **Worktree / branche** : aucun.
 
 ---
 
@@ -205,3 +204,8 @@ Préparation : ses modèles de 3e retenus ont déjà leurs erreurs prévues (var
   tag, nœuds et points résolus). PR de rangement ouverte.
 - 2026-12-13 : #4009 mergée ; `migration list --linked` : seule `20261213144842` en attente ; `db:migrate` demandé à
   David.
+- 2026-12-13 : `db:migrate` refusé (« inserted before » : `20261213135909` de `mon-travail` en attente aussi) ;
+  David a lancé `supabase db push --include-all` après un essai à blanc (les deux seules). Vérifié en prod : 11 brouillons
+  rangés et tagués comme prévu. Session `mon-travail` prévenue.
+- 2026-12-13 : relecture des 11 brouillons validée par David (« je valide ») ; `publier-lot` simulé : 11 passent le
+  contrôle ; publication demandée à David.
