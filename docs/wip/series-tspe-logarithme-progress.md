@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit._
+_Mis à jour le 2026-12-13, après #4023._
 
-- **État** : phase 0 validée ; lot écrit et vérifié (3 neufs, 42 erreurs prévues sur 6 publiés), PR du lot ouverte ·
-  **Prochaine action** : merge de la PR, puis David crée les brouillons et écrit les erreurs prévues en prod (commandes
-  ci-dessous), puis migration de rangement · **En attente de David** : les deux écritures en prod après le merge ·
-  **Pièges en cours** : messages d'erreur sans exponentielle seule (le juge écrit `\exponentialE`) · **Worktree /
-  branche** : `../ubumaths-wt-series-tspe-logarithme`, `feat/series-tspe-logarithme`.
+- **État** : lot mergé (#4023) ; brouillons pas encore créés en prod · **Prochaine action** : David lance les deux
+  écritures ci-dessous (§ « Lot écrit »), depuis le worktree `-rangement` ; puis ids commités, migration de rangement
+  (`migration-rangement.ts`), test rouge sans, `security-auditor`, PR · **En attente de David** : les deux écritures
+  en prod · **Pièges en cours** : messages d'erreur sans exponentielle seule (le juge écrit `\exponentialE`) ·
+  **Worktree / branche** : `../ubumaths-wt-series-tspe-logarithme-rangement`, `data/series-tspe-logarithme-rangement`.
 
 ---
 
@@ -139,11 +139,11 @@ sur un autre tirage. L'avertissement de `question:specs` reste pour ce modèle, 
   messages sont reformulés en mots (« l'exponentielle de $x$ »), comme le lot de Tle comp. Les autres messages sont
   écrits sous la forme rendue (`$a - 1$`, `$b n$`).
 
-Écritures en prod, par David, **après le merge de la PR du lot** (chemins absolus du worktree) :
+Écritures en prod, par David, **après le merge de la PR du lot** (#4023, mergée ; worktree `-rangement`) (chemins absolus du worktree) :
 
 ```bash
-pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme/scripts/questions/tspe-series-logarithme --publier
-pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme/scripts/update-published-questions.ts --lot logarithme-erreurs-tspe --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-rangement/scripts/questions/tspe-series-logarithme --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-rangement/scripts/update-published-questions.ts --lot logarithme-erreurs-tspe --publier
 ```
 
 ## Journal
@@ -151,3 +151,4 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme/scripts/updat
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
 - 2026-12-13 : composition et questions 1 à 5 validées (« je valide ») ; phase 0 du lot proposée.
 - 2026-12-13 : phase 0 validée (« oui ») ; 3 neufs et erreurs prévues de 6 publiés écrits et vérifiés ; PR du lot.
+- 2026-12-13 : #4023 mergée (une fusion de `main` : conflit sur `update-published-questions.ts`, lots gardés) ; écritures en prod demandées à David.
