@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4031._
+_Mis à jour le 2026-12-13, après #4038._
 
-- **État** : lot mergé (#4031) · **Prochaine action** : ids écrits par `create-questions`, puis migration de rangement
-  dans le worktree `series-tcomp-ajustement-rangement` · **En attente de David** : les deux écritures en prod (section
-  « Lot écrit », chemins du worktree de rangement) · **Pièges en cours** : N16 tagué TCOMP-323 (et non 328) ·
-  **Worktree / branche** : `../ubumaths-wt-series-tcomp-ajustement-rangement`,
-  `feat/series-tcomp-ajustement-rangement`.
+- **État** : brouillons créés et erreurs prévues écrites en prod ; migration de rangement mergée (#4038), seule en
+  attente en prod · **Prochaine action** : après le `db:migrate` de David, vérifier le rangement en prod, puis relecture
+  dans `/dev/modeles?noeud=T_COMP&statut=draft` (validation 4) · **En attente de David** : `pnpm db:migrate` depuis le
+  dépôt principal · **Pièges en cours** : N16 tagué TCOMP-323 (et non 328) · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -241,3 +240,4 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/sc
 - 2026-12-13 : #4031 mergée ; worktree `series-tcomp-ajustement-rangement` ouvert.
 - 2026-12-13 : 20 brouillons créés en prod par David ; migration de rangement écrite, test rouge sans, vert avec.
 - 2026-12-13 : erreurs prévues écrites en prod par David (18 publiés modifiés, relus conformes).
+- 2026-12-13 : #4038 mergée ; `migration list --linked` : seule 20261213212032 en attente.
