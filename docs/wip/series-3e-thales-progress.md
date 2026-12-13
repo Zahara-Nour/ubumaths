@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3958._
+_Mis à jour le 2026-12-13, après `db:migrate`._
 
-- **État** : lot mergé (#3953), 15 brouillons en prod, migration de rangement mergée (#3958) ; `migration list
---linked` : seule `20261213090748` en attente · **Prochaine action** : après `db:migrate`, vérifier en prod nœuds
-  et tags des 15 brouillons, puis demander la relecture dans `/dev/modeles?noeud=3&statut=draft` · **En attente de
-  David** : `pnpm db:migrate` · **Pièges en cours** : 15 modèles et non 14 ; C2 v1 changée (voir Journal) ·
-  **Worktree / branche** : aucun (rangement retiré par `pr:merger`).
+- **État** : 15 brouillons en prod, rangés et tagués (vérifié) · **Prochaine action** : lire les verdicts « À revoir »
+  (`question_template_reviews`), corriger, puis `publier-lot.ts --dir …` en simulation, publication par David, puis
+  fichier des séries · **En attente de David** : relecture dans `/dev/modeles?noeud=3&statut=draft` (nos 15 seuls) ·
+  **Pièges en cours** : 15 modèles et non 14 ; C2 v1 changée (voir Journal) · **Worktree / branche** : aucun.
 
 ---
 
@@ -140,3 +139,5 @@ partie 2 → C4, M5, M6, M7, A1.
   aucun accès élargi, `updated_at` préservé). Non bloquant : `migration list --linked` avant `db:migrate`.
 - 2026-12-13 : #3958 mergée ; `migration list --linked` : seule `20261213090748` en attente ; `db:migrate` demandé à
   David.
+- 2026-12-13 : `db:migrate` passé par David. Vérifié en prod : 15 brouillons rangés et tagués (2 + 1 + 6 « calcul de
+  longueurs » / 3-022, 3-059, 3-060 ; 6 « réciproque » / 3-055). Relecture demandée.
