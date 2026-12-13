@@ -1,0 +1,190 @@
+{
+	"id": "c98c7039-53fb-42bf-bfe8-f0a46461dbba",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-124"
+	},
+	"title": "Méthode : reconnaître une division euclidienne dans un problème",
+	"description": "Choix de l'opération : nombre de parts (équipes) et valeur d'une part (cartes distribuées), deux sens de la division euclidienne (nombres tirés ; pièges : d par N, produit, différence)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{N}}$ élèves forment des équipes de ${{d}}$. Pour savoir combien d'équipes complètes on obtient, quelle opération faut-il faire ?\n\n```choix\n- La division euclidienne de ${{N}}$ par ${{d}}$\n- La division euclidienne de ${{d}}$ par ${{N}}$\n- La multiplication ${{N}}\\times{{d}}$\n- La soustraction ${{N}}-{{d}}$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "5..9"
+				},
+				{
+					"name": "q",
+					"expression": "12..30"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche **combien de fois** ${{d}}$ tient dans ${{N}}$ : c'est le quotient de la $\\textcolor{{{color:primary.0}}}{\\text{division euclidienne de } {{N}} \\text{ par } {{d}}}$.",
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$ : ${{q}}$ équipes complètes, et ${{r}}$ élèves restent."
+				]
+			},
+			"hint": "On cherche un nombre de parts : combien de fois ${{d}}$ tient-il dans ${{N}}$ ?"
+		},
+		{
+			"statement": "On distribue ${{N}}$ cartes à ${{d}}$ joueurs, autant à chacun et le plus possible. Pour savoir combien de cartes reçoit chaque joueur, quelle opération faut-il faire ?\n\n```choix\n- La division euclidienne de ${{N}}$ par ${{d}}$\n- La division euclidienne de ${{d}}$ par ${{N}}$\n- La multiplication ${{N}}\\times{{d}}$\n- La soustraction ${{N}}-{{d}}$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "5..9"
+				},
+				{
+					"name": "q",
+					"expression": "12..30"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On partage ${{N}}$ en ${{d}}$ parts égales : la part de chacun est le quotient de la $\\textcolor{{{color:primary.0}}}{\\text{division euclidienne de } {{N}} \\text{ par } {{d}}}$.",
+					"${{N}}=({{d}}\\times{{q}})+{{r}}$ : chacun reçoit ${{q}}$ cartes, et il en reste ${{r}}$."
+				]
+			},
+			"hint": "On cherche la valeur d'une part : on partage ${{N}}$ en ${{d}}$ parts égales."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "N par d",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : d par N",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "N par d",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : d par N",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 1,
+			"variables": {
+				"d": "7",
+				"q": "22",
+				"r": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

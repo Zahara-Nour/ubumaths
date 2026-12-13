@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, écritures en prod faites, migration de rangement écrite._
+_Mis à jour le 2026-12-13, fichier des séries prêt._
 
-- **État** : 13 brouillons créés en prod (ids commités), erreurs prévues des 8 publiés écrites en prod ; migration
-  `20261213203132_questions_6e_series_division_rangement_tags.sql` commitée, test vert avec, rouge sans ·
-  **Prochaine action** : audit, PR, merge, puis `db:migrate` par David · **En attente de David** : `db:migrate`,
-  relecture `/dev/modeles?noeud=6&statut=draft`, publication · **Pièges en cours** : 0 chapitre de classe lié ·
-  **Worktree / branche** : `../ubumaths-wt-series-6e-division`, `feat/series-6e-division`.
+- **État** : relecture validée par David ; fichier `scripts/series/chapitres/6-division.json` (13 séries, 70 q.)
+  généré, simulé (seuls refus : les 13 neufs encore brouillons), essayé en local · **Prochaine action** : après les
+  deux écritures de David, vérifier en prod, PR du fichier, finir · **En attente de David** : `publier-lot.ts
+--publier` puis `creer-series-chapitre.ts --publier` (chemins absolus du worktree) · **Pièges en cours** : 0
+  chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-division-fichier`,
+  `feat/series-6e-division-fichier`.
 
 ---
 
@@ -210,3 +211,20 @@ une seule moitié, zéro oublié, quotient tronqué, reste après la virgule ; m
 - `migration-rangement.ts` → `20261213203132_questions_6e_series_division_rangement_tags.sql` + fixture ; test
   `migrations-rangement-tags` vert avec, **rouge sans** (5 échecs ; fichier écarté puis remis depuis une copie,
   diff vide). Question d'accès : personne ne lit de contenu neuf (brouillons, aucune policy).
+- Audit `security-auditor` : aucun finding bloquant. PR #4028 (conflit sur la liste des lots
+  d'`update-published-questions.ts` résolu en gardant tous les lots, simulation du lot verte) mergée par `pr:merger`.
+- La migration était déjà appliquée en prod (`db:migrate` d'une autre session) ; vérifié : les 13 brouillons sous
+  leur nœud avec leur point (6-121 ×5, 6-122 ×2, 6-123 ×4, 6-124 ×2).
+- Simulation `publier-lot.ts` : 13 brouillons passent le contrôle. Autre brouillon de 6e en prod, hors chantier :
+  « Trouver la largeur d'un rectangle. ».
+
+## Fichier des séries (2026-12-13)
+
+- Relecture des 13 brouillons validée par David (« je valide »).
+- `docs/wip/questions/series-6e-division-fichier.py` → `scripts/series/chapitres/6-division.json` : 12 séries
+  typées + 1 de Préparation, 70 questions ; `niveauxAcceptes: ["CM2"]`, `niveauxPreparation: ["CM1", "CM2"]`.
+- Simulation contre la prod : 24 refus, tous « pas publié (draft) » sur les 13 neufs ; rien d'autre.
+- Essai local : modèle « Division 6e (essai) » `6d1d0000…0001` lié à un chapitre de la classe locale « NOELIE »
+  (`…00d1`), Préparation du modèle insérée après le lien, celle par défaut ôtée ; 13 brouillons locaux publiés
+  (SQL) ; 13 enregistrées, rattachées, publiées ; relance = 0 écriture ; `pnpm voir --compte prof` : Préparation en
+  tête, deux parties, groupes, bilans en fin de partie, 0 erreur de console.

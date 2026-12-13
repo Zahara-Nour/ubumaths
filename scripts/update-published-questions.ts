@@ -34,7 +34,7 @@
  *          decimaux-erreurs-6, operations-erreurs-6, series-2de-arithmetique, series-2de-calcul,
  *          binomiale-erreurs-tcomp, geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3,
  *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6, fonctions-erreurs-3,
- *          logarithme-erreurs-tspe, series-2de-information
+ *          logarithme-erreurs-tspe, series-2de-information, division-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -298,6 +298,19 @@ const CERCLE_ERREURS_6: readonly string[] = [
 	'3ec74bbc-fe33-4362-a3ad-184a6bac2649', // 6 « Milieu d'un segment »
 	'4a86db27-ae09-4095-97a6-e29eb29927eb', // 6 « Distance entre deux points »
 	'b8939937-5201-406f-885a-0e5a0b5eec4e' // 6 « Cercle, disque, rayon, diamètre, corde »
+];
+
+/** Chantier `series-6e-division` : erreurs prévues ajoutées aux modèles publiés repris dans les
+ *  séries du chapitre « Faire des parts égales : la division » (6e) et sa Préparation ; rien d'autre ne change */
+const DIVISION_ERREURS_6: readonly string[] = [
+	'1f2d5097-9ae3-4914-814a-5cfea9c568fe', // CM2 « Diviser par 4 »
+	'26aceb03-fb1c-4088-9bf3-f4754fc2d1aa', // 6 « Diviser un décimal par un entier »
+	'3437286f-3395-4d36-adf5-e760097305a8', // CM2 « Calculer la moitié d'un nombre décimal »
+	'3f4bacc6-2ee4-48c7-8ea4-e5ac52af62d4', // 6 « Problèmes de division euclidienne »
+	'7f0fbff0-88ee-41b7-962c-8ddeb3880a9d', // 6 « Calculer un quotient »
+	'87cfa41b-cd8c-4b53-9150-78f91dd71702', // 6 « Problèmes de partage décimal »
+	'b3771f79-7df9-4a4a-b03b-5d8ae11ba6d1', // CM1 « Problèmes de partage avec un reste »
+	'e55366fc-b2f5-4b37-9938-6a8a01938829' // CM1 « Problèmes multiplicatifs : partage exact »
 ];
 
 /** Chantier `series-6e-operations` : erreurs prévues ajoutées aux modèles publiés repris dans les
@@ -619,6 +632,10 @@ const LOTS: Record<string, Lot> = {
 	'cercle-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-cercle-erreurs',
 		cibles: CERCLE_ERREURS_6
+	},
+	'division-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-division-erreurs',
+		cibles: DIVISION_ERREURS_6
 	},
 	'series-2de-arithmetique': {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',

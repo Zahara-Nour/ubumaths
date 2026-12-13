@@ -1,0 +1,108 @@
+{
+	"id": "37e0a7f4-d4d1-400d-89cc-9a73e1077455",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Méthode : continuer une division après la virgule",
+	"description": "Choix : le reste se change en dixièmes, on place la virgule et on continue (diviseurs 2, 4, 5, 8 ; pièges : reste après la virgule, s'arrêter, ajouter le reste)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer ${{n}}\\div{{d}}$, on trouve d'abord ${{n}}=({{d}}\\times{{q}})+{{r}}$ : quotient ${{q}}$, reste ${{r}}$. Que faire pour continuer ?\n\n```choix\n- Écrire ${{n}}$ avec un zéro après la virgule, placer la virgule au quotient et diviser ${{eval:10*r}}$ dixièmes par ${{d}}$\n- Écrire le quotient ${{q}}.{{r}}$\n- S'arrêter : le quotient est ${{q}}$\n- Ajouter le reste au quotient : ${{eval:q+r}}$\n```",
+			"variables": [
+				{
+					"name": "sd",
+					"expression": "0..3"
+				},
+				{
+					"name": "d",
+					"expression": "{{if:sd==0|2|{{if:sd==1|4|{{if:sd==2|5|8}}}}}}"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:d-1}}"
+				},
+				{
+					"name": "n",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le reste ${{r}}$ unités, c'est ${{eval:10*r}}$ dixièmes : on place la virgule au quotient et on continue la division.",
+					"${{n}}\\div{{d}}=\\textcolor{{{color:primary.0}}}{{{eval:n/d;d}}}$."
+				]
+			},
+			"hint": "Le reste est un nombre d'unités : combien de dixièmes cela fait-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "continuer en dixièmes",
+			"variationIndex": 0,
+			"variables": {
+				"sd": "1",
+				"q": "1",
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : q,r",
+			"variationIndex": 0,
+			"variables": {
+				"sd": "1",
+				"q": "1",
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient entier",
+			"variationIndex": 0,
+			"variables": {
+				"sd": "1",
+				"q": "1",
+				"r": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : q + r",
+			"variationIndex": 0,
+			"variables": {
+				"sd": "1",
+				"q": "1",
+				"r": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
