@@ -33,7 +33,7 @@
  *          cp-demi-droite, factoriser-impossible-1spe, quotient-simplifie-1spe,
  *          decimaux-erreurs-6, operations-erreurs-6, series-2de-arithmetique, series-2de-calcul,
  *          binomiale-erreurs-tcomp, geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3,
- *          convexite-erreurs-tspe, logarithme-erreurs-tcomp
+ *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -288,6 +288,15 @@ const DECIMAUX_ERREURS_6: readonly string[] = [
 	'bc2cc245-bb5c-4063-bb15-8243a5dbefb5', // CM2 « Lire et écrire un nombre décimal »
 	'e28629a0-7a21-47a1-86e8-34aa827abc79', // CM2 « Arrondir un nombre décimal à l'unité »
 	'e75cb1a3-56f6-4498-b6bf-06e852b3252d' // 6 « Arrondir un nombre décimal »
+];
+
+/** Chantier `series-6e-cercle` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Tracer à distance égale : le cercle » (6e) ; rien d'autre ne change */
+const CERCLE_ERREURS_6: readonly string[] = [
+	'2f3da9ce-ec43-407a-bbb9-70759bbe3027', // 6 « Problèmes de distances à un point »
+	'3ec74bbc-fe33-4362-a3ad-184a6bac2649', // 6 « Milieu d'un segment »
+	'4a86db27-ae09-4095-97a6-e29eb29927eb', // 6 « Distance entre deux points »
+	'b8939937-5201-406f-885a-0e5a0b5eec4e' // 6 « Cercle, disque, rayon, diamètre, corde »
 ];
 
 /** Chantier `series-6e-operations` : erreurs prévues ajoutées aux modèles publiés repris dans les
@@ -560,6 +569,10 @@ const LOTS: Record<string, Lot> = {
 	'operations-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-operations-erreurs',
 		cibles: OPERATIONS_ERREURS_6
+	},
+	'cercle-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-cercle-erreurs',
+		cibles: CERCLE_ERREURS_6
 	},
 	'series-2de-arithmetique': {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',
