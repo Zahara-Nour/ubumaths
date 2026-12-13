@@ -31,7 +31,7 @@
  *          resoudre-graphique-droite-3, somme-vecteurs-2de, triangle-cm-6, blockly-6-210,
  *          blockly-5-106, variable-e, totaux-ce, horloges-ce-zeros, motifs-allumettes,
  *          cp-demi-droite, factoriser-impossible-1spe, quotient-simplifie-1spe,
- *          decimaux-erreurs-6, binomiale-erreurs-tcomp
+ *          decimaux-erreurs-6, series-2de-arithmetique, binomiale-erreurs-tcomp
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -288,6 +288,19 @@ const DECIMAUX_ERREURS_6: readonly string[] = [
 	'e75cb1a3-56f6-4498-b6bf-06e852b3252d' // 6 « Arrondir un nombre décimal »
 ];
 
+/** Chantier `series-seconde-arithmetique` : erreurs prévues sur les cases d'écriture des
+ *  modèles publiés repris dans les séries « Multiples et diviseurs » (2de) */
+const SERIES_2DE_ARITHMETIQUE: readonly string[] = [
+	'83082954-d213-43b3-aebe-237c1f1caf92', // 2de « Démontrer que la somme de deux multiples de a… »
+	'ae8fc470-5aa6-46d6-9735-c4ed8e46d95e', // 2de « Démontrer que le carré d'un nombre impair est impair »
+	'76ada660-ed67-4c27-b25d-c8676a1530ae', // 2de « Tester si un entier est multiple d'un autre en Python »
+	'2806f748-b43b-4e2e-8c1e-57a50150026f', // 2de « Plus grand multiple de a inférieur ou égal à b… »
+	'5bd3323d-8cf5-4f62-a4a8-15d6245494ab', // 2de « Instruction conditionnelle »
+	'53c55b4a-d109-4ad1-8142-2f8568eb7407', // 2de « Problèmes : multiples et parité »
+	'b0c57a57-f732-4c5d-9ef3-6f8f45e745d5', // 2de « Rendre une fraction irréductible »
+	'6cd78094-1036-4f05-9846-f57a5e51b068' // 2de « Raisonner par disjonction des cas »
+];
+
 /** Erreurs prévues de 44 modèles publiés repris dans les séries de la loi binomiale (Tle comp.,
  *  chantier series-tcomp-binomiale, phase 0 validée par David le 2026-12-13) */
 const BINOMIALE_ERREURS_TCOMP: readonly string[] = [
@@ -395,6 +408,10 @@ const LOTS: Record<string, Lot> = {
 	'decimaux-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-decimaux-erreurs',
 		cibles: DECIMAUX_ERREURS_6
+	},
+	'series-2de-arithmetique': {
+		dossier: 'scripts/questions/2-series-arithmetique-publies',
+		cibles: SERIES_2DE_ARITHMETIQUE
 	},
 	'binomiale-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-binomiale-erreurs',

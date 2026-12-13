@@ -15,7 +15,14 @@
  */
 
 import type { MathNode } from '../types';
-import { domainChange, domainChanges, tidy, type TidyCondition, type TidyOptions } from '../tidy';
+import {
+	domainChange,
+	domainChanges,
+	tidy,
+	withImpliedParentheses,
+	type TidyCondition,
+	type TidyOptions
+} from '../tidy';
 import { stripUnnecessaryBrackets } from '../transforms';
 import { simplify } from '../simplify/simplify';
 import { generatePedagogicalSimplifySteps } from './pipeline';
@@ -107,10 +114,12 @@ export function keepingDomain(input: MathNode, result: PedagogicalSimplifyResult
 /**
  * L'expression mise au propre sans changer son domaine : `tidy`, sauf là où il
  * le changerait encore — l'expression lue. Filet : `tidy` garde le domaine
- * (S3, `1/(1/x)` compris depuis tidy-conditions § 4.3).
+ * (S3, `1/(1/x)` compris depuis tidy-conditions § 4.3). Ses termes gardent
+ * l'ordre tapé (`order: 'kept'`, David, 2026-12-13) : rangé par `tidy`,
+ * `1 − 1/(n+1) − (1 − 1/n)` devenait `1 − (1 − 1/n) − 1/(n+1)`.
  */
 export function writtenKeepingDomain(node: MathNode, options?: TidyOptions): MathNode {
-	const tidied = tidy(node, options);
+	const tidied = tidy(node, { order: 'kept', ...options });
 	const lost = domainChange(node, tidied);
 	return lost !== null && lost.length === 0 ? tidied : stripUnnecessaryBrackets(node);
 }
@@ -133,7 +142,9 @@ export function answerKeepingDomain(input: MathNode, answer: MathNode): MathNode
 export function simplifiedKeepingDomain(node: MathNode): SimplifiedKeepingDomain | null {
 	let full: PedagogicalSimplifyResult;
 	try {
-		full = generatePedagogicalSimplifySteps(node, {
+		// Un arbre fabriqué par la session (`u_{n+1}`, u(n) = 3n − 5) porte
+		// `3·(n+1)` sans nœud de parenthèse : écrites, la rédaction les lit
+		full = generatePedagogicalSimplifySteps(withImpliedParentheses(node), {
 			intent: 'auto',
 			schoolLevel: 'lycee',
 			verbosity: 'detailed',

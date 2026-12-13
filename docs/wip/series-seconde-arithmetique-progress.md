@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, lot écrit (PR à ouvrir)._
 
-- **État** : découpage et composition validés ; phase 0 du lot (11 neufs, 8 publiés à compléter) proposée ·
-  **Prochaine action** : sur le « oui » de David, ouvrir le worktree, écrire le lot
-  (`questions/series-seconde-arithmetique.py`), specs, simulation, essai local · **En attente de David** : validation
-  de la phase 0 (section « Lot des modèles : phase 0 ») · **Pièges en cours** : modèle de chapitre en `draft`, lié à
-  aucune classe · **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
+- **État** : phase 0 validée (« oui ») ; lot écrit, specs vertes, essai local fait ; PR des fichiers ouverte ·
+  **Prochaine action** : PR mergée → worktree de rangement sur `origin/main`, donner à David `create-questions
+--publier` (chemin absolu) et `update-published-questions --lot series-2de-arithmetique --publier`, puis migration
+  de rangement · **En attente de David** : rien avant le merge · **Pièges en cours** : modèle de chapitre en `draft`,
+  lié à aucune classe · **Worktree / branche** : `ubumaths-wt-series-seconde-arithmetique`,
+  `feat/series-seconde-arithmetique`.
 
 ---
 
@@ -174,3 +175,16 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
   page.
 - 2026-12-13 : découpage et composition validés par David (« je valide »).
 - 2026-12-13 : 8 publiés à compléter réexportés et lus case par case ; phase 0 du lot proposée.
+- 2026-12-13 : phase 0 du lot validée (« oui »).
+- 2026-12-13 : lot écrit. **11 neufs** ([`questions/series-seconde-arithmetique.py`](questions/series-seconde-arithmetique.py)
+  → `scripts/questions/2-series-arithmetique/`) : specs vertes (70 specs), simulation contre la prod : 11 à créer,
+  0 homonyme ; essai en base locale : 11 brouillons, aperçu admin de C1 et M1 vu à 390 px (Chrome), 0 erreur de
+  console ; ids locaux retirés des fichiers. `\dots` refusé par `question:specs` (MathLive) → `\ldots`.
+  **8 publiés** ([`questions/series-seconde-arithmetique-publies.py`](questions/series-seconde-arithmetique-publies.py)
+  → `scripts/questions/2-series-arithmetique-publies/`, lot `series-2de-arithmetique` de
+  `update-published-questions.ts`) : 31 erreurs prévues, specs vertes, simulation : 8 cibles. Écarts à la phase 0 :
+  `b0c57a57` n'a que « fraction renversée » (une fraction simplifiée à moitié a la **même valeur**, le juge ne la
+  voit pas comme une erreur prévue) ; `5bd3323d` v0 : la seule mauvaise branche ; v1 : « < lu ⩽ » et le bloc
+  `else` (« premier bloc pris » tombait sur la même valeur que « < lu ⩽ ») ; `53c55b4a` et `6cd78094` : deux par
+  case (pas de troisième erreur réelle) ; messages de `ae8fc470` et `6cd78094` écrits sous leur forme réécrite
+  (`$2 k + 2$`).

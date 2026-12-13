@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation",
+		"point": "2-412"
+	},
+	"title": "Cours : vrai ou faux sur pour tout, il existe et la négation",
+	"description": "Vrai ou faux : un contre-exemple suffit, cinq exemples ne suffisent pas, un exemple pour « il existe », négation de x < 3",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour montrer qu'une proposition « pour tout $x$, … » est fausse, un contre-exemple suffit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Elle affirme quelque chose pour **chaque** $x$ : un seul $x$ qui la met en défaut suffit.",
+					"« Pour tout réel $x$, $x^2>0$ » est fausse : $x=0$ donne $0^2=0$."
+				]
+			},
+			"hint": "Une proposition « pour tout » parle de tous les $x$, une « il existe » d'au moins un."
+		},
+		{
+			"statement": "Pour montrer qu'une proposition « pour tout entier $n$, … » est vraie, il suffit de la vérifier pour cinq entiers.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Cinq exemples ne disent rien des autres entiers : il faut une démonstration générale.",
+					"$n^2+n+41$ est premier pour $n=0$, $1$, …, $39$, mais pas pour $n=40$."
+				]
+			},
+			"hint": "Une proposition « pour tout » parle de tous les $x$, une « il existe » d'au moins un."
+		},
+		{
+			"statement": "Pour montrer qu'une proposition « il existe $x$ tel que … » est vraie, un exemple suffit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Elle affirme qu'**au moins un** $x$ convient : il suffit d'en donner un.",
+					"« Il existe un entier $n$ tel que $n^2=2n$ » : $n=2$ convient."
+				]
+			},
+			"hint": "Une proposition « pour tout » parle de tous les $x$, une « il existe » d'au moins un."
+		},
+		{
+			"statement": "La négation de $x<3$ est $x>3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le contraire de $x<3$ est $x\\geqslant3$ : il ne faut pas oublier $x=3$.",
+					"Pour $x=3$, ni $x<3$ ni $x>3$ ne sont vraies."
+				]
+			},
+			"hint": "Une proposition « pour tout » parle de tous les $x$, une « il existe » d'au moins un."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
