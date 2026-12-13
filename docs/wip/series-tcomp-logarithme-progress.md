@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit (PR du lot ouverte)._
+_Mis à jour le 2026-12-13, après #4006._
 
-- **État** : phase 0 validée ; 15 neufs et erreurs prévues de 19 publiés écrits, vérifiés, PR ouverte ·
-  **Prochaine action** : PR mergée → David crée les 15 brouillons et écrit les erreurs prévues en prod (commandes
-  § « Lot écrit ») ; puis migration de rangement · **En attente de David** : les deux écritures en prod, après le
-  merge · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-tcomp-logarithme`,
-  `feat/series-tcomp-logarithme` ; page à cocher https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE.
+- **État** : #4006 mergée (15 neufs, erreurs prévues de 19 publiés) · **Prochaine action** : après les écritures de
+  David, vérifier en prod (15 brouillons, 19 modèles relus), commiter les ids, migration de rangement (nœud + tag)
+  · **En attente de David** : les deux écritures en prod, commandes § « Lot écrit » · **Pièges en cours** :
+  `update-published-questions.ts` est modifié par toutes les sessions (trois conflits en une PR) ·
+  **Worktree / branche** : `ubumaths-wt-series-tcomp-logarithme-rangement`, `data/series-tcomp-logarithme-rangement` ;
+  page à cocher https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -189,11 +190,11 @@ lancé par David ; trois erreurs par case sans erreur, rien d'autre ne change :
   `e6b429b4` v1 (1 erreur), `7179a3b5` v2, `723779c8` v1, `7f13ca89` v5 cases 4 et 8, `a6b6db45`, `f455700a`,
   `d3301f2d` v1, `f1963ef2` v1 et v3, `ffd5c051` v1 (une par case), v4 et v5 ; N15 v2 case 1.
 
-Écritures en prod, par David, **après le merge de la PR du lot** (chemins absolus du worktree) :
+Écritures en prod, par David, **après le merge de la PR du lot** (#4006, mergée) (chemins absolus du worktree) :
 
 ```bash
-pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/questions/tcomp-series-logarithme --publier
-pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/update-published-questions.ts --lot logarithme-erreurs-tcomp --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/scripts/questions/tcomp-series-logarithme --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/scripts/update-published-questions.ts --lot logarithme-erreurs-tcomp --publier
 ```
 
 ## Journal
@@ -202,3 +203,4 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/upda
 - 2026-12-13 : composition et questions 1 à 5 validées (« je valide ») ; phase 0 du lot à écrire.
 - 2026-12-13 : phase 0 du lot proposée (15 neufs, erreurs prévues de 19 publiés, pas 36).
 - 2026-12-13 : phase 0 validée (« je valide ») ; 15 neufs et erreurs prévues de 19 publiés écrits et vérifiés ; PR du lot.
+- 2026-12-13 : #4006 mergée (trois fusions de `main` ; un test de calculatrice rouge sans lien, refait par la CI suivante) ; écritures en prod demandées à David.
