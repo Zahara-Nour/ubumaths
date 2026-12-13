@@ -4,12 +4,12 @@
 
 _Mis à jour le 2026-12-13, après #4026._
 
-- **État** : 14 brouillons en prod, 18 publiés complétés, migration de rangement mergée (#4026, seule en attente en
-  prod), migration jouée en prod, rangement vérifié (14 nœuds, 14 tags) · **Prochaine action** : après la
-  relecture, `publier-lot` par David, puis fichier des séries · **En attente de David** : `publier-lot --publier`
-  (relecture validée, commande en fin de journal) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
-  classe · **Worktree / branche** : aucun (retiré par `pr:merger`) ; le prochain sera `series-seconde-information`
-  pour le fichier des séries.
+- **État** : 14 modèles publiés ; fichier des séries `scripts/series/chapitres/2-information-chiffree.json` (20
+  séries, dont 1 Préparation) commité sur la branche, simulation verte, essai local bon · **Prochaine action** :
+  vérifier en prod, commiter les ids, PR, merge, finir (journal d'année, Préparations à revoir) · **En attente de
+  David** : `creer-series-chapitre --publier` (commande en fin de journal) · **Pièges en cours** : modèle de chapitre
+  en `draft`, lié à aucune classe (0 publication attendue) · **Worktree / branche** :
+  `../ubumaths-wt-series-seconde-information`, `feat/series-seconde-information`.
 
 ---
 
@@ -214,3 +214,10 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-information-rangement
 - 2026-12-13 : relecture validée par David (« je valide »). Simulation de `publier-lot` : 14 brouillons passent le
   contrôle. Publication à lancer par David :
   `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/2-series-information --publier`
+- 2026-12-13 : `publier-lot --publier` par David : 14/14 publiés. Fichier des séries généré
+  (`docs/wip/questions/series-seconde-information-fichier.py`) : simulation contre la prod, 20 séries prêtes, 0 lié.
+  Essai local (modèle « Information chiffrée 2de (essai) » `1f0c0000…`, classe Seconde Locale ; brouillons publiés en
+  local ; `45c55dcc` absent en local, ôté de la copie) : 20 enregistrées, rattachées, publiées ; relance = 0 écriture ;
+  vu côté prof (iPhone, `pnpm voir`) : Préparation, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
+  Écriture en prod, par David :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-information/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-seconde-information/scripts/series/chapitres/2-information-chiffree.json --publier`
