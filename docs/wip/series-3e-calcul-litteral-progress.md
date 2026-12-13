@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit, PR ouverte._
+_Mis à jour le 2026-12-13, après #4000._
 
-- **État** : lot des 21 modèles neufs écrit et essayé en local ; erreurs prévues des 10 publiés écrites (lot
-  `calcul-litteral-erreurs-3` de `update-published-questions.ts`) ; PR ouverte · **Prochaine action** : merge de la PR,
-  puis création des 21 brouillons en prod par David (commande dans la section « Lot écrit »), migration de rangement,
-  relecture · **En attente de David** : rien avant le merge · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-series-3e-calcul-litteral` (`data/series-3e-calcul-litteral`).
+- **État** : #4000 mergée (21 modèles neufs, erreurs prévues des 10 publiés) · **Prochaine action** : quand David a
+  créé les brouillons, générer la migration de rangement (`migration-rangement.ts`) sur cette branche, test, PR ·
+  **En attente de David** : lancer `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral-rangement/scripts/questions/3-series-calcul-litteral --publier`
+  puis, depuis le dépôt principal à jour, `pnpm tsx scripts/update-published-questions.ts --lot calcul-litteral-erreurs-3 --publier` ·
+  **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-3e-calcul-litteral-rangement`
+  (`data/series-3e-calcul-litteral-rangement`).
 
 ---
 
@@ -167,8 +168,8 @@ extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l
   - Publiés : « terme non réduit » et « termes croisés laissés » valent la bonne réponse (impossibles) → produit
     croisé oublié, « lettre × lettre = double » (1703620c), pris pour (a − b)² (32cf5766, a6a6c491) ; 1 ou 2 erreurs
     sûres seulement pour c32ebff9 v0, 843c3186, dcaabf69 v0, v2, v3, bfbd40fc, 962da675 (case a).
-- **Commandes pour David, après le merge** (chemins absolus du worktree, ids écrits sur la branche) :
-  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral/scripts/questions/3-series-calcul-litteral --publier`
+- **Commandes pour David, après le merge** (chemins absolus du worktree de rangement, ids écrits sur sa branche) :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-calcul-litteral-rangement/scripts/questions/3-series-calcul-litteral --publier`
   puis, depuis le dépôt principal à jour : `pnpm tsx scripts/update-published-questions.ts --lot calcul-litteral-erreurs-3 --publier`.
 
 ## Journal
@@ -179,3 +180,10 @@ extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l
   modèles proposée.
 - 2026-12-13 : phase 0 du lot validée (« je valide »), mise à jour des 10 modèles publiés comprise.
 - 2026-12-13 : lot écrit (21 neufs, 10 publiés complétés), essai local, PR ouverte.
+- 2026-12-13 : #4000 mergée. Worktree de rangement ouvert sur `origin/main`
+  (`data/series-3e-calcul-litteral-rangement`). Création des brouillons et mise à jour des publiés demandées à David.
+- 2026-12-13 : 21 brouillons créés en prod par David (A1 `9282919f` … S1 `59ab65d6`, ids dans les fichiers) ; 10 publiés
+  mis à jour (`calcul-litteral-erreurs-3`, 10/10 relus conformes). Migration de rangement générée
+  (`20261213140902_questions_3_series_calcul_litteral_rangement_tags.sql`) ; `migrations-rangement-tags.test.ts` vert
+  avec (575 passés), rouge sans (5 échecs). `security-auditor` : aucun finding (corps identique à la migration de
+  Thalès, prod lue : 21 brouillons sans nœud ni tag, nœuds et points résolus).
