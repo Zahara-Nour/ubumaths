@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, lot écrit et poussé._
 
-- **État** : composition validée ; phase 0 du lot (13 neufs) et des erreurs prévues (8 repris) proposée ·
-  **Prochaine action** : après le « oui » de David, worktree `series-6e-division`, générateur du lot, simulation,
-  essai local · **En attente de David** : validation 3 (phase 0) · **Pièges en cours** : 0 chapitre de classe lié ·
-  **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phases 0 validées ; 13 modèles neufs et erreurs prévues de 8 publiés écrits, specs vertes, branche
+  poussée · **Prochaine action** : après les deux écritures de David, migration de rangement des 13 brouillons ·
+  **En attente de David** : `create-questions --publier` et `update-published-questions --lot division-erreurs-6
+--publier` (chemins absolus du worktree) · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
+  branche** : `../ubumaths-wt-series-6e-division`, `feat/series-6e-division`.
 
 ---
 
@@ -172,3 +173,29 @@ actuelles, plus une ou deux par case : tout additionné (7 + 80) ou soustrait (5
 diviser, zéro oublié (56 ; 8) ; cartons : un de trop, le reste, le + 1 oublié, le quotient au lieu du reste ; ÷ 4 :
 une seule moitié, zéro oublié, quotient tronqué, reste après la virgule ; moitié d'un décimal : parties séparées
 (13,6 → 6,3), reste oublié (3,9 → 1,9), le double au lieu de la moitié.
+
+### Réponse de David (2026-12-13)
+
+« oui » : les deux phases 0 validées telles quelles (13 modèles neufs ; erreurs prévues des 8 repris).
+
+## Lot des modèles : écriture (2026-12-13)
+
+- Worktree `../ubumaths-wt-series-6e-division`, branche `feat/series-6e-division` (poussée). Générateur
+  `docs/wip/questions/series-6e-division.py` → `scripts/questions/6e-series-division/` : **13** modèles,
+  `grades: ['6']`, brouillons, rangement = nœud du point.
+- Vérifié : `question:specs` 13/13 importables, specs vertes, sans avertissement ; simulation contre la prod : 13 à
+  créer, 0 déjà en base ; créés en base locale (copie dans le scratchpad) ; aperçu admin (`pnpm voir --compte admin
+--chrome`) de M3, M5, M6 : choix lisibles, virgules décimales, 0 erreur de console.
+- Ordre affiché des étapes de M6 (`ranger-attendus.ts`) : `['3', '0', '1', '2']`.
+- Corrigé en route : `\textcolor` hors `$` dans des corrections (C2, C4, M1 à M4) ; énoncé de M5 (« on trouve
+  d'abord 37 = (8 × 4) + 5 »).
+
+## Erreurs prévues des modèles publiés : écriture (2026-12-13)
+
+- Générateur `docs/wip/questions/series-6e-division-erreurs.py`, instantané `scripts/questions/6e-series-division-publies/`
+  → `scripts/questions/6e-series-division-erreurs/` (8 modèles, **56** erreurs prévues, une spec `incorrect` avec
+  message par erreur), lot `division-erreurs-6` de `update-published-questions.ts` (fusionné avec
+  `fonctions-erreurs-3` d'une autre session).
+- Vérifié : `question:specs` 8/8 importables, sans avertissement ; seuls `expectedErrors` et `testSpecs` changent
+  (contrôle par script) ; le générateur vérifie qu'aucune erreur ne tombe sur la bonne réponse de sa spec ;
+  simulation : 8 cibles, les 56 specs neuves rouges sur la prod, vertes sur le fichier.
