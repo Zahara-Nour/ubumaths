@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 du lot proposée._
+_Mis à jour le 2026-12-13, lot écrit, PR #4025 ouverte._
 
-- **État** : découpage et composition validés (« oui ») ; phase 0 du lot proposée (14 neufs, 19 publiés à compléter) ·
-  **Prochaine action** : après le « oui » de David, ouvrir le worktree et écrire le lot · **En attente de David** :
-  validation de la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree /
-  branche** : aucun (ouvert au premier fichier hors `docs/`).
+- **État** : phase 0 validée ; lot écrit (14 neufs, 18 publiés complétés), PR #4025 · **Prochaine action** : après le
+  merge, David crée les 14 brouillons en prod et met à jour les 18 publiés (commandes ci-dessous), puis migration de
+  rangement · **En attente de David** : les deux écritures en prod · **Pièges en cours** : modèle de chapitre en
+  `draft`, lié à aucune classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-information`,
+  `feat/series-seconde-information`.
 
 ---
 
@@ -140,7 +141,7 @@ des modèles de la prod. Question d'accès : personne ne lit rien de neuf (broui
 
 Bilans : chaque neuf évaluable y entre une fois : partie 1 → C2, M1, C3 ; partie 2 → C5, M2, C7, C8, M3, C10, M4.
 
-**Publiés à compléter (19)** : erreurs prévues sur leurs cases d'écriture (export, puis `update-published-questions.ts`
+**Publiés à compléter (18 ; « 19 » plus haut était une erreur de compte)** : erreurs prévues sur leurs cases d'écriture (export, puis `update-published-questions.ts`
 lancé par David). Variations depuis 0. Les cases à choix n'en demandent pas. Une erreur qui vaut la réponse pour un
 tirage est retirée ou bornée par condition, et dite au journal.
 
@@ -176,3 +177,25 @@ Préparation : ses modèles du collège retenus ont déjà leurs erreurs prévue
 - 2026-12-13 : chapitre retrouvé, 21 points relevés, ~45 modèles lus ; découpage et composition publiés sur une seule
   page.
 - 2026-12-13 : découpage et composition validés par David (« oui ») ; phase 0 du lot proposée.
+- 2026-12-13 : phase 0 du lot validée (« oui ») ; worktree ouvert.
+- 2026-12-13 : lot écrit. **14 neufs** ([`questions/series-seconde-information.py`](questions/series-seconde-information.py)
+  → `scripts/questions/2-series-information/`) : specs vertes, aucun avertissement ; simulation contre la prod : 14 à
+  créer, 0 homonyme ; essai en base locale (copie) : 14 brouillons, aperçu admin de M1 et C6 vu sur iPhone (`pnpm voir`),
+  0 erreur de console (verso de la carte en miroir : artefact connu de la capture WebKit). **18 publiés**
+  ([`questions/series-seconde-information-publies.py`](questions/series-seconde-information-publies.py) →
+  `scripts/questions/2-series-information-publies/`, lot `series-2de-information` de `update-published-questions.ts`) :
+  80 erreurs prévues, specs vertes (50 tirages par variation), simulation : 18 cibles, preuves rouges sur le contenu
+  actuel. Écarts à la phase 0 (une erreur qui peut valoir la réponse n'est pas retenue) : `d98aa53a` sans a/100 (vaut
+  la réponse pour a = 50) ; `2562438e` sans a/100 (0,34 = 34 % : même valeur, jugée « forme ») ; `e05bb79b` une seule
+  erreur ((100 − a) %, le coefficient recopié vaut la même valeur) ; `1d25a492` v0 sans « q » (vaut la réponse pour
+  q = 50), v1 « m/100 » (coefficient recopié) au lieu de « (m − 100)/100 » ; `2dec310f` v0 sans c₁ + c₂ (vaut la
+  réponse pour 2 et 2), v1 « global − c₁ + 1 » au lieu de « global − c₁ » (même raison) ; `36abc642` case 2 sans
+  « coefficient − 1 » (vaut 0 quand le global est nul : + 25 % puis − 20 %) ; `afbfa8c6` v1 a une troisième erreur
+  (dernier pourcentage oublié). PR #4025.
+
+Écritures en prod, par David, après le merge de #4025 (depuis le dépôt principal à jour) :
+
+```bash
+pnpm tsx scripts/create-questions.ts --dir scripts/questions/2-series-information --publier
+pnpm tsx scripts/update-published-questions.ts --lot series-2de-information --publier
+```
