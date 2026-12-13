@@ -81,22 +81,23 @@ _Vérifié le 2026-12-08._
 
 ### Mon cours — serveur (`src/lib/server/`)
 
-| Fichier                      | Rôle                                                                                                                                                                                                                                                                                                      |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `chapters.ts`                | CRUD des chapitres et de leurs contenus (documents, objectifs, exercices, fiches) ; ordre des chapitres `nextChapterDisplayOrder`, `reorderChapters` ; lectures élève `getChapterWithContent`, `toggleChecklistItem`.                                                                                     |
-| `chapters-publication.ts`    | `setContentPublication` : écrit `published_at` sur un contenu, via la table de correspondance **fermée** `TABLES` (type de contenu → table) ; `listDistributedWorksheetIds`.                                                                                                                              |
-| `chapter-sections.ts`        | Sections : `listSections`, `createSection`, `renameSection`, `deleteSection`, `reorderSections`, `assignToSection`, `placeInSection`.                                                                                                                                                                     |
-| `chapter-series.ts`          | Séries rattachées : `linkSeries`, `setSeriesForm`, `unlinkSeries`, `listChapterSeries`, `listAvailableSeries` ; erreurs typées `ChapterSeriesError` (→ 404 / 409 / 500).                                                                                                                                  |
-| `chapter-plan.ts`            | `buildChapterPlan` : le plan du chapitre **tel que l'élève le voit** (sections dans l'ordre, `UNASSIGNED_SECTION_ID` pour le non-classé).                                                                                                                                                                 |
-| `chapter-check-table.ts`     | Tableau du prof du bloc « Je vérifie que j'ai compris » : `publishedCheckSeries`, `buildCheckTable`, `loadCheckTable` (élèves × séries publiées, maîtrise par `readClassMastery`).                                                                                                                        |
-| `course-share-tokens.ts`     | Lien du cours (ADR 0025) : `getActiveCourseShareToken`, `rotateCourseShareToken`, `revokeCourseShareToken` (rend le nombre de lignes relues), `resolveCourse{ShareToken,WorksheetByShareToken,DocumentByShareToken}` (charges validées par Zod), `buildPublicCourseView`.                                 |
-| `chapter-templates.ts`       | Modèles : CRUD, `publishTemplate`, `archiveTemplate`, `instantiateTemplate` (lien), `detachChapterFromTemplate` (copie puis délie), `createTemplateFromChapter` (copie puis adoption), `deleteChapterTemplate` (refus si relié), `getInstantiationWithStatus` (rattachement affiché, `null` sans modèle). |
-| `chapter-template-copy.ts`   | Aides de « Faire un modèle » : `readChapterContent`, `copyContentToTemplate` (lignes et fichiers copiés chez le modèle), `adoptMappedRows` (le chapitre adopte ses copies), `LINKED_TABLES_SECTIONS_LAST`. Sans module virtuel SvelteKit : importable par `tsx`.                                          |
-| `template-content.ts`        | Contenu POSSÉDÉ par un modèle (ADR 0029) : `listTemplateContent`, `templateHasContent`, `retireTemplateElement`, `copyStoredFile`, `removeStoredFiles`.                                                                                                                                                   |
-| `content-owner.ts`           | Propriétaire d'un contenu (`ContentOwner` : chapitre ou modèle) : colonne, insertion, dossier `chapters/<id>/` ou `templates/<id>/`, chemin neuf d'un fichier.                                                                                                                                            |
-| `template-preview.ts`        | Aperçu « Voir comme un élève » d'un modèle : `buildTemplatePreview` (pur : plan rangé comme `buildChapterPlan`, bloc « Je vérifie… », fiches en brouillon écartées, liens vers les pages du professeur) et `loadTemplatePreview` (lit titres, séries, notions aux droits du professeur).                  |
-| `template-guard.ts`          | `requireOwnedTemplate` : UUID valide, modèle existant, auteur = utilisateur (400 / 404 / 403 ; 500 si la lecture échoue), pour les routes et actions du contenu d'un modèle.                                                                                                                              |
-| `chapter-template-points.ts` | Points du programme d'un modèle (ADR 0055) : `loadTemplateProgramme` (arbre des niveaux du modèle, ou de tous les niveaux s'il n'en a pas, archivés reliés gardés ; points reliés ; autres modèles du prof qui relient chaque point).                                                                     |
+| Fichier                      | Rôle                                                                                                                                                                                                                                                                                                                               |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chapters.ts`                | CRUD des chapitres et de leurs contenus (documents, objectifs, exercices, fiches) ; ordre des chapitres `nextChapterDisplayOrder`, `reorderChapters` ; lectures élève `getChapterWithContent`, `toggleChecklistItem`.                                                                                                              |
+| `chapters-publication.ts`    | `setContentPublication` : écrit `published_at` sur un contenu, via la table de correspondance **fermée** `TABLES` (type de contenu → table) ; `listDistributedWorksheetIds`.                                                                                                                                                       |
+| `chapter-sections.ts`        | Sections : `listSections`, `createSection`, `renameSection`, `deleteSection`, `reorderSections`, `assignToSection`, `placeInSection`.                                                                                                                                                                                              |
+| `chapter-series.ts`          | Séries rattachées : `linkSeries`, `setSeriesForm`, `unlinkSeries`, `listChapterSeries`, `listAvailableSeries` ; erreurs typées `ChapterSeriesError` (→ 404 / 409 / 500).                                                                                                                                                           |
+| `chapter-blockly.ts`         | Exercices Blocs d'un chapitre ou d'un modèle : `linkBlocklyExercise` (ses exercices non archivés), `unlinkBlocklyExercise`, `openChapterBlocklyRow` (publier = ouvrir à la classe), `listTeacherChapterBlockly`, `listAvailableBlocklyExercises`, `listStudentChapterBlockly` (« Réussi ») ; erreurs typées `ChapterBlocklyError`. |
+| `chapter-plan.ts`            | `buildChapterPlan` : le plan du chapitre **tel que l'élève le voit** (sections dans l'ordre, `UNASSIGNED_SECTION_ID` pour le non-classé).                                                                                                                                                                                          |
+| `chapter-check-table.ts`     | Tableau du prof du bloc « Je vérifie que j'ai compris » : `publishedCheckSeries`, `buildCheckTable`, `loadCheckTable` (élèves × séries publiées, maîtrise par `readClassMastery`).                                                                                                                                                 |
+| `course-share-tokens.ts`     | Lien du cours (ADR 0025) : `getActiveCourseShareToken`, `rotateCourseShareToken`, `revokeCourseShareToken` (rend le nombre de lignes relues), `resolveCourse{ShareToken,WorksheetByShareToken,DocumentByShareToken}` (charges validées par Zod), `buildPublicCourseView`.                                                          |
+| `chapter-templates.ts`       | Modèles : CRUD, `publishTemplate`, `archiveTemplate`, `instantiateTemplate` (lien), `detachChapterFromTemplate` (copie puis délie), `createTemplateFromChapter` (copie puis adoption), `deleteChapterTemplate` (refus si relié), `getInstantiationWithStatus` (rattachement affiché, `null` sans modèle).                          |
+| `chapter-template-copy.ts`   | Aides de « Faire un modèle » : `readChapterContent`, `copyContentToTemplate` (lignes et fichiers copiés chez le modèle), `adoptMappedRows` (le chapitre adopte ses copies), `LINKED_TABLES_SECTIONS_LAST`. Sans module virtuel SvelteKit : importable par `tsx`.                                                                   |
+| `template-content.ts`        | Contenu POSSÉDÉ par un modèle (ADR 0029) : `listTemplateContent`, `templateHasContent`, `retireTemplateElement`, `copyStoredFile`, `removeStoredFiles`.                                                                                                                                                                            |
+| `content-owner.ts`           | Propriétaire d'un contenu (`ContentOwner` : chapitre ou modèle) : colonne, insertion, dossier `chapters/<id>/` ou `templates/<id>/`, chemin neuf d'un fichier.                                                                                                                                                                     |
+| `template-preview.ts`        | Aperçu « Voir comme un élève » d'un modèle : `buildTemplatePreview` (pur : plan rangé comme `buildChapterPlan`, bloc « Je vérifie… », fiches en brouillon écartées, liens vers les pages du professeur) et `loadTemplatePreview` (lit titres, séries, notions aux droits du professeur).                                           |
+| `template-guard.ts`          | `requireOwnedTemplate` : UUID valide, modèle existant, auteur = utilisateur (400 / 404 / 403 ; 500 si la lecture échoue), pour les routes et actions du contenu d'un modèle.                                                                                                                                                       |
+| `chapter-template-points.ts` | Points du programme d'un modèle (ADR 0055) : `loadTemplateProgramme` (arbre des niveaux du modèle, ou de tous les niveaux s'il n'en a pas, archivés reliés gardés ; points reliés ; autres modèles du prof qui relient chaque point).                                                                                              |
 
 Validation Zod : `src/lib/server/validation/{chapters,chapter-sections,chapter-series,chapter-templates,chapter-documents}.ts`
 (`chapter-documents` : types MIME, plafond 25 Mo, `isPathInFolder` pour un dépôt de modèle).
@@ -324,7 +325,7 @@ _Vérifié le 2026-12-08._
 
 Un chapitre (`class_chapters`) appartient à **une** classe. `is_visible` l'ouvre aux élèves ;
 chaque contenu (`chapter_documents`, `chapter_exercises`, `chapter_worksheets`,
-`chapter_checklist_items`, `chapter_series`) a son propre `published_at`
+`chapter_checklist_items`, `chapter_series`, `chapter_blockly_exercises`) a son propre `published_at`
 ([ADR 0005](../adr/0005-publication-par-element-acces-herite-de-la-classe.md)). Le **chapitre** est
 publié par un booléen, ses **contenus** par une date.
 
@@ -338,10 +339,11 @@ avant d'écrire, si la liste n'est pas exactement celle des chapitres de la clas
 élève, lien et paquets de révision montrent le même ordre.
 
 Une **section** (`chapter_sections`) range les contenus par **moment du cours** plutôt que par
-type. Elle appartient à un seul chapitre ; un contenu sans section est « non classé ». Les cinq
+type. Elle appartient à un seul chapitre ; un contenu sans section est « non classé ». Les six
 tables rangeables sont listées deux fois : `CONTENT_TABLES` dans `chapter-sections.ts` et la
 migration `supabase/migrations/20260915260000_chapter_sections.sql` (plus
-`20261002100000_series_de_chapitre.sql` pour les séries).
+`20261002100000_series_de_chapitre.sql` pour les séries et
+`20261213135909_chapitre_exercices_blocs.sql` pour les exercices Blocs).
 
 Une **série** rattachée reste celle du prof : le lien la suit, son titre et sa composition sont
 relus à chaque chargement (`readStoredSeriesMany` : des modèles, ADR
@@ -436,6 +438,24 @@ Détails : [fiches-et-pdf.md](fiches-et-pdf.md) et le chantier
 [publication progressive](../wip/publication-progressive-progress.md).
 
 _Vérifié le 2026-12-08._
+
+### Publier un exercice Blocs = l'ouvrir
+
+Chantier `mon-travail`, PR 5 ([ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)).
+Le prof range dans un chapitre (ou un modèle) **ses** exercices Blocs non archivés
+(`chapter_blockly_exercises`, « Ajouter » → « Exercice Blocs »). Publier l'**ouvre** à la classe du
+chapitre : `setContentPublication` appelle `openChapterBlocklyRow`, qui crée l'affectation à la
+classe sans date ni nombre d'essais (`openBlocklyToClass`, comme « L'ouvrir à la classe » du cahier)
+**avant** d'écrire `published_at` ; un échec ne publie rien. Rien n'arrive dans « Mon travail » (les
+affectations Blocs à une classe n'y entrent pas). Dépublier retire la carte du chapitre et **garde**
+l'affectation et les essais ; « Retirer » sur la page de l'exercice le ferme. Archivé et non ouvert,
+il ne se publie plus (badge « Archivé » dans le plan) ; déjà ouvert, il reste ouvert.
+
+L'élève voit, dans un chapitre visible, les exercices publiés qu'il peut lire (par l'affectation),
+en ligne compacte « BLOCS » avec « Réussi » (`listStudentChapterBlockly`). Absent du lien du cours
+(Q26) : la RPC du lien ne lit pas cette table.
+
+_Vérifié le 2026-12-13._
 
 ### Modèles de chapitre
 
@@ -917,7 +937,8 @@ _Vérifié le 2026-12-09._
   validation `chapter-series`, `chapter-templates-grades`, `journal`, `academic`.
 - Utilitaires : `src/lib/utils/__tests__/{class-sessions,academic-period,week-config,timeMatching}.test.ts`.
 - Composants : `src/lib/components/cours/**/__tests__/` (dont
-  `ChapterSectionsEditor-proprietaire` : plan d'un modèle, chapitre lié, masqués ; et
+  `ChapterSectionsEditor-proprietaire` : plan d'un modèle, chapitre lié, masqués ;
+  `ChapterSectionsEditor-blocs` : publier et ouvrir, archivé, retirer ; et
   `DocumentUpload-proprietaire` : routes du propriétaire), `templates/__tests__/`,
   `src/lib/components/__tests__/ClassScheduleGrid.svelte.test.ts` ; routes :
   `dashboard/teacher/cours/[classId]/[chapterId]/__tests__/series-actions.test.ts`,
@@ -936,11 +957,13 @@ _Vérifié le 2026-12-09._
   `ordre-chapitres` (rang en dernier depuis un modèle, action `reorder`, départage par `id`),
   `modele-possede-son-contenu` (base du lien), `modele-adoption`, `modele-serveur` (ADR 0029 :
   éditer, instancier, retirer, servir à l'élève, masquer, détacher, supprimer, faire un modèle),
+  `chapitre-exercices-blocs` (ranger, publier = ouvrir, dépublier garde l'affectation, lecture
+  élève, modèles, sections masquées, « Faire un modèle »),
   `purge-tests-lignes-de-lien` (la purge des tests et `global-setup` passent malgré les
   lignes de lien : `tests/helpers/database/purge-modeles.ts` supprime les liens, puis les
   modèles).
 
-_Vérifié le 2026-12-09._
+_Vérifié le 2026-12-13._
 
 ## Décisions
 

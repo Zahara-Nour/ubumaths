@@ -28,6 +28,7 @@ import {
 	unlinkBlocklyExercise
 } from '#lib/server/chapter-blockly.ts';
 import { setContentPublication } from '#lib/server/chapters-publication.ts';
+import { createTemplateFromChapter } from '#lib/server/chapter-templates.ts';
 import { getStudentWorkInbox } from '#lib/server/student-inbox.ts';
 import type { Database } from '#lib/types/database.ts';
 
@@ -534,6 +535,36 @@ describe('Modèles de chapitre (Q25)', () => {
 				[modeleId, ex]
 			)
 		).rejects.toThrow(/modele_jamais_publie/);
+	});
+
+	it('« Faire un modèle » copie l’exercice Blocs ; le chapitre adopte sa ligne, publication gardée', async () => {
+		const chapitreSource = (
+			await un<{ id: string }>(
+				`insert into public.class_chapters (class_id, title, is_visible) values ($1, $2, true) returning id`,
+				[classeId, `Lié ${RUN}`]
+			)
+		).id;
+		const ex = await nouvelExercice();
+		const row = await ligne(ex, { chapitre: chapitreSource, publiee: true });
+
+		const { data: modele, error } = await createTemplateFromChapter(
+			{ chapterId: chapitreSource, title: `Modèle ${RUN}`, grades: [] },
+			profId,
+			prof as never
+		);
+		expect(error).toBeNull();
+
+		const copie = await un<{ id: string; blockly_exercise_id: string }>(
+			'select id, blockly_exercise_id from public.chapter_blockly_exercises where template_id = $1',
+			[modele!.id]
+		);
+		expect(copie.blockly_exercise_id).toBe(ex);
+		const adoptee = await un<{ source_id: string | null; published_at: string | null }>(
+			'select source_id, published_at from public.chapter_blockly_exercises where id = $1',
+			[row]
+		);
+		expect(adoptee.source_id).toBe(copie.id);
+		expect(adoptee.published_at).not.toBeNull();
 	});
 
 	it('masquer une section masque et dépublie l’exercice Blocs qu’elle range', async () => {
