@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit et essayé en local ; phase 0 des erreurs prévues proposée._
+_Mis à jour le 2026-12-13, brouillons créés en prod, PR de rangement ouverte._
 
-- **État** : 20 modèles écrits (`scripts/questions/6e-series-decimaux/`), specs vertes, essayés en base locale ;
-  branche poussée, sans PR · **Prochaine action** : après la création des brouillons en prod par David,
-  `migration-rangement.ts`, test, `security-auditor`, PR · **En attente de David** : (1) `create-questions
---publier` sur le worktree (commande dans le dernier message) ; (2) validation de la phase 0 des erreurs prévues de 16 modèles publiés (section « Erreurs prévues des modèles publiés ») · **Pièges en cours** : 0
-  chapitre de classe lié ; 0ce253ea a des graduations à 15 px sur téléphone ; journal sur la branche (pas sur
-  `main`) jusqu'au merge · **Worktree / branche** : `../ubumaths-wt-series-6e-decimaux`,
-  `feat/series-6e-decimaux`.
+- **État** : 20 brouillons créés en prod par David (ids commités) ; migration de rangement générée, test
+  d'intégration vert, `security-auditor` sans finding bloquant ; PR ouverte · **Prochaine action** : CI verte →
+  `pnpm pr:merger`, puis `db:migrate` (4 conditions), relecture dans `/dev/modeles` · **En attente de David** :
+  validation de la phase 0 des erreurs prévues de 16 modèles publiés (section « Erreurs prévues des modèles
+  publiés ») · **Pièges en cours** : 0 chapitre de classe lié ; 0ce253ea a des graduations à 15 px sur téléphone ;
+  `question_template_points` lisible de tout élève connecté (tags des brouillons compris, sans contenu ; existant,
+  hors PR) · **Worktree / branche** : `../ubumaths-wt-series-6e-decimaux`, `feat/series-6e-decimaux`.
 
 ---
 
@@ -183,6 +183,16 @@ M6, M7, C8, M8, M9, P1, C10, M10, M11.
   (36991abb, 8d7edbde, d7781eed, e75cb1a3, e76ab26f, 4bcbbaae, 2c5bae8f, 7deff4e0, 8adac6d1) ; 7 sont complets. Au
   plus 23 modèles à compléter, moins les cases à choix (sans erreur prévue possible). La phase 0 validée ne le prévoyait pas.
 
+## Rangement en prod (2026-12-13)
+
+- `create-questions --publier` lancé par David sur le worktree : 20 brouillons créés, ids écrits dans les fichiers.
+- `migration-rangement.ts` → `20261213083838_questions_6e_series_decimaux_rangement_tags.sql` + fixture ;
+  `test:integration tests/integration/migrations-rangement-tags.test.ts` vert (535 passés, le lot compris).
+- `security-auditor` : aucun finding bloquant ; question d'accès : personne ne lit de contenu neuf (brouillons
+  réservés au prof et à l'admin). Non bloquant, existant : `question_template_points_read_authenticated` laisse
+  un élève connecté lire les paires (modèle, point) des brouillons ; correction possible hors PR (restreindre aux
+  publiés, comme pour `anon`).
+
 ## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-13)
 
 David : « oui » à la recommandation (compléter dans ce chantier, à part du lot neuf). Export de prod dans
@@ -231,3 +241,4 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
 - 2026-12-13 : phase 0 validée ; copies non suivies du dépôt principal retirées (accord de David).
 - 2026-12-13 : lot écrit (20 modèles), specs vertes, essayé en base locale ; branche poussée.
 - 2026-12-13 : erreurs prévues des modèles publiés, « oui » de David ; phase 0 proposée (16 modèles).
+- 2026-12-13 : brouillons créés en prod ; migration de rangement, test vert, audit sans bloquant ; PR.
