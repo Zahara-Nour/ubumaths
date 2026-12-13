@@ -8,8 +8,7 @@ _Mis à jour le 2026-12-13, après #3974._
   (`migration list --linked`) · **Prochaine action** : après le `db:migrate` de David, vérifier en prod (lecture
   seule) nœud et tag des 11 ; relecture par David dans `/dev/modeles?noeud=2&statut=draft` ; puis `publier-lot`
   (simulation, David `--publier`), puis fichier des séries (`scripts/series/chapitres/2-…json`) · **En attente de
-  David** : `pnpm db:migrate` ; `update-published-questions --lot series-2de-arithmetique --publier` (8 publiés), lancé ?
-  · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun (retirés
+  David** : `pnpm db:migrate` · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun (retirés
   par `pr:merger`).
 
 ---
@@ -200,3 +199,5 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
   garde, additive, aucun accès élargi, `updated_at` préservé, rollback en commentaire, 11 brouillons sans nœud ni tag
   en prod).
 - 2026-12-13 : #3974 mergée (rangement) ; `db:migrate` demandé à David.
+- 2026-12-13 : `update-published-questions --lot series-2de-arithmetique --publier` lancé par David : 8 publiés
+  modifiés (variations, testSpecs), relus conformes.
