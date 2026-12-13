@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3985._
+_Mis à jour le 2026-12-13, après #3985 et l'essai local du fichier des séries._
 
-- **État** : #3985 mergée (15 modèles et leur rangement, erreurs prévues de 21 publiés, fichier des séries) ;
-  worktree et branche retirés ; seule `20261213113114` en attente en prod · **Prochaine action** : après les
-  commandes de David, vérifier en prod, puis worktree `series-1spe-geometrie-reperee-fichier` : simulation du fichier
-  des séries, essai local, écriture des séries par David · **En attente de David** : `db:migrate`,
-  `publier-lot --publier`, `update-published-questions --lot geometrie-reperee-erreurs-1spe --publier` ·
-  **Pièges en cours** : `pr:merger` refuse un diff > 20 000 lignes (contrôles lus, puis `gh pr merge`) ·
-  **Worktree / branche** : aucun.
+- **État** : modèles publiés, rangés, tagués ; erreurs prévues des 21 publiés en prod ; fichier des séries simulé
+  (16 prêtes) et essayé en local · **Prochaine action** : après l'écriture par David, vérifier en prod, commiter
+  le fichier avec ses ids, PR, merge, journal d'année, archivage · **En attente de David** : `creer-series-chapitre
+--publier` (commande ci-dessous, § Fichier des séries) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : `../ubumaths-wt-series-1spe-geometrie-reperee-fichier`,
+  `feat/series-1spe-geometrie-reperee-fichier`.
 
 ---
 
@@ -234,6 +233,21 @@ Phase 0 telle que listée : 15 neufs (lettres A1 à D3) et les erreurs prévues 
 - Commandes pour David, après le merge (avant `db:migrate` : `migration list --linked`) :
   `pnpm db:migrate` ; `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1spe-series-geometrie-reperee --publier` ;
   `pnpm tsx scripts/update-published-questions.ts --lot geometrie-reperee-erreurs-1spe --publier`.
+
+## Fichier des séries (2026-12-13)
+
+- Après #3985, David a lancé `db:migrate` (« déjà à jour » : la migration était déjà passée, sans doute par le
+  `db push` d'une autre session), `publier-lot --publier` et `update-published-questions --lot
+geometrie-reperee-erreurs-1spe --publier` (21 modifiés, relus conformes). Vérifié en prod : migration
+  `20261213113114` jouée ; 15 modèles publiés, rangés, 15 tags ; 297 erreurs prévues sur les 21 publiés.
+- Simulation contre la prod : 16 séries prêtes, 0 refus ; modèle de chapitre à 0 chapitre lié.
+- Essai local (copie dans le scratchpad ; modèle « … la géométrie repérée (essai) » `9e0e0000-…-0001` lié au
+  chapitre « Géométrie repérée (essai) » de la classe locale 1SPE 1 ; 15 brouillons locaux publiés en local ; 2
+  synthèses absentes en local ôtées de la copie) : 16 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu
+  côté élève (`pnpm voir --ordi --chrome --compte eleve`) : Préparation (2 séries), deux parties, groupes, bilans
+  en fin de partie, 0 erreur de console. Piège : un `class_chapters` inséré à la main est caché aux élèves
+  (`is_visible = false`), la page rend 500 ; `is_visible = true` en local.
+- **Commande pour David** : `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-geometrie-reperee-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-geometrie-reperee-fichier/scripts/series/chapitres/1_SPE-geometrie-reperee.json --publier`
 
 ## Historique
 
