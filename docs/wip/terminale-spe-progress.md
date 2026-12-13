@@ -76,7 +76,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 | 4   | Vecteurs de l'espace             | ✅ 20 séries (`scripts/series/chapitres/T_SPE-vecteurs-de-l-espace.json`)                                        | —                              |
 | 5   | Convexité                        | ✅ 21 séries (`scripts/series/chapitres/T_SPE-convexite.json`)                                                   | —                              |
 | 6   | Continuité                       | ✅ 13 séries (`scripts/series/chapitres/T_SPE-continuite.json`, titre du modèle à mettre à jour dans ce fichier) | —                              |
-| 7   | Logarithme                       | à faire                                                                                                          | `series-tspe-logarithme`       |
+| 7   | Logarithme                       | en cours                                                                                                         | `series-tspe-logarithme`       |
 | 8   | Produit scalaire                 | à faire                                                                                                          | `series-tspe-produit-scalaire` |
 | 9   | Loi binomiale                    | à faire                                                                                                          | `series-tspe-binomiale`        |
 | 10  | Équations de l'espace            | à faire                                                                                                          | `series-tspe-equations-espace` |
