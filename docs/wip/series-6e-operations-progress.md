@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, composition validée._
+_Mis à jour le 2026-12-13, lot écrit._
 
-- **État** : composition validée (20 séries, 14 modèles à écrire) ; phases 0 du lot (14 neufs) et des erreurs
-  prévues (35 repris, 80 cases) proposées · **Prochaine action** : écrire le lot et les erreurs prévues, dans un
-  worktree · **En attente de David** : « oui » aux deux phases 0 · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant
+- **État** : lot de 14 modèles écrit et poussé (`feat/series-6e-operations`) ; erreurs prévues des 35 repris en
+  cours (`feat/series-6e-operations-erreurs`) · **Prochaine action** : brouillons créés en prod par David, puis
+  migration de rangement · **En attente de David** : `create-questions --publier` (chemins absolus du worktree)
+  · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant
   qu'une classe n'est pas liée) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -207,7 +208,25 @@ dans l'ordre inverse ; dernière étape oubliée ; v3 (÷ 2) : division oubliée
 
 Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) : oui ? Recommandation : oui.
 
+### Réponse de David (2026-12-13)
+
+« je valide » : les deux phases 0 validées telles quelles (14 modèles neufs ; erreurs prévues des 35 repris).
+
+## Lot des modèles : écriture (2026-12-13)
+
+- Worktree `../ubumaths-wt-series-6e-operations`, branche `feat/series-6e-operations` (poussée). Générateur
+  `docs/wip/questions/series-6e-operations.py` → `scripts/questions/6e-series-operations/` : **14** modèles,
+  `grades: ['6']`, brouillons, rangement = nœud du point.
+- Vérifié : `question:specs` 14/14 importables, specs vertes, sans avertissement ; simulation contre la prod : 14 à
+  créer, 0 déjà en base ; créés en base locale (copie dans le scratchpad) ; aperçu admin (`pnpm voir --compte admin
+--chrome`) de M7, M4, C5 : virgules décimales, étapes à ranger lisibles, 0 erreur de console.
+- Ordre affiché des étapes de M4 (`ranger-attendus.ts`) : `['3', '0', '1', '2']`.
+- Corrigé en route : `\textcolor` hors `$` dans la correction de M7 ; tirage de M5 qui donnait 2,5 × 2,5 × 4.
+- Erreurs prévues des 35 repris : en cours dans le worktree `../ubumaths-wt-series-6e-operations-erreurs`
+  (branche `feat/series-6e-operations-erreurs`).
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 48 modèles exportés et lus ; composition et page publiées.
 - 2026-12-13 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
+- 2026-12-13 : phases 0 validées ; lot écrit (14 modèles), specs vertes, essayé en base locale ; branche poussée.
