@@ -1,0 +1,401 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Décrire une dépendance : la notion de fonction",
+		"id": "c6382096-af98-4b72-8ddb-8f1befe9dd31"
+	},
+	"grade": "3",
+	"niveauxAcceptes": ["4", "5"],
+	"niveauxPreparation": ["4", "5"],
+	"series": [
+		{
+			"title": "3e · Image et antécédent · Cours",
+			"series_type": "course",
+			"notion": "images et antécédents",
+			"notion_node_id": "233d6b1b-cfd9-4fd6-9655-209506598322",
+			"group_name": "Image et antécédent",
+			"part_name": "Notion de fonction",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Traduire f(a) = b avec image et antécédent",
+					"templateId": "6897aa8b-6685-4a6a-95ff-25c155e1578d",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Cours : image et antécédents par une fonction",
+					"templateId": "5864581f-71bf-4d7a-900f-2ec8985a7add",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur image et antécédents",
+					"templateId": "2d56e75d-3587-44e4-b8ee-2a34aa2fc103",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "3e · Avec une formule · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Avec une formule",
+			"part_name": "Notion de fonction",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : image ou antécédent, quel calcul ?",
+					"templateId": "c94c0a9d-e904-4c0e-9476-fc6fb3ea554e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une image, les étapes",
+					"templateId": "21340b60-5820-4c9e-bdff-b68d1e2af3fa",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "3e · Avec une formule · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Avec une formule",
+			"part_name": "Notion de fonction",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une image ou un antécédent avec une formule",
+					"templateId": "7c7b7593-a9c3-409f-bb1d-eaa9d6dacd84",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5]
+				},
+				{
+					"modele": "Formule, tableau de valeurs, courbe",
+					"templateId": "6ad254b4-69c3-49db-9541-fa921964cefc",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 4, 5]
+				}
+			]
+		},
+		{
+			"title": "3e · Avec un tableau de valeurs · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Avec un tableau de valeurs",
+			"part_name": "Notion de fonction",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : lire une image ou des antécédents dans un tableau de valeurs",
+					"templateId": "c519d0b8-a9bb-46a6-8a50-811b1079cbee",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "3e · Avec un tableau de valeurs · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Avec un tableau de valeurs",
+			"part_name": "Notion de fonction",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Image et antécédent",
+					"templateId": "d820232a-62a0-422f-9c08-33b279258af1",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 5, 6, 7]
+				},
+				{
+					"modele": "Formule, tableau de valeurs, courbe",
+					"templateId": "6ad254b4-69c3-49db-9541-fa921964cefc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				}
+			]
+		},
+		{
+			"title": "3e · Avec une courbe · Cours",
+			"series_type": "course",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Avec une courbe",
+			"part_name": "Notion de fonction",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : trois façons de donner une fonction",
+					"templateId": "dc8af72b-326f-4a49-be44-125b442a25a5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la courbe d'une fonction",
+					"templateId": "effce40d-7011-450d-8167-c69103a4c622",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "3e · Avec une courbe · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Avec une courbe",
+			"part_name": "Notion de fonction",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : lire une image ou des antécédents sur une courbe (3e)",
+					"templateId": "354e327c-df84-4361-ac80-26483b08f1f7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "3e · Avec une courbe · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Avec une courbe",
+			"part_name": "Notion de fonction",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Image et antécédent",
+					"templateId": "d820232a-62a0-422f-9c08-33b279258af1",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [2, 3, 8, 10]
+				},
+				{
+					"modele": "Formule, tableau de valeurs, courbe",
+					"templateId": "6ad254b4-69c3-49db-9541-fa921964cefc",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 6]
+				},
+				{
+					"modele": "Calculer des images puis placer les points de la courbe",
+					"templateId": "4aaa75c0-835b-43c4-bd19-19b03fba0fcd",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "3e · Une grandeur en fonction d'une autre · Problèmes",
+			"series_type": "problems",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Une grandeur en fonction d'une autre",
+			"part_name": "Notion de fonction",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Produire une formule",
+					"templateId": "cb545bd7-befe-4bec-94f2-1fe37328b73b",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 3, 5, 6]
+				},
+				{
+					"modele": "Formule, tableau et graphique",
+					"templateId": "e678f1d0-9b29-4829-a3fa-96420eb9cff2",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 4]
+				},
+				{
+					"modele": "Problème : aire d'un rectangle de périmètre fixé",
+					"templateId": "f287422e-eff1-4942-a380-60efd957c076",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : hauteur d'une balle lue sur sa courbe",
+					"templateId": "4e2defd2-ad85-444a-8338-52319feee2a9",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "3e · Notion de fonction · Bilan",
+			"series_type": "review",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": null,
+			"part_name": "Notion de fonction",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Traduire f(a) = b avec image et antécédent",
+					"templateId": "6897aa8b-6685-4a6a-95ff-25c155e1578d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Calculer une image ou un antécédent avec une formule",
+					"templateId": "7c7b7593-a9c3-409f-bb1d-eaa9d6dacd84",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5]
+				},
+				{
+					"modele": "Formule, tableau de valeurs, courbe",
+					"templateId": "6ad254b4-69c3-49db-9541-fa921964cefc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 4, 5]
+				},
+				{
+					"modele": "Image et antécédent",
+					"templateId": "d820232a-62a0-422f-9c08-33b279258af1",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 5, 6, 8, 10]
+				},
+				{
+					"modele": "Calculer des images puis placer les points de la courbe",
+					"templateId": "4aaa75c0-835b-43c4-bd19-19b03fba0fcd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produire une formule",
+					"templateId": "cb545bd7-befe-4bec-94f2-1fe37328b73b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 3, 5, 6]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur image et antécédents",
+					"templateId": "2d56e75d-3587-44e4-b8ee-2a34aa2fc103",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : image ou antécédent, quel calcul ?",
+					"templateId": "c94c0a9d-e904-4c0e-9476-fc6fb3ea554e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une image, les étapes",
+					"templateId": "21340b60-5820-4c9e-bdff-b68d1e2af3fa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : lire une image ou des antécédents dans un tableau de valeurs",
+					"templateId": "c519d0b8-a9bb-46a6-8a50-811b1079cbee",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la courbe d'une fonction",
+					"templateId": "effce40d-7011-450d-8167-c69103a4c622",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : lire une image ou des antécédents sur une courbe (3e)",
+					"templateId": "354e327c-df84-4361-ac80-26483b08f1f7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : aire d'un rectangle de périmètre fixé",
+					"templateId": "f287422e-eff1-4942-a380-60efd957c076",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : hauteur d'une balle lue sur sa courbe",
+					"templateId": "4e2defd2-ad85-444a-8338-52319feee2a9",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "3e · Structurer un programme · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "blocs personnalisés",
+			"notion_node_id": "262c14e2-07ed-4a8f-bf2d-f565351f07cf",
+			"group_name": "Blocs personnalisés",
+			"part_name": "Structurer un programme",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Bloc personnalisé",
+					"templateId": "0a470416-e296-4f2b-b11d-dee7150ebc7a",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Bloc personnalisé qui calcule une image",
+					"templateId": "b723a630-4461-463b-ab17-687dd81188a4",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "3e · Préparation · Programmes de calcul",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Appliquer un programme de calcul",
+					"templateId": "edcc194a-bf2a-45ea-a20f-dd1d06713cdc",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Remonter un programme de calcul",
+					"templateId": "bd2aa548-31ca-4cbc-9ae0-b38f93dbcedb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"title": "3e · Préparation · Lire un tableau ou un graphique",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Lire un tableau de valeurs",
+					"templateId": "87e396e4-dd51-43a5-b209-2ba406005ff6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un graphique cartésien",
+					"templateId": "6f3c6c5f-97ed-4a95-9c86-8410543a7216",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		}
+	]
+}
