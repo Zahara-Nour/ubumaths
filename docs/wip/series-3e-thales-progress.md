@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après `db:migrate`._
+_Mis à jour le 2026-12-13, relecture validée._
 
-- **État** : 15 brouillons en prod, rangés et tagués (vérifié) · **Prochaine action** : lire les verdicts « À revoir »
-  (`question_template_reviews`), corriger, puis `publier-lot.ts --dir …` en simulation, publication par David, puis
-  fichier des séries · **En attente de David** : relecture dans `/dev/modeles?noeud=3&statut=draft` (nos 15 seuls) ·
+- **État** : 15 brouillons rangés, tagués, relus (« je valide ») ; `publier-lot` en simulation : 15 passent ·
+  **Prochaine action** : après la publication, vérifier les 15 `published`, puis générer le fichier des séries
+  (`scripts/series/chapitres/3-…json`, script `questions/series-3e-thales-fichier.py`), simulation prod, essai local,
+  PR · **En attente de David** : `publier-lot.ts --dir …/scripts/questions/3-series-thales --publier` ·
   **Pièges en cours** : 15 modèles et non 14 ; C2 v1 changée (voir Journal) · **Worktree / branche** : aucun.
 
 ---
@@ -141,3 +142,5 @@ partie 2 → C4, M5, M6, M7, A1.
   David.
 - 2026-12-13 : `db:migrate` passé par David. Vérifié en prod : 15 brouillons rangés et tagués (2 + 1 + 6 « calcul de
   longueurs » / 3-022, 3-059, 3-060 ; 6 « réciproque » / 3-055). Relecture demandée.
+- 2026-12-13 : relecture validée par David (« je valide »), aucun verdict en base. `publier-lot` en simulation : 15
+  brouillons passent le contrôle ; `garde-niveaux-tags` : aucun niveau manquant. Publication demandée à David.
