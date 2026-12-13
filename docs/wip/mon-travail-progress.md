@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3959._
+_Mis à jour le 2026-12-13, PR 5 codée, pas encore poussée._
 
-- **État** : PR 4 (Blocs) mergée (#3959) ; migration `20261213084723_resources_blocs` appliquée en prod (`db push --include-all`, essai à blanc d'abord : migration plus récente déjà en prod). Code en prod au prochain `deploy:prod` (David). Rouge de CI corrigé avant merge : fixtures de `HomeworkItemCard` sans `homeworkAutomatic`, + 2 tests client de la carte Blocs.
-- **Prochaine action** : PR 5 (Blocs dans un chapitre, § « PR 5 », validée) : tests d'abord, dans `ubumaths-wt-blockly-suites-cours` / `feat/blockly-cours`. Point 4 du découpage recompté : fait.
+- **État** : PR 5 (Blocs dans un chapitre, § « PR 5 ») codée et commitée sur `feat/blockly-cours` (migration `20261213135909` jouée en base de dev seulement) ; tests ciblés verts, vue à l'écran. Pas de PR ouverte.
+- **Prochaine action** : relancer `pnpm test:integration` (suite complète) et les tests réécrits par oxlint (`chapters-publication`, `chapter-plan`, `ChapterSectionsEditor-blocs`, `chapitre-exercices-blocs`) ; relancer `code-reviewer` (opus) + `security-auditor` sur `origin/main...HEAD` (résultats perdus au /clear) ; corriger ; push, PR, `pr:merger` ; puis `db:migrate` si les 4 conditions (question d'accès Q27 validée).
 - **En attente de David** : rien.
-- **Pièges en cours** : décor local fictif (exercices `aaaaaaaa-…-b10a/b/c`) dans la base de dev ; `construction-correction-serveur.test.ts` dépasse 5 s sous charge, hors chantier ; une affectation à la classe ne met plus rien dans « Mon travail » (Q20).
-- **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 : 3 lignes `chapter_blockly_exercises`) ; serveur de dev du worktree sur le port 5176 (l'arrêter : `lsof -ti tcp:5176`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin ; commitlint refuse un sujet qui commence par une majuscule.
+- **Worktree / branche** : `ubumaths-wt-blockly-suites-cours` / `feat/blockly-cours`.
 
 ## 1. Origine
 
@@ -274,3 +274,14 @@ Reprend `blockly-suites` (c) (`docs/wip/blockly-suites-progress.md` § 2), relu 
 **Questions** : Q24 dépublier ferme-t-il l'exercice ; Q25 un exercice Blocs entre-t-il dans un modèle de chapitre ; Q26 apparaît-il dans le lien de consultation du cours ; Q27 question d'accès (celle de `blockly-suites` (c), relue).
 
 **Validé par David (2026-12-13)** : comportements 1–6 ; Q24 → dépublier ne ferme pas l'exercice (affectation et essais gardés, « Retirer » pour fermer) ; Q25 → A, un exercice Blocs entre dans un modèle de chapitre comme une fiche ; Q26 → absent du lien de consultation du cours pour commencer ; Q27 → question d'accès validée (élèves actifs de la classe : titre, consigne, programme de départ des exercices Blocs publiés d'un chapitre visible ; jamais solution ni cas cachés ; personne d'autre).
+
+### PR 5 — plan technique (2026-12-13, choix de Claude dans le cadre validé)
+
+- **Table** `chapter_blockly_exercises` (migration `20261213135909`), calquée sur `chapter_series` : chapitre OU modèle, section, ordre, `published_at`, masque, `source_id` / `retired_at`, mêmes triggers des modèles ; `section_masquee_propage` et `link_chapter_to_template` reprennent la table. RLS : prof sur ses chapitres, WITH CHECK = SES exercices (chapitre comme modèle) ; élève actif, chapitre visible, ligne publiée ; anon rien.
+- **Module** `chapter-blockly.ts` : ranger, retirer, `openChapterBlocklyRow` (appelé par `setContentPublication` avant `published_at`, réutilise `openBlocklyToClass`), lectures prof et élève (« Réussi », exercice illisible = carte absente).
+- **Écrans** : « Ajouter » → « Exercice Blocs » (chapitre et modèle) ; plan : « Publier et ouvrir », badge « Archivé » sans bouton de publication ; élève : ligne « BLOCS » avec « Réussi ». « Faire un modèle » copie les lignes Blocs. Lien du cours : rien (Q26).
+
+### PR 5 — fait (2026-12-13)
+
+- Tests : intégration `chapitre-exercices-blocs` (24, dont « Faire un modèle »), unitaires `chapters-publication`, `chapter-plan`, `ChapterSectionsEditor-blocs`. Rouge sans la migration par construction (table absente).
+- Vu à l'écran (`pnpm voir`, décor fictif posé en base de dev sur le chapitre « Géométrie repérée (essai) » de 1SPE 1 : `b10a` publié, « Double de n » préparé, `b10c` archivé) : plan prof correct, élève ne voit que le publié, avec « Réussi » ; 0 erreur de console. Non vu : le clic « Publier et ouvrir » (couvert par l'intégration).
