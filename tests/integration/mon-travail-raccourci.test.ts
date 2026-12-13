@@ -454,6 +454,35 @@ describe('Limites (points 9, 12)', () => {
 		).toMatchObject({ ok: false, status: 400 });
 		expect(await seancesDe(classeId)).toEqual([]);
 	});
+
+	it('fiche ordinaire, sujet d’un encadré Évaluation pas encore passé : refusée (L188)', async () => {
+		const sujet = await nouvelleFiche();
+		// Une AUTRE classe l'a pour sujet dans 5 jours.
+		await sql(
+			`insert into public.class_journal_entries (class_id, entry_date, is_published, assessment_worksheet_ids)
+			 values ($1, $2, false, array[$3::uuid])`,
+			[classeEdtId, isoPlus(5), sujet]
+		);
+
+		expect(
+			await addWorksheetToJournal(prof, profId, entree({ worksheetId: sujet, openToClass: true }))
+		).toMatchObject({ ok: false, status: 400 });
+		expect(await seancesDe(classeId)).toEqual([]);
+		expect(await distributionsDe(sujet, classeId)).toEqual([]);
+	});
+
+	it('sujet d’une évaluation déjà passée : accepté (L188)', async () => {
+		const sujet = await nouvelleFiche();
+		await sql(
+			`insert into public.class_journal_entries (class_id, entry_date, is_published, assessment_worksheet_ids)
+			 values ($1, $2, true, array[$3::uuid])`,
+			[classeEdtId, isoPlus(-3), sujet]
+		);
+
+		expect(
+			await addWorksheetToJournal(prof, profId, entree({ worksheetId: sujet, openToClass: true }))
+		).toMatchObject({ ok: true, opened: true });
+	});
 });
 
 describe('Erreurs : tout ou rien (points 13, 14, Q18)', () => {
