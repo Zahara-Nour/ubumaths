@@ -2,7 +2,7 @@
 chantier series-3e-calcul-litteral, exportés de la prod dans
 scripts/questions/3-series-calcul-litteral-publies/ (`export-question-templates.ts`).
 
-Phase 0 validée par David le 2026-12-13 : docs/wip/series-3e-calcul-litteral-progress.md,
+Phase 0 validée par David le 2026-12-13 : docs/archive/wip/series-3e-calcul-litteral-progress.md,
 section « Lot des modèles : phase 0 », groupe G. Seules les cases d'écriture que
 `question:specs` signale sans erreur prévue en reçoivent. Le juge compare la valeur : une écriture
 de même valeur (termes croisés laissés, non réduit) n'est pas une erreur prévue.

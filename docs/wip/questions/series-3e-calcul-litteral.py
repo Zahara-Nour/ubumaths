@@ -1,7 +1,7 @@
 """Écrit les 21 modèles neufs du chantier series-3e-calcul-litteral (3e, « Choisir la bonne
 écriture : développer et factoriser ») dans scripts/questions/3-series-calcul-litteral/.
 
-Phase 0 validée par David le 2026-12-13 : docs/wip/series-3e-calcul-litteral-progress.md,
+Phase 0 validée par David le 2026-12-13 : docs/archive/wip/series-3e-calcul-litteral-progress.md,
 section « Lot des modèles : phase 0 », groupes A à F.
 
 Formes (comme les lots series-3e-thales et series-3e-puissances) :
