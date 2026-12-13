@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 1 prête à ouvrir._
+_Mis à jour le 2026-12-13, PR 1 ouverte._
 
-- **État** : PR 1 (repli de `.simplifier` : sans étape, l'expression reste écrite sauf un calcul de nombres, § 3.9) écrite, revue Opus faite, décision « calcul de nombres » prise · **Prochaine action** : vérifier les suites (mathAST, atelier, conduite, écarts, questions, grapheur) et `check:incremental` après le dernier commit, ouvrir la PR 1, `pnpm pr:merger`, puis les appels internes (`réduire` / `canonicalForm`, § 3.4) · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`)
+- **État** : PR 1 (repli de `.simplifier` : sans étape, l'expression reste écrite sauf un calcul de nombres, § 3.9) écrite, revue Opus faite, décision « calcul de nombres » prise · **Prochaine action** : PR 1 ouverte (`gh pr list --search "head:refactor/fusion-moteurs"`), suites vertes (46 970 tests) et `check:incremental` 0 ; si pas encore MERGED, `pnpm pr:merger <n>`, puis les appels internes (`réduire` / `canonicalForm`, § 3.4) · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`)
 
 ## 0. Décisions figées — ne pas re-proposer
 
