@@ -236,3 +236,16 @@ Erreurs :
 - Prod : 0 exercice, 0 affectation, 0 essai : aucune transition à prévoir.
 
 **Questions** (message à David du 2026-12-12) : Q19 ouvrir à la classe = affectation à la classe, même pour un exercice public ; Q20 l'affectation à une classe quitte « Mon travail » (comme les fiches) ; Q21 date limite seulement pour « Donner à des élèves choisis » ; Q22 publier dans un chapitre = ouvrir (reprend (c) de `blockly-suites`, PR à part) ; Q23 découpage.
+
+**Validé par David (2026-12-13)** : comportements 1–13 ; Q19 → ouvrir à la classe = affectation à la classe, même pour un exercice public ; Q20 → l'affectation à une classe quitte « Mon travail » ; Q21 → date limite seulement pour « Donner à des élèves choisis » ; Q22 → publier dans un chapitre = ouvrir (PR à part, `blockly-suites` (c)) ; Q23 → découpage : PR 4 = citation, « fait », « L'ouvrir à la classe », raccourci, modes renommés. Question d'accès validée (titre d'un exercice cité visible dans une ligne déjà visible ; nombre de réussites par ligne pour le prof ; migration du catalogue).
+
+### PR 4 — plan technique (2026-12-13, choix de Claude dans le cadre validé)
+
+- **Citation** : type `blockly_exercise` (`RESOURCE_KINDS`, registre → `/blocs/exercices/<id>` pour tous les rôles, analyseur ubumark, préfixe `blocs:`). Migration : branche `blockly_exercise` ajoutée à la vue `resources` (security_invoker : l'auteur, et tout exercice public ; archivé → `status = 'archive'`).
+- **Pas de table de liens** : une classe a au plus une affectation par exercice, rien à retenir. Tout se lit dans le texte de la ligne (`citedBlocklyExercises`).
+- **« Ne fait que citer »** (`isCitationOnly`) : fiches et/ou exercices Blocs, rien d'autre. « Fait » automatique = fiches faites ET chaque exercice Blocs réussi (un essai réussi, pour de bon).
+- **Élève** (`journal-homework-blockly.ts`) : ouvert = affectation à la classe de la ligne, ou à son nom (lues sous sa RLS) ; sinon lien inerte + « Pas encore ouvert par ton professeur ». Carte : `citedBlocks` (liens, ouverts, réussis / total).
+- **« Mon travail »** : les affectations Blocs à une classe n'y entrent plus (Q20) ; celles à son nom restent.
+- **Prof** : compte « fait » des lignes automatiques = élèves (mêmes règles que les fiches) dont fiches ET Blocs sont faits. Éditeur : `CitedBlocks` sous la ligne (ouvert / pas encore ouvert + « L'ouvrir à la classe » / archivé), API `cited-blocks` (lecture) et `open-blockly` (affectation à la classe sans date ni nombre d'essais, idempotente ; exercice archivé ou d'un autre non public → refus).
+- **Raccourci** : `journal-add-blockly.ts` (aides communes reprises de `journal-add-worksheet.ts`) ; ordre : séance → liste → affectation ; échec de l'affectation → liste remise, séance créée effacée.
+- **« Donner »** : modes « Ouvrir à une classe » (nombre d'essais, sans date) et « Donner à des élèves choisis » (date, essais) ; `affectationSchema` refuse une date limite avec une classe (400).
