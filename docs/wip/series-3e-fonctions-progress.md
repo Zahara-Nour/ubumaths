@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4030._
+_Mis à jour le 2026-12-13, après #4030 et `db:migrate`._
 
-- **État** : 11 brouillons créés en prod, 9 publiés mis à jour (9/9 conformes), migration de rangement mergée (#4030)
-  · **Prochaine action** : vérifier en prod le rangement, puis relecture dans `/dev/modeles?noeud=3&statut=draft`
-  · **En attente de David** : `pnpm db:migrate` depuis le dépôt principal (seule `20261213203245` en attente)
-  · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **État** : 11 brouillons rangés et tagués en prod, 9 publiés mis à jour · **Prochaine action** : après la relecture,
+  `publier-lot` (simulation, puis `--publier` par David), puis le fichier des séries · **En attente de David** :
+  relecture dans `/dev/modeles?noeud=3&statut=draft` (validation 4) · **Pièges en cours** : un brouillon de 3e d'un
+  autre chantier (`27ac630c`, fonction affine) dans la même liste · **Worktree / branche** : aucun.
 
 ---
 
@@ -187,3 +187,5 @@ script que seuls `expectedErrors` et les specs ajoutées changent.
   (`20261213203245_questions_3_series_fonctions_rangement_tags.sql`) ; `migrations-rangement-tags.test.ts` vert avec
   (600 passés), rouge sans (5 échecs). `security-auditor` : aucun finding bloquant (prod lue : 11 brouillons sans nœud
   ni tag). #4030 mergée ; `migration list --linked` : seule `20261213203245` en attente ; `db:migrate` demandé à David.
+- 2026-12-13 : `db:migrate` passé par David. Vérifié en prod : 11 brouillons rangés et tagués (7 « Généralités sur les
+  fonctions » 3-039, 3 « images et antécédents » 3-040, 1 « blocs personnalisés » 3-050). Relecture demandée.
