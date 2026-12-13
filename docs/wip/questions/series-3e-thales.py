@@ -1,7 +1,7 @@
 """Écrit les 14 modèles neufs du chantier series-3e-thales (3e, « Calculer une longueur
 inaccessible : le théorème de Thalès ») dans scripts/questions/3-series-thales/.
 
-Phase 0 validée par David le 2026-12-13 : docs/wip/series-3e-thales-progress.md, section
+Phase 0 validée par David le 2026-12-13 : docs/archive/wip/series-3e-thales-progress.md, section
 « Lot des modèles : phase 0 », groupes A à F.
 
 Formes (comme le lot series-3e-puissances) :
