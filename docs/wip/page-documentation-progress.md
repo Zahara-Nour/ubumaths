@@ -2,18 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 3 (navigation) ouverte._
+_Mis à jour le 2026-12-13, après #3957 (PR 3, navigation : mergée, pas encore en prod)._
 
-- **État** : PR 1 (#3770) et PR 2 (#3777) en prod (v0.150.0) ; PR 3 (recherche dans le texte,
-  « Sommaire » au téléphone, tables de la base publiées) ouverte, branche
-  `feat/page-documentation-navigation`. Décisions du 2026-12-13 plus bas (« je suis tes recos »).
-  · **Prochaine action** : merger la PR 3 au vert ; puis clôture du chantier (versement, journal
-  archivé) après vérification du découpage. Plus tard : revérifier `systeme/programmes/arbre-des-notions.md`.
+- **État** : PR 1 (#3770) et PR 2 (#3777) en prod ; PR 3 (#3957 : recherche dans le texte,
+  « Sommaire » au téléphone, tables de la base publiées) mergée, en prod au prochain `deploy:prod`.
+  Décisions du 2026-12-13 plus bas (« je suis tes recos ») ; registre et `couvre:` sur `main`.
+  · **Prochaine action** : clôture du chantier : recompter le découpage validé contre les PR
+  mergées, versement (le durable est déjà dans `systeme/surveillance-des-erreurs.md` et
+  `docs/README.md`), journal archivé. Plus tard, à part : revérifier
+  `systeme/programmes/arbre-des-notions.md`.
   · **En attente de David** : `db:neuf` (quand il veut) ; retrait des worktrees `…-lots` à
   `…-lots4` (`git worktree remove --force`, liste `ask`) : leur contenu est sur `main`, vérifié
   fichier par fichier le 2026-12-13.
-  · **Pièges** : `stash@{0}` « lint-staged automatic backup » pas à moi ; dépôt principal partagé :
-  un fichier modifié non commité bloque le `pull --rebase` des autres sessions.
+  · **Pièges** : dépôt principal partagé : un fichier modifié non commité bloque le
+  `pull --rebase` des autres sessions ; `stash@{0}` « lint-staged automatic backup » pas à moi.
 
 ## Demande de David (2026-12-08)
 
@@ -184,7 +186,7 @@ dates d'octobre ne comptent pas (le code a bougé depuis) ; les ADR paraissent t
   l'historique de `main`, sauf 5 dont l'écart est de l'alignement de tableaux ou du texte réécrit
   depuis par des lots plus récents. Retrait sans perte.
 
-## PR 3 — navigation (2026-12-13, branche `feat/page-documentation-navigation`)
+## PR 3 — navigation (#3957, mergée le 2026-12-13)
 
 - Recherche dans le texte, côté serveur (`src/lib/server/doc-search.ts`) : titre, chemin et texte
   des docs publiées, sans accents ni majuscules, en-tête YAML exclu ; résultat = titre, chemin,
