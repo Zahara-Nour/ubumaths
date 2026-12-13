@@ -1,0 +1,59 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "3-013"
+	},
+	"title": "Méthode : développer et réduire, étape par étape",
+	"description": "Étapes à ranger : développer le produit, réduire dans les parenthèses, enlever les parenthèses, réduire",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut développer et réduire $2x-(x+3)(x-1)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On développe le produit : $2x-(x^2-x+3x-3)$.\n- On réduit dans les parenthèses : $2x-(x^2+2x-3)$.\n- On enlève les parenthèses en changeant tous les signes : $2x-x^2-2x+3$.\n- On réduit : $-x^2+3$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On développe d'abord le produit, entre parenthèses, et on le réduit.",
+					"Puis on enlève les parenthèses en changeant les signes et on réduit : $2x-(x+3)(x-1)=\\textcolor{{{color:primary.0}}}{-x^2+3}$."
+				]
+			},
+			"hint": "La multiplication passe avant la soustraction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

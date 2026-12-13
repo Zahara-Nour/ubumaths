@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, composition proposée._
+_Mis à jour le 2026-12-13, phase 0 du lot proposée._
 
-- **État** : découpage et composition proposés (page à cocher publiée) · **Prochaine action** : à la validation,
-  phase 0 du lot (15 neufs + erreurs prévues de 36 publiés) · **En attente de David** : composition et questions 1 à 5
-  · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : composition validée ; phase 0 du lot écrite (§ « Lot des modèles : phase 0 ») · **Prochaine action** :
+  après la validation, ouvrir le worktree `series-tcomp-logarithme`, écrire les 15 neufs et les erreurs prévues des
+  19 publiés · **En attente de David** : validation de la phase 0 · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun (journal sur `main`) ; page à cocher https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -73,6 +74,100 @@ Une série dépasse la dizaine : Équations et inéquations avec ln · Applicati
    Suites). Recommandation : oui.
 5. 723779c8 et 7f13ca89 restent rangés sous Dérivation. Recommandation : oui.
 
+### Réponse de David (2026-12-13)
+
+« je valide » : composition validée ; **1. oui** (série Algorithmes Briggs et Brouncker) ; **2. oui**
+(`niveauxAcceptes: ["T_SPE"]`) ; **3. oui** (Préparation, `niveauxPreparation: ["1_SPE"]`) ; **4. oui** (bilans :
+Fonctions, Logarithmes, Fonctions) ; **5. oui** (723779c8 et 7f13ca89 non déplacés).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-13)
+
+**15 modèles neufs**, brouillons, `grades: ['T_COMP']`, **un point par modèle** (tous de Tle comp.). Cartes =
+`courseCard`, chacune un modèle à part, non évaluable ; Méthodes = choix simple ou étapes à ranger, sans calcul ;
+chaque variation a un coup de pouce ; chaque case d'écriture mathématique, trois erreurs prévues (de vraies erreurs
+d'élèves). Paramètres tirés pour éviter ±1 dans les écritures, aucune variable `e`. Aucune croissance comparée,
+aucune forme indéterminée (hors BO de Tle comp.). Titres distincts de la prod. Question d'accès : personne ne lit
+rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**Partie 1 · La fonction logarithme**
+
+1. **N1** Carte « ln, réciproque de exp : pour x > 0, ln x = y ⟺ x = eʸ ; e^(ln x) = x (x > 0), ln(eʸ) = y ;
+   ln 1 = 0, ln e = 1 ; ln n'est définie que sur ]0 ; +∞[ » — TCOMP-224
+2. **N2** Cours, choix simple, 4 var. : ln x = a équivaut à… (x = eᵃ ; a = eˣ ; x = a·e ; x = 10ᵃ) ; ln 1 = ? (0 ;
+   1 ; e ; non défini) ; ln e = ? (1 ; 0 ; e ; eᵉ) ; ln est définie sur… (]0 ; +∞[ ; [0 ; +∞[ ; ℝ ; ]1 ; +∞[) ×3 —
+   TCOMP-224
+3. **N3** Carte « courbe de ln : strictement croissante sur ]0 ; +∞[ ; passe par (1 ; 0) et (e ; 1) ; ln x < 0 sur
+   ]0 ; 1[, > 0 sur ]1 ; +∞[ ; symétrique de la courbe de exp par rapport à y = x », courbes de ln et exp tracées —
+   TCOMP-225
+4. **N4** Carte « limites de ln : +∞ en +∞ ; −∞ en 0 (x > 0), donc asymptote verticale x = 0 ; pas de limite en
+   −∞ (ln n'y est pas définie) » — TCOMP-338
+
+**Partie 2 · Calculer avec ln**
+
+5. **N5** Carte « ln(ab) = ln a + ln b ; ln(1/a) = −ln a ; ln(a/b) = ln a − ln b ; ln(aⁿ) = n ln a ; ln √a = ½ ln a
+   (a, b > 0) ; attention : ln(a + b) ≠ ln a + ln b » — TCOMP-226
+6. **N6** Méthode, choix simple, 4 var. : quelle(s) propriété(s) pour transformer cette écriture ? ln 12 en fonction
+   de ln 2 et ln 3 (produit, puis puissance) ; ln a + ln b − ln c en un seul ln (produit, puis quotient) ; ln(1/a²)
+   (inverse, puis puissance) ; ln √a (racine) ×3 — TCOMP-236
+7. **N7** Méthode, étapes à ranger, 2 var. : ln(ax + b) = ln(cx + d) (conditions ax + b > 0 et cx + d > 0 ; ln
+   injective donc ax + b = cx + d ; résoudre ; garder la solution si elle vérifie les conditions) ; e^(ax + b) = k
+   (k > 0 ; appliquer ln : ax + b = ln k ; isoler x) ×2 — TCOMP-238
+8. **N8** Méthode, choix simple, 4 var. : inéquation — appliquer ln ou exp, et le sens change-t-il ? ln x < a
+   (exp, sens gardé, x > 0) ; e^(−x) ⩾ k (ln, sens gardé, puis × (−1) le change) ; ln(ax + b) ⩽ 0 (exp, sens gardé,
+   avec ax + b > 0) ; n ln q < ln s avec 0 < q < 1 (diviser par ln q < 0 : le sens change) ×3 — TCOMP-345
+9. **N9** Problème, deux cases (valeur exacte, puis arrondie au dixième), 3 var. : concentration C(t) = C₀e^(−kt),
+   instant où elle passe sous s ; refroidissement T(t) = 20 + a·e^(−kt), instant où elle passe sous s ;
+   population N₀e^(kt), instant où elle dépasse s. Erreurs : seuil non divisé par C₀ (ou 20 non retiré) ; division
+   par −k oubliée (signe) ; multiplier par k au lieu de diviser ; arrondi par troncature — TCOMP-345
+10. **N10** Méthode, étapes à ranger, 2 var. (0 < q < 1 ; q > 1) : plus petit n tel que qⁿ < s (qⁿ > s) — appliquer
+    ln, qui est croissante ; n ln q < ln s ; diviser par ln q (négatif : le sens change ; positif : il reste) ;
+    prendre le plus petit entier au-dessus ×2 — TCOMP-239
+11. **N11** Problème, case n entier, 3 var. : voiture qui perd t % de sa valeur par an, année où elle passe sous un
+    montant ; population qui baisse de t % par an, année où elle passe sous la moitié ; médicament éliminé à t % par
+    jour, jour où il en reste moins de s %. Erreurs : partie entière sans + 1 ; t/100 au lieu de 1 − t/100 ;
+    évolution traitée comme additive (1 − n·t/100) — TCOMP-239
+
+**Partie 3 · Dériver et étudier**
+
+12. **N12** Carte « ln′(x) = 1/x sur ]0 ; +∞[, donc ln strictement croissante ; (ln u)′ = u′/u pour u dérivable et
+    strictement positive ; exemple ln(x² + 1) » — TCOMP-227
+13. **N13** Méthode, choix simple, 4 var. : quelle formule pour dériver cette fonction ? ln(x² + c) → (ln u)′ = u′/u ;
+    x ln x → produit ; ln x / x → quotient ; (ln x)² → (u²)′ = 2u′u ×3 — TCOMP-342
+14. **N14** Méthode, étapes à ranger, 2 var. (x − a ln x ; a ln x − bx) : variations sur ]0 ; +∞[ — dériver ;
+    réduire au même dénominateur x ; signe du numérateur, puisque x > 0 ; tableau de variations ×2 — TCOMP-227
+15. **N15** Problème, deux cases (abscisse de l'optimum, valeur de l'optimum, exacte), 3 var. : bénéfice
+    B(x) = c ln x − ax + b (maximum en c/a) ; coût moyen C(x) = x − a ln x + b (minimum en a) ; rendement
+    R(t) = c ln(t + 1) − at (maximum en c/a − 1). Erreurs : a/c au lieu de c/a ; valeur de B′ ou de x₀ donnée pour
+    l'optimum ; constante b oubliée — TCOMP-227
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → N2 ; partie 2 → N6, N7, N8, N9, N10,
+N11 ; partie 3 → N13, N14, N15.
+
+**Erreurs prévues des publiés.** `question:specs --file` (250 tirages, export de la prod du 2026-12-13) en signale
+sur **19 modèles**, pas 36 : l'inventaire comptait aussi les cases à choix et les étapes à ranger, que l'avertissement
+ne demande pas (`blanksWithoutExpectedError`, cases d'écriture mathématique seules). Les 17 autres (3eb2a96c,
+49e4a5eb, 74b103a8, 7c8b341b, 86c59a05, 9ad36217, 9b1aab7c, 9de80159, c24d21e1, d4c6df76, e36e6b45, 2fdb4844,
+50feeefd, 8d478fb8, ae42147e, b52763c5, e49adb14) n'ont rien à compléter. Export → `update-published-questions.ts`,
+lancé par David ; trois erreurs par case sans erreur, rien d'autre ne change :
+
+- Partie 1 : `1a57c0a4` v1–v5 (ln(eᵏ) → eᵏ, 1/k ; e^(ln k) → ln k, eᵏ ; e^(n ln b) → nb, n ln b ; ln(1/eᵏ) → k,
+  1/k ; e^(−ln k) → −k, k) · `66f033c1` v1–v2 (eᵇ, b/e ; (ln k)/a − b, (ln k + b)/a, ln(k − b)/a) · `a6b6db45`
+  (signe inversé, b, 0).
+- Partie 2 : `14036c68` v1–v3 (x > 0 oublié, intervalle contraire, a au lieu de eᵃ ; pour ln(ax + b) ⩽ 0 :
+  condition ax + b > 0 oubliée, crochet, ax + b ⩽ 0) · `d3301f2d` v1–v3 (ln a, a·e, 10ᵃ ; (eᶜ + b)/a, (c − b)/a,
+  e^(c − b)/a ; a/2, a², ½ ln a) · `28ede1b8` v1–v3 (diviser au lieu de multiplier, signe, ln(m₀/2)) · `4ee9a359`
+  v1–v2 (partie entière sans + 1, pⁿ au lieu de (1 − p)ⁿ, sens non changé) · `f1963ef2` v1–v3 (partie entière sans
+  - 1, quotient inversé, sens non changé) · `ffd5c051` v1–v5 (p et q échangés, a + b − c, n, 2, aⁿ⁻¹…) ·
+    `baf6dc34` v1 et `f455700a` v1 (faire tourner : un tour de moins, un tour de plus, facteur 2ⁿ oublié).
+- Partie 3 : `2d8d1efd` v1 et v3 (e^(ln x) = ? → 1, ln x, eˣ ; ln′(x) = ? → x, −1/x, ln x) · `723779c8` v1–v4 (constante gardée, terme oublié, 1/x pour x ln x, ordre du numérateur du quotient,
+  2 ln x pour (ln x)²) · `7f13ca89` v1–v4 et v5 cases 4, 8 (intervalle contraire, a/b et b/a confondus, e^(a − 1)
+  écrit a − 1).
+- Préparation (1re spé) : `6137a555`, `e6b429b4` (e^(p/q) ou e^(pq), signe d'un exposant, q − p) · `6a5e58da`
+  v1–v4 (intervalle contraire, crochet, sens non inversé quand a < 0) · `6fe11613`, `7179a3b5` ((c + b)/a, c/a − b,
+  (b − c)/a ; signe de l'exposant de 1/e^(cx + d) oublié).
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, composition et page à cocher.
+- 2026-12-13 : composition et questions 1 à 5 validées (« je valide ») ; phase 0 du lot à écrire.
+- 2026-12-13 : phase 0 du lot proposée (15 neufs, erreurs prévues de 19 publiés, pas 36).

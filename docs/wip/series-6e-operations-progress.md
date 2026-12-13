@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3998._
+_Mis à jour le 2026-12-13, fichier des séries prêt._
 
-- **État** : 14 brouillons en prod, migration de rangement mergée (#3998) ; erreurs prévues des 35 repris en
-  PR #3997 (CI relancée) · **Prochaine action** : après `db:migrate` et le merge de #3997, `update-published-questions
---lot operations-erreurs-6 --publier` par David, relecture des brouillons dans `/dev/modeles`, publication · **En
-  attente de David** : `pnpm db:migrate` · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant
-  qu'une classe n'est pas liée) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 14 modèles publiés ; fichier des 20 séries prêt sur `feat/series-6e-operations-fichier` (simulation
+  prod 0 refus, essai local vu) · **Prochaine action** : vérifier en prod (20 séries, rattachements, notions), commiter
+  le fichier avec ses ids, PR, merge, cocher le chapitre dans `sixieme-progress.md`, archiver le journal · **En
+  attente de David** : `creer-series-chapitre.ts --publier` sur le fichier du worktree (chemins absolus) · **Pièges
+  en cours** : 0 chapitre de classe lié (aucune publication tant
+  qu'une classe n'est pas liée) · **Worktree / branche** : `../ubumaths-wt-series-6e-operations-fichier` (`feat/series-6e-operations-fichier`).
 
 ---
 
@@ -234,6 +235,7 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) 
 - `security-auditor` : aucun finding bloquant (un UPDATE de nœud et un INSERT de tags sur les 14 ids, gardes tout ou
   rien, statut et `updated_at` inchangés) ; question d'accès : personne ne lit de contenu neuf.
 - #3998 mergée par `pr:merger` (worktree retiré). `list_migrations` en prod : seule `20261213133132` en attente.
+- `pnpm db:migrate` lancé par David ; vérifié en prod : 14 brouillons, chacun sous son nœud avec son point.
 
 ## Erreurs prévues des modèles publiés : écriture (2026-12-13)
 
@@ -246,7 +248,37 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) 
 - Une ou deux erreurs seulement là où il n'y en a pas trois de réelles (liste dans le générateur). Coïncidence
   restante : 4aa51892, n = 3, deux erreurs donnent la même réponse (le premier message s'affiche).
 - CI de #3997 : 5 tests d'outillage hors sujet (pr-merger, bilan-machine, series-chapitre) en dépassement de délai,
-  job relancé.
+  job relancé, vert au second passage ; #3997 mergée. Simulation depuis `main` : 35 cibles, specs neuves rouges sur la prod.
+
+## Erreurs prévues en prod (2026-12-13)
+
+- David a lancé `update-published-questions.ts --lot operations-erreurs-6 --publier` : 35 modifiés, relus conformes.
+- Vérifié en prod : 35 modèles toujours publiés, 93 cases, **222** erreurs prévues (195 ajoutées + 27 d'avant) ;
+  3 cases sans erreur, les 3 cases à choix (e3d87166 v1, 4aa51892 v1 et v3).
+
+## Publication (2026-12-13)
+
+- David : « je valide » (relecture des 14 brouillons). `publier-lot.ts` en simulation : 14 passent le contrôle ;
+  `garde-niveaux-tags.ts` : aucun niveau manquant. David a lancé `--publier` : 14/14 publiés (statut relu).
+
+## Fichier des séries (2026-12-13)
+
+- Worktree `../ubumaths-wt-series-6e-operations-fichier`, branche `feat/series-6e-operations-fichier` (poussée).
+  Générateur `questions/series-6e-operations-fichier.py` (composition + ids des 48 existants lus en prod ; 14 neufs
+  lus dans `scripts/questions/6e-series-operations/`) → `scripts/series/chapitres/6-operations-sur-les-decimaux.json` :
+  19 séries + 1 de Préparation, 132 questions ; `niveauxAcceptes: []`, `niveauxPreparation: ["CM2"]`.
+- Simulation contre la prod : 20 prêtes, 0 refus, 0 chapitre lié.
+- Essai local (copie dans le scratchpad) : modèle « Opérations sur les décimaux 6e (essai) » `6de20000…0001` lié à un
+  chapitre de la classe locale « NOELIE » (6e), section « Préparation » du modèle propagée par trigger ; 21 brouillons
+  locaux publiés (SQL, base locale) ; 20 enregistrées, rattachées, publiées ; relance = 0 écriture ; `pnpm voir
+--compte prof` : Préparation en tête, quatre parties, groupes, bilans en fin de partie, 0 erreur de console.
+
+## Écriture en prod (2026-12-13)
+
+- David a lancé `creer-series-chapitre.ts --publier` sur le fichier de la branche : 20 enregistrées, 20 rattachées,
+  0 publication (0 chapitre lié) ; ids et `base` écrits dans le fichier.
+- Vérifié en prod (lecture seule) : 20 `chapter_series` du modèle, 19 typées (type, partie, groupe sauf bilans, notion)
+  dans l'ordre du bloc, la Préparation dans sa section, formes Flash-cards / Saisie / Contrôle blanc. PR #4004.
 
 ## Journal
 
@@ -254,4 +286,6 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) 
 - 2026-12-13 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-13 : phases 0 validées ; lot écrit (14 modèles), specs vertes, essayé en base locale ; branche poussée.
 - 2026-12-13 : brouillons créés en prod par David ; migration de rangement, test rouge/vert, audit sans bloquant ; #3998 mergée.
-- 2026-12-13 : erreurs prévues des 35 repris écrites (195), PR #3997.
+- 2026-12-13 : erreurs prévues des 35 repris écrites (195), PR #3997 mergée ; `db:migrate` passé, rangement vérifié en prod.
+- 2026-12-13 : erreurs prévues écrites en prod par David et vérifiées (35 modèles, 222 erreurs).
+- 2026-12-13 : 14 modèles publiés par David ; fichier des séries généré, simulation prod 0 refus, essai local vu ; écriture en prod demandée à David.
