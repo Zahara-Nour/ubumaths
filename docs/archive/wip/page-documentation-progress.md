@@ -2,20 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3957 (PR 3, navigation : mergée, pas encore en prod)._
+_Mis à jour le 2026-12-13 : chantier CLOS par la PR de `docs:a-reverifier` (journal archivé)._
 
-- **État** : PR 1 (#3770) et PR 2 (#3777) en prod ; PR 3 (#3957 : recherche dans le texte,
-  « Sommaire » au téléphone, tables de la base publiées) mergée, en prod au prochain `deploy:prod`.
-  Décisions du 2026-12-13 plus bas (« je suis tes recos ») ; registre et `couvre:` sur `main`.
-  · **Prochaine action** : clôture du chantier : recompter le découpage validé contre les PR
-  mergées, versement (le durable est déjà dans `systeme/surveillance-des-erreurs.md` et
-  `docs/README.md`), journal archivé. Plus tard, à part : revérifier
-  `systeme/programmes/arbre-des-notions.md`.
+- **État** : clos. PR 1 (#3770), PR 2 (#3777), PR 3 (#3957), lots de revérification (105 docs
+  sur 106 de `systeme/` + `pratiques/` avec `verifie:`, hors `programmes/` ; la 106e est générée)
+  et garde `pnpm docs:a-reverifier` (décision QE) livrés. Le durable : `docs/README.md` § Doc
+  revérifiée, `systeme/surveillance-des-erreurs.md`, `pratiques/tache-de-nuit.md`.
+  · **Plus tard, à part** : revérifier `systeme/programmes/arbre-des-notions.md` ; lots de
+  revérification choisis par David d'après « Docs à revérifier » du bilan de nuit.
   · **En attente de David** : `db:neuf` (quand il veut) ; retrait des worktrees `…-lots` à
-  `…-lots4` (`git worktree remove --force`, liste `ask`) : leur contenu est sur `main`, vérifié
-  fichier par fichier le 2026-12-13.
-  · **Pièges** : dépôt principal partagé : un fichier modifié non commité bloque le
-  `pull --rebase` des autres sessions ; `stash@{0}` « lint-staged automatic backup » pas à moi.
+  `…-lots4` (`git worktree remove --force`, liste `ask`) : contenu sur `main`, vérifié le 2026-12-13.
 
 ## Demande de David (2026-12-08)
 
@@ -201,3 +197,16 @@ dates d'octobre ne comptent pas (le code a bougé depuis) ; les ADR paraissent t
   `check:incremental` 0 erreur ; `pnpm voir` (iPhone et ordi, compte admin) : résultats, doc générée,
   0 erreur de console ; parcours Playwright au téléphone : Sommaire ouvert, recherche depuis le
   panneau, clic sur une doc, page en haut (`scrollY` 0), panneau fermé.
+
+## Clôture (2026-12-13)
+
+- **Recompte du découpage** : PR 1, lots, PR 2, PR 3 mergées ; 105/106 docs de `systeme/` +
+  `pratiques/` (hors `programmes/`) avec `verifie:` dans l'en-tête complet ; la 106e,
+  `base-de-donnees-tables.md`, est générée et publiée d'office.
+- **Resté ouvert au recompte** : la garde de QE (« la garde signale le code modifié après la date
+  `verifie:` »). Mesure : 48 docs sur 98 avaient déjà du code modifié cinq jours après → une garde
+  bloquante impossible. Décision de David (« je suis tes recos ») : une commande qui signale,
+  `pnpm docs:a-reverifier` (`scripts/docs-a-reverifier.ts`), la plus touchée d'abord ; étape 5 de
+  la tâche de nuit, dix premières et total au bilan, jamais un rouge ni une notification ; rien
+  retiré de la prod. Un commit du jour même de `verifie:` ne compte pas ; un fichier supprimé, si.
+- En passant : `doc-index.ts` et `doc-search.ts` ajoutés à la table de `systeme/serveur.md`.

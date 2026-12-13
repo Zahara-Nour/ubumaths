@@ -125,6 +125,7 @@
 		"docs:check-links": "tsx scripts/check-doc-links.ts",
 		"docs:check-refs": "tsx scripts/check-doc-refs.ts",
 		"docs:check-a-jour": "tsx scripts/check-doc-a-jour.ts",
+		"docs:a-reverifier": "tsx scripts/docs-a-reverifier.ts",
 		"garde:donnees": "tsx scripts/garde-donnees-sensibles.ts",
 		"openapi:generate": "npx tsx scripts/generate-openapi.ts",
 		"migrate:sanitize": "tsx scripts/sanitize-existing-notifications.ts",

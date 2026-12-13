@@ -2,7 +2,7 @@
 
 Décidé avec David le 2026-12-08 : une doc ne paraît sur la page Documentation de l'admin qu'une fois
 **revérifiée** contre le code, avec `verifie: AAAA-MM-JJ` dans son en-tête (convention :
-[docs/README.md § Doc revérifiée](../README.md#doc-revérifiée--verifie)). Ordre : les systèmes les plus touchés d'abord.
+[docs/README.md § Doc revérifiée](../../README.md#doc-revérifiée--verifie)). Ordre : les systèmes les plus touchés d'abord.
 Les lots ne touchent que la doc : commits directs sur `main`, en parallèle de la PR 1 (lecture).
 ⚠️ Les agents travaillent dans le worktree détaché `ubumaths-wt-page-documentation-lots`, JAMAIS dans
 le dépôt principal (fichiers non commités = `pull` des autres sessions bloqué, 2026-12-08) ; la session
