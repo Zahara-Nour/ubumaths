@@ -273,6 +273,13 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) 
   locaux publiés (SQL, base locale) ; 20 enregistrées, rattachées, publiées ; relance = 0 écriture ; `pnpm voir
 --compte prof` : Préparation en tête, quatre parties, groupes, bilans en fin de partie, 0 erreur de console.
 
+## Écriture en prod (2026-12-13)
+
+- David a lancé `creer-series-chapitre.ts --publier` sur le fichier de la branche : 20 enregistrées, 20 rattachées,
+  0 publication (0 chapitre lié) ; ids et `base` écrits dans le fichier.
+- Vérifié en prod (lecture seule) : 20 `chapter_series` du modèle, 19 typées (type, partie, groupe sauf bilans, notion)
+  dans l'ordre du bloc, la Préparation dans sa section, formes Flash-cards / Saisie / Contrôle blanc. PR #4004.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 48 modèles exportés et lus ; composition et page publiées.
