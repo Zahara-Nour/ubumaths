@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > multiples et diviseurs",
+		"point": "2-236"
+	},
+	"title": "Méthode : choisir comment prouver qu'un entier est, ou n'est pas, un multiple",
+	"description": "Choisir la démarche : factoriser, division euclidienne, reste non nul, diviseurs par paires (pièges : quelques valeurs, jusqu'à n/2, oublier l'associé)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tout entier $n$, on veut montrer que $6n+15$ est un multiple de $3$. Quelle démarche choisir ?\n\n```choix\n- factoriser : $6n+15=3\\times(2n+5)$, et $2n+5$ est un entier\n- vérifier pour $n=0$, $n=1$ et $n=2$\n- poser la division de $6n+15$ par $3$ pour une valeur de $n$\n- vérifier que $6$ et $15$ se terminent par un chiffre pair\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut une preuve **pour tout** entier $n$ : quelques valeurs ne suffisent pas.",
+					"On écrit $6n+15=\\textcolor{{{color:primary.0}}}{3\\times(2n+5)}$ ; $2n+5$ est un entier, donc $6n+15$ est un multiple de $3$."
+				]
+			},
+			"hint": "Prouver « est un multiple » : une écriture $k\\times b$ ; prouver « n'est pas » : un reste non nul."
+		},
+		{
+			"statement": "On veut savoir si $1\\,001$ est un multiple de $7$. Quelle démarche choisir ?\n\n```choix\n- poser la division euclidienne de $1\\,001$ par $7$ et regarder si le reste est nul\n- regarder si le chiffre des unités est $7$\n- additionner les chiffres et regarder si la somme est un multiple de $7$\n- chercher les diviseurs de $7$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il n'y a pas de critère simple de divisibilité par $7$ : on pose la division.",
+					"$1\\,001=7\\times143+0$ : le reste est $\\textcolor{{{color:primary.0}}}{0}$, donc $1\\,001$ est un multiple de $7$."
+				]
+			},
+			"hint": "Prouver « est un multiple » : une écriture $k\\times b$ ; prouver « n'est pas » : un reste non nul."
+		},
+		{
+			"statement": "On veut montrer que $100$ n'est **pas** un multiple de $7$. Quelle démarche choisir ?\n\n```choix\n- poser la division euclidienne : $100=7\\times14+2$, le reste n'est pas nul\n- remarquer que $100$ n'est pas dans la table de $7$ jusqu'à $7\\times10$\n- remarquer que $100$ est pair et $7$ impair\n- remarquer que $100$ ne se termine pas par $7$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$100=7\\times14+2$ avec $0\\leqslant2<7$ : le reste $\\textcolor{{{color:primary.0}}}{2}$ n'est pas nul.",
+					"Donc $100$ n'est pas un multiple de $7$. Les autres arguments ne prouvent rien : $14$ est pair et multiple de $7$."
+				]
+			},
+			"hint": "Prouver « est un multiple » : une écriture $k\\times b$ ; prouver « n'est pas » : un reste non nul."
+		},
+		{
+			"statement": "On veut trouver **tous** les diviseurs de $84$. Quelle démarche choisir ?\n\n```choix\n- tester les entiers de $1$ à $9$ (car $10^2>84$), et noter chaque diviseur avec son associé : $84=1\\times84=2\\times42=\\ldots$\n- tester les entiers de $1$ à $42$, la moitié de $84$\n- tester les entiers de $1$ à $9$ et noter seulement ceux qui divisent $84$\n- écrire les multiples de $84$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les diviseurs vont par paires $d\\times d'$ ; dans chaque paire, le plus petit vérifie $d\\times d\\leqslant84$, donc $d\\leqslant9$ ($10^2=100>84$).",
+					"$84=1\\times84=2\\times42=3\\times28=4\\times21=6\\times14=7\\times12$ : $\\textcolor{{{color:primary.0}}}{12}$ diviseurs."
+				]
+			},
+			"hint": "Prouver « est un multiple » : une écriture $k\\times b$ ; prouver « n'est pas » : un reste non nul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "factoriser par 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quelques valeurs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une seule valeur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : chiffre des unités",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "division euclidienne",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : chiffre des unités",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme des chiffres",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviseurs de 7",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "reste non nul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : table jusqu'à 10",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parité",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : chiffre des unités",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "par paires jusqu'à 9",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : jusqu'à 42",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans les associés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiples",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

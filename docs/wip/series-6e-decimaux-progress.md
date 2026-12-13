@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3956 et l'écriture des erreurs prévues en prod._
+_Mis à jour le 2026-12-13, 20 modèles publiés._
 
-- **État** : #3951 mergée et rangement appliqué en prod (20 brouillons rangés, tagués) ; #3956 mergée (lot
-  `decimaux-erreurs-6` : 140 erreurs prévues sur 16 modèles publiés) · **Prochaine action** : relecture des 20 brouillons dans `/dev/modeles` (`?point=` ou `?noeud=`), puis publication ;
-  ensuite le fichier des séries · **En attente de David** : relecture des 20 brouillons dans `/dev/modeles` · **Pièges en cours** : 0 chapitre de classe lié ;
-  0ce253ea a des graduations à 15 px sur téléphone ; `question_template_points` lisible de tout élève connecté (hors
-  PR) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : lot des 20 modèles publié en prod (validé par David, statut relu) ; rangement appliqué ; erreurs
+  prévues des 16 modèles publiés écrites · **Prochaine action** : fichier des séries (17 séries + Préparation
+  « Les nombres décimaux du CM2 », composition validée : `questions/series-6e-decimaux-composition.py`), skill
+  `series-chapitre` étape suivante, dans un worktree neuf `../ubumaths-wt-series-6e-decimaux-fichier` · **En attente
+  de David** : rien · **Pièges en cours** : 0 chapitre de classe lié ; 0ce253ea a des graduations à 15 px sur
+  téléphone ; `question_template_points` lisible de tout élève connecté (hors PR) · **Worktree / branche** : aucun
+  (journal sur `main`).
 
 ---
 
@@ -268,6 +270,12 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
 - Piège : `question:specs --template` dit « NON importable — Unrecognized keys: created_at, updated_at, created_by »
   sur tout modèle lu en base (même un modèle non touché) : défaut de l'outil, sans lien avec le contenu.
 
+## Publication (2026-12-13)
+
+- David : « je valide » (aucun verdict cliqué dans `/dev/modeles`). `publier-lot.ts` en simulation : 20 passent le
+  contrôle ; `garde-niveaux-tags.ts` : aucun niveau manquant. David a lancé `--publier` : 20/20 publiés, vérifié en
+  prod.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 32 modèles exportés et lus variation par variation ; composition et
@@ -281,3 +289,4 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
 - 2026-12-13 : #3951 mergée, migration de rangement appliquée et vérifiée en prod ; PR des erreurs prévues.
 - 2026-12-13 : #3956 mergée ; écriture du lot d'erreurs prévues en prod demandée à David.
 - 2026-12-13 : erreurs prévues écrites en prod par David et vérifiées (16 modèles, 181 erreurs).
+- 2026-12-13 : 20 modèles publiés par David, vérifié en prod.
