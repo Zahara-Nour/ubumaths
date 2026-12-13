@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "3-040"
+	},
+	"title": "Méthode : image ou antécédent, quel calcul ?",
+	"description": "Choisir la démarche sans calculer : antécédent → résoudre f(x) = k, image → calculer f(k) (pièges : l'autre démarche, f(x) = 0, le coefficient)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On considère la fonction $f$ définie par $f(x)=3x-2$.\n\nOn cherche l'**antécédent** de $4$. Que faut-il faire ?\n\n```choix\n- Résoudre l'équation $3x-2=4$\n- Calculer $f(4)=3\\times 4-2$\n- Résoudre l'équation $3x-2=0$\n- Lire le nombre $3$ devant $x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un antécédent de $4$ est un nombre $x$ tel que $f(x)=4$.",
+					"On résout donc l'équation $3x-2=4$."
+				]
+			},
+			"hint": "Image : on part de $x$ et on calcule. Antécédent : on connaît le résultat, on cherche $x$."
+		},
+		{
+			"statement": "On considère la fonction $f$ définie par $f(x)=3x-2$.\n\nOn cherche l'**image** de $4$. Que faut-il faire ?\n\n```choix\n- Calculer $f(4)=3\\times 4-2$\n- Résoudre l'équation $3x-2=4$\n- Résoudre l'équation $3x-2=0$\n- Lire le nombre $3$ devant $x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'image de $4$ est $f(4)$ : on remplace $x$ par $4$ dans la formule.",
+					"On calcule $f(4)=3\\times 4-2$."
+				]
+			},
+			"hint": "Image : on part de $x$ et on calcule. Antécédent : on connaît le résultat, on cherche $x$."
+		},
+		{
+			"statement": "On considère la fonction $f$ définie par $f(x)=3x-2$.\n\nOn cherche le nombre qui a pour **image** $4$. Que faut-il faire ?\n\n```choix\n- Résoudre l'équation $3x-2=4$\n- Calculer $f(4)=3\\times 4-2$\n- Résoudre l'équation $3x-2=0$\n- Lire le nombre $3$ devant $x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre qui a pour image $4$ est un antécédent de $4$ : $f(x)=4$.",
+					"On résout donc l'équation $3x-2=4$."
+				]
+			},
+			"hint": "Image : on part de $x$ et on calcule. Antécédent : on connaît le résultat, on cherche $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "résoudre f(x) = 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : calculer f(4)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : résoudre f(x) = 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coefficient",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "calculer f(4)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : résoudre f(x) = 4",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : résoudre f(x) = 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coefficient",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "résoudre f(x) = 4",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : calculer f(4)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : résoudre f(x) = 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coefficient",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

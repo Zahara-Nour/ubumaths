@@ -1,0 +1,125 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "3-039"
+	},
+	"title": "Cours : vrai ou faux sur la courbe d'une fonction",
+	"description": "Vrai ou faux : A(2 ; 5) sur la courbe ⇔ f(2) = 5, image lue sur l'axe des abscisses (faux), verticale qui coupe deux fois (faux)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le point $A(2\\,;\\,5)$ est sur la courbe de $f$ si et seulement si $f(2)=5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La courbe de $f$ est formée des points $(x\\,;\\,f(x))$.",
+					"$A(2\\,;\\,5)$ en fait partie exactement quand $f(2)=5$."
+				]
+			},
+			"hint": "Sur la courbe de $f$, chaque point a pour coordonnées $(x\\,;\\,f(x))$ : l'abscisse est le nombre, l'ordonnée son image."
+		},
+		{
+			"statement": "Sur la courbe d'une fonction, l'image d'un nombre se lit sur l'axe des abscisses.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le nombre $x$ se place sur l'axe des abscisses.",
+					"Son image $f(x)$ se lit sur l'axe des **ordonnées**."
+				]
+			},
+			"hint": "Sur la courbe de $f$, chaque point a pour coordonnées $(x\\,;\\,f(x))$ : l'abscisse est le nombre, l'ordonnée son image."
+		},
+		{
+			"statement": "Une droite verticale peut couper la courbe d'une fonction en deux points.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux points sur une même verticale ont la même abscisse $x$.",
+					"Ils donneraient deux images à $x$ : impossible, $x$ n'a qu'une image."
+				]
+			},
+			"hint": "Sur la courbe de $f$, chaque point a pour coordonnées $(x\\,;\\,f(x))$ : l'abscisse est le nombre, l'ordonnée son image."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
