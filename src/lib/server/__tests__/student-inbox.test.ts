@@ -1572,6 +1572,8 @@ describe('getStudentWorkInbox — contrôle cité par un travail à faire (mon-t
 		content: string;
 		assigned?: 'class' | 'student' | 'other-class' | null;
 		status?: 'published' | 'archived';
+		/** Date limite propre du contrôle ; `null` : aucune (PR 7 (b)) */
+		deadline?: string | null;
 		sessions?: { evaluation_id: string; completed_at: string | null }[];
 		checkedAt?: string | null;
 	}) {
@@ -1592,7 +1594,10 @@ describe('getStudentWorkInbox — contrôle cité par un travail à faire (mon-t
 							class_id:
 								assigned === 'class' ? CLASS_A : assigned === 'other-class' ? 'class-z' : null,
 							student_id: assigned === 'student' ? STUDENT : null,
-							evaluation: { status: options.status ?? 'published' }
+							evaluation: {
+								status: options.status ?? 'published',
+								deadline: options.deadline === undefined ? '2026-12-20T00:00:00Z' : options.deadline
+							}
 						}
 					]
 		);
@@ -1603,6 +1608,16 @@ describe('getStudentWorkInbox — contrôle cité par un travail à faire (mon-t
 	it('ligne qui ne fait que citer un contrôle donné et publié : pas de carte à part (Q29)', async () => {
 		const inbox = await inboxWith({ content: cite });
 		expect(every(inbox)).toEqual([]);
+	});
+
+	it('contrôle donné et publié SANS date limite : la ligne garde sa carte, avec son lien (PR 7 (b))', async () => {
+		const inbox = await inboxWith({ content: cite, deadline: null });
+		const cards = every(inbox);
+		expect(cards).toHaveLength(1);
+		expect(cards[0]).toMatchObject({
+			source: 'homework',
+			citedAssessments: { notGiven: false, links: { [EVAL]: '/automaths/test?assignment=ea-1' } }
+		});
 	});
 
 	it('contrôle donné mais archivé : la ligne garde sa carte (le contrôle n’a plus la sienne)', async () => {
