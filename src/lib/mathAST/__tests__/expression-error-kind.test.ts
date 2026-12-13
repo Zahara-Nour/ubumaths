@@ -238,4 +238,14 @@ describe('guessExpressionErrorKind — domaines de définition', () => {
 	it('réponse définie nulle part', () => {
 		expect(guessExpressionErrorKind('\\ln(-x^2-1)', '\\ln(x^2+1)')).toBeNull();
 	});
+
+	it("valeur absolue oubliée : pas l'opposé (les points couvrent les deux côtés de 4)", () => {
+		expect(guessExpressionErrorKind('x-4', '\\lvert x-4\\rvert')).toBeNull();
+		expect(guessExpressionErrorKind('4-x', '\\lvert x-4\\rvert')).toBeNull();
+	});
+
+	it('attendu en degrés (« ° » nu) : un nombre à unité, pas une expression', () => {
+		expect(guessExpressionErrorKind('35°', '30°')).toBeNull();
+		expect(guessExpressionErrorKind('-45°', '45°')).toBeNull();
+	});
 });

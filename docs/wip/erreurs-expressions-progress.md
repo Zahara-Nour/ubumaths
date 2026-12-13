@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-13, PR du moteur (familles 1 à 5) en cours._
 
-- **État** : PR 1 (#3947) et lot 1 (#3954) mergés. **Moteur des familles 1 à 5 écrit et branché** (`src/lib/mathAST/expression-error-kind.ts`, `src/lib/questions/error-kinds.ts`) : nom côté prof, phrase côté élève, docs système à jour · **Prochaine action** : revue `code-reviewer` en `model: opus`, PR, merge ; ensuite familles 6 (un exposant différent) et 7 (quotient renversé) dans une autre PR, nouveau worktree · **En attente de David** : (1) signe changé dans un exposant (`3e^{2x−1}` pour `3e^{2x+1}`) : c'est à la fois « signe dans une parenthèse » et « nombre en facteur » (le rapport e⁻² est constant) → aujourd'hui rien ; à changer seulement s'il veut limiter le facteur aux nombres simples ; (2) les 4 phrases de l'élève hors « Il te manque un terme » sont de moi, à relire ; (3) question ouverte du lot 1 : en contrôle, le script lit toute réponse tapée (copie refaite ou non comptée comprise) · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme pas ce qui manque ; une trace de série ne garde que juste ou faux par case : une mauvaise forme y compte fausse, le moteur rend `null` (testé) · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions`, `feat/erreurs-expressions-moteur`
+- **État** : PR 1 (#3947) et lot 1 (#3954) mergés. **Moteur des familles 1 à 5 écrit et branché** (`src/lib/mathAST/expression-error-kind.ts`, `src/lib/questions/error-kinds.ts`) : nom côté prof, phrase côté élève, docs système à jour · **Prochaine action** : revue `code-reviewer` en `model: opus`, PR, merge ; ensuite familles 6 (un exposant différent) et 7 (quotient renversé) dans une autre PR, nouveau worktree · **En attente de David** : (0) **à trancher avant la mise en prod** : « nombre en facteur » se déclenche sur tout coefficient faux d'un monôme (`5x` pour `6x`, facteur 5/6) et l'élève lit « Ta réponse est le résultat multiplié par un nombre » ; proposition : ne garder que les facteurs simples (un entier ou son inverse : 2, 3, 1/2, 1/5), ce qui règle aussi le point 1 ; (1) signe changé dans un exposant (`3e^{2x−1}` pour `3e^{2x+1}`) : c'est à la fois « signe dans une parenthèse » et « nombre en facteur » (le rapport e⁻² est constant) → aujourd'hui rien ; à changer seulement s'il veut limiter le facteur aux nombres simples ; (2) les 4 phrases de l'élève hors « Il te manque un terme » sont de moi, à relire ; (3) question ouverte du lot 1 : en contrôle, le script lit toute réponse tapée (copie refaite ou non comptée comprise) · **Pièges en cours** : les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; deux familles possibles → rien ; une erreur prévue ou une remarque de forme prime ; la phrase de l'élève ne nomme pas ce qui manque ; une trace de série ne garde que juste ou faux par case : une mauvaise forme y compte fausse, le moteur rend `null` (testé) · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions`, `feat/erreurs-expressions-moteur`
 
 ## Origine
 
@@ -161,6 +161,14 @@ Comportements communs proposés (reprise des décisions du § 2) :
 
 ## Historique
 
+- **2026-12-13** — Mesure sur le corpus des erreurs prévues de prod (825 erreurs en expression, lecture
+  seule) : 173 reconnues (59 nombre en facteur, 38 terme oublié, 29 réponse opposée, 27 signe d'un
+  terme, 20 signe dans une parenthèse), 2 ms au plus par réponse. Faux positif trouvé et corrigé :
+  `x − 4` pour `|x − 4|` passait pour la réponse opposée (points d'évaluation trop serrés, élargis).
+  Revue `code-reviewer` Opus : `30°` lu comme `30 × °` → « nombre en facteur » sur tout angle faux,
+  corrigé (un nom de variable qui n'est pas une lettre → rien) ; facteur vérifié nul là où l'attendu
+  s'annule ; reste connu : `|x − 20|` → `x − 20` au-delà des points (rare), attendu à unité écrite
+  sans `\unit` (`16cm^2`) indiscernable de lettres.
 - **2026-12-13** — Moteur des familles 1 à 5 (`guessExpressionErrorKind`, 39 tests) et branchement
   (`error-kinds.ts`, 9 tests de plus). Méthode : évaluation numérique en 10 points fixes, candidats
   fabriqués depuis l'arbre de l'attendu, toutes les familles vraies collectées (une seule → elle, sinon

@@ -71,8 +71,14 @@ const RELATIVE_TOLERANCE = 1e-9;
  * La variable n° v prend au point j la valeur n° (j + 3v) mod 10 : deux
  * variables n'ont jamais la même valeur au même point (3 et 10 premiers entre
  * eux), ce qui évite `b − f = 0` pour toutes les lettres à la fois.
+ * Petites et grandes valeurs mêlées : sur un intervalle étroit, `|x − 4|` vaut
+ * partout `−(x − 4)` et `x − 4` passerait pour la réponse opposée (mesuré sur
+ * le corpus des erreurs prévues, 2026-12-13).
  */
-const SAMPLE_VALUES = [1.37, -0.83, 2.61, 0.53, -1.71, 3.19, 1.83, 0.29, 2.23, -2.47];
+const SAMPLE_VALUES = [1.37, -0.83, 2.61, 0.53, -1.71, 7.19, -5.83, 0.29, 13.23, -11.47];
+
+/** Nom d'une vraie lettre (latine, ou grecque nommée) : ni « ° » ni autre symbole */
+const LETTER = /^[a-zA-Z]+$/;
 
 /** Points où réponse et attendu sont définis : en dessous, on ne conclut pas */
 const MIN_VALID_POINTS = 4;
@@ -124,7 +130,10 @@ function guess(answerLatex: string, expectedLatex: string): ExpressionErrorGuess
 	const expected = stripOuterDelimiters(parsedExpected);
 	const expectedVariables = variableNames(expected);
 	if (expectedVariables.length === 0) return null;
-	const points = samplePoints([...new Set([...expectedVariables, ...variableNames(answer)])]);
+	const names = [...new Set([...expectedVariables, ...variableNames(answer)])];
+	// « ° » nu se lit comme une lettre : `30°` est un nombre à unité, pas une expression
+	if (names.some((name) => !LETTER.test(name))) return null;
+	const points = samplePoints(names);
 
 	const answerValues = evaluate(answer, points);
 	const expectedValues = evaluate(expected, points);
@@ -241,9 +250,10 @@ function matches(answer: Values, candidate: Values, valid: readonly number[]): b
  * bonne valeur). Les points où l'attendu s'annule ne donnent pas de rapport.
  */
 function hasNumericFactor(answer: Values, expected: Values, valid: readonly number[]): boolean {
-	const ratios = valid
-		.filter((j) => Math.abs(expected[j]) > RELATIVE_TOLERANCE)
-		.map((j) => answer[j] / expected[j]);
+	const nonZero = valid.filter((j) => Math.abs(expected[j]) > RELATIVE_TOLERANCE);
+	// Là où l'attendu s'annule, k × attendu s'annule aussi
+	if (!valid.every((j) => nonZero.includes(j) || close(answer[j], 0))) return false;
+	const ratios = nonZero.map((j) => answer[j] / expected[j]);
 	if (ratios.length < MIN_VALID_POINTS) return false;
 	const k = ratios[0];
 	if (!ratios.every((r) => close(r, k))) return false;

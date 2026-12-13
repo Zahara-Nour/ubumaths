@@ -395,4 +395,17 @@ describe('expressions (chantier erreurs-expressions, familles 1 à 5)', () => {
 		expect(new Set(sentences).size).toBe(kinds.length);
 		for (const s of sentences) expect(s).toMatch(/^[^$\\]+\. Vérifie [^$]+\.$/);
 	});
+
+	it('attendu nombre et réponse avec une lettre, ou l’inverse : un seul moteur répond', () => {
+		const one = (answer: string): BlankVerdict => ({
+			index: 0,
+			status: 'incorrect',
+			remarks: [],
+			answer
+		});
+		expect(blankErrorGuess(instance([math('12')]), one('12x'))).toBeNull();
+		expect(blankErrorGuess(instance([math('x+3')]), one('3'))).toEqual({ kind: 'term-missing' });
+		expect(blankErrorGuess(instance([math('x')]), one('1'))).toBeNull();
+		expect(blankErrorGuess(instance([math('30°')]), one('35°'))).toBeNull();
+	});
 });
