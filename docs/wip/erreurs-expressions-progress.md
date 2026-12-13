@@ -161,6 +161,10 @@ Comportements communs proposés (reprise des décisions du § 2) :
 
 ## Historique
 
+- **2026-12-13** — #3965 mergée (moteur, familles 1 à 5). Revue Opus du diff « facteur simple » : rien de
+  bloquant ; borne technique ajoutée (rapport au-delà de 10⁶ → pas un facteur simple). À connaître : signe
+  changé dans un exposant reconnu en base e, silencieux en base entière (`2^{x−1}` pour `2^{x+1}` :
+  rapport 1/4, facteur simple, deux familles → rien).
 - **2026-12-13** — David valide trois recommandations (« je valide ») : (1) « nombre en facteur » seulement
   pour un entier ou son inverse, signe libre, sans plafond (`5x` pour `6x` ne dit plus rien) ; (2) signe
   changé dans un exposant reconnu (`3e^{2x−1}` pour `3e^{2x+1}` → signe dans une parenthèse, n'est plus
