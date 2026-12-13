@@ -105,6 +105,18 @@ describe('avertissement « case sans erreur prévue »', () => {
 		).toEqual([]);
 	});
 
+	it('case portée par un bloc omise de `blanks` : la case suivante garde ses erreurs prévues', () => {
+		// `blanks` n'a qu'une entrée (la case mathématique) : son rang n'est pas celui de l'énoncé
+		const template = modele([
+			{
+				statement: '```operation\ncalcul: 45 + 37\n```\n\n' + SOMME,
+				blanks: [{ expectedAnswer: '{{eval:a+b}}', expectedErrors: [ERREUR] }]
+			}
+		]);
+		expect(checkTemplate(template, { instances: 5 }).generation.failures).toEqual([]);
+		expect(avertissements(template)).toEqual([]);
+	});
+
 	it('ne change pas le verdict', () => {
 		const avec = checkTemplate(
 			modele([{ statement: SOMME, blanks: [{ expectedAnswer: '{{eval:a+b}}' }] }]),
@@ -116,6 +128,7 @@ describe('avertissement « case sans erreur prévue »', () => {
 			]),
 			{ instances: 5 }
 		);
+		expect(avec.generation.failures).toEqual([]);
 		expect(avec.passed).toBe(sans.passed);
 		expect(avec.reasons.filter((reason) => reason.includes('erreur prévue'))).toEqual([]);
 	});

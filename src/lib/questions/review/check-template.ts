@@ -162,7 +162,7 @@ function checkGeneration(
 			if (!withoutExpectedError.has(variationIndex)) {
 				withoutExpectedError.set(
 					variationIndex,
-					blanksWithoutExpectedError(template, variation, result.instance)
+					blanksWithoutExpectedError(template, result.instance)
 				);
 			}
 			const formErrors = correctionFormErrors(result.instance, cleanCoefficients);
@@ -212,17 +212,18 @@ const KINDS_WITHOUT_EXPECTED_ERROR = new Set([
 
 /**
  * Cases (numérotées dès 1) d'un tirage qui pourraient porter une erreur prévue et n'en
- * ont aucune dans le modèle : écriture mathématique ordinaire, mêmes exclusions que le
+ * ont aucune : écriture mathématique ordinaire, mêmes exclusions que le
  * générateur (ni geste, ni case jugée par ses règles seules, ni cases appariées librement).
  */
 function blanksWithoutExpectedError(
 	template: QuestionTemplate,
-	variation: QuestionTemplate['variations'][number],
 	instance: QuestionInstance
 ): number[] {
 	if (isCourseCard(template) || template.options?.orderIndependent === true) return [];
 	return (instance.blanks ?? []).flatMap((blank, index) => {
-		if ((variation.blanks?.[index]?.expectedErrors?.length ?? 0) > 0) return [];
+		// Lu sur la case résolue : `variation.blanks` peut omettre les cases portées par un bloc,
+		// son rang n'est alors pas celui de la case dans l'énoncé
+		if ((blank.expectedErrors?.length ?? 0) > 0) return [];
 		const eligible =
 			blank.type === 'math' &&
 			blank.construire === undefined &&
