@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, revues faites, PR à ouvrir._
+_Mis à jour le 2026-12-13, après #3979 (mergée)._
 
-- **État** : migration `20261213092758` complète (T39 + trigger `guard_message_report_immutable`, refus unique ; T40 ; L163 + policy d'insert élève réécrite ; L174). Intégration : 23 tests verts avec la migration, 10 rouges sans (un par restriction) ; suites voisines vertes (modération 81, exercices 625). `check:incremental`, `types:cliquet`, `docs:check-a-jour` verts. `code-reviewer` et `security-auditor` : aucun bloquant.
-- **Prochaine action** : PR, CI, `pr:merger` ; puis `db:migrate` si la mesure prod est faite.
-- **En attente de David** : (1) mesure prod en lecture des `exercise_assignments` « public » ou posées par un autre que l'auteur (MCP « Unauthorized ») avant `db:migrate` ; (2) T41 et T42 (registre) : questions d'accès sur la lecture des conversations par le prof et la suppression dans les chats de classe ; (3) à confirmer : le prof lit les lignes d'`audit_logs` de ses propres actions (« own data »).
-- **Pièges en cours** : pile de test partagée (exit 2 = attendre) ; preuve rouge = vider la migration puis la rétablir depuis une copie ; un second prof est refusé par l'invariant mono-professeur (le cas rouge T40 passe par un admin « pending »).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-rgpd-acces` · `fix/ecarts-rgpd-acces`.
+- **État** : #3979 mergée (T39, T40, L163, L174 + trigger de signalement). Migration `20261213092758` **pas encore jouée en prod**. Worktree retiré.
+- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal (après `migration list --linked` : une seule en attente), une fois la mesure prod faite ; puis barrer T39, T40, L163, L174 au registre (#3979) et archiver le journal.
+- **En attente de David** : mesure prod en lecture (MCP « Unauthorized ») : `select count(*) filter (where ea.assigned_to_type = 'public'), count(*) filter (where ea.assigned_to_type <> 'public' and ea.assigned_by is distinct from e.created_by) from exercise_assignments ea join exercises e on e.id = ea.exercise_id where ea.is_active;` ; T41 et T42 (questions d'accès, registre) ; confirmer que le prof garde la lecture de ses propres lignes d'`audit_logs`.
+- **Pièges en cours** : `db:migrate` pousse TOUTES les migrations en attente.
+- **Worktree / branche** : aucun (dépôt principal).
 
 ## Revues et corrections (2026-12-13)
 
