@@ -2,13 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, phase 0 validée, migration et tests écrits (pas de PR)._
+_Mis à jour le 2026-12-13, revues faites, PR à ouvrir._
 
-- **État** : migration `20261213092758_ecarts_rgpd_acces.sql` écrite (T39, T40, L163, L174) ; tests `tests/integration/ecarts-rgpd-acces.test.ts` ; route `api/admin/users/[id]/status` (403 hors élève + `.select()` du update) et ses tests unitaires (9 verts) ; liste blanche DEFINER et 6 docs système à jour (garde `docs:check-a-jour` passée au pre-push). Preuve rouge (migration vidée) : 8 rouges sur 16, attendus pour T39, L163, L174.
-- **Prochaine action** : (1) **T40 reste vert SANS la migration** : le prof ne voit sans doute pas la ligne de l'admin (lecture `profiles`), donc l'update rend 0 ligne de toute façon ; mesurer ce que le prof voit (`select` du profil admin par le client prof), trouver le cas rouge réel ou écrire au registre que T40 n'est pas atteignable aujourd'hui (la policy reste resserrée) ; (2) le test L174 compte désormais sa seule ligne (corrigé après la preuve rouge) ; (3) relancer la suite AVEC la migration (verte attendue) ; (4) `check:incremental`, `types:cliquet`, `docs:check-a-jour --depuis origin/main` ; (5) `code-reviewer` + `security-auditor` ; (6) PR, CI, `pr:merger`.
-- **En attente de David** : rien. Avant `db:migrate` : mesure en prod (lecture seule) des `exercise_assignments` (`public` ou posées par un autre que l'auteur) — le MCP Supabase a répondu « Unauthorized » le 2026-12-13.
-- **Pièges en cours** : pile de test partagée (verrou, exit 2 = attendre) ; la preuve rouge se fait en vidant le fichier de migration (empreinte) puis en le rétablissant depuis une copie (`mv`/`rm` sont dans la liste `ask`).
+- **État** : migration `20261213092758` complète (T39 + trigger `guard_message_report_immutable`, refus unique ; T40 ; L163 + policy d'insert élève réécrite ; L174). Intégration : 23 tests verts avec la migration, 10 rouges sans (un par restriction) ; suites voisines vertes (modération 81, exercices 625). `check:incremental`, `types:cliquet`, `docs:check-a-jour` verts. `code-reviewer` et `security-auditor` : aucun bloquant.
+- **Prochaine action** : PR, CI, `pr:merger` ; puis `db:migrate` si la mesure prod est faite.
+- **En attente de David** : (1) mesure prod en lecture des `exercise_assignments` « public » ou posées par un autre que l'auteur (MCP « Unauthorized ») avant `db:migrate` ; (2) T41 et T42 (registre) : questions d'accès sur la lecture des conversations par le prof et la suppression dans les chats de classe ; (3) à confirmer : le prof lit les lignes d'`audit_logs` de ses propres actions (« own data »).
+- **Pièges en cours** : pile de test partagée (exit 2 = attendre) ; preuve rouge = vider la migration puis la rétablir depuis une copie ; un second prof est refusé par l'invariant mono-professeur (le cas rouge T40 passe par un admin « pending »).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-rgpd-acces` · `fix/ecarts-rgpd-acces`.
+
+## Revues et corrections (2026-12-13)
+
+- T40 rouge réel trouvé : le prof lit tout profil `pending` (« Teachers can view pending users for approval ») et pouvait l'écrire ; test sur un admin en attente.
+- L163 restait ouvert par une seconde policy d'insert qui recopiait l'ancienne règle (OU) : réécrite pour appeler la garde.
+- security-auditor : réécriture de `message_id` d'un signalement par le prof contournait T39 → trigger ; « Message not found » révélait l'existence d'un message → même refus. Hors lot, inscrits : T41 (lecture directe des conversations), T42 (suppression dans les chats de classe).
+- code-reviewer : docstring `studentHasAccess` corrigé ; en-tête « hors fiche » ; tests classe, update et insert du prof ajoutés.
 
 ## Vérification des écarts (2026-12-13)
 

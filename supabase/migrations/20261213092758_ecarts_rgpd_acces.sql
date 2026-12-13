@@ -13,8 +13,16 @@
 --   `review_report` : avec `p_delete_message`, un prof ne supprime qu'un message
 --   écrit par un ÉLÈVE ; l'admin supprime tout. Refus = exception, rien n'est
 --   écrit (le signalement n'est pas marqué traité).
+--   Un signalement traité (dismissed, actioned) garde sa ligne : son fil reste
+--   lisible au modérateur.
+--   Un signalement ne se réécrit pas : trigger `guard_message_report_immutable`
+--   (message_id, reported_by, reason, details, created_at figés pour tout compte
+--   connecté) ; sans lui, le prof faisait pointer un signalement existant sur
+--   n'importe quel message et en lisait le fil. Seuls le statut et les champs de
+--   traitement changent.
 --   Qui perd quoi : seule la fenêtre de traitement d'un signalement appelle la
---   lecture du fil, toujours sur un message signalé.
+--   lecture du fil, toujours sur un message signalé ; personne ne réécrivait un
+--   signalement (seule écriture de src/ : `review_report`).
 --
 -- T40 — profils :
 --   la policy « Teachers and admins can update user status » ne laisse plus le
@@ -23,8 +31,9 @@
 --
 -- L163 — exercices :
 --   `student_has_exercise_access(uuid, uuid)` (garde d'insert / update de
---   `exercise_completions`) suit la règle de la version à un argument
---   (20261126091954) : une assignation ne compte que posée par l'AUTEUR de
+--   `exercise_completions`) suit la règle d'assignation de la version à un
+--   argument (20261126091954), hors branche fiche (que la version à deux
+--   arguments n'a jamais eue) : une assignation ne compte que posée par l'AUTEUR de
 --   l'exercice ; une assignation « public » n'ouvre rien. La branche
 --   « exercice public » (`exercises.is_public`) reste : la lecture l'ouvre aussi
 --   (« Anyone can read public exercises »).
@@ -49,6 +58,8 @@
 --   1. rejouer `get_message_context_for_moderation` et `review_report` du
 --      baseline (20260616220000), puis `alter function … set search_path =
 --      public, pg_temp` (20261003210000) ;
+--   1 bis. drop trigger guard_message_report_immutable on public.message_reports;
+--      drop function public.guard_message_report_immutable();
 --   2. drop policy "Teachers and admins can update user status" on public.profiles;
 --      create policy "Teachers and admins can update user status" on public.profiles
 --        for update to authenticated
@@ -94,6 +105,13 @@ begin
 		raise exception 'Permission denied: teachers only' using errcode = '42501';
 	end if;
 
+	-- T39 : seul un message signalé ouvre son fil au modérateur. Vérifié AVANT de
+	-- chercher le message : un identifiant inconnu et un message non signalé
+	-- rendent le même refus (rien n'apprend qu'un message existe).
+	if not exists (select 1 from message_reports r where r.message_id = p_message_id) then
+		raise exception 'Permission denied: message not reported' using errcode = '42501';
+	end if;
+
 	select m.conversation_id, m.created_at
 	into v_conversation_id, v_message_created_at
 	from messages m
@@ -101,11 +119,6 @@ begin
 
 	if v_conversation_id is null then
 		raise exception 'Message not found';
-	end if;
-
-	-- T39 : seul un message signalé ouvre son fil au modérateur
-	if not exists (select 1 from message_reports r where r.message_id = p_message_id) then
-		raise exception 'Permission denied: message not reported' using errcode = '42501';
 	end if;
 
 	return query
@@ -215,6 +228,38 @@ $function$;
 
 comment on function public.review_report(uuid, text, text, boolean) is
 	'Le prof ou l''admin traite un signalement ; avec p_delete_message, le prof ne supprime qu''un message d''eleve, l''admin tout (T39).';
+
+-- ---------------------------------------------------------------------------
+-- T39 — un signalement ne se réécrit pas
+-- ---------------------------------------------------------------------------
+create or replace function public.guard_message_report_immutable()
+returns trigger
+language plpgsql
+set search_path to 'public', 'pg_temp'
+as $function$
+begin
+	-- auth.uid() NULL = client service ou migration : libre.
+	if auth.uid() is not null and (
+		new.message_id is distinct from old.message_id
+		or new.reported_by is distinct from old.reported_by
+		or new.reason is distinct from old.reason
+		or new.details is distinct from old.details
+		or new.created_at is distinct from old.created_at
+	) then
+		raise exception 'Permission denied: report is immutable' using errcode = '42501';
+	end if;
+	return new;
+end;
+$function$;
+
+comment on function public.guard_message_report_immutable() is
+	'Un signalement ne change que de statut et de champs de traitement : message, auteur, motif, details et date figes pour tout compte connecte (T39).';
+
+drop trigger if exists guard_message_report_immutable on public.message_reports;
+create trigger guard_message_report_immutable
+	before update on public.message_reports
+	for each row
+	execute function public.guard_message_report_immutable();
 
 -- ---------------------------------------------------------------------------
 -- T40 — le prof n'écrit que des profils d'élèves

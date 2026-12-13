@@ -497,7 +497,11 @@ _Vérifié le 2026-12-12._
 /api/moderation/messages/[id]/context` (`get_message_context_for_moderation`) ne rend le fil
     que d'un message **signalé** (une ligne de `message_reports`) : un message seulement marqué
     `is_flagged` est refusé (403). Décision de David du 2026-12-13 (écart T39,
-    `20261213092758`) ; avant, toute conversation se lisait au-delà de ses messages marqués. Elle rend aussi les messages marqués **supprimés**, texte compris, avec
+    `20261213092758`) ; avant, toute conversation se lisait au-delà de ses messages marqués. Un
+    identifiant inconnu rend le même refus. Un signalement ne se réécrit pas (trigger
+    `guard_message_report_immutable` : message, auteur, motif, détails et date figés ; seuls le
+    statut et les champs de traitement changent), sinon le prof le ferait pointer sur n'importe quel
+    message. Elle rend aussi les messages marqués **supprimés**, texte compris, avec
     `deleted_by_moderation` (une suppression tracée dans `moderation_logs`) : l'onglet écrit
     « supprimé par la modération » quand elle est tracée, « supprimé » seul sinon. Faux ne veut
     pas dire « par l'élève » : `review_report` (suppression depuis un signalement) et

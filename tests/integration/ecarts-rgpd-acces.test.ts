@@ -152,6 +152,7 @@ describe('lot rgpd-acces', () => {
 	describe('T39 — contexte de modération', () => {
 		let signale: string;
 		let nonSignale: string;
+		let signalement: string;
 
 		beforeAll(async () => {
 			const conv = await conversation();
@@ -162,7 +163,7 @@ describe('lot rgpd-acces', () => {
 				await envoyer(conv, i % 2 ? studentId : otherStudentId, `zz-avant-${i}`, minute(i));
 			}
 			signale = await envoyer(conv, studentId, 'zz-signale', minute(60));
-			await signaler(signale, otherStudentId);
+			signalement = await signaler(signale, otherStudentId);
 			await envoyer(autre, otherStudentId, 'zz-prive-1', minute(0));
 			nonSignale = await envoyer(autre, studentId, 'zz-prive-2', minute(1));
 		});
@@ -184,6 +185,44 @@ describe('lot rgpd-acces', () => {
 			});
 			expect(error?.code).toBe('42501');
 			expect(data ?? []).toHaveLength(0);
+		});
+
+		it('identifiant inconnu : même refus qu’un message non signalé', async () => {
+			const { error } = await teacher.rpc('get_message_context_for_moderation', {
+				p_message_id: '00000000-0000-4000-8000-000000000000',
+				p_before_count: 10
+			});
+			expect(error?.code).toBe('42501');
+		});
+
+		it('le prof ne fait pas pointer un signalement sur un autre message', async () => {
+			const { error } = await teacher
+				.from('message_reports')
+				.update({ message_id: nonSignale })
+				.eq('id', signalement)
+				.select('id');
+			expect(error?.code).toBe('42501');
+			const { data: row } = await service
+				.from('message_reports')
+				.select('message_id')
+				.eq('id', signalement)
+				.single();
+			expect(row?.message_id).toBe(signale);
+			const { error: lecture } = await teacher.rpc('get_message_context_for_moderation', {
+				p_message_id: nonSignale,
+				p_before_count: 10
+			});
+			expect(lecture?.code).toBe('42501');
+		});
+
+		it('le prof change toujours le statut d’un signalement', async () => {
+			const { data, error } = await teacher
+				.from('message_reports')
+				.update({ review_notes: 'zz-note' })
+				.eq('id', signalement)
+				.select('id');
+			expect(error).toBeNull();
+			expect(data).toHaveLength(1);
 		});
 
 		it('plafond de 50 messages précédents tenu par la base', async () => {
@@ -346,12 +385,19 @@ describe('lot rgpd-acces', () => {
 		let parAuteur: string;
 		let parPublic: string;
 		let parAutre: string;
+		let parClasse: string;
 
 		beforeAll(async () => {
 			const mk = async () => ((await TestData.exercise(teacherId).create()) as { id: string }).id;
 			parAuteur = await mk();
 			parPublic = await mk();
 			parAutre = await mk();
+			parClasse = await mk();
+			const classe = await TestData.class(teacherId).create();
+			const { error: membre } = await service
+				.from('class_members')
+				.insert({ class_id: classe.id, student_id: studentId, status: 'active' });
+			if (membre) throw new Error(`membre impossible : ${membre.message}`);
 			const { error } = await service.from('exercise_assignments').insert([
 				{
 					exercise_id: parAuteur,
@@ -364,6 +410,13 @@ describe('lot rgpd-acces', () => {
 					exercise_id: parPublic,
 					assigned_by: teacherId,
 					assigned_to_type: 'public',
+					is_active: true
+				},
+				{
+					exercise_id: parClasse,
+					assigned_by: teacherId,
+					assigned_to_type: 'class',
+					class_id: classe.id,
 					is_active: true
 				},
 				{
@@ -398,6 +451,37 @@ describe('lot rgpd-acces', () => {
 		it('assignation posée par un autre que l’auteur : refusée', async () => {
 			const { error } = await enregistrer(parAutre);
 			expect(error?.code).toBe('42501');
+		});
+
+		it('assignation à sa classe posée par l’auteur : la réponse s’enregistre', async () => {
+			const { data, error } = await enregistrer(parClasse);
+			expect(error).toBeNull();
+			expect(data).toHaveLength(1);
+		});
+
+		it('une réponse existante à une assignation « public » ne se modifie plus', async () => {
+			const { data: ligne, error: insertion } = await service
+				.from('exercise_completions')
+				.insert({ exercise_id: parPublic, student_id: studentId })
+				.select('id')
+				.single();
+			if (insertion || !ligne) throw new Error(`complétion impossible : ${insertion?.message}`);
+			const { data, error } = await student
+				.from('exercise_completions')
+				.update({ view_count: 2 })
+				.eq('id', ligne.id)
+				.select('id');
+			expect(error).toBeNull();
+			expect(data ?? []).toHaveLength(0);
+		});
+
+		it('le prof enregistre toujours sa propre réponse', async () => {
+			const { data, error } = await teacher
+				.from('exercise_completions')
+				.insert({ exercise_id: parPublic, student_id: teacherId })
+				.select('id');
+			expect(error).toBeNull();
+			expect(data).toHaveLength(1);
 		});
 	});
 

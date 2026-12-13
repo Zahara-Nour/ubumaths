@@ -126,6 +126,8 @@ describe('approbation et statut « compte de test »', () => {
 		requireRolesMock.mockResolvedValue({ profile: { id: 'admin', role: 'admin' } });
 		const supabase = fakeClient({ is_test: false, role: 'teacher' });
 
+		// Les notifications d'après l'écriture ne sont pas simulées (500 attendu) ; le 403
+		// est levé AVANT l'update : une écriture faite prouve qu'il n'a pas eu lieu.
 		await Promise.resolve(PATCH(evenement({ status: 'approved' }, { supabase }))).catch(() => {});
 		expect(supabase.updates[0]).toMatchObject({ status: 'approved' });
 	});
