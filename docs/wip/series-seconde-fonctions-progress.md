@@ -4,11 +4,11 @@
 
 _Mis à jour le 2026-12-13, après #3942._
 
-- **État** : `db:migrate` joué par David ; 16 brouillons rangés et tagués, vérifiés en prod ; simulation de
-  publication : 16 passent le contrôle · **Prochaine action** : après la publication, fichier des séries
-  (`scripts/series/chapitres/2-notion-de-fonction.json`), simulation, essai local · **En attente de David** :
-  relecture dans `/dev/modeles?noeud=2&statut=draft` (seuls brouillons de 2de) puis `publier-lot --publier` ·
-  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : aucun.
+- **État** : 16 modèles publiés (David) ; fichier des 17 séries écrit (`scripts/series/chapitres/2-notion-de-fonction.json`),
+  simulation prod 17 prêtes, essai local vu côté prof · **Prochaine action** : commiter les ids écrits par le script,
+  PR, merge, vérification en prod · **En attente de David** : `creer-series-chapitre --publier` sur le fichier de la
+  branche (chemins absolus) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié (0 publication
+  attendue) · **Worktree / branche** : `ubumaths-wt-series-seconde-fonctions`, `data/series-seconde-fonctions-fichier`.
 
 ---
 
@@ -165,3 +165,8 @@ Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 →
   `20261213005401_questions_series_seconde_fonctions_rangement_tags.sql` : test d'intégration vert, `security-auditor`
   sans finding bloquant ; mergée (#3942) ; `migration list --linked` : seule en attente ; `db:migrate` demandé à David.
 - 2026-12-13 : `db:migrate` joué par David ; 16 modèles rangés et tagués, vérifiés en prod ; relecture demandée.
+- 2026-12-13 : lot publié par David (16/16).
+- 2026-12-13 : fichier des séries (17) ; simulation prod : 17 prêtes ; essai local (modèle « Notion de fonction
+  (essai) » `f0f0c000…`, classe Seconde Locale ; `6897aa8b`, `af6aa5ef`, `0eb2056b`, `6afa0305`, `2d014bcb` absents en
+  local, retirés de la copie) : 17 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof (iPhone) :
+  Préparation, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
