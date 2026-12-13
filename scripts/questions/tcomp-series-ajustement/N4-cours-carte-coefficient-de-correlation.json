@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > coefficient de corrélation",
+		"point": "TCOMP-322"
+	},
+	"title": "Cours : le coefficient de corrélation (carte)",
+	"description": "Carte de cours : −1 ⩽ r ⩽ 1, signe = sens de la liaison, |r| proche de 1 → ajustement affine pertinent, r proche de 0 → pas de liaison affine, corrélation n'est pas causalité",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que mesure le coefficient de corrélation $r$ ? Entre quelles valeurs est-il ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **coefficient de corrélation linéaire** $r$ mesure à quel point les points du nuage sont proches d'une droite. On le lit à la calculatrice ou au tableur.",
+					"$-1\\leqslant r\\leqslant 1$. Son **signe** est celui de la liaison : $r>0$, $y$ augmente avec $x$ ; $r<0$, $y$ diminue quand $x$ augmente.",
+					"$|r|$ **proche de 1** → points presque alignés, un ajustement affine est pertinent. $r$ **proche de 0** → pas de liaison affine.",
+					"**Corrélation n'est pas causalité** : une forte corrélation ne prouve pas que $x$ cause $y$ ; un troisième facteur peut agir sur les deux."
+				]
+			},
+			"hint": "Pense à l'alignement des points."
+		},
+		{
+			"statement": "Une forte corrélation entre $x$ et $y$ prouve-t-elle que $x$ cause $y$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **coefficient de corrélation linéaire** $r$ mesure à quel point les points du nuage sont proches d'une droite. On le lit à la calculatrice ou au tableur.",
+					"$-1\\leqslant r\\leqslant 1$. Son **signe** est celui de la liaison : $r>0$, $y$ augmente avec $x$ ; $r<0$, $y$ diminue quand $x$ augmente.",
+					"$|r|$ **proche de 1** → points presque alignés, un ajustement affine est pertinent. $r$ **proche de 0** → pas de liaison affine.",
+					"**Corrélation n'est pas causalité** : une forte corrélation ne prouve pas que $x$ cause $y$ ; un troisième facteur peut agir sur les deux."
+				]
+			},
+			"hint": "Pense à un troisième facteur."
+		}
+	],
+	"testSpecs": []
+}

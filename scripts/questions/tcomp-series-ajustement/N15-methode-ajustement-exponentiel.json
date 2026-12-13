@@ -1,0 +1,89 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > changement de variable",
+		"point": "TCOMP-323"
+	},
+	"title": "Méthode : ajustement exponentiel par z = ln y (étapes)",
+	"description": "Ranger les étapes : z = ln y, nuage (x ; z) aligné, ajustement z = ax + b, y = eᵇ·eᵃˣ, puis estimation ou seuil",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un nuage a une allure exponentielle. On veut **estimer** $y$ pour $x=12$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Calculer $z_i=\\ln y_i$ pour chaque valeur.\n- Vérifier que le nuage $\\left(x_i\\,;z_i\\right)$ est presque aligné.\n- Obtenir l'ajustement affine $z=ax+b$ à la calculatrice.\n- Revenir à $y$ : $y=\\mathrm{e}^{b}\\times\\mathrm{e}^{ax}$.\n- Calculer $y$ pour $x=12$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["$z=\\ln y$, vérification, ajustement $z=ax+b$, retour à $y$, puis estimation."]
+			},
+			"hint": "On transforme d'abord les $y_i$, on ajuste, puis on revient à $y$."
+		},
+		{
+			"statement": "Un nuage a une allure exponentielle. On veut savoir à partir de quel $x$ la valeur $y$ **dépasse** $1000$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Calculer $z_i=\\ln y_i$ pour chaque valeur.\n- Vérifier que le nuage $\\left(x_i\\,;z_i\\right)$ est presque aligné.\n- Obtenir l'ajustement affine $z=ax+b$ à la calculatrice.\n- Revenir à $y$ : $y=\\mathrm{e}^{b}\\times\\mathrm{e}^{ax}$.\n- Résoudre $\\mathrm{e}^{b}\\times\\mathrm{e}^{ax}>1000$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["$z=\\ln y$, vérification, ajustement $z=ax+b$, retour à $y$, puis inéquation."]
+			},
+			"hint": "On transforme d'abord les $y_i$, on ajuste, puis on revient à $y$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

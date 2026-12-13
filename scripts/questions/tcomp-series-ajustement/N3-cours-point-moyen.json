@@ -1,0 +1,174 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > point moyen",
+		"point": "TCOMP-320"
+	},
+	"title": "Cours : point moyen d'un nuage (choix)",
+	"description": "Choix : coordonnées de G (x̄ ; ȳ), G pas forcément dans le nuage, la droite des moindres carrés passe par G",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les coordonnées du point moyen $G$ d'un nuage de points $M_i\\left(x_i\\,;y_i\\right)$ ?\n\n```choix\n- $\\left(\\overline{x}\\,;\\overline{y}\\right)$\n- $\\left(\\overline{y}\\,;\\overline{x}\\right)$\n- celles du point du milieu du tableau\n- $\\left(x_1+\\cdots+x_n\\,;y_1+\\cdots+y_n\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$G\\left(\\overline{x}\\,;\\overline{y}\\right)$ : abscisse = moyenne des $x_i$, ordonnée = moyenne des $y_i$."
+				]
+			},
+			"hint": "$G$ a pour coordonnées les deux moyennes, dans l'ordre $(x\\,;y)$."
+		},
+		{
+			"statement": "Le point moyen $G$ est-il un point du nuage ?\n\n```choix\n- Pas forcément\n- Toujours\n- Jamais\n- Seulement si le nombre de points est impair\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$G$ peut être l'un des points (par hasard), mais en général il n'en est aucun."]
+			},
+			"hint": "Prends le nuage $(1\\,;1)$, $(3\\,;5)$ : où est $G$ ?"
+		},
+		{
+			"statement": "Par quel point passe toujours la droite des moindres carrés ?\n\n```choix\n- Le point moyen $G$\n- L'origine du repère\n- Le premier point du nuage\n- Le point le plus haut du nuage\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite des moindres carrés passe par $G\\left(\\overline{x}\\,;\\overline{y}\\right)$ : $\\overline{y}=a\\overline{x}+b$."
+				]
+			},
+			"hint": "C'est le point « au centre » du nuage."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(x̄ ; ȳ)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (ȳ ; x̄)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu du tableau",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sommes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas forcément",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : toujours",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : jamais",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n impair",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "G",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : origine",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier point",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point le plus haut",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

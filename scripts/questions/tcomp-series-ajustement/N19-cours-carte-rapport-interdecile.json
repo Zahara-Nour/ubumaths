@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > déciles et rapport interdécile",
+		"point": "TCOMP-331"
+	},
+	"title": "Cours : le rapport interdécile (carte)",
+	"description": "Carte de cours : rapport interdécile D₉/D₁, seuil des 10 % les plus aisés sur celui des 10 % les plus modestes, plus grand = plus inégal, sans unité",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le rapport interdécile d'une série ? Que mesure-t-il ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **rapport interdécile** est $\\dfrac{D_9}{D_1}$.",
+					"Pour des revenus : il dit combien de fois le seuil des $10\\,\\%$ les plus aisés dépasse le seuil des $10\\,\\%$ les plus modestes.",
+					"Plus il est **grand**, plus la répartition est **inégale**. Il n'a pas d'unité.",
+					"Exemple : $D_1=1\\,200$ € et $D_9=3\\,600$ € donnent $\\dfrac{D_9}{D_1}=3$."
+				]
+			},
+			"hint": "Un quotient de deux déciles."
+		},
+		{
+			"statement": "Deux pays ont des rapports interdéciles de $3$ et de $5$. Lequel a la répartition des revenus la plus inégale ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **rapport interdécile** est $\\dfrac{D_9}{D_1}$.",
+					"Pour des revenus : il dit combien de fois le seuil des $10\\,\\%$ les plus aisés dépasse le seuil des $10\\,\\%$ les plus modestes.",
+					"Plus il est **grand**, plus la répartition est **inégale**. Il n'a pas d'unité.",
+					"Exemple : $D_1=1\\,200$ € et $D_9=3\\,600$ € donnent $\\dfrac{D_9}{D_1}=3$."
+				]
+			},
+			"hint": "Plus le rapport est grand…"
+		}
+	],
+	"testSpecs": []
+}
