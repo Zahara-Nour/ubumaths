@@ -330,7 +330,11 @@
 </script>
 
 <!-- Question Display Component -->
-<div class={cn('question-card-wrapper mx-auto w-full', sizeClasses[size])} bind:this={cardElement}>
+<div
+	class={cn('question-card-wrapper mx-auto w-full', sizeClasses[size])}
+	bind:this={cardElement}
+	data-keyboard-zone
+>
 	<!-- Carte allégée (2026-09-30), comme le recto de la flash-card : ni titre, ni badge,
 	     ni intitulés « Énoncé » / « Votre réponse », ni encadré -->
 	<Card.Root class="h-full">
@@ -397,7 +401,8 @@
 
 						<!-- Submit Button -->
 						{#if !isSubmitted}
-							<div class="mt-4 flex justify-center">
+							<!-- Reste au-dessus du clavier de maths avec la case (E102) -->
+							<div class="mt-4 flex justify-center" data-keyboard-keep>
 								<Button onclick={handleSubmit} disabled={!canSubmit || isSubmitting} size="lg">
 									{isSubmitting ? 'Validation...' : 'Valider'}
 								</Button>
