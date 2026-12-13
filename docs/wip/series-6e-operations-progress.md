@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, erreurs prévues écrites en prod._
+_Mis à jour le 2026-12-13, fichier des séries prêt._
 
-- **État** : 14 brouillons en prod, rangés et tagués ; erreurs prévues des 35 repris écrites en prod (vérifié) ·
-  **Prochaine action** : après la relecture, `publier-lot` (simulation, puis David), fichier des séries
-  `scripts/series/chapitres/6-operations-sur-les-decimaux.json` (§ 5 du skill) · **En attente de David** :
-  relecture des 14 brouillons (`/dev/modeles?noeud=6&statut=draft`) · **Pièges en cours** : 0 chapitre de classe lié (aucune publication tant
-  qu'une classe n'est pas liée) · **Worktree / branche** : aucun (les deux retirés par `pr:merger`) ; journal sur `main`.
+- **État** : 14 modèles publiés ; fichier des 20 séries prêt sur `feat/series-6e-operations-fichier` (simulation
+  prod 0 refus, essai local vu) · **Prochaine action** : vérifier en prod (20 séries, rattachements, notions), commiter
+  le fichier avec ses ids, PR, merge, cocher le chapitre dans `sixieme-progress.md`, archiver le journal · **En
+  attente de David** : `creer-series-chapitre.ts --publier` sur le fichier du worktree (chemins absolus) · **Pièges
+  en cours** : 0 chapitre de classe lié (aucune publication tant
+  qu'une classe n'est pas liée) · **Worktree / branche** : `../ubumaths-wt-series-6e-operations-fichier` (`feat/series-6e-operations-fichier`).
 
 ---
 
@@ -255,6 +256,23 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) 
 - Vérifié en prod : 35 modèles toujours publiés, 93 cases, **222** erreurs prévues (195 ajoutées + 27 d'avant) ;
   3 cases sans erreur, les 3 cases à choix (e3d87166 v1, 4aa51892 v1 et v3).
 
+## Publication (2026-12-13)
+
+- David : « je valide » (relecture des 14 brouillons). `publier-lot.ts` en simulation : 14 passent le contrôle ;
+  `garde-niveaux-tags.ts` : aucun niveau manquant. David a lancé `--publier` : 14/14 publiés (statut relu).
+
+## Fichier des séries (2026-12-13)
+
+- Worktree `../ubumaths-wt-series-6e-operations-fichier`, branche `feat/series-6e-operations-fichier` (poussée).
+  Générateur `questions/series-6e-operations-fichier.py` (composition + ids des 48 existants lus en prod ; 14 neufs
+  lus dans `scripts/questions/6e-series-operations/`) → `scripts/series/chapitres/6-operations-sur-les-decimaux.json` :
+  19 séries + 1 de Préparation, 132 questions ; `niveauxAcceptes: []`, `niveauxPreparation: ["CM2"]`.
+- Simulation contre la prod : 20 prêtes, 0 refus, 0 chapitre lié.
+- Essai local (copie dans le scratchpad) : modèle « Opérations sur les décimaux 6e (essai) » `6de20000…0001` lié à un
+  chapitre de la classe locale « NOELIE » (6e), section « Préparation » du modèle propagée par trigger ; 21 brouillons
+  locaux publiés (SQL, base locale) ; 20 enregistrées, rattachées, publiées ; relance = 0 écriture ; `pnpm voir
+--compte prof` : Préparation en tête, quatre parties, groupes, bilans en fin de partie, 0 erreur de console.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 48 modèles exportés et lus ; composition et page publiées.
@@ -263,3 +281,4 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues des 35 modèles repris) 
 - 2026-12-13 : brouillons créés en prod par David ; migration de rangement, test rouge/vert, audit sans bloquant ; #3998 mergée.
 - 2026-12-13 : erreurs prévues des 35 repris écrites (195), PR #3997 mergée ; `db:migrate` passé, rangement vérifié en prod.
 - 2026-12-13 : erreurs prévues écrites en prod par David et vérifiées (35 modèles, 222 erreurs).
+- 2026-12-13 : 14 modèles publiés par David ; fichier des séries généré, simulation prod 0 refus, essai local vu ; écriture en prod demandée à David.
