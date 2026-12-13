@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, fichier des séries prêt._
+_Mis à jour le 2026-12-13, chantier clos._
 
-- **État** : 18 modèles publiés et rangés ; fichier `scripts/series/chapitres/1_SPE-produit-scalaire.json` simulé
-  (prod) et essayé (local) · **Prochaine action** : vérifier en prod après l'écriture, commiter les ids, PR, merge,
-  clore · **En attente de David** : l'écriture en prod (commande ci-dessous) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-series-1spe-produit-scalaire-fichier`,
-  `data/series-1spe-produit-scalaire-fichier`.
+- **État** : 27 séries écrites en prod et rattachées au modèle de chapitre ; chantier clos, journal archivé ·
+  **Prochaine action** : aucune (suite de l'année : `docs/wip/premiere-spe-progress.md`, ch. 8) · **En attente de
+  David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés au merge.
 
 ---
 
@@ -53,7 +51,7 @@ orthonormée), 3e (dbd5debf, 57c73be1 trigonométrie du triangle rectangle), 4e 
 ## Découpage et composition (validations 1 et 2 réunies)
 
 Page à cocher par série : https://claude.ai/artifact/1zAkiy2cXxHcuXkAG8BQPz (capacité `db`). Données :
-[`questions/series-1spe-produit-scalaire-composition.py`](questions/series-1spe-produit-scalaire-composition.py).
+[`questions/series-1spe-produit-scalaire-composition.py`](../../wip/questions/series-1spe-produit-scalaire-composition.py).
 **25 séries en trois parties + 2 de Préparation ; 18 modèles à écrire** (7 cartes, 4 Cours à choix, 5 Méthodes dont
 2 étapes à ranger, 2 Problèmes).
 
@@ -236,3 +234,7 @@ loin » ; Préparation de 2de, 3e, 4e).
   groupes, bilans en fin de partie, 0 erreur de console. Piège : le lien modèle → chapitre doit précéder le
   `source_id` de la section « Préparation » (trigger `modele_lien_garde`).
 - **Commande pour David** : `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-produit-scalaire-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-produit-scalaire-fichier/scripts/series/chapitres/1_SPE-produit-scalaire.json --publier`
+- 2026-12-13 : écriture en prod par David : 27 enregistrées, 27 rattachées, 0 publication (0 chapitre lié), ids et
+  `base` écrits dans le fichier. Vérifié en prod (lecture seule) : 27 séries, 27 rattachements au modèle dont 2 dans
+  la section « Préparation », 0 série typée sans notion ni partie, 0 dans un chapitre de classe. Chantier clos,
+  journal archivé.

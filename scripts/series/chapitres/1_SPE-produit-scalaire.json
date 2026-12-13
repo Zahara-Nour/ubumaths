@@ -5,8 +5,10 @@
 	},
 	"grade": "1_SPE",
 	"niveauxPreparation": ["2", "3", "4"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "a2522092-c53b-418b-8102-ccf03892225f",
 			"title": "1ère Spé · Projection et cosinus · Cours",
 			"series_type": "course",
 			"notion": "expressions du produit scalaire",
@@ -43,6 +45,7 @@
 			]
 		},
 		{
+			"id": "0d8b9d14-1051-4b6e-8c1a-e48e49230492",
 			"title": "1ère Spé · Projection et cosinus · Applications",
 			"series_type": "applications",
 			"notion": "expressions du produit scalaire",
@@ -84,6 +87,7 @@
 			]
 		},
 		{
+			"id": "0e51eb41-374f-4034-85cb-5d2d36926725",
 			"title": "1ère Spé · Coordonnées en base orthonormée · Cours",
 			"series_type": "course",
 			"notion": "expressions du produit scalaire",
@@ -121,6 +125,7 @@
 			]
 		},
 		{
+			"id": "6db1e7dc-f158-423c-b1e4-37b3e10857a1",
 			"title": "1ère Spé · Coordonnées en base orthonormée · Applications",
 			"series_type": "applications",
 			"notion": "expressions du produit scalaire",
@@ -152,6 +157,7 @@
 			]
 		},
 		{
+			"id": "0f403ebd-5d56-4ca6-95e0-bd9fc131364a",
 			"title": "1ère Spé · Bilinéarité et symétrie · Cours",
 			"series_type": "course",
 			"notion": "propriétés",
@@ -182,6 +188,7 @@
 			]
 		},
 		{
+			"id": "6479a5ab-0e65-4fb4-9160-55bf975b00a1",
 			"title": "1ère Spé · Bilinéarité et symétrie · Applications",
 			"series_type": "applications",
 			"notion": "propriétés",
@@ -206,6 +213,7 @@
 			]
 		},
 		{
+			"id": "b8e56fc3-98f5-4bc3-a154-4e058bbc139e",
 			"title": "1ère Spé · Orthogonalité · Cours",
 			"series_type": "course",
 			"notion": "propriétés",
@@ -235,6 +243,7 @@
 			]
 		},
 		{
+			"id": "1fe127dc-336b-49d7-9408-b7dffa7f4495",
 			"title": "1ère Spé · Orthogonalité · Méthodes",
 			"series_type": "methods",
 			"notion": "propriétés",
@@ -258,6 +267,7 @@
 			]
 		},
 		{
+			"id": "a710bb5d-ed4f-43e0-9f3f-1a470a5e87e7",
 			"title": "1ère Spé · Orthogonalité · Applications",
 			"series_type": "applications",
 			"notion": "propriétés",
@@ -281,6 +291,7 @@
 			]
 		},
 		{
+			"id": "27921f82-ed64-4c3c-96a6-0083c00b1415",
 			"title": "1ère Spé · Calculer un produit scalaire · Bilan",
 			"series_type": "review",
 			"notion": "Produit scalaire",
@@ -407,6 +418,7 @@
 			]
 		},
 		{
+			"id": "068c43e2-aab8-49f3-9250-65ebea21d79f",
 			"title": "1ère Spé · Carré scalaire et normes · Cours",
 			"series_type": "course",
 			"notion": "angles et longueurs",
@@ -444,6 +456,7 @@
 			]
 		},
 		{
+			"id": "43e9b3db-4e0b-4979-983f-1e70c7dbac21",
 			"title": "1ère Spé · Carré scalaire et normes · Applications",
 			"series_type": "applications",
 			"notion": "angles et longueurs",
@@ -487,6 +500,7 @@
 			]
 		},
 		{
+			"id": "c89a88c5-91c4-409c-a88e-1921cf750ead",
 			"title": "1ère Spé · Choisir la méthode de calcul · Méthodes",
 			"series_type": "methods",
 			"notion": "expressions du produit scalaire",
@@ -504,6 +518,7 @@
 			]
 		},
 		{
+			"id": "265f7f39-38d9-4ae1-b01f-c131cddb505b",
 			"title": "1ère Spé · Choisir la méthode de calcul · Applications",
 			"series_type": "applications",
 			"notion": "expressions du produit scalaire",
@@ -521,6 +536,7 @@
 			]
 		},
 		{
+			"id": "ed22a5c8-a03f-4a44-91c9-9d9bff4e92aa",
 			"title": "1ère Spé · Al-Kashi et calcul d'angles · Cours",
 			"series_type": "course",
 			"notion": "angles et longueurs",
@@ -551,6 +567,7 @@
 			]
 		},
 		{
+			"id": "4c3ee1cd-f3dc-4b58-b448-82182ec55fff",
 			"title": "1ère Spé · Al-Kashi et calcul d'angles · Méthodes",
 			"series_type": "methods",
 			"notion": "angles et longueurs",
@@ -574,6 +591,7 @@
 			]
 		},
 		{
+			"id": "5dfb461b-e845-4631-a266-5ad87bb929d2",
 			"title": "1ère Spé · Al-Kashi et calcul d'angles · Applications",
 			"series_type": "applications",
 			"notion": "angles et longueurs",
@@ -609,6 +627,7 @@
 			]
 		},
 		{
+			"id": "22e7692e-081e-4496-aed5-a167ae9a369a",
 			"title": "1ère Spé · Al-Kashi et calcul d'angles · Démonstrations",
 			"series_type": "proofs",
 			"notion": "angles et longueurs",
@@ -626,6 +645,7 @@
 			]
 		},
 		{
+			"id": "d4516d42-d787-4b8d-abd3-7d0bd0cfbbf0",
 			"title": "1ère Spé · Angles et longueurs · Bilan",
 			"series_type": "review",
 			"notion": "Produit scalaire",
@@ -715,6 +735,7 @@
 			]
 		},
 		{
+			"id": "6d2540ae-313d-467a-8142-75d5d68f54ef",
 			"title": "1ère Spé · Lieux de points · Cours",
 			"series_type": "course",
 			"notion": "lieux de points",
@@ -738,6 +759,7 @@
 			]
 		},
 		{
+			"id": "c69bec9e-6fac-4a21-80d9-118c20ebc080",
 			"title": "1ère Spé · Lieux de points · Applications",
 			"series_type": "applications",
 			"notion": "lieux de points",
@@ -761,6 +783,7 @@
 			]
 		},
 		{
+			"id": "c2e9f92c-0406-4871-8fe0-488127316a79",
 			"title": "1ère Spé · Lieux de points · Démonstrations",
 			"series_type": "proofs",
 			"notion": "lieux de points",
@@ -778,6 +801,7 @@
 			]
 		},
 		{
+			"id": "266f3a9c-d121-4652-a751-9bf13821256d",
 			"title": "1ère Spé · Problèmes géométriques · Problèmes",
 			"series_type": "problems",
 			"notion": "Produit scalaire",
@@ -813,6 +837,7 @@
 			]
 		},
 		{
+			"id": "349d830b-8cdf-43ea-b1d7-a87bd4ca2dd0",
 			"title": "1ère Spé · Lieux de points et problèmes · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Produit scalaire",
@@ -842,6 +867,7 @@
 			]
 		},
 		{
+			"id": "685f6af8-c506-460c-834c-c5d77d9f71ac",
 			"title": "1ère Spé · Lieux de points et problèmes · Bilan",
 			"series_type": "review",
 			"notion": "Produit scalaire",
@@ -890,6 +916,7 @@
 			]
 		},
 		{
+			"id": "3a548747-202f-4e8e-b8ee-015fce2d9841",
 			"title": "1ère Spé · Préparation · Vecteurs et distances dans un repère orthonormé",
 			"section": "Préparation",
 			"items": [
@@ -922,6 +949,7 @@
 			]
 		},
 		{
+			"id": "5c7dbb81-ca97-4ece-b5c0-8390c93c4dba",
 			"title": "1ère Spé · Préparation · Cosinus et Pythagore dans un triangle rectangle",
 			"section": "Préparation",
 			"items": [
