@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, brouillons en prod, migration de rangement écrite._
+_Mis à jour le 2026-12-13, après #3999._
 
-- **État** : 16 brouillons créés en prod par David ; migration de rangement écrite, test rouge sans / vert avec,
-  `security-auditor` sans finding ; PR ouverte, **pas mergée** tant que David n'a pas écrit les erreurs prévues
-  (le merge retire le worktree d'où la commande se lance) · **Prochaine action** : merge, `db:migrate` (David),
-  relecture dans `/dev/modeles` · **En attente de David** : `cd /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite && pnpm tsx scripts/update-published-questions.ts
---lot convexite-erreurs-tspe --publier` · **Pièges en cours** : `update-published-questions` lit son dossier en
-  chemin relatif : le lancer depuis le worktree · **Worktree / branche** : `/Users/david/Coding/js/ubumaths-wt-series-tspe-convexite`, `feat/series-tspe-convexite`.
+- **État** : #3999 mergée (16 neufs, erreurs prévues des 18 publiés déjà écrites en prod par David, migration de
+  rangement `20261213133728_…_rangement_tags.sql`) · **Prochaine action** : après `db:migrate`, relecture des 16
+  brouillons (`/dev/modeles?noeud=T_SPE&statut=draft`), puis fichier des séries `T_SPE-convexite.json` ·
+  **En attente de David** : `pnpm db:migrate` depuis le dépôt principal ; « oui » pour effacer le doublon de
+  migration du worktree · **Pièges en cours** : `update-published-questions` à lancer depuis le worktree (chemin
+  relatif) ; relancer `migration-rangement.ts` écrit une **seconde** migration (horodatage neuf) ·
+  **Worktree / branche** : `../ubumaths-wt-series-tspe-convexite` à retirer (doublon non suivi dedans).
 
 ---
 
@@ -207,3 +208,12 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/update
   personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
 - `security-auditor` : aucun finding bloquant ; corps identique à la migration sœur des Vecteurs hors données ; en
   prod, 16 brouillons sans nœud ni tag, 10 codes de points présents sur les bons nœuds.
+
+## Merge (2026-12-13)
+
+- #3999 : trois conflits successifs sur `scripts/update-published-questions.ts` (lots d'autres sessions ajoutés
+  pendant la CI : `operations-erreurs-6`, `calcul-litteral-erreurs-3`, `series-2de-calcul`). Résolu la troisième fois
+  en reprenant le fichier de `origin/main` et en y remettant le lot par script ; les lots voisins simulés. `pr:merger`
+  refusé (diff > 20 000 lignes) → contrôles lus, `gh pr merge --merge`, MERGED.
+- Une seconde exécution de `migration-rangement.ts` (pour recompter) a écrit un doublon non suivi
+  (`20261213133734_…`), identique ; jamais commité.

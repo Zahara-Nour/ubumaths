@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-13, après #4005._
 
-- **État** : les 5 étapes du plan de l'ADR 0007 sont faites ; #4005 (renommage) mergée : l'entrée du moteur pédagogique est `rewrite(node, { toward })` (`reduced`, `expanded`, `factored`, `cleanest`), le moteur bas niveau `rewriteToFixpoint` (§ 3.12) · **Prochaine action** : décider avec David de la suite : retrait de `simplify()` (3 usages : calcul de nombres, bouton « Simplifier pour … » ×2), restes du § 2.4 (écritures de `développer`, conventions d'échec des évaluateurs, `tidy` dans `evaluate`), § 2.5 (217 mises au propre de la dérivation) ; ou clore le chantier · **En attente de David** : ce choix · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif (`.simplifier ln(2·(−3))`) ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) · **Worktree / branche** : aucun
+- **État** : les 5 étapes du plan de l'ADR 0007 sont faites (#4005, renommage `rewrite(node, { toward })`, § 3.12) ; suite décidée (§ 3.13) · **Prochaine action** : MESURE sans code (§ 3.13) : rejouer le relevé du § 3.1 (6 068 entrées) avec le repli de `.simplifier` privé de `simplify()`, montrer à David ce qui change à l'écran, puis PR 4 ou trous → `outils-manquants.md` ; ensuite clôture · **En attente de David** : rien (la mesure d'abord) · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe un facteur négatif (`.simplifier ln(2·(−3))`) ; Taylor de `√(ax)` en 1 moins réduit (§ 3.10) · **Worktree / branche** : aucun (à créer pour la mesure : sonde provisoire, jamais commitée)
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -191,8 +191,15 @@ Découpage proposé : **une PR** `refactor/fusion-moteurs-rewrite` : moteur bas 
 - Revue Opus : aucun changement de comportement ni masquage ; 6 remarques de commentaire et de doc, corrigées (`'auto'` restant dans `questions.md`, phrase mélangée du README, clé `intent` du schéma dans `expand-explained.ts`, élisions, paramètre de `selectRulesForIntent`).
 - Pas fait (hors périmètre, Q-E) : retrait de `simplify()` ; noms internes `selectRulesForIntent`, `intent-rules.ts`.
 
+### 3.13 Suite décidée (2026-12-13, « je valide »)
+
+- **Retrait de `simplify()`** (3 usages : `number-calculation.ts` `engineAnswer`, le bouton « Simplifier pour … » dans `under-condition.ts` `simplifyWithCondition` et `conduite/line.ts`) : **mesurer d'abord, sans code** — relevé du § 3.1 rejoué sans `simplify()`, changements à l'écran montrés à David avant toute PR. Peu de changements, tous dans des familles connues → PR 4 puis clôture ; trous du moteur pédagogique → `outils-manquants.md`, `simplify()` gardé en repli, chantier clos avec ce point ouvert écrit.
+- **Restes hors chantier** : écritures de `développer` (`(x+1)/π`, `√8(x+1)`, ordre des exponentielles) → registre des écarts seulement sur cas réel ; conventions d'échec des évaluateurs (lot 6c) et `tidy` dans `evaluate` → futurs chantiers (`archives.md`) ; 217 mises au propre de la dérivation → étude Rust/WASM.
+- **Clôture** : versement (le README mathAST porte déjà l'essentiel), journal archivé, restes rangés dans `archives.md` § Futurs chantiers.
+
 ## Historique
 
+- **2026-12-13** — Suite décidée : mesure du retrait de `simplify()`, puis clôture ; restes sortis du chantier (§ 3.13).
 - **2026-12-13** — #4005 mergée (PR 3, renommage).
 - **2026-12-13** — PR 3 : renommage `rewrite(node, { toward })`, revue Opus (§ 3.12).
 - **2026-12-13** — Phase 0 du renommage (§ 3.11) : relevé, prod lue (aucune intention stockée), questions Q-C, Q-D, Q-E.
