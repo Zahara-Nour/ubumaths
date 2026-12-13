@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3933._
+_Mis à jour le 2026-12-13, migration appliquée._
 
-- **État** : 16 brouillons en prod ; migration de rangement mergée (#3933), **pas encore appliquée** · **Prochaine
-  action** : après `db:migrate`, vérifier en prod (16 rangés, 16 tagués, brouillons) et `publier-lot` en simulation ;
-  puis relecture par David, publication par David, fichier des séries (`T_SPE-limites-de-fonctions.json`, nouveau
-  worktree) · **En attente de David** : `pnpm db:migrate` (elle passe aussi `20261213001602`, rangement de la
-  trigonométrie de 1re spé, autre chantier mergé) ; relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` ·
-  **Pièges en cours** : D1 tagué TSPE-403 · **Worktree / branche** : retirés au merge.
+- **État** : 16 brouillons en prod, rangés et tagués (`db:migrate` par David) ; `publier-lot` en simulation : 16
+  passent · **Prochaine action** : après la relecture validée par David, sa publication (`publier-lot --publier`),
+  puis le fichier des séries (`scripts/series/chapitres/T_SPE-limites-de-fonctions.json`, nouveau worktree) · **En
+  attente de David** : relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` · **Pièges en cours** : D1 tagué
+  TSPE-403 · **Worktree / branche** : aucun.
 
 ---
 
@@ -172,3 +171,5 @@ I1, I2 (6 ; la composition disait 7 : l'écart vient de ce que D et E n'ont qu'u
 - `security-auditor` : aucun finding bloquant (aucune policy, aucun grant, seuls les 16 ids, corps identique à la
   migration sœur du Dénombrement, rollback juste ; en prod, les 16 sont en brouillon sans nœud ni tag).
 - PR #3933 mergée (CI verte).
+- `db:migrate` par David (2026-12-13) : notre migration et celle de la trigonométrie de 1re spé (autre chantier).
+  Vérifié en prod : 16 modèles, 16 rangés, 16 tagués, 16 en brouillon. `publier-lot` en simulation : 16 passent.
