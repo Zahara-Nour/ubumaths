@@ -1,0 +1,163 @@
+# Chantier `series-6e-decimaux` — séries « Je vérifie que j'ai compris », Nombres décimaux (6e)
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-13, composition validée, phase 0 proposée._
+
+- **État** : composition validée par David (3 × oui) ; phase 0 du lot proposée · **Prochaine action** : après la
+  validation de la phase 0, écrire le lot (worktree `feat/series-6e-decimaux`) · **En attente de David** :
+  validation de la phase 0 (20 modèles) · **Pièges en cours** : 0 chapitre de classe lié (les séries se diffuseront
+  au premier lien) ; 0ce253ea a des graduations à 15 px sur téléphone (alerte de la page à cocher) · **Worktree /
+  branche** : `../ubumaths-wt-series-6e-decimaux`, `feat/series-6e-decimaux` (journal commité sur la branche :
+  `main` partagé bloqué par d'autres sessions le 2026-12-13 ; copies non suivies dans le dépôt principal à retirer).
+
+---
+
+## Chapitre (prod, lecture seule, 2026-12-13)
+
+- Modèle de chapitre **« Écrire plus précis que l'unité : les nombres décimaux »**,
+  `43097a09-d04c-47d1-b52d-becd26386393`, grades `6`, `draft`. Chapitres de classe liés : **0**. Aucune série
+  rattachée. Nom court du niveau : « 6e ».
+- 11 points reliés : 6-101, 6-102, 6-103, 6-104, 6-107, 6-108, 6-109, 6-110, 6-111, 6-113, 6-202.
+- Arbre (branche Nombres et calculs) : « Décimaux : numération » (décomposition, droite graduée, ordre, arrondis et
+  ordres de grandeur, encadrement) ; 6-101 et 6-103 sont sous « Entiers : numération » (décomposition, écritures).
+
+## Inventaire (prod, publiés, 2026-12-13)
+
+20 modèles de 6e publiés sur les 11 points (chacun au moins un), lus variation par variation, plus les voisins de
+CM2 (lus pour la Préparation) : 6-101 → `d9c8ff67`, `4d825d44`, `9e3a862a`, `4bcbbaae`, `b7d28fdd`, `8166ccbf`,
+`67954fbb`, `e831225e` ; 6-102 → `2c5bae8f`, `111ba9c5` ; 6-103 → `8d7edbde` (+ `e76ab26f`, CM2/6) ; 6-104 →
+`d7781eed` ; 6-107 → `0ce253ea` ; 6-108 → `6dba93c8`, `8adac6d1` ; 6-109 → `a1b46489` ; 6-110 → `92db5823` ;
+6-111 → `e75cb1a3` ; 6-113 → `030e3554` ; 6-202 → `2e982062`. **Aucun Cours, aucune Méthode, aucun Problème en
+contexte.** Aucun brouillon de 6e ou CM2 en cours sur ces nœuds.
+
+## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
+
+Données : [`questions/series-6e-decimaux-composition.py`](questions/series-6e-decimaux-composition.py) (17 séries
+
+- 1 de Préparation, modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher, découpage,
+  questions, composition par série et 25 fiches : https://claude.ai/artifact/2ePWhrbM2CLDEyXTYoVWNG (capacité `db`).
+
+| Partie                         | Groupes (rangement)                                                                                                                                                      | Séries | À écrire |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ | -------- |
+| 1. Écrire les nombres          | Chiffres et rangs (Décimaux : numération) C M A · Lire et écrire les nombres (Entiers : numération) M A · Bilan (15, Nombres et calculs)                                 | 6      | 7        |
+| 2. Repérer, comparer, arrondir | Demi-droite graduée (droite graduée) C M A · Comparer et ranger (ordre) C M A P · Arrondir et encadrer (Décimaux : numération) C M A · Bilan (18, Décimaux : numération) | 11     | 13       |
+| Préparation                    | Les nombres décimaux du CM2 : `25b269de` ×2, `bc2cc245`, `4a2edffb`, `fdf0418e`, `e28629a0`                                                                              | 1      | 0        |
+
+18 séries, **20 modèles à écrire** (`grades: ['6']`) : 5 cartes (rangs, nombre décimal, demi-droite graduée,
+comparer, arrondir et encadrer), 4 vrai/faux, 10 Méthodes (nombre de / chiffre des, décimal ?, écrire en chiffres,
+classe vide, petit intervalle, zoom, comparer en étapes, quel raisonnement, quel chiffre regarder, intercaler),
+1 Problème (classer en contexte). Ni Démonstrations ni Algorithmes (rien au BO ; pensée informatique au ch. 2),
+pas de « Pour aller plus loin ».
+
+### Questions posées à David
+
+1. Découpage et composition : oui ? Recommandation : oui.
+2. Préparation « Les nombres décimaux du CM2 », `niveauxPreparation: ["CM2"]` ? Recommandation : oui.
+3. Série de Problèmes « Comparer et ranger » (P1, 3 questions en contexte) ? Recommandation : oui ; sinon P1 va
+   dans les Applications.
+
+### Réponse de David (2026-12-13)
+
+« Je valide », en réponse au message qui reprenait la composition et les trois recommandations : composition
+validée ; **2. oui** (Préparation « Les nombres décimaux du CM2 », `niveauxPreparation: ["CM2"]`) ; **3. oui**
+(série de Problèmes « Comparer et ranger », P1).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-13)
+
+20 modèles neufs, en brouillon, `grades: ['6']`, un point de 6e par modèle. Formes : **Cours** = 5 cartes à
+retourner (`courseCard`, chacune un modèle à part, non évaluable) et 4 vrai/faux ; **Méthodes** = choix **simple**
+de la démarche, sans calcul, ou étapes à ranger ; **Problème** = choix ou rangement en contexte. Chaque variation a
+un coup de pouce ; chaque case, ses erreurs prévues. Titres distincts des modèles de la prod. Question d'accès :
+personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof). Rangement = nœud du point : 6-101 →
+« décomposition » (Entiers : numération) ; 6-102 → « décomposition » (Décimaux : numération) ; 6-103 →
+« écritures » ; 6-104 → « Décimaux : numération » ; 6-107, 6-108 → « droite graduée » ; 6-109, 6-110 → « ordre » ;
+6-111 → « arrondis et ordres de grandeur » ; 6-202 → « encadrement ».
+
+**A. Chiffres et rangs · Cours**
+
+1. C1 Carte « Les rangs » : tableau du millier au millième ; 1 unité = 10 dixièmes = 100 centièmes = 1 000
+   millièmes ; chaque rang vaut 10 fois celui de droite. (6-102)
+2. C2 Carte « Nombre décimal » : s'écrit avec une fraction décimale (347/100) ou avec une virgule (3,47) ; partie
+   entière, partie décimale ; un entier est un décimal. (6-104)
+3. C3 Vrai ou faux, 4 var. : « dans 3,52, le chiffre des centièmes est 5 » (faux) ; « 4,70 = 4,7 » (vrai) ;
+   « 0,3 = 3/100 » (faux) ; « 4,07 = 4,7 » (faux), nombres tirés. ×3 (6-101)
+
+**B. Chiffres et rangs · Méthodes**
+
+1. M1 « Nombre de dizaines de 4 567,8 : que faire ? » choix simple : garder tous les chiffres jusqu'à ce rang (456)
+   (pièges : lire le seul chiffre de ce rang ; compter les chiffres ; arrondir) ; 2 var. (entier : dizaines,
+   centaines ; décimal : dixièmes de 3,47 → 34). ×2 (6-101)
+2. M3 « 7/20 est-il décimal : que chercher ? » choix simple : une fraction égale de dénominateur 10, 100 ou 1 000
+   (pièges : le numérateur est-il pair ; 20 est-il un multiple de 10 ; la division tombe-t-elle juste sur un
+   entier) ; 2 var. (7/20, 3/25). ×1 (6-104)
+
+**C. Lire et écrire les nombres · Méthodes**
+
+1. M2 Écrire en chiffres « trois mille quarante et une unités et cinq centièmes » : 4 étapes à ranger (couper au
+   mot « mille » ; écrire la classe des mille ; écrire la classe des unités sur trois chiffres, 041 ; écrire la
+   partie décimale au bon rang, 05). ×1 (6-101)
+2. M5 « 3 milliards 40 millions : que faire de la classe des mille, vide ? » choix simple : l'écrire 000 (pièges :
+   la sauter ; écrire un seul 0) ; 2 var. (classe des mille vide, classe des millions vide). ×1 (6-103)
+
+**D. Demi-droite graduée · Cours**
+
+1. C5 Carte « Demi-droite graduée » : origine 0, une unité reportée régulièrement, abscisse d'un point ; plus un
+   point est à droite, plus son abscisse est grande. (6-108)
+2. C6 Vrai ou faux, 3 var. : « plus un point est à droite, plus son abscisse est grande » (vrai) ; « un petit
+   intervalle vaut toujours 0,1 » (faux) ; « une unité partagée en 10 donne des intervalles de 0,1 » (vrai). ×2
+   (6-108)
+
+**E. Demi-droite graduée · Méthodes**
+
+1. M6 « Que vaut un petit intervalle ? » choix simple, droite dessinée sans réponse demandée : l'écart entre deux
+   nombres écrits divisé par le nombre d'intervalles (pièges : divisé par le nombre de traits ; toujours 0,1 ;
+   l'écart lui-même) ; 2 var. (écart 1 en 5, écart 0,1 en 10). ×2 (6-108)
+2. M7 « Placer 3,47 sur une droite graduée au dixième : que faire ? » choix simple : zoomer entre 3,4 et 3,5 et
+   partager en 10 (pièges : le placer sur 3,4 ; sur 3,5 ; au milieu de 3 et 4). ×1 (6-107)
+
+**F. Comparer et ranger · Cours**
+
+1. C7 Carte « Comparer deux décimaux » : parties entières d'abord, puis rang par rang depuis les dixièmes ; des
+   zéros ajoutés à droite ne changent rien (2,5 = 2,50). (6-109)
+2. C8 Vrai ou faux, 3 var. : « 3,15 > 3,9 car 15 > 9 » (faux) ; « 2,5 = 2,50 » (vrai) ; « le nombre qui a le plus
+   de chiffres est le plus grand » (faux, contre-exemple tiré). ×2 (6-109)
+
+**G. Comparer et ranger · Méthodes**
+
+1. M8 Comparer 12,307 et 12,31 : 4 étapes à ranger (parties entières égales ; dixièmes égaux ; centièmes 0 < 1 ;
+   donc 12,307 < 12,31), nombres tirés. ×1 (6-109)
+2. M9 « 4,7 ou 4,25 : quel raisonnement est juste ? » choix simple : 7 dixièmes > 2 dixièmes, donc 4,7 > 4,25
+   (pièges : 25 > 7 donc 4,25 > 4,7 ; 4,25 a plus de chiffres ; on ne peut pas comparer) ; 2 var. ×2 (6-109)
+
+**H. Comparer et ranger · Problèmes**
+
+1. P1 Classer en contexte, 3 var. : sauts en longueur (4,08 m, 4,8 m, 4,75 m) — qui gagne ? (choix) ; temps d'une
+   course (12,35 s, 12,4 s, 12,305 s) — ranger du premier au dernier (ranger) ; prix au kilo — le moins cher ?
+   (choix). ×3 (6-110)
+
+**I. Arrondir et encadrer · Cours**
+
+1. C9 Carte « Arrondir et encadrer » : encadrer au dixième (3,4 < 3,47 < 3,5) ; l'arrondi est la borne la plus
+   proche ; chiffre suivant 5 ou plus → borne du dessus ; entre deux décimaux, on peut toujours en intercaler un.
+   (6-111)
+2. C10 Vrai ou faux, 3 var. : « l'arrondi au dixième de 5,96 est 5,10 » (faux, 6,0) ; « entre 3,4 et 3,5 il n'y a
+   aucun nombre » (faux) ; « 3,4 < 3,47 < 3,5 est un encadrement au dixième » (vrai). ×3 (6-111, le point de la
+   carte : les trois points du groupe se touchent, un seul par modèle)
+
+**J. Arrondir et encadrer · Méthodes**
+
+1. M10 « Pour arrondir 12,347 au dixième, quel chiffre regarder ? » choix simple : celui du rang juste après, les
+   centièmes (pièges : celui du rang demandé ; le dernier chiffre ; le chiffre des unités) ; 3 var. (unité, dixième,
+   centième). ×2 (6-111)
+2. M11 « Intercaler un nombre entre 3,4 et 3,5 : que faire ? » choix simple : les écrire 3,40 et 3,50, puis prendre
+   un nombre entre (pièges : « impossible, ils se suivent » ; ajouter 1 au dernier chiffre) ; 2 var. ×1 (6-202)
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → C3, M1, M3, M2, M5 ; partie 2 → C6,
+M6, M7, C8, M8, M9, P1, C10, M10, M11.
+
+## Journal
+
+- 2026-12-13 : chapitre retrouvé, 11 points, 32 modèles exportés et lus variation par variation ; composition et
+  page à cocher publiées.
+- 2026-12-13 : composition validée par David ; phase 0 du lot proposée.
