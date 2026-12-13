@@ -168,4 +168,6 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 
 - 2026-12-13 : chapitre 1 (fractions) fait : 14 séries (12 du bloc + 2 de Préparation), `scripts/series/chapitres/3-fractions.json`, #3930 ; journal archivé (`docs/archive/wip/series-3e-fractions-progress.md`).
 - 2026-12-13 : chapitre 2 (puissances) fait : 15 séries (13 du bloc + 2 de Préparation), 18 modèles neufs, `scripts/series/chapitres/3-puissances.json` ; journal archivé (`docs/archive/wip/series-3e-puissances-progress.md`).
+- À faire au chapitre 10 (fonctions affines) : déplacer `b213f446` (« Représenter graphiquement une fonction affine »),
+  rangé sous 3-039, sous le point des fonctions affines (validé par David le 2026-12-13, chantier `series-3e-fonctions`).
 - 2026-12-13 : chapitre 4 (développer et factoriser) fait : 21 séries (18 du bloc + 3 de Préparation), 21 modèles neufs, 10 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-calcul-litteral.json` ; journal archivé (`docs/archive/wip/series-3e-calcul-litteral-progress.md`).
