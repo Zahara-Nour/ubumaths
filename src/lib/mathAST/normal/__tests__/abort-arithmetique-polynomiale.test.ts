@@ -1,7 +1,7 @@
 /**
  * Le signal d'interruption doit atteindre l'arithmétique polynomiale.
  *
- * `makeAbortChecker` existe depuis longtemps, le moteur pédagogique l’installe, et
+ * `makeAbortChecker` existe depuis longtemps, `rewriteToFixpoint`, `normalize` et l’intégration l’installent, et
  * `pattern/match.ts` le consulte. Mais `polynomial.ts` ne le lisait nulle part,
  * et `areEquivalent` ne l'installait pas : un `timeoutMs` ne bornait donc RIEN
  * sur le chemin qui coûte le plus cher, le développement d'une puissance de

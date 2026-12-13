@@ -703,9 +703,9 @@ function* combinations<T>(arr: readonly T[], k: number): Generator<T[]> {
 	// rewriteToFixpoint() or another entry point via withActiveAbortChecker) lets us bail out of
 	// combinatorial enumeration before C(n,k) blows the wall-clock budget.
 	// Note: we early-return silently (no AbortError thrown) — generators don't
-	// play well with exceptions across yield boundaries. The caller's outer
-	// loop in simplify.ts will observe the abort at its next inter-phase check
-	// and set `aborted: true` accordingly.
+	// play well with exceptions across yield boundaries. The entry point that
+	// installed the checker (rewriteToFixpoint, normalize, integrate) observes
+	// the abort at its next check and reports it.
 	if (getActiveAbortChecker()?.()) return;
 	if (k === 0) {
 		yield [];
