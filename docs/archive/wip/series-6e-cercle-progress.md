@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4015._
+_Mis à jour le 2026-12-13, après #4019. Chantier clos._
 
-- **État** : 13 brouillons en prod (ids commités) ; erreurs prévues des 4 modèles publiés écrites en prod (vérifié) ;
-  migration de rangement (#4015) appliquée en prod, vérifié : 13 rangés sous « cercle », 13 tags
-  · **Prochaine action** : relecture des brouillons par David ; puis fichier des séries `scripts/series/chapitres/6-cercle.json` (nouveau worktree)
-  · **En attente de David** : relecture dans `/dev/modeles?noeud=6&statut=draft`,
-  puis `publier-lot --publier` · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun
-  (`feat/series-6e-cercle` retirée par `pr:merger`).
+- **État** : clos. 13 modèles neufs publiés, erreurs prévues de 4 modèles publiés, 16 séries en prod (`6-cercle.json`)
+  · **Prochaine action** : aucune (chapitre suivant : `/series-chapitre 6`, ch. 4) · **En attente de David** : rien
+  · **Pièges en cours** : 0 chapitre de classe lié (séries publiées nulle part tant qu'une classe n'est pas liée)
+  · **Worktree / branche** : aucun.
 
 ---
 
@@ -191,6 +189,19 @@ Les deux phases 0 (13 modèles neufs ; erreurs prévues de 5 cases) : oui ? Reco
 - 4a86db27 : sans retenue, les erreurs « dixièmes comme un entier » et « retenue oubliée » rendent la bonne réponse
   (ignorées par le juge).
 
+## Fichier des séries (2026-12-13)
+
+- `scripts/series/chapitres/6-cercle.json` généré par `docs/wip/questions/series-6e-cercle-fichier.py` : 15 séries
+  typées + 1 de Préparation, 75 questions ; 48524505 ×2 sur sa seule v4 (composition validée ; les deux tirages
+  peuvent tomber sur le même cas, « au plus » ou « exactement »).
+- Simulation contre la prod : 16 prêtes, 0 refus, 0 chapitre lié.
+- Essai local : modèle « Le cercle 6e (essai) » `6dec3000…0001` lié à un chapitre de la classe locale « NOELIE »,
+  13 brouillons locaux publiés (SQL), 10d20825 et c9bc598a ôtés de la copie (absents en local) ; 16 enregistrées,
+  rattachées, publiées ; relance = 0 écriture ; `pnpm voir --compte prof` : Préparation en tête, deux parties,
+  groupes, bilans en fin de partie, 0 erreur de console.
+- Écrit en prod par David : 16 enregistrées, 16 rattachées ; vérifié en prod (ordre, types, parties, groupes,
+  notions, formes, section Préparation). #4019 mergée.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 5 points, 7 modèles exportés et lus ; composition et page publiées.
@@ -198,3 +209,4 @@ Les deux phases 0 (13 modèles neufs ; erreurs prévues de 5 cases) : oui ? Reco
 - 2026-12-13 : phases 0 validées ; lot écrit (13 modèles), specs vertes, essayé en base locale ; erreurs prévues écrites, PR #4011.
 - 2026-12-13 : brouillons créés et erreurs prévues écrites en prod par David ; migration de rangement (test rouge sans, `security-auditor` sans finding bloquant), #4015 mergée.
 - 2026-12-13 : migration appliquée en prod (déjà poussée par un `db push` d'une autre session) ; vérifié 13 nœuds, 13 tags.
+- 2026-12-13 : 13 modèles publiés par David ; fichier des séries, simulation, essai local ; 16 séries écrites en prod par David et vérifiées ; #4019 mergée ; journal d'année coché ; chantier clos, journal archivé.
