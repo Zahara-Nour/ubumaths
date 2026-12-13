@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 4 (Blocs) en cours, pas encore ouverte._
+_Mis à jour le 2026-12-13, PR 4 (Blocs) prête, ouverte et en CI._
 
-- **État** : PR 4 codée et commitée sur `feat/mon-travail-blocs` (citation `[[blocs:`, « fait » au premier essai réussi, « L'ouvrir à la classe », raccourci, modes de « Donner », migration additive `20261213084723_resources_blocs`). Docs système à jour. Relecture (code-reviewer) et audit (security-auditor, aucun bloquant) faits, constats corrigés. Vu à l'écran (port 5177) : carte élève (« Pas encore ouvert », « Réussi »), cahier du prof (« 1 / 6 », bouton « L'ouvrir à la classe » qui marche).
-- **Prochaine action** : relancer `pnpm test:integration tests/integration/resources-blocs.test.ts tests/integration/mon-travail-blocs.test.ts` (tests ajoutés après la relecture, pas encore joués), voir à l'écran le dialogue « Ajouter au cahier de texte » et la page « Donner », puis push, PR, `check:migrations --pr`, `pr:merger`, et `db:migrate` après le merge (4 conditions réunies).
+- **État** : PR 4 codée et commitée sur `feat/mon-travail-blocs` (citation `[[blocs:`, « fait » au premier essai réussi, « L'ouvrir à la classe », raccourci, modes de « Donner », migration additive `20261213084723_resources_blocs`). Docs système à jour. Relecture (code-reviewer) et audit (security-auditor, aucun bloquant) faits, constats corrigés. Vu à l'écran (port 5177) : carte élève (« Pas encore ouvert », « Réussi »), cahier du prof (« 1 / 6 », bouton « L'ouvrir à la classe » qui marche), page « Donner » (deux modes, « Déjà donné à »), dialogue « Ajouter au cahier de texte » (classe, séance, échéance, « déjà au cahier pour le… »), 0 erreur de console. Tests d'intégration `resources-blocs` + `mon-travail-blocs` : 21/21 verts.
+- **Prochaine action** : `check:migrations --pr`, `pr:merger` (CI verte), puis `db:migrate` depuis `main` après le merge (4 conditions réunies ; `migration list --linked` avant).
 - **En attente de David** : rien.
-- **Pièges en cours** : décor local fictif (exercices `aaaaaaaa-…-b10a/b/c`) dans la base de dev ; serveur de dev arrêté (relancer sur 5177 pour voir le dialogue et « Donner ») ; `construction-correction-serveur.test.ts` dépasse 5 s sous charge, hors PR ; une affectation à la classe ne met plus rien dans « Mon travail » (Q20).
+- **Pièges en cours** : décor local fictif (exercices `aaaaaaaa-…-b10a/b/c`) dans la base de dev ; `construction-correction-serveur.test.ts` dépasse 5 s sous charge, hors PR ; une affectation à la classe ne met plus rien dans « Mon travail » (Q20).
 - **Worktree / branche** : `ubumaths-wt-mon-travail-blocs` · `feat/mon-travail-blocs`.
 - **Débloque** : `blockly-suites` (c), PR « publier dans un chapitre = ouvrir » (Q22).
 
