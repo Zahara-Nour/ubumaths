@@ -1,0 +1,710 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Décrire le comportement aux bords : les limites de fonctions",
+		"id": "d3215410-a01f-49f6-9202-212a62113067"
+	},
+	"grade": "T_SPE",
+	"niveauxAcceptes": ["T_COMP"],
+	"niveauxPreparation": ["2", "1_SPE"],
+	"series": [
+		{
+			"title": "Term Spé · Limite en l'infini · Cours",
+			"series_type": "course",
+			"notion": "Limites de fonctions",
+			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"group_name": "Limite en l'infini",
+			"part_name": "Limites et asymptotes",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : limite d'une fonction en plus ou moins l'infini",
+					"templateId": "e74292a3-85c0-4dc7-accb-358c51e080dd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la limite d'une fonction à l'infini",
+					"templateId": "3155628e-c887-4fcb-88a4-8ebe7ffb03cd",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Limite en l'infini · Applications",
+			"series_type": "applications",
+			"notion": "Limites de fonctions",
+			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"group_name": "Limite en l'infini",
+			"part_name": "Limites et asymptotes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Conjecturer la limite en +∞ d'une fonction sur sa courbe",
+					"templateId": "1b97da49-7eda-4b32-aa3b-21b0c07bfd90",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer la limite en −∞ d'une fonction sur sa courbe",
+					"templateId": "5ab2aee2-7891-46d8-ba09-eccc9cbefb7a",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Limite en un point · Cours",
+			"series_type": "course",
+			"notion": "limite en un point",
+			"notion_node_id": "9910b648-e692-4e78-a5b4-ea82bd3da38c",
+			"group_name": "Limite en un point",
+			"part_name": "Limites et asymptotes",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : limite d'une fonction en un point, à gauche et à droite",
+					"templateId": "c359ce23-16b9-4e01-bb29-e0244416cb78",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la limite en un point",
+					"templateId": "8862e724-c3fb-4ef6-8b86-337560844428",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Limite en un point · Applications",
+			"series_type": "applications",
+			"notion": "limite en un point",
+			"notion_node_id": "9910b648-e692-4e78-a5b4-ea82bd3da38c",
+			"group_name": "Limite en un point",
+			"part_name": "Limites et asymptotes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limite en un point : dénominateur qui tend vers 0",
+					"templateId": "04ec9518-1d43-461c-beb0-aa38d62b6835",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter les limites dans le tableau de variations d'une fonction homographique",
+					"templateId": "d6eaa761-e8ff-4c08-a8c8-c3de1c4bbd83",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Asymptotes · Cours",
+			"series_type": "course",
+			"notion": "asymptotes",
+			"notion_node_id": "5162a5d5-6926-4aba-8c97-d534c11455d8",
+			"group_name": "Asymptotes",
+			"part_name": "Limites et asymptotes",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : asymptotes parallèles aux axes",
+					"templateId": "1623c603-831b-46a5-a8bd-5bfd90be3d50",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quelle asymptote donne cette limite",
+					"templateId": "072cd561-b979-4a32-8824-864870671b84",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Asymptotes · Applications",
+			"series_type": "applications",
+			"notion": "asymptotes",
+			"notion_node_id": "5162a5d5-6926-4aba-8c97-d534c11455d8",
+			"group_name": "Asymptotes",
+			"part_name": "Limites et asymptotes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Asymptote parallèle à un axe : équation à partir d'une limite",
+					"templateId": "a4d8dc52-30c4-4414-b9d7-b1a0d13f6ae9",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Limites et asymptotes · Bilan",
+			"series_type": "review",
+			"notion": "Limites de fonctions",
+			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"group_name": null,
+			"part_name": "Limites et asymptotes",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Conjecturer la limite en +∞ d'une fonction sur sa courbe",
+					"templateId": "1b97da49-7eda-4b32-aa3b-21b0c07bfd90",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer la limite en −∞ d'une fonction sur sa courbe",
+					"templateId": "5ab2aee2-7891-46d8-ba09-eccc9cbefb7a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite en un point : dénominateur qui tend vers 0",
+					"templateId": "04ec9518-1d43-461c-beb0-aa38d62b6835",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter les limites dans le tableau de variations d'une fonction homographique",
+					"templateId": "d6eaa761-e8ff-4c08-a8c8-c3de1c4bbd83",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Asymptote parallèle à un axe : équation à partir d'une limite",
+					"templateId": "a4d8dc52-30c4-4414-b9d7-b1a0d13f6ae9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la limite d'une fonction à l'infini",
+					"templateId": "3155628e-c887-4fcb-88a4-8ebe7ffb03cd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la limite en un point",
+					"templateId": "8862e724-c3fb-4ef6-8b86-337560844428",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quelle asymptote donne cette limite",
+					"templateId": "072cd561-b979-4a32-8824-864870671b84",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Limites et asymptotes · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "asymptotes",
+			"notion_node_id": "5162a5d5-6926-4aba-8c97-d534c11455d8",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Limites et asymptotes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Asymptote oblique : équation, division, position",
+					"templateId": "b4f3142b-5677-490b-baa7-6f1eb524cc93",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Branches infinies : asymptote ou branche parabolique",
+					"templateId": "6248e597-570c-4cc2-afda-4d399e9c6858",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Limites des fonctions de référence · Cours",
+			"series_type": "course",
+			"notion": "limites usuelles",
+			"notion_node_id": "d4b6eedb-c034-44f3-b37e-02f203fbb228",
+			"group_name": "Limites des fonctions de référence",
+			"part_name": "Calculer une limite",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : limites de la fonction carré",
+					"templateId": "ca158850-a018-415a-be2f-46d1bed5c3fc",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limites de la fonction cube",
+					"templateId": "24b93988-18d8-430d-a756-f6f3ac126649",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limites de la fonction inverse",
+					"templateId": "07dc200e-4bd7-4c40-9863-92da175828c4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limite de la fonction racine carrée",
+					"templateId": "039c778c-58b7-40a0-a88a-76d9ac37e206",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limites de la fonction exponentielle",
+					"templateId": "76e1ecb5-90c4-4e40-ae70-82145a2b66e2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limites des fonctions de référence",
+					"templateId": "4be65e20-b3d5-4282-8f10-4755d78d2ea3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Limites des fonctions de référence · Applications",
+			"series_type": "applications",
+			"notion": "limites usuelles",
+			"notion_node_id": "d4b6eedb-c034-44f3-b37e-02f203fbb228",
+			"group_name": "Limites des fonctions de référence",
+			"part_name": "Calculer une limite",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limites usuelles d'une fonction",
+					"templateId": "6d611634-f7a1-4100-b931-9035ea5c0d29",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Opérations sur les limites · Cours",
+			"series_type": "course",
+			"notion": "opérations",
+			"notion_node_id": "8cb01be9-5277-4b8d-ad84-49f504a2d611",
+			"group_name": "Opérations sur les limites",
+			"part_name": "Calculer une limite",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Opérations sur les limites : formes indéterminées",
+					"templateId": "f6415cb9-d177-406d-9745-8c7f30840def",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : opérations sur les limites et formes indéterminées",
+					"templateId": "ab482f21-3026-469c-91d8-15cad268301c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Opérations sur les limites · Applications",
+			"series_type": "applications",
+			"notion": "opérations",
+			"notion_node_id": "8cb01be9-5277-4b8d-ad84-49f504a2d611",
+			"group_name": "Opérations sur les limites",
+			"part_name": "Calculer une limite",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limite d'une fonction par opérations, sans forme indéterminée",
+					"templateId": "806c10f4-d04c-44c2-9af1-84a65b636aca",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une fonction par composition",
+					"templateId": "a1e540c9-041f-4c68-9c7b-75b8c11fa950",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Formes indéterminées · Méthodes",
+			"series_type": "methods",
+			"notion": "formes indéterminées",
+			"notion_node_id": "3192673a-3aa3-4d7c-a26c-4425a5fccbb9",
+			"group_name": "Formes indéterminées",
+			"part_name": "Calculer une limite",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle méthode pour calculer cette limite",
+					"templateId": "13b56c66-6128-4370-98c2-dc639ae87553",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : par quoi factoriser pour lever une forme indéterminée",
+					"templateId": "94444aff-600d-48f2-9356-1ae52d456c00",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes d'un calcul de limite par encadrement",
+					"templateId": "a5defdbe-8c70-4b46-8fb7-307106c7d77f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Formes indéterminées · Applications",
+			"series_type": "applications",
+			"notion": "formes indéterminées",
+			"notion_node_id": "3192673a-3aa3-4d7c-a26c-4425a5fccbb9",
+			"group_name": "Formes indéterminées",
+			"part_name": "Calculer une limite",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limite d'une fonction : lever une forme indéterminée par le terme prépondérant",
+					"templateId": "7844be9a-36f9-4f27-8c6a-34529c3e6523",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Lever une forme indéterminée avec la quantité conjuguée",
+					"templateId": "ec040806-37f0-45e1-9858-472a902d8f75",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Limites par comparaison · Cours",
+			"series_type": "course",
+			"notion": "comparaison et encadrement",
+			"notion_node_id": "e48121fd-dc80-46d0-9735-3f01e61896a9",
+			"group_name": "Limites par comparaison",
+			"part_name": "Calculer une limite",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Comparaison et encadrement pour les fonctions",
+					"templateId": "5bf5b452-1039-4139-aff0-ed5224050761",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : théorèmes de comparaison et des gendarmes pour les fonctions",
+					"templateId": "a5d0401c-cec6-4a71-ad53-22d0f276d0d9",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Limites par comparaison · Applications",
+			"series_type": "applications",
+			"notion": "comparaison et encadrement",
+			"notion_node_id": "e48121fd-dc80-46d0-9735-3f01e61896a9",
+			"group_name": "Limites par comparaison",
+			"part_name": "Calculer une limite",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limite d'une fonction par comparaison ou encadrement",
+					"templateId": "ae70373c-8135-4c3b-bf17-74ca1e265c68",
+					"quantity": 6,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Croissances comparées · Cours",
+			"series_type": "course",
+			"notion": "croissances comparées",
+			"notion_node_id": "c1f3c530-0799-4937-9909-d54bcf8112d1",
+			"group_name": "Croissances comparées",
+			"part_name": "Calculer une limite",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : croissances comparées de l'exponentielle et des puissances",
+					"templateId": "6c0ffedf-ff8f-4d13-8027-a17f60373ddf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : choisir une limite par croissances comparées",
+					"templateId": "e7e9472d-38db-4586-8213-1a6779c57412",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Croissances comparées · Applications",
+			"series_type": "applications",
+			"notion": "croissances comparées",
+			"notion_node_id": "c1f3c530-0799-4937-9909-d54bcf8112d1",
+			"group_name": "Croissances comparées",
+			"part_name": "Calculer une limite",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Croissances comparées : exponentielle et puissances",
+					"templateId": "b97dabe1-0c52-483e-a738-e62386d5a638",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Croissances comparées : suites",
+					"templateId": "0fb97bb9-f5fd-4c5e-b220-8d6bdb6da662",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Limites de l'exponentielle · Démonstrations",
+			"series_type": "proofs",
+			"notion": "croissances comparées",
+			"notion_node_id": "c1f3c530-0799-4937-9909-d54bcf8112d1",
+			"group_name": "Limites de l'exponentielle",
+			"part_name": "Calculer une limite",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer les limites de la fonction exponentielle en +∞ et en −∞",
+					"templateId": "2a86b496-aec3-4a49-a403-b6002e3cdcd4",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer la croissance comparée de xⁿ et de l'exponentielle en +∞",
+					"templateId": "c8571d78-ed50-4e25-b055-5acef075b591",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Comportement à long terme · Problèmes",
+			"series_type": "problems",
+			"notion": "Limites de fonctions",
+			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"group_name": "Comportement à long terme",
+			"part_name": "Calculer une limite",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Limites en contexte : le comportement à long terme",
+					"templateId": "c7aa6bcf-82ce-4dc4-90f9-d51105d7f42c",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Limite en contexte : croissance logistique",
+					"templateId": "2264c9b4-89d3-4aaf-bfb7-95749ddab71d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite en contexte : vitesse limite et charge d'un condensateur",
+					"templateId": "d5dc0cd2-713f-45bc-80f9-318c15d4ad2b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Calculer une limite · Bilan",
+			"series_type": "review",
+			"notion": "Limites de fonctions",
+			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
+			"group_name": null,
+			"part_name": "Calculer une limite",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Limites usuelles d'une fonction",
+					"templateId": "6d611634-f7a1-4100-b931-9035ea5c0d29",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : limites de la fonction exponentielle",
+					"templateId": "76e1ecb5-90c4-4e40-ae70-82145a2b66e2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Opérations sur les limites : formes indéterminées",
+					"templateId": "f6415cb9-d177-406d-9745-8c7f30840def",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une fonction par opérations, sans forme indéterminée",
+					"templateId": "806c10f4-d04c-44c2-9af1-84a65b636aca",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une fonction par composition",
+					"templateId": "a1e540c9-041f-4c68-9c7b-75b8c11fa950",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une fonction : lever une forme indéterminée par le terme prépondérant",
+					"templateId": "7844be9a-36f9-4f27-8c6a-34529c3e6523",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lever une forme indéterminée avec la quantité conjuguée",
+					"templateId": "ec040806-37f0-45e1-9858-472a902d8f75",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparaison et encadrement pour les fonctions",
+					"templateId": "5bf5b452-1039-4139-aff0-ed5224050761",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une fonction par comparaison ou encadrement",
+					"templateId": "ae70373c-8135-4c3b-bf17-74ca1e265c68",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Croissances comparées : exponentielle et puissances",
+					"templateId": "b97dabe1-0c52-483e-a738-e62386d5a638",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Croissances comparées : suites",
+					"templateId": "0fb97bb9-f5fd-4c5e-b220-8d6bdb6da662",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limites en contexte : le comportement à long terme",
+					"templateId": "c7aa6bcf-82ce-4dc4-90f9-d51105d7f42c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle méthode pour calculer cette limite",
+					"templateId": "13b56c66-6128-4370-98c2-dc639ae87553",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : par quoi factoriser pour lever une forme indéterminée",
+					"templateId": "94444aff-600d-48f2-9356-1ae52d456c00",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes d'un calcul de limite par encadrement",
+					"templateId": "a5defdbe-8c70-4b46-8fb7-307106c7d77f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : choisir une limite par croissances comparées",
+					"templateId": "e7e9472d-38db-4586-8213-1a6779c57412",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite en contexte : croissance logistique",
+					"templateId": "2264c9b4-89d3-4aaf-bfb7-95749ddab71d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite en contexte : vitesse limite et charge d'un condensateur",
+					"templateId": "d5dc0cd2-713f-45bc-80f9-318c15d4ad2b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Préparation · Fonctions de référence",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "La fonction carré",
+					"templateId": "602bd8d7-589e-4bf5-9b8c-40f113b5e219",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Variations de la fonction carré",
+					"templateId": "a1cd5403-c607-42d2-a49d-a73d076e1f16",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "La fonction inverse",
+					"templateId": "1048e462-5585-4cf1-8915-2c6d7bf95244",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Relier les courbes de la fonction racine carrée et de la fonction carré",
+					"templateId": "4014a007-61cf-41a4-aa5d-963ebf8636c8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Préparation · Calculer avec l'exponentielle",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : la courbe de la fonction exponentielle",
+					"templateId": "3eb2a96c-98d4-4b35-b06c-232339ccdbe5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Signe de l'exponentielle",
+					"templateId": "68166a11-b481-44cc-b881-07252a6fb98f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Exponentielle de l'opposé",
+					"templateId": "56ec6a7c-dc66-4729-bc2c-6d1ba3e41851",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quotient, puissance et inverse d'exponentielles",
+					"templateId": "e36e6b45-7f05-45f9-bd23-824d90b21db2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : croissance ou décroissance exponentielle selon k",
+					"templateId": "73da0dc4-73f1-4859-b047-9819065fe68e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

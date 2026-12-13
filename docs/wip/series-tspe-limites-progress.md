@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, migration appliquée._
+_Mis à jour le 2026-12-13, relecture validée, fichier des séries prêt._
 
-- **État** : 16 brouillons en prod, rangés et tagués (`db:migrate` par David) ; `publier-lot` en simulation : 16
-  passent · **Prochaine action** : après la relecture validée par David, sa publication (`publier-lot --publier`),
-  puis le fichier des séries (`scripts/series/chapitres/T_SPE-limites-de-fonctions.json`, nouveau worktree) · **En
-  attente de David** : relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` · **Pièges en cours** : D1 tagué
-  TSPE-403 · **Worktree / branche** : aucun.
+- **État** : 16 brouillons rangés et tagués, relecture validée ; fichier `scripts/series/chapitres/T_SPE-limites-de-fonctions.json`
+  (23 séries, 150 questions) généré sur la branche ; simulation contre la prod : seuls refus, les 16 neufs en
+  brouillon · **Prochaine action** : après la publication, simulation (0 refus), essai en base locale (copie sans ids,
+  modèle de chapitre « (essai) » avec sa section Préparation, `pnpm voir --compte prof`), puis écriture en prod par
+  David · **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir
+scripts/questions/tspe-series-limites --publier` (depuis le dépôt principal) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : `../ubumaths-wt-series-tspe-limites-fichier`, `data/series-tspe-limites-fichier`.
 
 ---
 
@@ -174,3 +176,11 @@ I1, I2 (6 ; la composition disait 7 : l'écart vient de ce que D et E n'ont qu'u
 - `db:migrate` par David (2026-12-13) : notre migration et celle de la trigonométrie de 1re spé (autre chantier).
   Vérifié en prod : 16 modèles, 16 rangés, 16 tagués, 16 en brouillon. `publier-lot` en simulation : 16 passent.
 - Relecture validée par David (2026-12-13, « je valide »).
+
+## Fichier des séries (2026-12-13)
+
+- Générateur `docs/wip/questions/series-tspe-limites-fichier.py` (composition + ids lus en prod, MCP lecture seule) →
+  `scripts/series/chapitres/T_SPE-limites-de-fonctions.json` : 23 séries (dont 2 de Préparation), 150 questions,
+  `niveauxAcceptes: ["T_COMP"]`, `niveauxPreparation: ["2", "1_SPE"]`. Le générateur vérifie qu'aucun bilan ne reprend
+  un modèle des Démonstrations ni de « Pour aller plus loin ».
+- Simulation contre la prod : 23 séries à créer ; seuls refus, les 16 neufs encore en brouillon.
