@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3979 (mergée)._
+_Mis à jour le 2026-12-13, après le `db:migrate` de #3979._
 
-- **État** : #3979 mergée (T39, T40, L163, L174 + trigger de signalement). Migration `20261213092758` **pas encore jouée en prod**. Worktree retiré.
-- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal (après `migration list --linked` : une seule en attente), une fois la mesure prod faite ; puis barrer T39, T40, L163, L174 au registre (#3979) et archiver le journal.
-- **En attente de David** : mesure prod en lecture (MCP « Unauthorized ») : `select count(*) filter (where ea.assigned_to_type = 'public'), count(*) filter (where ea.assigned_to_type <> 'public' and ea.assigned_by is distinct from e.created_by) from exercise_assignments ea join exercises e on e.id = ea.exercise_id where ea.is_active;` ; T41 et T42 (questions d'accès, registre) ; confirmer que le prof garde la lecture de ses propres lignes d'`audit_logs`.
-- **Pièges en cours** : `db:migrate` pousse TOUTES les migrations en attente.
-- **Worktree / branche** : aucun (dépôt principal).
+- **État** : #3979 mergée, migration `20261213092758` jouée en prod le 2026-12-13 (avec 20261213095016 et 20261213110924, accord de David, `--include-all`) ; mesure prod préalable : 0 assignation « public », 0 posée par un autre que l'auteur. T39, T40, L163, L174 barrés au registre.
+- **Prochaine action** : archiver ce journal (lot clos) ; T41 et T42 → nouveau lot.
+- **En attente de David** : rien. Recommandations données (non tranchées) : T41 = couper la lecture directe des conversations à deux entre élèves, garder les chats de classe du prof (mesurer d'abord) ; T42 = étendre « le prof ne supprime qu'un message d'élève » aux chats de classe ; `audit_logs` « own data » gardé (droit d'accès).
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : aucun.
 
 ## Revues et corrections (2026-12-13)
 
