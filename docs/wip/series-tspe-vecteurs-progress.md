@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage et composition proposés._
+_Mis à jour le 2026-12-13, composition validée, phase 0 du lot proposée._
 
-- **État** : découpage et composition proposés sur une page à cocher (validations 1 et 2 réunies) · **Prochaine
-  action** : réponse de David aux deux questions, puis phase 0 du lot (19 modèles) · **En attente de David** :
-  validation de la composition et des questions 1 et 2 · **Pièges en cours** : modèle de chapitre en `draft`, 0
-  chapitre de classe lié · **Worktree / branche** : aucun (journal sur `main`) ; worktree `../ubumaths-wt-series-tspe-vecteurs`
-  au premier fichier hors `docs/`.
+- **État** : découpage et composition validés (« oui ») ; phase 0 du lot (19 modèles) proposée ci-dessous · **Prochaine
+  action** : écrire le lot dès le « oui » de David (worktree `../ubumaths-wt-series-tspe-vecteurs`, générateur
+  `docs/wip/questions/series-tspe-vecteurs.py`) · **En attente de David** : validation de la phase 0 · **Pièges en
+  cours** : modèle de chapitre en `draft`, 0 chapitre de classe lié · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -73,3 +72,89 @@ Préparation : « Calculer avec les vecteurs du plan » (4 modèles de 2de), « 
 1. Préparation : deux séries de modèles de 2de, `niveauxPreparation: ["2"]` ? Recommandation : oui.
 2. « Pour aller plus loin » : les trois modèles de barycentres sont rangés sous « Vecteurs > combinaison linéaire »
    (vecteurs du plan), pas sous « Espace ». Notion de la série = ce nœud ? Recommandation : oui.
+
+### Réponse de David (2026-12-13)
+
+« oui », en réponse au message qui reprenait les deux recommandations : **1. oui** (Préparation, deux séries de 2de,
+`niveauxPreparation: ["2"]`) ; **2. oui** (« Pour aller plus loin » : notion = « Vecteurs > combinaison linéaire »).
+Découpage et composition validés.
+
+## Lot des modèles : phase 0 (proposée le 2026-12-13)
+
+19 modèles neufs, en brouillon, `grades: T_SPE`, un point par modèle (codes de prod), rangés sous le nœud de leur
+série (le point est sur ce nœud). Formes : **Cours** = choix, vrai/faux, et 6 cartes à retourner, chacune un modèle à
+part (`courseCard`, non évaluable) ; **Méthodes** = choix **simple** de la démarche, jamais de calcul, ou étapes à
+ranger ; **Applications** = choix sur la figure (bloc `solide`, cube ou pavé, comme les modèles existants) ;
+**Problèmes** = cases puis choix. Chaque variation a un coup de pouce ; chaque case d'écriture mathématique, ses
+erreurs prévues. Titres choisis distincts des modèles de la prod (préfixe « Cours : », « Méthode : »). Question
+d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**A. Combinaisons linéaires · Cours** (nœud « vecteurs de l'espace »)
+
+1. Carte « vecteur de l'espace (direction, sens, norme, comme dans le plan), translation de vecteur u⃗, relation de
+   Chasles, combinaison linéaire a·u⃗ + b·v⃗ + c·w⃗ » — TSPE-326
+2. Choix (3 var. : ABDC parallélogramme ⇔ AB⃗ = CD⃗ ; translation de u⃗ puis de v⃗ = translation de u⃗ + v⃗ ;
+   lequel est une combinaison linéaire de u⃗ et v⃗ ; pièges : ordre des sommets, u⃗ − v⃗, produit de vecteurs) ×2
+   — TSPE-327
+
+**B. Droites et colinéarité** (nœud « colinéarité et alignement »)
+
+1. Cours, carte « vecteur directeur (tout vecteur non nul colinéaire en est un), droite = un point + un vecteur
+   directeur, u⃗ et v⃗ colinéaires ⇔ v⃗ = k·u⃗, A, B, C alignés ⇔ AB⃗ et AC⃗ colinéaires » — TSPE-329
+2. Cours, vrai ou faux (4 var. : une droite a un seul vecteur directeur — faux ; 3u⃗ dirige la même droite que u⃗ —
+   vrai ; deux droites parallèles ont des vecteurs directeurs colinéaires — vrai ; le vecteur nul est colinéaire à
+   tout vecteur — vrai) ×2 — TSPE-550
+3. Applications, sur le cube ou le pavé : quel vecteur dirige la droite (…) ? (choix, 3 var. : arête, diagonale de
+   face, grande diagonale ; pièges : vecteur d'une autre direction, vecteur orthogonal) ×2 — TSPE-328
+
+**C. Plans et coplanarité** (nœud « coplanarité et décomposition »)
+
+1. Cours, carte « plan = un point + deux vecteurs non colinéaires (AM⃗ = s·u⃗ + t·v⃗), direction d'un plan, plans
+   parallèles = même direction, u⃗, v⃗, w⃗ coplanaires ⇔ w⃗ = a·u⃗ + b·v⃗ (u⃗, v⃗ non colinéaires) » — TSPE-331
+2. Cours, choix (4 var. : deux plans parallèles ont la même direction ; trois points définissent un plan — sauf
+   s'ils sont alignés ; quatre points d'une même face sont coplanaires ; w⃗ = 2u⃗ − v⃗ ⇒ coplanaires) ×2 — TSPE-330
+3. Applications, sur le cube : u⃗, v⃗, w⃗ (arêtes, diagonales de faces) sont-ils coplanaires ? (choix oui / non avec
+   la raison, 3 var.) ×2 — TSPE-330
+
+**D. Alignement et coplanarité · Méthodes** (nœud « Espace »)
+
+1. « Quelle démarche ? » montrer que A, B, C sont alignés ; que D est dans le plan (ABC) ; que (d) est parallèle au
+   plan P ; que quatre points sont coplanaires (choix simple, 4 var., une par but) ×3 — TSPE-339
+2. « Montrer que D appartient au plan (ABC) avec des coordonnées : ranger les étapes » (AB⃗, AC⃗, AD⃗ ; système sur
+   deux coordonnées ; résoudre ; vérifier la troisième ; conclure) (étapes à ranger, 2 var.) ×2 — TSPE-339
+
+**E. Bases et décomposition · Cours** (nœud « coplanarité et décomposition »)
+
+1. Carte « base d'un plan (deux vecteurs non colinéaires), base de l'espace (trois vecteurs non coplanaires),
+   décomposition unique w⃗ = x·i⃗ + y·j⃗ + z·k⃗ » — TSPE-333
+2. Vrai ou faux (3 var. : trois vecteurs deux à deux non colinéaires forment une base — faux ; trois vecteurs dont
+   l'un est nul ne forment pas une base — vrai ; la décomposition sur une base est unique — vrai) ×2 — TSPE-553
+
+**F. Repères et coordonnées · Cours** (nœud « coordonnées »)
+
+1. Carte « repère (O ; i⃗, j⃗, k⃗), coordonnées d'un point (OM⃗ = x·i⃗ + y·j⃗ + z·k⃗), d'un vecteur, de AB⃗, du
+   milieu » — TSPE-332
+2. Choix (3 var. : coordonnées de AB⃗ — B − A, pas A − B ; du milieu — moyenne, pas demi-différence ; de l'image de A
+   par la translation de u⃗ — A + u⃗) ×2 — TSPE-332
+
+**G. Positions relatives** (nœud « positions relatives et intersections »)
+
+1. Cours, carte « deux droites (coplanaires : sécantes ou parallèles ; non coplanaires), une droite et un plan
+   (sécants, parallèles, contenue), deux plans (sécants selon une droite, parallèles) » — TSPE-336
+2. Cours, vrai ou faux (4 var. : deux droites sans point commun sont parallèles — faux ; une droite et un plan sans
+   point commun sont parallèles — vrai ; deux plans distincts non parallèles se coupent selon une droite — vrai ;
+   deux droites parallèles à un même plan sont parallèles — faux) ×2 — TSPE-552
+3. Méthodes, « quelle démarche ? » (d) parallèle à P (une droite de P parallèle à (d)) ; deux plans parallèles (deux
+   droites sécantes de l'un parallèles à l'autre) ; deux droites non coplanaires (supposer un plan commun, contradiction) ;
+   intersection de deux plans (deux points communs) (choix simple, 4 var.) ×3 — TSPE-551
+
+**H. Configurations de l'espace · Problèmes** (nœud « Espace »)
+
+1. Tétraèdre ABCD, I et J sur [AB] et [AC] (milieux ; points aux tiers) : IJ⃗ = k·BC⃗, case k, puis choix « (IJ) est
+   parallèle au plan (BCD) » / sécante / contenue (2 var.) ×2 — TSPE-339
+2. Cube ou pavé, points définis par des combinaisons linéaires (AI⃗ = ⅓ AB⃗ + …) : coordonnées de IJ⃗ et IK⃗ dans la
+   base des arêtes (cases), puis choix « alignés / coplanaires sans être alignés / non coplanaires » (2 var.) ×2
+   — TSPE-339
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → A2, B2, B3, C2, C3, D1, D2 ; partie 2 →
+E2, F2, G2, G3, H1, H2.
