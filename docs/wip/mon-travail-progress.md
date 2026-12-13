@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4024._
+_Mis à jour le 2026-12-13, PR 7 (suite des contrôles) revue, à ouvrir._
 
 - **État** : PR 1 à 6 mergées (#4024 : contrôles cités, sans migration). Code en prod au prochain `deploy:prod` (David). Restent les types de contenu revus un par un (ADR 0053) : exercices, Python, séries, carnets, constructions, documents.
 - **Prochaine action** : réponses de David aux trois points posés après #4024 (§ « PR 6 — revues »), puis phase 0 du type suivant.
@@ -368,3 +368,18 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 
 - **`security-auditor`** : aucun bloquant ; accès conforme à la question validée. Non bloquants : retour arrière du raccourci non testé (→ corrigé, ci-dessous) ; le titre d'un contrôle non donné est dans le texte de la ligne (écrit par le prof, comme à la main) et le masque des sujets cachés ne retire que les fiches, pas les contrôles (déjà le cas sur `main` : à voir seulement si un « contrôle surprise » doit rester secret) ; le 403 dit qu'un contrôle existe (prof et admin seulement, sans effet en mono-prof).
 - **`code-reviewer` (opus)** : aucun bloquant ni important. Mineurs : (1) **limite connue** : rien n'empêche en base deux assignations du même contrôle à la même classe (pas d'unicité sur `evaluation_assignments (evaluation_id, class_id)`, déjà vrai par `[id]/assign`) : deux clics rapprochés depuis deux onglets → deux cartes ; index unique = migration, à poser à David ; (2) **choix conforme au plan** : un contrôle donné à un élève par une AUTRE de ses classes reste « Pas encore donné » sur la ligne de la classe A ; (3) exception imprévue de l'assignation → pas de retour arrière → **corrigé** : `try/catch` dans `journal-add-assessment.ts`, même chemin que le refus ; 2 tests d'intégration (séance créée effacée ; séance existante, liste d'avant remise), rouges sans le correctif, verts avec (19/19).
+
+### PR 7 (suite des contrôles) — décidé par David le 2026-12-13 (« je suis tes recos »)
+
+- **(a) Unicité** : un même contrôle ne se donne qu'une fois à une classe, et qu'une fois à un élève : deux index uniques partiels sur `evaluation_assignments` (`(evaluation_id, class_id)` où classe, `(evaluation_id, student_id)` où élève). Additive ; prod : 0 assignation, 0 doublon ; base locale : 0 doublon. Question d'accès : personne ne gagne ni ne perd de lecture, seule une écriture en double est refusée. Doublon → `assignEvaluation` lève 409 « déjà donné » ; « Le donner à la classe » et le raccourci le prennent pour « déjà donné » (course entre deux onglets).
+- **(b) Contrôle sans date limite** : la ligne qui ne fait que le citer **reste** dans « Mon travail » (sa date, le lien) ; elle ne s'efface derrière la carte du contrôle que si le contrôle a sa propre date limite (retouche de Q29).
+- **(c) Contrôle surprise** : non, pas maintenant (le masque sert aux sujets sur papier ; un contrôle en ligne n'est visible qu'une fois donné).
+- **(d) Type suivant** : les exercices, après cette PR.
+
+### PR 7 — fait (2026-12-13)
+
+- Migration `20261213203607_evaluation_assignments_unicite.sql` (deux index uniques partiels, rollback en commentaire) ; `assignEvaluation` : 23505 → 409 « Ce contrôle est déjà donné à cette classe ou à cet élève » ; `giveAssessmentToClass` : 409 → `created: false`. La page d'assignation montre déjà les classes données (`is_assigned`) : le 409 n'arrive que par une course.
+- `readStudentHomeworkAssessments` lit `deadline` ; `cardsShown` exige publié ET daté.
+- Tests : 3 unitaires et 4 d'intégration, rouges avant (les 3 d'unicité rouges sans la migration), verts après ; intégration `mon-travail-controles` 23/23.
+- Docs : `evaluations.md`, `messagerie-et-moderation.md`, `cours-et-chapitres.md`, `base-de-donnees.md`.
+- Revues (`code-reviewer` sonnet, `security-auditor`) : aucun bloquant ; migration sans risque en prod (0 ligne), 409 sans oracle (propriétaire et admin seuls), `deadline` déjà lisible par l'élève. Mineurs faits : message du 409 « rien n'a été enregistré, recharge la page » (un seul INSERT : une cible en double refuse tout) ; trace `warn` du doublon ; la page d'assignation recharge ses données après un échec.

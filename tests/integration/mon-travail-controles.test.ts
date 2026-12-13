@@ -21,6 +21,7 @@ import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
+import { assignEvaluation } from '#lib/server/evaluations.ts';
 import { getStudentWorkInbox } from '#lib/server/student-inbox.ts';
 import {
 	giveAssessmentToClass,
@@ -116,7 +117,11 @@ function isoPlus(days: number): string {
 
 /** Série + contrôle posés par pg ; `echeance` : dans 5 jours (échéance du contrôle) */
 async function nouveauControle(
-	options: { statut?: 'draft' | 'published' | 'archived'; auteur?: string } = {}
+	options: {
+		statut?: 'draft' | 'published' | 'archived';
+		auteur?: string;
+		sansEcheance?: boolean;
+	} = {}
 ): Promise<string> {
 	const auteur = options.auteur ?? profId;
 	const serie = await un<{ id: string }>(
@@ -127,8 +132,9 @@ async function nouveauControle(
 	return (
 		await un<{ id: string }>(
 			`insert into public.evaluations (series_id, form, status, created_by, deadline)
-			 values ($1, 'interactive', $2, $3, now() + interval '5 days') returning id`,
-			[serie.id, options.statut ?? 'published', auteur]
+			 values ($1, 'interactive', $2, $3,
+			         case when $4 then null else now() + interval '5 days' end) returning id`,
+			[serie.id, options.statut ?? 'published', auteur, options.sansEcheance ?? false]
 		)
 	).id;
 }
@@ -280,6 +286,21 @@ describe('« Mon travail » de l’élève', () => {
 		});
 		// … et la ligne du cahier n'a pas de carte à part
 		expect(toutes.find((c) => c.source === 'homework' && c.itemId === id)).toBeUndefined();
+	});
+
+	it('PR 7 (b) : contrôle donné SANS date limite : la ligne qui ne fait que le citer garde sa carte, sa date et le lien', async () => {
+		const controle = await nouveauControle({ sansEcheance: true });
+		const assignation = await donner(controle, { classe: classeId });
+		const { id } = await ligne(cite(controle));
+
+		expect(await carteDe(id)).toMatchObject({
+			status: 'todo',
+			homeworkAutomatic: true,
+			citedAssessments: {
+				notGiven: false,
+				links: { [controle]: `/automaths/test?assignment=${assignation}` }
+			}
+		});
 	});
 
 	it('Q29 : ligne mixte (texte en plus) : sa carte reste, cochable, avec l’avancement', async () => {
@@ -589,5 +610,47 @@ describe('Raccourci « Ajouter au cahier de texte »', () => {
 		expect(
 			await sql('select id from public.class_journal_entries where class_id = $1', [classeId])
 		).toEqual([]);
+	});
+});
+
+// ============================================================================
+// TESTS — un contrôle ne se donne qu'une fois à une classe, et qu'une fois à un élève (PR 7 (a))
+// ============================================================================
+
+describe('Unicité des assignations d’un contrôle', () => {
+	async function codeDErreur(requete: () => Promise<unknown>): Promise<string | undefined> {
+		try {
+			await requete();
+			return undefined;
+		} catch (e) {
+			return (e as { code?: string }).code;
+		}
+	}
+
+	it('même classe deux fois : refusé (23505) ; une autre classe, ou un autre contrôle : accepté', async () => {
+		const controle = await nouveauControle();
+		const autre = await nouveauControle();
+		await donner(controle, { classe: classeId });
+
+		expect(await codeDErreur(() => donner(controle, { classe: classeId }))).toBe('23505');
+		expect(await codeDErreur(() => donner(controle, { classe: autreClasseId }))).toBeUndefined();
+		expect(await codeDErreur(() => donner(autre, { classe: classeId }))).toBeUndefined();
+	});
+
+	it('même élève nommé deux fois : refusé (23505) ; nommé ET par sa classe : accepté', async () => {
+		const controle = await nouveauControle();
+		await donner(controle, { eleve: leaId });
+
+		expect(await codeDErreur(() => donner(controle, { eleve: leaId }))).toBe('23505');
+		expect(await codeDErreur(() => donner(controle, { classe: classeId }))).toBeUndefined();
+	});
+
+	it('« Le donner à la classe » déjà fait par la base : le prof lit « déjà donné », une seule assignation', async () => {
+		const controle = await nouveauControle();
+		await donner(controle, { classe: classeId });
+		await expect(
+			assignEvaluation(prof as never, controle, { class_ids: [classeId] }, acteur())
+		).rejects.toMatchObject({ status: 409 });
+		expect(await assignationsDe(controle)).toEqual([{ class_id: classeId }]);
 	});
 });
