@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage et composition validés._
+_Mis à jour le 2026-12-13, lot écrit et essayé en local._
 
-- **État** : découpage et composition validés (« je valide ») · **Prochaine action** : écrire le lot (générateur, specs,
-  base locale) une fois la phase 0 validée · **En attente de David** : la phase 0 du lot (18 modèles, A à J) · **Pièges en cours** : titre de Préparation distinct de
-  celui de la trigonométrie (déjà en prod) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 18 modèles écrits (`scripts/questions/1spe-series-produit-scalaire/`), 18/18 importables, essayés en
+  base locale · **Prochaine action** : rangement (migration) après la création des brouillons en prod · **En attente
+  de David** : `create-questions --publier` (commande ci-dessous) · **Pièges en cours** : titre de Préparation
+  distinct de celui de la trigonométrie · **Worktree / branche** : `../ubumaths-wt-series-1spe-produit-scalaire`,
+  `feat/series-1spe-produit-scalaire`.
 
 ---
 
@@ -181,6 +183,23 @@ d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et
 
 ### Questions (validation 3)
 
+Réponse de David (2026-12-13) : « je valide » (phase 0 telle que listée).
+
 Q1 à Q5 de la composition, sans réponse séparée, ont pris le choix listé (la recommandation) : à me dire si l'un
 d'eux ne te va pas (trois parties ; groupe « Choisir la méthode » ; J1 et J2 ; médianes en « Pour aller plus
 loin » ; Préparation de 2de, 3e, 4e).
+
+## Lot : essai (2026-12-13)
+
+- Générateur `docs/wip/questions/series-1spe-produit-scalaire.py` → 18 fichiers dans
+  `scripts/questions/1spe-series-produit-scalaire/`. Étapes à ranger (D3, G3) : ordre affiché `['3','0','1','2']`
+  relevé par `ranger-attendus.ts`.
+- `question:specs` : 18 importables. Corrigé en route : J1 v1, un travail de 15 000√3 J était jugé « forme non
+  optimale » (nombre de 5 chiffres sans espace des milliers) → force et distance plus petites (≤ 4 000√3) ; spec
+  « coordonnées croisées » recalculée (−10).
+- Titres : aucun des 18 n'existe en prod (MCP, lecture seule).
+- Base locale : 18 brouillons créés (copie du dossier dans le scratchpad, ids locaux hors du dépôt). Page à cocher
+  tirée de la base locale : https://claude.ai/artifact/Va9qu5SW95r1PwmN33znxy (capacité `db`). Aperçu admin (serveur
+  du worktree, `pnpm voir --chrome`) de A2, D3, E1, J1 : rendu correct, 0 erreur de console ; « non rangé » attendu.
+- **Commande pour David** (brouillons en prod, ids écrits sur ma branche) :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-produit-scalaire/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-1spe-produit-scalaire/scripts/questions/1spe-series-produit-scalaire --publier`

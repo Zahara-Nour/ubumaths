@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > lieux de points",
+		"point": "1SPE-317"
+	},
+	"title": "Carte : MA·MB et cercle de diamètre [AB]",
+	"description": "Carte : MA·MB = MI² − IA² ; MA·MB = 0 ⇔ M sur le cercle de diamètre [AB].",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Transformer $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}$ ? Ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Avec $I$ milieu de $[AB]$ : $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2=MI^2-\\dfrac{AB^2}{4}$.",
+					"Donc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$ si et seulement si $MI=\\dfrac{AB}{2}$ : l'ensemble cherché est le **cercle de diamètre $[AB]$**.",
+					"Pour $M$ sur ce cercle, différent de $A$ et de $B$, le triangle $AMB$ est rectangle en $M$."
+				]
+			},
+			"hint": "Faire apparaître le milieu de $[AB]$."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

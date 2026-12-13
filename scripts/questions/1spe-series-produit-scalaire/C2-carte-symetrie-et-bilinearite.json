@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > propriétés",
+		"point": "1SPE-413"
+	},
+	"title": "Carte : symétrie et bilinéarité du produit scalaire",
+	"description": "Carte : symétrie, bilinéarité (facteur réel, distributivité), carré scalaire.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Propriétés de calcul du produit scalaire ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Symétrie** : $\\vec{u}\\cdot\\vec{v}=\\vec{v}\\cdot\\vec{u}$.",
+					"**Bilinéarité** : $\\left(k\\vec{u}\\right)\\cdot\\vec{v}=k\\left(\\vec{u}\\cdot\\vec{v}\\right)$ et $\\vec{u}\\cdot\\left(\\vec{v}+\\vec{w}\\right)=\\vec{u}\\cdot\\vec{v}+\\vec{u}\\cdot\\vec{w}$ (de même à gauche).",
+					"**Carré scalaire** : $\\vec{u}\\cdot\\vec{u}=\\lVert \\vec{u}\\rVert^2$."
+				]
+			},
+			"hint": "On calcule comme avec des nombres, ou presque."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

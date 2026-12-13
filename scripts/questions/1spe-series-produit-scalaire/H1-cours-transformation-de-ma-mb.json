@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > lieux de points",
+		"point": "1SPE-317"
+	},
+	"title": "Cours : transformation de MA·MB et cercle de diamètre [AB]",
+	"description": "Choix : MA·MB = MI² − IA² (I milieu de [AB]) ; MA·MB = 0 ⇔ M sur le cercle de diamètre [AB] ; triangle rectangle inscrit.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $A$ et $B$ deux points, $I$ le milieu de $[AB]$ et $M$ un point du plan. Le produit scalaire $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}$ est égal à :\n\n```choix\n- $MI^2-IA^2$\n- $MI^2+IA^2$\n- $MI^2-AB^2$\n- $MA\\times MB$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$ et $\\overrightarrow{MB}=\\overrightarrow{MI}+\\overrightarrow{IB}=\\overrightarrow{MI}-\\overrightarrow{IA}$.",
+					"Donc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$ (comme $(a+b)(a-b)=a^2-b^2$)."
+				]
+			},
+			"hint": "Fais apparaître $I$ dans $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ par la relation de Chasles."
+		},
+		{
+			"statement": "Soit $A$ et $B$ deux points distincts. L'ensemble des points $M$ tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$ est :\n\n```choix\n- le cercle de diamètre $[AB]$\n- la médiatrice de $[AB]$\n- le cercle de centre $A$ passant par $B$\n- la droite perpendiculaire à $(AB)$ en $A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$, avec $I$ milieu de $[AB]$ : il est nul si et seulement si $MI=IA$.",
+					"C'est le cercle de centre $I$ et de rayon $\\dfrac{AB}{2}$ : le cercle de diamètre $[AB]$."
+				]
+			},
+			"hint": "Pour $M$ différent de $A$ et de $B$, l'angle $\\widehat{AMB}$ est droit."
+		},
+		{
+			"statement": "Soit $A$ et $B$ deux points distincts et $M$ un point du cercle de diamètre $[AB]$, différent de $A$ et de $B$. Alors :\n\n```choix\n- le triangle $AMB$ est rectangle en $M$\n- le triangle $AMB$ est rectangle en $A$\n- le triangle $AMB$ est équilatéral\n- $MA=MB$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est sur le cercle de diamètre $[AB]$, donc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$ : les vecteurs $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ sont orthogonaux.",
+					"L'angle $\\widehat{AMB}$ est droit : le triangle est rectangle en $M$."
+				]
+			},
+			"hint": "Que vaut $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}$ pour un point de ce cercle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

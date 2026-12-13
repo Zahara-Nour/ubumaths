@@ -1,0 +1,178 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > angles et longueurs",
+		"point": "1SPE-319"
+	},
+	"title": "Méthode : que calculer dans un triangle, et avec quoi ?",
+	"description": "Choix de la démarche, sans calcul : deux côtés et l'angle compris → troisième côté (Al-Kashi) ; trois côtés → un angle (Al-Kashi) ; coordonnées → angle par le produit scalaire.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans le triangle $ABC$, on connaît $AB=6$, $AC=4$ et $\\widehat{BAC}=50^\\circ$. Que peut-on calculer directement, et avec quoi ?\n\n```choix\n- la longueur $BC$, par la formule d'Al-Kashi\n- la longueur $BC$, par le théorème de Pythagore\n- l'angle $\\widehat{ABC}$, par la formule d'Al-Kashi\n- la longueur $BC$, par $BC=AB\\times\\cos\\widehat{BAC}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux côtés et l'angle qu'ils forment : Al-Kashi donne le troisième côté, $BC^2=AB^2+AC^2-2\\times AB\\times AC\\times\\cos\\widehat{BAC}$.",
+					"Pythagore et le cosinus du triangle rectangle demandent un angle droit."
+				]
+			},
+			"hint": "Le triangle n'est pas rectangle : quelle formule relie trois côtés et un angle ?"
+		},
+		{
+			"statement": "Dans le triangle $ABC$, on connaît $AB=5$, $AC=7$ et $BC=8$. Que peut-on calculer directement, et avec quoi ?\n\n```choix\n- l'angle $\\widehat{BAC}$, par la formule d'Al-Kashi\n- l'angle $\\widehat{BAC}$, par $\\cos\\widehat{BAC}=\\dfrac{AB}{AC}$\n- rien : il manque un angle\n- l'angle $\\widehat{BAC}$, par le théorème de Pythagore\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois côtés sont connus : dans Al-Kashi, la seule inconnue est $\\cos\\widehat{BAC}$.",
+					"$\\cos\\widehat{BAC}=\\dfrac{AB^2+AC^2-BC^2}{2\\times AB\\times AC}$, puis la calculatrice donne l'angle."
+				]
+			},
+			"hint": "Dans la formule d'Al-Kashi, combien reste-t-il d'inconnues ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées de $A$, $B$ et $C$. Pour mesurer l'angle $\\widehat{BAC}$, on utilise :\n\n```choix\n- le produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$, les longueurs $AB$, $AC$, puis le cosinus\n- le déterminant de $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$\n- les coefficients directeurs de $(AB)$ et $(AC)$\n- le théorème de Pythagore dans $ABC$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos\\widehat{BAC}=\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{AB\\times AC}$ : le produit scalaire et les longueurs se calculent avec les coordonnées."
+				]
+			},
+			"hint": "Quelle formule donne le cosinus d'un angle à partir de deux vecteurs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > expressions du produit scalaire",
+		"point": "1SPE-412"
+	},
+	"title": "Cours : le signe du produit scalaire",
+	"description": "Choix : angle obtus → produit scalaire négatif ; projeté du côté opposé à B → négatif ; projeté en A → nul.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $\\vec{u}$ et $\\vec{v}$ deux vecteurs non nuls dont l'angle $\\left(\\vec{u},\\vec{v}\\right)$ est **obtus** (entre $90^\\circ$ et $180^\\circ$). Le produit scalaire $\\vec{u}\\cdot\\vec{v}$ est :\n\n```choix\n- strictement négatif\n- strictement positif\n- nul\n- positif ou négatif selon les normes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=\\lVert \\vec{u}\\rVert\\times\\lVert \\vec{v}\\rVert\\times\\cos\\left(\\vec{u},\\vec{v}\\right)$ : les normes sont positives, le signe est celui du cosinus.",
+					"Pour un angle obtus, le cosinus est négatif : le produit scalaire est **strictement négatif**."
+				]
+			},
+			"hint": "Les normes sont positives : quel facteur donne le signe ?"
+		},
+		{
+			"statement": "Soit $A$, $B$, $C$ trois points distincts et $H$ le projeté orthogonal de $C$ sur la droite $(AB)$. Le point $A$ est **entre** $H$ et $B$. Le produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ est :\n\n```choix\n- strictement négatif\n- strictement positif\n- nul\n- égal à $AB\\times AH$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AH}$.",
+					"Comme $A$ est entre $H$ et $B$, les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ sont de sens contraires : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-AB\\times AH<0$."
+				]
+			},
+			"hint": "Les vecteurs $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ sont-ils de même sens ?"
+		},
+		{
+			"statement": "Soit $A$, $B$, $C$ trois points distincts. Le projeté orthogonal de $C$ sur la droite $(AB)$ est le point $A$ lui-même. Le produit scalaire $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ est :\n\n```choix\n- nul\n- strictement positif\n- strictement négatif\n- égal à $AB\\times AC$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le projeté de $C$ est $A$ : $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AA}=0$.",
+					"L'angle $\\widehat{BAC}$ est droit : $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont orthogonaux."
+				]
+			},
+			"hint": "Remplace $C$ par son projeté : que devient le second vecteur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}
