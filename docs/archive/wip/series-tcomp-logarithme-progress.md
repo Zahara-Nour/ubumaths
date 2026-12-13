@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit (PR du lot ouverte)._
+_Mis à jour le 2026-12-13, après #4021 — chantier clos._
 
-- **État** : phase 0 validée ; 15 neufs et erreurs prévues de 19 publiés écrits, vérifiés, PR ouverte ·
-  **Prochaine action** : PR mergée → David crée les 15 brouillons et écrit les erreurs prévues en prod (commandes
-  § « Lot écrit ») ; puis migration de rangement · **En attente de David** : les deux écritures en prod, après le
-  merge · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-tcomp-logarithme`,
-  `feat/series-tcomp-logarithme` ; page à cocher https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE.
+- **État** : clos. 30 séries écrites en prod et rattachées au modèle de chapitre (#4021) ; 15 modèles neufs publiés
+  (#4006, rangés par #4016) ; erreurs prévues sur 19 publiés (146) · **Prochaine action** : aucune (chapitre suivant :
+  `/series-chapitre T_COMP`) · **En attente de David** : rien · **Pièges en cours** : aucun ; rien de neuf à verser au
+  skill `series-chapitre` · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -46,7 +45,7 @@ de Tle spé et Tle comp. Recommandation : ne pas les déplacer (question 5).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
 
-Données : [`questions/series-tcomp-logarithme-composition.py`](questions/series-tcomp-logarithme-composition.py)
+Données : [`questions/series-tcomp-logarithme-composition.py`](../../wip/questions/series-tcomp-logarithme-composition.py)
 (29 séries + 1 de Préparation, modèles × quantité, variations retenues, à écrire N1…N15, notes, écartés). Page à
 cocher, une fiche par modèle rangée par série : https://claude.ai/artifact/LcMCQ8LMB4MUBoyU6vvASE (capacité `db`).
 
@@ -189,11 +188,42 @@ lancé par David ; trois erreurs par case sans erreur, rien d'autre ne change :
   `e6b429b4` v1 (1 erreur), `7179a3b5` v2, `723779c8` v1, `7f13ca89` v5 cases 4 et 8, `a6b6db45`, `f455700a`,
   `d3301f2d` v1, `f1963ef2` v1 et v3, `ffd5c051` v1 (une par case), v4 et v5 ; N15 v2 case 1.
 
-Écritures en prod, par David, **après le merge de la PR du lot** (chemins absolus du worktree) :
+Écritures en prod, par David, **après le merge de la PR du lot** (#4006, mergée) (chemins absolus du worktree) :
 
 ```bash
-pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/questions/tcomp-series-logarithme --publier
-pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/update-published-questions.ts --lot logarithme-erreurs-tcomp --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/scripts/questions/tcomp-series-logarithme --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/scripts/update-published-questions.ts --lot logarithme-erreurs-tcomp --publier
+```
+
+## Brouillons en prod et migration de rangement (2026-12-13)
+
+- David a lancé les deux écritures : 15 brouillons créés (vérifiés en prod : 15 `draft`), 19 publiés relus
+  conformes et modifiés ; ids commités sur la branche.
+- `migration-rangement.ts` : 15 « rangé », aucun refus → `20261213163652_questions_tcomp_logarithme_rangement_tags.sql`.
+  `migrations-rangement-tags.test.ts` : vert avec (585 réussis), rouge sans (`select 1` : 4 échecs). Question d'accès :
+  personne ne lit rien de neuf (brouillons rangés et tagués, visibles des seuls admin et prof).
+- `security-auditor` : aucun finding ; structure identique à la migration sœur de la Binomiale hors données ; en
+  prod, 15 brouillons sans nœud ni tag, 10 codes de points présents. Avant `db:migrate` : `migration list --linked`,
+  seule 20261213163652 en attente.
+
+## Fichier des séries (2026-12-13)
+
+- David a publié les 15 modèles neufs (`publier-lot --publier` : 15/15, statut relu en base).
+- Générateur `docs/wip/questions/series-tcomp-logarithme-fichier.py` (ids, titres, nombres de variations et nœuds lus
+  en prod, MCP lecture seule) → `scripts/series/chapitres/T_COMP-logarithme.json` : 30 séries, 180 questions, comme la
+  composition (bilans 11, 14, 9 ; aucun écart).
+- Simulation contre la prod : 30 séries prêtes, 0 refus ; 0 chapitre de classe lié (aucune publication à faire).
+- Essai local (copie dans le scratchpad, `--modeles-par-titre`) : 20 modèles en brouillon publiés en local par SQL,
+  3 modèles absents ôtés de la copie (`99326dee`, `a1d2cb60`, `4f95bcc7` : 171 questions) ; modèle de chapitre
+  « (essai) » `c0c0…c0f1` lié au chapitre `c0c0…c0f2` (classe locale de Tle). 30 enregistrées, rattachées, publiées ;
+  relance : 0 écriture. `pnpm voir` côté prof : Préparation dans sa section, trois parties, groupes, bilan en fin de
+  partie, 0 erreur de console.
+- Écriture en prod par David (`--publier`, sur le fichier du worktree) : 30 enregistrées, 30 rattachées, 0 publication
+  (aucun chapitre lié). Vérifié en prod : 30 séries, 30 rattachements, 1 en Préparation, aucune sans notion ni partie,
+  93 lignes et 180 questions (comme le fichier), variations retenues sur 14 séries. Commande lancée :
+
+```bash
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-series/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-series/scripts/series/chapitres/T_COMP-logarithme.json --publier
 ```
 
 ## Journal
@@ -202,3 +232,10 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme/scripts/upda
 - 2026-12-13 : composition et questions 1 à 5 validées (« je valide ») ; phase 0 du lot à écrire.
 - 2026-12-13 : phase 0 du lot proposée (15 neufs, erreurs prévues de 19 publiés, pas 36).
 - 2026-12-13 : phase 0 validée (« je valide ») ; 15 neufs et erreurs prévues de 19 publiés écrits et vérifiés ; PR du lot.
+- 2026-12-13 : #4006 mergée (trois fusions de `main` ; un test de calculatrice rouge sans lien, refait par la CI suivante) ; écritures en prod demandées à David.
+- 2026-12-13 : #4016 mergée (migration de rangement) ; `db:migrate` demandé à David, avec la migration du cercle de 6e en attente aussi.
+- 2026-12-13 : `db:migrate` par David (avec la migration du cercle de 6e) ; 15 modèles rangés et tagués vérifiés en prod ; relecture demandée.
+- 2026-12-13 : relecture validée par David (validation 4) ; `publier-lot` simulé : 15 brouillons passent le contrôle ; publication demandée.
+- 2026-12-13 : 15 modèles publiés par David ; fichier des 30 séries écrit, simulé, essayé en local ; écriture en prod demandée.
+- 2026-12-13 : 30 séries écrites en prod par David et vérifiées ; ids commités.
+- 2026-12-13 : #4021 mergée (ids des séries) ; chantier clos, journal archivé.

@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3994 (ch. 3)._
+_Mis à jour le 2026-12-13, après #4014 (ch. 4)._
 
-- **État** : 14 modèles `2` en prod ; ch. 1 (26 séries), ch. 2 (17 séries) et ch. 3 (21 séries) faits · **Prochaine action** :
-  `/series-chapitre 2` (ch. 4, calcul algébrique) · **En attente de David** : rien · **Pièges en cours** :
+- **État** : 14 modèles `2` en prod ; ch. 1 (26 séries), ch. 2 (17 séries), ch. 3 (21 séries) et ch. 4 (27 séries) faits · **Prochaine action** :
+  `/series-chapitre 2` (ch. 5, information chiffrée) · **En attente de David** : rien · **Pièges en cours** :
   modèles en `draft`, liés à aucune classe (David les publiera et les liera d'un coup en préparant ses classes) · **Worktree / branche** : aucun.
 
 ---
@@ -157,7 +157,7 @@ ne seront publiées nulle part tant qu'une classe n'est pas liée.
 | 1   | Nombres réels                | ✅ 26 (23 + 3 de Préparation), `scripts/series/chapitres/2-nombres-reels.json`, #3928          | `series-seconde-reels`            |
 | 2   | Notion de fonction           | ✅ 17 (15 + 2 de Préparation), `scripts/series/chapitres/2-notion-de-fonction.json`, #3948     | `series-seconde-fonctions`        |
 | 3   | Multiples et diviseurs       | ✅ 21 (20 + 1 de Préparation), `scripts/series/chapitres/2-multiples-et-diviseurs.json`, #3994 | `series-seconde-arithmetique`     |
-| 4   | Calcul algébrique            | à faire                                                                                        | `series-seconde-calcul`           |
+| 4   | Calcul algébrique            | ✅ 27 (25 + 2 de Préparation), `scripts/series/chapitres/2-calcul-algebrique.json`, #4014      | `series-seconde-calcul`           |
 | 5   | Information chiffrée         | à faire                                                                                        | `series-seconde-information`      |
 | 6   | Vecteurs                     | à faire                                                                                        | `series-seconde-vecteurs`         |
 | 7   | Équations et inéquations     | à faire                                                                                        | `series-seconde-equations`        |
@@ -173,8 +173,9 @@ ne seront publiées nulle part tant qu'une classe n'est pas liée.
 
 Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore incomplets, date.
 
-| Chapitre                                | Prérequis mis en Préparation                                                                                                                                                               | À revoir quand                                                                                      |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| 1 · Nombres réels (2026-12-13)          | collège, 3 séries : droite graduée et comparaison (5e) ; racines carrées et rationnels (4e) ; inéquations ax ⩾ b (3e). Seulement des Applications, aucun modèle de Cours du collège retenu | quand le collège aura des Cours sur ces notions : en ajouter un en tête de chaque Préparation       |
-| 2 · Notion de fonction (2026-12-13)     | collège, 2 séries : image et antécédent (3e) ; formules et grandeurs (5e, 4e). Seulement des Applications, aucun modèle de Cours du collège retenu                                         | quand le collège aura des Cours sur image et antécédent : en ajouter un en tête de la Préparation   |
-| 3 · Multiples et diviseurs (2026-12-13) | collège, 1 série : multiples, diviseurs, critères de divisibilité (5e, 3e). Seulement des Applications, aucun modèle de Cours du collège retenu                                            | quand le collège aura des Cours sur multiples et critères : en ajouter un en tête de la Préparation |
+| Chapitre                                | Prérequis mis en Préparation                                                                                                                                                                                                                                                                                | À revoir quand                                                                                                       |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 1 · Nombres réels (2026-12-13)          | collège, 3 séries : droite graduée et comparaison (5e) ; racines carrées et rationnels (4e) ; inéquations ax ⩾ b (3e). Seulement des Applications, aucun modèle de Cours du collège retenu                                                                                                                  | quand le collège aura des Cours sur ces notions : en ajouter un en tête de chaque Préparation                        |
+| 2 · Notion de fonction (2026-12-13)     | collège, 2 séries : image et antécédent (3e) ; formules et grandeurs (5e, 4e). Seulement des Applications, aucun modèle de Cours du collège retenu                                                                                                                                                          | quand le collège aura des Cours sur image et antécédent : en ajouter un en tête de la Préparation                    |
+| 3 · Multiples et diviseurs (2026-12-13) | collège, 1 série : multiples, diviseurs, critères de divisibilité (5e, 3e). Seulement des Applications, aucun modèle de Cours du collège retenu                                                                                                                                                             | quand le collège aura des Cours sur multiples et critères : en ajouter un en tête de la Préparation                  |
+| 4 · Calcul algébrique (2026-12-13)      | 3e, 2 séries : puissances (a⁻ⁿ, a⁰, base négative, puissances de 10) ; développer et réduire (parenthèses, (b ± ax)², factoriser a² ± 2ab + b²). Seulement des Applications, aucun modèle de Cours du collège retenu ; les séries de 2de empruntent aussi 8 Cours, Méthodes et Problèmes de 3e (puissances) | quand le collège aura des Cours sur les puissances et le développement : en ajouter un en tête de chaque Préparation |

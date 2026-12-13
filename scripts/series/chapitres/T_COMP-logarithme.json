@@ -1,0 +1,950 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Résoudre quand l'inconnue est en exposant : le logarithme",
+		"id": "4d366932-a465-4c44-b969-b1fa00e60012"
+	},
+	"grade": "T_COMP",
+	"niveauxAcceptes": ["T_SPE"],
+	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "0833de53-6205-4c1e-9d40-42f91dd0ff2e",
+			"title": "Term Comp · Définition de ln · Cours",
+			"series_type": "course",
+			"notion": "réciproque de l'exponentielle",
+			"notion_node_id": "0adbade6-ccd6-459e-8902-7c20b5154e63",
+			"group_name": "Définition de ln",
+			"part_name": "La fonction logarithme",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fonction réciproque",
+					"templateId": "b52763c5-432d-4d8c-a680-5848e744103e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : le logarithme népérien, réciproque de l'exponentielle",
+					"templateId": "76ff70eb-efda-4ba7-8233-16c9b3d125f7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : définition du logarithme népérien (choix)",
+					"templateId": "ff945873-5bd3-4966-bedf-b950781ac653",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e1598e7e-72ab-4108-96ed-53626da2ce61",
+			"title": "Term Comp · Définition de ln · Applications",
+			"series_type": "applications",
+			"notion": "réciproque de l'exponentielle",
+			"notion_node_id": "0adbade6-ccd6-459e-8902-7c20b5154e63",
+			"group_name": "Définition de ln",
+			"part_name": "La fonction logarithme",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "ln et exp, fonctions réciproques : calculer sans calculatrice",
+					"templateId": "1a57c0a4-8992-4c3f-8ca7-f1a7ce9320dc",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation avec exp",
+					"templateId": "66f033c1-32f2-4517-a38c-819fb9b32abe",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "dd65c602-f20f-481f-ab01-74c5168ce88b",
+			"title": "Term Comp · Courbe de ln · Cours",
+			"series_type": "course",
+			"notion": "courbe",
+			"notion_node_id": "21d40810-8b89-48c9-bbe6-c2b376e1f90c",
+			"group_name": "Courbe de ln",
+			"part_name": "La fonction logarithme",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Courbes de ln et exp : symétrie par rapport à y = x",
+					"templateId": "9ad36217-5f60-45c7-83ce-a1a870adc5da",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître la courbe de ln",
+					"templateId": "74b103a8-2b7e-4647-b056-65a97e598659",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variations de ln : comparer, signe",
+					"templateId": "86c59a05-936c-41a5-a05e-d85ab56a2bfb",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3]
+				},
+				{
+					"modele": "Cours : la courbe de la fonction ln",
+					"templateId": "b9d07c7b-1e16-4e77-8772-f6e544b7dffe",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "67652d83-2b8b-412d-b830-acfea334a594",
+			"title": "Term Comp · Courbe de ln · Applications",
+			"series_type": "applications",
+			"notion": "courbe",
+			"notion_node_id": "21d40810-8b89-48c9-bbe6-c2b376e1f90c",
+			"group_name": "Courbe de ln",
+			"part_name": "La fonction logarithme",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Variations de ln : comparer, signe",
+					"templateId": "86c59a05-936c-41a5-a05e-d85ab56a2bfb",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Problème : utiliser l'allure des courbes de référence",
+					"templateId": "04f3fc54-133f-436f-8bab-359545065a88",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "9cc6662b-6caa-4791-b481-db99e0a1320d",
+			"title": "Term Comp · Limites de ln · Cours",
+			"series_type": "course",
+			"notion": "limites usuelles",
+			"notion_node_id": "d4b6eedb-c034-44f3-b37e-02f203fbb228",
+			"group_name": "Limites de ln",
+			"part_name": "La fonction logarithme",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : limites de la fonction logarithme népérien",
+					"templateId": "e49adb14-031a-4457-b5f4-94e87cfd4092",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Cours : les limites de la fonction ln",
+					"templateId": "0631932e-1b09-4116-a150-d1d3cf2e6f0c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "444ad304-a989-4e46-969d-b5bd8cb78b84",
+			"title": "Term Comp · Limites de ln · Applications",
+			"series_type": "applications",
+			"notion": "limites usuelles",
+			"notion_node_id": "d4b6eedb-c034-44f3-b37e-02f203fbb228",
+			"group_name": "Limites de ln",
+			"part_name": "La fonction logarithme",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Cours : limites de la fonction logarithme népérien",
+					"templateId": "e49adb14-031a-4457-b5f4-94e87cfd4092",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				},
+				{
+					"modele": "Limite de b + a ln x en 0",
+					"templateId": "a6b6db45-3c42-42a3-b697-5a31f3e7f0cc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une fonction avec ln, sans forme indéterminée",
+					"templateId": "99326dee-fede-4759-ae26-788fac2d614f",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				}
+			]
+		},
+		{
+			"id": "a41598e8-db55-40eb-943e-94a418cf6f11",
+			"title": "Term Comp · La fonction logarithme · Bilan",
+			"series_type": "review",
+			"notion": "Fonctions",
+			"notion_node_id": "b138aafc-ad8a-4c13-8865-46fa2684e888",
+			"group_name": null,
+			"part_name": "La fonction logarithme",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : la fonction réciproque",
+					"templateId": "b52763c5-432d-4d8c-a680-5848e744103e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "ln et exp, fonctions réciproques : calculer sans calculatrice",
+					"templateId": "1a57c0a4-8992-4c3f-8ca7-f1a7ce9320dc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation avec exp",
+					"templateId": "66f033c1-32f2-4517-a38c-819fb9b32abe",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Courbes de ln et exp : symétrie par rapport à y = x",
+					"templateId": "9ad36217-5f60-45c7-83ce-a1a870adc5da",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître la courbe de ln",
+					"templateId": "74b103a8-2b7e-4647-b056-65a97e598659",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variations de ln : comparer, signe",
+					"templateId": "86c59a05-936c-41a5-a05e-d85ab56a2bfb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 3]
+				},
+				{
+					"modele": "Problème : utiliser l'allure des courbes de référence",
+					"templateId": "04f3fc54-133f-436f-8bab-359545065a88",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Cours : limites de la fonction logarithme népérien",
+					"templateId": "e49adb14-031a-4457-b5f4-94e87cfd4092",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Limite de b + a ln x en 0",
+					"templateId": "a6b6db45-3c42-42a3-b697-5a31f3e7f0cc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Limite d'une fonction avec ln, sans forme indéterminée",
+					"templateId": "99326dee-fede-4759-ae26-788fac2d614f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Cours : définition du logarithme népérien (choix)",
+					"templateId": "ff945873-5bd3-4966-bedf-b950781ac653",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e855ef63-b155-461f-97a8-8383de297086",
+			"title": "Term Comp · Propriétés de ln · Cours",
+			"series_type": "course",
+			"notion": "propriétés algébriques",
+			"notion_node_id": "dae7b3f1-f2c2-4c31-85e6-0949d23ecd43",
+			"group_name": "Propriétés de ln",
+			"part_name": "Calculer avec ln",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Propriétés algébriques du logarithme",
+					"templateId": "7c8b341b-34e4-4328-9e21-d4b508796021",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : propriétés algébriques du logarithme (carte)",
+					"templateId": "353b4748-c1a3-43a7-8578-c63a831a3f33",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5624bbb5-2b98-4575-8faa-bb7752d08b5f",
+			"title": "Term Comp · Propriétés de ln · Méthodes",
+			"series_type": "methods",
+			"notion": "propriétés algébriques",
+			"notion_node_id": "dae7b3f1-f2c2-4c31-85e6-0949d23ecd43",
+			"group_name": "Propriétés de ln",
+			"part_name": "Calculer avec ln",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle propriété du logarithme utiliser ?",
+					"templateId": "d895cd63-f60e-4507-93a7-4098d1c2670b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9def6b34-c1e4-4521-9e96-1272d9536633",
+			"title": "Term Comp · Propriétés de ln · Applications",
+			"series_type": "applications",
+			"notion": "propriétés algébriques",
+			"notion_node_id": "dae7b3f1-f2c2-4c31-85e6-0949d23ecd43",
+			"group_name": "Propriétés de ln",
+			"part_name": "Calculer avec ln",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Propriétés algébriques du logarithme",
+					"templateId": "ffd5c051-3db1-416b-9279-ee740ffb8d34",
+					"quantity": 7,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c83e1fb2-1de6-4295-9786-f872657b89ce",
+			"title": "Term Comp · Propriétés de ln · Démonstrations",
+			"series_type": "proofs",
+			"notion": "propriétés algébriques",
+			"notion_node_id": "dae7b3f1-f2c2-4c31-85e6-0949d23ecd43",
+			"group_name": "Propriétés de ln",
+			"part_name": "Calculer avec ln",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer ln(ab) = ln a + ln b",
+					"templateId": "8d478fb8-1d37-45a4-bf5f-35de3a33e492",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer ln(1/a) = −ln a",
+					"templateId": "2fdb4844-39c6-40a9-ad4f-04b6eff4a9d1",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9ee32fed-eadd-4f4e-81af-4d5a13bbaf84",
+			"title": "Term Comp · Équations et inéquations avec ln · Méthodes",
+			"series_type": "methods",
+			"notion": "équations et inéquations",
+			"notion_node_id": "ee6b005b-726d-4836-9a78-dc271e7259cf",
+			"group_name": "Équations et inéquations avec ln",
+			"part_name": "Calculer avec ln",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : résoudre une équation avec ln ou exp (étapes)",
+					"templateId": "6db86c85-bf17-4993-a0eb-8f13a428ce2d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : inéquation avec ln ou exp, le sens change-t-il ?",
+					"templateId": "80c48f6c-2d5b-4382-991d-90ecfb213baa",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "595205c6-594b-4c20-8215-84624b4d3f49",
+			"title": "Term Comp · Équations et inéquations avec ln · Applications",
+			"series_type": "applications",
+			"notion": "équations et inéquations",
+			"notion_node_id": "ee6b005b-726d-4836-9a78-dc271e7259cf",
+			"group_name": "Équations et inéquations avec ln",
+			"part_name": "Calculer avec ln",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre une équation avec ln",
+					"templateId": "d3301f2d-6293-4766-a789-d432cb11b489",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 5]
+				},
+				{
+					"modele": "Résoudre une équation avec exp",
+					"templateId": "66f033c1-32f2-4517-a38c-819fb9b32abe",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Résoudre une inéquation avec ln",
+					"templateId": "14036c68-6854-422b-b06d-3890b3745573",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1473b4eb-cb43-4bab-ab9c-09a6842a58b9",
+			"title": "Term Comp · Équations et inéquations avec ln · Problèmes",
+			"series_type": "problems",
+			"notion": "équations et inéquations",
+			"notion_node_id": "ee6b005b-726d-4836-9a78-dc271e7259cf",
+			"group_name": "Équations et inéquations avec ln",
+			"part_name": "Calculer avec ln",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : demi-vie, doublement (exp et ln)",
+					"templateId": "28ede1b8-76ec-4343-aab3-cd4f5f8a37a2",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : durée avant de passer un seuil (exp et ln)",
+					"templateId": "28359b03-ea54-4936-bc9f-333fa53bee45",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3fb23c87-c889-43bc-92cb-e6b8a436189c",
+			"title": "Term Comp · Seuils · Méthodes",
+			"series_type": "methods",
+			"notion": "seuil",
+			"notion_node_id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"group_name": "Seuils",
+			"part_name": "Calculer avec ln",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : plus petit n tel que qⁿ passe un seuil (étapes)",
+					"templateId": "a9e704c1-9d00-4e2e-8b36-7407f9cf692b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b167f024-87f0-4125-bc23-e74361a32e13",
+			"title": "Term Comp · Seuils · Applications",
+			"series_type": "applications",
+			"notion": "seuil",
+			"notion_node_id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"group_name": "Seuils",
+			"part_name": "Calculer avec ln",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Seuil : plus petit entier n tel que qⁿ dépasse une valeur (logarithme)",
+					"templateId": "f1963ef2-4618-4ae7-9491-9955dacd0258",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "644b948c-b0a6-414d-b4ca-5fa63483d774",
+			"title": "Term Comp · Seuils · Problèmes",
+			"series_type": "problems",
+			"notion": "seuil",
+			"notion_node_id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"group_name": "Seuils",
+			"part_name": "Calculer avec ln",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Seuil par la loi binomiale",
+					"templateId": "4ee9a359-c6b1-43af-9082-24cc6cdc8c53",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Problème : seuil d'une évolution à taux fixe (ln)",
+					"templateId": "4f1e938f-b98a-47c3-a5d8-3e7cc7484198",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "25ba3aa8-e9f2-4603-ab84-f5107e819016",
+			"title": "Term Comp · Calculer un logarithme · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "propriétés algébriques",
+			"notion_node_id": "dae7b3f1-f2c2-4c31-85e6-0949d23ecd43",
+			"group_name": "Calculer un logarithme",
+			"part_name": "Calculer avec ln",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Algorithme de Briggs pour le logarithme en Python",
+					"templateId": "f455700a-468b-4ca0-bf2d-2b7bde135416",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer l'algorithme de Briggs pour le logarithme en Python",
+					"templateId": "a1d2cb60-8303-45b8-acee-8d5710413c50",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Algorithme de Brouncker pour ln 2 en Python",
+					"templateId": "baf6dc34-8ffb-4e8f-bac7-a59775d18e0d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer l'algorithme de Brouncker pour ln 2 en Python",
+					"templateId": "4f95bcc7-0fad-43af-9808-815a4b33b7f7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "b8786514-35a9-4298-a383-12a73b2265af",
+			"title": "Term Comp · Calculer avec ln · Bilan",
+			"series_type": "review",
+			"notion": "Logarithmes",
+			"notion_node_id": "f4c26640-7694-416f-b89a-b066e7f4928d",
+			"group_name": null,
+			"part_name": "Calculer avec ln",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Propriétés algébriques du logarithme",
+					"templateId": "7c8b341b-34e4-4328-9e21-d4b508796021",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Propriétés algébriques du logarithme",
+					"templateId": "ffd5c051-3db1-416b-9279-ee740ffb8d34",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation avec ln",
+					"templateId": "d3301f2d-6293-4766-a789-d432cb11b489",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 5]
+				},
+				{
+					"modele": "Résoudre une équation avec exp",
+					"templateId": "66f033c1-32f2-4517-a38c-819fb9b32abe",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Résoudre une inéquation avec ln",
+					"templateId": "14036c68-6854-422b-b06d-3890b3745573",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : demi-vie, doublement (exp et ln)",
+					"templateId": "28ede1b8-76ec-4343-aab3-cd4f5f8a37a2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Seuil : plus petit entier n tel que qⁿ dépasse une valeur (logarithme)",
+					"templateId": "f1963ef2-4618-4ae7-9491-9955dacd0258",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Seuil par la loi binomiale",
+					"templateId": "4ee9a359-c6b1-43af-9082-24cc6cdc8c53",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Méthode : quelle propriété du logarithme utiliser ?",
+					"templateId": "d895cd63-f60e-4507-93a7-4098d1c2670b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre une équation avec ln ou exp (étapes)",
+					"templateId": "6db86c85-bf17-4993-a0eb-8f13a428ce2d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : inéquation avec ln ou exp, le sens change-t-il ?",
+					"templateId": "80c48f6c-2d5b-4382-991d-90ecfb213baa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : durée avant de passer un seuil (exp et ln)",
+					"templateId": "28359b03-ea54-4936-bc9f-333fa53bee45",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : plus petit n tel que qⁿ passe un seuil (étapes)",
+					"templateId": "a9e704c1-9d00-4e2e-8b36-7407f9cf692b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : seuil d'une évolution à taux fixe (ln)",
+					"templateId": "4f1e938f-b98a-47c3-a5d8-3e7cc7484198",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a7c7fb90-de16-4771-a93b-47718dcfb336",
+			"title": "Term Comp · Dérivée de ln · Cours",
+			"series_type": "course",
+			"notion": "dérivée",
+			"notion_node_id": "2d14fb5c-ed63-4d93-a22b-b273e3cace24",
+			"group_name": "Dérivée de ln",
+			"part_name": "Dériver et étudier",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Dérivée de la fonction logarithme",
+					"templateId": "9de80159-979b-4917-81e4-8e956147dafc",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : dérivée de ln et de ln u (carte)",
+					"templateId": "029e053c-5304-4831-821f-c596729654cc",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "abc8e5b4-8b20-4e65-8e11-0d3ffab490ca",
+			"title": "Term Comp · Dérivée de ln · Applications",
+			"series_type": "applications",
+			"notion": "dérivée",
+			"notion_node_id": "2d14fb5c-ed63-4d93-a22b-b273e3cace24",
+			"group_name": "Dérivée de ln",
+			"part_name": "Dériver et étudier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Dérivée d'une fonction avec ln",
+					"templateId": "723779c8-23a5-4768-9648-a19cab5558be",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3cf1e2a2-aa44-4a5d-a4a5-3b641c9b0083",
+			"title": "Term Comp · Dérivée de ln · Démonstrations",
+			"series_type": "proofs",
+			"notion": "dérivée",
+			"notion_node_id": "2d14fb5c-ed63-4d93-a22b-b273e3cace24",
+			"group_name": "Dérivée de ln",
+			"part_name": "Dériver et étudier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer la dérivée de la fonction logarithme népérien",
+					"templateId": "2d8d1efd-3882-4797-b7ed-adf3b3e40b31",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2415a304-7ed3-4e60-8d84-7d9bb186f53f",
+			"title": "Term Comp · Dérivée de ln u · Méthodes",
+			"series_type": "methods",
+			"notion": "fonctions composées",
+			"notion_node_id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+			"group_name": "Dérivée de ln u",
+			"part_name": "Dériver et étudier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle formule pour dériver cette fonction avec ln ?",
+					"templateId": "00290647-b4f3-4b3a-a3d4-bb99744e8e4f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "76d08588-4bb1-4634-995b-4b68c54cc497",
+			"title": "Term Comp · Dérivée de ln u · Applications",
+			"series_type": "applications",
+			"notion": "fonctions composées",
+			"notion_node_id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+			"group_name": "Dérivée de ln u",
+			"part_name": "Dériver et étudier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Dériver x ↦ ln(u(x))",
+					"templateId": "ae42147e-460b-48ee-8330-f999ddc76275",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivée de eᵘ, ln u et u²",
+					"templateId": "50feeefd-27d8-4b73-9e97-e3226091fb0a",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 2, 7, 8]
+				}
+			]
+		},
+		{
+			"id": "341c0198-a4fe-4b13-b7ed-5e8a184083eb",
+			"title": "Term Comp · Dérivée de ln u · Démonstrations",
+			"series_type": "proofs",
+			"notion": "fonctions composées",
+			"notion_node_id": "42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb",
+			"group_name": "Dérivée de ln u",
+			"part_name": "Dériver et étudier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer la dérivée de x ↦ ln(u(x))",
+					"templateId": "9b1aab7c-2b47-49be-9605-bbd138e9a9e2",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f7fb0b6c-b7b4-4802-9a41-b3e0e3e29018",
+			"title": "Term Comp · Étudier une fonction avec ln · Méthodes",
+			"series_type": "methods",
+			"notion": "Logarithmes",
+			"notion_node_id": "f4c26640-7694-416f-b89a-b066e7f4928d",
+			"group_name": "Étudier une fonction avec ln",
+			"part_name": "Dériver et étudier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : étudier les variations d'une fonction avec ln (étapes)",
+					"templateId": "447167a7-cb4e-4e5c-96de-cd9dde2c9c32",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "15e16e87-ae18-4ec1-a15d-9cb886a662c9",
+			"title": "Term Comp · Étudier une fonction avec ln · Applications",
+			"series_type": "applications",
+			"notion": "Logarithmes",
+			"notion_node_id": "f4c26640-7694-416f-b89a-b066e7f4928d",
+			"group_name": "Étudier une fonction avec ln",
+			"part_name": "Dériver et étudier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Intervalle de croissance ou de décroissance d'une fonction avec ln",
+					"templateId": "7f13ca89-ad64-4665-9f6b-e11fad8f8b08",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des valeurs intermédiaires : nombre de solutions de f(x) = k",
+					"templateId": "2491dd75-f888-4b86-aff6-e969c375cb5c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				}
+			]
+		},
+		{
+			"id": "1c2aafd6-39cf-4201-8e67-45c054d57d94",
+			"title": "Term Comp · Étudier une fonction avec ln · Problèmes",
+			"series_type": "problems",
+			"notion": "Logarithmes",
+			"notion_node_id": "f4c26640-7694-416f-b89a-b066e7f4928d",
+			"group_name": "Étudier une fonction avec ln",
+			"part_name": "Dériver et étudier",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : optimiser une fonction avec ln",
+					"templateId": "58845f60-5fcc-453e-bdb1-d52b5dc0f7a4",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8b1f4e69-f44c-4333-aa94-060084b7ac66",
+			"title": "Term Comp · Dériver et étudier · Bilan",
+			"series_type": "review",
+			"notion": "Fonctions",
+			"notion_node_id": "b138aafc-ad8a-4c13-8865-46fa2684e888",
+			"group_name": null,
+			"part_name": "Dériver et étudier",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Dérivée de la fonction logarithme",
+					"templateId": "9de80159-979b-4917-81e4-8e956147dafc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivée d'une fonction avec ln",
+					"templateId": "723779c8-23a5-4768-9648-a19cab5558be",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver x ↦ ln(u(x))",
+					"templateId": "ae42147e-460b-48ee-8330-f999ddc76275",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivée de eᵘ, ln u et u²",
+					"templateId": "50feeefd-27d8-4b73-9e97-e3226091fb0a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2, 7, 8]
+				},
+				{
+					"modele": "Intervalle de croissance ou de décroissance d'une fonction avec ln",
+					"templateId": "7f13ca89-ad64-4665-9f6b-e11fad8f8b08",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Théorème des valeurs intermédiaires : nombre de solutions de f(x) = k",
+					"templateId": "2491dd75-f888-4b86-aff6-e969c375cb5c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Méthode : quelle formule pour dériver cette fonction avec ln ?",
+					"templateId": "00290647-b4f3-4b3a-a3d4-bb99744e8e4f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : étudier les variations d'une fonction avec ln (étapes)",
+					"templateId": "447167a7-cb4e-4e5c-96de-cd9dde2c9c32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : optimiser une fonction avec ln",
+					"templateId": "58845f60-5fcc-453e-bdb1-d52b5dc0f7a4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0e423447-81a5-4381-ab28-e04b7189dd8c",
+			"title": "Term Comp · Préparation · La fonction exponentielle (rappels de 1re)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Exponentielle d'une somme",
+					"templateId": "c24d21e1-1441-4f0a-90fd-12a0288a234a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quotient, puissance et inverse d'exponentielles",
+					"templateId": "e36e6b45-7f05-45f9-bd23-824d90b21db2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produit d'exponentielles",
+					"templateId": "e6b429b4-e6b4-41a1-b25b-57b66c989ce4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Quotient d'exponentielles",
+					"templateId": "6137a555-a62d-4382-b509-4a6f7cbd346b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe et sens de variation de exp",
+					"templateId": "49e4a5eb-0d99-4958-b12c-7a983acacf56",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : comparer deux exponentielles",
+					"templateId": "d4c6df76-e982-4ab1-8b24-41332f61caed",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la courbe de la fonction exponentielle",
+					"templateId": "3eb2a96c-98d4-4b35-b06c-232339ccdbe5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation du type eᵘ = eᶜ",
+					"templateId": "6fe11613-789b-43c1-a38b-0d72bcb0d44e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation du type eᵘ = eᵛ",
+					"templateId": "7179a3b5-580a-4696-a22e-cd5f89c32c29",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation du type eᵘ < eᶜ",
+					"templateId": "6a5e58da-8015-4d0d-9a1f-6c8e8d9cae4d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

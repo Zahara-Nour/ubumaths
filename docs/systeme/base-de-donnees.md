@@ -1209,7 +1209,10 @@ qui termine d'abord en défaite une bataille au sablier vide depuis plus de 2 s)
 victoire à 0 ; faux : aucun PV rendu, attente `wait_seconds` ; idempotente par `next_position`),
 `czar_stop` (défaite), `czar_flag` (règles du Grand Prix : question en cours sautée, un rapport
 par question au nom du prof) et `czar_settle` (relecture de l'état). Abandonner = supprimer la
-bataille (CASCADE). Effacement nocturne : PR 5 du chantier.
+bataille (CASCADE). Tables éphémères : effacées chaque nuit par `purge_czar_battles()` (batailles
+finies depuis plus de 2 h, jamais finies créées depuis plus de 4 h ; étape 5 de `run_cleanup_all`,
+run noté `failed` si elle échoue ; migration `20261213172204`, test `czar-effacement.test.ts`,
+[bataille-czar.md](bataille-czar.md#effacement-nocturne)).
 
 **Une seule partie ouverte par classe, tous jeux confondus** (décision de David du 2026-12-13) :
 un index unique partiel par table, et le trigger `class_game_one_open_per_class` (avant insertion,

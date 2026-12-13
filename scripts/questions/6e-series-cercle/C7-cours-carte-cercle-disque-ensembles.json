@@ -1,0 +1,33 @@
+{
+	"id": "37d17590-ce6b-4285-b667-e0b9bdef9210",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > cercle",
+		"point": "6-163"
+	},
+	"title": "Cours : le cercle et le disque, des ensembles de points",
+	"description": "Carte de cours : cercle = points à r du centre, disque = points à r au plus ; sur le cercle, dans le disque, hors du disque selon OM",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le disque grisé a pour centre $O$ et pour rayon $3~\\unit{cm}$. Quels points forment le cercle ? le disque ? Où sont $M$, $N$ et $P$ ?\n\n```figure\nfenetre: -4.5 ; 4.5 ; -4.2 ; 4.2\ndescription: Un disque grisé de centre O et de rayon 3 cm ; un point M sur le cercle, un point N à l'intérieur, un point P à l'extérieur.\n---\nO = point(0, 0, etiquette=\"bas\")\ncercle(O, rayon=3, couleur=\"bleu\", epaisseur=2, remplissage=\"gris\", opacite_fond=0.3)\nM = point(O, longueur=3, angle=60, etiquette=\"haut-droite\", couleur=\"rouge\")\nN = point(O, longueur=1.6, angle=200, etiquette=\"gauche\", couleur=\"rouge\")\nP = point(O, longueur=3.9, angle=-35, etiquette=\"droite\", couleur=\"rouge\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **cercle** de centre $O$ et de rayon $3~\\unit{cm}$ est formé de **tous les points situés à $3~\\unit{cm}$ de $O$**, ni plus ni moins.",
+					"Le **disque** de centre $O$ et de rayon $3~\\unit{cm}$ est formé de tous les points situés **à $3~\\unit{cm}$ de $O$ au plus**.",
+					"$OM=3~\\unit{cm}$ : $M$ est $\\textcolor{{{color:primary.0}}}{\\text{sur le cercle}}$ ; $ON<3~\\unit{cm}$ : $N$ est $\\textcolor{{{color:primary.0}}}{\\text{dans le disque}}$ ; $OP>3~\\unit{cm}$ : $P$ est $\\textcolor{{{color:primary.0}}}{\\text{hors du disque}}$."
+				]
+			},
+			"hint": "Compare la distance de chaque point au centre avec le rayon."
+		}
+	],
+	"testSpecs": []
+}

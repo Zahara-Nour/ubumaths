@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4011._
+_Mis à jour le 2026-12-13, après #4019. Chantier clos._
 
-- **État** : 13 modèles écrits (`feat/series-6e-cercle`, poussée, sans PR) ; erreurs prévues de 4 modèles mergées
-  (#4011) · **Prochaine action** : après les brouillons créés en prod par David, migration de rangement (tags) sur
-  `feat/series-6e-cercle` ; `update-published-questions --lot cercle-erreurs-6 --publier` par David (depuis `main`) · **En attente de David** : `create-questions --publier` sur le worktree, `update-published-questions … --publier` · **Pièges en cours** : 0
-  chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-cercle` (`feat/series-6e-cercle`) ; serveur de dev sur 5177.
+- **État** : clos. 13 modèles neufs publiés, erreurs prévues de 4 modèles publiés, 16 séries en prod (`6-cercle.json`)
+  · **Prochaine action** : aucune (chapitre suivant : `/series-chapitre 6`, ch. 4) · **En attente de David** : rien
+  · **Pièges en cours** : 0 chapitre de classe lié (séries publiées nulle part tant qu'une classe n'est pas liée)
+  · **Worktree / branche** : aucun.
 
 ---
 
@@ -46,7 +46,7 @@ sont à choix ou à tracer (erreurs déjà prévues sur les tracés).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
 
-Données : [`questions/series-6e-cercle-composition.py`](questions/series-6e-cercle-composition.py) (séries,
+Données : [`questions/series-6e-cercle-composition.py`](../../wip/questions/series-6e-cercle-composition.py) (séries,
 modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/R6NMzvCfUh2DJywNYdJRxm (capacité `db`).
 
@@ -189,8 +189,24 @@ Les deux phases 0 (13 modèles neufs ; erreurs prévues de 5 cases) : oui ? Reco
 - 4a86db27 : sans retenue, les erreurs « dixièmes comme un entier » et « retenue oubliée » rendent la bonne réponse
   (ignorées par le juge).
 
+## Fichier des séries (2026-12-13)
+
+- `scripts/series/chapitres/6-cercle.json` généré par `docs/wip/questions/series-6e-cercle-fichier.py` : 15 séries
+  typées + 1 de Préparation, 75 questions ; 48524505 ×2 sur sa seule v4 (composition validée ; les deux tirages
+  peuvent tomber sur le même cas, « au plus » ou « exactement »).
+- Simulation contre la prod : 16 prêtes, 0 refus, 0 chapitre lié.
+- Essai local : modèle « Le cercle 6e (essai) » `6dec3000…0001` lié à un chapitre de la classe locale « NOELIE »,
+  13 brouillons locaux publiés (SQL), 10d20825 et c9bc598a ôtés de la copie (absents en local) ; 16 enregistrées,
+  rattachées, publiées ; relance = 0 écriture ; `pnpm voir --compte prof` : Préparation en tête, deux parties,
+  groupes, bilans en fin de partie, 0 erreur de console.
+- Écrit en prod par David : 16 enregistrées, 16 rattachées ; vérifié en prod (ordre, types, parties, groupes,
+  notions, formes, section Préparation). #4019 mergée.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 5 points, 7 modèles exportés et lus ; composition et page publiées.
 - 2026-12-13 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-13 : phases 0 validées ; lot écrit (13 modèles), specs vertes, essayé en base locale ; erreurs prévues écrites, PR #4011.
+- 2026-12-13 : brouillons créés et erreurs prévues écrites en prod par David ; migration de rangement (test rouge sans, `security-auditor` sans finding bloquant), #4015 mergée.
+- 2026-12-13 : migration appliquée en prod (déjà poussée par un `db push` d'une autre session) ; vérifié 13 nœuds, 13 tags.
+- 2026-12-13 : 13 modèles publiés par David ; fichier des séries, simulation, essai local ; 16 séries écrites en prod par David et vérifiées ; #4019 mergée ; journal d'année coché ; chantier clos, journal archivé.

@@ -33,7 +33,7 @@
  *          cp-demi-droite, factoriser-impossible-1spe, quotient-simplifie-1spe,
  *          decimaux-erreurs-6, operations-erreurs-6, series-2de-arithmetique, series-2de-calcul,
  *          binomiale-erreurs-tcomp, geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3,
- *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6
+ *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6, fonctions-erreurs-3
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -443,6 +443,20 @@ const GEOMETRIE_REPEREE_ERREURS_1SPE: readonly string[] = [
 	'f6c423de-acdf-4e7e-a622-feabdb289cce' // 1_SPE « Distance d'un point à une droite »
 ];
 
+/** Erreurs prévues de 9 modèles publiés repris dans les séries de « Notion de fonction » (3e,
+ *  chantier series-3e-fonctions, phase 0 validée par David le 2026-12-13) */
+const FONCTIONS_ERREURS_3: readonly string[] = [
+	'0a470416-e296-4f2b-b11d-dee7150ebc7a', // 3 « Bloc personnalisé »
+	'6ad254b4-69c3-49db-9541-fa921964cefc', // 3,1_TECHNO « Formule, tableau de valeurs, courbe »
+	'6f3c6c5f-97ed-4a95-9c86-8410543a7216', // 5 « Lire un graphique cartésien »
+	'87e396e4-dd51-43a5-b209-2ba406005ff6', // 5 « Lire un tableau de valeurs »
+	'bd2aa548-31ca-4cbc-9ae0-b38f93dbcedb', // 4 « Remonter un programme de calcul »
+	'cb545bd7-befe-4bec-94f2-1fe37328b73b', // 4 « Produire une formule »
+	'd820232a-62a0-422f-9c08-33b279258af1', // 3 « Image et antécédent »
+	'e678f1d0-9b29-4829-a3fa-96420eb9cff2', // 4 « Formule, tableau et graphique »
+	'edcc194a-bf2a-45ea-a20f-dd1d06713cdc' // 4 « Appliquer un programme de calcul »
+];
+
 /** Erreurs prévues de 10 modèles publiés repris dans les séries de « Développer et factoriser » (3e,
  *  chantier series-3e-calcul-litteral, phase 0 validée par David le 2026-12-13) */
 const CALCUL_LITTERAL_ERREURS_3: readonly string[] = [
@@ -593,6 +607,10 @@ const LOTS: Record<string, Lot> = {
 	'calcul-litteral-erreurs-3': {
 		dossier: 'scripts/questions/3-series-calcul-litteral-publies',
 		cibles: CALCUL_LITTERAL_ERREURS_3
+	},
+	'fonctions-erreurs-3': {
+		dossier: 'scripts/questions/3-series-fonctions-publies',
+		cibles: FONCTIONS_ERREURS_3
 	},
 	'convexite-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-convexite-erreurs',

@@ -1,7 +1,7 @@
 """Écrit les 16 modèles neufs du chantier series-tspe-convexite (Terminale spécialité,
 « Décrire la courbure d'une courbe : la convexité ») dans scripts/questions/tspe-series-convexite/.
 
-Phase 0 validée par David le 2026-12-13 : docs/wip/series-tspe-convexite-progress.md, section
+Phase 0 validée par David le 2026-12-13 : docs/archive/wip/series-tspe-convexite-progress.md, section
 « Lot des modèles : phase 0 », groupes A à G.
 
 Formes (comme les lots series-tspe-limites et series-tspe-vecteurs) :

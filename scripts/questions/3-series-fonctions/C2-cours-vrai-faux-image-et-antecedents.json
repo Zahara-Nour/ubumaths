@@ -1,0 +1,157 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > images et antécédents",
+		"point": "3-040"
+	},
+	"title": "Cours : vrai ou faux sur image et antécédents",
+	"description": "Vrai ou faux : deux images (faux), plusieurs antécédents (vrai), f(3) = 7 lu à l'envers, image de 0 par 2x + 5",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Par une fonction, un nombre peut avoir deux images.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une fonction associe à chaque nombre **une seule** image.",
+					"C'est un antécédent qui peut être partagé : deux nombres peuvent avoir la même image."
+				]
+			},
+			"hint": "Retiens : « $f(a)=b$ » se lit « l'image de $a$ est $b$ » et « $a$ est un antécédent de $b$ »."
+		},
+		{
+			"statement": "Par une fonction, un nombre peut avoir plusieurs antécédents.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Plusieurs nombres peuvent avoir la même image.",
+					"Exemple : avec $f(x)=x^2$, $f(2)=f(-2)=4$ : $4$ a deux antécédents."
+				]
+			},
+			"hint": "Retiens : « $f(a)=b$ » se lit « l'image de $a$ est $b$ » et « $a$ est un antécédent de $b$ »."
+		},
+		{
+			"statement": "$f(3)=7$ signifie que $3$ est l'image de $7$ par $f$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$f(3)=7$ signifie que $7$ est l'image de $3$.",
+					"Et $3$ est un antécédent de $7$."
+				]
+			},
+			"hint": "Retiens : « $f(a)=b$ » se lit « l'image de $a$ est $b$ » et « $a$ est un antécédent de $b$ »."
+		},
+		{
+			"statement": "Si $g(x)=2x+5$, l'image de $0$ par $g$ est $5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}$g(0)=2\\times 0+5=5$.", "L'image de $0$ est donc $5$."]
+			},
+			"hint": "Retiens : « $f(a)=b$ » se lit « l'image de $a$ est $b$ » et « $a$ est un antécédent de $b$ »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

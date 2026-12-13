@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3999._
+_Mis à jour le 2026-12-13, après #4020 — chantier clos._
 
-- **État** : 16 modèles neufs **publiés** en prod par David (`publier-lot`, 16/16 relus) ; erreurs prévues des 18
-  publiés écrites · **Prochaine action** : nouveau worktree `series-tspe-convexite` (branche `feat/series-tspe-convexite-series`),
-  générateur du fichier `scripts/series/chapitres/T_SPE-convexite.json` depuis la composition validée
-  (`docs/wip/questions/series-tspe-convexite-composition.py`), simulation, essai local · **En attente de David** :
-  rien · **Pièges en cours** : modèle de chapitre `05e90f1f` en `draft`, 0 chapitre lié · **Worktree / branche** :
-  à créer.
+- **État** : **clos**. 16 modèles neufs publiés, erreurs prévues de 18 publiés, 21 séries écrites en prod et rattachées
+  au modèle `05e90f1f` (#3999, #4020) · **Prochaine action** : aucune ; chapitre suivant de Tle spé : `/series-chapitre
+T_SPE` (Logarithme) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre
+  lié : les séries n'arriveront dans les classes qu'au lien · **Worktree / branche** : aucun (retirés).
 
 ---
 
@@ -42,7 +40,7 @@ composition.
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-tspe-convexite-composition.py`](questions/series-tspe-convexite-composition.py).
+Données : [`questions/series-tspe-convexite-composition.py`](../../wip/questions/series-tspe-convexite-composition.py).
 Page à cocher, une fiche par série : https://claude.ai/artifact/ALNxZw4P99qQFa8RN5EXtv (capacité `db`).
 
 | Partie               | Groupe                         | Notion                  | Types                                    |
@@ -221,3 +219,26 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/update
 
 - David : « je valide la relecture » (validation 4). `publier-lot` simulé : 16 brouillons passent le contrôle.
 - Publication : David a lancé `publier-lot --publier` : 16/16 publiés (statut relu en base).
+
+## Fichier des séries (2026-12-13)
+
+- Générateur `docs/wip/questions/series-tspe-convexite-fichier.py` (ids et titres des 38 existants et des nœuds lus en
+  prod, MCP lecture seule) → `scripts/series/chapitres/T_SPE-convexite.json` : 19 séries + 2 de Préparation, 147
+  questions ; bilans 14 et 23 questions, comme la composition. `niveauxAcceptes: ["T_COMP"]`,
+  `niveauxPreparation: ["1_SPE"]`.
+- Simulation contre la prod : 21 séries prêtes, 0 refus, 0 chapitre lié (modèle en `draft`).
+- Essai local (copie dans le scratchpad, modèle « Convexité (essai) » `c0f3e000-…-0001` lié à un chapitre de la classe
+  Tle spé locale, Préparation par trigger) : 22 modèles publiés en local (brouillons en local, publiés en prod) ; 21
+  enregistrées, rattachées, publiées ; relance = 0 écriture. Vu côté prof (`pnpm voir --compte prof --ordi --chrome`) :
+  Préparation (2 séries) en tête, deux parties, groupes, bilan en fin de partie, 0 erreur de console. Dans un groupe,
+  la page range par type (« Inégalités de convexité » : Méthodes, Démonstrations, Applications).
+
+### Écriture en prod, par David
+
+```bash
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-tspe-convexite/scripts/series/chapitres/T_SPE-convexite.json --publier
+```
+
+- David a lancé l'écriture : 21 enregistrées, 21 rattachées au modèle, 0 publication (0 chapitre lié). Vérifié en prod
+  (lecture seule) : 21 rattachements actifs ; 19 séries du bloc avec type, notion et partie ; les 2 de Préparation
+  dans leur section, sans type ni notion.
