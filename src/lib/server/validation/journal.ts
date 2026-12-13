@@ -394,6 +394,18 @@ export const openWorksheetSchema = z.object({
 	worksheetId: uuidSchema
 });
 
+/** État pour la classe des exercices Blocs cités par les travaux à faire (mon-travail PR 4). */
+export const citedBlocksSchema = z.object({
+	classId: uuidSchema,
+	exerciseIds: z.array(uuidSchema).min(1).max(50)
+});
+
+/** « L'ouvrir à la classe » : donner un exercice Blocs cité à la classe de la séance. */
+export const openBlocklySchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema
+});
+
 /**
  * « Ajouter au cahier de texte » depuis la page d'une fiche (ADR 0053, Q5) : ce que le
  * dialogue demande pour une classe (`entryDate` absent : la séance par défaut).

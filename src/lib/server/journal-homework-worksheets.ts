@@ -19,7 +19,12 @@
  */
 
 import { resolve } from '$app/paths';
-import { citedWorksheets, isCitationOnly } from '#lib/journal/homework-citations.ts';
+import {
+	citedBlocklyExercises,
+	citedWorksheets,
+	isCitationOnly
+} from '#lib/journal/homework-citations.ts';
+import { readSolvedPairs } from '#lib/server/journal-homework-blockly.ts';
 import { resolveExercisesAtDisplayNumbers } from '#lib/server/worksheets/display-number.ts';
 import { fetchStudentAssignmentViews } from '#lib/server/worksheets/student-assignment-view.ts';
 import {
@@ -367,9 +372,10 @@ export async function readStudentHomeworkWorksheets(
 // ============================================================================
 
 /**
- * Pour chaque ligne qui ne fait que citer des fiches : le nombre d'élèves dont TOUTES les fiches
- * citées sont faites (point 6). Élèves comptés : membres actifs de la classe arrivés au plus tard à
- * l'échéance (à défaut, à la séance) — ceux qui voient la ligne, comme pour les coches.
+ * Pour chaque ligne qui ne fait que citer (fiches, exercices Blocs) : le nombre d'élèves dont TOUTES
+ * les fiches citées sont faites et TOUS les exercices Blocs cités réussis (point 6 ; PR 4, point 5).
+ * Élèves comptés : membres actifs de la classe arrivés au plus tard à l'échéance (à défaut, à la
+ * séance) — ceux qui voient la ligne, comme pour les coches.
  *
  * Échec de lecture : ligne absente du résultat (l'appelant garde le compte des coches).
  */
@@ -462,6 +468,12 @@ export async function countAutoDoneStudents(
 		);
 
 		const studentIds = (members ?? []).map((m) => m.student_id);
+		const blocksOf = new Map(
+			autoLines.map((line) => [line.id, citedBlocklyExercises(line.content)])
+		);
+		const solvedBlocks = await readSolvedPairs(supabase, studentIds, [
+			...new Set([...blocksOf.values()].flat())
+		]);
 		const positioned = new Set<string>();
 		if (studentIds.length > 0 && allExercises.size > 0) {
 			// Par pages : PostgREST rend 1 000 lignes au plus (30 élèves × 40 exercices les dépassent)
@@ -482,21 +494,23 @@ export async function countAutoDoneStudents(
 
 		for (const line of autoLines) {
 			const lineLinks = links.filter((l) => l.homeworkId === line.id);
+			const lineBlocks = blocksOf.get(line.id) ?? [];
 			const limit = line.dueDate ?? entry.entryDate;
 			const seeing = (members ?? []).filter((m) => m.joined_at.slice(0, 10) <= limit);
 			out[line.id] =
-				lineLinks.length === 0
+				lineLinks.length + lineBlocks.length === 0
 					? 0
-					: seeing.filter((m) =>
-							lineLinks.every((link) => {
-								const copyFor = link.assignmentId ? copies.get(link.assignmentId) : undefined;
-								if (!copyFor) return false;
-								const required = requiredExercises(copyFor(m.student_id), link.exerciseIds);
-								return (
-									required.length > 0 &&
-									required.every((id) => positioned.has(`${m.student_id}:${id}`))
-								);
-							})
+					: seeing.filter(
+							(m) =>
+								lineLinks.every((link) => {
+									const copyFor = link.assignmentId ? copies.get(link.assignmentId) : undefined;
+									if (!copyFor) return false;
+									const required = requiredExercises(copyFor(m.student_id), link.exerciseIds);
+									return (
+										required.length > 0 &&
+										required.every((id) => positioned.has(`${m.student_id}:${id}`))
+									);
+								}) && lineBlocks.every((id) => solvedBlocks.has(`${m.student_id}:${id}`))
 						).length;
 		}
 	} catch (cause) {

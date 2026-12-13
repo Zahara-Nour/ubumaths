@@ -29,6 +29,7 @@
 
 import { resolve } from '$app/paths';
 import {
+	Blocks,
 	BookOpen,
 	ClipboardCheck,
 	ClipboardList,
@@ -87,6 +88,12 @@ export interface ResourceRouteContext {
 	 * minuscules. Fiche absente de la table : route générique.
 	 */
 	worksheetLinks?: Readonly<Record<string, string | null>>;
+	/**
+	 * Exercices Blocs cités, pour la carte d'un travail à faire : `null` quand
+	 * l'exercice n'est pas encore ouvert à l'élève (référence inerte, ADR 0053).
+	 * Clé : id de l'exercice, en minuscules. Exercice absent : route générique.
+	 */
+	blocklyLinks?: Readonly<Record<string, string | null>>;
 }
 
 /**
@@ -163,6 +170,10 @@ function publicWorksheetPath(token: string, worksheetId: string): string {
  * Lien d'une série : la page relit la série en base et lance la Saisie.
  * Extrait pour la même raison que `teacherChapterPath`.
  */
+function blocklyExercisePath(exerciseId: string): string {
+	return resolve('/(public)/blocs/exercices/[id]', { id: exerciseId });
+}
+
 function seriesLaunchPath(seriesId: string): string {
 	return resolve('/(public)/automaths/serie/[id]', { id: seriesId });
 }
@@ -312,6 +323,22 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 			student: (id) => resolve('/(protected)/dashboard/student/worksheets/exercice/[id]', { id }),
 			admin: null,
 			public: null
+		}
+	},
+	blockly_exercise: {
+		label: 'Exercice Blocs',
+		icon: Blocks,
+		routes: {
+			// La page vit dans le groupe (public) : la RLS décide (public, auteur, ou
+			// exercice donné à l'élève). Pour l'élève, la carte d'un travail à faire
+			// rend la référence inerte tant que l'exercice ne lui est pas ouvert.
+			teacher: (id) => blocklyExercisePath(id),
+			student: (id, { blocklyLinks }) =>
+				blocklyLinks && id.toLowerCase() in blocklyLinks
+					? blocklyLinks[id.toLowerCase()]
+					: blocklyExercisePath(id),
+			admin: (id) => blocklyExercisePath(id),
+			public: (id) => blocklyExercisePath(id)
 		}
 	},
 	document: {

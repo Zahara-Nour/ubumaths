@@ -88,6 +88,24 @@ export interface WorkItem {
 	 * Absent pour une ligne sans fiche citée.
 	 */
 	citedWorksheets?: HomeworkCitedWorksheets;
+	/**
+	 * Travail du cahier de texte qui cite des exercices Blocs (mon-travail PR 4).
+	 * Absent pour une ligne sans exercice Blocs cité.
+	 */
+	citedBlocks?: HomeworkCitedBlocks;
+}
+
+/** Ce que la carte d'un travail à faire sait des exercices Blocs qu'il cite. */
+export interface HomeworkCitedBlocks {
+	/** La ligne ne fait que citer (fiches, Blocs) : « fait » automatique, pas de case. */
+	automatic: boolean;
+	/** Où mène chaque exercice cité (id en minuscules) ; `null` : pas encore ouvert. */
+	links: Record<string, string | null>;
+	/** Un exercice cité au moins n'est pas encore ouvert à l'élève (point 9). */
+	notOpen: boolean;
+	/** Exercices réussis / exercices cités. */
+	solved: number;
+	total: number;
 }
 
 /** Ce que la carte d'un travail à faire sait des fiches qu'il cite. */

@@ -70,7 +70,8 @@
 			context: {
 				classId: rawClassId && UUID.test(rawClassId) ? rawClassId : undefined,
 				shareToken: shareToken ?? fromContext.shareToken,
-				worksheetLinks: fromContext.worksheetLinks
+				worksheetLinks: fromContext.worksheetLinks,
+				blocklyLinks: fromContext.blocklyLinks
 			}
 		});
 	});

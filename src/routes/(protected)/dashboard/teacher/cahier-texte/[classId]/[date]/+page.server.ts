@@ -40,8 +40,9 @@ import {
 	countAutoDoneStudents,
 	readClassDistributions
 } from '#lib/server/journal-homework-worksheets.ts';
-import { citedWorksheets } from '#lib/journal/homework-citations.ts';
-import type { ClassDistribution } from '#lib/types/journal.ts';
+import { citedBlocklyExercises, citedWorksheets } from '#lib/journal/homework-citations.ts';
+import { readClassBlocklyStates } from '#lib/server/journal-homework-blockly.ts';
+import type { ClassBlocklyState, ClassDistribution } from '#lib/types/journal.ts';
 import { getUpcomingSessionDates } from '#lib/server/class-sessions.ts';
 import { z } from 'zod';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -144,8 +145,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	// « 18 / 27 » à côté de chaque ligne enregistrée : un nombre, jamais un nom
 	// (ADR 0053). Illisible → la page s'ouvre sans les comptes.
 	const checkCounts = entry ? await getHomeworkCompletionCounts(locals.supabase, entry.id) : {};
-	// Ligne qui ne fait que citer des fiches : le compte est celui des élèves
-	// dont la fiche est faite, pas des coches (point 6).
+	// Ligne qui ne fait que citer (fiches, exercices Blocs) : le compte est celui
+	// des élèves dont tout est fait, pas des coches (point 6 ; PR 4, point 5).
 	const autoCounts = entry
 		? await countAutoDoneStudents(
 				locals.supabase,
@@ -166,6 +167,17 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		);
 	} catch (e) {
 		logger.error('Distributions des fiches citées illisibles :', e);
+	}
+	// Exercices Blocs cités : ouverts à la classe ou non (mon-travail PR 4)
+	let citedBlocklyStates: Record<string, ClassBlocklyState> = {};
+	try {
+		citedBlocklyStates = await readClassBlocklyStates(
+			locals.supabase,
+			classId,
+			homework.flatMap((h) => citedBlocklyExercises(h.content))
+		);
+	} catch (e) {
+		logger.error('État des exercices Blocs cités illisible :', e);
 	}
 
 	const homeworkCounts = Object.fromEntries(
@@ -237,6 +249,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		homework,
 		homeworkCounts,
 		citedDistributions,
+		citedBlocklyStates,
 		sessionDates,
 		hasSchedule,
 		curriculumTree,

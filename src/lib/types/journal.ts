@@ -219,3 +219,10 @@ export interface JournalStatistics {
 	/** Number of entries this week */
 	entriesThisWeek: number;
 }
+
+/**
+ * État pour une classe d'un exercice Blocs cité par un travail à faire (mon-travail PR 4) :
+ * donné à la classe (`open`), pas encore (`closed`), archivé et pas donné (`archived`), ou
+ * illisible pour le prof (`unknown` : supprimé, ou privé d'un autre).
+ */
+export type ClassBlocklyState = 'open' | 'closed' | 'archived' | 'unknown';
