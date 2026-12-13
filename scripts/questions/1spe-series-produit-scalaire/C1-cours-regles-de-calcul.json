@@ -1,0 +1,179 @@
+{
+	"id": "f89bd36f-092c-4293-9eda-c41253b06c02",
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > propriétés",
+		"point": "1SPE-312"
+	},
+	"title": "Cours : règles de calcul du produit scalaire",
+	"description": "Choix : (ku)·v = k(u·v) ; u·(v + w) = u·v + u·w ; u·u = ‖u‖² (carré scalaire).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $\\vec{u}$, $\\vec{v}$ deux vecteurs et $k$ un réel. Le produit scalaire $\\left(k\\vec{u}\\right)\\cdot\\vec{v}$ est égal à :\n\n```choix\n- $k\\left(\\vec{u}\\cdot\\vec{v}\\right)$\n- $k^2\\left(\\vec{u}\\cdot\\vec{v}\\right)$\n- $k+\\vec{u}\\cdot\\vec{v}$\n- $\\left(k\\vec{u}\\right)\\cdot\\left(k\\vec{v}\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le produit scalaire est **bilinéaire** : un facteur réel sort du produit.",
+					"$\\left(k\\vec{u}\\right)\\cdot\\vec{v}=k\\left(\\vec{u}\\cdot\\vec{v}\\right)$. En revanche $\\left(k\\vec{u}\\right)\\cdot\\left(k\\vec{v}\\right)=k^2\\left(\\vec{u}\\cdot\\vec{v}\\right)$."
+				]
+			},
+			"hint": "Le réel $k$ ne multiplie qu'un seul des deux vecteurs."
+		},
+		{
+			"statement": "Soit $\\vec{u}$, $\\vec{v}$ et $\\vec{w}$ trois vecteurs. Le produit scalaire $\\vec{u}\\cdot\\left(\\vec{v}+\\vec{w}\\right)$ est égal à :\n\n```choix\n- $\\vec{u}\\cdot\\vec{v}+\\vec{u}\\cdot\\vec{w}$\n- $\\left(\\vec{u}\\cdot\\vec{v}\\right)\\times\\left(\\vec{u}\\cdot\\vec{w}\\right)$\n- $\\vec{u}\\cdot\\vec{v}+\\vec{v}\\cdot\\vec{w}$\n- $\\vec{u}+\\vec{v}\\cdot\\vec{w}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe comme un produit de nombres : $\\vec{u}\\cdot\\left(\\vec{v}+\\vec{w}\\right)=\\vec{u}\\cdot\\vec{v}+\\vec{u}\\cdot\\vec{w}$ (bilinéarité)."
+				]
+			},
+			"hint": "On développe comme $a(b+c)$."
+		},
+		{
+			"statement": "Soit $\\vec{u}$ un vecteur. Le produit scalaire $\\vec{u}\\cdot\\vec{u}$ est égal à :\n\n```choix\n- $\\lVert \\vec{u}\\rVert^2$\n- $2\\lVert \\vec{u}\\rVert$\n- $\\lVert \\vec{u}\\rVert$\n- $0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'angle de $\\vec{u}$ avec lui-même est nul et $\\cos0=1$ : $\\vec{u}\\cdot\\vec{u}=\\lVert \\vec{u}\\rVert\\times\\lVert \\vec{u}\\rVert=\\lVert \\vec{u}\\rVert^2$.",
+					"On l'appelle le **carré scalaire** de $\\vec{u}$."
+				]
+			},
+			"hint": "Utilise $\\vec{u}\\cdot\\vec{v}=\\lVert \\vec{u}\\rVert\\times\\lVert \\vec{v}\\rVert\\times\\cos\\left(\\vec{u},\\vec{v}\\right)$ avec $\\vec{v}=\\vec{u}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

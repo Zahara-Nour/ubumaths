@@ -1,0 +1,33 @@
+{
+	"id": "008c9e6d-67c0-4188-8d77-c07dd4a484f4",
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > angles et longueurs",
+		"point": "1SPE-316"
+	},
+	"title": "Carte : formule d'Al-Kashi et angle de deux vecteurs",
+	"description": "Carte : BC² = AB² + AC² − 2 AB × AC × cos BAC (Pythagore si l'angle est droit) ; cos(u, v) = u·v / (‖u‖ × ‖v‖).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Formule d'Al-Kashi ? Cosinus de l'angle de deux vecteurs ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans tout triangle $ABC$ : $BC^2=AB^2+AC^2-2\\times AB\\times AC\\times\\cos\\widehat{BAC}$.",
+					"Si l'angle $\\widehat{BAC}$ est droit, $\\cos\\widehat{BAC}=0$ : c'est le théorème de Pythagore.",
+					"Pour deux vecteurs non nuls : $\\cos\\left(\\vec{u},\\vec{v}\\right)=\\dfrac{\\vec{u}\\cdot\\vec{v}}{\\lVert \\vec{u}\\rVert\\times\\lVert \\vec{v}\\rVert}$."
+				]
+			},
+			"hint": "Pythagore, avec un terme en plus."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}
