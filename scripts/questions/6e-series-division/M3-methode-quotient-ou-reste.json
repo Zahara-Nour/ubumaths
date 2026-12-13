@@ -1,0 +1,287 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-124"
+	},
+	"title": "Méthode : répondre par le quotient, le quotient plus 1 ou le reste",
+	"description": "Choix de la réponse : boîtes pleines (quotient), boîtes pour tout ranger (quotient + 1), œufs qui restent (reste), d'après l'égalité donnée (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On range ${{N}}$ œufs dans des boîtes de ${{d}}$ : ${{N}}=({{d}}\\times{{q}})+{{r}}$. Combien de boîtes pleines obtient-on ?\n\n```choix\n- ${{q}}$, le quotient\n- ${{eval:q+1}}$, le quotient plus $1$\n- ${{r}}$, le reste\n- ${{q}}.{{r}}$\n```",
+			"variables": [
+				{
+					"name": "sd",
+					"expression": "0..1"
+				},
+				{
+					"name": "d",
+					"expression": "{{if:sd==0|6|12}}"
+				},
+				{
+					"name": "q",
+					"expression": "8..20"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["r!=q", "r!=q+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque boîte pleine contient ${{d}}$ œufs : le nombre de boîtes pleines est le **quotient**, $\\textcolor{{{color:primary.0}}}{{{q}}}$.",
+					"Les ${{r}}$ œufs qui restent ne remplissent pas une boîte."
+				]
+			},
+			"hint": "Imagine les boîtes : combien sont pleines ? Que deviennent les œufs qui restent ?"
+		},
+		{
+			"statement": "On range ${{N}}$ œufs dans des boîtes de ${{d}}$ : ${{N}}=({{d}}\\times{{q}})+{{r}}$. Combien de boîtes faut-il pour ranger tous les œufs ?\n\n```choix\n- ${{eval:q+1}}$, le quotient plus $1$\n- ${{q}}$, le quotient\n- ${{r}}$, le reste\n- ${{q}}.{{r}}$\n```",
+			"variables": [
+				{
+					"name": "sd",
+					"expression": "0..1"
+				},
+				{
+					"name": "d",
+					"expression": "{{if:sd==0|6|12}}"
+				},
+				{
+					"name": "q",
+					"expression": "8..20"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["r!=q", "r!=q+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{q}}$ boîtes pleines ne suffisent pas : il reste ${{r}}$ œufs.",
+					"Il faut une boîte de plus : $\\textcolor{{{color:primary.0}}}{{{eval:q+1}}}$ boîtes."
+				]
+			},
+			"hint": "Imagine les boîtes : combien sont pleines ? Que deviennent les œufs qui restent ?"
+		},
+		{
+			"statement": "On range ${{N}}$ œufs dans des boîtes de ${{d}}$ : ${{N}}=({{d}}\\times{{q}})+{{r}}$. Combien d'œufs restent hors des boîtes pleines ?\n\n```choix\n- ${{r}}$, le reste\n- ${{q}}$, le quotient\n- ${{eval:q+1}}$, le quotient plus $1$\n- ${{q}}.{{r}}$\n```",
+			"variables": [
+				{
+					"name": "sd",
+					"expression": "0..1"
+				},
+				{
+					"name": "d",
+					"expression": "{{if:sd==0|6|12}}"
+				},
+				{
+					"name": "q",
+					"expression": "8..20"
+				},
+				{
+					"name": "r",
+					"expression": "2..{{eval:d-1}}"
+				},
+				{
+					"name": "N",
+					"expression": "eval:d*q+r"
+				}
+			],
+			"conditions": ["r!=q", "r!=q+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les œufs qui restent, ce sont le **reste** : $\\textcolor{{{color:primary.0}}}{{{r}}}$.",
+					"${{q}}$ est le nombre de boîtes pleines, pas un nombre d'œufs."
+				]
+			},
+			"hint": "Imagine les boîtes : combien sont pleines ? Que deviennent les œufs qui restent ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "quotient",
+			"variationIndex": 0,
+			"variables": {
+				"sd": "1",
+				"q": "13",
+				"r": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : q + 1",
+			"variationIndex": 0,
+			"variables": {
+				"sd": "1",
+				"q": "13",
+				"r": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : reste",
+			"variationIndex": 0,
+			"variables": {
+				"sd": "1",
+				"q": "13",
+				"r": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : q,r",
+			"variationIndex": 0,
+			"variables": {
+				"sd": "1",
+				"q": "13",
+				"r": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "q + 1",
+			"variationIndex": 1,
+			"variables": {
+				"sd": "1",
+				"q": "13",
+				"r": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 1,
+			"variables": {
+				"sd": "1",
+				"q": "13",
+				"r": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : reste",
+			"variationIndex": 1,
+			"variables": {
+				"sd": "1",
+				"q": "13",
+				"r": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : q,r",
+			"variationIndex": 1,
+			"variables": {
+				"sd": "1",
+				"q": "13",
+				"r": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "reste",
+			"variationIndex": 2,
+			"variables": {
+				"sd": "1",
+				"q": "13",
+				"r": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 2,
+			"variables": {
+				"sd": "1",
+				"q": "13",
+				"r": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : q + 1",
+			"variationIndex": 2,
+			"variables": {
+				"sd": "1",
+				"q": "13",
+				"r": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : q,r",
+			"variationIndex": 2,
+			"variables": {
+				"sd": "1",
+				"q": "13",
+				"r": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,189 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-122"
+	},
+	"title": "Méthode : diviser ou multiplier dans un problème de prix",
+	"description": "Choix de l'opération : prix d'un objet (division) ou de plusieurs (multiplication), prix tirés (pièges : l'autre opération, quotient inversé, différence ou somme)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{n}}$ cahiers identiques coûtent ${{eval:T/100;d}}~\\unit{€}$. Quel calcul donne le prix d'un cahier ?\n\n```choix\n- ${{eval:T/100;d}}\\div{{n}}$\n- ${{eval:T/100;d}}\\times{{n}}$\n- ${{n}}\\div{{eval:T/100;d}}$\n- ${{eval:T/100;d}}-{{n}}$\n```",
+			"variables": [
+				{
+					"name": "sn",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:sn==0|3|{{if:sn==1|5|7}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "10..39"
+				},
+				{
+					"name": "p",
+					"expression": "eval:10*k+5"
+				},
+				{
+					"name": "T",
+					"expression": "eval:n*p"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On partage le prix total en ${{n}}$ parts égales : $\\textcolor{{{color:primary.0}}}{{{eval:T/100;d}}\\div{{n}}}={{eval:p/100;d}}$.",
+					"Un cahier coûte ${{eval:p/100;d}}~\\unit{€}$ ; on vérifie : ${{n}}\\times{{eval:p/100;d}}={{eval:T/100;d}}$."
+				]
+			},
+			"hint": "Le prix d'un cahier est-il plus grand ou plus petit que le prix total ?"
+		},
+		{
+			"statement": "Un cahier coûte ${{eval:p/100;d}}~\\unit{€}$. Quel calcul donne le prix de ${{n}}$ cahiers identiques ?\n\n```choix\n- ${{eval:p/100;d}}\\times{{n}}$\n- ${{eval:p/100;d}}\\div{{n}}$\n- ${{n}}\\div{{eval:p/100;d}}$\n- ${{eval:p/100;d}}+{{n}}$\n```",
+			"variables": [
+				{
+					"name": "sn",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:sn==0|3|{{if:sn==1|5|7}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "10..39"
+				},
+				{
+					"name": "p",
+					"expression": "eval:10*k+5"
+				},
+				{
+					"name": "T",
+					"expression": "eval:n*p"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ cahiers coûtent ${{n}}$ fois le prix d'un cahier : $\\textcolor{{{color:primary.0}}}{{{eval:p/100;d}}\\times{{n}}}={{eval:T/100;d}}$.",
+					"Le résultat est plus grand que le prix d'un cahier : ici, on ne divise pas."
+				]
+			},
+			"hint": "Le prix de plusieurs cahiers est-il plus grand ou plus petit que le prix d'un seul ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "total ÷ n",
+			"variationIndex": 0,
+			"variables": {
+				"sn": "0",
+				"k": "33"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : total × n",
+			"variationIndex": 0,
+			"variables": {
+				"sn": "0",
+				"k": "33"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n ÷ total",
+			"variationIndex": 0,
+			"variables": {
+				"sn": "0",
+				"k": "33"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : total − n",
+			"variationIndex": 0,
+			"variables": {
+				"sn": "0",
+				"k": "33"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "prix × n",
+			"variationIndex": 1,
+			"variables": {
+				"sn": "0",
+				"k": "33"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : prix ÷ n",
+			"variationIndex": 1,
+			"variables": {
+				"sn": "0",
+				"k": "33"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n ÷ prix",
+			"variationIndex": 1,
+			"variables": {
+				"sn": "0",
+				"k": "33"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : prix + n",
+			"variationIndex": 1,
+			"variables": {
+				"sn": "0",
+				"k": "33"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

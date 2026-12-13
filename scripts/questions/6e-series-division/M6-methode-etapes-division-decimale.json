@@ -1,0 +1,57 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Méthode : les étapes de la division d'un décimal par un entier",
+	"description": "Étapes à ranger : calculer 9,6 ÷ 4 (unités, virgule au quotient en abaissant les dixièmes, dixièmes, vérification)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $9.6\\div4$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Diviser $9$ unités par $4$ : $2$, il reste $1$ unité.\n- Abaisser le $6$ des dixièmes et placer la virgule au quotient : $16$ dixièmes.\n- Diviser $16$ dixièmes par $4$ : $4$ dixièmes. Le quotient est $2.4$.\n- Vérifier : $4\\times2.4=9.6$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On divise d'abord les unités : $9\\div4=2$, reste $1$.",
+					"Le reste $1$ unité et les $6$ dixièmes font $16$ dixièmes : on place la virgule au quotient, puis $16\\div4=4$ dixièmes.",
+					"$9.6\\div4=\\textcolor{{{color:primary.0}}}{2.4}$, et on vérifie par une multiplication : $4\\times2.4=9.6$."
+				]
+			},
+			"hint": "Commence par les unités ; la vérification vient à la fin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,144 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "6-121"
+	},
+	"title": "Cours : vrai ou faux sur la division décimale",
+	"description": "Vrai ou faux : le reste n'est pas la partie décimale, zéros pour continuer, un quotient qui ne s'arrête pas (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{n}}\\div4={{q}}.{{r}}$, car ${{n}}=(4\\times{{q}})+{{r}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..12"
+				},
+				{
+					"name": "r",
+					"expression": "1..3"
+				},
+				{
+					"name": "n",
+					"expression": "eval:4*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le reste ${{r}}$ n'est pas la partie décimale : ${{r}}$ unités font ${{eval:10*r}}$ dixièmes, qu'on divise encore par $4$.",
+					"${{n}}\\div4=\\textcolor{{{color:primary.0}}}{{{eval:n/4;d}}}$ ; on vérifie : $4\\times{{eval:n/4;d}}={{n}}$."
+				]
+			},
+			"hint": "Le reste est un nombre d'unités : on peut le changer en dixièmes et continuer."
+		},
+		{
+			"statement": "Pour continuer la division de $7$ par $4$ après la virgule, on peut écrire $7$ sous la forme $7.00$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$7$, c'est $7$ unités, $0$ dixième et $0$ centième : $7=7.00$.",
+					"On continue avec $30$ dixièmes, puis $20$ centièmes : $7\\div4=\\textcolor{{{color:primary.0}}}{1.75}$."
+				]
+			},
+			"hint": "Le reste est un nombre d'unités : on peut le changer en dixièmes et continuer."
+		},
+		{
+			"statement": "En continuant assez loin la division de $10$ par $3$, on finit par trouver un reste nul.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}À chaque étape, il reste $1$ : $10\\div3=3.333\\ldots$, les $3$ ne s'arrêtent jamais.",
+					"On donne une $\\textcolor{{{color:primary.0}}}{\\text{valeur arrondie}}$ : $10\\div3\\approx3.33$ au centième."
+				]
+			},
+			"hint": "Calcule les premiers chiffres du quotient : que reste-t-il à chaque fois ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"r": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"r": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
