@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR « étapes 2 » ouverte._
+_Mis à jour le 2026-12-13, après #3961._
 
-- **État** : PR « étapes 2 » (§ 3.8) ouverte, revue Opus faite et corrigée · **Prochaine action** : merger la PR « étapes 2 » si la CI est verte ; puis PR 1 dans `../ubumaths-wt-fusion-moteurs` (`git merge origin/main`, garder le journal de main ; son commit `f0c7735977` des parenthèses implicites fait doublon avec « étapes 2 » : garder la version de main au conflit), relancer la sonde des sessions (`scratchpad/sonde-sessions.test.ts`, à recopier : le scratchpad peut être vidé), revue Opus, PR 1 · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; dans l'Atelier, une ligne de session (`u_{n+1}…`) a la bonne réponse mais pas encore ses étapes (§ 3.8) · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs-etapes-2` (`feat/fusion-moteurs-etapes-2`) ; PR 1 : `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, non poussée)
+- **État** : #3961 (« étapes 2 », § 3.8) mergée ; PR 1 (repli de `.simplifier` : l'expression reste écrite sauf calcul de nombres) écrite, débloquée · **Prochaine action** : dans `../ubumaths-wt-fusion-moteurs`, `git merge origin/main` (journal : garder celui de main ; `tidy/index.ts` et `keep-domain.ts` : son commit `f0c7735977` des parenthèses implicites fait doublon avec #3961, garder la version de main), relancer la sonde des sessions (§ 3.7, `scratchpad/sonde-sessions.test.ts`, à réécrire si le scratchpad est vidé : instrumenter `simplifyWithCondition` sans commit), revue Opus, PR 1 · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) · **Worktree / branche** : `../ubumaths-wt-fusion-moteurs` (`refactor/fusion-moteurs`, non poussée)
 
 ## 0. Décisions figées — ne pas re-proposer
 
