@@ -342,7 +342,8 @@ derniers usages sont remplacés :
 - **Un calcul de nombres sans étape** (`without-steps.ts`) : la valeur exacte (`evaluate` exact,
   `exactValueToShow`), montrée si elle évalue quelque chose ou si elle raccourcit un nombre déjà
   exact (coût) sans le mettre au même dénominateur : `e²/2 − 1/2` et `1 − 1/e` restent (famille
-  C) ; `(1+√2)²` reste ; une factorielle au-delà de 15! reste écrite.
+  C) ; `(1+√2)²` reste ; une factorielle au-delà de 15! reste écrite ; une puissance de i se
+  calcule toujours (`i³` → `−i`, `i^{2023}` → `−i`, n mod 4, même à coût égal).
 - **Le bouton « Simplifier pour … » sans étape** (`simplifyWithCondition`, `under-condition.ts`,
   et `conduite/line.ts`) et le mode `withoutSteps: 'computed'` (`sequence-variations.ts`) :
   `reducedUnderCondition` (`reduced.ts`). Les boutons que seul `simplify()` savait faire sortent
@@ -350,10 +351,14 @@ derniers usages sont remplacés :
   - facteur à coefficients irrationnels (`reduce-steps.ts`, `readFactoredProduct` lit `x − √2`
     par son écriture) : `(x²−2)/(x−√2)` → on factorise, puis « On simplifie par le facteur
     commun, pour x ≠ √2 » → `x + √2` ;
-  - facteur opposé (`withOppositeFactorsTurned`) : `(x²−1)/(1−x)` → `(x−1)(x+1)/(−(x−1))`
-    (« on écrit 1 − x = −(x − 1) ») → `−(x+1)` → `−x − 1`, pour x ≠ 1 ;
+  - facteur opposé ou proportionnel (`withProportionalFactorsTurned` ; coefficients
+    irrationnels : rapport mesuré en trois points, puis calculé exactement) : `(x²−1)/(1−x)` →
+    `(x−1)(x+1)/(−(x−1))` (« on écrit 1 − x = −(x − 1) ») → `−(x+1)` → `−x − 1`, pour x ≠ 1 ;
+    `(x²−2)/(√2−x)` → `−x − √2` ; `(4x²−2)/(2x−√2)` (« on écrit 2x − √2 = 2(x − √2/2) ») →
+    `2x + √2`, pour x ≠ √2/2. La condition s'écrit en texte, comme celle du bouton ;
   - racine au dénominateur (`sqrt-denominator.ts`) : `x/√x` → « On écrit x = (√x)² » → « On
-    simplifie par √x, pour x > 0 » → `√x` ; `x²/√x` → `x√x`. L'étape `sqrt-write-as-square`
+    simplifie par √x, pour x > 0 » → `√x` ; `x²/√x` → `x√x`. Une racine qui ne s'annule jamais
+    ne dit pas de condition, et la ligne la simplifie (`(x²+1)/√(x²+1)` → `√(x²+1)`). L'étape `sqrt-write-as-square`
     part avec la simplification sur la ligne, comme `fraction-factorise` (`PREPARATION_RULES`,
     `keep-domain.ts`) ;
   - `exp(n·ln x)` écrit avec la fonction `exp` (`exp-n-ln-inverse`, `rule-sets/log-exp.ts`) :

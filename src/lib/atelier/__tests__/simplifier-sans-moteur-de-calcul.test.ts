@@ -313,7 +313,26 @@ const BUTTON_CASES: readonly ButtonCase[] = [
 		typed: '(e^(2x)-1)/(e^x+1)',
 		latex: '\\dfrac{\\exponentialE^{2 x} - 1}{\\exponentialE^x + 1}',
 		button: null
-	}
+	},
+	// Revue Opus du retrait (relevé sur main) : facteur opposé irrationnel, facteurs proportionnels
+	{
+		typed: '(x^2-2)/(sqrt(2)-x)',
+		latex: '\\dfrac{x^2 - 2}{\\sqrt{2} - x}',
+		button: {
+			label: 'Simplifier pour x ≠ √2',
+			latex: '-x - \\sqrt{2}\\text{,}\\quad\\text{pour }x \\neq \\sqrt{2}'
+		}
+	},
+	{ typed: '(x^2-2)/(sqrt(2)-x) avec x≠sqrt(2)', latex: '-x - \\sqrt{2}', button: null },
+	{
+		typed: '(4x^2-2)/(2x-sqrt(2))',
+		latex: '\\dfrac{4 x^2 - 2}{2 x - \\sqrt{2}}',
+		button: {
+			label: 'Simplifier pour x ≠ √2/2',
+			latex: '2 x + \\sqrt{2}\\text{,}\\quad\\text{pour }x \\neq \\dfrac{\\sqrt{2}}{2}'
+		}
+	},
+	{ typed: '(4x^2-2)/(2x-sqrt(2)) avec x≠sqrt(2)/2', latex: '2 x + \\sqrt{2}', button: null }
 ];
 
 /** Calculs de nombres : la valeur montrée, relevée le 2026-12-13. */
@@ -387,7 +406,14 @@ const NUMBER_CASES: readonly NumberCase[] = [
 	},
 	{ typed: '(1+sqrt(2))^2', latex: '\\left( 1 + \\sqrt{2} \\right)^2', withSteps: false },
 	{ typed: '2^50', latex: '1125899906842624', withSteps: true },
-	{ typed: '100!/98!', latex: '9900', withSteps: true }
+	{ typed: '100!/98!', latex: '9900', withSteps: true },
+	// Revue Opus du retrait (relevé sur main) : les puissances de i
+	{ typed: 'i^3', latex: '-\\imaginaryI', withSteps: false },
+	{ typed: 'i^(3)', latex: '-\\imaginaryI', withSteps: false },
+	{ typed: '2i^3', latex: '-2 \\imaginaryI', withSteps: false },
+	{ typed: 'i^2023', latex: '-\\imaginaryI', withSteps: false },
+	{ typed: 'i^2', latex: '-1', withSteps: false },
+	{ typed: 'i^4', latex: '1', withSteps: false }
 ];
 
 // =============================================================================
@@ -437,9 +463,9 @@ describe('les boutons du moteur de calcul ont maintenant leurs étapes', () => {
 		}
 	});
 
-	it('la condition du facteur irrationnel se dit avec la racine', () => {
+	it('la condition du facteur irrationnel s’écrit comme les autres : x ≠ √2', () => {
 		const steps = simplified('(x^2-2)/(x-sqrt(2))').alternative?.steps ?? [];
-		expect(`${steps[1]?.title ?? ''} ${steps[1]?.explanation ?? ''}`).toContain('\\sqrt{2}');
+		expect(steps[1]?.title).toBe('On simplifie par le facteur commun, pour x ≠ √2');
 	});
 
 	it('facteur opposé : 1 − x = −(x − 1), puis on simplifie', () => {
@@ -457,6 +483,19 @@ describe('les boutons du moteur de calcul ont maintenant leurs étapes', () => {
 		for (const typed of ['x/sqrt(x)', 'x^2/sqrt(x)']) {
 			expect(buttonRules(typed), typed).toEqual(['sqrt-write-as-square', 'sqrt-cancel']);
 		}
+	});
+
+	it('le carré de la racine est écrit entre parenthèses', () => {
+		const steps = simplified('x/sqrt(x)').alternative?.steps ?? [];
+		expect(steps[0]?.expressionLatex).toContain('\\left( \\sqrt{x} \\right)^2');
+		expect(steps[1]?.title).toBe('On simplifie par $\\sqrt{x}$, pour x > 0');
+	});
+
+	it('une condition toujours vraie ne se dit pas : √(x² + 1) ne s’annule jamais', () => {
+		const outcome = simplified('(x^2+1)/sqrt(x^2+1)');
+		const titles = (outcome.steps ?? []).map((step) => step.title);
+		expect(titles.some((title) => title.includes('pour'))).toBe(false);
+		expect(titles).toContain('On simplifie par $\\sqrt{x^2 + 1}$');
 	});
 
 	it('exp(2 ln x) = x², pour x > 0', () => {

@@ -23,17 +23,27 @@
 
 import type { MathNode } from '../types';
 import type { Rational } from '../normal/types';
-import { divide, multiply, number, opposite, parentheses, superscript } from '../factory';
+import {
+	divide,
+	fraction as fractionOf,
+	multiply,
+	number,
+	opposite,
+	parentheses,
+	superscript
+} from '../factory';
 import { flattenProductShallow, flattenSumShallow } from '../flatten';
 import { findNodes, mapNode, mapNodeTopDown } from '../transforms';
 import { nodesEqual } from '../pattern/match';
 import { nodesEqual as sameWriting } from '../normal/hash';
-import { tidy, TidyStepRecorder } from '../tidy';
+import { describeConditions, tidy, TidyStepRecorder } from '../tidy';
 import { hasDecimalLiteral } from '../tidy/decimal';
 import { computeCost } from '../simplify/cost';
 import { divRational, equalRational, isNegative, negRational } from '../normal/rational';
 import { readWrittenPolynomial } from './pedagogical-rules/polynomial-identities';
-import { getVariables } from '../eval/substitute';
+import { getVariables, substitute } from '../eval/substitute';
+import { evaluate } from '../eval/evaluate';
+import { exactValueToShow } from '../eval/exact-value';
 import { isPolynomialIn } from '../analysis/expression-classify';
 import { toCustom } from '../custom-generator';
 import { toLatex } from '../latex-generator';
@@ -215,26 +225,103 @@ function oppositeFactor(a: Factor, b: Factor): boolean {
 	return p.length === q.length && p.every((c, i) => equalRational(c, negRational(q[i])));
 }
 
+/** Points d'essai d'un facteur du premier degré (aucune racine « ronde » ne tombe dessus). */
+const PROBES: readonly number[] = [0.37, 1.91, 4.53];
+
+/** Écart relatif toléré entre deux rapports décimaux. */
+const RATIO_TOLERANCE = 1e-9;
+
+/** La valeur de `node` pour `letter = at`, en décimal ; `null` si elle n'existe pas. */
+function decimalAt(node: MathNode, letter: string, at: number): number | null {
+	try {
+		const result = evaluate(substitute(node, { [letter]: at }), { mode: 'decimal' });
+		return result.status === 'value' && typeof result.value === 'number' && isFinite(result.value)
+			? result.value
+			: null;
+	} catch {
+		return null;
+	}
+}
+
 /**
- * Le dénominateur dont un facteur est l'opposé d'un facteur du numérateur,
- * écrit avec celui du numérateur : `1 − x` → `−(x − 1)` en face de `x − 1`
- * (chantier fusion-moteurs, § 3.15). `null` s'il n'y en a pas.
+ * Le nombre c tel que `b = c·a`, deux facteurs du premier degré en une même
+ * lettre (`2x − √2 = 2(x − √2/2)`, `√2 − x = −(x − √2)`), écrit exactement ;
+ * `null` s'ils ne sont pas proportionnels (§ 3.15, revue : les coefficients
+ * irrationnels ne se comparent pas par `poly`).
  */
-function withOppositeFactorsTurned(
+function proportionalRatio(a: Factor, b: Factor): MathNode | null {
+	const letters = new Set([...getVariables(a.base), ...getVariables(b.base)]);
+	if (letters.size !== 1 || a.exponent !== 1 || b.exponent !== 1) return null;
+	const [letter] = [...letters];
+	if (!isPolynomialIn(a.base, letter) || !isPolynomialIn(b.base, letter)) return null;
+	const ratios: number[] = [];
+	for (const at of PROBES) {
+		const top = decimalAt(a.base, letter, at);
+		const bottom = decimalAt(b.base, letter, at);
+		if (top === null || bottom === null || Math.abs(top) < RATIO_TOLERANCE) return null;
+		ratios.push(bottom / top);
+	}
+	const [first] = ratios;
+	if (ratios.some((r) => Math.abs(r - first) > RATIO_TOLERANCE * Math.max(1, Math.abs(first)))) {
+		return null;
+	}
+	// Le rapport exact, en un point où a ne s'annule pas : le premier point d'essai
+	// est décimal, on prend un entier
+	for (const at of [1, 2, 3]) {
+		try {
+			const quotient = fractionOf(
+				substitute(b.base, { [letter]: at }),
+				substitute(a.base, { [letter]: at })
+			);
+			const result = evaluate(quotient, { mode: 'exact' });
+			if (result.status === 'value') return exactValueToShow(result.node, { source: quotient });
+		} catch {
+			// a s'annule en ce point : le suivant
+		}
+	}
+	return null;
+}
+
+/**
+ * Le dénominateur dont un facteur est proportionnel à un facteur du
+ * numérateur, écrit avec celui du numérateur : `1 − x` → `−(x − 1)` en face
+ * de `x − 1`, `2x − √2` → `2(x − √2/2)` en face de `x − √2/2` (chantier
+ * fusion-moteurs, § 3.15). `null` s'il n'y en a pas.
+ */
+function withProportionalFactorsTurned(
 	top: FactoredProduct,
 	bottom: FactoredProduct
 ): { bottom: FactoredProduct; turned: readonly { from: MathNode; to: MathNode }[] } | null {
 	let negative = bottom.negative;
+	const numbers = [...bottom.numbers];
 	const turned: { from: MathNode; to: MathNode }[] = [];
 	const factors = bottom.factors.map((factor) => {
 		if (top.factors.some((f) => sameFactor(f, factor))) return factor;
-		const match = top.factors.find((f) => oppositeFactor(f, factor));
-		if (match === undefined) return factor;
-		if (factor.exponent % 2 === 1) negative = !negative;
-		turned.push({ from: factor.base, to: match.base });
-		return { ...factor, base: match.base, poly: match.poly };
+		const flipped = top.factors.find((f) => oppositeFactor(f, factor));
+		if (flipped !== undefined) {
+			if (factor.exponent % 2 === 1) negative = !negative;
+			const written = { negative: true, numbers: [], factors: [{ ...flipped, exponent: 1 }] };
+			turned.push({ from: factor.base, to: writeProduct(written) });
+			return { ...factor, base: flipped.base, poly: flipped.poly };
+		}
+		for (const candidate of top.factors) {
+			const ratio = proportionalRatio(candidate, factor);
+			if (ratio === null) continue;
+			const bare = unwrapGrouping(ratio);
+			const minus = bare.type === 'opposite';
+			const size = bare.type === 'opposite' ? bare.operand : bare;
+			const scale = size.type === 'number' && size.value === '1' ? [] : [size];
+			if (minus) negative = !negative;
+			numbers.push(...scale);
+			turned.push({
+				from: factor.base,
+				to: writeProduct({ negative: minus, numbers: scale, factors: [candidate] })
+			});
+			return { ...candidate, exponent: factor.exponent };
+		}
+		return factor;
 	});
-	return turned.length === 0 ? null : { bottom: { ...bottom, negative, factors }, turned };
+	return turned.length === 0 ? null : { bottom: { ...bottom, negative, numbers, factors }, turned };
 }
 
 /** Un facteur écrit dans un produit : une somme entre parenthèses, une puissance. */
@@ -289,22 +376,13 @@ function conditionText(factor: Factor): string {
 		const root = divRational(negRational(written.poly[0]), written.poly[1]);
 		return `${written.variable} ≠ ${rationalText(root)}`;
 	}
-	const root = firstDegreeRoot(factor.base);
-	if (root !== null) return `$${root.variable} \\neq ${toLatex(tidy(root.value))}$`;
+	// Coefficients irrationnels (`x − √2`, § 3.15) : la condition écrite comme
+	// celle du bouton, en texte (« x ≠ √2 »)
+	if (factor.poly === null) {
+		const written = describeConditions([{ expression: factor.base, relation: 'nonzero' }])[0];
+		if (written !== undefined) return written.text;
+	}
 	return `${plainText(factor.base)} ≠ 0`;
-}
-
-/**
- * `x − √2` : la lettre et la racine √2 ; `x + √3` : −√3. Un facteur du premier
- * degré à coefficients irrationnels, que `readWrittenPolynomial` ne lit pas
- * (chantier fusion-moteurs, § 3.15). `null` sinon.
- */
-function firstDegreeRoot(base: MathNode): { variable: string; value: MathNode } | null {
-	const bare = unwrapGrouping(base);
-	if (bare.type !== 'addition' && bare.type !== 'subtraction') return null;
-	if (bare.left.type !== 'variable' || getVariables(bare.right).size > 0) return null;
-	const value = bare.type === 'subtraction' ? bare.right : opposite(bare.right);
-	return { variable: bare.left.name, value };
 }
 
 /**
@@ -355,7 +433,7 @@ function simplifyOneFraction(
 		let bottom = readFactoredProduct(denominator, variable);
 		if (top === null || bottom === null) continue;
 		// `(x−1)(x+1)/(1−x)` : le dénominateur écrit `−(x−1)`, le facteur commun paraît
-		const opposites = withOppositeFactorsTurned(top, bottom);
+		const opposites = withProportionalFactorsTurned(top, bottom);
 		if (opposites !== null) {
 			bottom = opposites.bottom;
 			denominator = writeProduct(bottom);
@@ -396,7 +474,7 @@ function simplifyOneFraction(
 			const factorise = makeStep('fraction-factorise', fraction, factored, node, withFactored);
 			// Le facteur opposé se dit : `1 − x = −(x − 1)`
 			const written = (opposites?.turned ?? []).map(
-				({ from, to }) => `$${toLatex(from)} = -\\left( ${toLatex(to)} \\right)$`
+				({ from, to }) => `$${toLatex(from)} = ${toLatex(to)}$`
 			);
 			steps.push(
 				written.length === 0

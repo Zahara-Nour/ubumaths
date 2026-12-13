@@ -16,13 +16,13 @@
  */
 
 import type { MathNode } from '../types';
-import { func, multiply, number, superscript } from '../factory';
+import { func, multiply, number, parentheses, superscript } from '../factory';
 import { flattenProductShallow } from '../flatten';
 import { nodesEqual } from '../normal/hash';
 import { findNodes, mapNodeTopDown } from '../transforms';
 import { toLatex } from '../latex-generator';
 import { getVariables } from '../eval/substitute';
-import { tidy } from '../tidy';
+import { describeConditions, domainChange, tidy } from '../tidy';
 import { unwrapGrouping } from './expand-format';
 import type { MakeStep } from './reduce-steps';
 import type { PedagogicalSimplifyStep } from './types';
@@ -104,7 +104,8 @@ export function cancelSquareRootDenominators(
 		const { fraction, factor, radicand, exponent } = found;
 		const root = func('sqrt', [radicand]);
 		const rest = exponent - 1;
-		const squared = superscript(root, number('2'));
+		// `(√x)²`, parenthèses écrites : sans elles, l'écriture se lirait √(x²)
+		const squared = superscript(parentheses(root), number('2'));
 		const written = rest === 0 ? squared : multiply(power(radicand, rest), squared, 'implicit');
 		const left = rest === 0 ? root : multiply(power(radicand, rest), root, 'implicit');
 
@@ -114,18 +115,28 @@ export function cancelSquareRootDenominators(
 		const cancelled = tidy(replaced(unwrapGrouping(fraction.numerator), factor, left));
 		const withCancelled = mapNodeTopDown(current, (n) => (n === fraction ? cancelled : n));
 
-		const radicandLatex = toLatex(radicand);
 		steps.push({
 			...makeStep('sqrt-write-as-square', fraction, asSquare, current, withSquare),
-			description: `On écrit $${radicandLatex} = \\left( ${toLatex(root)} \\right)^2$`
+			description: `On écrit $${toLatex(radicand)} = ${toLatex(squared)}$`
 		});
 		steps.push({
 			...makeStep('sqrt-cancel', asSquare, cancelled, withSquare, withCancelled),
-			description: `On simplifie par $${toLatex(root)}$, pour $${radicandLatex} > 0$`
+			description: `On simplifie par $${toLatex(root)}$${conditionSaid(fraction, cancelled)}`
 		});
 		current = withCancelled;
 	}
 	return { result: current, steps };
+}
+
+/**
+ * `, pour x > 0` : ce que la simplification coûte au domaine, écrit comme le
+ * bouton ; rien quand la racine ne s'annule jamais (`√(x² + 1)`).
+ */
+function conditionSaid(fraction: MathNode, cancelled: MathNode): string {
+	const lost = domainChange(fraction, cancelled);
+	if (lost === null || lost.length === 0) return '';
+	const written = describeConditions(lost).map((condition) => condition.text);
+	return `, pour ${written.join(' et ')}`;
 }
 
 /** `node` où le nœud `target` (par son identité) devient `by`. */

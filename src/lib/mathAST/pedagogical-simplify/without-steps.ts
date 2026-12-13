@@ -24,8 +24,9 @@
 
 import type { MathNode } from '../types';
 import { getVariables } from '../eval/substitute';
-import { findNodes } from '../transforms';
-import { isNumber, isOpposite } from '../guards';
+import { findNodes, mapNode } from '../transforms';
+import { isImaginaryUnit, isNumber, isOpposite } from '../guards';
+import { imaginaryUnit, number, opposite } from '../factory';
 import { isTooLongToCompute } from '../cli/exact-size';
 import { evaluate } from '../eval/evaluate';
 import { exactValueToShow } from '../eval/exact-value';
@@ -66,11 +67,53 @@ function isComputable(input: MathNode): boolean {
 	return !isTooLongToCompute(input);
 }
 
+/** Un exposant entier écrit, parenthèses comprises (`3`, `(3)`) ; `null` sinon. */
+function writtenExponent(node: MathNode): bigint | null {
+	let bare = node;
+	while (bare.type === 'delimiter') bare = bare.content;
+	return isNumber(bare) && /^\d+$/.test(bare.value) ? BigInt(bare.value) : null;
+}
+
+/** `iⁿ`, n entier écrit, n ≥ 2. */
+function isImaginaryPower(node: MathNode): boolean {
+	return (
+		node.type === 'superscript' &&
+		isImaginaryUnit(node.base) &&
+		(writtenExponent(node.superscript) ?? 0n) >= 2n
+	);
+}
+
+/**
+ * `iⁿ`, n entier écrit : i^(n mod 4), soit 1, i, −1 ou −i. Le calcul exact
+ * garde `i³` écrit, que le moteur de calcul d'avant rendait `−i` (revue du
+ * retrait, chantier fusion-moteurs, § 3.15).
+ */
+function withImaginaryPowersReduced(node: MathNode): MathNode {
+	return mapNode(node, (part) => {
+		if (part.type !== 'superscript' || !isImaginaryUnit(part.base)) return part;
+		const exponent = writtenExponent(part.superscript);
+		if (exponent === null) return part;
+		switch (exponent % 4n) {
+			case 0n:
+				return number('1');
+			case 1n:
+				return imaginaryUnit();
+			case 2n:
+				return opposite(number('1'));
+			default:
+				return opposite(imaginaryUnit());
+		}
+	});
+}
+
 /** La valeur exacte à afficher, `null` si le calcul exact échoue. */
 function exactValue(input: MathNode): MathNode | null {
 	try {
-		const result = evaluate(input, { mode: 'exact' });
-		return result.status === 'value' ? exactValueToShow(result.node, { source: input }) : null;
+		// Les puissances de i calculées d'abord, et lues comme source : avec `i³` pour
+		// source, la valeur à afficher redevient `i³`
+		const source = withImaginaryPowersReduced(input);
+		const result = evaluate(source, { mode: 'exact' });
+		return result.status === 'value' ? exactValueToShow(result.node, { source }) : null;
 	} catch {
 		return null;
 	}
@@ -80,7 +123,8 @@ function exactValue(input: MathNode): MathNode | null {
 function isShownValue(input: MathNode, computed: MathNode): boolean {
 	if (findNodes(input, isDecimal).length > 0) return isDecimalResult(computed);
 	if (!isExactNumber(computed)) return false;
-	if (!isExactNumber(input)) return true;
+	// Une puissance de i n'est pas un nombre fini d'écrire (`i³` → `−i`, à coût égal)
+	if (!isExactNumber(input) || findNodes(input, isImaginaryPower).length > 0) return true;
 	// Déjà un nombre exact écrit : une réécriture n'est montrée que si elle
 	// raccourcit (le coût de `simplify/cost.ts`, comme le moteur de calcul
 	// d'avant : `4/(2 + √2)` reste, `4 − 2√2` ne l'est pas), et jamais au même
