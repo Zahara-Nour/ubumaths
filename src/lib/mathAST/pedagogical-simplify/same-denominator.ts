@@ -213,7 +213,7 @@ function scaledNumerator(
  * La somme de tête réduite au même dénominateur, en trois étapes au plus ;
  * `null` si elle n'est pas dans le champ, n'y gagne rien ou ne se rédige pas.
  *
- * @param node - L'expression, après les autres réductions d'`cleanest`
+ * @param node - L'expression, après les autres réductions de `cleanest`
  * @param develop - Le développement (`expanded`), pour le numérateur
  */
 export function reduceToSameDenominator(

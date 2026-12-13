@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-13, après #3990._
 
-- **État** : PR 1 (#3978) et PR 2 (#3990) mergées : `simplify()` ne sert plus qu'au repli de `.simplifier` (`under-condition.ts`, `conduite/line.ts`) ; les calculs internes passent par `reduced` / `reducedUnderCondition` / `canonicalForm` (§ 3.10) · **Prochaine action** : renommage `rewrite(node, { toward })`, PR `refactor/fusion-moteurs-rewrite` en cours (§ 3.11, validée) · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe aussi un facteur négatif (`.simplifier ln(2·(−3))` → `ln(−3) + ln 2`) ; Taylor de `√(ax)` en 1 moins réduit qu'avant (§ 3.10) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs` · `refactor/fusion-moteurs-rewrite`
+- **État** : PR 1 (#3978) et PR 2 (#3990) mergées : `simplify()` ne sert plus qu'au repli de `.simplifier` (`under-condition.ts`, `conduite/line.ts`) ; les calculs internes passent par `reduced` / `reducedUnderCondition` / `canonicalForm` (§ 3.10) · **Prochaine action** : renommage `rewrite(node, { toward })`, PR 3 (`refactor/fusion-moteurs-rewrite`, § 3.12) ouverte, merge à la CI verte ; ensuite : décider avec David de la suite (retrait de `simplify()`, restes du § 2.4) · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe aussi un facteur négatif (`.simplifier ln(2·(−3))` → `ln(−3) + ln 2`) ; Taylor de `√(ax)` en 1 moins réduit qu'avant (§ 3.10) · **Worktree / branche** : `ubumaths-wt-fusion-moteurs` · `refactor/fusion-moteurs-rewrite`
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -183,8 +183,17 @@ Découpage proposé : **une PR** `refactor/fusion-moteurs-rewrite` : moteur bas 
 
 **Décision de David (2026-12-13, « je valide »)** : Q-C, Q-D, Q-E et le découpage, tels que proposés.
 
+### 3.12 PR 3 : le renommage (branche `refactor/fusion-moteurs-rewrite`)
+
+- `rewrite` (moteur de règles bas niveau, `common/rewriting-engine.ts`) → `rewriteToFixpoint` ; `generatePedagogicalSimplifySteps(node, { intent })` → `rewrite(node, { toward })` ; `SimplifyIntent` → `RewriteToward` (`reduced`, `expanded`, `factored`, `cleanest`). Schéma des modèles : clé `generatedSteps.intent` gardée, valeurs en anglais.
+- Commentaires et doc : noms de code entre backticks remplacés ; la phrase des quatre politiques de l'ADR garde les noms français (vocabulaire de CONTEXT.md, qui donne la correspondance).
+- Preuve : typecheck et types des tests à 0 ; 46 853 tests verts (mathAST, atelier, questions, math-terminal, conduite) ; seul instantané changé : les en-têtes de la démo (`intent=` → `toward=`).
+- Revue Opus : aucun changement de comportement ni masquage ; 6 remarques de commentaire et de doc, corrigées (`'auto'` restant dans `questions.md`, phrase mélangée du README, clé `intent` du schéma dans `expand-explained.ts`, élisions, paramètre de `selectRulesForIntent`).
+- Pas fait (hors périmètre, Q-E) : retrait de `simplify()` ; noms internes `selectRulesForIntent`, `intent-rules.ts`.
+
 ## Historique
 
+- **2026-12-13** — PR 3 : renommage `rewrite(node, { toward })`, revue Opus (§ 3.12).
 - **2026-12-13** — Phase 0 du renommage (§ 3.11) : relevé, prod lue (aucune intention stockée), questions Q-C, Q-D, Q-E.
 - **2026-12-13** — Ouverture : état des lieux depuis l'ADR 0007 (session d'analyse, aucun code). Les trois bugs de septembre rejoués et corrigés.
 - **2026-12-13** — Worktree recréé ; phase 0 : relevé du repli (39 changements d'affichage sur 6 068 entrées), 9 appelants classés par but, questions Q-A et Q-B posées.

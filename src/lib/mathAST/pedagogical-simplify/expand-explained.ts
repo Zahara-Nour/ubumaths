@@ -6,7 +6,7 @@
  * `expanded` passe par `explainExpansion` : le « Comment ? » de
  * `.développer` dans l'atelier (`atelier/expand.ts`), les corrections
  * d'exercices générées (`generatedSteps` `kind: 'simplify'`,
- * `toward: 'expanded'`, `questions/generator/correction-generator.ts`), la
+ * `intent: 'expanded'`, `questions/generator/correction-generator.ts`), la
  * démo du module (`demo-helpers.ts`).
  *
  * Le pipeline ne rend qu'une étape (`expand`) : seul son RÉSULTAT sert, ici

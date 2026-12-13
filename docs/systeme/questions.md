@@ -2397,7 +2397,7 @@ rien à développer, somme sous une fonction, une racine, dans un exposant ou un
 développerait, `√(2(x+1))` ; celle qui reste écrite, `√(x+1)`, se rédige) : repli silencieux sur le
 mode A, jamais sur la trace. Tests : `correction-developper.test.ts`.
 
-`simplify` avec `intent: 'reduced'` ou `'auto'` ne passe plus par `normalize` (chantier
+`simplify` avec `intent: 'reduced'` ou `'cleanest'` ne passe plus par `normalize` (chantier
 simplify-carte § 33, 2026-10-23) : `reduced` ne développe ni ne factorise (`2(x+3)` reste) ; `cleanest`
 simplifie les fractions de polynômes en montrant la factorisation et la condition, et ne développe
 que si c'est plus court. Aucun modèle en prod ne les emploie (mesuré le 2026-10-23 ; non vérifié le

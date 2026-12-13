@@ -1,5 +1,5 @@
 /**
- * Pedagogical Simplify — `réduire` et `cleanest` sans `normalize`
+ * Pedagogical Simplify — `reduced` et `cleanest` sans `normalize`
  *
  * Chantier simplify-carte, lot 3 (`docs/archive/wip/simplify-carte-progress.md` § 33,
  * validé par David le 2026-10-23). Avant, les deux intentions finissaient par
@@ -259,7 +259,7 @@ function conditionText(factor: Factor): string {
 
 /**
  * Ce qui reste après la simplification, développé s'il est écrit en facteurs :
- * le résultat d'`cleanest` n'est jamais une forme factorisée qu'il a produite
+ * le résultat de `cleanest` n'est jamais une forme factorisée qu'il a produite
  * (`(x³+6x²+11x+6)/(x+3)` → `(x+1)(x+2)` → `x²+3x+2`). Une fraction : son
  * numérateur et son dénominateur, chacun.
  */

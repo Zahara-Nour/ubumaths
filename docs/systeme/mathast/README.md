@@ -272,7 +272,7 @@ Il y a aujourd'hui **deux moteurs** qui ne partagent pas leurs règles :
 
 L'ADR 0007 (acceptée le 2026-09-21) décide **un seul moteur, quatre politiques sur
 « faut-il développer ? »** : `réduire` jamais (= `tidy`), `développer` toujours, `auto`
-seulement si moins cher, `factored` jamais et factoriser. Entrée : `rewrite(node, { toward, schoolLevel, … })`
+seulement si moins cher, `factoriser` jamais et factoriser. Entrée : `rewrite(node, { toward, schoolLevel, … })`
 (`pedagogical-simplify/pipeline.ts`, renommée le 2026-12-13, chantier fusion-moteurs) ; `toward` :
 `reduced` (réduire), `expanded` (développer), `factored` (factoriser), `cleanest` (auto).
 

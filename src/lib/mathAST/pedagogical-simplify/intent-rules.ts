@@ -3,7 +3,7 @@
  *
  * Pure helpers (no side effects, no IO) used by the Phase 2 pipeline:
  *
- *  - `selectRulesForIntent(intent, flags)` — returns the active pattern rules
+ *  - `selectRulesForIntent(toward, flags)` — returns the active pattern rules
  *    for a given intent + which capability flags are on. No intent runs a
  *    normalize pass any more : `reduced` and `cleanest` finish with `tidy`
  *    (chantier simplify-carte § 33), `expanded` is `expand.ts` (chantier
@@ -90,38 +90,38 @@ export function dedupeByName(rules: readonly Rule[]): readonly Rule[] {
 }
 
 /**
- * Build the active rule set for a given intent.
+ * Build the active rule set for a given target form (`toward`).
  *
- * Each intent assembles a different mix of rule sources :
+ * Each target form assembles a different mix of rule sources :
  *
- *  - `factored`  : `commonFactorRules` + `factoriserIdentityRules` (les
- *                    identités de `algebraicFactoringRules`, les numériques
- *                    lues par coefficients) + identities (trig / log-exp /
- *                    abs / hyperbolic) gated by flags. No expansion rules. Le
- *                    pipeline ajoute le contenu des sommes maximales et les
- *                    stratégies de `factor-strategies.ts` (ADR 0024).
+ *  - `factored` : `commonFactorRules` + `factoriserIdentityRules` (les
+ *                 identités de `algebraicFactoringRules`, les numériques
+ *                 lues par coefficients) + identities (trig / log-exp /
+ *                 abs / hyperbolic) gated by flags. No expansion rules. Le
+ *                 pipeline ajoute le contenu des sommes maximales et les
+ *                 stratégies de `factor-strategies.ts` (ADR 0024).
  *
- *  - `expanded`  : none — the pipeline answers with `expand` (`expand.ts`)
- *                    before any rule loop (chantier normalize-usages).
+ *  - `expanded` : none — the pipeline answers with `expand` (`expand.ts`)
+ *                 before any rule loop (chantier normalize-usages).
  *
- *  - `reduced`     : identities + powers + sqrt rules. Neither factoring nor
- *                    expansion. The pipeline finishes
- *                    with `tidy`, told in steps (`reduce-steps.ts`).
+ *  - `reduced`  : identities + powers + sqrt rules. Neither factoring nor
+ *                 expansion. The pipeline finishes
+ *                 with `tidy`, told in steps (`reduce-steps.ts`).
  *
- *  - `cleanest`        : the same rules as `reduced`, never factoring (ADR 0007 :
- *                    the symbolic factoring rules made `x²+2x+1` go to
- *                    `(x+1)²` and back on screen). The pipeline adds the
- *                    polynomial fractions and « expand only if shorter »
- *                    (`reduce-steps.ts`).
+ *  - `cleanest` : the same rules as `reduced`, never factoring (ADR 0007 :
+ *                 the symbolic factoring rules made `x²+2x+1` go to
+ *                 `(x+1)²` and back on screen). The pipeline adds the
+ *                 polynomial fractions and « expand only if shorter »
+ *                 (`reduce-steps.ts`).
  */
-export function selectRulesForIntent(intent: RewriteToward, flags: IntentRuleFlags): SelectedRules {
+export function selectRulesForIntent(toward: RewriteToward, flags: IntentRuleFlags): SelectedRules {
 	const identitiesAndUtilities: Rule[] = [];
 	if (flags.enableTrig) identitiesAndUtilities.push(...trigSimplifyRules);
 	if (flags.enableLogExp) identitiesAndUtilities.push(...logExpRules);
 	if (flags.enableAbs) identitiesAndUtilities.push(...absSimplifyRules);
 	if (flags.enableHyperbolic) identitiesAndUtilities.push(...hypSimplifyRules);
 
-	switch (intent) {
+	switch (toward) {
 		case 'factored': {
 			// ⚠️ La mise en facteur commun n'existait pas : `algebraicFactoringRules`
 			// ne contient que des identités remarquables. Sans elle, `eˣ + x·eˣ`

@@ -49,7 +49,7 @@ import { rewrite } from '../pedagogical-simplify/pipeline';
 import { finalDerivative, isExponential } from '../pedagogical-differentiation/final-form';
 import { toCustom } from '../custom-generator';
 
-/** Le budget de la politique `factored`, comme celui d'`cleanest` dans final-form. */
+/** Le budget de la politique `factored`, comme celui de `cleanest` dans final-form. */
 const FACTOR_TIMEOUT_MS = 1000;
 /**
  * Au-delà, la barre commune ne ressort pas (David, 2026-11-03) :
