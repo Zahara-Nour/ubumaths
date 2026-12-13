@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4007._
+_Mis à jour le 2026-12-13, après le `db:migrate`._
 
-- **État** : #4000 (lot) et #4007 (migration de rangement) mergées ; 21 brouillons en prod, 10 publiés complétés ·
-  **Prochaine action** : après `db:migrate`, vérifier en prod (nœud, un tag, brouillon) puis demander la relecture
-  (`/dev/modeles?noeud=3&statut=draft`) · **En attente de David** : `pnpm db:migrate` depuis le dépôt principal (seule
-  `20261213140902` en attente, vérifié par `migration list --linked`) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun (les deux retirés par `pr:merger`).
+- **État** : 21 brouillons en prod, rangés et tagués (vérifié) ; 10 publiés complétés · **Prochaine action** : après la
+  relecture validée, `publier-lot` (simulation), puis publication par David, puis fichier des séries ·
+  **En attente de David** : relecture dans `/dev/modeles?noeud=3&statut=draft` (21 modèles du chantier ; le 22e,
+  `27ac630c` « Relier une droite à sa fonction affine », est d'un autre chantier) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -188,3 +188,6 @@ extrait de b²) ; `bfbd40fc` v1 case 2 ; `962da675` v0–v1 (valeurs lues dans l
   Thalès, prod lue : 21 brouillons sans nœud ni tag, nœuds et points résolus).
 - 2026-12-13 : #4007 mergée ; `migration list --linked` : seule `20261213140902` en attente ; `db:migrate` demandé à
   David.
+- 2026-12-13 : `db:migrate` passé par David. Vérifié en prod : 21 brouillons rangés et tagués (2 « écriture simplifiée »
+  3-012, 1 « opposé » 3-011, 5 « développement » 3-013, 4 « factorisation » 3-054, 4 + 4 « identités remarquables »
+  3-016 / 3-058, 1 « variables et affectation » 3-047). Relecture demandée.
