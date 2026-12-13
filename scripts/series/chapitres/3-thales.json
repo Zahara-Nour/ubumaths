@@ -4,12 +4,8 @@
 		"id": "983853af-9be7-4f33-9a36-ed038654229c"
 	},
 	"grade": "3",
-	"niveauxAcceptes": [
-		"4"
-	],
-	"niveauxPreparation": [
-		"4"
-	],
+	"niveauxAcceptes": ["4"],
+	"niveauxPreparation": ["4"],
 	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
@@ -27,10 +23,7 @@
 					"templateId": "16478dab-5fbe-4300-a8ad-f1895cc81102",
 					"quantity": 1,
 					"delay": 0,
-					"variations": [
-						0,
-						1
-					]
+					"variations": [0, 1]
 				},
 				{
 					"modele": "Cours : énoncer le théorème de Thalès",
@@ -61,12 +54,7 @@
 					"templateId": "16478dab-5fbe-4300-a8ad-f1895cc81102",
 					"quantity": 3,
 					"delay": 0,
-					"variations": [
-						2,
-						3,
-						4,
-						5
-					]
+					"variations": [2, 3, 4, 5]
 				},
 				{
 					"modele": "Écrire l'égalité de Thalès",
@@ -181,12 +169,7 @@
 					"templateId": "16478dab-5fbe-4300-a8ad-f1895cc81102",
 					"quantity": 1,
 					"delay": 0,
-					"variations": [
-						2,
-						3,
-						4,
-						5
-					]
+					"variations": [2, 3, 4, 5]
 				},
 				{
 					"modele": "Écrire l'égalité de Thalès",
@@ -405,20 +388,14 @@
 					"templateId": "44a3062b-4e55-44e8-b40d-ac7218b58cb7",
 					"quantity": 3,
 					"delay": 0,
-					"variations": [
-						4,
-						0,
-						1
-					]
+					"variations": [4, 0, 1]
 				},
 				{
 					"modele": "Égalités de rapports",
 					"templateId": "21c79ea0-cb67-445b-b515-a698de63425e",
 					"quantity": 1,
 					"delay": 0,
-					"variations": [
-						0
-					]
+					"variations": [0]
 				}
 			]
 		}
