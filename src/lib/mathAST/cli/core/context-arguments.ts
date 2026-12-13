@@ -22,7 +22,7 @@ import type { ErrorCode } from '../types';
 import type { DerivativeName } from './derivative-name';
 import type { CommandArguments } from './variable-argument';
 import { substitute } from '../../eval/substitute';
-import { simplify } from '../../simplify/simplify';
+import { reduced } from '../../pedagogical-simplify/reduced';
 import { mapNode } from '../../transforms';
 import { transformAST } from '../../visitor';
 import { isFunction, isVariable } from '../../guards';
@@ -513,7 +513,7 @@ function derivedSequenceIn(expression: string, context: CalculationContext): str
 
 /** La valeur d'une lettre déjà posée, comme la dit le refus : réduite (`a + 1` avec a = 2 → 3). */
 function posedValueText(value: MathNode): string {
-	return toCustom(simplify(value).result);
+	return toCustom(reduced(value));
 }
 
 function refusal(message: string, code: ErrorCode = OBJECT_REFUSED): ContextArgument {

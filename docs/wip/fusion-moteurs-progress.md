@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3978._
+_Mis à jour le 2026-12-13, PR « appels » en cours._
 
-- **État** : PR 1 mergée (#3978 : sans étape, `.simplifier` garde l'expression écrite, sauf un calcul de nombres, § 3.9) ; CI : un rouge de chargement (`wrapDynamicImport`, tests navigateur) vert à la relance · **Prochaine action** : PR suivante, les appels internes de `simplify()` (§ 3.2, 3.4) : les 4 qui montrent une valeur → `réduire`, les 3 qui décident → `canonicalForm` ; worktree à recréer (`git worktree add -b refactor/fusion-moteurs-appels ../ubumaths-wt-fusion-moteurs-appels origin/main`) · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; outil n° 122 (étapes du calcul de nombres) à faire · **Worktree / branche** : aucun
+- **État** : PR 1 mergée (#3978) ; PR 2 (`refactor/fusion-moteurs-appels`) : les 7 appels internes de `simplify()` passés à `reduced` / `canonicalForm` (§ 3.10), en revue · **Prochaine action** : PR ouverte → CI → merge ; puis le renommage `rewrite(node, { toward })` (§ 2.3) · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; outil n° 122 (étapes du calcul de nombres) à faire ; `ln-product` du moteur pédagogique coupe aussi un facteur négatif (`.simplifier ln(2·(−3))` → `ln(−3) + ln 2`), § 3.10 · **Worktree / branche** : `ubumaths-wt-fusion-moteurs-appels` · `refactor/fusion-moteurs-appels`
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -147,10 +147,22 @@ Revue Opus : aucun bloquant ; appelants de `simplifyWithCondition` vérifiés (`
 
 Mise en œuvre (`without-steps.ts`) : résultat fait seulement de nombres, π, e, i, opérations, puissances et racines ; montré s'il évalue quelque chose (fonction, `!`, `binom`) ou si l'entrée était déjà un nombre exact qu'il **raccourcit** (nombre de nœuds) : sans ce garde-fou, `1 − 1/e` devenait `(e − 1)/e`, contre la famille C décidée. `3 ln 4` reste (le résultat garde `ln`, famille E), `5^{1/3}` aussi.
 
+### 3.10 PR 2 : les appels internes de `simplify()` (branche `refactor/fusion-moteurs-appels`)
+
+- **Montrer une valeur** (`context-arguments.ts`, `context-calls.ts` appel remplacé, `integral-parameters.ts`) → `reduced` (`pedagogical-simplify/reduced.ts`) : `réduire` au niveau lycée, coupé avant l'étape qui change le domaine (`keepingDomain`), puis `writtenKeepingDomain`. Sans la coupe, `ln(−2a)` devenait `ln a + ln(−2)` : `ln-product` s'applique à un facteur négatif. `.simplifier` est protégé par la même coupe ; seul un calcul de nombres déjà indéfini le montre (`ln(2·(−3))` → `ln(−3) + ln 2`), cas exotique, non inscrit au registre.
+- **Taylor** → `reducedUnderCondition` : `reduced` puis `tidiedWithConditions` (`a/a` → `1`, `a²/(2a²)` → `1/2`), comme le faisait `simplify()`. Sans cela, `ln(−ax)` en 1 rendait `{a/a}(x−1)`.
+- **Décider** (`context-calls.ts` dénominateur nul, `piecewise-solve.ts`, `parameter-refusal.ts` ×3) → `canonicalForm`, dans un `try` (`normalize` peut lever).
+- **Mesure** (sonde provisoire aux 9 points d'appel, ancien `simplify` contre le nouveau, suites `mathAST`, `atelier`, `math-terminal`, `questions` : 46 717 tests, 440 passages) : une seule différence, `a/(1−1)` reste `a/(1−1)` au lieu de `a/0`, sur une ligne refusée pour division par zéro avant tout affichage. **La sonde ne passait par aucun des cas trouvés ensuite par la revue.**
+- **Revue Opus** : le moteur pédagogique ne calcule pas une fonction d'une constante. Taylor de `ln(1+ax)` en 0 commençait par `ln(1)`, celui de `exp(ax)` par `exp(0)`, celui de `tan(ax)` faisait 300 caractères de `cos(0)`. Un appel remplacé montrait `exp(0)+a`, et `a^{2+1}` restait écrit. Corrigé : `reduced` calcule chaque morceau sans lettre par sa valeur exacte à afficher (`evaluate` exact + `exactValueToShow`) quand elle est plus courte, puis repasse le moteur (4 passes au plus). `reducedUnderCondition` boucle de même (`tan(a·0)` → `tan(0)` → `0`). Taylor redonne les sorties d'avant pour `ln(1+ax)`, `exp(ax)`, `tan(ax)`, `sin(ax)` (tests ajoutés) ; `x^a` en 1 est mieux qu'avant (`1 + a(x−1)` au lieu de `1^a + a·1^{a−1}…`).
+- **Ce qui change encore à l'écran** : Taylor de `√(ax)` en 1 est moins réduit, mais juste (`a/(2√a)` au lieu de `√a/2`, terme d'ordre 4 en `√a^8`) ; `reduced(tan(a·0))` reste écrit (la garde de domaine refuse `a·0 → 0` sous un `tan`). Cas à paramètre littéral, rares ; non poursuivis.
+- **Taylor sous condition** : comme `simplify()` avant, pas une garantie pour toutes les valeurs du paramètre (`ax/a` → `1`, même pour a = 0) ; la dérivée n'est vérifiée qu'au centre, pour une valeur d'essai.
+- `simplify()` ne sert plus qu'au repli de `.simplifier` (`under-condition.ts`, `conduite/line.ts`).
+
 ## Historique
 
 - **2026-12-13** — Ouverture : état des lieux depuis l'ADR 0007 (session d'analyse, aucun code). Les trois bugs de septembre rejoués et corrigés.
 - **2026-12-13** — Worktree recréé ; phase 0 : relevé du repli (39 changements d'affichage sur 6 068 entrées), 9 appelants classés par but, questions Q-A et Q-B posées.
+- **2026-12-13** — PR 2 : appels internes de `simplify()` → `reduced` / `canonicalForm`, sonde, revue Opus (constantes non calculées, corrigé) (§ 3.10).
 - **2026-12-13** — #3978 mergée (PR 1).
 - **2026-12-13** — #3961 mergée ; PR 1 : merge de main, sonde rejouée, revue Opus, décision « calcul de nombres » (§ 3.9).
 - **2026-12-13** — #3949 mergée (étapes du moteur pédagogique ; deux CI rouges corrigées : dérivées, V163).
