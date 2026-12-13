@@ -39,7 +39,11 @@ function template(
 	} as unknown as QuestionTemplate;
 }
 
-const reportOf = (t: QuestionTemplate) => checkTemplate(t, { instances: 3 });
+/** Sans l'avertissement « aucune erreur prévue » (autre sujet, testé à part) */
+const reportOf = (t: QuestionTemplate, instances = 3) => {
+	const report = checkTemplate(t, { instances });
+	return { ...report, warnings: report.warnings.filter((w) => !w.includes('erreur prévue')) };
+};
 
 describe('avertissements d’écriture des nombres', () => {
 	it('(a) euros au-delà du centime, sans arrondi : signalé une fois', () => {
@@ -93,7 +97,7 @@ describe('avertissements d’écriture : relecture du 2026-11-26', () => {
 			{ name: 'y', expression: '{{eval:(x+0.005*(x-1))[€]}}' }
 		];
 		t.variations[0].conditions = ['x == 1'];
-		const report = checkTemplate(t, { instances: 20 });
+		const report = reportOf(t, 20);
 		expect(report.generation.failures).toEqual([]);
 		expect(report.warnings).toEqual([]);
 	});

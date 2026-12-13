@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, ouverture (état des lieux, aucun code)._
+_Mis à jour le 2026-12-13, PR 1 ouverte (relevé + avertissement)._
 
-- **État** : chantier ouvert, **phase 0 pas commencée** · **Prochaine action** : créer le worktree `../ubumaths-wt-erreurs-expressions` (branche `feat/erreurs-expressions`), puis la phase 0 du § 3 (lot 1 : l'outil de lecture des traces ; puis le relevé des erreurs prévues) · **En attente de David** : rien avant la phase 0 · **Pièges en cours** : les traces d'élèves sont trop minces (§ 3.1) : partir des **erreurs prévues** déjà écrites dans les modèles, pas d'une liste d'erreurs imaginées ; ne pas refaire ce qui existe (§ 1) ; règle de `type-erreur` : on ne devine jamais entre deux · **Worktree / branche** : aucun pour l'instant
+- **État** : relevé des erreurs prévues fait (§ 4), **7 familles** proposées (§ 5, « deux nombres échangés » écartée par David), **phase 0 en attente de David** (§ 6). PR 1 ouverte à côté : script du relevé + avertissement « aucune erreur prévue » de `checkTemplate` + consigne dans `/series-chapitre` (demande de David) · **Prochaine action** : merger la PR 1 à CI verte ; puis, à la réponse de David, comportements retenus et tests rouges, lot 1 (outil de lecture des traces) d'abord · **En attente de David** : les 4 questions du § 6 (familles d'abord, phrase qui nomme ou non le terme, partout ou non, forme de l'outil du lot 1) · **Pièges en cours** : rien du moteur n'est codé avant sa réponse ; une question sans réponse n'est pas tranchée ; les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; on ne devine jamais entre deux · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions` · `feat/erreurs-expressions` (retirés au merge de la PR 1 : en recréer un pour la suite)
 
 ## Origine
 
@@ -77,8 +77,96 @@ existe déjà (ADR 0038 : trace par question, réponse case par case `answer_par
 Agents : Haiku pour le relevé ; `mathast-expert` pour le moteur ; `pedagogy-expert` pour les phrases ;
 revue `code-reviewer` en `model: opus` (correction des réponses).
 
+## 4. Relevé des erreurs prévues (2026-12-13)
+
+Outil : `pnpm tsx scripts/erreurs-expressions/releve-erreurs-prevues.ts --out <fichier.json>` (lecture
+seule, base de prod). Il tire une instance par variation et écrit l'attendu **résolu** et chaque erreur
+prévue résolue : la plupart des modèles écrivent `{{r}}` comme attendu, une regex sur le gabarit ne
+voit donc pas les expressions (c'est ce qui donnait « ~171 » à l'ouverture).
+
+- 3517 modèles lus ; **597** portent des erreurs prévues (1952 cases).
+- Environ **300 modèles publiés** attendent une expression dans une case (322 avec la détection
+  « une lettre dans l'attendu », qui compte à tort une vingtaine de modèles à unité).
+- Parmi eux, **102 modèles** portent des erreurs prévues sur une vraie expression : 256 cases,
+  **705 erreurs prévues**. Écartés : 19 modèles à unité (`16 cm²`), 8 à ensemble, vecteur ou
+  inégalité (`ℝ \ {3 ; 5}`). 8 modèles attendent une équation (`y = −2x + 6`).
+- Les deux tiers des modèles en expression n'ont **aucune** erreur prévue : c'est là qu'un moteur
+  apporte quelque chose sans travail d'auteur.
+
+Par nom d'erreur (comptage grossier, par mots du nom donné par l'auteur ; une erreur = une ligne) :
+
+| Mot du nom                                                              | Erreurs | Modèles |
+| ----------------------------------------------------------------------- | ------- | ------- |
+| « oublié » (terme, facteur, constante)                                  | 145     | 54      |
+| « signe », « opposé »                                                   | 105     | 43      |
+| « facteur », « coefficient », « divisé », « multiplié »                 | 63      | 29      |
+| « exposant », « carré », « puissance »                                  | 62      | 26      |
+| « inversé », « renversé », « échangé »                                  | 51      | 19      |
+| autre (propre au modèle : « u′/v′ », « Formule de u₁ », « Périmètre »…) | 279     | 84      |
+
+24 erreurs prévues tombent sur la bonne réponse du tirage lu (ignorées par construction).
+
+## 5. Familles proposées (relation entre l'attendu et la réponse, sans lire la consigne)
+
+Même principe que les nombres (`guessErrorKind`) : on compare la réponse fausse à l'attendu du tirage.
+Le moteur ne sait pas que la consigne était « développer » ou « dériver » ; il voit seulement ce qui
+sépare les deux écritures. Exemples pris dans le relevé.
+
+1. **Un terme oublié** : attendu `64 + 48x + 9x²`, réponse `64 + 9x²` (double produit) ; attendu
+   `6x + 22`, réponse `6x` (partie fixe) ; attendu `7x + 4`, réponse `7x` (f(0)).
+2. **Signe d'un seul terme** : attendu `64 + 48x + 9x²`, réponse `64 − 48x + 9x²` ; attendu
+   `−2(x − 5)² + 18`, réponse `−2(x − 5)² − 18`.
+3. **Tout de signe opposé** : attendu `−48x²`, réponse `48x²` ; dérivée d'un quotient avec `uv′ − u′v`.
+4. **Signe dans une parenthèse** : attendu `3(x − 4)²`, réponse `3(x + 4)²` (signe de la racine, de α).
+5. **Nombre en facteur oublié ou en trop** : attendu `3(x + 4)(x − 1)`, réponse `(x + 4)(x − 1)` ;
+   attendu `−10e^{5x}`, réponse `−2e^{5x}` (réponse = attendu × un nombre).
+6. **Un exposant différent** : attendu `−4x⁵`, réponse `−4x⁶` (exposant pas baissé) ; dénominateur
+   `(x + 4)²` écrit `x + 4`.
+7. **Quotient renversé** : attendu `fb/(b − f)`, réponse `(b − f)/(fb)`.
+   **Famille écartée par David le 2026-12-13 : « deux nombres échangés »** (`22x + 6` pour `6x + 22`).
+   6 modèles sur 102, toujours une formule `ax + b` tirée d'un énoncé ou d'un graphique : erreur de
+   lecture, que l'erreur prévue de l'auteur dit mieux (« forfait et prix au km échangés ») ; ailleurs la
+   ressemblance serait un hasard. Elle reste une erreur prévue.
+
+Ce que ces familles ne voient pas : les erreurs propres à une règle (`u′/v′`, `x × x = 2x`, « formule
+de u₁ », exposants multipliés au lieu d'additionnés). Elles restent des **erreurs prévues** écrites par
+l'auteur, qui priment de toute façon.
+
+Comportements communs proposés (reprise des décisions du § 2) :
+
+- **Nominal** : case fausse, réponse lisible, une seule famille reconnue → phrase sous la case de
+  l'élève, compte par famille côté prof.
+- **Limite** : deux familles possibles → rien (attendu `x + 2`, réponse `x − 2` : signe d'un terme
+  ou signe dans une parenthèse, c'est la même chose ici, donc une seule phrase ; attendu `2x`, réponse
+  `−2x` : « tout de signe opposé » seul, jamais « signe d'un terme » en plus) ; une erreur prévue ou
+  une remarque de forme, d'unité, d'arrondi prime ; réponse de bonne valeur mais de mauvaise forme →
+  ce n'est pas une erreur, rien.
+- **Erreur** : réponse illisible, trop longue (plus de 300 caractères), case exclue (`rulesSuffice`,
+  `orderIndependent`, hors écriture mathématique) → rien, sans bruit.
+- Hors v1 : équations (`y = …`), ensembles, vecteurs, inégalités, réponses à unité (déjà couvertes
+  par les nombres).
+
+## 6. Questions à David (posées le 2026-12-13, sans réponse)
+
+1. **Quelles familles d'abord ?** Proposé : les familles 1 à 5 dans une première PR (terme oublié,
+   signes, nombre en facteur), 6 et 7 dans une seconde.
+2. **La phrase de l'élève nomme-t-elle ce qui manque ?** Pour `64 + 9x²` au lieu de
+   `64 + 48x + 9x²` : « Il te manque un terme. Vérifie ton calcul. » ou « Il te manque le terme
+   `48x`. » (le corrigé affiche déjà la bonne réponse).
+3. **Partout ou sur certaines consignes ?** Proposé : toute case qui attend une expression (environ
+   300 modèles publiés), sans réglage par modèle.
+4. **Lot 1, l'outil de lecture des traces** : proposé un script seul pour commencer
+   (`pnpm erreurs:eleves`), contrôles compris, groupé par modèle ; la page `/dev` plus tard, quand il
+   y aura assez de traces (12 cases fausses aujourd'hui).
+
 ## Historique
 
+- **2026-12-13** — Demande de David, à côté de la phase 0 : (1) `/series-chapitre` dit en toutes lettres de
+  mettre des erreurs prévues sur les modèles neufs et de compléter les modèles publiés repris ; (2)
+  `checkTemplate` avertit d'une case qui pourrait porter une erreur prévue et n'en a aucune (une ligne par
+  modèle, verdict inchangé). Constat : 597 modèles sur 3517 en portent. Livré avec le script du relevé.
+- **2026-12-13** — David écarte la famille « deux nombres échangés » : 7 familles. Les 4 questions du § 6 restent sans réponse.
+- **2026-12-13** — Worktree créé ; relevé des erreurs prévues (§ 4), familles (§ 5), questions (§ 6).
 - **2026-12-13** — Lot 1 ajouté : outil de lecture des erreurs dans les traces (idée de David, « oui »).
 - **2026-12-13** — Ouverture : état des lieux depuis `type-erreur` et `idees-format` (session d'analyse,
   aucun code).

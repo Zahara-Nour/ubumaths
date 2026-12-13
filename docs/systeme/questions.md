@@ -2207,7 +2207,10 @@ d'un tableau à compléter (valeur, limite ; chantier `variation-limite-infinie`
 résolues comme pour une case de calcul, un infini écrit en LaTeX par `infinityToken`. Le rejeu de
 `checkTemplate` répond chaque erreur prévue de chaque tirage et refuse le modèle si elle n'est pas
 jugée fausse (ou de mauvaise forme, case à forme exigée) avec son message ; une spec peut nommer le message attendu
-(`expected.expectedErrorMessage`). La question publique d'une évaluation notée ne les porte pas
+(`expected.expectedErrorMessage`). Une case qui pourrait porter une erreur prévue (mêmes exclusions,
+carte de cours écartée) et n'en a aucune donne un **avertissement**, une ligne par modèle qui nomme
+variations et cases (« aucune erreur prévue : variation 1 (case 1) ; … ») : `warnings` du rapport,
+affiché par `pnpm question:specs`, sans effet sur le verdict ni sur la publication. La question publique d'une évaluation notée ne les porte pas
 (liste blanche de `public-question.ts`). Côté prof, l'erreur prévue compte sous son nom dans la
 ligne « Types d'erreur » des erreurs d'une question ([evaluations.md](evaluations.md)).
 Éditeur du prof : sous chaque case à écriture ordinaire d'`AnswerEditor`, `ExpectedErrorsEditor`
