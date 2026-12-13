@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, rangement appliqué en prod._
+_Mis à jour le 2026-12-13, relecture validée._
 
-- **État** : 11 brouillons rangés et tagués en prod (vérifié en lecture seule) ; 8 publiés complétés ·
-  **Prochaine action** : lire les verdicts « À revoir » (`question_template_reviews`, postérieurs au 2026-12-13
-  10:00), corriger ; puis `publier-lot` en simulation (David `--publier`), puis fichier des séries
-  (`scripts/series/chapitres/2-…json`) · **En attente de David** : relecture des 11 brouillons dans
-  `/dev/modeles?noeud=2&statut=draft` · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ;
-  d'autres chantiers de 2de peuvent avoir des brouillons dans la même liste · **Worktree / branche** : aucun.
+- **État** : 11 brouillons rangés en prod, relecture validée par David (« je valide », aucun verdict « À revoir » en
+  base) ; `publier-lot` en simulation : 11 passent · **Prochaine action** : vérifier la publication en prod, puis
+  fichier des séries (`scripts/series/chapitres/2-…json`, ids lus en prod, dans un worktree), simulation, essai
+  local · **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir
+scripts/questions/2-series-arithmetique --publier` · **Pièges en cours** : modèle de chapitre en `draft`, lié à
+  aucune classe · **Worktree / branche** : aucun.
 
 ---
 
@@ -203,3 +203,4 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
   modifiés (variations, testSpecs), relus conformes.
 - 2026-12-13 : `db:migrate` de David : « up to date » (migration déjà poussée par une autre session) ; prod lue :
   les 11 brouillons ont leur nœud et leur point. Relecture demandée à David.
+- 2026-12-13 : relecture validée par David (« je valide ») ; `publier-lot` en simulation : 11 brouillons passent.
