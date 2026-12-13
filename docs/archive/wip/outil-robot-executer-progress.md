@@ -8,7 +8,7 @@ _Mis à jour le 2026-11-30, après #3463._
   David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 Lot `robot-executer` ([outils-lots.md](../../wip/outils-lots.md)) : outil n° 104 seul. Idée d'origine : fiche F6
-du chantier [idees-6e-informatique](../idees-6e-informatique/idees-6e-informatique-progress.md) (leurs 6I1B, 6I1B-1, 6I1B-2,
+du chantier [idees-6e-informatique](idees-6e-informatique/idees-6e-informatique-progress.md) (leurs 6I1B, 6I1B-1, 6I1B-2,
 6I1B-8 ; points 6-195, 6-196).
 
 ## Phase 0 — outil 104 (2026-11-30)
