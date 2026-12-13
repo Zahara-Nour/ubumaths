@@ -1,0 +1,413 @@
+{
+	"id": "8e1f6003-e9b1-4761-a68e-8ace9c020248",
+	"title": "La valeur d'un chiffre",
+	"description": "Chiffre d'un rang, valeur d'un chiffre selon sa position, rang d'un chiffre, dans un entier de 6 à 9 chiffres",
+	"grades": ["CM2"],
+	"level": 17,
+	"delay": 20,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{ch}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod(floor(n/10^(r+1)),10)}}",
+							"message": "Tu as pris le chiffre du rang juste à gauche.",
+							"label": "Rang de gauche"
+						},
+						{
+							"answer": "{{eval:mod(floor(n/10^(r-1)),10)}}",
+							"message": "Tu as pris le chiffre du rang juste à droite.",
+							"label": "Rang de droite"
+						},
+						{
+							"answer": "{{eval:floor(n/10^r)}}",
+							"message": "Tu as donné le nombre de paquets de ce rang : on demande un seul chiffre.",
+							"label": "Nombre de … au lieu du chiffre"
+						}
+					]
+				}
+			],
+			"statement": "Dans le nombre ${{n}}$, quel est le chiffre des {{if:r==0|unités|{{if:r==1|dizaines|{{if:r==2|centaines|{{if:r==3|unités de mille|{{if:r==4|dizaines de mille|{{if:r==5|centaines de mille|{{if:r==6|unités de millions|{{if:r==7|dizaines de millions|centaines de millions}}}}}}}}}}}}}}}} ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "6..9"
+				},
+				{
+					"name": "n",
+					"expression": "digits:c"
+				},
+				{
+					"name": "cm",
+					"expression": "eval:c-1"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{cm}}"
+				},
+				{
+					"name": "k",
+					"expression": "eval:floor(r/3)"
+				},
+				{
+					"name": "ch",
+					"expression": "eval:mod(floor(n/10^r),10)"
+				}
+			],
+			"conditions": ["mod(floor(n/10^(r+1)),10)!=ch", "mod(floor(n/10^(r-1)),10)!=ch"],
+			"correction": {
+				"steps": [
+					"**Les rangs.** On découpe le nombre en classes de trois chiffres à partir de la droite : classe des unités, des mille, des millions. Dans chaque classe, de droite à gauche : unités, dizaines, centaines.",
+					"Le chiffre des {{if:r==0|unités|{{if:r==1|dizaines|{{if:r==2|centaines|{{if:r==3|unités de mille|{{if:r==4|dizaines de mille|{{if:r==5|centaines de mille|{{if:r==6|unités de millions|{{if:r==7|dizaines de millions|centaines de millions}}}}}}}}}}}}}}}} est dans la classe des {{if:k==0|unités|{{if:k==1|mille|millions}}}}. Dans ${{n}}$, c'est $\\textcolor{{{color:primary.0}}}{{{solution}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ch*10^r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ch*10^(r+1)}}",
+							"message": "Tu as mis un zéro de trop : d'un rang au suivant, on multiplie par 10.",
+							"label": "Un zéro de trop"
+						},
+						{
+							"answer": "{{eval:ch*10^(r-1)}}",
+							"message": "Il manque un zéro : compte les rangs qui séparent les deux unités.",
+							"label": "Un zéro de moins"
+						},
+						{
+							"answer": "{{ch}}",
+							"message": "Tu as donné le chiffre seul : dis combien d'unités il représente, selon son rang.",
+							"label": "Chiffre seul"
+						}
+					]
+				}
+			],
+			"statement": "Dans le nombre ${{n}}$, le chiffre ${{ch}}$ représente combien d'unités ?\n\nIl représente $?$ unités.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "6..9"
+				},
+				{
+					"name": "n",
+					"expression": "digits:c"
+				},
+				{
+					"name": "cm",
+					"expression": "eval:c-1"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{cm}}"
+				},
+				{
+					"name": "ch",
+					"expression": "eval:mod(floor(n/10^r),10)"
+				}
+			],
+			"conditions": [
+				"ch>=2",
+				"0>=c || 0==r || mod(floor(n/10^0),10)!=ch",
+				"1>=c || 1==r || mod(floor(n/10^1),10)!=ch",
+				"2>=c || 2==r || mod(floor(n/10^2),10)!=ch",
+				"3>=c || 3==r || mod(floor(n/10^3),10)!=ch",
+				"4>=c || 4==r || mod(floor(n/10^4),10)!=ch",
+				"5>=c || 5==r || mod(floor(n/10^5),10)!=ch",
+				"6>=c || 6==r || mod(floor(n/10^6),10)!=ch",
+				"7>=c || 7==r || mod(floor(n/10^7),10)!=ch",
+				"8>=c || 8==r || mod(floor(n/10^8),10)!=ch"
+			],
+			"correction": {
+				"steps": [
+					"**Les rangs.** On découpe le nombre en classes de trois chiffres à partir de la droite : classe des unités, des mille, des millions. Dans chaque classe, de droite à gauche : unités, dizaines, centaines.",
+					"Dans ${{n}}$, le chiffre ${{ch}}$ est le chiffre des {{if:r==0|unités|{{if:r==1|dizaines|{{if:r==2|centaines|{{if:r==3|unités de mille|{{if:r==4|dizaines de mille|{{if:r==5|centaines de mille|{{if:r==6|unités de millions|{{if:r==7|dizaines de millions|centaines de millions}}}}}}}}}}}}}}}} : il représente ${{ch}}$ {{if:r==0|unités|{{if:r==1|dizaines|{{if:r==2|centaines|{{if:r==3|milliers|{{if:r==4|dizaines de mille|{{if:r==5|centaines de mille|{{if:r==6|millions|{{if:r==7|dizaines de millions|centaines de millions}}}}}}}}}}}}}}}}, c'est-à-dire $\\textcolor{{{color:primary.0}}}{{{solution}}}$ unités."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"statement": "Dans le nombre ${{n}}$, le chiffre ${{ch}}$ est le chiffre des :\n\n```choix\n- {{if:a==0|unités|{{if:a==1|dizaines|{{if:a==2|centaines|{{if:a==3|unités de mille|{{if:a==4|dizaines de mille|{{if:a==5|centaines de mille|{{if:a==6|unités de millions|{{if:a==7|dizaines de millions|centaines de millions}}}}}}}}}}}}}}}}\n- {{if:r==0|unités|{{if:r==1|dizaines|{{if:r==2|centaines|{{if:r==3|unités de mille|{{if:r==4|dizaines de mille|{{if:r==5|centaines de mille|{{if:r==6|unités de millions|{{if:r==7|dizaines de millions|centaines de millions}}}}}}}}}}}}}}}}\n- {{if:b==0|unités|{{if:b==1|dizaines|{{if:b==2|centaines|{{if:b==3|unités de mille|{{if:b==4|dizaines de mille|{{if:b==5|centaines de mille|{{if:b==6|unités de millions|{{if:b==7|dizaines de millions|centaines de millions}}}}}}}}}}}}}}}}\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "6..9"
+				},
+				{
+					"name": "n",
+					"expression": "digits:c"
+				},
+				{
+					"name": "cm",
+					"expression": "eval:c-2"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{cm}}"
+				},
+				{
+					"name": "a",
+					"expression": "eval:r-1"
+				},
+				{
+					"name": "b",
+					"expression": "eval:r+1"
+				},
+				{
+					"name": "k",
+					"expression": "eval:floor(r/3)"
+				},
+				{
+					"name": "ch",
+					"expression": "eval:mod(floor(n/10^r),10)"
+				}
+			],
+			"conditions": [
+				"0>=c || 0==r || mod(floor(n/10^0),10)!=ch",
+				"1>=c || 1==r || mod(floor(n/10^1),10)!=ch",
+				"2>=c || 2==r || mod(floor(n/10^2),10)!=ch",
+				"3>=c || 3==r || mod(floor(n/10^3),10)!=ch",
+				"4>=c || 4==r || mod(floor(n/10^4),10)!=ch",
+				"5>=c || 5==r || mod(floor(n/10^5),10)!=ch",
+				"6>=c || 6==r || mod(floor(n/10^6),10)!=ch",
+				"7>=c || 7==r || mod(floor(n/10^7),10)!=ch",
+				"8>=c || 8==r || mod(floor(n/10^8),10)!=ch"
+			],
+			"correction": {
+				"steps": [
+					"**Les rangs.** On découpe le nombre en classes de trois chiffres à partir de la droite : classe des unités, des mille, des millions. Dans chaque classe, de droite à gauche : unités, dizaines, centaines.",
+					"Dans ${{n}}$, le chiffre ${{ch}}$ est dans la classe des {{if:k==0|unités|{{if:k==1|mille|millions}}}} : c'est le chiffre des **{{if:r==0|unités|{{if:r==1|dizaines|{{if:r==2|centaines|{{if:r==3|unités de mille|{{if:r==4|dizaines de mille|{{if:r==5|centaines de mille|{{if:r==6|unités de millions|{{if:r==7|dizaines de millions|centaines de millions}}}}}}}}}}}}}}}}**."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "9",
+				"k": "1",
+				"n": "845273018",
+				"r": "4",
+				"ch": "7",
+				"cm": "8"
+			},
+			"description": "845 273 018, dizaines de mille : 7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "9",
+				"k": "1",
+				"n": "845273018",
+				"r": "4",
+				"ch": "7",
+				"cm": "8"
+			},
+			"description": "Erreur : rang voisin (2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "9",
+				"k": "1",
+				"n": "845273018",
+				"r": "4",
+				"ch": "7",
+				"cm": "8"
+			},
+			"description": "Erreur : rang compté depuis la gauche (2)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["700\\,000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "7",
+				"n": "4712305",
+				"r": "5",
+				"ch": "7",
+				"cm": "6"
+			},
+			"description": "Le 7 de 4 712 305 vaut 700 000",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "7",
+				"n": "4712305",
+				"r": "5",
+				"ch": "7",
+				"cm": "6"
+			},
+			"description": "Erreur : 7",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["70\\,000"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "7",
+				"n": "4712305",
+				"r": "5",
+				"ch": "7",
+				"cm": "6"
+			},
+			"description": "Erreur : rang voisin (70 000)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "7",
+				"k": "1",
+				"n": "4712305",
+				"r": "5",
+				"ch": "7",
+				"cm": "5"
+			},
+			"description": "Le 7 de 4 712 305 : centaines de mille",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "7",
+				"k": "1",
+				"n": "4712305",
+				"r": "5",
+				"ch": "7",
+				"cm": "5"
+			},
+			"description": "Erreur : dizaines de mille",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Tu as pris le chiffre du rang juste à gauche.",
+			"variationIndex": 0,
+			"variables": {
+				"c": "7",
+				"n": "3528164",
+				"r": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le chiffre du rang juste à gauche."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as pris le chiffre du rang juste à droite.",
+			"variationIndex": 0,
+			"variables": {
+				"c": "7",
+				"n": "3528164",
+				"r": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le chiffre du rang juste à droite."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné le nombre de paquets de ce rang : on demande un seul chiffre.",
+			"variationIndex": 0,
+			"variables": {
+				"c": "7",
+				"n": "3528164",
+				"r": "2"
+			},
+			"answers": ["35281"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de paquets de ce rang : on demande un seul chiffre."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as mis un zéro de trop : d'un rang au suivant, on multiplie par 10.",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6",
+				"n": "352761",
+				"r": "4"
+			},
+			"answers": ["500000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis un zéro de trop : d'un rang au suivant, on multiplie par 10."
+			}
+		},
+		{
+			"description": "Erreur prévue : Il manque un zéro : compte les rangs qui séparent les deux unités.",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6",
+				"n": "352761",
+				"r": "4"
+			},
+			"answers": ["5000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un zéro : compte les rangs qui séparent les deux unités."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné le chiffre seul : dis combien d'unités il représente, selon son rang.",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6",
+				"n": "352761",
+				"r": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le chiffre seul : dis combien d'unités il représente, selon son rang."
+			}
+		}
+	]
+}

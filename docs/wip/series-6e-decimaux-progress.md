@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, brouillons créés en prod, PR de rangement ouverte._
+_Mis à jour le 2026-12-13, erreurs prévues des modèles publiés écrites._
 
-- **État** : 20 brouillons créés en prod par David (ids commités) ; migration de rangement générée, test
-  d'intégration vert, `security-auditor` sans finding bloquant ; PR ouverte · **Prochaine action** : CI verte →
-  `pnpm pr:merger`, puis `db:migrate` (4 conditions), relecture dans `/dev/modeles` · **En attente de David** :
-  validation de la phase 0 des erreurs prévues de 16 modèles publiés (section « Erreurs prévues des modèles
-  publiés ») · **Pièges en cours** : 0 chapitre de classe lié ; 0ce253ea a des graduations à 15 px sur téléphone ;
-  `question_template_points` lisible de tout élève connecté (tags des brouillons compris, sans contenu ; existant,
-  hors PR) · **Worktree / branche** : `../ubumaths-wt-series-6e-decimaux`, `feat/series-6e-decimaux`.
+- **État** : PR #3951 (20 brouillons, rangement) en attente de CI, `pr:merger` lancé ; erreurs prévues de 16 modèles
+  publiés écrites (lot `decimaux-erreurs-6`), specs vertes, simulation propre, sur `feat/series-6e-decimaux-erreurs`
+  · **Prochaine action** : #3951 mergée → `db:migrate` (4 conditions) ; PR du lot d'erreurs, puis David lance
+  `update-published-questions.ts --lot decimaux-erreurs-6 --publier` depuis `main` ; relecture des 20 brouillons
+  dans `/dev/modeles` · **En attente de David** : rien pour l'instant · **Pièges en cours** : 0 chapitre de classe
+  lié ; 0ce253ea a des graduations à 15 px sur téléphone ; `question_template_points` lisible de tout élève connecté
+  (hors PR) · **Worktree / branche** : `../ubumaths-wt-series-6e-decimaux` (`feat/series-6e-decimaux`, retiré au
+  merge de #3951), `../ubumaths-wt-series-6e-decimaux-erreurs` (`feat/series-6e-decimaux-erreurs`).
 
 ---
 
@@ -233,6 +234,25 @@ mauvais rang (3,007).
 
 Cette liste d'erreurs : oui ? Recommandation : oui.
 
+### Réponse de David (2026-12-13)
+
+« oui » : liste validée.
+
+## Erreurs prévues des modèles publiés : écriture (2026-12-13)
+
+- Worktree `../ubumaths-wt-series-6e-decimaux-erreurs`, branche `feat/series-6e-decimaux-erreurs` (partie de
+  `feat/series-6e-decimaux`, à remettre sur `main` après le merge de #3951).
+- Script `docs/wip/questions/series-6e-decimaux-erreurs.py` : instantané `6e-series-decimaux-publies/` →
+  `scripts/questions/6e-series-decimaux-erreurs/` (16 modèles) ; **140** erreurs prévues, une spec `incorrect` avec
+  message par erreur. Formules en entiers (pas de `floor(x*10)` flottant).
+- Vérifié : `question:specs` 16/16 importables, sans avertissement ; un message cassé exprès rend la spec rouge
+  (les specs contrôlent bien le message) ; diff : fichiers identiques à l'instantané hors `expectedErrors` et specs
+  ajoutées.
+- Lot `decimaux-erreurs-6` ajouté à `scripts/update-published-questions.ts` ; simulation : 16 cibles, seuls
+  `variations` et `testSpecs` changent ; specs neuves rouges sur le contenu actuel de la prod (preuve rouge).
+- Une ou deux erreurs seulement là où il n'y en a pas trois de réelles : 25b269de v4, 4a2edffb v3, 5cc22ecd v1 et
+  v4 et v7, 36991abb v3 (π), 8d7edbde v1 (classes sans zéros), bc2cc245 v1 et v2.
+
 ## Journal
 
 - 2026-12-13 : chapitre retrouvé, 11 points, 32 modèles exportés et lus variation par variation ; composition et
@@ -242,3 +262,4 @@ Cette liste d'erreurs : oui ? Recommandation : oui.
 - 2026-12-13 : lot écrit (20 modèles), specs vertes, essayé en base locale ; branche poussée.
 - 2026-12-13 : erreurs prévues des modèles publiés, « oui » de David ; phase 0 proposée (16 modèles).
 - 2026-12-13 : brouillons créés en prod ; migration de rangement, test vert, audit sans bloquant ; PR.
+- 2026-12-13 : phase 0 des erreurs prévues validée ; 140 erreurs écrites sur 16 modèles publiés, simulation propre.
