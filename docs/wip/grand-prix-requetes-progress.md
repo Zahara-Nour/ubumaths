@@ -4,15 +4,15 @@
 
 _Mis à jour le 2026-12-13, ouverture du chantier (aucun code)._
 
-- **État** : chantier ouvert par la session `base-lente` ; rien de mesuré ni de codé. Constats tirés
-  de la lecture du code, à vérifier (section « Constats »).
-- **Prochaine action** : créer le worktree `ubumaths-wt-grand-prix-requetes` (branche
-  `perf/grand-prix-requetes`), puis **mesurer** (section « Mesure à faire »), puis phase 0 des
-  leviers 1 et 2 en mots simples, et **attendre la validation de David** avant de coder.
-- **En attente de David** : rien pour l'instant ; les leviers 3 et 4 sont à lui (sécurité).
+- **État** : worktree créé, **mesure faite** (section « Mesure du 2026-12-13 »). Rien de codé.
+- **Prochaine action** : attendre David sur B (les deux moitiés demandent une migration) ; C
+  (sans migration) peut partir dès son go. Phase 0 validée (section « Phase 0 validée »).
+- **En attente de David** : report des cartes à la fin de la course = stocker les réponses
+  (migration) → le joindre à A ou y renoncer ? Leviers 3 et 4 (sécurité) toujours à lui.
 - **Pièges en cours** : journaux de Supabase = adresses réelles d'élèves, jamais ici. Migration →
-  question d'accès d'abord (« qui pourra lire quoi, qu'il ne pouvait pas lire avant ? »).
-- **Worktree / branche** : aucun (à créer).
+  question d'accès d'abord (« qui pourra lire quoi, qu'il ne pouvait pas lire avant ? »). Mesure
+  locale = nombres d'appels fiables, durées non (la prod est bien plus lente).
+- **Worktree / branche** : `ubumaths-wt-grand-prix-requetes` / `perf/grand-prix-requetes`.
 
 ## Pourquoi
 
@@ -50,6 +50,68 @@ peu de poids a priori.
   le tableau du prof. Moyen possible : `global.fetch` du client serveur (voir `supabase.ts`) ou
   journaux de la pile locale. Écrire les chiffres ici avec leur décor.
 - Si possible, le temps base de chaque appel (lequel coûte, pas seulement combien).
+
+## Mesure du 2026-12-13
+
+**Décor** : base locale, serveur de dev du worktree, `global.fetch` du serveur journalisé (tous les
+clients : session, service role, anti-abus, Realtime), chaque appel rattaché à sa requête entrante.
+Classe locale de 6 élèves, course solo, jouée par script (3 élèves en parallèle au plus). Deux
+modèles : un sans point du programme, un avec. Durées = HTTP vu du serveur, base locale au repos
+(ordre de grandeur seulement). Instrumentation non commitée.
+
+**Une réponse d'élève** : 13 appels (fausse), 14 (juste), **16** (juste, modèle rattaché au
+programme), 17 à 19 pour la dernière de la course.
+
+| #     | Appel                                                                                | ms        |
+| ----- | ------------------------------------------------------------------------------------ | --------- |
+| 1     | `GET /auth/v1/user`                                                                  | 33        |
+| 2-3   | `profiles` lu **deux fois** (`userProfileHandle`, puis `requireAuth`, `auth.ts:150`) | 2         |
+| 4     | RPC `check_and_increment_rate_limit` (écriture)                                      | 4         |
+| 5-7   | `grand_prix_riders`, `grand_prix_races`, `grand_prix_questions`                      | 1,5 à 1,8 |
+| 8     | RPC `grand_prix_answer` (écriture)                                                   | 3,5       |
+| 9     | diffusion Realtime (réponse juste seulement)                                         | 3         |
+| 10    | `question_template_points`                                                           | 9         |
+| 11-12 | `srs_card_stats` lecture puis écriture                                               | 1,8 / 3,3 |
+| 13    | `skill_attempts` (écriture)                                                          | 3,5       |
+| 14-15 | `srs_decks` puis insertion `srs_cards` (modèle rattaché au programme)                | 2,8 / 3,1 |
+| 16    | `grand_prix_questions` (question suivante)                                           | 1,8       |
+
+Soit 5 écritures par réponse, plus une 6e qui échoue. La vérification de session pèse ~40 % du
+temps cumulé en local.
+
+**Doublons de cartes de révision : confirmés.** `ensureProgrammeDeckCard` (`programme-deck.ts:139`,
+appelé par `record-series-reviews.ts:164`) insère sans lire avant ; la 1re réponse d'un élève sur un
+modèle réussit, **toutes les suivantes échouent** (409, une ligne d'erreur dans le journal de la
+base). 2e course : 13 réponses, 3 insertions, 10 échecs, 10 lignes `uq_srs_cards_deck_template`.
+
+**Relecture des 12 s : plus lourde que prévu.** Élève (`me`) : 6 appels ; prof : 9. Pour 30 élèves,
+~15 appels / s en continu, sans que personne ne réponde.
+
+**Pages** : élève 8 appels, prof 19 à 21. Lancer 10, rejoindre 8, démarrer 5.
+
+**Non mesuré** : temps SQL côté base, Realtime du navigateur, charge réelle (11 ou 30 élèves),
+autres modèles.
+
+**Levier 5 (nouveau, tiré de la mesure)** : alléger la relecture des 12 s (profil lu une seule
+fois ; `me` et tableau du prof en moins d'appels).
+
+## Phase 0 validée le 2026-12-13
+
+David a validé (« je valide ») : **A** une seule fonction en base par réponse (même affichage,
+mêmes refus, rien de plus lisible qu'avant) ; **B** carte de révision créée seulement si elle
+n'existe pas, et cartes + traces enregistrées à la fin de la course ; **C** profil lu une fois,
+relecture des 12 s allégée. Ordre : B, C, puis A.
+
+**Découvert après la validation (à retrancher par David)** : le report à la fin de la course
+n'est pas « petit, sans migration ». Aucune table ne garde les réponses une à une
+(`grand_prix_riders` n'a que des compteurs) : il faut les stocker (migration, donnée d'élève), et
+`abandonRace` promet « la course est effacée, les traces restent ».
+
+Le doublon seul demande aussi une migration : `uq_srs_cards_deck_template` est un index unique
+**partiel** (`baseline_schema.sql:35062`), que l'upsert de PostgREST ne sait pas viser (pas de
+prédicat dans `on_conflict` ; à vérifier sur la pile de test). Correctif propre : une fonction en
+base réservée au service (`insert … on conflict … do nothing`). La carte est déjà insérée par le
+client de service (`programme-deck.ts:136`). **Rien de codé : B entier attend David.**
 
 ## Leviers (proposés par la session `base-lente`, non validés)
 
