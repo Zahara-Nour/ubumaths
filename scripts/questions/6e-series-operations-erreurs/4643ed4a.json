@@ -1,0 +1,157 @@
+{
+	"id": "4643ed4a-4cb9-456f-bc7b-a36c99b8290a",
+	"title": "Multiplier deux multiples de $10$",
+	"grades": ["CM2"],
+	"level": 5,
+	"delay": 15,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*a*b}}",
+							"message": "Il manque un zéro : chaque facteur apporte son zéro, cela fait deux zéros.",
+							"label": "Un zéro perdu"
+						},
+						{
+							"answer": "{{eval:1000*a*b}}",
+							"message": "Tu as mis un zéro de trop : chaque facteur apporte un seul zéro.",
+							"label": "Un zéro de trop"
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"message": "Tu as oublié les zéros : chaque facteur est un nombre de dizaines.",
+							"label": "Zéros oubliés"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*10"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*10"
+				},
+				{
+					"name": "expression1",
+					"expression": "c*d"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\bold{\\textcolor{{{color:primary.0}}}{{{c}}}} \\times \\bold{\\textcolor{{{color:primary.1}}}{{{d}}}} &= \\bold{\\textcolor{{{color:primary.0}}}{{{a}} \\times 10}} \\times \\bold{\\textcolor{{{color:primary.1}}}{{{b}} \\times 10}} \\\\ &= {{a}} \\times {{b}} \\times 10 \\times 10 \\\\ &= {{eval:a*b}} \\times 100 \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["6\\,300"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "70×90 = 6 300",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6300"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["spaces"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "6300 sans espace",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["630"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9"
+			},
+			"description": "Erreur : un seul zéro",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["600"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"description": "30×20 = 600",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Il manque un zéro : chaque facteur apporte son zéro, cela fait deux zéros.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un zéro : chaque facteur apporte son zéro, cela fait deux zéros."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as mis un zéro de trop : chaque facteur apporte un seul zéro.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["12\\,000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis un zéro de trop : chaque facteur apporte un seul zéro."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié les zéros : chaque facteur est un nombre de dizaines.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les zéros : chaque facteur est un nombre de dizaines."
+			}
+		}
+	]
+}

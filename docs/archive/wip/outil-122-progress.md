@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR ouverte._
+_Mis à jour le 2026-12-13, chantier clos après #3991 (et #3992, test rouge l après-midi)._
 
 - **État** : code + corrections de revue commités (`25567c4b7f` : plafond `20!`, tolérance des notes, `binom(10;2)` tapé, rédaction) ; suites vertes, `check:incremental` 0, test à l'écran 6/6 (Chrome) · **Prochaine action** : CI verte → merge (`pnpm pr:merger`), puis outil 122 au § 4 « Livré » d'`outils-manquants.md` et lot clos (`fait (#PR, date)`, journal archivé) · **En attente de David** : rien · **Pièges en cours** : `stash@{0}` « lint-staged automatic backup » laissé par le pre-commit d'un agent (pile commune, ne pas y toucher) · **Worktree / branche** : `../ubumaths-wt-outil-122`, `feat/outil-122`
 

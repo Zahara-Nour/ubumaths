@@ -2,15 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, fichier des séries écrit._
+_Mis à jour le 2026-12-13, après #3994. Chantier clos._
 
-- **État** : `scripts/series/chapitres/2-multiples-et-diviseurs.json` (21 séries : 20 du bloc + 1 de Préparation)
-  commité sur `feat/series-seconde-arithmetique` ; simulation prod : 21 prêtes, 0 refus ; essai local vu côté prof,
-  0 erreur · **Prochaine action** : écriture en prod par David (`!`, commande dans le journal), puis vérifier en prod,
-  commiter les ids, PR, merge · **En attente de David** : l'écriture en prod ; notion du bilan 1 (voir le journal) ·
-  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe (0 publication attendue) ; « simplification »
-  n'est pas sous « Arithmétique » · **Worktree / branche** : `ubumaths-wt-series-seconde-arithmetique`,
-  `feat/series-seconde-arithmetique`.
+- **État** : 21 séries écrites en prod et rattachées au modèle de chapitre (ids dans
+  `scripts/series/chapitres/2-multiples-et-diviseurs.json`) · **Prochaine action** : aucune (chapitre suivant :
+  journal `seconde-progress.md`) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en
+  `draft`, lié à aucune classe ; bilan 1 sous « Arithmétique », validé par David · **Worktree / branche** : aucun.
 
 ---
 
@@ -37,7 +34,7 @@ Publiés retenus **sans erreur prévue** sur une case d'écriture (`question:spe
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-seconde-arithmetique-composition.py`](questions/series-seconde-arithmetique-composition.py)
+Données : [`questions/series-seconde-arithmetique-composition.py`](../../wip/questions/series-seconde-arithmetique-composition.py)
 (20 séries + 1 de Préparation, modèles × quantité, à écrire, notes, écartés, questions). Page à cocher, une fiche par
 série : https://claude.ai/artifact/5KRtAuX17a3JMh1KFVR1uq (capacité `db`, page brute de `page-a-cocher.ts` sur 34
 modèles, regroupée par série par un script jetable du scratchpad).
@@ -177,11 +174,11 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
 - 2026-12-13 : découpage et composition validés par David (« je valide »).
 - 2026-12-13 : 8 publiés à compléter réexportés et lus case par case ; phase 0 du lot proposée.
 - 2026-12-13 : phase 0 du lot validée (« oui »).
-- 2026-12-13 : lot écrit. **11 neufs** ([`questions/series-seconde-arithmetique.py`](questions/series-seconde-arithmetique.py)
+- 2026-12-13 : lot écrit. **11 neufs** ([`questions/series-seconde-arithmetique.py`](../../wip/questions/series-seconde-arithmetique.py)
   → `scripts/questions/2-series-arithmetique/`) : specs vertes (70 specs), simulation contre la prod : 11 à créer,
   0 homonyme ; essai en base locale : 11 brouillons, aperçu admin de C1 et M1 vu à 390 px (Chrome), 0 erreur de
   console ; ids locaux retirés des fichiers. `\dots` refusé par `question:specs` (MathLive) → `\ldots`.
-  **8 publiés** ([`questions/series-seconde-arithmetique-publies.py`](questions/series-seconde-arithmetique-publies.py)
+  **8 publiés** ([`questions/series-seconde-arithmetique-publies.py`](../../wip/questions/series-seconde-arithmetique-publies.py)
   → `scripts/questions/2-series-arithmetique-publies/`, lot `series-2de-arithmetique` de
   `update-published-questions.ts`) : 31 erreurs prévues, specs vertes, simulation : 8 cibles. Écarts à la phase 0 :
   `b0c57a57` n'a que « fraction renversée » (une fraction simplifiée à moitié a la **même valeur**, le juge ne la
@@ -214,3 +211,9 @@ deux autres (C2, C4) sont en partie 1 → bilan 2 ≈ 12 questions.
   deux parties, groupes, bilans en fin de partie, 0 erreur de console. **Écart** : « simplification » est sous
   « Nombres et calculs › Fractions : sens et écritures », pas sous « Arithmétique » : le bilan 1 n'a pas de nœud
   commun ; gardé sous « Arithmétique » (validé, 13 questions sur 19 y sont) en attendant l'avis de David.
+- 2026-12-13 : 21 séries écrites en prod par David (21 enregistrées, 21 rattachées, 0 publication) ; vérifié en prod
+  (21 rattachements, seule la Préparation sans notion ni partie, 1 en section) ; bilan 1 laissé sous « Arithmétique »
+  (pas d'autre choix de David) ; ids commités, #3994 mergée. Chantier clos, journal archivé.
+- 2026-12-13 : David suit les recommandations : bilan 1 gardé sous « Arithmétique » (fractions irréductibles traitées
+  par l'arithmétique ; aucun nœud plus large) ; « simplification » reste sous Fractions ; modèles de chapitre de 2de
+  publiés et liés aux classes d'un coup, par David, quand il prépare ses classes.

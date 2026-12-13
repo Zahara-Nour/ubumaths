@@ -2,7 +2,7 @@
 « Prévoir le nombre de succès sur plusieurs essais : la loi binomiale ») dans
 scripts/questions/tcomp-series-binomiale/.
 
-Phase 0 validée par David le 2026-12-13 : docs/wip/series-tcomp-binomiale-progress.md, section « Lot des
+Phase 0 validée par David le 2026-12-13 : docs/archive/wip/series-tcomp-binomiale-progress.md, section « Lot des
 modèles : phase 0 », groupes A à G.
 
 Formes : Cours = cartes (`courseCard`) et choix ; Méthodes = choix simple de la démarche, sans calcul, ou

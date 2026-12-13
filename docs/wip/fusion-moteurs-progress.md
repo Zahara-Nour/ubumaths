@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR « appels » en cours._
+_Mis à jour le 2026-12-13, après #3990._
 
-- **État** : PR 1 mergée (#3978) ; PR 2 (`refactor/fusion-moteurs-appels`) : les 7 appels internes de `simplify()` passés à `reduced` / `canonicalForm` (§ 3.10), en revue · **Prochaine action** : PR ouverte → CI → merge ; puis le renommage `rewrite(node, { toward })` (§ 2.3) · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; outil n° 122 (étapes du calcul de nombres) à faire ; `ln-product` du moteur pédagogique coupe aussi un facteur négatif (`.simplifier ln(2·(−3))` → `ln(−3) + ln 2`), § 3.10 · **Worktree / branche** : `ubumaths-wt-fusion-moteurs-appels` · `refactor/fusion-moteurs-appels`
+- **État** : PR 1 (#3978) et PR 2 (#3990) mergées : `simplify()` ne sert plus qu'au repli de `.simplifier` (`under-condition.ts`, `conduite/line.ts`) ; les calculs internes passent par `reduced` / `reducedUnderCondition` / `canonicalForm` (§ 3.10) · **Prochaine action** : le renommage `rewrite(node, { toward })` (§ 2.3), phase 0 d'abord (comportements, découpage) ; worktree à recréer · **En attente de David** : rien · **Pièges en cours** : worktree temporaire `…/scratchpad/wt-rouge` toujours enregistré (retrait = liste `ask`, le laisser à David) ; étapes d'une ligne de session dans l'Atelier non branchées (§ 3.8) ; `ln-product` coupe aussi un facteur négatif (`.simplifier ln(2·(−3))` → `ln(−3) + ln 2`) ; Taylor de `√(ax)` en 1 moins réduit qu'avant (§ 3.10) · **Worktree / branche** : aucun
 
 ## 0. Décisions figées — ne pas re-proposer
 
@@ -162,6 +162,7 @@ Mise en œuvre (`without-steps.ts`) : résultat fait seulement de nombres, π, e
 
 - **2026-12-13** — Ouverture : état des lieux depuis l'ADR 0007 (session d'analyse, aucun code). Les trois bugs de septembre rejoués et corrigés.
 - **2026-12-13** — Worktree recréé ; phase 0 : relevé du repli (39 changements d'affichage sur 6 068 entrées), 9 appelants classés par but, questions Q-A et Q-B posées.
+- **2026-12-13** — #3990 mergée (PR 2 ; CI : tests de scripts rouges sans lien, `docs-a-reverifier` corrigé par #3992).
 - **2026-12-13** — PR 2 : appels internes de `simplify()` → `reduced` / `canonicalForm`, sonde, revue Opus (constantes non calculées, corrigé) (§ 3.10).
 - **2026-12-13** — #3978 mergée (PR 1).
 - **2026-12-13** — #3961 mergée ; PR 1 : merge de main, sonde rejouée, revue Opus, décision « calcul de nombres » (§ 3.9).

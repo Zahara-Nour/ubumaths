@@ -1,0 +1,364 @@
+{
+	"id": "eca617ae-eaae-4dcb-b37b-1c27cecfc31c",
+	"title": "Retirer des unités d'un seul rang",
+	"description": "Sans retenue : des unités (8,694 − 6) ; des dizaines, centaines, milliers (5 846,3 − 400)",
+	"grades": ["CM2"],
+	"level": 6,
+	"delay": 30,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:R/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(N-k)/1000;d}}",
+							"message": "Tu as retiré au dernier chiffre : on retire des unités, le chiffre juste avant la virgule.",
+							"label": "Retiré aux millièmes"
+						},
+						{
+							"answer": "{{eval:(N-100*k)/1000;d}}",
+							"message": "Tu as retiré aux dixièmes : les unités sont le chiffre juste avant la virgule.",
+							"label": "Retiré aux dixièmes"
+						},
+						{
+							"answer": "{{eval:(N-10000*k)/1000;d}}",
+							"message": "Tu as retiré aux dizaines : les unités sont le chiffre juste avant la virgule.",
+							"label": "Retiré aux dizaines"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{eval:N/1000;d}}-{{eval:k*10^j/1000;d}}=?$$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..49"
+				},
+				{
+					"name": "d1",
+					"expression": "0..9"
+				},
+				{
+					"name": "d2",
+					"expression": "0..9"
+				},
+				{
+					"name": "d3",
+					"expression": "0..9"
+				},
+				{
+					"name": "N",
+					"expression": "eval:1000*w+100*d1+10*d2+d3"
+				},
+				{
+					"name": "j",
+					"expression": "3"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "eval:mod(floor(N/10^j),10)"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:mod(floor(N/10^(j+1)),10)"
+				},
+				{
+					"name": "R",
+					"expression": "eval:N-k*10^j"
+				}
+			],
+			"conditions": ["c>=k", "j==3||N>=10^j", "mod(N,100)!=0"],
+			"correction": {
+				"steps": [
+					"{{if:j==3||${{eval:k*10^j/1000;d}}$, c'est $\\textcolor{{{color:primary.0}}}{{{k}}}$ {{if:j==0|millième|{{if:j==1|centième|{{if:j==2|dixième|{{if:j==3|unité|{{if:j==4|dizaine|{{if:j==5|centaine|{{if:j==6|millier|dizaine de mille}}}}}}}}}}}}}}{{if:k>1|s|}}. }}On regarde le chiffre des {{if:j==0|millièmes|{{if:j==1|centièmes|{{if:j==2|dixièmes|{{if:j==3|unités|{{if:j==4|dizaines|{{if:j==5|centaines|{{if:j==6|milliers|dizaines de mille}}}}}}}}}}}}}} de ${{eval:N/1000;d}}$ : c'est ${{c}}$.",
+					"${{c}}-\\textcolor{{{color:primary.0}}}{{{k}}}={{eval:c-k}}$, sans emprunt ; les autres chiffres ne changent pas.",
+					"$${{eval:N/1000;d}}-{{eval:k*10^j/1000;d}}=\\textcolor{{{color:primary.1}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:R/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(N-k*10^(j-1))/1000;d}}",
+							"message": "Tu as retiré au rang voisin : repère bien le rang du chiffre à retirer.",
+							"label": "Retiré au rang de droite"
+						},
+						{
+							"answer": "{{eval:(N-k*10^(j+1))/1000;d}}",
+							"message": "Tu as retiré au rang voisin : repère bien le rang du chiffre à retirer.",
+							"label": "Retiré au rang de gauche"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{eval:N/1000;d}}-{{eval:k*10^j/1000;d}}=?$$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "w",
+					"expression": "{{eval:10^(h-1)}}..{{eval:10^h-1}}"
+				},
+				{
+					"name": "d1",
+					"expression": "1..9"
+				},
+				{
+					"name": "N",
+					"expression": "eval:1000*w+100*d1"
+				},
+				{
+					"name": "j",
+					"expression": "4..6"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "eval:mod(floor(N/10^j),10)"
+				},
+				{
+					"name": "c2",
+					"expression": "eval:mod(floor(N/10^(j+1)),10)"
+				},
+				{
+					"name": "R",
+					"expression": "eval:N-k*10^j"
+				}
+			],
+			"conditions": ["c>=k", "j==3||N>=10^j"],
+			"correction": {
+				"steps": [
+					"{{if:j==3||${{eval:k*10^j/1000;d}}$, c'est $\\textcolor{{{color:primary.0}}}{{{k}}}$ {{if:j==0|millième|{{if:j==1|centième|{{if:j==2|dixième|{{if:j==3|unité|{{if:j==4|dizaine|{{if:j==5|centaine|{{if:j==6|millier|dizaine de mille}}}}}}}}}}}}}}{{if:k>1|s|}}. }}On regarde le chiffre des {{if:j==0|millièmes|{{if:j==1|centièmes|{{if:j==2|dixièmes|{{if:j==3|unités|{{if:j==4|dizaines|{{if:j==5|centaines|{{if:j==6|milliers|dizaines de mille}}}}}}}}}}}}}} de ${{eval:N/1000;d}}$ : c'est ${{c}}$.",
+					"${{c}}-\\textcolor{{{color:primary.0}}}{{{k}}}={{eval:c-k}}$, sans emprunt ; les autres chiffres ne changent pas.",
+					"$${{eval:N/1000;d}}-{{eval:k*10^j/1000;d}}=\\textcolor{{{color:primary.1}}}{{{solution}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2,694"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "3",
+				"k": "6",
+				"w": "8",
+				"d1": "6",
+				"d2": "9",
+				"d3": "4"
+			},
+			"description": "8,694 − 6 = 2,694",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8,094"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"j": "3",
+				"k": "6",
+				"w": "8",
+				"d1": "6",
+				"d2": "9",
+				"d3": "4"
+			},
+			"description": "Erreur : 8,694 − 6 → 8,094 (retiré aux dixièmes)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8,688"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"j": "3",
+				"k": "6",
+				"w": "8",
+				"d1": "6",
+				"d2": "9",
+				"d3": "4"
+			},
+			"description": "Erreur : 8,694 − 6 → 8,688 (retiré aux millièmes)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0,05"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "3",
+				"k": "9",
+				"w": "9",
+				"d1": "0",
+				"d2": "5",
+				"d3": "0"
+			},
+			"description": "borne : 9,05 − 9 = 0,05",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["44,35"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "3",
+				"k": "3",
+				"w": "47",
+				"d1": "3",
+				"d2": "5",
+				"d3": "0"
+			},
+			"description": "47,35 − 3 = 44,35",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5 446,3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"h": "4",
+				"j": "5",
+				"k": "4",
+				"w": "5846",
+				"d1": "3"
+			},
+			"description": "5 846,3 − 400 = 5 446,3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5 842,3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "4",
+				"j": "5",
+				"k": "4",
+				"w": "5846",
+				"d1": "3"
+			},
+			"description": "Erreur : 5 846,3 − 400 → 5 842,3 (mauvais rang)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["999,9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"h": "4",
+				"j": "6",
+				"k": "9",
+				"w": "9999",
+				"d1": "9"
+			},
+			"description": "borne : 9 999,9 − 9 000 = 999,9",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Tu as retiré au dernier chiffre : on retire des unités, le chiffre juste avant la virgule.",
+			"variationIndex": 0,
+			"variables": {
+				"w": "34",
+				"d1": "3",
+				"d2": "4",
+				"d3": "5",
+				"k": "2"
+			},
+			"answers": ["34{,}343"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré au dernier chiffre : on retire des unités, le chiffre juste avant la virgule."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as retiré aux dixièmes : les unités sont le chiffre juste avant la virgule.",
+			"variationIndex": 0,
+			"variables": {
+				"w": "34",
+				"d1": "3",
+				"d2": "4",
+				"d3": "5",
+				"k": "2"
+			},
+			"answers": ["34{,}145"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré aux dixièmes : les unités sont le chiffre juste avant la virgule."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as retiré aux dizaines : les unités sont le chiffre juste avant la virgule.",
+			"variationIndex": 0,
+			"variables": {
+				"w": "34",
+				"d1": "3",
+				"d2": "4",
+				"d3": "5",
+				"k": "2"
+			},
+			"answers": ["14{,}345"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré aux dizaines : les unités sont le chiffre juste avant la virgule."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as retiré au rang voisin : repère bien le rang du chiffre à retirer.",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3",
+				"w": "456",
+				"d1": "7",
+				"j": "4",
+				"k": "3"
+			},
+			"answers": ["453{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré au rang voisin : repère bien le rang du chiffre à retirer."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as retiré au rang voisin : repère bien le rang du chiffre à retirer.",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3",
+				"w": "456",
+				"d1": "7",
+				"j": "4",
+				"k": "3"
+			},
+			"answers": ["156{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré au rang voisin : repère bien le rang du chiffre à retirer."
+			}
+		}
+	]
+}

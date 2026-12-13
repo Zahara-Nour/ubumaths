@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, chapitre 7 fait (produit scalaire)._
+_Mis à jour le 2026-12-13, chapitre 8 fait (géométrie repérée) : tous les chapitres de l'année ont leurs séries._
 
-- **État** : 8 modèles `1_SPE` en prod, 238 points reliés ; séries faites : ch. 1 à 7 · **Prochaine action** :
-  `/series-chapitre 1_SPE` → ch. 8, Géométrie repérée (`series-1spe-geometrie-reperee`) · **En attente de David** :
-  rien · **Pièges en cours** : modèles de chapitre sans chapitre de classe lié (les séries y arriveront au lien) ·
-  **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 8 modèles `1_SPE` en prod, 238 points reliés ; séries faites : ch. 1 à 8 · **Prochaine action** : aucune
+  pour les séries ; reste « Préparations à revoir » (quand la 2de aura ses Cours) · **En attente de David** : rien ;
+  journal laissé ouvert pour les Préparations (David, 2026-12-13) · **Pièges en cours** : modèles de chapitre
+  sans chapitre de classe lié (les séries y arriveront au lien) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -74,16 +74,16 @@ Passé par David le 2026-12-12. Relu en lecture seule : 8 modèles dans l'ordre,
 
 Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session propre par chapitre.
 
-| #   | Modèle de chapitre (titre court) | Séries                                                                      | Chantier                        |
-| --- | -------------------------------- | --------------------------------------------------------------------------- | ------------------------------- |
-| 1   | Second degré                     | ✅ 25 séries (`scripts/series/chapitres/1_SPE-second-degre.json`)           | —                               |
-| 2   | Suites                           | ✅ 36 séries (`scripts/series/chapitres/1_SPE-suites.json`)                 | —                               |
-| 3   | Dérivation                       | ✅ 34 séries (`scripts/series/chapitres/1_SPE-derivation.json`)             | —                               |
-| 4   | Probabilités                     | ✅ 22 séries (`scripts/series/chapitres/1_SPE-quantifier-le-hasard.json`)   | —                               |
-| 5   | Trigonométrie                    | ✅ 18 séries (`scripts/series/chapitres/1_SPE-trigonometrie.json`)          | —                               |
-| 6   | Fonction exponentielle           | ✅ 23 séries (`scripts/series/chapitres/1_SPE-fonction-exponentielle.json`) | —                               |
-| 7   | Produit scalaire                 | ✅ 27 séries (`scripts/series/chapitres/1_SPE-produit-scalaire.json`)       | —                               |
-| 8   | Géométrie repérée                | à faire                                                                     | `series-1spe-geometrie-reperee` |
+| #   | Modèle de chapitre (titre court) | Séries                                                                      | Chantier |
+| --- | -------------------------------- | --------------------------------------------------------------------------- | -------- |
+| 1   | Second degré                     | ✅ 25 séries (`scripts/series/chapitres/1_SPE-second-degre.json`)           | —        |
+| 2   | Suites                           | ✅ 36 séries (`scripts/series/chapitres/1_SPE-suites.json`)                 | —        |
+| 3   | Dérivation                       | ✅ 34 séries (`scripts/series/chapitres/1_SPE-derivation.json`)             | —        |
+| 4   | Probabilités                     | ✅ 22 séries (`scripts/series/chapitres/1_SPE-quantifier-le-hasard.json`)   | —        |
+| 5   | Trigonométrie                    | ✅ 18 séries (`scripts/series/chapitres/1_SPE-trigonometrie.json`)          | —        |
+| 6   | Fonction exponentielle           | ✅ 23 séries (`scripts/series/chapitres/1_SPE-fonction-exponentielle.json`) | —        |
+| 7   | Produit scalaire                 | ✅ 27 séries (`scripts/series/chapitres/1_SPE-produit-scalaire.json`)       | —        |
+| 8   | Géométrie repérée                | ✅ 16 séries (`scripts/series/chapitres/1_SPE-geometrie-reperee.json`)      | —        |
 
 Les chapitres 2, 3, 4 et 6 ont été faits avant ce journal : pas de Préparation, titres de modèle à jour dans leurs
 fichiers de séries seulement si on les rouvre.
@@ -119,7 +119,8 @@ Migration `20261212161212_chapter_template_points_1spe.sql` : simulée contre la
 
 Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore incomplets, date.
 
-| Chapitre                          | Prérequis mis en Préparation                                                                                                                                                                                                                                                     | À revoir quand                                                                                    |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| 1 · Second degré (2026-12-12)     | 2de, 4 séries : identités remarquables ; produit nul et x² = a ; signe d'un produit ; fonction carré. Aucun modèle de **Cours** de 2de (définitions, cartes) sur ces notions : seulement des Applications                                                                        | quand la 2de aura ses Cours (chantier `seconde`) : ajouter un Cours en tête de chaque Préparation |
-| 7 · Produit scalaire (2026-12-13) | 2de, 3e, 4e, 2 séries : vecteurs et distances dans un repère orthonormé (coordonnées de AB⃗, norme, distance, base orthonormée) ; cosinus et Pythagore dans un triangle rectangle. Aucun modèle de **Cours** de 2de sur les vecteurs, aucun sur le projeté orthogonal d'un point | quand la 2de aura ses Cours : un Cours de vecteurs, et un modèle sur le projeté orthogonal        |
+| Chapitre                           | Prérequis mis en Préparation                                                                                                                                                                                                                                                              | À revoir quand                                                                                    |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 1 · Second degré (2026-12-12)      | 2de, 4 séries : identités remarquables ; produit nul et x² = a ; signe d'un produit ; fonction carré. Aucun modèle de **Cours** de 2de (définitions, cartes) sur ces notions : seulement des Applications                                                                                 | quand la 2de aura ses Cours (chantier `seconde`) : ajouter un Cours en tête de chaque Préparation |
+| 7 · Produit scalaire (2026-12-13)  | 2de, 3e, 4e, 2 séries : vecteurs et distances dans un repère orthonormé (coordonnées de AB⃗, norme, distance, base orthonormée) ; cosinus et Pythagore dans un triangle rectangle. Aucun modèle de **Cours** de 2de sur les vecteurs, aucun sur le projeté orthogonal d'un point          | quand la 2de aura ses Cours : un Cours de vecteurs, et un modèle sur le projeté orthogonal        |
+| 8 · Géométrie repérée (2026-12-13) | 2de, 2 séries : équations de droites dans un repère (vecteur directeur, équation par un point et un vecteur directeur, équation cartésienne, intersection) ; milieu et distance dans un repère orthonormé. Aucun modèle de **Cours** de 2de sur les équations de droites ni sur le repère | quand la 2de aura ses Cours : un Cours d'équations de droites en tête de la première Préparation  |

@@ -50,6 +50,8 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
   Depuis l'Exponentielle (David, 2026-12-12) : la notion d'une série = **le rangement de son groupe** dans le
   découpage validé (bilan : le nœud commun aux groupes de sa partie), même si un modèle emprunté est rangé
   ailleurs ; plus de série sans notion.
+  Le nœud commun d'un bilan se **lit en base** (ancêtres de chaque nœud), jamais d'après les noms : « simplification »
+  n'est pas sous « Arithmétique » mais sous « Nombres et calculs › Fractions » (2de, 2026-12-13).
 - **Titre** : `<nom court du niveau> · <groupe> · <type>` ; bilan : `<nom court> · <partie> · Bilan`. Le nom
   court vient de `shortName` dans `src/lib/types/grades.ts` (« 1ère Spé », pas « 1re spé »).
   Un même groupe dans deux parties (« Terme général » des arithmétiques et des géométriques) donnerait deux
@@ -238,6 +240,15 @@ Pièges propres à ces modèles :
 - Pas de `psql` sur le Mac mini : SQL local par `docker exec -i supabase_db_ubumaths psql -U postgres -Atc "…"`.
 - `git merge origin/main` dans le worktree : commitlint refuse le message par défaut (« Merge … ») et la fusion
   reste en suspens (le commit suivant l'emporte) ; écrire `git merge -m "chore: fusion de origin/main"`.
+- **Modèle partagé entre une série et la série Algorithmes** par ses variations (une variation en Python, les autres
+  non) : `creer-series-chapitre` le refuse dans le bilan de la partie. L'écarter du bilan dès la composition (Loi
+  binomiale de Tle comp., 2026-12-13 : `bacd052e`, bilan passé de 27 à 26 questions).
+- Essai local : un modèle emprunté peut avoir en local des **niveaux en retard** sur la prod (« niveau T_TECHNO, pas
+  T_COMP… ») ; ajouter le niveau en local par SQL (`array_append(grades, …)`), base locale seulement.
+- **Erreurs prévues de beaucoup de modèles publiés** (44 en Tle comp.) : un générateur par partie, confié à un agent
+  par partie (`pedagogy-expert`, même dossier de sortie, ids disjoints) ; puis un contrôle par script que seuls
+  `expectedErrors` et les specs ajoutées changent, avant la simulation d'`update-published-questions`. Les titres
+  recopiés en commentaire dans `LOTS` peuvent porter une espace insécable : le lint du pre-push la refuse.
 - Page à cocher (`page-a-cocher.ts`) : elle ne dessine pas `vecteurs:` ni `droites:` du bloc solide, que l'appli
   dessine ; vérifier ces figures dans l'aperçu admin (Vecteurs de l'espace, 2026-12-13).
 - Fraction attendue (`{{eval:1/2}}`) : `0,5` est refusé en « mauvaise forme » sans `acceptDecimal: true` sur la case.
@@ -297,5 +308,11 @@ par le script : une différence entre le fichier et la base est signalée, et se
   bloc est décrit une fois pour toutes ; un piège neuf va dans ce skill).
 - Ce que la démarche a appris qui vaudra pour le chapitre suivant : l'ajouter ici, dans les règles ou
   les pièges.
-- Journal d'année : cocher le chapitre (nombre de séries, fichier), remplir sa ligne « Préparations à revoir »,
-  puis écrire à David : « Bon moment pour `/clear`. Chapitre suivant : **`/series-chapitre <niveau>`** ».
+- Journal d'année : cocher le chapitre (nombre de séries, fichier), remplir sa ligne « Préparations à revoir ».
+- **Préparations des autres années** (David, 2026-12-13) : relire le tableau « Préparations à revoir » des
+  journaux d'année des niveaux **suivants** (2de → 1re spé, Tle ; 1re spé → Tle spé, Tle comp. ; collège → 2de).
+  Si les modèles publiés par ce chapitre (Cours surtout) comblent une ligne « À revoir quand… », le dire à David
+  avec la ligne et les modèles. Une Préparation déjà en base se complète par le fichier du chapitre, jamais dans
+  l'appli (outil n° 123 d'`outils-manquants.md`, tant qu'il n'est pas livré : noter la ligne comme prête).
+  Un niveau dont tous les chapitres ont leurs séries : relire de même toutes les lignes qui l'attendaient.
+- Puis écrire à David : « Bon moment pour `/clear`. Chapitre suivant : **`/series-chapitre <niveau>`** ».
