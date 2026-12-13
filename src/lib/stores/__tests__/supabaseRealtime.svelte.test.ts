@@ -151,6 +151,23 @@ describe('Channel Lifecycle', () => {
 		expect(supabaseRealtimeManager.channelCount).toBe(0);
 	});
 
+	it('recrée un canal neuf du même nom pendant une fermeture lente, sans que la fin de celle-ci ne l’efface', async () => {
+		let finirFermeture: () => void = () => {};
+		vi.mocked(supabase.removeChannel).mockImplementationOnce(
+			() => new Promise((resolve) => (finirFermeture = () => resolve('ok')))
+		);
+		supabaseRealtimeManager.init(supabase, userId);
+		const ancien = supabaseRealtimeManager.createChannel('chat-x');
+
+		const fermeture = supabaseRealtimeManager.unsubscribeChannel('chat-x');
+		const neuf = supabaseRealtimeManager.createChannel('chat-x');
+		finirFermeture();
+		await fermeture;
+
+		expect(neuf).not.toBe(ancien);
+		expect(supabaseRealtimeManager.getChannel('chat-x')).toBe(neuf);
+	});
+
 	it('should set connection status to disconnected when no channels remain', async () => {
 		supabaseRealtimeManager.init(supabase, userId);
 

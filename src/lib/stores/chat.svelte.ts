@@ -494,9 +494,8 @@ class ChatStore {
 		const channelName = `chat-${conversationId}`;
 
 		try {
-			await supabaseRealtimeManager.unsubscribeChannel(channelName);
-
-			// Clear reconnection state for this conversation
+			// État de reconnexion effacé AVANT l'attente : après, il pourrait déjà
+			// appartenir à un nouvel abonnement à la même conversation.
 			const reconnectTimer = this.reconnectTimers.get(conversationId);
 			if (reconnectTimer) {
 				clearTimeout(reconnectTimer);
@@ -504,6 +503,8 @@ class ChatStore {
 			}
 			this.reconnectAttempts.delete(conversationId);
 			this.isReconnecting.delete(conversationId);
+
+			await supabaseRealtimeManager.unsubscribeChannel(channelName);
 
 			logger.info(`Unsubscribed from conversation: ${conversationId}`);
 		} catch (error) {
@@ -1869,7 +1870,10 @@ class ChatStore {
 		// Tout l'état est remis à zéro AVANT d'attendre la fermeture des canaux :
 		// une fenêtre de chat remontée aussitôt (retour arrière) peut ainsi
 		// réinitialiser le store sans que cette fin de nettoyage ne l'efface.
-		const conversationIds = [...this.messages.keys()];
+		// Conversations chargées ET conversation active (abonnée avant que son
+		// historique ne soit arrivé).
+		const conversationIds = new Set(this.messages.keys());
+		if (this.activeConversationId) conversationIds.add(this.activeConversationId);
 
 		this.messages.clear();
 		this.conversationsMap.clear();
