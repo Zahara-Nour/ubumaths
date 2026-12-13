@@ -15,6 +15,7 @@ import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
 import { placementKey, toSeriesType } from '#lib/validation/series-type.ts';
 import type { CreateSeriesInput, UpdateSeriesInput } from '#lib/server/validation/evaluations.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { fetchInChunks } from '#lib/server/utils/chunked-in.ts';
 
 const logger = createServerLogger('server/series');
 
@@ -153,22 +154,21 @@ export async function getTeacherSeries(
 	const series = await toDbSeriesMany(supabase, rows ?? []);
 	if (series.length === 0) return [];
 
-	const { data: evaluations, error: evaluationsError } = await supabase
-		.from('evaluations')
-		.select('id, series_id')
-		.in(
-			'series_id',
-			series.map((s) => s.id)
-		);
+	// Par lots : un prof a vite des centaines de séries, et la liste entière dans
+	// l'adresse rendait « URI too long » (E106)
+	const { data: evaluations, error: evaluationsError } = await fetchInChunks(
+		series.map((s) => s.id),
+		(batch) => supabase.from('evaluations').select('id, series_id').in('series_id', batch)
+	);
 
 	if (evaluationsError) {
 		logger.error('[getTeacherSeries] Évaluations illisibles :', evaluationsError);
 		throw new SeriesError(500, 'Impossible de charger les séries');
 	}
 
-	const seriesOfEvaluation = new Map((evaluations ?? []).map((e) => [e.id, e.series_id]));
+	const seriesOfEvaluation = new Map(evaluations.map((e) => [e.id, e.series_id]));
 	const evaluationsCount = new Map<string, number>();
-	for (const evaluation of evaluations ?? []) {
+	for (const evaluation of evaluations) {
 		evaluationsCount.set(
 			evaluation.series_id,
 			(evaluationsCount.get(evaluation.series_id) ?? 0) + 1
@@ -177,17 +177,17 @@ export async function getTeacherSeries(
 
 	const lockedSeries = new Set<string>();
 	if (seriesOfEvaluation.size > 0) {
-		const { data: sessions, error: sessionsError } = await supabase
-			.from('test_sessions')
-			.select('evaluation_id')
-			.in('evaluation_id', [...seriesOfEvaluation.keys()]);
+		const { data: sessions, error: sessionsError } = await fetchInChunks(
+			[...seriesOfEvaluation.keys()],
+			(batch) => supabase.from('test_sessions').select('evaluation_id').in('evaluation_id', batch)
+		);
 
 		// Le verrou affiché n'est qu'une indication (la base refuse de toute façon) ;
 		// une panne ici ne doit pas masquer les séries, mais elle se journalise.
 		if (sessionsError) {
 			logger.error('[getTeacherSeries] Séances illisibles :', sessionsError);
 		}
-		for (const session of sessions ?? []) {
+		for (const session of sessions) {
 			const seriesId = session.evaluation_id
 				? seriesOfEvaluation.get(session.evaluation_id)
 				: undefined;
