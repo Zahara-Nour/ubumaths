@@ -6,8 +6,8 @@ _Mis à jour le 2026-12-13, après #4026._
 
 - **État** : 14 brouillons en prod, 18 publiés complétés, migration de rangement mergée (#4026, seule en attente en
   prod), migration jouée en prod, rangement vérifié (14 nœuds, 14 tags) · **Prochaine action** : après la
-  relecture, `publier-lot` par David, puis fichier des séries · **En attente de David** : relecture des 14 brouillons
-  dans `/dev/modeles?noeud=2&statut=draft` (les seuls brouillons de 2de) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
+  relecture, `publier-lot` par David, puis fichier des séries · **En attente de David** : `publier-lot --publier`
+  (relecture validée, commande en fin de journal) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
   classe · **Worktree / branche** : aucun (retiré par `pr:merger`) ; le prochain sera `series-seconde-information`
   pour le fichier des séries.
 
@@ -211,3 +211,6 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-information-rangement
   `20261213202221` en attente.
 - 2026-12-13 : `db:migrate` lancé par David ; en prod, les 14 brouillons sont rangés et tagués comme prévu. Relecture
   demandée à David.
+- 2026-12-13 : relecture validée par David (« je valide »). Simulation de `publier-lot` : 14 brouillons passent le
+  contrôle. Publication à lancer par David :
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/2-series-information --publier`
