@@ -554,6 +554,10 @@ Une séance (`class_journal_entries`) : une classe, une date, un texte, et `is_p
 - sans échéance → le **prochain cours** de la classe ;
 - avec échéance, si la classe a un emploi du temps → elle doit être un **jour de cours**
   (`isSessionDate`) ; sinon elle est acceptée telle quelle ;
+- une échéance **déjà enregistrée et inchangée** (même `id` de ligne de cette séance, même date)
+  n'est pas rejugée : l'emploi du temps a pu changer depuis. Gardée, elle revient dans
+  `keptOffSchedule` et la page la signale par un avertissement, sans bloquer (E105, David,
+  2026-12-13) ; `prepareHomeworkForEntry` lit les échéances en base quand on lui passe la séance ;
 - une seule échéance refusée → **rien n'est écrit**, l'appelant répond 400.
 
 Chaque ligne envoyée porte son `id` quand elle existe : la RPC la **met à jour** au lieu de la
@@ -586,7 +590,10 @@ d'office, plusieurs → menu) et les lignes non échues qui la citent déjà (av
 reste possible). La ligne = `[[worksheet:<id>|<titre>]]` (« fait » automatique), plus le texte du
 prof à la ligne (ligne mixte). Elle s'ajoute **à la fin** des travaux de la séance (créée non
 publiée et vide si absente) par `set_journal_entry_homework` : les autres lignes gardent leur id et
-leurs coches, leur échéance n'est pas rejugée. « L'ouvrir à la classe » (fiche pas encore
+leurs coches, leur échéance n'est pas rejugée. Une fiche **sujet d'une évaluation pas encore
+passée** (encadré Évaluation de n'importe quelle classe) est refusée (400), ici comme dans
+`open-worksheet` : ses élèves la liraient avant l'évaluation (L188, RPC
+`is_unreleased_assessment_worksheet`). « L'ouvrir à la classe » (fiche pas encore
 distribuée) vient **en dernier**, une distribution activée ne s'effaçant plus : en cas d'échec, la
 liste d'avant est remise et la séance créée effacée (tout ou rien). Tests :
 `tests/integration/mon-travail-raccourci.test.ts`.
@@ -645,6 +652,12 @@ publiée et passée de sa classe qui cite la fiche ; un sujet n'est jamais distr
 `worksheets/fiche/[id]` y renvoie faute de distribution) et sur le lien public. Un élève qui lirait
 ses séances par l'API, sous la RLS, verrait encore le nom d'un sujet caché (pas la fiche). Tests :
 `tests/integration/cahier-sujets-evaluation.test.ts`, `assessment-subjects.test.ts`.
+
+Une fiche **ordinaire** désignée comme sujet ne s'ouvre à aucune classe avant son heure :
+« L'ouvrir à la classe » et le raccourci « Ajouter au cahier de texte » la refusent (400, message
+montré au prof) tant que `is_unreleased_assessment_worksheet` (prof/admin, booléen seul) répond
+vrai ; lecture en échec → refus (500). Après l'évaluation, l'ouverture redevient possible (L188).
+Tests : `tests/integration/sujet-evaluation-pas-encore-passe.test.ts`.
 
 _Vérifié le 2026-12-12._
 
@@ -838,7 +851,8 @@ _Vérifié le 2026-12-08._
 7. **Le client service ne sert un fichier qu'après la garde RLS** de sa ligne
    (`api/documents/[id]`), et seulement un chemin lu sur cette ligne.
 8. **Une échéance est un jour de cours**, contrôlée à l'écriture (une requête forgée peut porter
-   n'importe quelle date), pas seulement dans le sélecteur.
+   n'importe quelle date), pas seulement dans le sélecteur. Seule exception : une échéance déjà
+   enregistrée et inchangée, gardée et signalée (E105).
 9. **Le texte de la séance fait foi** pour la couverture : pastilles (`manual`) et ressources
    citées (`auto`), recalculées à chaque enregistrement ; aucune case cochée
    ne survit sans pastille.

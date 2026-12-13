@@ -464,6 +464,10 @@ point_id)`, CASCADE des deux côtés). RLS : l'auteur du modèle et l'admin ; ni
   `get_assessment_worksheet_for_student` (sujet passé, cité dans une séance publiée d'une classe
   active de l'appelant). `get_worksheet_by_share_token` refuse un sujet caché et rend
   `correction_visible` ; `get_class_journal_by_share_token` retire les sujets cachés du texte.
+- `is_unreleased_assessment_worksheet(uuid)` (`20261213093307`, `SECURITY DEFINER`, prof/admin
+  par `is_teacher_or_admin()`, sinon 42501) : vrai si la fiche est un sujet pas encore passé
+  (`assessment_release_at` > maintenant), booléen seul, ni date ni classe (L188, accès tranché par
+  David le 2026-12-13). Lue avant toute ouverture d'une fiche à une classe depuis le cahier.
 
 **Publier au fur et à mesure** ([ADR 0005](../adr/0005-publication-par-element-acces-herite-de-la-classe.md)) :
 chaque contenu de chapitre a sa colonne `published_at`. Les policies élève testent
