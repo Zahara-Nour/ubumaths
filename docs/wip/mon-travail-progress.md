@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR 7 (suite des contrôles) revue, à ouvrir._
+_Mis à jour le 2026-12-13, après #4029._
 
-- **État** : PR 1 à 6 mergées (#4024 : contrôles cités, sans migration). Code en prod au prochain `deploy:prod` (David). Restent les types de contenu revus un par un (ADR 0053) : exercices, Python, séries, carnets, constructions, documents.
-- **Prochaine action** : réponses de David aux trois points posés après #4024 (§ « PR 6 — revues »), puis phase 0 du type suivant.
-- **En attente de David** : (a) index unique sur l'assignation d'un contrôle à une classe (migration) ou limite acceptée ; (b) contrôle sans date limite → la carte tombe dans « Sans échéance » alors que la ligne disait une date ; (c) faut-il cacher aussi les contrôles cités en « sujet » (contrôle surprise) ; (d) type suivant (reco : exercices).
+- **État** : PR 1 à 7 mergées. #4029 : un contrôle ne se donne qu'une fois à une classe / un élève (migration `20261213203607` **jouée en prod** le 2026-12-13, index vérifiés) ; ligne gardée quand le contrôle n'a pas de date limite. Code de #4008, #4024 et #4029 en prod au prochain `deploy:prod` (David). (c) contrôle surprise : non, pas maintenant.
+- **Prochaine action** : phase 0 du type suivant, les **exercices** (choix de David, 2026-12-13) ; restent ensuite Python, séries, carnets, constructions, documents.
+- **En attente de David** : rien.
 - **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 ; modèle « Blocs (essai) » `b10c0000-…-0000000000e1`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin.
 - **Worktree / branche** : aucun (retiré par `pr:merger`).
 
