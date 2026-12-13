@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après la simulation et l'essai local du fichier des séries._
+_Mis à jour le 2026-12-13, après l'écriture des 38 séries en prod._
 
-- **État** : `scripts/series/chapitres/T_COMP-continuite.json` généré (38 séries, 284 questions) par
-  `docs/wip/questions/series-tcomp-continuite-fichier.py` ; simulation contre la prod : 38 prêtes, 0 refus ; essai
-  local vu · **Prochaine action** : David lance l'écriture en prod (commande ci-dessous), puis vérification en
-  prod (lecture seule), commit des ids, PR, merge · **En attente de David** : la commande `--publier` · **Pièges
-  en cours** : modèle de chapitre `draft`, 0 chapitre de classe lié (rien n'est publié dans une classe) ·
-  **Worktree / branche** : `ubumaths-wt-series-tcomp-continuite`, `data/series-tcomp-continuite-fichier`.
+- **État** : 38 séries écrites en prod par David, rattachées au modèle de chapitre (0 chapitre de classe lié) ;
+  ids commités dans `scripts/series/chapitres/T_COMP-continuite.json` · **Prochaine action** : merge de la PR du
+  fichier, puis fin du chapitre (§ 6 du skill : journal d'année coché, versement du journal) · **En attente de
+  David** : rien · **Pièges en cours** : modèle de chapitre encore `draft` · **Worktree / branche** :
+  `ubumaths-wt-series-tcomp-continuite`, `data/series-tcomp-continuite-fichier`.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -191,6 +190,9 @@ PR #3934 mergée : `versLigneSerie` transmet `variations` et `choiceVariations`,
   avec `source_id`. 38 enregistrées, rattachées, publiées ; relance : 0 écriture ; variations retenues relues
   dans `series.items`. `pnpm voir` côté prof : Préparation dans sa section, trois parties, groupes, bilan en fin
   de partie, 0 erreur de console.
+- Écriture en prod par David (`--publier`) : 38 enregistrées, 38 rattachées, 0 publication (aucun chapitre lié).
+  Vérifié en prod : 38 séries, 1 en Préparation, aucune sans notion ni partie, 163 lignes (comme le fichier),
+  variations retenues sur 4 séries.
 
 ## Journal
 
@@ -203,3 +205,4 @@ PR #3934 mergée : `versLigneSerie` transmet `variations` et `choiceVariations`,
 - 2026-12-13 : relecture validée par David (« je valide ») ; `publier-lot` en simulation : 13 brouillons passent le contrôle. Publication à lancer par David.
 - 2026-12-13 : David a lancé `publier-lot --publier` : 13/13 publiés (statut relu en base).
 - 2026-12-13 : fichier des séries généré, simulé contre la prod (38 prêtes), essayé en local ; `--publier` à lancer par David.
+- 2026-12-13 : `--publier` lancé par David ; 38 séries vérifiées en prod ; ids commités, PR du fichier.

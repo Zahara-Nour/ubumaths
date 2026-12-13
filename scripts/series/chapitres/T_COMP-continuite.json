@@ -6,8 +6,10 @@
 	"grade": "T_COMP",
 	"niveauxAcceptes": ["1_SPE", "T_SPE"],
 	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "7570799e-5901-4c1f-b005-19084bacce87",
 			"title": "Term Comp · Limites des fonctions de référence · Cours",
 			"series_type": "course",
 			"notion": "limites usuelles",
@@ -49,6 +51,7 @@
 			]
 		},
 		{
+			"id": "9050866b-9d70-48f1-9a0c-909705c5ac5c",
 			"title": "Term Comp · Limites des fonctions de référence · Applications",
 			"series_type": "applications",
 			"notion": "limites usuelles",
@@ -66,6 +69,7 @@
 			]
 		},
 		{
+			"id": "763daa1c-a407-4d07-a026-f6652e8edddd",
 			"title": "Term Comp · Limites et asymptotes · Cours",
 			"series_type": "course",
 			"notion": "Limites de fonctions",
@@ -89,6 +93,7 @@
 			]
 		},
 		{
+			"id": "ecb16779-9461-4423-94bf-e0cb5d41fa22",
 			"title": "Term Comp · Limites et asymptotes · Applications",
 			"series_type": "applications",
 			"notion": "Limites de fonctions",
@@ -118,6 +123,7 @@
 			]
 		},
 		{
+			"id": "0f50a074-2f4b-4c6d-92a4-dd9570b3bfaa",
 			"title": "Term Comp · Calculer des limites · Cours",
 			"series_type": "course",
 			"notion": "Limites de fonctions",
@@ -135,6 +141,7 @@
 			]
 		},
 		{
+			"id": "75851816-b4d2-4fb8-aa95-c7c32368d92d",
 			"title": "Term Comp · Calculer des limites · Méthodes",
 			"series_type": "methods",
 			"notion": "Limites de fonctions",
@@ -152,6 +159,7 @@
 			]
 		},
 		{
+			"id": "af0a72e8-7901-4407-ba3d-6d778a65576b",
 			"title": "Term Comp · Calculer des limites · Applications",
 			"series_type": "applications",
 			"notion": "Limites de fonctions",
@@ -175,6 +183,7 @@
 			]
 		},
 		{
+			"id": "5b0d24ed-5958-4ed5-b0da-90b0dae2e80d",
 			"title": "Term Comp · Calculer des limites · Problèmes",
 			"series_type": "problems",
 			"notion": "Limites de fonctions",
@@ -198,6 +207,7 @@
 			]
 		},
 		{
+			"id": "b80acf59-509a-4c24-a98f-b39e7efc6efc",
 			"title": "Term Comp · Limites de fonctions · Bilan",
 			"series_type": "review",
 			"notion": "Limites de fonctions",
@@ -305,6 +315,7 @@
 			]
 		},
 		{
+			"id": "a782d833-6e31-45ca-a12f-c0575f9ab14d",
 			"title": "Term Comp · Continuité · Cours",
 			"series_type": "course",
 			"notion": "continuité en un point",
@@ -334,6 +345,7 @@
 			]
 		},
 		{
+			"id": "419125e3-e4f1-41e9-b973-4f1a784cadd9",
 			"title": "Term Comp · Continuité · Applications",
 			"series_type": "applications",
 			"notion": "continuité en un point",
@@ -351,6 +363,7 @@
 			]
 		},
 		{
+			"id": "e8f1905d-fca6-4c77-b3c2-0090a4356cee",
 			"title": "Term Comp · Théorème des valeurs intermédiaires · Cours",
 			"series_type": "course",
 			"notion": "valeurs intermédiaires",
@@ -386,6 +399,7 @@
 			]
 		},
 		{
+			"id": "2c6a0175-2d4d-4f41-8c61-6a5b33ce079a",
 			"title": "Term Comp · Théorème des valeurs intermédiaires · Méthodes",
 			"series_type": "methods",
 			"notion": "valeurs intermédiaires",
@@ -415,6 +429,7 @@
 			]
 		},
 		{
+			"id": "98a59c4e-0d68-42f0-81c6-3a682d05f070",
 			"title": "Term Comp · Théorème des valeurs intermédiaires · Applications",
 			"series_type": "applications",
 			"notion": "valeurs intermédiaires",
@@ -446,6 +461,7 @@
 			]
 		},
 		{
+			"id": "474294b3-7edc-4556-b23b-1794334d3a94",
 			"title": "Term Comp · Théorème des valeurs intermédiaires · Problèmes",
 			"series_type": "problems",
 			"notion": "valeurs intermédiaires",
@@ -481,6 +497,7 @@
 			]
 		},
 		{
+			"id": "7fcb1ed7-929f-4b33-b32c-f2562ed84e5f",
 			"title": "Term Comp · Exploiter le tableau de variation · Méthodes",
 			"series_type": "methods",
 			"notion": "Fonctions",
@@ -510,6 +527,7 @@
 			]
 		},
 		{
+			"id": "38e5b37b-372f-464f-9d06-7441cf86f3c3",
 			"title": "Term Comp · Exploiter le tableau de variation · Applications",
 			"series_type": "applications",
 			"notion": "Fonctions",
@@ -533,6 +551,7 @@
 			]
 		},
 		{
+			"id": "5538fd14-9b2c-43fc-937f-b0b710ab6217",
 			"title": "Term Comp · Encadrer une solution · Méthodes",
 			"series_type": "methods",
 			"notion": "encadrement d'une solution",
@@ -550,6 +569,7 @@
 			]
 		},
 		{
+			"id": "8abab34e-370c-4592-9fe5-0908ec302e3d",
 			"title": "Term Comp · Encadrer une solution · Applications",
 			"series_type": "applications",
 			"notion": "encadrement d'une solution",
@@ -585,6 +605,7 @@
 			]
 		},
 		{
+			"id": "7b861111-83a9-425e-a96d-2f9dc29c472f",
 			"title": "Term Comp · Encadrer une solution · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "encadrement d'une solution",
@@ -626,6 +647,7 @@
 			]
 		},
 		{
+			"id": "d3fee154-d061-463d-b586-08847e0806d6",
 			"title": "Term Comp · Fonction réciproque · Cours",
 			"series_type": "course",
 			"notion": "fonction réciproque",
@@ -649,6 +671,7 @@
 			]
 		},
 		{
+			"id": "3d9e708f-bdb6-419e-b610-6a1fba2ea425",
 			"title": "Term Comp · Fonction réciproque · Applications",
 			"series_type": "applications",
 			"notion": "fonction réciproque",
@@ -666,6 +689,7 @@
 			]
 		},
 		{
+			"id": "ee8f8bf0-6afe-408b-ad33-9988d504361c",
 			"title": "Term Comp · Continuité et valeurs intermédiaires · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions",
@@ -853,6 +877,7 @@
 			]
 		},
 		{
+			"id": "f8704271-11cb-47f5-ade4-2eebd3dfbbed",
 			"title": "Term Comp · Dériver une composée · Cours",
 			"series_type": "course",
 			"notion": "fonctions composées",
@@ -876,6 +901,7 @@
 			]
 		},
 		{
+			"id": "7a274ef2-8d58-463a-906a-2c968659f0b6",
 			"title": "Term Comp · Dériver une composée · Méthodes",
 			"series_type": "methods",
 			"notion": "fonctions composées",
@@ -893,6 +919,7 @@
 			]
 		},
 		{
+			"id": "78ba69db-be97-4d2c-a30d-fa423e48e53e",
 			"title": "Term Comp · Dériver une composée · Applications",
 			"series_type": "applications",
 			"notion": "fonctions composées",
@@ -923,6 +950,7 @@
 			]
 		},
 		{
+			"id": "b96a62cb-73b0-416a-a29e-fdcef47e6739",
 			"title": "Term Comp · Dériver une composée · Démonstrations",
 			"series_type": "proofs",
 			"notion": "fonctions composées",
@@ -940,6 +968,7 @@
 			]
 		},
 		{
+			"id": "8b5dd5b2-5bd6-4829-8181-5d5da347435d",
 			"title": "Term Comp · Étudier une fonction · Cours",
 			"series_type": "course",
 			"notion": "variations et extremums",
@@ -969,6 +998,7 @@
 			]
 		},
 		{
+			"id": "99011cea-2dac-41e1-9d6f-b1846d75e08e",
 			"title": "Term Comp · Étudier une fonction · Méthodes",
 			"series_type": "methods",
 			"notion": "variations et extremums",
@@ -998,6 +1028,7 @@
 			]
 		},
 		{
+			"id": "008184e8-bbde-4174-affe-d0ed6ffca820",
 			"title": "Term Comp · Étudier une fonction · Applications",
 			"series_type": "applications",
 			"notion": "variations et extremums",
@@ -1021,6 +1052,7 @@
 			]
 		},
 		{
+			"id": "1bb5155a-c067-45c4-9a82-4b824885ed56",
 			"title": "Term Comp · Équation fonctionnelle de l'exponentielle · Cours",
 			"series_type": "course",
 			"notion": "propriétés algébriques",
@@ -1050,6 +1082,7 @@
 			]
 		},
 		{
+			"id": "48a5623c-c87c-42fe-9144-565f667c48d1",
 			"title": "Term Comp · Équation fonctionnelle de l'exponentielle · Méthodes",
 			"series_type": "methods",
 			"notion": "propriétés algébriques",
@@ -1073,6 +1106,7 @@
 			]
 		},
 		{
+			"id": "561914f5-eaed-4b22-94ca-ec0b861b9d63",
 			"title": "Term Comp · Équation fonctionnelle de l'exponentielle · Applications",
 			"series_type": "applications",
 			"notion": "propriétés algébriques",
@@ -1114,6 +1148,7 @@
 			]
 		},
 		{
+			"id": "be02207b-66e0-49fb-8f96-1822e1d34293",
 			"title": "Term Comp · Équations et inéquations avec exp · Cours",
 			"series_type": "course",
 			"notion": "équations et inéquations",
@@ -1137,6 +1172,7 @@
 			]
 		},
 		{
+			"id": "eab75a33-71c8-473c-bc82-5b4e12f5fc2e",
 			"title": "Term Comp · Équations et inéquations avec exp · Méthodes",
 			"series_type": "methods",
 			"notion": "équations et inéquations",
@@ -1154,6 +1190,7 @@
 			]
 		},
 		{
+			"id": "e9ef678e-c41c-4608-bf77-5eca7e5275d2",
 			"title": "Term Comp · Équations et inéquations avec exp · Applications",
 			"series_type": "applications",
 			"notion": "équations et inéquations",
@@ -1195,6 +1232,7 @@
 			]
 		},
 		{
+			"id": "65f16b51-1ef8-4222-a199-a2abe4ab15e7",
 			"title": "Term Comp · Dérivées et exponentielle · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions",
@@ -1369,6 +1407,7 @@
 			]
 		},
 		{
+			"id": "86265dab-c243-4cdb-82f5-773aa80ac847",
 			"title": "Term Comp · Préparation · Dérivées et variations (rappels de 1re)",
 			"section": "Préparation",
 			"items": [
