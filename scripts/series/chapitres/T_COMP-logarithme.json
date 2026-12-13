@@ -6,8 +6,10 @@
 	"grade": "T_COMP",
 	"niveauxAcceptes": ["T_SPE"],
 	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "0833de53-6205-4c1e-9d40-42f91dd0ff2e",
 			"title": "Term Comp · Définition de ln · Cours",
 			"series_type": "course",
 			"notion": "réciproque de l'exponentielle",
@@ -38,6 +40,7 @@
 			]
 		},
 		{
+			"id": "e1598e7e-72ab-4108-96ed-53626da2ce61",
 			"title": "Term Comp · Définition de ln · Applications",
 			"series_type": "applications",
 			"notion": "réciproque de l'exponentielle",
@@ -62,6 +65,7 @@
 			]
 		},
 		{
+			"id": "dd65c602-f20f-481f-ab01-74c5168ce88b",
 			"title": "Term Comp · Courbe de ln · Cours",
 			"series_type": "course",
 			"notion": "courbe",
@@ -98,6 +102,7 @@
 			]
 		},
 		{
+			"id": "67652d83-2b8b-412d-b830-acfea334a594",
 			"title": "Term Comp · Courbe de ln · Applications",
 			"series_type": "applications",
 			"notion": "courbe",
@@ -123,6 +128,7 @@
 			]
 		},
 		{
+			"id": "9cc6662b-6caa-4791-b481-db99e0a1320d",
 			"title": "Term Comp · Limites de ln · Cours",
 			"series_type": "course",
 			"notion": "limites usuelles",
@@ -147,6 +153,7 @@
 			]
 		},
 		{
+			"id": "444ad304-a989-4e46-969d-b5bd8cb78b84",
 			"title": "Term Comp · Limites de ln · Applications",
 			"series_type": "applications",
 			"notion": "limites usuelles",
@@ -178,6 +185,7 @@
 			]
 		},
 		{
+			"id": "a41598e8-db55-40eb-943e-94a418cf6f11",
 			"title": "Term Comp · La fonction logarithme · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions",
@@ -261,6 +269,7 @@
 			]
 		},
 		{
+			"id": "e855ef63-b155-461f-97a8-8383de297086",
 			"title": "Term Comp · Propriétés de ln · Cours",
 			"series_type": "course",
 			"notion": "propriétés algébriques",
@@ -284,6 +293,7 @@
 			]
 		},
 		{
+			"id": "5624bbb5-2b98-4575-8faa-bb7752d08b5f",
 			"title": "Term Comp · Propriétés de ln · Méthodes",
 			"series_type": "methods",
 			"notion": "propriétés algébriques",
@@ -301,6 +311,7 @@
 			]
 		},
 		{
+			"id": "9def6b34-c1e4-4521-9e96-1272d9536633",
 			"title": "Term Comp · Propriétés de ln · Applications",
 			"series_type": "applications",
 			"notion": "propriétés algébriques",
@@ -318,6 +329,7 @@
 			]
 		},
 		{
+			"id": "c83e1fb2-1de6-4295-9786-f872657b89ce",
 			"title": "Term Comp · Propriétés de ln · Démonstrations",
 			"series_type": "proofs",
 			"notion": "propriétés algébriques",
@@ -341,6 +353,7 @@
 			]
 		},
 		{
+			"id": "9ee32fed-eadd-4f4e-81af-4d5a13bbaf84",
 			"title": "Term Comp · Équations et inéquations avec ln · Méthodes",
 			"series_type": "methods",
 			"notion": "équations et inéquations",
@@ -364,6 +377,7 @@
 			]
 		},
 		{
+			"id": "595205c6-594b-4c20-8215-84624b4d3f49",
 			"title": "Term Comp · Équations et inéquations avec ln · Applications",
 			"series_type": "applications",
 			"notion": "équations et inéquations",
@@ -395,6 +409,7 @@
 			]
 		},
 		{
+			"id": "1473b4eb-cb43-4bab-ab9c-09a6842a58b9",
 			"title": "Term Comp · Équations et inéquations avec ln · Problèmes",
 			"series_type": "problems",
 			"notion": "équations et inéquations",
@@ -418,6 +433,7 @@
 			]
 		},
 		{
+			"id": "3fb23c87-c889-43bc-92cb-e6b8a436189c",
 			"title": "Term Comp · Seuils · Méthodes",
 			"series_type": "methods",
 			"notion": "seuil",
@@ -435,6 +451,7 @@
 			]
 		},
 		{
+			"id": "b167f024-87f0-4125-bc23-e74361a32e13",
 			"title": "Term Comp · Seuils · Applications",
 			"series_type": "applications",
 			"notion": "seuil",
@@ -452,6 +469,7 @@
 			]
 		},
 		{
+			"id": "644b948c-b0a6-414d-b4ca-5fa63483d774",
 			"title": "Term Comp · Seuils · Problèmes",
 			"series_type": "problems",
 			"notion": "seuil",
@@ -476,6 +494,7 @@
 			]
 		},
 		{
+			"id": "25ba3aa8-e9f2-4603-ab84-f5107e819016",
 			"title": "Term Comp · Calculer un logarithme · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "propriétés algébriques",
@@ -512,6 +531,7 @@
 			]
 		},
 		{
+			"id": "b8786514-35a9-4298-a383-12a73b2265af",
 			"title": "Term Comp · Calculer avec ln · Bilan",
 			"series_type": "review",
 			"notion": "Logarithmes",
@@ -610,6 +630,7 @@
 			]
 		},
 		{
+			"id": "a7c7fb90-de16-4771-a93b-47718dcfb336",
 			"title": "Term Comp · Dérivée de ln · Cours",
 			"series_type": "course",
 			"notion": "dérivée",
@@ -633,6 +654,7 @@
 			]
 		},
 		{
+			"id": "abc8e5b4-8b20-4e65-8e11-0d3ffab490ca",
 			"title": "Term Comp · Dérivée de ln · Applications",
 			"series_type": "applications",
 			"notion": "dérivée",
@@ -650,6 +672,7 @@
 			]
 		},
 		{
+			"id": "3cf1e2a2-aa44-4a5d-a4a5-3b641c9b0083",
 			"title": "Term Comp · Dérivée de ln · Démonstrations",
 			"series_type": "proofs",
 			"notion": "dérivée",
@@ -667,6 +690,7 @@
 			]
 		},
 		{
+			"id": "2415a304-7ed3-4e60-8d84-7d9bb186f53f",
 			"title": "Term Comp · Dérivée de ln u · Méthodes",
 			"series_type": "methods",
 			"notion": "fonctions composées",
@@ -684,6 +708,7 @@
 			]
 		},
 		{
+			"id": "76d08588-4bb1-4634-995b-4b68c54cc497",
 			"title": "Term Comp · Dérivée de ln u · Applications",
 			"series_type": "applications",
 			"notion": "fonctions composées",
@@ -708,6 +733,7 @@
 			]
 		},
 		{
+			"id": "341c0198-a4fe-4b13-b7ed-5e8a184083eb",
 			"title": "Term Comp · Dérivée de ln u · Démonstrations",
 			"series_type": "proofs",
 			"notion": "fonctions composées",
@@ -725,6 +751,7 @@
 			]
 		},
 		{
+			"id": "f7fb0b6c-b7b4-4802-9a41-b3e0e3e29018",
 			"title": "Term Comp · Étudier une fonction avec ln · Méthodes",
 			"series_type": "methods",
 			"notion": "Logarithmes",
@@ -742,6 +769,7 @@
 			]
 		},
 		{
+			"id": "15e16e87-ae18-4ec1-a15d-9cb886a662c9",
 			"title": "Term Comp · Étudier une fonction avec ln · Applications",
 			"series_type": "applications",
 			"notion": "Logarithmes",
@@ -766,6 +794,7 @@
 			]
 		},
 		{
+			"id": "1c2aafd6-39cf-4201-8e67-45c054d57d94",
 			"title": "Term Comp · Étudier une fonction avec ln · Problèmes",
 			"series_type": "problems",
 			"notion": "Logarithmes",
@@ -783,6 +812,7 @@
 			]
 		},
 		{
+			"id": "8b1f4e69-f44c-4333-aa94-060084b7ac66",
 			"title": "Term Comp · Dériver et étudier · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions",
@@ -850,6 +880,7 @@
 			]
 		},
 		{
+			"id": "0e423447-81a5-4381-ab28-e04b7189dd8c",
 			"title": "Term Comp · Préparation · La fonction exponentielle (rappels de 1re)",
 			"section": "Préparation",
 			"items": [

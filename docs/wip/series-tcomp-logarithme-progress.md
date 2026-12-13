@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après la publication des 15 modèles._
+_Mis à jour le 2026-12-13, après l'écriture des séries en prod._
 
-- **État** : 15 modèles neufs publiés ; fichier des 30 séries écrit, simulé en prod (0 refus) et essayé en local,
-  commité sur la branche · **Prochaine action** : après l'écriture de David, vérifier en prod (30 séries, 30
-  rattachements, 1 en Préparation, notions et parties), commiter les ids, PR, merge ; puis finir le chantier
-  (skill `series-chapitre` § 6) · **En attente de David** : `creer-series-chapitre --publier`, commande § « Fichier des
-  séries » · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-tcomp-logarithme-series`,
-  `data/series-tcomp-logarithme-series`.
+- **État** : 15 modèles neufs publiés ; 30 séries écrites en prod et vérifiées ; ids commités, PR des ids ouverte ·
+  **Prochaine action** : merge de la PR, puis finir le chantier (skill `series-chapitre` § 6 : versement, archivage du
+  journal) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
+  `ubumaths-wt-series-tcomp-logarithme-series`, `data/series-tcomp-logarithme-series`.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -220,7 +218,9 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-rangement/sc
   « (essai) » `c0c0…c0f1` lié au chapitre `c0c0…c0f2` (classe locale de Tle). 30 enregistrées, rattachées, publiées ;
   relance : 0 écriture. `pnpm voir` côté prof : Préparation dans sa section, trois parties, groupes, bilan en fin de
   partie, 0 erreur de console.
-- Écriture en prod : à lancer par David, sur le fichier du worktree `ubumaths-wt-series-tcomp-logarithme-series` :
+- Écriture en prod par David (`--publier`, sur le fichier du worktree) : 30 enregistrées, 30 rattachées, 0 publication
+  (aucun chapitre lié). Vérifié en prod : 30 séries, 30 rattachements, 1 en Préparation, aucune sans notion ni partie,
+  93 lignes et 180 questions (comme le fichier), variations retenues sur 14 séries. Commande lancée :
 
 ```bash
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-series/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-series/scripts/series/chapitres/T_COMP-logarithme.json --publier
@@ -237,3 +237,4 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-logarithme-series/scrip
 - 2026-12-13 : `db:migrate` par David (avec la migration du cercle de 6e) ; 15 modèles rangés et tagués vérifiés en prod ; relecture demandée.
 - 2026-12-13 : relecture validée par David (validation 4) ; `publier-lot` simulé : 15 brouillons passent le contrôle ; publication demandée.
 - 2026-12-13 : 15 modèles publiés par David ; fichier des 30 séries écrit, simulé, essayé en local ; écriture en prod demandée.
+- 2026-12-13 : 30 séries écrites en prod par David et vérifiées ; ids commités.
