@@ -24,6 +24,7 @@
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { z } from 'zod';
 import type { Database } from '#lib/types/database.ts';
 import { toJson } from '#lib/types/database-helpers.ts';
 import type { QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts';
@@ -250,6 +251,7 @@ async function callRaceFunction(
 		| 'grand_prix_join'
 		| 'grand_prix_start'
 		| 'grand_prix_answer'
+		| 'grand_prix_answer_context'
 		| 'grand_prix_stop'
 		| 'grand_prix_flag',
 	args: Record<string, unknown>
@@ -322,12 +324,13 @@ async function publicQuestionAt(
 	return toPublicQuestion(instance, { position, delaySeconds: 0 });
 }
 
-async function riderSummary(
-	service: Db,
-	race: RaceRow,
+/** Bilan d'un cavalier d'après le classement des écuries (déjà lu) */
+function summaryFrom(
+	standings: RaceStanding[],
+	race: Pick<RaceRow, 'winner_team'>,
 	rider: { team_index: number; correct_count: number; wrong_count: number }
-): Promise<RiderSummary> {
-	const ranked = rankStandings(await readStandings(service, race.id));
+): RiderSummary {
+	const ranked = rankStandings(standings);
 	// Le vainqueur passe en tête, même à égalité de part de piste (arrivée)
 	const order =
 		race.winner_team === null
@@ -345,14 +348,12 @@ async function riderSummary(
 	};
 }
 
-async function announceFinish(
-	actors: RaceActors,
-	raceId: string,
-	winnerTeam: number | null,
-	stopped: boolean
-): Promise<void> {
-	const standings = rankStandings(await readStandings(actors.service, raceId));
-	await actors.announce(raceId, 'finished', { winnerTeam, stopped, standings });
+async function riderSummary(
+	service: Db,
+	race: RaceRow,
+	rider: { team_index: number; correct_count: number; wrong_count: number }
+): Promise<RiderSummary> {
+	return summaryFrom(await readStandings(service, race.id), race, rider);
 }
 
 /** Course du prof (lue en service, propriété vérifiée ici) */
@@ -829,6 +830,37 @@ function refuseAnswer(result: FunctionResult): never {
 	throw new GrandPrixError(refusal[0], refusal[1], details);
 }
 
+/** Contexte d'une réponse, rendu par `grand_prix_answer_context` */
+const answerContextSchema = z.object({
+	next_position: z.number().int().min(0),
+	race: z.object({
+		id: z.string(),
+		teacher_id: z.string(),
+		status: z.enum(['lobby', 'running', 'finished']),
+		format: z.enum(['teams', 'solo']),
+		question_count: z.number().int().min(1),
+		winner_team: z.number().int().nullable()
+	}),
+	question: z.object({ template_id: z.string(), instance: z.unknown() }).nullable()
+});
+
+/** Classement des écuries joint à la réponse qui franchit la ligne */
+const finishStandingsSchema = z
+	.array(
+		z.object({
+			team_index: z.number().int(),
+			strides: z.number().int(),
+			finish_line: z.number().int().nullable()
+		})
+	)
+	.max(MAX_SOLO_RIDERS);
+
+/**
+ * Répondre : DEUX appels à la base autour de la correction (qui est faite ici,
+ * ADR 0052). Le premier lit le rang du cavalier, la course et la question à
+ * corriger ; le second enregistre le verdict et rend la suite (question
+ * suivante, ou classement et compteurs à l'arrivée).
+ */
 export async function answerQuestion(
 	actors: RaceActors,
 	raceId: string,
@@ -836,29 +868,35 @@ export async function answerQuestion(
 ): Promise<AnswerResult> {
 	const { service, userId } = actors;
 
-	const { data: rider, error } = await service
-		.from('grand_prix_riders')
-		.select('next_position')
-		.eq('race_id', raceId)
-		.eq('student_id', userId)
-		.maybeSingle();
-	if (error) {
-		logger.error('[grand-prix] Cavalier illisible :', error);
+	const read = await callRaceFunction(service, 'grand_prix_answer_context', {
+		p_race_id: raceId,
+		p_student_id: userId,
+		p_position: input.position
+	});
+	if (read.outcome === 'not_found') throw new GrandPrixError(404, 'Course introuvable');
+	const context = answerContextSchema.safeParse(read);
+	if (read.outcome !== 'ok' || !context.success) {
+		logger.error('[grand-prix] Contexte de réponse illisible :', read.outcome);
 		throw new GrandPrixError(500, UNAVAILABLE);
 	}
-	const race = rider ? await readRace(service, raceId) : null;
-	if (!rider || !race) throw new GrandPrixError(404, 'Course introuvable');
+	const { race, next_position: riderPosition, question } = context.data;
 	if (race.status === 'lobby') refuseAnswer({ outcome: 'not_started' });
 	if (race.status === 'finished') refuseAnswer({ outcome: 'finished' });
-	if (input.position < rider.next_position) {
+	if (input.position < riderPosition) {
 		return { outcome: 'duplicate', state: await readRiderState(actors, raceId) };
 	}
-	if (input.position > rider.next_position) {
-		refuseAnswer({ outcome: 'wrong_position', next_position: rider.next_position });
+	if (input.position > riderPosition) {
+		refuseAnswer({ outcome: 'wrong_position', next_position: riderPosition });
 	}
 
-	// Correction par le SERVEUR (ADR 0052) : tout verdict du navigateur est ignoré
-	const { templateId, instance } = await readQuestion(service, race, input.position);
+	// Correction par le SERVEUR (ADR 0052) : tout verdict du navigateur est ignoré.
+	// La graine ne quitte jamais le serveur (D18).
+	const instance = storedInstanceWithoutSeed(question?.instance);
+	if (!question || !instance) {
+		logger.error('[grand-prix] Question illisible :', { raceId, position: input.position });
+		throw new GrandPrixError(500, UNAVAILABLE);
+	}
+	const templateId = question.template_id;
 	const { answer, verdict } = gradeGameAnswer(instance, input.values, ERRORS);
 
 	const result = await callRaceFunction(service, 'grand_prix_answer', {
@@ -877,8 +915,13 @@ export async function answerQuestion(
 	if (verdict.isCorrect) {
 		await actors.announce(raceId, 'strides', { teamIndex, strides: Number(result.strides) });
 	}
+	const standings = finished ? finishStandings(result) : [];
 	if (finished) {
-		await announceFinish(actors, raceId, teamIndex, false);
+		await actors.announce(raceId, 'finished', {
+			winnerTeam: teamIndex,
+			stopped: false,
+			standings: rankStandings(standings)
+		});
 	}
 
 	// Trace au lieu `grand_prix` et révision : verdict du serveur (non bloquant)
@@ -886,28 +929,50 @@ export async function answerQuestion(
 
 	const missed = missedGameQuestion(input.position, instance, answer, verdict);
 
-	const nextPosition = Number(result.next_position);
-	const after: RaceRow = finished ? { ...race, status: 'finished', winner_team: teamIndex } : race;
 	return {
 		outcome: 'recorded',
 		isCorrect: verdict.isCorrect,
 		missed,
 		stumbledUntil: typeof result.stumbled_until === 'string' ? result.stumbled_until : null,
-		next: finished ? null : await publicQuestionAt(service, race, nextPosition),
+		next: finished ? null : nextQuestion(raceId, result),
 		finished,
-		summary: finished ? await summaryOf(service, after, userId) : null
+		summary: finished
+			? summaryFrom(
+					standings,
+					{ winner_team: teamIndex },
+					{
+						team_index: teamIndex,
+						correct_count: Number(result.correct_count),
+						wrong_count: Number(result.wrong_count)
+					}
+				)
+			: null
 	};
 }
 
-async function summaryOf(service: Db, race: RaceRow, userId: string): Promise<RiderSummary> {
-	const { data: rider } = await service
-		.from('grand_prix_riders')
-		.select('team_index, correct_count, wrong_count')
-		.eq('race_id', race.id)
-		.eq('student_id', userId)
-		.single();
-	if (!rider) throw new GrandPrixError(500, UNAVAILABLE);
-	return riderSummary(service, race, rider);
+/** Classement joint par `grand_prix_answer` à la réponse qui franchit la ligne */
+function finishStandings(result: FunctionResult): RaceStanding[] {
+	const parsed = finishStandingsSchema.safeParse(result.standings);
+	if (!parsed.success) {
+		logger.error('[grand-prix] Classement de fin illisible');
+		throw new GrandPrixError(500, UNAVAILABLE);
+	}
+	return parsed.data.map((t) => ({
+		teamIndex: t.team_index,
+		strides: t.strides,
+		finishLine: t.finish_line
+	}));
+}
+
+/** Question suivante jointe par `grand_prix_answer`, sans sa graine (D18) */
+function nextQuestion(raceId: string, result: FunctionResult): PublicQuestion {
+	const position = Number(result.next_position);
+	const instance = storedInstanceWithoutSeed(result.next_instance);
+	if (!instance) {
+		logger.error('[grand-prix] Question illisible :', { raceId, position });
+		throw new GrandPrixError(500, UNAVAILABLE);
+	}
+	return toPublicQuestion(instance, { position, delaySeconds: 0 });
 }
 
 // ============================================================================
