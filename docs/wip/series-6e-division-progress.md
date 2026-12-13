@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, lot écrit et poussé._
+_Mis à jour le 2026-12-13, écritures en prod faites, migration de rangement écrite._
 
-- **État** : phases 0 validées ; 13 modèles neufs et erreurs prévues de 8 publiés écrits, specs vertes, branche
-  poussée · **Prochaine action** : après les deux écritures de David, migration de rangement des 13 brouillons ·
-  **En attente de David** : `create-questions --publier` et `update-published-questions --lot division-erreurs-6
---publier` (chemins absolus du worktree) · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
-  branche** : `../ubumaths-wt-series-6e-division`, `feat/series-6e-division`.
+- **État** : 13 brouillons créés en prod (ids commités), erreurs prévues des 8 publiés écrites en prod ; migration
+  `20261213203132_questions_6e_series_division_rangement_tags.sql` commitée, test vert avec, rouge sans ·
+  **Prochaine action** : audit, PR, merge, puis `db:migrate` par David · **En attente de David** : `db:migrate`,
+  relecture `/dev/modeles?noeud=6&statut=draft`, publication · **Pièges en cours** : 0 chapitre de classe lié ·
+  **Worktree / branche** : `../ubumaths-wt-series-6e-division`, `feat/series-6e-division`.
 
 ---
 
@@ -199,3 +199,14 @@ une seule moitié, zéro oublié, quotient tronqué, reste après la virgule ; m
 - Vérifié : `question:specs` 8/8 importables, sans avertissement ; seuls `expectedErrors` et `testSpecs` changent
   (contrôle par script) ; le générateur vérifie qu'aucune erreur ne tombe sur la bonne réponse de sa spec ;
   simulation : 8 cibles, les 56 specs neuves rouges sur la prod, vertes sur le fichier.
+
+## Écritures en prod et rangement (2026-12-13)
+
+- `create-questions --publier` lancé par David : 13 brouillons (0842eebd, 7048083d, 9d8abf2a, f94749ab, a077fd29,
+  595b954a, 1f76360a, c98c7039, 37e0a7f4, 33ea5b73, 65422e1d, 62178135, 521c3ec8), ids écrits et commités ;
+  vérifié en prod : brouillons, `grades ['6']`, sans nœud.
+- `update-published-questions --lot division-erreurs-6 --publier` lancé par David : 8 modifiés ; vérifié en prod :
+  toujours publiés, specs 16/17/18/31/5/28/14/19.
+- `migration-rangement.ts` → `20261213203132_questions_6e_series_division_rangement_tags.sql` + fixture ; test
+  `migrations-rangement-tags` vert avec, **rouge sans** (5 échecs ; fichier écarté puis remis depuis une copie,
+  diff vide). Question d'accès : personne ne lit de contenu neuf (brouillons, aucune policy).

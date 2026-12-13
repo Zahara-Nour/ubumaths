@@ -4,12 +4,12 @@
 
 _Mis à jour le 2026-12-13, après #4025._
 
-- **État** : lot mergé (#4025) : 14 neufs à créer en brouillon, 18 publiés à mettre à jour · **Prochaine action** :
-  après les deux écritures de David, ouvrir un worktree `series-seconde-information-rangement`, commiter les ids des
-  brouillons, migration de rangement, puis relecture dans `/dev/modeles` · **En attente de David** : les deux
-  écritures en prod (commandes en fin de journal) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
-  classe ; `create-questions --publier` écrit les ids dans les fichiers du dépôt principal : les reporter sur une
-  branche · **Worktree / branche** : `../ubumaths-wt-series-seconde-information-rangement`, `data/series-seconde-information-rangement`.
+- **État** : 14 brouillons créés en prod (ids commités sur la branche), 18 publiés mis à jour (erreurs prévues vérifiées
+  en prod) ; migration de rangement écrite (test rouge sans, vert avec) · **Prochaine action** : `security-auditor`,
+  PR de la migration, merge, `db:migrate` par David, relecture dans `/dev/modeles?noeud=2&statut=draft` ·
+  **En attente de David** : rien pour l'instant · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
+  classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-information-rangement`,
+  `data/series-seconde-information-rangement`.
 
 ---
 
@@ -202,3 +202,7 @@ Préparation : ses modèles du collège retenus ont déjà leurs erreurs prévue
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-information-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-seconde-information-rangement/scripts/questions/2-series-information --publier
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-information-rangement/scripts/update-published-questions.ts --lot series-2de-information --publier
 ```
+
+- 2026-12-13 : David a créé les 14 brouillons (create-questions) et mis à jour les 18 publiés (18 modifiés, relus
+  conformes ; `expectedErrors` présents sur les 18 en prod). Ids commités sur la branche de rangement ; migration
+  `20261213202221_questions_2de_information_rangement_tags.sql` : test 600 verts avec, 5 échecs sans.
