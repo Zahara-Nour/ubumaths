@@ -72,7 +72,7 @@ _Mis à jour le 2026-12-10 : la multivue (2) est livrée (#3846), chantier `mult
 - Avant tout code : **maquette complète** (tous les écrans, jouable, sans réseau), demandée par David.
 - Maquette publiée le 2026-12-10 : https://claude.ai/artifact/XC24FVrjSXRivAUMYJrkCT (lancement, écuries, course, photo-finish, podium ; téléphone d'un élève jouable). Source : un seul fichier HTML, hors dépôt.
 
-**11. Le Boss : toute la classe contre un monstre.** Proposée le 2026-12-10, après la livraison du Grand Prix ; retenue par David le 2026-12-13 → chantier `boss` (`docs/wip/boss-progress.md`, worktree `../ubumaths-wt-boss`).
+**11. Le Boss : toute la classe contre un monstre.** Proposée le 2026-12-10, après la livraison du Grand Prix ; retenue par David le 2026-12-13 → chantier `boss`, clos le 2026-12-13 ([boss-progress.md](../archive/boss-progress.md)).
 
 ### Gardées pour plus tard, sans priorité
 

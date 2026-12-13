@@ -1,6 +1,6 @@
 """Erreurs prévues de 18 modèles publiés repris dans les séries de la Convexité (Tle spé).
 
-Phase 0 validée par David le 2026-12-13 (docs/wip/series-tspe-convexite-progress.md) : trois vraies
+Phase 0 validée par David le 2026-12-13 (docs/archive/wip/series-tspe-convexite-progress.md) : trois vraies
 erreurs d'élèves par case sans erreur (une ou deux là où il n'y en a pas trois de réelles), sur toutes
 les variations, et une spec `incorrect` par erreur. Rien d'autre ne change.
 

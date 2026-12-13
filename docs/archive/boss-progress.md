@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4012._
+_Mis à jour le 2026-12-13, après #4018. Chantier CLOS._
 
-- **État** : PR 1 (#3982), PR 2 (#3989, base, en prod), PR 3 (#4002, serveur) et PR 4 (#4012, écrans : carte « Bataille contre le Czar » dans « Lancer » et le panier, tableau `/dashboard/teacher/czar/[id]`, élève `/czar`, tuile au tableau de bord élève) mergées. Rien en prod côté code tant que `deploy:prod` n'est pas demandé.
-- **Prochaine action** : PR 5 (effacement nocturne des batailles, comme le Grand Prix ; spec `e2e/verifs/czar.spec.ts` pour la tâche de nuit, sur le modèle de `grand-prix.spec.ts`). Nouveau worktree `../ubumaths-wt-boss-nuit`, phase 0 en français validée par David avant le code.
-- **En attente de David** : rien.
-- **Pièges** : les composants ne lisent jamais `var(--cz-*)` (garde `block-css-vars`) : classes `.cz-ice`, `.cz-gold`, `.cz-ink`… de `czar.css` ; vérification locale faite par un script Playwright (prof + eleve04/eleve09, classe « 2DE 3 », série « Somme ou produit ? ») ; ne jamais montrer les traces `czar` comme un bilan de bataille par élève.
-- **Worktree / branche** : aucun (celui de la PR 4 est retiré).
+- **État** : PR 1 à 5 mergées (#3982, #3989, #4002, #4012, #4018) ; migrations en prod (`20261213113628`, `20261213172204` jouée le 2026-12-13 après #4018). Côté code, rien en prod tant que `deploy:prod` n'est pas demandé par David.
+- **Doc qui fait foi** : [bataille-czar.md](../systeme/bataille-czar.md), ADR 0056.
+- **Pièges durables** : composants sans `var(--cz-*)` (garde `block-css-vars`) ; jamais les traces `czar` comme un bilan de bataille par élève ; spec de nuit `e2e/verifs/czar.spec.ts` = classe « Czar verifs », eleve26/27, verrou `eleves-26-27`.
+- **Non vérifié** : la fonction en prod n'a pas été relue (MCP Supabase sans jeton) ; seul `migration list --linked` la donne appliquée. Le bilan de la première nuit (`/dashboard/admin/cron`, run `cleanup_all`, `czar_success`) le confirmera.
 
 ## L'idée (proposée à David le 2026-12-10, retenue le 2026-12-13)
 
@@ -193,3 +192,25 @@ Worktree `../ubumaths-wt-boss-ecrans`, branche `feat/boss-ecrans`. Écrans calqu
 - Vérifié à l'écran : bataille jouée en local de bout en bout par un script Playwright (prof + eleve04/eleve09, classe « 2DE 3 ») : fenêtre, attente (2 boucliers), 3-2-1, bataille, réponse fausse (correction), furieux, arrêt → défaite, questions difficiles, victoire, bilans élève, Grand Prix refusé avec lien ; seule erreur de console : le 409 attendu. Tuile élève vue par `pnpm voir` (sous-titre raccourci à « Rejoindre » : il passait sur deux lignes).
 - Pour la PR 5 : spec `e2e/verifs/czar.spec.ts` pour la tâche de nuit (comme `grand-prix.spec.ts`), effacement nocturne.
 - Revues : sécurité (Opus) — aucun bloquant ; durci : `openGameOf` exige un vrai UUID. Code (Opus) — corrigés : durée de victoire relue sur l'heure du serveur (horloge du PC projeté), « déjà signalée » sous la correction cache le bouton, double envoi qui reprend l'attente, confirmation d'arrêt effacée à la fin, annonces du lecteur d'écran toujours relues ; défaite dite « Le Czar a tenu bon » (un arrêt par le prof n'est pas un sablier vide).
+
+## Phase 0 de la PR 5 — effacement nocturne, spec de nuit (validée le 2026-12-13)
+
+Validée par David le 2026-12-13 (« tes recos ? » puis « oui »).
+
+- **5e étape de `run_cleanup_all()`** (pg_cron `cleanup-all`, 2 h UTC), pas de nouveau cron : `purge_czar_battles()`, SECURITY DEFINER, serveur seul.
+- **Effacée** : bataille FINIE depuis plus de 2 h (victoire, sablier, arrêt) ; bataille JAMAIS finie créée depuis plus de 4 h (attente oubliée, sablier vide jamais constaté). Combattants, questions, signalements partent par cascade. **Gardée** : le reste. **Traces** (`skill_attempts` au lieu `czar`) toujours gardées.
+- **Échec** de l'effacement → run « failed » avec son message, les autres étapes tournent (comme le Grand Prix).
+- **Question d'accès en miroir** : à partir de la nuit qui suit, le prof ne lit plus son tableau ni les questions difficiles, l'élève plus son bilan ; personne ne gagne d'accès (ADR 0056 point 11).
+- **Livraison** : migration traitée comme destructive → arrêt avant `db:migrate`, go de David.
+- **Spec de nuit** `e2e/verifs/czar.spec.ts` (modèle `grand-prix.spec.ts`) : bataille entière (Mes séries, 2 élèves au téléphone, départ, erreur, signalement, victoire, questions difficiles, bilan), arrêt → « Le Czar a tenu bon », lancement depuis le panier. Décor : classe « Czar verifs », eleve26/eleve27, verrou `eleves-26-27`.
+- **Doc** : `docs/systeme/bataille-czar.md`, tâches de nuit (`base-de-donnees.md`, `rgpd.md`).
+- **Revue** : `code-reviewer` + `security-auditor` (Opus).
+
+## PR 5 — effacement nocturne, spec de nuit (2026-12-13)
+
+- Migration `20261213172204_czar_effacement_nocturne.sql` : `purge_czar_battles()` (service_role seul) ; étape 5 de `run_cleanup_all()` ; run « failed » si elle échoue (messages Grand Prix et Czar joints par « ; »). Rollback en commentaire.
+- `tests/integration/czar-effacement.test.ts` : rouge avant la migration (fonction absente), vert après ; refus élève, prof, anon ; seuils 2 h / 4 h ; cascade (combattants, questions, signalements) ; traces gardées ; échec visible. `grand-prix-effacement` et `rpc-lot2-maintenance-prof` toujours verts.
+- `e2e/verifs/czar.spec.ts` : victoire de bout en bout, arrêt par le prof, panier + abandon ; vert sur ordi-chrome, ordi-firefox, android. Captures vues (victoire au tableau, bilan élève).
+- `lib/server/czar/` ajouté à `ALLOWED_SERVICE_ROLE_PATHS` (avertissement de dev à chaque appel depuis la PR 3).
+- Doc : `bataille-czar.md` § Effacement nocturne, `base-de-donnees.md`, `grand-prix.md`, `serveur.md`, `auth.md`. `rgpd.md` ne cite pas le Grand Prix non plus : inchangé.
+- Revues (Opus) : sécurité — aucun bloquant (ajouté : refus anon testé) ; code — aucun bloquant (corrigé : contextes du navigateur fermés en fin de test).

@@ -4,6 +4,9 @@ couvre:
   - tests/integration/czar-base.test.ts
   - tests/integration/czar-serveur.test.ts
   - tests/integration/czar-parcours.test.ts
+  - supabase/migrations/20261213172204_czar_effacement_nocturne.sql
+  - tests/integration/czar-effacement.test.ts
+  - e2e/verifs/czar.spec.ts
   - 'src/lib/czar/**'
   - 'src/lib/server/czar/**'
   - src/lib/server/validation/czar.ts
@@ -17,15 +20,15 @@ verifie: 2026-12-13
 # La Bataille contre le Czar — toute la classe contre un monstre
 
 Septième forme de série ([ADR 0056](../adr/0056-bataille-contre-le-czar-septieme-forme-de-serie.md)),
-chantier `boss` (journal : `docs/wip/boss-progress.md`). Le prof lance la bataille en classe ;
+chantier `boss`, clos le 2026-12-13 (journal : [boss-progress.md](../archive/boss-progress.md)). Le prof lance la bataille en classe ;
 ses élèves la rejoignent par un code ; le Czar Alexis, projeté au tableau, a des points de vie (PV)
 = élèves inscrits au départ × longueur (courte 3, normale 5, longue 8). Chaque bonne réponse lui
 retire 1 PV, une erreur ne lui en rend aucun (l'élève voit la correction et attend 3 s). La classe
 gagne si le Czar tombe à 0 avant la fin du sablier (5, 8 ou 12 min) ; sinon, défaite, et le
 tableau montre ce qui manquait. Chacun va à son rythme : mêmes questions, même ordre.
 
-**État** : base (PR 2), serveur (PR 3) et écrans (PR 4) livrés ; effacement nocturne et
-vérifications à l'écran de la tâche de nuit (PR 5) à venir.
+**État** : base (PR 2), serveur (PR 3), écrans (PR 4), effacement nocturne et vérifications à
+l'écran de la tâche de nuit (PR 5) livrés.
 
 ## La base
 
@@ -107,8 +110,27 @@ lien vers l'autre jeu ouvert) ; canal : `src/lib/czar/czar-channel.ts` (payloads
 jamais annoncée** (décision de David du 2026-12-13). La fin au sablier vide est annoncée par la
 relecture ou la réponse qui la constate ; un écran compte aussi le temps et relit à `endsAt` + 2 s.
 
+## Effacement nocturne
+
+`purge_czar_battles()` (migration `20261213172204_czar_effacement_nocturne.sql`, phase 0 validée
+par David le 2026-12-13) efface les batailles **finies depuis plus de 2 h** (victoire, sablier
+vide, arrêt) et les batailles **jamais finies** (attente ou en cours) **créées depuis plus de
+4 h** : mêmes délais que le Grand Prix. Combattants, questions (réussite par question comprise) et
+signalements partent par cascade. Restent les traces (`skill_attempts` au lieu `czar`, sans lien
+vers la bataille) et les rapports de bug des signalements. Réservée à `service_role`.
+
+C'est l'étape 5 de `run_cleanup_all()` (pg_cron `cleanup-all`, 2 h UTC), après celle du Grand
+Prix ([grand-prix.md § Effacement nocturne](grand-prix.md#effacement-nocturne) : délais réels,
+règle des étapes). Si elle échoue, le run est noté **`failed`** (`error_message` « Czar cleanup
+failed: … ») ; les autres étapes tournent quand même. Métadonnées : `czar_battles_deleted`,
+`czar_success`. Dès la nuit qui suit, le prof ne lit plus le tableau ni les questions difficiles,
+l'élève plus son bilan : écrans « introuvable », comme après « Abandonner ».
+
 ## Tests
 
 `tests/integration/czar-base.test.ts` (droits, canal), `czar-serveur.test.ts` (fonctions SQL),
 `czar-parcours.test.ts` (module serveur de bout en bout, une seule partie par classe dans les deux
-sens, double envoi simultané, sablier vide) ; unitaires `src/lib/server/czar/__tests__/`.
+sens, double envoi simultané, sablier vide), `czar-effacement.test.ts` (effacement nocturne) ;
+unitaires `src/lib/server/czar/__tests__/`. À l'écran, chaque nuit : `e2e/verifs/czar.spec.ts`
+(bataille entière jusqu'à la victoire, arrêt par le prof, lancement depuis le panier puis abandon ;
+classe « Czar verifs », eleve26 et eleve27, verrou `eleves-26-27`).
