@@ -137,3 +137,5 @@ partie 2 → C4, M5, M6, M7, A1.
 - 2026-12-13 : 15 brouillons créés en prod par David (A1 `de54d03a` … P3 `3482fda5`, ids dans les fichiers).
   Migration de rangement générée (3-022, 3-059, 3-060 → « calcul de longueurs » ; 3-055 → « réciproque ») ;
   `migrations-rangement-tags.test.ts` vert avec (545 passés), rouge sans (5 échecs).
+- 2026-12-13 : `security-auditor` : rien de bloquant (corps identique à la migration sœur des décimaux de 6e, additive,
+  aucun accès élargi, `updated_at` préservé). Non bloquant : `migration list --linked` avant `db:migrate`.
