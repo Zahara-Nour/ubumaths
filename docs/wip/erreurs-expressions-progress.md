@@ -161,6 +161,10 @@ Comportements communs proposés (reprise des décisions du § 2) :
 
 ## Historique
 
+- **2026-12-13** — Demande de David, à côté de la phase 0 : (1) `/series-chapitre` dit en toutes lettres de
+  mettre des erreurs prévues sur les modèles neufs et de compléter les modèles publiés repris ; (2)
+  `checkTemplate` avertit d'une case qui pourrait porter une erreur prévue et n'en a aucune (une ligne par
+  modèle, verdict inchangé). Constat : 597 modèles sur 3517 en portent. Livré avec le script du relevé.
 - **2026-12-13** — David écarte la famille « deux nombres échangés » : 7 familles. Les 4 questions du § 6 restent sans réponse.
 - **2026-12-13** — Worktree créé ; relevé des erreurs prévues (§ 4), familles (§ 5), questions (§ 6).
 - **2026-12-13** — Lot 1 ajouté : outil de lecture des erreurs dans les traces (idée de David, « oui »).

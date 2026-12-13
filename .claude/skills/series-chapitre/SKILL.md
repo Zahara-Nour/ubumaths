@@ -121,6 +121,8 @@ cette section (ou en a deux). `niveauxPreparation` ne vaut que pour ces séries.
   sous-notions du chapitre, et ceux des années antérieures qui couvrent les mêmes notions.
 - Un tableau dans le journal : série → modèles existants (titre + 8 premiers caractères de l'id) → ce
   qui manque. Gabarit : « Inventaire des modèles existants » du journal modèle.
+- Noter dans le tableau les modèles retenus **sans erreur prévue** (`pnpm question:specs --template <uuid>`
+  l'avertit) : ils seront complétés dans le lot (§ 4).
 - Il manque en général les **Cours** et **toutes les Méthodes**. Les Applications sont souvent couvertes.
 - **Modèles du chapitre rangés sous un chapitre antérieur** (Exponentielle, 2026-12-12 : 10 modèles
   d'exponentielle laissés sous la Dérivation, absents de ses séries) : les relever dans l'inventaire et proposer
@@ -150,6 +152,17 @@ Phase 0 du lot : une ligne par modèle (ce qu'il demande, forme, **un point**), 
 section « Lot des modèles : phase 0 » du journal modèle. Ensuite, la démarche d'`idees-rubrique` § 2 bis
 à 5 : gros lot, simulation, essai en base locale, brouillons créés en prod par David (**chemin absolu du
 worktree** dans `--dir`), migration de rangement, relecture dans `/dev/modeles`, publication par David.
+
+**Erreurs prévues, sur chaque modèle de la série** (David, 2026-12-13) :
+
+- **Modèle neuf** : trois erreurs prévues par case (jusqu'à cinq), de vraies erreurs d'élèves, avec leur message
+  ([couvrir-un-niveau.md](../../../docs/pratiques/couvrir-un-niveau.md) § 5). Les annoncer dans la phase 0 du lot.
+- **Modèle publié repris dans une série** et qui n'en a pas : le compléter dans le même lot
+  (`export-question-templates.ts`, puis `update-published-questions.ts` lancé par David), en le disant dans la
+  phase 0. Les relever dès l'inventaire (§ 2).
+- `pnpm question:specs` le dit : « Avertissement : aucune erreur prévue : variation 1 (case 1)… ». Le lot part
+  sans cet avertissement, ou le journal dit pour chaque modèle pourquoi il reste (case où aucune erreur d'élève
+  ne se prévoit).
 
 Pièges propres à ces modèles :
 
