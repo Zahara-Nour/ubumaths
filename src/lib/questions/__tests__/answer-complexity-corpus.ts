@@ -122,6 +122,9 @@ function answersOf(template: QuestionTemplate): string[] {
  * - programme Python (```python-a-ecrire) : jugé dans le navigateur, son verdict est lu avant
  *   la garde (`pythonAnswerVerdict`) ; une fonction de cinq lignes dépasse 80 caractères (lot 1
  *   des programmes de la 2de).
+ * - formule de tableur (```tableur) : recalculée par le calculateur du bloc avant la garde
+ *   (`isTableurAnswerCorrect`) ; l'attendu est le JSON de la feuille, en-têtes compris, qui
+ *   dépasse 150 caractères dès quatre colonnes (premier modèle : idees-6e-informatique).
  * - motif à continuer (```motif) : grille fine de l'élève, `0`/`1`, jugée par
  *   `isMotifAnswerCorrect` ; une étape de 4 colonnes de carrés d'allumettes dans sa grille
  *   (13 × 13 places) dépasse 180 caractères (chantier motifs-construire).
@@ -145,13 +148,14 @@ function isJudgedBeforeGuard(
 	);
 }
 
-/** Case programme (tortue, calcul, robot, Python) : jugée par son interpréteur, avant la garde */
+/** Case programme (tortue, calcul, robot, Python, tableur) : jugée par son interpréteur, avant la garde */
 function isProgramBlank(blank: { construire?: string }): boolean {
 	return (
 		blank.construire === 'tortue' ||
 		blank.construire === 'calcul' ||
 		blank.construire === 'robot' ||
-		blank.construire === 'python'
+		blank.construire === 'python' ||
+		blank.construire === 'tableur'
 	);
 }
 

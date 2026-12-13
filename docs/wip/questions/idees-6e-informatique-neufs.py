@@ -385,14 +385,16 @@ F1_V4 = variation(
     'de la case où il se trouve.\n\n' + selon('p', [code_couleurs(s) for s in SC_F1V4]) + '\n\n'
     + robot_couleurs(SC_F1V4) + '\n\n'
     + '\n\n'.join(f'{ORDINAUX[k].capitalize()} couleur notée :\n\n' + LISTE_COULEURS for k in range(3)),
-    [var('p', f'0..{len(SC_F1V4) - 1}')],
+    [var('p', f'0..{len(SC_F1V4) - 1}')]
+    + [var(f'j{k + 1}', selon('p', [str(COULEURS.index(s['notes'][k]['teintes'][0])) for s in SC_F1V4]))
+       for k in range(3)],
     [selon('p', ['Les arrêts du robot : ' + ' ; '.join(mots_case(n['juste']) for n in s['notes']) + '.'
                  for s in SC_F1V4]),
      selon('p', ['Il note **' + '**, **'.join(NOMS_COULEURS[COULEURS.index(n['teintes'][0])] for n in s['notes'])
                  + '**.' for s in SC_F1V4])],
     'Déplace ton doigt d\'une case par flèche ; à chaque « note la couleur », lis la couleur sous ton doigt.',
     blanks=[choix_case(
-        selon('p', [str(COULEURS.index(s['notes'][k]['teintes'][0])) for s in SC_F1V4]),
+        '{{j' + str(k + 1) + '}}',
         [(selon('p', [str(COULEURS.index(s['notes'][k]['teintes'][1])) for s in SC_F1V4]),
           'C\'est la couleur de la case d\'avant : tu as oublié une flèche.', 'Une flèche oubliée'),
          (selon('p', [str(COULEURS.index(s['notes'][k]['teintes'][2])) for s in SC_F1V4]),
@@ -543,7 +545,7 @@ def f2_variation(n):
         'Sur le quadrillage, $20$ pas = $1$ carreau.\n\n' + selon('p', [programme(s) for s in sc])
         + '\n\nQuel tracé le lutin dessine-t-il ?\n\n' + selon('p', [figure_traces(s) for s in sc])
         + '\n\n```choix\nmelanger: non\n- le tracé A\n- le tracé B\n- le tracé C\n- le tracé D\n```',
-        [var('p', f'0..{len(sc) - 1}')],
+        [var('p', f'0..{len(sc) - 1}'), var('j', selon('p', [str(place_de(s, 0)) for s in sc]))],
         ['« tourner ↻ » fait tourner le lutin vers sa droite, comme les aiguilles d\'une montre ; '
          '« tourner ↺ », vers sa gauche. $20$ pas = $1$ carreau.',
          selon('p', ['Le lutin trace ' + ', '.join(
@@ -551,7 +553,7 @@ def f2_variation(n):
              + ', en tournant ' + ', '.join('à droite' if v_ == 1 else 'à gauche' for v_ in s['virages'])
              + ' : c\'est **le tracé ' + LETTRES[place_de(s, 0)] + '**.' for s in sc])],
         'Suis le programme ligne par ligne avec ton doigt, en partant du point rouge vers la droite.',
-        blanks=[choix_case(selon('p', [str(place_de(s, 0)) for s in sc]), [
+        blanks=[choix_case('{{j}}', [
             (selon('p', [str(place_de(s, 1)) for s in sc]),
              'Le lutin tourne dans l\'autre sens : ↻ tourne comme les aiguilles d\'une montre, ↺ dans l\'autre sens.',
              'Virages inversés'),

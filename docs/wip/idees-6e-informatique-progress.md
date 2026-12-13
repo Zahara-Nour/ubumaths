@@ -57,3 +57,10 @@ Question d'accès de la migration : personne ne gagne d'accès, on range des mod
   une copie par variation ajoutée (16), `pnpm voir --chrome` : 0 erreur de console, rendus relus (boucle du
   robot sur cases colorées, programmes Scratch dans un choix, couloir en escalier, tableur à deux
   cellules) ; F2 corrigé (nom des points de départ masqué, lettres alignées). Copies locales supprimées (21).
+- 2026-12-13 : #3931, CI rouge (shard serveur 1) sur deux tests du corpus : (1) liste blanche
+  (`student-answer-safety.render`) : une réponse attendue écrite en chaîne `{{if:p==…}}` → les indices des
+  cases choix passent par des variables (`j`, `j1` à `j3`), comme dans les autres modèles ; (2) garde de
+  complexité (`answer-complexity-corpus`) : l'attendu d'une case tableur (JSON de la feuille, 157
+  caractères) mesuré alors qu'en prod il est jugé avant la garde (`answer-validator.ts`, construire
+  `tableur` avant `isAnswerTooComplex`, et case de type texte) → `tableur` ajouté aux cases exemptées du
+  test, comme le robot (premier modèle de tableur du corpus).

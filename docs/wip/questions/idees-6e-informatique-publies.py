@@ -126,7 +126,7 @@ A8_V4 = variation(
     + selon('p', [f'{s["depart"][0]}, {s["depart"][1]}, {s["sens"]}' for s in SC_V4]) + '\ncouleurs: '
     + selon('p', [couleurs_v4(s) for s in SC_V4]) + '\n```\n\nSur quelle case s\'arrête-t-il ?\n\n'
     '```choix\nmelanger: non\n- ' + '\n- '.join(NOMS) + '\n```',
-    [var('p', f'0..{len(SC_V4) - 1}')],
+    [var('p', f'0..{len(SC_V4) - 1}'), var('j', selon('p', [str(s['ordre'].index(0)) for s in SC_V4]))],
     [selon('p', [f'Un passage dans la boucle : le robot avance de ${s["a"]}$ case{"s" if s["a"] > 1 else ""}, '
                  f'puis pivote à {s["cote"]}. Il fait ce passage ${s["r"]}$ fois.' for s in SC_V4]),
      selon('p', ['Il s\'arrête ' + mots_case(s['candidats'][0]) + ' : **' + NOMS[s['ordre'].index(0)] + '**.'
@@ -134,7 +134,7 @@ A8_V4 = variation(
      '**Pièges.** Les autres cases colorées : la boucle faite une seule fois, une fois de trop, ou les pivots '
      'pris dans l\'autre sens.'],
     'Fais la boucle avec ton doigt, un passage après l\'autre, en comptant les passages.',
-    blanks=[{'expectedAnswer': selon('p', [str(s['ordre'].index(0)) for s in SC_V4])}],
+    blanks=[{'expectedAnswer': '{{j}}'}],
 )
 SPECS_A8 = []
 for i in (0, 1):
