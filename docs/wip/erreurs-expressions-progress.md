@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, relevé fait, aucune PR._
+_Mis à jour le 2026-12-13, PR 1 ouverte (relevé + avertissement)._
 
-- **État** : worktree créé, **relevé des erreurs prévues fait** (§ 4), familles proposées (§ 5), **phase 0 en attente de la réponse de David** (§ 6) · **Prochaine action** : à sa réponse, écrire les comportements retenus puis les tests rouges ; lot 1 (outil de lecture des traces) d'abord · **En attente de David** : les 4 questions du § 6 · **Pièges en cours** : rien n'est codé avant sa réponse ; une question sans réponse n'est pas tranchée ; les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; règle de `type-erreur` : on ne devine jamais entre deux · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions` · `feat/erreurs-expressions`
+- **État** : relevé des erreurs prévues fait (§ 4), **7 familles** proposées (§ 5, « deux nombres échangés » écartée par David), **phase 0 en attente de David** (§ 6). PR 1 ouverte à côté : script du relevé + avertissement « aucune erreur prévue » de `checkTemplate` + consigne dans `/series-chapitre` (demande de David) · **Prochaine action** : merger la PR 1 à CI verte ; puis, à la réponse de David, comportements retenus et tests rouges, lot 1 (outil de lecture des traces) d'abord · **En attente de David** : les 4 questions du § 6 (familles d'abord, phrase qui nomme ou non le terme, partout ou non, forme de l'outil du lot 1) · **Pièges en cours** : rien du moteur n'est codé avant sa réponse ; une question sans réponse n'est pas tranchée ; les familles se lisent sur la relation attendu ↔ réponse, sans lire la consigne ; on ne devine jamais entre deux · **Worktree / branche** : `../ubumaths-wt-erreurs-expressions` · `feat/erreurs-expressions` (retirés au merge de la PR 1 : en recréer un pour la suite)
 
 ## Origine
 
