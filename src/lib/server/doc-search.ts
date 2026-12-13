@@ -75,7 +75,7 @@ function fold(text: string): FoldedText {
 }
 
 function foldPlain(text: string): string {
-	return fold(text).folded;
+	return fold(text.replace(/\s+/g, ' ')).folded;
 }
 
 /** Une ligne de markdown en texte lisible : liens, gras, code, titres, citations, tableaux. */
@@ -109,7 +109,7 @@ function paragraphs(content: string): string[] {
 	let inCode = false;
 	const flush = () => {
 		// Gras ou italique coupé par un retour à la ligne : refermé une fois les lignes jointes
-		if (current.length > 0) result.push(plainEmphasis(current.join(' ')));
+		if (current.length > 0) result.push(plainEmphasis(current.join(' ')).replace(/\s+/g, ' '));
 		current = [];
 	};
 	for (const raw of body.split('\n')) {
@@ -153,10 +153,8 @@ function countHits(haystack: string, needle: string): number {
 /** La phrase de `paragraph` qui contient le texte trouvé (`start`, `end` : places dans l'original). */
 function excerptOf(paragraph: string, start: number, end: number): SearchExcerpt {
 	const head = paragraph.slice(0, start);
-	const sentenceStart = Math.max(
-		...[...head.matchAll(/[.!?;:]\s+/g)].map((m) => m.index + m[0].length),
-		0
-	);
+	let sentenceStart = 0;
+	for (const mark of head.matchAll(/[.!?;:]\s+/g)) sentenceStart = mark.index + mark[0].length;
 	const tail = paragraph.slice(end);
 	const stop = tail.search(/[.!?;](\s|$)/);
 	const sentenceEnd = stop === -1 ? paragraph.length : end + stop + 1;

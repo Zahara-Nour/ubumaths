@@ -122,6 +122,11 @@ describe('searchDocs : limites', () => {
 		expect(keys('2026-12-08')).toEqual([]);
 	});
 
+	it('espaces multiples ou insécables dans la recherche : comme une espace simple', () => {
+		expect(keys('calculatrice   formelle')).toEqual(['systeme/atelier.md']);
+		expect(keys('calculatrice\u00a0formelle')).toEqual(['systeme/atelier.md']);
+	});
+
 	it('texte vide ou blanc : aucun résultat', () => {
 		expect(searchDocs(DOCS, '   ')).toEqual({ results: [], total: 0 });
 	});
