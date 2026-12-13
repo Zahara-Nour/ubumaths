@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13 : maquette validée, rien de codé._
+_Mis à jour le 2026-12-13 : ADR 0056 sur `main`, rien de codé._
 
 - **État** : phase 0 tranchée par David le 2026-12-13 (§ Phase 0 ci-dessous, ses 8 réponses = mes recommandations). Rien de codé.
-- **Prochaine action** : réponses de David aux questions d'architecture et d'accès (§ Architecture, posées le 2026-12-13), puis ADR de la 7ᵉ forme sur `main` et découpage en PR.
-- **En attente de David** : fin forcée (« Arrêter la bataille »), tables à part ou partagées, question d'accès, signalement des questions.
-- **Pièges en cours** : aucun.
+- **Prochaine action** : validation par David du découpage en PR (§ Découpage proposé), puis PR 1 (extraction du code commun du Grand Prix).
+- **En attente de David** : découpage en PR (proposé le 2026-12-13).
+- **Pièges en cours** : le code du Grand Prix bouge encore (chantier `grand-prix-requetes`, #3977 mergée le 2026-12-13) : relire `src/lib/server/grand-prix/` sur `origin/main` juste avant l'extraction.
 - **Worktree / branche** : `../ubumaths-wt-boss` · `feat/boss`.
 
 ## L'idée (proposée à David le 2026-12-10, retenue le 2026-12-13)
@@ -48,3 +48,20 @@ Choix de la maquette à faire valider :
 - **Ouvert 3, fin forcée** : la maquette n'a qu'« Abandonner » (partie effacée). Faut-il un « Arrêter la bataille » (comme au Grand Prix), et alors, est-ce une défaite ?
 
 **Validé par David le 2026-12-13** (« je suis tes recos ») : maquette, attente sans noms de course (un bouclier par élève), nom provisoire « Bataille contre le Czar », adresse `chiph.re/czar`. Le point 3 (fin forcée) n'avait pas de recommandation : reposé avec les questions d'architecture.
+
+## Architecture et accès — tranchés par David le 2026-12-13
+
+Recommandations suivies (« Je suis tes recos »), consignées dans l'[ADR 0056](../adr/0056-bataille-contre-le-czar-septieme-forme-de-serie.md) (commit direct sur `main`) :
+
+1. **« Arrêter la bataille »** : comme un sablier vide (défaite si PV > 0), questions difficiles et bilans ; « Abandonner » efface sans bilan.
+2. **Tables à part** (option A) ; le code commun (tirage, correction) est extrait du Grand Prix, qui ne change pas.
+3. **Question d'accès** : élève = sa bataille (PV, temps) + son bilan, jamais les autres ; prof = qui a rejoint + réussite par question sans nom, pas les coups par élève ; personne d'autre. Effacement nocturne.
+4. **« Signaler cette question »** comme au Grand Prix : question sautée, ni coup ni erreur.
+
+## Découpage proposé (à valider)
+
+1. **Extraction** : tirage et correction des questions sortis de `src/lib/server/grand-prix/` vers un module commun ; Grand Prix inchangé, ses tests (unitaires + intégration) verts sans retouche.
+2. **Base** : tables de la bataille, droits (question d'accès ci-dessus), canal privé, fonctions serveur sous verrou (rejoindre, départ, répondre, arrêter, signaler).
+3. **Serveur** : routes lancer, rejoindre, répondre, arrêter, abandonner, signaler ; annonces sur le canal.
+4. **Écrans** : carte dans « Lancer » (série et panier), tableau projeté, page `/czar` de l'élève.
+5. **Effacement nocturne, doc système, vérifications à l'écran.**
