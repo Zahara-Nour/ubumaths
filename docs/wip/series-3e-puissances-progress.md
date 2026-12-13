@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3935._
+_Mis à jour le 2026-12-13, après #3938 et `db:migrate`._
 
-- **État** : lot des 18 modèles mergé (#3935), fichiers dans `scripts/questions/3-series-puissances/` · **Prochaine
-  action** : après la création des brouillons en prod, commiter les ids, générer la migration de rangement
-  (`migration-rangement.ts`), test rouge sans elle, `security-auditor`, PR · **En attente de David** : la commande
-  `create-questions --publier` (chemin absolu du worktree) · **Pièges en cours** : 0 chapitre de classe lié ·
-  **Worktree / branche** : `ubumaths-wt-series-3e-puissances`, `data/series-3e-puissances-rangement`.
+- **État** : 18 brouillons rangés, tagués, relecture validée (« je valide ») · **Prochaine action** : après la
+  publication, fichier des séries (§ 5 du skill) · **En attente de David** : `publier-lot --publier` ; adresse de relecture :
+  `/dev/modeles?noeud=3~ba60d71a-751d-42f2-96ab-ef3d1780351e&statut=draft` (branche « Nombres et calculs » de 3e :
+  les 18 seuls) · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
 
 ---
 
@@ -153,3 +152,13 @@ partie 2 → C8, C9, M4, M5, M6, M7, M8.
   sur un brouillon ; prendre `/dashboard/admin/questions/<id>/preview` avec `--compte admin`.
 - 2026-12-13 : #3935 mergée (lot des 18 modèles). Worktree de rangement ouvert sur `origin/main`
   (`data/series-3e-puissances-rangement`). Création des brouillons en prod demandée à David.
+- 2026-12-13 : 18 brouillons créés en prod par David (A1 `9fd3475d` … M8 `36de0e53`, ids dans les fichiers).
+  Migration de rangement générée (3-004 → « définition », 3-005 → « produit de puissances », 3-052 → « quotient de
+  puissances », 3-006 et 3-007 → « notation scientifique ») ; `migrations-rangement-tags.test.ts` vert avec (514
+  passés), rouge sans (5 échecs).
+- 2026-12-13 : `security-auditor` : rien de bloquant (corps identique aux migrations sœurs, additive, aucun accès élargi).
+- 2026-12-13 : #3938 mergée ; `migration list --linked` : seule `20261213003538` en attente ; `db:migrate` passé par
+  David. Vérifié en prod : 18 brouillons rangés et tagués (4 « définition » / 3-004, 4 « produit de puissances » /
+  3-005, 2 « quotient de puissances » / 3-052, 6 + 2 « notation scientifique » / 3-006, 3-007). Relecture demandée.
+- 2026-12-13 : relecture validée par David (« je valide »), aucun verdict en base. `publier-lot` en simulation : 18
+  brouillons passent le contrôle ; `garde-niveaux-tags` : aucun niveau manquant.
