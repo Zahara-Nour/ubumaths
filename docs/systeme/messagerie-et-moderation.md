@@ -318,8 +318,9 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   l'élève : évaluations, exercices, fiches, Python et exercices Blocs à faire, rangés en cinq sections
   (`late`, `thisWeek`, `later`, `noDeadline`, `doneRecently`). Une affectation d'exercice
   `public` n'y figure pas (elle n'ouvre rien, cf. [exercices.md](exercices.md)). Seules les fiches
-  données à l'élève **lui-même** y entrent : une distribution à la classe ouvre la fiche sans la
-  mettre dans « Mon travail » (ADR 0053, Q13). Une fiche est « faite » quand l'élève a positionné
+  et les exercices Blocs donnés à l'élève **lui-même** y entrent : une distribution ou une
+  affectation à la classe ouvre le contenu sans le mettre dans « Mon travail » (ADR 0053, Q13 ;
+  Blocs : mon-travail PR 4, `fetchBlocklyItems` ne lit que les affectations à son nom). Une fiche est « faite » quand l'élève a positionné
   tous les exercices de **sa** copie : version et déclinaison de son groupe
   (`fetchStudentCopies` de `journal-homework-worksheets.ts`,
   [ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md)). Les **travaux à faire du cahier
@@ -329,8 +330,11 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   après la séance ; carte `HomeworkItemCard` (texte rendu, classe, case `MyCheckbox` « Fait »,
   pas de lien vers la séance), coche par `POST /api/student/journal-homework/done`. Une fiche citée
   par la ligne (`citedWorksheets` de l'élément, `readStudentHomeworkWorksheets`) mène à la
-  distribution retenue, ou reste du texte avec « Pas encore ouverte par ton professeur » ; ligne qui
-  ne fait que citer → « fait » automatique, sans case ; ligne mixte → case et avancement
+  distribution retenue, ou reste du texte avec « Pas encore ouverte par ton professeur » ; de même
+  un exercice Blocs cité (`citedBlocks` de l'élément, `readStudentHomeworkBlocks` ; ouvert =
+  affecté à la classe de la ligne ou à l'élève, sinon « Pas encore ouvert par ton professeur ») ;
+  `HomeworkItemCard` y affiche le badge « Réussi » ou « k / n exercices Blocs réussis » ; ligne qui
+  ne fait que citer (fiches et exercices Blocs) → « fait » automatique, sans case ; ligne mixte → case et avancement
   (détail : [cours-et-chapitres.md](cours-et-chapitres.md)). Rien à voir avec les messages.
   Composants `src/lib/components/student-inbox/` ; appelée par
   `src/routes/(protected)/dashboard/+page.server.ts` et `dashboard/student/work/+page.server.ts`.
@@ -339,7 +343,7 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   n'avait que des personnes inventées (V106, retirée le 2026-11-28) ; le nœud `mention` affiche
   seulement les mentions déjà écrites.
 
-_Vérifié le 2026-12-12._
+_Vérifié le 2026-12-13._
 
 ## Invariants
 
