@@ -2,14 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3985 et l'essai local du fichier des séries._
+_Mis à jour le 2026-12-13, chantier clos._
 
-- **État** : modèles publiés, rangés, tagués ; erreurs prévues des 21 publiés en prod ; fichier des séries simulé
-  (16 prêtes) et essayé en local · **Prochaine action** : après l'écriture par David, vérifier en prod, commiter
-  le fichier avec ses ids, PR, merge, journal d'année, archivage · **En attente de David** : `creer-series-chapitre
---publier` (commande ci-dessous, § Fichier des séries) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-series-1spe-geometrie-reperee-fichier`,
-  `feat/series-1spe-geometrie-reperee-fichier`.
+- **État** : 16 séries écrites en prod par David, rattachées au modèle de chapitre (2 de Préparation, 0 série typée
+  sans notion ni partie, 0 chapitre de classe lié) ; fichier avec ses ids commité · **Prochaine action** : aucune ·
+  **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés au merge.
 
 ---
 
@@ -248,6 +245,13 @@ geometrie-reperee-erreurs-1spe --publier` (21 modifiés, relus conformes). Véri
   en fin de partie, 0 erreur de console. Piège : un `class_chapters` inséré à la main est caché aux élèves
   (`is_visible = false`), la page rend 500 ; `is_visible = true` en local.
 - **Commande pour David** : `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-geometrie-reperee-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-1spe-geometrie-reperee-fichier/scripts/series/chapitres/1_SPE-geometrie-reperee.json --publier`
+
+## Séries en prod (2026-12-13)
+
+- David a lancé `creer-series-chapitre --publier` : 16 enregistrées, 16 rattachées, 0 publication (aucun chapitre
+  de classe lié). Vérifié en prod : 16 rattachements, dont 2 en Préparation, 0 série typée sans notion ni partie.
+- Journal d'année : ch. 8 coché, ligne « Préparations à revoir » écrite ; tous les chapitres de 1re spé ont leurs
+  séries. Chantier clos, journal archivé.
 
 ## Historique
 
