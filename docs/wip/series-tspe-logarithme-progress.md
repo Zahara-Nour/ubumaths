@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après les écritures en prod du lot._
+_Mis à jour le 2026-12-13, après #4027._
 
-- **État** : 3 brouillons en prod (`4b5a3d83`, `9fb99c64`, `d4d4ddcc`), erreurs prévues des 6 publiés écrites et
-  vérifiées ; migration de rangement `20261213203029_…_rangement_tags.sql` générée, test vert avec, rouge sans
-  (4 échecs) · **Prochaine action** : `security-auditor`, PR de la migration, merge, puis `db:migrate` par David
-  (`migration list --linked` d'abord) ; relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` · **En attente de
-  David** : rien pour l'instant · **Pièges en cours** : messages sans exponentielle seule (`\exponentialE`) ·
-  **Worktree / branche** : `../ubumaths-wt-series-tspe-logarithme-rangement`, `data/series-tspe-logarithme-rangement`.
+- **État** : migration de rangement mergée (#4027 ; vert avec, rouge sans, `security-auditor` sans finding
+  bloquant), seule en attente en prod (`migration list --linked`) · **Prochaine action** : après `db:migrate`,
+  vérifier en prod les 3 brouillons rangés (croissances comparées, TSPE-443), puis relecture par David ;
+  ensuite publication (`publier-lot`), fichier des séries · **En attente de David** : `pnpm db:migrate` depuis le
+  dépôt principal, puis relecture dans `/dev/modeles?noeud=T_SPE&statut=draft` (`4b5a3d83`, `9fb99c64`,
+  `d4d4ddcc`) · **Pièges en cours** : messages sans exponentielle seule (`\exponentialE`) · **Worktree /
+  branche** : aucun (le prochain s'ouvre pour le fichier des séries).
 
 ---
 
@@ -155,3 +156,4 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tspe-logarithme-rangement/scr
 - 2026-12-13 : #4023 mergée (une fusion de `main` : conflit sur `update-published-questions.ts`, lots gardés) ; écritures en prod demandées à David.
 - 2026-12-13 : David a lancé les deux écritures (3 créés, 6 modifiés, vérifiés en prod) ; ids commités ; migration de
   rangement générée, test vert avec, rouge sans.
+- 2026-12-13 : #4027 mergée (migration de rangement) ; `db:migrate` demandé à David.
