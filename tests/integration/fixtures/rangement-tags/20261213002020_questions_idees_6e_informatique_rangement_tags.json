@@ -1,0 +1,34 @@
+{
+	"migration": "supabase/migrations/20261213002020_questions_idees_6e_informatique_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "4cdf6959-3c2c-4216-851f-0b20ca57572d",
+			"title": "Où arrive le robot ?",
+			"fichier": "f1-ou-arrive-le-robot.json",
+			"branche": "Algorithmique",
+			"notion": "Préalgorithmique",
+			"sousNotion": null,
+			"points": ["6-195"]
+		},
+		{
+			"id": "363058b7-2183-4ef4-9b59-7e1ad697f000",
+			"title": "Quel tracé fait le lutin ?",
+			"fichier": "f2-quel-trace-fait-le-lutin.json",
+			"branche": "Algorithmique",
+			"notion": "Préalgorithmique",
+			"sousNotion": null,
+			"points": ["6-195"]
+		},
+		{
+			"id": "54fd68a7-a2c2-4273-a649-951c7b7f72f2",
+			"title": "Écrire une formule simple dans un tableur",
+			"fichier": "f5-formule-simple-tableur.json",
+			"branche": "Algorithmique",
+			"notion": "Préalgorithmique",
+			"sousNotion": null,
+			"points": []
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
