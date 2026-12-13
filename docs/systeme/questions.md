@@ -37,7 +37,7 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/series/**'
   - 'src/routes/(public)/automaths/**'
   - 'src/lib/components/free-practice/**'
-verifie: 2026-12-10
+verifie: 2026-12-13
 ---
 
 # Questions, exercices de fiche, validation des réponses
@@ -349,7 +349,8 @@ _Vérifié le 2026-12-08._
   d'accent) ; lignes toutes à 0 → Enregistrer, Export, Partager et Commencer indisponibles, la raison
   en infobulle. Pour le prof (pas l'admin), « Commencer » propose aussi la carte « Grand Prix », qui
   lance une course depuis le panier sans l'enregistrer (indisponible pour un panier de cartes de
-  cours seulement ; chantier `grand-prix-panier`, [grand-prix.md](grand-prix.md)). `MySeriesPreview`
+  cours seulement ; chantier `grand-prix-panier`, [grand-prix.md](grand-prix.md)), et la carte
+  « Bataille contre le Czar », de même ([bataille-czar.md](bataille-czar.md)). `MySeriesPreview`
   (aperçu : « 3 questions · environ 2 min 30 », chaque modèle avec ses répétitions « ×4 » et une
   croix qui le retire, « Ouvrir ma série » vers la page détaillée ; aucun réglage ; série vide → « Ta
   série est vide : ajoute des questions avec « Ajouter ». ») ; nombre et durée totale par
@@ -453,7 +454,9 @@ _Vérifié le 2026-12-08._
   « Lancer » ouvre la fenêtre de choix de forme du panier (`TestModeDialog`) et lance la série dans
   le même onglet avec `?depuis=series` (retour « Retour à mes séries », `practiceReturn`) ; pour le
   prof seulement (pas l'admin), une sixième carte « Grand Prix » ouvre `GrandPrixLaunchDialog` (ses
-  classes actives, lues au chargement de la page par `loadGrandPrixClasses` : [grand-prix.md](grand-prix.md)) ;
+  classes actives, lues au chargement de la page par `loadGrandPrixClasses` : [grand-prix.md](grand-prix.md)),
+  une septième « Bataille contre le Czar » ouvre `CzarLaunchDialog` (mêmes classes :
+  [bataille-czar.md](bataille-czar.md)) ;
   « Créer un contrôle » ; puis Modifier, Dupliquer, Supprimer, Partager en icônes seules
   (`aria-label` + infobulle) ; Partager ouvre une fenêtre avec `SeriesLinkShare` (forme du lien,
   « Copier le lien », QR code). Le nombre de contrôles n'apparaît que s'il y en a, en lien vers

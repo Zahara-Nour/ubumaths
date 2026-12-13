@@ -117,11 +117,14 @@ canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/g
   de 8 élèves est signalée (renvoi aux écuries). Une classe qui a déjà une course non finie y est
   ramenée. Depuis le panier, la série n'est pas enregistrée : le panier part tel quel (lignes à 0
   répétition exclues), la course s'appelle « Ma série » et n'a pas de série liée ; un panier de
-  cartes de cours seulement rend la carte indisponible (`grandPrixDisabledReason`).
+  cartes de cours seulement rend la carte indisponible (`classGameDisabledReason`, la même pour la
+  carte de la bataille contre le Czar). Une bataille contre le Czar ouverte dans la classe : 409
+  `openGame`, message et lien « Aller à la bataille » dans la fenêtre ([bataille-czar.md](bataille-czar.md)).
 - **Tableau projeté** `/dashboard/teacher/grand-prix/[id]` (prof de la course ; « Plein écran » met
   le tableau seul en plein écran) : attente (code, QR vers `/grand-prix?code=…`, cavaliers par
   écurie, « Donner le départ » dès 2), course (`RaceTrack` : 3-2-1, chevaux, foulées/ligne,
-  commentaire), arrivée (`RacePodium` : photo-finish, podium), questions (`RaceQuestionsReview` :
+  commentaire), arrivée (`RacePodium` : photo-finish, podium), questions (`RaceQuestionsReview`, partagé avec la bataille contre le Czar : route, nom du jeu et
+  bouton de retour en props :
   « les moins réussies d'abord », question à moins de 2 réponses non classée, ou ordre de la course ;
   la carte se retourne pour montrer la correction). « Arrêter la course » et « Abandonner » se
   confirment. Les foulées gardent le maximum reçu ; l'état est relu à la jonction du canal et au

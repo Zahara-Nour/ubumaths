@@ -24,6 +24,7 @@
 	import CartQuestionCard from '#lib/components/CartQuestionCard.svelte';
 	import TestModeDialog from '#lib/components/test/TestModeDialog.svelte';
 	import GrandPrixLaunchDialog from '#lib/components/grand-prix/GrandPrixLaunchDialog.svelte';
+	import CzarLaunchDialog from '#lib/components/czar/CzarLaunchDialog.svelte';
 	import { isCourseCard } from '#lib/questions/course-card.ts';
 	import SaveSeriesDialog from '#lib/components/series/SaveSeriesDialog.svelte';
 	import SeriesLinkShare from '#lib/components/series/SeriesLinkShare.svelte';
@@ -85,13 +86,13 @@
 		activeItems.length === 0 ? 'Toutes les questions sont à 0 répétition' : null
 	);
 	/**
-	 * Grand Prix : les cartes de cours en sont retirées ; s'il ne reste rien, la carte
+	 * Grand Prix et bataille contre le Czar : les cartes de cours en sont retirées ; s'il ne reste rien, la carte
 	 * est indisponible ; de même au-delà de 500 questions (borne d'une série enregistrée).
 	 * Modèle absent du cache : on laisse le serveur trancher.
 	 */
-	let grandPrixDisabledReason = $derived.by(() => {
+	let classGameDisabledReason = $derived.by(() => {
 		if (totalInstances > MAX_SERIES_QUESTIONS) {
-			return `Trop de questions pour une course : ${MAX_SERIES_QUESTIONS} au plus`;
+			return `Trop de questions pour un jeu en classe : ${MAX_SERIES_QUESTIONS} au plus`;
 		}
 		const onlyCourseCards =
 			activeItems.length > 0 &&
@@ -131,6 +132,8 @@
 	let testDialogOpen = $state(false);
 	/** Fenêtre du Grand Prix (prof seulement, chantier `grand-prix-panier`) */
 	let grandPrixOpen = $state(false);
+	/** Fenêtre de la bataille contre le Czar (prof seulement, ADR 0056) */
+	let czarOpen = $state(false);
 	let saveSeriesDialogOpen = $state(false);
 	let shareDialogOpen = $state(false);
 
@@ -231,6 +234,11 @@
 	function handleGrandPrix() {
 		testDialogOpen = false;
 		grandPrixOpen = true;
+	}
+
+	function handleCzar() {
+		testDialogOpen = false;
+		czarOpen = true;
 	}
 
 	/**
@@ -510,12 +518,18 @@
 	bind:open={testDialogOpen}
 	onSelect={handleTestModeSelect}
 	onGrandPrix={data.grandPrixClasses ? handleGrandPrix : undefined}
-	{grandPrixDisabledReason}
+	onCzar={data.grandPrixClasses ? handleCzar : undefined}
+	{classGameDisabledReason}
 />
 
 {#if data.grandPrixClasses}
 	<GrandPrixLaunchDialog
 		bind:open={grandPrixOpen}
+		source={{ kind: 'cart', items: activeItems }}
+		classes={data.grandPrixClasses}
+	/>
+	<CzarLaunchDialog
+		bind:open={czarOpen}
 		source={{ kind: 'cart', items: activeItems }}
 		classes={data.grandPrixClasses}
 	/>

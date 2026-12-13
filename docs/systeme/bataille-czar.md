@@ -8,6 +8,9 @@ couvre:
   - 'src/lib/server/czar/**'
   - src/lib/server/validation/czar.ts
   - 'src/routes/api/czar/**'
+  - 'src/lib/components/czar/**'
+  - 'src/routes/(protected)/czar/**'
+  - 'src/routes/(protected)/dashboard/teacher/czar/**'
 verifie: 2026-12-13
 ---
 
@@ -21,8 +24,8 @@ retire 1 PV, une erreur ne lui en rend aucun (l'élève voit la correction et at
 gagne si le Czar tombe à 0 avant la fin du sablier (5, 8 ou 12 min) ; sinon, défaite, et le
 tableau montre ce qui manquait. Chacun va à son rythme : mêmes questions, même ordre.
 
-**État** : base (PR 2) et serveur (PR 3) livrés ; écrans (PR 4) et effacement nocturne (PR 5) à
-venir. Sans écran, personne ne lance encore de bataille.
+**État** : base (PR 2), serveur (PR 3) et écrans (PR 4) livrés ; effacement nocturne et
+vérifications à l'écran de la tâche de nuit (PR 5) à venir.
 
 ## La base
 
@@ -65,6 +68,35 @@ Règles partagées avec les écrans : `src/lib/czar/rules.ts`. Entrées : `src/l
 Le tableau et l'état de l'élève appellent d'abord `czar_settle` (fin au sablier vide). Le bilan
 de l'élève = ses coups et ses erreurs ; la liste des questions qu'il a manquées n'est gardée nulle
 part (la correction se voit pendant l'attente), comme au Grand Prix.
+
+## Les écrans
+
+Calqués sur ceux du Grand Prix ([grand-prix.md](grand-prix.md)) ; dessins et couleurs de la
+maquette validée (plaine enneigée, Czar Alexis, bleu glace et vermillon) :
+`src/lib/components/czar/` (habillage `czar.css`, importé par les pages du jeu seulement).
+Calculs sans DOM : `src/lib/czar/display.ts` (sablier, furieux sous 25 % de PV, phrases du Czar,
+lien vers l'autre jeu ouvert) ; canal : `src/lib/czar/czar-channel.ts` (payloads validés par Zod).
+
+- **Lancer** : « Mes séries » ou le panier → « Lancer » / « Commencer » → carte « Bataille contre
+  le Czar » (prof seulement, `TestModeDialog` prop `onCzar` ; mêmes classes que le Grand Prix,
+  `loadGrandPrixClasses`) → `CzarLaunchDialog` : classe, longueur, sablier, PV prévus (« 26 × 5 =
+  130 PV si tous rejoignent »). Classe qui a déjà une bataille non finie : on y est ramené. Grand
+  Prix ouvert dans la classe (409 `openGame`) : message et lien « Aller au Grand Prix » ; le Grand
+  Prix fait de même (« Aller à la bataille »). Panier de cartes de cours seulement ou de plus de
+  500 questions : les deux cartes des jeux de classe sont indisponibles (`classGameDisabledReason`).
+- **Tableau projeté** `/dashboard/teacher/czar/[id]` (prof de la bataille) : attente (`CzarLobby` :
+  `chiph.re/czar`, code, QR vers `/czar?code=…`, un bouclier par inscrit, PV prévus, « Lancer la
+  bataille » dès un inscrit), bataille (`CzarBattlefield` : 3-2-1 « En garde ! » pour le décor —
+  le sablier tourne déjà —, sablier, barre de vie, coups « −1 » ou étoile, phrase du Czar ; furieux
+  sous 25 %), fin (`CzarEnd` : victoire, ou « Il ne restait que 14 PV sur 130 ! »), questions
+  (`RaceQuestionsReview` du Grand Prix, route en prop). « Arrêter la bataille » et « Abandonner »
+  se confirment. Les PV gardent le minimum reçu ; l'état est relu à la jonction du canal, au retour
+  au premier plan, toutes les 12 s et à `endsAt` + 2 s.
+- **Élève** : `/czar` (tuile « Bataille contre le Czar » du tableau de bord élève ; rien sur la page
+  Jeux) → `/czar/[id]` : attente, question (`QuestionCard`), « Juste, −1 PV au Czar ! » ; faux →
+  correction (`FlashCard`) et 3 s, « Le Czar n'a rien regagné » ; « Signaler cette question » ;
+  fin : issue de la classe et son bilan (coups, erreurs), visible de lui seul. Ni barre de vie ni
+  rang. Relecture à `endsAt` + 2 s : la fin au sablier vide n'est annoncée que si quelqu'un relit.
 
 ## Annonces
 
