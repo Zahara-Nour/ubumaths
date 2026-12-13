@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-13, avant la PR._
 
-- **État** : cause trouvée et corrigée dans les générateurs ; JSON régénérés ; migration de contenu à fabriquer.
-- **Prochaine action** : `migration-contenu.ts` sur les deux lots, test d'intégration, PR.
+- **État** : générateurs corrigés, JSON régénérés, deux migrations de contenu (21 + 11 modèles) vertes au test d'intégration ; PR ouverte.
+- **Prochaine action** : CI verte → merge → `db:migrate` depuis `main` (migration list --linked avant) → vérifier en prod qu'aucun modèle ne garde `\'` → barrer V282, clore le lot.
 - **En attente de David** : rien.
 - **Pièges en cours** : les JSON régénérés doivent passer par `pnpm format` (sinon diff de mise en forme sur 40 fichiers).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-modeles-apostrophes` · `fix/ecarts-modeles-apostrophes`.
@@ -25,3 +25,10 @@ _Mis à jour le 2026-12-13, avant la PR._
   lots.
 - Prod : modèles publiés → migration de contenu (`scripts/questions/migration-contenu.ts`), jamais
   d'écriture directe.
+
+### 2026-12-13 — migrations
+
+- `migration-contenu.ts` : `20261213092616_questions_tspe_series_suites_contenu.sql` (21 modèles)
+  et `20261213092619_questions_tspe_series_continuite_a_contenu.sql` (11 modèles) ; les 8 autres
+  modèles des deux lots sont identiques à la prod. Contenu seul, aucune règle d'accès touchée.
+- `pnpm test:integration tests/integration/migrations-contenu-publie.test.ts` : 719 verts.
