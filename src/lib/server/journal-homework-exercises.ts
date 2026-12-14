@@ -296,7 +296,7 @@ export async function openExerciseToClass(
 			// Ouvert entre-temps par un autre onglet : c'est fait. Mais une affectation posée par un
 			// autre compte (admin) est invisible au prof et n'ouvre rien (elle ne compte que posée par
 			// l'auteur) : ne pas répondre « ouvert » à tort (audit PR 8).
-			const { data: again } = await supabase
+			const { data: again, error: againError } = await supabase
 				.from('exercise_assignments')
 				.select('id')
 				.eq('exercise_id', exerciseId)
@@ -304,6 +304,10 @@ export async function openExerciseToClass(
 				.eq('class_id', classId)
 				.eq('is_active', true)
 				.maybeSingle();
+			if (againError) {
+				logger.error('[exercices cités] Affectation illisible :', againError.message);
+				return { ok: false, status: 500, error: OPEN_ERROR };
+			}
 			if (again) return { ok: true, created: false };
 			logger.error('[exercices cités] Affectation de la classe posée par un autre compte');
 			return { ok: false, status: 500, error: OPEN_ERROR };
