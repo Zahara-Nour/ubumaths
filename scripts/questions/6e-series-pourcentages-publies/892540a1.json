@@ -1,0 +1,110 @@
+{
+	"id": "892540a1-af39-4f66-b9b0-3d6d930f5d48",
+	"title": "Calculer le pourcentage d'une quantité",
+	"description": "$10\\%$ d'un nombre non multiple de $10$",
+	"grades": ["6"],
+	"level": 3,
+	"delay": 10,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10%*a;d}}"
+				}
+			],
+			"statement": "Calcule $10\\%$ de ${{eval:a}}$.\n\n$10\\%$ de ${{a}}$ est égal à $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..100!m(10)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$10\\%$ signifie $\\frac{1}{10}$ donc $10\\%$ de ${{a}}$ est égal à ${{a}} \\div 10= {{solution}}$. "
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7{,}1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "71"
+			},
+			"description": "juste a=71",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "juste a=1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9{,}9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "99"
+			},
+			"description": "juste a=99",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7.1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "71"
+			},
+			"description": "juste a=71",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["71"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "71"
+			},
+			"description": "nombre de départ",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}71"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "71"
+			},
+			"description": "divisé par 100",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["710\\%"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "71"
+			},
+			"description": "réponse en pourcentage refusée",
+			"variationIndex": 0
+		}
+	]
+}

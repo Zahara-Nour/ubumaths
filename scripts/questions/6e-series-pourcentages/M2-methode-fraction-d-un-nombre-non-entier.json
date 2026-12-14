@@ -1,0 +1,100 @@
+{
+	"id": "2c122b51-7806-476c-be83-95b064bfd918",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > fraction d'une quantité",
+		"point": "6-131"
+	},
+	"title": "Méthode : une fraction d'un nombre qui n'est pas un multiple du dénominateur",
+	"description": "Choix : 3/4 de 7 = 21/4, une fraction (pièges : impossible, arrondir, 3/(4 × 7)), nombres tirés",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut calculer $\\dfrac{{{p}}}{{{q}}}$ de ${{n}}$, mais ${{n}}$ n'est pas un multiple de ${{q}}$. Comment donne-t-on le résultat ?\n\n```choix\n- Par la fraction $\\dfrac{{{p}} \\times {{n}}}{{{q}}}$\n- On ne peut pas : ${{n}}$ ne se partage pas en ${{q}}$ parts égales\n- On remplace ${{n}}$ par le multiple de ${{q}}$ le plus proche\n- Par la fraction $\\dfrac{{{p}}}{{{q}} \\times {{n}}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..{{eval:q-1}}"
+				},
+				{
+					"name": "n",
+					"expression": "2..20"
+				}
+			],
+			"conditions": ["mod(n,q)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{{{p}}}{{{q}}}$ de ${{n}}$ $= \\dfrac{{{p}}}{{{q}}} \\times {{n}} = \\dfrac{{{p}} \\times {{n}}}{{{q}}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:p*n}}}{{{q}}}}$ : le résultat est une fraction, ce n'est pas grave.",
+					"Un nombre se partage toujours en parts égales ; on ne change pas le nombre de l'énoncé ; et on multiplie le **numérateur** par ${{n}}$, pas le dénominateur."
+				]
+			},
+			"hint": "Traduis « de » par une multiplication."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "la fraction p × n / q",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"n": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"n": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arrondir",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"n": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : q × n en bas",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"n": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

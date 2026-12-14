@@ -1,0 +1,123 @@
+{
+	"id": "0e4284e3-1275-4758-aeba-5194a6b406ba",
+	"title": "Calculer le pourcentage d'une quantité",
+	"description": "$$50\\%$$",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 10,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*a}}",
+							"message": "Tu as multiplié par deux : cinquante pour cent, c'est la moitié, on divise par deux.",
+							"label": "Multiplié par deux"
+						},
+						{
+							"answer": "{{eval:2*a/50;d}}",
+							"message": "Tu as divisé par cinquante : cinquante pour cent, c'est la moitié, on divise par deux.",
+							"label": "Divisé par cinquante"
+						}
+					]
+				}
+			],
+			"statement": "Calcule $50\\%$ de ${{eval:a*2}}$.\n\n$50\\%$ de ${{eval:a*2}}$ est égal à $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..50"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$50\\%$ signifie la moitié donc $50\\%$ de ${{eval:a*2}}$ est égal à ${{eval:a*2}} \\div 2= {{solution}}$. "
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "36"
+			},
+			"description": "juste a=36",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "juste a=1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50"
+			},
+			"description": "juste a=50",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "36"
+			},
+			"description": "oubli : nombre de départ",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "36"
+			},
+			"description": "moitié de la moitié",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par deux : cinquante pour cent, c'est la moitié, on divise par deux.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "36"
+			},
+			"answers": ["144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par deux : cinquante pour cent, c'est la moitié, on divise par deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par cinquante : cinquante pour cent, c'est la moitié, on divise par deux.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "36"
+			},
+			"answers": ["1{,}44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par cinquante : cinquante pour cent, c'est la moitié, on divise par deux."
+			}
+		}
+	]
+}
