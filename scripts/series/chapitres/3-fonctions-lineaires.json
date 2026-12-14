@@ -564,6 +564,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : un pourcentage",
+					"templateId": "52b7b516-54cc-423f-b73b-620a6f25787e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : appliquer un pourcentage",
+					"templateId": "f68cfe27-6a0d-4c01-bd5a-28deeecc3cea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Calculer avec des pourcentages",
 					"templateId": "4f599434-9927-4420-bf62-f8047ca65bec",
 					"quantity": 1,
