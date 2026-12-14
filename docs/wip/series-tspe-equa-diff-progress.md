@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition proposés._
+_Mis à jour le 2026-12-14, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition proposés sur une page à cocher · **Prochaine action** : après
-  le « oui » de David, phase 0 du lot (N1 à N7, erreurs prévues de 5 publiés) · **En attente de David** : validations 1
-  et 2 (composition + 7 questions) · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0
-  publication) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : composition et questions 1 à 7 validées ; phase 0 du lot proposée (N1 à N7, erreurs de 5 publiés) ·
+  **Prochaine action** : après le « oui » de David, worktree `../ubumaths-wt-series-tspe-equa-diff`, lot écrit par des
+  agents (`pedagogy-expert`), specs, simulation, essai local · **En attente de David** : validation 3 (phase 0 du lot) ·
+  **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 publication) · **Worktree / branche** : aucun
+  (journal sur `main`).
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -81,6 +82,44 @@ série Algorithmes (`a422a3b9`, `848e62ff`, `5dfda1d8`), ni « Pour aller plus l
 6. Erreurs prévues des 5 publiés écrites dans ce lot. Recommandation : oui.
 7. Préparation : la même qu'en Tle comp. (dérivées de 1re spé). Recommandation : oui.
 
+### Réponse de David (2026-12-14)
+
+« je valide » au message qui reprenait la composition et les sept recommandations : composition validée ; **1. oui**
+(`niveauxAcceptes: ["T_COMP"]`) ; **2. oui** (`9a165e2a` sans v3) ; **3. d'un bloc** (Applications des formes à 12
+questions) ; **4. oui** (groupe y′ = ay + f) ; **5. oui** (« Pour aller plus loin », hors bilan) ; **6. oui** (erreurs
+des 5 publiés dans ce lot) ; **7. oui** (Préparation de Tle comp.).
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-14)
+
+Tous `T_SPE` seul, un point chacun. Titres vérifiés absents de la prod. Cartes, choix et étapes à ranger : pas
+d'erreur prévue (le piège de chaque option va dans la correction). Cases à écriture : trois erreurs prévues,
+vérifiées sur les tirages par script (aucune qui égale la bonne réponse).
+
+| N   | Titre                                                         | Ce qu'il demande                                                                                                                                                                            | Forme                   | Point    | Erreurs prévues                                                                                                        |
+| --- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
+| N1  | Carte : primitives de sinus et cosinus                        | sin → −cos, cos → sin ; cos(ax + b) → (1/a) sin(ax + b), sin(ax + b) → −(1/a) cos(ax + b)                                                                                                   | carte                   | TSPE-605 | —                                                                                                                      |
+| N2  | Carte : primitives de la forme (v′∘u)×u′                      | (v′∘u)×u′ a pour primitive v∘u ; u′uⁿ → uⁿ⁺¹/(n + 1) (n ≠ −1), u′/u² → −1/u, u′/√u → 2√u, u′ cos u → sin u, u′ sin u → −cos u ; ajuster un facteur constant                                 | carte                   | TSPE-468 | —                                                                                                                      |
+| N3  | Méthode : quelle forme (v′∘u)×u′ reconnaître ?                | x(x² + 1)³ → u′uⁿ à un facteur près ; 2x/(x² + 1)² → u′/u² ; x cos(x²) → u′ cos u à un facteur près ; cos(3x + 1) → u′ cos u, u′ = 3 (4 var., sans calculer)                                | choix simple            | TSPE-468 | —                                                                                                                      |
+| N4  | Carte : solutions de y′ = ay + f                              | g solution particulière ⇒ solutions x ↦ C e^(ax) + g(x) ; h solution ⇔ h − g solution de y′ = ay ; une seule avec une condition initiale                                                    | carte                   | TSPE-470 | —                                                                                                                      |
+| N5  | Cours : les solutions de y′ = ay + f                          | Forme des solutions connaissant g ; h − g est solution de quelle équation ; exemple y′ = 2y + x avec g donnée (3 var.)                                                                      | choix simple            | TSPE-470 | —                                                                                                                      |
+| N6  | Méthode : résoudre y′ = ay + f avec une solution particulière | Étapes à ranger (×2 : vérifier que g est solution, h − g solution de y′ = ay, h = C e^(ax) + g, condition initiale, conclusion) ; choix : que faire d'une solution particulière donnée (×1) | étapes à ranger ; choix | TSPE-470 | —                                                                                                                      |
+| N7  | Solution particulière de y′ = ay + f de forme donnée          | g(x) = px + q solution de y′ = ay + mx + n → p, q ; g(x) = A e^(kx) solution de y′ = ay + e^(kx) (k ≠ a, k ≠ −a) → A ; g(x) = αx e^(ax) solution de y′ = ay + c e^(ax) → α (3 var., a ≠ ±1) | saisie                  | TSPE-470 | p : m/a (signe), −a/m, m ; q : −n/a (p oublié), (p + n)/a, (n − p)/a ; A : 1/(k + a), 1/(a − k), 1/k ; α : c/a, −c, ac |
+
+**Erreurs prévues des 5 publiés** (même démarche qu'en Tle comp. : export, générateur par agent, contrôle par script
+que seuls `expectedErrors` et les specs ajoutées changent, puis `update-published-questions.ts` lancé par David) :
+
+| Modèle                        | Cases sans erreur        | Erreurs visées, trois par case                                                                                   |
+| ----------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `e332140f` (coefficient k)    | v0 à v3                  | 1/(n + 1) oublié ; facteur de u′ oublié ou multiplié au lieu de divisé ; signe (cos → sin, 1/u² → −1/u)          |
+| `264b9c11` (cos ωx, sin ωx)   | v0, v1                   | ω multiplié au lieu de divisé ; ω oublié ; signe de la primitive de sin ; condition F(0) = 0 oubliée (cos 0 = 1) |
+| `23402520` (a cos, a sin)     | v0, v1                   | signe (sin → cos) ; condition oubliée ; cos 0 = 1 oublié dans F(0)                                               |
+| `90ddb100` (autres équations) | v1, v2 (2 cases), v3 (2) | ω au lieu de ω² ; −ω² ; signes de −r et r/K ; f(0) = K ou K/c ; limite 0 ou f(0)                                 |
+| `e02fb162` (y′ = ay + f)      | v0, v1                   | C = y₀ sans retirer g(0) ; g oubliée (h = C e^(ax)) ; signe de C ; e^(−ax) au lieu de e^(ax)                     |
+
+Une case où une erreur coïncide avec la bonne réponse sur certains tirages en garde moins de trois, et le journal dit
+pourquoi.
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
+- 2026-12-14 : composition et questions 1 à 7 validées (« je valide ») ; phase 0 du lot proposée (N1 à N7, erreurs de 5 publiés).
