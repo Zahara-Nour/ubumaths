@@ -72,6 +72,12 @@
 - **Retirer l'arrondi du registre** (2026-12-05) : rendre la valeur pleine. Défauts vus, à inscrire
   au registre des écarts à l'ouverture. Journal : [registre-reference](../archive/wip/registre-reference-progress.md).
 - **« Comment ? » de `.dériver (e^x)^2` ne s'ouvre pas** (2026-10-25) : étapes de même identifiant.
+- **`evaluation-numerique` : la ligne de calcul de l'Atelier** (ouvert le 2026-10-27, **en pause en
+  phase 0** depuis le 2026-10-28, rien codé). Après `a = 3`, `x + a` reste `x + a` (remplacé
+  seulement si toutes les lettres ont une valeur) ; calculs numériques : étapes, `0/0`, `sqrt(-4)`,
+  `3×10^20`. D1-D3 déjà validées. Reprendre : `/reprendre evaluation-numerique` (worktree
+  `ubumaths-wt-evaluation-numerique`, journal sur la branche `feat/evaluation-numerique`, très en
+  retard sur `main`).
 
 ## Royaume, social
 
