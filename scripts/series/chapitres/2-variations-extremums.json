@@ -6,8 +6,10 @@
 	"grade": "2",
 	"niveauxAcceptes": ["3"],
 	"niveauxPreparation": ["3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "f71de894-b207-4369-bf1e-97adff6c9916",
 			"title": "2nde · Sens de variation et tableau de variations · Cours",
 			"series_type": "course",
 			"notion": "variations",
@@ -38,6 +40,7 @@
 			]
 		},
 		{
+			"id": "8f1c40a0-384e-49c3-980a-923a0c384f0c",
 			"title": "2nde · Sens de variation et tableau de variations · Méthodes",
 			"series_type": "methods",
 			"notion": "variations",
@@ -61,6 +64,7 @@
 			]
 		},
 		{
+			"id": "f8e9214e-aaa0-49de-ade3-f24d19c62440",
 			"title": "2nde · Sens de variation et tableau de variations · Applications",
 			"series_type": "applications",
 			"notion": "variations",
@@ -110,6 +114,7 @@
 			]
 		},
 		{
+			"id": "e9e23d05-8456-495a-95f9-f7188499f357",
 			"title": "2nde · Extrémums · Cours",
 			"series_type": "course",
 			"notion": "extremums",
@@ -133,6 +138,7 @@
 			]
 		},
 		{
+			"id": "6d0f5d88-9914-4886-b8f2-e7ce87019b73",
 			"title": "2nde · Extrémums · Méthodes",
 			"series_type": "methods",
 			"notion": "extremums",
@@ -150,6 +156,7 @@
 			]
 		},
 		{
+			"id": "109232d2-5144-4a3b-a382-1fec63ad8ab4",
 			"title": "2nde · Extrémums · Applications",
 			"series_type": "applications",
 			"notion": "extremums",
@@ -173,6 +180,7 @@
 			]
 		},
 		{
+			"id": "ede37150-0fec-457c-82b1-f07d2b0a707a",
 			"title": "2nde · Extrémums · Problèmes",
 			"series_type": "problems",
 			"notion": "extremums",
@@ -190,6 +198,7 @@
 			]
 		},
 		{
+			"id": "8213f1e0-4343-4b3b-a56e-f96d0379cd25",
 			"title": "2nde · Approcher un maximum ou une longueur · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Généralités sur les fonctions",
@@ -226,6 +235,7 @@
 			]
 		},
 		{
+			"id": "96a0cf88-b7da-4b79-b7d3-be3580986012",
 			"title": "2nde · Variations et extrémums · Bilan",
 			"series_type": "review",
 			"notion": "Généralités sur les fonctions",
@@ -323,6 +333,7 @@
 			]
 		},
 		{
+			"id": "e72e77bd-e2c9-47fa-8415-836494065165",
 			"title": "2nde · Coefficient directeur et ordonnée à l'origine · Cours",
 			"series_type": "course",
 			"notion": "coefficient directeur et ordonnée à l'origine",
@@ -346,6 +357,7 @@
 			]
 		},
 		{
+			"id": "0d47f779-df4a-400d-8e9d-0a03194538df",
 			"title": "2nde · Coefficient directeur et ordonnée à l'origine · Méthodes",
 			"series_type": "methods",
 			"notion": "coefficient directeur et ordonnée à l'origine",
@@ -363,6 +375,7 @@
 			]
 		},
 		{
+			"id": "ec1eee32-11b2-4fa1-b641-6ff9ce8b831c",
 			"title": "2nde · Coefficient directeur et ordonnée à l'origine · Applications",
 			"series_type": "applications",
 			"notion": "coefficient directeur et ordonnée à l'origine",
@@ -418,6 +431,7 @@
 			]
 		},
 		{
+			"id": "251cea81-812b-4849-908c-cbe0dc748950",
 			"title": "2nde · Sens de variation et signe d'une fonction affine · Cours",
 			"series_type": "course",
 			"notion": "variations et signe",
@@ -441,6 +455,7 @@
 			]
 		},
 		{
+			"id": "ea5ce7fe-c072-470d-bbdc-2610304e7b50",
 			"title": "2nde · Sens de variation et signe d'une fonction affine · Méthodes",
 			"series_type": "methods",
 			"notion": "variations et signe",
@@ -458,6 +473,7 @@
 			]
 		},
 		{
+			"id": "1e49a52d-500d-4ffa-ab39-5871e3ba0f41",
 			"title": "2nde · Sens de variation et signe d'une fonction affine · Démonstrations",
 			"series_type": "proofs",
 			"notion": "variations et signe",
@@ -475,6 +491,7 @@
 			]
 		},
 		{
+			"id": "46c4539c-30e5-4d43-ad92-1bd9474f1975",
 			"title": "2nde · Sens de variation et signe d'une fonction affine · Applications",
 			"series_type": "applications",
 			"notion": "variations et signe",
@@ -511,6 +528,7 @@
 			]
 		},
 		{
+			"id": "2e87a849-70c5-4195-b07e-ae826af03568",
 			"title": "2nde · Équations et inéquations f(x) = k · Applications",
 			"series_type": "applications",
 			"notion": "équations",
@@ -547,6 +565,7 @@
 			]
 		},
 		{
+			"id": "4141e1fc-65db-49ec-ac0f-65364a2002fa",
 			"title": "2nde · Équations et inéquations f(x) = k · Problèmes",
 			"series_type": "problems",
 			"notion": "équations",
@@ -564,6 +583,7 @@
 			]
 		},
 		{
+			"id": "b1955ac5-3454-466f-914b-6149d7d2022c",
 			"title": "2nde · Fonctions affines · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions affines",
@@ -667,6 +687,7 @@
 			]
 		},
 		{
+			"id": "6dbb7738-990c-47c7-80d5-8a27c292f5e1",
 			"title": "2nde · Préparation · Fonctions affines (3e)",
 			"section": "Préparation",
 			"items": [
