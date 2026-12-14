@@ -56,6 +56,145 @@ verifie: 2026-12-11
 >
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Chiphre a **un seul professeur**, **un admin** et des **élèves**. Le prof devient admin un moment
+en tapant le mot de passe de l'admin (l'« élévation ») ; le reste du temps, il travaille en prof.
+
+Les élèves sont rangés de deux façons qu'il ne faut pas confondre :
+
+- **L'école** est une frontière : un élève ne parle, ne joue et n'échange qu'avec les élèves de son
+  école. Elle porte aussi le calendrier : fuseau horaire, jours de classe, années scolaires,
+  trimestres, vacances, heures de cours.
+- **La classe** (« Bataillon » à l'écran) est un simple dossier pour s'organiser. Elle ne limite pas
+  ce que voit le prof : il voit tous les élèves, même ceux qui ne sont dans aucune classe (« Non
+  assignés »). Dans une classe, le prof peut faire des **groupes** (« Autonomes », « Besoin
+  d'aide »…) pour donner un travail différent à chacun ; un élève est dans un groupe au plus, et
+  aucun élève ne voit jamais le nom d'un groupe.
+
+Ce que ce morceau de l'appli permet :
+
+- **à l'admin** : créer les écoles et les classes, importer des élèves, composer les classes d'une
+  nouvelle année, chercher et modifier les comptes, inviter un élève de cours particulier, sauvegarder
+  les exercices ;
+- **au prof** : voir ses classes et leurs élèves, ouvrir ou fermer les inscriptions, distribuer le
+  code ou le lien d'inscription, tenir l'emploi du temps, faire les groupes, envoyer le courriel de
+  bienvenue, approuver les comptes en attente ;
+- **à l'élève de Seconde** : répondre une fois à « As-tu 15 ans ou plus ? », qui décide si l'accord
+  de ses parents est nécessaire.
+
+Un élève arrive de plusieurs façons : il s'inscrit seul avec le code de sa classe (son compte est
+approuvé d'office), un parent l'inscrit, l'admin l'importe, ou l'admin invite un parent pour un cours
+particulier. Les détails de l'inscription sont dans la doc de l'identification.
+
+### Comment s'en servir
+
+**Le prof** — entrée « Classes » du menu, page « Mes Bataillons », un onglet par classe :
+
+1. **Code de la classe** : « Copier », « Copier le lien » (le lien d'inscription, qui montre le nom
+   de la classe et de l'école à qui l'ouvre), « QR code » du même lien, « Nouveau code » (après
+   confirmation : les liens et QR codes déjà donnés ne marchent plus, les élèves déjà inscrits ne
+   sont pas touchés).
+2. **« Ouvrir les inscriptions » / « Fermer les inscriptions »** : tant que c'est ouvert, un élève qui
+   a le code crée son compte seul et entre dans la classe.
+3. Boutons vers le **« Cahier de Texte »**, l'**« Acquisition »** (ce que la classe sait) et le
+   **« Carnet de liaison »** de la classe.
+4. **« Emploi du Temps »** : un clic sur une case vide pose un créneau « Maths », un clic sur un
+   créneau l'ouvre pour le modifier ou le supprimer. Il faut que l'admin ait réglé les heures de
+   cours de l'école, sinon un bandeau « Attention » le rappelle.
+5. **Liste des élèves** : le nom mène au suivi de l'élève, l'icône à côté à l'historique de ses
+   récompenses ; « Envoyer email » envoie le courriel de bienvenue (une seule fois, ensuite
+   « Envoyé le … »). Un enfant inscrit par son parent n'a pas d'adresse : on voit son identifiant et
+   « Lien au parent », vers la page des consentements parentaux.
+6. **« Groupes »** : créer un groupe, le renommer, le supprimer, cocher ses élèves. Cocher un élève
+   déjà dans un autre groupe le fait changer de groupe (« Léa passe de Besoin d'aide à
+   Autonomes »). Les groupes servent ensuite à différencier une fiche distribuée.
+7. En haut de la page : « Consentements parentaux ». En bas : « Non assignés », les élèves sans
+   classe.
+
+L'interrupteur **« Mode Test »**, en haut des pages du prof (sur ordinateur), montre soit les élèves de test, soit les vrais
+élèves, jamais les deux.
+
+**Les comptes en attente** (élève inscrit sans code valable) : page des utilisateurs, « En attente
+d'approbation », boutons « Approuver » ou « Refuser l'inscription » (avec un motif si on veut). Le
+prof n'approuve et ne modifie que des comptes d'élèves.
+
+**L'admin** :
+
+- **Écoles** : en créer une à la main, en remplir une depuis l'Annuaire de l'Éducation nationale, ou
+  en coller plusieurs depuis un tableur ; régler fuseau et semaine (« Configuration ») ; régler les
+  années, trimestres, vacances et heures de cours (« Organisation »). Supprimer une école demande de
+  taper son nom, et n'est possible que si elle n'a plus aucun compte.
+- **Classes** : créer (nom, niveau, école ; le code est tiré au sort si on le laisse vide), modifier,
+  désactiver, réactiver. Une nouvelle classe prend l'année en cours de son école.
+- **« Composer une classe »** pour une nouvelle année : choisir une classe de destination, cocher des
+  élèves des années précédentes, « Inscrire dans la classe ». Si des élèves viennent d'une autre
+  école, il faut cocher « Je comprends, déplacer ces élèves » : leur calendrier, leurs trimestres et
+  leur marché suivent la nouvelle école.
+- **Utilisateurs** : chercher un compte (3 lettres au moins), modifier prénom, nom, rôle, école,
+  « Compte test », ajouter à une classe ou retirer d'une classe (le retrait garde la trace de
+  l'inscription, une classe quittée n'apparaît plus) ; réinitialiser le mot de passe d'un élève.
+- **« Importer des Étudiants »** : choisir l'école, coller une ligne par élève (adresse, prénom, nom,
+  niveau, codes de classe). L'élève qui a déjà un compte entre aussitôt dans ses classes ; les
+  autres y entrent quand ils s'inscrivent avec la même adresse.
+- **« Cours particuliers »** : inviter un enfant de moins de 15 ans (prénom, adresse du parent,
+  niveau). Le parent reçoit un lien valable 7 jours qui crée le compte de l'enfant, sa classe à lui,
+  et enregistre l'accord parental. « Renvoyer » (5 courriels au plus ; l'ancien lien ne marche
+  plus), « Annuler ».
+- **Sauvegarde des exercices** : télécharger les exercices et leurs modèles, et les restaurer (taper
+  `RESTAURER`). Ce n'est pas une sauvegarde de toute la base.
+
+**L'élève de Seconde** : à sa première visite, la fenêtre « As-tu 15 ans ou plus ? ». « Oui » : pas
+besoin de l'accord des parents. « Non » : l'accord est demandé, avec 30 jours pour l'obtenir. Il ne
+répond qu'une fois ; le prof peut annuler sa réponse depuis la page des consentements parentaux,
+pour la lui faire reposer.
+
+### Les décisions et pourquoi
+
+- **Un seul prof, une école comme frontière, la classe comme dossier** (décidé le 2026-06-17,
+  ADR 0002) : Chiphre est l'outil d'un seul professeur ; c'est l'école qui protège les élèves des
+  inconnus, pas la classe. La base refuse un deuxième prof.
+- **Changer un élève d'école se consent** : c'est lui changer de calendrier, de trimestres et de
+  marché ; l'écran dit combien d'élèves sont concernés et attend la case cochée. L'inscription et le
+  déplacement se font ensemble, jamais l'un sans l'autre.
+- **Retirer un élève d'une classe ne l'efface pas** : l'inscription est archivée ; le remettre la
+  réactive. Une classe quittée n'apparaît plus sur sa fiche (2026-12-01).
+- **Un code saisi à la main fait 8 à 10 caractères** (2026-12-08) : le lien d'inscription montre le
+  nom de la classe et de l'école, un code court se devinerait. Les anciens codes plus courts restent
+  valables.
+- **On ne demande jamais l'âge**, seulement la réponse à « 15 ans ou plus ? » et sa date, et
+  seulement en Seconde, la classe où certains élèves ont déjà 15 ans et d'autres pas encore :
+  15 ans est l'âge à partir duquel la loi ne demande plus l'accord des parents.
+- **Le prof ne touche qu'aux comptes d'élèves** (2026-12-13) : le compte du prof ou de l'admin est
+  l'affaire de l'admin seul.
+- **L'élève voit le nom et l'avatar du prof, jamais son adresse.**
+- **Le courriel de bienvenue part de l'adresse de Chiphre**, avec le prof en adresse de réponse : il
+  n'a pas à brancher sa propre messagerie.
+- **Cours particuliers** (2026-11-25 et 2026-12-02) : l'invitation crée un compte et une classe d'un
+  seul élève ; une invitation finie est effacée au bout de 30 jours ; un compte resté à moitié créé
+  (panne en route) est supprimé tout seul la nuit suivante. Le courriel présente Chiphre comme « la
+  plateforme éducative personnelle de M. Le Jolly » et ne nomme pas l'école.
+- **Groupes** (2026-12-11, ADR 0054) : un élève dans un groupe au plus ; une distribution part sans
+  groupe et le prof y recopie les groupes de la classe quand il veut différencier ; changer un
+  groupe ensuite ne change pas les distributions déjà faites.
+
+### Ce qu'on pourrait améliorer
+
+- L'**import d'élèves** ignore sans rien dire un code de classe inconnu : un élève peut se retrouver
+  sans classe sans que l'admin le voie.
+- Un **import d'écoles par tableur** n'enregistre jamais l'UAI : il faut le régler école par école.
+- La **page des écoles** de l'admin est encore en partie en anglais (« School Management »,
+  « Bulk Import »…).
+- **Supprimer un créneau** passe par une fenêtre du navigateur, pas par la fenêtre de confirmation
+  de Chiphre.
+- **Cours particuliers** : si le courriel d'un renvoi ne part pas, l'ancien lien ne marche déjà
+  plus ; l'admin voit « Courriel non parti » et doit renvoyer. Et une panne au mauvais moment peut
+  créer un second compte, supprimé seulement la nuit suivante.
+- Les **groupes** ne se font qu'à la main ; plus tard, des groupes créés d'après les résultats
+  (séries, contrôles) pourraient les remplir.
+
 ## À quoi ça sert
 
 Chiphre suit le **modèle mono-professeur** ([ADR 0002](../adr/0002-mono-professeur-ecole-frontiere-sociale.md)) :

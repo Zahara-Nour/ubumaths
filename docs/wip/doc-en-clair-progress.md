@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4092._
+_Mis à jour le 2026-12-14, après le lot « classes »._
 
-- **État** : PR A (#4081) et PR B (#4092, `pnpm doc:captures`) mergées ; « En clair » du carnet
-  validé par David, avec 2 captures (prof, élève). · **Prochaine action** : lots d'écriture, prof
-  d'abord (classes, évaluations, cahier, cours, fiches) : « En clair » confronté au code + captures
-  (`docs/pratiques/captures-de-la-doc.md`). · **En attente de David** : rien. · **Pièges** : la base locale a des classes aux
-  noms non fictifs → ne photographier que « Seconde Locale », regarder chaque image ; pages du
-  parent plus tard. · **Worktree / branche** : aucun (captures : retiré après #4092).
+- **État** : PR A (#4081) et B (#4092) mergées ; « En clair » écrits : carnet (2 captures),
+  `comptes-classes-ecoles` (sans capture). · **Prochaine action** : lots suivants du prof
+  (évaluations, cahier, cours, fiches) : « En clair » confronté au code + captures
+  (`docs/pratiques/captures-de-la-doc.md`). · **En attente de David** : comment photographier
+  « Mes Bataillons » (§ Lot classes). · **Pièges** : la base locale a des classes aux noms non
+  fictifs, et « Mes Bataillons » ouvre la première par ordre alphabétique, barre d'onglets visible
+  → aucune capture de cette page en l'état ; regarder chaque image ; pages du parent plus tard. ·
+  **Worktree / branche** : aucun.
 
 ## Demande de David (2026-12-14)
 
@@ -258,3 +260,22 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Revue `code-reviewer` (Sonnet) : aucun bloquant (garde de base locale, cible locale, écriture sous
   `docs/` vérifiées) ; corrigé : une erreur de Playwright n'arrête plus la série, blocs de code
   fermés par la même clôture, option répétée refusée, doublons à la casse près.
+
+## Lot classes — `comptes-classes-ecoles.md` (2026-12-14)
+
+- « En clair » écrit sous le titre, confronté au code de « Mes Bataillons », de la carte
+  « Groupes », des pages admin (classes, composition, écoles, utilisateurs, import, cours
+  particuliers) et de la question d'âge. Corrigé pendant la confrontation : l'élévation demande le
+  mot de passe de **l'admin** ; l'import rattache aussitôt un élève qui a déjà un compte ; le prof
+  peut annuler la réponse d'âge (page des consentements) ; « Mode Test » est en haut des pages du
+  prof, sur ordinateur seulement.
+- Améliorations relevées (limites constatées dans le code ou la doc, aucune inventée) : codes de
+  classe inconnus ignorés en silence à l'import, UAI absent de l'import d'écoles par tableur, page
+  des écoles en partie en anglais, suppression d'un créneau par la fenêtre du navigateur, renvoi
+  d'invitation dont le courriel échoue, groupes seulement manuels.
+- **Pas de capture** : « Mes Bataillons » ouvre l'onglet de la première classe par ordre
+  alphabétique (en local : une classe aux noms non fictifs, avec ses élèves) et affiche tous les
+  noms de classes dans la barre d'onglets. Question à David : (a) petite PR, la page lit
+  `?classe=<id>` pour ouvrir un onglet, et la capture vise la Seconde Locale avec une `zone=` qui
+  exclut la barre ; (b) renommer en local les classes non fictives (base locale seulement) ; (c) pas
+  d'image pour cette doc.
