@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phases 0 proposées._
+_Mis à jour le 2026-12-14, lot écrit._
 
-- **État** : découpage et composition validés (2026-12-14) ; phase 0 du lot (20 neufs) et des erreurs prévues
-  (12 repris) proposées · **Prochaine action** : après le « oui » de David, worktree
-  `../ubumaths-wt-series-6e-fractions`, générateurs `docs/wip/questions/series-6e-fractions.py` et
-  `…-erreurs.py` · **En attente de David** : validation 3 (les deux phases 0) · **Pièges en cours** : 0 chapitre
-  de classe lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phases 0 validées ; 20 modèles neufs et erreurs prévues de 12 publiés écrits, specs vertes, branche
+  `feat/series-6e-fractions` poussée (pas de PR) · **Prochaine action** : après les deux écritures de David, ids
+  commités, `migration-rangement.ts`, PR · **En attente de David** : `create-questions --publier` et
+  `update-published-questions --lot fractions-erreurs-6 --publier` · **Pièges en cours** : 0 chapitre de classe
+  lié · **Worktree / branche** : `../ubumaths-wt-series-6e-fractions`, `feat/series-6e-fractions`.
 
 ---
 
@@ -202,3 +202,35 @@ moins 1 ; case 2 → le numérateur (a), le quotient + 2, le quotient lui-même 
 (n + 1)/d ; relations usuelles → numérateur recopié (p), nombre de zéros faux (r × 10, r ÷ 10), somme des
 numérateurs et des dénominateurs (v3), 4 − p (v4) ; forme décimale → barre lue comme une virgule (« 1,2 » pour 1/2),
 numérateur seul (0,1), renversée (2 pour 1/2).
+
+### Réponse de David (2026-12-14)
+
+« oui » : les deux phases 0 validées telles quelles.
+
+## Lot des modèles : écriture (2026-12-14)
+
+- Worktree `../ubumaths-wt-series-6e-fractions`, branche `feat/series-6e-fractions` (poussée). Générateur
+  `docs/wip/questions/series-6e-fractions.py` → `scripts/questions/6e-series-fractions/` : **20** modèles,
+  `grades: ['6']`, brouillons, rangement = nœud du point.
+- Vérifié : `question:specs` 20/20 sans échec ni avertissement (50 tirages chacun) ; simulation contre la prod :
+  20 à créer, 0 déjà en base ; créés en base locale (copie dans le scratchpad) ; aperçu admin (`pnpm voir --compte
+admin --chrome`) de P1, A1, M4, M7 : énoncés, cases, choix lisibles, 0 erreur de console.
+- Ordre affiché des étapes de M4 (`ranger-attendus.ts`) : `['3', '0', '1', '2']`, pour les deux variations.
+- Corrigé en route : le `?` d'un énoncé (`6 × ? = 4`, `3/4 = ?/20`) est lu comme une case → `\ldots` (M2, M6) ;
+  `\textcolor` hors `$` (C5, M3).
+- A1 v2 : « à quelle distance de A placer le point de a/n ? » au lieu d'une seconde variation « en quarts » (même
+  geste que v1) ; mêmes trois erreurs par case.
+
+## Erreurs prévues des modèles publiés : écriture (2026-12-14)
+
+- Générateur `docs/wip/questions/series-6e-fractions-erreurs.py`, instantané `scripts/questions/6e-series-fractions-publies/`
+  → `scripts/questions/6e-series-fractions-erreurs/` (12 modèles, **31 cases**, **85** erreurs prévues, une spec
+  `incorrect` avec message par erreur), lot `fractions-erreurs-6` de `update-published-questions.ts`.
+- Vérifié : `question:specs` 12/12 vertes, sans avertissement ; seuls `expectedErrors` et `testSpecs` changent
+  (contrôle par script) ; le générateur vérifie qu'aucune erreur ne tombe sur la bonne réponse de sa spec ni sur
+  une autre erreur de la case ; simulation : 12 cibles, les specs neuves rouges sur la prod, vertes sur le fichier.
+- Écarts à la phase 0 : eae76a51, la case sans erreur est en **v1** (case 2 : la fraction a déjà le dénominateur
+  demandé) : « multipliée pour rien » (× k, × D) ; 93147367 v1 : deux erreurs (barre lue comme une virgule,
+  numérateur recopié) ; dd7db98e : la fraction est tirée d'une liste, sans numérateur ni dénominateur en
+  variables : virgule décalée d'un rang, dans un sens ou dans l'autre ; 0d011693 v4 : numérateur recopié et « un
+  seul quart retiré au lieu d'un demi ».
