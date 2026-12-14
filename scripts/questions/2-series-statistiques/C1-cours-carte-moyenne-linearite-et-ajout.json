@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-369"
+	},
+	"title": "Cours : moyenne, linéarité et ajout d'une valeur",
+	"description": "Carte de cours : moyenne = somme / effectif, somme = N × moyenne, ax + b → am + b, ajout d'une valeur plus grande, plus petite ou égale à la moyenne, division par N + 1",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on la moyenne d'une série ? Que devient-elle si on ajoute $b$ à chaque valeur, ou si on multiplie chaque valeur par $a$ ? Et si on ajoute une valeur à la série ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **moyenne** d'une série de $N$ valeurs est $\\bar{x}=\\dfrac{\\text{somme des valeurs}}{N}$ ; donc la somme des valeurs vaut $\\textcolor{{{color:primary.0}}}{N\\times\\bar{x}}$.",
+					"Si on **ajoute** $b$ à chaque valeur, la moyenne augmente de $b$ ; si on **multiplie** chaque valeur par $a$, la moyenne est multipliée par $a$ : les valeurs $ax+b$ ont pour moyenne $\\textcolor{{{color:primary.0}}}{a\\bar{x}+b}$.",
+					"Si on ajoute à la série une valeur **plus grande** que la moyenne, la moyenne augmente ; **plus petite**, elle diminue ; **égale**, elle ne change pas.",
+					"Après l'ajout d'une valeur $v$, la nouvelle moyenne est $\\dfrac{N\\times\\bar{x}+v}{N+1}$ : il y a maintenant $\\textcolor{{{color:primary.0}}}{N+1}$ valeurs."
+				]
+			},
+			"hint": "Pense à ce que vaut la somme des valeurs quand on connaît la moyenne et l'effectif."
+		}
+	],
+	"testSpecs": []
+}

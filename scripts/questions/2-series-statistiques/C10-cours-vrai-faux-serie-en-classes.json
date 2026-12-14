@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "2-381"
+	},
+	"title": "Cours : série regroupée en classes, vrai ou faux",
+	"description": "Vrai ou faux : classe médiane ≠ classe modale, moyenne par les centres = estimation, centres pondérés, la médiane estimée est dans la classe médiane, centre d'une classe",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : la classe médiane est la classe qui a le plus grand effectif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La classe de plus grand effectif est la $\\textcolor{{{color:primary.0}}}{\\text{classe modale}}$. La classe médiane est celle où l'effectif cumulé atteint la moitié de l'effectif total."
+				]
+			},
+			"hint": "Distingue la classe la plus remplie, la classe qui contient la valeur du milieu, et le centre d'une classe."
+		},
+		{
+			"statement": "Vrai ou faux : la moyenne calculée avec les centres des classes est une valeur approchée de la moyenne de la série.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On remplace chaque valeur par le centre de sa classe : on obtient une $\\textcolor{{{color:primary.0}}}{\\text{estimation}}$, pas la moyenne exacte."
+				]
+			},
+			"hint": "Distingue la classe la plus remplie, la classe qui contient la valeur du milieu, et le centre d'une classe."
+		},
+		{
+			"statement": "Vrai ou faux : la moyenne d'une série regroupée en classes est la moyenne des centres des classes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Chaque centre doit être $\\textcolor{{{color:primary.0}}}{\\text{pondéré par l'effectif}}$ de sa classe : une classe de $30$ valeurs compte plus qu'une classe de $2$ valeurs."
+				]
+			},
+			"hint": "Distingue la classe la plus remplie, la classe qui contient la valeur du milieu, et le centre d'une classe."
+		},
+		{
+			"statement": "Vrai ou faux : la médiane estimée d'une série regroupée en classes se trouve dans la classe médiane.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La classe médiane est justement celle qui $\\textcolor{{{color:primary.0}}}{\\text{contient la médiane}}$ : on l'estime à l'intérieur de cette classe."
+				]
+			},
+			"hint": "Distingue la classe la plus remplie, la classe qui contient la valeur du milieu, et le centre d'une classe."
+		},
+		{
+			"statement": "Vrai ou faux : le centre de la classe $[10\\,;20[$ est $15$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le centre est la moyenne des bornes : $\\textcolor{{{color:primary.0}}}{\\dfrac{10+20}{2}=15}$."
+				]
+			},
+			"hint": "Distingue la classe la plus remplie, la classe qui contient la valeur du milieu, et le centre d'une classe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

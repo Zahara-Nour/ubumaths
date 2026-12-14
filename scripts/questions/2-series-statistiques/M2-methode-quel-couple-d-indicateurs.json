@@ -1,0 +1,285 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "2-483"
+	},
+	"title": "Méthode : comparer deux séries, quel couple d'indicateurs ?",
+	"description": "Choisir les indicateurs, sans calculer : valeurs extrêmes → médiane et écart interquartile, moyenne et écart type, boîtes à moustaches, régularité → dispersion, résultats → position (pièges : prendre l'écart type pour un niveau, mélanger moyenne et médiane)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les salaires de deux entreprises comptent quelques valeurs très grandes (ceux des dirigeants). Quels indicateurs comparer ?\n\n```choix\n- les médianes et les écarts interquartiles\n- les moyennes et les écarts types\n- les étendues seulement\n- la moyenne de l'une et la médiane de l'autre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs extrêmes tirent la moyenne et l'écart type ; la $\\textcolor{{{color:primary.0}}}{\\text{médiane}}$ et l'écart interquartile n'y sont pas sensibles.",
+					"L'étendue dépend justement des deux valeurs extrêmes ; et on ne compare jamais une moyenne à une médiane."
+				]
+			},
+			"hint": "La question porte-t-elle sur le niveau (la position) ou sur la régularité (la dispersion) ?"
+		},
+		{
+			"statement": "On connaît la moyenne et l'écart type des notes de deux classes. Que comparer ?\n\n```choix\n- les moyennes pour le niveau, les écarts types pour l'homogénéité\n- les écarts types pour le niveau\n- la moyenne de la première à l'écart type de la seconde\n- seulement les moyennes : l'écart type ne sert pas à comparer\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le couple $\\textcolor{{{color:primary.0}}}{\\text{moyenne – écart type}}$ : la moyenne situe les notes, l'écart type mesure leur dispersion.",
+					"L'écart type ne dit pas qui a les meilleures notes ; il dit laquelle des deux classes est la plus homogène."
+				]
+			},
+			"hint": "La question porte-t-elle sur le niveau (la position) ou sur la régularité (la dispersion) ?"
+		},
+		{
+			"statement": "On a les boîtes à moustaches de deux séries. Que regarder ?\n\n```choix\n- la position des médianes, puis la largeur des boîtes, $Q_3-Q_1$\n- la longueur des moustaches seulement\n- la boîte la plus large : c'est elle qui a les plus grandes valeurs\n- la position des maximums seulement\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La médiane, le trait dans la boîte, donne la $\\textcolor{{{color:primary.0}}}{\\text{position}}$ ; la largeur de la boîte, l'écart interquartile, donne la dispersion.",
+					"Les moustaches vont jusqu'aux valeurs extrêmes ; une boîte large n'a pas forcément des valeurs plus grandes, ses valeurs sont plus étalées."
+				]
+			},
+			"hint": "La question porte-t-elle sur le niveau (la position) ou sur la régularité (la dispersion) ?"
+		},
+		{
+			"statement": "On demande lequel de deux archers est le plus régulier. Que compare-t-on ?\n\n```choix\n- leurs écarts types : le plus petit est le plus régulier\n- leurs moyennes : la plus grande est la plus régulière\n- leurs écarts types : le plus grand est le plus régulier\n- leurs meilleurs scores\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Régulier veut dire des scores $\\textcolor{{{color:primary.0}}}{\\text{peu dispersés}}$ : on compare les écarts types, et le plus petit l'emporte.",
+					"La moyenne dit qui marque le plus de points, pas qui est régulier ; un grand écart type signale des scores très variables."
+				]
+			},
+			"hint": "La question porte-t-elle sur le niveau (la position) ou sur la régularité (la dispersion) ?"
+		},
+		{
+			"statement": "Deux classes ont passé le même devoir. On demande laquelle a les meilleurs résultats. Que compare-t-on ?\n\n```choix\n- un indicateur de position : les moyennes, ou les médianes\n- les écarts types\n- les écarts interquartiles\n- la meilleure note de chaque classe\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les meilleurs résultats : on regarde $\\textcolor{{{color:primary.0}}}{\\text{où sont les notes}}$, donc la moyenne ou la médiane.",
+					"Écart type et écart interquartile mesurent la dispersion ; la meilleure note seule ne représente pas la classe."
+				]
+			},
+			"hint": "La question porte-t-elle sur le niveau (la position) ou sur la régularité (la dispersion) ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "médiane et écart interquartile",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moyenne et écart type",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : étendues",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mélange",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "moyenne et écart type",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : écart type = niveau",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mélange",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moyennes seules",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "médianes et largeur des boîtes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moustaches",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : boîte large = grand",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : maximums",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "plus petit écart type",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moyennes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : plus grand écart type",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : meilleurs scores",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "position",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : écarts types",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : écarts interquartiles",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : meilleure note",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

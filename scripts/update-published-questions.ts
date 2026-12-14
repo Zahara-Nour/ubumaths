@@ -41,7 +41,7 @@
  *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp,
  *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3, symetrie-erreurs-6,
  *          series-2de-variations, integration-erreurs-tcomp, equa-diff-erreurs-tspe,
- *          vecteurs-erreurs-3
+ *          vecteurs-erreurs-3, series-2de-statistiques
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -556,6 +556,24 @@ const SERIES_2DE_VARIATIONS: readonly string[] = [
 	'd49de3f3-05c3-4986-8825-9e13b4544161', // 2 « Résoudre f(x) = k (fonction affine) »
 	'e372112e-c0f1-4b8d-9fad-cf84372bd1dc', // 2 « Maximum et minimum sur un intervalle »
 	'f34d0f5f-08fc-40ee-b102-ab835f93681b' // 2 « Longueur approchée d'une portion de courbe, en Python »
+];
+
+/** Erreurs prévues des modèles publiés repris dans les séries des Statistiques (2de) */
+const SERIES_2DE_STATISTIQUES: readonly string[] = [
+	'03d8f171-09b1-43e3-987d-1c19f963372b', // 2 « Moyenne à partir des moyennes des classes »
+	'3c411c3b-354b-4e66-91ce-64c6308860e0', // 2 « Médiane après l'ajout ou le retrait d'une valeur »
+	'4ce02817-c5b4-4500-9d0c-0bbf7be0a662', // 2,1_TECHNO « Lire une fonction Python qui renvoie une moyenne »
+	'6b2b7055-f935-4481-98b2-f0704be3a0f3', // 2 « Comparer deux séries : médiane et écart interquartile »
+	'7a56029d-3c3b-4dcd-a7fc-c94912d9d80f', // 2 « Lire un polygone des fréquences cumulées »
+	'7bb351d0-be4f-4b90-a70c-471560537518', // 4 « Problèmes avec les indicateurs »
+	'7ca1d2da-5519-4968-b903-5003ed4b1502', // 2 « Lire un histogramme »
+	'8d94fd69-4375-4773-8eef-63f59f05a0ce', // 2 « Estimer la médiane d'une série regroupée en classes »
+	'90e2e7d8-4c6a-4ce9-b870-79e300381d14', // 2 « Moyenne d'une série regroupée en classes »
+	'a4de4154-a681-48b9-802a-f5f1b9df6fb9', // 2 « Moyenne après l'ajout ou le retrait d'une valeur »
+	'ba0925ce-e338-4a87-91f5-270c55329e0b', // 2 « Linéarité de la moyenne »
+	'e8990535-33cf-43c2-ae54-c72a94136afb', // 4 « Interpréter la médiane »
+	'ef92701a-a752-42b5-9873-7aa9f2035166', // 2 « Écart type d'une série »
+	'f77e86cf-e00f-41e7-a214-2b5ccefecf01' // 2 « Lire une fonction Python qui renvoie un écart type »
 ];
 
 /** Erreurs prévues des modèles publiés repris dans les séries des Équations et inéquations (2de) */
@@ -1103,6 +1121,10 @@ const LOTS: Record<string, Lot> = {
 	'series-2de-variations': {
 		dossier: 'scripts/questions/2-series-variations-publies',
 		cibles: SERIES_2DE_VARIATIONS
+	},
+	'series-2de-statistiques': {
+		dossier: 'scripts/questions/2-series-statistiques-publies',
+		cibles: SERIES_2DE_STATISTIQUES
 	},
 	'ajustement-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-ajustement-erreurs',

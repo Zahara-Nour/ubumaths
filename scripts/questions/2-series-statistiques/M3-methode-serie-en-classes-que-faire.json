@@ -1,0 +1,285 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-380"
+	},
+	"title": "Méthode : série regroupée en classes, que faire ?",
+	"description": "Choisir la démarche, sans calculer : moyennes des classes pondérées, centres pondérés, classe médiane par les effectifs cumulés, médiane par proportionnalité, médiane sur le polygone (pièges : centres sans les effectifs, classe de plus grand effectif)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît, pour chaque classe, son effectif et la moyenne des valeurs de la classe. Comment calculer la moyenne de la série ?\n\n```choix\n- faire la moyenne des moyennes des classes, pondérée par les effectifs\n- faire la moyenne des moyennes des classes, sans les effectifs\n- faire la moyenne pondérée des centres des classes, sans les moyennes données\n- diviser la somme des moyennes des classes par l'effectif total\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Moyenne d'une classe × effectif = $\\textcolor{{{color:primary.0}}}{\\text{somme des valeurs}}$ de la classe : on additionne ces sommes et on divise par l'effectif total.",
+					"Sans les effectifs, une petite classe compte autant qu'une grande ; les centres ne donnent qu'une estimation, moins précise que les moyennes données."
+				]
+			},
+			"hint": "Moyenne : chaque classe compte selon son effectif. Médiane : on cumule jusqu'à la moitié."
+		},
+		{
+			"statement": "On ne connaît que les classes et leurs effectifs. Comment estimer la moyenne ?\n\n```choix\n- remplacer chaque valeur par le centre de sa classe, puis faire la moyenne pondérée par les effectifs\n- faire la moyenne des centres des classes\n- remplacer chaque valeur par la borne inférieure de sa classe\n- diviser l'effectif total par le nombre de classes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs sont supposées réparties uniformément : chaque classe est représentée par son $\\textcolor{{{color:primary.0}}}{\\text{centre}}$, compté autant de fois que son effectif.",
+					"La borne inférieure sous-estime chaque valeur ; l'effectif total divisé par le nombre de classes est un effectif moyen, pas une valeur de la série."
+				]
+			},
+			"hint": "Moyenne : chaque classe compte selon son effectif. Médiane : on cumule jusqu'à la moitié."
+		},
+		{
+			"statement": "Comment trouver la classe médiane d'une série regroupée en classes ?\n\n```choix\n- calculer les effectifs cumulés croissants, et chercher la classe où ils atteignent la moitié de l'effectif total\n- prendre la classe de plus grand effectif\n- prendre la classe du milieu du tableau\n- prendre la classe dont l'effectif est le plus proche de la moitié de l'effectif total\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La médiane partage la série en deux moitiés : on $\\textcolor{{{color:primary.0}}}{\\text{cumule}}$ les effectifs jusqu'à atteindre la moitié de l'effectif total.",
+					"La classe de plus grand effectif est la classe modale ; la classe du milieu du tableau ne tient pas compte des effectifs."
+				]
+			},
+			"hint": "Moyenne : chaque classe compte selon son effectif. Médiane : on cumule jusqu'à la moitié."
+		},
+		{
+			"statement": "On connaît la classe médiane $[a\\,;b[$. Comment estimer la médiane ?\n\n```choix\n- avancer dans la classe en proportion des valeurs qui manquent pour atteindre la moitié de l'effectif\n- prendre le centre de la classe, $\\dfrac{a+b}{2}$\n- prendre la borne inférieure $a$\n- prendre la borne supérieure $b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On suppose les valeurs réparties uniformément dans la classe médiane : on y avance $\\textcolor{{{color:primary.0}}}{\\text{proportionnellement}}$ au nombre de valeurs qui manquent pour atteindre la moitié.",
+					"Le centre de la classe n'est la médiane estimée que si la moitié tombe pile au milieu de la classe ; les bornes ne le sont presque jamais."
+				]
+			},
+			"hint": "Moyenne : chaque classe compte selon son effectif. Médiane : on cumule jusqu'à la moitié."
+		},
+		{
+			"statement": "On a le polygone des fréquences cumulées croissantes. Comment lire une estimation de la médiane ?\n\n```choix\n- lire l'abscisse du point du polygone d'ordonnée $0{,}5$\n- lire l'ordonnée du point d'abscisse $0{,}5$\n- lire l'abscisse du point le plus haut\n- lire l'abscisse du point d'ordonnée $0{,}25$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La médiane est la valeur sous laquelle se trouve $\\textcolor{{{color:primary.0}}}{\\text{la moitié}}$ des valeurs : on part de $0{,}5$ sur l'axe des ordonnées et on lit l'abscisse.",
+					"Le point le plus haut est à $1$ : c'est la fin de la série ; l'ordonnée $0{,}25$ donne le premier quartile."
+				]
+			},
+			"hint": "Moyenne : chaque classe compte selon son effectif. Médiane : on cumule jusqu'à la moitié."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "moyennes pondérées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans les effectifs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : centres",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme des moyennes / N",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "centres pondérés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : centres seuls",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bornes inférieures",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : effectif moyen",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "effectifs cumulés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : classe modale",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : classe du milieu",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : effectif proche de N/2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "proportionnalité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : centre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : borne inférieure",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : borne supérieure",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "abscisse du point d'ordonnée 0,5",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : axes inversés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point le plus haut",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quartile",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
