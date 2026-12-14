@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit._
+_Mis à jour le 2026-12-14, PR du lot ouverte._
 
-- **État** : phase 0 validée ; lot des 10 neufs écrit et vérifié (section « Lot écrit ») · **Prochaine action** :
-  après la création des brouillons en prod, commiter les ids, écrire la migration de rangement
-  (`migration-rangement.ts --dir`), puis ouvrir la PR · **En attente de David** : `create-questions --publier` avec le
-  chemin absolu du worktree ; lot `binomiale-erreurs-tspe` (erreurs des 3 publiés) · **Pièges en cours** : modèle de
-  chapitre sans chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-tcomp-geometrique`,
-  `feat/series-tcomp-geometrique`.
+- **État** : 10 brouillons en prod ; PR du lot et de la migration de rangement ouverte (section « Brouillons en prod,
+  migration, PR ») · **Prochaine action** : au merge, `migration list --linked`, puis `db:migrate` par David, vérifier le
+  rangement en prod, puis relecture des 10 brouillons dans `/dev/modeles?noeud=T_COMP&statut=draft` · **En attente de
+  David** : `db:migrate` après le merge ; lot `binomiale-erreurs-tspe` (erreurs des 3 publiés) · **Pièges en cours** :
+  modèle de chapitre sans chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-tcomp-geometrique`,
+  `feat/series-tcomp-geometrique` (retiré au merge) ; le fichier des séries se fera dans un worktree neuf.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -112,9 +112,18 @@ ce lot, lancé par David, les livre aux deux chantiers.
 - W8 v1 et W9 : erreurs adaptées à la situation (dé : P(X = 6), P(X > 5), 5/6 ; appels : exposant k, p et 1 − p
   échangés, succès oublié) ; W9 v0 a une case choix « 100 ans n'est pas une durée certaine ».
 
+## Brouillons en prod, migration, PR (2026-12-14)
+
+- David a créé les 10 brouillons en prod (`create-questions --publier`) : 10 créés, ids commités.
+- `migration-rangement.ts` : 10 « rangé », aucun refus → `20261214111816_questions_tcomp_series_geometrique_rangement_tags.sql`.
+  Test `migrations-rangement-tags.test.ts` rouge sans elle (5 échecs), vert avec. Question d'accès : personne ne lit rien
+  de neuf (brouillons). `security-auditor` : aucun finding (structure identique à la migration sœur de la binomiale de
+  Tle spé ; prod mesurée : 10 brouillons sans nœud ni tag, 7 points sur leurs sous-notions).
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
 - 2026-12-14 : composition et questions 1 à 5 validées (« oui ») ; prochaine étape : phase 0 du lot.
 - 2026-12-14 : phase 0 du lot proposée (W1 à W10) ; erreurs des 3 publiés déjà dans le lot de #4058.
 - 2026-12-14 : phase 0 validée ; lot écrit, specs vertes, essai local ; brouillons en prod demandés à David.
+- 2026-12-14 : brouillons créés par David ; migration de rangement, preuve rouge, audit ; PR ouverte.
