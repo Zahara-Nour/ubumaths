@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après le `db:migrate` de #4038._
+_Mis à jour le 2026-12-14, après #4046._
 
-- **État** : 20 brouillons en prod, rangés et tagués (vérifié en lecture) ; erreurs prévues des 18 publiés écrites ·
-  **Prochaine action** : après l'écriture en prod, vérifier en prod, commiter le fichier, PR, merge · **En
-  attente de David** : `creer-series-chapitre --publier` sur le fichier du worktree ·
-  **Pièges en cours** : N16 tagué TCOMP-323 (et non 328) · **Worktree / branche** : `ubumaths-wt-series-tcomp-ajustement-fichier`,
-  `feat/series-tcomp-ajustement-fichier`.
+- **État** : chantier clos — 29 séries en prod, rattachées au modèle de chapitre (#4046), fichier
+  `scripts/series/chapitres/T_COMP-ajustement.json` · **Prochaine action** : aucune (chapitre suivant :
+  `/series-chapitre T_COMP`, Convexité) · **En attente de David** : rien · **Pièges en cours** : N16 tagué TCOMP-323
+  (et non 328) ; 0 chapitre de classe lié, les séries ne sont publiées nulle part tant qu'une classe n'est pas liée ·
+  **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -41,7 +41,7 @@ partie, et la Préparation). Le compte exact par `question:specs --file` au lot.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
 
-Données : [`questions/series-tcomp-ajustement-composition.py`](questions/series-tcomp-ajustement-composition.py).
+Données : [`questions/series-tcomp-ajustement-composition.py`](../../wip/questions/series-tcomp-ajustement-composition.py).
 Page à cocher, une fiche par modèle rangée par série : https://claude.ai/artifact/HmCavSJ5Br8Z3iiqbK5ujG (capacité
 `db`).
 
@@ -245,6 +245,11 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/sc
   0 écriture. `pnpm voir` côté prof : Préparation dans sa section, trois parties, groupes, bilans en fin de partie,
   0 erreur de console.
 
+- Écriture en prod par David (`creer-series-chapitre --publier`, sur le fichier du worktree) : 29 enregistrées,
+  29 rattachées, 0 publication (aucun chapitre lié). Vérifié en prod : 29 séries, 29 rattachements, 1 en Préparation,
+  aucune série typée sans notion ni partie, 88 lignes et 147 questions (comme le fichier), 41 lignes à variations
+  retenues. Fichier commité avec ses ids, #4046 mergée.
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition et page à cocher.
@@ -261,3 +266,4 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/sc
   contrôle ; publication demandée.
 - 2026-12-14 : 20 neufs publiés par David ; fichier des 29 séries écrit, simulé, essayé en local ; écriture en prod
   demandée.
+- 2026-12-14 : 29 séries écrites en prod par David, vérifiées ; #4046 mergée ; chantier clos, journal archivé.

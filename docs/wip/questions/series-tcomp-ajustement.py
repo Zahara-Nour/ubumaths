@@ -1,7 +1,7 @@
 """Écrit les 20 modèles neufs du chantier series-tcomp-ajustement (Terminale maths complémentaires,
 « Chercher une loi dans un nuage de points : l'ajustement ») dans scripts/questions/tcomp-series-ajustement/.
 
-Phase 0 validée par David le 2026-12-13 : docs/wip/series-tcomp-ajustement-progress.md, section « Lot des
+Phase 0 validée par David le 2026-12-13 : docs/archive/wip/series-tcomp-ajustement-progress.md, section « Lot des
 modèles : phase 0 », N1 à N20. Écart à la phase 0 : N16 est tagué TCOMP-323 (changement de variable), pas
 TCOMP-328 : un point doit être sur le nœud du modèle ou sur sa notion (migration-rangement.ts).
 
