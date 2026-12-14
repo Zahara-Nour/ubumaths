@@ -1,0 +1,133 @@
+{
+	"id": "223de1d8-014a-468c-84e5-9f88c303f094",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > caractérisation",
+		"point": "6-189"
+	},
+	"title": "Vrai ou faux : la définition de la proportionnalité",
+	"description": "Vrai ou faux : « p € le kilo » (prix tiré), 2 kg de plus ne coûtent pas 2 € de plus, masse × 3 donne prix × 3",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les pommes coûtent ${{p}}~\\unit{€}$ le kilo. Cela veut dire que $1~\\unit{kg}$ de pommes coûte ${{p}}~\\unit{€}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}« Le kilo » veut dire « pour $1~\\text{kg}$ » : $1~\\text{kg}$ coûte $\\textcolor{{{color:primary.0}}}{{{p}}~\\text{€}}$."
+				]
+			},
+			"hint": "Le kilo, c'est combien de kilogrammes ?"
+		},
+		{
+			"statement": "Le prix des pommes est proportionnel à leur masse. Si on achète $2~\\unit{kg}$ de plus, on paie $2~\\unit{€}$ de plus.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Quand on achète $2~\\text{kg}$ de plus, on paie le prix de $2~\\text{kg}$ de plus : $2$ fois le prix d'un kilo, pas $2~\\text{€}$.",
+					"La proportionnalité marche avec la **multiplication** : on n'ajoute pas le même nombre aux deux grandeurs."
+				]
+			},
+			"hint": "Que coûtent $2~\\unit{kg}$ de pommes ?"
+		},
+		{
+			"statement": "Le prix des pommes est proportionnel à leur masse. Quand la masse est multipliée par $3$, le prix est multiplié par $3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la définition : quand l'une des grandeurs est multipliée par $3$, l'autre est multipliée par $\\textcolor{{{color:primary.0}}}{3}$."
+				]
+			},
+			"hint": "Relis la définition de deux grandeurs proportionnelles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

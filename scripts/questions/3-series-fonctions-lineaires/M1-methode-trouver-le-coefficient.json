@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-043"
+	},
+	"title": "Méthode : trouver le coefficient d'une fonction linéaire",
+	"description": "Choisir le calcul du coefficient a sans le faire : f(4) = 12 → 12 ÷ 4 ; tableau → image ÷ nombre (pièges : produit, différence, quotient renversé)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est linéaire et $f(4)=12$. Pour trouver son coefficient $a$, que faut-il calculer ?\n\n```choix\n- $12\\div 4$\n- $12\\times 4$\n- $12-4$\n- $4\\div 12$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(4)=a\\times 4=12$ : le coefficient est le nombre qui multiplie $4$ pour donner $12$.",
+					"On calcule donc $a=12\\div 4$ : on divise l'image par le nombre."
+				]
+			},
+			"hint": "Pour une fonction linéaire, $f(x)=a\\times x$ : $a$ est le nombre par lequel on multiplie $x$."
+		},
+		{
+			"statement": "La fonction $f$ est linéaire. Voici un tableau de valeurs de $f$ :\n\n$\\begin{array}{|l|c|c|} x & 3 & 5 \\\\ f(x) & 21 & 35 \\end{array}$\n\nPour trouver son coefficient $a$, que faut-il calculer ?\n\n```choix\n- $21\\div 3$\n- $21\\times 3$\n- $35-21$\n- $3\\div 21$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le tableau est un tableau de proportionnalité : on passe de la ligne de $x$ à la ligne de $f(x)$ en multipliant par $a$.",
+					"On calcule donc $a=21\\div 3$ (ou $35\\div 5$) : une image divisée par son nombre."
+				]
+			},
+			"hint": "Pour une fonction linéaire, $f(x)=a\\times x$ : $a$ est le nombre par lequel on multiplie $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "12 ÷ 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 12 × 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 12 − 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 4 ÷ 12",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "21 ÷ 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 21 × 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 35 − 21",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3 ÷ 21",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -37,7 +37,8 @@
  *          logarithme-erreurs-tspe, series-2de-information, division-erreurs-6,
  *          ajustement-erreurs-tcomp, series-2de-vecteurs, fractions-erreurs-6,
  *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3, angles-erreurs-6,
- *          binomiale-erreurs-tspe, series-2de-equations
+ *          binomiale-erreurs-tspe, series-2de-equations, fonctions-lineaires-erreurs-3,
+ *          proportionnalite-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -333,6 +334,20 @@ const FRACTIONS_ERREURS_6: readonly string[] = [
 	'eae76a51-a027-46c8-825e-bd8d5d897025' // 6 « Mettre deux fractions au même dénominateur »
 ];
 
+/** Chantier `series-6e-proportionnalite` : erreurs prévues ajoutées aux modèles publiés repris dans les
+ *  séries du chapitre « la proportionnalité » (6e) ; rien d'autre ne change */
+const PROPORTIONNALITE_ERREURS_6: readonly string[] = [
+	'1dd68bdd-2c62-4dd5-8908-b82b6a013a7d', // CM1 « Résoudre un problème de proportionnalité »
+	'3838457d-87ce-4b1e-a19e-a59ad2cd0c98', // 6 « Représenter une situation de proportionnalité par un tableau »
+	'4b080eed-cd49-4e7a-a017-532153d25e66', // 6 « Calculer une quatrième proportionnelle »
+	'52bf3fb9-a815-4a94-9425-f524278fbbc1', // 6 « Calculer la longueur réelle »
+	'5343077e-3b0a-4bbe-980a-e584b216d45e', // CM2 « Problèmes de proportionnalité (linéarité) »
+	'5e4e5e9d-68df-43b4-ac6f-08c4ffd37325', // 6 « Calculer la longueur sur une carte »
+	'7981dab0-c1f9-4e87-961f-91be61e698dc', // 6 « Repérer double, moitié, quadruple, quart et tiers »
+	'd960edfb-120f-44ba-a118-cfbcd629caf3', // 6 « Comprendre « prix au kilo » et « par minute » »
+	'e0ccaf84-14b4-4422-8dc0-f5da48c87c42' // 6 « Résoudre un petit exercice de proportionnalité »
+];
+
 const ANGLES_ERREURS_6: readonly string[] = [
 	'c8741112-74d0-47e5-8131-e31eec8cf93f', // 6 « Le vocabulaire des angles »,
 	'e60b68f8-4e58-452f-a92f-d17382d8043f' // 6 « Définition de la bissectrice d'un angle »
@@ -607,6 +622,26 @@ const FONCTIONS_ERREURS_3: readonly string[] = [
 	'edcc194a-bf2a-45ea-a20f-dd1d06713cdc' // 4 « Appliquer un programme de calcul »
 ];
 
+/** Erreurs prévues de 15 modèles publiés repris dans les séries de « Fonctions linéaires » (3e,
+ *  chantier series-3e-fonctions-lineaires, phase 0 validée par David le 2026-12-14) */
+const FONCTIONS_LINEAIRES_ERREURS_3: readonly string[] = [
+	'19889310-745e-4dba-b236-38b3f813e71d', // 3 « Proportionnalité, graphique et Thalès »
+	'24f7a007-bb6a-42a4-b1b0-de257308b375', // 3 « Diminution »
+	'290dcf6f-02ee-4c2b-a38f-fa4e860e601c', // 3 « Augmentation »
+	'44a3062b-4e55-44e8-b40d-ac7218b58cb7', // 4 « Calculer une quatrième proportionnelle »
+	'45247528-23f3-44cc-860e-afe643abaf2b', // 3 « Fonction linéaire et proportionnalité »
+	'4f599434-9927-4420-bf62-f8047ca65bec', // 4 « Calculer avec des pourcentages »
+	'570a6e6b-5a4c-448e-bbf2-0eff29c4e0ba', // 5 « Reconnaître la proportionnalité par les quotients »
+	'76f5f143-14c0-4181-8e8c-525aa4f99292', // 4,3 « Diminution et coefficient multiplicateur »
+	'77500c81-ffb6-4404-a096-89476d219565', // 3 « Résoudre f(x) ⩽ k sur un graphique »
+	'81dda1bd-cd4f-4055-9427-072d8f7f513c', // 3 « Calculer une image par une fonction linéaire »
+	'ae7a332e-c69a-4f4a-aa32-cb38c6b1ef42', // 5 « Déterminer le coefficient de proportionnalité »
+	'ccb51039-cf8d-4edf-8d8e-9288e8fa11e2', // 4,3 « Augmentation et coefficient multiplicateur »
+	'd727be44-bd71-4697-ba1e-c56167b8ac63', // 4 « Le coefficient multiplicateur »
+	'eb04ebf7-8476-4c01-8e6b-25fc488a1acb', // 3 « Résoudre f(x) = k sur un graphique »
+	'ef08a256-64ee-49d4-aad7-d87a8a9d7d02' // 5 « Utiliser un pourcentage : réduction »
+];
+
 /** Erreurs prévues de 8 modèles publiés repris dans les séries de « Statistiques » (3e,
  *  chantier series-3e-statistiques) */
 const STATISTIQUES_ERREURS_3: readonly string[] = [
@@ -784,6 +819,10 @@ const LOTS: Record<string, Lot> = {
 		dossier: 'scripts/questions/6e-series-angles-erreurs',
 		cibles: ANGLES_ERREURS_6
 	},
+	'proportionnalite-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-proportionnalite-erreurs',
+		cibles: PROPORTIONNALITE_ERREURS_6
+	},
 	'series-2de-arithmetique': {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',
 		cibles: SERIES_2DE_ARITHMETIQUE
@@ -807,6 +846,10 @@ const LOTS: Record<string, Lot> = {
 	'fonctions-erreurs-3': {
 		dossier: 'scripts/questions/3-series-fonctions-publies',
 		cibles: FONCTIONS_ERREURS_3
+	},
+	'fonctions-lineaires-erreurs-3': {
+		dossier: 'scripts/questions/3-series-fonctions-lineaires-publies',
+		cibles: FONCTIONS_LINEAIRES_ERREURS_3
 	},
 	'statistiques-erreurs-3': {
 		dossier: 'scripts/questions/3-series-statistiques-publies',

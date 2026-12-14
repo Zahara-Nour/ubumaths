@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-041"
+	},
+	"title": "Cours : la fonction linéaire",
+	"description": "Carte de cours : f(x) = ax, coefficient a, image = multiplier par a, tableau de proportionnalité, droite par l'origine et par (1 ; a)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une **fonction linéaire** ? Comment se représente-t-elle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une fonction **linéaire** est une fonction $f$ définie par $f(x)=ax$, où $a$ est un nombre fixé : le **coefficient** de $f$. On écrit $f : x \\mapsto ax$.",
+					"Pour calculer l'image d'un nombre, on le **multiplie par $a$**. Exemple avec $f(x)=3x$ : $f(2)=6$ et $f(-1)=-3$.",
+					"Un tableau de valeurs de $f$ est un **tableau de proportionnalité** de coefficient $a$ : $f(x)$ est proportionnel à $x$. Et $f(0)=0$.",
+					"Sa représentation graphique est une **droite qui passe par l'origine** du repère, et par le point $(1\\,;\\,a)$."
+				]
+			},
+			"hint": "Linéaire = proportionnel : on multiplie toujours par le même nombre $a$."
+		}
+	],
+	"testSpecs": []
+}

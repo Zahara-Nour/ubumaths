@@ -1,0 +1,166 @@
+{
+	"id": "0875dd5f-5b54-44ab-afc7-f29bfba7e6f0",
+	"rangement": {
+		"noeud": "Proportionnalité > Échelle d'une carte",
+		"point": "6-193"
+	},
+	"title": "Méthode : multiplier ou diviser avec l'échelle d'une carte",
+	"description": "Choix de la démarche : multiplier pour la longueur réelle, diviser pour la longueur sur la carte (nombres tirés ; pièges : l'inverse, ajouter, rien)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur une carte, $1~\\unit{cm}$ représente ${{N}}~\\unit{km}$. On mesure ${{c}}~\\unit{cm}$ sur la carte. Pour trouver la longueur réelle, que faut-il faire ?\n\n```choix\n- Multiplier ${{c}}$ par ${{N}}$\n- Diviser ${{c}}$ par ${{N}}$\n- Ajouter ${{N}}$ à ${{c}}$\n- Rien : la longueur réelle est ${{c}}~\\unit{cm}$\n```",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque centimètre de la carte représente ${{N}}~\\text{km}$ : ${{c}}~\\text{cm}$ représentent ${{c}}$ fois plus, $\\textcolor{{{color:primary.0}}}{{{c}} \\times {{N}}}$.",
+					"La longueur réelle est plus grande que sur la carte : on ne divise pas."
+				]
+			},
+			"hint": "La longueur réelle est-elle plus grande ou plus petite que sur la carte ?"
+		},
+		{
+			"statement": "Sur une carte, $1~\\unit{cm}$ représente ${{N}}~\\unit{km}$. Une route mesure ${{eval:c*N}}~\\unit{km}$ en vrai. Pour trouver sa longueur sur la carte, que faut-il faire ?\n\n```choix\n- Diviser ${{eval:c*N}}$ par ${{N}}$\n- Multiplier ${{eval:c*N}}$ par ${{N}}$\n- Retirer ${{N}}$ à ${{eval:c*N}}$\n- Rien : elle mesure ${{eval:c*N}}~\\unit{cm}$ sur la carte\n```",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur la carte, la route est plus courte : on cherche combien de fois ${{N}}~\\text{km}$ il y a dans ${{eval:c*N}}~\\text{km}$, $\\textcolor{{{color:primary.0}}}{{{eval:c*N}} \\div {{N}}}$.",
+					"Multiplier donnerait une longueur encore plus grande."
+				]
+			},
+			"hint": "La route est-elle plus longue ou plus courte sur la carte ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "multiplier",
+			"variationIndex": 0,
+			"variables": {
+				"N": "5",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser",
+			"variationIndex": 0,
+			"variables": {
+				"N": "5",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 0,
+			"variables": {
+				"N": "5",
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 0,
+			"variables": {
+				"N": "5",
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "diviser",
+			"variationIndex": 1,
+			"variables": {
+				"N": "5",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 1,
+			"variables": {
+				"N": "5",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : retirer",
+			"variationIndex": 1,
+			"variables": {
+				"N": "5",
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 1,
+			"variables": {
+				"N": "5",
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

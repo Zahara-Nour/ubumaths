@@ -1,0 +1,34 @@
+{
+	"id": "5465dec6-d0a8-4b09-9a81-3d3ca3cd9905",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité",
+		"point": "6-192"
+	},
+	"title": "Cours : le tableau de proportionnalité",
+	"description": "Carte de cours : tableau avec noms et unités, le même nombre multiplie chaque colonne, nombre manquant par « 2 fois plus » ou la valeur pour 1, notation prix(2 kg) = 6 €",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment présente-t-on une situation de proportionnalité dans un tableau ? Comment y trouve-t-on un nombre manquant ?\n\n| Masse (kg) | $1$ | $2$ | $4$ |\n|---|---|---|---|\n| Prix (€) | $3$ | $6$ | $?$ |",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une ligne par grandeur, avec **son nom et son unité** : « Masse (kg) », « Prix (€) ».",
+					"On passe d'une ligne à l'autre en multipliant toujours par le même nombre : ici $\\textcolor{{{color:primary.0}}}{\\times 3}$ (le prix d'un kilo est $3~\\text{€}$).",
+					"Un nombre manquant se trouve par le sens : $4~\\text{kg}$, c'est $2$ fois plus que $2~\\text{kg}$, donc $2 \\times 6 = 12~\\text{€}$ ; ou par la valeur pour $1$.",
+					"On écrit aussi : prix$(2~\\text{kg}) = 6~\\text{€}$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on chaque masse pour obtenir le prix ?"
+		}
+	],
+	"testSpecs": []
+}

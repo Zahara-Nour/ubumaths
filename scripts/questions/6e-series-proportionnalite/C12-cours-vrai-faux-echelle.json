@@ -1,0 +1,133 @@
+{
+	"id": "7ca80535-4b54-42ca-a93a-303cbe8d9d72",
+	"rangement": {
+		"noeud": "Proportionnalité > Échelle d'une carte",
+		"point": "6-193"
+	},
+	"title": "Vrai ou faux : l'échelle d'une carte",
+	"description": "Vrai ou faux : 3 cm représentent 3a km (tiré), diviser pour aller sur la carte, longueurs proportionnelles",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur une carte, $1~\\unit{cm}$ représente ${{a}}~\\unit{km}$. Alors $3~\\unit{cm}$ représentent ${{eval:3*a}}~\\unit{km}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$3~\\text{cm}$, c'est $3$ fois $1~\\text{cm}$ : $3 \\times {{a}} = \\textcolor{{{color:primary.0}}}{{{eval:3*a}}~\\text{km}}$."
+				]
+			},
+			"hint": "$3~\\unit{cm}$, c'est combien de fois $1~\\unit{cm}$ ?"
+		},
+		{
+			"statement": "Sur une carte, $1~\\unit{cm}$ représente $5~\\unit{km}$. Alors $10~\\unit{km}$ sont représentés par $50~\\unit{cm}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une longueur réelle se **divise** pour aller sur la carte : $10 \\div 5 = \\textcolor{{{color:primary.0}}}{2}$, soit $2~\\text{cm}$.",
+					"$50~\\text{cm}$ représenteraient $250~\\text{km}$."
+				]
+			},
+			"hint": "La longueur sur la carte est-elle plus petite ou plus grande que la longueur réelle ?"
+		},
+		{
+			"statement": "Sur une même carte, une route deux fois plus longue qu'une autre est tracée deux fois plus longue.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les longueurs sur la carte sont proportionnelles aux longueurs réelles : deux fois plus long en vrai, $\\textcolor{{{color:primary.0}}}{\\text{deux fois plus long}}$ sur la carte."
+				]
+			},
+			"hint": "Les longueurs sur la carte et les longueurs réelles sont-elles proportionnelles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
