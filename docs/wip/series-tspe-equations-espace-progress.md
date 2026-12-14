@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition proposés._
+_Mis à jour le 2026-12-14, découpage et composition validés, phase 0 du lot proposée._
 
-- **État** : découpage et composition proposés sur une seule page (validations 1 et 2), 4 questions posées ·
-  **Prochaine action** : lire la réponse de David (et `db_list verdicts` de la page), puis phase 0 du lot (N1 à N13 +
-  erreurs prévues des publiés) · **En attente de David** : « oui » sur la page à cocher et les 4 questions ·
-  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : aucun (pas encore de
-  fichier hors `docs/`).
+- **État** : découpage et composition validés (« oui » de David) ; phase 0 du lot proposée (validation 3) ·
+  **Prochaine action** : au « oui », worktree `../ubumaths-wt-series-tspe-equations-espace`, générateur des 13 neufs
+  - erreurs prévues des 20 publiés, `question:specs`, essai local · **En attente de David** : « oui » sur la phase 0 ·
+    **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; page à cocher : bloc ranger de `0dacdcc5` non
+    dessiné (vérifier dans l'aperçu admin) · **Worktree / branche** : aucun.
 
 ---
 
@@ -79,3 +79,43 @@ https://claude.ai/artifact/QLz5Ag5f6aytpraBMVBuBL (capacité `db`).
 3. Préparation : `niveauxPreparation: ["1_SPE", "2"]` ? Recommandation : oui.
 4. Erreurs prévues : compléter les 20 modèles publiés repris qui n'en ont pas, approfondissements compris ?
    Recommandation : oui.
+
+### Réponse de David (2026-12-14)
+
+« oui » : découpage et composition validés, aucune case décochée sur la page (`verdicts` vide). Questions 1, 3 et 4 :
+oui (bilans et « Configurations dans un solide » sous Géométrie ; `niveauxPreparation: ["1_SPE", "2"]` ; erreurs
+prévues des 20 publiés complétées). Question 2 (garder ou couper « Positions relatives · Applications », 11
+questions) : un « oui » ne choisit pas entre les deux ; je garde le fichier tel qu'il est (série entière, rien ne
+change) et la question reste ouverte jusqu'au fichier des séries.
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-14)
+
+Tous `T_SPE`, rangés par une migration sous le nœud de leur groupe, tagués d'**un** point. Cartes, vrai/faux et
+choix écrits par l'auteur : **pas d'erreur prévue** (le générateur la refuse) ; le piège de chaque option va dans la
+correction. Cases à écrire : **3 erreurs prévues par case** (jusqu'à 5), de vraies erreurs d'élèves, chacune
+vérifiée par script sur les tirages (jamais égale à la bonne réponse).
+
+| #   | Série                                     | Ce qu'il demande                                                                                                                                                                              | Forme            | Point    | Erreurs prévues                                                                                                                                     |
+| --- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| N1  | Représentation paramétrique · Cours       | Carte : représentation paramétrique de la droite par A de vecteur directeur u⃗ ; un point ↔ une valeur de t ; infinité de représentations                                                     | carte            | TSPE-363 | —                                                                                                                                                   |
+| N2  | Représentation paramétrique · Cours       | Vrai ou faux, 4 variations (une seule représentation ? coefficients de t = vecteur directeur ; t = 0 donne A ; deux valeurs de t pour un point ?)                                             | vrai/faux        | TSPE-366 | —                                                                                                                                                   |
+| N3  | Représentation paramétrique · Méthodes    | « Quelle démarche ? », 4 variations (M ∈ d ? ; représentation de (AB) ; parallèle à d′ par A ; même droite ?)                                                                                 | choix simple     | TSPE-365 | —                                                                                                                                                   |
+| N4  | Équation cartésienne · Cours              | Carte : vecteur normal n⃗(a ; b ; c) ↔ ax + by + cz + d = 0, réciproque, plans x = k, y = k, z = k                                                                                            | carte            | TSPE-364 | —                                                                                                                                                   |
+| N5  | Équation cartésienne · Cours              | Vrai ou faux, 4 variations (2x − y + 3 = 0 est une droite ? ; infinité d'équations ; (1 ; 2 ; 3) normal à x + 2y + 3z = 4 ; (a ; b ; d) normal ?)                                             | vrai/faux        | TSPE-565 | —                                                                                                                                                   |
+| N6  | Équation cartésienne · Méthodes           | « Quelle démarche ? », 4 variations (point + normal ; parallèle à un plan ; plan médiateur ; orthogonal à une droite)                                                                         | choix simple     | TSPE-367 | —                                                                                                                                                   |
+| N7  | Bases et coordonnées · Méthodes           | « Quel système écrire ? », 3 variations (base ? ; coordonnées dans une base ; quatre points coplanaires ?)                                                                                    | choix simple     | TSPE-371 | —                                                                                                                                                   |
+| N8  | Positions relatives · Cours               | Carte : intersection droite/plan, deux plans ; une solution, une infinité (paramètre), équation toujours vraie, aucune                                                                        | carte            | TSPE-568 | —                                                                                                                                                   |
+| N9  | Positions relatives · Cours               | Vrai ou faux, 4 variations (deux plans non parallèles → droite ; deux plans en un point ? ; 0 = 3 → strictement parallèles ; droites non parallèles sécantes ?)                               | vrai/faux        | TSPE-568 | —                                                                                                                                                   |
+| N10 | Positions relatives · Méthodes            | « Quelle démarche ? », 4 variations (droite/plan par u⃗·n⃗ ; deux droites ; deux plans ; point d'intersection droite/plan)                                                                    | choix simple     | TSPE-567 | —                                                                                                                                                   |
+| N11 | Projeté orthogonal · Méthodes             | Ranger les étapes, 2 variations (projeté sur un plan ; projeté sur une droite)                                                                                                                | étapes à ranger  | TSPE-369 | —                                                                                                                                                   |
+| N12 | Configurations dans un solide · Problèmes | Cube ABCDEFGH, repère (A ; AB⃗, AD⃗, AE⃗) : représentation de (EC), (BDG) d'équation x + y − z − 1 = 0, un point de (BDG) ? (choix), intersection de (EC) et (BDG) : t = 2/3 puis coordonnées | cases + un choix | TSPE-567 | t : signe de z mal remplacé (−(1 − t) → −1 − t), d oublié, t = 1/3 ; point : coordonnées avec t = 1/3, A au lieu de E comme origine (3 par case)    |
+| N13 | Configurations dans un solide · Problèmes | Tétraèdre OABC, A(a ; 0 ; 0), B(0 ; b ; 0), C(0 ; 0 ; c) tirés : vecteur normal à (ABC), équation de (ABC), projeté H de O, distance OH                                                       | cases            | TSPE-369 | normal (a ; b ; c) au lieu de (1/a ; 1/b ; 1/c) ; équation x + y + z = 1 ; OH² au lieu de OH ; H pris égal au centre de gravité de ABC (3 par case) |
+
+**Erreurs prévues des 20 modèles publiés** (liste de l'inventaire, variations retenues seulement) : export de prod
+(`export-question-templates.ts`), 1 à 3 erreurs par case ajoutées, parcourues sur les tirages par script ; deux agents
+`pedagogy-expert` (un par partie, ids disjoints) ; puis un script vérifie que seuls `expectedErrors` et les specs ont
+changé ; simulation d'`update-published-questions`, puis **David lance `--publier`**. Une case où aucune erreur d'élève
+ne se prévoit (ou où toute candidate coïncide avec la réponse sur un tirage) garde l'avertissement, avec sa raison ici.
+
+Ensuite : brouillons créés en prod par David (`create-questions --publier`, chemin absolu du worktree), migration de
+rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&statut=draft`, publication par David.
