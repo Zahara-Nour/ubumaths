@@ -41,7 +41,7 @@ Publiés retenus **sans erreur prévue** sur une case d'écriture (`question:spe
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-14)
 
-Données : [`questions/series-seconde-equations-composition.py`](questions/series-seconde-equations-composition.py)
+Données : [`questions/series-seconde-equations-composition.py`](../../wip/questions/series-seconde-equations-composition.py)
 (19 séries + 1 de Préparation, 113 questions comptées par script, modèles × quantité, variations, à écrire, notes,
 questions). Page à cocher, composition en tête puis une fiche par modèle publié :
 https://claude.ai/artifact/LdHFidJh1N5Kbnhb1tBPac (capacité `db`, page de `page-a-cocher.ts` sur 25 modèles, intro
@@ -82,7 +82,7 @@ Tous `grades: ['2']`, un point chacun (le point impose le niveau). Titres sur la
 (« Cours : …, vrai ou faux », « Méthode : … »), aucun déjà en prod (vérifié le 2026-12-14). Cartes, vrai/faux et choix
 simples : pas d'erreur prévue (cases écrites par l'auteur, outil n° 124) ; le piège de chaque option va dans la
 correction. Le contenu de chaque modèle est celui de la composition validée
-([fichier](questions/series-seconde-equations-composition.py)).
+([fichier](../../wip/questions/series-seconde-equations-composition.py)).
 
 | N   | Série                          | Titre proposé                                                      | Forme                | Point |
 | --- | ------------------------------ | ------------------------------------------------------------------ | -------------------- | ----- |
