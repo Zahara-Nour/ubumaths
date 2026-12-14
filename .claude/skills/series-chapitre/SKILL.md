@@ -307,6 +307,17 @@ Pièges propres à ces modèles :
 - Réponse attendue écrite en calcul sans `{{eval:…}}` (`r*a`) : la bonne réponse est rouge ; `a` seul passe sans bruit
   (une coquille de nom de variable aussi). Tout entourer de `{{eval:…}}`. Le juge réécrit aussi les messages courts
   (`$|t|$` → `$\left| t \right|$`, `$x=-3$` → `$x = -3$`).
+- Total de questions annoncé à la composition : le reprendre du **générateur du fichier des séries** (il fait foi), pas
+  de la page à cocher ni d'un compte à part (Loi binomiale de Tle spé, 2026-12-14 : 199 annoncé, 198 réels ; même
+  écart, dans l'autre sens, au Logarithme).
+- Essai local : la base locale peut déjà avoir le **vrai** modèle de chapitre (même id que la prod, avec sa section
+  « Préparation ») ; alors pas de modèle « (essai) » : un `class_chapters` dans la classe locale du niveau, le lien
+  (`chapter_template_instantiations`), puis `source_id` de sa « Préparation » = celle du modèle, et
+  `--modele-de-chapitre <id de prod>` (Loi binomiale de Tle spé, 2026-12-14).
+- Choix d'un problème qui compare deux situations : nommer les situations dans les options (« le jeu A », « Ana »),
+  pas recopier leurs données (« 2 succès sur 4 avec p = 0,6 ») ; vu dans l'aperçu (Loi binomiale de Tle spé).
+- `pr:merger` de la PR du lot retire le worktree : le fichier des séries se fait dans un worktree neuf
+  (`<sujet>-fichier`) ; préparer son générateur et l'essayer en local (ids locaux) avant, dans le worktree du lot.
 
 ## 5. Le fichier des séries
 

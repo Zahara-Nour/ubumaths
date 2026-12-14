@@ -2,14 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4058._
+_Mis à jour le 2026-12-14, après #4064. Chantier clos, journal archivé._
 
-- **État** : `db:migrate` joué par David, 9 brouillons rangés et tagués en prod ; PR #4058 (lot, erreurs prévues des 13 publiés, migration de
-  rangement, générateur du fichier) mergée · **Prochaine action** : après la relecture, `publier-lot` (David), puis
-  `update-published-questions --lot binomiale-erreurs-tspe --publier` (David), puis le fichier des séries · **En attente de David** : `publier-lot --publier` et `update-published-questions --publier` (relecture validée) ; avant : relecture des 9 brouillons
-  (`/dev/modeles?noeud=T_SPE&statut=draft`) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ·
-  **Worktree / branche** : aucun (retiré au merge) ; le fichier des séries se fera dans un worktree neuf
-  (`series-tspe-binomiale-fichier`).
+- **État** : fait. 9 modèles neufs publiés, erreurs prévues ajoutées à 13 publiés, 24 séries rattachées au modèle de
+  chapitre (0 chapitre lié, donc 0 publication) · **Prochaine action** : aucune · **En attente de David** : rien ·
+  **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -168,3 +165,21 @@ voir --compte prof --ordi --chrome`) : Préparation, deux parties, groupes, Pour
 - `db:migrate` par David : la nôtre seule appliquée. Vérifié en prod : 9 modèles, 9 rangés, 9 tagués (un point
   chacun, celui de la phase 0), 9 brouillons. Ce sont les seuls brouillons de Tle spé.
 - Relecture des 9 brouillons : validée par David (« je valide », 2026-12-14). `publier-lot` en simulation : 9 passent.
+- Publication des 9 par David (`publier-lot --publier`) : 9/9, statut relu. `update-published-questions --lot
+binomiale-erreurs-tspe --publier` par David : 13 cibles, 13 modifiées, relues conformes.
+
+## Fichier des séries (2026-12-14)
+
+- Worktree `../ubumaths-wt-series-tspe-binomiale-fichier`. Générateur → `scripts/series/chapitres/T_SPE-binomiale.json` :
+  24 séries (23 du bloc, 1 de Préparation), 198 questions, `niveauxAcceptes: ["2", "1_SPE", "T_COMP"]`,
+  `niveauxPreparation: ["1_SPE"]`. Simulation contre la prod : 24 prêtes, 0 refus, 0 chapitre lié.
+- Écriture en prod par David : 24 enregistrées, 24 rattachées, 0 publication. Vérifié en prod (lecture seule) : 24 séries
+  rattachées au modèle `9af1f828`, 23 typées avec notion et partie, 1 de Préparation.
+- PR #4064 mergée par `pr:merger`.
+
+## Fin
+
+- Journal d'année : chapitre 9 coché, ligne « Préparations à revoir » remplie.
+- Préparations des autres années : la Tle spé est la dernière année, aucune Préparation suivante à relire.
+- Skill `series-chapitre` : 4 pièges ajoutés (total de la composition, vrai modèle de chapitre en base locale, options
+  d'un choix comparatif, worktree retiré par `pr:merger`).
