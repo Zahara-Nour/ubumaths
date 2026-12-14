@@ -39,7 +39,9 @@ EX = {
     '44a3062b': ('44a3062b-4e55-44e8-b40d-ac7218b58cb7', 'Calculer une quatrième proportionnelle'),
     '45247528': ('45247528-23f3-44cc-860e-afe643abaf2b', 'Fonction linéaire et proportionnalité'),
     '4f599434': ('4f599434-9927-4420-bf62-f8047ca65bec', 'Calculer avec des pourcentages'),
+    '5465dec6': ('5465dec6-d0a8-4b09-9a81-3d3ca3cd9905', 'Cours : le tableau de proportionnalité'),
     '570a6e6b': ('570a6e6b-5a4c-448e-bbf2-0eff29c4e0ba', 'Reconnaître la proportionnalité par les quotients'),
+    '73f8782c': ('73f8782c-16ff-4252-9a31-fa1fe35a3f43', 'Cours : reconnaître une situation de proportionnalité'),
     '76f5f143': ('76f5f143-14c0-4181-8e8c-525aa4f99292', 'Diminution et coefficient multiplicateur'),
     '77500c81': ('77500c81-ffb6-4404-a096-89476d219565', 'Résoudre f(x) ⩽ k sur un graphique'),
     '81dda1bd': ('81dda1bd-cd4f-4055-9427-072d8f7f513c', 'Calculer une image par une fonction linéaire'),
@@ -126,7 +128,7 @@ for prep in PREPARATION:
 
 doc = {'modeleDeChapitre': {'titre': 'Modéliser la proportionnalité : les fonctions linéaires',
                             'id': '71427326-b72f-4693-9f11-c5a1740d8049'},
-       'grade': '3', 'niveauxAcceptes': ['4'], 'niveauxPreparation': ['4', '5'],
+       'grade': '3', 'niveauxAcceptes': ['4'], 'niveauxPreparation': ['4', '5', '6'],
        'series': series}
 out = W + '/scripts/series/chapitres/3-fonctions-lineaires.json'
 with open(out, 'w', encoding='utf-8') as f:
