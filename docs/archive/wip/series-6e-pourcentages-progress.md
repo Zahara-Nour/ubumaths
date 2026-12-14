@@ -2,16 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4080 et le `db:migrate`._
+_Mis à jour le 2026-12-14, chantier clos (PR du fichier des séries)._
 
-- **État** : PR #4080 mergée ; `update-published-questions --lot pourcentages-erreurs-6 --publier` passé (31) ;
-  `db:migrate` passé par David, rangement vérifié en prod (24 brouillons `grades {6}`, 24 avec nœud et point) ;
-  `publier-lot` simulé : 24 passent le contrôle · **Prochaine action** : relecture par David
-  (`/dev/modeles?noeud=6&statut=draft`), puis `publier-lot --dir scripts/questions/6e-series-pourcentages --publier`
-  (David), puis fichier des séries dans un worktree neuf `series-6e-pourcentages-fichier` (générateur
-  `series-6e-pourcentages-fichier.py`, essai local, `creer-series-chapitre --publier` par David) · **En attente de
-  David** : relecture des 24 brouillons · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
-  aucun.
+- **État** : chantier clos : 24 modèles neufs publiés, 31 modèles repris avec leurs erreurs prévues, 25 séries en prod
+  (rattachées au modèle de chapitre, aucun chapitre de classe lié), journal d'année coché · **Prochaine action** :
+  aucune · **En attente de David** : Préparation « Pourcentages » du ch. 7 de 3e, à ouvrir par un Cours de 6e (voir
+  « Après le merge ») · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -53,7 +49,7 @@ _Mis à jour le 2026-12-14, après #4080 et le `db:migrate`._
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
 
-Données : [`questions/series-6e-pourcentages-composition.py`](questions/series-6e-pourcentages-composition.py).
+Données : [`questions/series-6e-pourcentages-composition.py`](../../wip/questions/series-6e-pourcentages-composition.py).
 Page à cocher par série : https://claude.ai/artifact/3zDdnsNqAhJk88yx6c5PMb (capacité `db`).
 
 | Partie                                     | Groupes · types (rangement)                                                                                                                                                                                                | Séries | À écrire |
@@ -242,6 +238,22 @@ la série Problèmes : oui ? Recommandation : oui.
   publiés, relus conformes.
 - `db:migrate` lancé par David : seule la migration `20261214191514` appliquée. Vérifié en prod : 24 brouillons
   `grades {6}`, 24 avec nœud, 24 avec point. `publier-lot` simulé : 24 brouillons passent le contrôle.
+- `publier-lot --publier` lancé par David après relecture : 24/24 publiés (statut relu en base).
+- Fichier des séries généré dans le worktree `series-6e-pourcentages-fichier` : 25 séries, 133 questions. Simulation
+  contre la prod : 25 prêtes, 0 refus, 0 chapitre lié.
+- Essai local sur une copie (scratchpad) : les 24 modèles neufs, déjà en brouillon en base locale, y sont publiés ;
+  modèle de chapitre « (essai) » `6a96e000-…-b1` (sections recopiées du vrai modèle local, sections par défaut du
+  chapitre gardées sauf Préparation) lié au chapitre `…-b2` de la classe de 6e locale ; 25 séries enregistrées,
+  rattachées, publiées ; relance : rien d'écrit ; page prof (`pnpm voir --ordi`) : Préparation, 3 parties, bilans en
+  fin de partie, tableau du prof, 0 erreur de console. Piège : le chapitre de classe neuf reçoit ses sections par
+  défaut d'un trigger, en recopier par-dessus les double.
+- `creer-series-chapitre --publier` lancé par David : 25 enregistrées, 25 rattachées, 0 publication (aucun chapitre
+  lié). Vérifié en prod : 25 séries, 25 rattachements au modèle, la Préparation dans sa section (seule série sans
+  partie, voulu), 0 publication. Ids commités.
+- Journal d'année (`sixieme-progress.md`) : ch. 8 coché (25 séries), ligne « Préparations à revoir » remplie.
+- Préparations des autres années : `troisieme-progress.md`, ch. 7 (Linéaires) : « Pourcentages » sans Cours du
+  collège, « en ajouter un en tête quand il existera ». Il existe désormais : 52b7b516 « Cours : un pourcentage »,
+  f68cfe27 « Cours : appliquer un pourcentage » (6e). Proposé à David, rien d'écrit.
 
 ## Journal
 

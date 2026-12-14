@@ -1,7 +1,7 @@
 """Écrit les 24 modèles neufs du chantier series-6e-pourcentages (6e, « Calculer une part : fractions et
 pourcentages ») dans scripts/questions/6e-series-pourcentages/.
 
-Phase 0 validée par David le 2026-12-14 : docs/wip/series-6e-pourcentages-progress.md, section « Lot des
+Phase 0 validée par David le 2026-12-14 : docs/archive/wip/series-6e-pourcentages-progress.md, section « Lot des
 modèles : phase 0 » (composition : docs/wip/questions/series-6e-pourcentages-composition.py).
 
 Formes (comme le lot series-6e-proportionnalite) :
