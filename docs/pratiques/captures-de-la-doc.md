@@ -53,6 +53,9 @@ des lignes vides permises entre les deux :
 - **`zone=`** sélecteur CSS (entre guillemets s'il a des espaces) : seule la première partie qui
   y répond est photographiée. Sans zone : l'écran tel qu'il s'affiche à l'ouverture, pas la page
   entière.
+  ⚠️ Les tableaux de bord défilent dans un cadre de la hauteur de l'écran : une zone plus haute que
+  ce cadre est coupée en bas (2026-12-14, onglet entier de « Mes Bataillons »). Viser une partie
+  plus petite.
 - **Image** : un `.webp` sous `docs/systeme/`, `docs/pratiques/` ou `docs/adr/`, chemin relatif à
   la doc. Une image sans déclaration (schéma fait à la main) n'est pas touchée.
 
