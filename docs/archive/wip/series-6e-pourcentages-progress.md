@@ -2,16 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, 24 modèles publiés, fichier des séries prêt._
+_Mis à jour le 2026-12-14, chantier clos (PR du fichier des séries)._
 
-- **État** : 24 modèles neufs publiés (`publier-lot --publier`, David) ; fichier
-  `scripts/series/chapitres/6-fractions-et-pourcentages.json` (25 séries, 133 questions) commité sur
-  `feat/series-6e-pourcentages-fichier` ; simulation contre la prod : 25 prêtes, 0 refus, 0 chapitre lié ; essai local
-  vert · **Prochaine action** : David lance `creer-series-chapitre --publier` sur le fichier du worktree (chemins
-  absolus), puis vérification en prod, commit des ids, PR, merge, journal d'année (ch. coché, « Préparations à
-  revoir »), archivage du journal · **En attente de David** : la commande d'écriture · **Pièges en cours** : 0
-  chapitre de classe lié (aucune publication attendue) · **Worktree / branche** : `../ubumaths-wt-series-6e-pourcentages-fichier`,
-  `feat/series-6e-pourcentages-fichier`.
+- **État** : chantier clos : 24 modèles neufs publiés, 31 modèles repris avec leurs erreurs prévues, 25 séries en prod
+  (rattachées au modèle de chapitre, aucun chapitre de classe lié), journal d'année coché · **Prochaine action** :
+  aucune · **En attente de David** : Préparation « Pourcentages » du ch. 7 de 3e, à ouvrir par un Cours de 6e (voir
+  « Après le merge ») · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -53,7 +49,7 @@ _Mis à jour le 2026-12-14, 24 modèles publiés, fichier des séries prêt._
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
 
-Données : [`questions/series-6e-pourcentages-composition.py`](questions/series-6e-pourcentages-composition.py).
+Données : [`questions/series-6e-pourcentages-composition.py`](../../wip/questions/series-6e-pourcentages-composition.py).
 Page à cocher par série : https://claude.ai/artifact/3zDdnsNqAhJk88yx6c5PMb (capacité `db`).
 
 | Partie                                     | Groupes · types (rangement)                                                                                                                                                                                                | Séries | À écrire |
@@ -251,6 +247,13 @@ la série Problèmes : oui ? Recommandation : oui.
   rattachées, publiées ; relance : rien d'écrit ; page prof (`pnpm voir --ordi`) : Préparation, 3 parties, bilans en
   fin de partie, tableau du prof, 0 erreur de console. Piège : le chapitre de classe neuf reçoit ses sections par
   défaut d'un trigger, en recopier par-dessus les double.
+- `creer-series-chapitre --publier` lancé par David : 25 enregistrées, 25 rattachées, 0 publication (aucun chapitre
+  lié). Vérifié en prod : 25 séries, 25 rattachements au modèle, la Préparation dans sa section (seule série sans
+  partie, voulu), 0 publication. Ids commités.
+- Journal d'année (`sixieme-progress.md`) : ch. 8 coché (25 séries), ligne « Préparations à revoir » remplie.
+- Préparations des autres années : `troisieme-progress.md`, ch. 7 (Linéaires) : « Pourcentages » sans Cours du
+  collège, « en ajouter un en tête quand il existera ». Il existe désormais : 52b7b516 « Cours : un pourcentage »,
+  f68cfe27 « Cours : appliquer un pourcentage » (6e). Proposé à David, rien d'écrit.
 
 ## Journal
 
