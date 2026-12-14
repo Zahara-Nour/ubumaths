@@ -1,0 +1,48 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-342"
+	},
+	"title": "Cours : produit scalaire de deux vecteurs de l'espace et règles de calcul",
+	"description": "Carte de cours : produit scalaire calculé dans un plan qui contient les deux vecteurs, carré scalaire, symétrie, bilinéarité, orthogonalité",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment définit-on le produit scalaire de deux vecteurs de l'espace ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Deux vecteurs $\\vec{u}$ et $\\vec{v}$ de l'espace ont des représentants de même origine : $\\vec{u}=\\overrightarrow{AB}$, $\\vec{v}=\\overrightarrow{AC}$, et les points $A$, $B$, $C$ sont toujours dans **un même plan**.",
+					"Le **produit scalaire** $\\vec{u}\\cdot\\vec{v}$ est celui calculé dans ce plan : mêmes expressions que dans le plan, par exemple $\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\widehat{BAC}$ pour des vecteurs non nuls.",
+					"$\\vec{u}\\cdot\\vec{u}=\\|\\vec{u}\\|^2$ ; **symétrie** : $\\vec{u}\\cdot\\vec{v}=\\vec{v}\\cdot\\vec{u}$.",
+					"**Bilinéarité** : $\\vec{u}\\cdot\\left(\\vec{v}+\\vec{w}\\right)=\\vec{u}\\cdot\\vec{v}+\\vec{u}\\cdot\\vec{w}$ et $\\left(k\\,\\vec{u}\\right)\\cdot\\vec{v}=k\\left(\\vec{u}\\cdot\\vec{v}\\right)$.",
+					"$\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** si et seulement si $\\vec{u}\\cdot\\vec{v}=0$ (le vecteur nul est orthogonal à tout vecteur)."
+				]
+			},
+			"hint": "Deux vecteurs de l'espace sont toujours dans un même plan."
+		},
+		{
+			"statement": "Quelles sont les règles de calcul du produit scalaire dans l'espace ? Quand deux vecteurs sont-ils orthogonaux ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Deux vecteurs $\\vec{u}$ et $\\vec{v}$ de l'espace ont des représentants de même origine : $\\vec{u}=\\overrightarrow{AB}$, $\\vec{v}=\\overrightarrow{AC}$, et les points $A$, $B$, $C$ sont toujours dans **un même plan**.",
+					"Le **produit scalaire** $\\vec{u}\\cdot\\vec{v}$ est celui calculé dans ce plan : mêmes expressions que dans le plan, par exemple $\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\widehat{BAC}$ pour des vecteurs non nuls.",
+					"$\\vec{u}\\cdot\\vec{u}=\\|\\vec{u}\\|^2$ ; **symétrie** : $\\vec{u}\\cdot\\vec{v}=\\vec{v}\\cdot\\vec{u}$.",
+					"**Bilinéarité** : $\\vec{u}\\cdot\\left(\\vec{v}+\\vec{w}\\right)=\\vec{u}\\cdot\\vec{v}+\\vec{u}\\cdot\\vec{w}$ et $\\left(k\\,\\vec{u}\\right)\\cdot\\vec{v}=k\\left(\\vec{u}\\cdot\\vec{v}\\right)$.",
+					"$\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** si et seulement si $\\vec{u}\\cdot\\vec{v}=0$ (le vecteur nul est orthogonal à tout vecteur)."
+				]
+			},
+			"hint": "Ce sont les règles du plan : symétrie, bilinéarité, carré scalaire."
+		}
+	],
+	"testSpecs": []
+}

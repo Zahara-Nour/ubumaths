@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-345"
+	},
+	"title": "Cours : formules du produit scalaire en base orthonormée de l'espace",
+	"description": "Choix : expression de u·v, norme, distance AB, base orthonormée (pièges : xy' + yx', racine oubliée, somme des écarts, base orthogonale non normée)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une base orthonormée de l'espace, $\\vec{u}\\left(x\\,;\\,y\\,;\\,z\\right)$ et $\\vec{v}\\left(x'\\,;\\,y'\\,;\\,z'\\right)$. Que vaut $\\vec{u}\\cdot\\vec{v}$ ?\n\n```choix\n- $xx'+yy'+zz'$\n- $xy'+yx'+zz'$\n- $xx'\\times yy'\\times zz'$\n- $x+x'+y+y'+z+z'$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les coordonnées **de même rang** (abscisses, ordonnées, cotes), puis on ajoute les trois produits :",
+					"$\\vec{u}\\cdot\\vec{v}=\\textcolor{{{color:primary.0}}}{xx'+yy'+zz'}$. Cette formule n'est vraie que dans une base **orthonormée**."
+				]
+			},
+			"hint": "Dans une base orthonormée, on multiplie coordonnée par coordonnée, puis on ajoute."
+		},
+		{
+			"statement": "Dans une base orthonormée de l'espace, $\\vec{u}\\left(x\\,;\\,y\\,;\\,z\\right)$. Que vaut $\\|\\vec{u}\\|$ ?\n\n```choix\n- $\\sqrt{x^2+y^2+z^2}$\n- $x^2+y^2+z^2$\n- $x+y+z$\n- $\\sqrt{x+y+z}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|^2=\\vec{u}\\cdot\\vec{u}=x^2+y^2+z^2$.",
+					"La norme est positive : $\\|\\vec{u}\\|=\\textcolor{{{color:primary.0}}}{\\sqrt{x^2+y^2+z^2}}$. Sans la racine, on a le **carré** de la norme."
+				]
+			},
+			"hint": "Dans une base orthonormée, on multiplie coordonnée par coordonnée, puis on ajoute."
+		},
+		{
+			"statement": "Dans un repère orthonormé de l'espace, on donne $A\\left(x_A\\,;\\,y_A\\,;\\,z_A\\right)$ et $B\\left(x_B\\,;\\,y_B\\,;\\,z_B\\right)$. Que vaut la distance $AB$ ?\n\n```choix\n- $\\sqrt{\\left(x_B-x_A\\right)^2+\\left(y_B-y_A\\right)^2+\\left(z_B-z_A\\right)^2}$\n- $\\left(x_B-x_A\\right)+\\left(y_B-y_A\\right)+\\left(z_B-z_A\\right)$\n- $\\left(x_B-x_A\\right)^2+\\left(y_B-y_A\\right)^2+\\left(z_B-z_A\\right)^2$\n- $\\sqrt{\\left(x_A+x_B\\right)^2+\\left(y_A+y_B\\right)^2+\\left(z_A+z_B\\right)^2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB=\\|\\overrightarrow{AB}\\|$, et $\\overrightarrow{AB}$ a pour coordonnées $\\left(x_B-x_A\\,;\\,y_B-y_A\\,;\\,z_B-z_A\\right)$.",
+					"Donc $AB=\\textcolor{{{color:primary.0}}}{\\sqrt{\\left(x_B-x_A\\right)^2+\\left(y_B-y_A\\right)^2+\\left(z_B-z_A\\right)^2}}$ : des carrés sous une racine, jamais la somme des écarts."
+				]
+			},
+			"hint": "Dans une base orthonormée, on multiplie coordonnée par coordonnée, puis on ajoute."
+		},
+		{
+			"statement": "Une base $\\left(\\vec{i},\\vec{j},\\vec{k}\\right)$ de l'espace est orthonormée quand…\n\n```choix\n- ses trois vecteurs sont de norme 1 et deux à deux orthogonaux.\n- ses trois vecteurs sont deux à deux orthogonaux.\n- ses trois vecteurs sont de norme 1.\n- ses trois vecteurs ne sont pas coplanaires.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Ortho** : deux à deux orthogonaux ; **normée** : chaque vecteur est de norme 1.",
+					"Il faut les deux : une base orthogonale dont un vecteur a pour norme 2 n'est pas orthonormée, et la formule $xx'+yy'+zz'$ y est fausse."
+				]
+			},
+			"hint": "Le mot « orthonormée » dit deux conditions."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "xx' + yy' + zz'",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : xy' + yx'",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit des produits",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme des coordonnées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "racine",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans racine",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x + y + z",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine de la somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "racine des carrés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme des écarts",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans racine",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sommes au lieu de différences",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "norme 1 et orthogonaux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : orthogonaux seulement",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : norme 1 seulement",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non coplanaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

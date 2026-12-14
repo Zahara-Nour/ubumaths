@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-348"
+	},
+	"title": "Cours : droites orthogonales, droite orthogonale à un plan",
+	"description": "Carte de cours : droites orthogonales, perpendiculaires, droite orthogonale à un plan (deux droites sécantes du plan)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quand deux droites de l'espace sont-elles orthogonales ? perpendiculaires ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Deux droites sont **orthogonales** si leurs vecteurs directeurs sont orthogonaux. Elles ne sont pas forcément coplanaires : dans un cube, $(AB)$ et $(CG)$ sont orthogonales sans se couper.",
+					"Deux droites sont **perpendiculaires** si elles sont orthogonales **et sécantes**.",
+					"Une droite est **orthogonale à un plan** si elle est orthogonale à **deux droites sécantes** de ce plan ; elle est alors orthogonale à **toutes** les droites du plan.",
+					"Avec les vecteurs : un vecteur directeur de la droite est orthogonal à deux vecteurs non colinéaires du plan."
+				]
+			},
+			"hint": "Dans l'espace, deux droites orthogonales peuvent ne pas se couper."
+		},
+		{
+			"statement": "Quand une droite est-elle orthogonale à un plan ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Deux droites sont **orthogonales** si leurs vecteurs directeurs sont orthogonaux. Elles ne sont pas forcément coplanaires : dans un cube, $(AB)$ et $(CG)$ sont orthogonales sans se couper.",
+					"Deux droites sont **perpendiculaires** si elles sont orthogonales **et sécantes**.",
+					"Une droite est **orthogonale à un plan** si elle est orthogonale à **deux droites sécantes** de ce plan ; elle est alors orthogonale à **toutes** les droites du plan.",
+					"Avec les vecteurs : un vecteur directeur de la droite est orthogonal à deux vecteurs non colinéaires du plan."
+				]
+			},
+			"hint": "Une seule droite du plan ne suffit pas."
+		}
+	],
+	"testSpecs": []
+}

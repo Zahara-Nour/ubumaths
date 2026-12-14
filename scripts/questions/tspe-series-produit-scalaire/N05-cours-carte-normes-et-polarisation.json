@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-347"
+	},
+	"title": "Cours : norme d'une somme et formules de polarisation dans l'espace",
+	"description": "Carte de cours : carré de la norme d'une somme, d'une différence, (u + v)·(u − v), formules de polarisation",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment développe-t-on $\\|\\vec{u}+\\vec{v}\\|^2$ et $\\|\\vec{u}-\\vec{v}\\|^2$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}+\\vec{v}\\|^2=\\|\\vec{u}\\|^2+2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$ et $\\|\\vec{u}-\\vec{v}\\|^2=\\|\\vec{u}\\|^2-2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"$\\left(\\vec{u}+\\vec{v}\\right)\\cdot\\left(\\vec{u}-\\vec{v}\\right)=\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2$.",
+					"**Formules de polarisation** : $\\vec{u}\\cdot\\vec{v}=\\dfrac{1}{2}\\left(\\|\\vec{u}+\\vec{v}\\|^2-\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2\\right)=\\dfrac{1}{2}\\left(\\|\\vec{u}\\|^2+\\|\\vec{v}\\|^2-\\|\\vec{u}-\\vec{v}\\|^2\\right)$.",
+					"Elles donnent un produit scalaire à partir de **normes seules**, sans angle ni coordonnées."
+				]
+			},
+			"hint": "Développe comme une identité remarquable, avec le produit scalaire."
+		},
+		{
+			"statement": "Comment calcule-t-on $\\vec{u}\\cdot\\vec{v}$ quand on ne connaît que des normes ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}+\\vec{v}\\|^2=\\|\\vec{u}\\|^2+2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$ et $\\|\\vec{u}-\\vec{v}\\|^2=\\|\\vec{u}\\|^2-2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"$\\left(\\vec{u}+\\vec{v}\\right)\\cdot\\left(\\vec{u}-\\vec{v}\\right)=\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2$.",
+					"**Formules de polarisation** : $\\vec{u}\\cdot\\vec{v}=\\dfrac{1}{2}\\left(\\|\\vec{u}+\\vec{v}\\|^2-\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2\\right)=\\dfrac{1}{2}\\left(\\|\\vec{u}\\|^2+\\|\\vec{v}\\|^2-\\|\\vec{u}-\\vec{v}\\|^2\\right)$.",
+					"Elles donnent un produit scalaire à partir de **normes seules**, sans angle ni coordonnées."
+				]
+			},
+			"hint": "Isole $\\vec{u}\\cdot\\vec{v}$ dans le développement de $\\|\\vec{u}+\\vec{v}\\|^2$."
+		}
+	],
+	"testSpecs": []
+}

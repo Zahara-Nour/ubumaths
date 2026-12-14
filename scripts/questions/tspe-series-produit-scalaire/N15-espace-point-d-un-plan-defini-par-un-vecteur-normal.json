@@ -1,0 +1,570 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-560"
+	},
+	"title": "Espace : un point appartient-il au plan défini par un point et un vecteur normal ?",
+	"description": "Plan passant par A de vecteur normal n : M donné (dans le plan ou non), calculer AM·n puis conclure ; ou trouver la coordonnée manquante de M",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé de l'espace, $P$ est le plan passant par $A\\left({{xA}}\\,;\\,{{yA}}\\,;\\,{{zA}}\\right)$ de vecteur normal $\\vec{n}\\left({{a}}\\,;\\,{{b}}\\,;\\,{{c}}\\right)$. On donne le point $M\\left({{eval:xA+(p*c+q*b)}}\\,;\\,{{eval:yA+(-q*a)}}\\,;\\,{{eval:zA+(-p*a)}}\\right)$.\n\n$\\overrightarrow{AM}\\cdot\\vec{n}=?$\n\nLe point $M$ appartient-il au plan $P$ ?\n\n```choix\n- Oui : $\\overrightarrow{AM}\\cdot\\vec{n}=0$.\n- Non : $\\overrightarrow{AM}\\cdot\\vec{n}\\neq0$.\n- On ne peut pas conclure sans une équation du plan $P$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "b",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "c",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "p",
+					"expression": "-2|-1|1|2"
+				},
+				{
+					"name": "q",
+					"expression": "-2|-1|1|2"
+				},
+				{
+					"name": "xA",
+					"expression": "-3..3"
+				},
+				{
+					"name": "yA",
+					"expression": "-3..3"
+				},
+				{
+					"name": "zA",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"a*xA+b*yA+c*zA != 0",
+				"p*a*c != a*xA+b*yA+c*zA",
+				"p*a*c != 2*(a*xA+b*yA+c*zA)",
+				"abs(xA+(p*c+q*b)) <= 9",
+				"abs(yA+(-q*a)) <= 9",
+				"abs(zA+(-p*a)) <= 9"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*xA+b*yA+c*zA}}",
+							"message": "Tu as calculé $\\overrightarrow{OM}\\cdot\\vec{n}$ : le plan passe par $A$, c'est $\\overrightarrow{AM}\\cdot\\vec{n}$ qu'il faut calculer.",
+							"label": "OM au lieu de AM"
+						},
+						{
+							"answer": "{{eval:p*a*c}}",
+							"message": "Tu as oublié le produit des troisièmes coordonnées : dans l'espace, on ajoute trois produits.",
+							"label": "Sans les cotes"
+						},
+						{
+							"answer": "{{eval:2*(a*xA+b*yA+c*zA)}}",
+							"message": "Les coordonnées de $\\overrightarrow{AM}$ sont des différences (celles de $M$ moins celles de $A$), pas des sommes.",
+							"label": "Somme A + M"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Coordonnées de $M$ moins celles de $A$ : $\\overrightarrow{AM}\\left({{eval:p*c+q*b}}\\,;\\,{{eval:-q*a}}\\,;\\,{{eval:-p*a}}\\right)$.",
+					"$\\overrightarrow{AM}\\cdot\\vec{n}={{a}}\\times{{eval:p*c+q*b;()}}+{{eval:b;()}}\\times{{eval:-q*a;()}}+{{eval:c;()}}\\times{{eval:-p*a;()}}=\\textcolor{{{color:primary.0}}}{{{eval:0}}}$.",
+					"$\\overrightarrow{AM}\\cdot\\vec{n}=0$ : $M$ $\\textcolor{{{color:primary.0}}}{\\text{appartient}}$ au plan $P$."
+				]
+			},
+			"hint": "Un point $M$ est dans ce plan si et seulement si $\\overrightarrow{AM}\\cdot\\vec{n}=0$."
+		},
+		{
+			"statement": "Dans un repère orthonormé de l'espace, $P$ est le plan passant par $A\\left({{xA}}\\,;\\,{{yA}}\\,;\\,{{zA}}\\right)$ de vecteur normal $\\vec{n}\\left({{a}}\\,;\\,{{b}}\\,;\\,{{c}}\\right)$. On donne le point $M\\left({{eval:xA+(p*c+q*b+r)}}\\,;\\,{{eval:yA+(-q*a)}}\\,;\\,{{eval:zA+(-p*a)}}\\right)$.\n\n$\\overrightarrow{AM}\\cdot\\vec{n}=?$\n\nLe point $M$ appartient-il au plan $P$ ?\n\n```choix\n- Non : $\\overrightarrow{AM}\\cdot\\vec{n}\\neq0$.\n- Oui : $\\overrightarrow{AM}\\cdot\\vec{n}=0$.\n- On ne peut pas conclure sans une équation du plan $P$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "b",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "c",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "p",
+					"expression": "-2|-1|1|2"
+				},
+				{
+					"name": "q",
+					"expression": "-2|-1|1|2"
+				},
+				{
+					"name": "xA",
+					"expression": "-3..3"
+				},
+				{
+					"name": "yA",
+					"expression": "-3..3"
+				},
+				{
+					"name": "zA",
+					"expression": "-3..3"
+				},
+				{
+					"name": "r",
+					"expression": "-2|-1|1|2"
+				}
+			],
+			"conditions": [
+				"a*xA+b*yA+c*zA != 0",
+				"a*xA+b*yA+c*zA != -2*r*a",
+				"a*xA+b*yA+c*zA != p*a*c",
+				"p*a*c != -2*r*a",
+				"abs(xA+(p*c+q*b+r)) <= 9",
+				"abs(yA+(-q*a)) <= 9",
+				"abs(zA+(-p*a)) <= 9"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*xA+b*yA+c*zA+r*a}}",
+							"message": "Tu as calculé $\\overrightarrow{OM}\\cdot\\vec{n}$ : le plan passe par $A$, c'est $\\overrightarrow{AM}\\cdot\\vec{n}$ qu'il faut calculer.",
+							"label": "OM au lieu de AM"
+						},
+						{
+							"answer": "{{eval:-r*a}}",
+							"message": "Tu as calculé avec $\\overrightarrow{MA}$, l'opposé de $\\overrightarrow{AM}$ : coordonnées de $M$ moins celles de $A$.",
+							"label": "MA au lieu de AM"
+						},
+						{
+							"answer": "{{eval:r*a+p*a*c}}",
+							"message": "Tu as oublié le produit des troisièmes coordonnées : dans l'espace, on ajoute trois produits.",
+							"label": "Sans les cotes"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Coordonnées de $M$ moins celles de $A$ : $\\overrightarrow{AM}\\left({{eval:p*c+q*b+r}}\\,;\\,{{eval:-q*a}}\\,;\\,{{eval:-p*a}}\\right)$.",
+					"$\\overrightarrow{AM}\\cdot\\vec{n}={{a}}\\times{{eval:p*c+q*b+r;()}}+{{eval:b;()}}\\times{{eval:-q*a;()}}+{{eval:c;()}}\\times{{eval:-p*a;()}}=\\textcolor{{{color:primary.0}}}{{{eval:r*a}}}$.",
+					"$\\overrightarrow{AM}\\cdot\\vec{n}\\neq0$ : $M$ $\\textcolor{{{color:primary.0}}}{\\text{n'appartient pas}}$ au plan $P$."
+				]
+			},
+			"hint": "Un point $M$ est dans ce plan si et seulement si $\\overrightarrow{AM}\\cdot\\vec{n}=0$."
+		},
+		{
+			"statement": "Dans un repère orthonormé de l'espace, $P$ est le plan passant par $A\\left({{xA}}\\,;\\,{{yA}}\\,;\\,{{zA}}\\right)$ de vecteur normal $\\vec{n}\\left({{a}}\\,;\\,{{b}}\\,;\\,{{c}}\\right)$. Le point $M\\left({{eval:xA+(p*c+q*b)}}\\,;\\,{{eval:yA+(-q*a)}}\\,;\\,z\\right)$ appartient au plan $P$.\n\nCalcule sa troisième coordonnée $z$.\n\n$z=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "b",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "c",
+					"expression": "-3|-2|-1|1|2|3"
+				},
+				{
+					"name": "p",
+					"expression": "-2|-1|1|2"
+				},
+				{
+					"name": "q",
+					"expression": "-2|-1|1|2"
+				},
+				{
+					"name": "xA",
+					"expression": "-3..3"
+				},
+				{
+					"name": "yA",
+					"expression": "-3..3"
+				},
+				{
+					"name": "zA",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [
+				"zA != 0",
+				"a*xA+b*yA+c*zA != 0",
+				"zA-p*a != zA+p*a",
+				"zA-p*a != -p*a",
+				"zA-p*a != zA-p*a*c",
+				"zA-p*a != -(a*(xA+(p*c+q*b))+b*(yA+(-q*a)))/c",
+				"zA+p*a != -p*a",
+				"zA+p*a != zA-p*a*c",
+				"zA+p*a != -(a*(xA+(p*c+q*b))+b*(yA+(-q*a)))/c",
+				"-p*a != zA-p*a*c",
+				"-p*a != -(a*(xA+(p*c+q*b))+b*(yA+(-q*a)))/c",
+				"zA-p*a*c != -(a*(xA+(p*c+q*b))+b*(yA+(-q*a)))/c",
+				"abs(xA+(p*c+q*b)) <= 9",
+				"abs(yA+(-q*a)) <= 9"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:zA-p*a}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:zA+p*a}}",
+							"message": "Erreur de signe en isolant $z$ : un terme qui change de membre change de signe.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:-p*a}}",
+							"message": "C'est la troisième coordonnée de $\\overrightarrow{AM}$ : ajoute celle de $A$ pour obtenir celle de $M$.",
+							"label": "Cote de AM"
+						},
+						{
+							"answer": "{{eval:zA-p*a*c}}",
+							"message": "Tu n'as pas divisé par la troisième coordonnée de $\\vec{n}$.",
+							"label": "Sans diviser"
+						},
+						{
+							"answer": "{{eval:-(a*(xA+(p*c+q*b))+b*(yA+(-q*a)))/c}}",
+							"message": "Tu as écrit $\\overrightarrow{OM}\\cdot\\vec{n}=0$ : ce sont les points $M$ tels que $\\overrightarrow{AM}\\cdot\\vec{n}=0$ qui forment le plan.",
+							"label": "OM au lieu de AM"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AM}\\left({{eval:p*c+q*b}}\\,;\\,{{eval:-q*a}}\\,;\\,z{{eval:-zA;+}}\\right)$ et $M\\in P$, donc $\\overrightarrow{AM}\\cdot\\vec{n}=0$ :",
+					"${{a}}\\times{{eval:p*c+q*b;()}}+{{eval:b;()}}\\times{{eval:-q*a;()}}{{eval:c;+}}\\left(z{{eval:-zA;+}}\\right)=0$, soit ${{eval:p*a*c}}{{eval:c;+}}\\left(z{{eval:-zA;+}}\\right)=0$.",
+					"Donc $z{{eval:-zA;+}}={{eval:-p*a}}$ et $z=\\textcolor{{{color:primary.0}}}{{{eval:zA-p*a}}}$."
+				]
+			},
+			"hint": "Écris les coordonnées de $\\overrightarrow{AM}$ en fonction de $z$, puis traduis $\\overrightarrow{AM}\\cdot\\vec{n}=0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : AM·n = 0, appartient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : OM au lieu de AM",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["7", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\overrightarrow{OM}\\cdot\\vec{n}$ : le plan passe par $A$, c'est $\\overrightarrow{AM}\\cdot\\vec{n}$ qu'il faut calculer."
+			}
+		},
+		{
+			"description": "Erreur : sans les cotes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le produit des troisièmes coordonnées : dans l'espace, on ajoute trois produits."
+			}
+		},
+		{
+			"description": "Erreur : somme A + M",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["14", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées de $\\overrightarrow{AM}$ sont des différences (celles de $M$ moins celles de $A$), pas des sommes."
+			}
+		},
+		{
+			"description": "Erreur : « non »",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : « sans équation »",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v1 : AM·n = 2, n'appartient pas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2",
+				"r": "1"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : OM au lieu de AM",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2",
+				"r": "1"
+			},
+			"answers": ["9", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\overrightarrow{OM}\\cdot\\vec{n}$ : le plan passe par $A$, c'est $\\overrightarrow{AM}\\cdot\\vec{n}$ qu'il faut calculer."
+			}
+		},
+		{
+			"description": "Erreur : MA au lieu de AM",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2",
+				"r": "1"
+			},
+			"answers": ["-2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé avec $\\overrightarrow{MA}$, l'opposé de $\\overrightarrow{AM}$ : coordonnées de $M$ moins celles de $A$."
+			}
+		},
+		{
+			"description": "Erreur : sans les cotes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2",
+				"r": "1"
+			},
+			"answers": ["8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le produit des troisièmes coordonnées : dans l'espace, on ajoute trois produits."
+			}
+		},
+		{
+			"description": "Erreur : « oui »",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "-1",
+				"zA": "2",
+				"r": "1"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v2 : z = 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "2",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "1",
+				"zA": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe en isolant z",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "2",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "1",
+				"zA": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Erreur de signe en isolant $z$ : un terme qui change de membre change de signe."
+			}
+		},
+		{
+			"description": "Erreur : cote de AM",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "2",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "1",
+				"zA": "3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la troisième coordonnée de $\\overrightarrow{AM}$ : ajoute celle de $A$ pour obtenir celle de $M$."
+			}
+		},
+		{
+			"description": "Erreur : sans diviser par c",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "2",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "1",
+				"zA": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé par la troisième coordonnée de $\\vec{n}$."
+			}
+		},
+		{
+			"description": "Erreur : OM au lieu de AM",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "2",
+				"p": "1",
+				"q": "1",
+				"xA": "1",
+				"yA": "1",
+				"zA": "3"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit $\\overrightarrow{OM}\\cdot\\vec{n}=0$ : ce sont les points $M$ tels que $\\overrightarrow{AM}\\cdot\\vec{n}=0$ qui forment le plan."
+			}
+		}
+	]
+}

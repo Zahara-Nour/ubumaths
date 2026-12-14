@@ -1,0 +1,178 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-563"
+	},
+	"title": "Espace : une droite du cube est-elle orthogonale à un plan ?",
+	"description": "Sur un cube, une droite est-elle orthogonale à un plan ? (AE) et (ABC), (AG) et (BDE), (AF) et (BCG) ; pièges : une seule droite du plan, droites non sécantes",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (AE)\nplans: (ABC)\n```\n\nLa droite $(AE)$ est-elle orthogonale au plan $(ABC)$ ?\n\n```choix\n- Oui : $(AE)$ est orthogonale à $(AB)$ et à $(AD)$, deux droites sécantes du plan $(ABC)$.\n- Oui, car $(AE)$ est orthogonale à $(AB)$, une droite du plan $(ABC)$.\n- Non : $(AE)$ et $(BC)$ ne sont pas sécantes.\n- Non : $(AE)$ n'est pas dans le plan $(ABC)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les faces $ABFE$ et $ADHE$ sont des carrés : $(AE)\\perp(AB)$ et $(AE)\\perp(AD)$.",
+					"$(AB)$ et $(AD)$ sont sécantes en $A$ dans le plan $(ABC)$ : $(AE)$ est **orthogonale au plan** $(ABC)$. Une seule droite du plan n'aurait pas suffi ; et des droites orthogonales n'ont pas à se couper."
+				]
+			},
+			"hint": "Cherche deux droites sécantes du plan, et regarde si la droite est orthogonale à chacune (repère $(A\\,;\\,\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE})$, orthonormé)."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (AG)\nplans: (BDE)\n```\n\nLa droite $(AG)$ est-elle orthogonale au plan $(BDE)$ ?\n\n```choix\n- Oui : $\\overrightarrow{AG}\\cdot\\overrightarrow{BD}=0$ et $\\overrightarrow{AG}\\cdot\\overrightarrow{BE}=0$, et $(BD)$, $(BE)$ sont sécantes en $B$.\n- Oui, car $\\overrightarrow{AG}\\cdot\\overrightarrow{BD}=0$ suffit.\n- Non : $(AG)$ et $(BD)$ ne sont pas sécantes.\n- Non : $(AG)$ ne passe par aucun sommet du triangle $BDE$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le repère orthonormé $(A\\,;\\,\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE})$, $\\overrightarrow{AG}\\left(1\\,;\\,1\\,;\\,1\\right)$, $\\overrightarrow{BD}\\left(-1\\,;\\,1\\,;\\,0\\right)$ et $\\overrightarrow{BE}\\left(-1\\,;\\,0\\,;\\,1\\right)$.",
+					"$\\overrightarrow{AG}\\cdot\\overrightarrow{BD}=-1+1+0=0$ et $\\overrightarrow{AG}\\cdot\\overrightarrow{BE}=-1+0+1=0$.",
+					"$(AG)$ est orthogonale à deux droites sécantes du plan $(BDE)$ : elle est **orthogonale au plan** $(BDE)$, même si elle ne coupe pas $(BD)$."
+				]
+			},
+			"hint": "Cherche deux droites sécantes du plan, et regarde si la droite est orthogonale à chacune (repère $(A\\,;\\,\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE})$, orthonormé)."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (AF)\nplans: (BCG)\n```\n\nLa droite $(AF)$ est-elle orthogonale au plan $(BCG)$ ?\n\n```choix\n- Non : $\\overrightarrow{AF}\\cdot\\overrightarrow{BF}\\neq0$, alors que $(BF)$ est une droite du plan $(BCG)$.\n- Oui, car $(AF)$ est orthogonale à $(BC)$, une droite du plan $(BCG)$.\n- Non, car $(AF)$ et $(BC)$ ne sont pas sécantes.\n- Oui, car $(AF)$ et le plan $(BCG)$ ont le point $F$ en commun.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le repère orthonormé $(A\\,;\\,\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE})$, $\\overrightarrow{AF}\\left(1\\,;\\,0\\,;\\,1\\right)$, $\\overrightarrow{BC}\\left(0\\,;\\,1\\,;\\,0\\right)$ et $\\overrightarrow{BF}\\left(0\\,;\\,0\\,;\\,1\\right)$.",
+					"$\\overrightarrow{AF}\\cdot\\overrightarrow{BC}=0$, mais $\\overrightarrow{AF}\\cdot\\overrightarrow{BF}=1\\neq0$ : $(AF)$ n'est pas orthogonale à $(BF)$, droite du plan $(BCG)$.",
+					"Elle n'est donc **pas orthogonale au plan** $(BCG)$. Être orthogonale à $(BC)$ seule ne suffisait pas."
+				]
+			},
+			"hint": "Cherche deux droites sécantes du plan, et regarde si la droite est orthogonale à chacune (repère $(A\\,;\\,\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE})$, orthonormé)."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "oui, deux droites sécantes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une seule droite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non sécantes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas dans le plan",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "oui, deux produits nuls",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un seul produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non sécantes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucun sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "non, AF·BF ≠ 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une seule droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non sécantes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point commun",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
