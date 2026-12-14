@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4054._
+_Mis à jour le 2026-12-14, fichier des séries écrit._
 
-- **État** : 14 brouillons en prod, erreurs prévues écrites, rangés sous leur nœud avec leur point (migration
-  appliquée, vérifié) · **Prochaine action** : après la relecture, publication par David (`publier-lot.ts`), puis
-  fichier des séries · **En attente de David** : relecture dans `/dev/modeles?noeud=6&statut=draft` · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
-  branche** : aucun (retiré par `pr:merger`) ; le fichier des séries se fera dans un nouveau worktree.
+- **État** : 14 modèles relus (validé par David) ; fichier des séries `scripts/series/chapitres/6-angles.json` écrit,
+  simulé, essayé en local · **Prochaine action** : après la publication, simulation (0 refus attendu), puis
+  `creer-series-chapitre --publier` par David · **En attente de David** : `publier-lot.ts --publier` (14
+  modèles), puis l'écriture des séries · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
+  `../ubumaths-wt-series-6e-angles-fichier`, `feat/series-6e-angles-fichier`.
 
 ---
 
@@ -218,3 +219,10 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues de 2 cases) : oui ? Reco
   6-171 ×2, 6-172 ×2). Autre brouillon de 6e en prod, hors chantier : « Trouver la largeur d'un rectangle. »
   (3a7a5711).
 - Relecture des 14 brouillons validée par David (2026-12-14). Simulation `publier-lot.ts` : 14 passent le contrôle.
+- Fichier des séries `scripts/series/chapitres/6-angles.json` (générateur `series-6e-angles-fichier.py`) :
+  16 séries, 85 items (81 questions + 4 cartes) ; simulation avant publication : 24 refus, tous « pas publié »
+  (les 14 neufs, 10 fois de plus dans les bilans).
+- Essai local : modèle « Les angles 6e (essai) » `6a96e000…0001` lié au chapitre `…00d1` de la classe locale
+  « NOELIE », Préparation du modèle insérée après le lien, celle par défaut ôtée ; 14 brouillons locaux publiés
+  (SQL) ; 16 enregistrées, rattachées, publiées ; relance = 0 écriture ; `pnpm voir --compte prof --ordi` :
+  Préparation en tête, deux parties, groupes, bilans en fin de partie, tableau du prof, 0 erreur de console.
