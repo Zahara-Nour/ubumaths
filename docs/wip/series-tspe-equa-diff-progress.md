@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, lot écrit, brouillons demandés._
 
-- **État** : composition et questions 1 à 7 validées ; phase 0 du lot proposée (N1 à N7, erreurs de 5 publiés) ·
-  **Prochaine action** : après le « oui » de David, worktree `../ubumaths-wt-series-tspe-equa-diff`, lot écrit par des
-  agents (`pedagogy-expert`), specs, simulation, essai local · **En attente de David** : validation 3 (phase 0 du lot) ·
-  **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 publication) · **Worktree / branche** : aucun
-  (journal sur `main`).
+- **État** : phase 0 validée ; lot écrit et commité sur la branche (7 neufs, erreurs de 5 publiés), specs vertes, essai
+  local fait · **Prochaine action** : ids de prod des 7 brouillons commités, migration de rangement
+  (`migration-rangement.ts`), `security-auditor`, PR, `db:migrate` par David · **En attente de David** :
+  `create-questions --publier` (brouillons en prod), puis `update-published-questions --lot equa-diff-erreurs-tspe
+--publier` · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 publication) · **Worktree /
+  branche** : `../ubumaths-wt-series-tspe-equa-diff`, `feat/series-tspe-equa-diff` ; générateur du fichier des séries
+  prêt (`docs/wip/questions/series-tspe-equa-diff-fichier.py`, essayé avec des ids factices : 26 séries, 189 questions).
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -119,7 +121,29 @@ que seuls `expectedErrors` et les specs ajoutées changent, puis `update-publish
 Une case où une erreur coïncide avec la bonne réponse sur certains tirages en garde moins de trois, et le journal dit
 pourquoi.
 
+## Lot écrit (2026-12-14)
+
+- Worktree `../ubumaths-wt-series-tspe-equa-diff`, branche `feat/series-tspe-equa-diff` (commit `6abb41df91`).
+- **7 neufs** : `docs/wip/questions/series-tspe-equa-diff.py` → `scripts/questions/tspe-series-equa-diff/`.
+  `question:specs --file` 7/7 (code 0, aucun avertissement) ; `create-questions` en simulation contre la prod : 7 à
+  créer, 0 refus. Essai local : 7 brouillons créés (ids locaux retirés des fichiers) ; aperçus admin de N1, N3, N6, N7
+  (`pnpm voir --compte admin --chrome`) : rendu juste, 0 erreur de console.
+- N7 : tirages parcourus en fractions exactes (164, 22, 32) ; tirages restreints pour qu'aucune erreur ne coïncide (p ≠
+  ±1 ; `a*q != p`, `2*a*q != 3*p`, `2*a*q != p`, q ≠ 0 ; `k != ±a`, `a != 2*k`). Trois erreurs par case, celles de la
+  phase 0. N3 v1 (2x/(x² + 1)²) sans l'option u′uⁿ, juste aussi (u′u⁻²) ; la correction le dit.
+- **Erreurs des 5 publiés** : `…-erreurs.py` → `scripts/questions/tspe-series-equa-diff-erreurs/`, instantané
+  `…-publies/`, lot `equa-diff-erreurs-tspe` dans `update-published-questions.ts`. Seuls `expectedErrors` et des
+  specs ajoutées changent (contrôle par script) ; simulation : 5 cibles, specs vertes.
+  Écarts avec la phase 0 : `e332140f` v0 « 1/a » et v1 « multiplié » coïncidaient sur un tirage → « divisé par l'ancien
+  exposant » ; `90ddb100` v1 « 2ω » = ω² si ω = 2 → « 1 » (ω oublié) ; `90ddb100` v2 « −r/K » ajoutée ; `e02fb162` v1
+  « C = y₀ sans retirer g(0) » sans objet (g(0) = 0). `264b9c11` v1 et `e02fb162` v0 : quatre erreurs. Quatre erreurs
+  gardées par `{{if}}` (hors garde, doublon inerte d'une erreur précédente, comme `3dbc5a7b` en Tle comp.).
+  **Case à moins de trois erreurs** : `90ddb100` v3, case de la limite (0 et f(0) ; « +∞ » n'est pas une réponse que la
+  case reçoit).
+- Piège relevé : une erreur prévue ne dépasse pas 500 caractères (`e02fb162` v0, exponentielle écrite sans `{{if}}`).
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
 - 2026-12-14 : composition et questions 1 à 7 validées (« je valide ») ; phase 0 du lot proposée (N1 à N7, erreurs de 5 publiés).
+- 2026-12-14 : phase 0 du lot validée (« oui ») ; lot écrit par deux agents, specs vertes, essai local ; brouillons demandés à David.
