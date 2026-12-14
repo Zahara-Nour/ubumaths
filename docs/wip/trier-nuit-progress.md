@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, nuit du 2026-12-14 triée, PR `test/verifs-nuit-2026-12-14` ouverte._
+_Mis à jour le 2026-12-14, après #4050._
 
-- **État** : nuit du 2026-12-14 triée : 3 défauts du test (canal `achievements-realtime` sous Firefox, garde du décor des Mathoux, déconnexion sur iPhone), 1 vrai défaut probable (E107, Entrée sans ligne dans l'éditeur de la séance).
-- **Prochaine action** : PR à merger par David. Puis la nuit suivante : `changement-de-compte` (iPhone) et, si `newLineAtEnd` rougit encore, lire l'état de l'éditeur dans le message d'échec (E107).
-- **En attente de David** : merge de la PR ; décor des Mathoux de 1SPE 2 bougé par la mesure de `grand-prix-requetes` : le test reste sauté jusqu'au prochain `pnpm db:neuf` (à sa main).
-- **Pièges en cours** : WebKit interdit de jour ; un rejeu raté de `cahier-pastilles` laisse sa pastille dans la séance (la retirer avant de rejouer) ; une mesure ou un script joué dans une classe du décor fait naître des Mathoux.
-- **Worktree / branche** : `ubumaths-wt-trier-nuit-2026-12-14` · `test/verifs-nuit-2026-12-14`.
+- **État** : nuit du 2026-12-14 triée et mergée (#4050) : 3 défauts du test corrigés (canal `achievements-realtime` sous Firefox, garde du décor des Mathoux, déconnexion sur iPhone), 1 vrai défaut probable inscrit (E107, Entrée sans ligne dans l'éditeur de la séance).
+- **Prochaine action** : la nuit suivante dira si `changement-de-compte` (iPhone) tient ; si `newLineAtEnd` rougit encore, lire l'état de l'éditeur dans le message d'échec (E107).
+- **En attente de David** : décor des Mathoux de 1SPE 2 bougé par la mesure de `grand-prix-requetes` : le test reste sauté jusqu'au prochain `pnpm db:neuf` (à sa main).
+- **Pièges en cours** : WebKit interdit de jour ; un rejeu raté de `cahier-pastilles` laisse sa pastille dans la séance (la retirer avant de rejouer) ; une mesure ou un script joué dans une classe du décor fait naître des Mathoux ; la tâche de nuit n'ouvre pas le tri tant que la session `trier-nuit-2026-12-11` reste ouverte.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
