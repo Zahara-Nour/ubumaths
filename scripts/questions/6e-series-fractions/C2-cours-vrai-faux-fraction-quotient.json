@@ -1,0 +1,170 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > définition",
+		"point": "6-126"
+	},
+	"title": "Cours : vrai ou faux sur la fraction quotient",
+	"description": "Vrai ou faux : b × a/b = a ; a/b n'est pas b ÷ a ; une fraction plus grande que 1 existe (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{b}}\\times\\frac{{{a}}}{{{b}}}={{a}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\frac{{{a}}}{{{b}}}$ est le nombre qui, multiplié par ${{b}}$, donne ${{a}}$.",
+					"Donc ${{b}}\\times\\frac{{{a}}}{{{b}}}=\\textcolor{{{color:primary.0}}}{{{a}}}$."
+				]
+			},
+			"hint": "Une fraction est un quotient : le numérateur est divisé par le dénominateur."
+		},
+		{
+			"statement": "$\\frac{{{a}}}{{{b}}}={{b}}\\div{{a}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le numérateur est divisé par le dénominateur : $\\frac{{{a}}}{{{b}}}=\\textcolor{{{color:primary.0}}}{{{a}}\\div{{b}}}$.",
+					"${{b}}\\div{{a}}$, c'est $\\frac{{{b}}}{{{a}}}$, un autre nombre."
+				]
+			},
+			"hint": "Une fraction est un quotient : le numérateur est divisé par le dénominateur."
+		},
+		{
+			"statement": "Le nombre $\\frac{{{a}}}{{{b}}}$ n'existe pas : on ne peut pas prendre ${{a}}$ parts quand il n'y en a que ${{b}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:b+1}}..{{eval:2*b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\frac{{{a}}}{{{b}}}$ est le quotient ${{a}}\\div{{b}}$ : il existe, il est plus grand que $1$.",
+					"On peut aussi prendre ${{a}}$ parts de $\\frac{1}{{{b}}}$ en utilisant plusieurs unités."
+				]
+			},
+			"hint": "Une fraction est un quotient : le numérateur est divisé par le dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,180 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "6-133"
+	},
+	"title": "Cours : vrai ou faux sur la comparaison de fractions",
+	"description": "Vrai ou faux : même numérateur et plus grand dénominateur, comparer à 1, dénominateur double (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$\\frac{{{a}}}{{{d}}}>\\frac{{{a}}}{{{b}}}$, car ${{d}}>{{b}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:b+1}}..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Avec un dénominateur plus grand, les parts sont **plus petites**.",
+					"À numérateur égal : $\\frac{{{a}}}{{{d}}}\\textcolor{{{color:primary.0}}}{<}\\frac{{{a}}}{{{b}}}$."
+				]
+			},
+			"hint": "Imagine les parts : leur taille dépend du dénominateur, leur nombre du numérateur."
+		},
+		{
+			"statement": "$\\frac{{{eval:b+r}}}{{{b}}}>1$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1=\\frac{{{b}}}{{{b}}}$ et ${{eval:b+r}}>{{b}}$.",
+					"Donc $\\frac{{{eval:b+r}}}{{{b}}}\\textcolor{{{color:primary.0}}}{>}1$."
+				]
+			},
+			"hint": "Imagine les parts : leur taille dépend du dénominateur, leur nombre du numérateur."
+		},
+		{
+			"statement": "$\\frac{{{a}}}{{{b}}}<\\frac{{{c}}}{{{eval:2*b}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..5"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "eval:2*a+1"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On écrit $\\frac{{{a}}}{{{b}}}$ en ${{eval:2*b}}$-ièmes : $\\frac{{{a}}}{{{b}}}=\\frac{{{eval:2*a}}}{{{eval:2*b}}}$.",
+					"${{eval:2*a}}<{{c}}$, donc $\\frac{{{a}}}{{{b}}}\\textcolor{{{color:primary.0}}}{<}\\frac{{{c}}}{{{eval:2*b}}}$."
+				]
+			},
+			"hint": "Imagine les parts : leur taille dépend du dénominateur, leur nombre du numérateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"d": "7",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"d": "7",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"r": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"r": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

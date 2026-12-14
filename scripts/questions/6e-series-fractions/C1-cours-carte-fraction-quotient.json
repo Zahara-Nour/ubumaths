@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > définition",
+		"point": "6-126"
+	},
+	"title": "Cours : la fraction, un quotient",
+	"description": "Carte de cours : a/b = a ÷ b, b × a/b = a, 3/4 est le quart de 3, une fraction peut dépasser 1",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veut dire l'écriture $\\frac{3}{4}$, en 6e ? Quel lien avec la division ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La fraction $\\frac{a}{b}$ est le **quotient** de $a$ par $b$ : $\\frac{a}{b}=a\\div b$.",
+					"C'est le nombre qui, **multiplié par $b$, donne $a$** : $4\\times\\textcolor{{{color:primary.0}}}{\\frac{3}{4}}=3$.",
+					"$\\frac{3}{4}$, ce sont $3$ quarts d'unité, mais aussi **le quart de $3$** : on partage $3$ unités en $4$ parts égales.",
+					"$\\frac{7}{4}=7\\div4=\\textcolor{{{color:primary.0}}}{1.75}$ : une fraction peut être plus grande que $1$."
+				]
+			},
+			"hint": "Pense à la division $3\\div4$."
+		},
+		{
+			"statement": "Quel nombre, multiplié par $4$, donne $3$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La fraction $\\frac{a}{b}$ est le **quotient** de $a$ par $b$ : $\\frac{a}{b}=a\\div b$.",
+					"C'est le nombre qui, **multiplié par $b$, donne $a$** : $4\\times\\textcolor{{{color:primary.0}}}{\\frac{3}{4}}=3$.",
+					"$\\frac{3}{4}$, ce sont $3$ quarts d'unité, mais aussi **le quart de $3$** : on partage $3$ unités en $4$ parts égales.",
+					"$\\frac{7}{4}=7\\div4=\\textcolor{{{color:primary.0}}}{1.75}$ : une fraction peut être plus grande que $1$."
+				]
+			},
+			"hint": "Ce nombre n'est pas entier : c'est un quotient."
+		}
+	],
+	"testSpecs": []
+}

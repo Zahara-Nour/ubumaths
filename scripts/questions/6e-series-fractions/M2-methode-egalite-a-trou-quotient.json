@@ -1,0 +1,91 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > définition",
+		"point": "6-127"
+	},
+	"title": "Méthode : trouver le facteur manquant d'un produit",
+	"description": "Choix : ? tel que a × ? = b est b/a (pièges : a/b, la différence, « il n'existe pas »)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche le nombre manquant : ${{a}}\\times\\ldots={{b}}$. Quel est ce nombre ?\n\n```choix\n- $\\frac{{{b}}}{{{a}}}$, le quotient de ${{b}}$ par ${{a}}$\n- $\\frac{{{a}}}{{{b}}}$\n- ${{eval:a-b}}$, car ${{a}}-{{eval:a-b}}={{b}}$\n- Il n'existe pas, car ${{b}}$ est plus petit que ${{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..{{eval:a-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "a-b!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, le quotient $\\frac{{{b}}}{{{a}}}$ est le nombre qui, multiplié par ${{a}}$, donne ${{b}}$.",
+					"Donc ${{a}}\\times\\textcolor{{{color:primary.0}}}{\\frac{{{b}}}{{{a}}}}={{b}}$."
+				]
+			},
+			"hint": "Quel nombre, multiplié par ${{a}}$, donne ${{b}}$ ? Pense à la définition du quotient."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "b/a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a/b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a − b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n'existe pas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

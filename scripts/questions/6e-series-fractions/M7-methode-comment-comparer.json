@@ -1,0 +1,271 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "6-133"
+	},
+	"title": "Méthode : choisir comment comparer deux fractions",
+	"description": "Choix de la méthode : même dénominateur (numérateurs), de part et d'autre de 1, dénominateur double (dénominateur commun) ; nombres tirés",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est la méthode la plus rapide pour comparer $\\frac{{{a}}}{{{b}}}$ et $\\frac{{{c}}}{{{b}}}$ ?\n\n```choix\n- Comparer les numérateurs\n- Comparer chacune à $1$\n- Écrire les deux fractions avec le même dénominateur\n- Comparer les dénominateurs\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5..11"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["a!=c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux fractions ont **le même dénominateur** ${{b}}$ : on compare les numérateurs.",
+					"${{eval:min(a,c)}}<{{eval:max(a,c)}}$, donc $\\frac{{{eval:min(a,c)}}}{{{b}}}\\textcolor{{{color:primary.0}}}{<}\\frac{{{eval:max(a,c)}}}{{{b}}}$."
+				]
+			},
+			"hint": "Les dénominateurs sont-ils égaux ? Les fractions sont-elles de part et d'autre de $1$ ?"
+		},
+		{
+			"statement": "Quelle est la méthode la plus rapide pour comparer $\\frac{{{a}}}{{{b}}}$ et $\\frac{{{c}}}{{{d}}}$ ?\n\n```choix\n- Comparer chacune à $1$\n- Comparer les numérateurs\n- Écrire les deux fractions avec le même dénominateur\n- Comparer les dénominateurs\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "{{eval:d+1}}..{{eval:2*d-1}}"
+				}
+			],
+			"conditions": ["b!=d", "gcd(a,b)==1", "gcd(c,d)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}<{{b}}$ : $\\frac{{{a}}}{{{b}}}<1$ ; ${{c}}>{{d}}$ : $\\frac{{{c}}}{{{d}}}>1$.",
+					"Donc $\\frac{{{a}}}{{{b}}}\\textcolor{{{color:primary.0}}}{<}\\frac{{{c}}}{{{d}}}$, sans aucun calcul."
+				]
+			},
+			"hint": "Les dénominateurs sont-ils égaux ? Les fractions sont-elles de part et d'autre de $1$ ?"
+		},
+		{
+			"statement": "Quelle est la méthode la plus rapide pour comparer $\\frac{{{a}}}{{{b}}}$ et $\\frac{{{c}}}{{{eval:2*b}}}$ ?\n\n```choix\n- Écrire les deux fractions avec le même dénominateur\n- Comparer les numérateurs\n- Comparer chacune à $1$\n- Comparer les dénominateurs\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:2*b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "mod(c,2)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux fractions sont plus petites que $1$ : comparer à $1$ ne suffit pas.",
+					"On écrit $\\frac{{{a}}}{{{b}}}=\\frac{{{eval:2*a}}}{{{eval:2*b}}}$, puis on compare ${{eval:2*a}}$ et ${{c}}$ : $\\frac{{{a}}}{{{b}}}\\textcolor{{{color:primary.0}}}{{{if:2*a<c|<|>}}}\\frac{{{c}}}{{{eval:2*b}}}$."
+				]
+			},
+			"hint": "Les dénominateurs sont-ils égaux ? Les fractions sont-elles de part et d'autre de $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "numérateurs",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"a": "5",
+				"c": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : à 1",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"a": "5",
+				"c": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur commun",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"a": "5",
+				"c": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateurs",
+			"variationIndex": 0,
+			"variables": {
+				"b": "9",
+				"a": "5",
+				"c": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "à 1",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : numérateurs",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur commun",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateurs",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"d": "5",
+				"c": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dénominateur commun",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : numérateurs",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : à 1",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateurs",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

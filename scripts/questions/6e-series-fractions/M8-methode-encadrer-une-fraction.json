@@ -1,0 +1,103 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > ordre",
+		"point": "6-203"
+	},
+	"title": "Méthode : encadrer une fraction par deux entiers consécutifs",
+	"description": "Choix : la division euclidienne donne les deux entiers (pièges : a − b, entre b et a, entre 0 et 1)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour encadrer $\\frac{{{a}}}{{{b}}}$ par deux nombres entiers consécutifs, que fait-on ?\n\n```choix\n- La division euclidienne ${{a}}=({{b}}\\times{{q}})+{{r}}$, donc ${{q}}<\\frac{{{a}}}{{{b}}}<{{eval:q+1}}$\n- ${{a}}-{{b}}={{eval:a-b}}$, donc ${{eval:a-b}}<\\frac{{{a}}}{{{b}}}<{{eval:a-b+1}}$\n- On l'encadre par ${{b}}$ et ${{a}}$\n- On l'encadre par $0$ et $1$, comme toute fraction\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "a",
+					"expression": "eval:b*q+r"
+				}
+			],
+			"conditions": ["a-b!=q"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Combien de fois ${{b}}$ tient-il dans ${{a}}$ ? ${{a}}=({{b}}\\times{{q}})+{{r}}$ avec ${{r}}<{{b}}$.",
+					"Donc $\\frac{{{a}}}{{{b}}}={{q}}+\\frac{{{r}}}{{{b}}}$ : $\\textcolor{{{color:primary.0}}}{{{q}}}<\\frac{{{a}}}{{{b}}}<\\textcolor{{{color:primary.0}}}{{{eval:q+1}}}$."
+				]
+			},
+			"hint": "Combien d'unités entières y a-t-il dans $\\frac{{{a}}}{{{b}}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "division euclidienne",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"q": "3",
+				"r": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a − b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"q": "3",
+				"r": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entre b et a",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"q": "3",
+				"r": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entre 0 et 1",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"q": "3",
+				"r": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

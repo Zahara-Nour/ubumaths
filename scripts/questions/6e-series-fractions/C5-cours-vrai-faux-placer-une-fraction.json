@@ -1,0 +1,180 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > droite graduée",
+		"point": "6-128"
+	},
+	"title": "Cours : vrai ou faux sur les fractions et la demi-droite graduée",
+	"description": "Vrai ou faux : encadrer une fraction entre deux entiers, le dénominateur partage l'unité, a/b égal à un entier (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$\\frac{{{a}}}{{{b}}}$ se place entre ${{q}}$ et ${{eval:q+1}}$ sur une demi-droite graduée.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "q",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "a",
+					"expression": "eval:b*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{eval:b*q}}<{{a}}<{{eval:b*q+b}}$, donc $\\frac{{{eval:b*q}}}{{{b}}}<\\frac{{{a}}}{{{b}}}<\\frac{{{eval:b*q+b}}}{{{b}}}$.",
+					"Soit $\\textcolor{{{color:primary.0}}}{{{q}}}<\\frac{{{a}}}{{{b}}}<\\textcolor{{{color:primary.0}}}{{{eval:q+1}}}$."
+				]
+			},
+			"hint": "Le dénominateur dit en combien de parts on partage l'unité ; le numérateur, combien on en compte."
+		},
+		{
+			"statement": "Pour placer $\\frac{{{a}}}{{{b}}}$, on partage l'unité en ${{a}}$ parts égales.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On partage l'unité en $\\textcolor{{{color:primary.0}}}{{{b}}}$ parts égales : c'est le **dénominateur**.",
+					"Puis on compte ${{a}}$ parts depuis $0$."
+				]
+			},
+			"hint": "Le dénominateur dit en combien de parts on partage l'unité ; le numérateur, combien on en compte."
+		},
+		{
+			"statement": "$\\frac{{{eval:b*q}}}{{{b}}}$ et ${{q}}$ sont repérés par le même point.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\frac{{{eval:b*q}}}{{{b}}}={{eval:b*q}}\\div{{b}}=\\textcolor{{{color:primary.0}}}{{{q}}}$.",
+					"Ce sont deux écritures du même nombre : un seul point."
+				]
+			},
+			"hint": "Le dénominateur dit en combien de parts on partage l'unité ; le numérateur, combien on en compte."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"q": "1",
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"q": "1",
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"q": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"q": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
