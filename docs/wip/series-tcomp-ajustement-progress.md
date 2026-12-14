@@ -5,9 +5,10 @@
 _Mis à jour le 2026-12-14, après le `db:migrate` de #4038._
 
 - **État** : 20 brouillons en prod, rangés et tagués (vérifié en lecture) ; erreurs prévues des 18 publiés écrites ·
-  **Prochaine action** : fichier des séries (worktree à ouvrir) · **En attente de David** : `publier-lot --publier`
-  (relecture validée le 2026-12-14) ·
-  **Pièges en cours** : N16 tagué TCOMP-323 (et non 328) · **Worktree / branche** : aucun.
+  **Prochaine action** : après l'écriture en prod, vérifier en prod, commiter le fichier, PR, merge · **En
+  attente de David** : `creer-series-chapitre --publier` sur le fichier du worktree ·
+  **Pièges en cours** : N16 tagué TCOMP-323 (et non 328) · **Worktree / branche** : `ubumaths-wt-series-tcomp-ajustement-fichier`,
+  `feat/series-tcomp-ajustement-fichier`.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -231,6 +232,19 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/sc
   (compte attendu 20) ; en prod, 20 brouillons sans nœud ni tag, chemins et points résolus ; aucune autre migration en
   attente. Avant `db:migrate` : `migration list --linked`, seule 20261213212032 en attente.
 
+## Fichier des séries (2026-12-14)
+
+- 20 modèles neufs publiés par David (`publier-lot --publier` : 20/20, statut relu en base).
+- Générateur `docs/wip/questions/series-tcomp-ajustement-fichier.py` (ids, titres, nombres de variations et nœuds lus
+  en prod, MCP lecture seule) → `scripts/series/chapitres/T_COMP-ajustement.json` : 29 séries, 147 questions, comme
+  la composition (bilans 9, 19, 8 ; deux questions par modèle dans le bilan de la partie 3).
+- Simulation contre la prod : 29 séries prêtes, 0 refus ; 0 chapitre de classe lié.
+- Essai local (copie dans le scratchpad, `--modeles-par-titre`) : 20 neufs et 5 emprunts publiés en local par SQL,
+  T_COMP ajouté en local à 4 emprunts (niveaux en retard sur la prod), `2d014bcb` absent en local ôté de la copie ;
+  modèle « (essai) » `c0c0…c101` lié au chapitre `c0c0…c102`. 29 enregistrées, rattachées, publiées ; relance :
+  0 écriture. `pnpm voir` côté prof : Préparation dans sa section, trois parties, groupes, bilans en fin de partie,
+  0 erreur de console.
+
 ## Journal
 
 - 2026-12-13 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition et page à cocher.
@@ -245,3 +259,5 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/sc
   T_COMP) ; relecture demandée.
 - 2026-12-14 : relecture validée par David (validation 4, « je valide ») ; `publier-lot` simulé : 20 brouillons passent le
   contrôle ; publication demandée.
+- 2026-12-14 : 20 neufs publiés par David ; fichier des 29 séries écrit, simulé, essayé en local ; écriture en prod
+  demandée.
