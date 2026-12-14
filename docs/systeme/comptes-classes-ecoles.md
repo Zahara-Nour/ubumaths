@@ -89,6 +89,10 @@ Un élève arrive de plusieurs façons : il s'inscrit seul avec le code de sa cl
 approuvé d'office), un parent l'inscrit, l'admin l'importe, ou l'admin invite un parent pour un cours
 particulier. Les détails de l'inscription sont dans la doc de l'identification.
 
+<!-- capture: /dashboard/teacher/classes?classe=44444444-4444-4444-8444-444444444444 compte=prof zone="[role=tabpanel][data-state=active] > div:first-child" -->
+
+![L'en-tête d'une classe dans « Mes Bataillons » : code, inscriptions, boutons](images/classes-prof.webp)
+
 ### Comment s'en servir
 
 **Le prof** — entrée « Classes » du menu, page « Mes Bataillons », un onglet par classe :
@@ -472,6 +476,9 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   « Copier le lien » (lien d'inscription `/auth/register?code=…`, `classSignupPath`), « QR code »
   de ce lien et « Nouveau code » (`newJoinCode`, toujours après une fenêtre de confirmation ;
   [auth.md § Inscription autonome](auth.md#inscription-autonome-authregister)).
+  `?classe=<id>` ouvre l'onglet de cette classe (`initialClassTab`,
+  `src/lib/utils/initial-class-tab.ts`) ; classe absente de la liste ou pas de paramètre : la
+  première. Sert aux captures de la doc, qui visent la classe fictive « Seconde Locale ».
 - **Groupes de la classe** (ADR 0054) : carte « Groupes » de chaque onglet de classe
   (`src/lib/components/classes/ClassGroupsCard.svelte`). Créer, renommer, supprimer (confirmation)
   un groupe, cocher ses élèves ; un élève coché alors qu'il est dans un autre groupe en change
