@@ -1,0 +1,123 @@
+{
+	"id": "4855cf55-aba0-4351-8444-d6d39e13f4d6",
+	"rangement": {
+		"noeud": "Géométrie > Symétrie axiale",
+		"point": "6-179"
+	},
+	"title": "Cours : vrai ou faux sur le symétrique d'un point",
+	"description": "Vrai ou faux : un point de l'axe est son propre symétrique, même distance à l'axe, (AA') perpendiculaire à l'axe",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si le point $A$ est sur la droite $d$, son symétrique par rapport à $d$ est $A$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un point de l'axe ne bouge pas : en pliant le long de $d$, il reste à sa place."
+				]
+			},
+			"hint": "Que devient un point de la pliure quand on plie ?"
+		},
+		{
+			"statement": "Un point et son symétrique par rapport à $d$ sont à la même distance de $d$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$d$ coupe $[AA']$ en son **milieu** : $A$ et $A'$ sont à la même distance de $d$, de part et d'autre."
+				]
+			},
+			"hint": "La droite $d$ est la médiatrice de $[AA']$ : où coupe-t-elle ce segment ?"
+		},
+		{
+			"statement": "Si $A'$ est le symétrique de $A$ par rapport à $d$, la droite $(AA')$ est parallèle à $d$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$d$ est la médiatrice de $[AA']$ : la droite $(AA')$ est **perpendiculaire** à $d$, pas parallèle."
+				]
+			},
+			"hint": "La médiatrice d'un segment est-elle parallèle ou perpendiculaire à ce segment ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,71 @@
+{
+	"id": "14cadd8e-d1fa-4f4d-aecd-69ef79af7b46",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-166"
+	},
+	"title": "Méthode : savoir si un point est sur la médiatrice",
+	"description": "Choix de la démarche : comparer MA et MB pour savoir si M est sur la médiatrice (pièges : perpendiculaire, à l'œil, AB)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sans tracer la médiatrice de $[AB]$, comment savoir si le point $M$ est dessus ?\n\n```choix\n- Mesurer $MA$ et $MB$, et les comparer\n- Vérifier que $(AM)$ est perpendiculaire à $(AB)$\n- Regarder si $M$ est au-dessus du milieu de $[AB]$\n- Mesurer la longueur $AB$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après la propriété de la médiatrice, $M$ est sur la médiatrice de $[AB]$ si et seulement si $\\textcolor{{{color:primary.0}}}{MA=MB}$.",
+					"« Au-dessus du milieu » se juge à l'œil, ce n'est pas une preuve ; $(AM)$ perpendiculaire à $(AB)$ ou la longueur $AB$ ne disent rien de $MA$ et $MB$."
+				]
+			},
+			"hint": "Que sait-on des distances d'un point de la médiatrice à $A$ et à $B$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "comparer MA et MB",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (AM) perpendiculaire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : à l'œil",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mesurer AB",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
