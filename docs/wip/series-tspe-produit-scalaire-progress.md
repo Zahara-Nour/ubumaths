@@ -4,12 +4,11 @@
 
 _Mis à jour le 2026-12-14, après #4047._
 
-- **État** : #4047 mergée (23 brouillons en prod, migration de rangement, erreurs prévues de 19 publiés) · **Prochaine
-  action** : après `db:migrate` et `update-published-questions` par David, vérifier le rangement en prod, puis
-  relecture des 23 brouillons dans `/dev/modeles?noeud=T_SPE&statut=draft` · **En attente de David** : `pnpm db:migrate`
-  (migration `20261214070316`, seule en attente) et `update-published-questions --lot produit-scalaire-erreurs-tspe
---publier`, depuis le dépôt principal · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; outil
-  n° 124 · **Worktree / branche** : aucun (retiré au merge).
+- **État** : migration jouée (23 rangés, 23 tagués, vérifié en prod) ; relecture des 23 brouillons validée par David ·
+  **Prochaine action** : après publication, fichier des séries (`T_SPE-produit-scalaire.json`) dans un worktree neuf ·
+  **En attente de David** : `publier-lot --publier` (23) et `update-published-questions --lot
+produit-scalaire-erreurs-tspe --publier` · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; outil
+  n° 124 · **Worktree / branche** : aucun.
 
 ---
 
@@ -180,3 +179,5 @@ variations retenues, contrôle par script que rien d'autre ne change, puis `upda
   hors « skipping »), puis `gh pr merge --merge` : MERGED. Fusion de `main` : conflit sur la liste des lots de
   `update-published-questions.ts`, les deux lots gardés, simulation 19 cibles.
 - Prod (lecture) : dernière migration jouée `20261214064353` ; la nôtre seule en attente.
+- `db:migrate` par David : la nôtre seule appliquée. Vérifié en prod : 23 modèles, 23 rangés, 23 tagués, 23 brouillons.
+- Relecture des 23 brouillons : validée par David (« je valide », 2026-12-14). `publier-lot` en simulation : 23 passent.
