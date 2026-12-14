@@ -5,7 +5,7 @@
 	},
 	"grade": "3",
 	"niveauxAcceptes": ["4"],
-	"niveauxPreparation": ["4", "5"],
+	"niveauxPreparation": ["4", "5", "6"],
 	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
@@ -518,6 +518,18 @@
 			"title": "3e · Préparation · Reconnaître et utiliser la proportionnalité",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Cours : reconnaître une situation de proportionnalité",
+					"templateId": "73f8782c-16ff-4252-9a31-fa1fe35a3f43",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le tableau de proportionnalité",
+					"templateId": "5465dec6-d0a8-4b09-9a81-3d3ca3cd9905",
+					"quantity": 1,
+					"delay": 0
+				},
 				{
 					"modele": "Reconnaître la proportionnalité par les quotients",
 					"templateId": "570a6e6b-5a4c-448e-bbf2-0eff29c4e0ba",

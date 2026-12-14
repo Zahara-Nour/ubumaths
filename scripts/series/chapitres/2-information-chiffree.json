@@ -782,6 +782,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : augmenter ou diminuer de t %",
+					"templateId": "e15a2da1-8761-49c5-b84d-464bb0c05f9a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le coefficient multiplicateur (3e)",
+					"templateId": "2338ae38-8e47-46c9-9412-a1cf50e4bdcf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Comparer des pourcentages de quantités",
 					"templateId": "5c9f9111-64c4-4742-91b1-90c0b6ccf31d",
 					"quantity": 1,
