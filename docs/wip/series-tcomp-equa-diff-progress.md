@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit, brouillons en prod demandés à David._
+_Mis à jour le 2026-12-14, après #4076._
 
-- **État** : lot écrit et commité sur la branche (14 neufs, erreurs de 15 publiés, lot `equa-diff-erreurs-tcomp`),
-  specs vertes, essai local fait · **Prochaine action** : après les brouillons en prod, commiter les ids, migration de
-  rangement (`migration-rangement.ts`), preuve rouge, `security-auditor`, PR · **En attente de David** :
-  `create-questions --publier` des 14 neufs (commande dans le message de la session) · **Pièges en cours** : modèle
-  de chapitre sans chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-tcomp-equa-diff`,
-  `feat/series-tcomp-equa-diff`.
+- **État** : 14 brouillons en prod, rangés (migration `20261214172405` appliquée, nœud et point vérifiés) ·
+  **Prochaine action** : après la publication, worktree neuf `../ubumaths-wt-series-tcomp-equa-diff-fichier`, lancer
+  `docs/wip/questions/series-tcomp-equa-diff-fichier.py` (22 séries), simulation, essai local, `--publier` par David ·
+  **En attente de David** : `update-published-questions --lot equa-diff-erreurs-tcomp --publier` (depuis le dépôt
+  principal), relecture des 14 dans `/dev/modeles?noeud=T_COMP&statut=draft`, puis `publier-lot --publier` ·
+  **Pièges en cours** : modèle de chapitre sans chapitre de classe lié · **Worktree / branche** : aucun (retiré au
+  merge).
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -162,3 +163,4 @@ sinon il en reste moins, et le journal dit pourquoi.
 - 2026-12-14 : composition et questions 1 à 6 validées (« oui ») ; phase 0 du lot proposée (W1 à W14, erreurs de 15 publiés).
 - 2026-12-14 : phase 0 du lot validée ; worktree, lot confié à trois agents (neufs, erreurs p1, erreurs p2).
 - 2026-12-14 : lot écrit, specs vertes, essai local ; brouillons en prod demandés à David.
+- 2026-12-14 : #4076 mergée ; `db:migrate` lancé par David, 14 brouillons rangés (vérifié en prod).
