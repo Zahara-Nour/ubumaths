@@ -157,3 +157,4 @@ rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&sta
 - Prod (lecture) : dernière migration jouée `20261214191514` ; la nôtre seule en attente.
 - `db:migrate` par David : notre migration et celle de 3e équations (#4087, mergée, en attente aussi). Prod lue :
   les 14 brouillons sous leur sous-notion (N1, N2 sous « Fonctions trigonométriques »), un point TSPE chacun.
+- Relecture des 14 brouillons validée par David (« je valide », 2026-12-14). `publier-lot` en simulation : 14 passent.
