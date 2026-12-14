@@ -211,3 +211,5 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues de 2 cases) : oui ? Reco
   `migrations-rangement-tags` vert avec, **rouge sans** (5 échecs ; fichier écarté puis remis, diff vide).
 - Fusion de `main` : conflit sur la liste des lots d'`update-published-questions.ts`, résolu en gardant tous les
   lots ; simulation du lot : 2 cibles identiques, specs vertes.
+- `security-auditor` : aucun finding (diff avec la migration des fractions : données seules ; 14 ids en `draft`, 0
+  rangé, 0 tag en prod ; points 6-168 à 6-172 sur les nœuds attendus).
