@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après la validation de la composition._
+_Mis à jour le 2026-12-14, phase 0 du lot proposée._
 
-- **État** : découpage, composition et questions 1 à 5 validés par David (« oui ») · **Prochaine action** : proposer
-  la phase 0 du lot (W1 à W10 du fichier de composition, une ligne par modèle, un point, trois erreurs prévues par
-  case ; plus les erreurs prévues de `13e2d419`, `76b4061b`, `7d3632bb`), puis attendre son « oui » · **En attente de
-  David** : rien pour l'instant · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (rien ne sera
-  publié dans une classe) · **Worktree / branche** : aucun ; worktree `ubumaths-wt-series-tcomp-geometrique` à ouvrir
-  au premier fichier hors `docs/`.
+- **État** : découpage, composition, questions 1 à 5 validés ; **phase 0 du lot proposée** (section « Lot des
+  modèles : phase 0 ») · **Prochaine action** : au « oui », ouvrir le worktree `ubumaths-wt-series-tcomp-geometrique`
+  et écrire le lot (générateur `docs/wip/questions/series-tcomp-geometrique.py`) · **En attente de David** : « oui »
+  à la phase 0 ; lancer le lot `binomiale-erreurs-tspe` (erreurs des 3 publiés, déjà écrites) · **Pièges en cours** :
+  modèle de chapitre sans chapitre de classe lié · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -74,7 +73,32 @@ composition) et **3 publiés à compléter d'erreurs prévues**.
 (`niveauxPreparation: ["2", "1_SPE"]`) ; **2. oui** (`niveauxAcceptes: ["2"]`) ; **3. oui** (série Algorithmes
 gardée) ; **4. oui** (seuil par ln, W6) ; **5. oui** (bilan et Problèmes sous « Autres lois »).
 
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-14)
+
+Tous `T_COMP` seul, un point chacun. Titres vérifiés distincts de la prod. Cartes, choix et étapes à ranger : pas
+d'erreur prévue (le piège de chaque option va dans la correction). Cases à écriture : trois erreurs prévues, vérifiées
+sur les tirages (aucune qui égale la bonne réponse).
+
+| N   | Série                               | Ce qu'il demande                                                                                                                      | Forme              | Point     | Erreurs prévues                                                                                                                   |
+| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | --------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| W1  | Définition et expression · Cours    | Carte « loi géométrique » : rang du premier succès, valeurs 1, 2, …, $P(X=k)=(1-p)^{k-1}p$, $P(X>k)=(1-p)^k$, $P(X\le k)$, $E(X)=1/p$ | carte              | TCOMP-364 | —                                                                                                                                 |
+| W2  | Absence de mémoire · Cours          | Carte « absence de mémoire » : $P_{X>m}(X>m+n)=P(X>n)$, en mots, seule loi sur $\{1,2,\dots\}$ sans mémoire                           | carte              | TCOMP-294 | —                                                                                                                                 |
+| W3  | Définition et expression · Méthodes | « Quel calcul ? » (5 var.) : $P(X=k)$, $P(X\le k)$, $P(X>k)$, $P(X\ge k)$, « déjà $m$ échecs, encore plus de $n$ », sans calculer     | choix simple       | TCOMP-298 | —                                                                                                                                 |
+| W4  | Définition et expression · Méthodes | Justifier que $X$ suit une loi géométrique (2 var. : dé, tirage avec remise)                                                          | étapes à ranger    | TCOMP-368 | —                                                                                                                                 |
+| W5  | Identifier la loi · Applications    | Binomiale, géométrique ou aucune ? (4 var., dont tirage sans remise et nombre d'échecs avant le premier succès)                       | choix simple       | TCOMP-368 | —                                                                                                                                 |
+| W6  | Calculer des probabilités · Applic. | Seuil par ln (3 var.) : plus petit $n$ tel que $P(X\le n)\ge s$ ou $P(X>n)<s$                                                         | saisie (entier)    | TCOMP-298 | $n-1$ (arrondi par défaut, ou inégalité non retournée) ; $\ln p$ au lieu de $\ln(1-p)$ ; complément oublié ($s$ au lieu de $1-s$) |
+| W7  | Espérance · Applications            | $E$ à partir de $p$ ; $p$ à partir d'un nombre moyen d'essais ; lequel de deux joueurs attend le moins (3 var.)                       | saisie, choix (v3) | TCOMP-365 | $p$ au lieu de $1/p$ ; $1/(1-p)$ ; $(1-p)/p$ (v2 : leurs réciproques)                                                             |
+| W8  | Absence de mémoire · Applications   | Déjà $m$ échecs : plus de $n$ essais de plus ; réussir au prochain ; composant qui a tenu $m$ jours (3 var.)                          | saisie             | TCOMP-301 | $(1-p)^{m+n}$ ; $(1-p)^m$ ; $1-(1-p)^n$                                                                                           |
+| W9  | Temps d'attente · Problèmes         | Crue centennale, appels minute par minute, composant jour par jour (3 var., plusieurs cases)                                          | saisie             | TCOMP-368 | $p^n$ au lieu de $(1-p)^n$ ; exposant $n-1$ ; complément oublié (selon la case)                                                   |
+| W10 | Simuler la loi géométrique · Algor. | Compléter `while random() >= p` de `premier_succes(p)`, puis moyenne de 1000 simulations comparée à $1/p$ (2 var.)                    | Python, puis choix | TCOMP-293 | —                                                                                                                                 |
+
+**Erreurs prévues des 3 publiés** (`13e2d419`, `76b4061b`, `7d3632bb`) : **déjà écrites** par le chantier
+`series-tspe-binomiale` (#4058, lot `binomiale-erreurs-tspe` de `update-published-questions.ts`, fichiers
+`scripts/questions/tspe-series-binomiale-erreurs/`), pas encore en prod (0 en base le 2026-12-14). Rien à refaire ici :
+ce lot, lancé par David, les livre aux deux chantiers.
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
 - 2026-12-14 : composition et questions 1 à 5 validées (« oui ») ; prochaine étape : phase 0 du lot.
+- 2026-12-14 : phase 0 du lot proposée (W1 à W10) ; erreurs des 3 publiés déjà dans le lot de #4058.

@@ -1,0 +1,47 @@
+{
+	"id": "8c477a50-3b69-4d18-807f-bcca2b473685",
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-614"
+	},
+	"title": "Cours : la loi binomiale B(n ; p) et ses probabilités",
+	"description": "Carte de cours : X ~ B(n ; p) compte les succès, P(X = k) = (n k) p^k (1 − p)^(n − k), sens du coefficient binomial, exemple B(4 ; 0,5)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que compte une variable de loi $\\mathcal{B}(n\\,;p)$ ? Que vaut $P(X=k)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans un schéma de Bernoulli de paramètres $n$ et $p$, le **nombre de succès** $X$ suit la **loi binomiale** $\\mathcal{B}(n\\,;p)$ : il prend les valeurs $0$, $1$, …, $n$.",
+					"Pour $k$ de $0$ à $n$ : $P(X=k)=\\dbinom{n}{k}p^k(1-p)^{n-k}$.",
+					"$\\dbinom{n}{k}$ compte les chemins de l'arbre qui ont exactement $k$ succès ; chacun a la probabilité $p^k(1-p)^{n-k}$ ($k$ succès et $n-k$ échecs).",
+					"Exemple : $X\\sim\\mathcal{B}(4\\,;0{,}5)$, $P(X=2)=\\dbinom{4}{2}\\times0{,}5^2\\times0{,}5^2=\\dfrac{6}{16}=0{,}375$."
+				]
+			},
+			"hint": "Elle compte des succès."
+		},
+		{
+			"statement": "Pourquoi $P(X=k)=\\dbinom{n}{k}p^k(1-p)^{n-k}$ ? D'où vient le coefficient $\\dbinom{n}{k}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans un schéma de Bernoulli de paramètres $n$ et $p$, le **nombre de succès** $X$ suit la **loi binomiale** $\\mathcal{B}(n\\,;p)$ : il prend les valeurs $0$, $1$, …, $n$.",
+					"Pour $k$ de $0$ à $n$ : $P(X=k)=\\dbinom{n}{k}p^k(1-p)^{n-k}$.",
+					"$\\dbinom{n}{k}$ compte les chemins de l'arbre qui ont exactement $k$ succès ; chacun a la probabilité $p^k(1-p)^{n-k}$ ($k$ succès et $n-k$ échecs).",
+					"Exemple : $X\\sim\\mathcal{B}(4\\,;0{,}5)$, $P(X=2)=\\dbinom{4}{2}\\times0{,}5^2\\times0{,}5^2=\\dfrac{6}{16}=0{,}375$."
+				]
+			},
+			"hint": "Compte les chemins à $k$ succès, puis la probabilité d'un de ces chemins."
+		}
+	],
+	"testSpecs": []
+}

@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit._
+_Mis à jour le 2026-12-14, après #4058._
 
-- **État** : phase 0 validée ; lot écrit et commité sur la branche (9 neufs, erreurs prévues de 13 publiés), essai local
-  du lot et du fichier des séries réussi · **Prochaine action** : après les brouillons créés en prod par David,
-  migration de rangement des 9 neufs, PR, `db:migrate` (David), relecture dans `/dev/modeles` · **En attente de
-  David** : `create-questions --publier` en prod · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ·
-  **Worktree / branche** : `../ubumaths-wt-series-tspe-binomiale`, `feat/series-tspe-binomiale`.
+- **État** : 9 brouillons créés en prod par David ; PR #4058 (lot, erreurs prévues des 13 publiés, migration de
+  rangement, générateur du fichier) mergée · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod,
+  puis relecture des 9 brouillons dans `/dev/modeles` · **En attente de David** : `pnpm db:migrate` (seule migration
+  en attente : `20261214105031`) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ·
+  **Worktree / branche** : aucun (retiré au merge) ; le fichier des séries se fera dans un worktree neuf
+  (`series-tspe-binomiale-fichier`).
 
 ---
 
@@ -153,3 +154,14 @@ Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`
   reliée à celle du modèle ; 24 enregistrées, 24 rattachées, 24 publiées ; relance : 0 écriture ; vu côté prof (`pnpm
 voir --compte prof --ordi --chrome`) : Préparation, deux parties, groupes, Pour aller plus loin puis Bilan en fin de
   partie 2, 0 erreur de console.
+
+## Brouillons en prod, migration, PR (2026-12-14)
+
+- David a créé les 9 brouillons en prod (`create-questions --publier`) : 9 créés, 0 mis à jour.
+- `migration-rangement.ts` : 9 « rangé », aucun refus → `20261214105031_questions_tspe_series_binomiale_rangement_tags.sql`.
+  Test `migrations-rangement-tags.test.ts` rouge sans elle (5 échecs), vert avec. Question d'accès : personne ne lit rien
+  de neuf (brouillons). `security-auditor` : aucun finding (copie conforme de la migration sœur des angles de 6e hors
+  ids ; prod mesurée : 9 brouillons sans nœud ni tag).
+- Fusion de `main` : conflit sur le commentaire des lots de `update-published-questions.ts`, les deux lots gardés,
+  simulation 13 cibles.
+- PR #4058 mergée par `pr:merger`. Prod (lecture) : notre migration seule en attente.
