@@ -71,7 +71,7 @@ EX = {
     'f22234af': ('f22234af-f725-4eb7-82c3-4566c09c40f8', 'Cours : tableau des dérivées usuelles', 1),
 }
 # Total par série annoncé à la composition (dans l'ordre de S), puis la Préparation
-TOTAUX = [5, 7, 4, 8, 8, 1, 5, 9, 15, 6, 6, 4, 4, 4, 4, 6, 7, 4, 8, 4, 14, 10]
+TOTAUX = [5, 7, 4, 8, 8, 1, 5, 9, 15, 6, 6, 4, 4, 4, 4, 6, 7, 4, 8, 4, 13, 10]
 
 neufs = {}
 for f in sorted(glob.glob(W + '/scripts/questions/tcomp-series-equa-diff/*.json')):
@@ -115,6 +115,9 @@ for s in COMPO.S:
     if not bilan:
         places.update(c[0] if isinstance(c, tuple) else c for c in s['ecrire'])
     titre = f'{COURT} · {p} · {t}' if bilan else f'{COURT} · {g} · {t}'
+    # « Modéliser une évolution · Problèmes » existe déjà (chapitre des suites) : partie dans le titre
+    if g == 'Modéliser une évolution':
+        titre = f'{COURT} · {p} · {g} · {t}'
     series.append({'title': titre, 'series_type': type_, 'notion': r, 'notion_node_id': NOEUDS[r],
                    'group_name': g, 'part_name': p, 'form': forme, 'items': items})
 for prep in COMPO.PREPARATION:
