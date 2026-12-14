@@ -4,10 +4,10 @@
 
 _Mis à jour le 2026-12-13, après #4018. Chantier CLOS._
 
-- **État** : PR 1 à 5 mergées (#3982, #3989, #4002, #4012, #4018) ; migrations en prod (`20261213113628`, `20261213172204` jouée le 2026-12-13 après #4018). Côté code, rien en prod tant que `deploy:prod` n'est pas demandé par David.
+- **État** : PR 1 à 5 mergées (#3982, #3989, #4002, #4012, #4018) ; migrations en prod (`20261213113628`, `20261213172204` jouée le 2026-12-13 après #4018). Code en prod depuis la v0.152.0 (2026-12-14).
 - **Doc qui fait foi** : [bataille-czar.md](../systeme/bataille-czar.md), ADR 0056.
 - **Pièges durables** : composants sans `var(--cz-*)` (garde `block-css-vars`) ; jamais les traces `czar` comme un bilan de bataille par élève ; spec de nuit `e2e/verifs/czar.spec.ts` = classe « Czar verifs », eleve26/27, verrou `eleves-26-27`.
-- **Non vérifié** : la fonction en prod n'a pas été relue (MCP Supabase sans jeton) ; seul `migration list --linked` la donne appliquée. Le bilan de la première nuit (`/dashboard/admin/cron`, run `cleanup_all`, `czar_success`) le confirmera.
+- **En prod** : v0.152.0, le 2026-12-14. Première nuit vérifiée en prod le 2026-12-14 : `cleanup_all` en `success`, `czar_success = true`, 0 bataille effacée.
 
 ## L'idée (proposée à David le 2026-12-10, retenue le 2026-12-13)
 
