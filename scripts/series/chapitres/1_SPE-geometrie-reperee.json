@@ -556,6 +556,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : distance et milieu dans un repère",
+					"templateId": "1eb05c54-cece-40f8-91c8-8e8173a80abd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Coordonnées du milieu d'un segment",
 					"templateId": "59f818c4-e3e0-460c-8635-857236c61b13",
 					"quantity": 2,
