@@ -645,6 +645,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : raisonner par analyse-synthèse",
+					"templateId": "2ceb0932-8669-48c2-baf5-846139f74f4c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : analyse-synthèse, vrai ou faux",
+					"templateId": "b102a557-4331-436e-a054-38a21e763d9f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
 					"modele": "Équation linéaire du premier degré",
 					"templateId": "c81c5852-9be1-4bd0-bc87-855faabb54f5",
 					"quantity": 2,
