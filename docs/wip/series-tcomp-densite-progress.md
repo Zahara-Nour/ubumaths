@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, découpage et composition proposés._
+_Mis à jour le 2026-12-15, composition validée, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition proposés (page à cocher publiée) · **Prochaine action** : la
-  réponse de David aux six questions ci-dessous, puis la phase 0 du lot (13 modèles neufs, erreurs prévues de 12
-  publiés) · **En attente de David** : validations 1 et 2 (découpage et composition) · **Pièges en cours** : modèle de
-  chapitre sans chapitre de classe lié (0 publication) ; titres « Term Comp · Loi uniforme · … » déjà pris par la loi
-  uniforme discrète (ch. 3), d'où « Loi uniforme sur [a ; b] » · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : composition validée par David (« oui ») ; phase 0 du lot proposée · **Prochaine action** : réponse de
+  David à la phase 0, puis worktree `series-tcomp-densite`, lot écrit par agents, simulations, essai local ·
+  **En attente de David** : validation 3 (phase 0 du lot) · **Pièges en cours** : modèle de chapitre sans chapitre de
+  classe lié (0 publication) ; titres « Term Comp · Loi uniforme · … » déjà pris par la loi uniforme discrète (ch. 3),
+  d'où « Loi uniforme sur [a ; b] » · **Worktree / branche** : aucun (journal sur `main`).
 
 ## Chapitre (prod, lecture seule, 2026-12-15)
 
@@ -90,6 +90,55 @@ démonstration dans le chapitre. Aucun titre de série déjà pris dans `scripts
    que l'espérance) ; pas de modèle neuf de calcul de variance. Recommandation : oui.
 6. Erreurs prévues des 10 publiés du bloc et des 2 de la Préparation, écrites dans ce lot. Recommandation : oui.
 
+### Réponse de David (2026-12-15)
+
+« oui » : composition et six recommandations validées telles quelles (validations 1 et 2).
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-15)
+
+Titres greppés en prod : aucun n'existe. Tous `grades: ['T_COMP']`, un point chacun. Cartes = `courseCard` (modèle
+à part, non évaluable). Une case à choix n'a pas d'erreur prévue (outil n° 124) : le piège de chaque option va dans la
+correction. Courbes de densité : grille lisible sur petit téléphone (vérifiée par `pnpm voir --petit`).
+
+| W   | Titre                                                     | Série                            | Forme, contenu                                                                                                                                                                                    | Point     | Erreurs prévues                                                                                                               |
+| --- | --------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| W1  | Cours : la loi à densité (carte)                          | P1 densité · Cours               | carte : f continue, positive, aire totale 1 ; P(a ⩽ X ⩽ b) = ∫ₐᵇ f, une aire (courbe avec l'aire coloriée) ; P(X = c) = 0, < ou ⩽ même probabilité                                                | TCOMP-308 | — (carte)                                                                                                                     |
+| W2  | Méthode : loi à densité, quelle démarche ?                | P1 densité · Méthodes, Bilan     | choix simple, 4 var. : vérifier une densité (continue, positive, ∫ = 1) ; trouver k (résoudre ∫ = 1) ; P(X ⩾ c) (∫ de c à b ou 1 − P(X < c)) ; P(X = c) (0, sans calcul)                          | TCOMP-314 | — (choix)                                                                                                                     |
+| W3  | Loi à densité : une probabilité par une intégrale         | P1 densité · Applications, Bilan | saisie, 4 var. : 2x sur [0 ; 1], P(X ⩽ t) ; 3x², P(a ⩽ X ⩽ b) ; 2/x² sur [1 ; 2], P(X ⩽ c) ; 6x(1 − x), P(X ⩽ 1/3) = 7/27                                                                         | TCOMP-315 | 3 par case : f(t) au lieu de l'intégrale, F(b) seul (borne a oubliée), complémentaire ; primitive fausse (x³/3 pour 3x²…)     |
+| W4  | Cours : la fonction de répartition (carte)                | P1 répartition · Cours           | carte : F(x) = P(X ⩽ x) = ∫ₐˣ f(t) dt ; croissante de 0 à 1 ; P(c < X ⩽ d) = F(d) − F(c) ; P(X > c) = 1 − F(c)                                                                                    | TCOMP-309 | — (carte)                                                                                                                     |
+| W5  | Cours : espérance et variance d'une loi à densité (carte) | P1 E et V · Cours                | carte : E = ∫ x f(x) dx, V = ∫ (x − E)² f(x) dx, σ = √V ; la somme Σ xᵢpᵢ devient une intégrale                                                                                                   | TCOMP-310 | — (carte)                                                                                                                     |
+| W6  | Cours : la loi uniforme sur [a ; b] (carte)               | P2 uniforme · Cours              | carte : densité 1/(b − a) (rectangle d'aire 1) ; P(c ⩽ X ⩽ d) = (d − c)/(b − a) ; F(x) = (x − a)/(b − a) ; E = (a + b)/2 ; V = (b − a)²/12 ; cas [0 ; 1]                                          | TCOMP-311 | — (carte)                                                                                                                     |
+| W7  | Cours : la loi uniforme sur [a ; b] (choix)               | P2 uniforme · Cours, Bilan       | choix simple, 3 var. : E(X) = (a + b)/2, le milieu ; P(c ⩽ X ⩽ d) = rapport des longueurs ; F(x) = (x − a)/(b − a)                                                                                | TCOMP-373 | — (choix)                                                                                                                     |
+| W8  | Problème : temps d'attente et loi uniforme                | P2 uniforme · Problèmes, Bilan   | saisie, 4 var. : bus toutes les 15 min, P(attendre plus de 10 min) ; retard uniforme sur [0 ; 20], P(5 ⩽ X ⩽ 10) ; arrivée entre 8 h et 8 h 30, P(avant 8 h 10) ; P(attendre plus que la moyenne) | TCOMP-315 | 3 par case : complémentaire (P(X ⩽ 10)), d/b au lieu de (d − c)/(b − a), longueur sans division ; minutes et heures mélangées |
+| W9  | Cours : la loi exponentielle (carte)                      | P3 expo · Cours                  | carte : densité λe^(−λx) sur [0 ; +∞[ (courbe) ; F(x) = 1 − e^(−λx) ; P(X > t) = e^(−λt) ; E = 1/λ ; absence de mémoire                                                                           | TCOMP-312 | — (carte)                                                                                                                     |
+| W10 | Cours : la loi exponentielle (choix)                      | P3 expo · Cours, Bilan           | choix simple, 4 var. : E(X) = 1/λ (pas λ) ; énoncé de l'absence de mémoire ; λ plus grand → durées plus courtes ; P(X > t) = e^(−λt) (pas 1 − e^(−λt))                                            | TCOMP-376 | — (choix)                                                                                                                     |
+| W11 | Problème : durée de vie et loi exponentielle              | P3 expo · Problèmes, Bilan       | saisie, 5 var. : λ d'après la durée moyenne ; demi-vie d'un atome, ln 2/λ ; λ d'après P(X > t) = p, −ln(p)/t ; durée médiane d'un composant ; P(X ⩽ 2) entre deux appels, arrondie                | TCOMP-315 | 3 par case : λ = E ; λ ln 2 ; ln(p)/t sans le signe ; 1 − e^(−λt) au lieu de e^(−λt) ; e^(−λt) au lieu de 1 − e^(−λt)         |
+| W12 | Simuler un lancer de dé avec random()                     | P2 simuler · Algorithmes         | saisie et choix, 3 var. : `int(6*random()) + 1` pour u = 0,73 → 5 ; valeurs possibles (choix) ; compléter `int(? * random()) + 1` pour une variable uniforme sur {1, …, n}                        | TCOMP-317 | 3 par case (v0, v2) : oubli du + 1, 6u sans `int`, arrondi au lieu de partie entière ; n + 1, n − 1                           |
+| W13 | Simuler une loi exponentielle avec random()               | P3 expo · Algorithmes            | saisie et choix, 3 var. : `-log(1 - random())/lam` pour u et λ donnés (arrondi) ; pourquoi 1 − random() (log de 0 impossible, choix) ; compléter la ligne                                         | TCOMP-312 | 3 par case (v0, v2) : log(u) sans le signe, oubli de /lam, × lam                                                              |
+
+Rangement : W1, W2, W3 → densité et aire ; W4 → fonction de répartition ; W5 → espérance et variance ; W6, W7, W8, W12 →
+loi uniforme continue ; W9, W10, W11, W13 → loi exponentielle. Erreurs prévues parcourues sur les tirages : jamais une
+qui égale la bonne réponse (repli par `{{if}}`).
+
+**Erreurs prévues des 12 publiés** (lot `update-published-questions`, deux agents `pedagogy-expert` : P1 + Préparation,
+P2 + P3 ; ids disjoints ; seules les `expectedErrors` et leurs specs changent, contrôlé par script) :
+
+| Modèle     | Cases à compléter         | Erreurs prévues (pistes)                                               |
+| ---------- | ------------------------- | ---------------------------------------------------------------------- |
+| `3cfcc718` | v0, v1                    | 1/b, b − a, 1/(a + b) ; 1/a², 2/a, 1/a                                 |
+| `6b26aba3` | v0                        | f(t) au lieu de l'aire, t/a, aire du triangle sans le ½                |
+| `c6b5894c` | v0 à v2                   | e^(−λt) et 1 − e^(−λt) inversés, λe^(−λt), bornes échangées, F(t) seul |
+| `89e16891` | v0 à v2                   | (d − c)/b, d/(b − a), complémentaire, 1/(b − a) pour P(X = c)          |
+| `df88eea9` | v0 à v2                   | ∫ f seule (1), milieu de l'intervalle, primitive sans le diviseur      |
+| `63ee5d66` | v0                        | λ, ln 2/λ, 1/λ²                                                        |
+| `88202a40` | v0                        | e^(−λ(s + t)), 1 − e^(−λt), e^(−λs)                                    |
+| `d9ac0141` | v0                        | c, 1/b, 1 − c/b                                                        |
+| `441d7ed2` | v0                        | (b − a)/2, b/2, a + b                                                  |
+| `2bf630e5` | v0 (v1, v2 : choix, code) | ⩽ au lieu de <, nombre d'échecs, n − compte                            |
+| `2af6296f` | v0 à v2 (Prép.)           | E(X²) sans − E(X)², E(X)², σ au lieu de V                              |
+| `bad86bec` | v0 à v2 (Prép.)           | V au lieu de σ, √E(X), V/2                                             |
+
 ## Journal
 
 - 2026-12-15 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
+- 2026-12-15 : composition validée par David ; phase 0 du lot proposée (titres greppés en prod, aucun doublon).
