@@ -1,0 +1,853 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Mesurer l'espace : le produit scalaire",
+		"id": "88ac2990-d8e7-4651-b875-940a5a558737"
+	},
+	"grade": "T_SPE",
+	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "14683022-09a8-4d35-9273-4b4d658d1d3b",
+			"title": "Term Spé · Définition et propriétés · Cours",
+			"series_type": "course",
+			"notion": "produit scalaire dans l'espace",
+			"notion_node_id": "5d0029cf-79b8-4628-978c-789df16aa964",
+			"group_name": "Définition et propriétés",
+			"part_name": "Le produit scalaire dans l'espace",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Vecteurs orthogonaux dans l'espace",
+					"templateId": "f727b567-b58f-410b-ace1-e98de111196c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : produit scalaire de deux vecteurs de l'espace et règles de calcul",
+					"templateId": "8572446e-978c-4068-9992-c1c2125157a0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les règles de calcul du produit scalaire dans l'espace",
+					"templateId": "6857415f-14cd-42bc-acda-26627492ab61",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2800aa68-6d15-4d01-a86c-84a2b24fa504",
+			"title": "Term Spé · Définition et propriétés · Applications",
+			"series_type": "applications",
+			"notion": "produit scalaire dans l'espace",
+			"notion_node_id": "5d0029cf-79b8-4628-978c-789df16aa964",
+			"group_name": "Définition et propriétés",
+			"part_name": "Le produit scalaire dans l'espace",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : bilinéarité du produit scalaire",
+					"templateId": "f42d3f90-8f8e-4c5b-abe3-fcc1ae15fec0",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : symétrie du produit scalaire",
+					"templateId": "49b2182f-67e3-4243-b628-483dc9cea18a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Vecteurs orthogonaux dans l'espace",
+					"templateId": "f727b567-b58f-410b-ace1-e98de111196c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "b3cb09dd-2bf6-4f1d-a8f0-2bca39aefe0a",
+			"title": "Term Spé · Coordonnées en base orthonormée · Cours",
+			"series_type": "course",
+			"notion": "produit scalaire dans l'espace",
+			"notion_node_id": "5d0029cf-79b8-4628-978c-789df16aa964",
+			"group_name": "Coordonnées en base orthonormée",
+			"part_name": "Le produit scalaire dans l'espace",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : produit scalaire, norme et distance en base orthonormée de l'espace",
+					"templateId": "3670ab0c-fbe6-4339-bdcf-e13c6d512d1c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formules du produit scalaire en base orthonormée de l'espace",
+					"templateId": "ec643732-0829-47dd-8eff-902de1d1304d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b5f0fc09-0949-4db7-9e0c-a1961673a43e",
+			"title": "Term Spé · Coordonnées en base orthonormée · Applications",
+			"series_type": "applications",
+			"notion": "produit scalaire dans l'espace",
+			"notion_node_id": "5d0029cf-79b8-4628-978c-789df16aa964",
+			"group_name": "Coordonnées en base orthonormée",
+			"part_name": "Le produit scalaire dans l'espace",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : calculer un produit scalaire",
+					"templateId": "1277a5b6-b979-4e3b-b5b6-e10aedfbedfb",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : norme d'un vecteur",
+					"templateId": "119b9148-e95b-4865-b0d4-52f0cf264de2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : distance entre deux points",
+					"templateId": "62e446cb-624a-46ef-a627-c62636b7628a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : la base est-elle orthonormée ?",
+					"templateId": "49fc94d2-517a-42de-b793-dcb397d459af",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b4d2e3e6-0ff7-407c-bc6c-c5cbc75d84e6",
+			"title": "Term Spé · Normes et polarisation · Cours",
+			"series_type": "course",
+			"notion": "produit scalaire dans l'espace",
+			"notion_node_id": "5d0029cf-79b8-4628-978c-789df16aa964",
+			"group_name": "Normes et polarisation",
+			"part_name": "Le produit scalaire dans l'espace",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : norme d'une somme et formules de polarisation dans l'espace",
+					"templateId": "66f78256-792e-4a0a-a108-a3baa5d83f40",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les normes et la polarisation dans l'espace",
+					"templateId": "aede73bb-1c2c-4a34-beef-66c55e9dd8bf",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3684973e-6027-45dd-8964-ba01c9e15100",
+			"title": "Term Spé · Normes et polarisation · Applications",
+			"series_type": "applications",
+			"notion": "produit scalaire dans l'espace",
+			"notion_node_id": "5d0029cf-79b8-4628-978c-789df16aa964",
+			"group_name": "Normes et polarisation",
+			"part_name": "Le produit scalaire dans l'espace",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : développer ‖u + v‖²",
+					"templateId": "2af3814b-0991-48b3-86bb-5046c91f6e56",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : produit scalaire par polarisation",
+					"templateId": "7c8bd127-d67e-47ba-a4ad-1277833ab12f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cf6a1091-87dc-458f-be5a-e600c167a6ab",
+			"title": "Term Spé · Calculer un produit scalaire · Méthodes",
+			"series_type": "methods",
+			"notion": "produit scalaire dans l'espace",
+			"notion_node_id": "5d0029cf-79b8-4628-978c-789df16aa964",
+			"group_name": "Calculer un produit scalaire",
+			"part_name": "Le produit scalaire dans l'espace",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle expression du produit scalaire dans l'espace ?",
+					"templateId": "a684cde0-c0d7-43a1-b3f7-e267171419e4",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "53a215e7-3639-4482-81c6-1685daa4141e",
+			"title": "Term Spé · Le produit scalaire dans l'espace · Bilan",
+			"series_type": "review",
+			"notion": "produit scalaire dans l'espace",
+			"notion_node_id": "5d0029cf-79b8-4628-978c-789df16aa964",
+			"part_name": "Le produit scalaire dans l'espace",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Vecteurs orthogonaux dans l'espace",
+					"templateId": "f727b567-b58f-410b-ace1-e98de111196c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Espace : bilinéarité du produit scalaire",
+					"templateId": "f42d3f90-8f8e-4c5b-abe3-fcc1ae15fec0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : symétrie du produit scalaire",
+					"templateId": "49b2182f-67e3-4243-b628-483dc9cea18a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : calculer un produit scalaire",
+					"templateId": "1277a5b6-b979-4e3b-b5b6-e10aedfbedfb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : norme d'un vecteur",
+					"templateId": "119b9148-e95b-4865-b0d4-52f0cf264de2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : distance entre deux points",
+					"templateId": "62e446cb-624a-46ef-a627-c62636b7628a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : la base est-elle orthonormée ?",
+					"templateId": "49fc94d2-517a-42de-b793-dcb397d459af",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : développer ‖u + v‖²",
+					"templateId": "2af3814b-0991-48b3-86bb-5046c91f6e56",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : produit scalaire par polarisation",
+					"templateId": "7c8bd127-d67e-47ba-a4ad-1277833ab12f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les règles de calcul du produit scalaire dans l'espace",
+					"templateId": "6857415f-14cd-42bc-acda-26627492ab61",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formules du produit scalaire en base orthonormée de l'espace",
+					"templateId": "ec643732-0829-47dd-8eff-902de1d1304d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les normes et la polarisation dans l'espace",
+					"templateId": "aede73bb-1c2c-4a34-beef-66c55e9dd8bf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle expression du produit scalaire dans l'espace ?",
+					"templateId": "a684cde0-c0d7-43a1-b3f7-e267171419e4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "aaeb544e-2961-4dd2-8487-00b430d1e9aa",
+			"title": "Term Spé · Droites et plans orthogonaux · Cours",
+			"series_type": "course",
+			"notion": "orthogonalité de droites et plans",
+			"notion_node_id": "693da656-88cf-4b32-8215-6dfa91c4ce3f",
+			"group_name": "Droites et plans orthogonaux",
+			"part_name": "Orthogonalité dans l'espace",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : droites orthogonales, droite orthogonale à un plan",
+					"templateId": "a7f56e58-ed03-4a2a-9362-52abfdd57c69",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les droites et plans orthogonaux",
+					"templateId": "8e800740-035a-49dd-a797-2bf0edc267ba",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "64584147-1621-4ed6-9b9c-55c708b15e92",
+			"title": "Term Spé · Droites et plans orthogonaux · Méthodes",
+			"series_type": "methods",
+			"notion": "orthogonalité de droites et plans",
+			"notion_node_id": "693da656-88cf-4b32-8215-6dfa91c4ce3f",
+			"group_name": "Droites et plans orthogonaux",
+			"part_name": "Orthogonalité dans l'espace",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : montrer une orthogonalité dans l'espace : quelle démarche ?",
+					"templateId": "6d817132-33b8-4d9d-97a3-93b0a857cdbd",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9b263edf-f00b-4e24-93c4-38d045632ffe",
+			"title": "Term Spé · Droites et plans orthogonaux · Applications",
+			"series_type": "applications",
+			"notion": "orthogonalité de droites et plans",
+			"notion_node_id": "693da656-88cf-4b32-8215-6dfa91c4ce3f",
+			"group_name": "Droites et plans orthogonaux",
+			"part_name": "Orthogonalité dans l'espace",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : orthogonalité, trouver le paramètre",
+					"templateId": "294206b9-0b78-412f-9528-505d53b372eb",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : deux droites orthogonales ?",
+					"templateId": "dcabc409-b67b-4d21-8fe7-7c104d64c8a3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Espace : une droite du cube est-elle orthogonale à un plan ?",
+					"templateId": "ea68e63e-57ba-4064-978c-cdba5a477997",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cab5cea7-1d13-40a1-98c6-6f3d1729ce4d",
+			"title": "Term Spé · Vecteur normal à un plan · Cours",
+			"series_type": "course",
+			"notion": "vecteur normal et équation cartésienne",
+			"notion_node_id": "f3a922c4-4d93-418e-8569-d1783202b058",
+			"group_name": "Vecteur normal à un plan",
+			"part_name": "Orthogonalité dans l'espace",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Plans perpendiculaires et vecteurs normaux",
+					"templateId": "f81bbacb-2664-4abb-9721-60c59bda589e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : vecteur normal à un plan, plan défini par un point et un vecteur normal",
+					"templateId": "01f39693-fc45-477c-a1ad-e437c0df15b0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : reconnaître un vecteur normal et le plan qu'il définit",
+					"templateId": "b20e0d47-9196-4205-86e4-74be8d903662",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "39e575fd-9139-401f-9da2-69fd37d5ad02",
+			"title": "Term Spé · Vecteur normal à un plan · Applications",
+			"series_type": "applications",
+			"notion": "vecteur normal et équation cartésienne",
+			"notion_node_id": "f3a922c4-4d93-418e-8569-d1783202b058",
+			"group_name": "Vecteur normal à un plan",
+			"part_name": "Orthogonalité dans l'espace",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Plans perpendiculaires et vecteurs normaux",
+					"templateId": "f81bbacb-2664-4abb-9721-60c59bda589e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Espace : lieux géométriques",
+					"templateId": "8767110f-dedc-4315-bed7-7023c2d219ec",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Espace : un vecteur est-il normal au plan (ABC) ?",
+					"templateId": "7d44b657-c18f-4369-b27f-24adfd568c81",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : un point appartient-il au plan défini par un point et un vecteur normal ?",
+					"templateId": "6630dddb-1ebb-4f71-95de-7ae4e8e0c52e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "27a5c801-4a8c-49eb-a40f-848f5b803158",
+			"title": "Term Spé · Orthogonalité dans l'espace · Bilan",
+			"series_type": "review",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"notion_node_id": "77bce7c1-9774-44f8-a188-e497a50632d7",
+			"part_name": "Orthogonalité dans l'espace",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Espace : orthogonalité, trouver le paramètre",
+					"templateId": "294206b9-0b78-412f-9528-505d53b372eb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : deux droites orthogonales ?",
+					"templateId": "dcabc409-b67b-4d21-8fe7-7c104d64c8a3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Plans perpendiculaires et vecteurs normaux",
+					"templateId": "f81bbacb-2664-4abb-9721-60c59bda589e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Espace : lieux géométriques",
+					"templateId": "8767110f-dedc-4315-bed7-7023c2d219ec",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les droites et plans orthogonaux",
+					"templateId": "8e800740-035a-49dd-a797-2bf0edc267ba",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer une orthogonalité dans l'espace : quelle démarche ?",
+					"templateId": "6d817132-33b8-4d9d-97a3-93b0a857cdbd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : une droite du cube est-elle orthogonale à un plan ?",
+					"templateId": "ea68e63e-57ba-4064-978c-cdba5a477997",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : reconnaître un vecteur normal et le plan qu'il définit",
+					"templateId": "b20e0d47-9196-4205-86e4-74be8d903662",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : un vecteur est-il normal au plan (ABC) ?",
+					"templateId": "7d44b657-c18f-4369-b27f-24adfd568c81",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : un point appartient-il au plan défini par un point et un vecteur normal ?",
+					"templateId": "6630dddb-1ebb-4f71-95de-7ae4e8e0c52e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9df1cd5d-d02c-46ee-9ad7-a9b4d2d2703e",
+			"title": "Term Spé · Projeté orthogonal et distances · Cours",
+			"series_type": "course",
+			"notion": "projeté orthogonal",
+			"notion_node_id": "dacfeff0-0e33-466d-bce9-1abf37240b1b",
+			"group_name": "Projeté orthogonal et distances",
+			"part_name": "Projeté orthogonal, distances et angles",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : projeté orthogonal sur une droite, sur un plan, et distance",
+					"templateId": "cb0d7778-75c0-4cfc-b4ae-a7d48b0a6a0f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : caractériser le projeté orthogonal et la distance à un plan",
+					"templateId": "d25dadc4-1348-4563-8d9b-89e332ba7513",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "efcd361c-b1db-4106-a456-5b77eea6317f",
+			"title": "Term Spé · Projeté orthogonal et distances · Méthodes",
+			"series_type": "methods",
+			"notion": "projeté orthogonal",
+			"notion_node_id": "dacfeff0-0e33-466d-bce9-1abf37240b1b",
+			"group_name": "Projeté orthogonal et distances",
+			"part_name": "Projeté orthogonal, distances et angles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les étapes du calcul d'une distance par le projeté orthogonal",
+					"templateId": "fa5d969f-a952-480d-bf82-66f224bee32e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9a055333-51c9-481c-a95e-bbd41976e332",
+			"title": "Term Spé · Projeté orthogonal et distances · Applications",
+			"series_type": "applications",
+			"notion": "projeté orthogonal",
+			"notion_node_id": "dacfeff0-0e33-466d-bce9-1abf37240b1b",
+			"group_name": "Projeté orthogonal et distances",
+			"part_name": "Projeté orthogonal, distances et angles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : distance d'un point à une droite",
+					"templateId": "4f056eb3-1626-44ad-828c-d0e39d1956da",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Espace : distance d'un point au plan donné par un point et un vecteur normal",
+					"templateId": "2cd0196f-d23e-4a28-a9b1-b2a86bc5e5f2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : projeté orthogonal d'un sommet du cube sur une face ou un plan diagonal",
+					"templateId": "952dbc31-a34f-42b5-a8cc-bf57b0a18cdd",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "183ece68-ec12-4551-8595-fb3cb6c6c482",
+			"title": "Term Spé · Projeté orthogonal et distances · Démonstrations",
+			"series_type": "proofs",
+			"notion": "projeté orthogonal",
+			"notion_node_id": "dacfeff0-0e33-466d-bce9-1abf37240b1b",
+			"group_name": "Projeté orthogonal et distances",
+			"part_name": "Projeté orthogonal, distances et angles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer que le projeté orthogonal sur un plan est le point le plus proche",
+					"templateId": "274804ba-fc76-47aa-93c9-d271a0cf64f6",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "259f442b-9224-4410-947d-a3d85d726e81",
+			"title": "Term Spé · Angles et longueurs · Méthodes",
+			"series_type": "methods",
+			"notion": "angles",
+			"notion_node_id": "f9f20b89-f681-4985-b1f0-882f75ea8132",
+			"group_name": "Angles et longueurs",
+			"part_name": "Projeté orthogonal, distances et angles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : angle, longueur, distance ou aire dans l'espace : quelle démarche",
+					"templateId": "4c1ddaa2-6e42-4789-81e4-6198dffb0028",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e6a6769a-5f43-4050-b54e-d0668df08459",
+			"title": "Term Spé · Angles et longueurs · Applications",
+			"series_type": "applications",
+			"notion": "angles",
+			"notion_node_id": "f9f20b89-f681-4985-b1f0-882f75ea8132",
+			"group_name": "Angles et longueurs",
+			"part_name": "Projeté orthogonal, distances et angles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : calculer un angle avec le produit scalaire",
+					"templateId": "ca36b9c4-27b9-4376-ac37-7351a100abf5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : calculer une longueur avec le produit scalaire",
+					"templateId": "2edf8213-0225-4ec8-b21f-1872e84661aa",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "12a7b50d-e6be-47fb-b0ca-25caef92cc05",
+			"title": "Term Spé · Grandeurs et configurations · Problèmes",
+			"series_type": "problems",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"notion_node_id": "77bce7c1-9774-44f8-a188-e497a50632d7",
+			"group_name": "Grandeurs et configurations",
+			"part_name": "Projeté orthogonal, distances et angles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : aire et volume en repère",
+					"templateId": "aaa16821-b175-45c9-9085-84b879d77ae6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Problème : la grande diagonale du cube orthogonale au plan (BDE)",
+					"templateId": "3a324bb5-614e-4f4b-b214-0eb17c2d7566",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : volume, aire et distance dans le tétraèdre ABDE du cube",
+					"templateId": "8cde36ca-e959-4e1f-832c-32195428bb2f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "317b5a96-4dcb-44f6-a601-98d74de30d4d",
+			"title": "Term Spé · Projeté orthogonal, distances et angles · Bilan",
+			"series_type": "review",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"notion_node_id": "77bce7c1-9774-44f8-a188-e497a50632d7",
+			"part_name": "Projeté orthogonal, distances et angles",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Espace : distance d'un point à une droite",
+					"templateId": "4f056eb3-1626-44ad-828c-d0e39d1956da",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Espace : calculer un angle avec le produit scalaire",
+					"templateId": "ca36b9c4-27b9-4376-ac37-7351a100abf5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : calculer une longueur avec le produit scalaire",
+					"templateId": "2edf8213-0225-4ec8-b21f-1872e84661aa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : aire et volume en repère",
+					"templateId": "aaa16821-b175-45c9-9085-84b879d77ae6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : caractériser le projeté orthogonal et la distance à un plan",
+					"templateId": "d25dadc4-1348-4563-8d9b-89e332ba7513",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes du calcul d'une distance par le projeté orthogonal",
+					"templateId": "fa5d969f-a952-480d-bf82-66f224bee32e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : distance d'un point au plan donné par un point et un vecteur normal",
+					"templateId": "2cd0196f-d23e-4a28-a9b1-b2a86bc5e5f2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : projeté orthogonal d'un sommet du cube sur une face ou un plan diagonal",
+					"templateId": "952dbc31-a34f-42b5-a8cc-bf57b0a18cdd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : angle, longueur, distance ou aire dans l'espace : quelle démarche",
+					"templateId": "4c1ddaa2-6e42-4789-81e4-6198dffb0028",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la grande diagonale du cube orthogonale au plan (BDE)",
+					"templateId": "3a324bb5-614e-4f4b-b214-0eb17c2d7566",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : volume, aire et distance dans le tétraèdre ABDE du cube",
+					"templateId": "8cde36ca-e959-4e1f-832c-32195428bb2f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fa1cc85a-401d-4c7c-9c95-ba8ba386fb59",
+			"title": "Term Spé · Projeté orthogonal, distances et angles · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"notion_node_id": "77bce7c1-9774-44f8-a188-e497a50632d7",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Projeté orthogonal, distances et angles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Fonction scalaire de Leibniz",
+					"templateId": "b6392aeb-fcd3-44ee-bfb3-f832fb0e04b3",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : sphère circonscrite à un tétraèdre",
+					"templateId": "31d52b00-dfb6-482d-b65f-89534b333522",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : plan tangent à une sphère en un point",
+					"templateId": "d6eebe08-5197-4c59-a86f-5600b2f0cabc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				}
+			]
+		},
+		{
+			"id": "290709a4-2acc-4778-abc8-b6880cb6cf62",
+			"title": "Term Spé · Préparation · Le produit scalaire dans le plan",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Produit scalaire et projection orthogonale",
+					"templateId": "7bf472bc-fcc9-436c-bc49-931990208941",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire avec les normes et l'angle",
+					"templateId": "ba8ae428-e22b-4b01-b3d7-9d42af96a6c3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Produit scalaire avec les coordonnées",
+					"templateId": "fe407c88-478d-419e-aa02-8b3c8e1a917a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Bilinéarité du produit scalaire",
+					"templateId": "d520539a-4d14-492d-8d85-a303a6c30798",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Norme d'une somme ou d'une différence",
+					"templateId": "74363137-8fef-4a59-bb0a-ce1c0908198f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "026d94a8-51b4-4ef6-8e9d-7b10512d2e7f",
+			"title": "Term Spé · Préparation · Orthogonalité et projeté dans le plan",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Caractérisation de l'orthogonalité",
+					"templateId": "52a3ad9b-a6af-4e19-a4fe-dcb4806df355",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Orthogonaux ou non ?",
+					"templateId": "f2cc01fc-a317-4052-92d9-2c9f67255a14",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : caractériser le projeté orthogonal",
+					"templateId": "e0f35980-6694-43c3-94d5-b467ab3975d8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vecteur normal ou vecteur directeur ?",
+					"templateId": "ecb6c280-00f6-4425-a154-f43552a22a36",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Al-Kashi : calculer un angle",
+					"templateId": "f7c15433-a944-4440-bb42-4a2f899e5f06",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
