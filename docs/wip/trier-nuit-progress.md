@@ -6,11 +6,11 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #3980 (E106 corrigé)._
+_Mis à jour le 2026-12-14, #3980 livré (0.151.0)._
 
-- **État** : nuit du 2026-12-13 triée (#3972) ; E106 (« Mes séries » en 500, URI too long) corrigé par #3980, pas encore en prod ; 2 défauts du test (décor de `grand-prix.spec`, pointeur sur iPhone), 1 rouge de charge.
+- **État** : nuit du 2026-12-13 triée (#3972) ; E106 (« Mes séries » en 500, URI too long) corrigé par #3980, en prod depuis la 0.151.0 (2026-12-13) ; 2 défauts du test (décor de `grand-prix.spec`, pointeur sur iPhone), 1 rouge de charge.
 - **Prochaine action** : la nuit suivante dira si `cahier-pastilles-auto` (iPhone) tient et si « Entrée sans ligne » revient (3e nuit → chercher dans l'éditeur).
-- **En attente de David** : `deploy:prod` pour livrer #3980 si « Mes séries » est cassée en prod (non vérifié : MCP prod non autorisé).
+- **En attente de David** : rien.
 - **Pièges en cours** : WebKit interdit de jour ; un rejeu raté de `cahier-pastilles` laisse sa pastille dans la séance (la retirer avant de rejouer) ; la tâche de nuit n'ouvre pas le tri tant que la session `trier-nuit-2026-12-11` reste ouverte.
 - **Worktree / branche** : aucun (retirés par `pr:merger`).
 
