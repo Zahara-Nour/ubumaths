@@ -1,0 +1,182 @@
+{
+	"id": "dd7db98e-2c46-4b1f-9501-edfa5b161ac1",
+	"title": "Déterminer la forme décimale d'une fraction",
+	"description": "Cas à connaître par cœur",
+	"grades": ["CM2"],
+	"level": 9,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}"
+				}
+			],
+			"statement": "Écris la forme décimale de la fraction\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1/2|1/4|1/10|1/100|1/1000|4/2|3/2|5/2|3/4"
+				},
+				{
+					"name": "expression1",
+					"expression": "a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Fraction décimale.** Quand le dénominateur est $10$, $100$ ou $1000$, il donne le rang du dernier chiffre du numérateur : les dixièmes pour $10$, les centièmes pour $100$, les millièmes pour $1000$. Si le dénominateur n'est pas $10$, $100$ ou $1000$, on cherche d'abord une fraction égale qui a un de ces dénominateurs.",
+					"{{if:1000*a=500|Le dénominateur $2$ n'est pas $10$, $100$ ou $1000$. Comme $2 \\times \\textcolor{{{color:primary.1}}}{5} = 10$, on multiplie le numérateur et le dénominateur par $\\textcolor{{{color:primary.1}}}{5}$. Le dénominateur est $\\textcolor{{{color:primary.1}}}{10}$ : le chiffre $\\textcolor{{{color:primary.0}}}{5}$ se place au rang des $\\textcolor{{{color:primary.1}}}{\\text{dixièmes}}$. Il n'y a pas d'unités : on écrit $0$ avant la virgule.|}}{{if:1000*a=250|Le dénominateur $4$ n'est pas $10$, $100$ ou $1000$. Comme $4 \\times \\textcolor{{{color:primary.1}}}{25} = 100$, on multiplie le numérateur et le dénominateur par $\\textcolor{{{color:primary.1}}}{25}$. Le dénominateur est $\\textcolor{{{color:primary.1}}}{100}$ : le dernier chiffre de $25$, $\\textcolor{{{color:primary.0}}}{5}$, se place au rang des $\\textcolor{{{color:primary.1}}}{\\text{centièmes}}$. Il n'y a pas d'unités : on écrit $0$ avant la virgule.|}}{{if:1000*a=1500|Le dénominateur $2$ n'est pas $10$, $100$ ou $1000$. Comme $2 \\times \\textcolor{{{color:primary.1}}}{5} = 10$, on multiplie le numérateur et le dénominateur par $\\textcolor{{{color:primary.1}}}{5}$. Le dénominateur est $\\textcolor{{{color:primary.1}}}{10}$ : le dernier chiffre de $15$, $\\textcolor{{{color:primary.0}}}{5}$, se place au rang des $\\textcolor{{{color:primary.1}}}{\\text{dixièmes}}$.|}}{{if:1000*a=2500|Le dénominateur $2$ n'est pas $10$, $100$ ou $1000$. Comme $2 \\times \\textcolor{{{color:primary.1}}}{5} = 10$, on multiplie le numérateur et le dénominateur par $\\textcolor{{{color:primary.1}}}{5}$. Le dénominateur est $\\textcolor{{{color:primary.1}}}{10}$ : le dernier chiffre de $25$, $\\textcolor{{{color:primary.0}}}{5}$, se place au rang des $\\textcolor{{{color:primary.1}}}{\\text{dixièmes}}$.|}}{{if:1000*a=750|Le dénominateur $4$ n'est pas $10$, $100$ ou $1000$. Comme $4 \\times \\textcolor{{{color:primary.1}}}{25} = 100$, on multiplie le numérateur et le dénominateur par $\\textcolor{{{color:primary.1}}}{25}$. Le dénominateur est $\\textcolor{{{color:primary.1}}}{100}$ : le dernier chiffre de $75$, $\\textcolor{{{color:primary.0}}}{5}$, se place au rang des $\\textcolor{{{color:primary.1}}}{\\text{centièmes}}$. Il n'y a pas d'unités : on écrit $0$ avant la virgule.|}}{{if:1000*a=100|Le dénominateur est $\\textcolor{{{color:primary.1}}}{10}$ : le chiffre $\\textcolor{{{color:primary.0}}}{1}$ se place au rang des $\\textcolor{{{color:primary.1}}}{\\text{dixièmes}}$. Il n'y a pas d'unités : on écrit $0$ avant la virgule.|}}{{if:1000*a=10|Le dénominateur est $\\textcolor{{{color:primary.1}}}{100}$ : le chiffre $\\textcolor{{{color:primary.0}}}{1}$ se place au rang des $\\textcolor{{{color:primary.1}}}{\\text{centièmes}}$. Il n'y a pas d'unités : on écrit $0$ avant la virgule. Il manque des chiffres entre la virgule et ce rang : on les remplace par des $\\textcolor{{{color:primary.1}}}{0}$.|}}{{if:1000*a=1|Le dénominateur est $\\textcolor{{{color:primary.1}}}{1000}$ : le chiffre $\\textcolor{{{color:primary.0}}}{1}$ se place au rang des $\\textcolor{{{color:primary.1}}}{\\text{millièmes}}$. Il n'y a pas d'unités : on écrit $0$ avant la virgule. Il manque des chiffres entre la virgule et ce rang : on les remplace par des $\\textcolor{{{color:primary.1}}}{0}$.|}}{{if:1000*a=2000|Le numérateur $4$ est un multiple du dénominateur : $4 = 2 \\times \\textcolor{{{color:primary.1}}}{2}$. La fraction est donc égale au nombre entier $\\textcolor{{{color:primary.0}}}{2}$.|}}",
+					"{{if:1000*a=500|$$\\begin{align} \\dfrac{1}{2} &= \\dfrac{1 \\times \\textcolor{{{color:primary.1}}}{5}}{2 \\times \\textcolor{{{color:primary.1}}}{5}} \\\\ &= \\dfrac{5}{10} \\\\ &= {{solution}} \\end{align}$$|}}{{if:1000*a=250|$$\\begin{align} \\dfrac{1}{4} &= \\dfrac{1 \\times \\textcolor{{{color:primary.1}}}{25}}{4 \\times \\textcolor{{{color:primary.1}}}{25}} \\\\ &= \\dfrac{25}{100} \\\\ &= {{solution}} \\end{align}$$|}}{{if:1000*a=1500|$$\\begin{align} \\dfrac{3}{2} &= \\dfrac{3 \\times \\textcolor{{{color:primary.1}}}{5}}{2 \\times \\textcolor{{{color:primary.1}}}{5}} \\\\ &= \\dfrac{15}{10} \\\\ &= {{solution}} \\end{align}$$|}}{{if:1000*a=2500|$$\\begin{align} \\dfrac{5}{2} &= \\dfrac{5 \\times \\textcolor{{{color:primary.1}}}{5}}{2 \\times \\textcolor{{{color:primary.1}}}{5}} \\\\ &= \\dfrac{25}{10} \\\\ &= {{solution}} \\end{align}$$|}}{{if:1000*a=750|$$\\begin{align} \\dfrac{3}{4} &= \\dfrac{3 \\times \\textcolor{{{color:primary.1}}}{25}}{4 \\times \\textcolor{{{color:primary.1}}}{25}} \\\\ &= \\dfrac{75}{100} \\\\ &= {{solution}} \\end{align}$$|}}{{if:1000*a=100|$$\\begin{align} \\dfrac{1}{10} &= {{solution}} \\end{align}$$|}}{{if:1000*a=10|$$\\begin{align} \\dfrac{1}{100} &= {{solution}} \\end{align}$$|}}{{if:1000*a=1|$$\\begin{align} \\dfrac{1}{1000} &= {{solution}} \\end{align}$$|}}{{if:1000*a=2000|$$\\begin{align} \\dfrac{4}{2} &= \\dfrac{2 \\times \\textcolor{{{color:primary.1}}}{2}}{2} \\\\ &= {{solution}} \\end{align}$$|}}"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0.5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1/2"
+			},
+			"description": "un demi",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5/2"
+			},
+			"description": "cinq demis, virgule",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1.5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3/2"
+			},
+			"description": "trois demis",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.25"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1/4"
+			},
+			"description": "un quart",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1.2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1/2"
+			},
+			"description": "confusion 1/2 = 1,2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1/4"
+			},
+			"description": "confusion 1/4 = 0,4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "1/4"
+			},
+			"description": "recopie de la fraction",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.001"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1/1000"
+			},
+			"description": "un millième",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.75"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3/4"
+			},
+			"description": "trois quarts",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1/10"
+			},
+			"description": "un dixième",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.01"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1/100"
+			},
+			"description": "un centième",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1/100"
+			},
+			"description": "confusion 1/100 = 0,1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4/2"
+			},
+			"description": "quatre demis = 2",
+			"variationIndex": 0
+		}
+	]
+}
