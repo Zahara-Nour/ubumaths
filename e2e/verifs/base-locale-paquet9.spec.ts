@@ -68,16 +68,21 @@ const PARENT_EN_ATTENTE = `select exists(select 1 from parent_contacts pc
 	join class_members cs on cs.student_id = pc.student_id
 	where cs.class_id = $1 and pc.status = 'pending' and pc.confirm_expires_at > now()) as ok`;
 /**
- * Mathoux du décor dans une classe, comptés comme la page (notion et branche non archivées) :
- * une séance jouée dans la classe hors décor en fait naître (mesure de Grand Prix du
- * 2026-12-13 en 1SPE 2 : 53 au lieu de 51, nuit du 2026-12-14)
+ * Mathoux d'une classe, comptés comme la page (mémoire, notion et branche non archivées).
+ * Lus en base et pas écrits en dur : le remplissage les calcule sur l'arbre et les modèles du
+ * jour (51 et 71 au 2026-11-23, 38 et 32 au 2026-12-14), et une séance jouée dans la classe en
+ * fait naître (mesure de Grand Prix du 2026-12-13, nuit du 2026-12-14).
  */
-const MATHOUX_DE_LA_CLASSE = `select count(*) = $2::int as ok from student_mathoux sm
+const MATHOUX_DE_LA_CLASSE = `select count(*)::int as n from student_mathoux sm
 	join class_members m on m.student_id = sm.student_id and m.status = 'active'
 	join classes c on c.id = m.class_id and c.is_active
 	join classification_nodes n on n.id = sm.notion_id and n.kind = 'notion' and n.archived_at is null
 	join classification_nodes b on b.id = n.parent_id and b.kind = 'branch' and b.archived_at is null
 	where c.name = $1`;
+/** Élèves actifs d'une classe (le remplissage du 2026-12-14 en met 4, celui du 2026-11-23 en mettait 6) */
+const ELEVES_DE_LA_CLASSE = `select count(*)::int as n from class_members m
+	join classes c on c.id = m.class_id and c.is_active
+	where m.status = 'active' and c.name = $1`;
 const WAIT = 30_000;
 /** Image absente en prod aussi (#3012) et cartes Mathémo (images statiques absentes, § Doutes) */
 const IMAGES_ABSENTES = /2048-bomb-3|mathemo-/;
@@ -956,14 +961,20 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 	});
 
 	test('#2986 : Gamification › Mathoux — compteurs par classe', async () => {
-		test.skip(
-			!(await decorHolds(MATHOUX_DE_LA_CLASSE, ['1SPE 2', 51])) ||
-				!(await decorHolds(MATHOUX_DE_LA_CLASSE, ['2DE 3', 71])),
-			await staleDecorReason('des Mathoux sont nés en 1SPE 2 ou en 2DE 3 hors du décor (51 et 71)')
-		);
+		const lines: RegExp[] = [];
+		for (const name of ['1SPE 2', '2DE 3']) {
+			const [mathoux] = await sql<{ n: number }>(MATHOUX_DE_LA_CLASSE, [name]);
+			const [eleves] = await sql<{ n: number }>(ELEVES_DE_LA_CLASSE, [name]);
+			// « N élèves · N Mathoux » au pluriel : le décor en donne plusieurs à chaque classe
+			expect(
+				mathoux.n > 1 && eleves.n > 1,
+				`décor de ${name} : ${eleves.n} élèves, ${mathoux.n} Mathoux`
+			).toBe(true);
+			lines.push(new RegExp(`${name}\\s*${eleves.n} élèves · ${mathoux.n} Mathoux`));
+		}
 		await check(
 			'/dashboard/teacher/gamification/mathoux',
-			['Mathoux des élèves', /1SPE 2\s*6 élèves · 51 Mathoux/, /2DE 3\s*6 élèves · 71 Mathoux/],
+			['Mathoux des élèves', ...lines],
 			'Mathoux'
 		);
 	});
