@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition validés, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, lot écrit (13 neufs + erreurs de 17 publiés), en attente des écritures en prod._
 
-- **État** : découpage et composition validés (« oui » de David) ; phase 0 du lot proposée (validation 3) ·
-  **Prochaine action** : au « oui », worktree `../ubumaths-wt-series-tspe-equations-espace`, générateur des 13 neufs
-  - erreurs prévues des 20 publiés, `question:specs`, essai local · **En attente de David** : « oui » sur la phase 0 ·
-    **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; page à cocher : bloc ranger de `0dacdcc5` non
-    dessiné (vérifier dans l'aperçu admin) · **Worktree / branche** : aucun.
+- **État** : phase 0 validée ; lot écrit et commité sur la branche (poussée, pas de PR) · **Prochaine action** : après
+  `create-questions --publier` de David, `migration-rangement.ts` sur les 13 ids, test rouge sans elle,
+  `security-auditor`, PR · **En attente de David** : `create-questions --publier` et
+  `update-published-questions --lot equations-espace-erreurs-tspe --publier` (depuis le worktree) ·
+  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; question 2 (Positions · Applications, 11 q.)
+  ouverte jusqu'au fichier des séries · **Worktree / branche** : `../ubumaths-wt-series-tspe-equations-espace`,
+  `feat/series-tspe-equations-espace`.
 
 ---
 
@@ -119,3 +121,33 @@ ne se prévoit (ou où toute candidate coïncide avec la réponse sur un tirage)
 
 Ensuite : brouillons créés en prod par David (`create-questions --publier`, chemin absolu du worktree), migration de
 rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&statut=draft`, publication par David.
+
+## Lot écrit (2026-12-14)
+
+- Phase 0 validée par David (« oui »). Worktree `../ubumaths-wt-series-tspe-equations-espace`, branche
+  `feat/series-tspe-equations-espace`.
+- Générateur `docs/wip/questions/series-tspe-equations-espace.py` → `scripts/questions/tspe-series-equations-espace/`
+  (13 neufs). `question:specs` 13/13 en code 0, specs vertes, tous les tirages réussis. `create-questions` en
+  simulation contre la prod : 13 à créer, 0 déjà en base. Essai en base locale (copie dans le scratchpad) : 13 créés ;
+  aperçus admin de N11, N12, N13 (`pnpm voir --compte admin --chrome`) : cube, droite (EC) et plan (BDG) teinté dessinés,
+  0 erreur de console.
+- **Écarts à la phase 0** :
+  - N9 renommé « Cours : vrai ou faux sur les intersections de droites et de plans » : le titre prévu existait déjà
+    (`88d8eb70`, ch. 4).
+  - N13 : données fixes (3 variations : A(2;0;0), B(0;3;0), C(0;0;6) ; A(1;0;0), B(0;2;0), C(0;0;2) ; A(4;0;0),
+    B(0;4;0), C(0;0;2)), vecteur normal **donné** (un vecteur normal n'est défini qu'à un facteur près : une case de
+    coordonnées serait ambiguë). Cases : constante d, paramètre t du projeté, distance OH. Erreurs : signe, coefficient
+    oublié, x/a + y/b + z/c = 1 (pour d) ; signe, somme des coordonnées au lieu de la somme des carrés, division
+    oubliée (pour t) ; OH², norme oubliée, OA (pour OH). Pas de figure : le bloc solide n'a pas de tétraèdre
+    trirectangle (`pyramide triangle` est régulière).
+  - N12 : les cases du vecteur EC⃗ ont 2 erreurs (sens inverse, sommet mal lu) ; t et K en ont 3.
+- **Erreurs prévues des publiés** (deux agents, générateurs `-erreurs-a.py` et `-erreurs-b.py` →
+  `scripts/questions/tspe-series-equations-espace-erreurs/`) : **72 erreurs sur 17 modèles**, une spec chacune ;
+  `question:specs` vert sur les 17 ; tirages parcourus (énumération complète, 300 000 tirages pour `0808e518`) :
+  aucune erreur égale à la bonne réponse. Contrôle par script (refait par moi) : seuls `expectedErrors` et des specs
+  en fin de `testSpecs` changent. Lot `equations-espace-erreurs-tspe` de `update-published-questions.ts`,
+  simulation : 17 cibles, preuves rouges sur le contenu actuel, aucun arrêt.
+  - **Sans erreur sûre** (l'avertissement reste ; raisons dans l'en-tête des générateurs) : `35697e01` (M peut être
+    l'origine : réponse 0, toute erreur donne 0), `0027cea7` (coefficients nuls ou égaux à 1), `c22cea08` (candidates
+    colinéaires au vecteur normal sur un tirage). Cases partielles : coordonnée tirée nulle (33be404b, 0808e518,
+    95f04c3e, eae25eba, b9696ffd, 646b4cd3, d6eebe08, 34b03dee, 8767110f) ou rayon 1 (r² = r).
