@@ -528,3 +528,12 @@ Type choisi par Claude à la demande de David (« choisis pour moi ») : les sé
 3. **Documents de l'assistant** : rien (aucun, pas de page).
 
 **Questions** (message à David du 2026-12-14) : Q46 raccourci sur les constructions, ou clore les types ici ; Q47 carnets reportés ; Q48 citer les documents de chapitre (PDF) dans le cahier, sujet neuf ; libellé « modèles faits » (PR 10) toujours en attente.
+
+**Validé par David (2026-12-14, « je valide »)** : Q46 → A ; Q47 → carnets reportés ; libellé « k / n modèles faits » (PR 10) gardé. Q48 (citer les documents de chapitre) sans recommandation → **laissée de côté, à reposer** (rien ne change).
+
+### PR 11 (constructions) — comportements
+
+1. **Raccourci** « Ajouter au cahier de texte » sur `/constructions/<id>`, pour le prof (`canAuthor`), même dialogue que les autres types (classe, séance du jour, échéance, texte en plus, lignes qui citent déjà). Construction en **brouillon** : permis, le dialogue prévient « les élèves ne la verront qu'une fois publiée ».
+2. **« Mon travail »** : la ligne garde la **coche** de l'élève (construction non suivie : aucune trace de l'élève). Construction publiée → lien ; brouillon ou effacée → titre sans lien + « Pas encore disponible ».
+3. **Cahier du prof** : rien de neuf (compte des coches, comme une ligne en texte libre).
+4. **Question d'accès** : personne ne lit rien de neuf (l'élève passe par `get_public_construction`, qui ne rend que les publiées) ; aucune migration.
