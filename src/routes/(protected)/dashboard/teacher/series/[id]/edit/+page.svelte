@@ -9,6 +9,7 @@
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
+	import AddSeriesToJournalDialog from '#lib/components/journal/AddSeriesToJournalDialog.svelte';
 	import SeriesPlacementFields from '#lib/components/series/SeriesPlacementFields.svelte';
 	import { Clock, Minus, Plus, Trash2 } from '@lucide/svelte';
 	import TooShortMark from '#lib/components/series/TooShortMark.svelte';
@@ -115,7 +116,13 @@
 			href={previewReturn?.href ?? '/dashboard/teacher/series'}
 			label={previewReturn?.label ?? 'Retour aux séries'}
 		/>
-		<h1 class="text-3xl font-bold tracking-tight">Modifier la série</h1>
+		<div class="flex flex-wrap items-center justify-between gap-3">
+			<h1 class="text-3xl font-bold tracking-tight">Modifier la série</h1>
+			<!-- « Ajouter au cahier de texte » (mon-travail PR 10) : sa propre série seulement -->
+			{#if data.canAddToJournal}
+				<AddSeriesToJournalDialog seriesId={data.series.id} />
+			{/if}
+		</div>
 	</div>
 
 	<form

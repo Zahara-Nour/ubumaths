@@ -24,6 +24,7 @@ import {
 	citedBlocklyExercises,
 	citedExercises,
 	citedPythonExercises,
+	citedSeries,
 	citedWorksheets,
 	isCitationOnly
 } from '#lib/journal/homework-citations.ts';
@@ -31,6 +32,7 @@ import { readSolvedPairs } from '#lib/server/journal-homework-blockly.ts';
 import { readCompletedAssessmentPairs } from '#lib/server/journal-homework-assessments.ts';
 import { readCompletedExercisePairs } from '#lib/server/journal-homework-exercises.ts';
 import { readSolvedPythonPairs } from '#lib/server/journal-homework-python.ts';
+import { readSeriesDoneStudents } from '#lib/server/journal-homework-series.ts';
 import { resolveExercisesAtDisplayNumbers } from '#lib/server/worksheets/display-number.ts';
 import { fetchStudentAssignmentViews } from '#lib/server/worksheets/student-assignment-view.ts';
 import {
@@ -380,7 +382,8 @@ export async function readStudentHomeworkWorksheets(
 /**
  * Pour chaque ligne qui ne fait que citer (fiches, exercices Blocs, contrôles) : le nombre d'élèves
  * dont TOUTES les fiches citées sont faites, TOUS les exercices Blocs cités réussis et TOUS les
- * contrôles cités faits (point 6 ; PR 4, point 5 ; PR 6 : au moins une tentative terminée).
+ * contrôles cités faits (point 6 ; PR 4, point 5 ; PR 6 : au moins une tentative terminée), et,
+ * pour les séries citées, tous leurs modèles réussis depuis la séance (PR 10).
  * Élèves comptés : membres actifs de la classe arrivés au plus tard à l'échéance (à défaut, à la
  * séance) — ceux qui voient la ligne, comme pour les coches.
  *
@@ -528,6 +531,21 @@ export async function countAutoDoneStudents(
 			logger.error('[python cité] Essais réussis illisibles :', cause);
 			solvedPython = null;
 		}
+		const seriesOf = new Map(autoLines.map((line) => [line.id, citedSeries(line.content)]));
+		// Réponses ou compositions illisibles : même repli (les lignes qui citent une série gardent
+		// les coches). Une ligne dont une série est introuvable est absente : coches aussi (PR 10).
+		let seriesDone: Map<string, Set<string>> | null;
+		try {
+			seriesDone = await readSeriesDoneStudents(
+				supabase,
+				studentIds,
+				autoLines.map((line) => ({ id: line.id, seriesIds: seriesOf.get(line.id) ?? [] })),
+				entry.entryDate
+			);
+		} catch (cause) {
+			logger.error('[séries citées] Réponses illisibles :', cause);
+			seriesDone = null;
+		}
 		const positioned = new Set<string>();
 		if (studentIds.length > 0 && allExercises.size > 0) {
 			// Par pages : PostgREST rend 1 000 lignes au plus (30 élèves × 40 exercices les dépassent)
@@ -556,6 +574,9 @@ export async function countAutoDoneStudents(
 			if (linePlain.length > 0 && doneExercises === null) continue;
 			const linePython = pythonOf.get(line.id) ?? [];
 			if (linePython.length > 0 && solvedPython === null) continue;
+			const lineSeries = seriesOf.get(line.id) ?? [];
+			const seriesDoneBy = seriesDone?.get(line.id);
+			if (lineSeries.length > 0 && !seriesDoneBy) continue;
 			const limit = line.dueDate ?? entry.entryDate;
 			const seeing = (members ?? []).filter((m) => m.joined_at.slice(0, 10) <= limit);
 			out[line.id] =
@@ -563,7 +584,8 @@ export async function countAutoDoneStudents(
 					lineBlocks.length +
 					lineAssessments.length +
 					linePlain.length +
-					linePython.length ===
+					linePython.length +
+					lineSeries.length ===
 				0
 					? 0
 					: seeing.filter(
@@ -580,7 +602,8 @@ export async function countAutoDoneStudents(
 								lineBlocks.every((id) => solvedBlocks?.has(`${m.student_id}:${id}`)) &&
 								lineAssessments.every((id) => doneAssessments?.has(`${m.student_id}:${id}`)) &&
 								linePlain.every((id) => doneExercises?.has(`${m.student_id}:${id}`)) &&
-								linePython.every((id) => solvedPython?.has(`${m.student_id}:${id}`))
+								linePython.every((id) => solvedPython?.has(`${m.student_id}:${id}`)) &&
+								(lineSeries.length === 0 || Boolean(seriesDoneBy?.has(m.student_id)))
 						).length;
 		}
 	} catch (cause) {

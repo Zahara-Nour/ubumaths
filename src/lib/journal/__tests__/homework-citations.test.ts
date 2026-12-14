@@ -4,6 +4,7 @@ import {
 	citedBlocklyExercises,
 	citedExercises,
 	citedPythonExercises,
+	citedSeries,
 	citedWorksheets,
 	isCitationOnly
 } from '../homework-citations.ts';
@@ -80,7 +81,7 @@ describe('isCitationOnly (points 4, 5, 8)', () => {
 	});
 
 	it('une autre ressource citée : pas de « fait » automatique', () => {
-		expect(isCitationOnly(`${fiche(F1)} [[series:${S1}|Série]]`)).toBe(false);
+		expect(isCitationOnly(`${fiche(F1)} [[document:${S1}|Document]]`)).toBe(false);
 	});
 
 	it('texte libre ou vide : non', () => {
@@ -130,8 +131,8 @@ describe('contrôles cités (mon-travail PR 6)', () => {
 		expect(isCitationOnly(`Réviser pour ${controle(C1)}`)).toBe(false);
 	});
 
-	it('une série citée n’est pas un contrôle suivi : la ligne n’est pas automatique', () => {
-		expect(isCitationOnly(`${controle(C1)} [[series:${S1}|Série]]`)).toBe(false);
+	it('un document cité n’est pas suivi : la ligne n’est pas automatique', () => {
+		expect(isCitationOnly(`${controle(C1)} [[document:${S1}|Document]]`)).toBe(false);
 	});
 
 	it('citedAssessments : une fois chacun, en minuscules, dans l’ordre du texte', () => {
@@ -199,5 +200,28 @@ describe('exercices Python cités (mon-travail PR 9)', () => {
 		]);
 		expect(citedPythonExercises(`${fiche(F1)} ${blocs(B1)}`)).toEqual([]);
 		expect(citedPythonExercises(null)).toEqual([]);
+	});
+});
+
+describe('séries citées (mon-travail PR 10)', () => {
+	const S2 = '99999999-9999-4999-8999-99999999999C';
+	const serie = (id: string) => `[[series:${id}|Série ${id.slice(0, 2)}]]`;
+
+	it('une série seule, ou avec une fiche et un exercice Python : la ligne ne fait que citer (Q43)', () => {
+		expect(isCitationOnly(serie(S1))).toBe(true);
+		expect(isCitationOnly(`${serie(S1)}, ${fiche(F1)}`)).toBe(true);
+	});
+
+	it('une série + du texte : ligne mixte, l’élève coche', () => {
+		expect(isCitationOnly(`${serie(S1)} à refaire deux fois`)).toBe(false);
+	});
+
+	it('citedSeries : une fois chacune, en minuscules, dans l’ordre ; ignore les autres types', () => {
+		expect(citedSeries(`${serie(S2)} puis ${serie(S1)} et ${serie(S2)}`)).toEqual([
+			S2.toLowerCase(),
+			S1
+		]);
+		expect(citedSeries(`${fiche(F1)} ${blocs(B1)}`)).toEqual([]);
+		expect(citedSeries(null)).toEqual([]);
 	});
 });

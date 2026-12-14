@@ -26,6 +26,7 @@ import {
 	citedBlocklyExercises,
 	citedExercises,
 	citedPythonExercises,
+	citedSeries,
 	citedWorksheets,
 	isCitationOnly
 } from '#lib/journal/homework-citations.ts';
@@ -37,6 +38,7 @@ import { readStudentHomeworkBlocks } from '#lib/server/journal-homework-blockly.
 import { readStudentHomeworkAssessments } from '#lib/server/journal-homework-assessments.ts';
 import { readStudentHomeworkExercises } from '#lib/server/journal-homework-exercises.ts';
 import { readStudentHomeworkPython } from '#lib/server/journal-homework-python.ts';
+import { readStudentHomeworkSeries } from '#lib/server/journal-homework-series.ts';
 
 const logger = createServerLogger('server/student-inbox');
 
@@ -875,7 +877,7 @@ export function homeworkDueAt(dueDate: string | null): string | null {
 
 /**
  * « Fait » d'une ligne qui ne fait que citer : chaque partie citée (fiches, Blocs, contrôles,
- * exercices, exercices Python) faite ; la
+ * exercices, exercices Python, séries) faite ; la
  * date est la plus récente. Une partie absente (rien de ce type cité) ne compte pas.
  */
 function automaticDoneAt(parts: readonly ({ doneAt: string | null } | undefined)[]): string | null {
@@ -909,7 +911,7 @@ async function fetchHomeworkItems(
 	}
 	if (rows.length === 0) return [];
 
-	const [hide, cited, blocks, assessments, exercises, python] = await Promise.all([
+	const [hide, cited, blocks, assessments, exercises, python, series] = await Promise.all([
 		assessmentMaskFor(
 			supabase,
 			rows.map((row) => row.content)
@@ -927,7 +929,9 @@ async function fetchHomeworkItems(
 		// Exercices cités : ouverts ou non, complétés ou non (mon-travail PR 8)
 		readStudentHomeworkExercises(supabase, userId, rows),
 		// Exercices Python cités : ouverts ou non, réussis ou non (mon-travail PR 9)
-		readStudentHomeworkPython(supabase, userId, rows)
+		readStudentHomeworkPython(supabase, userId, rows),
+		// Séries citées : modèles réussis depuis la séance (mon-travail PR 10)
+		readStudentHomeworkSeries(supabase, userId, rows)
 	]);
 
 	return rows.flatMap((row) => {
@@ -938,12 +942,15 @@ async function fetchHomeworkItems(
 		const citedControls = assessments.get(row.homeworkId);
 		const citedPlain = exercises.get(row.homeworkId);
 		const citedPy = python.get(row.homeworkId);
+		const seriesPart = series.get(row.homeworkId);
 		// Ligne qui ne fait que citer des fiches et des exercices Blocs : « fait »
 		// quand tous le sont, la coche de l'élève ne compte pas (point 4 ; PR 4,
 		// point 2). Sinon, sa coche.
 		// Le texte décide : une ligne qui ne fait que citer n'a jamais de case, même si une
 		// lecture a échoué (elle reste alors « à faire », l'élève ne peut pas cocher à sa place)
-		const automatic = isCitationOnly(row.content);
+		// Exception (PR 10, point 6) : une série citée introuvable ne sera jamais « faite » ; la
+		// ligne rend sa case à l'élève pour qu'il s'en sorte (le prof compte alors les coches).
+		const automatic = isCitationOnly(row.content) && !seriesPart?.missing;
 		// Une seule carte (PR 6, Q29) : une ligne qui ne fait que citer des contrôles, tous donnés
 		// et publiés, n'a pas de carte à part : la carte de chaque contrôle est déjà là, avec son
 		// échéance. Une ligne qui cite aussi autre chose, ou du texte, garde la sienne.
@@ -953,7 +960,8 @@ async function fetchHomeworkItems(
 			citedWorksheets(row.content).length === 0 &&
 			citedBlocklyExercises(row.content).length === 0 &&
 			citedExercises(row.content).length === 0 &&
-			citedPythonExercises(row.content).length === 0
+			citedPythonExercises(row.content).length === 0 &&
+			citedSeries(row.content).length === 0
 		) {
 			return [];
 		}
@@ -965,7 +973,8 @@ async function fetchHomeworkItems(
 					citedBlocklyExercises(row.content).length > 0 ? (blocklyExercises ?? unread) : undefined,
 					citedAssessments(row.content).length > 0 ? (citedControls ?? unread) : undefined,
 					citedExercises(row.content).length > 0 ? (citedPlain ?? unread) : undefined,
-					citedPythonExercises(row.content).length > 0 ? (citedPy ?? unread) : undefined
+					citedPythonExercises(row.content).length > 0 ? (citedPy ?? unread) : undefined,
+					citedSeries(row.content).length > 0 ? (seriesPart ?? unread) : undefined
 				])
 			: row.doneAt;
 		return [
@@ -1021,6 +1030,16 @@ async function fetchHomeworkItems(
 								notOpen: citedPy.notOpen,
 								solved: citedPy.solved,
 								total: citedPy.total
+							}
+						}
+					: {}),
+				...(seriesPart
+					? {
+							citedSeries: {
+								automatic,
+								missing: seriesPart.missing,
+								mastered: seriesPart.mastered,
+								total: seriesPart.total
 							}
 						}
 					: {}),
