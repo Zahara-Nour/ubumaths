@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit._
+_Mis à jour le 2026-12-14, fichier des séries écrit._
 
-- **État** : lot écrit et commité sur la branche (23 neufs, 113 erreurs prévues sur 19 publiés) · **Prochaine
-  action** : David crée les 23 brouillons en prod (`create-questions --publier`, chemins du worktree), puis migration de
-  rangement, PR · **En attente de David** : la commande `create-questions` · **Pièges en cours** : modèle de chapitre en
-  `draft`, 0 chapitre lié ; outil n° 124 (erreur prévue sur un choix d'auteur) · **Worktree / branche** :
-  `../ubumaths-wt-series-tspe-produit-scalaire`, `feat/series-tspe-produit-scalaire`.
+- **État** : erreurs prévues des 19 publiés écrites en prod ; fichier des 25 séries écrit, simulé, essayé en local,
+  commité sur la branche · **Prochaine action** : après `publier-lot`, simulation (0 refus attendu), puis
+  `creer-series-chapitre --publier` par David, vérification en prod, PR · **En attente de David** : `publier-lot
+--publier` (23 brouillons) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; outil n° 124 ·
+  **Worktree / branche** : `../ubumaths-wt-series-tspe-produit-scalaire-fichier`, `feat/series-tspe-produit-scalaire-fichier`.
 
 ---
 
@@ -166,3 +166,32 @@ variations retenues, contrôle par script que rien d'autre ne change, puis `upda
     z oublié égal quand z_A = z_B…), `1277a5b6` v2 (une coordonnée ou le produit peut être nul).
   - **Une seule erreur sûre** : `1277a5b6` v1, `7c8bd127`, `4f056eb3`, `274804ba` (réponse 0, sans variable : MH × HN).
     Les autres candidates égalent la bonne réponse sur un tirage (produit nul, longueur 1, triangle isocèle).
+
+## Brouillons en prod, migration, PR (2026-12-14)
+
+- David a créé les 23 brouillons en prod (`create-questions --publier`) : 23 créés, 0 mis à jour.
+- `migration-rangement.ts` : 23 « rangé », aucun refus → `20261214070316_questions_tspe_series_produit_scalaire_rangement_tags.sql`.
+  Test `migrations-rangement-tags.test.ts` rouge sans elle (5 échecs), vert avec. Question d'accès : personne ne lit rien
+  de neuf (brouillons). `security-auditor` : aucun finding bloquant (corps identique à la migration sœur des vecteurs de
+  2de hors ids ; remarque hors sujet : `question_template_points` lisible par tout `authenticated`, tags de brouillons
+  compris, déjà le cas avant).
+- PR #4047 : CI verte ; `pr:merger` arrêté par le diff > 20 000 lignes (HTTP 406), contrôles lus (aucun non-`pass`
+  hors « skipping »), puis `gh pr merge --merge` : MERGED. Fusion de `main` : conflit sur la liste des lots de
+  `update-published-questions.ts`, les deux lots gardés, simulation 19 cibles.
+- Prod (lecture) : dernière migration jouée `20261214064353` ; la nôtre seule en attente.
+- `db:migrate` par David : la nôtre seule appliquée. Vérifié en prod : 23 modèles, 23 rangés, 23 tagués, 23 brouillons.
+- Relecture des 23 brouillons : validée par David (« je valide », 2026-12-14). `publier-lot` en simulation : 23 passent.
+- `update-published-questions --lot produit-scalaire-erreurs-tspe --publier` par David : 19 cibles, 19 modifiées,
+  relues conformes.
+
+## Fichier des séries (2026-12-14)
+
+- Générateur `docs/wip/questions/series-tspe-produit-scalaire-fichier.py` → `scripts/series/chapitres/T_SPE-produit-scalaire.json` :
+  25 séries (23 du bloc, 2 de Préparation), 135 questions, `niveauxPreparation: ["1_SPE"]`, aucun `niveauxAcceptes`.
+- Simulation en prod avant publication : 40 refus, tous « pas publié » (23 places des neufs + 17 dans les bilans).
+- Essai local : modèle « Produit scalaire Tle spé (essai) » `95ca1000…01`, chapitre `…c1` de la classe locale de Tle
+  spé, Préparation insérée dans le modèle après le lien (recopiée par trigger), Préparation par défaut du chapitre ôtée ;
+  23 brouillons locaux publiés (base locale) ; 2 modèles de 1re spé absents en local ôtés de la copie (Préparation
+  « Orthogonalité et projeté »). 25 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof
+  (`pnpm voir --compte prof --ordi`) : Préparation (2 séries), trois parties, groupes, Pour aller plus loin puis Bilan
+  en fin de partie 3, 0 erreur de console.

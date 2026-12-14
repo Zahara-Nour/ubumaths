@@ -1,7 +1,7 @@
 """Écrit les 20 modèles neufs du chantier series-6e-fractions (6e, « Mesurer ce qui ne tombe pas juste : les
 fractions ») dans scripts/questions/6e-series-fractions/.
 
-Phase 0 validée par David le 2026-12-14 : docs/wip/series-6e-fractions-progress.md, section
+Phase 0 validée par David le 2026-12-14 : docs/archive/wip/series-6e-fractions-progress.md, section
 « Lot des modèles : phase 0 », groupes A à F.
 
 Formes (comme les lots series-6e-*) :

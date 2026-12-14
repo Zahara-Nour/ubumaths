@@ -6,12 +6,12 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, #3980 livré (0.151.0)._
+_Mis à jour le 2026-12-14, après #4050._
 
-- **État** : nuit du 2026-12-13 triée (#3972) ; E106 (« Mes séries » en 500, URI too long) corrigé par #3980, en prod depuis la 0.151.0 (2026-12-13) ; 2 défauts du test (décor de `grand-prix.spec`, pointeur sur iPhone), 1 rouge de charge.
-- **Prochaine action** : la nuit suivante dira si `cahier-pastilles-auto` (iPhone) tient et si « Entrée sans ligne » revient (3e nuit → chercher dans l'éditeur).
-- **En attente de David** : rien.
-- **Pièges en cours** : WebKit interdit de jour ; un rejeu raté de `cahier-pastilles` laisse sa pastille dans la séance (la retirer avant de rejouer) ; la tâche de nuit n'ouvre pas le tri tant que la session `trier-nuit-2026-12-11` reste ouverte.
+- **État** : nuit du 2026-12-14 triée et mergée (#4050) : 3 défauts du test corrigés (canal `achievements-realtime` sous Firefox, garde du décor des Mathoux, déconnexion sur iPhone), 1 vrai défaut probable inscrit (E107, Entrée sans ligne dans l'éditeur de la séance).
+- **Prochaine action** : la nuit suivante dira si `changement-de-compte` (iPhone) tient ; si `newLineAtEnd` rougit encore, lire l'état de l'éditeur dans le message d'échec (E107).
+- **En attente de David** : décor des Mathoux de 1SPE 2 bougé par la mesure de `grand-prix-requetes` : le test reste sauté jusqu'au prochain `pnpm db:neuf` (à sa main).
+- **Pièges en cours** : WebKit interdit de jour ; un rejeu raté de `cahier-pastilles` laisse sa pastille dans la séance (la retirer avant de rejouer) ; une mesure ou un script joué dans une classe du décor fait naître des Mathoux ; la tâche de nuit n'ouvre pas le tri tant que la session `trier-nuit-2026-12-11` reste ouverte.
 - **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
@@ -28,6 +28,47 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-14
+
+_Main joué : 7eda8229b2. 18 rouges nouveaux (4 tests), 0 preuve cassée. Rejoués sur 82d1c62fc3
+(Chrome, Firefox, Android ; WebKit jamais de jour), PR `test/verifs-nuit-2026-12-14`. La session
+n'a pas été ouverte par la nuit (`trier-nuit-2026-12-11` encore ouverte) : tri lancé à la main._
+
+- **base-locale-paquet9, onze pages de l'élève** (Firefox seul, deux essais) : **défaut du test,
+  périmé par un changement voulu**. 8d5ab71962 (2026-12-13, écart M61) monte
+  `AchievementNotifications` pour les élèves : un canal `achievements-realtime` de plus. Sous
+  Firefox, la navigation suivante du test le coupe (`CHANNEL_ERROR` de la page quittée, puis
+  `SUBSCRIBED` sur la nouvelle), exactement comme `user-notifications`, déjà écarté par
+  `isNavigationAbortNoise`. Le filtre couvre les deux canaux ; attendus inchangés. Écarté
+  d'abord : 7dd7f1b934 (ordre de fermeture des canaux), rouge aussi une fois annulé. Rejoué vert
+  (élève + prof, Chrome et Firefox : 34 verts).
+- **base-locale-paquet9 › #2986 Mathoux — compteurs par classe** (les cinq) : **défaut du test,
+  décor**. La page affiche 53 Mathoux en 1SPE 2 au lieu de 51, et c'est ce que compte la base :
+  la mesure du chantier `grand-prix-requetes` (2026-12-13, 10 h 27 à 13 h 09, courses solo « Ma
+  série » jouées par script dans la 1SPE 2 locale) a laissé 41 réponses de Grand Prix sur
+  « Entiers : multiplication » ; les Mathoux des élèves 02 et 12 en sont nés à leur visite
+  suivante de la Chatterie. Garde de décor (`MATHOUX_DE_LA_CLASSE`, règle de la page : notion et
+  branche non archivées) : la base compte-t-elle encore 51 et 71 ? Sinon le test se dit sauté,
+  « relancer `pnpm db:neuf` ». Attendus inchangés ; garde essayée dans les deux sens (53 → vrai,
+  51 → sauté).
+- **cahier-pastilles-auto › une série citée** (Android, deux essais) : **vrai défaut probable,
+  E107**. Quatrième nuit du motif « `Entrée` sans ligne » (12 : `cahier-encadres` Android ; 13 :
+  `cahier-pastilles` Chrome, `cahier-pastilles-auto` Android). Vert seul 6 fois, vert 5 fois sous
+  processeur ralenti 8 fois, puis **reproduit** une fois sur Android dans une suite des tests du
+  cahier : éditeur modifiable, focus dedans, curseur à la fin du texte (position 42), une seule
+  ligne, `Entrée` sans effet dix secondes durant. Piste écrite dans E107 (prosemirror-view rejoue
+  `Entrée` par les extensions, sur Android comme sur ordinateur). `newLineAtEnd`, en trois copies,
+  devient une aide commune (`helpers/editeur-seance.ts`) dont le message d'échec donne l'état de
+  l'éditeur ; attendu inchangé, test laissé rouge quand il l'est.
+- **changement-de-compte › compte A puis compte B** (iPhone, deux essais ; vert toutes les nuits
+  d'avant) : **défaut du test, course**, lu dans la trace (WebKit interdit de jour). La
+  déconnexion est un POST `/auth/logout` suivi d'un 303 vers « / » ; `logout()` repartait dès que
+  l'adresse quittait `/dashboard`, et la redirection a coupé le `goto('/auth/login')` suivant.
+  Il attend maintenant « / » et le réseau calme ; attendus inchangés. Vert sur Chrome et Android ;
+  WebKit : la nuit suivante dira.
+
+Suivi du 13 : `cahier-pastilles-auto` sur iPhone vert cette nuit (le pointeur écarté tient).
 
 ## Nuit du 2026-12-13
 

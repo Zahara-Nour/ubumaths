@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V284 · L191 · M80 · C68 · D53 · T45 · E106
+Derniers numéros : V284 · L191 · M80 · C68 · D53 · T45 · E107
 
 ## Écarts
 
@@ -634,3 +634,4 @@ Derniers numéros : V284 · L191 · M80 · C68 · D53 · T45 · E106
 - T44 · RGPD · comptes · Export RGPD (src/routes/api/account/export/+server.ts) : les messages du chat envoyés par l'élève sont lus avec son client, sous la RLS ; ceux d'une conversation qu'il a quittée en sont absents, l'export de ses données est incomplet. Relevé par security-auditor, PR #3987, 2026-12-13 · preuve : à la main · à faire
 - T45 · RGPD · questions · un élève connecté lit les liens modèle ↔ point des modèles en brouillon : la policy question_template_points_read_authenticated est using (true) pour authenticated (anon, lui, ne lit que les modèles publiés) ; il voit qu'un brouillon existe et à quels points il se rattache, jamais son contenu. Toutes les migrations de rangement de modèles ont cet effet. Correctif possible : aligner sur anon (modèle publié) ou is_teacher_or_admin() ; c'est un accès retiré, question d'accès en miroir à poser (security-auditor de #3986, 2026-12-13) · preuve : à la main · à faire
 - V284 · bug visible · modèles de questions · sur téléphone, des tirages de « Placer une fraction sur une demi-droite graduée en 1/d » (0a21fe2f, jusqu'à 30 graduations : 7 à 11 px entre deux) et de « Placer une fraction en passant par une fraction égale » (5f9ba34d, 19 px) donnent des graduations trop serrées pour être visées du doigt (moins de 20 px) ; alerte de page-a-cocher.ts, relevé par series-6e-fractions · preuve : à la main · à faire
+- E107 · vérification à l'écran · cahier de texte · Entrée en fin de texte de la séance ne crée aucune ligne pendant 10 s, éditeur modifiable, focus dedans, curseur à la fin (helper newLineAtEnd) ; trouvé par la nuit du 2026-12-14 (cahier-pastilles-auto, Android, deux essais), déjà vu les nuits des 12 (cahier-encadres, Android) et 13 (cahier-pastilles, Chrome ; cahier-pastilles-auto, Android) ; reproduit le 2026-12-14 en journée une fois sur Android, en suite avec les autres tests du cahier, jamais seul ni sous processeur ralenti ; piste : sous Chrome Android, prosemirror-view laisse le navigateur insérer la ligne puis rejoue Entrée par les extensions (dispatchKey), sur ordinateur aussi : une extension qui rend « traité » sans rien faire annulerait la ligne dans les deux cas · preuve : à la main · à faire

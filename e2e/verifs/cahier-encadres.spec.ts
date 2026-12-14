@@ -1,5 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { login, sql, TEACHER } from './helpers/carnet';
+import { lessonEditor, newLineAtEnd } from './helpers/editeur-seance';
 import { gotoSettled, shoot } from './helpers/pages';
 
 /**
@@ -35,35 +36,6 @@ async function anyLessonUrl(): Promise<string> {
 	);
 	test.skip(rows.length === 0, 'aucune séance dans la base locale');
 	return `/dashboard/teacher/cahier-texte/${rows[0].class_id}/${rows[0].entry_date}`;
-}
-
-/** Éditeur du texte de la séance : le premier de la page. */
-function lessonEditor(page: Page) {
-	return page.locator('.ProseMirror').first();
-}
-
-/** Nouvelle ligne vide à la fin du texte de la séance. */
-async function newLineAtEnd(page: Page): Promise<void> {
-	const editor = lessonEditor(page);
-	// Tout sélectionner puis flèche droite : curseur à la fin du document (les
-	// raccourcis « fin du document » et le clic ne la donnent pas sûrement). Le
-	// texte chargé peut être remis en place juste après l'ouverture : recommencer
-	// tant que la dernière ligne n'est pas une ligne vide.
-	await expect(async () => {
-		await editor.click();
-		await page.keyboard.press('ControlOrMeta+a');
-		await page.keyboard.press('ArrowRight');
-		const lastIsEmpty = await editor.evaluate(
-			(el) => el.lastElementChild?.tagName === 'P' && el.lastElementChild.textContent === ''
-		);
-		if (!lastIsEmpty) await page.keyboard.press('Enter');
-		await page.waitForTimeout(300);
-		expect(
-			await editor.evaluate(
-				(el) => el.lastElementChild?.tagName === 'P' && el.lastElementChild.textContent === ''
-			)
-		).toBe(true);
-	}).toPass({ timeout: 10_000 });
 }
 
 // Tests
