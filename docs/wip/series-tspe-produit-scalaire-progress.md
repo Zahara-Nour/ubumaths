@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4047._
+_Mis à jour le 2026-12-14, fichier des séries écrit._
 
-- **État** : migration jouée (23 rangés, 23 tagués, vérifié en prod) ; relecture des 23 brouillons validée par David ·
-  **Prochaine action** : après publication, fichier des séries (`T_SPE-produit-scalaire.json`) dans un worktree neuf ·
-  **En attente de David** : `publier-lot --publier` (23) et `update-published-questions --lot
-produit-scalaire-erreurs-tspe --publier` · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; outil
-  n° 124 · **Worktree / branche** : aucun.
+- **État** : erreurs prévues des 19 publiés écrites en prod ; fichier des 25 séries écrit, simulé, essayé en local,
+  commité sur la branche · **Prochaine action** : après `publier-lot`, simulation (0 refus attendu), puis
+  `creer-series-chapitre --publier` par David, vérification en prod, PR · **En attente de David** : `publier-lot
+--publier` (23 brouillons) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; outil n° 124 ·
+  **Worktree / branche** : `../ubumaths-wt-series-tspe-produit-scalaire-fichier`, `feat/series-tspe-produit-scalaire-fichier`.
 
 ---
 
@@ -181,3 +181,17 @@ variations retenues, contrôle par script que rien d'autre ne change, puis `upda
 - Prod (lecture) : dernière migration jouée `20261214064353` ; la nôtre seule en attente.
 - `db:migrate` par David : la nôtre seule appliquée. Vérifié en prod : 23 modèles, 23 rangés, 23 tagués, 23 brouillons.
 - Relecture des 23 brouillons : validée par David (« je valide », 2026-12-14). `publier-lot` en simulation : 23 passent.
+- `update-published-questions --lot produit-scalaire-erreurs-tspe --publier` par David : 19 cibles, 19 modifiées,
+  relues conformes.
+
+## Fichier des séries (2026-12-14)
+
+- Générateur `docs/wip/questions/series-tspe-produit-scalaire-fichier.py` → `scripts/series/chapitres/T_SPE-produit-scalaire.json` :
+  25 séries (23 du bloc, 2 de Préparation), 135 questions, `niveauxPreparation: ["1_SPE"]`, aucun `niveauxAcceptes`.
+- Simulation en prod avant publication : 40 refus, tous « pas publié » (23 places des neufs + 17 dans les bilans).
+- Essai local : modèle « Produit scalaire Tle spé (essai) » `95ca1000…01`, chapitre `…c1` de la classe locale de Tle
+  spé, Préparation insérée dans le modèle après le lien (recopiée par trigger), Préparation par défaut du chapitre ôtée ;
+  23 brouillons locaux publiés (base locale) ; 2 modèles de 1re spé absents en local ôtés de la copie (Préparation
+  « Orthogonalité et projeté »). 25 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof
+  (`pnpm voir --compte prof --ordi`) : Préparation (2 séries), trois parties, groupes, Pour aller plus loin puis Bilan
+  en fin de partie 3, 0 erreur de console.

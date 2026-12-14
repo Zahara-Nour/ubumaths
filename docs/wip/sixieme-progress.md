@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après le ch. 4 (series-6e-division)._
+_Mis à jour le 2026-12-14, après le ch. 5 (series-6e-fractions)._
 
-- **État** : ch. 1 à 4 faits (séries en prod) ; 15 modèles `6` en prod, 111 points reliés (vérifié en prod : 0 sans modèle) · **Prochaine
-  action** : `/series-chapitre 6` (ch. 5, fractions) · **En attente de David** : rien · **Pièges en
+- **État** : ch. 1 à 5 faits (séries en prod) ; 15 modèles `6` en prod, 111 points reliés (vérifié en prod : 0 sans modèle) · **Prochaine
+  action** : `/series-chapitre 6` (ch. 6, angles) · **En attente de David** : rien · **Pièges en
   cours** : modèles en `draft`, sans chapitre de classe lié : leurs séries ne seront publiées nulle part tant
   qu'une classe n'est pas liée · **Worktree / branche** : aucun (journal sur `main`).
 
@@ -163,7 +163,7 @@ Contrôle : 11 + 11 + 5 + 4 + 12 + 6 + 6 + 11 + 5 + 12 + 3 + 7 + 5 + 7 + 6 = 111
 | 2   | Opérations sur les décimaux   | ✅ 20 (`6-operations-sur-les-decimaux.json`) | `series-6e-operations`       |
 | 3   | Cercle                        | ✅ 16 (`6-cercle.json`)                      | `series-6e-cercle`           |
 | 4   | Division                      | ✅ 13 (`6-division.json`)                    | `series-6e-division`         |
-| 5   | Fractions                     | à faire                                      | `series-6e-fractions`        |
+| 5   | Fractions                     | ✅ 21 (`6-fractions.json`)                   | `series-6e-fractions`        |
 | 6   | Angles                        | à faire                                      | `series-6e-angles`           |
 | 7   | Proportionnalité              | à faire                                      | `series-6e-proportionnalite` |
 | 8   | Fractions et pourcentages     | à faire                                      | `series-6e-pourcentages`     |
@@ -185,3 +185,4 @@ Une ligne par chapitre fait : prérequis retenus (CM1, CM2), niveaux antérieurs
 | 2. Opérations sur les décimaux | « Calculer avec les décimaux au CM2 » (2026-12-13) : somme avec retenues (ff3ee576), retirer des unités d'un rang (eca617ae), × 10, 100, 1 000 (819df2a9 ×2), multiplication posée décimal × entier (34bfa4b1), × 5 (0fad085e), multiples de 10 (4643ed4a) | soustraction posée de décimaux : seulement en CM1 (1ed5202f, 613817ea), aucun modèle de CM2                               |
 | 3. Cercle                      | « Le cercle au CM2 » (2026-12-13) : tracer un segment de longueur donnée (7d048525), tracer un cercle de rayon donné (2e15c33a), nommer rayon, diamètre, corde, arc et situer un point par rapport au cercle (f988f07a v0, v2)                             | rien de manquant relevé à l'inventaire                                                                                    |
 | 4. Division                    | « La division au CM1 et au CM2 » (2026-12-13) : partage exact, valeur et nombre de parts (e55366fc v1-2), partage avec un reste (b3771f79 v0), poser une division euclidienne (4b666c28), diviser par 4 (1f2d5097), moitié d'un décimal (3437286f)         | rien de manquant relevé ; divisions décimales posées de CM2 (d6415687, dfb52584) prises dans les Applications du chapitre |
+| 5. Fractions                   | « Les fractions au CM2 » (2026-12-14) : fraction coloriée d'une figure (46b9aa11 v0, v2), repérer un point par une fraction (de02429a v0), relations entre fractions usuelles (0d011693 v0, v3), forme décimale (dd7db98e)                                 | rien de manquant relevé ; les 4 modèles ont reçu leurs erreurs prévues dans le chantier                                   |
