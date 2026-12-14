@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR 8 (exercices) prête, ouverture de la PR._
+_Mis à jour le 2026-12-14, après #4045._
 
-- **État** : PR 1 à 7 mergées. PR 8 (exercices cités, publier = ouvrir) : code, tests, doc, revues faites (`security-auditor` et `code-reviewer` opus, aucun bloquant, importants corrigés), poussée pour PR.
-- **Prochaine action** : suivre la CI de la PR 8 et la merger (`pnpm pr:merger <n>`) ; puis type suivant (Python, séries, carnets, constructions, documents). Deux défauts d'avant à inscrire au registre (§ « PR 8 — revue de code »).
+- **État** : PR 1 à 8 mergées (fiches, Blocs, contrôles, exercices…). PR 8 (#4045) : exercices cités suivis dans « Mon travail », « L'ouvrir à la classe », raccourci « Ajouter au cahier de texte », publier dans un chapitre = ouvrir. Aucune migration.
+- **Prochaine action** : phase 0 du type suivant (Python, séries, carnets, constructions, documents) ; inscrire au registre des écarts les trois défauts d'avant notés § « PR 8 — revue de code » (deux raccourcis simultanés, doublon de `exercise_completions`, compteur « terminé » de la page « Donner »).
 - **En attente de David** : rien.
-- **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2`, séance du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; serveur de dev du worktree sur le port 5176 ; mono-professeur : l'« autre auteur » des tests est l'admin.
-- **Worktree / branche** : `../ubumaths-wt-mon-travail-exercices`, `feat/mon-travail-exercices`.
+- **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2`, séance du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; mono-professeur : l'« autre auteur » des tests est l'admin.
+- **Worktree / branche** : aucun (worktree de la PR 8 retiré).
 
 ## 1. Origine
 
