@@ -269,10 +269,11 @@ export async function openExerciseToClass(
 	if (existing?.is_active) return { ok: true, created: false };
 
 	if (existing) {
-		// Retirée un jour : on la rouvre (une seule affectation par classe, index unique)
+		// Retirée un jour : on la rouvre (une seule affectation par classe, index unique), sans sa
+		// vieille date ni ses notes : ouvrir à la classe, c'est sans date (Q35, revue PR 8)
 		const { data: updated, error } = await supabase
 			.from('exercise_assignments')
-			.update({ is_active: true })
+			.update({ is_active: true, optional_deadline: null, notes: null })
 			.eq('id', existing.id)
 			.select('id');
 		if (error || (updated ?? []).length === 0) {

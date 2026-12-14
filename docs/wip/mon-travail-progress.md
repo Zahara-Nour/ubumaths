@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR 8 (exercices) en cours, pas encore ouverte._
+_Mis à jour le 2026-12-14, PR 8 (exercices) prête, ouverture de la PR._
 
-- **État** : PR 1 à 7 mergées. PR 8 (exercices cités, publier = ouvrir) : phase 0 validée, code + tests + doc commités sur la branche, à jour avec `origin/main`, rendu vu à l'écran (§ « PR 8 — fait »). `security-auditor` : aucun bloquant, finding 1 corrigé (§ « PR 8 — audit »). `code-reviewer` (opus) lancé, résultat pas encore lu.
-- **Prochaine action** : relancer `code-reviewer` (opus) sur `git diff origin/main...HEAD -- src tests` (son résultat se perd au `/clear`), corriger, puis pousser et ouvrir la PR, `pnpm pr:merger <n>`. Ensuite : type suivant (Python, séries, carnets, constructions, documents).
+- **État** : PR 1 à 7 mergées. PR 8 (exercices cités, publier = ouvrir) : code, tests, doc, revues faites (`security-auditor` et `code-reviewer` opus, aucun bloquant, importants corrigés), poussée pour PR.
+- **Prochaine action** : suivre la CI de la PR 8 et la merger (`pnpm pr:merger <n>`) ; puis type suivant (Python, séries, carnets, constructions, documents). Deux défauts d'avant à inscrire au registre (§ « PR 8 — revue de code »).
 - **En attente de David** : rien.
 - **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2`, séance du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; serveur de dev du worktree sur le port 5176 ; mono-professeur : l'« autre auteur » des tests est l'admin.
 - **Worktree / branche** : `../ubumaths-wt-mon-travail-exercices`, `feat/mon-travail-exercices`.
@@ -432,3 +432,10 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 - **Aucun bloquant ; question d'accès respectée** (élèves actifs : exercices du prof ouverts par une ligne ou un chapitre ; prof : un nombre par ligne ; personne d'autre ; personne ne perd d'accès). Exercice privé d'un autre : la garde serveur refuse (404) et une affectation posée hors auteur n'ouvre rien (`student_has_exercise_access`). `ilike` sur un UUID validé : pas d'injection. Même 404 pour privé et inexistant.
 - **Corrigé — 1** : affectation de la classe posée par un autre compte (admin), invisible au prof : l'insertion butait sur l'index unique et répondait « ouvert » à tort. Sur 23505, `openExerciseToClass` relit l'affectation active ; invisible → 500. Test d'intégration ajouté (20/20).
 - **Notés, voulus** : dépublier ne ferme rien (Q37) ; publier une ligne d'un chapitre non visible ouvre déjà l'exercice (comme les Blocs) ; les affectations de classe ne font plus de carte, l'accès reste (prod : 0 affectation).
+
+### PR 8 — revue de code (2026-12-14, `code-reviewer` opus)
+
+- Aucun bloquant. **Corrigé — important** : rouvrir une affectation de classe désactivée gardait sa vieille date et ses notes (contraire à Q35) ; la réactivation les remet à vide. Décor du test à la forme réelle (date passée + notes), rouge sans le correctif, vert avec.
+- **Corrigés — mineurs** : publier refusé (exercice privé d'un autre, classe inactive) dit le motif ; test de carte « ligne mixte » cite bien deux exercices.
+- **Notés sans action** : un appel `student_has_exercise_access` par exercice cité (N allers-retours, même repli que les Blocs) ; retour arrière du raccourci non testé (comme les Blocs).
+- **Défauts d'avant, à inscrire au registre des écarts** : (a) deux raccourcis simultanés sur la même séance : `writeList` réécrit la liste lue avant, la ligne du premier disparaît (code commun fiches / Blocs / contrôles / exercices) ; (b) `exercise_completions` sans unicité `(exercise_id, student_id)` et `markExerciseAsComplete` lit puis insère : un doublon né d'une course ferait échouer les marquages suivants (`maybeSingle`) ; (c) le compteur « terminé » de la page « Donner » (cf. « PR 8 — fait »).

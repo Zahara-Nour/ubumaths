@@ -389,12 +389,15 @@ describe('HomeworkItemCard — exercices cités (mon-travail PR 8)', () => {
 		await render(HomeworkItemCard, {
 			props: {
 				item: makeItem({
-					content: `${cite} questions 1 et 2`,
+					content: `${cite} et [[exercise:bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb|Fractions 3]] questions 1 et 2`,
 					homeworkAutomatic: false,
 					citedExercises: {
 						automatic: false,
-						links: { [EXERCICE]: `/dashboard/student/exercises/${EXERCICE}` },
-						notOpen: false,
+						links: {
+							[EXERCICE]: `/dashboard/student/exercises/${EXERCICE}`,
+							'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb': null
+						},
+						notOpen: true,
 						done: 1,
 						total: 2
 					}

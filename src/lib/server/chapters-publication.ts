@@ -119,9 +119,13 @@ async function openChapterExerciseRow(
 		chapitre.class_id,
 		ligne.exercise_id
 	);
-	return result.ok
-		? { error: null }
-		: { error: new ChapterExerciseOpenError(EXERCISE_OPEN_ON_PUBLISH_ERROR) };
+	if (result.ok) return { error: null };
+	// Exercice privé d'un autre, classe inactive : le motif ; une panne : un mot (revue PR 8)
+	return {
+		error: new ChapterExerciseOpenError(
+			result.status === 404 ? result.error : EXERCISE_OPEN_ON_PUBLISH_ERROR
+		)
+	};
 }
 
 /**

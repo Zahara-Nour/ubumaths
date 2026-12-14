@@ -414,7 +414,13 @@ describe('Prof : compte et état dans l’éditeur', () => {
 
 	it('affectation de la classe désactivée : rouverte, pas doublée', async () => {
 		const exo = await nouvelExercice();
-		await ouvrirALaClasse(exo, false);
+		// La forme réelle : posée avec une date et des notes (ancien onglet « Classes »), puis retirée
+		await sql(
+			`insert into public.exercise_assignments
+			   (exercise_id, assigned_to_type, class_id, assigned_by, is_active, optional_deadline, notes)
+			 values ($1, 'class', $2, $3, false, now() - interval '20 days', 'Ancienne consigne')`,
+			[exo, classeId, profId]
+		);
 
 		expect(await openExerciseToClass(prof as never, profId, classeId, exo)).toEqual({
 			ok: true,
