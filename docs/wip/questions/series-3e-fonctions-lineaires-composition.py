@@ -66,10 +66,10 @@ S = [
   note="7 de l'existant + 2 neufs → 9 questions ; Thalès et pourcentages (avec et sans coefficient, en contexte)."),
 ]
 
-# Préparation (section « Préparation » du modèle de chapitre ; niveauxPreparation : ["4", "5"]).
+# Préparation (section « Préparation » du modèle de chapitre ; niveauxPreparation : ["4", "5", "6"]).
 PREPARATION = [
- dict(titre="Reconnaître et utiliser la proportionnalité", m=[('570a6e6b', 1), ('ae7a332e', 1), ('44a3062b', 2, [0, 1, 2, 3, 5]), ('40a9edf0', 1, [0])],
-  note="5 questions de 5e et 4e : proportionnalité par les quotients, coefficient d'un tableau, quatrième proportionnelle, la droite par l'origine parmi quatre."),
+ dict(titre="Reconnaître et utiliser la proportionnalité", m=[('73f8782c', 1), ('5465dec6', 1), ('570a6e6b', 1), ('ae7a332e', 1), ('44a3062b', 2, [0, 1, 2, 3, 5]), ('40a9edf0', 1, [0])],
+  note="2 cartes de Cours de 6e (reconnaître une situation de proportionnalité, le tableau de proportionnalité ; ajoutées le 2026-12-14, validé par David), puis 5 questions de 5e et 4e : proportionnalité par les quotients, coefficient d'un tableau, quatrième proportionnelle, la droite par l'origine parmi quatre."),
  dict(titre="Pourcentages", m=[('4f599434', 1, [1]), ('ef08a256', 1), ('d727be44', 1, [0, 1])],
   note="3 questions de 5e et 4e : t % d'une quantité, une réduction de 10, 25 ou 50 %, le coefficient qui fait passer d'un prix à l'autre."),
 ]
@@ -148,7 +148,7 @@ if __name__ == '__main__':
         o.append("<tr>" + "".join(f"<td>{c}</td>" for c in [
             html.escape(s['p']), html.escape(s['g'] or '—'), html.escape(s['r']), s['t'], mods(s['m']) or '—',
             "<ul>" + "".join(li(x) for x in ecr) + "</ul>" if ecr else '—', html.escape(s['note'])]) + "</tr>")
-    o.append("</table><h3>Préparation (niveaux 4 et 5)</h3><ul>")
+    o.append("</table><h3>Préparation (niveaux 4, 5 et 6)</h3><ul>")
     for p in PREPARATION:
         o.append(f"<li><b>{html.escape(p['titre'])}</b> : {mods(p['m'])} — {html.escape(p['note'])}</li>")
     o.append("</ul><h3>Publiés à compléter (erreurs prévues)</h3><ul>")

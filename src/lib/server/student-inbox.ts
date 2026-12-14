@@ -37,6 +37,7 @@ import {
 import { readStudentHomeworkBlocks } from '#lib/server/journal-homework-blockly.ts';
 import { readStudentHomeworkAssessments } from '#lib/server/journal-homework-assessments.ts';
 import { readStudentHomeworkExercises } from '#lib/server/journal-homework-exercises.ts';
+import { readStudentHomeworkConstructions } from '#lib/server/journal-homework-constructions.ts';
 import { readStudentHomeworkPython } from '#lib/server/journal-homework-python.ts';
 import { readStudentHomeworkSeries } from '#lib/server/journal-homework-series.ts';
 
@@ -911,28 +912,31 @@ async function fetchHomeworkItems(
 	}
 	if (rows.length === 0) return [];
 
-	const [hide, cited, blocks, assessments, exercises, python, series] = await Promise.all([
-		assessmentMaskFor(
-			supabase,
-			rows.map((row) => row.content)
-		),
-		// Fiches citées : où elles mènent, et leur avancement (ADR 0053, PR 2)
-		readStudentHomeworkWorksheets(
-			supabase,
-			userId,
-			rows.map((row) => row.homeworkId)
-		),
-		// Exercices Blocs cités : ouverts ou non, réussis ou non (mon-travail PR 4)
-		readStudentHomeworkBlocks(supabase, userId, rows),
-		// Contrôles cités : donnés ou non, faits ou non (mon-travail PR 6)
-		readStudentHomeworkAssessments(supabase, userId, rows),
-		// Exercices cités : ouverts ou non, complétés ou non (mon-travail PR 8)
-		readStudentHomeworkExercises(supabase, userId, rows),
-		// Exercices Python cités : ouverts ou non, réussis ou non (mon-travail PR 9)
-		readStudentHomeworkPython(supabase, userId, rows),
-		// Séries citées : modèles réussis depuis la séance (mon-travail PR 10)
-		readStudentHomeworkSeries(supabase, userId, rows)
-	]);
+	const [hide, cited, blocks, assessments, exercises, python, series, constructions] =
+		await Promise.all([
+			assessmentMaskFor(
+				supabase,
+				rows.map((row) => row.content)
+			),
+			// Fiches citées : où elles mènent, et leur avancement (ADR 0053, PR 2)
+			readStudentHomeworkWorksheets(
+				supabase,
+				userId,
+				rows.map((row) => row.homeworkId)
+			),
+			// Exercices Blocs cités : ouverts ou non, réussis ou non (mon-travail PR 4)
+			readStudentHomeworkBlocks(supabase, userId, rows),
+			// Contrôles cités : donnés ou non, faits ou non (mon-travail PR 6)
+			readStudentHomeworkAssessments(supabase, userId, rows),
+			// Exercices cités : ouverts ou non, complétés ou non (mon-travail PR 8)
+			readStudentHomeworkExercises(supabase, userId, rows),
+			// Exercices Python cités : ouverts ou non, réussis ou non (mon-travail PR 9)
+			readStudentHomeworkPython(supabase, userId, rows),
+			// Séries citées : modèles réussis depuis la séance (mon-travail PR 10)
+			readStudentHomeworkSeries(supabase, userId, rows),
+			// Constructions citées : publiées ou non, sans suivi, la coche reste (mon-travail PR 11)
+			readStudentHomeworkConstructions(supabase, rows)
+		]);
 
 	return rows.flatMap((row) => {
 		const content = contentForReader(row.content, hide);
@@ -943,6 +947,7 @@ async function fetchHomeworkItems(
 		const citedPlain = exercises.get(row.homeworkId);
 		const citedPy = python.get(row.homeworkId);
 		const seriesPart = series.get(row.homeworkId);
+		const citedBuilds = constructions.get(row.homeworkId);
 		// Ligne qui ne fait que citer des fiches et des exercices Blocs : « fait »
 		// quand tous le sont, la coche de l'élève ne compte pas (point 4 ; PR 4,
 		// point 2). Sinon, sa coche.
@@ -1042,6 +1047,9 @@ async function fetchHomeworkItems(
 								total: seriesPart.total
 							}
 						}
+					: {}),
+				...(citedBuilds
+					? { citedConstructions: { links: citedBuilds.links, notOpen: citedBuilds.notOpen } }
 					: {}),
 				homeworkAutomatic: automatic,
 				source: 'homework' satisfies WorkSource,

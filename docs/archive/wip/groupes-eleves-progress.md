@@ -10,7 +10,7 @@ _Chantier CLOS le 2026-12-11, après #3873._
 
 ## 1. Origine
 
-Le 2026-12-11, chantier `mon-travail` (journal `docs/wip/mon-travail-progress.md`, § 5 « Remise à plat ») : David veut **une seule distribution pour une fiche différenciée**. Aujourd'hui une distribution = une version + une déclinaison, pour des classes ou des élèves nommés ; plusieurs distributions sont donc nécessaires (et autant de pages « Progression »). Les groupes d'élèves étaient renvoyés à « un autre chantier » (D3, `docs/archive/wip/versions-fiches-progress.md`, 2026-12-03).
+Le 2026-12-11, chantier `mon-travail` (journal `docs/archive/wip/mon-travail-progress.md`, § 5 « Remise à plat ») : David veut **une seule distribution pour une fiche différenciée**. Aujourd'hui une distribution = une version + une déclinaison, pour des classes ou des élèves nommés ; plusieurs distributions sont donc nécessaires (et autant de pages « Progression »). Les groupes d'élèves étaient renvoyés à « un autre chantier » (D3, `docs/archive/wip/versions-fiches-progress.md`, 2026-12-03).
 
 Avec l'option A de `mon-travail` (le lien d'une fiche citée pointe vers une distribution), le lien n'est juste pour tous que si la distribution porte les groupes.
 

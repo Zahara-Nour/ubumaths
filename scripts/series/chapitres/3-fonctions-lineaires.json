@@ -1,0 +1,589 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Modéliser la proportionnalité : les fonctions linéaires",
+		"id": "71427326-b72f-4693-9f11-c5a1740d8049"
+	},
+	"grade": "3",
+	"niveauxAcceptes": ["4"],
+	"niveauxPreparation": ["4", "5", "6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "6d2defcd-50e8-449a-aafe-a8076a9d99b2",
+			"title": "3e · Définition et image · Cours",
+			"series_type": "course",
+			"notion": "fonction linéaire",
+			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
+			"group_name": "Définition et image",
+			"part_name": "Fonctions linéaires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fonction linéaire",
+					"templateId": "43430df7-8af6-4ef3-b414-af6b541382ac",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fonctions linéaires",
+					"templateId": "e80c3182-accb-4459-9210-7ff4a9f41a3c",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ee1577a7-f91d-4a91-9ddd-23af6b2108e7",
+			"title": "3e · Définition et image · Applications",
+			"series_type": "applications",
+			"notion": "fonction linéaire",
+			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
+			"group_name": "Définition et image",
+			"part_name": "Fonctions linéaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître une fonction linéaire",
+					"templateId": "0612be84-01ce-42a3-aa33-2e2051502450",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Calculer une image par une fonction linéaire",
+					"templateId": "81dda1bd-cd4f-4055-9427-072d8f7f513c",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "68b2e9db-94e1-46c4-84d8-0f71beb7be0f",
+			"title": "3e · Coefficient et proportionnalité · Méthodes",
+			"series_type": "methods",
+			"notion": "fonction linéaire",
+			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
+			"group_name": "Coefficient et proportionnalité",
+			"part_name": "Fonctions linéaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver le coefficient d'une fonction linéaire",
+					"templateId": "65774413-4d91-4b33-8d36-6cecf7e985a3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : antécédent par une fonction linéaire",
+					"templateId": "f1d532d5-d40f-4a59-8b74-57097035db53",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4bfe19cf-6e52-4913-aee8-12e341a4bcb4",
+			"title": "3e · Coefficient et proportionnalité · Applications",
+			"series_type": "applications",
+			"notion": "fonction linéaire",
+			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
+			"group_name": "Coefficient et proportionnalité",
+			"part_name": "Fonctions linéaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Fonction linéaire et proportionnalité",
+					"templateId": "45247528-23f3-44cc-860e-afe643abaf2b",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [0, 1, 4, 5, 6]
+				}
+			]
+		},
+		{
+			"id": "94a85b0c-234c-4162-a4c8-8dd558cc91df",
+			"title": "3e · Coefficient et proportionnalité · Problèmes",
+			"series_type": "problems",
+			"notion": "fonction linéaire",
+			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
+			"group_name": "Coefficient et proportionnalité",
+			"part_name": "Fonctions linéaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Fonction linéaire et proportionnalité",
+					"templateId": "45247528-23f3-44cc-860e-afe643abaf2b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Problème : une grandeur proportionnelle, image et antécédent",
+					"templateId": "5f535e68-105c-4eae-bfa9-cc766217e8f4",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "80eb2f09-8847-41de-bf44-9c50b0367315",
+			"title": "3e · Représentation graphique · Cours",
+			"series_type": "course",
+			"notion": "fonction linéaire",
+			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
+			"group_name": "Représentation graphique",
+			"part_name": "Fonctions linéaires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur la droite d'une fonction linéaire",
+					"templateId": "3e820908-5055-4220-be10-67ea70f73338",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ae938694-61e7-4576-93e7-64413049f304",
+			"title": "3e · Représentation graphique · Méthodes",
+			"series_type": "methods",
+			"notion": "fonction linéaire",
+			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
+			"group_name": "Représentation graphique",
+			"part_name": "Fonctions linéaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quels points pour tracer la droite d'une fonction linéaire ?",
+					"templateId": "98c4172a-db95-45ae-84fd-fa7568119fab",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre graphiquement avec une fonction linéaire",
+					"templateId": "f63c8200-9b91-40b6-9ec9-d365c3d4dd73",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "711672a9-090e-4a29-8568-d21057ea5788",
+			"title": "3e · Représentation graphique · Applications",
+			"series_type": "applications",
+			"notion": "fonction linéaire",
+			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
+			"group_name": "Représentation graphique",
+			"part_name": "Fonctions linéaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître une fonction linéaire",
+					"templateId": "0612be84-01ce-42a3-aa33-2e2051502450",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Résoudre f(x) = k sur un graphique",
+					"templateId": "eb04ebf7-8476-4c01-8e6b-25fc488a1acb",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre f(x) ⩽ k sur un graphique",
+					"templateId": "77500c81-ffb6-4404-a096-89476d219565",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer la droite d'une fonction linéaire",
+					"templateId": "aa186981-fe41-4e3d-84a9-b578c71ec350",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire le coefficient d'une fonction linéaire sur sa droite",
+					"templateId": "10d707b8-186c-4d0f-80f3-d42504c48444",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4559a73d-1a0d-41eb-9cf4-9d6db33b608c",
+			"title": "3e · Fonctions linéaires · Bilan",
+			"series_type": "review",
+			"notion": "fonction linéaire",
+			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
+			"group_name": null,
+			"part_name": "Fonctions linéaires",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Reconnaître une fonction linéaire",
+					"templateId": "0612be84-01ce-42a3-aa33-2e2051502450",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Calculer une image par une fonction linéaire",
+					"templateId": "81dda1bd-cd4f-4055-9427-072d8f7f513c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Fonction linéaire et proportionnalité",
+					"templateId": "45247528-23f3-44cc-860e-afe643abaf2b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 4, 5, 6]
+				},
+				{
+					"modele": "Résoudre f(x) = k sur un graphique",
+					"templateId": "eb04ebf7-8476-4c01-8e6b-25fc488a1acb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre f(x) ⩽ k sur un graphique",
+					"templateId": "77500c81-ffb6-4404-a096-89476d219565",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fonctions linéaires",
+					"templateId": "e80c3182-accb-4459-9210-7ff4a9f41a3c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver le coefficient d'une fonction linéaire",
+					"templateId": "65774413-4d91-4b33-8d36-6cecf7e985a3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : antécédent par une fonction linéaire",
+					"templateId": "f1d532d5-d40f-4a59-8b74-57097035db53",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une grandeur proportionnelle, image et antécédent",
+					"templateId": "5f535e68-105c-4eae-bfa9-cc766217e8f4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la droite d'une fonction linéaire",
+					"templateId": "3e820908-5055-4220-be10-67ea70f73338",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quels points pour tracer la droite d'une fonction linéaire ?",
+					"templateId": "98c4172a-db95-45ae-84fd-fa7568119fab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre graphiquement avec une fonction linéaire",
+					"templateId": "f63c8200-9b91-40b6-9ec9-d365c3d4dd73",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tracer la droite d'une fonction linéaire",
+					"templateId": "aa186981-fe41-4e3d-84a9-b578c71ec350",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire le coefficient d'une fonction linéaire sur sa droite",
+					"templateId": "10d707b8-186c-4d0f-80f3-d42504c48444",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f8e3ea11-ea8b-4a54-891c-7039961634ed",
+			"title": "3e · Fonctions linéaires · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "fonction linéaire",
+			"notion_node_id": "144df13a-2426-4590-a64f-d2d75bedf097",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Fonctions linéaires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : la méthode de fausse position",
+					"templateId": "cd5c813a-dc5d-4bf6-8dec-79a07efa9d9a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a856a397-b403-4ee5-aae1-2b21b3b3fe7a",
+			"title": "3e · Proportionnalité et Thalès · Applications",
+			"series_type": "applications",
+			"notion": "caractérisation",
+			"notion_node_id": "026bc8f6-abd3-42fb-87e8-43eac50c6ca4",
+			"group_name": "Proportionnalité et Thalès",
+			"part_name": "Proportionnalité et pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Proportionnalité, graphique et Thalès",
+					"templateId": "19889310-745e-4dba-b236-38b3f813e71d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "14bb5a8b-0819-4504-a51b-5748f5db2b9b",
+			"title": "3e · Pourcentages · Cours",
+			"series_type": "course",
+			"notion": "variations en pourcentage",
+			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"group_name": "Pourcentages",
+			"part_name": "Proportionnalité et pourcentages",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : augmenter ou diminuer de t %",
+					"templateId": "e15a2da1-8761-49c5-b84d-464bb0c05f9a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le coefficient multiplicateur",
+					"templateId": "d727be44-bd71-4697-ba1e-c56167b8ac63",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le coefficient multiplicateur (3e)",
+					"templateId": "2338ae38-8e47-46c9-9412-a1cf50e4bdcf",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "eb9197cf-70e6-4a4b-8ff1-855a6d044adb",
+			"title": "3e · Pourcentages · Méthodes",
+			"series_type": "methods",
+			"notion": "variations en pourcentage",
+			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"group_name": "Pourcentages",
+			"part_name": "Proportionnalité et pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : évolution en pourcentage, quel calcul ? (3e)",
+					"templateId": "ea1ada2e-a1b9-4112-97b3-5ab4bb10cfdf",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fbad8882-49b5-4aa3-ad84-aa88ea3fefa8",
+			"title": "3e · Pourcentages · Applications",
+			"series_type": "applications",
+			"notion": "variations en pourcentage",
+			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"group_name": "Pourcentages",
+			"part_name": "Proportionnalité et pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Augmentation",
+					"templateId": "290dcf6f-02ee-4c2b-a38f-fa4e860e601c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Diminution",
+					"templateId": "24f7a007-bb6a-42a4-b1b0-de257308b375",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Augmentation et coefficient multiplicateur",
+					"templateId": "ccb51039-cf8d-4edf-8d8e-9288e8fa11e2",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Diminution et coefficient multiplicateur",
+					"templateId": "76f5f143-14c0-4181-8e8c-525aa4f99292",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"id": "50cfce1e-a2e1-4d41-a72e-877d0bc40752",
+			"title": "3e · Pourcentages · Problèmes",
+			"series_type": "problems",
+			"notion": "variations en pourcentage",
+			"notion_node_id": "4eb20dcf-a706-4d5b-a639-45816d694ef2",
+			"group_name": "Pourcentages",
+			"part_name": "Proportionnalité et pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Augmentation et coefficient multiplicateur",
+					"templateId": "ccb51039-cf8d-4edf-8d8e-9288e8fa11e2",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [3, 4]
+				},
+				{
+					"modele": "Diminution et coefficient multiplicateur",
+					"templateId": "76f5f143-14c0-4181-8e8c-525aa4f99292",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [3, 4]
+				}
+			]
+		},
+		{
+			"id": "ab5d512b-f921-4603-b6da-017a17538c4f",
+			"title": "3e · Proportionnalité et pourcentages · Bilan",
+			"series_type": "review",
+			"notion": "Proportionnalité",
+			"notion_node_id": "57453fce-aabe-4909-be20-5ed46a437d0e",
+			"group_name": null,
+			"part_name": "Proportionnalité et pourcentages",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Proportionnalité, graphique et Thalès",
+					"templateId": "19889310-745e-4dba-b236-38b3f813e71d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Augmentation",
+					"templateId": "290dcf6f-02ee-4c2b-a38f-fa4e860e601c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Diminution",
+					"templateId": "24f7a007-bb6a-42a4-b1b0-de257308b375",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Augmentation et coefficient multiplicateur",
+					"templateId": "ccb51039-cf8d-4edf-8d8e-9288e8fa11e2",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Diminution et coefficient multiplicateur",
+					"templateId": "76f5f143-14c0-4181-8e8c-525aa4f99292",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le coefficient multiplicateur (3e)",
+					"templateId": "2338ae38-8e47-46c9-9412-a1cf50e4bdcf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : évolution en pourcentage, quel calcul ? (3e)",
+					"templateId": "ea1ada2e-a1b9-4112-97b3-5ab4bb10cfdf",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3237eba2-1c8e-4880-a0c4-a1e0a2489e0e",
+			"title": "3e · Préparation · Reconnaître et utiliser la proportionnalité",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : reconnaître une situation de proportionnalité",
+					"templateId": "73f8782c-16ff-4252-9a31-fa1fe35a3f43",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : le tableau de proportionnalité",
+					"templateId": "5465dec6-d0a8-4b09-9a81-3d3ca3cd9905",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître la proportionnalité par les quotients",
+					"templateId": "570a6e6b-5a4c-448e-bbf2-0eff29c4e0ba",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer le coefficient de proportionnalité",
+					"templateId": "ae7a332e-c69a-4f4a-aa32-cb38c6b1ef42",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une quatrième proportionnelle",
+					"templateId": "44a3062b-4e55-44e8-b40d-ac7218b58cb7",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 5]
+				},
+				{
+					"modele": "Caractériser graphiquement la proportionnalité",
+					"templateId": "40a9edf0-b946-49c6-9246-478f99060806",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "e98a01d4-8279-4db7-a860-ec33a22b74c5",
+			"title": "3e · Préparation · Pourcentages",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Calculer avec des pourcentages",
+					"templateId": "4f599434-9927-4420-bf62-f8047ca65bec",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Utiliser un pourcentage : réduction",
+					"templateId": "ef08a256-64ee-49d4-aad7-d87a8a9d7d02",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le coefficient multiplicateur",
+					"templateId": "d727be44-bd71-4697-ba1e-c56167b8ac63",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		}
+	]
+}

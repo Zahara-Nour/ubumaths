@@ -1,0 +1,283 @@
+{
+	"id": "9a165e2a-e0e5-447a-9983-98cef0961d71",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > forme (v′∘u)×u′",
+		"point": "TCOMP-350"
+	},
+	"title": "Méthode : quelle forme reconnaître pour une primitive ?",
+	"description": "Reconnaître la forme sans calculer : 3x²e^(x³) → u′eᵘ, 2x(x² + 1) → 2uu′, 2x/(x² + 1) → u′/u, (x + 1)² → développer, x e^(x²) → u′eᵘ à un facteur ½ près",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche une primitive de $f(x)=3x^2e^{x^3}$ sur $\\mathbb{R}$.\n\nSans calculer, quelle forme reconnaît-on pour en trouver une primitive ?\n\n```choix\n- la forme $u'e^{u}$\n- la forme $2u'u$\n- la forme $\\dfrac{u'}{u}$\n- aucune de ces formes : on développe, puis on primitive terme à terme\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^3$, $u'(x)=3x^2$ : $f=u'e^{u}$, et une primitive est $e^{x^3}$.",
+					"Développer ne sert à rien ici : $e^{x^3}$ n'est pas un polynôme."
+				]
+			},
+			"hint": "Repère une fonction $u$ dont la dérivée $u'$ apparaît aussi dans l'expression."
+		},
+		{
+			"statement": "On cherche une primitive de $f(x)=2x(x^2+1)$ sur $\\mathbb{R}$.\n\nSans calculer, quelle forme reconnaît-on pour en trouver une primitive ?\n\n```choix\n- la forme $2u'u$, à un facteur près\n- la forme $u'e^{u}$\n- la forme $\\dfrac{u'}{u}$\n- aucune de ces formes : on développe, puis on primitive terme à terme\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^2+1$, $u'(x)=2x$ : $f=u'u=\\dfrac{1}{2}\\times2u'u$. Comme $(u^2)'=2u'u$, une primitive est $\\dfrac{1}{2}(x^2+1)^2$.",
+					"Développer marcherait aussi ($2x^3+2x$), mais reconnaître $u'u$ est la démarche visée."
+				]
+			},
+			"hint": "Repère une fonction $u$ dont la dérivée $u'$ apparaît aussi dans l'expression."
+		},
+		{
+			"statement": "On cherche une primitive de $f(x)=\\dfrac{2x}{x^2+1}$ sur $\\mathbb{R}$.\n\nSans calculer, quelle forme reconnaît-on pour en trouver une primitive ?\n\n```choix\n- la forme $\\dfrac{u'}{u}$\n- la forme $2u'u$\n- la forme $u'e^{u}$\n- aucune de ces formes : on développe, puis on primitive terme à terme\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^2+1>0$, $u'(x)=2x$ : $f=\\dfrac{u'}{u}$, et une primitive est $\\ln(x^2+1)$.",
+					"$u$ est au **dénominateur** : ce n'est pas $2u'u$."
+				]
+			},
+			"hint": "Repère une fonction $u$ dont la dérivée $u'$ apparaît aussi dans l'expression."
+		},
+		{
+			"statement": "On cherche une primitive de $f(x)=(x+1)^2$ sur $\\mathbb{R}$.\n\nSans calculer, quelle forme reconnaît-on pour en trouver une primitive ?\n\n```choix\n- aucune de ces formes : on développe, puis on primitive terme à terme\n- la forme $2u'u$\n- la forme $u'e^{u}$\n- la forme $\\dfrac{u'}{u}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=x^2+2x+1$ : une primitive est $\\dfrac{x^3}{3}+x^2+x$.",
+					"Le piège : $(x+1)^2$ est $u^2$, pas $2u'u$. $u^2$ est la **primitive** de $2u'u$, pas la fonction à primitiver."
+				]
+			},
+			"hint": "Repère une fonction $u$ dont la dérivée $u'$ apparaît aussi dans l'expression."
+		},
+		{
+			"statement": "On cherche une primitive de $f(x)=xe^{x^2}$ sur $\\mathbb{R}$.\n\nSans calculer, quelle forme reconnaît-on pour en trouver une primitive ?\n\n```choix\n- la forme $u'e^{u}$ à un facteur près : $f=\\dfrac{1}{2}\\times2xe^{x^2}$\n- la forme $u'e^{u}$ telle quelle : une primitive est $e^{x^2}$\n- la forme $2u'u$\n- aucune de ces formes : on développe, puis on primitive terme à terme\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^2$, $u'(x)=2x$ : $f=\\dfrac{1}{2}u'e^{u}$, et une primitive est $\\dfrac{1}{2}e^{x^2}$.",
+					"$e^{x^2}$ a pour dérivée $2xe^{x^2}$, le double de $f$ : il faut ajuster le facteur."
+				]
+			},
+			"hint": "Repère une fonction $u$ dont la dérivée $u'$ apparaît aussi dans l'expression."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "u′eᵘ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2uu′",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u′/u",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2uu′",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u′eᵘ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u′/u",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u′/u",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2uu′",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u′eᵘ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "développer",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 2uu′",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u′eᵘ",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u′/u",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u′eᵘ à un facteur près",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u′eᵘ telle quelle",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2uu′",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

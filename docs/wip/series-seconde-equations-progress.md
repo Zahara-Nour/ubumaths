@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, relecture validée._
+_Mis à jour le 2026-12-14, fichier des séries prêt._
 
-- **État** : 14 brouillons relus et validés par David ; simulation `publier-lot` verte (14 passent le contrôle) ·
-  **Prochaine action** : après la publication par David, le fichier des séries (worktree
-  `../ubumaths-wt-series-seconde-equations-fichier`) · **En attente de David** :
-  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/2-series-equations --publier` (dépôt principal) ·
-  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun.
+- **État** : 14 modèles publiés ; fichier des séries écrit (20 séries, 113 questions), simulation prod verte, essai local
+  vert · **Prochaine action** : après l'écriture par David, vérifier en prod (20 séries rattachées), commiter les ids,
+  PR, merge ; puis finir (journal d'année, Préparations des niveaux suivants, versement) · **En attente de David** :
+  `creer-series-chapitre --publier` sur le fichier du worktree (commande dans le dernier message) · **Pièges en cours** :
+  modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
+  `../ubumaths-wt-series-seconde-equations-fichier`, `feat/series-seconde-equations-fichier`.
 
 ---
 
@@ -173,3 +174,9 @@ pnpm tsx scripts/update-published-questions.ts --lot series-2de-equations --publ
   `series-6e-proportionnalite`, mergée entre-temps). Vérifié en prod : 14/14 rangés et tagués, 7560468d et 911fab6d sous
   « ax + b = c », 2-265. Relecture demandée à David.
 - 2026-12-14 : relecture des 14 brouillons validée par David ; simulation `publier-lot` : 14 passent le contrôle.
+- 2026-12-14 : 14 modèles publiés par David (`publier-lot --publier`, 14/14). Fichier des séries
+  `scripts/series/chapitres/2-equations-inequations.json` écrit par `docs/wip/questions/series-seconde-equations-fichier.py`
+  (20 séries dont 1 de Préparation, 113 questions). Simulation prod : 20 prêtes, 0 refus, 0 chapitre lié. Essai local
+  (modèle de chapitre local, chapitre d'essai dans « Seconde Locale », 14 neufs publiés en local) : 20 enregistrées,
+  rattachées, publiées ; relance : 0 écriture ; page prof (`pnpm voir --ordi`) : Préparation dans sa section, deux
+  parties, groupes, bilans, rien en « Non classé », 0 erreur de console.

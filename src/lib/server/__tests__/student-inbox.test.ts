@@ -1749,3 +1749,60 @@ describe('getStudentWorkInbox — contrôle cité par un travail à faire (mon-t
 		expect(item).toMatchObject({ status: 'todo', homeworkAutomatic: true, doneAt: null });
 	});
 });
+
+describe('getStudentWorkInbox — construction citée par un travail à faire (mon-travail PR 11)', () => {
+	const DAY = 24 * 60 * 60 * 1000;
+	const PUBLIEE = '22222222-2222-4222-8222-222222222222';
+	const BROUILLON = '33333333-3333-4333-8333-333333333333';
+	const dateOf = (offsetDays: number) =>
+		new Date(FIXED_NOW.getTime() + offsetDays * DAY).toISOString().slice(0, 10);
+
+	async function inboxWith(content: string) {
+		const mock = createMockSupabase();
+		queueEmptyBaseline(mock, [CLASS_A]);
+		mock.enqueueRpc('get_my_journal_homework', [
+			{
+				homework_id: 'hw-1',
+				entry_id: 'entry-1',
+				class_id: CLASS_A,
+				class_name: '3e A',
+				class_grade: '3',
+				entry_date: dateOf(-1),
+				entry_published: true,
+				content,
+				due_date: dateOf(3),
+				display_order: 0,
+				done_at: null
+			}
+		]);
+		// Seule la construction publiée est rendue par la fonction ouverte à l'élève
+		mock.enqueueRpc('get_public_constructions', [{ id: PUBLIEE, title: 'Médiatrice' }]);
+		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
+		const rpc = (mock.client as unknown as { rpc: { mock: { calls: unknown[][] } } }).rpc;
+		const constructionReads = rpc.mock.calls.filter(
+			([fn]) => fn === 'get_public_constructions'
+		).length;
+		return Object.assign(inbox, { constructionReads });
+	}
+
+	it('publiée : lien ; brouillon : titre inerte ; la ligne n’est pas automatique (la coche reste)', async () => {
+		const inbox = await inboxWith(
+			`[[construction:${PUBLIEE}|Médiatrice]] [[construction:${BROUILLON}|Brouillon]]`
+		);
+		expect(inbox.thisWeek[0]).toMatchObject({
+			source: 'homework',
+			homeworkAutomatic: false,
+			status: 'todo',
+			citedConstructions: {
+				notOpen: true,
+				links: { [PUBLIEE]: `/constructions/${PUBLIEE}`, [BROUILLON]: null }
+			}
+		});
+	});
+
+	it('une ligne sans construction ne lit pas les constructions', async () => {
+		const inbox = await inboxWith('Exercices 12 à 15 page 42');
+		expect(inbox.thisWeek[0].citedConstructions).toBeUndefined();
+		expect(inbox.constructionReads).toBe(0);
+	});
+});

@@ -1,0 +1,180 @@
+{
+	"id": "25638771-3557-4a38-b033-d86bf4cca814",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay",
+		"point": "TCOMP-253"
+	},
+	"title": "Cours : les solutions de y′ = ay",
+	"description": "Choix : forme générale C e^(ax), solutions de y′ = −2y, de 2y′ = y (a = ½)",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$a$ est un réel. Les solutions sur $\\mathbb{R}$ de l'équation différentielle $y'=ay$ sont les fonctions :\n\n```choix\n- $x\\mapsto Ce^{ax}$, où $C$ est un réel quelconque\n- $x\\mapsto e^{ax}$ seulement\n- $x\\mapsto e^{ax}+C$, où $C$ est un réel quelconque\n- $x\\mapsto Ce^{-ax}$, où $C$ est un réel quelconque\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions de $y'=ay$ sont les $x\\mapsto Ce^{ax}$, $C\\in\\mathbb{R}$.",
+					"$e^{ax}+C$ n'est pas solution si $C\\neq0$ : sa dérivée $ae^{ax}$ ne vaut pas $a\\left(e^{ax}+C\\right)$. La constante **multiplie**, elle ne s'ajoute pas."
+				]
+			},
+			"hint": "Mets d'abord l'équation sous la forme $y'=ay$ et lis $a$."
+		},
+		{
+			"statement": "Les solutions sur $\\mathbb{R}$ de l'équation différentielle $y'=-2y$ sont les fonctions :\n\n```choix\n- $x\\mapsto Ce^{-2x}$, $C\\in\\mathbb{R}$\n- $x\\mapsto Ce^{2x}$, $C\\in\\mathbb{R}$\n- $x\\mapsto e^{-2x}+C$, $C\\in\\mathbb{R}$\n- $x\\mapsto -2Ce^{x}$, $C\\in\\mathbb{R}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ici $a=-2$ : les solutions sont les $x\\mapsto Ce^{-2x}$.",
+					"$Ce^{2x}$ oublie le signe de $a$ ; $-2Ce^{x}$ met $a$ devant au lieu de le mettre dans l'exposant."
+				]
+			},
+			"hint": "Mets d'abord l'équation sous la forme $y'=ay$ et lis $a$."
+		},
+		{
+			"statement": "Les solutions sur $\\mathbb{R}$ de l'équation différentielle $2y'=y$ sont les fonctions :\n\n```choix\n- $x\\mapsto Ce^{\\frac{1}{2}x}$, $C\\in\\mathbb{R}$\n- $x\\mapsto Ce^{2x}$, $C\\in\\mathbb{R}$\n- $x\\mapsto Ce^{-\\frac{1}{2}x}$, $C\\in\\mathbb{R}$\n- $x\\mapsto\\dfrac{1}{2}Ce^{x}$, $C\\in\\mathbb{R}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par $2$ : $y'=\\dfrac{1}{2}y$, donc $a=\\dfrac{1}{2}$ et les solutions sont les $x\\mapsto Ce^{\\frac{1}{2}x}$.",
+					"$Ce^{2x}$ lit $a=2$ sans avoir isolé $y'$."
+				]
+			},
+			"hint": "Mets d'abord l'équation sous la forme $y'=ay$ et lis $a$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "C e^(ax)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : e^(ax) seule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : e^(ax) + C",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : C e^(−ax)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "C e^(−2x)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : C e^(2x)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : e^(−2x) + C",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −2C eˣ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "C e^(x/2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : C e^(2x)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : C e^(−x/2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ½ C eˣ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

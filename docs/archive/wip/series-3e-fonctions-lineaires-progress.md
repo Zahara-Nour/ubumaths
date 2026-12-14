@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4070._
+_Mis à jour le 2026-12-14, chantier clos._
 
-- **État** : 14 brouillons créés, rangés et tagués en prod (`db:migrate` passé) ; 15 publiés mis à jour ·
-  **Prochaine action** : après la relecture, `publier-lot` (simulation, puis `--publier` par David), puis fichier
-  des séries `scripts/series/chapitres/3-fonctions-lineaires.json` · **En attente de David** : relecture des 14
-  brouillons dans `/dev/modeles?noeud=3&statut=draft` (`27ac630c` « Relier une droite à sa fonction affine » est
-  d'un autre chantier) · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retirés au merge de #4070).
+- **État** : ✅ clos — 18 séries en prod (16 du bloc + 2 de Préparation), rattachées au modèle (0 chapitre de classe
+  lié), fichier `scripts/series/chapitres/3-fonctions-lineaires.json` (#4072) ; Préparations complétées (#4075) ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
+  branche** : aucun.
 
 ---
 
@@ -49,7 +48,7 @@ Sans erreur prévue sur les variations retenues (`pnpm question:specs --template
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-14)
 
-Données : [`questions/series-3e-fonctions-lineaires-composition.py`](questions/series-3e-fonctions-lineaires-composition.py)
+Données : [`questions/series-3e-fonctions-lineaires-composition.py`](../../wip/questions/series-3e-fonctions-lineaires-composition.py)
 (`--total` : 89 questions dans le bloc, plus 2 cartes ; 8 en Préparation).
 Page unique : https://claude.ai/artifact/AmraZcpA3QUfk3rpsfUU7H (découpage et composition en tête, puis les 17 modèles
 publiés retenus).
@@ -231,3 +230,14 @@ les specs ajoutées changent.
   demandée.
 - 2026-12-14 : relecture validée (« je valide ») ; `publier-lot` : simulation propre (14 passent le contrôle, aucune
   alerte de niveau de tag) ; publication demandée à David.
+- 2026-12-14 : 14 modèles publiés par David (14/14 relus). Fichier des séries généré
+  (`questions/series-3e-fonctions-lineaires-fichier.py`) : 18 séries, 99 questions (89 du bloc + 2 cartes + 8 de
+  Préparation). Simulation en prod : 18 prêtes. Essai local (vrai modèle de chapitre présent en local, chapitre
+  « Fonctions linéaires (essai) » de la classe JADE, 14 brouillons locaux publiés) : 18 enregistrées, rattachées,
+  publiées ; relance = 0 écriture ; page côté prof vue (`--ordi`), 0 erreur de console. Écrit en prod par David :
+  18 enregistrées, 18 rattachées ; vérifié en prod. #4072 mergée (un job navigateur annulé par le lanceur, relancé).
+- 2026-12-14 : Préparations complétées, validé par David (« oui ») : 2de « Pourcentages et coefficient multiplicateur
+  (4e, 3e) » ouverte par C4 et C5 ; 3e « Reconnaître et utiliser la proportionnalité » ouverte par 2 cartes de 6e
+  (`73f8782c`, `5465dec6`), `niveauxPreparation` + « 6 ». Écrit en prod par David (1 série complétée par fichier),
+  vérifié ; #4075. Composition et générateur mis à jour : le générateur redonne le fichier du dépôt (aux ids près), 101 questions.
+- 2026-12-14 : chantier clos, journal archivé.

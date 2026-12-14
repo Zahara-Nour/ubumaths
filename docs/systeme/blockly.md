@@ -16,8 +16,7 @@ verifie: 2026-12-13
 # Blockly — programmation par blocs
 
 > Écrite à partir du code (chantiers `blockly`, `tortue-variables`, `tortue-nombres`,
-> `blockly-playground`, journaux archivés dans `docs/archive/wip/` ; `blockly-suites`, journal
-> `docs/wip/blockly-suites-progress.md`). Revérifiée en entier le 2026-12-08 (`verifie:`).
+> `blockly-playground`, `blockly-suites`, journaux archivés dans `docs/archive/wip/`). Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 

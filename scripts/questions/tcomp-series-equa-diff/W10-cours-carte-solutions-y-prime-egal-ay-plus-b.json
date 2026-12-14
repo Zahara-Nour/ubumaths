@@ -1,0 +1,49 @@
+{
+	"id": "08c6f887-d584-4b75-b918-7e87eb944ec2",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TCOMP-248"
+	},
+	"title": "Carte : solutions de y′ = ay + b",
+	"description": "Carte de cours : solution constante −b/a, solutions C e^(ax) − b/a, une seule avec condition initiale, limite selon le signe de a, exemple y′ = −2y + 6",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les solutions de $y'=ay+b$ ($a\\neq0$) ? Quelle est la solution constante ? Que deviennent les solutions en $+\\infty$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$a$ et $b$ sont des réels, $a\\neq0$. L'équation $y'=ay+b$ a une **solution constante** : $0=ac+b$ donne $c=-\\dfrac{b}{a}$.",
+					"Ses solutions sur $\\mathbb{R}$ sont les fonctions $x\\mapsto Ce^{ax}-\\dfrac{b}{a}$, $C$ réel.",
+					"Avec une condition initiale $f(x_0)=y_0$, il y a **une seule** solution.",
+					"Si $a<0$, $e^{ax}$ tend vers $0$ en $+\\infty$ : toutes les solutions tendent vers la solution constante $-\\dfrac{b}{a}$. Si $a>0$ et $C\\neq0$, elles tendent vers $+\\infty$ ou $-\\infty$ selon le signe de $C$.",
+					"Exemple : $y'=-2y+6$ a pour solution constante $3$ ; ses solutions sont les $x\\mapsto Ce^{-2x}+3$, qui tendent toutes vers $3$."
+				]
+			},
+			"hint": "Cherche d'abord une solution constante."
+		},
+		{
+			"statement": "Quelles sont les solutions de $y'=-2y+6$ ? Vers quoi tendent-elles en $+\\infty$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$a$ et $b$ sont des réels, $a\\neq0$. L'équation $y'=ay+b$ a une **solution constante** : $0=ac+b$ donne $c=-\\dfrac{b}{a}$.",
+					"Ses solutions sur $\\mathbb{R}$ sont les fonctions $x\\mapsto Ce^{ax}-\\dfrac{b}{a}$, $C$ réel.",
+					"Avec une condition initiale $f(x_0)=y_0$, il y a **une seule** solution.",
+					"Si $a<0$, $e^{ax}$ tend vers $0$ en $+\\infty$ : toutes les solutions tendent vers la solution constante $-\\dfrac{b}{a}$. Si $a>0$ et $C\\neq0$, elles tendent vers $+\\infty$ ou $-\\infty$ selon le signe de $C$.",
+					"Exemple : $y'=-2y+6$ a pour solution constante $3$ ; ses solutions sont les $x\\mapsto Ce^{-2x}+3$, qui tendent toutes vers $3$."
+				]
+			},
+			"hint": "Une solution constante a une dérivée nulle."
+		}
+	],
+	"testSpecs": []
+}

@@ -539,3 +539,49 @@ describe('HomeworkItemCard — séries citées (mon-travail PR 10)', () => {
 		await expect.element(page.getByTestId('homework-series-progress')).not.toBeInTheDocument();
 	});
 });
+
+describe('HomeworkItemCard — constructions citées (mon-travail PR 11)', () => {
+	const CONSTRUCTION = 'abcdef12-3456-4789-8abc-def0123456cc';
+	const cite = `[[construction:${CONSTRUCTION}|Médiatrice au compas]]`;
+
+	it('construction publiée : lien vers la construction, la case reste', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					citedConstructions: {
+						links: { [CONSTRUCTION]: `/constructions/${CONSTRUCTION}` },
+						notOpen: false
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).toBeVisible();
+		await expect
+			.element(page.getByRole('link', { name: /Médiatrice au compas/ }))
+			.toHaveAttribute('href', `/constructions/${CONSTRUCTION}`);
+		await expect
+			.element(page.getByTestId('homework-construction-not-open'))
+			.not.toBeInTheDocument();
+	});
+
+	it('brouillon : sans lien, « Pas encore disponible », la case reste', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					citedConstructions: { links: { [CONSTRUCTION]: null }, notOpen: true }
+				})
+			}
+		});
+
+		await expect.element(page.getByTestId('homework-construction-not-open')).toBeVisible();
+		await expect.element(page.getByText('Pas encore disponible')).toBeVisible();
+		await expect.element(page.getByText('Médiatrice au compas')).toBeVisible();
+		await expect
+			.element(page.getByRole('link', { name: /Médiatrice au compas/ }))
+			.not.toBeInTheDocument();
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).toBeVisible();
+	});
+});

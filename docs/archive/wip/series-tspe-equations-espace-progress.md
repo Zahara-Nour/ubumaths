@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition validés, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, après #4077. Chantier clos, journal archivé._
 
-- **État** : découpage et composition validés (« oui » de David) ; phase 0 du lot proposée (validation 3) ·
-  **Prochaine action** : au « oui », worktree `../ubumaths-wt-series-tspe-equations-espace`, générateur des 13 neufs
-  - erreurs prévues des 20 publiés, `question:specs`, essai local · **En attente de David** : « oui » sur la phase 0 ·
-    **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; page à cocher : bloc ranger de `0dacdcc5` non
-    dessiné (vérifier dans l'aperçu admin) · **Worktree / branche** : aucun.
+- **État** : 22 séries en prod, rattachées au modèle `fa1c9ed9` (0 chapitre lié) ; fichier avec ses ids mergé (#4077) ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
+  branche** : aucun (retiré par `pr:merger`).
 
 ---
 
@@ -50,7 +48,7 @@ représentation paramétrique ou une équation de sphère.
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-14)
 
-Données : [`questions/series-tspe-equations-espace-composition.py`](questions/series-tspe-equations-espace-composition.py)
+Données : [`questions/series-tspe-equations-espace-composition.py`](../../wip/questions/series-tspe-equations-espace-composition.py)
 (22 séries dont 2 de Préparation, 137 questions comptées par script). Page à cocher, une fiche par série :
 https://claude.ai/artifact/QLz5Ag5f6aytpraBMVBuBL (capacité `db`).
 
@@ -119,3 +117,74 @@ ne se prévoit (ou où toute candidate coïncide avec la réponse sur un tirage)
 
 Ensuite : brouillons créés en prod par David (`create-questions --publier`, chemin absolu du worktree), migration de
 rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&statut=draft`, publication par David.
+
+## Lot écrit (2026-12-14)
+
+- Phase 0 validée par David (« oui »). Worktree `../ubumaths-wt-series-tspe-equations-espace`, branche
+  `feat/series-tspe-equations-espace`.
+- Générateur `docs/wip/questions/series-tspe-equations-espace.py` → `scripts/questions/tspe-series-equations-espace/`
+  (13 neufs). `question:specs` 13/13 en code 0, specs vertes, tous les tirages réussis. `create-questions` en
+  simulation contre la prod : 13 à créer, 0 déjà en base. Essai en base locale (copie dans le scratchpad) : 13 créés ;
+  aperçus admin de N11, N12, N13 (`pnpm voir --compte admin --chrome`) : cube, droite (EC) et plan (BDG) teinté dessinés,
+  0 erreur de console.
+- **Écarts à la phase 0** :
+  - N9 renommé « Cours : vrai ou faux sur les intersections de droites et de plans » : le titre prévu existait déjà
+    (`88d8eb70`, ch. 4).
+  - N13 : données fixes (3 variations : A(2;0;0), B(0;3;0), C(0;0;6) ; A(1;0;0), B(0;2;0), C(0;0;2) ; A(4;0;0),
+    B(0;4;0), C(0;0;2)), vecteur normal **donné** (un vecteur normal n'est défini qu'à un facteur près : une case de
+    coordonnées serait ambiguë). Cases : constante d, paramètre t du projeté, distance OH. Erreurs : signe, coefficient
+    oublié, x/a + y/b + z/c = 1 (pour d) ; signe, somme des coordonnées au lieu de la somme des carrés, division
+    oubliée (pour t) ; OH², norme oubliée, OA (pour OH). Pas de figure : le bloc solide n'a pas de tétraèdre
+    trirectangle (`pyramide triangle` est régulière).
+  - N12 : les cases du vecteur EC⃗ ont 2 erreurs (sens inverse, sommet mal lu) ; t et K en ont 3.
+- **Erreurs prévues des publiés** (deux agents, générateurs `-erreurs-a.py` et `-erreurs-b.py` →
+  `scripts/questions/tspe-series-equations-espace-erreurs/`) : **72 erreurs sur 17 modèles**, une spec chacune ;
+  `question:specs` vert sur les 17 ; tirages parcourus (énumération complète, 300 000 tirages pour `0808e518`) :
+  aucune erreur égale à la bonne réponse. Contrôle par script (refait par moi) : seuls `expectedErrors` et des specs
+  en fin de `testSpecs` changent. Lot `equations-espace-erreurs-tspe` de `update-published-questions.ts`,
+  simulation : 17 cibles, preuves rouges sur le contenu actuel, aucun arrêt.
+  - **Sans erreur sûre** (l'avertissement reste ; raisons dans l'en-tête des générateurs) : `35697e01` (M peut être
+    l'origine : réponse 0, toute erreur donne 0), `0027cea7` (coefficients nuls ou égaux à 1), `c22cea08` (candidates
+    colinéaires au vecteur normal sur un tirage). Cases partielles : coordonnée tirée nulle (33be404b, 0808e518,
+    95f04c3e, eae25eba, b9696ffd, 646b4cd3, d6eebe08, 34b03dee, 8767110f) ou rayon 1 (r² = r).
+
+## Brouillons en prod, migration, PR (2026-12-14)
+
+- David a créé les 13 brouillons en prod (`create-questions --publier`) : 13 créés, 0 mis à jour. Ids commités.
+- `update-published-questions --lot equations-espace-erreurs-tspe --publier` par David : 17 cibles, 17 modifiées,
+  relues conformes.
+- `migration-rangement.ts` : 13 « rangé », aucun refus → `20261214170219_questions_tspe_series_equations_espace_rangement_tags.sql`.
+  Test `migrations-rangement-tags.test.ts` rouge sans elle (4 échecs), vert avec. Question d'accès : personne ne lit
+  rien de neuf (brouillons). `security-auditor` : aucun finding (corps identique à la sœur du produit scalaire hors
+  données ; prod mesurée : 13 brouillons sans nœud ni tag).
+- PR #4074 : CI verte ; `pr:merger` arrêté par le diff > 20 000 lignes (HTTP 406), contrôles lus (aucun non-`pass`
+  hors « skipping »), `gh pr merge --merge` : MERGED ; worktree et branche retirés.
+- Prod (lecture) : dernière migration jouée `20261214121203` ; la nôtre seule en attente.
+- `db:migrate` par David : la nôtre seule appliquée. Vérifié en prod : 13 modèles, 13 rangés, 13 tagués, 13
+  brouillons ; ce sont les seuls brouillons de Tle spé.
+- Relecture des 13 brouillons : validée par David (« je valide », 2026-12-14). `publier-lot` en simulation : 13 passent.
+
+## Fichier des séries (2026-12-14)
+
+- Générateur `docs/wip/questions/series-tspe-equations-espace-fichier.py` → `scripts/series/chapitres/T_SPE-equations-espace.json` :
+  22 séries (20 du bloc, 2 de Préparation), **137 questions** (compte du générateur, égal à celui de la composition),
+  `niveauxPreparation: ["1_SPE", "2"]`. Question 2 non tranchée : série « Positions relatives · Applications » gardée
+  entière (11 questions).
+- Simulation en prod avant publication : 23 refus, tous « pas publié » (13 places des neufs + 10 dans le bilan de la
+  partie 2).
+- Essai local : le vrai modèle de chapitre `fa1c9ed9` existe en local (avec sa Préparation `2bc999d7`) ; chapitre
+  d'essai `b1a0b1a0-…-e1` dans la classe locale de Tle spé, lié au modèle, Préparation du chapitre reliée à celle du
+  modèle ; 13 neufs publiés en local (SQL). 22 enregistrées, 22 rattachées, 22 publiées ; relance : 0 écriture. Vu côté
+  prof (`pnpm voir --compte prof --ordi --chrome`) : Préparation (2 séries), deux parties, groupes, Pour aller plus loin
+  puis Bilan en fin de chaque partie, « Non classé » vide, 0 erreur de console.
+
+## Écriture en prod et clôture (2026-12-14)
+
+- `publier-lot --publier` (David) : 13/13 publiés. Simulation du fichier : 22 séries prêtes, 0 refus.
+- `creer-series-chapitre --publier` (David) : 22 enregistrées, 22 rattachées, 0 publication (0 chapitre lié).
+- Vérifié en prod (lecture seule) : 22 séries rattachées à `fa1c9ed9`, 20 typées avec notion et partie, 2 de
+  Préparation ; 0 chapitre lié.
+- Question 2 restée sans réponse : « Positions relatives et intersections · Applications » gardée entière (11 q.),
+  comme annoncé avant l'écriture.
+- Fichier avec ses ids : PR #4077. Journal d'année : ch. 10 coché, ligne « Préparations à revoir » remplie. Pas de
+  niveau suivant après la Terminale : aucune Préparation d'autre année à relire.
