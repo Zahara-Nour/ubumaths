@@ -153,6 +153,9 @@ lecteur donné, et rien de plus (le droit de lire reste aux gardes des routes et
   `exerciseLinks` fait de même pour les exercices cités (mon-travail PR 8 : `null` = pas encore
   ouvert à l'élève ; absent, la route de l'élève par défaut), et `pythonLinks` pour les exercices
   Python cités (mon-travail PR 9 : `null` = pas ouvert à l'élève ; absent, `/python-exercises/<id>`).
+  `constructionLinks` fait de même pour les constructions citées (mon-travail PR 11 : `null` =
+  brouillon ou effacée, référence inerte ; absent, `/constructions/<id>`) ; il passe par
+  `internal-link-context.ts` et `InternalLink.svelte`, comme les autres.
   Le contrôle (`assessment`, id de l'**évaluation**) n'a **aucune route élève propre** : ses pages portent l'id de
   l'assignation, que la référence ne connaît pas. Seul `assessmentLinks` (id en minuscules → adresse, ou `null` =
   pas encore donné) donne un lien à l'élève ; sans lui, texte inerte (le lien statique d'avant menait toujours à

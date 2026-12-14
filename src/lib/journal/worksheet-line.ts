@@ -30,6 +30,7 @@ const UNTITLED_BLOCKLY = 'Exercice Blocs';
 const UNTITLED_EXERCISE = 'Exercice';
 const UNTITLED_PYTHON_EXERCISE = 'Exercice Python';
 const UNTITLED_SERIES = 'Série';
+const UNTITLED_CONSTRUCTION = 'Construction';
 
 /** Libellé d'un contrôle sans titre. */
 const UNTITLED_ASSESSMENT = 'Contrôle';
@@ -128,6 +129,19 @@ export function seriesLineContent(
 	const label = (title ?? '').replace(LABEL_BREAKERS, ' ').replace(/\s+/g, ' ').trim();
 	return citationLine(
 		`[[series:${seriesId.toLowerCase()}|${label || UNTITLED_SERIES}]]`,
+		extraText
+	);
+}
+
+/** La ligne d'une construction (mon-travail PR 11) : sa référence, puis le texte en plus du prof. */
+export function constructionLineContent(
+	constructionId: string,
+	title: string | null | undefined,
+	extraText = ''
+): string {
+	const label = (title ?? '').replace(LABEL_BREAKERS, ' ').replace(/\s+/g, ' ').trim();
+	return citationLine(
+		`[[construction:${constructionId.toLowerCase()}|${label || UNTITLED_CONSTRUCTION}]]`,
 		extraText
 	);
 }

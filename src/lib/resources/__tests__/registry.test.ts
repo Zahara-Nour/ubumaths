@@ -239,6 +239,19 @@ describe('resolveResource', () => {
 		expect(vers()).toBe(`/python-exercises/${id}`);
 	});
 
+	it('une construction citée par un travail à faire : son lien, ou rien tant qu’elle n’est pas publiée (mon-travail PR 11)', () => {
+		const id = 'ABCDEF12-3456-4789-8abc-def012345678';
+		const vers = (constructionLinks?: Record<string, string | null>) =>
+			resolveResource('construction', id, { role: 'student', context: { constructionLinks } }).url;
+
+		expect(vers({ [id.toLowerCase()]: `/constructions/${id.toLowerCase()}` })).toBe(
+			`/constructions/${id.toLowerCase()}`
+		);
+		expect(vers({ [id.toLowerCase()]: null })).toBeNull();
+		expect(vers({})).toBe(`/constructions/${id}`);
+		expect(vers()).toBe(`/constructions/${id}`);
+	});
+
 	it('une série se lance par son lien, pour l’élève comme sans compte, sans jeton', () => {
 		// Décision 17 du chantier cahier-de-texte : d'où qu'elle vienne.
 		for (const role of ['student', 'public'] as const) {

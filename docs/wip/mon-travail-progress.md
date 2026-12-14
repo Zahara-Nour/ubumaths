@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4068._
+_Mis à jour le 2026-12-14, PR 11 ouverte (constructions)._
 
-- **État** : PR 1 à 10 mergées (fiches, Blocs, contrôles, exercices, exercices Python, séries). PR 10 (#4068) : séries citées suivies dans « Mon travail » (« fait » = chaque modèle réussi une fois depuis la séance, libellé « k / n modèles faits »), raccourci « Ajouter au cahier de texte » sur la page de sa série ; aucune migration.
-- **Prochaine action** : phase 0 du type suivant (carnets, constructions, documents).
-- **En attente de David** : avis sur le libellé « modèles faits » (au lieu de « réussis », pour ne pas contredire Mon cours).
-- **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2` ; exercice Python `e9e90000-…-0000000000f2` ; lignes de séries `e5e50000-…-0000000000a1` / `…a2` et réponses d'Élève 01 ; séances du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; mono-professeur : l'« autre auteur » des tests est l'admin ; série gardée dont un modèle serait retiré = jamais « faite » (non traité, sur cas réel).
-- **Worktree / branche** : aucun (worktree de la PR 10 retiré).
+- **État** : PR 1 à 10 mergées ; PR 11 (raccourci « Ajouter au cahier de texte » sur les constructions, lien ou « Pas encore disponible » dans « Mon travail », coche de l'élève) ouverte, revues faites. Carnets Python reportés (Q47) ; documents de l'assistant : rien.
+- **Prochaine action** : après le merge de la PR 11, reposer Q48 (citer les documents de chapitre — PDF, Drive — dans le cahier ?) ; selon la réponse, PR 12 ou clôture du chantier (versement dans `docs/systeme/`, journal archivé).
+- **En attente de David** : Q48.
+- **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2` ; exercice Python `e9e90000-…-0000000000f2` ; lignes de séries `e5e50000-…-0000000000a1` / `…a2` ; lignes de constructions `e6e60000-…-0000000000c1` (publiée) / `…c2` (brouillon) ; séances du 2026-12-14 de 1SPE 1) ; mono-professeur : l'« autre auteur » des tests est l'admin.
+- **Worktree / branche** : `ubumaths-wt-mon-travail-constructions` · `feat/mon-travail-constructions`.
 
 ## 1. Origine
 
@@ -528,3 +528,20 @@ Type choisi par Claude à la demande de David (« choisis pour moi ») : les sé
 3. **Documents de l'assistant** : rien (aucun, pas de page).
 
 **Questions** (message à David du 2026-12-14) : Q46 raccourci sur les constructions, ou clore les types ici ; Q47 carnets reportés ; Q48 citer les documents de chapitre (PDF) dans le cahier, sujet neuf ; libellé « modèles faits » (PR 10) toujours en attente.
+
+**Validé par David (2026-12-14, « je valide »)** : Q46 → A ; Q47 → carnets reportés ; libellé « k / n modèles faits » (PR 10) gardé. Q48 (citer les documents de chapitre) sans recommandation → **laissée de côté, à reposer** (rien ne change).
+
+### PR 11 (constructions) — comportements
+
+1. **Raccourci** « Ajouter au cahier de texte » sur `/constructions/<id>`, pour le prof (`canAuthor`), même dialogue que les autres types (classe, séance du jour, échéance, texte en plus, lignes qui citent déjà). Construction en **brouillon** : permis, le dialogue prévient « les élèves ne la verront qu'une fois publiée ».
+2. **« Mon travail »** : la ligne garde la **coche** de l'élève (construction non suivie : aucune trace de l'élève). Construction publiée → lien ; brouillon ou effacée → titre sans lien + « Pas encore disponible ».
+3. **Cahier du prof** : rien de neuf (compte des coches, comme une ligne en texte libre).
+4. **Question d'accès** : personne ne lit rien de neuf (l'élève passe par `get_public_construction`, qui ne rend que les publiées) ; aucune migration.
+
+### PR 11 — fait (2026-12-14)
+
+- **Code** : `journal-add-construction.ts` + API `add-construction` + `AddConstructionToJournalDialog` (bouton sur `/constructions/<id>` sous `canAuthor` ; brouillon → avertissement), `journal-homework-constructions.ts` (élève : `get_public_constructions`, une lecture), `homework-citations.ts` (`citedConstructions`, hors `TRACKED_KINDS`), `worksheet-line.ts` (`constructionLineContent`), `registry.ts` + contexte des liens (`constructionLinks`, passé aussi par `InternalLink`), `student-inbox.ts`, `HomeworkItemCard` (« Pas encore disponible »). Aucune migration.
+- **Tests** : unitaires (`homework-citations`, `worksheet-line`, `registry`, `student-inbox`, `HomeworkItemCard`) ; intégration `mon-travail-constructions` (8, RLS réelle).
+- **Rendu vu à l'écran** (`pnpm voir`, Chromium, décor ci-dessus) : « Mon travail » d'Élève 01 (publiée = lien + case ; brouillon = titre inerte + « Pas encore disponible » + case) ; page d'un brouillon côté prof (bouton aligné avec Modifier / Supprimer après retouche : il faisait passer « Supprimer » à la ligne). 0 erreur de console. Dialogue non ouvert à l'écran (module couvert par l'intégration).
+- **`security-auditor` (opus)** : aucun finding bloquant ; noté faible : ailleurs que dans « Mon travail », un brouillon cité garde un lien qui mène à une 404 (rien de révélé de plus que la ligne).
+- **`code-reviewer`** : aucun bloquant ni important. **Corrigés — mineurs** : le test « ne lit pas les constructions » vérifie l'absence d'appel ; test « classe d'un autre » renommé « classe inexistante » (mono-professeur) ; le brouillon vérifie le texte de la ligne écrite. **Notés** : repli en panne de lecture = lien générique (comme Python), réalignement prettier d'un tableau de `cours-et-chapitres.md`.

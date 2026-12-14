@@ -129,6 +129,19 @@ export function citedSeries(content: string | null | undefined): string[] {
 }
 
 /**
+ * Les constructions citées par le texte d'une ligne (id en minuscules), dans l'ordre, sans doublon.
+ * Une construction n'est PAS un contenu suivi (aucune trace de l'élève, mon-travail PR 11) : la
+ * ligne qui la cite garde la coche de l'élève.
+ */
+export function citedConstructions(content: string | null | undefined): string[] {
+	const ids = new Set<string>();
+	for (const reference of extractResourceReferences(content)) {
+		if (reference.kind === 'construction') ids.add(reference.id.toLowerCase());
+	}
+	return [...ids];
+}
+
+/**
  * La ligne ne fait-elle que citer des fiches, des exercices Blocs, des contrôles, des exercices,
  * des exercices Python et des séries ?
  *
