@@ -1,0 +1,230 @@
+{
+	"id": "a684cde0-c0d7-43a1-b3f7-e267171419e4",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-342"
+	},
+	"title": "Méthode : quelle expression du produit scalaire dans l'espace ?",
+	"description": "Choisir l'expression du produit scalaire selon les données : coordonnées, normes (polarisation), cube (Chasles), normes et angle (cosinus)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé de l'espace, on connaît les coordonnées de $\\vec{u}$ et de $\\vec{v}$. Quelle expression du produit scalaire choisir ? (On ne fait pas le calcul.)\n\n```choix\n- la formule $xx'+yy'+zz'$ avec les coordonnées.\n- une formule de polarisation, avec des normes : $\\dfrac{1}{2}\\left(\\|\\vec{u}+\\vec{v}\\|^2-\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2\\right)$.\n- la formule $\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$, avec l'angle.\n- la relation de Chasles, pour se ramener à des arêtes orthogonales ou parallèles.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coordonnées dans un repère orthonormé donnent directement $\\vec{u}\\cdot\\vec{v}=xx'+yy'+zz'$.",
+					"Les autres demandent des normes ou un angle que l'énoncé ne donne pas : il faudrait d'abord les calculer."
+				]
+			},
+			"hint": "Regarde ce que l'énoncé donne : des coordonnées, des normes, un angle, une figure ?"
+		},
+		{
+			"statement": "On connaît seulement $\\|\\vec{u}\\|$, $\\|\\vec{v}\\|$ et $\\|\\vec{u}+\\vec{v}\\|$. Quelle expression du produit scalaire choisir ? (On ne fait pas le calcul.)\n\n```choix\n- une formule de polarisation, avec des normes : $\\dfrac{1}{2}\\left(\\|\\vec{u}+\\vec{v}\\|^2-\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2\\right)$.\n- la formule $xx'+yy'+zz'$ avec les coordonnées.\n- la formule $\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$, avec l'angle.\n- la relation de Chasles, pour se ramener à des arêtes orthogonales ou parallèles.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Trois normes, dont celle de la somme : la polarisation $\\vec{u}\\cdot\\vec{v}=\\dfrac{1}{2}\\left(\\|\\vec{u}+\\vec{v}\\|^2-\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2\\right)$ s'applique telle quelle.",
+					"Il manque les coordonnées pour $xx'+yy'+zz'$, et l'angle pour le cosinus."
+				]
+			},
+			"hint": "Regarde ce que l'énoncé donne : des coordonnées, des normes, un angle, une figure ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $a$, sans repère. On veut calculer $\\overrightarrow{AB}\\cdot\\overrightarrow{AG}$. Quelle expression du produit scalaire choisir ? (On ne fait pas le calcul.)\n\n```choix\n- la relation de Chasles, pour se ramener à des arêtes orthogonales ou parallèles.\n- la formule $xx'+yy'+zz'$ avec les coordonnées.\n- une formule de polarisation, avec des normes : $\\dfrac{1}{2}\\left(\\|\\vec{u}+\\vec{v}\\|^2-\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2\\right)$.\n- la formule $\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$, avec l'angle.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit $\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CG}$ : $\\overrightarrow{AB}$ est orthogonal à $\\overrightarrow{BC}$ et à $\\overrightarrow{CG}$, il ne reste que $\\overrightarrow{AB}\\cdot\\overrightarrow{AB}=a^2$.",
+					"Sans repère, pas de coordonnées ; l'angle $\\widehat{BAG}$ n'est pas connu."
+				]
+			},
+			"hint": "Regarde ce que l'énoncé donne : des coordonnées, des normes, un angle, une figure ?"
+		},
+		{
+			"statement": "On connaît $\\|\\vec{u}\\|$, $\\|\\vec{v}\\|$ et une mesure $\\theta$ de l'angle entre $\\vec{u}$ et $\\vec{v}$. Quelle expression du produit scalaire choisir ? (On ne fait pas le calcul.)\n\n```choix\n- la formule $\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$, avec l'angle.\n- la formule $xx'+yy'+zz'$ avec les coordonnées.\n- une formule de polarisation, avec des normes : $\\dfrac{1}{2}\\left(\\|\\vec{u}+\\vec{v}\\|^2-\\|\\vec{u}\\|^2-\\|\\vec{v}\\|^2\\right)$.\n- la relation de Chasles, pour se ramener à des arêtes orthogonales ou parallèles.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux normes et l'angle : $\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$.",
+					"Il manque les coordonnées pour $xx'+yy'+zz'$, et la norme d'une somme pour la polarisation."
+				]
+			},
+			"hint": "Regarde ce que l'énoncé donne : des coordonnées, des normes, un angle, une figure ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "coordonnées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : polarisation",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cosinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Chasles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "polarisation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cosinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Chasles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Chasles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : polarisation",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cosinus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "cosinus",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : polarisation",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Chasles",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

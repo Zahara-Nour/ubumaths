@@ -1,0 +1,47 @@
+{
+	"id": "3670ab0c-fbe6-4339-bdcf-e13c6d512d1c",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-344"
+	},
+	"title": "Cours : produit scalaire, norme et distance en base orthonormée de l'espace",
+	"description": "Carte de cours : base et repère orthonormés, xx' + yy' + zz', norme, distance, cosinus de l'angle de deux vecteurs",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une base orthonormée de l'espace ? Comment y calcule-t-on le produit scalaire de deux vecteurs ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **base orthonormée** $\\left(\\vec{i},\\vec{j},\\vec{k}\\right)$ de l'espace : trois vecteurs **de norme 1** et **deux à deux orthogonaux**. Avec une origine $O$, on a un **repère orthonormé** $\\left(O\\,;\\,\\vec{i},\\vec{j},\\vec{k}\\right)$.",
+					"Dans une base orthonormée, si $\\vec{u}\\left(x\\,;\\,y\\,;\\,z\\right)$ et $\\vec{v}\\left(x'\\,;\\,y'\\,;\\,z'\\right)$, alors $\\vec{u}\\cdot\\vec{v}=xx'+yy'+zz'$.",
+					"$\\|\\vec{u}\\|=\\sqrt{x^2+y^2+z^2}$ et, dans un repère orthonormé, $AB=\\sqrt{\\left(x_B-x_A\\right)^2+\\left(y_B-y_A\\right)^2+\\left(z_B-z_A\\right)^2}$.",
+					"Pour $\\vec{u}$ et $\\vec{v}$ non nuls, d'angle $\\theta$ : $\\cos\\theta=\\dfrac{\\vec{u}\\cdot\\vec{v}}{\\|\\vec{u}\\|\\times\\|\\vec{v}\\|}$."
+				]
+			},
+			"hint": "Comme dans le plan, avec une troisième coordonnée."
+		},
+		{
+			"statement": "Dans un repère orthonormé de l'espace, comment calcule-t-on la norme d'un vecteur, la distance $AB$, le cosinus d'un angle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **base orthonormée** $\\left(\\vec{i},\\vec{j},\\vec{k}\\right)$ de l'espace : trois vecteurs **de norme 1** et **deux à deux orthogonaux**. Avec une origine $O$, on a un **repère orthonormé** $\\left(O\\,;\\,\\vec{i},\\vec{j},\\vec{k}\\right)$.",
+					"Dans une base orthonormée, si $\\vec{u}\\left(x\\,;\\,y\\,;\\,z\\right)$ et $\\vec{v}\\left(x'\\,;\\,y'\\,;\\,z'\\right)$, alors $\\vec{u}\\cdot\\vec{v}=xx'+yy'+zz'$.",
+					"$\\|\\vec{u}\\|=\\sqrt{x^2+y^2+z^2}$ et, dans un repère orthonormé, $AB=\\sqrt{\\left(x_B-x_A\\right)^2+\\left(y_B-y_A\\right)^2+\\left(z_B-z_A\\right)^2}$.",
+					"Pour $\\vec{u}$ et $\\vec{v}$ non nuls, d'angle $\\theta$ : $\\cos\\theta=\\dfrac{\\vec{u}\\cdot\\vec{v}}{\\|\\vec{u}\\|\\times\\|\\vec{v}\\|}$."
+				]
+			},
+			"hint": "Tout vient du carré scalaire : $\\vec{u}\\cdot\\vec{u}=\\|\\vec{u}\\|^2$."
+		}
+	],
+	"testSpecs": []
+}

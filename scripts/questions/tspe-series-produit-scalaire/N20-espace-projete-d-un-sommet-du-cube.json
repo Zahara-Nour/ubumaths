@@ -1,0 +1,179 @@
+{
+	"id": "952dbc31-a34f-42b5-a8cc-bf57b0a18cdd",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > projeté orthogonal",
+		"point": "TSPE-561"
+	},
+	"title": "Espace : projeté orthogonal d'un sommet du cube sur une face ou un plan diagonal",
+	"description": "Sur la figure du cube : projeté orthogonal d'un sommet sur une face, sur un plan diagonal (pièges : sommet le plus proche à l'œil, milieu d'une arête, centre de la mauvaise face)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BC, O centre ABCD\nplans: (ABC)\n```\n\nQuel est le projeté orthogonal du sommet $G$ sur le plan $(ABC)$ ?\n\n```choix\n- Le sommet $C$.\n- Le sommet $B$.\n- Le milieu $I$ de l'arête $[BC]$.\n- Le centre $O$ de la face $ABCD$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C$ est dans le plan $(ABC)$, et $(CG)$ est une arête verticale : $\\overrightarrow{CG}$ est orthogonal à $\\overrightarrow{AB}$ et à $\\overrightarrow{AD}$, deux vecteurs non colinéaires de la face $ABCD$.",
+					"Donc $\\overrightarrow{GC}$ est normal au plan $(ABC)$ : le projeté de $G$ est $\\textcolor{{{color:primary.0}}}{ C }$. $B$, $I$ et $O$ sont dans le plan, mais $(GB)$, $(GI)$, $(GO)$ ne lui sont pas perpendiculaires."
+				]
+			},
+			"hint": "Cherche dans le plan le point $H$ tel que le vecteur qui va du sommet à $H$ soit orthogonal à deux vecteurs non colinéaires du plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: O centre ABCD, J milieu CG, K centre ABCDEFGH\nplans: (ACG)\n```\n\nQuel est le projeté orthogonal du sommet $B$ sur le plan $(ACG)$ ?\n\n```choix\n- Le centre $O$ de la face $ABCD$.\n- Le sommet $C$.\n- Le milieu $J$ de l'arête $[CG]$.\n- Le centre $K$ du cube (centre du rectangle $ACGE$).\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le repère orthonormé $\\left(A\\,;\\,\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE}\\right)$, $B(1\\,;\\,0\\,;\\,0)$ et $O\\left(\\dfrac{1}{2}\\,;\\,\\dfrac{1}{2}\\,;\\,0\\right)$ : $\\overrightarrow{BO}\\left(-\\dfrac{1}{2}\\,;\\,\\dfrac{1}{2}\\,;\\,0\\right)$.",
+					"$\\overrightarrow{BO}\\cdot\\overrightarrow{AC}=-\\dfrac{1}{2}+\\dfrac{1}{2}+0=0$ et $\\overrightarrow{BO}\\cdot\\overrightarrow{AE}=0$ : $\\overrightarrow{BO}$ est orthogonal à deux vecteurs non colinéaires du plan $(ACG)$.",
+					"$O$, milieu de $[AC]$, est dans le plan : le projeté de $B$ est $\\textcolor{{{color:primary.0}}}{ O }$. $C$ est seulement un sommet proche « à l'œil »."
+				]
+			},
+			"hint": "Cherche dans le plan le point $H$ tel que le vecteur qui va du sommet à $H$ soit orthogonal à deux vecteurs non colinéaires du plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: L centre EFGH, I milieu DH, O centre ABCD\nplans: (BDH)\n```\n\nQuel est le projeté orthogonal du sommet $E$ sur le plan $(BDH)$ ?\n\n```choix\n- Le centre $L$ de la face $EFGH$.\n- Le sommet $H$.\n- Le milieu $I$ de l'arête $[DH]$.\n- Le centre $O$ de la face $ABCD$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le repère orthonormé $\\left(A\\,;\\,\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE}\\right)$, $E(0\\,;\\,0\\,;\\,1)$ et $L\\left(\\dfrac{1}{2}\\,;\\,\\dfrac{1}{2}\\,;\\,1\\right)$ : $\\overrightarrow{EL}\\left(\\dfrac{1}{2}\\,;\\,\\dfrac{1}{2}\\,;\\,0\\right)$.",
+					"$\\overrightarrow{BD}(-1\\,;\\,1\\,;\\,0)$ et $\\overrightarrow{BF}(0\\,;\\,0\\,;\\,1)$ : $\\overrightarrow{EL}\\cdot\\overrightarrow{BD}=0$ et $\\overrightarrow{EL}\\cdot\\overrightarrow{BF}=0$.",
+					"$L$, milieu de $[FH]$, est dans le plan $(BDH)$ : le projeté de $E$ est $\\textcolor{{{color:primary.0}}}{ L }$. $O$ est aussi dans le plan, mais c'est le centre de la face du bas : $\\overrightarrow{EO}$ n'est pas orthogonal à $\\overrightarrow{BF}$."
+				]
+			},
+			"hint": "Cherche dans le plan le point $H$ tel que le vecteur qui va du sommet à $H$ soit orthogonal à deux vecteurs non colinéaires du plan."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "C",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : B (proche à l’œil)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de [BC]",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : centre de ABCD",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "O",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : C (proche à l’œil)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de [CG]",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : centre du cube",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "L",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : H (proche à l’œil)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de [DH]",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : centre de la mauvaise face",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

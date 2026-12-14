@@ -1,0 +1,47 @@
+{
+	"id": "01f39693-fc45-477c-a1ad-e437c0df15b0",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-349"
+	},
+	"title": "Cours : vecteur normal à un plan, plan défini par un point et un vecteur normal",
+	"description": "Carte de cours : vecteur normal, plan passant par A de vecteur normal n, plans perpendiculaires ou parallèles, plan médiateur",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un vecteur normal à un plan ? Quel plan définissent un point $A$ et un vecteur normal $\\vec{n}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **vecteur normal** à un plan $P$ est un vecteur non nul qui dirige une droite orthogonale à $P$ : il est orthogonal à deux vecteurs non colinéaires de $P$, donc à tous ses vecteurs.",
+					"Le plan passant par $A$ de vecteur normal $\\vec{n}$ est l'ensemble des points $M$ tels que $\\overrightarrow{AM}\\cdot\\vec{n}=0$.",
+					"Deux plans sont **perpendiculaires** si et seulement si leurs vecteurs normaux sont orthogonaux ; **parallèles** si et seulement si leurs vecteurs normaux sont colinéaires.",
+					"Le **plan médiateur** de $[AB]$, ensemble des points équidistants de $A$ et de $B$, est le plan passant par le milieu de $[AB]$ de vecteur normal $\\overrightarrow{AB}$."
+				]
+			},
+			"hint": "Pense à une droite orthogonale au plan."
+		},
+		{
+			"statement": "Comment reconnaître deux plans perpendiculaires avec leurs vecteurs normaux ? Qu'est-ce que le plan médiateur d'un segment ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **vecteur normal** à un plan $P$ est un vecteur non nul qui dirige une droite orthogonale à $P$ : il est orthogonal à deux vecteurs non colinéaires de $P$, donc à tous ses vecteurs.",
+					"Le plan passant par $A$ de vecteur normal $\\vec{n}$ est l'ensemble des points $M$ tels que $\\overrightarrow{AM}\\cdot\\vec{n}=0$.",
+					"Deux plans sont **perpendiculaires** si et seulement si leurs vecteurs normaux sont orthogonaux ; **parallèles** si et seulement si leurs vecteurs normaux sont colinéaires.",
+					"Le **plan médiateur** de $[AB]$, ensemble des points équidistants de $A$ et de $B$, est le plan passant par le milieu de $[AB]$ de vecteur normal $\\overrightarrow{AB}$."
+				]
+			},
+			"hint": "Tout se lit sur les vecteurs normaux."
+		}
+	],
+	"testSpecs": []
+}

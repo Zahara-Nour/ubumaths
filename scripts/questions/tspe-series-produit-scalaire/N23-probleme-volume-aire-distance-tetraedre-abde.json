@@ -1,0 +1,229 @@
+{
+	"id": "8cde36ca-e959-4e1f-832c-32195428bb2f",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace",
+		"point": "TSPE-625"
+	},
+	"title": "Problème : volume, aire et distance dans le tétraèdre ABDE du cube",
+	"description": "Cube d'arête a : volume du tétraèdre ABDE, aire du triangle équilatéral BDE, distance de A au plan (BDE) par le volume (pièges : un tiers ou un demi oublié, côté pris pour l'arête, a√3 au lieu de a/√3)",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête ${{a}}$ (face $ABCD$ en bas, $E$ au-dessus de $A$). On se place dans le repère orthonormé $\\left(A\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k}\\right)$ où $\\overrightarrow{AB}={{a}}\\,\\vec{\\imath}$, $\\overrightarrow{AD}={{a}}\\,\\vec{\\jmath}$, $\\overrightarrow{AE}={{a}}\\,\\vec{k}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nsegments: [BD], [BE], [DE]\nplans: (BDE)\n```\n\nOn étudie le tétraèdre $ABDE$. Les réponses sont des valeurs exactes.\n\nVolume du tétraèdre $ABDE$ : $V=?$\n\nAire du triangle $BDE$ : $?$\n\nDistance du point $A$ au plan $(BDE)$ : $d=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^3/6}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^3/3}}",
+							"message": "Le volume d'un tétraèdre est $\\dfrac{1}{3}\\times\\text{aire de la base}\\times\\text{hauteur}$, et la base $ABD$ est un demi-carré : son aire est $\\dfrac{a^2}{2}$.",
+							"label": "Demi-carré oublié"
+						},
+						{
+							"answer": "{{eval:a^3/2}}",
+							"message": "Il manque le $\\dfrac{1}{3}$ : $V=\\dfrac{1}{3}\\times\\text{aire de la base}\\times\\text{hauteur}$.",
+							"label": "Un tiers oublié"
+						},
+						{
+							"answer": "{{eval:a^3}}",
+							"message": "C'est le volume du cube entier : le tétraèdre $ABDE$ n'en est qu'une partie.",
+							"label": "Volume du cube"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:sqrt(3)*a^2/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:sqrt(3)*a^2/4}}",
+							"message": "Le côté du triangle $BDE$ n'est pas l'arête : c'est une diagonale de face, $BD = {{a}} \\sqrt{2}$.",
+							"label": "Côté pris pour l'arête"
+						},
+						{
+							"answer": "{{eval:sqrt(3)*a^2}}",
+							"message": "L'aire d'un triangle est $\\dfrac{\\text{base}\\times\\text{hauteur}}{2}$ : il manque la division par $2$.",
+							"label": "Division par 2 oubliée"
+						},
+						{
+							"answer": "{{eval:a^2}}",
+							"message": "$BDE$ n'est pas rectangle : ses trois côtés sont égaux (diagonales de faces), il est équilatéral.",
+							"label": "Triangle rectangle"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*sqrt(3)/3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*sqrt(3)}}",
+							"message": "${{a}} \\sqrt{3}$ est la longueur de la grande diagonale $AG$, pas la distance de $A$ au plan.",
+							"label": "Grande diagonale"
+						},
+						{
+							"answer": "{{eval:a*sqrt(3)/9}}",
+							"message": "$V=\\dfrac{1}{3}\\times\\text{aire}(BDE)\\times d$, donc $d=\\dfrac{3V}{\\text{aire}(BDE)}$ : il manque le $3$.",
+							"label": "Facteur 3 oublié"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "C'est la distance $AB$ : $B$ est un point du plan, mais pas le plus proche de $A$.",
+							"label": "Distance AB"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Base $ABD$ (demi-face, rectangle en $A$) d'aire $\\dfrac{ {{a}}^2}{2}$, hauteur $AE={{a}}$ ($(AE)$ est orthogonale à la face $ABCD$) : $V=\\dfrac{1}{3}\\times\\dfrac{ {{a}}^2}{2}\\times{{a}}=\\textcolor{{{color:primary.0}}}{ {{eval:a^3/6}} }$.",
+					"$BD=BE=DE={{a}}\\sqrt{2}$ (diagonales de faces) : $BDE$ est équilatéral. Sa hauteur vaut $\\dfrac{\\sqrt{3}}{2}\\times{{a}}\\sqrt{2}$, donc son aire vaut $\\dfrac{\\sqrt{3}}{4}\\times\\left({{a}}\\sqrt{2}\\right)^2=\\textcolor{{{color:primary.0}}}{ {{eval:sqrt(3)*a^2/2}} }$.",
+					"Avec la base $BDE$, la hauteur est la distance $d$ de $A$ au plan $(BDE)$ : $V=\\dfrac{1}{3}\\times\\text{aire}(BDE)\\times d$, donc $d=\\dfrac{3V}{\\text{aire}(BDE)}=\\textcolor{{{color:primary.0}}}{ {{eval:a*sqrt(3)/3}} }$."
+				]
+			},
+			"hint": "Calcule le volume de deux façons : avec la base $ABD$, puis avec la base $BDE$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{9}{2}", "\\frac{9\\sqrt{3}}{2}", "\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Volume en décimal accepté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["4,5", "\\frac{9\\sqrt{3}}{2}", "\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Demi-carré oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["9", "\\frac{9\\sqrt{3}}{2}", "\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le volume d'un tétraèdre est $\\dfrac{1}{3}\\times\\text{aire de la base}\\times\\text{hauteur}$, et la base $ABD$ est un demi-carré : son aire est $\\dfrac{a^2}{2}$."
+			}
+		},
+		{
+			"description": "Erreur : Un tiers oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{27}{2}", "\\frac{9\\sqrt{3}}{2}", "\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le $\\dfrac{1}{3}$ : $V=\\dfrac{1}{3}\\times\\text{aire de la base}\\times\\text{hauteur}$."
+			}
+		},
+		{
+			"description": "Erreur : Volume du cube (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["27", "\\frac{9\\sqrt{3}}{2}", "\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume du cube entier : le tétraèdre $ABDE$ n'en est qu'une partie."
+			}
+		},
+		{
+			"description": "Erreur : Côté pris pour l'arête (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{9}{2}", "\\frac{9\\sqrt{3}}{4}", "\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté du triangle $BDE$ n'est pas l'arête : c'est une diagonale de face, $BD = 3 \\sqrt{2}$."
+			}
+		},
+		{
+			"description": "Erreur : Division par 2 oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{9}{2}", "9\\sqrt{3}", "\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est $\\dfrac{\\text{base}\\times\\text{hauteur}}{2}$ : il manque la division par $2$."
+			}
+		},
+		{
+			"description": "Erreur : Triangle rectangle (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{9}{2}", "9", "\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$BDE$ n'est pas rectangle : ses trois côtés sont égaux (diagonales de faces), il est équilatéral."
+			}
+		},
+		{
+			"description": "Erreur : Grande diagonale (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{9}{2}", "\\frac{9\\sqrt{3}}{2}", "3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3 \\sqrt{3}$ est la longueur de la grande diagonale $AG$, pas la distance de $A$ au plan."
+			}
+		},
+		{
+			"description": "Erreur : Facteur 3 oublié (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{9}{2}", "\\frac{9\\sqrt{3}}{2}", "\\frac{\\sqrt{3}}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$V=\\dfrac{1}{3}\\times\\text{aire}(BDE)\\times d$, donc $d=\\dfrac{3V}{\\text{aire}(BDE)}$ : il manque le $3$."
+			}
+		},
+		{
+			"description": "Erreur : Distance AB (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{9}{2}", "\\frac{9\\sqrt{3}}{2}", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance $AB$ : $B$ est un point du plan, mais pas le plus proche de $A$."
+			}
+		}
+	]
+}
