@@ -82,8 +82,12 @@ async function newContext(
 	// Chromium dans les deux formats : WebKit de Playwright peut faire tomber la session
 	// graphique du Mac mini (docs/pratiques/tache-de-nuit.md)
 	const { defaultBrowserType: _ignored, ...phone } = devices['iPhone 15'];
+	// Navigateur d'un prof français : dates des champs en jj/mm/aaaa, heures de Paris
+	const french = { locale: 'fr-FR', timezoneId: 'Europe/Paris' };
 	const context = await browser.newContext(
-		capture.format === 'ordi' ? { viewport: DESKTOP } : { ...phone, deviceScaleFactor: PHONE_SCALE }
+		capture.format === 'ordi'
+			? { viewport: DESKTOP, ...french }
+			: { ...phone, deviceScaleFactor: PHONE_SCALE, ...french }
 	);
 	context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
 	await keepOnServer(context, origin);
@@ -175,7 +179,12 @@ async function run(): Promise<number> {
 	assertLocalBase(root, servers, port, 'Captures refusées');
 	const origin = `http://localhost:${port}`;
 
-	const browser = await launchBrowser(chromium, 'chromium');
+	// Le Chromium complet, pas la version allégée de Playwright : elle seule écrit les champs de
+	// date dans la langue demandée (jj/mm/aaaa) ; la langue du contexte n'y suffit pas
+	const browser = await launchBrowser(chromium, 'chromium', {
+		channel: 'chromium',
+		args: ['--lang=fr-FR']
+	});
 	const contexts = new Map<string, BrowserContext>();
 	let failures = 0;
 	try {

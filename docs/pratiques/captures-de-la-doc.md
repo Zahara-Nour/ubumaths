@@ -1,7 +1,7 @@
 ---
 couvre:
   - 'scripts/doc-captures/**'
-verifie: 2026-12-14
+verifie: 2026-12-15
 ---
 
 # `pnpm doc:captures` : les images de la doc, refaites par une commande
@@ -18,7 +18,7 @@ verifie: 2026-12-14
 Une image de la doc n'est pas collée à la main : la doc dit, juste au-dessus de l'image, quelle page
 photographier et avec quel compte fictif. La commande ouvre chaque page sur le serveur de dev,
 connectée à la base locale, et réécrit l'image. Le prof est photographié sur un écran d'ordinateur,
-l'élève sur un téléphone. Les boutons flottants, les Mathoux et le bandeau des notifications sont
+l'élève sur un téléphone, dans un navigateur réglé en français (dates en jj/mm/aaaa, heure de Paris). Les boutons flottants, les Mathoux et le bandeau des notifications sont
 masqués.
 
 ### Comment s'en servir
@@ -75,7 +75,10 @@ pnpm doc:captures --port 5177           # si deux serveurs tournent dans le work
 2. Trouve le serveur de dev de **ce worktree** (comme `pnpm voir`, sans jamais en lancer) et
    **refuse** si rien ne prouve qu'il vise la base locale, compte ou pas.
 3. Chromium dans les deux formats (WebKit de Playwright peut faire tomber la session graphique du
-   Mac mini, cf. [tache-de-nuit.md](tache-de-nuit.md)) ; une connexion par couple compte × format.
+   Mac mini, cf. [tache-de-nuit.md](tache-de-nuit.md)), le Chromium **complet**
+   (`channel: 'chromium'`) lancé en `--lang=fr-FR`, contexte `fr-FR` et heure de Paris : la version
+   allégée de Playwright écrit un champ de date en `mm/dd/yyyy` quelle que soit la langue demandée
+   (vu le 2026-12-15) ; une connexion par couple compte × format.
 4. Pour chaque capture : page ouverte, calme réseau, polices ; éléments `data-hors-capture`
    masqués ; image écrite en webp (qualité 80) à côté de la doc. Une capture du carnet pèse
    ~40-50 Ko.
