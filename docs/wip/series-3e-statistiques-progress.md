@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après `db:migrate`._
+_Mis à jour le 2026-12-14, fichier des séries prêt._
 
-- **État** : 12 brouillons rangés et tagués en prod, 8 publiés complétés · **Prochaine action** : après la relecture,
-  `publier-lot` en simulation, puis fichier des séries · **En attente de David** : relecture des 12 brouillons
-  (`/dev/modeles?noeud=3&statut=draft`, hors `27ac630c` d'un autre chantier) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun.
+- **État** : 12 modèles publiés ; fichier des séries (14) simulé en prod et essayé en local · **Prochaine action** :
+  après l'écriture en prod, vérifier, commiter les ids, PR, merge, clore · **En attente de David** :
+  `creer-series-chapitre --publier` sur le fichier de la branche · **Pièges en cours** : aucun · **Worktree /
+  branche** : `../ubumaths-wt-series-3e-statistiques-fichier`, `feat/series-3e-statistiques-fichier`.
 
 ---
 
@@ -184,3 +184,10 @@ specs ajoutées changent.
 - 2026-12-14 : `db:migrate` passé par David (avec `20261214100052` de `series-6e-angles`). Vérifié en prod : 12 brouillons
   rangés et tagués (5 « médiane » 3-056, 3 « quartiles » 3-029, 4 « boîte à moustaches » 3-030/3-062). Relecture
   demandée.
+- 2026-12-14 : relecture validée (« je valide ») ; `publier-lot` : simulation propre, `garde-niveaux-tags` : aucun niveau
+  manquant ; 12 modèles publiés par David (12/12 relus). Fichier des séries généré
+  (`questions/series-3e-statistiques-fichier.py`) : 13 séries du bloc (12 + bilan ; « 12 du bloc » plus haut oubliait le
+  bilan) + 1 de Préparation, 77 questions. Simulation en prod : 14 prêtes, 0 chapitre lié. Essai local (copie, modèle
+  « Médiane et quartiles 3e (essai) » lié à un chapitre de la classe JADE, 12 brouillons locaux publiés) : 14
+  enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof : Préparation en tête, groupes, bilan en fin
+  de partie, 0 erreur de console.
