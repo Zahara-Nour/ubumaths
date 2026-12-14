@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, PR #4039 ouverte._
+_Mis à jour le 2026-12-13, après #4039._
 
-- **État** : lot écrit (16 neufs, 20 publiés complétés), PR #4039 · **Prochaine action** : après le merge, David crée
-  les brouillons et met à jour les publiés (commandes dans le Journal), puis migration de rangement · **En attente de
-  David** : les deux écritures en prod après le merge · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ·
-  **Worktree / branche** : `ubumaths-wt-series-seconde-vecteurs`, `feat/series-seconde-vecteurs`.
+- **État** : lot mergé (#4039) · **Prochaine action** : ids commités sur la branche de rangement, migration de
+  rangement · **En attente de David** : les deux écritures en prod (commandes à la fin du Journal) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ·
+  **Worktree / branche** : `ubumaths-wt-series-seconde-vecteurs-rangement`, `feat/series-seconde-vecteurs-rangement`.
 
 ---
 
@@ -207,3 +206,12 @@ Préparation : ses deux modèles de 3e n'ont que des choix (aucune case d'écrit
   tirage où elle tombe juste (`src/lib/questions/expected-errors.ts`, `choice-from-errors.ts`, vérifié). Erreurs
   retirées (collision mesurée sur 1 500 tirages) : échanges de cases quand a = b, « coordonnées des points » du
   déterminant, `x² + y²` en v3 de `cf08f061`, d/n et n de `f26e24b9` v2, etc. (liste dans le générateur). PR #4039.
+- 2026-12-13 : #4039 mergée (CI verte). Worktree de rangement ouvert (`ubumaths-wt-series-seconde-vecteurs-rangement`,
+  branche `feat/series-seconde-vecteurs-rangement`), qui reçoit les ids.
+
+Écritures en prod, par David :
+
+```bash
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-vecteurs-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-seconde-vecteurs-rangement/scripts/questions/2-series-vecteurs --publier
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-vecteurs-rangement/scripts/update-published-questions.ts --lot series-2de-vecteurs --publier
+```
