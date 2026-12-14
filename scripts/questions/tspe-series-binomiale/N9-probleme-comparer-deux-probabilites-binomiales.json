@@ -1,0 +1,301 @@
+{
+	"id": "6167c3f3-08ec-43bf-89af-7f4e81267a77",
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-509"
+	},
+	"title": "Problème : comparer deux probabilités de nombres de succès",
+	"description": "Comparer deux probabilités de nombres de succès : chevalier de Méré (au moins un 6 en 4 lancers, au moins un double 6 en 24), 2 succès sur 4 à p = 0,6 contre 4 sur 8 à p = 0,5",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Au XVIIe siècle, le chevalier de Méré pariait sur deux jeux de dés équilibrés :\n\n- jeu A : obtenir au moins un $6$ en lançant $4$ fois un dé ;\n- jeu B : obtenir au moins un double $6$ en lançant $24$ fois deux dés.\n\nDonne les probabilités de gagner, arrondies à $10^{-3}$.\n\nJeu A : $?$\n\nJeu B : $?$\n\nQuel jeu est le plus favorable ?\n\n```choix\n- le jeu A\n- le jeu B\n- les deux autant, car $\\dfrac{4}{6}=\\dfrac{24}{36}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0.518",
+					"expectedErrors": [
+						{
+							"answer": "0.482",
+							"message": "C'est la probabilité de ne **jamais** réussir : « au moins un » est son contraire.",
+							"label": "Complément oublié"
+						},
+						{
+							"answer": "0.667",
+							"message": "On ne peut pas ajouter les probabilités des lancers : les événements ne sont pas incompatibles. Passe par le contraire, « aucun ».",
+							"label": "Probabilités ajoutées"
+						},
+						{
+							"answer": "0.001",
+							"message": "$\\left( \\frac{1}{6} \\right)^{4}$ est la probabilité d'obtenir $6$ aux **quatre** lancers.",
+							"label": "Que des 6"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0.491",
+					"expectedErrors": [
+						{
+							"answer": "0.509",
+							"message": "C'est la probabilité de ne **jamais** réussir : « au moins un » est son contraire.",
+							"label": "Complément oublié"
+						},
+						{
+							"answer": "0.667",
+							"message": "On ne peut pas ajouter les probabilités des lancers : les événements ne sont pas incompatibles. Passe par le contraire, « aucun ».",
+							"label": "Probabilités ajoutées"
+						},
+						{
+							"answer": "0.028",
+							"message": "C'est la probabilité d'un double $6$ en **un** lancer des deux dés.",
+							"label": "Un seul lancer"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Jeu A : le nombre de $6$ suit la loi $\\mathcal{B}\\left(4\\,;\\dfrac{1}{6}\\right)$ ; $P(X\\geqslant1)=1-P(X=0)=1-\\left(\\dfrac{5}{6}\\right)^4\\approx\\textcolor{{{color:primary.0}}}{0{,}518}$.",
+					"Jeu B : le nombre de doubles $6$ suit la loi $\\mathcal{B}\\left(24\\,;\\dfrac{1}{36}\\right)$ ; $P(Y\\geqslant1)=1-\\left(\\dfrac{35}{36}\\right)^{24}\\approx\\textcolor{{{color:primary.0}}}{0{,}491}$.",
+					"Le jeu A est plus favorable (et il donne plus d'une chance sur deux) ; le calcul « $\\dfrac{4}{6}=\\dfrac{24}{36}$ » est faux, car on ne peut pas ajouter les probabilités des lancers."
+				]
+			},
+			"hint": "Pour chaque situation, nomme la loi binomiale, puis écris la probabilité cherchée."
+		},
+		{
+			"statement": "Deux joueurs s'affrontent.\n\n- Ana tire $4$ fois au but, et marque à chaque tir avec la probabilité $0{,}6$ ; elle gagne si elle marque **exactement** $2$ buts.\n- Bilal lance $8$ fois une pièce équilibrée ; il gagne s'il obtient **exactement** $4$ fois « pile ».\n\nLes tirs, comme les lancers, sont indépendants. Donne les probabilités de gagner, arrondies à $10^{-3}$.\n\nAna : $?$\n\nBilal : $?$\n\nQui a le plus de chances de gagner ?\n\n```choix\n- Ana\n- Bilal\n- les deux autant : chacun doit réussir la moitié de ses épreuves\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0.346",
+					"expectedErrors": [
+						{
+							"answer": "0.058",
+							"message": "C'est la probabilité d'**un seul** chemin : il faut la multiplier par le nombre de chemins, le coefficient binomial.",
+							"label": "Coefficient oublié"
+						},
+						{
+							"answer": "0.36",
+							"message": "Il manque les échecs : chaque chemin à k succès a aussi n − k échecs, de probabilité 1 − p.",
+							"label": "p^k seul"
+						},
+						{
+							"answer": "0.525",
+							"message": "C'est la probabilité d'avoir **au plus** ce nombre de succès, pas exactement ce nombre.",
+							"label": "P(X ⩽ k)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0.273",
+					"expectedErrors": [
+						{
+							"answer": "0.004",
+							"message": "C'est la probabilité d'**un seul** chemin : il faut la multiplier par le nombre de chemins, le coefficient binomial.",
+							"label": "Coefficient oublié"
+						},
+						{
+							"answer": "0.063",
+							"message": "Il manque les échecs : chaque chemin à k succès a aussi n − k échecs, de probabilité 1 − p.",
+							"label": "p^k seul"
+						},
+						{
+							"answer": "0.637",
+							"message": "C'est la probabilité d'avoir **au plus** ce nombre de succès, pas exactement ce nombre.",
+							"label": "P(X ⩽ k)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ana : $X\\sim\\mathcal{B}(4\\,;0{,}6)$, $P(X=2)=\\dbinom{4}{2}\\times0{,}6^2\\times0{,}4^2=6\\times0{,}36\\times0{,}16\\approx\\textcolor{{{color:primary.0}}}{0{,}346}$.",
+					"Bilal : $Y\\sim\\mathcal{B}(8\\,;0{,}5)$, $P(Y=4)=\\dbinom{8}{4}\\times0{,}5^8=\\dfrac{70}{256}\\approx\\textcolor{{{color:primary.0}}}{0{,}273}$.",
+					"Ana a plus de chances : réussir « la moitié » n'a pas la même probabilité selon le nombre d'épreuves et le paramètre."
+				]
+			},
+			"hint": "Pour chaque situation, nomme la loi binomiale, puis écris la probabilité cherchée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}518", "0{,}491", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Complément oublié (A)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}482", "0{,}491", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne **jamais** réussir : « au moins un » est son contraire."
+			}
+		},
+		{
+			"description": "Probabilités ajoutées (A)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}667", "0{,}491", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut pas ajouter les probabilités des lancers : les événements ne sont pas incompatibles. Passe par le contraire, « aucun »."
+			}
+		},
+		{
+			"description": "Que des 6 (A)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}001", "0{,}491", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Complément oublié (B)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}518", "0{,}509", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne **jamais** réussir : « au moins un » est son contraire."
+			}
+		},
+		{
+			"description": "Probabilités ajoutées (B)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}518", "0{,}667", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut pas ajouter les probabilités des lancers : les événements ne sont pas incompatibles. Passe par le contraire, « aucun »."
+			}
+		},
+		{
+			"description": "Un seul lancer (B)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}518", "0{,}028", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix B",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}518", "0{,}491", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix égalité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}518", "0{,}491", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}346", "0{,}273", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié (Ana)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}058", "0{,}273", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'**un seul** chemin : il faut la multiplier par le nombre de chemins, le coefficient binomial."
+			}
+		},
+		{
+			"description": "p^k seul (Ana)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}36", "0{,}273", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les échecs : chaque chemin à k succès a aussi n − k échecs, de probabilité 1 − p."
+			}
+		},
+		{
+			"description": "P(X ⩽ k) (Ana)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}525", "0{,}273", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'avoir **au plus** ce nombre de succès, pas exactement ce nombre."
+			}
+		},
+		{
+			"description": "Coefficient oublié (Bilal)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}346", "0{,}004", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'**un seul** chemin : il faut la multiplier par le nombre de chemins, le coefficient binomial."
+			}
+		},
+		{
+			"description": "p^k seul (Bilal)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}346", "0{,}063", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les échecs : chaque chemin à k succès a aussi n − k échecs, de probabilité 1 − p."
+			}
+		},
+		{
+			"description": "P(X ⩽ k) (Bilal)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}346", "0{,}637", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'avoir **au plus** ce nombre de succès, pas exactement ce nombre."
+			}
+		},
+		{
+			"description": "Choix Bilal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}346", "0{,}273", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
