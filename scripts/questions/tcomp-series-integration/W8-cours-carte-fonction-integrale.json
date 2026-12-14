@@ -1,0 +1,49 @@
+{
+	"id": "6153f201-5f09-41ac-b125-338793099582",
+	"rangement": {
+		"noeud": "Intégration > Fonction intégrale > dérivée d'une fonction intégrale",
+		"point": "TCOMP-272"
+	},
+	"title": "Cours : la fonction intégrale (carte)",
+	"description": "Carte de cours : F(x) = ∫ de a à x de f(t) dt, F′ = f, F(a) = 0, la primitive qui s'annule en a ; f positive → F croissante ; exemple",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est continue sur $[a;b]$ et $F(x)=\\displaystyle\\int_a^x f(t)\\,\\mathrm{d}t$. Que vaut $F'$ ? Que vaut $F(a)$ ? Que dire de $F$ si $f$ est positive ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ est continue sur $[a;b]$. La fonction $F$ définie sur $[a;b]$ par $F(x)=\\displaystyle\\int_a^x f(t)\\,\\mathrm{d}t$ est dérivable, et $F'=f$.",
+					"$F$ est donc **la primitive de $f$ qui s'annule en $a$** : $F(a)=\\displaystyle\\int_a^a f(t)\\,\\mathrm{d}t=0$.",
+					"La variable d'intégration est $t$ ; $x$ est la borne du haut. On dérive par rapport à $x$ : $F'(x)=f(x)$, sans dériver $f$.",
+					"Si $f$ est positive sur $[a;b]$, alors $F'=f\\geqslant0$ : $F$ est **croissante** (l'aire sous la courbe grandit quand $x$ avance).",
+					"Exemple : $F(x)=\\displaystyle\\int_0^x e^{-t^2}\\,\\mathrm{d}t$ ; $F'(x)=e^{-x^2}>0$, donc $F$ est croissante, et $F(0)=0$."
+				]
+			},
+			"hint": "F est une primitive de f : laquelle ?"
+		},
+		{
+			"statement": "$F(x)=\\displaystyle\\int_0^x e^{-t^2}\\,\\mathrm{d}t$. Que vaut $F'(x)$ ? $F(0)$ ? Quel est le sens de variation de $F$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ est continue sur $[a;b]$. La fonction $F$ définie sur $[a;b]$ par $F(x)=\\displaystyle\\int_a^x f(t)\\,\\mathrm{d}t$ est dérivable, et $F'=f$.",
+					"$F$ est donc **la primitive de $f$ qui s'annule en $a$** : $F(a)=\\displaystyle\\int_a^a f(t)\\,\\mathrm{d}t=0$.",
+					"La variable d'intégration est $t$ ; $x$ est la borne du haut. On dérive par rapport à $x$ : $F'(x)=f(x)$, sans dériver $f$.",
+					"Si $f$ est positive sur $[a;b]$, alors $F'=f\\geqslant0$ : $F$ est **croissante** (l'aire sous la courbe grandit quand $x$ avance).",
+					"Exemple : $F(x)=\\displaystyle\\int_0^x e^{-t^2}\\,\\mathrm{d}t$ ; $F'(x)=e^{-x^2}>0$, donc $F$ est croissante, et $F(0)=0$."
+				]
+			},
+			"hint": "On ne cherche pas à calculer l'intégrale."
+		}
+	],
+	"testSpecs": []
+}

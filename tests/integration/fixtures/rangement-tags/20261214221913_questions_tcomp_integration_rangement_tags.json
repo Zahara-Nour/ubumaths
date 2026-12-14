@@ -1,0 +1,106 @@
+{
+	"migration": "supabase/migrations/20261214221913_questions_tcomp_integration_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "54b8bd27-7c13-433a-91c1-eb565cb06957",
+			"title": "Cours : l'intégrale, une aire (carte)",
+			"fichier": "W1-cours-carte-l-integrale-une-aire.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TCOMP-266"]
+		},
+		{
+			"id": "74a9a876-0edb-41ae-99a0-d4bec159245a",
+			"title": "Cours : la valeur moyenne, formule et sens (carte)",
+			"fichier": "W10-cours-carte-valeur-moyenne.json",
+			"branche": "Intégration",
+			"notion": "Valeur moyenne",
+			"sousNotion": null,
+			"points": ["TCOMP-268"]
+		},
+		{
+			"id": "ef513335-c26e-4dd4-a92e-cd713d3cf003",
+			"title": "Problème : interpréter une intégrale en contexte (coût, énergie, Gini)",
+			"fichier": "W11-probleme-interpreter-une-integrale-en-contexte.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": null,
+			"points": ["TCOMP-280"]
+		},
+		{
+			"id": "2378be0c-a9ff-4f53-9c35-bf13a873d7e7",
+			"title": "Cours : intégrale et aire (choix)",
+			"fichier": "W2-cours-integrale-et-aire-choix.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TCOMP-271"]
+		},
+		{
+			"id": "34e6278f-4a07-4852-a639-18d6bc2fc89f",
+			"title": "Cours : la relation de Chasles pour les intégrales (carte)",
+			"fichier": "W3-cours-carte-relation-de-chasles.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "relation de Chasles",
+			"points": ["TCOMP-267"]
+		},
+		{
+			"id": "caa5cd6f-958e-45fc-a009-c8bd123f845e",
+			"title": "Méthode : une intégrale, valeur exacte ou estimation ?",
+			"fichier": "W4-methode-valeur-exacte-ou-estimation.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "positivité et inégalités",
+			"points": ["TCOMP-354"]
+		},
+		{
+			"id": "272e09a9-37c5-4ea9-a926-9b38d704095b",
+			"title": "Cours : la méthode des rectangles (carte)",
+			"fichier": "W5-cours-carte-methode-des-rectangles.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "méthode des rectangles",
+			"points": ["TCOMP-270"]
+		},
+		{
+			"id": "a5965651-580e-4e6a-b028-0ba03889c314",
+			"title": "Cours : calculer une intégrale avec une primitive (carte)",
+			"fichier": "W6-cours-carte-integrale-par-une-primitive.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "par une primitive",
+			"points": ["TCOMP-273"]
+		},
+		{
+			"id": "2bab4895-561d-4f01-b90f-ae211708a3d7",
+			"title": "Méthode : une aire, quelle intégrale écrire ?",
+			"fichier": "W7-methode-une-aire-quelle-integrale.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire entre deux courbes",
+			"points": ["TCOMP-279"]
+		},
+		{
+			"id": "6153f201-5f09-41ac-b125-338793099582",
+			"title": "Cours : la fonction intégrale (carte)",
+			"fichier": "W8-cours-carte-fonction-integrale.json",
+			"branche": "Intégration",
+			"notion": "Fonction intégrale",
+			"sousNotion": "dérivée d'une fonction intégrale",
+			"points": ["TCOMP-272"]
+		},
+		{
+			"id": "a497be81-5073-45d7-8342-44405c64eb21",
+			"title": "Cours : la fonction intégrale (choix)",
+			"fichier": "W9-cours-fonction-integrale-choix.json",
+			"branche": "Intégration",
+			"notion": "Fonction intégrale",
+			"sousNotion": "dérivée d'une fonction intégrale",
+			"points": ["TCOMP-272"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -1,0 +1,396 @@
+{
+	"id": "3b396d9c-5e35-42dd-8c21-f63323418f37",
+	"title": "Relation de Chasles pour les intégrales",
+	"description": "Ajouter, retrancher ou inverser les bornes : ∫ₐᶜ = ∫ₐᵇ + ∫ᵇᶜ, ∫ᵇᵃ = −∫ₐᵇ (pièges : soustraire, oublier le signe)",
+	"grades": ["T_SPE", "T_COMP"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p+q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p-q}}",
+							"message": "La relation de Chasles ajoute les intégrales sur deux intervalles qui se suivent : ne les soustrais pas.",
+							"label": "Soustraction"
+						},
+						{
+							"answer": "{{eval:-(p+q)}}",
+							"message": "Les deux intervalles se suivent dans le bon sens : on ajoute les intégrales, sans changer le signe.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{if:p^2==4*q^2|{{eval:p}}|{{eval:q}}}}",
+							"message": "Une seule intégrale ne suffit pas : la relation de Chasles les ajoute toutes les deux.",
+							"label": "Une seule intégrale"
+						}
+					]
+				}
+			],
+			"statement": "$f$ est une fonction continue sur $\\mathbb{R}$ telle que $\\displaystyle\\int_{{{a}}}^{{{b}}}f(x)\\,\\mathrm{d}x={{p}}$ et $\\displaystyle\\int_{{{b}}}^{{{c}}}f(x)\\,\\mathrm{d}x={{q}}$.\n\nCalcule :\n\n$\\displaystyle\\int_{{{a}}}^{{{c}}}f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "b",
+					"expression": "0..2"
+				},
+				{
+					"name": "c",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["p+q != 0"],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\displaystyle\\int_{{{a}}}^{{{c}}}f(x)\\,\\mathrm{d}x=\\displaystyle\\int_{{{a}}}^{{{b}}}f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{{{b}}}^{{{c}}}f(x)\\,\\mathrm{d}x={{p}}+{{q;()}}=\\textcolor{{{color:primary.0}}}{{{eval:p+q}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r-p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r+p}}",
+							"message": "Écris la relation de Chasles avec l'intégrale cherchée : elle se calcule par une soustraction.",
+							"label": "Addition"
+						},
+						{
+							"answer": "{{eval:p-r}}",
+							"message": "Soustrais dans le bon ordre : l'intégrale sur le grand intervalle moins celle sur le petit.",
+							"label": "Soustraction à l'envers"
+						},
+						{
+							"answer": "{{if:p==2*r|{{eval:p}}|{{eval:r}}}}",
+							"message": "Tu as recopié une intégrale de l'énoncé : écris la relation de Chasles avec l'intégrale cherchée.",
+							"label": "Intégrale recopiée"
+						}
+					]
+				}
+			],
+			"statement": "$f$ est une fonction continue sur $\\mathbb{R}$ telle que $\\displaystyle\\int_{{{a}}}^{{{c}}}f(x)\\,\\mathrm{d}x={{r}}$ et $\\displaystyle\\int_{{{a}}}^{{{b}}}f(x)\\,\\mathrm{d}x={{p}}$.\n\nCalcule :\n\n$\\displaystyle\\int_{{{b}}}^{{{c}}}f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "b",
+					"expression": "0..2"
+				},
+				{
+					"name": "c",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["r != p", "r != -p"],
+			"correction": {
+				"steps": [
+					"Chasles : $\\displaystyle\\int_{{{a}}}^{{{c}}}f(x)\\,\\mathrm{d}x=\\displaystyle\\int_{{{a}}}^{{{b}}}f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{{{b}}}^{{{c}}}f(x)\\,\\mathrm{d}x$.",
+					"Donc $\\displaystyle\\int_{{{b}}}^{{{c}}}f(x)\\,\\mathrm{d}x={{r}}-{{p;()}}=\\textcolor{{{color:primary.0}}}{{{eval:r-p}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p}}",
+							"message": "Échanger les bornes change le signe de l'intégrale.",
+							"label": "Signe oublié"
+						},
+						{
+							"answer": "{{eval:0}}",
+							"message": "Une intégrale aux bornes échangées n'est pas nulle : c'est l'opposée de l'intégrale donnée.",
+							"label": "Intégrale nulle"
+						}
+					]
+				}
+			],
+			"statement": "$f$ est une fonction continue sur $\\mathbb{R}$ telle que $\\displaystyle\\int_{{{a}}}^{{{b}}}f(x)\\,\\mathrm{d}x={{p}}$.\n\nCalcule :\n\n$\\displaystyle\\int_{{{b}}}^{{{a}}}f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..1"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chasles : $\\displaystyle\\int_{{{a}}}^{{{b}}}f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{{{b}}}^{{{a}}}f(x)\\,\\mathrm{d}x=\\displaystyle\\int_{{{a}}}^{{{a}}}f(x)\\,\\mathrm{d}x=0$.",
+					"Donc $\\displaystyle\\int_{{{b}}}^{{{a}}}f(x)\\,\\mathrm{d}x=\\textcolor{{{color:primary.0}}}{{{eval:-p}}}$ : échanger les bornes change le signe."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "5",
+				"q": "-2"
+			},
+			"description": "v0 : 5 + (−2) = 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "5",
+				"q": "-2"
+			},
+			"description": "v0 : soustraction",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "3",
+				"r": "7"
+			},
+			"description": "v1 : 7 − 3 = 4",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "3",
+				"r": "7"
+			},
+			"description": "v1 : addition",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "3",
+				"r": "7"
+			},
+			"description": "v1 : p − r",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "0",
+				"b": "3",
+				"p": "6"
+			},
+			"description": "v2 : −6",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "0",
+				"b": "3",
+				"p": "6"
+			},
+			"description": "v2 : signe oublié",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : La relation de Chasles ajoute les intégrales sur deux intervalles qui se suivent : ne les soustrais pas.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La relation de Chasles ajoute les intégrales sur deux intervalles qui se suivent : ne les soustrais pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : Les deux intervalles se suivent dans le bon sens : on ajoute les intégrales, sans changer le signe.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux intervalles se suivent dans le bon sens : on ajoute les intégrales, sans changer le signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une seule intégrale ne suffit pas : la relation de Chasles les ajoute toutes les deux.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule intégrale ne suffit pas : la relation de Chasles les ajoute toutes les deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Écris la relation de Chasles avec l'intégrale cherchée : elle se calcule par une soustraction.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "3",
+				"r": "7"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris la relation de Chasles avec l'intégrale cherchée : elle se calcule par une soustraction."
+			}
+		},
+		{
+			"description": "Erreur prévue : Soustrais dans le bon ordre : l'intégrale sur le grand intervalle moins celle sur le petit.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "3",
+				"r": "7"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais dans le bon ordre : l'intégrale sur le grand intervalle moins celle sur le petit."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié une intégrale de l'énoncé : écris la relation de Chasles avec l'intégrale cherchée.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "4",
+				"p": "3",
+				"r": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié une intégrale de l'énoncé : écris la relation de Chasles avec l'intégrale cherchée."
+			}
+		},
+		{
+			"description": "Erreur prévue : Échanger les bornes change le signe de l'intégrale.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "0",
+				"b": "3",
+				"p": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Échanger les bornes change le signe de l'intégrale."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une intégrale aux bornes échangées n'est pas nulle : c'est l'opposée de l'intégrale donnée.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "0",
+				"b": "3",
+				"p": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une intégrale aux bornes échangées n'est pas nulle : c'est l'opposée de l'intégrale donnée."
+			}
+		}
+	]
+}

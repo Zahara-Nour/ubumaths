@@ -1,0 +1,49 @@
+{
+	"id": "34e6278f-4a07-4852-a639-18d6bc2fc89f",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > relation de Chasles",
+		"point": "TCOMP-267"
+	},
+	"title": "Cours : la relation de Chasles pour les intégrales (carte)",
+	"description": "Carte de cours : relation de Chasles, deux aires côte à côte, intégrale de a à a nulle, bornes échangées = opposé, exemple",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce la relation de Chasles pour les intégrales. Que valent $\\displaystyle\\int_a^a f(x)\\,\\mathrm{d}x$ et $\\displaystyle\\int_b^a f(x)\\,\\mathrm{d}x$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ est continue sur un intervalle qui contient $a$, $b$ et $c$. **Relation de Chasles** : $\\displaystyle\\int_a^c f(x)\\,\\mathrm{d}x=\\int_a^b f(x)\\,\\mathrm{d}x+\\int_b^c f(x)\\,\\mathrm{d}x$.",
+					"Pour $f$ positive et $a<b<c$ : l'aire sur $[a;c]$ est la somme des deux aires côte à côte, sur $[a;b]$ et sur $[b;c]$.",
+					"$\\displaystyle\\int_a^a f(x)\\,\\mathrm{d}x=0$ : un domaine de largeur nulle a une aire nulle.",
+					"$\\displaystyle\\int_b^a f(x)\\,\\mathrm{d}x=-\\int_a^b f(x)\\,\\mathrm{d}x$ : échanger les bornes change le signe.",
+					"Exemple : si $\\displaystyle\\int_0^2 f=3$ et $\\displaystyle\\int_2^5 f=4$, alors $\\displaystyle\\int_0^5 f=7$ et $\\displaystyle\\int_5^2 f=-4$."
+				]
+			},
+			"hint": "Pense à deux aires posées côte à côte."
+		},
+		{
+			"statement": "On sait que $\\displaystyle\\int_0^2 f(x)\\,\\mathrm{d}x=3$ et $\\displaystyle\\int_2^5 f(x)\\,\\mathrm{d}x=4$. Que valent $\\displaystyle\\int_0^5 f(x)\\,\\mathrm{d}x$ et $\\displaystyle\\int_5^2 f(x)\\,\\mathrm{d}x$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ est continue sur un intervalle qui contient $a$, $b$ et $c$. **Relation de Chasles** : $\\displaystyle\\int_a^c f(x)\\,\\mathrm{d}x=\\int_a^b f(x)\\,\\mathrm{d}x+\\int_b^c f(x)\\,\\mathrm{d}x$.",
+					"Pour $f$ positive et $a<b<c$ : l'aire sur $[a;c]$ est la somme des deux aires côte à côte, sur $[a;b]$ et sur $[b;c]$.",
+					"$\\displaystyle\\int_a^a f(x)\\,\\mathrm{d}x=0$ : un domaine de largeur nulle a une aire nulle.",
+					"$\\displaystyle\\int_b^a f(x)\\,\\mathrm{d}x=-\\int_a^b f(x)\\,\\mathrm{d}x$ : échanger les bornes change le signe.",
+					"Exemple : si $\\displaystyle\\int_0^2 f=3$ et $\\displaystyle\\int_2^5 f=4$, alors $\\displaystyle\\int_0^5 f=7$ et $\\displaystyle\\int_5^2 f=-4$."
+				]
+			},
+			"hint": "Découpe [0 ; 5] en [0 ; 2] et [2 ; 5]."
+		}
+	],
+	"testSpecs": []
+}
