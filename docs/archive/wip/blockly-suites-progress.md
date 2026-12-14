@@ -2,9 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-10, (c) mise en pause._
+_Mis à jour le 2026-12-14 : chantier CLOS._
 
-- **État** : (a) fonctions (#3827), (b) « demander un nombre » (#3831) et (d) « Archiver » (#3834) mergées, pas en prod (`deploy:prod` sur demande de David) ; migration `20261210055917` jouée en prod (`db:migrate`, additive) · **(c) chapitre de « Mon cours » EN PAUSE** (David, 2026-12-10) : ce que veut dire « publier = donner » et ce que remplit « Mon travail » se tranchent d'abord dans le chantier `mon-travail` (`docs/archive/wip/mon-travail-progress.md`, clos le 2026-12-14) ; Q5 de la § 2 sera relue à la lumière de son ADR · **Prochaine action** : rien ici tant que l'ADR de `mon-travail` n'est pas écrit · **En attente de David** : ses réponses dans `mon-travail` · **Pièges en cours** : `creerMoteur` ne se touche pas ; `IMBRICATION_EXECUTION_MAX` (1 000) garde la pile JS · **Worktree / branche** : `ubumaths-wt-blockly-suites-cours` / `feat/blockly-cours`, vide (aucun commit), gardé pour reprendre (c).
+- **État** : clos. (a) fonctions #3827, (b) « demander un nombre » #3831, (d) « Archiver » #3834, et (c) chapitre de « Mon cours » #4008 (fait dans le chantier `mon-travail`, PR 5, relu à la lumière de l'ADR 0053 : publier = ouvrir, jamais « Mon travail »). Tout en prod (v0.152.0), migrations jouées. Durable dans [`docs/systeme/blockly.md`](../../systeme/blockly.md) et `docs/systeme/cours-et-chapitres.md`.
+- **Worktree / branche** : aucun.
 
 ## 1. Origine
 
@@ -59,3 +60,7 @@ Suite du chantier `blockly-playground` (clos le 2026-12-09, journal `docs/archiv
 - **Tests** (vus rouges sans la migration ni la route : 4 rouges) : `blocs-affectations-rls.test.ts` (archivé non donnable, par l'auteur ni public par un autre ; désarchivé donnable ; déjà donné lu par l'élève ; public archivé lu par anon ; archiver ce qui n'est pas à soi refusé) ; `blocs-affectations-routes.test.ts` (listes, 409, « Vérifier » encore, désarchiver ; 403 / 404 / 400).
 - **Vu à l'écran** (Chromium, serveur du worktree 5177, compte prof, 1440 × 900) : onglets, icônes Archiver / Désarchiver, page « Donner » d'un archivé (note, « Déjà donné à », « Retirer ») ; 0 erreur de console.
 - **Revue** `code-reviewer` + `security-auditor` (opus) : aucun bloquant. Corrigé : rollback écrit qui recrée l'index partiel emporté par le `DROP COLUMN`. **Assumé** : « Donner » reste sur la page d'un archivé (il mène aux affectations et à « Retirer ») ; ré-archiver réécrit la date d'archivage (sans effet sur `updated_at`).
+
+## 6. (c) — chapitre de « Mon cours » (2026-12-13, #4008, chantier `mon-travail`)
+
+Repris par `mon-travail` (journal archivé `docs/archive/wip/mon-travail-progress.md`, § « PR 5 (Blocs dans un chapitre) »). Q5 de la § 2 révisée par l'ADR 0053 : publier dans un chapitre **ouvre** l'exercice à la classe (affectation sans date ni nombre d'essais), il n'entre pas dans « Mon travail » ; dépublier ne le ferme pas (« Retirer » pour fermer) ; il entre dans un modèle de chapitre comme une fiche ; absent du lien de consultation du cours. Table `chapter_blockly_exercises` (migration `20261213135909`), module `src/lib/server/chapter-blockly.ts`.

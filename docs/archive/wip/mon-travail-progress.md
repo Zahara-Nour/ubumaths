@@ -249,7 +249,7 @@ Erreurs :
 
 ### PR 5 (Blocs dans un chapitre) — phase 0 (posée le 2026-12-13)
 
-Reprend `blockly-suites` (c) (`docs/wip/blockly-suites-progress.md` § 2), relu à la lumière de l'ADR 0053 : publier = **ouvrir**, jamais mettre dans « Mon travail ».
+Reprend `blockly-suites` (c) (`docs/archive/wip/blockly-suites-progress.md` § 2), relu à la lumière de l'ADR 0053 : publier = **ouvrir**, jamais mettre dans « Mon travail ».
 
 **Point 4 du découpage recompté** : fait. `fetchWorksheetItems` (`student-inbox.ts`) ne lit que les distributions nommées par élève (`worksheet_assignment_students`) : les fiches distribuées par la publication ont quitté « Mon travail » (#3886, Q13). Les affectations Blocs à une classe n'y entrent plus (#3959, Q20).
 
