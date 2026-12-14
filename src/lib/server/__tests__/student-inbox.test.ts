@@ -728,7 +728,9 @@ describe('getStudentWorkInbox — évaluations (chantier 4)', () => {
 });
 
 describe('getStudentWorkInbox — S2 (python done)', () => {
-	it('marks python as done when at least one submission exists, regardless of is_correct', async () => {
+	// « Fait » = un essai RÉUSSI (mon-travail PR 9, Q39) : le filtre `is_correct` est en base
+	// (vérifié par tests/integration/mon-travail-python.test.ts) ; ici, la date = le premier
+	it('marks python as done at the first successful submission', async () => {
 		const mock = createMockSupabase();
 		mock.enqueue('class_members', []);
 		mock.enqueue('evaluation_assignments', []);
@@ -749,11 +751,13 @@ describe('getStudentWorkInbox — S2 (python done)', () => {
 		]);
 		mock.enqueue('python_exercises', [{ id: 'py-1', title: 'Exo Python' }]);
 		mock.enqueue('python_exercise_submissions', [
-			{ exercise_id: 'py-1', created_at: ISO.yesterday }
+			{ exercise_id: 'py-1', created_at: ISO.yesterday },
+			{ exercise_id: 'py-1', created_at: ISO.twoDaysAgo }
 		]);
 
 		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
 		expect(inbox.doneRecently).toHaveLength(1);
+		expect(inbox.doneRecently[0].doneAt).toBe(ISO.twoDaysAgo);
 		expect(inbox.doneRecently[0].status).toBe('done');
 		expect(inbox.doneRecently[0].source).toBe('python');
 	});

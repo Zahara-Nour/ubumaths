@@ -3,6 +3,7 @@ import {
 	citedAssessments,
 	citedBlocklyExercises,
 	citedExercises,
+	citedPythonExercises,
 	citedWorksheets,
 	isCitationOnly
 } from '../homework-citations.ts';
@@ -174,5 +175,29 @@ describe('exercices cités (mon-travail PR 8)', () => {
 			citedExercises(`${fiche(F1)} ${blocs(B1)} [[worksheet_exercise:${S1}|Exercice 3]]`)
 		).toEqual([]);
 		expect(citedExercises(undefined)).toEqual([]);
+	});
+});
+
+describe('exercices Python cités (mon-travail PR 9)', () => {
+	const P1 = '77777777-7777-4777-8777-77777777777B';
+	const P2 = '88888888-8888-4888-8888-888888888888';
+	const python = (id: string) => `[[python_exercise:${id}|Python ${id.slice(0, 2)}]]`;
+
+	it('un exercice Python seul, ou avec une fiche et un exercice Blocs : la ligne ne fait que citer (Q39)', () => {
+		expect(isCitationOnly(python(P1))).toBe(true);
+		expect(isCitationOnly(`${python(P1)}, ${fiche(F1)}, ${blocs(B1)}`)).toBe(true);
+	});
+
+	it('un exercice Python + du texte : ligne mixte, l’élève coche', () => {
+		expect(isCitationOnly(`${python(P1)} questions 1 et 2`)).toBe(false);
+	});
+
+	it('citedPythonExercises : une fois chacun, en minuscules, dans l’ordre ; ignore les autres types', () => {
+		expect(citedPythonExercises(`${python(P2)} puis ${python(P1)} et ${python(P2)}`)).toEqual([
+			P2,
+			P1.toLowerCase()
+		]);
+		expect(citedPythonExercises(`${fiche(F1)} ${blocs(B1)}`)).toEqual([]);
+		expect(citedPythonExercises(null)).toEqual([]);
 	});
 });

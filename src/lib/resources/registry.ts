@@ -108,6 +108,12 @@ export interface ResourceRouteContext {
 	 * minuscules. Exercice absent : route générique.
 	 */
 	exerciseLinks?: Readonly<Record<string, string | null>>;
+	/**
+	 * Exercices Python cités, pour la carte d'un travail à faire : `null` quand l'exercice n'est
+	 * pas ouvert à l'élève (référence inerte, mon-travail PR 9, Q40). Clé : id de l'exercice, en
+	 * minuscules. Exercice absent : route générique.
+	 */
+	pythonLinks?: Readonly<Record<string, string | null>>;
 }
 
 /**
@@ -302,7 +308,11 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 			// La page vit dans le groupe (public) : elle est donc atteignable par
 			// tous les rôles, la RLS décidant du contenu.
 			teacher: (id) => resolve('/(public)/python-exercises/[id]', { id }),
-			student: (id) => resolve('/(public)/python-exercises/[id]', { id }),
+			// Carte d'un travail à faire : référence inerte tant que l'exercice n'est pas ouvert
+			student: (id, { pythonLinks }) =>
+				pythonLinks && id.toLowerCase() in pythonLinks
+					? pythonLinks[id.toLowerCase()]
+					: resolve('/(public)/python-exercises/[id]', { id }),
 			admin: (id) => resolve('/(public)/python-exercises/[id]', { id }),
 			public: (id) => resolve('/(public)/python-exercises/[id]', { id })
 		}
