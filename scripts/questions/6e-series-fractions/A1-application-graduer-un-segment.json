@@ -1,0 +1,316 @@
+{
+	"id": "9df36637-66b9-4f63-a78e-eec652c95fa7",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > droite graduée",
+		"point": "6-129"
+	},
+	"title": "Graduer un segment de longueur donnée",
+	"description": "Saisie : longueur d'une graduation, distance d'un point a/n, longueur de l'unité (nombres tirés ; erreurs prévues : produit, différence, nombre de parts, une seule part, somme, une part de moins)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le segment $[AB]$ mesure ${{L}}~\\unit{cm}$ et représente l'unité. On veut le graduer en {{if:n==2|demis|{{if:n==3|tiers|{{if:n==4|quarts|{{if:n==5|cinquièmes|sixièmes}}}}}}}}. Tous les combien de centimètres faut-il placer une graduation ?\n\n$$?~\\text{cm}$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "L",
+					"expression": "eval:n*k"
+				}
+			],
+			"conditions": ["L-n!=k", "n!=k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"label": "Produit",
+							"answer": "{{eval:L*n}}",
+							"message": "Tu as multiplié : une graduation est une part de l'unité, plus courte que l'unité."
+						},
+						{
+							"label": "Différence",
+							"answer": "{{eval:L-n}}",
+							"message": "Tu as soustrait : pour partager l'unité en parts égales, on divise."
+						},
+						{
+							"label": "Nombre de parts",
+							"answer": "{{n}}",
+							"message": "Tu as donné le nombre de parts : on demande une longueur en centimètres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On partage l'unité, ${{L}}~\\unit{cm}$, en ${{n}}$ parts égales.",
+					"${{L}}\\div{{n}}=\\textcolor{{{color:primary.0}}}{{{k}}}$ : une graduation tous les ${{k}}~\\unit{cm}$."
+				]
+			},
+			"hint": "En combien de parts égales partage-t-on les ${{L}}~\\unit{cm}$ ?"
+		},
+		{
+			"statement": "Le segment $[AB]$ mesure ${{L}}~\\unit{cm}$ et représente l'unité, de $0$ en $A$ à $1$ en $B$. À quelle distance de $A$ faut-il placer le point qui repère $\\frac{{{a}}}{{{n}}}$ ?\n\n$$?~\\text{cm}$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "L",
+					"expression": "eval:n*k"
+				},
+				{
+					"name": "a",
+					"expression": "2..{{eval:n-1}}"
+				}
+			],
+			"conditions": ["a*k!=a+k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*k}}",
+					"expectedErrors": [
+						{
+							"label": "Une seule part",
+							"answer": "{{k}}",
+							"message": "Tu as donné la longueur d'une seule part : on demande la distance de plusieurs parts."
+						},
+						{
+							"label": "Unité non partagée",
+							"answer": "{{eval:a*L}}",
+							"message": "Tu n'as pas partagé l'unité : une part, c'est l'unité divisée en parts égales."
+						},
+						{
+							"label": "Somme",
+							"answer": "{{eval:a+k}}",
+							"message": "Tu as additionné : l'unité contient plusieurs parts, chacune de la même longueur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une part de $\\frac{1}{{{n}}}$ mesure ${{L}}\\div{{n}}={{k}}~\\unit{cm}$.",
+					"$\\frac{{{a}}}{{{n}}}$, ce sont ${{a}}$ parts : ${{a}}\\times{{k}}=\\textcolor{{{color:primary.0}}}{{{eval:a*k}}}~\\unit{cm}$ depuis $A$."
+				]
+			},
+			"hint": "Combien mesure une part de $\\frac{1}{{{n}}}$ ?"
+		},
+		{
+			"statement": "On a gradué une demi-droite en partageant l'unité en ${{n}}$ parts égales : une graduation tous les ${{k}}~\\unit{cm}$. Combien mesure l'unité ?\n\n$$?~\\text{cm}$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["n+k!=(n-1)*k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*k}}",
+					"expectedErrors": [
+						{
+							"label": "Somme",
+							"answer": "{{eval:n+k}}",
+							"message": "Tu as additionné : l'unité contient plusieurs parts, chacune de la même longueur."
+						},
+						{
+							"label": "Une seule part",
+							"answer": "{{k}}",
+							"message": "Tu as donné la longueur d'une part : l'unité en contient plusieurs."
+						},
+						{
+							"label": "Une part de moins",
+							"answer": "{{eval:(n-1)*k}}",
+							"message": "Tu as compté une part de moins : de 0 à 1, il y a autant d'écarts que de parts."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'unité contient ${{n}}$ parts de ${{k}}~\\unit{cm}$.",
+					"${{n}}\\times{{k}}=\\textcolor{{{color:primary.0}}}{{{eval:n*k}}}~\\unit{cm}$."
+				]
+			},
+			"hint": "Combien de parts de ${{k}}~\\unit{cm}$ l'unité contient-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 4",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"k": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : 36",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"k": "4"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : une graduation est une part de l'unité, plus courte que l'unité."
+			}
+		},
+		{
+			"description": "Erreur prévue : 9",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"k": "4"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : pour partager l'unité en parts égales, on divise."
+			}
+		},
+		{
+			"description": "Erreur prévue : 3",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de parts : on demande une longueur en centimètres."
+			}
+		},
+		{
+			"description": "Réponse juste : 9",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"k": "3",
+				"a": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : 3",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"k": "3",
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur d'une seule part : on demande la distance de plusieurs parts."
+			}
+		},
+		{
+			"description": "Erreur prévue : 36",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"k": "3",
+				"a": "3"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas partagé l'unité : une part, c'est l'unité divisée en parts égales."
+			}
+		},
+		{
+			"description": "Erreur prévue : 6",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"k": "3",
+				"a": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : l'unité contient plusieurs parts, chacune de la même longueur."
+			}
+		},
+		{
+			"description": "Réponse juste : 15",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"k": "3"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : 8",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"k": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : l'unité contient plusieurs parts, chacune de la même longueur."
+			}
+		},
+		{
+			"description": "Erreur prévue : 3",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur d'une part : l'unité en contient plusieurs."
+			}
+		},
+		{
+			"description": "Erreur prévue : 12",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"k": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une part de moins : de 0 à 1, il y a autant d'écarts que de parts."
+			}
+		}
+	]
+}

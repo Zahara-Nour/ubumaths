@@ -35,7 +35,8 @@
  *          binomiale-erreurs-tcomp, geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3,
  *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6, fonctions-erreurs-3,
  *          logarithme-erreurs-tspe, series-2de-information, division-erreurs-6,
- *          ajustement-erreurs-tcomp, series-2de-vecteurs, produit-scalaire-erreurs-tspe
+ *          ajustement-erreurs-tcomp, series-2de-vecteurs, fractions-erreurs-6,
+ *          produit-scalaire-erreurs-tspe
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -312,6 +313,23 @@ const DIVISION_ERREURS_6: readonly string[] = [
 	'87cfa41b-cd8c-4b53-9150-78f91dd71702', // 6 « Problèmes de partage décimal »
 	'b3771f79-7df9-4a4a-b03b-5d8ae11ba6d1', // CM1 « Problèmes de partage avec un reste »
 	'e55366fc-b2f5-4b37-9938-6a8a01938829' // CM1 « Problèmes multiplicatifs : partage exact »
+];
+
+/** Chantier `series-6e-fractions` : erreurs prévues ajoutées aux modèles publiés repris dans les
+ *  séries du chapitre « Mesurer ce qui ne tombe pas juste : les fractions » (6e) ; rien d'autre ne change */
+const FRACTIONS_ERREURS_6: readonly string[] = [
+	'0d011693-ed91-424e-b869-2947404bdd3a', // CM2 « Relations entre fractions usuelles »,
+	'46b9aa11-a3c5-4645-9389-1379b6e3e9c5', // CM2 « Quelle fraction de la figure est coloriée ? »,
+	'5aa1d44c-074a-45d6-a03c-d4532b233b0a', // 6 « Compléter une égalité de fractions »,
+	'6fdcdda1-abba-44d5-9e10-610599ff8b06', // 6 « Définition par quotient »,
+	'7ff1ac44-8099-472a-b688-a331f91be9c5', // 6 « Encadrer une fraction par deux entiers »,
+	'93147367-804e-4f71-aa6c-f80ca249fb0a', // 6 « Déterminer la forme décimale d'une fraction »,
+	'ab257a42-2c02-4823-9ae8-f2bd2c79b82b', // 6 « Déterminer la forme décimale d'une fraction »,
+	'c415d81d-64be-453a-a30e-fb5625530a68', // 6 « Définition par quotient »,
+	'c6fe3cbf-5591-4080-ab9d-63ce00b5cdfa', // 6 « Compléter une égalité de fractions »,
+	'dd7db98e-2c46-4b1f-9501-edfa5b161ac1', // CM2 « Déterminer la forme décimale d'une fraction »,
+	'de02429a-2035-472f-bf29-5c80c431af90', // CM2 « Repérer un point par une fraction »,
+	'eae76a51-a027-46c8-825e-bd8d5d897025' // 6 « Mettre deux fractions au même dénominateur »
 ];
 
 /** Chantier `series-6e-operations` : erreurs prévues ajoutées aux modèles publiés repris dans les
@@ -704,6 +722,10 @@ const LOTS: Record<string, Lot> = {
 	'division-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-division-erreurs',
 		cibles: DIVISION_ERREURS_6
+	},
+	'fractions-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-fractions-erreurs',
+		cibles: FRACTIONS_ERREURS_6
 	},
 	'series-2de-arithmetique': {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',

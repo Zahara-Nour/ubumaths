@@ -1,0 +1,713 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Mesurer ce qui ne tombe pas juste : les fractions",
+		"id": "7ee146b4-a51b-4436-8032-e03871d7ac9d"
+	},
+	"grade": "6",
+	"niveauxPreparation": ["CM2"],
+	"series": [
+		{
+			"title": "6e · Fraction et division · Cours",
+			"series_type": "course",
+			"notion": "définition",
+			"notion_node_id": "b8bf2b58-e194-481e-9785-f771f46df574",
+			"group_name": "Fraction et division",
+			"part_name": "La fraction, un quotient",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fraction, un quotient",
+					"templateId": "87122074-bc9c-409b-9b91-427f51398f25",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la fraction quotient",
+					"templateId": "6ee07e5a-3297-4d2f-9c85-90cfc252a666",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Fraction et division · Méthodes",
+			"series_type": "methods",
+			"notion": "définition",
+			"notion_node_id": "b8bf2b58-e194-481e-9785-f771f46df574",
+			"group_name": "Fraction et division",
+			"part_name": "La fraction, un quotient",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver la forme décimale d'une fraction",
+					"templateId": "d24b7118-024b-4c5b-a67f-86d08db3d97e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver le facteur manquant d'un produit",
+					"templateId": "1863c349-7db0-4a59-8f9f-45503eab3f8c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Fraction et division · Applications",
+			"series_type": "applications",
+			"notion": "définition",
+			"notion_node_id": "b8bf2b58-e194-481e-9785-f771f46df574",
+			"group_name": "Fraction et division",
+			"part_name": "La fraction, un quotient",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Définition par quotient",
+					"templateId": "6fdcdda1-abba-44d5-9e10-610599ff8b06",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 2, 3]
+				},
+				{
+					"modele": "Définition par quotient",
+					"templateId": "c415d81d-64be-453a-a30e-fb5625530a68",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire une fraction par la définition du quotient",
+					"templateId": "3e683a73-0cc0-4bb9-b7ca-79204d492acb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la forme décimale d'une fraction",
+					"templateId": "93147367-804e-4f71-aa6c-f80ca249fb0a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la forme décimale d'une fraction",
+					"templateId": "ab257a42-2c02-4823-9ae8-f2bd2c79b82b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Fraction et division · Problèmes",
+			"series_type": "problems",
+			"notion": "définition",
+			"notion_node_id": "b8bf2b58-e194-481e-9785-f771f46df574",
+			"group_name": "Fraction et division",
+			"part_name": "La fraction, un quotient",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : la part de chacun, sous forme d'une fraction",
+					"templateId": "f9c15fcc-43be-4cf9-ac2e-478e0e24911c",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Entier, décimal ou non décimal · Cours",
+			"series_type": "course",
+			"notion": "forme décimale",
+			"notion_node_id": "7f7ee0a5-60a6-4cf5-ba27-7d1937be225c",
+			"group_name": "Entier, décimal ou non décimal",
+			"part_name": "La fraction, un quotient",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : une fraction peut être entière, décimale ou non décimale",
+					"templateId": "d3df5612-ab64-4eb4-a375-a094b1a8a38f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fractions décimales et non décimales",
+					"templateId": "965119df-2e7e-4ce2-9b3b-7a839f079990",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Entier, décimal ou non décimal · Méthodes",
+			"series_type": "methods",
+			"notion": "forme décimale",
+			"notion_node_id": "7f7ee0a5-60a6-4cf5-ba27-7d1937be225c",
+			"group_name": "Entier, décimal ou non décimal",
+			"part_name": "La fraction, un quotient",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : savoir si une fraction est un nombre décimal",
+					"templateId": "48a4d101-a4ff-4e49-ab3d-bb1fd6b3c3e8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour arrondir une fraction au centième",
+					"templateId": "e5617537-c546-4554-aa43-e77197c4599c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Entier, décimal ou non décimal · Applications",
+			"series_type": "applications",
+			"notion": "forme décimale",
+			"notion_node_id": "7f7ee0a5-60a6-4cf5-ba27-7d1937be225c",
+			"group_name": "Entier, décimal ou non décimal",
+			"part_name": "La fraction, un quotient",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Entier, décimal ou non décimal ?",
+					"templateId": "5077e030-ab90-4660-91a7-25cb48281445",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Arrondir un quotient, arrondir π",
+					"templateId": "36991abb-b704-4c0f-9165-c5de5e18f70b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				}
+			]
+		},
+		{
+			"title": "6e · Fractions sur une demi-droite · Cours",
+			"series_type": "course",
+			"notion": "droite graduée",
+			"notion_node_id": "dca13a87-8e37-4223-a4a4-e2c30c6af45c",
+			"group_name": "Fractions sur une demi-droite",
+			"part_name": "La fraction, un quotient",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur les fractions et la demi-droite graduée",
+					"templateId": "44c2dfb2-c2e5-4abd-9231-b75edca32b42",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Fractions sur une demi-droite · Méthodes",
+			"series_type": "methods",
+			"notion": "droite graduée",
+			"notion_node_id": "dca13a87-8e37-4223-a4a4-e2c30c6af45c",
+			"group_name": "Fractions sur une demi-droite",
+			"part_name": "La fraction, un quotient",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : placer une fraction sur une demi-droite graduée",
+					"templateId": "3eaa1c4e-fa3f-4334-8c2f-722e4631b403",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Fractions sur une demi-droite · Applications",
+			"series_type": "applications",
+			"notion": "droite graduée",
+			"notion_node_id": "dca13a87-8e37-4223-a4a4-e2c30c6af45c",
+			"group_name": "Fractions sur une demi-droite",
+			"part_name": "La fraction, un quotient",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Placer une fraction sur une demi-droite graduée en 1/d",
+					"templateId": "0a21fe2f-add6-4503-82e4-464732d2f662",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Placer une fraction en passant par une fraction égale",
+					"templateId": "5f9ba34d-e78b-46ba-b05f-1bc3eaaa1074",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Graduer un segment de longueur donnée",
+					"templateId": "9df36637-66b9-4f63-a78e-eec652c95fa7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · La fraction, un quotient · Bilan",
+			"series_type": "review",
+			"notion": "Fractions : sens et écritures",
+			"notion_node_id": "df0b929e-ea8b-4f76-a7e3-8c19c7886184",
+			"group_name": null,
+			"part_name": "La fraction, un quotient",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Définition par quotient",
+					"templateId": "6fdcdda1-abba-44d5-9e10-610599ff8b06",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Définition par quotient",
+					"templateId": "c415d81d-64be-453a-a30e-fb5625530a68",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Déterminer la forme décimale d'une fraction",
+					"templateId": "93147367-804e-4f71-aa6c-f80ca249fb0a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Entier, décimal ou non décimal ?",
+					"templateId": "5077e030-ab90-4660-91a7-25cb48281445",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Arrondir un quotient, arrondir π",
+					"templateId": "36991abb-b704-4c0f-9165-c5de5e18f70b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Placer une fraction sur une demi-droite graduée en 1/d",
+					"templateId": "0a21fe2f-add6-4503-82e4-464732d2f662",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Placer une fraction en passant par une fraction égale",
+					"templateId": "5f9ba34d-e78b-46ba-b05f-1bc3eaaa1074",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la fraction quotient",
+					"templateId": "6ee07e5a-3297-4d2f-9c85-90cfc252a666",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver la forme décimale d'une fraction",
+					"templateId": "d24b7118-024b-4c5b-a67f-86d08db3d97e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver le facteur manquant d'un produit",
+					"templateId": "1863c349-7db0-4a59-8f9f-45503eab3f8c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la part de chacun, sous forme d'une fraction",
+					"templateId": "f9c15fcc-43be-4cf9-ac2e-478e0e24911c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fractions décimales et non décimales",
+					"templateId": "965119df-2e7e-4ce2-9b3b-7a839f079990",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : savoir si une fraction est un nombre décimal",
+					"templateId": "48a4d101-a4ff-4e49-ab3d-bb1fd6b3c3e8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour arrondir une fraction au centième",
+					"templateId": "e5617537-c546-4554-aa43-e77197c4599c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fractions et la demi-droite graduée",
+					"templateId": "44c2dfb2-c2e5-4abd-9231-b75edca32b42",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : placer une fraction sur une demi-droite graduée",
+					"templateId": "3eaa1c4e-fa3f-4334-8c2f-722e4631b403",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Graduer un segment de longueur donnée",
+					"templateId": "9df36637-66b9-4f63-a78e-eec652c95fa7",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Égalités de fractions · Cours",
+			"series_type": "course",
+			"notion": "égalité de fractions",
+			"notion_node_id": "25eb2be0-3947-4ac6-9518-b8f988383c1f",
+			"group_name": "Égalités de fractions",
+			"part_name": "Comparer des fractions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : écrire des fractions égales",
+					"templateId": "e4a21734-dca1-463a-a68e-cb78358c5abb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fractions égales",
+					"templateId": "7e9646e1-c86e-4d30-b63d-2e29f8ecc298",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Égalités de fractions · Méthodes",
+			"series_type": "methods",
+			"notion": "égalité de fractions",
+			"notion_node_id": "25eb2be0-3947-4ac6-9518-b8f988383c1f",
+			"group_name": "Égalités de fractions",
+			"part_name": "Comparer des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : compléter une égalité de fractions",
+					"templateId": "7760e9be-299b-41e8-9563-95862b0a5aa5",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Égalités de fractions · Applications",
+			"series_type": "applications",
+			"notion": "égalité de fractions",
+			"notion_node_id": "25eb2be0-3947-4ac6-9518-b8f988383c1f",
+			"group_name": "Égalités de fractions",
+			"part_name": "Comparer des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Compléter une égalité de fractions",
+					"templateId": "5aa1d44c-074a-45d6-a03c-d4532b233b0a",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 4]
+				},
+				{
+					"modele": "Compléter une égalité de fractions",
+					"templateId": "c6fe3cbf-5591-4080-ab9d-63ce00b5cdfa",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Mettre deux fractions au même dénominateur",
+					"templateId": "eae76a51-a027-46c8-825e-bd8d5d897025",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Comparer des fractions · Cours",
+			"series_type": "course",
+			"notion": "ordre",
+			"notion_node_id": "de32728f-68c4-4769-89f9-185a0bd56ab6",
+			"group_name": "Comparer des fractions",
+			"part_name": "Comparer des fractions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : comparer des fractions",
+					"templateId": "a913a8ff-1262-4206-957c-7c371451f86a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la comparaison de fractions",
+					"templateId": "ded942cf-b921-4418-88c5-7b1de2f4b570",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Comparer des fractions · Méthodes",
+			"series_type": "methods",
+			"notion": "ordre",
+			"notion_node_id": "de32728f-68c4-4769-89f9-185a0bd56ab6",
+			"group_name": "Comparer des fractions",
+			"part_name": "Comparer des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : choisir comment comparer deux fractions",
+					"templateId": "afcce2a3-b376-412a-b0e4-d2cb52d7896e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Comparer des fractions · Applications",
+			"series_type": "applications",
+			"notion": "ordre",
+			"notion_node_id": "de32728f-68c4-4769-89f9-185a0bd56ab6",
+			"group_name": "Comparer des fractions",
+			"part_name": "Comparer des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Comparer deux fractions de même dénominateur ou de même numérateur",
+					"templateId": "afebbb91-4d08-46f0-8640-77fe4e6f4e62",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux fractions à 1 ou à 1/2",
+					"templateId": "6818662d-446f-4307-8bab-235f0247545c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux fractions avec un dénominateur commun",
+					"templateId": "259a0b26-9b36-4662-b1fb-13ffd0748ab6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux fractions de dénominateurs multiples",
+					"templateId": "228b1620-640c-4570-9c8f-2f3e960aca7d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Situer une fraction par rapport à 1/2 et à 1",
+					"templateId": "727794bb-224d-4b1c-ad69-f6b417b3b3ea",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Encadrer et ranger · Méthodes",
+			"series_type": "methods",
+			"notion": "ordre",
+			"notion_node_id": "de32728f-68c4-4769-89f9-185a0bd56ab6",
+			"group_name": "Encadrer et ranger",
+			"part_name": "Comparer des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : encadrer une fraction par deux entiers consécutifs",
+					"templateId": "09af7f7b-be3a-4af8-b0ff-f3b08828cbf4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : ranger des fractions et des nombres mixtes",
+					"templateId": "e4978a40-0616-4397-9da4-f9984eef23c4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Encadrer et ranger · Applications",
+			"series_type": "applications",
+			"notion": "ordre",
+			"notion_node_id": "de32728f-68c4-4769-89f9-185a0bd56ab6",
+			"group_name": "Encadrer et ranger",
+			"part_name": "Comparer des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Encadrer une fraction par deux entiers",
+					"templateId": "7ff1ac44-8099-472a-b688-a331f91be9c5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Ranger des fractions",
+					"templateId": "83c835bb-5534-4b1a-afc2-2d3430622f9e",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 2, 3]
+				},
+				{
+					"modele": "Ranger des nombres mixtes",
+					"templateId": "c360d588-3e4f-4ea5-8d27-1f671fe47bcd",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Comparer des fractions · Bilan",
+			"series_type": "review",
+			"notion": "Fractions : sens et écritures",
+			"notion_node_id": "df0b929e-ea8b-4f76-a7e3-8c19c7886184",
+			"group_name": null,
+			"part_name": "Comparer des fractions",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Compléter une égalité de fractions",
+					"templateId": "5aa1d44c-074a-45d6-a03c-d4532b233b0a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Compléter une égalité de fractions",
+					"templateId": "c6fe3cbf-5591-4080-ab9d-63ce00b5cdfa",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Mettre deux fractions au même dénominateur",
+					"templateId": "eae76a51-a027-46c8-825e-bd8d5d897025",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Comparer deux fractions de même dénominateur ou de même numérateur",
+					"templateId": "afebbb91-4d08-46f0-8640-77fe4e6f4e62",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Comparer deux fractions à 1 ou à 1/2",
+					"templateId": "6818662d-446f-4307-8bab-235f0247545c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Comparer deux fractions de dénominateurs multiples",
+					"templateId": "228b1620-640c-4570-9c8f-2f3e960aca7d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer une fraction par deux entiers",
+					"templateId": "7ff1ac44-8099-472a-b688-a331f91be9c5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ranger des fractions",
+					"templateId": "83c835bb-5534-4b1a-afc2-2d3430622f9e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Ranger des nombres mixtes",
+					"templateId": "c360d588-3e4f-4ea5-8d27-1f671fe47bcd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fractions égales",
+					"templateId": "7e9646e1-c86e-4d30-b63d-2e29f8ecc298",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : compléter une égalité de fractions",
+					"templateId": "7760e9be-299b-41e8-9563-95862b0a5aa5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la comparaison de fractions",
+					"templateId": "ded942cf-b921-4418-88c5-7b1de2f4b570",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir comment comparer deux fractions",
+					"templateId": "afcce2a3-b376-412a-b0e4-d2cb52d7896e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : encadrer une fraction par deux entiers consécutifs",
+					"templateId": "09af7f7b-be3a-4af8-b0ff-f3b08828cbf4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : ranger des fractions et des nombres mixtes",
+					"templateId": "e4978a40-0616-4397-9da4-f9984eef23c4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Préparation · Les fractions au CM2",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Quelle fraction de la figure est coloriée ?",
+					"templateId": "46b9aa11-a3c5-4645-9389-1379b6e3e9c5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Repérer un point par une fraction",
+					"templateId": "de02429a-2035-472f-bf29-5c80c431af90",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Relations entre fractions usuelles",
+					"templateId": "0d011693-ed91-424e-b869-2947404bdd3a",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3]
+				},
+				{
+					"modele": "Déterminer la forme décimale d'une fraction",
+					"templateId": "dd7db98e-2c46-4b1f-9501-edfa5b161ac1",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
