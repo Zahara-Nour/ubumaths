@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, chapitre 8 fait (#4051)._
+_Mis à jour le 2026-12-14, chapitre 9 fait (#4064)._
 
 - **État** : 14 modèles de chapitre `T_SPE` en prod ; répartition des points validée ; chapitre 1 (`series-tspe-suites`)
   **fait** : 21 séries rattachées au modèle et 5 séries de Préparation (`scripts/series/chapitres/T_SPE-suites.json`, journaux archivés) ;
-  chapitres 2 (Dénombrement), 3 (Limites de fonctions), 4 (Vecteurs de l'espace), 5 (Convexité), 6 (Continuité), 7 (Logarithme) et 8 (Produit scalaire) faits · **Prochaine action** :
-  `/series-chapitre T_SPE` → chapitre 9, Loi binomiale (`series-tspe-binomiale`) · **En attente de David** : rien · **Pièges en cours** : modèles de chapitre en `draft`, sans chapitre de classe lié : les
+  chapitres 2 (Dénombrement), 3 (Limites de fonctions), 4 (Vecteurs de l'espace), 5 (Convexité), 6 (Continuité), 7 (Logarithme), 8 (Produit scalaire) et 9 (Loi binomiale) faits · **Prochaine action** :
+  `/series-chapitre T_SPE` → chapitre 10, Équations de l'espace (`series-tspe-equations-espace`) · **En attente de David** : rien · **Pièges en cours** : modèles de chapitre en `draft`, sans chapitre de classe lié : les
   séries rattachées ne sont publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** : aucun
   (journal sur `main`).
 
@@ -78,7 +78,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 | 6   | Continuité                       | ✅ 13 séries (`scripts/series/chapitres/T_SPE-continuite.json`, titre du modèle à mettre à jour dans ce fichier) | —                              |
 | 7   | Logarithme                       | ✅ 33 séries (`scripts/series/chapitres/T_SPE-logarithme.json`)                                                  | —                              |
 | 8   | Produit scalaire                 | ✅ 25 séries (`scripts/series/chapitres/T_SPE-produit-scalaire.json`)                                            | —                              |
-| 9   | Loi binomiale                    | à faire                                                                                                          | `series-tspe-binomiale`        |
+| 9   | Loi binomiale                    | ✅ 24 séries (`scripts/series/chapitres/T_SPE-binomiale.json`)                                                   | `series-tspe-binomiale`        |
 | 10  | Équations de l'espace            | à faire                                                                                                          | `series-tspe-equations-espace` |
 | 11  | Sinus et cosinus                 | à faire                                                                                                          | `series-tspe-trigo`            |
 | 12  | Équations différentielles        | à faire                                                                                                          | `series-tspe-equa-diff`        |
@@ -131,6 +131,7 @@ Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore inc
 | 5. Convexité                       | 2 séries neuves de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, composition validée par David le 2026-12-13) : dériver avec les formules de 1re (dérivées usuelles, produit, quotient) ; tangente et sens de variation (équation de tangente, signe de f′, variations lues sur la courbe de f′)                                                                                  | aucun manque relevé en 1re spé (complète) ; 16 modèles neufs `T_SPE` (cartes et Cours de la composée, de la dérivée seconde, de la convexité, du point d'inflexion), réutilisables par le ch. 6 de Tle comp. |
 | 7. Logarithme                      | 1 série neuve de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, composition validée par David le 2026-12-13) : calculer et résoudre avec l'exponentielle (eᵃ⁺ᵇ, produit et quotient d'exponentielles, sens de variation, comparer, eᵘ = eᶜ, eᵘ = eᵛ, eᵘ < eᶜ)                                                                                                                      | aucun manque relevé en 1re spé (complète) ; 19 modèles `T_COMP` empruntés (`niveauxAcceptes`), 3 neufs `T_SPE` (croissances comparées de ln)                                                                 |
 | 8. Produit scalaire                | 2 séries neuves de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, composition validée par David le 2026-12-14) : le produit scalaire dans le plan (projection, normes et angle, coordonnées, bilinéarité, norme d'une somme) ; orthogonalité et projeté dans le plan (caractériser l'orthogonalité, orthogonaux ou non, projeté orthogonal, vecteur normal ou directeur, Al-Kashi) | aucun manque relevé en 1re spé ; erreurs prévues ajoutées à 5 modèles de 1re spé de la Préparation ; équations de plan, représentations paramétriques et sphère laissées au chapitre 10                      |
+| 9. Loi binomiale                   | 1 série neuve de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, composition validée par David le 2026-12-14) : variable aléatoire et loi (définition, phrase ↔ notation, événements {X = a}, {X ⩽ a}, P(X ⩽ a) et P(X > a), loi à partir d'un arbre pondéré) ; arbres pondérés et probabilités totales mis dans la partie 1 du chapitre, que le programme de Tle spé redemande     | aucun manque relevé en 1re spé ; erreurs prévues ajoutées à 3 modèles de 1re spé de la Préparation ; espérance et variance laissées au chapitre 14                                                           |
 
 **2026-12-13 : la 1re spé est complète** (séries des 8 chapitres faites, journal `premiere-spe-progress.md`). Relu
 d'après la nouvelle étape de `/series-chapitre` § 6 :

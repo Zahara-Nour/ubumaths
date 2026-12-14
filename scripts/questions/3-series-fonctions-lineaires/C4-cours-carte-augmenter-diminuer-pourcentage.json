@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "3-036"
+	},
+	"title": "Cours : augmenter ou diminuer de t %",
+	"description": "Carte de cours : augmenter ou diminuer de t %, coefficient multiplicateur 1 ± t/100, exemple 120 € ± 20 %, lien avec la fonction linéaire",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment **augmenter** ou **diminuer** une quantité de $t~\\%$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Augmenter** de $t~\\%$, c'est ajouter $t~\\%$ de la quantité, ou la **multiplier par** $1+\\dfrac{t}{100}$.",
+					"**Diminuer** de $t~\\%$, c'est retrancher $t~\\%$ de la quantité, ou la **multiplier par** $1-\\dfrac{t}{100}$.",
+					"Exemple : $120$ € augmenté de $20~\\%$ : $120+24=144$, et $120\\times 1{,}2=144$. Diminué de $20~\\%$ : $120-24=96$, et $120\\times 0{,}8=96$.",
+					"Ce nombre est le **coefficient multiplicateur** : plus grand que $1$, c'est une hausse ; plus petit que $1$, une baisse.",
+					"Augmenter de $t~\\%$, c'est appliquer la fonction linéaire $x\\mapsto\\left(1+\\dfrac{t}{100}\\right)x$."
+				]
+			},
+			"hint": "Un pourcentage d'évolution se traduit par une multiplication."
+		}
+	],
+	"testSpecs": []
+}

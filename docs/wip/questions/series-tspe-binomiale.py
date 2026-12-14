@@ -1,7 +1,7 @@
 """Écrit les 9 modèles neufs du chantier series-tspe-binomiale (Terminale spécialité, « Loi binomiale ») dans
 scripts/questions/tspe-series-binomiale/.
 
-Phase 0 validée par David le 2026-12-14 : docs/wip/series-tspe-binomiale-progress.md, section « Lot des modèles :
+Phase 0 validée par David le 2026-12-14 : docs/archive/wip/series-tspe-binomiale-progress.md, section « Lot des modèles :
 phase 0 », N1 à N9.
 
 Formes : Cours = cartes (`courseCard`) et vrai/faux ; Méthodes = choix simple de la démarche, sans calcul ;
