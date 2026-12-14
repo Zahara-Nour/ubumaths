@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, PR #4065 (lot) ouverte._
 
-- **État** : découpage et composition validés ; phase 0 du lot proposée · **Prochaine action** : écrire le lot (14
-  neufs, 15 publiés complétés) dans le worktree `series-3e-fonctions-lineaires` · **En attente de David** : validation
-  de la phase 0 · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : lot écrit, PR #4065 ouverte · **Prochaine action** : au merge, worktree de rangement sur `origin/main`,
+  commandes de création des brouillons et de mise à jour des publiés à David, puis migration de rangement · **En
+  attente de David** : rien avant le merge · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-3e-fonctions-lineaires` (`feat/series-3e-fonctions-lineaires`).
 
 ---
 
@@ -180,8 +180,37 @@ Une erreur qui peut valoir la bonne réponse pour un tirage est écartée par un
 5 et 6). Un agent `pedagogy-expert` par partie pour les 15 publiés ; contrôle par script que seuls `expectedErrors` et
 les specs ajoutées changent.
 
+## Lot écrit (2026-12-14)
+
+- Générateurs : [`questions/series-3e-fonctions-lineaires.py`](questions/series-3e-fonctions-lineaires.py) → 14 modèles
+  dans `scripts/questions/3-series-fonctions-lineaires/` ; `questions/series-3e-fonctions-lineaires-publies-1.py`
+  (5 publiés de la partie 1) et `…-publies-2.py` (10 publiés des pourcentages et de la Préparation), deux agents
+  `pedagogy-expert` → `scripts/questions/3-series-fonctions-lineaires-publies/`. Contrôle contre l'export : seuls
+  `expectedErrors` et `testSpecs` changent.
+- `question:specs` : 29 importables. Seul `4f599434` garde l'avertissement sur ses variations 0 et 2, hors des
+  séries (seule la 1 est retenue). Simulation contre la prod : 14 à créer, 0 homonyme ;
+  `update-published-questions --lot fonctions-lineaires-erreurs-3` : 15 cibles prêtes (preuves rouges sur le contenu
+  actuel, attendues).
+- **Aucune erreur ne vaut la bonne réponse sur un tirage** : les générateurs des publiés énumèrent tous les tirages
+  et refusent toute coïncidence. Là où aucune autre vraie erreur n'existe (coefficient 1, pente 1, a = 100…),
+  l'erreur bascule par `{{if:…}}` sur la valeur d'une erreur écrite avant elle (doublon déclaré, le premier
+  message, vrai, s'affiche) ; la liste est dans la docstring de chaque générateur.
+- Base locale : 14 brouillons (copie) ; aperçu admin (`pnpm voir`, iPhone) de P1, T1, A1, F1, C1 : énoncés, repère du
+  tracé, cases rendus, 0 erreur de console.
+- **Écarts à la phase 0** :
+  - A1 v0 : a ∈ {±2, ±3} (±1 retiré : 1/a y vaut a).
+  - P1 v1 : n = 20 à 60 pages, montant pour 40 à 100 pages ; erreur de la case 2 « divisé par le prix en
+    centimes » au lieu de « quotient renversé ».
+  - Publiés : `81dda1bd` v0, v1, v3 à deux erreurs (la phase 0 en nommait deux) ; `24f7a007` « a − b » (sens de la
+    diminution) ; `570a6e6b` « quotient de la colonne voisine » remplacé par « produit » (il vaut la réponse dès que
+    le tableau est proportionnel) ; `d727be44` v1 « a − b » (baisse) ; `ef08a256` : à 50 %, « prix payé » et
+    « réduction recopiée » retirés (égaux à la réponse).
+- PR #4065 (lot), sans revue de code (données).
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 10 points relevés, 17 modèles publiés retenus exportés et lus ; erreurs prévues
   manquantes relevées ; page unique publiée.
 - 2026-12-14 : découpage et composition validés (« oui », quatre recommandations) ; phase 0 du lot proposée.
+- 2026-12-14 : phase 0 du lot validée (« oui »). Lot écrit (14 neufs ; 15 publiés complétés par deux agents), essai
+  local, PR #4065 ouverte.
