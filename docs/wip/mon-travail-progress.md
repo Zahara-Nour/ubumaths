@@ -511,3 +511,20 @@ Type choisi par Claude à la demande de David (« choisis pour moi ») : les sé
 - **Rendu vu à l'écran** (`pnpm voir`, Chromium, décor fictif en base de dev : séance du 2026-12-14 de 1SPE 1, lignes `e5e50000-…-0000000000a1` (série « Croissance exponentielle (essai) », 3 modèles) et `…a2` (série effacée `…ff`), réponses justes d'Élève 01) : « Mon travail » (« 1 / 3 modèles réussis », puis rangée dans « Fait cette semaine » ; « Série introuvable » + case) ; cahier du prof (« 1 / 4 » sur la ligne de la série, « 0 / 4 » de coches sur la série effacée) ; page de la série (bouton « Ajouter au cahier de texte »). 0 erreur de console. Dialogue non ouvert à l'écran (module couvert par l'intégration).
 - **`security-auditor` (opus)** : aucun bloquant, rien à corriger ; question d'accès tenue.
 - **`code-reviewer` (opus)** : aucun bloquant ni important. **Corrigés — mineurs** : libellé de la carte « k / n modèles faits » (pas « réussis » : Mon cours appelle « réussi » un modèle juste deux jours) ; test d'une ligne qui cite deux séries dont une effacée ; nom du test « point 1 ». **Notés sans action** : `series` devient un type suivi, une ligne qui ne cite que des séries passe automatique (prod : 0 ligne de ce genre, rien ne bascule) ; série gardée dont un modèle serait retiré : automatique mais jamais faisable, pas « introuvable » (cas exotique, à traiter sur cas réel) ; pas de test de panne de la RPC (même repli que les autres types).
+
+### PR 11 (carnets, constructions, documents) — phase 0 (posée le 2026-12-14)
+
+**Faits vérifiés** (code + prod en lecture seule) :
+
+- **Carnets Python** (`python_notebooks`) : l'élève n'en lit un que s'il est **donné à sa classe** (`is_notebook_assigned_to_student`) ; un carnet « public » n'est lisible que des profs. « Fait » mesurable (`python_notebook_checkpoint_runs.succeeded_at` par cellule de contrôle). Prod : **2 carnets, 0 public, 0 donné, 0 essai, 0 citation**. Le suivre exigerait une migration (la ligne doit ouvrir le carnet, Q7).
+- **Constructions** (`constructions`) : page ouverte à tous (`/constructions/<id>`), brouillon → 404 ; aucune trace de l'élève (rien qui dise « vue » ou « faite »). Prod : 92, dont 86 publiques ; 0 citation. Aujourd'hui une ligne qui la cite n'est pas automatique (type non suivi) : elle arrive déjà dans « Mon travail » avec la **coche** de l'élève et le lien.
+- **Documents** : le type `document` citable = les documents de l'assistant (`rag_documents`), **sans page** (référence inerte). Prod : **0**. Les documents de chapitre (`chapter_documents`, 45 dont 18 publiés, PDF / Drive) **ne se citent pas** du tout.
+- Prod : 2 lignes du cahier en tout ; aucune ne cite ces trois types : aucune transition.
+
+**Proposition** (cas réels d'abord) :
+
+1. **Constructions** : rien à suivre (aucune trace) ; la coche de l'élève reste la règle. Seul ajout possible : le raccourci « Ajouter au cahier de texte » sur la page d'une construction (prof). Brouillon cité → titre sans lien, comme un exercice Python privé.
+2. **Carnets** : reportés (aucun en usage, migration d'accès sans cas réel).
+3. **Documents de l'assistant** : rien (aucun, pas de page).
+
+**Questions** (message à David du 2026-12-14) : Q46 raccourci sur les constructions, ou clore les types ici ; Q47 carnets reportés ; Q48 citer les documents de chapitre (PDF) dans le cahier, sujet neuf ; libellé « modèles faits » (PR 10) toujours en attente.
