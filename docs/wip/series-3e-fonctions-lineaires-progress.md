@@ -182,7 +182,7 @@ les specs ajoutées changent.
 
 ## Lot écrit (2026-12-14)
 
-- Générateurs : [`questions/series-3e-fonctions-lineaires.py`](questions/series-3e-fonctions-lineaires.py) → 14 modèles
+- Générateurs : `questions/series-3e-fonctions-lineaires.py` → 14 modèles
   dans `scripts/questions/3-series-fonctions-lineaires/` ; `questions/series-3e-fonctions-lineaires-publies-1.py`
   (5 publiés de la partie 1) et `…-publies-2.py` (10 publiés des pourcentages et de la Préparation), deux agents
   `pedagogy-expert` → `scripts/questions/3-series-fonctions-lineaires-publies/`. Contrôle contre l'export : seuls
