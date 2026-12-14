@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit, PR ouverte._
+_Mis à jour le 2026-12-14, après #4062._
 
-- **État** : phase 0 du lot validée (« je valide ») ; lot écrit et vérifié (14 neufs, erreurs prévues des 14
-  publiés), PR ouverte · **Prochaine action** : après le merge, worktree de rangement
-  (`ubumaths-wt-series-seconde-equations-rangement`) ; David crée les 14 brouillons en prod et écrit les erreurs
-  prévues des publiés ; puis migration de rangement (14 neufs + 7560468d, 911fab6d) · **En attente de David** :
-  rien avant le merge · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree /
-  branche** : `../ubumaths-wt-series-seconde-equations`, `feat/series-seconde-equations`.
+- **État** : lot mergé (#4062) ; worktree de rangement ouvert · **Prochaine action** : après les deux écritures de
+  David, commiter les ids, écrire la migration de rangement (14 neufs + 7560468d → 2-265, 911fab6d → 2-279), test
+  rouge sans elle, `security-auditor`, PR · **En attente de David** : `create-questions --publier` (worktree de
+  rangement) et `update-published-questions --lot series-2de-equations --publier` (dépôt principal) · **Pièges en
+  cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
+  `../ubumaths-wt-series-seconde-equations-rangement`, `feat/series-seconde-equations-rangement`.
 
 ---
 
@@ -148,3 +148,11 @@ de tous ; seul leur rangement change).
   simulation : 14 cibles, 134 preuves rouges, aucun refus ; seuls `expectedErrors` et des specs changent. 26 erreurs
   retirées pour collision (mesurée sur 1 500 tirages par variation ; liste dans le générateur). Avertissement gardé :
   `834c734f` v4 (équation à quotients), hors des variations retenues dans les séries.
+- 2026-12-14 : #4062 mergée (CI verte). Worktree de rangement ouvert
+  (`ubumaths-wt-series-seconde-equations-rangement`, branche `feat/series-seconde-equations-rangement`), qui reçoit les
+  ids. Écritures en prod, par David :
+
+```bash
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-equations-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-seconde-equations-rangement/scripts/questions/2-series-equations --publier
+pnpm tsx scripts/update-published-questions.ts --lot series-2de-equations --publier
+```
