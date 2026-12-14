@@ -58,7 +58,7 @@ téléphone), 5f9ba34d à 19 px. Défaut des modèles publiés, hors de ce chant
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-13)
 
-Données : [`questions/series-6e-fractions-composition.py`](questions/series-6e-fractions-composition.py) (séries,
+Données : [`questions/series-6e-fractions-composition.py`](../../wip/questions/series-6e-fractions-composition.py) (séries,
 modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/4tJP97WcvyoFqw87QRbxvQ (capacité `db`).
 
