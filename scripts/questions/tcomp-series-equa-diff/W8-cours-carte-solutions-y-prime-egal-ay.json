@@ -1,0 +1,47 @@
+{
+	"id": "d8e0a5e0-d35f-4f65-a73e-27c90b8fd581",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay",
+		"point": "TCOMP-253"
+	},
+	"title": "Carte : solutions de y′ = ay",
+	"description": "Carte de cours : solutions x ↦ C e^(ax), C réel ; une seule avec f(x₀) = y₀ ; exemple y′ = −3y ; 2y′ = y donne a = ½",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les solutions de l'équation différentielle $y'=ay$ ? Combien vérifient une condition $f(x_0)=y_0$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$a$ est un réel. Les solutions sur $\\mathbb{R}$ de l'équation différentielle $y'=ay$ sont les fonctions $x\\mapsto Ce^{ax}$, où $C$ est un réel quelconque.",
+					"Pour $x_0$ et $y_0$ réels donnés, il existe **une seule** solution $f$ telle que $f(x_0)=y_0$.",
+					"Exemple : les solutions de $y'=-3y$ sont les $x\\mapsto Ce^{-3x}$. Celle qui vaut $4$ en $0$ : $Ce^{0}=C=4$, donc $f(x)=4e^{-3x}$.",
+					"Attention au coefficient : pour $2y'=y$, on écrit d'abord $y'=\\dfrac{1}{2}y$, donc $a=\\dfrac{1}{2}$."
+				]
+			},
+			"hint": "Pense à la dérivée de x ↦ e^(ax)."
+		},
+		{
+			"statement": "Quelles sont les solutions de $y'=-3y$ ? Laquelle vaut $4$ en $0$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$a$ est un réel. Les solutions sur $\\mathbb{R}$ de l'équation différentielle $y'=ay$ sont les fonctions $x\\mapsto Ce^{ax}$, où $C$ est un réel quelconque.",
+					"Pour $x_0$ et $y_0$ réels donnés, il existe **une seule** solution $f$ telle que $f(x_0)=y_0$.",
+					"Exemple : les solutions de $y'=-3y$ sont les $x\\mapsto Ce^{-3x}$. Celle qui vaut $4$ en $0$ : $Ce^{0}=C=4$, donc $f(x)=4e^{-3x}$.",
+					"Attention au coefficient : pour $2y'=y$, on écrit d'abord $y'=\\dfrac{1}{2}y$, donc $a=\\dfrac{1}{2}$."
+				]
+			},
+			"hint": "Remplace a par −3 dans la forme générale."
+		}
+	],
+	"testSpecs": []
+}
