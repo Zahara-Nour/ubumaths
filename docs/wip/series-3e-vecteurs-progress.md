@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot écrit, PR #4102 ouverte._
+_Mis à jour le 2026-12-15, après #4102._
 
-- **État** : phase 0 validée ; lot écrit (19 neufs + 2 publiés complétés, lot `vecteurs-erreurs-3`), essai local
-  fait, PR #4102 (`feat/series-3e-vecteurs`, worktree `../ubumaths-wt-series-3e-vecteurs`) · **Prochaine action** :
-  après le merge, David crée les brouillons en prod (`create-questions --publier`) et lance
-  `update-published-questions --lot vecteurs-erreurs-3 --publier` ; puis migration de rangement (worktree neuf),
-  relecture dans `/dev/modeles`, publication, fichier des séries · **En attente de David** : les deux écritures en
-  prod après le merge · **Pièges en cours** : aucun · **Worktree / branche** : ci-dessus.
+- **État** : lot mergé (#4102) ; worktree de rangement ouvert (`../ubumaths-wt-series-3e-vecteurs-rangement`, branche
+  `feat/series-3e-vecteurs-rangement`), simulations vertes (19 à créer, 2 publiés à mettre à jour) · **Prochaine
+  action** : après les deux écritures de David, commiter les ids écrits dans `scripts/questions/3-series-vecteurs/`,
+  migration de rangement (`migration-rangement.ts`), test d'intégration, `security-auditor`, PR · **En attente de
+  David** : `create-questions --publier` et `update-published-questions --lot vecteurs-erreurs-3 --publier`, lancés
+  depuis le worktree de rangement · **Pièges en cours** : aucun · **Worktree / branche** : ci-dessus.
 
 ---
 
@@ -194,3 +194,5 @@ dans `/dev/modeles`, publication par David ; puis le fichier des séries.
   PR #4102.
 - Piège vu : l'aperçu admin (`pnpm voir`) a montré 10 fois sur 10 la même variation de P1, alors que le générateur
   tire 500/500 sur 1 000 graines ; pour voir une variation, créer en local une copie d'essai à une seule variation.
+- 2026-12-15 : #4102 mergée (un conflit avec `main` sur la liste des lots, résolu en gardant les deux). Worktree de
+  rangement ouvert ; écritures en prod demandées à David.
