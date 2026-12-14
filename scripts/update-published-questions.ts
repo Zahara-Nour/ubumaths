@@ -39,7 +39,7 @@
  *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3, angles-erreurs-6,
  *          binomiale-erreurs-tspe, series-2de-equations, fonctions-lineaires-erreurs-3,
  *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp,
- *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3
+ *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3, series-2de-variations
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -502,6 +502,26 @@ const SERIES_2DE_INFORMATION: readonly string[] = [
 	'de146ac1-f0fb-413c-996e-3132a1f02f7e', // 2 « Variation absolue d'une grandeur »,
 	'e05bb79b-f304-4bab-a856-ee73b5a20e6a', // 2 « Trouver le pourcentage de diminution »,
 	'e12e58cb-1630-4bfe-bb43-5726c325a918' // 2 « Trouver le coefficient multiplicateur »
+];
+
+/** Erreurs prévues des modèles publiés repris dans les séries des Variations de fonctions (2de) */
+const SERIES_2DE_VARIATIONS: readonly string[] = [
+	'0d0e88f5-3825-418f-b12b-d6e541fbecba', // 3 « Lire un coefficient directeur entier »
+	'39154ac5-b4b2-4995-a953-ab980156bce1', // 2 « Extremums lus sur une courbe »
+	'3cacefc5-59a1-498e-a453-fc25369110f9', // 2 « Boucle non bornée (while) »
+	'6670b161-4120-44a4-a6fd-22c8db71d2a1', // 2 « Fonction affine : variations, signe et droite »
+	'6fc38e87-cafa-4ef7-bda8-c4c8e2caab28', // 2 « Démontrer le sens de variation d'une fonction affine »
+	'75fe996a-ba8e-4e72-a1c3-536078b8254e', // 2 « Résoudre l'équation $f(x)=k$ »
+	'7f82d15a-1c46-4bd5-81bc-a9f5e21048ed', // 2 « Dresser le tableau de variations d'une fonction lu sur sa courbe »
+	'9e35f8ba-9427-40ad-a62a-13422f50442b', // 2 « Lire un tableau de variations »
+	'a55ad3b4-6013-455d-83a5-7ee32516c374', // 2 « Résoudre graphiquement une inéquation f(x) < k (affine) »
+	'aeaff491-9215-47c0-aba1-c021a335d6d0', // 2 « Résoudre f(x) < k (fonction affine) »
+	'b9771108-fe6a-4f37-8b49-671b5627f5d3', // 3 « Lire un coefficient directeur fractionnaire »
+	'c64028b0-2001-4320-a02b-5d0692089d1a', // 3 « Lire l'ordonnée à l'origine »
+	'd01cf16b-5e0b-49e6-b950-0f1cf18462ef', // 2 « Approcher un maximum par balayage, en Python »
+	'd49de3f3-05c3-4986-8825-9e13b4544161', // 2 « Résoudre f(x) = k (fonction affine) »
+	'e372112e-c0f1-4b8d-9fad-cf84372bd1dc', // 2 « Maximum et minimum sur un intervalle »
+	'f34d0f5f-08fc-40ee-b102-ab835f93681b' // 2 « Longueur approchée d'une portion de courbe, en Python »
 ];
 
 /** Erreurs prévues des modèles publiés repris dans les séries des Équations et inéquations (2de) */
@@ -1014,6 +1034,10 @@ const LOTS: Record<string, Lot> = {
 	'series-2de-equations': {
 		dossier: 'scripts/questions/2-series-equations-publies',
 		cibles: SERIES_2DE_EQUATIONS
+	},
+	'series-2de-variations': {
+		dossier: 'scripts/questions/2-series-variations-publies',
+		cibles: SERIES_2DE_VARIATIONS
 	},
 	'ajustement-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-ajustement-erreurs',
