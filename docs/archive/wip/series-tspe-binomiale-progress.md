@@ -45,7 +45,7 @@ de 1re spé, marche aléatoire, doublons).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
 
-Données : [`questions/series-tspe-binomiale-composition.py`](questions/series-tspe-binomiale-composition.py)
+Données : [`questions/series-tspe-binomiale-composition.py`](../../wip/questions/series-tspe-binomiale-composition.py)
 (24 séries dont 1 de Préparation, 199 questions comptées par script). Page à cocher, une fiche par série :
 https://claude.ai/artifact/1gUz9LPkBjgBgDFtruKjzp (capacité `db`).
 
