@@ -1,0 +1,47 @@
+{
+	"id": "e4a21734-dca1-463a-a68e-cb78358c5abb",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > égalité de fractions",
+		"point": "6-132"
+	},
+	"title": "Cours : écrire des fractions égales",
+	"description": "Carte de cours : multiplier ou diviser numérateur et dénominateur par un même nombre ; entier en fraction ; ajouter ne marche pas",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment obtenir une fraction égale à $\\frac{3}{4}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On obtient une fraction égale en **multipliant** le numérateur et le dénominateur par un même nombre non nul : $\\frac{3}{4}=\\frac{3\\times5}{4\\times5}=\\textcolor{{{color:primary.0}}}{\\frac{15}{20}}$.",
+					"Ou en les **divisant** par un même nombre : $\\frac{12}{18}=\\frac{12\\div6}{18\\div6}=\\textcolor{{{color:primary.0}}}{\\frac{2}{3}}$ (on dit qu'on **simplifie**).",
+					"Un entier s'écrit aussi en fraction : $5=\\frac{5}{1}=\\textcolor{{{color:primary.0}}}{\\frac{20}{4}}$.",
+					"Ajouter un même nombre en haut et en bas ne donne **pas** une fraction égale : $\\frac{2}{3}\\neq\\frac{3}{4}$."
+				]
+			},
+			"hint": "Que peut-on faire au numérateur et au dénominateur en même temps ?"
+		},
+		{
+			"statement": "Comment simplifier $\\frac{12}{18}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On obtient une fraction égale en **multipliant** le numérateur et le dénominateur par un même nombre non nul : $\\frac{3}{4}=\\frac{3\\times5}{4\\times5}=\\textcolor{{{color:primary.0}}}{\\frac{15}{20}}$.",
+					"Ou en les **divisant** par un même nombre : $\\frac{12}{18}=\\frac{12\\div6}{18\\div6}=\\textcolor{{{color:primary.0}}}{\\frac{2}{3}}$ (on dit qu'on **simplifie**).",
+					"Un entier s'écrit aussi en fraction : $5=\\frac{5}{1}=\\textcolor{{{color:primary.0}}}{\\frac{20}{4}}$.",
+					"Ajouter un même nombre en haut et en bas ne donne **pas** une fraction égale : $\\frac{2}{3}\\neq\\frac{3}{4}$."
+				]
+			},
+			"hint": "Cherche un nombre qui divise $12$ et $18$."
+		}
+	],
+	"testSpecs": []
+}

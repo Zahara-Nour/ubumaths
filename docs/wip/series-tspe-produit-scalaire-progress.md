@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 du lot validée._
+_Mis à jour le 2026-12-14, lot écrit._
 
-- **État** : phase 0 du lot validée (2026-12-14) ; écriture en cours dans le worktree (3 agents : N1–N15, N16–N23,
-  erreurs des 20 publiés) · **Prochaine action** : relire les sorties, `question:specs`, simulation `create-questions` et
-  `update-published-questions`, essai local, commit, PR · **En attente de David** : rien · **Pièges en cours** : modèle de
-  chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : `../ubumaths-wt-series-tspe-produit-scalaire`,
-  `feat/series-tspe-produit-scalaire`.
+- **État** : lot écrit et commité sur la branche (23 neufs, 113 erreurs prévues sur 19 publiés) · **Prochaine
+  action** : David crée les 23 brouillons en prod (`create-questions --publier`, chemins du worktree), puis migration de
+  rangement, PR · **En attente de David** : la commande `create-questions` · **Pièges en cours** : modèle de chapitre en
+  `draft`, 0 chapitre lié ; outil n° 124 (erreur prévue sur un choix d'auteur) · **Worktree / branche** :
+  `../ubumaths-wt-series-tspe-produit-scalaire`, `feat/series-tspe-produit-scalaire`.
 
 ---
 
@@ -145,3 +145,24 @@ variations retenues, contrôle par script que rien d'autre ne change, puis `upda
 - Instantané de prod des 20 publiés : `scripts/questions/tspe-series-produit-scalaire-publies/`.
 - Générateurs : `docs/wip/questions/series-tspe-produit-scalaire-a.py` (N1–N15), `-b.py` (N16–N23) →
   `scripts/questions/tspe-series-produit-scalaire/` ; `-erreurs.py` → `scripts/questions/tspe-series-produit-scalaire-erreurs/`.
+- **23 neufs** : `question:specs` 23/23 (code 0, specs vertes, tous les tirages réussis, aucun avertissement) ;
+  `create-questions` en simulation : 23 à créer, 0 déjà en base. Essai en base locale (copie dans le scratchpad) : 23
+  créés ; aperçus admin de N11, N20, N22 (`pnpm voir --compte admin --chrome`) : cube, droite et plan teinté dessinés, 0
+  erreur de console.
+- **Écarts à la phase 0** :
+  - Les cases choix et vrai/faux **n'ont pas de message par mauvaise option** : le générateur refuse une erreur prévue
+    sur une case choix écrite par l'auteur (`expectedErrorOfChoice` ne sert qu'au QCM tiré des erreurs prévues). Le
+    piège de chaque option est dit dans la correction. Outil n° 124 ajouté à `outils-manquants.md`.
+  - N15 a 3 variations (M dans le plan, M hors du plan, coordonnée manquante) : avec un seul tirage, AM⃗·n⃗ = 0 rendait
+    « MA⃗ au lieu de AM⃗ » égal à la bonne réponse. « Vecteur à l'envers » remplacé, là où le produit vaut 0, par
+    « coordonnées du point » et « somme au lieu de différence ». N15 v3 : 4 erreurs.
+  - N22 : les deux cases qui valent 0 (cote de BD⃗, ordonnée de BE⃗) ont deux erreurs, pas trois (la troisième aurait été
+    inventée).
+- **Erreurs prévues des publiés** : **113 erreurs sur 19 modèles**, une spec chacune ; `question:specs` 19/19 verts ;
+  contrôle par script : seuls `expectedErrors` et des specs en fin de `testSpecs` changent ; chaque erreur parcourue
+  sur 120 000 à 400 000 tirages : jamais égale à la bonne réponse. Lot `produit-scalaire-erreurs-tspe` de
+  `update-published-questions.ts`, simulation : 19 cibles, preuves rouges sur le contenu actuel, aucun arrêt.
+  - **Sans erreur sûre** (l'avertissement de `question:specs` reste) : `62e446cb` (distance AB : AB² = AB quand AB = 1,
+    z oublié égal quand z_A = z_B…), `1277a5b6` v2 (une coordonnée ou le produit peut être nul).
+  - **Une seule erreur sûre** : `1277a5b6` v1, `7c8bd127`, `4f056eb3`, `274804ba` (réponse 0, sans variable : MH × HN).
+    Les autres candidates égalent la bonne réponse sur un tirage (produit nul, longueur 1, triangle isocèle).

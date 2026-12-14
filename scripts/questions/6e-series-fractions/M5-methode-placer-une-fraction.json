@@ -1,0 +1,104 @@
+{
+	"id": "3eaa1c4e-fa3f-4334-8c2f-722e4631b403",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > droite graduée",
+		"point": "6-128"
+	},
+	"title": "Méthode : placer une fraction sur une demi-droite graduée",
+	"description": "Choix : partager l'unité en b et compter a parts (pièges : unité en a, entre a et a + 1, b graduations après a)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour placer $\\frac{{{a}}}{{{b}}}$ sur une demi-droite graduée, que fait-on ?\n\n```choix\n- On partage l'unité en ${{b}}$ parts égales, et on en compte ${{a}}$ depuis $0$\n- On partage l'unité en ${{a}}$ parts égales, et on en compte ${{b}}$\n- On place le point entre ${{a}}$ et ${{eval:a+1}}$\n- On compte ${{b}}$ graduations après ${{a}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "q",
+					"expression": "1..2"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "a",
+					"expression": "eval:b*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur ${{b}}$ dit en combien de parts on partage l'unité : chaque part vaut $\\frac{1}{{{b}}}$.",
+					"$\\frac{{{a}}}{{{b}}}$, ce sont $\\textcolor{{{color:primary.0}}}{{{a}}}$ parts de $\\frac{1}{{{b}}}$ : on les compte depuis $0$. Le point tombe entre ${{q}}$ et ${{eval:q+1}}$."
+				]
+			},
+			"hint": "Que dit le dénominateur ? Que dit le numérateur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "unité en b, compter a",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"q": "1",
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : unité en a",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"q": "1",
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entre a et a + 1",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"q": "1",
+				"r": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b après a",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"q": "1",
+				"r": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
