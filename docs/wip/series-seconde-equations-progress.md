@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4066._
+_Mis à jour le 2026-12-14, rangement en prod, relecture demandée._
 
-- **État** : 14 brouillons en prod ; erreurs prévues des 14 publiés écrites (130, vérifié) ; #4066 mergée, seules
-  113816 et 113828 en attente (`migration list --linked`) · **Prochaine action** : après le `db:migrate` de David,
-  vérifier le rangement en prod (16 modèles), puis relecture des 14 brouillons dans `/dev/modeles?noeud=2&statut=draft` ·
-  **En attente de David** : `pnpm db:migrate` depuis le dépôt principal · **Pièges en cours** : modèle de chapitre en
-  `draft`, lié à aucune classe · **Worktree / branche** : aucun (retirés par `pr:merger`) ; le fichier des séries
-  ouvrira `../ubumaths-wt-series-seconde-equations-fichier`.
+- **État** : 14 brouillons rangés et tagués en prod (vérifié), 911fab6d et 7560468d sous « ax + b = c », 2-265 ;
+  erreurs prévues des 14 publiés en prod · **Prochaine action** : après la relecture de David, simulation puis
+  `publier-lot --publier` (David) ; puis le fichier des séries (worktree `../ubumaths-wt-series-seconde-equations-fichier`)
+  · **En attente de David** : relecture des 14 brouillons dans `/dev/modeles?noeud=2&statut=draft` (d'autres chantiers de
+  2de peuvent y avoir des brouillons) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -170,3 +170,6 @@ pnpm tsx scripts/update-published-questions.ts --lot series-2de-equations --publ
   l'état de la prod.
 - 2026-12-14 : #4066 mergée (CI verte), worktree retiré. `migration list --linked` : seules
   `20261214113816` et `20261214113828` en attente. `db:migrate` demandé à David.
+- 2026-12-14 : `db:migrate` par David : 113816 et 113828 appliquées (plus `20261214114035` de
+  `series-6e-proportionnalite`, mergée entre-temps). Vérifié en prod : 14/14 rangés et tagués, 7560468d et 911fab6d sous
+  « ax + b = c », 2-265. Relecture demandée à David.
