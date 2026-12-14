@@ -83,12 +83,13 @@ const logger = createServerLogger('server/journal-add-python');
 
 /**
  * Ce que le dialogue propose pour cette classe (séance, échéances, ouvert ou non, lignes qui
- * citent déjà l'exercice). Lecture en échec : exception.
+ * citent déjà l'exercice). Exercice illisible (inexistant, ou privé d'un autre) : `null`, comme
+ * le refus de l'écriture (revue PR 9). Lecture en échec : exception.
  */
 export async function readAddPythonExerciseForm(
 	supabase: Sb,
 	params: { classId: string; exerciseId: string; today: string; entryDate?: string }
-): Promise<AddPythonExerciseForm> {
+): Promise<AddPythonExerciseForm | null> {
 	const { classId, exerciseId, today } = params;
 	const todayCalendar = await getClassSessionCalendar(supabase, classId, today);
 	const entryDate = params.entryDate ?? defaultEntryDate(todayCalendar, today);
@@ -101,6 +102,7 @@ export async function readAddPythonExerciseForm(
 		isOpenToClass(supabase, classId, exerciseId),
 		readAlreadyCited(supabase, classId, exerciseId, today)
 	]);
+	if (open === null) return null;
 
 	return {
 		entryDate,
@@ -114,8 +116,15 @@ export async function readAddPythonExerciseForm(
 	};
 }
 
-/** Public, ou donné à la classe (une affectation de la classe). Lecture en échec : exception. */
-async function isOpenToClass(supabase: Sb, classId: string, exerciseId: string): Promise<boolean> {
+/**
+ * Public, ou donné à la classe (une affectation de la classe) ; `null` : exercice illisible.
+ * Lecture en échec : exception.
+ */
+async function isOpenToClass(
+	supabase: Sb,
+	classId: string,
+	exerciseId: string
+): Promise<boolean | null> {
 	const [exercise, assignment] = await Promise.all([
 		supabase.from('python_exercises').select('is_public').eq('id', exerciseId).maybeSingle(),
 		supabase
@@ -128,7 +137,8 @@ async function isOpenToClass(supabase: Sb, classId: string, exerciseId: string):
 	if (exercise.error || assignment.error) {
 		throw new Error((exercise.error ?? assignment.error)?.message);
 	}
-	return Boolean(exercise.data?.is_public) || (assignment.data ?? []).length > 0;
+	if (!exercise.data) return null;
+	return Boolean(exercise.data.is_public) || (assignment.data ?? []).length > 0;
 }
 
 /** Lignes de la classe qui citent l'exercice, échéance non passée (ou sans échéance). */

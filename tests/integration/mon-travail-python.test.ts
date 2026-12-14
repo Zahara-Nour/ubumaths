@@ -330,6 +330,7 @@ describe('Raccourci « Ajouter au cahier de texte »', () => {
 			today
 		});
 		expect(form).toMatchObject({ entryDate: today, open: true, alreadyCited: [] });
+		if (!form) throw new Error('formulaire attendu');
 
 		const result = await addPythonExerciseToJournal(prof as never, profId, {
 			classId: classeId,
@@ -356,7 +357,7 @@ describe('Raccourci « Ajouter au cahier de texte »', () => {
 			exerciseId: exo,
 			today
 		});
-		expect(again.alreadyCited).toEqual([{ entryDate: today, dueDate: isoPlus(3) }]);
+		expect(again?.alreadyCited).toEqual([{ entryDate: today, dueDate: isoPlus(3) }]);
 	});
 
 	it('Q40 : son exercice privé non donné : le dialogue le dit, la ligne s’écrit', async () => {
@@ -366,7 +367,7 @@ describe('Raccourci « Ajouter au cahier de texte »', () => {
 			exerciseId: exo,
 			today
 		});
-		expect(form.open).toBe(false);
+		expect(form?.open).toBe(false);
 
 		const result = await addPythonExerciseToJournal(prof as never, profId, {
 			classId: classeId,
@@ -380,6 +381,13 @@ describe('Raccourci « Ajouter au cahier de texte »', () => {
 
 	it('exercice privé d’un autre : refusé, ni séance ni ligne', async () => {
 		const priveAdmin = await nouvelExercice({ auteur: adminId, public: false });
+		expect(
+			await readAddPythonExerciseForm(prof as never, {
+				classId: classeId,
+				exerciseId: priveAdmin,
+				today
+			})
+		).toBeNull();
 		const result = await addPythonExerciseToJournal(prof as never, profId, {
 			classId: classeId,
 			exerciseId: priveAdmin,

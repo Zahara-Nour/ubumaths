@@ -82,27 +82,25 @@ export async function readStudentHomeworkPython(
 	const allIds = [...new Set(cited.flatMap((c) => c.ids))];
 	if (allIds.length === 0) return out;
 
-	const [readable, successes] = await Promise.all([
-		// Sous la RLS de l'élève : seuls les exercices qu'il peut ouvrir reviennent
-		supabase.from('python_exercises').select('id').in('id', allIds),
-		supabase
-			.from('python_exercise_submissions')
-			.select('exercise_id, created_at')
-			.eq('student_id', studentId)
-			.eq('is_correct', true)
-			.in('exercise_id', allIds)
-	]);
-	if (readable.error || successes.error) {
-		logger.error(
-			'[python cité] Exercices ou essais illisibles :',
-			(readable.error ?? successes.error)?.message
-		);
+	let readableIds: string[];
+	let successes: { exercise_id: string; created_at: string }[];
+	try {
+		const [readable, rows] = await Promise.all([
+			// Sous la RLS de l'élève : seuls les exercices qu'il peut ouvrir reviennent
+			supabase.from('python_exercises').select('id').in('id', allIds),
+			readStudentSuccesses(supabase, studentId, allIds)
+		]);
+		if (readable.error) throw new Error(readable.error.message);
+		readableIds = (readable.data ?? []).map((row) => row.id);
+		successes = rows;
+	} catch (cause) {
+		logger.error('[python cité] Exercices ou essais illisibles :', cause);
 		return out;
 	}
 
-	const openIds = new Set((readable.data ?? []).map((row) => row.id.toLowerCase()));
+	const openIds = new Set(readableIds.map((id) => id.toLowerCase()));
 	const firstSuccess = new Map<string, string>();
-	for (const row of successes.data ?? []) {
+	for (const row of successes) {
 		const id = row.exercise_id.toLowerCase();
 		const known = firstSuccess.get(id);
 		if (!known || row.created_at < known) firstSuccess.set(id, row.created_at);
@@ -132,6 +130,33 @@ export async function readStudentHomeworkPython(
 		out.set(line.homeworkId, entry);
 	}
 	return out;
+}
+
+/**
+ * Les essais réussis de l'élève sur ces exercices. Par pages : un élève peut rendre à nouveau
+ * après une réussite, les lignes ne sont pas une par exercice (revue PR 9). Échec : exception.
+ */
+async function readStudentSuccesses(
+	supabase: Sb,
+	studentId: string,
+	exerciseIds: readonly string[]
+): Promise<{ exercise_id: string; created_at: string }[]> {
+	const rows: { exercise_id: string; created_at: string }[] = [];
+	for (let from = 0; ; from += SUBMISSIONS_PAGE) {
+		const { data, error } = await supabase
+			.from('python_exercise_submissions')
+			.select('exercise_id, created_at')
+			.eq('student_id', studentId)
+			.eq('is_correct', true)
+			.in('exercise_id', [...exerciseIds])
+			.order('created_at')
+			.order('id')
+			.range(from, from + SUBMISSIONS_PAGE - 1);
+		if (error) throw new Error(error.message);
+		rows.push(...(data ?? []));
+		if ((data ?? []).length < SUBMISSIONS_PAGE) break;
+	}
+	return rows;
 }
 
 /**

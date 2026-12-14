@@ -54,7 +54,9 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 	if (!classe) return Response.json({ error: 'Classe introuvable' }, { status: 404 });
 
 	try {
-		return Response.json(await readAddPythonExerciseForm(locals.supabase, parsed.data));
+		const form = await readAddPythonExerciseForm(locals.supabase, parsed.data);
+		if (!form) return Response.json({ error: 'Exercice introuvable' }, { status: 404 });
+		return Response.json(form);
 	} catch (e) {
 		logger.error(
 			'[raccourci python] formulaire illisible :',
