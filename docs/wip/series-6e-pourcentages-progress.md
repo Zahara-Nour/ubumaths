@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4080._
+_Mis à jour le 2026-12-14, après #4080 et le `db:migrate`._
 
-- **État** : PR #4080 mergée (24 brouillons, migration de rangement `20261214191514`, lot `pourcentages-erreurs-6`) ;
-  `update-published-questions --lot pourcentages-erreurs-6 --publier` passé par David (31 modifiés) · **Prochaine
-  action** : après le `db:migrate` de David, vérifier le rangement en prod (24 brouillons, nœuds et points), simuler
-  `publier-lot`, demander la relecture (`/dev/modeles?noeud=6&statut=draft`), puis `publier-lot --publier` (David),
-  puis fichier des séries dans un worktree neuf `series-6e-pourcentages-fichier` (générateur
+- **État** : PR #4080 mergée ; `update-published-questions --lot pourcentages-erreurs-6 --publier` passé (31) ;
+  `db:migrate` passé par David, rangement vérifié en prod (24 brouillons `grades {6}`, 24 avec nœud et point) ;
+  `publier-lot` simulé : 24 passent le contrôle · **Prochaine action** : relecture par David
+  (`/dev/modeles?noeud=6&statut=draft`), puis `publier-lot --dir scripts/questions/6e-series-pourcentages --publier`
+  (David), puis fichier des séries dans un worktree neuf `series-6e-pourcentages-fichier` (générateur
   `series-6e-pourcentages-fichier.py`, essai local, `creer-series-chapitre --publier` par David) · **En attente de
-  David** : `pnpm db:migrate` (seule migration en attente : la nôtre, vérifié par `migration list --linked`) ·
-  **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun (retirés par `pr:merger`).
+  David** : relecture des 24 brouillons · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
+  aucun.
 
 ---
 
@@ -240,6 +240,8 @@ la série Problèmes : oui ? Recommandation : oui.
 - PR #4080 mergée (`pr:merger`), worktree et branche retirés. `migration list --linked` : 1 en attente, la nôtre.
 - `update-published-questions --lot pourcentages-erreurs-6 --publier` lancé par David : 31 modifiés, tous encore
   publiés, relus conformes.
+- `db:migrate` lancé par David : seule la migration `20261214191514` appliquée. Vérifié en prod : 24 brouillons
+  `grades {6}`, 24 avec nœud, 24 avec point. `publier-lot` simulé : 24 brouillons passent le contrôle.
 
 ## Journal
 
