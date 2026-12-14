@@ -36,7 +36,7 @@
  *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6, fonctions-erreurs-3,
  *          logarithme-erreurs-tspe, series-2de-information, division-erreurs-6,
  *          ajustement-erreurs-tcomp, series-2de-vecteurs, fractions-erreurs-6,
- *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3
+ *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3, binomiale-erreurs-tspe
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -529,6 +529,22 @@ const PRODUIT_SCALAIRE_ERREURS_TSPE: readonly string[] = [
 	'fe407c88-478d-419e-aa02-8b3c8e1a917a' // 1_SPE « Produit scalaire avec les coordonnées »
 ];
 
+const BINOMIALE_ERREURS_TSPE: readonly string[] = [
+	'13e2d419-770b-4e97-a2f8-972d467cf2fc', // T_SPE,T_COMP « Loi géométrique : P(X = k), P(X ⩽ k), P(X > k) »
+	'570f91d5-75e6-4af8-b22b-67fae6c4bde1', // 1_SPE « Probabilité d'un événement du type X ≥ a, X < a ou a ≤ X ≤ b »
+	'5925e666-75c5-45a7-91d8-dd92f9853ead', // T_SPE « Deux ou trois tirages sans remise »
+	'76b4061b-1b1a-4513-9aeb-c991ca3d5334', // T_SPE,T_COMP « Loi géométrique : nombre moyen de tentatives »
+	'7d3632bb-f590-446f-8a4e-26e1e5fdcdbf', // T_SPE,T_COMP « Loi géométrique : absence de mémoire »
+	'883c9922-023c-47ee-acef-e112a13ae955', // T_SPE « Compléter l'arbre de trois épreuves »
+	'8d03f8c1-0a03-400e-9e1b-fa8ba0879579', // T_SPE « Loi de Poisson, limite de lois binomiales »
+	'a362079f-ec81-44c8-84f9-a994048b2f0e', // 1_SPE « Événements {X = a} et {X ⩽ a} »
+	'a4b9281f-3e12-4ae3-a4b7-3ac02043f491', // T_SPE,T_TECHNO « Démontrer l'expression de la probabilité de k succès dans un schéma de Bernoulli »
+	'd683e906-b1ca-44f0-bed5-8df2a9740b11', // 1_SPE,1_TECHNO « Probabilités de la loi de X à partir d'un arbre pondéré »
+	'ea48f760-341d-431b-89aa-49c1798de4d8', // T_SPE « Calculer avec des probabilités conditionnelles »
+	'eb12ac14-2618-43aa-995f-491d56a57406', // T_SPE « Arbre d'une succession : chemins, indépendance »
+	'ecf4d46b-02d5-4fd1-86db-eac7b017a257' // T_SPE,T_TECHNO « Probabilités totales »
+];
+
 const GEOMETRIE_REPEREE_ERREURS_1SPE: readonly string[] = [
 	'36c21f21-fee5-4d2e-a191-364b42039cd1', // 2 « Vecteur directeur d'une droite donnée par une équation »
 	'3a6583b5-9cc4-4005-9eb8-742828c5f7b4', // 1_SPE « Équation d’un cercle de centre et rayon donnés »
@@ -783,6 +799,10 @@ const LOTS: Record<string, Lot> = {
 	'produit-scalaire-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-produit-scalaire-erreurs',
 		cibles: PRODUIT_SCALAIRE_ERREURS_TSPE
+	},
+	'binomiale-erreurs-tspe': {
+		dossier: 'scripts/questions/tspe-series-binomiale-erreurs',
+		cibles: BINOMIALE_ERREURS_TSPE
 	},
 	'series-2de-information': {
 		dossier: 'scripts/questions/2-series-information-publies',
