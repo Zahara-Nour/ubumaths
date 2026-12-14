@@ -1,0 +1,407 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "6-138"
+	},
+	"title": "Méthode : quel énoncé pour un calcul de fractions",
+	"description": "Choix de l'énoncé qui se résout par un calcul donné (×, +, 1 − a/b ; piège : une donnée manque), pour inventer des problèmes ; nombres tirés",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quel énoncé se résout par le calcul $\\dfrac{{{p}}}{{{q}}} \\times {{N}}$ ?\n\n```choix\n- Un club compte ${{N}}$ membres ; les $\\dfrac{{{p}}}{{{q}}}$ sont des filles. Combien le club compte-t-il de filles ?\n- Léa lit les $\\dfrac{{{a}}}{{{b}}}$ d'un livre le matin et les $\\dfrac{{{c}}}{{{d}}}$ le soir. Quelle fraction du livre a-t-elle lue ?\n- Les $\\dfrac{{{a}}}{{{b}}}$ d'un gâteau ont été mangés. Quelle fraction du gâteau reste-t-il ?\n- Un club compte des filles et des garçons ; les $\\dfrac{{{p}}}{{{q}}}$ sont des filles. Combien le club compte-t-il de filles ?\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "2..{{eval:q-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "3..8"
+				},
+				{
+					"name": "N",
+					"expression": "eval:q*k"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["a*m+c<d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le calcul $\\dfrac{{{p}}}{{{q}}} \\times {{N}}$ prend une $\\textcolor{{{color:primary.0}}}{\\text{part}}$ d'un nombre : les $\\dfrac{{{p}}}{{{q}}}$ **de** ${{N}}$ membres.",
+					"Dans l'énoncé du club sans nombre de membres, il manque une donnée : on ne peut pas répondre."
+				]
+			},
+			"hint": "Que fait le calcul : prendre une part, réunir deux parts, ou chercher ce qui reste ?"
+		},
+		{
+			"statement": "Quel énoncé se résout par le calcul $\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{d}}}$ ?\n\n```choix\n- Léa lit les $\\dfrac{{{a}}}{{{b}}}$ d'un livre le matin et les $\\dfrac{{{c}}}{{{d}}}$ le soir. Quelle fraction du livre a-t-elle lue ?\n- Un club compte ${{N}}$ membres ; les $\\dfrac{{{p}}}{{{q}}}$ sont des filles. Combien le club compte-t-il de filles ?\n- Les $\\dfrac{{{a}}}{{{b}}}$ d'un gâteau ont été mangés. Quelle fraction du gâteau reste-t-il ?\n- Un club compte des filles et des garçons ; les $\\dfrac{{{p}}}{{{q}}}$ sont des filles. Combien le club compte-t-il de filles ?\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "2..{{eval:q-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "3..8"
+				},
+				{
+					"name": "N",
+					"expression": "eval:q*k"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["a*m+c<d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le calcul $\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{d}}}$ $\\textcolor{{{color:primary.0}}}{\\text{réunit}}$ deux parts d'un même tout : ce que Léa lit le matin et le soir.",
+					"Dans l'énoncé du club sans nombre de membres, il manque une donnée : on ne peut pas répondre."
+				]
+			},
+			"hint": "Que fait le calcul : prendre une part, réunir deux parts, ou chercher ce qui reste ?"
+		},
+		{
+			"statement": "Quel énoncé se résout par le calcul $1 - \\dfrac{{{a}}}{{{b}}}$ ?\n\n```choix\n- Les $\\dfrac{{{a}}}{{{b}}}$ d'un gâteau ont été mangés. Quelle fraction du gâteau reste-t-il ?\n- Un club compte ${{N}}$ membres ; les $\\dfrac{{{p}}}{{{q}}}$ sont des filles. Combien le club compte-t-il de filles ?\n- Léa lit les $\\dfrac{{{a}}}{{{b}}}$ d'un livre le matin et les $\\dfrac{{{c}}}{{{d}}}$ le soir. Quelle fraction du livre a-t-elle lue ?\n- Un club compte des filles et des garçons ; les $\\dfrac{{{p}}}{{{q}}}$ sont des filles. Combien le club compte-t-il de filles ?\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "2..{{eval:q-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "3..8"
+				},
+				{
+					"name": "N",
+					"expression": "eval:q*k"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["a*m+c<d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le calcul $1 - \\dfrac{{{a}}}{{{b}}}$ cherche ce qui $\\textcolor{{{color:primary.0}}}{\\text{reste}}$ du tout ($1$, le gâteau entier) quand on en enlève une part.",
+					"Dans l'énoncé du club sans nombre de membres, il manque une donnée : on ne peut pas répondre."
+				]
+			},
+			"hint": "Que fait le calcul : prendre une part, réunir deux parts, ou chercher ce qui reste ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "énoncé du produit",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : reste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : donnée manquante",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "énoncé de la somme",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : reste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : donnée manquante",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "énoncé du reste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : donnée manquante",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

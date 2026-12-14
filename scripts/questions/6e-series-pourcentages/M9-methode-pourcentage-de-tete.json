@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "6-141"
+	},
+	"title": "Méthode : calculer un pourcentage usuel de tête",
+	"description": "Choix du calcul : 50 % = ÷ 2, 25 % = ÷ 4, 75 % = ÷ 4 × 3 (pièges : − p, ÷ p, × p), N tiré",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $50\\,\\%$ de ${{N}}$ de tête, quel calcul fait-on ?\n\n```choix\n- ${{N}} \\div 2$\n- ${{N}} - 50$\n- ${{N}} \\div 50$\n- ${{N}} \\times 50$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "5..40"
+				},
+				{
+					"name": "N",
+					"expression": "eval:4*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$50\\,\\% = \\dfrac{50}{100} = \\dfrac{1}{2}$ : c'est la moitié, ${{N}} \\textcolor{{{color:primary.0}}}{\\div 2}$.",
+					"On ne retranche pas le pourcentage, on ne divise ni ne multiplie par lui : $50\\,\\%$, c'est $50$ parts sur $100$."
+				]
+			},
+			"hint": "À quelle fraction simple correspond $50\\,\\%$ ?"
+		},
+		{
+			"statement": "Pour calculer $25\\,\\%$ de ${{N}}$ de tête, quel calcul fait-on ?\n\n```choix\n- ${{N}} \\div 4$\n- ${{N}} - 25$\n- ${{N}} \\div 25$\n- ${{N}} \\times 25$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "5..40"
+				},
+				{
+					"name": "N",
+					"expression": "eval:4*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$25\\,\\% = \\dfrac{25}{100} = \\dfrac{1}{4}$ : c'est le quart, ${{N}} \\textcolor{{{color:primary.0}}}{\\div 4}$.",
+					"On ne retranche pas le pourcentage, on ne divise ni ne multiplie par lui : $25\\,\\%$, c'est $25$ parts sur $100$."
+				]
+			},
+			"hint": "À quelle fraction simple correspond $25\\,\\%$ ?"
+		},
+		{
+			"statement": "Pour calculer $75\\,\\%$ de ${{N}}$ de tête, quel calcul fait-on ?\n\n```choix\n- $({{N}} \\div 4) \\times 3$\n- ${{N}} - 75$\n- ${{N}} \\div 75$\n- $({{N}} \\div 3) \\times 4$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "5..40"
+				},
+				{
+					"name": "N",
+					"expression": "eval:4*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$75\\,\\% = \\dfrac{75}{100} = \\dfrac{3}{4}$ : trois quarts, $({{N}} \\div 4) \\textcolor{{{color:primary.0}}}{\\times 3}$.",
+					"On ne retranche pas le pourcentage, on ne divise ni ne multiplie par lui : $75\\,\\%$, c'est $75$ parts sur $100$."
+				]
+			},
+			"hint": "À quelle fraction simple correspond $75\\,\\%$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "moitié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "10",
+				"N": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : − 50",
+			"variationIndex": 0,
+			"variables": {
+				"k": "10",
+				"N": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 50",
+			"variationIndex": 0,
+			"variables": {
+				"k": "10",
+				"N": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 50",
+			"variationIndex": 0,
+			"variables": {
+				"k": "10",
+				"N": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "quart",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10",
+				"N": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : − 25",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10",
+				"N": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 25",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10",
+				"N": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 25",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10",
+				"N": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "trois quarts",
+			"variationIndex": 2,
+			"variables": {
+				"k": "10",
+				"N": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : − 75",
+			"variationIndex": 2,
+			"variables": {
+				"k": "10",
+				"N": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 75",
+			"variationIndex": 2,
+			"variables": {
+				"k": "10",
+				"N": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quart et tiers échangés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "10",
+				"N": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,180 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > multiplication",
+		"point": "6-136"
+	},
+	"title": "Vrai ou faux : multiplier une fraction par un entier",
+	"description": "Vrai ou faux : on ne multiplie pas le dénominateur, n × 1/b = n/b, ordre des facteurs (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$\\dfrac{{{a}}}{{{b}}} \\times {{n}} = \\dfrac{{{a}} \\times {{n}}}{{{b}} \\times {{n}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On multiplie seulement le **numérateur** : $\\dfrac{{{a}}}{{{b}}} \\times {{n}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:a*n}}}{{{b}}}}$.",
+					"En multipliant aussi le dénominateur, on retrouve $\\dfrac{{{a}}}{{{b}}}$ : le nombre n'a pas été multiplié."
+				]
+			},
+			"hint": "Le dénominateur change-t-il ?"
+		},
+		{
+			"statement": "${{n}} \\times \\dfrac{1}{{{b}}} = \\dfrac{{{n}}}{{{b}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..12"
+				}
+			],
+			"conditions": ["n!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{n}} \\times \\dfrac{1}{{{b}}}$, ce sont ${{n}}$ fois $\\dfrac{1}{{{b}}}$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{{{n}}}{{{b}}}}$."
+				]
+			},
+			"hint": "Combien de fois prend-on $\\dfrac{1}{{{b}}}$ ?"
+		},
+		{
+			"statement": "$\\dfrac{{{a}}}{{{b}}} \\times {{n}} = {{n}} \\times \\dfrac{{{a}}}{{{b}}}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans une multiplication, on peut $\\textcolor{{{color:primary.0}}}{\\text{échanger}}$ les facteurs : le résultat est le même."
+				]
+			},
+			"hint": "L'ordre des facteurs compte-t-il dans une multiplication ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"a": "2",
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"a": "2",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"n": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"n": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"a": "2",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"a": "2",
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

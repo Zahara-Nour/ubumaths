@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > définition",
+		"point": "6-105"
+	},
+	"title": "Cours : un pourcentage",
+	"description": "Carte de cours : p % = p/100, « p sur 100 », exemple des élèves, 100 % le tout, 50 % la moitié, 25 % le quart, 10 % le dixième",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veut dire « $30\\,\\%$ des élèves sont demi-pensionnaires » ? Que valent $100\\,\\%$, $50\\,\\%$, $25\\,\\%$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$p\\,\\%$ se lit « $p$ **pour cent** » : c'est $\\dfrac{p}{100}$, « $p$ **sur** $100$ ».",
+					"« $30\\,\\%$ des élèves sont demi-pensionnaires » : sur $100$ élèves, $\\textcolor{{{color:primary.0}}}{30}$ le sont.",
+					"$100\\,\\%$, c'est **le tout** ; $50\\,\\%$, **la moitié** ; $25\\,\\%$, **le quart** ; $10\\,\\%$, **le dixième**."
+				]
+			},
+			"hint": "Que veut dire « pour cent » ?"
+		}
+	],
+	"testSpecs": []
+}

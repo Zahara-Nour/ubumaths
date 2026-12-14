@@ -1,0 +1,407 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "6-137"
+	},
+	"title": "Méthode : quel calcul pour un problème de fractions",
+	"description": "Choix du calcul : une part d'un tout (×), deux parts réunies (+), ce qui reste (1 − a/b), nombres tirés",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une classe de ${{N}}$ élèves, les $\\dfrac{{{p}}}{{{q}}}$ sont demi-pensionnaires. Combien d'élèves sont demi-pensionnaires ?\n\nQuel calcul répond à la question ?\n\n```choix\n- $\\dfrac{{{p}}}{{{q}}} \\times {{N}}$\n- $\\dfrac{{{p}}}{{{q}}} + {{N}}$\n- ${{N}} - \\dfrac{{{p}}}{{{q}}}$\n- ${{N}} \\div \\dfrac{{{p}}}{{{q}}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "2..{{eval:q-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "3..8"
+				},
+				{
+					"name": "N",
+					"expression": "eval:q*k"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["a*m+c<d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche les $\\dfrac{{{p}}}{{{q}}}$ **de** ${{N}}$ élèves : « de » se traduit par $\\textcolor{{{color:primary.0}}}{\\times}$, on calcule $\\dfrac{{{p}}}{{{q}}} \\times {{N}}$.",
+					"On n'ajoute ni ne retranche une fraction à un nombre d'élèves, et on ne divise pas."
+				]
+			},
+			"hint": "Traduis « les … de … » par une opération."
+		},
+		{
+			"statement": "Hugo peint les $\\dfrac{{{a}}}{{{b}}}$ d'un mur en rouge et les $\\dfrac{{{c}}}{{{d}}}$ en bleu. Quelle fraction du mur est peinte ?\n\nQuel calcul répond à la question ?\n\n```choix\n- $\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{d}}}$\n- $1 - \\dfrac{{{a}}}{{{b}}} - \\dfrac{{{c}}}{{{d}}}$\n- $\\dfrac{{{c}}}{{{d}}} - \\dfrac{{{a}}}{{{b}}}$\n- $\\dfrac{{{a}}}{{{b}}} \\times \\dfrac{{{c}}}{{{d}}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "2..{{eval:q-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "3..8"
+				},
+				{
+					"name": "N",
+					"expression": "eval:q*k"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["a*m+c<d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La partie peinte, c'est la partie rouge $\\textcolor{{{color:primary.0}}}{+}$ la partie bleue : $\\dfrac{{{a}}}{{{b}}} + \\dfrac{{{c}}}{{{d}}}$.",
+					"$1 - \\dfrac{{{a}}}{{{b}}} - \\dfrac{{{c}}}{{{d}}}$ donnerait la partie **non** peinte ; une différence ou un produit ne réunit pas les deux parties."
+				]
+			},
+			"hint": "La partie peinte est-elle faite de plusieurs morceaux ?"
+		},
+		{
+			"statement": "Inès dépense les $\\dfrac{{{a}}}{{{b}}}$ de son argent. Quelle fraction de son argent lui reste-t-il ?\n\nQuel calcul répond à la question ?\n\n```choix\n- $1 - \\dfrac{{{a}}}{{{b}}}$\n- $\\dfrac{{{a}}}{{{b}}}$\n- $\\dfrac{{{a}}}{{{b}}} + 1$\n- $\\dfrac{{{b}}}{{{a}}}$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "2..{{eval:q-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "3..8"
+				},
+				{
+					"name": "N",
+					"expression": "eval:q*k"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["a*m+c<d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tout son argent, c'est $1$ (le tout). Elle en dépense $\\dfrac{{{a}}}{{{b}}}$ : il reste $1 \\textcolor{{{color:primary.0}}}{-} \\dfrac{{{a}}}{{{b}}}$.",
+					"$\\dfrac{{{a}}}{{{b}}}$ est ce qu'elle dépense, pas ce qui reste ; ajouter $1$ ou renverser la fraction ne donne pas le reste."
+				]
+			},
+			"hint": "Quelle fraction représente tout son argent ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "somme",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : le reste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "5",
+				"m": "2",
+				"d": "10",
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1 − a/b",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "1",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a/b",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "1",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a/b + 1",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "1",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : renversée",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"p": "3",
+				"k": "7",
+				"N": "28",
+				"b": "3",
+				"m": "2",
+				"d": "6",
+				"a": "1",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

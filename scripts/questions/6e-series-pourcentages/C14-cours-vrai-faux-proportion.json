@@ -1,0 +1,147 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "6-140"
+	},
+	"title": "Vrai ou faux : proportion et pourcentage",
+	"description": "Vrai ou faux : a sur d n'est pas a %, 1 sur 4 = 25 %, 10k sur 1 000 = k % (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{a}}$ élèves sur ${{d}}$, c'est ${{a}}\\,\\%$ des élèves.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "20|25|50"
+				},
+				{
+					"name": "a",
+					"expression": "2..{{eval:d-1}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{a}}$ sur ${{d}}$, c'est $\\dfrac{{{a}}}{{{d}}} = \\dfrac{{{eval:a*100/d}}}{100}$, soit $\\textcolor{{{color:primary.0}}}{{{eval:a*100/d}}\\,\\%}$.",
+					"${{a}}\\,\\%$ voudrait dire ${{a}}$ sur $100$, or le tout n'est pas $100$."
+				]
+			},
+			"hint": "Le tout vaut-il $100$ ?"
+		},
+		{
+			"statement": "$1$ sur $4$, c'est $25\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\dfrac{1}{4} = \\dfrac{25}{100} = \\textcolor{{{color:primary.0}}}{25\\,\\%}$."
+				]
+			},
+			"hint": "Écris $\\dfrac{1}{4}$ avec le dénominateur $100$."
+		},
+		{
+			"statement": "${{eval:10*k}}$ sur $1\\,000$, c'est ${{k}}\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..99"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\dfrac{{{eval:10*k}}}{1\\,000} = \\dfrac{{{k}}}{100}$ (on divise par $10$) : c'est $\\textcolor{{{color:primary.0}}}{{{k}}\\,\\%}$."
+				]
+			},
+			"hint": "Divise le numérateur et le dénominateur par $10$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"d": "25",
+				"a": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"d": "25",
+				"a": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"k": "37"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"k": "37"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

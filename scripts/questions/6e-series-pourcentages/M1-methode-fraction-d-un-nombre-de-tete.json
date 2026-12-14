@@ -1,0 +1,107 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > fraction d'une quantité",
+		"point": "6-131"
+	},
+	"title": "Méthode : calculer une fraction d'un nombre de tête",
+	"description": "Choix de la démarche : diviser par le dénominateur puis multiplier par le numérateur (pièges : l'inverse, échanger, ajouter), nombres tirés",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $\\dfrac{{{a}}}{{{b}}}$ de ${{n}}$ de tête, que fait-on ?\n\n```choix\n- On divise ${{n}}$ par ${{b}}$, puis on multiplie le résultat par ${{a}}$\n- On multiplie ${{n}}$ par ${{b}}$, puis on divise le résultat par ${{a}}$\n- On divise ${{n}}$ par ${{a}}$, puis on multiplie le résultat par ${{b}}$\n- On ajoute $\\dfrac{{{a}}}{{{b}}}$ à ${{n}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "a",
+					"expression": "2..{{eval:b-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "n",
+					"expression": "eval:b*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{{{a}}}{{{b}}}$ de ${{n}}$ : on partage ${{n}}$ en ${{b}}$ parts égales (${{n}} \\div {{b}} = {{k}}$), puis on prend ${{a}}$ de ces parts (${{k}} \\times {{a}} = \\textcolor{{{color:primary.0}}}{{{eval:k*a}}}$).",
+					"Le dénominateur dit en combien de parts on partage, le numérateur combien on en prend : échanger les deux, ou ajouter, ne donne pas la fraction du nombre."
+				]
+			},
+			"hint": "Que dit le dénominateur ? Et le numérateur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "diviser puis multiplier",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"a": "3",
+				"k": "8",
+				"n": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : × b puis ÷ a",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"a": "3",
+				"k": "8",
+				"n": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ a puis × b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"a": "3",
+				"k": "8",
+				"n": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"a": "3",
+				"k": "8",
+				"n": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

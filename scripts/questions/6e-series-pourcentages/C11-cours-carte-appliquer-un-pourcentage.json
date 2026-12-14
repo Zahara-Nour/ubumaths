@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "6-141"
+	},
+	"title": "Cours : appliquer un pourcentage",
+	"description": "Carte de cours : p % de N = p/100 × N, 50 / 25 / 10 / 75 % de tête, décomposer 60 % = 50 % + 10 %, réduction",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on $20\\,\\%$ de $30$ ? Et $60\\,\\%$ de $40$ de tête ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$p\\,\\%$ de $N$, c'est $\\dfrac{p}{100} \\times N$ : $20\\,\\%$ de $30$ $= \\dfrac{20}{100} \\times 30 = 6$.",
+					"De tête : $50\\,\\%$, c'est **la moitié** ; $25\\,\\%$, **le quart** ; $10\\,\\%$, **diviser par $10$** ; $75\\,\\%$, **trois quarts**.",
+					"On peut **décomposer** : $60\\,\\%$ de $40$ $= 50\\,\\%$ de $40 + 10\\,\\%$ de $40 = 20 + 4 = \\textcolor{{{color:primary.0}}}{24}$.",
+					"Une réduction de $20\\,\\%$ sur $30~\\text{€}$ : on retire $20\\,\\%$ de $30~\\text{€}$, soit $6~\\text{€}$ ; on paie $24~\\text{€}$."
+				]
+			},
+			"hint": "Que veut dire « pour cent » ?"
+		}
+	],
+	"testSpecs": []
+}

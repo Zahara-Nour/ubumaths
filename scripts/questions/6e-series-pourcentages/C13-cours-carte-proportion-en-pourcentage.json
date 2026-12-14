@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "6-140"
+	},
+	"title": "Cours : exprimer une proportion en pourcentage",
+	"description": "Carte de cours : proportion = partie / tout, fraction égale sur 100, tout de 200, piège « 12 sur 50 = 12 % »",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une classe de $50$ élèves, $12$ font du judo. Quel pourcentage des élèves font du judo ? Comment le trouve-t-on ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **proportion** d'une partie dans un tout, c'est $\\dfrac{\\text{partie}}{\\text{tout}}$ : $12$ élèves sur $50$, c'est $\\dfrac{12}{50}$.",
+					"Pour l'écrire en pourcentage, on cherche une fraction égale **sur $100$** : $\\dfrac{12}{50} = \\dfrac{24}{100} = \\textcolor{{{color:primary.0}}}{24\\,\\%}$.",
+					"Sur $200$ : on divise par $2$, $\\dfrac{30}{200} = \\dfrac{15}{100} = 15\\,\\%$.",
+					"Ce n'est **pas** la partie suivie de $\\%$ : $12$ sur $50$ n'est pas $12\\,\\%$."
+				]
+			},
+			"hint": "Écris la proportion comme une fraction."
+		}
+	],
+	"testSpecs": []
+}

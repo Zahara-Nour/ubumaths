@@ -1,0 +1,91 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > forme fractionnaire",
+		"point": "6-106"
+	},
+	"title": "Méthode : écrire une fraction en pourcentage",
+	"description": "Choix de la démarche : fraction égale de dénominateur 100 (pièges : a %, 100 ÷ a, ajouter 100), nombres tirés",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire $\\dfrac{{{a}}}{{{d}}}$ en pourcentage, que fait-on ?\n\n```choix\n- On écrit une fraction égale de dénominateur $100$\n- On écrit ${{a}}\\,\\%$\n- On calcule $100 \\div {{a}}$\n- On ajoute $100$ au numérateur\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2|4|5|20|25|50"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{{{a}}}{{{d}}} = \\dfrac{{{a}} \\times {{eval:100/d}}}{{{d}} \\times {{eval:100/d}}} = \\dfrac{{{eval:a*100/d}}}{100}$, c'est $\\textcolor{{{color:primary.0}}}{{{eval:a*100/d}}\\,\\%}$.",
+					"Un pourcentage est une fraction **sur $100$** : le numérateur seul ne suffit pas, et on ne change pas une fraction en ajoutant."
+				]
+			},
+			"hint": "Que veut dire « pour cent » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "dénominateur 100",
+			"variationIndex": 0,
+			"variables": {
+				"d": "4",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a %",
+			"variationIndex": 0,
+			"variables": {
+				"d": "4",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 100 ÷ a",
+			"variationIndex": 0,
+			"variables": {
+				"d": "4",
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : + 100",
+			"variationIndex": 0,
+			"variables": {
+				"d": "4",
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

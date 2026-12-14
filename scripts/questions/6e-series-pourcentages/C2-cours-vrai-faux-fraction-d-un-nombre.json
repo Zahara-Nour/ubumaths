@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > fraction d'une quantité",
+		"point": "6-131"
+	},
+	"title": "Vrai ou faux : la fraction d'un nombre",
+	"description": "Vrai ou faux : « de » = ×, a/b de n (a < b) est plus petit que n, 1/q de n = n ÷ q (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Calculer $\\dfrac{{{a}}}{{{b}}}$ de ${{n}}$, c'est calculer $\\dfrac{{{a}}}{{{b}}} \\times {{n}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "n",
+					"expression": "2..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le mot « de » se traduit par une $\\textcolor{{{color:primary.0}}}{\\text{multiplication}}$ : $\\dfrac{{{a}}}{{{b}}}$ de ${{n}}$ $= \\dfrac{{{a}}}{{{b}}} \\times {{n}}$."
+				]
+			},
+			"hint": "Par quelle opération traduit-on le mot « de » ?"
+		},
+		{
+			"statement": "$\\dfrac{{{a}}}{{{b}}}$ de ${{n}}$ est plus grand que ${{n}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "eval:b*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\dfrac{{{a}}}{{{b}}}$ est plus petit que $1$ : on prend seulement ${{a}}$ parts sur ${{b}}$ de ${{n}}$, donc $\\textcolor{{{color:primary.0}}}{\\text{moins}}$ que ${{n}}$.",
+					"$\\dfrac{{{a}}}{{{b}}}$ de ${{n}}$ $= ({{n}} \\div {{b}}) \\times {{a}} = {{eval:n*a/b}}$."
+				]
+			},
+			"hint": "La fraction est-elle plus petite ou plus grande que $1$ ?"
+		},
+		{
+			"statement": "$\\dfrac{1}{{{q}}}$ de ${{n}}$, c'est ${{n}} \\div {{q}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "eval:q*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Prendre $\\dfrac{1}{{{q}}}$ de ${{n}}$, c'est partager ${{n}}$ en ${{q}}$ parts égales et en prendre une : ${{n}} \\div {{q}} = \\textcolor{{{color:primary.0}}}{{{eval:n/q}}}$."
+				]
+			},
+			"hint": "En combien de parts égales partage-t-on ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"n": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"n": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"k": "5",
+				"n": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"k": "5",
+				"n": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"k": "4",
+				"n": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"k": "4",
+				"n": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
