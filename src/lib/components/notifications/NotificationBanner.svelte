@@ -78,6 +78,7 @@
 
 {#if hasNotifications && currentNotification}
 	<div
+		data-hors-capture
 		class="sticky top-0 z-50 border-b {getPriorityColors(currentNotification)
 			.border} {getPriorityColors(currentNotification).bg} shadow-sm"
 	>

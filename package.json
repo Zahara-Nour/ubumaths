@@ -133,7 +133,8 @@
 		"lien": "tsx scripts/lien/index.ts",
 		"prevenir": "tsx scripts/prevenir/index.ts",
 		"retours": "tsx scripts/retours/index.ts",
-		"voir": "tsx scripts/voir/index.ts"
+		"voir": "tsx scripts/voir/index.ts",
+		"doc:captures": "tsx scripts/doc-captures/index.ts"
 	},
 	"devDependencies": {
 		"@asteasolutions/zod-to-openapi": "^8.5.0",

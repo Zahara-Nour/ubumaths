@@ -263,7 +263,7 @@
 
 {#if buddy}
 	<!-- `data-sous-calculatrice` : masqué pendant que la calculatrice d'une question est ouverte -->
-	<div class="fixed right-6 bottom-20 z-40" data-sous-calculatrice>
+	<div class="fixed right-6 bottom-20 z-40" data-sous-calculatrice data-hors-capture>
 		<!-- Speech bubble -->
 		<BuddySpeechBubble
 			message={currentMessage}

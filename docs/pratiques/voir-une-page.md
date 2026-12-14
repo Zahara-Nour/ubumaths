@@ -72,7 +72,9 @@ pnpm voir /atelier --port 5177          # si deux serveurs tournent dans le work
 
 `scripts/voir/logique.ts` (tout ce qui se décide sans navigateur, testé par
 `scripts/__tests__/voir.test.ts`) · `scripts/voir/index.ts` (pilotage du navigateur, vérifié en
-lançant la commande) · `scripts/voir/serveurs.ts` (serveurs de dev du Mac et leur environnement,
+lançant la commande) · `scripts/voir/navigateur.ts` (lancement, connexion, attente du chargement,
+garde de la base locale ; partagé avec `pnpm doc:captures`, cf.
+[captures-de-la-doc.md](captures-de-la-doc.md)) · `scripts/voir/serveurs.ts` (serveurs de dev du Mac et leur environnement,
 partagé avec `pnpm lien`, cf. [tester-sur-un-autre-appareil.md](tester-sur-un-autre-appareil.md)).
 
 Revérifiée en entier le 2026-12-08 (`verifie:`).

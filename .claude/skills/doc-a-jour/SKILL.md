@@ -51,6 +51,10 @@ raconte (ce que ça fait, comment s'en servir, décisions, améliorations possib
 dans les mêmes mots simples : vocabulaire de l'écran et de `CONTEXT.md`, aucun nom de fichier, de
 table, de fonction ni de code d'écart. Une amélioration listée que la PR réalise en sort.
 
+Une image déclarée (`<!-- capture: … -->` au-dessus d'elle) montre un écran que la PR change :
+`pnpm doc:captures <doc>` dans le worktree, image regardée, commitée avec la doc
+([captures-de-la-doc.md](../../../docs/pratiques/captures-de-la-doc.md)).
+
 ## 4. Quand la doc ne change pas
 
 Si le comportement décrit est **réellement** inchangé (renommage interne, refactor, typage, perf sans
