@@ -1,0 +1,1161 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Prévoir le nombre de succès sur plusieurs essais : la loi binomiale",
+		"id": "9af1f828-c0f4-4127-b89d-5efc607403e6"
+	},
+	"grade": "T_SPE",
+	"niveauxAcceptes": ["2", "1_SPE", "T_COMP"],
+	"niveauxPreparation": ["1_SPE"],
+	"series": [
+		{
+			"title": "Term Spé · Épreuves indépendantes · Cours",
+			"series_type": "course",
+			"notion": "épreuves indépendantes successives",
+			"notion_node_id": "7f3ef718-852b-456a-bd02-ae574e6a69dc",
+			"group_name": "Épreuves indépendantes",
+			"part_name": "Successions d'épreuves",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : éléments et cardinal d'un produit cartésien",
+					"templateId": "21822e75-6946-4fd5-a2df-4b2227f511d6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Univers d'une succession d'épreuves",
+					"templateId": "bd9b293f-ddc3-465c-8d9d-3451a897b656",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : succession d'épreuves indépendantes",
+					"templateId": "ff607540-e4f9-4dbd-9ccc-9322382a8530",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Épreuves indépendantes : vrai ou faux ?",
+					"templateId": "d5491ef9-823b-4144-affa-6643356fe8be",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Épreuves indépendantes · Méthodes",
+			"series_type": "methods",
+			"notion": "épreuves indépendantes successives",
+			"notion_node_id": "7f3ef718-852b-456a-bd02-ae574e6a69dc",
+			"group_name": "Épreuves indépendantes",
+			"part_name": "Successions d'épreuves",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Modéliser par des épreuves indépendantes",
+					"templateId": "303aeac2-268d-4654-9b9a-702068a38562",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour une succession d'épreuves ?",
+					"templateId": "3dd0575e-60d7-4a87-8f55-f2854f7a7ec7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Épreuves indépendantes · Applications",
+			"series_type": "applications",
+			"notion": "épreuves indépendantes successives",
+			"notion_node_id": "7f3ef718-852b-456a-bd02-ae574e6a69dc",
+			"group_name": "Épreuves indépendantes",
+			"part_name": "Successions d'épreuves",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Univers d'une succession d'épreuves",
+					"templateId": "bd9b293f-ddc3-465c-8d9d-3451a897b656",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Arbre d'une succession : chemins, indépendance",
+					"templateId": "eb12ac14-2618-43aa-995f-491d56a57406",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité d'une issue (x₁, …, xₙ)",
+					"templateId": "7e357962-aa93-43cd-a3d5-3c0020f0020b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter l'arbre de trois épreuves",
+					"templateId": "883c9922-023c-47ee-acef-e112a13ae955",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Succession de plusieurs épreuves indépendantes",
+					"templateId": "b535b8fd-1ae5-414d-b20d-964936a307f2",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Épreuves indépendantes · Problèmes",
+			"series_type": "problems",
+			"notion": "épreuves indépendantes successives",
+			"notion_node_id": "7f3ef718-852b-456a-bd02-ae574e6a69dc",
+			"group_name": "Épreuves indépendantes",
+			"part_name": "Successions d'épreuves",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer en utilisant l'indépendance",
+					"templateId": "e82450c7-fbb5-47e4-8a97-7762b8e1c3e6",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Deux épreuves indépendantes : « au moins une fois »",
+					"templateId": "d5780995-4cd1-49f9-af54-45edca0a27b8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Épreuves quelconques · Cours",
+			"series_type": "course",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Épreuves quelconques",
+			"part_name": "Successions d'épreuves",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : ce que porte une branche d'un arbre pondéré",
+					"templateId": "832ca79c-006d-41bf-b2e0-e435abf1b0f6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la règle du nœud dans un arbre pondéré",
+					"templateId": "f11b9fd9-defb-41a2-99ec-c9efe185716f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : probabilité d'un chemin dans un arbre pondéré",
+					"templateId": "253004ec-e083-4bfb-b5bd-f10a170db144",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : partition de l'univers",
+					"templateId": "5dc47734-b14b-4ee8-806d-c5d30d9d3cdc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Cours : succession de deux ou trois épreuves quelconques",
+					"templateId": "553c3963-ebed-4de6-ba98-457147762509",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Épreuves quelconques · Méthodes",
+			"series_type": "methods",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Épreuves quelconques",
+			"part_name": "Successions d'épreuves",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?",
+					"templateId": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Méthode : que calculer avec P(A) et P_A(B) ?",
+					"templateId": "8513366b-a697-4d90-a072-e5f5ce496e9e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quand utiliser les probabilités totales ?",
+					"templateId": "ca014a7e-30c1-4d41-a2bd-416fb698186c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quels chemins additionner ?",
+					"templateId": "57847ca4-227f-4296-ac4f-8acf8af7b1d4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : avec trois probabilités, que peut-on retrouver ?",
+					"templateId": "12b902e5-f04e-458f-a2ff-c1ba327e3fab",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Épreuves quelconques · Applications",
+			"series_type": "applications",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Épreuves quelconques",
+			"part_name": "Successions d'épreuves",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Deux ou trois tirages sans remise",
+					"templateId": "5925e666-75c5-45a7-91d8-dd92f9853ead",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter l'arbre de trois épreuves",
+					"templateId": "883c9922-023c-47ee-acef-e112a13ae955",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Calculer avec des probabilités conditionnelles",
+					"templateId": "ea48f760-341d-431b-89aa-49c1798de4d8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une branche d'un arbre pondéré",
+					"templateId": "9d7c4d98-c7fe-4c2e-8993-d162294e1dde",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Formule des probabilités totales",
+					"templateId": "5ba712bc-fda7-4d3c-80ee-b2aa8de6cc4f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité « inverse » à partir d'un arbre",
+					"templateId": "69a05f98-9dd9-4ce5-b23e-5376e85fbbaf",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Épreuves quelconques · Problèmes",
+			"series_type": "problems",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Épreuves quelconques",
+			"part_name": "Successions d'épreuves",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Probabilités totales",
+					"templateId": "ecf4d46b-02d5-4fd1-86db-eac7b017a257",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Test de dépistage",
+					"templateId": "a9c71276-30e3-406f-8082-248cce389824",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Contrôle qualité : d'où vient la pièce défectueuse ?",
+					"templateId": "2c116f4d-d7ef-4d8c-8114-9f113a983c4c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Construire un arbre pondéré à partir d'un énoncé",
+					"templateId": "6dd2f133-e203-4cf6-a422-6a0e716203f3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Successions d'épreuves · Bilan",
+			"series_type": "review",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"part_name": "Successions d'épreuves",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : éléments et cardinal d'un produit cartésien",
+					"templateId": "21822e75-6946-4fd5-a2df-4b2227f511d6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Univers d'une succession d'épreuves",
+					"templateId": "bd9b293f-ddc3-465c-8d9d-3451a897b656",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Modéliser par des épreuves indépendantes",
+					"templateId": "303aeac2-268d-4654-9b9a-702068a38562",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Arbre d'une succession : chemins, indépendance",
+					"templateId": "eb12ac14-2618-43aa-995f-491d56a57406",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité d'une issue (x₁, …, xₙ)",
+					"templateId": "7e357962-aa93-43cd-a3d5-3c0020f0020b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter l'arbre de trois épreuves",
+					"templateId": "883c9922-023c-47ee-acef-e112a13ae955",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Succession de plusieurs épreuves indépendantes",
+					"templateId": "b535b8fd-1ae5-414d-b20d-964936a307f2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer en utilisant l'indépendance",
+					"templateId": "e82450c7-fbb5-47e4-8a97-7762b8e1c3e6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Deux épreuves indépendantes : « au moins une fois »",
+					"templateId": "d5780995-4cd1-49f9-af54-45edca0a27b8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : ce que porte une branche d'un arbre pondéré",
+					"templateId": "832ca79c-006d-41bf-b2e0-e435abf1b0f6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la règle du nœud dans un arbre pondéré",
+					"templateId": "f11b9fd9-defb-41a2-99ec-c9efe185716f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : probabilité d'un chemin dans un arbre pondéré",
+					"templateId": "253004ec-e083-4bfb-b5bd-f10a170db144",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : partition de l'univers",
+					"templateId": "5dc47734-b14b-4ee8-806d-c5d30d9d3cdc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?",
+					"templateId": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Méthode : que calculer avec P(A) et P_A(B) ?",
+					"templateId": "8513366b-a697-4d90-a072-e5f5ce496e9e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quand utiliser les probabilités totales ?",
+					"templateId": "ca014a7e-30c1-4d41-a2bd-416fb698186c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quels chemins additionner ?",
+					"templateId": "57847ca4-227f-4296-ac4f-8acf8af7b1d4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : avec trois probabilités, que peut-on retrouver ?",
+					"templateId": "12b902e5-f04e-458f-a2ff-c1ba327e3fab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Deux ou trois tirages sans remise",
+					"templateId": "5925e666-75c5-45a7-91d8-dd92f9853ead",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer avec des probabilités conditionnelles",
+					"templateId": "ea48f760-341d-431b-89aa-49c1798de4d8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une branche d'un arbre pondéré",
+					"templateId": "9d7c4d98-c7fe-4c2e-8993-d162294e1dde",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Formule des probabilités totales",
+					"templateId": "5ba712bc-fda7-4d3c-80ee-b2aa8de6cc4f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité « inverse » à partir d'un arbre",
+					"templateId": "69a05f98-9dd9-4ce5-b23e-5376e85fbbaf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilités totales",
+					"templateId": "ecf4d46b-02d5-4fd1-86db-eac7b017a257",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Test de dépistage",
+					"templateId": "a9c71276-30e3-406f-8082-248cce389824",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Contrôle qualité : d'où vient la pièce défectueuse ?",
+					"templateId": "2c116f4d-d7ef-4d8c-8114-9f113a983c4c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Construire un arbre pondéré à partir d'un énoncé",
+					"templateId": "6dd2f133-e203-4cf6-a422-6a0e716203f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Épreuves indépendantes : vrai ou faux ?",
+					"templateId": "d5491ef9-823b-4144-affa-6643356fe8be",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour une succession d'épreuves ?",
+					"templateId": "3dd0575e-60d7-4a87-8f55-f2854f7a7ec7",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Schéma de Bernoulli · Cours",
+			"series_type": "course",
+			"notion": "schéma de Bernoulli",
+			"notion_node_id": "77b8ebc6-eb7a-4311-ab17-a07dff35fcb4",
+			"group_name": "Schéma de Bernoulli",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : loi de Bernoulli",
+					"templateId": "ef34cc66-8aac-4e06-8cb0-d6c4acf93997",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Cours : qu'est-ce qu'un schéma de Bernoulli ?",
+					"templateId": "c9413261-fa4f-4ab0-89b6-71443901ea3c",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Cours : épreuve, loi et schéma de Bernoulli",
+					"templateId": "7bba4905-26f5-47be-b7a7-f75266e75aaf",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Schéma de Bernoulli · Applications",
+			"series_type": "applications",
+			"notion": "schéma de Bernoulli",
+			"notion_node_id": "77b8ebc6-eb7a-4311-ab17-a07dff35fcb4",
+			"group_name": "Schéma de Bernoulli",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Loi de Bernoulli : identifier la loi",
+					"templateId": "77498f1b-3625-4701-aa9c-f6132eb3b4ba",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : loi de Bernoulli",
+					"templateId": "ef34cc66-8aac-4e06-8cb0-d6c4acf93997",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "L'arbre d'un schéma de Bernoulli",
+					"templateId": "4d0ee639-65e2-4253-b958-1807e1f05889",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Arbre de trois épreuves de Bernoulli",
+					"templateId": "42bb2d66-4559-4a1b-8124-de6977fbb0b1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Répéter une épreuve de Bernoulli",
+					"templateId": "f2ed0ea0-e285-49fc-93df-9e388cc36eb0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilités d'une répétition (n ⩽ 4)",
+					"templateId": "d8c9cb60-e9c5-4f38-a8d9-b5c2b83de908",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Loi binomiale · Cours",
+			"series_type": "course",
+			"notion": "expression de la loi",
+			"notion_node_id": "45aaf8a1-2b9d-4d36-9024-632b682b2cdd",
+			"group_name": "Loi binomiale",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "La loi binomiale B(n ; p) : ce que compte X",
+					"templateId": "9fa1b0e9-82b4-487d-a97b-cc7c16d29a76",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Loi binomiale ou non : identifier la loi",
+					"templateId": "30b597c3-a350-4027-8c6f-b6678ab0868f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Expression de la loi binomiale",
+					"templateId": "e56be9b5-5189-48a6-aca9-4f7781ddcc51",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la loi binomiale B(n ; p) et ses probabilités",
+					"templateId": "8c477a50-3b69-4d18-807f-bcca2b473685",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Loi binomiale · Méthodes",
+			"series_type": "methods",
+			"notion": "expression de la loi",
+			"notion_node_id": "45aaf8a1-2b9d-4d36-9024-632b682b2cdd",
+			"group_name": "Loi binomiale",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : justifier qu'une variable suit une loi binomiale (étapes)",
+					"templateId": "50fec39e-6250-4f7c-a9a6-e5fc691bd687",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour cette probabilité binomiale ?",
+					"templateId": "f7aa89d4-5796-4782-a1df-853104293678",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Loi binomiale · Applications",
+			"series_type": "applications",
+			"notion": "expression de la loi",
+			"notion_node_id": "45aaf8a1-2b9d-4d36-9024-632b682b2cdd",
+			"group_name": "Loi binomiale",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Loi binomiale : identifier les paramètres n et p",
+					"templateId": "4ff9d049-afd9-4fd2-be40-f8e242923af4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficients binomiaux : chemins à k succès",
+					"templateId": "07ebdcbe-dc7c-45cf-ad81-df70231719a2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale : P(X = k), P(X = 0), P(X ⩾ 1) à la main (n ⩽ 5)",
+					"templateId": "a95a9c0d-0d5d-4a5a-ab50-294e12bb7f47",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale : P(X = k), P(X ⩾ 1) à la calculatrice",
+					"templateId": "a3aa8f4a-f957-4f15-b78a-355f4976832d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2, 3]
+				},
+				{
+					"modele": "La loi binomiale B(n ; p) : ce que compte X",
+					"templateId": "9fa1b0e9-82b4-487d-a97b-cc7c16d29a76",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Diagramme en bâtons d'une loi binomiale",
+					"templateId": "bacd052e-9780-4f1d-9f6a-2e97733168a9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Loi binomiale · Démonstrations",
+			"series_type": "proofs",
+			"notion": "expression de la loi",
+			"notion_node_id": "45aaf8a1-2b9d-4d36-9024-632b682b2cdd",
+			"group_name": "Loi binomiale",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer l'expression de la probabilité de k succès dans un schéma de Bernoulli",
+					"templateId": "a4b9281f-3e12-4ae3-a4b7-3ac02043f491",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Loi binomiale · Problèmes",
+			"series_type": "problems",
+			"notion": "expression de la loi",
+			"notion_node_id": "45aaf8a1-2b9d-4d36-9024-632b682b2cdd",
+			"group_name": "Loi binomiale",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Loi binomiale : du vocabulaire à P(X ⩽ k)",
+					"templateId": "1220760b-e49c-41d5-a0d6-87ab59addbe0",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale : P(X = k), P(X ⩾ 1) à la calculatrice",
+					"templateId": "a3aa8f4a-f957-4f15-b78a-355f4976832d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Seuil, comparaison, intervalle · Cours",
+			"series_type": "course",
+			"notion": "Loi binomiale",
+			"notion_node_id": "7f0932c3-16c8-4311-9864-f98d073bef9c",
+			"group_name": "Seuil, comparaison, intervalle",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Probabilités cumulées d'une loi binomiale : vrai ou faux ?",
+					"templateId": "796e5353-a1d9-437f-a12a-86aead6be279",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Seuil, comparaison, intervalle · Méthodes",
+			"series_type": "methods",
+			"notion": "Loi binomiale",
+			"notion_node_id": "7f0932c3-16c8-4311-9864-f98d073bef9c",
+			"group_name": "Seuil, comparaison, intervalle",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : un intervalle pour X avec la table des probabilités cumulées (étapes)",
+					"templateId": "9c6e9e04-dcf7-45d8-bd8b-c592917b76aa",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : seuil ou intervalle, quelle démarche pour une loi binomiale ?",
+					"templateId": "72bd0a54-aade-474b-bec1-1032f44e3b4e",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Seuil, comparaison, intervalle · Applications",
+			"series_type": "applications",
+			"notion": "Loi binomiale",
+			"notion_node_id": "7f0932c3-16c8-4311-9864-f98d073bef9c",
+			"group_name": "Seuil, comparaison, intervalle",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Loi binomiale : P(X = k) avec une table",
+					"templateId": "4943ca05-f96a-43cf-ab60-a89f56e88ea7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale : P(a ⩽ X ⩽ b) avec une table",
+					"templateId": "7a58b19e-e3bf-4803-884c-0e0918b8cb6a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale : P(X > k) avec une table",
+					"templateId": "f0c8c1fc-d499-4358-aee2-3becbc099f37",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Seuil par la loi binomiale",
+					"templateId": "4ee9a359-c6b1-43af-9082-24cc6cdc8c53",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Loi binomiale : seuil et intervalle avec une table",
+					"templateId": "6c80b4ec-541d-47dc-a652-13b51f9b8b9b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Seuil, comparaison, intervalle · Problèmes",
+			"series_type": "problems",
+			"notion": "Loi binomiale",
+			"notion_node_id": "7f0932c3-16c8-4311-9864-f98d073bef9c",
+			"group_name": "Seuil, comparaison, intervalle",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : surréservation, stock, test d'une pièce avec une table",
+					"templateId": "ac0b2c8f-79a1-48a3-9915-997edbdfdc5f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Seuil par la loi binomiale",
+					"templateId": "4ee9a359-c6b1-43af-9082-24cc6cdc8c53",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Problème : comparer deux probabilités de nombres de succès",
+					"templateId": "6167c3f3-08ec-43bf-89af-7f4e81267a77",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Programmer la loi binomiale · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Loi binomiale",
+			"notion_node_id": "7f0932c3-16c8-4311-9864-f98d073bef9c",
+			"group_name": "Programmer la loi binomiale",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Planche de Galton en Python",
+					"templateId": "a29488bc-0a0b-4ac8-a799-3d87f9b43d55",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer la planche de Galton en Python",
+					"templateId": "36248788-9da3-4e7a-a769-5fd56dadeb7d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème de la surréservation en Python",
+					"templateId": "88d644e6-24b5-4971-bcc3-f4ce17251412",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer le problème de la surréservation en Python",
+					"templateId": "5035383b-bd7c-4bea-9600-eda334444f18",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Simuler un échantillon en Python",
+					"templateId": "b107cbf1-7978-4289-b662-aca886ac7752",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer la simulation d'un échantillon en Python",
+					"templateId": "c1e35c06-bcf1-4764-9f3e-bb201d3fcdd7",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Schéma de Bernoulli et loi binomiale · Bilan",
+			"series_type": "review",
+			"notion": "Loi binomiale",
+			"notion_node_id": "7f0932c3-16c8-4311-9864-f98d073bef9c",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : loi de Bernoulli",
+					"templateId": "ef34cc66-8aac-4e06-8cb0-d6c4acf93997",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Cours : qu'est-ce qu'un schéma de Bernoulli ?",
+					"templateId": "c9413261-fa4f-4ab0-89b6-71443901ea3c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Loi de Bernoulli : identifier la loi",
+					"templateId": "77498f1b-3625-4701-aa9c-f6132eb3b4ba",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "L'arbre d'un schéma de Bernoulli",
+					"templateId": "4d0ee639-65e2-4253-b958-1807e1f05889",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Arbre de trois épreuves de Bernoulli",
+					"templateId": "42bb2d66-4559-4a1b-8124-de6977fbb0b1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Répéter une épreuve de Bernoulli",
+					"templateId": "f2ed0ea0-e285-49fc-93df-9e388cc36eb0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilités d'une répétition (n ⩽ 4)",
+					"templateId": "d8c9cb60-e9c5-4f38-a8d9-b5c2b83de908",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "La loi binomiale B(n ; p) : ce que compte X",
+					"templateId": "9fa1b0e9-82b4-487d-a97b-cc7c16d29a76",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Loi binomiale ou non : identifier la loi",
+					"templateId": "30b597c3-a350-4027-8c6f-b6678ab0868f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Expression de la loi binomiale",
+					"templateId": "e56be9b5-5189-48a6-aca9-4f7781ddcc51",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : justifier qu'une variable suit une loi binomiale (étapes)",
+					"templateId": "50fec39e-6250-4f7c-a9a6-e5fc691bd687",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour cette probabilité binomiale ?",
+					"templateId": "f7aa89d4-5796-4782-a1df-853104293678",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale : identifier les paramètres n et p",
+					"templateId": "4ff9d049-afd9-4fd2-be40-f8e242923af4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficients binomiaux : chemins à k succès",
+					"templateId": "07ebdcbe-dc7c-45cf-ad81-df70231719a2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale : P(X = k), P(X = 0), P(X ⩾ 1) à la main (n ⩽ 5)",
+					"templateId": "a95a9c0d-0d5d-4a5a-ab50-294e12bb7f47",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale : P(X = k), P(X ⩾ 1) à la calculatrice",
+					"templateId": "a3aa8f4a-f957-4f15-b78a-355f4976832d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Diagramme en bâtons d'une loi binomiale",
+					"templateId": "bacd052e-9780-4f1d-9f6a-2e97733168a9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Loi binomiale : du vocabulaire à P(X ⩽ k)",
+					"templateId": "1220760b-e49c-41d5-a0d6-87ab59addbe0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : un intervalle pour X avec la table des probabilités cumulées (étapes)",
+					"templateId": "9c6e9e04-dcf7-45d8-bd8b-c592917b76aa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale : P(X = k) avec une table",
+					"templateId": "4943ca05-f96a-43cf-ab60-a89f56e88ea7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale : P(a ⩽ X ⩽ b) avec une table",
+					"templateId": "7a58b19e-e3bf-4803-884c-0e0918b8cb6a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale : P(X > k) avec une table",
+					"templateId": "f0c8c1fc-d499-4358-aee2-3becbc099f37",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Seuil par la loi binomiale",
+					"templateId": "4ee9a359-c6b1-43af-9082-24cc6cdc8c53",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Loi binomiale : seuil et intervalle avec une table",
+					"templateId": "6c80b4ec-541d-47dc-a652-13b51f9b8b9b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : surréservation, stock, test d'une pièce avec une table",
+					"templateId": "ac0b2c8f-79a1-48a3-9915-997edbdfdc5f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilités cumulées d'une loi binomiale : vrai ou faux ?",
+					"templateId": "796e5353-a1d9-437f-a12a-86aead6be279",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : seuil ou intervalle, quelle démarche pour une loi binomiale ?",
+					"templateId": "72bd0a54-aade-474b-bec1-1032f44e3b4e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : comparer deux probabilités de nombres de succès",
+					"templateId": "6167c3f3-08ec-43bf-89af-7f4e81267a77",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Schéma de Bernoulli et loi binomiale · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "Autres lois",
+			"notion_node_id": "5c6cb025-fb7c-458b-ab90-06ae6f329e11",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Schéma de Bernoulli et loi binomiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Loi géométrique : identifier la loi",
+					"templateId": "ea8d7ae6-6740-4abf-b488-cc55f8296add",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi géométrique : P(X = k), P(X ⩽ k), P(X > k)",
+					"templateId": "13e2d419-770b-4e97-a2f8-972d467cf2fc",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Loi géométrique : absence de mémoire",
+					"templateId": "7d3632bb-f590-446f-8a4e-26e1e5fdcdbf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi géométrique : nombre moyen de tentatives",
+					"templateId": "76b4061b-1b1a-4513-9aeb-c991ca3d5334",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi de Poisson, limite de lois binomiales",
+					"templateId": "8d03f8c1-0a03-400e-9e1b-fa8ba0879579",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Préparation · Variable aléatoire et loi",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : qu'est-ce qu'une variable aléatoire ?",
+					"templateId": "76c4ffa9-ccf4-4fde-b695-90be73babce9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "De la notation à la phrase",
+					"templateId": "9c04693a-33f3-4c4c-bf1a-ff801b8b15c4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "De la phrase à la notation",
+					"templateId": "3bd19f82-85f7-4828-8cac-2a2281642f86",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Cours : calculer P(X ⩽ a) et P(X > a)",
+					"templateId": "acc54a70-55b3-412b-95d1-76a815419a6c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Événements {X = a} et {X ⩽ a}",
+					"templateId": "a362079f-ec81-44c8-84f9-a994048b2f0e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Probabilités de la loi de X à partir d'un arbre pondéré",
+					"templateId": "d683e906-b1ca-44f0-bed5-8df2a9740b11",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "Probabilité d'un événement du type X ≥ a, X < a ou a ≤ X ≤ b",
+					"templateId": "570f91d5-75e6-4af8-b22b-67fae6c4bde1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
