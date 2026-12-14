@@ -323,7 +323,8 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   les exercices Blocs et les exercices donnés à l'élève **lui-même** y entrent : une distribution ou
   une affectation à la classe ouvre le contenu sans le mettre dans « Mon travail » (ADR 0053, Q13 ;
   Blocs : mon-travail PR 4, `fetchBlocklyItems` ; exercices : PR 8, Q36, `fetchExerciseItems` ne lit
-  que les affectations `student` à son nom). Une fiche est « faite » quand l'élève a positionné
+  que les affectations `student` à son nom ; exercices Python : PR 9, `fetchPythonItems` de même,
+  « fait » = premier essai réussi, Q39). Une fiche est « faite » quand l'élève a positionné
   tous les exercices de **sa** copie : version et déclinaison de son groupe
   (`fetchStudentCopies` de `journal-homework-worksheets.ts`,
   [ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md)). Les **travaux à faire du cahier
@@ -349,7 +350,10 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   `readStudentHomeworkExercises` de `journal-homework-exercises.ts`, mon-travail PR 8) est ouvert
   quand `student_has_exercise_access(exercice, élève)` le dit, sinon texte et « Pas encore ouvert
   par ton professeur » ; « fait » = marqué « complété » par l'élève ; badge « Exercice fait » ou
-  « k / n exercices faits »
+  « k / n exercices faits ». Un exercice Python cité (`citedPython`, `readStudentHomeworkPython` de
+  `journal-homework-python.ts`, mon-travail PR 9) est ouvert quand l'élève le lit sous sa RLS
+  (public, ou donné), sinon texte et « Pas encore ouvert par ton professeur » ; « fait » = un essai
+  réussi ; badge « Exercice Python réussi » ou « k / n exercices Python réussis »
   (détail : [cours-et-chapitres.md](cours-et-chapitres.md)). Rien à voir avec les messages.
   Composants `src/lib/components/student-inbox/` ; appelée par
   `src/routes/(protected)/dashboard/+page.server.ts` et `dashboard/student/work/+page.server.ts`.

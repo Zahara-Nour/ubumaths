@@ -466,6 +466,7 @@ Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. 
 
 - **Mode assigné** : un teacher assigne un exo à une classe ou un élève via `POST /[id]/assign` (`due_date`, `max_attempts`). L'élève soumet via le bouton "Soumettre" qui consomme une tentative.
 - **Mode libre** : tout élève authentifié peut soumettre sur un exo `is_public: true` sans assignment (`assignment_id: null`). Trace persistée mais pas de `max_attempts` ni `due_date`.
+- **Aucun écran n'appelle `POST /[id]/assign`** (relevé le 2026-12-14). Le travail de la classe passe par le cahier de texte : le prof cite l'exercice dans une ligne, ou clique « Ajouter au cahier de texte » sur `/python-exercises/[id]` (bouton pour tout prof : il ne lit que ses exercices et les publics). « Fait » dans « Mon travail » = un essai réussi (mon-travail PR 9, cf. [cours-et-chapitres.md](../cours-et-chapitres.md)).
 - **Anonyme** : bouton "Soumettre" grisé avec tooltip _"Connecte-toi pour suivre tes progrès"_. Bouton "Vérifier" reste actif (Pyodide local, pas de trace).
 - **Teacher** : bouton "Soumettre" caché ; testing via "Vérifier".
 
