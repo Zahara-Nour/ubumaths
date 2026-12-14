@@ -1,7 +1,7 @@
 """Écrit les 12 modèles neufs du chantier series-3e-statistiques (3e, « Résumer une série :
 médiane et quartiles ») dans scripts/questions/3-series-statistiques/.
 
-Phase 0 validée par David le 2026-12-14 : docs/wip/series-3e-statistiques-progress.md, section
+Phase 0 validée par David le 2026-12-14 : docs/archive/wip/series-3e-statistiques-progress.md, section
 « Lot des modèles : phase 0 », groupes A à C.
 
 Formes (comme le lot series-3e-fonctions) :

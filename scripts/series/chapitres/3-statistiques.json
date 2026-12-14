@@ -1,0 +1,438 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Résumer une série : médiane et quartiles",
+		"id": "927de39e-4f5e-49e4-b068-3fa9a315002d"
+	},
+	"grade": "3",
+	"niveauxAcceptes": ["4"],
+	"niveauxPreparation": ["4"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "8a60d26d-10d4-4134-92c5-f4d46736a011",
+			"title": "3e · Effectifs cumulés · Applications",
+			"series_type": "applications",
+			"notion": "fréquences cumulées",
+			"notion_node_id": "765e86f9-ed84-4b45-b954-e0936e9077d2",
+			"group_name": "Effectifs cumulés",
+			"part_name": "Médiane et quartiles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Effectifs cumulés croissants",
+					"templateId": "6acde723-b599-40ec-99b5-eb22f3c578a4",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8226789d-ea58-4bd2-9e3b-fcefd1267ece",
+			"title": "3e · Médiane · Cours",
+			"series_type": "course",
+			"notion": "médiane",
+			"notion_node_id": "97ed51ec-1f15-4458-b21a-03862c032ec5",
+			"group_name": "Médiane",
+			"part_name": "Médiane et quartiles",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Interpréter la médiane",
+					"templateId": "e8990535-33cf-43c2-ae54-c72a94136afb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : la médiane d'une série (carte)",
+					"templateId": "2eef19dd-4d22-4153-840e-eb4e9949cf59",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la médiane",
+					"templateId": "f9145921-605d-4da9-af55-b2e22e753a90",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "496f2ce1-b7aa-4876-b557-fc41d78241ce",
+			"title": "3e · Médiane · Méthodes",
+			"series_type": "methods",
+			"notion": "médiane",
+			"notion_node_id": "97ed51ec-1f15-4458-b21a-03862c032ec5",
+			"group_name": "Médiane",
+			"part_name": "Médiane et quartiles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver la médiane d'un tableau d'effectifs, les étapes",
+					"templateId": "e647533a-93c7-4bc8-94e4-b6278dd3cd7a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le rang de la médiane",
+					"templateId": "f51430d2-e6b6-4d38-9d8f-af8638c86243",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "79090752-0bcf-4228-94d1-6f3a5d36d261",
+			"title": "3e · Médiane · Applications",
+			"series_type": "applications",
+			"notion": "médiane",
+			"notion_node_id": "97ed51ec-1f15-4458-b21a-03862c032ec5",
+			"group_name": "Médiane",
+			"part_name": "Médiane et quartiles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Médiane d'une série à effectifs",
+					"templateId": "96992ea8-a78f-433d-90e4-5824ed7afb45",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Ajouter une valeur extrême",
+					"templateId": "410c104b-81cd-4a6b-8796-01a303d88f54",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "3f0af260-3d23-4585-88c8-b83ce7645082",
+			"title": "3e · Quartiles · Cours",
+			"series_type": "course",
+			"notion": "quartiles",
+			"notion_node_id": "afbcd648-55c3-41ed-9ecf-64da22229487",
+			"group_name": "Quartiles",
+			"part_name": "Médiane et quartiles",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : les quartiles d'une série (carte)",
+					"templateId": "afacba84-9203-4a6c-99a2-aae77914dd8e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les quartiles",
+					"templateId": "476e70f2-c358-428e-9fcb-6a123588cb91",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "53a002a3-b79e-4ea3-bc1c-15501c51eb29",
+			"title": "3e · Quartiles · Méthodes",
+			"series_type": "methods",
+			"notion": "quartiles",
+			"notion_node_id": "afbcd648-55c3-41ed-9ecf-64da22229487",
+			"group_name": "Quartiles",
+			"part_name": "Médiane et quartiles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : le rang d'un quartile",
+					"templateId": "fd34227a-d4af-4dcb-8c35-a76efff3b3a9",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ec1a2f4c-27b9-47e4-ac93-009868ca3588",
+			"title": "3e · Quartiles · Applications",
+			"series_type": "applications",
+			"notion": "quartiles",
+			"notion_node_id": "afbcd648-55c3-41ed-9ecf-64da22229487",
+			"group_name": "Quartiles",
+			"part_name": "Médiane et quartiles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Quartiles d'une série à effectifs",
+					"templateId": "acaa7317-3003-4b1a-bde4-ac95bcd3016c",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b66aaf51-d781-45f6-a79a-fa6d99261f50",
+			"title": "3e · Boîte à moustaches · Cours",
+			"series_type": "course",
+			"notion": "boîte à moustaches",
+			"notion_node_id": "f2167091-16be-4aa5-8f14-d44522dcd8ab",
+			"group_name": "Boîte à moustaches",
+			"part_name": "Médiane et quartiles",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Lire une boîte à moustaches",
+					"templateId": "1bd7378d-e2e3-4c28-af26-16fa904e58dd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Cours : la boîte à moustaches (carte)",
+					"templateId": "db441365-b5e1-462a-b351-08688b7f34bd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur une boîte à moustaches",
+					"templateId": "ed230d35-5b45-42cf-a713-d72fe6c6a23a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "da1370d6-e184-4b66-94f0-010257d301ff",
+			"title": "3e · Boîte à moustaches · Méthodes",
+			"series_type": "methods",
+			"notion": "boîte à moustaches",
+			"notion_node_id": "f2167091-16be-4aa5-8f14-d44522dcd8ab",
+			"group_name": "Boîte à moustaches",
+			"part_name": "Médiane et quartiles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : construire une boîte à moustaches, les étapes",
+					"templateId": "c2dec3b3-1150-40fe-8b78-f598a8c1f77f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "560e3211-f7c2-4e18-b2c1-b17aaca981e2",
+			"title": "3e · Boîte à moustaches · Applications",
+			"series_type": "applications",
+			"notion": "boîte à moustaches",
+			"notion_node_id": "f2167091-16be-4aa5-8f14-d44522dcd8ab",
+			"group_name": "Boîte à moustaches",
+			"part_name": "Médiane et quartiles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire une boîte à moustaches",
+					"templateId": "1bd7378d-e2e3-4c28-af26-16fa904e58dd",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [0, 1, 2, 5, 6]
+				},
+				{
+					"modele": "Construire une boîte à moustaches",
+					"templateId": "9a9026fc-8baf-4d1f-b1ff-0d6758de63fe",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "80a44441-b162-4ada-9e15-9e96b8dc864c",
+			"title": "3e · Avec le tableur · Applications",
+			"series_type": "applications",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Avec le tableur",
+			"part_name": "Médiane et quartiles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Formules du tableur",
+					"templateId": "5c092e43-3bb3-4f5d-8eaf-5f9da9a70039",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bc9da103-7a36-48e2-ac5f-9522ceaf4507",
+			"title": "3e · Comparer deux séries · Problèmes",
+			"series_type": "problems",
+			"notion": "Indicateurs",
+			"notion_node_id": "54b0242b-0477-4443-a9d4-f7b09a9ddbae",
+			"group_name": "Comparer deux séries",
+			"part_name": "Médiane et quartiles",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire une boîte à moustaches",
+					"templateId": "1bd7378d-e2e3-4c28-af26-16fa904e58dd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				},
+				{
+					"modele": "Comparer deux séries",
+					"templateId": "3afa8d97-c45c-49af-b1f2-6a42dc9d93e2",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Ajouter une valeur extrême",
+					"templateId": "410c104b-81cd-4a6b-8796-01a303d88f54",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Problème : la note médiane de deux classes",
+					"templateId": "2461c13c-bf06-4cbe-9b3c-ab5b49b3033b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une sélection par le premier quartile",
+					"templateId": "8d89ae4e-f411-4e72-8b1c-7f2bb7eb95b7",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "06d9b0ab-9919-420c-abc0-0e42382ba464",
+			"title": "3e · Médiane et quartiles · Bilan",
+			"series_type": "review",
+			"notion": "Statistiques",
+			"notion_node_id": "e00fbb8a-3363-4fdf-9881-420651325080",
+			"group_name": null,
+			"part_name": "Médiane et quartiles",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Effectifs cumulés croissants",
+					"templateId": "6acde723-b599-40ec-99b5-eb22f3c578a4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Médiane d'une série à effectifs",
+					"templateId": "96992ea8-a78f-433d-90e4-5824ed7afb45",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Quartiles d'une série à effectifs",
+					"templateId": "acaa7317-3003-4b1a-bde4-ac95bcd3016c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire une boîte à moustaches",
+					"templateId": "1bd7378d-e2e3-4c28-af26-16fa904e58dd",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 5, 6]
+				},
+				{
+					"modele": "Construire une boîte à moustaches",
+					"templateId": "9a9026fc-8baf-4d1f-b1ff-0d6758de63fe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Formules du tableur",
+					"templateId": "5c092e43-3bb3-4f5d-8eaf-5f9da9a70039",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la médiane",
+					"templateId": "f9145921-605d-4da9-af55-b2e22e753a90",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver la médiane d'un tableau d'effectifs, les étapes",
+					"templateId": "e647533a-93c7-4bc8-94e4-b6278dd3cd7a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le rang de la médiane",
+					"templateId": "f51430d2-e6b6-4d38-9d8f-af8638c86243",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les quartiles",
+					"templateId": "476e70f2-c358-428e-9fcb-6a123588cb91",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le rang d'un quartile",
+					"templateId": "fd34227a-d4af-4dcb-8c35-a76efff3b3a9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur une boîte à moustaches",
+					"templateId": "ed230d35-5b45-42cf-a713-d72fe6c6a23a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : construire une boîte à moustaches, les étapes",
+					"templateId": "c2dec3b3-1150-40fe-8b78-f598a8c1f77f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la note médiane de deux classes",
+					"templateId": "2461c13c-bf06-4cbe-9b3c-ab5b49b3033b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une sélection par le premier quartile",
+					"templateId": "8d89ae4e-f411-4e72-8b1c-7f2bb7eb95b7",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f5e4f34d-4143-4756-a88e-0d497644d335",
+			"title": "3e · Préparation · Moyenne, médiane, étendue",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Moyenne pondérée",
+					"templateId": "c2497d96-498e-463a-82a0-611705a6e249",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Déterminer la médiane",
+					"templateId": "b2908d52-9b12-478e-a0d9-acebce7b013f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Calculer une étendue",
+					"templateId": "4604b429-1559-4406-800a-4d73340c8b8a",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		}
+	]
+}
