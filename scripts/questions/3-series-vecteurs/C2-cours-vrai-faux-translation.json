@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Cours : translation, vrai ou faux",
+	"description": "Vrai ou faux : ABM'M parallélogramme (vrai) ; ABMM' (faux, ordre des sommets) ; B a pour image A (faux) ; longueurs conservées (vrai)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si $M'$ est l'image de $M$ par la translation qui transforme $A$ en $B$, alors $ABM'M$ est un parallélogramme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la définition : $M$ glisse comme $A$, donc $[AM']$ et $[BM]$ ont le même milieu.",
+					"Les sommets se lisent dans l'ordre $A$, $B$, $M'$, $M$."
+				]
+			},
+			"hint": "L'image $M'$ de $M$ par la translation qui transforme $A$ en $B$ est le point tel que $ABM'M$ est un parallélogramme."
+		},
+		{
+			"statement": "Si $M'$ est l'image de $M$ par la translation qui transforme $A$ en $B$, alors $ABMM'$ est un parallélogramme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'ordre des sommets compte : c'est $ABM'M$ qui est un parallélogramme.",
+					"Dans $ABMM'$, les côtés $[AB]$ et $[MM']$ ne seraient pas opposés : la figure serait croisée."
+				]
+			},
+			"hint": "L'image $M'$ de $M$ par la translation qui transforme $A$ en $B$ est le point tel que $ABM'M$ est un parallélogramme."
+		},
+		{
+			"statement": "La translation qui transforme $A$ en $B$ transforme aussi $B$ en $A$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Elle fait glisser $B$ encore une fois dans le même sens, plus loin que $B$.",
+					"C'est la translation qui transforme $B$ en $A$ qui ramène $B$ en $A$ : elle fait glisser dans l'autre sens."
+				]
+			},
+			"hint": "L'image $M'$ de $M$ par la translation qui transforme $A$ en $B$ est le point tel que $ABM'M$ est un parallélogramme."
+		},
+		{
+			"statement": "Une translation transforme deux points $M$ et $N$ en deux points $M'$ et $N'$ tels que $M'N' = MN$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une translation fait glisser la figure sans la déformer : elle conserve les longueurs.",
+					"$MNN'M'$ est un parallélogramme : $M'N' = MN$."
+				]
+			},
+			"hint": "L'image $M'$ de $M$ par la translation qui transforme $A$ en $B$ est le point tel que $ABM'M$ est un parallélogramme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

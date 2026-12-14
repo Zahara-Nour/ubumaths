@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-027"
+	},
+	"title": "Méthode : relation de Chasles, quelle écriture ?",
+	"description": "Choisir l'écriture sans calculer : changer l'ordre des termes ; passer par un point M",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour simplifier $\\overrightarrow{BC} + \\overrightarrow{AB}$, on commence par…\n\n```choix\n- changer l'ordre des termes : $\\overrightarrow{AB} + \\overrightarrow{BC}$\n- rien : on ne peut pas simplifier\n- écrire $\\overrightarrow{BA} + \\overrightarrow{BC}$\n- écrire $\\overrightarrow{AB} + \\overrightarrow{CB}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordre des termes d'une somme de vecteurs ne compte pas : on écrit $\\overrightarrow{AB} + \\overrightarrow{BC}$, bout à bout.",
+					"Puis la relation de Chasles donne $\\overrightarrow{AC}$. Remplacer $\\overrightarrow{AB}$ par $\\overrightarrow{BA}$ change le vecteur."
+				]
+			},
+			"hint": "Pour appliquer la relation de Chasles, il faut que les vecteurs soient bout à bout."
+		},
+		{
+			"statement": "Pour écrire le vecteur $\\overrightarrow{AC}$ comme une somme qui passe par le point $M$, on écrit…\n\n```choix\n- $\\overrightarrow{AM} + \\overrightarrow{MC}$\n- $\\overrightarrow{AM} + \\overrightarrow{CM}$\n- $\\overrightarrow{MA} + \\overrightarrow{MC}$\n- $\\overrightarrow{AC} + \\overrightarrow{CM}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $A$, on passe par $M$, on arrive en $C$ : $\\overrightarrow{AC} = \\overrightarrow{AM} + \\overrightarrow{MC}$.",
+					"Dans les autres écritures, les vecteurs ne sont pas bout à bout, ou n'arrivent pas en $C$."
+				]
+			},
+			"hint": "Pour appliquer la relation de Chasles, il faut que les vecteurs soient bout à bout."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "changer l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : BA",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : CB",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "AM + MC",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AM + CM",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : MA + MC",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AC + CM",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Méthode : translation, quelle démarche ?",
+	"description": "Choisir la démarche sans construire : au quadrillage, le même déplacement ; sans quadrillage, le parallélogramme ABM'M ; démontrer un parallélogramme par une translation",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur un quadrillage, pour placer l'image du point $M$ par la translation qui transforme $A$ en $B$, on…\n\n```choix\n- compte les carreaux pour aller de $A$ à $B$, et on fait le même déplacement depuis $M$\n- compte les carreaux pour aller de $B$ à $A$, et on fait ce déplacement depuis $M$\n- place le symétrique de $M$ par rapport à $B$\n- place un point de la droite $(AB)$, à la même distance de $B$ que $M$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque point glisse **comme $A$ glisse vers $B$** : même nombre de carreaux, dans le même sens.",
+					"Le déplacement de $B$ vers $A$ va dans l'autre sens ; une symétrie retourne la figure ; l'image de $M$ n'est sur $(AB)$ que si $M$ y est."
+				]
+			},
+			"hint": "Une translation fait glisser chaque point comme de $A$ à $B$ ; sans quadrillage, on pense au parallélogramme."
+		},
+		{
+			"statement": "Sans quadrillage, pour construire l'image $M'$ du point $M$ par la translation qui transforme $A$ en $B$ (avec $M$ hors de la droite $(AB)$), on…\n\n```choix\n- construit le point $M'$ tel que $ABM'M$ soit un parallélogramme\n- construit le point $M'$ tel que $ABMM'$ soit un parallélogramme\n- place $M'$ au milieu du segment $[MB]$\n- place $M'$ sur la droite $(AB)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, $ABM'M$ est un parallélogramme : on le construit (au compas, ou avec ses diagonales qui ont le même milieu).",
+					"Avec $ABMM'$, l'ordre des sommets est faux et $M'$ glisserait dans l'autre sens."
+				]
+			},
+			"hint": "Une translation fait glisser chaque point comme de $A$ à $B$ ; sans quadrillage, on pense au parallélogramme."
+		},
+		{
+			"statement": "On veut démontrer que le quadrilatère $ABDC$ est un parallélogramme. On peut montrer que…\n\n```choix\n- $D$ est l'image de $C$ par la translation qui transforme $A$ en $B$\n- $AB = CD$, sans rien d'autre\n- les droites $(AB)$ et $(CD)$ sont parallèles, sans rien d'autre\n- le triangle $ABC$ est rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $D$ est l'image de $C$ par la translation qui transforme $A$ en $B$, alors $ABDC$ est un parallélogramme (non aplati si $C$ n'est pas sur $(AB)$).",
+					"Deux côtés de même longueur, ou deux côtés parallèles, ne suffisent pas : un trapèze a deux côtés parallèles."
+				]
+			},
+			"hint": "Une translation fait glisser chaque point comme de $A$ à $B$ ; sans quadrillage, on pense au parallélogramme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "même déplacement depuis M",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : déplacement inversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : symétrique",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sur (AB)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "parallélogramme ABM'M",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ABMM'",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de [MB]",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sur (AB)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "image par la translation",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : longueurs seules",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parallèles seules",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : triangle rectangle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

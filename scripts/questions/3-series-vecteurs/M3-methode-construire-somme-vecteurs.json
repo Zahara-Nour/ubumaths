@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-026"
+	},
+	"title": "Méthode : construire la somme de deux vecteurs",
+	"description": "Choisir la construction de u + v sans la faire : bout à bout ; règle du parallélogramme",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour construire le vecteur $\\vec{u} + \\vec{v}$, on…\n\n```choix\n- place l'origine de $\\vec{v}$ à l'extrémité de $\\vec{u}$, puis on relie l'origine de $\\vec{u}$ à l'extrémité de $\\vec{v}$\n- trace un vecteur dont la longueur est la somme des longueurs de $\\vec{u}$ et de $\\vec{v}$\n- trace $\\vec{u}$ et $\\vec{v}$ depuis le même point, puis on relie leurs extrémités\n- prend le milieu des extrémités de $\\vec{u}$ et de $\\vec{v}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Bout à bout : on fait le déplacement $\\vec{u}$, puis le déplacement $\\vec{v}$ ; $\\vec{u} + \\vec{v}$ va du départ à l'arrivée.",
+					"Relier les extrémités de $\\vec{u}$ et $\\vec{v}$ tracés du même point donne $\\vec{v} - \\vec{u}$ (ou son opposé), pas la somme."
+				]
+			},
+			"hint": "Pour ajouter deux vecteurs, on les met bout à bout, comme deux déplacements à la suite."
+		},
+		{
+			"statement": "Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont tracés avec la même origine $A$. Pour construire $\\vec{u} + \\vec{v}$ depuis $A$, on…\n\n```choix\n- construit le parallélogramme sur $\\vec{u}$ et $\\vec{v}$ : $\\vec{u} + \\vec{v}$ est sa diagonale issue de $A$\n- construit le parallélogramme : $\\vec{u} + \\vec{v}$ est son autre diagonale\n- prend le côté le plus long du parallélogramme\n- va de $A$ au milieu de la diagonale issue de $A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Glisser de $\\vec{u}$ depuis $A$, puis de $\\vec{v}$, mène au quatrième sommet du parallélogramme : $\\vec{u} + \\vec{v}$ est la diagonale issue de $A$.",
+					"L'autre diagonale relie les extrémités de $\\vec{u}$ et de $\\vec{v}$ : elle ne part pas de $A$."
+				]
+			},
+			"hint": "Pour ajouter deux vecteurs, on les met bout à bout, comme deux déplacements à la suite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "bout à bout",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : longueurs ajoutées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : extrémités reliées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "diagonale issue de A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : autre diagonale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : côté",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

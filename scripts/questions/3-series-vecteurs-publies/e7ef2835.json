@@ -1,0 +1,334 @@
+{
+	"id": "e7ef2835-a2c6-4666-b288-a56c2570e7a5",
+	"title": "Ce que conserve une translation",
+	"description": "Utiliser les propriétés de conservation d'une translation : longueur, angle, aire d'une figure image, image d'une droite",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2"
+				}
+			],
+			"statement": "Qu'est-ce qu'une translation conserve ? Coche toutes les bonnes réponses.\n\n```choix\nplusieurs: oui\n- les longueurs\n- les angles\n- les aires\n- la position de chaque point\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une translation fait glisser la figure sans la déformer : elle **conserve** les longueurs, les angles et les aires : $\\textcolor{{{color:primary.0}}}{\\text{les trois}}$.",
+					"Elle déplace en revanche chaque point : la position change."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{ab}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ab+ad}}",
+							"message": "Tu as ajouté la longueur de la flèche : une translation fait glisser le segment sans l'allonger, DE = AB.",
+							"label": "AB + AD"
+						},
+						{
+							"answer": "{{ad}}",
+							"message": "AD est la longueur du glissement, pas celle du segment : une translation conserve les longueurs, DE = AB.",
+							"label": "Longueur de la flèche"
+						}
+					]
+				}
+			],
+			"statement": "Le triangle $DEF$ est l'image du triangle $ABC$ par la translation qui transforme $A$ en $D$ (figure qui n'est pas à l'échelle). On donne $AB = {{ab}}~\\unit{cm}$ et $AD = {{ad}}~\\unit{cm}$. Combien mesure $[DE]$ ?\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 7.5\ndescription: Le triangle ABC et son image, le triangle DEF. Figure qui n'est pas à l'échelle.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(5, 1.5, etiquette=\"bas-droite\")\nC = point(2.5, 4, etiquette=\"haut\")\nD = point(6.5, 3.5, etiquette=\"bas-gauche\")\nE = point(10.5, 4, etiquette=\"bas-droite\")\nF = point(8, 6.5, etiquette=\"haut\")\npolygone(A, B, C)\npolygone(D, E, F)\n```\n\n$DE = ?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "ab",
+					"expression": "3..12"
+				},
+				{
+					"name": "ad",
+					"expression": "5..15"
+				}
+			],
+			"conditions": ["ad != ab"],
+			"correction": {
+				"steps": [
+					"Une translation fait glisser la figure sans la déformer : elle **conserve** les longueurs.",
+					"$[DE]$ est l'image de $[AB]$ : $DE = AB = \\textcolor{{{color:primary.0}}}{{{ab}}~\\unit{cm}}$. La longueur $AD$ de la flèche ne sert pas."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{ang}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-ang}}",
+							"message": "Tu as pris le supplémentaire de l'angle : une translation conserve les angles, l'angle image a la même mesure.",
+							"label": "Angle supplémentaire"
+						},
+						{
+							"answer": "90",
+							"message": "Rien n'indique un angle droit : une translation conserve la mesure de l'angle donné.",
+							"label": "Angle droit"
+						}
+					]
+				}
+			],
+			"statement": "Le triangle $DEF$ est l'image du triangle $ABC$ par la translation qui transforme $A$ en $D$ (figure qui n'est pas à l'échelle). On donne $\\widehat{ABC} = {{ang}}^\\circ$. Combien mesure $\\widehat{DEF}$ ?\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 7.5\ndescription: Le triangle ABC et son image, le triangle DEF. Figure qui n'est pas à l'échelle.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(5, 1.5, etiquette=\"bas-droite\")\nC = point(2.5, 4, etiquette=\"haut\")\nD = point(6.5, 3.5, etiquette=\"bas-gauche\")\nE = point(10.5, 4, etiquette=\"bas-droite\")\nF = point(8, 6.5, etiquette=\"haut\")\npolygone(A, B, C)\npolygone(D, E, F)\n```\n\n$\\widehat{DEF} = ?^\\circ$",
+			"variables": [
+				{
+					"name": "ang",
+					"expression": "25..80"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une translation fait glisser la figure sans la déformer : elle **conserve** les angles.",
+					"$\\widehat{DEF}$ est l'image de $\\widehat{ABC}$ : $\\widehat{DEF} = \\widehat{ABC} = \\textcolor{{{color:primary.0}}}{{{ang}}^\\circ}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{air}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*air}}",
+							"message": "Une translation fait glisser la figure sans l'agrandir : l'aire ne double pas, elle reste la même.",
+							"label": "Aire doublée"
+						},
+						{
+							"answer": "{{eval:air/2}}",
+							"message": "Une translation ne réduit pas la figure : l'aire reste la même.",
+							"label": "Aire divisée par 2"
+						}
+					]
+				}
+			],
+			"statement": "Le triangle $DEF$ est l'image du triangle $ABC$ par la translation qui transforme $A$ en $D$ (figure qui n'est pas à l'échelle). L'aire du triangle $ABC$ est ${{air}}~\\unit{cm^2}$. Quelle est l'aire du triangle $DEF$ ?\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 7.5\ndescription: Le triangle ABC et son image, le triangle DEF. Figure qui n'est pas à l'échelle.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(5, 1.5, etiquette=\"bas-droite\")\nC = point(2.5, 4, etiquette=\"haut\")\nD = point(6.5, 3.5, etiquette=\"bas-gauche\")\nE = point(10.5, 4, etiquette=\"bas-droite\")\nF = point(8, 6.5, etiquette=\"haut\")\npolygone(A, B, C)\npolygone(D, E, F)\n```\n\n$\\text{Aire} = ?~\\unit{cm^2}$",
+			"variables": [
+				{
+					"name": "air",
+					"expression": "6..40"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une translation fait glisser la figure sans la déformer : elle **conserve** les longueurs et les angles, donc les aires.",
+					"Aire de $DEF$ = aire de $ABC$ = $\\textcolor{{{color:primary.0}}}{{{air}}~\\unit{cm^2}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Par une translation, une droite $(d)$ a pour image une droite $(d')$. Que peut-on dire de $(d')$ ?\n\n```choix\n- $(d')$ est parallèle à $(d)$\n- $(d')$ est perpendiculaire à $(d)$\n- $(d')$ coupe $(d)$ en un seul point\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une translation fait glisser la figure sans la déformer : elle **conserve** la direction des droites.",
+					"L'image d'une droite par une translation est $\\textcolor{{{color:primary.0}}}{\\text{une droite parallèle}}$ (parfois confondue avec elle, si la flèche suit la droite)."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Longueurs, angles, aires",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : la position aussi",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ab": "5",
+				"ad": "9"
+			},
+			"description": "AB = 5 : DE = 5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"ab": "5",
+				"ad": "9"
+			},
+			"description": "Erreur : AB + AD, 14",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"ab": "5",
+				"ad": "9"
+			},
+			"description": "Erreur : AD, 9",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["47"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"ang": "47"
+			},
+			"description": "Angle 47° : 47",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["133"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"ang": "47"
+			},
+			"description": "Erreur : 180 − 47, 133",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"air": "18"
+			},
+			"description": "Aire 18 : 18",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"air": "18"
+			},
+			"description": "Erreur : aire doublée, 36",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Parallèle",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : perpendiculaire",
+			"variationIndex": 4
+		},
+		{
+			"description": "Erreur prévue : AB + AD",
+			"variationIndex": 1,
+			"variables": {
+				"ab": "5",
+				"ad": "9"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la longueur de la flèche : une translation fait glisser le segment sans l'allonger, DE = AB."
+			}
+		},
+		{
+			"description": "Erreur prévue : Longueur de la flèche",
+			"variationIndex": 1,
+			"variables": {
+				"ab": "5",
+				"ad": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "AD est la longueur du glissement, pas celle du segment : une translation conserve les longueurs, DE = AB."
+			}
+		},
+		{
+			"description": "Erreur prévue : Angle supplémentaire",
+			"variationIndex": 2,
+			"variables": {
+				"ang": "47"
+			},
+			"answers": ["133"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le supplémentaire de l'angle : une translation conserve les angles, l'angle image a la même mesure."
+			}
+		},
+		{
+			"description": "Erreur prévue : Angle droit",
+			"variationIndex": 2,
+			"variables": {
+				"ang": "47"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien n'indique un angle droit : une translation conserve la mesure de l'angle donné."
+			}
+		},
+		{
+			"description": "Erreur prévue : Aire doublée",
+			"variationIndex": 3,
+			"variables": {
+				"air": "18"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une translation fait glisser la figure sans l'agrandir : l'aire ne double pas, elle reste la même."
+			}
+		},
+		{
+			"description": "Erreur prévue : Aire divisée par 2",
+			"variationIndex": 3,
+			"variables": {
+				"air": "18"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une translation ne réduit pas la figure : l'aire reste la même."
+			}
+		}
+	]
+}

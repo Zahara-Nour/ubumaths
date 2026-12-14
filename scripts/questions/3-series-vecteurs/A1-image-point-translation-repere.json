@@ -1,0 +1,533 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Image d'un point par une translation dans un repère",
+	"description": "Coordonnées de l'image de M par la translation qui transforme A en B, lues dans un repère ; erreurs : déplacement inversé, coordonnées de B ajoutées, déplacement seul",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans le repère ci-dessous, $M'$ est l'image du point $M$ par la translation qui transforme $A$ en $B$. Donne les coordonnées de $M'$.\n\n```figure\nfenetre: -1 ; 10 ; -1 ; 10\naxes: oui\ngrille: 1\ngraduations: 1 ; 1\ntaille: moyenne\ndescription: Repère gradué de 1 en 1 ; les points A, B, M et la flèche de A vers B.\n---\nA = point({{xa}}, {{ya}}, etiquette=\"bas\")\nB = point({{xb}}, {{yb}}, etiquette=\"haut\")\nvecteur(A, B)\nM = point({{xm}}, {{ym}}, etiquette=\"bas\")\n```\n\n$M'(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "0..9"
+				},
+				{
+					"name": "ya",
+					"expression": "0..9"
+				},
+				{
+					"name": "dx",
+					"expression": "-4..4"
+				},
+				{
+					"name": "dy",
+					"expression": "-4..4"
+				},
+				{
+					"name": "xm",
+					"expression": "0..9"
+				},
+				{
+					"name": "ym",
+					"expression": "0..9"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xa+dx"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:ya+dy"
+				},
+				{
+					"name": "xi",
+					"expression": "eval:xm+dx"
+				},
+				{
+					"name": "yi",
+					"expression": "eval:ym+dy"
+				}
+			],
+			"conditions": [
+				"dx != 0",
+				"dy != 0",
+				"xa != 0",
+				"ya != 0",
+				"xm != 0",
+				"ym != 0",
+				"xb >= 0",
+				"xb <= 9",
+				"yb >= 0",
+				"yb <= 9",
+				"xi >= 0",
+				"xi <= 9",
+				"yi >= 0",
+				"yi <= 9",
+				"(xm-xa)*dy - (ym-ya)*dx != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{xi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:xm-dx}}",
+							"message": "Tu as fait le déplacement de B vers A : il faut aller dans le même sens que de A vers B.",
+							"label": "Déplacement inversé"
+						},
+						{
+							"answer": "{{eval:xm+xb}}",
+							"message": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B, pas le point B.",
+							"label": "Coordonnées de B ajoutées"
+						},
+						{
+							"answer": "{{dx}}",
+							"message": "Tu as donné le déplacement de A vers B : il faut l'appliquer au point M.",
+							"label": "Troisième"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{yi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ym-dy}}",
+							"message": "Tu as fait le déplacement de B vers A : il faut aller dans le même sens que de A vers B.",
+							"label": "Déplacement inversé"
+						},
+						{
+							"answer": "{{eval:ym+yb}}",
+							"message": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B, pas le point B.",
+							"label": "Coordonnées de B ajoutées"
+						},
+						{
+							"answer": "{{dy}}",
+							"message": "Tu as donné le déplacement de A vers B : il faut l'appliquer au point M.",
+							"label": "Troisième"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$, on se déplace de ${{dx}}$ en abscisse et de ${{dy}}$ en ordonnée : $x_B - x_A = {{xb}} - {{eval:xa;()}} = {{dx}}$ et $y_B - y_A = {{yb}} - {{eval:ya;()}} = {{dy}}$.",
+					"$M$ fait le même déplacement : $x = {{xm}} + {{eval:dx;()}} = {{xi}}$ et $y = {{ym}} + {{eval:dy;()}} = {{yi}}$.",
+					"$M'(\\textcolor{{{color:primary.0}}}{{{xi}}}\\,;\\,\\textcolor{{{color:primary.0}}}{{{yi}}})$."
+				]
+			},
+			"hint": "Compte le déplacement de $A$ à $B$ (en abscisse, puis en ordonnée), et fais-le faire à $M$."
+		},
+		{
+			"statement": "Dans le repère ci-dessous, $M'$ est l'image du point $M$ par la translation qui transforme $A$ en $B$. Donne les coordonnées de $M'$.\n\n```figure\nfenetre: -6 ; 6 ; -6 ; 6\naxes: oui\ngrille: 1\ngraduations: 1 ; 1\ntaille: moyenne\ndescription: Repère gradué de 1 en 1 ; les points A, B, M et la flèche de A vers B.\n---\nA = point({{xa}}, {{ya}}, etiquette=\"bas\")\nB = point({{xb}}, {{yb}}, etiquette=\"haut\")\nvecteur(A, B)\nM = point({{xm}}, {{ym}}, etiquette=\"bas\")\n```\n\n$M'(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5"
+				},
+				{
+					"name": "dx",
+					"expression": "-4..4"
+				},
+				{
+					"name": "dy",
+					"expression": "-4..4"
+				},
+				{
+					"name": "xm",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ym",
+					"expression": "-5..5"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xa+dx"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:ya+dy"
+				},
+				{
+					"name": "xi",
+					"expression": "eval:xm+dx"
+				},
+				{
+					"name": "yi",
+					"expression": "eval:ym+dy"
+				}
+			],
+			"conditions": [
+				"dx != 0",
+				"dy != 0",
+				"xa != 0",
+				"ya != 0",
+				"xm != 0",
+				"ym != 0",
+				"xb >= -5",
+				"xb <= 5",
+				"yb >= -5",
+				"yb <= 5",
+				"xi >= -5",
+				"xi <= 5",
+				"yi >= -5",
+				"yi <= 5",
+				"(xm-xa)*dy - (ym-ya)*dx != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{xi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:xm-dx}}",
+							"message": "Tu as fait le déplacement de B vers A : il faut aller dans le même sens que de A vers B.",
+							"label": "Déplacement inversé"
+						},
+						{
+							"answer": "{{eval:xm+xb}}",
+							"message": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B, pas le point B.",
+							"label": "Coordonnées de B ajoutées"
+						},
+						{
+							"answer": "{{dx}}",
+							"message": "Tu as donné le déplacement de A vers B : il faut l'appliquer au point M.",
+							"label": "Troisième"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{yi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ym-dy}}",
+							"message": "Tu as fait le déplacement de B vers A : il faut aller dans le même sens que de A vers B.",
+							"label": "Déplacement inversé"
+						},
+						{
+							"answer": "{{eval:ym+yb}}",
+							"message": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B, pas le point B.",
+							"label": "Coordonnées de B ajoutées"
+						},
+						{
+							"answer": "{{dy}}",
+							"message": "Tu as donné le déplacement de A vers B : il faut l'appliquer au point M.",
+							"label": "Troisième"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$, on se déplace de ${{dx}}$ en abscisse et de ${{dy}}$ en ordonnée : $x_B - x_A = {{xb}} - {{eval:xa;()}} = {{dx}}$ et $y_B - y_A = {{yb}} - {{eval:ya;()}} = {{dy}}$.",
+					"$M$ fait le même déplacement : $x = {{xm}} + {{eval:dx;()}} = {{xi}}$ et $y = {{ym}} + {{eval:dy;()}} = {{yi}}$.",
+					"$M'(\\textcolor{{{color:primary.0}}}{{{xi}}}\\,;\\,\\textcolor{{{color:primary.0}}}{{{yi}}})$."
+				]
+			},
+			"hint": "Compte le déplacement de $A$ à $B$ (en abscisse, puis en ordonnée), et fais-le faire à $M$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "4",
+				"dy": "3",
+				"xm": "2",
+				"ym": "5",
+				"xb": "5",
+				"yb": "5",
+				"xi": "6",
+				"yi": "8"
+			},
+			"answers": ["6", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : déplacement inversé (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "4",
+				"dy": "3",
+				"xm": "2",
+				"ym": "5",
+				"xb": "5",
+				"yb": "5",
+				"xi": "6",
+				"yi": "8"
+			},
+			"answers": ["-2", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait le déplacement de B vers A : il faut aller dans le même sens que de A vers B."
+			}
+		},
+		{
+			"description": "v0 : déplacement inversé (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "4",
+				"dy": "3",
+				"xm": "2",
+				"ym": "5",
+				"xb": "5",
+				"yb": "5",
+				"xi": "6",
+				"yi": "8"
+			},
+			"answers": ["6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait le déplacement de B vers A : il faut aller dans le même sens que de A vers B."
+			}
+		},
+		{
+			"description": "v0 : coordonnées de B ajoutées (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "4",
+				"dy": "3",
+				"xm": "2",
+				"ym": "5",
+				"xb": "5",
+				"yb": "5",
+				"xi": "6",
+				"yi": "8"
+			},
+			"answers": ["7", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B, pas le point B."
+			}
+		},
+		{
+			"description": "v0 : coordonnées de B ajoutées (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "4",
+				"dy": "3",
+				"xm": "2",
+				"ym": "5",
+				"xb": "5",
+				"yb": "5",
+				"xi": "6",
+				"yi": "8"
+			},
+			"answers": ["6", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B, pas le point B."
+			}
+		},
+		{
+			"description": "v0 : déplacement seul (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "4",
+				"dy": "3",
+				"xm": "2",
+				"ym": "5",
+				"xb": "5",
+				"yb": "5",
+				"xi": "6",
+				"yi": "8"
+			},
+			"answers": ["4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le déplacement de A vers B : il faut l'appliquer au point M."
+			}
+		},
+		{
+			"description": "v0 : déplacement seul (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "4",
+				"dy": "3",
+				"xm": "2",
+				"ym": "5",
+				"xb": "5",
+				"yb": "5",
+				"xi": "6",
+				"yi": "8"
+			},
+			"answers": ["6", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le déplacement de A vers B : il faut l'appliquer au point M."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"dx": "5",
+				"dy": "-3",
+				"xm": "-2",
+				"ym": "4",
+				"xb": "2",
+				"yb": "-2",
+				"xi": "3",
+				"yi": "1"
+			},
+			"answers": ["3", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : déplacement inversé (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"dx": "5",
+				"dy": "-3",
+				"xm": "-2",
+				"ym": "4",
+				"xb": "2",
+				"yb": "-2",
+				"xi": "3",
+				"yi": "1"
+			},
+			"answers": ["-7", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait le déplacement de B vers A : il faut aller dans le même sens que de A vers B."
+			}
+		},
+		{
+			"description": "v1 : déplacement inversé (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"dx": "5",
+				"dy": "-3",
+				"xm": "-2",
+				"ym": "4",
+				"xb": "2",
+				"yb": "-2",
+				"xi": "3",
+				"yi": "1"
+			},
+			"answers": ["3", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait le déplacement de B vers A : il faut aller dans le même sens que de A vers B."
+			}
+		},
+		{
+			"description": "v1 : coordonnées de B ajoutées (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"dx": "5",
+				"dy": "-3",
+				"xm": "-2",
+				"ym": "4",
+				"xb": "2",
+				"yb": "-2",
+				"xi": "3",
+				"yi": "1"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B, pas le point B."
+			}
+		},
+		{
+			"description": "v1 : coordonnées de B ajoutées (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"dx": "5",
+				"dy": "-3",
+				"xm": "-2",
+				"ym": "4",
+				"xb": "2",
+				"yb": "-2",
+				"xi": "3",
+				"yi": "1"
+			},
+			"answers": ["3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B, pas le point B."
+			}
+		},
+		{
+			"description": "v1 : déplacement seul (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"dx": "5",
+				"dy": "-3",
+				"xm": "-2",
+				"ym": "4",
+				"xb": "2",
+				"yb": "-2",
+				"xi": "3",
+				"yi": "1"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le déplacement de A vers B : il faut l'appliquer au point M."
+			}
+		},
+		{
+			"description": "v1 : déplacement seul (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-3",
+				"ya": "1",
+				"dx": "5",
+				"dy": "-3",
+				"xm": "-2",
+				"ym": "4",
+				"xb": "2",
+				"yb": "-2",
+				"xi": "3",
+				"yi": "1"
+			},
+			"answers": ["3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le déplacement de A vers B : il faut l'appliquer au point M."
+			}
+		}
+	]
+}

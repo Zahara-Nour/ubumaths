@@ -179,3 +179,4 @@ series-2de-variations --publier` (16/16 modifiés, relus conformes). Migration
   lié). Vérifié en prod : 20 rattachées au modèle, aucune sans notion ni partie, 1 en section Préparation. #4098 mergée.
   Préparations des niveaux suivants relues (1re spé, Tle spé, Tle comp.) : aucune ligne n'attend ces Cours. Rien à
   verser dans `docs/systeme/` ; aucun piège neuf pour le skill. Journal archivé.
+- 2026-12-15 : `e372112e` v2 inscrit au registre des écarts (L195), à la demande de David.

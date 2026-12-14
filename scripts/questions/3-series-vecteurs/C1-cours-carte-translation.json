@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Cours : la translation et le parallélogramme",
+	"description": "Carte de cours : M' image de M ⇔ ABM'M parallélogramme (ordre des sommets), glissement (direction, sens, longueur), ce qu'une translation conserve",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que l'image d'un point $M$ par la **translation qui transforme $A$ en $B$** ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"C'est le point $M'$ tel que **$ABM'M$ est un parallélogramme** (aplati si $M$ est sur la droite $(AB)$). Attention à l'ordre des sommets : $A$, $B$, puis $M'$, puis $M$.\n\n```figure\nfenetre: 0 ; 8 ; 0 ; 6\ngrille: 1\ndescription: Le parallélogramme ABM'M et les flèches de A vers B et de M vers M'.\n---\nA = point(1, 1, etiquette=\"bas\")\nB = point(5, 2, etiquette=\"bas\")\nM = point(2, 4, etiquette=\"haut\")\nM' = point(6, 5, etiquette=\"haut\")\nvecteur(A, B)\nvecteur(M, M')\nsegment(A, M, trait=\"tirets\")\nsegment(B, M', trait=\"tirets\")\n```",
+					"Chaque point **glisse** comme de $A$ à $B$ : même direction, même sens, même longueur.",
+					"Une translation conserve les longueurs, les angles, les aires et le parallélisme : une figure et son image sont superposables, sans tourner ni se retourner."
+				]
+			},
+			"hint": "Pense au parallélogramme : $A$, $B$, $M'$, $M$."
+		}
+	],
+	"testSpecs": []
+}

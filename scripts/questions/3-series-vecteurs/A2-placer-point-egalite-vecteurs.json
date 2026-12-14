@@ -1,0 +1,537 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "3-025"
+	},
+	"title": "Placer un point défini par une égalité de vecteurs",
+	"description": "Coordonnées du point D tel que AB = CD, puis AB = DC (l'ordre des lettres change le sens) ; erreurs : ordre des lettres, coordonnées de B ajoutées, déplacement seul",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans le repère ci-dessous, place le point $D$ tel que $\\overrightarrow{AB} = \\overrightarrow{CD}$ : donne ses coordonnées.\n\n```figure\nfenetre: -1 ; 10 ; -1 ; 10\naxes: oui\ngrille: 1\ngraduations: 1 ; 1\ntaille: moyenne\ndescription: Repère gradué de 1 en 1 ; les points A, B et C.\n---\nA = point({{xa}}, {{ya}}, etiquette=\"bas\")\nB = point({{xb}}, {{yb}}, etiquette=\"haut\")\nC = point({{xc}}, {{yc}}, etiquette=\"bas\")\n```\n\n$D(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "0..9"
+				},
+				{
+					"name": "ya",
+					"expression": "0..9"
+				},
+				{
+					"name": "dx",
+					"expression": "-4..4"
+				},
+				{
+					"name": "dy",
+					"expression": "-4..4"
+				},
+				{
+					"name": "xc",
+					"expression": "0..9"
+				},
+				{
+					"name": "yc",
+					"expression": "0..9"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xa+dx"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:ya+dy"
+				},
+				{
+					"name": "xd",
+					"expression": "eval:xc+dx"
+				},
+				{
+					"name": "yd",
+					"expression": "eval:yc+dy"
+				}
+			],
+			"conditions": [
+				"dx != 0",
+				"dy != 0",
+				"xa != 0",
+				"ya != 0",
+				"xc != 0",
+				"yc != 0",
+				"xb >= 0",
+				"xb <= 9",
+				"yb >= 0",
+				"yb <= 9",
+				"xd >= 0",
+				"xd <= 9",
+				"yd >= 0",
+				"yd <= 9",
+				"(xc-xa)*dy - (yc-ya)*dx != 0",
+				"xa != 0",
+				"ya != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{xd}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:xc-dx}}",
+							"message": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{CD}$, le point $D$ est l'extrémité, il se trouve en partant de $C$ dans le sens de $A$ vers $B$.",
+							"label": "Ordre des lettres"
+						},
+						{
+							"answer": "{{eval:xc+xb}}",
+							"message": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B.",
+							"label": "Coordonnées de B ajoutées"
+						},
+						{
+							"answer": "{{dx}}",
+							"message": "Tu as donné le déplacement de A vers B : il faut l'appliquer depuis le point C.",
+							"label": "Déplacement seul"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{yd}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:yc-dy}}",
+							"message": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{CD}$, le point $D$ est l'extrémité, il se trouve en partant de $C$ dans le sens de $A$ vers $B$.",
+							"label": "Ordre des lettres"
+						},
+						{
+							"answer": "{{eval:yc+yb}}",
+							"message": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B.",
+							"label": "Coordonnées de B ajoutées"
+						},
+						{
+							"answer": "{{dy}}",
+							"message": "Tu as donné le déplacement de A vers B : il faut l'appliquer depuis le point C.",
+							"label": "Déplacement seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB} = \\overrightarrow{CD}$ : $D$ est l'image de $C$ par la translation qui transforme $A$ en $B$ ($ABDC$ est un parallélogramme).",
+					"De $A$ à $B$ : ${{dx}}$ en abscisse, ${{dy}}$ en ordonnée. Depuis $C$ : $x_D = {{xc}} + {{eval:dx;()}} = {{xd}}$, $y_D = {{yc}} + {{eval:dy;()}} = {{yd}}$.",
+					"$D(\\textcolor{{{color:primary.0}}}{{{xd}}}\\,;\\,\\textcolor{{{color:primary.0}}}{{{yd}}})$."
+				]
+			},
+			"hint": "Repère l'origine et l'extrémité de chaque vecteur : de quel point part-on pour trouver $D$, et dans quel sens ?"
+		},
+		{
+			"statement": "Dans le repère ci-dessous, place le point $D$ tel que $\\overrightarrow{AB} = \\overrightarrow{DC}$ : donne ses coordonnées.\n\n```figure\nfenetre: -6 ; 6 ; -6 ; 6\naxes: oui\ngrille: 1\ngraduations: 1 ; 1\ntaille: moyenne\ndescription: Repère gradué de 1 en 1 ; les points A, B et C.\n---\nA = point({{xa}}, {{ya}}, etiquette=\"bas\")\nB = point({{xb}}, {{yb}}, etiquette=\"haut\")\nC = point({{xc}}, {{yc}}, etiquette=\"bas\")\n```\n\n$D(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5"
+				},
+				{
+					"name": "dx",
+					"expression": "-4..4"
+				},
+				{
+					"name": "dy",
+					"expression": "-4..4"
+				},
+				{
+					"name": "xc",
+					"expression": "-5..5"
+				},
+				{
+					"name": "yc",
+					"expression": "-5..5"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xa+dx"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:ya+dy"
+				},
+				{
+					"name": "xd",
+					"expression": "eval:xc-dx"
+				},
+				{
+					"name": "yd",
+					"expression": "eval:yc-dy"
+				}
+			],
+			"conditions": [
+				"dx != 0",
+				"dy != 0",
+				"xa != 0",
+				"ya != 0",
+				"xc != 0",
+				"yc != 0",
+				"xb >= -5",
+				"xb <= 5",
+				"yb >= -5",
+				"yb <= 5",
+				"xd >= -5",
+				"xd <= 5",
+				"yd >= -5",
+				"yd <= 5",
+				"(xc-xa)*dy - (yc-ya)*dx != 0",
+				"xb + dx != 0",
+				"yb + dy != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{xd}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:xc+dx}}",
+							"message": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, le point $D$ est l'origine : de $D$ à $C$, on va comme de $A$ à $B$.",
+							"label": "Ordre des lettres"
+						},
+						{
+							"answer": "{{eval:xc+xb}}",
+							"message": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B.",
+							"label": "Coordonnées de B ajoutées"
+						},
+						{
+							"answer": "{{eval:-dx}}",
+							"message": "Tu as donné le déplacement de B vers A : il faut l'appliquer depuis le point C.",
+							"label": "Déplacement seul"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{yd}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:yc+dy}}",
+							"message": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, le point $D$ est l'origine : de $D$ à $C$, on va comme de $A$ à $B$.",
+							"label": "Ordre des lettres"
+						},
+						{
+							"answer": "{{eval:yc+yb}}",
+							"message": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B.",
+							"label": "Coordonnées de B ajoutées"
+						},
+						{
+							"answer": "{{eval:-dy}}",
+							"message": "Tu as donné le déplacement de B vers A : il faut l'appliquer depuis le point C.",
+							"label": "Déplacement seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB} = \\overrightarrow{DC}$ : de $D$ à $C$, on va comme de $A$ à $B$ ; donc de $C$ à $D$, on va dans l'autre sens ($ABCD$ est un parallélogramme).",
+					"De $A$ à $B$ : ${{dx}}$ en abscisse, ${{dy}}$ en ordonnée. Depuis $C$, en sens inverse : $x_D = {{xc}} - {{eval:dx;()}} = {{xd}}$, $y_D = {{yc}} - {{eval:dy;()}} = {{yd}}$.",
+					"$D(\\textcolor{{{color:primary.0}}}{{{xd}}}\\,;\\,\\textcolor{{{color:primary.0}}}{{{yd}}})$."
+				]
+			},
+			"hint": "Repère l'origine et l'extrémité de chaque vecteur : de quel point part-on pour trouver $D$, et dans quel sens ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "1",
+				"dx": "3",
+				"dy": "2",
+				"xc": "2",
+				"yc": "5",
+				"xb": "4",
+				"yb": "3",
+				"xd": "5",
+				"yd": "7"
+			},
+			"answers": ["5", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : ordre des lettres (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "1",
+				"dx": "3",
+				"dy": "2",
+				"xc": "2",
+				"yc": "5",
+				"xb": "4",
+				"yb": "3",
+				"xd": "5",
+				"yd": "7"
+			},
+			"answers": ["-1", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{CD}$, le point $D$ est l'extrémité, il se trouve en partant de $C$ dans le sens de $A$ vers $B$."
+			}
+		},
+		{
+			"description": "v0 : ordre des lettres (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "1",
+				"dx": "3",
+				"dy": "2",
+				"xc": "2",
+				"yc": "5",
+				"xb": "4",
+				"yb": "3",
+				"xd": "5",
+				"yd": "7"
+			},
+			"answers": ["5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{CD}$, le point $D$ est l'extrémité, il se trouve en partant de $C$ dans le sens de $A$ vers $B$."
+			}
+		},
+		{
+			"description": "v0 : coordonnées de B ajoutées (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "1",
+				"dx": "3",
+				"dy": "2",
+				"xc": "2",
+				"yc": "5",
+				"xb": "4",
+				"yb": "3",
+				"xd": "5",
+				"yd": "7"
+			},
+			"answers": ["6", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B."
+			}
+		},
+		{
+			"description": "v0 : coordonnées de B ajoutées (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "1",
+				"dx": "3",
+				"dy": "2",
+				"xc": "2",
+				"yc": "5",
+				"xb": "4",
+				"yb": "3",
+				"xd": "5",
+				"yd": "7"
+			},
+			"answers": ["5", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B."
+			}
+		},
+		{
+			"description": "v0 : déplacement seul (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "1",
+				"dx": "3",
+				"dy": "2",
+				"xc": "2",
+				"yc": "5",
+				"xb": "4",
+				"yb": "3",
+				"xd": "5",
+				"yd": "7"
+			},
+			"answers": ["3", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le déplacement de A vers B : il faut l'appliquer depuis le point C."
+			}
+		},
+		{
+			"description": "v0 : déplacement seul (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "1",
+				"dx": "3",
+				"dy": "2",
+				"xc": "2",
+				"yc": "5",
+				"xb": "4",
+				"yb": "3",
+				"xd": "5",
+				"yd": "7"
+			},
+			"answers": ["5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le déplacement de A vers B : il faut l'appliquer depuis le point C."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "2",
+				"dx": "3",
+				"dy": "-2",
+				"xc": "2",
+				"yc": "-1",
+				"xb": "-1",
+				"yb": "0",
+				"xd": "-1",
+				"yd": "1"
+			},
+			"answers": ["-1", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : ordre des lettres (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "2",
+				"dx": "3",
+				"dy": "-2",
+				"xc": "2",
+				"yc": "-1",
+				"xb": "-1",
+				"yb": "0",
+				"xd": "-1",
+				"yd": "1"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, le point $D$ est l'origine : de $D$ à $C$, on va comme de $A$ à $B$."
+			}
+		},
+		{
+			"description": "v1 : ordre des lettres (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "2",
+				"dx": "3",
+				"dy": "-2",
+				"xc": "2",
+				"yc": "-1",
+				"xb": "-1",
+				"yb": "0",
+				"xd": "-1",
+				"yd": "1"
+			},
+			"answers": ["-1", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention à l'ordre des lettres : $\\overrightarrow{AB} = \\overrightarrow{DC}$, le point $D$ est l'origine : de $D$ à $C$, on va comme de $A$ à $B$."
+			}
+		},
+		{
+			"description": "v1 : coordonnées de B ajoutées (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "2",
+				"dx": "3",
+				"dy": "-2",
+				"xc": "2",
+				"yc": "-1",
+				"xb": "-1",
+				"yb": "0",
+				"xd": "-1",
+				"yd": "1"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B."
+			}
+		},
+		{
+			"description": "v1 : coordonnées de B ajoutées (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "2",
+				"dx": "3",
+				"dy": "-2",
+				"xc": "2",
+				"yc": "-1",
+				"xb": "-1",
+				"yb": "0",
+				"xd": "-1",
+				"yd": "1"
+			},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B."
+			}
+		},
+		{
+			"description": "v1 : déplacement seul (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "2",
+				"dx": "3",
+				"dy": "-2",
+				"xc": "2",
+				"yc": "-1",
+				"xb": "-1",
+				"yb": "0",
+				"xd": "-1",
+				"yd": "1"
+			},
+			"answers": ["-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le déplacement de B vers A : il faut l'appliquer depuis le point C."
+			}
+		},
+		{
+			"description": "v1 : déplacement seul (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "2",
+				"dx": "3",
+				"dy": "-2",
+				"xc": "2",
+				"yc": "-1",
+				"xb": "-1",
+				"yb": "0",
+				"xd": "-1",
+				"yd": "1"
+			},
+			"answers": ["-1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le déplacement de B vers A : il faut l'appliquer depuis le point C."
+			}
+		}
+	]
+}

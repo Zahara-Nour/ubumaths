@@ -1,0 +1,195 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "3-025"
+	},
+	"title": "Cours : vecteurs égaux et opposés, vrai ou faux",
+	"description": "Vrai ou faux : AB = BA (faux) ; ABDC parallélogramme ⇒ AB = CD (vrai) ; AB = CD ⇒ ABCD (faux) ; mêmes longueurs (vrai) ; opposé BA (vrai)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tous points distincts $A$ et $B$, $\\overrightarrow{AB} = \\overrightarrow{BA}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\overrightarrow{AB}$ et $\\overrightarrow{BA}$ ont la même direction et la même longueur, mais pas le même sens.",
+					"Ils sont **opposés** : $\\overrightarrow{BA} = -\\overrightarrow{AB}$."
+				]
+			},
+			"hint": "$\\overrightarrow{AB} = \\overrightarrow{CD}$ si et seulement si $ABDC$ est un parallélogramme ; l'opposé de $\\overrightarrow{AB}$ est $\\overrightarrow{BA}$."
+		},
+		{
+			"statement": "Si $ABDC$ est un parallélogramme, alors $\\overrightarrow{AB} = \\overrightarrow{CD}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la propriété du cours, dans l'ordre des sommets $A$, $B$, $D$, $C$.",
+					"$C$ glisse comme $A$ : la translation qui transforme $A$ en $B$ transforme $C$ en $D$."
+				]
+			},
+			"hint": "$\\overrightarrow{AB} = \\overrightarrow{CD}$ si et seulement si $ABDC$ est un parallélogramme ; l'opposé de $\\overrightarrow{AB}$ est $\\overrightarrow{BA}$."
+		},
+		{
+			"statement": "Si $\\overrightarrow{AB} = \\overrightarrow{CD}$, alors $ABCD$ est un parallélogramme.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est $ABDC$ qui est un parallélogramme, pas $ABCD$.",
+					"Dans $ABCD$, les vecteurs égaux seraient $\\overrightarrow{AB}$ et $\\overrightarrow{DC}$."
+				]
+			},
+			"hint": "$\\overrightarrow{AB} = \\overrightarrow{CD}$ si et seulement si $ABDC$ est un parallélogramme ; l'opposé de $\\overrightarrow{AB}$ est $\\overrightarrow{BA}$."
+		},
+		{
+			"statement": "Si $\\overrightarrow{AB} = \\overrightarrow{CD}$, alors les longueurs $AB$ et $CD$ sont égales.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux vecteurs égaux ont la même longueur (et la même direction, et le même sens).",
+					"La réciproque est fausse : $AB = CD$ ne suffit pas pour que les vecteurs soient égaux."
+				]
+			},
+			"hint": "$\\overrightarrow{AB} = \\overrightarrow{CD}$ si et seulement si $ABDC$ est un parallélogramme ; l'opposé de $\\overrightarrow{AB}$ est $\\overrightarrow{BA}$."
+		},
+		{
+			"statement": "L'opposé du vecteur $\\overrightarrow{AB}$ est le vecteur $\\overrightarrow{BA}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\overrightarrow{BA}$ a la même direction et la même longueur que $\\overrightarrow{AB}$, et le sens contraire.",
+					"$\\overrightarrow{AB} + \\overrightarrow{BA} = \\overrightarrow{AA} = \\vec{0}$."
+				]
+			},
+			"hint": "$\\overrightarrow{AB} = \\overrightarrow{CD}$ si et seulement si $ABDC$ est un parallélogramme ; l'opposé de $\\overrightarrow{AB}$ est $\\overrightarrow{BA}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
