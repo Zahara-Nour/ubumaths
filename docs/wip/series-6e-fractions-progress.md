@@ -8,8 +8,8 @@ _Mis à jour le 2026-12-14, après #4043 et `db:migrate`._
   rangement, fichier des séries sans ids) ; la migration `20261214064353` est la seule en attente en prod ·
   **Prochaine action** : après `db:migrate`, vérifier le rangement, puis relecture des 20 brouillons dans
   `/dev/modeles?noeud=6&statut=draft`, `publier-lot` (simulation), et branche `feat/series-6e-fractions-fichier`
-  pour l'écriture des séries · **En attente de David** : relecture des 20 brouillons (`db:migrate` passé, rangement vérifié) · **Pièges en cours** : 0 chapitre de
-  classe lié · **Worktree / branche** : retirés par `pr:merger`.
+  pour l'écriture des séries · **En attente de David** : `publier-lot --publier` (relecture validée), puis écriture des séries (`creer-series-chapitre --publier`, worktree `-fichier`) · **Pièges en cours** : 0 chapitre de
+  classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-fractions-fichier`, `feat/series-6e-fractions-fichier`.
 
 ---
 
@@ -255,3 +255,9 @@ admin --chrome`) de P1, A1, M4, M7 : énoncés, cases, choix lisibles, 0 erreur 
   leur point (6-112 ×1, 6-125 ×2, 6-126 ×2, 6-127 ×1, 6-128 ×2, 6-129 ×1, 6-130 ×3, 6-132 ×3, 6-133 ×3, 6-203 ×1,
   6-204 ×1). Simulation `publier-lot.ts` : 20 brouillons passent le contrôle. Autre brouillon de 6e en prod, hors
   chantier : « Trouver la largeur d'un rectangle. » (3a7a5711).
+- Relecture des 20 brouillons validée par David (2026-12-14).
+- Essai local (worktree `-fichier`) : modèle « Fractions 6e (essai) » `6f7a0000…0001` lié au chapitre `…00d1` de la
+  classe locale « NOELIE », Préparation du modèle insérée après le lien, celle par défaut ôtée ; 20 brouillons
+  locaux publiés (SQL) ; copie sans 3e683a73, 0a21fe2f, eae76a51, 727794bb (absents en local) : 21 enregistrées,
+  rattachées, publiées ; relance = 0 écriture ; `pnpm voir --compte prof` : Préparation, groupes, Bilan en fin de
+  partie, 0 erreur de console.
