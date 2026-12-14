@@ -80,7 +80,6 @@ COMPLETER = {
  '320f5ac7': "variations 0, 1",
  'c81c5852': "variations 0, 1 (Préparation)",
  '779ee55a': "variation 0 (Préparation)",
- '5e2db3d1': "variation 2 (Préparation ; 3 et 4, hors séries, complétées dans la foulée)",
 }
 
 ECARTES = {
