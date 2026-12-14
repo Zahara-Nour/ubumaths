@@ -364,6 +364,8 @@ par le script : une différence entre le fichier et la base est signalée, et se
 
 ## 6. Finir
 
+- Journal archivé (`git mv` vers `docs/archive/wip/`) : ses liens relatifs `questions/…` cassent et le pre-push refuse
+  (`check-doc-links`) ; les réécrire en `../../wip/questions/…` avant le commit (Proportionnalité 6e, 2026-12-14).
 - Journal : « Reprendre ici » à jour, puis versement (rien de neuf dans `docs/systeme/` d'ordinaire : le
   bloc est décrit une fois pour toutes ; un piège neuf va dans ce skill).
 - Ce que la démarche a appris qui vaudra pour le chapitre suivant : l'ajouter ici, dans les règles ou
