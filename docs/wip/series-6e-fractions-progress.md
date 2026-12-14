@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit._
+_Mis à jour le 2026-12-14, après #4043._
 
-- **État** : phases 0 validées ; 20 modèles neufs et erreurs prévues de 12 publiés écrits, specs vertes, branche
-  `feat/series-6e-fractions` poussée (pas de PR) · **Prochaine action** : après les deux écritures de David, ids
-  commités, `migration-rangement.ts`, PR · **En attente de David** : `create-questions --publier` et
-  `update-published-questions --lot fractions-erreurs-6 --publier` · **Pièges en cours** : 0 chapitre de classe
-  lié · **Worktree / branche** : `../ubumaths-wt-series-6e-fractions`, `feat/series-6e-fractions`.
+- **État** : 20 brouillons en prod, erreurs prévues des 12 publiés écrites en prod, #4043 mergée (lot, migration de
+  rangement, fichier des séries sans ids) ; la migration `20261214064353` est la seule en attente en prod ·
+  **Prochaine action** : après `db:migrate`, vérifier le rangement, puis relecture des 20 brouillons dans
+  `/dev/modeles?noeud=6&statut=draft`, `publier-lot` (simulation), et branche `feat/series-6e-fractions-fichier`
+  pour l'écriture des séries · **En attente de David** : `pnpm db:migrate` · **Pièges en cours** : 0 chapitre de
+  classe lié · **Worktree / branche** : retirés par `pr:merger`.
 
 ---
 
@@ -234,3 +235,19 @@ admin --chrome`) de P1, A1, M4, M7 : énoncés, cases, choix lisibles, 0 erreur 
   numérateur recopié) ; dd7db98e : la fraction est tirée d'une liste, sans numérateur ni dénominateur en
   variables : virgule décalée d'un rang, dans un sens ou dans l'autre ; 0d011693 v4 : numérateur recopié et « un
   seul quart retiré au lieu d'un demi ».
+
+## Écritures en prod et rangement (2026-12-14)
+
+- `create-questions --publier` lancé par David : 20 brouillons (9df36637, 87122074, 6ee07e5a, d3df5612, 965119df,
+  44c2dfb2, e4a21734, 7e9646e1, a913a8ff, ded942cf, d24b7118, 1863c349, 48a4d101, e5617537, 3eaa1c4e, 7760e9be,
+  afcce2a3, 09af7f7b, e4978a40, f9c15fcc), ids écrits et commités ; vérifié en prod : brouillons, `grades {6}`,
+  sans nœud.
+- `update-published-questions --lot fractions-erreurs-6 --publier` lancé par David : 12 modifiés ; vérifié en
+  prod : toujours publiés, specs 23/20/27/18/23/16/9/20/19/15/13/9.
+- `migration-rangement.ts` → `20261214064353_questions_6e_series_fractions_rangement_tags.sql` + fixture ; test
+  `migrations-rangement-tags` vert avec, **rouge sans** (5 échecs ; fichier écarté puis remis depuis une copie).
+  `security-auditor` : aucun finding bloquant (gabarit identique à celui de la division, diff vide hors données).
+- Fichier des séries `scripts/series/chapitres/6-fractions.json` (générateur `series-6e-fractions-fichier.py`) :
+  21 séries, 104 questions ; simulation : 36 refus, tous « pas publié » (les 20 neufs, 16 fois de plus dans les
+  bilans).
+- PR #4043 mergée par `pr:merger`. `migration list --linked` : seule `20261214064353` en attente.
