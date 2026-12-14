@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-459"
+	},
+	"title": "Méthode : étudier une fonction trigonométrique, quelle démarche ?",
+	"description": "Choisir la démarche : dériver cos(3x + 1), dériver x sin x, signe de 1 − 2cos x, maximum par le tableau de variations (pièges : produit des dérivées, cos′ = sin, sens de l'inégalité)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour dériver $f(x)=\\cos\\left(3x+1\\right)$, on utilise…\n\n```choix\n- la formule $\\left(\\cos\\left(ax+b\\right)\\right)'=-a\\sin\\left(ax+b\\right)$.\n- la formule du produit $\\left(uv\\right)'=u'v+uv'$.\n- $\\cos'=\\sin$, sans autre facteur.\n- la formule du quotient.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=\\cos\\left(ax+b\\right)$ avec $a=3$ et $b=1$ : $f'(x)=-3\\sin\\left(3x+1\\right)$.",
+					"$\\cos\\left(3x+1\\right)$ n'est pas un produit : $3x+1$ est **à l'intérieur** du cosinus. Et $\\cos'=-\\sin$."
+				]
+			},
+			"hint": "Variations : signe de la dérivée ; signe d'une expression en $\\cos x$ : le cercle."
+		},
+		{
+			"statement": "Pour dériver $f(x)=x\\sin x$, on utilise…\n\n```choix\n- la formule du produit, avec $u(x)=x$ et $v(x)=\\sin x$.\n- la formule de $\\sin\\left(ax+b\\right)$, avec $a=x$.\n- le produit des dérivées : $f'(x)=1\\times\\cos x$.\n- la formule du quotient.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=uv$ avec $u(x)=x$, $v(x)=\\sin x$ : $f'(x)=\\sin x+x\\cos x$.",
+					"La dérivée d'un produit n'est pas le produit des dérivées. Dans $\\sin\\left(ax+b\\right)$, $a$ est un nombre, pas $x$."
+				]
+			},
+			"hint": "Variations : signe de la dérivée ; signe d'une expression en $\\cos x$ : le cercle."
+		},
+		{
+			"statement": "On a $f'(x)=1-2\\cos x$ sur $\\left[0\\,;\\,\\pi\\right]$. Pour étudier le signe de $f'(x)$, on…\n\n```choix\n- résout $\\cos x<\\dfrac{1}{2}$ sur $\\left[0\\,;\\,\\pi\\right]$ en lisant le cercle trigonométrique.\n- remarque que $\\cos x$ est positif, donc $f'(x)$ aussi.\n- résout $\\cos x>\\dfrac{1}{2}$ et on dit que $f'(x)$ y est positive.\n- calcule $f'(0)$ et $f'(\\pi)$ et on en déduit le signe partout.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1-2\\cos x>0\\iff\\cos x<\\dfrac{1}{2}\\iff x\\in\\left]\\dfrac{\\pi}{3}\\,;\\,\\pi\\right]$ sur $\\left[0\\,;\\,\\pi\\right]$ : le cercle donne l'intervalle.",
+					"$\\cos x$ change de signe sur $\\left[0\\,;\\,\\pi\\right]$ ; $\\cos x>\\dfrac{1}{2}$ donne $f'(x)<0$, pas l'inverse ; deux valeurs ne disent rien entre elles."
+				]
+			},
+			"hint": "Variations : signe de la dérivée ; signe d'une expression en $\\cos x$ : le cercle."
+		},
+		{
+			"statement": "On connaît le signe de $f'(x)$ sur $\\left[0\\,;\\,\\pi\\right]$. Pour trouver le maximum de $f$ sur cet intervalle, on…\n\n```choix\n- dresse le tableau de variations de $f$ et on compare les valeurs aux extrémums locaux et aux bornes.\n- résout $f(x)=0$.\n- prend la valeur de $f$ en $\\pi$, la borne la plus grande.\n- cherche le maximum de $f'$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le signe de $f'$ donne les variations de $f$ : le maximum est en un point où $f$ passe de croissante à décroissante, ou à une borne.",
+					"$f(x)=0$ donne les points où la courbe coupe l'axe ; le maximum n'est pas forcément à la borne de droite ; le maximum de $f'$ dit où $f$ croît le plus vite."
+				]
+			},
+			"hint": "Variations : signe de la dérivée ; signe d'une expression en $\\cos x$ : le cercle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "formule de cos(ax + b)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cos′ = sin",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sin(ax + b)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit des dérivées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "cos x < 1/2 sur le cercle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cos positif",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sens inverse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux valeurs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "tableau de variations",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(x) = 0",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : borne",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : maximum de f′",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

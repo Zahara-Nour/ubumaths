@@ -1,0 +1,97 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > équations",
+		"point": "TSPE-457"
+	},
+	"title": "Méthode : résoudre cos x = a ou sin x = a sur le cercle",
+	"description": "Étapes à ranger : cos x = −1/2 sur ]−π ; π], sin x = √2/2 sur [0 ; 2π[ (droite, points du cercle, valeur remarquable, symétrie)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut résoudre $\\cos x=-\\dfrac{1}{2}$ sur $\\left]-\\pi\\,;\\,\\pi\\right]$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Placer $-\\dfrac{1}{2}$ sur l'axe des abscisses et tracer la droite verticale passant par ce point.\n- Repérer les deux points où cette droite coupe le cercle.\n- Reconnaître une valeur remarquable : $\\cos\\dfrac{\\pi}{3}=\\dfrac{1}{2}$, donc le point du haut est associé à $\\pi-\\dfrac{\\pi}{3}=\\dfrac{2\\pi}{3}$.\n- Par symétrie, l'autre point est associé à $-\\dfrac{2\\pi}{3}$ : $S=\\left\\{-\\dfrac{2\\pi}{3}\\,;\\,\\dfrac{2\\pi}{3}\\right\\}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les solutions sont les réels de $\\left]-\\pi\\,;\\,\\pi\\right]$ associés aux points du cercle d'abscisse $-\\dfrac{1}{2}$.",
+					"```trig\npreset: custom\nangles: -2*pi/3, 2*pi/3\nequation: cos(x) = -1/2\nmode: points\nmesures: principales\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left\\{-\\dfrac{2\\pi}{3}\\,;\\,\\dfrac{2\\pi}{3}\\right\\}}$."
+				]
+			},
+			"hint": "Commence par la droite verticale."
+		},
+		{
+			"statement": "On veut résoudre $\\sin x=\\dfrac{\\sqrt{2}}{2}$ sur $\\left[0\\,;\\,2\\pi\\right[$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Placer $\\dfrac{\\sqrt{2}}{2}$ sur l'axe des ordonnées et tracer la droite horizontale passant par ce point.\n- Repérer les deux points où cette droite coupe le cercle.\n- Reconnaître une valeur remarquable : $\\sin\\dfrac{\\pi}{4}=\\dfrac{\\sqrt{2}}{2}$.\n- L'autre point est associé à $\\pi-\\dfrac{\\pi}{4}=\\dfrac{3\\pi}{4}$ : $S=\\left\\{\\dfrac{\\pi}{4}\\,;\\,\\dfrac{3\\pi}{4}\\right\\}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les solutions sont les réels de $\\left[0\\,;\\,2\\pi\\right[$ associés aux points du cercle d'ordonnée $\\dfrac{\\sqrt{2}}{2}$.",
+					"```trig\npreset: custom\nangles: pi/4, 3*pi/4\nequation: sin(x) = sqrt(2)/2\nmode: points\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left\\{\\dfrac{\\pi}{4}\\,;\\,\\dfrac{3\\pi}{4}\\right\\}}$."
+				]
+			},
+			"hint": "Commence par la droite horizontale."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

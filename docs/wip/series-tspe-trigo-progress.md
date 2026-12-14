@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, lot écrit (avant PR)._
 
-- **État** : découpage et composition validés (« oui ») ; phase 0 du lot proposée · **Prochaine action** : la
-  réponse de David, puis worktree `../ubumaths-wt-series-tspe-trigo` et générateur du lot · **En attente de David** :
-  la phase 0 ci-dessous · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée ; lot écrit et vérifié dans le worktree (14 neufs, erreurs prévues de 20 publiés) ·
+  **Prochaine action** : après les deux commandes de David, migration de rangement, PR · **En attente de David** :
+  `create-questions --publier` (14 brouillons) et `update-published-questions --lot trigo-erreurs-tspe --publier` ·
+  **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-tspe-trigo`, `feat/series-tspe-trigo`.
 
 ---
 
@@ -111,3 +112,26 @@ tirage) garde l'avertissement, avec sa raison ici.
 
 Ensuite : brouillons créés en prod par David (`create-questions --publier`, chemin absolu du worktree), migration de
 rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&statut=draft`, publication par David.
+
+## Lot écrit (2026-12-14)
+
+- Phase 0 validée par David (« oui »). Worktree `../ubumaths-wt-series-tspe-trigo`, branche `feat/series-tspe-trigo`.
+- Générateur `docs/wip/questions/series-tspe-trigo.py` → `scripts/questions/tspe-series-trigo/` (14 neufs).
+  `question:specs` 14/14 en code 0, specs vertes, tous les tirages réussis. `create-questions` en simulation contre
+  la prod : 14 à créer, 0 déjà en base. Essai en base locale (copie dans le scratchpad) : 14 créés ; aperçus admin
+  (`pnpm voir --compte admin --chrome`) de N1 (verso retourné : texte et courbes), N12, N13, N14 : 0 erreur de console.
+- **Écarts à la phase 0** : aucun sur le fond. N14 a cinq cases (période, maximum, instant du maximum, t₁, t₂) ;
+  t₁ et t₂ ont 2 erreurs chacune (cos = 1/2 au lieu de −1/2 ; quart de période ou instant du maximum). N13 : case
+  1 à forme produit exigée (`requiredForm: 'product'`, forme développée refusée en `bad_form`).
+- **Erreurs prévues des publiés** (deux agents, générateurs `-erreurs-a.py` et `-erreurs-b.py` →
+  `scripts/questions/tspe-series-trigo-erreurs/`, instantané `tspe-series-trigo-publies/`) : **204 erreurs sur 20
+  modèles** (63 partie 1, 141 partie 2 et Préparation), une spec chacune ; `question:specs` code 0 sur les 20 ;
+  tirages parcourus par énumération (267 + 235) : aucune erreur égale à la bonne réponse. Contrôle par script (refait
+  par moi) : seuls `expectedErrors` et des specs en fin de `testSpecs` changent. Plus aucun avertissement « aucune
+  erreur prévue ». Cases à moins de 3 erreurs (raisons dans l'en-tête des générateurs) : `5a89b292` v3, `679a2e3e`
+  v3, `aad6c700` v4, `cac2d6ed` v1, cases à valeurs fixes (`99c772c0`, `afd9b3ff` v4–v5, `fece187e` v3, `42f091c1` v3).
+- Lot `trigo-erreurs-tspe` de `update-published-questions.ts`, simulation : 20 cibles, 204 preuves rouges sur le
+  contenu actuel, specs vertes sur le nouveau, aucun arrêt.
+- **Hors lot, à signaler** : `679a2e3e` (1re spé, déjà publié) a deux erreurs prévues anciennes qui égalent la bonne
+  réponse sur certains tirages (v4 « sinus / cosinus à la place » pour m = ±3 ou ±9 ; v5 « signe », −0 = 0). Le
+  juge les ignore alors ; non corrigé ici.

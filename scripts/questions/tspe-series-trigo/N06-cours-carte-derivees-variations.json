@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-454"
+	},
+	"title": "Carte : dérivées et variations de sinus et cosinus",
+	"description": "Carte de cours : sin′ = cos, cos′ = −sin, dérivées de cos(ax + b) et sin(ax + b), variations sur [−π ; π]",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les dérivées de $\\sin$, de $\\cos$, de $x\\mapsto\\cos\\left(ax+b\\right)$ et de $x\\mapsto\\sin\\left(ax+b\\right)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x$ : $\\sin'(x)=\\cos x$ et $\\cos'(x)=-\\sin x$.",
+					"Pour $a$ et $b$ réels : $\\left(\\cos\\left(ax+b\\right)\\right)'=-a\\sin\\left(ax+b\\right)$ et $\\left(\\sin\\left(ax+b\\right)\\right)'=a\\cos\\left(ax+b\\right)$.",
+					"Sur $\\left[-\\pi\\,;\\,\\pi\\right]$ : $\\cos$ est croissante sur $\\left[-\\pi\\,;\\,0\\right]$, décroissante sur $\\left[0\\,;\\,\\pi\\right]$ (maximum $1$ en $0$).",
+					"$\\sin$ est décroissante sur $\\left[-\\pi\\,;\\,-\\dfrac{\\pi}{2}\\right]$, croissante sur $\\left[-\\dfrac{\\pi}{2}\\,;\\,\\dfrac{\\pi}{2}\\right]$, décroissante sur $\\left[\\dfrac{\\pi}{2}\\,;\\,\\pi\\right]$ (minimum $-1$ en $-\\dfrac{\\pi}{2}$, maximum $1$ en $\\dfrac{\\pi}{2}$)."
+				]
+			},
+			"hint": "Attention au signe de la dérivée de $\\cos$."
+		},
+		{
+			"statement": "Quelles sont les variations de $\\cos$ et de $\\sin$ sur $\\left[-\\pi\\,;\\,\\pi\\right]$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x$ : $\\sin'(x)=\\cos x$ et $\\cos'(x)=-\\sin x$.",
+					"Pour $a$ et $b$ réels : $\\left(\\cos\\left(ax+b\\right)\\right)'=-a\\sin\\left(ax+b\\right)$ et $\\left(\\sin\\left(ax+b\\right)\\right)'=a\\cos\\left(ax+b\\right)$.",
+					"Sur $\\left[-\\pi\\,;\\,\\pi\\right]$ : $\\cos$ est croissante sur $\\left[-\\pi\\,;\\,0\\right]$, décroissante sur $\\left[0\\,;\\,\\pi\\right]$ (maximum $1$ en $0$).",
+					"$\\sin$ est décroissante sur $\\left[-\\pi\\,;\\,-\\dfrac{\\pi}{2}\\right]$, croissante sur $\\left[-\\dfrac{\\pi}{2}\\,;\\,\\dfrac{\\pi}{2}\\right]$, décroissante sur $\\left[\\dfrac{\\pi}{2}\\,;\\,\\pi\\right]$ (minimum $-1$ en $-\\dfrac{\\pi}{2}$, maximum $1$ en $\\dfrac{\\pi}{2}$)."
+				]
+			},
+			"hint": "Lis-les sur les courbes, ou sur le signe des dérivées."
+		}
+	],
+	"testSpecs": []
+}

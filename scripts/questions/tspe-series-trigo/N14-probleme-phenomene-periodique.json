@@ -1,0 +1,740 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-459"
+	},
+	"title": "Problème : modéliser un phénomène périodique",
+	"description": "Marée, grande roue, température g(t) = a − b cos(ωt) : période, maximum, instant du maximum, instants où g vaut a + b/2 (pièges : 2π/ω, minimum, cos = 1/2 au lieu de −1/2)",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un port, la hauteur d'eau, en mètres, $t$ heures après une marée basse, est modélisée par $h(t)=5-2\\cos\\left(\\dfrac{\\pi}{6}t\\right)$ pour $t\\in\\left[0\\,;\\,12\\right]$.\n\nPériode du phénomène : $?~\\unit{h}$\n\nValeur maximale de la hauteur d'eau : $?~\\unit{m}$\n\nElle est atteinte pour $t=?~\\unit{h}$\n\nLa hauteur d'eau vaut $6~\\unit{m}$ à deux instants $t_1<t_2$ de $\\left[0\\,;\\,12\\right]$ : $t_1=?~\\unit{h}$ et $t_2=?~\\unit{h}$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "12",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"message": "La période de $t\\mapsto\\cos\\left(\\omega t\\right)$ est $\\dfrac{2\\pi}{\\omega}$. Il manque le facteur $2$.",
+							"label": "Facteur 2"
+						},
+						{
+							"answer": "\\frac{\\pi}{6}",
+							"message": "C'est le coefficient $\\omega$ de $t$ ; la période est $\\dfrac{2\\pi}{\\omega}$.",
+							"label": "Coefficient ω"
+						},
+						{
+							"answer": "2\\pi",
+							"message": "La période de $t\\mapsto\\cos\\left(\\omega t\\right)$ est $\\dfrac{2\\pi}{\\omega}$. Ce n'est $2 \\pi$ que si $\\omega = 1$.",
+							"label": "2π"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "7",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"message": "C'est le minimum : $-2\\cos\\left(\\omega t\\right)$ est maximal quand le cosinus vaut $-1$.",
+							"label": "Minimum"
+						},
+						{
+							"answer": "2",
+							"message": "N'oublie pas la valeur moyenne $5$.",
+							"label": "Moyenne oubliée"
+						},
+						{
+							"answer": "5",
+							"message": "C'est la valeur moyenne, atteinte quand le cosinus s'annule.",
+							"label": "Valeur moyenne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "6",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "En $t = 0$, le cosinus vaut $1$ : c'est le minimum.",
+							"label": "Minimum"
+						},
+						{
+							"answer": "3",
+							"message": "À cet instant, le cosinus s'annule : c'est la valeur moyenne.",
+							"label": "Quart de période"
+						},
+						{
+							"answer": "12",
+							"message": "Au bout d'une période, on revient au minimum de départ.",
+							"label": "Période"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"message": "Ce sont les instants où le cosinus vaut $\\dfrac{1}{2}$ ; ici il doit valoir $-\\dfrac{1}{2}$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "3",
+							"message": "À cet instant, le cosinus s'annule : c'est la valeur moyenne.",
+							"label": "Quart de période"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "8",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"message": "Ce sont les instants où le cosinus vaut $\\dfrac{1}{2}$ ; ici il doit valoir $-\\dfrac{1}{2}$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "6",
+							"message": "C'est l'instant du maximum.",
+							"label": "Maximum"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\omega=\\dfrac{\\pi}{6}$ : la période est $\\dfrac{2\\pi}{\\omega}=\\textcolor{{{color:primary.0}}}{12}$.",
+					"$-1\\leqslant\\cos\\left(\\omega t\\right)\\leqslant1$ : $h(t)$ est maximal quand le cosinus vaut $-1$, et vaut alors $5+2=\\textcolor{{{color:primary.0}}}{7}$.",
+					"$\\cos\\left(\\omega t\\right)=-1$ pour $\\omega t=\\pi$, soit $t=\\textcolor{{{color:primary.0}}}{6}$.",
+					"$h(t)=6\\iff-2\\cos\\left(\\omega t\\right)=1\\iff\\cos\\left(\\omega t\\right)=-\\dfrac{1}{2}$, et $\\omega t\\in\\left[0\\,;\\,2\\pi\\right]$ : $\\omega t=\\dfrac{2\\pi}{3}$ ou $\\dfrac{4\\pi}{3}$.",
+					"$t_1=\\textcolor{{{color:primary.0}}}{4}$ et $t_2=\\textcolor{{{color:primary.0}}}{8}$."
+				]
+			},
+			"hint": "Le maximum est atteint quand $\\cos\\left(\\omega t\\right)=-1$."
+		},
+		{
+			"statement": "La hauteur, en mètres, d'une nacelle de grande roue $t$ minutes après son passage au point le plus bas est $h(t)=30-28\\cos\\left(\\dfrac{\\pi}{15}t\\right)$ pour $t\\in\\left[0\\,;\\,30\\right]$.\n\nPériode du phénomène : $?~\\unit{min}$\n\nValeur maximale de la hauteur de la nacelle : $?~\\unit{m}$\n\nElle est atteinte pour $t=?~\\unit{min}$\n\nLa hauteur de la nacelle vaut $44~\\unit{m}$ à deux instants $t_1<t_2$ de $\\left[0\\,;\\,30\\right]$ : $t_1=?~\\unit{min}$ et $t_2=?~\\unit{min}$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "30",
+					"expectedErrors": [
+						{
+							"answer": "15",
+							"message": "La période de $t\\mapsto\\cos\\left(\\omega t\\right)$ est $\\dfrac{2\\pi}{\\omega}$. Il manque le facteur $2$.",
+							"label": "Facteur 2"
+						},
+						{
+							"answer": "\\frac{\\pi}{15}",
+							"message": "C'est le coefficient $\\omega$ de $t$ ; la période est $\\dfrac{2\\pi}{\\omega}$.",
+							"label": "Coefficient ω"
+						},
+						{
+							"answer": "2\\pi",
+							"message": "La période de $t\\mapsto\\cos\\left(\\omega t\\right)$ est $\\dfrac{2\\pi}{\\omega}$. Ce n'est $2 \\pi$ que si $\\omega = 1$.",
+							"label": "2π"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "58",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"message": "C'est le minimum : $-28\\cos\\left(\\omega t\\right)$ est maximal quand le cosinus vaut $-1$.",
+							"label": "Minimum"
+						},
+						{
+							"answer": "28",
+							"message": "N'oublie pas la valeur moyenne $30$.",
+							"label": "Moyenne oubliée"
+						},
+						{
+							"answer": "30",
+							"message": "C'est la valeur moyenne, atteinte quand le cosinus s'annule.",
+							"label": "Valeur moyenne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "15",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "En $t = 0$, le cosinus vaut $1$ : c'est le minimum.",
+							"label": "Minimum"
+						},
+						{
+							"answer": "7{,}5",
+							"message": "À cet instant, le cosinus s'annule : c'est la valeur moyenne.",
+							"label": "Quart de période"
+						},
+						{
+							"answer": "30",
+							"message": "Au bout d'une période, on revient au minimum de départ.",
+							"label": "Période"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "10",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"message": "Ce sont les instants où le cosinus vaut $\\dfrac{1}{2}$ ; ici il doit valoir $-\\dfrac{1}{2}$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "7{,}5",
+							"message": "À cet instant, le cosinus s'annule : c'est la valeur moyenne.",
+							"label": "Quart de période"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "20",
+					"expectedErrors": [
+						{
+							"answer": "25",
+							"message": "Ce sont les instants où le cosinus vaut $\\dfrac{1}{2}$ ; ici il doit valoir $-\\dfrac{1}{2}$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "15",
+							"message": "C'est l'instant du maximum.",
+							"label": "Maximum"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\omega=\\dfrac{\\pi}{15}$ : la période est $\\dfrac{2\\pi}{\\omega}=\\textcolor{{{color:primary.0}}}{30}$.",
+					"$-1\\leqslant\\cos\\left(\\omega t\\right)\\leqslant1$ : $h(t)$ est maximal quand le cosinus vaut $-1$, et vaut alors $30+28=\\textcolor{{{color:primary.0}}}{58}$.",
+					"$\\cos\\left(\\omega t\\right)=-1$ pour $\\omega t=\\pi$, soit $t=\\textcolor{{{color:primary.0}}}{15}$.",
+					"$h(t)=44\\iff-28\\cos\\left(\\omega t\\right)=14\\iff\\cos\\left(\\omega t\\right)=-\\dfrac{1}{2}$, et $\\omega t\\in\\left[0\\,;\\,2\\pi\\right]$ : $\\omega t=\\dfrac{2\\pi}{3}$ ou $\\dfrac{4\\pi}{3}$.",
+					"$t_1=\\textcolor{{{color:primary.0}}}{10}$ et $t_2=\\textcolor{{{color:primary.0}}}{20}$."
+				]
+			},
+			"hint": "Le maximum est atteint quand $\\cos\\left(\\omega t\\right)=-1$."
+		},
+		{
+			"statement": "Un jour de printemps, la température, en degrés Celsius, $t$ heures après 4 h du matin, est modélisée par $\\theta(t)=12-6\\cos\\left(\\dfrac{\\pi}{12}t\\right)$ pour $t\\in\\left[0\\,;\\,24\\right]$.\n\nPériode du phénomène : $?~\\unit{h}$\n\nValeur maximale de la température : $?~\\unit{\\degree C}$\n\nElle est atteinte pour $t=?~\\unit{h}$\n\nLa température vaut $15~\\unit{\\degree C}$ à deux instants $t_1<t_2$ de $\\left[0\\,;\\,24\\right]$ : $t_1=?~\\unit{h}$ et $t_2=?~\\unit{h}$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "24",
+					"expectedErrors": [
+						{
+							"answer": "12",
+							"message": "La période de $t\\mapsto\\cos\\left(\\omega t\\right)$ est $\\dfrac{2\\pi}{\\omega}$. Il manque le facteur $2$.",
+							"label": "Facteur 2"
+						},
+						{
+							"answer": "\\frac{\\pi}{12}",
+							"message": "C'est le coefficient $\\omega$ de $t$ ; la période est $\\dfrac{2\\pi}{\\omega}$.",
+							"label": "Coefficient ω"
+						},
+						{
+							"answer": "2\\pi",
+							"message": "La période de $t\\mapsto\\cos\\left(\\omega t\\right)$ est $\\dfrac{2\\pi}{\\omega}$. Ce n'est $2 \\pi$ que si $\\omega = 1$.",
+							"label": "2π"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "18",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"message": "C'est le minimum : $-6\\cos\\left(\\omega t\\right)$ est maximal quand le cosinus vaut $-1$.",
+							"label": "Minimum"
+						},
+						{
+							"answer": "12",
+							"message": "C'est la valeur moyenne, atteinte quand le cosinus s'annule.",
+							"label": "Valeur moyenne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "12",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "En $t = 0$, le cosinus vaut $1$ : c'est le minimum.",
+							"label": "Minimum"
+						},
+						{
+							"answer": "6",
+							"message": "À cet instant, le cosinus s'annule : c'est la valeur moyenne.",
+							"label": "Quart de période"
+						},
+						{
+							"answer": "24",
+							"message": "Au bout d'une période, on revient au minimum de départ.",
+							"label": "Période"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "8",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"message": "Ce sont les instants où le cosinus vaut $\\dfrac{1}{2}$ ; ici il doit valoir $-\\dfrac{1}{2}$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "6",
+							"message": "À cet instant, le cosinus s'annule : c'est la valeur moyenne.",
+							"label": "Quart de période"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "16",
+					"expectedErrors": [
+						{
+							"answer": "20",
+							"message": "Ce sont les instants où le cosinus vaut $\\dfrac{1}{2}$ ; ici il doit valoir $-\\dfrac{1}{2}$.",
+							"label": "Signe"
+						},
+						{
+							"answer": "12",
+							"message": "C'est l'instant du maximum.",
+							"label": "Maximum"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\omega=\\dfrac{\\pi}{12}$ : la période est $\\dfrac{2\\pi}{\\omega}=\\textcolor{{{color:primary.0}}}{24}$.",
+					"$-1\\leqslant\\cos\\left(\\omega t\\right)\\leqslant1$ : $\\theta(t)$ est maximal quand le cosinus vaut $-1$, et vaut alors $12+6=\\textcolor{{{color:primary.0}}}{18}$.",
+					"$\\cos\\left(\\omega t\\right)=-1$ pour $\\omega t=\\pi$, soit $t=\\textcolor{{{color:primary.0}}}{12}$.",
+					"$\\theta(t)=15\\iff-6\\cos\\left(\\omega t\\right)=3\\iff\\cos\\left(\\omega t\\right)=-\\dfrac{1}{2}$, et $\\omega t\\in\\left[0\\,;\\,2\\pi\\right]$ : $\\omega t=\\dfrac{2\\pi}{3}$ ou $\\dfrac{4\\pi}{3}$.",
+					"$t_1=\\textcolor{{{color:primary.0}}}{8}$ et $t_2=\\textcolor{{{color:primary.0}}}{16}$."
+				]
+			},
+			"hint": "Le maximum est atteint quand $\\cos\\left(\\omega t\\right)=-1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "7", "6", "4", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Facteur 2 (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6", "7", "6", "4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La période de $t\\mapsto\\cos\\left(\\omega t\\right)$ est $\\dfrac{2\\pi}{\\omega}$. Il manque le facteur $2$."
+			}
+		},
+		{
+			"description": "Erreur : Coefficient ω (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{\\pi}{6}", "7", "6", "4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient $\\omega$ de $t$ ; la période est $\\dfrac{2\\pi}{\\omega}$."
+			}
+		},
+		{
+			"description": "Erreur : 2π (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2\\pi", "7", "6", "4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La période de $t\\mapsto\\cos\\left(\\omega t\\right)$ est $\\dfrac{2\\pi}{\\omega}$. Ce n'est $2 \\pi$ que si $\\omega = 1$."
+			}
+		},
+		{
+			"description": "Erreur : Minimum (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "3", "6", "4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le minimum : $-2\\cos\\left(\\omega t\\right)$ est maximal quand le cosinus vaut $-1$."
+			}
+		},
+		{
+			"description": "Erreur : Moyenne oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "2", "6", "4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la valeur moyenne $5$."
+			}
+		},
+		{
+			"description": "Erreur : Valeur moyenne (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "5", "6", "4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur moyenne, atteinte quand le cosinus s'annule."
+			}
+		},
+		{
+			"description": "Erreur : Minimum (case 3)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "7", "0", "4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $t = 0$, le cosinus vaut $1$ : c'est le minimum."
+			}
+		},
+		{
+			"description": "Erreur : Quart de période (case 3)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "7", "3", "4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cet instant, le cosinus s'annule : c'est la valeur moyenne."
+			}
+		},
+		{
+			"description": "Erreur : Période (case 3)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "7", "12", "4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au bout d'une période, on revient au minimum de départ."
+			}
+		},
+		{
+			"description": "Erreur : Signe (case 4)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "7", "6", "2", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les instants où le cosinus vaut $\\dfrac{1}{2}$ ; ici il doit valoir $-\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Erreur : Quart de période (case 4)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "7", "6", "3", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cet instant, le cosinus s'annule : c'est la valeur moyenne."
+			}
+		},
+		{
+			"description": "Erreur : Signe (case 5)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "7", "6", "4", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les instants où le cosinus vaut $\\dfrac{1}{2}$ ; ici il doit valoir $-\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Erreur : Maximum (case 5)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "7", "6", "4", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'instant du maximum."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30", "58", "15", "10", "20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Facteur 2 (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["15", "58", "15", "10", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La période de $t\\mapsto\\cos\\left(\\omega t\\right)$ est $\\dfrac{2\\pi}{\\omega}$. Il manque le facteur $2$."
+			}
+		},
+		{
+			"description": "Erreur : Coefficient ω (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{\\pi}{15}", "58", "15", "10", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient $\\omega$ de $t$ ; la période est $\\dfrac{2\\pi}{\\omega}$."
+			}
+		},
+		{
+			"description": "Erreur : 2π (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2\\pi", "58", "15", "10", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La période de $t\\mapsto\\cos\\left(\\omega t\\right)$ est $\\dfrac{2\\pi}{\\omega}$. Ce n'est $2 \\pi$ que si $\\omega = 1$."
+			}
+		},
+		{
+			"description": "Erreur : Minimum (case 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30", "2", "15", "10", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le minimum : $-28\\cos\\left(\\omega t\\right)$ est maximal quand le cosinus vaut $-1$."
+			}
+		},
+		{
+			"description": "Erreur : Moyenne oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30", "28", "15", "10", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la valeur moyenne $30$."
+			}
+		},
+		{
+			"description": "Erreur : Valeur moyenne (case 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30", "30", "15", "10", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur moyenne, atteinte quand le cosinus s'annule."
+			}
+		},
+		{
+			"description": "Erreur : Minimum (case 3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30", "58", "0", "10", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $t = 0$, le cosinus vaut $1$ : c'est le minimum."
+			}
+		},
+		{
+			"description": "Erreur : Quart de période (case 3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30", "58", "7{,}5", "10", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cet instant, le cosinus s'annule : c'est la valeur moyenne."
+			}
+		},
+		{
+			"description": "Erreur : Période (case 3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30", "58", "30", "10", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au bout d'une période, on revient au minimum de départ."
+			}
+		},
+		{
+			"description": "Erreur : Signe (case 4)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30", "58", "15", "5", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les instants où le cosinus vaut $\\dfrac{1}{2}$ ; ici il doit valoir $-\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Erreur : Quart de période (case 4)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30", "58", "15", "7{,}5", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cet instant, le cosinus s'annule : c'est la valeur moyenne."
+			}
+		},
+		{
+			"description": "Erreur : Signe (case 5)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30", "58", "15", "10", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les instants où le cosinus vaut $\\dfrac{1}{2}$ ; ici il doit valoir $-\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Erreur : Maximum (case 5)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30", "58", "15", "10", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'instant du maximum."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["24", "18", "12", "8", "16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Facteur 2 (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["12", "18", "12", "8", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La période de $t\\mapsto\\cos\\left(\\omega t\\right)$ est $\\dfrac{2\\pi}{\\omega}$. Il manque le facteur $2$."
+			}
+		},
+		{
+			"description": "Erreur : Coefficient ω (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{\\pi}{12}", "18", "12", "8", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient $\\omega$ de $t$ ; la période est $\\dfrac{2\\pi}{\\omega}$."
+			}
+		},
+		{
+			"description": "Erreur : 2π (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2\\pi", "18", "12", "8", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La période de $t\\mapsto\\cos\\left(\\omega t\\right)$ est $\\dfrac{2\\pi}{\\omega}$. Ce n'est $2 \\pi$ que si $\\omega = 1$."
+			}
+		},
+		{
+			"description": "Erreur : Minimum (case 2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["24", "6", "12", "8", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le minimum : $-6\\cos\\left(\\omega t\\right)$ est maximal quand le cosinus vaut $-1$."
+			}
+		},
+		{
+			"description": "Erreur : Valeur moyenne (case 2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["24", "12", "12", "8", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur moyenne, atteinte quand le cosinus s'annule."
+			}
+		},
+		{
+			"description": "Erreur : Minimum (case 3)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["24", "18", "0", "8", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $t = 0$, le cosinus vaut $1$ : c'est le minimum."
+			}
+		},
+		{
+			"description": "Erreur : Quart de période (case 3)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["24", "18", "6", "8", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cet instant, le cosinus s'annule : c'est la valeur moyenne."
+			}
+		},
+		{
+			"description": "Erreur : Période (case 3)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["24", "18", "24", "8", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au bout d'une période, on revient au minimum de départ."
+			}
+		},
+		{
+			"description": "Erreur : Signe (case 4)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["24", "18", "12", "4", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les instants où le cosinus vaut $\\dfrac{1}{2}$ ; ici il doit valoir $-\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Erreur : Quart de période (case 4)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["24", "18", "12", "6", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cet instant, le cosinus s'annule : c'est la valeur moyenne."
+			}
+		},
+		{
+			"description": "Erreur : Signe (case 5)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["24", "18", "12", "8", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les instants où le cosinus vaut $\\dfrac{1}{2}$ ; ici il doit valoir $-\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Erreur : Maximum (case 5)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["24", "18", "12", "8", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'instant du maximum."
+			}
+		}
+	]
+}

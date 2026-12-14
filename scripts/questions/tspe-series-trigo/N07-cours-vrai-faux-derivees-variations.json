@@ -1,0 +1,156 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-600"
+	},
+	"title": "Cours : vrai ou faux sur les dérivées et variations de sinus et cosinus",
+	"description": "Vrai ou faux : cos′ = −sin, sin croissante sur [−π/2 ; π/2], cos décroissante sur [0 ; π], (sin 2x)′ = 2cos 2x",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La dérivée de la fonction cosinus est la fonction sinus.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\cos'(x)=-\\sin x$ : attention au signe moins. C'est la dérivée de sinus qui est cosinus."
+				]
+			},
+			"hint": "$\\sin'=\\cos$ et $\\cos'=-\\sin$."
+		},
+		{
+			"statement": "La fonction sinus est croissante sur $\\left[-\\dfrac{\\pi}{2}\\,;\\,\\dfrac{\\pi}{2}\\right]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\sin'(x)=\\cos x\\geqslant0$ sur $\\left[-\\dfrac{\\pi}{2}\\,;\\,\\dfrac{\\pi}{2}\\right]$ : sinus y croît de $-1$ à $1$."
+				]
+			},
+			"hint": "$\\sin'=\\cos$ et $\\cos'=-\\sin$."
+		},
+		{
+			"statement": "La fonction cosinus est décroissante sur $\\left[0\\,;\\,\\pi\\right]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\cos'(x)=-\\sin x\\leqslant0$ sur $\\left[0\\,;\\,\\pi\\right]$ : cosinus y décroît de $1$ à $-1$."
+				]
+			},
+			"hint": "$\\sin'=\\cos$ et $\\cos'=-\\sin$."
+		},
+		{
+			"statement": "La dérivée de $x\\mapsto\\sin\\left(2x\\right)$ est $x\\mapsto\\cos\\left(2x\\right)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\left(\\sin\\left(ax+b\\right)\\right)'=a\\cos\\left(ax+b\\right)$ : la dérivée est $x\\mapsto2\\cos\\left(2x\\right)$. Le facteur $2$ vient de la dérivée de $2x$."
+				]
+			},
+			"hint": "$\\sin'=\\cos$ et $\\cos'=-\\sin$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

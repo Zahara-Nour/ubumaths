@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > équations",
+		"point": "TSPE-457"
+	},
+	"title": "Carte : équations et inéquations trigonométriques",
+	"description": "Carte de cours : cos x = a (α, −α), sin x = a (α, π − α), 2kπ dans ℝ, aucune solution hors de [−1 ; 1], inéquation = arc",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment résout-on $\\cos x=a$ sur $\\left]-\\pi\\,;\\,\\pi\\right]$, et $\\sin x=a$ ? Quand n'y a-t-il pas de solution ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\cos x=a$ : les solutions sont les réels associés aux points du cercle d'**abscisse** $a$ (droite verticale). Si $\\cos\\alpha=a$ : sur $\\left]-\\pi\\,;\\,\\pi\\right]$, $x=\\alpha$ ou $x=-\\alpha$.",
+					"$\\sin x=a$ : points d'**ordonnée** $a$ (droite horizontale). Si $\\sin\\alpha=a$ : $x=\\alpha$ ou $x=\\pi-\\alpha$, à ramener dans l'intervalle demandé.",
+					"Dans $\\mathbb{R}$, on ajoute $2k\\pi$, $k\\in\\mathbb{Z}$. Si $a>1$ ou $a<-1$, il n'y a **aucune** solution.",
+					"Une inéquation $\\cos x\\leqslant a$ se lit sur le même cercle : c'est un **arc**, celui des points situés à gauche de la droite verticale ; on écrit ses bornes dans le sens direct."
+				]
+			},
+			"hint": "Trace la droite verticale, ou horizontale, sur le cercle."
+		},
+		{
+			"statement": "Comment lit-on sur le cercle les solutions de $\\cos x\\leqslant a$ sur $\\left[-\\pi\\,;\\,\\pi\\right]$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\cos x=a$ : les solutions sont les réels associés aux points du cercle d'**abscisse** $a$ (droite verticale). Si $\\cos\\alpha=a$ : sur $\\left]-\\pi\\,;\\,\\pi\\right]$, $x=\\alpha$ ou $x=-\\alpha$.",
+					"$\\sin x=a$ : points d'**ordonnée** $a$ (droite horizontale). Si $\\sin\\alpha=a$ : $x=\\alpha$ ou $x=\\pi-\\alpha$, à ramener dans l'intervalle demandé.",
+					"Dans $\\mathbb{R}$, on ajoute $2k\\pi$, $k\\in\\mathbb{Z}$. Si $a>1$ ou $a<-1$, il n'y a **aucune** solution.",
+					"Une inéquation $\\cos x\\leqslant a$ se lit sur le même cercle : c'est un **arc**, celui des points situés à gauche de la droite verticale ; on écrit ses bornes dans le sens direct."
+				]
+			},
+			"hint": "Ce sont des points du cercle, donc un arc."
+		}
+	],
+	"testSpecs": []
+}
