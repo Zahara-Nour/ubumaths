@@ -1,0 +1,650 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Trouver toutes les solutions : équations et inéquations",
+		"id": "4b91988c-8224-46e6-9072-4cc6b6d30bb3"
+	},
+	"grade": "2",
+	"niveauxAcceptes": ["3"],
+	"niveauxPreparation": ["4", "3"],
+	"series": [
+		{
+			"title": "2nde · Équations du premier degré · Cours",
+			"series_type": "course",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Équations du premier degré",
+			"part_name": "Équations",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : équations du premier degré",
+					"templateId": "1474f433-2eb1-447d-acd9-6f6362bcc369",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : équations du premier degré, vrai ou faux",
+					"templateId": "bb72d7d0-302b-45ed-8cc8-4721f4abeab5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Équations du premier degré · Méthodes",
+			"series_type": "methods",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Équations du premier degré",
+			"part_name": "Équations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : équation du premier degré, quelle première étape ?",
+					"templateId": "70e48e00-fefa-4bfb-a9f6-dc8a0902044e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Équations du premier degré · Applications",
+			"series_type": "applications",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Équations du premier degré",
+			"part_name": "Équations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre une équation a + x = b",
+					"templateId": "58984eff-03a7-4cf6-9050-a486e7eefee9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation ax = b",
+					"templateId": "4563f7c5-b7bb-4c0d-bc39-6be10205f6c4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation ax + b = 0",
+					"templateId": "e8ce1278-4f9c-4be5-9e45-e6323239a42b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation ax + b = cx + d",
+					"templateId": "834c734f-7887-4b08-8758-9f5002011f3f",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 5]
+				},
+				{
+					"modele": "Ces nombres sont-ils solutions ?",
+					"templateId": "7560468d-36cf-44bc-83b0-925ef8153a26",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Trouver l'erreur dans une résolution",
+					"templateId": "206a24c4-d39e-4257-9569-b3423527178b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Raisonner sans tout résoudre",
+					"templateId": "911fab6d-e392-4789-a819-29666ed9c082",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"title": "2nde · Équations du premier degré · Problèmes",
+			"series_type": "problems",
+			"notion": "Équations : premier degré",
+			"notion_node_id": "f4d9a099-6f97-4dcb-8cc9-a9eaa78d9db7",
+			"group_name": "Équations du premier degré",
+			"part_name": "Équations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre un problème par une équation",
+					"templateId": "c178b28c-7de4-436e-a3b3-0b8021cf19d9",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre un problème par une équation",
+					"templateId": "bf8a9d2d-5d7a-442e-8180-9b55dbc2b53f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3]
+				}
+			]
+		},
+		{
+			"title": "2nde · Implication et équivalence · Cours",
+			"series_type": "course",
+			"notion": "Implication et équivalence",
+			"notion_node_id": "68973ff5-f847-491c-b602-375673d5d080",
+			"group_name": "Implication et équivalence",
+			"part_name": "Équations",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : implication et équivalence",
+					"templateId": "4e9660ad-1647-4a30-9685-c984fc8d6720",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : implication et équivalence, vrai ou faux",
+					"templateId": "1a96717f-8473-4eac-8859-75d9db3289e8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Implication et équivalence · Applications",
+			"series_type": "applications",
+			"notion": "Implication et équivalence",
+			"notion_node_id": "68973ff5-f847-491c-b602-375673d5d080",
+			"group_name": "Implication et équivalence",
+			"part_name": "Équations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Formuler une implication",
+					"templateId": "214f7500-0e36-4208-b688-44ddabde06d8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Implication ou équivalence ?",
+					"templateId": "75d0fc89-24b1-4edb-abf2-82b7e76f272e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Une implication est-elle vraie ?",
+					"templateId": "e05203b0-9833-4647-b6dc-39b10f2ae5be",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Produit nul et équation x² = a · Cours",
+			"series_type": "course",
+			"notion": "Équations : produit et quotient",
+			"notion_node_id": "63af2945-e48e-4883-bf28-4cca6b57fdba",
+			"group_name": "Produit nul et équation x² = a",
+			"part_name": "Équations",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : équation produit nul et équation x² = a",
+					"templateId": "0d18da49-17d3-4e30-8dbf-c5506bd82f2e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : équation produit nul et équation x² = a, vrai ou faux",
+					"templateId": "3cf9da89-4b41-4d82-8f7c-e3f94ea7c249",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Produit nul et équation x² = a · Méthodes",
+			"series_type": "methods",
+			"notion": "Équations : produit et quotient",
+			"notion_node_id": "63af2945-e48e-4883-bf28-4cca6b57fdba",
+			"group_name": "Produit nul et équation x² = a",
+			"part_name": "Équations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle équation, quelle démarche ?",
+					"templateId": "13bd1001-788c-4244-9a94-9bde9d72c173",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Produit nul et équation x² = a · Applications",
+			"series_type": "applications",
+			"notion": "Équations : produit et quotient",
+			"notion_node_id": "63af2945-e48e-4883-bf28-4cca6b57fdba",
+			"group_name": "Produit nul et équation x² = a",
+			"part_name": "Équations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre une équation produit nul",
+					"templateId": "bb3b8e76-e6de-4987-94c4-207e4f5acec0",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation x² = a",
+					"templateId": "ac9579d6-7d48-4b88-8d2f-e8c5319867db",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Équations · Bilan",
+			"series_type": "review",
+			"notion": "Algèbre",
+			"notion_node_id": "600d983b-da8d-4d22-8c9a-e5e8eda869fa",
+			"group_name": null,
+			"part_name": "Équations",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : équations du premier degré, vrai ou faux",
+					"templateId": "bb72d7d0-302b-45ed-8cc8-4721f4abeab5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : équation du premier degré, quelle première étape ?",
+					"templateId": "70e48e00-fefa-4bfb-a9f6-dc8a0902044e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : implication et équivalence, vrai ou faux",
+					"templateId": "1a96717f-8473-4eac-8859-75d9db3289e8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : équation produit nul et équation x² = a, vrai ou faux",
+					"templateId": "3cf9da89-4b41-4d82-8f7c-e3f94ea7c249",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle équation, quelle démarche ?",
+					"templateId": "13bd1001-788c-4244-9a94-9bde9d72c173",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation a + x = b",
+					"templateId": "58984eff-03a7-4cf6-9050-a486e7eefee9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation ax = b",
+					"templateId": "4563f7c5-b7bb-4c0d-bc39-6be10205f6c4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation ax + b = 0",
+					"templateId": "e8ce1278-4f9c-4be5-9e45-e6323239a42b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation ax + b = cx + d",
+					"templateId": "834c734f-7887-4b08-8758-9f5002011f3f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 5]
+				},
+				{
+					"modele": "Trouver l'erreur dans une résolution",
+					"templateId": "206a24c4-d39e-4257-9569-b3423527178b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre un problème par une équation",
+					"templateId": "c178b28c-7de4-436e-a3b3-0b8021cf19d9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Formuler une implication",
+					"templateId": "214f7500-0e36-4208-b688-44ddabde06d8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Implication ou équivalence ?",
+					"templateId": "75d0fc89-24b1-4edb-abf2-82b7e76f272e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation produit nul",
+					"templateId": "bb3b8e76-e6de-4987-94c4-207e4f5acec0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation x² = a",
+					"templateId": "ac9579d6-7d48-4b88-8d2f-e8c5319867db",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Règles de calcul sur les inégalités · Cours",
+			"series_type": "course",
+			"notion": "règles de calcul",
+			"notion_node_id": "6788d3d0-a735-46df-9af2-d494b891a53e",
+			"group_name": "Règles de calcul sur les inégalités",
+			"part_name": "Inégalités et inéquations",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : règles de calcul sur les inégalités",
+					"templateId": "d0510908-6863-436b-8007-7bd79116a66d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : règles de calcul sur les inégalités, vrai ou faux",
+					"templateId": "97d09fda-64a6-4f9d-9077-784eec9ce10f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Règles de calcul sur les inégalités · Méthodes",
+			"series_type": "methods",
+			"notion": "règles de calcul",
+			"notion_node_id": "6788d3d0-a735-46df-9af2-d494b891a53e",
+			"group_name": "Règles de calcul sur les inégalités",
+			"part_name": "Inégalités et inéquations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : comment encadrer une expression ?",
+					"templateId": "57ed76c5-f865-408f-86db-6645c0637a0f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Règles de calcul sur les inégalités · Applications",
+			"series_type": "applications",
+			"notion": "règles de calcul",
+			"notion_node_id": "6788d3d0-a735-46df-9af2-d494b891a53e",
+			"group_name": "Règles de calcul sur les inégalités",
+			"part_name": "Inégalités et inéquations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Ajouter des inégalités",
+					"templateId": "57585d68-65d1-42ce-b146-99b924b517b3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier une inégalité par un réel",
+					"templateId": "d15b096f-50d8-49c5-9b5b-9d9363d55f1d",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Inéquations du premier degré · Cours",
+			"series_type": "course",
+			"notion": "Inéquations : premier degré",
+			"notion_node_id": "3a3a3e35-b1f9-49c9-8c70-24d9aa7d3ccf",
+			"group_name": "Inéquations du premier degré",
+			"part_name": "Inégalités et inéquations",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : inéquations du premier degré",
+					"templateId": "1ddb8d9c-6596-4c27-91b2-e69b1aab25a4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : inéquations du premier degré, vrai ou faux",
+					"templateId": "e7cb67d5-c4a7-4337-9859-47a4b740bccf",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Inéquations du premier degré · Méthodes",
+			"series_type": "methods",
+			"notion": "Inéquations : premier degré",
+			"notion_node_id": "3a3a3e35-b1f9-49c9-8c70-24d9aa7d3ccf",
+			"group_name": "Inéquations du premier degré",
+			"part_name": "Inégalités et inéquations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : inéquation du premier degré, quelle étape et quel sens ?",
+					"templateId": "2f757541-8874-473c-84ec-92abc974e92d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Inéquations du premier degré · Applications",
+			"series_type": "applications",
+			"notion": "Inéquations : premier degré",
+			"notion_node_id": "3a3a3e35-b1f9-49c9-8c70-24d9aa7d3ccf",
+			"group_name": "Inéquations du premier degré",
+			"part_name": "Inégalités et inéquations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre une inéquation a + x ⩾ b",
+					"templateId": "29d74cf6-a8bc-4545-b83c-d772ec6e3f0f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation ax ⩾ b",
+					"templateId": "cf796fab-520e-4d68-9d6f-756e7c2afaa9",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation ax + b > 0",
+					"templateId": "75439740-73da-4257-8896-6b64a9332e21",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation ax + b ⩾ cx + d",
+					"templateId": "bb5fa6ef-004d-4828-8277-a2aa3a2a6eba",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Position relative de deux droites",
+					"templateId": "2a98fb0b-f1c1-4d5f-923d-90a59e953924",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ces nombres sont-ils solutions ?",
+					"templateId": "7560468d-36cf-44bc-83b0-925ef8153a26",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"title": "2nde · Inéquations du premier degré · Problèmes",
+			"series_type": "problems",
+			"notion": "Inéquations : premier degré",
+			"notion_node_id": "3a3a3e35-b1f9-49c9-8c70-24d9aa7d3ccf",
+			"group_name": "Inéquations du premier degré",
+			"part_name": "Inégalités et inéquations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Mettre un problème en inéquation",
+					"templateId": "ab668c94-7f69-4cb9-9d50-cdeec974af6c",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Raisonner sans tout résoudre",
+					"templateId": "911fab6d-e392-4789-a819-29666ed9c082",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"title": "2nde · Inégalités et inéquations · Bilan",
+			"series_type": "review",
+			"notion": "Algèbre",
+			"notion_node_id": "600d983b-da8d-4d22-8c9a-e5e8eda869fa",
+			"group_name": null,
+			"part_name": "Inégalités et inéquations",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : règles de calcul sur les inégalités, vrai ou faux",
+					"templateId": "97d09fda-64a6-4f9d-9077-784eec9ce10f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : comment encadrer une expression ?",
+					"templateId": "57ed76c5-f865-408f-86db-6645c0637a0f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : inéquations du premier degré, vrai ou faux",
+					"templateId": "e7cb67d5-c4a7-4337-9859-47a4b740bccf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : inéquation du premier degré, quelle étape et quel sens ?",
+					"templateId": "2f757541-8874-473c-84ec-92abc974e92d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ajouter des inégalités",
+					"templateId": "57585d68-65d1-42ce-b146-99b924b517b3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier une inégalité par un réel",
+					"templateId": "d15b096f-50d8-49c5-9b5b-9d9363d55f1d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation a + x ⩾ b",
+					"templateId": "29d74cf6-a8bc-4545-b83c-d772ec6e3f0f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation ax ⩾ b",
+					"templateId": "cf796fab-520e-4d68-9d6f-756e7c2afaa9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation ax + b > 0",
+					"templateId": "75439740-73da-4257-8896-6b64a9332e21",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation ax + b ⩾ cx + d",
+					"templateId": "bb5fa6ef-004d-4828-8277-a2aa3a2a6eba",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Position relative de deux droites",
+					"templateId": "2a98fb0b-f1c1-4d5f-923d-90a59e953924",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Mettre un problème en inéquation",
+					"templateId": "ab668c94-7f69-4cb9-9d50-cdeec974af6c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Inégalités et inéquations · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "Inégalités",
+			"notion_node_id": "1492dc67-e345-414a-b2b0-6d51d796dfb3",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Inégalités et inéquations",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer que $\\sqrt{ab}\\leqslant\\frac{a+b}{2}$",
+					"templateId": "ea999fe0-0831-41bc-bc63-7ab0da4fef26",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Préparation · Équations du premier degré (4e, 3e)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Équation linéaire du premier degré",
+					"templateId": "c81c5852-9be1-4bd0-bc87-855faabb54f5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Équation linéaire du premier degré",
+					"templateId": "779ee55a-2fc4-4778-b7b0-4ea4b99e5646",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Résoudre un problème par une équation",
+					"templateId": "bf8a9d2d-5d7a-442e-8180-9b55dbc2b53f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		}
+	]
+}
