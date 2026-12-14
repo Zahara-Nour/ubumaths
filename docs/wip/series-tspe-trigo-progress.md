@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4083._
+_Mis à jour le 2026-12-14, après #4083 et `db:migrate`._
 
-- **État** : lot mergé (#4083) ; 14 brouillons en prod ; erreurs prévues des 20 publiés écrites en prod ; migration
-  de rangement seule en attente · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod, puis
-  relecture des brouillons ; après leur publication, fichier des séries (worktree `series-tspe-trigo-fichier`,
-  générateur `docs/wip/questions/series-tspe-trigo-fichier.py`) · **En attente de David** : `pnpm db:migrate`,
-  relecture de `/dev/modeles?noeud=T_SPE&statut=draft` · **Pièges en cours** : aucun · **Worktree / branche** :
-  aucun (retirés par le merge).
+- **État** : lot mergé (#4083) ; 14 brouillons en prod, rangés (nœud + 1 point chacun, vérifié en prod) ; erreurs
+  prévues des 20 publiés écrites · **Prochaine action** : après la publication des 14 brouillons, fichier des séries
+  (worktree `series-tspe-trigo-fichier`, générateur `docs/wip/questions/series-tspe-trigo-fichier.py` : simulation,
+  essai local, `--publier` par David, vérification, PR) · **En attente de David** : relecture de
+  `/dev/modeles?noeud=T_SPE&statut=draft`, puis publication des 14 brouillons · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -155,3 +155,5 @@ rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&sta
   lignes (HTTP 406), contrôles lus (aucun non-`pass` hors « skipping »), `check:migrations --pr` vert,
   `gh pr merge --merge` : MERGED ; worktree et branche retirés.
 - Prod (lecture) : dernière migration jouée `20261214191514` ; la nôtre seule en attente.
+- `db:migrate` par David : notre migration et celle de 3e équations (#4087, mergée, en attente aussi). Prod lue :
+  les 14 brouillons sous leur sous-notion (N1, N2 sous « Fonctions trigonométriques »), un point TSPE chacun.
