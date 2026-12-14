@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-17, à la reprise._
+_Mis à jour le 2026-12-14, reprise de la réflexion (§ Reprise du 2026-12-14)._
 
 - **État** : phase 0 ; page de démonstration `/dev/corrections` (14 modèles × Flash-cards / Saisie / fin de série) sur la branche `feat/corrections-demo`, commitée et poussée, **sans PR** (serveur `pnpm dev --port 5178 --strictPort` depuis le worktree ; 5176 pris par `questions-1techno`) · **Prochaine action** : recueillir les retours de David sur la page (§ Retours ; RC1 → chantier `mots-cliquables`), puis choisir quoi reprendre de TinyMath et répondre aux Q1–Q5 · **En attente de David** : Q1 à Q5 ci-dessous · **Pièges en cours** : ne pas refaire ce que l'ADR 0017 et Q91–Q101 ont déjà tranché ; le dire si une proposition y revient ; le journal vit sur `main` (l'exemplaire de la branche est périmé) · **Worktree / branche** : `ubumaths-wt-corrections-modeles` · `feat/corrections-demo`, migrée en `#lib` le 2026-11-18 (#2826)
 
@@ -111,6 +111,51 @@ détaillée. Ce chantier ne se contente pas de marquer les 30 cartes : il repren
 - **RC1 (2026-11-16)** : les mots soulignés alourdissent la lecture → chantier
   [`mots-cliquables`](../archive/wip/mots-cliquables-progress.md) (mots récents seulement, rien dans la correction).
 
+## Reprise du 2026-12-14 : trois sortes de correction
+
+**Cadre posé par David** : distinguer (1) la **correction simple** (les bonnes réponses sans détail, dans une
+phrase venue ou non de l'énoncé), (2) les **réponses seules** (ex. dos d'une flash-card, vérifier vite sans
+bruit), (3) la **correction plus ou moins détaillée** (`correction.steps`) ; décider quand et où chacune s'affiche.
+
+Constats (prod lue le 2026-12-14, code de `main`) :
+
+- **Anciennes corrections faites à la main** = `correctionDetails` de TinyMath → `correction.steps` à l'import.
+  Modèles importés = créés en septembre 2026 (624 publiés : 552 avec étapes, 72 sans, 11 avec image). Depuis
+  octobre, ~3 100 modèles ont des étapes écrites par Claude, dans le même champ.
+- **`correctionFormats` de TinyMath** = phrase qui remplaçait la correction simple automatique (`correct`,
+  `uncorrect`, `answer`, gabarits `&exp`, `&sol`, `&ans`). 161 dans `ubumaths-old2` (2022-23), 11 dans
+  TinyMath (dont 4 commentés) : remplacés par `answerFields` (phrase à trous, 78 → 159). Les 7 restes →
+  `correction.feedback.correct` (7 modèles en prod), **ajouté à la fin des étapes** et non à la place de la
+  correction simple. 5 sur 7 ont déjà leur phrase en case dans l'énoncé (doublon) ; les 2 de durées ont une
+  case seule, leur dernière étape dit la même chose.
+- **TinyMath** : correction simple seulement après une réponse (recto, remarques manuscrites à côté) ;
+  « Détails » au verso, sans bouton de retournement s'il n'y en a pas. Flash-card : verso « Réponse : » en
+  très grand = **réponses seules** (une case : la valeur seule ; plusieurs : la phrase complétée ; QCM : bons
+  choix encadrés), puis les détails. Jamais la correction simple sur une flash-card.
+- **Chiphre** : correction simple = **résultat attendu** (`expected-result.ts`, spécification R1-R10 dans
+  `docs/archive/wip/resultat-attendu-progress.md`), affiché au recto de `CorrectionCard` **et** au verso de
+  `FlashCard`. **Pas de « réponses seules » pour les modèles** (seulement « Réponses » des fiches, `answers_md`).
+- R3 recopie **l'énoncé entier** rempli (et « Ta réponse » = l'énoncé entier encore) ; la spécification notait
+  « long énoncé → répétition : à juger à l'écran », jamais jugé.
+- Énoncés publiés (relevé grossier par expressions régulières) : calcul `… = ?` seul sur sa ligne (`$$`) 113,
+  dans la phrase (`$`) 242 ; consigne puis phrase à trou (« Calcule… Le terme suivant est ? ») ≈ 73 ; question
+  puis case seule sur sa ligne ≈ 151. Aucune règle écrite de rédaction des énoncés (seulement
+  `docs/pratiques/corrections-redaction.md` pour les corrections).
+
+Remarques de David (2026-12-14), à traiter :
+
+- **Énoncés au plus court** : pas de consigne redondante avec la phrase à trou (« L'un de ses termes vaut 5.
+  Le terme suivant est ?. ») ; question + case seule → phrase à trou (« La durée de cet épisode est ?
+  (n'oublie pas l'unité). »). Problème jugé récurrent.
+- **Calcul seul sur sa ligne** : « Calcule : $$3+5=?$$ » plutôt qu'en ligne ; vérifier le rendu dans les
+  fiches imprimées.
+- **R3** : pourquoi l'énoncé entier, et pas seulement les phrases qui portent des cases ?
+- **Cases particulières (cas 3)** : chercher l'affichage le plus léger possible.
+
+Questions en cours (une par une avec David) : **QA** sort des 7 `feedback` ((a) suppression, correction simple
+toujours automatique ; (b) `feedback` remplace la correction simple) ; **QB** réponses seules au dos d'une
+flash-card ; **QC** place de la correction simple (Saisie comprise) ; **QD** tableau situations × trois sortes.
+
 ## Questions de phase 0 (en attente de David)
 
 - **Q1 : sort du journal `correction-concise-detaillee`.** Ce chantier reprend-il ses lots 2 et 4, son journal
@@ -127,6 +172,8 @@ détaillée. Ce chantier ne se contente pas de marquer les 30 cartes : il repren
   ce sont des calculs), ou la réponse attendue suffit-elle ?
 
 ## Journal
+
+- 2026-12-14 : reprise ; trois sortes de correction (David), TinyMath relu, prod relevée ; questions QA–QD une par une.
 
 - 2026-11-16 : situations et cases relevées ; page `/dev/corrections` ; RC1 → chantier `mots-cliquables`.
 - 2026-11-16 : état des lieux (prod, code, mathAST) ; lot 2 réduit à l'aperçu prof (D10) ; Q4–Q5 ajoutées.
