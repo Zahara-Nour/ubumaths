@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après `db:migrate`._
+_Mis à jour le 2026-12-14, essai local du fichier des séries fait._
 
-- **État** : erreurs prévues de eadf2049 en prod (relu conforme) ; `db:migrate` passé (20 brouillons rangés : 11 sous
-  « médiatrice et bissectrice », 9 sous « Symétrie axiale », tous avec leur point) ; `publier-lot` simulé : 20 passent
-  · **Prochaine action** : relecture par David dans `/dev/modeles?noeud=6&statut=draft`, puis `publier-lot --dir
-scripts/questions/6e-series-symetrie --publier` par David ; puis essai local du fichier des séries (worktree
-  `series-6e-symetrie-fichier`) et `creer-series-chapitre --publier` par David · **En attente de David** : relecture et
-  publication · **Pièges en cours** : 0 chapitre de classe lié ; un brouillon de 6e d'un autre chantier (3a7a5711,
-  « Trouver la largeur d'un rectangle ») dans la même liste · **Worktree / branche** : aucun.
+- **État** : 20 brouillons rangés en prod, relus et validés par David ; essai local du fichier des séries réussi ·
+  **Prochaine action** : David lance `publier-lot --publier`, puis `creer-series-chapitre --publier` sur le fichier du
+  worktree `series-6e-symetrie-fichier` ; ensuite vérifier en prod, commiter les ids, PR, merge, finir (§ 6 du skill) ·
+  **En attente de David** : ces deux commandes · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
+  branche** : `../ubumaths-wt-series-6e-symetrie-fichier`, `feat/series-6e-symetrie-fichier`.
 
 ---
 
@@ -239,6 +237,16 @@ Les deux phases 0 (20 modèles neufs ; erreurs prévues de 3 cases) : oui ? Reco
   oubliait) ; simulation contre la prod : 18 à créer, 36 refus, tous « pas publié » (les 20 neufs, 16 de plus dans les
   bilans).
 
+## Relecture et fichier des séries (2026-12-14)
+
+- Relecture des 20 brouillons dans `/dev/modeles` : validée par David (« je valide ») ; `publier-lot` simulé : 20
+  passent.
+- Essai local sur une copie (scratchpad) : le vrai modèle de chapitre existe en local (même id) ; chapitre d'essai
+  `6a96e000-…-e2` dans la classe de 6e locale, lien posé, puis `source_id` de sa « Préparation » = celle du modèle ;
+  les 20 neufs (brouillons locaux) publiés en local. 18 séries enregistrées, rattachées, publiées ; relance : rien
+  d'écrit. Page prof (`pnpm voir --ordi --compte prof`) : Préparation dans sa section, 2 parties, groupes et types,
+  bilan en fin de partie, tableau du prof, 0 erreur de console.
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 5 points, 12 modèles de 6e et 8 de CE2-CM2 exportés et lus ; composition et page
@@ -248,3 +256,4 @@ Les deux phases 0 (20 modèles neufs ; erreurs prévues de 3 cases) : oui ? Reco
 - 2026-12-14 : brouillons créés en prod ; migration de rangement, test, revue ; fichier des séries simulé ; PR ouverte.
 - 2026-12-14 : PR #4090 mergée ; seule notre migration en attente en prod.
 - 2026-12-14 : erreurs prévues de eadf2049 publiées ; `db:migrate` ; 20 brouillons rangés ; publication simulée.
+- 2026-12-14 : relecture validée ; essai local du fichier des séries réussi.
