@@ -1,0 +1,416 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > densité et aire",
+		"point": "TCOMP-315"
+	},
+	"title": "Loi à densité : une probabilité par une intégrale",
+	"description": "Calculer une probabilité par une intégrale de la densité : 2x sur [0 ; 1], P(X ⩽ t) ; 3x², P(a ⩽ X ⩽ b) ; 2/x² sur [1 ; 2], P(X ⩽ c) ; 6x(1 − x), P(X ⩽ 1/q) (pièges : valeur de la densité, borne du bas oubliée, événement contraire, primitive fausse)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;1]$ par $f(x)=2x$.\n\nCalcule $P(X\\leqslant {{eval:k/10;d}})$. Donne la valeur exacte.\n\n$P(X\\leqslant {{eval:k/10;d}})=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k^2/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k/10}}",
+							"message": "Tu as calculé la valeur de la densité au seuil. Une probabilité est une aire sous la courbe : il faut intégrer la densité.",
+							"label": "Valeur de la densité au lieu de l'intégrale"
+						},
+						{
+							"answer": "{{eval:1-k^2/100}}",
+							"message": "Tu as calculé la probabilité de l'événement contraire. Relis le sens de l'inégalité, et l'intervalle d'intégration.",
+							"label": "Événement contraire"
+						},
+						{
+							"answer": "{{eval:k^2/200}}",
+							"message": "Une primitive de $2x$ est $x^2$, pas $\\dfrac{x^2}{2}$ : le coefficient $2$ s'est perdu.",
+							"label": "Primitive fausse : x²/2"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X\\leqslant {{eval:k/10;d}})$ est l'aire sous la courbe de $f$ entre $0$ et ${{eval:k/10;d}}$ : $P(X\\leqslant {{eval:k/10;d}})=\\displaystyle\\int_0^{ {{eval:k/10;d}} }2x\\,\\mathrm{d}x$.",
+					"Une primitive de $2x$ est $x^2$.",
+					"$P(X\\leqslant {{eval:k/10;d}})=\\Big[x^2\\Big]_0^{ {{eval:k/10;d}} }={{eval:k/10;d}}^2-0^2=\\textcolor{{{color:primary.0}}}{{{eval:k^2/100;d}}}$."
+				]
+			},
+			"hint": "Une probabilité est une aire : intègre la densité de $0$ jusqu'au seuil."
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;1]$ par $f(x)=3x^2$.\n\nCalcule $P({{eval:u/10;d}}\\leqslant X\\leqslant {{eval:w/10;d}})$. Donne la valeur exacte.\n\n$P({{eval:u/10;d}}\\leqslant X\\leqslant {{eval:w/10;d}})=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..8"
+				},
+				{
+					"name": "w",
+					"expression": "{{eval:u+1}}..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(w^3-u^3)/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*(w^2-u^2)/100}}",
+							"message": "Tu as fait la différence des valeurs de la densité aux bornes. Une probabilité est une aire : on prend une primitive de la densité, puis la différence de ses valeurs.",
+							"label": "Différence des valeurs de la densité"
+						},
+						{
+							"answer": "{{eval:w^3/1000}}",
+							"message": "Tu as oublié de retrancher la valeur de la primitive à la borne du bas : l'intervalle ne part pas de $0$.",
+							"label": "Borne du bas oubliée"
+						},
+						{
+							"answer": "{{eval:(w^3-u^3)/3000}}",
+							"message": "Une primitive de $3x^2$ est $x^3$, pas $\\dfrac{x^3}{3}$ : le coefficient $3$ s'est perdu.",
+							"label": "Primitive fausse : x³/3"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La probabilité est l'aire sous la courbe de $f$ entre ${{eval:u/10;d}}$ et ${{eval:w/10;d}}$ : $\\displaystyle\\int_{ {{eval:u/10;d}} }^{ {{eval:w/10;d}} }3x^2\\,\\mathrm{d}x$.",
+					"Une primitive de $3x^2$ est $x^3$.",
+					"$P({{eval:u/10;d}}\\leqslant X\\leqslant {{eval:w/10;d}})={{eval:w/10;d}}^3-{{eval:u/10;d}}^3={{eval:w^3/1000;d}}-{{eval:u^3/1000;d}}=\\textcolor{{{color:primary.0}}}{{{eval:(w^3-u^3)/1000;d}}}$."
+				]
+			},
+			"hint": "Cherche une primitive $F$ de $3x^2$, puis calcule $F(b)-F(a)$ avec les deux bornes."
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[1\\,;2]$ par $f(x)=\\dfrac{2}{x^2}$.\n\nCalcule $P(X\\leqslant {{eval:m/10;d}})$. Donne la valeur exacte, sous la forme d'une fraction irréductible.\n\n$P(X\\leqslant {{eval:m/10;d}})=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "11..19"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2-20/m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:200/m^2}}",
+							"message": "Tu as calculé la valeur de la densité au seuil. Une probabilité est une aire sous la courbe : il faut intégrer la densité.",
+							"label": "Valeur de la densité au lieu de l'intégrale"
+						},
+						{
+							"answer": "{{eval:-20/m}}",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $1$, la borne du bas. Une probabilité est toujours entre $0$ et $1$.",
+							"label": "Borne du bas oubliée"
+						},
+						{
+							"answer": "{{eval:20/m-1}}",
+							"message": "Tu as calculé la probabilité de l'événement contraire. Relis le sens de l'inégalité, et l'intervalle d'intégration.",
+							"label": "Événement contraire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ prend ses valeurs dans $[1\\,;2]$ : $P(X\\leqslant {{eval:m/10;d}})=\\displaystyle\\int_1^{ {{eval:m/10;d}} }\\dfrac{2}{x^2}\\,\\mathrm{d}x$.",
+					"Une primitive de $\\dfrac{2}{x^2}$ est $-\\dfrac{2}{x}$.",
+					"$P(X\\leqslant {{eval:m/10;d}})=-\\dfrac{2}{ {{eval:m/10;d}} }-\\left(-\\dfrac{2}{1}\\right)=2-{{eval:20/m}}=\\textcolor{{{color:primary.0}}}{{{eval:2-20/m}}}$."
+				]
+			},
+			"hint": "L'intégrale part de $1$, la plus petite valeur de $X$ ; une primitive de $\\dfrac{1}{x^2}$ est $-\\dfrac{1}{x}$."
+		},
+		{
+			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $[0\\,;1]$ par $f(x)=6x(1-x)$.\n\nCalcule $P\\left(X\\leqslant\\dfrac{1}{ {{q}} }\\right)$. Donne la valeur exacte, sous la forme d'une fraction irréductible.\n\n$P\\left(X\\leqslant\\dfrac{1}{ {{q}} }\\right)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3/q^2-2/q^3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:6*(q-1)/q^2}}",
+							"message": "Tu as calculé la valeur de la densité au seuil. Une probabilité est une aire sous la courbe : il faut intégrer la densité.",
+							"label": "Valeur de la densité au lieu de l'intégrale"
+						},
+						{
+							"answer": "{{eval:1-3/q^2+2/q^3}}",
+							"message": "Tu as calculé la probabilité de l'événement contraire. Relis le sens de l'inégalité, et l'intervalle d'intégration.",
+							"label": "Événement contraire"
+						},
+						{
+							"answer": "{{eval:3*(q-1)/q^3}}",
+							"message": "Une primitive d'un produit n'est pas le produit des primitives : développe d'abord la densité en $6x-6x^2$.",
+							"label": "Primitive d'un produit"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $f(x)=6x-6x^2$, dont une primitive est $F(x)=3x^2-2x^3$.",
+					"$P\\left(X\\leqslant\\dfrac{1}{ {{q}} }\\right)=\\displaystyle\\int_0^{1/ {{q}} }(6x-6x^2)\\,\\mathrm{d}x=F\\left(\\dfrac{1}{ {{q}} }\\right)-F(0)$.",
+					"$P\\left(X\\leqslant\\dfrac{1}{ {{q}} }\\right)={{eval:3/q^2}}-{{eval:2/q^3}}=\\textcolor{{{color:primary.0}}}{{{eval:3/q^2-2/q^3}}}$."
+				]
+			},
+			"hint": "Développe d'abord $6x(1-x)$ pour trouver une primitive, puis intègre de $0$ au seuil."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste (décimale)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0{,}09"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste (fraction)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{9}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur de la densité",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la valeur de la densité au seuil. Une probabilité est une aire sous la courbe : il faut intégrer la densité."
+			}
+		},
+		{
+			"description": "Événement contraire",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0{,}91"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de l'événement contraire. Relis le sens de l'inégalité, et l'intervalle d'intégration."
+			}
+		},
+		{
+			"description": "Primitive x²/2",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0{,}045"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $2 x$ est $x^2$, pas $\\dfrac{x^2}{2}$ : le coefficient $2$ s'est perdu."
+			}
+		},
+		{
+			"description": "Réponse juste (décimale)",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "5"
+			},
+			"answers": ["0{,}117"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste (fraction)",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "5"
+			},
+			"answers": ["\\frac{117}{1000}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence des valeurs de la densité",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "5"
+			},
+			"answers": ["0{,}63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la différence des valeurs de la densité aux bornes. Une probabilité est une aire : on prend une primitive de la densité, puis la différence de ses valeurs."
+			}
+		},
+		{
+			"description": "Borne du bas oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "5"
+			},
+			"answers": ["0{,}125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive à la borne du bas : l'intervalle ne part pas de $0$."
+			}
+		},
+		{
+			"description": "Primitive x³/3",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "5"
+			},
+			"answers": ["\\frac{39}{1000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $3 x^2$ est $x^3$, pas $\\dfrac{x^3}{3}$ : le coefficient $3$ s'est perdu."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "15"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur de la densité",
+			"variationIndex": 2,
+			"variables": {
+				"m": "15"
+			},
+			"answers": ["\\frac{8}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la valeur de la densité au seuil. Une probabilité est une aire sous la courbe : il faut intégrer la densité."
+			}
+		},
+		{
+			"description": "Borne du bas oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "15"
+			},
+			"answers": ["-\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $1$, la borne du bas. Une probabilité est toujours entre $0$ et $1$."
+			}
+		},
+		{
+			"description": "Événement contraire",
+			"variationIndex": 2,
+			"variables": {
+				"m": "15"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de l'événement contraire. Relis le sens de l'inégalité, et l'intervalle d'intégration."
+			}
+		},
+		{
+			"description": "Réponse juste (décimale, c = 1,6)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "16"
+			},
+			"answers": ["0{,}75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 3,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["\\frac{7}{27}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur de la densité",
+			"variationIndex": 3,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la valeur de la densité au seuil. Une probabilité est une aire sous la courbe : il faut intégrer la densité."
+			}
+		},
+		{
+			"description": "Événement contraire",
+			"variationIndex": 3,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["\\frac{20}{27}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de l'événement contraire. Relis le sens de l'inégalité, et l'intervalle d'intégration."
+			}
+		},
+		{
+			"description": "Primitive d'un produit",
+			"variationIndex": 3,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["\\frac{2}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive d'un produit n'est pas le produit des primitives : développe d'abord la densité en $6 x - 6 x^2$."
+			}
+		}
+	]
+}

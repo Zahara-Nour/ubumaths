@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-15, lot écrit, simulations vertes._
 
-- **État** : composition validée par David (« oui ») ; phase 0 du lot proposée · **Prochaine action** : réponse de
-  David à la phase 0, puis worktree `series-tcomp-densite`, lot écrit par agents, simulations, essai local ·
-  **En attente de David** : validation 3 (phase 0 du lot) · **Pièges en cours** : modèle de chapitre sans chapitre de
-  classe lié (0 publication) ; titres « Term Comp · Loi uniforme · … » déjà pris par la loi uniforme discrète (ch. 3),
-  d'où « Loi uniforme sur [a ; b] » · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée ; 13 neufs (`scripts/questions/tcomp-series-densite/`) et erreurs des 12 publiés (lot
+  `densite-erreurs-tcomp`) écrits, specs et simulations vertes, essai local fait · **Prochaine action** : après les
+  écritures de David, commiter les ids, écrire la migration de rangement (13 modèles), PR ·
+  **En attente de David** : `create-questions --publier` et `update-published-questions --publier` (chemins absolus
+  du worktree) · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 publication) ; titres
+  « Term Comp · Loi uniforme · … » déjà pris, d'où « Loi uniforme sur [a ; b] » · **Worktree / branche** :
+  `ubumaths-wt-series-tcomp-densite`, `feat/series-tcomp-densite`.
 
 ## Chapitre (prod, lecture seule, 2026-12-15)
 
@@ -138,7 +140,31 @@ P2 + P3 ; ids disjoints ; seules les `expectedErrors` et leurs specs changent, c
 | `2af6296f` | v0 à v2 (Prép.)           | E(X²) sans − E(X)², E(X)², σ au lieu de V                              |
 | `bad86bec` | v0 à v2 (Prép.)           | V au lieu de σ, √E(X), V/2                                             |
 
+**Réponse de David (2026-12-15)** : « oui » à la phase 0 du lot.
+
+## Lot écrit (2026-12-15)
+
+- **13 neufs** : `docs/wip/questions/series-tcomp-densite-p1.py` (W1–W7) et `…-p23.py` (W8–W13) →
+  `scripts/questions/tcomp-series-densite/`. `question:specs --file` 13/13 (code 0, aucun avertissement) ;
+  `create-questions` en simulation contre la prod : 13 à créer, 0 refus. Essai local (copie) : 13 créés ; aperçus
+  admin `--petit` de W1, W3, W6, W8, W9, W11, W12, W13 : 0 erreur de console, virgule décimale rendue.
+- **Écarts avec la phase 0** : W8 v3 « P(attendre plus que la moyenne) » vaut toujours 1/2 → « attente moyenne m,
+  loi sur [0 ; 2m], P(X > t) » (la correction garde la remarque) ; W12 v0 tire u tel que la partie décimale de 6u
+  dépasse 0,5 (sinon « arrondi » = bonne réponse) ; W12 v2 exclut n = 5, 6, 7 (troisième erreur « 6 du dé
+  recopié ») ; W13 v2 en choix (une ligne de code ne se saisit pas dans une case) ; W11 v1 demi-vie en valeur exacte
+  n ln 2 ; W11 v4 donne la durée moyenne entre deux appels (rend réelle l'erreur « λ = E »).
+- **Erreurs des 12 publiés** : `…-erreurs-p1.py` (5) et `…-erreurs-p23.py` (7) → `scripts/questions/tcomp-series-densite-erreurs/`,
+  instantané `…-publies/`. Contrôle par script : seuls `expectedErrors` et les specs ajoutées changent. Simulation :
+  12 cibles, toutes les specs vertes. Collisions sur les tirages évitées par `{{if}}`. Case à moins de trois
+  erreurs : `6b26aba3` v0 (2 : t/a et le complémentaire ; sur a = 2t, toute autre erreur de la famille vaut t/a ou la
+  bonne réponse). Pistes changées : `2bf630e5` « ⩽ au lieu de < » écartée (tirages jamais égaux à p) → 6p, et 0
+  (décimaux comparés comme des entiers) sur un seul couple ; `2af6296f` σ et « carré oublié dans König » écartées
+  (σ pas exact, König coïncide) → E(X)² − E(X²), E(X²) seul, Σ(xₖ − E)² sans les pₖ ; `bad86bec` √E(X) → √E(X²).
+- Hors lot : au registre, **E108** (verso des cartes en miroir sous WebKit dans `pnpm voir`, carte publiée comprise ;
+  `--chrome` montre le recto).
+
 ## Journal
 
 - 2026-12-15 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
 - 2026-12-15 : composition validée par David ; phase 0 du lot proposée (titres greppés en prod, aucun doublon).
+- 2026-12-15 : phase 0 validée ; worktree, instantané des 12 publiés et lot `densite-erreurs-tcomp` ; lot écrit par quatre agents, specs et simulations vertes, essai local ; E108 au registre.

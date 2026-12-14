@@ -20,7 +20,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{W}}"
+					"expectedAnswer": "{{W}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-W}}",
+							"message": "Une variance est positive : V(X) = E(X²) − E(X)², dans cet ordre.",
+							"label": "Ordre inversé"
+						},
+						{
+							"answer": "{{if:S==0|{{eval:E^2}}|{{eval:Q/10}}}}",
+							"message": "La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence.",
+							"label": "Un seul terme"
+						},
+						{
+							"answer": "{{if:(x1-E)^2+(x2-E)^2+(x3-E)^2==Q/10|{{eval:((x1-E)^2+(x2-E)^2+(x3-E)^2)/3}}|{{eval:(x1-E)^2+(x2-E)^2+(x3-E)^2}}}}",
+							"message": "Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))².",
+							"label": "Sans les probabilités"
+						}
+					]
 				}
 			],
 			"statement": "La loi de probabilité d'une variable aléatoire $X$ est donnée par le tableau suivant.\n\n| $x_k$ | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ |\n|---|---|---|---|\n| $P(X=x_k)$ | ${{eval:a/10;d}}$ | ${{eval:b/10;d}}$ | ${{eval:c/10;d}}$ |\n\nCalcule la variance de $X$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$V(X)=?$",
@@ -88,7 +105,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{W}}"
+					"expectedAnswer": "{{W}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-W}}",
+							"message": "Une variance est positive : V(X) = E(X²) − E(X)², dans cet ordre.",
+							"label": "Ordre inversé"
+						},
+						{
+							"answer": "{{if:S==0|{{eval:E^2}}|{{eval:Q/10}}}}",
+							"message": "La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence.",
+							"label": "Un seul terme"
+						},
+						{
+							"answer": "{{if:(x1-E)^2+(x2-E)^2+(x3-E)^2+(x4-E)^2==Q/10|{{eval:((x1-E)^2+(x2-E)^2+(x3-E)^2+(x4-E)^2)/4}}|{{eval:(x1-E)^2+(x2-E)^2+(x3-E)^2+(x4-E)^2}}}}",
+							"message": "Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))².",
+							"label": "Sans les probabilités"
+						}
+					]
 				}
 			],
 			"statement": "La loi de probabilité d'une variable aléatoire $X$ est donnée par le tableau suivant.\n\n| $x_k$ | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ | ${{x4}}$ |\n|---|---|---|---|---|\n| $P(X=x_k)$ | ${{eval:a/10;d}}$ | ${{eval:b/10;d}}$ | ${{eval:c/10;d}}$ | ${{eval:d/10;d}}$ |\n\nCalcule la variance de $X$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$V(X)=?$",
@@ -168,7 +202,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{W}}"
+					"expectedAnswer": "{{W}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-W}}",
+							"message": "Une variance est positive : V(X) = E(X²) − E(X)², dans cet ordre.",
+							"label": "Ordre inversé"
+						},
+						{
+							"answer": "{{if:S==0|{{eval:E^2}}|{{eval:Q/8}}}}",
+							"message": "La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence.",
+							"label": "Un seul terme"
+						},
+						{
+							"answer": "{{if:(x1-E)^2+(x2-E)^2+(x3-E)^2==Q/8|{{eval:((x1-E)^2+(x2-E)^2+(x3-E)^2)/3}}|{{eval:(x1-E)^2+(x2-E)^2+(x3-E)^2}}}}",
+							"message": "Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))².",
+							"label": "Sans les probabilités"
+						}
+					]
 				}
 			],
 			"statement": "La loi de probabilité d'une variable aléatoire $X$ est donnée par le tableau suivant.\n\n| $x_k$ | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ |\n|---|---|---|---|\n| $P(X=x_k)$ | ${{eval:a/8}}$ | ${{eval:b/8}}$ | ${{eval:c/8}}$ |\n\nCalcule la variance de $X$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$V(X)=?$",
@@ -450,6 +501,254 @@
 			},
 			"description": "v2 : E(X²)−E(X) au lieu de E(X²)−E(X)²",
 			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Une variance est positive : V(X) = E(X²) − E(X)², dans cet ordre.",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-1",
+				"d1": "2",
+				"d2": "2",
+				"a": "3",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["-\\frac{12}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une variance est positive : V(X) = E(X²) − E(X)², dans cet ordre."
+			}
+		},
+		{
+			"description": "Erreur prévue : La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence.",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-1",
+				"d1": "2",
+				"d2": "2",
+				"a": "3",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["\\frac{17}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence."
+			}
+		},
+		{
+			"description": "Erreur prévue : Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))².",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-1",
+				"d1": "2",
+				"d2": "2",
+				"a": "3",
+				"b": "4",
+				"c": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))²."
+			}
+		},
+		{
+			"description": "Erreur prévue : La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence.",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-4",
+				"d1": "2",
+				"d2": "4",
+				"a": "2",
+				"b": "2",
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une variance est positive : V(X) = E(X²) − E(X)², dans cet ordre.",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-2",
+				"d1": "1",
+				"d2": "2",
+				"d3": "1",
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["-\\frac{14}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une variance est positive : V(X) = E(X²) − E(X)², dans cet ordre."
+			}
+		},
+		{
+			"description": "Erreur prévue : La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence.",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-2",
+				"d1": "1",
+				"d2": "2",
+				"d3": "1",
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence."
+			}
+		},
+		{
+			"description": "Erreur prévue : Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))².",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-2",
+				"d1": "1",
+				"d2": "2",
+				"d3": "1",
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))²."
+			}
+		},
+		{
+			"description": "Erreur prévue : La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence.",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-4",
+				"d1": "1",
+				"d2": "2",
+				"d3": "3",
+				"a": "1",
+				"b": "1",
+				"c": "3",
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence."
+			}
+		},
+		{
+			"description": "Erreur prévue : Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))².",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "1",
+				"d1": "2",
+				"d2": "1",
+				"d3": "3",
+				"a": "1",
+				"b": "3",
+				"c": "4",
+				"d": "2"
+			},
+			"answers": ["\\frac{19}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))²."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une variance est positive : V(X) = E(X²) − E(X)², dans cet ordre.",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"d1": "1",
+				"d2": "3",
+				"a": "3",
+				"b": "4",
+				"c": "1"
+			},
+			"answers": ["-\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une variance est positive : V(X) = E(X²) − E(X)², dans cet ordre."
+			}
+		},
+		{
+			"description": "Erreur prévue : La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence.",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"d1": "1",
+				"d2": "3",
+				"a": "3",
+				"b": "4",
+				"c": "1"
+			},
+			"answers": ["\\frac{11}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence."
+			}
+		},
+		{
+			"description": "Erreur prévue : Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))².",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "1",
+				"d1": "1",
+				"d2": "3",
+				"a": "3",
+				"b": "4",
+				"c": "1"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))²."
+			}
+		},
+		{
+			"description": "Erreur prévue : La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence.",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-4",
+				"d1": "2",
+				"d2": "3",
+				"a": "1",
+				"b": "1",
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est E(X²) − E(X)² : calcule les deux termes, puis leur différence."
+			}
+		},
+		{
+			"description": "Erreur prévue : Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))².",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-4",
+				"d1": "2",
+				"d2": "2",
+				"a": "5",
+				"b": "2",
+				"c": "1"
+			},
+			"answers": ["\\frac{11}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))²."
+			}
 		}
 	]
 }

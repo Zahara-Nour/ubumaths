@@ -1,0 +1,234 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-312"
+	},
+	"title": "Simuler une loi exponentielle avec random()",
+	"description": "Python : -log(1 - random())/lam simule la loi exponentielle ; valeur renvoyée pour u et λ donnés (au centième) ; pourquoi 1 − random() (log de 0) ; compléter la ligne (choix)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La fonction `random()` renvoie un nombre aléatoire de l'intervalle $[0\\,;1[$ ; la fonction `log` du module `math` est le logarithme népérien $\\ln$. On considère la fonction Python suivante, qui simule une variable aléatoire de loi exponentielle de paramètre `lam`.\n\n```python\nfrom random import random\nfrom math import log\n\ndef X(lam):\n    return -log(1 - random()) / lam\n```\n\nOn appelle `X(0.{{k}})`, et `random()` renvoie $0{,}{{u}}$. Que renvoie la fonction ? Donne la valeur arrondie au centième.\n\n$?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "11..94"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"mod(u,10) != 0",
+				"abs(100*(-ln(1-u/100)/(k/10))-floor(100*(-ln(1-u/100)/(k/10)))-0.5) > 0.05",
+				"mod(round(100*(-ln(1-u/100)/(k/10))),10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(-100*ln(1-u/100)/(k/10))/100;a2}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*ln(1-u/100)/(k/10))/100;a2}}",
+							"message": "Ta valeur est négative : tu as oublié le signe moins. Comme $1 - u$ est entre $0$ et $1$, son logarithme est négatif, et le signe moins rend la durée positive.",
+							"label": "Signe moins oublié"
+						},
+						{
+							"answer": "{{eval:round(-100*ln(1-u/100))/100;a2}}",
+							"message": "Tu as oublié de diviser par `lam`, c'est-à-dire par $\\lambda$.",
+							"label": "Oubli de /lam"
+						},
+						{
+							"answer": "{{eval:round(-100*ln(1-u/100)*k/10)/100;a2}}",
+							"message": "Tu as multiplié par `lam` au lieu de diviser : la fonction renvoie le logarithme **divisé** par $\\lambda$.",
+							"label": "× lam au lieu de /lam"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1-0{,}{{u}}={{eval:1-u/100;d}}$ et $\\ln({{eval:1-u/100;d}})\\approx{{eval:round(10000*ln(1-u/100))/10000;d}}$.",
+					"La fonction renvoie $-\\dfrac{\\ln({{eval:1-u/100;d}})}{0{,}{{k}}}\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(-100*ln(1-u/100)/(k/10))/100;a2}}}$."
+				]
+			},
+			"hint": "Calcule 1 − random(), son logarithme, change le signe, puis divise par lam."
+		},
+		{
+			"statement": "La fonction `random()` renvoie un nombre aléatoire de l'intervalle $[0\\,;1[$ ; la fonction `log` du module `math` est le logarithme népérien $\\ln$. On considère la fonction Python suivante, qui simule une variable aléatoire de loi exponentielle de paramètre `lam`.\n\n```python\nfrom random import random\nfrom math import log\n\ndef X(lam):\n    return -log(1 - random()) / lam\n```\n\nPourquoi écrit-on `log(1 - random())` et non `log(random())` ?\n\n```choix\n- `random()` peut valoir $0$, et $\\ln(0)$ n'existe pas ; `1 - random()` est dans $]0\\,;1]$\n- `1 - random()` ne suit pas la même loi que `random()`, et c'est elle qui donne la loi exponentielle\n- pour que la valeur renvoyée soit négative\n- `log` n'accepte que des nombres supérieurs à $1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"`random()` est dans $[0\\,;1[$ : il peut valoir $0$, et `log(0)` provoque une erreur. `1 - random()` est dans $]0\\,;1]$, où le logarithme existe toujours.",
+					"Le piège : croire que les deux lois diffèrent. `random()` et `1 - random()` suivent la même loi uniforme ; on change seulement de borne exclue. Et $\\ln$ est défini sur $]0\\,;+\\infty[$, pas seulement au-delà de $1$."
+				]
+			},
+			"hint": "Quelles valeurs `random()` peut-il prendre ? Le logarithme est-il défini pour chacune ?"
+		},
+		{
+			"statement": "La fonction `random()` renvoie un nombre aléatoire de l'intervalle $[0\\,;1[$ ; la fonction `log` du module `math` est le logarithme népérien $\\ln$. On veut une fonction Python qui simule une variable aléatoire de loi exponentielle de paramètre `lam`.\n\n```python\nfrom random import random\nfrom math import log\n\ndef X(lam):\n    ...\n```\n\nQuelle ligne faut-il écrire à la place des points de suspension ?\n\n```choix\n- `return -log(1 - random()) / lam`\n- `return log(1 - random()) / lam`\n- `return -log(1 - random()) * lam`\n- `return -log(1 - random())`\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $U$ de loi uniforme sur $[0\\,;1[$ et $X=-\\dfrac{\\ln(1-U)}{\\lambda}$ : $X\\leqslant x$ équivaut à $1-U\\geqslant e^{-\\lambda x}$, de probabilité $1-e^{-\\lambda x}$. C'est la fonction de répartition de la loi exponentielle.",
+					"Le piège : sans le signe moins, la valeur est négative ; avec `* lam`, ou sans diviser, la moyenne n'est plus $\\dfrac{1}{\\lambda}$."
+				]
+			},
+			"hint": "Une durée est positive, et sa moyenne doit valoir $\\dfrac{1}{\\lambda}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "u = 0,42, λ = 0,5 → 1,09",
+			"variationIndex": 0,
+			"variables": {
+				"u": "42",
+				"k": "5"
+			},
+			"answers": ["1{,}09"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "42",
+				"k": "5"
+			},
+			"answers": ["-1{,}09"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta valeur est négative : tu as oublié le signe moins. Comme $1 - u$ est entre $0$ et $1$, son logarithme est négatif, et le signe moins rend la durée positive."
+			}
+		},
+		{
+			"description": "Oubli de /lam",
+			"variationIndex": 0,
+			"variables": {
+				"u": "42",
+				"k": "5"
+			},
+			"answers": ["0{,}54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par `lam`, c'est-à-dire par $\\lambda$."
+			}
+		},
+		{
+			"description": "× lam",
+			"variationIndex": 0,
+			"variables": {
+				"u": "42",
+				"k": "5"
+			},
+			"answers": ["0{,}27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par `lam` au lieu de diviser : la fonction renvoie le logarithme **divisé** par $\\lambda$."
+			}
+		},
+		{
+			"description": "log(0) impossible",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : autre loi",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : valeur négative",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : supérieurs à 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "-log(1 - random()) / lam",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans le signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : * lam",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans diviser",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

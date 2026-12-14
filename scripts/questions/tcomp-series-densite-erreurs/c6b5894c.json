@@ -20,7 +20,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "1-e^{-{{eval:k*t/10;d}}}"
+					"expectedAnswer": "1-e^{-{{eval:k*t/10;d}}}",
+					"expectedErrors": [
+						{
+							"answer": "e^{-{{eval:k*t/10;d}} }",
+							"message": "Tu as calculé la probabilité que X dépasse t : P(X ⩽ t) vaut 1 moins l'exponentielle de −λt.",
+							"label": "P(X ⩾ t)"
+						},
+						{
+							"answer": "{{eval:k/10;d}}e^{-{{eval:k*t/10;d}} }",
+							"message": "Tu as calculé la densité en t, pas une probabilité : P(X ⩽ t) est l'aire sous la densité entre 0 et t, soit 1 moins l'exponentielle de −λt.",
+							"label": "Densité"
+						},
+						{
+							"answer": "1-e^{ {{eval:k*t/10;d}} }",
+							"message": "Il manque le signe moins dans l'exposant : P(X ⩽ t) vaut 1 moins l'exponentielle de −λt.",
+							"label": "Signe de l'exposant"
+						}
+					]
 				}
 			],
 			"statement": "$X$ suit la loi exponentielle de paramètre $\\lambda={{eval:k/10;d}}$.\n\nCalcule la valeur exacte de $P(X\\leqslant {{t}})$.\n\n$P(X\\leqslant {{t}})=?$",
@@ -48,7 +65,24 @@
 						"type": "decimal",
 						"digits": 3
 					},
-					"expectedAnswer": "{{eval:round(1000*exp(-k*t/10))/1000;a3}}"
+					"expectedAnswer": "{{eval:round(1000*exp(-k*t/10))/1000;a3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*(1-exp(-k*t/10)))/1000;a3}}",
+							"message": "Tu as calculé la probabilité que X soit inférieur à t : fonctionner encore, c'est X ⩾ t, de probabilité l'exponentielle de −λt.",
+							"label": "P(X ⩽ t)"
+						},
+						{
+							"answer": "{{eval:round(100*k*exp(-k*t/10))/1000;a3}}",
+							"message": "Tu as calculé la densité en t, pas une probabilité : P(X ⩾ t) vaut l'exponentielle de −λt, sans facteur λ.",
+							"label": "Densité"
+						},
+						{
+							"answer": "{{eval:round(1000*exp(k*t/10))/1000;a3}}",
+							"message": "Il manque le signe moins dans l'exposant : une probabilité ne dépasse pas 1, P(X ⩾ t) vaut l'exponentielle de −λt.",
+							"label": "Signe de l'exposant"
+						}
+					]
 				}
 			],
 			"statement": "La durée de vie $X$, en années, d'un appareil suit la loi exponentielle de paramètre $\\lambda={{eval:k/10;d}}$.\n\nCalcule la probabilité que l'appareil fonctionne encore au bout de ${{t}}$ ans. Donne la valeur arrondie au millième.\n\n$P(X\\geqslant {{t}})\\approx ?$",
@@ -77,7 +111,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "e^{-{{eval:k*s/10;d}}}-e^{-{{eval:k*t/10;d}}}"
+					"expectedAnswer": "e^{-{{eval:k*s/10;d}}}-e^{-{{eval:k*t/10;d}}}",
+					"expectedErrors": [
+						{
+							"answer": "e^{-{{eval:k*t/10;d}} }-e^{-{{eval:k*s/10;d}} }",
+							"message": "On retranche P(X ⩽ s) à P(X ⩽ t), pas l'inverse : ton résultat a le mauvais signe.",
+							"label": "Bornes échangées"
+						},
+						{
+							"answer": "1-e^{-{{eval:k*t/10;d}} }",
+							"message": "Tu as calculé P(X ⩽ t) : retranche P(X ⩽ s), la probabilité que X soit avant s.",
+							"label": "F(t) seul"
+						},
+						{
+							"answer": "1-e^{-{{eval:k*s/10;d}} }+e^{-{{eval:k*t/10;d}} }",
+							"message": "Tu as calculé la probabilité que X soit en dehors de l'intervalle : on veut s ⩽ X ⩽ t, sans passer au complémentaire.",
+							"label": "Complémentaire"
+						}
+					]
 				}
 			],
 			"statement": "$X$ suit la loi exponentielle de paramètre $\\lambda={{eval:k/10;d}}$.\n\nCalcule la valeur exacte de $P({{s}}\\leqslant X\\leqslant {{t}})$.\n\n$P({{s}}\\leqslant X\\leqslant {{t}})=?$",
@@ -226,6 +277,126 @@
 			},
 			"description": "v2 : ordre inversé",
 			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé la probabilité que X dépasse t : P(X ⩽ t) vaut 1 moins l'exponentielle de −λt.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"t": "1"
+			},
+			"answers": ["e^{-0,1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité que X dépasse t : P(X ⩽ t) vaut 1 moins l'exponentielle de −λt."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé la densité en t, pas une probabilité : P(X ⩽ t) est l'aire sous la densité entre 0 et t, soit 1 moins l'exponentielle de −λt.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"t": "1"
+			},
+			"answers": ["0,1e^{-0,1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la densité en t, pas une probabilité : P(X ⩽ t) est l'aire sous la densité entre 0 et t, soit 1 moins l'exponentielle de −λt."
+			}
+		},
+		{
+			"description": "Erreur prévue : Il manque le signe moins dans l'exposant : P(X ⩽ t) vaut 1 moins l'exponentielle de −λt.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"t": "1"
+			},
+			"answers": ["1-e^{ 0,1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le signe moins dans l'exposant : P(X ⩽ t) vaut 1 moins l'exponentielle de −λt."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé la probabilité que X soit inférieur à t : fonctionner encore, c'est X ⩾ t, de probabilité l'exponentielle de −λt.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"t": "1"
+			},
+			"answers": ["0,095"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité que X soit inférieur à t : fonctionner encore, c'est X ⩾ t, de probabilité l'exponentielle de −λt."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé la densité en t, pas une probabilité : P(X ⩾ t) vaut l'exponentielle de −λt, sans facteur λ.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"t": "1"
+			},
+			"answers": ["0,090"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la densité en t, pas une probabilité : P(X ⩾ t) vaut l'exponentielle de −λt, sans facteur λ."
+			}
+		},
+		{
+			"description": "Erreur prévue : Il manque le signe moins dans l'exposant : une probabilité ne dépasse pas 1, P(X ⩾ t) vaut l'exponentielle de −λt.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"t": "1"
+			},
+			"answers": ["1,105"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le signe moins dans l'exposant : une probabilité ne dépasse pas 1, P(X ⩾ t) vaut l'exponentielle de −λt."
+			}
+		},
+		{
+			"description": "Erreur prévue : On retranche P(X ⩽ s) à P(X ⩽ t), pas l'inverse : ton résultat a le mauvais signe.",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"s": "1",
+				"t": "2"
+			},
+			"answers": ["e^{-0,2 }-e^{-0,1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche P(X ⩽ s) à P(X ⩽ t), pas l'inverse : ton résultat a le mauvais signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé P(X ⩽ t) : retranche P(X ⩽ s), la probabilité que X soit avant s.",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"s": "1",
+				"t": "2"
+			},
+			"answers": ["1-e^{-0,2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé P(X ⩽ t) : retranche P(X ⩽ s), la probabilité que X soit avant s."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé la probabilité que X soit en dehors de l'intervalle : on veut s ⩽ X ⩽ t, sans passer au complémentaire.",
+			"variationIndex": 2,
+			"variables": {
+				"k": "1",
+				"s": "1",
+				"t": "2"
+			},
+			"answers": ["1-e^{-0,1 }+e^{-0,2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité que X soit en dehors de l'intervalle : on veut s ⩽ X ⩽ t, sans passer au complémentaire."
+			}
 		}
 	]
 }

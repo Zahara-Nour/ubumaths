@@ -1,0 +1,50 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > fonction de répartition",
+		"point": "TCOMP-309"
+	},
+	"title": "Cours : la fonction de répartition (carte)",
+	"description": "Carte de cours : F(x) = P(X ⩽ x) = intégrale de a à x ; croissante de 0 à 1 ; P(c < X ⩽ d) = F(d) − F(c) ; P(X > c) = 1 − F(c) ; exemple 2x sur [0 ; 1]",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$X$ a pour densité $f$ sur $[a\\,;b]$. Qu'est-ce que sa fonction de répartition $F$ ? Quelles sont ses variations ? Comment s'écrivent $P(c<X\\leqslant d)$ et $P(X>c)$ avec $F$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$X$ a pour densité $f$ sur $[a\\,;b]$. Sa **fonction de répartition** est $F(x)=P(X\\leqslant x)$ ; pour $x$ dans $[a\\,;b]$, $F(x)=\\displaystyle\\int_a^x f(t)\\,\\mathrm{d}t$, l'aire sous la courbe de $a$ à $x$.",
+					"$F$ est **croissante** : elle part de $0$ (en $a$, et avant) et arrive à $1$ (en $b$, et après).",
+					"Pour $c<d$ : $P(c<X\\leqslant d)=F(d)-F(c)$ ; on retranche l'aire à gauche de $c$.",
+					"$P(X>c)=1-F(c)$, par l'événement contraire.",
+					"Comme $P(X=c)=0$, ces formules valent aussi avec des inégalités larges ou strictes.",
+					"Exemple : $f(x)=2x$ sur $[0\\,;1]$ : $F(x)=x^2$, donc $P(0{,}5<X\\leqslant1)=1-0{,}25=0{,}75$."
+				]
+			},
+			"hint": "F(x) est une probabilité : celle de quel événement ?"
+		},
+		{
+			"statement": "$X$ a pour densité $f(x)=2x$ sur $[0\\,;1]$. Que vaut sa fonction de répartition $F$ ? Calcule $P(0{,}5<X\\leqslant1)$ avec $F$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$X$ a pour densité $f$ sur $[a\\,;b]$. Sa **fonction de répartition** est $F(x)=P(X\\leqslant x)$ ; pour $x$ dans $[a\\,;b]$, $F(x)=\\displaystyle\\int_a^x f(t)\\,\\mathrm{d}t$, l'aire sous la courbe de $a$ à $x$.",
+					"$F$ est **croissante** : elle part de $0$ (en $a$, et avant) et arrive à $1$ (en $b$, et après).",
+					"Pour $c<d$ : $P(c<X\\leqslant d)=F(d)-F(c)$ ; on retranche l'aire à gauche de $c$.",
+					"$P(X>c)=1-F(c)$, par l'événement contraire.",
+					"Comme $P(X=c)=0$, ces formules valent aussi avec des inégalités larges ou strictes.",
+					"Exemple : $f(x)=2x$ sur $[0\\,;1]$ : $F(x)=x^2$, donc $P(0{,}5<X\\leqslant1)=1-0{,}25=0{,}75$."
+				]
+			},
+			"hint": "F(x) est l'aire sous la courbe de 0 à x : intègre 2t de 0 à x."
+		}
+	],
+	"testSpecs": []
+}

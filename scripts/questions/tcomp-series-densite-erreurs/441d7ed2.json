@@ -20,7 +20,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:(a+b)/2}}"
+					"expectedAnswer": "{{eval:(a+b)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a!=0|{{eval:(b-a)/2}}|{{eval:(b^2-a^2)/2}}}}",
+							"message": "{{if:a!=0|Tu as pris la moitié de la longueur de l'intervalle : l'espérance est son milieu, a plus b divisé par 2.|Tu as intégré x sans diviser par la longueur b − a : l'espérance est l'intégrale de x fois la densité, soit a plus b divisé par 2.}}",
+							"label": "Demi-longueur / Intégrale de x"
+						},
+						{
+							"answer": "{{if:a!=0|{{eval:b/2}}|{{eval:1/(b-a)}}}}",
+							"message": "{{if:a!=0|Tu as oublié la borne a : l'espérance est le milieu de l'intervalle, a plus b divisé par 2.|Tu as donné la valeur de la densité : le temps moyen est l'espérance, le milieu de l'intervalle, a plus b divisé par 2.}}",
+							"label": "a oublié / Densité"
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as oublié de diviser par 2 : l'espérance est le milieu de l'intervalle, a plus b divisé par 2.",
+							"label": "Non divisé par 2"
+						}
+					]
 				}
 			],
 			"statement": "Le temps d'attente $X$ d'un bus, en minutes, suit la loi uniforme sur $\\left[{{a}}\\,;{{b}}\\right]$.\n\nQuel est le temps d'attente moyen ?\n\n$E(X)=?$",
@@ -78,6 +95,71 @@
 			},
 			"description": "v0 : [2 ; 9] → 5,5",
 			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as intégré x sans diviser par la longueur b − a : l'espérance est l'intégrale de x fois la densité, soit a plus b divisé par 2.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"b": "5"
+			},
+			"answers": ["\\frac{25}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as intégré x sans diviser par la longueur b − a : l'espérance est l'intégrale de x fois la densité, soit a plus b divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as pris la moitié de la longueur de l'intervalle : l'espérance est son milieu, a plus b divisé par 2.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "6"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié de la longueur de l'intervalle : l'espérance est son milieu, a plus b divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la valeur de la densité : le temps moyen est l'espérance, le milieu de l'intervalle, a plus b divisé par 2.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la valeur de la densité : le temps moyen est l'espérance, le milieu de l'intervalle, a plus b divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié la borne a : l'espérance est le milieu de l'intervalle, a plus b divisé par 2.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la borne a : l'espérance est le milieu de l'intervalle, a plus b divisé par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié de diviser par 2 : l'espérance est le milieu de l'intervalle, a plus b divisé par 2.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"b": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par 2 : l'espérance est le milieu de l'intervalle, a plus b divisé par 2."
+			}
 		}
 	]
 }

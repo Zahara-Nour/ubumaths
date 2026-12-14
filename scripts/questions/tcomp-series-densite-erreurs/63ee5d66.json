@@ -20,7 +20,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:100/k}}"
+					"expectedAnswer": "{{eval:100/k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/100;d}}",
+							"message": "λ est le paramètre de la loi : l'espérance est 1 divisé par λ.",
+							"label": "λ"
+						},
+						{
+							"answer": "{{eval:100/k;d}}\\ln(2)",
+							"message": "Tu as calculé la médiane, ln 2 divisé par λ : la durée moyenne est l'espérance, 1 divisé par λ.",
+							"label": "Médiane"
+						},
+						{
+							"answer": "{{eval:10000/k^2}}",
+							"message": "Tu as divisé par λ au carré : l'espérance est 1 divisé par λ.",
+							"label": "1/λ²"
+						}
+					]
 				}
 			],
 			"statement": "La durée $X$, en heures, d'une communication suit la loi exponentielle de paramètre $\\lambda={{eval:k/100;d}}$.\n\nQuelle est la durée moyenne d'une communication, en heures ?\n\n$E(X)=?$",
@@ -71,6 +88,42 @@
 			},
 			"description": "v0 : λ = 0,08 → 12,5",
 			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : λ est le paramètre de la loi : l'espérance est 1 divisé par λ.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["0,01"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "λ est le paramètre de la loi : l'espérance est 1 divisé par λ."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé la médiane, ln 2 divisé par λ : la durée moyenne est l'espérance, 1 divisé par λ.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["100\\ln(2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la médiane, ln 2 divisé par λ : la durée moyenne est l'espérance, 1 divisé par λ."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par λ au carré : l'espérance est 1 divisé par λ.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["10000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par λ au carré : l'espérance est 1 divisé par λ."
+			}
 		}
 	]
 }

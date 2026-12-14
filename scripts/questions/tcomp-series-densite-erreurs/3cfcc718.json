@@ -20,7 +20,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:1/(b-a)}}"
+					"expectedAnswer": "{{eval:1/(b-a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-a}}",
+							"message": "Tu as donné la longueur de l'intervalle : k fois cette longueur vaut 1, donc k en est l'inverse.",
+							"label": "Longueur"
+						},
+						{
+							"answer": "{{eval:1}}",
+							"message": "Ce n'est pas k qui vaut 1, c'est l'aire sous la courbe : k fois la longueur de l'intervalle.",
+							"label": "k = 1"
+						},
+						{
+							"answer": "{{if:a==0|{{eval:1/(b+1)}}|{{eval:1/b}}}}",
+							"message": "Relis la longueur de l'intervalle : c'est la borne de droite moins la borne de gauche.",
+							"label": "Longueur mal lue"
+						}
+					]
 				}
 			],
 			"statement": "On définit sur $\\left[{{a}}\\,;{{b}}\\right]$ la fonction constante $f(x)=k$, avec $k$ réel.\n\nPour quelle valeur de $k$ la fonction $f$ est-elle une densité de probabilité sur $\\left[{{a}}\\,;{{b}}\\right]$ ?\n\n$k=?$",
@@ -44,7 +61,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:2/a^2}}"
+					"expectedAnswer": "{{eval:2/a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/a^2}}",
+							"message": "Une primitive de kx est kx²/2 : n'oublie pas de diviser par 2.",
+							"label": "Oubli du ½"
+						},
+						{
+							"answer": "{{eval:2/a}}",
+							"message": "Le domaine est un triangle : sa hauteur est la valeur de f à la borne de droite, pas k.",
+							"label": "Hauteur k"
+						},
+						{
+							"answer": "{{eval:a^2/2}}",
+							"message": "Pour résoudre k fois un nombre égal à 1, on divise 1 par ce nombre : tu as donné l'inverse de k.",
+							"label": "Inverse"
+						}
+					]
 				}
 			],
 			"statement": "On définit sur $\\left[0\\,;{{a}}\\right]$ la fonction $f(x)=kx$, avec $k$ réel strictement positif.\n\nPour quelle valeur de $k$ la fonction $f$ est-elle une densité de probabilité sur $\\left[0\\,;{{a}}\\right]$ ?\n\n$k=?$",
@@ -108,6 +142,94 @@
 			},
 			"description": "v1 : 1/a² = 1/16",
 			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la longueur de l'intervalle : k fois cette longueur vaut 1, donc k en est l'inverse.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur de l'intervalle : k fois cette longueur vaut 1, donc k en est l'inverse."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ce n'est pas k qui vaut 1, c'est l'aire sous la courbe : k fois la longueur de l'intervalle.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas k qui vaut 1, c'est l'aire sous la courbe : k fois la longueur de l'intervalle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Relis la longueur de l'intervalle : c'est la borne de droite moins la borne de gauche.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "7"
+			},
+			"answers": ["\\frac{1}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la longueur de l'intervalle : c'est la borne de droite moins la borne de gauche."
+			}
+		},
+		{
+			"description": "Erreur prévue : Relis la longueur de l'intervalle : c'est la borne de droite moins la borne de gauche.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la longueur de l'intervalle : c'est la borne de droite moins la borne de gauche."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une primitive de kx est kx²/2 : n'oublie pas de diviser par 2.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{1}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de kx est kx²/2 : n'oublie pas de diviser par 2."
+			}
+		},
+		{
+			"description": "Erreur prévue : Le domaine est un triangle : sa hauteur est la valeur de f à la borne de droite, pas k.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le domaine est un triangle : sa hauteur est la valeur de f à la borne de droite, pas k."
+			}
+		},
+		{
+			"description": "Erreur prévue : Pour résoudre k fois un nombre égal à 1, on divise 1 par ce nombre : tu as donné l'inverse de k.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour résoudre k fois un nombre égal à 1, on divise 1 par ce nombre : tu as donné l'inverse de k."
+			}
 		}
 	]
 }

@@ -20,7 +20,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:c/b}}"
+					"expectedAnswer": "{{eval:c/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c}}",
+							"message": "Tu as pris la longueur du rectangle seule : son aire est la longueur c fois la hauteur 1 divisé par b.",
+							"label": "Hauteur oubliée"
+						},
+						{
+							"answer": "{{if:c!=1|{{eval:1/b}}|{{eval:b/c}}}}",
+							"message": "{{if:c!=1|Tu as donné la hauteur du rectangle, la valeur de la densité : F(c) est l'aire du rectangle, longueur fois hauteur.|Tu as divisé b par c : F(c) est c divisé par b, une probabilité ne dépasse pas 1.}}",
+							"label": "Hauteur / b/c"
+						},
+						{
+							"answer": "{{if:2*c!=b && c!=b-1|{{eval:1-c/b}}|{{eval:c*b}}}}",
+							"message": "{{if:2*c!=b && c!=b-1|Tu as calculé P(X > c) : F(c) est P(X ⩽ c), l'aire à gauche de c.|Tu as multiplié par b : la hauteur du rectangle est 1 divisé par b, F(c) est c divisé par b.}}",
+							"label": "P(X > c) / Multiplié par b"
+						}
+					]
 				}
 			],
 			"statement": "La variable aléatoire $X$ suit la loi uniforme sur $\\left[0\\,;{{b}}\\right]$, de densité représentée ci-dessous. On note $F$ sa fonction de répartition : $F(x)=P(X\\leqslant x)$.\n\n```courbe\nx: -0.5 ; {{eval:b+1}}\ny: -0.05 ; {{eval:1/b+0.1;d}}\ngrille: 1 ; {{eval:1/b;d}}\nf(x) = 1/{{b}} sur [0 ; {{b}}]   bleu   nom=C_f\naire: f ; 0 ; {{c}}\ntaille: moyenne\ndescription: Densité constante sur [0 ; {{b}}], rectangle colorié entre 0 et {{c}}.\n```\n\nCalcule $F({{c}})$.\n\n$F({{c}})=?$",
@@ -66,6 +83,71 @@
 			},
 			"description": "v0 : hauteur 1/8",
 			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as pris la longueur du rectangle seule : son aire est la longueur c fois la hauteur 1 divisé par b.",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la longueur du rectangle seule : son aire est la longueur c fois la hauteur 1 divisé par b."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé b par c : F(c) est c divisé par b, une probabilité ne dépasse pas 1.",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"c": "1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé b par c : F(c) est c divisé par b, une probabilité ne dépasse pas 1."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la hauteur du rectangle, la valeur de la densité : F(c) est l'aire du rectangle, longueur fois hauteur.",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la hauteur du rectangle, la valeur de la densité : F(c) est l'aire du rectangle, longueur fois hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé P(X > c) : F(c) est P(X ⩽ c), l'aire à gauche de c.",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"c": "1"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé P(X > c) : F(c) est P(X ⩽ c), l'aire à gauche de c."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par b : la hauteur du rectangle est 1 divisé par b, F(c) est c divisé par b.",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par b : la hauteur du rectangle est 1 divisé par b, F(c) est c divisé par b."
+			}
 		}
 	]
 }

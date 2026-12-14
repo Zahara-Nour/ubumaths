@@ -1,0 +1,508 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-315"
+	},
+	"title": "Problème : durée de vie et loi exponentielle",
+	"description": "Loi exponentielle en contexte : λ d'après la durée moyenne ; demi-vie d'un atome, ln 2/λ (valeur exacte) ; λ d'après P(X > t) = p, −ln(p)/t (au millième) ; durée médiane d'un composant (à l'unité) ; P(X ⩽ 2) entre deux appels (au centième)",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La durée de vie $X$, en heures, d'une ampoule suit une loi exponentielle. Le fabricant annonce une durée de vie moyenne de ${{M}}$ heures.\n\nQuel est le paramètre $\\lambda$ de cette loi ?\n\n$\\lambda=?$",
+			"variables": [
+				{
+					"name": "M",
+					"expression": "200|250|400|500|800|1000|1250|2000|2500|4000|5000"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/M}}",
+					"expectedErrors": [
+						{
+							"answer": "{{M}}",
+							"message": "Tu as pris $\\lambda$ égal à la durée moyenne. Pour la loi exponentielle, la durée moyenne vaut $\\dfrac{1}{\\lambda}$ : $\\lambda$ est l'inverse de la durée moyenne.",
+							"label": "λ = E(X)"
+						},
+						{
+							"answer": "{{eval:10/M}}",
+							"message": "La virgule est mal placée : ta valeur est $10$ fois trop grande. Vérifie que $\\lambda$ multiplié par la durée moyenne donne $1$.",
+							"label": "Virgule décalée (× 10)"
+						},
+						{
+							"answer": "{{eval:1/(10*M)}}",
+							"message": "La virgule est mal placée : ta valeur est $10$ fois trop petite. Vérifie que $\\lambda$ multiplié par la durée moyenne donne $1$.",
+							"label": "Virgule décalée (÷ 10)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour la loi exponentielle de paramètre $\\lambda$, $E(X)=\\dfrac{1}{\\lambda}$, donc $\\lambda=\\dfrac{1}{E(X)}$.",
+					"$\\lambda=\\dfrac{1}{ {{M}} }=\\textcolor{{{color:primary.0}}}{{{eval:1/M;d}}}$."
+				]
+			},
+			"hint": "Relie la durée moyenne $E(X)$ au paramètre $\\lambda$."
+		},
+		{
+			"statement": "La durée de vie $X$, en années, d'un atome radioactif suit la loi exponentielle de paramètre $\\lambda={{eval:1/n;d}}$. La **demi-vie** est la durée $t$ telle que $P(X\\leqslant t)=\\dfrac{1}{2}$ : au bout de cette durée, la moitié des atomes s'est désintégrée.\n\nDonne la valeur exacte de la demi-vie, en années.\n\n$t=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|4|5|10|20|25|50|100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}\\ln(2)",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\ln(2)}{{{n}}}",
+							"message": "Tu as multiplié $\\lambda$ par $\\ln(2)$. De $\\lambda t=\\ln(2)$, on tire $t$ en **divisant** $\\ln(2)$ par $\\lambda$.",
+							"label": "λ ln 2 au lieu de ln 2/λ"
+						},
+						{
+							"answer": "-{{n}}\\ln(2)",
+							"message": "Ta durée est négative : le signe s'est perdu. $\\ln\\left(\\dfrac{1}{2}\\right)=-\\ln(2)$, et les deux signes moins se simplifient.",
+							"label": "Signe perdu"
+						},
+						{
+							"answer": "{{n}}",
+							"message": "Tu as donné la durée moyenne $\\dfrac{1}{\\lambda}$. La demi-vie est la durée $t$ telle que $P(X\\leqslant t)=\\dfrac{1}{2}$ : elle est plus courte que la moyenne.",
+							"label": "Durée moyenne 1/λ"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X\\leqslant t)=\\dfrac{1}{2}$ s'écrit $1-e^{-\\lambda t}=\\dfrac{1}{2}$, soit $e^{-\\lambda t}=\\dfrac{1}{2}$.",
+					"Donc $-\\lambda t=\\ln\\left(\\dfrac{1}{2}\\right)=-\\ln(2)$, et $t=\\dfrac{\\ln(2)}{\\lambda}$.",
+					"$t=\\dfrac{\\ln(2)}{ {{eval:1/n;d}} }=\\textcolor{{{color:primary.0}}}{{{n}}\\ln(2)}$ ans, environ ${{eval:round(10*n*ln(2))/10;d}}$ ans."
+				]
+			},
+			"hint": "Écris $P(X\\leqslant t)$ avec $\\lambda$, puis résous l'équation avec le logarithme."
+		},
+		{
+			"statement": "La durée de vie $X$, en années, d'un composant électronique suit une loi exponentielle. Le fabricant a constaté que la probabilité qu'un composant fonctionne encore au bout de ${{t}}$ ans est ${{eval:pp/100;d}}$.\n\nQuel est le paramètre $\\lambda$ de cette loi ? Donne la valeur arrondie au millième.\n\n$\\lambda\\approx ?$",
+			"variables": [
+				{
+					"name": "pp",
+					"expression": "55|60|65|70|75|80|85|90|95"
+				},
+				{
+					"name": "t",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"abs(1000*(-ln(pp/100)/t)-floor(1000*(-ln(pp/100)/t))-0.5) > 0.05",
+				"mod(round(1000*(-ln(pp/100)/t)),10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(-1000*ln(pp/100)/t)/1000;a3}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*ln(pp/100)/t)/1000;a3}}",
+							"message": "Ta valeur de $\\lambda$ est négative : il manque le signe moins. Comme $p < 1$, $\\ln(p)$ est négatif, et $\\lambda=-\\dfrac{\\ln(p)}{t}$ est positif.",
+							"label": "ln(p)/t sans le signe"
+						},
+						{
+							"answer": "{{eval:round(-1000*ln(1-pp/100)/t)/1000;a3}}",
+							"message": "Tu as écrit que $1$ moins l'exponentielle de $-\\lambda t$ vaut $p$ : c'est la probabilité de tomber en panne **avant** $t$. Ici, la probabilité de fonctionner encore au bout de $t$ ans est l'exponentielle de $-\\lambda t$ seule.",
+							"label": "1 − e^(−λt) au lieu de e^(−λt)"
+						},
+						{
+							"answer": "{{eval:round(-1000*ln(pp/100)*t)/1000;a3}}",
+							"message": "Tu as multiplié par la durée au lieu de diviser : de $-\\lambda t=\\ln(p)$, on tire $\\lambda$ en divisant par $t$.",
+							"label": "Multiplié par t"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Fonctionner encore au bout de ${{t}}$ ans », c'est $X>{{t}}$ : $P(X>{{t}})=e^{-{{t}}\\lambda}$.",
+					"$e^{-{{t}}\\lambda}={{eval:pp/100;d}}$ donne $-{{t}}\\lambda=\\ln({{eval:pp/100;d}})$, donc $\\lambda=-\\dfrac{\\ln({{eval:pp/100;d}})}{ {{t}} }\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(-1000*ln(pp/100)/t)/1000;a3}}}$."
+				]
+			},
+			"hint": "Traduis « fonctionne encore au bout de $t$ ans » par une probabilité, puis prends le logarithme."
+		},
+		{
+			"statement": "La durée de vie $X$, en heures, d'un composant suit une loi exponentielle, de durée moyenne ${{M}}$ heures. La **durée médiane** est la durée $t$ telle que $P(X\\leqslant t)=\\dfrac{1}{2}$ : la moitié des composants tombe en panne avant.\n\nQuelle est la durée médiane, en heures, arrondie à l'unité ?\n\n$t\\approx ?$",
+			"variables": [
+				{
+					"name": "M",
+					"expression": "500|800|1000|1200|1500|2000|2500|3000|4000|5000"
+				}
+			],
+			"conditions": ["abs(M*ln(2)-floor(M*ln(2))-0.5) > 0.05"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(M*ln(2))}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{M}}",
+							"message": "Tu as donné la durée moyenne. La durée médiane est la durée $t$ telle que $P(X\\leqslant t)=\\dfrac{1}{2}$ : pour la loi exponentielle, elle n'est pas égale à la moyenne.",
+							"label": "Médiane = moyenne"
+						},
+						{
+							"answer": "{{eval:M/2}}",
+							"message": "Tu as pris la moitié de la durée moyenne, comme pour une loi uniforme sur $[0\\,;b]$. Ici, résous $P(X\\leqslant t)=\\dfrac{1}{2}$ avec la loi exponentielle.",
+							"label": "Moitié de la moyenne"
+						},
+						{
+							"answer": "{{eval:-round(M*ln(2))}}",
+							"message": "Ta durée est négative : le signe s'est perdu. $\\ln\\left(\\dfrac{1}{2}\\right)=-\\ln(2)$, et les deux signes moins se simplifient.",
+							"label": "Signe perdu"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X)=\\dfrac{1}{\\lambda}={{M}}$, donc $\\lambda=\\dfrac{1}{ {{M}} }$.",
+					"$P(X\\leqslant t)=\\dfrac{1}{2}$ donne $e^{-\\lambda t}=\\dfrac{1}{2}$, puis $t=\\dfrac{\\ln(2)}{\\lambda}={{M}}\\ln(2)$.",
+					"$t={{M}}\\ln(2)\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(M*ln(2))}}}$ heures : la médiane est plus courte que la moyenne."
+				]
+			},
+			"hint": "Trouve $\\lambda$ avec la durée moyenne, puis résous $P(X\\leqslant t)=\\dfrac{1}{2}$."
+		},
+		{
+			"statement": "Dans un standard téléphonique, la durée $X$, en minutes, qui sépare deux appels suit une loi exponentielle. En moyenne, il s'écoule ${{m}}$ minutes entre deux appels.\n\nQuelle est la probabilité que le prochain appel arrive dans moins de $2$ minutes ? Donne la valeur arrondie au centième.\n\n$P(X\\leqslant2)\\approx ?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..10"
+				}
+			],
+			"conditions": [
+				"abs(100*(1-exp(-2/m))-floor(100*(1-exp(-2/m)))-0.5) > 0.05",
+				"mod(round(100*(1-exp(-2/m))),10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(1-exp(-2/m)))/100;a2}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*exp(-2/m))/100;a2}}",
+							"message": "Tu as calculé la probabilité que l'attente **dépasse** $2$ minutes, l'exponentielle seule. Ici, $P(X\\leqslant2)$ est $1$ moins cette exponentielle.",
+							"label": "e^(−λt) au lieu de 1 − e^(−λt)"
+						},
+						{
+							"answer": "{{eval:round(100*(1-exp(-2*m)))/100;a2}}",
+							"message": "Tu as pris $\\lambda$ égal à la durée moyenne. La durée moyenne vaut $\\dfrac{1}{\\lambda}$ : $\\lambda$ est l'inverse de la durée moyenne.",
+							"label": "λ = E(X)"
+						},
+						{
+							"answer": "{{eval:round(100*exp(-2/m)/m)/100;a2}}",
+							"message": "Tu as calculé la valeur de la densité en $2$, pas une probabilité. $P(X\\leqslant2)$ est l'aire sous la densité entre $0$ et $2$.",
+							"label": "Densité au lieu de probabilité"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X)=\\dfrac{1}{\\lambda}={{m}}$, donc $\\lambda=\\dfrac{1}{ {{m}} }$.",
+					"$P(X\\leqslant2)=1-e^{-2\\lambda}=1-e^{-\\frac{2}{ {{m}} }}\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(100*(1-exp(-2/m)))/100;a2}}}$."
+				]
+			},
+			"hint": "Pour la loi exponentielle de paramètre $\\lambda$ : $P(X\\leqslant t)=1-e^{-\\lambda t}$ et $E(X)=\\dfrac{1}{\\lambda}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Moyenne 2 000 h → 0,0005",
+			"variationIndex": 0,
+			"variables": {
+				"M": "2000"
+			},
+			"answers": ["0{,}0005"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction 1/2000",
+			"variationIndex": 0,
+			"variables": {
+				"M": "2000"
+			},
+			"answers": ["\\frac{1}{2000}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "λ = E",
+			"variationIndex": 0,
+			"variables": {
+				"M": "2000"
+			},
+			"answers": ["2000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $\\lambda$ égal à la durée moyenne. Pour la loi exponentielle, la durée moyenne vaut $\\dfrac{1}{\\lambda}$ : $\\lambda$ est l'inverse de la durée moyenne."
+			}
+		},
+		{
+			"description": "Virgule × 10",
+			"variationIndex": 0,
+			"variables": {
+				"M": "2000"
+			},
+			"answers": ["0{,}005"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule est mal placée : ta valeur est $10$ fois trop grande. Vérifie que $\\lambda$ multiplié par la durée moyenne donne $1$."
+			}
+		},
+		{
+			"description": "Virgule ÷ 10",
+			"variationIndex": 0,
+			"variables": {
+				"M": "2000"
+			},
+			"answers": ["0{,}00005"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La virgule est mal placée : ta valeur est $10$ fois trop petite. Vérifie que $\\lambda$ multiplié par la durée moyenne donne $1$."
+			}
+		},
+		{
+			"description": "λ = 0,05 → 20 ln 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "20"
+			},
+			"answers": ["20\\ln(2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "λ ln 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "20"
+			},
+			"answers": ["\\frac{\\ln(2)}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié $\\lambda$ par $\\ln(2)$. De $\\lambda t=\\ln(2)$, on tire $t$ en **divisant** $\\ln(2)$ par $\\lambda$."
+			}
+		},
+		{
+			"description": "Signe perdu",
+			"variationIndex": 1,
+			"variables": {
+				"n": "20"
+			},
+			"answers": ["-20\\ln(2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta durée est négative : le signe s'est perdu. $\\ln\\left(\\dfrac{1}{2}\\right)=-\\ln(2)$, et les deux signes moins se simplifient."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"n": "20"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la durée moyenne $\\dfrac{1}{\\lambda}$. La demi-vie est la durée $t$ telle que $P(X\\leqslant t)=\\dfrac{1}{2}$ : elle est plus courte que la moyenne."
+			}
+		},
+		{
+			"description": "p = 0,8, t = 3 → 0,074",
+			"variationIndex": 2,
+			"variables": {
+				"pp": "80",
+				"t": "3"
+			},
+			"answers": ["0{,}074"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trop de décimales",
+			"variationIndex": 2,
+			"variables": {
+				"pp": "80",
+				"t": "3"
+			},
+			"answers": ["0{,}0744"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["rounding"]
+			}
+		},
+		{
+			"description": "Sans le signe",
+			"variationIndex": 2,
+			"variables": {
+				"pp": "80",
+				"t": "3"
+			},
+			"answers": ["-0{,}074"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta valeur de $\\lambda$ est négative : il manque le signe moins. Comme $p < 1$, $\\ln(p)$ est négatif, et $\\lambda=-\\dfrac{\\ln(p)}{t}$ est positif."
+			}
+		},
+		{
+			"description": "1 − e au lieu de e",
+			"variationIndex": 2,
+			"variables": {
+				"pp": "80",
+				"t": "3"
+			},
+			"answers": ["0{,}536"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit que $1$ moins l'exponentielle de $-\\lambda t$ vaut $p$ : c'est la probabilité de tomber en panne **avant** $t$. Ici, la probabilité de fonctionner encore au bout de $t$ ans est l'exponentielle de $-\\lambda t$ seule."
+			}
+		},
+		{
+			"description": "Multiplié par t",
+			"variationIndex": 2,
+			"variables": {
+				"pp": "80",
+				"t": "3"
+			},
+			"answers": ["0{,}669"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par la durée au lieu de diviser : de $-\\lambda t=\\ln(p)$, on tire $\\lambda$ en divisant par $t$."
+			}
+		},
+		{
+			"description": "Moyenne 2 000 h → 1 386",
+			"variationIndex": 3,
+			"variables": {
+				"M": "2000"
+			},
+			"answers": ["1386"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Médiane = moyenne",
+			"variationIndex": 3,
+			"variables": {
+				"M": "2000"
+			},
+			"answers": ["2000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la durée moyenne. La durée médiane est la durée $t$ telle que $P(X\\leqslant t)=\\dfrac{1}{2}$ : pour la loi exponentielle, elle n'est pas égale à la moyenne."
+			}
+		},
+		{
+			"description": "Moitié de la moyenne",
+			"variationIndex": 3,
+			"variables": {
+				"M": "2000"
+			},
+			"answers": ["1000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié de la durée moyenne, comme pour une loi uniforme sur $[0\\,;b]$. Ici, résous $P(X\\leqslant t)=\\dfrac{1}{2}$ avec la loi exponentielle."
+			}
+		},
+		{
+			"description": "Signe perdu",
+			"variationIndex": 3,
+			"variables": {
+				"M": "2000"
+			},
+			"answers": ["-1386"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta durée est négative : le signe s'est perdu. $\\ln\\left(\\dfrac{1}{2}\\right)=-\\ln(2)$, et les deux signes moins se simplifient."
+			}
+		},
+		{
+			"description": "Moyenne 4 min → 0,39",
+			"variationIndex": 4,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["0{,}39"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Complémentaire",
+			"variationIndex": 4,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["0{,}61"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité que l'attente **dépasse** $2$ minutes, l'exponentielle seule. Ici, $P(X\\leqslant2)$ est $1$ moins cette exponentielle."
+			}
+		},
+		{
+			"description": "λ = E",
+			"variationIndex": 4,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $\\lambda$ égal à la durée moyenne. La durée moyenne vaut $\\dfrac{1}{\\lambda}$ : $\\lambda$ est l'inverse de la durée moyenne."
+			}
+		},
+		{
+			"description": "Densité",
+			"variationIndex": 4,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["0{,}15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la valeur de la densité en $2$, pas une probabilité. $P(X\\leqslant2)$ est l'aire sous la densité entre $0$ et $2$."
+			}
+		}
+	]
+}

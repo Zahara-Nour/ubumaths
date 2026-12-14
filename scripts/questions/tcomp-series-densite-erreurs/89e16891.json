@@ -20,7 +20,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:(d-c)/(b-a)}}"
+					"expectedAnswer": "{{eval:(d-c)/(b-a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d-c}}",
+							"message": "Tu as donné la longueur de l'intervalle : divise-la par la longueur de [a ; b], b − a.",
+							"label": "Non divisé"
+						},
+						{
+							"answer": "{{if:d!=(d-c)*(b-a)|{{eval:d/(b-a)}}|{{eval:(d-a)/(b-a)}}}}",
+							"message": "{{if:d!=(d-c)*(b-a)|Tu as pris la borne d au lieu de la longueur d − c : la probabilité est la longueur de [c ; d] divisée par celle de [a ; b].|Tu as calculé P(X ⩽ d) : retranche la partie avant c, la probabilité est la longueur de [c ; d] divisée par celle de [a ; b].}}",
+							"label": "d au lieu de d − c / P(X ⩽ d)"
+						},
+						{
+							"answer": "{{if:a!=0|{{eval:(d-c)/b}}|{{if:(d-c)^2!=b-a|{{eval:(b-a)/(d-c)}}|{{if:2*d-c!=b|{{eval:1-(d-c)/(b-a)}}|{{if:d!=2*c|{{eval:c/(b-a)}}|{{eval:1/(b-a)}}}}}}}}}}",
+							"message": "{{if:a!=0|Tu as divisé par la borne b : on divise par la longueur de [a ; b], soit b − a.|{{if:(d-c)^2!=b-a|Tu as divisé dans le mauvais sens : une probabilité ne dépasse pas 1.|{{if:2*d-c!=b|Tu as calculé la probabilité que X soit en dehors de [c ; d], pas dedans.|{{if:d!=2*c|Tu as calculé P(X ⩽ c) : on veut c ⩽ X ⩽ d, la longueur de [c ; d] sur celle de [a ; b].|Tu as donné la valeur de la densité : la probabilité est une aire, longueur fois hauteur.}}}}}}}}",
+							"label": "Divisé par b / Quotient inversé / Complémentaire / P(X ⩽ c) / Densité"
+						}
+					]
 				}
 			],
 			"statement": "$X$ suit la loi uniforme sur $\\left[{{a}}\\,;{{b}}\\right]$.\n\nCalcule $P({{c}}\\leqslant X\\leqslant {{d}})$.\n\n$P({{c}}\\leqslant X\\leqslant {{d}})=?$",
@@ -56,7 +73,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:(b-c)/(b-a)}}"
+					"expectedAnswer": "{{eval:(b-c)/(b-a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(c-a)/(b-a)}}",
+							"message": "Tu as calculé P(X ⩽ c) : on veut X ⩾ c, la longueur de [c ; b] divisée par celle de [a ; b].",
+							"label": "Complémentaire"
+						},
+						{
+							"answer": "{{eval:b-c}}",
+							"message": "Tu as donné la longueur de l'intervalle : divise-la par la longueur de [a ; b], b − a.",
+							"label": "Non divisé"
+						},
+						{
+							"answer": "{{if:a!=0 && (b-c)*(b-a)!=b*(c-a)|{{eval:(b-c)/b}}|{{eval:c-a}}}}",
+							"message": "{{if:a!=0 && (b-c)*(b-a)!=b*(c-a)|Tu as divisé par la borne b : on divise par la longueur de [a ; b], soit b − a.|Tu as pris la longueur de [a ; c], sans diviser : on veut X ⩾ c, la longueur de [c ; b] divisée par celle de [a ; b].}}",
+							"label": "Divisé par b / Longueur de [a ; c]"
+						}
+					]
 				}
 			],
 			"statement": "$X$ suit la loi uniforme sur $\\left[{{a}}\\,;{{b}}\\right]$.\n\nCalcule $P(X\\geqslant {{c}})$.\n\n$P(X\\geqslant {{c}})=?$",
@@ -89,7 +123,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "0"
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/(b-a)}}",
+							"message": "Tu as donné la valeur de la densité : pour une loi à densité, la probabilité d'une valeur isolée est nulle.",
+							"label": "Densité"
+						},
+						{
+							"answer": "{{if:c-a!=1|{{eval:(c-a)/(b-a)}}|{{eval:(b-c)/(b-a)}}}}",
+							"message": "{{if:c-a!=1|Tu as calculé P(X ⩽ c) : pour une loi à densité, la probabilité d'une valeur isolée est nulle.|Tu as calculé P(X ⩾ c) : pour une loi à densité, la probabilité d'une valeur isolée est nulle.}}",
+							"label": "P(X ⩽ c) / P(X ⩾ c)"
+						},
+						{
+							"answer": "{{if:a!=0 && b-a!=b*(c-a) && b-a!=b*(b-c)|{{eval:1/b}}|{{eval:1/(b-a+1)}}}}",
+							"message": "{{if:a!=0 && b-a!=b*(c-a) && b-a!=b*(b-c)|Tu as divisé 1 par b : de toute façon, pour une loi à densité, la probabilité d'une valeur isolée est nulle.|X n'est pas une loi uniforme discrète sur des entiers : pour une loi à densité, la probabilité d'une valeur isolée est nulle.}}",
+							"label": "1/b / Lecture discrète"
+						}
+					]
 				}
 			],
 			"statement": "$X$ suit la loi uniforme sur $\\left[{{a}}\\,;{{b}}\\right]$.\n\nCalcule $P(X={{c}})$.\n\n$P(X={{c}})=?$",
@@ -227,6 +278,252 @@
 			},
 			"description": "v2 : 1/(b − a)",
 			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la longueur de l'intervalle : divise-la par la longueur de [a ; b], b − a.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"L": "5",
+				"c": "1",
+				"d": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur de l'intervalle : divise-la par la longueur de [a ; b], b − a."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as pris la borne d au lieu de la longueur d − c : la probabilité est la longueur de [c ; d] divisée par celle de [a ; b].",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"L": "5",
+				"c": "1",
+				"d": "2"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la borne d au lieu de la longueur d − c : la probabilité est la longueur de [c ; d] divisée par celle de [a ; b]."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé P(X ⩽ d) : retranche la partie avant c, la probabilité est la longueur de [c ; d] divisée par celle de [a ; b].",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"L": "5",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé P(X ⩽ d) : retranche la partie avant c, la probabilité est la longueur de [c ; d] divisée par celle de [a ; b]."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé dans le mauvais sens : une probabilité ne dépasse pas 1.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"L": "5",
+				"c": "1",
+				"d": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé dans le mauvais sens : une probabilité ne dépasse pas 1."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé la probabilité que X soit en dehors de [c ; d], pas dedans.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"L": "9",
+				"c": "1",
+				"d": "4"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité que X soit en dehors de [c ; d], pas dedans."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la valeur de la densité : la probabilité est une aire, longueur fois hauteur.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"L": "9",
+				"c": "3",
+				"d": "6"
+			},
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la valeur de la densité : la probabilité est une aire, longueur fois hauteur."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé P(X ⩽ c) : on veut c ⩽ X ⩽ d, la longueur de [c ; d] sur celle de [a ; b].",
+			"variationIndex": 0,
+			"variables": {
+				"a": "0",
+				"L": "16",
+				"c": "8",
+				"d": "12"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé P(X ⩽ c) : on veut c ⩽ X ⩽ d, la longueur de [c ; d] sur celle de [a ; b]."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par la borne b : on divise par la longueur de [a ; b], soit b − a.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"L": "5",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la borne b : on divise par la longueur de [a ; b], soit b − a."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé P(X ⩽ c) : on veut X ⩾ c, la longueur de [c ; b] divisée par celle de [a ; b].",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0",
+				"L": "5",
+				"c": "1"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé P(X ⩽ c) : on veut X ⩾ c, la longueur de [c ; b] divisée par celle de [a ; b]."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la longueur de l'intervalle : divise-la par la longueur de [a ; b], b − a.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0",
+				"L": "5",
+				"c": "1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur de l'intervalle : divise-la par la longueur de [a ; b], b − a."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as pris la longueur de [a ; c], sans diviser : on veut X ⩾ c, la longueur de [c ; b] divisée par celle de [a ; b].",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0",
+				"L": "5",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la longueur de [a ; c], sans diviser : on veut X ⩾ c, la longueur de [c ; b] divisée par celle de [a ; b]."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par la borne b : on divise par la longueur de [a ; b], soit b − a.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"L": "5",
+				"c": "2"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la borne b : on divise par la longueur de [a ; b], soit b − a."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la valeur de la densité : pour une loi à densité, la probabilité d'une valeur isolée est nulle.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "0",
+				"L": "5",
+				"c": "1"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la valeur de la densité : pour une loi à densité, la probabilité d'une valeur isolée est nulle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé P(X ⩾ c) : pour une loi à densité, la probabilité d'une valeur isolée est nulle.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "0",
+				"L": "5",
+				"c": "1"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé P(X ⩾ c) : pour une loi à densité, la probabilité d'une valeur isolée est nulle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé P(X ⩽ c) : pour une loi à densité, la probabilité d'une valeur isolée est nulle.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "0",
+				"L": "5",
+				"c": "2"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé P(X ⩽ c) : pour une loi à densité, la probabilité d'une valeur isolée est nulle."
+			}
+		},
+		{
+			"description": "Erreur prévue : X n'est pas une loi uniforme discrète sur des entiers : pour une loi à densité, la probabilité d'une valeur isolée est nulle.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "0",
+				"L": "5",
+				"c": "1"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "X n'est pas une loi uniforme discrète sur des entiers : pour une loi à densité, la probabilité d'une valeur isolée est nulle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé 1 par b : de toute façon, pour une loi à densité, la probabilité d'une valeur isolée est nulle.",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"L": "5",
+				"c": "2"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé 1 par b : de toute façon, pour une loi à densité, la probabilité d'une valeur isolée est nulle."
+			}
 		}
 	]
 }

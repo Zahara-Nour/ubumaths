@@ -20,7 +20,19 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:t^2/a^2}}"
+					"expectedAnswer": "{{eval:t^2/a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/a}}",
+							"message": "La probabilité n'est pas proportionnelle à t : la densité n'est pas constante, calcule l'aire du triangle colorié.",
+							"label": "Proportionnalité"
+						},
+						{
+							"answer": "{{eval:1-t^2/a^2}}",
+							"message": "Tu as calculé l'aire à droite de t : P(X ≤ t) est l'aire colorée, à gauche de t.",
+							"label": "Aire à droite"
+						}
+					]
 				}
 			],
 			"statement": "La variable aléatoire $X$ a pour densité la fonction $f$ définie sur $\\left[0\\,;{{a}}\\right]$ par $f(x)={{eval:2/a^2}}x$, représentée ci-dessous.\n\n```courbe\nx: -0.5 ; {{eval:a+1}}\ny: -0.1 ; {{eval:2/a+0.2;d}}\ngrille: 1 ; {{eval:1/(2*a);d}}\nf(x) = 2*x/{{eval:a^2}} sur [0 ; {{a}}]   bleu   nom=C_f\naire: f ; 0 ; {{t}}\ntaille: moyenne\ndescription: Densité triangulaire croissante sur [0 ; {{a}}], aire coloriée entre 0 et {{t}}.\n```\n\nCalcule $P(X\\leqslant {{t}})$, aire du domaine colorié.\n\n$P(X\\leqslant {{t}})=?$",
@@ -90,6 +102,32 @@
 			},
 			"description": "v0 : a = 5, t = 2, t/a = 2/5",
 			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : La probabilité n'est pas proportionnelle à t : la densité n'est pas constante, calcule l'aire du triangle colorié.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"t": "2"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité n'est pas proportionnelle à t : la densité n'est pas constante, calcule l'aire du triangle colorié."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé l'aire à droite de t : P(X ≤ t) est l'aire colorée, à gauche de t.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"t": "2"
+			},
+			"answers": ["\\frac{21}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé l'aire à droite de t : P(X ≤ t) est l'aire colorée, à gauche de t."
+			}
 		}
 	]
 }

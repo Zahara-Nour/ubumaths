@@ -20,7 +20,29 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "\\frac{\\sqrt{ {{N}} }}{ {{B}} }"
+					"expectedAnswer": "\\frac{\\sqrt{ {{N}} }}{ {{B}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/D}}",
+							"message": "Tu as donné la variance : l'écart-type est sa racine carrée.",
+							"label": "Variance"
+						},
+						{
+							"answer": "{{eval:N/(2*D)}}",
+							"message": "Prendre la racine carrée, ce n'est pas diviser par 2 : σ(X) = √V(X).",
+							"label": "Variance / 2"
+						},
+						{
+							"answer": "\\frac{\\sqrt{ {{N}} }}{ {{D}} }",
+							"message": "La racine d'un quotient porte sur le numérateur et sur le dénominateur.",
+							"label": "Racine du numérateur seul"
+						},
+						{
+							"answer": "\\sqrt{ {{eval:Q/4}} }",
+							"message": "V(X) = E(X²) − E(X)² : retranche le carré de l'espérance avant de prendre la racine.",
+							"label": "E(X²) sans retrancher E(X)²"
+						}
+					]
 				}
 			],
 			"statement": "La loi de probabilité d'une variable aléatoire $X$ est donnée par le tableau suivant.\n\n| $x_k$ | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ |\n|---|---|---|---|\n| $P(X=x_k)$ | ${{eval:a/4}}$ | ${{eval:b/4}}$ | ${{eval:c/4}}$ |\n\nCalcule l'écart-type $\\sigma(X)$. Donne sa valeur exacte sous la forme $\\dfrac{\\sqrt{a}}{b}$, où $a$ et $b$ sont des entiers et $a$ est le plus petit possible.\n\n$\\sigma(X)=?$",
@@ -114,7 +136,24 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "\\sqrt{ {{N}} }"
+					"expectedAnswer": "\\sqrt{ {{N}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/D}}",
+							"message": "Tu as donné la variance : l'écart-type est sa racine carrée.",
+							"label": "Variance"
+						},
+						{
+							"answer": "{{eval:N/(2*D)}}",
+							"message": "Prendre la racine carrée, ce n'est pas diviser par 2 : σ(X) = √V(X).",
+							"label": "Variance / 2"
+						},
+						{
+							"answer": "\\sqrt{ {{eval:(x1-E)^2+(x2-E)^2+(x3-E)^2}} }",
+							"message": "Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))², puis σ(X) = √V(X).",
+							"label": "Sans les probabilités"
+						}
+					]
 				}
 			],
 			"statement": "La loi de probabilité d'une variable aléatoire $X$ est donnée par le tableau suivant.\n\n| $x_k$ | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ |\n|---|---|---|---|\n| $P(X=x_k)$ | ${{eval:a/6}}$ | ${{eval:b/6}}$ | ${{eval:c/6}}$ |\n\nCalcule l'écart-type $\\sigma(X)$. Donne sa valeur exacte sous la forme $\\sqrt{a}$, où $a$ est un entier.\n\n$\\sigma(X)=?$",
@@ -208,7 +247,29 @@
 		{
 			"blanks": [
 				{
-					"expectedAnswer": "\\frac{\\sqrt{ {{N}} }}{ {{B}} }"
+					"expectedAnswer": "\\frac{\\sqrt{ {{N}} }}{ {{B}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/D}}",
+							"message": "Tu as donné la variance : l'écart-type est sa racine carrée.",
+							"label": "Variance"
+						},
+						{
+							"answer": "{{eval:N/(2*D)}}",
+							"message": "Prendre la racine carrée, ce n'est pas diviser par 2 : σ(X) = √V(X).",
+							"label": "Variance / 2"
+						},
+						{
+							"answer": "\\frac{\\sqrt{ {{N}} }}{ {{D}} }",
+							"message": "La racine d'un quotient porte sur le numérateur et sur le dénominateur.",
+							"label": "Racine du numérateur seul"
+						},
+						{
+							"answer": "\\sqrt{ {{eval:Q/6}} }",
+							"message": "V(X) = E(X²) − E(X)² : retranche le carré de l'espérance avant de prendre la racine.",
+							"label": "E(X²) sans retrancher E(X)²"
+						}
+					]
 				}
 			],
 			"statement": "La loi de probabilité d'une variable aléatoire $X$ est donnée par le tableau suivant.\n\n| $x_k$ | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ |\n|---|---|---|---|\n| $P(X=x_k)$ | ${{eval:a/6}}$ | ${{eval:b/6}}$ | ${{eval:c/6}}$ |\n\nCalcule l'écart-type $\\sigma(X)$. Donne sa valeur exacte sous la forme $\\dfrac{\\sqrt{a}}{b}$, où $a$ et $b$ sont des entiers et $a$ est le plus petit possible.\n\n$\\sigma(X)=?$",
@@ -478,6 +539,193 @@
 			},
 			"description": "v2 : √20/6 non simplifiée",
 			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la variance : l'écart-type est sa racine carrée.",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-2",
+				"d1": "1",
+				"d2": "2",
+				"a": "1",
+				"b": "2",
+				"c": "1"
+			},
+			"answers": ["\\frac{19}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variance : l'écart-type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : Prendre la racine carrée, ce n'est pas diviser par 2 : σ(X) = √V(X).",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-2",
+				"d1": "1",
+				"d2": "2",
+				"a": "1",
+				"b": "2",
+				"c": "1"
+			},
+			"answers": ["\\frac{19}{32}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre la racine carrée, ce n'est pas diviser par 2 : σ(X) = √V(X)."
+			}
+		},
+		{
+			"description": "Erreur prévue : La racine d'un quotient porte sur le numérateur et sur le dénominateur.",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-2",
+				"d1": "1",
+				"d2": "2",
+				"a": "1",
+				"b": "2",
+				"c": "1"
+			},
+			"answers": ["\\frac{\\sqrt{ 19 }}{ 16 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine d'un quotient porte sur le numérateur et sur le dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : V(X) = E(X²) − E(X)² : retranche le carré de l'espérance avant de prendre la racine.",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-2",
+				"d1": "1",
+				"d2": "2",
+				"a": "1",
+				"b": "2",
+				"c": "1"
+			},
+			"answers": ["\\sqrt{ \\frac{7}{4} }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "V(X) = E(X²) − E(X)² : retranche le carré de l'espérance avant de prendre la racine."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la variance : l'écart-type est sa racine carrée.",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-2",
+				"d1": "2",
+				"d2": "3",
+				"a": "3",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variance : l'écart-type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : Prendre la racine carrée, ce n'est pas diviser par 2 : σ(X) = √V(X).",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-2",
+				"d1": "2",
+				"d2": "3",
+				"a": "3",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre la racine carrée, ce n'est pas diviser par 2 : σ(X) = √V(X)."
+			}
+		},
+		{
+			"description": "Erreur prévue : Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))², puis σ(X) = √V(X).",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-2",
+				"d1": "2",
+				"d2": "3",
+				"a": "3",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["\\sqrt{ 13 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque carré d'écart se multiplie par sa probabilité : V(X) est la somme des pₖ (xₖ − E(X))², puis σ(X) = √V(X)."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as donné la variance : l'écart-type est sa racine carrée.",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-2",
+				"d1": "1",
+				"d2": "1",
+				"a": "1",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["\\frac{5}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la variance : l'écart-type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : Prendre la racine carrée, ce n'est pas diviser par 2 : σ(X) = √V(X).",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-2",
+				"d1": "1",
+				"d2": "1",
+				"a": "1",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["\\frac{5}{18}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre la racine carrée, ce n'est pas diviser par 2 : σ(X) = √V(X)."
+			}
+		},
+		{
+			"description": "Erreur prévue : La racine d'un quotient porte sur le numérateur et sur le dénominateur.",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-2",
+				"d1": "1",
+				"d2": "1",
+				"a": "1",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["\\frac{\\sqrt{ 5 }}{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine d'un quotient porte sur le numérateur et sur le dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : V(X) = E(X²) − E(X)² : retranche le carré de l'espérance avant de prendre la racine.",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-2",
+				"d1": "1",
+				"d2": "1",
+				"a": "1",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["\\sqrt{ 1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "V(X) = E(X²) − E(X)² : retranche le carré de l'espérance avant de prendre la racine."
+			}
 		}
 	]
 }
