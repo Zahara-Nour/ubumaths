@@ -1,0 +1,265 @@
+{
+	"id": "9293eb9a-8b9a-43c1-b6bf-d2f71134dd44",
+	"title": "Calculer une fraction d'une quantité",
+	"description": "Dans les $2$ sens",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9"
+			},
+			{
+				"name": "c",
+				"expression": "2..9!cd(b)"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b*c}}",
+							"message": "Tu as multiplié par le numérateur sans diviser par le dénominateur.",
+							"label": "Dénominateur oublié"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Tu as seulement divisé par le dénominateur : il faut encore multiplier le résultat par le numérateur.",
+							"label": "Numérateur oublié"
+						},
+						{
+							"answer": "{{eval:a*c}}",
+							"message": "Tu as recopié le nombre entier : il faut encore le multiplier par la fraction.",
+							"label": "Entier recopié"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "({{b}}/{{c}})*{{eval:a*c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\t\t\t\t\t\t\t\t\\begin{align} \t\t\t\t\t\t\t\t\\dfrac{\\textcolor{{{color:primary.0}}}{{{b}}}}{\\textcolor{{{color:primary.1}}}{{{c}}}} \\times {{eval:a*c}} \t\t\t\t\t\t\t\t&= {{eval:a*c}}\\textcolor{{{color:primary.1}}}{\\div {{c}}} \\textcolor{{{color:primary.0}}}{\\times {{b}}} \\\\ \t\t\t\t\t\t\t\t&= {{a}} \\textcolor{{{color:primary.0}}}{\\times {{b}}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}}  \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b*c}}",
+							"message": "Tu as multiplié par le numérateur sans diviser par le dénominateur.",
+							"label": "Dénominateur oublié"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Tu as seulement divisé par le dénominateur : il faut encore multiplier le résultat par le numérateur.",
+							"label": "Numérateur oublié"
+						},
+						{
+							"answer": "{{eval:a*c}}",
+							"message": "Tu as recopié le nombre entier : il faut encore le multiplier par la fraction.",
+							"label": "Entier recopié"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{eval:a*c}}*({{b}}/{{c}})"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\t\t\t\t\t\t\t\t\\begin{align} {{eval:a*c}} \\times \\dfrac{\\textcolor{{{color:primary.0}}}{{{b}}}}{\\textcolor{{{color:primary.1}}}{{{c}}}}  \t\t\t\t\t\t\t\t&= {{eval:a*c}}\\textcolor{{{color:primary.1}}}{\\div {{c}}} \\textcolor{{{color:primary.0}}}{\\times {{b}}} \\\\ \t\t\t\t\t\t\t\t&= {{a}} \\textcolor{{{color:primary.0}}}{\\times {{b}}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}}  \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"c": "5"
+			},
+			"description": "v1 bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["81"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "9",
+				"c": "8"
+			},
+			"description": "v1 bornes hautes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{240}{5}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"c": "5"
+			},
+			"description": "v1 fraction non simplifiée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["240"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"c": "5"
+			},
+			"description": "v1 oubli de diviser",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["63"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "4"
+			},
+			"description": "v2 bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7\\times9"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "4"
+			},
+			"description": "v2 calcul non terminé",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par le numérateur sans diviser par le dénominateur.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"c": "5"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le numérateur sans diviser par le dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as seulement divisé par le dénominateur : il faut encore multiplier le résultat par le numérateur.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"c": "5"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as seulement divisé par le dénominateur : il faut encore multiplier le résultat par le numérateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre entier : il faut encore le multiplier par la fraction.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "6",
+				"c": "5"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre entier : il faut encore le multiplier par la fraction."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par le numérateur sans diviser par le dénominateur.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "4"
+			},
+			"answers": ["252"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le numérateur sans diviser par le dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as seulement divisé par le dénominateur : il faut encore multiplier le résultat par le numérateur.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as seulement divisé par le dénominateur : il faut encore multiplier le résultat par le numérateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre entier : il faut encore le multiplier par la fraction.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "4"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre entier : il faut encore le multiplier par la fraction."
+			}
+		}
+	]
+}
