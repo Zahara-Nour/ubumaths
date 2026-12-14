@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR B en cours._
+_Mis à jour le 2026-12-14, après #4092._
 
-- **État** : PR B (`pnpm doc:captures`) écrite, testée, vue à l'écran (2 captures du carnet,
-  prof et élève). · **Prochaine action** : ouvrir la PR B, la merger ; puis lots d'écriture, prof
-  d'abord (classes, évaluations, cahier, cours, fiches), captures comprises. · **En attente de
-  David** : accord pour supprimer `docs/systeme/images/essai-zone.webp` (image d'essai non suivie
-  du worktree). · **Pièges** : la base locale a des classes aux noms non fictifs → photographier
-  « Seconde Locale » seulement, regarder chaque image ; « En clair » vérifié contre le code.
-  · **Worktree / branche** : `ubumaths-wt-doc-en-clair-captures`, `feat/doc-en-clair-captures`.
+- **État** : PR A (#4081) et PR B (#4092, `pnpm doc:captures`) mergées ; « En clair » du carnet
+  validé par David, avec 2 captures (prof, élève). · **Prochaine action** : lots d'écriture, prof
+  d'abord (classes, évaluations, cahier, cours, fiches) : « En clair » confronté au code + captures
+  (`docs/pratiques/captures-de-la-doc.md`). · **En attente de David** : accord pour supprimer
+  `docs/systeme/images/essai-zone.webp` (image d'essai non suivie) puis retirer le worktree
+  `ubumaths-wt-doc-en-clair-captures` et sa branche. · **Pièges** : la base locale a des classes aux
+  noms non fictifs → ne photographier que « Seconde Locale », regarder chaque image ; pages du
+  parent plus tard. · **Worktree / branche** : `ubumaths-wt-doc-en-clair-captures` (à retirer).
 
 ## Demande de David (2026-12-14)
 
