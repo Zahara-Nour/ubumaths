@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, après #4099 : chantier clos._
 
-- **État** : relecture validée par David (« je valide ») ; fichier des 24 séries (134 questions) généré, commité et
-  poussé sur `feat/series-tcomp-integration-fichier` ; simulation prod : seuls refus = les 11 brouillons ; essai local
-  vert (24 enregistrées, relance sans écriture, page du prof vue) · **Prochaine action** : après publication des 11,
-  resimuler, puis `--publier` du fichier (David), vérification en prod, PR · **En attente de David** :
-  `publier-lot --publier` des 11 · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0
-  publication) · **Worktree / branche** : `../ubumaths-wt-series-tcomp-integration-fichier`,
-  `feat/series-tcomp-integration-fichier`.
+- **État** : clos. 24 séries (23 + Préparation, 134 questions) écrites en prod par David, 24 rattachées au modèle
+  (vérifié), fichier `scripts/series/chapitres/T_COMP-integration.json` sur `main` (#4099) ; 11 modèles neufs publiés,
+  erreurs prévues de 21 publiés (#4094) · **Prochaine action** : aucune (chapitre suivant : `/series-chapitre T_COMP`)
+  · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0
+  publication) · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -45,7 +43,7 @@ Aucun Cours d'intégrale (sauf deux de valeur moyenne), aucune Méthode, aucun p
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
 
-Données : [`questions/series-tcomp-integration-composition.py`](questions/series-tcomp-integration-composition.py).
+Données : [`questions/series-tcomp-integration-composition.py`](../../wip/questions/series-tcomp-integration-composition.py).
 Page à cocher, une fiche par modèle publié retenu, dans l'ordre des séries :
 https://claude.ai/artifact/Q8ALFUf4NWsdcEVwtMkJXr (capacité `db`).
 
@@ -176,3 +174,5 @@ migration de rangement (11 modèles), relecture dans `/dev/modeles`, publication
 - 2026-12-14 : brouillons créés en prod et erreurs des 21 publiés écrites (David) ; #4094 mergée ; `db:migrate` demandé.
 - 2026-12-14 : `db:migrate` (David), 11 brouillons rangés vérifiés en prod ; relecture demandée.
 - 2026-12-14 : relecture validée (David) ; fichier des séries généré, essai local vert ; publication des 11 demandée.
+- 2026-12-14 : publication des 11 (David) ; `--publier` du fichier (David), 24 séries vérifiées en prod ; #4099
+  mergée ; chapitre 9 coché dans le journal d'année ; chantier clos et archivé.

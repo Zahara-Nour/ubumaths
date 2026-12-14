@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après le lot « classes »._
+_Mis à jour le 2026-12-14, après #4097._
 
-- **État** : PR A (#4081) et B (#4092) mergées ; « En clair » écrits : carnet (2 captures),
-  `comptes-classes-ecoles` (sans capture). · **Prochaine action** : lots suivants du prof
-  (évaluations, cahier, cours, fiches) : « En clair » confronté au code + captures
-  (`docs/pratiques/captures-de-la-doc.md`). · **En attente de David** : comment photographier
-  « Mes Bataillons » (§ Lot classes). · **Pièges** : la base locale a des classes aux noms non
-  fictifs, et « Mes Bataillons » ouvre la première par ordre alphabétique, barre d'onglets visible
-  → aucune capture de cette page en l'état ; regarder chaque image ; pages du parent plus tard. ·
-  **Worktree / branche** : aucun.
+- **État** : « En clair » écrits et illustrés : carnet (2 captures), `comptes-classes-ecoles`
+  (1 capture ; #4097 : `?classe=<id>` ouvre un onglet de « Mes Bataillons »). · **Prochaine
+  action** : lot « évaluations » (`systeme/evaluations.md`), puis cahier, cours, fiches : « En
+  clair » confronté au code + captures (`docs/pratiques/captures-de-la-doc.md`). · **En attente de
+  David** : rien. · **Pièges** : classes locales aux noms non fictifs → viser la Seconde Locale
+  (`?classe=44444444-…`), jamais une liste de classes ; une `zone=` plus haute que l'écran est
+  coupée ; regarder chaque image ; pages du parent plus tard. · **Worktree / branche** : aucun
+  (créer un worktree pour les captures).
 
 ## Demande de David (2026-12-14)
 
@@ -279,3 +279,8 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   `?classe=<id>` pour ouvrir un onglet, et la capture vise la Seconde Locale avec une `zone=` qui
   exclut la barre ; (b) renommer en local les classes non fictives (base locale seulement) ; (c) pas
   d'image pour cette doc.
+- **Réponse de David (2026-12-14)** : « je suis tes recos » → (a). Fait : `initialClassTab`
+  (`?classe=<id>`, sinon la première classe ; testé), capture de l'en-tête de la Seconde Locale
+  (8 Ko, regardée : aucune autre classe, compte fictif). Un premier essai sur l'onglet entier était
+  coupé en bas (le tableau de bord défile dans un cadre de la hauteur de l'écran) : limite écrite
+  dans `captures-de-la-doc.md`. Revue : aucune (correctif d'UI < 30 lignes sans logique).

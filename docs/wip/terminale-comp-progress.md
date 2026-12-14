@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4079 (séries des primitives et équations différentielles)._
+_Mis à jour le 2026-12-14, après #4099 (séries de l'intégration)._
 
-- **État** : chapitres 1 à 8 faits (8 : Primitives et équations différentielles, 22 séries,
-  `T_COMP-equa-diff.json`, 14 modèles neufs) · **Prochaine action** : `/series-chapitre T_COMP` → chapitre 9,
-  Intégration (`series-tcomp-integration`) · **En attente de David** : rien · **Pièges en cours** : modèles en
-  `draft`, sans chapitre de classe lié : les séries rattachées ne seront publiées nulle part tant qu'une classe
-  n'est pas liée · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : chapitres 1 à 9 faits (9 : Intégration, 24 séries, `T_COMP-integration.json`, 11 modèles neufs) ·
+  **Prochaine action** : `/series-chapitre T_COMP` → chapitre 10, Lois à densité (`series-tcomp-densite`) · **En
+  attente de David** : rien · **Pièges en cours** : modèles en `draft`, sans chapitre de classe lié : les séries
+  rattachées ne seront publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** : aucun
+  (journal sur `main`).
 
 ---
 
@@ -109,7 +109,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 | 6   | Convexité                        | ✅ 10 séries, `T_COMP-convexite.json`           | `series-tcomp-convexite`   |
 | 7   | Loi géométrique                  | ✅ 13 séries (#4069), `T_COMP-geometrique.json` | `series-tcomp-geometrique` |
 | 8   | Primitives et équa. diff.        | ✅ 22 séries (#4079), `T_COMP-equa-diff.json`   | `series-tcomp-equa-diff`   |
-| 9   | Intégration                      | à faire                                         | `series-tcomp-integration` |
+| 9   | Intégration                      | ✅ 24 séries (#4099), `T_COMP-integration.json` | `series-tcomp-integration` |
 | 10  | Lois à densité                   | à faire                                         | `series-tcomp-densite`     |
 
 ## Répartition des points du programme entre les chapitres (validée par David le 2026-12-12)
@@ -147,6 +147,7 @@ Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore inc
 | 6. Convexité                 | 1 série de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-14) : « Sécantes, tangentes et variations (rappels de 1re) » — pente d'une sécante, nombre dérivé et pente de la tangente, équation de la tangente (cours puis calcul), signe de f′ et variations, lire f′(a) sur un graphique, variations lues sur la courbe de f′ (9 questions, Cours en tête) | Rien d'incomplet en 1re spé pour ce chapitre                                                                                                                     |
 | 7. Loi géométrique           | 1 série de modèles de 2de et de 1re spé (`niveauxPreparation: ["2", "1_SPE"]`, validée par David le 2026-12-14) : « Probabilités conditionnelles et épreuves répétées (rappels) » — définition de P_A(B), vrai ou faux, formule du produit, chemin d'épreuves indépendantes, « n − 1 échecs puis un succès », « au moins un succès » (9 questions)                                            | Rien d'incomplet en 2de ni en 1re spé pour ce chapitre                                                                                                           |
 | 8. Primitives et équa. diff. | 1 série de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-14) : « Dériver pour reconnaître une primitive (rappels de 1re) » — dérivées usuelles, de exp et de e^(at) (cartes en tête), dériver un polynôme, e^(ax+b), a e^(kx) + b, fonction de dérivée nulle constante (10 questions)                                                                     | Rien d'incomplet en 1re spé pour ce chapitre                                                                                                                     |
+| 9. Intégration               | 1 série de modèles de 5e et de 1re spé (`niveauxPreparation: ["5", "1_SPE"]`, validée par David le 2026-12-14) : « Aires des figures usuelles (rappels) » — aire d'un triangle rectangle, d'un triangle, figures composées en ajoutant et en retranchant (5e), Monte-Carlo de l'aire sous la parabole (1re spé) (10 questions)                                                                | Aucun modèle publié d'aire du trapèze au collège : l'ajouter en tête quand il existera                                                                           |
 
 **2026-12-13 : la 1re spé est complète** (séries des 8 chapitres faites, journal `premiere-spe-progress.md`). Relu
 d'après la nouvelle étape de `/series-chapitre` § 6 :

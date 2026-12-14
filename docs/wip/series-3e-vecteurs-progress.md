@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition proposés._
+_Mis à jour le 2026-12-14, phase 0 du lot proposée._
 
-- **État** : découpage et composition proposés (validations 1 et 2 réunies), page publiée · **Prochaine action** :
-  phase 0 du lot (19 modèles neufs, 2 publiés à compléter) après la réponse de David · **En attente de David** :
-  les 5 questions de « Découpage et composition » · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : découpage et composition validés (« oui » aux 5 questions) ; phase 0 du lot proposée · **Prochaine
+  action** : après la validation, worktree `../ubumaths-wt-series-3e-vecteurs` (branche `feat/series-3e-vecteurs`),
+  générateur `docs/wip/questions/series-3e-vecteurs.py`, lot, simulation, essai local · **En attente de David** :
+  validation de la phase 0 · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -73,3 +74,106 @@ Chasles), 3 Problèmes (pavage, courant, deux déplacements). Préparation : « 
    Recommandation : oui.
 
 ### Réponse de David
+
+« oui » (2026-12-14) : les 5 recommandations sont retenues.
+
+## Lot des modèles : phase 0 (proposée le 2026-12-14)
+
+19 modèles neufs, en brouillon, `grades: ['3']`, un point de 3e par modèle, titres vérifiés libres en prod. Cartes =
+modèles à part (`courseCard`, non évaluables) ; vrai/faux et Méthodes = choix **simple**, sans construction ni calcul (le
+piège de chaque option va dans la correction : une case à choix ne porte pas d'erreur prévue) ; cases à écriture =
+nombre (coordonnée, distance, nombre de carreaux), **3 erreurs prévues par case**, avec leur message ; tirages tels
+qu'aucune erreur ne coïncide avec la bonne réponse (conditions vérifiées par script sur les tirages). Chaque variation
+a un coup de pouce. Figures : bloc `figure` (quadrillage `grille: 1`, repère `axes: oui`, `vecteur`, `polygone`,
+segments du pavage), outils existants, aucun outil neuf. Question d'accès : personne ne lit rien de neuf (brouillons,
+visibles des seuls admin et prof). Rangement = nœud du point : 3-024 → « Translations » (P1 → « frises et pavages »,
+sous Translations) ; 3-025 → « égalité de vecteurs » ; 3-026, 3-027 → « somme et relation de Chasles ».
+
+**A. Translation** (3-024)
+
+1. C1 « Cours : la translation et le parallélogramme », carte : la translation qui transforme A en B transforme M en
+   M' tel que ABM'M est un parallélogramme (aplati si M est sur (AB)) ; chaque point glisse dans la même direction, le
+   même sens, de la même longueur que de A à B ; elle conserve longueurs, angles, aires, parallélisme. Figure : A, B, M,
+   M' et le parallélogramme.
+2. C2 « Cours : translation, vrai ou faux », 4 var. : M' image de M ⇒ ABM'M parallélogramme (vrai) ; ⇒ ABMM'
+   parallélogramme (faux : ordre des sommets) ; la translation qui transforme A en B transforme B en A (faux : c'est la
+   translation qui transforme B en A) ; deux points et leurs images : même distance (vrai).
+3. M1 « Méthode : translation, quelle démarche ? », choix simple, 3 var. : au quadrillage, placer l'image de M → appliquer
+   à M le déplacement de A vers B compté en carreaux (pièges : de B vers A ; symétrique de M par rapport à B ; placer M'
+   sur (AB)) ; sans quadrillage → construire M' tel que ABM'M soit un parallélogramme (pièges : ABMM' ; M' milieu de
+   [MB] ; M' sur la droite (AB)) ; démontrer que ABDC est un parallélogramme → montrer que D est l'image de C par la
+   translation qui transforme A en B (pièges : AB = CD seulement ; (AB) // (CD) seulement ; ABC rectangle).
+4. A1 « Image d'un point par une translation dans un repère », deux cases (abscisse, ordonnée de M'), 2 var. (repère
+   `axes: oui`, A, B, M lus aux nœuds ; v0 coordonnées de 0 à 8, v1 de −6 à 6). Erreurs, chaque case : x_M − (x_B − x_A)
+   (« le déplacement est pris de B vers A ») ; x_M + x_B (« on ajoute les coordonnées de B au lieu du déplacement de A vers
+   B ») ; x_B − x_A (« c'est le déplacement, pas le point d'arrivée »). Idem en y.
+5. P1 « Problème : translations dans un pavage », choix simple (pièces numérotées), 2 var. : pavage de triangles
+   équilatéraux (six forment un hexagone, dit en correction) : image du triangle k par la translation qui transforme A en
+   B (pièges : le triangle retourné voisin, le déplacement inversé) ; pavage de parallélogrammes : image du motif k
+   (pièges : déplacement inversé, une case de trop). Rangé sous « frises et pavages ».
+6. P2 « Problème : un courant qui déplace les bateaux », deux cases (coordonnées d'arrivée), 2 var. : carte quadrillée
+   repérée ; « un courant déplace tous les bateaux de la même façon : le bateau parti de A arrive en B ; où arrive le
+   bateau parti de M ? » ; v1 : un tapis roulant d'aéroport sur un plan, valise partie de M. Erreurs : x_M − (x_B − x_A)
+   (déplacement inversé) ; x_B (« le bateau ne rejoint pas B : il fait le même déplacement ») ; x_M + x_B.
+
+**B. Vecteurs égaux, opposés, nul** (3-025)
+
+7. C3 « Cours : vecteur, vecteurs égaux et opposés », carte : la translation qui transforme A en B est la translation de
+   vecteur AB ; direction, sens, longueur ; AB = CD ⇔ ABDC parallélogramme (ordre des sommets) ; vecteur nul AA = 0 ;
+   opposé de AB : BA. Figure : parallélogramme ABDC et les deux flèches.
+8. C4 « Cours : vecteurs égaux et opposés, vrai ou faux », 5 var. : AB = BA (faux) ; ABDC parallélogramme ⇒ AB = CD
+   (vrai) ; AB = CD ⇒ ABCD parallélogramme (faux : c'est ABDC) ; AB = CD (vecteurs) ⇒ AB = CD (longueurs) (vrai) ;
+   l'opposé de AB est BA (vrai).
+9. M2 « Méthode : démontrer avec des vecteurs égaux », choix simple, 2 var. : démontrer AB = DC (vecteurs) → montrer que
+   ABCD est un parallélogramme (pièges : AB = DC en longueurs ; (AB) // (DC) ; ABDC parallélogramme) ; démontrer que I est
+   le milieu de [AB] → AI = IB (pièges : AI = BI ; AI + IB = AB ; IA = IB en longueurs seulement).
+10. A2 « Placer un point défini par une égalité de vecteurs », deux cases (coordonnées de D), 2 var. (repère, A, B, C aux
+    nœuds) : D tel que AB = CD (D = C + B − A) ; D tel que AB = DC (D = C − B + A). Erreurs v0 : x_C − (x_B − x_A)
+    (« l'ordre des lettres : AB = CD, D est l'extrémité ») ; x_C + x_B ; x_B − x_A. Erreurs v1 : x_C + (x_B − x_A)
+    (« AB = DC : D est l'origine ») ; x_C + x_B ; x_A − x_B.
+
+**C. Somme de deux vecteurs** (3-026)
+
+11. C5 « Cours : somme de deux vecteurs et translations », carte : la translation de vecteur u puis celle de vecteur v =
+    la translation de vecteur u + v ; v placé au bout de u ; même origine : diagonale du parallélogramme ; la longueur de
+    u + v n'est pas la somme des longueurs. Figure : u, v bout à bout et u + v.
+12. C6 « Cours : somme de deux vecteurs et translations, vrai ou faux », 3 var. : deux translations à la suite = une seule
+    translation (vrai) ; longueur de u + v = somme des longueurs (faux) ; u + v = v + u (vrai).
+13. M3 « Méthode : construire la somme de deux vecteurs », choix simple, 2 var. : construire u + v → placer l'origine de v
+    à l'extrémité de u (pièges : ajouter les longueurs sur une droite ; relier les extrémités de u et v tracés du même
+    point ; prendre le milieu) ; même origine A → parallélogramme sur u et v, u + v = diagonale issue de A (pièges :
+    l'autre diagonale ; un côté ; le milieu de la diagonale).
+14. A3 « Image d'un point par deux translations à la suite », deux cases (coordonnées), 2 var. (repère ; u et v dessinés
+    à part sur le quadrillage, M aux nœuds ; v0 déplacements vers la droite et le haut, v1 dont un vers la gauche ou le
+    bas). Erreurs, chaque case : x_M + u_x (« v est oublié ») ; x_M + u_x − v_x (« v est retranché ») ; x_M + v_x.
+15. P3 « Problème : deux déplacements à la suite », une case, 2 var. : un bateau fait a km vers l'est puis b km vers le
+    nord, distance au port (triplets 3-4-5, 6-8-10, 5-12-13, 8-15-17, 9-12-15) ; erreurs : a + b (« les longueurs ne
+    s'ajoutent pas : Pythagore »), b − a, a² + b² (racine oubliée). Un robot sur un quadrillage fait a carreaux vers la
+    droite et b vers le haut, puis c vers la droite et d vers le haut (c, d parfois négatifs, dits « vers la gauche »,
+    « vers le bas ») ; « de combien de carreaux vers la droite est le déplacement unique ? » (a + c > 0) ; erreurs : a − c,
+    a, c.
+
+**D. Relation de Chasles** (3-027)
+
+16. C7 « Cours : la relation de Chasles », carte : AB + BC = AC ; l'extrémité du premier est l'origine du second ;
+    AB + BA = 0 ; changer l'ordre : BC + AB = AC ; passer par un point : AC = AM + MC.
+17. C8 « Cours : relation de Chasles, vrai ou faux », 4 var. : AB + BC = AC (vrai) ; AB + AC = BC (faux) ; AB + BA = 0
+    (vrai) ; AB + BC = AC donc les longueurs vérifient AB + BC = AC (faux, sauf si B est sur [AC]).
+18. M4 « Méthode : relation de Chasles, quelle écriture ? », choix simple, 2 var. : simplifier BC + AB → changer l'ordre :
+    AB + BC (pièges : on ne peut pas ; écrire BA + BC ; AB + CB) ; écrire AC en passant par M → AM + MC (pièges :
+    AM + CM ; MA + MC ; AC + CM).
+19. A4 « Compléter une relation de Chasles », choix simple de la lettre, 3 var., lettres tirées : AM + M… = AC ;
+    …B + BC = AC ; AB + BC + C… = AD (pièges : la lettre déjà écrite, l'origine au lieu de l'extrémité).
+
+**E. Modèles publiés à compléter** (erreurs prévues seulement, `export-question-templates.ts` puis
+`update-published-questions.ts` lancé par David ; numéros depuis 0) :
+
+- `e7ef2835` v2 (angle conservé) : 180 − α (« le supplémentaire : la translation conserve l'angle lui-même »), 90 − α
+  (α < 90), 90 ; v3 (aire conservée) : 2 × aire (« la translation ne double pas l'aire »), aire / 2, aire + AD si la
+  figure la donne, sinon deux erreurs seulement (raison au journal).
+- `95bea43b` v1 (AO = AC / 2, Préparation) : AC (« les diagonales se coupent en leur milieu »), BD / 2 (« l'autre
+  diagonale »), BD.
+
+Ensuite : simulation `create-questions`, `question:specs` (fichier par fichier, codes de sortie lus), essai en base
+locale, aperçu (`pnpm voir --petit`), brouillons créés en prod par David, migration de rangement (nœud + tag), relecture
+dans `/dev/modeles`, publication par David ; puis le fichier des séries.
