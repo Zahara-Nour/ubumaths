@@ -6,8 +6,10 @@
 	"grade": "T_COMP",
 	"niveauxAcceptes": [],
 	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "caa5f91c-16fc-4876-ba96-4dd5b82ad89c",
 			"title": "Term Comp · Notion de primitive · Cours",
 			"series_type": "course",
 			"notion": "primitives : notion",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "bc943f83-324b-4cd5-b7b8-3bdd4774f06c",
 			"title": "Term Comp · Notion de primitive · Applications",
 			"series_type": "applications",
 			"notion": "primitives : notion",
@@ -54,6 +57,7 @@
 			]
 		},
 		{
+			"id": "03d3b61e-77cd-4ef3-a32e-c9a6ee9dfe1d",
 			"title": "Term Comp · Notion de primitive · Démonstrations",
 			"series_type": "proofs",
 			"notion": "primitives : notion",
@@ -71,6 +75,7 @@
 			]
 		},
 		{
+			"id": "ba1104e9-981b-48cd-9497-d152e8e185a9",
 			"title": "Term Comp · Primitives des fonctions de référence · Cours",
 			"series_type": "course",
 			"notion": "primitives des fonctions de référence",
@@ -106,6 +111,7 @@
 			]
 		},
 		{
+			"id": "ef18cc71-e898-4c0a-a647-ac933ea1736a",
 			"title": "Term Comp · Primitives des fonctions de référence · Applications",
 			"series_type": "applications",
 			"notion": "primitives des fonctions de référence",
@@ -131,6 +137,7 @@
 			]
 		},
 		{
+			"id": "d3f68527-a8ba-4fe7-913a-73772b6c5a87",
 			"title": "Term Comp · Formes 2uu′, u′eᵘ, u′/u · Cours",
 			"series_type": "course",
 			"notion": "forme (v′∘u)×u′",
@@ -148,6 +155,7 @@
 			]
 		},
 		{
+			"id": "5779eb26-cd05-4f47-8180-ed2eab88abb1",
 			"title": "Term Comp · Formes 2uu′, u′eᵘ, u′/u · Méthodes",
 			"series_type": "methods",
 			"notion": "forme (v′∘u)×u′",
@@ -165,6 +173,7 @@
 			]
 		},
 		{
+			"id": "6e8ff3c8-046b-47ea-bccd-6acc6c7f4afc",
 			"title": "Term Comp · Formes 2uu′, u′eᵘ, u′/u · Applications",
 			"series_type": "applications",
 			"notion": "forme (v′∘u)×u′",
@@ -214,6 +223,7 @@
 			]
 		},
 		{
+			"id": "39b2b6c9-3f60-4be7-8531-fa8f8c57878a",
 			"title": "Term Comp · Primitives · Bilan",
 			"series_type": "review",
 			"notion": "y′ = f",
@@ -319,6 +329,7 @@
 			]
 		},
 		{
+			"id": "e0add69f-d351-49db-ad3e-76bc5580aed2",
 			"title": "Term Comp · Notion de solution · Cours",
 			"series_type": "course",
 			"notion": "notion de solution",
@@ -342,6 +353,7 @@
 			]
 		},
 		{
+			"id": "60121190-a27b-4574-8048-d0a80fcbf38f",
 			"title": "Term Comp · Notion de solution · Applications",
 			"series_type": "applications",
 			"notion": "notion de solution",
@@ -365,6 +377,7 @@
 			]
 		},
 		{
+			"id": "b7ee4894-47d8-4e55-8aa5-ee6b62a36025",
 			"title": "Term Comp · y′ = ay · Cours",
 			"series_type": "course",
 			"notion": "y′ = ay",
@@ -388,6 +401,7 @@
 			]
 		},
 		{
+			"id": "bb9f4440-419f-41c7-b832-8437d8df5d0d",
 			"title": "Term Comp · y′ = ay · Applications",
 			"series_type": "applications",
 			"notion": "y′ = ay",
@@ -406,6 +420,7 @@
 			]
 		},
 		{
+			"id": "0ba9880d-d7f5-4549-8f14-b7a082ddad55",
 			"title": "Term Comp · y′ = ay · Démonstrations",
 			"series_type": "proofs",
 			"notion": "y′ = ay",
@@ -423,6 +438,7 @@
 			]
 		},
 		{
+			"id": "973c7c14-90bf-43a3-8b27-dfe812584a7a",
 			"title": "Term Comp · y′ = ay + b · Cours",
 			"series_type": "course",
 			"notion": "y′ = ay + b",
@@ -446,6 +462,7 @@
 			]
 		},
 		{
+			"id": "f8c1e5fa-7f82-4907-8dd1-1517c642a887",
 			"title": "Term Comp · y′ = ay + b · Méthodes",
 			"series_type": "methods",
 			"notion": "y′ = ay + b",
@@ -469,6 +486,7 @@
 			]
 		},
 		{
+			"id": "aa5d9c19-eab3-41f5-9e0e-865b40a7488e",
 			"title": "Term Comp · y′ = ay + b · Applications",
 			"series_type": "applications",
 			"notion": "y′ = ay + b",
@@ -493,6 +511,7 @@
 			]
 		},
 		{
+			"id": "d979668d-8325-45bf-b6cc-b47f49a06670",
 			"title": "Term Comp · Allure des courbes · Applications",
 			"series_type": "applications",
 			"notion": "allure des courbes",
@@ -516,6 +535,7 @@
 			]
 		},
 		{
+			"id": "20c8b3fa-011b-42cc-a554-954c69754c90",
 			"title": "Term Comp · Méthode d'Euler · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "méthode d'Euler",
@@ -545,6 +565,7 @@
 			]
 		},
 		{
+			"id": "34bd2d78-2601-48f2-b40d-e74cc9c3e63c",
 			"title": "Term Comp · Équations différentielles · Modéliser une évolution · Problèmes",
 			"series_type": "problems",
 			"notion": "Équations différentielles",
@@ -562,6 +583,7 @@
 			]
 		},
 		{
+			"id": "46423192-3053-417a-a643-8aa8ff1bf6d1",
 			"title": "Term Comp · Équations différentielles · Bilan",
 			"series_type": "review",
 			"notion": "Équations différentielles",
@@ -653,6 +675,7 @@
 			]
 		},
 		{
+			"id": "076d13bf-4a17-4c00-bfbb-6522855ba161",
 			"title": "Term Comp · Préparation · Dériver pour reconnaître une primitive (rappels de 1re)",
 			"section": "Préparation",
 			"items": [
