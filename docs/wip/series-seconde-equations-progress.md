@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit, PR ouverte._
+_Mis à jour le 2026-12-14, PR de rangement ouverte._
 
-- **État** : phase 0 du lot validée (« je valide ») ; lot écrit et vérifié (14 neufs, erreurs prévues des 14
-  publiés), PR ouverte · **Prochaine action** : après le merge, worktree de rangement
-  (`ubumaths-wt-series-seconde-equations-rangement`) ; David crée les 14 brouillons en prod et écrit les erreurs
-  prévues des publiés ; puis migration de rangement (14 neufs + 7560468d, 911fab6d) · **En attente de David** :
-  rien avant le merge · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree /
-  branche** : `../ubumaths-wt-series-seconde-equations`, `feat/series-seconde-equations`.
+- **État** : 14 brouillons en prod ; erreurs prévues des 14 publiés écrites (130 en prod, vérifié) ; PR de rangement
+  ouverte (deux migrations, audit sans finding bloquant) · **Prochaine action** : merge, `migration list --linked`
+  (seules 113816 et 113828 en attente), puis `db:migrate` par David ; vérifier le rangement en prod ; relecture des 14
+  brouillons dans `/dev/modeles?noeud=2&statut=draft` · **En attente de David** : `db:migrate` après le merge ·
+  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
+  `../ubumaths-wt-series-seconde-equations-rangement`, `feat/series-seconde-equations-rangement`.
 
 ---
 
@@ -148,3 +148,23 @@ de tous ; seul leur rangement change).
   simulation : 14 cibles, 134 preuves rouges, aucun refus ; seuls `expectedErrors` et des specs changent. 26 erreurs
   retirées pour collision (mesurée sur 1 500 tirages par variation ; liste dans le générateur). Avertissement gardé :
   `834c734f` v4 (équation à quotients), hors des variations retenues dans les séries.
+- 2026-12-14 : #4062 mergée (CI verte). Worktree de rangement ouvert
+  (`ubumaths-wt-series-seconde-equations-rangement`, branche `feat/series-seconde-equations-rangement`), qui reçoit les
+  ids. Écritures en prod, par David :
+
+```bash
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-equations-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-seconde-equations-rangement/scripts/questions/2-series-equations --publier
+pnpm tsx scripts/update-published-questions.ts --lot series-2de-equations --publier
+```
+
+- 2026-12-14 : 14 brouillons créés en prod par David, ids commités. Erreurs prévues écrites par David
+  (`update-published-questions`) : 14/14 modifiés, 130 erreurs en prod (124 du lot + 6 déjà sur `ab668c94` v2, v3).
+- 2026-12-14 : **écart à la phase 0** : `migration-rangement.ts` ne pose sur un modèle déjà rangé qu'un point de son
+  nœud ou de sa notion ; 911fab6d est sur « ax + b = c », 7560468d sur la notion « Équations : premier degré » (points
+  2-429, 2-430 seulement). Décision de David (« je te suis », option 1) : 911fab6d → 2-265 (au lieu de 2-279), sans
+  déplacement ; 7560468d déplacé sous « ax + b = c », 2-265, par migration écrite à la main.
+  Migrations `20261214113816_questions_2de_series_equations_rangement_tags.sql` (outil : 14 neufs + tag de 911fab6d)
+  et `20261214113828_questions_2de_equations_deplacer_ces_nombres_solutions.sql` (à la main, sur le modèle de
+  l'Exponentielle) ; tests verts avec, 13 échecs sans ; `security-auditor` : aucun finding bloquant (non bloquants : garde de
+  911fab6d sans statut ni nœud dans la migration générée, rollback de 113816 sans garde) ; gardes vérifiées contre
+  l'état de la prod.
