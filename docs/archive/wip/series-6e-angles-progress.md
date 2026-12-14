@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, fichier des séries écrit._
+_Mis à jour le 2026-12-14, chantier clos._
 
-- **État** : 14 modèles relus (validé par David) ; fichier des séries `scripts/series/chapitres/6-angles.json` écrit,
-  simulé, essayé en local · **Prochaine action** : après la publication, simulation (0 refus attendu), puis
-  `creer-series-chapitre --publier` par David · **En attente de David** : `publier-lot.ts --publier` (14
-  modèles), puis l'écriture des séries · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
-  `../ubumaths-wt-series-6e-angles-fichier`, `feat/series-6e-angles-fichier`.
+- **État** : clos. 14 modèles neufs publiés, erreurs prévues ajoutées à 2 modèles publiés, 16 séries en prod
+  (15 typées + 1 Préparation), rattachées au modèle « Mesurer une ouverture : les angles » · **Prochaine action** :
+  aucune ; chapitre suivant `/series-chapitre 6` · **En attente de David** : rien · **Pièges en cours** : 0
+  chapitre de classe lié (séries publiées nulle part tant qu'une classe n'est pas liée) · **Worktree / branche** :
+  aucun après le merge.
 
 ---
 
@@ -227,3 +227,8 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues de 2 cases) : oui ? Reco
   (SQL) ; 16 enregistrées, rattachées, publiées ; relance = 0 écriture ; `pnpm voir --compte prof --ordi` :
   Préparation en tête, deux parties, groupes, bilans en fin de partie, tableau du prof, 0 erreur de console.
 - 14 modèles publiés par David (`publier-lot --publier`, statut relu). Simulation : 16 séries prêtes, 0 refus.
+- Écriture des séries lancée par David : 16 enregistrées, 16 rattachées, 0 publication (aucun chapitre lié) ;
+  vérifié en prod : ordre, types, formes, parties, groupes, notions (bilans : « Angles », « médiatrice et
+  bissectrice »), Préparation dans sa section. Ids commités. Journal d'année : ch. 6 coché, ligne « Préparations
+  à revoir » ajoutée ; aucune ligne « À revoir quand » d'un autre niveau ne porte sur les angles. Chantier clos,
+  journal archivé.
