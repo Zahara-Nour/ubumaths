@@ -292,6 +292,9 @@ Pièges propres à ces modèles :
   ce worktree au merge, et la commande ne marche plus si David ne l'a pas encore lancée. Le lot est sur `main` depuis
   la PR du lot : la donner depuis le dépôt principal (`pnpm tsx scripts/update-published-questions.ts --lot …`)
   (Vecteurs 2de, 2026-12-14).
+  Lot **pas encore sur `main`** : le chemin absolu du script ne suffit pas, il lit le dossier du lot en relatif
+  (`ENOENT … 6e-series-…-erreurs/…json`, rien d'écrit) ; donner `cd <worktree> && pnpm tsx scripts/update-published-questions.ts
+  --lot … --publier` (Proportionnalité 6e, 2026-12-14).
 - `pnpm voir` de la page du chapitre côté prof sur iPhone : image coupée à 6000 px, le bas du bloc (bilans) n'y est
   pas ; ajouter `--ordi` pour voir la fin du bloc et le tableau du prof (Vecteurs 2de, 2026-12-14).
 - CI rouge sur des tests d'outillage hors sujet (`pr-merger`, `bilan-machine`, `series-chapitre`) en « Test timed out
