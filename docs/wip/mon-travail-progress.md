@@ -462,3 +462,5 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 6. **Hors de cette PR** : « Donner à des élèves choisis » (aucun écran aujourd'hui) et chapitres (table neuve).
 
 **Questions** (message à David du 2026-12-14) : Q39 « fait » = essai réussi ; Q40 exercice Python privé cité (aucun en prod) ; Q41 « Donner » et chapitres hors de cette PR ; Q42 question d'accès.
+
+**Validé par David (2026-12-14, « je suis tes recos »)** : comportements 1–6 ; Q39 → A, « fait » = un essai réussi, acquis pour de bon (« Mon travail » corrigé de même pour les affectations) ; Q40 → A, exercice privé cité = titre + « Pas encore ouvert par ton professeur », pas de bouton ni de migration ; Q41 → A, « Donner à des élèves choisis » et chapitres hors de la PR ; Q42 → question d'accès validée (personne ne lit rien de neuf ; le prof lit un nombre de plus par ligne).
