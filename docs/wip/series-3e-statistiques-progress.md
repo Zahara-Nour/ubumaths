@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, lot écrit, PR ouverte._
 
-- **État** : découpage et composition validés ; phase 0 du lot proposée · **Prochaine action** : écrire le lot
-  (worktree `series-3e-statistiques`) · **En attente de David** : validation 3 (phase 0 du lot) · **Pièges en cours** :
-  aucun · **Worktree / branche** : aucun.
+- **État** : lot écrit (12 neufs, 8 publiés complétés), PR ouverte · **Prochaine action** : après le merge, création des
+  brouillons et mise à jour des publiés par David (commandes ci-dessous), puis migration de rangement · **En attente de
+  David** : rien avant le merge · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-series-3e-statistiques`, `feat/series-3e-statistiques`.
 
 ---
 
@@ -141,8 +142,32 @@ Une erreur qui peut valoir la bonne réponse pour un tirage est écartée par un
 chapitre 5). Un agent `pedagogy-expert` pour les 8 publiés ; contrôle par script que seuls `expectedErrors` et les
 specs ajoutées changent.
 
+## Lot écrit (2026-12-14)
+
+- Générateurs : [`questions/series-3e-statistiques.py`](questions/series-3e-statistiques.py) → 12 modèles dans
+  `scripts/questions/3-series-statistiques/` ; [`questions/series-3e-statistiques-publies.py`](questions/series-3e-statistiques-publies.py)
+  → les 8 publiés exportés de la prod dans `scripts/questions/3-series-statistiques-publies/` (51 erreurs prévues, 49
+  specs ajoutées ; contrôle contre l'export : seuls `expectedErrors` et `testSpecs` changent), lot
+  `statistiques-erreurs-3` dans `update-published-questions.ts`.
+- `question:specs` : 20 importables ; plus d'avertissement « aucune erreur prévue » sur les variations retenues.
+  Simulation contre la prod : 12 à créer, 0 homonyme ; `update-published-questions --lot statistiques-erreurs-3` :
+  8 cibles prêtes.
+- Base locale : 12 brouillons (copie) ; aperçu admin (`pnpm voir`, iPhone) de P1, P2, C5, C6 : tableau d'effectifs,
+  diagramme en barres, boîtes à moustaches rendus, 0 erreur de console (hors l'avertissement ResizeObserver du
+  navigateur).
+- **Écarts à la phase 0** (publiés) : erreurs écartées quand un tirage peut les rendre justes — le mode (`96992ea8`),
+  la médiane au lieu du quartile (`acaa7317`), la médiane affichée (`5c092e43`), la moyenne (`b2908d52`), la moyenne sans
+  les effectifs (`c2497d96` v0, v1), le cumul décroissant (`6acde723` v0, v1) ; remplacées quand une autre erreur sûre
+  existait (rang (N + 1)/2 ou N/2, milieu de l'axe, somme). Deux erreurs seulement dans plusieurs cases ; une seule pour
+  `4604b429` v2 (le minimum peut valoir 0 : max seul et max + min tombent juste).
+- **Commandes pour David, après le merge** (chemins absolus du worktree, ids écrits sur la branche) :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-statistiques-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-statistiques-rangement/scripts/questions/3-series-statistiques --publier`
+  puis, depuis le dépôt principal à jour : `pnpm tsx scripts/update-published-questions.ts --lot statistiques-erreurs-3 --publier`.
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 6 points relevés, 21 modèles exportés et lus (12 retenus) ; erreurs prévues
   manquantes relevées ; page unique publiée.
 - 2026-12-14 : découpage et composition validés (« oui », trois recommandations) ; phase 0 du lot proposée.
+- 2026-12-14 : phase 0 du lot validée (« oui »). Lot écrit (12 neufs ; 8 publiés complétés par un agent
+  `pedagogy-expert`, contrôle rejoué), essai local, PR ouverte.
