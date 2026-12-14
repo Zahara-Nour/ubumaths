@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot évaluations (PR en cours)._
+_Mis à jour le 2026-12-15, après #4104._
 
-- **État** : « En clair » écrits et illustrés : carnet (2 captures), `comptes-classes-ecoles`
-  (1), `evaluations` (2 : page d'attente « En classe », « Nouveau contrôle » ; PR du lot avec le
-  correctif des dates en français de `doc:captures`). · **Prochaine action** : merger la PR du lot
-  évaluations, puis lot « cahier » (`systeme/cours-et-chapitres.md` ?), cours, fiches. · **En
-  attente de David** : rien. · **Pièges** : classes locales aux noms non fictifs → Seconde Locale
-  (`?classe=44444444-…`), jamais une liste ; une `zone=` plus haute que l'écran est coupée ;
-  regarder chaque image ; la capture « Nouveau contrôle » vise une série locale hors seed
-  (`e56e750e…`, la série du seed ne se crée plus : L196). · **Worktree / branche** :
-  `ubumaths-wt-doc-en-clair-evaluations`, `docs/doc-en-clair-evaluations`.
+- **État** : « En clair » écrits et illustrés : carnet (2 captures), `comptes-classes-ecoles` (1),
+  `evaluations` (2 ; #4104 : `doc:captures` en Chromium complet `fr-FR`, dates en jj/mm/aaaa). ·
+  **Prochaine action** : lot « cahier », puis cours, fiches : « En clair » confronté au code +
+  captures (`docs/pratiques/captures-de-la-doc.md`). · **En attente de David** : rien. ·
+  **Pièges** : classes locales aux noms non fictifs → Seconde Locale (`?classe=44444444-…`),
+  jamais une liste ; une `zone=` plus haute que l'écran est coupée ; regarder chaque image ; la
+  capture « Nouveau contrôle » vise une série locale hors seed (`e56e750e…` ; seed cassé : L196). ·
+  **Worktree / branche** : aucun (en créer un pour les captures).
 
 ## Demande de David (2026-12-14)
 
