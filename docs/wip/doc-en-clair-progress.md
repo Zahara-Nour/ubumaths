@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR A en cours._
+_Mis à jour le 2026-12-14, PR A codée, pas encore ouverte._
 
-- **État** : PR A en cours (worktree `../ubumaths-wt-doc-en-clair`, branche `feat/doc-en-clair-page`) ;
-  comportements écrits ci-dessous (§ PR A). · **Prochaine action** : finir la PR A (tests rouges →
-  code → mesure du poids → PR), puis commit doc sur `main` de l'« En clair » du carnet de liaison et
-  lots d'écriture prof d'abord. · **En attente de David** : rien. · **Pièges** : l'« En clair » se
-  vérifie contre le code ; captures sur la base LOCALE, comptes fictifs, jamais la prod (dépôt
-  public, élèves mineurs). · **Worktree / branche** : `ubumaths-wt-doc-en-clair` /
-  `feat/doc-en-clair-page`.
+- **État** : PR A codée et commitée sur `feat/doc-en-clair-page` (tests verts, check:incremental 0,
+  types:cliquet, lint:fast, docs:check-refs/links OK, rendu vu, poids mesuré : § « PR A — fait »).
+  · **Prochaine action** : relancer la revue `code-reviewer` (Sonnet) sur la branche (celle de la
+  session précédente perdue au `/clear`), corriger, `pnpm docs:check-a-jour --depuis origin/main`,
+  push, PR, `pnpm pr:merger`. Puis l'« En clair » du carnet (exemple plus bas) à confronter au code
+  (vérification à refaire) avant commit sur `main`, puis lots d'écriture prof d'abord.
+  · **En attente de David** : rien. · **Pièges** : serveur de dev du worktree sur le port 5178 à
+  arrêter (`lsof -ti tcp:5178`) ; captures sur base LOCALE, comptes fictifs. · **Worktree /
+  branche** : `ubumaths-wt-doc-en-clair` / `feat/doc-en-clair-page`.
 
 ## Demande de David (2026-12-14)
 
@@ -190,3 +192,17 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   le texte de l'image ; jamais une image cassée ni une adresse externe (CSP `img-src 'self'`).
 - Image référencée mais absente du disque : le build échoue (Vite ne trouve pas le fichier) — c'est
   voulu, une capture manquante se voit avant la prod.
+
+## PR A — fait (2026-12-14)
+
+- Code : `parseMarkdown` rend `enClair` à part ; `DocArticle.svelte` replie le reste sous « Détails
+  techniques » (ancre `#…` → ouvert) ; plugin `virtual:docs-index` : `DOC_IMAGES` (`?url`) des images
+  citées par les docs publiées ; une image non embarquée devient un lien. Skill `doc-a-jour` : § 3 ter
+  (relire l'« En clair »). Doc : `systeme/surveillance-des-erreurs.md` (rendu).
+- Vu à l'écran (`pnpm voir`, admin, iPhone WebKit et ordinateur Chrome) avec un « En clair » et une
+  image d'essai, non commités : texte seul, image affichée, « Détails techniques » fermé en bas ;
+  `#le-jeton` l'ouvre. 0 erreur de console.
+- **Poids mesuré** (build avec une image de 235 Ko) : l'image sort dans les fichiers statiques ET
+  dans la fonction Vercel (l'adaptateur y copie tout asset importé côté serveur, comme les avatars
+  et les polices KaTeX). Fonction : 96 Mo, plafond 250 Mo. Une centaine de captures webp de ~80 Ko
+  ≈ +8 Mo : acceptable ; PR B compresse (webp) pour rester bas.
