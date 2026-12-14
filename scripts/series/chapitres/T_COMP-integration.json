@@ -1,0 +1,664 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Calculer une aire, une moyenne : l'intégration",
+		"id": "9fc8063d-db6f-413f-bbc0-84f34174d333"
+	},
+	"grade": "T_COMP",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["5", "1_SPE"],
+	"series": [
+		{
+			"title": "Term Comp · L'intégrale, une aire · Cours",
+			"series_type": "course",
+			"notion": "aire algébrique",
+			"notion_node_id": "67c9888e-f15c-4bb8-81c6-28d6ff624089",
+			"group_name": "L'intégrale, une aire",
+			"part_name": "Intégrale et aire",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : l'intégrale, une aire (carte)",
+					"templateId": "54b8bd27-7c13-433a-91c1-eb565cb06957",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : intégrale et aire (choix)",
+					"templateId": "2378be0c-a9ff-4f53-9c35-bf13a873d7e7",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · L'intégrale, une aire · Applications",
+			"series_type": "applications",
+			"notion": "aire algébrique",
+			"notion_node_id": "67c9888e-f15c-4bb8-81c6-28d6ff624089",
+			"group_name": "L'intégrale, une aire",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Intégrale d'une fonction positive : aire d'une figure simple",
+					"templateId": "6ed907d7-03b3-43b2-b737-37bf7c633f16",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Intégrale d'une fonction de signe quelconque : aire algébrique",
+					"templateId": "a32e6d38-6472-41fe-8499-cb4a85a9b718",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Relation de Chasles · Cours",
+			"series_type": "course",
+			"notion": "relation de Chasles",
+			"notion_node_id": "46768b38-3bf4-4404-80a3-7e5a7e01eee0",
+			"group_name": "Relation de Chasles",
+			"part_name": "Intégrale et aire",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la relation de Chasles pour les intégrales (carte)",
+					"templateId": "34e6278f-4a07-4852-a639-18d6bc2fc89f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Relation de Chasles · Applications",
+			"series_type": "applications",
+			"notion": "relation de Chasles",
+			"notion_node_id": "46768b38-3bf4-4404-80a3-7e5a7e01eee0",
+			"group_name": "Relation de Chasles",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Relation de Chasles pour les intégrales",
+					"templateId": "3b396d9c-5e35-42dd-8c21-f63323418f37",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Estimer et encadrer une intégrale · Méthodes",
+			"series_type": "methods",
+			"notion": "Intégration",
+			"notion_node_id": "e27a4755-c362-4e46-b5e1-3ee2581dabe3",
+			"group_name": "Estimer et encadrer une intégrale",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : une intégrale, valeur exacte ou estimation ?",
+					"templateId": "caa5cd6f-958e-45fc-a009-c8bd123f845e",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Estimer et encadrer une intégrale · Applications",
+			"series_type": "applications",
+			"notion": "Intégration",
+			"notion_node_id": "e27a4755-c362-4e46-b5e1-3ee2581dabe3",
+			"group_name": "Estimer et encadrer une intégrale",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Estimer graphiquement une intégrale",
+					"templateId": "affbbde3-d883-401a-a190-6145bfac350f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer une intégrale",
+					"templateId": "dd0ee69a-2203-47a3-b2b8-af70a77281d3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Méthode des rectangles · Cours",
+			"series_type": "course",
+			"notion": "méthode des rectangles",
+			"notion_node_id": "1df44081-d11c-4dbb-9a4a-03c4c3f8cf8c",
+			"group_name": "Méthode des rectangles",
+			"part_name": "Intégrale et aire",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la méthode des rectangles (carte)",
+					"templateId": "272e09a9-37c5-4ea9-a926-9b38d704095b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Méthode des rectangles · Applications",
+			"series_type": "applications",
+			"notion": "méthode des rectangles",
+			"notion_node_id": "1df44081-d11c-4dbb-9a4a-03c4c3f8cf8c",
+			"group_name": "Méthode des rectangles",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode des rectangles : calculer la somme pour n petit",
+					"templateId": "822d0318-0c4d-4e60-9c4d-1082302e09f3",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Méthode des rectangles · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "méthode des rectangles",
+			"notion_node_id": "1df44081-d11c-4dbb-9a4a-03c4c3f8cf8c",
+			"group_name": "Méthode des rectangles",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Programmer la méthode des rectangles en Python",
+					"templateId": "894e6a02-62a0-46b1-b93e-0dfa4684b902",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode des trapèzes en Python",
+					"templateId": "4625cdec-00da-44bf-86ca-f73bc18ef073",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer la méthode des trapèzes en Python",
+					"templateId": "6d82f15f-ba0a-4dae-a00b-e7a453dd4e13",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Méthode de Monte-Carlo · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Intégrale et aire",
+			"notion_node_id": "7edbe90f-eb83-4186-9014-8a8f2fbddd84",
+			"group_name": "Méthode de Monte-Carlo",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode de Monte-Carlo pour une intégrale en Python",
+					"templateId": "4cf87b77-b2f9-4681-b98c-f7a7448a277a",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Intégrale et aire · Bilan",
+			"series_type": "review",
+			"notion": "Intégration",
+			"notion_node_id": "e27a4755-c362-4e46-b5e1-3ee2581dabe3",
+			"group_name": null,
+			"part_name": "Intégrale et aire",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Intégrale d'une fonction positive : aire d'une figure simple",
+					"templateId": "6ed907d7-03b3-43b2-b737-37bf7c633f16",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Intégrale d'une fonction de signe quelconque : aire algébrique",
+					"templateId": "a32e6d38-6472-41fe-8499-cb4a85a9b718",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Relation de Chasles pour les intégrales",
+					"templateId": "3b396d9c-5e35-42dd-8c21-f63323418f37",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Estimer graphiquement une intégrale",
+					"templateId": "affbbde3-d883-401a-a190-6145bfac350f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer une intégrale",
+					"templateId": "dd0ee69a-2203-47a3-b2b8-af70a77281d3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode des rectangles : calculer la somme pour n petit",
+					"templateId": "822d0318-0c4d-4e60-9c4d-1082302e09f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : intégrale et aire (choix)",
+					"templateId": "2378be0c-a9ff-4f53-9c35-bf13a873d7e7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : une intégrale, valeur exacte ou estimation ?",
+					"templateId": "caa5cd6f-958e-45fc-a009-c8bd123f845e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Calculer avec une primitive · Cours",
+			"series_type": "course",
+			"notion": "par une primitive",
+			"notion_node_id": "607fd944-ac11-49d9-9625-0ad246b63a54",
+			"group_name": "Calculer avec une primitive",
+			"part_name": "Calcul intégral",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "∫ = F(b) − F(a) avec une primitive donnée",
+					"templateId": "cbf68747-4c79-4ba0-8ee9-8c0ac6b6acb5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 4]
+				},
+				{
+					"modele": "Cours : calculer une intégrale avec une primitive (carte)",
+					"templateId": "a5965651-580e-4e6a-b028-0ba03889c314",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Calculer avec une primitive · Applications",
+			"series_type": "applications",
+			"notion": "par une primitive",
+			"notion_node_id": "607fd944-ac11-49d9-9625-0ad246b63a54",
+			"group_name": "Calculer avec une primitive",
+			"part_name": "Calcul intégral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "∫ = F(b) − F(a) avec une primitive donnée",
+					"templateId": "cbf68747-4c79-4ba0-8ee9-8c0ac6b6acb5",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Calculer une intégrale à l'aide d'une primitive",
+					"templateId": "b52c53d8-df28-48a3-b494-56fb1cd72009",
+					"quantity": 7,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Aire sous une courbe, entre deux courbes · Méthodes",
+			"series_type": "methods",
+			"notion": "Intégrale et aire",
+			"notion_node_id": "7edbe90f-eb83-4186-9014-8a8f2fbddd84",
+			"group_name": "Aire sous une courbe, entre deux courbes",
+			"part_name": "Calcul intégral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : une aire, quelle intégrale écrire ?",
+					"templateId": "2bab4895-561d-4f01-b90f-ae211708a3d7",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Aire sous une courbe, entre deux courbes · Applications",
+			"series_type": "applications",
+			"notion": "Intégrale et aire",
+			"notion_node_id": "7edbe90f-eb83-4186-9014-8a8f2fbddd84",
+			"group_name": "Aire sous une courbe, entre deux courbes",
+			"part_name": "Calcul intégral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer l'aire sous une courbe",
+					"templateId": "2c643669-9389-4ee0-b99a-16f91a7df3d0",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Aire entre deux courbes",
+					"templateId": "164edf6b-d68c-4a19-8f81-1a0d596496a4",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Fonction intégrale · Cours",
+			"series_type": "course",
+			"notion": "dérivée d'une fonction intégrale",
+			"notion_node_id": "05c3048e-6cbc-4110-845f-ade63096906e",
+			"group_name": "Fonction intégrale",
+			"part_name": "Calcul intégral",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fonction intégrale (carte)",
+					"templateId": "6153f201-5f09-41ac-b125-338793099582",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction intégrale (choix)",
+					"templateId": "a497be81-5073-45d7-8342-44405c64eb21",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Fonction intégrale · Applications",
+			"series_type": "applications",
+			"notion": "dérivée d'une fonction intégrale",
+			"notion_node_id": "05c3048e-6cbc-4110-845f-ade63096906e",
+			"group_name": "Fonction intégrale",
+			"part_name": "Calcul intégral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Dérivée de x ↦ ∫ₐˣ f(t) dt",
+					"templateId": "95ee8348-8d34-4cf4-a798-544ee0622aa7",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Fonction x ↦ ∫ₐˣ f(t) dt : sens de variation et valeur en a",
+					"templateId": "5e702745-c4ba-4d75-9188-902ac7373531",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Fonction intégrale · Démonstrations",
+			"series_type": "proofs",
+			"notion": "dérivée d'une fonction intégrale",
+			"notion_node_id": "05c3048e-6cbc-4110-845f-ade63096906e",
+			"group_name": "Fonction intégrale",
+			"part_name": "Calcul intégral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer que la fonction intégrale d'une fonction positive croissante est une primitive",
+					"templateId": "0b85dc50-b2e6-4343-a81b-98b27752743f",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Calcul intégral · Bilan",
+			"series_type": "review",
+			"notion": "Intégration",
+			"notion_node_id": "e27a4755-c362-4e46-b5e1-3ee2581dabe3",
+			"group_name": null,
+			"part_name": "Calcul intégral",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "∫ = F(b) − F(a) avec une primitive donnée",
+					"templateId": "cbf68747-4c79-4ba0-8ee9-8c0ac6b6acb5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Calculer une intégrale à l'aide d'une primitive",
+					"templateId": "b52c53d8-df28-48a3-b494-56fb1cd72009",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer l'aire sous une courbe",
+					"templateId": "2c643669-9389-4ee0-b99a-16f91a7df3d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Aire entre deux courbes",
+					"templateId": "164edf6b-d68c-4a19-8f81-1a0d596496a4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivée de x ↦ ∫ₐˣ f(t) dt",
+					"templateId": "95ee8348-8d34-4cf4-a798-544ee0622aa7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Fonction x ↦ ∫ₐˣ f(t) dt : sens de variation et valeur en a",
+					"templateId": "5e702745-c4ba-4d75-9188-902ac7373531",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : une aire, quelle intégrale écrire ?",
+					"templateId": "2bab4895-561d-4f01-b90f-ae211708a3d7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction intégrale (choix)",
+					"templateId": "a497be81-5073-45d7-8342-44405c64eb21",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Valeur moyenne · Cours",
+			"series_type": "course",
+			"notion": "Valeur moyenne",
+			"notion_node_id": "933094d2-56ef-4c43-9658-18b9e9294354",
+			"group_name": "Valeur moyenne",
+			"part_name": "Valeur moyenne",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la valeur moyenne d'une fonction",
+					"templateId": "c537dba8-9413-47c7-86f6-4f4fdd5af0a7",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la valeur moyenne est entre le minimum et le maximum",
+					"templateId": "3e7d47c6-cd88-4fde-b66c-9e676129de04",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la valeur moyenne, formule et sens (carte)",
+					"templateId": "74a9a876-0edb-41ae-99a0-d4bec159245a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Valeur moyenne · Applications",
+			"series_type": "applications",
+			"notion": "Valeur moyenne",
+			"notion_node_id": "933094d2-56ef-4c43-9658-18b9e9294354",
+			"group_name": "Valeur moyenne",
+			"part_name": "Valeur moyenne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Valeur moyenne d'une fonction sur un intervalle",
+					"templateId": "76843d15-31fa-42a3-9da3-8ee1490d6018",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Estimer graphiquement une valeur moyenne",
+					"templateId": "b9d542d5-467c-429e-a4ef-dbc918067673",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer une valeur moyenne",
+					"templateId": "7a0b795c-b802-44c2-b06c-e3631610908c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Interpréter en contexte · Problèmes",
+			"series_type": "problems",
+			"notion": "Intégration",
+			"notion_node_id": "e27a4755-c362-4e46-b5e1-3ee2581dabe3",
+			"group_name": "Interpréter en contexte",
+			"part_name": "Valeur moyenne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Interpréter une intégrale en contexte",
+					"templateId": "f26151ff-9b70-414b-9c92-b53a1839bd79",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter une valeur moyenne en contexte : vitesse moyenne",
+					"templateId": "298e2335-130a-4121-ab16-51c800b2edb0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : interpréter une intégrale en contexte (coût, énergie, Gini)",
+					"templateId": "ef513335-c26e-4dd4-a92e-cd713d3cf003",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Valeur moyenne · Bilan",
+			"series_type": "review",
+			"notion": "Intégration",
+			"notion_node_id": "e27a4755-c362-4e46-b5e1-3ee2581dabe3",
+			"group_name": null,
+			"part_name": "Valeur moyenne",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : la valeur moyenne d'une fonction",
+					"templateId": "c537dba8-9413-47c7-86f6-4f4fdd5af0a7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la valeur moyenne est entre le minimum et le maximum",
+					"templateId": "3e7d47c6-cd88-4fde-b66c-9e676129de04",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur moyenne d'une fonction sur un intervalle",
+					"templateId": "76843d15-31fa-42a3-9da3-8ee1490d6018",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Estimer graphiquement une valeur moyenne",
+					"templateId": "b9d542d5-467c-429e-a4ef-dbc918067673",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer une valeur moyenne",
+					"templateId": "7a0b795c-b802-44c2-b06c-e3631610908c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter une intégrale en contexte",
+					"templateId": "f26151ff-9b70-414b-9c92-b53a1839bd79",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter une valeur moyenne en contexte : vitesse moyenne",
+					"templateId": "298e2335-130a-4121-ab16-51c800b2edb0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : interpréter une intégrale en contexte (coût, énergie, Gini)",
+					"templateId": "ef513335-c26e-4dd4-a92e-cd713d3cf003",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Comp · Préparation · Aires des figures usuelles (rappels)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Calcul de l'aire d'un triangle rectangle.",
+					"templateId": "f3ae46e9-f305-429e-b9e9-f33d0062b7f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calcul de l'aire d'un triangle quelconque.",
+					"templateId": "72ac333e-4d40-44d3-bd27-25e8fd775729",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Aire d'une figure composée : ajouter",
+					"templateId": "dc220b3b-f555-44ba-8425-fcf24f7db10f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Aire d'une figure composée : retrancher",
+					"templateId": "e206964d-c612-43df-a086-33b6180bd14b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Aire sous la parabole par Monte-Carlo",
+					"templateId": "e05ecec7-216a-4ab6-89ea-5fd8f09ff731",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		}
+	]
+}
