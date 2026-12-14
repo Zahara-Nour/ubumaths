@@ -1,7 +1,7 @@
 """Écrit les modèles N16 à N23 du chantier series-tspe-produit-scalaire (Terminale spécialité,
 « Mesurer l'espace : le produit scalaire ») dans scripts/questions/tspe-series-produit-scalaire/.
 
-Phase 0 validée par David le 2026-12-14 : docs/wip/series-tspe-produit-scalaire-progress.md, section
+Phase 0 validée par David le 2026-12-14 : docs/archive/wip/series-tspe-produit-scalaire-progress.md, section
 « Lot des modèles : phase 0 », Partie 3 (projeté orthogonal, distances et angles). N01 à N15 sont écrits
 par un autre générateur (series-tspe-produit-scalaire-a.py), dans le même dossier.
 

@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, fichier des séries écrit._
+_Mis à jour le 2026-12-14, après #4051 (clos)._
 
-- **État** : erreurs prévues des 19 publiés écrites en prod ; fichier des 25 séries écrit, simulé, essayé en local,
-  commité sur la branche · **Prochaine action** : après `publier-lot`, simulation (0 refus attendu), puis
-  `creer-series-chapitre --publier` par David, vérification en prod, PR · **En attente de David** : `publier-lot
---publier` (23 brouillons) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; outil n° 124 ·
-  **Worktree / branche** : `../ubumaths-wt-series-tspe-produit-scalaire-fichier`, `feat/series-tspe-produit-scalaire-fichier`.
+- **État** : **chantier clos** : 25 séries en prod rattachées au modèle (23 du bloc, 2 de Préparation), fichier
+  `scripts/series/chapitres/T_SPE-produit-scalaire.json` avec ids (#4051) ; chapitre 8 coché dans le journal d'année ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`,
+  0 chapitre lié (séries publiées nulle part) ; outil n° 124 · **Worktree / branche** : aucun.
 
 ---
 
@@ -195,3 +194,13 @@ variations retenues, contrôle par script que rien d'autre ne change, puis `upda
   « Orthogonalité et projeté »). 25 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof
   (`pnpm voir --compte prof --ordi`) : Préparation (2 séries), trois parties, groupes, Pour aller plus loin puis Bilan
   en fin de partie 3, 0 erreur de console.
+- Publication des 23 par David (23/23). Simulation : 25 prêtes, 0 refus. Écriture en prod par David : 25
+  enregistrées, 25 rattachées, 0 publication (0 chapitre lié). Vérifié en prod (lecture seule) : 25 séries rattachées
+  au modèle, 23 typées avec notion et partie, 2 de Préparation.
+- PR #4051 mergée par `pr:merger`.
+
+## Clôture (2026-12-14)
+
+- Pièges neufs versés dans le skill `series-chapitre` (choix d'auteur sans erreur prévue, erreurs qui coïncident sur un
+  tirage, `{{eval:…}}` oublié). Rien de neuf pour `docs/systeme/`.
+- Préparations des autres années : Tle spé est le dernier niveau, aucun journal d'année suivant à relire.

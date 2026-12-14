@@ -2,7 +2,7 @@
 « Mesurer l'espace : le produit scalaire ») dans scripts/questions/tspe-series-produit-scalaire/.
 N16 à N23 : autre générateur (series-tspe-produit-scalaire-b.py), mêmes dossier et briques.
 
-Phase 0 validée par David : docs/wip/series-tspe-produit-scalaire-progress.md, section
+Phase 0 validée par David : docs/archive/wip/series-tspe-produit-scalaire-progress.md, section
 « Lot des modèles : phase 0 », parties 1 et 2 ; détail des variations dans
 docs/wip/questions/series-tspe-produit-scalaire-composition.py.
 
