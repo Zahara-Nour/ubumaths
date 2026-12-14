@@ -37,8 +37,8 @@
 	par ton professeur » ; « Exercice Python réussi » (ou « 1 / 2 exercices Python réussis ») au
 	premier essai juste.
 
-	Séries citées (mon-travail PR 10) : le lien lance toujours la série ; « 2 / 5 modèles réussis »
-	(modèles réussis depuis la séance), « Série faite » quand tous le sont. Série introuvable :
+	Séries citées (mon-travail PR 10) : le lien lance toujours la série ; « 2 / 5 modèles faits »
+	(réussis au moins une fois depuis la séance ; pas « réussis » au sens de Mon cours), « Série faite » quand tous le sont. Série introuvable :
 	« Série introuvable », et la ligne garde sa case.
 
 	Coche : la case change tout de suite ; le serveur enregistre ; en cas
@@ -91,7 +91,7 @@
 	const seriesLabel = $derived.by(() => {
 		if (!series || series.missing || series.total === 0) return null;
 		if (series.mastered === series.total) return 'Série faite';
-		return `${series.mastered} / ${series.total} modèles réussis`;
+		return `${series.mastered} / ${series.total} modèles faits`;
 	});
 	const automatic = $derived(Boolean(item.homeworkAutomatic));
 	const blocksLabel = $derived.by(() => {

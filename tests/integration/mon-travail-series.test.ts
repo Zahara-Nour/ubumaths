@@ -214,7 +214,7 @@ beforeEach(async () => {
 // ============================================================================
 
 describe('« Mon travail » de l’élève', () => {
-	it('point 1 : ligne qui ne fait que citer une série : lien de lancement, pas de case, à faire', async () => {
+	it('point 1 : ligne qui ne fait que citer une série : citation gardée, pas de case, à faire', async () => {
 		const serie = await nouvelleSerie([await nouveauModele(), await nouveauModele()]);
 		const { id } = await ligne(cite(serie));
 
@@ -305,6 +305,21 @@ describe('« Mon travail » de l’élève', () => {
 			[id, leaId]
 		);
 		expect(await carteDe(id)).toMatchObject({ status: 'done' });
+	});
+
+	it('point 6 : deux séries citées dont une effacée : « introuvable » pour la ligne, la case revient', async () => {
+		const m1 = await nouveauModele();
+		const gardee = await nouvelleSerie([m1]);
+		const effacee = await nouvelleSerie([await nouveauModele()]);
+		await sql('delete from public.series where id = $1', [effacee]);
+		const { id } = await ligne(`${cite(gardee)} ${cite(effacee)}`);
+		await reponse(leaId, m1, true);
+
+		expect(await carteDe(id)).toMatchObject({
+			status: 'todo',
+			homeworkAutomatic: false,
+			citedSeries: { automatic: false, missing: true }
+		});
 	});
 
 	it('ligne mixte : la coche décide, la carte montre l’avancement', async () => {

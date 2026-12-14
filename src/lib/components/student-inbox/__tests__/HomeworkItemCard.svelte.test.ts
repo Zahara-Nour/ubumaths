@@ -491,7 +491,7 @@ describe('HomeworkItemCard — séries citées (mon-travail PR 10)', () => {
 	const SERIE = 'abcdef12-3456-4789-8abc-def0123456ee';
 	const cite = `[[series:${SERIE}|Fractions]]`;
 
-	it('série en cours : lien de lancement, « 2 / 5 modèles réussis », pas de case', async () => {
+	it('série en cours : lien de lancement, « 2 / 5 modèles faits », pas de case', async () => {
 		await render(HomeworkItemCard, {
 			props: {
 				item: makeItem({
@@ -506,7 +506,7 @@ describe('HomeworkItemCard — séries citées (mon-travail PR 10)', () => {
 		await expect
 			.element(page.getByRole('link', { name: /Fractions/ }))
 			.toHaveAttribute('href', `/automaths/serie/${SERIE}`);
-		await expect.element(page.getByText('2 / 5 modèles réussis')).toBeVisible();
+		await expect.element(page.getByText('2 / 5 modèles faits')).toBeVisible();
 	});
 
 	it('tous les modèles réussis : « Série faite »', async () => {

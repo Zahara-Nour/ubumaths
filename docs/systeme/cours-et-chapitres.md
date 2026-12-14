@@ -677,7 +677,7 @@ donnée le jour de la séance ou après, jour de Paris (Q43) ; une réponse donn
 autre série) compte (Q44). Ce n'est pas la règle du bloc « Je vérifie que j'ai compris » (deux
 jours justes) : une série donnée pour le lendemain doit pouvoir être faite en une fois. Série
 supprimée ou vide : « Série introuvable », la ligne rend sa case à l'élève et le prof voit les
-coches. Badge « k / n modèles réussis » ou « Série faite ». Raccourci « Ajouter au cahier de
+coches. Badge « k / n modèles faits » ou « Série faite ». Raccourci « Ajouter au cahier de
 texte » sur la page de modification de **sa** série (`AddSeriesToJournalDialog`,
 `/api/teacher/journal/add-series`). Publier une série dans un chapitre ne change rien (ranger).
 
