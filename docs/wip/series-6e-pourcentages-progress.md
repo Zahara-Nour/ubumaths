@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4080 et le `db:migrate`._
+_Mis à jour le 2026-12-14, 24 modèles publiés, fichier des séries prêt._
 
-- **État** : PR #4080 mergée ; `update-published-questions --lot pourcentages-erreurs-6 --publier` passé (31) ;
-  `db:migrate` passé par David, rangement vérifié en prod (24 brouillons `grades {6}`, 24 avec nœud et point) ;
-  `publier-lot` simulé : 24 passent le contrôle · **Prochaine action** : relecture par David
-  (`/dev/modeles?noeud=6&statut=draft`), puis `publier-lot --dir scripts/questions/6e-series-pourcentages --publier`
-  (David), puis fichier des séries dans un worktree neuf `series-6e-pourcentages-fichier` (générateur
-  `series-6e-pourcentages-fichier.py`, essai local, `creer-series-chapitre --publier` par David) · **En attente de
-  David** : relecture des 24 brouillons · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
-  aucun.
+- **État** : 24 modèles neufs publiés (`publier-lot --publier`, David) ; fichier
+  `scripts/series/chapitres/6-fractions-et-pourcentages.json` (25 séries, 133 questions) commité sur
+  `feat/series-6e-pourcentages-fichier` ; simulation contre la prod : 25 prêtes, 0 refus, 0 chapitre lié ; essai local
+  vert · **Prochaine action** : David lance `creer-series-chapitre --publier` sur le fichier du worktree (chemins
+  absolus), puis vérification en prod, commit des ids, PR, merge, journal d'année (ch. coché, « Préparations à
+  revoir »), archivage du journal · **En attente de David** : la commande d'écriture · **Pièges en cours** : 0
+  chapitre de classe lié (aucune publication attendue) · **Worktree / branche** : `../ubumaths-wt-series-6e-pourcentages-fichier`,
+  `feat/series-6e-pourcentages-fichier`.
 
 ---
 
@@ -242,6 +242,15 @@ la série Problèmes : oui ? Recommandation : oui.
   publiés, relus conformes.
 - `db:migrate` lancé par David : seule la migration `20261214191514` appliquée. Vérifié en prod : 24 brouillons
   `grades {6}`, 24 avec nœud, 24 avec point. `publier-lot` simulé : 24 brouillons passent le contrôle.
+- `publier-lot --publier` lancé par David après relecture : 24/24 publiés (statut relu en base).
+- Fichier des séries généré dans le worktree `series-6e-pourcentages-fichier` : 25 séries, 133 questions. Simulation
+  contre la prod : 25 prêtes, 0 refus, 0 chapitre lié.
+- Essai local sur une copie (scratchpad) : les 24 modèles neufs, déjà en brouillon en base locale, y sont publiés ;
+  modèle de chapitre « (essai) » `6a96e000-…-b1` (sections recopiées du vrai modèle local, sections par défaut du
+  chapitre gardées sauf Préparation) lié au chapitre `…-b2` de la classe de 6e locale ; 25 séries enregistrées,
+  rattachées, publiées ; relance : rien d'écrit ; page prof (`pnpm voir --ordi`) : Préparation, 3 parties, bilans en
+  fin de partie, tableau du prof, 0 erreur de console. Piège : le chapitre de classe neuf reçoit ses sections par
+  défaut d'un trigger, en recopier par-dessus les double.
 
 ## Journal
 
