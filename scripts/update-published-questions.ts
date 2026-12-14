@@ -41,7 +41,7 @@
  *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp,
  *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3, symetrie-erreurs-6,
  *          series-2de-variations, integration-erreurs-tcomp, equa-diff-erreurs-tspe,
- *          vecteurs-erreurs-3, series-2de-statistiques
+ *          vecteurs-erreurs-3, perimetres-aires-erreurs-6, series-2de-statistiques
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -435,6 +435,23 @@ const POURCENTAGES_ERREURS_6: readonly string[] = [
  *  chapitre « médiatrice et symétrie axiale » (6e) ; rien d'autre ne change */
 const SYMETRIE_ERREURS_6: readonly string[] = [
 	'eadf2049-599d-40bf-ab90-9091dbf38f1d' // 6 « Calculer avec la médiatrice »
+];
+
+/** Chantier `series-6e-perimetres-aires` : erreurs prévues ajoutées aux modèles publiés repris dans les
+ *  séries du chapitre « périmètres et aires » (6e) ; rien d'autre ne change. 9f33998e (côté d'un carré
+ *  d'aire donnée) n'y est pas : toute erreur réelle y tombe sur la bonne réponse d'un tirage */
+const PERIMETRES_AIRES_ERREURS_6: readonly string[] = [
+	'00e255ee-0b1f-4ace-8097-d744bedfde8d', // 6 « Trouver le côté d'un carré connaissant son périmètre »
+	'059e3fc9-bc87-40b4-a8d8-b37e632fd3db', // 6 « Trouver la largeur d'un rectangle »
+	'060086c8-2576-4b6f-a2c1-5994b83530db', // 6 « Calcul du périmètre d'un carré »
+	'31d64c00-144e-4c0f-887f-475be9ac001e', // CM1-CM2 « Aire en carreaux »
+	'3a6017c8-133c-4c1c-a0b9-d49e4cb5aeb0', // CM1 « Calculer le périmètre d'un polygone »
+	'4343af4c-1549-4eb3-8471-8fd3f9233c38', // 6 « Le périmètre d'un disque est proportionnel à son diamètre »
+	'60f165a8-3aba-4983-95c0-6b92b0cc6257', // 6 « Périmètres de figures composées »
+	'66f9abbf-6e85-42ff-bf3c-af6d573491c3', // 6 « Calcul du périmètre d'un rectangle »
+	'cfb4c692-04d8-4cd9-9849-3b5cb94628e5', // 6 « Calculer le périmètre d'un disque »
+	'd6633d24-6d18-43e1-9306-e556e777178d', // CM1 « Problèmes : retrouver un côté connaissant le périmètre »
+	'da2e705f-ca7b-4715-b0fc-992d440f02b5' // CM1 « Relations entre les unités de longueur »
 ];
 
 const ANGLES_ERREURS_6: readonly string[] = [
@@ -1013,6 +1030,10 @@ const LOTS: Record<string, Lot> = {
 	'symetrie-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-symetrie-erreurs',
 		cibles: SYMETRIE_ERREURS_6
+	},
+	'perimetres-aires-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-perimetres-aires-erreurs',
+		cibles: PERIMETRES_AIRES_ERREURS_6
 	},
 	'angles-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-angles-erreurs',

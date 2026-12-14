@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4097._
+_Mis à jour le 2026-12-15, après #4104._
 
-- **État** : « En clair » écrits et illustrés : carnet (2 captures), `comptes-classes-ecoles`
-  (1 capture ; #4097 : `?classe=<id>` ouvre un onglet de « Mes Bataillons »). · **Prochaine
-  action** : lot « évaluations » (`systeme/evaluations.md`), puis cahier, cours, fiches : « En
-  clair » confronté au code + captures (`docs/pratiques/captures-de-la-doc.md`). · **En attente de
-  David** : rien. · **Pièges** : classes locales aux noms non fictifs → viser la Seconde Locale
-  (`?classe=44444444-…`), jamais une liste de classes ; une `zone=` plus haute que l'écran est
-  coupée ; regarder chaque image ; pages du parent plus tard. · **Worktree / branche** : aucun
-  (créer un worktree pour les captures).
+- **État** : « En clair » écrits et illustrés : carnet (2 captures), `comptes-classes-ecoles` (1),
+  `evaluations` (2 ; #4104 : `doc:captures` en Chromium complet `fr-FR`, dates en jj/mm/aaaa). ·
+  **Prochaine action** : lot « cahier », puis cours, fiches : « En clair » confronté au code +
+  captures (`docs/pratiques/captures-de-la-doc.md`). · **En attente de David** : rien. ·
+  **Pièges** : classes locales aux noms non fictifs → Seconde Locale (`?classe=44444444-…`),
+  jamais une liste ; une `zone=` plus haute que l'écran est coupée ; regarder chaque image ; la
+  capture « Nouveau contrôle » vise une série locale hors seed (`e56e750e…` ; seed cassé : L196). ·
+  **Worktree / branche** : aucun (en créer un pour les captures).
 
 ## Demande de David (2026-12-14)
 
@@ -284,3 +284,28 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   (8 Ko, regardée : aucune autre classe, compte fictif). Un premier essai sur l'onglet entier était
   coupé en bas (le tableau de bord défile dans un cadre de la hauteur de l'écran) : limite écrite
   dans `captures-de-la-doc.md`. Revue : aucune (correctif d'UI < 30 lignes sans logique).
+
+## Lot évaluations — `evaluations.md` (2026-12-15)
+
+- « En clair » écrit sous l'intro, confronté au code : menu du prof (« Séries », « Contrôles en
+  ligne », « Observations »), cartes et onglets des contrôles, page « Nouveau contrôle » (en deux
+  temps : « Suivant », puis récapitulatif, « Enregistrer en brouillon » / « Publier »), page
+  d'assignation, résultats, observations (« Créer et déclarer le périmètre », « Saisir en séance »,
+  « Enregistrer la saisie »), niveaux de compétence (Insuffisante, Fragile, Satisfaisante, Très
+  bonne maîtrise), presques évaluations (« Zygomatics », « Ajouter une parodie d'évaluation »),
+  mode test (« Mode Test », « Affichage : Étudiants réels »). Raisons des décisions : seulement
+  celles écrites (ADR 0001, 0015, 0035 ; journal archivé `series-formes-progress.md`, Q24, Q33-Q37 :
+  dates seules, aucune raison écrite, donc aucune donnée).
+- Améliorations relevées dans le code : page de dépôt des presques évaluations sans lien dans le
+  menu ; pas de bouton d'essai du contrôle ; suppression d'une assignation par `confirm()` ;
+  libellés (genres, majuscules, « Étudiants ») ; niveau en code (« T_SPE ») ; L192 (cahier).
+- Captures : page d'attente « En classe » (lien public, modèle `0e39dbfb…` posé par migration,
+  15 Ko) ; « Nouveau contrôle » (22 Ko). Toutes deux regardées : aucun nom d'élève.
+- Trouvé : le champ de date sortait en `mm/dd/yyyy` ; ni `locale` du contexte ni `--lang` ne
+  suffisent avec le Chromium allégé de Playwright, seul le Chromium complet (`channel: 'chromium'`)
+  - `--lang=fr-FR` l'écrit en `jj/mm/aaaa` (essai isolé, 4 variantes). `doc:captures` seulement ;
+    `pnpm voir` inchangé.
+- Trouvé hors lot : le seed de la série de démonstration ne crée plus rien (points `2-089`… absents)
+  → L196 au registre (commit sur `main`).
+- Rendu vu sur la page Documentation (admin, ordinateur) : texte, tableau des formes, images ; 0
+  erreur de console. Revue : aucune (doc + réglage de lancement < 30 lignes sans logique).

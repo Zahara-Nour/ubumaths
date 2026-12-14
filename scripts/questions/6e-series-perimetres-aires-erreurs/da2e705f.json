@@ -1,0 +1,523 @@
+{
+	"id": "da2e705f-ca7b-4715-b0fc-992d440f02b5",
+	"title": "Relations entre les unités de longueur",
+	"description": "1 unité = 10 fois l'unité suivante : 7 dam = 70 m ; 340 mm = 34 cm ; 5 hm = 500 m ; 3 km 250 m = 3 250 m ; 4 m 5 cm = 405 cm",
+	"grades": ["CM1"],
+	"level": 14,
+	"delay": 90,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"spacesFromFourDigits": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*a}}",
+							"message": "Tu as décalé d'un rang de trop : d'une unité à la suivante, on multiplie seulement par dix.",
+							"label": "Un rang de trop"
+						},
+						{
+							"answer": "{{eval:a}}",
+							"message": "Tu n'as pas converti : l'unité demandée est plus petite, le nombre doit être plus grand.",
+							"label": "Pas converti"
+						},
+						{
+							"answer": "{{eval:a/10;d}}",
+							"message": "Tu as divisé au lieu de multiplier : l'unité demandée est plus petite, le nombre doit grandir.",
+							"label": "Division au lieu de multiplication"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n${{a}}~\\unit{{{if:x==1|km|{{if:x==2|hm|{{if:x==3|dam|{{if:x==4|m|{{if:x==5|dm|{{if:x==6|cm|mm}}}}}}}}}}}}} = ?~\\text{{{if:y==1|km|{{if:y==2|hm|{{if:y==3|dam|{{if:y==4|m|{{if:y==5|dm|{{if:y==6|cm|mm}}}}}}}}}}}}}$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "1..6"
+				},
+				{
+					"name": "y",
+					"expression": "eval:x+1"
+				},
+				{
+					"name": "a",
+					"expression": "2..99"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque unité de longueur vaut **10 fois** la suivante : km, hm, dam, m, dm, cm, mm.",
+					"$1~\\unit{{{if:x==1|km|{{if:x==2|hm|{{if:x==3|dam|{{if:x==4|m|{{if:x==5|dm|{{if:x==6|cm|mm}}}}}}}}}}}}} = 10~\\unit{{{if:y==1|km|{{if:y==2|hm|{{if:y==3|dam|{{if:y==4|m|{{if:y==5|dm|{{if:y==6|cm|mm}}}}}}}}}}}}}$, donc ${{a}}~\\unit{{{if:x==1|km|{{if:x==2|hm|{{if:x==3|dam|{{if:x==4|m|{{if:x==5|dm|{{if:x==6|cm|mm}}}}}}}}}}}}}$, c'est ${{a}}$ fois $10~\\unit{{{if:y==1|km|{{if:y==2|hm|{{if:y==3|dam|{{if:y==4|m|{{if:y==5|dm|{{if:y==6|cm|mm}}}}}}}}}}}}}$.",
+					"$${{a}}~\\unit{{{if:x==1|km|{{if:x==2|hm|{{if:x==3|dam|{{if:x==4|m|{{if:x==5|dm|{{if:x==6|cm|mm}}}}}}}}}}}}} = \\textcolor{{{color:primary.0}}}{{{eval:10*a}}}~\\unit{{{if:y==1|km|{{if:y==2|hm|{{if:y==3|dam|{{if:y==4|m|{{if:y==5|dm|{{if:y==6|cm|mm}}}}}}}}}}}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Complète.\n\n${{eval:10*a}}~\\unit{{{if:y==1|km|{{if:y==2|hm|{{if:y==3|dam|{{if:y==4|m|{{if:y==5|dm|{{if:y==6|cm|mm}}}}}}}}}}}}} = ?~\\text{{{if:x==1|km|{{if:x==2|hm|{{if:x==3|dam|{{if:x==4|m|{{if:x==5|dm|{{if:x==6|cm|mm}}}}}}}}}}}}}$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "1..6"
+				},
+				{
+					"name": "y",
+					"expression": "eval:x+1"
+				},
+				{
+					"name": "a",
+					"expression": "2..99"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque unité de longueur vaut **10 fois** la suivante : km, hm, dam, m, dm, cm, mm.",
+					"$10~\\unit{{{if:y==1|km|{{if:y==2|hm|{{if:y==3|dam|{{if:y==4|m|{{if:y==5|dm|{{if:y==6|cm|mm}}}}}}}}}}}}} = 1~\\unit{{{if:x==1|km|{{if:x==2|hm|{{if:x==3|dam|{{if:x==4|m|{{if:x==5|dm|{{if:x==6|cm|mm}}}}}}}}}}}}}$ : dans ${{eval:10*a}}~\\unit{{{if:y==1|km|{{if:y==2|hm|{{if:y==3|dam|{{if:y==4|m|{{if:y==5|dm|{{if:y==6|cm|mm}}}}}}}}}}}}}$, il y a ${{a}}$ fois $10~\\unit{{{if:y==1|km|{{if:y==2|hm|{{if:y==3|dam|{{if:y==4|m|{{if:y==5|dm|{{if:y==6|cm|mm}}}}}}}}}}}}}$.",
+					"$${{eval:10*a}}~\\unit{{{if:y==1|km|{{if:y==2|hm|{{if:y==3|dam|{{if:y==4|m|{{if:y==5|dm|{{if:y==6|cm|mm}}}}}}}}}}}}} = \\textcolor{{{color:primary.0}}}{{{a}}}~\\unit{{{if:x==1|km|{{if:x==2|hm|{{if:x==3|dam|{{if:x==4|m|{{if:x==5|dm|{{if:x==6|cm|mm}}}}}}}}}}}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*10^(y-x)}}"
+				}
+			],
+			"statement": "Complète.\n\n${{a}}~\\unit{{{if:x==1|km|{{if:x==2|hm|{{if:x==3|dam|{{if:x==4|m|{{if:x==5|dm|{{if:x==6|cm|mm}}}}}}}}}}}}} = ?~\\text{{{if:y==1|km|{{if:y==2|hm|{{if:y==3|dam|{{if:y==4|m|{{if:y==5|dm|{{if:y==6|cm|mm}}}}}}}}}}}}}$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..3"
+				},
+				{
+					"name": "y",
+					"expression": "eval:x+d"
+				},
+				{
+					"name": "a",
+					"expression": "2..30"
+				}
+			],
+			"conditions": ["y <= 7"],
+			"correction": {
+				"steps": [
+					"Chaque unité de longueur vaut **10 fois** la suivante : km, hm, dam, m, dm, cm, mm.",
+					"De {{if:x==1|km|{{if:x==2|hm|{{if:x==3|dam|{{if:x==4|m|{{if:x==5|dm|{{if:x==6|cm|mm}}}}}}}}}}}} à {{if:y==1|km|{{if:y==2|hm|{{if:y==3|dam|{{if:y==4|m|{{if:y==5|dm|{{if:y==6|cm|mm}}}}}}}}}}}}, on descend de {{d}} unités : on multiplie {{d}} fois par 10, c'est-à-dire par ${{if:y-x==1|10|{{if:y-x==2|100|1\\,000}}}}$ : $1~\\unit{{{if:x==1|km|{{if:x==2|hm|{{if:x==3|dam|{{if:x==4|m|{{if:x==5|dm|{{if:x==6|cm|mm}}}}}}}}}}}}} = {{if:y-x==1|10|{{if:y-x==2|100|1\\,000}}}}~\\unit{{{if:y==1|km|{{if:y==2|hm|{{if:y==3|dam|{{if:y==4|m|{{if:y==5|dm|{{if:y==6|cm|mm}}}}}}}}}}}}}$.",
+					"$${{a}}~\\unit{{{if:x==1|km|{{if:x==2|hm|{{if:x==3|dam|{{if:x==4|m|{{if:x==5|dm|{{if:x==6|cm|mm}}}}}}}}}}}}} = \\textcolor{{{color:primary.0}}}{{{eval:a*10^(y-x)}}}~\\unit{{{if:y==1|km|{{if:y==2|hm|{{if:y==3|dam|{{if:y==4|m|{{if:y==5|dm|{{if:y==6|cm|mm}}}}}}}}}}}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1000*a+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as additionné les deux nombres sans convertir d'abord les kilomètres en mètres.",
+							"label": "Unités ignorées"
+						},
+						{
+							"answer": "{{eval:100*a+b}}",
+							"message": "Un kilomètre vaut mille mètres, pas cent.",
+							"label": "Un rang de moins"
+						},
+						{
+							"answer": "{{eval:10000*a+b}}",
+							"message": "Un kilomètre vaut mille mètres, pas dix mille.",
+							"label": "Un rang de trop"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n${{a}}~\\unit{km}~{{b}}~\\unit{m} = ?~\\text{m}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..30"
+				},
+				{
+					"name": "b",
+					"expression": "1..999"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~\\unit{km} = 1\\,000~\\unit{m}$, donc ${{a}}~\\unit{km} = {{eval:1000*a}}~\\unit{m}$.",
+					"$${{eval:1000*a}}~\\unit{m} + {{b}}~\\unit{m} = \\textcolor{{{color:primary.0}}}{{{eval:1000*a+b}}}~\\unit{m}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*a+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"message": "Tu as additionné les deux nombres sans convertir d'abord les mètres en centimètres.",
+							"label": "Unités ignorées"
+						},
+						{
+							"answer": "{{eval:10*a+b}}",
+							"message": "Un mètre vaut cent centimètres, pas dix.",
+							"label": "Un rang de moins"
+						},
+						{
+							"answer": "{{eval:1000*a+b}}",
+							"message": "Un mètre vaut cent centimètres, pas mille.",
+							"label": "Un rang de trop"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n${{a}}~\\unit{m}~{{b}}~\\unit{cm} = ?~\\text{cm}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..30"
+				},
+				{
+					"name": "b",
+					"expression": "1..99"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~\\unit{m} = 100~\\unit{cm}$, donc ${{a}}~\\unit{m} = {{eval:100*a}}~\\unit{cm}$.",
+					"$${{eval:100*a}}~\\unit{cm} + {{b}}~\\unit{cm} = \\textcolor{{{color:primary.0}}}{{{eval:100*a+b}}}~\\unit{cm}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["70"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"x": "3",
+				"y": "4"
+			},
+			"description": "7 dam = 70 m",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["700"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"x": "3",
+				"y": "4"
+			},
+			"description": "Erreur : 7 dam = 700 m",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["340"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "34",
+				"x": "2",
+				"y": "3"
+			},
+			"description": "34 hm = 340 dam",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["34"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "34",
+				"x": "6",
+				"y": "7"
+			},
+			"description": "340 mm = 34 cm",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3 400"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "34",
+				"x": "6",
+				"y": "7"
+			},
+			"description": "Erreur : 340 mm = 3 400 cm (sens inversé)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["500"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"d": "2",
+				"x": "2",
+				"y": "4"
+			},
+			"description": "5 hm = 500 m",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["4 000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"d": "3",
+				"x": "4",
+				"y": "7"
+			},
+			"description": "4 m = 4 000 mm",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["400"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"d": "3",
+				"x": "4",
+				"y": "7"
+			},
+			"description": "Erreur : 4 m = 400 mm",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["4000"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["spaces"]
+			},
+			"variables": {
+				"a": "4",
+				"d": "3",
+				"x": "4",
+				"y": "7"
+			},
+			"description": "Forme : 4000 sans espace",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3 250"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "250"
+			},
+			"description": "3 km 250 m = 3 250 m",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3 040"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"description": "3 km 40 m = 3 040 m",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3 400"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"description": "Erreur : 3 km 40 m = 3 400 m (zéro oublié)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["43"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"description": "Erreur : 3 km 40 m = 43 m",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["405"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"description": "4 m 5 cm = 405 cm",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["450"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"description": "Erreur : 4 m 5 cm = 450 cm",
+			"variationIndex": 4
+		},
+		{
+			"description": "Erreur prévue : Tu as décalé d'un rang de trop : d'une unité à la suivante, on multiplie seulement par dix.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"x": "3",
+				"y": "4"
+			},
+			"answers": ["700"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décalé d'un rang de trop : d'une unité à la suivante, on multiplie seulement par dix."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu n'as pas converti : l'unité demandée est plus petite, le nombre doit être plus grand.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"x": "3",
+				"y": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas converti : l'unité demandée est plus petite, le nombre doit être plus grand."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé au lieu de multiplier : l'unité demandée est plus petite, le nombre doit grandir.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"x": "3",
+				"y": "4"
+			},
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé au lieu de multiplier : l'unité demandée est plus petite, le nombre doit grandir."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as additionné les deux nombres sans convertir d'abord les kilomètres en mètres.",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "250"
+			},
+			"answers": ["253"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux nombres sans convertir d'abord les kilomètres en mètres."
+			}
+		},
+		{
+			"description": "Erreur prévue : Un kilomètre vaut mille mètres, pas cent.",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "250"
+			},
+			"answers": ["550"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un kilomètre vaut mille mètres, pas cent."
+			}
+		},
+		{
+			"description": "Erreur prévue : Un kilomètre vaut mille mètres, pas dix mille.",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "250"
+			},
+			"answers": ["30 250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un kilomètre vaut mille mètres, pas dix mille."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as additionné les deux nombres sans convertir d'abord les mètres en centimètres.",
+			"variationIndex": 4,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux nombres sans convertir d'abord les mètres en centimètres."
+			}
+		},
+		{
+			"description": "Erreur prévue : Un mètre vaut cent centimètres, pas dix.",
+			"variationIndex": 4,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mètre vaut cent centimètres, pas dix."
+			}
+		},
+		{
+			"description": "Erreur prévue : Un mètre vaut cent centimètres, pas mille.",
+			"variationIndex": 4,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["4 005"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mètre vaut cent centimètres, pas mille."
+			}
+		}
+	]
+}

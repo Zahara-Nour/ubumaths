@@ -1,0 +1,83 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > unités et conversions",
+		"point": "6-150"
+	},
+	"title": "Méthode : convertir des m² en cm²",
+	"description": "Choix de la démarche : de m² à cm², deux fois × 100 donc × 10 000 (pièges : × 100, × 1 000, ÷ 10 000)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour convertir ${{n}}~\\unit{m^2}$ en $\\unit{cm^2}$, que faut-il faire ?\n\n```choix\n- Multiplier par $100$ deux fois, donc par $10\\,000$\n- Multiplier par $100$\n- Multiplier par $1\\,000$\n- Diviser par $10\\,000$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~\\unit{m^2}=100~\\unit{dm^2}$, puis $1~\\unit{dm^2}=100~\\unit{cm^2}$ : on saute **deux** unités, on multiplie deux fois par $100$, $\\textcolor{{{color:primary.0}}}{\\text{donc par } 10\\,000}$.",
+					"Multiplier une seule fois par $100$ donne des $\\unit{dm^2}$ ; $1\\,000$ sert pour les volumes ; diviser ferait diminuer le nombre alors que l'unité est plus petite."
+				]
+			},
+			"hint": "Passe par les $\\unit{dm^2}$ : combien d'étapes de $\\unit{m^2}$ à $\\unit{cm^2}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "× 10 000",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : × 100",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 1 000",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 10 000",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
