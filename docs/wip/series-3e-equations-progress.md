@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, migration de rangement en PR (#4087)._
+_Mis à jour le 2026-12-14, après #4087._
 
-- **État** : 14 brouillons créés en prod, 5 publiés mis à jour (relus conformes) ; migration de rangement en PR #4087
-  (`security-auditor` sans finding) · **Prochaine action** : #4087 mergée → `migration list --linked` (seule elle en
-  attente ?), puis demander `pnpm db:migrate` à David ; vérifier nœuds et tags en prod ; relecture dans
-  `/dev/modeles?noeud=3&statut=draft` · **En attente de David** : rien avant le merge · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-series-3e-equations-rangement` (`feat/series-3e-equations-rangement`).
+- **État** : migration de rangement mergée (#4087), pas encore jouée en prod · **Prochaine action** : après le
+  `db:migrate` de David, vérifier nœuds et tags des 14 brouillons en prod, puis relecture dans
+  `/dev/modeles?noeud=3&statut=draft` · **En attente de David** : `pnpm db:migrate` ; une autre migration mergée est en
+  attente (`20261214192740_questions_tspe_series_trigo_rangement_tags.sql`, chantier `series-tspe-trigo`) : le
+  `db:migrate` poussera les deux · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ---
 
@@ -214,3 +214,5 @@ Une erreur qui peut valoir la bonne réponse pour un tirage est écartée par un
   (698 passés), rouge sans (4 échecs). `security-auditor` en cours.
 - 2026-12-14 : 5 publiés mis à jour par David (`equations-erreurs-3`, 5/5 relus conformes). `security-auditor` sans
   finding (même SQL que la migration sœur, prod relue : 14 brouillons sans nœud ni tag). PR #4087 ouverte.
+- 2026-12-14 : #4087 mergée. `migration list --linked` : 2 en attente, la nôtre et celle de `series-tspe-trigo`
+  (mergée) ; `db:migrate` demandé à David.
