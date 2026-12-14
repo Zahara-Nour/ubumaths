@@ -6,12 +6,12 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4050._
+_Mis à jour le 2026-12-14, après #4050, le `pnpm db:neuf` de David et #4053._
 
-- **État** : nuit du 2026-12-14 triée et mergée (#4050) : 3 défauts du test corrigés (canal `achievements-realtime` sous Firefox, garde du décor des Mathoux, déconnexion sur iPhone), 1 vrai défaut probable inscrit (E107, Entrée sans ligne dans l'éditeur de la séance).
-- **Prochaine action** : la nuit suivante dira si `changement-de-compte` (iPhone) tient ; si `newLineAtEnd` rougit encore, lire l'état de l'éditeur dans le message d'échec (E107).
-- **En attente de David** : décor des Mathoux de 1SPE 2 bougé par la mesure de `grand-prix-requetes` : le test reste sauté jusqu'au prochain `pnpm db:neuf` (à sa main).
-- **Pièges en cours** : WebKit interdit de jour ; un rejeu raté de `cahier-pastilles` laisse sa pastille dans la séance (la retirer avant de rejouer) ; une mesure ou un script joué dans une classe du décor fait naître des Mathoux ; la tâche de nuit n'ouvre pas le tri tant que la session `trier-nuit-2026-12-11` reste ouverte.
+- **État** : nuit du 2026-12-14 triée (#4050). Base locale remise à neuf par David le 2026-12-14 : le décor a changé (30 élèves dans 8 classes, 4 par classe au lieu de 6) ; `base-locale-paquet9` sur Chrome : 16 rouges sur 43, attendus du décor du 2026-11-23. Les compteurs de Mathoux lisent désormais la base (#4053).
+- **Prochaine action** : trier la nuit du 2026-12-15, qui jouera sur la base neuve : attendre beaucoup de rouges de décor dans `base-locale-paquet9` (et sans doute ailleurs) ; les remettre sur le décor neuf, en lisant la base quand le nombre dépend du remplissage. Suivre aussi `changement-de-compte` (iPhone) et E107 (état de l'éditeur dans le message d'échec).
+- **En attente de David** : rien.
+- **Pièges en cours** : le décor de `db:neuf` dépend du contenu de la prod et de l'arbre des notions du jour : un nombre du décor écrit en dur casse au remplissage suivant ; WebKit interdit de jour ; un rejeu raté de `cahier-pastilles` laisse sa pastille dans la séance ; la tâche de nuit n'ouvre pas le tri tant que la session `trier-nuit-2026-12-11` reste ouverte.
 - **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
@@ -69,6 +69,14 @@ n'a pas été ouverte par la nuit (`trier-nuit-2026-12-11` encore ouverte) : tri
   WebKit : la nuit suivante dira.
 
 Suivi du 13 : `cahier-pastilles-auto` sur iPhone vert cette nuit (le pointeur écarté tient).
+
+**Après le tri, même jour** : David remet la base à neuf (`pnpm db:neuf`). Le remplissage calcule
+les Mathoux sur l'arbre et les modèles du jour : 38 en 1SPE 2 et 32 en 2DE 3 (51 et 71 le
+2026-11-23), et 4 élèves par classe au lieu de 6 (30 élèves dans 8 classes). La garde de #4050
+aurait sauté le test pour toujours : les compteurs (Mathoux et élèves) sont maintenant lus en base
+avec la règle de la page, sans garde (choix de David, « je suis tes recos »). Vert sur Chrome,
+Firefox et Android. Le reste de `base-locale-paquet9` sur Chrome : 16 rouges sur 43, tous sur des
+attendus du décor de novembre ; laissés à la nuit du 2026-12-15.
 
 ## Nuit du 2026-12-13
 

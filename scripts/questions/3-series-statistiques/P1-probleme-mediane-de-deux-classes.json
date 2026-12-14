@@ -1,0 +1,263 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "3-056"
+	},
+	"title": "Problème : la note médiane de deux classes",
+	"description": "Deux classes, un tableau d'effectifs et un diagramme en barres : la médiane de chacune (erreurs : milieu de la ligne des notes, note la plus fréquente, rang donné)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Deux classes de 3e ont passé le même contrôle, noté sur $10$.\n\nVoici les notes de la classe A :\n\n```effectifs\ntitre: Note sur 10\n4 = 2\n5 = 3\n6 = 5\n7 = 4\n8 = 6\n9 = 3\nlignes: effectifs\n```\n\nLe diagramme donne les notes de la classe B :\n\n```barres\ntitre: Notes de la classe B\naxes: Note ; Nombre d'élèves\naxe: 0 à 10, de 1 en 1\n4 = 2\n5 = 3\n6 = 4\n7 = 5\n8 = 7\n9 = 9\ndescription: Diagramme en barres des effectifs de chaque note, de 4 à 9.\n```\n\nDonne la note médiane de chaque classe.\n\nClasse A : $?$\n\nClasse B : $?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "7",
+					"expectedErrors": [
+						{
+							"answer": "6{,}5",
+							"message": "Tu as pris le milieu de la ligne des notes : il faut tenir compte des effectifs, en comptant les élèves.",
+							"label": "Milieu de la ligne des notes"
+						},
+						{
+							"answer": "8",
+							"message": "C'est la note la plus fréquente : la médiane partage les élèves en deux groupes de même effectif.",
+							"label": "Note de plus grand effectif"
+						},
+						{
+							"answer": "12",
+							"message": "C'est le rang de la médiane : cherche la note de l'élève qui a ce rang, avec les effectifs cumulés.",
+							"label": "Rang donné pour la médiane"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "8",
+					"expectedErrors": [
+						{
+							"answer": "6{,}5",
+							"message": "Tu as pris le milieu de la ligne des notes : il faut tenir compte des effectifs, en comptant les élèves.",
+							"label": "Milieu de la ligne des notes"
+						},
+						{
+							"answer": "9",
+							"message": "C'est la note la plus fréquente : la médiane partage les élèves en deux groupes de même effectif.",
+							"label": "Note de plus grand effectif"
+						},
+						{
+							"answer": "15",
+							"message": "C'est le rang de la médiane : cherche la note de l'élève qui a ce rang, avec les effectifs cumulés.",
+							"label": "Rang donné pour la médiane"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Classe A : $N=23$ est impair : la médiane est la $12^{\\text{e}}$ note. Effectifs cumulés : $4$ → $2$ ; $5$ → $5$ ; $6$ → $10$ ; $7$ → $14$ ; $8$ → $20$ ; $9$ → $23$. Médiane : $\\textcolor{{{color:primary.0}}}{7}$.",
+					"Classe B : $N=30$ est pair : la médiane est la moyenne des $15^{\\text{e}}$ et $16^{\\text{e}}$ notes. Effectifs cumulés : $4$ → $2$ ; $5$ → $5$ ; $6$ → $9$ ; $7$ → $14$ ; $8$ → $21$ ; $9$ → $30$. Médiane : $\\textcolor{{{color:primary.0}}}{8}$."
+				]
+			},
+			"hint": "Pour chaque classe : effectif total, rang du milieu, effectifs cumulés, puis la note qui atteint ce rang."
+		},
+		{
+			"statement": "Deux classes de 3e ont passé le même contrôle, noté sur $20$.\n\nLe diagramme donne les notes de la classe A :\n\n```barres\ntitre: Notes de la classe A\naxes: Note ; Nombre d'élèves\naxe: 0 à 7, de 1 en 1\n8 = 3\n9 = 4\n10 = 4\n11 = 5\n12 = 6\n13 = 3\ndescription: Diagramme en barres des effectifs de chaque note, de 8 à 13.\n```\n\nVoici les notes de la classe B :\n\n```effectifs\ntitre: Note sur 20\n8 = 1\n9 = 2\n10 = 3\n11 = 3\n12 = 5\n13 = 6\nlignes: effectifs\n```\n\nDonne la note médiane de chaque classe.\n\nClasse A : $?$\n\nClasse B : $?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "11",
+					"expectedErrors": [
+						{
+							"answer": "10{,}5",
+							"message": "Tu as pris le milieu de la ligne des notes : il faut tenir compte des effectifs, en comptant les élèves.",
+							"label": "Milieu de la ligne des notes"
+						},
+						{
+							"answer": "12",
+							"message": "C'est la note la plus fréquente : la médiane partage les élèves en deux groupes de même effectif.",
+							"label": "Note de plus grand effectif"
+						},
+						{
+							"answer": "13",
+							"message": "C'est le rang de la médiane : cherche la note de l'élève qui a ce rang, avec les effectifs cumulés.",
+							"label": "Rang donné pour la médiane"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "12",
+					"expectedErrors": [
+						{
+							"answer": "10{,}5",
+							"message": "Tu as pris le milieu de la ligne des notes : il faut tenir compte des effectifs, en comptant les élèves.",
+							"label": "Milieu de la ligne des notes"
+						},
+						{
+							"answer": "13",
+							"message": "C'est la note la plus fréquente : la médiane partage les élèves en deux groupes de même effectif.",
+							"label": "Note de plus grand effectif"
+						},
+						{
+							"answer": "10",
+							"message": "C'est le rang de la médiane : cherche la note de l'élève qui a ce rang, avec les effectifs cumulés.",
+							"label": "Rang donné pour la médiane"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Classe A : $N=25$ est impair : la médiane est la $13^{\\text{e}}$ note. Effectifs cumulés : $8$ → $3$ ; $9$ → $7$ ; $10$ → $11$ ; $11$ → $16$ ; $12$ → $22$ ; $13$ → $25$. Médiane : $\\textcolor{{{color:primary.0}}}{11}$.",
+					"Classe B : $N=20$ est pair : la médiane est la moyenne des $10^{\\text{e}}$ et $11^{\\text{e}}$ notes. Effectifs cumulés : $8$ → $1$ ; $9$ → $3$ ; $10$ → $6$ ; $11$ → $9$ ; $12$ → $14$ ; $13$ → $20$. Médiane : $\\textcolor{{{color:primary.0}}}{12}$."
+				]
+			},
+			"hint": "Pour chaque classe : effectif total, rang du milieu, effectifs cumulés, puis la note qui atteint ce rang."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Milieu de la ligne des notes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6{,}5", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le milieu de la ligne des notes : il faut tenir compte des effectifs, en comptant les élèves."
+			}
+		},
+		{
+			"description": "Erreur : Note de plus grand effectif",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["8", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la note la plus fréquente : la médiane partage les élèves en deux groupes de même effectif."
+			}
+		},
+		{
+			"description": "Erreur : Rang donné pour la médiane",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rang de la médiane : cherche la note de l'élève qui a ce rang, avec les effectifs cumulés."
+			}
+		},
+		{
+			"description": "Erreur : Milieu de la ligne des notes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7", "6{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le milieu de la ligne des notes : il faut tenir compte des effectifs, en comptant les élèves."
+			}
+		},
+		{
+			"description": "Erreur : Note de plus grand effectif",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la note la plus fréquente : la médiane partage les élèves en deux groupes de même effectif."
+			}
+		},
+		{
+			"description": "Erreur : Rang donné pour la médiane",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rang de la médiane : cherche la note de l'élève qui a ce rang, avec les effectifs cumulés."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["11", "12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Milieu de la ligne des notes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10{,}5", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le milieu de la ligne des notes : il faut tenir compte des effectifs, en comptant les élèves."
+			}
+		},
+		{
+			"description": "Erreur : Note de plus grand effectif",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["12", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la note la plus fréquente : la médiane partage les élèves en deux groupes de même effectif."
+			}
+		},
+		{
+			"description": "Erreur : Rang donné pour la médiane",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["13", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rang de la médiane : cherche la note de l'élève qui a ce rang, avec les effectifs cumulés."
+			}
+		},
+		{
+			"description": "Erreur : Milieu de la ligne des notes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["11", "10{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le milieu de la ligne des notes : il faut tenir compte des effectifs, en comptant les élèves."
+			}
+		},
+		{
+			"description": "Erreur : Note de plus grand effectif",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["11", "13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la note la plus fréquente : la médiane partage les élèves en deux groupes de même effectif."
+			}
+		},
+		{
+			"description": "Erreur : Rang donné pour la médiane",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["11", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rang de la médiane : cherche la note de l'élève qui a ce rang, avec les effectifs cumulés."
+			}
+		}
+	]
+}

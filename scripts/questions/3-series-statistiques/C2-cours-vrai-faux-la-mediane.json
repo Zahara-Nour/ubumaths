@@ -1,0 +1,125 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "3-056"
+	},
+	"title": "Cours : vrai ou faux sur la médiane",
+	"description": "Vrai ou faux : ranger d'abord (vrai), toujours une valeur de la série (faux), une valeur extrême change la médiane (faux)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour trouver la médiane d'une série, il faut d'abord ranger ses valeurs dans l'ordre croissant.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La médiane est la valeur du milieu de la série **rangée**.",
+					"Sans ranger les valeurs, la valeur du milieu de la liste ne veut rien dire."
+				]
+			},
+			"hint": "La médiane est la valeur « du milieu » de la série rangée : elle dépend du rang des valeurs, pas de leur taille."
+		},
+		{
+			"statement": "La médiane d'une série est toujours une des valeurs de la série.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Avec un effectif pair, c'est la moyenne de deux valeurs.",
+					"Exemple : $3\\ ;\\ 5\\ ;\\ 8\\ ;\\ 10$ a pour médiane $\\dfrac{5+8}{2}=6{,}5$, qui n'est pas une valeur de la série."
+				]
+			},
+			"hint": "La médiane est la valeur « du milieu » de la série rangée : elle dépend du rang des valeurs, pas de leur taille."
+		},
+		{
+			"statement": "Si on remplace la plus grande valeur d'une série par une valeur encore plus grande, la médiane change.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La plus grande valeur reste la dernière de la série rangée.",
+					"La valeur du milieu ne bouge pas : la médiane ne change pas (la moyenne, elle, augmente)."
+				]
+			},
+			"hint": "La médiane est la valeur « du milieu » de la série rangée : elle dépend du rang des valeurs, pas de leur taille."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

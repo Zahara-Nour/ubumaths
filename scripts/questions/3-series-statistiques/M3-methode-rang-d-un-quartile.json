@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > quartiles",
+		"point": "3-029"
+	},
+	"title": "Méthode : le rang d'un quartile",
+	"description": "Choisir le rang de Q1 ou Q3 sans calculer, N = 30 : 8e, 23e (pièges : arrondi au-dessous, moyenne de deux valeurs, rang de la médiane)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une série a pour effectif total $30$.\n\nLe premier quartile $Q_1$ est…\n\n```choix\n- la $8^{\\text{e}}$ valeur\n- la $7^{\\text{e}}$ valeur\n- la moyenne de la $7^{\\text{e}}$ et de la $8^{\\text{e}}$ valeur\n- la $15^{\\text{e}}$ valeur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{30}{4}=7{,}5$ : ce rang n'est pas entier.",
+					"On l'arrondit à l'entier **supérieur** : $Q_1$ est la $8^{\\text{e}}$ valeur."
+				]
+			},
+			"hint": "Rang de $Q_1$ : $\\dfrac{N}{4}$ ; rang de $Q_3$ : $\\dfrac{3N}{4}$ ; un rang non entier s'arrondit à l'entier supérieur."
+		},
+		{
+			"statement": "Une série a pour effectif total $30$.\n\nLe troisième quartile $Q_3$ est…\n\n```choix\n- la $23^{\\text{e}}$ valeur\n- la $22^{\\text{e}}$ valeur\n- la moyenne de la $22^{\\text{e}}$ et de la $23^{\\text{e}}$ valeur\n- la $15^{\\text{e}}$ valeur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{3\\times 30}{4}=22{,}5$ : ce rang n'est pas entier.",
+					"On l'arrondit à l'entier **supérieur** : $Q_3$ est la $23^{\\text{e}}$ valeur."
+				]
+			},
+			"hint": "Rang de $Q_1$ : $\\dfrac{N}{4}$ ; rang de $Q_3$ : $\\dfrac{3N}{4}$ ; un rang non entier s'arrondit à l'entier supérieur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "8e",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 7e (arrondi au-dessous)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moyenne des 7e et 8e",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 15e (médiane)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "23e",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 22e (arrondi au-dessous)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moyenne des 22e et 23e",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 15e (médiane)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

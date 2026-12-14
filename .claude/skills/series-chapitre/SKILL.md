@@ -271,6 +271,12 @@ Pièges propres à ces modèles :
 - Message d'erreur prévu qui contient une exponentielle seule (`$e^{x}$`, `$x = e^{X}$`) : `question:specs` le réécrit
   avec `\exponentialE` et la spec reste rouge ; l'écrire en mots (« l'exponentielle de $x$ ») (Logarithme de Tle spé,
   2026-12-13). Total de questions d'une composition : le calculer par script, jamais à la main (198 annoncé, 199 réels).
+- `question:specs --template <uuid>` (modèle lu en prod) sort en **code 1** « NON importable » à cause des clés `created_at`,
+  `updated_at`, `created_by` : sans importance pour l'inventaire, lire les lignes `Specs`, `Tirages` et `Avertissement`
+  (Convexité de Tle comp., 2026-12-14).
+- Chapitre déjà fait dans un niveau voisin (Convexité de Tle spé → Tle comp.) : partir de son fichier de séries, retirer ce
+  que le BO du niveau n'a pas, revoir les variations écartées (ln gardé quand il vient plus tôt dans l'année) ; souvent
+  aucun modèle à écrire, et le chantier se fait sans lot ni migration (Convexité de Tle comp., 2026-12-14).
 - Réponse attendue de 5 chiffres ou plus (15 000√3) : jugée « forme non optimale » (espace des milliers) ; choisir des
   données qui la gardent sous 10 000. Commit du fichier des séries : le type `data` est refusé par commitlint
   (`feat(series): …`).
