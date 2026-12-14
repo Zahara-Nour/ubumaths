@@ -1,0 +1,95 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TCOMP-255"
+	},
+	"title": "Méthode : résoudre y′ = ay + b avec une condition initiale, étapes",
+	"description": "Ranger les étapes : (isoler y′), solution constante, solutions C e^(ax) − b/a, condition initiale, conclusion ; y′ = −2y + 6 et y′ + 4y = 8",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche la solution $f$ de l'équation différentielle $y'=-2y+6$ telle que $f(0)=1$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Solution constante : $0=-2c+6$ donne $c=3$.\n- Les solutions sont les fonctions $x\\mapsto Ce^{-2x}+3$, $C\\in\\mathbb{R}$.\n- Condition initiale : $f(0)=C+3=1$, donc $C=-2$.\n- Conclusion : $f(x)=-2e^{-2x}+3$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On trouve la solution constante, qui donne la forme des solutions ; la condition initiale fixe ensuite $C$.",
+					"Le piège : utiliser $f(0)=1$ avant d'avoir la forme générale, ou prendre $C=1$ sans retirer la solution constante."
+				]
+			},
+			"hint": "On cherche la solution constante, puis toutes les solutions, puis celle qui vérifie la condition."
+		},
+		{
+			"statement": "On cherche la solution $f$ de l'équation différentielle $y'+4y=8$ telle que $f(0)=5$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On isole $y'$ : $y'=-4y+8$.\n- Solution constante : $c=-\\dfrac{8}{-4}=2$.\n- Les solutions sont les fonctions $x\\mapsto Ce^{-4x}+2$, $C\\in\\mathbb{R}$.\n- Condition initiale : $f(0)=C+2=5$, donc $C=3$.\n- Conclusion : $f(x)=3e^{-4x}+2$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'équation n'est pas sous la forme $y'=ay+b$ : on isole d'abord $y'$, ce qui donne $a=-4$ et $b=8$.",
+					"Le piège : lire $a=4$ dans $y'+4y=8$, sans changer le signe."
+				]
+			},
+			"hint": "On cherche la solution constante, puis toutes les solutions, puis celle qui vérifie la condition."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

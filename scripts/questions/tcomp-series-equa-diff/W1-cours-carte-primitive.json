@@ -1,0 +1,50 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives : notion",
+		"point": "TCOMP-246"
+	},
+	"title": "Carte : primitive d'une fonction",
+	"description": "Carte de cours : F′ = f sur I, solution de y′ = f, F + C aussi primitive, deux primitives diffèrent d'une constante, une seule avec F(x₀) = y₀",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une primitive d'une fonction f sur un intervalle I ? Combien f en a-t-elle, et combien prennent une valeur donnée en un point ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ est une fonction définie sur un intervalle $I$. Une **primitive** de $f$ sur $I$ est une fonction $F$ dérivable sur $I$ telle que $F'=f$ sur $I$.",
+					"Autrement dit, $F$ est une solution de l'équation différentielle $y'=f$ : on connaît la vitesse de variation $f$, on cherche la fonction.",
+					"Si $F$ est une primitive de $f$, alors pour toute constante $C$, $F+C$ en est une aussi : $(F+C)'=F'=f$.",
+					"Deux primitives de $f$ sur $I$ **diffèrent d'une constante** : si $F$ et $G$ en sont, $G-F$ est constante sur $I$.",
+					"Pour $x_0$ dans $I$ et un réel $y_0$, il existe **une seule** primitive $F$ de $f$ telle que $F(x_0)=y_0$.",
+					"Exemple : $F(x)=x^2$ et $G(x)=x^2+7$ sont deux primitives de $f(x)=2x$ ; celle qui vaut $3$ en $0$ est $x\\mapsto x^2+3$."
+				]
+			},
+			"hint": "Une primitive se reconnaît en la dérivant."
+		},
+		{
+			"statement": "$F(x)=x^2$ et $G(x)=x^2+7$ : pourquoi sont-elles toutes deux des primitives de $f(x)=2x$ ? Laquelle des primitives de $f$ vaut $3$ en $0$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ est une fonction définie sur un intervalle $I$. Une **primitive** de $f$ sur $I$ est une fonction $F$ dérivable sur $I$ telle que $F'=f$ sur $I$.",
+					"Autrement dit, $F$ est une solution de l'équation différentielle $y'=f$ : on connaît la vitesse de variation $f$, on cherche la fonction.",
+					"Si $F$ est une primitive de $f$, alors pour toute constante $C$, $F+C$ en est une aussi : $(F+C)'=F'=f$.",
+					"Deux primitives de $f$ sur $I$ **diffèrent d'une constante** : si $F$ et $G$ en sont, $G-F$ est constante sur $I$.",
+					"Pour $x_0$ dans $I$ et un réel $y_0$, il existe **une seule** primitive $F$ de $f$ telle que $F(x_0)=y_0$.",
+					"Exemple : $F(x)=x^2$ et $G(x)=x^2+7$ sont deux primitives de $f(x)=2x$ ; celle qui vaut $3$ en $0$ est $x\\mapsto x^2+3$."
+				]
+			},
+			"hint": "Dérive F et G, puis compare-les."
+		}
+	],
+	"testSpecs": []
+}

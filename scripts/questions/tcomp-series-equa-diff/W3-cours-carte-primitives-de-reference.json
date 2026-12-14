@@ -1,0 +1,56 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+		"point": "TCOMP-251"
+	},
+	"title": "Carte : primitives des fonctions de référence",
+	"description": "Carte de cours : primitives de a, xⁿ (n ≠ −1), 1/x², 1/√x, 1/x, eˣ, linéarité, exemple",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Donne une primitive de chaque fonction de référence : $a$, $x^n$ ($n\\neq-1$), $\\dfrac{1}{x^2}$, $\\dfrac{1}{\\sqrt{x}}$, $\\dfrac{1}{x}$, $e^{x}$. Comment primitiver une somme ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Sur un intervalle où la fonction est définie, une primitive de :",
+					"$x\\mapsto a$ ($a$ réel) est $x\\mapsto ax$ ;",
+					"$x\\mapsto x^n$ ($n$ entier, $n\\neq-1$) est $x\\mapsto\\dfrac{x^{n+1}}{n+1}$ ;",
+					"$x\\mapsto\\dfrac{1}{x^2}$ est $x\\mapsto-\\dfrac{1}{x}$ (sur $]0;+\\infty[$ ou $]-\\infty;0[$) ;",
+					"$x\\mapsto\\dfrac{1}{\\sqrt{x}}$ est $x\\mapsto2\\sqrt{x}$ (sur $]0;+\\infty[$) ;",
+					"$x\\mapsto\\dfrac{1}{x}$ est $x\\mapsto\\ln x$ (sur $]0;+\\infty[$) ;",
+					"$x\\mapsto e^{x}$ est $x\\mapsto e^{x}$.",
+					"Linéarité : si $F$ et $G$ sont des primitives de $f$ et $g$, alors $F+G$ est une primitive de $f+g$, et $kF$ une primitive de $kf$.",
+					"Exemple : une primitive de $3x^2-\\dfrac{4}{x}$ sur $]0;+\\infty[$ est $x^3-4\\ln x$."
+				]
+			},
+			"hint": "Pense à l'envers : quelle fonction a pour dérivée celle-ci ?"
+		},
+		{
+			"statement": "Quelle est une primitive de $3x^2-\\dfrac{4}{x}$ sur $]0;+\\infty[$ ? Sur quelles primitives de référence s'appuie-t-on ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Sur un intervalle où la fonction est définie, une primitive de :",
+					"$x\\mapsto a$ ($a$ réel) est $x\\mapsto ax$ ;",
+					"$x\\mapsto x^n$ ($n$ entier, $n\\neq-1$) est $x\\mapsto\\dfrac{x^{n+1}}{n+1}$ ;",
+					"$x\\mapsto\\dfrac{1}{x^2}$ est $x\\mapsto-\\dfrac{1}{x}$ (sur $]0;+\\infty[$ ou $]-\\infty;0[$) ;",
+					"$x\\mapsto\\dfrac{1}{\\sqrt{x}}$ est $x\\mapsto2\\sqrt{x}$ (sur $]0;+\\infty[$) ;",
+					"$x\\mapsto\\dfrac{1}{x}$ est $x\\mapsto\\ln x$ (sur $]0;+\\infty[$) ;",
+					"$x\\mapsto e^{x}$ est $x\\mapsto e^{x}$.",
+					"Linéarité : si $F$ et $G$ sont des primitives de $f$ et $g$, alors $F+G$ est une primitive de $f+g$, et $kF$ une primitive de $kf$.",
+					"Exemple : une primitive de $3x^2-\\dfrac{4}{x}$ sur $]0;+\\infty[$ est $x^3-4\\ln x$."
+				]
+			},
+			"hint": "Primitive chaque terme, puis additionne."
+		}
+	],
+	"testSpecs": []
+}
