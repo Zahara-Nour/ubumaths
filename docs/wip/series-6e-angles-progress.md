@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, migration de rangement écrite (PR #4054 ouverte)._
+_Mis à jour le 2026-12-14, après #4054._
 
-- **État** : 14 brouillons en prod, erreurs prévues écrites (c8741112 : 9, e60b68f8 : 13) ; migration
-  `20261214100052` sur la branche, test vert avec, rouge sans · **Prochaine action** : revue `security-auditor`,
-  push, `pr:merger 4054`, puis `db:migrate` (lire `migration list --linked` avant) · **En attente de David** :
-  `db:migrate` après le merge · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
-  `../ubumaths-wt-series-6e-angles`, `feat/series-6e-angles`.
+- **État** : 14 brouillons en prod, erreurs prévues écrites ; migration de rangement `20261214100052` mergée
+  (#4054), seule en attente en prod · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod,
+  puis relecture des brouillons dans `/dev/modeles?noeud=6&statut=draft` · **En attente de David** :
+  `pnpm db:migrate` depuis le dépôt principal · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
+  branche** : aucun (retiré par `pr:merger`) ; le fichier des séries se fera dans un nouveau worktree.
 
 ---
 
@@ -213,3 +213,4 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues de 2 cases) : oui ? Reco
   lots ; simulation du lot : 2 cibles identiques, specs vertes.
 - `security-auditor` : aucun finding (diff avec la migration des fractions : données seules ; 14 ids en `draft`, 0
   rangé, 0 tag en prod ; points 6-168 à 6-172 sur les nœuds attendus).
+- PR #4054 mergée par `pr:merger`. `migration list --linked` : seule `20261214100052` en attente.
