@@ -1,0 +1,97 @@
+{
+	"migration": "supabase/migrations/20261214111816_questions_tcomp_series_geometrique_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "624101fc-751d-4397-bac5-7966d2cd9089",
+			"title": "Carte de cours : loi géométrique, P(X = k), P(X > k) et espérance",
+			"fichier": "W1-cours-carte-loi-geometrique.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-364"]
+		},
+		{
+			"id": "be7d3a16-8cae-4115-9b2c-6fdddf460446",
+			"title": "Algorithme : simuler le rang du premier succès en Python",
+			"fichier": "W10-algorithme-simuler-loi-geometrique.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-293"]
+		},
+		{
+			"id": "7aa97dd6-f5eb-4a57-b9a7-5bf9ec3b1958",
+			"title": "Carte de cours : absence de mémoire de la loi géométrique",
+			"fichier": "W2-cours-carte-absence-de-memoire.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "absence de mémoire",
+			"points": ["TCOMP-294"]
+		},
+		{
+			"id": "4fbb104d-f433-453c-a7c4-478c57a86184",
+			"title": "Méthode : loi géométrique, quelle expression pour cette probabilité ?",
+			"fichier": "W3-methode-quel-calcul-loi-geometrique.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "b19062d4-ccd5-4a35-ad23-1a1dafc66798",
+			"title": "Méthode : justifier qu'une variable suit une loi géométrique (étapes)",
+			"fichier": "W4-methode-justifier-loi-geometrique.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-368"]
+		},
+		{
+			"id": "9d72f1fa-7ee7-4117-a32f-0d6c4a7c99d5",
+			"title": "Loi binomiale, loi géométrique ou aucune des deux ?",
+			"fichier": "W5-application-binomiale-ou-geometrique.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-368"]
+		},
+		{
+			"id": "9418b1ee-f4b4-4992-b00d-cba87ff6b46e",
+			"title": "Loi géométrique : trouver un seuil avec le logarithme",
+			"fichier": "W6-application-seuil-par-logarithme.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-298"]
+		},
+		{
+			"id": "f9c2527c-6bbb-4772-96e2-2dbc6bd83d2a",
+			"title": "Loi géométrique : nombre moyen d'essais et paramètre p",
+			"fichier": "W7-application-esperance-loi-geometrique.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-365"]
+		},
+		{
+			"id": "ccf9d5b4-88e2-4ea9-9b7c-e86fc8695f8c",
+			"title": "Loi géométrique sans mémoire : déjà m échecs, et ensuite ?",
+			"fichier": "W8-application-absence-de-memoire-en-situation.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "absence de mémoire",
+			"points": ["TCOMP-301"]
+		},
+		{
+			"id": "3f48b2c0-6c86-4905-9a34-20c7df03970c",
+			"title": "Problème : temps d'attente du premier évènement (loi géométrique)",
+			"fichier": "W9-probleme-temps-d-attente.json",
+			"branche": "Probabilités",
+			"notion": "Autres lois",
+			"sousNotion": "loi géométrique",
+			"points": ["TCOMP-368"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
