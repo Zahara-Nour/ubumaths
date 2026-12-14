@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4081._
+_Mis à jour le 2026-12-14, après le commit de l'« En clair » du carnet._
 
-- **État** : PR A mergée (#4081) : « En clair » affiché seul, technique repliée, images des docs.
-  L'« En clair » du carnet a été confronté au code : 22 points exacts, 11 à corriger (§ « En clair
-  du carnet — confronté au code » plus bas). · **Prochaine action** : corriger l'exemple du carnet
-  d'après cette liste, l'insérer dans `systeme/carnet-de-liaison.md` (`## En clair` sous le titre),
-  commit doc direct sur `main` ; puis PR B (`pnpm doc:captures`) et lots d'écriture prof d'abord.
-  · **En attente de David** : rien. · **Pièges** : l'« En clair » se vérifie contre le code (libellés
-  exacts de l'écran) ; captures sur base LOCALE, comptes fictifs. · **Worktree / branche** : aucun
-  (PR B : nouveau worktree).
+- **État** : PR A mergée (#4081). « En clair » du carnet corrigé (11 points) et inséré dans
+  `systeme/carnet-de-liaison.md`, commit doc sur `main`. · **Prochaine action** : PR B
+  (`pnpm doc:captures`, nouveau worktree `ubumaths-wt-doc-en-clair-captures`) ; en parallèle, lots
+  d'écriture, prof d'abord (classes, évaluations, cahier, cours, fiches). · **En attente de David** :
+  qu'il relise l'« En clair » du carnet sur la page Documentation (premier exemple réel). · **Pièges** :
+  l'« En clair » se vérifie contre le code (libellés exacts de l'écran) ; captures sur base LOCALE,
+  comptes fictifs. · **Worktree / branche** : aucun.
 
 ## Demande de David (2026-12-14)
 
@@ -239,3 +238,7 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
     envoi en échec » en attendant.
 11. Historique : l'élève ne voit que les 30 derniers courriels ; effacés au bout d'un an ; le prof
     n'a pas de liste.
+
+**Fait (2026-12-14)** : les 11 corrections appliquées, « En clair » inséré sous le titre de
+`systeme/carnet-de-liaison.md` (libellés de l'écran revérifiés par grep : « Envoyer la confirmation »,
+« Renvoyer la confirmation », « Retirer cette adresse », « Je ne suis pas le parent de cet élève »).
