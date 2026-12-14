@@ -1,7 +1,7 @@
 """Ajoute les erreurs prévues (et leurs specs) aux 20 modèles publiés repris dans les séries du
 chantier series-seconde-vecteurs, exportés dans scripts/questions/2-series-vecteurs-publies/.
 
-Phase 0 validée par David le 2026-12-13 : docs/wip/series-seconde-vecteurs-progress.md, section
+Phase 0 validée par David le 2026-12-13 : docs/archive/wip/series-seconde-vecteurs-progress.md, section
 « Lot des modèles : phase 0 », « Publiés à compléter ». Seules les cases d'écriture en reçoivent
 (ni choix, ni étapes à ranger). Le juge compare la valeur : une erreur qui peut valoir la réponse
 juste pour un tirage (variables et conditions du modèle publié, qui ne changent pas) est marquée

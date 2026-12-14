@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4041._
+_Mis à jour le 2026-12-14, après #4048. Chantier clos._
 
-- **État** : 16 brouillons en prod, erreurs prévues des 20 publiés écrites (20/20 vérifiés), rangement mergé (#4041)
-  · **Prochaine action** : fichier des séries · **En attente de David** : `publier-lot --publier` (commande à la fin
-  du Journal) ·
-  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun (retiré
-  au merge) ; le fichier des séries aura le sien.
+- **État** : 24 séries en prod, rattachées au modèle de chapitre (0 chapitre lié) · **Prochaine action** : aucune ·
+  **En attente de David** : décider s'il complète deux Préparations de 1re spé avec les Cours de ce chapitre (fin du
+  Journal) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun.
 
 ---
 
@@ -232,3 +230,14 @@ pnpm tsx scripts/update-published-questions.ts --lot series-2de-vecteurs --publi
 - 2026-12-14 : `db:migrate` par David ; 16/16 rangés et tagués en prod (vérifié). Relecture validée par David (« je
   valide »). Simulation de `publier-lot` : 16 brouillons passent le contrôle. Publication, par David :
   `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/2-series-vecteurs --publier`
+- 2026-12-14 : `creer-series-chapitre --publier` lancé par David : 24 enregistrées, 24 rattachées, 0 publication
+  (0 chapitre lié). Vérifié en prod : 24 séries rattachées au modèle, aucune sans notion ni partie, 1 en section
+  Préparation. PR #4048 (fichier avec ses ids, générateur). Deux pièges ajoutés au skill (commande
+  `update-published-questions` à donner depuis le dépôt principal ; `pnpm voir --ordi` pour le bas du bloc).
+- Préparations des niveaux suivants : en 1re spé, deux lignes attendaient des Cours de 2de sur les vecteurs.
+  - ch. 7 Produit scalaire, « Vecteurs et distances dans un repère orthonormé » (« un Cours de vecteurs ») :
+    C9 `f7ed03ed` « Cours : calculer avec des coordonnées » et C7 `3d4b2216` « Cours : base orthonormée et
+    coordonnées d'un vecteur » en tête. Le projeté orthogonal reste sans modèle.
+  - ch. 8 Géométrie repérée, « Milieu et distance dans un repère orthonormé » : C11 `1eb05c54` « Cours : distance et
+    milieu dans un repère » en tête (la ligne attendait surtout un Cours d'équations de droites, toujours absent).
+    Proposé à David, à faire par le fichier de chaque chapitre (simulation, puis `--publier` par David).

@@ -1,7 +1,7 @@
 """Écrit les 16 modèles neufs du chantier series-seconde-vecteurs (2de, « Décrire un déplacement : les
 vecteurs ») dans scripts/questions/2-series-vecteurs/.
 
-Phase 0 validée par David le 2026-12-13 : docs/wip/series-seconde-vecteurs-progress.md, section
+Phase 0 validée par David le 2026-12-13 : docs/archive/wip/series-seconde-vecteurs-progress.md, section
 « Lot des modèles : phase 0 », groupes A à H.
 
 Formes (comme le lot series-seconde-information) :

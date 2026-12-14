@@ -282,6 +282,12 @@ Pièges propres à ces modèles :
   main » : vérifier `gh pr view <n> --json headRefOid,mergeable`, puis relancer (Division 6e, 2026-12-13).
 - Migration de rangement mergée : la lire dans `migration list --linked` **avant** de demander `db:migrate` ; le
   `db:migrate` d'une autre session a pu l'appliquer déjà (Division 6e, 2026-12-13). Vérifier alors le rangement en prod.
+- Commande `update-published-questions --publier` donnée avec le chemin du **worktree de rangement** : `pr:merger` retire
+  ce worktree au merge, et la commande ne marche plus si David ne l'a pas encore lancée. Le lot est sur `main` depuis
+  la PR du lot : la donner depuis le dépôt principal (`pnpm tsx scripts/update-published-questions.ts --lot …`)
+  (Vecteurs 2de, 2026-12-14).
+- `pnpm voir` de la page du chapitre côté prof sur iPhone : image coupée à 6000 px, le bas du bloc (bilans) n'y est
+  pas ; ajouter `--ordi` pour voir la fin du bloc et le tableau du prof (Vecteurs 2de, 2026-12-14).
 - CI rouge sur des tests d'outillage hors sujet (`pr-merger`, `bilan-machine`, `series-chapitre`) en « Test timed out
   in 5000ms » : runner chargé ; relancer le job (`gh run rerun <id> --failed`), puis `pr:merger` (Opérations 6e).
 
