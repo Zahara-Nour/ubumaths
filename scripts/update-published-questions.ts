@@ -39,7 +39,7 @@
  *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3, angles-erreurs-6,
  *          binomiale-erreurs-tspe, series-2de-equations, fonctions-lineaires-erreurs-3,
  *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp,
- *          pourcentages-erreurs-6
+ *          pourcentages-erreurs-6, trigo-erreurs-tspe
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -643,6 +643,29 @@ const EQUATIONS_ESPACE_ERREURS_TSPE: readonly string[] = [
 	'eae25eba-49aa-4be5-a3ae-eef9ec4e0a31' // T_SPE « Espace : projeté orthogonal d'un point sur une droite »
 ];
 
+const TRIGO_ERREURS_TSPE: readonly string[] = [
+	'0a2d3681-eb19-43db-89e9-762c406d9db4', // T_SPE « Dériver une fonction construite avec cos et sin »
+	'42f091c1-35f2-47e4-8fb3-e38c1bbf0dfd', // T_SPE « Résoudre cos(2x) = a ou sin(2x) = a sur un intervalle »
+	'463f483e-51e1-49f9-a347-2e33bdef954a', // T_SPE « Résoudre cos x ≥ a ou cos x < a sur un tour »
+	'5072030d-8036-4621-a92b-75df54d371f9', // T_SPE « Lire la période sur la courbe d'une fonction trigonométrique »
+	'5a89b292-e311-40fb-9115-e6572d031e40', // 1_SPE « Cosinus et sinus des angles remarquables »
+	'679a2e3e-d034-4c9f-8c8f-5e0b6f545d1a', // 1_SPE « Cosinus et sinus d'angles associés »
+	'68db64b0-95a8-4173-9bae-1125a1e36ea3', // T_SPE « Lire une image sur une courbe »
+	'7026a36a-dc96-4d46-8c39-950220a60f82', // T_SPE « Étudier les variations d'une fonction avec cos ou sin »
+	'77b5e06d-1040-49ca-b8a4-f524ab0448ac', // T_SPE « Variations de cos et sin entre −π et π »
+	'7df468d6-647c-4b59-9a6c-026a2279fd86', // T_SPE « Période de x ↦ cos(ax + b) et x ↦ sin(ax + b) »
+	'99c772c0-3a0c-4f63-b01e-a7da4de812c4', // T_SPE « Équations trigonométriques sans solution »
+	'9c7fb7cf-42b3-462e-9a8b-4c4cd8f37278', // T_SPE « Résoudre cos x ⩽ a ou sin x ⩾ a entre −π et π (bornes comprises) »
+	'aad6c700-242c-40a4-bd13-f24b016a8a59', // 1_SPE « Lire le réel associé à un point du cercle »
+	'afd9b3ff-c4ee-4061-ab99-7589aa1dc045', // T_SPE « Résoudre sin x = a sur un tour (valeurs remarquables) »
+	'cac2d6ed-c215-4e58-aaeb-1b314476f41d', // T_SPE « Optimum d'une fonction avec cos ou sin »
+	'f7194c9d-5056-4444-8a66-78205d1dde32', // 1_SPE « Ramener un réel dans ]−π ; π] »
+	'f96d3e43-ada2-48e5-a6a8-dc2482a4b650', // T_SPE « Lire un maximum ou un minimum sur une courbe »
+	'fccd570b-6e51-4fef-88f9-fa7e61a5c673', // T_SPE « Résoudre sin x > a sur un tour »
+	'fe0dd759-e471-42a3-a25b-69201ce36882', // T_SPE « Fonction tangente : propriétés, dérivée, tangente »
+	'fece187e-691f-488b-84c6-d37c84173066' // T_SPE « Résoudre cos x = a sur un tour (valeurs remarquables) »
+];
+
 const BINOMIALE_ERREURS_TSPE: readonly string[] = [
 	'13e2d419-770b-4e97-a2f8-972d467cf2fc', // T_SPE,T_COMP « Loi géométrique : P(X = k), P(X ⩽ k), P(X > k) »
 	'570f91d5-75e6-4af8-b22b-67fae6c4bde1', // 1_SPE « Probabilité d'un événement du type X ≥ a, X < a ou a ≤ X ≤ b »
@@ -957,6 +980,10 @@ const LOTS: Record<string, Lot> = {
 	'equations-espace-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-equations-espace-erreurs',
 		cibles: EQUATIONS_ESPACE_ERREURS_TSPE
+	},
+	'trigo-erreurs-tspe': {
+		dossier: 'scripts/questions/tspe-series-trigo-erreurs',
+		cibles: TRIGO_ERREURS_TSPE
 	},
 	'binomiale-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-binomiale-erreurs',

@@ -1,0 +1,96 @@
+{
+	"id": "00b50ada-9be6-4bf6-b816-2ddde0e1db5b",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > inéquations",
+		"point": "TSPE-458"
+	},
+	"title": "Méthode : résoudre une inéquation trigonométrique sur le cercle",
+	"description": "Étapes à ranger : cos x ⩽ 1/2 et sin x > −√3/2 sur [−π ; π] (équation, points, arc, lecture des bornes)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut résoudre $\\cos x\\leqslant\\dfrac{1}{2}$ sur $\\left[-\\pi\\,;\\,\\pi\\right]$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Résoudre d'abord l'équation $\\cos x=\\dfrac{1}{2}$ : $x=-\\dfrac{\\pi}{3}$ ou $x=\\dfrac{\\pi}{3}$.\n- Placer ces deux points sur le cercle et tracer la droite verticale d'abscisse $\\dfrac{1}{2}$.\n- Colorier l'arc des points dont l'abscisse est inférieure ou égale à $\\dfrac{1}{2}$ : à gauche de la droite.\n- Lire les réels de cet arc dans $\\left[-\\pi\\,;\\,\\pi\\right]$ : $S=\\left[-\\pi\\,;\\,-\\dfrac{\\pi}{3}\\right]\\cup\\left[\\dfrac{\\pi}{3}\\,;\\,\\pi\\right]$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"```trig\npreset: custom\nangles: -pi/3, pi/3, pi\nequation: cos(x) <= 1/2\nmode: arc\nmesures: principales\n```",
+					"L'arc passe par $\\pi$ : sur $\\left[-\\pi\\,;\\,\\pi\\right]$ il se coupe en deux intervalles, $S=\\textcolor{{{color:primary.0}}}{\\left[-\\pi\\,;\\,-\\dfrac{\\pi}{3}\\right]\\cup\\left[\\dfrac{\\pi}{3}\\,;\\,\\pi\\right]}$."
+				]
+			},
+			"hint": "Commence par l'équation."
+		},
+		{
+			"statement": "On veut résoudre $\\sin x>-\\dfrac{\\sqrt{3}}{2}$ sur $\\left[-\\pi\\,;\\,\\pi\\right]$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Résoudre d'abord l'équation $\\sin x=-\\dfrac{\\sqrt{3}}{2}$ : $x=-\\dfrac{\\pi}{3}$ ou $x=-\\dfrac{2\\pi}{3}$.\n- Placer ces deux points sur le cercle et tracer la droite horizontale d'ordonnée $-\\dfrac{\\sqrt{3}}{2}$.\n- Colorier l'arc des points dont l'ordonnée est strictement supérieure à $-\\dfrac{\\sqrt{3}}{2}$ : au-dessus de la droite.\n- Lire les réels de cet arc dans $\\left[-\\pi\\,;\\,\\pi\\right]$ : $S=\\left[-\\pi\\,;\\,-\\dfrac{2\\pi}{3}\\right[\\cup\\left]-\\dfrac{\\pi}{3}\\,;\\,\\pi\\right]$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"```trig\npreset: custom\nangles: -2*pi/3, -pi/3, pi\nequation: sin(x) > -sqrt(3)/2\nmode: arc\nmesures: principales\n```",
+					"Les bornes $-\\dfrac{2\\pi}{3}$ et $-\\dfrac{\\pi}{3}$ sont exclues (inégalité stricte) ; $S=\\textcolor{{{color:primary.0}}}{\\left[-\\pi\\,;\\,-\\dfrac{2\\pi}{3}\\right[\\cup\\left]-\\dfrac{\\pi}{3}\\,;\\,\\pi\\right]}$."
+				]
+			},
+			"hint": "Commence par l'équation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
