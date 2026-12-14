@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { login, sql, TEACHER } from './helpers/carnet';
+import { lessonEditor, newLineAtEnd } from './helpers/editeur-seance';
 import { gotoSettled, shoot } from './helpers/pages';
 
 /**
@@ -37,30 +38,6 @@ async function lessonUrl(): Promise<string> {
 	);
 	test.skip(rows.length === 0, 'aucune séance de 1re spé dans la base locale');
 	return `/dashboard/teacher/cahier-texte/${rows[0].class_id}/${rows[0].entry_date}`;
-}
-
-function lessonEditor(page: Page) {
-	return page.locator('.ProseMirror').first();
-}
-
-/** Curseur sur une ligne vide à la fin du texte de la séance (voir cahier-encadres). */
-async function newLineAtEnd(page: Page): Promise<void> {
-	const editor = lessonEditor(page);
-	await expect(async () => {
-		await editor.click();
-		await page.keyboard.press('ControlOrMeta+a');
-		await page.keyboard.press('ArrowRight');
-		const lastIsEmpty = await editor.evaluate(
-			(el) => el.lastElementChild?.tagName === 'P' && el.lastElementChild.textContent === ''
-		);
-		if (!lastIsEmpty) await page.keyboard.press('Enter');
-		await page.waitForTimeout(300);
-		expect(
-			await editor.evaluate(
-				(el) => el.lastElementChild?.tagName === 'P' && el.lastElementChild.textContent === ''
-			)
-		).toBe(true);
-	}).toPass({ timeout: 10_000 });
 }
 
 function bilan(page: Page) {
