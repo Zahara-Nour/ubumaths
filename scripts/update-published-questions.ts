@@ -40,7 +40,8 @@
  *          binomiale-erreurs-tspe, series-2de-equations, fonctions-lineaires-erreurs-3,
  *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp,
  *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3, symetrie-erreurs-6,
- *          series-2de-variations, integration-erreurs-tcomp, equa-diff-erreurs-tspe
+ *          series-2de-variations, integration-erreurs-tcomp, equa-diff-erreurs-tspe,
+ *          vecteurs-erreurs-3
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -811,6 +812,13 @@ const EQUATIONS_ERREURS_3: readonly string[] = [
 	'c81c5852-9be1-4bd0-bc87-855faabb54f5' // 4 « Équation linéaire du premier degré »
 ];
 
+/** Erreurs prévues de 2 modèles publiés repris dans les séries de « Translations et vecteurs » (3e,
+ *  chantier series-3e-vecteurs) */
+const VECTEURS_ERREURS_3: readonly string[] = [
+	'e7ef2835-a2c6-4666-b288-a56c2570e7a5', // 4 « Ce que conserve une translation »
+	'95bea43b-c956-47f0-b66b-31c93a79fde6' // 5 « Côtés opposés et diagonales d'un parallélogramme »
+];
+
 /** Erreurs prévues de 8 modèles publiés repris dans les séries de « Statistiques » (3e,
  *  chantier series-3e-statistiques) */
 const STATISTIQUES_ERREURS_3: readonly string[] = [
@@ -1039,6 +1047,10 @@ const LOTS: Record<string, Lot> = {
 	'equations-erreurs-3': {
 		dossier: 'scripts/questions/3-series-equations-publies',
 		cibles: EQUATIONS_ERREURS_3
+	},
+	'vecteurs-erreurs-3': {
+		dossier: 'scripts/questions/3-series-vecteurs-publies',
+		cibles: VECTEURS_ERREURS_3
 	},
 	'statistiques-erreurs-3': {
 		dossier: 'scripts/questions/3-series-statistiques-publies',

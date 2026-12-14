@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-027"
+	},
+	"title": "Cours : relation de Chasles, vrai ou faux",
+	"description": "Vrai ou faux : AB + BC = AC (vrai) ; AB + AC = BC (faux) ; AB + BA = 0 (vrai) ; longueurs (faux)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tous points $A$, $B$, $C$ : $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la relation de Chasles : aller de $A$ à $B$, puis de $B$ à $C$, c'est aller de $A$ à $C$.",
+					"Elle vaut pour tous points, alignés ou non."
+				]
+			},
+			"hint": "Relation de Chasles : $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$, l'extrémité du premier vecteur est l'origine du second."
+		},
+		{
+			"statement": "Pour tous points $A$, $B$, $C$ : $\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{BC}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les deux vecteurs partent de $A$ : ils ne sont pas bout à bout, la relation de Chasles ne s'applique pas ainsi.",
+					"En revanche, $\\overrightarrow{BA} + \\overrightarrow{AC} = \\overrightarrow{BC}$."
+				]
+			},
+			"hint": "Relation de Chasles : $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$, l'extrémité du premier vecteur est l'origine du second."
+		},
+		{
+			"statement": "Pour tous points $A$ et $B$ : $\\overrightarrow{AB} + \\overrightarrow{BA} = \\vec{0}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}D'après la relation de Chasles, $\\overrightarrow{AB} + \\overrightarrow{BA} = \\overrightarrow{AA}$.",
+					"$\\overrightarrow{AA}$ est le vecteur nul : aller de $A$ à $B$ puis revenir, c'est rester en $A$."
+				]
+			},
+			"hint": "Relation de Chasles : $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$, l'extrémité du premier vecteur est l'origine du second."
+		},
+		{
+			"statement": "Comme $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$, on a toujours $AB + BC = AC$ pour les longueurs.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La relation de Chasles porte sur les vecteurs, pas sur les longueurs.",
+					"Pour les longueurs, $AB + BC = AC$ seulement si $B$ est sur le segment $[AC]$ ; sinon $AB + BC > AC$."
+				]
+			},
+			"hint": "Relation de Chasles : $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$, l'extrémité du premier vecteur est l'origine du second."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

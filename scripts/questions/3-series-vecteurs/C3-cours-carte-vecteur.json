@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "3-025"
+	},
+	"title": "Cours : vecteur, vecteurs égaux et opposés",
+	"description": "Carte de cours : translation de vecteur AB, direction, sens, longueur ; AB = CD ⇔ ABDC parallélogramme ; vecteur nul ; opposé BA",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le **vecteur** $\\overrightarrow{AB}$ ? Quand deux vecteurs sont-ils **égaux** ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La translation qui transforme $A$ en $B$ s'appelle la **translation de vecteur $\\overrightarrow{AB}$**. Un vecteur a une direction (celle de $(AB)$), un sens (de $A$ vers $B$) et une longueur ($AB$).",
+					"$\\overrightarrow{AB} = \\overrightarrow{CD}$ **si et seulement si $ABDC$ est un parallélogramme** (attention à l'ordre des sommets).\n\n```figure\nfenetre: 0 ; 8 ; 0 ; 5\ngrille: 1\ndescription: Le parallélogramme ABDC et les flèches égales de A vers B et de C vers D.\n---\nA = point(1, 1, etiquette=\"bas\")\nB = point(5, 2, etiquette=\"bas\")\nC = point(2, 3, etiquette=\"haut\")\nD = point(6, 4, etiquette=\"haut\")\nvecteur(A, B)\nvecteur(C, D)\nsegment(A, C, trait=\"tirets\")\nsegment(B, D, trait=\"tirets\")\n```",
+					"Le **vecteur nul** : $\\overrightarrow{AA} = \\vec{0}$. L'**opposé** de $\\overrightarrow{AB}$ est $\\overrightarrow{BA}$ : même direction, même longueur, sens contraire ; $\\overrightarrow{BA} = -\\overrightarrow{AB}$."
+				]
+			},
+			"hint": "Pense au parallélogramme $ABDC$."
+		}
+	],
+	"testSpecs": []
+}
