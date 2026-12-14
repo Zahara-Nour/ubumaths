@@ -1,0 +1,471 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-347"
+	},
+	"title": "Coefficient directeur et taux d'accroissement",
+	"description": "m comme taux d'accroissement : variation de f(x) quand x augmente de h ; m et p d'un tableau de valeurs à pas constant ; prix au kilomètre et forfait d'un taxi",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est la fonction affine $f(x)={{m}}x{{eval:p;+}}$.\n\nQuand $x$ augmente de ${{h}}$, de combien $f(x)$ varie-t-il ? Donne un nombre négatif si $f(x)$ diminue.\n\n$?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-4|-3|-2|2|3|4|5"
+				},
+				{
+					"name": "h",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": ["p != 0", "m*h != m+h", "m != m*h+p", "m+h != m*h+p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"message": "C'est la variation pour une augmentation de $1$ ; ici $x$ augmente de plus que $1$.",
+							"label": "Variation pour 1"
+						},
+						{
+							"answer": "{{eval:m*h+p}}",
+							"message": "C'est une image de $f$ ; on demande de combien $f(x)$ varie, c'est-à-dire une différence.",
+							"label": "Image f(h)"
+						},
+						{
+							"answer": "{{eval:m+h}}",
+							"message": "On multiplie $m$ par l'augmentation de $x$, on ne les additionne pas.",
+							"label": "Somme m + h"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ augmente de $1$, $f(x)$ varie de $m={{m}}$.",
+					"Quand $x$ augmente de ${{h}}$, $f(x)$ varie de $m\\times {{h}}={{m}}\\times {{h}}=\\textcolor{{{color:primary.0}}}{ {{eval:m*h}} }$."
+				]
+			},
+			"hint": "Pour une augmentation de $1$, $f(x)$ varie de $m$ ; et pour une augmentation de ${{h}}$ ?"
+		},
+		{
+			"statement": "$f$ est une fonction affine, $f(x)=mx+p$. Voici un tableau de ses valeurs :\n\n| $x$ | $f(x)$ |\n|---|---|\n| ${{eval:x0+0*h}}$ | ${{eval:m*(x0+0*h)+p}}$ |\n| ${{eval:x0+1*h}}$ | ${{eval:m*(x0+1*h)+p}}$ |\n| ${{eval:x0+2*h}}$ | ${{eval:m*(x0+2*h)+p}}$ |\n| ${{eval:x0+3*h}}$ | ${{eval:m*(x0+3*h)+p}}$ |\n\n\nQue vaut $m$ ?\n\n$m=?$\n\nQue vaut $p$ ?\n\n$p=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-3|-2|2|3"
+				},
+				{
+					"name": "h",
+					"expression": "2|3"
+				},
+				{
+					"name": "x0",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["m*(x0-1)+p != 2*m*x0+p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*h}}",
+							"message": "C'est la différence des images ; divise-la par la différence des valeurs de $x$, le pas du tableau.",
+							"label": "Différence des images"
+						},
+						{
+							"answer": "{{eval:1/m}}",
+							"message": "Tu as divisé la différence des $x$ par celle des images : c'est l'inverse.",
+							"label": "Quotient inversé"
+						},
+						{
+							"answer": "{{eval:-m}}",
+							"message": "Vérifie le signe : $f(x)$ augmente-t-il ou diminue-t-il quand $x$ augmente ?",
+							"label": "Signe"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*x0+p}}",
+							"message": "C'est l'image de la première valeur du tableau, qui n'est pas $0$ ; $p$ est l'image de $0$.",
+							"label": "Première image"
+						},
+						{
+							"answer": "{{eval:2*m*x0+p}}",
+							"message": "Pour remonter de $x$ jusqu'à $0$, $x$ diminue : on retire $m$ fois cet écart, on ne l'ajoute pas.",
+							"label": "Écart ajouté"
+						},
+						{
+							"answer": "{{eval:m*(x0-1)+p}}",
+							"message": "Tu n'as reculé que d'une unité : pour aller jusqu'à $x = 0$, il faut reculer de la première valeur de $x$ du tableau.",
+							"label": "Une seule unité"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ augmente de ${{h}}$, $f(x)$ varie de ${{eval:m*h}}$ : $m=\\dfrac{ {{eval:m*h}} }{ {{h}} }=\\textcolor{{{color:primary.0}}}{ {{m}} }$.",
+					"De $x={{x0}}$ à $x=0$, $x$ diminue de ${{x0}}$ : $p=f({{x0}})-{{m;()}}\\times {{x0}}={{eval:m*x0+p}}{{eval:-m*x0;+}}=\\textcolor{{{color:primary.0}}}{ {{p}} }$."
+				]
+			},
+			"hint": "Le pas du tableau est constant : de combien $f(x)$ varie-t-il d'une ligne à l'autre ?"
+		},
+		{
+			"statement": "Un taxi facture un forfait de prise en charge, plus un prix fixe par kilomètre. Le prix, en euros, d'une course de $x$ km est $f(x)=mx+p$. Une course de ${{a}}$ km coûte ${{eval:p+q*a/2}}$ €, une course de ${{eval:a+d}}$ km coûte ${{eval:p+q*(a+d)/2}}$ €.\n\nQuel est le prix d'un kilomètre, $m$ ?\n\n$m=?$ €\n\nQuel est le forfait, $p$ ?\n\n$p=?$ €",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|4|5"
+				},
+				{
+					"name": "p",
+					"expression": "3..6"
+				},
+				{
+					"name": "a",
+					"expression": "4|6|8"
+				},
+				{
+					"name": "d",
+					"expression": "4|6|10"
+				}
+			],
+			"conditions": ["(p+q*(a+d)/2)/(a+d) != q*d/2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q/2}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p+q*(a+d)/2)/(a+d)}}",
+							"message": "Tu as divisé le prix par le nombre de kilomètres : ce prix moyen contient aussi le forfait.",
+							"label": "Prix moyen"
+						},
+						{
+							"answer": "{{eval:q*d/2}}",
+							"message": "C'est la différence de prix ; divise-la par la différence des distances.",
+							"label": "Différence des prix"
+						},
+						{
+							"answer": "{{eval:2/q}}",
+							"message": "Tu as divisé la différence des distances par celle des prix : c'est l'inverse.",
+							"label": "Quotient inversé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+q*a/2}}",
+							"message": "C'est le prix de la première course ; il contient le forfait et le prix des kilomètres.",
+							"label": "Prix de la première course"
+						},
+						{
+							"answer": "{{eval:p+q*a}}",
+							"message": "Il faut retirer le prix des kilomètres de la première course, pas l'ajouter.",
+							"label": "Kilomètres ajoutés"
+						},
+						{
+							"answer": "{{eval:p+q*(a-1)/2}}",
+							"message": "Tu n'as retiré le prix que d'un kilomètre ; la première course en fait davantage.",
+							"label": "Un seul kilomètre"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m$ est le prix d'un kilomètre : $m=\\dfrac{ {{eval:p+q*(a+d)/2}}-{{eval:p+q*a/2}} }{ {{eval:a+d}}-{{a}} }=\\dfrac{ {{eval:q*d/2}} }{ {{d}} }=\\textcolor{{{color:primary.0}}}{ {{eval:q/2;d}} }$ €.",
+					"$p$ est le forfait, le prix pour $0$ km : $p={{eval:p+q*a/2}}-{{eval:q/2;d}}\\times {{a}}=\\textcolor{{{color:primary.0}}}{ {{p}} }$ €."
+				]
+			},
+			"hint": "Deux courses diffèrent de ${{d}}$ km : de combien leurs prix diffèrent-ils ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "m 3, h 4, p 2 : 12",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"h": "4",
+				"p": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variation pour 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"h": "4",
+				"p": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variation pour une augmentation de $1$ ; ici $x$ augmente de plus que $1$."
+			}
+		},
+		{
+			"description": "Image f(h)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"h": "4",
+				"p": "2"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une image de $f$ ; on demande de combien $f\\left( x \\right)$ varie, c'est-à-dire une différence."
+			}
+		},
+		{
+			"description": "Somme m + h",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"h": "4",
+				"p": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie $m$ par l'augmentation de $x$, on ne les additionne pas."
+			}
+		},
+		{
+			"description": "m −2, h 3, x0 2, p 5 : m = −2, p = 5",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"h": "3",
+				"x0": "2",
+				"p": "5"
+			},
+			"answers": ["-2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence des images",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"h": "3",
+				"x0": "2",
+				"p": "5"
+			},
+			"answers": ["-6", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la différence des images ; divise-la par la différence des valeurs de $x$, le pas du tableau."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"h": "3",
+				"x0": "2",
+				"p": "5"
+			},
+			"answers": ["-\\frac{1}{2}", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé la différence des $x$ par celle des images : c'est l'inverse."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"h": "3",
+				"x0": "2",
+				"p": "5"
+			},
+			"answers": ["2", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : $f\\left( x \\right)$ augmente-t-il ou diminue-t-il quand $x$ augmente ?"
+			}
+		},
+		{
+			"description": "Première image",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"h": "3",
+				"x0": "2",
+				"p": "5"
+			},
+			"answers": ["-2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image de la première valeur du tableau, qui n'est pas $0$ ; $p$ est l'image de $0$."
+			}
+		},
+		{
+			"description": "Écart ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"h": "3",
+				"x0": "2",
+				"p": "5"
+			},
+			"answers": ["-2", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour remonter de $x$ jusqu'à $0$, $x$ diminue : on retire $m$ fois cet écart, on ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "Une seule unité",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"h": "3",
+				"x0": "2",
+				"p": "5"
+			},
+			"answers": ["-2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as reculé que d'une unité : pour aller jusqu'à $x = 0$, il faut reculer de la première valeur de $x$ du tableau."
+			}
+		},
+		{
+			"description": "q 3, p 4, a 6, d 4 : m = 1,5, p = 4",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["1,5", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Prix moyen",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["1,9", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le prix par le nombre de kilomètres : ce prix moyen contient aussi le forfait."
+			}
+		},
+		{
+			"description": "Différence des prix",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["6", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la différence de prix ; divise-la par la différence des distances."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["\\frac{2}{3}", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé la différence des distances par celle des prix : c'est l'inverse."
+			}
+		},
+		{
+			"description": "Prix de la première course",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["1,5", "13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix de la première course ; il contient le forfait et le prix des kilomètres."
+			}
+		},
+		{
+			"description": "Kilomètres ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["1,5", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut retirer le prix des kilomètres de la première course, pas l'ajouter."
+			}
+		},
+		{
+			"description": "Un seul kilomètre",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"a": "6",
+				"d": "4"
+			},
+			"answers": ["1,5", "11,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré le prix que d'un kilomètre ; la première course en fait davantage."
+			}
+		}
+	]
+}
