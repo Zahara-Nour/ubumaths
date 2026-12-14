@@ -1,0 +1,48 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-364"
+	},
+	"title": "Carte de cours : loi géométrique, P(X = k), P(X > k) et espérance",
+	"description": "Carte de cours : rang du premier succès, valeurs 1, 2, 3, …, P(X = k) = (1 − p)^(k − 1) p, P(X > k) = (1 − p)^k, P(X ⩽ k) = 1 − (1 − p)^k, E(X) = 1/p, exemple du dé",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la loi géométrique de paramètre p ? Que valent P(X = k), P(X > k), P(X ⩽ k) et E(X) ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On répète, de façon **identique et indépendante**, une épreuve de Bernoulli de paramètre $p$ (succès de probabilité $p$), jusqu'au premier succès. Le **rang du premier succès** $X$ suit la **loi géométrique de paramètre $p$** ; ses valeurs sont $1$, $2$, $3$, …",
+					"$\\{X=k\\}$, c'est $k-1$ échecs puis un succès : $P(X=k)=(1-p)^{k-1}\\,p$.",
+					"$\\{X>k\\}$, c'est $k$ échecs de suite : $P(X>k)=(1-p)^k$, et donc $P(X\\leqslant k)=1-(1-p)^k$.",
+					"Espérance (admise) : $E(X)=\\dfrac{1}{p}$, le nombre moyen d'essais pour obtenir le premier succès.",
+					"Exemple : on lance un dé jusqu'au premier $6$ : $P(X=3)=\\left(\\dfrac{5}{6}\\right)^2\\times\\dfrac{1}{6}=\\dfrac{25}{216}$ et $E(X)=6$."
+				]
+			},
+			"hint": "Elle donne le rang du premier succès."
+		},
+		{
+			"statement": "On lance un dé équilibré jusqu'à obtenir $6$. Quelle est la loi du nombre $X$ de lancers ? Que vaut $P(X=3)$ ? Combien de lancers faut-il en moyenne ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On répète, de façon **identique et indépendante**, une épreuve de Bernoulli de paramètre $p$ (succès de probabilité $p$), jusqu'au premier succès. Le **rang du premier succès** $X$ suit la **loi géométrique de paramètre $p$** ; ses valeurs sont $1$, $2$, $3$, …",
+					"$\\{X=k\\}$, c'est $k-1$ échecs puis un succès : $P(X=k)=(1-p)^{k-1}\\,p$.",
+					"$\\{X>k\\}$, c'est $k$ échecs de suite : $P(X>k)=(1-p)^k$, et donc $P(X\\leqslant k)=1-(1-p)^k$.",
+					"Espérance (admise) : $E(X)=\\dfrac{1}{p}$, le nombre moyen d'essais pour obtenir le premier succès.",
+					"Exemple : on lance un dé jusqu'au premier $6$ : $P(X=3)=\\left(\\dfrac{5}{6}\\right)^2\\times\\dfrac{1}{6}=\\dfrac{25}{216}$ et $E(X)=6$."
+				]
+			},
+			"hint": "Pour finir au troisième lancer : deux échecs, puis un succès."
+		}
+	],
+	"testSpecs": []
+}

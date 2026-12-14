@@ -1,0 +1,310 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-365"
+	},
+	"title": "Loi géométrique : nombre moyen d'essais et paramètre p",
+	"description": "Espérance d'une loi géométrique : E à partir de p, p à partir du nombre moyen d'essais, lequel de deux joueurs attend le moins",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un archer atteint le centre de la cible avec la probabilité $0{,}2$ à chaque tir, les tirs étant indépendants. $X$ est le rang du premier tir au centre.\n\nCombien de tirs lui faut-il en moyenne pour atteindre le centre ?\n\n$E(X)=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "0.2",
+							"message": "C'est $p$, la probabilité de succès à chaque essai. Le nombre moyen d'essais est $\\dfrac{1}{p}$.",
+							"label": "p"
+						},
+						{
+							"answer": "\\frac{5}{4}",
+							"message": "$\\dfrac{1}{1-p}$ fait intervenir l'échec : l'espérance est $\\dfrac{1}{p}$.",
+							"label": "1/(1 − p)"
+						},
+						{
+							"answer": "4",
+							"message": "C'est le nombre moyen d'essais **ratés** avant le succès : il faut compter le succès aussi.",
+							"label": "(1 − p)/p"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi géométrique de paramètre $0{,}2$, donc $E(X)=\\dfrac{1}{0{,}2}=\\textcolor{{{color:primary.0}}}{5}$.",
+					"Il faut en moyenne $5$ tirs, le tir réussi compris."
+				]
+			},
+			"hint": "Pour une loi géométrique de paramètre $p$, $E(X)=\\dfrac{1}{p}$."
+		},
+		{
+			"statement": "Un joueur de fléchettes vise le centre. Les lancers sont indépendants et réussissent tous avec la même probabilité $p$. Il lui faut en moyenne $8$ lancers pour toucher le centre une première fois.\n\nQue vaut $p$ ?\n\n$p=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{8}",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"message": "C'est le nombre moyen d'essais. Puisque $E(X)=\\dfrac{1}{p}$, on a $p=\\dfrac{1}{E(X)}$.",
+							"label": "E au lieu de p"
+						},
+						{
+							"answer": "\\frac{7}{8}",
+							"message": "C'est la probabilité d'un échec, $1-p$ ; on cherche $p$.",
+							"label": "1 − p"
+						},
+						{
+							"answer": "\\frac{1}{9}",
+							"message": "Ne compte pas le succès à part : $E(X)=\\dfrac{1}{p}$ inclut déjà le dernier essai.",
+							"label": "1/(E + 1)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rang $X$ du premier lancer réussi suit la loi géométrique de paramètre $p$, et $E(X)=\\dfrac{1}{p}=8$.",
+					"Donc $p=\\textcolor{{{color:primary.0}}}{\\dfrac{1}{8}}=0{,}125$."
+				]
+			},
+			"hint": "Pour une loi géométrique de paramètre $p$, $E(X)=\\dfrac{1}{p}$."
+		},
+		{
+			"statement": "Ana et Bilal jouent aux fléchettes. À chaque lancer, Ana touche le centre avec la probabilité $0{,}25$, et Bilal avec la probabilité $0{,}2$ ; les lancers sont indépendants. Chacun lance jusqu'à toucher le centre.\n\nNombre moyen de lancers d'Ana : $?$\n\nNombre moyen de lancers de Bilal : $?$\n\nQui attend le moins, en moyenne, avant de toucher le centre ?\n\n```choix\n- Ana\n- Bilal\n- les deux autant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0.25",
+							"message": "C'est $p$, la probabilité de succès à chaque essai. Le nombre moyen d'essais est $\\dfrac{1}{p}$.",
+							"label": "p"
+						},
+						{
+							"answer": "\\frac{4}{3}",
+							"message": "$\\dfrac{1}{1-p}$ fait intervenir l'échec : l'espérance est $\\dfrac{1}{p}$.",
+							"label": "1/(1 − p)"
+						},
+						{
+							"answer": "3",
+							"message": "C'est le nombre moyen d'essais **ratés** avant le succès : il faut compter le succès aussi.",
+							"label": "(1 − p)/p"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "0.2",
+							"message": "C'est $p$, la probabilité de succès à chaque essai. Le nombre moyen d'essais est $\\dfrac{1}{p}$.",
+							"label": "p"
+						},
+						{
+							"answer": "\\frac{5}{4}",
+							"message": "$\\dfrac{1}{1-p}$ fait intervenir l'échec : l'espérance est $\\dfrac{1}{p}$.",
+							"label": "1/(1 − p)"
+						},
+						{
+							"answer": "4",
+							"message": "C'est le nombre moyen d'essais **ratés** avant le succès : il faut compter le succès aussi.",
+							"label": "(1 − p)/p"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ana : $E(X)=\\dfrac{1}{0{,}25}=\\textcolor{{{color:primary.0}}}{4}$. Bilal : $E(Y)=\\dfrac{1}{0{,}2}=\\textcolor{{{color:primary.0}}}{5}$.",
+					"Ana attend moins en moyenne : plus $p$ est grand, plus $\\dfrac{1}{p}$ est petit."
+				]
+			},
+			"hint": "Pour une loi géométrique de paramètre $p$, $E(X)=\\dfrac{1}{p}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "p",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $p$, la probabilité de succès à chaque essai. Le nombre moyen d'essais est $\\dfrac{1}{p}$."
+			}
+		},
+		{
+			"description": "1/(1 − p)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{5}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{1-p}$ fait intervenir l'échec : l'espérance est $\\dfrac{1}{p}$."
+			}
+		},
+		{
+			"description": "(1 − p)/p",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'essais **ratés** avant le succès : il faut compter le succès aussi."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse juste (décimale)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}125"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "E au lieu de p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'essais. Puisque $E(X)=\\dfrac{1}{p}$, on a $p=\\dfrac{1}{E(X)}$."
+			}
+		},
+		{
+			"description": "1 − p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{7}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un échec, $1 - p$ ; on cherche $p$."
+			}
+		},
+		{
+			"description": "1/(E + 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ne compte pas le succès à part : $E(X)=\\dfrac{1}{p}$ inclut déjà le dernier essai."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "5", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "p (Ana)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0{,}25", "5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $p$, la probabilité de succès à chaque essai. Le nombre moyen d'essais est $\\dfrac{1}{p}$."
+			}
+		},
+		{
+			"description": "1/(1 − p) (Ana)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{4}{3}", "5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{1-p}$ fait intervenir l'échec : l'espérance est $\\dfrac{1}{p}$."
+			}
+		},
+		{
+			"description": "(1 − p)/p (Ana)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'essais **ratés** avant le succès : il faut compter le succès aussi."
+			}
+		},
+		{
+			"description": "p (Bilal)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "0{,}2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $p$, la probabilité de succès à chaque essai. Le nombre moyen d'essais est $\\dfrac{1}{p}$."
+			}
+		},
+		{
+			"description": "(1 − p)/p (Bilal)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'essais **ratés** avant le succès : il faut compter le succès aussi."
+			}
+		},
+		{
+			"description": "Choix Bilal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "5", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix autant",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "5", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

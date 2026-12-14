@@ -1,0 +1,94 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-368"
+	},
+	"title": "Méthode : justifier qu'une variable suit une loi géométrique (étapes)",
+	"description": "Ranger les étapes : épreuve à deux issues, probabilité du succès, répétition identique et indépendante jusqu'au premier succès, X rang du premier succès, donc X suit une loi géométrique",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré jusqu'à obtenir $6$. $X$ est le nombre de lancers effectués. Pour justifier la loi de $X$, remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Un lancer est une épreuve à deux issues : succès « $6$ », échec « pas $6$ ».\n- La probabilité du succès est $p=\\dfrac{1}{6}$.\n- Les lancers sont identiques et indépendants, et on les répète jusqu'au premier succès.\n- $X$ est le rang du premier succès.\n- Donc $X$ suit la loi géométrique de paramètre $\\dfrac{1}{6}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Une épreuve à deux issues, de succès $\\dfrac{1}{6}$, répétée de façon identique et indépendante jusqu'au premier succès, dont $X$ donne le rang : $X$ suit la loi géométrique de paramètre $\\dfrac{1}{6}$."
+				]
+			},
+			"hint": "On décrit d'abord une seule épreuve, puis sa répétition, puis ce que donne X."
+		},
+		{
+			"statement": "Une urne contient $2$ boules rouges et $8$ boules blanches. On tire une boule, on note sa couleur et on la **remet** ; on recommence jusqu'à tirer une boule rouge. $X$ est le nombre de tirages. Pour justifier la loi de $X$, remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Un tirage est une épreuve à deux issues : succès « rouge », échec « blanche ».\n- La probabilité du succès est $p=\\dfrac{2}{10}=0{,}2$.\n- Les tirages se font avec remise : ils sont identiques et indépendants, répétés jusqu'au premier succès.\n- $X$ est le rang du premier succès.\n- Donc $X$ suit la loi géométrique de paramètre $0{,}2$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Avec remise, la composition de l'urne ne change pas : les tirages sont identiques et indépendants, et $X$ suit la loi géométrique de paramètre $0{,}2$.",
+					"Sans remise, ce ne serait plus le cas : $X$ ne suivrait pas une loi géométrique."
+				]
+			},
+			"hint": "On décrit d'abord une seule épreuve, puis sa répétition, puis ce que donne X."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

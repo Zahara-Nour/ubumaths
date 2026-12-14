@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-298"
+	},
+	"title": "Loi géométrique : trouver un seuil avec le logarithme",
+	"description": "Seuil par le logarithme : plus petit n tel que P(X ⩽ n) ⩾ s ou P(X > n) < s, (1 − p)^n et division par ln(1 − p) < 0 ; lancers francs, tickets, dé",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un joueur réussit un lancer franc avec la probabilité $0{,}3$, les lancers étant indépendants. $X$ est le rang du premier lancer réussi : $X$ suit la loi géométrique de paramètre $0{,}3$.\n\nQuel est le plus petit nombre $n$ de lancers tel que $P(X\\leqslant n)\\geqslant0{,}95$ ?\n\n$n=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "9",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"message": "Ce nombre ne vérifie pas encore l'inégalité : $n$ doit dépasser le quotient des logarithmes, on prend l'entier **suivant**. Attention, diviser par $\\ln(1-p)<0$ change le sens de l'inégalité.",
+							"label": "Entier précédent"
+						},
+						{
+							"answer": "3",
+							"message": "La probabilité d'un échec est $1-p$ : c'est $\\ln(1-p)$ qui doit apparaître, pas $\\ln p$.",
+							"label": "ln p"
+						},
+						{
+							"answer": "1",
+							"message": "Relis l'évènement : $P(X\\leqslant n)\\geqslant s$ revient à $P(X>n)\\leqslant 1-s$, c'est-à-dire $(1-p)^n\\leqslant 1-s$.",
+							"label": "Seuil à l'envers"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X>n)=(1-0{,}3)^n$, donc $P(X\\leqslant n)\\geqslant1-0{,}05$ équivaut à $(1-0{,}3)^n\\leqslant0{,}05$.",
+					"La fonction $\\ln$ est croissante : $n\\ln(1-0{,}3)\\leqslant\\ln0{,}05$. On divise par $\\ln(1-0{,}3)<0$, ce qui **change le sens** : $n\\geqslant\\dfrac{\\ln0{,}05}{\\ln(1-0{,}3)}\\approx8{,}40$.",
+					"Le plus petit entier qui convient est $n=\\textcolor{{{color:primary.0}}}{9}$."
+				]
+			},
+			"hint": "Écris la probabilité avec $(1-p)^n$, puis passe au logarithme."
+		},
+		{
+			"statement": "Un ticket à gratter est gagnant avec la probabilité $0{,}1$, les tickets étant indépendants. $X$ est le rang du premier ticket gagnant : $X$ suit la loi géométrique de paramètre $0{,}1$.\n\nQuel est le plus petit nombre $n$ tel que $P(X>n)<0{,}01$ ?\n\n$n=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "44",
+					"expectedErrors": [
+						{
+							"answer": "43",
+							"message": "Ce nombre ne vérifie pas encore l'inégalité : $n$ doit dépasser le quotient des logarithmes, on prend l'entier **suivant**. Attention, diviser par $\\ln(1-p)<0$ change le sens de l'inégalité.",
+							"label": "Entier précédent"
+						},
+						{
+							"answer": "2",
+							"message": "La probabilité d'un échec est $1-p$ : c'est $\\ln(1-p)$ qui doit apparaître, pas $\\ln p$.",
+							"label": "ln p"
+						},
+						{
+							"answer": "1",
+							"message": "Tu as pris le seuil à l'envers : il faut $(1-p)^n<s$, avec la probabilité donnée.",
+							"label": "Seuil à l'envers"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X>n)=(1-0{,}1)^n$ : on résout $(1-0{,}1)^n<0{,}01$.",
+					"La fonction $\\ln$ est croissante : $n\\ln(1-0{,}1)<\\ln0{,}01$. On divise par $\\ln(1-0{,}1)<0$, ce qui **change le sens** : $n>\\dfrac{\\ln0{,}01}{\\ln(1-0{,}1)}\\approx43{,}71$.",
+					"Le plus petit entier qui convient est $n=\\textcolor{{{color:primary.0}}}{44}$."
+				]
+			},
+			"hint": "Écris la probabilité avec $(1-p)^n$, puis passe au logarithme."
+		},
+		{
+			"statement": "On lance un dé équilibré jusqu'à obtenir $6$. $X$ est le nombre de lancers : $X$ suit la loi géométrique de paramètre $\\dfrac{1}{6}$.\n\nQuel est le plus petit nombre $n$ de lancers tel que $P(X\\leqslant n)\\geqslant0{,}99$ ?\n\n$n=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "26",
+					"expectedErrors": [
+						{
+							"answer": "25",
+							"message": "Ce nombre ne vérifie pas encore l'inégalité : $n$ doit dépasser le quotient des logarithmes, on prend l'entier **suivant**. Attention, diviser par $\\ln(1-p)<0$ change le sens de l'inégalité.",
+							"label": "Entier précédent"
+						},
+						{
+							"answer": "3",
+							"message": "La probabilité d'un échec est $1-p$ : c'est $\\ln(1-p)$ qui doit apparaître, pas $\\ln p$.",
+							"label": "ln p"
+						},
+						{
+							"answer": "1",
+							"message": "Relis l'évènement : $P(X\\leqslant n)\\geqslant s$ revient à $P(X>n)\\leqslant 1-s$, c'est-à-dire $(1-p)^n\\leqslant 1-s$.",
+							"label": "Seuil à l'envers"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X>n)=(1-\\dfrac{1}{6})^n$, donc $P(X\\leqslant n)\\geqslant1-0{,}01$ équivaut à $(1-\\dfrac{1}{6})^n\\leqslant0{,}01$.",
+					"La fonction $\\ln$ est croissante : $n\\ln(1-\\dfrac{1}{6})\\leqslant\\ln0{,}01$. On divise par $\\ln(1-\\dfrac{1}{6})<0$, ce qui **change le sens** : $n\\geqslant\\dfrac{\\ln0{,}01}{\\ln(1-\\dfrac{1}{6})}\\approx25{,}26$.",
+					"Le plus petit entier qui convient est $n=\\textcolor{{{color:primary.0}}}{26}$."
+				]
+			},
+			"hint": "Écris la probabilité avec $(1-p)^n$, puis passe au logarithme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier précédent",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre ne vérifie pas encore l'inégalité : $n$ doit dépasser le quotient des logarithmes, on prend l'entier **suivant**. Attention, diviser par $\\ln(1-p)<0$ change le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "ln p",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité d'un échec est $1 - p$ : c'est $\\ln(1-p)$ qui doit apparaître, pas $\\ln p$."
+			}
+		},
+		{
+			"description": "Seuil à l'envers",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'évènement : $P(X\\leqslant n)\\geqslant s$ revient à $P(X>n)\\leqslant 1-s$, c'est-à-dire $(1-p)^n\\leqslant 1-s$."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["44"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier précédent",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre ne vérifie pas encore l'inégalité : $n$ doit dépasser le quotient des logarithmes, on prend l'entier **suivant**. Attention, diviser par $\\ln(1-p)<0$ change le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "ln p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité d'un échec est $1 - p$ : c'est $\\ln(1-p)$ qui doit apparaître, pas $\\ln p$."
+			}
+		},
+		{
+			"description": "Seuil à l'envers",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le seuil à l'envers : il faut $\\left( 1 - p \\right)^n < s$, avec la probabilité donnée."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["26"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entier précédent",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre ne vérifie pas encore l'inégalité : $n$ doit dépasser le quotient des logarithmes, on prend l'entier **suivant**. Attention, diviser par $\\ln(1-p)<0$ change le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "ln p",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité d'un échec est $1 - p$ : c'est $\\ln(1-p)$ qui doit apparaître, pas $\\ln p$."
+			}
+		},
+		{
+			"description": "Seuil à l'envers",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'évènement : $P(X\\leqslant n)\\geqslant s$ revient à $P(X>n)\\leqslant 1-s$, c'est-à-dire $(1-p)^n\\leqslant 1-s$."
+			}
+		}
+	]
+}

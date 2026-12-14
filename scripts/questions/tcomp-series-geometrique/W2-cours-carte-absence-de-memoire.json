@@ -1,0 +1,48 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > absence de mémoire",
+		"point": "TCOMP-294"
+	},
+	"title": "Carte de cours : absence de mémoire de la loi géométrique",
+	"description": "Carte de cours : P_{X>m}(X > m + n) = P(X > n), sens en mots, preuve par le quotient, seule loi sans mémoire à valeurs dans {1, 2, …}, numéro en retard à la roulette",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que dit la propriété d'absence de mémoire d'une loi géométrique ? Pourquoi est-elle vraie ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $X$ suit une loi géométrique, pour tous entiers naturels $m$ et $n$ : $P_{X>m}(X>m+n)=P(X>n)$.",
+					"En mots : savoir qu'on a déjà subi $m$ échecs ne change rien. La probabilité d'attendre encore plus de $n$ essais est la même qu'au départ : la loi géométrique est **sans mémoire**.",
+					"Preuve : $P_{X>m}(X>m+n)=\\dfrac{P(X>m+n)}{P(X>m)}=\\dfrac{(1-p)^{m+n}}{(1-p)^m}=(1-p)^n=P(X>n)$.",
+					"Réciproquement, la loi géométrique est la **seule** loi à valeurs dans $\\{1, 2, 3, \\ldots\\}$ sans mémoire.",
+					"Exemple : à la roulette, un numéro « en retard » n'a pas plus de chances de sortir au tour suivant."
+				]
+			},
+			"hint": "Écris la probabilité conditionnelle comme un quotient."
+		},
+		{
+			"statement": "Un joueur a déjà lancé $10$ fois un dé sans obtenir $6$. A-t-il plus de chances d'obtenir $6$ au prochain lancer ? Quelle propriété le dit ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $X$ suit une loi géométrique, pour tous entiers naturels $m$ et $n$ : $P_{X>m}(X>m+n)=P(X>n)$.",
+					"En mots : savoir qu'on a déjà subi $m$ échecs ne change rien. La probabilité d'attendre encore plus de $n$ essais est la même qu'au départ : la loi géométrique est **sans mémoire**.",
+					"Preuve : $P_{X>m}(X>m+n)=\\dfrac{P(X>m+n)}{P(X>m)}=\\dfrac{(1-p)^{m+n}}{(1-p)^m}=(1-p)^n=P(X>n)$.",
+					"Réciproquement, la loi géométrique est la **seule** loi à valeurs dans $\\{1, 2, 3, \\ldots\\}$ sans mémoire.",
+					"Exemple : à la roulette, un numéro « en retard » n'a pas plus de chances de sortir au tour suivant."
+				]
+			},
+			"hint": "Le dé ne se souvient pas des lancers passés."
+		}
+	],
+	"testSpecs": []
+}

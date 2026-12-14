@@ -1,0 +1,193 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-368"
+	},
+	"title": "Loi binomiale, loi géométrique ou aucune des deux ?",
+	"description": "Reconnaître la loi : nombre de succès en n essais (binomiale), rang du premier succès (géométrique), tirages sans remise (aucune), nombre d'échecs avant le premier succès (aucune, c'est Y − 1)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un joueur tire $20$ fois au but ; il marque à chaque tir avec la probabilité $0{,}7$, indépendamment des autres tirs. $X$ est le nombre de buts marqués.\n\nQuelle loi suit $X$ ?\n\n```choix\n- une loi binomiale\n- une loi géométrique\n- ni l'une ni l'autre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre d'essais est fixé ($20$) et $X$ compte les succès : $X$ suit la loi binomiale $\\mathcal{B}(20\\,;0{,}7)$.",
+					"Une loi géométrique donnerait le **rang** du premier but, pas le nombre de buts."
+				]
+			},
+			"hint": "Le nombre d'essais est-il fixé à l'avance ? Que compte X : des succès, ou un rang ?"
+		},
+		{
+			"statement": "Un joueur tire au but jusqu'à marquer ; il marque à chaque tir avec la probabilité $0{,}7$, indépendamment des autres tirs. $X$ est le nombre de tirs effectués.\n\nQuelle loi suit $X$ ?\n\n```choix\n- une loi géométrique\n- une loi binomiale\n- ni l'une ni l'autre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les tirs sont identiques et indépendants, répétés jusqu'au premier succès, et $X$ en donne le rang : $X$ suit la loi géométrique de paramètre $0{,}7$.",
+					"Ce n'est pas une loi binomiale : le nombre de tirs n'est pas fixé à l'avance."
+				]
+			},
+			"hint": "Le nombre d'essais est-il fixé à l'avance ? Que compte X : des succès, ou un rang ?"
+		},
+		{
+			"statement": "Une urne contient $3$ boules rouges et $7$ boules noires. On tire une boule **sans la remettre**, jusqu'à obtenir une boule rouge. $X$ est le nombre de tirages.\n\nQuelle loi suit $X$ ?\n\n```choix\n- ni l'une ni l'autre\n- une loi géométrique\n- une loi binomiale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans remise, la probabilité de tirer rouge change d'un tirage à l'autre : les tirages ne sont ni identiques ni indépendants. $X$ ne suit pas une loi géométrique.",
+					"D'ailleurs $X$ vaut au plus $8$ : une loi géométrique prend toutes les valeurs $1$, $2$, $3$, …"
+				]
+			},
+			"hint": "Le nombre d'essais est-il fixé à l'avance ? Que compte X : des succès, ou un rang ?"
+		},
+		{
+			"statement": "On lance un dé équilibré jusqu'à obtenir $6$. $X$ est le nombre de lancers **ratés** avant le premier $6$.\n\nQuelle loi suit $X$ ?\n\n```choix\n- ni l'une ni l'autre\n- une loi géométrique\n- une loi binomiale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rang du premier $6$, $Y$, suit la loi géométrique de paramètre $\\dfrac{1}{6}$, et $X=Y-1$.",
+					"$X$ peut valoir $0$, ce qu'une loi géométrique ne fait pas (ses valeurs commencent à $1$) : $X$ ne suit ni une loi géométrique ni une loi binomiale."
+				]
+			},
+			"hint": "Le nombre d'essais est-il fixé à l'avance ? Que compte X : des succès, ou un rang ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "binomiale",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : géométrique",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "géométrique",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : binomiale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "aucune (sans remise)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : géométrique",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : binomiale",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "aucune (X − 1)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : géométrique",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : binomiale",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

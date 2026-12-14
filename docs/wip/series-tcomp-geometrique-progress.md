@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, lot écrit._
 
-- **État** : découpage, composition, questions 1 à 5 validés ; **phase 0 du lot proposée** (section « Lot des
-  modèles : phase 0 ») · **Prochaine action** : au « oui », ouvrir le worktree `ubumaths-wt-series-tcomp-geometrique`
-  et écrire le lot (générateur `docs/wip/questions/series-tcomp-geometrique.py`) · **En attente de David** : « oui »
-  à la phase 0 ; lancer le lot `binomiale-erreurs-tspe` (erreurs des 3 publiés, déjà écrites) · **Pièges en cours** :
-  modèle de chapitre sans chapitre de classe lié · **Worktree / branche** : aucun.
+- **État** : phase 0 validée ; lot des 10 neufs écrit et vérifié (section « Lot écrit ») · **Prochaine action** :
+  après la création des brouillons en prod, commiter les ids, écrire la migration de rangement
+  (`migration-rangement.ts --dir`), puis ouvrir la PR · **En attente de David** : `create-questions --publier` avec le
+  chemin absolu du worktree ; lot `binomiale-erreurs-tspe` (erreurs des 3 publiés) · **Pièges en cours** : modèle de
+  chapitre sans chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-tcomp-geometrique`,
+  `feat/series-tcomp-geometrique`.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -99,8 +100,21 @@ ce lot, lancé par David, les livre aux deux chantiers.
 
 **Réponse de David (2026-12-14)** : « je valide » la phase 0.
 
+## Lot écrit (2026-12-14)
+
+- Worktree `../ubumaths-wt-series-tcomp-geometrique`, branche `feat/series-tcomp-geometrique`.
+- **10 neufs** : générateur `docs/wip/questions/series-tcomp-geometrique.py` → `scripts/questions/tcomp-series-geometrique/`.
+  `question:specs` 10/10 (code 0, specs vertes, aucun avertissement) ; erreurs prévues à valeurs fixes, comparées par
+  le générateur (`distinctes`) : aucune n'égale la bonne réponse. Messages des specs sous leur forme réécrite
+  (`REECRIT`). `create-questions` en simulation contre la prod : 10 à créer, 0 déjà en base. Essai en base locale
+  (copie des fichiers) : 10 créés ; aperçus admin des 10 (`pnpm voir --compte admin --chrome`) : 0 erreur de console.
+- W6 renommé « Loi géométrique : trouver un seuil avec le logarithme » (une variation est P(X > n) < s).
+- W8 v1 et W9 : erreurs adaptées à la situation (dé : P(X = 6), P(X > 5), 5/6 ; appels : exposant k, p et 1 − p
+  échangés, succès oublié) ; W9 v0 a une case choix « 100 ans n'est pas une durée certaine ».
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
 - 2026-12-14 : composition et questions 1 à 5 validées (« oui ») ; prochaine étape : phase 0 du lot.
 - 2026-12-14 : phase 0 du lot proposée (W1 à W10) ; erreurs des 3 publiés déjà dans le lot de #4058.
+- 2026-12-14 : phase 0 validée ; lot écrit, specs vertes, essai local ; brouillons en prod demandés à David.
