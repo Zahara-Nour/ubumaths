@@ -48,7 +48,7 @@ Sans erreur prévue sur les variations retenues (`pnpm question:specs --template
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-14)
 
-Données : [`questions/series-3e-fonctions-lineaires-composition.py`](questions/series-3e-fonctions-lineaires-composition.py)
+Données : [`questions/series-3e-fonctions-lineaires-composition.py`](../../wip/questions/series-3e-fonctions-lineaires-composition.py)
 (`--total` : 89 questions dans le bloc, plus 2 cartes ; 8 en Préparation).
 Page unique : https://claude.ai/artifact/AmraZcpA3QUfk3rpsfUU7H (découpage et composition en tête, puis les 17 modèles
 publiés retenus).
