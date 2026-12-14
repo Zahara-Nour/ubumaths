@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, composition proposée._
+_Mis à jour le 2026-12-14, phases 0 proposées._
 
-- **État** : découpage et composition proposés (page à cocher publiée) · **Prochaine action** : réponse de David aux
-  3 questions ci-dessous, puis phase 0 du lot (20 modèles neufs) et des erreurs prévues (3 cases) · **En attente de
-  David** : validation de la composition · **Pièges en cours** : 0 chapitre de classe lié (séries publiées nulle part
+- **État** : composition validée ; phases 0 du lot (20 modèles neufs) et des erreurs prévues (3 cases) proposées ·
+  **Prochaine action** : après le « oui » de David, worktree `../ubumaths-wt-series-6e-symetrie`, générateur
+  `docs/wip/questions/series-6e-symetrie.py` → `scripts/questions/6e-series-symetrie/` · **En attente de David** :
+  validation des deux phases 0 · **Pièges en cours** : 0 chapitre de classe lié (séries publiées nulle part
   tant qu'une classe n'est pas liée) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -75,7 +76,131 @@ quadrillage au papier uni, comme le BO le demande.
 3. Erreurs prévues des 3 cases de eadf2049 dans ce chantier (phase 0 à part) ; 9e90342c v1 gardé sans erreur
    (réponse recopiée, aucune erreur d'élève réelle) ? Recommandation : oui.
 
+### Réponse de David (2026-12-14)
+
+« je valide » : composition validée ; **2. oui** (Préparation « La symétrie axiale au CM1 et au CM2 »,
+`niveauxPreparation: ["CM1", "CM2"]`) ; **3. oui** (erreurs prévues de eadf2049 dans ce chantier, phase 0 à part ;
+9e90342c v1 gardé sans erreur prévue, raison ci-dessus).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-14)
+
+20 modèles neufs, en brouillon, `grades: ['6']`, un point de 6e par modèle, rangés sous le nœud de leur groupe
+(« médiatrice et bissectrice » pour la partie 1, « Symétrie axiale » pour la partie 2). Formes : **Cours** = 4 cartes
+(`courseCard`, chacune un modèle à part, non évaluable) et 4 vrai/faux ; **Méthodes** = choix **simple** de la
+démarche, sans calcul, ou étapes à ranger ; **Problème** = choix simple sur une figure. Chaque variation a un coup de
+pouce et une correction. Aucune case à saisie : pas d'erreur prévue à écrire (une case à choix n'en prend pas) ; le
+piège de chaque mauvaise option est expliqué dans la correction. Titres préfixés « Cours : », « Méthode : »,
+« Problème : », tous libres en prod (vérifié le 2026-12-14). Question d'accès : personne ne lit rien de neuf
+(brouillons, visibles des seuls admin et prof).
+
+**A. Définition et construction de la médiatrice · Cours** (nœud « médiatrice et bissectrice »)
+
+1. C1 Carte « Cours : la médiatrice d'un segment » : la droite perpendiculaire au segment qui passe par son milieu ;
+   codage (angle droit, deux longueurs égales) ; c'est un axe de symétrie du segment ; figure — 6-165.
+2. C2 « Cours : vrai ou faux sur la médiatrice d'un segment », 3 var. : « la médiatrice de [AB] passe par le milieu de
+   [AB] » (vrai, lettres tirées) ; « toute droite perpendiculaire à [AB] est sa médiatrice » (faux) ; « la médiatrice
+   d'un segment est un segment » (faux : une droite) — 6-165. ×2
+
+**B. Définition et construction de la médiatrice · Méthodes**
+
+1. M1 « Méthode : ce qu'il faut vérifier pour reconnaître la médiatrice » : choix simple, qu'elle est perpendiculaire à
+   [AB] **et** qu'elle passe par son milieu (pièges : seulement perpendiculaire ; seulement par le milieu ; qu'elle
+   coupe [AB]) — 6-165. ×1
+2. M2 « Méthode : les étapes pour construire la médiatrice au compas » : 3 étapes à ranger (un arc de centre A,
+   écartement plus grand que la moitié de AB ; un arc de centre B, même écartement, qui coupe le premier en deux
+   points ; tracer la droite qui passe par ces deux points) — 6-166. ×1
+3. M3 « Méthode : les étapes pour construire la médiatrice à la règle et à l'équerre » : 3 étapes à ranger (mesurer
+   AB ; placer le milieu I de [AB] ; tracer la perpendiculaire à [AB] qui passe par I) — 6-165. ×1
+4. M4 « Méthode : pourquoi le compas donne la médiatrice » : choix simple, chacun des deux points est à la même
+   distance de A et de B (pièges : ils sont sur le segment ; ils sont au milieu de [AB] ; les arcs sont perpendiculaires
+   à [AB]) — 6-166. ×1
+
+**C. Propriété de la médiatrice · Cours**
+
+1. C3 Carte « Cours : la propriété de la médiatrice » : sur la médiatrice de [AB] ⇒ à la même distance de A et de B ;
+   à la même distance de A et de B ⇒ sur la médiatrice ; figure (M sur la médiatrice, MA = MB codé) — 6-166.
+2. C4 « Cours : vrai ou faux sur la propriété de la médiatrice », 3 var. : « si MA = MB, alors M est le milieu de
+   [AB] » (faux) ; « tout point de la médiatrice de [AB] est à la même distance de A et de B » (vrai) ; « un point
+   plus près de A que de B peut être sur la médiatrice de [AB] » (faux) — 6-166. ×2
+
+**D. Propriété de la médiatrice · Méthodes**
+
+1. M5 « Méthode : savoir si un point est sur la médiatrice » : sans la tracer, comparer MA et MB (pièges : vérifier que
+   (AM) est perpendiculaire à (AB) ; regarder si M est au-dessus du milieu ; mesurer AB) — 6-166. ×1
+2. M6 « Méthode : trouver une distance avec la médiatrice » : M sur la médiatrice de [AB], MA connu (tiré) ; MB = MA
+   (pièges : le mesurer sur la figure ; MB = AB − MA ; MB = MA ÷ 2) — 6-166. ×1
+
+**E. Problèmes avec la médiatrice · Problèmes**
+
+1. P1 « Problème : le trésor, la médiatrice et le cercle » : le trésor est à la même distance des arbres A et B, et à
+   r cm du puits P (r tiré) ; figure (A, B, P, sans la médiatrice) ; choix simple : aux points communs à la médiatrice
+   de [AB] et au cercle de centre P de rayon r (pièges : au milieu de [AB] ; sur le cercle de centre A de rayon r ; en
+   un seul point de la droite (AB)) — 6-167. ×1
+
+**F. Symétrique d'un point · Cours** (nœud « Symétrie axiale »)
+
+1. C5 Carte « Cours : le symétrique d'un point par rapport à une droite » : A' tel que d est la médiatrice de [AA'] ;
+   si A est sur d, son symétrique est A lui-même ; figure codée — 6-179.
+2. C6 « Cours : vrai ou faux sur le symétrique d'un point », 3 var. : « si A est sur d, son symétrique par rapport à d
+   est A » (vrai) ; « A et son symétrique sont à la même distance de d » (vrai) ; « la droite (AA') est parallèle à
+   d » (faux : perpendiculaire) — 6-179. ×2
+
+**G. Symétrique d'un point · Méthodes**
+
+1. M7 « Méthode : les étapes pour construire le symétrique d'un point » : 3 étapes à ranger (tracer la perpendiculaire
+   à d qui passe par A, elle coupe d en H ; mesurer AH ; placer A' sur cette perpendiculaire, de l'autre côté de d,
+   avec HA' = AH) — 6-179. ×1
+2. M8 « Méthode : placer un symétrique sur quadrillage » : choix simple, 2 var. (axe vertical ; axe sur une diagonale
+   des carreaux), figure ; A à n carreaux de d (n tiré) : à n carreaux de l'autre côté, en suivant la perpendiculaire
+   à d (pièges : 2n carreaux ; n carreaux mais sur une autre ligne ; n carreaux vers le haut) — 6-179. ×1
+
+**H. Construire le symétrique d'une figure · Méthodes**
+
+1. M9 « Méthode : construire le symétrique d'un triangle » : construire les symétriques des trois sommets, puis tracer
+   le triangle (pièges : recopier le triangle de l'autre côté de d sans le retourner ; le symétrique d'un seul sommet
+   et reporter les longueurs ; le retourner à l'œil) — 6-180. ×1
+2. M10 « Méthode : construire le symétrique d'un cercle » : construire le symétrique O' du centre, puis le cercle de
+   centre O' de même rayon (pièges : les symétriques de trois points pris au hasard ; rayon double ; le même cercle)
+   — 6-180. ×1
+
+**I. Propriétés de la symétrie axiale · Cours**
+
+1. C7 Carte « Cours : ce que conserve la symétrie axiale » : longueurs, angles, alignement, périmètres et aires ; le
+   symétrique d'une droite est une droite, d'un segment un segment de même longueur, d'un cercle un cercle de même
+   rayon ; la figure est retournée ; figure — 6-180.
+2. C8 « Cours : vrai ou faux sur la symétrie axiale », 3 var. : « le symétrique d'un segment de ℓ cm mesure ℓ cm »
+   (vrai, ℓ tiré) ; « la symétrie axiale change la mesure des angles » (faux) ; « le symétrique d'un cercle de rayon
+   r cm est un cercle de rayon r cm » (vrai, r tiré) — 6-180. ×2
+
+**J. Propriétés de la symétrie axiale · Méthodes**
+
+1. M11 « Méthode : une longueur ou un angle par symétrie », 2 var. (longueur A'B' d'après AB ; angle
+   $\widehat{A'B'C'}$ d'après $\widehat{ABC}$), mesure tirée : c'est la même mesure, la symétrie la conserve (pièges :
+   la mesurer sur la figure ; le double ; on ne peut pas sans connaître d) — 6-180. ×1
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → C2, M1, M2, M3, M4, C4, M5, M6, P1 ;
+partie 2 → C6, M7, M8, M9, M10, C8, M11.
+
+## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-14)
+
+1 modèle repris, **3 cases** sans erreur prévue (variations depuis 1 ; a, c, n en millimètres, réponses en cm). Chaque
+erreur a son message au tutoiement et sa spec `incorrect` ; aucune ne coïncide avec la bonne réponse (a, c, n > 0).
+Ensuite : export, `update-published-questions.ts` en simulation, lancé par David.
+
+- **eadf2049 v1** (périmètre de MAB = 2a + c) : a + c (MB oublié : MB = MA) ; 2a (AB oublié) ; 2(a + c) (périmètre
+  d'un quadrilatère, AB compté deux fois).
+- **eadf2049 v2** (MA d'après le périmètre P = 2a + c) : P − c = 2a (÷ 2 oublié : MA + MB) ; P ÷ 2 (AB pas retiré) ;
+  (P + c) ÷ 2 (AB ajouté au lieu d'être retiré).
+- **eadf2049 v3** (périmètre de AMBN = 2a + 2n) : a + n (MB et NA oubliés) ; 2a + n (NA = NB oublié) ; a + 2n
+  (MB = MA oublié).
+- **9e90342c v1** : gardé sans erreur prévue (MB = MA, réponse recopiée de la figure ; aucune erreur d'élève réelle).
+
+### Question posée à David
+
+Les deux phases 0 (20 modèles neufs ; erreurs prévues de 3 cases) : oui ? Recommandation : oui.
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 5 points, 12 modèles de 6e et 8 de CE2-CM2 exportés et lus ; composition et page
   publiées.
+- 2026-12-14 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
