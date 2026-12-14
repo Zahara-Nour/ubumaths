@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, rangement en prod, relecture demandée._
+_Mis à jour le 2026-12-14, relecture validée._
 
-- **État** : 14 brouillons rangés et tagués en prod (vérifié), 911fab6d et 7560468d sous « ax + b = c », 2-265 ;
-  erreurs prévues des 14 publiés en prod · **Prochaine action** : après la relecture de David, simulation puis
-  `publier-lot --publier` (David) ; puis le fichier des séries (worktree `../ubumaths-wt-series-seconde-equations-fichier`)
-  · **En attente de David** : relecture des 14 brouillons dans `/dev/modeles?noeud=2&statut=draft` (d'autres chantiers de
-  2de peuvent y avoir des brouillons) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ·
-  **Worktree / branche** : aucun.
+- **État** : 14 brouillons relus et validés par David ; simulation `publier-lot` verte (14 passent le contrôle) ·
+  **Prochaine action** : après la publication par David, le fichier des séries (worktree
+  `../ubumaths-wt-series-seconde-equations-fichier`) · **En attente de David** :
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/2-series-equations --publier` (dépôt principal) ·
+  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun.
 
 ---
 
@@ -173,3 +172,4 @@ pnpm tsx scripts/update-published-questions.ts --lot series-2de-equations --publ
 - 2026-12-14 : `db:migrate` par David : 113816 et 113828 appliquées (plus `20261214114035` de
   `series-6e-proportionnalite`, mergée entre-temps). Vérifié en prod : 14/14 rangés et tagués, 7560468d et 911fab6d sous
   « ax + b = c », 2-265. Relecture demandée à David.
+- 2026-12-14 : relecture des 14 brouillons validée par David ; simulation `publier-lot` : 14 passent le contrôle.
