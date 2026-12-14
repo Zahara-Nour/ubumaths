@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4060._
+_Mis à jour le 2026-12-14, après #4068._
 
-- **État** : PR 1 à 9 mergées (fiches, Blocs, contrôles, exercices, exercices Python). PR 9 (#4060) : exercices Python cités suivis dans « Mon travail » (« fait » = essai réussi), raccourci « Ajouter au cahier de texte » ; aucune migration. Défauts d'avant inscrits : L192, L193, V285, V286.
-- **Prochaine action** : phase 0 du type suivant (séries, carnets, constructions, documents).
-- **En attente de David** : rien.
-- **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2` ; exercice Python « Tri à bulles (essai) privé » `e9e90000-…-0000000000f2` ; séances du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; mono-professeur : l'« autre auteur » des tests est l'admin.
-- **Worktree / branche** : aucun (worktree de la PR 9 retiré).
+- **État** : PR 1 à 10 mergées (fiches, Blocs, contrôles, exercices, exercices Python, séries). PR 10 (#4068) : séries citées suivies dans « Mon travail » (« fait » = chaque modèle réussi une fois depuis la séance, libellé « k / n modèles faits »), raccourci « Ajouter au cahier de texte » sur la page de sa série ; aucune migration.
+- **Prochaine action** : phase 0 du type suivant (carnets, constructions, documents).
+- **En attente de David** : avis sur le libellé « modèles faits » (au lieu de « réussis », pour ne pas contredire Mon cours).
+- **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2` ; exercice Python `e9e90000-…-0000000000f2` ; lignes de séries `e5e50000-…-0000000000a1` / `…a2` et réponses d'Élève 01 ; séances du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; mono-professeur : l'« autre auteur » des tests est l'admin ; série gardée dont un modèle serait retiré = jamais « faite » (non traité, sur cas réel).
+- **Worktree / branche** : aucun (worktree de la PR 10 retiré).
 
 ## 1. Origine
 
