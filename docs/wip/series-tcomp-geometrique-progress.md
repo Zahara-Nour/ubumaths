@@ -97,6 +97,8 @@ sur les tirages (aucune qui égale la bonne réponse).
 `scripts/questions/tspe-series-binomiale-erreurs/`), pas encore en prod (0 en base le 2026-12-14). Rien à refaire ici :
 ce lot, lancé par David, les livre aux deux chantiers.
 
+**Réponse de David (2026-12-14)** : « je valide » la phase 0.
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
