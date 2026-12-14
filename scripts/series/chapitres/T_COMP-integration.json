@@ -6,8 +6,10 @@
 	"grade": "T_COMP",
 	"niveauxAcceptes": [],
 	"niveauxPreparation": ["5", "1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "3e462e4b-db61-4952-888c-39b257e77889",
 			"title": "Term Comp · L'intégrale, une aire · Cours",
 			"series_type": "course",
 			"notion": "aire algébrique",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "3c31ef4b-abd6-4b5c-9268-e66ef47f9046",
 			"title": "Term Comp · L'intégrale, une aire · Applications",
 			"series_type": "applications",
 			"notion": "aire algébrique",
@@ -54,6 +57,7 @@
 			]
 		},
 		{
+			"id": "892d035a-d147-4963-84cb-157556ae49b2",
 			"title": "Term Comp · Relation de Chasles · Cours",
 			"series_type": "course",
 			"notion": "relation de Chasles",
@@ -71,6 +75,7 @@
 			]
 		},
 		{
+			"id": "3f9fc41b-c51e-4549-b940-efcd640a4033",
 			"title": "Term Comp · Relation de Chasles · Applications",
 			"series_type": "applications",
 			"notion": "relation de Chasles",
@@ -88,6 +93,7 @@
 			]
 		},
 		{
+			"id": "e07cd17c-4beb-4ebf-99f8-54b7090cc865",
 			"title": "Term Comp · Estimer et encadrer une intégrale · Méthodes",
 			"series_type": "methods",
 			"notion": "Intégration",
@@ -105,6 +111,7 @@
 			]
 		},
 		{
+			"id": "0ede386d-19f1-4ff0-8ddc-28b45073bf59",
 			"title": "Term Comp · Estimer et encadrer une intégrale · Applications",
 			"series_type": "applications",
 			"notion": "Intégration",
@@ -128,6 +135,7 @@
 			]
 		},
 		{
+			"id": "3d650fa6-124d-41b6-808a-c585fea132f1",
 			"title": "Term Comp · Méthode des rectangles · Cours",
 			"series_type": "course",
 			"notion": "méthode des rectangles",
@@ -145,6 +153,7 @@
 			]
 		},
 		{
+			"id": "742cfb03-20d8-4903-be33-137ba8a4db5d",
 			"title": "Term Comp · Méthode des rectangles · Applications",
 			"series_type": "applications",
 			"notion": "méthode des rectangles",
@@ -162,6 +171,7 @@
 			]
 		},
 		{
+			"id": "a51b526e-01f9-4a1c-ba09-699d526dfbdf",
 			"title": "Term Comp · Méthode des rectangles · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "méthode des rectangles",
@@ -191,6 +201,7 @@
 			]
 		},
 		{
+			"id": "fbe6b82d-dc5c-4d4f-883a-a769b27d5d8c",
 			"title": "Term Comp · Méthode de Monte-Carlo · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Intégrale et aire",
@@ -208,6 +219,7 @@
 			]
 		},
 		{
+			"id": "64c3746d-b2bd-4e61-9a21-9bb8cbf6f3b7",
 			"title": "Term Comp · Intégrale et aire · Bilan",
 			"series_type": "review",
 			"notion": "Intégration",
@@ -267,6 +279,7 @@
 			]
 		},
 		{
+			"id": "66ae6395-1885-484e-b2f5-f056fdc30745",
 			"title": "Term Comp · Calculer avec une primitive · Cours",
 			"series_type": "course",
 			"notion": "par une primitive",
@@ -291,6 +304,7 @@
 			]
 		},
 		{
+			"id": "bbb8474c-5081-4545-8b93-806890935a8d",
 			"title": "Term Comp · Calculer avec une primitive · Applications",
 			"series_type": "applications",
 			"notion": "par une primitive",
@@ -315,6 +329,7 @@
 			]
 		},
 		{
+			"id": "a8b9e925-0a15-46ea-8c45-b384eeef93ff",
 			"title": "Term Comp · Aire sous une courbe, entre deux courbes · Méthodes",
 			"series_type": "methods",
 			"notion": "Intégrale et aire",
@@ -332,6 +347,7 @@
 			]
 		},
 		{
+			"id": "7838e9f5-b5e4-41a0-bcf1-8e6955e6855b",
 			"title": "Term Comp · Aire sous une courbe, entre deux courbes · Applications",
 			"series_type": "applications",
 			"notion": "Intégrale et aire",
@@ -355,6 +371,7 @@
 			]
 		},
 		{
+			"id": "dd30169a-0467-4e43-a6ca-e38735ce776f",
 			"title": "Term Comp · Fonction intégrale · Cours",
 			"series_type": "course",
 			"notion": "dérivée d'une fonction intégrale",
@@ -378,6 +395,7 @@
 			]
 		},
 		{
+			"id": "fa0325ab-e6d5-4f5f-9041-31f9202b8e2a",
 			"title": "Term Comp · Fonction intégrale · Applications",
 			"series_type": "applications",
 			"notion": "dérivée d'une fonction intégrale",
@@ -401,6 +419,7 @@
 			]
 		},
 		{
+			"id": "003f02e1-933b-4771-963f-ed8f165f4699",
 			"title": "Term Comp · Fonction intégrale · Démonstrations",
 			"series_type": "proofs",
 			"notion": "dérivée d'une fonction intégrale",
@@ -418,6 +437,7 @@
 			]
 		},
 		{
+			"id": "2c472578-926e-443c-84bf-bd7fc61427cb",
 			"title": "Term Comp · Calcul intégral · Bilan",
 			"series_type": "review",
 			"notion": "Intégration",
@@ -478,6 +498,7 @@
 			]
 		},
 		{
+			"id": "a918f360-5b56-420f-bc65-de363043d617",
 			"title": "Term Comp · Valeur moyenne · Cours",
 			"series_type": "course",
 			"notion": "Valeur moyenne",
@@ -507,6 +528,7 @@
 			]
 		},
 		{
+			"id": "da32454b-2ece-485c-ac5e-3e0722c185b6",
 			"title": "Term Comp · Valeur moyenne · Applications",
 			"series_type": "applications",
 			"notion": "Valeur moyenne",
@@ -536,6 +558,7 @@
 			]
 		},
 		{
+			"id": "1e16538f-c58f-4cfa-953a-d67b8e74615b",
 			"title": "Term Comp · Interpréter en contexte · Problèmes",
 			"series_type": "problems",
 			"notion": "Intégration",
@@ -565,6 +588,7 @@
 			]
 		},
 		{
+			"id": "eeca2f69-10b0-42c3-8db8-930536918ff7",
 			"title": "Term Comp · Valeur moyenne · Bilan",
 			"series_type": "review",
 			"notion": "Intégration",
@@ -624,6 +648,7 @@
 			]
 		},
 		{
+			"id": "6bf3b464-7ebc-4d15-ab77-008ed40a599e",
 			"title": "Term Comp · Préparation · Aires des figures usuelles (rappels)",
 			"section": "Préparation",
 			"items": [
