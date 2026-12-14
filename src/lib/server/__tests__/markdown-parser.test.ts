@@ -216,3 +216,120 @@ describe('parseMarkdown : rendu d’une doc', () => {
 		expect(doc.title).toBe('mon-fichier');
 	});
 });
+
+describe('parseMarkdown : section « En clair » (chantier doc-en-clair)', () => {
+	const DOC = [
+		'# Carnet',
+		'',
+		'Intro technique.',
+		'',
+		'## En clair',
+		'',
+		'### Ce que ça fait',
+		'',
+		'Le parent suit son enfant.',
+		'',
+		'## Tables',
+		'',
+		'### Ce que ça fait',
+		'',
+		'Détail technique.',
+		''
+	].join('\n');
+
+	it('le texte de « En clair » est rendu à part, sans son titre ; le reste est technique', async () => {
+		const doc = await parseMarkdown(DOC, 'systeme/x.md', PUBLIEES);
+		expect(doc.enClair).toContain('Le parent suit son enfant.');
+		expect(doc.enClair).toContain('<h3 id="ce-que-ça-fait">');
+		expect(doc.enClair).not.toContain('En clair');
+		expect(doc.enClair).not.toContain('Détail technique');
+		expect(doc.html).toContain('Intro technique.');
+		expect(doc.html).toContain('Détail technique.');
+		expect(doc.html).not.toContain('Le parent suit');
+		expect(doc.html).not.toContain('En clair');
+	});
+
+	it('sommaire de la partie technique seule ; ancres uniques dans l’ordre du fichier', async () => {
+		const doc = await parseMarkdown(DOC, 'systeme/x.md', PUBLIEES);
+		expect(doc.html).toContain('<h3 id="ce-que-ça-fait-1">');
+		expect(doc.toc).toEqual([
+			{ id: 'tables', text: 'Tables', level: 2 },
+			{ id: 'ce-que-ça-fait-1', text: 'Ce que ça fait', level: 3 }
+		]);
+	});
+
+	it('la section va jusqu’au titre de niveau 2 suivant, même placée plus bas', async () => {
+		const doc = await parseMarkdown(
+			'# T\n\n## Avant\n\nA.\n\n## En clair\n\nB.\n\n#### Sous-détail\n\nC.\n\n## Après\n\nD.\n',
+			'systeme/x.md',
+			PUBLIEES
+		);
+		expect(doc.enClair).toContain('B.');
+		expect(doc.enClair).toContain('C.');
+		expect(doc.html).toContain('A.');
+		expect(doc.html).toContain('D.');
+		expect(doc.html).not.toContain('B.');
+	});
+
+	it('sans section « En clair », ou vide : null, tout est rendu comme avant', async () => {
+		const sans = await parseMarkdown('# T\n\n## Clair\n\nTexte.\n', 'systeme/x.md', PUBLIEES);
+		expect(sans.enClair).toBeNull();
+		expect(sans.html).toContain('Texte.');
+		const vide = await parseMarkdown(
+			'# T\n\n## En clair\n\n## Suite\n\nX.\n',
+			'systeme/x.md',
+			PUBLIEES
+		);
+		expect(vide.enClair).toBeNull();
+		expect(vide.toc).toEqual([{ id: 'suite', text: 'Suite', level: 2 }]);
+	});
+
+	it('les liens de « En clair » sont résolus comme les autres', async () => {
+		const doc = await parseMarkdown(
+			'# T\n\n## En clair\n\nVoir [a](a.md).\n',
+			'systeme/x.md',
+			PUBLIEES
+		);
+		expect(doc.enClair).toContain(`href="${DOCS}/systeme/a"`);
+	});
+});
+
+describe('parseMarkdown : images', () => {
+	const IMAGES: ReadonlyMap<string, string> = new Map([
+		['systeme/images/carnet.webp', '/_app/immutable/assets/carnet.abc.webp']
+	]);
+
+	it('une image embarquée : son adresse du build, chargement différé', async () => {
+		const doc = await parseMarkdown(
+			'# T\n\n![La page du parent](images/carnet.webp)\n',
+			'systeme/x.md',
+			PUBLIEES,
+			IMAGES
+		);
+		expect(doc.html).toContain('src="/_app/immutable/assets/carnet.abc.webp"');
+		expect(doc.html).toContain('alt="La page du parent"');
+		expect(doc.html).toContain('loading="lazy"');
+	});
+
+	it('une image non embarquée (externe, svg, inconnue) : un lien vers GitHub ou l’adresse, jamais <img>', async () => {
+		const doc = await parseMarkdown(
+			'# T\n\n![schéma](images/schema.svg) ![loin](https://exemple.test/a.png)\n',
+			'systeme/x.md',
+			PUBLIEES,
+			IMAGES
+		);
+		expect(doc.html).not.toContain('<img');
+		expect(doc.html).toContain(`<a href="${REPO}/docs/systeme/images/schema.svg">schéma</a>`);
+		expect(doc.html).toContain('<a href="https://exemple.test/a.png">loin</a>');
+	});
+
+	it('le texte d’une image est échappé', async () => {
+		const doc = await parseMarkdown(
+			'# T\n\n![a "b" <c>](images/carnet.webp)\n',
+			'systeme/x.md',
+			PUBLIEES,
+			IMAGES
+		);
+		expect(doc.html).toContain('alt="a &quot;b&quot; &lt;c&gt;"');
+	});
+});

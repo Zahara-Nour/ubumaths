@@ -7,4 +7,6 @@ declare module 'virtual:docs-index' {
 	export const DOC_INDEX: readonly DocIndexEntry[];
 	/** Le texte de chaque doc publiée, chargé à la demande. */
 	export const DOC_LOADERS: Readonly<Record<string, () => Promise<string>>>;
+	/** L'adresse servie de chaque image citée par une doc publiée (chemin sous `docs/`). */
+	export const DOC_IMAGES: Readonly<Record<string, string>>;
 }

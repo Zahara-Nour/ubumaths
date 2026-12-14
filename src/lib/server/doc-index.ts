@@ -43,6 +43,15 @@ const VERIFIED_ONLY_DIRS: readonly string[] = ['systeme', 'pratiques'];
  */
 const GENERATED_DOCS: readonly string[] = ['systeme/base-de-donnees-tables.md'];
 
+/**
+ * Formats d'image embarqués (chantier doc-en-clair). Pas de SVG : ouvert seul à son adresse,
+ * il peut porter du script sur l'origine du site.
+ */
+const IMAGE_EXTENSIONS: readonly string[] = ['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif'];
+
+/** `https:`, `data:`… : une adresse complète, jamais embarquée. */
+const URL_SCHEME = /^[a-z][a-z0-9+.-]*:/i;
+
 const MAP_KEY = 'README.md';
 
 const FRONTMATTER = /^---\n([\s\S]*?)\n---[ \t]*(?:\n|$)/;
@@ -56,6 +65,21 @@ export function isEmbeddedDoc(key: string): boolean {
 	return (
 		rest.length > 0 && key.endsWith('.md') && (EMBEDDED_DIRS as readonly string[]).includes(dir)
 	);
+}
+
+/**
+ * Chemin sous `docs/` de l'image `href` écrite dans la doc `docPath` (relatif à son dossier,
+ * comme sur GitHub), si elle peut être embarquée : format d'image, dans `systeme/`,
+ * `pratiques/` ou `adr/`. Sinon `null` (adresse externe ou absolue, SVG, ailleurs).
+ */
+export function resolveDocImageKey(href: string, docPath: string): string | null {
+	if (URL_SCHEME.test(href) || href.startsWith('/') || href.startsWith('#')) return null;
+	const target = href.replace(/[?#].*$/, '');
+	const key = posix.normalize(posix.join(posix.dirname(docPath), target));
+	const [dir, ...rest] = key.split('/');
+	const extension = posix.extname(key).toLowerCase();
+	const inEmbeddedDir = rest.length > 0 && (EMBEDDED_DIRS as readonly string[]).includes(dir);
+	return inEmbeddedDir && IMAGE_EXTENSIONS.includes(extension) ? key : null;
 }
 
 /** Embarquée, et revérifiée si son dossier l'exige. */
