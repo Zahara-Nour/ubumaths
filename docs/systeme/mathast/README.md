@@ -2167,7 +2167,10 @@ l'a corrigé.
   `cosh² − sinh² → 1` n'est plus montré nulle part (identités hyperboliques chargées seulement
   avec `enableHyperbolic`, que rien ne demande en production ; à activer là où un modèle du
   post-bac en aura besoin) ; le `timeoutMs` de `rewrite` est un `setTimeout`, il ne coupe pas un
-  calcul synchrone (seule la boucle du moteur pédagogique le lit entre deux itérations) ;
+  calcul synchrone (seule la boucle du moteur pédagogique le lit entre deux itérations) ; mesuré le
+  2026-12-14 sur 31 entrées lourdes, budget 500 ms : pire cas `(x+y)^{200}` développé en 1,1 s,
+  `(x+y+z)^{30}` en 0,8 s, tout le reste sous 0,5 s — la vraie borne est `MAX_TERMS` (2 000 termes,
+  `pedagogical-simplify/expand.ts`), rien à corriger sans cas réel ;
   `.simplifier ∛(−(−8))` → `∛8` ; `√(x²y²)` et
   `⁴√(x⁴)` non simplifiés, même avec `avec x > 0` ; `sqrt-denominator` ne traite pas
   `x/(2√x)` ; `ln-product` coupe un facteur négatif ; les étapes d'une ligne de session ne sont
