@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-371"
+	},
+	"title": "Cours : moyenne, vrai ou faux",
+	"description": "Vrai ou faux : + 2 à chaque note, valeurs doublées, ajout d'une valeur égale à la moyenne, somme = effectif × moyenne, moyenne de deux groupes ≠ moyenne des moyennes",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : si on ajoute $2$ points à chaque note d'une série, la moyenne augmente de $2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Chaque valeur augmente de $2$ : la somme des $N$ valeurs augmente de $2N$, et la moyenne de $\\textcolor{{{color:primary.0}}}{\\dfrac{2N}{N}=2}$."
+				]
+			},
+			"hint": "Écris la somme des valeurs : effectif × moyenne. Que devient-elle ?"
+		},
+		{
+			"statement": "Vrai ou faux : si on double chaque valeur d'une série, la moyenne augmente de $2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Si on multiplie chaque valeur par $2$, la moyenne est $\\textcolor{{{color:primary.0}}}{\\text{multipliée par 2}}$ : une moyenne de $12$ devient $24$, pas $14$."
+				]
+			},
+			"hint": "Écris la somme des valeurs : effectif × moyenne. Que devient-elle ?"
+		},
+		{
+			"statement": "Vrai ou faux : ajouter à une série une valeur égale à sa moyenne ne change pas la moyenne.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Avec $N$ valeurs de moyenne $\\bar{x}$, la somme devient $N\\bar{x}+\\bar{x}=(N+1)\\bar{x}$ ; divisée par $N+1$, elle redonne $\\textcolor{{{color:primary.0}}}{\\bar{x}}$."
+				]
+			},
+			"hint": "Écris la somme des valeurs : effectif × moyenne. Que devient-elle ?"
+		},
+		{
+			"statement": "Vrai ou faux : une série de $10$ valeurs de moyenne $12$ a pour somme $120$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Somme des valeurs = effectif × moyenne : $\\textcolor{{{color:primary.0}}}{10\\times 12=120}$."
+				]
+			},
+			"hint": "Écris la somme des valeurs : effectif × moyenne. Que devient-elle ?"
+		},
+		{
+			"statement": "Vrai ou faux : la moyenne de deux groupes réunis est toujours la moyenne de leurs deux moyennes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il faut $\\textcolor{{{color:primary.0}}}{\\text{pondérer par les effectifs}}$ : $20$ élèves de moyenne $10$ et $5$ élèves de moyenne $15$ ont pour moyenne $\\dfrac{20\\times 10+5\\times 15}{25}=11$, pas $12{,}5$.",
+					"Ce n'est vrai que si les deux groupes ont le même effectif."
+				]
+			},
+			"hint": "Écris la somme des valeurs : effectif × moyenne. Que devient-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

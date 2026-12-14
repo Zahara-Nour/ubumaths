@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs",
+		"point": "2-382"
+	},
+	"title": "Cours : comparer deux séries",
+	"description": "Carte de cours : position et dispersion, couples moyenne – écart type et médiane – écart interquartile, valeurs extrêmes, boîtes à moustaches",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour comparer deux séries, que compare-t-on ? Quels indicateurs vont ensemble ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On compare leur **position** (moyenne ou médiane : où sont les valeurs) et leur **dispersion** (écart type ou écart interquartile $Q_3-Q_1$ : à quel point elles sont étalées).",
+					"On compare des indicateurs de même nature : le couple $\\textcolor{{{color:primary.0}}}{\\text{moyenne – écart type}}$, ou le couple $\\textcolor{{{color:primary.0}}}{\\text{médiane – écart interquartile}}$.",
+					"La médiane et l'écart interquartile ne sont pas sensibles aux valeurs extrêmes : on les préfère quand la série en a.",
+					"Deux boîtes à moustaches mettent ce second couple sous les yeux : la position de la médiane, la largeur de la boîte."
+				]
+			},
+			"hint": "Deux questions : où sont les valeurs ? Sont-elles regroupées ou étalées ?"
+		}
+	],
+	"testSpecs": []
+}
