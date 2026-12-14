@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit (avant PR)._
+_Mis à jour le 2026-12-14, PR du lot ouverte._
 
-- **État** : phase 0 validée ; lot écrit et vérifié dans le worktree (14 neufs, erreurs prévues de 20 publiés) ·
-  **Prochaine action** : après les deux commandes de David, migration de rangement, PR · **En attente de David** :
-  `create-questions --publier` (14 brouillons) et `update-published-questions --lot trigo-erreurs-tspe --publier` ·
-  **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-tspe-trigo`, `feat/series-tspe-trigo`.
+- **État** : 14 brouillons créés en prod par David ; migration de rangement écrite, prouvée, auditée ; PR du lot
+  ouverte · **Prochaine action** : merge à la CI verte, puis `db:migrate` par David, relecture des brouillons
+  (`/dev/modeles?noeud=T_SPE&statut=draft`), publication ; puis le fichier des séries (worktree
+  `series-tspe-trigo-fichier`) · **En attente de David** : `update-published-questions --lot trigo-erreurs-tspe
+--publier` (pas encore lancée) · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-series-tspe-trigo`, `feat/series-tspe-trigo`.
 
 ---
 
@@ -135,3 +137,14 @@ rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&sta
 - **Hors lot, à signaler** : `679a2e3e` (1re spé, déjà publié) a deux erreurs prévues anciennes qui égalent la bonne
   réponse sur certains tirages (v4 « sinus / cosinus à la place » pour m = ±3 ou ±9 ; v5 « signe », −0 = 0). Le
   juge les ignore alors ; non corrigé ici.
+
+## Brouillons en prod, migration, PR (2026-12-14)
+
+- David a créé les 14 brouillons en prod (`create-questions --publier`) : 14 créés, 0 mis à jour. Ids commités.
+- `migration-rangement.ts` : 14 « rangé », aucun refus → `20261214192740_questions_tspe_series_trigo_rangement_tags.sql`.
+  Test `migrations-rangement-tags.test.ts` rouge sans elle (4 échecs, corps remplacé par `select 1`), vert avec (688
+  passés). Question d'accès : personne ne lit rien de neuf (brouillons). `security-auditor` : aucun finding bloquant
+  (corps identique à la sœur des Équations de l'espace hors données ; prod lue : 14 brouillons `T_SPE` sans nœud ni tag).
+- Générateur du fichier des séries préparé : `docs/wip/questions/series-tspe-trigo-fichier.py` →
+  `scripts/series/chapitres/T_SPE-trigo.json` (19 séries, 134 questions). Simulation contre la prod après la
+  publication des brouillons (le script refuse un modèle non publié).
