@@ -109,7 +109,7 @@ pour les choix, un message par mauvaise option qui dit le piège. Les cartes n'o
 | N12 | Vecteur normal · Cours          | Carte : vecteur normal, plan par A de normal n⃗, plans perpendiculaires, plan médiateur            | carte               | TSPE-349 | —                                                                                                         |
 | N13 | Vecteur normal · Cours          | Choix (3 var.)                                                                                     | choix simple        | TSPE-560 | un seul vecteur du plan ; deux colinéaires ; ensemble = droite ou sphère ; parallèles ⇔ orthogonaux       |
 | N14 | Vecteur normal · Applications   | n⃗ normal à (ABC) ? cases n⃗·AB⃗, n⃗·AC⃗, puis oui/non (2 var.)                                    | cases + choix       | TSPE-349 | AB⃗ pris à l'envers (signe) ; somme xx′ + yy′ sans z ; « oui » sur un seul produit nul                    |
-| N15 | Vecteur normal · Applications   | M dans le plan par A de normal n⃗ ? case AM⃗·n⃗ puis choix ; ou coordonnée manquante de M (2 var.) | case + choix / case | TSPE-560 | OM⃗·n⃗ au lieu de AM⃗·n⃗ ; erreur de signe en isolant ; MA⃗ au lieu de AM⃗ (sans effet, pas d'erreur)     |
+| N15 | Vecteur normal · Applications   | M dans le plan par A de normal n⃗ ? case AM⃗·n⃗ puis choix ; ou coordonnée manquante de M (2 var.) | case + choix / case | TSPE-560 | OM⃗·n⃗ au lieu de AM⃗·n⃗ ; erreur de signe en isolant ; MA⃗ au lieu de AM⃗ (opposé)                       |
 
 ### Partie 3 — Projeté orthogonal, distances et angles
 
