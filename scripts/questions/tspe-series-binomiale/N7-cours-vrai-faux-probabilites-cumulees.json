@@ -1,0 +1,156 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-619"
+	},
+	"title": "Probabilités cumulées d'une loi binomiale : vrai ou faux ?",
+	"description": "Vrai ou faux : P(X < k) = P(X ⩽ k − 1), P(X ⩾ k) = 1 − P(X ⩽ k − 1) (et non k), P(X > k) = 1 − P(X ⩽ k), P(a ⩽ X ⩽ b) = P(X ⩽ b) − P(X ⩽ a − 1)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi binomiale $\\mathcal{B}(20\\,;0{,}3)$. $P(X<5)=P(X\\leqslant4)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$X$ est entier : $X<5$ signifie $X\\in\\{0, 1, 2, 3, 4\\}$, c'est-à-dire $X\\leqslant4$."
+				]
+			},
+			"hint": "$X$ ne prend que des valeurs entières : « $X<5$ », c'est « $X\\leqslant4$ »."
+		},
+		{
+			"statement": "$X$ suit la loi binomiale $\\mathcal{B}(20\\,;0{,}3)$. $P(X\\geqslant5)=1-P(X\\leqslant5)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le contraire de $X\\geqslant5$ est $X\\leqslant4$ : $P(X\\geqslant5)=1-P(X\\leqslant4)$.",
+					"Avec $1-P(X\\leqslant5)$, on retire aussi $P(X=5)$, qui fait partie de l'événement."
+				]
+			},
+			"hint": "$X$ ne prend que des valeurs entières : « $X<5$ », c'est « $X\\leqslant4$ »."
+		},
+		{
+			"statement": "$X$ suit la loi binomiale $\\mathcal{B}(20\\,;0{,}3)$. $P(X>5)=1-P(X\\leqslant5)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}Le contraire de $X>5$ est $X\\leqslant5$."]
+			},
+			"hint": "$X$ ne prend que des valeurs entières : « $X<5$ », c'est « $X\\leqslant4$ »."
+		},
+		{
+			"statement": "$X$ suit la loi binomiale $\\mathcal{B}(20\\,;0{,}3)$. $P(3\\leqslant X\\leqslant7)=P(X\\leqslant7)-P(X\\leqslant3)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$P(X\\leqslant7)-P(X\\leqslant3)$ retire aussi $P(X=3)$ : c'est $P(4\\leqslant X\\leqslant7)$.",
+					"$P(3\\leqslant X\\leqslant7)=P(X\\leqslant7)-P(X\\leqslant2)$."
+				]
+			},
+			"hint": "$X$ ne prend que des valeurs entières : « $X<5$ », c'est « $X\\leqslant4$ »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

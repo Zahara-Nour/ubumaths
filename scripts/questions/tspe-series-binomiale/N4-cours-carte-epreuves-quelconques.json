@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-615"
+	},
+	"title": "Cours : succession de deux ou trois épreuves quelconques",
+	"description": "Carte de cours : arbre pondéré d'épreuves non indépendantes, probabilités conditionnelles sur les branches, produit le long d'un chemin, probabilités totales",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment représente-t-on une succession d'épreuves qui ne sont pas indépendantes ? Comment calcule-t-on la probabilité d'un chemin, puis d'un événement atteint par plusieurs chemins ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Quand une épreuve **dépend** de la précédente (tirages sans remise, choix d'une urne puis tirage…), on représente la succession par un **arbre pondéré** : sur la seconde branche, on écrit la probabilité **conditionnelle** $P_A(B)$.",
+					"La somme des probabilités des branches qui partent d'un même nœud vaut $1$.",
+					"**Produit** : la probabilité d'un chemin est le produit des probabilités de ses branches, $P(A\\cap B)=P(A)\\times P_A(B)$.",
+					"**Probabilités totales** : si $A$ et $\\overline{A}$ partagent l'univers, $P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)=P(A)P_A(B)+P(\\overline{A})P_{\\overline{A}}(B)$."
+				]
+			},
+			"hint": "Pense à l'arbre pondéré."
+		},
+		{
+			"statement": "On tire deux boules sans remise. Que met-on sur les branches du second tirage ? Comment obtient-on $P(B)$, où $B$ est « la seconde boule est rouge » ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Quand une épreuve **dépend** de la précédente (tirages sans remise, choix d'une urne puis tirage…), on représente la succession par un **arbre pondéré** : sur la seconde branche, on écrit la probabilité **conditionnelle** $P_A(B)$.",
+					"La somme des probabilités des branches qui partent d'un même nœud vaut $1$.",
+					"**Produit** : la probabilité d'un chemin est le produit des probabilités de ses branches, $P(A\\cap B)=P(A)\\times P_A(B)$.",
+					"**Probabilités totales** : si $A$ et $\\overline{A}$ partagent l'univers, $P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)=P(A)P_A(B)+P(\\overline{A})P_{\\overline{A}}(B)$."
+				]
+			},
+			"hint": "Le second tirage dépend du premier."
+		}
+	],
+	"testSpecs": []
+}

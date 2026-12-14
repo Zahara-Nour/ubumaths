@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "TSPE-507"
+	},
+	"title": "Méthode : quel calcul pour une succession d'épreuves ?",
+	"description": "Choisir la formule sans calculer : P(A ∩ B) produit, P(B) probabilités totales, P_B(A) quotient, liste de résultats indépendants = produit",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une épreuve donne $A$ ou $\\overline{A}$, puis une seconde donne $B$ ou $\\overline{B}$. On connaît $P(A)$ et $P_A(B)$.\n\nSans faire le calcul, quelle formule donne $P(A\\cap B)$ ?\n\n```choix\n- le produit le long du chemin : $P(A)\\times P_A(B)$\n- la formule des probabilités totales : $P(A)\\times P_A(B)+P(\\overline{A})\\times P_{\\overline{A}}(B)$\n- le quotient $\\dfrac{P(A\\cap B)}{P(B)}$\n- la somme $P(A)+P_A(B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A\\cap B$ est **un** chemin de l'arbre : on multiplie les probabilités le long de ce chemin, $P(A\\cap B)=P(A)\\times P_A(B)$.",
+					"La formule des probabilités totales donnerait $P(B)$, qui additionne **deux** chemins."
+				]
+			},
+			"hint": "Repère d'abord ce que l'on cherche : une intersection, une probabilité « seule », une probabilité sachant, une liste de résultats ?"
+		},
+		{
+			"statement": "Une épreuve donne $A$ ou $\\overline{A}$, puis une seconde donne $B$ ou $\\overline{B}$. On connaît $P(A)$, $P_A(B)$ et $P_{\\overline{A}}(B)$.\n\nSans faire le calcul, quelle formule donne $P(B)$ ?\n\n```choix\n- la formule des probabilités totales : $P(A)\\times P_A(B)+P(\\overline{A})\\times P_{\\overline{A}}(B)$\n- le produit le long du chemin : $P(A)\\times P_A(B)$\n- le quotient $\\dfrac{P(A\\cap B)}{P(B)}$\n- la somme $P_A(B)+P_{\\overline{A}}(B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B$ est atteint par deux chemins, $A\\cap B$ et $\\overline{A}\\cap B$ : on additionne leurs probabilités.",
+					"$P_A(B)+P_{\\overline{A}}(B)$ oublie les poids $P(A)$ et $P(\\overline{A})$ des premières branches."
+				]
+			},
+			"hint": "Repère d'abord ce que l'on cherche : une intersection, une probabilité « seule », une probabilité sachant, une liste de résultats ?"
+		},
+		{
+			"statement": "Une épreuve donne $A$ ou $\\overline{A}$, puis une seconde donne $B$ ou $\\overline{B}$. On a déjà calculé $P(A\\cap B)$ et $P(B)$.\n\nSans faire le calcul, quelle formule donne $P_B(A)$ ?\n\n```choix\n- le quotient $\\dfrac{P(A\\cap B)}{P(B)}$\n- aucun calcul : c'est $P_A(B)$, lue sur l'arbre\n- le produit le long du chemin : $P(A)\\times P_A(B)$\n- la formule des probabilités totales : $P(A)\\times P_A(B)+P(\\overline{A})\\times P_{\\overline{A}}(B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, $P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}$.",
+					"L'arbre donne $P_A(B)$, pas $P_B(A)$ : ce n'est pas la même probabilité."
+				]
+			},
+			"hint": "Repère d'abord ce que l'on cherche : une intersection, une probabilité « seule », une probabilité sachant, une liste de résultats ?"
+		},
+		{
+			"statement": "On lance trois fois un dé équilibré.\n\nSans faire le calcul, quelle formule donne la probabilité d'obtenir $6$, puis $6$, puis un numéro différent de $6$ ?\n\n```choix\n- le produit $\\dfrac{1}{6}\\times\\dfrac{1}{6}\\times\\dfrac{5}{6}$\n- la somme $\\dfrac{1}{6}+\\dfrac{1}{6}+\\dfrac{5}{6}$\n- la formule des probabilités totales\n- $\\dfrac{1}{216}$ : il y a $216$ listes et c'en est une\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les lancers sont indépendants : la probabilité de la liste $(6, 6, \\overline{6})$ est le produit des probabilités de ses composantes.",
+					"Les $216$ listes ne sont pas équiprobables quand on regroupe « différent de $6$ » : cette issue en contient $5$."
+				]
+			},
+			"hint": "Repère d'abord ce que l'on cherche : une intersection, une probabilité « seule », une probabilité sachant, une liste de résultats ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : totales",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "totales",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme des conditionnelles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "quotient",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : lue",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : totales",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit indépendant",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : totales",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1/216",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
