@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4090._
+_Mis à jour le 2026-12-14, après `db:migrate`._
 
-- **État** : PR #4090 mergée (lot, erreurs prévues, migration de rangement, fichier des séries) ; worktree retiré ;
-  seule `20261214212738` en attente en prod (989 sur `main`, 988 appliquées) · **Prochaine action** : David lance,
-  depuis le dépôt principal, `update-published-questions --lot symetrie-erreurs-6 --publier` puis `pnpm db:migrate` ;
-  vérifier en prod (20 avec nœud et point) ; relecture dans `/dev/modeles?noeud=6&statut=draft` ; `publier-lot
---publier` par David ; puis essai local du fichier des séries (worktree `series-6e-symetrie-fichier`) et
-  `creer-series-chapitre --publier` par David · **En attente de David** : les deux commandes ci-dessus · **Pièges en
-  cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
+- **État** : erreurs prévues de eadf2049 en prod (relu conforme) ; `db:migrate` passé (20 brouillons rangés : 11 sous
+  « médiatrice et bissectrice », 9 sous « Symétrie axiale », tous avec leur point) ; `publier-lot` simulé : 20 passent
+  · **Prochaine action** : relecture par David dans `/dev/modeles?noeud=6&statut=draft`, puis `publier-lot --dir
+scripts/questions/6e-series-symetrie --publier` par David ; puis essai local du fichier des séries (worktree
+  `series-6e-symetrie-fichier`) et `creer-series-chapitre --publier` par David · **En attente de David** : relecture et
+  publication · **Pièges en cours** : 0 chapitre de classe lié ; un brouillon de 6e d'un autre chantier (3a7a5711,
+  « Trouver la largeur d'un rectangle ») dans la même liste · **Worktree / branche** : aucun.
 
 ---
 
@@ -247,3 +247,4 @@ Les deux phases 0 (20 modèles neufs ; erreurs prévues de 3 cases) : oui ? Reco
 - 2026-12-14 : phases 0 validées ; lot écrit (20 modèles) et erreurs prévues (9), specs vertes, essai local.
 - 2026-12-14 : brouillons créés en prod ; migration de rangement, test, revue ; fichier des séries simulé ; PR ouverte.
 - 2026-12-14 : PR #4090 mergée ; seule notre migration en attente en prod.
+- 2026-12-14 : erreurs prévues de eadf2049 publiées ; `db:migrate` ; 20 brouillons rangés ; publication simulée.
