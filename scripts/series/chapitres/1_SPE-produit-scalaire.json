@@ -921,6 +921,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : base orthonormée et coordonnées d'un vecteur",
+					"templateId": "3d4b2216-e140-4346-b7d6-3d5201e3177e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : calculer avec des coordonnées",
+					"templateId": "f7ed03ed-55ed-4b36-9840-e0781c939434",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Coordonnées du vecteur AB",
 					"templateId": "5a97d95a-8d28-40d6-a64c-79dbad34bc63",
 					"quantity": 2,
