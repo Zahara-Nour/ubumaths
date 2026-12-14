@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après la validation de la composition._
+_Mis à jour le 2026-12-14, phase 0 validée._
 
-- **État** : composition validée (21 séries, 149 questions) ; phase 0 du lot (30 neufs) et des erreurs prévues (12
-  publiés, 25 cases) proposée · **Prochaine action** : après le « oui » de David, worktree `series-6e-perimetres-aires`,
-  générateur Python du lot, `question:specs`, essai local · **En attente de David** : validation 3 (phase 0) ·
-  **Pièges en cours** : 0 chapitre de classe lié ; « Problème : la roue de vélo » déjà pris en prod · **Worktree /
-  branche** : aucun.
+- **État** : phase 0 du lot et des erreurs prévues validée par David (« oui ») ; lot en cours d'écriture (générateurs
+  `docs/wip/questions/series-6e-perimetres-aires-a.py` (Périmètres), `-b.py` (Aires), `-erreurs.py` ; sorties
+  `scripts/questions/6e-series-perimetres-aires/` et `…-erreurs/`, lot `perimetres-aires-erreurs-6`) · **Prochaine
+  action** : relire le lot, `question:specs`, essai local, PR, puis brouillons créés en prod par David · **En attente
+  de David** : rien · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
+  `../ubumaths-wt-series-6e-perimetres-aires`, `feat/series-6e-perimetres-aires`.
 
 ---
 
@@ -228,3 +229,7 @@ par David.
 ### Question posée à David
 
 Phase 0 du lot (30 modèles neufs) et des erreurs prévues (12 modèles publiés) : oui ? Recommandation : oui.
+
+### Réponse de David (2026-12-14)
+
+« oui » : phase 0 du lot et des erreurs prévues validée.
