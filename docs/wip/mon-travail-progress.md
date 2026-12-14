@@ -405,3 +405,16 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 6. **Limites** : exercice public d'un autre (admin) → déjà ouvert à tous, pas de bouton ; exercice d'un autre non public → ne se cite pas (absent du catalogue).
 
 **Questions** (message à David du 2026-12-13) : Q34 « fait » = « complété » déclaré par l'élève ; Q35 ouvrir à la classe = affectation à la classe sans date, même pour son exercice public ; Q36 l'affectation à une classe quitte « Mon travail » (comme fiches et Blocs, pas comme les contrôles) ; Q37 publier dans un chapitre = ouvrir, dans cette PR (corrige le lien refusé) ; Q38 question d'accès.
+
+**Validé par David (2026-12-14, « oui »)** : comportements 1–6 ; Q34 → « fait » = « complété » déclaré par l'élève, ligne mixte = coche ; Q35 → « L'ouvrir à la classe » = affectation à la classe sans date, même pour son exercice public ; Q36 → l'affectation à une classe quitte « Mon travail » ; Q37 → publier dans un chapitre = ouvrir, dans cette PR, dépublier ne ferme pas ; Q38 → question d'accès validée (élèves actifs de la classe : énoncé et solution des exercices ouverts par une ligne ou un chapitre ; le prof lit un nombre de plus par ligne ; personne d'autre).
+
+### PR 8 — plan technique (2026-12-14, choix de Claude dans le cadre validé)
+
+- **Calqué sur les Blocs (PR 4 et 5)** : pas de table de liens ni de migration ; tout se lit dans le texte de la ligne (`citedExercises`). Les index uniques `(exercice, classe)` et `(exercice, élève)` existent déjà sur `exercise_assignments`.
+- **Ouvert** à l'élève = ce que dit `student_has_exercise_access(exercice, élève)` (public, ou affectation active posée par l'auteur, à lui ou à une de ses classes actives), appelée sous sa session : le lien de la carte ne ment jamais.
+- **« Ouvrir à la classe »** (`openExerciseToClass`) : exercice du prof (sinon 404) ; affectation de classe existante active → rien ; inactive → réactivée ; absente → créée sans date. Exercice public d'un autre : état « public », pas de bouton.
+- **« Fait »** : `exercise_completions.completed_at` non nul (l'élève peut le défaire : la ligne redevient « à faire »). `exercise` rejoint les types suivis de `isCitationOnly`.
+- **« Mon travail »** : `fetchExerciseItems` ne garde que les affectations à l'élève (Q36) ; une ligne qui ne fait que citer des contrôles ET des exercices garde sa carte.
+- **Prof** : compte « fait » des lignes automatiques étendu aux exercices ; éditeur : `CitedExercises` + API `cited-exercises` et `open-exercise`.
+- **Raccourci** : « Ajouter au cahier de texte » sur la page de l'exercice (`journal-add-exercise.ts`, séance → ligne → ouverture, retour arrière sur échec) ; page d'assignation : onglet « Classes » retiré, « Donner à des élèves choisis » seul.
+- **Chapitre** : `setContentPublication` ouvre l'exercice à la classe avant `published_at` (exercice d'un autre non public → refus ; public d'un autre → rien à ouvrir).
