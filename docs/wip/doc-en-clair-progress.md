@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR A revue et corrigée, pas encore ouverte._
+_Mis à jour le 2026-12-14, après #4081._
 
-- **État** : PR A codée, revue `code-reviewer` faite, findings 1-3 corrigés (image absente → lien,
-  `%20` décodé, ancre mal formée, lien de repli encodé) ; 4-6 mineurs laissés. · **Prochaine
-  action** : `pnpm check:incremental`, `pnpm docs:check-a-jour --depuis origin/main`, push, PR,
-  `pnpm pr:merger`. Puis l'« En clair » du carnet (exemple plus bas) à confronter au code
-  (vérification à refaire, la première n'a pas abouti) avant commit sur `main`, puis lots
-  d'écriture prof d'abord. · **En attente de David** : rien. · **Pièges** : captures sur base
-  LOCALE, comptes fictifs. · **Worktree / branche** : `ubumaths-wt-doc-en-clair` /
-  `feat/doc-en-clair-page`.
+- **État** : PR A mergée (#4081) : « En clair » affiché seul, technique repliée, images des docs.
+  L'« En clair » du carnet a été confronté au code : 22 points exacts, 11 à corriger (§ « En clair
+  du carnet — confronté au code » plus bas). · **Prochaine action** : corriger l'exemple du carnet
+  d'après cette liste, l'insérer dans `systeme/carnet-de-liaison.md` (`## En clair` sous le titre),
+  commit doc direct sur `main` ; puis PR B (`pnpm doc:captures`) et lots d'écriture prof d'abord.
+  · **En attente de David** : rien. · **Pièges** : l'« En clair » se vérifie contre le code (libellés
+  exacts de l'écran) ; captures sur base LOCALE, comptes fictifs. · **Worktree / branche** : aucun
+  (PR B : nouveau worktree).
 
 ## Demande de David (2026-12-14)
 
@@ -205,3 +205,37 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   dans la fonction Vercel (l'adaptateur y copie tout asset importé côté serveur, comme les avatars
   et les polices KaTeX). Fonction : 96 Mo, plafond 250 Mo. Une centaine de captures webp de ~80 Ko
   ≈ +8 Mo : acceptable ; PR B compresse (webp) pour rester bas.
+
+## En clair du carnet — confronté au code du carnet (2026-12-14)
+
+22 affirmations exactes. À corriger avant le commit sur `main` :
+
+**Fausses**
+
+1. « Envoyer les liens manquants » n'envoie aucune demande de confirmation : il crée les adresses
+   des consentements accordés (déjà confirmées), confirme d'office celles en attente qu'un
+   consentement couvre, et envoie un lien aux adresses confirmées qui n'en ont pas. La demande de
+   confirmation part quand le prof ajoute l'adresse (« Envoyer la confirmation ») ou la renvoie
+   (« Renvoyer la confirmation », 3 envois au plus).
+2. Évaluation : l'alerte part dès l'échéance passée (évaluation pas rendue) ; au-delà d'une semaine
+   de retard elle n'alerte plus (fenêtre de rattrapage, pas un délai d'attente).
+3. Page parent : « J'ai perdu le lien de mon carnet » (bouton « Recevoir un nouveau lien »).
+4. Admin : page « CRON Jobs », bouton « Relancer ce job ».
+
+**Imprécises**
+
+5. Évaluations : celles des 5 dernières semaines et à venir (plus celles sans échéance non faites
+   de l'année), faites ou non ; la régularité, elle, compte depuis la rentrée.
+6. Réglages : interrupteur « Une évaluation n'est pas faite à son échéance », « Révisions en retard
+   depuis (jours) » (7), « Aucun travail depuis (jours) » (15, min 3, jours de classe hors
+   vacances), interrupteur « Un message positif en fin de trimestre » (se coupe par classe).
+7. Trimestriel : dans les 30 jours après la fin du trimestre, hors vacances ; « régulier » = un jour
+   actif dans au moins 2 semaines de classe sur 3 ; phrases réelles « a travaillé régulièrement ce
+   trimestre », « Ses révisions sont à jour ».
+8. « Au plus un par semaine » : par adresse et par élève (6 j 12 h), trimestriel compris ; un seul
+   courriel pour deux enfants seulement dans un même passage.
+9. Bouton exact : « Je ne suis pas le parent de cet élève ».
+10. Envoi de lien en échec : le passage du lendemain réessaie tout seul ; le prof voit « dernier
+    envoi en échec » en attendant.
+11. Historique : l'élève ne voit que les 30 derniers courriels ; effacés au bout d'un an ; le prof
+    n'a pas de liste.
