@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR #4077 ouverte (fichier avec ses ids)._
+_Mis à jour le 2026-12-14, après #4077. Chantier clos, journal archivé._
 
-- **État** : 22 séries écrites en prod par David (20 du bloc, 2 de Préparation), rattachées au modèle `fa1c9ed9`,
-  0 publication (aucun chapitre de classe lié) ; fichier avec ses ids en PR #4077 (`pr:merger` lancé) · **Prochaine
-  action** : merge de #4077 (vérifier `MERGED`), puis archiver ce journal dans `docs/archive/wip/`
-  · **En attente de David** : rien (question 2 sans réponse : série de 11 questions gardée entière) · **Pièges en
-  cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-tspe-equations-espace-fichier` (retiré au merge).
+- **État** : 22 séries en prod, rattachées au modèle `fa1c9ed9` (0 chapitre lié) ; fichier avec ses ids mergé (#4077) ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
+  branche** : aucun (retiré par `pr:merger`).
 
 ---
 
