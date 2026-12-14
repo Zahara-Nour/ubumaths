@@ -239,5 +239,5 @@ les specs ajoutées changent.
 - 2026-12-14 : Préparations complétées, validé par David (« oui ») : 2de « Pourcentages et coefficient multiplicateur
   (4e, 3e) » ouverte par C4 et C5 ; 3e « Reconnaître et utiliser la proportionnalité » ouverte par 2 cartes de 6e
   (`73f8782c`, `5465dec6`), `niveauxPreparation` + « 6 ». Écrit en prod par David (1 série complétée par fichier),
-  vérifié ; #4075. Le fichier de 3e n'est plus celui que produit le générateur (Préparation complétée à la main).
+  vérifié ; #4075. Composition et générateur mis à jour : le générateur redonne le fichier du dépôt (aux ids près), 101 questions.
 - 2026-12-14 : chantier clos, journal archivé.
