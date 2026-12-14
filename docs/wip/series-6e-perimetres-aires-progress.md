@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 validée._
+_Mis à jour le 2026-12-15, PR #4101 ouverte._
 
-- **État** : phase 0 du lot et des erreurs prévues validée par David (« oui ») ; lot en cours d'écriture (générateurs
-  `docs/wip/questions/series-6e-perimetres-aires-a.py` (Périmètres), `-b.py` (Aires), `-erreurs.py` ; sorties
-  `scripts/questions/6e-series-perimetres-aires/` et `…-erreurs/`, lot `perimetres-aires-erreurs-6`) · **Prochaine
-  action** : relire le lot, `question:specs`, essai local, PR, puis brouillons créés en prod par David · **En attente
-  de David** : rien · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
+- **État** : lot écrit (30 neufs, erreurs prévues de 11 publiés), vérifié, PR #4101 (CI en cours, `pr:merger`) ·
+  **Prochaine action** : après le merge, worktree de rangement `series-6e-perimetres-aires-rangement` sur `origin/main`,
+  puis commande `create-questions --publier` (chemin absolu de ce worktree) à donner à David ; migration de rangement ·
+  **En attente de David** : rien encore · **Pièges en cours** : 0 chapitre de classe lié ; les générateurs gardent l'id
+  d'un fichier existant (après un essai local, retirer la ligne `"id"`) · **Worktree / branche** :
   `../ubumaths-wt-series-6e-perimetres-aires`, `feat/series-6e-perimetres-aires`.
 
 ---
@@ -233,3 +233,32 @@ Phase 0 du lot (30 modèles neufs) et des erreurs prévues (12 modèles publiés
 ### Réponse de David (2026-12-14)
 
 « oui » : phase 0 du lot et des erreurs prévues validée.
+
+## Lot écrit (2026-12-14)
+
+Trois agents en parallèle : générateurs `questions/series-6e-perimetres-aires-a.py` (Périmètres, C1–C3, M1–M8, P1–P4),
+`-b.py` (Aires, C4–C9, M9–M13, A1, P5–P7), `-erreurs.py` (publiés). Sorties `scripts/questions/6e-series-perimetres-aires/`
+(30), `…-erreurs/` (11), instantané `…-publies/` (12), lot `perimetres-aires-erreurs-6`.
+
+- `question:specs` vert sur les 41 fichiers ; aucune erreur prévue n'égale la bonne réponse : tous les tirages parcourus
+  (3 959 pour P1–P4, A1 et P5–P7 énumérés, 64 211 pour les publiés).
+- `create-questions` simulé contre la prod : 30 à créer, 0 en base. Essai en base locale : 30 créés ; aperçus de C6,
+  P2, P6, M7, A1 vus (0 erreur de console). Le tableau de conversion de C6 : unité placée au-dessus de la colonne des
+  unités (elle était au-dessus de la colonne vide de chaque paire).
+- Simulation `update-published-questions --lot perimetres-aires-erreurs-6` : 11 cibles, 66 specs neuves (rouges sur
+  la prod actuelle, comme prévu). `check:incremental` : 0 erreur.
+
+Écarts avec la phase 0 (règle « une erreur qui coïncide est remplacée ») :
+
+- **M5** (π ≈ 3,14) : piège « 3,14 dans une valeur exacte » remplacé par son inverse, « garder π » ; diamètre décimal
+  tiré pour que « arrondir le diamètre » ait un sens. **M7** : piège « tous les segments » écrit « les quatre côtés
+  AB, BC, CD, DA » (sinon identique à « contour et segment intérieur »).
+- **M9** (vers une unité plus grande) : « × 1 000 » devient « ÷ 1 000 ». **P5** : l'énoncé ne dit pas « 4 dalles par
+  m² » (le coup de pouce le fait trouver). **P6** : les deux dimensions de la porte sont tirées (avec une porte fixe,
+  4 tirages seulement). **C9, M13** : côté 4 exclu (4 × 4 = 4 × 4).
+- Publiés, erreurs remplacées car égales à la bonne réponse sur un tirage : 060086c8 v2 (a × a → 3a), 66f9abbf v2
+  (a × b → a + 2b), cfb4c692 v2 (π R² → 4 π R), 4343af4c v1 (÷ k → k × d), 60f165a8 v1 (périmètre du grand rectangle,
+  toujours égal → L × H), 059e3fc9 v2 (A ÷ 2 → A recopiée), 3a6017c8 v4 (carreaux de la figure → carreaux du bord).
+- **9f33998e v2** (côté d'un carré d'aire A) gardé **sans erreur prévue** : A ÷ 4, A ÷ 2 et A recopiée égalent la
+  réponse pour a = 4, 2, 1 ; le modèle sort du lot (11 modèles, 22 cases). Le journal annonçait 25 cases, la liste en
+  comptait 23.
