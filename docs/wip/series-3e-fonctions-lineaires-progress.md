@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4065._
+_Mis à jour le 2026-12-14, après #4070._
 
-- **État** : 14 brouillons créés en prod, 15 publiés mis à jour ; migration de rangement écrite et testée ·
-  **Prochaine action** : PR de la migration après `security-auditor`, puis `db:migrate` par David · **En attente de
-  David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
-  `ubumaths-wt-series-3e-fonctions-lineaires-rangement` (`data/series-3e-fonctions-lineaires-rangement`).
+- **État** : 14 brouillons créés, rangés et tagués en prod (`db:migrate` passé) ; 15 publiés mis à jour ·
+  **Prochaine action** : après la relecture, `publier-lot` (simulation, puis `--publier` par David), puis fichier
+  des séries `scripts/series/chapitres/3-fonctions-lineaires.json` · **En attente de David** : relecture des 14
+  brouillons dans `/dev/modeles?noeud=3&statut=draft` (`27ac630c` « Relier une droite à sa fonction affine » est
+  d'un autre chantier) · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retirés au merge de #4070).
 
 ---
 
@@ -225,3 +226,6 @@ les specs ajoutées changent.
   `cd5c813a`, M1 `65774413`, M2 `f1d532d5`, M3 `98c4172a`, M4 `f63c8200`, M5 `ea1ada2e`, P1 `5f535e68`, T1
   `aa186981`). Migration de rangement générée (`20261214121203_questions_3_series_fonctions_lineaires_rangement_tags.sql`) ;
   `migrations-rangement-tags.test.ts` vert avec (673 passés), rouge sans (5 échecs). `security-auditor` en cours.
+- 2026-12-14 : `security-auditor` sans finding ; #4070 (migration de rangement) mergée ; `db:migrate` lancé par David.
+  Vérifié en prod : les 14 brouillons ont leur nœud et leur tag (3-041, 3-042, 3-043, 3-036, 3-063). Relecture
+  demandée.
