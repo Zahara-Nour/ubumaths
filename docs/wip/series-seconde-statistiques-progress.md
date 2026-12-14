@@ -4,9 +4,10 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : découpage et composition proposés sur une seule page (validations 1 et 2), en attente de David.
-- **Prochaine action** : à la réponse de David, phase 0 du lot (17 neufs, 15 publiés à compléter).
-- **En attente de David** : « oui » à la composition et aux trois questions (page à cocher ci-dessous).
+- **État** : composition validée (2026-12-15) ; phase 0 du lot proposée (validation 3), en attente de David.
+- **Prochaine action** : à la réponse de David, ouvrir le worktree `../ubumaths-wt-series-seconde-statistiques`
+  (branche `feat/series-seconde-statistiques`) et écrire le lot.
+- **En attente de David** : « oui » à la phase 0 du lot (section ci-dessous).
 - **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; quatre modèles de séries en classes
   n'ont qu'une variation (`quantity` 1 au plus).
 - **Worktree / branche** : aucun (journal et composition sur `main`).
@@ -80,7 +81,70 @@ que faire ? ; étapes pour estimer la médiane en classes), A1 (série en classe
 3. Deux parties (« Indicateurs de position et de dispersion », « Séries regroupées en classes ») ?
    Recommandation : oui (le BO sépare « Statistiques à une variable » et « Regroupement par classes »).
 
+**Réponse de David (2026-12-15)** : « je valide » : composition et trois recommandations (`niveauxAcceptes:
+["3", "4"]`, Préparation « Moyenne, médiane et quartiles (4e, 3e) » avec `niveauxPreparation: ["4", "3"]`, deux
+parties).
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-15)
+
+Tous `grades: ['2']`, un point chacun (le point impose le niveau). Titres sur la règle des Cours de 2de, aucun déjà en
+prod (vérifié le 2026-12-15). Cartes, vrai/faux, choix simples et étapes à ranger : pas d'erreur prévue (cases écrites
+par l'auteur, outil n° 124) ; le piège de chaque option va dans la correction. A1, P1 et P2 : trois erreurs prévues par
+case d'écriture, vérifiées sur les tirages. Contenu : celui de la composition validée
+([fichier](questions/series-seconde-statistiques-composition.py)).
+
+| N   | Série                            | Titre proposé                                                          | Forme                  | Point | Nœud                    |
+| --- | -------------------------------- | ---------------------------------------------------------------------- | ---------------------- | ----- | ----------------------- |
+| C1  | Moyenne · Cours                  | Cours : moyenne, linéarité et ajout d'une valeur                       | carte                  | 2-369 | moyenne                 |
+| C2  | Moyenne · Cours                  | Cours : moyenne, vrai ou faux                                          | vrai/faux, 5 var.      | 2-371 | moyenne                 |
+| M1  | Moyenne · Méthodes               | Méthode : moyenne, que faire ?                                         | choix simple, 5 var.   | 2-371 | moyenne                 |
+| C3  | Écart type · Cours               | Cours : écart type d'une série                                         | carte                  | 2-370 | écart-type              |
+| C4  | Écart type · Cours               | Cours : écart type, vrai ou faux                                       | vrai/faux, 5 var.      | 2-370 | écart-type              |
+| C5  | Comparer deux séries · Cours     | Cours : comparer deux séries                                           | carte                  | 2-382 | Indicateurs             |
+| C6  | Comparer deux séries · Cours     | Cours : comparer deux séries, vrai ou faux                             | vrai/faux, 5 var.      | 2-483 | Indicateurs             |
+| M2  | Comparer deux séries · Méthodes  | Méthode : comparer deux séries, quel couple d'indicateurs ?            | choix simple, 5 var.   | 2-483 | Indicateurs             |
+| P1  | Comparer deux séries · Problèmes | Problème : choisir en comparant deux séries                            | saisie + choix, 3 var. | 2-382 | Indicateurs             |
+| C7  | Histogramme et polygone · Cours  | Cours : histogramme et polygone des fréquences cumulées                | carte                  | 2-372 | Représenter des données |
+| C8  | Histogramme et polygone · Cours  | Cours : histogramme et polygone, vrai ou faux                          | vrai/faux, 5 var.      | 2-480 | Représenter des données |
+| C9  | Série en classes · Cours         | Cours : série regroupée en classes, moyenne et médiane                 | carte                  | 2-481 | moyenne                 |
+| C10 | Série en classes · Cours         | Cours : série regroupée en classes, vrai ou faux                       | vrai/faux, 5 var.      | 2-381 | médiane                 |
+| M3  | Série en classes · Méthodes      | Méthode : série regroupée en classes, que faire ?                      | choix simple, 5 var.   | 2-380 | moyenne                 |
+| M4  | Série en classes · Méthodes      | Méthode : estimer la médiane d'une série en classes, ranger les étapes | ranger, 2 var.         | 2-482 | médiane                 |
+| A1  | Série en classes · Applications  | Série en classes lue sur un histogramme                                | saisie, 3 var.         | 2-481 | moyenne                 |
+| P2  | Série en classes · Problèmes     | Problème : comparer deux séries regroupées en classes                  | saisie + choix, 3 var. | 2-484 | Indicateurs             |
+
+Nœud : le point doit être sur le nœud du modèle ou sur sa notion (`question_template_points_check_rules`) ; les
+modèles de séries en classes sont donc rangés sur la sous-notion de leur point (moyenne, médiane), pas sur
+« Indicateurs ». La série, elle, garde son rangement validé.
+
+**Erreurs prévues de 15 modèles publiés** repris dans les séries (`export-question-templates.ts`, puis
+`update-published-questions.ts --publier` lancé par David) : trois par case d'écriture, vérifiées sur les tirages
+(aucune qui coïncide avec la bonne réponse) ; un avertissement gardé seulement avec sa raison écrite ici. Les deux
+modèles de 4e (`7bb351d0`, `e8990535`) gardent leurs niveaux.
+
+| Modèle   | Titre                                                 | Variations | Pistes d'erreurs                                                                               |
+| -------- | ----------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------- |
+| ba0925ce | Linéarité de la moyenne                               | v1, v2     | rapport inversé (s/t) ; moyenne inchangée ; 1,8m sans + 32, ou (m + 32) × 1,8                  |
+| a4de4154 | Moyenne après l'ajout ou le retrait d'une valeur      | v1         | division par n au lieu de n − 1 ; (m + v)/2 ; m − v/n                                          |
+| 7bb351d0 | Problèmes avec les indicateurs (4e)                   | v0, v2     | q − m ; 5q − 4m mal posé (q + (q − m)) ; moyenne des moyennes (a + b)/2 ; pondération inversée |
+| 3c411c3b | Médiane après l'ajout ou le retrait d'une valeur      | v0 à v2    | ancienne médiane ; valeur du milieu de la liste non rangée ; une seule valeur centrale         |
+| e8990535 | Interpréter la médiane (4e)                           | v1         | N/2 arrondi en dessous ; N − p ; p                                                             |
+| ef92701a | Écart type d'une série                                | v0, v1     | variance (carré) ; moyenne des écarts sans carré ; division par n − 1                          |
+| 4ce02817 | Lire une fonction Python qui renvoie une moyenne      | v0, v2     | somme sans division ; division par 3 ; moyenne sans les coefficients                           |
+| f77e86cf | Lire une fonction Python qui renvoie un écart type    | v1         | d² (variance) ; 2d ; 0                                                                         |
+| 6b2b7055 | Comparer deux séries : médiane et écart interquartile | v0         | Q3 − médiane ; médiane − Q1 ; Q3 + Q1                                                          |
+| 7ca1d2da | Lire un histogramme                                   | v0, v1     | classe voisine ; nombre de classes ; total sans une classe                                     |
+| 7a56029d | Lire un polygone des fréquences cumulées              | v0, v1     | 100 − fréquence ; fréquence de la classe seule ; ordonnée 50 lue en abscisse                   |
+| 03d8f171 | Moyenne à partir des moyennes des classes             | v0         | moyenne des moyennes ; centres des classes au lieu des moyennes ; division par 3               |
+| 90e2e7d8 | Moyenne d'une série regroupée en classes              | v0         | bornes inférieures au lieu des centres ; centres sans effectifs ; division par 5               |
+| 8d94fd69 | Estimer la médiane d'une série regroupée en classes   | v0         | centre de la classe médiane ; borne inférieure ; proportion inversée                           |
+
+**Pas de migration de déplacement** : aucun modèle du chapitre rangé sous un autre chapitre. La migration de
+rangement de la PR du lot range les 17 neufs (question d'accès : aucune, seul le rangement de modèles change).
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé (9e de l'année), 16 points relevés, 48 modèles exportés et lus ; découpage et
   composition publiés sur une seule page.
+- 2026-12-15 : composition et trois recommandations validées par David (« je valide ») ; phase 0 du lot proposée
+  (17 neufs, 15 publiés à compléter).
