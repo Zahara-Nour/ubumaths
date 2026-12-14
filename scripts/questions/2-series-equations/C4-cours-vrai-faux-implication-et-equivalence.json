@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-410"
+	},
+	"title": "Cours : implication et équivalence, vrai ou faux",
+	"description": "Vrai ou faux : x = 2 ⇒ x² = 4, réciproque fausse, 2x = 6 ⇔ x = 3, x > 3 ⇒ x > 5, sens de ⇔",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : $x=2\\Rightarrow x^2=4$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Si $x=2$, alors $x^2=2^2=\\textcolor{{{color:primary.0}}}{4}$ : l'implication est vraie."
+				]
+			},
+			"hint": "Pour une implication, cherche un contre-exemple : un cas où la première est vraie et la seconde fausse."
+		},
+		{
+			"statement": "Vrai ou faux : $x^2=4\\Rightarrow x=2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Contre-exemple : $x=\\textcolor{{{color:primary.0}}}{-2}$ vérifie $x^2=4$, mais $x\\neq 2$."
+				]
+			},
+			"hint": "Pour une implication, cherche un contre-exemple : un cas où la première est vraie et la seconde fausse."
+		},
+		{
+			"statement": "Vrai ou faux : $2x=6\\Leftrightarrow x=3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On passe de l'une à l'autre en divisant par $2$, ou en multipliant par $2$ : les deux implications sont vraies, c'est une $\\textcolor{{{color:primary.0}}}{\\text{équivalence}}$."
+				]
+			},
+			"hint": "Pour une implication, cherche un contre-exemple : un cas où la première est vraie et la seconde fausse."
+		},
+		{
+			"statement": "Vrai ou faux : $x>3\\Rightarrow x>5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Contre-exemple : $x=\\textcolor{{{color:primary.0}}}{4}$ vérifie $x>3$, mais pas $x>5$.",
+					"L'implication inverse, $x>5\\Rightarrow x>3$, est vraie."
+				]
+			},
+			"hint": "Pour une implication, cherche un contre-exemple : un cas où la première est vraie et la seconde fausse."
+		},
+		{
+			"statement": "Vrai ou faux : « $P\\Leftrightarrow Q$ » signifie que $P$ et $Q$ sont vraies.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$P\\Leftrightarrow Q$ signifie que $P$ et $Q$ sont $\\textcolor{{{color:primary.0}}}{\\text{vraies ensemble ou fausses ensemble}}$.",
+					"Par exemple $2x=6\\Leftrightarrow x=3$ : pour $x=1$, les deux sont fausses."
+				]
+			},
+			"hint": "Pour une implication, cherche un contre-exemple : un cas où la première est vraie et la seconde fausse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
