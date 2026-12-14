@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4055._
+_Mis à jour le 2026-12-14, après #4057._
 
-- **État** : lot mergé (#4055) · **Prochaine action** : générer la migration de rangement dès que les brouillons ont
-  leurs ids · **En attente de David** : création des 12 brouillons en prod et mise à jour des 8 publiés (commandes dans
-  « Lot écrit ») · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-3e-statistiques-rangement`,
-  `data/series-3e-statistiques-rangement`.
+- **État** : 12 brouillons en prod, 8 publiés complétés, migration de rangement mergée (#4057) · **Prochaine action** :
+  après `db:migrate`, vérifier le rangement en prod, puis relecture dans `/dev/modeles` · **En attente de David** :
+  `pnpm db:migrate` (pousse aussi `20261214100052` de `series-6e-angles`, mergée) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ---
 
@@ -178,3 +178,6 @@ specs ajoutées changent.
   (`20261214095614_questions_3_series_statistiques_rangement_tags.sql`) ; `migrations-rangement-tags.test.ts` vert avec
   (640 passés), rouge sans (5 échecs). `security-auditor` : aucun finding bloquant (prod lue : 12 brouillons sans nœud
   ni tag, aucune autre migration en attente).
+- 2026-12-14 : #4057 mergée (un job navigateur rouge pour une panne du lanceur, `wrapDynamicImport`, relancé vert).
+  `migration list --linked` : `20261214095614` en attente, avec `20261214100052` (rangement de `series-6e-angles`,
+  mergée) ; `db:migrate` demandé à David.
