@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V288 · L196 · M80 · C68 · D53 · T45 · E107
+Derniers numéros : V288 · L196 · M80 · C68 · D53 · T45 · E108
 
 ## Écarts
 
@@ -644,3 +644,4 @@ Derniers numéros : V288 · L196 · M80 · C68 · D53 · T45 · E107
 - L195 · bug latent · modèles de questions · aucun effet sur la note, mais le message ciblé manque : dans « Maximum et minimum sur un intervalle » (e372112e, 2de, publié, séries du ch. 8 de 2de), variation 2 (encadrer f(x) sur [x1 ; x3]), deux anciennes erreurs prévues, « borne de x » et « images aux bornes », égalent la bonne réponse sur certains tirages et le juge les ignore alors ; tirages en cause non relevés ; relevé par le chantier series-seconde-variations · preuve : à la main · à faire
 - L196 · bug latent · outils de dev (base locale) · supabase/seed/dev_question_demo.sql attend les points du programme 2-089, 2-096, 2-097, qui n'existent plus (codes de Seconde renumérotés : 2-201 à 2-503) : sur une base neuve (pnpm db:neuf), la garde saute (« Programme de seconde absent ») et ni la question de démonstration (5555…), ni la série « Géométrie repérée — série de démonstration » (6666…6666), ni son contrôle publié ne sont créés ; le commentaire du seed dit que le troisième sélecteur du cahier de texte en dépend. Relevé par le chantier doc-en-clair (capture de « Nouveau contrôle »), 2026-12-15 · preuve : à la main · à faire
 - V288 · bug visible · questions · bloc frequences-cumulees sur petit téléphone (375 px) : la dernière graduation de l'axe des abscisses est coupée au bord droit (« 80 » de 7a56029d, « 2500 » d'un modèle neuf du chantier series-seconde-statistiques). Relevé avec pnpm voir --petit, 2026-12-15 · preuve : à la main · à faire
+- E108 · vérification à l'écran · questions · Carte de cours (Flash-card) sous WebKit : pnpm voir --petit et --ordi (Safari) de /dashboard/admin/questions/<id>/preview montrent le VERSO en miroir à travers le recto, dès le chargement, sur une carte publiée (008c9e6d, Al-Kashi) comme sur les cartes neuves des lois à densité ; --chrome montre le recto. Capture WebKit ou vrai défaut Safari (backface-visibility) ? À regarder sur un vrai iPhone. Relevé pendant series-tcomp-densite, 2026-12-15 · preuve : à la main · à faire
