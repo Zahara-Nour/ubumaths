@@ -1,0 +1,54 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > forme (v′∘u)×u′",
+		"point": "TSPE-468"
+	},
+	"title": "Carte : primitives de la forme (v′∘u)×u′",
+	"description": "Carte de cours : (v′∘u)×u′ → v∘u ; u′uⁿ → uⁿ⁺¹/(n + 1), u′/u² → −1/u, u′/√u → 2√u, u′ cos u → sin u, u′ sin u → −cos u ; ajuster un facteur constant, exemple x(x² + 1)³",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est une primitive de $(v'\\circ u)\\times u'$ ? Qu'en déduit-on pour $u'u^n$, $\\dfrac{u'}{u^2}$, $\\dfrac{u'}{\\sqrt{u}}$, $u'\\cos u$ et $u'\\sin u$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$u$ est dérivable sur un intervalle $I$, et $v$ dérivable sur un intervalle qui contient les valeurs de $u$. Comme $(v\\circ u)'=(v'\\circ u)\\times u'$, une primitive de $(v'\\circ u)\\times u'$ est $v\\circ u$.",
+					"D'où une primitive de :",
+					"$u'u^n$ ($n$ entier, $n\\neq-1$) est $\\dfrac{u^{n+1}}{n+1}$ ($u$ ne s'annule pas sur $I$ si $n<0$) ;",
+					"$\\dfrac{u'}{u^2}$ est $-\\dfrac{1}{u}$ ($u$ ne s'annule pas sur $I$) ;",
+					"$\\dfrac{u'}{\\sqrt{u}}$ est $2\\sqrt{u}$ ($u>0$ sur $I$) ;",
+					"$u'\\cos u$ est $\\sin u$, et $u'\\sin u$ est $-\\cos u$ ;",
+					"et toujours $u'e^{u}$ a pour primitive $e^{u}$, et $\\dfrac{u'}{u}$ a pour primitive $\\ln u$ si $u>0$.",
+					"Ajuster un facteur constant : $x(x^2+1)^3=\\dfrac{1}{2}\\times2x(x^2+1)^3$, avec $u(x)=x^2+1$ et $u'(x)=2x$. Une primitive est $\\dfrac{1}{2}\\times\\dfrac{(x^2+1)^4}{4}=\\dfrac{(x^2+1)^4}{8}$."
+				]
+			},
+			"hint": "Pense à la dérivée de $v\\circ u$."
+		},
+		{
+			"statement": "Comment trouver une primitive de $x(x^2+1)^3$, qui n'est pas exactement de la forme $u'u^n$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$u$ est dérivable sur un intervalle $I$, et $v$ dérivable sur un intervalle qui contient les valeurs de $u$. Comme $(v\\circ u)'=(v'\\circ u)\\times u'$, une primitive de $(v'\\circ u)\\times u'$ est $v\\circ u$.",
+					"D'où une primitive de :",
+					"$u'u^n$ ($n$ entier, $n\\neq-1$) est $\\dfrac{u^{n+1}}{n+1}$ ($u$ ne s'annule pas sur $I$ si $n<0$) ;",
+					"$\\dfrac{u'}{u^2}$ est $-\\dfrac{1}{u}$ ($u$ ne s'annule pas sur $I$) ;",
+					"$\\dfrac{u'}{\\sqrt{u}}$ est $2\\sqrt{u}$ ($u>0$ sur $I$) ;",
+					"$u'\\cos u$ est $\\sin u$, et $u'\\sin u$ est $-\\cos u$ ;",
+					"et toujours $u'e^{u}$ a pour primitive $e^{u}$, et $\\dfrac{u'}{u}$ a pour primitive $\\ln u$ si $u>0$.",
+					"Ajuster un facteur constant : $x(x^2+1)^3=\\dfrac{1}{2}\\times2x(x^2+1)^3$, avec $u(x)=x^2+1$ et $u'(x)=2x$. Une primitive est $\\dfrac{1}{2}\\times\\dfrac{(x^2+1)^4}{4}=\\dfrac{(x^2+1)^4}{8}$."
+				]
+			},
+			"hint": "Compare $x$ avec la dérivée de $x^2+1$."
+		}
+	],
+	"testSpecs": []
+}
