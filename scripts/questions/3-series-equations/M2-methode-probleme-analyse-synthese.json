@@ -1,0 +1,109 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "3-017"
+	},
+	"title": "Méthode : résoudre un problème par analyse-synthèse",
+	"description": "Ranger les étapes (inconnue, équation, analyse, synthèse, conclusion) ; choisir la conclusion quand une valeur ne convient pas (longueur négative)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Range dans l'ordre les étapes de la résolution d'un problème par une équation.\n\n```ranger\nsigne: aucun\n- Choisir l'inconnue $x$\n- Traduire l'énoncé par une équation\n- Résoudre l'équation : valeurs possibles de $x$ (analyse)\n- Vérifier que chaque valeur convient au problème (synthèse)\n- Conclure par une phrase\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On nomme d'abord ce que l'on cherche, puis on écrit l'équation.",
+					"La résolution donne des valeurs **possibles** (analyse) ; on vérifie ensuite qu'elles conviennent (synthèse), avant de conclure."
+				]
+			},
+			"hint": "Analyse : on trouve les valeurs possibles. Synthèse : on vérifie qu'elles conviennent au problème."
+		},
+		{
+			"statement": "On cherche la longueur $x$ d'un côté, en cm. L'équation du problème a pour solutions $4$ et $-3$. Que conclure ?\n\n```choix\n- Le côté mesure $4$ cm : $-3$ ne convient pas, car une longueur est positive\n- Le côté mesure $4$ cm ou $-3$ cm\n- Le côté mesure $-3$ cm, la plus petite valeur\n- Le problème n'a pas de solution, puisqu'il y en a deux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La synthèse vérifie que chaque valeur convient au problème.",
+					"Une longueur ne peut pas être négative : on écarte $-3$ et l'on garde $4$."
+				]
+			},
+			"hint": "Analyse : on trouve les valeurs possibles. Synthèse : on vérifie qu'elles conviennent au problème."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "garder 4",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : les deux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
