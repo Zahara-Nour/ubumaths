@@ -129,3 +129,4 @@ ce lot, lancé par David, les livre aux deux chantiers.
 - 2026-12-14 : PR #4063 mergée (`pr:merger`) ; migration `20261214111816` seule en attente en prod.
 - 2026-12-14 : `db:migrate` par David ; vérifié en prod : 10 brouillons, 10 rangés, 10 tagués (le point de la phase 0) ; seuls brouillons de Tle comp. ; relecture demandée.
 - 2026-12-14 : aucun verdict en base pour les 10 ; lot `binomiale-erreurs-tspe` déjà en prod (simulation : 13/13 « identique »).
+- 2026-12-14 : relecture validée par David dans la conversation (« je valide », aucun verdict en base) ; `publier-lot` simulé : 10/10 passent ; `--publier` demandé à David.
