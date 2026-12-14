@@ -36,7 +36,7 @@
  *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6, fonctions-erreurs-3,
  *          logarithme-erreurs-tspe, series-2de-information, division-erreurs-6,
  *          ajustement-erreurs-tcomp, series-2de-vecteurs, fractions-erreurs-6,
- *          produit-scalaire-erreurs-tspe
+ *          produit-scalaire-erreurs-tspe, angles-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -330,6 +330,11 @@ const FRACTIONS_ERREURS_6: readonly string[] = [
 	'dd7db98e-2c46-4b1f-9501-edfa5b161ac1', // CM2 « Déterminer la forme décimale d'une fraction »,
 	'de02429a-2035-472f-bf29-5c80c431af90', // CM2 « Repérer un point par une fraction »,
 	'eae76a51-a027-46c8-825e-bd8d5d897025' // 6 « Mettre deux fractions au même dénominateur »
+];
+
+const ANGLES_ERREURS_6: readonly string[] = [
+	'c8741112-74d0-47e5-8131-e31eec8cf93f', // 6 « Le vocabulaire des angles »,
+	'e60b68f8-4e58-452f-a92f-d17382d8043f' // 6 « Définition de la bissectrice d'un angle »
 ];
 
 /** Chantier `series-6e-operations` : erreurs prévues ajoutées aux modèles publiés repris dans les
@@ -726,6 +731,10 @@ const LOTS: Record<string, Lot> = {
 	'fractions-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-fractions-erreurs',
 		cibles: FRACTIONS_ERREURS_6
+	},
+	'angles-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-angles-erreurs',
+		cibles: ANGLES_ERREURS_6
 	},
 	'series-2de-arithmetique': {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',

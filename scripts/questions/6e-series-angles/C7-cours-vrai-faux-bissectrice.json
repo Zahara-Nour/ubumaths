@@ -1,0 +1,132 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-171"
+	},
+	"title": "Cours : vrai ou faux sur la bissectrice d'un angle",
+	"description": "Vrai ou faux : la bissectrice fait la moitié de l'angle avec chaque côté (mesure tirée), partir du sommet ne suffit pas, la définition",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La bissectrice d'un angle de ${{eval:2*h}}^\\circ$ fait un angle de ${{h}}^\\circ$ avec chacun des côtés.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "20..80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La bissectrice partage l'angle en deux angles de même mesure, la moitié de l'angle : ${{eval:2*h}}\\div2=\\textcolor{{{color:primary.0}}}{{{h}}}$."
+				]
+			},
+			"hint": "La bissectrice partage l'angle en deux angles de même mesure."
+		},
+		{
+			"statement": "Une demi-droite qui part du sommet d'un angle, à l'intérieur de l'angle, est sa bissectrice.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il faut en plus qu'elle partage l'angle en deux angles **de même mesure**.",
+					"Une demi-droite qui part du sommet peut couper l'angle en deux parts inégales."
+				]
+			},
+			"hint": "La définition de la bissectrice a deux conditions."
+		},
+		{
+			"statement": "La bissectrice d'un angle le partage en deux angles de même mesure.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la définition : la bissectrice part du sommet et partage l'angle en deux angles **de même mesure**."
+				]
+			},
+			"hint": "Relis la définition de la bissectrice."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"h": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"h": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

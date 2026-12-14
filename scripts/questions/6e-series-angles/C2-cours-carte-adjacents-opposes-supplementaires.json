@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Angles",
+		"point": "6-168"
+	},
+	"title": "Cours : angles adjacents, opposés par le sommet, supplémentaires",
+	"description": "Carte de cours : angles adjacents, opposés par le sommet, supplémentaires (somme de 180 degrés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veulent dire « angles adjacents », « angles opposés par le sommet » et « angles supplémentaires » ?\n\n```figure\nfenetre: -5 ; 5 ; -1 ; 4.6\ngrille: non\ndescription: Trois points A, O, C alignés et une demi-droite [OB) ; les angles AOB (bleu) et BOC (rouge) ont le sommet O et le côté [OB) en commun, de part et d'autre de ce côté.\n---\nO = point(0, 0, etiquette=\"bas\")\nA = point(4.5, 0, etiquette=\"bas\")\nC = point(-4.5, 0, etiquette=\"bas\")\nB = point(O, longueur=4.2, angle=60, etiquette=\"haut\")\nsegment(A, C)\ndemidroite(O, B)\nangle(A, O, B, couleur=\"bleu\", arcRadiusPx=40)\nangle(B, O, C, couleur=\"rouge\", arcRadiusPx=55)\nT1 = point(O, longueur=1.6, angle=30, visible=faux)\ntexte(T1, \"60°\")\nT2 = point(O, longueur=1.9, angle=120, visible=faux)\ntexte(T2, \"120°\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Deux angles sont **adjacents** s'ils ont le **même sommet**, un **côté commun**, et s'ils sont **de part et d'autre** de ce côté : ici $\\widehat{AOB}$ et $\\widehat{BOC}$.",
+					"Deux angles sont **opposés par le sommet** si les côtés de l'un prolongent les côtés de l'autre : on les voit face à face quand deux droites se coupent.",
+					"Deux angles sont **supplémentaires** si la somme de leurs mesures est $180^\\circ$ : ici $60^\\circ+120^\\circ=\\textcolor{{{color:primary.0}}}{180^\\circ}$. Ils ne sont pas forcément adjacents."
+				]
+			},
+			"hint": "Regarde ce que les deux angles ont en commun : le sommet, un côté, la somme de leurs mesures."
+		}
+	],
+	"testSpecs": []
+}

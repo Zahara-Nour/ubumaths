@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, composition validée, phases 0 proposées._
+_Mis à jour le 2026-12-14, lot écrit, PR ouverte._
 
-- **État** : composition validée ; phases 0 du lot (14 modèles neufs) et des erreurs prévues (2 cases) proposées ·
-  **Prochaine action** : après le « oui » de David, worktree `../ubumaths-wt-series-6e-angles`, générateur
-  `docs/wip/questions/series-6e-angles.py`, puis `series-6e-angles-erreurs.py` · **En attente de David** :
-  validation des deux phases 0 · **Pièges en cours** : 0 chapitre de classe lié (séries publiées nulle part tant
-  qu'une classe n'est pas liée) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phases 0 validées ; 14 modèles neufs et erreurs prévues de 2 cases écrits, specs vertes, essayés
+  en base locale ; PR du lot ouverte · **Prochaine action** : après le merge, David crée les brouillons en prod
+  et lance `update-published-questions --lot angles-erreurs-6 --publier` ; puis migration de rangement ·
+  **En attente de David** : les deux écritures en prod, après le merge · **Pièges en cours** : 0 chapitre de
+  classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-angles`, `feat/series-6e-angles`.
 
 ---
 
@@ -168,7 +168,32 @@ export, `update-published-questions.ts` en simulation, lancé par David.
 
 Les deux phases 0 (14 modèles neufs ; erreurs prévues de 2 cases) : oui ? Recommandation : oui.
 
+### Réponse de David (2026-12-14)
+
+« oui » : les deux phases 0 validées telles quelles (14 modèles neufs ; erreurs prévues de 2 cases).
+
+## Lot des modèles : écriture (2026-12-14)
+
+- Worktree `../ubumaths-wt-series-6e-angles`, branche `feat/series-6e-angles`. Générateur
+  `docs/wip/questions/series-6e-angles.py` → `scripts/questions/6e-series-angles/` : **14** modèles,
+  `grades: ['6']`, brouillons, rangés sous « Angles », « mesure en degrés », « construction », « médiatrice et
+  bissectrice ».
+- Vérifié : `question:specs` 14/14 importables, specs vertes, sans avertissement ; simulation contre la prod : 14 à
+  créer, 0 déjà en base ; créés en base locale (copie dans le scratchpad) ; aperçu admin (`pnpm voir --compte admin
+--chrome --port 5177`) de C1, C2, C4, C6 (figures) et M4 : 0 erreur de console.
+- Ordre affiché des étapes (`ranger-attendus.ts`) : M3 et M6 `['2', '0', '1']`, M5 `['3', '0', '1', '2']`.
+- Corrigé en route : point B de la figure de C6 hors de la fenêtre (fenêtre agrandie).
+
+## Erreurs prévues des modèles publiés : écriture (2026-12-14)
+
+- Générateur `docs/wip/questions/series-6e-angles-erreurs.py`, instantané `scripts/questions/6e-series-angles-publies/`
+  → `scripts/questions/6e-series-angles-erreurs/` (2 modèles, 2 cases, **5** erreurs prévues), lot
+  `angles-erreurs-6`. Même PR que le lot.
+- Vérifié : `question:specs` 2/2 importables, plus aucun « aucune erreur prévue » ; message cassé exprès → spec
+  rouge ; simulation : 2 cibles, seuls `variations` et `testSpecs` changent.
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 6 points, 9 modèles de 6e et 4 de CM exportés et lus ; composition et page publiées.
 - 2026-12-14 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
+- 2026-12-14 : phases 0 validées ; lot écrit (14 modèles) et erreurs prévues (5), specs vertes, essai local.

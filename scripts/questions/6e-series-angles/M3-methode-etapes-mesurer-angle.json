@@ -1,0 +1,56 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Angles > mesure en degrés",
+		"point": "6-169"
+	},
+	"title": "Méthode : les étapes pour mesurer un angle au rapporteur",
+	"description": "Étapes à ranger : centre sur le sommet, 0 sur un côté, lire sur la graduation qui part de ce 0",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut mesurer l'angle $\\widehat{AOB}$ au rapporteur. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Placer le centre du rapporteur sur le sommet $O$\n- Aligner un $0$ du rapporteur sur le côté $[OA)$\n- Lire, sur la graduation qui part de ce $0$, où passe le côté $[OB)$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On place d'abord le rapporteur : son **centre** sur le sommet, puis un $0$ sur un côté.",
+					"On lit enfin sur la graduation qui **part de ce $0$** : l'autre graduation donnerait $180^\\circ$ moins la mesure."
+				]
+			},
+			"hint": "On ne peut pas lire une mesure tant que le rapporteur n'est pas posé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

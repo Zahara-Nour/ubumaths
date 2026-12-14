@@ -1,0 +1,67 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Angles > construction",
+		"point": "6-170"
+	},
+	"title": "Méthode : les étapes pour construire un angle de mesure donnée",
+	"description": "Étapes à ranger : centre en O, 0 sur [Ox), marquer à a degrés, tracer (mesure tirée)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut construire la demi-droite $[Oy)$ telle que $\\widehat{xOy}={{a}}^\\circ$, à partir de la demi-droite $[Ox)$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Placer le centre du rapporteur sur le point $O$\n- Aligner un $0$ du rapporteur sur la demi-droite $[Ox)$\n- Marquer un point à ${{a}}^\\circ$ sur la graduation qui part de ce $0$\n- Tracer la demi-droite d'origine $O$ qui passe par ce point\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "25..155"
+				}
+			],
+			"conditions": ["a!=90"],
+			"correction": {
+				"steps": [
+					"On pose le rapporteur comme pour mesurer : centre sur $O$, un $0$ sur $[Ox)$.",
+					"On marque le point à $\\textcolor{{{color:primary.0}}}{{{a}}^\\circ}$ sur la graduation qui part de ce $0$, puis on retire le rapporteur et on trace $[Oy)$."
+				]
+			},
+			"hint": "On ne peut rien marquer tant que le rapporteur n'est pas posé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "65"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "65"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "65"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

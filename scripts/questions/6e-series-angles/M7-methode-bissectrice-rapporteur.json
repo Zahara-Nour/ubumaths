@@ -1,0 +1,83 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-172"
+	},
+	"title": "Méthode : construire la bissectrice d'un angle au rapporteur",
+	"description": "Choix de la démarche : la bissectrice au rapporteur, construire la moitié de l'angle (mesure tirée ; pièges : l'angle entier, le double, le milieu d'un segment au hasard)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'angle $\\widehat{xOy}$ mesure ${{eval:2*h}}^\\circ$. Pour construire sa bissectrice au rapporteur, que faut-il faire ?\n\n```choix\n- À partir de $[Ox)$, construire un angle de ${{h}}^\\circ$ du côté de $[Oy)$\n- À partir de $[Ox)$, construire un angle de ${{eval:2*h}}^\\circ$\n- À partir de $[Ox)$, construire un angle de ${{eval:4*h}}^\\circ$\n- Joindre $O$ au milieu d'un segment qui relie un point de $[Ox)$ à un point de $[Oy)$, pris au hasard\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "20..80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La bissectrice fait avec chaque côté un angle égal à la moitié de l'angle : ${{eval:2*h}}\\div2=\\textcolor{{{color:primary.0}}}{{{h}}^\\circ}$.",
+					"Un angle de ${{eval:2*h}}^\\circ$ redonnerait $[Oy)$. Le milieu d'un segment pris au hasard ne marche que si les deux points sont à la même distance de $O$."
+				]
+			},
+			"hint": "Quel angle la bissectrice fait-elle avec le côté $[Ox)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "la moitié de l'angle",
+			"variationIndex": 0,
+			"variables": {
+				"h": "32"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : l'angle entier",
+			"variationIndex": 0,
+			"variables": {
+				"h": "32"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le double",
+			"variationIndex": 0,
+			"variables": {
+				"h": "32"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu au hasard",
+			"variationIndex": 0,
+			"variables": {
+				"h": "32"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
