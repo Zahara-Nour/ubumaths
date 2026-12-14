@@ -5,8 +5,10 @@
 	},
 	"grade": "T_SPE",
 	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "14683022-09a8-4d35-9273-4b4d658d1d3b",
 			"title": "Term Spé · Définition et propriétés · Cours",
 			"series_type": "course",
 			"notion": "produit scalaire dans l'espace",
@@ -37,6 +39,7 @@
 			]
 		},
 		{
+			"id": "2800aa68-6d15-4d01-a86c-84a2b24fa504",
 			"title": "Term Spé · Définition et propriétés · Applications",
 			"series_type": "applications",
 			"notion": "produit scalaire dans l'espace",
@@ -67,6 +70,7 @@
 			]
 		},
 		{
+			"id": "b3cb09dd-2bf6-4f1d-a8f0-2bca39aefe0a",
 			"title": "Term Spé · Coordonnées en base orthonormée · Cours",
 			"series_type": "course",
 			"notion": "produit scalaire dans l'espace",
@@ -90,6 +94,7 @@
 			]
 		},
 		{
+			"id": "b5f0fc09-0949-4db7-9e0c-a1961673a43e",
 			"title": "Term Spé · Coordonnées en base orthonormée · Applications",
 			"series_type": "applications",
 			"notion": "produit scalaire dans l'espace",
@@ -125,6 +130,7 @@
 			]
 		},
 		{
+			"id": "b4d2e3e6-0ff7-407c-bc6c-c5cbc75d84e6",
 			"title": "Term Spé · Normes et polarisation · Cours",
 			"series_type": "course",
 			"notion": "produit scalaire dans l'espace",
@@ -148,6 +154,7 @@
 			]
 		},
 		{
+			"id": "3684973e-6027-45dd-8964-ba01c9e15100",
 			"title": "Term Spé · Normes et polarisation · Applications",
 			"series_type": "applications",
 			"notion": "produit scalaire dans l'espace",
@@ -171,6 +178,7 @@
 			]
 		},
 		{
+			"id": "cf6a1091-87dc-458f-be5a-e600c167a6ab",
 			"title": "Term Spé · Calculer un produit scalaire · Méthodes",
 			"series_type": "methods",
 			"notion": "produit scalaire dans l'espace",
@@ -188,6 +196,7 @@
 			]
 		},
 		{
+			"id": "53a215e7-3639-4482-81c6-1685daa4141e",
 			"title": "Term Spé · Le produit scalaire dans l'espace · Bilan",
 			"series_type": "review",
 			"notion": "produit scalaire dans l'espace",
@@ -277,6 +286,7 @@
 			]
 		},
 		{
+			"id": "aaeb544e-2961-4dd2-8487-00b430d1e9aa",
 			"title": "Term Spé · Droites et plans orthogonaux · Cours",
 			"series_type": "course",
 			"notion": "orthogonalité de droites et plans",
@@ -300,6 +310,7 @@
 			]
 		},
 		{
+			"id": "64584147-1621-4ed6-9b9c-55c708b15e92",
 			"title": "Term Spé · Droites et plans orthogonaux · Méthodes",
 			"series_type": "methods",
 			"notion": "orthogonalité de droites et plans",
@@ -317,6 +328,7 @@
 			]
 		},
 		{
+			"id": "9b263edf-f00b-4e24-93c4-38d045632ffe",
 			"title": "Term Spé · Droites et plans orthogonaux · Applications",
 			"series_type": "applications",
 			"notion": "orthogonalité de droites et plans",
@@ -347,6 +359,7 @@
 			]
 		},
 		{
+			"id": "cab5cea7-1d13-40a1-98c6-6f3d1729ce4d",
 			"title": "Term Spé · Vecteur normal à un plan · Cours",
 			"series_type": "course",
 			"notion": "vecteur normal et équation cartésienne",
@@ -377,6 +390,7 @@
 			]
 		},
 		{
+			"id": "39e575fd-9139-401f-9da2-69fd37d5ad02",
 			"title": "Term Spé · Vecteur normal à un plan · Applications",
 			"series_type": "applications",
 			"notion": "vecteur normal et équation cartésienne",
@@ -414,6 +428,7 @@
 			]
 		},
 		{
+			"id": "27a5c801-4a8c-49eb-a40f-848f5b803158",
 			"title": "Term Spé · Orthogonalité dans l'espace · Bilan",
 			"series_type": "review",
 			"notion": "Orthogonalité et distances dans l'espace",
@@ -487,6 +502,7 @@
 			]
 		},
 		{
+			"id": "9df1cd5d-d02c-46ee-9ad7-a9b4d2d2703e",
 			"title": "Term Spé · Projeté orthogonal et distances · Cours",
 			"series_type": "course",
 			"notion": "projeté orthogonal",
@@ -510,6 +526,7 @@
 			]
 		},
 		{
+			"id": "efcd361c-b1db-4106-a456-5b77eea6317f",
 			"title": "Term Spé · Projeté orthogonal et distances · Méthodes",
 			"series_type": "methods",
 			"notion": "projeté orthogonal",
@@ -527,6 +544,7 @@
 			]
 		},
 		{
+			"id": "9a055333-51c9-481c-a95e-bbd41976e332",
 			"title": "Term Spé · Projeté orthogonal et distances · Applications",
 			"series_type": "applications",
 			"notion": "projeté orthogonal",
@@ -557,6 +575,7 @@
 			]
 		},
 		{
+			"id": "183ece68-ec12-4551-8595-fb3cb6c6c482",
 			"title": "Term Spé · Projeté orthogonal et distances · Démonstrations",
 			"series_type": "proofs",
 			"notion": "projeté orthogonal",
@@ -574,6 +593,7 @@
 			]
 		},
 		{
+			"id": "259f442b-9224-4410-947d-a3d85d726e81",
 			"title": "Term Spé · Angles et longueurs · Méthodes",
 			"series_type": "methods",
 			"notion": "angles",
@@ -591,6 +611,7 @@
 			]
 		},
 		{
+			"id": "e6a6769a-5f43-4050-b54e-d0668df08459",
 			"title": "Term Spé · Angles et longueurs · Applications",
 			"series_type": "applications",
 			"notion": "angles",
@@ -614,6 +635,7 @@
 			]
 		},
 		{
+			"id": "12a7b50d-e6be-47fb-b0ca-25caef92cc05",
 			"title": "Term Spé · Grandeurs et configurations · Problèmes",
 			"series_type": "problems",
 			"notion": "Orthogonalité et distances dans l'espace",
@@ -644,6 +666,7 @@
 			]
 		},
 		{
+			"id": "317b5a96-4dcb-44f6-a601-98d74de30d4d",
 			"title": "Term Spé · Projeté orthogonal, distances et angles · Bilan",
 			"series_type": "review",
 			"notion": "Orthogonalité et distances dans l'espace",
@@ -722,6 +745,7 @@
 			]
 		},
 		{
+			"id": "fa1cc85a-401d-4c7c-9c95-ba8ba386fb59",
 			"title": "Term Spé · Projeté orthogonal, distances et angles · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Orthogonalité et distances dans l'espace",
@@ -752,6 +776,7 @@
 			]
 		},
 		{
+			"id": "290709a4-2acc-4778-abc8-b6880cb6cf62",
 			"title": "Term Spé · Préparation · Le produit scalaire dans le plan",
 			"section": "Préparation",
 			"items": [
@@ -788,6 +813,7 @@
 			]
 		},
 		{
+			"id": "026d94a8-51b4-4ef6-8e9d-7b10512d2e7f",
 			"title": "Term Spé · Préparation · Orthogonalité et projeté dans le plan",
 			"section": "Préparation",
 			"items": [
