@@ -5,8 +5,7 @@
 _Mis à jour le 2026-12-14, après #4048. Chantier clos._
 
 - **État** : 24 séries en prod, rattachées au modèle de chapitre (0 chapitre lié) · **Prochaine action** : aucune ·
-  **En attente de David** : décider s'il complète deux Préparations de 1re spé avec les Cours de ce chapitre (fin du
-  Journal) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun.
+  **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun.
 
 ---
 
@@ -241,3 +240,5 @@ pnpm tsx scripts/update-published-questions.ts --lot series-2de-vecteurs --publi
   - ch. 8 Géométrie repérée, « Milieu et distance dans un repère orthonormé » : C11 `1eb05c54` « Cours : distance et
     milieu dans un repère » en tête (la ligne attendait surtout un Cours d'équations de droites, toujours absent).
     Proposé à David, à faire par le fichier de chaque chapitre (simulation, puis `--publier` par David).
+- 2026-12-14 : à la demande de David, les deux Préparations de 1re spé complétées (#4052) : `--publier` par David,
+  2 séries complétées, vérifiées en prod.
