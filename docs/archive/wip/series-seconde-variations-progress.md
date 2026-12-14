@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après le `db:migrate` de #4093._
+_Mis à jour le 2026-12-15, chantier clos._
 
-- **État** : 16 brouillons rangés en prod, erreurs prévues des 16 publiés écrites · **Prochaine action** : après la
-  relecture, simulation `publier-lot`, publication par David, puis fichier des séries · **En attente de David** :
-  relecture des 16 brouillons dans `/dev/modeles?noeud=2&statut=draft` · **Pièges en cours** : modèle de chapitre en
-  `draft`, lié à aucune classe ; `e372112e` v2 (erreurs publiées qui valent parfois la réponse) · **Worktree /
-  branche** : aucun.
+- **État** : chantier clos ; 20 séries rattachées au modèle de chapitre (#4098) · **Prochaine action** : aucune ·
+  **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ;
+  `e372112e` v2 (erreurs publiées qui valent parfois la réponse) · **Worktree / branche** : aucun.
 
 ---
 
@@ -47,7 +45,7 @@ Alerte de la page à cocher : `b213f446` (3e, Préparation) dessine un point hor
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-14)
 
-Données : [`questions/series-seconde-variations-composition.py`](questions/series-seconde-variations-composition.py)
+Données : [`questions/series-seconde-variations-composition.py`](../../wip/questions/series-seconde-variations-composition.py)
 (19 séries + 1 de Préparation, 110 + 6 questions comptées par script). Page à cocher, composition en tête puis une
 fiche par modèle publié retenu (31) : https://claude.ai/artifact/G6sv8gnkGFMyrwYvrBN8C4
 
@@ -86,7 +84,7 @@ Tous `grades: ['2']`, un point chacun (le point impose le niveau). Titres sur la
 seulement en 1re spé, Tle et cycle 3). Cartes, vrai/faux, choix simples et étapes à ranger : pas d'erreur prévue
 (cases écrites par l'auteur, outil n° 124) ; le piège de chaque option va dans la correction. A1, A2 et P1 : trois
 erreurs prévues par case d'écriture, vérifiées sur les tirages. Le contenu de chaque modèle est celui de la
-composition validée ([fichier](questions/series-seconde-variations-composition.py)).
+composition validée ([fichier](../../wip/questions/series-seconde-variations-composition.py)).
 
 | N   | Série                                | Titre proposé                                                          | Forme                | Point |
 | --- | ------------------------------------ | ---------------------------------------------------------------------- | -------------------- | ----- |
@@ -169,3 +167,15 @@ series-2de-variations --publier` (16/16 modifiés, relus conformes). Migration
   5 s). #4093 mergée. `migration list --linked` : seule 20261214220930 en attente ; `db:migrate` demandé à David.
 - 2026-12-14 : `db:migrate` par David (20261214220930 seule). Vérifié en prod : 16/16 brouillons rangés et tagués sur
   leur point (phase 0). Aucun autre brouillon de 2de. Relecture demandée à David.
+- 2026-12-14 : relecture des 16 brouillons validée par David (« je valide ») ; simulation `publier-lot` : 16 passent le
+  contrôle ; 16/16 publiés par David (`publier-lot --publier`). Fichier des séries
+  `scripts/series/chapitres/2-variations-extremums.json`, écrit par
+  `docs/wip/questions/series-seconde-variations-fichier.py` (20 séries dont 1 de Préparation, 116 questions). Simulation
+  prod : 20 prêtes, 0 refus, 0 chapitre lié. Essai local (vrai modèle de chapitre local, chapitre d'essai dans « Seconde
+  Locale », 16 neufs publiés en local) : 20 enregistrées, rattachées, publiées ; relance : 0 écriture ; page prof
+  (`pnpm voir --ordi`) : Préparation dans sa section, deux parties, groupes, bilans, « Non classé » vide, 0 erreur de
+  console.
+- 2026-12-14 : `creer-series-chapitre --publier` par David : 20 enregistrées, 20 rattachées, 0 publication (0 chapitre
+  lié). Vérifié en prod : 20 rattachées au modèle, aucune sans notion ni partie, 1 en section Préparation. #4098 mergée.
+  Préparations des niveaux suivants relues (1re spé, Tle spé, Tle comp.) : aucune ligne n'attend ces Cours. Rien à
+  verser dans `docs/systeme/` ; aucun piège neuf pour le skill. Journal archivé.
