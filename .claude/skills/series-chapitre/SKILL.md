@@ -341,6 +341,13 @@ Pièges propres à ces modèles :
   équations différentielles) : la simulation refuse le titre. Greper les `title` de
   `scripts/series/chapitres/<GRADE>-*.json` dès la composition ; partie dans le titre
   (`<nom court> · <partie> · <groupe> · <type>`).
+- Une erreur prévue ne dépasse pas **500 caractères** : une réponse longue à `{{if}}` (coefficients ±1 d'une
+  exponentielle) est refusée ; l'écrire sans les `{{if}}` de coefficient quand les tirages excluent ±1 (Équations
+  différentielles de Tle spé, 2026-12-14, `e02fb162`). Une garde `{{if:…|erreur}}` sans branche « sinon » est jugée
+  « empty » : hors garde, reprendre la valeur d'une erreur précédente (doublon inerte, comme `3dbc5a7b`).
+- Chapitre fait dans un niveau voisin qui en couvre **moins** (Tle comp. → Tle spé) : emprunter ses modèles neufs
+  (`niveauxAcceptes`), écarter les variations fausses dans le niveau plus avancé (« (x + 1)², on développe » est
+  u′u² en Tle spé), et n'écrire que ce que le BO ajoute (Équations différentielles, 2026-12-14 : 7 neufs).
 
 ## 5. Le fichier des séries
 
