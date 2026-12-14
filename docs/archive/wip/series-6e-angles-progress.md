@@ -50,7 +50,7 @@ v4 n'en ont pas non plus, mais ne sont pas retenues. Les autres cases sont à ch
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
 
-Données : [`questions/series-6e-angles-composition.py`](questions/series-6e-angles-composition.py) (séries,
+Données : [`questions/series-6e-angles-composition.py`](../../wip/questions/series-6e-angles-composition.py) (séries,
 modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/Au1VxRUo8aCofMC9pcDRGd (capacité `db`).
 
