@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après le `db:migrate` de #4074._
+_Mis à jour le 2026-12-14, relecture validée, fichier des séries prêt._
 
-- **État** : 13 brouillons en prod, rangés et tagués ; erreurs des 17 publiés en prod · **Prochaine action** : au
-  « je valide » de David, `publier-lot` en simulation puis `--publier` par David ; puis fichier des séries (worktree
-  neuf `series-tspe-equations-espace-fichier`) · **En attente de David** : relecture des 13 dans
-  `/dev/modeles?noeud=T_SPE&statut=draft` (seuls brouillons de Tle spé) · **Pièges en cours** : modèle de chapitre
-  en `draft`, 0 chapitre lié ; question 2 (Positions · Applications, 11 q.) ouverte jusqu'au fichier des séries ·
-  **Worktree / branche** : aucun.
+- **État** : 13 brouillons validés par David ; fichier des séries écrit, essayé en local, commité sur
+  `feat/series-tspe-equations-espace-fichier` (pas poussé) · **Prochaine action** : après `publier-lot --publier`,
+  simulation (0 refus attendu), puis `creer-series-chapitre --publier` par David (chemins absolus du worktree), vérif
+  en prod, PR · **En attente de David** : `publier-lot --publier` ; question 2 (garder entière « Positions relatives ·
+  Applications », 11 q.) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree /
+  branche** : `../ubumaths-wt-series-tspe-equations-espace-fichier`.
 
 ---
 
@@ -165,3 +165,18 @@ rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&sta
 - Prod (lecture) : dernière migration jouée `20261214121203` ; la nôtre seule en attente.
 - `db:migrate` par David : la nôtre seule appliquée. Vérifié en prod : 13 modèles, 13 rangés, 13 tagués, 13
   brouillons ; ce sont les seuls brouillons de Tle spé.
+- Relecture des 13 brouillons : validée par David (« je valide », 2026-12-14). `publier-lot` en simulation : 13 passent.
+
+## Fichier des séries (2026-12-14)
+
+- Générateur `docs/wip/questions/series-tspe-equations-espace-fichier.py` → `scripts/series/chapitres/T_SPE-equations-espace.json` :
+  22 séries (20 du bloc, 2 de Préparation), **137 questions** (compte du générateur, égal à celui de la composition),
+  `niveauxPreparation: ["1_SPE", "2"]`. Question 2 non tranchée : série « Positions relatives · Applications » gardée
+  entière (11 questions).
+- Simulation en prod avant publication : 23 refus, tous « pas publié » (13 places des neufs + 10 dans le bilan de la
+  partie 2).
+- Essai local : le vrai modèle de chapitre `fa1c9ed9` existe en local (avec sa Préparation `2bc999d7`) ; chapitre
+  d'essai `b1a0b1a0-…-e1` dans la classe locale de Tle spé, lié au modèle, Préparation du chapitre reliée à celle du
+  modèle ; 13 neufs publiés en local (SQL). 22 enregistrées, 22 rattachées, 22 publiées ; relance : 0 écriture. Vu côté
+  prof (`pnpm voir --compte prof --ordi --chrome`) : Préparation (2 séries), deux parties, groupes, Pour aller plus loin
+  puis Bilan en fin de chaque partie, « Non classé » vide, 0 erreur de console.
