@@ -1,0 +1,213 @@
+/**
+ * `pnpm doc:captures` : ce qui se décide sans navigateur
+ * ======================================================
+ *
+ * Lecture des captures déclarées dans les docs, choix des docs demandées,
+ * options. Une capture se déclare par un commentaire HTML (invisible sur GitHub
+ * et sur la page Documentation) juste au-dessus de son image :
+ *
+ *   <!-- capture: /prof/carnet compte=prof zone="main .carnet" format=ordi -->
+ *   ![Le carnet, côté prof](images/carnet-prof.webp)
+ *
+ * Le pilotage du navigateur est dans `index.ts`. Tests :
+ * `scripts/__tests__/doc-captures.test.ts`. Doc : docs/pratiques/captures-de-la-doc.md.
+ */
+
+import { resolveDocImageKey } from '../../src/lib/server/doc-index.ts';
+import { ACCOUNTS, type AccountName } from '../voir/logique.ts';
+
+// Types
+
+export type CaptureFormat = 'ordi' | 'telephone';
+
+export interface CaptureSpec {
+	/** Doc qui déclare la capture, chemin sous `docs/` */
+	doc: string;
+	/** Ligne de la déclaration dans le fichier (en-tête compris), à partir de 1 */
+	line: number;
+	/** Chemin de la page sur le site (`/prof/carnet`) */
+	page: string;
+	account: AccountName | null;
+	format: CaptureFormat;
+	/** Sélecteur CSS de la partie de la page à photographier ; `null` = l'écran entier */
+	zone: string | null;
+	/** Image à écrire, chemin sous `docs/` */
+	image: string;
+	alt: string;
+}
+
+export interface CapturesOptions {
+	/** Docs demandées (nom court ou chemin) ; vide = toutes */
+	docs: string[];
+	/** `--essai` : lister sans rien photographier */
+	dryRun: boolean;
+	port: number | null;
+}
+
+// Constantes
+
+const DECLARATION = /^\s*<!--\s*capture:\s*(.*?)\s*-->\s*$/;
+const IMAGE_LINE = /^\s*!\[([^\]]*)\]\(([^)\s]+)\)/;
+const FENCE = /^\s*(```|~~~)/;
+/** `cle=valeur`, `cle="valeur avec espaces"`, ou un mot seul */
+const TOKEN = /(\w+)=(?:"([^"]*)"|(\S*))|(\S+)/g;
+const OPTIONS = new Set(['compte', 'format', 'zone']);
+const FORMATS: readonly CaptureFormat[] = ['ordi', 'telephone'];
+const USAGE = 'Usage : pnpm doc:captures [<doc>…] [--essai] [--port <n>]';
+
+// Functions
+
+/** Erreur attendue : son message s'affiche tel quel, sans pile d'appels. */
+export class CapturesError extends Error {}
+
+function isAccountName(value: string): value is AccountName {
+	return Object.hasOwn(ACCOUNTS, value);
+}
+
+function isFormat(value: string): value is CaptureFormat {
+	return (FORMATS as readonly string[]).includes(value);
+}
+
+/** Une page du site : un chemin qui commence par un seul `/`. */
+function isSitePage(value: string): boolean {
+	return value.startsWith('/') && !value.startsWith('//') && !value.includes('\\');
+}
+
+/**
+ * Lit une déclaration (le texte après `capture:`) ; rend la capture sans son
+ * image, ou le message d'erreur.
+ */
+function parseDeclaration(
+	text: string
+):
+	| { page: string; account: AccountName | null; format: CaptureFormat | null; zone: string | null }
+	| string {
+	let page: string | null = null;
+	let account: AccountName | null = null;
+	let format: CaptureFormat | null = null;
+	let zone: string | null = null;
+	for (const match of text.matchAll(TOKEN)) {
+		const [, key, quoted, bare, word] = match;
+		if (word !== undefined || page === null) {
+			// Le premier élément est la page, quel qu'il soit
+			const value = word ?? match[0];
+			if (page !== null) return `élément en trop « ${value} »`;
+			if (!isSitePage(value)) return `« ${value} » n’est pas une page du site (commencer par /)`;
+			page = value;
+			continue;
+		}
+		const value = quoted ?? bare ?? '';
+		if (!OPTIONS.has(key as string)) return `option inconnue « ${key} »`;
+		if (key === 'compte') {
+			if (!isAccountName(value)) return `compte= attend prof, eleve ou admin (reçu : « ${value} »)`;
+			account = value;
+		} else if (key === 'format') {
+			if (!isFormat(value)) return `format= attend ordi ou telephone (reçu : « ${value} »)`;
+			format = value;
+		} else {
+			if (value.trim() === '') return 'zone= vide';
+			zone = value;
+		}
+	}
+	if (page === null) return 'page manquante';
+	return { page, account, format, zone };
+}
+
+/**
+ * Captures déclarées dans une doc (`content` : le fichier entier, en-tête
+ * compris, pour que les numéros de ligne soient ceux de l'éditeur). Une
+ * déclaration fautive est écartée et dite dans `errors`.
+ */
+export function parseDocCaptures(
+	docKey: string,
+	content: string
+): { captures: CaptureSpec[]; errors: string[] } {
+	const lines = content.split('\n');
+	const captures: CaptureSpec[] = [];
+	const errors: string[] = [];
+	let inFence = false;
+	for (let i = 0; i < lines.length; i++) {
+		const line = lines[i] as string;
+		if (FENCE.test(line)) inFence = !inFence;
+		if (inFence) continue;
+		const declaration = line.match(DECLARATION);
+		if (!declaration) continue;
+		const where = `${docKey}:${i + 1}`;
+		const parsed = parseDeclaration(declaration[1] as string);
+		if (typeof parsed === 'string') {
+			errors.push(`${where} : ${parsed}`);
+			continue;
+		}
+		let next = i + 1;
+		while (next < lines.length && (lines[next] as string).trim() === '') next++;
+		const image = (lines[next] ?? '').match(IMAGE_LINE);
+		if (!image) {
+			errors.push(`${where} : la déclaration n’est pas suivie d’une image`);
+			continue;
+		}
+		const [, alt, href] = image as unknown as [string, string, string];
+		const key = resolveDocImageKey(href, docKey);
+		if (key === null || !key.toLowerCase().endsWith('.webp')) {
+			errors.push(`${where} : l’image doit être un .webp sous docs/ (reçu : « ${href} »)`);
+			continue;
+		}
+		captures.push({
+			doc: docKey,
+			line: i + 1,
+			page: parsed.page,
+			account: parsed.account,
+			// Le prof travaille sur ordinateur, l'élève sur téléphone
+			format:
+				parsed.format ??
+				(parsed.account === 'prof' || parsed.account === 'admin' ? 'ordi' : 'telephone'),
+			zone: parsed.zone,
+			image: key,
+			alt
+		});
+	}
+	return { captures, errors };
+}
+
+/** Images déclarées plus d'une fois : une seule déclaration doit dire ce qu'elles montrent. */
+export function duplicateImages(captures: CaptureSpec[]): string[] {
+	const byImage = new Map<string, CaptureSpec[]>();
+	for (const capture of captures) {
+		byImage.set(capture.image, [...(byImage.get(capture.image) ?? []), capture]);
+	}
+	return [...byImage]
+		.filter(([, list]) => list.length > 1)
+		.map(
+			([image, list]) =>
+				`docs/${image} est déclarée deux fois : ${list.map((c) => `${c.doc}:${c.line}`).join(', ')}`
+		);
+}
+
+/** Docs demandées, parmi `all` (chemins sous `docs/`) ; aucune demande = toutes. */
+export function selectDocs(all: string[], wanted: string[]): string[] {
+	if (wanted.length === 0) return all;
+	return wanted.map((name) => {
+		const path = name.replace(/^docs\//, '');
+		const found = all.find(
+			(key) => key === path || key === `${path}.md` || key.split('/').at(-1) === `${path}.md`
+		);
+		if (found === undefined)
+			throw new CapturesError(`Doc introuvable : « ${name} » (nom court, ou chemin sous docs/).`);
+		return found;
+	});
+}
+
+export function parseArgs(argv: string[]): CapturesOptions {
+	const options: CapturesOptions = { docs: [], dryRun: false, port: null };
+	for (let i = 0; i < argv.length; i++) {
+		const arg = argv[i] as string;
+		if (arg === '--essai') options.dryRun = true;
+		else if (arg === '--port') {
+			const value = Number(argv[++i]);
+			if (!Number.isInteger(value) || value < 1 || value > 65535)
+				throw new CapturesError('--port attend un numéro de port.');
+			options.port = value;
+		} else if (arg.startsWith('--')) throw new CapturesError(`Option inconnue : ${arg}\n${USAGE}`);
+		else options.docs.push(arg);
+	}
+	return options;
+}

@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, relecture du carnet validée par David._
+_Mis à jour le 2026-12-14, PR B en cours._
 
-- **État** : PR A mergée (#4081). « En clair » du carnet corrigé (11 points) et inséré dans
-  `systeme/carnet-de-liaison.md`, commit doc sur `main`. · **Prochaine action** : PR B
-  (`pnpm doc:captures`, nouveau worktree `ubumaths-wt-doc-en-clair-captures`) ; en parallèle, lots
-  d'écriture, prof d'abord (classes, évaluations, cahier, cours, fiches). · **En attente de David** :
-  validation de la phase 0 de la PR B (comportements de `pnpm doc:captures`). « En clair » du
-  carnet relu et validé par David le 2026-12-14. · **Pièges** :
-  l'« En clair » se vérifie contre le code (libellés exacts de l'écran) ; captures sur base LOCALE,
-  comptes fictifs. · **Worktree / branche** : aucun.
+- **État** : PR B (`pnpm doc:captures`) écrite, testée, vue à l'écran (2 captures du carnet,
+  prof et élève). · **Prochaine action** : ouvrir la PR B, la merger ; puis lots d'écriture, prof
+  d'abord (classes, évaluations, cahier, cours, fiches), captures comprises. · **En attente de
+  David** : accord pour supprimer `docs/systeme/images/essai-zone.webp` (image d'essai non suivie
+  du worktree). · **Pièges** : la base locale a des classes aux noms non fictifs → photographier
+  « Seconde Locale » seulement, regarder chaque image ; « En clair » vérifié contre le code.
+  · **Worktree / branche** : `ubumaths-wt-doc-en-clair-captures`, `feat/doc-en-clair-captures`.
 
 ## Demande de David (2026-12-14)
 
@@ -243,3 +242,17 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 **Fait (2026-12-14)** : les 11 corrections appliquées, « En clair » inséré sous le titre de
 `systeme/carnet-de-liaison.md` (libellés de l'écran revérifiés par grep : « Envoyer la confirmation »,
 « Renvoyer la confirmation », « Retirer cette adresse », « Je ne suis pas le parent de cet élève »).
+
+## PR B — `pnpm doc:captures` (2026-12-14)
+
+- Phase 0 : David suit mes recommandations (« je suis tes recos ») : déclaration `<!-- capture: … -->`
+  au-dessus de l'image, prof en ordinateur, élève en téléphone, `zone=`, refus hors base locale ;
+  pages du parent plus tard. Images = fichiers du dépôt à côté de la doc, pas la base (réponse à
+  sa question, déjà décidé en PR A).
+- Code : `scripts/doc-captures/{logique,index}.ts`, `scripts/voir/navigateur.ts` (partagé avec
+  `pnpm voir`), attribut `data-hors-capture` (Signaler, bug, Mathoux, Palotins, bandeau des
+  notifications). Doc : `pratiques/captures-de-la-doc.md`.
+- Vu : les 2 captures du carnet (48 et 39 Ko), propres ; refus vérifiés en vrai (page sans compte →
+  connexion, zone absente) ; zone valide.
+- Trouvé : la base locale porte des classes aux noms non fictifs (créées à la main) → seulement des
+  pages de la classe « Seconde Locale ».

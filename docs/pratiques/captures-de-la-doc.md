@@ -1,0 +1,104 @@
+---
+couvre:
+  - 'scripts/doc-captures/**'
+verifie: 2026-12-14
+---
+
+# `pnpm doc:captures` : les images de la doc, refaites par une commande
+
+> Une doc illustrée d'une capture d'écran dit **ce que montre l'image** ; quand l'écran change,
+> `pnpm doc:captures <doc>` la refait. Les images sont des fichiers du dépôt, à côté de la doc
+> (`docs/systeme/images/…`), embarqués au build et affichés par la page Documentation : rien en
+> base de données. Chantier `doc-en-clair` (PR B).
+
+## En clair
+
+### Ce que ça fait
+
+Une image de la doc n'est pas collée à la main : la doc dit, juste au-dessus de l'image, quelle page
+photographier et avec quel compte fictif. La commande ouvre chaque page sur le serveur de dev,
+connectée à la base locale, et réécrit l'image. Le prof est photographié sur un écran d'ordinateur,
+l'élève sur un téléphone. Les boutons flottants, les Mathoux et le bandeau des notifications sont
+masqués.
+
+### Comment s'en servir
+
+Dans un worktree, serveur de dev lancé : `pnpm doc:captures carnet-de-liaison` refait les images du
+carnet ; sans nom, toutes. **Regarder chaque image avant de la commiter** : le dépôt est public.
+
+### Décisions
+
+- Les images vivent dans le dépôt, à côté de la doc, pas dans la base : elles changent avec la doc,
+  dans le même commit, et GitHub les montre aussi.
+- Pages du parent : plus tard (aucun compte parent fictif ; le parent n'ouvre ses pages que par un
+  lien).
+
+## Déclarer une capture
+
+Un commentaire HTML (invisible sur GitHub et sur la page Documentation) juste au-dessus de l'image,
+des lignes vides permises entre les deux :
+
+```markdown
+<!-- capture: /dashboard/teacher/classes/44444444-4444-4444-8444-444444444444/carnet compte=prof -->
+
+![Le carnet de liaison d'une classe, côté prof](images/carnet-prof.webp)
+```
+
+- **Page** (obligatoire, en premier) : chemin du site, commençant par un seul `/` ; paramètres
+  `?…` gardés.
+- **`compte=`** `prof`, `eleve` ou `admin` : les comptes fictifs de `pnpm voir`
+  (`src/lib/dev/local-accounts.ts`). Sans compte : page publique.
+- **`format=`** `ordi` (1440 × 900) ou `telephone` (iPhone 15, double densité : 780 px de large).
+  Par défaut : `ordi` pour prof et admin, `telephone` sinon.
+- **`zone=`** sélecteur CSS (entre guillemets s'il a des espaces) : seule la première partie qui
+  y répond est photographiée. Sans zone : l'écran tel qu'il s'affiche à l'ouverture, pas la page
+  entière.
+- **Image** : un `.webp` sous `docs/systeme/`, `docs/pratiques/` ou `docs/adr/`, chemin relatif à
+  la doc. Une image sans déclaration (schéma fait à la main) n'est pas touchée.
+
+## Ce qu'elle fait
+
+```bash
+pnpm doc:captures                       # toutes les captures déclarées
+pnpm doc:captures carnet-de-liaison     # celles d'une doc (nom court, ou chemin sous docs/)
+pnpm doc:captures --essai               # la liste, sans rien photographier
+pnpm doc:captures --port 5177           # si deux serveurs tournent dans le worktree
+```
+
+1. Lit les déclarations des docs demandées. Une déclaration fautive (pas d'image derrière, page
+   d'un autre site, option inconnue, image qui n'est pas un `.webp` sous `docs/`) ou une image
+   déclarée deux fois (cherchée dans **toutes** les docs) : liste des fautes avec doc et ligne,
+   **aucune image refaite**.
+2. Trouve le serveur de dev de **ce worktree** (comme `pnpm voir`, sans jamais en lancer) et
+   **refuse** si rien ne prouve qu'il vise la base locale, compte ou pas.
+3. Chromium dans les deux formats (WebKit de Playwright peut faire tomber la session graphique du
+   Mac mini, cf. [tache-de-nuit.md](tache-de-nuit.md)) ; une connexion par couple compte × format.
+4. Pour chaque capture : page ouverte, calme réseau, polices ; éléments `data-hors-capture`
+   masqués ; image écrite en webp (qualité 80) à côté de la doc. Une capture du carnet pèse
+   ~40-50 Ko.
+
+## Échecs (l'image n'est pas écrite, les autres continuent, sortie 1)
+
+- La page répond une erreur (≥ 400), ou lève une exception.
+- La page renvoie vers la connexion : `compte=` manquant.
+- `zone=` ne répond à rien de visible en 5 s.
+
+## Données fictives seulement
+
+La base locale peut porter des classes créées à la main, aux noms qui ne sont pas ceux des données
+de remplissage. Photographier des pages **d'une classe fictive** (« Seconde Locale »,
+`44444444-4444-4444-8444-444444444444`, de `supabase/seed/dev_accounts.sql`) plutôt que des listes
+de toutes les classes, et **regarder chaque image** avant le commit.
+
+## Masquer un élément
+
+Un élément qui n'a rien à faire sur une image de doc porte `data-hors-capture` dans son composant :
+aujourd'hui le bouton « Signaler » du serveur de dev, le bouton des signalements de bug, les
+Mathoux et Palotins flottants, le bandeau des notifications.
+
+## Code
+
+`scripts/doc-captures/logique.ts` (déclarations, docs demandées, options ; testé par
+`scripts/__tests__/doc-captures.test.ts`) · `scripts/doc-captures/index.ts` (pilotage du
+navigateur, vérifié en lançant la commande) · `scripts/voir/navigateur.ts` (connexion, attente,
+garde de la base locale, partagés avec `pnpm voir`).

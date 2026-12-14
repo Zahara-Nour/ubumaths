@@ -58,11 +58,19 @@ classe en cours d'année ne remet rien à zéro.
    plus), « Envoyer un nouveau lien », « Retirer cette adresse » si elle est fausse, « Couper le
    partage » (par exemple pour un élève majeur qui le demande).
 
+<!-- capture: /dashboard/teacher/classes/44444444-4444-4444-8444-444444444444/carnet compte=prof -->
+
+![Le carnet de liaison d'une classe, côté prof](images/carnet-prof.webp)
+
 Ensuite, rien à faire : chaque jour vers 17 h (18 h l'été), Chiphre envoie les liens aux nouveaux
 arrivés et les alertes.
 
 **L'élève** — entrée « Carnet de liaison » du menu : voir sa page et les 30 derniers courriels
 partis, ajouter l'adresse d'un parent.
+
+<!-- capture: /dashboard/student/carnet compte=eleve -->
+
+![Le carnet de liaison, côté élève](images/carnet-eleve.webp)
 
 **Le parent** :
 
