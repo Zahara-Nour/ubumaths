@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR 9 (exercices Python) ouverte._
+_Mis à jour le 2026-12-14, après #4060._
 
-- **État** : PR 1 à 8 mergées ; PR 9 (exercices Python cités, branche `feat/mon-travail-python`) ouverte, revues faites (aucun bloquant). Aucune migration. Défauts d'avant inscrits : L192, L193, V285, V286.
-- **Prochaine action** : après le merge de la PR 9, phase 0 du type suivant (séries, carnets, constructions, documents).
+- **État** : PR 1 à 9 mergées (fiches, Blocs, contrôles, exercices, exercices Python). PR 9 (#4060) : exercices Python cités suivis dans « Mon travail » (« fait » = essai réussi), raccourci « Ajouter au cahier de texte » ; aucune migration. Défauts d'avant inscrits : L192, L193, V285, V286.
+- **Prochaine action** : phase 0 du type suivant (séries, carnets, constructions, documents).
 - **En attente de David** : rien.
 - **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2` ; exercice Python « Tri à bulles (essai) privé » `e9e90000-…-0000000000f2` ; séances du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; mono-professeur : l'« autre auteur » des tests est l'admin.
-- **Worktree / branche** : `../ubumaths-wt-mon-travail-python`, `feat/mon-travail-python`.
+- **Worktree / branche** : aucun (worktree de la PR 9 retiré).
 
 ## 1. Origine
 
@@ -477,3 +477,4 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 
 - **`security-auditor` (opus)** : aucun bloquant, question d'accès respectée (le prof lit un nombre par ligne, déjà calculable ; l'élève, ses seuls essais et les exercices qu'il lit déjà). Noté : « fait » repose sur `is_correct`, que l'élève peut forger (faille connue, verdict serveur réservé au prof, `20260827120000`) ; titre d'un exercice privé cité lisible dans la ligne (voulu, Q40).
 - **`code-reviewer` (opus)** : aucun bloquant. **Corrigés — mineurs** : lecture des essais réussis de l'élève paginée (plusieurs essais justes par exercice possibles) ; formulaire du raccourci → 404 pour un exercice illisible (au lieu de « pas ouvert »), test d'intégration ajouté.
+- **CI** : la garde L42 (`erreurs-500.test.ts`) a pris pour une fuite le `json({…}, { status: 404 })` placé dans le `try` avant un `catch` qui journalise `e.message` (sa regex court jusqu'au `status: 500`) ; le 404 sorti du `try` (dd39c4d).
