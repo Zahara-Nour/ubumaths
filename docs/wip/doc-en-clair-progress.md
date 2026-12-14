@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 VALIDÉE (Q1–Q4 et découpage), avant tout code._
+_Mis à jour le 2026-12-14, après #4081._
 
-- **État** : phase 0 close ; Q1–Q3 oui, Q4 (captures refaites par `pnpm doc:captures`) et le
-  découpage validés par David. Rien de codé, aucun worktree. · **Prochaine action** : PR A (la
-  page affiche « En clair », technique repliée sous « Détails techniques », images affichées) :
-  worktree `../ubumaths-wt-doc-en-clair`, branche `feat/doc-en-clair-page`, comportements écrits
-  puis tests rouges d'abord ; en parallèle, commit doc sur `main` de l'« En clair » du carnet de
-  liaison (exemple plus bas) puis lots d'écriture prof d'abord. · **En attente de David** : rien.
-  · **Pièges** : l'« En clair » se vérifie contre le code ; captures sur la base LOCALE, comptes
-  fictifs, jamais la prod (dépôt public, élèves mineurs). · **Worktree / branche** : aucun encore.
+- **État** : PR A mergée (#4081) : « En clair » affiché seul, technique repliée, images des docs.
+  L'« En clair » du carnet a été confronté au code : 22 points exacts, 11 à corriger (§ « En clair
+  du carnet — confronté au code » plus bas). · **Prochaine action** : corriger l'exemple du carnet
+  d'après cette liste, l'insérer dans `systeme/carnet-de-liaison.md` (`## En clair` sous le titre),
+  commit doc direct sur `main` ; puis PR B (`pnpm doc:captures`) et lots d'écriture prof d'abord.
+  · **En attente de David** : rien. · **Pièges** : l'« En clair » se vérifie contre le code (libellés
+  exacts de l'écran) ; captures sur base LOCALE, comptes fictifs. · **Worktree / branche** : aucun
+  (PR B : nouveau worktree).
 
 ## Demande de David (2026-12-14)
 
@@ -162,3 +162,80 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - L'historique des courriels est effacé au bout d'**un an** : ni l'élève ni le prof ne voient les
   plus anciens.
 - Plus tard, avec l'offre payante : les notes, un compte parent.
+
+## PR A — comportements (2026-12-14)
+
+**Nominal**
+
+- Une doc qui a une section `## En clair` (titre exact, n'importe où, d'habitude juste sous le
+  titre) : la page montre le titre, la date de revérification, puis le texte de « En clair » (ses
+  `###` compris) ; tout le reste (intro technique, autres sections, code décrit, sommaire) est dans
+  un bloc replié « Détails techniques ».
+- Le sommaire ne liste que les titres de la partie technique ; les ancres restent uniques sur toute
+  la page, dans l'ordre du fichier (comme GitHub).
+- Une image `![texte](images/x.webp)` écrite dans une doc publiée (chemin relatif à la doc, comme
+  sur GitHub) est embarquée au build et affichée (chargement différé), en format png, jpg, webp,
+  avif ou gif.
+
+**Limites**
+
+- Doc sans « En clair » : affichée comme aujourd'hui, rien de replié en plus.
+- Section « En clair » vide : traitée comme absente.
+- Une adresse `#ancre` qui vise la partie technique ouvre le bloc replié.
+- Une image dans un bloc de code n'est pas une image (pas embarquée).
+
+**Erreurs**
+
+- Image non embarquée (doc non publiée, fichier hors de `systeme/` `pratiques/` `adr/`, adresse
+  externe, SVG — un SVG ouvert seul peut porter du script) : un lien vers le fichier sur GitHub, avec
+  le texte de l'image ; jamais une image cassée ni une adresse externe (CSP `img-src 'self'`).
+- Image référencée mais absente du disque : pas importée (sinon toute la page tombe, revue du
+  2026-12-14), avertissement du plugin au build, lien au rendu.
+
+## PR A — fait (2026-12-14)
+
+- Code : `parseMarkdown` rend `enClair` à part ; `DocArticle.svelte` replie le reste sous « Détails
+  techniques » (ancre `#…` → ouvert) ; plugin `virtual:docs-index` : `DOC_IMAGES` (`?url`) des images
+  citées par les docs publiées ; une image non embarquée devient un lien. Skill `doc-a-jour` : § 3 ter
+  (relire l'« En clair »). Doc : `systeme/surveillance-des-erreurs.md` (rendu).
+- Vu à l'écran (`pnpm voir`, admin, iPhone WebKit et ordinateur Chrome) avec un « En clair » et une
+  image d'essai, non commités : texte seul, image affichée, « Détails techniques » fermé en bas ;
+  `#le-jeton` l'ouvre. 0 erreur de console.
+- **Poids mesuré** (build avec une image de 235 Ko) : l'image sort dans les fichiers statiques ET
+  dans la fonction Vercel (l'adaptateur y copie tout asset importé côté serveur, comme les avatars
+  et les polices KaTeX). Fonction : 96 Mo, plafond 250 Mo. Une centaine de captures webp de ~80 Ko
+  ≈ +8 Mo : acceptable ; PR B compresse (webp) pour rester bas.
+
+## En clair du carnet — confronté au code du carnet (2026-12-14)
+
+22 affirmations exactes. À corriger avant le commit sur `main` :
+
+**Fausses**
+
+1. « Envoyer les liens manquants » n'envoie aucune demande de confirmation : il crée les adresses
+   des consentements accordés (déjà confirmées), confirme d'office celles en attente qu'un
+   consentement couvre, et envoie un lien aux adresses confirmées qui n'en ont pas. La demande de
+   confirmation part quand le prof ajoute l'adresse (« Envoyer la confirmation ») ou la renvoie
+   (« Renvoyer la confirmation », 3 envois au plus).
+2. Évaluation : l'alerte part dès l'échéance passée (évaluation pas rendue) ; au-delà d'une semaine
+   de retard elle n'alerte plus (fenêtre de rattrapage, pas un délai d'attente).
+3. Page parent : « J'ai perdu le lien de mon carnet » (bouton « Recevoir un nouveau lien »).
+4. Admin : page « CRON Jobs », bouton « Relancer ce job ».
+
+**Imprécises**
+
+5. Évaluations : celles des 5 dernières semaines et à venir (plus celles sans échéance non faites
+   de l'année), faites ou non ; la régularité, elle, compte depuis la rentrée.
+6. Réglages : interrupteur « Une évaluation n'est pas faite à son échéance », « Révisions en retard
+   depuis (jours) » (7), « Aucun travail depuis (jours) » (15, min 3, jours de classe hors
+   vacances), interrupteur « Un message positif en fin de trimestre » (se coupe par classe).
+7. Trimestriel : dans les 30 jours après la fin du trimestre, hors vacances ; « régulier » = un jour
+   actif dans au moins 2 semaines de classe sur 3 ; phrases réelles « a travaillé régulièrement ce
+   trimestre », « Ses révisions sont à jour ».
+8. « Au plus un par semaine » : par adresse et par élève (6 j 12 h), trimestriel compris ; un seul
+   courriel pour deux enfants seulement dans un même passage.
+9. Bouton exact : « Je ne suis pas le parent de cet élève ».
+10. Envoi de lien en échec : le passage du lendemain réessaie tout seul ; le prof voit « dernier
+    envoi en échec » en attendant.
+11. Historique : l'élève ne voit que les 30 derniers courriels ; effacés au bout d'un an ; le prof
+    n'a pas de liste.

@@ -331,7 +331,8 @@ _Vérifié le 2026-12-08._
   « Générée depuis les migrations » sous le titre (décision du 2026-12-13). `wip/`,
   les archives, le lore, le registre des écarts, `ref/` et les transcriptions restent dans le dépôt.
   Le plugin Vite `scripts/docs-index/plugin.ts` lit `docs/` au build et produit
-  `virtual:docs-index` : l'index (chemin, titre, date) et un `import()` (`?raw`) par doc publiée ;
+  `virtual:docs-index` : l'index (chemin, titre, date), un `import()` (`?raw`) par doc publiée et
+  l'adresse de leurs images (`DOC_IMAGES`, ci-dessous) ;
   seules celles-ci partent dans la fonction serveur, et les titres ne sont plus lus à chaque visite
   (serveur de dev : un `.md` changé invalide le module). Jamais de lecture sur le disque : un chemin
   `join(process.cwd(), 'docs')` faisait embarquer tout `docs/` (images, JSON) dans la fonction
@@ -353,8 +354,21 @@ _Vérifié le 2026-12-08._
   fichier hors de `docs/`, ou une doc (un dossier) non publiée, s'ouvre sur GitHub ; les ancres des titres sont celles de GitHub
   (`githubSlug`, accents gardés) ; le code est coloré par highlight.js côté serveur, sa feuille
   de style est importée par le layout (plus de CDN, refusé par la CSP).
-  Limites : les images (`![…](…)`) et les liens HTML bruts (`<a href>`) ne sont pas résolus
-  (aucune image dans `systeme/`, `pratiques/`, `adr/`).
+  **« En clair »** (chantier `doc-en-clair`, 2026-12-14) : une doc qui a une section `## En clair`
+  (titre exact) la voit rendue à part (`enClair`, sans son titre, jusqu'au `##` suivant) ;
+  `DocArticle.svelte` n'affiche qu'elle, et replie tout le reste (texte, « Code décrit », sommaire)
+  sous « Détails techniques ». Le sommaire ne liste que la partie technique ; les ancres restent
+  uniques dans l'ordre du fichier ; une adresse `#ancre` qui vise la partie repliée l'ouvre et y
+  fait défiler. Sans section, ou section vide (`enClair: null`) : rendu d'avant.
+  **Images** : `![texte](chemin)`, relatif à la doc ; une image png, jpg, jpeg, webp, avif ou gif de
+  `systeme/`, `pratiques/` ou `adr/` (`resolveDocImageKey`) citée par une doc publiée est importée
+  par le plugin (`docImageKeys`, lue par `marked` : pas dans du code ; `DOC_IMAGES`, `?url`) et
+  rendue en `<img loading="lazy">` à l'adresse du build (`DOC_IMAGE_URLS`). Jamais de SVG (ouvert
+  seul, il peut porter du script) ni d'adresse externe (CSP `img-src 'self'`) : une image non
+  embarquée devient un lien (GitHub, ou l'adresse) portant son texte. Une image citée mais absente du disque n'est pas importée (avertissement du plugin) : elle devient un lien, la page ne tombe pas. Chemin décodé (`%20`). Poids mesuré le 2026-12-14 : l'adaptateur Vercel copie tout asset importé
+  côté serveur dans la fonction (avatars et polices KaTeX déjà), donc chaque image compte deux
+  fois, dans les fichiers statiques et dans la fonction (96 Mo, plafond 250 Mo).
+  Limite : les liens HTML bruts (`<a href>`, `<img src>`) ne sont pas résolus. _Vérifié le 2026-12-14._
 
 - `/dev/*` (admin seul, hors du tableau de bord) : pages d'essai (session, RLS, avatar, roue,
   PDF Typst et LaTeX, MathField, carte question, éditeur riche…), listées par `/dev`. Plus rien
@@ -533,7 +547,7 @@ _Vérifié le 2026-12-08._
   `src/lib/server/web-vitals/__tests__/{reception,releve}.test.ts`,
   `src/routes/api/web-vitals/__tests__/web-vitals.test.ts` et `releve/__tests__/releve.test.ts`,
   `tests/integration/mesures-web-vitals.test.ts` ; `src/routes/api/bug-reports/__tests__/reouverture.test.ts` :
-  résolution effacée à la réouverture ; `src/lib/server/__tests__/markdown-parser.test.ts` : rendu des docs.
+  résolution effacée à la réouverture ; `src/lib/server/__tests__/markdown-parser.test.ts` : rendu des docs (« En clair », images comprises) ; `scripts/docs-index/__tests__/plugin.test.ts` : images embarquées.
 
 Rien ne teste le battement ni la corroboration des gels de `freezeDetection.ts` (seuls sont testés
 l'effacement des traces et l'arrêt par la configuration : `traces-onglet-effacees`,

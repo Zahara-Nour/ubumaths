@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition validés, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, lot écrit, PR #4084._
 
-- **État** : découpage et composition validés (« oui ») · **Prochaine action** : après le « oui » de David, écrire le lot
-  (14 neufs, 5 publiés complétés) dans le worktree `series-3e-equations` · **En attente de David** : validation de la
-  phase 0 du lot · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée ; lot écrit (14 neufs, 5 publiés complétés), PR #4084 ouverte · **Prochaine action** :
+  #4084 mergée → worktree `series-3e-equations-rangement` sur `origin/main`, création des brouillons et mise à jour
+  des publiés par David, puis migration de rangement · **En attente de David** : rien avant le merge · **Pièges en
+  cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-3e-equations` (`feat/series-3e-equations`).
 
 ---
 
@@ -177,8 +178,29 @@ Une erreur qui peut valoir la bonne réponse pour un tirage est écartée par un
 énumère les tirages, comme aux chapitres 5 à 7). Lot écrit par moi (14 neufs, générateur Python), un agent
 `pedagogy-expert` pour les 5 publiés ; contrôle par script que seuls `expectedErrors` et les specs ajoutées changent.
 
+## Lot écrit (2026-12-14)
+
+- Générateurs : `questions/series-3e-equations.py` → 14 modèles dans `scripts/questions/3-series-equations/` ;
+  `questions/series-3e-equations-publies.py` (agent `pedagogy-expert`) → 5 publiés dans
+  `scripts/questions/3-series-equations-publies/`, lot `equations-erreurs-3`.
+- `question:specs` : 19 importables, aucun avertissement. Aucune erreur ne vaut la bonne réponse : tirages énumérés
+  (A1, P1, P2, P3 ; les 5 publiés par leur générateur). Contrôle contre l'export : seuls `expectedErrors` et des specs
+  ajoutées changent. Simulations contre la prod : 14 à créer, 0 homonyme ; 5 cibles prêtes.
+- Base locale : 14 brouillons (copie) ; aperçus admin (`pnpm voir`, iPhone) de A1, P2, M4 : énoncés, graphique, cases
+  et choix rendus, 0 erreur de console.
+- **Écarts à la phase 0** :
+  - P2 sans figure : deux variations en texte, rectangle de côtés x + a et 2x − b, puis x + a et 3x − b (division par 2 ;
+    erreur « division oubliée » à la place de « {−a} »).
+  - Cases en ensemble (P1, P2) : `answerKind: 'intervalles'`, comme `2ab49a6f`.
+  - Publiés : aucune erreur retirée ; là où une erreur vaut la bonne réponse sur certains tirages, elle bascule par
+    `{{if:…}}` sur une erreur écrite avant elle (liste dans la docstring du générateur) ; ordre des erreurs changé dans
+    `2ab49a6f` v0, v1, v2, v8 pour le permettre.
+- PR #4084 (lot), sans revue de code (données).
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 5 points relevés, 12 modèles publiés retenus exportés et lus ; erreurs prévues
   manquantes relevées ; page unique publiée.
 - 2026-12-14 : découpage et composition validés (« oui », cinq recommandations) ; phase 0 du lot proposée.
+- 2026-12-14 : phase 0 du lot validée (« oui »). Lot écrit (14 neufs ; 5 publiés complétés par un agent), essai
+  local, PR #4084 ouverte.

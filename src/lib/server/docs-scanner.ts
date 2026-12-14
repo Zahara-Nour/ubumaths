@@ -1,5 +1,5 @@
 import { posix } from 'node:path';
-import { DOC_INDEX, DOC_LOADERS } from 'virtual:docs-index';
+import { DOC_IMAGES, DOC_INDEX, DOC_LOADERS } from 'virtual:docs-index';
 import type { DocIndexEntry } from './doc-index.ts';
 import { searchDocs, type SearchOutcome, type SearchableDoc } from './doc-search.ts';
 
@@ -31,6 +31,12 @@ export type ResolvedDocPath =
  * TOUT `docs/` dans la fonction Vercel (> 250 Mo à la v0.133.0, 2026-12-08).
  */
 export const PUBLISHED_DOCS: ReadonlySet<string> = new Set(DOC_INDEX.map((entry) => entry.key));
+
+/**
+ * Adresse servie de chaque image citée par une doc publiée (chemin sous `docs/` → adresse
+ * des assets du build ; chantier doc-en-clair).
+ */
+export const DOC_IMAGE_URLS: ReadonlyMap<string, string> = new Map(Object.entries(DOC_IMAGES));
 
 /** Date de revérification de chaque doc publiée qui en porte une. */
 const VERIFIED_ON: ReadonlyMap<string, string> = new Map(
