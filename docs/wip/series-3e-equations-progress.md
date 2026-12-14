@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4084._
+_Mis à jour le 2026-12-14, migration de rangement en PR (#4087)._
 
-- **État** : lot mergé (#4084) ; worktree de rangement ouvert · **Prochaine action** : une fois les brouillons créés,
-  migration de rangement (`migration-rangement.ts`), test rouge sans elle, `security-auditor`, PR · **En attente de
-  David** : (1) `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-equations-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-equations-rangement/scripts/questions/3-series-equations --publier` ;
-  (2) depuis le dépôt principal à jour : `pnpm tsx scripts/update-published-questions.ts --lot equations-erreurs-3
---publier` · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-3e-equations-rangement`
-  (`feat/series-3e-equations-rangement`).
+- **État** : 14 brouillons créés en prod, 5 publiés mis à jour (relus conformes) ; migration de rangement en PR #4087
+  (`security-auditor` sans finding) · **Prochaine action** : #4087 mergée → `migration list --linked` (seule elle en
+  attente ?), puis demander `pnpm db:migrate` à David ; vérifier nœuds et tags en prod ; relecture dans
+  `/dev/modeles?noeud=3&statut=draft` · **En attente de David** : rien avant le merge · **Pièges en cours** : aucun ·
+  **Worktree / branche** : `../ubumaths-wt-series-3e-equations-rangement` (`feat/series-3e-equations-rangement`).
 
 ---
 
@@ -213,3 +212,5 @@ Une erreur qui peut valoir la bonne réponse pour un tirage est écartée par un
   P2 `f702d75c`, P3 `509369d6`). Migration de rangement générée
   (`20261214200323_questions_3_series_equations_rangement_tags.sql`) ; `migrations-rangement-tags.test.ts` vert avec
   (698 passés), rouge sans (4 échecs). `security-auditor` en cours.
+- 2026-12-14 : 5 publiés mis à jour par David (`equations-erreurs-3`, 5/5 relus conformes). `security-auditor` sans
+  finding (même SQL que la migration sœur, prod relue : 14 brouillons sans nœud ni tag). PR #4087 ouverte.
