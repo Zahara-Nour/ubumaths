@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4093._
+_Mis à jour le 2026-12-14, après le `db:migrate` de #4093._
 
-- **État** : lot mergé (#4091), 16 brouillons en prod, erreurs prévues des 16 publiés écrites, rangement mergé
-  (#4093) · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod, puis relecture des 16 brouillons
-  dans `/dev/modeles` · **En attente de David** : `pnpm db:migrate` (seule 20261214220930 en attente) · **Pièges en
-  cours** : modèle de chapitre en `draft`, lié à aucune classe ; `e372112e` v2 (erreurs publiées qui valent parfois la
-  réponse) · **Worktree / branche** : aucun (retirés au merge).
+- **État** : 16 brouillons rangés en prod, erreurs prévues des 16 publiés écrites · **Prochaine action** : après la
+  relecture, simulation `publier-lot`, publication par David, puis fichier des séries · **En attente de David** :
+  relecture des 16 brouillons dans `/dev/modeles?noeud=2&statut=draft` · **Pièges en cours** : modèle de chapitre en
+  `draft`, lié à aucune classe ; `e372112e` v2 (erreurs publiées qui valent parfois la réponse) · **Worktree /
+  branche** : aucun.
 
 ---
 
@@ -167,3 +167,5 @@ series-2de-variations --publier` (16/16 modifiés, relus conformes). Migration
   `20261214220930_questions_2de_series_variations_rangement_tags.sql` (outil) : test d'intégration vert avec, 5 échecs
   sans ; `security-auditor` : aucun finding bloquant (non bloquant : verrou bref du `DISABLE TRIGGER`, `lock_timeout`
   5 s). #4093 mergée. `migration list --linked` : seule 20261214220930 en attente ; `db:migrate` demandé à David.
+- 2026-12-14 : `db:migrate` par David (20261214220930 seule). Vérifié en prod : 16/16 brouillons rangés et tagués sur
+  leur point (phase 0). Aucun autre brouillon de 2de. Relecture demandée à David.
