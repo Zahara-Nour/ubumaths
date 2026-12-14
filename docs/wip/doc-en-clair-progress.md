@@ -256,3 +256,6 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   connexion, zone absente) ; zone valide.
 - Trouvé : la base locale porte des classes aux noms non fictifs (créées à la main) → seulement des
   pages de la classe « Seconde Locale ».
+- Revue `code-reviewer` (Sonnet) : aucun bloquant (garde de base locale, cible locale, écriture sous
+  `docs/` vérifiées) ; corrigé : une erreur de Playwright n'arrête plus la série, blocs de code
+  fermés par la même clôture, option répétée refusée, doublons à la casse près.

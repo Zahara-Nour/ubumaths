@@ -190,10 +190,11 @@ async function run(): Promise<number> {
 				const size = await shoot(context, capture, resolveTarget(capture.page, port), docsDir);
 				console.log(`✅ ${describe(capture)} — ${Math.round(size / 1024)} Ko`);
 			} catch (error) {
-				if (!(error instanceof CapturesError || error instanceof VoirError)) throw error;
+				// Toute erreur (délai de Playwright, navigation coupée…) est l'échec de CETTE
+				// capture : les suivantes continuent, et le message dit laquelle
 				failures++;
 				console.error(
-					`⛔ ${describe(capture)} — ${error.message} (${capture.doc}:${capture.line})`
+					`⛔ ${describe(capture)} — ${error instanceof Error ? error.message.split('\n')[0] : String(error)} (${capture.doc}:${capture.line})`
 				);
 			}
 		}

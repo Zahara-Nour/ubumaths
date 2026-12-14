@@ -115,6 +115,31 @@ describe('doc:captures — déclarations dans une doc', () => {
 		expect(errors).toEqual([]);
 	});
 
+	it('bloc de code : fermé par la même clôture seulement (~~~ dans ``` ne le ferme pas)', () => {
+		const { captures } = parseDocCaptures(
+			DOC,
+			doc(
+				'````markdown',
+				'```',
+				'<!-- capture: /dans-le-code -->',
+				'![a](images/a.webp)',
+				'~~~',
+				'````',
+				'<!-- capture: /apres-le-code -->',
+				'![b](images/b.webp)'
+			)
+		);
+		expect(captures.map((c) => c.page)).toEqual(['/apres-le-code']);
+	});
+
+	it('option répétée : refusée', () => {
+		const { errors } = parseDocCaptures(
+			DOC,
+			doc('<!-- capture: /carnet compte=prof compte=eleve -->', '![a](images/a.webp)')
+		);
+		expect(errors).toEqual([`${DOC}:7 : option répétée « compte »`]);
+	});
+
 	it('erreurs : chacune dit la doc et la ligne, et la capture fautive est écartée', () => {
 		const { captures, errors } = parseDocCaptures(
 			DOC,
@@ -169,6 +194,12 @@ describe('doc:captures — déclarations dans une doc', () => {
 			'docs/systeme/images/a.webp est déclarée deux fois : systeme/carnet-de-liaison.md:7, systeme/autre.md:7'
 		]);
 		expect(duplicateImages(first)).toEqual([]);
+		// Même fichier sur macOS, à la casse près
+		const upper = parseDocCaptures(
+			'systeme/autre.md',
+			doc('<!-- capture: /b -->', '![a](images/A.webp)')
+		).captures;
+		expect(duplicateImages([...first, ...upper])).toHaveLength(1);
 	});
 });
 

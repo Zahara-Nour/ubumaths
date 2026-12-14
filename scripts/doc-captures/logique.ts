@@ -48,7 +48,7 @@ export interface CapturesOptions {
 
 const DECLARATION = /^\s*<!--\s*capture:\s*(.*?)\s*-->\s*$/;
 const IMAGE_LINE = /^\s*!\[([^\]]*)\]\(([^)\s]+)\)/;
-const FENCE = /^\s*(```|~~~)/;
+const FENCE = /^\s*(`{3,}|~{3,})/;
 /** `cle=valeur`, `cle="valeur avec espaces"`, ou un mot seul */
 const TOKEN = /(\w+)=(?:"([^"]*)"|(\S*))|(\S+)/g;
 const OPTIONS = new Set(['compte', 'format', 'zone']);
@@ -86,6 +86,7 @@ function parseDeclaration(
 	let account: AccountName | null = null;
 	let format: CaptureFormat | null = null;
 	let zone: string | null = null;
+	const seen = new Set<string>();
 	for (const match of text.matchAll(TOKEN)) {
 		const [, key, quoted, bare, word] = match;
 		if (word !== undefined || page === null) {
@@ -98,6 +99,8 @@ function parseDeclaration(
 		}
 		const value = quoted ?? bare ?? '';
 		if (!OPTIONS.has(key as string)) return `option inconnue « ${key} »`;
+		if (seen.has(key as string)) return `option répétée « ${key} »`;
+		seen.add(key as string);
 		if (key === 'compte') {
 			if (!isAccountName(value)) return `compte= attend prof, eleve ou admin (reçu : « ${value} »)`;
 			account = value;
@@ -125,11 +128,17 @@ export function parseDocCaptures(
 	const lines = content.split('\n');
 	const captures: CaptureSpec[] = [];
 	const errors: string[] = [];
-	let inFence = false;
+	/** Clôture du bloc de code ouvert (même caractère, au moins aussi longue), `null` hors bloc */
+	let fence: string | null = null;
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i] as string;
-		if (FENCE.test(line)) inFence = !inFence;
-		if (inFence) continue;
+		const marker = line.match(FENCE)?.[1];
+		if (marker !== undefined) {
+			if (fence === null) fence = marker;
+			else if (marker[0] === fence[0] && marker.length >= fence.length) fence = null;
+			continue;
+		}
+		if (fence !== null) continue;
 		const declaration = line.match(DECLARATION);
 		if (!declaration) continue;
 		const where = `${docKey}:${i + 1}`;
@@ -172,13 +181,15 @@ export function parseDocCaptures(
 export function duplicateImages(captures: CaptureSpec[]): string[] {
 	const byImage = new Map<string, CaptureSpec[]>();
 	for (const capture of captures) {
-		byImage.set(capture.image, [...(byImage.get(capture.image) ?? []), capture]);
+		// macOS ne distingue pas `A.webp` de `a.webp` : même fichier
+		const key = capture.image.toLowerCase();
+		byImage.set(key, [...(byImage.get(key) ?? []), capture]);
 	}
 	return [...byImage]
 		.filter(([, list]) => list.length > 1)
 		.map(
-			([image, list]) =>
-				`docs/${image} est déclarée deux fois : ${list.map((c) => `${c.doc}:${c.line}`).join(', ')}`
+			([, list]) =>
+				`docs/${(list[0] as CaptureSpec).image} est déclarée deux fois : ${list.map((c) => `${c.doc}:${c.line}`).join(', ')}`
 		);
 }
 
