@@ -349,6 +349,11 @@ Pièges propres à ces modèles :
   (`niveauxAcceptes`), écarter les variations fausses dans le niveau plus avancé (« (x + 1)², on développe » est
   u′u² en Tle spé), et n'écrire que ce que le BO ajoute (Équations différentielles, 2026-12-14 : 7 neufs).
 
+- Erreur prévue qui égale la bonne réponse sur certains tirages : la garder par un `{{if}}` qui la remplace par une autre
+  vraie erreur (le message accepte aussi `{{if}}`) ; la condition refuse `||` : écrire un produit (`a*(a+b)==0`)
+  (Intégration de Tle comp., 2026-12-14). Lot d'erreurs généré dans le worktree : après chaque commit, l'index laissé
+  par lint-staged montre `MM` sur les JSON → `git restore --staged <dossier>`.
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`
