@@ -208,3 +208,8 @@ Une erreur qui peut valoir la bonne réponse pour un tirage est écartée par un
   local, PR #4084 ouverte. Premier `pr:merger` arrêté par un conflit avec `main` (liste des lots) : résolu, relancé.
 - 2026-12-14 : #4084 mergée. Worktree de rangement ouvert sur `origin/main`. Création des brouillons et mise à jour
   des publiés demandées à David.
+- 2026-12-14 : 14 brouillons créés en prod par David (A1 `fd20acd6`, C1 `54d3f47b`, C2 `e01ccec1`, C3 `2ceb0932`, C4
+  `b102a557`, C5 `b9f25c01`, C6 `d3f013a5`, M1 `f5ba9615`, M2 `8c9af3f0`, M3 `bf0a07dc`, M4 `13b63bec`, P1 `380089fb`,
+  P2 `f702d75c`, P3 `509369d6`). Migration de rangement générée
+  (`20261214200323_questions_3_series_equations_rangement_tags.sql`) ; `migrations-rangement-tags.test.ts` vert avec
+  (698 passés), rouge sans (4 échecs). `security-auditor` en cours.
