@@ -46,7 +46,7 @@ prod : à écrire (W14).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
 
-Données : [`questions/series-tcomp-equa-diff-composition.py`](questions/series-tcomp-equa-diff-composition.py).
+Données : [`questions/series-tcomp-equa-diff-composition.py`](../../wip/questions/series-tcomp-equa-diff-composition.py).
 Page à cocher, une fiche par modèle publié retenu, dans l'ordre des séries :
 https://claude.ai/artifact/4XiyYzUfb7R7EFKERykiho (capacité `db`).
 
