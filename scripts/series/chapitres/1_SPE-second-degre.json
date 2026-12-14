@@ -45,6 +45,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : équation produit nul et équation x² = a",
+					"templateId": "0d18da49-17d3-4e30-8dbf-c5506bd82f2e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : équation produit nul et équation x² = a, vrai ou faux",
+					"templateId": "3cf9da89-4b41-4d82-8f7c-e3f94ea7c249",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
 					"modele": "Résoudre une équation produit nul",
 					"templateId": "bb3b8e76-e6de-4987-94c4-207e4f5acec0",
 					"quantity": 3,
