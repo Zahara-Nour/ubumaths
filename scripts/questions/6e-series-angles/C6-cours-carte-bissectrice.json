@@ -1,0 +1,33 @@
+{
+	"id": "b25e6c84-3a29-4ea0-8b44-d09e5b0ebc27",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-171"
+	},
+	"title": "Cours : la bissectrice d'un angle",
+	"description": "Carte de cours : la bissectrice part du sommet et partage l'angle en deux angles de même mesure, la moitié de l'angle ; codage",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'angle $\\widehat{AOB}$ mesure $70^\\circ$ et $[Oz)$ est sa bissectrice. Qu'est-ce que la bissectrice d'un angle ? Combien mesure $\\widehat{AOz}$ ?\n\n```figure\nfenetre: -1 ; 7 ; -1.2 ; 6.4\ngrille: non\ndescription: Un angle AOB et sa bissectrice [Oz) ; les deux angles AOz et zOB sont codés par le même double arc.\n---\nO = point(0, 0, etiquette=\"bas\")\nA = point(6, 0, etiquette=\"bas\")\nB = point(O, longueur=6, angle=70, etiquette=\"droite\")\nZ = point(O, longueur=6, angle=35, visible=faux)\ndemidroite(O, A)\ndemidroite(O, B)\ndemidroite(O, Z, couleur=\"rouge\")\ntexte(Z, \"z\", dx=0.2, dy=0.2)\nangle(A, O, Z, marque=\"arcs2\", arcRadiusPx=60)\nangle(Z, O, B, marque=\"arcs2\", arcRadiusPx=60)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **bissectrice** d'un angle est la demi-droite qui **part du sommet** et partage l'angle en **deux angles de même mesure**.",
+					"Chacun des deux angles mesure **la moitié** de l'angle : ici $70^\\circ\\div2=\\textcolor{{{color:primary.0}}}{35^\\circ}$.",
+					"Sur une figure, on **code** les deux angles égaux par la même marque."
+				]
+			},
+			"hint": "Regarde le codage : que disent les deux marques identiques ?"
+		}
+	],
+	"testSpecs": []
+}

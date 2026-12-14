@@ -1,0 +1,57 @@
+{
+	"id": "41a6f2c2-5d75-4d37-a16f-234549d1802e",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-172"
+	},
+	"title": "Méthode : les étapes pour construire la bissectrice au compas",
+	"description": "Étapes à ranger : arc de centre O, deux arcs de même rayon depuis M et N, tracer [OP)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut construire au compas la bissectrice de l'angle $\\widehat{xOy}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Tracer un arc de centre $O$ qui coupe $[Ox)$ en $M$ et $[Oy)$ en $N$\n- Tracer deux arcs de même rayon, de centres $M$ et $N$, qui se coupent en $P$\n- Tracer la demi-droite $[OP)$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le premier arc donne deux points $M$ et $N$ à la même distance de $O$, un sur chaque côté.",
+					"Deux arcs de même rayon centrés en $M$ et $N$ se coupent en un point $P$ ; la demi-droite $\\textcolor{{{color:primary.0}}}{[OP)}$ est la bissectrice."
+				]
+			},
+			"hint": "Il faut d'abord des points sur les côtés pour y piquer le compas."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
