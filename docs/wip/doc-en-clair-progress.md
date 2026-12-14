@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 VALIDÉE (Q1–Q4 et découpage), avant tout code._
+_Mis à jour le 2026-12-14, PR A en cours._
 
-- **État** : phase 0 close ; Q1–Q3 oui, Q4 (captures refaites par `pnpm doc:captures`) et le
-  découpage validés par David. Rien de codé, aucun worktree. · **Prochaine action** : PR A (la
-  page affiche « En clair », technique repliée sous « Détails techniques », images affichées) :
-  worktree `../ubumaths-wt-doc-en-clair`, branche `feat/doc-en-clair-page`, comportements écrits
-  puis tests rouges d'abord ; en parallèle, commit doc sur `main` de l'« En clair » du carnet de
-  liaison (exemple plus bas) puis lots d'écriture prof d'abord. · **En attente de David** : rien.
-  · **Pièges** : l'« En clair » se vérifie contre le code ; captures sur la base LOCALE, comptes
-  fictifs, jamais la prod (dépôt public, élèves mineurs). · **Worktree / branche** : aucun encore.
+- **État** : PR A en cours (worktree `../ubumaths-wt-doc-en-clair`, branche `feat/doc-en-clair-page`) ;
+  comportements écrits ci-dessous (§ PR A). · **Prochaine action** : finir la PR A (tests rouges →
+  code → mesure du poids → PR), puis commit doc sur `main` de l'« En clair » du carnet de liaison et
+  lots d'écriture prof d'abord. · **En attente de David** : rien. · **Pièges** : l'« En clair » se
+  vérifie contre le code ; captures sur la base LOCALE, comptes fictifs, jamais la prod (dépôt
+  public, élèves mineurs). · **Worktree / branche** : `ubumaths-wt-doc-en-clair` /
+  `feat/doc-en-clair-page`.
 
 ## Demande de David (2026-12-14)
 
@@ -162,3 +161,32 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - L'historique des courriels est effacé au bout d'**un an** : ni l'élève ni le prof ne voient les
   plus anciens.
 - Plus tard, avec l'offre payante : les notes, un compte parent.
+
+## PR A — comportements (2026-12-14)
+
+**Nominal**
+
+- Une doc qui a une section `## En clair` (titre exact, n'importe où, d'habitude juste sous le
+  titre) : la page montre le titre, la date de revérification, puis le texte de « En clair » (ses
+  `###` compris) ; tout le reste (intro technique, autres sections, code décrit, sommaire) est dans
+  un bloc replié « Détails techniques ».
+- Le sommaire ne liste que les titres de la partie technique ; les ancres restent uniques sur toute
+  la page, dans l'ordre du fichier (comme GitHub).
+- Une image `![texte](images/x.webp)` écrite dans une doc publiée (chemin relatif à la doc, comme
+  sur GitHub) est embarquée au build et affichée (chargement différé), en format png, jpg, webp,
+  avif ou gif.
+
+**Limites**
+
+- Doc sans « En clair » : affichée comme aujourd'hui, rien de replié en plus.
+- Section « En clair » vide : traitée comme absente.
+- Une adresse `#ancre` qui vise la partie technique ouvre le bloc replié.
+- Une image dans un bloc de code n'est pas une image (pas embarquée).
+
+**Erreurs**
+
+- Image non embarquée (doc non publiée, fichier hors de `systeme/` `pratiques/` `adr/`, adresse
+  externe, SVG — un SVG ouvert seul peut porter du script) : un lien vers le fichier sur GitHub, avec
+  le texte de l'image ; jamais une image cassée ni une adresse externe (CSP `img-src 'self'`).
+- Image référencée mais absente du disque : le build échoue (Vite ne trouve pas le fichier) — c'est
+  voulu, une capture manquante se voit avant la prod.
