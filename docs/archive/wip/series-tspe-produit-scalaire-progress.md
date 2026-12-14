@@ -44,7 +44,7 @@ _Mis à jour le 2026-12-14, après #4051 (clos)._
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-tspe-produit-scalaire-composition.py`](questions/series-tspe-produit-scalaire-composition.py)
+Données : [`questions/series-tspe-produit-scalaire-composition.py`](../../wip/questions/series-tspe-produit-scalaire-composition.py)
 (25 séries dont 2 de Préparation, 135 questions comptées par script). Page à cocher, une fiche par série :
 https://claude.ai/artifact/3qQpT5ynxQmH2btwwUgaF8 (capacité `db`).
 
