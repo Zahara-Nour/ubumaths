@@ -4,12 +4,12 @@
 
 _Mis à jour le 2026-12-14, composition validée, phase 0 du lot proposée._
 
-- **État** : #4094 mergée (11 neufs, migration de rangement, lot d'erreurs) ; 11 brouillons créés en prod (David) ;
-  erreurs des 21 publiés écrites en prod (David, 21 modifiés) · **Prochaine action** : après `db:migrate`, vérifier
-  le rangement en prod, puis relecture des 11 brouillons dans `/dev/modeles` · **En attente de David** : `db:migrate`
-  (seule migration en attente : `20261214221913`) · **Pièges en cours** : modèle de chapitre sans chapitre de classe
-  lié (0 publication) · **Worktree / branche** : aucun (retiré au merge) ; fichier des séries à faire dans
-  `../ubumaths-wt-series-tcomp-integration-fichier`.
+- **État** : #4094 mergée ; `db:migrate` fait (David), 11 brouillons rangés et tagués (vérifié en prod) ; erreurs des 21
+  publiés écrites · **Prochaine action** : après la relecture, `publier-lot --publier` (David ; simulé : 11/11
+  passent), puis fichier des séries dans `../ubumaths-wt-series-tcomp-integration-fichier` · **En attente de David** :
+  relecture (validation 4) dans `/dev/modeles?noeud=T_COMP&statut=draft` (les 11 seuls brouillons de Tle comp.) ·
+  **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 publication) · **Worktree / branche** :
+  aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -173,3 +173,4 @@ migration de rangement (11 modèles), relecture dans `/dev/modeles`, publication
   commités sur la branche ; lot confié à trois agents.
 - 2026-12-14 : lot écrit (3 agents), specs et simulations vertes, essai local ; brouillons et erreurs demandés à David.
 - 2026-12-14 : brouillons créés en prod et erreurs des 21 publiés écrites (David) ; #4094 mergée ; `db:migrate` demandé.
+- 2026-12-14 : `db:migrate` (David), 11 brouillons rangés vérifiés en prod ; relecture demandée.
