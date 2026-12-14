@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après le commit de l'« En clair » du carnet._
+_Mis à jour le 2026-12-14, relecture du carnet validée par David._
 
 - **État** : PR A mergée (#4081). « En clair » du carnet corrigé (11 points) et inséré dans
   `systeme/carnet-de-liaison.md`, commit doc sur `main`. · **Prochaine action** : PR B
   (`pnpm doc:captures`, nouveau worktree `ubumaths-wt-doc-en-clair-captures`) ; en parallèle, lots
   d'écriture, prof d'abord (classes, évaluations, cahier, cours, fiches). · **En attente de David** :
-  qu'il relise l'« En clair » du carnet sur la page Documentation (premier exemple réel). · **Pièges** :
+  validation de la phase 0 de la PR B (comportements de `pnpm doc:captures`). « En clair » du
+  carnet relu et validé par David le 2026-12-14. · **Pièges** :
   l'« En clair » se vérifie contre le code (libellés exacts de l'écran) ; captures sur base LOCALE,
   comptes fictifs. · **Worktree / branche** : aucun.
 
