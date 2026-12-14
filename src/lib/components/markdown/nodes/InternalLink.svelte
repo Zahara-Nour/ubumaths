@@ -74,7 +74,8 @@
 				blocklyLinks: fromContext.blocklyLinks,
 				assessmentLinks: fromContext.assessmentLinks,
 				exerciseLinks: fromContext.exerciseLinks,
-				pythonLinks: fromContext.pythonLinks
+				pythonLinks: fromContext.pythonLinks,
+				constructionLinks: fromContext.constructionLinks
 			}
 		});
 	});

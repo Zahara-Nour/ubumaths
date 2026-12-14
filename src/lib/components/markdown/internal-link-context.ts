@@ -33,6 +33,8 @@ export interface InternalLinkReader {
 	exerciseLinks?: Readonly<Record<string, string | null>>;
 	/** Où mène chaque exercice Python cité (`ResourceRouteContext.pythonLinks`). */
 	pythonLinks?: Readonly<Record<string, string | null>>;
+	/** Où mène chaque construction citée (`ResourceRouteContext.constructionLinks`). */
+	constructionLinks?: Readonly<Record<string, string | null>>;
 }
 
 const INTERNAL_LINK_KEY = Symbol('markdown-internal-links');

@@ -3,6 +3,7 @@ import {
 	citedAssessments,
 	citedBlocklyExercises,
 	citedExercises,
+	citedConstructions,
 	citedPythonExercises,
 	citedSeries,
 	citedWorksheets,
@@ -223,5 +224,24 @@ describe('séries citées (mon-travail PR 10)', () => {
 		]);
 		expect(citedSeries(`${fiche(F1)} ${blocs(B1)}`)).toEqual([]);
 		expect(citedSeries(null)).toEqual([]);
+	});
+});
+
+describe('constructions citées (mon-travail PR 11)', () => {
+	const C1 = '99999999-9999-4999-8999-99999999999B';
+	const C2 = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+	const construction = (id: string) => `[[construction:${id}|Construction ${id.slice(0, 2)}]]`;
+
+	it('une construction n’est pas un contenu suivi : la ligne garde la coche, même seule', () => {
+		expect(isCitationOnly(construction(C1))).toBe(false);
+		expect(isCitationOnly(`${construction(C1)}, ${fiche(F1)}`)).toBe(false);
+	});
+
+	it('citedConstructions : une fois chacune, en minuscules, dans l’ordre ; ignore les autres types', () => {
+		expect(
+			citedConstructions(`${construction(C2)} puis ${construction(C1)} et ${construction(C2)}`)
+		).toEqual([C2, C1.toLowerCase()]);
+		expect(citedConstructions(`${fiche(F1)} ${blocs(B1)}`)).toEqual([]);
+		expect(citedConstructions(null)).toEqual([]);
 	});
 });

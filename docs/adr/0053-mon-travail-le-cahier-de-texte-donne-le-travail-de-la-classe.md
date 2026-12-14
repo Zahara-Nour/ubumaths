@@ -4,7 +4,7 @@
   flux 1, lien vers la distribution)
 - **Date** : 2026-12-10, révision 2026-12-11 · **Décidée par** : David (chantier `mon-travail`,
   questions Q1 à Q7 et « Remise à plat des fiches » du journal
-  [`docs/wip/mon-travail-progress.md`](../wip/mon-travail-progress.md))
+  [`docs/archive/wip/mon-travail-progress.md`](../archive/wip/mon-travail-progress.md))
 
 ## Contexte
 

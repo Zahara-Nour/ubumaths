@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition proposés._
+_Mis à jour le 2026-12-14, composition validée, phase 0 du lot proposée._
 
-- **État** : inventaire fait ; découpage et composition proposés (validations 1 et 2 réunies), page à cocher publiée ·
-  **Prochaine action** : réponse de David à la composition et aux six questions, puis phase 0 du lot (W1 à W14 et
-  erreurs prévues de 15 publiés) · **En attente de David** : la composition (« oui » ou corrections) ·
-  **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part tant qu'aucune
-  classe n'est liée) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : composition validée (22 séries, 143 questions) ; phase 0 du lot proposée (W1 à W14, erreurs prévues de
+  15 publiés) · **Prochaine action** : après le « oui » de David, worktree `../ubumaths-wt-series-tcomp-equa-diff`,
+  générateur `docs/wip/questions/series-tcomp-equa-diff.py`, erreurs des publiés par un agent par partie ·
+  **En attente de David** : la phase 0 du lot · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié
+  · **Worktree / branche** : aucun (journal sur `main`).
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -85,6 +85,54 @@ Bilans relus modèle par modèle : ni carte, ni démonstration (`eaf0f7f5`, `388
 6. Modèles `T_SPE` seuls laissés de côté (dont `b822359e` « Résoudre y′ = f » et `e6f2aed3` « Lien entre une
    fonction et ses primitives »), pour ne pas élargir les niveaux. Recommandation : oui.
 
+### Réponse de David (2026-12-14)
+
+« oui » au message qui reprenait la composition et les six recommandations : composition validée ; **1. oui**
+(Préparation de 1re spé, `niveauxPreparation: ["1_SPE"]`) ; **2. oui** (W13 en Algorithmes et au bilan) ; **3. oui**
+(Cours des formes d'une seule carte) ; **4. oui** (erreurs des 15 publiés dans ce lot) ; **5. oui** (Problèmes sous
+« Équations différentielles », sans logistique) ; **6. oui** (modèles `T_SPE` seuls écartés).
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-14)
+
+Tous `T_COMP` seul, un point chacun. Titres vérifiés absents de la prod. Cartes, choix et étapes à ranger : pas
+d'erreur prévue (le piège de chaque option va dans la correction). Cases à écriture : trois erreurs prévues,
+vérifiées sur les tirages (aucune qui égale la bonne réponse).
+
+| N   | Titre                                                              | Ce qu'il demande                                                                                                                                                                           | Forme            | Point     | Erreurs prévues                                                                                                                               |
+| --- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| W1  | Carte : primitive d'une fonction                                   | F′ = f sur I ; solution de y′ = f ; F + C aussi ; deux primitives diffèrent d'une constante ; une seule avec F(x₀) = y₀                                                                    | carte            | TCOMP-246 | —                                                                                                                                             |
+| W2  | Cours : primitives, vrai ou faux                                   | Définition ; F + 5 primitive ; G − F constante ; combien de primitives telles que F(1) = 2 (4 var.)                                                                                        | choix simple     | TCOMP-247 | —                                                                                                                                             |
+| W3  | Carte : primitives des fonctions de référence                      | a, xⁿ (n ≠ −1), 1/x², 1/√x, 1/x, eˣ, linéarité                                                                                                                                             | carte            | TCOMP-251 | —                                                                                                                                             |
+| W4  | Carte : primitives des formes 2uu′, u′eᵘ, u′/u                     | u², eᵘ, ln u (u > 0), ajuster un facteur constant                                                                                                                                          | carte            | TCOMP-252 | —                                                                                                                                             |
+| W5  | Méthode : quelle forme reconnaître pour une primitive ?            | 3x²e^(x³), 2x(x² + 1), 2x/(x² + 1), (x + 1)², x e^(x²) : quelle forme, sans calculer (5 var.)                                                                                              | choix simple     | TCOMP-350 | —                                                                                                                                             |
+| W6  | Carte : équation différentielle et solution                        | Inconnue fonction ; solution = fonction dérivable qui vérifie l'égalité pour tout x ; infinité de solutions, une seule avec une condition initiale                                         | carte            | TCOMP-245 | —                                                                                                                                             |
+| W7  | Vérifier qu'une fonction est solution : trouver le paramètre       | 3e^(2x) + k solution de y′ = 2y − 6 ; C e^(ax) avec f(0) = y₀ ; x² + kx solution de y′ = 2x + 3 (3 var.)                                                                                   | saisie           | TCOMP-250 | constante oubliée ; signe de b/a ; dérivée de C e^(ax) prise égale à C e^(ax)                                                                 |
+| W8  | Carte : solutions de y′ = ay                                       | x ↦ C e^(ax), C réel ; une seule avec y(x₀) = y₀                                                                                                                                           | carte            | TCOMP-253 | —                                                                                                                                             |
+| W9  | Cours : les solutions de y′ = ay                                   | Forme générale ; y′ = −2y ; 2y′ = y (a = ½) (3 var.)                                                                                                                                       | choix simple     | TCOMP-253 | —                                                                                                                                             |
+| W10 | Carte : solutions de y′ = ay + b                                   | Solution constante −b/a ; C e^(ax) − b/a ; une seule avec condition initiale ; limite selon le signe de a                                                                                  | carte            | TCOMP-248 | —                                                                                                                                             |
+| W11 | Méthode : résoudre y′ = ay + b avec une condition initiale, étapes | Solution constante, solution générale, condition initiale, conclusion (2 var. : y′ = ay + b ; y′ + ay = b à réécrire d'abord)                                                              | étapes à ranger  | TCOMP-255 | —                                                                                                                                             |
+| W12 | Méthode : quel type d'équation différentielle, quelle démarche ?   | y′ = 3x² + 1 → primitive ; y′ = −0,5y → C e^(−0,5x) ; y′ = 2y − 4 → solution constante puis générale ; y′ + 3y = 6 → réécrire d'abord (4 var.)                                             | choix simple     | TCOMP-248 | —                                                                                                                                             |
+| W13 | Méthode d'Euler à la main : deux pas                               | Deux pas de h = 0,1 : y′ = 2y − 1, y(0) = 1 ; y′ = x + 1, y(0) = 0 (2 var.)                                                                                                                | saisie (décimal) | TCOMP-258 | h oublié (y + f) ; un seul pas ; x et y échangés dans f                                                                                       |
+| W14 | Problème : modéliser une évolution par une équation différentielle | Refroidissement de Newton, charge d'un condensateur, médicament en perfusion, population de Malthus : solution avec la condition initiale, une valeur, la limite (4 var., plusieurs cases) | saisie           | TCOMP-255 | signe de k ; −b/a pris pour b/a ; condition initiale mise dans C sans retirer la solution constante ; limite prise égale à la valeur initiale |
+
+**Erreurs prévues des 15 publiés** (écrites dans ce lot, `export-question-templates.ts` puis
+`update-published-questions.ts` lancé par David ; un agent `pedagogy-expert` par partie, puis contrôle par script
+que seuls `expectedErrors` et les specs ajoutées changent). Familles visées, trois par case :
+
+| Modèles                                          | Erreurs                                                                                                                                             |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fe25be0a`, `d0930e8c` (référence)               | dériver au lieu de primitiver ; exposant augmenté sans diviser ; constante de la condition oubliée ou mal calculée ; 1/x² → 1/x (signe) ; 1/√x → √x |
+| `5439aae4`, `11eac96b`, `f01270c2` (k)           | facteur ½ (ou 1/a) oublié ; inverse du bon facteur ; facteur multiplié au lieu de divisé                                                            |
+| `0cbbbe91`, `2d480f3d`, `194a7c10` (formes)      | coefficient oublié ; dérivée de f donnée à la place ; condition initiale oubliée ; ln sans le facteur                                               |
+| `3dbc5a7b` (deux primitives)                     | différence dans le mauvais sens ; F(t) − G(t) calculé en t au lieu de la constante ; constante prise égale à F(1)                                   |
+| `32bb4b83`, `2a1413ff`, `968f4295` (y′ = ay…)    | b/a au lieu de −b/a ; e^(−ax) au lieu de e^(ax) ; C = y₀ sans retirer la solution constante ; f(1) traité comme f(0)                                |
+| `848e62ff` (v1, Euler lu)                        | h oublié ; un pas de moins ; pente prise avec la nouvelle valeur                                                                                    |
+| `3885e298`, `eaf0f7f5` (case des démonstrations) | dérivée d'un produit mal faite (z′) ; H′ = f au lieu de 0 ; signe                                                                                   |
+
+Une case où aucune erreur d'élève ne coïncide jamais avec la bonne réponse sur les tirages garde ses trois erreurs ;
+sinon il en reste moins, et le journal dit pourquoi.
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
+- 2026-12-14 : composition et questions 1 à 6 validées (« oui ») ; phase 0 du lot proposée (W1 à W14, erreurs de 15 publiés).

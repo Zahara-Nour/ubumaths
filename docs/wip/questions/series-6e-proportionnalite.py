@@ -1,7 +1,7 @@
 """Écrit les 18 modèles neufs du chantier series-6e-proportionnalite (6e, « Passer d'une quantité à
 l'autre : la proportionnalité ») dans scripts/questions/6e-series-proportionnalite/.
 
-Phase 0 validée par David le 2026-12-14 : docs/wip/series-6e-proportionnalite-progress.md, section
+Phase 0 validée par David le 2026-12-14 : docs/archive/wip/series-6e-proportionnalite-progress.md, section
 « Lot des modèles : phase 0 », groupes A à I.
 
 Formes (comme le lot series-6e-angles) :

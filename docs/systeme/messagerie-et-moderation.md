@@ -356,7 +356,10 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   réussi ; badge « Exercice Python réussi » ou « k / n exercices Python réussis ». Une série citée
   (`citedSeries`, `readStudentHomeworkSeries` de `journal-homework-series.ts`, mon-travail PR 10)
   se lance toujours ; « fait » = chaque modèle réussi depuis la séance ; badge « k / n modèles
-  faits » ou « Série faite » ; série introuvable : « Série introuvable » et la case revient
+  faits » ou « Série faite » ; série introuvable : « Série introuvable » et la case revient. Une
+  construction citée (`citedConstructions`, `readStudentHomeworkConstructions` de
+  `journal-homework-constructions.ts`, mon-travail PR 11) n'est pas suivie : la case reste ;
+  publiée = lien, brouillon ou effacée = titre inerte et « Pas encore disponible »
   (détail : [cours-et-chapitres.md](cours-et-chapitres.md)). Rien à voir avec les messages.
   Composants `src/lib/components/student-inbox/` ; appelée par
   `src/routes/(protected)/dashboard/+page.server.ts` et `dashboard/student/work/+page.server.ts`.
