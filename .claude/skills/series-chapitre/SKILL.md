@@ -321,6 +321,14 @@ Pièges propres à ces modèles :
   pas recopier leurs données (« 2 succès sur 4 avec p = 0,6 ») ; vu dans l'aperçu (Loi binomiale de Tle spé).
 - `pr:merger` de la PR du lot retire le worktree : le fichier des séries se fait dans un worktree neuf
   (`<sujet>-fichier`) ; préparer son générateur et l'essayer en local (ids locaux) avant, dans le worktree du lot.
+- `pnpm question:specs` n'a pas de `--dir` (code 1) : le lancer fichier par fichier (`--file`), en lisant chaque code
+  de sortie (Équations de l'espace, 2026-12-14).
+- Titre d'un modèle neuf identique à un modèle d'un autre chapitre (« Cours : vrai ou faux… ») : la simulation de
+  `create-questions` le refuse ; greper les titres en prod dès la phase 0.
+- Le bloc solide n'a pas de tétraèdre trirectangle (`pyramide triangle` est régulière) : sommets sur les axes →
+  problème sans figure, ou dans un cube.
+- Jamais de `| head` derrière une commande d'écriture (`--publier`, même en local) : SIGPIPE peut l'arrêter au milieu ;
+  rediriger dans un fichier du scratchpad.
 
 ## 5. Le fichier des séries
 

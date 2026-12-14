@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, chapitre 9 fait (#4064)._
+_Mis à jour le 2026-12-14, chapitre 10 fait (#4077)._
 
 - **État** : 14 modèles de chapitre `T_SPE` en prod ; répartition des points validée ; chapitre 1 (`series-tspe-suites`)
   **fait** : 21 séries rattachées au modèle et 5 séries de Préparation (`scripts/series/chapitres/T_SPE-suites.json`, journaux archivés) ;
-  chapitres 2 (Dénombrement), 3 (Limites de fonctions), 4 (Vecteurs de l'espace), 5 (Convexité), 6 (Continuité), 7 (Logarithme), 8 (Produit scalaire) et 9 (Loi binomiale) faits · **Prochaine action** :
-  `/series-chapitre T_SPE` → chapitre 10, Équations de l'espace (`series-tspe-equations-espace`) · **En attente de David** : rien · **Pièges en cours** : modèles de chapitre en `draft`, sans chapitre de classe lié : les
+  chapitres 2 (Dénombrement), 3 (Limites de fonctions), 4 (Vecteurs de l'espace), 5 (Convexité), 6 (Continuité), 7 (Logarithme), 8 (Produit scalaire), 9 (Loi binomiale) et 10 (Équations de l'espace) faits · **Prochaine action** :
+  `/series-chapitre T_SPE` → chapitre 11, Sinus et cosinus (`series-tspe-trigo`) · **En attente de David** : rien · **Pièges en cours** : modèles de chapitre en `draft`, sans chapitre de classe lié : les
   séries rattachées ne sont publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** : aucun
   (journal sur `main`).
 
@@ -68,22 +68,22 @@ lecture seule : 14 modèles, 6 sections chacun.
 
 Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session propre par chapitre.
 
-| #   | Modèle de chapitre (titre court) | Séries                                                                                                           | Chantier                       |
-| --- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| 1   | Récurrence et limites de suites  | ✅ 21 séries (`scripts/series/chapitres/T_SPE-suites.json`)                                                      | —                              |
-| 2   | Dénombrement                     | ✅ 21 séries (`scripts/series/chapitres/T_SPE-denombrement.json`)                                                | —                              |
-| 3   | Limites de fonctions             | ✅ 23 séries (`scripts/series/chapitres/T_SPE-limites-de-fonctions.json`)                                        | —                              |
-| 4   | Vecteurs de l'espace             | ✅ 20 séries (`scripts/series/chapitres/T_SPE-vecteurs-de-l-espace.json`)                                        | —                              |
-| 5   | Convexité                        | ✅ 21 séries (`scripts/series/chapitres/T_SPE-convexite.json`)                                                   | —                              |
-| 6   | Continuité                       | ✅ 13 séries (`scripts/series/chapitres/T_SPE-continuite.json`, titre du modèle à mettre à jour dans ce fichier) | —                              |
-| 7   | Logarithme                       | ✅ 33 séries (`scripts/series/chapitres/T_SPE-logarithme.json`)                                                  | —                              |
-| 8   | Produit scalaire                 | ✅ 25 séries (`scripts/series/chapitres/T_SPE-produit-scalaire.json`)                                            | —                              |
-| 9   | Loi binomiale                    | ✅ 24 séries (`scripts/series/chapitres/T_SPE-binomiale.json`)                                                   | `series-tspe-binomiale`        |
-| 10  | Équations de l'espace            | à faire                                                                                                          | `series-tspe-equations-espace` |
-| 11  | Sinus et cosinus                 | à faire                                                                                                          | `series-tspe-trigo`            |
-| 12  | Équations différentielles        | à faire                                                                                                          | `series-tspe-equa-diff`        |
-| 13  | Calcul intégral                  | à faire                                                                                                          | `series-tspe-integrales`       |
-| 14  | Loi des grands nombres           | à faire                                                                                                          | `series-tspe-grands-nombres`   |
+| #   | Modèle de chapitre (titre court) | Séries                                                                                                           | Chantier                     |
+| --- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| 1   | Récurrence et limites de suites  | ✅ 21 séries (`scripts/series/chapitres/T_SPE-suites.json`)                                                      | —                            |
+| 2   | Dénombrement                     | ✅ 21 séries (`scripts/series/chapitres/T_SPE-denombrement.json`)                                                | —                            |
+| 3   | Limites de fonctions             | ✅ 23 séries (`scripts/series/chapitres/T_SPE-limites-de-fonctions.json`)                                        | —                            |
+| 4   | Vecteurs de l'espace             | ✅ 20 séries (`scripts/series/chapitres/T_SPE-vecteurs-de-l-espace.json`)                                        | —                            |
+| 5   | Convexité                        | ✅ 21 séries (`scripts/series/chapitres/T_SPE-convexite.json`)                                                   | —                            |
+| 6   | Continuité                       | ✅ 13 séries (`scripts/series/chapitres/T_SPE-continuite.json`, titre du modèle à mettre à jour dans ce fichier) | —                            |
+| 7   | Logarithme                       | ✅ 33 séries (`scripts/series/chapitres/T_SPE-logarithme.json`)                                                  | —                            |
+| 8   | Produit scalaire                 | ✅ 25 séries (`scripts/series/chapitres/T_SPE-produit-scalaire.json`)                                            | —                            |
+| 9   | Loi binomiale                    | ✅ 24 séries (`scripts/series/chapitres/T_SPE-binomiale.json`)                                                   | `series-tspe-binomiale`      |
+| 10  | Équations de l'espace            | ✅ 22 séries (`scripts/series/chapitres/T_SPE-equations-espace.json`)                                            | —                            |
+| 11  | Sinus et cosinus                 | à faire                                                                                                          | `series-tspe-trigo`          |
+| 12  | Équations différentielles        | à faire                                                                                                          | `series-tspe-equa-diff`      |
+| 13  | Calcul intégral                  | à faire                                                                                                          | `series-tspe-integrales`     |
+| 14  | Loi des grands nombres           | à faire                                                                                                          | `series-tspe-grands-nombres` |
 
 ## Répartition des points du programme entre les chapitres (validée par David le 2026-12-12)
 
@@ -132,6 +132,7 @@ Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore inc
 | 7. Logarithme                      | 1 série neuve de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, composition validée par David le 2026-12-13) : calculer et résoudre avec l'exponentielle (eᵃ⁺ᵇ, produit et quotient d'exponentielles, sens de variation, comparer, eᵘ = eᶜ, eᵘ = eᵛ, eᵘ < eᶜ)                                                                                                                      | aucun manque relevé en 1re spé (complète) ; 19 modèles `T_COMP` empruntés (`niveauxAcceptes`), 3 neufs `T_SPE` (croissances comparées de ln)                                                                 |
 | 8. Produit scalaire                | 2 séries neuves de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, composition validée par David le 2026-12-14) : le produit scalaire dans le plan (projection, normes et angle, coordonnées, bilinéarité, norme d'une somme) ; orthogonalité et projeté dans le plan (caractériser l'orthogonalité, orthogonaux ou non, projeté orthogonal, vecteur normal ou directeur, Al-Kashi) | aucun manque relevé en 1re spé ; erreurs prévues ajoutées à 5 modèles de 1re spé de la Préparation ; équations de plan, représentations paramétriques et sphère laissées au chapitre 10                      |
 | 9. Loi binomiale                   | 1 série neuve de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, composition validée par David le 2026-12-14) : variable aléatoire et loi (définition, phrase ↔ notation, événements {X = a}, {X ⩽ a}, P(X ⩽ a) et P(X > a), loi à partir d'un arbre pondéré) ; arbres pondérés et probabilités totales mis dans la partie 1 du chapitre, que le programme de Tle spé redemande     | aucun manque relevé en 1re spé ; erreurs prévues ajoutées à 3 modèles de 1re spé de la Préparation ; espérance et variance laissées au chapitre 14                                                           |
+| 10. Équations de l'espace          | 2 séries neuves (`niveauxPreparation: ["1_SPE", "2"]`, composition validée par David le 2026-12-14) : équations de droites dans le plan (équation cartésienne, vecteur directeur, vecteur normal, 2de et 1re spé) ; systèmes de deux équations (2de)                                                                                                                                     | aucun manque relevé en 2de ni en 1re spé ; 13 modèles neufs `T_SPE` (cartes, Cours, Méthodes, problèmes dans un cube et un tétraèdre) ; erreurs prévues ajoutées à 17 modèles publiés                        |
 
 **2026-12-13 : la 1re spé est complète** (séries des 8 chapitres faites, journal `premiere-spe-progress.md`). Relu
 d'après la nouvelle étape de `/series-chapitre` § 6 :

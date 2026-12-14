@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, relecture validée, fichier des séries prêt._
+_Mis à jour le 2026-12-14, PR #4077 ouverte (fichier avec ses ids)._
 
-- **État** : 13 brouillons validés par David ; fichier des séries écrit, essayé en local, commité sur
-  `feat/series-tspe-equations-espace-fichier` (pas poussé) · **Prochaine action** : après `publier-lot --publier`,
-  simulation (0 refus attendu), puis `creer-series-chapitre --publier` par David (chemins absolus du worktree), vérif
-  en prod, PR · **En attente de David** : `publier-lot --publier` ; question 2 (garder entière « Positions relatives ·
-  Applications », 11 q.) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree /
-  branche** : `../ubumaths-wt-series-tspe-equations-espace-fichier`.
+- **État** : 22 séries écrites en prod par David (20 du bloc, 2 de Préparation), rattachées au modèle `fa1c9ed9`,
+  0 publication (aucun chapitre de classe lié) ; fichier avec ses ids en PR #4077 (`pr:merger` lancé) · **Prochaine
+  action** : merge de #4077 (vérifier `MERGED`), puis archiver ce journal dans `docs/archive/wip/`
+  · **En attente de David** : rien (question 2 sans réponse : série de 11 questions gardée entière) · **Pièges en
+  cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-tspe-equations-espace-fichier` (retiré au merge).
 
 ---
 
@@ -180,3 +179,14 @@ rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&sta
   modèle ; 13 neufs publiés en local (SQL). 22 enregistrées, 22 rattachées, 22 publiées ; relance : 0 écriture. Vu côté
   prof (`pnpm voir --compte prof --ordi --chrome`) : Préparation (2 séries), deux parties, groupes, Pour aller plus loin
   puis Bilan en fin de chaque partie, « Non classé » vide, 0 erreur de console.
+
+## Écriture en prod et clôture (2026-12-14)
+
+- `publier-lot --publier` (David) : 13/13 publiés. Simulation du fichier : 22 séries prêtes, 0 refus.
+- `creer-series-chapitre --publier` (David) : 22 enregistrées, 22 rattachées, 0 publication (0 chapitre lié).
+- Vérifié en prod (lecture seule) : 22 séries rattachées à `fa1c9ed9`, 20 typées avec notion et partie, 2 de
+  Préparation ; 0 chapitre lié.
+- Question 2 restée sans réponse : « Positions relatives et intersections · Applications » gardée entière (11 q.),
+  comme annoncé avant l'écriture.
+- Fichier avec ses ids : PR #4077. Journal d'année : ch. 10 coché, ligne « Préparations à revoir » remplie. Pas de
+  niveau suivant après la Terminale : aucune Préparation d'autre année à relire.
