@@ -4,11 +4,11 @@
 
 _Mis à jour le 2026-12-14, composition validée, phase 0 du lot proposée._
 
-- **État** : découpage et composition validés (« oui » aux 6 questions) ; phase 0 du lot écrite ci-dessous ·
-  **Prochaine action** : à la validation, worktree `../ubumaths-wt-series-tcomp-integration`, générateur des 11
-  modèles + 3 agents (`pedagogy-expert`) pour les erreurs prévues des 21 publiés · **En attente de David** :
-  validation 3 (phase 0 du lot) · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0
-  publication) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 du lot validée ; worktree ouvert, lot confié à trois agents (11 neufs, erreurs P1 +
+  Préparation, erreurs P2 + P3) · **Prochaine action** : relire leurs rapports, `question:specs`, simulations
+  (`create-questions`, `update-published-questions --lot integration-erreurs-tcomp`), essai local, PR · **En attente
+  de David** : rien pour l'instant · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0
+  publication) · **Worktree / branche** : `../ubumaths-wt-series-tcomp-integration`, `feat/series-tcomp-integration`.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -142,6 +142,8 @@ P2, P3 ; ids disjoints ; chaque erreur parcourue sur les tirages, jamais une qui
 | `f3ae46e9` | v0 à v6 (Prép.)                                  | c × d, (c + d)/2, c + d                                                           |
 | `e05ecec7` | v0 (v1, v2 : choix)                              | c sans /n, 1 − c/n, c/n × 4                                                       |
 
+**Réponse de David (2026-12-14)** : « oui » à la phase 0 du lot.
+
 Puis : simulation (`create-questions`, `update-published-questions`), essai local, brouillons créés en prod par David,
 migration de rangement (11 modèles), relecture dans `/dev/modeles`, publication par David.
 
@@ -149,3 +151,5 @@ migration de rangement (11 modèles), relecture dans `/dev/modeles`, publication
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
 - 2026-12-14 : composition validée par David ; phase 0 du lot proposée (titres greppés en prod, aucun doublon).
+- 2026-12-14 : phase 0 du lot validée ; worktree, instantané des 21 publiés et lot `integration-erreurs-tcomp`
+  commités sur la branche ; lot confié à trois agents.

@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après le `db:migrate` de David._
+_Mis à jour le 2026-12-14, après la validation de la relecture._
 
-- **État** : migration de rangement jouée en prod ; les 14 brouillons ont leur nœud et leur point (vérifié en prod :
-  produit nul/3-015 ×4, Équations : premier degré/3-017 ×5, ax + b < c/3-014 ×4 et 3-057 ×1) · **Prochaine action** :
-  après « je valide » de David, simulation de `publier-lot`, puis publication par David, puis fichier des séries
-  (worktree neuf `series-3e-equations-fichier`) · **En attente de David** : relecture des 14 brouillons dans
-  `/dev/modeles?noeud=3&statut=draft` (seul autre brouillon de 3e : `27ac630c` « Relier une droite à sa fonction
-  affine », d'un autre chantier) · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : 14 brouillons relus et validés par David ; simulation de `publier-lot` verte (14 passent) ; générateur du
+  fichier des séries écrit (`questions/series-3e-equations-fichier.py`), essayé contre la prod : 18 séries, 87 items
+  (84 questions + 3 cartes), seuls refus = les 14 brouillons · **Prochaine action** : après la publication, worktree
+  `series-3e-equations-fichier`, générer `scripts/series/chapitres/3-equations.json`, simulation, essai local,
+  `--publier` par David · **En attente de David** : `pnpm tsx scripts/questions/publier-lot.ts --dir
+scripts/questions/3-series-equations --publier` · **Pièges en cours** : Préparation, `779ee55a` mis une fois ×2 sur
+  les variations 0, 1, 2 (le schéma refuse un modèle deux fois dans une série) · **Worktree / branche** : aucun.
 
 ---
 
@@ -201,6 +202,8 @@ Une erreur qui peut valoir la bonne réponse pour un tirage est écartée par un
 
 ## Journal
 
+- 2026-12-14 : relecture validée par David ; simulation de `publier-lot` verte ; générateur du fichier des séries
+  écrit et simulé (refus = brouillons seulement). Préparation : `779ee55a` ×2 sur v0–v2 en un seul item.
 - 2026-12-14 : `db:migrate` lancé par David ; nœuds et points des 14 brouillons vérifiés en prod. Relecture demandée.
 
 - 2026-12-14 : chapitre retrouvé, 5 points relevés, 12 modèles publiés retenus exportés et lus ; erreurs prévues

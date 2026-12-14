@@ -157,3 +157,5 @@ rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&sta
 - Prod (lecture) : dernière migration jouée `20261214191514` ; la nôtre seule en attente.
 - `db:migrate` par David : notre migration et celle de 3e équations (#4087, mergée, en attente aussi). Prod lue :
   les 14 brouillons sous leur sous-notion (N1, N2 sous « Fonctions trigonométriques »), un point TSPE chacun.
+- Relecture des 14 brouillons validée par David (« je valide », 2026-12-14). `publier-lot` en simulation : 14 passent.
+- `publier-lot --publier` (David) : 14/14 publiés. Simulation du fichier contre la prod : 19 séries prêtes, 0 refus (0 chapitre lié au modèle). Essai local : chapitre `b1a0b1a0-…-f1` (classe locale de Tle spé) lié au vrai modèle `f5d83082`, Préparation reliée à `178fea37` ; 14 neufs publiés en local (SQL) ; 19 enregistrées, rattachées, publiées ; relance : 0 écriture ; vu côté prof (`pnpm voir --compte prof --ordi`) : Préparation (2), deux parties, Pour aller plus loin puis Bilan, « Non classé » vide, 0 erreur de console.

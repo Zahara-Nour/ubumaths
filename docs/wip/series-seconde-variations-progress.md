@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, phase 0 du lot validée._
 
-- **État** : découpage, composition et les 3 recommandations validés (« oui ») ; phase 0 du lot proposée ·
-  **Prochaine action** : après la validation 3, worktree `../ubumaths-wt-series-seconde-variations`, lot de 16 neufs et
-  erreurs prévues de 16 publiés · **En attente de David** : validation de la phase 0 du lot · **Pièges en cours** :
-  modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun.
+- **État** : phase 0 du lot validée ; lot en cours d'écriture (16 neufs, erreurs prévues de 16 publiés) ·
+  **Prochaine action** : specs, simulations, essai local, PR du lot · **En attente de David** : rien · **Pièges en
+  cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
+  `../ubumaths-wt-series-seconde-variations`, `feat/series-seconde-variations`.
 
 ---
 
@@ -142,3 +142,5 @@ rangement de la PR du lot range les 16 neufs (question d'accès : aucune, seul l
   page.
 - 2026-12-14 : composition et trois recommandations validées par David (« oui ») ; phase 0 du lot proposée (16 neufs,
   16 publiés à compléter).
+- 2026-12-14 : phase 0 du lot validée par David (« oui ») ; worktree `../ubumaths-wt-series-seconde-variations`
+  (branche `feat/series-seconde-variations`) ouvert ; lot en cours d'écriture.
