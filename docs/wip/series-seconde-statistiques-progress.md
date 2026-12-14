@@ -4,10 +4,10 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : phase 0 du lot validée (2026-12-15) ; lot en cours d'écriture (deux agents `pedagogy-expert` : 17 neufs
-  → `scripts/questions/2-series-statistiques/`, 14 publiés → `scripts/questions/2-series-statistiques-publies/`).
-- **Prochaine action** : relire le lot, specs, simulations, essai local, PR du lot.
-- **En attente de David** : rien.
+- **État** : lot écrit et essayé en local (17 neufs, erreurs prévues de 14 publiés) ; PR du lot ouverte.
+- **Prochaine action** : PR du lot mergée → worktree de rangement ; David lance `create-questions --publier` et
+  `update-published-questions --lot series-2de-statistiques --publier` ; migration de rangement des 17 neufs.
+- **En attente de David** : rien avant le merge de la PR du lot.
 - **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; quatre modèles de séries en classes
   n'ont qu'une variation (`quantity` 1 au plus).
 - **Worktree / branche** : `../ubumaths-wt-series-seconde-statistiques`, `feat/series-seconde-statistiques`.
@@ -151,3 +151,16 @@ rangement de la PR du lot range les 17 neufs (question d'accès : aucune, seul l
 - 2026-12-15 : phase 0 du lot validée par David (« oui ») ; 14 publiés à compléter, pas 15 (`b7c71958` a déjà ses
   erreurs prévues, cité par erreur dans le message à David). Worktree `../ubumaths-wt-series-seconde-statistiques`
   ouvert ; lot en cours d'écriture.
+- 2026-12-15 : lot écrit (deux agents `pedagogy-expert`, relus). **17 neufs**
+  (`docs/wip/questions/series-seconde-statistiques.py` → `scripts/questions/2-series-statistiques/`) : specs vertes,
+  aucun avertissement ; erreurs de A1, P1, P2 parcourues sur tous les tirages (19 604), aucune collision (gardes
+  `{{if}}` sur A1 v0, A1 v1, P2 v0, P2 v2). Écarts à la composition : A1 v1 reçoit une case d'écriture (effectif
+  cumulé lu) avant la classe médiane (case choix) ; P1 v2 donne les quartiles par deux boîtes à moustaches.
+  Simulation prod : 17 à créer, aucun titre en base. Essai local (copie) : 17 brouillons ; aperçu admin de A1, P1,
+  P2 sur petit téléphone : 0 erreur de console ; dernière graduation du polygone coupée au bord, défaut du bloc
+  (déjà sur `7a56029d`) inscrit au registre (V288). **14 publiés**
+  (`docs/wip/questions/series-seconde-statistiques-publies.py` → `scripts/questions/2-series-statistiques-publies/`,
+  lot `series-2de-statistiques`) : 3 erreurs par case sur 23 cases, specs vertes ; simulation : 14 cibles, 88 preuves
+  rouges, aucun refus ; seuls `expectedErrors` et des specs ajoutées changent. Gardes : `4ce02817` v0, `f77e86cf` v1,
+  `3c411c3b` v2, `7ca1d2da` v0, `7a56029d` v0 et v1, `03d8f171`, `90e2e7d8` (« centres sans effectifs » remplacée sur
+  ~20 % des tirages), `8d94fd69`. `7bb351d0` v1 (hors série) garde son avertissement.
