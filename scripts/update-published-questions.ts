@@ -38,7 +38,7 @@
  *          ajustement-erreurs-tcomp, series-2de-vecteurs, fractions-erreurs-6,
  *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3, angles-erreurs-6,
  *          binomiale-erreurs-tspe, series-2de-equations, fonctions-lineaires-erreurs-3,
- *          proportionnalite-erreurs-6
+ *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -568,6 +568,26 @@ const PRODUIT_SCALAIRE_ERREURS_TSPE: readonly string[] = [
 	'fe407c88-478d-419e-aa02-8b3c8e1a917a' // 1_SPE « Produit scalaire avec les coordonnées »
 ];
 
+const EQUATIONS_ESPACE_ERREURS_TSPE: readonly string[] = [
+	'0808e518-9aa6-4241-85b0-5132033fe3c8', // T_SPE « Espace : intersection d'une droite et d'un plan »
+	'0dacdcc5-da3b-49ae-bba5-f795d5e1301b', // T_SPE « Démontrer l'équation cartésienne d'un plan dont on connaît un vecteur normal et un point »
+	'15f1bdd0-e293-435b-b83e-072be415a5e1', // T_SPE « Espace : intersection d'une sphère et d'une droite »
+	'2b240d8c-bdc2-4a55-a8db-a028f02ec889', // T_SPE « Espace : trouver un vecteur directeur ou un vecteur normal »
+	'31b49cdf-3d54-44e2-a01d-c4597f335758', // T_SPE « Espace : distance d'un point à un plan »
+	'33be404b-d498-4243-8653-dbb819ea7542', // T_SPE « Espace : lire une représentation paramétrique de droite »
+	'34b03dee-865d-405c-a284-abfac4248997', // T_SPE « Espace : intersection d'une sphère et d'un plan »
+	'646b4cd3-71da-4092-9542-5fee745b3043', // T_SPE « Espace : équation d'une sphère, centre et rayon »
+	'86efd357-5bf1-440d-b42f-447a31e513c5', // T_SPE « Espace : reconnaître un plan par son équation »
+	'8767110f-dedc-4315-bed7-7023c2d219ec', // T_SPE « Espace : lieux géométriques »
+	'91c7b083-8714-4559-9a6e-8e9fe86b59bd', // T_SPE « Espace : vecteur normal lu sur une équation de plan »
+	'95f04c3e-03e1-4db4-a16e-36b713a2273f', // T_SPE « Espace : projeté orthogonal sur un plan »
+	'b9696ffd-c71c-4560-9872-0d4ee95dd6ad', // T_SPE « Espace : déterminer l'intersection de deux plans »
+	'bf13ac32-b462-4f19-bb11-4f281e1c21e0', // T_SPE « Espace : point d'une sphère d'équation donnée »
+	'd192da3e-534d-4c3e-b30e-68c9f166b8a9', // T_SPE « Espace : équation cartésienne d'un plan (calculer d) »
+	'd6eebe08-5197-4c59-a86f-5600b2f0cabc', // T_SPE « Espace : plan tangent à une sphère en un point »
+	'eae25eba-49aa-4be5-a3ae-eef9ec4e0a31' // T_SPE « Espace : projeté orthogonal d'un point sur une droite »
+];
+
 const BINOMIALE_ERREURS_TSPE: readonly string[] = [
 	'13e2d419-770b-4e97-a2f8-972d467cf2fc', // T_SPE,T_COMP « Loi géométrique : P(X = k), P(X ⩽ k), P(X > k) »
 	'570f91d5-75e6-4af8-b22b-67fae6c4bde1', // 1_SPE « Probabilité d'un événement du type X ≥ a, X < a ou a ≤ X ≤ b »
@@ -870,6 +890,10 @@ const LOTS: Record<string, Lot> = {
 	'produit-scalaire-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-produit-scalaire-erreurs',
 		cibles: PRODUIT_SCALAIRE_ERREURS_TSPE
+	},
+	'equations-espace-erreurs-tspe': {
+		dossier: 'scripts/questions/tspe-series-equations-espace-erreurs',
+		cibles: EQUATIONS_ESPACE_ERREURS_TSPE
 	},
 	'binomiale-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-binomiale-erreurs',

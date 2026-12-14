@@ -1,0 +1,95 @@
+{
+	"id": "2171a1cb-7783-49fe-956f-67611c95582f",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > projeté orthogonal",
+		"point": "TSPE-369"
+	},
+	"title": "Méthode : les étapes du calcul des coordonnées d'un projeté orthogonal",
+	"description": "Étapes à ranger : coordonnées du projeté orthogonal d'un point sur un plan (droite dirigée par le vecteur normal), sur une droite (MH·u = 0)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on connaît un point $M$ et le plan $\\mathcal{P}$ d'équation $ax+by+cz+d=0$. On veut les coordonnées du projeté orthogonal $H$ de $M$ sur $\\mathcal{P}$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire une représentation paramétrique de la droite $\\Delta$ passant par $M$ et de vecteur directeur $\\vec{n}\\left(a\\,;\\,b\\,;\\,c\\right)$.\n- Remplacer $x$, $y$, $z$ par cette représentation dans l'équation de $\\mathcal{P}$.\n- Résoudre l'équation obtenue, d'inconnue $t$.\n- Remplacer $t$ dans la représentation de $\\Delta$ : on obtient $H$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$H$ est le point d'intersection de $\\mathcal{P}$ et de la droite $\\Delta$ passant par $M$ et orthogonale à $\\mathcal{P}$, dirigée par le vecteur normal $\\vec{n}$.",
+					"On écrit $\\Delta$, on remplace dans l'équation du plan, on trouve $t$, puis $H$."
+				]
+			},
+			"hint": "Commence par la droite qui passe par $M$ et qui est orthogonale au plan."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît un point $M$ et la droite $d$ passant par $A\\left(x_A\\,;\\,y_A\\,;\\,z_A\\right)$ et de vecteur directeur $\\vec{u}\\left(a\\,;\\,b\\,;\\,c\\right)$. On veut les coordonnées du projeté orthogonal $H$ de $M$ sur $d$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire que $H$ est sur $d$ : $H\\left(x_A+a\\,t\\,;\\,y_A+b\\,t\\,;\\,z_A+c\\,t\\right)$.\n- Exprimer les coordonnées de $\\overrightarrow{MH}$ en fonction de $t$.\n- Écrire $\\overrightarrow{MH}\\cdot\\vec{u}=0$ et résoudre cette équation d'inconnue $t$.\n- Remplacer $t$ : on obtient les coordonnées de $H$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$H$ est le point de $d$ tel que $\\overrightarrow{MH}$ est orthogonal à $d$ : d'abord sa forme ($H$ est sur $d$), puis la condition $\\overrightarrow{MH}\\cdot\\vec{u}=0$, qui donne $t$."
+				]
+			},
+			"hint": "Commence par écrire que $H$ est sur la droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
