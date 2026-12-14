@@ -226,6 +226,19 @@ describe('resolveResource', () => {
 		expect(vers()).toBe(`/dashboard/student/exercises/${id}`);
 	});
 
+	it('un exercice Python cité par un travail à faire : son lien, ou rien tant qu’il n’est pas ouvert (mon-travail PR 9)', () => {
+		const id = 'ABCDEF12-3456-4789-8abc-def012345678';
+		const vers = (pythonLinks?: Record<string, string | null>) =>
+			resolveResource('python_exercise', id, { role: 'student', context: { pythonLinks } }).url;
+
+		expect(vers({ [id.toLowerCase()]: `/python-exercises/${id.toLowerCase()}` })).toBe(
+			`/python-exercises/${id.toLowerCase()}`
+		);
+		expect(vers({ [id.toLowerCase()]: null })).toBeNull();
+		expect(vers({})).toBe(`/python-exercises/${id}`);
+		expect(vers()).toBe(`/python-exercises/${id}`);
+	});
+
 	it('une série se lance par son lien, pour l’élève comme sans compte, sans jeton', () => {
 		// Décision 17 du chantier cahier-de-texte : d'où qu'elle vienne.
 		for (const role of ['student', 'public'] as const) {

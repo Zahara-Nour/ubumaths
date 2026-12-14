@@ -8,7 +8,8 @@
  * - elle ne fait QUE citer des fiches, des exercices Blocs, des contrôles, des exercices → « fait »
  *   automatique, quand l'élève a positionné les exercices de sa fiche (point 4), réussi
  *   chaque exercice Blocs (mon-travail PR 4), terminé une tentative de chaque contrôle
- *   (mon-travail PR 6) et marqué chaque exercice « complété » (mon-travail PR 8) ;
+ *   (mon-travail PR 6), marqué chaque exercice « complété » (mon-travail PR 8) et réussi chaque
+ *   exercice Python (mon-travail PR 9) ;
  * - elle contient aussi du texte (« Finir … », « + exercices 12 et 13 p. 45 »)
  *   → l'élève coche lui-même, la carte montre l'avancement (points 5 et 8).
  *
@@ -49,7 +50,8 @@ const TRACKED_KINDS: ReadonlySet<string> = new Set([
 	'worksheet',
 	'blockly_exercise',
 	'assessment',
-	'exercise'
+	'exercise',
+	'python_exercise'
 ]);
 
 /** Une lettre ou un chiffre, de toute langue : du texte que l'élève doit lire. */
@@ -106,8 +108,18 @@ export function citedExercises(content: string | null | undefined): string[] {
 	return [...ids];
 }
 
+/** Les exercices Python cités par le texte d'une ligne (id en minuscules), dans l'ordre, sans doublon. */
+export function citedPythonExercises(content: string | null | undefined): string[] {
+	const ids = new Set<string>();
+	for (const reference of extractResourceReferences(content)) {
+		if (reference.kind === 'python_exercise') ids.add(reference.id.toLowerCase());
+	}
+	return [...ids];
+}
+
 /**
- * La ligne ne fait-elle que citer des fiches, des exercices Blocs, des contrôles et des exercices ?
+ * La ligne ne fait-elle que citer des fiches, des exercices Blocs, des contrôles, des exercices et
+ * des exercices Python ?
  *
  * Oui quand : elle cite au moins l'un d'eux, aucune autre ressource (hors
  * pastilles de programme), et ce qui reste du texte, références retirées, n'a

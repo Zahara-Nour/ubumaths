@@ -32,6 +32,11 @@
 	l'élève, sinon du texte et « Pas encore ouvert par ton professeur » ; « Fait » (ou « 1 / 2
 	exercices faits ») quand l'élève les a marqués « complétés ».
 
+	Exercices Python cités (mon-travail PR 9) : même règle. Le lien mène à l'exercice s'il est
+	ouvert à l'élève (public, ou donné à sa classe ou à lui), sinon du texte et « Pas encore ouvert
+	par ton professeur » ; « Exercice Python réussi » (ou « 1 / 2 exercices Python réussis ») au
+	premier essai juste.
+
 	Coche : la case change tout de suite ; le serveur enregistre ; en cas
 	d'échec, message « La coche n'a pas été enregistrée » et retour à l'état
 	précédent. En cas de succès, la page se recharge pour ranger la carte
@@ -71,6 +76,12 @@
 		if (!controls || controls.done === 0) return null;
 		if (controls.done === controls.total && controls.total === 1) return 'Contrôle fait';
 		return `${controls.done} / ${controls.total} contrôles faits`;
+	});
+	const python = $derived(item.citedPython);
+	const pythonLabel = $derived.by(() => {
+		if (!python || python.solved === 0) return null;
+		if (python.solved === python.total && python.total === 1) return 'Exercice Python réussi';
+		return `${python.solved} / ${python.total} exercices Python réussis`;
 	});
 	const automatic = $derived(Boolean(item.homeworkAutomatic));
 	const blocksLabel = $derived.by(() => {
@@ -151,7 +162,8 @@
 				worksheetLinks: cited?.links,
 				blocklyLinks: blocks?.links,
 				assessmentLinks: controls?.links,
-				exerciseLinks: exercises?.links
+				exerciseLinks: exercises?.links,
+				pythonLinks: python?.links
 			}}
 		/>
 	</div>
@@ -169,6 +181,12 @@
 
 	{#if exercises?.notOpen}
 		<p class="text-xs text-muted-foreground" data-testid="homework-exercises-not-open">
+			Pas encore ouvert par ton professeur
+		</p>
+	{/if}
+
+	{#if python?.notOpen}
+		<p class="text-xs text-muted-foreground" data-testid="homework-python-not-open">
 			Pas encore ouvert par ton professeur
 		</p>
 	{/if}
@@ -193,6 +211,9 @@
 			{/if}
 			{#if exercisesLabel}
 				<Badge variant="outline" data-testid="homework-exercises-done">{exercisesLabel}</Badge>
+			{/if}
+			{#if pythonLabel}
+				<Badge variant="outline" data-testid="homework-python-solved">{pythonLabel}</Badge>
 			{/if}
 			{#if progressLabel}
 				<span class="text-xs text-muted-foreground" data-testid="homework-progress">

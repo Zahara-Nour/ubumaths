@@ -491,6 +491,24 @@ export const addExerciseSchema = z.object({
 	openToClass: z.boolean().default(false)
 });
 
+/** « Ajouter au cahier de texte » depuis un exercice Python : ce que le dialogue lit. */
+export const addPythonExerciseFormSchema = addExerciseFormSchema;
+
+/**
+ * « Ajouter au cahier de texte » depuis un exercice Python : la ligne à écrire. Pas
+ * d'« ouvrir à la classe » (mon-travail PR 9, Q40) : un exercice privé cité reste du texte.
+ */
+export const addPythonExerciseSchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema,
+	entryDate: dateSchema,
+	dueDate: homeworkDueDateSchema,
+	extraText: z
+		.string()
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.default('')
+});
+
 /** « Ajouter au cahier de texte » depuis un exercice Blocs : la ligne à écrire. */
 export const addBlocklySchema = z.object({
 	classId: uuidSchema,

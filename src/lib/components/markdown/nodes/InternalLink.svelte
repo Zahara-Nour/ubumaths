@@ -73,7 +73,8 @@
 				worksheetLinks: fromContext.worksheetLinks,
 				blocklyLinks: fromContext.blocklyLinks,
 				assessmentLinks: fromContext.assessmentLinks,
-				exerciseLinks: fromContext.exerciseLinks
+				exerciseLinks: fromContext.exerciseLinks,
+				pythonLinks: fromContext.pythonLinks
 			}
 		});
 	});

@@ -28,6 +28,7 @@ const UNTITLED_BLOCKLY = 'Exercice Blocs';
 
 /** Libellé d'un exercice sans titre. */
 const UNTITLED_EXERCISE = 'Exercice';
+const UNTITLED_PYTHON_EXERCISE = 'Exercice Python';
 
 /** Libellé d'un contrôle sans titre. */
 const UNTITLED_ASSESSMENT = 'Contrôle';
@@ -100,6 +101,19 @@ export function exerciseLineContent(
 	const label = (title ?? '').replace(LABEL_BREAKERS, ' ').replace(/\s+/g, ' ').trim();
 	return citationLine(
 		`[[exercise:${exerciseId.toLowerCase()}|${label || UNTITLED_EXERCISE}]]`,
+		extraText
+	);
+}
+
+/** La ligne d'un exercice Python (mon-travail PR 9) : sa référence, puis le texte en plus du prof. */
+export function pythonExerciseLineContent(
+	exerciseId: string,
+	title: string | null | undefined,
+	extraText = ''
+): string {
+	const label = (title ?? '').replace(LABEL_BREAKERS, ' ').replace(/\s+/g, ' ').trim();
+	return citationLine(
+		`[[python_exercise:${exerciseId.toLowerCase()}|${label || UNTITLED_PYTHON_EXERCISE}]]`,
 		extraText
 	);
 }

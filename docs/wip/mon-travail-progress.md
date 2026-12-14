@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4045._
+_Mis à jour le 2026-12-14, PR 9 (exercices Python) ouverte._
 
-- **État** : PR 1 à 8 mergées (fiches, Blocs, contrôles, exercices…). PR 8 (#4045) : exercices cités suivis dans « Mon travail », « L'ouvrir à la classe », raccourci « Ajouter au cahier de texte », publier dans un chapitre = ouvrir. Aucune migration.
-- **Prochaine action** : phase 0 du type suivant (Python, séries, carnets, constructions, documents). Défauts d'avant de la PR 8 inscrits au registre : L192, L193, V285.
+- **État** : PR 1 à 8 mergées ; PR 9 (exercices Python cités, branche `feat/mon-travail-python`) ouverte, revues faites (aucun bloquant). Aucune migration. Défauts d'avant inscrits : L192, L193, V285, V286.
+- **Prochaine action** : après le merge de la PR 9, phase 0 du type suivant (séries, carnets, constructions, documents).
 - **En attente de David** : rien.
-- **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2`, séance du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; mono-professeur : l'« autre auteur » des tests est l'admin.
-- **Worktree / branche** : aucun (worktree de la PR 8 retiré).
+- **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2` ; exercice Python « Tri à bulles (essai) privé » `e9e90000-…-0000000000f2` ; séances du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; mono-professeur : l'« autre auteur » des tests est l'admin.
+- **Worktree / branche** : `../ubumaths-wt-mon-travail-python`, `feat/mon-travail-python`.
 
 ## 1. Origine
 
@@ -464,3 +464,16 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 **Questions** (message à David du 2026-12-14) : Q39 « fait » = essai réussi ; Q40 exercice Python privé cité (aucun en prod) ; Q41 « Donner » et chapitres hors de cette PR ; Q42 question d'accès.
 
 **Validé par David (2026-12-14, « je suis tes recos »)** : comportements 1–6 ; Q39 → A, « fait » = un essai réussi, acquis pour de bon (« Mon travail » corrigé de même pour les affectations) ; Q40 → A, exercice privé cité = titre + « Pas encore ouvert par ton professeur », pas de bouton ni de migration ; Q41 → A, « Donner à des élèves choisis » et chapitres hors de la PR ; Q42 → question d'accès validée (personne ne lit rien de neuf ; le prof lit un nombre de plus par ligne).
+
+### PR 9 — fait (2026-12-14)
+
+- **Code** : `journal-homework-python.ts` (élève : ouvert = exercice lisible sous sa RLS, réussi = essai `is_correct`, lien ; prof : `readSolvedPythonPairs`), `journal-add-python.ts` + API `add-python-exercise` + `AddPythonExerciseToJournalDialog` (bouton sur `/python-exercises/<id>` pour tout prof ; dialogue qui prévient si l'exercice n'est ni public ni donné à la classe), `homework-citations.ts` (`citedPythonExercises`, `python_exercise` suivi), `worksheet-line.ts` (`pythonExerciseLineContent`), `registry.ts` + contexte des liens (`pythonLinks`), `HomeworkItemCard` (« Exercice Python réussi », « Pas encore ouvert »), `student-inbox.ts` (lignes qui citent Python ; `fetchPythonItems` : affectations à son nom seules, « fait » = premier essai réussi), `countAutoDoneStudents` (Python). Aucune migration.
+- **Tests** : unitaires (`homework-citations`, `worksheet-line`, `registry`, `student-inbox`, `HomeworkItemCard`) ; intégration `mon-travail-python` (10, sous RLS réelle, dont un essai juste rendu par l'élève sans affectation). Code écrit avant les tests : sensibilité vérifiée par mutation (filtre `is_correct` retiré, affectations de classe remises dans « Mon travail » : 2 tests tombent).
+- **Écarts au plan** : aucun.
+- **Rendu vu à l'écran** (`pnpm voir`, Chromium, décor fictif en base de dev : séance du 2026-12-14 de 1SPE 1, ligne « Alerte chlore » (public) et ligne « Tri à bulles (essai) privé » `e9e90000-…-0000000000f2` + « à finir ») : « Mon travail » d'Élève 01 (ligne privée sans lien + « Pas encore ouvert par ton professeur » + case ; ligne publique avec lien, sans case, « à faire » après un essai faux, rangée dans « Fait cette semaine » après un essai juste) ; éditeur du prof (« 1 / 4 » sur la ligne automatique) ; page de l'exercice (bouton « Ajouter au cahier de texte »). 0 erreur de console. Dialogue du raccourci non ouvert à l'écran (module couvert par l'intégration).
+- **Défaut vu, d'avant cette PR (hors périmètre)** : sur `/python-exercises/<id>`, le prof voit sous « Mes tentatives précédentes » les essais de ses élèves : `GET /api/python-exercises/<id>/my-submissions` ne filtre pas par `student_id` (la RLS du prof rend ceux de ses élèves).
+
+### PR 9 — revues (2026-12-14)
+
+- **`security-auditor` (opus)** : aucun bloquant, question d'accès respectée (le prof lit un nombre par ligne, déjà calculable ; l'élève, ses seuls essais et les exercices qu'il lit déjà). Noté : « fait » repose sur `is_correct`, que l'élève peut forger (faille connue, verdict serveur réservé au prof, `20260827120000`) ; titre d'un exercice privé cité lisible dans la ligne (voulu, Q40).
+- **`code-reviewer` (opus)** : aucun bloquant. **Corrigés — mineurs** : lecture des essais réussis de l'élève paginée (plusieurs essais justes par exercice possibles) ; formulaire du raccourci → 404 pour un exercice illisible (au lieu de « pas ouvert »), test d'intégration ajouté.
