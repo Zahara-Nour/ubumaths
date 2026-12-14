@@ -162,7 +162,7 @@ ne seront publiées nulle part tant qu'une classe n'est pas liée.
 | 6   | Vecteurs                     | ✅ 24 (23 + 1 de Préparation), `scripts/series/chapitres/2-vecteurs.json`, #4048               | `series-seconde-vecteurs`         |
 | 7   | Équations et inéquations     | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-equations-inequations.json`, #4078  | `series-seconde-equations`        |
 | 8   | Variations et extrémums      | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-variations-extremums.json`, #4098   | `series-seconde-variations`       |
-| 9   | Statistiques                 | à faire                                                                                        | `series-seconde-statistiques`     |
+| 9   | Statistiques                 | en cours (composition proposée, 2026-12-15)                                                    | `series-seconde-statistiques`     |
 | 10  | Fonctions de référence       | à faire                                                                                        | `series-seconde-reference`        |
 | 11  | Équations de droites         | à faire                                                                                        | `series-seconde-droites`          |
 | 12  | Tableaux de signes           | à faire                                                                                        | `series-seconde-signe`            |
