@@ -1,0 +1,819 @@
+{
+	"id": "fece187e-691f-488b-84c6-d37c84173066",
+	"title": "Résoudre cos x = a sur un tour (valeurs remarquables)",
+	"description": "cos x = a, a valeur remarquable, résolue dans ]−π ; π] ; réponse : ensemble fini de solutions",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{-{{a}};{{a}}\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{{{a}}\\}",
+							"message": "Il manque une solution : le point symétrique par rapport à l'axe des abscisses a le même cosinus.",
+							"label": "Une seule solution"
+						},
+						{
+							"answer": "\\{{{a}};{{eval:(24-n)*\\pi/12}}\\}",
+							"message": "Ce réel n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$ : retire un tour.",
+							"label": "Solution hors intervalle (2π − α)"
+						},
+						{
+							"answer": "\\{{{a}};{{eval:(12-n)*\\pi/12}}\\}",
+							"message": "$\\pi - \\alpha$ a le même sinus que $\\alpha$, pas le même cosinus : cherche le symétrique par rapport à l'axe des abscisses.",
+							"label": "π − α (formule du sinus)"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\left]-\\pi\\,;\\pi\\right]$ l'équation $\\cos x={{eval:cos(n*\\pi/12)}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "\\frac{\\pi}{6}|\\frac{\\pi}{4}|\\frac{\\pi}{3}"
+				},
+				{
+					"name": "n",
+					"expression": "eval:12*a/\\pi"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos {{a}}={{eval:cos(n*\\pi/12)}}$ et $\\cos(-x)=\\cos x$ : les points du cercle d'abscisse ${{eval:cos(n*\\pi/12)}}$ sont associés à ${{a}}$ et $-{{a}}$, tous deux dans $\\left]-\\pi\\,;\\pi\\right]$.",
+					"```trig\npreset: custom\nangles: -{{n}}*pi/12, {{n}}*pi/12\nequation: cos(x) = cos({{n}}*pi/12)\nmode: points\nmesures: principales\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left\\{-{{a}}\\,;{{a}}\\right\\} }$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{-{{a}};{{a}}\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{{{a}}\\}",
+							"message": "Il manque une solution : le point symétrique par rapport à l'axe des abscisses a le même cosinus.",
+							"label": "Une seule solution"
+						},
+						{
+							"answer": "\\{{{a}};{{eval:(24-n)*\\pi/12}}\\}",
+							"message": "Ce réel n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$ : retire un tour.",
+							"label": "Solution hors intervalle (2π − α)"
+						},
+						{
+							"answer": "[-{{a}};{{a}}]",
+							"message": "Une équation a des solutions isolées : écris l'ensemble entre accolades, pas un intervalle.",
+							"label": "Intervalle au lieu de l'ensemble"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\left]-\\pi\\,;\\pi\\right]$ l'équation $\\cos x={{eval:cos(n*\\pi/12)}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "\\frac{\\pi}{2}|\\frac{2\\pi}{3}|\\frac{3\\pi}{4}|\\frac{5\\pi}{6}"
+				},
+				{
+					"name": "n",
+					"expression": "eval:12*a/\\pi"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos {{a}}={{eval:cos(n*\\pi/12)}}$ et $\\cos(-x)=\\cos x$ : les points du cercle d'abscisse ${{eval:cos(n*\\pi/12)}}$ sont associés à ${{a}}$ et $-{{a}}$, tous deux dans $\\left]-\\pi\\,;\\pi\\right]$.",
+					"```trig\npreset: custom\nangles: -{{n}}*pi/12, {{n}}*pi/12\nequation: cos(x) = cos({{n}}*pi/12)\nmode: points\nmesures: principales\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left\\{-{{a}}\\,;{{a}}\\right\\} }$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{0\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{0;2\\pi\\}",
+							"message": "$2 \\pi$ n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$ : il repère le même point que $0$.",
+							"label": "2π hors intervalle"
+						},
+						{
+							"answer": "\\{\\frac{\\pi}{2}\\}",
+							"message": "C'est la solution de $\\sin x = 1$ : le cosinus est l'abscisse du point.",
+							"label": "Confusion avec sin x = 1"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\left]-\\pi\\,;\\pi\\right]$ l'équation $\\cos x=1$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le seul point du cercle trigonométrique d'abscisse $1$ est le point associé à $0$.",
+					"```trig\npreset: custom\nangles: 0\nequation: cos(x) = 1\nmode: points\nmesures: principales\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left\\{0\\right\\} }$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{\\pi\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{-\\pi;\\pi\\}",
+							"message": "$-\\pi$ n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$ : il repère le même point que $\\pi$.",
+							"label": "−π en plus"
+						},
+						{
+							"answer": "\\{-\\pi\\}",
+							"message": "$-\\pi$ n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$ : le même point y est repéré par un autre réel.",
+							"label": "−π seul"
+						},
+						{
+							"answer": "\\{-\\frac{\\pi}{2}\\}",
+							"message": "C'est la solution de $\\sin x = -1$ : le cosinus est l'abscisse du point.",
+							"label": "Confusion avec sin x = −1"
+						}
+					]
+				}
+			],
+			"statement": "Résous dans $\\left]-\\pi\\,;\\pi\\right]$ l'équation $\\cos x=-1$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le seul point du cercle trigonométrique d'abscisse $-1$ est le point associé à $\\pi$ (on garde $\\pi$ et non $-\\pi$, qui n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$).",
+					"```trig\npreset: custom\nangles: pi\nequation: cos(x) = -1\nmode: points\nmesures: principales\n```",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left\\{\\pi\\right\\} }$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\{-\\frac{\\pi}{3};\\frac{\\pi}{3}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "cos x = 1/2 : juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{\\pi}{3};-\\frac{\\pi}{3}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "ordre inversé : juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{\\pi}{3}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "une seule solution",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{\\pi}{3};\\frac{5\\pi}{3}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "solution hors intervalle (2π − α)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[-\\frac{\\pi}{3};\\frac{\\pi}{3}]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "intervalle au lieu de l'ensemble",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-\\frac{\\pi}{4};\\frac{\\pi}{4}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{4}"
+			},
+			"description": "cos x = sqrt(2)/2 : juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{\\pi}{4};-\\frac{\\pi}{4}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{4}"
+			},
+			"description": "ordre inversé : juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{\\pi}{4}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{4}"
+			},
+			"description": "une seule solution",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{\\pi}{4};\\frac{7\\pi}{4}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{4}"
+			},
+			"description": "solution hors intervalle (2π − α)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[-\\frac{\\pi}{4};\\frac{\\pi}{4}]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{4}"
+			},
+			"description": "intervalle au lieu de l'ensemble",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-\\frac{\\pi}{6};\\frac{\\pi}{6}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{6}"
+			},
+			"description": "cos x = sqrt(3)/2 : juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{\\pi}{6};-\\frac{\\pi}{6}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{6}"
+			},
+			"description": "ordre inversé : juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{\\pi}{6}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{6}"
+			},
+			"description": "une seule solution",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{\\pi}{6};\\frac{11\\pi}{6}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{6}"
+			},
+			"description": "solution hors intervalle (2π − α)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[-\\frac{\\pi}{6};\\frac{\\pi}{6}]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{6}"
+			},
+			"description": "intervalle au lieu de l'ensemble",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["S=\\{-\\frac{\\pi}{3};\\frac{\\pi}{3}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "S = en tête",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\left\\{-\\frac{\\pi}{3};\\frac{\\pi}{3}\\right\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "accolades \\left\\{ \\right\\}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{-\\pi}{3};\\frac{\\pi}{3}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "moins dans le numérateur",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{\\pi}{6};\\frac{5\\pi}{6}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "confusion avec le sinus",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-1{,}05;1{,}05\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"description": "valeurs approchées",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-\\frac{2\\pi}{3};\\frac{2\\pi}{3}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{2\\pi}{3}"
+			},
+			"description": "cos x = -1/2 : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{\\frac{2\\pi}{3};-\\frac{2\\pi}{3}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{2\\pi}{3}"
+			},
+			"description": "ordre inversé : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{\\frac{2\\pi}{3}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{2\\pi}{3}"
+			},
+			"description": "une seule solution",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{\\frac{2\\pi}{3};\\frac{4\\pi}{3}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{2\\pi}{3}"
+			},
+			"description": "solution hors intervalle (2π − α)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["[-\\frac{2\\pi}{3};\\frac{2\\pi}{3}]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{2\\pi}{3}"
+			},
+			"description": "intervalle au lieu de l'ensemble",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{-\\frac{3\\pi}{4};\\frac{3\\pi}{4}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{3\\pi}{4}"
+			},
+			"description": "cos x = -sqrt(2)/2 : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{\\frac{3\\pi}{4};-\\frac{3\\pi}{4}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{3\\pi}{4}"
+			},
+			"description": "ordre inversé : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{\\frac{3\\pi}{4}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{3\\pi}{4}"
+			},
+			"description": "une seule solution",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{\\frac{3\\pi}{4};\\frac{5\\pi}{4}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{3\\pi}{4}"
+			},
+			"description": "solution hors intervalle (2π − α)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["[-\\frac{3\\pi}{4};\\frac{3\\pi}{4}]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{3\\pi}{4}"
+			},
+			"description": "intervalle au lieu de l'ensemble",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{-\\frac{5\\pi}{6};\\frac{5\\pi}{6}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{5\\pi}{6}"
+			},
+			"description": "cos x = -sqrt(3)/2 : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{\\frac{5\\pi}{6};-\\frac{5\\pi}{6}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{5\\pi}{6}"
+			},
+			"description": "ordre inversé : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{\\frac{5\\pi}{6}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{5\\pi}{6}"
+			},
+			"description": "une seule solution",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{\\frac{5\\pi}{6};\\frac{7\\pi}{6}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{5\\pi}{6}"
+			},
+			"description": "solution hors intervalle (2π − α)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["[-\\frac{5\\pi}{6};\\frac{5\\pi}{6}]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{5\\pi}{6}"
+			},
+			"description": "intervalle au lieu de l'ensemble",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{-\\frac{\\pi}{2};\\frac{\\pi}{2}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{2}"
+			},
+			"description": "cos x = 0 : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{\\frac{\\pi}{2};-\\frac{\\pi}{2}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{2}"
+			},
+			"description": "ordre inversé : juste",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{\\frac{\\pi}{2}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{2}"
+			},
+			"description": "une seule solution",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{\\frac{\\pi}{2};\\frac{3\\pi}{2}\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{2}"
+			},
+			"description": "solution hors intervalle (2π − α)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["[-\\frac{\\pi}{2};\\frac{\\pi}{2}]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "\\frac{\\pi}{2}"
+			},
+			"description": "intervalle au lieu de l'ensemble",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\{0\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "cos x = 1 : juste",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\{0;2\\pi\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "2π hors intervalle",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "nombre sans accolades",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\{\\pi\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "cos x = -1 : juste",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\{-\\pi;\\pi\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "-π hors intervalle",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\{-\\pi\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "-π seul",
+			"variationIndex": 3
+		},
+		{
+			"description": "v1 : erreur prévue « Une seule solution » ({'a': '\\\\frac{\\\\pi}{3}'})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"answers": ["\\{\\frac{\\pi}{3}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une solution : le point symétrique par rapport à l'axe des abscisses a le même cosinus."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Solution hors intervalle (2π − α) » ({'a': '\\\\frac{\\\\pi}{3}'})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"answers": ["\\{\\frac{\\pi}{3};\\frac{5\\pi}{3}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$ : retire un tour."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « π − α (formule du sinus) » ({'a': '\\\\frac{\\\\pi}{3}'})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"answers": ["\\{\\frac{\\pi}{3};\\frac{2\\pi}{3}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\pi - \\alpha$ a le même sinus que $\\alpha$, pas le même cosinus : cherche le symétrique par rapport à l'axe des abscisses."
+			}
+		},
+		{
+			"description": "v1 : réponse juste sous les variables des erreurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "\\frac{\\pi}{3}"
+			},
+			"answers": ["\\{-\\frac{\\pi}{3};\\frac{\\pi}{3}\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Une seule solution » ({'a': '\\\\frac{2\\\\pi}{3}'})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "\\frac{2\\pi}{3}"
+			},
+			"answers": ["\\{\\frac{2\\pi}{3}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une solution : le point symétrique par rapport à l'axe des abscisses a le même cosinus."
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Solution hors intervalle (2π − α) » ({'a': '\\\\frac{2\\\\pi}{3}'})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "\\frac{2\\pi}{3}"
+			},
+			"answers": ["\\{\\frac{2\\pi}{3};\\frac{4\\pi}{3}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce réel n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$ : retire un tour."
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Intervalle au lieu de l'ensemble » ({'a': '\\\\frac{2\\\\pi}{3}'})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "\\frac{2\\pi}{3}"
+			},
+			"answers": ["[-\\frac{2\\pi}{3};\\frac{2\\pi}{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation a des solutions isolées : écris l'ensemble entre accolades, pas un intervalle."
+			}
+		},
+		{
+			"description": "v2 : réponse juste sous les variables des erreurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "\\frac{2\\pi}{3}"
+			},
+			"answers": ["\\{-\\frac{2\\pi}{3};\\frac{2\\pi}{3}\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « 2π hors intervalle »",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\{0;2\\pi\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2 \\pi$ n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$ : il repère le même point que $0$."
+			}
+		},
+		{
+			"description": "v3 : erreur prévue « Confusion avec sin x = 1 »",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\{\\frac{\\pi}{2}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la solution de $\\sin x = 1$ : le cosinus est l'abscisse du point."
+			}
+		},
+		{
+			"description": "v3 : réponse juste sous les variables des erreurs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\{0\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v4 : erreur prévue « −π en plus »",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\{-\\pi;\\pi\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-\\pi$ n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$ : il repère le même point que $\\pi$."
+			}
+		},
+		{
+			"description": "v4 : erreur prévue « −π seul »",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\{-\\pi\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-\\pi$ n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$ : le même point y est repéré par un autre réel."
+			}
+		},
+		{
+			"description": "v4 : erreur prévue « Confusion avec sin x = −1 »",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\{-\\frac{\\pi}{2}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la solution de $\\sin x = -1$ : le cosinus est l'abscisse du point."
+			}
+		},
+		{
+			"description": "v4 : réponse juste sous les variables des erreurs",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\{\\pi\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

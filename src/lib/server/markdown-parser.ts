@@ -1,7 +1,7 @@
-import { Marked, type Tokens } from 'marked';
+import { Marked, type Token, type Tokens, type TokensList } from 'marked';
 import hljs from 'highlight.js';
 import { posix } from 'node:path';
-import { splitFrontmatter, type DocFrontmatter } from './doc-index.ts';
+import { resolveDocImageKey, splitFrontmatter, type DocFrontmatter } from './doc-index.ts';
 
 export { splitFrontmatter, type DocFrontmatter };
 
@@ -14,7 +14,10 @@ export interface TableOfContentsItem {
 }
 
 export interface ParsedDocument {
+	/** Tout le texte, sauf le titre et la section « En clair » (la partie technique). */
 	html: string;
+	/** Texte de la section `## En clair`, sans son titre ; `null` sans section, ou vide. */
+	enClair: string | null;
 	title: string;
 	toc: TableOfContentsItem[];
 	frontmatter: DocFrontmatter;
@@ -28,6 +31,9 @@ export const DOCS_BASE_URL = '/dashboard/admin/docs';
 /** Un lien vers un fichier hors des docs embarquées s'ouvre sur GitHub (dépôt public). */
 const REPO_BLOB_URL = 'https://github.com/Zahara-Nour/ubumaths/blob/main';
 const REPO_TREE_URL = 'https://github.com/Zahara-Nour/ubumaths/tree/main';
+
+/** Titre de la section écrite pour David (chantier doc-en-clair). */
+const EN_CLAIR_TITLE = 'En clair';
 
 /** `https:`, `mailto:`… : une adresse complète, laissée telle quelle. */
 const URL_SCHEME = /^[a-z][a-z0-9+.-]*:/i;
@@ -111,28 +117,50 @@ function escapeHtml(text: string): string {
 }
 
 /**
+ * Les jetons de la section `## En clair` (sans son titre) et les autres, dans l'ordre du
+ * fichier : avant, section, après. Sans section : tout est « avant ».
+ */
+function splitEnClair(tokens: TokensList): { before: Token[]; enClair: Token[]; after: Token[] } {
+	const isH2 = (token: Token): token is Tokens.Heading =>
+		token.type === 'heading' && token.depth <= 2;
+	const start = tokens.findIndex(
+		(token) => isH2(token) && token.depth === 2 && token.text.trim() === EN_CLAIR_TITLE
+	);
+	if (start === -1) return { before: [...tokens], enClair: [], after: [] };
+	const next = tokens.findIndex((token, i) => i > start && isH2(token));
+	const end = next === -1 ? tokens.length : next;
+	return {
+		before: tokens.slice(0, start),
+		enClair: tokens.slice(start + 1, end),
+		after: tokens.slice(end)
+	};
+}
+
+/**
  * Rend une doc de `docs/` (`docPath` : chemin sous `docs/`) : HTML sans son titre, titre,
- * sommaire et en-tête YAML à part. Une instance de `marked` par appel : les liens se résolvent
- * depuis le dossier de CETTE doc, vers la page si leur cible est publiée (`published`).
+ * sommaire et en-tête YAML à part ; la section « En clair » rendue à part (chantier
+ * doc-en-clair). Une instance de `marked` par appel : les liens et les images se résolvent
+ * depuis le dossier de CETTE doc ; un lien vers la page si sa cible est publiée (`published`),
+ * une image par son adresse servie (`images`, chemin sous `docs/` → adresse), sinon un lien.
  */
 export async function parseMarkdown(
 	content: string,
 	docPath: string,
-	published: ReadonlySet<string>
+	published: ReadonlySet<string>,
+	images: ReadonlyMap<string, string> = new Map()
 ): Promise<ParsedDocument> {
 	const { frontmatter, body } = splitFrontmatter(content);
 	const toc: TableOfContentsItem[] = [];
 	const usedIds = new Set<string>();
 	let title: string | null = null;
+	// Le sommaire ne liste que la partie technique
+	let collectToc = true;
 
 	const marked = new Marked({
 		gfm: true,
 		// Les docs sont coupées à ~110 colonnes par prettier : un retour à la ligne
 		// ne coupe pas le paragraphe
 		breaks: false,
-		walkTokens(token) {
-			if (token.type === 'link') token.href = resolveDocHref(token.href, docPath, published);
-		},
 		renderer: {
 			heading({ tokens, depth }: Tokens.Heading) {
 				const inner = this.parser.parseInline(tokens);
@@ -151,9 +179,19 @@ export async function parseMarkdown(
 				let id = base;
 				for (let counter = 1; usedIds.has(id); counter++) id = `${base}-${counter}`;
 				usedIds.add(id);
-				if (depth >= 2) toc.push({ id, text, level: depth });
+				if (depth >= 2 && collectToc) toc.push({ id, text, level: depth });
 
 				return `<h${depth} id="${escapeHtml(id)}">${inner}</h${depth}>\n`;
+			},
+			image({ href, text }: Tokens.Image) {
+				const key = resolveDocImageKey(href, docPath);
+				const src = key === null ? undefined : images.get(key);
+				if (src === undefined) {
+					// Pas embarquée : un lien vers le fichier, jamais une image cassée ni externe
+					const target = encodeURI(resolveDocHref(href, docPath, published));
+					return `<a href="${escapeHtml(target)}">${escapeHtml(text)}</a>`;
+				}
+				return `<img src="${escapeHtml(src)}" alt="${escapeHtml(text)}" loading="lazy" />`;
 			},
 			code({ text, lang }: Tokens.Code) {
 				const language = lang?.trim().split(/\s+/)[0];
@@ -166,9 +204,23 @@ export async function parseMarkdown(
 		}
 	});
 
-	const html = await marked.parse(body);
+	const tokens = marked.lexer(body);
+	marked.walkTokens(tokens, (token) => {
+		if (token.type === 'link') token.href = resolveDocHref(token.href, docPath, published);
+	});
+	// Les liens de référence (`[a][1]`) sont rangés sur la liste entière : chaque morceau les garde
+	const render = (part: Token[]) => marked.parser(Object.assign(part, { links: tokens.links }));
+
+	const parts = splitEnClair(tokens);
+	const before = render(parts.before);
+	collectToc = false;
+	const enClair = render(parts.enClair);
+	collectToc = true;
+	const after = render(parts.after);
+
 	return {
-		html,
+		html: before + after,
+		enClair: enClair.trim() === '' ? null : enClair,
 		title: title ?? posix.basename(docPath, '.md'),
 		toc,
 		frontmatter

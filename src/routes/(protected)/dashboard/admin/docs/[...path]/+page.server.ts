@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { requireAdmin } from '#lib/server/middleware/auth.ts';
 import {
+	DOC_IMAGE_URLS,
 	PUBLISHED_DOCS,
 	docIsGenerated,
 	docVerifiedOn,
@@ -30,7 +31,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	return {
 		kind: 'doc' as const,
 		currentPath: resolved.file,
-		doc: await parseMarkdown(content, resolved.file, PUBLISHED_DOCS),
+		doc: await parseMarkdown(content, resolved.file, PUBLISHED_DOCS, DOC_IMAGE_URLS),
 		verifiedOn: docVerifiedOn(resolved.file),
 		generated: docIsGenerated(resolved.file)
 	};

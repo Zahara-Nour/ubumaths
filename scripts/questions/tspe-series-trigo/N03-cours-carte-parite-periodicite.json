@@ -1,0 +1,47 @@
+{
+	"id": "470692f2-f803-4155-8e8c-d927f8bb7c2e",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > parité et périodicité",
+		"point": "TSPE-597"
+	},
+	"title": "Carte : parité et périodicité de sinus et cosinus",
+	"description": "Carte de cours : cos paire, sin impaire, 2π-périodiques, symétries et translation des courbes",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les fonctions cosinus et sinus sont-elles paires ou impaires ? Que voit-on sur leurs courbes ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\cos\\left(-x\\right)=\\cos x$ : la fonction cosinus est **paire** ; sa courbe est symétrique par rapport à l'**axe des ordonnées**.",
+					"$\\sin\\left(-x\\right)=-\\sin x$ : la fonction sinus est **impaire** ; sa courbe est symétrique par rapport à l'**origine** du repère.",
+					"$\\cos\\left(x+2\\pi\\right)=\\cos x$ et $\\sin\\left(x+2\\pi\\right)=\\sin x$ : les deux fonctions sont **$2\\pi$-périodiques** ; leurs courbes sont inchangées par la translation de vecteur $2\\pi\\,\\vec{\\imath}$.",
+					"On peut donc les étudier sur $\\left[0\\,;\\,\\pi\\right]$, compléter par symétrie sur $\\left[-\\pi\\,;\\,\\pi\\right]$, puis par translation."
+				]
+			},
+			"hint": "Compare $\\cos\\left(-x\\right)$ à $\\cos x$ sur le cercle."
+		},
+		{
+			"statement": "Quelle est la période des fonctions cosinus et sinus ? Comment se traduit-elle sur leurs courbes ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\cos\\left(-x\\right)=\\cos x$ : la fonction cosinus est **paire** ; sa courbe est symétrique par rapport à l'**axe des ordonnées**.",
+					"$\\sin\\left(-x\\right)=-\\sin x$ : la fonction sinus est **impaire** ; sa courbe est symétrique par rapport à l'**origine** du repère.",
+					"$\\cos\\left(x+2\\pi\\right)=\\cos x$ et $\\sin\\left(x+2\\pi\\right)=\\sin x$ : les deux fonctions sont **$2\\pi$-périodiques** ; leurs courbes sont inchangées par la translation de vecteur $2\\pi\\,\\vec{\\imath}$.",
+					"On peut donc les étudier sur $\\left[0\\,;\\,\\pi\\right]$, compléter par symétrie sur $\\left[-\\pi\\,;\\,\\pi\\right]$, puis par translation."
+				]
+			},
+			"hint": "Un tour de cercle mesure $2\\pi$."
+		}
+	],
+	"testSpecs": []
+}
