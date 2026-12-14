@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire > aire entre deux courbes",
+		"point": "TCOMP-279"
+	},
+	"title": "Méthode : une aire, quelle intégrale écrire ?",
+	"description": "Choisir l'intégrale d'une aire : courbe de f au-dessus de g → ∫(f − g) ; f négative → −∫f ; changement de signe en c → découper ; repère 2 cm × 1 cm → × 2 cm²",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur $[a;b]$, la courbe de $f$ est au-dessus de celle de $g$. On cherche l'aire du domaine compris entre les deux courbes et les droites $x=a$ et $x=b$.\n\nQuelle expression donne cette aire, en unités d'aire ?\n\n```choix\n- $\\displaystyle\\int_a^b\\left(f(x)-g(x)\\right)\\mathrm{d}x$\n- $\\displaystyle\\int_a^b\\left(g(x)-f(x)\\right)\\mathrm{d}x$\n- $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$\n- $\\displaystyle\\int_a^b\\left(f(x)+g(x)\\right)\\mathrm{d}x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $[a;b]$, $f(x)-g(x)\\geqslant0$ : l'aire entre les courbes est $\\displaystyle\\int_a^b\\left(f(x)-g(x)\\right)\\mathrm{d}x$, la courbe du haut moins celle du bas.",
+					"$\\displaystyle\\int_a^b\\left(g(x)-f(x)\\right)\\mathrm{d}x$ est l'opposé, négatif ; et $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$ est l'aire sous la seule courbe de $f$."
+				]
+			},
+			"hint": "Une aire est positive : regarde quelle courbe est au-dessus, et le signe de f."
+		},
+		{
+			"statement": "$f$ est continue et négative sur $[a;b]$. On cherche l'aire du domaine compris entre la courbe de $f$, l'axe des abscisses et les droites $x=a$ et $x=b$.\n\nQuelle expression donne cette aire, en unités d'aire ?\n\n```choix\n- $-\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$\n- $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$\n- $-\\displaystyle\\int_b^a f(x)\\,\\mathrm{d}x$\n- $f(b)-f(a)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est négative, donc $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$ est négative : l'aire en est l'opposé.",
+					"Le piège : $-\\displaystyle\\int_b^a f(x)\\,\\mathrm{d}x$ ; échanger les bornes change déjà le signe, donc cette expression vaut $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$, négative."
+				]
+			},
+			"hint": "Une aire est positive : regarde quelle courbe est au-dessus, et le signe de f."
+		},
+		{
+			"statement": "$f$ est positive sur $[a;c]$ et négative sur $[c;b]$. On cherche l'aire totale du domaine compris entre la courbe de $f$, l'axe des abscisses et les droites $x=a$ et $x=b$.\n\nQuelle expression donne cette aire, en unités d'aire ?\n\n```choix\n- $\\displaystyle\\int_a^c f(x)\\,\\mathrm{d}x-\\int_c^b f(x)\\,\\mathrm{d}x$\n- $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$\n- $\\displaystyle\\int_c^b f(x)\\,\\mathrm{d}x-\\int_a^c f(x)\\,\\mathrm{d}x$\n- $\\displaystyle\\int_a^c f(x)\\,\\mathrm{d}x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On découpe en $c$ : sur $[a;c]$ l'aire est $\\displaystyle\\int_a^c f(x)\\,\\mathrm{d}x$, sur $[c;b]$ elle est $-\\displaystyle\\int_c^b f(x)\\,\\mathrm{d}x$, puis on additionne.",
+					"Le piège : $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$ est l'aire **algébrique** ; la partie sous l'axe s'y retranche au lieu de s'ajouter."
+				]
+			},
+			"hint": "Une aire est positive : regarde quelle courbe est au-dessus, et le signe de f."
+		},
+		{
+			"statement": "Dans un repère orthogonal, l'unité vaut $2$ cm en abscisse et $1$ cm en ordonnée. On a calculé $\\displaystyle\\int_a^b\\left(f(x)-g(x)\\right)\\mathrm{d}x=3{,}5$, où la courbe de $f$ est au-dessus de celle de $g$ sur $[a;b]$. L'aire entre les deux courbes vaut :\n\n```choix\n- $7$ cm²\n- $3{,}5$ cm²\n- $10{,}5$ cm²\n- $14$ cm²\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intégrale donne l'aire en unités d'aire : $3{,}5$ u.a. Une u.a. vaut $2\\times1=2$ cm², donc l'aire vaut $3{,}5\\times2=7$ cm².",
+					"$3{,}5$ cm² oublie de convertir ; $10{,}5$ cm² multiplie par $2+1$ au lieu de $2\\times1$."
+				]
+			},
+			"hint": "Combien de cm² mesure une unité d'aire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "∫(f − g)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ∫(g − f)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ∫f seule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ∫(f + g)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "−∫f",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ∫f",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −∫ de b à a",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(b) − f(a)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "∫ de a à c − ∫ de c à b",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ∫ de a à b",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signes inversés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : partie positive seule",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "7 cm²",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 3,5 cm²",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 10,5 cm²",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 14 cm²",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

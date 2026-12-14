@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Fonction intégrale > dérivée d'une fonction intégrale",
+		"point": "TCOMP-272"
+	},
+	"title": "Cours : la fonction intégrale (choix)",
+	"description": "Choix : F′(x) = f(x) (pas f′(x) ni f(x) − f(a)) ; F(a) = 0 ; f positive → F croissante",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est continue sur $[a;b]$ et $F$ est définie sur $[a;b]$ par $F(x)=\\displaystyle\\int_a^x f(t)\\,\\mathrm{d}t$. Pour tout $x$ de $[a;b]$, $F'(x)$ vaut :\n\n```choix\n- $f(x)$\n- $f'(x)$\n- $f(x)-f(a)$\n- $\\displaystyle\\int_a^x f'(t)\\,\\mathrm{d}t$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après le théorème, $F$ est une primitive de $f$ : $F'(x)=f(x)$.",
+					"Le piège : dériver $f$, ce qui donne $f'(x)$ ; et la borne $a$ ne fait que fixer la constante, elle n'apparaît pas dans $F'(x)$."
+				]
+			},
+			"hint": "$F$ est une primitive de $f$ : laquelle ?"
+		},
+		{
+			"statement": "$f$ est continue sur $[a;b]$ et $F$ est définie sur $[a;b]$ par $F(x)=\\displaystyle\\int_a^x f(t)\\,\\mathrm{d}t$. Que vaut $F(a)$ ?\n\n```choix\n- $0$\n- $f(a)$\n- $1$\n- $a$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F(a)=\\displaystyle\\int_a^a f(t)\\,\\mathrm{d}t=0$ : $F$ est la primitive de $f$ qui s'annule en $a$.",
+					"Le piège : $f(a)$, la valeur de la fonction intégrée, et non l'aire sur un intervalle de largeur nulle."
+				]
+			},
+			"hint": "Quelle est l'aire d'un domaine de largeur nulle ?"
+		},
+		{
+			"statement": "$f$ est continue sur $[a;b]$ et $F$ est définie sur $[a;b]$ par $F(x)=\\displaystyle\\int_a^x f(t)\\,\\mathrm{d}t$. On sait que $f$ est positive sur $[a;b]$. Alors :\n\n```choix\n- $F$ est croissante sur $[a;b]$\n- $F$ est décroissante sur $[a;b]$\n- $F$ est constante sur $[a;b]$\n- $F$ a le même sens de variation que $f$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F'=f\\geqslant0$ sur $[a;b]$ : $F$ est croissante.",
+					"Le piège : lire le sens de variation de $F$ sur celui de $f$. C'est le **signe** de $f$ qui donne les variations de $F$."
+				]
+			},
+			"hint": "$F$ est une primitive de $f$ : laquelle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "f(x)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f′(x)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(x) − f(a)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ∫ f′",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(a)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "croissante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : décroissante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même sens que f",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

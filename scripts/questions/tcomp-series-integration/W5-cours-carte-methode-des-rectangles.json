@@ -1,0 +1,50 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > méthode des rectangles",
+		"point": "TCOMP-270"
+	},
+	"title": "Cours : la méthode des rectangles (carte)",
+	"description": "Carte de cours : h = (b − a)/n, x_k = a + kh ; sommes à gauche et à droite ; f croissante : gauche ⩽ intégrale ⩽ droite ; trapèzes = moyenne des deux ; exemple x² sur [0 ; 1]",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Méthode des rectangles avec $n$ rectangles sur $[a;b]$ : quelle est la largeur $h$ ? Que valent les sommes à gauche et à droite ? Que peut-on dire si $f$ est croissante ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On partage $[a;b]$ en $n$ intervalles de même largeur $h=\\dfrac{b-a}{n}$ ; les points de partage sont $x_k=a+kh$, pour $k$ de $0$ à $n$.",
+					"Rectangles **à gauche** : la hauteur est la valeur de $f$ au bord gauche, $S_g=h\\left(f(x_0)+f(x_1)+\\cdots+f(x_{n-1})\\right)$.",
+					"Rectangles **à droite** : la hauteur est la valeur au bord droit, $S_d=h\\left(f(x_1)+f(x_2)+\\cdots+f(x_n)\\right)$.",
+					"Si $f$ est croissante et positive sur $[a;b]$ : $S_g\\leqslant\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x\\leqslant S_d$ (l'inverse si $f$ est décroissante). Plus $n$ est grand, plus l'encadrement est fin.",
+					"Méthode des trapèzes : on prend la moyenne $\\dfrac{S_g+S_d}{2}$, en général plus proche de l'intégrale.",
+					"Exemple : $f(x)=x^2$ sur $[0;1]$, $n=2$, $h=0{,}5$ : $S_g=0{,}5\\times(0+0{,}25)=0{,}125$ et $S_d=0{,}5\\times(0{,}25+1)=0{,}625$."
+				]
+			},
+			"hint": "Dessine trois rectangles sous une courbe croissante."
+		},
+		{
+			"statement": "Pour $f(x)=x^2$ sur $[0;1]$ et $n=2$, calcule les sommes à gauche et à droite. Que vaut la méthode des trapèzes ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On partage $[a;b]$ en $n$ intervalles de même largeur $h=\\dfrac{b-a}{n}$ ; les points de partage sont $x_k=a+kh$, pour $k$ de $0$ à $n$.",
+					"Rectangles **à gauche** : la hauteur est la valeur de $f$ au bord gauche, $S_g=h\\left(f(x_0)+f(x_1)+\\cdots+f(x_{n-1})\\right)$.",
+					"Rectangles **à droite** : la hauteur est la valeur au bord droit, $S_d=h\\left(f(x_1)+f(x_2)+\\cdots+f(x_n)\\right)$.",
+					"Si $f$ est croissante et positive sur $[a;b]$ : $S_g\\leqslant\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x\\leqslant S_d$ (l'inverse si $f$ est décroissante). Plus $n$ est grand, plus l'encadrement est fin.",
+					"Méthode des trapèzes : on prend la moyenne $\\dfrac{S_g+S_d}{2}$, en général plus proche de l'intégrale.",
+					"Exemple : $f(x)=x^2$ sur $[0;1]$, $n=2$, $h=0{,}5$ : $S_g=0{,}5\\times(0+0{,}25)=0{,}125$ et $S_d=0{,}5\\times(0{,}25+1)=0{,}625$."
+				]
+			},
+			"hint": "Ici h = 0,5 ; les points de partage sont 0 ; 0,5 ; 1."
+		}
+	],
+	"testSpecs": []
+}
