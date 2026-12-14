@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit, PR ouverte._
+_Mis à jour le 2026-12-14, brouillons créés en prod (PR #4054 ouverte)._
 
-- **État** : phases 0 validées ; 14 modèles neufs et erreurs prévues de 2 cases écrits, specs vertes, essayés
-  en base locale ; PR du lot ouverte · **Prochaine action** : après le merge, David crée les brouillons en prod
-  et lance `update-published-questions --lot angles-erreurs-6 --publier` ; puis migration de rangement ·
-  **En attente de David** : les deux écritures en prod, après le merge · **Pièges en cours** : 0 chapitre de
-  classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-angles`, `feat/series-6e-angles`.
+- **État** : 14 brouillons créés en prod par David (ids dans `scripts/questions/6e-series-angles/*.json`) ;
+  PR #4054 ouverte, pas mergée · **Prochaine action** : migration de rangement (nœuds + points) sur la même
+  branche, après la question d'accès · **En attente de David** : `update-published-questions --lot
+angles-erreurs-6 --publier` (pas encore lancé), réponse à la question d'accès · **Pièges en cours** : 0
+  chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-angles`, `feat/series-6e-angles`.
 
 ---
 
