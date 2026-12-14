@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, avant l'écriture en prod._
+_Mis à jour le 2026-12-14 — chantier clos._
 
-- **État** : fichier `scripts/series/chapitres/T_COMP-convexite.json` généré (10 séries, 84 questions), simulation
-  contre la prod (10 prêtes, 0 refus), essai local vert · **Prochaine action** : après le `--publier` de David,
-  vérifier en prod, commiter le fichier avec ses ids, PR, merge, cocher le ch. 6 au journal d'année ·
-  **En attente de David** : `creer-series-chapitre --publier` (commande dans le message de la session) ·
-  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié : 0 publication attendue ·
-  **Worktree / branche** : `../ubumaths-wt-series-tcomp-convexite`, `feat/series-tcomp-convexite`.
+- **État** : **clos**. 10 séries écrites en prod et rattachées au modèle `303246f0` (aucun modèle neuf) · **Prochaine
+  action** : aucune ; chapitre suivant de Tle comp. : `/series-chapitre T_COMP` (Loi géométrique) · **En attente de
+  David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié : les séries n'arriveront dans
+  les classes qu'au lien · **Worktree / branche** : retirés au merge.
 
 ---
 
@@ -39,7 +37,7 @@ avertissement** « aucune erreur prévue » (le code 1 du mode `--template` ne v
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-14)
 
-Données : [`questions/series-tcomp-convexite-composition.py`](questions/series-tcomp-convexite-composition.py).
+Données : [`questions/series-tcomp-convexite-composition.py`](../../wip/questions/series-tcomp-convexite-composition.py).
 Page à cocher, une fiche par série : https://claude.ai/artifact/Rb1XT9kkU6qBDzFy9dcM8q (capacité `db`).
 
 | Partie    | Groupe                         | Notion            | Types                |
@@ -70,7 +68,7 @@ trois questions : **1. oui** (`niveauxAcceptes: ["T_SPE"]`) ; **2. oui** (`nivea
 
 ## Fichier des séries (2026-12-14)
 
-- Générateur [`questions/series-tcomp-convexite-fichier.py`](questions/series-tcomp-convexite-fichier.py) → 10 séries,
+- Générateur [`questions/series-tcomp-convexite-fichier.py`](../../wip/questions/series-tcomp-convexite-fichier.py) → 10 séries,
   84 questions (bloc 75, Préparation 9). Contrôles : quantité ≤ variations retenues, pas de carte au bilan, bilan
   inclus dans les modèles évaluables et au moins un par groupe (`02253f0a`, `91841156` n'y sont pas, comme en Tle spé).
 - Simulation contre la prod : 10 séries prêtes, 0 refus, 0 chapitre lié.
@@ -80,7 +78,16 @@ trois questions : **1. oui** (`niveauxAcceptes: ["T_SPE"]`) ; **2. oui** (`nivea
   10 enregistrées, rattachées, publiées ; relance : 0 écriture. `pnpm voir --compte prof --chrome --ordi` : Préparation
   dans sa section, cinq groupes dans l'ordre, bilan en fin de bloc, 0 erreur de console.
 
+## Écriture en prod (2026-12-14)
+
+- David a lancé `creer-series-chapitre --publier` sur le fichier du worktree : 10 enregistrées, 10 rattachées,
+  0 publication (aucun chapitre lié). Vérifié en prod (lecture seule) : 10 séries, 10 rattachements, 1 en Préparation,
+  aucune série typée sans notion ni partie, 57 lignes et 84 questions (comme le fichier), 11 lignes à variations
+  retenues. Dépôt principal : aucun de mes fichiers.
+- § 6 du skill : aucun niveau après la Tle comp., pas de Préparation d'une autre année à relire.
+
 ## Journal
 
+- 2026-12-14 : écriture en prod par David, vérifiée ; chantier clos, journal versé.
 - 2026-12-14 : composition validée (« oui » aux trois questions) ; fichier, simulation, essai local.
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.

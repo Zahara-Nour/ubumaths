@@ -6,8 +6,10 @@
 	"grade": "T_COMP",
 	"niveauxAcceptes": ["T_SPE"],
 	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "8900906e-9c30-4def-8d01-ac7f8e9220b5",
 			"title": "Term Comp · Dérivée seconde · Cours",
 			"series_type": "course",
 			"notion": "dérivée seconde",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "60cee181-4f02-44f5-a786-2909b2537541",
 			"title": "Term Comp · Dérivée seconde · Applications",
 			"series_type": "applications",
 			"notion": "dérivée seconde",
@@ -54,6 +57,7 @@
 			]
 		},
 		{
+			"id": "f92987d5-79da-4346-bb45-51c9c98595b2",
 			"title": "Term Comp · Définition et caractérisations · Cours",
 			"series_type": "course",
 			"notion": "caractérisations",
@@ -98,6 +102,7 @@
 			]
 		},
 		{
+			"id": "50ca10c0-dcc1-4def-8671-d80cc7a051c8",
 			"title": "Term Comp · Définition et caractérisations · Méthodes",
 			"series_type": "methods",
 			"notion": "caractérisations",
@@ -121,6 +126,7 @@
 			]
 		},
 		{
+			"id": "b0247807-131d-4456-9499-269c39d580ab",
 			"title": "Term Comp · Point d'inflexion · Cours",
 			"series_type": "course",
 			"notion": "point d'inflexion",
@@ -151,6 +157,7 @@
 			]
 		},
 		{
+			"id": "d93ddde3-1023-404b-929c-eee75420b76c",
 			"title": "Term Comp · Point d'inflexion · Applications",
 			"series_type": "applications",
 			"notion": "point d'inflexion",
@@ -186,6 +193,7 @@
 			]
 		},
 		{
+			"id": "ba48e2a3-0fa2-4334-ac1a-94f38cdb975d",
 			"title": "Term Comp · Lectures graphiques · Applications",
 			"series_type": "applications",
 			"notion": "Convexité",
@@ -247,6 +255,7 @@
 			]
 		},
 		{
+			"id": "bae7fdce-b999-42e2-b0a1-bf7322e83cd5",
 			"title": "Term Comp · Convexité en situation · Problèmes",
 			"series_type": "problems",
 			"notion": "Convexité",
@@ -277,6 +286,7 @@
 			]
 		},
 		{
+			"id": "3e983cbe-4a34-4bff-94a9-197397889e7d",
 			"title": "Term Comp · Convexité · Bilan",
 			"series_type": "review",
 			"notion": "Convexité",
@@ -418,6 +428,7 @@
 			]
 		},
 		{
+			"id": "cfeba48c-a593-4237-b42b-dab721d0cc1a",
 			"title": "Term Comp · Préparation · Sécantes, tangentes et variations (rappels de 1re)",
 			"section": "Préparation",
 			"items": [
