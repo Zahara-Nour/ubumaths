@@ -48,7 +48,7 @@ représentation paramétrique ou une équation de sphère.
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-14)
 
-Données : [`questions/series-tspe-equations-espace-composition.py`](questions/series-tspe-equations-espace-composition.py)
+Données : [`questions/series-tspe-equations-espace-composition.py`](../../wip/questions/series-tspe-equations-espace-composition.py)
 (22 séries dont 2 de Préparation, 137 questions comptées par script). Page à cocher, une fiche par série :
 https://claude.ai/artifact/QLz5Ag5f6aytpraBMVBuBL (capacité `db`).
 
