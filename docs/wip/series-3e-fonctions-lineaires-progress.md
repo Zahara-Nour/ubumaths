@@ -229,3 +229,5 @@ les specs ajoutées changent.
 - 2026-12-14 : `security-auditor` sans finding ; #4070 (migration de rangement) mergée ; `db:migrate` lancé par David.
   Vérifié en prod : les 14 brouillons ont leur nœud et leur tag (3-041, 3-042, 3-043, 3-036, 3-063). Relecture
   demandée.
+- 2026-12-14 : relecture validée (« je valide ») ; `publier-lot` : simulation propre (14 passent le contrôle, aucune
+  alerte de niveau de tag) ; publication demandée à David.
