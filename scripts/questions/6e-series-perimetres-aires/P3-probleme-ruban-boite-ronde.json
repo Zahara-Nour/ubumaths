@@ -1,0 +1,119 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres",
+		"point": "6-149"
+	},
+	"title": "Problème : le ruban d'une boîte ronde",
+	"description": "Problème : ruban autour d'un couvercle rond de diamètre D, plus n cm pour le nœud, π ≈ 3,14 (valeurs tirées ; erreurs prévues : nœud oublié, 2 × π × D, moitié du tour)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Le couvercle d'une boîte ronde a un diamètre de ${{D}}~\\unit{cm}$. On colle un ruban tout autour du couvercle, et on garde ${{n}}~\\unit{cm}$ de plus pour faire un nœud. On prend $\\pi \\approx 3{,}14$.\n\nQuelle longueur de ruban faut-il ?\n\n$$?~\\unit{cm}$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "D",
+					"expression": "eval:5*m"
+				},
+				{
+					"name": "n",
+					"expression": "20..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:157*m/10+n;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:157*m/10;d}}",
+							"message": "Tu as oublié le nœud : le ruban fait le tour du couvercle, puis il en faut encore pour le nœud.",
+							"label": "Nœud oublié"
+						},
+						{
+							"answer": "{{eval:314*m/10+n;d}}",
+							"message": "Tu as doublé le tour du couvercle : avec le diamètre, le tour se calcule en multipliant par 3,14, sans multiplier par deux.",
+							"label": "2 × π × D"
+						},
+						{
+							"answer": "{{eval:157*m/20+n;d}}",
+							"message": "Tu n'as compté que la moitié du tour : le ruban fait tout le tour du couvercle.",
+							"label": "Moitié du tour"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Le tour du couvercle** : $3{,}14 \\times {{D}} = {{eval:157*m/10;d}}~\\unit{cm}$.",
+					"**Avec le nœud** : ${{eval:157*m/10;d}} + {{n}} = \\textcolor{{{color:primary.0}}}{{{eval:157*m/10+n;d}}~\\unit{cm}}$ de ruban."
+				]
+			},
+			"hint": "Le ruban fait le tour d'un disque : quelle formule donne ce tour avec le diamètre ? N'oublie pas le nœud."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 87{,}8",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"n": "25"
+			},
+			"answers": ["87{,}8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié le nœud : le ruban fait le tour du couvercle, puis il en faut encore pour le nœud.",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"n": "25"
+			},
+			"answers": ["62{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nœud : le ruban fait le tour du couvercle, puis il en faut encore pour le nœud."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as doublé le tour du couvercle : avec le diamètre, le tour se calcule en multipliant par 3,14, sans multiplier par deux.",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"n": "25"
+			},
+			"answers": ["150{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as doublé le tour du couvercle : avec le diamètre, le tour se calcule en multipliant par 3,14, sans multiplier par deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu n'as compté que la moitié du tour : le ruban fait tout le tour du couvercle.",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"n": "25"
+			},
+			"answers": ["56{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que la moitié du tour : le ruban fait tout le tour du couvercle."
+			}
+		}
+	]
+}

@@ -1,0 +1,88 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres",
+		"point": "6-148"
+	},
+	"title": "Méthode : le périmètre d'un demi-disque",
+	"description": "Choix de la démarche : périmètre d'un demi-disque = moitié de π × D + D (diamètre tiré ; pièges : moitié seulement, π × D + D, + R)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un demi-disque a un diamètre de ${{d}}~\\unit{cm}$. Comment calculer son périmètre ?\n\n```choix\n- Prendre la moitié de $\\pi \\times {{d}}$, puis ajouter ${{d}}$\n- Prendre la moitié de $\\pi \\times {{d}}$, et s'arrêter là\n- Calculer $\\pi \\times {{d}}$, puis ajouter ${{d}}$\n- Prendre la moitié de $\\pi \\times {{d}}$, puis ajouter ${{eval:d/2}}$\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "2..10"
+				},
+				{
+					"name": "d",
+					"expression": "eval:2*h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contour d'un demi-disque est fait d'un **demi-cercle** et de son **diamètre**.",
+					"Le demi-cercle mesure la moitié de $\\pi \\times {{d}}$ ; on ajoute le diamètre : $\\textcolor{{{color:primary.0}}}{\\pi \\times {{d}} \\div 2 + {{d}}}$.",
+					"Sans ajouter ${{d}}$, on oublie le bord droit. $\\pi \\times {{d}}$ est le cercle entier. ${{eval:d/2}}$ est le rayon, alors que le bord droit est le diamètre."
+				]
+			},
+			"hint": "Suis le contour d'un demi-disque : il y a une partie courbe et une partie droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "moitié de π × D + D",
+			"variationIndex": 0,
+			"variables": {
+				"h": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moitié seulement",
+			"variationIndex": 0,
+			"variables": {
+				"h": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : π × D + D",
+			"variationIndex": 0,
+			"variables": {
+				"h": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moitié + R",
+			"variationIndex": 0,
+			"variables": {
+				"h": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

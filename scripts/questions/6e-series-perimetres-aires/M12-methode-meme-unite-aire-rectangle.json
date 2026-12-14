@@ -1,0 +1,91 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires",
+		"point": "6-201"
+	},
+	"title": "Méthode : la même unité avant l'aire d'un rectangle",
+	"description": "Choix de la démarche : rectangle de a m sur b cm, la même unité avant de multiplier (pièges : a × b, convertir le résultat, ajouter)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un rectangle mesure ${{a}}~\\unit{m}$ de longueur et ${{b}}~\\unit{cm}$ de largeur. Pour calculer son aire, que faut-il faire ?\n\n```choix\n- Écrire les deux longueurs dans la même unité, puis les multiplier\n- Multiplier ${{a}}$ par ${{b}}$\n- Multiplier ${{a}}$ par ${{b}}$, puis convertir le résultat en $\\unit{m^2}$\n- Ajouter les deux longueurs\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "20..95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux longueurs sont dans des unités différentes : on les écrit d'abord $\\textcolor{{{color:primary.0}}}{\\text{dans la même unité}}$, par exemple en $\\unit{m}$ ou en $\\unit{cm}$, puis on multiplie.",
+					"${{a}}\\times{{b}}$ mélange des $\\unit{m}$ et des $\\unit{cm}$ : ce n'est ni des $\\unit{m^2}$, ni des $\\unit{cm^2}$, et le convertir ensuite ne corrige rien. Ajouter les longueurs donne un demi-périmètre, pas une aire."
+				]
+			},
+			"hint": "Peut-on multiplier des $\\unit{m}$ par des $\\unit{cm}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "même unité puis produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a × b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a × b puis convertir",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
