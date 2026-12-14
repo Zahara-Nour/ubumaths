@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit._
+_Mis à jour le 2026-12-14, PR du lot ouverte._
 
-- **État** : phases 0 validées ; lot écrit (18 modèles neufs) et erreurs prévues (9 modèles publiés, 16 variations,
-  48 erreurs), specs vertes, essai local ; branche poussée · **Prochaine action** : après les deux écritures de David,
-  vérifier en prod, migration de rangement, fichier des séries, PR · **En attente de David** :
-  `create-questions --publier` et `update-published-questions --lot proportionnalite-erreurs-6 --publier` (prod) ·
-  **Pièges en cours** : 0 chapitre de classe lié ; 4b080eed et e0ccaf84 sans variable déclarée (tirées par défaut) ·
-  **Worktree / branche** : `../ubumaths-wt-series-6e-proportionnalite`, `feat/series-6e-proportionnalite`.
+- **État** : 18 brouillons créés en prod par David ; migration de rangement, fichier des séries (19 séries, 100
+  questions) et lot d'erreurs prévues sur la branche, PR ouverte · **Prochaine action** : merge, puis `db:migrate`
+  (David), relecture des brouillons, publication, écriture des séries · **En attente de David** :
+  `update-published-questions --lot proportionnalite-erreurs-6 --publier` ; après le merge, `db:migrate` ·
+  **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
+  `../ubumaths-wt-series-6e-proportionnalite`, `feat/series-6e-proportionnalite`.
 
 ---
 
@@ -237,8 +237,22 @@ modèles — « 11 modèles » dans la phase 0 était une erreur de compte, la l
   des variations hors séries) ; seuls `expectedErrors` et `testSpecs` changent (contrôle par script) ; simulation :
   9 cibles, specs neuves rouges sur la prod, vertes sur le fichier.
 
+## Écritures en prod et rangement (2026-12-14)
+
+- `create-questions --publier` lancé par David : 18 brouillons (e39bbc4f, 1843ccd9, 223de1d8, 73f8782c, e289a547,
+  fdbadfda, 5465dec6, 2a8958d3, dabfc4a5, 6755bb84, 2a976308, 7ca80535, c1ff646a, 521bb830, d1aac3e8, 17eefe40,
+  0875dd5f, c4c39f2c), ids écrits et commités ; vérifié en prod : brouillons, `grades {6}`, sans nœud.
+- `migration-rangement.ts` → `20261214114035_questions_6e_series_proportionnalite_rangement_tags.sql` + fixture ;
+  test `migrations-rangement-tags` vert avec (655), **rouge sans** (5 échecs ; fichier écarté puis remis par git).
+  `security-auditor` : aucun finding (gabarit identique à celui des fractions, diff vide hors données ; les 18 ids
+  en prod, brouillons sans nœud ni tag).
+- Fichier des séries `scripts/series/chapitres/6-proportionnalite.json` (générateur
+  `series-6e-proportionnalite-fichier.py`) : 19 séries, 100 questions ; simulation : 29 refus, tous « pas publié »
+  (les 18 neufs, 11 fois de plus dans les bilans).
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 6 points, 17 modèles de 6e et 4 de CM exportés et lus ; composition et page publiées.
 - 2026-12-14 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-14 : phases 0 validées ; lot écrit (18 modèles) et erreurs prévues (48), specs vertes, essai local.
+- 2026-12-14 : brouillons en prod, migration de rangement (rouge sans, vert avec, audit sans finding), fichier des séries, PR.
