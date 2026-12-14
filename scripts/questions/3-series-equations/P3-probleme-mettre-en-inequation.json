@@ -1,0 +1,334 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré > ax + b < c",
+		"point": "3-014"
+	},
+	"title": "Problème : mettre en inéquation",
+	"description": "Mettre en inéquation px ⩽ B (au plus : arrondi inférieur) ou mx ⩾ S (au moins : arrondi supérieur), réponse entière ; erreurs : arrondi dans l'autre sens, quotient décimal, différence",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une place de cinéma coûte ${{p}}$ €. Avec ${{B}}$ €, combien de places peut-on acheter au plus ?\n\n$?$ places",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "6..12"
+				},
+				{
+					"name": "B",
+					"expression": "30..100"
+				},
+				{
+					"name": "r",
+					"expression": "eval:mod(B,p)"
+				}
+			],
+			"conditions": ["20*r > p", "20*r < 19*p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(B/p)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(B/p)+1}}",
+							"message": "Avec ce nombre, on dépasse la limite : prends le plus grand entier qui la respecte.",
+							"label": "Arrondi au-dessus"
+						},
+						{
+							"answer": "{{eval:round(10*B/p)/10;d}}",
+							"message": "La réponse est un nombre entier : arrondis dans le sens qu'impose la question.",
+							"label": "Quotient décimal"
+						},
+						{
+							"answer": "{{eval:B-p}}",
+							"message": "Tu as soustrait : le prix est payé une fois par place, il faut diviser.",
+							"label": "Différence"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre de places : ${{p}}x\\leqslant {{B}}$.",
+					"$x\\leqslant \\dfrac{ {{B}} }{ {{p}} }\\approx {{eval:round(10*B/p)/10;d}}$.",
+					"$x$ est un nombre entier : on peut acheter au plus $\\textcolor{{{color:primary.0}}}{{{eval:floor(B/p)}}}$ places."
+				]
+			},
+			"hint": "Écris une inéquation avec le nombre cherché $x$, résous-la, puis cherche le nombre **entier** qui répond à la question."
+		},
+		{
+			"statement": "Un ascenseur peut transporter ${{C}}$ kg au plus. Chaque personne pèse ${{m}}$ kg en moyenne. Combien de personnes peut-il transporter au plus ?\n\n$?$ personnes",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "10..18"
+				},
+				{
+					"name": "C",
+					"expression": "eval:50*j"
+				},
+				{
+					"name": "m",
+					"expression": "65|72|78|85|95"
+				},
+				{
+					"name": "r",
+					"expression": "eval:mod(C,m)"
+				}
+			],
+			"conditions": ["20*r > m", "20*r < 19*m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(C/m)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(C/m)+1}}",
+							"message": "Avec ce nombre, on dépasse la limite : prends le plus grand entier qui la respecte.",
+							"label": "Arrondi au-dessus"
+						},
+						{
+							"answer": "{{eval:round(10*C/m)/10;d}}",
+							"message": "La réponse est un nombre entier : arrondis dans le sens qu'impose la question.",
+							"label": "Quotient décimal"
+						},
+						{
+							"answer": "{{eval:C-m}}",
+							"message": "Tu as soustrait : la masse de chaque personne compte, il faut diviser.",
+							"label": "Différence"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre de personnes : ${{m}}x\\leqslant {{C}}$.",
+					"$x\\leqslant \\dfrac{ {{C}} }{ {{m}} }\\approx {{eval:round(10*C/m)/10;d}}$.",
+					"$x$ est un nombre entier : au plus $\\textcolor{{{color:primary.0}}}{{{eval:floor(C/m)}}}$ personnes."
+				]
+			},
+			"hint": "Écris une inéquation avec le nombre cherché $x$, résous-la, puis cherche le nombre **entier** qui répond à la question."
+		},
+		{
+			"statement": "Léo économise ${{m}}$ € par semaine. Il veut s'acheter un vélo à ${{S}}$ €. Combien de semaines lui faut-il au moins ?\n\n$?$ semaines",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "6..15"
+				},
+				{
+					"name": "S",
+					"expression": "80..250"
+				},
+				{
+					"name": "r",
+					"expression": "eval:mod(S,m)"
+				}
+			],
+			"conditions": ["20*r > m", "20*r < 19*m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ceil(S/m)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(S/m)}}",
+							"message": "Avec ce nombre, on n'atteint pas encore le montant : prends le plus petit entier qui suffit.",
+							"label": "Arrondi au-dessous"
+						},
+						{
+							"answer": "{{eval:round(10*S/m)/10;d}}",
+							"message": "La réponse est un nombre entier : arrondis dans le sens qu'impose la question.",
+							"label": "Quotient décimal"
+						},
+						{
+							"answer": "{{eval:S-m}}",
+							"message": "Tu as soustrait : on économise la somme chaque semaine, il faut diviser.",
+							"label": "Différence"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x$ le nombre de semaines : ${{m}}x\\geqslant {{S}}$.",
+					"$x\\geqslant \\dfrac{ {{S}} }{ {{m}} }\\approx {{eval:round(10*S/m)/10;d}}$.",
+					"$x$ est un nombre entier : il faut au moins $\\textcolor{{{color:primary.0}}}{{{eval:ceil(S/m)}}}$ semaines."
+				]
+			},
+			"hint": "Écris une inéquation avec le nombre cherché $x$, résous-la, puis cherche le nombre **entier** qui répond à la question."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"B": "60",
+				"r": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : arrondi au-dessus",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"B": "60",
+				"r": "4"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce nombre, on dépasse la limite : prends le plus grand entier qui la respecte."
+			}
+		},
+		{
+			"description": "v0 : quotient décimal",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"B": "60",
+				"r": "4"
+			},
+			"answers": ["8{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réponse est un nombre entier : arrondis dans le sens qu'impose la question."
+			}
+		},
+		{
+			"description": "v0 : différence",
+			"variationIndex": 0,
+			"variables": {
+				"p": "7",
+				"B": "60",
+				"r": "4"
+			},
+			"answers": ["53"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : le prix est payé une fois par place, il faut diviser."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "13",
+				"C": "650",
+				"m": "78",
+				"r": "26"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : arrondi au-dessus",
+			"variationIndex": 1,
+			"variables": {
+				"j": "13",
+				"C": "650",
+				"m": "78",
+				"r": "26"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce nombre, on dépasse la limite : prends le plus grand entier qui la respecte."
+			}
+		},
+		{
+			"description": "v1 : quotient décimal",
+			"variationIndex": 1,
+			"variables": {
+				"j": "13",
+				"C": "650",
+				"m": "78",
+				"r": "26"
+			},
+			"answers": ["8{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réponse est un nombre entier : arrondis dans le sens qu'impose la question."
+			}
+		},
+		{
+			"description": "v1 : différence",
+			"variationIndex": 1,
+			"variables": {
+				"j": "13",
+				"C": "650",
+				"m": "78",
+				"r": "26"
+			},
+			"answers": ["572"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : la masse de chaque personne compte, il faut diviser."
+			}
+		},
+		{
+			"description": "v2 : juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "12",
+				"S": "150",
+				"r": "6"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : arrondi au-dessous",
+			"variationIndex": 2,
+			"variables": {
+				"m": "12",
+				"S": "150",
+				"r": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce nombre, on n'atteint pas encore le montant : prends le plus petit entier qui suffit."
+			}
+		},
+		{
+			"description": "v2 : quotient décimal",
+			"variationIndex": 2,
+			"variables": {
+				"m": "12",
+				"S": "150",
+				"r": "6"
+			},
+			"answers": ["12{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réponse est un nombre entier : arrondis dans le sens qu'impose la question."
+			}
+		},
+		{
+			"description": "v2 : différence",
+			"variationIndex": 2,
+			"variables": {
+				"m": "12",
+				"S": "150",
+				"r": "6"
+			},
+			"answers": ["138"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : on économise la somme chaque semaine, il faut diviser."
+			}
+		}
+	]
+}

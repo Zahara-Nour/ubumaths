@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré > ax + b < c",
+		"point": "3-014"
+	},
+	"title": "Cours : l'inéquation ax ⩾ b",
+	"description": "Carte de cours : solution d'une inéquation, infinité de solutions, diviser par un positif (sens gardé) ou un négatif (sens changé), crochets sur la droite graduée",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment résoudre une inéquation comme $3x\\geqslant 12$ ou $-2x<6$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **solution** est un nombre qui rend l'inégalité vraie. En général, une inéquation a une **infinité** de solutions.",
+					"On divise les deux membres par le coefficient de $x$ : par un nombre **positif**, le sens de l'inégalité **ne change pas** ; par un nombre **négatif**, il **change**.",
+					"$3x\\geqslant 12 \\iff x\\geqslant 4$. $\\quad -2x<6 \\iff x>-3$.",
+					"Sur une droite graduée : la borne est **comprise** avec $\\geqslant$ ou $\\leqslant$ (crochet tourné vers les solutions), **exclue** avec $>$ ou $<$ (crochet tourné vers l'extérieur)."
+				]
+			},
+			"hint": "Diviser par un nombre négatif change le sens de l'inégalité."
+		}
+	],
+	"testSpecs": []
+}
