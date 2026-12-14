@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > boîte à moustaches",
+		"point": "3-030"
+	},
+	"title": "Cours : la boîte à moustaches (carte)",
+	"description": "Carte de cours : les cinq valeurs de la boîte à moustaches, un quart des valeurs par partie, étendue et écart interquartile, sur un exemple dessiné",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que représente une **boîte à moustaches** ? Que lit-on dessus ?\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\nNotes = 3 ; 8 ; 11 ; 14 ; 19\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Elle résume une série par **cinq valeurs**, placées sur un axe gradué : le minimum, $Q_1$, la médiane, $Q_3$ et le maximum.",
+					"La **boîte** va de $Q_1$ à $Q_3$, avec un trait à la médiane ; les **moustaches** vont jusqu'au minimum et au maximum.",
+					"Chacune des quatre parties contient **environ un quart** des valeurs, qu'elle soit longue ou courte.",
+					"**Étendue** = maximum − minimum ; **écart interquartile** = $Q_3-Q_1$.",
+					"Ici : minimum $3$, $Q_1=8$, médiane $11$, $Q_3=14$, maximum $19$ ; étendue $16$, écart interquartile $6$."
+				]
+			},
+			"hint": "De gauche à droite : minimum, $Q_1$, médiane, $Q_3$, maximum."
+		}
+	],
+	"testSpecs": []
+}
