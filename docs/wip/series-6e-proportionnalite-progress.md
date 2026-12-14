@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR du lot ouverte._
+_Mis à jour le 2026-12-14, après #4067._
 
-- **État** : 18 brouillons créés en prod par David ; migration de rangement, fichier des séries (19 séries, 100
-  questions) et lot d'erreurs prévues sur la branche, PR ouverte · **Prochaine action** : merge, puis `db:migrate`
-  (David), relecture des brouillons, publication, écriture des séries · **En attente de David** :
-  `update-published-questions --lot proportionnalite-erreurs-6 --publier` ; après le merge, `db:migrate` ·
-  **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
-  `../ubumaths-wt-series-6e-proportionnalite`, `feat/series-6e-proportionnalite`.
+- **État** : PR #4067 mergée (lot, erreurs prévues, migration de rangement, fichier des séries) ; erreurs prévues des
+  9 modèles publiées par David · **Prochaine action** : `db:migrate`, vérifier le rangement, relecture des 18
+  brouillons dans `/dev/modeles`, publication (`publier-lot`), écriture des séries (`creer-series-chapitre --publier`)
+  · **En attente de David** : `db:migrate` — 3 migrations en attente : la nôtre `20261214114035` et deux du chantier 2de
+  équations (`20261214113816`, `20261214113828`), toutes mergées · **Pièges en cours** : 0 chapitre de classe lié ·
+  **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ---
 
@@ -249,6 +249,14 @@ modèles — « 11 modèles » dans la phase 0 était une erreur de compte, la l
 - Fichier des séries `scripts/series/chapitres/6-proportionnalite.json` (générateur
   `series-6e-proportionnalite-fichier.py`) : 19 séries, 100 questions ; simulation : 29 refus, tous « pas publié »
   (les 18 neufs, 11 fois de plus dans les bilans).
+
+## Après le merge (2026-12-14)
+
+- PR #4067 mergée (`pr:merger`, après une fusion de `main` : conflit dans le commentaire d'usage de
+  `update-published-questions.ts`, les deux lots gardés). Worktree et branche retirés.
+- `update-published-questions --lot proportionnalite-erreurs-6 --publier` lancé par David (depuis le worktree) : 9
+  modifiés ; vérifié en prod : toujours publiés, specs 12/19/12/23/16/20/25/12/26.
+- `migration list --linked` : 3 en attente, la nôtre et deux de la 2de (équations), toutes sur `main`.
 
 ## Journal
 
