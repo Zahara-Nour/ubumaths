@@ -39,7 +39,7 @@
  *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3, angles-erreurs-6,
  *          binomiale-erreurs-tspe, series-2de-equations, fonctions-lineaires-erreurs-3,
  *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp,
- *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3
+ *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3, integration-erreurs-tcomp
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -337,6 +337,32 @@ const FRACTIONS_ERREURS_6: readonly string[] = [
 
 /** Chantier `series-6e-proportionnalite` : erreurs prévues ajoutées aux modèles publiés repris dans les
  *  séries du chapitre « la proportionnalité » (6e) ; rien d'autre ne change */
+/** Erreurs prévues de 21 modèles publiés des séries de l'Intégration (Tle comp.)
+ *  (chantier series-tcomp-integration, phase 0 validée par David le 2026-12-14) */
+const INTEGRATION_ERREURS_TCOMP: readonly string[] = [
+	'0b85dc50-b2e6-4343-a81b-98b27752743f', // T_SPE,T_COMP « Démontrer que la fonction intégrale d'une fonction positive croissante est une primitive »
+	'164edf6b-d68c-4a19-8f81-1a0d596496a4', // T_SPE,T_COMP « Aire entre deux courbes »
+	'298e2335-130a-4121-ab16-51c800b2edb0', // T_SPE,T_COMP « Interpréter une valeur moyenne en contexte : vitesse moyenne »
+	'3b396d9c-5e35-42dd-8c21-f63323418f37', // T_SPE,T_COMP « Relation de Chasles pour les intégrales »
+	'4625cdec-00da-44bf-86ca-f73bc18ef073', // T_SPE,T_COMP « Méthode des trapèzes en Python »
+	'4cf87b77-b2f9-4681-b98c-f7a7448a277a', // T_SPE,T_COMP « Méthode de Monte-Carlo pour une intégrale en Python »
+	'5e702745-c4ba-4d75-9188-902ac7373531', // T_SPE,T_COMP « Fonction x ↦ ∫ₐˣ f(t) dt : sens de variation et valeur en a »
+	'6ed907d7-03b3-43b2-b737-37bf7c633f16', // T_SPE,T_COMP « Intégrale d'une fonction positive : aire d'une figure simple »
+	'72ac333e-4d40-44d3-bd27-25e8fd775729', // 5 « Calcul de l'aire d'un triangle quelconque. »
+	'76843d15-31fa-42a3-9da3-8ee1490d6018', // T_SPE,T_COMP « Valeur moyenne d'une fonction sur un intervalle »
+	'7a0b795c-b802-44c2-b06c-e3631610908c', // T_SPE,T_COMP « Encadrer une valeur moyenne »
+	'822d0318-0c4d-4e60-9c4d-1082302e09f3', // T_SPE,T_COMP « Méthode des rectangles : calculer la somme pour n petit »
+	'95ee8348-8d34-4cf4-a798-544ee0622aa7', // T_SPE,T_COMP « Dérivée de x ↦ ∫ₐˣ f(t) dt »
+	'a32e6d38-6472-41fe-8499-cb4a85a9b718', // T_SPE,T_COMP « Intégrale d'une fonction de signe quelconque : aire algébrique »
+	'b52c53d8-df28-48a3-b494-56fb1cd72009', // T_SPE,T_COMP « Calculer une intégrale à l'aide d'une primitive »
+	'dc220b3b-f555-44ba-8425-fcf24f7db10f', // 5 « Aire d'une figure composée : ajouter »
+	'dd0ee69a-2203-47a3-b2b8-af70a77281d3', // T_SPE,T_COMP « Encadrer une intégrale »
+	'e05ecec7-216a-4ab6-89ea-5fd8f09ff731', // 1_SPE « Aire sous la parabole par Monte-Carlo »
+	'e206964d-c612-43df-a086-33b6180bd14b', // 5 « Aire d'une figure composée : retrancher »
+	'f26151ff-9b70-414b-9c92-b53a1839bd79', // T_SPE,T_COMP « Interpréter une intégrale en contexte »
+	'f3ae46e9-f305-429e-b9e9-f33d0062b7f0' // 5 « Calcul de l'aire d'un triangle rectangle. »
+];
+
 const EQUA_DIFF_ERREURS_TCOMP: readonly string[] = [
 	'0cbbbe91-9898-4c47-bc12-85766ed3de9e', // T_SPE,T_COMP « Primitive de la forme 2uu′ »,
 	'11eac96b-ee1d-4a42-ac8f-1dfc48e0e7a6', // T_SPE,T_COMP « Coefficient d'une primitive de la forme u′/u »,
@@ -938,6 +964,10 @@ const LOTS: Record<string, Lot> = {
 	'equa-diff-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-equa-diff-erreurs',
 		cibles: EQUA_DIFF_ERREURS_TCOMP
+	},
+	'integration-erreurs-tcomp': {
+		dossier: 'scripts/questions/tcomp-series-integration-erreurs',
+		cibles: INTEGRATION_ERREURS_TCOMP
 	},
 	'series-2de-arithmetique': {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',
