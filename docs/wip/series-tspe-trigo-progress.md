@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition proposés._
+_Mis à jour le 2026-12-14, phase 0 du lot proposée._
 
-- **État** : découpage et composition proposés sur une seule page (validations 1 et 2) · **Prochaine action** : la
-  réponse de David, puis la phase 0 du lot (14 neufs + erreurs prévues de 20 publiés) · **En attente de David** :
-  la page https://claude.ai/artifact/PNKASoD3cbT34N6njwck4A et les 4 questions ci-dessous · **Pièges en cours** :
-  aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage et composition validés (« oui ») ; phase 0 du lot proposée · **Prochaine action** : la
+  réponse de David, puis worktree `../ubumaths-wt-series-tspe-trigo` et générateur du lot · **En attente de David** :
+  la phase 0 ci-dessous · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -71,3 +70,44 @@ https://claude.ai/artifact/PNKASoD3cbT34N6njwck4A (capacité `db`).
 3. Préparation : `niveauxPreparation: ["1_SPE"]`, deux séries ? Recommandation : oui.
 4. Erreurs prévues : compléter les 20 modèles publiés repris qui n'en ont pas (16 de Tle spé, 4 de 1re spé de la
    Préparation), tangente comprise ? Recommandation : oui.
+
+### Réponse de David (2026-12-14)
+
+« oui » : découpage et composition validés, aucune case « À revoir » sur la page (`verdicts` vide). Les quatre
+questions appelaient oui ou non : oui aux quatre (`42f091c1` en « Équations · Applications » ; « Parité et
+périodicité · Applications » entière, 11 questions ; deux séries de Préparation, `niveauxPreparation: ["1_SPE"]` ;
+erreurs prévues des 20 publiés complétées, tangente comprise).
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-14)
+
+Tous `T_SPE`, rangés par une migration sous le nœud de leur groupe, tagués d'**un** point. Titres vérifiés en prod :
+aucun n'existe. Cartes, vrai ou faux, choix et étapes écrits par l'auteur : **pas d'erreur prévue** (le générateur la
+refuse) ; le piège de chaque option va dans la correction. Cases à écrire : **3 erreurs prévues par case**, de vraies
+erreurs d'élèves, chacune vérifiée par script sur les tirages (jamais égale à la bonne réponse).
+
+| #   | Titre                                                                    | Ce qu'il demande                                                                                                                                                                                                                             | Forme           | Nœud                       | Point    | Erreurs prévues                                                                                                                                                                            |
+| --- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| N1  | Carte : les fonctions sinus et cosinus                                   | cos x et sin x, abscisse et ordonnée du point M du cercle associé à x ; valeurs entre −1 et 1 ; les deux courbes sur [−2π ; 2π] et leurs points remarquables                                                                                 | carte           | Fonctions trigonométriques | TSPE-453 | —                                                                                                                                                                                          |
+| N2  | Cours : vrai ou faux sur les fonctions sinus et cosinus                  | 4 variations (−1 ⩽ sin x ⩽ 1 ; la courbe de cos passe par l'origine ; sin x ordonnée du point du cercle ; sinus atteint son maximum en un seul réel)                                                                                         | vrai/faux       | Fonctions trigonométriques | TSPE-599 | —                                                                                                                                                                                          |
+| N3  | Carte : parité et périodicité de sinus et cosinus                        | cos paire, sin impaire, 2π-périodiques ; symétries de la courbe (axe des ordonnées, origine), translation de vecteur 2πi⃗                                                                                                                    | carte           | parité et périodicité      | TSPE-597 | —                                                                                                                                                                                          |
+| N4  | Cours : vrai ou faux sur la parité et la périodicité de sinus et cosinus | 4 variations (cos(−x) = −cos x ; courbe de sin symétrique par rapport à l'origine ; cos(x + π) = cos x ; tracer sur un intervalle de longueur 2π puis translater)                                                                            | vrai/faux       | parité et périodicité      | TSPE-456 | —                                                                                                                                                                                          |
+| N5  | Méthode : parité ou périodicité, quelle démarche ?                       | 4 variations (paire → calculer f(−x), trouver f(x) ; impaire → trouver −f(x) ; T-périodique → calculer f(x + T) ; paire et 2π-périodique → l'étudier sur [0 ; π])                                                                            | choix simple    | parité et périodicité      | TSPE-598 | —                                                                                                                                                                                          |
+| N6  | Carte : dérivées et variations de sinus et cosinus                       | sin′ = cos, cos′ = −sin ; dérivées de cos(ax + b) et sin(ax + b) ; tableaux de variations sur [−π ; π]                                                                                                                                       | carte           | dérivées et variations     | TSPE-454 | —                                                                                                                                                                                          |
+| N7  | Cours : vrai ou faux sur les dérivées et variations de sinus et cosinus  | 4 variations (cos′ = sin ; sin croissante sur [−π/2 ; π/2] ; cos décroissante sur [0 ; π] ; (sin(2x))′ = cos(2x))                                                                                                                            | vrai/faux       | dérivées et variations     | TSPE-600 | —                                                                                                                                                                                          |
+| N8  | Méthode : étudier une fonction trigonométrique, quelle démarche ?        | 4 variations (dériver cos(3x + 1) ; dériver x sin x ; signe de 1 − 2cos x sur [0 ; π] → résoudre cos x < 1/2 sur le cercle ; maximum → tableau de variations à partir du signe de f′)                                                        | choix simple    | dérivées et variations     | TSPE-459 | —                                                                                                                                                                                          |
+| N9  | Carte : équations et inéquations trigonométriques                        | cos x = cos α ⇔ x = α ou −α sur ]−π ; π] ; sin x = sin α ⇔ x = α ou π − α ; + 2kπ dans ℝ ; aucune solution si a > 1 ou a < −1 ; lecture sur le cercle, inéquation = arc                                                                      | carte           | équations                  | TSPE-457 | —                                                                                                                                                                                          |
+| N10 | Cours : vrai ou faux sur les équations cos x = a et sin x = a            | 4 variations (cos x = 2 sans solution ; cos x = 1/2 a une seule solution sur ]−π ; π] ; α solution ⇒ −α solution ; sin x = 0 a deux solutions dans ℝ)                                                                                        | vrai/faux       | équations                  | TSPE-457 | —                                                                                                                                                                                          |
+| N11 | Méthode : résoudre cos x = a ou sin x = a sur le cercle                  | Ranger les étapes, 2 variations (cos x = −1/2 sur ]−π ; π] ; sin x = √2/2 sur [0 ; 2π[)                                                                                                                                                      | étapes à ranger | équations                  | TSPE-457 | —                                                                                                                                                                                          |
+| N12 | Méthode : résoudre une inéquation trigonométrique sur le cercle          | Ranger les étapes, 2 variations (cos x ⩽ 1/2 sur [−π ; π] ; sin x > −√3/2 sur [−π ; π])                                                                                                                                                      | étapes à ranger | inéquations                | TSPE-458 | —                                                                                                                                                                                          |
+| N13 | Problème : trapèze d'aire maximale dans un demi-cercle                   | Trapèze inscrit dans un demi-cercle de rayon 1, angle θ ∈ [0 ; π/2], A(θ) = (1 + cos θ) sin θ, A′(θ) = 2cos²θ + cos θ − 1 donnée ; cases : factorisation de A′(θ), θ du maximum, aire maximale                                               | cases           | dérivées et variations     | TSPE-459 | factorisation : (2cos θ + 1)(cos θ − 1), (2cos θ − 1)(cos θ − 1), (cos θ − 1/2)(cos θ + 1) ; θ : π/6, π/4, π/2 ; aire : 3√3/2, √3/2, (2 + √3)/4                                            |
+| N14 | Problème : modéliser un phénomène périodique                             | 3 variations (marée h(t) = a − b cos(πt/6) ; grande roue h(t) = a − b cos(πt/10) ; température T(t) = c − d cos(πt/12)) ; cases : période, valeur maximale, premier instant du maximum, instants où la grandeur vaut a + b/2 sur une période | cases           | dérivées et variations     | TSPE-459 | période : la moitié, π/6 (le coefficient), 2π ; maximum : a − b, b, a ; instant : 0, le quart de période, la période ; instants : ceux de cos = 1/2, un seul des deux, l'opposé du premier |
+
+**Erreurs prévues des 20 modèles publiés** (liste de l'inventaire, variations retenues seulement) : export de prod
+(`export-question-templates.ts`), 1 à 3 erreurs par case ajoutées, parcourues sur les tirages par script ; deux agents
+`pedagogy-expert` (partie 1 et partie 2 avec la Préparation, ids disjoints) ; puis un script vérifie que seuls
+`expectedErrors` et les specs ont changé ; simulation d'`update-published-questions`, puis **David lance
+`--publier`**. Une case où aucune erreur d'élève ne se prévoit (ou où toute candidate coïncide avec la réponse sur un
+tirage) garde l'avertissement, avec sa raison ici.
+
+Ensuite : brouillons créés en prod par David (`create-questions --publier`, chemin absolu du worktree), migration de
+rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&statut=draft`, publication par David.
