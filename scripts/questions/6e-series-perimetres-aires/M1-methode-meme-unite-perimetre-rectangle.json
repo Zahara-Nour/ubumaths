@@ -1,0 +1,91 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres",
+		"point": "6-199"
+	},
+	"title": "Méthode : la même unité avant le périmètre d'un rectangle",
+	"description": "Choix de la démarche : écrire les longueurs dans la même unité avant le périmètre (longueurs tirées ; pièges : ajouter, multiplier, garder deux unités)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un rectangle mesure ${{a}}~\\unit{m}$ sur ${{b}}~\\unit{cm}$. Avant de calculer son périmètre, que faut-il faire ?\n\n```choix\n- Écrire les deux longueurs dans la même unité\n- Ajouter directement ${{a}}$ et ${{b}}$\n- Multiplier ${{a}}$ par ${{b}}$\n- Garder ${{a}}~\\unit{m}$ et ${{b}}~\\unit{cm}$ tels quels dans le même calcul\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "15..95"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne peut additionner que des longueurs écrites dans la $\\textcolor{{{color:primary.0}}}{\\text{même unité}}$ : ici ${{a}}~\\unit{m} = {{eval:100*a}}~\\unit{cm}$, puis $P = 2 \\times ({{eval:100*a}} + {{b}})$ en $\\unit{cm}$.",
+					"Ajouter ${{a}}$ et ${{b}}$, c'est ajouter des mètres et des centimètres : le résultat ne veut rien dire. Multiplier les longueurs donne une aire, pas un périmètre. Et un calcul ne peut pas garder deux unités différentes."
+				]
+			},
+			"hint": "Peut-on ajouter des mètres et des centimètres sans rien changer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "même unité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter a et b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a × b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux unités",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

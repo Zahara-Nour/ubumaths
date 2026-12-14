@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires",
+		"point": "6-200"
+	},
+	"title": "Cours : l'aire du carré et du rectangle",
+	"description": "Carte de cours : aire du carré c × c, du rectangle L × l ; même unité ; cm × cm donne des cm²",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on l'aire d'un carré ? D'un rectangle ? Dans quelle unité ?\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 5.5\ngrille: 1\ndescription: Un quadrillage de carreaux de 1 cm. Un rectangle de 5 cm de longueur et 3 cm de largeur couvre 15 carreaux ; un carré de 3 cm de côté couvre 9 carreaux.\n---\nr1 = point(1, 1, visible=faux)\nr2 = point(6, 1, visible=faux)\nr3 = point(6, 4, visible=faux)\nr4 = point(1, 4, visible=faux)\npolygone(r1, r2, r3, r4, couleur=\"bleu\", remplissage=\"bleu\")\ntexte(3.5, 4.6, \"5 cm\")\ntexte(6.9, 2.5, \"3 cm\")\nc1 = point(8, 1, visible=faux)\nc2 = point(11, 1, visible=faux)\nc3 = point(11, 4, visible=faux)\nc4 = point(8, 4, visible=faux)\npolygone(c1, c2, c3, c4, couleur=\"rouge\", remplissage=\"rouge\")\ntexte(9.5, 4.6, \"3 cm\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Aire d'un **carré** de côté $c$ : $\\mathcal{A}=\\textcolor{{{color:primary.0}}}{c\\times c}$.",
+					"Aire d'un **rectangle** de longueur $L$ et de largeur $\\ell$ : $\\mathcal{A}=\\textcolor{{{color:primary.0}}}{L\\times \\ell}$.",
+					"Les deux longueurs doivent être dans la **même unité**. Des $\\unit{cm}$ multipliés par des $\\unit{cm}$ donnent des $\\unit{cm^2}$.",
+					"Ici : $5\\times3=15$, le rectangle a une aire de $15~\\unit{cm^2}$ (il couvre $15$ carreaux) ; $3\\times3=9$, le carré a une aire de $9~\\unit{cm^2}$."
+				]
+			},
+			"hint": "Compte les carreaux du rectangle rangée par rangée : combien de rangées, combien dans chacune ?"
+		}
+	],
+	"testSpecs": []
+}
