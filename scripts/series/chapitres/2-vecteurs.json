@@ -6,8 +6,10 @@
 	"grade": "2",
 	"niveauxAcceptes": ["3"],
 	"niveauxPreparation": ["3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "d258d7bf-000f-4062-8df4-a00b17218382",
 			"title": "2nde · Égalité de vecteurs et milieu · Cours",
 			"series_type": "course",
 			"notion": "égalité de vecteurs",
@@ -44,6 +46,7 @@
 			]
 		},
 		{
+			"id": "04d8d7f8-5e0e-49f2-8856-52e43a8b16d3",
 			"title": "2nde · Égalité de vecteurs et milieu · Applications",
 			"series_type": "applications",
 			"notion": "égalité de vecteurs",
@@ -74,6 +77,7 @@
 			]
 		},
 		{
+			"id": "71162264-ed61-44e9-bd64-786d196e259b",
 			"title": "2nde · Somme de vecteurs · Cours",
 			"series_type": "course",
 			"notion": "somme et relation de Chasles",
@@ -97,6 +101,7 @@
 			]
 		},
 		{
+			"id": "2dc14920-6d5f-402c-aa75-3716779756bb",
 			"title": "2nde · Somme de vecteurs · Applications",
 			"series_type": "applications",
 			"notion": "somme et relation de Chasles",
@@ -120,6 +125,7 @@
 			]
 		},
 		{
+			"id": "0221f1ac-c26d-4fb4-9dac-dd2935deb4b1",
 			"title": "2nde · Produit par un réel et colinéarité · Cours",
 			"series_type": "course",
 			"notion": "Vecteurs",
@@ -150,6 +156,7 @@
 			]
 		},
 		{
+			"id": "718362c6-8c72-4a7e-bec1-56f0743685f1",
 			"title": "2nde · Produit par un réel et colinéarité · Applications",
 			"series_type": "applications",
 			"notion": "Vecteurs",
@@ -180,6 +187,7 @@
 			]
 		},
 		{
+			"id": "8ab05f25-9e67-4ce1-984d-0bdb9ad93820",
 			"title": "2nde · Vecteurs et opérations · Bilan",
 			"series_type": "review",
 			"notion": "Vecteurs",
@@ -263,6 +271,7 @@
 			]
 		},
 		{
+			"id": "c2412c34-cb60-49e6-8202-d6d460e99a7a",
 			"title": "2nde · Vecteurs et opérations · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Vecteurs",
@@ -287,6 +296,7 @@
 			]
 		},
 		{
+			"id": "2de4e343-0f5e-4e64-98ba-6b43d5f12388",
 			"title": "2nde · Base et coordonnées d'un vecteur · Cours",
 			"series_type": "course",
 			"notion": "coordonnées",
@@ -316,6 +326,7 @@
 			]
 		},
 		{
+			"id": "7eaed66c-f541-40c3-81c0-e31baea2bdf5",
 			"title": "2nde · Base et coordonnées d'un vecteur · Applications",
 			"series_type": "applications",
 			"notion": "coordonnées",
@@ -345,6 +356,7 @@
 			]
 		},
 		{
+			"id": "6f86f7ff-f4ec-471f-be0e-79ea1136ff08",
 			"title": "2nde · Calculer avec des coordonnées · Cours",
 			"series_type": "course",
 			"notion": "Vecteurs",
@@ -368,6 +380,7 @@
 			]
 		},
 		{
+			"id": "60717a9a-4e77-4a87-a783-98760b0edc17",
 			"title": "2nde · Calculer avec des coordonnées · Méthodes",
 			"series_type": "methods",
 			"notion": "Vecteurs",
@@ -385,6 +398,7 @@
 			]
 		},
 		{
+			"id": "9c6f7738-9d3b-4c84-abea-62cb550bb78f",
 			"title": "2nde · Calculer avec des coordonnées · Applications",
 			"series_type": "applications",
 			"notion": "Vecteurs",
@@ -420,6 +434,7 @@
 			]
 		},
 		{
+			"id": "7a94439d-30ad-473d-a3c1-e4c04a7871a8",
 			"title": "2nde · Distance et milieu · Cours",
 			"series_type": "course",
 			"notion": "milieu et distance",
@@ -443,6 +458,7 @@
 			]
 		},
 		{
+			"id": "c506ccfe-b480-4264-81e2-4aff550dc868",
 			"title": "2nde · Distance et milieu · Applications",
 			"series_type": "applications",
 			"notion": "milieu et distance",
@@ -474,6 +490,7 @@
 			]
 		},
 		{
+			"id": "9f230534-1ac1-4dc2-a8af-8267868946bd",
 			"title": "2nde · Distance et milieu · Problèmes",
 			"series_type": "problems",
 			"notion": "milieu et distance",
@@ -492,6 +509,7 @@
 			]
 		},
 		{
+			"id": "6bac3c8d-73af-4165-b357-1d704c5ef785",
 			"title": "2nde · Déterminant et colinéarité · Cours",
 			"series_type": "course",
 			"notion": "colinéarité",
@@ -515,6 +533,7 @@
 			]
 		},
 		{
+			"id": "38776868-37e5-47f5-a613-88d498cb1090",
 			"title": "2nde · Déterminant et colinéarité · Applications",
 			"series_type": "applications",
 			"notion": "colinéarité",
@@ -550,6 +569,7 @@
 			]
 		},
 		{
+			"id": "cb0fd190-c017-4de4-a294-8d93a148d158",
 			"title": "2nde · Déterminant et colinéarité · Démonstrations",
 			"series_type": "proofs",
 			"notion": "colinéarité",
@@ -573,6 +593,7 @@
 			]
 		},
 		{
+			"id": "0293e602-5a6b-41cf-b300-c9c21214aa04",
 			"title": "2nde · Problèmes de géométrie · Méthodes",
 			"series_type": "methods",
 			"notion": "Vecteurs",
@@ -590,6 +611,7 @@
 			]
 		},
 		{
+			"id": "4f9da570-0fc4-47eb-babd-af0a516b3854",
 			"title": "2nde · Problèmes de géométrie · Problèmes",
 			"series_type": "problems",
 			"notion": "Vecteurs",
@@ -620,6 +642,7 @@
 			]
 		},
 		{
+			"id": "80c07094-8532-47fa-b05d-e840450a9353",
 			"title": "2nde · Vecteurs dans un repère · Bilan",
 			"series_type": "review",
 			"notion": "Géométrie",
@@ -765,6 +788,7 @@
 			]
 		},
 		{
+			"id": "6fb80949-0b08-44cf-b5a8-f96f94b0bb4f",
 			"title": "2nde · Vecteurs dans un repère · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Géométrie",
@@ -801,6 +825,7 @@
 			]
 		},
 		{
+			"id": "1ec5f165-a4b5-41fe-b984-77555f041e54",
 			"title": "2nde · Préparation · Vecteurs et translations (3e)",
 			"section": "Préparation",
 			"items": [
