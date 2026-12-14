@@ -5,8 +5,10 @@
 	},
 	"grade": "T_SPE",
 	"niveauxPreparation": ["1_SPE", "2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "743ea794-5819-434d-a8b2-c41dc1b45227",
 			"title": "Term Spé · Représentation paramétrique d'une droite · Cours",
 			"series_type": "course",
 			"notion": "représentation paramétrique",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "ea52cb36-d000-4699-9b62-5fcac96aa5a0",
 			"title": "Term Spé · Représentation paramétrique d'une droite · Méthodes",
 			"series_type": "methods",
 			"notion": "représentation paramétrique",
@@ -47,6 +50,7 @@
 			]
 		},
 		{
+			"id": "81122c46-e27a-4348-b2e9-f0fc8b0a4d32",
 			"title": "Term Spé · Représentation paramétrique d'une droite · Applications",
 			"series_type": "applications",
 			"notion": "représentation paramétrique",
@@ -70,6 +74,7 @@
 			]
 		},
 		{
+			"id": "e9ce16aa-668d-41e3-ad8c-dab0a559d916",
 			"title": "Term Spé · Équation cartésienne d'un plan · Cours",
 			"series_type": "course",
 			"notion": "vecteur normal et équation cartésienne",
@@ -100,6 +105,7 @@
 			]
 		},
 		{
+			"id": "1383eaa9-a466-419a-84a6-6e1a5470ffdb",
 			"title": "Term Spé · Équation cartésienne d'un plan · Méthodes",
 			"series_type": "methods",
 			"notion": "vecteur normal et équation cartésienne",
@@ -117,6 +123,7 @@
 			]
 		},
 		{
+			"id": "a155eff1-dd62-452a-a061-fb0e49545ee0",
 			"title": "Term Spé · Équation cartésienne d'un plan · Applications",
 			"series_type": "applications",
 			"notion": "vecteur normal et équation cartésienne",
@@ -154,6 +161,7 @@
 			]
 		},
 		{
+			"id": "4d03e4ab-c705-4ed1-b75c-7dc1e4c9a9dc",
 			"title": "Term Spé · Équation cartésienne d'un plan · Démonstrations",
 			"series_type": "proofs",
 			"notion": "vecteur normal et équation cartésienne",
@@ -171,6 +179,7 @@
 			]
 		},
 		{
+			"id": "e8426212-51d1-4cee-9517-fa94073d3f8b",
 			"title": "Term Spé · Représenter droites et plans · Bilan",
 			"series_type": "review",
 			"notion": "Géométrie",
@@ -243,6 +252,7 @@
 			]
 		},
 		{
+			"id": "fa2c19dd-1447-472e-bf9b-da32e067fd12",
 			"title": "Term Spé · Représenter droites et plans · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Orthogonalité et distances dans l'espace",
@@ -287,6 +297,7 @@
 			]
 		},
 		{
+			"id": "22e623e4-495a-45db-a214-b4279bfdcf6c",
 			"title": "Term Spé · Bases et coordonnées · Méthodes",
 			"series_type": "methods",
 			"notion": "Espace",
@@ -304,6 +315,7 @@
 			]
 		},
 		{
+			"id": "675f9dc7-7c53-4e78-9368-31d808e0b321",
 			"title": "Term Spé · Bases et coordonnées · Applications",
 			"series_type": "applications",
 			"notion": "Espace",
@@ -327,6 +339,7 @@
 			]
 		},
 		{
+			"id": "f8683e70-d83d-467d-a13d-9cd76aa14e88",
 			"title": "Term Spé · Positions relatives et intersections · Cours",
 			"series_type": "course",
 			"notion": "positions relatives et intersections",
@@ -350,6 +363,7 @@
 			]
 		},
 		{
+			"id": "9a1c9b41-fc7b-42ff-9cad-0a1214d7d3c3",
 			"title": "Term Spé · Positions relatives et intersections · Méthodes",
 			"series_type": "methods",
 			"notion": "positions relatives et intersections",
@@ -367,6 +381,7 @@
 			]
 		},
 		{
+			"id": "d48462a1-e114-4e45-8dcb-467d56c6409c",
 			"title": "Term Spé · Positions relatives et intersections · Applications",
 			"series_type": "applications",
 			"notion": "positions relatives et intersections",
@@ -402,6 +417,7 @@
 			]
 		},
 		{
+			"id": "980086bc-ec8b-458f-a97f-74a8cee67505",
 			"title": "Term Spé · Orthogonalité en repère · Applications",
 			"series_type": "applications",
 			"notion": "orthogonalité de droites et plans",
@@ -445,6 +461,7 @@
 			]
 		},
 		{
+			"id": "000cfc44-e780-4871-ad42-7de37f3f5884",
 			"title": "Term Spé · Projeté orthogonal en coordonnées · Méthodes",
 			"series_type": "methods",
 			"notion": "projeté orthogonal",
@@ -462,6 +479,7 @@
 			]
 		},
 		{
+			"id": "834dfc53-2933-4993-90ce-7db3493dae42",
 			"title": "Term Spé · Projeté orthogonal en coordonnées · Applications",
 			"series_type": "applications",
 			"notion": "projeté orthogonal",
@@ -498,6 +516,7 @@
 			]
 		},
 		{
+			"id": "fdd606e4-adcd-472f-a7dc-e301d833a92e",
 			"title": "Term Spé · Configurations dans un solide · Problèmes",
 			"series_type": "problems",
 			"notion": "Géométrie",
@@ -528,6 +547,7 @@
 			]
 		},
 		{
+			"id": "9a61b148-8046-4705-8cb1-a2a6c8ccbe26",
 			"title": "Term Spé · Systèmes et configurations dans l'espace · Bilan",
 			"series_type": "review",
 			"notion": "Géométrie",
@@ -674,6 +694,7 @@
 			]
 		},
 		{
+			"id": "c6888f21-d9fe-488e-884b-b8c1b1786094",
 			"title": "Term Spé · Systèmes et configurations dans l'espace · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Géométrie",
@@ -717,6 +738,7 @@
 			]
 		},
 		{
+			"id": "33bc4e23-4115-47d5-84b6-e2fe8c8fe4e9",
 			"title": "Term Spé · Préparation · Équations de droites dans le plan",
 			"section": "Préparation",
 			"items": [
@@ -759,6 +781,7 @@
 			]
 		},
 		{
+			"id": "6dbcd1ac-ee63-4bdc-9e4c-76d204d160a9",
 			"title": "Term Spé · Préparation · Systèmes de deux équations",
 			"section": "Préparation",
 			"items": [
