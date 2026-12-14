@@ -1,0 +1,233 @@
+{
+	"id": "2a4f9a7d-c490-4d87-bcd1-6cc51bbe5f23",
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives : notion",
+		"point": "TCOMP-247"
+	},
+	"title": "Cours : primitives, vrai ou faux",
+	"description": "Choix : définition F′ = f, F + 5 aussi primitive, deux primitives diffèrent d'une constante, une seule primitive telle que F(1) = 2",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est une fonction définie sur un intervalle $I$. Dire que $F$ est une primitive de $f$ sur $I$ signifie :\n\n```choix\n- $F$ est dérivable sur $I$ et $F'=f$\n- $f$ est dérivable sur $I$ et $f'=F$\n- $F'=f'$ sur $I$\n- $F=f+C$, pour une constante $C$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, $F$ est une primitive de $f$ sur $I$ quand $F'=f$ sur $I$.",
+					"$f'=F$ dit l'inverse : ce serait $f$ qui serait une primitive de $F$. Et $F=f+C$ confond « primitive » et « constante ajoutée »."
+				]
+			},
+			"hint": "Une primitive $F$ de $f$ vérifie $F'=f$ : dérive pour vérifier."
+		},
+		{
+			"statement": "$F$ est une primitive de $f$ sur $I$. La fonction $G$ définie sur $I$ par $G(x)=F(x)+5$ :\n\n```choix\n- est aussi une primitive de $f$ sur $I$\n- n'est pas une primitive de $f$, car $G'=f+5$\n- est une primitive de $f+5$\n- n'est une primitive de $f$ que si $F(0)=-5$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$G'(x)=F'(x)+0=f(x)$ : la dérivée d'une constante est nulle, donc $G$ est aussi une primitive de $f$.",
+					"Le piège : croire que le $+5$ se retrouve dans la dérivée. Une primitive de $f+5$ serait $F(x)+5x$."
+				]
+			},
+			"hint": "Une primitive $F$ de $f$ vérifie $F'=f$ : dérive pour vérifier."
+		},
+		{
+			"statement": "$F$ et $G$ sont deux primitives d'une même fonction $f$ sur un intervalle $I$. Alors :\n\n```choix\n- $G-F$ est constante sur $I$\n- $G=F$ sur $I$\n- $G-F=f$ sur $I$\n- $G+F$ est constante sur $I$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(G-F)'=G'-F'=f-f=0$ sur l'intervalle $I$ : $G-F$ est constante.",
+					"$G$ et $F$ ne sont pas forcément égales : $x^2$ et $x^2+1$ sont deux primitives de $2x$."
+				]
+			},
+			"hint": "Une primitive $F$ de $f$ vérifie $F'=f$ : dérive pour vérifier."
+		},
+		{
+			"statement": "$f$ est une fonction continue sur un intervalle $I$ qui contient $1$. Combien $f$ a-t-elle de primitives $F$ sur $I$ telles que $F(1)=2$ ?\n\n```choix\n- une seule\n- une infinité\n- aucune\n- deux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les primitives de $f$ sont les $F+C$, $C$ réel. La condition $F(1)+C=2$ fixe $C$ : il y en a **une seule**.",
+					"« Une infinité » est le nombre de primitives **sans** condition."
+				]
+			},
+			"hint": "Une primitive $F$ de $f$ vérifie $F'=f$ : dérive pour vérifier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "définition",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f′ = F",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : F′ = f′",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : F = f + C",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "F + 5 primitive",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : G′ = f + 5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : primitive de f + 5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : si F(0) = −5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "G − F constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : G = F",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : G − F = f",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : G + F constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "une seule",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une infinité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

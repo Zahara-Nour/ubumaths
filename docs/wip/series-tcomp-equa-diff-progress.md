@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 du lot validée, lot en cours d'écriture._
+_Mis à jour le 2026-12-14, après #4076._
 
-- **État** : phase 0 validée (« oui ») ; worktree ouvert ; 14 neufs (`docs/wip/questions/series-tcomp-equa-diff.py`) et
-  erreurs des 15 publiés (`…-erreurs-p1.py`, `…-erreurs-p2.py`, lot `equa-diff-erreurs-tcomp` ajouté à
-  `update-published-questions.ts`) en cours ; générateur du fichier des séries prêt (`…-fichier.py`) ·
-  **Prochaine action** : specs vertes, essai local, brouillons en prod par David · **En attente de David** : rien ·
-  **Pièges en cours** : modèle de chapitre sans chapitre de classe lié · **Worktree / branche** :
-  `../ubumaths-wt-series-tcomp-equa-diff`, `feat/series-tcomp-equa-diff`.
+- **État** : 14 brouillons en prod, rangés (migration `20261214172405` appliquée, nœud et point vérifiés) ·
+  **Prochaine action** : après la publication, worktree neuf `../ubumaths-wt-series-tcomp-equa-diff-fichier`, lancer
+  `docs/wip/questions/series-tcomp-equa-diff-fichier.py` (22 séries), simulation, essai local, `--publier` par David ·
+  **En attente de David** : `update-published-questions --lot equa-diff-erreurs-tcomp --publier` (depuis le dépôt
+  principal), relecture des 14 dans `/dev/modeles?noeud=T_COMP&statut=draft`, puis `publier-lot --publier` ·
+  **Pièges en cours** : modèle de chapitre sans chapitre de classe lié · **Worktree / branche** : aucun (retiré au
+  merge).
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -135,8 +136,31 @@ sinon il en reste moins, et le journal dit pourquoi.
 
 **Réponse de David (2026-12-14)** : « oui » à la phase 0 du lot.
 
+## Lot écrit (2026-12-14)
+
+- Worktree `../ubumaths-wt-series-tcomp-equa-diff`, branche `feat/series-tcomp-equa-diff` (commit `23101ec1dd`).
+- **14 neufs** : `docs/wip/questions/series-tcomp-equa-diff.py` → `scripts/questions/tcomp-series-equa-diff/`.
+  `question:specs --file` 14/14 (code 0, specs vertes, aucun avertissement) ; `create-questions` en simulation contre
+  la prod : 14 à créer, 0 refus. Essai local (copie) : 14 créés ; aperçus admin (`pnpm voir --compte admin --chrome`) :
+  0 erreur de console.
+- **Écarts avec la phase 0** (agent, à connaître) : W13 v1, « x et y échangés » égale la bonne réponse → remplacée par
+  « pente prise au point d'arrivée » ; W7 v2 (x² + kx) a ses propres erreurs (f à la place de f′, signe, f(1)) ; W14
+  Malthus (b = 0) : « C ajoutée » et « modèle affine » au lieu de b/a, limite à deux erreurs (2000 et 0) ; W14
+  perfusion notée q(t) (pas C(t)) ; W5 v1 : 2x(x² + 1) est u′u, l'option dit « 2u′u à un facteur près ».
+- **Erreurs des 15 publiés** : `…-erreurs-p1.py` (10) et `…-erreurs-p2.py` (5) → `scripts/questions/tcomp-series-equa-diff-erreurs/`,
+  instantané `…-publies/`. Seuls `expectedErrors` et les specs ajoutées changent (contrôle par script), sauf
+  `3dbc5a7b` v4 : l'erreur « Signe » déjà en prod égalait la bonne réponse quand d×a = 2c, corrigée par un `{{if}}`.
+  Simulation `update-published-questions --lot equa-diff-erreurs-tcomp` : 15 cibles, specs vertes.
+  Cases à moins de trois erreurs (une erreur de plus coïnciderait avec la bonne réponse sur certains tirages) :
+  `d0930e8c` v1, `11eac96b`, `f01270c2` v1 et v2, `3dbc5a7b` v1 et v3 (deux chacune).
+  `848e62ff` : « pente avec la nouvelle valeur » divisait par zéro (a = 2, h = 0,5) → « pente non recalculée au second
+  tour ».
+- Générateur du fichier des séries prêt : `docs/wip/questions/series-tcomp-equa-diff-fichier.py`.
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
 - 2026-12-14 : composition et questions 1 à 6 validées (« oui ») ; phase 0 du lot proposée (W1 à W14, erreurs de 15 publiés).
 - 2026-12-14 : phase 0 du lot validée ; worktree, lot confié à trois agents (neufs, erreurs p1, erreurs p2).
+- 2026-12-14 : lot écrit, specs vertes, essai local ; brouillons en prod demandés à David.
+- 2026-12-14 : #4076 mergée ; `db:migrate` lancé par David, 14 brouillons rangés (vérifié en prod).

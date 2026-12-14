@@ -1,0 +1,94 @@
+# Futurs chantiers
+
+> La liste des chantiers **décidés ou voulus par David, pas encore ouverts**. Une ligne par
+> chantier : ce qu'il faut faire, d'où il vient, où lire le détail.
+>
+> - Un chantier noté « plus tard » pendant une session s'écrit **ici**, dans la même session.
+> - Un chantier ouvert quitte la liste (son journal `docs/wip/<sujet>-progress.md` prend le relais).
+> - Liste faite le 2026-12-14 à partir des notes de Claude ; les relevés chiffrés datent du jour indiqué.
+
+## ⚠️ Important
+
+- **Citer les documents de chapitre dans le cahier de texte** (David, 2026-12-14 : « important à
+  faire »). Exemple : « Pour jeudi : relire le PDF du cours » avec un lien direct vers le PDF dans
+  « Mon travail » ; l'élève coche lui-même. Aujourd'hui les documents de chapitre (PDF, Drive) ne se
+  citent pas. À faire : les ajouter aux ressources citables (migration), leur adresse (stockage ou
+  Drive), la question d'accès (une ligne qui cite un document non publié l'ouvre-t-elle aux élèves ?),
+  le bouton « Ajouter au cahier de texte » sur le document. Modèle : PR 11 de `mon-travail`
+  (constructions, #4073). Détail : [mon-travail](../archive/wip/mon-travail-progress.md) § Clôture.
+- **Consentement parental vérifié par la base** (2026-12-10, sujet RGPD, élèves mineurs). Seul le
+  serveur (`requireConsent`) vérifie le consentement ; aucune règle de la base ne le lit, donc un élève
+  qui écrit directement à la base le contourne (prouvé pour les essais Python, étendue non mesurée).
+  Phase 0 : lister les tables écrites par un élève, puis question d'accès.
+
+## Élèves : travail et révision
+
+- **Indices et rappels du Palotin** (2026-11-11) : indices pendant une question, rappels (devoirs à
+  rendre, révisions dues). Ouvrable. Journal : [palotins](../archive/palotins-progress.md).
+- **Refaire la page de choix du Palotin** (2026-12-08) : l'élève neuf reçoit un Palotin au hasard et
+  un bandeau l'envoie choisir le sien. Contexte : `docs/systeme/buddy-palotins.md`,
+  [palotin-par-defaut](../archive/wip/palotin-par-defaut-progress.md).
+- **Révision espacée en saisie (ou en QCM)** (2026-11-21) : la séance de révision n'est qu'en carte
+  auto-évaluée, par héritage, sans décision écrite. Pour : une réussite corrigée au lieu de déclarée.
+  Contre : plus long, téléphone. Journal : [idees-format](../archive/wip/idees-format/idees-format-progress.md) § Idée 4.
+- **« Ta dernière réponse » sur la carte de révision** et **type d'erreur** deviné par le moteur
+  (2026-11-14). Journal : [erreurs-frequentes](../archive/wip/erreurs-frequentes-progress.md) § Suites.
+- **Progression de l'élève colorée sur la roue du travail libre** (2026-11-30) : quelle mesure,
+  quelles couleurs face au « vu en classe ». Journal : [travail-libre](../archive/wip/travail-libre-progress.md).
+- _Possible :_ **listes préparées du travail libre** (2026-12-01) : seulement une « Ma série » de
+  modèles choisis à la main sur une notion, si le besoin se présente. Même journal.
+- **Limite de temps sur les jeux** (2026-11-16) : aucune limite aujourd'hui. Journal :
+  [presentation-parents](../archive/wip/presentation-parents-progress.md).
+- **Outils d'organisation pour les élèves** (réflexion, 2026-11-20, rien de tranché) : 40 idées
+  classées dans [outils-organisation-idees.md](outils-organisation-idees.md).
+
+## Prof : contenus et suivi
+
+- **Création des modèles de questions par le prof** (2026-10-26) : aujourd'hui l'admin seul.
+- **Grille élève × exercice dans « Avancement » d'une distribution** (2026-12-11) : repérer
+  l'exercice où la classe se dit « à retravailler ». Phase 0 : onglet ou remplacement, téléphone.
+- **Éditeur riche : garder les couleurs de texte** (2026-11-20) : l'éditeur sait colorer mais perd
+  la couleur à l'enregistrement. Journal : [texte-colore](../archive/wip/texte-colore-progress.md).
+- **Blocs ubumark qui se trompent sans message au prof** (`erreurs-blocs`, 2026-10-25) : tableau de
+  variations, arbre de probabilités, droite, trigonométrie.
+- **LaTeX dans les étiquettes de figure** (2026-10-24) : `texte("$\sqrt{2}$")` dans un bloc figure.
+- **Blockly** (2026-11-16) : blocs imposés ; nombre maximal de blocs pour les programmes de calcul
+  (si un modèle le demande).
+- **Robot dessiné → bloc robot** (2026-11-15) : 3 modèles QCM de CP-CE1. Journal :
+  [suite-fleches](../archive/wip/suite-fleches-progress.md) (Q8).
+- **Formes de série** (2026-11-12) : saisie dans les séries de chapitre (si l'usage la demande) ;
+  retirer `with_help` / `phase_blocage`. Journal : [formes-de-serie](../archive/wip/formes-de-serie-progress.md) § Suites.
+
+## Modèles de questions et programmes
+
+- **Programmes Python à écrire** (2026-12-01) : 1re et Tle techno n'ont que des modèles « lire »
+  alors que le programme demande « écrire » ; Tle complémentaires : points 284 et 317 sans modèle
+  « écrire » ; Tle expertes : aucun modèle publié. Avant la phase 0, relire les journaux
+  `questions-1techno` / `questions-ttechno` (une décision « lire seulement » y est peut-être).
+- **Vérifier les niveaux des modèles face à leurs points du programme** (2026-11-26) : 109 modèles
+  publiés sans aucun point ; années en trop non vérifiées. À faire avec le chantier suivant.
+- **Étiquettes (tags) sur les modèles de questions** (2026-11-26) : aucun sur les ~2 700 modèles ;
+  servirait les recherches transversales (« lecture graphique »).
+- **Retirer l'arrondi du registre** (2026-12-05) : rendre la valeur pleine. Défauts vus, à inscrire
+  au registre des écarts à l'ouverture. Journal : [registre-reference](../archive/wip/registre-reference-progress.md).
+- **« Comment ? » de `.dériver (e^x)^2` ne s'ouvre pas** (2026-10-25) : étapes de même identifiant.
+
+## Royaume, social
+
+- **Le code de l'Ordre** (2026-11-17) : calcul du grade et des galons, affichage, cérémonie. Règle :
+  `docs/Chiphres/lore-pataphysique.md` § VII. À trancher : qui voit le grade, galons au plus, points
+  de l'année d'avant. Journal : [ordre-grande-passoire](../archive/wip/ordre-grande-passoire-progress.md).
+- **Messagerie privée** (2026-11-22, « délicat avec le RGPD », pas urgent) : cassée et sans lien qui
+  y mène. Question d'abord : la réparer, la réparer et l'ouvrir, ou la retirer. Écarts :
+  `docs/systeme/messagerie-et-moderation.md`.
+- **Tuteur : remplacer Groq par Mistral** (2026-11-16, reporté : pas d'API gratuite chez Mistral).
+- _Réflexion :_ **visio pour les cours particuliers** (2026-10-05) : rien décidé.
+
+## Sécurité et outillage
+
+- **`max_attempts` des exercices Python contournable** (2026-12-10, quand un prof s'en servira) :
+  un essai sans distribution échappe à la limite ; compter tous les essais de l'élève sur
+  l'exercice. Noté dans `docs/systeme/python/README.md` § Lacunes connues.
+- **Outillage** (2026-11-22, issu d'`environnement-workflow`) : `pnpm pret` (avis : ne pas la faire),
+  tsgo en CI, pistes à distance jamais retenues. Journal :
+  [environnement-workflow](../archive/environnement-workflow-progress.md).

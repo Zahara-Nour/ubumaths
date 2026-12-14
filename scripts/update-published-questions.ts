@@ -38,7 +38,7 @@
  *          ajustement-erreurs-tcomp, series-2de-vecteurs, fractions-erreurs-6,
  *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3, angles-erreurs-6,
  *          binomiale-erreurs-tspe, series-2de-equations, fonctions-lineaires-erreurs-3,
- *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe
+ *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -336,6 +336,24 @@ const FRACTIONS_ERREURS_6: readonly string[] = [
 
 /** Chantier `series-6e-proportionnalite` : erreurs prévues ajoutées aux modèles publiés repris dans les
  *  séries du chapitre « la proportionnalité » (6e) ; rien d'autre ne change */
+const EQUA_DIFF_ERREURS_TCOMP: readonly string[] = [
+	'0cbbbe91-9898-4c47-bc12-85766ed3de9e', // T_SPE,T_COMP « Primitive de la forme 2uu′ »,
+	'11eac96b-ee1d-4a42-ac8f-1dfc48e0e7a6', // T_SPE,T_COMP « Coefficient d'une primitive de la forme u′/u »,
+	'194a7c10-455e-4b96-b7ae-684909392fb3', // T_SPE,T_COMP « Primitive de la forme u′/u »,
+	'2a1413ff-de6d-4380-912f-e8fbd977a8c9', // T_SPE,T_COMP « Solution de y′ = ay + b vérifiant une condition initiale »,
+	'2d480f3d-2092-4f25-91b5-b92887f7b71b', // T_SPE,T_COMP « Primitive de la forme u′eᵘ »,
+	'32bb4b83-1323-435e-b21d-4dd722321dd7', // T_SPE,T_COMP « Solution constante de y′ = ay + b »,
+	'3885e298-197d-4813-a368-993b045e3495', // T_SPE,T_COMP « Démontrer la résolution de l'équation différentielle y′ = ay »,
+	'3dbc5a7b-ceea-4ab9-8922-b77ee206f329', // T_SPE,T_COMP « Deux primitives d'une même fonction diffèrent d'une constante »,
+	'5439aae4-4660-42ba-9ba8-7271c4ee4fcd', // T_SPE,T_COMP « Coefficient d'une primitive de la forme 2uu′ »,
+	'848e62ff-b404-4dba-910a-9346012bfd51', // T_SPE,T_COMP « Méthode d'Euler en Python : y′ = f et y′ = ay + b »,
+	'968f4295-08a9-44a4-8327-9087de7efd85', // T_SPE,T_COMP « Solution de y′ = ay vérifiant une condition initiale »,
+	'd0930e8c-a11b-489e-a931-0a8679cef3c6', // T_SPE,T_COMP « Primitive de 1/x, eˣ, 1/x² ou 1/√x vérifiant une condition »,
+	'eaf0f7f5-3c73-407c-8fa7-d5233b461e3f', // T_SPE,T_COMP « Démontrer que deux primitives d'une même fonction diffèrent d'une constante »,
+	'f01270c2-3c63-45c5-bfbb-8233154fadc6', // T_SPE,T_COMP « Coefficient d'une primitive de la forme u′eᵘ »,
+	'fe25be0a-db90-4052-8f4e-fffcafd763e8' // T_SPE,T_COMP « Primitive d'un polynôme vérifiant une condition »
+];
+
 const PROPORTIONNALITE_ERREURS_6: readonly string[] = [
 	'1dd68bdd-2c62-4dd5-8908-b82b6a013a7d', // CM1 « Résoudre un problème de proportionnalité »
 	'3838457d-87ce-4b1e-a19e-a59ad2cd0c98', // 6 « Représenter une situation de proportionnalité par un tableau »
@@ -842,6 +860,10 @@ const LOTS: Record<string, Lot> = {
 	'proportionnalite-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-proportionnalite-erreurs',
 		cibles: PROPORTIONNALITE_ERREURS_6
+	},
+	'equa-diff-erreurs-tcomp': {
+		dossier: 'scripts/questions/tcomp-series-equa-diff-erreurs',
+		cibles: EQUA_DIFF_ERREURS_TCOMP
 	},
 	'series-2de-arithmetique': {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',

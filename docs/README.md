@@ -2,13 +2,13 @@
 
 Quatre dossiers, un rôle chacun :
 
-| Dossier                  | Rôle                                                                                        |
-| ------------------------ | ------------------------------------------------------------------------------------------- |
-| [systeme/](systeme/)     | **Ce que fait le code** : une doc par système en service, vérifiée contre le code.          |
-| [pratiques/](pratiques/) | **Comment travailler** : git, tests, commandes, conventions, pièges connus.                 |
-| [adr/](adr/)             | **Décisions figées** : on ne les re-propose pas sans le dire.                               |
-| [wip/](wip/)             | **Chantiers vivants** seulement. Fin de chantier → versement dans `systeme/`, puis archive. |
-| [archive/](archive/)     | Journaux et specs de chantiers terminés. **Historique : ne décrit pas le code actuel.**     |
+| Dossier                  | Rôle                                                                                                                                                                       |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [systeme/](systeme/)     | **Ce que fait le code** : une doc par système en service, vérifiée contre le code.                                                                                         |
+| [pratiques/](pratiques/) | **Comment travailler** : git, tests, commandes, conventions, pièges connus.                                                                                                |
+| [adr/](adr/)             | **Décisions figées** : on ne les re-propose pas sans le dire.                                                                                                              |
+| [wip/](wip/)             | **Chantiers vivants** seulement. Fin de chantier → versement dans `systeme/`, puis archive. Chantiers pas encore ouverts : [futurs-chantiers.md](wip/futurs-chantiers.md). |
+| [archive/](archive/)     | Journaux et specs de chantiers terminés. **Historique : ne décrit pas le code actuel.**                                                                                    |
 
 Vocabulaire du domaine : [CONTEXT.md](../CONTEXT.md) (glossaire unique). Règles pour Claude : [CLAUDE.md](../CLAUDE.md).
 
