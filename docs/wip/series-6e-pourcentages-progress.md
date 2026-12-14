@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, composition validée, phases 0 proposées._
+_Mis à jour le 2026-12-14, PR du lot ouverte._
 
-- **État** : composition validée (25 séries, 133 questions) ; phases 0 du lot (24 modèles) et des erreurs prévues
-  (39 variations de 31 modèles) proposées · **Prochaine action** : après le oui, worktree
-  `../ubumaths-wt-series-6e-pourcentages`, écrire le lot et les erreurs prévues · **En attente de David** : la
-  question des phases 0 · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun (journal
-  sur `main`).
+- **État** : phases 0 validées ; 24 brouillons en prod, rangés par la migration `20261214191514` (PR du lot) ;
+  erreurs prévues de 31 modèles (lot `pourcentages-erreurs-6`) · **Prochaine action** : merge de la PR, puis
+  `update-published-questions --lot pourcentages-erreurs-6 --publier` et `db:migrate` (David), relecture,
+  `publier-lot --publier` (David), fichier des séries dans un worktree neuf (`series-6e-pourcentages-fichier`) ·
+  **En attente de David** : les écritures en prod après le merge · **Pièges en cours** : 0 chapitre de classe lié ·
+  **Worktree / branche** : `../ubumaths-wt-series-6e-pourcentages`, `feat/series-6e-pourcentages`.
 
 ---
 
@@ -192,6 +193,45 @@ vois pas de troisième erreur d'élève qui ne soit pas inventée ; l'avertissem
 Les deux phases 0 (24 modèles neufs ; erreurs prévues de 39 variations de 31 modèles), et 5cd25c2b v1 retirée de
 la série Problèmes : oui ? Recommandation : oui.
 
+### Réponse de David (2026-12-14)
+
+« oui » : les deux phases 0 validées, et 5cd25c2b v1 retirée de la série Problèmes.
+
+## Lot des modèles : écriture (2026-12-14)
+
+- Worktree `../ubumaths-wt-series-6e-pourcentages`, branche `feat/series-6e-pourcentages`. Générateur
+  `docs/wip/questions/series-6e-pourcentages.py` → `scripts/questions/6e-series-pourcentages/` : **24** modèles,
+  `grades: ['6']`, brouillons.
+- Vérifié : `question:specs` 24/24 importables, specs vertes, sans avertissement, 150/150 tirages ; simulation contre
+  la prod : 24 à créer, 0 déjà en base ; créés en base locale (copie dans le scratchpad) ; aperçu admin
+  (`pnpm voir --compte admin --chrome --port 5178`) de C1, M6, M3, C6, M9 : 0 erreur de console.
+
+## Erreurs prévues des modèles publiés : écriture (2026-12-14)
+
+- Générateur `docs/wip/questions/series-6e-pourcentages-erreurs.py` (agent `pedagogy-expert`), instantané
+  `scripts/questions/6e-series-pourcentages-publies/` → `scripts/questions/6e-series-pourcentages-erreurs/` (31
+  modèles, 39 cases, **82** erreurs prévues, 82 specs `incorrect` avec message), lot `pourcentages-erreurs-6`.
+- **24 erreurs de la phase 0 écartées** : elles égalent la bonne réponse sur certains tirages (3 000 tirages par
+  variation, vrai générateur et vrai juge) ; liste `ECARTEES` du générateur. Exemples : (a + n)/b quand a = n = 2 ;
+  100 − p quand p = 50 ; partie décimale sur 10 pour un décimal à un chiffre. Cases restées à une erreur :
+  5cd25c2b v3 (S − p), 35754c24 (partie recopiée), c1a83c8f.
+- Vérifié : `question:specs` 31/31 vertes, aucun avertissement sur les variations retenues (8 restent, hors séries) ;
+  contrôle par script : seuls `expectedErrors` et les specs ajoutées changent ; simulation : 31 cibles, 82 specs
+  neuves rouges sur la prod, vertes sur le fichier.
+
+## Écritures en prod et rangement (2026-12-14)
+
+- `create-questions --publier` lancé par David : 24 brouillons (9c28439b, 3dc30826, f68cfe27, e862989b, 278487f5,
+  f6b91980, b7b0cfb6, 54d8f5a0, 0473bd3d, eff1e5f7, ec3a7e7d, 52b7b516, a7e84152, 2dabb7ca, d8ee2108, cd20df0e,
+  2c122b51, ed1681f3, fabab9f8, c848b5a4, 8a1aa881, 32913db8, 0a69cccf, da43d9e0), ids écrits et commités ; vérifié
+  en prod : 24 brouillons `grades {6}`, sans nœud.
+- `migration-rangement.ts` → `20261214191514_questions_6e_series_pourcentages_rangement_tags.sql` + fixture ; test
+  `migrations-rangement-tags` vert avec (688), **rouge sans** (5 échecs ; fichier écarté puis remis par git).
+- Fichier des séries (générateur `series-6e-pourcentages-fichier.py`) : 25 séries, 133 questions ; simulation : 41
+  refus, tous « pas publié » (les 24 neufs, 17 fois de plus dans les bilans). Fichier fait dans le worktree neuf
+  après le merge.
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 11 points, 43 modèles exportés et lus ; composition et page publiées.
+- 2026-12-14 : phases 0 validées ; lot écrit (24), erreurs prévues (82), brouillons en prod, migration de rangement.
