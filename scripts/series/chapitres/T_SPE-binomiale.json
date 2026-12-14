@@ -6,8 +6,10 @@
 	"grade": "T_SPE",
 	"niveauxAcceptes": ["2", "1_SPE", "T_COMP"],
 	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "60273971-7a76-4e08-b10b-7fa8fe21498a",
 			"title": "Term Spé · Épreuves indépendantes · Cours",
 			"series_type": "course",
 			"notion": "épreuves indépendantes successives",
@@ -44,6 +46,7 @@
 			]
 		},
 		{
+			"id": "3bbe39a6-60ff-4145-9508-74457e5c52a1",
 			"title": "Term Spé · Épreuves indépendantes · Méthodes",
 			"series_type": "methods",
 			"notion": "épreuves indépendantes successives",
@@ -67,6 +70,7 @@
 			]
 		},
 		{
+			"id": "51a5b1d2-9fd8-4dcb-ba28-9e434f04de72",
 			"title": "Term Spé · Épreuves indépendantes · Applications",
 			"series_type": "applications",
 			"notion": "épreuves indépendantes successives",
@@ -110,6 +114,7 @@
 			]
 		},
 		{
+			"id": "a11fe194-cc31-4ffc-aef0-9cdbc6ecb3e1",
 			"title": "Term Spé · Épreuves indépendantes · Problèmes",
 			"series_type": "problems",
 			"notion": "épreuves indépendantes successives",
@@ -133,6 +138,7 @@
 			]
 		},
 		{
+			"id": "89996bab-6463-4144-99f5-071f96a4db62",
 			"title": "Term Spé · Épreuves quelconques · Cours",
 			"series_type": "course",
 			"notion": "Probabilités conditionnelles",
@@ -177,6 +183,7 @@
 			]
 		},
 		{
+			"id": "0cab3677-ed28-45fe-b6ae-6c0372d6b600",
 			"title": "Term Spé · Épreuves quelconques · Méthodes",
 			"series_type": "methods",
 			"notion": "Probabilités conditionnelles",
@@ -219,6 +226,7 @@
 			]
 		},
 		{
+			"id": "e87cebbf-81c0-467b-ab34-610b086e5440",
 			"title": "Term Spé · Épreuves quelconques · Applications",
 			"series_type": "applications",
 			"notion": "Probabilités conditionnelles",
@@ -267,6 +275,7 @@
 			]
 		},
 		{
+			"id": "efb0b273-1ad8-42d4-8ff4-606b2933a07b",
 			"title": "Term Spé · Épreuves quelconques · Problèmes",
 			"series_type": "problems",
 			"notion": "Probabilités conditionnelles",
@@ -302,6 +311,7 @@
 			]
 		},
 		{
+			"id": "55525db2-f893-473b-b0ea-c0fe950e1dde",
 			"title": "Term Spé · Successions d'épreuves · Bilan",
 			"series_type": "review",
 			"notion": "Probabilités conditionnelles",
@@ -492,6 +502,7 @@
 			]
 		},
 		{
+			"id": "7fc499ab-7ec6-47d2-9579-53514d23f34d",
 			"title": "Term Spé · Schéma de Bernoulli · Cours",
 			"series_type": "course",
 			"notion": "schéma de Bernoulli",
@@ -523,6 +534,7 @@
 			]
 		},
 		{
+			"id": "89c6a72c-de95-49d5-9c3e-1b3e18c26e79",
 			"title": "Term Spé · Schéma de Bernoulli · Applications",
 			"series_type": "applications",
 			"notion": "schéma de Bernoulli",
@@ -571,6 +583,7 @@
 			]
 		},
 		{
+			"id": "7550db57-021f-40b5-bbfb-90a8a0c8acab",
 			"title": "Term Spé · Loi binomiale · Cours",
 			"series_type": "course",
 			"notion": "expression de la loi",
@@ -607,6 +620,7 @@
 			]
 		},
 		{
+			"id": "f5751bcd-7d59-4a14-8ef8-a27548ae4b67",
 			"title": "Term Spé · Loi binomiale · Méthodes",
 			"series_type": "methods",
 			"notion": "expression de la loi",
@@ -630,6 +644,7 @@
 			]
 		},
 		{
+			"id": "515c2e8c-7677-4c57-a37b-f710debd1846",
 			"title": "Term Spé · Loi binomiale · Applications",
 			"series_type": "applications",
 			"notion": "expression de la loi",
@@ -680,6 +695,7 @@
 			]
 		},
 		{
+			"id": "1d0627b1-a6e8-4890-be91-71f4eaa0e349",
 			"title": "Term Spé · Loi binomiale · Démonstrations",
 			"series_type": "proofs",
 			"notion": "expression de la loi",
@@ -697,6 +713,7 @@
 			]
 		},
 		{
+			"id": "d61b93c7-6e40-4615-9f60-ca880f7e0bae",
 			"title": "Term Spé · Loi binomiale · Problèmes",
 			"series_type": "problems",
 			"notion": "expression de la loi",
@@ -721,6 +738,7 @@
 			]
 		},
 		{
+			"id": "cfb7ae2b-6b91-4f7c-b5b2-4976dd2b9c1c",
 			"title": "Term Spé · Seuil, comparaison, intervalle · Cours",
 			"series_type": "course",
 			"notion": "Loi binomiale",
@@ -738,6 +756,7 @@
 			]
 		},
 		{
+			"id": "11bcc102-6515-46bb-8c9a-5332fbddf62a",
 			"title": "Term Spé · Seuil, comparaison, intervalle · Méthodes",
 			"series_type": "methods",
 			"notion": "Loi binomiale",
@@ -761,6 +780,7 @@
 			]
 		},
 		{
+			"id": "aac64602-b515-45df-995d-527e687728a8",
 			"title": "Term Spé · Seuil, comparaison, intervalle · Applications",
 			"series_type": "applications",
 			"notion": "Loi binomiale",
@@ -803,6 +823,7 @@
 			]
 		},
 		{
+			"id": "ec3fb64a-a071-4ee9-973c-95f040934fb2",
 			"title": "Term Spé · Seuil, comparaison, intervalle · Problèmes",
 			"series_type": "problems",
 			"notion": "Loi binomiale",
@@ -833,6 +854,7 @@
 			]
 		},
 		{
+			"id": "5ba82c58-7177-4855-b782-e934fb2a71e6",
 			"title": "Term Spé · Programmer la loi binomiale · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Loi binomiale",
@@ -880,6 +902,7 @@
 			]
 		},
 		{
+			"id": "d9399e91-32eb-4b51-bc0e-dac60916aeaf",
 			"title": "Term Spé · Schéma de Bernoulli et loi binomiale · Bilan",
 			"series_type": "review",
 			"notion": "Loi binomiale",
@@ -1064,6 +1087,7 @@
 			]
 		},
 		{
+			"id": "b52f2af4-c938-47a3-968b-d7462d9ad1de",
 			"title": "Term Spé · Schéma de Bernoulli et loi binomiale · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Autres lois",
@@ -1105,6 +1129,7 @@
 			]
 		},
 		{
+			"id": "48f4b555-c4ef-4328-b0ef-b684259c0828",
 			"title": "Term Spé · Préparation · Variable aléatoire et loi",
 			"section": "Préparation",
 			"items": [
