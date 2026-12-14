@@ -1,0 +1,917 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Calculer une part : fractions et pourcentages",
+		"id": "5a022c1f-1ca8-4c19-8430-22ef04eee701"
+	},
+	"grade": "6",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["CM1", "CM2"],
+	"series": [
+		{
+			"title": "6e · Fraction d'un nombre · Cours",
+			"series_type": "course",
+			"notion": "fraction d'une quantité",
+			"notion_node_id": "30897b1d-e910-4196-8cf0-408d71ea0315",
+			"group_name": "Fraction d'un nombre",
+			"part_name": "Appliquer une fraction",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Traduire « de » par une multiplication",
+					"templateId": "ece43e92-c87e-4ea5-b1d1-28045635996f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : prendre une fraction d'un nombre",
+					"templateId": "9c28439b-9a44-4c0f-862a-d5b3509b235a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : la fraction d'un nombre",
+					"templateId": "b7b0cfb6-4916-48cb-a94f-bdb431d71cd6",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Fraction d'un nombre · Méthodes",
+			"series_type": "methods",
+			"notion": "fraction d'une quantité",
+			"notion_node_id": "30897b1d-e910-4196-8cf0-408d71ea0315",
+			"group_name": "Fraction d'un nombre",
+			"part_name": "Appliquer une fraction",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer une fraction d'un nombre de tête",
+					"templateId": "d8ee2108-7e0b-432a-a090-947a1df71398",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : une fraction d'un nombre qui n'est pas un multiple du dénominateur",
+					"templateId": "2c122b51-7806-476c-be83-95b064bfd918",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Fraction d'un nombre · Applications",
+			"series_type": "applications",
+			"notion": "fraction d'une quantité",
+			"notion_node_id": "30897b1d-e910-4196-8cf0-408d71ea0315",
+			"group_name": "Fraction d'un nombre",
+			"part_name": "Appliquer une fraction",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Appliquer une fraction à un entier",
+					"templateId": "c9c3a8a3-575a-4d8d-b278-cc22d348f274",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Calculer une fraction d'une quantité",
+					"templateId": "0be55013-6c7d-447b-98f4-bdfa574ad506",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Calculer une fraction d'une quantité",
+					"templateId": "8ffdbdb1-4688-47d6-89c1-f3c33e147311",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Calculer une fraction d'une quantité",
+					"templateId": "9293eb9a-8b9a-43c1-b6bf-d2f71134dd44",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"title": "6e · Multiplier une fraction par un entier · Cours",
+			"series_type": "course",
+			"notion": "multiplication",
+			"notion_node_id": "ba8077bb-4aa8-473e-ae4f-c4a38b2a32ca",
+			"group_name": "Multiplier une fraction par un entier",
+			"part_name": "Appliquer une fraction",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : multiplier une fraction par un entier",
+					"templateId": "54d8f5a0-d535-4860-8896-587c358fb019",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : multiplier une fraction par un entier",
+					"templateId": "0473bd3d-21e2-4ec2-96b5-1a129a816ecf",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Multiplier une fraction par un entier · Applications",
+			"series_type": "applications",
+			"notion": "multiplication",
+			"notion_node_id": "ba8077bb-4aa8-473e-ae4f-c4a38b2a32ca",
+			"group_name": "Multiplier une fraction par un entier",
+			"part_name": "Appliquer une fraction",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Multiplier une fraction par un entier",
+					"templateId": "378aa770-4d92-4c21-aa2f-05d8f9cc4fb4",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Échanger les facteurs d'un produit",
+					"templateId": "53045ec4-7d7d-4e66-8f5d-5829c52431e4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Multiplier une fraction par un entier en simplifiant d'abord",
+					"templateId": "5af91ef2-4aa4-4268-8ea6-501447b01082",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Appliquer une fraction · Bilan",
+			"series_type": "review",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"group_name": null,
+			"part_name": "Appliquer une fraction",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Traduire « de » par une multiplication",
+					"templateId": "ece43e92-c87e-4ea5-b1d1-28045635996f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Appliquer une fraction à un entier",
+					"templateId": "c9c3a8a3-575a-4d8d-b278-cc22d348f274",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Calculer une fraction d'une quantité",
+					"templateId": "0be55013-6c7d-447b-98f4-bdfa574ad506",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Calculer une fraction d'une quantité",
+					"templateId": "9293eb9a-8b9a-43c1-b6bf-d2f71134dd44",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Multiplier une fraction par un entier",
+					"templateId": "378aa770-4d92-4c21-aa2f-05d8f9cc4fb4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Multiplier une fraction par un entier en simplifiant d'abord",
+					"templateId": "5af91ef2-4aa4-4268-8ea6-501447b01082",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : la fraction d'un nombre",
+					"templateId": "b7b0cfb6-4916-48cb-a94f-bdb431d71cd6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une fraction d'un nombre de tête",
+					"templateId": "d8ee2108-7e0b-432a-a090-947a1df71398",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : une fraction d'un nombre qui n'est pas un multiple du dénominateur",
+					"templateId": "2c122b51-7806-476c-be83-95b064bfd918",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : multiplier une fraction par un entier",
+					"templateId": "0473bd3d-21e2-4ec2-96b5-1a129a816ecf",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Additionner et soustraire des fractions · Cours",
+			"series_type": "course",
+			"notion": "addition et soustraction",
+			"notion_node_id": "bd15426a-f613-44ac-a8b8-0e9ab52753d6",
+			"group_name": "Additionner et soustraire des fractions",
+			"part_name": "Additionner et soustraire des fractions",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : additionner et soustraire des fractions",
+					"templateId": "eff1e5f7-a9cd-4366-8fac-30d796247756",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : additionner et soustraire des fractions",
+					"templateId": "ec3a7e7d-2461-41df-9472-72b0b2b1b4ef",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Additionner et soustraire des fractions · Méthodes",
+			"series_type": "methods",
+			"notion": "addition et soustraction",
+			"notion_node_id": "bd15426a-f613-44ac-a8b8-0e9ab52753d6",
+			"group_name": "Additionner et soustraire des fractions",
+			"part_name": "Additionner et soustraire des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : additionner ou soustraire des fractions de dénominateurs différents",
+					"templateId": "ed1681f3-0b77-45a5-b3c0-a6c0700411d0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : soustraire une fraction d'un entier",
+					"templateId": "fabab9f8-943e-4be3-bdcc-bd5f5176fa12",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Additionner et soustraire des fractions · Applications",
+			"series_type": "applications",
+			"notion": "addition et soustraction",
+			"notion_node_id": "bd15426a-f613-44ac-a8b8-0e9ab52753d6",
+			"group_name": "Additionner et soustraire des fractions",
+			"part_name": "Additionner et soustraire des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Additionner des fractions",
+					"templateId": "58bbee5d-b4b1-4d03-9fad-08ec6172a580",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Additionner des fractions de dénominateurs différents",
+					"templateId": "c99be374-4d52-4a9c-bcd4-03b71f45f717",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Soustraire des fractions",
+					"templateId": "ddf5d292-d792-41d9-9136-2018e73cff9d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Soustraire une fraction d'un entier",
+					"templateId": "2ff6e717-b714-4fca-88e4-bc866736686e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Problèmes de fractions · Méthodes",
+			"series_type": "methods",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"group_name": "Problèmes de fractions",
+			"part_name": "Additionner et soustraire des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel calcul pour un problème de fractions",
+					"templateId": "c848b5a4-e80a-4dea-a1d6-aafe90784872",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel énoncé pour un calcul de fractions",
+					"templateId": "8a1aa881-6500-4a57-b3e7-5e1c053356f2",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Problèmes de fractions · Problèmes",
+			"series_type": "problems",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"group_name": "Problèmes de fractions",
+			"part_name": "Additionner et soustraire des fractions",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes de fractions",
+					"templateId": "5cd25c2b-1def-492c-a81f-998255ea4f1d",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [1, 2, 3, 4, 5]
+				}
+			]
+		},
+		{
+			"title": "6e · Additionner et soustraire des fractions · Bilan",
+			"series_type": "review",
+			"notion": "Fractions : calculs",
+			"notion_node_id": "20b2daba-a64f-4020-96a7-8b13cad55139",
+			"group_name": null,
+			"part_name": "Additionner et soustraire des fractions",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Additionner des fractions",
+					"templateId": "58bbee5d-b4b1-4d03-9fad-08ec6172a580",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Additionner des fractions de dénominateurs différents",
+					"templateId": "c99be374-4d52-4a9c-bcd4-03b71f45f717",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Soustraire des fractions",
+					"templateId": "ddf5d292-d792-41d9-9136-2018e73cff9d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Soustraire une fraction d'un entier",
+					"templateId": "2ff6e717-b714-4fca-88e4-bc866736686e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes de fractions",
+					"templateId": "5cd25c2b-1def-492c-a81f-998255ea4f1d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "Vrai ou faux : additionner et soustraire des fractions",
+					"templateId": "ec3a7e7d-2461-41df-9472-72b0b2b1b4ef",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : additionner ou soustraire des fractions de dénominateurs différents",
+					"templateId": "ed1681f3-0b77-45a5-b3c0-a6c0700411d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : soustraire une fraction d'un entier",
+					"templateId": "fabab9f8-943e-4be3-bdcc-bd5f5176fa12",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour un problème de fractions",
+					"templateId": "c848b5a4-e80a-4dea-a1d6-aafe90784872",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel énoncé pour un calcul de fractions",
+					"templateId": "8a1aa881-6500-4a57-b3e7-5e1c053356f2",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Sens d'un pourcentage · Cours",
+			"series_type": "course",
+			"notion": "définition",
+			"notion_node_id": "eca7dd32-3471-4e94-9ffa-3e9c6aa12d55",
+			"group_name": "Sens d'un pourcentage",
+			"part_name": "Les pourcentages",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Comprendre le sens d'un pourcentage",
+					"templateId": "f9e9637c-b62f-4758-baf4-0b28de4a5dc6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : un pourcentage",
+					"templateId": "52b7b516-54cc-423f-b73b-620a6f25787e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : le sens d'un pourcentage",
+					"templateId": "a7e84152-c85f-4a71-be8b-132035dc5ba5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Sens d'un pourcentage · Applications",
+			"series_type": "applications",
+			"notion": "définition",
+			"notion_node_id": "eca7dd32-3471-4e94-9ffa-3e9c6aa12d55",
+			"group_name": "Sens d'un pourcentage",
+			"part_name": "Les pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Définition d'un pourcentage",
+					"templateId": "62590cd3-c811-4acc-9b0d-0ff9e19c4c55",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Définition d'un pourcentage",
+					"templateId": "8fd459da-05ef-4053-a52e-5bd2f2ac1a44",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Comprendre le sens d'un pourcentage",
+					"templateId": "f9e9637c-b62f-4758-baf4-0b28de4a5dc6",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 2, 4]
+				}
+			]
+		},
+		{
+			"title": "6e · Virgule, fraction, pourcentage · Cours",
+			"series_type": "course",
+			"notion": "forme fractionnaire",
+			"notion_node_id": "1756bff9-41ce-4a0c-9bb4-4f4d40b86675",
+			"group_name": "Virgule, fraction, pourcentage",
+			"part_name": "Les pourcentages",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : écriture à virgule, fraction, pourcentage",
+					"templateId": "2dabb7ca-58a9-47b7-9db2-66829c5854da",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : écritures d'un nombre",
+					"templateId": "3dc30826-39dd-441b-a9c3-f10896fea638",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Virgule, fraction, pourcentage · Méthodes",
+			"series_type": "methods",
+			"notion": "forme fractionnaire",
+			"notion_node_id": "1756bff9-41ce-4a0c-9bb4-4f4d40b86675",
+			"group_name": "Virgule, fraction, pourcentage",
+			"part_name": "Les pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : écrire une fraction en pourcentage",
+					"templateId": "32913db8-4d0f-4368-8c59-f300339c1967",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : écrire un nombre décimal en pourcentage",
+					"templateId": "0a69cccf-67b1-4038-ad66-543595320645",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Virgule, fraction, pourcentage · Applications",
+			"series_type": "applications",
+			"notion": "forme fractionnaire",
+			"notion_node_id": "1756bff9-41ce-4a0c-9bb4-4f4d40b86675",
+			"group_name": "Virgule, fraction, pourcentage",
+			"part_name": "Les pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer une forme fractionnaire",
+					"templateId": "c1a83c8f-47ea-4253-92cd-3cc703f913c2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer une forme fractionnaire",
+					"templateId": "000368e1-cc26-4b75-a3f3-cc619c02f940",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Définition d'un pourcentage",
+					"templateId": "5d7726eb-edd4-4ae0-891a-3069d4694d06",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Définition d'un pourcentage",
+					"templateId": "8fd459da-05ef-4053-a52e-5bd2f2ac1a44",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Nombre mixte et écriture décimale",
+					"templateId": "a153437d-3c06-4e4e-94ad-dd8ca5168f83",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 2, 4]
+				},
+				{
+					"modele": "Écrire un nombre en décimal, en fraction et en pourcentage",
+					"templateId": "c178356b-4366-4d0e-ad9b-c286269f1ab4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"title": "6e · Appliquer un pourcentage · Cours",
+			"series_type": "course",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Appliquer un pourcentage",
+			"part_name": "Les pourcentages",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : appliquer un pourcentage",
+					"templateId": "f68cfe27-6a0d-4c01-bd5a-28deeecc3cea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : appliquer un pourcentage",
+					"templateId": "e862989b-eb2b-4976-bf19-e9d17d2c8ac7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Appliquer un pourcentage · Méthodes",
+			"series_type": "methods",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Appliquer un pourcentage",
+			"part_name": "Les pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer un pourcentage usuel de tête",
+					"templateId": "da43d9e0-9e55-4661-a65d-9b30ecbf66e2",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Appliquer un pourcentage · Applications",
+			"series_type": "applications",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Appliquer un pourcentage",
+			"part_name": "Les pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer le pourcentage d'une quantité",
+					"templateId": "0e4284e3-1275-4758-aeba-5194a6b406ba",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer le pourcentage d'une quantité",
+					"templateId": "fc34853f-1de7-4c8a-96cb-57132357206f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer le pourcentage d'une quantité",
+					"templateId": "892540a1-af39-4f66-b9b0-3d6d930f5d48",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer le pourcentage d'une quantité",
+					"templateId": "625ef069-3001-497b-b373-fd32df017044",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer le pourcentage d'une quantité",
+					"templateId": "ab9fa42c-a753-43df-a691-f8e037ad140c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer le pourcentage d'une quantité",
+					"templateId": "75b46e1c-a819-40c0-9774-69b64ec45719",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Appliquer un pourcentage en le décomposant",
+					"templateId": "f2ffb9fd-04b4-484e-afce-e05787e9e054",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Comprendre le sens d'un pourcentage",
+					"templateId": "f9e9637c-b62f-4758-baf4-0b28de4a5dc6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				}
+			]
+		},
+		{
+			"title": "6e · Exprimer une proportion en pourcentage · Cours",
+			"series_type": "course",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Exprimer une proportion en pourcentage",
+			"part_name": "Les pourcentages",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : exprimer une proportion en pourcentage",
+					"templateId": "278487f5-2652-4876-befd-d6441c8eb6cf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : proportion et pourcentage",
+					"templateId": "f6b91980-c64d-4d04-99f5-bdd89d68e5a6",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Exprimer une proportion en pourcentage · Méthodes",
+			"series_type": "methods",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Exprimer une proportion en pourcentage",
+			"part_name": "Les pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : exprimer une proportion en pourcentage",
+					"templateId": "cd20df0e-b6f1-4eef-8bd8-6cc0a2368d70",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Exprimer une proportion en pourcentage · Applications",
+			"series_type": "applications",
+			"notion": "calculs de pourcentages",
+			"notion_node_id": "a013145c-68ee-4c45-aba0-2fa403973841",
+			"group_name": "Exprimer une proportion en pourcentage",
+			"part_name": "Les pourcentages",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Exprimer une proportion en pourcentage (tout diviseur de 100)",
+					"templateId": "35754c24-2abf-4c9b-bebd-17b889f33d80",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Exprimer une proportion en pourcentage (tout multiple de 100)",
+					"templateId": "5c8a6da6-f99b-4d61-94cc-7147605ec7c6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"title": "6e · Les pourcentages · Bilan",
+			"series_type": "review",
+			"notion": "Pourcentages",
+			"notion_node_id": "3a5aebf2-a60c-4c61-8eff-5e692e19ccea",
+			"group_name": null,
+			"part_name": "Les pourcentages",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Comprendre le sens d'un pourcentage",
+					"templateId": "f9e9637c-b62f-4758-baf4-0b28de4a5dc6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 4]
+				},
+				{
+					"modele": "Définition d'un pourcentage",
+					"templateId": "62590cd3-c811-4acc-9b0d-0ff9e19c4c55",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer une forme fractionnaire",
+					"templateId": "c1a83c8f-47ea-4253-92cd-3cc703f913c2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Définition d'un pourcentage",
+					"templateId": "8fd459da-05ef-4053-a52e-5bd2f2ac1a44",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Nombre mixte et écriture décimale",
+					"templateId": "a153437d-3c06-4e4e-94ad-dd8ca5168f83",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				},
+				{
+					"modele": "Calculer le pourcentage d'une quantité",
+					"templateId": "75b46e1c-a819-40c0-9774-69b64ec45719",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Appliquer un pourcentage en le décomposant",
+					"templateId": "f2ffb9fd-04b4-484e-afce-e05787e9e054",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Exprimer une proportion en pourcentage (tout diviseur de 100)",
+					"templateId": "35754c24-2abf-4c9b-bebd-17b889f33d80",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Exprimer une proportion en pourcentage (tout multiple de 100)",
+					"templateId": "5c8a6da6-f99b-4d61-94cc-7147605ec7c6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Vrai ou faux : le sens d'un pourcentage",
+					"templateId": "a7e84152-c85f-4a71-be8b-132035dc5ba5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : écritures d'un nombre",
+					"templateId": "3dc30826-39dd-441b-a9c3-f10896fea638",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : écrire une fraction en pourcentage",
+					"templateId": "32913db8-4d0f-4368-8c59-f300339c1967",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : écrire un nombre décimal en pourcentage",
+					"templateId": "0a69cccf-67b1-4038-ad66-543595320645",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : appliquer un pourcentage",
+					"templateId": "e862989b-eb2b-4976-bf19-e9d17d2c8ac7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer un pourcentage usuel de tête",
+					"templateId": "da43d9e0-9e55-4661-a65d-9b30ecbf66e2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : proportion et pourcentage",
+					"templateId": "f6b91980-c64d-4d04-99f5-bdd89d68e5a6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : exprimer une proportion en pourcentage",
+					"templateId": "cd20df0e-b6f1-4eef-8bd8-6cc0a2368d70",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Préparation · Calculer avec des fractions au CM1 et au CM2",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Fraction d'une quantité",
+					"templateId": "ef1ed0ce-f8d9-42e5-bb52-cde271ca885e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Calculer une fraction d'une quantité",
+					"templateId": "cf85bd1b-725b-4195-a65b-3c53d132a55d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Multiplier une fraction par un entier",
+					"templateId": "c257a672-73a1-41ba-8157-cba8d080ecbd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner des fractions de même dénominateur",
+					"templateId": "13ccf7b1-adb2-4343-84b4-137d0e0ab22d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Soustraire des fractions de même dénominateur",
+					"templateId": "a14767bc-8b4f-4e07-98ae-2cdea8531a24",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Additionner des fractions de dénominateurs multiples",
+					"templateId": "1170d061-247a-4a72-b6ab-7014b2d81cbf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		}
+	]
+}
