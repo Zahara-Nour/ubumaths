@@ -223,7 +223,7 @@
 	}
 </script>
 
-<Button variant="outline" size="sm" onclick={openDialog}>
+<Button variant="outline" onclick={openDialog}>
 	<CalendarPlus class="mr-2 h-4 w-4" />
 	Ajouter au cahier de texte
 </Button>

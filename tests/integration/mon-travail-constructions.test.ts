@@ -282,6 +282,15 @@ describe('Raccourci « Ajouter au cahier de texte »', () => {
 			extraText: 'étapes 1 à 3'
 		});
 		expect(result).toMatchObject({ ok: true });
+		const lignes = await sql<{ content: string }>(
+			`select h.content from public.journal_entry_homework h
+			 join public.class_journal_entries e on e.id = h.entry_id
+			 where e.class_id = $1`,
+			[classeId]
+		);
+		expect(lignes).toHaveLength(1);
+		expect(lignes[0].content).toContain(`[[construction:${construction}|`);
+		expect(lignes[0].content).toContain('étapes 1 à 3');
 	});
 
 	it('construction illisible : formulaire nul, écriture refusée 404, ni séance ni ligne', async () => {
@@ -306,7 +315,7 @@ describe('Raccourci « Ajouter au cahier de texte »', () => {
 		).toEqual([]);
 	});
 
-	it('classe d’un autre (ou inexistante) : 404, ni séance ni ligne', async () => {
+	it('classe inexistante : 404, ni séance ni ligne', async () => {
 		const construction = await nouvelleConstruction();
 		const result = await addConstructionToJournal(prof as never, profId, {
 			classId: '00000000-0000-4000-8000-00000000c1a5',

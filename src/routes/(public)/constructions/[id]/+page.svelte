@@ -103,7 +103,7 @@
 		</div>
 
 		{#if data.canAuthor}
-			<div class="flex flex-wrap gap-2">
+			<div class="flex flex-wrap gap-2 sm:shrink-0">
 				<AddConstructionToJournalDialog constructionId={data.construction.id} />
 				<Button variant="outline" href="/constructions/{data.construction.id}/edit">
 					<Edit class="mr-2 h-4 w-4" />

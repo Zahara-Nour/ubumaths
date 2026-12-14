@@ -1777,7 +1777,12 @@ describe('getStudentWorkInbox — construction citée par un travail à faire (m
 		]);
 		// Seule la construction publiée est rendue par la fonction ouverte à l'élève
 		mock.enqueueRpc('get_public_constructions', [{ id: PUBLIEE, title: 'Médiatrice' }]);
-		return getStudentWorkInbox(mock.client, STUDENT);
+		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
+		const rpc = (mock.client as unknown as { rpc: { mock: { calls: unknown[][] } } }).rpc;
+		const constructionReads = rpc.mock.calls.filter(
+			([fn]) => fn === 'get_public_constructions'
+		).length;
+		return Object.assign(inbox, { constructionReads });
 	}
 
 	it('publiée : lien ; brouillon : titre inerte ; la ligne n’est pas automatique (la coche reste)', async () => {
@@ -1798,5 +1803,6 @@ describe('getStudentWorkInbox — construction citée par un travail à faire (m
 	it('une ligne sans construction ne lit pas les constructions', async () => {
 		const inbox = await inboxWith('Exercices 12 à 15 page 42');
 		expect(inbox.thisWeek[0].citedConstructions).toBeUndefined();
+		expect(inbox.constructionReads).toBe(0);
 	});
 });
