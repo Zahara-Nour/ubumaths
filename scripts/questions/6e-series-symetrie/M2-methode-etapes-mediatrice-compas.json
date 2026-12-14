@@ -1,0 +1,56 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-166"
+	},
+	"title": "Méthode : les étapes pour construire la médiatrice au compas",
+	"description": "Étapes à ranger : arc de centre A, arc de centre B de même écartement, tracer la droite par les deux points",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut construire au compas la médiatrice du segment $[AB]$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Tracer un arc de centre $A$, avec un écartement plus grand que la moitié de $AB$\n- Avec le même écartement, tracer un arc de centre $B$ qui coupe le premier en deux points\n- Tracer la droite qui passe par ces deux points\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les deux arcs ont le même rayon : chaque point où ils se coupent est à la même distance de $A$ et de $B$.",
+					"Deux points suffisent pour tracer une droite : c'est la $\\textcolor{{{color:primary.0}}}{\\text{médiatrice}}$ de $[AB]$."
+				]
+			},
+			"hint": "Il faut d'abord deux points pour pouvoir tracer une droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phases 0 proposées._
+_Mis à jour le 2026-12-14, lot écrit._
 
-- **État** : composition validée ; phases 0 du lot (20 modèles neufs) et des erreurs prévues (3 cases) proposées ·
-  **Prochaine action** : après le « oui » de David, worktree `../ubumaths-wt-series-6e-symetrie`, générateur
-  `docs/wip/questions/series-6e-symetrie.py` → `scripts/questions/6e-series-symetrie/` · **En attente de David** :
-  validation des deux phases 0 · **Pièges en cours** : 0 chapitre de classe lié (séries publiées nulle part
-  tant qu'une classe n'est pas liée) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phases 0 validées ; lot écrit (20 modèles neufs, erreurs prévues de eadf2049), specs vertes, essai local
+  · **Prochaine action** : David lance `create-questions --publier` (brouillons en prod), puis migration de rangement
+  dans la même PR · **En attente de David** : création des 20 brouillons en prod · **Pièges en cours** : 0 chapitre
+  de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-symetrie`, `feat/series-6e-symetrie`.
 
 ---
 
@@ -199,8 +198,32 @@ Ensuite : export, `update-published-questions.ts` en simulation, lancé par Davi
 
 Les deux phases 0 (20 modèles neufs ; erreurs prévues de 3 cases) : oui ? Recommandation : oui.
 
+### Réponse de David (2026-12-14)
+
+« oui » : les deux phases 0 validées telles quelles (20 modèles neufs ; erreurs prévues de 3 cases).
+
+## Lot des modèles : écriture (2026-12-14)
+
+- Worktree `../ubumaths-wt-series-6e-symetrie`, branche `feat/series-6e-symetrie`. Générateur
+  `docs/wip/questions/series-6e-symetrie.py` → `scripts/questions/6e-series-symetrie/` : **20** modèles,
+  `grades: ['6']`, brouillons, rangés sous « médiatrice et bissectrice » et « Symétrie axiale ».
+- Vérifié : `question:specs` 20/20 importables, specs vertes, sans avertissement ; simulation contre la prod : 20 à
+  créer, 0 déjà en base ; créés en base locale (copie dans le scratchpad) ; aperçu admin (`pnpm voir --compte admin
+--chrome --port 5177`) de C1, C3, C5, C7 (figures), P1, M8 : 0 erreur de console.
+- Ordre affiché des étapes (`ranger-attendus.ts`) : M2, M3, M7 `['2', '0', '1']`.
+- Corrigé en route : 10 mises en couleur hors des `$` (refusées par `question:specs`) ; aide `PM()` du générateur.
+
+## Erreurs prévues des modèles publiés : écriture (2026-12-14)
+
+- Générateur `docs/wip/questions/series-6e-symetrie-erreurs.py`, instantané `scripts/questions/6e-series-symetrie-publies/`
+  → `scripts/questions/6e-series-symetrie-erreurs/` (1 modèle, 3 cases, **9** erreurs prévues), lot
+  `symetrie-erreurs-6`. Même PR que le lot.
+- Vérifié : `question:specs` 18/18 vertes, plus aucun « aucune erreur prévue » ; message cassé exprès → spec rouge ;
+  simulation : 1 cible, seuls `variations` et `testSpecs` changent, 9 specs neuves rouges sur la prod.
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 5 points, 12 modèles de 6e et 8 de CE2-CM2 exportés et lus ; composition et page
   publiées.
 - 2026-12-14 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
+- 2026-12-14 : phases 0 validées ; lot écrit (20 modèles) et erreurs prévues (9), specs vertes, essai local.

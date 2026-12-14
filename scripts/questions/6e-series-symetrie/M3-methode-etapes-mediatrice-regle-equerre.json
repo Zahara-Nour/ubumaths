@@ -1,0 +1,56 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-165"
+	},
+	"title": "Méthode : les étapes pour construire la médiatrice à la règle et à l'équerre",
+	"description": "Étapes à ranger : mesurer AB, placer le milieu, tracer la perpendiculaire en ce milieu",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut construire la médiatrice du segment $[AB]$ avec la règle graduée et l'équerre. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Mesurer la longueur $AB$\n- Placer le milieu $I$ du segment $[AB]$\n- Tracer avec l'équerre la perpendiculaire à $[AB]$ qui passe par $I$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On mesure $AB$ pour placer le milieu $I$, à la moitié de cette longueur.",
+					"La perpendiculaire à $[AB]$ en $I$ est la $\\textcolor{{{color:primary.0}}}{\\text{médiatrice}}$ : elle est perpendiculaire et passe par le milieu."
+				]
+			},
+			"hint": "Pour tracer la perpendiculaire au bon endroit, il faut d'abord le milieu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

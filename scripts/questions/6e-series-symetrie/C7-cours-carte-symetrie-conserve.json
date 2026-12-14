@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Symétrie axiale",
+		"point": "6-180"
+	},
+	"title": "Cours : ce que conserve la symétrie axiale",
+	"description": "Carte de cours : la symétrie conserve longueurs, angles, alignement, périmètres, aires ; images d'une droite, d'un segment, d'un cercle ; la figure est retournée",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $A'B'C'$ est le symétrique du triangle $ABC$ par rapport à $d$. Qu'est-ce qui ne change pas ?\n\n```figure\nfenetre: 0 ; 12 ; 0 ; 7\ngrille: non\ndescription: Un triangle ABC à gauche d'une droite verticale d et son symétrique A'B'C' à droite : même forme, mêmes longueurs, mêmes angles, la figure est retournée.\n---\nD1 = point(6, 0, visible=faux)\nD2 = point(6, 7, visible=faux)\nd = droite(D1, D2, couleur=\"bleu\", epaisseur=2)\ntexte(6.3, 6.6, \"d\")\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(4.5, 2, etiquette=\"bas\")\nC = point(2, 5.5, etiquette=\"haut\")\nAp = point(11, 1, etiquette=\"aucune\")\nBp = point(7.5, 2, etiquette=\"aucune\")\nCp = point(10, 5.5, etiquette=\"aucune\")\npolygone(A, B, C)\npolygone(Ap, Bp, Cp, couleur=\"rouge\")\ntexte(Ap, \"A'\", dx=0.3, dy=-0.3)\ntexte(Bp, \"B'\", dx=0, dy=-0.4)\ntexte(Cp, \"C'\", dx=0, dy=0.4)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La symétrie axiale **conserve** les **longueurs**, les **angles**, l'**alignement**, les **périmètres** et les **aires** : ici $A'B'=AB$ et $\\widehat{A'B'C'}=\\widehat{ABC}$.",
+					"Le symétrique d'une droite est une droite, d'un segment un segment de **même longueur**, d'un cercle un cercle de **même rayon**.",
+					"Seul le **sens** change : la figure est **retournée**, comme dans un miroir."
+				]
+			},
+			"hint": "Plie la feuille le long de $d$ : les deux triangles se superposent-ils ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,83 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Symétrie axiale",
+		"point": "6-180"
+	},
+	"title": "Méthode : construire le symétrique d'un cercle",
+	"description": "Choix de la démarche : symétrique d'un cercle, symétrique du centre et même rayon (rayon tiré ; pièges : trois points, rayon double, même cercle)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour construire le symétrique d'un cercle de centre $O$ et de rayon ${{r}}~\\unit{cm}$ par rapport à la droite $d$, que faire ?\n\n```choix\n- Construire le symétrique $O'$ de $O$, puis le cercle de centre $O'$ de rayon ${{r}}~\\unit{cm}$\n- Construire les symétriques de trois points du cercle pris au hasard, et les relier\n- Construire le symétrique $O'$ de $O$, puis le cercle de centre $O'$ de rayon ${{eval:2*r}}~\\unit{cm}$\n- Retracer le même cercle de centre $O$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La symétrie conserve les longueurs : le symétrique d'un cercle est un **cercle de même rayon**, centré au **symétrique du centre**.",
+					"On construit $O'$, puis le cercle de centre $O'$ de rayon $\\textcolor{{{color:primary.0}}}{{{r}}~\\unit{cm}}$. Relier trois points donnerait un triangle, pas un cercle."
+				]
+			},
+			"hint": "Un cercle est fixé par son centre et son rayon."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "centre symétrique, même rayon",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trois points",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rayon double",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même cercle",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
