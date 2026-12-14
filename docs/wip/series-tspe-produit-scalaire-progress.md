@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, découpage et composition proposés._
+_Mis à jour le 2026-12-14, découpage et composition validés._
 
-- **État** : découpage et composition proposés sur une page à cocher (validations 1 et 2 réunies) · **Prochaine
-  action** : lire la réponse de David (page à cocher, `ArtifactData list verdicts`, et son message), puis phase 0 du lot
-  (23 neufs + erreurs prévues de 20 publiés) · **En attente de David** : validation du découpage et de la composition,
-  3 questions ci-dessous · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** :
+- **État** : découpage et composition validés (2026-12-14, « oui » aux 3 questions, aucune fiche cochée contre) ;
+  phase 0 du lot proposée · **Prochaine action** : à sa validation, worktree `../ubumaths-wt-series-tspe-produit-scalaire`,
+  générateur du lot (23 neufs) + lots d'erreurs prévues (20 publiés), simulation, essai local · **En attente de David** :
+  validation de la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** :
   aucun (journal sur `main`).
 
 ---
@@ -69,9 +69,72 @@ https://claude.ai/artifact/3qQpT5ynxQmH2btwwUgaF8 (capacité `db`).
 4 Méthodes, 5 Applications, 2 Problèmes (cube). Préparation : « Le produit scalaire dans le plan » et « Orthogonalité
 et projeté dans le plan » (9 questions chacune, modèles de 1re spé).
 
+### Réponse de David (2026-12-14)
+
+« oui » : découpage et composition validés tels quels (page à cocher : aucune fiche refusée), et oui aux trois questions
+ci-dessous (ch. 10 écarté, deux Préparations de 1re spé, erreurs prévues des 5 modèles de 1re spé aussi).
+
 ### Questions posées à David
 
 1. Écarter les modèles et variations qui demandent une équation de plan, une représentation paramétrique ou une
    équation de sphère, et les laisser au ch. 10 ? Recommandation : oui.
 2. Préparation : deux séries de modèles de 1re spé, `niveauxPreparation: ["1_SPE"]` ? Recommandation : oui.
 3. Erreurs prévues : compléter aussi les 5 modèles de 1re spé de la Préparation ? Recommandation : oui.
+
+## Lot des modèles : phase 0 (proposée le 2026-12-14)
+
+Tous `grades: ['T_SPE']`, un point chacun. Erreurs prévues : trois par case (jusqu'à cinq) pour les cases d'écriture ;
+pour les choix, un message par mauvaise option qui dit le piège. Les cartes n'ont pas d'erreur (non évaluables).
+
+### Partie 1 — Le produit scalaire dans l'espace
+
+| N   | Série               | Ce qu'il demande                                                                                                      | Forme        | Point    | Erreurs prévues (pièges visés)                                                         |
+| --- | ------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------ | -------- | -------------------------------------------------------------------------------------- |
+| N1  | Définition · Cours  | Carte : définition (dans un plan qui contient les deux vecteurs), u⃗·u⃗ = ‖u⃗‖², symétrie, bilinéarité, orthogonalité | carte        | TSPE-342 | —                                                                                      |
+| N2  | Définition · Cours  | Vrai ou faux sur les règles de calcul (4 var.)                                                                        | vrai/faux    | TSPE-555 | « produit nul ⇒ un vecteur nul » (confusion avec les réels) ; distributivité mal faite |
+| N3  | Coordonnées · Cours | Carte : base et repère orthonormés, xx′ + yy′ + zz′, norme, distance, cosinus                                         | carte        | TSPE-344 | —                                                                                      |
+| N4  | Coordonnées · Cours | Choix sur les formules (4 var.)                                                                                       | choix simple | TSPE-345 | xy′ + yx′ ; norme sans racine ; somme des coordonnées ; base orthogonale non normée    |
+| N5  | Normes · Cours      | Carte : ‖u⃗ ± v⃗‖², formules de polarisation                                                                          | carte        | TSPE-347 | —                                                                                      |
+| N6  | Normes · Cours      | Vrai ou faux (4 var.)                                                                                                 | vrai/faux    | TSPE-558 | « Pythagore toujours » ; inégalité triangulaire prise pour une égalité                 |
+| N7  | Calculer · Méthodes | « Quelle expression du produit scalaire ? » selon les données (coordonnées, normes, cube, angle)                      | choix simple | TSPE-342 | méthode faisable mais pas adaptée aux données (message : ce qui manque)                |
+
+### Partie 2 — Orthogonalité dans l'espace
+
+| N   | Série                           | Ce qu'il demande                                                                                   | Forme               | Point    | Erreurs prévues (pièges visés)                                                                            |
+| --- | ------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------------------------------------------------- |
+| N8  | Droites et plans · Cours        | Carte : droites orthogonales / perpendiculaires, droite orthogonale à un plan                      | carte               | TSPE-348 | —                                                                                                         |
+| N9  | Droites et plans · Cours        | Vrai ou faux (4 var.)                                                                              | vrai/faux           | TSPE-559 | « orthogonales ⇒ sécantes » ; une seule droite du plan suffit                                             |
+| N10 | Droites et plans · Méthodes     | « Quelle démarche ? » pour montrer une orthogonalité (4 var.)                                      | choix simple        | TSPE-352 | une seule droite du plan ; deux vecteurs colinéaires du plan ; produit avec un point au lieu d'un vecteur |
+| N11 | Droites et plans · Applications | Cube (bloc solide) : la droite est-elle orthogonale au plan ? choix avec la raison (3 var.)        | choix simple        | TSPE-563 | « oui » par une seule droite du plan ; « non » par une non-sécance                                        |
+| N12 | Vecteur normal · Cours          | Carte : vecteur normal, plan par A de normal n⃗, plans perpendiculaires, plan médiateur            | carte               | TSPE-349 | —                                                                                                         |
+| N13 | Vecteur normal · Cours          | Choix (3 var.)                                                                                     | choix simple        | TSPE-560 | un seul vecteur du plan ; deux colinéaires ; ensemble = droite ou sphère ; parallèles ⇔ orthogonaux       |
+| N14 | Vecteur normal · Applications   | n⃗ normal à (ABC) ? cases n⃗·AB⃗, n⃗·AC⃗, puis oui/non (2 var.)                                    | cases + choix       | TSPE-349 | AB⃗ pris à l'envers (signe) ; somme xx′ + yy′ sans z ; « oui » sur un seul produit nul                    |
+| N15 | Vecteur normal · Applications   | M dans le plan par A de normal n⃗ ? case AM⃗·n⃗ puis choix ; ou coordonnée manquante de M (2 var.) | case + choix / case | TSPE-560 | OM⃗·n⃗ au lieu de AM⃗·n⃗ ; erreur de signe en isolant ; MA⃗ au lieu de AM⃗ (sans effet, pas d'erreur)     |
+
+### Partie 3 — Projeté orthogonal, distances et angles
+
+| N   | Série                  | Ce qu'il demande                                                                            | Forme         | Point    | Erreurs prévues (pièges visés)                                                                    |
+| --- | ---------------------- | ------------------------------------------------------------------------------------------- | ------------- | -------- | ------------------------------------------------------------------------------------------------- |
+| N16 | Projeté · Cours        | Carte : projeté sur une droite, sur un plan ; point le plus proche ; distance               | carte         | TSPE-350 | —                                                                                                 |
+| N17 | Projeté · Cours        | Choix : caractériser le projeté, la distance (3 var.)                                       | choix simple  | TSPE-561 | MH⃗ colinéaire au directeur ; orthogonal à un seul vecteur du plan ; MA pour A quelconque         |
+| N18 | Projeté · Méthodes     | Ranger les étapes : distance à une droite, à un plan donné par A et n⃗ (2 var.)             | ranger        | TSPE-356 | (ordre seul)                                                                                      |
+| N19 | Projeté · Applications | Distance de M au plan par A de normal n⃗, sans équation : cases t, puis distance (2 var.)   | cases         | TSPE-562 | t de signe opposé ; ‖n⃗‖ oubliée (distance = \|t\|) ; MA au lieu de MH                            |
+| N20 | Projeté · Applications | Cube : projeté d'un sommet sur une face, sur un plan diagonal (choix sur la figure, 3 var.) | choix simple  | TSPE-561 | sommet le plus proche « à l'œil » ; milieu d'une arête ; centre de la mauvaise face               |
+| N21 | Angles · Méthodes      | « Quelle démarche ? » angle, longueur, distance, aire (4 var.)                              | choix simple  | TSPE-354 | Pythagore sans triangle rectangle ; Al-Kashi sans longueur ; distance à un point quelconque       |
+| N22 | Grandeurs · Problèmes  | Cube d'arête a : coordonnées de AG⃗, BD⃗, BE⃗, produits scalaires, (AG) ⊥ (BDE)             | cases + choix | TSPE-563 | coordonnées de G inversées ; BD⃗ = D − B mal fait ; conclusion par un seul produit nul            |
+| N23 | Grandeurs · Problèmes  | Même cube : volume de ABDE (a³/6), aire de BDE, distance de A à (BDE)                       | cases         | TSPE-625 | a³/3 (base × hauteur sans 1/3 ou avec 1/2 oublié) ; aire √3/2 a² sans le carré de BD ; a/√3 ↔ a√3 |
+
+### Erreurs prévues des modèles publiés (complétées dans le même lot)
+
+Export (`export-question-templates.ts`), ajout des `expectedErrors` (et de leurs specs) aux cases d'écriture des
+variations retenues, contrôle par script que rien d'autre ne change, puis `update-published-questions.ts` lancé par David.
+
+- Tle spé (15) : `f42d3f90` bilinéarité (v1–v3), `49b2182f` symétrie (v1, v2), `1277a5b6` calculer (v1, v2),
+  `119b9148` norme (v1), `62e446cb` distance (v1), `2af3814b` ‖u + v‖² (v1–v3), `7c8bd127` polarisation (v1),
+  `294206b9` paramètre (v1, v2), `4f056eb3` distance point–droite (v1), `274804ba` démonstration (v1),
+  `ca36b9c4` angle (v1, v2), `2edf8213` longueur (v1, v2), `aaa16821` aire et volume (v1, v2), `b6392aeb` Leibniz
+  (v2, v3), `31d52b00` sphère circonscrite (v1, v2, v4).
+- 1re spé (5, Préparation) : `ba8ae428` normes et angle (v1–v4), `fe407c88` coordonnées (v1–v4), `d520539a`
+  bilinéarité (v1–v3), `74363137` norme d'une somme (v1–v3), `f7c15433` Al-Kashi (v1–v4).
+- Un modèle dont une case n'admet aucune erreur d'élève prévisible est dit ici, avec la raison, au lieu d'une erreur
+  inventée.
