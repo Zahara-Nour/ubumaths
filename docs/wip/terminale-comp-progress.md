@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après la PR des séries de la convexité._
+_Mis à jour le 2026-12-14, après #4069 (séries de la loi géométrique)._
 
 - **État** : chapitres 1 (Suites, 23 séries), 2 (Continuité et variations, 38 séries), 3 (Loi binomiale, 34
-  séries), 4 (Logarithme, 30 séries) 5 (Ajustement, 29 séries, `scripts/series/chapitres/T_COMP-ajustement.json`) et 6 (Convexité,
-  10 séries, `T_COMP-convexite.json`, aucun modèle neuf) faits · **Prochaine action** : `/series-chapitre T_COMP` → chapitre 7, Loi géométrique (`series-tcomp-geometrique`) · **En attente de David** : rien · **Pièges en cours** :
+  séries), 4 (Logarithme, 30 séries) 5 (Ajustement, 29 séries, `scripts/series/chapitres/T_COMP-ajustement.json`) 6 (Convexité,
+  10 séries, `T_COMP-convexite.json`, aucun modèle neuf) et 7 (Loi géométrique, 13 séries, `T_COMP-geometrique.json`, 10 modèles neufs) faits · **Prochaine action** : `/series-chapitre T_COMP` → chapitre 8, Primitives et équations différentielles (`series-tcomp-equa-diff`) · **En attente de David** : rien · **Pièges en cours** :
   modèles en `draft`, sans chapitre de classe lié : les séries rattachées ne seront publiées nulle part tant qu'une
   classe n'est pas liée · **Worktree / branche** : aucun (journal sur `main`).
 
@@ -99,18 +99,18 @@ modèles dans l'ordre, 6 sections chacun, titres exacts.
 
 Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session propre par chapitre.
 
-| #   | Modèle de chapitre (titre court) | Séries                                         | Chantier                   |
-| --- | -------------------------------- | ---------------------------------------------- | -------------------------- |
-| 1   | Suites                           | ✅ 23 séries (#3929), `T_COMP-suites.json`     | `series-tcomp-suites`      |
-| 2   | Continuité et variations         | ✅ 38 séries (#3955), `T_COMP-continuite.json` | `series-tcomp-continuite`  |
-| 3   | Loi binomiale                    | ✅ 34 séries (#3995), `T_COMP-binomiale.json`  | `series-tcomp-binomiale`   |
-| 4   | Logarithme                       | ✅ 30 séries (#4021), `T_COMP-logarithme.json` | `series-tcomp-logarithme`  |
-| 5   | Ajustement                       | ✅ 29 séries (#4046), `T_COMP-ajustement.json` | `series-tcomp-ajustement`  |
-| 6   | Convexité                        | ✅ 10 séries, `T_COMP-convexite.json`          | `series-tcomp-convexite`   |
-| 7   | Loi géométrique                  | à faire                                        | `series-tcomp-geometrique` |
-| 8   | Primitives et équa. diff.        | à faire                                        | `series-tcomp-equa-diff`   |
-| 9   | Intégration                      | à faire                                        | `series-tcomp-integration` |
-| 10  | Lois à densité                   | à faire                                        | `series-tcomp-densite`     |
+| #   | Modèle de chapitre (titre court) | Séries                                          | Chantier                   |
+| --- | -------------------------------- | ----------------------------------------------- | -------------------------- |
+| 1   | Suites                           | ✅ 23 séries (#3929), `T_COMP-suites.json`      | `series-tcomp-suites`      |
+| 2   | Continuité et variations         | ✅ 38 séries (#3955), `T_COMP-continuite.json`  | `series-tcomp-continuite`  |
+| 3   | Loi binomiale                    | ✅ 34 séries (#3995), `T_COMP-binomiale.json`   | `series-tcomp-binomiale`   |
+| 4   | Logarithme                       | ✅ 30 séries (#4021), `T_COMP-logarithme.json`  | `series-tcomp-logarithme`  |
+| 5   | Ajustement                       | ✅ 29 séries (#4046), `T_COMP-ajustement.json`  | `series-tcomp-ajustement`  |
+| 6   | Convexité                        | ✅ 10 séries, `T_COMP-convexite.json`           | `series-tcomp-convexite`   |
+| 7   | Loi géométrique                  | ✅ 13 séries (#4069), `T_COMP-geometrique.json` | `series-tcomp-geometrique` |
+| 8   | Primitives et équa. diff.        | à faire                                         | `series-tcomp-equa-diff`   |
+| 9   | Intégration                      | à faire                                         | `series-tcomp-integration` |
+| 10  | Lois à densité                   | à faire                                         | `series-tcomp-densite`     |
 
 ## Répartition des points du programme entre les chapitres (validée par David le 2026-12-12)
 
@@ -145,6 +145,7 @@ Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore inc
 | 4. Logarithme               | 1 série de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-13) : « La fonction exponentielle (rappels de 1re) » — propriétés algébriques de exp, sens de variation, courbe, eᵘ = eᵛ et eᵘ < eᶜ (10 questions)                                                                                                                                               | Rien d'incomplet en 1re spé pour ce chapitre                                                                                                                     |
 | 5. Ajustement               | 1 série de modèles de 2de (`niveauxPreparation: ["2"]`, validée par David le 2026-12-13) : « Droites et indicateurs (rappels de 2de) » — pente par deux points, équation réduite, fonction affine par deux images, modéliser par une fonction affine, moyenne (linéarité, ajout d'une valeur), interpréter un quartile (10 questions)                                                         | Rien d'incomplet en 2de pour ce chapitre ; 6 cases de la Préparation et des emprunts gardent moins de trois erreurs prévues (journal du chantier, « Lot écrit ») |
 | 6. Convexité                | 1 série de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, validée par David le 2026-12-14) : « Sécantes, tangentes et variations (rappels de 1re) » — pente d'une sécante, nombre dérivé et pente de la tangente, équation de la tangente (cours puis calcul), signe de f′ et variations, lire f′(a) sur un graphique, variations lues sur la courbe de f′ (9 questions, Cours en tête) | Rien d'incomplet en 1re spé pour ce chapitre                                                                                                                     |
+| 7. Loi géométrique          | 1 série de modèles de 2de et de 1re spé (`niveauxPreparation: ["2", "1_SPE"]`, validée par David le 2026-12-14) : « Probabilités conditionnelles et épreuves répétées (rappels) » — définition de P_A(B), vrai ou faux, formule du produit, chemin d'épreuves indépendantes, « n − 1 échecs puis un succès », « au moins un succès » (9 questions)                                            | Rien d'incomplet en 2de ni en 1re spé pour ce chapitre                                                                                                           |
 
 **2026-12-13 : la 1re spé est complète** (séries des 8 chapitres faites, journal `premiere-spe-progress.md`). Relu
 d'après la nouvelle étape de `/series-chapitre` § 6 :

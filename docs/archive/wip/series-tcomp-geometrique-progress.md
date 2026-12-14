@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, séries écrites en prod (PR du fichier ouverte)._
+_Mis à jour le 2026-12-14, après #4069 — chantier clos._
 
-- **État** : 10 modèles neufs publiés ; 13 séries (86 questions) écrites en prod par
-  `scripts/series/chapitres/T_COMP-geometrique.json`, rattachées au modèle de chapitre, publiées dans 0 chapitre ·
-  **Prochaine action** : merge de la PR du fichier, puis finir (§ 6 du skill : journal d'année, Préparations des
-  autres années, versement) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre sans chapitre
-  de classe lié · **Worktree / branche** : `../ubumaths-wt-series-tcomp-geometrique-fichier`,
-  `feat/series-tcomp-geometrique-fichier`.
+- **État** : clos. 10 modèles neufs publiés ; 13 séries (86 questions) en prod, rattachées au modèle de chapitre
+  (`scripts/series/chapitres/T_COMP-geometrique.json`) ; chapitre 7 coché dans `terminale-comp-progress.md` ·
+  **Prochaine action** : aucune (chapitre suivant : `/series-chapitre T_COMP`) · **En attente de David** : rien ·
+  **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part tant qu'aucune
+  classe n'est liée) · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -36,7 +35,7 @@ ou géométrique, l'absence de mémoire en situation, les problèmes du thème �
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
 
-Données : [`questions/series-tcomp-geometrique-composition.py`](questions/series-tcomp-geometrique-composition.py).
+Données : [`questions/series-tcomp-geometrique-composition.py`](../../wip/questions/series-tcomp-geometrique-composition.py).
 Page à cocher, une fiche par modèle rangée par série : https://claude.ai/artifact/WYCsfdF8wdh3XYDuESYweD (capacité `db`).
 
 Une partie, « Loi géométrique » :
@@ -144,3 +143,4 @@ ce lot, lancé par David, les livre aux deux chantiers.
 - 2026-12-14 : relecture validée par David dans la conversation (« je valide », aucun verdict en base) ; `publier-lot` simulé : 10/10 passent ; `--publier` demandé à David.
 - 2026-12-14 : `publier-lot --publier` par David : 10/10 publiés (vérifié) ; fichier des séries écrit, simulé, essayé en local ; `--publier` demandé.
 - 2026-12-14 : `creer-series-chapitre --publier` par David ; vérifié en prod : 13 séries, 0 sans notion ni partie, 13 rattachées au modèle, Préparation dans sa section, 0 publication (aucun chapitre de classe lié) ; ids commités.
+- 2026-12-14 : PR #4069 mergée (`pr:merger`) ; chapitre 7 coché au journal d'année (ligne « Préparations à revoir » écrite : rien d'incomplet en 2de ni en 1re spé) ; aucune Préparation d'un niveau suivant à revoir (Tle comp. est la dernière année) ; journal archivé.
