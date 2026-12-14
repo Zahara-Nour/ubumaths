@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition proposés._
+_Mis à jour le 2026-12-14, phase 0 du lot proposée._
 
-- **État** : découpage et composition publiés sur une page (validations 1 et 2) · **Prochaine action** : après le « oui »
-  de David, phase 0 du lot (16 neufs, 17 publiés à compléter) · **En attente de David** : validation de la composition et
-  3 questions · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun.
+- **État** : découpage, composition et les 3 recommandations validés (« oui ») ; phase 0 du lot proposée ·
+  **Prochaine action** : après la validation 3, worktree `../ubumaths-wt-series-seconde-variations`, lot de 16 neufs et
+  erreurs prévues de 16 publiés · **En attente de David** : validation de la phase 0 du lot · **Pièges en cours** :
+  modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun.
 
 ---
 
@@ -74,7 +75,70 @@ calculatrice, 2-351), A2 (m comme taux d'accroissement), P1 (problèmes d'optimi
 3. Dichotomie (« balayage, dichotomie » au BO) : écrire un modèle ? Recommandation : non (la dichotomie sert à
    approcher une solution de f(x) = 0 ; pour un maximum elle forcerait un procédé hors du cours).
 
+**Réponse de David (2026-12-14)** : « oui » à la composition et aux trois recommandations : `niveauxAcceptes: ["3"]`,
+Préparation « Fonctions affines (3e) » avec `niveauxPreparation: ["3"]`, pas de modèle de dichotomie.
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-14)
+
+Tous `grades: ['2']`, un point chacun (le point impose le niveau). Titres sur la règle des Cours de 2de
+(« Cours : … », « Cours : …, vrai ou faux », « Méthode : … »), aucun déjà en prod (vérifié le 2026-12-14 ; voisins
+seulement en 1re spé, Tle et cycle 3). Cartes, vrai/faux, choix simples et étapes à ranger : pas d'erreur prévue
+(cases écrites par l'auteur, outil n° 124) ; le piège de chaque option va dans la correction. A1, A2 et P1 : trois
+erreurs prévues par case d'écriture, vérifiées sur les tirages. Le contenu de chaque modèle est celui de la
+composition validée ([fichier](questions/series-seconde-variations-composition.py)).
+
+| N   | Série                                | Titre proposé                                                          | Forme                | Point |
+| --- | ------------------------------------ | ---------------------------------------------------------------------- | -------------------- | ----- |
+| C1  | Sens de variation · Cours            | Cours : sens de variation d'une fonction                               | carte                | 2-345 |
+| C2  | Sens de variation · Cours            | Cours : sens de variation, vrai ou faux                                | vrai/faux, 5 var.    | 2-473 |
+| M1  | Sens de variation · Méthodes         | Méthode : comment décrire les variations ?                             | choix simple, 5 var. | 2-349 |
+| M2  | Sens de variation · Méthodes         | Méthode : dresser un tableau de variations, ranger les étapes          | ranger, 2 var.       | 2-349 |
+| A1  | Sens de variation · Applications     | Conjecturer les variations avec la calculatrice                        | saisie, 3 var.       | 2-351 |
+| C3  | Extrémums · Cours                    | Cours : maximum et minimum d'une fonction                              | carte                | 2-346 |
+| C4  | Extrémums · Cours                    | Cours : maximum et minimum, vrai ou faux                               | vrai/faux, 5 var.    | 2-346 |
+| M3  | Extrémums · Méthodes                 | Méthode : où chercher le maximum ?                                     | choix simple, 5 var. | 2-350 |
+| P1  | Extrémums · Problèmes                | Problème d'optimisation : lire un maximum                              | saisie, 4 var.       | 2-353 |
+| C5  | Coefficient directeur · Cours        | Cours : fonction affine, coefficient directeur et ordonnée à l'origine | carte                | 2-347 |
+| C6  | Coefficient directeur · Cours        | Cours : coefficient directeur et ordonnée à l'origine, vrai ou faux    | vrai/faux, 5 var.    | 2-474 |
+| M4  | Coefficient directeur · Méthodes     | Méthode : comment trouver m ou p ?                                     | choix simple, 5 var. | 2-347 |
+| A2  | Coefficient directeur · Applications | Coefficient directeur et taux d'accroissement                          | saisie, 3 var.       | 2-347 |
+| C7  | Variations et signe · Cours          | Cours : variations et signe d'une fonction affine                      | carte                | 2-348 |
+| C8  | Variations et signe · Cours          | Cours : variations et signe d'une fonction affine, vrai ou faux        | vrai/faux, 5 var.    | 2-352 |
+| M5  | Variations et signe · Méthodes       | Méthode : fonction affine, que regarder pour le sens et le signe ?     | choix simple, 5 var. | 2-352 |
+
+Point unique de la carte qui couvre deux points : C7 → 2-348 (C8 et M5 sur 2-352).
+
+**Erreurs prévues de 16 modèles publiés** repris dans les séries (`export-question-templates.ts`, puis
+`update-published-questions.ts --publier` lancé par David) : trois par case d'écriture, vérifiées sur les tirages par
+script (aucune qui coïncide avec la bonne réponse) ; un avertissement gardé seulement avec sa raison écrite ici. Les
+trois modèles de 3e (`c64028b0`, `0d0e88f5`, `b9771108`) gardent leurs niveaux : seules leurs erreurs prévues changent.
+Pistes, à fixer à la lecture des cases :
+
+| Modèle   | Titre                                                | Variations      | Pistes d'erreurs                                                                                                                              |
+| -------- | ---------------------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| 9e35f8ba | Lire un tableau de variations                        | v0, v1          | intervalle voisin ; intervalle écrit avec les images ; image lue à l'autre borne                                                              |
+| 7f82d15a | Dresser le tableau de variations lu sur sa courbe    | v1              | flèches inversées ; images des sommets échangées ; si le tableau à compléter ne prend pas d'erreur prévue, avertissement gardé avec sa raison |
+| 39154ac5 | Extremums lus sur une courbe                         | v0, v1          | abscisse donnée pour le maximum ; valeur donnée pour l'abscisse ; maximum et minimum échangés                                                 |
+| e372112e | Maximum et minimum sur un intervalle                 | v0, v1          | maximum sur tout l'intervalle au lieu de la partie ; abscisse et valeur échangées ; sommet hors de l'intervalle                               |
+| c64028b0 | Lire l'ordonnée à l'origine (3e)                     | v0 à v2         | abscisse à l'origine ; opposé ; coefficient directeur                                                                                         |
+| 0d0e88f5 | Lire un coefficient directeur entier (3e)            | v0, v1          | opposé ; inverse ; ordonnée à l'origine                                                                                                       |
+| b9771108 | Lire un coefficient directeur fractionnaire (3e)     | v0, v1          | quotient inversé ; opposé ; numérateur seul                                                                                                   |
+| 6670b161 | Fonction affine : variations, signe et droite        | v0, v1 (case 2) | $p/m$ ; $-m/p$ ; $-p$                                                                                                                         |
+| 6fc38e87 | Démontrer le sens de variation d'une fonction affine | v0              | $a - b$ ; $b + a$ ; $b - a + p$                                                                                                               |
+| 75fe996a | Résoudre l'équation $f(x)=k$                         | v0 à v2         | image de $k$ au lieu de l'antécédent ; opposé ; lecture sur l'axe des abscisses                                                               |
+| d49de3f3 | Résoudre f(x) = k (fonction affine)                  | v0 à v2         | $(k + p)/m$ ; $(k - p) \times m$ ; $k/m - p$                                                                                                  |
+| a55ad3b4 | Résoudre graphiquement une inéquation f(x) < k       | v0, v1          | sens inversé ; crochet fermé au lieu d'ouvert (ou l'inverse) ; antécédent mal lu                                                              |
+| aeaff491 | Résoudre f(x) < k (fonction affine)                  | v0, v1          | sens gardé avec $m < 0$ ; $(k + p)/m$ ; crochet                                                                                               |
+| d01cf16b | Approcher un maximum par balayage, en Python         | v0              | valeur du maximum au lieu de l'abscisse ; un pas de trop ; un pas de moins                                                                    |
+| f34d0f5f | Longueur approchée d'une portion de courbe           | v0              | $b - a$ (longueur horizontale) ; un seul segment ; somme sans la racine                                                                       |
+| 3cacefc5 | Boucle non bornée (while)                            | v0              | $n$ décalé de 1 ; $s$ avec un terme de trop ; $s$ avec un terme de moins                                                                      |
+
+**Pas de migration de déplacement** : aucun modèle du chapitre rangé sous un autre chapitre. La migration de
+rangement de la PR du lot range les 16 neufs (question d'accès : aucune, seul le rangement de modèles change).
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 20 points relevés, 43 modèles lus ; découpage et composition publiés sur une seule
   page.
+- 2026-12-14 : composition et trois recommandations validées par David (« oui ») ; phase 0 du lot proposée (16 neufs,
+  16 publiés à compléter).
