@@ -5,8 +5,10 @@
 	},
 	"grade": "6",
 	"niveauxPreparation": ["CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "bcb896b9-0cee-4bd3-a0b0-7c1ed1866165",
 			"title": "6e · Fraction et division · Cours",
 			"series_type": "course",
 			"notion": "définition",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "6ea509c6-9770-4c4a-843e-4e8f664eb993",
 			"title": "6e · Fraction et division · Méthodes",
 			"series_type": "methods",
 			"notion": "définition",
@@ -53,6 +56,7 @@
 			]
 		},
 		{
+			"id": "125971d2-0a42-4d65-9e7f-af71b95d536c",
 			"title": "6e · Fraction et division · Applications",
 			"series_type": "applications",
 			"notion": "définition",
@@ -95,6 +99,7 @@
 			]
 		},
 		{
+			"id": "ee3710ba-48f3-4a5f-9ad1-d2f91e944ac6",
 			"title": "6e · Fraction et division · Problèmes",
 			"series_type": "problems",
 			"notion": "définition",
@@ -112,6 +117,7 @@
 			]
 		},
 		{
+			"id": "0fbc5e2e-39c6-4bc7-bf20-8ca5cda5b66c",
 			"title": "6e · Entier, décimal ou non décimal · Cours",
 			"series_type": "course",
 			"notion": "forme décimale",
@@ -135,6 +141,7 @@
 			]
 		},
 		{
+			"id": "ac822cbf-2cf2-457c-9652-5233b281c4ca",
 			"title": "6e · Entier, décimal ou non décimal · Méthodes",
 			"series_type": "methods",
 			"notion": "forme décimale",
@@ -158,6 +165,7 @@
 			]
 		},
 		{
+			"id": "7df84b43-5c60-4b04-ab77-f96bbff4c571",
 			"title": "6e · Entier, décimal ou non décimal · Applications",
 			"series_type": "applications",
 			"notion": "forme décimale",
@@ -182,6 +190,7 @@
 			]
 		},
 		{
+			"id": "e4134fc1-fe40-4630-9644-d15f65407286",
 			"title": "6e · Fractions sur une demi-droite · Cours",
 			"series_type": "course",
 			"notion": "droite graduée",
@@ -199,6 +208,7 @@
 			]
 		},
 		{
+			"id": "effed5d4-6cc6-40a7-8e57-21277923fa41",
 			"title": "6e · Fractions sur une demi-droite · Méthodes",
 			"series_type": "methods",
 			"notion": "droite graduée",
@@ -216,6 +226,7 @@
 			]
 		},
 		{
+			"id": "edfa5bae-9f99-4c3a-af03-eadcb872ebdd",
 			"title": "6e · Fractions sur une demi-droite · Applications",
 			"series_type": "applications",
 			"notion": "droite graduée",
@@ -245,6 +256,7 @@
 			]
 		},
 		{
+			"id": "b319a0d0-a55d-470e-98fc-4cfa0d3d4d93",
 			"title": "6e · La fraction, un quotient · Bilan",
 			"series_type": "review",
 			"notion": "Fractions : sens et écritures",
@@ -364,6 +376,7 @@
 			]
 		},
 		{
+			"id": "ef5926a6-bb64-4780-b8ad-538fff528816",
 			"title": "6e · Égalités de fractions · Cours",
 			"series_type": "course",
 			"notion": "égalité de fractions",
@@ -387,6 +400,7 @@
 			]
 		},
 		{
+			"id": "2e1dba23-0ac3-401e-a326-87e3755349a5",
 			"title": "6e · Égalités de fractions · Méthodes",
 			"series_type": "methods",
 			"notion": "égalité de fractions",
@@ -404,6 +418,7 @@
 			]
 		},
 		{
+			"id": "b8dfc625-8883-419e-ad42-c30591a0bf54",
 			"title": "6e · Égalités de fractions · Applications",
 			"series_type": "applications",
 			"notion": "égalité de fractions",
@@ -435,6 +450,7 @@
 			]
 		},
 		{
+			"id": "c760715b-4c64-4588-a5f3-1156a0f895a0",
 			"title": "6e · Comparer des fractions · Cours",
 			"series_type": "course",
 			"notion": "ordre",
@@ -458,6 +474,7 @@
 			]
 		},
 		{
+			"id": "e8456cbf-6f6f-4611-abcc-929ba210f56e",
 			"title": "6e · Comparer des fractions · Méthodes",
 			"series_type": "methods",
 			"notion": "ordre",
@@ -475,6 +492,7 @@
 			]
 		},
 		{
+			"id": "b45ea240-0ee8-4e5e-a705-e25a2e0b0927",
 			"title": "6e · Comparer des fractions · Applications",
 			"series_type": "applications",
 			"notion": "ordre",
@@ -516,6 +534,7 @@
 			]
 		},
 		{
+			"id": "39b1b8e6-8ea3-49f8-af05-b8f9fc792e5b",
 			"title": "6e · Encadrer et ranger · Méthodes",
 			"series_type": "methods",
 			"notion": "ordre",
@@ -539,6 +558,7 @@
 			]
 		},
 		{
+			"id": "478da6c8-d99f-4fe1-87d8-5dea5a7be04a",
 			"title": "6e · Encadrer et ranger · Applications",
 			"series_type": "applications",
 			"notion": "ordre",
@@ -569,6 +589,7 @@
 			]
 		},
 		{
+			"id": "82eb6ad8-02a7-48e7-afc3-7520cdfd39cc",
 			"title": "6e · Comparer des fractions · Bilan",
 			"series_type": "review",
 			"notion": "Fractions : sens et écritures",
@@ -677,6 +698,7 @@
 			]
 		},
 		{
+			"id": "1b7c6c99-439c-47af-9860-f34b3b5c2fd0",
 			"title": "6e · Préparation · Les fractions au CM2",
 			"section": "Préparation",
 			"items": [
