@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4078._
+_Mis à jour le 2026-12-14, après #4082. Chantier clos._
 
-- **État** : 20 séries en prod, rattachées au modèle de chapitre (0 chapitre lié) ; journal d'année coché ·
-  **Prochaine action** : selon la réponse de David, compléter la Préparation « produit nul et x² = a » du Second degré
-  de 1re spé (C5 `0d18da49`, C6 `3cf9da89` en tête), puis archiver ce journal · **En attente de David** : oui ou non à
-  cet ajout · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun.
+- **État** : clos ; 20 séries en prod (#4078) ; Préparation « produit nul et x² = a » du Second degré de 1re spé
+  ouverte par C5 et C6 (#4082) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** :
+  modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun.
 
 ---
 
@@ -182,3 +181,6 @@ pnpm tsx scripts/update-published-questions.ts --lot series-2de-equations --publ
   lié). Vérifié en prod : 20 rattachées au modèle, aucune sans notion ni partie, 1 en section Préparation. #4078 mergée
   (fichier avec ses ids, générateur ; un job de CI annulé, relancé). Préparations des niveaux suivants relues : la ligne
   « 1 · Second degré » de 1re spé (produit nul et x² = a, sans Cours de 2de) est comblée par C5 et C6 ; proposé à David.
+- 2026-12-14 : David accepte l'ajout. `creer-series-chapitre --publier` sur `1_SPE-second-degre.json` par David :
+  1 série complétée, rien d'autre écrit ; vérifié en prod (0d18da49 ×1, 3cf9da89 ×2 en tête). PR #4082. Ligne de 1re spé
+  cochée. Rien à verser dans `docs/systeme/` ; aucun piège neuf pour le skill. Journal archivé.
