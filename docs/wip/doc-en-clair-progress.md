@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 ouverte._
+_Mis à jour le 2026-12-14, phase 0 : Q1–Q3 tranchées, captures proposées._
 
-- **État** : phase 0 ; forme proposée et exemple écrit sur `systeme/carnet-de-liaison.md` (plus bas),
-  rien encore dans les docs ni dans le code. · **Prochaine action** : attendre l'avis de David sur
-  l'exemple et les questions Q1–Q3. · **En attente de David** : Q1–Q3. · **Pièges** : l'« En clair »
-  se vérifie contre le code comme le reste (pas de fait recopié du journal). · **Worktree / branche** :
-  aucun (doc seule sur `main` jusqu'à la PR de la page).
+- **État** : phase 0 ; exemple du carnet validé (Q1), ordre prof d'abord (Q2), `pratiques/` aussi
+  (Q3) ; David ajoute des captures d'écran. · **Prochaine action** : réponse de David sur Q4 et le
+  découpage (plus bas), puis PR A. · **En attente de David** : Q4, découpage. · **Pièges** :
+  l'« En clair » se vérifie contre le code ; captures sur la base LOCALE, comptes fictifs, jamais la
+  prod (dépôt public, élèves mineurs). · **Worktree / branche** : aucun encore.
 
 ## Demande de David (2026-12-14)
 
@@ -43,6 +43,29 @@ Questions :
 - **Q1** — la forme de l'exemple ci-dessous convient-elle (longueur, ton, niveau de détail) ?
 - **Q2** — ordre : les parties que David utilise comme prof d'abord ?
 - **Q3** — `pratiques/` (comment on travaille ensemble) : un « En clair » aussi, ou seulement `systeme/` ?
+
+## Réponses de David (2026-12-14)
+
+- **Q1, Q2, Q3** : oui (forme de l'exemple, prof d'abord, `pratiques/` aussi).
+- **Ajout de David** : des images (captures) bien choisies pour illustrer.
+
+## Captures — proposition (2026-12-14)
+
+- **Q4** — captures **refaites par une commande** : la doc dit ce qu'elle montre (page, compte
+  fictif, téléphone ou ordinateur) ; `pnpm doc:captures` refait toutes les images quand l'écran
+  change, depuis le serveur de dev du worktree et la base locale (comme `pnpm voir`). Prof en format
+  ordinateur, élève et parent en format téléphone. Images compressées ; publiques comme tout le
+  dépôt (données fictives seulement).
+
+## Découpage proposé (2026-12-14, à valider)
+
+1. **PR A — la page** : « En clair » affiché, le reste replié sous « Détails techniques » ; images
+   des docs affichées (poids embarqué mesuré).
+2. **PR B — `pnpm doc:captures`** : images déclarées dans les docs, refaites depuis le serveur de dev
+   du worktree.
+3. **Lots d'écriture** (doc seule, commits sur `main`, en parallèle de A) : parties du prof d'abord
+   (classes, évaluations, cahier, cours, fiches), puis le reste de `systeme/`, puis `pratiques/`.
+   Chaque « En clair » confronté au code ; captures ajoutées une fois B mergée.
 
 ## Exemple : `systeme/carnet-de-liaison.md`
 
