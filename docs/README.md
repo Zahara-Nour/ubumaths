@@ -14,6 +14,10 @@ Vocabulaire du domaine : [CONTEXT.md](../CONTEXT.md) (glossaire unique). Règles
 
 Les **données de travail** lues par des scripts et des tests (corrections, relecture) vivent hors de docs/, sous [`data/`](../data/). [Chiphres/](Chiphres/) est le lore de l'univers (contenu éditorial).
 
+## Pratiques à connaître
+
+[environnement-de-dev](pratiques/environnement-de-dev.md) (outillage) · [tester-sur-un-autre-appareil](pratiques/tester-sur-un-autre-appareil.md) (lien Tailscale iPhone / MacBook) · [skills-claude](pratiques/skills-claude.md) · [notation-unites](pratiques/notation-unites.md) · [fiches-exercices](pratiques/fiches-exercices.md) · [observabilite-erreurs-prod](pratiques/observabilite-erreurs-prod.md) · [css-color-tokens](pratiques/css-color-tokens.md) (`var(--color-*)`) · [warning-svelte](pratiques/warning-svelte.md) · [panel-simplifications](systeme/mathast/panel-simplifications.md) · [convention-equivalence](systeme/mathast/convention-equivalence.md).
+
 ## Doc à jour : `couvre:`
 
 Chaque doc déclare dans son en-tête YAML le code qu'elle **décrit** (`couvre:`). La garde

@@ -53,6 +53,17 @@ donc une garde mécanique ; ailleurs, une règle courte suffit.
 4. **`docs/wip/<sujet>-progress.md` commité au premier commit.** Laissé non
    suivi, il est invisible des autres sessions et meurt avec un
    `worktree remove --force`. C'est le seul point de rendez-vous entre sessions.
+   En tête, un bloc **`## Reprendre ici`** (≤ 15 lignes, réécrit à chaque PR mergée,
+   l'historique reste en dessous) :
+
+   ```markdown
+   ## Reprendre ici
+
+   _Mis à jour le AAAA-MM-JJ, après #NNNN._
+
+   - **État** : … · **Prochaine action** : … · **En attente de David** : … · **Pièges en cours** : … · **Worktree / branche** : …
+   ```
+
 5. **Ports** : ⛔ jamais de serveur de dev dans le dépôt principal ; dans un worktree, un port libre à partir de 5176 (`--strictPort` échoue si le port est pris : prendre le suivant). Jamais 5173, celui de David. `pnpm dev` refuse de démarrer dans le dépôt principal (`scripts/garde-dev-depot-principal.sh`).
    ⛔ **`pnpm kill:servers` est interdit depuis un worktree** : il tue les ports
    5173→5180 **et** Supabase (54321) (`scripts/kill-servers.sh`), donc le serveur de l'utilisateur et la base
