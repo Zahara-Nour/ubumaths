@@ -146,7 +146,7 @@ P2). Question d'accès : personne ne lit rien de neuf (brouillons, visibles des 
 12. P1 « Problème : une clôture avec un portail » : terrain L m sur l m, portail de p m ; grillage = 2 × (L + l) − p.
     Erreurs : 2 × (L + l) (portail pas retiré) ; L + l − p (demi-tour) ; 2 × (L + l) − 2p (portail retiré deux fois).
 13. P2 « Problème : la distance parcourue par une roue » : diamètre D cm, n tours, π ≈ 3,14, réponse en m. Erreurs :
-    3,14 × D ÷ 100 (n oublié) ; n × 3,14 × D ÷ 200 (D pris pour le rayon… moitié) ; n × 3,14 × 2D ÷ 100 (2 × π × D).
+    3,14 × D ÷ 100 (n oublié) ; n × 3,14 × (D ÷ 2) ÷ 100 (π × R au lieu de π × D) ; n × 3,14 × 2D ÷ 100 (2 × π × D).
 14. P3 « Problème : le ruban d'une boîte ronde » : couvercle de diamètre D cm, ruban tout autour plus n cm pour le nœud.
     Erreurs : 3,14 × D (nœud oublié) ; 2 × 3,14 × D + n ; 3,14 × D ÷ 2 + n.
 15. P4 « Problème : la bordure d'un cadre » : cadre rectangulaire a m sur b cm, bordure en cm. Erreurs : 2 × (a + b)
