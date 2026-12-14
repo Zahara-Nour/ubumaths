@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, phase 0 du lot validée, lot en cours d'écriture._
 
-- **État** : composition validée (22 séries, 143 questions) ; phase 0 du lot proposée (W1 à W14, erreurs prévues de
-  15 publiés) · **Prochaine action** : après le « oui » de David, worktree `../ubumaths-wt-series-tcomp-equa-diff`,
-  générateur `docs/wip/questions/series-tcomp-equa-diff.py`, erreurs des publiés par un agent par partie ·
-  **En attente de David** : la phase 0 du lot · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié
-  · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 validée (« oui ») ; worktree ouvert ; 14 neufs (`docs/wip/questions/series-tcomp-equa-diff.py`) et
+  erreurs des 15 publiés (`…-erreurs-p1.py`, `…-erreurs-p2.py`, lot `equa-diff-erreurs-tcomp` ajouté à
+  `update-published-questions.ts`) en cours ; générateur du fichier des séries prêt (`…-fichier.py`) ·
+  **Prochaine action** : specs vertes, essai local, brouillons en prod par David · **En attente de David** : rien ·
+  **Pièges en cours** : modèle de chapitre sans chapitre de classe lié · **Worktree / branche** :
+  `../ubumaths-wt-series-tcomp-equa-diff`, `feat/series-tcomp-equa-diff`.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -132,7 +133,10 @@ que seuls `expectedErrors` et les specs ajoutées changent). Familles visées, t
 Une case où aucune erreur d'élève ne coïncide jamais avec la bonne réponse sur les tirages garde ses trois erreurs ;
 sinon il en reste moins, et le journal dit pourquoi.
 
+**Réponse de David (2026-12-14)** : « oui » à la phase 0 du lot.
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
 - 2026-12-14 : composition et questions 1 à 6 validées (« oui ») ; phase 0 du lot proposée (W1 à W14, erreurs de 15 publiés).
+- 2026-12-14 : phase 0 du lot validée ; worktree, lot confié à trois agents (neufs, erreurs p1, erreurs p2).

@@ -1,0 +1,124 @@
+{
+	"migration": "supabase/migrations/20261214170219_questions_tspe_series_equations_espace_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "e292a28a-1271-4a4e-a5c4-be34c4bb4672",
+			"title": "Cours : représentation paramétrique d'une droite de l'espace",
+			"fichier": "N01-cours-carte-representation-parametrique.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-363"]
+		},
+		{
+			"id": "67b7e99a-1ab8-4271-a7d8-a966f3c71210",
+			"title": "Cours : vrai ou faux sur les représentations paramétriques de droites",
+			"fichier": "N02-cours-vrai-faux-representation-parametrique.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-366"]
+		},
+		{
+			"id": "bc200726-cd79-49c8-9f65-bca1973898d8",
+			"title": "Méthode : quelle démarche avec une représentation paramétrique ?",
+			"fichier": "N03-methode-representations-parametriques.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-365"]
+		},
+		{
+			"id": "b20b85a4-aa36-4133-b11b-8c7c7847267b",
+			"title": "Cours : vecteur normal et équation cartésienne d'un plan",
+			"fichier": "N04-cours-carte-equation-cartesienne-d-un-plan.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-364"]
+		},
+		{
+			"id": "5cb16425-30cd-48de-8546-49ea9ec1faa5",
+			"title": "Cours : vrai ou faux sur les équations cartésiennes de plans",
+			"fichier": "N05-cours-vrai-faux-equation-cartesienne.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-565"]
+		},
+		{
+			"id": "424177e5-fc72-45ef-a1a7-f33aba1c2f0e",
+			"title": "Méthode : quelle démarche pour une équation cartésienne de plan ?",
+			"fichier": "N06-methode-equation-cartesienne-d-un-plan.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-367"]
+		},
+		{
+			"id": "12effd34-f5f0-4a08-a022-decf8f2f1f9b",
+			"title": "Méthode : quel système écrire pour une base ou des points coplanaires ?",
+			"fichier": "N07-methode-quel-systeme-ecrire.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-371"]
+		},
+		{
+			"id": "210dc698-e31c-402c-9429-bd6fd130ea79",
+			"title": "Cours : intersections dans l'espace et solutions d'un système",
+			"fichier": "N08-cours-carte-intersections-et-systemes.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-568"]
+		},
+		{
+			"id": "8b827e25-9b4e-4ffa-9291-d46bd2c6f5bb",
+			"title": "Cours : vrai ou faux sur les intersections de droites et de plans",
+			"fichier": "N09-cours-vrai-faux-positions-relatives.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-568"]
+		},
+		{
+			"id": "7744065b-8bd7-483e-b03c-c7beabd9697c",
+			"title": "Méthode : quelle démarche pour une position relative ou une intersection ?",
+			"fichier": "N10-methode-positions-relatives.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-567"]
+		},
+		{
+			"id": "2171a1cb-7783-49fe-956f-67611c95582f",
+			"title": "Méthode : les étapes du calcul des coordonnées d'un projeté orthogonal",
+			"fichier": "N11-methode-etapes-projete-en-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-369"]
+		},
+		{
+			"id": "6af86b6c-da0c-4f5c-978f-c90a2becf5b8",
+			"title": "Problème : intersection de la diagonale (EC) du cube et du plan (BDG)",
+			"fichier": "N12-probleme-cube-droite-ec-et-plan-bdg.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-567"]
+		},
+		{
+			"id": "5ceca55d-611a-49a3-a4e8-b59d8e1dfcf1",
+			"title": "Problème : distance du sommet O au plan (ABC) d'un tétraèdre trirectangle",
+			"fichier": "N13-probleme-tetraedre-distance-de-o-au-plan-abc.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-369"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

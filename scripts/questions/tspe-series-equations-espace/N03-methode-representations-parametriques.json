@@ -1,0 +1,230 @@
+{
+	"id": "bc200726-cd79-49c8-9f65-bca1973898d8",
+	"rangement": {
+		"noeud": "Géométrie > Espace > représentation paramétrique",
+		"point": "TSPE-365"
+	},
+	"title": "Méthode : quelle démarche avec une représentation paramétrique ?",
+	"description": "Choisir la démarche : M sur d ?, représentation de (AB), parallèle à d′ par A, même droite ? (pièges : une seule équation, somme de coordonnées, point pris pour un vecteur, une condition sur deux)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La droite $d$ a pour représentation paramétrique $\\begin{cases}x=x_A+a\\,t\\\\y=y_A+b\\,t\\\\z=z_A+c\\,t\\end{cases}$ ($t\\in\\mathbb{R}$). Pour savoir si le point $M$ appartient à $d$, on…\n\n```choix\n- cherche $t$ avec une des trois équations, puis on vérifie les deux autres avec ce $t$.\n- vérifie qu'une des trois équations a une solution $t$.\n- remplace $t$ par $0$ et on compare avec les coordonnées de $M$.\n- calcule le produit scalaire de $\\overrightarrow{AM}$ et de $\\vec{u}\\left(a\\,;\\,b\\,;\\,c\\right)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M\\in d$ quand **un même** $t$ vérifie les trois équations : on le cherche avec une équation, puis on le teste dans les deux autres.",
+					"Une seule équation a presque toujours une solution : elle ne suffit pas. $t=0$ ne donne que le point $A$. Un produit scalaire nul dirait que $\\overrightarrow{AM}$ est **orthogonal** à $d$, pas sur $d$."
+				]
+			},
+			"hint": "Une droite est donnée par un point et un vecteur directeur."
+		},
+		{
+			"statement": "Pour écrire une représentation paramétrique de la droite $(AB)$, on utilise…\n\n```choix\n- le point $A$ et le vecteur directeur $\\overrightarrow{AB}$.\n- le point $A$ et le vecteur directeur $\\vec{u}\\left(x_A+x_B\\,;\\,y_A+y_B\\,;\\,z_A+z_B\\right)$.\n- le point $A$ et le vecteur directeur $\\overrightarrow{OA}$.\n- le milieu de $\\left[AB\\right]$ et un vecteur normal à $\\overrightarrow{AB}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ est sur $(AB)$ et $\\overrightarrow{AB}$ la dirige : $\\overrightarrow{AB}\\left(x_B-x_A\\,;\\,y_B-y_A\\,;\\,z_B-z_A\\right)$, arrivée moins départ.",
+					"Une somme de coordonnées ne donne pas la direction de $(AB)$, ni $\\overrightarrow{OA}$, qui part de l'origine. Dans l'espace, une infinité de vecteurs sont normaux à $\\overrightarrow{AB}$ : ils ne fixent pas la droite."
+				]
+			},
+			"hint": "Une droite est donnée par un point et un vecteur directeur."
+		},
+		{
+			"statement": "La droite $d'$ a pour représentation paramétrique $\\begin{cases}x=2-t\\\\y=4t\\\\z=1+3t\\end{cases}$ ($t\\in\\mathbb{R}$). Pour la droite passant par $A$ et parallèle à $d'$, on utilise…\n\n```choix\n- le point $A$ et le vecteur directeur $\\left(-1\\,;\\,4\\,;\\,3\\right)$ lu dans $d'$.\n- le point $A$ et le vecteur $\\left(2\\,;\\,0\\,;\\,1\\right)$ lu dans $d'$.\n- le point $\\left(2\\,;\\,0\\,;\\,1\\right)$ de $d'$ et le vecteur $\\overrightarrow{OA}$.\n- le point $A$ et un vecteur normal à $\\left(-1\\,;\\,4\\,;\\,3\\right)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux droites parallèles ont des vecteurs directeurs colinéaires : on garde celui de $d'$, les **coefficients de $t$**, soit $\\left(-1\\,;\\,4\\,;\\,3\\right)$, et on part de $A$.",
+					"$\\left(2\\,;\\,0\\,;\\,1\\right)$ est un **point** de $d'$ (les termes constants), pas un vecteur directeur. Un vecteur normal donnerait une droite orthogonale, pas parallèle."
+				]
+			},
+			"hint": "Une droite est donnée par un point et un vecteur directeur."
+		},
+		{
+			"statement": "Pour savoir si deux représentations paramétriques décrivent la même droite, on…\n\n```choix\n- vérifie que leurs vecteurs directeurs sont colinéaires et qu'un point de l'une est sur l'autre.\n- vérifie que les deux représentations sont écrites de la même façon.\n- vérifie seulement que leurs vecteurs directeurs sont colinéaires.\n- vérifie seulement qu'elles ont un point commun.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vecteurs directeurs colinéaires : les droites sont **parallèles**. Un point commun en plus : elles sont **confondues**.",
+					"Deux représentations différentes peuvent décrire la même droite. Des vecteurs colinéaires seuls donnent peut-être deux droites strictement parallèles, un point commun seul deux droites sécantes."
+				]
+			},
+			"hint": "Une droite est donnée par un point et un vecteur directeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "un t pour les trois équations",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une équation",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : t = 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit scalaire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "A et AB",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme des coordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : OA",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : vecteur normal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "coefficients de t",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : termes constants",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point de d′ et OA",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : vecteur normal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "colinéaires et point commun",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : même écriture",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : colinéaires seulement",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point commun seulement",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

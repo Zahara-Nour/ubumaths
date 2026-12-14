@@ -3,7 +3,7 @@ chantier series-3e-fonctions-lineaires, exportés de la prod dans
 scripts/questions/3-series-fonctions-lineaires-publies/ (`export-question-templates.ts`) :
 81dda1bd, 45247528, eb04ebf7, 77500c81, 19889310 (les 10 autres : un autre générateur).
 
-Phase 0 validée par David (journal docs/wip/series-3e-fonctions-lineaires-progress.md). Même
+Phase 0 validée par David (journal docs/archive/wip/series-3e-fonctions-lineaires-progress.md). Même
 démarche que series-3e-statistiques-publies.py : seules les cases listées reçoivent des erreurs ;
 ni les variables, ni les conditions, ni les specs d'origine ne changent. Le juge compare la
 valeur : chaque erreur est vérifiée sur TOUS les tirages par énumération exhaustive des variables

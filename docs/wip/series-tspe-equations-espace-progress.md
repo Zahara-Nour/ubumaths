@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR #4074 ouverte (lot + migration de rangement)._
+_Mis à jour le 2026-12-14, après le `db:migrate` de #4074._
 
-- **État** : 13 brouillons en prod, erreurs des 17 publiés écrites en prod ; PR #4074 (lot + migration) ·
-  **Prochaine action** : après le merge, `migration list --linked`, puis `db:migrate` par David ; relecture dans
-  `/dev/modeles?noeud=T_SPE&statut=draft` ; publication par David ; fichier des séries (worktree neuf
-  `<sujet>-fichier`) · **En attente de David** : `db:migrate` après le merge, puis relecture des 13 ·
-  **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; question 2 (Positions · Applications, 11 q.)
-  ouverte jusqu'au fichier des séries · **Worktree / branche** : `../ubumaths-wt-series-tspe-equations-espace`
-  (retiré au merge).
+- **État** : 13 brouillons en prod, rangés et tagués ; erreurs des 17 publiés en prod · **Prochaine action** : au
+  « je valide » de David, `publier-lot` en simulation puis `--publier` par David ; puis fichier des séries (worktree
+  neuf `series-tspe-equations-espace-fichier`) · **En attente de David** : relecture des 13 dans
+  `/dev/modeles?noeud=T_SPE&statut=draft` (seuls brouillons de Tle spé) · **Pièges en cours** : modèle de chapitre
+  en `draft`, 0 chapitre lié ; question 2 (Positions · Applications, 11 q.) ouverte jusqu'au fichier des séries ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -161,4 +160,8 @@ rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&sta
   Test `migrations-rangement-tags.test.ts` rouge sans elle (4 échecs), vert avec. Question d'accès : personne ne lit
   rien de neuf (brouillons). `security-auditor` : aucun finding (corps identique à la sœur du produit scalaire hors
   données ; prod mesurée : 13 brouillons sans nœud ni tag).
-- PR #4074, `pr:merger` lancé.
+- PR #4074 : CI verte ; `pr:merger` arrêté par le diff > 20 000 lignes (HTTP 406), contrôles lus (aucun non-`pass`
+  hors « skipping »), `gh pr merge --merge` : MERGED ; worktree et branche retirés.
+- Prod (lecture) : dernière migration jouée `20261214121203` ; la nôtre seule en attente.
+- `db:migrate` par David : la nôtre seule appliquée. Vérifié en prod : 13 modèles, 13 rangés, 13 tagués, 13
+  brouillons ; ce sont les seuls brouillons de Tle spé.

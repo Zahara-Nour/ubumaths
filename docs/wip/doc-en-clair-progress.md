@@ -1,0 +1,160 @@
+# Chantier `doc-en-clair` — des docs lisibles par David
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-14, phase 0 : Q1–Q3 tranchées, captures proposées._
+
+- **État** : phase 0 ; exemple du carnet validé (Q1), ordre prof d'abord (Q2), `pratiques/` aussi
+  (Q3) ; David ajoute des captures d'écran. · **Prochaine action** : réponse de David sur Q4 et le
+  découpage (plus bas), puis PR A. · **En attente de David** : Q4, découpage. · **Pièges** :
+  l'« En clair » se vérifie contre le code ; captures sur la base LOCALE, comptes fictifs, jamais la
+  prod (dépôt public, élèves mineurs). · **Worktree / branche** : aucun encore.
+
+## Demande de David (2026-12-14)
+
+« J'ai feuilleté la doc : c'est destiné à qui ? À moi ou à toi ? Tu as besoin de docs complètes pour
+travailler, mais moi j'ai besoin de docs lisibles et sans aller trop loin dans la technique. Pour
+l'instant, je considère que les pages sont illisibles pour moi. »
+
+Choix : **option 1**, une partie pour David en tête de chaque doc, la page Documentation n'affiche
+qu'elle, la technique reste dessous, repliée. Pas forcément concise : claire mais assez détaillée pour
+savoir :
+
+- ce que fait l'appli, partie par partie ;
+- les décisions d'architecture et leurs raisons ;
+- comment utiliser les différentes parties ;
+- les améliorations qu'on pourrait apporter.
+
+Écartée : une doc à part (`docs/guide/`), deux textes à tenir d'accord par sujet.
+
+## Phase 0 — proposition (2026-12-14)
+
+- **Titre** : « En clair » (pas « En bref » : la partie n'est pas courte).
+- **Quatre sous-parties, toujours dans cet ordre** : Ce que ça fait · Comment s'en servir (par
+  personne : prof, élève, parent, admin) · Les décisions et pourquoi · Ce qu'on pourrait améliorer.
+- **Règles d'écriture** : vocabulaire de l'écran et de CONTEXT.md ; aucun nom de fichier, de table, de
+  fonction, de code d'écart ; une date quand une décision en a une ; les améliorations viennent des
+  limites connues, des ADR et du registre des écarts, jamais inventées.
+- **Page** (PR) : « En clair » affiché ; le reste sous un bloc replié « Détails techniques ».
+- **Tenue à jour** : la skill `doc-a-jour` relit l'« En clair » quand elle touche une doc.
+
+Questions :
+
+- **Q1** — la forme de l'exemple ci-dessous convient-elle (longueur, ton, niveau de détail) ?
+- **Q2** — ordre : les parties que David utilise comme prof d'abord ?
+- **Q3** — `pratiques/` (comment on travaille ensemble) : un « En clair » aussi, ou seulement `systeme/` ?
+
+## Réponses de David (2026-12-14)
+
+- **Q1, Q2, Q3** : oui (forme de l'exemple, prof d'abord, `pratiques/` aussi).
+- **Ajout de David** : des images (captures) bien choisies pour illustrer.
+
+## Captures — proposition (2026-12-14)
+
+- **Q4** — captures **refaites par une commande** : la doc dit ce qu'elle montre (page, compte
+  fictif, téléphone ou ordinateur) ; `pnpm doc:captures` refait toutes les images quand l'écran
+  change, depuis le serveur de dev du worktree et la base locale (comme `pnpm voir`). Prof en format
+  ordinateur, élève et parent en format téléphone. Images compressées ; publiques comme tout le
+  dépôt (données fictives seulement).
+
+## Découpage proposé (2026-12-14, à valider)
+
+1. **PR A — la page** : « En clair » affiché, le reste replié sous « Détails techniques » ; images
+   des docs affichées (poids embarqué mesuré).
+2. **PR B — `pnpm doc:captures`** : images déclarées dans les docs, refaites depuis le serveur de dev
+   du worktree.
+3. **Lots d'écriture** (doc seule, commits sur `main`, en parallèle de A) : parties du prof d'abord
+   (classes, évaluations, cahier, cours, fiches), puis le reste de `systeme/`, puis `pratiques/`.
+   Chaque « En clair » confronté au code ; captures ajoutées une fois B mergée.
+
+## Exemple : `systeme/carnet-de-liaison.md`
+
+### Ce que ça fait
+
+Le carnet de liaison permet aux parents de suivre le travail de leur enfant **sans créer de compte**.
+Chaque parent (deux au plus par élève) reçoit par courriel un lien personnel vers une page qui montre :
+
+- le prénom de l'enfant ;
+- une case par semaine depuis la rentrée, qui dit combien de jours il a travaillé : 0, 1, 2 ou 3,
+  4 et plus (jamais le nombre exact, ni les jours) ;
+- le nombre de révisions en retard ;
+- les évaluations faites ou non (jamais la note) ;
+- les liens du cahier de texte et du cours de sa classe.
+
+L'élève voit exactement la même page dans son Cabinet (« Tes parents voient cette page »), avec la
+liste des courriels envoyés à ses parents.
+
+Les parents ne reçoivent pas un bilan chaque semaine. Un courriel part **seulement quand quelque chose
+cloche** : une évaluation pas faite une semaine après l'échéance, des révisions en retard depuis
+longtemps, plusieurs jours de classe sans travail. Au plus un par semaine, et rien pendant les
+vacances, sauf pour une évaluation à rendre. Une fois par trimestre, un courriel **positif** part s'il
+y a du vrai à dire (« a travaillé régulièrement », « révisions à jour »). Un parent de deux enfants
+reçoit un seul courriel qui parle des deux.
+
+Tout se compte depuis la rentrée, ou depuis l'arrivée de l'élève dans la classe ; un changement de
+classe en cours d'année ne remet rien à zéro.
+
+### Comment s'en servir
+
+**Le prof** — bouton « Carnet de liaison » de la liste des classes :
+
+1. **Activer** le carnet pour la classe ; la page annonce d'avance combien de courriels vont partir.
+2. Régler les **seuils** des alertes (combien de jours de retard ou d'inactivité).
+3. **« Envoyer les liens manquants »** : les parents déjà connus (consentement parental) reçoivent
+   leur lien ; les adresses à confirmer reçoivent une demande de confirmation.
+4. Par élève : voir où en est chaque adresse (à confirmer, confirmée, rejetée par la messagerie…),
+   ajouter une adresse, renvoyer la confirmation, envoyer un nouveau lien, **retirer** une adresse
+   fausse, **couper le partage** (par exemple un élève majeur qui le demande).
+
+Ensuite, rien à faire : chaque jour vers 17 h (18 h l'été), Chiphre envoie les liens aux nouveaux
+arrivés et les alertes.
+
+**L'élève** — entrée « Carnet de liaison » du menu : voir sa page, les courriels partis, ajouter
+l'adresse d'un parent.
+
+**Le parent** :
+
+1. Il reçoit « Confirmer mon adresse » (sauf si l'adresse vient du consentement parental : elle est
+   déjà confirmée). Il peut aussi répondre « Je ne suis pas le parent ».
+2. Après confirmation, il reçoit son lien par courriel ; à garder.
+3. « Ne plus recevoir ces courriels » en un clic : la page reste ouverte.
+4. Lien perdu : page « J'ai perdu mon lien » ; un nouveau lien arrive, l'ancien ne marche plus.
+
+**L'admin** — page des tâches planifiées : lancer le passage du jour à la main.
+
+### Les décisions et pourquoi
+
+Décidé le 2026-11-16 (ADR 0040), complété ensuite :
+
+- **Pas de compte parent** : trop lourd, et la règle d'octobre est que le parent ne voit rien du compte
+  de l'enfant. À rediscuter pour l'offre payante.
+- **Un lien par parent**, pas un par famille : on peut couper l'un sans l'autre, et on sait d'où
+  vient une fuite.
+- **Des courriels sur alerte seulement**, pas de bilan hebdomadaire : les familles sont déjà
+  submergées.
+- **Jamais les notes** : elles relèvent de l'offre payante et ouvriraient une nouvelle question de
+  confidentialité.
+- **L'élève ne peut pas cacher son carnet** : l'autorité parentale court jusqu'à 18 ans. Un élève
+  majeur demande au prof de couper le partage ; pas d'arrêt automatique à 18 ans, qui obligerait à
+  enregistrer la date de naissance.
+- **Ni temps passé** (mal mesuré : un onglet ouvert compterait comme du travail), **ni avertissements
+  de comportement** (mal compris hors de la classe).
+- **« Retirer une adresse » sert à corriger une adresse fausse**, pas à écarter un parent : un parent
+  qui a l'autorité parentale a le droit d'être informé.
+- **Accepté le 2026-11-16** : un nouveau lien annule l'ancien avant l'envoi du courriel ; si l'envoi
+  échoue, le parent attend le renvoi (le prof voit « dernier envoi en échec »). Une gêne, sans fuite.
+- **Un seul courriel par parent et par jour** (2026-11-24), même avec deux enfants.
+
+### Ce qu'on pourrait améliorer
+
+- Les **élèves hors classe** n'ont pas de carnet.
+- Un **nouveau type de travail** n'apparaît dans le carnet que si on l'y ajoute exprès.
+- Retirer une adresse ou couper le partage **ne ferme pas les liens du cahier et du cours** que le
+  parent a déjà vus : il faut que le prof les renouvelle.
+- Dans un courriel qui parle de deux enfants, le « Se désabonner » de la messagerie n'arrête que le
+  **premier** ; les autres s'arrêtent par leur propre bouton.
+- Un parent de deux enfants dont les alertes tombent des jours différents peut recevoir **deux
+  courriels dans la semaine**.
+- L'historique des courriels est effacé au bout d'**un an** : ni l'élève ni le prof ne voient les
+  plus anciens.
+- Plus tard, avec l'offre payante : les notes, un compte parent.
