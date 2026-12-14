@@ -8,6 +8,7 @@ import {
 	blocklyLineContent,
 	exerciseLineContent,
 	pythonExerciseLineContent,
+	seriesLineContent,
 	worksheetLineContent,
 	worksheetReferenceLabel
 } from '../worksheet-line';
@@ -113,6 +114,22 @@ describe('pythonExerciseLineContent (mon-travail PR 9)', () => {
 		expect(line).toBe(
 			`[[python_exercise:${ID.toLowerCase()}|Exercice Python]]\njusqu’à la question 3`
 		);
+		expect(isCitationOnly(line)).toBe(false);
+	});
+});
+
+describe('seriesLineContent (mon-travail PR 10)', () => {
+	const ID = 'ABCDEF12-3456-4789-8abc-def0123456aa';
+
+	it('la référence seule : la ligne ne fait que citer, titre nettoyé de [ ] |', () => {
+		const line = seriesLineContent(ID, 'Fractions [1] | rappel');
+		expect(line).toBe(`[[series:${ID.toLowerCase()}|Fractions 1 rappel]]`);
+		expect(isCitationOnly(line)).toBe(true);
+	});
+
+	it('avec du texte en plus : ligne mixte ; sans titre : « Série »', () => {
+		const line = seriesLineContent(ID, '', 'jusqu’à tout réussir');
+		expect(line).toBe(`[[series:${ID.toLowerCase()}|Série]]\njusqu’à tout réussir`);
 		expect(isCitationOnly(line)).toBe(false);
 	});
 });

@@ -109,6 +109,11 @@ export interface WorkItem {
 	 */
 	citedPython?: HomeworkCitedPython;
 	/**
+	 * Travail du cahier de texte qui cite des séries (mon-travail PR 10).
+	 * Absent pour une ligne sans série citée.
+	 */
+	citedSeries?: HomeworkCitedSeries;
+	/**
 	 * Travail du cahier de texte qui ne fait que citer (fiches, Blocs, contrôles) : « fait »
 	 * automatique, pas de case à cocher, même si l'état des contenus cités est illisible.
 	 */
@@ -164,6 +169,17 @@ export interface HomeworkCitedPython {
 	notOpen: boolean;
 	/** Exercices réussis (un essai juste, Q39) / exercices cités. */
 	solved: number;
+	total: number;
+}
+
+/** Ce que la carte d'un travail à faire sait des séries qu'il cite (mon-travail PR 10). */
+export interface HomeworkCitedSeries {
+	/** « Fait » automatique, pas de case (faux quand une série citée est introuvable). */
+	automatic: boolean;
+	/** Une série citée au moins est introuvable : l'élève coche lui-même. */
+	missing: boolean;
+	/** Modèles réussis depuis la séance (Q43) / modèles des séries citées. */
+	mastered: number;
 	total: number;
 }
 

@@ -486,3 +486,56 @@ describe('HomeworkItemCard — exercices Python cités (mon-travail PR 9)', () =
 		await expect.element(page.getByText('1 / 2 exercices Python réussis')).toBeVisible();
 	});
 });
+
+describe('HomeworkItemCard — séries citées (mon-travail PR 10)', () => {
+	const SERIE = 'abcdef12-3456-4789-8abc-def0123456ee';
+	const cite = `[[series:${SERIE}|Fractions]]`;
+
+	it('série en cours : lien de lancement, « 2 / 5 modèles réussis », pas de case', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					homeworkAutomatic: true,
+					citedSeries: { automatic: true, missing: false, mastered: 2, total: 5 }
+				})
+			}
+		});
+
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).not.toBeInTheDocument();
+		await expect
+			.element(page.getByRole('link', { name: /Fractions/ }))
+			.toHaveAttribute('href', `/automaths/serie/${SERIE}`);
+		await expect.element(page.getByText('2 / 5 modèles réussis')).toBeVisible();
+	});
+
+	it('tous les modèles réussis : « Série faite »', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					homeworkAutomatic: true,
+					citedSeries: { automatic: true, missing: false, mastered: 5, total: 5 }
+				})
+			}
+		});
+
+		await expect.element(page.getByText('Série faite')).toBeVisible();
+	});
+
+	it('série introuvable (point 6) : « Série introuvable » et la case pour s’en sortir', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					homeworkAutomatic: false,
+					citedSeries: { automatic: false, missing: true, mastered: 0, total: 0 }
+				})
+			}
+		});
+
+		await expect.element(page.getByText('Série introuvable')).toBeVisible();
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).toBeVisible();
+		await expect.element(page.getByTestId('homework-series-progress')).not.toBeInTheDocument();
+	});
+});

@@ -37,6 +37,10 @@
 	par ton professeur » ; « Exercice Python réussi » (ou « 1 / 2 exercices Python réussis ») au
 	premier essai juste.
 
+	Séries citées (mon-travail PR 10) : le lien lance toujours la série ; « 2 / 5 modèles réussis »
+	(modèles réussis depuis la séance), « Série faite » quand tous le sont. Série introuvable :
+	« Série introuvable », et la ligne garde sa case.
+
 	Coche : la case change tout de suite ; le serveur enregistre ; en cas
 	d'échec, message « La coche n'a pas été enregistrée » et retour à l'état
 	précédent. En cas de succès, la page se recharge pour ranger la carte
@@ -82,6 +86,12 @@
 		if (!python || python.solved === 0) return null;
 		if (python.solved === python.total && python.total === 1) return 'Exercice Python réussi';
 		return `${python.solved} / ${python.total} exercices Python réussis`;
+	});
+	const series = $derived(item.citedSeries);
+	const seriesLabel = $derived.by(() => {
+		if (!series || series.missing || series.total === 0) return null;
+		if (series.mastered === series.total) return 'Série faite';
+		return `${series.mastered} / ${series.total} modèles réussis`;
 	});
 	const automatic = $derived(Boolean(item.homeworkAutomatic));
 	const blocksLabel = $derived.by(() => {
@@ -191,6 +201,12 @@
 		</p>
 	{/if}
 
+	{#if series?.missing}
+		<p class="text-xs text-muted-foreground" data-testid="homework-series-missing">
+			Série introuvable
+		</p>
+	{/if}
+
 	{#if controls?.notGiven}
 		<p class="text-xs text-muted-foreground" data-testid="homework-assessments-not-given">
 			Pas encore donné par ton professeur
@@ -214,6 +230,9 @@
 			{/if}
 			{#if pythonLabel}
 				<Badge variant="outline" data-testid="homework-python-solved">{pythonLabel}</Badge>
+			{/if}
+			{#if seriesLabel}
+				<Badge variant="outline" data-testid="homework-series-progress">{seriesLabel}</Badge>
 			{/if}
 			{#if progressLabel}
 				<span class="text-xs text-muted-foreground" data-testid="homework-progress">
