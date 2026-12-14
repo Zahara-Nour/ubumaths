@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-15, décisions R1–R8 validées par David._
 
-- **État** : phase 0 close pour les trois sortes de correction (§ Décisions du 2026-12-15, R1–R8) ; aucun code écrit · **Prochaine action** : étape 1 de l'ordre R8 (règle de rédaction des énoncés : doc + skills qui créent des modèles, commit direct si 100 % doc), puis étape 2 (QA : 7 `feedback` supprimés, 2 énoncés de durées réécrits), une PR par étape · **En attente de David** : rien pour l'étape 1 ; plus tard Q2, Q4, Q5 de l'ancienne phase 0 (Q1 et Q3 dépassées) · **Pièges en cours** : ne pas refaire ce que l'ADR 0017 et Q91–Q101 ont tranché ; « correction simple » = résultat attendu de `CONTEXT.md` (terme à accorder) ; le journal vit sur `main` (l'exemplaire de la branche est périmé) · **Worktree / branche** : `ubumaths-wt-corrections-modeles` · `feat/corrections-demo` (page de démonstration, sans PR, en retard sur `main` depuis le 2026-11-18) ; une étape avec code → nouveau worktree depuis `origin/main`
+- **État** : phase 0 close pour les trois sortes de correction (§ Décisions du 2026-12-15, R1–R8) ; aucun code écrit · **Prochaine action** : étape 1 de l'ordre R8 (règle de rédaction des énoncés : doc + skills qui créent des modèles, commit direct si 100 % doc), puis étape 2 (QA : 7 `feedback` supprimés, 2 énoncés de durées réécrits), une PR par étape · **En attente de David** : rien pour l'étape 1 ; plus tard Q2, Q4, Q5 de l'ancienne phase 0 (Q1 et Q3 dépassées) · **Pièges en cours** : ne pas refaire ce que l'ADR 0017 et Q91–Q101 ont tranché ; vocabulaire R9 : **résultat attendu** = réponses seules, **correction simple** = lignes à cases face à la réponse de l'élève ; `expected-result.ts` construit en fait la correction simple (noms de code à renommer à l'étape 3) ; le journal vit sur `main` (l'exemplaire de la branche est périmé) · **Worktree / branche** : `ubumaths-wt-corrections-modeles` · `feat/corrections-demo` (page de démonstration, sans PR, en retard sur `main` depuis le 2026-11-18) ; une étape avec code → nouveau worktree depuis `origin/main`
 
 ## Origine
 
@@ -175,6 +175,10 @@ Remarques de David (2026-12-14), à traiter :
 - **R7 (cas 3)** : cases particulières traitées en dernier, sorte par sorte, image de l'actuel + proposition
   plus légère ; d'abord choix (749), courbe (124), ranger (85).
 - **R8 (ordre)** : 1) règle de rédaction (doc, skills) ; 2) R1 ; 3) R3 ; 4) R4 + R6 branchés partout ; 5) R7 ; 6) lot de reprise des énoncés. Une PR par étape ; marquage concise / détaillée (Q4) après.
+- **R9 (vocabulaire, `CONTEXT.md`)** : **résultat attendu** = les réponses seules (même notion que le PDF
+  « Réponses » d'une fiche) ; **correction simple** (terme nouveau) = lignes de l'énoncé à cases complétées, face
+  à la réponse de l'élève ; **correction** concise ↔ détaillée inchangée. Dans ce journal, « réponses seules »
+  (R4, R6) se lit désormais « résultat attendu ».
 
 ## Questions de phase 0 (en attente de David)
 
@@ -193,6 +197,7 @@ Remarques de David (2026-12-14), à traiter :
 
 ## Journal
 
+- 2026-12-15 : R9, vocabulaire changé dans `CONTEXT.md` (résultat attendu / correction simple).
 - 2026-12-15 : David valide R1–R8 (trois sortes de correction, rédaction des énoncés, ordre des étapes).
 - 2026-12-14 : reprise ; trois sortes de correction (David), TinyMath relu, prod relevée ; questions QA–QD une par une.
 
