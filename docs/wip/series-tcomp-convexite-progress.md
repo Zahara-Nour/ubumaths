@@ -4,10 +4,9 @@
 
 _Mis à jour le 2026-12-14, à l'ouverture._
 
-- **État** : inventaire fait, découpage et composition proposés (page à cocher) · **Prochaine action** : après le « oui »
-  de David, générer `scripts/series/chapitres/T_COMP-convexite.json`, simulation, essai local, `--publier` par David ·
-  **En attente de David** : validation du découpage et de la composition, trois questions ci-dessous · **Pièges en
-  cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage et composition **validés** (2026-12-14), aucun modèle à écrire · **Prochaine action** : générer `scripts/series/chapitres/T_COMP-convexite.json`, simulation, essai local, `--publier` par David ·
+  **En attente de David** : rien · **Pièges en
+  cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : `../ubumaths-wt-series-tcomp-convexite`, `feat/series-tcomp-convexite`.
 
 ---
 
@@ -59,6 +58,12 @@ Page à cocher, une fiche par série : https://claude.ai/artifact/Rb1XT9kkU6qBDz
 2. Préparation de 1re spé, `niveauxPreparation: ["1_SPE"]` ? Recommandation : oui.
 3. Lorenz `fdbc6cb0` (v0, v3) en Problèmes et une question au bilan, bien que son énoncé définisse l'indice de Gini
    par une intégrale (non demandée ; intégration au ch. 9) ? Recommandation : oui.
+
+### Réponse de David (2026-12-14)
+
+« oui », en réponse au message qui demandait la validation du découpage et de la composition **et** une réponse aux
+trois questions : **1. oui** (`niveauxAcceptes: ["T_SPE"]`) ; **2. oui** (`niveauxPreparation: ["1_SPE"]`) ; **3. oui**
+(Lorenz `fdbc6cb0` v0, v3 en Problèmes, v0 au bilan). Découpage et composition validés.
 
 ## Journal
 
