@@ -1,0 +1,91 @@
+{
+	"id": "be7d3a16-8cae-4115-9b2c-6fdddf460446",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-293"
+	},
+	"title": "Algorithme : simuler le rang du premier succès en Python",
+	"description": "Simulation de la loi géométrique : compléter la condition while random() >= p de premier_succes(p), puis comparer la moyenne de 1000 simulations à 1/p",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un essai réussit avec la probabilité `p`. En Python, `random()` renvoie un nombre au hasard entre $0$ et $1$ : l'essai est réussi quand `random() < p`.\n\nComplète la condition de la boucle pour que `premier_succes(p)` renvoie le rang du premier essai réussi (le premier essai a le rang $1$).\n\n```python-a-ecrire\nfonction: premier_succes\ndepart: |\n  from random import random\n\n  def premier_succes(p):\n      n = 1\n      while ...:\n          n = n + 1\n      return n\nsolution: |\n  from random import random\n\n  def premier_succes(p):\n      n = 1\n      while random() >= p:\n          n = n + 1\n      return n\nessais: premier_succes(0.5) ; premier_succes(0.2) ; premier_succes(0.9) ; premier_succes(0.1)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Tant que l'essai échoue, c'est-à-dire tant que `random() >= p`, on compte un essai de plus : `while random() >= p:`.",
+					"Chaque passage dans la condition fait un nouvel essai. La valeur renvoyée suit la loi géométrique de paramètre `p`."
+				]
+			},
+			"hint": "L'essai échoue quand random() n'est pas inférieur à p."
+		},
+		{
+			"statement": "On simule la loi géométrique avec les fonctions ci-dessous.\n\n```python\nfrom random import random\n\ndef premier_succes(p):\n    n = 1\n    while random() >= p:\n        n = n + 1\n    return n\n\ndef moyenne(p, N):\n    S = 0\n    for i in range(N):\n        S = S + premier_succes(p)\n    return S / N\n```\n\n`moyenne(0.2, 1000)` renvoie `5.043`. Que peut-on en dire ?\n\n```choix\n- C'est proche de $E(X)=\\dfrac{1}{0{,}2}=5$ : la moyenne de nombreuses simulations est proche de l'espérance\n- Le programme est faux : il devrait renvoyer exactement $5$\n- C'est la probabilité de réussir au cinquième essai\n- Un nouvel appel de `moyenne(0.2, 1000)` renverra encore `5.043`\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"`moyenne(p, N)` fait la moyenne de $N$ rangs de premier succès. Pour $N$ grand, elle est proche de l'espérance $E(X)=\\dfrac{1}{p}=5$.",
+					"Elle n'est pas exactement $5$ et change d'un appel à l'autre : c'est une simulation."
+				]
+			},
+			"hint": "Que vaut l'espérance d'une loi géométrique de paramètre $0{,}2$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Programme Python (compté juste d'office)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [""],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "proche de E(X)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : exactement 5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(X = 5)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même valeur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, après `db:migrate`._
 
-- **État** : découpage, composition, questions 1 à 5 validés ; **phase 0 du lot proposée** (section « Lot des
-  modèles : phase 0 ») · **Prochaine action** : au « oui », ouvrir le worktree `ubumaths-wt-series-tcomp-geometrique`
-  et écrire le lot (générateur `docs/wip/questions/series-tcomp-geometrique.py`) · **En attente de David** : « oui »
-  à la phase 0 ; lancer le lot `binomiale-erreurs-tspe` (erreurs des 3 publiés, déjà écrites) · **Pièges en cours** :
-  modèle de chapitre sans chapitre de classe lié · **Worktree / branche** : aucun.
+- **État** : 10 brouillons en prod, rangés et tagués (vérifié) · **Prochaine action** : lire les verdicts de
+  relecture (`question_template_reviews`), corriger, `publier-lot.ts --dir` en simulation, puis fichier des séries
+  (worktree neuf `series-tcomp-geometrique-fichier`) · **En attente de David** : relecture des 10 brouillons dans
+  `/dev/modeles?noeud=T_COMP&statut=draft` (les seuls brouillons de Tle comp.) ; aucun verdict en base le 2026-12-14 · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié · **Worktree / branche** :
+  aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -99,8 +99,33 @@ ce lot, lancé par David, les livre aux deux chantiers.
 
 **Réponse de David (2026-12-14)** : « je valide » la phase 0.
 
+## Lot écrit (2026-12-14)
+
+- Worktree `../ubumaths-wt-series-tcomp-geometrique`, branche `feat/series-tcomp-geometrique`.
+- **10 neufs** : générateur `docs/wip/questions/series-tcomp-geometrique.py` → `scripts/questions/tcomp-series-geometrique/`.
+  `question:specs` 10/10 (code 0, specs vertes, aucun avertissement) ; erreurs prévues à valeurs fixes, comparées par
+  le générateur (`distinctes`) : aucune n'égale la bonne réponse. Messages des specs sous leur forme réécrite
+  (`REECRIT`). `create-questions` en simulation contre la prod : 10 à créer, 0 déjà en base. Essai en base locale
+  (copie des fichiers) : 10 créés ; aperçus admin des 10 (`pnpm voir --compte admin --chrome`) : 0 erreur de console.
+- W6 renommé « Loi géométrique : trouver un seuil avec le logarithme » (une variation est P(X > n) < s).
+- W8 v1 et W9 : erreurs adaptées à la situation (dé : P(X = 6), P(X > 5), 5/6 ; appels : exposant k, p et 1 − p
+  échangés, succès oublié) ; W9 v0 a une case choix « 100 ans n'est pas une durée certaine ».
+
+## Brouillons en prod, migration, PR (2026-12-14)
+
+- David a créé les 10 brouillons en prod (`create-questions --publier`) : 10 créés, ids commités.
+- `migration-rangement.ts` : 10 « rangé », aucun refus → `20261214111816_questions_tcomp_series_geometrique_rangement_tags.sql`.
+  Test `migrations-rangement-tags.test.ts` rouge sans elle (5 échecs), vert avec. Question d'accès : personne ne lit rien
+  de neuf (brouillons). `security-auditor` : aucun finding (structure identique à la migration sœur de la binomiale de
+  Tle spé ; prod mesurée : 10 brouillons sans nœud ni tag, 7 points sur leurs sous-notions).
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
 - 2026-12-14 : composition et questions 1 à 5 validées (« oui ») ; prochaine étape : phase 0 du lot.
 - 2026-12-14 : phase 0 du lot proposée (W1 à W10) ; erreurs des 3 publiés déjà dans le lot de #4058.
+- 2026-12-14 : phase 0 validée ; lot écrit, specs vertes, essai local ; brouillons en prod demandés à David.
+- 2026-12-14 : brouillons créés par David ; migration de rangement, preuve rouge, audit ; PR ouverte.
+- 2026-12-14 : PR #4063 mergée (`pr:merger`) ; migration `20261214111816` seule en attente en prod.
+- 2026-12-14 : `db:migrate` par David ; vérifié en prod : 10 brouillons, 10 rangés, 10 tagués (le point de la phase 0) ; seuls brouillons de Tle comp. ; relecture demandée.
+- 2026-12-14 : aucun verdict en base pour les 10 ; lot `binomiale-erreurs-tspe` déjà en prod (simulation : 13/13 « identique »).
