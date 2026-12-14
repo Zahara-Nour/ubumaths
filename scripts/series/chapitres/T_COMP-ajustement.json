@@ -1,0 +1,924 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Chercher une loi dans un nuage de points : l'ajustement",
+		"id": "032b7a56-c274-4140-8dec-555f481c11e1"
+	},
+	"grade": "T_COMP",
+	"niveauxAcceptes": ["T_TECHNO"],
+	"niveauxPreparation": ["2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "4ce1b99b-a1b7-46c0-91e6-7fb842a277c8",
+			"title": "Term Comp · Nuage de points · Cours",
+			"series_type": "course",
+			"notion": "nuage de points",
+			"notion_node_id": "e3b66731-139d-42ef-9ba5-71cfa5bcc03c",
+			"group_name": "Nuage de points",
+			"part_name": "Nuage de points et corrélation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Lire un nuage de points",
+					"templateId": "7461bb44-6811-4f56-9397-6fb3ff82c1b9",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Cours : le nuage de points d'une série à deux variables (carte)",
+					"templateId": "f00a198a-2792-453a-90e4-ad48517c4077",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fc5539ff-634c-499b-b557-6f3313d10eac",
+			"title": "Term Comp · Nuage de points · Applications",
+			"series_type": "applications",
+			"notion": "nuage de points",
+			"notion_node_id": "e3b66731-139d-42ef-9ba5-71cfa5bcc03c",
+			"group_name": "Nuage de points",
+			"part_name": "Nuage de points et corrélation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Représenter une série à deux variables par un nuage de points",
+					"templateId": "f3cb0c7a-5fa9-4578-ba55-769581dcc64b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un nuage de points",
+					"templateId": "7461bb44-6811-4f56-9397-6fb3ff82c1b9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "9504da36-7895-4fb4-a97e-e825f421cac1",
+			"title": "Term Comp · Point moyen · Cours",
+			"series_type": "course",
+			"notion": "point moyen",
+			"notion_node_id": "18fac696-97b0-4c0f-9577-2491f4fb0262",
+			"group_name": "Point moyen",
+			"part_name": "Nuage de points et corrélation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le point moyen d'un nuage (carte)",
+					"templateId": "49d6cb57-9866-4a3c-8753-9b8c8b466dbb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : point moyen d'un nuage (choix)",
+					"templateId": "a625b2ba-ddd4-4131-88d5-eddf0e875bcf",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "94d059ba-b1d9-4627-b7ab-547da4c58a55",
+			"title": "Term Comp · Point moyen · Applications",
+			"series_type": "applications",
+			"notion": "point moyen",
+			"notion_node_id": "18fac696-97b0-4c0f-9577-2491f4fb0262",
+			"group_name": "Point moyen",
+			"part_name": "Nuage de points et corrélation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Statistique à deux variables : coordonnées du point moyen",
+					"templateId": "1c65d58e-8596-4e11-b917-6c8a86d8ef0f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Le point moyen d'un nuage de points",
+					"templateId": "4f328c8c-16c8-40b0-b192-bc2eaa94a867",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		},
+		{
+			"id": "9ffc8810-6765-41c5-967a-9ffe3371459d",
+			"title": "Term Comp · Corrélation · Cours",
+			"series_type": "course",
+			"notion": "coefficient de corrélation",
+			"notion_node_id": "e42dc1fd-380d-468c-81ef-cd6bdb186df5",
+			"group_name": "Corrélation",
+			"part_name": "Nuage de points et corrélation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le coefficient de corrélation (carte)",
+					"templateId": "c47843f3-fcdd-46ba-96e6-2a83ac5c7c2f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : coefficient de corrélation (choix)",
+					"templateId": "a7bd6deb-5b31-44eb-8e6a-781b6af13f25",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6df8adf3-95dc-420f-b3a0-f90d2490173d",
+			"title": "Term Comp · Corrélation · Applications",
+			"series_type": "applications",
+			"notion": "coefficient de corrélation",
+			"notion_node_id": "e42dc1fd-380d-468c-81ef-cd6bdb186df5",
+			"group_name": "Corrélation",
+			"part_name": "Nuage de points et corrélation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Nuage de points : sens et intensité de la liaison (coefficient de corrélation)",
+					"templateId": "a6cc7712-b21a-4d85-9cfe-52b0eda74faf",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficient de corrélation : interpréter r",
+					"templateId": "860f59fc-a82c-47d8-8639-6bdfdeadfa45",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f7abb63b-c623-4c58-ba60-7f289938d06e",
+			"title": "Term Comp · Corrélation · Problèmes",
+			"series_type": "problems",
+			"notion": "coefficient de corrélation",
+			"notion_node_id": "e42dc1fd-380d-468c-81ef-cd6bdb186df5",
+			"group_name": "Corrélation",
+			"part_name": "Nuage de points et corrélation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : corrélation ou causalité ?",
+					"templateId": "c8ab29ff-6de0-4602-a766-1e91e856d6e4",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d4cacce9-4179-408c-9511-708353f09739",
+			"title": "Term Comp · Nuage de points et corrélation · Bilan",
+			"series_type": "review",
+			"notion": "Statistique à deux variables",
+			"notion_node_id": "492d0ee4-d488-4a34-877d-6c569bbd881d",
+			"group_name": null,
+			"part_name": "Nuage de points et corrélation",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Lire un nuage de points",
+					"templateId": "7461bb44-6811-4f56-9397-6fb3ff82c1b9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Représenter une série à deux variables par un nuage de points",
+					"templateId": "f3cb0c7a-5fa9-4578-ba55-769581dcc64b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Statistique à deux variables : coordonnées du point moyen",
+					"templateId": "1c65d58e-8596-4e11-b917-6c8a86d8ef0f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le point moyen d'un nuage de points",
+					"templateId": "4f328c8c-16c8-40b0-b192-bc2eaa94a867",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Nuage de points : sens et intensité de la liaison (coefficient de corrélation)",
+					"templateId": "a6cc7712-b21a-4d85-9cfe-52b0eda74faf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coefficient de corrélation : interpréter r",
+					"templateId": "860f59fc-a82c-47d8-8639-6bdfdeadfa45",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : point moyen d'un nuage (choix)",
+					"templateId": "a625b2ba-ddd4-4131-88d5-eddf0e875bcf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : coefficient de corrélation (choix)",
+					"templateId": "a7bd6deb-5b31-44eb-8e6a-781b6af13f25",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : corrélation ou causalité ?",
+					"templateId": "c8ab29ff-6de0-4602-a766-1e91e856d6e4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "889e2bdc-b544-4016-843b-c36bf2ffe01c",
+			"title": "Term Comp · Droite des moindres carrés · Cours",
+			"series_type": "course",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Droite des moindres carrés",
+			"part_name": "Ajuster un nuage",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la droite des moindres carrés (carte)",
+					"templateId": "72224c16-7ef0-4e87-942a-173945ba34b2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la droite des moindres carrés (choix)",
+					"templateId": "48e2e682-3696-467b-b320-694670b8e4f0",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "40113b72-12cf-46ee-a961-58242c803067",
+			"title": "Term Comp · Droite des moindres carrés · Méthodes",
+			"series_type": "methods",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Droite des moindres carrés",
+			"part_name": "Ajuster un nuage",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Chercher le couple (a ; b) qui minimise la somme des carrés",
+					"templateId": "43f1fd84-e598-416a-9df0-1fbeda3ffeba",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Méthode : trouver la droite des moindres carrés (étapes)",
+					"templateId": "726c15b3-f736-4e10-87d8-abbf840266a5",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c96dd3d8-e0d5-480c-aca9-c086cbcdbfee",
+			"title": "Term Comp · Droite des moindres carrés · Applications",
+			"series_type": "applications",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Droite des moindres carrés",
+			"part_name": "Ajuster un nuage",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer une droite de régression",
+					"templateId": "e65efb64-9fc9-4d2c-8e3b-8585bd52130a",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Le point moyen d'un nuage de points",
+					"templateId": "4f328c8c-16c8-40b0-b192-bc2eaa94a867",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Somme des carrés des écarts à une droite",
+					"templateId": "f88cc70d-a12d-4481-8943-f0532fabd647",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Chercher le couple (a ; b) qui minimise la somme des carrés",
+					"templateId": "43f1fd84-e598-416a-9df0-1fbeda3ffeba",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Ajustement affine : interpréter le coefficient directeur et l'ordonnée à l'origine",
+					"templateId": "49fac266-f622-4ef5-8a2b-5638ca5a4c99",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "755ae446-b7a4-4ec3-a964-6e8f55fdc74b",
+			"title": "Term Comp · Droite des moindres carrés · Démonstrations",
+			"series_type": "proofs",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Droite des moindres carrés",
+			"part_name": "Ajuster un nuage",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer la droite des moindres carrés",
+					"templateId": "582f94b1-b49b-470d-a9ee-00f658ad271d",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "92190334-6a90-49ac-a09d-c4c39a1cc2a9",
+			"title": "Term Comp · Interpoler, extrapoler · Cours",
+			"series_type": "course",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Interpoler, extrapoler",
+			"part_name": "Ajuster un nuage",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Interpolation ou extrapolation ?",
+					"templateId": "ef8ade24-f79c-4bd8-b51c-77852ed0496c",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Cours : interpoler et extrapoler avec un ajustement (carte)",
+					"templateId": "583d6552-e822-4a11-9404-646ada03c82b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "54564b2d-22ba-4937-8114-a4200812f149",
+			"title": "Term Comp · Interpoler, extrapoler · Méthodes",
+			"series_type": "methods",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Interpoler, extrapoler",
+			"part_name": "Ajuster un nuage",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle démarche pour estimer avec un ajustement ?",
+					"templateId": "387e71e4-7207-4464-b638-94c97183cce5",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d5789862-bca9-46e0-8586-440fd5d0d88c",
+			"title": "Term Comp · Interpoler, extrapoler · Applications",
+			"series_type": "applications",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Interpoler, extrapoler",
+			"part_name": "Ajuster un nuage",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Droite de régression donnée par la calculatrice : estimer une valeur",
+					"templateId": "a573d517-be46-442b-a298-03469d286e79",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e367b034-1f76-4863-87c8-13c9cdd4a921",
+			"title": "Term Comp · Interpoler, extrapoler · Problèmes",
+			"series_type": "problems",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Interpoler, extrapoler",
+			"part_name": "Ajuster un nuage",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Interpolation ou extrapolation ?",
+					"templateId": "ef8ade24-f79c-4bd8-b51c-77852ed0496c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Problème : extrapoler avec un ajustement affine",
+					"templateId": "ffabe2ce-50b2-4e99-ac9f-f58f66cc004e",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2f9f0fdf-fffb-44dc-afb5-ac122d8d1a5d",
+			"title": "Term Comp · Changement de variable · Cours",
+			"series_type": "course",
+			"notion": "changement de variable",
+			"notion_node_id": "aed5064f-d478-4fd7-a15d-5386e73b63bc",
+			"group_name": "Changement de variable",
+			"part_name": "Ajuster un nuage",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : ajustement par changement de variable z = ln y (carte)",
+					"templateId": "3188ca53-9909-491f-8b3e-f31fc181027c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : changement de variable z = ln y (choix)",
+					"templateId": "3f34d4f1-3046-49c0-bdf7-09d416a70a96",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7d7a8696-3ab5-48b6-9531-5a51056ee378",
+			"title": "Term Comp · Changement de variable · Méthodes",
+			"series_type": "methods",
+			"notion": "changement de variable",
+			"notion_node_id": "aed5064f-d478-4fd7-a15d-5386e73b63bc",
+			"group_name": "Changement de variable",
+			"part_name": "Ajuster un nuage",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Quel changement de variable redresse le nuage ?",
+					"templateId": "50bf587d-30e5-42c5-a214-cf0b69895bea",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Méthode : ajustement exponentiel par z = ln y (étapes)",
+					"templateId": "5f6f1bb6-c0d5-4c85-a9e0-a550b0b46e2a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0dd1d9ef-adc6-4318-a6ef-9c1361066437",
+			"title": "Term Comp · Changement de variable · Applications",
+			"series_type": "applications",
+			"notion": "changement de variable",
+			"notion_node_id": "aed5064f-d478-4fd7-a15d-5386e73b63bc",
+			"group_name": "Changement de variable",
+			"part_name": "Ajuster un nuage",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Ajustement par changement de variable z = ln(y)",
+					"templateId": "17f35a67-b665-4c4c-9ebf-f0b413ca43d9",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Ajustement affine après un changement de variable",
+					"templateId": "80850db7-d658-4789-b273-bb73635e245d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Conjecturer une relation linéaire entre de nouvelles variables",
+					"templateId": "68ee10e5-d587-493e-b2cb-75b0e124708b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Effectuer un changement de variable et représenter le nuage",
+					"templateId": "007822c5-baf3-49d7-afcc-40fad51bc13c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "5dce9a5e-8908-48b6-80d6-6d82a1efbd4e",
+			"title": "Term Comp · Changement de variable · Problèmes",
+			"series_type": "problems",
+			"notion": "changement de variable",
+			"notion_node_id": "aed5064f-d478-4fd7-a15d-5386e73b63bc",
+			"group_name": "Changement de variable",
+			"part_name": "Ajuster un nuage",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Ajustement par changement de variable z = ln(y)",
+					"templateId": "17f35a67-b665-4c4c-9ebf-f0b413ca43d9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Problème : ajustement exponentiel en contexte (z = ln y)",
+					"templateId": "86acff60-b130-410f-8876-7b770a646e50",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1a935b27-8ea0-40db-9fd8-ffebeb2b4294",
+			"title": "Term Comp · Ajuster un nuage · Bilan",
+			"series_type": "review",
+			"notion": "Statistique à deux variables",
+			"notion_node_id": "492d0ee4-d488-4a34-877d-6c569bbd881d",
+			"group_name": null,
+			"part_name": "Ajuster un nuage",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Chercher le couple (a ; b) qui minimise la somme des carrés",
+					"templateId": "43f1fd84-e598-416a-9df0-1fbeda3ffeba",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Déterminer une droite de régression",
+					"templateId": "e65efb64-9fc9-4d2c-8e3b-8585bd52130a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le point moyen d'un nuage de points",
+					"templateId": "4f328c8c-16c8-40b0-b192-bc2eaa94a867",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Somme des carrés des écarts à une droite",
+					"templateId": "f88cc70d-a12d-4481-8943-f0532fabd647",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Ajustement affine : interpréter le coefficient directeur et l'ordonnée à l'origine",
+					"templateId": "49fac266-f622-4ef5-8a2b-5638ca5a4c99",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpolation ou extrapolation ?",
+					"templateId": "ef8ade24-f79c-4bd8-b51c-77852ed0496c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Droite de régression donnée par la calculatrice : estimer une valeur",
+					"templateId": "a573d517-be46-442b-a298-03469d286e79",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Quel changement de variable redresse le nuage ?",
+					"templateId": "50bf587d-30e5-42c5-a214-cf0b69895bea",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Ajustement par changement de variable z = ln(y)",
+					"templateId": "17f35a67-b665-4c4c-9ebf-f0b413ca43d9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Ajustement affine après un changement de variable",
+					"templateId": "80850db7-d658-4789-b273-bb73635e245d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Conjecturer une relation linéaire entre de nouvelles variables",
+					"templateId": "68ee10e5-d587-493e-b2cb-75b0e124708b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Effectuer un changement de variable et représenter le nuage",
+					"templateId": "007822c5-baf3-49d7-afcc-40fad51bc13c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Cours : la droite des moindres carrés (choix)",
+					"templateId": "48e2e682-3696-467b-b320-694670b8e4f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver la droite des moindres carrés (étapes)",
+					"templateId": "726c15b3-f736-4e10-87d8-abbf840266a5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle démarche pour estimer avec un ajustement ?",
+					"templateId": "387e71e4-7207-4464-b638-94c97183cce5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : extrapoler avec un ajustement affine",
+					"templateId": "ffabe2ce-50b2-4e99-ac9f-f58f66cc004e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : changement de variable z = ln y (choix)",
+					"templateId": "3f34d4f1-3046-49c0-bdf7-09d416a70a96",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : ajustement exponentiel par z = ln y (étapes)",
+					"templateId": "5f6f1bb6-c0d5-4c85-a9e0-a550b0b46e2a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : ajustement exponentiel en contexte (z = ln y)",
+					"templateId": "86acff60-b130-410f-8876-7b770a646e50",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "71102cd5-6588-4544-83ff-02ed3badc64e",
+			"title": "Term Comp · Déciles · Cours",
+			"series_type": "course",
+			"notion": "déciles et rapport interdécile",
+			"notion_node_id": "22819fae-c673-4631-86be-20272ae1e654",
+			"group_name": "Déciles",
+			"part_name": "Mesurer les inégalités",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Déterminer les déciles D1 et D9",
+					"templateId": "337d4c9f-9774-4101-ba24-451e4a5cdc6a",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 5]
+				},
+				{
+					"modele": "Cours : les déciles D₁ et D₉ (carte)",
+					"templateId": "01ec82c7-381b-4108-b77d-6dd48d181f18",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "74b34a93-9e6a-42e1-9755-d8b48a30c1a6",
+			"title": "Term Comp · Déciles · Méthodes",
+			"series_type": "methods",
+			"notion": "déciles et rapport interdécile",
+			"notion_node_id": "22819fae-c673-4631-86be-20272ae1e654",
+			"group_name": "Déciles",
+			"part_name": "Mesurer les inégalités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver un décile (étapes)",
+					"templateId": "b7c8fddc-876c-49ff-bc70-9140260f065f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8a3e08f5-8879-4b7e-99a3-fdf04ac565b4",
+			"title": "Term Comp · Déciles · Applications",
+			"series_type": "applications",
+			"notion": "déciles et rapport interdécile",
+			"notion_node_id": "22819fae-c673-4631-86be-20272ae1e654",
+			"group_name": "Déciles",
+			"part_name": "Mesurer les inégalités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer les déciles D1 et D9",
+					"templateId": "337d4c9f-9774-4101-ba24-451e4a5cdc6a",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [1, 2, 3, 4]
+				}
+			]
+		},
+		{
+			"id": "013125dd-d4bd-4c7a-87a7-c61521f6a9fd",
+			"title": "Term Comp · Rapport interdécile · Cours",
+			"series_type": "course",
+			"notion": "déciles et rapport interdécile",
+			"notion_node_id": "22819fae-c673-4631-86be-20272ae1e654",
+			"group_name": "Rapport interdécile",
+			"part_name": "Mesurer les inégalités",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Le rapport interdécile D9 / D1",
+					"templateId": "d0970fef-774d-4727-8f32-e118b732d9da",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Cours : le rapport interdécile (carte)",
+					"templateId": "aec74820-464c-4980-a585-b0b57585d02e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bab8d13f-1f3d-4e34-b3cd-797d7f97cc00",
+			"title": "Term Comp · Rapport interdécile · Applications",
+			"series_type": "applications",
+			"notion": "déciles et rapport interdécile",
+			"notion_node_id": "22819fae-c673-4631-86be-20272ae1e654",
+			"group_name": "Rapport interdécile",
+			"part_name": "Mesurer les inégalités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Le rapport interdécile D9 / D1",
+					"templateId": "d0970fef-774d-4727-8f32-e118b732d9da",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 4]
+				}
+			]
+		},
+		{
+			"id": "6d3175e4-0720-41eb-a755-3f2baac40249",
+			"title": "Term Comp · Rapport interdécile · Problèmes",
+			"series_type": "problems",
+			"notion": "déciles et rapport interdécile",
+			"notion_node_id": "22819fae-c673-4631-86be-20272ae1e654",
+			"group_name": "Rapport interdécile",
+			"part_name": "Mesurer les inégalités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Le rapport interdécile D9 / D1",
+					"templateId": "d0970fef-774d-4727-8f32-e118b732d9da",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Problème : comparer deux répartitions par le rapport interdécile",
+					"templateId": "36c4ab7e-c775-43dc-b07a-c79a56e12752",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1955ae4c-b338-435e-8dd9-427f5536eb9f",
+			"title": "Term Comp · Mesurer les inégalités · Bilan",
+			"series_type": "review",
+			"notion": "déciles et rapport interdécile",
+			"notion_node_id": "22819fae-c673-4631-86be-20272ae1e654",
+			"group_name": null,
+			"part_name": "Mesurer les inégalités",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Déterminer les déciles D1 et D9",
+					"templateId": "337d4c9f-9774-4101-ba24-451e4a5cdc6a",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 5]
+				},
+				{
+					"modele": "Le rapport interdécile D9 / D1",
+					"templateId": "d0970fef-774d-4727-8f32-e118b732d9da",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Méthode : trouver un décile (étapes)",
+					"templateId": "b7c8fddc-876c-49ff-bc70-9140260f065f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : comparer deux répartitions par le rapport interdécile",
+					"templateId": "36c4ab7e-c775-43dc-b07a-c79a56e12752",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0e31b3d9-89c3-4bbc-ac5b-56c99ee5a05d",
+			"title": "Term Comp · Préparation · Droites et indicateurs (rappels de 2de)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Pente d'une droite passant par deux points",
+					"templateId": "7d6cf480-b062-4e45-a593-2e85fbeb28b3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Lire l'équation réduite d'une droite sur un graphique",
+					"templateId": "f5585668-2ec1-45d1-a279-d82f45903926",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Équation réduite d'une droite",
+					"templateId": "7f308eb4-40f9-408e-9c71-012464d0f79d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Déterminer une fonction affine par deux images",
+					"templateId": "8725107f-da05-4044-a574-0fa76af92500",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Modéliser une situation par une fonction affine",
+					"templateId": "2d014bcb-a938-4674-b221-33225a7ef903",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Linéarité de la moyenne",
+					"templateId": "ba0925ce-e338-4a87-91f5-270c55329e0b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Moyenne après l'ajout ou le retrait d'une valeur",
+					"templateId": "a4de4154-a681-48b9-802a-f5f1b9df6fb9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Interpréter un quartile",
+					"templateId": "82ba1365-0c8f-4d04-bce2-4c314748e291",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		}
+	]
+}
