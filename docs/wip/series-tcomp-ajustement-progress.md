@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4038._
+_Mis à jour le 2026-12-14, après le `db:migrate` de #4038._
 
-- **État** : brouillons créés et erreurs prévues écrites en prod ; migration de rangement mergée (#4038), seule en
-  attente en prod · **Prochaine action** : après le `db:migrate` de David, vérifier le rangement en prod, puis relecture
-  dans `/dev/modeles?noeud=T_COMP&statut=draft` (validation 4) · **En attente de David** : `pnpm db:migrate` depuis le
-  dépôt principal · **Pièges en cours** : N16 tagué TCOMP-323 (et non 328) · **Worktree / branche** : aucun.
+- **État** : 20 brouillons en prod, rangés et tagués (vérifié en lecture) ; erreurs prévues des 18 publiés écrites ·
+  **Prochaine action** : après la relecture, `publier-lot --publier` par David, puis fichier des séries ·
+  **En attente de David** : relecture dans `/dev/modeles?noeud=T_COMP&statut=draft` (validation 4) ·
+  **Pièges en cours** : N16 tagué TCOMP-323 (et non 328) · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
 
@@ -241,3 +241,5 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/sc
 - 2026-12-13 : 20 brouillons créés en prod par David ; migration de rangement écrite, test rouge sans, vert avec.
 - 2026-12-13 : erreurs prévues écrites en prod par David (18 publiés modifiés, relus conformes).
 - 2026-12-13 : #4038 mergée ; `migration list --linked` : seule 20261213212032 en attente.
+- 2026-12-14 : `db:migrate` lancé par David ; en prod, les 20 brouillons ont leur nœud et leur point (seuls brouillons
+  T_COMP) ; relecture demandée.
