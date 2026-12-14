@@ -8,7 +8,7 @@
  * docs/pratiques/captures-de-la-doc.md).
  */
 
-import type { Browser, BrowserContext, BrowserType, Page } from 'playwright';
+import type { Browser, BrowserContext, BrowserType, LaunchOptions, Page } from 'playwright';
 import {
 	ACCOUNTS,
 	VoirError,
@@ -52,9 +52,10 @@ export function assertLocalBase(
 /** Lance le navigateur ; Playwright mis à jour sans lui : dire quoi lancer, pas une pile d'appels. */
 export async function launchBrowser(
 	engine: BrowserType,
-	name: 'chromium' | 'webkit'
+	name: 'chromium' | 'webkit',
+	options: LaunchOptions = {}
 ): Promise<Browser> {
-	return engine.launch().catch((error: unknown) => {
+	return engine.launch(options).catch((error: unknown) => {
 		if (error instanceof Error && error.message.includes("Executable doesn't exist"))
 			throw new VoirError(`Navigateur absent : pnpm exec playwright install ${name}`);
 		throw error;
