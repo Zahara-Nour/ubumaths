@@ -1,0 +1,537 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations",
+		"point": "3-024"
+	},
+	"title": "Problème : un courant qui déplace les bateaux",
+	"description": "Modéliser une dérive ou un tapis roulant par une translation ; coordonnées d'arrivée ; erreurs : sens inversé, coordonnées de B ajoutées, le point B lui-même",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur cette carte, un courant déplace tous les bateaux de la même façon : un bateau laissé en $A$ dérive jusqu'en $B$. Un second bateau est laissé en $M$ pendant la même durée. Donne les coordonnées du point $M'$ où il arrive.\n\n```figure\nfenetre: -1 ; 10 ; -1 ; 10\naxes: oui\ngrille: 1\ngraduations: 1 ; 1\ntaille: moyenne\ndescription: Repère gradué de 1 en 1 ; les points A, B, M et la flèche de A vers B.\n---\nA = point({{xa}}, {{ya}}, etiquette=\"bas\")\nB = point({{xb}}, {{yb}}, etiquette=\"haut\")\nvecteur(A, B)\nM = point({{xm}}, {{ym}}, etiquette=\"bas\")\n```\n\n$M'(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "0..9"
+				},
+				{
+					"name": "ya",
+					"expression": "0..9"
+				},
+				{
+					"name": "dx",
+					"expression": "-4..4"
+				},
+				{
+					"name": "dy",
+					"expression": "-4..4"
+				},
+				{
+					"name": "xm",
+					"expression": "0..9"
+				},
+				{
+					"name": "ym",
+					"expression": "0..9"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xa+dx"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:ya+dy"
+				},
+				{
+					"name": "xi",
+					"expression": "eval:xm+dx"
+				},
+				{
+					"name": "yi",
+					"expression": "eval:ym+dy"
+				}
+			],
+			"conditions": [
+				"dx != 0",
+				"dy != 0",
+				"xa != 0",
+				"ya != 0",
+				"xm != 0",
+				"ym != 0",
+				"xb >= 0",
+				"xb <= 9",
+				"yb >= 0",
+				"yb <= 9",
+				"xi >= 0",
+				"xi <= 9",
+				"yi >= 0",
+				"yi <= 9",
+				"(xm-xa)*dy - (ym-ya)*dx != 0",
+				"xm != xa",
+				"ym != ya"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{xi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:xm-dx}}",
+							"message": "Tu as fait le déplacement dans l'autre sens : le courant pousse tous les bateaux comme de A vers B.",
+							"label": "Déplacement inversé"
+						},
+						{
+							"answer": "{{eval:xm+xb}}",
+							"message": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B.",
+							"label": "Coordonnées de B ajoutées"
+						},
+						{
+							"answer": "{{xb}}",
+							"message": "Le second bateau ne rejoint pas B : il fait le même déplacement que le premier, depuis M.",
+							"label": "Troisième"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{yi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ym-dy}}",
+							"message": "Tu as fait le déplacement dans l'autre sens : le courant pousse tous les bateaux comme de A vers B.",
+							"label": "Déplacement inversé"
+						},
+						{
+							"answer": "{{eval:ym+yb}}",
+							"message": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B.",
+							"label": "Coordonnées de B ajoutées"
+						},
+						{
+							"answer": "{{yb}}",
+							"message": "Le second bateau ne rejoint pas B : il fait le même déplacement que le premier, depuis M.",
+							"label": "Troisième"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$, on se déplace de ${{dx}}$ en abscisse et de ${{dy}}$ en ordonnée : $x_B - x_A = {{xb}} - {{eval:xa;()}} = {{dx}}$ et $y_B - y_A = {{yb}} - {{eval:ya;()}} = {{dy}}$.",
+					"$M$ fait le même déplacement : $x = {{xm}} + {{eval:dx;()}} = {{xi}}$ et $y = {{ym}} + {{eval:dy;()}} = {{yi}}$.",
+					"$M'(\\textcolor{{{color:primary.0}}}{{{xi}}}\\,;\\,\\textcolor{{{color:primary.0}}}{{{yi}}})$."
+				]
+			},
+			"hint": "Le déplacement est le même pour tous : compte-le de $A$ à $B$, puis fais-le depuis $M$."
+		},
+		{
+			"statement": "Sur ce plan d'aéroport, un tapis roulant emporte tout de la même façon : un sac posé en $A$ arrive en $B$. Une valise est posée en $M$ sur le même tapis, pendant la même durée. Donne les coordonnées du point $M'$ où elle arrive.\n\n```figure\nfenetre: -6 ; 6 ; -6 ; 6\naxes: oui\ngrille: 1\ngraduations: 1 ; 1\ntaille: moyenne\ndescription: Repère gradué de 1 en 1 ; les points A, B, M et la flèche de A vers B.\n---\nA = point({{xa}}, {{ya}}, etiquette=\"bas\")\nB = point({{xb}}, {{yb}}, etiquette=\"haut\")\nvecteur(A, B)\nM = point({{xm}}, {{ym}}, etiquette=\"bas\")\n```\n\n$M'(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ya",
+					"expression": "-5..5"
+				},
+				{
+					"name": "dx",
+					"expression": "-4..4"
+				},
+				{
+					"name": "dy",
+					"expression": "-4..4"
+				},
+				{
+					"name": "xm",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ym",
+					"expression": "-5..5"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xa+dx"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:ya+dy"
+				},
+				{
+					"name": "xi",
+					"expression": "eval:xm+dx"
+				},
+				{
+					"name": "yi",
+					"expression": "eval:ym+dy"
+				}
+			],
+			"conditions": [
+				"dx != 0",
+				"dy != 0",
+				"xa != 0",
+				"ya != 0",
+				"xm != 0",
+				"ym != 0",
+				"xb >= -5",
+				"xb <= 5",
+				"yb >= -5",
+				"yb <= 5",
+				"xi >= -5",
+				"xi <= 5",
+				"yi >= -5",
+				"yi <= 5",
+				"(xm-xa)*dy - (ym-ya)*dx != 0",
+				"xm != xa",
+				"ym != ya"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{xi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:xm-dx}}",
+							"message": "Tu as fait le déplacement dans l'autre sens : le tapis emporte tout comme de A vers B.",
+							"label": "Déplacement inversé"
+						},
+						{
+							"answer": "{{eval:xm+xb}}",
+							"message": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B.",
+							"label": "Coordonnées de B ajoutées"
+						},
+						{
+							"answer": "{{xb}}",
+							"message": "La valise ne rejoint pas B : elle fait le même déplacement que le sac, depuis M.",
+							"label": "Troisième"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{yi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ym-dy}}",
+							"message": "Tu as fait le déplacement dans l'autre sens : le tapis emporte tout comme de A vers B.",
+							"label": "Déplacement inversé"
+						},
+						{
+							"answer": "{{eval:ym+yb}}",
+							"message": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B.",
+							"label": "Coordonnées de B ajoutées"
+						},
+						{
+							"answer": "{{yb}}",
+							"message": "La valise ne rejoint pas B : elle fait le même déplacement que le sac, depuis M.",
+							"label": "Troisième"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $A$ à $B$, on se déplace de ${{dx}}$ en abscisse et de ${{dy}}$ en ordonnée : $x_B - x_A = {{xb}} - {{eval:xa;()}} = {{dx}}$ et $y_B - y_A = {{yb}} - {{eval:ya;()}} = {{dy}}$.",
+					"$M$ fait le même déplacement : $x = {{xm}} + {{eval:dx;()}} = {{xi}}$ et $y = {{ym}} + {{eval:dy;()}} = {{yi}}$.",
+					"$M'(\\textcolor{{{color:primary.0}}}{{{xi}}}\\,;\\,\\textcolor{{{color:primary.0}}}{{{yi}}})$."
+				]
+			},
+			"hint": "Le déplacement est le même pour tous : compte-le de $A$ à $B$, puis fais-le depuis $M$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "3",
+				"dy": "4",
+				"xm": "5",
+				"ym": "1",
+				"xb": "4",
+				"yb": "6",
+				"xi": "8",
+				"yi": "5"
+			},
+			"answers": ["8", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : déplacement inversé (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "3",
+				"dy": "4",
+				"xm": "5",
+				"ym": "1",
+				"xb": "4",
+				"yb": "6",
+				"xi": "8",
+				"yi": "5"
+			},
+			"answers": ["2", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait le déplacement dans l'autre sens : le courant pousse tous les bateaux comme de A vers B."
+			}
+		},
+		{
+			"description": "v0 : déplacement inversé (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "3",
+				"dy": "4",
+				"xm": "5",
+				"ym": "1",
+				"xb": "4",
+				"yb": "6",
+				"xi": "8",
+				"yi": "5"
+			},
+			"answers": ["8", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait le déplacement dans l'autre sens : le courant pousse tous les bateaux comme de A vers B."
+			}
+		},
+		{
+			"description": "v0 : coordonnées de B ajoutées (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "3",
+				"dy": "4",
+				"xm": "5",
+				"ym": "1",
+				"xb": "4",
+				"yb": "6",
+				"xi": "8",
+				"yi": "5"
+			},
+			"answers": ["9", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B."
+			}
+		},
+		{
+			"description": "v0 : coordonnées de B ajoutées (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "3",
+				"dy": "4",
+				"xm": "5",
+				"ym": "1",
+				"xb": "4",
+				"yb": "6",
+				"xi": "8",
+				"yi": "5"
+			},
+			"answers": ["8", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B."
+			}
+		},
+		{
+			"description": "v0 : rejoint B (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "3",
+				"dy": "4",
+				"xm": "5",
+				"ym": "1",
+				"xb": "4",
+				"yb": "6",
+				"xi": "8",
+				"yi": "5"
+			},
+			"answers": ["4", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second bateau ne rejoint pas B : il fait le même déplacement que le premier, depuis M."
+			}
+		},
+		{
+			"description": "v0 : rejoint B (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "3",
+				"dy": "4",
+				"xm": "5",
+				"ym": "1",
+				"xb": "4",
+				"yb": "6",
+				"xi": "8",
+				"yi": "5"
+			},
+			"answers": ["8", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second bateau ne rejoint pas B : il fait le même déplacement que le premier, depuis M."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "-3",
+				"dx": "3",
+				"dy": "2",
+				"xm": "1",
+				"ym": "-4",
+				"xb": "-1",
+				"yb": "-1",
+				"xi": "4",
+				"yi": "-2"
+			},
+			"answers": ["4", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : déplacement inversé (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "-3",
+				"dx": "3",
+				"dy": "2",
+				"xm": "1",
+				"ym": "-4",
+				"xb": "-1",
+				"yb": "-1",
+				"xi": "4",
+				"yi": "-2"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait le déplacement dans l'autre sens : le tapis emporte tout comme de A vers B."
+			}
+		},
+		{
+			"description": "v1 : déplacement inversé (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "-3",
+				"dx": "3",
+				"dy": "2",
+				"xm": "1",
+				"ym": "-4",
+				"xb": "-1",
+				"yb": "-1",
+				"xi": "4",
+				"yi": "-2"
+			},
+			"answers": ["4", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait le déplacement dans l'autre sens : le tapis emporte tout comme de A vers B."
+			}
+		},
+		{
+			"description": "v1 : coordonnées de B ajoutées (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "-3",
+				"dx": "3",
+				"dy": "2",
+				"xm": "1",
+				"ym": "-4",
+				"xb": "-1",
+				"yb": "-1",
+				"xi": "4",
+				"yi": "-2"
+			},
+			"answers": ["0", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B."
+			}
+		},
+		{
+			"description": "v1 : coordonnées de B ajoutées (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "-3",
+				"dx": "3",
+				"dy": "2",
+				"xm": "1",
+				"ym": "-4",
+				"xb": "-1",
+				"yb": "-1",
+				"xi": "4",
+				"yi": "-2"
+			},
+			"answers": ["4", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les coordonnées de B : il faut ajouter le déplacement de A vers B."
+			}
+		},
+		{
+			"description": "v1 : rejoint B (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "-3",
+				"dx": "3",
+				"dy": "2",
+				"xm": "1",
+				"ym": "-4",
+				"xb": "-1",
+				"yb": "-1",
+				"xi": "4",
+				"yi": "-2"
+			},
+			"answers": ["-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valise ne rejoint pas B : elle fait le même déplacement que le sac, depuis M."
+			}
+		},
+		{
+			"description": "v1 : rejoint B (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-4",
+				"ya": "-3",
+				"dx": "3",
+				"dy": "2",
+				"xm": "1",
+				"ym": "-4",
+				"xb": "-1",
+				"yb": "-1",
+				"xi": "4",
+				"yi": "-2"
+			},
+			"answers": ["4", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valise ne rejoint pas B : elle fait le même déplacement que le sac, depuis M."
+			}
+		}
+	]
+}

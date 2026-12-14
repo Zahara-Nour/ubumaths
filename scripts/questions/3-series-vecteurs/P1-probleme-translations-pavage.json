@@ -1,0 +1,575 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Translations > frises et pavages",
+		"point": "3-024"
+	},
+	"title": "Problème : translations dans un pavage",
+	"description": "Reconnaître l'image d'une pièce par une translation dans un pavage de triangles équilatéraux (hexagone) ou de parallélogrammes ; pièges : glissement inversé, une case de trop, pièce retournée",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Ce pavage est fait de triangles équilatéraux (six d'entre eux, autour d'un même sommet, forment un hexagone régulier). Quelle est l'image du triangle $F$ par la translation qui transforme $A$ en $B$ ?\n\n```figure\nfenetre: -0.5 ; 16.5 ; -1 ; 7.428\ndescription: Pavage de triangles équilatéraux ; la flèche de A vers B ; le triangle F et quatre triangles numérotés de 1 à 4.\n---\nh0a = point(0, 0, visible=faux)\nh0b = point(12, 0, visible=faux)\nsegment(h0a, h0b, couleur=\"gris\")\nh1a = point(1, 1.732, visible=faux)\nh1b = point(13, 1.732, visible=faux)\nsegment(h1a, h1b, couleur=\"gris\")\nh2a = point(2, 3.464, visible=faux)\nh2b = point(14, 3.464, visible=faux)\nsegment(h2a, h2b, couleur=\"gris\")\nh3a = point(3, 5.196, visible=faux)\nh3b = point(15, 5.196, visible=faux)\nsegment(h3a, h3b, couleur=\"gris\")\nh4a = point(4, 6.928, visible=faux)\nh4b = point(16, 6.928, visible=faux)\nsegment(h4a, h4b, couleur=\"gris\")\no0a = point(0, 0, visible=faux)\no0b = point(4, 6.928, visible=faux)\nsegment(o0a, o0b, couleur=\"gris\")\no1a = point(2, 0, visible=faux)\no1b = point(6, 6.928, visible=faux)\nsegment(o1a, o1b, couleur=\"gris\")\no2a = point(4, 0, visible=faux)\no2b = point(8, 6.928, visible=faux)\nsegment(o2a, o2b, couleur=\"gris\")\no3a = point(6, 0, visible=faux)\no3b = point(10, 6.928, visible=faux)\nsegment(o3a, o3b, couleur=\"gris\")\no4a = point(8, 0, visible=faux)\no4b = point(12, 6.928, visible=faux)\nsegment(o4a, o4b, couleur=\"gris\")\no5a = point(10, 0, visible=faux)\no5b = point(14, 6.928, visible=faux)\nsegment(o5a, o5b, couleur=\"gris\")\no6a = point(12, 0, visible=faux)\no6b = point(16, 6.928, visible=faux)\nsegment(o6a, o6b, couleur=\"gris\")\nd1a = point(2, 0, visible=faux)\nd1b = point(1, 1.732, visible=faux)\nsegment(d1a, d1b, couleur=\"gris\")\nd2a = point(4, 0, visible=faux)\nd2b = point(2, 3.464, visible=faux)\nsegment(d2a, d2b, couleur=\"gris\")\nd3a = point(6, 0, visible=faux)\nd3b = point(3, 5.196, visible=faux)\nsegment(d3a, d3b, couleur=\"gris\")\nd4a = point(8, 0, visible=faux)\nd4b = point(4, 6.928, visible=faux)\nsegment(d4a, d4b, couleur=\"gris\")\nd5a = point(10, 0, visible=faux)\nd5b = point(6, 6.928, visible=faux)\nsegment(d5a, d5b, couleur=\"gris\")\nd6a = point(12, 0, visible=faux)\nd6b = point(8, 6.928, visible=faux)\nsegment(d6a, d6b, couleur=\"gris\")\nd7a = point(13, 1.732, visible=faux)\nd7b = point(10, 6.928, visible=faux)\nsegment(d7a, d7b, couleur=\"gris\")\nd8a = point(14, 3.464, visible=faux)\nd8b = point(12, 6.928, visible=faux)\nsegment(d8a, d8b, couleur=\"gris\")\nd9a = point(15, 5.196, visible=faux)\nd9b = point(14, 6.928, visible=faux)\nsegment(d9a, d9b, couleur=\"gris\")\nF0 = point({{F0x}}, {{F0y}}, visible=faux)\nF1 = point({{F1x}}, {{F1y}}, visible=faux)\nF2 = point({{F2x}}, {{F2y}}, visible=faux)\npolygone(F0, F1, F2, remplissage=\"bleu\")\nK00 = point({{K00x}}, {{K00y}}, visible=faux)\nK01 = point({{K01x}}, {{K01y}}, visible=faux)\nK02 = point({{K02x}}, {{K02y}}, visible=faux)\npolygone(K00, K01, K02, remplissage=\"bleu\")\nK10 = point({{K10x}}, {{K10y}}, visible=faux)\nK11 = point({{K11x}}, {{K11y}}, visible=faux)\nK12 = point({{K12x}}, {{K12y}}, visible=faux)\npolygone(K10, K11, K12, remplissage=\"bleu\")\nK20 = point({{K20x}}, {{K20y}}, visible=faux)\nK21 = point({{K21x}}, {{K21y}}, visible=faux)\nK22 = point({{K22x}}, {{K22y}}, visible=faux)\npolygone(K20, K21, K22, remplissage=\"bleu\")\nK30 = point({{K30x}}, {{K30y}}, visible=faux)\nK31 = point({{K31x}}, {{K31y}}, visible=faux)\nK32 = point({{K32x}}, {{K32y}}, visible=faux)\npolygone(K30, K31, K32, remplissage=\"bleu\")\nA = point({{ax}}, {{ay}}, etiquette=\"bas-gauche\", couleur=\"rouge\")\nB = point({{bx}}, {{by}}, etiquette=\"haut-droite\", couleur=\"rouge\")\nvecteur(A, B, couleur=\"rouge\")\ntexte({{Fcx}}, {{Fcy}}, \"F\", ancre=\"centre\")\ntexte({{K0cx}}, {{K0cy}}, \"{{l0}}\", ancre=\"centre\")\ntexte({{K1cx}}, {{K1cy}}, \"{{l1}}\", ancre=\"centre\")\ntexte({{K2cx}}, {{K2cy}}, \"{{l2}}\", ancre=\"centre\")\ntexte({{K3cx}}, {{K3cy}}, \"{{l3}}\", ancre=\"centre\")\n```\n\n```choix\n- le triangle {{l0}}\n- le triangle {{l1}}\n- le triangle {{l2}}\n- le triangle {{l3}}\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..3"
+				},
+				{
+					"name": "F0x",
+					"expression": "{{if:c==0|5|}}{{if:c==1|8|}}{{if:c==2|8|}}{{if:c==3|7|}}"
+				},
+				{
+					"name": "F0y",
+					"expression": "{{if:c==0|1.732|}}{{if:c==1|3.464|}}{{if:c==2|3.464|}}{{if:c==3|1.732|}}"
+				},
+				{
+					"name": "F1x",
+					"expression": "{{if:c==0|7|}}{{if:c==1|10|}}{{if:c==2|10|}}{{if:c==3|9|}}"
+				},
+				{
+					"name": "F1y",
+					"expression": "{{if:c==0|1.732|}}{{if:c==1|3.464|}}{{if:c==2|3.464|}}{{if:c==3|1.732|}}"
+				},
+				{
+					"name": "F2x",
+					"expression": "{{if:c==0|6|}}{{if:c==1|9|}}{{if:c==2|9|}}{{if:c==3|8|}}"
+				},
+				{
+					"name": "F2y",
+					"expression": "{{if:c==0|3.464|}}{{if:c==1|5.196|}}{{if:c==2|5.196|}}{{if:c==3|3.464|}}"
+				},
+				{
+					"name": "Fcx",
+					"expression": "{{if:c==0|6|}}{{if:c==1|9|}}{{if:c==2|9|}}{{if:c==3|8|}}"
+				},
+				{
+					"name": "Fcy",
+					"expression": "{{if:c==0|2.309|}}{{if:c==1|4.041|}}{{if:c==2|4.041|}}{{if:c==3|2.309|}}"
+				},
+				{
+					"name": "K00x",
+					"expression": "{{if:c==0|10|}}{{if:c==1|5|}}{{if:c==2|11|}}{{if:c==3|4|}}"
+				},
+				{
+					"name": "K00y",
+					"expression": "{{if:c==0|3.464|}}{{if:c==1|5.196|}}{{if:c==2|1.732|}}{{if:c==3|3.464|}}"
+				},
+				{
+					"name": "K01x",
+					"expression": "{{if:c==0|12|}}{{if:c==1|7|}}{{if:c==2|13|}}{{if:c==3|6|}}"
+				},
+				{
+					"name": "K01y",
+					"expression": "{{if:c==0|3.464|}}{{if:c==1|5.196|}}{{if:c==2|1.732|}}{{if:c==3|3.464|}}"
+				},
+				{
+					"name": "K02x",
+					"expression": "{{if:c==0|11|}}{{if:c==1|6|}}{{if:c==2|12|}}{{if:c==3|5|}}"
+				},
+				{
+					"name": "K02y",
+					"expression": "{{if:c==0|5.196|}}{{if:c==1|6.928|}}{{if:c==2|3.464|}}{{if:c==3|5.196|}}"
+				},
+				{
+					"name": "K0cx",
+					"expression": "{{if:c==0|11|}}{{if:c==1|6|}}{{if:c==2|12|}}{{if:c==3|5|}}"
+				},
+				{
+					"name": "K0cy",
+					"expression": "{{if:c==0|4.041|}}{{if:c==1|5.773|}}{{if:c==2|2.309|}}{{if:c==3|4.041|}}"
+				},
+				{
+					"name": "K10x",
+					"expression": "{{if:c==0|0|}}{{if:c==1|11|}}{{if:c==2|5|}}{{if:c==3|10|}}"
+				},
+				{
+					"name": "K10y",
+					"expression": "{{if:c==0|0|}}{{if:c==1|1.732|}}{{if:c==2|5.196|}}{{if:c==3|0|}}"
+				},
+				{
+					"name": "K11x",
+					"expression": "{{if:c==0|2|}}{{if:c==1|13|}}{{if:c==2|7|}}{{if:c==3|12|}}"
+				},
+				{
+					"name": "K11y",
+					"expression": "{{if:c==0|0|}}{{if:c==1|1.732|}}{{if:c==2|5.196|}}{{if:c==3|0|}}"
+				},
+				{
+					"name": "K12x",
+					"expression": "{{if:c==0|1|}}{{if:c==1|12|}}{{if:c==2|6|}}{{if:c==3|11|}}"
+				},
+				{
+					"name": "K12y",
+					"expression": "{{if:c==0|1.732|}}{{if:c==1|3.464|}}{{if:c==2|6.928|}}{{if:c==3|1.732|}}"
+				},
+				{
+					"name": "K1cx",
+					"expression": "{{if:c==0|1|}}{{if:c==1|12|}}{{if:c==2|6|}}{{if:c==3|11|}}"
+				},
+				{
+					"name": "K1cy",
+					"expression": "{{if:c==0|0.577|}}{{if:c==1|2.309|}}{{if:c==2|5.773|}}{{if:c==3|0.577|}}"
+				},
+				{
+					"name": "K20x",
+					"expression": "{{if:c==0|8|}}{{if:c==1|3|}}{{if:c==2|9|}}{{if:c==3|2|}}"
+				},
+				{
+					"name": "K20y",
+					"expression": "{{if:c==0|3.464|}}{{if:c==1|5.196|}}{{if:c==2|1.732|}}{{if:c==3|3.464|}}"
+				},
+				{
+					"name": "K21x",
+					"expression": "{{if:c==0|10|}}{{if:c==1|5|}}{{if:c==2|11|}}{{if:c==3|4|}}"
+				},
+				{
+					"name": "K21y",
+					"expression": "{{if:c==0|3.464|}}{{if:c==1|5.196|}}{{if:c==2|1.732|}}{{if:c==3|3.464|}}"
+				},
+				{
+					"name": "K22x",
+					"expression": "{{if:c==0|9|}}{{if:c==1|4|}}{{if:c==2|10|}}{{if:c==3|3|}}"
+				},
+				{
+					"name": "K22y",
+					"expression": "{{if:c==0|5.196|}}{{if:c==1|6.928|}}{{if:c==2|3.464|}}{{if:c==3|5.196|}}"
+				},
+				{
+					"name": "K2cx",
+					"expression": "{{if:c==0|9|}}{{if:c==1|4|}}{{if:c==2|10|}}{{if:c==3|3|}}"
+				},
+				{
+					"name": "K2cy",
+					"expression": "{{if:c==0|4.041|}}{{if:c==1|5.773|}}{{if:c==2|2.309|}}{{if:c==3|4.041|}}"
+				},
+				{
+					"name": "K30x",
+					"expression": "{{if:c==0|12|}}{{if:c==1|7|}}{{if:c==2|13|}}{{if:c==3|6|}}"
+				},
+				{
+					"name": "K30y",
+					"expression": "{{if:c==0|3.464|}}{{if:c==1|5.196|}}{{if:c==2|1.732|}}{{if:c==3|3.464|}}"
+				},
+				{
+					"name": "K31x",
+					"expression": "{{if:c==0|11|}}{{if:c==1|6|}}{{if:c==2|12|}}{{if:c==3|5|}}"
+				},
+				{
+					"name": "K31y",
+					"expression": "{{if:c==0|5.196|}}{{if:c==1|6.928|}}{{if:c==2|3.464|}}{{if:c==3|5.196|}}"
+				},
+				{
+					"name": "K32x",
+					"expression": "{{if:c==0|13|}}{{if:c==1|8|}}{{if:c==2|14|}}{{if:c==3|7|}}"
+				},
+				{
+					"name": "K32y",
+					"expression": "{{if:c==0|5.196|}}{{if:c==1|6.928|}}{{if:c==2|3.464|}}{{if:c==3|5.196|}}"
+				},
+				{
+					"name": "K3cx",
+					"expression": "{{if:c==0|12|}}{{if:c==1|7|}}{{if:c==2|13|}}{{if:c==3|6|}}"
+				},
+				{
+					"name": "K3cy",
+					"expression": "{{if:c==0|4.619|}}{{if:c==1|6.351|}}{{if:c==2|2.887|}}{{if:c==3|4.619|}}"
+				},
+				{
+					"name": "ax",
+					"expression": "{{if:c==0|2|}}{{if:c==1|8|}}{{if:c==2|5|}}{{if:c==3|12|}}"
+				},
+				{
+					"name": "ay",
+					"expression": "{{if:c==0|3.464|}}{{if:c==1|0|}}{{if:c==2|5.196|}}{{if:c==3|3.464|}}"
+				},
+				{
+					"name": "bx",
+					"expression": "{{if:c==0|7|}}{{if:c==1|5|}}{{if:c==2|8|}}{{if:c==3|9|}}"
+				},
+				{
+					"name": "by",
+					"expression": "{{if:c==0|5.196|}}{{if:c==1|1.732|}}{{if:c==2|3.464|}}{{if:c==3|5.196|}}"
+				},
+				{
+					"name": "l0",
+					"expression": "{{if:c==0|2|}}{{if:c==1|3|}}{{if:c==2|1|}}{{if:c==3|4|}}"
+				},
+				{
+					"name": "l1",
+					"expression": "{{if:c==0|4|}}{{if:c==1|1|}}{{if:c==2|3|}}{{if:c==3|2|}}"
+				},
+				{
+					"name": "l2",
+					"expression": "{{if:c==0|1|}}{{if:c==1|4|}}{{if:c==2|2|}}{{if:c==3|3|}}"
+				},
+				{
+					"name": "l3",
+					"expression": "{{if:c==0|3|}}{{if:c==1|2|}}{{if:c==2|4|}}{{if:c==3|1|}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La translation fait glisser $F$ comme la flèche de $A$ à $B$ : même direction, même sens, même longueur, sans tourner ni se retourner.",
+					"L'image de $F$ est le triangle $\\textcolor{{{color:primary.0}}}{{{l0}}}$.",
+					"Le triangle {{l1}} est obtenu en glissant de $B$ vers $A$ ; le triangle {{l2}} est décalé d'une case ; le triangle {{l3}} est retourné : une translation ne retourne pas la figure."
+				]
+			},
+			"hint": "Suis la flèche de $A$ à $B$ depuis un sommet de $F$ : chaque sommet glisse de la même façon."
+		},
+		{
+			"statement": "Ce pavage est fait de parallélogrammes tous identiques. Quelle est l'image de la pièce $F$ par la translation qui transforme $A$ en $B$ ?\n\n```figure\nfenetre: -0.5 ; 16.5 ; -1 ; 6.5\ndescription: Pavage de parallélogrammes ; la flèche de A vers B ; la pièce F et quatre pièces numérotées de 1 à 4.\n---\nh0a = point(0, 0, visible=faux)\nh0b = point(12, 0, visible=faux)\nsegment(h0a, h0b, couleur=\"gris\")\nh1a = point(1, 1.5, visible=faux)\nh1b = point(13, 1.5, visible=faux)\nsegment(h1a, h1b, couleur=\"gris\")\nh2a = point(2, 3, visible=faux)\nh2b = point(14, 3, visible=faux)\nsegment(h2a, h2b, couleur=\"gris\")\nh3a = point(3, 4.5, visible=faux)\nh3b = point(15, 4.5, visible=faux)\nsegment(h3a, h3b, couleur=\"gris\")\nh4a = point(4, 6, visible=faux)\nh4b = point(16, 6, visible=faux)\nsegment(h4a, h4b, couleur=\"gris\")\no0a = point(0, 0, visible=faux)\no0b = point(4, 6, visible=faux)\nsegment(o0a, o0b, couleur=\"gris\")\no1a = point(2, 0, visible=faux)\no1b = point(6, 6, visible=faux)\nsegment(o1a, o1b, couleur=\"gris\")\no2a = point(4, 0, visible=faux)\no2b = point(8, 6, visible=faux)\nsegment(o2a, o2b, couleur=\"gris\")\no3a = point(6, 0, visible=faux)\no3b = point(10, 6, visible=faux)\nsegment(o3a, o3b, couleur=\"gris\")\no4a = point(8, 0, visible=faux)\no4b = point(12, 6, visible=faux)\nsegment(o4a, o4b, couleur=\"gris\")\no5a = point(10, 0, visible=faux)\no5b = point(14, 6, visible=faux)\nsegment(o5a, o5b, couleur=\"gris\")\no6a = point(12, 0, visible=faux)\no6b = point(16, 6, visible=faux)\nsegment(o6a, o6b, couleur=\"gris\")\nF0 = point({{F0x}}, {{F0y}}, visible=faux)\nF1 = point({{F1x}}, {{F1y}}, visible=faux)\nF2 = point({{F2x}}, {{F2y}}, visible=faux)\nF3 = point({{F3x}}, {{F3y}}, visible=faux)\npolygone(F0, F1, F2, F3, remplissage=\"bleu\")\nK00 = point({{K00x}}, {{K00y}}, visible=faux)\nK01 = point({{K01x}}, {{K01y}}, visible=faux)\nK02 = point({{K02x}}, {{K02y}}, visible=faux)\nK03 = point({{K03x}}, {{K03y}}, visible=faux)\npolygone(K00, K01, K02, K03, remplissage=\"bleu\")\nK10 = point({{K10x}}, {{K10y}}, visible=faux)\nK11 = point({{K11x}}, {{K11y}}, visible=faux)\nK12 = point({{K12x}}, {{K12y}}, visible=faux)\nK13 = point({{K13x}}, {{K13y}}, visible=faux)\npolygone(K10, K11, K12, K13, remplissage=\"bleu\")\nK20 = point({{K20x}}, {{K20y}}, visible=faux)\nK21 = point({{K21x}}, {{K21y}}, visible=faux)\nK22 = point({{K22x}}, {{K22y}}, visible=faux)\nK23 = point({{K23x}}, {{K23y}}, visible=faux)\npolygone(K20, K21, K22, K23, remplissage=\"bleu\")\nK30 = point({{K30x}}, {{K30y}}, visible=faux)\nK31 = point({{K31x}}, {{K31y}}, visible=faux)\nK32 = point({{K32x}}, {{K32y}}, visible=faux)\nK33 = point({{K33x}}, {{K33y}}, visible=faux)\npolygone(K30, K31, K32, K33, remplissage=\"bleu\")\nA = point({{ax}}, {{ay}}, etiquette=\"bas-gauche\", couleur=\"rouge\")\nB = point({{bx}}, {{by}}, etiquette=\"haut-droite\", couleur=\"rouge\")\nvecteur(A, B, couleur=\"rouge\")\ntexte({{Fcx}}, {{Fcy}}, \"F\", ancre=\"centre\")\ntexte({{K0cx}}, {{K0cy}}, \"{{l0}}\", ancre=\"centre\")\ntexte({{K1cx}}, {{K1cy}}, \"{{l1}}\", ancre=\"centre\")\ntexte({{K2cx}}, {{K2cy}}, \"{{l2}}\", ancre=\"centre\")\ntexte({{K3cx}}, {{K3cy}}, \"{{l3}}\", ancre=\"centre\")\n```\n\n```choix\n- la pièce {{l0}}\n- la pièce {{l1}}\n- la pièce {{l2}}\n- la pièce {{l3}}\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..3"
+				},
+				{
+					"name": "F0x",
+					"expression": "{{if:c==0|5|}}{{if:c==1|8|}}{{if:c==2|8|}}{{if:c==3|7|}}"
+				},
+				{
+					"name": "F0y",
+					"expression": "{{if:c==0|1.5|}}{{if:c==1|3|}}{{if:c==2|3|}}{{if:c==3|1.5|}}"
+				},
+				{
+					"name": "F1x",
+					"expression": "{{if:c==0|7|}}{{if:c==1|10|}}{{if:c==2|10|}}{{if:c==3|9|}}"
+				},
+				{
+					"name": "F1y",
+					"expression": "{{if:c==0|1.5|}}{{if:c==1|3|}}{{if:c==2|3|}}{{if:c==3|1.5|}}"
+				},
+				{
+					"name": "F2x",
+					"expression": "{{if:c==0|8|}}{{if:c==1|11|}}{{if:c==2|11|}}{{if:c==3|10|}}"
+				},
+				{
+					"name": "F2y",
+					"expression": "{{if:c==0|3|}}{{if:c==1|4.5|}}{{if:c==2|4.5|}}{{if:c==3|3|}}"
+				},
+				{
+					"name": "F3x",
+					"expression": "{{if:c==0|6|}}{{if:c==1|9|}}{{if:c==2|9|}}{{if:c==3|8|}}"
+				},
+				{
+					"name": "F3y",
+					"expression": "{{if:c==0|3|}}{{if:c==1|4.5|}}{{if:c==2|4.5|}}{{if:c==3|3|}}"
+				},
+				{
+					"name": "Fcx",
+					"expression": "{{if:c==0|6.5|}}{{if:c==1|9.5|}}{{if:c==2|9.5|}}{{if:c==3|8.5|}}"
+				},
+				{
+					"name": "Fcy",
+					"expression": "{{if:c==0|2.25|}}{{if:c==1|3.75|}}{{if:c==2|3.75|}}{{if:c==3|2.25|}}"
+				},
+				{
+					"name": "K00x",
+					"expression": "{{if:c==0|10|}}{{if:c==1|5|}}{{if:c==2|11|}}{{if:c==3|4|}}"
+				},
+				{
+					"name": "K00y",
+					"expression": "{{if:c==0|3|}}{{if:c==1|4.5|}}{{if:c==2|1.5|}}{{if:c==3|3|}}"
+				},
+				{
+					"name": "K01x",
+					"expression": "{{if:c==0|12|}}{{if:c==1|7|}}{{if:c==2|13|}}{{if:c==3|6|}}"
+				},
+				{
+					"name": "K01y",
+					"expression": "{{if:c==0|3|}}{{if:c==1|4.5|}}{{if:c==2|1.5|}}{{if:c==3|3|}}"
+				},
+				{
+					"name": "K02x",
+					"expression": "{{if:c==0|13|}}{{if:c==1|8|}}{{if:c==2|14|}}{{if:c==3|7|}}"
+				},
+				{
+					"name": "K02y",
+					"expression": "{{if:c==0|4.5|}}{{if:c==1|6|}}{{if:c==2|3|}}{{if:c==3|4.5|}}"
+				},
+				{
+					"name": "K03x",
+					"expression": "{{if:c==0|11|}}{{if:c==1|6|}}{{if:c==2|12|}}{{if:c==3|5|}}"
+				},
+				{
+					"name": "K03y",
+					"expression": "{{if:c==0|4.5|}}{{if:c==1|6|}}{{if:c==2|3|}}{{if:c==3|4.5|}}"
+				},
+				{
+					"name": "K0cx",
+					"expression": "{{if:c==0|11.5|}}{{if:c==1|6.5|}}{{if:c==2|12.5|}}{{if:c==3|5.5|}}"
+				},
+				{
+					"name": "K0cy",
+					"expression": "{{if:c==0|3.75|}}{{if:c==1|5.25|}}{{if:c==2|2.25|}}{{if:c==3|3.75|}}"
+				},
+				{
+					"name": "K10x",
+					"expression": "{{if:c==0|0|}}{{if:c==1|11|}}{{if:c==2|5|}}{{if:c==3|10|}}"
+				},
+				{
+					"name": "K10y",
+					"expression": "{{if:c==0|0|}}{{if:c==1|1.5|}}{{if:c==2|4.5|}}{{if:c==3|0|}}"
+				},
+				{
+					"name": "K11x",
+					"expression": "{{if:c==0|2|}}{{if:c==1|13|}}{{if:c==2|7|}}{{if:c==3|12|}}"
+				},
+				{
+					"name": "K11y",
+					"expression": "{{if:c==0|0|}}{{if:c==1|1.5|}}{{if:c==2|4.5|}}{{if:c==3|0|}}"
+				},
+				{
+					"name": "K12x",
+					"expression": "{{if:c==0|3|}}{{if:c==1|14|}}{{if:c==2|8|}}{{if:c==3|13|}}"
+				},
+				{
+					"name": "K12y",
+					"expression": "{{if:c==0|1.5|}}{{if:c==1|3|}}{{if:c==2|6|}}{{if:c==3|1.5|}}"
+				},
+				{
+					"name": "K13x",
+					"expression": "{{if:c==0|1|}}{{if:c==1|12|}}{{if:c==2|6|}}{{if:c==3|11|}}"
+				},
+				{
+					"name": "K13y",
+					"expression": "{{if:c==0|1.5|}}{{if:c==1|3|}}{{if:c==2|6|}}{{if:c==3|1.5|}}"
+				},
+				{
+					"name": "K1cx",
+					"expression": "{{if:c==0|1.5|}}{{if:c==1|12.5|}}{{if:c==2|6.5|}}{{if:c==3|11.5|}}"
+				},
+				{
+					"name": "K1cy",
+					"expression": "{{if:c==0|0.75|}}{{if:c==1|2.25|}}{{if:c==2|5.25|}}{{if:c==3|0.75|}}"
+				},
+				{
+					"name": "K20x",
+					"expression": "{{if:c==0|8|}}{{if:c==1|3|}}{{if:c==2|9|}}{{if:c==3|2|}}"
+				},
+				{
+					"name": "K20y",
+					"expression": "{{if:c==0|3|}}{{if:c==1|4.5|}}{{if:c==2|1.5|}}{{if:c==3|3|}}"
+				},
+				{
+					"name": "K21x",
+					"expression": "{{if:c==0|10|}}{{if:c==1|5|}}{{if:c==2|11|}}{{if:c==3|4|}}"
+				},
+				{
+					"name": "K21y",
+					"expression": "{{if:c==0|3|}}{{if:c==1|4.5|}}{{if:c==2|1.5|}}{{if:c==3|3|}}"
+				},
+				{
+					"name": "K22x",
+					"expression": "{{if:c==0|11|}}{{if:c==1|6|}}{{if:c==2|12|}}{{if:c==3|5|}}"
+				},
+				{
+					"name": "K22y",
+					"expression": "{{if:c==0|4.5|}}{{if:c==1|6|}}{{if:c==2|3|}}{{if:c==3|4.5|}}"
+				},
+				{
+					"name": "K23x",
+					"expression": "{{if:c==0|9|}}{{if:c==1|4|}}{{if:c==2|10|}}{{if:c==3|3|}}"
+				},
+				{
+					"name": "K23y",
+					"expression": "{{if:c==0|4.5|}}{{if:c==1|6|}}{{if:c==2|3|}}{{if:c==3|4.5|}}"
+				},
+				{
+					"name": "K2cx",
+					"expression": "{{if:c==0|9.5|}}{{if:c==1|4.5|}}{{if:c==2|10.5|}}{{if:c==3|3.5|}}"
+				},
+				{
+					"name": "K2cy",
+					"expression": "{{if:c==0|3.75|}}{{if:c==1|5.25|}}{{if:c==2|2.25|}}{{if:c==3|3.75|}}"
+				},
+				{
+					"name": "K30x",
+					"expression": "{{if:c==0|8|}}{{if:c==1|3|}}{{if:c==2|13|}}{{if:c==3|2|}}"
+				},
+				{
+					"name": "K30y",
+					"expression": "{{if:c==0|0|}}{{if:c==1|1.5|}}{{if:c==2|4.5|}}{{if:c==3|0|}}"
+				},
+				{
+					"name": "K31x",
+					"expression": "{{if:c==0|10|}}{{if:c==1|5|}}{{if:c==2|15|}}{{if:c==3|4|}}"
+				},
+				{
+					"name": "K31y",
+					"expression": "{{if:c==0|0|}}{{if:c==1|1.5|}}{{if:c==2|4.5|}}{{if:c==3|0|}}"
+				},
+				{
+					"name": "K32x",
+					"expression": "{{if:c==0|11|}}{{if:c==1|6|}}{{if:c==2|16|}}{{if:c==3|5|}}"
+				},
+				{
+					"name": "K32y",
+					"expression": "{{if:c==0|1.5|}}{{if:c==1|3|}}{{if:c==2|6|}}{{if:c==3|1.5|}}"
+				},
+				{
+					"name": "K33x",
+					"expression": "{{if:c==0|9|}}{{if:c==1|4|}}{{if:c==2|14|}}{{if:c==3|3|}}"
+				},
+				{
+					"name": "K33y",
+					"expression": "{{if:c==0|1.5|}}{{if:c==1|3|}}{{if:c==2|6|}}{{if:c==3|1.5|}}"
+				},
+				{
+					"name": "K3cx",
+					"expression": "{{if:c==0|9.5|}}{{if:c==1|4.5|}}{{if:c==2|14.5|}}{{if:c==3|3.5|}}"
+				},
+				{
+					"name": "K3cy",
+					"expression": "{{if:c==0|0.75|}}{{if:c==1|2.25|}}{{if:c==2|5.25|}}{{if:c==3|0.75|}}"
+				},
+				{
+					"name": "ax",
+					"expression": "{{if:c==0|2|}}{{if:c==1|8|}}{{if:c==2|5|}}{{if:c==3|12|}}"
+				},
+				{
+					"name": "ay",
+					"expression": "{{if:c==0|3|}}{{if:c==1|0|}}{{if:c==2|4.5|}}{{if:c==3|3|}}"
+				},
+				{
+					"name": "bx",
+					"expression": "{{if:c==0|7|}}{{if:c==1|5|}}{{if:c==2|8|}}{{if:c==3|9|}}"
+				},
+				{
+					"name": "by",
+					"expression": "{{if:c==0|4.5|}}{{if:c==1|1.5|}}{{if:c==2|3|}}{{if:c==3|4.5|}}"
+				},
+				{
+					"name": "l0",
+					"expression": "{{if:c==0|2|}}{{if:c==1|3|}}{{if:c==2|1|}}{{if:c==3|4|}}"
+				},
+				{
+					"name": "l1",
+					"expression": "{{if:c==0|4|}}{{if:c==1|1|}}{{if:c==2|3|}}{{if:c==3|2|}}"
+				},
+				{
+					"name": "l2",
+					"expression": "{{if:c==0|1|}}{{if:c==1|4|}}{{if:c==2|2|}}{{if:c==3|3|}}"
+				},
+				{
+					"name": "l3",
+					"expression": "{{if:c==0|3|}}{{if:c==1|2|}}{{if:c==2|4|}}{{if:c==3|1|}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La translation fait glisser $F$ comme la flèche de $A$ à $B$ : même direction, même sens, même longueur, sans tourner ni se retourner.",
+					"L'image de $F$ est la pièce $\\textcolor{{{color:primary.0}}}{{{l0}}}$.",
+					"La pièce {{l1}} est obtenue en glissant de $B$ vers $A$ ; la pièce {{l2}} est décalée d'une case ; la pièce {{l3}} a glissé vers le haut au lieu du bas, ou l'inverse."
+				]
+			},
+			"hint": "Suis la flèche de $A$ à $B$ depuis un sommet de $F$ : chaque sommet glisse de la même façon."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "image",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : glissement inversé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : décalé d'une case",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : retourné",
+			"variationIndex": 0,
+			"variables": {
+				"c": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "image",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : glissement inversé",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : décalée d'une case",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rangée symétrique",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
