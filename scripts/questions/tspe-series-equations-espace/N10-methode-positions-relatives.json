@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-567"
+	},
+	"title": "Méthode : quelle démarche pour une position relative ou une intersection ?",
+	"description": "Choisir la démarche : droite et plan par u·n, deux droites, deux plans, point d'intersection (pièges : orthogonale ↔ parallèle, droites non coplanaires, troisième équation oubliée, t = 0)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La droite $d$ a pour vecteur directeur $\\vec{u}$ et le plan $\\mathcal{P}$ pour vecteur normal $\\vec{n}$. Pour leur position relative, on…\n\n```choix\n- calcule $\\vec{u}\\cdot\\vec{n}$ ; s'il est nul, $d$ est parallèle à $\\mathcal{P}$, et on regarde si un point de $d$ est dans $\\mathcal{P}$.\n- calcule $\\vec{u}\\cdot\\vec{n}$ ; s'il est nul, $d$ est orthogonale à $\\mathcal{P}$.\n- regarde si $\\vec{u}$ et $\\vec{n}$ sont colinéaires : sinon, $d$ est parallèle à $\\mathcal{P}$.\n- cherche si le point de $d$ obtenu pour $t=0$ est dans $\\mathcal{P}$ : sinon, $d$ coupe $\\mathcal{P}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{n}=0$ : $\\vec{u}$ est orthogonal au vecteur normal, donc $d$ est **parallèle** au plan (contenue si un de ses points est dans $\\mathcal{P}$).",
+					"$\\vec{u}\\cdot\\vec{n}\\neq0$ : $d$ coupe $\\mathcal{P}$ en un point. $\\vec{u}$ colinéaire à $\\vec{n}$ voudrait dire $d$ **orthogonale** à $\\mathcal{P}$."
+				]
+			},
+			"hint": "Compare d'abord les directions : vecteurs directeurs, vecteurs normaux."
+		},
+		{
+			"statement": "Pour la position relative de deux droites $d$ et $d'$ données par des représentations paramétriques (paramètres $t$ et $s$), on…\n\n```choix\n- regarde si leurs vecteurs directeurs sont colinéaires ; sinon, on résout le système en $t$ et $s$ : une solution, elles sont sécantes ; aucune, non coplanaires.\n- conclut qu'elles sont sécantes dès que leurs vecteurs directeurs ne sont pas colinéaires.\n- calcule le produit scalaire des vecteurs directeurs : s'il est nul, elles sont parallèles.\n- résout deux des trois équations en $t$ et $s$ : une solution, elles sont sécantes.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans l'espace, deux droites non parallèles peuvent être **non coplanaires** : il faut chercher un point commun.",
+					"Le couple $\\left(t\\,;\\,s\\right)$ trouvé avec deux équations doit vérifier la **troisième**, sinon les droites n'ont pas de point commun."
+				]
+			},
+			"hint": "Compare d'abord les directions : vecteurs directeurs, vecteurs normaux."
+		},
+		{
+			"statement": "Pour la position relative de deux plans donnés par leurs équations cartésiennes, on…\n\n```choix\n- regarde si leurs vecteurs normaux sont colinéaires : oui, ils sont parallèles (confondus s'ils ont un point commun) ; non, ils sont sécants selon une droite.\n- regarde si leurs vecteurs normaux sont orthogonaux : oui, ils sont parallèles.\n- regarde si leurs vecteurs normaux sont colinéaires : non, ils se coupent en un point.\n- compare seulement les constantes $d$ des deux équations.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les vecteurs normaux donnent la direction des plans : **colinéaires** ↔ plans **parallèles**.",
+					"Deux plans non parallèles se coupent selon une **droite**, jamais en un point. Des vecteurs normaux orthogonaux donnent des plans **perpendiculaires**."
+				]
+			},
+			"hint": "Compare d'abord les directions : vecteurs directeurs, vecteurs normaux."
+		},
+		{
+			"statement": "Pour les coordonnées du point d'intersection de la droite $d$ (représentation paramétrique) et du plan $\\mathcal{P}$ (équation cartésienne), on…\n\n```choix\n- remplace $x$, $y$, $z$ par la représentation de $d$ dans l'équation de $\\mathcal{P}$, on résout en $t$, puis on remplace $t$ dans la représentation.\n- résout l'équation de $\\mathcal{P}$ en $x$, puis on remplace dans $d$.\n- égale les coefficients de $t$ aux coefficients de l'équation de $\\mathcal{P}$.\n- prend $t=0$ dans la représentation de $d$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point cherché est sur $d$ (il a la forme donnée par la représentation) **et** sur $\\mathcal{P}$ (il vérifie l'équation) : une équation en $t$.",
+					"$t=0$ ne donne qu'un point de $d$, qui n'a aucune raison d'être dans $\\mathcal{P}$."
+				]
+			},
+			"hint": "Compare d'abord les directions : vecteurs directeurs, vecteurs normaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "u·n puis un point",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : orthogonale",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : colinéaires → parallèle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : t = 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "colinéaires puis système",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : non colinéaires → sécantes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit scalaire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux équations",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "normaux colinéaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : orthogonaux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un point",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constantes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "remplacer puis résoudre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : résoudre en x",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coefficients",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : t = 0",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

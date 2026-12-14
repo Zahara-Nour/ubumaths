@@ -1,0 +1,157 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-565"
+	},
+	"title": "Cours : vrai ou faux sur les équations cartésiennes de plans",
+	"description": "Vrai ou faux : 2x − y + 3 = 0 est un plan, infinité d'équations, vecteur normal lu sur les coefficients, la constante n'en fait pas partie",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère de l'espace, $2x-y+3=0$ est l'équation d'une droite.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans l'espace, $2x-y+3=0$ s'écrit $2x-y+0z+3=0$ : c'est un **plan**, de vecteur normal $\\left(2\\,;\\,-1\\,;\\,0\\right)$, parallèle à l'axe des cotes.",
+					"Une droite de l'espace demande deux équations, ou une représentation paramétrique."
+				]
+			},
+			"hint": "Dans l'espace, une seule équation du premier degré en $x$, $y$, $z$ décrit un plan."
+		},
+		{
+			"statement": "Un plan de l'espace a une infinité d'équations cartésiennes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Si $ax+by+cz+d=0$ est une équation du plan, $k\\,ax+k\\,by+k\\,cz+k\\,d=0$ en est une autre pour tout réel $k\\neq0$ (le vecteur normal $k\\,\\vec{n}$ est colinéaire à $\\vec{n}$)."
+				]
+			},
+			"hint": "Dans l'espace, une seule équation du premier degré en $x$, $y$, $z$ décrit un plan."
+		},
+		{
+			"statement": "Dans un repère orthonormé, le vecteur $\\vec{n}\\left(1\\,;\\,2\\,;\\,3\\right)$ est normal au plan d'équation $x+2y+3z=4$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$x+2y+3z=4$ s'écrit $x+2y+3z-4=0$ : les **coefficients de $x$, $y$, $z$** donnent le vecteur normal $\\left(1\\,;\\,2\\,;\\,3\\right)$. La constante $4$ n'y entre pas."
+				]
+			},
+			"hint": "Dans l'espace, une seule équation du premier degré en $x$, $y$, $z$ décrit un plan."
+		},
+		{
+			"statement": "Dans un repère orthonormé, le vecteur $\\left(a\\,;\\,b\\,;\\,d\\right)$ est normal au plan d'équation $ax+by+cz+d=0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un vecteur normal est $\\left(a\\,;\\,b\\,;\\,c\\right)$ : les coefficients de $x$, $y$ et $z$. La constante $d$ ne dit que la position du plan, pas sa direction."
+				]
+			},
+			"hint": "Dans l'espace, une seule équation du premier degré en $x$, $y$, $z$ décrit un plan."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

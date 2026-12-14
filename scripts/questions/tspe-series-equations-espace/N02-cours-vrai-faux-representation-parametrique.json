@@ -1,0 +1,158 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > représentation paramétrique",
+		"point": "TSPE-366"
+	},
+	"title": "Cours : vrai ou faux sur les représentations paramétriques de droites",
+	"description": "Vrai ou faux : une seule représentation ?, coefficients de t = vecteur directeur, t = 0 donne le point de départ, un point ↔ une seule valeur de t",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une droite de l'espace a une seule représentation paramétrique.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une droite a une **infinité** de représentations paramétriques : on peut partir de n'importe lequel de ses points et prendre n'importe quel vecteur directeur.",
+					"Par exemple $\\begin{cases}x=t\\\\y=t\\\\z=t\\end{cases}$ et $\\begin{cases}x=1+2s\\\\y=1+2s\\\\z=1+2s\\end{cases}$ décrivent la même droite."
+				]
+			},
+			"hint": "Les coefficients de $t$ donnent un vecteur directeur ; $t=0$ donne le point de départ."
+		},
+		{
+			"statement": "La droite $d$ de représentation paramétrique $\\begin{cases}x=1+2t\\\\y=-3+t\\\\z=4-5t\\end{cases}$ ($t\\in\\mathbb{R}$) a pour vecteur directeur $\\vec{u}\\left(2\\,;\\,1\\,;\\,-5\\right)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les **coefficients de $t$** donnent un vecteur directeur : $\\vec{u}\\left(2\\,;\\,1\\,;\\,-5\\right)$. Attention au $t$ seul de la deuxième ligne : son coefficient est $1$."
+				]
+			},
+			"hint": "Les coefficients de $t$ donnent un vecteur directeur ; $t=0$ donne le point de départ."
+		},
+		{
+			"statement": "La droite $d$ de représentation paramétrique $\\begin{cases}x=1+2t\\\\y=-3+t\\\\z=4-5t\\end{cases}$ ($t\\in\\mathbb{R}$) passe par le point $A\\left(1\\,;\\,-3\\,;\\,4\\right)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Avec $t=0$ : $x=1$, $y=-3$, $z=4$. Le point $A\\left(1\\,;\\,-3\\,;\\,4\\right)$ est bien sur $d$ : ce sont les **termes constants**."
+				]
+			},
+			"hint": "Les coefficients de $t$ donnent un vecteur directeur ; $t=0$ donne le point de départ."
+		},
+		{
+			"statement": "Un point d'une droite peut correspondre à deux valeurs différentes du paramètre $t$ dans une même représentation paramétrique.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Si $A+t\\,\\vec{u}=A+t'\\,\\vec{u}$, alors $\\left(t-t'\\right)\\vec{u}=\\vec{0}$, et $\\vec{u}\\neq\\vec{0}$ donne $t=t'$.",
+					"Dans une représentation paramétrique donnée, chaque point correspond à **une seule** valeur de $t$."
+				]
+			},
+			"hint": "Les coefficients de $t$ donnent un vecteur directeur ; $t=0$ donne le point de départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

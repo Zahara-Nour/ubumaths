@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-367"
+	},
+	"title": "Méthode : quelle démarche pour une équation cartésienne de plan ?",
+	"description": "Choisir la démarche : point et normal, plan parallèle, plan médiateur, plan orthogonal à une droite (pièges : point pris pour normal, même équation, point A au lieu du milieu, directeur pris pour directeur du plan)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on connaît un point $A$ du plan $\\mathcal{P}$ et un vecteur normal $\\vec{n}\\left(a\\,;\\,b\\,;\\,c\\right)$. Pour une équation cartésienne de $\\mathcal{P}$, on…\n\n```choix\n- écrit $ax+by+cz+d=0$, puis on trouve $d$ en remplaçant par les coordonnées de $A$.\n- écrit $a\\,x_A+b\\,y_A+c\\,z_A=0$.\n- écrit $x_A\\,x+y_A\\,y+z_A\\,z+d=0$, puis on trouve $d$ avec $\\vec{n}$.\n- écrit $\\left(x-a\\right)+\\left(y-b\\right)+\\left(z-c\\right)=0$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coefficients de $x$, $y$, $z$ sont ceux du **vecteur normal** ; le point $A$ sert seulement à trouver $d$.",
+					"$a\\,x_A+b\\,y_A+c\\,z_A=0$ n'a plus d'inconnue : ce n'est pas une équation du plan. Les coordonnées de $A$ ne sont pas un vecteur normal."
+				]
+			},
+			"hint": "Un plan est donné par un point et un vecteur normal."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on veut le plan passant par $A$ et parallèle au plan $Q$ d'équation $2x-y+z+5=0$. On…\n\n```choix\n- garde $2x-y+z$ et on trouve la nouvelle constante avec les coordonnées de $A$.\n- garde l'équation $2x-y+z+5=0$.\n- prend comme vecteur normal un vecteur orthogonal à $\\left(2\\,;\\,-1\\,;\\,1\\right)$.\n- prend $\\left(x_A\\,;\\,y_A\\,;\\,z_A\\right)$ comme vecteur normal.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux plans parallèles ont le **même vecteur normal** $\\left(2\\,;\\,-1\\,;\\,1\\right)$ : seule la constante change, et $A$ la donne.",
+					"Garder $2x-y+z+5=0$, c'est garder le plan $Q$ lui-même, qui ne passe pas forcément par $A$."
+				]
+			},
+			"hint": "Un plan est donné par un point et un vecteur normal."
+		},
+		{
+			"statement": "Pour une équation du plan médiateur du segment $\\left[AB\\right]$, on prend…\n\n```choix\n- le vecteur normal $\\overrightarrow{AB}$ et le point $I$, milieu de $\\left[AB\\right]$.\n- le vecteur normal $\\overrightarrow{AB}$ et le point $A$.\n- le vecteur normal $\\overrightarrow{OI}$ et le point $I$, milieu de $\\left[AB\\right]$.\n- le vecteur directeur $\\overrightarrow{AB}$ et le point $I$, milieu de $\\left[AB\\right]$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le plan médiateur de $\\left[AB\\right]$ est **orthogonal** à $(AB)$ et passe par son **milieu** $I$ : vecteur normal $\\overrightarrow{AB}$, point $I$.",
+					"Avec le point $A$, on aurait le plan orthogonal à $(AB)$ passant par $A$, pas le plan médiateur."
+				]
+			},
+			"hint": "Un plan est donné par un point et un vecteur normal."
+		},
+		{
+			"statement": "Pour une équation du plan passant par $A$ et orthogonal à la droite $d$ donnée par une représentation paramétrique, on prend…\n\n```choix\n- un vecteur directeur de $d$ comme vecteur normal, et le point $A$.\n- un vecteur directeur de $d$ comme vecteur directeur du plan, et le point $A$.\n- le point de $d$ obtenu pour $t=0$, et un vecteur directeur de $d$ comme vecteur normal.\n- le point $A$, et $\\overrightarrow{OA}$ comme vecteur normal.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une droite orthogonale à un plan est dirigée par un **vecteur normal** du plan : le vecteur directeur de $d$ (coefficients de $t$) est normal au plan cherché.",
+					"Le plan doit passer par $A$, pas par le point de $d$ obtenu pour $t=0$."
+				]
+			},
+			"hint": "Un plan est donné par un point et un vecteur normal."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ax + by + cz + d = 0 puis d",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans inconnue",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées de A",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x − a",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "même normal, nouvelle constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : même équation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : vecteur orthogonal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées de A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "AB et milieu",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : point A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : OI",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : vecteur directeur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "vecteur directeur de d normal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : directeur du plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point de d",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : OA",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

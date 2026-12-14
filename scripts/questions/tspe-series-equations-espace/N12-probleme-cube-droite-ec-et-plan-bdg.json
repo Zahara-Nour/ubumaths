@@ -1,0 +1,540 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-567"
+	},
+	"title": "Problème : intersection de la diagonale (EC) du cube et du plan (BDG)",
+	"description": "Cube, repère (A ; AB, AD, AE) : coordonnées de EC, équation de (BDG) justifiée, intersection de (EC) et (BDG) (pièges : sens du vecteur, sommet mal lu, signe devant la parenthèse, constante oubliée)",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube (face $ABCD$ en bas, $E$ au-dessus de $A$).\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (EC)\nplans: (BDG)\n```\n\nOn se place dans le repère $\\left(A\\,;\\,\\overrightarrow{AB},\\overrightarrow{AD},\\overrightarrow{AE}\\right)$.\n\nCoordonnées de $\\overrightarrow{EC}$ : $\\overrightarrow{EC}\\left(?\\,;\\,?\\,;\\,?\\right)$\n\nOn en déduit une représentation paramétrique de $(EC)$ : $\\begin{cases}x=t\\\\y=t\\\\z=1-t\\end{cases}$ ($t\\in\\mathbb{R}$).\n\nPourquoi le plan $(BDG)$ a-t-il pour équation $x+y-z-1=0$ ?\n\n```choix\n- Les points $B$, $D$ et $G$, non alignés, vérifient l'équation.\n- Le point $B$ vérifie l'équation.\n- Le vecteur $\\left(1\\,;\\,1\\,;\\,-1\\right)$ dirige la droite $(EC)$.\n- Les points $B$, $D$ et $G$ ont la même cote.\n```\n\nLa droite $(EC)$ coupe le plan $(BDG)$ au point $K$ de paramètre $t=?$\n\nCoordonnées de $K$ : $K\\left(?\\,;\\,?\\,;\\,?\\right)$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"message": "Ce sont les coordonnées de $\\overrightarrow{CE}$ : arrivée moins départ, $C$ moins $E$.",
+							"label": "Sens inverse"
+						},
+						{
+							"answer": "0",
+							"message": "$C$ est au fond à droite : $C\\left(1\\,;\\,1\\,;\\,0\\right)$ ; son abscisse est $1$.",
+							"label": "C pris pour D"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"message": "Ce sont les coordonnées de $\\overrightarrow{CE}$ : arrivée moins départ, $C$ moins $E$.",
+							"label": "Sens inverse"
+						},
+						{
+							"answer": "0",
+							"message": "$C$ est au fond à droite : $C\\left(1\\,;\\,1\\,;\\,0\\right)$ ; son ordonnée est $1$.",
+							"label": "C pris pour B"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"message": "Ce sont les coordonnées de $\\overrightarrow{CE}$ : arrivée moins départ, $C$ moins $E$.",
+							"label": "Sens inverse"
+						},
+						{
+							"answer": "0",
+							"message": "$E$ est au-dessus de $A$ : $E\\left(0\\,;\\,0\\,;\\,1\\right)$, sa cote est $1$.",
+							"label": "E pris pour A"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "\\frac{2}{3}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"message": "Attention au signe devant la parenthèse : $-\\left(1-t\\right)=-1+t$.",
+							"label": "Parenthèse"
+						},
+						{
+							"answer": "\\frac{1}{3}",
+							"message": "N'oublie pas la constante $-1$ de l'équation du plan.",
+							"label": "Constante oubliée"
+						},
+						{
+							"answer": "-\\frac{2}{3}",
+							"message": "Vérifie ta résolution : $3 t - 2 = 0$ donne $3 t = 2$.",
+							"label": "Signe"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\frac{2}{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{3}",
+							"message": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$.",
+							"label": "Mauvais t"
+						},
+						{
+							"answer": "2",
+							"message": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$.",
+							"label": "Mauvais t (2)"
+						},
+						{
+							"answer": "-\\frac{2}{3}",
+							"message": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$.",
+							"label": "Mauvais t (signe)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\frac{2}{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{3}",
+							"message": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$.",
+							"label": "Mauvais t"
+						},
+						{
+							"answer": "2",
+							"message": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$.",
+							"label": "Mauvais t (2)"
+						},
+						{
+							"answer": "-\\frac{2}{3}",
+							"message": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$.",
+							"label": "Mauvais t (signe)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\frac{1}{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{2}{3}",
+							"message": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$.",
+							"label": "Mauvais t"
+						},
+						{
+							"answer": "\\frac{5}{3}",
+							"message": "La cote d'un point de $\\left( EC \\right)$ est $z = 1 - t$, pas $1 + t$.",
+							"label": "z = 1 + t"
+						},
+						{
+							"answer": "-1",
+							"message": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$.",
+							"label": "Mauvais t (2)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E\\left(0\\,;\\,0\\,;\\,1\\right)$ et $C\\left(1\\,;\\,1\\,;\\,0\\right)$, donc $\\overrightarrow{EC}\\textcolor{{{color:primary.0}}}{\\left(1\\,;\\,1\\,;\\,-1\\right)}$ (arrivée moins départ).",
+					"$B\\left(1\\,;\\,0\\,;\\,0\\right)$ : $1+0-0-1=0$ ; $D\\left(0\\,;\\,1\\,;\\,0\\right)$ : $0+1-0-1=0$ ; $G\\left(1\\,;\\,1\\,;\\,1\\right)$ : $1+1-1-1=0$. Trois points non alignés suffisent ; un seul point ne fixe pas le plan.",
+					"On remplace : $t+t-\\left(1-t\\right)-1=0$, soit $3t-2=0$, donc $t=\\textcolor{{{color:primary.0}}}{\\frac{2}{3}}$.",
+					"$K\\left(\\textcolor{{{color:primary.0}}}{\\frac{2}{3}}\\,;\\,\\textcolor{{{color:primary.0}}}{\\frac{2}{3}}\\,;\\,\\textcolor{{{color:primary.0}}}{\\frac{1}{3}}\\right)$.",
+					"Remarque : $\\overrightarrow{EC}\\left(1\\,;\\,1\\,;\\,-1\\right)$ est aussi un vecteur normal à $(BDG)$ : la droite $(EC)$ est orthogonale au plan $(BDG)$, et $K$ est le projeté orthogonal de $E$ sur ce plan."
+				]
+			},
+			"hint": "Écris d'abord les coordonnées des sommets ; pour l'intersection, remplace $x$, $y$, $z$ dans l'équation du plan."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"-1",
+				"0",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Sens inverse (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"-1",
+				"1",
+				"-1",
+				"0",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\overrightarrow{CE}$ : arrivée moins départ, $C$ moins $E$."
+			}
+		},
+		{
+			"description": "Erreur : C pris pour D (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"0",
+				"1",
+				"-1",
+				"0",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C$ est au fond à droite : $C\\left(1\\,;\\,1\\,;\\,0\\right)$ ; son abscisse est $1$."
+			}
+		},
+		{
+			"description": "Erreur : Sens inverse (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"-1",
+				"-1",
+				"0",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\overrightarrow{CE}$ : arrivée moins départ, $C$ moins $E$."
+			}
+		},
+		{
+			"description": "Erreur : C pris pour B (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"0",
+				"-1",
+				"0",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C$ est au fond à droite : $C\\left(1\\,;\\,1\\,;\\,0\\right)$ ; son ordonnée est $1$."
+			}
+		},
+		{
+			"description": "Erreur : Sens inverse (case 3)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"1",
+				"0",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées de $\\overrightarrow{CE}$ : arrivée moins départ, $C$ moins $E$."
+			}
+		},
+		{
+			"description": "Erreur : E pris pour A (case 3)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"0",
+				"0",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$E$ est au-dessus de $A$ : $E\\left(0\\,;\\,0\\,;\\,1\\right)$, sa cote est $1$."
+			}
+		},
+		{
+			"description": "Erreur : Parenthèse (case 5)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1", "-1", "0", "2", "\\frac{2}{3}", "\\frac{2}{3}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe devant la parenthèse : $-\\left(1-t\\right)=-1+t$."
+			}
+		},
+		{
+			"description": "Erreur : Constante oubliée (case 5)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"-1",
+				"0",
+				"\\frac{1}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la constante $-1$ de l'équation du plan."
+			}
+		},
+		{
+			"description": "Erreur : Signe (case 5)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"-1",
+				"0",
+				"-\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta résolution : $3 t - 2 = 0$ donne $3 t = 2$."
+			}
+		},
+		{
+			"description": "Erreur : Mauvais t (case 6)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"-1",
+				"0",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$."
+			}
+		},
+		{
+			"description": "Erreur : Mauvais t (2) (case 6)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1", "-1", "0", "\\frac{2}{3}", "2", "\\frac{2}{3}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$."
+			}
+		},
+		{
+			"description": "Erreur : Mauvais t (signe) (case 6)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"-1",
+				"0",
+				"\\frac{2}{3}",
+				"-\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$."
+			}
+		},
+		{
+			"description": "Erreur : Mauvais t (case 7)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"-1",
+				"0",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$."
+			}
+		},
+		{
+			"description": "Erreur : Mauvais t (2) (case 7)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1", "-1", "0", "\\frac{2}{3}", "\\frac{2}{3}", "2", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$."
+			}
+		},
+		{
+			"description": "Erreur : Mauvais t (signe) (case 7)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"-1",
+				"0",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"-\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$."
+			}
+		},
+		{
+			"description": "Erreur : Mauvais t (case 8)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"-1",
+				"0",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$."
+			}
+		},
+		{
+			"description": "Erreur : z = 1 + t (case 8)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"-1",
+				"0",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{5}{3}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La cote d'un point de $\\left( EC \\right)$ est $z = 1 - t$, pas $1 + t$."
+			}
+		},
+		{
+			"description": "Erreur : Mauvais t (2) (case 8)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1", "-1", "0", "\\frac{2}{3}", "\\frac{2}{3}", "\\frac{2}{3}", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $t$ par la valeur trouvée dans la représentation de $\\left( EC \\right)$ : $x = t$, $y = t$, $z = 1 - t$."
+			}
+		},
+		{
+			"description": "Erreur : un seul point",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"-1",
+				"1",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : vecteur directeur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"-1",
+				"2",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même cote",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": [
+				"1",
+				"1",
+				"-1",
+				"3",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{2}{3}",
+				"\\frac{1}{3}"
+			],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
