@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR #4041 (rangement) ouverte._
+_Mis à jour le 2026-12-14, après #4041._
 
-- **État** : 16 brouillons créés en prod, rangement en PR #4041 · **Prochaine action** : merge de #4041, puis
-  `migration list --linked` · **En attente de David** : `update-published-questions --lot series-2de-vecteurs
---publier` (depuis le dépôt principal, commande à la fin du Journal), puis `db:migrate` · **Pièges en cours** :
-  modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
-  `ubumaths-wt-series-seconde-vecteurs-rangement` (retiré au merge de #4041).
+- **État** : 16 brouillons en prod, erreurs prévues des 20 publiés écrites (20/20 vérifiés), rangement mergé (#4041)
+  · **Prochaine action** : vérifier le rangement en prod, puis relecture · **En attente de David** : `pnpm db:migrate`
+  (seule migration en attente : `20261214062734`), puis relecture dans `/dev/modeles?noeud=2&statut=draft` ·
+  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun (retiré
+  au merge) ; le fichier des séries aura le sien.
 
 ---
 
@@ -226,3 +226,6 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-vecteurs-rangement/sc
 ```bash
 pnpm tsx scripts/update-published-questions.ts --lot series-2de-vecteurs --publier
 ```
+
+- 2026-12-14 : erreurs prévues écrites en prod par David sur les 20 publiés (20/20 vérifiés). #4041 mergée ;
+  `migration list --linked` : seule `20261214062734` en attente. `db:migrate` demandé à David.
