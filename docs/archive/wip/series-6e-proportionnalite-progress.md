@@ -47,7 +47,7 @@ v1, v3 ; 1dd68bdd v2 (variations depuis 1 ; 9 modèles, 16 variations). Les vari
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
 
-Données : [`questions/series-6e-proportionnalite-composition.py`](questions/series-6e-proportionnalite-composition.py)
+Données : [`questions/series-6e-proportionnalite-composition.py`](../../wip/questions/series-6e-proportionnalite-composition.py)
 (séries, modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/SxPS1jzsJWTzc8b9XR4Cc4 (capacité `db`).
 
