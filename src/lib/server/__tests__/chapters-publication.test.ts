@@ -34,17 +34,19 @@ beforeEach(() => {
 });
 
 describe('setContentPublication — les quatre types de contenu', () => {
+	// Publier un exercice l'ouvre d'abord à la classe (mon-travail PR 8) : le test d'intégration
+	// `mon-travail-exercices` le couvre ; ici, le dépublier vise la bonne table.
 	it.each([
-		['document', 'chapter_documents'],
-		['exercise', 'chapter_exercises'],
-		['checklist', 'chapter_checklist_items']
-	])('%s vise la table %s', async (type, table) => {
+		['document', 'chapter_documents', true],
+		['exercise', 'chapter_exercises', false],
+		['checklist', 'chapter_checklist_items', true]
+	])('%s vise la table %s', async (type, table, published) => {
 		const { setContentPublication } = await import('../chapters-publication');
 		const supabase = createMockSupabase();
 		mockSuccess(supabase, { id: ELEMENT, chapter_id: CHAPITRE }, 'single');
 
 		const { error } = await setContentPublication(
-			{ contentType: type as never, itemId: ELEMENT, published: true, teacherId: PROF },
+			{ contentType: type as never, itemId: ELEMENT, published, teacherId: PROF },
 			supabase as never
 		);
 

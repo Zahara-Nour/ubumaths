@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4029._
+_Mis à jour le 2026-12-14, PR 8 (exercices) prête, ouverture de la PR._
 
-- **État** : PR 1 à 7 mergées. #4029 : un contrôle ne se donne qu'une fois à une classe / un élève (migration `20261213203607` **jouée en prod** le 2026-12-13, index vérifiés) ; ligne gardée quand le contrôle n'a pas de date limite. Code de #4008, #4024 et #4029 en prod au prochain `deploy:prod` (David). (c) contrôle surprise : non, pas maintenant.
-- **Prochaine action** : phase 0 du type suivant, les **exercices** (choix de David, 2026-12-13) ; restent ensuite Python, séries, carnets, constructions, documents.
+- **État** : PR 1 à 7 mergées. PR 8 (exercices cités, publier = ouvrir) : code, tests, doc, revues faites (`security-auditor` et `code-reviewer` opus, aucun bloquant, importants corrigés), poussée pour PR.
+- **Prochaine action** : suivre la CI de la PR 8 et la merger (`pnpm pr:merger <n>`) ; puis type suivant (Python, séries, carnets, constructions, documents). Deux défauts d'avant à inscrire au registre (§ « PR 8 — revue de code »).
 - **En attente de David** : rien.
-- **Pièges en cours** : décor fictif en base de dev (chapitre « Géométrie repérée (essai) » de 1SPE 1 ; modèle « Blocs (essai) » `b10c0000-…-0000000000e1`) ; mono-professeur : dans les tests, l'« autre auteur » est l'admin.
-- **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2`, séance du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; serveur de dev du worktree sur le port 5176 ; mono-professeur : l'« autre auteur » des tests est l'admin.
+- **Worktree / branche** : `../ubumaths-wt-mon-travail-exercices`, `feat/mon-travail-exercices`.
 
 ## 1. Origine
 
@@ -405,3 +405,37 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 6. **Limites** : exercice public d'un autre (admin) → déjà ouvert à tous, pas de bouton ; exercice d'un autre non public → ne se cite pas (absent du catalogue).
 
 **Questions** (message à David du 2026-12-13) : Q34 « fait » = « complété » déclaré par l'élève ; Q35 ouvrir à la classe = affectation à la classe sans date, même pour son exercice public ; Q36 l'affectation à une classe quitte « Mon travail » (comme fiches et Blocs, pas comme les contrôles) ; Q37 publier dans un chapitre = ouvrir, dans cette PR (corrige le lien refusé) ; Q38 question d'accès.
+
+**Validé par David (2026-12-14, « oui »)** : comportements 1–6 ; Q34 → « fait » = « complété » déclaré par l'élève, ligne mixte = coche ; Q35 → « L'ouvrir à la classe » = affectation à la classe sans date, même pour son exercice public ; Q36 → l'affectation à une classe quitte « Mon travail » ; Q37 → publier dans un chapitre = ouvrir, dans cette PR, dépublier ne ferme pas ; Q38 → question d'accès validée (élèves actifs de la classe : énoncé et solution des exercices ouverts par une ligne ou un chapitre ; le prof lit un nombre de plus par ligne ; personne d'autre).
+
+### PR 8 — plan technique (2026-12-14, choix de Claude dans le cadre validé)
+
+- **Calqué sur les Blocs (PR 4 et 5)** : pas de table de liens ni de migration ; tout se lit dans le texte de la ligne (`citedExercises`). Les index uniques `(exercice, classe)` et `(exercice, élève)` existent déjà sur `exercise_assignments`.
+- **Ouvert** à l'élève = ce que dit `student_has_exercise_access(exercice, élève)` (public, ou affectation active posée par l'auteur, à lui ou à une de ses classes actives), appelée sous sa session : le lien de la carte ne ment jamais.
+- **« Ouvrir à la classe »** (`openExerciseToClass`) : exercice du prof (sinon 404) ; affectation de classe existante active → rien ; inactive → réactivée ; absente → créée sans date. Exercice public d'un autre : état « public », pas de bouton.
+- **« Fait »** : `exercise_completions.completed_at` non nul (l'élève peut le défaire : la ligne redevient « à faire »). `exercise` rejoint les types suivis de `isCitationOnly`.
+- **« Mon travail »** : `fetchExerciseItems` ne garde que les affectations à l'élève (Q36) ; une ligne qui ne fait que citer des contrôles ET des exercices garde sa carte.
+- **Prof** : compte « fait » des lignes automatiques étendu aux exercices ; éditeur : `CitedExercises` + API `cited-exercises` et `open-exercise`.
+- **Raccourci** : « Ajouter au cahier de texte » sur la page de l'exercice (`journal-add-exercise.ts`, séance → ligne → ouverture, retour arrière sur échec) ; page d'assignation : onglet « Classes » retiré, « Donner à des élèves choisis » seul.
+- **Chapitre** : `setContentPublication` ouvre l'exercice à la classe avant `published_at` (exercice d'un autre non public → refus ; public d'un autre → rien à ouvrir).
+
+### PR 8 — fait (2026-12-14)
+
+- **Code** : `journal-homework-exercises.ts` (élève : ouvert selon `student_has_exercise_access`, « complété », lien ; prof : état par classe, couples élève × exercice complétés, `openExerciseToClass`), `journal-add-exercise.ts` (raccourci), `student-inbox.ts` (affectations `student` seules, Q36 ; lignes qui citent un exercice), `countAutoDoneStudents` (exercices), `homework-citations.ts` (`citedExercises`, `exercise` suivi), `worksheet-line.ts` (`exerciseLineContent`), `registry.ts` + contexte des liens (`exerciseLinks`), `HomeworkItemCard`, éditeur (`CitedExercises`, API `cited-exercises` / `open-exercise`), `AddExerciseToJournalDialog` + API `add-exercise`, bouton sur la page de l'exercice, page « Donner » sans onglet « Classes », `chapters-publication.ts` (`openChapterExerciseRow`, `ChapterExerciseOpenError`), « Publier et ouvrir » (`PublicationToggle`). `readStudentExerciseAccess` (lève sur panne) à côté de `studentHasAccess`.
+- **Tests** : unitaires (`homework-citations`, `worksheet-line`, `registry`, `student-inbox`, `chapters-publication`, `HomeworkItemCard`, API `cited-exercises` / `open-exercise`) ; intégration `mon-travail-exercices` (19, sous RLS réelle). Code écrit avant les tests : sensibilité vérifiée par mutation (exercice retiré des types suivis, ouverture à la publication coupée, filtre `student` de « Mon travail » retiré, compte du prof sans les exercices : 7 tests tombent, 1 pour le compte seul).
+- **Écarts au plan** : aucun. Le titre d'un exercice cité reste dans le texte de la ligne (écrit par le prof), comme pour les autres types.
+- **Rendu vu à l'écran** (`pnpm voir`, Chromium, décor fictif en base de dev : exercices « Fractions (essai) ouvert » `e8e80000-…-0000000000e1` donné à 1SPE 1 et « Équations (essai) pas ouvert » `…e2`, séance du 2026-12-14) : « Mon travail » d'Élève 01 (ligne sans lien + « Pas encore ouvert par ton professeur » ; ligne mixte avec lien, « Exercice fait » et case) ; éditeur du prof (« Ouvert à la classe », « Pas encore ouvert à la classe » + bouton, compte « 1 / 6 ») ; page de l'exercice (« Ajouter au cahier de texte », « Donner à des élèves ») ; page « Donner » (élèves seulement). 0 erreur de console. Clic sur « L'ouvrir à la classe » non joué à l'écran (API et fonction couvertes par les tests).
+- **Défaut vu, d'avant cette PR (hors périmètre)** : la page « Donner » d'un exercice affiche « 0/N terminé » même quand des élèves l'ont complété : `get_assignment_completion_stats` compte les `exercise_completions` par `assignment_id`, que `markExerciseAsComplete` laisse toujours vide. Prod : 0 affectation, invisible aujourd'hui.
+
+### PR 8 — audit de sécurité (2026-12-14)
+
+- **Aucun bloquant ; question d'accès respectée** (élèves actifs : exercices du prof ouverts par une ligne ou un chapitre ; prof : un nombre par ligne ; personne d'autre ; personne ne perd d'accès). Exercice privé d'un autre : la garde serveur refuse (404) et une affectation posée hors auteur n'ouvre rien (`student_has_exercise_access`). `ilike` sur un UUID validé : pas d'injection. Même 404 pour privé et inexistant.
+- **Corrigé — 1** : affectation de la classe posée par un autre compte (admin), invisible au prof : l'insertion butait sur l'index unique et répondait « ouvert » à tort. Sur 23505, `openExerciseToClass` relit l'affectation active ; invisible → 500. Test d'intégration ajouté (20/20).
+- **Notés, voulus** : dépublier ne ferme rien (Q37) ; publier une ligne d'un chapitre non visible ouvre déjà l'exercice (comme les Blocs) ; les affectations de classe ne font plus de carte, l'accès reste (prod : 0 affectation).
+
+### PR 8 — revue de code (2026-12-14, `code-reviewer` opus)
+
+- Aucun bloquant. **Corrigé — important** : rouvrir une affectation de classe désactivée gardait sa vieille date et ses notes (contraire à Q35) ; la réactivation les remet à vide. Décor du test à la forme réelle (date passée + notes), rouge sans le correctif, vert avec.
+- **Corrigés — mineurs** : publier refusé (exercice privé d'un autre, classe inactive) dit le motif ; test de carte « ligne mixte » cite bien deux exercices.
+- **Notés sans action** : un appel `student_has_exercise_access` par exercice cité (N allers-retours, même repli que les Blocs) ; retour arrière du raccourci non testé (comme les Blocs).
+- **Défauts d'avant, à inscrire au registre des écarts** : (a) deux raccourcis simultanés sur la même séance : `writeList` réécrit la liste lue avant, la ligne du premier disparaît (code commun fiches / Blocs / contrôles / exercices) ; (b) `exercise_completions` sans unicité `(exercise_id, student_id)` et `markExerciseAsComplete` lit puis insère : un doublon né d'une course ferait échouer les marquages suivants (`maybeSingle`) ; (c) le compteur « terminé » de la page « Donner » (cf. « PR 8 — fait »).

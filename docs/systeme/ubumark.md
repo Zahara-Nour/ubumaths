@@ -150,6 +150,8 @@ lecteur donné, et rien de plus (le droit de lire reste aux gardes des routes et
   encore ouverte) ; absente, la route de l'élève par défaut. `blocklyLinks` fait de même pour les
   exercices Blocs cités (clé : identifiant en minuscules ; `null` = pas encore ouvert à l'élève,
   référence inerte). L'exercice Blocs mène à `/blocs/exercices/<id>` pour tous les rôles.
+  `exerciseLinks` fait de même pour les exercices cités (mon-travail PR 8 : `null` = pas encore
+  ouvert à l'élève ; absent, la route de l'élève par défaut).
   Le contrôle (`assessment`, id de l'**évaluation**) n'a **aucune route élève propre** : ses pages portent l'id de
   l'assignation, que la référence ne connaît pas. Seul `assessmentLinks` (id en minuscules → adresse, ou `null` =
   pas encore donné) donne un lien à l'élève ; sans lui, texte inerte (le lien statique d'avant menait toujours à

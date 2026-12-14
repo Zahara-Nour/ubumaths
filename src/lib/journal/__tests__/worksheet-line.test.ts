@@ -6,6 +6,7 @@ import { citedWorksheets, isCitationOnly } from '../homework-citations';
 import {
 	assessmentLineContent,
 	blocklyLineContent,
+	exerciseLineContent,
 	worksheetLineContent,
 	worksheetReferenceLabel
 } from '../worksheet-line';
@@ -77,6 +78,22 @@ describe('assessmentLineContent (mon-travail PR 6)', () => {
 	it('avec du texte en plus : ligne mixte ; sans titre : « Contrôle »', () => {
 		const line = assessmentLineContent(ID, '  ', '  revoir les fiches  \n\n');
 		expect(line).toBe(`[[assessment:${ID.toLowerCase()}|Contrôle]]\nrevoir les fiches`);
+		expect(isCitationOnly(line)).toBe(false);
+	});
+});
+
+describe('exerciseLineContent (mon-travail PR 8)', () => {
+	const ID = 'ABCDEF12-3456-4789-8abc-def012345678';
+
+	it('la référence seule : la ligne ne fait que citer, titre nettoyé de [ ] |', () => {
+		const line = exerciseLineContent(ID, 'Fractions [2] | bis');
+		expect(line).toBe(`[[exercise:${ID.toLowerCase()}|Fractions 2 bis]]`);
+		expect(isCitationOnly(line)).toBe(true);
+	});
+
+	it('avec du texte en plus : ligne mixte ; sans titre : « Exercice »', () => {
+		const line = exerciseLineContent(ID, null, ' questions 1 et 2 ');
+		expect(line).toBe(`[[exercise:${ID.toLowerCase()}|Exercice]]\nquestions 1 et 2`);
 		expect(isCitationOnly(line)).toBe(false);
 	});
 });

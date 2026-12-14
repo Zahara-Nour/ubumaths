@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
 	citedAssessments,
 	citedBlocklyExercises,
+	citedExercises,
 	citedWorksheets,
 	isCitationOnly
 } from '../homework-citations.ts';
@@ -142,5 +143,36 @@ describe('contrôles cités (mon-travail PR 6)', () => {
 	it('citedAssessments ignore les fiches et les autres références ; texte vide : rien', () => {
 		expect(citedAssessments(`${fiche(F1)} [[series:${S1}|Série]]`)).toEqual([]);
 		expect(citedAssessments(null)).toEqual([]);
+	});
+});
+
+describe('exercices cités (mon-travail PR 8)', () => {
+	const E1 = '99999999-9999-4999-8999-99999999999A';
+	const E2 = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+	const exercice = (id: string) => `[[exercise:${id}|Exercice ${id.slice(0, 2)}]]`;
+
+	it('un exercice seul, ou avec une fiche, un exercice Blocs et un contrôle : la ligne ne fait que citer (Q34)', () => {
+		expect(isCitationOnly(exercice(E1))).toBe(true);
+		expect(isCitationOnly(`${exercice(E1)}, ${fiche(F1)}, ${blocs(B1)}, ${controle(E2)}`)).toBe(
+			true
+		);
+	});
+
+	it('un exercice + du texte : ligne mixte, l’élève coche (Q34)', () => {
+		expect(isCitationOnly(`${exercice(E1)} questions 1 et 2`)).toBe(false);
+	});
+
+	it('citedExercises : une fois chacun, en minuscules, dans l’ordre du texte', () => {
+		expect(citedExercises(`${exercice(E2)} puis ${exercice(E1)} et ${exercice(E2)}`)).toEqual([
+			E2,
+			E1.toLowerCase()
+		]);
+	});
+
+	it('citedExercises ignore fiches, Blocs, exercices de fiche ; texte vide : rien', () => {
+		expect(
+			citedExercises(`${fiche(F1)} ${blocs(B1)} [[worksheet_exercise:${S1}|Exercice 3]]`)
+		).toEqual([]);
+		expect(citedExercises(undefined)).toEqual([]);
 	});
 });

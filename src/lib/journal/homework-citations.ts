@@ -5,10 +5,10 @@
  * Une ligne du cahier de texte qui cite une fiche, un exercice Blocs ou un contrôle met ce
  * contenu dans « Mon travail ». Son « fait » dépend de ce que la ligne contient :
  *
- * - elle ne fait QUE citer des fiches, des exercices Blocs et des contrôles → « fait »
+ * - elle ne fait QUE citer des fiches, des exercices Blocs, des contrôles, des exercices → « fait »
  *   automatique, quand l'élève a positionné les exercices de sa fiche (point 4), réussi
- *   chaque exercice Blocs (mon-travail PR 4) et terminé une tentative de chaque contrôle
- *   (mon-travail PR 6) ;
+ *   chaque exercice Blocs (mon-travail PR 4), terminé une tentative de chaque contrôle
+ *   (mon-travail PR 6) et marqué chaque exercice « complété » (mon-travail PR 8) ;
  * - elle contient aussi du texte (« Finir … », « + exercices 12 et 13 p. 45 »)
  *   → l'élève coche lui-même, la carte montre l'avancement (points 5 et 8).
  *
@@ -45,7 +45,12 @@ export interface CitedWorksheet {
 const POINT_KIND = 'point';
 
 /** Les contenus dont le site sait dire « fait » : une ligne qui ne cite qu'eux est automatique. */
-const TRACKED_KINDS: ReadonlySet<string> = new Set(['worksheet', 'blockly_exercise', 'assessment']);
+const TRACKED_KINDS: ReadonlySet<string> = new Set([
+	'worksheet',
+	'blockly_exercise',
+	'assessment',
+	'exercise'
+]);
 
 /** Une lettre ou un chiffre, de toute langue : du texte que l'élève doit lire. */
 const TEXT_CHARACTER = /[\p{L}\p{N}]/u;
@@ -92,8 +97,17 @@ export function citedAssessments(content: string | null | undefined): string[] {
 	return [...ids];
 }
 
+/** Les exercices cités par le texte d'une ligne (id en minuscules), dans l'ordre, sans doublon. */
+export function citedExercises(content: string | null | undefined): string[] {
+	const ids = new Set<string>();
+	for (const reference of extractResourceReferences(content)) {
+		if (reference.kind === 'exercise') ids.add(reference.id.toLowerCase());
+	}
+	return [...ids];
+}
+
 /**
- * La ligne ne fait-elle que citer des fiches, des exercices Blocs et des contrôles ?
+ * La ligne ne fait-elle que citer des fiches, des exercices Blocs, des contrôles et des exercices ?
  *
  * Oui quand : elle cite au moins l'un d'eux, aucune autre ressource (hors
  * pastilles de programme), et ce qui reste du texte, références retirées, n'a

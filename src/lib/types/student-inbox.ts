@@ -99,6 +99,11 @@ export interface WorkItem {
 	 */
 	citedAssessments?: HomeworkCitedAssessments;
 	/**
+	 * Travail du cahier de texte qui cite des exercices (mon-travail PR 8).
+	 * Absent pour une ligne sans exercice cité.
+	 */
+	citedExercises?: HomeworkCitedExercises;
+	/**
 	 * Travail du cahier de texte qui ne fait que citer (fiches, Blocs, contrôles) : « fait »
 	 * automatique, pas de case à cocher, même si l'état des contenus cités est illisible.
 	 */
@@ -127,6 +132,19 @@ export interface HomeworkCitedAssessments {
 	/** Un contrôle cité au moins n'est pas encore donné à l'élève. */
 	notGiven: boolean;
 	/** Contrôles terminés (au moins une tentative envoyée) / contrôles cités. */
+	done: number;
+	total: number;
+}
+
+/** Ce que la carte d'un travail à faire sait des exercices qu'il cite. */
+export interface HomeworkCitedExercises {
+	/** La ligne ne fait que citer (fiches, Blocs, contrôles, exercices) : « fait » automatique. */
+	automatic: boolean;
+	/** Où mène chaque exercice cité (id en minuscules) ; `null` : pas encore ouvert. */
+	links: Record<string, string | null>;
+	/** Un exercice cité au moins n'est pas encore ouvert à l'élève. */
+	notOpen: boolean;
+	/** Exercices marqués « complétés » / exercices cités. */
 	done: number;
 	total: number;
 }

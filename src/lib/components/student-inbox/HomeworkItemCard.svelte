@@ -28,6 +28,10 @@
 	donné par ton professeur » ; « Fait » (ou « 1 / 2 contrôles faits ») quand au moins une
 	tentative est terminée.
 
+	Exercices cités (mon-travail PR 8) : même règle. Le lien mène à l'exercice s'il est ouvert à
+	l'élève, sinon du texte et « Pas encore ouvert par ton professeur » ; « Fait » (ou « 1 / 2
+	exercices faits ») quand l'élève les a marqués « complétés ».
+
 	Coche : la case change tout de suite ; le serveur enregistre ; en cas
 	d'échec, message « La coche n'a pas été enregistrée » et retour à l'état
 	précédent. En cas de succès, la page se recharge pour ranger la carte
@@ -57,6 +61,12 @@
 	const cited = $derived(item.citedWorksheets);
 	const blocks = $derived(item.citedBlocks);
 	const controls = $derived(item.citedAssessments);
+	const exercises = $derived(item.citedExercises);
+	const exercisesLabel = $derived.by(() => {
+		if (!exercises || exercises.done === 0) return null;
+		if (exercises.done === exercises.total && exercises.total === 1) return 'Exercice fait';
+		return `${exercises.done} / ${exercises.total} exercices faits`;
+	});
 	const controlsLabel = $derived.by(() => {
 		if (!controls || controls.done === 0) return null;
 		if (controls.done === controls.total && controls.total === 1) return 'Contrôle fait';
@@ -140,7 +150,8 @@
 				role: 'student',
 				worksheetLinks: cited?.links,
 				blocklyLinks: blocks?.links,
-				assessmentLinks: controls?.links
+				assessmentLinks: controls?.links,
+				exerciseLinks: exercises?.links
 			}}
 		/>
 	</div>
@@ -152,6 +163,12 @@
 	{/if}
 	{#if blocks?.notOpen}
 		<p class="text-xs text-muted-foreground" data-testid="homework-blocks-not-open">
+			Pas encore ouvert par ton professeur
+		</p>
+	{/if}
+
+	{#if exercises?.notOpen}
+		<p class="text-xs text-muted-foreground" data-testid="homework-exercises-not-open">
 			Pas encore ouvert par ton professeur
 		</p>
 	{/if}
@@ -173,6 +190,9 @@
 			{/if}
 			{#if controlsLabel}
 				<Badge variant="outline" data-testid="homework-assessments-done">{controlsLabel}</Badge>
+			{/if}
+			{#if exercisesLabel}
+				<Badge variant="outline" data-testid="homework-exercises-done">{exercisesLabel}</Badge>
 			{/if}
 			{#if progressLabel}
 				<span class="text-xs text-muted-foreground" data-testid="homework-progress">

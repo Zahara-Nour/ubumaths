@@ -333,3 +333,79 @@ describe('HomeworkItemCard — contrôle cité (mon-travail PR 6)', () => {
 		await expect.element(page.getByText('1 / 2 contrôles faits')).toBeVisible();
 	});
 });
+
+describe('HomeworkItemCard — exercices cités (mon-travail PR 8)', () => {
+	const EXERCICE = 'abcdef12-3456-4789-8abc-def012345678';
+	const cite = `[[exercise:${EXERCICE}|Fractions 2]]`;
+
+	it('exercice ouvert et complété : lien vers l’exercice, « Exercice fait », pas de case', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					homeworkAutomatic: true,
+					citedExercises: {
+						automatic: true,
+						links: { [EXERCICE]: `/dashboard/student/exercises/${EXERCICE}` },
+						notOpen: false,
+						done: 1,
+						total: 1
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).not.toBeInTheDocument();
+		await expect
+			.element(page.getByRole('link', { name: /Fractions 2/ }))
+			.toHaveAttribute('href', `/dashboard/student/exercises/${EXERCICE}`);
+		await expect.element(page.getByText('Exercice fait')).toBeVisible();
+	});
+
+	it('exercice pas encore ouvert : sans lien, « Pas encore ouvert par ton professeur »', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					homeworkAutomatic: true,
+					citedExercises: {
+						automatic: true,
+						links: { [EXERCICE]: null },
+						notOpen: true,
+						done: 0,
+						total: 1
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByText('Pas encore ouvert par ton professeur')).toBeVisible();
+		await expect.element(page.getByText('Fractions 2')).toBeVisible();
+		await expect.element(page.getByRole('link', { name: /Fractions 2/ })).not.toBeInTheDocument();
+		await expect.element(page.getByText('Exercice fait')).not.toBeInTheDocument();
+	});
+
+	it('ligne mixte : la case reste, « 1 / 2 exercices faits » est montré', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: `${cite} et [[exercise:bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb|Fractions 3]] questions 1 et 2`,
+					homeworkAutomatic: false,
+					citedExercises: {
+						automatic: false,
+						links: {
+							[EXERCICE]: `/dashboard/student/exercises/${EXERCICE}`,
+							'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb': null
+						},
+						notOpen: true,
+						done: 1,
+						total: 2
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).toBeVisible();
+		await expect.element(page.getByText('1 / 2 exercices faits')).toBeVisible();
+	});
+});

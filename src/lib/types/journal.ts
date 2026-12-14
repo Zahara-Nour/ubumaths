@@ -234,3 +234,10 @@ export type ClassBlocklyState = 'open' | 'closed' | 'archived' | 'unknown';
  * autre professeur).
  */
 export type ClassAssessmentState = 'given' | 'not_given' | 'archived' | 'draft' | 'unknown';
+
+/**
+ * État pour une classe d'un exercice cité par un travail à faire (mon-travail PR 8) : son
+ * exercice donné à la classe (`open`), pas encore (`closed`), exercice public d'un autre, ouvert
+ * à tous (`public`), ou illisible pour le prof (`unknown` : supprimé, ou privé d'un autre).
+ */
+export type ClassExerciseState = 'open' | 'closed' | 'public' | 'unknown';

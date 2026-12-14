@@ -21,7 +21,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { latestReadyWorksheetVersionId } from './worksheets/worksheet-version.ts';
 import { mainWorksheetTrackId } from './worksheets/worksheet-track.ts';
-import { openChapterBlocklyRow } from './chapter-blockly.ts';
+import { openChapterBlocklyRow, HIDDEN_ON_PUBLISH_ERROR } from './chapter-blockly.ts';
+import { openExerciseToClass } from './journal-homework-exercises.ts';
 import type { Database } from '#lib/types/database.ts';
 import { chapterIdOf, type ChapterContentType } from '#lib/types/chapters.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -61,7 +62,7 @@ export interface SetContentPublicationInput {
 	itemId: string;
 	/** `true` met à disposition, `false` retire. */
 	published: boolean;
-	/** Auteur de l'affectation créée en distribuant une fiche ou en ouvrant un exercice Blocs. */
+	/** Auteur de l'affectation créée en distribuant une fiche ou en ouvrant un exercice (Blocs ou non). */
 	teacherId: string;
 }
 
@@ -69,6 +70,62 @@ export interface PublicationResult {
 	itemId: string;
 	chapterId: string;
 	publishedAt: string | null;
+}
+
+/**
+ * Un refus d'ouvrir l'exercice d'une ligne qu'on publie : son message se montre au prof
+ * (jamais le message brut de Postgres).
+ */
+export class ChapterExerciseOpenError extends Error {
+	constructor(message: string) {
+		super(message);
+		this.name = 'ChapterExerciseOpenError';
+	}
+}
+
+/** L'ouverture à la classe a échoué : rien n'est publié (même message que les Blocs). */
+const EXERCISE_OPEN_ON_PUBLISH_ERROR = 'L’exercice n’a pas pu être ouvert à la classe.';
+
+/**
+ * Ouvre à la classe du chapitre l'exercice d'une ligne qu'on publie (mon-travail PR 8, Q37).
+ *
+ * Ligne masquée → refus AVANT d'ouvrir (la publication échouerait après, exercice ouvert sans
+ * être publié). Exercice public d'un autre : rien à ouvrir. Exercice privé d'un autre ou
+ * illisible : refus.
+ */
+async function openChapterExerciseRow(
+	supabase: SupabaseClient<Database>,
+	teacherId: string,
+	rowId: string
+): Promise<{ error: Error | null }> {
+	const { data: ligne, error } = await supabase
+		.from('chapter_exercises')
+		.select('exercise_id, hidden, chapter:class_chapters!inner(class_id)')
+		.eq('id', rowId)
+		.maybeSingle();
+	if (error) {
+		logger.error('[openChapterExerciseRow] Ligne illisible :', error);
+		return { error: new ChapterExerciseOpenError(EXERCISE_OPEN_ON_PUBLISH_ERROR) };
+	}
+	if (!ligne) return { error: new Error('Contenu introuvable') };
+	if (ligne.hidden) return { error: new ChapterExerciseOpenError(HIDDEN_ON_PUBLISH_ERROR) };
+
+	const chapitre = Array.isArray(ligne.chapter) ? ligne.chapter[0] : ligne.chapter;
+	if (!chapitre) return { error: new Error('Contenu introuvable') };
+
+	const result = await openExerciseToClass(
+		supabase,
+		teacherId,
+		chapitre.class_id,
+		ligne.exercise_id
+	);
+	if (result.ok) return { error: null };
+	// Exercice privé d'un autre, classe inactive : le motif ; une panne : un mot (revue PR 8)
+	return {
+		error: new ChapterExerciseOpenError(
+			result.status === 404 ? result.error : EXERCISE_OPEN_ON_PUBLISH_ERROR
+		)
+	};
 }
 
 /**
@@ -114,6 +171,16 @@ export async function setContentPublication(
 	// ne ferme rien (Q24).
 	if (input.contentType === 'blockly' && input.published) {
 		const ouverture = await openChapterBlocklyRow(supabase, input.teacherId, input.itemId);
+		if (ouverture.error) {
+			return { data: null, error: ouverture.error };
+		}
+	}
+
+	// Publier un exercice, c'est l'OUVRIR à la classe (ADR 0053 ; mon-travail PR 8, Q37) :
+	// affectation à la classe sans date, rien dans « Mon travail ». Avant `published_at`, pour
+	// la même raison que la fiche. Dépublier ne ferme rien.
+	if (input.contentType === 'exercise' && input.published) {
+		const ouverture = await openChapterExerciseRow(supabase, input.teacherId, input.itemId);
 		if (ouverture.error) {
 			return { data: null, error: ouverture.error };
 		}
