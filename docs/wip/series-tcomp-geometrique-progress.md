@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition proposés._
+_Mis à jour le 2026-12-14, après la validation de la composition._
 
-- **État** : inventaire fait, découpage et composition proposés (page à cocher) · **Prochaine action** : après le
-  « oui » de David, phase 0 du lot (10 modèles neufs + erreurs prévues de 3 publiés) · **En attente de David** :
-  validation du découpage et de la composition, questions 1 à 5 ci-dessous · **Pièges en cours** : modèle de
-  chapitre sans chapitre de classe lié (rien ne sera publié dans une classe) · **Worktree / branche** : aucun
-  (journal sur `main`).
+- **État** : découpage, composition et questions 1 à 5 validés par David (« oui ») · **Prochaine action** : proposer
+  la phase 0 du lot (W1 à W10 du fichier de composition, une ligne par modèle, un point, trois erreurs prévues par
+  case ; plus les erreurs prévues de `13e2d419`, `76b4061b`, `7d3632bb`), puis attendre son « oui » · **En attente de
+  David** : rien pour l'instant · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (rien ne sera
+  publié dans une classe) · **Worktree / branche** : aucun ; worktree `ubumaths-wt-series-tcomp-geometrique` à ouvrir
+  au premier fichier hors `docs/`.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -67,6 +68,13 @@ composition) et **3 publiés à compléter d'erreurs prévues**.
 5. Notion du bilan et des Problèmes « Temps d'attente » : « Autres lois » (nœud commun à loi géométrique et absence
    de mémoire). Recommandation : oui.
 
+### Réponse de David (2026-12-14)
+
+« oui » au message qui reprenait la composition et les cinq recommandations : composition validée ; **1. oui**
+(`niveauxPreparation: ["2", "1_SPE"]`) ; **2. oui** (`niveauxAcceptes: ["2"]`) ; **3. oui** (série Algorithmes
+gardée) ; **4. oui** (seuil par ln, W6) ; **5. oui** (bilan et Problèmes sous « Autres lois »).
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
+- 2026-12-14 : composition et questions 1 à 5 validées (« oui ») ; prochaine étape : phase 0 du lot.

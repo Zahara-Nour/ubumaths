@@ -4,10 +4,9 @@
 
 _Mis à jour le 2026-12-14, après #4054._
 
-- **État** : 14 brouillons en prod, erreurs prévues écrites ; migration de rangement `20261214100052` mergée
-  (#4054), seule en attente en prod · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod,
-  puis relecture des brouillons dans `/dev/modeles?noeud=6&statut=draft` · **En attente de David** :
-  `pnpm db:migrate` depuis le dépôt principal · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
+- **État** : 14 brouillons en prod, erreurs prévues écrites, rangés sous leur nœud avec leur point (migration
+  appliquée, vérifié) · **Prochaine action** : après la relecture, publication par David (`publier-lot.ts`), puis
+  fichier des séries · **En attente de David** : relecture dans `/dev/modeles?noeud=6&statut=draft` · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
   branche** : aucun (retiré par `pr:merger`) ; le fichier des séries se fera dans un nouveau worktree.
 
 ---
@@ -214,3 +213,8 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues de 2 cases) : oui ? Reco
 - `security-auditor` : aucun finding (diff avec la migration des fractions : données seules ; 14 ids en `draft`, 0
   rangé, 0 tag en prod ; points 6-168 à 6-172 sur les nœuds attendus).
 - PR #4054 mergée par `pr:merger`. `migration list --linked` : seule `20261214100052` en attente.
+- `db:migrate` de David : « up to date », la migration avait déjà été appliquée par le `db:migrate` d'une autre
+  session ; vérifié en prod : les 14 brouillons sous leur nœud, avec leur point (6-168 ×5, 6-169 ×4, 6-170 ×1,
+  6-171 ×2, 6-172 ×2). Autre brouillon de 6e en prod, hors chantier : « Trouver la largeur d'un rectangle. »
+  (3a7a5711).
+- Relecture des 14 brouillons validée par David (2026-12-14). Simulation `publier-lot.ts` : 14 passent le contrôle.
