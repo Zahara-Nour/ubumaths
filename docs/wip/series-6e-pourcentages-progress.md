@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR du lot ouverte._
+_Mis à jour le 2026-12-14, après #4080._
 
-- **État** : phases 0 validées ; 24 brouillons en prod, rangés par la migration `20261214191514` (PR du lot) ;
-  erreurs prévues de 31 modèles (lot `pourcentages-erreurs-6`) · **Prochaine action** : merge de la PR, puis
-  `update-published-questions --lot pourcentages-erreurs-6 --publier` et `db:migrate` (David), relecture,
-  `publier-lot --publier` (David), fichier des séries dans un worktree neuf (`series-6e-pourcentages-fichier`) ·
-  **En attente de David** : les écritures en prod après le merge · **Pièges en cours** : 0 chapitre de classe lié ·
-  **Worktree / branche** : `../ubumaths-wt-series-6e-pourcentages`, `feat/series-6e-pourcentages`.
+- **État** : PR #4080 mergée (24 brouillons, migration de rangement `20261214191514`, lot `pourcentages-erreurs-6`) ;
+  `update-published-questions --lot pourcentages-erreurs-6 --publier` passé par David (31 modifiés) · **Prochaine
+  action** : après le `db:migrate` de David, vérifier le rangement en prod (24 brouillons, nœuds et points), simuler
+  `publier-lot`, demander la relecture (`/dev/modeles?noeud=6&statut=draft`), puis `publier-lot --publier` (David),
+  puis fichier des séries dans un worktree neuf `series-6e-pourcentages-fichier` (générateur
+  `series-6e-pourcentages-fichier.py`, essai local, `creer-series-chapitre --publier` par David) · **En attente de
+  David** : `pnpm db:migrate` (seule migration en attente : la nôtre, vérifié par `migration list --linked`) ·
+  **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ---
 
@@ -232,6 +234,12 @@ la série Problèmes : oui ? Recommandation : oui.
 - Fichier des séries (générateur `series-6e-pourcentages-fichier.py`) : 25 séries, 133 questions ; simulation : 41
   refus, tous « pas publié » (les 24 neufs, 17 fois de plus dans les bilans). Fichier fait dans le worktree neuf
   après le merge.
+
+## Après le merge (2026-12-14)
+
+- PR #4080 mergée (`pr:merger`), worktree et branche retirés. `migration list --linked` : 1 en attente, la nôtre.
+- `update-published-questions --lot pourcentages-erreurs-6 --publier` lancé par David : 31 modifiés, tous encore
+  publiés, relus conformes.
 
 ## Journal
 
