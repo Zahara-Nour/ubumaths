@@ -6,8 +6,10 @@
 	"grade": "2",
 	"niveauxAcceptes": ["3"],
 	"niveauxPreparation": ["4", "3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "1e027d40-c8ea-496b-b7ae-6e6b39076c04",
 			"title": "2nde · Équations du premier degré · Cours",
 			"series_type": "course",
 			"notion": "Équations : premier degré",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "fc48372a-1ba6-41a7-99f0-6ef30314b9c2",
 			"title": "2nde · Équations du premier degré · Méthodes",
 			"series_type": "methods",
 			"notion": "Équations : premier degré",
@@ -48,6 +51,7 @@
 			]
 		},
 		{
+			"id": "3d42fa7e-76f1-4d96-87b7-c6d7560d38f1",
 			"title": "2nde · Équations du premier degré · Applications",
 			"series_type": "applications",
 			"notion": "Équations : premier degré",
@@ -104,6 +108,7 @@
 			]
 		},
 		{
+			"id": "6a766e86-de85-4a1a-b3c6-c5a3562b2486",
 			"title": "2nde · Équations du premier degré · Problèmes",
 			"series_type": "problems",
 			"notion": "Équations : premier degré",
@@ -128,6 +133,7 @@
 			]
 		},
 		{
+			"id": "4fcb45bc-c4d9-4fea-93dc-a2852d1e0ee9",
 			"title": "2nde · Implication et équivalence · Cours",
 			"series_type": "course",
 			"notion": "Implication et équivalence",
@@ -151,6 +157,7 @@
 			]
 		},
 		{
+			"id": "130a71b1-2564-4732-97c3-6b7f2b1518cf",
 			"title": "2nde · Implication et équivalence · Applications",
 			"series_type": "applications",
 			"notion": "Implication et équivalence",
@@ -180,6 +187,7 @@
 			]
 		},
 		{
+			"id": "2716c1ae-645a-4199-bff7-743e3326e819",
 			"title": "2nde · Produit nul et équation x² = a · Cours",
 			"series_type": "course",
 			"notion": "Équations : produit et quotient",
@@ -203,6 +211,7 @@
 			]
 		},
 		{
+			"id": "be41dff6-5cd1-4351-bcd4-2397e53319ec",
 			"title": "2nde · Produit nul et équation x² = a · Méthodes",
 			"series_type": "methods",
 			"notion": "Équations : produit et quotient",
@@ -220,6 +229,7 @@
 			]
 		},
 		{
+			"id": "e624f839-8d0e-48c3-85de-b9f7375dbcb9",
 			"title": "2nde · Produit nul et équation x² = a · Applications",
 			"series_type": "applications",
 			"notion": "Équations : produit et quotient",
@@ -243,6 +253,7 @@
 			]
 		},
 		{
+			"id": "1510a87c-9410-4931-a0b2-71d74f7afe1e",
 			"title": "2nde · Équations · Bilan",
 			"series_type": "review",
 			"notion": "Algèbre",
@@ -345,6 +356,7 @@
 			]
 		},
 		{
+			"id": "ca8da760-1931-489b-bd54-bdceee9d4338",
 			"title": "2nde · Règles de calcul sur les inégalités · Cours",
 			"series_type": "course",
 			"notion": "règles de calcul",
@@ -368,6 +380,7 @@
 			]
 		},
 		{
+			"id": "2b8bd549-ccc0-42e1-926d-db6a677a5d8b",
 			"title": "2nde · Règles de calcul sur les inégalités · Méthodes",
 			"series_type": "methods",
 			"notion": "règles de calcul",
@@ -385,6 +398,7 @@
 			]
 		},
 		{
+			"id": "7f2c771d-4e81-4ddc-b1d4-8e32df0fe2f5",
 			"title": "2nde · Règles de calcul sur les inégalités · Applications",
 			"series_type": "applications",
 			"notion": "règles de calcul",
@@ -408,6 +422,7 @@
 			]
 		},
 		{
+			"id": "b2542d08-aea9-46e2-90b9-bb9eb78cbf9b",
 			"title": "2nde · Inéquations du premier degré · Cours",
 			"series_type": "course",
 			"notion": "Inéquations : premier degré",
@@ -431,6 +446,7 @@
 			]
 		},
 		{
+			"id": "951327b3-051f-4d93-8a44-2ec47bcd003f",
 			"title": "2nde · Inéquations du premier degré · Méthodes",
 			"series_type": "methods",
 			"notion": "Inéquations : premier degré",
@@ -448,6 +464,7 @@
 			]
 		},
 		{
+			"id": "e78262e6-09a7-48ca-858c-5a576369667c",
 			"title": "2nde · Inéquations du premier degré · Applications",
 			"series_type": "applications",
 			"notion": "Inéquations : premier degré",
@@ -496,6 +513,7 @@
 			]
 		},
 		{
+			"id": "765086ec-34c0-4ef8-994e-9ec1ded1e4e8",
 			"title": "2nde · Inéquations du premier degré · Problèmes",
 			"series_type": "problems",
 			"notion": "Inéquations : premier degré",
@@ -520,6 +538,7 @@
 			]
 		},
 		{
+			"id": "91bcb6c5-7dbb-4d5c-b7b1-d138cd9db9d9",
 			"title": "2nde · Inégalités et inéquations · Bilan",
 			"series_type": "review",
 			"notion": "Algèbre",
@@ -603,6 +622,7 @@
 			]
 		},
 		{
+			"id": "9dc32681-3444-4f70-92bf-cafa61e685fb",
 			"title": "2nde · Inégalités et inéquations · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Inégalités",
@@ -620,6 +640,7 @@
 			]
 		},
 		{
+			"id": "8cd9ebd1-dbad-419b-bf42-ecd0963ca67f",
 			"title": "2nde · Préparation · Équations du premier degré (4e, 3e)",
 			"section": "Préparation",
 			"items": [
