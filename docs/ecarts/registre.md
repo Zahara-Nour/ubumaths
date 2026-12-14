@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V287 · L195 · M80 · C68 · D53 · T45 · E107
+Derniers numéros : V287 · L196 · M80 · C68 · D53 · T45 · E107
 
 ## Écarts
 
@@ -642,3 +642,4 @@ Derniers numéros : V287 · L195 · M80 · C68 · D53 · T45 · E107
 - L194 · bug latent · modèles de questions · aucun effet sur la note, mais le message ciblé manque : dans « Cosinus et sinus d'angles associés » (679a2e3e, 1re spé, publié, Préparation du ch. 11 de Tle spé), deux anciennes erreurs prévues égalent la bonne réponse sur certains tirages et le juge les ignore alors (variation 4, « sinus / cosinus à la place », pour m = ±3 ou ±9 ; variation 5, « signe », quand −0 = 0) ; relevé par le chantier series-tspe-trigo · preuve : à la main · à faire
 - V287 · bug visible · questions · Aperçu admin d'un modèle (/dashboard/admin/questions/<id>/preview, capturé par pnpm voir) : 10 captures de suite de P1 « Problème : translations dans un pavage » (brouillon local, 2 variations) montrent toutes la variation 2, graines affichées différentes ; generateInstance sur 1 000 graines tire 500/500. Cause non cherchée (aperçu, capture ou graine) · preuve : à la main · à faire
 - L195 · bug latent · modèles de questions · aucun effet sur la note, mais le message ciblé manque : dans « Maximum et minimum sur un intervalle » (e372112e, 2de, publié, séries du ch. 8 de 2de), variation 2 (encadrer f(x) sur [x1 ; x3]), deux anciennes erreurs prévues, « borne de x » et « images aux bornes », égalent la bonne réponse sur certains tirages et le juge les ignore alors ; tirages en cause non relevés ; relevé par le chantier series-seconde-variations · preuve : à la main · à faire
+- L196 · bug latent · outils de dev (base locale) · supabase/seed/dev_question_demo.sql attend les points du programme 2-089, 2-096, 2-097, qui n'existent plus (codes de Seconde renumérotés : 2-201 à 2-503) : sur une base neuve (pnpm db:neuf), la garde saute (« Programme de seconde absent ») et ni la question de démonstration (5555…), ni la série « Géométrie repérée — série de démonstration » (6666…6666), ni son contrôle publié ne sont créés ; le commentaire du seed dit que le troisième sélecteur du cahier de texte en dépend. Relevé par le chantier doc-en-clair (capture de « Nouveau contrôle »), 2026-12-15 · preuve : à la main · à faire
