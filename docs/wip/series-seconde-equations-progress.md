@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4062._
+_Mis à jour le 2026-12-14, migrations de rangement écrites, audit en cours._
 
-- **État** : lot mergé (#4062) ; worktree de rangement ouvert · **Prochaine action** : après les deux écritures de
-  David, commiter les ids, écrire la migration de rangement (14 neufs + 7560468d → 2-265, 911fab6d → 2-279), test
-  rouge sans elle, `security-auditor`, PR · **En attente de David** : `create-questions --publier` (worktree de
-  rangement) et `update-published-questions --lot series-2de-equations --publier` (dépôt principal) · **Pièges en
-  cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
-  `../ubumaths-wt-series-seconde-equations-rangement`, `feat/series-seconde-equations-rangement`.
+- **État** : 14 brouillons en prod ; erreurs prévues des 14 publiés écrites (130 en prod, vérifié) ; deux migrations de
+  rangement commitées sur la branche (pas encore poussée) · **Prochaine action** : lire le rapport de
+  `security-auditor` (relancer l'audit s'il est perdu), l'écrire au journal, pousser, ouvrir la PR, merge, `migration list --linked`, puis `db:migrate` par David ;
+  vérifier le rangement en prod ; relecture des 14 brouillons dans `/dev/modeles?noeud=2&statut=draft` ·
+  **En attente de David** : `db:migrate` après le merge · **Pièges en cours** : modèle de chapitre en `draft`, lié à
+  aucune classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-equations-rangement`,
+  `feat/series-seconde-equations-rangement`.
 
 ---
 
@@ -156,3 +157,13 @@ de tous ; seul leur rangement change).
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-equations-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-seconde-equations-rangement/scripts/questions/2-series-equations --publier
 pnpm tsx scripts/update-published-questions.ts --lot series-2de-equations --publier
 ```
+
+- 2026-12-14 : 14 brouillons créés en prod par David, ids commités. Erreurs prévues écrites par David
+  (`update-published-questions`) : 14/14 modifiés, 130 erreurs en prod (124 du lot + 6 déjà sur `ab668c94` v2, v3).
+- 2026-12-14 : **écart à la phase 0** : `migration-rangement.ts` ne pose sur un modèle déjà rangé qu'un point de son
+  nœud ou de sa notion ; 911fab6d est sur « ax + b = c », 7560468d sur la notion « Équations : premier degré » (points
+  2-429, 2-430 seulement). Décision de David (« je te suis », option 1) : 911fab6d → 2-265 (au lieu de 2-279), sans
+  déplacement ; 7560468d déplacé sous « ax + b = c », 2-265, par migration écrite à la main.
+  Migrations `20261214113816_questions_2de_series_equations_rangement_tags.sql` (outil : 14 neufs + tag de 911fab6d)
+  et `20261214113828_questions_2de_equations_deplacer_ces_nombres_solutions.sql` (à la main, sur le modèle de
+  l'Exponentielle) ; tests verts avec, 13 échecs sans ; `security-auditor` lancé.
