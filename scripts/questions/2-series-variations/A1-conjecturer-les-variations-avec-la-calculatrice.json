@@ -1,0 +1,314 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-351"
+	},
+	"title": "Conjecturer les variations avec la calculatrice",
+	"description": "Tableau de valeurs de la calculatrice (vertical) : intervalle où f semble croissante ; un pas trop grossier cache un changement de sens (resserrer le pas) ; abscisse du maximum",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Avec la calculatrice, Inès obtient ce tableau de valeurs de la fonction $f(x)=x^2-{{eval:2*a}}x{{eval:a^2+k;+}}$, avec un pas de $0{,}5$.\n\n| $x$ | $f(x)$ |\n|---|---|\n| ${{eval:a-2;d}}$ | ${{eval:k+4;d}}$ |\n| ${{eval:a-1.5;d}}$ | ${{eval:k+2.25;d}}$ |\n| ${{eval:a-1;d}}$ | ${{eval:k+1;d}}$ |\n| ${{eval:a-0.5;d}}$ | ${{eval:k+0.25;d}}$ |\n| ${{eval:a;d}}$ | ${{eval:k;d}}$ |\n| ${{eval:a+0.5;d}}$ | ${{eval:k+0.25;d}}$ |\n| ${{eval:a+1;d}}$ | ${{eval:k+1;d}}$ |\n| ${{eval:a+1.5;d}}$ | ${{eval:k+2.25;d}}$ |\n| ${{eval:a+2;d}}$ | ${{eval:k+4;d}}$ |\n\n\nD'après ce tableau, sur quel intervalle $f$ semble-t-elle croissante ?\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": ["a^2+k != 0", "k != a-2"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{a}};{{eval:a+2}}]",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "[{{eval:a-2}};{{a}}]",
+							"message": "Sur cet intervalle, les valeurs de $f(x)$ diminuent quand $x$ augmente : $f$ y semble décroissante.",
+							"label": "Intervalle où f décroît"
+						},
+						{
+							"answer": "[{{eval:a-2}};{{eval:a+2}}]",
+							"message": "$f(x)$ diminue d'abord, puis augmente : $f$ n'est pas croissante sur tout l'intervalle du tableau.",
+							"label": "Tout le tableau"
+						},
+						{
+							"answer": "[{{k}};{{eval:k+4}}]",
+							"message": "Ces bornes sont des valeurs de $f(x)$ : l'intervalle cherché porte sur $x$, lis la colonne des $x$.",
+							"label": "Valeurs de f(x)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $x={{eval:a-2}}$ à $x={{a}}$, $f(x)$ diminue, de ${{eval:k+4}}$ à ${{k}}$ ; de $x={{a}}$ à $x={{eval:a+2}}$, elle augmente, de ${{k}}$ à ${{eval:k+4}}$.",
+					"$f$ semble croissante sur $\\textcolor{{{color:primary.0}}}{\\left[{{a}}\\,;{{eval:a+2}}\\right]}$. C'est une conjecture : le tableau ne montre que quelques valeurs."
+				]
+			},
+			"hint": "Parcours la colonne des $f(x)$ de haut en bas : à partir de quelle ligne les valeurs augmentent-elles ?"
+		},
+		{
+			"statement": "Léo étudie $f(x)=x^2-{{eval:2*s+1}}x{{eval:s^2+s+c;+}}$. Avec un pas de $1$, sa calculatrice donne :\n\n| $x$ | $f(x)$ |\n|---|---|\n| ${{eval:s}}$ | ${{eval:c}}$ |\n| ${{eval:s+1}}$ | ${{eval:c}}$ |\n| ${{eval:s+2}}$ | ${{eval:c+2}}$ |\n| ${{eval:s+3}}$ | ${{eval:c+6}}$ |\n\n\nIl pense que $f$ est croissante sur $\\left[{{s}}\\,;{{eval:s+3}}\\right]$. Il resserre le pas à $0{,}25$ entre ${{s}}$ et ${{eval:s+1}}$ :\n\n| $x$ | $f(x)$ |\n|---|---|\n| ${{eval:s;d}}$ | ${{eval:c;d}}$ |\n| ${{eval:s+0.25;d}}$ | ${{eval:c-0.1875;d}}$ |\n| ${{eval:s+0.5;d}}$ | ${{eval:c-0.25;d}}$ |\n| ${{eval:s+0.75;d}}$ | ${{eval:c-0.1875;d}}$ |\n| ${{eval:s+1;d}}$ | ${{eval:c;d}}$ |\n\n\nD'après le second tableau, pour quelle valeur de $x$ la fonction $f$ semble-t-elle atteindre son minimum ?\n\n$x=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1..3"
+				},
+				{
+					"name": "c",
+					"expression": "-3..4"
+				}
+			],
+			"conditions": ["s^2+s+c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s+1/2}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{s}}",
+							"message": "Avec le pas de $1$, $f(x)$ a la même valeur aux deux premières lignes : c'est le second tableau, au pas de $0{,}25$, qui montre où $f(x)$ est la plus petite.",
+							"label": "Lecture au pas de 1"
+						},
+						{
+							"answer": "{{eval:c-1/4}}",
+							"message": "C'est la plus petite valeur de $f(x)$ ; on demande la valeur de $x$ où elle est atteinte.",
+							"label": "Valeur du minimum"
+						},
+						{
+							"answer": "{{eval:s+1/4}}",
+							"message": "Regarde la ligne suivante du second tableau : $f(x)$ y est encore plus petite.",
+							"label": "Ligne voisine"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au pas de $1$, $f({{s}})=f({{eval:s+1}})={{c}}$ : le tableau cache ce qui se passe entre les deux.",
+					"Au pas de $0{,}25$, $f(x)$ descend jusqu'à ${{eval:c-0.25;d}}$, puis remonte : $f$ n'est pas croissante sur $\\left[{{s}}\\,;{{eval:s+3}}\\right]$, et son minimum semble atteint en $\\textcolor{{{color:primary.0}}}{x={{eval:s+0.5;d}}}$."
+				]
+			},
+			"hint": "Dans le second tableau, cherche la ligne où $f(x)$ est la plus petite."
+		},
+		{
+			"statement": "Avec la calculatrice, on obtient ce tableau de valeurs de $f(x)=-x^2+{{eval:2*m+1}}x{{eval:c;+}}$, avec un pas de $0{,}5$.\n\n| $x$ | $f(x)$ |\n|---|---|\n| ${{eval:m-1.5;d}}$ | ${{eval:-(m-1.5)^2+(2*m+1)*(m-1.5)+c;d}}$ |\n| ${{eval:m-1;d}}$ | ${{eval:-(m-1)^2+(2*m+1)*(m-1)+c;d}}$ |\n| ${{eval:m-0.5;d}}$ | ${{eval:-(m-0.5)^2+(2*m+1)*(m-0.5)+c;d}}$ |\n| ${{eval:m;d}}$ | ${{eval:-(m)^2+(2*m+1)*(m)+c;d}}$ |\n| ${{eval:m+0.5;d}}$ | ${{eval:-(m+0.5)^2+(2*m+1)*(m+0.5)+c;d}}$ |\n| ${{eval:m+1;d}}$ | ${{eval:-(m+1)^2+(2*m+1)*(m+1)+c;d}}$ |\n| ${{eval:m+1.5;d}}$ | ${{eval:-(m+1.5)^2+(2*m+1)*(m+1.5)+c;d}}$ |\n| ${{eval:m+2;d}}$ | ${{eval:-(m+2)^2+(2*m+1)*(m+2)+c;d}}$ |\n| ${{eval:m+2.5;d}}$ | ${{eval:-(m+2.5)^2+(2*m+1)*(m+2.5)+c;d}}$ |\n\n\nVers quelle valeur de $x$ le maximum de $f$ semble-t-il atteint ?\n\n$x=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..4"
+				},
+				{
+					"name": "c",
+					"expression": "-2..3"
+				}
+			],
+			"conditions": ["c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m+1/2}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(m+1/2)^2+c}}",
+							"message": "C'est la plus grande valeur de $f(x)$, le maximum ; on demande la valeur de $x$ où il semble atteint.",
+							"label": "Valeur du maximum"
+						},
+						{
+							"answer": "{{eval:m+5/2}}",
+							"message": "C'est la dernière ligne du tableau ; cherche plutôt la ligne où $f(x)$ est la plus grande.",
+							"label": "Dernière ligne"
+						},
+						{
+							"answer": "{{m}}",
+							"message": "Ce $x$ entier n'est pas sur la bonne ligne : regarde aussi les lignes à virgule du tableau, où $f(x)$ est la plus grande.",
+							"label": "Valeur entière voisine"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La plus grande valeur de la colonne $f(x)$ est ${{eval:(m+0.5)^2+c;d}}$, sur la ligne $x={{eval:m+0.5;d}}$ : avant, $f(x)$ augmente ; après, elle diminue.",
+					"Le maximum semble atteint vers $\\textcolor{{{color:primary.0}}}{x={{eval:m+0.5;d}}}$ ; c'est une conjecture, qu'un pas plus petit permettrait d'affiner."
+				]
+			},
+			"hint": "Cherche la ligne où $f(x)$ est la plus grande, et lis son $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a 2, k 1 : [2 ; 4]",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "1"
+			},
+			"answers": ["[2;4]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intervalle où f décroît",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "1"
+			},
+			"answers": ["[0;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cet intervalle, les valeurs de $f\\left( x \\right)$ diminuent quand $x$ augmente : $f$ y semble décroissante."
+			}
+		},
+		{
+			"description": "Tout le tableau",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "1"
+			},
+			"answers": ["[0;4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ diminue d'abord, puis augmente : $f$ n'est pas croissante sur tout l'intervalle du tableau."
+			}
+		},
+		{
+			"description": "Valeurs de f(x)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "1"
+			},
+			"answers": ["[1;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces bornes sont des valeurs de $f\\left( x \\right)$ : l'intervalle cherché porte sur $x$, lis la colonne des $x$."
+			}
+		},
+		{
+			"description": "s 2, c 1 : x = 2,5",
+			"variationIndex": 1,
+			"variables": {
+				"s": "2",
+				"c": "1"
+			},
+			"answers": ["2,5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "s 2, c 1 : x = 5/2",
+			"variationIndex": 1,
+			"variables": {
+				"s": "2",
+				"c": "1"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lecture au pas de 1",
+			"variationIndex": 1,
+			"variables": {
+				"s": "2",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec le pas de $1$, $f\\left( x \\right)$ a la même valeur aux deux premières lignes : c'est le second tableau, au pas de $0{,}25$, qui montre où $f\\left( x \\right)$ est la plus petite."
+			}
+		},
+		{
+			"description": "Valeur du minimum",
+			"variationIndex": 1,
+			"variables": {
+				"s": "2",
+				"c": "1"
+			},
+			"answers": ["0,75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la plus petite valeur de $f\\left( x \\right)$ ; on demande la valeur de $x$ où elle est atteinte."
+			}
+		},
+		{
+			"description": "Ligne voisine",
+			"variationIndex": 1,
+			"variables": {
+				"s": "2",
+				"c": "1"
+			},
+			"answers": ["2,25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la ligne suivante du second tableau : $f\\left( x \\right)$ y est encore plus petite."
+			}
+		},
+		{
+			"description": "m 2, c 1 : x = 2,5",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "1"
+			},
+			"answers": ["2,5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur du maximum",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "1"
+			},
+			"answers": ["7,25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la plus grande valeur de $f\\left( x \\right)$, le maximum ; on demande la valeur de $x$ où il semble atteint."
+			}
+		},
+		{
+			"description": "Dernière ligne",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "1"
+			},
+			"answers": ["4,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la dernière ligne du tableau ; cherche plutôt la ligne où $f\\left( x \\right)$ est la plus grande."
+			}
+		},
+		{
+			"description": "Valeur entière voisine",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce $x$ entier n'est pas sur la bonne ligne : regarde aussi les lignes à virgule du tableau, où $f\\left( x \\right)$ est la plus grande."
+			}
+		}
+	]
+}
