@@ -226,3 +226,4 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues de 2 cases) : oui ? Reco
   « NOELIE », Préparation du modèle insérée après le lien, celle par défaut ôtée ; 14 brouillons locaux publiés
   (SQL) ; 16 enregistrées, rattachées, publiées ; relance = 0 écriture ; `pnpm voir --compte prof --ordi` :
   Préparation en tête, deux parties, groupes, bilans en fin de partie, tableau du prof, 0 erreur de console.
+- 14 modèles publiés par David (`publier-lot --publier`, statut relu). Simulation : 16 séries prêtes, 0 refus.
