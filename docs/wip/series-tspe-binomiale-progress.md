@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition proposés._
+_Mis à jour le 2026-12-14, découpage et composition validés._
 
-- **État** : découpage et composition proposés (validations 1 et 2 réunies), page à cocher publiée ·
-  **Prochaine action** : après le « oui » de David, phase 0 du lot (N1 à N9 + erreurs prévues de 13 modèles publiés) ·
-  **En attente de David** : la page à cocher et les 5 questions ci-dessous · **Pièges en cours** : modèle de chapitre
-  en `draft`, 0 chapitre lié ; deux modèles de chapitre portent le même titre (Tle spé `9af1f828`, Tle comp.
-  `3d30a181`) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage et composition validés (« oui » de David aux 5 questions) ; phase 0 du lot écrite ci-dessous ·
+  **Prochaine action** : après le « oui » de David à la phase 0, ouvrir le worktree, écrire le lot (N1 à N9) et les
+  erreurs prévues des 13 modèles publiés · **En attente de David** : validation 3 (phase 0 du lot) · **Pièges en
+  cours** : modèle de chapitre en `draft`, 0 chapitre lié ; deux modèles de chapitre portent le même titre (Tle spé
+  `9af1f828`, Tle comp. `3d30a181`) · **Worktree / branche** : aucun (journal sur `main`) ; prévu
+  `../ubumaths-wt-series-tspe-binomiale`, `feat/series-tspe-binomiale`.
 
 ---
 
@@ -85,3 +86,45 @@ Algorithmes.
    partie 1 (TSPE-615 à 617). Recommandation : oui.
 4. Erreurs prévues des 13 modèles publiés à compléter dans le lot (dont 3 de 1re spé). Recommandation : oui.
 5. « Optimisation » (TSPE-509) : pas de modèle à part, la surréservation en tient lieu. Recommandation : oui.
+
+**Réponse de David (2026-12-14)** : « oui » au découpage, à la composition et aux 5 questions (aucune case décochée
+sur la page à cocher).
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-14)
+
+Tous `T_SPE`, un point chacun. Cases à choix et vrai/faux écrites par l'auteur, cartes : pas d'erreur prévue (le
+piège de chaque option va dans la correction). Case à écriture : trois erreurs prévues, vérifiées sur les tirages.
+
+| N   | Série                                      | Ce qu'il demande                                                                                                                                                                                                                                                                 | Forme          | Point    | Erreurs prévues                                                                                                                                                         |
+| --- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| N1  | Épreuves indépendantes · Cours             | Carte : succession de $n$ épreuves indépendantes, univers produit, probabilité d'une liste de résultats = produit                                                                                                                                                                | carte          | TSPE-501 | —                                                                                                                                                                       |
+| N2  | Épreuves indépendantes · Cours             | Vrai ou faux (4 var.) : deux lancers de dé indépendants ; tirages sans remise indépendants (faux) ; probabilité d'une liste = produit ; univers $\Omega_1 \times \Omega_2$                                                                                                       | vrai/faux      | TSPE-612 | —                                                                                                                                                                       |
+| N3  | Épreuves indépendantes · Méthodes          | « Quel calcul ? » (4 var.) : on donne les données (arbre, indépendance) et la probabilité cherchée ($P(A\cap B)$, $P(B)$ par les probabilités totales, $P_B(A)$, liste de résultats) ; choisir la formule, sans calculer                                                         | choix simple   | TSPE-507 | —                                                                                                                                                                       |
+| N4  | Épreuves quelconques · Cours               | Carte : épreuves non indépendantes, arbre pondéré, règles du produit le long d'un chemin et des probabilités totales                                                                                                                                                             | carte          | TSPE-615 | —                                                                                                                                                                       |
+| N5  | Schéma de Bernoulli · Cours                | Carte : épreuve, loi et schéma de Bernoulli de paramètres $n$ et $p$ (sans espérance ni variance, ch. 14)                                                                                                                                                                        | carte          | TSPE-503 | —                                                                                                                                                                       |
+| N6  | Loi binomiale · Cours                      | Carte : loi binomiale $\mathcal{B}(n;p)$, $P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$                                                                                                                                                                                                    | carte          | TSPE-614 | —                                                                                                                                                                       |
+| N7  | Seuil, comparaison, intervalle · Cours     | Vrai ou faux (4 var.) sur les probabilités cumulées : $P(X<k)=P(X\le k-1)$ ; $P(X\ge k)=1-P(X\le k-1)$ ; $P(X>k)=1-P(X\le k)$ ; $P(a\le X\le b)=P(X\le b)-P(X\le a-1)$, chaque fois une version fausse possible                                                                  | vrai/faux      | TSPE-619 | —                                                                                                                                                                       |
+| N8  | Seuil, comparaison, intervalle · Méthodes  | « Quelle démarche ? » (3 var.) : plus petit $n$ tel que $P(X\ge 1)\ge 0{,}99$ (inéquation $1-(1-p)^n\ge 0{,}99$) ; plus petit $k$ tel que $P(X\le k)\ge 0{,}95$ (table des probabilités cumulées) ; intervalle $[a;b]$ qui contient $X$ avec une probabilité d'au moins $0{,}95$ | choix simple   | TSPE-511 | —                                                                                                                                                                       |
+| N9  | Seuil, comparaison, intervalle · Problèmes | Comparer deux probabilités (2 var.) : v1 chevalier de Méré, au moins un 6 en 4 lancers contre au moins un double 6 en 24 lancers ; v2 2 succès sur 4 à $p=0{,}6$ contre 4 sur 8 à $p=0{,}5$. Deux valeurs à $10^{-3}$ près, puis la plus grande (choix)                          | saisie + choix | TSPE-509 | v1 : $(5/6)^4$ (complément oublié), $4\times\frac16$ (probabilités ajoutées), $(1/6)^4$ ; v2 : coefficient binomial oublié, $p^k$ seul, $P(X\le k)$ au lieu de $P(X=k)$ |
+
+**Erreurs prévues de 13 modèles publiés** repris dans les séries (`export-question-templates.ts`, puis
+`update-published-questions.ts --publier` lancé par David) : trois par case à écriture, vérifiées sur les tirages
+(aucune qui coïncide avec la bonne réponse) ; un avertissement gardé seulement avec sa raison écrite ici.
+
+| Modèle   | Titre                                                        | Niveaux         | Variations à compléter |
+| -------- | ------------------------------------------------------------ | --------------- | ---------------------- |
+| eb12ac14 | Arbre d'une succession : chemins, indépendance               | T_SPE           | v1                     |
+| 883c9922 | Compléter l'arbre de trois épreuves                          | T_SPE           | v1, v2                 |
+| 5925e666 | Deux ou trois tirages sans remise                            | T_SPE           | v1 à v3                |
+| ea48f760 | Calculer avec des probabilités conditionnelles               | T_SPE           | v1 à v3                |
+| ecf4d46b | Probabilités totales                                         | T_SPE, T_TECHNO | v1, v2                 |
+| a4b9281f | Démontrer l'expression de la probabilité de k succès…        | T_SPE, T_TECHNO | v2                     |
+| 13e2d419 | Loi géométrique : P(X = k), P(X ⩽ k), P(X > k)               | T_SPE, T_COMP   | v1 à v3                |
+| 7d3632bb | Loi géométrique : absence de mémoire                         | T_SPE, T_COMP   | v1                     |
+| 76b4061b | Loi géométrique : nombre moyen de tentatives                 | T_SPE, T_COMP   | v1                     |
+| 8d03f8c1 | Loi de Poisson, limite de lois binomiales                    | T_SPE           | v1 à v3                |
+| a362079f | Événements {X = a} et {X ⩽ a}                                | 1_SPE           | v3                     |
+| d683e906 | Probabilités de la loi de X à partir d'un arbre pondéré      | 1_SPE, 1_TECHNO | v2, v4                 |
+| 570f91d5 | Probabilité d'un événement du type X ≥ a, X < a ou a ≤ X ≤ b | 1_SPE           | v1 à v4                |
+
+Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`, ou chaque reste est expliqué ici.
