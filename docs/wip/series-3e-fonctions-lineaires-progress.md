@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-14, après #4065._
 
-- **État** : lot mergé (#4065) · **Prochaine action** : après les écritures de David, migration de rangement des 14
-  brouillons dans le worktree de rangement · **En attente de David** : création des 14 brouillons et mise à jour des
-  15 publiés (commandes dans « Lot écrit ») · **Pièges en cours** : aucun · **Worktree / branche** :
+- **État** : 14 brouillons créés en prod, 15 publiés mis à jour ; migration de rangement écrite et testée ·
+  **Prochaine action** : PR de la migration après `security-auditor`, puis `db:migrate` par David · **En attente de
+  David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
   `ubumaths-wt-series-3e-fonctions-lineaires-rangement` (`data/series-3e-fonctions-lineaires-rangement`).
 
 ---
@@ -220,3 +220,8 @@ les specs ajoutées changent.
   local, PR #4065 ouverte.
 - 2026-12-14 : #4065 mergée. Worktree de rangement ouvert sur `origin/main`. Création des brouillons et mise à jour
   des publiés demandées à David.
+- 2026-12-14 : 15 publiés mis à jour par David (`fonctions-lineaires-erreurs-3`, 15/15 relus conformes) ; 14 brouillons
+  créés en prod (A1 `10d707b8`, C1 `43430df7`, C2 `e80c3182`, C3 `3e820908`, C4 `e15a2da1`, C5 `2338ae38`, F1
+  `cd5c813a`, M1 `65774413`, M2 `f1d532d5`, M3 `98c4172a`, M4 `f63c8200`, M5 `ea1ada2e`, P1 `5f535e68`, T1
+  `aa186981`). Migration de rangement générée (`20261214121203_questions_3_series_fonctions_lineaires_rangement_tags.sql`) ;
+  `migrations-rangement-tags.test.ts` vert avec (673 passés), rouge sans (5 échecs). `security-auditor` en cours.
