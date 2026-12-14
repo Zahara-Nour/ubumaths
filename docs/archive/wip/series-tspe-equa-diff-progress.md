@@ -2,16 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après #4100, fichier des séries prêt._
+_Mis à jour le 2026-12-15, après #4103 — chantier clos._
 
-- **État** : lot mergé (#4100) ; `db:migrate` passé, 7 brouillons rangés (vérifié en prod) ; erreurs des 5 publiés
-  écrites en prod (David) ; fichier des séries généré dans le worktree `series-tspe-equa-diff-fichier` (non commité),
-  simulation prod : seuls les 7 brouillons refusés ; essai local vert (26 séries, relance sans écriture, page du prof
-  vue) · **Prochaine action** : après publication des 7, simulation prod sans refus, puis `--publier` par David (chemins
-  absolus du worktree), vérification en prod, PR du fichier · **En attente de David** : relecture des 7 brouillons
-  (`/dev/modeles?noeud=T_SPE&statut=draft`), puis `publier-lot.ts --dir /Users/david/Coding/js/ubumaths/scripts/questions/tspe-series-equa-diff
---publier` · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 publication) · **Worktree /
-  branche** : `../ubumaths-wt-series-tspe-equa-diff-fichier`, `feat/series-tspe-equa-diff-fichier`.
+- **État** : 26 séries écrites en prod et rattachées au modèle de chapitre (25 du bloc avec type, notion et partie, 1
+  Préparation), fichier `scripts/series/chapitres/T_SPE-equa-diff.json` sur `main` (#4103) ; 7 modèles neufs publiés,
+  erreurs prévues ajoutées à 5 publiés ; ch. 12 coché dans `terminale-spe-progress.md` · **Prochaine action** : aucune ·
+  **En attente de David** : rien · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 publication)
+  · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -47,7 +44,7 @@ erreurs au ch. 8 de Tle comp.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
 
-Données : [`questions/series-tspe-equa-diff-composition.py`](questions/series-tspe-equa-diff-composition.py) (le total
+Données : [`questions/series-tspe-equa-diff-composition.py`](../../wip/questions/series-tspe-equa-diff-composition.py) (le total
 en vient). Page à cocher, une fiche par modèle publié retenu, dans l'ordre des séries :
 https://claude.ai/artifact/3wPKUALHDo3YJ5wDqHynbF (capacité `db`).
 
@@ -150,3 +147,4 @@ pourquoi.
 - 2026-12-14 : phase 0 du lot validée (« oui ») ; lot écrit par deux agents, specs vertes, essai local ; brouillons demandés à David.
 - 2026-12-14 : brouillons créés en prod (David), ids commités ; migration de rangement générée, test vert, `security-auditor` sans finding ; #4100 mergée.
 - 2026-12-15 : `db:migrate` (David), rangement vérifié ; erreurs des 5 publiés écrites (David) ; fichier des séries généré, simulation prod (7 brouillons refusés seulement), essai local vert (chapitre d'essai `1264420b` dans la classe locale de Tle spé), page du prof vue.
+- 2026-12-15 : relecture validée et 7 publiés (David) ; simulation sans refus ; `--publier` (David), 26 séries vérifiées en prod ; #4103 mergée ; chantier clos, deux pièges au skill.
