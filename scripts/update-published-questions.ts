@@ -39,7 +39,7 @@
  *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3, angles-erreurs-6,
  *          binomiale-erreurs-tspe, series-2de-equations, fonctions-lineaires-erreurs-3,
  *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp,
- *          pourcentages-erreurs-6
+ *          pourcentages-erreurs-6, equations-erreurs-3
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -717,6 +717,16 @@ const FONCTIONS_LINEAIRES_ERREURS_3: readonly string[] = [
 	'ef08a256-64ee-49d4-aad7-d87a8a9d7d02' // 5 « Utiliser un pourcentage : réduction »
 ];
 
+/** Erreurs prévues de 5 modèles publiés repris dans les séries d'« Équations et inéquations » (3e,
+ *  chantier series-3e-equations, liste validée par David) */
+const EQUATIONS_ERREURS_3: readonly string[] = [
+	'24aff7b0-dded-4530-b743-1072643bd7be', // 3 « Résoudre une inéquation ax ⩾ b »
+	'2ab49a6f-2fc4-4583-9cbb-46ace580c019', // 3 « Résoudre une équation produit nul »
+	'320f5ac7-b16a-48a7-b136-704d62854138', // 3 « Résoudre ax ⩾ b graphiquement »
+	'779ee55a-2fc4-4778-b7b0-4ea4b99e5646', // 4 « Équation linéaire du premier degré »
+	'c81c5852-9be1-4bd0-bc87-855faabb54f5' // 4 « Équation linéaire du premier degré »
+];
+
 /** Erreurs prévues de 8 modèles publiés repris dans les séries de « Statistiques » (3e,
  *  chantier series-3e-statistiques) */
 const STATISTIQUES_ERREURS_3: readonly string[] = [
@@ -933,6 +943,10 @@ const LOTS: Record<string, Lot> = {
 	'fonctions-lineaires-erreurs-3': {
 		dossier: 'scripts/questions/3-series-fonctions-lineaires-publies',
 		cibles: FONCTIONS_LINEAIRES_ERREURS_3
+	},
+	'equations-erreurs-3': {
+		dossier: 'scripts/questions/3-series-equations-publies',
+		cibles: EQUATIONS_ERREURS_3
 	},
 	'statistiques-erreurs-3': {
 		dossier: 'scripts/questions/3-series-statistiques-publies',
