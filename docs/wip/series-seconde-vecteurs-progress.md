@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-13, après #4039._
+_Mis à jour le 2026-12-14, PR #4041 (rangement) ouverte._
 
-- **État** : lot mergé (#4039) · **Prochaine action** : ids commités sur la branche de rangement, migration de
-  rangement · **En attente de David** : les deux écritures en prod (commandes à la fin du Journal) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ·
-  **Worktree / branche** : `ubumaths-wt-series-seconde-vecteurs-rangement`, `feat/series-seconde-vecteurs-rangement`.
+- **État** : 16 brouillons créés en prod, rangement en PR #4041 · **Prochaine action** : merge de #4041, puis
+  `migration list --linked` · **En attente de David** : `update-published-questions --lot series-2de-vecteurs
+--publier` (depuis le dépôt principal, commande à la fin du Journal), puis `db:migrate` · **Pièges en cours** :
+  modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
+  `ubumaths-wt-series-seconde-vecteurs-rangement` (retiré au merge de #4041).
 
 ---
 
@@ -214,4 +216,13 @@ Préparation : ses deux modèles de 3e n'ont que des choix (aucune case d'écrit
 ```bash
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-vecteurs-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-seconde-vecteurs-rangement/scripts/questions/2-series-vecteurs --publier
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-vecteurs-rangement/scripts/update-published-questions.ts --lot series-2de-vecteurs --publier
+```
+
+- 2026-12-14 : 16 brouillons créés en prod par David (16 `draft` vérifiés), ids commités. Migration
+  `20261214062734_questions_2de_vecteurs_rangement_tags.sql` : test 625 verts avec, 5 échecs sans ;
+  `security-auditor` sans finding bloquant. PR #4041. Erreurs prévues des 20 publiés pas encore écrites
+  (2/20 en ont en prod) ; le lot est sur `main` depuis #4039, commande depuis le dépôt principal :
+
+```bash
+pnpm tsx scripts/update-published-questions.ts --lot series-2de-vecteurs --publier
 ```
