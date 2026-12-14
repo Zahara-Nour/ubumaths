@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, fichier des séries prêt._
+_Mis à jour le 2026-12-14 : chantier clos._
 
-- **État** : 12 modèles publiés ; fichier des séries (14) simulé en prod et essayé en local · **Prochaine action** :
-  après l'écriture en prod, vérifier, commiter les ids, PR, merge, clore · **En attente de David** :
-  `creer-series-chapitre --publier` sur le fichier de la branche · **Pièges en cours** : aucun · **Worktree /
-  branche** : `../ubumaths-wt-series-3e-statistiques-fichier`, `feat/series-3e-statistiques-fichier`.
+- **État** : clos — 14 séries en prod (13 du bloc + 1 de Préparation), 12 modèles neufs publiés, 8 publiés complétés,
+  `scripts/series/chapitres/3-statistiques.json` · **Prochaine action** : aucune · **En attente de David** : rien ·
+  **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -38,7 +37,7 @@ numérote depuis 1) : `6acde723` (0, 1, 2), `96992ea8` (0, 1, 2), `acaa7317` (0,
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-14)
 
-Données : [`questions/series-3e-statistiques-composition.py`](questions/series-3e-statistiques-composition.py)
+Données : [`questions/series-3e-statistiques-composition.py`](../../wip/questions/series-3e-statistiques-composition.py)
 (`--total` : 68 questions dans le bloc, plus 5 cartes ; 6 en Préparation).
 Page unique : https://claude.ai/artifact/PyezezrZNSM3KMpLfcTA9i (découpage et composition en tête, puis les 12 modèles
 publiés retenus ; les tableaux d'effectifs n'y sont pas dessinés, l'appli les dessine).
@@ -144,8 +143,8 @@ specs ajoutées changent.
 
 ## Lot écrit (2026-12-14)
 
-- Générateurs : [`questions/series-3e-statistiques.py`](questions/series-3e-statistiques.py) → 12 modèles dans
-  `scripts/questions/3-series-statistiques/` ; [`questions/series-3e-statistiques-publies.py`](questions/series-3e-statistiques-publies.py)
+- Générateurs : [`questions/series-3e-statistiques.py`](../../wip/questions/series-3e-statistiques.py) → 12 modèles dans
+  `scripts/questions/3-series-statistiques/` ; [`questions/series-3e-statistiques-publies.py`](../../wip/questions/series-3e-statistiques-publies.py)
   → les 8 publiés exportés de la prod dans `scripts/questions/3-series-statistiques-publies/` (51 erreurs prévues, 49
   specs ajoutées ; contrôle contre l'export : seuls `expectedErrors` et `testSpecs` changent), lot
   `statistiques-erreurs-3` dans `update-published-questions.ts`.
@@ -191,3 +190,7 @@ specs ajoutées changent.
   « Médiane et quartiles 3e (essai) » lié à un chapitre de la classe JADE, 12 brouillons locaux publiés) : 14
   enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof : Préparation en tête, groupes, bilan en fin
   de partie, 0 erreur de console.
+- 2026-12-14 : séries écrites en prod par David (14 enregistrées, 14 rattachées, 0 chapitre lié) ; vérifié en prod
+  (notion, partie, groupe de chaque série ; Préparation dans sa section). Préparations des niveaux suivants : le chapitre
+  « Statistiques » de 2de n'est pas fait, aucune ligne à compléter ; ses Préparations pourront prendre les cartes C1, C3,
+  C5 (médiane, quartiles, boîte). Chantier clos, journal archivé.
