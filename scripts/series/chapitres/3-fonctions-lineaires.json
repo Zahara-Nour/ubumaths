@@ -6,8 +6,10 @@
 	"grade": "3",
 	"niveauxAcceptes": ["4"],
 	"niveauxPreparation": ["4", "5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "6d2defcd-50e8-449a-aafe-a8076a9d99b2",
 			"title": "3e · Définition et image · Cours",
 			"series_type": "course",
 			"notion": "fonction linéaire",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "ee1577a7-f91d-4a91-9ddd-23af6b2108e7",
 			"title": "3e · Définition et image · Applications",
 			"series_type": "applications",
 			"notion": "fonction linéaire",
@@ -55,6 +58,7 @@
 			]
 		},
 		{
+			"id": "68b2e9db-94e1-46c4-84d8-0f71beb7be0f",
 			"title": "3e · Coefficient et proportionnalité · Méthodes",
 			"series_type": "methods",
 			"notion": "fonction linéaire",
@@ -78,6 +82,7 @@
 			]
 		},
 		{
+			"id": "4bfe19cf-6e52-4913-aee8-12e341a4bcb4",
 			"title": "3e · Coefficient et proportionnalité · Applications",
 			"series_type": "applications",
 			"notion": "fonction linéaire",
@@ -96,6 +101,7 @@
 			]
 		},
 		{
+			"id": "94a85b0c-234c-4162-a4c8-8dd558cc91df",
 			"title": "3e · Coefficient et proportionnalité · Problèmes",
 			"series_type": "problems",
 			"notion": "fonction linéaire",
@@ -120,6 +126,7 @@
 			]
 		},
 		{
+			"id": "80eb2f09-8847-41de-bf44-9c50b0367315",
 			"title": "3e · Représentation graphique · Cours",
 			"series_type": "course",
 			"notion": "fonction linéaire",
@@ -137,6 +144,7 @@
 			]
 		},
 		{
+			"id": "ae938694-61e7-4576-93e7-64413049f304",
 			"title": "3e · Représentation graphique · Méthodes",
 			"series_type": "methods",
 			"notion": "fonction linéaire",
@@ -160,6 +168,7 @@
 			]
 		},
 		{
+			"id": "711672a9-090e-4a29-8568-d21057ea5788",
 			"title": "3e · Représentation graphique · Applications",
 			"series_type": "applications",
 			"notion": "fonction linéaire",
@@ -202,6 +211,7 @@
 			]
 		},
 		{
+			"id": "4559a73d-1a0d-41eb-9cf4-9d6db33b608c",
 			"title": "3e · Fonctions linéaires · Bilan",
 			"series_type": "review",
 			"notion": "fonction linéaire",
@@ -299,6 +309,7 @@
 			]
 		},
 		{
+			"id": "f8e3ea11-ea8b-4a54-891c-7039961634ed",
 			"title": "3e · Fonctions linéaires · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "fonction linéaire",
@@ -316,6 +327,7 @@
 			]
 		},
 		{
+			"id": "a856a397-b403-4ee5-aae1-2b21b3b3fe7a",
 			"title": "3e · Proportionnalité et Thalès · Applications",
 			"series_type": "applications",
 			"notion": "caractérisation",
@@ -333,6 +345,7 @@
 			]
 		},
 		{
+			"id": "14bb5a8b-0819-4504-a51b-5748f5db2b9b",
 			"title": "3e · Pourcentages · Cours",
 			"series_type": "course",
 			"notion": "variations en pourcentage",
@@ -363,6 +376,7 @@
 			]
 		},
 		{
+			"id": "eb9197cf-70e6-4a4b-8ff1-855a6d044adb",
 			"title": "3e · Pourcentages · Méthodes",
 			"series_type": "methods",
 			"notion": "variations en pourcentage",
@@ -380,6 +394,7 @@
 			]
 		},
 		{
+			"id": "fbad8882-49b5-4aa3-ad84-aa88ea3fefa8",
 			"title": "3e · Pourcentages · Applications",
 			"series_type": "applications",
 			"notion": "variations en pourcentage",
@@ -417,6 +432,7 @@
 			]
 		},
 		{
+			"id": "50cfce1e-a2e1-4d41-a72e-877d0bc40752",
 			"title": "3e · Pourcentages · Problèmes",
 			"series_type": "problems",
 			"notion": "variations en pourcentage",
@@ -442,6 +458,7 @@
 			]
 		},
 		{
+			"id": "ab5d512b-f921-4603-b6da-017a17538c4f",
 			"title": "3e · Proportionnalité et pourcentages · Bilan",
 			"series_type": "review",
 			"notion": "Proportionnalité",
@@ -497,6 +514,7 @@
 			]
 		},
 		{
+			"id": "3237eba2-1c8e-4880-a0c4-a1e0a2489e0e",
 			"title": "3e · Préparation · Reconnaître et utiliser la proportionnalité",
 			"section": "Préparation",
 			"items": [
@@ -529,6 +547,7 @@
 			]
 		},
 		{
+			"id": "e98a01d4-8279-4db7-a860-ec33a22b74c5",
 			"title": "3e · Préparation · Pourcentages",
 			"section": "Préparation",
 			"items": [
