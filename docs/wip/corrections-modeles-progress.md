@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, reprise de la réflexion (§ Reprise du 2026-12-14)._
+_Mis à jour le 2026-12-15, décisions R1–R8 validées par David._
 
-- **État** : phase 0 ; page de démonstration `/dev/corrections` (14 modèles × Flash-cards / Saisie / fin de série) sur la branche `feat/corrections-demo`, commitée et poussée, **sans PR** (serveur `pnpm dev --port 5178 --strictPort` depuis le worktree ; 5176 pris par `questions-1techno`) · **Prochaine action** : recueillir les retours de David sur la page (§ Retours ; RC1 → chantier `mots-cliquables`), puis choisir quoi reprendre de TinyMath et répondre aux Q1–Q5 · **En attente de David** : Q1 à Q5 ci-dessous · **Pièges en cours** : ne pas refaire ce que l'ADR 0017 et Q91–Q101 ont déjà tranché ; le dire si une proposition y revient ; le journal vit sur `main` (l'exemplaire de la branche est périmé) · **Worktree / branche** : `ubumaths-wt-corrections-modeles` · `feat/corrections-demo`, migrée en `#lib` le 2026-11-18 (#2826)
+- **État** : phase 0 close pour les trois sortes de correction (§ Décisions du 2026-12-15, R1–R8) ; aucun code écrit · **Prochaine action** : étape 1 de l'ordre R8 (règle de rédaction des énoncés : doc + skills qui créent des modèles, commit direct si 100 % doc), puis étape 2 (QA : 7 `feedback` supprimés, 2 énoncés de durées réécrits), une PR par étape · **En attente de David** : rien pour l'étape 1 ; plus tard Q2, Q4, Q5 de l'ancienne phase 0 (Q1 et Q3 dépassées) · **Pièges en cours** : ne pas refaire ce que l'ADR 0017 et Q91–Q101 ont tranché ; « correction simple » = résultat attendu de `CONTEXT.md` (terme à accorder) ; le journal vit sur `main` (l'exemplaire de la branche est périmé) · **Worktree / branche** : `ubumaths-wt-corrections-modeles` · `feat/corrections-demo` (page de démonstration, sans PR, en retard sur `main` depuis le 2026-11-18) ; une étape avec code → nouveau worktree depuis `origin/main`
 
 ## Origine
 
@@ -152,9 +152,29 @@ Remarques de David (2026-12-14), à traiter :
 - **R3** : pourquoi l'énoncé entier, et pas seulement les phrases qui portent des cases ?
 - **Cases particulières (cas 3)** : chercher l'affichage le plus léger possible.
 
-Questions en cours (une par une avec David) : **QA** sort des 7 `feedback` ((a) suppression, correction simple
-toujours automatique ; (b) `feedback` remplace la correction simple) ; **QB** réponses seules au dos d'une
-flash-card ; **QC** place de la correction simple (Saisie comprise) ; **QD** tableau situations × trois sortes.
+## Décisions du 2026-12-15 (David valide les recommandations)
+
+- **R1 (QA)** : correction simple **toujours automatique** (résultat attendu). Les 7 `feedback` sont supprimés
+  des modèles (tous redondants) ; les 2 de durées passent en phrase à trou (« La durée de cet épisode est ?
+  (n'oublie pas l'unité). »). Le champ `feedback` reste dans le code tant qu'on n'a pas besoin de le retirer.
+- **R2 (rédaction)** : règle écrite, lue par les skills qui créent des modèles : la phrase à trou remplace la
+  question ; pas de consigne qui la répète ; pas de question suivie d'une case seule ; un calcul à faire seul
+  sur sa ligne (« Calcule : $$3+5=?$$ », rendu des fiches imprimées à vérifier). Nouveaux modèles tout de suite ;
+  existant par un lot de reprise relu sur page à cocher (≈ 73 + 151 énoncés repérés).
+- **R3 (correction simple)** : seulement les **lignes** de l'énoncé qui portent une case, plus l'énoncé entier ;
+  avec réponse fausse, « Ta réponse » ne montre que les valeurs de l'élève (pas l'énoncé une seconde fois).
+- **R4 (QB, réponses seules)** : une case → la valeur seule en grand ; plusieurs cases → les lignes à cases
+  complétées ; QCM → le ou les bons choix seuls ; figure → la figure avec la bonne réponse. Puis la correction
+  (concise ↔ détaillée) dessous.
+- **R5 (QC)** : correction simple **seulement quand l'élève a tapé une réponse** ; jamais sur une flash-card
+  retournée sans réponse. La Saisie a la correction simple.
+- **R6 (QD)** : flash-cards, révision → réponses seules puis correction ; Saisie, Entraînement, Contrôle blanc,
+  Course aux nombres, résultats d'un contrôle → correction simple, correction au dos, **pas de bouton de
+  retournement sans correction écrite** ; grille En classe → réponses seules, correction sur demande ; fiches
+  PDF → « Réponses » / « Corrigé » (inchangé) ; aperçu du prof → les trois, et les deux vues de la correction.
+- **R7 (cas 3)** : cases particulières traitées en dernier, sorte par sorte, image de l'actuel + proposition
+  plus légère ; d'abord choix (749), courbe (124), ranger (85).
+- **R8 (ordre)** : 1) règle de rédaction (doc, skills) ; 2) R1 ; 3) R3 ; 4) R4 + R6 branchés partout ; 5) R7 ; 6) lot de reprise des énoncés. Une PR par étape ; marquage concise / détaillée (Q4) après.
 
 ## Questions de phase 0 (en attente de David)
 
@@ -173,6 +193,7 @@ flash-card ; **QC** place de la correction simple (Saisie comprise) ; **QD** tab
 
 ## Journal
 
+- 2026-12-15 : David valide R1–R8 (trois sortes de correction, rédaction des énoncés, ordre des étapes).
 - 2026-12-14 : reprise ; trois sortes de correction (David), TinyMath relu, prod relevée ; questions QA–QD une par une.
 
 - 2026-11-16 : situations et cases relevées ; page `/dev/corrections` ; RC1 → chantier `mots-cliquables`.
