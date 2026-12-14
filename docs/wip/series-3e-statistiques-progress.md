@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit, PR ouverte._
+_Mis à jour le 2026-12-14, après #4055._
 
-- **État** : lot écrit (12 neufs, 8 publiés complétés), PR ouverte · **Prochaine action** : après le merge, création des
-  brouillons et mise à jour des publiés par David (commandes ci-dessous), puis migration de rangement · **En attente de
-  David** : rien avant le merge · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-series-3e-statistiques`, `feat/series-3e-statistiques`.
+- **État** : lot mergé (#4055) · **Prochaine action** : générer la migration de rangement dès que les brouillons ont
+  leurs ids · **En attente de David** : création des 12 brouillons en prod et mise à jour des 8 publiés (commandes dans
+  « Lot écrit ») · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-3e-statistiques-rangement`,
+  `data/series-3e-statistiques-rangement`.
 
 ---
 
@@ -171,3 +171,10 @@ specs ajoutées changent.
 - 2026-12-14 : découpage et composition validés (« oui », trois recommandations) ; phase 0 du lot proposée.
 - 2026-12-14 : phase 0 du lot validée (« oui »). Lot écrit (12 neufs ; 8 publiés complétés par un agent
   `pedagogy-expert`, contrôle rejoué), essai local, PR ouverte.
+- 2026-12-14 : #4055 mergée. Worktree de rangement ouvert sur `origin/main` (`data/series-3e-statistiques-rangement`).
+  Création des brouillons et mise à jour des publiés demandées à David.
+- 2026-12-14 : 12 brouillons créés en prod par David (C1 `2eef19dd` … P2 `8d89ae4e`, ids dans les fichiers) ; 8 publiés
+  mis à jour (`statistiques-erreurs-3`, 8/8 relus conformes). Migration de rangement générée
+  (`20261214095614_questions_3_series_statistiques_rangement_tags.sql`) ; `migrations-rangement-tags.test.ts` vert avec
+  (640 passés), rouge sans (5 échecs). `security-auditor` : aucun finding bloquant (prod lue : 12 brouillons sans nœud
+  ni tag, aucune autre migration en attente).
