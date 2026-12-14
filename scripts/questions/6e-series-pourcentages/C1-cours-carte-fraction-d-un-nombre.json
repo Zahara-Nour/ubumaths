@@ -1,0 +1,34 @@
+{
+	"id": "9c28439b-9a44-4c0f-862a-d5b3509b235a",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > fraction d'une quantité",
+		"point": "6-131"
+	},
+	"title": "Cours : prendre une fraction d'un nombre",
+	"description": "Carte de cours : « de » = ×, le quart puis 3 fois, moitié / tiers / quart, résultat fraction quand le nombre n'est pas un multiple du dénominateur",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on $\\dfrac{3}{4}$ de $20$ ? Et $\\dfrac{3}{4}$ de $7$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"« **de** » se traduit par une **multiplication** : $\\dfrac{3}{4}$ de $20$, c'est $\\dfrac{3}{4} \\times 20$.",
+					"De tête, on prend d'abord **le quart** de $20$, puis **$3$ fois** ce quart : $(20 \\div 4) \\times 3 = 5 \\times 3 = \\textcolor{{{color:primary.0}}}{15}$.",
+					"« La moitié de », « le tiers de », « le quart de », c'est $\\dfrac{1}{2}$ de, $\\dfrac{1}{3}$ de, $\\dfrac{1}{4}$ de.",
+					"Quand le nombre n'est pas un multiple du dénominateur, le résultat reste une fraction : $\\dfrac{3}{4}$ de $7$, c'est $\\dfrac{3 \\times 7}{4} = \\dfrac{21}{4}$."
+				]
+			},
+			"hint": "Par quelle opération traduit-on le mot « de » ?"
+		}
+	],
+	"testSpecs": []
+}

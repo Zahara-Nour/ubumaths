@@ -38,7 +38,8 @@
  *          ajustement-erreurs-tcomp, series-2de-vecteurs, fractions-erreurs-6,
  *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3, angles-erreurs-6,
  *          binomiale-erreurs-tspe, series-2de-equations, fonctions-lineaires-erreurs-3,
- *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp
+ *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp,
+ *          pourcentages-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -364,6 +365,42 @@ const PROPORTIONNALITE_ERREURS_6: readonly string[] = [
 	'7981dab0-c1f9-4e87-961f-91be61e698dc', // 6 « Repérer double, moitié, quadruple, quart et tiers »
 	'd960edfb-120f-44ba-a118-cfbcd629caf3', // 6 « Comprendre « prix au kilo » et « par minute » »
 	'e0ccaf84-14b4-4422-8dc0-f5da48c87c42' // 6 « Résoudre un petit exercice de proportionnalité »
+];
+
+/** Chantier `series-6e-pourcentages` : erreurs prévues ajoutées aux modèles publiés repris dans les
+ *  séries des chapitres « Fractions » et « Pourcentages » (6e, préparation CM) ; rien d'autre ne change */
+const POURCENTAGES_ERREURS_6: readonly string[] = [
+	'0be55013-6c7d-447b-98f4-bdfa574ad506', // 6 « Calculer une fraction d'une quantité »
+	'0e4284e3-1275-4758-aeba-5194a6b406ba', // 6 « Calculer le pourcentage d'une quantité »
+	'1170d061-247a-4a72-b6ab-7014b2d81cbf', // CM2 « Additionner des fractions de dénominateurs multiples »
+	'13ccf7b1-adb2-4343-84b4-137d0e0ab22d', // CM2 « Additionner des fractions de même dénominateur »
+	'2ff6e717-b714-4fca-88e4-bc866736686e', // 6 « Soustraire une fraction d'un entier »
+	'35754c24-2abf-4c9b-bebd-17b889f33d80', // 6 « Exprimer une proportion en pourcentage (tout diviseur de 100) »
+	'378aa770-4d92-4c21-aa2f-05d8f9cc4fb4', // 6 « Multiplier une fraction par un entier »
+	'53045ec4-7d7d-4e66-8f5d-5829c52431e4', // 6 « Échanger les facteurs d'un produit »
+	'58bbee5d-b4b1-4d03-9fad-08ec6172a580', // 6 « Additionner des fractions »
+	'5af91ef2-4aa4-4268-8ea6-501447b01082', // 6 « Multiplier une fraction par un entier en simplifiant d'abord »
+	'5c8a6da6-f99b-4d61-94cc-7147605ec7c6', // 6 « Exprimer une proportion en pourcentage (tout multiple de 100) »
+	'5cd25c2b-1def-492c-a81f-998255ea4f1d', // 6 « Problèmes de fractions »
+	'5d7726eb-edd4-4ae0-891a-3069d4694d06', // 6 « Définition d'un pourcentage »
+	'62590cd3-c811-4acc-9b0d-0ff9e19c4c55', // 6 « Définition d'un pourcentage »
+	'625ef069-3001-497b-b373-fd32df017044', // 6 « Calculer le pourcentage d'une quantité »
+	'75b46e1c-a819-40c0-9774-69b64ec45719', // 6 « Calculer le pourcentage d'une quantité »
+	'892540a1-af39-4f66-b9b0-3d6d930f5d48', // 6 « Calculer le pourcentage d'une quantité »
+	'8fd459da-05ef-4053-a52e-5bd2f2ac1a44', // 6 « Définition d'un pourcentage »
+	'8ffdbdb1-4688-47d6-89c1-f3c33e147311', // 6 « Calculer une fraction d'une quantité »
+	'9293eb9a-8b9a-43c1-b6bf-d2f71134dd44', // 6 « Calculer une fraction d'une quantité »
+	'a14767bc-8b4f-4e07-98ae-2cdea8531a24', // CM2 « Soustraire des fractions de même dénominateur »
+	'ab9fa42c-a753-43df-a691-f8e037ad140c', // 6 « Calculer le pourcentage d'une quantité »
+	'c1a83c8f-47ea-4253-92cd-3cc703f913c2', // 6 « Déterminer une forme fractionnaire »
+	'c257a672-73a1-41ba-8157-cba8d080ecbd', // CM2 « Multiplier une fraction par un entier »
+	'c99be374-4d52-4a9c-bcd4-03b71f45f717', // 6 « Additionner des fractions de dénominateurs différents »
+	'c9c3a8a3-575a-4d8d-b278-cc22d348f274', // 6 « Appliquer une fraction à un entier »
+	'cf85bd1b-725b-4195-a65b-3c53d132a55d', // CM2 « Calculer une fraction d'une quantité »
+	'ddf5d292-d792-41d9-9136-2018e73cff9d', // 6 « Soustraire des fractions »
+	'ef1ed0ce-f8d9-42e5-bb52-cde271ca885e', // CM1 « Fraction d'une quantité »
+	'f9e9637c-b62f-4758-baf4-0b28de4a5dc6', // 6 « Comprendre le sens d'un pourcentage »
+	'fc34853f-1de7-4c8a-96cb-57132357206f' // 6 « Calculer le pourcentage d'une quantité »
 ];
 
 const ANGLES_ERREURS_6: readonly string[] = [
@@ -860,6 +897,10 @@ const LOTS: Record<string, Lot> = {
 	'proportionnalite-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-proportionnalite-erreurs',
 		cibles: PROPORTIONNALITE_ERREURS_6
+	},
+	'pourcentages-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-pourcentages-erreurs',
+		cibles: POURCENTAGES_ERREURS_6
 	},
 	'equa-diff-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-equa-diff-erreurs',

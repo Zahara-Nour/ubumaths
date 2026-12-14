@@ -1,0 +1,87 @@
+{
+	"id": "ab9fa42c-a753-43df-a691-f8e037ad140c",
+	"title": "Calculer le pourcentage d'une quantité",
+	"description": "$$75\\%$$",
+	"grades": ["6"],
+	"level": 6,
+	"delay": 10,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:75%*a*4}}"
+				}
+			],
+			"statement": "Calcule $75\\%$ de ${{eval:a*4}}$.\n\n$75\\%$ de ${{eval:a*4}}$ est égal à $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..12"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$75\\%$ signifie $\\frac{3}{4}$ donc $75\\%$ de ${{eval:a*4}}$ est égal à $\\left({{eval:a*4}} \\div 4 \\right) \\times 3= {{solution}}$. "
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["27"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "juste a=9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "juste a=1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12"
+			},
+			"description": "juste a=12",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "seulement le quart",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "nombre de départ",
+			"variationIndex": 0
+		}
+	]
+}

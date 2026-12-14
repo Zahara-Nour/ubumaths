@@ -1,0 +1,132 @@
+{
+	"id": "5af91ef2-4aa4-4268-8ea6-501447b01082",
+	"title": "Multiplier une fraction par un entier en simplifiant d'abord",
+	"description": "Produit d'une fraction par un multiple de son dénominateur, en simplifiant d'abord (5/6 × 12 = 5 × 2 = 10)",
+	"grades": ["6"],
+	"level": 8,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*n}}",
+							"message": "Tu as multiplié par le numérateur sans diviser par le dénominateur.",
+							"label": "Dénominateur oublié"
+						},
+						{
+							"answer": "\\frac{{{a}}}{{{b}}}",
+							"message": "Tu as recopié la fraction : il faut encore la multiplier par le nombre entier.",
+							"label": "Fraction recopiée"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$$\\frac{{{a}}}{{{b}}} \\times {{n}} = ?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "eval:b*k"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "a!=b"],
+			"correction": {
+				"steps": [
+					"**Simplifier d'abord.** ${{n}}$ est un multiple de ${{b}}$ : ${{n}} = {{b}} \\times {{k}}$. On divise ${{n}}$ par ${{b}}$, puis on multiplie par ${{a}}$.",
+					"$$\\frac{{{a}}}{{{b}}} \\times {{n}} = {{a}} \\times \\frac{{{n}}}{{{b}}} = {{a}} \\times {{k}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$",
+					"On peut aussi multiplier d'abord : $\\frac{{{a}}}{{{b}}} \\times {{n}} = \\frac{{{a}} \\times {{n}}}{{{b}}} = \\frac{{{eval:a*n}}}{{{b}}} = {{solution}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"k": "2",
+				"n": "12"
+			},
+			"description": "5/6 × 12 = 10",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{60}{6}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"k": "2",
+				"n": "12"
+			},
+			"description": "60/6 non simplifié : ambre",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{60}{72}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"k": "2",
+				"n": "12"
+			},
+			"description": "Erreur : 60/72",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par le numérateur sans diviser par le dénominateur.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"k": "2",
+				"n": "12"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le numérateur sans diviser par le dénominateur."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié la fraction : il faut encore la multiplier par le nombre entier.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6",
+				"k": "2",
+				"n": "12"
+			},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la fraction : il faut encore la multiplier par le nombre entier."
+			}
+		}
+	]
+}
