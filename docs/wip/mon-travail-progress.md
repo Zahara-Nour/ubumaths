@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-14, après #4045._
 
 - **État** : PR 1 à 8 mergées (fiches, Blocs, contrôles, exercices…). PR 8 (#4045) : exercices cités suivis dans « Mon travail », « L'ouvrir à la classe », raccourci « Ajouter au cahier de texte », publier dans un chapitre = ouvrir. Aucune migration.
-- **Prochaine action** : phase 0 du type suivant (Python, séries, carnets, constructions, documents) ; inscrire au registre des écarts les trois défauts d'avant notés § « PR 8 — revue de code » (deux raccourcis simultanés, doublon de `exercise_completions`, compteur « terminé » de la page « Donner »).
+- **Prochaine action** : phase 0 du type suivant (Python, séries, carnets, constructions, documents). Défauts d'avant de la PR 8 inscrits au registre : L192, L193, V285.
 - **En attente de David** : rien.
 - **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2`, séance du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; mono-professeur : l'« autre auteur » des tests est l'admin.
 - **Worktree / branche** : aucun (worktree de la PR 8 retiré).
@@ -438,4 +438,4 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 - Aucun bloquant. **Corrigé — important** : rouvrir une affectation de classe désactivée gardait sa vieille date et ses notes (contraire à Q35) ; la réactivation les remet à vide. Décor du test à la forme réelle (date passée + notes), rouge sans le correctif, vert avec.
 - **Corrigés — mineurs** : publier refusé (exercice privé d'un autre, classe inactive) dit le motif ; test de carte « ligne mixte » cite bien deux exercices.
 - **Notés sans action** : un appel `student_has_exercise_access` par exercice cité (N allers-retours, même repli que les Blocs) ; retour arrière du raccourci non testé (comme les Blocs).
-- **Défauts d'avant, à inscrire au registre des écarts** : (a) deux raccourcis simultanés sur la même séance : `writeList` réécrit la liste lue avant, la ligne du premier disparaît (code commun fiches / Blocs / contrôles / exercices) ; (b) `exercise_completions` sans unicité `(exercise_id, student_id)` et `markExerciseAsComplete` lit puis insère : un doublon né d'une course ferait échouer les marquages suivants (`maybeSingle`) ; (c) le compteur « terminé » de la page « Donner » (cf. « PR 8 — fait »).
+- **Défauts d'avant, à inscrire au registre des écarts** : (a) deux raccourcis simultanés sur la même séance : `writeList` réécrit la liste lue avant, la ligne du premier disparaît (code commun fiches / Blocs / contrôles / exercices) ; (b) `exercise_completions` sans unicité `(exercise_id, student_id)` et `markExerciseAsComplete` lit puis insère : un doublon né d'une course ferait échouer les marquages suivants (`maybeSingle`) ; (c) le compteur « terminé » de la page « Donner » (cf. « PR 8 — fait »). → **Inscrits le 2026-12-14 : L192, L193, V285.**
