@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-14, après le `db:migrate` de #4038._
 
 - **État** : 20 brouillons en prod, rangés et tagués (vérifié en lecture) ; erreurs prévues des 18 publiés écrites ·
-  **Prochaine action** : après la relecture, `publier-lot --publier` par David, puis fichier des séries ·
-  **En attente de David** : relecture dans `/dev/modeles?noeud=T_COMP&statut=draft` (validation 4) ·
+  **Prochaine action** : fichier des séries (worktree à ouvrir) · **En attente de David** : `publier-lot --publier`
+  (relecture validée le 2026-12-14) ·
   **Pièges en cours** : N16 tagué TCOMP-323 (et non 328) · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-13)
@@ -243,3 +243,5 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-tcomp-ajustement-rangement/sc
 - 2026-12-13 : #4038 mergée ; `migration list --linked` : seule 20261213212032 en attente.
 - 2026-12-14 : `db:migrate` lancé par David ; en prod, les 20 brouillons ont leur nœud et leur point (seuls brouillons
   T_COMP) ; relecture demandée.
+- 2026-12-14 : relecture validée par David (validation 4, « je valide ») ; `publier-lot` simulé : 20 brouillons passent le
+  contrôle ; publication demandée.
