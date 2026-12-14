@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4081._
+_Mis à jour le 2026-12-14, après #4092._
 
-- **État** : PR A mergée (#4081) : « En clair » affiché seul, technique repliée, images des docs.
-  L'« En clair » du carnet a été confronté au code : 22 points exacts, 11 à corriger (§ « En clair
-  du carnet — confronté au code » plus bas). · **Prochaine action** : corriger l'exemple du carnet
-  d'après cette liste, l'insérer dans `systeme/carnet-de-liaison.md` (`## En clair` sous le titre),
-  commit doc direct sur `main` ; puis PR B (`pnpm doc:captures`) et lots d'écriture prof d'abord.
-  · **En attente de David** : rien. · **Pièges** : l'« En clair » se vérifie contre le code (libellés
-  exacts de l'écran) ; captures sur base LOCALE, comptes fictifs. · **Worktree / branche** : aucun
-  (PR B : nouveau worktree).
+- **État** : PR A (#4081) et PR B (#4092, `pnpm doc:captures`) mergées ; « En clair » du carnet
+  validé par David, avec 2 captures (prof, élève). · **Prochaine action** : lots d'écriture, prof
+  d'abord (classes, évaluations, cahier, cours, fiches) : « En clair » confronté au code + captures
+  (`docs/pratiques/captures-de-la-doc.md`). · **En attente de David** : accord pour supprimer
+  `docs/systeme/images/essai-zone.webp` (image d'essai non suivie) puis retirer le worktree
+  `ubumaths-wt-doc-en-clair-captures` et sa branche. · **Pièges** : la base locale a des classes aux
+  noms non fictifs → ne photographier que « Seconde Locale », regarder chaque image ; pages du
+  parent plus tard. · **Worktree / branche** : `ubumaths-wt-doc-en-clair-captures` (à retirer).
 
 ## Demande de David (2026-12-14)
 
@@ -239,3 +239,24 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
     envoi en échec » en attendant.
 11. Historique : l'élève ne voit que les 30 derniers courriels ; effacés au bout d'un an ; le prof
     n'a pas de liste.
+
+**Fait (2026-12-14)** : les 11 corrections appliquées, « En clair » inséré sous le titre de
+`systeme/carnet-de-liaison.md` (libellés de l'écran revérifiés par grep : « Envoyer la confirmation »,
+« Renvoyer la confirmation », « Retirer cette adresse », « Je ne suis pas le parent de cet élève »).
+
+## PR B — `pnpm doc:captures` (2026-12-14)
+
+- Phase 0 : David suit mes recommandations (« je suis tes recos ») : déclaration `<!-- capture: … -->`
+  au-dessus de l'image, prof en ordinateur, élève en téléphone, `zone=`, refus hors base locale ;
+  pages du parent plus tard. Images = fichiers du dépôt à côté de la doc, pas la base (réponse à
+  sa question, déjà décidé en PR A).
+- Code : `scripts/doc-captures/{logique,index}.ts`, `scripts/voir/navigateur.ts` (partagé avec
+  `pnpm voir`), attribut `data-hors-capture` (Signaler, bug, Mathoux, Palotins, bandeau des
+  notifications). Doc : `pratiques/captures-de-la-doc.md`.
+- Vu : les 2 captures du carnet (48 et 39 Ko), propres ; refus vérifiés en vrai (page sans compte →
+  connexion, zone absente) ; zone valide.
+- Trouvé : la base locale porte des classes aux noms non fictifs (créées à la main) → seulement des
+  pages de la classe « Seconde Locale ».
+- Revue `code-reviewer` (Sonnet) : aucun bloquant (garde de base locale, cible locale, écriture sous
+  `docs/` vérifiées) ; corrigé : une erreur de Playwright n'arrête plus la série, blocs de code
+  fermés par la même clôture, option répétée refusée, doublons à la casse près.

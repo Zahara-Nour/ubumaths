@@ -1,0 +1,380 @@
+{
+	"id": "3cacefc5-59a1-498e-a453-fc25369110f9",
+	"title": "Boucle non bornée (while)",
+	"description": "Valeurs de n et s après while s < 20: n = n + 1, s = s + n ; nombre d'années pour qu'un capital qui double atteigne un seuil",
+	"grades": ["2", "1_TECHNO"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(N)-1}}",
+							"message": "Un tour de moins : la boucle tourne tant que $s$ est strictement inférieur au seuil.",
+							"label": "Un tour de moins"
+						},
+						{
+							"answer": "{{eval:(N)+1}}",
+							"message": "Un tour de trop : la boucle s'arrête dès que $s$ atteint ou dépasse le seuil.",
+							"label": "Un tour de trop"
+						},
+						{
+							"answer": "{{S}}",
+							"message": "Tu as donné la valeur de $s$ : on demande $n$, le nombre de tours.",
+							"label": "Valeur de s au lieu de n"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{S}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(S)+(N)+1}}",
+							"message": "Un terme de trop : la boucle s'arrête dès que $s$ atteint ou dépasse le seuil, sans ajouter le terme suivant.",
+							"label": "Un terme de trop"
+						},
+						{
+							"answer": "{{Sp}}",
+							"message": "Il manque le dernier terme : au dernier tour, $n$ augmente puis est ajouté à $s$.",
+							"label": "Un terme de moins"
+						},
+						{
+							"answer": "{{N}}",
+							"message": "Tu as donné $n$ : on demande la valeur de $s$, la somme $1+2+\\cdots+n$.",
+							"label": "Valeur de n au lieu de s"
+						}
+					]
+				}
+			],
+			"statement": "On exécute le programme Python suivant.\n\n```python\nn = 0\ns = 0\nwhile s < {{A}}:\n    n = n + 1\n    s = s + n\n```\n\nÀ la fin, $n=?$ et $s=?$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "8..40"
+				},
+				{
+					"name": "N",
+					"expression": "eval:ceil((sqrt(1+8*(A))-1)/2-0.000001)"
+				},
+				{
+					"name": "S",
+					"expression": "eval:(N)*((N)+1)/2"
+				},
+				{
+					"name": "Sp",
+					"expression": "eval:((N)-1)*(N)/2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"`while condition:` répète le bloc **tant que** la condition est vraie ; la boucle s'arrête dès que la condition est fausse au moment du test.",
+					"À chaque tour, `n` augmente de $1$ et `s` reçoit $1+2+\\cdots+n$.",
+					"Pour $n={{eval:(N)-1}}$ : $s={{Sp}}<{{A}}$, la boucle continue. Pour $n={{N}}$ : $s={{S}}$, et ${{S}}<{{A}}$ est faux : la boucle s'arrête.",
+					"À la fin, $\\textcolor{{{color:primary.0}}}{n={{N}}}$ et $\\textcolor{{{color:primary.0}}}{s={{S}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"label": "Un tour de moins",
+							"answer": "{{eval:(N)-1}}",
+							"message": "Un tour de moins : la boucle tourne tant que c est strictement inférieur au seuil."
+						},
+						{
+							"label": "Un tour de plus",
+							"answer": "{{eval:(N)+1}}",
+							"message": "Un tour de trop : la boucle s'arrête dès que c atteint le seuil."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{C}}",
+					"expectedErrors": [
+						{
+							"label": "Avant le dernier tour",
+							"answer": "{{eval:(C)/2}}",
+							"message": "C'est la valeur de c avant le dernier tour : la boucle double encore c une fois."
+						},
+						{
+							"label": "Un doublement de plus",
+							"answer": "{{eval:2*(C)}}",
+							"message": "Un doublement de trop : la boucle s'arrête dès que c atteint le seuil."
+						}
+					]
+				}
+			],
+			"statement": "Un capital de ${{c}}$ euros double chaque année. On exécute le programme Python suivant.\n\n```python\nc = {{c}}\nn = 0\nwhile c < {{M}}:\n    c = 2 * c\n    n = n + 1\n```\n\nÀ la fin, $n=?$ et $c=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "100|200|300|500"
+				},
+				{
+					"name": "M",
+					"expression": "1000|1500|2000|3000|5000"
+				},
+				{
+					"name": "N",
+					"expression": "eval:ceil(log((M)/(c))/log(2)-0.000001)"
+				},
+				{
+					"name": "C",
+					"expression": "eval:(c)*2^(N)"
+				}
+			],
+			"conditions": ["N >= 2"],
+			"correction": {
+				"steps": [
+					"`while condition:` répète le bloc **tant que** la condition est vraie ; la boucle s'arrête dès que la condition est fausse au moment du test.",
+					"Le programme compte les années nécessaires pour que le capital atteigne au moins ${{M}}$ euros.",
+					"Après ${{eval:(N)-1}}$ ans : $c={{eval:(c)*2^((N)-1)}}<{{M}}$, la boucle continue. Après ${{N}}$ ans : $c={{C}}$, et ${{C}}<{{M}}$ est faux : la boucle s'arrête.",
+					"À la fin, $\\textcolor{{{color:primary.0}}}{n={{N}}}$ et $\\textcolor{{{color:primary.0}}}{c={{C}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["6", "21"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"A": "20",
+				"N": "6",
+				"S": "21",
+				"Sp": "15"
+			},
+			"description": "A = 20 : n = 6, s = 21",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5", "15"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"A": "20",
+				"N": "6",
+				"S": "21",
+				"Sp": "15"
+			},
+			"description": "Erreur : un tour de moins",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6", "21"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"A": "21",
+				"N": "6",
+				"S": "21",
+				"Sp": "15"
+			},
+			"description": "A = 21 exactement : n = 6",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4", "4800"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"C": "4800",
+				"M": "3000",
+				"N": "4",
+				"c": "300"
+			},
+			"description": "300 → 3000 : n = 4, c = 4800",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3", "2400"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"C": "4800",
+				"M": "3000",
+				"N": "4",
+				"c": "300"
+			},
+			"description": "Erreur : arrêt avant le seuil",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2", "2000"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"C": "2000",
+				"M": "2000",
+				"N": "2",
+				"c": "500"
+			},
+			"description": "500 → 2000 pile : n = 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4", "3200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tour de moins : la boucle tourne tant que c est strictement inférieur au seuil."
+			},
+			"variables": {
+				"C": "3200",
+				"M": "2000",
+				"N": "5",
+				"c": "100"
+			},
+			"description": "Erreur prévue : n = 4",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["6", "3200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tour de trop : la boucle s'arrête dès que c atteint le seuil."
+			},
+			"variables": {
+				"C": "3200",
+				"M": "2000",
+				"N": "5",
+				"c": "100"
+			},
+			"description": "Erreur prévue : n = 6",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5", "1600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de c avant le dernier tour : la boucle double encore c une fois."
+			},
+			"variables": {
+				"C": "3200",
+				"M": "2000",
+				"N": "5",
+				"c": "100"
+			},
+			"description": "Erreur prévue : c = 1600",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5", "6400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un doublement de trop : la boucle s'arrête dès que c atteint le seuil."
+			},
+			"variables": {
+				"C": "3200",
+				"M": "2000",
+				"N": "5",
+				"c": "100"
+			},
+			"description": "Erreur prévue : c = 6400",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : N − 1",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"N": "6",
+				"S": "21",
+				"Sp": "15"
+			},
+			"answers": ["5", "21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tour de moins : la boucle tourne tant que $s$ est strictement inférieur au seuil."
+			}
+		},
+		{
+			"description": "Erreur prévue : N + 1",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"N": "6",
+				"S": "21",
+				"Sp": "15"
+			},
+			"answers": ["7", "21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tour de trop : la boucle s'arrête dès que $s$ atteint ou dépasse le seuil."
+			}
+		},
+		{
+			"description": "Erreur prévue : S",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"N": "6",
+				"S": "21",
+				"Sp": "15"
+			},
+			"answers": ["21", "21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la valeur de $s$ : on demande $n$, le nombre de tours."
+			}
+		},
+		{
+			"description": "Erreur prévue : S + N + 1",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"N": "6",
+				"S": "21",
+				"Sp": "15"
+			},
+			"answers": ["6", "28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme de trop : la boucle s'arrête dès que $s$ atteint ou dépasse le seuil, sans ajouter le terme suivant."
+			}
+		},
+		{
+			"description": "Erreur prévue : S − N",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"N": "6",
+				"S": "21",
+				"Sp": "15"
+			},
+			"answers": ["6", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le dernier terme : au dernier tour, $n$ augmente puis est ajouté à $s$."
+			}
+		},
+		{
+			"description": "Erreur prévue : N",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"N": "6",
+				"S": "21",
+				"Sp": "15"
+			},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné $n$ : on demande la valeur de $s$, la somme $1+2+\\cdots+n$."
+			}
+		}
+	]
+}

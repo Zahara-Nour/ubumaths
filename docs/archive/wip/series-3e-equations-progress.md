@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après le `db:migrate` de David._
+_Mis à jour le 2026-12-14, après #4089 : chantier clos._
 
-- **État** : migration de rangement jouée en prod ; les 14 brouillons ont leur nœud et leur point (vérifié en prod :
-  produit nul/3-015 ×4, Équations : premier degré/3-017 ×5, ax + b < c/3-014 ×4 et 3-057 ×1) · **Prochaine action** :
-  après « je valide » de David, simulation de `publier-lot`, puis publication par David, puis fichier des séries
-  (worktree neuf `series-3e-equations-fichier`) · **En attente de David** : relecture des 14 brouillons dans
-  `/dev/modeles?noeud=3&statut=draft` (seul autre brouillon de 3e : `27ac630c` « Relier une droite à sa fonction
-  affine », d'un autre chantier) · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : clos. 18 séries en prod (17 du bloc + 1 de Préparation), rattachées au modèle de chapitre (0 classe liée),
+  `scripts/series/chapitres/3-equations.json` (#4089) ; 14 modèles neufs publiés ; 5 publiés complétés (erreurs prévues)
+  · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
+  branche** : aucun.
 
 ---
 
@@ -46,7 +44,7 @@ mathématique ou déjà complets.
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-14)
 
-Données : [`questions/series-3e-equations-composition.py`](questions/series-3e-equations-composition.py)
+Données : [`questions/series-3e-equations-composition.py`](../../wip/questions/series-3e-equations-composition.py)
 (`--total` : 80 questions dans le bloc, plus 3 cartes ; 4 en Préparation).
 Page unique : https://claude.ai/artifact/KWX1i3wtMxm4uPUFuLRLvK (découpage et composition en tête, puis les 12 modèles
 publiés retenus).
@@ -201,6 +199,11 @@ Une erreur qui peut valoir la bonne réponse pour un tirage est écartée par un
 
 ## Journal
 
+- 2026-12-14 : 14 modèles publiés par David ; fichier des séries simulé (18 prêtes), essayé en local (18 publiées,
+  relance sans écriture, page du chapitre vue : parties, groupes, bilans, Préparation, 0 erreur) ; `--publier` par
+  David : 18 séries, 18 rattachements vérifiés en prod ; #4089 mergée. Chantier clos, journal archivé.
+- 2026-12-14 : relecture validée par David ; simulation de `publier-lot` verte ; générateur du fichier des séries
+  écrit et simulé (refus = brouillons seulement). Préparation : `779ee55a` ×2 sur v0–v2 en un seul item.
 - 2026-12-14 : `db:migrate` lancé par David ; nœuds et points des 14 brouillons vérifiés en prod. Relecture demandée.
 
 - 2026-12-14 : chapitre retrouvé, 5 points relevés, 12 modèles publiés retenus exportés et lus ; erreurs prévues

@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "2-474"
+	},
+	"title": "Cours : coefficient directeur et ordonnée à l'origine, vrai ou faux",
+	"description": "Vrai ou faux : p de 3 − 2x, augmentation de 4 pour 4x + 1, quotient indépendant de a et b, point (0 ; p), m par deux images",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : pour $f(x)=3-2x$, l'ordonnée à l'origine est $-2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$f(0)=3-2\\times 0=\\textcolor{{{color:primary.0}}}{3}$ : l'ordonnée à l'origine est $3$.",
+					"$-2$ est le coefficient directeur, le nombre qui multiplie $x$."
+				]
+			},
+			"hint": "p est la valeur de f en 0 ; m est l'augmentation de f(x) quand x augmente de 1."
+		},
+		{
+			"statement": "Vrai ou faux : si $f(x)=4x+1$, quand $x$ augmente de $1$, $f(x)$ augmente de $4$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$f(x+1)=4x+4+1=f(x)+\\textcolor{{{color:primary.0}}}{4}$ : c'est le coefficient directeur."
+				]
+			},
+			"hint": "p est la valeur de f en 0 ; m est l'augmentation de f(x) quand x augmente de 1."
+		},
+		{
+			"statement": "Vrai ou faux : pour une fonction affine $f$, le quotient $\\dfrac{f(b)-f(a)}{b-a}$ dépend des nombres $a$ et $b$ choisis.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour une fonction affine, ce quotient vaut toujours $\\textcolor{{{color:primary.0}}}{m}$, quels que soient $a\\neq b$ : le taux d'accroissement est $\\textcolor{{{color:primary.0}}}{\\text{le même partout}}$."
+				]
+			},
+			"hint": "p est la valeur de f en 0 ; m est l'augmentation de f(x) quand x augmente de 1."
+		},
+		{
+			"statement": "Vrai ou faux : la droite qui représente $f(x)=mx+p$ passe par le point $(0\\,;p)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$f(0)=m\\times 0+p=p$ : le point $\\textcolor{{{color:primary.0}}}{(0\\,;p)}$ est sur la droite, sur l'axe des ordonnées."
+				]
+			},
+			"hint": "p est la valeur de f en 0 ; m est l'augmentation de f(x) quand x augmente de 1."
+		},
+		{
+			"statement": "Vrai ou faux : si $f$ est affine, avec $f(2)=5$ et $f(4)=9$, alors $m=2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$m=\\dfrac{f(4)-f(2)}{4-2}=\\dfrac{9-5}{2}=\\textcolor{{{color:primary.0}}}{2}$."
+				]
+			},
+			"hint": "p est la valeur de f en 0 ; m est l'augmentation de f(x) quand x augmente de 1."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

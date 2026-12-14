@@ -383,7 +383,7 @@
 			/>
 		{/key}
 	{:else if zone !== null}
-		<div class="fixed right-6 bottom-20 z-40" data-testid="palotin-presence">
+		<div class="fixed right-6 bottom-20 z-40" data-testid="palotin-presence" data-hors-capture>
 			<BuddySpeechBubble
 				message={current?.message ?? ''}
 				visible={current !== null && !statusOpen}

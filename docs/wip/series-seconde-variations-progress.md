@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, PR du lot #4091 ouverte._
 
-- **État** : découpage, composition et les 3 recommandations validés (« oui ») ; phase 0 du lot proposée ·
-  **Prochaine action** : après la validation 3, worktree `../ubumaths-wt-series-seconde-variations`, lot de 16 neufs et
-  erreurs prévues de 16 publiés · **En attente de David** : validation de la phase 0 du lot · **Pièges en cours** :
-  modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun.
+- **État** : lot écrit, PR #4091 (CI) · **Prochaine action** : merge, worktree de rangement, brouillons et erreurs
+  prévues en prod par David, migration de rangement · **En attente de David** : rien pour l'instant · **Pièges en
+  cours** : modèle de chapitre en `draft`, lié à aucune classe ; `e372112e` v2 (erreurs publiées qui valent parfois la
+  réponse) · **Worktree / branche** : `../ubumaths-wt-series-seconde-variations`, `feat/series-seconde-variations`.
 
 ---
 
@@ -142,3 +142,20 @@ rangement de la PR du lot range les 16 neufs (question d'accès : aucune, seul l
   page.
 - 2026-12-14 : composition et trois recommandations validées par David (« oui ») ; phase 0 du lot proposée (16 neufs,
   16 publiés à compléter).
+- 2026-12-14 : phase 0 du lot validée par David (« oui ») ; worktree `../ubumaths-wt-series-seconde-variations`
+  (branche `feat/series-seconde-variations`) ouvert ; lot en cours d'écriture.
+- 2026-12-14 : lot écrit (deux agents `pedagogy-expert`, relus). **16 neufs**
+  (`docs/wip/questions/series-seconde-variations.py` → `scripts/questions/2-series-variations/`) : specs vertes (A1 13,
+  A2 18, P1 27, vrai/faux 10, choix 20, M2 6), aucun avertissement ; erreurs de A1, A2, P1 parcourues sur tous les
+  tirages, aucune collision. Simulation prod : 16 à créer, aucun titre en base. Essai en base locale (copie) : 16
+  brouillons ; aperçu admin de A1 et P1 sur petit téléphone (`pnpm voir --petit`) : décimaux à virgule, tableaux
+  verticaux, 0 erreur de console. Corrigé à la relecture : P1 v3 (boîte) comptait faux l'encadrement juste
+  1,5 ⩽ x ⩽ 2 ; consigne reformulée (« avec ce tableau seul, … entre lesquelles on est sûr que se trouve … »).
+  **16 publiés** (`docs/wip/questions/series-seconde-variations-publies.py` →
+  `scripts/questions/2-series-variations-publies/`, lot `series-2de-variations`) : 117 erreurs prévues, specs vertes ;
+  simulation : 16 cibles, 117 preuves rouges, aucun refus ; seuls `expectedErrors`, des specs et 9 cases vides de
+  `7f82d15a` v1 changent. 25 erreurs retirées pour collision (liste dans le générateur). **Écarts à la phase 0** :
+  `7f82d15a` v1, les flèches d'un tableau n'acceptent pas d'erreur prévue (cases valeur seulement : 12 erreurs) ;
+  `0d0e88f5` (1 par variation) et `c64028b0` v2 (1) sous trois, les autres erreurs y valent la réponse ; `6fc38e87`
+  v0 : 4 erreurs. Hors périmètre, non touché : `e372112e` v2 a deux erreurs déjà publiées qui valent la réponse sur
+  certains tirages. PR #4091.

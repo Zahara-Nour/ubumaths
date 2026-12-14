@@ -1,0 +1,71 @@
+{
+	"id": "157acf82-eb59-4d03-8af4-1082f39f79cd",
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > médiatrice et bissectrice",
+		"point": "6-166"
+	},
+	"title": "Méthode : pourquoi le compas donne la médiatrice",
+	"description": "Choix : les points construits au compas sont à égale distance de A et B, donc sur la médiatrice (pièges : sur le segment, au milieu, arcs perpendiculaires)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour construire la médiatrice de $[AB]$ au compas, on trace deux arcs de même rayon, de centres $A$ et $B$. Ils se coupent en deux points. Pourquoi ces deux points sont-ils sur la médiatrice de $[AB]$ ?\n\n```choix\n- Chacun est à la même distance de $A$ et de $B$\n- Ils sont sur le segment $[AB]$\n- Ils sont au milieu de $[AB]$\n- Les arcs sont perpendiculaires à $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque point est sur un arc de centre $A$ et sur un arc de centre $B$ de même rayon : il est $\\textcolor{{{color:primary.0}}}{\\text{à la même distance de } A \\text{ et de } B}$.",
+					"Un point à la même distance de $A$ et de $B$ est sur la médiatrice de $[AB]$. Les deux points ne sont ni sur le segment, ni en son milieu."
+				]
+			},
+			"hint": "Que mesure le rayon d'un arc de centre $A$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "même distance",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sur le segment",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : au milieu",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arcs perpendiculaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
