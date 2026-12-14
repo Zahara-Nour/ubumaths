@@ -478,3 +478,26 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 - **`security-auditor` (opus)** : aucun bloquant, question d'accès respectée (le prof lit un nombre par ligne, déjà calculable ; l'élève, ses seuls essais et les exercices qu'il lit déjà). Noté : « fait » repose sur `is_correct`, que l'élève peut forger (faille connue, verdict serveur réservé au prof, `20260827120000`) ; titre d'un exercice privé cité lisible dans la ligne (voulu, Q40).
 - **`code-reviewer` (opus)** : aucun bloquant. **Corrigés — mineurs** : lecture des essais réussis de l'élève paginée (plusieurs essais justes par exercice possibles) ; formulaire du raccourci → 404 pour un exercice illisible (au lieu de « pas ouvert »), test d'intégration ajouté.
 - **CI** : la garde L42 (`erreurs-500.test.ts`) a pris pour une fuite le `json({…}, { status: 404 })` placé dans le `try` avant un `catch` qui journalise `e.message` (sa regex court jusqu'au `status: 500`) ; le 404 sorti du `try` (dd39c4d).
+
+### PR 10 (séries) — phase 0 (posée le 2026-12-14)
+
+Type choisi par Claude à la demande de David (« choisis pour moi ») : les séries sont le contenu que les élèves font le plus, et le site sait déjà mesurer leur avancement.
+
+**Faits vérifiés** :
+
+- Une série se **lance par son lien** (`/automaths/serie/<id>`, décision 17 de `cahier-de-texte`), ouverte à tous, même sans compte (`get_series_items_for_launch`) : **rien à ouvrir**, aucune question d'accès sur le contenu.
+- Elle se **cite déjà** dans le cahier (`series` au catalogue des ressources) mais n'est pas suivie.
+- Aucune trace d'une « partie de série » : les réponses (`skill_attempts`) portent le **modèle**, pas la série (`source` = `auto` ou `student_self`). L'avancement se lit par modèle, comme le bloc « Je vérifie que j'ai compris » (`series-mastery.ts`, `ChapterCheckBlock`) : « 3 / 5 modèles réussis », un modèle n'y étant réussi qu'après **deux jours** justes.
+- Le prof lit déjà les réponses de ses élèves (`skill_attempts_select_teacher`) : compte « fait » possible sans migration.
+- Prod : 946 séries, 116 publiées dans des chapitres, **0 ligne du cahier qui cite une série** : aucune transition.
+
+**Comportements proposés** (calqués sur les types précédents) :
+
+1. **Citer** : une ligne qui cite une série la suit ; carte dans « Mon travail » avec le lien de lancement et l'avancement « 2 / 5 modèles ».
+2. **« Fait »** (Q43) : chaque modèle de la série a une réponse juste **depuis le jour de la séance** ; ligne qui ne fait que citer → automatique ; ligne mixte → coche.
+3. **Éditeur du cahier** : compte « fait » de la ligne pour le prof.
+4. **Raccourci** « Ajouter au cahier de texte » sur la page de la série (prof).
+5. **Chapitre** : rien ne change (publier = ranger ; la série se lance déjà par son lien).
+6. **Limites** : série modifiée après la citation → on juge sa composition du jour ; série supprimée → titre + « Série introuvable », coche pour s'en sortir.
+
+**Questions** (message à David du 2026-12-14) : Q43 règle du « fait » ; Q44 réponse juste donnée ailleurs (révision, autre série) compte-t-elle ; Q45 question d'accès.
