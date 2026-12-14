@@ -329,6 +329,13 @@ Pièges propres à ces modèles :
   problème sans figure, ou dans un cube.
 - Jamais de `| head` derrière une commande d'écriture (`--publier`, même en local) : SIGPIPE peut l'arrêter au milieu ;
   rediriger dans un fichier du scratchpad.
+- Un modèle **sans programme** rangé dans la série Algorithmes (Euler à la main, « Exemple d'algorithme » du BO) est
+  refusé lui aussi dans le bilan, même validé là en composition : `creer-series-chapitre` regarde la série, pas le
+  modèle. Le mettre dans une seule des deux dès la composition (Primitives de Tle comp., 2026-12-14 : bilan 14 → 13).
+- Titre de groupe déjà pris par un autre chapitre du niveau (« Modéliser une évolution · Problèmes », suites et
+  équations différentielles) : la simulation refuse le titre. Greper les `title` de
+  `scripts/series/chapitres/<GRADE>-*.json` dès la composition ; partie dans le titre
+  (`<nom court> · <partie> · <groupe> · <type>`).
 
 ## 5. Le fichier des séries
 
