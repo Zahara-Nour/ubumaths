@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4087._
+_Mis à jour le 2026-12-14, après le `db:migrate` de David._
 
-- **État** : migration de rangement mergée (#4087), pas encore jouée en prod · **Prochaine action** : après le
-  `db:migrate` de David, vérifier nœuds et tags des 14 brouillons en prod, puis relecture dans
-  `/dev/modeles?noeud=3&statut=draft` · **En attente de David** : `pnpm db:migrate` ; une autre migration mergée est en
-  attente (`20261214192740_questions_tspe_series_trigo_rangement_tags.sql`, chantier `series-tspe-trigo`) : le
-  `db:migrate` poussera les deux · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **État** : migration de rangement jouée en prod ; les 14 brouillons ont leur nœud et leur point (vérifié en prod :
+  produit nul/3-015 ×4, Équations : premier degré/3-017 ×5, ax + b < c/3-014 ×4 et 3-057 ×1) · **Prochaine action** :
+  après « je valide » de David, simulation de `publier-lot`, puis publication par David, puis fichier des séries
+  (worktree neuf `series-3e-equations-fichier`) · **En attente de David** : relecture des 14 brouillons dans
+  `/dev/modeles?noeud=3&statut=draft` (seul autre brouillon de 3e : `27ac630c` « Relier une droite à sa fonction
+  affine », d'un autre chantier) · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -199,6 +200,8 @@ Une erreur qui peut valoir la bonne réponse pour un tirage est écartée par un
 - PR #4084 (lot), sans revue de code (données).
 
 ## Journal
+
+- 2026-12-14 : `db:migrate` lancé par David ; nœuds et points des 14 brouillons vérifiés en prod. Relecture demandée.
 
 - 2026-12-14 : chapitre retrouvé, 5 points relevés, 12 modèles publiés retenus exportés et lus ; erreurs prévues
   manquantes relevées ; page unique publiée.
