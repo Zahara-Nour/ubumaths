@@ -319,10 +319,11 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 - `src/lib/server/student-inbox.ts` (`getStudentWorkInbox`) est la **boîte de travail** de
   l'élève : évaluations, exercices, fiches, Python et exercices Blocs à faire, rangés en cinq sections
   (`late`, `thisWeek`, `later`, `noDeadline`, `doneRecently`). Une affectation d'exercice
-  `public` n'y figure pas (elle n'ouvre rien, cf. [exercices.md](exercices.md)). Seules les fiches
-  et les exercices Blocs donnés à l'élève **lui-même** y entrent : une distribution ou une
-  affectation à la classe ouvre le contenu sans le mettre dans « Mon travail » (ADR 0053, Q13 ;
-  Blocs : mon-travail PR 4, `fetchBlocklyItems` ne lit que les affectations à son nom). Une fiche est « faite » quand l'élève a positionné
+  `public` n'y figure pas (elle n'ouvre rien, cf. [exercices.md](exercices.md)). Seules les fiches,
+  les exercices Blocs et les exercices donnés à l'élève **lui-même** y entrent : une distribution ou
+  une affectation à la classe ouvre le contenu sans le mettre dans « Mon travail » (ADR 0053, Q13 ;
+  Blocs : mon-travail PR 4, `fetchBlocklyItems` ; exercices : PR 8, Q36, `fetchExerciseItems` ne lit
+  que les affectations `student` à son nom). Une fiche est « faite » quand l'élève a positionné
   tous les exercices de **sa** copie : version et déclinaison de son groupe
   (`fetchStudentCopies` de `journal-homework-worksheets.ts`,
   [ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md)). Les **travaux à faire du cahier
@@ -336,7 +337,7 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   un exercice Blocs cité (`citedBlocks` de l'élément, `readStudentHomeworkBlocks` ; ouvert =
   affecté à la classe de la ligne ou à l'élève, sinon « Pas encore ouvert par ton professeur ») ;
   `HomeworkItemCard` y affiche le badge « Réussi » ou « k / n exercices Blocs réussis » ; ligne qui
-  ne fait que citer (fiches, exercices Blocs, contrôles) → « fait » automatique, sans case ; ligne mixte → case et avancement.
+  ne fait que citer (fiches, exercices Blocs, contrôles, exercices) → « fait » automatique, sans case ; ligne mixte → case et avancement.
   Un contrôle cité (`citedAssessments`, `readStudentHomeworkAssessments` de `journal-homework-assessments.ts`) est
   « donné » quand une assignation à la classe de la ligne ou à l'élève est lisible sous sa RLS (publié ou archivé,
   jamais brouillon), sinon texte et « Pas encore donné par ton professeur » ; « fait » = au moins une tentative
@@ -344,7 +345,11 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   **Une seule carte** : une ligne qui ne fait que citer des contrôles tous donnés, publiés et **datés** n'a pas de
   carte à part (la carte du contrôle, avec son échéance, suffit) ; un contrôle sans date limite laisse la carte de la
   ligne, avec sa date (PR 7) ; un contrôle donné à la classe reste dans « Mon travail » (à la
-  différence des fiches et des Blocs)
+  différence des fiches, des Blocs et des exercices). Un exercice cité (`citedExercises`,
+  `readStudentHomeworkExercises` de `journal-homework-exercises.ts`, mon-travail PR 8) est ouvert
+  quand `student_has_exercise_access(exercice, élève)` le dit, sinon texte et « Pas encore ouvert
+  par ton professeur » ; « fait » = marqué « complété » par l'élève ; badge « Exercice fait » ou
+  « k / n exercices faits »
   (détail : [cours-et-chapitres.md](cours-et-chapitres.md)). Rien à voir avec les messages.
   Composants `src/lib/components/student-inbox/` ; appelée par
   `src/routes/(protected)/dashboard/+page.server.ts` et `dashboard/student/work/+page.server.ts`.
