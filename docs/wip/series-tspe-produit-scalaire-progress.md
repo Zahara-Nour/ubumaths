@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit._
+_Mis à jour le 2026-12-14, après #4047._
 
-- **État** : lot écrit et commité sur la branche (23 neufs, 113 erreurs prévues sur 19 publiés) · **Prochaine
-  action** : David crée les 23 brouillons en prod (`create-questions --publier`, chemins du worktree), puis migration de
-  rangement, PR · **En attente de David** : la commande `create-questions` · **Pièges en cours** : modèle de chapitre en
-  `draft`, 0 chapitre lié ; outil n° 124 (erreur prévue sur un choix d'auteur) · **Worktree / branche** :
-  `../ubumaths-wt-series-tspe-produit-scalaire`, `feat/series-tspe-produit-scalaire`.
+- **État** : #4047 mergée (23 brouillons en prod, migration de rangement, erreurs prévues de 19 publiés) · **Prochaine
+  action** : après `db:migrate` et `update-published-questions` par David, vérifier le rangement en prod, puis
+  relecture des 23 brouillons dans `/dev/modeles?noeud=T_SPE&statut=draft` · **En attente de David** : `pnpm db:migrate`
+  (migration `20261214070316`, seule en attente) et `update-published-questions --lot produit-scalaire-erreurs-tspe
+--publier`, depuis le dépôt principal · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; outil
+  n° 124 · **Worktree / branche** : aucun (retiré au merge).
 
 ---
 
@@ -166,3 +167,16 @@ variations retenues, contrôle par script que rien d'autre ne change, puis `upda
     z oublié égal quand z_A = z_B…), `1277a5b6` v2 (une coordonnée ou le produit peut être nul).
   - **Une seule erreur sûre** : `1277a5b6` v1, `7c8bd127`, `4f056eb3`, `274804ba` (réponse 0, sans variable : MH × HN).
     Les autres candidates égalent la bonne réponse sur un tirage (produit nul, longueur 1, triangle isocèle).
+
+## Brouillons en prod, migration, PR (2026-12-14)
+
+- David a créé les 23 brouillons en prod (`create-questions --publier`) : 23 créés, 0 mis à jour.
+- `migration-rangement.ts` : 23 « rangé », aucun refus → `20261214070316_questions_tspe_series_produit_scalaire_rangement_tags.sql`.
+  Test `migrations-rangement-tags.test.ts` rouge sans elle (5 échecs), vert avec. Question d'accès : personne ne lit rien
+  de neuf (brouillons). `security-auditor` : aucun finding bloquant (corps identique à la migration sœur des vecteurs de
+  2de hors ids ; remarque hors sujet : `question_template_points` lisible par tout `authenticated`, tags de brouillons
+  compris, déjà le cas avant).
+- PR #4047 : CI verte ; `pr:merger` arrêté par le diff > 20 000 lignes (HTTP 406), contrôles lus (aucun non-`pass`
+  hors « skipping »), puis `gh pr merge --merge` : MERGED. Fusion de `main` : conflit sur la liste des lots de
+  `update-published-questions.ts`, les deux lots gardés, simulation 19 cibles.
+- Prod (lecture) : dernière migration jouée `20261214064353` ; la nôtre seule en attente.
