@@ -22,7 +22,8 @@ import {
 } from '#lib/server/validation/journal.ts';
 import {
 	addPythonExerciseToJournal,
-	readAddPythonExerciseForm
+	readAddPythonExerciseForm,
+	type AddPythonExerciseForm
 } from '#lib/server/journal-add-python.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -53,10 +54,9 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 	}
 	if (!classe) return Response.json({ error: 'Classe introuvable' }, { status: 404 });
 
+	let form: AddPythonExerciseForm | null;
 	try {
-		const form = await readAddPythonExerciseForm(locals.supabase, parsed.data);
-		if (!form) return Response.json({ error: 'Exercice introuvable' }, { status: 404 });
-		return Response.json(form);
+		form = await readAddPythonExerciseForm(locals.supabase, parsed.data);
 	} catch (e) {
 		logger.error(
 			'[raccourci python] formulaire illisible :',
@@ -64,6 +64,8 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 		);
 		return Response.json({ error: 'Le cahier de cette classe est illisible' }, { status: 500 });
 	}
+	if (!form) return Response.json({ error: 'Exercice introuvable' }, { status: 404 });
+	return Response.json(form);
 };
 
 export const POST: RequestHandler = async ({ request, locals }) => {
