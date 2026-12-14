@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR #4065 (lot) ouverte._
+_Mis à jour le 2026-12-14, après #4065._
 
-- **État** : lot écrit, PR #4065 ouverte · **Prochaine action** : au merge, worktree de rangement sur `origin/main`,
-  commandes de création des brouillons et de mise à jour des publiés à David, puis migration de rangement · **En
-  attente de David** : rien avant le merge · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-3e-fonctions-lineaires` (`feat/series-3e-fonctions-lineaires`).
+- **État** : lot mergé (#4065) · **Prochaine action** : après les écritures de David, migration de rangement des 14
+  brouillons dans le worktree de rangement · **En attente de David** : création des 14 brouillons et mise à jour des
+  15 publiés (commandes dans « Lot écrit ») · **Pièges en cours** : aucun · **Worktree / branche** :
+  `ubumaths-wt-series-3e-fonctions-lineaires-rangement` (`data/series-3e-fonctions-lineaires-rangement`).
 
 ---
 
@@ -205,7 +206,10 @@ les specs ajoutées changent.
     diminution) ; `570a6e6b` « quotient de la colonne voisine » remplacé par « produit » (il vaut la réponse dès que
     le tableau est proportionnel) ; `d727be44` v1 « a − b » (baisse) ; `ef08a256` : à 50 %, « prix payé » et
     « réduction recopiée » retirés (égaux à la réponse).
-- PR #4065 (lot), sans revue de code (données).
+- PR #4065 (lot), sans revue de code (données), mergée.
+- **Commandes pour David** (chemins absolus du worktree de rangement, ids écrits sur sa branche) :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-fonctions-lineaires-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-fonctions-lineaires-rangement/scripts/questions/3-series-fonctions-lineaires --publier`
+  puis, depuis le dépôt principal à jour : `pnpm tsx scripts/update-published-questions.ts --lot fonctions-lineaires-erreurs-3 --publier`.
 
 ## Journal
 
@@ -214,3 +218,5 @@ les specs ajoutées changent.
 - 2026-12-14 : découpage et composition validés (« oui », quatre recommandations) ; phase 0 du lot proposée.
 - 2026-12-14 : phase 0 du lot validée (« oui »). Lot écrit (14 neufs ; 15 publiés complétés par deux agents), essai
   local, PR #4065 ouverte.
+- 2026-12-14 : #4065 mergée. Worktree de rangement ouvert sur `origin/main`. Création des brouillons et mise à jour
+  des publiés demandées à David.
