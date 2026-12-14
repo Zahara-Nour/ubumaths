@@ -35,7 +35,7 @@
  *          binomiale-erreurs-tcomp, geometrie-reperee-erreurs-1spe, calcul-litteral-erreurs-3,
  *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6, fonctions-erreurs-3,
  *          logarithme-erreurs-tspe, series-2de-information, division-erreurs-6,
- *          ajustement-erreurs-tcomp, series-2de-vecteurs
+ *          ajustement-erreurs-tcomp, series-2de-vecteurs, produit-scalaire-erreurs-tspe
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -489,6 +489,28 @@ const LOGARITHME_ERREURS_TSPE: readonly string[] = [
 	'f68e6a98-a41a-4f13-8c25-a5d00730f10e' // T_SPE « Démontrer la limite en 0 de x ln x »
 ];
 
+const PRODUIT_SCALAIRE_ERREURS_TSPE: readonly string[] = [
+	'119b9148-e95b-4865-b0d4-52f0cf264de2', // T_SPE « Espace : norme d'un vecteur »
+	'1277a5b6-b979-4e3b-b5b6-e10aedfbedfb', // T_SPE « Espace : calculer un produit scalaire »
+	'274804ba-fc76-47aa-93c9-d271a0cf64f6', // T_SPE « Démontrer que le projeté orthogonal sur un plan est le point le plus proche »
+	'294206b9-0b78-412f-9528-505d53b372eb', // T_SPE « Espace : orthogonalité, trouver le paramètre »
+	'2af3814b-0991-48b3-86bb-5046c91f6e56', // T_SPE « Espace : développer ‖u + v‖² »
+	'2edf8213-0225-4ec8-b21f-1872e84661aa', // T_SPE « Espace : calculer une longueur avec le produit scalaire »
+	'31d52b00-dfb6-482d-b65f-89534b333522', // T_SPE « Espace : sphère circonscrite à un tétraèdre »
+	'49b2182f-67e3-4243-b628-483dc9cea18a', // T_SPE « Espace : symétrie du produit scalaire »
+	'4f056eb3-1626-44ad-828c-d0e39d1956da', // T_SPE « Espace : distance d'un point à une droite »
+	'74363137-8fef-4a59-bb0a-ce1c0908198f', // 1_SPE « Norme d'une somme ou d'une différence »
+	'7c8bd127-d67e-47ba-a4ad-1277833ab12f', // T_SPE « Espace : produit scalaire par polarisation »
+	'aaa16821-b175-45c9-9085-84b879d77ae6', // T_SPE « Espace : aire et volume en repère »
+	'b6392aeb-fcd3-44ee-bfb3-f832fb0e04b3', // T_SPE « Fonction scalaire de Leibniz »
+	'ba8ae428-e22b-4b01-b3d7-9d42af96a6c3', // 1_SPE « Produit scalaire avec les normes et l'angle »
+	'ca36b9c4-27b9-4376-ac37-7351a100abf5', // T_SPE « Espace : calculer un angle avec le produit scalaire »
+	'd520539a-4d14-492d-8d85-a303a6c30798', // 1_SPE « Bilinéarité du produit scalaire »
+	'f42d3f90-8f8e-4c5b-abe3-fcc1ae15fec0', // T_SPE « Espace : bilinéarité du produit scalaire »
+	'f7c15433-a944-4440-bb42-4a2f899e5f06', // 1_SPE « Al-Kashi : calculer un angle »
+	'fe407c88-478d-419e-aa02-8b3c8e1a917a' // 1_SPE « Produit scalaire avec les coordonnées »
+];
+
 const GEOMETRIE_REPEREE_ERREURS_1SPE: readonly string[] = [
 	'36c21f21-fee5-4d2e-a191-364b42039cd1', // 2 « Vecteur directeur d'une droite donnée par une équation »
 	'3a6583b5-9cc4-4005-9eb8-742828c5f7b4', // 1_SPE « Équation d’un cercle de centre et rayon donnés »
@@ -718,6 +740,10 @@ const LOTS: Record<string, Lot> = {
 	'logarithme-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-logarithme-erreurs',
 		cibles: LOGARITHME_ERREURS_TSPE
+	},
+	'produit-scalaire-erreurs-tspe': {
+		dossier: 'scripts/questions/tspe-series-produit-scalaire-erreurs',
+		cibles: PRODUIT_SCALAIRE_ERREURS_TSPE
 	},
 	'series-2de-information': {
 		dossier: 'scripts/questions/2-series-information-publies',

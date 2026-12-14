@@ -1,0 +1,344 @@
+{
+	"id": "b6392aeb-fcd3-44ee-bfb3-f832fb0e04b3",
+	"title": "Fonction scalaire de Leibniz",
+	"description": "MA² + MB² = 2MI² + AB²/2 : pourquoi les produits scalaires s'annulent (case choix), terme constant (case), rayon de la sphère MA² + MB² = k (case), MA² − MB² = k : un plan orthogonal à (AB) (case choix)",
+	"grades": ["T_SPE"],
+	"level": 6,
+	"delay": 90,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Soit $A$ et $B$ deux points distincts de l'espace, et $I$ le milieu de $[AB]$.\n\nPour tout point $M$, $MA^2=\\left(\\overrightarrow{MI}+\\overrightarrow{IA}\\right)^2=MI^2+2\\,\\overrightarrow{MI}\\cdot\\overrightarrow{IA}+IA^2$, et de même pour $MB^2$. En ajoutant, pourquoi les produits scalaires disparaissent-ils ?\n\n```choix\n- Car $\\overrightarrow{IA}+\\overrightarrow{IB}=\\vec{0}$.\n- Car $\\overrightarrow{MI}$ est orthogonal à $\\overrightarrow{AB}$.\n- Car $\\overrightarrow{MI}\\cdot\\overrightarrow{IA}=MI\\times IA$.\n- Car un produit scalaire est toujours nul.\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La somme des deux produits scalaires est $2\\,\\overrightarrow{MI}\\cdot\\overrightarrow{IA}+2\\,\\overrightarrow{MI}\\cdot\\overrightarrow{IB}=2\\,\\overrightarrow{MI}\\cdot\\left(\\overrightarrow{IA}+\\overrightarrow{IB}\\right)$ (bilinéarité).",
+					"$I$ est le milieu de $[AB]$ : $\\textcolor{{{color:primary.0}}}{\\overrightarrow{IA}+\\overrightarrow{IB}=\\vec{0}}$, donc cette somme est nulle, quel que soit $M$.",
+					"Il reste $MA^2+MB^2=2MI^2+IA^2+IB^2=2MI^2+\\dfrac{AB^2}{2}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*u^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*u^2}}",
+							"message": "C'est $AB^2$ : ici s'ajoutent $IA^2$ et $IB^2$, avec $IA=IB=\\dfrac{AB}{2}$.",
+							"label": "AB²"
+						},
+						{
+							"answer": "{{eval:u^2}}",
+							"message": "Il y a deux termes : $IA^2$ et $IB^2$.",
+							"label": "IA² seul"
+						}
+					]
+				}
+			],
+			"statement": "Soit $A$ et $B$ deux points distincts de l'espace, et $I$ le milieu de $[AB]$.\n\nOn donne $AB={{eval:2*u}}$. Pour tout point $M$, complète.\n\n$$MA^2+MB^2=2MI^2+?$$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$MA^2=MI^2+2\\,\\overrightarrow{MI}\\cdot\\overrightarrow{IA}+IA^2$ et $MB^2=MI^2+2\\,\\overrightarrow{MI}\\cdot\\overrightarrow{IB}+IB^2$.",
+					"En ajoutant, les produits scalaires s'annulent car $\\overrightarrow{IA}+\\overrightarrow{IB}=\\vec{0}$ : $MA^2+MB^2=2MI^2+IA^2+IB^2$.",
+					"$IA=IB={{eval:u}}$, donc $IA^2+IB^2=\\textcolor{{{color:primary.0}}}{{{eval:2*u^2}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:sqrt(r^2+u^2)}}",
+							"message": "Retranche d'abord $\\dfrac{AB^2}{2}$ des deux côtés : il reste $2 MI^2$.",
+							"label": "AB²/2 oublié"
+						},
+						{
+							"answer": "{{eval:r*sqrt(2)}}",
+							"message": "La condition donne $2 MI^2$ : divise par $2$ avant de prendre la racine.",
+							"label": "Division par 2 oubliée"
+						}
+					]
+				}
+			],
+			"statement": "Soit $A$ et $B$ deux points distincts de l'espace, et $I$ le milieu de $[AB]$.\n\nOn donne $AB={{eval:2*u}}$, et on admet que $MA^2+MB^2=2MI^2+\\dfrac{AB^2}{2}$ pour tout point $M$. L'ensemble des points $M$ tels que $MA^2+MB^2={{eval:2*r^2+2*u^2}}$ est une sphère de centre $I$. Quel est son rayon ?\n\n$r=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "r",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["r != u"],
+			"correction": {
+				"steps": [
+					"La condition s'écrit $2MI^2+{{eval:2*u^2}}={{eval:2*r^2+2*u^2}}$, soit $2MI^2={{eval:2*r^2}}$.",
+					"Donc $MI^2={{eval:r^2}}$, et $MI={{eval:r}}$ (une distance est positive).",
+					"C'est la sphère de centre $I$ et de rayon $\\textcolor{{{color:primary.0}}}{{{eval:r}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Soit $A$ et $B$ deux points distincts de l'espace, et $I$ le milieu de $[AB]$.\n\nPour tout point $M$, $MA^2-MB^2=\\left(\\overrightarrow{MA}-\\overrightarrow{MB}\\right)\\cdot\\left(\\overrightarrow{MA}+\\overrightarrow{MB}\\right)$. Quel est l'ensemble des points $M$ tels que $MA^2-MB^2={{eval:k}}$ ?\n\n```choix\n- Un plan orthogonal à la droite $(AB)$\n- Une sphère de centre $I$\n- Une droite parallèle à $(AB)$\n- Le plan médiateur de $[AB]$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..20;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{MA}-\\overrightarrow{MB}=\\overrightarrow{BA}$ et $\\overrightarrow{MA}+\\overrightarrow{MB}=2\\,\\overrightarrow{MI}$ : $MA^2-MB^2=2\\,\\overrightarrow{BA}\\cdot\\overrightarrow{MI}=2\\,\\overrightarrow{IM}\\cdot\\overrightarrow{AB}$.",
+					"La condition s'écrit $\\overrightarrow{IM}\\cdot\\overrightarrow{AB}={{eval:k/2}}$ : le projeté de $M$ sur $(AB)$ est un point fixe $H$.",
+					"C'est $\\textcolor{{{color:primary.0}}}{\\text{le plan orthogonal à } (AB) \\text{ passant par } H}$ ; ce n'est pas le plan médiateur, qui correspond à $MA^2-MB^2=0$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "IA + IB = 0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : orthogonal",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : MI × IA",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : toujours nul",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"u": "3"
+			},
+			"description": "18",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"u": "3"
+			},
+			"description": "Erreur : 36 (AB²)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"u": "3"
+			},
+			"description": "Erreur : 9 (IA² seul)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"r": "5",
+				"u": "2"
+			},
+			"description": "5",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"r": "5",
+				"u": "2"
+			},
+			"description": "Erreur : 25 (sans la racine)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\sqrt{29}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"r": "5",
+				"u": "2"
+			},
+			"description": "Erreur : √29 (AB²/2 oublié)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "6"
+			},
+			"description": "plan orthogonal à (AB)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "6"
+			},
+			"description": "Erreur : sphère",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "6"
+			},
+			"description": "Erreur : droite",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "6"
+			},
+			"description": "Erreur : plan médiateur",
+			"variationIndex": 3
+		},
+		{
+			"description": "v1 : erreur prévue « AB² » ({'u': 3})",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $AB^2$ : ici s'ajoutent $IA^2$ et $IB^2$, avec $IA=IB=\\dfrac{AB}{2}$."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « IA² seul » ({'u': 3})",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux termes : $IA^2$ et $IB^2$."
+			}
+		},
+		{
+			"description": "v1 : réponse juste sous les variables des erreurs",
+			"variationIndex": 1,
+			"variables": {
+				"u": "3"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « AB²/2 oublié » ({'r': 5, 'u': 2})",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"u": "2"
+			},
+			"answers": ["\\sqrt{29}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Retranche d'abord $\\dfrac{AB^2}{2}$ des deux côtés : il reste $2 MI^2$."
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Division par 2 oubliée » ({'r': 5, 'u': 2})",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"u": "2"
+			},
+			"answers": ["5\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition donne $2 MI^2$ : divise par $2$ avant de prendre la racine."
+			}
+		},
+		{
+			"description": "v2 : réponse juste sous les variables des erreurs",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"u": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}
