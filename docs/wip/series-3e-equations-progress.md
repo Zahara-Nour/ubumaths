@@ -2,12 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit, PR #4084._
+_Mis à jour le 2026-12-14, lot écrit, PR #4084 (conflit avec `main` résolu, `pr:merger` relancé)._
 
 - **État** : phase 0 validée ; lot écrit (14 neufs, 5 publiés complétés), PR #4084 ouverte · **Prochaine action** :
-  #4084 mergée → worktree `series-3e-equations-rangement` sur `origin/main`, création des brouillons et mise à jour
-  des publiés par David, puis migration de rangement · **En attente de David** : rien avant le merge · **Pièges en
-  cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-3e-equations` (`feat/series-3e-equations`).
+  vérifier `gh pr view 4084 --json state` ; pas `MERGED` → `pnpm pr:merger 4084` ; mergée → worktree
+  `series-3e-equations-rangement` sur `origin/main`, puis demander à David la création des brouillons (chemins absolus
+  de ce worktree) et `update-published-questions --lot equations-erreurs-3 --publier` (depuis le dépôt principal), puis
+  migration de rangement · **En attente de David** : rien avant le merge · **Pièges en cours** : conflit de
+  `update-published-questions.ts` avec `trigo-erreurs-tspe` résolu (les deux lots gardés, simulés) · **Worktree /
+  branche** : `../ubumaths-wt-series-3e-equations` (`feat/series-3e-equations`), retiré par `pr:merger` au merge.
 
 ---
 
@@ -203,4 +206,4 @@ Une erreur qui peut valoir la bonne réponse pour un tirage est écartée par un
   manquantes relevées ; page unique publiée.
 - 2026-12-14 : découpage et composition validés (« oui », cinq recommandations) ; phase 0 du lot proposée.
 - 2026-12-14 : phase 0 du lot validée (« oui »). Lot écrit (14 neufs ; 5 publiés complétés par un agent), essai
-  local, PR #4084 ouverte.
+  local, PR #4084 ouverte. Premier `pr:merger` arrêté par un conflit avec `main` (liste des lots) : résolu, relancé.
