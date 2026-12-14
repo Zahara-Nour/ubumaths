@@ -5,8 +5,10 @@
 	},
 	"grade": "T_SPE",
 	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "0ac400c5-c09a-43b7-b4ee-850411b8ef41",
 			"title": "Term Spé · Courbes et cercle trigonométrique · Cours",
 			"series_type": "course",
 			"notion": "Fonctions trigonométriques",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "47479c88-f3b6-44e3-a0fc-9ad6bc3467c2",
 			"title": "Term Spé · Courbes et cercle trigonométrique · Applications",
 			"series_type": "applications",
 			"notion": "Fonctions trigonométriques",
@@ -65,6 +68,7 @@
 			]
 		},
 		{
+			"id": "a460141d-d25c-4a59-b529-b34588459439",
 			"title": "Term Spé · Parité et périodicité · Cours",
 			"series_type": "course",
 			"notion": "parité et périodicité",
@@ -101,6 +105,7 @@
 			]
 		},
 		{
+			"id": "ef8bfbd1-b992-4163-9cd2-8bfc3faaeff6",
 			"title": "Term Spé · Parité et périodicité · Méthodes",
 			"series_type": "methods",
 			"notion": "parité et périodicité",
@@ -118,6 +123,7 @@
 			]
 		},
 		{
+			"id": "bebd92f9-809f-4e8b-bbc0-d8fa442146f1",
 			"title": "Term Spé · Parité et périodicité · Applications",
 			"series_type": "applications",
 			"notion": "parité et périodicité",
@@ -160,6 +166,7 @@
 			]
 		},
 		{
+			"id": "77c289b6-0103-4a14-9f20-4722345059d4",
 			"title": "Term Spé · Dérivées et variations · Cours",
 			"series_type": "course",
 			"notion": "dérivées et variations",
@@ -183,6 +190,7 @@
 			]
 		},
 		{
+			"id": "7d44637f-1e10-49b3-ae98-0dee253f3292",
 			"title": "Term Spé · Dérivées et variations · Méthodes",
 			"series_type": "methods",
 			"notion": "dérivées et variations",
@@ -200,6 +208,7 @@
 			]
 		},
 		{
+			"id": "92908ac9-262c-4699-b005-b2c2bfe8fa85",
 			"title": "Term Spé · Dérivées et variations · Applications",
 			"series_type": "applications",
 			"notion": "dérivées et variations",
@@ -236,6 +245,7 @@
 			]
 		},
 		{
+			"id": "852ae585-bbad-442b-a605-459ab757f95a",
 			"title": "Term Spé · Les fonctions sinus et cosinus · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions trigonométriques",
@@ -362,6 +372,7 @@
 			]
 		},
 		{
+			"id": "03e80099-c77e-4547-8bfe-7cc9c9f4fe5a",
 			"title": "Term Spé · Les fonctions sinus et cosinus · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Fonctions trigonométriques",
@@ -380,6 +391,7 @@
 			]
 		},
 		{
+			"id": "532e4953-8f56-4123-b4fc-fb0fd9a02bf0",
 			"title": "Term Spé · Équations · Cours",
 			"series_type": "course",
 			"notion": "équations",
@@ -403,6 +415,7 @@
 			]
 		},
 		{
+			"id": "3be1f4db-78d8-47ee-8c6b-f5b14cbad97a",
 			"title": "Term Spé · Équations · Méthodes",
 			"series_type": "methods",
 			"notion": "équations",
@@ -420,6 +433,7 @@
 			]
 		},
 		{
+			"id": "f3577bb5-623e-431d-9215-c3dc5e904182",
 			"title": "Term Spé · Équations · Applications",
 			"series_type": "applications",
 			"notion": "équations",
@@ -467,6 +481,7 @@
 			]
 		},
 		{
+			"id": "596aeef9-3bb9-4622-a8e0-a4070db4128e",
 			"title": "Term Spé · Inéquations · Méthodes",
 			"series_type": "methods",
 			"notion": "inéquations",
@@ -484,6 +499,7 @@
 			]
 		},
 		{
+			"id": "76d80a0b-790f-4c20-93ec-d2ac80d3b3c2",
 			"title": "Term Spé · Inéquations · Applications",
 			"series_type": "applications",
 			"notion": "inéquations",
@@ -519,6 +535,7 @@
 			]
 		},
 		{
+			"id": "6b0d0d16-6b92-4b45-ad6a-229d21e88ed9",
 			"title": "Term Spé · Étudier une fonction trigonométrique · Problèmes",
 			"series_type": "problems",
 			"notion": "dérivées et variations",
@@ -548,6 +565,7 @@
 			]
 		},
 		{
+			"id": "5a51c95e-09ea-419c-9d87-b5332cc3bc2e",
 			"title": "Term Spé · Équations, inéquations et problèmes · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions trigonométriques",
@@ -654,6 +672,7 @@
 			]
 		},
 		{
+			"id": "77f6f52d-598e-4a0f-acb0-a72b6ceb0707",
 			"title": "Term Spé · Préparation · Le cercle trigonométrique",
 			"section": "Préparation",
 			"items": [
@@ -684,6 +703,7 @@
 			]
 		},
 		{
+			"id": "ecff754f-5360-4acf-aa34-2a7bd8764585",
 			"title": "Term Spé · Préparation · Cosinus et sinus d'un réel",
 			"section": "Préparation",
 			"items": [
