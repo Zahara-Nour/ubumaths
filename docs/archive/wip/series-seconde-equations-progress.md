@@ -2,14 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, fichier des séries prêt._
+_Mis à jour le 2026-12-14, après #4082. Chantier clos._
 
-- **État** : 14 modèles publiés ; fichier des séries écrit (20 séries, 113 questions), simulation prod verte, essai local
-  vert · **Prochaine action** : après l'écriture par David, vérifier en prod (20 séries rattachées), commiter les ids,
-  PR, merge ; puis finir (journal d'année, Préparations des niveaux suivants, versement) · **En attente de David** :
-  `creer-series-chapitre --publier` sur le fichier du worktree (commande dans le dernier message) · **Pièges en cours** :
-  modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
-  `../ubumaths-wt-series-seconde-equations-fichier`, `feat/series-seconde-equations-fichier`.
+- **État** : clos ; 20 séries en prod (#4078) ; Préparation « produit nul et x² = a » du Second degré de 1re spé
+  ouverte par C5 et C6 (#4082) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** :
+  modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun.
 
 ---
 
@@ -44,7 +41,7 @@ Publiés retenus **sans erreur prévue** sur une case d'écriture (`question:spe
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-14)
 
-Données : [`questions/series-seconde-equations-composition.py`](questions/series-seconde-equations-composition.py)
+Données : [`questions/series-seconde-equations-composition.py`](../../wip/questions/series-seconde-equations-composition.py)
 (19 séries + 1 de Préparation, 113 questions comptées par script, modèles × quantité, variations, à écrire, notes,
 questions). Page à cocher, composition en tête puis une fiche par modèle publié :
 https://claude.ai/artifact/LdHFidJh1N5Kbnhb1tBPac (capacité `db`, page de `page-a-cocher.ts` sur 25 modèles, intro
@@ -85,7 +82,7 @@ Tous `grades: ['2']`, un point chacun (le point impose le niveau). Titres sur la
 (« Cours : …, vrai ou faux », « Méthode : … »), aucun déjà en prod (vérifié le 2026-12-14). Cartes, vrai/faux et choix
 simples : pas d'erreur prévue (cases écrites par l'auteur, outil n° 124) ; le piège de chaque option va dans la
 correction. Le contenu de chaque modèle est celui de la composition validée
-([fichier](questions/series-seconde-equations-composition.py)).
+([fichier](../../wip/questions/series-seconde-equations-composition.py)).
 
 | N   | Série                          | Titre proposé                                                      | Forme                | Point |
 | --- | ------------------------------ | ------------------------------------------------------------------ | -------------------- | ----- |
@@ -180,3 +177,10 @@ pnpm tsx scripts/update-published-questions.ts --lot series-2de-equations --publ
   (modèle de chapitre local, chapitre d'essai dans « Seconde Locale », 14 neufs publiés en local) : 20 enregistrées,
   rattachées, publiées ; relance : 0 écriture ; page prof (`pnpm voir --ordi`) : Préparation dans sa section, deux
   parties, groupes, bilans, rien en « Non classé », 0 erreur de console.
+- 2026-12-14 : `creer-series-chapitre --publier` par David : 20 enregistrées, 20 rattachées, 0 publication (0 chapitre
+  lié). Vérifié en prod : 20 rattachées au modèle, aucune sans notion ni partie, 1 en section Préparation. #4078 mergée
+  (fichier avec ses ids, générateur ; un job de CI annulé, relancé). Préparations des niveaux suivants relues : la ligne
+  « 1 · Second degré » de 1re spé (produit nul et x² = a, sans Cours de 2de) est comblée par C5 et C6 ; proposé à David.
+- 2026-12-14 : David accepte l'ajout. `creer-series-chapitre --publier` sur `1_SPE-second-degre.json` par David :
+  1 série complétée, rien d'autre écrit ; vérifié en prod (0d18da49 ×1, 3cf9da89 ×2 en tête). PR #4082. Ligne de 1re spé
+  cochée. Rien à verser dans `docs/systeme/` ; aucun piège neuf pour le skill. Journal archivé.

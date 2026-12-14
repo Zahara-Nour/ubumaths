@@ -2,13 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 : Q1–Q3 tranchées, captures proposées._
+_Mis à jour le 2026-12-14, phase 0 VALIDÉE (Q1–Q4 et découpage), avant tout code._
 
-- **État** : phase 0 ; exemple du carnet validé (Q1), ordre prof d'abord (Q2), `pratiques/` aussi
-  (Q3) ; David ajoute des captures d'écran. · **Prochaine action** : réponse de David sur Q4 et le
-  découpage (plus bas), puis PR A. · **En attente de David** : Q4, découpage. · **Pièges** :
-  l'« En clair » se vérifie contre le code ; captures sur la base LOCALE, comptes fictifs, jamais la
-  prod (dépôt public, élèves mineurs). · **Worktree / branche** : aucun encore.
+- **État** : phase 0 close ; Q1–Q3 oui, Q4 (captures refaites par `pnpm doc:captures`) et le
+  découpage validés par David. Rien de codé, aucun worktree. · **Prochaine action** : PR A (la
+  page affiche « En clair », technique repliée sous « Détails techniques », images affichées) :
+  worktree `../ubumaths-wt-doc-en-clair`, branche `feat/doc-en-clair-page`, comportements écrits
+  puis tests rouges d'abord ; en parallèle, commit doc sur `main` de l'« En clair » du carnet de
+  liaison (exemple plus bas) puis lots d'écriture prof d'abord. · **En attente de David** : rien.
+  · **Pièges** : l'« En clair » se vérifie contre le code ; captures sur la base LOCALE, comptes
+  fictifs, jamais la prod (dépôt public, élèves mineurs). · **Worktree / branche** : aucun encore.
 
 ## Demande de David (2026-12-14)
 
@@ -48,6 +51,7 @@ Questions :
 
 - **Q1, Q2, Q3** : oui (forme de l'exemple, prof d'abord, `pratiques/` aussi).
 - **Ajout de David** : des images (captures) bien choisies pour illustrer.
+- **Q4 et découpage** : validés (« oui »), avec relance de session avant de commencer.
 
 ## Captures — proposition (2026-12-14)
 
@@ -57,7 +61,7 @@ Questions :
   ordinateur, élève et parent en format téléphone. Images compressées ; publiques comme tout le
   dépôt (données fictives seulement).
 
-## Découpage proposé (2026-12-14, à valider)
+## Découpage (2026-12-14, validé par David)
 
 1. **PR A — la page** : « En clair » affiché, le reste replié sous « Détails techniques » ; images
    des docs affichées (poids embarqué mesuré).
