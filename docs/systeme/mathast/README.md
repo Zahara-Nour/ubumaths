@@ -2168,10 +2168,15 @@ l'a corrigé.
   avec `enableHyperbolic`, que rien ne demande en production ; à activer là où un modèle du
   post-bac en aura besoin) ; le `timeoutMs` de `rewrite` est un `setTimeout`, il ne coupe pas un
   calcul synchrone (seule la boucle du moteur pédagogique le lit entre deux itérations) ;
-  `areEquivalent(∛x·∛x, ∛(x²))` rend faux ; `.simplifier ∛(−(−8))` → `∛8` ; `√(x²y²)` et
+  `.simplifier ∛(−(−8))` → `∛8` ; `√(x²y²)` et
   `⁴√(x⁴)` non simplifiés, même avec `avec x > 0` ; `sqrt-denominator` ne traite pas
   `x/(2√x)` ; `ln-product` coupe un facteur négatif ; les étapes d'une ligne de session ne sont
   pas branchées (journal § 3.8).
+- ~~Racine nommée devant le décideur~~ : corrigé le 2026-12-14. `cbrt(u)` et `root(u, n)`, que
+  rendent `denormalize` (donc `canonicalForm`) et le solveur, prennent la forme `ⁿ√u` des
+  parseurs à l'entrée d'`equivalenceForm` ; avant, `cbrt(x²) ≢ x^{\frac23}` et
+  `areEquivalent(∛x·∛x, canonicalForm(∛x·∛x))` rendait faux. Aucune réponse d'élève ne passait
+  par ce nœud (`normal/__tests__/racine-nommee-cbrt.test.ts`).
 - Restes de simplify-carte jamais versés ici (relevés le 2026-10-27 dans
   `docs/archive/wip/simplify-carte-progress.md`) :
   - **bascule des modèles existants** vers la correction automatique (correction écrite →
