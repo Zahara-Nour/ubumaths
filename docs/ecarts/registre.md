@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V283 · L191 · M80 · C68 · D53 · T45 · E106
+Derniers numéros : V284 · L191 · M80 · C68 · D53 · T45 · E106
 
 ## Écarts
 
@@ -633,3 +633,4 @@ Derniers numéros : V283 · L191 · M80 · C68 · D53 · T45 · E106
 - V283 · bug visible · messagerie · ChatMessageList.svelte (canDeleteMessage) montre « Supprimer » au prof sur tout message, celui de l'admin ou un message sans auteur compris ; la route DELETE /api/moderation/messages/[id] refuse (403) : l'interface promet un geste refusé. Le rôle de l'auteur n'arrive pas jusqu'au composant. Relevé par code-reviewer, PR #3987, 2026-12-13 · preuve : à la main · à faire
 - T44 · RGPD · comptes · Export RGPD (src/routes/api/account/export/+server.ts) : les messages du chat envoyés par l'élève sont lus avec son client, sous la RLS ; ceux d'une conversation qu'il a quittée en sont absents, l'export de ses données est incomplet. Relevé par security-auditor, PR #3987, 2026-12-13 · preuve : à la main · à faire
 - T45 · RGPD · questions · un élève connecté lit les liens modèle ↔ point des modèles en brouillon : la policy question_template_points_read_authenticated est using (true) pour authenticated (anon, lui, ne lit que les modèles publiés) ; il voit qu'un brouillon existe et à quels points il se rattache, jamais son contenu. Toutes les migrations de rangement de modèles ont cet effet. Correctif possible : aligner sur anon (modèle publié) ou is_teacher_or_admin() ; c'est un accès retiré, question d'accès en miroir à poser (security-auditor de #3986, 2026-12-13) · preuve : à la main · à faire
+- V284 · bug visible · modèles de questions · sur téléphone, des tirages de « Placer une fraction sur une demi-droite graduée en 1/d » (0a21fe2f, jusqu'à 30 graduations : 7 à 11 px entre deux) et de « Placer une fraction en passant par une fraction égale » (5f9ba34d, 19 px) donnent des graduations trop serrées pour être visées du doigt (moins de 20 px) ; alerte de page-a-cocher.ts, relevé par series-6e-fractions · preuve : à la main · à faire
