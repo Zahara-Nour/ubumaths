@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition validés._
+_Mis à jour le 2026-12-14, phase 0 du lot validée._
 
-- **État** : découpage et composition validés (2026-12-14, « oui » aux 3 questions, aucune fiche cochée contre) ;
-  phase 0 du lot proposée · **Prochaine action** : à sa validation, worktree `../ubumaths-wt-series-tspe-produit-scalaire`,
-  générateur du lot (23 neufs) + lots d'erreurs prévues (20 publiés), simulation, essai local · **En attente de David** :
-  validation de la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié · **Worktree / branche** :
-  aucun (journal sur `main`).
+- **État** : phase 0 du lot validée (2026-12-14) ; écriture en cours dans le worktree (3 agents : N1–N15, N16–N23,
+  erreurs des 20 publiés) · **Prochaine action** : relire les sorties, `question:specs`, simulation `create-questions` et
+  `update-published-questions`, essai local, commit, PR · **En attente de David** : rien · **Pièges en cours** : modèle de
+  chapitre en `draft`, 0 chapitre lié · **Worktree / branche** : `../ubumaths-wt-series-tspe-produit-scalaire`,
+  `feat/series-tspe-produit-scalaire`.
 
 ---
 
@@ -138,3 +138,10 @@ variations retenues, contrôle par script que rien d'autre ne change, puis `upda
   bilinéarité (v1–v3), `74363137` norme d'une somme (v1–v3), `f7c15433` Al-Kashi (v1–v4).
 - Un modèle dont une case n'admet aucune erreur d'élève prévisible est dit ici, avec la raison, au lieu d'une erreur
   inventée.
+
+## Lot écrit (2026-12-14)
+
+- Phase 0 validée par David (« oui »). Worktree `../ubumaths-wt-series-tspe-produit-scalaire`.
+- Instantané de prod des 20 publiés : `scripts/questions/tspe-series-produit-scalaire-publies/`.
+- Générateurs : `docs/wip/questions/series-tspe-produit-scalaire-a.py` (N1–N15), `-b.py` (N16–N23) →
+  `scripts/questions/tspe-series-produit-scalaire/` ; `-erreurs.py` → `scripts/questions/tspe-series-produit-scalaire-erreurs/`.

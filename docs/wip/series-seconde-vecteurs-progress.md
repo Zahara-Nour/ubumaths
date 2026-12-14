@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR #4041 (rangement) ouverte._
+_Mis à jour le 2026-12-14, après #4041._
 
-- **État** : 16 brouillons créés en prod, rangement en PR #4041 · **Prochaine action** : merge de #4041, puis
-  `migration list --linked` · **En attente de David** : `update-published-questions --lot series-2de-vecteurs
---publier` (depuis le dépôt principal, commande à la fin du Journal), puis `db:migrate` · **Pièges en cours** :
-  modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
-  `ubumaths-wt-series-seconde-vecteurs-rangement` (retiré au merge de #4041).
+- **État** : 16 brouillons en prod, erreurs prévues des 20 publiés écrites (20/20 vérifiés), rangement mergé (#4041)
+  · **Prochaine action** : fichier des séries · **En attente de David** : `publier-lot --publier` (commande à la fin
+  du Journal) ·
+  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun (retiré
+  au merge) ; le fichier des séries aura le sien.
 
 ---
 
@@ -226,3 +226,9 @@ pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-seconde-vecteurs-rangement/sc
 ```bash
 pnpm tsx scripts/update-published-questions.ts --lot series-2de-vecteurs --publier
 ```
+
+- 2026-12-14 : erreurs prévues écrites en prod par David sur les 20 publiés (20/20 vérifiés). #4041 mergée ;
+  `migration list --linked` : seule `20261214062734` en attente. `db:migrate` demandé à David.
+- 2026-12-14 : `db:migrate` par David ; 16/16 rangés et tagués en prod (vérifié). Relecture validée par David (« je
+  valide »). Simulation de `publier-lot` : 16 brouillons passent le contrôle. Publication, par David :
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/2-series-vecteurs --publier`

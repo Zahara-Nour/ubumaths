@@ -578,6 +578,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : image et antécédents par une fonction",
+					"templateId": "5864581f-71bf-4d7a-900f-2ec8985a7add",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur image et antécédents",
+					"templateId": "2d56e75d-3587-44e4-b8ee-2a34aa2fc103",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Image et antécédent",
 					"templateId": "d820232a-62a0-422f-9c08-33b279258af1",
 					"quantity": 3,
