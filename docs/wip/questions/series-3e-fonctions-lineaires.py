@@ -1,7 +1,7 @@
 """Écrit les 14 modèles neufs du chantier series-3e-fonctions-lineaires (3e, « Modéliser la
 proportionnalité : les fonctions linéaires ») dans scripts/questions/3-series-fonctions-lineaires/.
 
-Phase 0 validée par David le 2026-12-14 : docs/wip/series-3e-fonctions-lineaires-progress.md,
+Phase 0 validée par David le 2026-12-14 : docs/archive/wip/series-3e-fonctions-lineaires-progress.md,
 section « Lot des modèles : phase 0 », groupes A à E.
 
 Formes (comme le lot series-3e-fonctions) :
