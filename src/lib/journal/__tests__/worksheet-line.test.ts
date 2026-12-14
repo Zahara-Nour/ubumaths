@@ -7,6 +7,7 @@ import {
 	assessmentLineContent,
 	blocklyLineContent,
 	exerciseLineContent,
+	pythonExerciseLineContent,
 	worksheetLineContent,
 	worksheetReferenceLabel
 } from '../worksheet-line';
@@ -94,6 +95,24 @@ describe('exerciseLineContent (mon-travail PR 8)', () => {
 	it('avec du texte en plus : ligne mixte ; sans titre : « Exercice »', () => {
 		const line = exerciseLineContent(ID, null, ' questions 1 et 2 ');
 		expect(line).toBe(`[[exercise:${ID.toLowerCase()}|Exercice]]\nquestions 1 et 2`);
+		expect(isCitationOnly(line)).toBe(false);
+	});
+});
+
+describe('pythonExerciseLineContent (mon-travail PR 9)', () => {
+	const ID = 'ABCDEF12-3456-4789-8abc-def012345678';
+
+	it('la référence seule : la ligne ne fait que citer, titre nettoyé de [ ] |', () => {
+		const line = pythonExerciseLineContent(ID, 'Somme [carrés] | v2');
+		expect(line).toBe(`[[python_exercise:${ID.toLowerCase()}|Somme carrés v2]]`);
+		expect(isCitationOnly(line)).toBe(true);
+	});
+
+	it('avec du texte en plus : ligne mixte ; sans titre : « Exercice Python »', () => {
+		const line = pythonExerciseLineContent(ID, '  ', 'jusqu’à la question 3');
+		expect(line).toBe(
+			`[[python_exercise:${ID.toLowerCase()}|Exercice Python]]\njusqu’à la question 3`
+		);
 		expect(isCitationOnly(line)).toBe(false);
 	});
 });

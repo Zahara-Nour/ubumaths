@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4045._
+_Mis à jour le 2026-12-14, après #4060._
 
-- **État** : PR 1 à 8 mergées (fiches, Blocs, contrôles, exercices…). PR 8 (#4045) : exercices cités suivis dans « Mon travail », « L'ouvrir à la classe », raccourci « Ajouter au cahier de texte », publier dans un chapitre = ouvrir. Aucune migration.
-- **Prochaine action** : phase 0 du type suivant (Python, séries, carnets, constructions, documents). Défauts d'avant de la PR 8 inscrits au registre : L192, L193, V285.
+- **État** : PR 1 à 9 mergées (fiches, Blocs, contrôles, exercices, exercices Python). PR 9 (#4060) : exercices Python cités suivis dans « Mon travail » (« fait » = essai réussi), raccourci « Ajouter au cahier de texte » ; aucune migration. Défauts d'avant inscrits : L192, L193, V285, V286.
+- **Prochaine action** : phase 0 du type suivant (séries, carnets, constructions, documents).
 - **En attente de David** : rien.
-- **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2`, séance du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; mono-professeur : l'« autre auteur » des tests est l'admin.
-- **Worktree / branche** : aucun (worktree de la PR 8 retiré).
+- **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2` ; exercice Python « Tri à bulles (essai) privé » `e9e90000-…-0000000000f2` ; séances du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; mono-professeur : l'« autre auteur » des tests est l'admin.
+- **Worktree / branche** : aucun (worktree de la PR 9 retiré).
 
 ## 1. Origine
 
@@ -464,3 +464,40 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 **Questions** (message à David du 2026-12-14) : Q39 « fait » = essai réussi ; Q40 exercice Python privé cité (aucun en prod) ; Q41 « Donner » et chapitres hors de cette PR ; Q42 question d'accès.
 
 **Validé par David (2026-12-14, « je suis tes recos »)** : comportements 1–6 ; Q39 → A, « fait » = un essai réussi, acquis pour de bon (« Mon travail » corrigé de même pour les affectations) ; Q40 → A, exercice privé cité = titre + « Pas encore ouvert par ton professeur », pas de bouton ni de migration ; Q41 → A, « Donner à des élèves choisis » et chapitres hors de la PR ; Q42 → question d'accès validée (personne ne lit rien de neuf ; le prof lit un nombre de plus par ligne).
+
+### PR 9 — fait (2026-12-14)
+
+- **Code** : `journal-homework-python.ts` (élève : ouvert = exercice lisible sous sa RLS, réussi = essai `is_correct`, lien ; prof : `readSolvedPythonPairs`), `journal-add-python.ts` + API `add-python-exercise` + `AddPythonExerciseToJournalDialog` (bouton sur `/python-exercises/<id>` pour tout prof ; dialogue qui prévient si l'exercice n'est ni public ni donné à la classe), `homework-citations.ts` (`citedPythonExercises`, `python_exercise` suivi), `worksheet-line.ts` (`pythonExerciseLineContent`), `registry.ts` + contexte des liens (`pythonLinks`), `HomeworkItemCard` (« Exercice Python réussi », « Pas encore ouvert »), `student-inbox.ts` (lignes qui citent Python ; `fetchPythonItems` : affectations à son nom seules, « fait » = premier essai réussi), `countAutoDoneStudents` (Python). Aucune migration.
+- **Tests** : unitaires (`homework-citations`, `worksheet-line`, `registry`, `student-inbox`, `HomeworkItemCard`) ; intégration `mon-travail-python` (10, sous RLS réelle, dont un essai juste rendu par l'élève sans affectation). Code écrit avant les tests : sensibilité vérifiée par mutation (filtre `is_correct` retiré, affectations de classe remises dans « Mon travail » : 2 tests tombent).
+- **Écarts au plan** : aucun.
+- **Rendu vu à l'écran** (`pnpm voir`, Chromium, décor fictif en base de dev : séance du 2026-12-14 de 1SPE 1, ligne « Alerte chlore » (public) et ligne « Tri à bulles (essai) privé » `e9e90000-…-0000000000f2` + « à finir ») : « Mon travail » d'Élève 01 (ligne privée sans lien + « Pas encore ouvert par ton professeur » + case ; ligne publique avec lien, sans case, « à faire » après un essai faux, rangée dans « Fait cette semaine » après un essai juste) ; éditeur du prof (« 1 / 4 » sur la ligne automatique) ; page de l'exercice (bouton « Ajouter au cahier de texte »). 0 erreur de console. Dialogue du raccourci non ouvert à l'écran (module couvert par l'intégration).
+- **Défaut vu, d'avant cette PR (hors périmètre)** : sur `/python-exercises/<id>`, le prof voit sous « Mes tentatives précédentes » les essais de ses élèves : `GET /api/python-exercises/<id>/my-submissions` ne filtre pas par `student_id` (la RLS du prof rend ceux de ses élèves).
+
+### PR 9 — revues (2026-12-14)
+
+- **`security-auditor` (opus)** : aucun bloquant, question d'accès respectée (le prof lit un nombre par ligne, déjà calculable ; l'élève, ses seuls essais et les exercices qu'il lit déjà). Noté : « fait » repose sur `is_correct`, que l'élève peut forger (faille connue, verdict serveur réservé au prof, `20260827120000`) ; titre d'un exercice privé cité lisible dans la ligne (voulu, Q40).
+- **`code-reviewer` (opus)** : aucun bloquant. **Corrigés — mineurs** : lecture des essais réussis de l'élève paginée (plusieurs essais justes par exercice possibles) ; formulaire du raccourci → 404 pour un exercice illisible (au lieu de « pas ouvert »), test d'intégration ajouté.
+- **CI** : la garde L42 (`erreurs-500.test.ts`) a pris pour une fuite le `json({…}, { status: 404 })` placé dans le `try` avant un `catch` qui journalise `e.message` (sa regex court jusqu'au `status: 500`) ; le 404 sorti du `try` (dd39c4d).
+
+### PR 10 (séries) — phase 0 (posée le 2026-12-14)
+
+Type choisi par Claude à la demande de David (« choisis pour moi ») : les séries sont le contenu que les élèves font le plus, et le site sait déjà mesurer leur avancement.
+
+**Faits vérifiés** :
+
+- Une série se **lance par son lien** (`/automaths/serie/<id>`, décision 17 de `cahier-de-texte`), ouverte à tous, même sans compte (`get_series_items_for_launch`) : **rien à ouvrir**, aucune question d'accès sur le contenu.
+- Elle se **cite déjà** dans le cahier (`series` au catalogue des ressources) mais n'est pas suivie.
+- Aucune trace d'une « partie de série » : les réponses (`skill_attempts`) portent le **modèle**, pas la série (`source` = `auto` ou `student_self`). L'avancement se lit par modèle, comme le bloc « Je vérifie que j'ai compris » (`series-mastery.ts`, `ChapterCheckBlock`) : « 3 / 5 modèles réussis », un modèle n'y étant réussi qu'après **deux jours** justes.
+- Le prof lit déjà les réponses de ses élèves (`skill_attempts_select_teacher`) : compte « fait » possible sans migration.
+- Prod : 946 séries, 116 publiées dans des chapitres, **0 ligne du cahier qui cite une série** : aucune transition.
+
+**Comportements proposés** (calqués sur les types précédents) :
+
+1. **Citer** : une ligne qui cite une série la suit ; carte dans « Mon travail » avec le lien de lancement et l'avancement « 2 / 5 modèles ».
+2. **« Fait »** (Q43) : chaque modèle de la série a une réponse juste **depuis le jour de la séance** ; ligne qui ne fait que citer → automatique ; ligne mixte → coche.
+3. **Éditeur du cahier** : compte « fait » de la ligne pour le prof.
+4. **Raccourci** « Ajouter au cahier de texte » sur la page de la série (prof).
+5. **Chapitre** : rien ne change (publier = ranger ; la série se lance déjà par son lien).
+6. **Limites** : série modifiée après la citation → on juge sa composition du jour ; série supprimée → titre + « Série introuvable », coche pour s'en sortir.
+
+**Questions** (message à David du 2026-12-14) : Q43 règle du « fait » ; Q44 réponse juste donnée ailleurs (révision, autre série) compte-t-elle ; Q45 question d'accès.

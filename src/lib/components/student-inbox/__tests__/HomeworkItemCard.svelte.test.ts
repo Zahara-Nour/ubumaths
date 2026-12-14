@@ -409,3 +409,80 @@ describe('HomeworkItemCard — exercices cités (mon-travail PR 8)', () => {
 		await expect.element(page.getByText('1 / 2 exercices faits')).toBeVisible();
 	});
 });
+
+describe('HomeworkItemCard — exercices Python cités (mon-travail PR 9)', () => {
+	const PYTHON = 'abcdef12-3456-4789-8abc-def0123456ff';
+	const cite = `[[python_exercise:${PYTHON}|Somme des carrés]]`;
+
+	it('exercice public réussi : lien vers l’exercice, « Exercice Python réussi », pas de case', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					homeworkAutomatic: true,
+					citedPython: {
+						automatic: true,
+						links: { [PYTHON]: `/python-exercises/${PYTHON}` },
+						notOpen: false,
+						solved: 1,
+						total: 1
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).not.toBeInTheDocument();
+		await expect
+			.element(page.getByRole('link', { name: /Somme des carrés/ }))
+			.toHaveAttribute('href', `/python-exercises/${PYTHON}`);
+		await expect.element(page.getByText('Exercice Python réussi')).toBeVisible();
+	});
+
+	it('exercice privé pas donné (Q40) : sans lien, « Pas encore ouvert par ton professeur »', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: cite,
+					homeworkAutomatic: true,
+					citedPython: {
+						automatic: true,
+						links: { [PYTHON]: null },
+						notOpen: true,
+						solved: 0,
+						total: 1
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByText('Pas encore ouvert par ton professeur')).toBeVisible();
+		await expect.element(page.getByText('Somme des carrés')).toBeVisible();
+		await expect
+			.element(page.getByRole('link', { name: /Somme des carrés/ }))
+			.not.toBeInTheDocument();
+	});
+
+	it('ligne mixte : la case reste, « 1 / 2 exercices Python réussis » est montré', async () => {
+		await render(HomeworkItemCard, {
+			props: {
+				item: makeItem({
+					content: `${cite} et [[python_exercise:bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb|Tri]] à finir`,
+					homeworkAutomatic: false,
+					citedPython: {
+						automatic: false,
+						links: {
+							[PYTHON]: `/python-exercises/${PYTHON}`,
+							'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb': `/python-exercises/bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb`
+						},
+						notOpen: false,
+						solved: 1,
+						total: 2
+					}
+				})
+			}
+		});
+
+		await expect.element(page.getByRole('checkbox', { name: 'Fait' })).toBeVisible();
+		await expect.element(page.getByText('1 / 2 exercices Python réussis')).toBeVisible();
+	});
+});

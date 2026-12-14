@@ -105,6 +105,9 @@ export const load: PageServerLoad = async ({ params, fetch, locals }) => {
 		isAuthenticated: Boolean(locals.user),
 		masteryStatus: role === 'student' ? masteryPayload.status : null,
 		canViewResults,
-		canEdit: isAuthor
+		canEdit: isAuthor,
+		// « Ajouter au cahier de texte » (mon-travail PR 9) : un prof ne lit que ses exercices
+		// et les publics (RLS), ceux que le raccourci accepte
+		canAddToJournal: role === 'teacher'
 	};
 };

@@ -25,6 +25,7 @@ import {
 	citedAssessments,
 	citedBlocklyExercises,
 	citedExercises,
+	citedPythonExercises,
 	citedWorksheets,
 	isCitationOnly
 } from '#lib/journal/homework-citations.ts';
@@ -35,6 +36,7 @@ import {
 import { readStudentHomeworkBlocks } from '#lib/server/journal-homework-blockly.ts';
 import { readStudentHomeworkAssessments } from '#lib/server/journal-homework-assessments.ts';
 import { readStudentHomeworkExercises } from '#lib/server/journal-homework-exercises.ts';
+import { readStudentHomeworkPython } from '#lib/server/journal-homework-python.ts';
 
 const logger = createServerLogger('server/student-inbox');
 
@@ -101,7 +103,7 @@ export async function getStudentWorkInbox(
 		fetchAssessmentItems(supabase, userId, classIds),
 		fetchExerciseItems(supabase, userId),
 		fetchWorksheetItems(supabase, userId),
-		fetchPythonItems(supabase, userId, classIds),
+		fetchPythonItems(supabase, userId),
 		fetchPythonNotebookItems(supabase, userId, classIds),
 		fetchPythonFileItems(supabase, userId, classIds),
 		fetchBlocklyItems(supabase, userId),
@@ -570,25 +572,24 @@ async function fetchWorksheetItems(
 type PythonAssignmentRow = Tables<'python_exercise_assignments'>;
 
 /**
+ * Exercices Python donnés à l'élève, à SON NOM (mon-travail PR 9). L'affectation à une CLASSE
+ * ouvre l'exercice sans le mettre dans « Mon travail » (ADR 0053, comme Q36) : c'est un travail à
+ * faire du cahier qui l'y met, avec son échéance.
+ *
+ * « Fait » = un essai réussi (Q39), acquis pour de bon ; `doneAt` = le premier.
+ *
  * Note (A3): `python_exercise_assignments` has no `is_active` column or
  * equivalent soft-delete. A teacher revokes by deleting the row. So no
- * status filter is applied here, and that's the canonical behaviour for
- * the python system today. If a soft-delete is ever added, mirror the
- * exercise fetcher's `.eq('is_active', true)`.
+ * status filter is applied here.
  */
 async function fetchPythonItems(
 	supabase: TypedSupabaseClient,
-	userId: string,
-	classIds: string[]
+	userId: string
 ): Promise<WorkItem[]> {
-	let query = supabase.from('python_exercise_assignments').select('*');
-	if (classIds.length > 0) {
-		query = query.or(`student_id.eq.${userId},class_id.in.(${classIds.join(',')})`);
-	} else {
-		query = query.eq('student_id', userId);
-	}
-
-	const { data: assignmentsRaw, error: assignmentsErr } = await query;
+	const { data: assignmentsRaw, error: assignmentsErr } = await supabase
+		.from('python_exercise_assignments')
+		.select('*')
+		.eq('student_id', userId);
 	logError('python.assignments', assignmentsErr);
 	const assignments = (assignmentsRaw ?? []) as PythonAssignmentRow[];
 	if (assignments.length === 0) return [];
@@ -604,6 +605,7 @@ async function fetchPythonItems(
 			.from('python_exercise_submissions')
 			.select('exercise_id, created_at')
 			.eq('student_id', userId)
+			.eq('is_correct', true)
 			.in('exercise_id', exerciseIds),
 		fetchClassNames(supabase, referencedClassIds)
 	]);
@@ -616,17 +618,17 @@ async function fetchPythonItems(
 			row
 		])
 	);
-	const latestSubmissionByExercise = new Map<string, string>();
+	const firstSuccessByExercise = new Map<string, string>();
 	for (const row of submissionsRes.data ?? []) {
-		const current = latestSubmissionByExercise.get(row.exercise_id);
-		if (!current || row.created_at > current) {
-			latestSubmissionByExercise.set(row.exercise_id, row.created_at);
+		const current = firstSuccessByExercise.get(row.exercise_id);
+		if (!current || row.created_at < current) {
+			firstSuccessByExercise.set(row.exercise_id, row.created_at);
 		}
 	}
 
 	return assignments.map<WorkItem>((assignment) => {
 		const exercise = exerciseById.get(assignment.exercise_id);
-		const doneAt = latestSubmissionByExercise.get(assignment.exercise_id) ?? null;
+		const doneAt = firstSuccessByExercise.get(assignment.exercise_id) ?? null;
 		return {
 			source: 'python' satisfies WorkSource,
 			itemId: assignment.exercise_id,
@@ -873,7 +875,7 @@ export function homeworkDueAt(dueDate: string | null): string | null {
 
 /**
  * « Fait » d'une ligne qui ne fait que citer : chaque partie citée (fiches, Blocs, contrôles,
- * exercices) faite ; la
+ * exercices, exercices Python) faite ; la
  * date est la plus récente. Une partie absente (rien de ce type cité) ne compte pas.
  */
 function automaticDoneAt(parts: readonly ({ doneAt: string | null } | undefined)[]): string | null {
@@ -907,7 +909,7 @@ async function fetchHomeworkItems(
 	}
 	if (rows.length === 0) return [];
 
-	const [hide, cited, blocks, assessments, exercises] = await Promise.all([
+	const [hide, cited, blocks, assessments, exercises, python] = await Promise.all([
 		assessmentMaskFor(
 			supabase,
 			rows.map((row) => row.content)
@@ -923,7 +925,9 @@ async function fetchHomeworkItems(
 		// Contrôles cités : donnés ou non, faits ou non (mon-travail PR 6)
 		readStudentHomeworkAssessments(supabase, userId, rows),
 		// Exercices cités : ouverts ou non, complétés ou non (mon-travail PR 8)
-		readStudentHomeworkExercises(supabase, userId, rows)
+		readStudentHomeworkExercises(supabase, userId, rows),
+		// Exercices Python cités : ouverts ou non, réussis ou non (mon-travail PR 9)
+		readStudentHomeworkPython(supabase, userId, rows)
 	]);
 
 	return rows.flatMap((row) => {
@@ -933,6 +937,7 @@ async function fetchHomeworkItems(
 		const blocklyExercises = blocks.get(row.homeworkId);
 		const citedControls = assessments.get(row.homeworkId);
 		const citedPlain = exercises.get(row.homeworkId);
+		const citedPy = python.get(row.homeworkId);
 		// Ligne qui ne fait que citer des fiches et des exercices Blocs : « fait »
 		// quand tous le sont, la coche de l'élève ne compte pas (point 4 ; PR 4,
 		// point 2). Sinon, sa coche.
@@ -947,7 +952,8 @@ async function fetchHomeworkItems(
 			citedControls?.cardsShown &&
 			citedWorksheets(row.content).length === 0 &&
 			citedBlocklyExercises(row.content).length === 0 &&
-			citedExercises(row.content).length === 0
+			citedExercises(row.content).length === 0 &&
+			citedPythonExercises(row.content).length === 0
 		) {
 			return [];
 		}
@@ -958,7 +964,8 @@ async function fetchHomeworkItems(
 					citedWorksheets(row.content).length > 0 ? (worksheets ?? unread) : undefined,
 					citedBlocklyExercises(row.content).length > 0 ? (blocklyExercises ?? unread) : undefined,
 					citedAssessments(row.content).length > 0 ? (citedControls ?? unread) : undefined,
-					citedExercises(row.content).length > 0 ? (citedPlain ?? unread) : undefined
+					citedExercises(row.content).length > 0 ? (citedPlain ?? unread) : undefined,
+					citedPythonExercises(row.content).length > 0 ? (citedPy ?? unread) : undefined
 				])
 			: row.doneAt;
 		return [
@@ -1003,6 +1010,17 @@ async function fetchHomeworkItems(
 								notOpen: citedPlain.notOpen,
 								done: citedPlain.done,
 								total: citedPlain.total
+							}
+						}
+					: {}),
+				...(citedPy
+					? {
+							citedPython: {
+								automatic,
+								links: citedPy.links,
+								notOpen: citedPy.notOpen,
+								solved: citedPy.solved,
+								total: citedPy.total
 							}
 						}
 					: {}),

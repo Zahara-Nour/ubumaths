@@ -8,6 +8,7 @@
 	import PythonOutput from '#lib/components/python/PythonOutput.svelte';
 	import ExerciseValidationResult from '#lib/components/python/exercises/ExerciseValidationResult.svelte';
 	import MarkdownRenderer from '#lib/components/markdown/MarkdownRenderer.svelte';
+	import AddPythonExerciseToJournalDialog from '#lib/components/journal/AddPythonExerciseToJournalDialog.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.ts';
@@ -379,6 +380,9 @@
 						<Link2 class="mr-1 h-4 w-4" />
 						Copier le lien
 					</Button>
+				{/if}
+				{#if data.canAddToJournal}
+					<AddPythonExerciseToJournalDialog exerciseId={exercise.id} />
 				{/if}
 				{#if data.canEdit}
 					<Button variant="outline" size="sm" href="/python-exercises/{exercise.id}/edit">

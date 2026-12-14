@@ -104,6 +104,11 @@ export interface WorkItem {
 	 */
 	citedExercises?: HomeworkCitedExercises;
 	/**
+	 * Travail du cahier de texte qui cite des exercices Python (mon-travail PR 9).
+	 * Absent pour une ligne sans exercice Python cité.
+	 */
+	citedPython?: HomeworkCitedPython;
+	/**
 	 * Travail du cahier de texte qui ne fait que citer (fiches, Blocs, contrôles) : « fait »
 	 * automatique, pas de case à cocher, même si l'état des contenus cités est illisible.
 	 */
@@ -146,6 +151,19 @@ export interface HomeworkCitedExercises {
 	notOpen: boolean;
 	/** Exercices marqués « complétés » / exercices cités. */
 	done: number;
+	total: number;
+}
+
+/** Ce que la carte d'un travail à faire sait des exercices Python qu'il cite (mon-travail PR 9). */
+export interface HomeworkCitedPython {
+	/** La ligne ne fait que citer des contenus suivis : « fait » automatique, pas de case. */
+	automatic: boolean;
+	/** Où mène chaque exercice cité (id en minuscules) ; `null` : pas ouvert à l'élève (Q40). */
+	links: Record<string, string | null>;
+	/** Un exercice cité au moins n'est pas ouvert à l'élève. */
+	notOpen: boolean;
+	/** Exercices réussis (un essai juste, Q39) / exercices cités. */
+	solved: number;
 	total: number;
 }
 
