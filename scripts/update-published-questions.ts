@@ -40,7 +40,8 @@
  *          binomiale-erreurs-tspe, series-2de-equations, fonctions-lineaires-erreurs-3,
  *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp,
  *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3, symetrie-erreurs-6,
- *          series-2de-variations, integration-erreurs-tcomp, vecteurs-erreurs-3
+ *          series-2de-variations, integration-erreurs-tcomp, equa-diff-erreurs-tspe,
+ *          vecteurs-erreurs-3
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -719,6 +720,14 @@ const TRIGO_ERREURS_TSPE: readonly string[] = [
 	'fece187e-691f-488b-84c6-d37c84173066' // T_SPE « Résoudre cos x = a sur un tour (valeurs remarquables) »
 ];
 
+const EQUA_DIFF_ERREURS_TSPE: readonly string[] = [
+	'e332140f-28aa-4069-bbc2-88ee18c81ea0', // T_SPE « Coefficient d'une primitive de la forme (v′∘u)×u′ »
+	'264b9c11-e171-4a2c-9b6e-d5151b309e99', // T_SPE « Primitive de cos(ωx) et sin(ωx) »
+	'23402520-cbc3-4d49-b6dc-999e1ff17e3c', // T_SPE « Primitive de sinus et cosinus vérifiant une condition »
+	'90ddb100-bd29-43fe-a84c-aa3695c36326', // T_SPE « Autres équations différentielles, équation logistique »
+	'e02fb162-ca4e-417c-ae37-e39a3798f16c' // T_SPE « Solution de y′ = ay + f à partir d'une solution particulière »
+];
+
 const BINOMIALE_ERREURS_TSPE: readonly string[] = [
 	'13e2d419-770b-4e97-a2f8-972d467cf2fc', // T_SPE,T_COMP « Loi géométrique : P(X = k), P(X ⩽ k), P(X > k) »
 	'570f91d5-75e6-4af8-b22b-67fae6c4bde1', // 1_SPE « Probabilité d'un événement du type X ≥ a, X < a ou a ≤ X ≤ b »
@@ -1070,6 +1079,10 @@ const LOTS: Record<string, Lot> = {
 	'trigo-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-trigo-erreurs',
 		cibles: TRIGO_ERREURS_TSPE
+	},
+	'equa-diff-erreurs-tspe': {
+		dossier: 'scripts/questions/tspe-series-equa-diff-erreurs',
+		cibles: EQUA_DIFF_ERREURS_TSPE
 	},
 	'binomiale-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-binomiale-erreurs',
