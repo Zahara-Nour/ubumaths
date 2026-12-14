@@ -133,7 +133,7 @@ rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&sta
   contenu actuel, specs vertes sur le nouveau, aucun arrêt.
 - **Hors lot, à signaler** : `679a2e3e` (1re spé, déjà publié) a deux erreurs prévues anciennes qui égalent la bonne
   réponse sur certains tirages (v4 « sinus / cosinus à la place » pour m = ±3 ou ±9 ; v5 « signe », −0 = 0). Le
-  juge les ignore alors ; non corrigé ici.
+  juge les ignore alors ; non corrigé ici, inscrit au registre (L194).
 
 ## Brouillons en prod, migration, PR (2026-12-14)
 

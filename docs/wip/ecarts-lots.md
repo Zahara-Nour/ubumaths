@@ -166,7 +166,7 @@ Un chantier qui finit sans corriger un de ses écarts le remet dans un lot.
 
 ## À ranger
 
-Rien.
+- L194 (modèle `679a2e3e`, deux erreurs prévues qui égalent la bonne réponse sur certains tirages ; relevé par `series-tspe-trigo`, 2026-12-14).
 
 ## Lots finis (avant le 2026-12-04)
 
