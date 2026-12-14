@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V286 · L194 · M80 · C68 · D53 · T45 · E107
+Derniers numéros : V287 · L194 · M80 · C68 · D53 · T45 · E107
 
 ## Écarts
 
@@ -640,3 +640,4 @@ Derniers numéros : V286 · L194 · M80 · C68 · D53 · T45 · E107
 - V285 · bug visible · exercices · la page « Donner » d'un exercice affiche « 0/N terminé » même quand des élèves l'ont complété : get_assignment_completion_stats compte les exercise_completions par assignment_id, que markExerciseAsComplete laisse toujours vide. Prod : 0 affectation, invisible aujourd'hui. Relevé pendant la PR #4045, 2026-12-14 · preuve : à la main · à faire
 - V286 · bug visible · python · sur /python-exercises/<id>, le prof voit sous « Mes tentatives précédentes » les essais de ses élèves (code et verdict) comme si c'étaient les siens : GET /api/python-exercises/<id>/my-submissions ne filtre pas par student_id, la RLS du prof rend ceux de ses élèves. Relevé à l'écran pendant mon-travail PR 9, 2026-12-14 · preuve : à la main · à faire
 - L194 · bug latent · modèles de questions · aucun effet sur la note, mais le message ciblé manque : dans « Cosinus et sinus d'angles associés » (679a2e3e, 1re spé, publié, Préparation du ch. 11 de Tle spé), deux anciennes erreurs prévues égalent la bonne réponse sur certains tirages et le juge les ignore alors (variation 4, « sinus / cosinus à la place », pour m = ±3 ou ±9 ; variation 5, « signe », quand −0 = 0) ; relevé par le chantier series-tspe-trigo · preuve : à la main · à faire
+- V287 · bug visible · questions · Aperçu admin d'un modèle (/dashboard/admin/questions/<id>/preview, capturé par pnpm voir) : 10 captures de suite de P1 « Problème : translations dans un pavage » (brouillon local, 2 variations) montrent toutes la variation 2, graines affichées différentes ; generateInstance sur 1 000 graines tire 500/500. Cause non cherchée (aperçu, capture ou graine) · preuve : à la main · à faire
