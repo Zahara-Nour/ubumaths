@@ -8,7 +8,7 @@ verifie: 2026-12-14
 
 > Une doc illustrée d'une capture d'écran dit **ce que montre l'image** ; quand l'écran change,
 > `pnpm doc:captures <doc>` la refait. Les images sont des fichiers du dépôt, à côté de la doc
-> (`docs/systeme/images/…`), embarqués au build et affichés par la page Documentation : rien en
+> (dossier `images/` de la doc), embarqués au build et affichés par la page Documentation : rien en
 > base de données. Chantier `doc-en-clair` (PR B).
 
 ## En clair
