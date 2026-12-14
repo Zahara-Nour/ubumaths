@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR « onglet de classe » ouverte._
+_Mis à jour le 2026-12-14, après #4097._
 
-- **État** : « En clair » écrits : carnet (2 captures), `comptes-classes-ecoles` (1 capture, avec
-  la PR `feat/doc-en-clair-onglet-classe` : `?classe=<id>` sur « Mes Bataillons »). ·
-  **Prochaine action** : après le merge, lots suivants du prof (évaluations, cahier, cours,
-  fiches) : « En clair » confronté au code + captures (`docs/pratiques/captures-de-la-doc.md`). ·
-  **En attente de David** : rien. · **Pièges** : classes locales aux noms non fictifs → viser la
-  Seconde Locale (`?classe=`), jamais une liste de classes ; une `zone=` plus haute que l'écran est
-  coupée ; regarder chaque image ; pages du parent plus tard. · **Worktree / branche** :
-  `ubumaths-wt-doc-en-clair-onglet`, `feat/doc-en-clair-onglet-classe`.
+- **État** : « En clair » écrits et illustrés : carnet (2 captures), `comptes-classes-ecoles`
+  (1 capture ; #4097 : `?classe=<id>` ouvre un onglet de « Mes Bataillons »). · **Prochaine
+  action** : lot « évaluations » (`systeme/evaluations.md`), puis cahier, cours, fiches : « En
+  clair » confronté au code + captures (`docs/pratiques/captures-de-la-doc.md`). · **En attente de
+  David** : rien. · **Pièges** : classes locales aux noms non fictifs → viser la Seconde Locale
+  (`?classe=44444444-…`), jamais une liste de classes ; une `zone=` plus haute que l'écran est
+  coupée ; regarder chaque image ; pages du parent plus tard. · **Worktree / branche** : aucun
+  (créer un worktree pour les captures).
 
 ## Demande de David (2026-12-14)
 
