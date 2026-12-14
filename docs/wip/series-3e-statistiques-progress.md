@@ -173,3 +173,8 @@ specs ajoutées changent.
   `pedagogy-expert`, contrôle rejoué), essai local, PR ouverte.
 - 2026-12-14 : #4055 mergée. Worktree de rangement ouvert sur `origin/main` (`data/series-3e-statistiques-rangement`).
   Création des brouillons et mise à jour des publiés demandées à David.
+- 2026-12-14 : 12 brouillons créés en prod par David (C1 `2eef19dd` … P2 `8d89ae4e`, ids dans les fichiers) ; 8 publiés
+  mis à jour (`statistiques-erreurs-3`, 8/8 relus conformes). Migration de rangement générée
+  (`20261214095614_questions_3_series_statistiques_rangement_tags.sql`) ; `migrations-rangement-tags.test.ts` vert avec
+  (640 passés), rouge sans (5 échecs). `security-auditor` : aucun finding bloquant (prod lue : 12 brouillons sans nœud
+  ni tag, aucune autre migration en attente).
