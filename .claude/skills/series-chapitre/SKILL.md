@@ -327,6 +327,8 @@ Pièges propres à ces modèles :
   `create-questions` le refuse ; greper les titres en prod dès la phase 0.
 - Le bloc solide n'a pas de tétraèdre trirectangle (`pyramide triangle` est régulière) : sommets sur les axes →
   problème sans figure, ou dans un cube.
+- Page du chapitre côté prof pour `pnpm voir` : `/dashboard/teacher/cours/<classId>/<chapterId> --compte prof --ordi`
+  (chapitre d'essai local) ; le bloc « Je vérifie… » et le tableau du prof sont en bas (Sinus et cosinus, 2026-12-14).
 - Jamais de `| head` derrière une commande d'écriture (`--publier`, même en local) : SIGPIPE peut l'arrêter au milieu ;
   rediriger dans un fichier du scratchpad.
 - Un modèle **sans programme** rangé dans la série Algorithmes (Euler à la main, « Exemple d'algorithme » du BO) est
