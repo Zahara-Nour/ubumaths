@@ -1,0 +1,466 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "3-017"
+	},
+	"title": "Tester si un nombre est solution d'une équation",
+	"description": "Calculer chaque membre pour une valeur de x (négative souvent), puis dire si elle est solution : ax + b = cx + d ; x² − bx = c − x",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut savoir si ${{t}}$ est solution de l'équation $${{a}}x{{eval:b;+}}={{c}}x{{eval:d;+}}$$\n\nValeur du membre de gauche pour $x={{t}}$ : $?$\n\nValeur du membre de droite pour $x={{t}}$ : $?$\n\n${{t}}$ est-il solution de l'équation ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "-4..4"
+				},
+				{
+					"name": "w",
+					"expression": "0|1"
+				},
+				{
+					"name": "m",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r+w*m"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(a-c)*r+b"
+				}
+			],
+			"conditions": ["a != c", "t != 0", "t != 1", "d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*t+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*t+b}}",
+							"message": "Le nombre est négatif : remplace $x$ par ce nombre entre parenthèses, avec son signe.",
+							"label": "Signe de x"
+						},
+						{
+							"answer": "{{eval:a*t-b}}",
+							"message": "Le terme sans $x$ se recopie avec son signe.",
+							"label": "Signe de la constante"
+						},
+						{
+							"answer": "{{eval:(a+b)*t}}",
+							"message": "Priorités : on multiplie d'abord, on ajoute ensuite.",
+							"label": "Priorité"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c*t+d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-c*t+d}}",
+							"message": "Le nombre est négatif : remplace $x$ par ce nombre entre parenthèses, avec son signe.",
+							"label": "Signe de x"
+						},
+						{
+							"answer": "{{eval:c*t-d}}",
+							"message": "Le terme sans $x$ se recopie avec son signe.",
+							"label": "Signe de la constante"
+						},
+						{
+							"answer": "{{eval:(c+d)*t}}",
+							"message": "Priorités : on multiplie d'abord, on ajoute ensuite.",
+							"label": "Priorité"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:w==0|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Membre de gauche : ${{a}}\\times ({{t}}){{eval:b;+}}=\\textcolor{{{color:primary.0}}}{{{eval:a*t+b}}}$.",
+					"Membre de droite : ${{c}}\\times ({{t}}){{eval:d;+}}=\\textcolor{{{color:primary.0}}}{{{eval:c*t+d}}}$.",
+					"{{if:w==0|Les deux membres sont égaux : ${{t}}$ **est** solution.|Les deux membres sont différents : ${{t}}$ **n'est pas** solution.}}"
+				]
+			},
+			"hint": "Remplace $x$ par le nombre, entre parenthèses, dans chaque membre ; calcule en respectant les priorités, puis compare."
+		},
+		{
+			"statement": "On veut savoir si ${{t}}$ est solution de l'équation $$x^2-{{b}}x={{c}}-x$$\n\nValeur du membre de gauche pour $x={{t}}$ : $?$\n\nValeur du membre de droite pour $x={{t}}$ : $?$\n\n${{t}}$ est-il solution de l'équation ?\n\n```choix\nmelanger: non\n- Oui\n- Non\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "-5..-1"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "w",
+					"expression": "0|1"
+				},
+				{
+					"name": "m",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "c",
+					"expression": "eval:t*t-b*t+t+w*m"
+				}
+			],
+			"conditions": ["c != t", "c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t*t-b*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-t*t-b*t}}",
+							"message": "Le carré d'un nombre négatif est positif : $(-3)^2 = 9$, pas $-9$.",
+							"label": "Carré négatif"
+						},
+						{
+							"answer": "{{eval:t*t+b*t}}",
+							"message": "Attention au signe : moins par moins donne plus.",
+							"label": "Signe de −bx"
+						},
+						{
+							"answer": "{{eval:2*t-b*t}}",
+							"message": "Le carré n'est pas le double : $x^2 = x \\times x$.",
+							"label": "Carré pris pour le double"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c-t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+t}}",
+							"message": "Attention au signe : retrancher un nombre négatif revient à ajouter son opposé.",
+							"label": "Signe de −x"
+						},
+						{
+							"answer": "{{eval:t-c}}",
+							"message": "Tu as inversé les deux termes : c'est le nombre moins $x$.",
+							"label": "Termes inversés"
+						},
+						{
+							"answer": "{{eval:-c-t}}",
+							"message": "Le terme sans $x$ se recopie avec son signe.",
+							"label": "Signe de la constante"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:w==0|0|1}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Membre de gauche : $({{t}})^2-{{b}}\\times ({{t}})={{eval:t*t}}{{eval:-b*t;+}}=\\textcolor{{{color:primary.0}}}{{{eval:t*t-b*t}}}$.",
+					"Membre de droite : ${{c}}-({{t}})=\\textcolor{{{color:primary.0}}}{{{eval:c-t}}}$.",
+					"{{if:w==0|Les deux membres sont égaux : ${{t}}$ **est** solution.|Les deux membres sont différents : ${{t}}$ **n'est pas** solution.}}"
+				]
+			},
+			"hint": "Remplace $x$ par le nombre, entre parenthèses, dans chaque membre ; calcule en respectant les priorités, puis compare."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste, solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"b": "5",
+				"r": "-2",
+				"w": "0",
+				"m": "1",
+				"t": "-2",
+				"d": "9"
+			},
+			"answers": ["-1", "-1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : juste, pas solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"b": "5",
+				"r": "-2",
+				"w": "1",
+				"m": "1",
+				"t": "-1",
+				"d": "9"
+			},
+			"answers": ["2", "4", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : oui au lieu de non",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"b": "5",
+				"r": "-2",
+				"w": "1",
+				"m": "1",
+				"t": "-1",
+				"d": "9"
+			},
+			"answers": ["2", "4", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v0 gauche : signe de x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"b": "5",
+				"r": "-2",
+				"w": "0",
+				"m": "1",
+				"t": "-2",
+				"d": "9"
+			},
+			"answers": ["11", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre est négatif : remplace $x$ par ce nombre entre parenthèses, avec son signe."
+			}
+		},
+		{
+			"description": "v0 gauche : signe de la constante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"b": "5",
+				"r": "-2",
+				"w": "0",
+				"m": "1",
+				"t": "-2",
+				"d": "9"
+			},
+			"answers": ["-11", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme sans $x$ se recopie avec son signe."
+			}
+		},
+		{
+			"description": "v0 gauche : priorité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"b": "5",
+				"r": "-2",
+				"w": "0",
+				"m": "1",
+				"t": "-2",
+				"d": "9"
+			},
+			"answers": ["-16", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Priorités : on multiplie d'abord, on ajoute ensuite."
+			}
+		},
+		{
+			"description": "v0 droite : signe de x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"b": "5",
+				"r": "-2",
+				"w": "0",
+				"m": "1",
+				"t": "-2",
+				"d": "9"
+			},
+			"answers": ["-1", "19", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre est négatif : remplace $x$ par ce nombre entre parenthèses, avec son signe."
+			}
+		},
+		{
+			"description": "v0 droite : signe de la constante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"b": "5",
+				"r": "-2",
+				"w": "0",
+				"m": "1",
+				"t": "-2",
+				"d": "9"
+			},
+			"answers": ["-1", "-19", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme sans $x$ se recopie avec son signe."
+			}
+		},
+		{
+			"description": "v0 droite : priorité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"b": "5",
+				"r": "-2",
+				"w": "0",
+				"m": "1",
+				"t": "-2",
+				"d": "9"
+			},
+			"answers": ["-1", "-28", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Priorités : on multiplie d'abord, on ajoute ensuite."
+			}
+		},
+		{
+			"description": "v1 : juste, solution",
+			"variationIndex": 1,
+			"variables": {
+				"t": "-3",
+				"b": "4",
+				"w": "0",
+				"m": "1",
+				"c": "18"
+			},
+			"answers": ["21", "21", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 gauche : carré négatif",
+			"variationIndex": 1,
+			"variables": {
+				"t": "-3",
+				"b": "4",
+				"w": "0",
+				"m": "1",
+				"c": "18"
+			},
+			"answers": ["3", "21", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif : $\\left( -3 \\right)^2 = 9$, pas $-9$."
+			}
+		},
+		{
+			"description": "v1 gauche : signe de −bx",
+			"variationIndex": 1,
+			"variables": {
+				"t": "-3",
+				"b": "4",
+				"w": "0",
+				"m": "1",
+				"c": "18"
+			},
+			"answers": ["-3", "21", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : moins par moins donne plus."
+			}
+		},
+		{
+			"description": "v1 gauche : double",
+			"variationIndex": 1,
+			"variables": {
+				"t": "-3",
+				"b": "4",
+				"w": "0",
+				"m": "1",
+				"c": "18"
+			},
+			"answers": ["6", "21", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré n'est pas le double : $x^2 = x \\times x$."
+			}
+		},
+		{
+			"description": "v1 droite : signe de −x",
+			"variationIndex": 1,
+			"variables": {
+				"t": "-3",
+				"b": "4",
+				"w": "0",
+				"m": "1",
+				"c": "18"
+			},
+			"answers": ["21", "15", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : retrancher un nombre négatif revient à ajouter son opposé."
+			}
+		},
+		{
+			"description": "v1 droite : termes inversés",
+			"variationIndex": 1,
+			"variables": {
+				"t": "-3",
+				"b": "4",
+				"w": "0",
+				"m": "1",
+				"c": "18"
+			},
+			"answers": ["21", "-21", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les deux termes : c'est le nombre moins $x$."
+			}
+		},
+		{
+			"description": "v1 droite : signe de la constante",
+			"variationIndex": 1,
+			"variables": {
+				"t": "-3",
+				"b": "4",
+				"w": "0",
+				"m": "1",
+				"c": "18"
+			},
+			"answers": ["21", "-15", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme sans $x$ se recopie avec son signe."
+			}
+		}
+	]
+}

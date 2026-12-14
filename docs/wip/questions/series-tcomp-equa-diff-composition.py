@@ -77,8 +77,8 @@ S = [
  dict(p=P2, g=None, r='Équations différentielles', t='Bilan',
   m=[('399689df', 1), ('efb12f4b', 1), ('968f4295', 1, [0, 1, 2, 4]), ('c79a1c43', 1), ('32bb4b83', 1),
      ('2a1413ff', 1, [0, 1, 2, 3]), ('16974687', 1), ('624bf511', 1)],
-  ecrire=['W7', 'W9', 'W11', 'W12', 'W13', 'W14'],
-  note="14 questions : un exemplaire de chaque modèle évaluable de la partie. Ni carte, ni démonstration (3885e298), ni programme (848e62ff, 5dfda1d8) ; W13 (Euler à la main, sans programme) y est."),
+  ecrire=['W7', 'W9', 'W11', 'W12', 'W14'],
+  note="13 questions : un exemplaire de chaque modèle évaluable de la partie. Ni carte, ni démonstration (3885e298), ni programme (848e62ff, 5dfda1d8) ; W13 (Euler à la main) retiré au fichier des séries : il est dans la série Algorithmes, que creer-series-chapitre refuse dans un bilan."),
 ]
 
 # Préparation (section « Préparation » ; niveauxPreparation : ["1_SPE"]) : modèles publiés de 1re spé.

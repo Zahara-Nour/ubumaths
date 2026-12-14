@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit, PR #4084._
+_Mis à jour le 2026-12-14, après #4084._
 
-- **État** : phase 0 validée ; lot écrit (14 neufs, 5 publiés complétés), PR #4084 ouverte · **Prochaine action** :
-  #4084 mergée → worktree `series-3e-equations-rangement` sur `origin/main`, création des brouillons et mise à jour
-  des publiés par David, puis migration de rangement · **En attente de David** : rien avant le merge · **Pièges en
-  cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-3e-equations` (`feat/series-3e-equations`).
+- **État** : lot mergé (#4084) ; worktree de rangement ouvert · **Prochaine action** : une fois les brouillons créés,
+  migration de rangement (`migration-rangement.ts`), test rouge sans elle, `security-auditor`, PR · **En attente de
+  David** : (1) `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-equations-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-equations-rangement/scripts/questions/3-series-equations --publier` ;
+  (2) depuis le dépôt principal à jour : `pnpm tsx scripts/update-published-questions.ts --lot equations-erreurs-3
+--publier` · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-3e-equations-rangement`
+  (`feat/series-3e-equations-rangement`).
 
 ---
 
@@ -203,4 +205,6 @@ Une erreur qui peut valoir la bonne réponse pour un tirage est écartée par un
   manquantes relevées ; page unique publiée.
 - 2026-12-14 : découpage et composition validés (« oui », cinq recommandations) ; phase 0 du lot proposée.
 - 2026-12-14 : phase 0 du lot validée (« oui »). Lot écrit (14 neufs ; 5 publiés complétés par un agent), essai
-  local, PR #4084 ouverte.
+  local, PR #4084 ouverte. Premier `pr:merger` arrêté par un conflit avec `main` (liste des lots) : résolu, relancé.
+- 2026-12-14 : #4084 mergée. Worktree de rangement ouvert sur `origin/main`. Création des brouillons et mise à jour
+  des publiés demandées à David.

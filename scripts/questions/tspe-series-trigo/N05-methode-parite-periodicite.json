@@ -1,0 +1,230 @@
+{
+	"id": "9b071956-f47a-4c5d-935a-8224ecf40b18",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > parité et périodicité",
+		"point": "TSPE-598"
+	},
+	"title": "Méthode : parité ou périodicité, quelle démarche ?",
+	"description": "Choisir la démarche : paire, impaire, T-périodique, intervalle d'étude d'une fonction paire et 2π-périodique (pièges : une valeur, f(0) = 0, T ajouté à la valeur)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour montrer qu'une fonction $f$ définie sur $\\mathbb{R}$ est **paire**, on…\n\n```choix\n- calcule $f\\left(-x\\right)$ et on trouve $f(x)$ pour tout réel $x$.\n- calcule $f\\left(-x\\right)$ et on trouve $-f(x)$ pour tout réel $x$.\n- vérifie que $f\\left(-1\\right)=f(1)$.\n- calcule $f\\left(x+2\\pi\\right)$ et on trouve $f(x)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est paire quand $f\\left(-x\\right)=f(x)$ pour **tout** réel $x$ : on calcule $f\\left(-x\\right)$ en général.",
+					"$f\\left(-x\\right)=-f(x)$ dit que $f$ est impaire ; une seule valeur ne prouve rien ; $f\\left(x+2\\pi\\right)$ concerne la période."
+				]
+			},
+			"hint": "Paire, impaire : on compare $f\\left(-x\\right)$ à $f(x)$ ; périodique : $f\\left(x+T\\right)$."
+		},
+		{
+			"statement": "Pour montrer qu'une fonction $f$ définie sur $\\mathbb{R}$ est **impaire**, on…\n\n```choix\n- calcule $f\\left(-x\\right)$ et on trouve $-f(x)$ pour tout réel $x$.\n- calcule $f\\left(-x\\right)$ et on trouve $f(x)$ pour tout réel $x$.\n- vérifie que $f\\left(0\\right)=0$.\n- vérifie que la courbe passe par l'origine.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est impaire quand $f\\left(-x\\right)=-f(x)$ pour **tout** réel $x$.",
+					"$f\\left(0\\right)=0$ est une conséquence, pas une preuve : $x\\mapsto x^{2}$ vérifie $f\\left(0\\right)=0$ et n'est pas impaire."
+				]
+			},
+			"hint": "Paire, impaire : on compare $f\\left(-x\\right)$ à $f(x)$ ; périodique : $f\\left(x+T\\right)$."
+		},
+		{
+			"statement": "Pour montrer qu'une fonction $f$ définie sur $\\mathbb{R}$ est **périodique de période $T$**, on…\n\n```choix\n- calcule $f\\left(x+T\\right)$ et on trouve $f(x)$ pour tout réel $x$.\n- calcule $f\\left(-x\\right)$ et on trouve $f(x)$ pour tout réel $x$.\n- calcule $f\\left(T\\right)$ et on trouve $f\\left(0\\right)$.\n- calcule $f(x)+T$ et on trouve $f(x)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est $T$-périodique quand $f\\left(x+T\\right)=f(x)$ pour **tout** réel $x$ : on ajoute $T$ à la variable, pas à la valeur.",
+					"$f\\left(-x\\right)$ concerne la parité ; une seule valeur ne suffit pas."
+				]
+			},
+			"hint": "Paire, impaire : on compare $f\\left(-x\\right)$ à $f(x)$ ; périodique : $f\\left(x+T\\right)$."
+		},
+		{
+			"statement": "Une fonction $f$ est **paire** et **$2\\pi$-périodique**. Pour connaître toute sa courbe, il suffit de l'étudier sur…\n\n```choix\n- $\\left[0\\,;\\,\\pi\\right]$, puis de compléter par symétrie et par translation.\n- $\\left[0\\,;\\,2\\pi\\right]$ seulement, sans utiliser la parité.\n- $\\left[0\\,;\\,\\dfrac{\\pi}{2}\\right]$.\n- $\\left[-\\pi\\,;\\,0\\right]$, puis de compléter par translation seule.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La périodicité ramène à un intervalle de longueur $2\\pi$, par exemple $\\left[-\\pi\\,;\\,\\pi\\right]$ ; la parité ramène à sa moitié $\\left[0\\,;\\,\\pi\\right]$.",
+					"$\\left[0\\,;\\,2\\pi\\right]$ ne profite pas de la parité ; $\\left[0\\,;\\,\\dfrac{\\pi}{2}\\right]$ est trop court ; sur $\\left[-\\pi\\,;\\,0\\right]$, la translation seule ne donne pas $\\left[0\\,;\\,\\pi\\right]$."
+				]
+			},
+			"hint": "Paire, impaire : on compare $f\\left(-x\\right)$ à $f(x)$ ; périodique : $f\\left(x+T\\right)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "f(−x) = f(x)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −f(x)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une valeur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : période",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "f(−x) = −f(x)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(x)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(0) = 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : origine",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "f(x + T) = f(x)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : parité",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une valeur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : T ajouté à la valeur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "[0 ; π]",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : [0 ; 2π]",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : [0 ; π/2]",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : translation seule",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

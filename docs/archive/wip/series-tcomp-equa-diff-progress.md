@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4076._
+_Mis à jour le 2026-12-14, après #4079 — chantier clos._
 
-- **État** : 14 brouillons en prod, rangés (migration `20261214172405` appliquée, nœud et point vérifiés) ·
-  **Prochaine action** : après la publication, worktree neuf `../ubumaths-wt-series-tcomp-equa-diff-fichier`, lancer
-  `docs/wip/questions/series-tcomp-equa-diff-fichier.py` (22 séries), simulation, essai local, `--publier` par David ·
-  **En attente de David** : `update-published-questions --lot equa-diff-erreurs-tcomp --publier` (depuis le dépôt
-  principal), relecture des 14 dans `/dev/modeles?noeud=T_COMP&statut=draft`, puis `publier-lot --publier` ·
-  **Pièges en cours** : modèle de chapitre sans chapitre de classe lié · **Worktree / branche** : aucun (retiré au
-  merge).
+- **État** : 22 séries écrites en prod et rattachées au modèle de chapitre (21 du bloc avec type, notion et partie,
+  1 Préparation), fichier `scripts/series/chapitres/T_COMP-equa-diff.json` sur `main` (#4079) ; 14 modèles neufs
+  publiés, erreurs prévues ajoutées à 15 publiés ; ch. 8 coché dans `terminale-comp-progress.md` · **Prochaine
+  action** : aucune · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre sans chapitre de
+  classe lié (0 publication) · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -48,7 +46,7 @@ prod : à écrire (W14).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
 
-Données : [`questions/series-tcomp-equa-diff-composition.py`](questions/series-tcomp-equa-diff-composition.py).
+Données : [`questions/series-tcomp-equa-diff-composition.py`](../../wip/questions/series-tcomp-equa-diff-composition.py).
 Page à cocher, une fiche par modèle publié retenu, dans l'ordre des séries :
 https://claude.ai/artifact/4XiyYzUfb7R7EFKERykiho (capacité `db`).
 
@@ -164,3 +162,7 @@ sinon il en reste moins, et le journal dit pourquoi.
 - 2026-12-14 : phase 0 du lot validée ; worktree, lot confié à trois agents (neufs, erreurs p1, erreurs p2).
 - 2026-12-14 : lot écrit, specs vertes, essai local ; brouillons en prod demandés à David.
 - 2026-12-14 : #4076 mergée ; `db:migrate` lancé par David, 14 brouillons rangés (vérifié en prod).
+- 2026-12-14 : erreurs des 15 publiés écrites (David) ; relecture validée, 14 publiés (David) ; fichier des séries :
+  W13 retiré du bilan (refusé : série Algorithmes), partie dans le titre du problème (titre pris par les suites) ;
+  simulation et essai local verts, page du prof vue ; `--publier` (David), 22 séries vérifiées en prod ; #4079
+  mergée (CI : shard client 2/2 relancé deux fois, `wrapDynamicImport`) ; chapitre coché, deux pièges au skill.

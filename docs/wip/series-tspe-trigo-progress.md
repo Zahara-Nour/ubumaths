@@ -2,11 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, après #4083._
 
-- **État** : découpage et composition validés (« oui ») ; phase 0 du lot proposée · **Prochaine action** : la
-  réponse de David, puis worktree `../ubumaths-wt-series-tspe-trigo` et générateur du lot · **En attente de David** :
-  la phase 0 ci-dessous · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : lot mergé (#4083) ; 14 brouillons en prod ; erreurs prévues des 20 publiés écrites en prod ; migration
+  de rangement seule en attente · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod, puis
+  relecture des brouillons ; après leur publication, fichier des séries (worktree `series-tspe-trigo-fichier`,
+  générateur `docs/wip/questions/series-tspe-trigo-fichier.py`) · **En attente de David** : `pnpm db:migrate`,
+  relecture de `/dev/modeles?noeud=T_SPE&statut=draft` · **Pièges en cours** : aucun · **Worktree / branche** :
+  aucun (retirés par le merge).
 
 ---
 
@@ -111,3 +114,44 @@ tirage) garde l'avertissement, avec sa raison ici.
 
 Ensuite : brouillons créés en prod par David (`create-questions --publier`, chemin absolu du worktree), migration de
 rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&statut=draft`, publication par David.
+
+## Lot écrit (2026-12-14)
+
+- Phase 0 validée par David (« oui »). Worktree `../ubumaths-wt-series-tspe-trigo`, branche `feat/series-tspe-trigo`.
+- Générateur `docs/wip/questions/series-tspe-trigo.py` → `scripts/questions/tspe-series-trigo/` (14 neufs).
+  `question:specs` 14/14 en code 0, specs vertes, tous les tirages réussis. `create-questions` en simulation contre
+  la prod : 14 à créer, 0 déjà en base. Essai en base locale (copie dans le scratchpad) : 14 créés ; aperçus admin
+  (`pnpm voir --compte admin --chrome`) de N1 (verso retourné : texte et courbes), N12, N13, N14 : 0 erreur de console.
+- **Écarts à la phase 0** : aucun sur le fond. N14 a cinq cases (période, maximum, instant du maximum, t₁, t₂) ;
+  t₁ et t₂ ont 2 erreurs chacune (cos = 1/2 au lieu de −1/2 ; quart de période ou instant du maximum). N13 : case
+  1 à forme produit exigée (`requiredForm: 'product'`, forme développée refusée en `bad_form`).
+- **Erreurs prévues des publiés** (deux agents, générateurs `-erreurs-a.py` et `-erreurs-b.py` →
+  `scripts/questions/tspe-series-trigo-erreurs/`, instantané `tspe-series-trigo-publies/`) : **204 erreurs sur 20
+  modèles** (63 partie 1, 141 partie 2 et Préparation), une spec chacune ; `question:specs` code 0 sur les 20 ;
+  tirages parcourus par énumération (267 + 235) : aucune erreur égale à la bonne réponse. Contrôle par script (refait
+  par moi) : seuls `expectedErrors` et des specs en fin de `testSpecs` changent. Plus aucun avertissement « aucune
+  erreur prévue ». Cases à moins de 3 erreurs (raisons dans l'en-tête des générateurs) : `5a89b292` v3, `679a2e3e`
+  v3, `aad6c700` v4, `cac2d6ed` v1, cases à valeurs fixes (`99c772c0`, `afd9b3ff` v4–v5, `fece187e` v3, `42f091c1` v3).
+- Lot `trigo-erreurs-tspe` de `update-published-questions.ts`, simulation : 20 cibles, 204 preuves rouges sur le
+  contenu actuel, specs vertes sur le nouveau, aucun arrêt.
+- **Hors lot, à signaler** : `679a2e3e` (1re spé, déjà publié) a deux erreurs prévues anciennes qui égalent la bonne
+  réponse sur certains tirages (v4 « sinus / cosinus à la place » pour m = ±3 ou ±9 ; v5 « signe », −0 = 0). Le
+  juge les ignore alors ; non corrigé ici.
+
+## Brouillons en prod, migration, PR (2026-12-14)
+
+- David a créé les 14 brouillons en prod (`create-questions --publier`) : 14 créés, 0 mis à jour. Ids commités.
+- `migration-rangement.ts` : 14 « rangé », aucun refus → `20261214192740_questions_tspe_series_trigo_rangement_tags.sql`.
+  Test `migrations-rangement-tags.test.ts` rouge sans elle (4 échecs, corps remplacé par `select 1`), vert avec (688
+  passés). Question d'accès : personne ne lit rien de neuf (brouillons). `security-auditor` : aucun finding bloquant
+  (corps identique à la sœur des Équations de l'espace hors données ; prod lue : 14 brouillons `T_SPE` sans nœud ni tag).
+- Générateur du fichier des séries préparé : `docs/wip/questions/series-tspe-trigo-fichier.py` →
+  `scripts/series/chapitres/T_SPE-trigo.json` (19 séries, 134 questions). Simulation contre la prod après la
+  publication des brouillons (le script refuse un modèle non publié).
+- `update-published-questions --lot trigo-erreurs-tspe --publier` par David : 20 cibles, 20 modifiées, relues
+  conformes.
+- PR #4083 : conflit avec `main` dans `update-published-questions.ts` (lot `pourcentages-erreurs-6` d'une autre
+  session), résolu en gardant les deux lots, simulation refaite ; CI verte ; `pr:merger` arrêté par le diff > 20 000
+  lignes (HTTP 406), contrôles lus (aucun non-`pass` hors « skipping »), `check:migrations --pr` vert,
+  `gh pr merge --merge` : MERGED ; worktree et branche retirés.
+- Prod (lecture) : dernière migration jouée `20261214191514` ; la nôtre seule en attente.
