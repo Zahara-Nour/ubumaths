@@ -7,11 +7,9 @@ _Mis à jour le 2026-12-14, après #4092._
 - **État** : PR A (#4081) et PR B (#4092, `pnpm doc:captures`) mergées ; « En clair » du carnet
   validé par David, avec 2 captures (prof, élève). · **Prochaine action** : lots d'écriture, prof
   d'abord (classes, évaluations, cahier, cours, fiches) : « En clair » confronté au code + captures
-  (`docs/pratiques/captures-de-la-doc.md`). · **En attente de David** : accord pour supprimer
-  `docs/systeme/images/essai-zone.webp` (image d'essai non suivie) puis retirer le worktree
-  `ubumaths-wt-doc-en-clair-captures` et sa branche. · **Pièges** : la base locale a des classes aux
+  (`docs/pratiques/captures-de-la-doc.md`). · **En attente de David** : rien. · **Pièges** : la base locale a des classes aux
   noms non fictifs → ne photographier que « Seconde Locale », regarder chaque image ; pages du
-  parent plus tard. · **Worktree / branche** : `ubumaths-wt-doc-en-clair-captures` (à retirer).
+  parent plus tard. · **Worktree / branche** : aucun (captures : retiré après #4092).
 
 ## Demande de David (2026-12-14)
 
