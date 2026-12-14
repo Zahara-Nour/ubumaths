@@ -2,15 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4067._
+_Mis à jour le 2026-12-14, après #4071 — chantier clos._
 
-- **État** : PR #4067 mergée ; migrations en prod (passées par une autre session) ; 18 brouillons rangés sous leur
-  nœud et leur point (vérifié) ; erreurs prévues des 9 modèles publiés ; `publier-lot` simulé : 18 passent
-  · **Prochaine action** : publication par David, puis essai local du fichier des séries et
-  `creer-series-chapitre --publier` · **En attente de David** : relecture des 18 brouillons dans
-  `/dev/modeles?noeud=6&statut=draft` (le 19e, `3a7a5711` « Trouver la largeur d'un rectangle. », n'est pas de ce
-  chantier), puis `publier-lot --dir scripts/questions/6e-series-proportionnalite --publier` · **Pièges en cours** :
-  0 chapitre de classe lié · **Worktree / branche** : aucun.
+- **État** : clos. 19 séries en prod, rattachées au modèle de chapitre (`6-proportionnalite.json`, #4071) ; 18 modèles
+  neufs publiés et rangés (#4067) ; erreurs prévues de 9 modèles publiés · **Prochaine action** : aucune (ch. 8 :
+  `/series-chapitre 6`) · **En attente de David** : rien · **Pièges en cours** : 0 chapitre de classe lié, les
+  séries n'arriveront en classe qu'au premier lien · **Worktree / branche** : aucun.
 
 ---
 
@@ -261,6 +258,16 @@ modèles — « 11 modèles » dans la phase 0 était une erreur de compte, la l
 - `db:migrate` de David : « à jour », une autre session les avait passées. Rangement vérifié en prod : 18 brouillons,
   nœuds et points attendus (6-189 à 6-193, 6-211).
 - `publier-lot` simulé contre la prod : 18 brouillons passent le contrôle. Relecture demandée.
+
+## Clôture (2026-12-14)
+
+- `publier-lot --publier` (David) : 18/18 publiés.
+- Essai local du fichier : 19 séries écrites, relance sans écriture ; page prof vue (`pnpm voir --ordi`) : Préparation,
+  3 parties, bilans en fin de partie, tableau du prof, 0 erreur de console.
+- `creer-series-chapitre --publier` (David) : 19 enregistrées, 19 rattachées, 0 publication (aucun chapitre lié).
+  Vérifié en prod : 19 rattachements, 1 Préparation dans sa section, aucune série sans notion ni partie.
+- #4071 (ids du fichier) mergée. Journal d'année : ch. 7 coché, ligne « Préparations à revoir » remplie ; rien à
+  compléter dans les préparations de 3e et 2de.
 
 ## Journal
 
