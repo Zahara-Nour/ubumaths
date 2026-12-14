@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, fichier des séries prêt._
+_Mis à jour le 2026-12-14, après #4078._
 
-- **État** : 14 modèles publiés ; fichier des séries écrit (20 séries, 113 questions), simulation prod verte, essai local
-  vert · **Prochaine action** : après l'écriture par David, vérifier en prod (20 séries rattachées), commiter les ids,
-  PR, merge ; puis finir (journal d'année, Préparations des niveaux suivants, versement) · **En attente de David** :
-  `creer-series-chapitre --publier` sur le fichier du worktree (commande dans le dernier message) · **Pièges en cours** :
-  modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
-  `../ubumaths-wt-series-seconde-equations-fichier`, `feat/series-seconde-equations-fichier`.
+- **État** : 20 séries en prod, rattachées au modèle de chapitre (0 chapitre lié) ; journal d'année coché ·
+  **Prochaine action** : selon la réponse de David, compléter la Préparation « produit nul et x² = a » du Second degré
+  de 1re spé (C5 `0d18da49`, C6 `3cf9da89` en tête), puis archiver ce journal · **En attente de David** : oui ou non à
+  cet ajout · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun.
 
 ---
 
@@ -180,3 +178,7 @@ pnpm tsx scripts/update-published-questions.ts --lot series-2de-equations --publ
   (modèle de chapitre local, chapitre d'essai dans « Seconde Locale », 14 neufs publiés en local) : 20 enregistrées,
   rattachées, publiées ; relance : 0 écriture ; page prof (`pnpm voir --ordi`) : Préparation dans sa section, deux
   parties, groupes, bilans, rien en « Non classé », 0 erreur de console.
+- 2026-12-14 : `creer-series-chapitre --publier` par David : 20 enregistrées, 20 rattachées, 0 publication (0 chapitre
+  lié). Vérifié en prod : 20 rattachées au modèle, aucune sans notion ni partie, 1 en section Préparation. #4078 mergée
+  (fichier avec ses ids, générateur ; un job de CI annulé, relancé). Préparations des niveaux suivants relues : la ligne
+  « 1 · Second degré » de 1re spé (produit nul et x² = a, sans Cours de 2de) est comblée par C5 et C6 ; proposé à David.
