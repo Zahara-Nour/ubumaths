@@ -37,7 +37,7 @@
  *          logarithme-erreurs-tspe, series-2de-information, division-erreurs-6,
  *          ajustement-erreurs-tcomp, series-2de-vecteurs, fractions-erreurs-6,
  *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3, angles-erreurs-6,
- *          binomiale-erreurs-tspe, series-2de-equations
+ *          binomiale-erreurs-tspe, series-2de-equations, proportionnalite-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -331,6 +331,20 @@ const FRACTIONS_ERREURS_6: readonly string[] = [
 	'dd7db98e-2c46-4b1f-9501-edfa5b161ac1', // CM2 « Déterminer la forme décimale d'une fraction »,
 	'de02429a-2035-472f-bf29-5c80c431af90', // CM2 « Repérer un point par une fraction »,
 	'eae76a51-a027-46c8-825e-bd8d5d897025' // 6 « Mettre deux fractions au même dénominateur »
+];
+
+/** Chantier `series-6e-proportionnalite` : erreurs prévues ajoutées aux modèles publiés repris dans les
+ *  séries du chapitre « la proportionnalité » (6e) ; rien d'autre ne change */
+const PROPORTIONNALITE_ERREURS_6: readonly string[] = [
+	'1dd68bdd-2c62-4dd5-8908-b82b6a013a7d', // CM1 « Résoudre un problème de proportionnalité »
+	'3838457d-87ce-4b1e-a19e-a59ad2cd0c98', // 6 « Représenter une situation de proportionnalité par un tableau »
+	'4b080eed-cd49-4e7a-a017-532153d25e66', // 6 « Calculer une quatrième proportionnelle »
+	'52bf3fb9-a815-4a94-9425-f524278fbbc1', // 6 « Calculer la longueur réelle »
+	'5343077e-3b0a-4bbe-980a-e584b216d45e', // CM2 « Problèmes de proportionnalité (linéarité) »
+	'5e4e5e9d-68df-43b4-ac6f-08c4ffd37325', // 6 « Calculer la longueur sur une carte »
+	'7981dab0-c1f9-4e87-961f-91be61e698dc', // 6 « Repérer double, moitié, quadruple, quart et tiers »
+	'd960edfb-120f-44ba-a118-cfbcd629caf3', // 6 « Comprendre « prix au kilo » et « par minute » »
+	'e0ccaf84-14b4-4422-8dc0-f5da48c87c42' // 6 « Résoudre un petit exercice de proportionnalité »
 ];
 
 const ANGLES_ERREURS_6: readonly string[] = [
@@ -783,6 +797,10 @@ const LOTS: Record<string, Lot> = {
 	'angles-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-angles-erreurs',
 		cibles: ANGLES_ERREURS_6
+	},
+	'proportionnalite-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-proportionnalite-erreurs',
+		cibles: PROPORTIONNALITE_ERREURS_6
 	},
 	'series-2de-arithmetique': {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',

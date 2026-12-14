@@ -1,0 +1,108 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité > caractérisation",
+		"point": "6-190"
+	},
+	"title": "Méthode : savoir si un tableau est un tableau de proportionnalité",
+	"description": "Choix de la démarche : vérifier que le même nombre multiplie toutes les colonnes (pièges : ça augmente, écarts égaux, une seule colonne)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici un tableau.\n\n| Masse (kg) | ${{a}}$ | ${{b}}$ | ${{c}}$ |\n|---|---|---|---|\n| Prix (€) | ${{eval:a*k}}$ | ${{eval:b*k}}$ | ${{eval:c*k+1}}$ |\n\nPour savoir si c'est un tableau de proportionnalité, que faut-il faire ?\n\n```choix\n- Chercher par quel nombre on multiplie chaque masse pour obtenir le prix du dessous, et vérifier que c'est toujours le même\n- Vérifier que les prix augmentent quand la masse augmente\n- Vérifier que les écarts entre les prix sont égaux\n- Regarder seulement la première colonne\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "4..5"
+				},
+				{
+					"name": "c",
+					"expression": "7..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un tableau est de proportionnalité si on passe de chaque nombre du haut à celui du dessous en multipliant **toujours par le même nombre** : il faut regarder **toutes** les colonnes.",
+					"Ici, ${{a}} \\times {{k}} = {{eval:a*k}}$ et ${{b}} \\times {{k}} = {{eval:b*k}}$, mais ${{c}} \\times {{k}} = {{eval:c*k}}$, pas ${{eval:c*k+1}}$ : ce n'est $\\textcolor{{{color:primary.0}}}{\\text{pas}}$ un tableau de proportionnalité.",
+					"Des prix qui augmentent ne suffisent pas ; les écarts égaux non plus."
+				]
+			},
+			"hint": "Que veut dire « proportionnel » : multiplier ou ajouter ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "le même nombre partout",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5",
+				"c": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ça augmente",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5",
+				"c": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : écarts égaux",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5",
+				"c": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une seule colonne",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5",
+				"c": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

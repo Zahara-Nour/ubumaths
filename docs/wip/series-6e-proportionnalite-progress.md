@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phases 0 proposées._
+_Mis à jour le 2026-12-14, lot écrit._
 
-- **État** : composition validée par David ; phases 0 du lot (18 modèles neufs) et des erreurs prévues (11 modèles,
-  16 variations) proposées · **Prochaine action** : écrire le lot dans le worktree `../ubumaths-wt-series-6e-proportionnalite`
-  (branche `feat/series-6e-proportionnalite`) une fois les phases 0 validées · **En attente de David** : la question
-  des phases 0 · **Pièges en cours** : 0 chapitre de classe lié ; 4b080eed et e0ccaf84 n'ont aucune variable
-  déclarée (le générateur tire a, b, c de 2 à 9) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phases 0 validées ; lot écrit (18 modèles neufs) et erreurs prévues (9 modèles publiés, 16 variations,
+  48 erreurs), specs vertes, essai local ; branche poussée · **Prochaine action** : après les deux écritures de David,
+  vérifier en prod, migration de rangement, fichier des séries, PR · **En attente de David** :
+  `create-questions --publier` et `update-published-questions --lot proportionnalite-erreurs-6 --publier` (prod) ·
+  **Pièges en cours** : 0 chapitre de classe lié ; 4b080eed et e0ccaf84 sans variable déclarée (tirées par défaut) ·
+  **Worktree / branche** : `../ubumaths-wt-series-6e-proportionnalite`, `feat/series-6e-proportionnalite`.
 
 ---
 
@@ -43,7 +44,7 @@ Méthode**.
 
 **Erreurs prévues** (`question:specs --file` sur l'export) : cases retenues sans erreur prévue → 3838457d v1, v2 ;
 4b080eed v1, v3 ; 7981dab0 v2 ; d960edfb v2, v3 ; e0ccaf84 v2, v6 ; 52bf3fb9 v1, v5 ; 5e4e5e9d v1, v5 ; 5343077e
-v1, v3 ; 1dd68bdd v2 (variations depuis 1 ; 11 modèles, 16 variations). Les variations retenues ont été choisies,
+v1, v3 ; 1dd68bdd v2 (variations depuis 1 ; 9 modèles, 16 variations). Les variations retenues ont été choisies,
 à intérêt égal, parmi celles qui ont déjà leurs erreurs (e0ccaf84 v7).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
@@ -177,7 +178,7 @@ M3, M4 ; partie 3 → C12, M5, M6.
 
 ## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-14)
 
-11 modèles repris, **16 variations** retenues sans erreur prévue (variations depuis 1). Chaque erreur a son message au
+9 modèles repris, **16 variations** retenues sans erreur prévue (variations depuis 1). Chaque erreur a son message au
 tutoiement et sa spec `incorrect` ; une erreur qui tombe sur la bonne réponse d'un tirage est ignorée par le juge
 (parcourue par script sur les tirages). Ensuite : export, `update-published-questions.ts` en simulation, lancé par
 David. 4b080eed et e0ccaf84 n'ont aucune variable déclarée : a, b, c tirés de 2 à 9 par défaut ; je ne les déclare
@@ -209,9 +210,35 @@ pas (le modèle tire déjà ce qu'il faut).
 
 ### Question posée à David
 
-Les deux phases 0 (18 modèles neufs ; erreurs prévues de 16 variations de 11 modèles) : oui ? Recommandation : oui.
+Les deux phases 0 (18 modèles neufs ; erreurs prévues de 16 variations de 9 modèles) : oui ? Recommandation : oui.
+
+### Réponse de David (2026-12-14)
+
+« oui » : les deux phases 0 validées telles quelles (18 modèles neufs ; erreurs prévues de 16 variations de 9
+modèles — « 11 modèles » dans la phase 0 était une erreur de compte, la liste en a 9).
+
+## Lot des modèles : écriture (2026-12-14)
+
+- Worktree `../ubumaths-wt-series-6e-proportionnalite`, branche `feat/series-6e-proportionnalite`. Générateur
+  `docs/wip/questions/series-6e-proportionnalite.py` → `scripts/questions/6e-series-proportionnalite/` : **18**
+  modèles, `grades: ['6']`, brouillons, rangés sous « caractérisation », « triple et tiers », « Situations de
+  proportionnalité », « Échelle d'une carte ».
+- Vérifié : `question:specs` 18/18 importables, specs vertes, sans avertissement ; simulation contre la prod : 18 à
+  créer, 0 déjà en base ; créés en base locale (copie dans le scratchpad) ; aperçu admin (`pnpm voir --compte admin
+--chrome --port 5177`) de C1, C7, C11 (échelle graphique), M1 (tableau), M3 : 0 erreur de console.
+- Ordre affiché des étapes de M4 (`ranger-attendus.ts`) : `['2', '0', '1']`.
+
+## Erreurs prévues des modèles publiés : écriture (2026-12-14)
+
+- Générateur `docs/wip/questions/series-6e-proportionnalite-erreurs.py`, instantané
+  `scripts/questions/6e-series-proportionnalite-publies/` → `scripts/questions/6e-series-proportionnalite-erreurs/`
+  (9 modèles, 19 cases, **48** erreurs prévues, 50 specs `incorrect` avec message), lot `proportionnalite-erreurs-6`.
+- Vérifié : `question:specs` 9/9 vertes ; plus d'avertissement sur les variations retenues (ceux qui restent visent
+  des variations hors séries) ; seuls `expectedErrors` et `testSpecs` changent (contrôle par script) ; simulation :
+  9 cibles, specs neuves rouges sur la prod, vertes sur le fichier.
 
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 6 points, 17 modèles de 6e et 4 de CM exportés et lus ; composition et page publiées.
 - 2026-12-14 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
+- 2026-12-14 : phases 0 validées ; lot écrit (18 modèles) et erreurs prévues (48), specs vertes, essai local.

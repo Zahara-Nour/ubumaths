@@ -1,0 +1,91 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Échelle d'une carte",
+		"point": "6-193"
+	},
+	"title": "Méthode : écrire les longueurs dans la même unité avec une échelle",
+	"description": "Choix de la démarche : convertir d'abord dans la même unité (nombres tirés ; pièges : diviser, multiplier, impossible)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur une carte, $1~\\unit{cm}$ représente ${{N}}~\\unit{km}$. Pour trouver quelle longueur sur la carte représente ${{eval:500*L}}~\\unit{m}$, que faut-il faire d'abord ?\n\n```choix\n- Écrire ${{eval:500*L}}~\\unit{m}$ en kilomètres\n- Diviser ${{eval:500*L}}$ par ${{N}}$\n- Multiplier ${{eval:500*L}}$ par ${{N}}$\n- Rien : c'est impossible, les unités sont différentes\n```",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "2..5"
+				},
+				{
+					"name": "L",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'échelle est en **kilomètres**, la longueur en **mètres** : on écrit d'abord les deux dans $\\textcolor{{{color:primary.0}}}{\\text{la même unité}}$, ${{eval:500*L}}~\\text{m} = {{eval:L/2;d}}~\\text{km}$.",
+					"Ensuite seulement on divise par ${{N}}$. Diviser ${{eval:500*L}}$ par ${{N}}$ mélangerait les mètres et les kilomètres."
+				]
+			},
+			"hint": "Les deux longueurs sont-elles dans la même unité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "convertir d'abord",
+			"variationIndex": 0,
+			"variables": {
+				"N": "2",
+				"L": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser",
+			"variationIndex": 0,
+			"variables": {
+				"N": "2",
+				"L": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 0,
+			"variables": {
+				"N": "2",
+				"L": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {
+				"N": "2",
+				"L": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

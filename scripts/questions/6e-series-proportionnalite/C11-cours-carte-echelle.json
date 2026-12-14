@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Échelle d'une carte",
+		"point": "6-193"
+	},
+	"title": "Cours : l'échelle d'un plan ou d'une carte",
+	"description": "Carte de cours : « 1 cm représente 500 m », longueurs proportionnelles, réelle = carte × 500 m, carte = réelle ÷ 500 m dans la même unité, échelle graphique",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur une carte, le segment ci-dessous mesure $1~\\unit{cm}$. Que veut dire l'échelle dessinée ? Comment trouver une longueur réelle ?\n\n```figure\nfenetre: -0.5 ; 1.5 ; -0.4 ; 0.6\ntaille: petite\ndescription: Échelle graphique : un segment de 1 cm marqué 500 m.\n---\nA = point(0, 0, visible=faux)\nB = point(1, 0, visible=faux)\nsegment(A, B, epaisseur=3)\nA1 = point(0, -0.1, visible=faux)\nA2 = point(0, 0.1, visible=faux)\nsegment(A1, A2, epaisseur=3)\nB1 = point(1, -0.1, visible=faux)\nB2 = point(1, 0.1, visible=faux)\nsegment(B1, B2, epaisseur=3)\ntexte(0.5, 0.35, \"500 m\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"« $1~\\text{cm}$ représente $500~\\text{m}$ » : sur la carte, les longueurs sont proportionnelles aux longueurs réelles.",
+					"Longueur **réelle** = longueur sur la carte $\\textcolor{{{color:primary.0}}}{\\times 500~\\text{m}}$ : $4~\\text{cm}$ représentent $2\\,000~\\text{m}$.",
+					"Longueur **sur la carte** = longueur réelle $\\div 500~\\text{m}$, après avoir écrit les deux longueurs **dans la même unité**.",
+					"L'échelle peut être dessinée : un segment de $1~\\text{cm}$ marqué « $500~\\text{m}$ »."
+				]
+			},
+			"hint": "Que représentent $2~\\unit{cm}$ sur cette carte ?"
+		}
+	],
+	"testSpecs": []
+}
