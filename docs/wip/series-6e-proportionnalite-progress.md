@@ -4,12 +4,13 @@
 
 _Mis à jour le 2026-12-14, après #4067._
 
-- **État** : PR #4067 mergée (lot, erreurs prévues, migration de rangement, fichier des séries) ; erreurs prévues des
-  9 modèles publiées par David · **Prochaine action** : `db:migrate`, vérifier le rangement, relecture des 18
-  brouillons dans `/dev/modeles`, publication (`publier-lot`), écriture des séries (`creer-series-chapitre --publier`)
-  · **En attente de David** : `db:migrate` — 3 migrations en attente : la nôtre `20261214114035` et deux du chantier 2de
-  équations (`20261214113816`, `20261214113828`), toutes mergées · **Pièges en cours** : 0 chapitre de classe lié ·
-  **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : PR #4067 mergée ; migrations en prod (passées par une autre session) ; 18 brouillons rangés sous leur
+  nœud et leur point (vérifié) ; erreurs prévues des 9 modèles publiés ; `publier-lot` simulé : 18 passent
+  · **Prochaine action** : publication par David, puis essai local du fichier des séries et
+  `creer-series-chapitre --publier` · **En attente de David** : relecture des 18 brouillons dans
+  `/dev/modeles?noeud=6&statut=draft` (le 19e, `3a7a5711` « Trouver la largeur d'un rectangle. », n'est pas de ce
+  chantier), puis `publier-lot --dir scripts/questions/6e-series-proportionnalite --publier` · **Pièges en cours** :
+  0 chapitre de classe lié · **Worktree / branche** : aucun.
 
 ---
 
@@ -257,6 +258,9 @@ modèles — « 11 modèles » dans la phase 0 était une erreur de compte, la l
 - `update-published-questions --lot proportionnalite-erreurs-6 --publier` lancé par David (depuis le worktree) : 9
   modifiés ; vérifié en prod : toujours publiés, specs 12/19/12/23/16/20/25/12/26.
 - `migration list --linked` : 3 en attente, la nôtre et deux de la 2de (équations), toutes sur `main`.
+- `db:migrate` de David : « à jour », une autre session les avait passées. Rangement vérifié en prod : 18 brouillons,
+  nœuds et points attendus (6-189 à 6-193, 6-211).
+- `publier-lot` simulé contre la prod : 18 brouillons passent le contrôle. Relecture demandée.
 
 ## Journal
 
