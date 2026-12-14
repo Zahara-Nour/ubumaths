@@ -1,0 +1,501 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Mesurer une ouverture : les angles",
+		"id": "8a3f30d6-80d2-4111-a4b1-65d44c485150"
+	},
+	"grade": "6",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "be4b7c44-471a-436e-a89f-284552de6320",
+			"title": "6e · Vocabulaire des angles · Cours",
+			"series_type": "course",
+			"notion": "Angles",
+			"notion_node_id": "97a91bc8-2594-4024-bd7c-6eccc491e92e",
+			"group_name": "Vocabulaire des angles",
+			"part_name": "Nommer, mesurer, construire un angle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Le vocabulaire des angles",
+					"templateId": "c8741112-74d0-47e5-8131-e31eec8cf93f",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [4, 5, 6]
+				},
+				{
+					"modele": "Cours : un angle, sa notation et sa nature",
+					"templateId": "34b33d6e-f121-4101-9c03-c6fcc68992ce",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : angles adjacents, opposés par le sommet, supplémentaires",
+					"templateId": "9afeabba-805f-42f3-9c91-13ddab87d4b1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le vocabulaire des angles",
+					"templateId": "372572f4-b553-4f1d-9dab-b9131f80e98a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "09de85d3-8da6-4ed8-a203-859b4b2e062f",
+			"title": "6e · Vocabulaire des angles · Applications",
+			"series_type": "applications",
+			"notion": "Angles",
+			"notion_node_id": "97a91bc8-2594-4024-bd7c-6eccc491e92e",
+			"group_name": "Vocabulaire des angles",
+			"part_name": "Nommer, mesurer, construire un angle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Le vocabulaire des angles",
+					"templateId": "c8741112-74d0-47e5-8131-e31eec8cf93f",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Les noms d'un même angle",
+					"templateId": "6ff9a5e2-011d-494a-92b5-3f2e9c6fcc4e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "32536176-62e1-4a8e-b3d7-1efe5a39d64f",
+			"title": "6e · Calculer un angle sur une figure · Méthodes",
+			"series_type": "methods",
+			"notion": "Angles",
+			"notion_node_id": "97a91bc8-2594-4024-bd7c-6eccc491e92e",
+			"group_name": "Calculer un angle sur une figure",
+			"part_name": "Nommer, mesurer, construire un angle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel calcul pour l'angle qui reste dans un angle droit ou plat",
+					"templateId": "816e2b9a-44fb-4016-8704-a90e5d143ad9",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer un angle plutôt que le mesurer sur une figure à main levée",
+					"templateId": "fae1647c-f752-4369-9eeb-bd126a529747",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "13c84e21-55ee-4058-a47a-c805fb989bf6",
+			"title": "6e · Calculer un angle sur une figure · Applications",
+			"series_type": "applications",
+			"notion": "Angles",
+			"notion_node_id": "97a91bc8-2594-4024-bd7c-6eccc491e92e",
+			"group_name": "Calculer un angle sur une figure",
+			"part_name": "Nommer, mesurer, construire un angle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer un angle sur une figure simple",
+					"templateId": "47ec40d1-eada-40e2-8c00-5f85fe37b667",
+					"quantity": 6,
+					"delay": 0
+				},
+				{
+					"modele": "Le vocabulaire des angles",
+					"templateId": "c8741112-74d0-47e5-8131-e31eec8cf93f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				}
+			]
+		},
+		{
+			"id": "69ec087c-b18f-482d-b6c7-3708450fc998",
+			"title": "6e · Mesurer un angle · Cours",
+			"series_type": "course",
+			"notion": "mesure en degrés",
+			"notion_node_id": "8bbc723f-36b2-4942-8df2-4b7c4f2e0862",
+			"group_name": "Mesurer un angle",
+			"part_name": "Nommer, mesurer, construire un angle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : mesurer un angle au rapporteur",
+					"templateId": "ec819477-f013-4f93-852b-d3df840812d9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la mesure d'un angle",
+					"templateId": "bc583117-e020-4c1f-a4b3-faaff95f547a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3f260ef1-a45b-4435-9c8e-ae379b970912",
+			"title": "6e · Mesurer un angle · Méthodes",
+			"series_type": "methods",
+			"notion": "mesure en degrés",
+			"notion_node_id": "8bbc723f-36b2-4942-8df2-4b7c4f2e0862",
+			"group_name": "Mesurer un angle",
+			"part_name": "Nommer, mesurer, construire un angle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les étapes pour mesurer un angle au rapporteur",
+					"templateId": "e071c93f-e229-4f1b-a2be-3a74075f8050",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle graduation du rapporteur lire",
+					"templateId": "6e26f757-e44a-468b-945f-b0a31c4a8d6f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a0a4c4d6-8398-4c85-b2d0-110c3a2d0755",
+			"title": "6e · Mesurer un angle · Applications",
+			"series_type": "applications",
+			"notion": "mesure en degrés",
+			"notion_node_id": "8bbc723f-36b2-4942-8df2-4b7c4f2e0862",
+			"group_name": "Mesurer un angle",
+			"part_name": "Nommer, mesurer, construire un angle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Estimer un angle sans rapporteur",
+					"templateId": "87623856-4845-4fc7-8ce6-b9549be51bfb",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Mesurer un angle au rapporteur",
+					"templateId": "3be08965-fb6c-4e2a-8878-f06dd04a54d3",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e3fc55c6-9348-47a0-b172-ae5294ebedc5",
+			"title": "6e · Construire un angle · Méthodes",
+			"series_type": "methods",
+			"notion": "construction",
+			"notion_node_id": "af1a8e34-bf80-4889-932f-76b85d254012",
+			"group_name": "Construire un angle",
+			"part_name": "Nommer, mesurer, construire un angle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les étapes pour construire un angle de mesure donnée",
+					"templateId": "1adf60c0-cb95-4bb1-a84f-a75f15bed927",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1923a212-795e-4dc9-84f8-96419640facd",
+			"title": "6e · Construire un angle · Applications",
+			"series_type": "applications",
+			"notion": "construction",
+			"notion_node_id": "af1a8e34-bf80-4889-932f-76b85d254012",
+			"group_name": "Construire un angle",
+			"part_name": "Nommer, mesurer, construire un angle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Construire un angle de mesure donnée",
+					"templateId": "2291c83c-8082-49cd-aafb-ef9b154f96cd",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0dfbbc61-1369-4718-a1ce-994e78aa2b30",
+			"title": "6e · Programmer un chemin · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Préalgorithmique",
+			"notion_node_id": "3854295b-677f-44bc-9eb2-9b5c717c81c8",
+			"group_name": "Programmer un chemin",
+			"part_name": "Nommer, mesurer, construire un angle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Programmer un chemin sur quadrillage",
+					"templateId": "94d75415-2ff0-4d5d-8fdc-e80929b43198",
+					"quantity": 6,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "977e662a-836c-4c27-a8b7-37a0c0258380",
+			"title": "6e · Nommer, mesurer, construire un angle · Bilan",
+			"series_type": "review",
+			"notion": "Angles",
+			"notion_node_id": "97a91bc8-2594-4024-bd7c-6eccc491e92e",
+			"group_name": null,
+			"part_name": "Nommer, mesurer, construire un angle",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Le vocabulaire des angles",
+					"templateId": "c8741112-74d0-47e5-8131-e31eec8cf93f",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Les noms d'un même angle",
+					"templateId": "6ff9a5e2-011d-494a-92b5-3f2e9c6fcc4e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un angle sur une figure simple",
+					"templateId": "47ec40d1-eada-40e2-8c00-5f85fe37b667",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 5]
+				},
+				{
+					"modele": "Estimer un angle sans rapporteur",
+					"templateId": "87623856-4845-4fc7-8ce6-b9549be51bfb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Mesurer un angle au rapporteur",
+					"templateId": "3be08965-fb6c-4e2a-8878-f06dd04a54d3",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "Construire un angle de mesure donnée",
+					"templateId": "2291c83c-8082-49cd-aafb-ef9b154f96cd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le vocabulaire des angles",
+					"templateId": "372572f4-b553-4f1d-9dab-b9131f80e98a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour l'angle qui reste dans un angle droit ou plat",
+					"templateId": "816e2b9a-44fb-4016-8704-a90e5d143ad9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer un angle plutôt que le mesurer sur une figure à main levée",
+					"templateId": "fae1647c-f752-4369-9eeb-bd126a529747",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la mesure d'un angle",
+					"templateId": "bc583117-e020-4c1f-a4b3-faaff95f547a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour mesurer un angle au rapporteur",
+					"templateId": "e071c93f-e229-4f1b-a2be-3a74075f8050",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle graduation du rapporteur lire",
+					"templateId": "6e26f757-e44a-468b-945f-b0a31c4a8d6f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour construire un angle de mesure donnée",
+					"templateId": "1adf60c0-cb95-4bb1-a84f-a75f15bed927",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "777aaf0e-6579-4a1a-a980-c0ad1c1ad68c",
+			"title": "6e · Bissectrice d'un angle · Cours",
+			"series_type": "course",
+			"notion": "médiatrice et bissectrice",
+			"notion_node_id": "4f60ebf4-e50e-4488-97fd-e3f050cf3f40",
+			"group_name": "Bissectrice d'un angle",
+			"part_name": "La bissectrice d'un angle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Définition de la bissectrice d'un angle",
+					"templateId": "e60b68f8-4e58-452f-a92f-d17382d8043f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Cours : la bissectrice d'un angle",
+					"templateId": "b25e6c84-3a29-4ea0-8b44-d09e5b0ebc27",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la bissectrice d'un angle",
+					"templateId": "25c3514a-0b7f-4621-b97a-61cbe15add54",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9cbbc6b3-6e37-459c-b481-a38ed8c1c790",
+			"title": "6e · Bissectrice d'un angle · Méthodes",
+			"series_type": "methods",
+			"notion": "médiatrice et bissectrice",
+			"notion_node_id": "4f60ebf4-e50e-4488-97fd-e3f050cf3f40",
+			"group_name": "Bissectrice d'un angle",
+			"part_name": "La bissectrice d'un angle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les étapes pour construire la bissectrice au compas",
+					"templateId": "41a6f2c2-5d75-4d37-a16f-234549d1802e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : construire la bissectrice d'un angle au rapporteur",
+					"templateId": "f602a2fb-7016-488f-8d6f-66b9a7c06b49",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0a6ba3d0-f641-444c-8711-ea9a3e47b119",
+			"title": "6e · Bissectrice d'un angle · Applications",
+			"series_type": "applications",
+			"notion": "médiatrice et bissectrice",
+			"notion_node_id": "4f60ebf4-e50e-4488-97fd-e3f050cf3f40",
+			"group_name": "Bissectrice d'un angle",
+			"part_name": "La bissectrice d'un angle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Définition de la bissectrice d'un angle",
+					"templateId": "e60b68f8-4e58-452f-a92f-d17382d8043f",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 2, 3, 4]
+				},
+				{
+					"modele": "Construire la bissectrice d'un angle",
+					"templateId": "03bf0d26-9b40-4908-827e-b679a6eebfaf",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bbfc6c98-abaa-42fd-bf8e-8b997ed7ccf6",
+			"title": "6e · La bissectrice d'un angle · Bilan",
+			"series_type": "review",
+			"notion": "médiatrice et bissectrice",
+			"notion_node_id": "4f60ebf4-e50e-4488-97fd-e3f050cf3f40",
+			"group_name": null,
+			"part_name": "La bissectrice d'un angle",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Définition de la bissectrice d'un angle",
+					"templateId": "e60b68f8-4e58-452f-a92f-d17382d8043f",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 2, 3]
+				},
+				{
+					"modele": "Construire la bissectrice d'un angle",
+					"templateId": "03bf0d26-9b40-4908-827e-b679a6eebfaf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la bissectrice d'un angle",
+					"templateId": "25c3514a-0b7f-4621-b97a-61cbe15add54",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour construire la bissectrice au compas",
+					"templateId": "41a6f2c2-5d75-4d37-a16f-234549d1802e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : construire la bissectrice d'un angle au rapporteur",
+					"templateId": "f602a2fb-7016-488f-8d6f-66b9a7c06b49",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4a899390-9f54-4676-8f20-1e75ee98e804",
+			"title": "6e · Préparation · Les angles au CM2",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Sommet, côtés et nature d'un angle",
+					"templateId": "8da9f669-17bd-46a5-a28a-098c13381fc8",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Noter un angle",
+					"templateId": "4c1ce174-15a0-4613-9df1-d4674350459e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Comparer des angles",
+					"templateId": "97f2374b-6491-4d5d-b07e-be6e2640427d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "L'angle droit mesure 90°",
+					"templateId": "a741e3dd-351f-428c-a48e-4145dd3dada0",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		}
+	]
+}
