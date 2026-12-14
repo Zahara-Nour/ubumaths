@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR du lot ouverte._
+_Mis à jour le 2026-12-14, après #4083._
 
-- **État** : 14 brouillons créés en prod par David ; migration de rangement écrite, prouvée, auditée ; PR du lot
-  ouverte · **Prochaine action** : merge à la CI verte, puis `db:migrate` par David, relecture des brouillons
-  (`/dev/modeles?noeud=T_SPE&statut=draft`), publication ; puis le fichier des séries (worktree
-  `series-tspe-trigo-fichier`) · **En attente de David** : `update-published-questions --lot trigo-erreurs-tspe
---publier` (pas encore lancée) · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-series-tspe-trigo`, `feat/series-tspe-trigo`.
+- **État** : lot mergé (#4083) ; 14 brouillons en prod ; erreurs prévues des 20 publiés écrites en prod ; migration
+  de rangement seule en attente · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod, puis
+  relecture des brouillons ; après leur publication, fichier des séries (worktree `series-tspe-trigo-fichier`,
+  générateur `docs/wip/questions/series-tspe-trigo-fichier.py`) · **En attente de David** : `pnpm db:migrate`,
+  relecture de `/dev/modeles?noeud=T_SPE&statut=draft` · **Pièges en cours** : aucun · **Worktree / branche** :
+  aucun (retirés par le merge).
 
 ---
 
@@ -148,3 +148,10 @@ rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&sta
 - Générateur du fichier des séries préparé : `docs/wip/questions/series-tspe-trigo-fichier.py` →
   `scripts/series/chapitres/T_SPE-trigo.json` (19 séries, 134 questions). Simulation contre la prod après la
   publication des brouillons (le script refuse un modèle non publié).
+- `update-published-questions --lot trigo-erreurs-tspe --publier` par David : 20 cibles, 20 modifiées, relues
+  conformes.
+- PR #4083 : conflit avec `main` dans `update-published-questions.ts` (lot `pourcentages-erreurs-6` d'une autre
+  session), résolu en gardant les deux lots, simulation refaite ; CI verte ; `pr:merger` arrêté par le diff > 20 000
+  lignes (HTTP 406), contrôles lus (aucun non-`pass` hors « skipping »), `check:migrations --pr` vert,
+  `gh pr merge --merge` : MERGED ; worktree et branche retirés.
+- Prod (lecture) : dernière migration jouée `20261214191514` ; la nôtre seule en attente.
