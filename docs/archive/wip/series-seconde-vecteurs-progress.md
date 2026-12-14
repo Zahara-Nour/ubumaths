@@ -37,7 +37,7 @@ prévues).
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-13)
 
-Données : [`questions/series-seconde-vecteurs-composition.py`](questions/series-seconde-vecteurs-composition.py)
+Données : [`questions/series-seconde-vecteurs-composition.py`](../../wip/questions/series-seconde-vecteurs-composition.py)
 (23 séries + 1 de Préparation, modèles × quantité, variations, à écrire, notes, questions). Page à cocher, une section
 par série : https://claude.ai/artifact/AQXAmAkTRUJoWNZKAFvz6H (capacité `db`, page brute de `page-a-cocher.ts` sur 37
 modèles, regroupée par un script jetable du scratchpad).
