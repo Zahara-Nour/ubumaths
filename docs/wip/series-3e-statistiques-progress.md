@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit, PR ouverte._
+_Mis à jour le 2026-12-14, après `db:migrate`._
 
-- **État** : lot écrit (12 neufs, 8 publiés complétés), PR ouverte · **Prochaine action** : après le merge, création des
-  brouillons et mise à jour des publiés par David (commandes ci-dessous), puis migration de rangement · **En attente de
-  David** : rien avant le merge · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-series-3e-statistiques`, `feat/series-3e-statistiques`.
+- **État** : 12 brouillons rangés et tagués en prod, 8 publiés complétés · **Prochaine action** : après la relecture,
+  `publier-lot` en simulation, puis fichier des séries · **En attente de David** : relecture des 12 brouillons
+  (`/dev/modeles?noeud=3&statut=draft`, hors `27ac630c` d'un autre chantier) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -171,3 +171,16 @@ specs ajoutées changent.
 - 2026-12-14 : découpage et composition validés (« oui », trois recommandations) ; phase 0 du lot proposée.
 - 2026-12-14 : phase 0 du lot validée (« oui »). Lot écrit (12 neufs ; 8 publiés complétés par un agent
   `pedagogy-expert`, contrôle rejoué), essai local, PR ouverte.
+- 2026-12-14 : #4055 mergée. Worktree de rangement ouvert sur `origin/main` (`data/series-3e-statistiques-rangement`).
+  Création des brouillons et mise à jour des publiés demandées à David.
+- 2026-12-14 : 12 brouillons créés en prod par David (C1 `2eef19dd` … P2 `8d89ae4e`, ids dans les fichiers) ; 8 publiés
+  mis à jour (`statistiques-erreurs-3`, 8/8 relus conformes). Migration de rangement générée
+  (`20261214095614_questions_3_series_statistiques_rangement_tags.sql`) ; `migrations-rangement-tags.test.ts` vert avec
+  (640 passés), rouge sans (5 échecs). `security-auditor` : aucun finding bloquant (prod lue : 12 brouillons sans nœud
+  ni tag, aucune autre migration en attente).
+- 2026-12-14 : #4057 mergée (un job navigateur rouge pour une panne du lanceur, `wrapDynamicImport`, relancé vert).
+  `migration list --linked` : `20261214095614` en attente, avec `20261214100052` (rangement de `series-6e-angles`,
+  mergée) ; `db:migrate` demandé à David.
+- 2026-12-14 : `db:migrate` passé par David (avec `20261214100052` de `series-6e-angles`). Vérifié en prod : 12 brouillons
+  rangés et tagués (5 « médiane » 3-056, 3 « quartiles » 3-029, 4 « boîte à moustaches » 3-030/3-062). Relecture
+  demandée.

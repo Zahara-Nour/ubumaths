@@ -1,0 +1,33 @@
+{
+	"id": "34b33d6e-f121-4101-9c03-c6fcc68992ce",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Angles",
+		"point": "6-168"
+	},
+	"title": "Cours : un angle, sa notation et sa nature",
+	"description": "Carte de cours : sommet, côtés, notation avec le sommet au milieu ; angles nul, aigu, droit, obtus, plat, plein",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un angle ? Comment le note-t-on ? Quels noms donne-t-on à un angle selon sa mesure ?\n\n```figure\nfenetre: -1 ; 7 ; -1.2 ; 4.6\ngrille: non\ndescription: Un angle xOy de sommet O, ses deux côtés [Ox) et [Oy), marqué par un arc.\n---\nO = point(0, 0, etiquette=\"bas\")\nX = point(6, 0, visible=faux)\nY = point(O, longueur=5, angle=50, visible=faux)\ndemidroite(O, X, couleur=\"bleu\")\ndemidroite(O, Y, couleur=\"bleu\")\ntexte(X, \"x\", dx=0.1, dy=0.3)\ntexte(Y, \"y\", dx=0.3, dy=0)\nangle(X, O, Y, couleur=\"rouge\", arcRadiusPx=40)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **angle** est formé de deux demi-droites de même origine : cette origine est son **sommet**, les deux demi-droites sont ses **côtés**.",
+					"On le note $\\widehat{xOy}$ ou $\\widehat{AOB}$ : la lettre du **sommet** est toujours **au milieu**.",
+					"Selon sa mesure : **nul** $0^\\circ$ ; **aigu** entre $0^\\circ$ et $90^\\circ$ ; **droit** $90^\\circ$ (codé par un petit carré) ; **obtus** entre $90^\\circ$ et $180^\\circ$ ; **plat** $180^\\circ$ (ses côtés sont dans le prolongement l'un de l'autre) ; **plein** $360^\\circ$."
+				]
+			},
+			"hint": "Pense aux angles de référence : l'angle droit et l'angle plat."
+		}
+	],
+	"testSpecs": []
+}

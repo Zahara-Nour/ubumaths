@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-14, après #4045._
 
 - **État** : PR 1 à 8 mergées (fiches, Blocs, contrôles, exercices…). PR 8 (#4045) : exercices cités suivis dans « Mon travail », « L'ouvrir à la classe », raccourci « Ajouter au cahier de texte », publier dans un chapitre = ouvrir. Aucune migration.
-- **Prochaine action** : phase 0 du type suivant (Python, séries, carnets, constructions, documents) ; inscrire au registre des écarts les trois défauts d'avant notés § « PR 8 — revue de code » (deux raccourcis simultanés, doublon de `exercise_completions`, compteur « terminé » de la page « Donner »).
+- **Prochaine action** : phase 0 du type suivant (Python, séries, carnets, constructions, documents). Défauts d'avant de la PR 8 inscrits au registre : L192, L193, V285.
 - **En attente de David** : rien.
 - **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2`, séance du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; mono-professeur : l'« autre auteur » des tests est l'admin.
 - **Worktree / branche** : aucun (worktree de la PR 8 retiré).
@@ -438,4 +438,29 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 - Aucun bloquant. **Corrigé — important** : rouvrir une affectation de classe désactivée gardait sa vieille date et ses notes (contraire à Q35) ; la réactivation les remet à vide. Décor du test à la forme réelle (date passée + notes), rouge sans le correctif, vert avec.
 - **Corrigés — mineurs** : publier refusé (exercice privé d'un autre, classe inactive) dit le motif ; test de carte « ligne mixte » cite bien deux exercices.
 - **Notés sans action** : un appel `student_has_exercise_access` par exercice cité (N allers-retours, même repli que les Blocs) ; retour arrière du raccourci non testé (comme les Blocs).
-- **Défauts d'avant, à inscrire au registre des écarts** : (a) deux raccourcis simultanés sur la même séance : `writeList` réécrit la liste lue avant, la ligne du premier disparaît (code commun fiches / Blocs / contrôles / exercices) ; (b) `exercise_completions` sans unicité `(exercise_id, student_id)` et `markExerciseAsComplete` lit puis insère : un doublon né d'une course ferait échouer les marquages suivants (`maybeSingle`) ; (c) le compteur « terminé » de la page « Donner » (cf. « PR 8 — fait »).
+- **Défauts d'avant, à inscrire au registre des écarts** : (a) deux raccourcis simultanés sur la même séance : `writeList` réécrit la liste lue avant, la ligne du premier disparaît (code commun fiches / Blocs / contrôles / exercices) ; (b) `exercise_completions` sans unicité `(exercise_id, student_id)` et `markExerciseAsComplete` lit puis insère : un doublon né d'une course ferait échouer les marquages suivants (`maybeSingle`) ; (c) le compteur « terminé » de la page « Donner » (cf. « PR 8 — fait »). → **Inscrits le 2026-12-14 : L192, L193, V285.**
+
+### PR 9 (exercices Python) — phase 0 (posée le 2026-12-14)
+
+**Faits vérifiés** :
+
+- Un exercice Python (`python_exercises`) s'ouvre à l'élève s'il est **public** (tout le monde, même sans compte) ou **donné** (`python_exercise_assignments`, à une classe dont il est membre actif ou à lui). Page : `/python-exercises/<id>`.
+- Il se **cite déjà** dans le cahier (`python_exercise` est au catalogue, 36 lignes en prod) mais n'est pas suivi.
+- L'élève peut **rendre un essai sur un exercice public sans affectation** (`python_exercise_submissions_insert_public`, `assignment_id` vide) : contrairement aux Blocs, le « fait » marche sans rien ouvrir. Chaque essai porte `is_correct`.
+- **Aucun écran ne donne un exercice Python** : l'API `POST /api/python-exercises/<id>/assign` existe (classe ou élève, date, nombre d'essais), aucune page ne l'appelle. Pas d'index unique `(exercice, classe)` ni `(exercice, élève)`, pas de colonne « active » (retirer = effacer la ligne).
+- « Mon travail » montre aujourd'hui les affectations Python, à la classe comme à l'élève, et les dit « faites » dès **un essai quelconque**, réussi ou non.
+- Pas de type Python dans les chapitres (`ChapterContentType`).
+- Prod : **36 exercices, tous publics**, tous d'un prof ; 0 affectation, 0 essai, 0 citation : aucune transition à prévoir.
+
+**Comportements proposés** (calqués sur Blocs et exercices) :
+
+1. **Citer** : une ligne qui cite un exercice Python le suit ; carte dans « Mon travail » avec lien.
+2. **« Fait »** = un essai **réussi** (`is_correct`), acquis pour de bon ; ligne qui ne fait que citer des contenus suivis → « fait » quand tous le sont ; ligne mixte → sa coche.
+3. **Éditeur du cahier** : compte « fait » de la ligne pour le prof, comme les autres types.
+4. **Raccourci** « Ajouter au cahier de texte » sur la page de l'exercice.
+5. **« Mon travail »** : « fait » d'une affectation = essai réussi (au lieu d'un essai quelconque) ; l'affectation à une classe quitte « Mon travail » (comme Q36).
+6. **Hors de cette PR** : « Donner à des élèves choisis » (aucun écran aujourd'hui) et chapitres (table neuve).
+
+**Questions** (message à David du 2026-12-14) : Q39 « fait » = essai réussi ; Q40 exercice Python privé cité (aucun en prod) ; Q41 « Donner » et chapitres hors de cette PR ; Q42 question d'accès.
+
+**Validé par David (2026-12-14, « je suis tes recos »)** : comportements 1–6 ; Q39 → A, « fait » = un essai réussi, acquis pour de bon (« Mon travail » corrigé de même pour les affectations) ; Q40 → A, exercice privé cité = titre + « Pas encore ouvert par ton professeur », pas de bouton ni de migration ; Q41 → A, « Donner à des élèves choisis » et chapitres hors de la PR ; Q42 → question d'accès validée (personne ne lit rien de neuf ; le prof lit un nombre de plus par ligne).

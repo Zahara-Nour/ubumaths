@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition validés._
+_Mis à jour le 2026-12-14, lot écrit._
 
-- **État** : découpage et composition validés (« oui » de David aux 5 questions) ; phase 0 du lot écrite ci-dessous ·
-  **Prochaine action** : après le « oui » de David à la phase 0, ouvrir le worktree, écrire le lot (N1 à N9) et les
-  erreurs prévues des 13 modèles publiés · **En attente de David** : validation 3 (phase 0 du lot) · **Pièges en
-  cours** : modèle de chapitre en `draft`, 0 chapitre lié ; deux modèles de chapitre portent le même titre (Tle spé
-  `9af1f828`, Tle comp. `3d30a181`) · **Worktree / branche** : aucun (journal sur `main`) ; prévu
-  `../ubumaths-wt-series-tspe-binomiale`, `feat/series-tspe-binomiale`.
+- **État** : phase 0 validée ; lot écrit et commité sur la branche (9 neufs, erreurs prévues de 13 publiés), essai local
+  du lot et du fichier des séries réussi · **Prochaine action** : après les brouillons créés en prod par David,
+  migration de rangement des 9 neufs, PR, `db:migrate` (David), relecture dans `/dev/modeles` · **En attente de
+  David** : `create-questions --publier` en prod · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ·
+  **Worktree / branche** : `../ubumaths-wt-series-tspe-binomiale`, `feat/series-tspe-binomiale`.
 
 ---
 
@@ -128,3 +127,29 @@ piège de chaque option va dans la correction). Case à écriture : trois erreur
 | 570f91d5 | Probabilité d'un événement du type X ≥ a, X < a ou a ≤ X ≤ b | 1_SPE           | v1 à v4                |
 
 Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`, ou chaque reste est expliqué ici.
+
+**Réponse de David (2026-12-14)** : « oui » à la phase 0.
+
+## Lot écrit (2026-12-14)
+
+- Worktree `../ubumaths-wt-series-tspe-binomiale`, branche `feat/series-tspe-binomiale`.
+- **9 neufs** : générateur `docs/wip/questions/series-tspe-binomiale.py` → `scripts/questions/tspe-series-binomiale/`.
+  `question:specs` 9/9 (code 0, specs vertes, tirages réussis, aucun avertissement) ; `create-questions` en simulation
+  contre la prod : 9 à créer, 0 déjà en base. Essai en base locale (copie) : 9 créés ; aperçus admin des 9 (`pnpm voir
+--compte admin --chrome`) : 0 erreur de console. Retouche vue à l'écran : les choix de N9 nomment les jeux et les
+  joueurs (« le jeu A », « Ana ») au lieu de répéter les données.
+- **Erreurs prévues des 13 publiés** (agent `pedagogy-expert`, revérifié) : 105 erreurs, une spec chacune ; instantané
+  `scripts/questions/tspe-series-binomiale-publies/`, générateur `docs/wip/questions/series-tspe-binomiale-erreurs.py`
+  → `scripts/questions/tspe-series-binomiale-erreurs/`, lot `binomiale-erreurs-tspe` de `update-published-questions.ts`.
+  13/13 verts ; contrôle par script : seuls `expectedErrors` et des specs en fin de `testSpecs` changent ; tous les
+  tirages énumérés (1 493 799) : aucune erreur égale à la bonne réponse. Simulation : 13 cibles, preuves rouges.
+  - **Deux erreurs seulement** (les autres candidates égalent la réponse sur un tirage) : 883c9922 v2 case 2,
+    8d03f8c1 v3 case 1, 7d3632bb, 76b4061b, 570f91d5 v2. Raisons dans la docstring du générateur.
+  - Avertissements restants, hors des variations retenues dans les séries : a362079f v1, v2 ; d683e906 v1, v3.
+- **Fichier des séries** : générateur `docs/wip/questions/series-tspe-binomiale-fichier.py` (ids des 71 publiés lus en
+  prod). Total réel : **198 questions**, et non 199 comme annoncé dans la composition (compte refait par le générateur ;
+  les séries n'ont pas changé). Essai local sur une copie (ids locaux des 9 neufs, publiés en local) : chapitre d'essai
+  `b1a0b1a0-…-c1` de la classe locale de Tle spé, lié au modèle `9af1f828` (présent en local), Préparation du chapitre
+  reliée à celle du modèle ; 24 enregistrées, 24 rattachées, 24 publiées ; relance : 0 écriture ; vu côté prof (`pnpm
+voir --compte prof --ordi --chrome`) : Préparation, deux parties, groupes, Pour aller plus loin puis Bilan en fin de
+  partie 2, 0 erreur de console.
