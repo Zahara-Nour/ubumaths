@@ -1,0 +1,125 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-041"
+	},
+	"title": "Cours : vrai ou faux sur la droite d'une fonction linéaire",
+	"description": "Vrai ou faux : droite par l'origine (vrai), par (1 ; a) (vrai), f(x) = −2x monte (faux)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La droite qui représente une fonction linéaire passe par l'origine du repère.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$f(0)=a\\times 0=0$ : le point $(0\\,;\\,0)$ est sur la droite.",
+					"C'est l'origine du repère."
+				]
+			},
+			"hint": "La droite d'une fonction linéaire $f(x)=ax$ passe par les points $(0\\,;\\,0)$ et $(1\\,;\\,a)$."
+		},
+		{
+			"statement": "La droite qui représente la fonction $f(x)=ax$ passe par le point $(1\\,;\\,a)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$f(1)=a\\times 1=a$ : le point $(1\\,;\\,a)$ est sur la droite.",
+					"Avec l'origine, il suffit pour la tracer."
+				]
+			},
+			"hint": "La droite d'une fonction linéaire $f(x)=ax$ passe par les points $(0\\,;\\,0)$ et $(1\\,;\\,a)$."
+		},
+		{
+			"statement": "La droite qui représente la fonction $f(x)=-2x$ monte de gauche à droite.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$f(1)=-2$ : quand $x$ augmente de $1$, $f(x)$ **diminue** de $2$.",
+					"Le coefficient est négatif : la droite descend de gauche à droite."
+				]
+			},
+			"hint": "La droite d'une fonction linéaire $f(x)=ax$ passe par les points $(0\\,;\\,0)$ et $(1\\,;\\,a)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
