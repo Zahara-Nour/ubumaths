@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit, brouillons demandés._
+_Mis à jour le 2026-12-15, après #4100._
 
-- **État** : phase 0 validée ; lot écrit et commité sur la branche (7 neufs, erreurs de 5 publiés), specs vertes, essai
-  local fait · **Prochaine action** : ids de prod des 7 brouillons commités, migration de rangement
-  (`migration-rangement.ts`), `security-auditor`, PR, `db:migrate` par David · **En attente de David** :
-  `create-questions --publier` (brouillons en prod), puis `update-published-questions --lot equa-diff-erreurs-tspe
---publier` · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 publication) · **Worktree /
-  branche** : `../ubumaths-wt-series-tspe-equa-diff`, `feat/series-tspe-equa-diff` ; générateur du fichier des séries
-  prêt (`docs/wip/questions/series-tspe-equa-diff-fichier.py`, essayé avec des ids factices : 26 séries, 189 questions).
+- **État** : lot mergé (#4100 : 7 brouillons en prod avec leurs ids, migration de rangement `20261214224523`, lot
+  `equa-diff-erreurs-tspe`) ; worktree retiré · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod ;
+  relecture des 7 brouillons dans `/dev/modeles` (`?noeud=T_SPE&statut=draft`), `publier-lot.ts` en simulation ; puis
+  worktree neuf `series-tspe-equa-diff-fichier` (générateur `docs/wip/questions/series-tspe-equa-diff-fichier.py`
+  prêt), simulation, essai local, `--publier` par David · **En attente de David** : `pnpm db:migrate` (seule migration
+  en attente : la nôtre) ; `pnpm tsx scripts/update-published-questions.ts --lot equa-diff-erreurs-tspe --publier`
+  depuis le dépôt principal ; relecture des 7 brouillons · **Pièges en cours** : modèle de chapitre sans chapitre de
+  classe lié (0 publication) · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -147,3 +148,4 @@ pourquoi.
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
 - 2026-12-14 : composition et questions 1 à 7 validées (« je valide ») ; phase 0 du lot proposée (N1 à N7, erreurs de 5 publiés).
 - 2026-12-14 : phase 0 du lot validée (« oui ») ; lot écrit par deux agents, specs vertes, essai local ; brouillons demandés à David.
+- 2026-12-14 : brouillons créés en prod (David), ids commités ; migration de rangement générée, test vert, `security-auditor` sans finding ; #4100 mergée.
