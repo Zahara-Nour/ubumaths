@@ -1,0 +1,133 @@
+{
+	"migration": "supabase/migrations/20261214200323_questions_3_series_equations_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "fd20acd6-6d27-40e7-bd57-566e6a41200e",
+			"title": "Tester si un nombre est solution d'une équation",
+			"fichier": "A1-tester-si-un-nombre-est-solution.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["3-017"]
+		},
+		{
+			"id": "54d3f47b-3599-42a8-a6c9-a19dc7d965a0",
+			"title": "Cours : l'équation produit nul",
+			"fichier": "C1-cours-carte-equation-produit-nul.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["3-015"]
+		},
+		{
+			"id": "e01ccec1-51d5-4c1b-aa61-27e17a11899d",
+			"title": "Cours : équation produit nul, vrai ou faux",
+			"fichier": "C2-cours-vrai-faux-produit-nul.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["3-015"]
+		},
+		{
+			"id": "2ceb0932-8669-48c2-baf5-846139f74f4c",
+			"title": "Cours : raisonner par analyse-synthèse",
+			"fichier": "C3-cours-carte-analyse-synthese.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["3-017"]
+		},
+		{
+			"id": "b102a557-4331-436e-a054-38a21e763d9f",
+			"title": "Cours : analyse-synthèse, vrai ou faux",
+			"fichier": "C4-cours-vrai-faux-analyse-synthese.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["3-017"]
+		},
+		{
+			"id": "b9f25c01-ca26-462b-8496-be94d97aab78",
+			"title": "Cours : l'inéquation ax ⩾ b",
+			"fichier": "C5-cours-carte-inequation.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["3-014"]
+		},
+		{
+			"id": "d3f013a5-cec6-4e90-9e7a-0e8f3822e079",
+			"title": "Cours : inéquation ax ⩾ b, vrai ou faux",
+			"fichier": "C6-cours-vrai-faux-inequation.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["3-014"]
+		},
+		{
+			"id": "f5ba9615-1d0a-4742-a186-f791d36babfa",
+			"title": "Méthode : équation produit nul, quelle première étape ?",
+			"fichier": "M1-methode-produit-nul-premiere-etape.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["3-015"]
+		},
+		{
+			"id": "8c9af3f0-2ad7-4aac-8b3e-83518e77c59b",
+			"title": "Méthode : résoudre un problème par analyse-synthèse",
+			"fichier": "M2-methode-probleme-analyse-synthese.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["3-017"]
+		},
+		{
+			"id": "bf0a07dc-6d75-415d-b88d-72fb6ee0213f",
+			"title": "Méthode : inéquation ax ⩾ b, quel calcul et quel sens ?",
+			"fichier": "M3-methode-inequation-calcul-et-sens.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["3-014"]
+		},
+		{
+			"id": "13b63bec-bf20-491e-b1c5-fb9b5a3bb410",
+			"title": "Méthode : résoudre ax ⩾ b graphiquement",
+			"fichier": "M4-methode-inequation-graphiquement.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["3-057"]
+		},
+		{
+			"id": "380089fb-5e22-4a6b-a0a2-d158d8011982",
+			"title": "Problème : trouver des nombres par un produit nul",
+			"fichier": "P1-probleme-nombres-produit-nul.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "produit nul",
+			"points": ["3-015"]
+		},
+		{
+			"id": "f702d75c-2590-4ea6-8251-663c1116aeef",
+			"title": "Carré et rectangle de même aire : une solution à écarter",
+			"fichier": "P2-probleme-carre-rectangle-solution-a-ecarter.json",
+			"branche": "Algèbre",
+			"notion": "Équations : premier degré",
+			"sousNotion": null,
+			"points": ["3-017"]
+		},
+		{
+			"id": "509369d6-4c4b-4d0c-b7f0-85cc88549503",
+			"title": "Problème : mettre en inéquation",
+			"fichier": "P3-probleme-mettre-en-inequation.json",
+			"branche": "Algèbre",
+			"notion": "Inéquations : premier degré",
+			"sousNotion": "ax + b < c",
+			"points": ["3-014"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
