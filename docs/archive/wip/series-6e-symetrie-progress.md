@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, essai local du fichier des séries fait._
+_Mis à jour le 2026-12-14, chantier clos._
 
-- **État** : 20 brouillons rangés en prod, relus et validés par David ; essai local du fichier des séries réussi ·
-  **Prochaine action** : David lance `publier-lot --publier`, puis `creer-series-chapitre --publier` sur le fichier du
-  worktree `series-6e-symetrie-fichier` ; ensuite vérifier en prod, commiter les ids, PR, merge, finir (§ 6 du skill) ·
-  **En attente de David** : ces deux commandes · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
-  branche** : `../ubumaths-wt-series-6e-symetrie-fichier`, `feat/series-6e-symetrie-fichier`.
+- **État** : clos. 20 modèles neufs publiés, erreurs prévues ajoutées à eadf2049, 18 séries en prod (17 typées + 1
+  Préparation), rattachées au modèle « Construire en miroir : médiatrice et symétrie axiale » · **Prochaine action** :
+  aucune ; chapitre suivant `/series-chapitre 6` · **En attente de David** : rien · **Pièges en cours** : 0 chapitre de
+  classe lié (séries publiées nulle part tant qu'une classe n'est pas liée) · **Worktree / branche** : aucun après le
+  merge.
 
 ---
 
@@ -50,7 +50,7 @@ f521ccf8 v1. Les autres cases sont à choix, à tracer ou à relier.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
 
-Données : [`questions/series-6e-symetrie-composition.py`](questions/series-6e-symetrie-composition.py) (séries,
+Données : [`questions/series-6e-symetrie-composition.py`](../../wip/questions/series-6e-symetrie-composition.py) (séries,
 modèles × quantité, variations retenues, à écrire, notes, écartés ; `python3` le fichier donne les comptes). Page à
 cocher par série : https://claude.ai/artifact/YA9WU3szzm9UWBPDFfNCgy (capacité `db`).
 
@@ -247,6 +247,16 @@ Les deux phases 0 (20 modèles neufs ; erreurs prévues de 3 cases) : oui ? Reco
   d'écrit. Page prof (`pnpm voir --ordi --compte prof`) : Préparation dans sa section, 2 parties, groupes et types,
   bilan en fin de partie, tableau du prof, 0 erreur de console.
 
+## Écritures en prod (2026-12-14)
+
+- `publier-lot --publier` lancé par David : 20/20 publiés (statut relu en base).
+- `creer-series-chapitre --publier` lancé par David : 18 enregistrées, 18 rattachées, 0 publication (aucun chapitre
+  lié). Vérifié en prod : 18 séries, 18 rattachements, 17 typées toutes avec notion et partie, la Préparation seule
+  sans type (voulu). Ids commités.
+- Journal d'année (`sixieme-progress.md`) : ch. 9 coché (18 séries), ligne « Préparations à revoir » remplie.
+- Préparations des autres années : aucune ligne « à revoir » des niveaux suivants ne parle de médiatrice ni de
+  symétrie axiale (journaux `troisieme`, `seconde` relus par grep).
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 5 points, 12 modèles de 6e et 8 de CE2-CM2 exportés et lus ; composition et page
@@ -257,3 +267,4 @@ Les deux phases 0 (20 modèles neufs ; erreurs prévues de 3 cases) : oui ? Reco
 - 2026-12-14 : PR #4090 mergée ; seule notre migration en attente en prod.
 - 2026-12-14 : erreurs prévues de eadf2049 publiées ; `db:migrate` ; 20 brouillons rangés ; publication simulée.
 - 2026-12-14 : relecture validée ; essai local du fichier des séries réussi.
+- 2026-12-14 : modèles publiés, séries écrites en prod ; chantier clos, journal archivé.
