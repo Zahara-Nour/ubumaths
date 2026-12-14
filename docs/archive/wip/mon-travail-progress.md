@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR 11 ouverte (constructions)._
+_Mis à jour le 2026-12-14, après #4073 : chantier CLOS._
 
-- **État** : PR 1 à 10 mergées ; PR 11 (raccourci « Ajouter au cahier de texte » sur les constructions, lien ou « Pas encore disponible » dans « Mon travail », coche de l'élève) ouverte, revues faites. Carnets Python reportés (Q47) ; documents de l'assistant : rien.
-- **Prochaine action** : après le merge de la PR 11, reposer Q48 (citer les documents de chapitre — PDF, Drive — dans le cahier ?) ; selon la réponse, PR 12 ou clôture du chantier (versement dans `docs/systeme/`, journal archivé).
-- **En attente de David** : Q48.
-- **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2` ; exercice Python `e9e90000-…-0000000000f2` ; lignes de séries `e5e50000-…-0000000000a1` / `…a2` ; lignes de constructions `e6e60000-…-0000000000c1` (publiée) / `…c2` (brouillon) ; séances du 2026-12-14 de 1SPE 1) ; mono-professeur : l'« autre auteur » des tests est l'admin.
-- **Worktree / branche** : `ubumaths-wt-mon-travail-constructions` · `feat/mon-travail-constructions`.
+- **État** : clos. PR 1 à 11 mergées (fiches, Blocs, contrôles, exercices, exercices Python, séries, constructions). Décisions : ADR 0053 ; comportement : `docs/systeme/cours-et-chapitres.md`, `docs/systeme/messagerie-et-moderation.md` (« Mon travail »), `docs/systeme/ubumark.md` (liens des citations).
+- **Reporté** : carnets Python (Q47, aucun en usage) · ⚠️ **citer les documents de chapitre dans le cahier (Q48) : futur chantier IMPORTANT** (David, 2026-12-14), voir § Clôture.
+- **Worktree / branche** : aucun.
 
 ## 1. Origine
 
@@ -545,3 +543,11 @@ Type choisi par Claude à la demande de David (« choisis pour moi ») : les sé
 - **Rendu vu à l'écran** (`pnpm voir`, Chromium, décor ci-dessus) : « Mon travail » d'Élève 01 (publiée = lien + case ; brouillon = titre inerte + « Pas encore disponible » + case) ; page d'un brouillon côté prof (bouton aligné avec Modifier / Supprimer après retouche : il faisait passer « Supprimer » à la ligne). 0 erreur de console. Dialogue non ouvert à l'écran (module couvert par l'intégration).
 - **`security-auditor` (opus)** : aucun finding bloquant ; noté faible : ailleurs que dans « Mon travail », un brouillon cité garde un lien qui mène à une 404 (rien de révélé de plus que la ligne).
 - **`code-reviewer`** : aucun bloquant ni important. **Corrigés — mineurs** : le test « ne lit pas les constructions » vérifie l'absence d'appel ; test « classe d'un autre » renommé « classe inexistante » (mono-professeur) ; le brouillon vérifie le texte de la ligne écrite. **Notés** : repli en panne de lecture = lien générique (comme Python), réalignement prettier d'un tableau de `cours-et-chapitres.md`.
+
+### PR 11 — mergée (#4073, 2026-12-14)
+
+## Clôture (2026-12-14)
+
+- Chantier clos par David (« je valide »), après #4073. Le durable est déjà dans `docs/systeme/` (mis à jour PR par PR) et dans l'ADR 0053.
+- **Futur chantier IMPORTANT** (David : « important à faire ») : **citer les documents de chapitre (PDF, Drive) dans le cahier de texte**. `chapter_documents` (45 en prod, 18 publiés) n'est pas au catalogue des ressources ; le type `document` citable = `rag_documents` (0, sans page). À faire : type au catalogue (migration de la vue de recherche), adresse (stockage ou Drive), question d'accès (une ligne qui cite un document non publié l'ouvre-t-elle ? règle Q7), coche de l'élève, raccourci sur le document. Modèle : PR 11 (constructions).
+- Reportés aussi : carnets Python (2 en prod, aucun donné ni ouvert ; suivre exigerait une migration d'accès).
