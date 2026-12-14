@@ -418,6 +418,18 @@ export const giveAssessmentSchema = z.object({
 	assessmentId: uuidSchema
 });
 
+/** État pour la classe des exercices cités par les travaux à faire (mon-travail PR 8). */
+export const citedExercisesSchema = z.object({
+	classId: uuidSchema,
+	exerciseIds: z.array(uuidSchema).min(1).max(50)
+});
+
+/** « L'ouvrir à la classe » : donner un exercice cité à la classe de la séance. */
+export const openExerciseSchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema
+});
+
 /**
  * « Ajouter au cahier de texte » depuis la page d'une fiche (ADR 0053, Q5) : ce que le
  * dialogue demande pour une classe (`entryDate` absent : la séance par défaut).
@@ -456,6 +468,27 @@ export const addAssessmentSchema = z.object({
 		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
 		.default(''),
 	giveToClass: z.boolean().default(false)
+});
+
+/** « Ajouter au cahier de texte » depuis un exercice (mon-travail PR 8) : le formulaire. */
+export const addExerciseFormSchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema,
+	today: dateSchema,
+	entryDate: dateSchema.optional()
+});
+
+/** « Ajouter au cahier de texte » depuis un exercice : la ligne à écrire. */
+export const addExerciseSchema = z.object({
+	classId: uuidSchema,
+	exerciseId: uuidSchema,
+	entryDate: dateSchema,
+	dueDate: homeworkDueDateSchema,
+	extraText: z
+		.string()
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.default(''),
+	openToClass: z.boolean().default(false)
 });
 
 /** « Ajouter au cahier de texte » depuis un exercice Blocs : la ligne à écrire. */

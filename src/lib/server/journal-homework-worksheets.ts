@@ -22,11 +22,13 @@ import { resolve } from '$app/paths';
 import {
 	citedAssessments,
 	citedBlocklyExercises,
+	citedExercises,
 	citedWorksheets,
 	isCitationOnly
 } from '#lib/journal/homework-citations.ts';
 import { readSolvedPairs } from '#lib/server/journal-homework-blockly.ts';
 import { readCompletedAssessmentPairs } from '#lib/server/journal-homework-assessments.ts';
+import { readCompletedExercisePairs } from '#lib/server/journal-homework-exercises.ts';
 import { resolveExercisesAtDisplayNumbers } from '#lib/server/worksheets/display-number.ts';
 import { fetchStudentAssignmentViews } from '#lib/server/worksheets/student-assignment-view.ts';
 import {
@@ -499,6 +501,17 @@ export async function countAutoDoneStudents(
 			logger.error('[contrôles cités] Tentatives terminées illisibles :', cause);
 			doneAssessments = null;
 		}
+		const exercisesOf = new Map(autoLines.map((line) => [line.id, citedExercises(line.content)]));
+		// « Complété » illisible : même repli (les lignes qui citent un exercice gardent les coches)
+		let doneExercises: Set<string> | null;
+		try {
+			doneExercises = await readCompletedExercisePairs(supabase, studentIds, [
+				...new Set([...exercisesOf.values()].flat())
+			]);
+		} catch (cause) {
+			logger.error('[exercices cités] « Complété » illisibles :', cause);
+			doneExercises = null;
+		}
 		const positioned = new Set<string>();
 		if (studentIds.length > 0 && allExercises.size > 0) {
 			// Par pages : PostgREST rend 1 000 lignes au plus (30 élèves × 40 exercices les dépassent)
@@ -523,10 +536,12 @@ export async function countAutoDoneStudents(
 			const lineAssessments = assessmentsOf.get(line.id) ?? [];
 			if (lineBlocks.length > 0 && solvedBlocks === null) continue;
 			if (lineAssessments.length > 0 && doneAssessments === null) continue;
+			const linePlain = exercisesOf.get(line.id) ?? [];
+			if (linePlain.length > 0 && doneExercises === null) continue;
 			const limit = line.dueDate ?? entry.entryDate;
 			const seeing = (members ?? []).filter((m) => m.joined_at.slice(0, 10) <= limit);
 			out[line.id] =
-				lineLinks.length + lineBlocks.length + lineAssessments.length === 0
+				lineLinks.length + lineBlocks.length + lineAssessments.length + linePlain.length === 0
 					? 0
 					: seeing.filter(
 							(m) =>
@@ -540,7 +555,8 @@ export async function countAutoDoneStudents(
 									);
 								}) &&
 								lineBlocks.every((id) => solvedBlocks?.has(`${m.student_id}:${id}`)) &&
-								lineAssessments.every((id) => doneAssessments?.has(`${m.student_id}:${id}`))
+								lineAssessments.every((id) => doneAssessments?.has(`${m.student_id}:${id}`)) &&
+								linePlain.every((id) => doneExercises?.has(`${m.student_id}:${id}`))
 						).length;
 		}
 	} catch (cause) {

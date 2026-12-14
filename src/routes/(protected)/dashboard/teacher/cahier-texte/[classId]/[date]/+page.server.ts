@@ -43,14 +43,17 @@ import {
 import {
 	citedAssessments,
 	citedBlocklyExercises,
+	citedExercises,
 	citedWorksheets
 } from '#lib/journal/homework-citations.ts';
 import { readClassBlocklyStates } from '#lib/server/journal-homework-blockly.ts';
 import { readClassAssessmentStates } from '#lib/server/journal-homework-assessments.ts';
+import { readClassExerciseStates } from '#lib/server/journal-homework-exercises.ts';
 import type {
 	ClassAssessmentState,
 	ClassBlocklyState,
-	ClassDistribution
+	ClassDistribution,
+	ClassExerciseState
 } from '#lib/types/journal.ts';
 import { getUpcomingSessionDates } from '#lib/server/class-sessions.ts';
 import { z } from 'zod';
@@ -77,7 +80,7 @@ const dateParamSchema = z
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	// Only teachers can view this page
-	await requireRole(locals, 'teacher');
+	const { user } = await requireRole(locals, 'teacher');
 
 	const { classId, date } = params;
 
@@ -188,6 +191,18 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	} catch (e) {
 		logger.error('État des exercices Blocs cités illisible :', e);
 	}
+	// Exercices cités : ouverts à la classe ou non (mon-travail PR 8)
+	let citedExerciseStates: Record<string, ClassExerciseState> = {};
+	try {
+		citedExerciseStates = await readClassExerciseStates(
+			locals.supabase,
+			user.id,
+			classId,
+			homework.flatMap((h) => citedExercises(h.content))
+		);
+	} catch (e) {
+		logger.error('État des exercices cités illisible :', e);
+	}
 	// Contrôles cités : donnés à la classe ou non (mon-travail PR 6)
 	let citedAssessmentStates: Record<string, ClassAssessmentState> = {};
 	try {
@@ -271,6 +286,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		citedDistributions,
 		citedBlocklyStates,
 		citedAssessmentStates,
+		citedExerciseStates,
 		sessionDates,
 		hasSchedule,
 		curriculumTree,

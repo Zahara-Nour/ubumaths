@@ -26,6 +26,9 @@ const UNTITLED = 'Fiche';
 /** Libellé d'un exercice Blocs sans titre. */
 const UNTITLED_BLOCKLY = 'Exercice Blocs';
 
+/** Libellé d'un exercice sans titre. */
+const UNTITLED_EXERCISE = 'Exercice';
+
 /** Libellé d'un contrôle sans titre. */
 const UNTITLED_ASSESSMENT = 'Contrôle';
 
@@ -84,6 +87,19 @@ export function assessmentLineContent(
 	const label = (title ?? '').replace(LABEL_BREAKERS, ' ').replace(/\s+/g, ' ').trim();
 	return citationLine(
 		`[[assessment:${evaluationId.toLowerCase()}|${label || UNTITLED_ASSESSMENT}]]`,
+		extraText
+	);
+}
+
+/** La ligne d'un exercice (mon-travail PR 8) : sa référence, puis le texte en plus du prof. */
+export function exerciseLineContent(
+	exerciseId: string,
+	title: string | null | undefined,
+	extraText = ''
+): string {
+	const label = (title ?? '').replace(LABEL_BREAKERS, ' ').replace(/\s+/g, ' ').trim();
+	return citationLine(
+		`[[exercise:${exerciseId.toLowerCase()}|${label || UNTITLED_EXERCISE}]]`,
 		extraText
 	);
 }

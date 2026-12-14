@@ -72,7 +72,8 @@
 				shareToken: shareToken ?? fromContext.shareToken,
 				worksheetLinks: fromContext.worksheetLinks,
 				blocklyLinks: fromContext.blocklyLinks,
-				assessmentLinks: fromContext.assessmentLinks
+				assessmentLinks: fromContext.assessmentLinks,
+				exerciseLinks: fromContext.exerciseLinks
 			}
 		});
 	});

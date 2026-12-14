@@ -102,6 +102,12 @@ export interface ResourceRouteContext {
 	 * référence ne connaît pas.
 	 */
 	assessmentLinks?: Readonly<Record<string, string | null>>;
+	/**
+	 * Exercices cités, pour la carte d'un travail à faire : `null` quand l'exercice n'est pas
+	 * encore ouvert à l'élève (référence inerte, mon-travail PR 8). Clé : id de l'exercice, en
+	 * minuscules. Exercice absent : route générique.
+	 */
+	exerciseLinks?: Readonly<Record<string, string | null>>;
 }
 
 /**
@@ -205,7 +211,11 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 		icon: PencilRuler,
 		routes: {
 			teacher: (id) => resolve('/(protected)/dashboard/teacher/contenu/exercices/[id]', { id }),
-			student: (id) => resolve('/(protected)/dashboard/student/exercises/[id]', { id }),
+			// Carte d'un travail à faire : référence inerte tant que l'exercice n'est pas ouvert
+			student: (id, { exerciseLinks }) =>
+				exerciseLinks && id.toLowerCase() in exerciseLinks
+					? exerciseLinks[id.toLowerCase()]
+					: resolve('/(protected)/dashboard/student/exercises/[id]', { id }),
 			// The exercise UI lives under /dashboard/teacher, which the teacher layout
 			// closes to admins.
 			admin: null,

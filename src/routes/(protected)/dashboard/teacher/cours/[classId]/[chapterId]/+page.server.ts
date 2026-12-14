@@ -48,6 +48,7 @@ import {
 } from '#lib/server/validation/chapter-sections.ts';
 import {
 	setContentPublication,
+	ChapterExerciseOpenError,
 	setLinkedElementHidden,
 	setChapterSectionHidden,
 	listDistributedWorksheetIds,
@@ -751,11 +752,12 @@ export const actions: Actions = {
 		if (publicationError) {
 			logger.error('[setPublication] Écriture impossible :', publicationError);
 			return fail(500, {
-				// Exercice Blocs : publier l'ouvre à la classe ; un refus de l'ouverture
+				// Exercice (Blocs ou non) : publier l'ouvre à la classe ; un refus de l'ouverture
 				// (archivé, masqué, ouverture impossible) dit pourquoi. Jamais le message
 				// brut de Postgres (revue R5).
 				error:
-					publicationError instanceof ChapterBlocklyError
+					publicationError instanceof ChapterBlocklyError ||
+					publicationError instanceof ChapterExerciseOpenError
 						? publicationError.message
 						: PUBLISH_FAILED_ERROR,
 				action: 'setPublication'

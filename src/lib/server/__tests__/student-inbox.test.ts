@@ -465,6 +465,44 @@ describe('getStudentWorkInbox — affectation « public » d’un exercice', () 
 	});
 });
 
+describe('getStudentWorkInbox — exercice donné à la CLASSE (mon-travail PR 8, Q36)', () => {
+	it("n'est pas listé : il est ouvert à la classe, c'est le cahier qui le met dans « Mon travail »", async () => {
+		const mock = createMockSupabase();
+		mock.enqueue('class_members', [{ class_id: CLASS_A }]);
+		mock.enqueue('evaluation_assignments', []);
+		mock.enqueue('exercise_assignments', [
+			{
+				id: 'ea-classe',
+				exercise_id: 'ex-classe',
+				student_id: null,
+				class_id: CLASS_A,
+				is_active: true,
+				assigned_to_type: 'class',
+				assigned_by: 'teacher-1',
+				assigned_at: ISO.twoDaysAgo,
+				optional_deadline: ISO.threeDaysFromNow,
+				notes: null
+			}
+		]);
+		mock.enqueue('worksheet_assignment_classes', []);
+		mock.enqueue('worksheet_assignments', []);
+		mock.enqueue('worksheet_assignment_students', []);
+		mock.enqueue('python_exercise_assignments', []);
+
+		const inbox = await getStudentWorkInbox(mock.client, STUDENT);
+
+		expect(
+			[
+				...inbox.late,
+				...inbox.thisWeek,
+				...inbox.later,
+				...inbox.noDeadline,
+				...inbox.doneRecently
+			].filter((item) => item.source === 'exercise')
+		).toEqual([]);
+	});
+});
+
 describe('getStudentWorkInbox — A2 (dedup precedence)', () => {
 	it('dedups item assigned both directly and via class, preferring the direct one', async () => {
 		const mock = createMockSupabase();

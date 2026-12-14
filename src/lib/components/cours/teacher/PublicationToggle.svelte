@@ -18,6 +18,9 @@
 	Dépublier, en revanche, ne reprend rien : l'affectation reste, l'élève garde
 	la fiche dans « Mon travail ». On n'interrompt pas un travail en cours.
 
+	**Publier un exercice (Blocs ou non) l'OUVRE** à la classe du chapitre, sans le
+	mettre dans « Mon travail » (mon-travail PR 5 et PR 8) ; dépublier ne le ferme pas.
+
 	@module components/cours/teacher/PublicationToggle
 -->
 <script lang="ts">
@@ -53,8 +56,11 @@
 	);
 
 	const estFiche = $derived(contentType === 'worksheet');
-	/** Exercice Blocs : publier l'ouvre à la classe, sans le mettre dans « Mon travail ». */
-	const estBlocs = $derived(contentType === 'blockly');
+	/**
+	 * Exercice (Blocs ou non) : publier l'ouvre à la classe, sans le mettre dans « Mon travail »
+	 * (mon-travail PR 5 et PR 8).
+	 */
+	const ouvreExercice = $derived(contentType === 'blockly' || contentType === 'exercise');
 </script>
 
 <div class="flex items-center gap-2">
@@ -92,12 +98,12 @@
 			title={published
 				? estFiche
 					? 'Retirer du chapitre — les élèves la gardent dans « Mon travail »'
-					: estBlocs
+					: ouvreExercice
 						? 'Retirer du chapitre — l’exercice reste ouvert à la classe'
 						: 'Retirer de la vue des élèves'
 				: estFiche
 					? 'Publier ET distribuer à toute la classe, immédiatement'
-					: estBlocs
+					: ouvreExercice
 						? 'Publier ET ouvrir l’exercice à toute la classe (rien dans « Mon travail »)'
 						: 'Mettre à disposition des élèves'}
 		>
@@ -106,7 +112,7 @@
 				Retirer
 			{:else}
 				<Eye class="mr-1 h-4 w-4" />
-				{estFiche ? 'Publier et distribuer' : estBlocs ? 'Publier et ouvrir' : 'Publier'}
+				{estFiche ? 'Publier et distribuer' : ouvreExercice ? 'Publier et ouvrir' : 'Publier'}
 			{/if}
 		</Button>
 	</form>

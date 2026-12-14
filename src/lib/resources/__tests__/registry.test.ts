@@ -212,6 +212,20 @@ describe('resolveResource', () => {
 		expect(vers()).toBeNull();
 	});
 
+	it('un exercice cité par un travail à faire : son lien, ou rien tant qu’il n’est pas ouvert (mon-travail PR 8)', () => {
+		const id = 'ABCDEF12-3456-4789-8abc-def012345678';
+		const vers = (exerciseLinks?: Record<string, string | null>) =>
+			resolveResource('exercise', id, { role: 'student', context: { exerciseLinks } }).url;
+
+		expect(vers({ [id.toLowerCase()]: `/dashboard/student/exercises/${id.toLowerCase()}` })).toBe(
+			`/dashboard/student/exercises/${id.toLowerCase()}`
+		);
+		expect(vers({ [id.toLowerCase()]: null })).toBeNull();
+		// Hors d'une carte de travail à faire : la route générique, comme avant
+		expect(vers({})).toBe(`/dashboard/student/exercises/${id}`);
+		expect(vers()).toBe(`/dashboard/student/exercises/${id}`);
+	});
+
 	it('une série se lance par son lien, pour l’élève comme sans compte, sans jeton', () => {
 		// Décision 17 du chantier cahier-de-texte : d'où qu'elle vienne.
 		for (const role of ['student', 'public'] as const) {

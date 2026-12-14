@@ -1094,16 +1094,28 @@ export async function studentHasAccess(
 	exerciseId: string,
 	studentId: string
 ): Promise<boolean> {
+	try {
+		return await readStudentExerciseAccess(supabase, exerciseId, studentId);
+	} catch (cause) {
+		logger.error('Error checking exercise access:', cause);
+		return false;
+	}
+}
+
+/**
+ * Même question que `studentHasAccess`, mais une panne LÈVE au lieu de répondre « non » :
+ * pour l'appelant qui doit distinguer « pas ouvert » de « illisible » (mon-travail PR 8).
+ */
+export async function readStudentExerciseAccess(
+	supabase: TypedSupabaseClient,
+	exerciseId: string,
+	studentId: string
+): Promise<boolean> {
 	const { data, error } = await callExerciseAccess(supabase, {
 		p_exercise_id: exerciseId,
 		p_student_id: studentId
 	});
-
-	if (error) {
-		logger.error('Error checking exercise access:', error);
-		return false;
-	}
-
+	if (error) throw new Error(String(error?.message ?? error));
 	return data === true;
 }
 

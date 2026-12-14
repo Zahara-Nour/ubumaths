@@ -24,6 +24,7 @@ import { journalContentPreview } from '#lib/journal/content.ts';
 import {
 	citedAssessments,
 	citedBlocklyExercises,
+	citedExercises,
 	citedWorksheets,
 	isCitationOnly
 } from '#lib/journal/homework-citations.ts';
@@ -33,6 +34,7 @@ import {
 } from '#lib/server/journal-homework-worksheets.ts';
 import { readStudentHomeworkBlocks } from '#lib/server/journal-homework-blockly.ts';
 import { readStudentHomeworkAssessments } from '#lib/server/journal-homework-assessments.ts';
+import { readStudentHomeworkExercises } from '#lib/server/journal-homework-exercises.ts';
 
 const logger = createServerLogger('server/student-inbox');
 
@@ -97,7 +99,7 @@ export async function getStudentWorkInbox(
 		homeworkItems
 	] = await Promise.all([
 		fetchAssessmentItems(supabase, userId, classIds),
-		fetchExerciseItems(supabase, userId, classIds),
+		fetchExerciseItems(supabase, userId),
 		fetchWorksheetItems(supabase, userId),
 		fetchPythonItems(supabase, userId, classIds),
 		fetchPythonNotebookItems(supabase, userId, classIds),
@@ -367,27 +369,29 @@ type ExerciseAssignmentRow = Tables<'exercise_assignments'>;
 type ExerciseCompletionRow = Tables<'exercise_completions'>;
 type ExerciseRow = Tables<'exercises'>;
 
+/**
+ * Exercices donnés à l'élève, à SON NOM (mon-travail PR 8, Q36).
+ *
+ * L'affectation à une CLASSE ouvre l'exercice sans le mettre dans « Mon travail » (ADR 0053),
+ * comme les fiches et les exercices Blocs : c'est un travail à faire du cahier qui l'y met, avec
+ * son échéance. Pas d'affectation « public » non plus : elle n'ouvre l'exercice à personne
+ * (décision du 2026-11-26).
+ */
 async function fetchExerciseItems(
 	supabase: TypedSupabaseClient,
-	userId: string,
-	classIds: string[]
+	userId: string
 ): Promise<WorkItem[]> {
-	// Pas d'affectation « public » : elle n'ouvre l'exercice à personne (décision
-	// du 2026-11-26), la carte mènerait à un refus.
-	const orClauses = [`student_id.eq.${userId}`];
-	if (classIds.length > 0) {
-		orClauses.push(`class_id.in.(${classIds.join(',')})`);
-	}
-
 	const { data: assignmentsRaw, error: assignmentsErr } = await supabase
 		.from('exercise_assignments')
 		.select('*')
 		.eq('is_active', true)
-		.or(orClauses.join(','));
+		.eq('assigned_to_type', 'student')
+		.eq('student_id', userId);
 	logError('exercise.assignments', assignmentsErr);
 
+	// Le filtre de la requête, redit : une affectation à une classe ou « public » ne fait pas de carte
 	const assignments = ((assignmentsRaw ?? []) as ExerciseAssignmentRow[]).filter(
-		(assignment) => assignment.assigned_to_type !== 'public'
+		(assignment) => assignment.assigned_to_type === 'student' && assignment.student_id === userId
 	);
 	if (assignments.length === 0) return [];
 
@@ -868,7 +872,8 @@ export function homeworkDueAt(dueDate: string | null): string | null {
 }
 
 /**
- * « Fait » d'une ligne qui ne fait que citer : chaque partie citée (fiches, Blocs, contrôles) faite ; la
+ * « Fait » d'une ligne qui ne fait que citer : chaque partie citée (fiches, Blocs, contrôles,
+ * exercices) faite ; la
  * date est la plus récente. Une partie absente (rien de ce type cité) ne compte pas.
  */
 function automaticDoneAt(parts: readonly ({ doneAt: string | null } | undefined)[]): string | null {
@@ -902,7 +907,7 @@ async function fetchHomeworkItems(
 	}
 	if (rows.length === 0) return [];
 
-	const [hide, cited, blocks, assessments] = await Promise.all([
+	const [hide, cited, blocks, assessments, exercises] = await Promise.all([
 		assessmentMaskFor(
 			supabase,
 			rows.map((row) => row.content)
@@ -916,7 +921,9 @@ async function fetchHomeworkItems(
 		// Exercices Blocs cités : ouverts ou non, réussis ou non (mon-travail PR 4)
 		readStudentHomeworkBlocks(supabase, userId, rows),
 		// Contrôles cités : donnés ou non, faits ou non (mon-travail PR 6)
-		readStudentHomeworkAssessments(supabase, userId, rows)
+		readStudentHomeworkAssessments(supabase, userId, rows),
+		// Exercices cités : ouverts ou non, complétés ou non (mon-travail PR 8)
+		readStudentHomeworkExercises(supabase, userId, rows)
 	]);
 
 	return rows.flatMap((row) => {
@@ -925,6 +932,7 @@ async function fetchHomeworkItems(
 		const worksheets = cited.get(row.homeworkId);
 		const blocklyExercises = blocks.get(row.homeworkId);
 		const citedControls = assessments.get(row.homeworkId);
+		const citedPlain = exercises.get(row.homeworkId);
 		// Ligne qui ne fait que citer des fiches et des exercices Blocs : « fait »
 		// quand tous le sont, la coche de l'élève ne compte pas (point 4 ; PR 4,
 		// point 2). Sinon, sa coche.
@@ -938,7 +946,8 @@ async function fetchHomeworkItems(
 			automatic &&
 			citedControls?.cardsShown &&
 			citedWorksheets(row.content).length === 0 &&
-			citedBlocklyExercises(row.content).length === 0
+			citedBlocklyExercises(row.content).length === 0 &&
+			citedExercises(row.content).length === 0
 		) {
 			return [];
 		}
@@ -948,7 +957,8 @@ async function fetchHomeworkItems(
 			? automaticDoneAt([
 					citedWorksheets(row.content).length > 0 ? (worksheets ?? unread) : undefined,
 					citedBlocklyExercises(row.content).length > 0 ? (blocklyExercises ?? unread) : undefined,
-					citedAssessments(row.content).length > 0 ? (citedControls ?? unread) : undefined
+					citedAssessments(row.content).length > 0 ? (citedControls ?? unread) : undefined,
+					citedExercises(row.content).length > 0 ? (citedPlain ?? unread) : undefined
 				])
 			: row.doneAt;
 		return [
@@ -982,6 +992,17 @@ async function fetchHomeworkItems(
 								notGiven: citedControls.notGiven,
 								done: citedControls.done,
 								total: citedControls.total
+							}
+						}
+					: {}),
+				...(citedPlain
+					? {
+							citedExercises: {
+								automatic,
+								links: citedPlain.links,
+								notOpen: citedPlain.notOpen,
+								done: citedPlain.done,
+								total: citedPlain.total
 							}
 						}
 					: {}),
