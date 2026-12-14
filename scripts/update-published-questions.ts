@@ -36,7 +36,8 @@
  *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6, fonctions-erreurs-3,
  *          logarithme-erreurs-tspe, series-2de-information, division-erreurs-6,
  *          ajustement-erreurs-tcomp, series-2de-vecteurs, fractions-erreurs-6,
- *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3, angles-erreurs-6
+ *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3, angles-erreurs-6,
+ *          series-2de-equations
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -433,6 +434,24 @@ const SERIES_2DE_INFORMATION: readonly string[] = [
 	'e12e58cb-1630-4bfe-bb43-5726c325a918' // 2 « Trouver le coefficient multiplicateur »
 ];
 
+/** Erreurs prévues des modèles publiés repris dans les séries des Équations et inéquations (2de) */
+const SERIES_2DE_EQUATIONS: readonly string[] = [
+	'29d74cf6-a8bc-4545-b83c-d772ec6e3f0f', // 2 « Résoudre une inéquation a + x ⩾ b »
+	'4563f7c5-b7bb-4c0d-bc39-6be10205f6c4', // 2 « Résoudre une équation ax = b »
+	'57585d68-65d1-42ce-b146-99b924b517b3', // 2 « Ajouter des inégalités »
+	'58984eff-03a7-4cf6-9050-a486e7eefee9', // 2 « Résoudre une équation a + x = b »
+	'75439740-73da-4257-8896-6b64a9332e21', // 2 « Résoudre une inéquation ax + b > 0 »
+	'834c734f-7887-4b08-8758-9f5002011f3f', // 2 « Résoudre une équation ax + b = cx + d »
+	'ab668c94-7f69-4cb9-9d50-cdeec974af6c', // 2 « Mettre un problème en inéquation »
+	'ac9579d6-7d48-4b88-8d2f-e8c5319867db', // 2 « Résoudre une équation x² = a »
+	'bb3b8e76-e6de-4987-94c4-207e4f5acec0', // 2 « Résoudre une équation produit nul »
+	'bb5fa6ef-004d-4828-8277-a2aa3a2a6eba', // 2 « Résoudre une inéquation ax + b ⩾ cx + d »
+	'cf796fab-520e-4d68-9d6f-756e7c2afaa9', // 2 « Résoudre une inéquation ax ⩾ b »
+	'd15b096f-50d8-49c5-9b5b-9d9363d55f1d', // 2 « Multiplier une inégalité par un réel »
+	'e8ce1278-4f9c-4be5-9e45-e6323239a42b', // 2 « Résoudre une équation ax + b = 0 »
+	'ea999fe0-0831-41bc-bc63-7ab0da4fef26' // 2 « Démontrer que $\sqrt{ab}\leqslant\frac{a+b}{2}$ »
+];
+
 /** Erreurs prévues des modèles publiés repris dans les séries des Vecteurs (2de) */
 const SERIES_2DE_VECTEURS: readonly string[] = [
 	'1422eeb1-1915-4c40-841f-5e08cffb89fb', // 2 « Écrire un vecteur avec deux vecteurs non colinéaires »
@@ -800,6 +819,10 @@ const LOTS: Record<string, Lot> = {
 	'series-2de-vecteurs': {
 		dossier: 'scripts/questions/2-series-vecteurs-publies',
 		cibles: SERIES_2DE_VECTEURS
+	},
+	'series-2de-equations': {
+		dossier: 'scripts/questions/2-series-equations-publies',
+		cibles: SERIES_2DE_EQUATIONS
 	},
 	'ajustement-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-ajustement-erreurs',
