@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, composition proposée._
+_Mis à jour le 2026-12-14, composition validée, phases 0 proposées._
 
-- **État** : découpage et composition proposés (page à cocher publiée) · **Prochaine action** : phases 0 du lot
-  (14 modèles neufs) et des erreurs prévues (2 cases), après la réponse de David · **En attente de David** :
-  validation de la composition et des 3 questions ci-dessous · **Pièges en cours** : 0 chapitre de classe lié
-  (séries publiées nulle part tant qu'une classe n'est pas liée) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : composition validée ; phases 0 du lot (14 modèles neufs) et des erreurs prévues (2 cases) proposées ·
+  **Prochaine action** : après le « oui » de David, worktree `../ubumaths-wt-series-6e-angles`, générateur
+  `docs/wip/questions/series-6e-angles.py`, puis `series-6e-angles-erreurs.py` · **En attente de David** :
+  validation des deux phases 0 · **Pièges en cours** : 0 chapitre de classe lié (séries publiées nulle part tant
+  qu'une classe n'est pas liée) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -73,6 +74,101 @@ tel quel dans l'arbre. Tortue et robot (94d75415) hors bilan.
 3. Erreurs prévues des 2 cases des modèles repris : les écrire dans ce chantier, avec une phase 0 à part ?
    Recommandation : oui.
 
+### Réponse de David (2026-12-14)
+
+« oui » : composition validée ; **2. oui** (Préparation « Les angles au CM2 », `niveauxPreparation: ["CM2"]`) ;
+**3. oui** (erreurs prévues des modèles repris dans ce chantier, phase 0 à part).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-14)
+
+14 modèles neufs, en brouillon, `grades: ['6']`, un point de 6e par modèle, rangés sous le nœud de leur groupe
+(« Angles », « mesure en degrés », « construction », « médiatrice et bissectrice »). Formes : **Cours** = 4 cartes
+(`courseCard`, chacune un modèle à part, non évaluable) et 3 vrai/faux ; **Méthodes** = choix **simple** de la
+démarche, sans calcul, ou étapes à ranger. Chaque variation a un coup de pouce et une correction. Aucune case à
+saisie : pas d'erreur prévue à écrire (une case à choix n'en prend pas) ; le piège de chaque mauvaise option est
+expliqué dans la correction. Titres préfixés « Cours : », « Vrai ou faux : », « Méthode : », distincts des modèles
+de la prod (vérifié par la simulation). Question d'accès : personne ne lit rien de neuf (brouillons, visibles des
+seuls admin et prof).
+
+**A. Vocabulaire des angles · Cours** (6-168, nœud « Angles »)
+
+1. C1 Carte « Un angle et sa nature » : sommet, deux côtés (des demi-droites), notation $\widehat{xOy}$ ou
+   $\widehat{AOB}$, le sommet au milieu ; nul 0°, aigu entre 0° et 90°, droit 90° (codé par un petit carré), obtus
+   entre 90° et 180°, plat 180° (côtés dans le prolongement), plein 360° ; figure : les six angles.
+2. C2 Carte « Angles adjacents, opposés par le sommet, supplémentaires » : adjacents = même sommet, un côté commun,
+   de part et d'autre de ce côté ; opposés par le sommet = côtés dans le prolongement l'un de l'autre (deux droites
+   sécantes) ; supplémentaires = somme 180°, adjacents ou non ; figures.
+3. C3 Vrai ou faux, 3 var. : « dans $\widehat{ABC}$, le sommet de l'angle est $B$ » (vrai, lettres tirées) ; « un
+   angle obtus mesure plus de 180° » (faux) ; « deux angles supplémentaires sont toujours adjacents » (faux). ×2
+
+**B. Calculer un angle sur une figure · Méthodes** (6-168, nœud « Angles »)
+
+1. M1 « [AD) partage l'angle $\widehat{BAC}$ ; on connaît $\widehat{BAD}$. Comment trouver $\widehat{DAC}$ ? »
+   choix simple, 2 var. : angle droit → 90° − $\widehat{BAD}$ ; angle plat (B, A, C alignés) → 180° −
+   $\widehat{BAD}$ (pièges : l'autre soustraction ; $\widehat{BAD}$ + 90° ; le mesurer au rapporteur), mesure tirée.
+   ×2
+2. M2 « La figure est tracée à main levée. Pour connaître $\widehat{DAC}$, que faire ? » choix simple : le calculer
+   avec les mesures données (pièges : le mesurer au rapporteur sur la figure ; l'estimer à l'œil ; on ne peut pas le
+   savoir), mesures tirées. ×1
+
+**C. Mesurer un angle · Cours** (6-169, nœud « mesure en degrés »)
+
+1. C4 Carte « Mesurer un angle au rapporteur » : l'unité est le degré (angle droit = 90°) ; centre du rapporteur
+   sur le sommet, un 0 sur un côté, lire où passe l'autre côté sur la graduation qui part de ce 0 ; estimer d'abord
+   (aigu ou obtus) pour ne pas lire la mauvaise graduation ; la mesure ne dépend pas de la longueur des côtés ; figure.
+2. C5 Vrai ou faux, 3 var. : « la mesure d'un angle dépend de la longueur de ses côtés » (faux) ; « on pose le
+   centre du rapporteur sur le sommet de l'angle » (vrai) ; « un angle obtus se lit sur la graduation qui donne
+   moins de 90° » (faux). ×2
+
+**D. Mesurer un angle · Méthodes** (6-169, nœud « mesure en degrés »)
+
+1. M3 « Mesurer un angle au rapporteur » : 3 étapes à ranger (placer le centre du rapporteur sur le sommet ; aligner
+   un 0 sur un côté ; lire, sur la graduation qui part de ce 0, où passe l'autre côté). ×1
+2. M4 « L'angle est obtus (ou aigu). Sur le rapporteur, l'autre côté passe entre les nombres 50 et 130. Quelle est
+   sa mesure ? » choix simple : la graduation qui va avec la nature de l'angle (pièges : l'autre nombre ; 180° ; on ne
+   peut pas savoir), nombres tirés (n et 180 − n), aigu ou obtus tiré. ×1
+
+**E. Construire un angle · Méthodes** (6-170, nœud « construction »)
+
+1. M5 « Construire la demi-droite [Oy) telle que $\widehat{xOy} = 65°$ » : 4 étapes à ranger (placer le centre du
+   rapporteur en O ; aligner un 0 sur [Ox) ; marquer un point à 65° sur la graduation qui part de ce 0 ; tracer la
+   demi-droite d'origine O qui passe par ce point), mesure tirée. ×1
+
+**F. Bissectrice d'un angle · Cours** (6-171, nœud « médiatrice et bissectrice »)
+
+1. C6 Carte « La bissectrice d'un angle » : la demi-droite qui part du sommet et partage l'angle en deux angles de
+   même mesure ; chacun mesure la moitié de l'angle ; codage des deux angles égaux ; figure.
+2. C7 Vrai ou faux, 3 var. : « la bissectrice d'un angle de 70° fait 35° avec chacun de ses côtés » (vrai, mesure
+   paire tirée) ; « une demi-droite qui part du sommet est toujours la bissectrice de l'angle » (faux) ; « la
+   bissectrice partage l'angle en deux angles de même mesure » (vrai). ×2
+
+**G. Bissectrice d'un angle · Méthodes** (6-172, nœud « médiatrice et bissectrice »)
+
+1. M6 « Construire au compas la bissectrice d'un angle $\widehat{xOy}$ » : 3 étapes à ranger (un arc de centre O
+   coupe [Ox) en M et [Oy) en N ; deux arcs de même rayon, de centres M et N, se coupent en P ; tracer [OP)). ×1
+2. M7 « Construire au rapporteur la bissectrice d'un angle de 64° : que faire ? » choix simple : construire, à partir
+   d'un côté, un angle de 32° (pièges : un angle de 64° ; un angle de 128° ; joindre le sommet au milieu d'un segment
+   qui relie deux points pris au hasard sur les côtés), mesure paire tirée. ×1
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → C3, M1, M2, C5, M3, M4, M5 ; partie 2 →
+C7, M6, M7.
+
+## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-14)
+
+2 modèles repris, **2 cases** sans erreur prévue (variations depuis 1). Chaque erreur a son message au tutoiement et
+sa spec `incorrect` ; une erreur qui tombe sur la bonne réponse d'un tirage est ignorée par le juge. Ensuite :
+export, `update-published-questions.ts` en simulation, lancé par David.
+
+- **c8741112 v3** (supplémentaire d'un angle de a°, a de 20 à 70 ; ex. 40 → 140) : complémentaire 90 − a (50,
+  confusion avec l'angle droit) ; 360 − a (320, confusion avec l'angle plein) ; a recopié (40).
+- **e60b68f8 v3** (angle entier d'après sa moitié c, c de 20 à 80 ; ex. 35 → 70) : c ÷ 2 (17,5, la bissectrice
+  « divise » toujours) ; c recopié (35). Deux seulement : pas de troisième erreur réelle.
+
+### Question posée à David
+
+Les deux phases 0 (14 modèles neufs ; erreurs prévues de 2 cases) : oui ? Recommandation : oui.
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 6 points, 9 modèles de 6e et 4 de CM exportés et lus ; composition et page publiées.
+- 2026-12-14 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
