@@ -2,14 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4043 et `db:migrate`._
+_Mis à jour le 2026-12-14, après #4049. Chantier CLOS, journal archivé._
 
-- **État** : 20 brouillons en prod, erreurs prévues des 12 publiés écrites en prod, #4043 mergée (lot, migration de
-  rangement, fichier des séries sans ids) ; la migration `20261214064353` est la seule en attente en prod ·
-  **Prochaine action** : après `db:migrate`, vérifier le rangement, puis relecture des 20 brouillons dans
-  `/dev/modeles?noeud=6&statut=draft`, `publier-lot` (simulation), et branche `feat/series-6e-fractions-fichier`
-  pour l'écriture des séries · **En attente de David** : `publier-lot --publier` (relecture validée), puis écriture des séries (`creer-series-chapitre --publier`, worktree `-fichier`) · **Pièges en cours** : 0 chapitre de
-  classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-fractions-fichier`, `feat/series-6e-fractions-fichier`.
+- **État** : 20 modèles neufs publiés, erreurs prévues de 12 modèles publiés, 21 séries rattachées au modèle de
+  chapitre (0 chapitre de classe lié) · **Prochaine action** : aucune (ch. suivant : `/series-chapitre 6`) ·
+  **En attente de David** : rien · **Worktree / branche** : retirés.
 
 ---
 
@@ -261,3 +258,7 @@ admin --chrome`) de P1, A1, M4, M7 : énoncés, cases, choix lisibles, 0 erreur 
   locaux publiés (SQL) ; copie sans 3e683a73, 0a21fe2f, eae76a51, 727794bb (absents en local) : 21 enregistrées,
   rattachées, publiées ; relance = 0 écriture ; `pnpm voir --compte prof` : Préparation, groupes, Bilan en fin de
   partie, 0 erreur de console.
+- Écriture des séries lancée par David : 21 enregistrées, 21 rattachées, 0 publication (aucun chapitre lié) ;
+  vérifié en prod : 21 séries (20 typées, toutes avec notion et partie), 76 items. Ids commités, #4049 mergée.
+- Journal d'année : ch. 5 coché, ligne « Préparations à revoir » remplie ; aucune ligne « À revoir » des niveaux
+  suivants n'attendait ce chapitre.
