@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR du lot ouverte._
+_Mis à jour le 2026-12-14, après #4090._
 
-- **État** : 20 brouillons créés en prod (ids commités) ; migration de rangement `20261214212738` écrite, test vert
-  avec / rouge sans, `security-auditor` sans finding ; PR du lot ouverte · **Prochaine action** : après le merge,
-  `migration list --linked`, puis David : `update-published-questions --lot symetrie-erreurs-6 --publier`, `db:migrate`,
-  relecture et `publier-lot --publier` ; ensuite essai local du fichier des séries et `creer-series-chapitre --publier`
-  · **En attente de David** : rien avant le merge · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
-  branche** : `../ubumaths-wt-series-6e-symetrie`, `feat/series-6e-symetrie`.
+- **État** : PR #4090 mergée (lot, erreurs prévues, migration de rangement, fichier des séries) ; worktree retiré ;
+  seule `20261214212738` en attente en prod (989 sur `main`, 988 appliquées) · **Prochaine action** : David lance,
+  depuis le dépôt principal, `update-published-questions --lot symetrie-erreurs-6 --publier` puis `pnpm db:migrate` ;
+  vérifier en prod (20 avec nœud et point) ; relecture dans `/dev/modeles?noeud=6&statut=draft` ; `publier-lot
+--publier` par David ; puis essai local du fichier des séries (worktree `series-6e-symetrie-fichier`) et
+  `creer-series-chapitre --publier` par David · **En attente de David** : les deux commandes ci-dessus · **Pièges en
+  cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
 
 ---
 
@@ -245,3 +246,4 @@ Les deux phases 0 (20 modèles neufs ; erreurs prévues de 3 cases) : oui ? Reco
 - 2026-12-14 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-14 : phases 0 validées ; lot écrit (20 modèles) et erreurs prévues (9), specs vertes, essai local.
 - 2026-12-14 : brouillons créés en prod ; migration de rangement, test, revue ; fichier des séries simulé ; PR ouverte.
+- 2026-12-14 : PR #4090 mergée ; seule notre migration en attente en prod.
