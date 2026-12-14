@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, brouillons créés en prod (PR #4054 ouverte)._
+_Mis à jour le 2026-12-14, migration de rangement écrite (PR #4054 ouverte)._
 
-- **État** : 14 brouillons créés en prod par David (ids dans `scripts/questions/6e-series-angles/*.json`) ;
-  PR #4054 ouverte, pas mergée · **Prochaine action** : migration de rangement (nœuds + points) sur la même
-  branche, après la question d'accès · **En attente de David** : `update-published-questions --lot
-angles-erreurs-6 --publier` (pas encore lancé), réponse à la question d'accès · **Pièges en cours** : 0
-  chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-angles`, `feat/series-6e-angles`.
+- **État** : 14 brouillons en prod, erreurs prévues écrites (c8741112 : 9, e60b68f8 : 13) ; migration
+  `20261214100052` sur la branche, test vert avec, rouge sans · **Prochaine action** : revue `security-auditor`,
+  push, `pr:merger 4054`, puis `db:migrate` (lire `migration list --linked` avant) · **En attente de David** :
+  `db:migrate` après le merge · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
+  `../ubumaths-wt-series-6e-angles`, `feat/series-6e-angles`.
 
 ---
 
@@ -197,3 +197,17 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues de 2 cases) : oui ? Reco
 - 2026-12-14 : chapitre retrouvé, 6 points, 9 modèles de 6e et 4 de CM exportés et lus ; composition et page publiées.
 - 2026-12-14 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-14 : phases 0 validées ; lot écrit (14 modèles) et erreurs prévues (5), specs vertes, essai local.
+
+## Écritures en prod et rangement (2026-12-14)
+
+- `create-questions --publier` lancé par David : 14 brouillons (34b33d6e, 9afeabba, 372572f4, ec819477, bc583117,
+  b25e6c84, 25c3514a, 816e2b9a, fae1647c, e071c93f, 6e26f757, 1adf60c0, 41a6f2c2, f602a2fb), ids écrits et
+  commités ; vérifié en prod : brouillons, titres attendus.
+- `update-published-questions --lot angles-erreurs-6 --publier` lancé par David : 2 modifiés ; vérifié en prod :
+  erreurs prévues 6 → 9 (c8741112) et 11 → 13 (e60b68f8).
+- Question d'accès : personne ne lit de contenu neuf (brouillons ; liens aux points lisibles par tout
+  authentifié, comme pour tous les modèles rangés). Tranchée par David (« je te suis »).
+- `migration-rangement.ts` → `20261214100052_questions_6e_series_angles_rangement_tags.sql` + fixture ; test
+  `migrations-rangement-tags` vert avec, **rouge sans** (5 échecs ; fichier écarté puis remis, diff vide).
+- Fusion de `main` : conflit sur la liste des lots d'`update-published-questions.ts`, résolu en gardant tous les
+  lots ; simulation du lot : 2 cibles identiques, specs vertes.
