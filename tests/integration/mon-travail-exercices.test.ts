@@ -398,6 +398,20 @@ describe('Prof : compte et état dans l’éditeur', () => {
 		]);
 	});
 
+	it('affectation de la classe posée par un autre compte : pas « ouvert » à tort (audit)', async () => {
+		const exo = await nouvelExercice();
+		await sql(
+			`insert into public.exercise_assignments (exercise_id, assigned_to_type, class_id, assigned_by)
+			 values ($1, 'class', $2, $3)`,
+			[exo, classeId, adminId]
+		);
+
+		expect(await openExerciseToClass(prof as never, profId, classeId, exo)).toMatchObject({
+			ok: false,
+			status: 500
+		});
+	});
+
 	it('affectation de la classe désactivée : rouverte, pas doublée', async () => {
 		const exo = await nouvelExercice();
 		await ouvrirALaClasse(exo, false);

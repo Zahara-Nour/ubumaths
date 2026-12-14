@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-14, PR 8 (exercices) en cours, pas encore ouverte._
 
-- **État** : PR 1 à 7 mergées. PR 8 (exercices cités, publier = ouvrir) : phase 0 validée, code + tests + doc commités sur la branche, à jour avec `origin/main`, rendu vu à l'écran (§ « PR 8 — fait »). Revues `code-reviewer` (opus) et `security-auditor` lancées le 2026-12-14, résultats pas encore lus.
-- **Prochaine action** : relancer les deux revues sur `git diff origin/main...HEAD -- src tests` (leurs résultats se perdent au `/clear`), corriger, puis pousser et ouvrir la PR, `pnpm pr:merger <n>`. Ensuite : type suivant (Python, séries, carnets, constructions, documents).
+- **État** : PR 1 à 7 mergées. PR 8 (exercices cités, publier = ouvrir) : phase 0 validée, code + tests + doc commités sur la branche, à jour avec `origin/main`, rendu vu à l'écran (§ « PR 8 — fait »). `security-auditor` : aucun bloquant, finding 1 corrigé (§ « PR 8 — audit »). `code-reviewer` (opus) lancé, résultat pas encore lu.
+- **Prochaine action** : relancer `code-reviewer` (opus) sur `git diff origin/main...HEAD -- src tests` (son résultat se perd au `/clear`), corriger, puis pousser et ouvrir la PR, `pnpm pr:merger <n>`. Ensuite : type suivant (Python, séries, carnets, constructions, documents).
 - **En attente de David** : rien.
 - **Pièges en cours** : décor fictif en base de dev (exercices `e8e80000-…-0000000000e1` / `…e2`, séance du 2026-12-14 de 1SPE 1 ; chapitre « Géométrie repérée (essai) », modèle « Blocs (essai) ») ; serveur de dev du worktree sur le port 5176 ; mono-professeur : l'« autre auteur » des tests est l'admin.
 - **Worktree / branche** : `../ubumaths-wt-mon-travail-exercices`, `feat/mon-travail-exercices`.
@@ -426,3 +426,9 @@ Verdict : à corriger. `check:incremental` 0 erreur.
 - **Écarts au plan** : aucun. Le titre d'un exercice cité reste dans le texte de la ligne (écrit par le prof), comme pour les autres types.
 - **Rendu vu à l'écran** (`pnpm voir`, Chromium, décor fictif en base de dev : exercices « Fractions (essai) ouvert » `e8e80000-…-0000000000e1` donné à 1SPE 1 et « Équations (essai) pas ouvert » `…e2`, séance du 2026-12-14) : « Mon travail » d'Élève 01 (ligne sans lien + « Pas encore ouvert par ton professeur » ; ligne mixte avec lien, « Exercice fait » et case) ; éditeur du prof (« Ouvert à la classe », « Pas encore ouvert à la classe » + bouton, compte « 1 / 6 ») ; page de l'exercice (« Ajouter au cahier de texte », « Donner à des élèves ») ; page « Donner » (élèves seulement). 0 erreur de console. Clic sur « L'ouvrir à la classe » non joué à l'écran (API et fonction couvertes par les tests).
 - **Défaut vu, d'avant cette PR (hors périmètre)** : la page « Donner » d'un exercice affiche « 0/N terminé » même quand des élèves l'ont complété : `get_assignment_completion_stats` compte les `exercise_completions` par `assignment_id`, que `markExerciseAsComplete` laisse toujours vide. Prod : 0 affectation, invisible aujourd'hui.
+
+### PR 8 — audit de sécurité (2026-12-14)
+
+- **Aucun bloquant ; question d'accès respectée** (élèves actifs : exercices du prof ouverts par une ligne ou un chapitre ; prof : un nombre par ligne ; personne d'autre ; personne ne perd d'accès). Exercice privé d'un autre : la garde serveur refuse (404) et une affectation posée hors auteur n'ouvre rien (`student_has_exercise_access`). `ilike` sur un UUID validé : pas d'injection. Même 404 pour privé et inexistant.
+- **Corrigé — 1** : affectation de la classe posée par un autre compte (admin), invisible au prof : l'insertion butait sur l'index unique et répondait « ouvert » à tort. Sur 23505, `openExerciseToClass` relit l'affectation active ; invisible → 500. Test d'intégration ajouté (20/20).
+- **Notés, voulus** : dépublier ne ferme rien (Q37) ; publier une ligne d'un chapitre non visible ouvre déjà l'exercice (comme les Blocs) ; les affectations de classe ne font plus de carte, l'accès reste (prod : 0 affectation).
