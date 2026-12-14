@@ -36,7 +36,7 @@
  *          convexite-erreurs-tspe, logarithme-erreurs-tcomp, cercle-erreurs-6, fonctions-erreurs-3,
  *          logarithme-erreurs-tspe, series-2de-information, division-erreurs-6,
  *          ajustement-erreurs-tcomp, series-2de-vecteurs, fractions-erreurs-6,
- *          produit-scalaire-erreurs-tspe
+ *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -567,6 +567,19 @@ const FONCTIONS_ERREURS_3: readonly string[] = [
 	'edcc194a-bf2a-45ea-a20f-dd1d06713cdc' // 4 « Appliquer un programme de calcul »
 ];
 
+/** Erreurs prévues de 8 modèles publiés repris dans les séries de « Statistiques » (3e,
+ *  chantier series-3e-statistiques) */
+const STATISTIQUES_ERREURS_3: readonly string[] = [
+	'1bd7378d-e2e3-4c28-af26-16fa904e58dd', // 3 « Lire une boîte à moustaches »
+	'4604b429-1559-4406-800a-4d73340c8b8a', // 4 « Calculer une étendue »
+	'5c092e43-3bb3-4f5d-8eaf-5f9da9a70039', // 4,3 « Formules du tableur »
+	'6acde723-b599-40ec-99b5-eb22f3c578a4', // 3 « Effectifs cumulés croissants »
+	'96992ea8-a78f-433d-90e4-5824ed7afb45', // 3 « Médiane d'une série à effectifs »
+	'acaa7317-3003-4b1a-bde4-ac95bcd3016c', // 3 « Quartiles d'une série à effectifs »
+	'b2908d52-9b12-478e-a0d9-acebce7b013f', // 4 « Déterminer la médiane »
+	'c2497d96-498e-463a-82a0-611705a6e249' // 4 « Moyenne pondérée »
+];
+
 /** Erreurs prévues de 10 modèles publiés repris dans les séries de « Développer et factoriser » (3e,
  *  chantier series-3e-calcul-litteral, phase 0 validée par David le 2026-12-13) */
 const CALCUL_LITTERAL_ERREURS_3: readonly string[] = [
@@ -750,6 +763,10 @@ const LOTS: Record<string, Lot> = {
 	'fonctions-erreurs-3': {
 		dossier: 'scripts/questions/3-series-fonctions-publies',
 		cibles: FONCTIONS_ERREURS_3
+	},
+	'statistiques-erreurs-3': {
+		dossier: 'scripts/questions/3-series-statistiques-publies',
+		cibles: STATISTIQUES_ERREURS_3
 	},
 	'convexite-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-convexite-erreurs',
