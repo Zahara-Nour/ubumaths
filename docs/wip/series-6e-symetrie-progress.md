@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit._
+_Mis à jour le 2026-12-14, PR du lot ouverte._
 
-- **État** : phases 0 validées ; lot écrit (20 modèles neufs, erreurs prévues de eadf2049), specs vertes, essai local
-  · **Prochaine action** : David lance `create-questions --publier` (brouillons en prod), puis migration de rangement
-  dans la même PR · **En attente de David** : création des 20 brouillons en prod · **Pièges en cours** : 0 chapitre
-  de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-symetrie`, `feat/series-6e-symetrie`.
+- **État** : 20 brouillons créés en prod (ids commités) ; migration de rangement `20261214212738` écrite, test vert
+  avec / rouge sans, `security-auditor` sans finding ; PR du lot ouverte · **Prochaine action** : après le merge,
+  `migration list --linked`, puis David : `update-published-questions --lot symetrie-erreurs-6 --publier`, `db:migrate`,
+  relecture et `publier-lot --publier` ; ensuite essai local du fichier des séries et `creer-series-chapitre --publier`
+  · **En attente de David** : rien avant le merge · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
+  branche** : `../ubumaths-wt-series-6e-symetrie`, `feat/series-6e-symetrie`.
 
 ---
 
@@ -221,9 +223,25 @@ Les deux phases 0 (20 modèles neufs ; erreurs prévues de 3 cases) : oui ? Reco
 - Vérifié : `question:specs` 18/18 vertes, plus aucun « aucune erreur prévue » ; message cassé exprès → spec rouge ;
   simulation : 1 cible, seuls `variations` et `testSpecs` changent, 9 specs neuves rouges sur la prod.
 
+## Écritures en prod et rangement (2026-12-14)
+
+- `create-questions --publier` lancé par David : 20 brouillons (2f8cec2b, 672ea377, cd7ce400, cfe8b716, d5e7c9f6,
+  4855cf55, ec5f54a1, 43af3427, 2d4b2b5a, f8d03d51, a12524c2, 593eb878, 00d5044f, 157acf82, 14cadd8e, 19fb5c7b,
+  978b0ffe, cbe9702a, 48dea61e, d0a3c5af), ids écrits et commités ; vérifié en prod : 20 brouillons `grades {6}`,
+  sans nœud ni point.
+- `migration-rangement.ts` → `20261214212738_questions_6e_series_symetrie_rangement_tags.sql` + fixture ; test
+  `migrations-rangement-tags` vert avec (703), **rouge sans** (5 échecs ; fichier écarté puis remis par git).
+- `security-auditor` : aucun finding (diff au gabarit de la migration des pourcentages vide hors données ; 20 ids,
+  seules écritures : nœud et tags ; question d'accès : personne ne gagne ni ne perd de lecture).
+- Fichier des séries (générateur `series-6e-symetrie-fichier.py`) : `scripts/series/chapitres/6-mediatrice-et-symetrie-axiale.json`,
+  18 séries, **108 éléments** (les 104 questions de la composition + les 4 cartes, que le compte de la composition
+  oubliait) ; simulation contre la prod : 18 à créer, 36 refus, tous « pas publié » (les 20 neufs, 16 de plus dans les
+  bilans).
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 5 points, 12 modèles de 6e et 8 de CE2-CM2 exportés et lus ; composition et page
   publiées.
 - 2026-12-14 : composition validée par David ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-14 : phases 0 validées ; lot écrit (20 modèles) et erreurs prévues (9), specs vertes, essai local.
+- 2026-12-14 : brouillons créés en prod ; migration de rangement, test, revue ; fichier des séries simulé ; PR ouverte.

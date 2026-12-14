@@ -1,0 +1,658 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Construire en miroir : médiatrice et symétrie axiale",
+		"id": "83723d23-7e58-4882-905b-e78916866a9a"
+	},
+	"grade": "6",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["CM1", "CM2"],
+	"series": [
+		{
+			"title": "6e · Définition et construction de la médiatrice · Cours",
+			"series_type": "course",
+			"notion": "médiatrice et bissectrice",
+			"notion_node_id": "4f60ebf4-e50e-4488-97fd-e3f050cf3f40",
+			"group_name": "Définition et construction de la médiatrice",
+			"part_name": "La médiatrice d'un segment",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Définition de la médiatrice d'un segment",
+					"templateId": "15f9d78b-f1b0-4d20-b72f-a4eb2bdeefe4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Cours : la médiatrice d'un segment",
+					"templateId": "2f8cec2b-3a21-4938-a534-cae6b6314ef6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la médiatrice d'un segment",
+					"templateId": "672ea377-97ba-4d75-9821-97654b524b96",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Définition et construction de la médiatrice · Méthodes",
+			"series_type": "methods",
+			"notion": "médiatrice et bissectrice",
+			"notion_node_id": "4f60ebf4-e50e-4488-97fd-e3f050cf3f40",
+			"group_name": "Définition et construction de la médiatrice",
+			"part_name": "La médiatrice d'un segment",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : ce qu'il faut vérifier pour reconnaître la médiatrice",
+					"templateId": "2d4b2b5a-3429-4975-9461-2d8315e56d93",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour construire la médiatrice au compas",
+					"templateId": "593eb878-26e9-42f8-95ab-bcacc1258e93",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour construire la médiatrice à la règle et à l'équerre",
+					"templateId": "00d5044f-bed7-420e-bc7a-cda1dda85ba5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : pourquoi le compas donne la médiatrice",
+					"templateId": "157acf82-eb59-4d03-8af4-1082f39f79cd",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Définition et construction de la médiatrice · Applications",
+			"series_type": "applications",
+			"notion": "médiatrice et bissectrice",
+			"notion_node_id": "4f60ebf4-e50e-4488-97fd-e3f050cf3f40",
+			"group_name": "Définition et construction de la médiatrice",
+			"part_name": "La médiatrice d'un segment",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Définition de la médiatrice d'un segment",
+					"templateId": "15f9d78b-f1b0-4d20-b72f-a4eb2bdeefe4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Tracer la médiatrice d'un segment sur quadrillage",
+					"templateId": "c52b5ea3-361f-42dd-b1dc-4989b19765fb",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Construire la médiatrice d'un segment",
+					"templateId": "ed444b1d-6cba-402a-99f7-6dee2f5fc1dd",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Propriété de la médiatrice · Cours",
+			"series_type": "course",
+			"notion": "médiatrice et bissectrice",
+			"notion_node_id": "4f60ebf4-e50e-4488-97fd-e3f050cf3f40",
+			"group_name": "Propriété de la médiatrice",
+			"part_name": "La médiatrice d'un segment",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Propriété caractéristique de la médiatrice",
+					"templateId": "9e90342c-2426-4f9f-93bd-f4e6dd3d6670",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Cours : la propriété de la médiatrice",
+					"templateId": "cd7ce400-9342-4e43-9858-6ba97cbf40b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la propriété de la médiatrice",
+					"templateId": "cfe8b716-99eb-4b94-860d-1632fff6e875",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Propriété de la médiatrice · Méthodes",
+			"series_type": "methods",
+			"notion": "médiatrice et bissectrice",
+			"notion_node_id": "4f60ebf4-e50e-4488-97fd-e3f050cf3f40",
+			"group_name": "Propriété de la médiatrice",
+			"part_name": "La médiatrice d'un segment",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : savoir si un point est sur la médiatrice",
+					"templateId": "14cadd8e-d1fa-4f4d-aecd-69ef79af7b46",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver une distance avec la médiatrice",
+					"templateId": "19fb5c7b-1966-4014-8670-789dded382b5",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Propriété de la médiatrice · Applications",
+			"series_type": "applications",
+			"notion": "médiatrice et bissectrice",
+			"notion_node_id": "4f60ebf4-e50e-4488-97fd-e3f050cf3f40",
+			"group_name": "Propriété de la médiatrice",
+			"part_name": "La médiatrice d'un segment",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Propriété caractéristique de la médiatrice",
+					"templateId": "9e90342c-2426-4f9f-93bd-f4e6dd3d6670",
+					"quantity": 6,
+					"delay": 0,
+					"variations": [0, 1, 2, 4, 5, 6]
+				},
+				{
+					"modele": "Calculer avec la médiatrice",
+					"templateId": "eadf2049-599d-40bf-ab90-9091dbf38f1d",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Problèmes avec la médiatrice · Problèmes",
+			"series_type": "problems",
+			"notion": "médiatrice et bissectrice",
+			"notion_node_id": "4f60ebf4-e50e-4488-97fd-e3f050cf3f40",
+			"group_name": "Problèmes avec la médiatrice",
+			"part_name": "La médiatrice d'un segment",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes avec la médiatrice",
+					"templateId": "1b2ed3a5-7080-4bd2-8c0d-962df1814cf7",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le trésor, la médiatrice et le cercle",
+					"templateId": "d0a3c5af-39b8-44e6-b563-e2dfb3dd0ec5",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · La médiatrice d'un segment · Bilan",
+			"series_type": "review",
+			"notion": "médiatrice et bissectrice",
+			"notion_node_id": "4f60ebf4-e50e-4488-97fd-e3f050cf3f40",
+			"group_name": null,
+			"part_name": "La médiatrice d'un segment",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Définition de la médiatrice d'un segment",
+					"templateId": "15f9d78b-f1b0-4d20-b72f-a4eb2bdeefe4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Tracer la médiatrice d'un segment sur quadrillage",
+					"templateId": "c52b5ea3-361f-42dd-b1dc-4989b19765fb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Construire la médiatrice d'un segment",
+					"templateId": "ed444b1d-6cba-402a-99f7-6dee2f5fc1dd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Propriété caractéristique de la médiatrice",
+					"templateId": "9e90342c-2426-4f9f-93bd-f4e6dd3d6670",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 2, 6]
+				},
+				{
+					"modele": "Calculer avec la médiatrice",
+					"templateId": "eadf2049-599d-40bf-ab90-9091dbf38f1d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Problèmes avec la médiatrice",
+					"templateId": "1b2ed3a5-7080-4bd2-8c0d-962df1814cf7",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la médiatrice d'un segment",
+					"templateId": "672ea377-97ba-4d75-9821-97654b524b96",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : ce qu'il faut vérifier pour reconnaître la médiatrice",
+					"templateId": "2d4b2b5a-3429-4975-9461-2d8315e56d93",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour construire la médiatrice au compas",
+					"templateId": "593eb878-26e9-42f8-95ab-bcacc1258e93",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour construire la médiatrice à la règle et à l'équerre",
+					"templateId": "00d5044f-bed7-420e-bc7a-cda1dda85ba5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : pourquoi le compas donne la médiatrice",
+					"templateId": "157acf82-eb59-4d03-8af4-1082f39f79cd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la propriété de la médiatrice",
+					"templateId": "cfe8b716-99eb-4b94-860d-1632fff6e875",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : savoir si un point est sur la médiatrice",
+					"templateId": "14cadd8e-d1fa-4f4d-aecd-69ef79af7b46",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver une distance avec la médiatrice",
+					"templateId": "19fb5c7b-1966-4014-8670-789dded382b5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le trésor, la médiatrice et le cercle",
+					"templateId": "d0a3c5af-39b8-44e6-b563-e2dfb3dd0ec5",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Symétrique d'un point · Cours",
+			"series_type": "course",
+			"notion": "Symétrie axiale",
+			"notion_node_id": "4ca0318e-b40f-496c-8ce4-003b3bfb7be0",
+			"group_name": "Symétrique d'un point",
+			"part_name": "La symétrie axiale",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Le symétrique d'un point par rapport à une droite",
+					"templateId": "9e83ea34-494f-4fd5-b270-8e5f3d087d1d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : le symétrique d'un point par rapport à une droite",
+					"templateId": "d5e7c9f6-c28e-4a23-9d91-927a1a8a5a27",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le symétrique d'un point",
+					"templateId": "4855cf55-aba0-4351-8444-d6d39e13f4d6",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Symétrique d'un point · Méthodes",
+			"series_type": "methods",
+			"notion": "Symétrie axiale",
+			"notion_node_id": "4ca0318e-b40f-496c-8ce4-003b3bfb7be0",
+			"group_name": "Symétrique d'un point",
+			"part_name": "La symétrie axiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : les étapes pour construire le symétrique d'un point",
+					"templateId": "978b0ffe-cdcf-437f-af6d-9d433a5a6e91",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : placer un symétrique sur quadrillage",
+					"templateId": "cbe9702a-ffb5-4582-8f14-846914d53a87",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Symétrique d'un point · Applications",
+			"series_type": "applications",
+			"notion": "Symétrie axiale",
+			"notion_node_id": "4ca0318e-b40f-496c-8ce4-003b3bfb7be0",
+			"group_name": "Symétrique d'un point",
+			"part_name": "La symétrie axiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Le symétrique d'un point par rapport à une droite",
+					"templateId": "9e83ea34-494f-4fd5-b270-8e5f3d087d1d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Placer les symétriques de points",
+					"templateId": "62f506d2-b56e-4df8-bf32-e0d4427db0eb",
+					"quantity": 6,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Construire le symétrique d'une figure · Méthodes",
+			"series_type": "methods",
+			"notion": "Symétrie axiale",
+			"notion_node_id": "4ca0318e-b40f-496c-8ce4-003b3bfb7be0",
+			"group_name": "Construire le symétrique d'une figure",
+			"part_name": "La symétrie axiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : construire le symétrique d'un triangle",
+					"templateId": "48dea61e-51fb-42e2-aa18-29aeec5b8c46",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : construire le symétrique d'un cercle",
+					"templateId": "f8d03d51-0ffe-4407-bcf8-531e8b70667c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Construire le symétrique d'une figure · Applications",
+			"series_type": "applications",
+			"notion": "Symétrie axiale",
+			"notion_node_id": "4ca0318e-b40f-496c-8ce4-003b3bfb7be0",
+			"group_name": "Construire le symétrique d'une figure",
+			"part_name": "La symétrie axiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Construire le symétrique d'une figure",
+					"templateId": "59694d66-a33e-44c6-bc80-fef29871d7ac",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître deux figures symétriques",
+					"templateId": "5110b71f-a5dd-4714-a734-f9d091c475d7",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Retrouver l'image d'une figure dans un pavage",
+					"templateId": "44b44f53-50fb-4121-a9be-f7e4aa6bfa7c",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 2, 3]
+				}
+			]
+		},
+		{
+			"title": "6e · Propriétés de la symétrie axiale · Cours",
+			"series_type": "course",
+			"notion": "Symétrie axiale",
+			"notion_node_id": "4ca0318e-b40f-496c-8ce4-003b3bfb7be0",
+			"group_name": "Propriétés de la symétrie axiale",
+			"part_name": "La symétrie axiale",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Propriétés de la symétrie axiale",
+					"templateId": "e9b966de-109a-4238-baaf-5b6782c72b5c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Cours : ce que conserve la symétrie axiale",
+					"templateId": "ec5f54a1-4fcb-440d-846c-18a41f2490fe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la symétrie axiale",
+					"templateId": "43af3427-81b4-4d35-b173-66f602064d4c",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Propriétés de la symétrie axiale · Méthodes",
+			"series_type": "methods",
+			"notion": "Symétrie axiale",
+			"notion_node_id": "4ca0318e-b40f-496c-8ce4-003b3bfb7be0",
+			"group_name": "Propriétés de la symétrie axiale",
+			"part_name": "La symétrie axiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : une longueur ou un angle par symétrie",
+					"templateId": "a12524c2-1317-48a3-aea3-4d99152da793",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Propriétés de la symétrie axiale · Applications",
+			"series_type": "applications",
+			"notion": "Symétrie axiale",
+			"notion_node_id": "4ca0318e-b40f-496c-8ce4-003b3bfb7be0",
+			"group_name": "Propriétés de la symétrie axiale",
+			"part_name": "La symétrie axiale",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Propriétés de la symétrie axiale",
+					"templateId": "e9b966de-109a-4238-baaf-5b6782c72b5c",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Nommer l'image d'une figure par une symétrie axiale",
+					"templateId": "e781301f-8e34-42e3-8fdd-c311b7f0995b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · La symétrie axiale · Bilan",
+			"series_type": "review",
+			"notion": "Symétrie axiale",
+			"notion_node_id": "4ca0318e-b40f-496c-8ce4-003b3bfb7be0",
+			"group_name": null,
+			"part_name": "La symétrie axiale",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Le symétrique d'un point par rapport à une droite",
+					"templateId": "9e83ea34-494f-4fd5-b270-8e5f3d087d1d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Placer les symétriques de points",
+					"templateId": "62f506d2-b56e-4df8-bf32-e0d4427db0eb",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 4]
+				},
+				{
+					"modele": "Construire le symétrique d'une figure",
+					"templateId": "59694d66-a33e-44c6-bc80-fef29871d7ac",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Reconnaître deux figures symétriques",
+					"templateId": "5110b71f-a5dd-4714-a734-f9d091c475d7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Retrouver l'image d'une figure dans un pavage",
+					"templateId": "44b44f53-50fb-4121-a9be-f7e4aa6bfa7c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Propriétés de la symétrie axiale",
+					"templateId": "e9b966de-109a-4238-baaf-5b6782c72b5c",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Nommer l'image d'une figure par une symétrie axiale",
+					"templateId": "e781301f-8e34-42e3-8fdd-c311b7f0995b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le symétrique d'un point",
+					"templateId": "4855cf55-aba0-4351-8444-d6d39e13f4d6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour construire le symétrique d'un point",
+					"templateId": "978b0ffe-cdcf-437f-af6d-9d433a5a6e91",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : placer un symétrique sur quadrillage",
+					"templateId": "cbe9702a-ffb5-4582-8f14-846914d53a87",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : construire le symétrique d'un triangle",
+					"templateId": "48dea61e-51fb-42e2-aa18-29aeec5b8c46",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : construire le symétrique d'un cercle",
+					"templateId": "f8d03d51-0ffe-4407-bcf8-531e8b70667c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la symétrie axiale",
+					"templateId": "43af3427-81b4-4d35-b173-66f602064d4c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : une longueur ou un angle par symétrie",
+					"templateId": "a12524c2-1317-48a3-aea3-4d99152da793",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Préparation · La symétrie axiale au CM1 et au CM2",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Ces droites sont-elles perpendiculaires ?",
+					"templateId": "54c0f87f-748c-4286-95d4-f0b8a49d5c08",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Tracer la perpendiculaire à une droite par un point",
+					"templateId": "66b4d4ed-f238-4075-b339-5c09c1e89592",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Les axes de symétrie des figures usuelles",
+					"templateId": "f521ccf8-e812-40c4-ad47-5e2b43ccc1ff",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Compléter une figure pour la rendre symétrique",
+					"templateId": "74e6d19d-8d55-44b6-a3d0-48735a25f2bf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Le symétrique, axe sur une diagonale",
+					"templateId": "0cb5aa4f-f1b2-4a34-befa-6c7c0903d172",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		}
+	]
+}
