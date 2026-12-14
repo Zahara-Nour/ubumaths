@@ -39,7 +39,8 @@
  *          produit-scalaire-erreurs-tspe, statistiques-erreurs-3, angles-erreurs-6,
  *          binomiale-erreurs-tspe, series-2de-equations, fonctions-lineaires-erreurs-3,
  *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp,
- *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3, series-2de-variations
+ *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3, symetrie-erreurs-6,
+ *          series-2de-variations
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -401,6 +402,12 @@ const POURCENTAGES_ERREURS_6: readonly string[] = [
 	'ef1ed0ce-f8d9-42e5-bb52-cde271ca885e', // CM1 « Fraction d'une quantité »
 	'f9e9637c-b62f-4758-baf4-0b28de4a5dc6', // 6 « Comprendre le sens d'un pourcentage »
 	'fc34853f-1de7-4c8a-96cb-57132357206f' // 6 « Calculer le pourcentage d'une quantité »
+];
+
+/** Chantier `series-6e-symetrie` : erreurs prévues ajoutées au modèle publié repris dans les séries du
+ *  chapitre « médiatrice et symétrie axiale » (6e) ; rien d'autre ne change */
+const SYMETRIE_ERREURS_6: readonly string[] = [
+	'eadf2049-599d-40bf-ab90-9091dbf38f1d' // 6 « Calculer avec la médiatrice »
 ];
 
 const ANGLES_ERREURS_6: readonly string[] = [
@@ -942,6 +949,10 @@ const LOTS: Record<string, Lot> = {
 	'fractions-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-fractions-erreurs',
 		cibles: FRACTIONS_ERREURS_6
+	},
+	'symetrie-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-symetrie-erreurs',
+		cibles: SYMETRIE_ERREURS_6
 	},
 	'angles-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-angles-erreurs',

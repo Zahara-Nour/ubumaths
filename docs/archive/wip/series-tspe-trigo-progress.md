@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4083 et `db:migrate`._
+_Mis à jour le 2026-12-14, après #4088. Chantier clos._
 
-- **État** : lot mergé (#4083) ; 14 brouillons en prod, rangés (nœud + 1 point chacun, vérifié en prod) ; erreurs
-  prévues des 20 publiés écrites · **Prochaine action** : après la publication des 14 brouillons, fichier des séries
-  (worktree `series-tspe-trigo-fichier`, générateur `docs/wip/questions/series-tspe-trigo-fichier.py` : simulation,
-  essai local, `--publier` par David, vérification, PR) · **En attente de David** : relecture de
-  `/dev/modeles?noeud=T_SPE&statut=draft`, puis publication des 14 brouillons · **Pièges en cours** : aucun ·
+- **État** : 19 séries en prod, rattachées au modèle `f5d83082` (0 chapitre de classe lié) ; journal archivé ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun ·
   **Worktree / branche** : aucun.
 
 ---
@@ -44,7 +41,7 @@ une trentaine de modèles publiés sur le cercle, les valeurs remarquables et le
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-14)
 
-Données : [`questions/series-tspe-trigo-composition.py`](questions/series-tspe-trigo-composition.py)
+Données : [`questions/series-tspe-trigo-composition.py`](../../wip/questions/series-tspe-trigo-composition.py)
 (19 séries dont 2 de Préparation, 134 questions comptées par script). Page à cocher, une fiche par série :
 https://claude.ai/artifact/PNKASoD3cbT34N6njwck4A (capacité `db`).
 
@@ -159,3 +156,10 @@ rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&sta
   les 14 brouillons sous leur sous-notion (N1, N2 sous « Fonctions trigonométriques »), un point TSPE chacun.
 - Relecture des 14 brouillons validée par David (« je valide », 2026-12-14). `publier-lot` en simulation : 14 passent.
 - `publier-lot --publier` (David) : 14/14 publiés. Simulation du fichier contre la prod : 19 séries prêtes, 0 refus (0 chapitre lié au modèle). Essai local : chapitre `b1a0b1a0-…-f1` (classe locale de Tle spé) lié au vrai modèle `f5d83082`, Préparation reliée à `178fea37` ; 14 neufs publiés en local (SQL) ; 19 enregistrées, rattachées, publiées ; relance : 0 écriture ; vu côté prof (`pnpm voir --compte prof --ordi`) : Préparation (2), deux parties, Pour aller plus loin puis Bilan, « Non classé » vide, 0 erreur de console.
+
+## Écriture en prod et clôture (2026-12-14)
+
+- `creer-series-chapitre --publier` (David) : 19 enregistrées, 19 rattachées au modèle, 0 publication (aucun chapitre
+  de classe lié). Prod lue : 17 typées avec notion et partie, 2 de Préparation. Fichier avec ses ids : #4088.
+- Préparations des autres années : la Tle spé est le dernier niveau ; rien à relire.
+- Piège ajouté au skill : adresse de la page du chapitre côté prof pour `pnpm voir`.
