@@ -87,6 +87,7 @@
 		if (python.solved === python.total && python.total === 1) return 'Exercice Python réussi';
 		return `${python.solved} / ${python.total} exercices Python réussis`;
 	});
+	const constructions = $derived(item.citedConstructions);
 	const series = $derived(item.citedSeries);
 	const seriesLabel = $derived.by(() => {
 		if (!series || series.missing || series.total === 0) return null;
@@ -173,7 +174,8 @@
 				blocklyLinks: blocks?.links,
 				assessmentLinks: controls?.links,
 				exerciseLinks: exercises?.links,
-				pythonLinks: python?.links
+				pythonLinks: python?.links,
+				constructionLinks: constructions?.links
 			}}
 		/>
 	</div>
@@ -198,6 +200,12 @@
 	{#if python?.notOpen}
 		<p class="text-xs text-muted-foreground" data-testid="homework-python-not-open">
 			Pas encore ouvert par ton professeur
+		</p>
+	{/if}
+
+	{#if constructions?.notOpen}
+		<p class="text-xs text-muted-foreground" data-testid="homework-construction-not-open">
+			Pas encore disponible
 		</p>
 	{/if}
 

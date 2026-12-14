@@ -4,6 +4,7 @@
 	import type { PageData } from './$types';
 	import SeoHead from '#lib/seo/SeoHead.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
+	import AddConstructionToJournalDialog from '#lib/components/journal/AddConstructionToJournalDialog.svelte';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
@@ -102,7 +103,8 @@
 		</div>
 
 		{#if data.canAuthor}
-			<div class="flex gap-2">
+			<div class="flex flex-wrap gap-2">
+				<AddConstructionToJournalDialog constructionId={data.construction.id} />
 				<Button variant="outline" href="/constructions/{data.construction.id}/edit">
 					<Edit class="mr-2 h-4 w-4" />
 					Modifier

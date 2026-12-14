@@ -114,6 +114,12 @@ export interface ResourceRouteContext {
 	 * minuscules. Exercice absent : route générique.
 	 */
 	pythonLinks?: Readonly<Record<string, string | null>>;
+	/**
+	 * Constructions citées, pour la carte d'un travail à faire : `null` quand la construction n'est
+	 * pas publiée (brouillon, effacée : titre sans lien, mon-travail PR 11). Clé : id de la
+	 * construction, en minuscules. Construction absente : route générique.
+	 */
+	constructionLinks?: Readonly<Record<string, string | null>>;
 }
 
 /**
@@ -334,7 +340,10 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 		icon: Compass,
 		routes: {
 			teacher: (id) => resolve('/(public)/constructions/[id]', { id }),
-			student: (id) => resolve('/(public)/constructions/[id]', { id }),
+			student: (id, { constructionLinks }) =>
+				constructionLinks && id.toLowerCase() in constructionLinks
+					? constructionLinks[id.toLowerCase()]
+					: resolve('/(public)/constructions/[id]', { id }),
 			admin: (id) => resolve('/(public)/constructions/[id]', { id }),
 			// Page ouverte à tous ; un brouillon y rend 404 (chantier constructions-publiques).
 			public: (id) => resolve('/(public)/constructions/[id]', { id })

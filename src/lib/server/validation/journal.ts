@@ -529,6 +529,26 @@ export const addSeriesSchema = z.object({
 		.default('')
 });
 
+/** « Ajouter au cahier de texte » depuis une construction (mon-travail PR 11) : ce que le dialogue lit. */
+export const addConstructionFormSchema = z.object({
+	classId: uuidSchema,
+	constructionId: uuidSchema,
+	today: dateSchema,
+	entryDate: dateSchema.optional()
+});
+
+/** « Ajouter au cahier de texte » depuis une construction : la ligne à écrire (rien à ouvrir). */
+export const addConstructionSchema = z.object({
+	classId: uuidSchema,
+	constructionId: uuidSchema,
+	entryDate: dateSchema,
+	dueDate: homeworkDueDateSchema,
+	extraText: z
+		.string()
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.default('')
+});
+
 /** « Ajouter au cahier de texte » depuis un exercice Blocs : la ligne à écrire. */
 export const addBlocklySchema = z.object({
 	classId: uuidSchema,

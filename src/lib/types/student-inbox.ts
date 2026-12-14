@@ -114,6 +114,11 @@ export interface WorkItem {
 	 */
 	citedSeries?: HomeworkCitedSeries;
 	/**
+	 * Travail du cahier de texte qui cite des constructions (mon-travail PR 11).
+	 * Absent pour une ligne sans construction citée.
+	 */
+	citedConstructions?: HomeworkCitedConstructions;
+	/**
 	 * Travail du cahier de texte qui ne fait que citer (fiches, Blocs, contrôles) : « fait »
 	 * automatique, pas de case à cocher, même si l'état des contenus cités est illisible.
 	 */
@@ -181,6 +186,17 @@ export interface HomeworkCitedSeries {
 	/** Modèles réussis depuis la séance (Q43) / modèles des séries citées. */
 	mastered: number;
 	total: number;
+}
+
+/**
+ * Ce que la carte d'un travail à faire sait des constructions qu'il cite (mon-travail PR 11).
+ * Aucun suivi : la ligne garde la coche de l'élève.
+ */
+export interface HomeworkCitedConstructions {
+	/** Où mène chaque construction citée (id en minuscules) ; `null` : pas publiée. */
+	links: Record<string, string | null>;
+	/** Une construction citée au moins n'est pas disponible (brouillon ou effacée). */
+	notOpen: boolean;
 }
 
 /** Ce que la carte d'un travail à faire sait des fiches qu'il cite. */

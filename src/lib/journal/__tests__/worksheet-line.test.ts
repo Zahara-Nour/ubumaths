@@ -7,6 +7,7 @@ import {
 	assessmentLineContent,
 	blocklyLineContent,
 	exerciseLineContent,
+	constructionLineContent,
 	pythonExerciseLineContent,
 	seriesLineContent,
 	worksheetLineContent,
@@ -131,5 +132,21 @@ describe('seriesLineContent (mon-travail PR 10)', () => {
 		const line = seriesLineContent(ID, '', 'jusqu’à tout réussir');
 		expect(line).toBe(`[[series:${ID.toLowerCase()}|Série]]\njusqu’à tout réussir`);
 		expect(isCitationOnly(line)).toBe(false);
+	});
+});
+
+describe('constructionLineContent (mon-travail PR 11)', () => {
+	const ID = 'ABCDEF12-3456-4789-8abc-def0123456cc';
+
+	it('la référence seule, titre nettoyé de [ ] | ; la coche reste (non suivie)', () => {
+		const line = constructionLineContent(ID, 'Médiatrice [1] | compas');
+		expect(line).toBe(`[[construction:${ID.toLowerCase()}|Médiatrice 1 compas]]`);
+		expect(isCitationOnly(line)).toBe(false);
+	});
+
+	it('avec du texte en plus ; sans titre : « Construction »', () => {
+		expect(constructionLineContent(ID, '  ', 'étapes 1 à 3')).toBe(
+			`[[construction:${ID.toLowerCase()}|Construction]]\nétapes 1 à 3`
+		);
 	});
 });
