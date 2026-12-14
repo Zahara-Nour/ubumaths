@@ -1,0 +1,139 @@
+{
+	"id": "6755bb84-6e38-4532-b7cf-212ad2d546de",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité",
+		"point": "6-191"
+	},
+	"title": "Vrai ou faux : les procédures de la proportionnalité",
+	"description": "Vrai ou faux : additionner deux prix, 2 de plus ne coûte pas 2 € de plus (nombres tirés), le retour à l'unité",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Tous les cahiers ont le même prix. Connaissant le prix de $2$ cahiers et celui de $3$ cahiers, on trouve le prix de $5$ cahiers en ajoutant les deux prix.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$5$ cahiers, c'est $2$ cahiers et $3$ cahiers : leur prix est la $\\textcolor{{{color:primary.0}}}{\\text{somme}}$ des deux prix."
+				]
+			},
+			"hint": "Combien font $2$ cahiers et $3$ cahiers ?"
+		},
+		{
+			"statement": "Tous les cahiers ont le même prix. ${{n}}$ cahiers coûtent ${{eval:n*p}}~\\unit{€}$, donc ${{eval:n+2}}$ cahiers coûtent ${{eval:n*p+2}}~\\unit{€}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "p",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$2$ cahiers de plus coûtent le prix de $2$ cahiers, ici $2 \\times {{p}} = {{eval:2*p}}~\\text{€}$, pas $2~\\text{€}$.",
+					"${{eval:n+2}}$ cahiers coûtent $\\textcolor{{{color:primary.0}}}{{{eval:(n+2)*p}}~\\text{€}}$."
+				]
+			},
+			"hint": "Combien coûte un cahier ?"
+		},
+		{
+			"statement": "Le « retour à l'unité », c'est calculer d'abord la valeur pour $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On cherche d'abord la valeur pour $\\textcolor{{{color:primary.0}}}{1}$ (le prix d'un cahier), puis on la multiplie par la quantité voulue."
+				]
+			},
+			"hint": "Que veut dire « l'unité » ici ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"p": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"p": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

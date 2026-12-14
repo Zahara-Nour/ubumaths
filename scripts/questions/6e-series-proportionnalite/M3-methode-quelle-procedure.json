@@ -1,0 +1,264 @@
+{
+	"id": "d1aac3e8-66aa-4f29-b366-15efebfd4688",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité",
+		"point": "6-191"
+	},
+	"title": "Méthode : choisir une procédure de proportionnalité d'après les nombres",
+	"description": "Choix de la procédure d'après les nombres : multiplier, additionner, passer par le prix d'un cahier (nombres tirés ; pièges : les autres procédures, ajouter la différence, impossible)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Tous les cahiers ont le même prix. ${{n}}$ cahiers coûtent ${{eval:n*p}}~\\unit{€}$. Pour trouver le prix de ${{eval:k*n}}$ cahiers, quelle procédure est la plus simple ?\n\n```choix\n- Multiplier le prix de ${{n}}$ cahiers par ${{k}}$\n- Additionner deux prix de l'énoncé\n- Ajouter au prix la différence entre les nombres de cahiers\n- On ne peut pas le calculer\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:k*n}}$ cahiers, c'est ${{k}}$ fois plus que ${{n}}$ cahiers : c'est ${{k}}$ fois plus cher. On $\\textcolor{{{color:primary.0}}}{\\text{multiplie par } {{k}}}$.",
+					"Passer par le prix d'un cahier marcherait aussi, mais c'est plus long ; ajouter la différence des nombres de cahiers est faux."
+				]
+			},
+			"hint": "Combien de fois plus de cahiers ?"
+		},
+		{
+			"statement": "Tous les cahiers ont le même prix. ${{a}}$ cahiers coûtent ${{eval:a*p}}~\\unit{€}$ et ${{b}}$ cahiers coûtent ${{eval:b*p}}~\\unit{€}$. Pour trouver le prix de ${{eval:a+b}}$ cahiers, quelle procédure est la plus simple ?\n\n```choix\n- Additionner les deux prix de l'énoncé\n- Multiplier un des deux prix par un nombre entier\n- Ajouter au prix la différence entre les nombres de cahiers\n- On ne peut pas le calculer\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "5..7"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["mod(a+b,a)!=0", "mod(a+b,b)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a+b}}$ cahiers, c'est ${{a}}$ cahiers et ${{b}}$ cahiers : on $\\textcolor{{{color:primary.0}}}{\\text{additionne}}$ leurs prix.",
+					"${{eval:a+b}}$ n'est pas un nombre de fois ${{a}}$ ni de fois ${{b}}$ : multiplier un prix par un entier ne marche pas."
+				]
+			},
+			"hint": "Peux-tu écrire ${{eval:a+b}}$ avec les deux nombres de cahiers de l'énoncé ?"
+		},
+		{
+			"statement": "Tous les cahiers ont le même prix. ${{n}}$ cahiers coûtent ${{eval:n*p/10;d}}~\\unit{€}$. Pour trouver le prix de ${{m}}$ cahiers, quelle procédure est la plus simple ?\n\n```choix\n- Calculer d'abord le prix d'un cahier\n- Multiplier le prix de ${{n}}$ cahiers par un nombre entier\n- Ajouter au prix la différence entre les nombres de cahiers\n- On ne peut pas le calculer\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..6"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				},
+				{
+					"name": "p",
+					"expression": "12..25"
+				}
+			],
+			"conditions": ["mod(m,n)!=0", "mod(n,m)!=0", "m!=n"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ n'est ni un nombre de fois ${{n}}$, ni une somme de nombres de l'énoncé : on passe par $\\textcolor{{{color:primary.0}}}{\\text{le prix d'un cahier}}$, ${{eval:n*p/10;d}} \\div {{n}}$, puis on le multiplie par ${{m}}$.",
+					"Ajouter la différence des nombres de cahiers au prix est faux."
+				]
+			},
+			"hint": "Peut-on passer de ${{n}}$ à ${{m}}$ en multipliant par un nombre entier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "multiplier",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"k": "3",
+				"p": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : additionner",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"k": "3",
+				"p": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"k": "3",
+				"p": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"k": "3",
+				"p": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "additionner",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"p": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"p": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"p": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"p": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "valeur pour 1",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"m": "3",
+				"p": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : multiplier",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"m": "3",
+				"p": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"m": "3",
+				"p": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"m": "3",
+				"p": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

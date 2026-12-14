@@ -1,0 +1,82 @@
+{
+	"id": "17eefe40-52ff-435d-8bae-c60cdf72d539",
+	"rangement": {
+		"noeud": "Proportionnalité > Situations de proportionnalité",
+		"point": "6-191"
+	},
+	"title": "Méthode : les étapes du retour à l'unité",
+	"description": "Étapes à ranger : prix d'un cahier (division), multiplier, écrire l'unité (nombres tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Tous les cahiers ont le même prix. ${{n}}$ cahiers coûtent ${{eval:n*p}}~\\unit{€}$. On cherche le prix de ${{m}}$ cahiers en passant par le prix d'un cahier. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Calculer le prix d'un cahier : diviser ${{eval:n*p}}$ par ${{n}}$\n- Multiplier le prix d'un cahier par ${{m}}$\n- Écrire la réponse avec son unité, en euros\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "m",
+					"expression": "6..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["mod(m,n)!=0"],
+			"correction": {
+				"steps": [
+					"On calcule d'abord la valeur pour $1$ : ${{eval:n*p}} \\div {{n}} = {{p}}~\\text{€}$.",
+					"Puis ${{m}} \\times {{p}} = \\textcolor{{{color:primary.0}}}{{{eval:m*p}}~\\text{€}}$."
+				]
+			},
+			"hint": "On ne peut pas multiplier le prix d'un cahier avant de le connaître."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "7",
+				"p": "3"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "7",
+				"p": "3"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "7",
+				"p": "3"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
