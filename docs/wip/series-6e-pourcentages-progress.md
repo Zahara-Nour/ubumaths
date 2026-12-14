@@ -227,6 +227,8 @@ la série Problèmes : oui ? Recommandation : oui.
   en prod : 24 brouillons `grades {6}`, sans nœud.
 - `migration-rangement.ts` → `20261214191514_questions_6e_series_pourcentages_rangement_tags.sql` + fixture ; test
   `migrations-rangement-tags` vert avec (688), **rouge sans** (5 échecs ; fichier écarté puis remis par git).
+- `security-auditor` : aucun finding bloquant (gabarit identique à celui de la proportionnalité hors données ; 24 ids
+  en prod, brouillons sans nœud ni tag ; question d'accès : personne ne gagne ni ne perd de lecture).
 - Fichier des séries (générateur `series-6e-pourcentages-fichier.py`) : 25 séries, 133 questions ; simulation : 41
   refus, tous « pas publié » (les 24 neufs, 17 fois de plus dans les bilans). Fichier fait dans le worktree neuf
   après le merge.
