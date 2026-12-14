@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 du lot proposée._
+_Mis à jour le 2026-12-14, lot écrit, PR ouverte._
 
-- **État** : découpage et composition validés (« je valide ») ; phase 0 du lot écrite ci-dessous · **Prochaine
-  action** : après le « oui » de David, ouvrir le worktree, écrire le lot (C1 à C10, M1 à M4), les erreurs prévues
-  des 14 publiés et la migration de rangement (7560468d, 911fab6d) · **En attente de David** : validation 3 (phase 0
-  du lot) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun
-  (journal sur `main`) ; prévu `../ubumaths-wt-series-seconde-equations`, `feat/series-seconde-equations`.
+- **État** : phase 0 du lot validée (« je valide ») ; lot écrit et vérifié (14 neufs, erreurs prévues des 14
+  publiés), PR ouverte · **Prochaine action** : après le merge, worktree de rangement
+  (`ubumaths-wt-series-seconde-equations-rangement`) ; David crée les 14 brouillons en prod et écrit les erreurs
+  prévues des publiés ; puis migration de rangement (14 neufs + 7560468d, 911fab6d) · **En attente de David** :
+  rien avant le merge · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree /
+  branche** : `../ubumaths-wt-series-seconde-equations`, `feat/series-seconde-equations`.
 
 ---
 
@@ -138,3 +139,12 @@ de tous ; seul leur rangement change).
   page.
 - 2026-12-14 : découpage et composition validés par David (« je valide »), avec les trois recommandations.
 - 2026-12-14 : phase 0 du lot proposée (14 neufs, 14 publiés à compléter, 2 modèles à ranger).
+- 2026-12-14 : phase 0 du lot validée par David (« je valide ») ; worktree ouvert.
+- 2026-12-14 : lot écrit. **14 neufs** (`docs/wip/questions/series-seconde-equations.py` →
+  `scripts/questions/2-series-equations/`) : specs vertes (164), aucun avertissement ; simulation contre la prod : 14 à
+  créer, aucun titre en base ; essai en base locale (copie) : 14 brouillons, aperçu admin de C9 et M3 vu sur iPhone
+  (`pnpm voir`), 0 erreur de console. **14 publiés** (`docs/wip/questions/series-seconde-equations-publies.py` →
+  `scripts/questions/2-series-equations-publies/`, lot `series-2de-equations`) : 124 erreurs prévues, specs vertes ;
+  simulation : 14 cibles, 134 preuves rouges, aucun refus ; seuls `expectedErrors` et des specs changent. 26 erreurs
+  retirées pour collision (mesurée sur 1 500 tirages par variation ; liste dans le générateur). Avertissement gardé :
+  `834c734f` v4 (équation à quotients), hors des variations retenues dans les séries.

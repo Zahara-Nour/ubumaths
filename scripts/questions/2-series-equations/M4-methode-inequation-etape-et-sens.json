@@ -1,0 +1,282 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré",
+		"point": "2-280"
+	},
+	"title": "Méthode : inéquation du premier degré, quelle étape et quel sens ?",
+	"description": "Choisir l'étape et dire si le sens change, sans calculer (pièges : changer le sens en soustrayant, le garder en divisant par −3, le changer à cause du signe du second membre)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut résoudre $-3x+5>11$. Quelle est la première étape ?\n\n```choix\n- soustraire $5$ aux deux membres ; le sens ne change pas\n- soustraire $5$ aux deux membres ; le sens change\n- diviser par $-3$ ; le sens ne change pas\n- ajouter $5$ aux deux membres ; le sens ne change pas\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On enlève d'abord le $+5$ : soustraire ne touche $\\textcolor{{{color:primary.0}}}{\\text{pas au sens}}$ : $-3x>6$.",
+					"Le sens ne changera qu'à l'étape suivante, en divisant par $-3$."
+				]
+			},
+			"hint": "Que gêne pour isoler x ? Et l'opération qui l'enlève, est-ce une multiplication ou une division par un négatif ?"
+		},
+		{
+			"statement": "On veut résoudre $-3x>6$. Quelle est l'étape ?\n\n```choix\n- diviser par $-3$ ; le sens change\n- diviser par $-3$ ; le sens ne change pas\n- diviser par $3$ ; le sens ne change pas\n- ajouter $3$ aux deux membres ; le sens ne change pas\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par $-3$, $\\textcolor{{{color:primary.0}}}{\\text{négatif}}$ : le sens change, $x<-2$."
+				]
+			},
+			"hint": "Que gêne pour isoler x ? Et l'opération qui l'enlève, est-ce une multiplication ou une division par un négatif ?"
+		},
+		{
+			"statement": "On veut résoudre $2x-1\\leqslant 5x+8$. Quelle est la première étape ?\n\n```choix\n- soustraire $5x$ aux deux membres ; le sens ne change pas\n- soustraire $5x$ aux deux membres ; le sens change\n- diviser par $2$ ; le sens ne change pas\n- diviser par $5x$ ; le sens ne change pas\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On $\\textcolor{{{color:primary.0}}}{\\text{regroupe les x}}$ : $-3x-1\\leqslant 8$. Soustraire ne change pas le sens, même si $-5x$ est « négatif »."
+				]
+			},
+			"hint": "Que gêne pour isoler x ? Et l'opération qui l'enlève, est-ce une multiplication ou une division par un négatif ?"
+		},
+		{
+			"statement": "On veut résoudre $\\dfrac{x}{4}\\geqslant -2$. Quelle est l'étape ?\n\n```choix\n- multiplier par $4$ ; le sens ne change pas\n- multiplier par $4$ ; le sens change, car $-2$ est négatif\n- diviser par $4$ ; le sens ne change pas\n- multiplier par $-2$ ; le sens change\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par $4$, $\\textcolor{{{color:primary.0}}}{\\text{positif}}$ : le sens reste, $x\\geqslant -8$.",
+					"Le signe du membre de droite ne compte pas : seul compte le signe du nombre par lequel on multiplie."
+				]
+			},
+			"hint": "Que gêne pour isoler x ? Et l'opération qui l'enlève, est-ce une multiplication ou une division par un négatif ?"
+		},
+		{
+			"statement": "On veut résoudre $-x<7$. Quelle est l'étape ?\n\n```choix\n- multiplier par $-1$ ; le sens change\n- multiplier par $-1$ ; le sens ne change pas\n- ajouter $x$ ; le sens change\n- soustraire $7$ ; le sens change\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-x=-1\\times x$ : on multiplie par $-1$, $\\textcolor{{{color:primary.0}}}{\\text{négatif}}$, le sens change : $x>-7$."
+				]
+			},
+			"hint": "Que gêne pour isoler x ? Et l'opération qui l'enlève, est-ce une multiplication ou une division par un négatif ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "soustraire 5, sens gardé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens changé en soustrayant",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par −3, sens gardé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter 5",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "diviser par −3, sens changé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens gardé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "regrouper les x, sens gardé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens changé en soustrayant",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 2 trop tôt",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 5x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "multiplier par 4, sens gardé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens changé à cause de −2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 4",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier par −2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "multiplier par −1, sens changé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens gardé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter x, sens changé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire 7, sens changé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

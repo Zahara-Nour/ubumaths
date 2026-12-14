@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré > ax + b = c",
+		"point": "2-265"
+	},
+	"title": "Cours : équations du premier degré",
+	"description": "Carte de cours : solution, équations équivalentes, ax = b, ax + b = cx + d, cas 0x = b",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une solution d'une équation ? Quelles opérations donnent une équation équivalente ? Comment résoudre $ax=b$, puis $ax+b=cx+d$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **solution** est un nombre qui, mis à la place de $x$, rend l'égalité vraie. **Résoudre**, c'est trouver $\\textcolor{{{color:primary.0}}}{\\text{toutes}}$ les solutions.",
+					"On obtient une **équation équivalente** (mêmes solutions) en ajoutant ou en soustrayant un même nombre aux deux membres, ou en les multipliant ou en les divisant par un même nombre $\\textcolor{{{color:primary.0}}}{\\text{non nul}}$.",
+					"$ax=b$ avec $a\\neq 0$ : une seule solution, $\\textcolor{{{color:primary.0}}}{x=\\frac{b}{a}}$.",
+					"$ax+b=cx+d$ : on regroupe les termes en $x$ d'un côté, les nombres de l'autre, puis on divise par le coefficient de $x$.",
+					"Si les $x$ disparaissent ($0x=b$) : aucune solution quand $b\\neq 0$, tous les réels quand $b=0$."
+				]
+			},
+			"hint": "Pense à une balance : ce qu'on fait d'un côté, on le fait de l'autre."
+		}
+	],
+	"testSpecs": []
+}
