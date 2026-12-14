@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition proposés._
+_Mis à jour le 2026-12-14, composition validée, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition proposés (page à cocher) · **Prochaine action** : réponse de
-  David aux questions ci-dessous, puis phase 0 du lot (W1 à W11 + erreurs prévues de 16 publiés) · **En attente de
-  David** : validations 1 et 2 (composition + 6 questions) · **Pièges en cours** : modèle de chapitre sans chapitre
-  de classe lié (0 publication) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage et composition validés (« oui » aux 6 questions) ; phase 0 du lot écrite ci-dessous ·
+  **Prochaine action** : à la validation, worktree `../ubumaths-wt-series-tcomp-integration`, générateur des 11
+  modèles + 3 agents (`pedagogy-expert`) pour les erreurs prévues des 21 publiés · **En attente de David** :
+  validation 3 (phase 0 du lot) · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0
+  publication) · **Worktree / branche** : aucun (journal sur `main`).
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -86,6 +87,65 @@ bilan.
    Recommandation : oui.
 6. Les 15 modèles `T_SPE` seuls (linéarité, positivité, IPP…) laissés de côté. Recommandation : oui.
 
+### Réponse de David (2026-12-14)
+
+« oui » : composition et six recommandations validées telles quelles (validations 1 et 2).
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-14)
+
+Titres greppés en prod : aucun n'existe. Tous `grades: ['T_COMP']`, un point chacun. Cartes = `courseCard`
+(modèle à part, non évaluable). Une case à choix n'a pas d'erreur prévue (outil n° 124) : le piège de chaque option
+va dans la correction.
+
+| W   | Titre                                                                  | Série                           | Forme, contenu                                                                                                                                                                                          | Point     | Erreurs prévues                                                                                                                                                                                                                                       |
+| --- | ---------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| W1  | Cours : l'intégrale, une aire (carte)                                  | P1 aire · Cours                 | carte : f positive → ∫ = aire sous la courbe en u.a. ; notation, variable muette ; f de signe quelconque, aires sous l'axe comptées négativement                                                        | TCOMP-266 | — (carte)                                                                                                                                                                                                                                             |
+| W2  | Cours : intégrale et aire (choix)                                      | P1 aire · Cours, Bilan          | choix simple, 4 var. : ∫ d'une f positive = aire ; u.a. d'un repère 2 cm × 1 cm (2 cm²) ; f négative → intégrale négative ; ∫ f(x) dx = ∫ f(t) dt                                                       | TCOMP-271 | — (choix)                                                                                                                                                                                                                                             |
+| W3  | Cours : la relation de Chasles pour les intégrales (carte)             | P1 Chasles · Cours              | carte : ∫ₐᶜ = ∫ₐᵇ + ∫ᵇᶜ, deux aires côte à côte ; ∫ₐᵃ = 0 ; ∫ᵇᵃ = −∫ₐᵇ                                                                                                                                  | TCOMP-267 | — (carte)                                                                                                                                                                                                                                             |
+| W4  | Méthode : une intégrale, valeur exacte ou estimation ?                 | P1 estimer · Méthodes, Bilan    | choix simple, 4 var. : primitive connue → F(b) − F(a) ; e^(−x²) → rectangles ; courbe seule → carreaux ; f croissante, f(a), f(b) connus → encadrer                                                     | TCOMP-354 | — (choix)                                                                                                                                                                                                                                             |
+| W5  | Cours : la méthode des rectangles (carte)                              | P1 rectangles · Cours           | carte : h = (b − a)/n, xₖ = a + kh ; somme à gauche, à droite ; f croissante : gauche ⩽ ∫ ⩽ droite ; trapèzes = moyenne des deux                                                                        | TCOMP-270 | — (carte)                                                                                                                                                                                                                                             |
+| W6  | Cours : calculer une intégrale avec une primitive (carte)              | P2 primitive · Cours            | carte : ∫ₐᵇ f = [F(x)]ₐᵇ = F(b) − F(a), toute primitive convient                                                                                                                                        | TCOMP-273 | — (carte)                                                                                                                                                                                                                                             |
+| W7  | Méthode : une aire, quelle intégrale écrire ?                          | P2 aire · Méthodes, Bilan       | choix simple, 4 var. : C_f au-dessus de C_g → ∫(f − g) ; f négative → −∫ f ; changement de signe en c → ∫ₐᶜ − ∫ᶜᵇ ; repère 2 cm × 1 cm → × 2 cm²                                                        | TCOMP-279 | — (choix)                                                                                                                                                                                                                                             |
+| W8  | Cours : la fonction intégrale (carte)                                  | P2 fonction int. · Cours        | carte : F(x) = ∫ₐˣ f(t) dt, F′ = f, F(a) = 0, la primitive qui s'annule en a ; f positive → F croissante                                                                                                | TCOMP-272 | — (carte)                                                                                                                                                                                                                                             |
+| W9  | Cours : la fonction intégrale (choix)                                  | P2 fonction int. · Cours, Bilan | choix simple, 3 var. : F′(x) = f(x) (pas f′(x) ni f(x) − f(a)) ; F(a) = 0 ; signe de f → sens de variation de F                                                                                         | TCOMP-272 | — (choix)                                                                                                                                                                                                                                             |
+| W10 | Cours : la valeur moyenne, formule et sens (carte)                     | P3 valeur moy. · Cours          | carte : μ = 1/(b − a) ∫ₐᵇ f ; hauteur du rectangle de même aire ; m ⩽ f ⩽ M → m ⩽ μ ⩽ M                                                                                                                 | TCOMP-268 | — (carte)                                                                                                                                                                                                                                             |
+| W11 | Problème : interpréter une intégrale en contexte (coût, énergie, Gini) | P3 contexte · Problèmes, Bilan  | saisie, une case, 5 var. : coût marginal → coût de q₁ à q₂ ; médicament → concentration moyenne sur [0 ; T] ; puissance (kW) → énergie (kWh) ; température → moyenne sur 24 h ; Lorenz L(x) = xⁿ → Gini | TCOMP-280 | 3 par case : C′(q₂) − C′(q₁), F(q₁) oublié, C′(q₂)(q₂ − q₁) ; oubli de 1/T, moyenne des valeurs extrêmes, F(0) oublié ; P(T) × T, F(0) oublié, divisé par T ; oubli de 1/24, moyenne de T(0) et T(24), T(12) ; sans le facteur 2, ∫L seule, n/(n + 1) |
+
+Existe en prod : « Courbe de Lorenz et indice de Gini » (`fdbc6cb0`, `T_SPE` seul, rangé sous la convexité) ; la
+variation Gini de W11 reste (validée), en contexte parmi les cinq.
+
+**Erreurs prévues des 21 publiés** (lot `update-published-questions`, trois agents `pedagogy-expert` : P1 + Préparation,
+P2, P3 ; ids disjoints ; chaque erreur parcourue sur les tirages, jamais une qui égale la bonne réponse ; seules les
+`expectedErrors` et leurs specs changent, contrôlé par script). Cases à choix ou à rangement : aucune.
+
+| Modèle     | Cases à compléter                                | Erreurs prévues (pistes)                                                          |
+| ---------- | ------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `6ed907d7` | v0 à v3 (rectangle, triangle, trapèze, composée) | oubli du ½, c × b au lieu de c(b − a), p × L, h(L₁ + L₂)                          |
+| `a32e6d38` | v0 à v2                                          | aire géométrique au lieu d'algébrique (et l'inverse), signe, h(b − a) positif     |
+| `3b396d9c` | v0 à v2                                          | p − q, r + p, p au lieu de −p                                                     |
+| `dd0ee69a` | v0, v1 (deux cases)                              | m et M sans (b − a), bornes échangées, f(0) × 3 et f(3) × 3 inversés              |
+| `822d0318` | v0 à v2                                          | gauche ↔ droite, oubli de h, n + 1 rectangles                                     |
+| `4625cdec` | v0 (les choix v1, v2 : aucune)                   | rectangles à gauche, oubli du /2, valeur de l'intégrale                           |
+| `4cf87b77` | v0                                               | c/N sans × 16, 16c, N/c                                                           |
+| `b52c53d8` | v0 à v4 (v5, v6 en ont déjà)                     | F(a) − F(b), ½ oublié, f(b) − f(a) ; e^a − 1 sans /a ; ln n sans a ; −ln m oublié |
+| `164edf6b` | v0 à v2                                          | ∫(g − f) (signe), aire sous une seule courbe, bornes mal lues                     |
+| `95ee8348` | v0, v1                                           | dérivée de l'intégrande, F′(1) au lieu de F′(2), f(a)                             |
+| `5e702745` | v0, v1                                           | intervalle inversé, f(a) au lieu de F(a), primitive en a                          |
+| `0b85dc50` | v1, v2 (v0, v3 : choix, rangement)               | f(x + h), f′(x), F(b)                                                             |
+| `76843d15` | v0 à v3                                          | oubli de 1/(b − a), moyenne de f(a) et f(b) (sauf affine, où elle est juste), 1/e |
+| `7a0b795c` | v0 (deux cases)                                  | bornes échangées, (p + q)/2, p(b − a)                                             |
+| `f26151ff` | v0, v1                                           | v(T) × T, oubli du ½ ou du ⅓, v(T)                                                |
+| `298e2335` | v0                                               | v(T), distance sans /T, b                                                         |
+| `dc220b3b` | v0 à v2 (Prép.)                                  | oubli du ½, triangle (ou demi-disque) oublié, disque entier                       |
+| `e206964d` | v0 à v2 (Prép.)                                  | ajouter au lieu de retrancher, oubli du ½, cadre = L × l − L × l intérieur mal lu |
+| `72ac333e` | v0 à v6 (Prép.)                                  | c × d (oubli du ½), (c + d)/2, c + d                                              |
+| `f3ae46e9` | v0 à v6 (Prép.)                                  | c × d, (c + d)/2, c + d                                                           |
+| `e05ecec7` | v0 (v1, v2 : choix)                              | c sans /n, 1 − c/n, c/n × 4                                                       |
+
+Puis : simulation (`create-questions`, `update-published-questions`), essai local, brouillons créés en prod par David,
+migration de rangement (11 modèles), relecture dans `/dev/modeles`, publication par David.
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
+- 2026-12-14 : composition validée par David ; phase 0 du lot proposée (titres greppés en prod, aucun doublon).
