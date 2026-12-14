@@ -37,6 +37,9 @@ describe('docsIndexModule : images', () => {
 			"---\nverifie: '2026-12-14'\n---\n# B\n\n![z](../pratiques/images/p.png)\n"
 		);
 		write('systeme/brouillon.md', '# Pas revérifiée\n\n![n](images/n.png)\n');
+		write('systeme/images/a.webp', 'x');
+		write('pratiques/images/p.png', 'x');
+		write('systeme/images/n.png', 'x');
 
 		const code = docsIndexModule(dir);
 		expect(code).toContain('import __docImage0 from "/docs/pratiques/images/p.png?url";');
@@ -45,6 +48,14 @@ describe('docsIndexModule : images', () => {
 		expect(code).toContain(
 			'export const DOC_IMAGES = {\n\t"pratiques/images/p.png": __docImage0,\n\t"systeme/images/a.webp": __docImage1\n};'
 		);
+	});
+
+	it('une image citée mais absente du disque : pas importée (la page ne tombe pas)', () => {
+		dir = mkdtempSync(join(tmpdir(), 'docs-index-'));
+		write('systeme/a.md', "---\nverifie: '2026-12-14'\n---\n# A\n\n![x](images/absente.png)\n");
+		const code = docsIndexModule(dir);
+		expect(code).not.toContain('absente.png');
+		expect(code).toContain('export const DOC_IMAGES = {};');
 	});
 
 	it('sans image : DOC_IMAGES vide', () => {

@@ -53,7 +53,14 @@ qui y mène. Le HTML vient de `parseMarkdown` (docs du dépôt, admin seulement)
 	/** Ouvre « Détails techniques » si `hash` vise un titre qui s'y trouve, et y fait défiler. */
 	function openTechnicalDetailsFor(hash: string): void {
 		if (!technicalDetails || technicalDetails.open || hash.length < 2) return;
-		const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+		let id: string;
+		try {
+			id = decodeURIComponent(hash.slice(1));
+		} catch {
+			// `#100%` : ancre mal formée, rien à ouvrir
+			return;
+		}
+		const target = document.getElementById(id);
 		if (!target || !technicalDetails.contains(target)) return;
 		technicalDetails.open = true;
 		target.scrollIntoView();

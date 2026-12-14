@@ -74,7 +74,13 @@ export function isEmbeddedDoc(key: string): boolean {
  */
 export function resolveDocImageKey(href: string, docPath: string): string | null {
 	if (URL_SCHEME.test(href) || href.startsWith('/') || href.startsWith('#')) return null;
-	const target = href.replace(/[?#].*$/, '');
+	let target: string;
+	try {
+		// `c%20d.png` : le fichier s'appelle `c d.png`
+		target = decodeURIComponent(href.replace(/[?#].*$/, ''));
+	} catch {
+		return null;
+	}
 	const key = posix.normalize(posix.join(posix.dirname(docPath), target));
 	const [dir, ...rest] = key.split('/');
 	const extension = posix.extname(key).toLowerCase();

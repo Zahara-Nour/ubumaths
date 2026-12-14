@@ -119,6 +119,8 @@ describe('resolveDocImageKey', () => {
 	it('chemin sous docs/ d’une image embarquable, ou null', () => {
 		expect(resolveDocImageKey('images/a.webp', 'systeme/x.md')).toBe('systeme/images/a.webp');
 		expect(resolveDocImageKey('images/a.webp?v=2', 'systeme/x.md')).toBe('systeme/images/a.webp');
+		expect(resolveDocImageKey('images/c%20d.png', 'systeme/x.md')).toBe('systeme/images/c d.png');
+		expect(resolveDocImageKey('images/100%.png', 'systeme/x.md')).toBeNull();
 		expect(resolveDocImageKey('images/a.svg', 'systeme/x.md')).toBeNull();
 		expect(resolveDocImageKey('/images/a.png', 'systeme/x.md')).toBeNull();
 		expect(resolveDocImageKey('images/a.png', 'README.md')).toBeNull();

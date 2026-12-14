@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR A codée, pas encore ouverte._
+_Mis à jour le 2026-12-14, PR A revue et corrigée, pas encore ouverte._
 
-- **État** : PR A codée et commitée sur `feat/doc-en-clair-page` (tests verts, check:incremental 0,
-  types:cliquet, lint:fast, docs:check-refs/links OK, rendu vu, poids mesuré : § « PR A — fait »).
-  · **Prochaine action** : relancer la revue `code-reviewer` (Sonnet) sur la branche (celle de la
-  session précédente perdue au `/clear`), corriger, `pnpm docs:check-a-jour --depuis origin/main`,
-  push, PR, `pnpm pr:merger`. Puis l'« En clair » du carnet (exemple plus bas) à confronter au code
-  (vérification à refaire) avant commit sur `main`, puis lots d'écriture prof d'abord.
-  · **En attente de David** : rien. · **Pièges** : serveur de dev du worktree sur le port 5178 à
-  arrêter (`lsof -ti tcp:5178`) ; captures sur base LOCALE, comptes fictifs. · **Worktree /
-  branche** : `ubumaths-wt-doc-en-clair` / `feat/doc-en-clair-page`.
+- **État** : PR A codée, revue `code-reviewer` faite, findings 1-3 corrigés (image absente → lien,
+  `%20` décodé, ancre mal formée, lien de repli encodé) ; 4-6 mineurs laissés. · **Prochaine
+  action** : `pnpm check:incremental`, `pnpm docs:check-a-jour --depuis origin/main`, push, PR,
+  `pnpm pr:merger`. Puis l'« En clair » du carnet (exemple plus bas) à confronter au code
+  (vérification à refaire, la première n'a pas abouti) avant commit sur `main`, puis lots
+  d'écriture prof d'abord. · **En attente de David** : rien. · **Pièges** : captures sur base
+  LOCALE, comptes fictifs. · **Worktree / branche** : `ubumaths-wt-doc-en-clair` /
+  `feat/doc-en-clair-page`.
 
 ## Demande de David (2026-12-14)
 
@@ -190,8 +189,8 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Image non embarquée (doc non publiée, fichier hors de `systeme/` `pratiques/` `adr/`, adresse
   externe, SVG — un SVG ouvert seul peut porter du script) : un lien vers le fichier sur GitHub, avec
   le texte de l'image ; jamais une image cassée ni une adresse externe (CSP `img-src 'self'`).
-- Image référencée mais absente du disque : le build échoue (Vite ne trouve pas le fichier) — c'est
-  voulu, une capture manquante se voit avant la prod.
+- Image référencée mais absente du disque : pas importée (sinon toute la page tombe, revue du
+  2026-12-14), avertissement du plugin au build, lien au rendu.
 
 ## PR A — fait (2026-12-14)
 

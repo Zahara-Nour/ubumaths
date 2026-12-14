@@ -188,7 +188,7 @@ export async function parseMarkdown(
 				const src = key === null ? undefined : images.get(key);
 				if (src === undefined) {
 					// Pas embarquée : un lien vers le fichier, jamais une image cassée ni externe
-					const target = resolveDocHref(href, docPath, published);
+					const target = encodeURI(resolveDocHref(href, docPath, published));
 					return `<a href="${escapeHtml(target)}">${escapeHtml(text)}</a>`;
 				}
 				return `<img src="${escapeHtml(src)}" alt="${escapeHtml(text)}" loading="lazy" />`;

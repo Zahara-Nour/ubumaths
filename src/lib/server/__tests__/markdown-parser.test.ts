@@ -323,6 +323,11 @@ describe('parseMarkdown : images', () => {
 		expect(doc.html).toContain('<a href="https://exemple.test/a.png">loin</a>');
 	});
 
+	it('lien de repli : adresse encodée', async () => {
+		const doc = await parseMarkdown('# T\n\n![s](<images/a b.svg>)\n', 'systeme/x.md', PUBLIEES);
+		expect(doc.html).toContain(`<a href="${REPO}/docs/systeme/images/a%20b.svg">s</a>`);
+	});
+
 	it('le texte d’une image est échappé', async () => {
 		const doc = await parseMarkdown(
 			'# T\n\n![a "b" <c>](images/carnet.webp)\n',

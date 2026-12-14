@@ -365,8 +365,7 @@ _Vérifié le 2026-12-08._
   par le plugin (`docImageKeys`, lue par `marked` : pas dans du code ; `DOC_IMAGES`, `?url`) et
   rendue en `<img loading="lazy">` à l'adresse du build (`DOC_IMAGE_URLS`). Jamais de SVG (ouvert
   seul, il peut porter du script) ni d'adresse externe (CSP `img-src 'self'`) : une image non
-  embarquée devient un lien (GitHub, ou l'adresse) portant son texte. Une image citée mais absente
-  fait échouer le build. Poids mesuré le 2026-12-14 : l'adaptateur Vercel copie tout asset importé
+  embarquée devient un lien (GitHub, ou l'adresse) portant son texte. Une image citée mais absente du disque n'est pas importée (avertissement du plugin) : elle devient un lien, la page ne tombe pas. Chemin décodé (`%20`). Poids mesuré le 2026-12-14 : l'adaptateur Vercel copie tout asset importé
   côté serveur dans la fonction (avatars et polices KaTeX déjà), donc chaque image compte deux
   fois, dans les fichiers statiques et dans la fonction (96 Mo, plafond 250 Mo).
   Limite : les liens HTML bruts (`<a href>`, `<img src>`) ne sont pas résolus. _Vérifié le 2026-12-14._

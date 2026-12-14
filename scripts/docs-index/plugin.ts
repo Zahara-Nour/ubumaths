@@ -16,7 +16,7 @@
  * changée est suivie par Vite lui-même (module importé).
  */
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { Lexer, type Token } from 'marked';
 import type { Plugin, ViteDevServer } from 'vite';
@@ -76,7 +76,14 @@ export function docsIndexModule(docsDir: string): string {
 				.filter(({ key }) => published.has(key))
 				.flatMap(({ key, content }) => docImageKeys(key, splitFrontmatter(content).body))
 		)
-	].sort();
+	]
+		.filter((image) => {
+			// Absente du disque : pas d'import (il ferait tomber toute la page), un lien au rendu
+			const found = existsSync(join(docsDir, image));
+			if (!found) console.warn(`[docs-index] image citée mais absente : docs/${image}`);
+			return found;
+		})
+		.sort();
 	const imports = images
 		.map((image, i) => `import __docImage${i} from ${JSON.stringify(`/docs/${image}?url`)};\n`)
 		.join('');
