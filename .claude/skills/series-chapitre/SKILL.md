@@ -290,6 +290,17 @@ Pièges propres à ces modèles :
   pas ; ajouter `--ordi` pour voir la fin du bloc et le tableau du prof (Vecteurs 2de, 2026-12-14).
 - CI rouge sur des tests d'outillage hors sujet (`pr-merger`, `bilan-machine`, `series-chapitre`) en « Test timed out
   in 5000ms » : runner chargé ; relancer le job (`gh run rerun <id> --failed`), puis `pr:merger` (Opérations 6e).
+- **Case choix ou vrai/faux écrite par l'auteur : pas d'erreur prévue** (le générateur la refuse : « une erreur prévue
+  ne va que dans une case à écriture mathématique ordinaire… » ; `expectedErrorOfChoice` ne sert qu'au QCM tiré des
+  erreurs prévues ; outil n° 124). Ne pas promettre en phase 0 « un message par mauvaise option » : le piège de chaque
+  option va dans la correction (Produit scalaire de Tle spé, 2026-12-14).
+- Erreurs prévues de modèles publiés à coordonnées tirées : beaucoup de candidates égalent la bonne réponse sur un tirage
+  (produit scalaire nul, longueur 1, coordonnée nulle, triangle isocèle). Les faire parcourir sur les tirages par
+  script (l'agent du Produit scalaire : 120 000 à 400 000 tirages par erreur) ; il reste parfois une erreur, ou aucune
+  (avertissement gardé, raison au journal), jamais une erreur qui coïncide.
+- Réponse attendue écrite en calcul sans `{{eval:…}}` (`r*a`) : la bonne réponse est rouge ; `a` seul passe sans bruit
+  (une coquille de nom de variable aussi). Tout entourer de `{{eval:…}}`. Le juge réécrit aussi les messages courts
+  (`$|t|$` → `$\left| t \right|$`, `$x=-3$` → `$x = -3$`).
 
 ## 5. Le fichier des séries
 
