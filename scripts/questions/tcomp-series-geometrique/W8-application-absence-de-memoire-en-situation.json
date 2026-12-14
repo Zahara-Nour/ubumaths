@@ -1,0 +1,241 @@
+{
+	"id": "ccf9d5b4-88e2-4ea9-9b7c-e86fc8695f8c",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > absence de mémoire",
+		"point": "TCOMP-301"
+	},
+	"title": "Loi géométrique sans mémoire : déjà m échecs, et ensuite ?",
+	"description": "Absence de mémoire en situation : déjà m échecs, plus de n essais de plus ; réussir au prochain lancer ; composant qui a déjà fonctionné 30 jours",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un archer atteint le centre avec la probabilité $0{,}2$ à chaque tir, les tirs étant indépendants. $X$ est le rang du premier tir au centre. Il a déjà raté ses $3$ premiers tirs.\n\nQuelle est la probabilité qu'il lui faille encore **plus de** $4$ tirs pour atteindre le centre ? Arrondis à $10^{-3}$.\n\n$P_{X>3}(X>7)\\approx?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0.41",
+					"expectedErrors": [
+						{
+							"answer": "0.21",
+							"message": "C'est $P(X>m+n)$, calculée depuis le départ. On sait déjà que les $m$ premiers essais ont échoué : la probabilité est conditionnelle, et la loi est sans mémoire.",
+							"label": "(1 − p)^(m + n)"
+						},
+						{
+							"answer": "0.512",
+							"message": "C'est la probabilité des échecs déjà subis, qui sont acquis : ils ne comptent plus.",
+							"label": "(1 − p)^m"
+						},
+						{
+							"answer": "0.59",
+							"message": "C'est la probabilité contraire : réussir avant d'avoir fait ces essais supplémentaires.",
+							"label": "1 − (1 − p)^n"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La loi géométrique est sans mémoire : $P_{X>3}(X>3+4)=P(X>4)$.",
+					"$P(X>4)=0{,}8^4\\approx\\textcolor{{{color:primary.0}}}{0{,}41}$ : les $3$ tirs ratés ne changent rien."
+				]
+			},
+			"hint": "La loi géométrique est sans mémoire : $P_{X>m}(X>m+n)=P(X>n)$."
+		},
+		{
+			"statement": "On lance un dé équilibré jusqu'à obtenir $6$. $X$ est le nombre de lancers. Les $5$ premiers lancers n'ont pas donné $6$.\n\nQuelle est la probabilité d'obtenir $6$ au lancer suivant ? Donne la valeur exacte.\n\n$P_{X>5}(X=6)=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{6}",
+					"expectedErrors": [
+						{
+							"answer": "\\left(\\frac{5}{6}\\right)^{5}\\times\\frac{1}{6}",
+							"message": "C'est $P(X=6)$, calculée depuis le départ : on sait déjà que les $5$ premiers lancers sont ratés, et la loi est sans mémoire.",
+							"label": "P(X = 6)"
+						},
+						{
+							"answer": "\\left(\\frac{5}{6}\\right)^{5}",
+							"message": "C'est $P(X>5)$, la probabilité des $5$ échecs déjà subis : ils sont acquis.",
+							"label": "P(X > 5)"
+						},
+						{
+							"answer": "\\frac{5}{6}",
+							"message": "C'est la probabilité de rater ce lancer, pas de le réussir.",
+							"label": "Échec"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P_{X>5}(X=6)=\\dfrac{P(X=6)}{P(X>5)}=\\dfrac{\\left(\\frac{5}{6}\\right)^5\\times\\frac{1}{6}}{\\left(\\frac{5}{6}\\right)^5}=\\textcolor{{{color:primary.0}}}{\\dfrac{1}{6}}$.",
+					"Le dé n'a pas de mémoire : le sixième lancer a la même probabilité de donner $6$ que le premier."
+				]
+			},
+			"hint": "Le dé ne se souvient pas des lancers ratés."
+		},
+		{
+			"statement": "Chaque jour, un composant électronique tombe en panne avec la probabilité $0{,}02$, indépendamment des jours précédents. $X$ est le jour de la panne : $X$ suit la loi géométrique de paramètre $0{,}02$. Le composant fonctionne déjà depuis $30$ jours.\n\nQuelle est la probabilité qu'il fonctionne encore **plus de** $10$ jours ? Arrondis à $10^{-3}$.\n\n$P_{X>30}(X>40)\\approx?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0.817",
+					"expectedErrors": [
+						{
+							"answer": "0.446",
+							"message": "C'est $P(X>m+n)$, calculée depuis le départ. On sait déjà que les $m$ premiers essais ont échoué : la probabilité est conditionnelle, et la loi est sans mémoire.",
+							"label": "(1 − p)^(m + n)"
+						},
+						{
+							"answer": "0.545",
+							"message": "C'est la probabilité des échecs déjà subis, qui sont acquis : ils ne comptent plus.",
+							"label": "(1 − p)^m"
+						},
+						{
+							"answer": "0.183",
+							"message": "C'est la probabilité contraire : réussir avant d'avoir fait ces essais supplémentaires.",
+							"label": "1 − (1 − p)^n"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La loi géométrique est sans mémoire : $P_{X>30}(X>30+10)=P(X>10)$.",
+					"$P(X>10)=0{,}98^{10}\\approx\\textcolor{{{color:primary.0}}}{0{,}817}$ : un composant sans usure n'est pas « fatigué » après $30$ jours."
+				]
+			},
+			"hint": "La loi géométrique est sans mémoire : $P_{X>m}(X>m+n)=P(X>n)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}41"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "(1 − p)^(m + n)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( X > m + n \\right)$, calculée depuis le départ. On sait déjà que les $m$ premiers essais ont échoué : la probabilité est conditionnelle, et la loi est sans mémoire."
+			}
+		},
+		{
+			"description": "(1 − p)^m",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}512"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité des échecs déjà subis, qui sont acquis : ils ne comptent plus."
+			}
+		},
+		{
+			"description": "1 − (1 − p)^n",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}59"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité contraire : réussir avant d'avoir fait ces essais supplémentaires."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "P(X = 6)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\left(\\frac{5}{6}\\right)^{5}\\times\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( X = 6 \\right)$, calculée depuis le départ : on sait déjà que les $5$ premiers lancers sont ratés, et la loi est sans mémoire."
+			}
+		},
+		{
+			"description": "P(X > 5)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\left(\\frac{5}{6}\\right)^{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( X > 5 \\right)$, la probabilité des $5$ échecs déjà subis : ils sont acquis."
+			}
+		},
+		{
+			"description": "Échec",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de rater ce lancer, pas de le réussir."
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0{,}817"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "(1 − p)^(m + n)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0{,}446"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( X > m + n \\right)$, calculée depuis le départ. On sait déjà que les $m$ premiers essais ont échoué : la probabilité est conditionnelle, et la loi est sans mémoire."
+			}
+		},
+		{
+			"description": "(1 − p)^m",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0{,}545"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité des échecs déjà subis, qui sont acquis : ils ne comptent plus."
+			}
+		},
+		{
+			"description": "1 − (1 − p)^n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0{,}183"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité contraire : réussir avant d'avoir fait ces essais supplémentaires."
+			}
+		}
+	]
+}
