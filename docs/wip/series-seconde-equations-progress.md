@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition validés._
+_Mis à jour le 2026-12-14, phase 0 du lot proposée._
 
-- **État** : découpage et composition validés par David (« je valide »), avec les trois recommandations · **Prochaine
-  action** : phase 0 du lot (14 neufs + 14 publiés à compléter + rattacher 7560468d et 911fab6d à 2-265 et 2-279),
-  à proposer à David · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, lié à
-  aucune classe · **Worktree / branche** : aucun (on l'ouvrira au premier fichier hors `docs/`).
+- **État** : découpage et composition validés (« je valide ») ; phase 0 du lot écrite ci-dessous · **Prochaine
+  action** : après le « oui » de David, ouvrir le worktree, écrire le lot (C1 à C10, M1 à M4), les erreurs prévues
+  des 14 publiés et la migration de rangement (7560468d, 911fab6d) · **En attente de David** : validation 3 (phase 0
+  du lot) · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun
+  (journal sur `main`) ; prévu `../ubumaths-wt-series-seconde-equations`, `feat/series-seconde-equations`.
 
 ---
 
@@ -77,8 +78,63 @@ partie 1 sous « Algèbre ») ; **3. oui** (`niveauxPreparation: ["4", "3"]`).
    soit sous « Logique » (aucun ancêtre commun) ? Recommandation : oui (même choix qu'au ch. 1).
 3. Préparation : une série, `niveauxPreparation: ["4", "3"]` ? Recommandation : oui.
 
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-14)
+
+Tous `grades: ['2']`, un point chacun (le point impose le niveau). Titres sur la règle des Cours de 2de
+(« Cours : …, vrai ou faux », « Méthode : … »), aucun déjà en prod (vérifié le 2026-12-14). Cartes, vrai/faux et choix
+simples : pas d'erreur prévue (cases écrites par l'auteur, outil n° 124) ; le piège de chaque option va dans la
+correction. Le contenu de chaque modèle est celui de la composition validée
+([fichier](questions/series-seconde-equations-composition.py)).
+
+| N   | Série                          | Titre proposé                                                      | Forme                | Point |
+| --- | ------------------------------ | ------------------------------------------------------------------ | -------------------- | ----- |
+| C1  | Premier degré · Cours          | Cours : équations du premier degré                                 | carte                | 2-265 |
+| C2  | Premier degré · Cours          | Cours : équations du premier degré, vrai ou faux                   | vrai/faux, 5 var.    | 2-265 |
+| M1  | Premier degré · Méthodes       | Méthode : équation du premier degré, quelle première étape ?       | choix simple, 5 var. | 2-279 |
+| C3  | Implication · Cours            | Cours : implication et équivalence                                 | carte                | 2-409 |
+| C4  | Implication · Cours            | Cours : implication et équivalence, vrai ou faux                   | vrai/faux, 5 var.    | 2-410 |
+| C5  | Produit nul, x² = a · Cours    | Cours : équation produit nul et équation x² = a                    | carte                | 2-281 |
+| C6  | Produit nul, x² = a · Cours    | Cours : équation produit nul et équation x² = a, vrai ou faux      | vrai/faux, 5 var.    | 2-267 |
+| M2  | Produit nul, x² = a · Méthodes | Méthode : quelle équation, quelle démarche ?                       | choix simple, 6 var. | 2-267 |
+| C7  | Règles inégalités · Cours      | Cours : règles de calcul sur les inégalités                        | carte                | 2-263 |
+| C8  | Règles inégalités · Cours      | Cours : règles de calcul sur les inégalités, vrai ou faux          | vrai/faux, 5 var.    | 2-424 |
+| M3  | Règles inégalités · Méthodes   | Méthode : comment encadrer une expression ?                        | choix simple, 5 var. | 2-424 |
+| C9  | Inéquations · Cours            | Cours : inéquations du premier degré                               | carte                | 2-280 |
+| C10 | Inéquations · Cours            | Cours : inéquations du premier degré, vrai ou faux                 | vrai/faux, 5 var.    | 2-266 |
+| M4  | Inéquations · Méthodes         | Méthode : inéquation du premier degré, quelle étape et quel sens ? | choix simple, 5 var. | 2-280 |
+
+Point unique des cartes qui couvrent deux points : C3 → 2-409 (2-213 a ses Applications), C5 → 2-281 (C6 et M2 sur
+2-267), C7 → 2-263 (C8 et M3 sur 2-424), C9 → 2-280 (C10 sur 2-266).
+
+**Erreurs prévues de 14 modèles publiés** (tous `['2']`) repris dans les séries (`export-question-templates.ts`, puis
+`update-published-questions.ts --publier` lancé par David) : trois par case à écriture, vérifiées sur les tirages
+(aucune qui coïncide avec la bonne réponse) ; un avertissement gardé seulement avec sa raison écrite ici. Pistes, à
+fixer à la lecture des cases :
+
+| Modèle   | Titre                                   | Variations      | Pistes d'erreurs                                                          |
+| -------- | --------------------------------------- | --------------- | ------------------------------------------------------------------------- |
+| 58984eff | Résoudre une équation a + x = b         | v0, v1          | $b + a$ ; $a - b$ ; $-b - a$                                              |
+| 4563f7c5 | Résoudre une équation ax = b            | v0 à v2         | $b - a$ ; $a/b$ ; $-b/a$                                                  |
+| e8ce1278 | Résoudre une équation ax + b = 0        | v0, v1          | $b/a$ ; $-a/b$ ; $-b - a$                                                 |
+| 834c734f | Résoudre une équation ax + b = cx + d   | v0 à v3, v5     | $x$ regroupés avec le mauvais signe ; constantes idem ; quotient inversé  |
+| bb3b8e76 | Résoudre une équation produit nul       | v0 à v6         | signes des racines inversés ; $b/a$ au lieu de $-b/a$ ; racine 0 oubliée  |
+| ac9579d6 | Résoudre une équation x² = a            | v0 à v6         | $\sqrt{a}$ seul ; $a/2$ ; $-\sqrt{a}$ oubliée après déplacement           |
+| 57585d68 | Ajouter des inégalités                  | v0, v1          | bornes de $a - b$ non croisées ; bornes soustraites ; sens inversé        |
+| d15b096f | Multiplier une inégalité par un réel    | v1, v2          | sens gardé avec $k < 0$ ; bornes non échangées                            |
+| 29d74cf6 | Résoudre une inéquation a + x ⩾ b       | v0, v1          | $x \geqslant b + a$ ; sens changé ; crochet ouvert                        |
+| cf796fab | Résoudre une inéquation ax ⩾ b          | v0, v1          | sens gardé avec $a < 0$ ; $b - a$ ; $a/b$                                 |
+| 75439740 | Résoudre une inéquation ax + b > 0      | v0, v1          | $b/a$ ; sens gardé avec $a < 0$ ; crochet fermé                           |
+| bb5fa6ef | Résoudre une inéquation ax + b ⩾ cx + d | v0 à v4         | sens gardé ; regroupement de signe faux ; quotient inversé                |
+| ab668c94 | Mettre un problème en inéquation        | v0, v1 (case 2) | sens gardé ; quotient inversé ; inégalité stricte au lieu de large        |
+| ea999fe0 | Démontrer que √(ab) ⩽ (a + b)/2         | v0, v2          | $(\sqrt a - \sqrt b)^2 = a - b$ ; $a + b - \sqrt{ab}$ ; $a^2 - 2ab + b^2$ |
+
+**Migration de rangement** (la même PR) : 7560468d (« Ces nombres sont-ils solutions ? ») → 2-265 ; 911fab6d
+(« Raisonner sans tout résoudre ») → 2-279, avec les 14 neufs. Question d'accès : aucune (modèles publiés, visibles
+de tous ; seul leur rangement change).
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 17 points relevés, 40 modèles lus ; découpage et composition publiés sur une seule
   page.
 - 2026-12-14 : découpage et composition validés par David (« je valide »), avec les trois recommandations.
+- 2026-12-14 : phase 0 du lot proposée (14 neufs, 14 publiés à compléter, 2 modèles à ranger).
