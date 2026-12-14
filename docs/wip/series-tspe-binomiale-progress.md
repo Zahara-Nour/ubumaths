@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-14, après #4058._
 
 - **État** : `db:migrate` joué par David, 9 brouillons rangés et tagués en prod ; PR #4058 (lot, erreurs prévues des 13 publiés, migration de
   rangement, générateur du fichier) mergée · **Prochaine action** : après la relecture, `publier-lot` (David), puis
-  `update-published-questions --lot binomiale-erreurs-tspe --publier` (David), puis le fichier des séries · **En attente de David** : relecture des 9 brouillons
+  `update-published-questions --lot binomiale-erreurs-tspe --publier` (David), puis le fichier des séries · **En attente de David** : `publier-lot --publier` et `update-published-questions --publier` (relecture validée) ; avant : relecture des 9 brouillons
   (`/dev/modeles?noeud=T_SPE&statut=draft`) · **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ·
   **Worktree / branche** : aucun (retiré au merge) ; le fichier des séries se fera dans un worktree neuf
   (`series-tspe-binomiale-fichier`).
@@ -167,3 +167,4 @@ voir --compte prof --ordi --chrome`) : Préparation, deux parties, groupes, Pour
 - PR #4058 mergée par `pr:merger`. Prod (lecture) : notre migration seule en attente.
 - `db:migrate` par David : la nôtre seule appliquée. Vérifié en prod : 9 modèles, 9 rangés, 9 tagués (un point
   chacun, celui de la phase 0), 9 brouillons. Ce sont les seuls brouillons de Tle spé.
+- Relecture des 9 brouillons : validée par David (« je valide », 2026-12-14). `publier-lot` en simulation : 9 passent.
