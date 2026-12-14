@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, lot écrit (13 neufs + erreurs de 17 publiés), en attente des écritures en prod._
+_Mis à jour le 2026-12-14, PR #4074 ouverte (lot + migration de rangement)._
 
-- **État** : phase 0 validée ; lot écrit et commité sur la branche (poussée, pas de PR) · **Prochaine action** : après
-  `create-questions --publier` de David, `migration-rangement.ts` sur les 13 ids, test rouge sans elle,
-  `security-auditor`, PR · **En attente de David** : `create-questions --publier` et
-  `update-published-questions --lot equations-espace-erreurs-tspe --publier` (depuis le worktree) ·
+- **État** : 13 brouillons en prod, erreurs des 17 publiés écrites en prod ; PR #4074 (lot + migration) ·
+  **Prochaine action** : après le merge, `migration list --linked`, puis `db:migrate` par David ; relecture dans
+  `/dev/modeles?noeud=T_SPE&statut=draft` ; publication par David ; fichier des séries (worktree neuf
+  `<sujet>-fichier`) · **En attente de David** : `db:migrate` après le merge, puis relecture des 13 ·
   **Pièges en cours** : modèle de chapitre en `draft`, 0 chapitre lié ; question 2 (Positions · Applications, 11 q.)
-  ouverte jusqu'au fichier des séries · **Worktree / branche** : `../ubumaths-wt-series-tspe-equations-espace`,
-  `feat/series-tspe-equations-espace`.
+  ouverte jusqu'au fichier des séries · **Worktree / branche** : `../ubumaths-wt-series-tspe-equations-espace`
+  (retiré au merge).
 
 ---
 
@@ -151,3 +151,14 @@ rangement (`db:migrate` par David), relecture dans `/dev/modeles?noeud=T_SPE&sta
     l'origine : réponse 0, toute erreur donne 0), `0027cea7` (coefficients nuls ou égaux à 1), `c22cea08` (candidates
     colinéaires au vecteur normal sur un tirage). Cases partielles : coordonnée tirée nulle (33be404b, 0808e518,
     95f04c3e, eae25eba, b9696ffd, 646b4cd3, d6eebe08, 34b03dee, 8767110f) ou rayon 1 (r² = r).
+
+## Brouillons en prod, migration, PR (2026-12-14)
+
+- David a créé les 13 brouillons en prod (`create-questions --publier`) : 13 créés, 0 mis à jour. Ids commités.
+- `update-published-questions --lot equations-espace-erreurs-tspe --publier` par David : 17 cibles, 17 modifiées,
+  relues conformes.
+- `migration-rangement.ts` : 13 « rangé », aucun refus → `20261214170219_questions_tspe_series_equations_espace_rangement_tags.sql`.
+  Test `migrations-rangement-tags.test.ts` rouge sans elle (4 échecs), vert avec. Question d'accès : personne ne lit
+  rien de neuf (brouillons). `security-auditor` : aucun finding (corps identique à la sœur du produit scalaire hors
+  données ; prod mesurée : 13 brouillons sans nœud ni tag).
+- PR #4074, `pr:merger` lancé.
