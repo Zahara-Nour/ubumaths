@@ -217,3 +217,4 @@ Les deux phases 0 (14 modèles neufs ; erreurs prévues de 2 cases) : oui ? Reco
   session ; vérifié en prod : les 14 brouillons sous leur nœud, avec leur point (6-168 ×5, 6-169 ×4, 6-170 ×1,
   6-171 ×2, 6-172 ×2). Autre brouillon de 6e en prod, hors chantier : « Trouver la largeur d'un rectangle. »
   (3a7a5711).
+- Relecture des 14 brouillons validée par David (2026-12-14). Simulation `publier-lot.ts` : 14 passent le contrôle.
