@@ -25,8 +25,9 @@ _2026-12-11 : n° 120 passé au § 4._
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste | Points | Où c'est écrit | État |
-| --- | ------------- | ------ | -------------- | ---- |
+| #   | Outil / geste                                                                                                                                                                                                                                                                        | Points                                                                           | Où c'est écrit                                                                   | État                         |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------- |
+| 124 | Erreur prévue sur une case **choix écrite par l'auteur** (message propre à chaque mauvaise option) : le générateur la refuse (« une erreur prévue ne va que dans une case à écriture mathématique ordinaire… ») ; `expectedErrorOfChoice` ne sert qu'au QCM tiré des erreurs prévues | Cours et Méthodes en choix de tous les chapitres (TSPE-345, 352, 354, 560, 561…) | `docs/wip/series-tspe-produit-scalaire-progress.md` (phase 0 du lot, 2026-12-14) | À faire, à soumettre à David |
 
 ## 2. Transformations géométriques
 
