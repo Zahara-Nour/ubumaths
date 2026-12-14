@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après `db:migrate`._
+_Mis à jour le 2026-12-14, chantier clos._
 
-- **État** : erreurs prévues de eadf2049 en prod (relu conforme) ; `db:migrate` passé (20 brouillons rangés : 11 sous
-  « médiatrice et bissectrice », 9 sous « Symétrie axiale », tous avec leur point) ; `publier-lot` simulé : 20 passent
-  · **Prochaine action** : relecture par David dans `/dev/modeles?noeud=6&statut=draft`, puis `publier-lot --dir
-scripts/questions/6e-series-symetrie --publier` par David ; puis essai local du fichier des séries (worktree
-  `series-6e-symetrie-fichier`) et `creer-series-chapitre --publier` par David · **En attente de David** : relecture et
-  publication · **Pièges en cours** : 0 chapitre de classe lié ; un brouillon de 6e d'un autre chantier (3a7a5711,
-  « Trouver la largeur d'un rectangle ») dans la même liste · **Worktree / branche** : aucun.
+- **État** : clos. 20 modèles neufs publiés, erreurs prévues ajoutées à eadf2049, 18 séries en prod (17 typées + 1
+  Préparation), rattachées au modèle « Construire en miroir : médiatrice et symétrie axiale » · **Prochaine action** :
+  aucune ; chapitre suivant `/series-chapitre 6` · **En attente de David** : rien · **Pièges en cours** : 0 chapitre de
+  classe lié (séries publiées nulle part tant qu'une classe n'est pas liée) · **Worktree / branche** : aucun après le
+  merge.
 
 ---
 
@@ -52,7 +50,7 @@ f521ccf8 v1. Les autres cases sont à choix, à tracer ou à relier.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
 
-Données : [`questions/series-6e-symetrie-composition.py`](questions/series-6e-symetrie-composition.py) (séries,
+Données : [`questions/series-6e-symetrie-composition.py`](../../wip/questions/series-6e-symetrie-composition.py) (séries,
 modèles × quantité, variations retenues, à écrire, notes, écartés ; `python3` le fichier donne les comptes). Page à
 cocher par série : https://claude.ai/artifact/YA9WU3szzm9UWBPDFfNCgy (capacité `db`).
 
@@ -239,6 +237,26 @@ Les deux phases 0 (20 modèles neufs ; erreurs prévues de 3 cases) : oui ? Reco
   oubliait) ; simulation contre la prod : 18 à créer, 36 refus, tous « pas publié » (les 20 neufs, 16 de plus dans les
   bilans).
 
+## Relecture et fichier des séries (2026-12-14)
+
+- Relecture des 20 brouillons dans `/dev/modeles` : validée par David (« je valide ») ; `publier-lot` simulé : 20
+  passent.
+- Essai local sur une copie (scratchpad) : le vrai modèle de chapitre existe en local (même id) ; chapitre d'essai
+  `6a96e000-…-e2` dans la classe de 6e locale, lien posé, puis `source_id` de sa « Préparation » = celle du modèle ;
+  les 20 neufs (brouillons locaux) publiés en local. 18 séries enregistrées, rattachées, publiées ; relance : rien
+  d'écrit. Page prof (`pnpm voir --ordi --compte prof`) : Préparation dans sa section, 2 parties, groupes et types,
+  bilan en fin de partie, tableau du prof, 0 erreur de console.
+
+## Écritures en prod (2026-12-14)
+
+- `publier-lot --publier` lancé par David : 20/20 publiés (statut relu en base).
+- `creer-series-chapitre --publier` lancé par David : 18 enregistrées, 18 rattachées, 0 publication (aucun chapitre
+  lié). Vérifié en prod : 18 séries, 18 rattachements, 17 typées toutes avec notion et partie, la Préparation seule
+  sans type (voulu). Ids commités.
+- Journal d'année (`sixieme-progress.md`) : ch. 9 coché (18 séries), ligne « Préparations à revoir » remplie.
+- Préparations des autres années : aucune ligne « à revoir » des niveaux suivants ne parle de médiatrice ni de
+  symétrie axiale (journaux `troisieme`, `seconde` relus par grep).
+
 ## Journal
 
 - 2026-12-14 : chapitre retrouvé, 5 points, 12 modèles de 6e et 8 de CE2-CM2 exportés et lus ; composition et page
@@ -248,3 +266,5 @@ Les deux phases 0 (20 modèles neufs ; erreurs prévues de 3 cases) : oui ? Reco
 - 2026-12-14 : brouillons créés en prod ; migration de rangement, test, revue ; fichier des séries simulé ; PR ouverte.
 - 2026-12-14 : PR #4090 mergée ; seule notre migration en attente en prod.
 - 2026-12-14 : erreurs prévues de eadf2049 publiées ; `db:migrate` ; 20 brouillons rangés ; publication simulée.
+- 2026-12-14 : relecture validée ; essai local du fichier des séries réussi.
+- 2026-12-14 : modèles publiés, séries écrites en prod ; chantier clos, journal archivé.
