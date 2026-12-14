@@ -135,6 +135,16 @@
 		font-weight: 600;
 	}
 
+	/* Captures d'écran : entières, sans dépasser l'écran (format téléphone compris) */
+	:global(.doc-prose img) {
+		max-width: 100%;
+		max-height: 36rem;
+		width: auto;
+		height: auto;
+		border: 1px solid var(--color-border);
+		border-radius: 0.5rem;
+	}
+
 	:global(.doc-prose blockquote) {
 		border-left: 4px solid var(--color-primary);
 		padding-left: 1rem;

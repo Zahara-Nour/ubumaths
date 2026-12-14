@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { DOC_INDEX } from 'virtual:docs-index';
-import { buildDocIndex, isEmbeddedDoc } from '#lib/server/doc-index.ts';
+import { buildDocIndex, isEmbeddedDoc, resolveDocImageKey } from '#lib/server/doc-index.ts';
 
 // Constantes
 
@@ -112,5 +112,17 @@ describe('virtual:docs-index : l’index lu sur les vraies docs', () => {
 
 	it('rien d’autre que ce qui est embarqué', () => {
 		expect(keys.filter((key) => !isEmbeddedDoc(key))).toEqual([]);
+	});
+});
+
+describe('resolveDocImageKey', () => {
+	it('chemin sous docs/ d’une image embarquable, ou null', () => {
+		expect(resolveDocImageKey('images/a.webp', 'systeme/x.md')).toBe('systeme/images/a.webp');
+		expect(resolveDocImageKey('images/a.webp?v=2', 'systeme/x.md')).toBe('systeme/images/a.webp');
+		expect(resolveDocImageKey('images/c%20d.png', 'systeme/x.md')).toBe('systeme/images/c d.png');
+		expect(resolveDocImageKey('images/100%.png', 'systeme/x.md')).toBeNull();
+		expect(resolveDocImageKey('images/a.svg', 'systeme/x.md')).toBeNull();
+		expect(resolveDocImageKey('/images/a.png', 'systeme/x.md')).toBeNull();
+		expect(resolveDocImageKey('images/a.png', 'README.md')).toBeNull();
 	});
 });
