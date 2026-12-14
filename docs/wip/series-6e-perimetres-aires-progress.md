@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, découpage et composition proposés._
+_Mis à jour le 2026-12-14, après la validation de la composition._
 
-- **État** : inventaire fait ; découpage et composition proposés (page à cocher par série publiée) · **Prochaine
-  action** : après le « oui » de David, phase 0 du lot (30 modèles neufs) et des erreurs prévues (12 modèles publiés)
-  · **En attente de David** : validations 1 et 2 (questions ci-dessous) · **Pièges en cours** : 0 chapitre de classe
-  lié ; chapitre 9 (symétrie) encore en cours dans une autre session, celui-ci pris à sa suite · **Worktree /
-  branche** : aucun (rien hors `docs/` encore).
+- **État** : composition validée (21 séries, 149 questions) ; phase 0 du lot (30 neufs) et des erreurs prévues (12
+  publiés, 25 cases) proposée · **Prochaine action** : après le « oui » de David, worktree `series-6e-perimetres-aires`,
+  générateur Python du lot, `question:specs`, essai local · **En attente de David** : validation 3 (phase 0) ·
+  **Pièges en cours** : 0 chapitre de classe lié ; « Problème : la roue de vélo » déjà pris en prod · **Worktree /
+  branche** : aucun.
 
 ---
 
@@ -89,3 +89,142 @@ nœud seul afficherait « disque » ou « Périmètres » en minuscule ou en dou
    de longueurs (automatisme de 6e sans point ni modèle de 6e) ? Recommandation : oui.
 5. Erreurs prévues des 12 modèles publiés retenus (dont 4 de CM1) dans ce chantier, phase 0 à part ? Recommandation :
    oui.
+
+### Réponse de David (2026-12-14)
+
+« je valide » : composition validée ; **2. oui** (« Problèmes de longueurs » rangé sous Périmètres) ; **3. oui**
+(`niveauxAcceptes: ["CM1"]`, d6633d24) ; **4. oui** (Préparation « Périmètres et aires au CM1 et au CM2 »,
+`niveauxPreparation: ["CM1", "CM2"]`) ; **5. oui** (erreurs prévues des 12 modèles publiés dans ce chantier).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-14)
+
+30 modèles neufs, en brouillon, `grades: ['6']`, un point de 6e par modèle, rangés sous le nœud de leur groupe
+(« Périmètres », « disque », « Aires », « unités et conversions »). Formes : **Cours** = 4 cartes (`courseCard`, chacune
+un modèle à part, non évaluable) et 5 vrai/faux ; **Méthodes** = choix **simple** de la démarche, sans calcul ;
+**Applications et Problèmes** = saisie, avec **trois erreurs prévues par case** (message au tutoiement, spec
+`incorrect`, aucune ne coïncide avec la bonne réponse sur les tirages). Chaque variation a un coup de pouce et une
+correction ; le piège de chaque mauvaise option d'un choix est expliqué dans la correction (une case à choix ne prend
+pas d'erreur prévue). Titres libres en prod (vérifié le 2026-12-14 ; « Problème : la roue de vélo » est pris, d'où
+P2). Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**A. Périmètre du carré et du rectangle** (nœud « Périmètres »)
+
+1. C1 Carte « Cours : le périmètre d'une figure, du carré et du rectangle » : longueur du contour ; P = 4 × c ;
+   P = 2 × (L + l) ; longueurs dans la même unité ; figure — 6-199.
+2. C2 « Cours : vrai ou faux sur le périmètre du carré et du rectangle », 3 var. : rectangle de L cm sur l cm, périmètre
+   L + l cm (faux) ; carré de côté c, périmètre 4 × c (vrai, c tiré) ; « un périmètre peut s'écrire en cm² » (faux) —
+   6-199. ×2
+3. M1 « Méthode : la même unité avant le périmètre d'un rectangle » : rectangle de a m sur b cm (tirés) ; écrire les deux
+   longueurs dans la même unité (pièges : ajouter a et b ; multiplier a par b ; garder les deux unités) — 6-199.
+4. M2 « Méthode : le côté d'un carré d'après son périmètre » : diviser par 4 (pièges : ÷ 2 ; × 4 ; − 4) — 6-144.
+5. M3 « Méthode : la largeur d'un rectangle d'après son périmètre » : P ÷ 2, puis retirer L (pièges : P − L ; P ÷ 4 ;
+   P ÷ 2 seulement) — 6-199.
+
+**B. Périmètre du disque** (nœud « disque »)
+
+6. C3 Carte « Cours : le périmètre d'un disque » : P = π × D = 2 × π × R ; proportionnel au diamètre, coefficient
+   π ≈ 3,14 ; valeur exacte (12π cm) ou approchée (≈ 37,7 cm) ; « périmètre du cercle » toléré ; figure — 6-146.
+7. M4 « Méthode : le périmètre d'un disque d'après son rayon » : 2 × π × R, ou doubler R puis π × D (pièges : π × R ;
+   π × R × R ; 2 × R) — 6-147.
+8. M5 « Méthode : périmètre d'un disque, valeur exacte ou approchée », 2 var. : « valeur exacte » → garder π
+   (n π cm) ; « avec π ≈ 3,14 » → multiplier par 3,14 (pièges : remplacer π par 3 ; écrire 3,14 dans une valeur
+   exacte ; arrondir le diamètre d'abord) — 6-147.
+9. M6 « Méthode : périmètre d'un disque plus grand, sans π » : un disque a un périmètre de p cm, un autre a un diamètre
+   k fois plus grand (p, k tirés) ; multiplier p par k (pièges : ajouter k ; × k × k ; impossible sans le diamètre) —
+   6-145.
+
+**C. Périmètres de figures composées** (nœud « Périmètres »)
+
+10. M7 « Méthode : quelles longueurs compter dans un périmètre » : figure (rectangle et demi-disque accolés) ; seulement
+    les morceaux du contour (pièges : tous les segments tracés ; les deux périmètres ajoutés ; le contour et le segment
+    intérieur) — 6-148.
+11. M8 « Méthode : le périmètre d'un demi-disque » : moitié de π × D, plus D (pièges : moitié de π × D seulement ;
+    π × D + D ; π × D ÷ 2 + R) — 6-148.
+
+**D. Problèmes de longueurs** (nœud « Périmètres », point 6-149)
+
+12. P1 « Problème : une clôture avec un portail » : terrain L m sur l m, portail de p m ; grillage = 2 × (L + l) − p.
+    Erreurs : 2 × (L + l) (portail pas retiré) ; L + l − p (demi-tour) ; 2 × (L + l) − 2p (portail retiré deux fois).
+13. P2 « Problème : la distance parcourue par une roue » : diamètre D cm, n tours, π ≈ 3,14, réponse en m. Erreurs :
+    3,14 × D ÷ 100 (n oublié) ; n × 3,14 × (D ÷ 2) ÷ 100 (π × R au lieu de π × D) ; n × 3,14 × 2D ÷ 100 (2 × π × D).
+14. P3 « Problème : le ruban d'une boîte ronde » : couvercle de diamètre D cm, ruban tout autour plus n cm pour le nœud.
+    Erreurs : 3,14 × D (nœud oublié) ; 2 × 3,14 × D + n ; 3,14 × D ÷ 2 + n.
+15. P4 « Problème : la bordure d'un cadre » : cadre rectangulaire a m sur b cm, bordure en cm. Erreurs : 2 × (a + b)
+    (unités mélangées) ; 100a + b (moitié du tour) ; 2 × (10a + b) (1 m = 10 cm).
+
+**E. Mesurer une aire** (nœud « Aires »)
+
+16. C4 Carte « Cours : l'aire d'une surface et ses unités » : place occupée ; comparer sans mesurer (superposer,
+    découper et recoller) ; 1 cm², 1 dm², 1 m² ; compter les carreaux de 1 cm ; aire et périmètre ne varient pas
+    ensemble ; figure — 6-150.
+17. C5 « Cours : vrai ou faux sur l'aire d'une surface », 3 var. : même aire ⇒ même périmètre (faux) ; découper et
+    recoller garde l'aire (vrai) ; 1 m² est l'aire d'un carré de 1 m de côté (vrai, unité tirée) — 6-150. ×2
+
+**F. Conversions d'aire** (nœud « unités et conversions »)
+
+18. C6 Carte « Cours : convertir des aires » : 1 m² = 100 dm² ; 1 dm² = 100 cm² ; 1 cm² = 0,01 dm² ; 1 dm² = 0,01 m² ;
+    × 100 ou ÷ 100 d'une unité à la suivante ; tableau à deux colonnes par unité — 6-150.
+19. C7 « Cours : vrai ou faux sur les conversions d'aire », 3 var. : 1 m² = 10 dm² (faux) ; 1 dm² = 0,01 m² (vrai) ;
+    1 m² = 10 000 cm² (vrai) — 6-150. ×2
+20. M9 « Méthode : convertir des aires, multiplier ou diviser », 2 var. (vers une unité plus petite ; plus grande) :
+    × 100 ou ÷ 100 (pièges : × 10 ou ÷ 10 ; le sens inverse ; × 1 000) — 6-150.
+21. M10 « Méthode : convertir des m² en cm² » : × 100 deux fois, donc × 10 000 (pièges : × 100 ; × 1 000 ; ÷ 10 000) —
+    6-150.
+22. A1 « Convertir des aires en sautant une unité », 2 var. : a m² en cm² (× 10 000), erreurs × 100, × 1 000,
+    ÷ 10 000 ; b cm² en m² (décimal, ÷ 10 000), erreurs ÷ 100, ÷ 1 000, × 10 000 — 6-150. ×2
+
+**G. Aire du carré et du rectangle** (nœud « Aires »)
+
+23. C8 Carte « Cours : l'aire du carré et du rectangle » : A = c × c ; A = L × l ; même unité ; cm × cm donne des cm² ;
+    figure — 6-200.
+24. C9 « Cours : vrai ou faux sur l'aire du carré et du rectangle », 3 var. : aire d'un carré de c cm = 4 × c cm²
+    (faux, c tiré) ; l'aire d'un rectangle s'écrit en cm (faux) ; doubler la longueur double l'aire (vrai) — 6-200. ×2
+25. M11 « Méthode : aire ou périmètre ? », 3 var. (moquette → aire ; plinthes → périmètre ; peinture d'un mur → aire) —
+    6-201. ×2
+26. M12 « Méthode : la même unité avant l'aire d'un rectangle » : rectangle a m sur b cm (pièges : a × b ; convertir
+    le résultat en m² ; ajouter les longueurs) — 6-201.
+27. M13 « Méthode : un côté d'après l'aire », 2 var. : largeur d'un rectangle = A ÷ L (pièges : A − L ; A ÷ 2 ; A × L) ;
+    côté d'un carré = le nombre qui multiplié par lui-même donne A (pièges : A ÷ 4 ; A ÷ 2 ; A) — 6-200.
+
+**H. Problèmes d'aires** (nœud « Aires »)
+
+28. P5 « Problème : carreler une pièce » : pièce L m sur l m, dalles carrées de 50 cm (4 par m²) ; nombre de dalles.
+    Erreurs : L × l (aire seule) ; 2 × (L + l) × 4 (périmètre) ; L × l × 2 (2 dalles par m²) — 6-201.
+29. P6 « Problème : peindre un mur » : mur L m sur h m, porte a m sur b m, un pot pour 10 m² ; 2 cases. Aire : L × h
+    (porte pas retirée), L × h + a × b, 2 × (L + h) − … (périmètre). Pots (aire tirée non multiple de 10) : arrondi
+    au-dessous ; aire ÷ 10 non arrondie ; pots de la porte comprise — 6-201.
+30. P7 « Problème : le prix d'un terrain » : terrain L m sur l m, prix p € le m². Erreurs : 2 × (L + l) × p
+    (périmètre) ; (L + l) × p ; L × l (prix oublié) — 6-201.
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois : partie 1 → C2, M1 à M8, P1 à P4 ; partie 2 → C5,
+C7, C9, M9 à M13, A1, P5 à P7.
+
+## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-14)
+
+12 modèles repris, **25 cases** sans erreur prévue (variations depuis 1). Trois erreurs par case, message au
+tutoiement, spec `incorrect`, parcourues sur les tirages : une erreur qui coïncide avec la bonne réponse sur un tirage
+est remplacée ou retirée (raison au journal). Ensuite : export, `update-published-questions.ts` en simulation, lancé
+par David.
+
+- **060086c8 v2** (périmètre d'un carré de côté a cm) : 2a ; a × a (l'aire) ; a + 4.
+- **66f9abbf v2** (périmètre d'un rectangle c × d) : c + d ; c × d (l'aire) ; 2c + d.
+- **00e255ee v2, v4** (côté d'un carré de périmètre P) : P ÷ 2 ; P × 4 ; P − 4.
+- **d6633d24 v1, v2** (côté manquant d'un triangle, d'un quadrilatère) : somme des côtés connus ; P + somme ; P − un
+  seul côté. **v3** (autre côté d'un rectangle) : P − a ; P ÷ 2 ; P − 2a.
+- **cfb4c692 v1** (π × D) : π × D ÷ 2 ; 2 × π × D ; 3 × D. **v2** (rayon R) : π × R ; π × R × R ; 2 × R.
+- **4343af4c v1** (périmètre approché d'un disque k fois plus grand) : ajouter l'écart des diamètres ; diviser au lieu
+  de multiplier ; le périmètre de départ. **v3** (périmètre ÷ diamètre ≈ 3,14) : D ÷ P ; P − D ; P × D arrondi.
+- **60f165a8 v1** (figure en L) : segment intérieur compté ; côtés manquants oubliés ; périmètre du grand rectangle.
+  **v2, v3** (avec demi-disques) : diamètre compté en trop ; π × D entier au lieu de la moitié ; π × R ÷ 2.
+- **9f33998e v2** (côté d'un carré d'aire A) : A ÷ 4 ; A ÷ 2 ; A.
+- **059e3fc9 v2** (largeur = A ÷ L) : A − L ; A ÷ 2 ; A × L.
+- **3a6017c8 v2, v4** (CM1, périmètre d'un polygone) : un côté oublié ; un côté compté deux fois ; (v4, quadrillage)
+  carreaux de la figure comptés au lieu des côtés.
+- **da2e705f v1, v4, v5** (CM1, conversions de longueurs) : un rang de trop ; un rang de moins ; × au lieu de ÷ ; (v4,
+  v5) a km b m → a + b ; a × 100 + b.
+- **31d64c00 v1, v2** (CM1-CM2, aire en carreaux) : périmètre compté ; demi-carreaux comptés entiers ; une ligne
+  oubliée.
+
+### Question posée à David
+
+Phase 0 du lot (30 modèles neufs) et des erreurs prévues (12 modèles publiés) : oui ? Recommandation : oui.
