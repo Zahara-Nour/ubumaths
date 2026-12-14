@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, PR du lot #4091 ouverte._
+_Mis à jour le 2026-12-14, après #4093._
 
-- **État** : lot écrit, PR #4091 (CI) · **Prochaine action** : merge, worktree de rangement, brouillons et erreurs
-  prévues en prod par David, migration de rangement · **En attente de David** : rien pour l'instant · **Pièges en
+- **État** : lot mergé (#4091), 16 brouillons en prod, erreurs prévues des 16 publiés écrites, rangement mergé
+  (#4093) · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod, puis relecture des 16 brouillons
+  dans `/dev/modeles` · **En attente de David** : `pnpm db:migrate` (seule 20261214220930 en attente) · **Pièges en
   cours** : modèle de chapitre en `draft`, lié à aucune classe ; `e372112e` v2 (erreurs publiées qui valent parfois la
-  réponse) · **Worktree / branche** : `../ubumaths-wt-series-seconde-variations`, `feat/series-seconde-variations`.
+  réponse) · **Worktree / branche** : aucun (retirés au merge).
 
 ---
 
@@ -159,3 +160,10 @@ rangement de la PR du lot range les 16 neufs (question d'accès : aucune, seul l
   `0d0e88f5` (1 par variation) et `c64028b0` v2 (1) sous trois, les autres erreurs y valent la réponse ; `6fc38e87`
   v0 : 4 erreurs. Hors périmètre, non touché : `e372112e` v2 a deux erreurs déjà publiées qui valent la réponse sur
   certains tirages. PR #4091.
+- 2026-12-14 : #4091 mergée (conflit sur la liste des lots de `update-published-questions.ts` résolu en gardant tous les
+  lots). Worktree de rangement `ubumaths-wt-series-seconde-variations-rangement`. Écritures en prod par David :
+  `create-questions --publier` (16 brouillons créés, ids commités) ; `update-published-questions --lot
+series-2de-variations --publier` (16/16 modifiés, relus conformes). Migration
+  `20261214220930_questions_2de_series_variations_rangement_tags.sql` (outil) : test d'intégration vert avec, 5 échecs
+  sans ; `security-auditor` : aucun finding bloquant (non bloquant : verrou bref du `DISABLE TRIGGER`, `lock_timeout`
+  5 s). #4093 mergée. `migration list --linked` : seule 20261214220930 en attente ; `db:migrate` demandé à David.
