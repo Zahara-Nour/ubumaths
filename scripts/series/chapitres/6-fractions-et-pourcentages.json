@@ -6,8 +6,10 @@
 	"grade": "6",
 	"niveauxAcceptes": [],
 	"niveauxPreparation": ["CM1", "CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "ddae1fbd-7b2c-4752-bd7b-fbb227eaeb98",
 			"title": "6e · Fraction d'un nombre · Cours",
 			"series_type": "course",
 			"notion": "fraction d'une quantité",
@@ -37,6 +39,7 @@
 			]
 		},
 		{
+			"id": "89ebb47d-010f-44fb-9a60-4913f0582f59",
 			"title": "6e · Fraction d'un nombre · Méthodes",
 			"series_type": "methods",
 			"notion": "fraction d'une quantité",
@@ -60,6 +63,7 @@
 			]
 		},
 		{
+			"id": "5b0b2abb-c46f-47ef-8c7f-2d68c0c5be28",
 			"title": "6e · Fraction d'un nombre · Applications",
 			"series_type": "applications",
 			"notion": "fraction d'une quantité",
@@ -99,6 +103,7 @@
 			]
 		},
 		{
+			"id": "6dd3a248-7f03-42c3-b6d5-8226cf1aefef",
 			"title": "6e · Multiplier une fraction par un entier · Cours",
 			"series_type": "course",
 			"notion": "multiplication",
@@ -122,6 +127,7 @@
 			]
 		},
 		{
+			"id": "bc347e3d-0dfe-4113-a7dc-a5657837a40d",
 			"title": "6e · Multiplier une fraction par un entier · Applications",
 			"series_type": "applications",
 			"notion": "multiplication",
@@ -152,6 +158,7 @@
 			]
 		},
 		{
+			"id": "ee9747dc-1cbf-49cb-bc1b-293ed3cf1719",
 			"title": "6e · Appliquer une fraction · Bilan",
 			"series_type": "review",
 			"notion": "Fractions : calculs",
@@ -227,6 +234,7 @@
 			]
 		},
 		{
+			"id": "b4e4f9bc-3260-4d6a-8213-42f7ec2feba8",
 			"title": "6e · Additionner et soustraire des fractions · Cours",
 			"series_type": "course",
 			"notion": "addition et soustraction",
@@ -250,6 +258,7 @@
 			]
 		},
 		{
+			"id": "1c23b90c-df3d-4689-b311-fd7d3739d92d",
 			"title": "6e · Additionner et soustraire des fractions · Méthodes",
 			"series_type": "methods",
 			"notion": "addition et soustraction",
@@ -273,6 +282,7 @@
 			]
 		},
 		{
+			"id": "0279f53a-888b-4461-81f0-bb316a0f52d4",
 			"title": "6e · Additionner et soustraire des fractions · Applications",
 			"series_type": "applications",
 			"notion": "addition et soustraction",
@@ -311,6 +321,7 @@
 			]
 		},
 		{
+			"id": "a69f0fdd-b27d-4f56-a92d-05dd85a097fd",
 			"title": "6e · Problèmes de fractions · Méthodes",
 			"series_type": "methods",
 			"notion": "Fractions : calculs",
@@ -334,6 +345,7 @@
 			]
 		},
 		{
+			"id": "1f4bae62-bc58-49d5-a823-fa3ea833909f",
 			"title": "6e · Problèmes de fractions · Problèmes",
 			"series_type": "problems",
 			"notion": "Fractions : calculs",
@@ -352,6 +364,7 @@
 			]
 		},
 		{
+			"id": "ced94391-ce21-4863-a009-0e6168aebeff",
 			"title": "6e · Additionner et soustraire des fractions · Bilan",
 			"series_type": "review",
 			"notion": "Fractions : calculs",
@@ -427,6 +440,7 @@
 			]
 		},
 		{
+			"id": "1a23e542-043a-4c59-9ebf-71689fc7e46e",
 			"title": "6e · Sens d'un pourcentage · Cours",
 			"series_type": "course",
 			"notion": "définition",
@@ -457,6 +471,7 @@
 			]
 		},
 		{
+			"id": "55842411-8204-4314-8be9-a5831120ca8b",
 			"title": "6e · Sens d'un pourcentage · Applications",
 			"series_type": "applications",
 			"notion": "définition",
@@ -488,6 +503,7 @@
 			]
 		},
 		{
+			"id": "34e2cc3b-9504-4bbb-99f8-f7e9b56fa347",
 			"title": "6e · Virgule, fraction, pourcentage · Cours",
 			"series_type": "course",
 			"notion": "forme fractionnaire",
@@ -511,6 +527,7 @@
 			]
 		},
 		{
+			"id": "a3974809-cfc2-4876-b214-cc46979218c1",
 			"title": "6e · Virgule, fraction, pourcentage · Méthodes",
 			"series_type": "methods",
 			"notion": "forme fractionnaire",
@@ -534,6 +551,7 @@
 			]
 		},
 		{
+			"id": "7133ca88-c969-4080-ba96-46a2898e40a6",
 			"title": "6e · Virgule, fraction, pourcentage · Applications",
 			"series_type": "applications",
 			"notion": "forme fractionnaire",
@@ -585,6 +603,7 @@
 			]
 		},
 		{
+			"id": "c647ea1c-2ef3-4018-b281-624c7df2acb4",
 			"title": "6e · Appliquer un pourcentage · Cours",
 			"series_type": "course",
 			"notion": "calculs de pourcentages",
@@ -608,6 +627,7 @@
 			]
 		},
 		{
+			"id": "032f7204-8589-452f-adc9-60b8cd0245d5",
 			"title": "6e · Appliquer un pourcentage · Méthodes",
 			"series_type": "methods",
 			"notion": "calculs de pourcentages",
@@ -625,6 +645,7 @@
 			]
 		},
 		{
+			"id": "045b3c9f-3a96-42d8-a10b-ff5af099c22f",
 			"title": "6e · Appliquer un pourcentage · Applications",
 			"series_type": "applications",
 			"notion": "calculs de pourcentages",
@@ -686,6 +707,7 @@
 			]
 		},
 		{
+			"id": "1cf28ec0-a86c-4aac-8a51-075a87dc2ab1",
 			"title": "6e · Exprimer une proportion en pourcentage · Cours",
 			"series_type": "course",
 			"notion": "calculs de pourcentages",
@@ -709,6 +731,7 @@
 			]
 		},
 		{
+			"id": "c9348392-36d0-4b0d-b36e-99df8459a343",
 			"title": "6e · Exprimer une proportion en pourcentage · Méthodes",
 			"series_type": "methods",
 			"notion": "calculs de pourcentages",
@@ -726,6 +749,7 @@
 			]
 		},
 		{
+			"id": "e7da56c1-d2a2-454f-8804-b2880ad7093b",
 			"title": "6e · Exprimer une proportion en pourcentage · Applications",
 			"series_type": "applications",
 			"notion": "calculs de pourcentages",
@@ -750,6 +774,7 @@
 			]
 		},
 		{
+			"id": "a8041052-adfe-4145-97b8-0cf100c5f421",
 			"title": "6e · Les pourcentages · Bilan",
 			"series_type": "review",
 			"notion": "Pourcentages",
@@ -868,6 +893,7 @@
 			]
 		},
 		{
+			"id": "9abfd9b1-ed76-4f11-9d04-8c7009064f95",
 			"title": "6e · Préparation · Calculer avec des fractions au CM1 et au CM2",
 			"section": "Préparation",
 			"items": [
