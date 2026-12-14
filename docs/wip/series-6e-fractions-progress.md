@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4043._
+_Mis à jour le 2026-12-14, après #4043 et `db:migrate`._
 
 - **État** : 20 brouillons en prod, erreurs prévues des 12 publiés écrites en prod, #4043 mergée (lot, migration de
   rangement, fichier des séries sans ids) ; la migration `20261214064353` est la seule en attente en prod ·
   **Prochaine action** : après `db:migrate`, vérifier le rangement, puis relecture des 20 brouillons dans
   `/dev/modeles?noeud=6&statut=draft`, `publier-lot` (simulation), et branche `feat/series-6e-fractions-fichier`
-  pour l'écriture des séries · **En attente de David** : `pnpm db:migrate` · **Pièges en cours** : 0 chapitre de
+  pour l'écriture des séries · **En attente de David** : relecture des 20 brouillons (`db:migrate` passé, rangement vérifié) · **Pièges en cours** : 0 chapitre de
   classe lié · **Worktree / branche** : retirés par `pr:merger`.
 
 ---
@@ -251,3 +251,7 @@ admin --chrome`) de P1, A1, M4, M7 : énoncés, cases, choix lisibles, 0 erreur 
   21 séries, 104 questions ; simulation : 36 refus, tous « pas publié » (les 20 neufs, 16 fois de plus dans les
   bilans).
 - PR #4043 mergée par `pr:merger`. `migration list --linked` : seule `20261214064353` en attente.
+- `db:migrate` passé par David (seule `20261214064353`) ; vérifié en prod : les 20 brouillons sous leur nœud, avec
+  leur point (6-112 ×1, 6-125 ×2, 6-126 ×2, 6-127 ×1, 6-128 ×2, 6-129 ×1, 6-130 ×3, 6-132 ×3, 6-133 ×3, 6-203 ×1,
+  6-204 ×1). Simulation `publier-lot.ts` : 20 brouillons passent le contrôle. Autre brouillon de 6e en prod, hors
+  chantier : « Trouver la largeur d'un rectangle. » (3a7a5711).
