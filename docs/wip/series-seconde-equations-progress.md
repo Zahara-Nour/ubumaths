@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, migrations de rangement écrites, audit en cours._
+_Mis à jour le 2026-12-14, PR de rangement ouverte._
 
-- **État** : 14 brouillons en prod ; erreurs prévues des 14 publiés écrites (130 en prod, vérifié) ; deux migrations de
-  rangement commitées sur la branche (pas encore poussée) · **Prochaine action** : lire le rapport de
-  `security-auditor` (relancer l'audit s'il est perdu), l'écrire au journal, pousser, ouvrir la PR, merge, `migration list --linked`, puis `db:migrate` par David ;
-  vérifier le rangement en prod ; relecture des 14 brouillons dans `/dev/modeles?noeud=2&statut=draft` ·
-  **En attente de David** : `db:migrate` après le merge · **Pièges en cours** : modèle de chapitre en `draft`, lié à
-  aucune classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-equations-rangement`,
-  `feat/series-seconde-equations-rangement`.
+- **État** : 14 brouillons en prod ; erreurs prévues des 14 publiés écrites (130 en prod, vérifié) ; PR de rangement
+  ouverte (deux migrations, audit sans finding bloquant) · **Prochaine action** : merge, `migration list --linked`
+  (seules 113816 et 113828 en attente), puis `db:migrate` par David ; vérifier le rangement en prod ; relecture des 14
+  brouillons dans `/dev/modeles?noeud=2&statut=draft` · **En attente de David** : `db:migrate` après le merge ·
+  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
+  `../ubumaths-wt-series-seconde-equations-rangement`, `feat/series-seconde-equations-rangement`.
 
 ---
 
@@ -166,4 +165,6 @@ pnpm tsx scripts/update-published-questions.ts --lot series-2de-equations --publ
   déplacement ; 7560468d déplacé sous « ax + b = c », 2-265, par migration écrite à la main.
   Migrations `20261214113816_questions_2de_series_equations_rangement_tags.sql` (outil : 14 neufs + tag de 911fab6d)
   et `20261214113828_questions_2de_equations_deplacer_ces_nombres_solutions.sql` (à la main, sur le modèle de
-  l'Exponentielle) ; tests verts avec, 13 échecs sans ; `security-auditor` lancé.
+  l'Exponentielle) ; tests verts avec, 13 échecs sans ; `security-auditor` : aucun finding bloquant (non bloquants : garde de
+  911fab6d sans statut ni nœud dans la migration générée, rollback de 113816 sans garde) ; gardes vérifiées contre
+  l'état de la prod.
