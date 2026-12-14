@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, phase 0 du lot proposée._
+_Mis à jour le 2026-12-15, lot écrit, PR #4102 ouverte._
 
-- **État** : découpage et composition validés (« oui » aux 5 questions) ; phase 0 du lot proposée · **Prochaine
-  action** : après la validation, worktree `../ubumaths-wt-series-3e-vecteurs` (branche `feat/series-3e-vecteurs`),
-  générateur `docs/wip/questions/series-3e-vecteurs.py`, lot, simulation, essai local · **En attente de David** :
-  validation de la phase 0 · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : phase 0 validée ; lot écrit (19 neufs + 2 publiés complétés, lot `vecteurs-erreurs-3`), essai local
+  fait, PR #4102 (`feat/series-3e-vecteurs`, worktree `../ubumaths-wt-series-3e-vecteurs`) · **Prochaine action** :
+  après le merge, David crée les brouillons en prod (`create-questions --publier`) et lance
+  `update-published-questions --lot vecteurs-erreurs-3 --publier` ; puis migration de rangement (worktree neuf),
+  relecture dans `/dev/modeles`, publication, fichier des séries · **En attente de David** : les deux écritures en
+  prod après le merge · **Pièges en cours** : aucun · **Worktree / branche** : ci-dessus.
 
 ---
 
@@ -177,3 +179,18 @@ sous Translations) ; 3-025 → « égalité de vecteurs » ; 3-026, 3-027 → «
 Ensuite : simulation `create-questions`, `question:specs` (fichier par fichier, codes de sortie lus), essai en base
 locale, aperçu (`pnpm voir --petit`), brouillons créés en prod par David, migration de rangement (nœud + tag), relecture
 dans `/dev/modeles`, publication par David ; puis le fichier des séries.
+
+« oui » (2026-12-14) : phase 0 validée.
+
+## Journal
+
+- 2026-12-15 : lot écrit (`docs/wip/questions/series-3e-vecteurs.py`, `scripts/questions/3-series-vecteurs/`) ;
+  simulation 19 prêts, `question:specs` vert fichier par fichier sans avertissement, `sonde-figures` 0 problème ;
+  essai en base locale, aperçus vus sur petit téléphone (A1, A3, A4, P1 dans ses deux variations, carte C5).
+  Corrigé à l'écran : A3 (fenêtre réduite à 15 × 12, M loin de l'axe), P1 (étiquette de A coupée en bas).
+  Publiés complétés (`series-3e-vecteurs-publies.py`, lot `vecteurs-erreurs-3`) : e7ef2835 v1 à v3, deux erreurs
+  chacune ; 95bea43b v1, deux erreurs (« BD » vaut AO pour m = 5, p = 2). Écart : e7ef2835 v1 (longueur DE)
+  ajoutée, l'avertissement de `question:specs` numérote les variations depuis 1. Écart : P3 v1 à deux cases.
+  PR #4102.
+- Piège vu : l'aperçu admin (`pnpm voir`) a montré 10 fois sur 10 la même variation de P1, alors que le générateur
+  tire 500/500 sur 1 000 graines ; pour voir une variation, créer en local une copie d'essai à une seule variation.
