@@ -4,11 +4,11 @@
 
 _Mis à jour le 2026-12-14, composition validée, phase 0 du lot proposée._
 
-- **État** : phase 0 du lot validée ; worktree ouvert, lot confié à trois agents (11 neufs, erreurs P1 +
-  Préparation, erreurs P2 + P3) · **Prochaine action** : relire leurs rapports, `question:specs`, simulations
-  (`create-questions`, `update-published-questions --lot integration-erreurs-tcomp`), essai local, PR · **En attente
-  de David** : rien pour l'instant · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0
-  publication) · **Worktree / branche** : `../ubumaths-wt-series-tcomp-integration`, `feat/series-tcomp-integration`.
+- **État** : lot écrit sur la branche (poussée), specs vertes, simulations vertes, essai local fait · **Prochaine
+  action** : ids de prod commités, migration de rangement, PR · **En attente de David** : brouillons créés en prod
+  (`create-questions --publier`) et erreurs des 21 publiés (`update-published-questions --publier`) · **Pièges en
+  cours** : modèle de chapitre sans chapitre de classe lié (0 publication) · **Worktree / branche** :
+  `../ubumaths-wt-series-tcomp-integration`, `feat/series-tcomp-integration`.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -147,9 +147,27 @@ P2, P3 ; ids disjoints ; chaque erreur parcourue sur les tirages, jamais une qui
 Puis : simulation (`create-questions`, `update-published-questions`), essai local, brouillons créés en prod par David,
 migration de rangement (11 modèles), relecture dans `/dev/modeles`, publication par David.
 
+## Lot écrit (2026-12-14)
+
+- **11 neufs** : `docs/wip/questions/series-tcomp-integration.py` → `scripts/questions/tcomp-series-integration/`.
+  `question:specs --file` 11/11 (code 0, aucun avertissement) ; `create-questions` en simulation contre la prod : 11
+  à créer, 0 refus. Essai local (copie) : 11 créés ; aperçus admin de W2, W5, W6, W7, W11 : 0 erreur de console.
+- **Écarts avec la phase 0** : W11 à valeurs fixes (une question par contexte) ; médicament 12e^(−0,5t) et puissance
+  10e^(−0,2t), réponses arrondies au centième (« F(0) oublié » n'est une erreur que si F(0) ≠ 0) ; Gini avec L(x) = x⁴
+  (avec x³, « sans le facteur 2 » et « ∫L seule » valent toutes deux 1/4), 3/5 ou 0,6 ; W5 `\cdots` (MathLive refuse
+  `\dots`) ; W1 ajoute l'u.a. d'un repère 2 cm × 1 cm et un exemple d'aire algébrique.
+- **Erreurs des 21 publiés** : `…-erreurs-p1.py` (12) et `…-erreurs-p23.py` (9) → `scripts/questions/tcomp-series-integration-erreurs/`,
+  instantané `…-publies/`, lot `integration-erreurs-tcomp`. Seuls `expectedErrors` et les specs ajoutées changent
+  (contrôle par script). Simulation : 21 cibles, toutes les specs vertes. Collisions sur les tirages évitées par
+  `{{if}}` (erreur de repli, avec son message). Cases à moins de trois erreurs (une de plus coïnciderait avec la
+  bonne réponse) : `6ed907d7` v0, v1 (2) ; `3b396d9c` v2 (2) ; `dd0ee69a` v0 (1 et 2). Pistes changées : « c + d »
+  → « × 2 au lieu de ÷ 2 » (triangles) ; « n + 1 rectangles » → « valeur exacte de l'intégrale » (`822d0318`) ;
+  N/c → « × 8 » (`4cf87b77`) ; moyenne de f(a), f(b) écartée pour l'affine (`76843d15` v0, elle est juste).
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
 - 2026-12-14 : composition validée par David ; phase 0 du lot proposée (titres greppés en prod, aucun doublon).
 - 2026-12-14 : phase 0 du lot validée ; worktree, instantané des 21 publiés et lot `integration-erreurs-tcomp`
   commités sur la branche ; lot confié à trois agents.
+- 2026-12-14 : lot écrit (3 agents), specs et simulations vertes, essai local ; brouillons et erreurs demandés à David.
