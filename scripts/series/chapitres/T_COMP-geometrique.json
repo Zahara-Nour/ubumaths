@@ -1,0 +1,465 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Prévoir l'attente du premier succès : la loi géométrique",
+		"id": "d9e62784-857e-4fb6-b455-2aed529e2000"
+	},
+	"grade": "T_COMP",
+	"niveauxAcceptes": ["2"],
+	"niveauxPreparation": ["2", "1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "bbf184f1-7029-4694-8950-33d5ea10d78f",
+			"title": "Term Comp · Définition et expression · Cours",
+			"series_type": "course",
+			"notion": "loi géométrique",
+			"notion_node_id": "ee1b508c-10fc-4bc1-aac3-ca62f9bdd855",
+			"group_name": "Définition et expression",
+			"part_name": "Loi géométrique",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la loi géométrique, rang du premier succès",
+					"templateId": "592249c4-79c8-46aa-8d72-f69815a73e34",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "L'expression de P(X = k) pour une loi géométrique",
+					"templateId": "6ed30b1a-27f7-4c1e-8f14-4734d9dde1fc",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Carte de cours : loi géométrique, P(X = k), P(X > k) et espérance",
+					"templateId": "624101fc-751d-4397-bac5-7966d2cd9089",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "82b6a911-e258-449c-8cef-ae3b485607a2",
+			"title": "Term Comp · Définition et expression · Méthodes",
+			"series_type": "methods",
+			"notion": "loi géométrique",
+			"notion_node_id": "ee1b508c-10fc-4bc1-aac3-ca62f9bdd855",
+			"group_name": "Définition et expression",
+			"part_name": "Loi géométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : justifier qu'une variable suit une loi géométrique (étapes)",
+					"templateId": "b19062d4-ccd5-4a35-ad23-1a1dafc66798",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : loi géométrique, quelle expression pour cette probabilité ?",
+					"templateId": "4fbb104d-f433-453c-a7c4-478c57a86184",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9b8f0b3f-a6a6-4862-bfd1-955bed96b2ae",
+			"title": "Term Comp · Calculer des probabilités · Applications",
+			"series_type": "applications",
+			"notion": "loi géométrique",
+			"notion_node_id": "ee1b508c-10fc-4bc1-aac3-ca62f9bdd855",
+			"group_name": "Calculer des probabilités",
+			"part_name": "Loi géométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "L'expression de P(X = k) pour une loi géométrique",
+					"templateId": "6ed30b1a-27f7-4c1e-8f14-4734d9dde1fc",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Loi géométrique : P(X = k), P(X ⩽ k), P(X > k)",
+					"templateId": "13e2d419-770b-4e97-a2f8-972d467cf2fc",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Loi géométrique : trouver un seuil avec le logarithme",
+					"templateId": "9418b1ee-f4b4-4992-b00d-cba87ff6b46e",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "efec4205-ac6f-4553-9b30-ee4ccff2e27a",
+			"title": "Term Comp · Représentation graphique · Applications",
+			"series_type": "applications",
+			"notion": "loi géométrique",
+			"notion_node_id": "ee1b508c-10fc-4bc1-aac3-ca62f9bdd855",
+			"group_name": "Représentation graphique",
+			"part_name": "Loi géométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Le diagramme en bâtons d'une loi géométrique",
+					"templateId": "162adccd-5ef0-437d-aca9-68581f178dfd",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "97c94ae7-4782-4645-b375-88e007662ccc",
+			"title": "Term Comp · Identifier la loi · Applications",
+			"series_type": "applications",
+			"notion": "loi géométrique",
+			"notion_node_id": "ee1b508c-10fc-4bc1-aac3-ca62f9bdd855",
+			"group_name": "Identifier la loi",
+			"part_name": "Loi géométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Loi géométrique : identifier la loi",
+					"templateId": "ea8d7ae6-6740-4abf-b488-cc55f8296add",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale ou non : identifier la loi",
+					"templateId": "30b597c3-a350-4027-8c6f-b6678ab0868f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Loi binomiale, loi géométrique ou aucune des deux ?",
+					"templateId": "9d72f1fa-7ee7-4117-a32f-0d6c4a7c99d5",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0fe2a8c1-e620-471b-a579-d617d161ac4a",
+			"title": "Term Comp · Espérance · Applications",
+			"series_type": "applications",
+			"notion": "loi géométrique",
+			"notion_node_id": "ee1b508c-10fc-4bc1-aac3-ca62f9bdd855",
+			"group_name": "Espérance",
+			"part_name": "Loi géométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Loi géométrique : nombre moyen de tentatives",
+					"templateId": "76b4061b-1b1a-4513-9aeb-c991ca3d5334",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser l'espérance d'une loi dans un problème",
+					"templateId": "fea56448-9589-40c5-8953-1e70b5ac229d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Loi géométrique : nombre moyen d'essais et paramètre p",
+					"templateId": "f9c2527c-6bbb-4772-96e2-2dbc6bd83d2a",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "267a07c1-1081-413b-9457-fc6673891af4",
+			"title": "Term Comp · Absence de mémoire · Cours",
+			"series_type": "course",
+			"notion": "absence de mémoire",
+			"notion_node_id": "e50f72be-53ba-4964-b05e-97e7bcb41f4b",
+			"group_name": "Absence de mémoire",
+			"part_name": "Loi géométrique",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la loi géométrique est sans mémoire",
+					"templateId": "c8e91340-5779-444a-9b16-4f795e9f46d0",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Carte de cours : absence de mémoire de la loi géométrique",
+					"templateId": "7aa97dd6-f5eb-4a57-b9a7-5bf9ec3b1958",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b470f4e0-b2fe-4abd-861e-6bead1649f67",
+			"title": "Term Comp · Absence de mémoire · Démonstrations",
+			"series_type": "proofs",
+			"notion": "absence de mémoire",
+			"notion_node_id": "e50f72be-53ba-4964-b05e-97e7bcb41f4b",
+			"group_name": "Absence de mémoire",
+			"part_name": "Loi géométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer que la loi géométrique est sans mémoire",
+					"templateId": "d3b10d41-5fa7-4b2c-8856-9bb34b4cb24e",
+					"quantity": 6,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "64d543c4-d74f-49de-a248-bc32cc30f0de",
+			"title": "Term Comp · Absence de mémoire · Applications",
+			"series_type": "applications",
+			"notion": "absence de mémoire",
+			"notion_node_id": "e50f72be-53ba-4964-b05e-97e7bcb41f4b",
+			"group_name": "Absence de mémoire",
+			"part_name": "Loi géométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Loi géométrique : absence de mémoire",
+					"templateId": "7d3632bb-f590-446f-8a4e-26e1e5fdcdbf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi géométrique sans mémoire : déjà m échecs, et ensuite ?",
+					"templateId": "ccf9d5b4-88e2-4ea9-9b7c-e86fc8695f8c",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "06bb7215-18dd-492e-bc27-4076626f690b",
+			"title": "Term Comp · Simuler la loi géométrique · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "loi géométrique",
+			"notion_node_id": "ee1b508c-10fc-4bc1-aac3-ca62f9bdd855",
+			"group_name": "Simuler la loi géométrique",
+			"part_name": "Loi géométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Programmer en Python une expérience aléatoire",
+					"templateId": "92efdd46-a36b-4f98-bf7b-67f3820c5e1f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Algorithme : simuler le rang du premier succès en Python",
+					"templateId": "be7d3a16-8cae-4115-9b2c-6fdddf460446",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e9344475-33a2-4dc5-a716-e3e03faa06db",
+			"title": "Term Comp · Temps d'attente · Problèmes",
+			"series_type": "problems",
+			"notion": "Autres lois",
+			"notion_node_id": "5c6cb025-fb7c-458b-ab90-06ae6f329e11",
+			"group_name": "Temps d'attente",
+			"part_name": "Loi géométrique",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Utiliser l'espérance d'une loi dans un problème",
+					"templateId": "fea56448-9589-40c5-8953-1e70b5ac229d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				},
+				{
+					"modele": "Problème : temps d'attente du premier évènement (loi géométrique)",
+					"templateId": "3f48b2c0-6c86-4905-9a34-20c7df03970c",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "24af27dd-0038-4a51-a525-f7710f1c710d",
+			"title": "Term Comp · Loi géométrique · Bilan",
+			"series_type": "review",
+			"notion": "Autres lois",
+			"notion_node_id": "5c6cb025-fb7c-458b-ab90-06ae6f329e11",
+			"group_name": null,
+			"part_name": "Loi géométrique",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : la loi géométrique, rang du premier succès",
+					"templateId": "592249c4-79c8-46aa-8d72-f69815a73e34",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "L'expression de P(X = k) pour une loi géométrique",
+					"templateId": "6ed30b1a-27f7-4c1e-8f14-4734d9dde1fc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi géométrique : P(X = k), P(X ⩽ k), P(X > k)",
+					"templateId": "13e2d419-770b-4e97-a2f8-972d467cf2fc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le diagramme en bâtons d'une loi géométrique",
+					"templateId": "162adccd-5ef0-437d-aca9-68581f178dfd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi géométrique : identifier la loi",
+					"templateId": "ea8d7ae6-6740-4abf-b488-cc55f8296add",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale ou non : identifier la loi",
+					"templateId": "30b597c3-a350-4027-8c6f-b6678ab0868f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Loi géométrique : nombre moyen de tentatives",
+					"templateId": "76b4061b-1b1a-4513-9aeb-c991ca3d5334",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser l'espérance d'une loi dans un problème",
+					"templateId": "fea56448-9589-40c5-8953-1e70b5ac229d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 4]
+				},
+				{
+					"modele": "Cours : la loi géométrique est sans mémoire",
+					"templateId": "c8e91340-5779-444a-9b16-4f795e9f46d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi géométrique : absence de mémoire",
+					"templateId": "7d3632bb-f590-446f-8a4e-26e1e5fdcdbf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : loi géométrique, quelle expression pour cette probabilité ?",
+					"templateId": "4fbb104d-f433-453c-a7c4-478c57a86184",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : justifier qu'une variable suit une loi géométrique (étapes)",
+					"templateId": "b19062d4-ccd5-4a35-ad23-1a1dafc66798",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale, loi géométrique ou aucune des deux ?",
+					"templateId": "9d72f1fa-7ee7-4117-a32f-0d6c4a7c99d5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi géométrique : trouver un seuil avec le logarithme",
+					"templateId": "9418b1ee-f4b4-4992-b00d-cba87ff6b46e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi géométrique : nombre moyen d'essais et paramètre p",
+					"templateId": "f9c2527c-6bbb-4772-96e2-2dbc6bd83d2a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi géométrique sans mémoire : déjà m échecs, et ensuite ?",
+					"templateId": "ccf9d5b4-88e2-4ea9-9b7c-e86fc8695f8c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : temps d'attente du premier évènement (loi géométrique)",
+					"templateId": "3f48b2c0-6c86-4905-9a34-20c7df03970c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2f7cea06-afa6-4228-8bb1-1092085cf3be",
+			"title": "Term Comp · Préparation · Probabilités conditionnelles et épreuves répétées (rappels)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : définition de la probabilité conditionnelle",
+					"templateId": "526ea067-42c0-4eae-82a6-678a503374ca",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la probabilité conditionnelle",
+					"templateId": "85f4e5b0-8be9-4e1a-a10e-4f8dd49e27c0",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3]
+				},
+				{
+					"modele": "Cours : formule du produit",
+					"templateId": "ad1e88e2-3ccb-4f7b-9845-46a7009e0f14",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Succession de plusieurs épreuves indépendantes",
+					"templateId": "b535b8fd-1ae5-414d-b20d-964936a307f2",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Répéter une épreuve de Bernoulli",
+					"templateId": "f2ed0ea0-e285-49fc-93df-9e388cc36eb0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Probabilités d'une répétition (n ⩽ 4)",
+					"templateId": "d8c9cb60-e9c5-4f38-a8d9-b5c2b83de908",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Deux épreuves indépendantes : « au moins une fois »",
+					"templateId": "d5780995-4cd1-49f9-af54-45edca0a27b8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

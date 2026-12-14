@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après `db:migrate`._
+_Mis à jour le 2026-12-14, séries écrites en prod (PR du fichier ouverte)._
 
-- **État** : 10 brouillons en prod, rangés et tagués (vérifié) · **Prochaine action** : lire les verdicts de
-  relecture (`question_template_reviews`), corriger, `publier-lot.ts --dir` en simulation, puis fichier des séries
-  (worktree neuf `series-tcomp-geometrique-fichier`) · **En attente de David** : relecture des 10 brouillons dans
-  `/dev/modeles?noeud=T_COMP&statut=draft` (les seuls brouillons de Tle comp.) ; aucun verdict en base le 2026-12-14 · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié · **Worktree / branche** :
-  aucun.
+- **État** : 10 modèles neufs publiés ; 13 séries (86 questions) écrites en prod par
+  `scripts/series/chapitres/T_COMP-geometrique.json`, rattachées au modèle de chapitre, publiées dans 0 chapitre ·
+  **Prochaine action** : merge de la PR du fichier, puis finir (§ 6 du skill : journal d'année, Préparations des
+  autres années, versement) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre sans chapitre
+  de classe lié · **Worktree / branche** : `../ubumaths-wt-series-tcomp-geometrique-fichier`,
+  `feat/series-tcomp-geometrique-fichier`.
 
 ## Chapitre (prod, lecture seule, 2026-12-14)
 
@@ -119,6 +120,17 @@ ce lot, lancé par David, les livre aux deux chantiers.
   de neuf (brouillons). `security-auditor` : aucun finding (structure identique à la migration sœur de la binomiale de
   Tle spé ; prod mesurée : 10 brouillons sans nœud ni tag, 7 points sur leurs sous-notions).
 
+## Fichier des séries (2026-12-14)
+
+- Générateur `docs/wip/questions/series-tcomp-geometrique-fichier.py` → `scripts/series/chapitres/T_COMP-geometrique.json` :
+  13 séries, 86 questions (totaux par série = ceux de la composition, vérifiés par le générateur). Nœuds : loi
+  géométrique `ee1b508c`, absence de mémoire `e50f72be`, Autres lois `5c6cb025` (prod).
+- Simulation contre la prod : 13 séries prêtes, 0 refus, 0 chapitre lié.
+- Essai local (copie, ids locaux par titre) : chapitre d'essai `c0c0c0c0-…-67e1` de la classe locale TCOMP, lié au vrai
+  modèle `d9e62784` (présent en local), Préparation reliée à celle du modèle ; 10 neufs publiés en local ; 13
+  enregistrées, 13 rattachées, 13 publiées ; relance : 0 écriture. Vu côté prof (`pnpm voir --compte prof --ordi
+--chrome`) : Préparation, groupes dans l'ordre, Bilan en fin, tableau du prof ; 0 erreur de console.
+
 ## Journal
 
 - 2026-12-14 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
@@ -130,3 +142,5 @@ ce lot, lancé par David, les livre aux deux chantiers.
 - 2026-12-14 : `db:migrate` par David ; vérifié en prod : 10 brouillons, 10 rangés, 10 tagués (le point de la phase 0) ; seuls brouillons de Tle comp. ; relecture demandée.
 - 2026-12-14 : aucun verdict en base pour les 10 ; lot `binomiale-erreurs-tspe` déjà en prod (simulation : 13/13 « identique »).
 - 2026-12-14 : relecture validée par David dans la conversation (« je valide », aucun verdict en base) ; `publier-lot` simulé : 10/10 passent ; `--publier` demandé à David.
+- 2026-12-14 : `publier-lot --publier` par David : 10/10 publiés (vérifié) ; fichier des séries écrit, simulé, essayé en local ; `--publier` demandé.
+- 2026-12-14 : `creer-series-chapitre --publier` par David ; vérifié en prod : 13 séries, 0 sans notion ni partie, 13 rattachées au modèle, Préparation dans sa section, 0 publication (aucun chapitre de classe lié) ; ids commités.
