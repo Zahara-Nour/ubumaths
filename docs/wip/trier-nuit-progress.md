@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4050 et le `pnpm db:neuf` de David ; PR `test/mathoux-compteurs-base`._
+_Mis à jour le 2026-12-14, après #4050, le `pnpm db:neuf` de David et #4053._
 
-- **État** : nuit du 2026-12-14 triée (#4050). Base locale remise à neuf par David le 2026-12-14 : le décor a changé (30 élèves dans 8 classes, 4 par classe au lieu de 6) ; `base-locale-paquet9` sur Chrome : 16 rouges sur 43, attendus du décor du 2026-11-23. Les compteurs de Mathoux lisent désormais la base (PR `test/mathoux-compteurs-base`).
+- **État** : nuit du 2026-12-14 triée (#4050). Base locale remise à neuf par David le 2026-12-14 : le décor a changé (30 élèves dans 8 classes, 4 par classe au lieu de 6) ; `base-locale-paquet9` sur Chrome : 16 rouges sur 43, attendus du décor du 2026-11-23. Les compteurs de Mathoux lisent désormais la base (#4053).
 - **Prochaine action** : trier la nuit du 2026-12-15, qui jouera sur la base neuve : attendre beaucoup de rouges de décor dans `base-locale-paquet9` (et sans doute ailleurs) ; les remettre sur le décor neuf, en lisant la base quand le nombre dépend du remplissage. Suivre aussi `changement-de-compte` (iPhone) et E107 (état de l'éditeur dans le message d'échec).
 - **En attente de David** : rien.
 - **Pièges en cours** : le décor de `db:neuf` dépend du contenu de la prod et de l'arbre des notions du jour : un nombre du décor écrit en dur casse au remplissage suivant ; WebKit interdit de jour ; un rejeu raté de `cahier-pastilles` laisse sa pastille dans la séance ; la tâche de nuit n'ouvre pas le tri tant que la session `trier-nuit-2026-12-11` reste ouverte.
-- **Worktree / branche** : `ubumaths-wt-trier-nuit-mathoux` · `test/mathoux-compteurs-base`.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
