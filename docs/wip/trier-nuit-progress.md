@@ -10,7 +10,7 @@ _Mis à jour le 2026-12-15, tri de la nuit du 2026-12-15 (PR `test/verifs-nuit-2
 
 - **État** : nuit du 2026-12-15 triée : 123 rouges nouveaux, presque tous du décor du `db:neuf` du 14 ; 12 fichiers de tests recalés sur la base, E109 inscrit (participants d'un tournoi = parties), PR ouverte, à merger par David.
 - **Prochaine action** : après le merge, lire la nuit du 2026-12-16 : `mathoux-decorations` (#1681 et la suite de la série, jamais jouée la nuit), WebKit des tests recalés de jour sans WebKit ; E107 (`cahier-encadres` Android) toujours ouvert.
-- **En attente de David** : merger la PR ; une question de décor (Palotins, ci-dessous).
+- **En attente de David** : merger la PR (elle porte aussi le remplissage qui donne un Palotin à chaque élève, décision du 2026-12-15).
 - **Pièges en cours** : le décor de `db:neuf` dépend du contenu de la prod et des identifiants de ses classes : l'élève « étoile » (première classe à égalité de remplissage, départagée par l'id) change d'un remplissage à l'autre, comme les noms affichés (`helpers/carnet.ts` renomme les trois premiers élèves de la première classe) ; lire en base, jamais écrire un élève ou un nombre en dur. WebKit interdit de jour.
 - **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-15`, `test/verifs-nuit-2026-12-15` (retirés par `pr:merger`).
 
@@ -92,10 +92,13 @@ trois parts : `base-locale-paquet9` par la session, deux lots d'agents (Sonnet) 
 Hors nuit, vu en rejouant : `base-locale-paquet9 › 2048` sous Firefox, 1 rouge sur 8 (module
 Python de Vite qui échoue à se charger, capté par la page) : serveur de dev, rien changé.
 
-**Question pour David** (décor, rien changé) : le remplissage laisse exprès trois joueurs sans
-Palotin (`jeux.ts`, « tous les joueurs sauf trois » ; NOELIE à 0/3, eleve07, 15, 23), alors que
-depuis le 2026-12-08 tout compte élève reçoit un Palotin à sa création. Faut-il que le
-remplissage en donne un à tous ?
+**Question pour David, tranchée le 2026-12-15 (« oui »)** : le remplissage laissait exprès trois
+joueurs sans Palotin (`jeux.ts`, « tous les joueurs sauf trois » ; NOELIE à 0/3), plus l'absent et
+l'élève hors classe, alors que depuis le 2026-12-08 tout compte élève reçoit un Palotin à sa
+création. Désormais chaque élève fictif en a un : les joueurs le leur, avec de l'expérience ;
+l'absent et l'élève hors classe celui tiré à la création (xp 0, `chosen_at` vide, comme le
+déclencheur). Tests du remplissage mis à jour (`scripts/__tests__/db-seed-jeux.test.ts`). Effet
+visible au prochain `pnpm db:neuf` seulement : la base locale actuelle n'est pas refaite.
 
 ## Nuit du 2026-12-14
 

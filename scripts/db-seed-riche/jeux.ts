@@ -20,8 +20,8 @@
  *
  * Cas toujours présents : l'élève « étoile » (le premier de la première classe) a le plus de
  * parties, de succès et de cartes, et une demande d'activation de carte attend le prof ; l'élève
- * « absent » (le dernier de la première classe) et l'élève hors classe n'ont rien ; trois élèves
- * n'ont pas encore choisi de Palotin.
+ * « absent » (le dernier de la première classe) et l'élève hors classe n'ont rien, sauf le Palotin
+ * tiré à la création de tout compte élève (jamais choisi, sans expérience).
  *
  * Pas de récompense du jour pour 2048 ni Mathémo : la base n'en garde qu'une ligne de totaux par
  * élève, sans partie à laquelle la rattacher.
@@ -530,11 +530,13 @@ export function planJeux(c: ContexteJeux) {
 		}
 	}
 
-	// --- Palotins : tous les joueurs sauf trois ------------------------------------------------------
-	const sansPalotin = new Set(joueurs.filter((e) => e !== etoile).slice(-3));
+	// --- Palotins : tous les élèves ------------------------------------------------------------------
+	// Depuis le 2026-12-08, tout compte élève reçoit un Palotin à sa création (déclencheur
+	// `assign_default_palotin`) : plus aucun élève sans Palotin dans le décor (décision de David du
+	// 2026-12-15). Les joueurs ont le leur, avec de l'expérience ; l'absent et l'élève hors classe,
+	// celui tiré à la création, sans expérience ni choix (`chosen_at` vide, comme le déclencheur).
 	const palotins: Lignes = [];
 	for (const eleve of joueurs) {
-		if (sansPalotin.has(eleve)) continue;
 		const type = choisir(PALOTINS);
 		const xp = eleve === etoile ? 2_150 : Math.floor(r() ** 1.5 * 1_800);
 		const niveau = niveauPalotin(xp);
@@ -552,6 +554,24 @@ export function planJeux(c: ContexteJeux) {
 			last_xp_date: jourParis(t0 - entier(1, 3) * JOUR),
 			change_count: r() < 0.2 ? 1 : 0,
 			equipped_skin_id: tenues.length > 0 && r() < 0.6 ? choisir(tenues).id : null,
+			created_at: iso(t0 - entier(20, 60) * JOUR)
+		});
+	}
+	// Mêmes colonnes que les joueurs : l'insertion prend celles de la première ligne.
+	for (const eleve of [absent, c.horsClasse]) {
+		if (!eleve) continue;
+		palotins.push({
+			student_id: eleve,
+			palotin_type: choisir(PALOTINS),
+			xp: 0,
+			level: niveauPalotin(0),
+			current_streak: 0,
+			longest_streak: 0,
+			last_activity_date: null,
+			xp_earned_today: 0,
+			last_xp_date: null,
+			change_count: 0,
+			equipped_skin_id: null,
 			created_at: iso(t0 - entier(20, 60) * JOUR)
 		});
 	}

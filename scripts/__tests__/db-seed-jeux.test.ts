@@ -13,7 +13,7 @@
  * - les nombres racontent la même histoire d'une table à l'autre (Gidouilles = récompenses et
  *   succès, cartes en main = mouvements de cartes) ;
  * - les cas utiles au test sont toujours là : l'étoile, l'absent, l'élève hors classe, la carte
- *   qui attend le prof, les élèves sans Palotin ;
+ *   qui attend le prof, un Palotin pour chaque élève ;
  * - rien n'est inventé hors des élèves fictifs et du prof local.
  */
 
@@ -157,12 +157,14 @@ describe('planJeux — reproductible et borné aux élèves fictifs', () => {
 		}
 	});
 
-	it('chaque ligne d’élève désigne un élève fictif, jamais l’absent ni l’élève hors classe', () => {
+	it('chaque ligne d’élève désigne un élève fictif, jamais l’absent ni l’élève hors classe (sauf leur Palotin)', () => {
 		for (const { partie } of ECRITURE_JEUX) {
 			for (const l of plan[partie]) {
 				const qui = l.student_id ?? l.user_id;
 				if (qui === undefined) continue;
 				expect(fictif(qui), partie).toBe(true);
+				// Le Palotin tiré à la création de tout compte élève : l'absent et l'élève hors classe l'ont
+				if (partie === 'palotins') continue;
 				expect([ABSENT, HORS_CLASSE], partie).not.toContain(qui);
 			}
 		}
@@ -388,12 +390,15 @@ describe('Gidouilles : le journal dit la même chose que les récompenses', () =
 });
 
 describe('Palotins et cartes VIP', () => {
-	it('trois joueurs sans Palotin, jamais l’étoile ; niveau d’après l’expérience', () => {
-		const joueurs = contexte()
-			.classes.flatMap((k) => k.eleves)
-			.filter((e) => e !== ABSENT);
-		expect(plan.palotins).toHaveLength(joueurs.length - 3);
-		expect(tous(plan.palotins, 'student_id')).toContain(ETOILE);
+	it('un Palotin pour chaque élève (décision du 2026-12-15) ; niveau d’après l’expérience', () => {
+		const eleves = [...contexte().classes.flatMap((k) => k.eleves), HORS_CLASSE];
+		expect(tous(plan.palotins, 'student_id').sort()).toEqual([...new Set(eleves)].sort());
+		// L'absent et l'élève hors classe : le Palotin tiré à la création, sans expérience
+		for (const qui of [ABSENT, HORS_CLASSE]) {
+			const p = plan.palotins.find((l) => l.student_id === qui);
+			expect(p?.xp, qui).toBe(0);
+			expect(p?.chosen_at, qui).toBeUndefined();
+		}
 		for (const p of plan.palotins) {
 			expect(p.level).toBe(niveauPalotin(p.xp as number));
 			expect(p.longest_streak as number).toBeGreaterThanOrEqual(p.current_streak as number);
@@ -439,15 +444,20 @@ describe('Palotins et cartes VIP', () => {
 });
 
 describe('cas limites', () => {
-	it('aucune classe : rien d’inventé, pas de tournoi', () => {
+	it('aucune classe : rien d’inventé, pas de tournoi ; seul le Palotin de l’élève hors classe', () => {
 		const vide = planJeux({ ...contexte(), classes: [] });
-		for (const { partie } of ECRITURE_JEUX) expect(vide[partie], partie).toEqual([]);
+		for (const { partie } of ECRITURE_JEUX) {
+			if (partie === 'palotins') continue;
+			expect(vide[partie], partie).toEqual([]);
+		}
+		expect(tous(vide.palotins, 'student_id')).toEqual([HORS_CLASSE]);
 	});
 
 	it('une classe d’un seul élève : il est l’étoile et joue', () => {
 		const seul = planJeux({ ...contexte(), classes: [{ id: 'k', eleves: [ETOILE] }] });
 		expect(seul.parties.length).toBe(40);
-		expect(seul.palotins).toHaveLength(1);
+		// Le sien et celui de l'élève hors classe
+		expect(tous(seul.palotins, 'student_id').sort()).toEqual([ETOILE, HORS_CLASSE].sort());
 	});
 });
 
