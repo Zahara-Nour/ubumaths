@@ -1,0 +1,698 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Organiser son temps : horaires et durées",
+		"id": "4d84b36f-8e75-42d5-91ed-219b241e626b"
+	},
+	"grade": "6",
+	"niveauxPreparation": ["CM1", "CM2"],
+	"series": [
+		{
+			"title": "6e · Unités de durée · Cours",
+			"series_type": "course",
+			"notion": "conversions",
+			"notion_node_id": "04611ba1-d281-4554-90ab-5b8b158d24cd",
+			"group_name": "Unités de durée",
+			"part_name": "Convertir des durées",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Unités de durée et fractions d'heure",
+					"templateId": "fa2e1ec0-73ad-4fda-bc99-a761ce0db0f3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Cours : les unités de durée",
+					"templateId": "cd620343-4bc1-4acd-b008-3ddb1ba178fd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : les unités de durée",
+					"templateId": "76ef2399-3cbb-4f90-b4a3-f6a0826e7d58",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Unités de durée · Applications",
+			"series_type": "applications",
+			"notion": "conversions",
+			"notion_node_id": "04611ba1-d281-4554-90ab-5b8b158d24cd",
+			"group_name": "Unités de durée",
+			"part_name": "Convertir des durées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Années, siècles et millénaires",
+					"templateId": "ffca5b4a-cb8d-43c2-979e-fb7956046032",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Unités de durée et fractions d'heure",
+					"templateId": "fa2e1ec0-73ad-4fda-bc99-a761ce0db0f3",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Convertir des durées : jours, semaines, mois",
+					"templateId": "fc244fa1-6ad2-4169-b50c-b872670be4f7",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Heures, minutes et secondes · Méthodes",
+			"series_type": "methods",
+			"notion": "conversions",
+			"notion_node_id": "04611ba1-d281-4554-90ab-5b8b158d24cd",
+			"group_name": "Heures, minutes et secondes",
+			"part_name": "Convertir des durées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : changer d'unité de durée",
+					"templateId": "7d89a700-a847-4c52-b45e-8956af08453a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : convertir des minutes en heures et minutes",
+					"templateId": "156e00d4-f673-4b7d-b300-dfe7adeec7eb",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Heures, minutes et secondes · Applications",
+			"series_type": "applications",
+			"notion": "conversions",
+			"notion_node_id": "04611ba1-d281-4554-90ab-5b8b158d24cd",
+			"group_name": "Heures, minutes et secondes",
+			"part_name": "Convertir des durées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Convertir des durées",
+					"templateId": "0d7faf05-ac00-4492-a723-7217bb24e765",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des durées",
+					"templateId": "018c28a6-a7a5-4a18-81ab-127ec6ee8083",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des durées",
+					"templateId": "b409c04c-81ff-477e-a7fd-f1dc1548e39b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des durées",
+					"templateId": "ebdc9d34-2444-4fe2-847e-7552611e4cfe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des durées",
+					"templateId": "ed61b1c5-4a2a-4c59-bab6-52ee2545fd53",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des durées",
+					"templateId": "4c1139bc-b581-4cc2-ab72-d007b6f08ff8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des durées avec les secondes",
+					"templateId": "d48bdef9-2854-42be-ac5e-68e864c352b3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Heures décimales · Cours",
+			"series_type": "course",
+			"notion": "conversions",
+			"notion_node_id": "04611ba1-d281-4554-90ab-5b8b158d24cd",
+			"group_name": "Heures décimales",
+			"part_name": "Convertir des durées",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : durées et nombres décimaux",
+					"templateId": "8438fff1-c811-459b-8b48-93adf507e672",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : durées et nombres décimaux",
+					"templateId": "b326de1f-ad55-4ca0-a346-75f07a931307",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Heures décimales · Méthodes",
+			"series_type": "methods",
+			"notion": "conversions",
+			"notion_node_id": "04611ba1-d281-4554-90ab-5b8b158d24cd",
+			"group_name": "Heures décimales",
+			"part_name": "Convertir des durées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : convertir des heures décimales en heures et minutes",
+					"templateId": "43104e72-32db-4838-9b7d-ab2501a89895",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : écrire une durée en heures décimales",
+					"templateId": "7c812cf4-8fb5-43bf-8676-d228944350ec",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Heures décimales · Applications",
+			"series_type": "applications",
+			"notion": "conversions",
+			"notion_node_id": "04611ba1-d281-4554-90ab-5b8b158d24cd",
+			"group_name": "Heures décimales",
+			"part_name": "Convertir des durées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Convertir des durées",
+					"templateId": "65c32979-d51b-4c65-9759-f1e8fa9c676e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des durées",
+					"templateId": "35ce2472-0efc-4119-9b61-0c25985411d8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des durées",
+					"templateId": "38ba3458-1561-4667-94e8-66302759fe2c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des durées",
+					"templateId": "311bf024-36c9-4256-9c5a-9444d20086e5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire une durée en heures décimales",
+					"templateId": "ee8d7130-adf7-4fc1-abe4-1e80fac4ee3a",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Unités de durée et fractions d'heure",
+					"templateId": "fa2e1ec0-73ad-4fda-bc99-a761ce0db0f3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				}
+			]
+		},
+		{
+			"title": "6e · Convertir des durées · Bilan",
+			"series_type": "review",
+			"notion": "conversions",
+			"notion_node_id": "04611ba1-d281-4554-90ab-5b8b158d24cd",
+			"group_name": null,
+			"part_name": "Convertir des durées",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Années, siècles et millénaires",
+					"templateId": "ffca5b4a-cb8d-43c2-979e-fb7956046032",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Unités de durée et fractions d'heure",
+					"templateId": "fa2e1ec0-73ad-4fda-bc99-a761ce0db0f3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Convertir des durées : jours, semaines, mois",
+					"templateId": "fc244fa1-6ad2-4169-b50c-b872670be4f7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des durées",
+					"templateId": "ebdc9d34-2444-4fe2-847e-7552611e4cfe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des durées",
+					"templateId": "b409c04c-81ff-477e-a7fd-f1dc1548e39b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des durées avec les secondes",
+					"templateId": "d48bdef9-2854-42be-ac5e-68e864c352b3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Convertir des durées",
+					"templateId": "38ba3458-1561-4667-94e8-66302759fe2c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire une durée en heures décimales",
+					"templateId": "ee8d7130-adf7-4fc1-abe4-1e80fac4ee3a",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Vrai ou faux : les unités de durée",
+					"templateId": "76ef2399-3cbb-4f90-b4a3-f6a0826e7d58",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : changer d'unité de durée",
+					"templateId": "7d89a700-a847-4c52-b45e-8956af08453a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : convertir des minutes en heures et minutes",
+					"templateId": "156e00d4-f673-4b7d-b300-dfe7adeec7eb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : durées et nombres décimaux",
+					"templateId": "b326de1f-ad55-4ca0-a346-75f07a931307",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : convertir des heures décimales en heures et minutes",
+					"templateId": "43104e72-32db-4838-9b7d-ab2501a89895",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : écrire une durée en heures décimales",
+					"templateId": "7c812cf4-8fb5-43bf-8676-d228944350ec",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Ajouter et soustraire des durées · Cours",
+			"series_type": "course",
+			"notion": "calcul de durées",
+			"notion_node_id": "04cc82a4-eca1-4ac2-bad6-e0555a806566",
+			"group_name": "Ajouter et soustraire des durées",
+			"part_name": "Calculer avec des durées",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : ajouter et soustraire des durées",
+					"templateId": "bf1fdf99-6982-434b-917f-8b6fece31f3e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : calculer avec des durées",
+					"templateId": "42295733-7222-46fa-995a-52eee5e80f6f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Ajouter et soustraire des durées · Méthodes",
+			"series_type": "methods",
+			"notion": "calcul de durées",
+			"notion_node_id": "04cc82a4-eca1-4ac2-bad6-e0555a806566",
+			"group_name": "Ajouter et soustraire des durées",
+			"part_name": "Calculer avec des durées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : plus de 60 minutes dans un résultat",
+					"templateId": "e2c484d0-2b44-44dd-bfae-d2e9529971b2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : soustraire quand les minutes ne suffisent pas",
+					"templateId": "44cb1d5b-42dc-4d7b-8c73-3ca0c0b25d1e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Ajouter et soustraire des durées · Applications",
+			"series_type": "applications",
+			"notion": "calcul de durées",
+			"notion_node_id": "04cc82a4-eca1-4ac2-bad6-e0555a806566",
+			"group_name": "Ajouter et soustraire des durées",
+			"part_name": "Calculer avec des durées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Ajouter des durées",
+					"templateId": "de806bd6-d768-497c-81ad-c620a8d60aca",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ajouter des durées (2)",
+					"templateId": "7a1bce0f-7db4-4e93-a1ea-2bed457995d3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ajouter des durées (3)",
+					"templateId": "66348f97-93b5-4b4e-8671-363d846641ad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ajouter des durées avec les secondes",
+					"templateId": "4e63215d-f5a9-4f11-a22b-678b00050042",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Soustraire deux durées",
+					"templateId": "43215609-b469-4556-99d7-c76ea705a1ad",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Horaires et durées · Cours",
+			"series_type": "course",
+			"notion": "calcul de durées",
+			"notion_node_id": "04cc82a4-eca1-4ac2-bad6-e0555a806566",
+			"group_name": "Horaires et durées",
+			"part_name": "Calculer avec des durées",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : horaire et durée",
+					"templateId": "161459c7-2ddd-4f5d-8534-0e9b245f6285",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : horaires et durées",
+					"templateId": "b81aab0e-20dc-4c86-b949-b531c2e329cb",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Horaires et durées · Méthodes",
+			"series_type": "methods",
+			"notion": "calcul de durées",
+			"notion_node_id": "04cc82a4-eca1-4ac2-bad6-e0555a806566",
+			"group_name": "Horaires et durées",
+			"part_name": "Calculer avec des durées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : horaire ou durée, que calculer ?",
+					"templateId": "7f09991f-5544-41c5-bfc3-54e3061ceab8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une durée par bonds",
+					"templateId": "549c2fd2-3a33-4cdd-ace3-fabc87a79074",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Horaires et durées · Applications",
+			"series_type": "applications",
+			"notion": "calcul de durées",
+			"notion_node_id": "04cc82a4-eca1-4ac2-bad6-e0555a806566",
+			"group_name": "Horaires et durées",
+			"part_name": "Calculer avec des durées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer un horaire de début ou de fin",
+					"templateId": "c98a5fc6-7336-481e-9b56-c60016fd17d0",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire des durées",
+					"templateId": "663fafd3-2a1f-4021-957a-2d94e318481e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire des durées (2)",
+					"templateId": "0bb7a4ca-9c8c-4d37-a7d9-889aa7ed152a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Problèmes d'horaires et de durées · Problèmes",
+			"series_type": "problems",
+			"notion": "calcul de durées",
+			"notion_node_id": "04cc82a4-eca1-4ac2-bad6-e0555a806566",
+			"group_name": "Problèmes d'horaires et de durées",
+			"part_name": "Calculer avec des durées",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre un problème d'horaires et de durées",
+					"templateId": "ee82f057-9b6a-46e6-9892-ca2f9578dd9d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le train et sa correspondance",
+					"templateId": "c1c9fa73-8450-441a-af81-827cc2406f32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la nuit de sommeil",
+					"templateId": "1b702628-5094-46d9-acb2-152ca78ebd54",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la matinée de cours",
+					"templateId": "9de63787-5de8-45c3-b981-3d72aaa0952e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le gâteau pour le goûter",
+					"templateId": "f1a25046-dc82-460a-966d-d84924748f58",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Calculer avec des durées · Bilan",
+			"series_type": "review",
+			"notion": "calcul de durées",
+			"notion_node_id": "04cc82a4-eca1-4ac2-bad6-e0555a806566",
+			"group_name": null,
+			"part_name": "Calculer avec des durées",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Ajouter des durées (3)",
+					"templateId": "66348f97-93b5-4b4e-8671-363d846641ad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ajouter des durées avec les secondes",
+					"templateId": "4e63215d-f5a9-4f11-a22b-678b00050042",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Calculer un horaire de début ou de fin",
+					"templateId": "c98a5fc6-7336-481e-9b56-c60016fd17d0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire des durées (2)",
+					"templateId": "0bb7a4ca-9c8c-4d37-a7d9-889aa7ed152a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre un problème d'horaires et de durées",
+					"templateId": "ee82f057-9b6a-46e6-9892-ca2f9578dd9d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : calculer avec des durées",
+					"templateId": "42295733-7222-46fa-995a-52eee5e80f6f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : plus de 60 minutes dans un résultat",
+					"templateId": "e2c484d0-2b44-44dd-bfae-d2e9529971b2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : soustraire quand les minutes ne suffisent pas",
+					"templateId": "44cb1d5b-42dc-4d7b-8c73-3ca0c0b25d1e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Soustraire deux durées",
+					"templateId": "43215609-b469-4556-99d7-c76ea705a1ad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : horaires et durées",
+					"templateId": "b81aab0e-20dc-4c86-b949-b531c2e329cb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : horaire ou durée, que calculer ?",
+					"templateId": "7f09991f-5544-41c5-bfc3-54e3061ceab8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une durée par bonds",
+					"templateId": "549c2fd2-3a33-4cdd-ace3-fabc87a79074",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le train et sa correspondance",
+					"templateId": "c1c9fa73-8450-441a-af81-827cc2406f32",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la nuit de sommeil",
+					"templateId": "1b702628-5094-46d9-acb2-152ca78ebd54",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la matinée de cours",
+					"templateId": "9de63787-5de8-45c3-b981-3d72aaa0952e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le gâteau pour le goûter",
+					"templateId": "f1a25046-dc82-460a-966d-d84924748f58",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Préparation · Lire l'heure et calculer des durées au CM1 et au CM2",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Quelle heure est-il ? (avec les secondes)",
+					"templateId": "16d78592-ccf2-491a-ac33-c83b7a007dce",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Place les aiguilles (avec les secondes)",
+					"templateId": "35ba6a94-7bcd-405d-89c2-cd68fd9beaf2",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Quelle heure est-il ? (cadran nu)",
+					"templateId": "9e655e1a-c193-48d5-9190-64ae918e1a03",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Combien de temps a-t-il duré ? (heures et minutes)",
+					"templateId": "f3f00294-bee8-4d32-9a8b-f0218828dc76",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Problèmes de durées (h, min, s, jours)",
+					"templateId": "2fda6db8-bec6-4f10-bbef-942d2da65bb5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Problèmes de durées",
+					"templateId": "68134013-62c4-4e4a-bea5-2e87fc4ba199",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		}
+	]
+}
