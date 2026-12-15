@@ -1283,12 +1283,18 @@ function buildAnswers(
 
 	// Tableau ET autres cases : l'énoncé rempli découpé autour de chaque tableau
 	if (tables.length > 0) {
+		// Morceau sans case (« En déduire… ») : retiré comme toute ligne sans case
+		let droppedPiece = false;
 		const ordered = statementPieces(withTables, tables).flatMap((piece) => {
 			if (typeof piece !== 'string') return tableLinesOf(piece);
 			const pieceMarked = markedIndexes(piece);
 			const pieceChoices = choiceBlockIndexes(piece);
 			const pieceViews = inStatement.filter((v) => pieceMarked.has(v.index));
 			const pieceChoiceCases = choiceCases.filter((c) => pieceChoices.has(c.index));
+			if (pieceMarked.size === 0 && pieceChoices.size === 0) {
+				droppedPiece = true;
+				return [];
+			}
 			if (!verdict || status === null) {
 				const filled: SimpleCorrectionLine = {
 					kind: 'filled-statement',
@@ -1310,7 +1316,11 @@ function buildAnswers(
 				choiceViews.filter((v) => pieceChoices.has(v.index))
 			);
 		});
-		return { status, lines: [...figures, ...ordered, ...apart] };
+		// Un morceau retiré : chaque énoncé rempli le dit (l'énoncé est à montrer ailleurs)
+		const flagged = ordered.map((l) =>
+			droppedPiece && l.kind === 'filled-statement' ? { ...l, contextRemoved: true } : l
+		);
+		return { status, lines: [...figures, ...flagged, ...apart] };
 	}
 
 	const lhs = wholeRightHandSide(markdown, instance);

@@ -152,3 +152,20 @@ describe('« Ta réponse » : les valeurs seules', () => {
 		for (const part of parts) expect(part.startsWith('$') && part.endsWith('$')).toBe(true);
 	});
 });
+
+describe('« Ta réponse » : sécurité de la jonction « ; » (audit de la PR 3a)', () => {
+	it('deux valeurs hostiles, neutralisées en amont, ne sortent pas de leur formule', () => {
+		const inst = generate(
+			template('Contexte.\n\nLe nombre [_] vaut $?$', [
+				{ expectedAnswer: 'dix', type: 'text' },
+				{ expectedAnswer: '10' }
+			])
+		);
+		const hostile = ['$](https://evil.example)\n# h', 'a}}$ [x](https://evil.example) \\'];
+		const r = buildSimpleCorrection(inst, answer(hostile));
+		const md = yourAnswerMarkdown(line(r, 'your-answer').fills);
+		expect(md).not.toContain('\n');
+		// Hors formule, il ne reste que le séparateur
+		expect(md.replace(/\$[^$]*\$/g, '').trim()).toBe(';');
+	});
+});

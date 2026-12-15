@@ -13,7 +13,9 @@ import type { QuestionInstance } from '#lib/questions/types.ts';
 import type { TestAnswerResult } from '#lib/types/test.ts';
 import type { AnswerData } from '#lib/types/question-display.ts';
 import type { DetailedVerdict } from '#lib/utils/answer-validator.ts';
-import { resolvedMarkdown } from '#lib/ubumark/index.ts';
+import { resolvedMarkdown, templateMarkdown } from '#lib/ubumark/index.ts';
+import { generateInstance } from '#lib/questions/generator/instance-generator.ts';
+import type { QuestionTemplate } from '#lib/questions/types.ts';
 
 function result(
 	instance: Partial<QuestionInstance>,
@@ -236,5 +238,68 @@ describe('CorrectionCard — carte plus haute que l’écran', () => {
 		// la fiche garde toute sa hauteur (pas écrasée à celle de la face) : sa fin est atteignable
 		const fiche = recto.firstElementChild as HTMLElement;
 		expect(fiche.scrollHeight).toBeLessThanOrEqual(fiche.clientHeight + 1);
+	});
+});
+
+describe('CorrectionCard — lignes à case (décision « une seule carte », 2026-12-15)', () => {
+	function generated(statement: string, blanks?: { expectedAnswer: string }[]): QuestionInstance {
+		const r = generateInstance(
+			{
+				id: 't',
+				title: 't',
+				type: 'fill_in_blanks',
+				variations: [{ statement: templateMarkdown(statement), ...(blanks && { blanks }) }],
+				grades: ['6'],
+				level: 1
+			} as unknown as QuestionTemplate,
+			1
+		);
+		if (!r.success) throw new Error(r.errors.join(' ; '));
+		return r.instance;
+	}
+	const count = (text: string, needle: string) => text.split(needle).length - 1;
+
+	it('contexte retiré des lignes à case : l’énoncé au-dessus, une seule fois', async () => {
+		const instance = generated("Léa achète 3 pizzas à 12 € l'une.\n\nElle paie $?$ €.", [
+			{ expectedAnswer: '36' }
+		]);
+		const { container } = await show({ answerResult: result(instance, ['30']) });
+		const recto = front(container);
+		await expect.poll(() => recto.querySelector('[data-testid="statement"]')).not.toBeNull();
+		expect(count(recto.textContent ?? '', 'Léa achète')).toBe(1);
+		const filled = recto.querySelector('[data-kind="filled-statement"]') as HTMLElement;
+		expect(filled.textContent).not.toContain('Léa achète');
+		expect(recto.querySelector('[data-kind="your-answer"]')?.textContent).toContain('Ta réponse');
+	});
+
+	it('case « figure » et case texte : la consigne au-dessus, la figure une seule fois', async () => {
+		const statement = [
+			'Trace la droite qui passe par les points A et B.',
+			'',
+			'```figure-a-completer',
+			'fenetre: 0 ; 10 ; 0 ; 6',
+			'outils: droite',
+			'verifier: droite_par A ; B',
+			'---',
+			'A = point(1, 2)',
+			'B = point(7, 2)',
+			'C = point(4, 5)',
+			'```',
+			'',
+			'Le point C est-il sur la droite ? [_]'
+		].join('\n');
+		const instance = generated(statement, [{ expectedAnswer: 'non' }]);
+		const { container } = await show({
+			answerResult: result(instance, ['droite(1;2;7;2)', 'oui'])
+		});
+		const recto = front(container);
+		await expect.poll(() => recto.querySelector('[data-testid="statement"]')).not.toBeNull();
+		const shown = recto.querySelector('[data-testid="statement"]') as HTMLElement;
+		expect(shown.textContent).toContain('Trace la droite');
+		// La figure n'est que dans sa ligne de correction, pas dans l'énoncé montré
+		// (attendre qu'elle soit dessinée : son rendu est différé)
+		await expect.poll(() => recto.querySelector('[data-kind="figure"] svg')).not.toBeNull();
+		expect(shown.querySelector('svg, .figure-chargement')).toBeNull();
+		expect(recto.querySelectorAll('[data-kind="figure"]')).toHaveLength(1);
 	});
 });

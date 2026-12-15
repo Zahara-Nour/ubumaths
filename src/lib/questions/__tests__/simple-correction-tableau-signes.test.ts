@@ -184,7 +184,7 @@ describe('résultat attendu : tableau de signes à compléter', () => {
 		expect(line.cells.map((c) => c.expected)).toEqual(JUSTE);
 	});
 
-	it('case APRÈS le tableau : la phrase, le tableau, puis « En déduire » (ordre de l’énoncé)', () => {
+	it('case APRÈS le tableau : le tableau, puis « En déduire » ; la phrase sans case retirée', () => {
 		const statement = [
 			'Complète le tableau de signes de $(x+3)(x-2)$.',
 			'',
@@ -194,22 +194,21 @@ describe('résultat attendu : tableau de signes à compléter', () => {
 		].join('\n');
 		const inst = instance(statement, [{ expectedAnswer: '2' }]);
 		const result = buildSimpleCorrection(inst, { values: ['-3', '+', 'z', '+', '3'] });
+		// La phrase sans case (« Complète le tableau… ») est retirée : l'énoncé est au
+		// recto de la carte (décision « une seule carte », 2026-12-15)
 		expect(result.lines.map((l) => l.kind)).toEqual([
-			'filled-statement',
 			'sign-table',
 			'filled-statement',
 			'your-answer'
 		]);
-		const [before, , after] = result.lines;
-		if (before.kind !== 'filled-statement' || after.kind !== 'filled-statement') return;
-		expect(before.markdown).toMatch(/^Complète le tableau/);
-		expect(before.fills).toEqual([]);
+		const after = result.lines[1];
+		if (after.kind !== 'filled-statement') return;
 		expect(after.markdown).toMatch(/^En déduire/);
+		expect(after.contextRemoved).toBe(true);
 		expect(after.fills.map((f) => f.index)).toEqual([4]);
 		expect(signTable(result.lines).cells.map((c) => c.index)).toEqual([0, 1, 2, 3]);
 		// Sans réponse (R9) : le même ordre
 		expect(buildSimpleCorrection(inst).lines.map((l) => l.kind)).toEqual([
-			'filled-statement',
 			'sign-table',
 			'filled-statement'
 		]);

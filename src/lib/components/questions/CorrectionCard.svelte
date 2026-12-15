@@ -29,7 +29,10 @@
 	import {
 		buildSimpleCorrection,
 		showsInstructionOnly,
-		withoutChoiceCases
+		withoutBuildCases,
+		withoutChoiceCases,
+		withoutFigureCases,
+		withoutSignTableCases
 	} from '#lib/questions/simple-correction.ts';
 	import {
 		filledMarkdown,
@@ -178,17 +181,21 @@
 		waitsForPositions || (expected !== null && showsInstructionOnly(expected.lines))
 	);
 	const instruction = $derived(isComparison ? instructionOf(instance.statement) : '');
-	// L'énoncé rempli tient lieu d'énoncé quand il est ENTIER ; ses lignes sans case
+	// L'énoncé rempli tient lieu d'énoncé quand il est ENTIER ; des lignes sans case
 	// retirées (décision « une seule carte », 2026-12-15), ou QCM, attendu seul : on le montre
-	const showStatement = $derived(
-		!isComparison &&
-			!expected?.lines.some((l) => l.kind === 'filled-statement' && !l.contextRemoved)
+	const contextRemoved = $derived(
+		expected?.lines.some((l) => l.kind === 'filled-statement' && l.contextRemoved) ?? false
 	);
-	// Énoncé montré au-dessus des lignes à case : sans ses blocs « choix », déjà
-	// corrigés à leur place dans les lignes à case (une seule liste de choix)
+	const showStatement = $derived(
+		!isComparison && (contextRemoved || !expected?.lines.some((l) => l.kind === 'filled-statement'))
+	);
+	// Énoncé montré au-dessus des lignes à case : sans les blocs déjà rendus dans la
+	// correction (choix à leur place, figure, construction, tableau de signes)
 	const shownStatement = $derived(
-		expected?.lines.some((l) => l.kind === 'filled-statement' && l.contextRemoved)
-			? withoutChoiceCases(instance.statement)
+		contextRemoved
+			? withoutChoiceCases(
+					withoutSignTableCases(withoutBuildCases(withoutFigureCases(instance.statement)))
+				)
 			: instance.statement
 	);
 
