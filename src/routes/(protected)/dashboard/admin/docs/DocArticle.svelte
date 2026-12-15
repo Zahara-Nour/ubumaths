@@ -4,10 +4,16 @@ Une doc rendue : titre, date de revérification (ou « générée »), code déc
 Doc avec une section « En clair » (chantier doc-en-clair) : elle seule est affichée ; le reste, code
 décrit et sommaire compris, est replié sous « Détails techniques », ouvert par une adresse `#ancre`
 qui y mène. Le HTML vient de `parseMarkdown` (docs du dépôt, admin seulement).
+Une image (bouton `.doc-image-zoom` posé par `parseMarkdown`) s'ouvre en grand au clic.
 -->
 <script lang="ts">
 	import { page } from '$app/state';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import type { ParsedDocument } from '#lib/server/markdown-parser.ts';
+
+	// Types
+
+	type ZoomedImage = { src: string; alt: string };
 
 	// Constantes
 
@@ -27,6 +33,7 @@ qui y mène. Le HTML vient de `parseMarkdown` (docs du dépôt, admin seulement)
 	}: { doc: ParsedDocument; verifiedOn?: string | null; generated?: boolean } = $props();
 
 	let technicalDetails: HTMLDetailsElement | undefined = $state();
+	let zoomed: ZoomedImage | null = $state(null);
 
 	const couvre = $derived(doc.frontmatter.couvre);
 	const verifiedLabel = $derived(formatDate(verifiedOn));
@@ -48,6 +55,20 @@ qui y mène. Le HTML vient de `parseMarkdown` (docs du dépôt, admin seulement)
 		// `2026-13-45` déborde sur un autre mois : illisible
 		if (parsed.getUTCMonth() !== +parts[2] - 1 || parsed.getUTCDate() !== +parts[3]) return null;
 		return DATE_FORMAT.format(parsed);
+	}
+
+	/**
+	 * Texte d'une doc : un clic sur une image (dans son bouton, souris ou clavier) l'ouvre en grand.
+	 * Un seul écouteur pour tout le HTML rendu par `parseMarkdown`.
+	 */
+	function zoomImagesOnClick(article: HTMLElement): () => void {
+		function handleClick(event: MouseEvent): void {
+			if (!(event.target instanceof Element)) return;
+			const img = event.target.closest('.doc-image-zoom')?.querySelector('img');
+			if (img) zoomed = { src: img.src, alt: img.alt };
+		}
+		article.addEventListener('click', handleClick);
+		return () => article.removeEventListener('click', handleClick);
 	}
 
 	/** Ouvre « Détails techniques » si `hash` vise un titre qui s'y trouve, et y fait défiler. */
@@ -104,14 +125,20 @@ qui y mène. Le HTML vient de `parseMarkdown` (docs du dépôt, admin seulement)
 		</details>
 	{/if}
 
-	<article class="doc-prose prose mt-6 max-w-none prose-slate dark:prose-invert">
+	<article
+		class="doc-prose prose mt-6 max-w-none prose-slate dark:prose-invert"
+		{@attach zoomImagesOnClick}
+	>
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -- docs du dépôt, rendues par marked côté serveur -->
 		{@html doc.html}
 	</article>
 {/snippet}
 
 {#if doc.enClair !== null}
-	<article class="doc-prose prose mt-6 max-w-none prose-slate dark:prose-invert">
+	<article
+		class="doc-prose prose mt-6 max-w-none prose-slate dark:prose-invert"
+		{@attach zoomImagesOnClick}
+	>
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -- docs du dépôt, rendues par marked côté serveur -->
 		{@html doc.enClair}
 	</article>
@@ -123,3 +150,32 @@ qui y mène. Le HTML vient de `parseMarkdown` (docs du dépôt, admin seulement)
 {:else}
 	{@render technical()}
 {/if}
+
+<Dialog.Root open={zoomed !== null} onOpenChange={(open) => !open && (zoomed = null)}>
+	<Dialog.Content class="w-fit max-w-[95vw] p-2 sm:max-w-[95vw]">
+		<Dialog.Title class="sr-only">{zoomed?.alt || 'Image'}</Dialog.Title>
+		{#if zoomed}
+			<img
+				src={zoomed.src}
+				alt={zoomed.alt}
+				class="mx-auto max-h-[85vh] max-w-full object-contain"
+			/>
+			{#if zoomed.alt}
+				<!-- w-0 min-w-full : la légende prend la largeur de l'image, sans l'élargir -->
+				<p class="w-0 min-w-full px-2 pb-1 text-center text-sm text-muted-foreground">
+					{zoomed.alt}
+				</p>
+			{/if}
+		{/if}
+	</Dialog.Content>
+</Dialog.Root>
+
+<style>
+	:global(.doc-prose .doc-image-zoom) {
+		display: block;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: zoom-in;
+	}
+</style>
