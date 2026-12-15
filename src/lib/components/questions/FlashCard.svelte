@@ -121,7 +121,8 @@
 		centerBlanks?: boolean;
 		/**
 		 * Réponse déjà enregistrée (résultats d'un contrôle, 3d) : recto avec la
-		 * réponse dans ses cases, verso avec la correction simple ; rien à valider
+		 * réponse dans ses cases, verso avec la correction simple ; rien à valider.
+		 * Ignorée si `interactive` (la réponse est alors celle tapée sur la carte)
 		 */
 		answer?: StudentAnswer;
 	}
@@ -256,8 +257,9 @@
 			? null
 			: buildSimpleCorrection(instance, studentAnswer, detailedVerdict)
 	);
+	// Sans réponse, ou correction simple vide (repli : jamais « aucune réponse » à tort)
 	const expectedResult = $derived(
-		isCourseCard || studentAnswer ? null : buildExpectedResult(instance)
+		isCourseCard || (simpleCorrection?.lines.length ?? 0) > 0 ? null : buildExpectedResult(instance)
 	);
 	const globalVerdict = $derived(detailedVerdict ? globalVerdictOf(detailedVerdict.status) : null);
 
