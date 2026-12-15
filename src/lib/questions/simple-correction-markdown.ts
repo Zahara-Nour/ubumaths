@@ -2,10 +2,10 @@
  * Résultat attendu : décor de l'ÉCRAN (chantier « résultat attendu », lot 2)
  * ==========================================================================
  *
- * Traduit la structure de `buildExpectedResult` (statuts sémantiques, aucune
+ * Traduit la structure de `buildSimpleCorrection` (statuts sémantiques, aucune
  * couleur) en markdown que `MarkdownRenderer` sait rendre : couleurs par
  * variables CSS (`\textcolor{var(--expected-…)}`, posées par
- * `ExpectedResultView` à partir des tokens), solution marquée pour un cadre mesuré
+ * `SimpleCorrectionView` à partir des tokens), solution marquée pour un cadre mesuré
  * à l'écran (`framedLatex`).
  *
  * SÉCURITÉ (audit de la PR #643, exigence du lot 2) : toute valeur
@@ -18,7 +18,7 @@
  * Pur ; ne lève jamais.
  */
 
-import { fillMarkdown, type ExpectedFill, type ExpectedStatus } from './expected-result';
+import { fillMarkdown, type ExpectedFill, type ExpectedStatus } from './simple-correction';
 import { framedLatex } from '#lib/utils/measured-frame-latex.ts';
 import { escapeStudentText, neutralizeStudentLatex } from './student-answer-safety';
 
@@ -33,7 +33,7 @@ export const EXPECTED_STATUS_LABEL: Record<ExpectedStatus, string> = {
 	neutral: ''
 };
 
-/** Variable CSS de chaque statut (définies par `ExpectedResultView`) ; neutre : couleur du texte */
+/** Variable CSS de chaque statut (définies par `SimpleCorrectionView`) ; neutre : couleur du texte */
 const STATUS_COLOR: Record<ExpectedStatus, string | null> = {
 	correct: 'var(--expected-correct)',
 	solution: 'var(--expected-correct)',

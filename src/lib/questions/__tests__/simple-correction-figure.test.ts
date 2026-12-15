@@ -8,7 +8,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import '#lib/questions/construction/positions-setup.ts';
-import { buildExpectedResult, showsInstructionOnly } from '../expected-result';
+import { buildSimpleCorrection, showsInstructionOnly } from '../simple-correction';
 import { instructionOf } from '../correction-card-verdict';
 import { gradeQuestion } from '../grading';
 import { validateBlanks } from '#lib/utils/answer-validator.ts';
@@ -49,7 +49,7 @@ function instance(statement = STATEMENT, blanks?: { expectedAnswer: string }[]):
 
 describe('résultat attendu : case « figure »', () => {
 	it('sans réponse (R9) : la figure, bonne droite seule', () => {
-		const { lines } = buildExpectedResult(instance());
+		const { lines } = buildSimpleCorrection(instance());
 		expect(lines).toHaveLength(1);
 		expect(lines[0]).toMatchObject({ kind: 'figure', index: 0, answer: null, status: 'solution' });
 		if (lines[0].kind !== 'figure') return;
@@ -58,7 +58,7 @@ describe('résultat attendu : case « figure »', () => {
 	});
 
 	it('juste : la figure avec la droite de l’élève, aucune ligne en texte', () => {
-		const { status, lines } = buildExpectedResult(instance(), { values: ['droite(1;2;7;2)'] });
+		const { status, lines } = buildSimpleCorrection(instance(), { values: ['droite(1;2;7;2)'] });
 		expect(status).toBe('correct');
 		expect(lines).toEqual([
 			expect.objectContaining({ kind: 'figure', answer: 'droite(1;2;7;2)', status: 'correct' })
@@ -66,7 +66,7 @@ describe('résultat attendu : case « figure »', () => {
 	});
 
 	it('faux : la figure, puis le message du juge', () => {
-		const { status, lines } = buildExpectedResult(instance(), { values: ['droite(1;2;4;5)'] });
+		const { status, lines } = buildSimpleCorrection(instance(), { values: ['droite(1;2;4;5)'] });
 		expect(status).toBe('incorrect');
 		expect(lines[0]).toMatchObject({
 			kind: 'figure',
@@ -80,7 +80,7 @@ describe('résultat attendu : case « figure »', () => {
 	});
 
 	it('rien tracé : la figure (bonne droite) et « Tu n’as rien répondu. »', () => {
-		const { lines } = buildExpectedResult(instance(), { values: [''] });
+		const { lines } = buildSimpleCorrection(instance(), { values: [''] });
 		expect(lines.map((l) => l.kind)).toEqual(['figure', 'empty']);
 		expect(lines[0]).toMatchObject({ answer: '', status: 'empty' });
 	});
@@ -100,7 +100,7 @@ describe('case « figure » avec une autre case (revue de #1782)', () => {
 	const mixed = () => instance(MIXED, [{ expectedAnswer: 'non' }]);
 
 	it('l’énoncé rempli sans le bloc : la figure n’est que dans sa ligne', () => {
-		const { lines } = buildExpectedResult(mixed(), { values: ['droite(1;2;7;2)', 'non'] });
+		const { lines } = buildSimpleCorrection(mixed(), { values: ['droite(1;2;7;2)', 'non'] });
 		const kinds = lines.map((l) => l.kind);
 		expect(kinds).toContain('figure');
 		for (const line of lines) {
@@ -113,15 +113,15 @@ describe('case « figure » avec une autre case (revue de #1782)', () => {
 	});
 
 	it('pas de consigne seule : l’énoncé rempli en tient lieu', () => {
-		const { lines } = buildExpectedResult(mixed(), { values: ['droite(1;2;7;2)', 'non'] });
+		const { lines } = buildSimpleCorrection(mixed(), { values: ['droite(1;2;7;2)', 'non'] });
 		expect(showsInstructionOnly(lines)).toBe(false);
-		expect(showsInstructionOnly(buildExpectedResult(instance()).lines)).toBe(true);
+		expect(showsInstructionOnly(buildSimpleCorrection(instance()).lines)).toBe(true);
 	});
 
 	it('la figure d’abord, comme dans l’énoncé (avec ou sans réponse)', () => {
-		const answered = buildExpectedResult(mixed(), { values: ['droite(1;2;7;2)', 'non'] });
+		const answered = buildSimpleCorrection(mixed(), { values: ['droite(1;2;7;2)', 'non'] });
 		expect(answered.lines[0].kind).toBe('figure');
-		expect(buildExpectedResult(mixed()).lines[0].kind).toBe('figure');
+		expect(buildSimpleCorrection(mixed()).lines[0].kind).toBe('figure');
 	});
 });
 

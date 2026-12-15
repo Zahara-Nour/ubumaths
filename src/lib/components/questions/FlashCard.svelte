@@ -7,7 +7,7 @@
 	Handles answer validation, statistics, and type-specific inputs.
 
 	Verso (chantier « résultat attendu », lot 3, R14 / Q91) : en haut le résultat
-	attendu (`ExpectedResultView`), en bas la correction concise ↔ détaillée
+	attendu (`SimpleCorrectionView`), en bas la correction concise ↔ détaillée
 	(`CorrectionView`). Sans réponse d'élève (flash-cards, révision, En classe,
 	aperçus) : R9 — énoncé rempli en vert, ou solution `3 + 5 = 8` encadrée
 	précédée de la consigne (Q104). Après « Valider » (`interactive`) : R1-R7
@@ -42,7 +42,7 @@
 		type DetailedVerdict,
 		type StudentAnswer
 	} from '#lib/utils/answer-validator.ts';
-	import { buildExpectedResult, showsInstructionOnly } from '#lib/questions/expected-result.ts';
+	import { buildSimpleCorrection, showsInstructionOnly } from '#lib/questions/simple-correction.ts';
 	import {
 		globalVerdictOf,
 		instructionOf,
@@ -72,7 +72,7 @@
 	import { toFrenchDecimal } from '#lib/utils/french-math.ts';
 	import CourseCardBack from './CourseCardBack.svelte';
 	import CorrectionView from './CorrectionView.svelte';
-	import ExpectedResultView from './ExpectedResultView.svelte';
+	import SimpleCorrectionView from './SimpleCorrectionView.svelte';
 	import { provideQuestionLexicon } from '#lib/components/markdown/lexicon-context.ts';
 	import LexiconToggle from './LexiconToggle.svelte';
 	import LexiconOff from '#lib/components/markdown/LexiconOff.svelte';
@@ -232,7 +232,7 @@
 		};
 	});
 	const expected = $derived(
-		isCourseCard ? null : buildExpectedResult(instance, studentAnswer, detailedVerdict)
+		isCourseCard ? null : buildSimpleCorrection(instance, studentAnswer, detailedVerdict)
 	);
 	const globalVerdict = $derived(detailedVerdict ? globalVerdictOf(detailedVerdict.status) : null);
 	// Calcul R1 et case « figure » : la consigne seule au-dessus (Q104) — le verso
@@ -637,7 +637,7 @@
 									<div class="correct-answer">
 										{#if expected && expected.lines.length > 0}
 											<!-- Résultat attendu (R9, ou R1-R7 après « Valider ») -->
-											<ExpectedResultView result={expected} class={expectedSizeClasses[size]} />
+											<SimpleCorrectionView result={expected} class={expectedSizeClasses[size]} />
 										{:else}
 											<!--
 											Hors carte de cours, une question est classée `fill_in_blanks`.

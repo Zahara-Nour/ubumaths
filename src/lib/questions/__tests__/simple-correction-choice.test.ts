@@ -10,11 +10,11 @@
 import { describe, it, expect } from 'vitest';
 import { generateInstance } from '../generator/instance-generator';
 import {
-	buildExpectedResult,
+	buildSimpleCorrection,
 	withoutChoiceCases,
 	type ExpectedChoiceCase,
-	type ExpectedLine
-} from '../expected-result';
+	type SimpleCorrectionLine
+} from '../simple-correction';
 import type { QuestionInstance, QuestionTemplate } from '../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 
@@ -49,17 +49,17 @@ const MIXED = generate('Calcule $2+3=?$.\n\n```choix\nmelanger: non\n- pair\n- i
 	'1'
 ]);
 
-const kinds = (lines: ExpectedLine[]) => lines.map((l) => l.kind);
+const kinds = (lines: SimpleCorrectionLine[]) => lines.map((l) => l.kind);
 
 /** Cases choix portées par la première ligne d'énoncé rempli */
-function choiceCasesOf(lines: ExpectedLine[]): ExpectedChoiceCase[] {
+function choiceCasesOf(lines: SimpleCorrectionLine[]): ExpectedChoiceCase[] {
 	const line = lines.find((l) => l.kind === 'filled-statement');
 	return line?.kind === 'filled-statement' ? (line.choiceCases ?? []) : [];
 }
 
 describe('case choix seule : les statuts du QCM, à leur place dans l’énoncé', () => {
 	it('bon coché vert, faux coché rouge, bon oublié ambre (plusieurs)', () => {
-		const r = buildExpectedResult(MULTI, { values: ['0;1'] });
+		const r = buildSimpleCorrection(MULTI, { values: ['0;1'] });
 		expect(r.status).toBe('incorrect');
 		// Énoncé rempli avec son bloc ; pas de « Ta réponse » (rien d'autre à remplir)
 		expect(kinds(r.lines)).toEqual(['filled-statement']);
@@ -79,7 +79,7 @@ describe('case choix seule : les statuts du QCM, à leur place dans l’énoncé
 	});
 
 	it('une réponse : bon choix non coché encadré (solution)', () => {
-		const r = buildExpectedResult(SINGLE, { values: ['1'] });
+		const r = buildSimpleCorrection(SINGLE, { values: ['1'] });
 		expect(choiceCasesOf(r.lines)[0].choices.map((c) => c.status)).toEqual([
 			'solution',
 			'incorrect'
@@ -87,13 +87,13 @@ describe('case choix seule : les statuts du QCM, à leur place dans l’énoncé
 	});
 
 	it('rien coché : bons choix encadrés + « Tu n’as rien répondu. »', () => {
-		const r = buildExpectedResult(SINGLE, { values: [''] });
+		const r = buildSimpleCorrection(SINGLE, { values: [''] });
 		expect(kinds(r.lines)).toEqual(['filled-statement', 'empty']);
 		expect(choiceCasesOf(r.lines)[0].choices.map((c) => c.status)).toEqual(['solution', 'neutral']);
 	});
 
 	it('sans réponse (R9) : les bons choix seuls', () => {
-		const r = buildExpectedResult(SINGLE);
+		const r = buildSimpleCorrection(SINGLE);
 		expect(r.status).toBeNull();
 		expect(kinds(r.lines)).toEqual(['filled-statement']);
 		expect(choiceCasesOf(r.lines)[0].choices.map((c) => c.status)).toEqual(['solution', 'neutral']);
@@ -102,14 +102,14 @@ describe('case choix seule : les statuts du QCM, à leur place dans l’énoncé
 	it('ordre affiché respecté (mélange)', () => {
 		const shuffled = generate('```choix\n- A\n- B\n- C\n- D\n```', ['3']);
 		const order = shuffled.blanks?.[0].choice?.order ?? [];
-		const r = buildExpectedResult(shuffled, { values: ['3'] });
+		const r = buildSimpleCorrection(shuffled, { values: ['3'] });
 		expect(choiceCasesOf(r.lines)[0].choices.map((c) => c.originalIndex)).toEqual(order);
 	});
 });
 
 describe('case choix mêlée à d’autres cases', () => {
 	it('juste : un seul énoncé rempli, bloc à sa place', () => {
-		const r = buildExpectedResult(MIXED, { values: ['5', '1'] });
+		const r = buildSimpleCorrection(MIXED, { values: ['5', '1'] });
 		expect(r.status).toBe('correct');
 		expect(kinds(r.lines)).toEqual(['filled-statement']);
 		const [filled] = r.lines;
@@ -118,7 +118,7 @@ describe('case choix mêlée à d’autres cases', () => {
 	});
 
 	it('faux : « Ta réponse » sans le bloc (les choix ne sont montrés qu’une fois)', () => {
-		const r = buildExpectedResult(MIXED, { values: ['6', '0'] });
+		const r = buildSimpleCorrection(MIXED, { values: ['6', '0'] });
 		expect(kinds(r.lines)).toEqual(['filled-statement', 'your-answer']);
 		const answer = r.lines[1];
 		expect(answer.kind === 'your-answer' && answer.markdown).not.toContain('```choix');

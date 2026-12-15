@@ -2,19 +2,19 @@
  * Résultat attendu (R1-R10, chantier « résultat attendu », lot 1)
  * ===============================================================
  *
- * `buildExpectedResult` décrit, en DONNÉES (pas en HTML), ce que l'élève voit
+ * `buildSimpleCorrection` décrit, en DONNÉES (pas en HTML), ce que l'élève voit
  * au premier niveau de correction : comparaison `3 + 5 ≠ 9` / `= 8`, énoncé
- * rempli, « Ta réponse », remarques (case choix : expected-result-choice.test.ts). Les statuts sont sémantiques : la
+ * rempli, « Ta réponse », remarques (case choix : simple-correction-choice.test.ts). Les statuts sont sémantiques : la
  * couleur appartient à l'affichage (écran ou PDF).
  */
 
 import { describe, it, expect } from 'vitest';
 import {
-	buildExpectedResult,
+	buildSimpleCorrection,
 	fillMarkdown,
-	type ExpectedLine,
-	type ExpectedResult
-} from '../expected-result';
+	type SimpleCorrectionLine,
+	type SimpleCorrection
+} from '../simple-correction';
 import { generateInstance } from '../generator/instance-generator';
 import { CONSTRAINT_FEEDBACK } from '../feedback';
 import { REAL_TEMPLATES } from '#lib/server/validation/__tests__/fixtures/real-templates.ts';
@@ -53,21 +53,21 @@ const exprSolution = expressionInstance.blanks![0].expectedAnswer;
 /** `$3 + 5 = ?$` */
 const equalsInstance = generate(template('$3+5=?$', [{ expectedAnswer: '8' }]));
 
-const kinds = (r: ExpectedResult) => r.lines.map((l) => l.kind);
-function line<K extends ExpectedLine['kind']>(
-	r: ExpectedResult,
+const kinds = (r: SimpleCorrection) => r.lines.map((l) => l.kind);
+function line<K extends SimpleCorrectionLine['kind']>(
+	r: SimpleCorrection,
 	kind: K
-): Extract<ExpectedLine, { kind: K }> {
+): Extract<SimpleCorrectionLine, { kind: K }> {
 	const found = r.lines.find((l) => l.kind === kind);
 	if (!found) throw new Error(`ligne ${kind} absente : ${JSON.stringify(r.lines)}`);
-	return found as Extract<ExpectedLine, { kind: K }>;
+	return found as Extract<SimpleCorrectionLine, { kind: K }>;
 }
 const answer = (values: string[]) => ({ values, latex: values });
 /** Rendu témoin : `[valeur|statut]` à la place de chaque case */
 const witness = (markdown: string, fills: Parameters<typeof fillMarkdown>[1]) =>
 	fillMarkdown(markdown, fills, (f) => `[${f.value}|${f.status}]`);
 /** Aucune ligne ne porte « ≠ » */
-const noNotEqual = (r: ExpectedResult) =>
+const noNotEqual = (r: SimpleCorrection) =>
 	r.lines.every((l) => l.kind !== 'comparison' || l.relation === '=');
 
 // Tests
@@ -77,7 +77,7 @@ describe('R1 — la case est tout le membre de droite', () => {
 		['$3+5=?$', equalsInstance, '3 + 5', '8']
 	])('%s', (_name, instance, lhs, solution) => {
 		it('juste : une seule ligne `lhs = réponse` (statut correct)', () => {
-			const r = buildExpectedResult(instance, answer([solution]));
+			const r = buildSimpleCorrection(instance, answer([solution]));
 			expect(r.status).toBe('correct');
 			expect(r.lines).toEqual([
 				{
@@ -90,7 +90,7 @@ describe('R1 — la case est tout le membre de droite', () => {
 		});
 
 		it('faux : `lhs ≠ réponse` puis `= solution`', () => {
-			const r = buildExpectedResult(instance, answer(['999']));
+			const r = buildSimpleCorrection(instance, answer(['999']));
 			expect(r.status).toBe('incorrect');
 			expect(r.lines).toEqual([
 				{
@@ -104,7 +104,7 @@ describe('R1 — la case est tout le membre de droite', () => {
 		});
 
 		it('vide : `= solution` puis « Tu n’as rien répondu. »', () => {
-			const r = buildExpectedResult(instance, answer(['']));
+			const r = buildSimpleCorrection(instance, answer(['']));
 			expect(r.status).toBe('empty');
 			expect(r.lines).toEqual([
 				{ kind: 'solution', lhs, latex: solution, possible: false },
@@ -116,7 +116,7 @@ describe('R1 — la case est tout le membre de droite', () => {
 
 describe('R2 — forme non optimale', () => {
 	it('réponse en ambre (=), remarque dessous, puis la solution', () => {
-		const r = buildExpectedResult(equalsInstance, answer(['08']));
+		const r = buildSimpleCorrection(equalsInstance, answer(['08']));
 		expect(r.status).toBe('unoptimal_form');
 		expect(kinds(r)).toEqual(['comparison', 'remark', 'solution']);
 		const c = line(r, 'comparison');
@@ -130,7 +130,7 @@ describe('R2 — forme non optimale', () => {
 	});
 
 	it('mauvaise forme (valeur juste) : `=`, jamais `≠`', () => {
-		const r = buildExpectedResult(equalsInstance, answer(['4+4']));
+		const r = buildSimpleCorrection(equalsInstance, answer(['4+4']));
 		expect(r.status).toBe('bad_form');
 		expect(line(r, 'comparison').relation).toBe('=');
 		expect(line(r, 'comparison').answer.status).toBe('incorrect');
@@ -142,7 +142,7 @@ describe('R2 — forme non optimale', () => {
 describe('R3 — énoncé rempli puis « Ta réponse »', () => {
 	it('`?+5=10` : solutions dans l’énoncé, cases de l’élève avec leur statut', () => {
 		const inst = generate(template('$?+5=10$', [{ expectedAnswer: '5' }]));
-		const r = buildExpectedResult(inst, answer(['4']));
+		const r = buildSimpleCorrection(inst, answer(['4']));
 		expect(kinds(r)).toEqual(['filled-statement', 'your-answer']);
 		const filled = line(r, 'filled-statement');
 		expect(witness(filled.markdown, filled.fills)).toBe('$[5|solution] + 5 = 10$');
@@ -153,7 +153,7 @@ describe('R3 — énoncé rempli puis « Ta réponse »', () => {
 
 	it('tout juste : l’énoncé rempli par les réponses de l’élève, sans « Ta réponse »', () => {
 		const inst = generate(template('$?+5=10$', [{ expectedAnswer: '5' }]));
-		const r = buildExpectedResult(inst, answer(['5']));
+		const r = buildSimpleCorrection(inst, answer(['5']));
 		expect(kinds(r)).toEqual(['filled-statement']);
 		const filled = line(r, 'filled-statement');
 		expect(witness(filled.markdown, filled.fills)).toBe('$[5|correct] + 5 = 10$');
@@ -162,7 +162,7 @@ describe('R3 — énoncé rempli puis « Ta réponse »', () => {
 	it('`?<c<?` (modèle réel, convention expression à trous) : pas de « = » ajouté', () => {
 		const inst = generate(REAL_TEMPLATES.multiBlank, 2);
 		const [a, b] = inst.blanks!.map((x) => x.expectedAnswer);
-		const r = buildExpectedResult(inst, answer([a, '9']));
+		const r = buildSimpleCorrection(inst, answer([a, '9']));
 		const filled = line(r, 'filled-statement');
 		const text = witness(filled.markdown, filled.fills);
 		expect(text).toContain(`[${a}|solution] < `);
@@ -182,7 +182,7 @@ describe('R3 — énoncé rempli puis « Ta réponse »', () => {
 				[{ name: 'expression', expression: '3500' }]
 			)
 		);
-		const r = buildExpectedResult(inst, answer(['3.5', '2']));
+		const r = buildSimpleCorrection(inst, answer(['3.5', '2']));
 		expect(kinds(r)).toEqual(['filled-statement', 'your-answer']);
 		const filled = line(r, 'filled-statement');
 		expect(witness(filled.markdown, filled.fills)).toBe(
@@ -196,7 +196,7 @@ describe('R3 — énoncé rempli puis « Ta réponse »', () => {
 				{ expectedAnswer: 'équilatéral' }
 			])
 		);
-		const r = buildExpectedResult(inst, answer(['isocèle']));
+		const r = buildSimpleCorrection(inst, answer(['isocèle']));
 		const filled = line(r, 'filled-statement');
 		expect(filled.fills).toEqual([
 			{ index: 0, context: 'text', value: 'équilatéral', status: 'solution' }
@@ -216,7 +216,7 @@ describe('R3 — énoncé rempli puis « Ta réponse »', () => {
 		const inst = generate(
 			template('Le nombre $?$ est [_].', [{ expectedAnswer: '4' }, { expectedAnswer: 'pair' }])
 		);
-		const r = buildExpectedResult(inst, answer(['4', 'impair']));
+		const r = buildSimpleCorrection(inst, answer(['4', 'impair']));
 		const filled = line(r, 'filled-statement');
 		expect(witness(filled.markdown, filled.fills)).toBe(
 			'Le nombre $[4|solution]$ est [pair|solution].'
@@ -231,7 +231,7 @@ describe('R3 — énoncé rempli puis « Ta réponse »', () => {
 		const inst = generate(
 			template('Le nombre $?$ est [_].', [{ expectedAnswer: '4' }, { expectedAnswer: 'pair' }])
 		);
-		const r = buildExpectedResult(inst, answer(['4', '']));
+		const r = buildSimpleCorrection(inst, answer(['4', '']));
 		expect(line(r, 'your-answer').fills.map((f) => f.status)).toEqual(['correct', 'empty']);
 	});
 });
@@ -239,14 +239,14 @@ describe('R3 — énoncé rempli puis « Ta réponse »', () => {
 describe('R4 — relation autre que `=`', () => {
 	it('`3 < ?` faux : présentation R3, jamais de « ≠ »', () => {
 		const inst = generate(template('$3<?$', [{ expectedAnswer: '4' }]));
-		const r = buildExpectedResult(inst, answer(['2']));
+		const r = buildSimpleCorrection(inst, answer(['2']));
 		expect(kinds(r)).toEqual(['filled-statement', 'your-answer']);
 		expect(noNotEqual(r)).toBe(true);
 	});
 
 	it('case qui n’est pas tout le membre de droite (`3+5=?+1`) : R3', () => {
 		const inst = generate(template('$3+5=?+1$', [{ expectedAnswer: '7' }]));
-		const r = buildExpectedResult(inst, answer(['6']));
+		const r = buildSimpleCorrection(inst, answer(['6']));
 		expect(kinds(r)).toEqual(['filled-statement', 'your-answer']);
 	});
 });
@@ -255,7 +255,7 @@ describe('R6 — réponse de l’élève en LaTeX, intacte', () => {
 	it('unité `km.h^{-1}` : LaTeX MathLive conservé tel quel', () => {
 		const inst = generate(REAL_TEMPLATES.unit, 2);
 		const typed = '3\\operatorname{km}\\cdot\\operatorname{h}^{-1}';
-		const r = buildExpectedResult(inst, answer([typed]));
+		const r = buildSimpleCorrection(inst, answer([typed]));
 		const mine = line(r, 'your-answer');
 		expect(mine.fills[0]).toEqual({ index: 0, context: 'math', value: typed, status: 'incorrect' });
 		expect(line(r, 'filled-statement').fills[0].value).toBe(inst.blanks![0].expectedAnswerLatex);
@@ -266,7 +266,7 @@ describe('R6 — réponse de l’élève en LaTeX, intacte', () => {
 			template('$S=?$', [{ expectedAnswer: ']-\\infty;2]', answerKind: 'intervalles' }])
 		);
 		const typed = '\\left]-\\infty;3\\right]';
-		const r = buildExpectedResult(inst, answer([typed]));
+		const r = buildSimpleCorrection(inst, answer([typed]));
 		const c = line(r, 'comparison');
 		expect(c.answer.value).toBe(typed);
 		expect(c.relation).toBe('≠');
@@ -276,7 +276,7 @@ describe('R6 — réponse de l’élève en LaTeX, intacte', () => {
 		const inst = generate(
 			template('$\\frac{1}{2}=?$', [{ expectedAnswer: '\\frac{1}{2}', acceptDecimal: true }])
 		);
-		const r = buildExpectedResult(inst, answer(['0{,}5']));
+		const r = buildSimpleCorrection(inst, answer(['0{,}5']));
 		expect(r.status).toBe('correct');
 		expect(line(r, 'comparison').answer).toEqual({
 			index: 0,
@@ -301,7 +301,7 @@ describe('R7 — rulesSuffice', () => {
 	);
 
 	it('juste : SA réponse comme solution (pas l’exemple)', () => {
-		const r = buildExpectedResult(generate(rulesTemplate), answer(['4']));
+		const r = buildSimpleCorrection(generate(rulesTemplate), answer(['4']));
 		expect(kinds(r)).toEqual(['filled-statement']);
 		const filled = line(r, 'filled-statement');
 		expect(filled.possible).toBe(false);
@@ -309,7 +309,7 @@ describe('R7 — rulesSuffice', () => {
 	});
 
 	it('faux : « Une réponse possible » (l’exemple), puis sa réponse', () => {
-		const r = buildExpectedResult(generate(rulesTemplate), answer(['5']));
+		const r = buildSimpleCorrection(generate(rulesTemplate), answer(['5']));
 		const filled = line(r, 'filled-statement');
 		expect(filled.possible).toBe(true);
 		expect(filled.fills[0].value).toBe('3');
@@ -318,7 +318,7 @@ describe('R7 — rulesSuffice', () => {
 
 	it('R1 + rulesSuffice faux : solution marquée « possible »', () => {
 		// Témoin sans règle : solution ordinaire
-		expect(line(buildExpectedResult(equalsInstance, answer(['5'])), 'solution').possible).toBe(
+		expect(line(buildSimpleCorrection(equalsInstance, answer(['5'])), 'solution').possible).toBe(
 			false
 		);
 		const ruled = {
@@ -331,7 +331,7 @@ describe('R7 — rulesSuffice', () => {
 				} as InstanceBlank
 			]
 		};
-		const r = buildExpectedResult(ruled, answer(['2']));
+		const r = buildSimpleCorrection(ruled, answer(['2']));
 		expect(line(r, 'solution').possible).toBe(true);
 	});
 });
@@ -343,7 +343,7 @@ describe('R8 — case graphique', () => {
 			statement: 'Place le point.' as ResolvedMarkdown,
 			blanks: [{ expectedAnswer: '2.5', type: 'graphical' } as InstanceBlank]
 		};
-		const r = buildExpectedResult(inst, answer(['3']));
+		const r = buildSimpleCorrection(inst, answer(['3']));
 		const only = line(r, 'expected-only');
 		expect(only).toMatchObject({ index: 0, context: 'math', value: '2.5', studentAnswer: '3' });
 		expect(kinds(r)).not.toContain('comparison');
@@ -354,7 +354,7 @@ describe('R9 — sans réponse d’élève', () => {
 	// Lot 3 (flash-cards) : un calcul R1 montre sa solution encadrée, comme la
 	// ligne de solution d'une réponse vide — plus l'énoncé à case remplie
 	it('convention expression : solution `lhs = solution`, seule', () => {
-		const r = buildExpectedResult(expressionInstance);
+		const r = buildSimpleCorrection(expressionInstance);
 		expect(r.status).toBeNull();
 		expect(kinds(r)).toEqual(['solution']);
 		expect(line(r, 'solution')).toEqual({
@@ -366,14 +366,14 @@ describe('R9 — sans réponse d’élève', () => {
 	});
 
 	it('`$3+5=?$` : solution `3 + 5 = 8`', () => {
-		const r = buildExpectedResult(equalsInstance);
+		const r = buildSimpleCorrection(equalsInstance);
 		expect(kinds(r)).toEqual(['solution']);
 		expect(line(r, 'solution')).toMatchObject({ lhs: '3 + 5', latex: '8' });
 	});
 
 	it('trou au milieu (pas R1) : énoncé rempli', () => {
 		const inst = generate(template('$?+5=10$', [{ expectedAnswer: '5' }]));
-		const r = buildExpectedResult(inst);
+		const r = buildSimpleCorrection(inst);
 		const filled = line(r, 'filled-statement');
 		expect(witness(filled.markdown, filled.fills)).toBe('$[5|solution] + 5 = 10$');
 	});
@@ -385,19 +385,19 @@ describe('R10 — jamais d’exception', () => {
 			...equalsInstance,
 			blanks: [...equalsInstance.blanks!, { expectedAnswer: '42', type: 'math' } as InstanceBlank]
 		};
-		const r = buildExpectedResult(inst);
+		const r = buildSimpleCorrection(inst);
 		expect(line(r, 'expected-only')).toMatchObject({ index: 1, value: '42' });
 	});
 
 	it('instance mal formée : rend un résultat, ne lève pas', () => {
 		const broken = { statement: undefined, blanks: [null] } as unknown as QuestionInstance;
-		expect(() => buildExpectedResult(broken, answer(['1']))).not.toThrow();
-		expect(() => buildExpectedResult({} as QuestionInstance)).not.toThrow();
+		expect(() => buildSimpleCorrection(broken, answer(['1']))).not.toThrow();
+		expect(() => buildSimpleCorrection({} as QuestionInstance)).not.toThrow();
 	});
 
 	it('carte de cours : aucune ligne', () => {
 		const inst = generate(REAL_TEMPLATES.courseCard, 1);
-		expect(buildExpectedResult(inst).lines).toEqual([]);
+		expect(buildSimpleCorrection(inst).lines).toEqual([]);
 	});
 });
 
@@ -412,7 +412,7 @@ describe('fillMarkdown', () => {
 describe('Revue PR #643 — sécurité : la réponse de l’élève est neutralisée DANS la structure', () => {
 	it('formule : `\\href`, `\\htmlClass`, `$` retirés de la comparaison R1', () => {
 		const hostile = '\\href{javascript:alert(1)}{9}\\htmlClass{x}{1}$ [a](b) $';
-		const r = buildExpectedResult(equalsInstance, answer([hostile]));
+		const r = buildSimpleCorrection(equalsInstance, answer([hostile]));
 		const value = line(r, 'comparison').answer.value ?? '';
 		expect(value).not.toMatch(/\\(?:href|htmlClass)(?![a-zA-Z])/);
 		expect(value).not.toContain('$');
@@ -424,7 +424,7 @@ describe('Revue PR #643 — sécurité : la réponse de l’élève est neutrali
 				{ expectedAnswer: 'équilatéral' }
 			])
 		);
-		const r = buildExpectedResult(inst, answer(['[clic](https://evil.example) $x$']));
+		const r = buildSimpleCorrection(inst, answer(['[clic](https://evil.example) $x$']));
 		const value = line(r, 'your-answer').fills[0].value ?? '';
 		expect(value).not.toMatch(/[[\]()$]/);
 	});
@@ -435,7 +435,7 @@ describe('Revue PR #643 — sécurité : la réponse de l’élève est neutrali
 			statement: 'Place le point.' as ResolvedMarkdown,
 			blanks: [{ expectedAnswer: '2.5', type: 'graphical' } as InstanceBlank]
 		};
-		const r = buildExpectedResult(inst, answer(['\\href{javascript:x}{3}']));
+		const r = buildSimpleCorrection(inst, answer(['\\href{javascript:x}{3}']));
 		expect(line(r, 'expected-only').studentAnswer).not.toContain('\\href');
 	});
 });
@@ -448,7 +448,7 @@ describe('V280 — réponse d’une opération posée : en formule, pas en texte
 	});
 
 	it('résultat décimal : LaTeX de l’élève marqué « math »', () => {
-		const r = buildExpectedResult(
+		const r = buildSimpleCorrection(
 			operationInstance('215,4 + 9,01', '224,41'),
 			answer(['224{,}41'])
 		);
@@ -459,7 +459,7 @@ describe('V280 — réponse d’une opération posée : en formule, pas en texte
 	});
 
 	it('nombre mal placé (outil 119) : la remarque en \\text, marquée « math »', () => {
-		const r = buildExpectedResult(operationInstance('1245 + 87', '1332'), answer(['1332@0;-2']));
+		const r = buildSimpleCorrection(operationInstance('1245 + 87', '1332'), answer(['1332@0;-2']));
 		const only = line(r, 'expected-only');
 		expect(only.studentContext).toBe('math');
 		expect(only.studentAnswer).toContain('\\text{(nombre mal placé)}');
@@ -471,7 +471,7 @@ describe('V280 — réponse d’une opération posée : en formule, pas en texte
 			statement: 'Place le point.' as ResolvedMarkdown,
 			blanks: [{ expectedAnswer: '2.5', type: 'graphical' } as InstanceBlank]
 		};
-		expect(line(buildExpectedResult(inst, answer(['3'])), 'expected-only').studentContext).toBe(
+		expect(line(buildSimpleCorrection(inst, answer(['3'])), 'expected-only').studentContext).toBe(
 			'text'
 		);
 	});
@@ -480,7 +480,7 @@ describe('V280 — réponse d’une opération posée : en formule, pas en texte
 describe('Revue PR #643 — R1 seulement sans autre relation', () => {
 	const r1 = (statement: string, expected = '3') =>
 		kinds(
-			buildExpectedResult(
+			buildSimpleCorrection(
 				generate(template(statement, [{ expectedAnswer: expected }])),
 				answer(['999'])
 			)
@@ -521,7 +521,7 @@ describe('Revue PR #643 — mineurs', () => {
 		const inst = generate(
 			template('Le nombre $?$ est [_].', [{ expectedAnswer: '4' }, { expectedAnswer: 'pair' }])
 		);
-		const r = buildExpectedResult(inst, answer(['4', '']));
+		const r = buildSimpleCorrection(inst, answer(['4', '']));
 		expect(line(r, 'your-answer').fills[1]).toEqual({
 			index: 1,
 			context: 'text',
@@ -532,7 +532,7 @@ describe('Revue PR #643 — mineurs', () => {
 
 	it('« x = » recopié : la réponse affichée est `5`, pas `x=5`', () => {
 		const inst = generate(template('$x=?$', [{ expectedAnswer: '5' }]));
-		const r = buildExpectedResult(inst, answer(['x=5']));
+		const r = buildSimpleCorrection(inst, answer(['x=5']));
 		expect(line(r, 'comparison').answer.value).toBe('5');
 	});
 
@@ -562,9 +562,9 @@ describe('Revue PR #643 — mineurs', () => {
 			],
 			blanks: [{ expectedAnswer: '1001', type: 'math', expressionName: 'expression' }]
 		};
-		const r = buildExpectedResult(inst, answer(['9']));
+		const r = buildSimpleCorrection(inst, answer(['9']));
 		expect(line(r, 'comparison').lhs).toBe('1{}000 + 1');
-		const r9 = buildExpectedResult(inst);
+		const r9 = buildSimpleCorrection(inst);
 		// R9 d'un calcul R1 : la solution, avec le même membre gauche affiché
 		expect(line(r9, 'solution').lhs).toBe('1{}000 + 1');
 	});

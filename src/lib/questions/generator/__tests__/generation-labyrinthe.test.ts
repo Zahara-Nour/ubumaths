@@ -14,7 +14,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult, EMPTY_PATH_TEXT } from '../../expected-result';
+import { buildSimpleCorrection, EMPTY_PATH_TEXT } from '../../simple-correction';
 import { toPublicQuestion } from '../../public-question';
 import { findUnmaskedAnswers } from '../../masked-statement';
 import { parseLabyrintheContent } from '#lib/ubumark/parser/labyrinthe-parser.ts';
@@ -164,12 +164,12 @@ describe('labyrinthe à parcourir : la case et sa réponse', () => {
 
 	it('copie corrigée : une ligne pour le bloc ; sans chemin, « aucun chemin »', () => {
 		const instance = generate(template({ statement: ENONCE }));
-		const builds = buildExpectedResult(instance, { values: ['1,1'] }).lines.filter(
+		const builds = buildSimpleCorrection(instance, { values: ['1,1'] }).lines.filter(
 			(l) => l.kind === 'build'
 		);
 		expect(builds).toHaveLength(1);
 		expect(builds[0]).toMatchObject({ kind: 'build', buildKind: 'labyrinthe' });
-		const { lines } = buildExpectedResult(instance, { values: [''] });
+		const { lines } = buildSimpleCorrection(instance, { values: [''] });
 		expect(JSON.stringify(lines)).toContain(EMPTY_PATH_TEXT);
 	});
 });

@@ -15,8 +15,12 @@ import {
 	expectedOnlyMarkdown,
 	filledMarkdown,
 	solutionMarkdown
-} from '../expected-result-markdown';
-import { buildExpectedResult, type ExpectedFill, type ExpectedLine } from '../expected-result';
+} from '../simple-correction-markdown';
+import {
+	buildSimpleCorrection,
+	type ExpectedFill,
+	type SimpleCorrectionLine
+} from '../simple-correction';
 import { generateInstance } from '../generator/instance-generator';
 import type { QuestionInstance, QuestionTemplate } from '../types';
 
@@ -39,7 +43,7 @@ const HOSTILE = '[clic](https://evil.example)';
 /** Le markdown privé de ses formules : ce que l'analyseur lirait comme texte */
 const outsideMath = (markdown: string) => markdown.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, ' ');
 
-function markdownOf(line: ExpectedLine, hasComparison = false): string {
+function markdownOf(line: SimpleCorrectionLine, hasComparison = false): string {
 	switch (line.kind) {
 		case 'comparison':
 			return comparisonMarkdown(line.lhs, line.relation, line.answer);
@@ -67,7 +71,7 @@ describe('sécurité : une valeur math reste dans une formule', () => {
 	])('%s : la charge n’apparaît jamais hors formule', (_name, statement, blanks) => {
 		const instance = generate(statement, blanks);
 		const values = (instance.blanks ?? []).map(() => HOSTILE);
-		const result = buildExpectedResult(instance, { values, latex: values });
+		const result = buildSimpleCorrection(instance, { values, latex: values });
 		const hasComparison = result.lines.some((l) => l.kind === 'comparison');
 		const all = result.lines.map((l) => markdownOf(l, hasComparison)).join('\n');
 		expect(all).toContain('evil');

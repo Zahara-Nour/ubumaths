@@ -8,7 +8,11 @@
  * ligne « Réponse attendue » par case.
  */
 import { describe, it, expect } from 'vitest';
-import { buildExpectedResult, showsInstructionOnly, type ExpectedLine } from '../expected-result';
+import {
+	buildSimpleCorrection,
+	showsInstructionOnly,
+	type SimpleCorrectionLine
+} from '../simple-correction';
 import { instructionOf } from '../correction-card-verdict';
 import { generateInstance } from '../generator/instance-generator';
 import type { QuestionInstance, QuestionTemplate } from '../types';
@@ -47,9 +51,9 @@ function instance(statement: string, blanks?: { expectedAnswer: string }[]): Que
 	return result.instance;
 }
 
-type SignTableLine = Extract<ExpectedLine, { kind: 'sign-table' }>;
+type SignTableLine = Extract<SimpleCorrectionLine, { kind: 'sign-table' }>;
 
-function signTable(lines: readonly ExpectedLine[]): SignTableLine {
+function signTable(lines: readonly SimpleCorrectionLine[]): SignTableLine {
 	const found = lines.filter((l): l is SignTableLine => l.kind === 'sign-table');
 	expect(found).toHaveLength(1);
 	return found[0];
@@ -57,7 +61,7 @@ function signTable(lines: readonly ExpectedLine[]): SignTableLine {
 
 describe('résultat attendu : tableau de signes à compléter', () => {
 	it('sans réponse (R9) : le tableau, cellules remplies des solutions, aucune ligne par case', () => {
-		const { lines } = buildExpectedResult(instance(SEUL));
+		const { lines } = buildSimpleCorrection(instance(SEUL));
 		expect(lines.map((l) => l.kind)).toEqual(['sign-table']);
 		const line = signTable(lines);
 		expect(line).toMatchObject({ index: 0, status: 'solution' });
@@ -74,14 +78,14 @@ describe('résultat attendu : tableau de signes à compléter', () => {
 
 	it('consigne seule au-dessus : la phrase, sans le tableau (il est dans la ligne)', () => {
 		const inst = instance(SEUL);
-		expect(showsInstructionOnly(buildExpectedResult(inst).lines)).toBe(true);
+		expect(showsInstructionOnly(buildSimpleCorrection(inst).lines)).toBe(true);
 		const instruction = instructionOf(String(inst.statement));
 		expect(instruction).toMatch(/^Complète le tableau de signes de \$.+\$\.$/);
 		expect(instruction).not.toContain('variation');
 	});
 
 	it('tout juste : chaque cellule juste, le tableau juste', () => {
-		const { status, lines } = buildExpectedResult(instance(SEUL), { values: JUSTE });
+		const { status, lines } = buildSimpleCorrection(instance(SEUL), { values: JUSTE });
 		expect(status).toBe('correct');
 		expect(lines.map((l) => l.kind)).toEqual(['sign-table']);
 		const line = signTable(lines);
@@ -95,7 +99,7 @@ describe('résultat attendu : tableau de signes à compléter', () => {
 	});
 
 	it('un signe faux : la cellule fausse, sa bonne valeur gardée, le tableau faux', () => {
-		const { status, lines } = buildExpectedResult(instance(SEUL), {
+		const { status, lines } = buildSimpleCorrection(instance(SEUL), {
 			values: ['-3', '-', 'z', '+']
 		});
 		expect(status).toBe('incorrect');
@@ -112,18 +116,18 @@ describe('résultat attendu : tableau de signes à compléter', () => {
 	});
 
 	it('« 0 » pour la marque zéro et « − » pour moins : ramenés au jeton', () => {
-		const { lines } = buildExpectedResult(instance(SEUL), { values: ['-3', '+', '0', '+'] });
+		const { lines } = buildSimpleCorrection(instance(SEUL), { values: ['-3', '+', '0', '+'] });
 		expect(signTable(lines).cells[2]).toMatchObject({ student: 'z', status: 'correct' });
-		const minus = buildExpectedResult(instance(SEUL), { values: ['-3', '−', 'z', '+'] });
+		const minus = buildSimpleCorrection(instance(SEUL), { values: ['-3', '−', 'z', '+'] });
 		expect(signTable(minus.lines).cells[1]).toMatchObject({ student: '-', status: 'incorrect' });
 	});
 
 	it('une cellule vide : statut vide, sans réponse ; tout vide : « rien rempli »', () => {
-		const partial = buildExpectedResult(instance(SEUL), { values: ['-3', '', 'z', '+'] });
+		const partial = buildSimpleCorrection(instance(SEUL), { values: ['-3', '', 'z', '+'] });
 		expect(signTable(partial.lines).cells[1]).toMatchObject({ student: null, status: 'empty' });
 		expect(partial.lines.some((l) => l.kind === 'empty')).toBe(false);
 
-		const none = buildExpectedResult(instance(SEUL), { values: ['', '', '', ''] });
+		const none = buildSimpleCorrection(instance(SEUL), { values: ['', '', '', ''] });
 		expect(none.lines.map((l) => l.kind)).toEqual(['sign-table', 'empty']);
 		// Comme une case à construire vide : le tableau juste, sans verdict « faux »
 		expect(signTable(none.lines).status).toBe('solution');
@@ -131,7 +135,7 @@ describe('résultat attendu : tableau de signes à compléter', () => {
 	});
 
 	it('réponse d’élève inattendue dans une case signe : texte échappé, jamais du markdown', () => {
-		const { lines } = buildExpectedResult(instance(SEUL), {
+		const { lines } = buildSimpleCorrection(instance(SEUL), {
 			values: ['-3', '<b>x</b>', 'z', '+']
 		});
 		const cell = signTable(lines).cells[1];
@@ -140,7 +144,7 @@ describe('résultat attendu : tableau de signes à compléter', () => {
 	});
 
 	it('valeur de x juste en valeur, forme à améliorer : le tableau aussi', () => {
-		const { lines } = buildExpectedResult(instance(SEUL), {
+		const { lines } = buildSimpleCorrection(instance(SEUL), {
 			values: ['-\\frac{6}{2}', '+', 'z', '+']
 		});
 		const line = signTable(lines);
@@ -156,7 +160,7 @@ describe('résultat attendu : tableau de signes à compléter', () => {
 	it('avec une autre case dans l’énoncé : énoncé rempli SANS le tableau, puis le tableau', () => {
 		const statement = ['Résous $(x+3)(x-2) = 0$ : $x_1 = ?$.', '', ...TABLEAU].join('\n');
 		const inst = instance(statement, [{ expectedAnswer: '-3' }]);
-		const { lines } = buildExpectedResult(inst, { values: ['-3', '-3', '+', 'z', '+'] });
+		const { lines } = buildSimpleCorrection(inst, { values: ['-3', '-3', '+', 'z', '+'] });
 		expect(lines.map((l) => l.kind)).toEqual(['filled-statement', 'sign-table']);
 		const filled = lines[0];
 		if (filled.kind !== 'filled-statement') return;
@@ -176,7 +180,7 @@ describe('résultat attendu : tableau de signes à compléter', () => {
 				.replace('-3,2', '??1,2')
 				.replaceAll(': ?+', ': ?') as ResolvedMarkdown
 		};
-		const line = signTable(buildExpectedResult(masked).lines);
+		const line = signTable(buildSimpleCorrection(masked).lines);
 		expect(line.cells.map((c) => c.expected)).toEqual(JUSTE);
 	});
 
@@ -189,7 +193,7 @@ describe('résultat attendu : tableau de signes à compléter', () => {
 			'En déduire le nombre de solutions de $(x+3)(x-2) = 0$ : $?$'
 		].join('\n');
 		const inst = instance(statement, [{ expectedAnswer: '2' }]);
-		const result = buildExpectedResult(inst, { values: ['-3', '+', 'z', '+', '3'] });
+		const result = buildSimpleCorrection(inst, { values: ['-3', '+', 'z', '+', '3'] });
 		expect(result.lines.map((l) => l.kind)).toEqual([
 			'filled-statement',
 			'sign-table',
@@ -204,7 +208,7 @@ describe('résultat attendu : tableau de signes à compléter', () => {
 		expect(after.fills.map((f) => f.index)).toEqual([4]);
 		expect(signTable(result.lines).cells.map((c) => c.index)).toEqual([0, 1, 2, 3]);
 		// Sans réponse (R9) : le même ordre
-		expect(buildExpectedResult(inst).lines.map((l) => l.kind)).toEqual([
+		expect(buildSimpleCorrection(inst).lines.map((l) => l.kind)).toEqual([
 			'filled-statement',
 			'sign-table',
 			'filled-statement'
@@ -214,7 +218,7 @@ describe('résultat attendu : tableau de signes à compléter', () => {
 	it('deux tableaux et une case entre eux : chacun à sa place, ses cases à lui', () => {
 		const statement = [...TABLEAU, '', 'Combien de racines ? $?$', '', ...TABLEAU].join('\n');
 		const inst = instance(statement, [{ expectedAnswer: '2' }]);
-		const { lines } = buildExpectedResult(inst, {
+		const { lines } = buildSimpleCorrection(inst, {
 			values: ['-3', '+', 'z', '+', '2', '-3', '+', 'z', '-']
 		});
 		// La case du milieu est juste : son morceau seul, sans « Ta réponse »

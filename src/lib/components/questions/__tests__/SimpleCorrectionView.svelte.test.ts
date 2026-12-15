@@ -1,16 +1,16 @@
 /**
- * ExpectedResultView — décor écran du résultat attendu (lot 2, R13)
+ * SimpleCorrectionView — décor écran du résultat attendu (lot 2, R13)
  * ================================================================
  *
- * Chaque ligne de `buildExpectedResult` est rendue avec son texte, son état
+ * Chaque ligne de `buildSimpleCorrection` est rendue avec son texte, son état
  * (`data-status`) et un libellé accessible : le statut n'est jamais porté par
  * la couleur seule. Exigence de sécurité (audit PR #643) : une valeur math est
  * rendue COMME FORMULE, jamais en markdown (aucun lien fabricable).
  */
 import { describe, it, expect } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import ExpectedResultView from '../ExpectedResultView.svelte';
-import { buildExpectedResult, type ExpectedResult } from '#lib/questions/expected-result.ts';
+import SimpleCorrectionView from '../SimpleCorrectionView.svelte';
+import { buildSimpleCorrection, type SimpleCorrection } from '#lib/questions/simple-correction.ts';
 import type { QuestionInstance } from '#lib/questions/types.ts';
 import type { ResolvedMarkdown } from '#lib/ubumark/index.ts';
 
@@ -35,9 +35,9 @@ const twoBlanks = instance('$\\placeholder[0]{}+5=10$ et $2+\\placeholder[1]{}=3
 ]);
 const answer = (values: string[]) => ({ values, latex: values });
 
-async function show(result: ExpectedResult) {
+async function show(result: SimpleCorrection) {
 	const main = document.body.appendChild(document.createElement('main'));
-	return await render(ExpectedResultView, { target: main, props: { result } });
+	return await render(SimpleCorrectionView, { target: main, props: { result } });
 }
 
 const text = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
@@ -48,7 +48,7 @@ const formulas = (root: HTMLElement) =>
 // Tests
 describe('R1 — comparaison', () => {
 	it('juste : `3+5 = 8` encadré vert, libellé « juste »', async () => {
-		const { container } = await show(buildExpectedResult(equals, answer(['8'])));
+		const { container } = await show(buildSimpleCorrection(equals, answer(['8'])));
 		const line = container.querySelector('[data-kind="comparison"]');
 		expect(line?.getAttribute('data-status')).toBe('correct');
 		expect(text(line)).toContain('juste');
@@ -60,7 +60,7 @@ describe('R1 — comparaison', () => {
 	});
 
 	it('faux : `≠` rouge, libellé « faux », puis `= 8` encadré', async () => {
-		const { container } = await show(buildExpectedResult(equals, answer(['9'])));
+		const { container } = await show(buildSimpleCorrection(equals, answer(['9'])));
 		const line = container.querySelector('[data-kind="comparison"]');
 		expect(line?.getAttribute('data-status')).toBe('incorrect');
 		expect(text(line)).toContain('faux');
@@ -77,7 +77,7 @@ describe('R1 — comparaison', () => {
 	});
 
 	it('vide : la solution puis « Tu n’as rien répondu. »', async () => {
-		const { container } = await show(buildExpectedResult(equals, answer([''])));
+		const { container } = await show(buildSimpleCorrection(equals, answer([''])));
 		expect(container.querySelector('[data-kind="solution"]')).not.toBeNull();
 		expect(text(container.querySelector('[data-kind="empty"]'))).toBe("Tu n'as rien répondu.");
 	});
@@ -91,14 +91,14 @@ describe('R1 aligné — formule longue (téléphone, tuile)', () => {
 		);
 		const main = document.body.appendChild(document.createElement('main'));
 		main.style.width = '200px';
-		const { container } = await render(ExpectedResultView, {
+		const { container } = await render(SimpleCorrectionView, {
 			target: main,
-			props: { result: buildExpectedResult(long, answer(['209'])) }
+			props: { result: buildSimpleCorrection(long, answer(['209'])) }
 		});
 		const block = container.querySelector<HTMLElement>('[data-aligned]')!;
 		await expect.poll(() => block.scrollWidth).toBeGreaterThan(block.clientWidth);
 		expect(getComputedStyle(block).overflowX).toBe('auto');
-		const view = container.querySelector<HTMLElement>('[data-testid="expected-result"]')!;
+		const view = container.querySelector<HTMLElement>('[data-testid="simple-correction"]')!;
 		expect(view.scrollWidth).toBeLessThanOrEqual(view.clientWidth + 1);
 		main.remove();
 	});
@@ -106,7 +106,7 @@ describe('R1 aligné — formule longue (téléphone, tuile)', () => {
 
 describe('R2 — forme non optimale', () => {
 	it('réponse ambre, libellé « forme à améliorer », remarque, solution', async () => {
-		const { container } = await show(buildExpectedResult(equals, answer(['08'])));
+		const { container } = await show(buildSimpleCorrection(equals, answer(['08'])));
 		const line = container.querySelector('[data-kind="comparison"]');
 		expect(line?.getAttribute('data-status')).toBe('unoptimal');
 		expect(text(line)).toContain('forme à améliorer');
@@ -126,7 +126,7 @@ describe('R2 — forme non optimale', () => {
 
 describe('R3 — énoncé rempli, « Ta réponse »', () => {
 	it('solutions en vert dans les trous, puis chaque case de l’élève avec son statut', async () => {
-		const { container } = await show(buildExpectedResult(twoBlanks, answer(['5', '2'])));
+		const { container } = await show(buildSimpleCorrection(twoBlanks, answer(['5', '2'])));
 		const filled = container.querySelector('[data-kind="filled-statement"]') as HTMLElement;
 		expect(formulas(filled)).toContain('\\textcolor{var(--expected-correct)}{5}');
 		expect(formulas(filled)).toContain('\\textcolor{var(--expected-correct)}{1}');
@@ -141,7 +141,7 @@ describe('R3 — énoncé rempli, « Ta réponse »', () => {
 
 describe('R7 — « Une réponse possible »', () => {
 	it('énoncé rempli précédé de « Une réponse possible : »', async () => {
-		const result: ExpectedResult = {
+		const result: SimpleCorrection = {
 			status: 'incorrect',
 			lines: [
 				{
@@ -159,7 +159,7 @@ describe('R7 — « Une réponse possible »', () => {
 
 describe('attendu seul (R8, R10)', () => {
 	it('réponse attendue en formule, réponse de l’élève en texte avec son statut', async () => {
-		const result: ExpectedResult = {
+		const result: SimpleCorrection = {
 			status: 'incorrect',
 			lines: [
 				{
@@ -188,7 +188,7 @@ describe('V280 — réponse de l’élève en formule (opération posée)', () =
 		copy.querySelectorAll('math-span, math-field').forEach((m) => m.remove());
 		return text(copy);
 	};
-	const only = (studentAnswer: string, studentContext: 'math' | 'text'): ExpectedResult => ({
+	const only = (studentAnswer: string, studentContext: 'math' | 'text'): SimpleCorrection => ({
 		status: 'incorrect',
 		lines: [
 			{
@@ -227,7 +227,7 @@ describe('V280 — réponse de l’élève en formule (opération posée)', () =
 			{ expectedAnswer: '224,41', type: 'math', operation: true }
 		]);
 		const hostile = '[clic](https://evil.example) $x$ \\href{javascript:x}{1}@0;-2';
-		const { container } = await show(buildExpectedResult(operation, answer([hostile])));
+		const { container } = await show(buildSimpleCorrection(operation, answer([hostile])));
 		const line = container.querySelector('[data-kind="expected-only"]') as HTMLElement;
 		expect(container.querySelector('a')).toBeNull();
 		expect(container.innerHTML).not.toContain('href=');
@@ -250,7 +250,7 @@ describe('sécurité — une valeur math est rendue comme formule', () => {
 		['R1', equals, [HOSTILE]],
 		['R3', twoBlanks, [HOSTILE, HOSTILE]]
 	])('%s : aucun lien, la charge est DANS une formule', async (_n, inst, values) => {
-		const { container } = await show(buildExpectedResult(inst, answer(values)));
+		const { container } = await show(buildSimpleCorrection(inst, answer(values)));
 		expect(container.querySelector('a')).toBeNull();
 		expect(container.innerHTML).not.toMatch(/<a[\s>]/);
 		expect(container.innerHTML).not.toContain('href');
@@ -259,7 +259,7 @@ describe('sécurité — une valeur math est rendue comme formule', () => {
 	});
 
 	it('R1 : `&` et `\\\\` de l’élève ne cassent pas l’alignement (deux `&` seulement)', async () => {
-		const { container } = await show(buildExpectedResult(equals, answer(['9 & 1 \\\\ 2'])));
+		const { container } = await show(buildSimpleCorrection(equals, answer(['9 & 1 \\\\ 2'])));
 		const latex = formulas(container.querySelector('[data-kind="comparison"]') as HTMLElement);
 		expect(latex.match(/\\begin\{aligned\}/g)).toHaveLength(1);
 		// `&` non échappés : ceux du décor seulement ; un seul saut de ligne
@@ -270,7 +270,7 @@ describe('sécurité — une valeur math est rendue comme formule', () => {
 
 	it('case texte hostile : aucun lien non plus', async () => {
 		const inst = instance('Le mot {{blank:0}}.', [{ expectedAnswer: 'chat', type: 'text' }]);
-		const { container } = await show(buildExpectedResult(inst, answer([HOSTILE])));
+		const { container } = await show(buildSimpleCorrection(inst, answer([HOSTILE])));
 		expect(container.querySelector('a')).toBeNull();
 		expect(container.innerHTML).not.toContain('href');
 	});

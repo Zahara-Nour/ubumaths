@@ -9,7 +9,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { buildExpectedResult, type ExpectedResult } from '../expected-result';
+import { buildSimpleCorrection, type SimpleCorrection } from '../simple-correction';
 import { generateInstance } from '../generator/instance-generator';
 import { runTestSpec } from '../test-spec-runner';
 import { checkTemplate } from '../review/check-template';
@@ -44,7 +44,7 @@ function generate(t: QuestionTemplate, seed = 1): QuestionInstance {
 }
 
 const answer = (values: string[]) => ({ values, latex: values });
-const remarks = (r: ExpectedResult) =>
+const remarks = (r: SimpleCorrection) =>
 	r.lines.flatMap((l) => (l.kind === 'remark' ? [l.text] : []));
 
 /** « 7 + 4 », erreur prévue « 3 » */
@@ -54,19 +54,19 @@ const ADDITION = template('$7+4=?$', [
 
 describe('erreur prévue : message à l’élève', () => {
 	it('nominal : la réponse prévue reçoit son message, la note ne change pas', () => {
-		const r = buildExpectedResult(generate(ADDITION), answer(['3']));
+		const r = buildSimpleCorrection(generate(ADDITION), answer(['3']));
 		expect(r.status).toBe('incorrect');
 		expect(remarks(r)).toEqual([SOUSTRAIT]);
 	});
 
 	it('une autre réponse fausse ne reçoit pas le message', () => {
-		const r = buildExpectedResult(generate(ADDITION), answer(['12']));
+		const r = buildSimpleCorrection(generate(ADDITION), answer(['12']));
 		expect(r.status).toBe('incorrect');
 		expect(remarks(r)).not.toContain(SOUSTRAIT);
 	});
 
 	it('une réponse juste ne reçoit rien', () => {
-		const r = buildExpectedResult(generate(ADDITION), answer(['11']));
+		const r = buildSimpleCorrection(generate(ADDITION), answer(['11']));
 		expect(r.status).toBe('correct');
 		expect(remarks(r)).toEqual([]);
 	});
@@ -78,7 +78,7 @@ describe('erreur prévue : message à l’élève', () => {
 				expectedErrors: [{ answer: '4/3', message: 'Tu as recopié la fraction.' }]
 			}
 		]);
-		const r = buildExpectedResult(generate(t), answer(['\\frac{8}{6}']));
+		const r = buildSimpleCorrection(generate(t), answer(['\\frac{8}{6}']));
 		expect(r.status).toBe('incorrect');
 		expect(remarks(r)).toEqual(['Tu as recopié la fraction.']);
 	});
@@ -90,7 +90,7 @@ describe('erreur prévue : message à l’élève', () => {
 				expectedErrors: [{ answer: '12', message: 'Tu as calculé 17 − 5.' }]
 			}
 		]);
-		const r = buildExpectedResult(generate(t), answer(['12']));
+		const r = buildSimpleCorrection(generate(t), answer(['12']));
 		expect(remarks(r)).toEqual(['Tu as calculé 17 − 5.']);
 	});
 
@@ -115,7 +115,7 @@ describe('erreur prévue : message à l’élève', () => {
 			answer: '3',
 			message: 'Tu as calculé $7 - 4$.'
 		});
-		expect(remarks(buildExpectedResult(instance, answer(['3'])))).toEqual([
+		expect(remarks(buildSimpleCorrection(instance, answer(['3'])))).toEqual([
 			'Tu as calculé $7 - 4$.'
 		]);
 	});
@@ -124,7 +124,7 @@ describe('erreur prévue : message à l’élève', () => {
 		const t = template('$3-3=?$', [
 			{ expectedAnswer: '0', expectedErrors: [{ answer: '-0', message: 'Erreur de signe.' }] }
 		]);
-		const r = buildExpectedResult(generate(t), answer(['0']));
+		const r = buildSimpleCorrection(generate(t), answer(['0']));
 		expect(r.status).toBe('correct');
 		expect(remarks(r)).toEqual([]);
 	});
@@ -139,7 +139,7 @@ describe('erreur prévue : message à l’élève', () => {
 				]
 			}
 		]);
-		expect(remarks(buildExpectedResult(generate(t), answer(['3'])))).toEqual(['Premier.']);
+		expect(remarks(buildSimpleCorrection(generate(t), answer(['3'])))).toEqual(['Premier.']);
 	});
 });
 

@@ -52,7 +52,7 @@ describe('CorrectionCard — recto : résultat attendu et statut global', () => 
 	it('faux : `≠ 150`, `= 160` encadré, « Faux », plus de « Votre réponse » ni `<code>`', async () => {
 		const { container } = await show({ answerResult: result(oneBlank) });
 		const recto = front(container);
-		expect(recto.querySelector('[data-testid="expected-result"]')).not.toBeNull();
+		expect(recto.querySelector('[data-testid="simple-correction"]')).not.toBeNull();
 		expect(formulas(recto)).toContain('\\neq');
 		expect(formulas(recto)).toContain('\\class{cadre-mesure}{\\hspace{6px}160\\hspace{6px}}');
 		expect(recto.querySelector('[data-testid="global-verdict"]')?.textContent).toContain('Faux');

@@ -7,7 +7,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { convertLatexToMarkup } from 'mathlive/ssr';
-import { buildExpectedResult, resolutionStudentLatex } from '../expected-result';
+import { buildSimpleCorrection, resolutionStudentLatex } from '../simple-correction';
 import { formatResolutionAnswer } from '../resolution/resolution-lines';
 import { generateInstance } from '../generator/instance-generator';
 import type { QuestionInstance, QuestionTemplate, TemplateBlank } from '../types';
@@ -130,7 +130,7 @@ describe('corrigé d’une case résolution', () => {
 	it('« Ta réponse » porte les lignes l’une sous l’autre', () => {
 		const instance = generate();
 		const typed = formatResolutionAnswer(['2x=4', 'x=2']);
-		const result = buildExpectedResult(instance, { values: [typed], latex: [typed] });
+		const result = buildSimpleCorrection(instance, { values: [typed], latex: [typed] });
 		const text = JSON.stringify(result.lines);
 		expect(text).toContain(
 			JSON.stringify('\\begin{array}{l}{2x=4}\\\\{x=2}\\end{array}').slice(1, -1)

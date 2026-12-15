@@ -9,7 +9,7 @@
  * erreurs prévues, et un tableau à une seule case cachée peut se poser en QCM.
  */
 import { describe, it, expect } from 'vitest';
-import { buildExpectedResult, type ExpectedLine } from '../expected-result';
+import { buildSimpleCorrection, type SimpleCorrectionLine } from '../simple-correction';
 import { generateInstance } from '../generator/instance-generator';
 import { asChoiceInstance, canBeChoice } from '../choice-from-errors';
 import { maskGestureAnswers, findUnmaskedAnswers } from '../masked-statement';
@@ -79,17 +79,17 @@ function parse(variation: string[]) {
 	return parseVariationTableContent(tableau(variation).slice(1, -1));
 }
 
-type SignTableLine = Extract<ExpectedLine, { kind: 'sign-table' }>;
+type SignTableLine = Extract<SimpleCorrectionLine, { kind: 'sign-table' }>;
 
 function cellsOf(instance: QuestionInstance, values: string[]) {
-	const { lines } = buildExpectedResult(instance, { values, latex: values });
+	const { lines } = buildSimpleCorrection(instance, { values, latex: values });
 	const table = lines.find((l): l is SignTableLine => l.kind === 'sign-table');
 	if (!table) throw new Error('pas de tableau dans le corrigé');
 	return table.cells.map((c) => c.status);
 }
 
 const remarks = (instance: QuestionInstance, values: string[]) =>
-	buildExpectedResult(instance, { values, latex: values }).lines.flatMap((l) =>
+	buildSimpleCorrection(instance, { values, latex: values }).lines.flatMap((l) =>
 		l.kind === 'remark' ? [l.text] : []
 	);
 

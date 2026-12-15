@@ -65,7 +65,7 @@ import {
 	POINT_EXTRA_FEEDBACK,
 	assertPoints,
 	judgePoints,
-	type ExpectedLine,
+	type SimpleCorrectionLine,
 	type ExpectedPoints
 } from './point';
 import { coveringPiece, mergeSegments, tolerance } from './polygon';
@@ -296,7 +296,7 @@ function judgeStep(
 	step: CompositeStep,
 	objects: readonly DrawnObject[],
 	built: readonly [string, Position][],
-	others: readonly ExpectedLine[] = []
+	others: readonly SimpleCorrectionLine[] = []
 ): ConstructionVerdict {
 	const { check, points, shapes, expected } = step;
 	const own = objectsFor(check, objects, points);
@@ -509,7 +509,7 @@ function assertStepsFrom(
 	tools: readonly ConstructionTool[],
 	start: number,
 	built: [string, Position][],
-	lines: { name: string; line: ExpectedLine }[]
+	lines: { name: string; line: SimpleCorrectionLine }[]
 ): void {
 	for (const [index, written] of checks.entries()) {
 		if (index < start) continue;

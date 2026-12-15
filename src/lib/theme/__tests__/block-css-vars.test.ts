@@ -30,7 +30,7 @@ const HOOKS_WITH_FALLBACK = [
 	'--slide-padding',
 	'--slide-color',
 	'--primary-rgb',
-	// Couleurs du résultat attendu, posées par `ExpectedResultView` ; `ChoiceList` les reprend
+	// Couleurs du résultat attendu, posées par `SimpleCorrectionView` ; `ChoiceList` les reprend
 	// avec un repli `light-dark(…)` quand il s'affiche hors de lui
 	'--expected-correct',
 	'--expected-incorrect',

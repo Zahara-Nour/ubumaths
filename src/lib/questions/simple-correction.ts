@@ -140,7 +140,7 @@ export interface ExpectedSignCell {
 	status: ExpectedStatus;
 }
 
-export type ExpectedLine =
+export type SimpleCorrectionLine =
 	/** R1 : `lhs = réponse` (juste, forme) ou `lhs ≠ réponse` (valeur fausse) */
 	| { kind: 'comparison'; lhs: string; relation: '=' | '≠'; answer: ExpectedFill }
 	/**
@@ -242,10 +242,10 @@ export type ExpectedLine =
 			expected?: string[];
 	  };
 
-export interface ExpectedResult {
+export interface SimpleCorrection {
 	/** Statut global (celui de `validateAnswer`) ; `null` sans réponse d'élève (R9) */
 	status: ValidationStatus | null;
-	lines: ExpectedLine[];
+	lines: SimpleCorrectionLine[];
 }
 
 // Constantes
@@ -513,7 +513,7 @@ export function withoutChoiceCases(statement: string): string {
  * Consigne seule au-dessus du résultat attendu : calcul R1 (Q104), ou case
  * « figure » ou à construire quand aucun énoncé rempli ne tient lieu d'énoncé
  */
-export function showsInstructionOnly(lines: readonly ExpectedLine[]): boolean {
+export function showsInstructionOnly(lines: readonly SimpleCorrectionLine[]): boolean {
 	if (lines.some((l) => l.kind === 'comparison' || l.kind === 'solution')) return true;
 	return (
 		lines.some((l) => l.kind === 'figure' || l.kind === 'build' || l.kind === 'sign-table') &&
@@ -638,7 +638,7 @@ export function parametricStudentLatex(typed: string): string | null {
  *
  * Plafond cumulé ADMIS : les hauteurs des lignes s'additionnent ; 20 lignes profondes
  * sous la borne de longueur rendent ~97em (une réponse ordinaire : 34em au plus), sans
- * bloquer la page (figé par `expected-result-resolution.test.ts`).
+ * bloquer la page (figé par `simple-correction-resolution.test.ts`).
  */
 export function resolutionStudentLatex(typed: string): string | null {
 	const lines = parseResolutionAnswer(typed);
@@ -794,23 +794,23 @@ function studentFill(view: BlankView): ExpectedFill {
 	};
 }
 
-function remarkLines(views: readonly BlankView[]): ExpectedLine[] {
+function remarkLines(views: readonly BlankView[]): SimpleCorrectionLine[] {
 	return views.flatMap((v) =>
 		v.remarks.map((text) => ({ kind: 'remark' as const, index: v.index, text }))
 	);
 }
 
 /** R1 avec réponse : comparaison, remarques, solution */
-function comparisonLines(lhs: string, view: BlankView): ExpectedLine[] {
+function comparisonLines(lhs: string, view: BlankView): SimpleCorrectionLine[] {
 	const status = view.status ?? 'empty';
-	const solution: ExpectedLine = {
+	const solution: SimpleCorrectionLine = {
 		kind: 'solution',
 		lhs,
 		latex: solutionFill(view, 'solution').value ?? view.expected,
 		possible: isOnlyPossible(view)
 	};
 	if (status === 'empty') return [solution, { kind: 'empty', text: EMPTY_ANSWER_TEXT }];
-	const comparison: ExpectedLine = {
+	const comparison: SimpleCorrectionLine = {
 		kind: 'comparison',
 		lhs,
 		// `≠` seulement quand c'est vrai : une valeur fausse ; une mauvaise forme reste `=`
@@ -836,7 +836,7 @@ function statementLines(
 	status: ValidationStatus,
 	choiceCases: readonly ExpectedChoiceCase[],
 	choiceViews: readonly BlankView[] = []
-): ExpectedLine[] {
+): SimpleCorrectionLine[] {
 	if (status === 'correct') {
 		return [
 			{
@@ -848,7 +848,7 @@ function statementLines(
 			}
 		];
 	}
-	const filled: ExpectedLine = {
+	const filled: SimpleCorrectionLine = {
 		kind: 'filled-statement',
 		markdown,
 		fills: views.map((v) => solutionFill(v, 'solution')),
@@ -871,9 +871,9 @@ function figureLines(
 	view: BlankView,
 	figure: NonNullable<BlankView['figure']>,
 	withAnswer: boolean
-): ExpectedLine[] {
+): SimpleCorrectionLine[] {
 	const status = toExpectedStatus(view.status ?? 'empty');
-	const line: ExpectedLine = {
+	const line: SimpleCorrectionLine = {
 		kind: 'figure',
 		index: view.index,
 		source: figure.source,
@@ -889,7 +889,7 @@ function figureLines(
 function workFigureLines(
 	instance: QuestionInstance,
 	answer: StudentAnswer | undefined
-): ExpectedLine[] {
+): SimpleCorrectionLine[] {
 	return (instance.blanks ?? []).flatMap((blank, index) =>
 		blank?.construction && isWorkFigureBlank(blank)
 			? [
@@ -909,10 +909,10 @@ function buildLines(
 	view: BlankView,
 	build: NonNullable<BlankView['build']>,
 	withAnswer: boolean
-): ExpectedLine[] {
+): SimpleCorrectionLine[] {
 	const status = toExpectedStatus(view.status ?? 'empty');
 	const answered = withAnswer && status !== 'empty' && build.answer.trim() !== '';
-	const line: ExpectedLine = {
+	const line: SimpleCorrectionLine = {
 		kind: 'build',
 		index: view.index,
 		buildKind: build.kind,
@@ -953,7 +953,7 @@ function placeLines(
 	build: NonNullable<BlankView['build']>,
 	points: BlankView[],
 	withAnswer: boolean
-): ExpectedLine[] {
+): SimpleCorrectionLine[] {
 	const statuses = points.map((p) => toExpectedStatus(p.status ?? 'empty'));
 	const answers = points.map((p, k) => ({
 		answer: p.build?.answer.trim() ?? '',
@@ -961,7 +961,7 @@ function placeLines(
 	}));
 	const answered = withAnswer && answers.some((a) => a.answer !== '');
 	const allAccepted = statuses.every((s) => s === 'correct' || s === 'unoptimal');
-	const line: ExpectedLine = {
+	const line: SimpleCorrectionLine = {
 		kind: 'build',
 		index: first.index,
 		buildKind: build.kind,
@@ -1008,7 +1008,7 @@ function signTableLines(
 	table: SignTableBlock,
 	cells: readonly BlankView[],
 	withAnswer: boolean
-): ExpectedLine[] {
+): SimpleCorrectionLine[] {
 	const blanks = cells.map((view) => instance.blanks?.[view.index]);
 	if (cells.length !== table.cases || blanks.some((blank) => !blank?.cellule)) {
 		return cells.map((view) => expectedOnlyLine(view, withAnswer));
@@ -1032,7 +1032,7 @@ function signTableLines(
 	if (withAnswer && !nothingFilled) {
 		status = allCorrect ? 'correct' : allAccepted ? 'unoptimal' : 'incorrect';
 	}
-	const line: ExpectedLine = {
+	const line: SimpleCorrectionLine = {
 		kind: 'sign-table',
 		index: table.first,
 		source: table.source,
@@ -1043,7 +1043,7 @@ function signTableLines(
 	return [line, ...(withAnswer ? remarkLines(cells) : [])];
 }
 
-function expectedOnlyLine(view: BlankView, withAnswer: boolean): ExpectedLine {
+function expectedOnlyLine(view: BlankView, withAnswer: boolean): SimpleCorrectionLine {
 	return {
 		kind: 'expected-only',
 		index: view.index,
@@ -1108,7 +1108,7 @@ function build(
 	instance: QuestionInstance,
 	answer: StudentAnswer | undefined,
 	given: DetailedVerdict | undefined
-): ExpectedResult {
+): SimpleCorrection {
 	const result = buildAnswers(instance, answer, given);
 	const work = workFigureLines(instance, answer);
 	return work.length === 0 ? result : { ...result, lines: [...result.lines, ...work] };
@@ -1150,7 +1150,7 @@ function buildAnswers(
 	instance: QuestionInstance,
 	answer: StudentAnswer | undefined,
 	given: DetailedVerdict | undefined
-): ExpectedResult {
+): SimpleCorrection {
 	const type = getQuestionType(instance);
 	if (type === 'course_card') return { status: null, lines: [] };
 	const verdict = given ?? (answer ? validateAnswerDetailed(instance, answer) : undefined);
@@ -1222,7 +1222,7 @@ function buildAnswers(
 			const pieceViews = inStatement.filter((v) => pieceMarked.has(v.index));
 			const pieceChoiceCases = choiceCases.filter((c) => pieceChoices.has(c.index));
 			if (!verdict || status === null) {
-				const filled: ExpectedLine = {
+				const filled: SimpleCorrectionLine = {
 					kind: 'filled-statement',
 					markdown: piece,
 					fills: pieceViews.map((v) => solutionFill(v, 'solution')),
@@ -1252,7 +1252,7 @@ function buildAnswers(
 	if (!verdict || status === null) {
 		if (lhs !== null && inStatement.length === 1) {
 			const [view] = inStatement;
-			const solution: ExpectedLine = {
+			const solution: SimpleCorrectionLine = {
 				kind: 'solution',
 				lhs,
 				latex: view.expected,
@@ -1260,7 +1260,7 @@ function buildAnswers(
 			};
 			return { status, lines: [...figures, solution, ...apart] };
 		}
-		const filled: ExpectedLine = {
+		const filled: SimpleCorrectionLine = {
 			kind: 'filled-statement',
 			markdown,
 			fills: inStatement.map((v) => solutionFill(v, 'solution')),
@@ -1286,11 +1286,11 @@ function buildAnswers(
  * @param verdict - Verdict déjà calculé (`validateAnswerDetailed`), pour ne pas
  *   valider deux fois ; recalculé depuis `answer` sinon
  */
-export function buildExpectedResult(
+export function buildSimpleCorrection(
 	instance: QuestionInstance,
 	answer?: StudentAnswer,
 	verdict?: DetailedVerdict
-): ExpectedResult {
+): SimpleCorrection {
 	try {
 		return build(instance, answer, verdict);
 	} catch {

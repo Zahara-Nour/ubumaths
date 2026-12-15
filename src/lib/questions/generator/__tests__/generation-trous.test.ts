@@ -17,7 +17,7 @@ import type { QuestionInstance, QuestionTemplate, QuestionVariation } from '../.
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { parseMarkdown } from '#lib/ubumark/index.ts';
 import { validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection } from '../../simple-correction';
 import { toPublicQuestion } from '../../public-question';
 import type { TrousNode } from '#lib/ubumark/types/trous.ts';
 import { findUnmaskedAnswers } from '../../masked-statement';
@@ -216,7 +216,7 @@ describe('trous : les cases et leurs réponses', () => {
 		const instance = generate(template({ statement: `Complète.\n\n${trous(...SUITES)}` }));
 		const right = expectedOf(instance);
 		const sent = [right[2], right[1], right[2], right[3]];
-		const { lines } = buildExpectedResult(instance, { values: sent });
+		const { lines } = buildSimpleCorrection(instance, { values: sent });
 		const built = lines.filter((l) => l.kind === 'build');
 		expect(built).toHaveLength(1);
 		expect(built[0]).toMatchObject({

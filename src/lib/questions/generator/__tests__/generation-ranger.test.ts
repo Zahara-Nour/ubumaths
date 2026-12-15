@@ -17,7 +17,7 @@ import type { QuestionInstance, QuestionTemplate, QuestionVariation } from '../.
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { parseMarkdown } from '#lib/ubumark/index.ts';
 import { validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection } from '../../simple-correction';
 import { toPublicQuestion } from '../../public-question';
 import type { RangerNode } from '#lib/ubumark/types/ranger.ts';
 
@@ -205,7 +205,7 @@ describe('étiquettes à ranger : les cases et leurs réponses', () => {
 		const instance = generate(template({ statement: `Range.\n\n${ranger(...SEVENTHS)}` }));
 		const right = expectedOf(instance);
 		const sent = [right[1], right[0], right[2]];
-		const { lines } = buildExpectedResult(instance, { values: sent });
+		const { lines } = buildSimpleCorrection(instance, { values: sent });
 		const built = lines.filter((l) => l.kind === 'build');
 		expect(built).toHaveLength(1);
 		expect(built[0]).toMatchObject({

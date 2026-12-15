@@ -10,7 +10,7 @@
  */
 
 import { generateInstance } from '../../src/lib/questions/generator/instance-generator';
-import { prepareStatement, withoutChoiceCases } from '../../src/lib/questions/expected-result';
+import { prepareStatement, withoutChoiceCases } from '../../src/lib/questions/simple-correction';
 import { correctChoiceIndexesOf, isChoiceBlank } from '../../src/lib/questions/choice-case';
 import { parseFigureContent } from '../../src/lib/ubumark/parser/figure-parser';
 import { buildFigureScene, type FigureScene } from '../../src/lib/ubumark/utils/figure-scene';

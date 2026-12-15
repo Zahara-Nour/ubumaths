@@ -12,7 +12,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { asChoiceInstance, isAnsweredAsChoice } from '../choice-from-errors';
-import { buildExpectedResult, type ExpectedResult } from '../expected-result';
+import { buildSimpleCorrection, type SimpleCorrection } from '../simple-correction';
 import { answerErrorKinds } from '../error-kinds';
 import { generateInstance } from '../generator/instance-generator';
 import { toPublicQuestion } from '../public-question';
@@ -74,7 +74,7 @@ function indexOf(instance: QuestionInstance, content: string): string {
 }
 
 const answer = (values: string[]) => ({ values, latex: values });
-const remarks = (r: ExpectedResult) =>
+const remarks = (r: SimpleCorrection) =>
 	r.lines.flatMap((l) => (l.kind === 'remark' ? [l.text] : []));
 
 describe('case → choix au tirage', () => {
@@ -258,14 +258,14 @@ describe('correction de la question en QCM', () => {
 	it('la bonne réponse cochée est juste', () => {
 		const instance = asChoice(t);
 		expect(validateAnswer(['0'], instance).isCorrect).toBe(true);
-		const r = buildExpectedResult(instance, answer(['0']));
+		const r = buildSimpleCorrection(instance, answer(['0']));
 		expect(r.status).toBe('correct');
 		expect(remarks(r)).toEqual([]);
 	});
 
 	it('une erreur prévue cochée est fausse, avec son message', () => {
 		const instance = asChoice(t);
-		const r = buildExpectedResult(instance, answer([indexOf(instance, '$32$')]));
+		const r = buildSimpleCorrection(instance, answer([indexOf(instance, '$32$')]));
 		expect(r.status).toBe('incorrect');
 		expect(remarks(r)).toEqual([MULTIPLIE]);
 	});
@@ -303,7 +303,7 @@ describe('évaluation notée : trajet du serveur', () => {
 			const converted = toOriginalChoiceValues(instance, [shown]);
 			if ('error' in converted) throw new Error(converted.error);
 			expect(converted.values).toEqual([String(k + 1)]);
-			const r = buildExpectedResult(instance, answer(converted.values));
+			const r = buildSimpleCorrection(instance, answer(converted.values));
 			expect(r.status).toBe('incorrect');
 			expect(remarks(r)).toEqual([message]);
 		}

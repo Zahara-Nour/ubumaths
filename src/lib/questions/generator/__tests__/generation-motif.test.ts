@@ -13,7 +13,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult, EMPTY_MOTIF_TEXT } from '../../expected-result';
+import { buildSimpleCorrection, EMPTY_MOTIF_TEXT } from '../../simple-correction';
 import { toPublicQuestion } from '../../public-question';
 import { findUnmaskedAnswers } from '../../masked-statement';
 import { parseMotifContent } from '#lib/ubumark/parser/motif-parser.ts';
@@ -136,12 +136,12 @@ describe('motif : la case et sa réponse', () => {
 
 	it('copie corrigée : une ligne pour le bloc ; rien posé, « rien posé »', () => {
 		const instance = generate(template({ statement: ENONCE }));
-		const builds = buildExpectedResult(instance, { values: ['000000/011110/000000'] }).lines.filter(
-			(l) => l.kind === 'build'
-		);
+		const builds = buildSimpleCorrection(instance, {
+			values: ['000000/011110/000000']
+		}).lines.filter((l) => l.kind === 'build');
 		expect(builds).toHaveLength(1);
 		expect(builds[0]).toMatchObject({ kind: 'build', buildKind: 'motif' });
-		const { lines } = buildExpectedResult(instance, { values: [''] });
+		const { lines } = buildSimpleCorrection(instance, { values: [''] });
 		expect(JSON.stringify(lines)).toContain(EMPTY_MOTIF_TEXT);
 	});
 });
