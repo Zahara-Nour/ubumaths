@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, composition validée, phases 0 proposées._
+_Mis à jour le 2026-12-15, lot des 9 neufs écrit, erreurs des publiés en cours._
 
-- **État** : composition validée (4 × oui) ; phases 0 du lot (9 neufs) et des erreurs prévues (9 publiés + énoncé
-  de `ffabe2ce`) proposées · **Prochaine action** : après le « oui », worktree `series-1gen-ajustement`, générateur
-  du lot · **En attente de David** : les deux phases 0 · **Pièges** : `ffabe2ce` (Tle comp.) n'affiche pas l'année
-  (V307, corrigé dans le lot) · **Worktree** : aucun (journal sur `main`).
+- **État** : phases 0 validées ; 9 neufs écrits (`scripts/questions/1gen-series-ajustement/`, specs vertes, simulation
+  prod OK, essai local et aperçus vus) ; erreurs prévues des 9 publiés + énoncé de `ffabe2ce` en cours (agent) ·
+  **Prochaine action** : PR du lot, puis brouillons créés en prod par David · **En attente de David** : rien ·
+  **Pièges** : P2, tableau vertical (7 colonnes sortaient de l'écran) · **Worktree** :
+  `../ubumaths-wt-series-1gen-ajustement`, branche `feat/series-1gen-ajustement`, serveur de dev sur 5180.
 
 ---
 
@@ -134,7 +135,7 @@ Corrigé par `export-question-templates` puis `update-published-questions` (Davi
 | ed96107e     | v1 % de garçons demi-pensionnaires | % sur l'effectif total ; part des garçons parmi les demi-pensionnaires ; l'effectif            |
 | ed96107e     | v2 fréquence des filles (externes) | filles externes ÷ total des filles ; ÷ effectif total ; garçons externes ÷ externes            |
 
-### Questions posées à David
+### Questions posées à David (réponse : oui aux deux, 2026-12-15)
 
 1. Phase 0 du lot (9 modèles) : oui ? Recommandation : oui.
 2. Phase 0 des erreurs prévues (9 publiés) et correction de l'énoncé de `ffabe2ce` : oui ? Recommandation : oui.
@@ -144,3 +145,8 @@ Corrigé par `export-question-templates` puis `update-published-questions` (Davi
 - 2026-12-15 : chapitre retrouvé, 9 points, 40 modèles exportés et lus ; défaut de `ffabe2ce` inscrit (V307) ;
   composition et page publiées.
 - 2026-12-15 : composition validée par David (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
+- 2026-12-15 : phases 0 validées par David (« oui ») ; worktree ouvert ; 9 neufs écrits
+  ([générateur](questions/series-1gen-ajustement.py)), erreurs vérifiées sur tous les tirages, specs vertes,
+  simulation prod OK. Écarts à la phase 0 : P1, conclusion réaliste selon le contexte (v1 : les vaccinés sont moins
+  souvent malades, mais plus nombreux parmi les malades ; v2 : les diplômés ont plus souvent un emploi ; v3 : les deux
+  sens), choix mélangés ; P2, tableau vertical (vu sur iPhone SE).

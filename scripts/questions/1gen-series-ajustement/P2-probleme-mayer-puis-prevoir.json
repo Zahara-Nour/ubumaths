@@ -1,0 +1,686 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-045"
+	},
+	"title": "Problème : ajuster par la droite de Mayer, puis prévoir",
+	"description": "Six relevés par rang d'année (océans, population, émissions) : droite de Mayer (a, b), puis estimation d'une année future ; pièges : écart non divisé, b = ȳ₁, rang décalé, année au lieu du rang",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le tableau donne l'élévation $y_i$ du niveau moyen des océans (en mm, par rapport à une référence) selon le rang $x_i$ de l'année.\n\n| Année | Rang $x_i$ | Élévation $y_i$ |\n|---|---|---|\n| $2015$ | $1$ | ${{eval:g1-p1}}$ |\n| $2016$ | $2$ | ${{eval:g1+q1}}$ |\n| $2017$ | $3$ | ${{eval:g1+p1-q1}}$ |\n| $2018$ | $4$ | ${{eval:g2-p2}}$ |\n| $2019$ | $5$ | ${{eval:g2+q2}}$ |\n| $2020$ | $6$ | ${{eval:g2+p2-q2}}$ |\n\n\nOn ajuste ce nuage par la droite de Mayer : premier groupe, rangs $1$ à $3$ ; second groupe, rangs $4$ à $6$.\n\nComplète : la droite a pour équation $y=?\\,x+?$ ; avec cet ajustement, on estime l'élévation en ${{Y}}$ à $?$ mm.",
+			"variables": [
+				{
+					"name": "g1",
+					"expression": "30..60"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "g2",
+					"expression": "eval:g1+3*a"
+				},
+				{
+					"name": "p1",
+					"expression": "1..3"
+				},
+				{
+					"name": "q1",
+					"expression": "-1..1"
+				},
+				{
+					"name": "p2",
+					"expression": "1..3"
+				},
+				{
+					"name": "q2",
+					"expression": "-1..1"
+				},
+				{
+					"name": "r",
+					"expression": "10..20"
+				},
+				{
+					"name": "Y",
+					"expression": "eval:2014+r"
+				},
+				{
+					"name": "b",
+					"expression": "eval:g1-2*a"
+				}
+			],
+			"conditions": ["a*r+b > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*a}}",
+							"message": "Tu n'as pas divisé l'écart des moyennes par l'écart des rangs, 5 − 2 = 3.",
+							"label": "Écart non divisé"
+						},
+						{
+							"answer": "{{eval:a/2}}",
+							"message": "Les deux points moyens ont pour abscisses 2 et 5 : divise par 3, pas par 6.",
+							"label": "Divisé par 6"
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Vérifie le signe : y monte-t-il ou descend-il quand le rang augmente ?",
+							"label": "Signe"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{g1}}",
+							"message": "b n'est pas la moyenne du premier groupe : retire a × 2, puisque x vaut 2 en G₁.",
+							"label": "Moyenne du premier groupe"
+						},
+						{
+							"answer": "{{eval:g1+2*a}}",
+							"message": "Vérifie le signe : b = ȳ₁ − 2a.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:g1-a}}",
+							"message": "L'abscisse du premier point moyen est 2, la moyenne des rangs 1, 2 et 3.",
+							"label": "Abscisse 1"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*r+b}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(r-1)+b}}",
+							"message": "Rang décalé : l'année de départ a le rang 1, pas 0.",
+							"label": "Rang décalé"
+						},
+						{
+							"answer": "{{eval:a*Y+b}}",
+							"message": "Remplace x par le rang de l'année, pas par l'année elle-même.",
+							"label": "Année au lieu du rang"
+						},
+						{
+							"answer": "{{eval:a*r}}",
+							"message": "Tu as oublié d'ajouter b.",
+							"label": "b oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier groupe : $G_1\\left(2\\,;\\dfrac{ {{eval:g1-p1}}+{{eval:g1+q1}}+{{eval:g1+p1-q1}} }{3}\\right)=G_1(2\\,;{{g1}})$. Second groupe : $G_2(5\\,;{{g2}})$.",
+					"$a=\\dfrac{ {{g2}}-{{g1}} }{5-2}=\\textcolor{{{color:primary.0}}}{ {{a}} }$, puis $G_1$ sur la droite : ${{g1}}={{a}}\\times 2+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{b}} }$.",
+					"${{Y}}$ a le rang $x={{r}}$ : $y={{a}}\\times {{r}}{{b;+}}=\\textcolor{{{color:primary.0}}}{ {{eval:a*r+b}} }$ mm. C'est une extrapolation : la tendance peut ne pas durer."
+				]
+			},
+			"hint": "Calcule les deux points moyens, puis a et b ; pour l'estimation, remplace x par le rang de l'année."
+		},
+		{
+			"statement": "Le tableau donne la population $y_i$ d'une ville (en milliers d'habitants) selon le rang $x_i$ de l'année.\n\n| Année | Rang $x_i$ | Population $y_i$ |\n|---|---|---|\n| $2018$ | $1$ | ${{eval:g1-p1}}$ |\n| $2019$ | $2$ | ${{eval:g1+q1}}$ |\n| $2020$ | $3$ | ${{eval:g1+p1-q1}}$ |\n| $2021$ | $4$ | ${{eval:g2-p2}}$ |\n| $2022$ | $5$ | ${{eval:g2+q2}}$ |\n| $2023$ | $6$ | ${{eval:g2+p2-q2}}$ |\n\n\nOn ajuste ce nuage par la droite de Mayer : premier groupe, rangs $1$ à $3$ ; second groupe, rangs $4$ à $6$.\n\nComplète : la droite a pour équation $y=?\\,x+?$ ; avec cet ajustement, on estime la population en ${{Y}}$ à $?$ milliers d'habitants.",
+			"variables": [
+				{
+					"name": "g1",
+					"expression": "30..60"
+				},
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "g2",
+					"expression": "eval:g1+3*a"
+				},
+				{
+					"name": "p1",
+					"expression": "1..3"
+				},
+				{
+					"name": "q1",
+					"expression": "-1..1"
+				},
+				{
+					"name": "p2",
+					"expression": "1..3"
+				},
+				{
+					"name": "q2",
+					"expression": "-1..1"
+				},
+				{
+					"name": "r",
+					"expression": "10..20"
+				},
+				{
+					"name": "Y",
+					"expression": "eval:2017+r"
+				},
+				{
+					"name": "b",
+					"expression": "eval:g1-2*a"
+				}
+			],
+			"conditions": ["a*r+b > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*a}}",
+							"message": "Tu n'as pas divisé l'écart des moyennes par l'écart des rangs, 5 − 2 = 3.",
+							"label": "Écart non divisé"
+						},
+						{
+							"answer": "{{eval:a/2}}",
+							"message": "Les deux points moyens ont pour abscisses 2 et 5 : divise par 3, pas par 6.",
+							"label": "Divisé par 6"
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Vérifie le signe : y monte-t-il ou descend-il quand le rang augmente ?",
+							"label": "Signe"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{g1}}",
+							"message": "b n'est pas la moyenne du premier groupe : retire a × 2, puisque x vaut 2 en G₁.",
+							"label": "Moyenne du premier groupe"
+						},
+						{
+							"answer": "{{eval:g1+2*a}}",
+							"message": "Vérifie le signe : b = ȳ₁ − 2a.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:g1-a}}",
+							"message": "L'abscisse du premier point moyen est 2, la moyenne des rangs 1, 2 et 3.",
+							"label": "Abscisse 1"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*r+b}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(r-1)+b}}",
+							"message": "Rang décalé : l'année de départ a le rang 1, pas 0.",
+							"label": "Rang décalé"
+						},
+						{
+							"answer": "{{eval:a*Y+b}}",
+							"message": "Remplace x par le rang de l'année, pas par l'année elle-même.",
+							"label": "Année au lieu du rang"
+						},
+						{
+							"answer": "{{eval:a*r}}",
+							"message": "Tu as oublié d'ajouter b.",
+							"label": "b oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier groupe : $G_1\\left(2\\,;\\dfrac{ {{eval:g1-p1}}+{{eval:g1+q1}}+{{eval:g1+p1-q1}} }{3}\\right)=G_1(2\\,;{{g1}})$. Second groupe : $G_2(5\\,;{{g2}})$.",
+					"$a=\\dfrac{ {{g2}}-{{g1}} }{5-2}=\\textcolor{{{color:primary.0}}}{ {{a}} }$, puis $G_1$ sur la droite : ${{g1}}={{a}}\\times 2+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{b}} }$.",
+					"${{Y}}$ a le rang $x={{r}}$ : $y={{a}}\\times {{r}}{{b;+}}=\\textcolor{{{color:primary.0}}}{ {{eval:a*r+b}} }$ milliers d'habitants. C'est une extrapolation : la tendance peut ne pas durer."
+				]
+			},
+			"hint": "Calcule les deux points moyens, puis a et b ; pour l'estimation, remplace x par le rang de l'année."
+		},
+		{
+			"statement": "Le tableau donne les émissions $y_i$ de gaz à effet de serre d'une région (en millions de tonnes) selon le rang $x_i$ de l'année.\n\n| Année | Rang $x_i$ | Émissions $y_i$ |\n|---|---|---|\n| $2016$ | $1$ | ${{eval:g1-p1}}$ |\n| $2017$ | $2$ | ${{eval:g1+q1}}$ |\n| $2018$ | $3$ | ${{eval:g1+p1-q1}}$ |\n| $2019$ | $4$ | ${{eval:g2-p2}}$ |\n| $2020$ | $5$ | ${{eval:g2+q2}}$ |\n| $2021$ | $6$ | ${{eval:g2+p2-q2}}$ |\n\n\nOn ajuste ce nuage par la droite de Mayer : premier groupe, rangs $1$ à $3$ ; second groupe, rangs $4$ à $6$.\n\nComplète : la droite a pour équation $y=?\\,x+?$ ; avec cet ajustement, on estime les émissions en ${{Y}}$ à $?$ millions de tonnes.",
+			"variables": [
+				{
+					"name": "g1",
+					"expression": "30..60"
+				},
+				{
+					"name": "a",
+					"expression": "-3..-1"
+				},
+				{
+					"name": "g2",
+					"expression": "eval:g1+3*a"
+				},
+				{
+					"name": "p1",
+					"expression": "1..3"
+				},
+				{
+					"name": "q1",
+					"expression": "-1..1"
+				},
+				{
+					"name": "p2",
+					"expression": "1..3"
+				},
+				{
+					"name": "q2",
+					"expression": "-1..1"
+				},
+				{
+					"name": "r",
+					"expression": "10..20"
+				},
+				{
+					"name": "Y",
+					"expression": "eval:2015+r"
+				},
+				{
+					"name": "b",
+					"expression": "eval:g1-2*a"
+				}
+			],
+			"conditions": ["a*r+b > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*a}}",
+							"message": "Tu n'as pas divisé l'écart des moyennes par l'écart des rangs, 5 − 2 = 3.",
+							"label": "Écart non divisé"
+						},
+						{
+							"answer": "{{eval:a/2}}",
+							"message": "Les deux points moyens ont pour abscisses 2 et 5 : divise par 3, pas par 6.",
+							"label": "Divisé par 6"
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Vérifie le signe : y monte-t-il ou descend-il quand le rang augmente ?",
+							"label": "Signe"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{g1}}",
+							"message": "b n'est pas la moyenne du premier groupe : retire a × 2, puisque x vaut 2 en G₁.",
+							"label": "Moyenne du premier groupe"
+						},
+						{
+							"answer": "{{eval:g1+2*a}}",
+							"message": "Vérifie le signe : b = ȳ₁ − 2a.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:g1-a}}",
+							"message": "L'abscisse du premier point moyen est 2, la moyenne des rangs 1, 2 et 3.",
+							"label": "Abscisse 1"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*r+b}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(r-1)+b}}",
+							"message": "Rang décalé : l'année de départ a le rang 1, pas 0.",
+							"label": "Rang décalé"
+						},
+						{
+							"answer": "{{eval:a*Y+b}}",
+							"message": "Remplace x par le rang de l'année, pas par l'année elle-même.",
+							"label": "Année au lieu du rang"
+						},
+						{
+							"answer": "{{eval:a*r}}",
+							"message": "Tu as oublié d'ajouter b.",
+							"label": "b oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier groupe : $G_1\\left(2\\,;\\dfrac{ {{eval:g1-p1}}+{{eval:g1+q1}}+{{eval:g1+p1-q1}} }{3}\\right)=G_1(2\\,;{{g1}})$. Second groupe : $G_2(5\\,;{{g2}})$.",
+					"$a=\\dfrac{ {{g2}}-{{g1}} }{5-2}=\\textcolor{{{color:primary.0}}}{ {{a}} }$, puis $G_1$ sur la droite : ${{g1}}={{a}}\\times 2+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{b}} }$.",
+					"${{Y}}$ a le rang $x={{r}}$ : $y={{a}}\\times {{r}}{{b;+}}=\\textcolor{{{color:primary.0}}}{ {{eval:a*r+b}} }$ millions de tonnes. C'est une extrapolation : la tendance peut ne pas durer."
+				]
+			},
+			"hint": "Calcule les deux points moyens, puis a et b ; pour l'estimation, remplace x par le rang de l'année."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"g1": "40",
+				"a": "3",
+				"g2": "49",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "15",
+				"Y": "2029",
+				"b": "34"
+			},
+			"answers": ["3", "34", "79"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : écart non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"g1": "40",
+				"a": "3",
+				"g2": "49",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "15",
+				"Y": "2029",
+				"b": "34"
+			},
+			"answers": ["9", "34", "79"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé l'écart des moyennes par l'écart des rangs, 5 − 2 = 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : b = moyenne du premier groupe",
+			"variationIndex": 0,
+			"variables": {
+				"g1": "40",
+				"a": "3",
+				"g2": "49",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "15",
+				"Y": "2029",
+				"b": "34"
+			},
+			"answers": ["3", "40", "79"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "b n'est pas la moyenne du premier groupe : retire a × 2, puisque x vaut 2 en G₁."
+			}
+		},
+		{
+			"description": "Erreur prévue : année au lieu du rang",
+			"variationIndex": 0,
+			"variables": {
+				"g1": "40",
+				"a": "3",
+				"g2": "49",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "15",
+				"Y": "2029",
+				"b": "34"
+			},
+			"answers": ["3", "34", "6121"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"g1": "40",
+				"a": "3",
+				"g2": "49",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "15",
+				"Y": "2029",
+				"b": "34"
+			},
+			"answers": ["3", "34", "76"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : l'année de départ a le rang 1, pas 0."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"g1": "40",
+				"a": "3",
+				"g2": "49",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "15",
+				"Y": "2032",
+				"b": "34"
+			},
+			"answers": ["3", "34", "79"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : écart non divisé",
+			"variationIndex": 1,
+			"variables": {
+				"g1": "40",
+				"a": "3",
+				"g2": "49",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "15",
+				"Y": "2032",
+				"b": "34"
+			},
+			"answers": ["9", "34", "79"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé l'écart des moyennes par l'écart des rangs, 5 − 2 = 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : b = moyenne du premier groupe",
+			"variationIndex": 1,
+			"variables": {
+				"g1": "40",
+				"a": "3",
+				"g2": "49",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "15",
+				"Y": "2032",
+				"b": "34"
+			},
+			"answers": ["3", "40", "79"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "b n'est pas la moyenne du premier groupe : retire a × 2, puisque x vaut 2 en G₁."
+			}
+		},
+		{
+			"description": "Erreur prévue : année au lieu du rang",
+			"variationIndex": 1,
+			"variables": {
+				"g1": "40",
+				"a": "3",
+				"g2": "49",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "15",
+				"Y": "2032",
+				"b": "34"
+			},
+			"answers": ["3", "34", "6130"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"g1": "40",
+				"a": "3",
+				"g2": "49",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "15",
+				"Y": "2032",
+				"b": "34"
+			},
+			"answers": ["3", "34", "76"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : l'année de départ a le rang 1, pas 0."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"g1": "50",
+				"a": "-2",
+				"g2": "44",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "12",
+				"Y": "2027",
+				"b": "54"
+			},
+			"answers": ["-2", "54", "30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : écart non divisé",
+			"variationIndex": 2,
+			"variables": {
+				"g1": "50",
+				"a": "-2",
+				"g2": "44",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "12",
+				"Y": "2027",
+				"b": "54"
+			},
+			"answers": ["-6", "54", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé l'écart des moyennes par l'écart des rangs, 5 − 2 = 3."
+			}
+		},
+		{
+			"description": "Erreur prévue : b = moyenne du premier groupe",
+			"variationIndex": 2,
+			"variables": {
+				"g1": "50",
+				"a": "-2",
+				"g2": "44",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "12",
+				"Y": "2027",
+				"b": "54"
+			},
+			"answers": ["-2", "50", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "b n'est pas la moyenne du premier groupe : retire a × 2, puisque x vaut 2 en G₁."
+			}
+		},
+		{
+			"description": "Erreur prévue : année au lieu du rang",
+			"variationIndex": 2,
+			"variables": {
+				"g1": "50",
+				"a": "-2",
+				"g2": "44",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "12",
+				"Y": "2027",
+				"b": "54"
+			},
+			"answers": ["-2", "54", "-4000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace x par le rang de l'année, pas par l'année elle-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : rang décalé",
+			"variationIndex": 2,
+			"variables": {
+				"g1": "50",
+				"a": "-2",
+				"g2": "44",
+				"p1": "2",
+				"q1": "1",
+				"p2": "1",
+				"q2": "0",
+				"r": "12",
+				"Y": "2027",
+				"b": "54"
+			},
+			"answers": ["-2", "54", "32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rang décalé : l'année de départ a le rang 1, pas 0."
+			}
+		}
+	]
+}

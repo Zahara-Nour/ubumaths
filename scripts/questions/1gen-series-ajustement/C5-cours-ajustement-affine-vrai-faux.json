@@ -1,0 +1,171 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-003"
+	},
+	"title": "Cours : ajustement affine, vrai ou faux",
+	"description": "Vrai ou faux : la droite ne passe pas par tous les points ; Mayer passe par G ; deux ajustements au jugé diffèrent ; a = variation de y quand x augmente de 1",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : une droite d'ajustement passe par tous les points du nuage.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les points ne sont presque jamais alignés : la droite passe $\\textcolor{{{color:primary.0}}}{\\text{au plus près}}$ des points, certains au-dessus, d'autres au-dessous."
+				]
+			},
+			"hint": "Une droite d'ajustement suit la tendance du nuage : elle ne passe pas par tous ses points."
+		},
+		{
+			"statement": "Vrai ou faux : la droite de Mayer passe par le point moyen $G$ du nuage.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les deux groupes ont le même effectif : $G$ est le milieu des deux points moyens, donc il est $\\textcolor{{{color:primary.0}}}{\\text{sur la droite}}$ qui les relie."
+				]
+			},
+			"hint": "Une droite d'ajustement suit la tendance du nuage : elle ne passe pas par tous ses points."
+		},
+		{
+			"statement": "Vrai ou faux : deux élèves qui ajustent le même nuage au jugé trouvent la même droite.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Au jugé, chacun trace sa droite : les deux droites sont proches, mais en général $\\textcolor{{{color:primary.0}}}{\\text{différentes}}$. Les méthodes de Mayer et de la calculatrice donnent, elles, toujours la même."
+				]
+			},
+			"hint": "Une droite d'ajustement suit la tendance du nuage : elle ne passe pas par tous ses points."
+		},
+		{
+			"statement": "On étudie la masse $y$ (en g) d'un fruit selon son âge $x$ (en jours), ajustée par $y={{a}}x+{{b}}$. Vrai ou faux : d'après cet ajustement, la masse augmente d'environ ${{a}}$ g par jour.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "10..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le coefficient directeur $a={{a}}$ est la $\\textcolor{{{color:primary.0}}}{\\text{variation de $y$}}$ quand $x$ augmente de $1$ : environ ${{a}}$ g de plus par jour. ${{b}}$ est la masse estimée à $x=0$."
+				]
+			},
+			"hint": "Une droite d'ajustement suit la tendance du nuage : elle ne passe pas par tous ses points."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
