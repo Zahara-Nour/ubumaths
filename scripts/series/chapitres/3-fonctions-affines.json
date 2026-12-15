@@ -1,0 +1,414 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Lire une droite : les fonctions affines",
+		"id": "112d8ebb-68c8-4ca2-b96a-d6f2903632fd"
+	},
+	"grade": "3",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "9b79d451-7955-415c-a5fa-d382c625188d",
+			"title": "3e · Expression d'une fonction affine · Cours",
+			"series_type": "course",
+			"notion": "expression et droite",
+			"notion_node_id": "7e573da7-10dc-4ada-88bb-95d6efd9922b",
+			"group_name": "Expression d'une fonction affine",
+			"part_name": "Fonctions affines",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fonction affine",
+					"templateId": "6dbcc10a-9b41-459a-96c4-67782b1e190b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fonctions affines",
+					"templateId": "7a596506-330a-49f4-aa16-3dbb3e0e1c75",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Vocabulaire des fonctions affines",
+					"templateId": "2d29792b-f7d7-4950-90db-9530ca3b02c4",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bf7f63cc-9941-4ce6-a5c4-d07c8e88e126",
+			"title": "3e · Expression d'une fonction affine · Méthodes",
+			"series_type": "methods",
+			"notion": "expression et droite",
+			"notion_node_id": "7e573da7-10dc-4ada-88bb-95d6efd9922b",
+			"group_name": "Expression d'une fonction affine",
+			"part_name": "Fonctions affines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : expression d'une fonction affine, que faire ?",
+					"templateId": "d2f5d635-07c8-45b2-907d-9d53993ca472",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : image ou antécédent, quel calcul ?",
+					"templateId": "c94c0a9d-e904-4c0e-9476-fc6fb3ea554e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "f1b57bb8-221b-4a75-8e28-171bef2cd911",
+			"title": "3e · Expression d'une fonction affine · Applications",
+			"series_type": "applications",
+			"notion": "expression et droite",
+			"notion_node_id": "7e573da7-10dc-4ada-88bb-95d6efd9922b",
+			"group_name": "Expression d'une fonction affine",
+			"part_name": "Fonctions affines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître une fonction affine",
+					"templateId": "0d43f797-8217-4dfe-a2be-9ee040f1ca35",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire les coefficients d'une fonction affine sur son expression",
+					"templateId": "9414e0a3-073c-4cd2-89c4-0d769fe60825",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer une image par une fonction affine",
+					"templateId": "15ddcc75-6c66-4ad1-a9e9-cd843241d006",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer si un point appartient à la courbe représentative d'une fonction affine",
+					"templateId": "7c07749c-c90d-4393-a087-370f518e93e6",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4a8d0a7b-d816-49c1-9a05-e76a7a535f62",
+			"title": "3e · Expression d'une fonction affine · Problèmes",
+			"series_type": "problems",
+			"notion": "expression et droite",
+			"notion_node_id": "7e573da7-10dc-4ada-88bb-95d6efd9922b",
+			"group_name": "Expression d'une fonction affine",
+			"part_name": "Fonctions affines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : un tarif affine, image et antécédent",
+					"templateId": "1250978f-1852-469b-970b-365d060fb3dc",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : comparer deux tarifs",
+					"templateId": "d65fe544-5d34-44ee-aa50-be49d40ae126",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "aa32ff87-2521-484d-9915-7762e034257c",
+			"title": "3e · Droite d'une fonction affine · Cours",
+			"series_type": "course",
+			"notion": "expression et droite",
+			"notion_node_id": "7e573da7-10dc-4ada-88bb-95d6efd9922b",
+			"group_name": "Droite d'une fonction affine",
+			"part_name": "Fonctions affines",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur la droite d'une fonction affine",
+					"templateId": "c6a30a08-357b-4766-9e1d-b31a9aadf644",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e460fcd6-cd94-4fd4-b2f9-37b9e23b7b3f",
+			"title": "3e · Droite d'une fonction affine · Méthodes",
+			"series_type": "methods",
+			"notion": "expression et droite",
+			"notion_node_id": "7e573da7-10dc-4ada-88bb-95d6efd9922b",
+			"group_name": "Droite d'une fonction affine",
+			"part_name": "Fonctions affines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quels points pour tracer la droite d'une fonction affine ?",
+					"templateId": "3b107d4d-297e-432a-81be-af9e0690a2af",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5c873085-3f1a-45ad-a446-5eccdee6e9f5",
+			"title": "3e · Droite d'une fonction affine · Applications",
+			"series_type": "applications",
+			"notion": "expression et droite",
+			"notion_node_id": "7e573da7-10dc-4ada-88bb-95d6efd9922b",
+			"group_name": "Droite d'une fonction affine",
+			"part_name": "Fonctions affines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Représenter graphiquement une fonction affine",
+					"templateId": "b213f446-242b-4177-851a-2c50978a9f5f",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 2, 3, 4]
+				},
+				{
+					"modele": "Reconnaître une fonction affine",
+					"templateId": "1c5bce2c-5cdd-4c36-b11e-8b222844252f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "95589e90-b498-4aff-9245-a623087a27ad",
+			"title": "3e · Coefficients lus sur la droite · Cours",
+			"series_type": "course",
+			"notion": "coefficient directeur et ordonnée à l'origine",
+			"notion_node_id": "e3f91bf9-e5d6-4edd-821c-ab6f973b7476",
+			"group_name": "Coefficients lus sur la droite",
+			"part_name": "Fonctions affines",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : lire a et b sur la droite d'une fonction affine",
+					"templateId": "d4886570-635f-40b1-a0ed-5e781a9c9a30",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux, lire a et b sur une droite",
+					"templateId": "5f352295-0c9e-4a18-9c98-8b423d04886b",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6e8347eb-91b5-42a4-9f2b-93f78e18f1f3",
+			"title": "3e · Coefficients lus sur la droite · Méthodes",
+			"series_type": "methods",
+			"notion": "coefficient directeur et ordonnée à l'origine",
+			"notion_node_id": "e3f91bf9-e5d6-4edd-821c-ab6f973b7476",
+			"group_name": "Coefficients lus sur la droite",
+			"part_name": "Fonctions affines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : lire a et b sur la droite d'une fonction affine",
+					"templateId": "bd86ee42-a529-43fb-ae24-a3d15265f719",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f9eab6c0-77f4-4b06-9877-ba2afbc6aeba",
+			"title": "3e · Coefficients lus sur la droite · Applications",
+			"series_type": "applications",
+			"notion": "coefficient directeur et ordonnée à l'origine",
+			"notion_node_id": "e3f91bf9-e5d6-4edd-821c-ab6f973b7476",
+			"group_name": "Coefficients lus sur la droite",
+			"part_name": "Fonctions affines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire l'ordonnée à l'origine",
+					"templateId": "c64028b0-2001-4320-a02b-5d0692089d1a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un coefficient directeur entier",
+					"templateId": "0d0e88f5-3825-418f-b12b-d6e541fbecba",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un coefficient directeur fractionnaire",
+					"templateId": "b9771108-fe6a-4f37-8b49-671b5627f5d3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire l'expression d'une fonction affine sur sa droite",
+					"templateId": "51a8db37-292e-4e12-8688-a71cddecc576",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer une fonction affine par deux images",
+					"templateId": "8725107f-da05-4044-a574-0fa76af92500",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "44601a7c-411d-4fa9-a92b-f311a9d8d98d",
+			"title": "3e · Coefficients lus sur la droite · Problèmes",
+			"series_type": "problems",
+			"notion": "coefficient directeur et ordonnée à l'origine",
+			"notion_node_id": "e3f91bf9-e5d6-4edd-821c-ab6f973b7476",
+			"group_name": "Coefficients lus sur la droite",
+			"part_name": "Fonctions affines",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : lire a et b sur une droite en contexte",
+					"templateId": "8df7498a-57b2-484f-b1cd-941206c3a6db",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ba414d47-d086-43e9-b9af-e08c3606474f",
+			"title": "3e · Fonctions affines · Bilan",
+			"series_type": "review",
+			"notion": "Fonctions affines",
+			"notion_node_id": "01303d39-dbe9-4183-b3bf-ed703598aec1",
+			"group_name": null,
+			"part_name": "Fonctions affines",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Lire les coefficients d'une fonction affine sur son expression",
+					"templateId": "9414e0a3-073c-4cd2-89c4-0d769fe60825",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer une image par une fonction affine",
+					"templateId": "15ddcc75-6c66-4ad1-a9e9-cd843241d006",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Représenter graphiquement une fonction affine",
+					"templateId": "b213f446-242b-4177-851a-2c50978a9f5f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2, 3, 4]
+				},
+				{
+					"modele": "Reconnaître une fonction affine",
+					"templateId": "1c5bce2c-5cdd-4c36-b11e-8b222844252f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire l'ordonnée à l'origine",
+					"templateId": "c64028b0-2001-4320-a02b-5d0692089d1a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire l'expression d'une fonction affine sur sa droite",
+					"templateId": "51a8db37-292e-4e12-8688-a71cddecc576",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un coefficient directeur fractionnaire",
+					"templateId": "b9771108-fe6a-4f37-8b49-671b5627f5d3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fonctions affines",
+					"templateId": "7a596506-330a-49f4-aa16-3dbb3e0e1c75",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : expression d'une fonction affine, que faire ?",
+					"templateId": "d2f5d635-07c8-45b2-907d-9d53993ca472",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un tarif affine, image et antécédent",
+					"templateId": "1250978f-1852-469b-970b-365d060fb3dc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la droite d'une fonction affine",
+					"templateId": "c6a30a08-357b-4766-9e1d-b31a9aadf644",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quels points pour tracer la droite d'une fonction affine ?",
+					"templateId": "3b107d4d-297e-432a-81be-af9e0690a2af",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux, lire a et b sur une droite",
+					"templateId": "5f352295-0c9e-4a18-9c98-8b423d04886b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : lire a et b sur la droite d'une fonction affine",
+					"templateId": "bd86ee42-a529-43fb-ae24-a3d15265f719",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : lire a et b sur une droite en contexte",
+					"templateId": "8df7498a-57b2-484f-b1cd-941206c3a6db",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a011305e-9401-4d46-b8cd-7eb46a86ab0c",
+			"title": "3e · Préparation · Repère et coordonnées",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Lire les coordonnées d'un point",
+					"templateId": "d4f38d30-3575-472f-827c-cc2d8ad6c651",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3]
+				},
+				{
+					"modele": "Placer un point de coordonnées données",
+					"templateId": "d4d56c1b-d411-49fc-a314-dc2bf14bf05e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
