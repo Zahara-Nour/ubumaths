@@ -898,6 +898,12 @@
 					"variations": [0]
 				},
 				{
+					"modele": "Cours : moyenne, linéarité et ajout d'une valeur",
+					"templateId": "aa37aa1c-48ff-4092-85a0-ef4d2738a7da",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Linéarité de la moyenne",
 					"templateId": "ba0925ce-e338-4a87-91f5-270c55329e0b",
 					"quantity": 1,
