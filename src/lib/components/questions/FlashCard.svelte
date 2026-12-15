@@ -645,15 +645,12 @@
 			<div class="face relative h-full">
 				<!-- Verso : aucun mot du dictionnaire (R2, chantier mots-cliquables) -->
 				<LexiconOff>
-					<!-- Verso allégé : titre vert centré ; ni badge du type, ni intitulés, ni encadrés -->
+					<!-- Verso allégé : titre centré, couleur du texte (le vert dit « juste », David 2026-12-15) ; ni badge du type, ni intitulés, ni encadrés -->
 					<Card.Root
 						class={cn('face-card h-full', height && 'scrollable', flippable && 'reserve-bouton')}
 					>
 						<Card.Content class="space-y-6">
-							<p
-								class="text-center text-lg font-semibold text-green-600 dark:text-green-500"
-								data-verso-title
-							>
+							<p class="text-center text-lg font-semibold text-foreground" data-verso-title>
 								<!-- Le titre suit la vue (Q3c-3) -->
 								{isCourseCard ? 'Verso' : showCorrection ? 'Correction' : 'Réponse'}
 							</p>
