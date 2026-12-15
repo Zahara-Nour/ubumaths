@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V311 · L205 · M80 · C69 · D55 · T45 · E111
+Derniers numéros : V311 · L205 · M80 · C70 · D55 · T45 · E111
 
 ## Écarts
 
@@ -683,3 +683,4 @@ Derniers numéros : V311 · L205 · M80 · C69 · D55 · T45 · E111
 - D55 · décision produit · modèles · 3806ee3d « Résoudre x² = a » (3e, publié) répond S = {…} (forme du lycée) au lieu de la case x = ? du collège (enonces-redaction.md) ; gardé tel quel dans les séries de 3e (David, 2026-12-15) ; à reprendre par le lot de reprise des énoncés (corrections-modeles, R8 étape 6), avec ses erreurs prévues et ses specs · preuve : à la main · à faire
 - V310 · bug visible · palotins · Page Palotins du prof (src/routes/(protected)/dashboard/teacher/gamification/buddies/+page.svelte:75) : libellé « Niv. moy. », alors que le Compendium bannit « niveau » à l'écran (« tour de panse »). Relevé par le lot buddy-palotins de doc-en-clair, 2026-12-15 · preuve : commande `test -f 'src/routes/(protected)/dashboard/teacher/gamification/buddies/+page.svelte' && ! grep -q 'Niv. moy' 'src/routes/(protected)/dashboard/teacher/gamification/buddies/+page.svelte'` · à faire
 - V311 · bug visible · palotins · Changer de Palotin (src/lib/components/buddy/ChangePalotinModal.svelte:71) : tout échec du serveur (400, 404, 409, 500) donne le seul toast « Erreur lors du changement de Palotin » ; les messages du serveur (« Palotin modifié entre-temps, réessaie »…) n'arrivent jamais à l'élève. Relevé par le lot buddy-palotins de doc-en-clair, 2026-12-15 · preuve : à la main · à faire
+- C70 · commentaire périmé · contenu · Modèle publié ee0bb30c (« Balayage : la condition d'arrêt de la boucle », 3e) : son bloc scratch contient « répéter jusqu'à ce que <…> », non reconnu ; l'élève voit « Bloc scratch : programme non dessiné ». Écrire « <> » (case vide, reconnue). Relevé par series-3e-probabilites. · preuve : à la main · à faire
