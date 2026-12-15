@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : découpage et composition proposés._
+_Mis à jour le 2026-12-15 : composition validée, phase 0 du lot proposée._
 
-- **État** : découpage et composition publiés sur une seule page (validations 1 et 2) · **Prochaine action** : réponse
-  de David, puis phase 0 du lot (13 modèles neufs, 11 publiés à compléter) · **En attente de David** : « oui » ou
-  remarques sur la page et les 5 questions · **Pièges en cours** : aucun · **Worktree / branche** : aucun (ouvert au
-  premier fichier hors `docs/`).
+- **État** : découpage et composition validés (« oui ») ; phase 0 du lot écrite ci-dessous · **Prochaine action** :
+  réponse de David sur la phase 0, puis worktree `ubumaths-wt-series-3e-racine-carree` et lot · **En attente de
+  David** : « oui » ou remarques sur la phase 0 · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -82,7 +81,102 @@ compléter** (erreurs prévues) : voir `COMPLETER` dans le script.
    `niveauxAcceptes` vide ? Recommandation : oui.
 5. Pas de « Pour aller plus loin » ; le balayage de √a en Algorithmes ? Recommandation : oui.
 
+### Réponse de David (2026-12-15)
+
+« oui » à la page et aux cinq recommandations : trois parties, rangements du tableau, Algorithmes sans bilan ; bilan de
+« Équation x² = a » sous « x² = a » ; `3806ee3d` gardé en `S = {…}`, erreurs prévues dans cette forme, question
+signalée au chantier `corrections-modeles` ; Préparation en une série, `niveauxPreparation` `["4", "5"]`,
+`niveauxAcceptes` vide ; pas de « Pour aller plus loin », balayage de √a en Algorithmes.
+
+## Lot des modèles : phase 0 (proposée le 2026-12-15)
+
+13 modèles neufs, en brouillon, `grades: ['3']`, un point de 3e par modèle, rangés sur le nœud de leur point (les cinq
+points sont sur leur nœud). Titres vérifiés absents de la prod. **Formes** : Cours = 2 cartes (`courseCard`, chacune un
+modèle à part) et vrai/faux ou choix simple ; Méthodes = choix **simple** sans calcul, ou étapes à ranger ; Problèmes
+et Algorithmes = cases. Chaque variation a un coup de pouce. **Énoncés** (enonces-redaction.md) : phrase à trou
+(« L'équation $x^2 = 7$ a … »), consigne d'un problème dans l'énoncé, à l'impératif, avec un point ; aucune consigne
+commune ne s'applique (pas de formule seule). **Erreurs prévues** : trois par case à écrire (P1, ALG1), vraies erreurs
+d'élèves, avec leur message, vérifiées sur tous les tirages (aucune ne tombe sur la bonne réponse, deux erreurs d'une
+case jamais égales) ; choix, vrai/faux et étapes n'en ont pas : le piège de chaque option va dans la correction.
+**Question d'accès** : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**A. Résoudre x² = a · Cours** (3-008, « x² = a »)
+
+1. C1 « Carte : l'équation x² = a » : √a, nombre positif dont le carré vaut a ; a > 0 : deux solutions √a et −√a ;
+   a = 0 : une, 0 ; a < 0 : aucune (un carré est positif ou nul) ; exemples x² = 49, x² = 5, x² = −4.
+2. C2 « Cours : vrai ou faux sur l'équation x² = a » : 4 var. (x² = 9 a pour seule solution 3 : faux ; x² = −4 n'a
+   pas de solution : vrai ; x² = 0 a deux solutions : faux ; les solutions de x² = 7 sont √7 et −√7 : vrai). ×2
+3. C3 « Cours : combien de solutions pour x² = a ? » : choix simple (deux / une / aucune), 3 var. (a > 0 tiré ; a = 0 ;
+   x² + c = 0, c > 0 tiré). ×2
+
+**B. Résoudre x² = a · Méthodes** (3-008)
+
+1. M1 « Méthode : par quoi commencer pour résoudre une équation avec x² ? » : choix simple, 3 var. (kx² = c → diviser
+   par k ; x² − b = c → ajouter b ; x² + c = 0 → isoler x², aucune solution ; pièges : prendre la racine tout de
+   suite, diviser par 2, soustraire k). ×2
+2. M2 « Méthode : les étapes pour résoudre une équation avec x² » : kx² − c = 0, 4 étapes à ranger (kx² = c ; x² = a ;
+   a > 0 donc deux solutions ; x = √a ou x = −√a, valeurs tirées entières). ×1
+
+**C. Racine carrée en situation · Méthodes** (3-009, « techniques de calcul »)
+
+1. M3 « Méthode : quel calcul donne la longueur ? » : choix simple, 3 var. (côté d'un carré d'aire A → √A ; rayon d'un
+   disque d'aire A → √(A ÷ π) ; hauteur d'une échelle (Pythagore) → √(L² − d²) ; pièges du tableau de composition). ×2
+
+**D. Racine carrée en situation · Problèmes** (3-009)
+
+1. P1 « Problème : la chute d'un objet et le périmètre d'un carré » : une case avec unité, 2 var. — chute : d = 5t²,
+   durée de chute depuis h m, arrondie au dixième (la solution négative écartée dans la correction) ; erreurs : h ÷ 5
+   sans racine, √h ÷ 5, √h ; périmètre d'un carré d'aire A (carré parfait) : erreurs : √A sans × 4, A ÷ 4, 4A. ×2
+
+**E. La fonction carré · Cours** (3-046, « définition et courbe »)
+
+1. C4 « Carte : la fonction carré » : f(x) = x², tableau de −3 à 3, courbe (parabole, bloc `courbe`), symétrique par
+   rapport à l'axe des ordonnées, sommet O ; deux opposés ont la même image ; image toujours positive ou nulle.
+2. C5 « Cours : la fonction carré en 3e, vrai ou faux » : 4 var. (l'image de −3 est −9 : faux, valeur tirée ; la
+   courbe passe par (2 ; 4) : vrai ; −2 et 2 ont la même image : vrai ; la courbe est une droite : faux). ×2
+
+**F. Résoudre graphiquement · Méthodes** (3-053, « x² = k, x² < k »)
+
+1. M4 « Méthode : résoudre x² = a avec la courbe » : choix simple, 2 var. (x² = a : tracer y = a et lire les
+   abscisses des points d'intersection ; pièges : lire les ordonnées, tracer x = a, lire l'image de a ; y = −a ne
+   coupe pas la courbe → aucune solution ; pièges : deux solutions a et −a, une solution 0, √a). ×2
+
+**G. Résoudre graphiquement · Applications** (3-053)
+
+1. A1 « Valeurs approchées des solutions de x² = a sur la courbe » : choix simple, courbe et droite y = a (a non carré,
+   2 à 8, grille au pas 1, vérifiée sur petit téléphone), 2 var. (« environ » −√a et √a au dixième ; pièges : √a
+   seul, −a et a, −a² et a²). ×1
+
+**H. Approcher une racine carrée · Algorithmes** (3-049, « boucle non bornée »)
+
+1. ALG1 « Approcher une racine carrée par balayage » : programme Scratch, une case, 2 var. — « x prend 0 ; répéter
+   jusqu'à ce que x × x > a : ajouter 1 à x ; dire x − 1 » (la partie entière de √a ; erreurs : x sans le − 1,
+   a ÷ 2, √a arrondi quand il diffère) ; compteur n au pas de 1 jusqu'à n × n > 100a, puis « dire n / 10 » (valeur
+   par excès au dixième ; erreurs : un dixième de moins, n sans la division, a ÷ 2). ×2
+2. ALG2 « Balayage : la condition d'arrêt de la boucle » : choix simple (x × x > a ; pièges : x > a, x × x = a qui ne
+   s'arrête pas si a n'est pas un carré, x > √a qui suppose √a connu). ×1
+
+**I. Modèles publiés à compléter** (`export-question-templates.ts`, puis `update-published-questions.ts` lancé par David)
+
+Trois erreurs par case quand trois vraies erreurs existent, vérifiées sur tous les tirages :
+
+1. `3806ee3d` v0 à v4 (forme `S = {…}` gardée) : solution négative oubliée ; a ÷ 2 (ou ±a ÷ 2) ; ±√a pour a < 0
+   (v2) ; v3 : ±p²/q ou ±p/q² ; v4 : ±√c sans diviser par k.
+2. `70449b92` v0 à v3 : A ÷ 4 ; A ÷ 2 ; v1 : valeur arrondie au lieu de la valeur exacte ; v3 : (L + l) ÷ 2.
+3. `d9eb247d` v2 : √A sans ÷ π ; A ÷ π sans racine ; √(A ÷ 2π).
+4. `b14419e7` v1, v2 : somme des carrés au lieu de la différence ; racine oubliée ; différence des longueurs.
+5. `7407f328` v1 : −n² pour n négatif ; 2n ; n.
+6. `8cb2cdfd` v0 (deux cases) : −a et a ; −a² et a² ; v1 (x² = 0, case x = 0) : aucune erreur d'élève à prévoir dans
+   une case numérique, avertissement gardé, raison au journal.
+7. `4ce8eb3c` v1 à v3 : un tour de trop ou de moins ; dernier ajout oublié ; seuil donné tel quel.
+8. Préparation : `be35cd63` (2a ; a + 2 ; 10a, gardés hors des tirages où ils coïncident) ; `99f5a54a` (a² ; a²÷2 ;
+   2a… sur le radicande) ; `ce6c3465` (√a ; 2a ; a²) ; `207d451a` v0 (deux cases : m − 1 et m ; n ÷ 2 ; entiers
+   encadrant n au lieu de √n).
+
+Bilans (composition validée) : C2, C3, M1, M3, P1 (partie 1) ; C5, M4, A1 (partie 2), un exemplaire chacun.
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé (5 points), 14 modèles exportés et lus variation par variation, `question:specs` sur
   chacun ; découpage et composition publiés sur une seule page.
+- 2026-12-15 : découpage, composition et les 5 recommandations validés (« oui ») ; phase 0 du lot proposée.
