@@ -1,0 +1,88 @@
+{
+	"migration": "supabase/migrations/20261215180634_questions_1gen_series_ajustement_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "82ffb442-389c-4789-9062-8000853aafef",
+			"title": "Cours : tableau croisé, vrai ou faux",
+			"fichier": "C1-cours-tableau-croise-vrai-faux.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "0757d69d-2f87-4f25-aa62-ad1785fc35d8",
+			"title": "Cours : fréquence marginale ou conditionnelle ?",
+			"fichier": "C2-cours-frequence-marginale-ou-conditionnelle.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "fréquences marginales et conditionnelles",
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "bb9b2cc5-306c-4196-bd77-c89b3b898bb6",
+			"title": "Cours : comparer deux groupes, vrai ou faux",
+			"fichier": "C3-cours-comparer-deux-groupes-vrai-faux.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": null,
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "e943ddbd-2835-42f8-9cd6-448fdca7d117",
+			"title": "Cours : ajuster un nuage par une droite (carte)",
+			"fichier": "C4-cours-carte-ajuster-un-nuage.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-003"]
+		},
+		{
+			"id": "25014feb-1962-482e-9e25-91051d693b0c",
+			"title": "Cours : ajustement affine, vrai ou faux",
+			"fichier": "C5-cours-ajustement-affine-vrai-faux.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-003"]
+		},
+		{
+			"id": "f60a9ce4-7051-4c43-b94b-17e51c40017f",
+			"title": "Méthode : quelle fréquence pour comparer deux groupes ?",
+			"fichier": "M1-methode-quelle-frequence-pour-comparer.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "fréquences marginales et conditionnelles",
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "b4eae937-034a-45e1-8b34-1efd468af1e3",
+			"title": "Méthode : la droite de Mayer (étapes)",
+			"fichier": "M2-methode-droite-de-mayer.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-007"]
+		},
+		{
+			"id": "b08b60c8-a486-45c5-8899-515cfa613c6b",
+			"title": "Problème : comparer deux groupes avec un tableau croisé",
+			"fichier": "P1-probleme-comparer-deux-groupes-tableau-croise.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": null,
+			"points": ["1GEN-001"]
+		},
+		{
+			"id": "814ef673-aa60-4d0a-9ad3-cee83a15078f",
+			"title": "Problème : ajuster par la droite de Mayer, puis prévoir",
+			"fichier": "P2-probleme-mayer-puis-prevoir.json",
+			"branche": "Statistiques",
+			"notion": "Statistique à deux variables",
+			"sousNotion": "ajustement affine",
+			"points": ["1GEN-045"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
