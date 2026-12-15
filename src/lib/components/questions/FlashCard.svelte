@@ -55,7 +55,6 @@
 	import { computeBlankColors } from './blank-verdicts';
 	import { provideAnswerPreparations } from '#lib/components/question-inputs/answer-preparations.ts';
 	import { MarkdownRenderer } from '#lib/components/markdown/index.ts';
-	import InlineMarkdown from '#lib/components/markdown/InlineMarkdown.svelte';
 	import { templateGenericFunctions } from '#lib/questions/generic-functions.ts';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
 	import { provideLawCursorOff } from '#lib/components/markdown/law-cursor.ts';
@@ -65,7 +64,7 @@
 	} from '#lib/components/markdown/content-digit-grouping.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
-	import { RotateCw, Check, X, AlertCircle, TriangleAlert, Lightbulb } from '@lucide/svelte';
+	import { RotateCw, Check, X, TriangleAlert, Lightbulb } from '@lucide/svelte';
 	import { splitCorrectionDetail } from '#lib/questions/correction-detail.ts';
 	import { cn } from '#lib/utils.ts';
 	import FlipCard from '#lib/components/FlipCard.svelte';
@@ -172,7 +171,6 @@
 	// Cases à préparer avant la validation (programme Python : il tourne d'abord)
 	const preparations = provideAnswerPreparations();
 	let isCorrect = $state(false);
-	let validationFeedback = $state('');
 
 	// Statistics tracking
 	let startTime = $state<number | null>(null);
@@ -396,7 +394,6 @@
 			answer: { values: [...fillBlankValues], latex: [...fillBlankValuesLatex] }
 		};
 		isCorrect = validationResult.isCorrect;
-		validationFeedback = validationResult.feedback || '';
 		blankFeedback = validationResult.blankFeedback ?? [];
 
 		const answerData: AnswerData = {
@@ -581,48 +578,6 @@
 										</Button>
 									</div>
 								{/if}
-
-								{#if isSubmitted && showValidationFeedback && globalVerdict}
-									<!-- Même statut que le badge du verso : barème de l'évaluation (Q105) -->
-									<div
-										class={cn(
-											'mt-4 flex items-center gap-3 rounded-lg border-2 p-4',
-											globalVerdict.kind === 'half'
-												? 'border-yellow-600 bg-yellow-100 text-yellow-900 dark:bg-yellow-950 dark:text-yellow-200'
-												: globalVerdict.kind === 'correct'
-													? 'border-green-600 bg-green-100 text-green-900 dark:bg-green-950 dark:text-green-200'
-													: 'border-red-600 bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-200'
-										)}
-										data-testid="front-verdict"
-										data-kind={globalVerdict.kind}
-									>
-										{#if globalVerdict.kind === 'half'}
-											<AlertCircle class="h-6 w-6 flex-shrink-0" />
-										{:else if globalVerdict.kind === 'correct'}
-											<Check class="h-6 w-6 flex-shrink-0" />
-										{:else}
-											<X class="h-6 w-6 flex-shrink-0" />
-										{/if}
-										<div class="flex-1">
-											<p class="font-semibold">{globalVerdict.label}</p>
-											{#if validationFeedback}
-												<!-- Message écrit par un auteur (règle) : peut contenir une formule `$x>0$` -->
-												<p class="mt-1 text-sm opacity-90">
-													<InlineMarkdown content={validationFeedback} {genericFunctions} />
-												</p>
-											{/if}
-										</div>
-									</div>
-								{/if}
-							</div>
-						{/if}
-
-						{#if interactive && attempts > 0}
-							<div class="flex items-center gap-2 text-sm text-muted-foreground">
-								<AlertCircle class="h-4 w-4" />
-								<span>
-									Tentative {attempts}{#if maxAttempts > 0}/{maxAttempts}{/if}
-								</span>
 							</div>
 						{/if}
 					</Card.Content>

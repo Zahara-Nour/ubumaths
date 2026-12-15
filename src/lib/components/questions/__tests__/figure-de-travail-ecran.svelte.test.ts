@@ -122,9 +122,10 @@ function validateButton(container: HTMLElement): HTMLButtonElement {
 }
 
 async function verdictKind(container: HTMLElement): Promise<string | null> {
-	await expect.poll(() => container.querySelector('[data-testid="front-verdict"]')).not.toBeNull();
+	// Statut = pastille du verso (plus de bandeau au recto, David 2026-12-15)
+	await expect.poll(() => container.querySelector('[data-testid="global-verdict"]')).not.toBeNull();
 	return (
-		container.querySelector('[data-testid="front-verdict"]')?.getAttribute('data-kind') ?? null
+		container.querySelector('[data-testid="global-verdict"]')?.getAttribute('data-kind') ?? null
 	);
 }
 
@@ -154,9 +155,21 @@ describe('figure de travail + case choix : saisie et verdict', () => {
 		expect(await verdictKind(container)).toBe('incorrect');
 		expect(container.textContent).not.toContain('blancs suivants');
 		expect(container.textContent).not.toContain('pas tout complété');
-		// Le message du choix une seule fois (pas de « Blanc 1 : » qui le répète)
-		await expect.poll(() => container.textContent).toContain('Le choix correct');
-		expect(container.textContent?.split('Le choix correct').length).toBe(2);
+		// Plus de bandeau au recto (David, 2026-12-15) : « Le choix correct est : B »
+		// n'est plus écrit ; le verso montre le choix coché faux et le bon choix
+		const back = container.querySelector('.flip-card-back') as HTMLElement;
+		await expect
+			.poll(() =>
+				[...back.querySelectorAll<HTMLElement>('.choice-list [data-status]')].map(
+					(item) => item.dataset.status
+				)
+			)
+			.toContain('incorrect');
+		const statuses = [...back.querySelectorAll<HTMLElement>('.choice-list [data-status]')].map(
+			(item) => item.dataset.status
+		);
+		expect(statuses.some((status) => status === 'solution' || status === 'correct')).toBe(true);
+		expect(container.textContent).not.toContain('Le choix correct');
 	});
 
 	it('après Valider : les traits restent, gris, ni verts ni bonne droite', async () => {
