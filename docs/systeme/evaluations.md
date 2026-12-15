@@ -418,7 +418,9 @@ sa trace **dès la réponse**, avec le **verdict du navigateur** : `buildSeriesT
 (voir [srs.md](srs.md#note--réussite)). Flash-cards : au clic « Réussi / Pas réussi » du premier tour
 (lieu `flash_cards`, « Revoir » n'écrit rien). Saisie (PR 5) : à « Valider » du premier tour (lieu
 `typing`, réponse et verdict par case, **aucune durée** : N11) ; carte de cours au clic « Réussi / Pas
-réussi » (trace `student_self`, la route lit la nature « carte » en base) ; « Revoir » n'écrit rien. La
+réussi » (trace `student_self`, la route lit la nature « carte » en base) ; « Revoir » n'écrit rien.
+Visiteur non connecté (rien n'est enregistré) : la carte de cours retournée n'offre qu'un bouton
+« Suivante », et elle ne revient pas dans « Revoir » (décision de David du 2026-12-15). La
 carte ne se retourne qu'après « Valider » (`FlashCard` `flipOnSubmit`, `flippable` faux avant) : valider
 à vide montre la réponse. `FlashCard` n'envoie plus de trace elle-même. Contrôle blanc : à « Valider » ou au chrono écoulé
 (lieu `mock_test`, durée de réponse depuis l'affichage, plafonnée à la durée de la question, fin
