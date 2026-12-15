@@ -659,26 +659,6 @@
 								<!-- Carte de cours : le verso EST la correction (source unique partagée) -->
 								<CourseCardBack correction={instance.correction} {genericFunctions} />
 							{:else}
-								{#if globalVerdict}
-									<!-- Statut gardé dans les deux vues (Q3c-2) -->
-									<p class="flex justify-center">
-										<span
-											class="verdict-badge verdict-{globalVerdict.kind}"
-											data-testid="global-verdict"
-											data-kind={globalVerdict.kind}
-										>
-											{#if globalVerdict.kind === 'correct'}
-												<Check class="h-3.5 w-3.5" aria-hidden="true" />
-											{:else if globalVerdict.kind === 'half'}
-												<TriangleAlert class="h-3.5 w-3.5" aria-hidden="true" />
-											{:else}
-												<X class="h-3.5 w-3.5" aria-hidden="true" />
-											{/if}
-											{globalVerdict.label}
-										</span>
-									</p>
-								{/if}
-
 								{#if showCorrection}
 									<div class="correction-steps">
 										{#if correctionMarkdown}
@@ -729,6 +709,29 @@
 							{/if}
 						</Card.Content>
 					</Card.Root>
+
+					{#if globalVerdict && !isCourseCard}
+						<!-- Statut gardé dans les deux vues (Q3c-2) : pastille dans le coin, façon
+						     TinyMath (David, 2026-12-15) ; la forme de l'icône et le libellé lu
+						     disent le statut, pas la couleur seule -->
+						<span
+							class="verdict-badge verdict-{globalVerdict.kind}"
+							data-testid="global-verdict"
+							data-kind={globalVerdict.kind}
+							role="img"
+							aria-label={globalVerdict.label}
+							title={globalVerdict.label}
+						>
+							{#if globalVerdict.kind === 'correct'}
+								<Check class="h-5 w-5" strokeWidth={3} aria-hidden="true" />
+							{:else if globalVerdict.kind === 'half'}
+								<TriangleAlert class="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+							{:else}
+								<X class="h-5 w-5" strokeWidth={3} aria-hidden="true" />
+							{/if}
+							<span class="sr-only">{globalVerdict.label}</span>
+						</span>
+					{/if}
 
 					{#if flippable}
 						<button
@@ -835,29 +838,33 @@
 		overflow-x: auto;
 	}
 
-	/* Statut global (même barème et mêmes couleurs que CorrectionCard) */
+	/* Statut global : pastille ronde pleine dans le coin haut droit du verso (TinyMath) ;
+	   icône blanche sur les teintes foncées du mode clair, sombre sur celles du mode sombre */
 	.verdict-badge {
+		position: absolute;
+		top: 0.625rem;
+		right: 0.625rem;
+		z-index: 10;
 		display: inline-flex;
 		align-items: center;
-		gap: 0.25rem;
-		border: 1px solid currentColor;
+		justify-content: center;
+		width: 2.25rem;
+		height: 2.25rem;
 		border-radius: 9999px;
-		padding: 0.125rem 0.625rem;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		white-space: nowrap;
+		color: light-dark(#ffffff, #1a1a1a);
+		box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
 	}
 
 	.verdict-correct {
-		color: var(--color-answer-correct);
+		background: var(--color-answer-correct);
 	}
 
 	.verdict-half {
-		color: var(--color-answer-unoptimal);
+		background: var(--color-answer-unoptimal);
 	}
 
 	.verdict-incorrect {
-		color: var(--color-answer-incorrect);
+		background: var(--color-answer-incorrect);
 	}
 
 	.statement-section,
