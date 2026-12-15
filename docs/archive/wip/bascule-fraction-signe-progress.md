@@ -8,13 +8,9 @@ status: migration de contenu écrite, PR ouverte
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR #3603 remise à jour._
+_Mis à jour le 2026-12-15, après #3603. **Chantier clos.**_
 
-- **État** : migration régénérée sur le contenu de la prod du 2026-12-15 (`20261215110605_…`), test d'intégration vert ; #3595 et #3598 sont dans `origin/production`
-- **Prochaine action** : CI verte → merge, puis `migration list --linked` (aucune autre en attente), puis `db:migrate`
-- **En attente de David** : rien
-- **Pièges en cours** : d4f38d30 change aussi par d'autres lots (3e fonctions affines, 2026-12-15) : si la garde refuse au `db:migrate`, régénérer depuis la prod (`migration-contenu.ts`) plutôt que forcer
-- **Worktree / branche** : `../ubumaths-wt-bascule-fraction-signe`, `feat/bascule-fraction-signe`
+- **État** : #3603 mergée ; migration `20261215110605_…` en prod (jouée par le `db:migrate` d'une autre session, 12 h 23), contenu de a692569a et d4f38d30 vérifié égal à l'« après » de la fixture · **Prochaine action** : aucune · **En attente de David** : rien · **Worktree / branche** : retirés
 
 ## 1. Travail (2026-12-02)
 
