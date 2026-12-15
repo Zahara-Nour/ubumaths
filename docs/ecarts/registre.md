@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V290 · L197 · M80 · C68 · D53 · T45 · E109
+Derniers numéros : V292 · L197 · M80 · C68 · D53 · T45 · E109
 
 ## Écarts
 
@@ -649,3 +649,5 @@ Derniers numéros : V290 · L197 · M80 · C68 · D53 · T45 · E109
 - V289 · bug visible · cours et cahier de texte · libellés : tableau « Progression des eleves » d'un chapitre sans accents (« Eleve », « Complete », « Non complete », « Aucun eleve », StudentProgressTable.svelte) sous le titre « Progression des Galopins » ; « Cahier de textes » (menu) / « Cahier de Texte » (titres prof et élève) / « Cahier de texte » (lien public, retour) ; menu « Mes cours » / page « Gestion des cours » ; espace manquant dans « Seconde Locale- 2nde » (semaine du cahier, prof et élève, et page d'une séance). Relevé par le chantier doc-en-clair, 2026-12-15 · preuve : à la main · à faire
 - L197 · bug latent · page Documentation (admin) · une doc dont l'en-tête couvre: liste deux fois le même chemin fait planter sa page (each_key_duplicate, DocArticle.svelte, #each couvre as path (path)) : erreur 500 côté client, doc illisible ; vu sur cours-et-chapitres.md (src/routes/api/teacher/journal/** en double, doublon retiré le 2026-12-15) ; correctif probable : dédoublonner à la lecture ou refuser le doublon dans docs:check. Relevé par le chantier doc-en-clair, 2026-12-15 · preuve : à la main · à faire
 - V290 · bug visible · questions · « Ma série » (/automaths/panier) : le bouton « Export PDF » (« Imprimer les questions ») n'exporte rien, il ouvre une alerte du navigateur « Export PDF - Fonctionnalité à venir ! » (src/routes/(public)/automaths/panier/+page.svelte ~l. 268-272). Relevé par le lot questions de doc-en-clair, 2026-12-15 · preuve : commande `! grep -q "Fonctionnalité à venir" 'src/routes/(public)/automaths/panier/+page.svelte'` · à faire
+- V291 · bug visible · exercices · page élève d'un exercice sur téléphone (dashboard/student/exercises/[id], iPhone) : le bouton « Marquer comme complété » déborde de la carte à droite et sort coupé ; sous le titre, « Niveaux: 1_SPE » (code brut) et la catégorie non traduite. Vu par pnpm voir pendant doc-en-clair, 2026-12-15 · preuve : à la main · à faire
+- V292 · bug visible · exercices · liste « Banque de Corvées » (contenu/exercices) en ordinateur 1440 px : la colonne « Actions » est coupée à droite (seule l'icône Prévisualiser se voit) ; « 456 Corvées trouvés » (accord) ; erreur de console node_invalid_placement_ssr, un bouton dans le bouton d'une infobulle (famille de E80). Vu par pnpm voir pendant doc-en-clair, 2026-12-15 · preuve : à la main · à faire
