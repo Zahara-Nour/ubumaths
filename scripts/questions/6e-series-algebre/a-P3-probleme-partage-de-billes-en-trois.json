@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > nombre inconnu",
+		"point": "6-142"
+	},
+	"title": "Problème : un partage de billes en trois",
+	"description": "Problème sans schéma donné : N billes partagées en trois, Léa 2 fois plus que Tom, Zoé k de plus que Tom (valeurs tirées ; erreurs prévues : N ÷ 3, écart oublié, écart ajouté)",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Tom, Léa et Zoé se partagent ${{N}}$ billes. Léa en a $2$ fois plus que Tom, et Zoé en a ${{k}}$ de plus que Tom.\n\nTom a $?$ billes.\n\nLéa a $?$ billes.\n\nZoé a $?$ billes.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "8..60"
+				},
+				{
+					"name": "j",
+					"expression": "1..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:4*j"
+				},
+				{
+					"name": "N",
+					"expression": "eval:4*t+k"
+				}
+			],
+			"conditions": ["k<t", "t!=2*k", "4*t!=11*k", "2*t!=7*k", "mod((t+k),3)=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/3}}",
+							"message": "Tu as partagé les billes en trois parts égales, mais Léa en a deux fois plus que Tom et Zoé quelques-unes de plus : les trois parts ne sont pas égales.",
+							"label": "Total ÷ 3"
+						},
+						{
+							"answer": "{{eval:N/4}}",
+							"message": "Tu as oublié les billes que Zoé a de plus : retire-les du total avant de partager en quatre parts égales.",
+							"label": "Écart oublié"
+						},
+						{
+							"answer": "{{eval:(N+k)/4}}",
+							"message": "Tu as ajouté au total les billes que Zoé a de plus : il faut les retirer, pour qu'il ne reste que des parts égales.",
+							"label": "Écart ajouté"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/3}}",
+							"message": "Tu as partagé les billes en trois parts égales, mais Léa en a deux fois plus que Tom et Zoé quelques-unes de plus : les trois parts ne sont pas égales.",
+							"label": "Total ÷ 3"
+						},
+						{
+							"answer": "{{eval:N/2}}",
+							"message": "Tu as oublié les billes que Zoé a de plus : retire-les du total avant de partager en quatre parts égales.",
+							"label": "Écart oublié"
+						},
+						{
+							"answer": "{{eval:(N+k)/2}}",
+							"message": "Tu as ajouté au total les billes que Zoé a de plus : il faut les retirer, pour qu'il ne reste que des parts égales.",
+							"label": "Écart ajouté"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:t+k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N/3}}",
+							"message": "Tu as partagé les billes en trois parts égales, mais Léa en a deux fois plus que Tom et Zoé quelques-unes de plus : les trois parts ne sont pas égales.",
+							"label": "Total ÷ 3"
+						},
+						{
+							"answer": "{{eval:N/4+k}}",
+							"message": "Tu as oublié les billes que Zoé a de plus : retire-les du total avant de partager en quatre parts égales.",
+							"label": "Écart oublié"
+						},
+						{
+							"answer": "{{eval:(N+k)/4+k}}",
+							"message": "Tu as ajouté au total les billes que Zoé a de plus : il faut les retirer, pour qu'il ne reste que des parts égales.",
+							"label": "Écart ajouté"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Le schéma.** Une part pour Tom ; deux parts pour Léa ; une part et ${{k}}$ billes pour Zoé.\n\n```schema-barres\nTom : ? (3)\nLéa : ? (3) ; ? (3)\nZoé : ? (3) ; {{k}} (1,5)\ntotal : {{N}} billes\n```\n\n",
+					"**Quatre parts égales.** On enlève les ${{k}}$ billes de Zoé : ${{N}} - {{k}} = {{eval:N-k}}$. Il reste $4$ parts égales.",
+					"**Tom.** ${{eval:N-k}} \\div 4 = \\textcolor{{{color:primary.0}}}{{{t}}}$ billes.",
+					"**Léa et Zoé.** $2 \\times {{t}} = \\textcolor{{{color:primary.0}}}{{{eval:2*t}}}$ billes et ${{t}} + {{k}} = \\textcolor{{{color:primary.0}}}{{{eval:t+k}}}$ billes."
+				]
+			},
+			"hint": "Dessine la barre de Tom, puis celles de Léa et de Zoé à partir d'elle. Que faut-il enlever du total pour n'avoir que des parts égales ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 25 ; 50 ; 33",
+			"variationIndex": 0,
+			"variables": {
+				"t": "25",
+				"j": "2"
+			},
+			"answers": ["25", "50", "33"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as partagé les billes en trois parts égales, mais Léa en a deux fois plus que Tom et Zoé quelques-unes de plus : les trois parts ne sont pas égales.",
+			"variationIndex": 0,
+			"variables": {
+				"t": "25",
+				"j": "2"
+			},
+			"answers": ["36", "50", "33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé les billes en trois parts égales, mais Léa en a deux fois plus que Tom et Zoé quelques-unes de plus : les trois parts ne sont pas égales."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as oublié les billes que Zoé a de plus : retire-les du total avant de partager en quatre parts égales.",
+			"variationIndex": 0,
+			"variables": {
+				"t": "25",
+				"j": "2"
+			},
+			"answers": ["27", "50", "33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les billes que Zoé a de plus : retire-les du total avant de partager en quatre parts égales."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as ajouté au total les billes que Zoé a de plus : il faut les retirer, pour qu'il ne reste que des parts égales.",
+			"variationIndex": 0,
+			"variables": {
+				"t": "25",
+				"j": "2"
+			},
+			"answers": ["29", "50", "33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au total les billes que Zoé a de plus : il faut les retirer, pour qu'il ne reste que des parts égales."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as partagé les billes en trois parts égales, mais Léa en a deux fois plus que Tom et Zoé quelques-unes de plus : les trois parts ne sont pas égales.",
+			"variationIndex": 0,
+			"variables": {
+				"t": "25",
+				"j": "2"
+			},
+			"answers": ["25", "36", "33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé les billes en trois parts égales, mais Léa en a deux fois plus que Tom et Zoé quelques-unes de plus : les trois parts ne sont pas égales."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as oublié les billes que Zoé a de plus : retire-les du total avant de partager en quatre parts égales.",
+			"variationIndex": 0,
+			"variables": {
+				"t": "25",
+				"j": "2"
+			},
+			"answers": ["25", "54", "33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les billes que Zoé a de plus : retire-les du total avant de partager en quatre parts égales."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as ajouté au total les billes que Zoé a de plus : il faut les retirer, pour qu'il ne reste que des parts égales.",
+			"variationIndex": 0,
+			"variables": {
+				"t": "25",
+				"j": "2"
+			},
+			"answers": ["25", "58", "33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au total les billes que Zoé a de plus : il faut les retirer, pour qu'il ne reste que des parts égales."
+			}
+		},
+		{
+			"description": "Case 3, erreur prévue : Tu as partagé les billes en trois parts égales, mais Léa en a deux fois plus que Tom et Zoé quelques-unes de plus : les trois parts ne sont pas égales.",
+			"variationIndex": 0,
+			"variables": {
+				"t": "25",
+				"j": "2"
+			},
+			"answers": ["25", "50", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé les billes en trois parts égales, mais Léa en a deux fois plus que Tom et Zoé quelques-unes de plus : les trois parts ne sont pas égales."
+			}
+		},
+		{
+			"description": "Case 3, erreur prévue : Tu as oublié les billes que Zoé a de plus : retire-les du total avant de partager en quatre parts égales.",
+			"variationIndex": 0,
+			"variables": {
+				"t": "25",
+				"j": "2"
+			},
+			"answers": ["25", "50", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les billes que Zoé a de plus : retire-les du total avant de partager en quatre parts égales."
+			}
+		},
+		{
+			"description": "Case 3, erreur prévue : Tu as ajouté au total les billes que Zoé a de plus : il faut les retirer, pour qu'il ne reste que des parts égales.",
+			"variationIndex": 0,
+			"variables": {
+				"t": "25",
+				"j": "2"
+			},
+			"answers": ["25", "50", "37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté au total les billes que Zoé a de plus : il faut les retirer, pour qu'il ne reste que des parts égales."
+			}
+		}
+	]
+}

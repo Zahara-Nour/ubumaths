@@ -1,0 +1,180 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > nombre inconnu",
+		"point": "6-142"
+	},
+	"title": "Problème : l'album et le livre",
+	"description": "Problème sans schéma donné : deux objets à T € ensemble, l’un n fois plus cher (n de 4 à 6), trouver les deux prix (valeurs tirées ; erreurs prévues : T ÷ n, T ÷ 2, T ÷ (n − 1) ; total, prix du livre)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un album et un livre coûtent ${{T}}$ € ensemble. L'album coûte ${{n}}$ fois plus cher que le livre.\n\nLe livre coûte $?$ €.\n\nL'album coûte $?$ €.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..6"
+				},
+				{
+					"name": "m",
+					"expression": "1..10"
+				},
+				{
+					"name": "l",
+					"expression": "eval:m*n*(n-1)"
+				},
+				{
+					"name": "T",
+					"expression": "eval:(n+1)*l"
+				}
+			],
+			"conditions": ["l<=90"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{l}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:T/n}}",
+							"message": "Tu as oublié une part : l'album compte autant de parts que le nombre de fois, et le livre une part de plus. Partage le total entre toutes ces parts.",
+							"label": "Total ÷ n"
+						},
+						{
+							"answer": "{{eval:T/2}}",
+							"message": "Tu as partagé le total en deux parts égales, mais l'album coûte plusieurs fois plus cher que le livre : les deux prix ne sont pas égaux.",
+							"label": "Total ÷ 2"
+						},
+						{
+							"answer": "{{eval:T/(n-1)}}",
+							"message": "Tu as partagé comme pour un écart : ici, on connaît le total, et il contient la part du livre et toutes celles de l'album.",
+							"label": "Total ÷ (n − 1)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:n*l}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:T/2}}",
+							"message": "Tu as partagé le total en deux parts égales, mais l'album coûte plusieurs fois plus cher que le livre : les deux prix ne sont pas égaux.",
+							"label": "Total ÷ 2"
+						},
+						{
+							"answer": "{{T}}",
+							"message": "Tu as donné le prix des deux objets ensemble : l'album seul coûte moins que le total.",
+							"label": "Le total"
+						},
+						{
+							"answer": "{{l}}",
+							"message": "Tu as donné le prix du livre, une seule part : l'album en compte plusieurs.",
+							"label": "Prix du livre"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Le schéma.** Une part pour le livre ; ${{n}}$ parts égales pour l'album.\n\n```schema-barres\nLivre : ?\nAlbum : ? ; ? ; ?{{if:n>3| ; ?|}}{{if:n>4| ; ?|}}{{if:n>5| ; ?|}}\ntotal : {{T}} €\n```\n\n",
+					"**Les parts.** $1 + {{n}} = {{eval:n+1}}$ parts égales en tout.",
+					"**Le livre.** ${{T}} \\div {{eval:n+1}} = \\textcolor{{{color:primary.0}}}{{{l}}}$ €.",
+					"**L'album.** ${{n}} \\times {{l}} = \\textcolor{{{color:primary.0}}}{{{eval:n*l}}}$ €."
+				]
+			},
+			"hint": "Dessine la barre du livre, puis celle de l'album avec la barre du livre. Combien de parts égales comptes-tu en tout ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 24 ; 96",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "2"
+			},
+			"answers": ["24", "96"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as oublié une part : l'album compte autant de parts que le nombre de fois, et le livre une part de plus. Partage le total entre toutes ces parts.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "2"
+			},
+			"answers": ["30", "96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié une part : l'album compte autant de parts que le nombre de fois, et le livre une part de plus. Partage le total entre toutes ces parts."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as partagé le total en deux parts égales, mais l'album coûte plusieurs fois plus cher que le livre : les deux prix ne sont pas égaux.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "2"
+			},
+			"answers": ["60", "96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé le total en deux parts égales, mais l'album coûte plusieurs fois plus cher que le livre : les deux prix ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as partagé comme pour un écart : ici, on connaît le total, et il contient la part du livre et toutes celles de l'album.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "2"
+			},
+			"answers": ["40", "96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé comme pour un écart : ici, on connaît le total, et il contient la part du livre et toutes celles de l'album."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as partagé le total en deux parts égales, mais l'album coûte plusieurs fois plus cher que le livre : les deux prix ne sont pas égaux.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "2"
+			},
+			"answers": ["24", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé le total en deux parts égales, mais l'album coûte plusieurs fois plus cher que le livre : les deux prix ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as donné le prix des deux objets ensemble : l'album seul coûte moins que le total.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "2"
+			},
+			"answers": ["24", "120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le prix des deux objets ensemble : l'album seul coûte moins que le total."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as donné le prix du livre, une seule part : l'album en compte plusieurs.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "2"
+			},
+			"answers": ["24", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le prix du livre, une seule part : l'album en compte plusieurs."
+			}
+		}
+	]
+}
