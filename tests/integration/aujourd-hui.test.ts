@@ -190,6 +190,11 @@ describe("« Aujourd'hui » lu par l'élève", () => {
 		expect(view.items).toEqual([]);
 	});
 
+	it("le dernier jour de l'année scolaire n'est pas encore l'été", async () => {
+		const view = await getStudentToday(eleve, eleveId, boite([]), midi(isoPlus(200)));
+		expect(view.mode).toBe('school');
+	});
+
 	it("une école sans aucune année saisie n'est jamais en vacances", async () => {
 		const sansAnnee = (
 			await un<{ id: string }>(

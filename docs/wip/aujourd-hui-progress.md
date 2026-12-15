@@ -172,3 +172,6 @@ classes). Migration additive (une policy de lecture), tests d'intégration rouge
   vacances quand l'école a une année finie et aucune en cours (`betweenSchoolYears` de
   `getClassSessionCalendar`) ; sans école ou sans année saisie, jamais. « (5 min) » retiré : la
   ligne dit « Réviser quelques cartes ». Tests rouges puis verts (été en intégration, libellé).
+- Revue `code-reviewer` (PR été) : aucun bloquant ; mock complété ; cas « dernier jour de l'année »
+  testé. **Limite à dire à David** : une école dont on oublie de saisir l'année suivante reste
+  « en vacances » sans fin (borne possible : année finie depuis moins de N jours).
