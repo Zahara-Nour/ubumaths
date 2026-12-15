@@ -2,18 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot cahier + cours (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot fiches (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
-  `evaluations` (2), `cours-et-chapitres` (4 ; cahier ET cours ET programme : une seule doc). ·
-  **Prochaine action** : lot « fiches » (`fiches-et-pdf.md`), puis le reste de `systeme/`. ·
+  `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3). Parties du prof : toutes faites. ·
+  **Prochaine action** : le reste de `systeme/` (choisir l'ordre : ce que David utilise d'abord),
+  puis `pratiques/`. ·
   **En attente de David** : rien. ·
-  **Pièges** : classes locales aux noms non fictifs → Seconde Locale (`?class=`/`?classe=`),
-  jamais une liste ; une `zone=` plus haute que l'écran est coupée ; regarder chaque image ;
-  compte `eleve` = `eleve01` (ajouté en local à la Seconde Locale, déclaré 15 ans et plus) ;
-  captures sur données locales hors seed (`e56e750e…`, chapitre `e9e…e8`, séance `c6fe8e9d…`). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-cahier`, rien dessus :
-  à retirer, ou à garder pour les captures du lot suivant).
+  **Pièges** : classes locales aux noms non fictifs → Seconde Locale, jamais une liste ; une
+  `zone=` plus haute que l'écran est coupée ; regarder chaque image ; compte `eleve` = `eleve01` ;
+  données locales hors seed listées dans `pratiques/captures-de-la-doc.md` ; un onglet de page ne
+  s'ouvre pas par l'adresse (PDF d'une fiche : passer par le lien public du cahier). ·
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`, rien dessus ;
+  l'ancienne branche `docs/doc-en-clair-cahier` porte 2 commits déjà sur `main` : à supprimer
+  avec le worktree en fin de chantier).
 
 ## Demande de David (2026-12-14)
 
@@ -339,3 +341,25 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   Locale- 2nde ») → **V289**.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
   console. Revue : aucune (doc seule).
+
+## Lot fiches — `fiches-et-pdf.md` (2026-12-15)
+
+- « En clair » écrit sous l'intro, confronté au code par un agent en lecture seule (Sonnet) :
+  7 fausses corrigées (création sans langue ni notions : elles se règlent sur la fiche ; examen
+  blanc imprime aussi durée, points et total ; bouton « Nouvelle assignation », fenêtre
+  « Distribuer la fiche » ; le moment de la correction se règle après la création, « Manuel » /
+  « Immediat » / « Programme » ; trois boutons de l'élève « Non fait » / « OK » / « A revoir » ;
+  « Repasser en brouillon » existe ; QR code et pied de page propres à deux styles), imprécisions
+  reprises (libellés exacts, choix du PDF de l'élève, « Modifier l'assignation », « Corvées
+  individualisées » à la création seulement). Améliorations : registre (V255, V273, L157, L158,
+  L190, L191, E64) et ADR 0011, aucune inventée.
+- Données locales créées (Seconde Locale, base locale seulement) : distribution `b94eac0e…` de
+  « Second degré · Applications » (correction immédiate), séance publiée du 2026-12-08 qui cite la
+  fiche, lien de partage `DocCaptureSecondeLocale` (le jeton doit faire 16 à 64 caractères
+  alphanumériques, sans tiret).
+- Captures (3, regardées, aucun nom réel) : première page du PDF par le lien public du cahier
+  (l'aperçu se fabrique seul à l'ouverture ; `format=ordi`, en téléphone l'image était floue ;
+  54 Ko), cartes « Informations » et « Options » de la fiche (13 Ko), fiche sur le téléphone de
+  l'élève (29 Ko).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : tableau, texte, images ; 0
+  erreur de console. Revue : aucune (doc seule).
