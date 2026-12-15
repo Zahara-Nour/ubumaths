@@ -521,6 +521,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : vecteur directeur et pente d'une droite",
+					"templateId": "396096fe-fa69-4b85-b538-6f194227e976",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : équations d'une droite",
+					"templateId": "c48be9fb-178f-49f1-8188-206a62d8175e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Vecteur directeur d'une droite donnée par une équation",
 					"templateId": "36c21f21-fee5-4d2e-a191-364b42039cd1",
 					"quantity": 2,
