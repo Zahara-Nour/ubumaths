@@ -509,7 +509,9 @@ async function coloredSpans(
 
 async function answerWrongly(page: Page, card: Locator): Promise<void> {
 	await card.getByRole('button', { name: 'Valider' }).click();
-	await expect(card.getByText('Correction', { exact: true }).first()).toBeVisible();
+	// Le verso montre d'abord la réponse : « Correction » ouvre la correction écrite
+	await card.getByTestId('verso-toggle').click();
+	await expect(card.getByTestId('verso-toggle')).toHaveText('Réponse');
 	await page.waitForTimeout(500);
 }
 

@@ -161,6 +161,10 @@ async function caseState(page: Page): Promise<string> {
 async function validateEmpty(card: Locator): Promise<void> {
 	await card.getByRole('button', { name: 'Valider' }).click();
 	await expect(card.getByText('Correction', { exact: true }).first()).toBeVisible();
+	// Le verso montre d'abord la réponse : « Correction » ouvre la correction écrite
+	const toggle = card.getByTestId('verso-toggle');
+	if ((await toggle.count()) > 0) await toggle.click();
+	await expect(card.getByTestId('verso-toggle').filter({ hasText: 'Correction' })).toHaveCount(0);
 }
 
 /** Choisit la réponse `index` (0 = A) puis « Valider » ; rend le texte de la carte. */
@@ -415,6 +419,9 @@ test('#1664 — « Vrai ou Faux : racines et opérations » : 4 formes se tirent
 		const text = await chooseAndValidate(page, card, isTrue ? 0 : 1);
 		expect(text, `graine ${seed} (${form})`).toContain('Juste');
 		if (form === '√a × √b = √(a+b)') {
+			// Le verso montre d'abord la réponse : « Correction » ouvre le corrigé
+			await card.getByTestId('verso-toggle').click();
+			await expect(card.getByTestId('verso-toggle')).toHaveText('Réponse');
 			const rendered = await formulas(card);
 			const [a, b] = (product ?? []).slice(1).map(Number);
 			expect(rendered.join(' ')).toContain(`${a * b} \\neq ${a + b}`);
