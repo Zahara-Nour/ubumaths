@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V306 · L202 · M80 · C69 · D54 · T45 · E109
+Derniers numéros : V306 · L203 · M80 · C69 · D54 · T45 · E109
 
 ## Écarts
 
@@ -672,3 +672,4 @@ Derniers numéros : V306 · L202 · M80 · C69 · D54 · T45 · E109
 - V304 · bug visible · messagerie · Page Modération du prof : en-tête sans accents (title="Moderation", « Gerez les avertissements eleves et les signalements de messages », src/routes/(protected)/dashboard/teacher/moderation/+layout.svelte l. 33-34), titre « Modération » répété dans la page Gestion, colonne « Status » en anglais dans la liste des signalements (MessageReportsTable). Relevé par le chantier doc-en-clair, 2026-12-15 · preuve : commande `! grep -q 'title="Moderation"' 'src/routes/(protected)/dashboard/teacher/moderation/+layout.svelte'` · à faire
 - V305 · bug visible · documents · Page des documents du tuteur : titre « Documents RAG » (mot technique, aussi dans l'onglet) et aucun lien qui y mène ; le pomodoro n'a aucun menu pour le prof ni pour l'élève (seul l'admin y arrive, par « Suivi du site » puis l'onglet Pomodoro). Relevé par le chantier doc-en-clair (lot organisation), 2026-12-15 · preuve : à la main · suspendu avec le tuteur (D21, 2026-11-03) pour la page des documents
 - V306 · bug visible · export des compétences · Page « Export des compétences » (/dashboard/teacher/competences/export) : l'aperçu ne trie pas les élèves (ordre de lecture en base, vu 01, 20, 04, 12 sur la Seconde Locale) alors que le CSV les trie par « Nom Prénom » (export-csv.ts sortStudents) : l'écran et le fichier ne sont pas dans le même ordre ; « Maîtrise insuffisante » et « pas évalué » ont le même cercle vide ◯ (skills.ts), seule la ligne dessous (1 ou —) les distingue. Relevé par le lot export-competences de doc-en-clair, 2026-12-15 · preuve : à la main · à faire
+- L203 · bug latent · jeux · validate_riddle_attempt (validation à la main d'une réponse d'énigme par le prof) verse toute la valeur théorique (difficulté × 3/2/1, jusqu'à 9) par update_student_gidouilles à 2 arguments : ni plafond « 1 par jour et par jeu » de record_game_reward (la réponse jugée automatiquement ne rapporte que 1), ni ligne gidouilles_activity, donc rien au journal de l'élève ; le bouton du prof annonce « Valider (+N gidouilles) ». Relevé par le lot jeux de doc-en-clair, 2026-12-15 · preuve : à la main · à faire
