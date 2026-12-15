@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot écrit, PR ouverte._
+_Mis à jour le 2026-12-15, brouillons créés, migration de rangement écrite._
 
-- **État** : lot écrit sur `feat/series-seconde-droites` (14 neufs, 13 publiés complétés, lot `series-2de-droites`),
-  PR en cours · **Prochaine action** : après le merge, écritures en prod par David (`create-questions --publier`,
-  `update-published-questions --lot series-2de-droites --publier`), puis migration de rangement des 14 brouillons
-  · **En attente de David** : les deux écritures en prod, après le merge · **Pièges en cours** : modèle de chapitre en
-  `draft`, lié à aucune classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-droites`,
-  `feat/series-seconde-droites`.
+- **État** : #4137 mergée ; 14 brouillons créés en prod et 13 publiés complétés (par David) ; migration de rangement
+  sur `feat/series-seconde-droites-rangement` · **Prochaine action** : PR de la migration, merge, `db:migrate` par
+  David, puis relecture des 14 brouillons dans `/dev/modeles` · **En attente de David** : `db:migrate` après le merge ·
+  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
+  `../ubumaths-wt-series-seconde-droites-rangement`, `feat/series-seconde-droites-rangement`.
 
 ---
 
@@ -153,3 +152,8 @@ simulation, essai en base locale, brouillons créés en prod par David, migratio
   (6 %), `6564c2bf` (7 %), `8009fb19` v1 (7 à 17 %), `9a05a09f` (4 à 8 %), `f381c646` v0 (11 %), quand m = ±1 ou de
   petites valeurs rendent les erreurs égales. Hors lot, non touché : erreurs déjà publiées en doublon entre elles dans
   `7d6cf480` v0, `7f308eb4` v1, `e6552232` v2, v3.
+- 2026-12-15 : #4137 mergée. Worktree de rangement `ubumaths-wt-series-seconde-droites-rangement`. Écritures en prod
+  par David : `create-questions --publier` (14 brouillons créés, ids commités) ; `update-published-questions --lot
+series-2de-droites --publier` (13/13 modifiés, relus conformes). Migration
+  `20261215125439_questions_2de_series_droites_rangement_tags.sql` (outil) : test d'intégration vert avec, 4 échecs
+  sans.
