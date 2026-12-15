@@ -7,8 +7,7 @@ _Mis à jour le 2026-12-15, brouillons en prod, migration de rangement écrite._
 - **État** : 13 brouillons créés en prod (ids dans les fichiers) ; migration
   `20261215043844_questions_tcomp_densite_rangement_tags.sql` écrite et testée · **Prochaine action** : PR du lot +
   migration, merge, puis `db:migrate` (David), relecture dans `/dev/modeles?noeud=T_COMP&statut=draft` ·
-  **En attente de David** : `update-published-questions --lot densite-erreurs-tcomp --publier` (depuis le worktree tant
-  que le lot n'est pas sur `main`), puis `db:migrate` · **Pièges en cours** : modèle de chapitre sans chapitre de classe
+  **En attente de David** : `db:migrate` après le merge · **Pièges en cours** : modèle de chapitre sans chapitre de classe
   lié (0 publication) ; titres « Term Comp · Loi uniforme · … » déjà pris · **Worktree / branche** :
   `ubumaths-wt-series-tcomp-densite`, `feat/series-tcomp-densite`.
 
@@ -173,3 +172,5 @@ P2 + P3 ; ids disjoints ; seules les `expectedErrors` et leurs specs changent, c
   de la loi uniforme), W11 → TCOMP-375 (répartition de la loi exponentielle), W12 rangé sous Statistiques ›
   Échantillonnage › simulation (son point TCOMP-317 y est, comme `2bf630e5`). La notion de la série Algorithmes reste
   celle de son groupe.
+- 2026-12-15 : erreurs prévues des 12 publiés écrites en prod par David (12 modifiés, relus conformes).
+  `security-auditor` sur la migration : aucun finding bloquant (additive, 13 ids, gardes et rollback justes).
