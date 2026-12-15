@@ -5,8 +5,10 @@
 	},
 	"grade": "2",
 	"niveauxPreparation": ["3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "152dfce3-9a13-480b-abbf-09b7dc71ee56",
 			"title": "2nde · Vecteur directeur et pente · Cours",
 			"series_type": "course",
 			"notion": "vecteur directeur",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "dadcd672-c1df-4652-8cbd-d359a2a279aa",
 			"title": "2nde · Vecteur directeur et pente · Méthodes",
 			"series_type": "methods",
 			"notion": "vecteur directeur",
@@ -47,6 +50,7 @@
 			]
 		},
 		{
+			"id": "9c631909-d9d6-476f-a5d3-0ec92182faff",
 			"title": "2nde · Vecteur directeur et pente · Applications",
 			"series_type": "applications",
 			"notion": "vecteur directeur",
@@ -96,6 +100,7 @@
 			]
 		},
 		{
+			"id": "2f856102-a6c0-4273-9db6-3f9a439c587a",
 			"title": "2nde · Équation réduite, équation cartésienne · Cours",
 			"series_type": "course",
 			"notion": "équations de droites",
@@ -119,6 +124,7 @@
 			]
 		},
 		{
+			"id": "dc545aa2-b85b-4849-89ae-b91bf1739332",
 			"title": "2nde · Équation réduite, équation cartésienne · Méthodes",
 			"series_type": "methods",
 			"notion": "équations de droites",
@@ -136,6 +142,7 @@
 			]
 		},
 		{
+			"id": "2c950ab8-088a-4d78-a3d1-74b3fb091b36",
 			"title": "2nde · Équation réduite, équation cartésienne · Applications",
 			"series_type": "applications",
 			"notion": "équations de droites",
@@ -184,6 +191,7 @@
 			]
 		},
 		{
+			"id": "bc751335-d8ea-4703-a117-5c29d48ec611",
 			"title": "2nde · Équation réduite, équation cartésienne · Démonstrations",
 			"series_type": "proofs",
 			"notion": "équations de droites",
@@ -201,6 +209,7 @@
 			]
 		},
 		{
+			"id": "894d3d48-f410-4ac7-a968-f2295e3a765b",
 			"title": "2nde · Déterminer une équation de droite · Méthodes",
 			"series_type": "methods",
 			"notion": "équations de droites",
@@ -224,6 +233,7 @@
 			]
 		},
 		{
+			"id": "b58a1cf6-cc7f-47f0-8ab1-a8f28df7d48a",
 			"title": "2nde · Déterminer une équation de droite · Applications",
 			"series_type": "applications",
 			"notion": "équations de droites",
@@ -260,6 +270,7 @@
 			]
 		},
 		{
+			"id": "b2d3e78d-951d-49ac-bf00-a1064a1cf63f",
 			"title": "2nde · Déterminer une équation de droite · Problèmes",
 			"series_type": "problems",
 			"notion": "équations de droites",
@@ -277,6 +288,7 @@
 			]
 		},
 		{
+			"id": "e5ac0999-f4f0-43f4-8046-226afafc5a4e",
 			"title": "2nde · Déterminer une équation de droite · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "équations de droites",
@@ -294,6 +306,7 @@
 			]
 		},
 		{
+			"id": "5d89bcab-c672-4730-aff6-5c87f19f1915",
 			"title": "2nde · Équations de droites · Bilan",
 			"series_type": "review",
 			"notion": "Géométrie repérée",
@@ -440,6 +453,7 @@
 			]
 		},
 		{
+			"id": "4bbf051f-2277-428d-8508-c94c256cd3a8",
 			"title": "2nde · Points alignés · Méthodes",
 			"series_type": "methods",
 			"notion": "colinéarité",
@@ -457,6 +471,7 @@
 			]
 		},
 		{
+			"id": "cd96f6de-aecb-4e54-9c5a-2ec0e3f98271",
 			"title": "2nde · Points alignés · Applications",
 			"series_type": "applications",
 			"notion": "colinéarité",
@@ -480,6 +495,7 @@
 			]
 		},
 		{
+			"id": "d26f8de5-f3a4-448d-8929-cc8ce66a6c3f",
 			"title": "2nde · Points alignés · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "colinéarité",
@@ -497,6 +513,7 @@
 			]
 		},
 		{
+			"id": "4118ebdb-ba5c-46f0-9174-c71540ffad30",
 			"title": "2nde · Droites parallèles ou sécantes · Cours",
 			"series_type": "course",
 			"notion": "intersection de deux droites",
@@ -520,6 +537,7 @@
 			]
 		},
 		{
+			"id": "80b37624-a487-4313-8fe7-82d652af98ea",
 			"title": "2nde · Droites parallèles ou sécantes · Méthodes",
 			"series_type": "methods",
 			"notion": "intersection de deux droites",
@@ -537,6 +555,7 @@
 			]
 		},
 		{
+			"id": "e789df7a-5df4-4c67-8774-ee079d39f240",
 			"title": "2nde · Droites parallèles ou sécantes · Applications",
 			"series_type": "applications",
 			"notion": "intersection de deux droites",
@@ -579,6 +598,7 @@
 			]
 		},
 		{
+			"id": "cf30e32a-d681-4c22-b288-643388187782",
 			"title": "2nde · Droites parallèles ou sécantes · Problèmes",
 			"series_type": "problems",
 			"notion": "intersection de deux droites",
@@ -596,6 +616,7 @@
 			]
 		},
 		{
+			"id": "4ebcb7b8-d48c-4dec-a43d-cf476758004f",
 			"title": "2nde · Positions relatives · Bilan",
 			"series_type": "review",
 			"notion": "Géométrie",
@@ -674,6 +695,7 @@
 			]
 		},
 		{
+			"id": "e648b7f8-e461-4cbd-be2d-580447c17ba3",
 			"title": "2nde · Positions relatives · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Géométrie repérée",
@@ -697,6 +719,7 @@
 			]
 		},
 		{
+			"id": "1e16a6c7-ae74-4b71-b9ef-bee917ed789c",
 			"title": "2nde · Préparation · Lire une droite (3e)",
 			"section": "Préparation",
 			"items": [

@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, fichier des séries prêt, écriture en prod à lancer par David._
+_Mis à jour le 2026-12-15, séries écrites en prod par David, PR du fichier ouverte._
 
-- **État** : 14 neufs publiés (David) ; fichier `scripts/series/chapitres/2-droites.json` (22 séries, 124 q.) généré
-  par `docs/wip/questions/series-seconde-droites-fichier.py` ; simulation prod : 22 prêtes, 0 refus ; essai local
-  vert · **Prochaine action** : après l'écriture, vérifier en prod (22 séries, 22 rattachements, 0 publication : aucun
-  chapitre lié), commiter les ids, PR, merge, puis finir (§ 6 du skill) · **En attente de David** :
-  `creer-series-chapitre --publier` sur le fichier du worktree · **Pièges en cours** : modèle de chapitre en `draft`,
-  lié à aucune classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-droites-fichier`,
-  `feat/series-seconde-droites-fichier`.
+- **État** : 22 séries en prod (124 q.), rattachées au modèle de chapitre, Préparation dans sa section, aucune
+  publication (aucun chapitre lié) ; ids commités dans `scripts/series/chapitres/2-droites.json` · **Prochaine
+  action** : merger la PR du fichier, puis finir (§ 6 du skill `series-chapitre` : journal d'année, versement,
+  archivage) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
+  classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-droites-fichier`, `feat/series-seconde-droites-fichier`.
 
 ---
 
@@ -174,3 +172,6 @@ series-2de-droites --publier` (13/13 modifiés, relus conformes). Migration
   `source_id` ; 22 enregistrées, rattachées, publiées ; relance : 0 écriture ; `pnpm voir` prof (ordi) et élève (petit
   téléphone) : Préparation dans sa section, deux parties, groupes, deux bilans, « Pour aller plus loin », 0 erreur de
   console.
+- 2026-12-15 : David lance `creer-series-chapitre --publier` : 22 séries enregistrées, 22 rattachées, 0 publication.
+  Relu en prod : 22 séries, 22 rattachements au modèle, Préparation en section (seule sans notion ni partie, voulu),
+  0 publication.
