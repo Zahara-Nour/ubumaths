@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phases 0 validées._
+_Mis à jour le 2026-12-15, lot des 12 neufs écrit._
 
-- **État** : composition validée (4 × oui) ; phases 0 du lot (12 modèles neufs) et des erreurs prévues (21 modèles
-  publiés) **validées** (« oui », validation 3) · **Prochaine action** : générateur
-  `docs/wip/questions/series-1gen-lineaire.py` (lot neuf) et lot d'erreurs prévues, dans le worktree · **En attente de
-  David** : rien · **Pièges en cours** : 0 chapitre de classe lié au modèle · **Worktree / branche** :
-  `../ubumaths-wt-series-1gen-lineaire`, `feat/series-1gen-lineaire`.
+- **État** : phases 0 validées ; 12 neufs dans `scripts/questions/1gen-series-lineaire/` (specs vertes, simulation
+  prod OK, aperçu local vu) ; lot d'erreurs des 20 publiés (`1gen-series-lineaire-publies`, lot
+  `series-1gen-lineaire`) en cours ; générateur du fichier des séries prêt · **Prochaine action** : finir le lot
+  d'erreurs, PR du lot · **En attente de David** : rien · **Pièges** : 7d6cf480 retiré du lot (ses erreurs sont dans
+  le lot `series-2de-droites`) ; nœuds « Suites » et « Fonctions affines » lus en base locale, à confirmer par la
+  simulation prod · **Worktree** : `../ubumaths-wt-series-1gen-lineaire`, `feat/series-1gen-lineaire`.
 
 ---
 
@@ -153,3 +154,4 @@ message court qui dit l'erreur. Corrigé par `export-question-templates` puis `u
 - 2026-12-15 : chapitre retrouvé, 15 points, 55 modèles retenus exportés et lus ; composition et page publiées.
 - 2026-12-15 : composition validée par David (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-15 : phases 0 validées par David (« oui ») ; worktree ouvert pour le lot.
+- 2026-12-15 : 12 modèles neufs écrits (specs vertes, erreurs vérifiées sur tous les tirages, simulation prod OK) ; P3 v2 : prix « en dizaines d'euros » corrigé après l'aperçu.
