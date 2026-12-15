@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > écart-type",
+		"point": "2-370"
+	},
+	"title": "Cours : écart type d'une série",
+	"description": "Carte de cours : σ mesure la dispersion autour de la moyenne, racine de la moyenne des carrés des écarts, même unité, σ = 0 ssi valeurs égales, calculatrice, + b ne change pas σ, × a le multiplie par a",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que mesure l'écart type $\\sigma$ d'une série ? Comment le calcule-t-on ? Que devient-il si on ajoute $b$ à chaque valeur, ou si on les multiplie par $a>0$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"L'**écart type** $\\sigma$ mesure la $\\textcolor{{{color:primary.0}}}{\\text{dispersion}}$ des valeurs autour de la moyenne : plus il est grand, plus les valeurs sont dispersées.",
+					"$\\sigma$ est la racine carrée de la moyenne des carrés des écarts à la moyenne : $\\textcolor{{{color:primary.0}}}{\\sigma=\\sqrt{\\dfrac{(x_1-\\bar{x})^2+\\cdots+(x_N-\\bar{x})^2}{N}}}$ ; il a la même unité que les valeurs.",
+					"$\\sigma\\geqslant 0$, et $\\sigma=0$ si et seulement si toutes les valeurs sont égales. On le calcule avec la calculatrice ou un tableur.",
+					"Ajouter $b$ à chaque valeur $\\textcolor{{{color:primary.0}}}{\\text{ne change pas}}$ $\\sigma$ ; multiplier chaque valeur par $a>0$ multiplie $\\sigma$ par $a$."
+				]
+			},
+			"hint": "Pense aux écarts entre chaque valeur et la moyenne : que se passe-t-il s'ils sont tous nuls ?"
+		}
+	],
+	"testSpecs": []
+}

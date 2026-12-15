@@ -1,0 +1,315 @@
+{
+	"id": "7bb351d0-be4f-4b90-a70c-471560537518",
+	"title": "Problèmes avec les indicateurs",
+	"description": "Résoudre des problèmes avec la moyenne : la note qui manque pour atteindre une moyenne, la somme des notes, la moyenne de deux groupes réunis",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*q-4*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"message": "Avoir ${{q}}$ au cinquième contrôle ne change pas assez la moyenne : la somme des cinq notes doit valoir $5 \\times {{q}}$.",
+							"label": "Moyenne visée"
+						},
+						{
+							"answer": "{{eval:(q)+(w)}}",
+							"message": "Il ne suffit pas de dépasser la moyenne voulue de l'écart : la somme des cinq notes doit valoir $5 \\times {{q}}$, retire la somme des quatre premières.",
+							"label": "Écart ajouté une seule fois"
+						},
+						{
+							"answer": "{{w}}",
+							"message": "Tu as donné l'écart entre les deux moyennes : on demande la note du cinquième contrôle. La somme des cinq notes doit valoir $5 \\times {{q}}$.",
+							"label": "Écart des moyennes"
+						}
+					]
+				}
+			],
+			"statement": "Après quatre contrôles, Sami a une moyenne de ${{m}}$. Quelle note doit-il obtenir au cinquième contrôle pour que sa moyenne passe à ${{q}}$ ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "9..14"
+				},
+				{
+					"name": "w",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "eval:m+w"
+				}
+			],
+			"conditions": ["5*q-4*m<=20"],
+			"correction": {
+				"steps": [
+					"**Moyenne.** Moyenne × nombre de notes = somme des notes.",
+					"Somme des quatre premières notes : $4 \\times {{m}} = {{eval:4*m}}$.",
+					"Pour une moyenne de ${{q}}$ sur cinq notes, il faut une somme de $5 \\times {{q}} = {{eval:5*q}}$.",
+					"$${{eval:5*q}} - {{eval:4*m}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*h/2}}"
+				}
+			],
+			"statement": "Dans une classe de ${{N}}$ élèves, la moyenne d'un contrôle est ${{eval:h/2;d}}$.\n\nQuelle est la somme des notes de tous les élèves ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "20..30"
+				},
+				{
+					"name": "h",
+					"expression": "19..29"
+				}
+			],
+			"conditions": ["mod(N*h,2)==0", "mod(h,2)==1"],
+			"correction": {
+				"steps": [
+					"**Moyenne.** La moyenne est la somme des notes divisée par l'effectif : la somme vaut donc moyenne × effectif.",
+					"$${{eval:h/2;d}} \\times {{N}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p*a+q*b)/(p+q);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((a)+(b))/2;d}}",
+							"message": "Les deux groupes n'ont pas le même effectif : la moyenne de la classe n'est pas la moyenne des deux moyennes. Repars de la somme des notes de chaque groupe.",
+							"label": "Moyenne des deux moyennes"
+						},
+						{
+							"answer": "{{eval:((q)*(a)+(p)*(b))/((p)+(q))}}",
+							"message": "Tu as échangé les effectifs : la moyenne ${{a}}$ est celle des ${{p}}$ élèves du premier groupe.",
+							"label": "Effectifs échangés"
+						},
+						{
+							"answer": "{{eval:((p)*(a)+(q)*(b))/2;d}}",
+							"message": "Tu as divisé par le nombre de groupes : on divise la somme de toutes les notes par le nombre d'élèves de la classe.",
+							"label": "Division par 2"
+						}
+					]
+				}
+			],
+			"statement": "Une classe compte deux groupes : ${{p}}$ élèves ont une moyenne de ${{a}}$, et ${{q}}$ élèves ont une moyenne de ${{b}}$.\n\nQuelle est la moyenne de toute la classe ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "6..15"
+				},
+				{
+					"name": "q",
+					"expression": "6..18"
+				},
+				{
+					"name": "a",
+					"expression": "9..16"
+				},
+				{
+					"name": "b",
+					"expression": "9..16"
+				}
+			],
+			"conditions": ["p!=q", "a!=b", "mod(100*(p*a+q*b),p+q)==0"],
+			"correction": {
+				"steps": [
+					"**Moyenne pondérée.** Chaque groupe pèse selon son effectif : on retrouve la somme de chaque groupe (moyenne × effectif).",
+					"Somme du premier groupe : ${{p}} \\times {{a}} = {{eval:p*a}}$ ; du second : ${{q}} \\times {{b}} = {{eval:q*b}}$.",
+					"$$\\frac{{{eval:p*a}} + {{eval:q*b}}}{{{p}} + {{q}}} = \\frac{{{eval:p*a+q*b}}}{{{eval:p+q}}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["17"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "12",
+				"q": "13",
+				"w": "1"
+			},
+			"description": "Moyenne 12 → 13 : 17",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "12",
+				"q": "13",
+				"w": "1"
+			},
+			"description": "Erreur : 14 (13 + 1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "12",
+				"q": "13",
+				"w": "1"
+			},
+			"description": "Erreur : 13",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["276"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"N": "24",
+				"h": "23"
+			},
+			"description": "24 élèves, moyenne 11,5 : 276",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2,09"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"N": "24",
+				"h": "23"
+			},
+			"description": "Erreur : 24 ÷ 11,5 arrondi",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12",
+				"b": "15",
+				"p": "10",
+				"q": "20"
+			},
+			"description": "10 élèves à 12, 20 à 15 : 14",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["13,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "12",
+				"b": "15",
+				"p": "10",
+				"q": "20"
+			},
+			"description": "Erreur : 13,5 (moyenne des deux moyennes)",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Moyenne visée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"w": "1",
+				"q": "13"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avoir $13$ au cinquième contrôle ne change pas assez la moyenne : la somme des cinq notes doit valoir $5 \\times 13$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Écart ajouté une seule fois",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"w": "1",
+				"q": "13"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il ne suffit pas de dépasser la moyenne voulue de l'écart : la somme des cinq notes doit valoir $5 \\times 13$, retire la somme des quatre premières."
+			}
+		},
+		{
+			"description": "Erreur prévue : Écart des moyennes",
+			"variationIndex": 0,
+			"variables": {
+				"m": "12",
+				"w": "1",
+				"q": "13"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart entre les deux moyennes : on demande la note du cinquième contrôle. La somme des cinq notes doit valoir $5 \\times 13$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Moyenne des deux moyennes",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"q": "15",
+				"a": "12",
+				"b": "14"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux groupes n'ont pas le même effectif : la moyenne de la classe n'est pas la moyenne des deux moyennes. Repars de la somme des notes de chaque groupe."
+			}
+		},
+		{
+			"description": "Erreur prévue : Effectifs échangés",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"q": "15",
+				"a": "12",
+				"b": "14"
+			},
+			"answers": ["12.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les effectifs : la moyenne $12$ est celle des $10$ élèves du premier groupe."
+			}
+		},
+		{
+			"description": "Erreur prévue : Division par 2",
+			"variationIndex": 2,
+			"variables": {
+				"p": "10",
+				"q": "15",
+				"a": "12",
+				"b": "14"
+			},
+			"answers": ["165"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de groupes : on divise la somme de toutes les notes par le nombre d'élèves de la classe."
+			}
+		}
+	]
+}

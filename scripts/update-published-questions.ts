@@ -41,7 +41,8 @@
  *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp,
  *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3, symetrie-erreurs-6,
  *          series-2de-variations, integration-erreurs-tcomp, equa-diff-erreurs-tspe,
- *          vecteurs-erreurs-3, densite-erreurs-tcomp
+ *          vecteurs-erreurs-3, perimetres-aires-erreurs-6, series-2de-statistiques,
+ *          densite-erreurs-tcomp
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -452,6 +453,23 @@ const SYMETRIE_ERREURS_6: readonly string[] = [
 	'eadf2049-599d-40bf-ab90-9091dbf38f1d' // 6 « Calculer avec la médiatrice »
 ];
 
+/** Chantier `series-6e-perimetres-aires` : erreurs prévues ajoutées aux modèles publiés repris dans les
+ *  séries du chapitre « périmètres et aires » (6e) ; rien d'autre ne change. 9f33998e (côté d'un carré
+ *  d'aire donnée) n'y est pas : toute erreur réelle y tombe sur la bonne réponse d'un tirage */
+const PERIMETRES_AIRES_ERREURS_6: readonly string[] = [
+	'00e255ee-0b1f-4ace-8097-d744bedfde8d', // 6 « Trouver le côté d'un carré connaissant son périmètre »
+	'059e3fc9-bc87-40b4-a8d8-b37e632fd3db', // 6 « Trouver la largeur d'un rectangle »
+	'060086c8-2576-4b6f-a2c1-5994b83530db', // 6 « Calcul du périmètre d'un carré »
+	'31d64c00-144e-4c0f-887f-475be9ac001e', // CM1-CM2 « Aire en carreaux »
+	'3a6017c8-133c-4c1c-a0b9-d49e4cb5aeb0', // CM1 « Calculer le périmètre d'un polygone »
+	'4343af4c-1549-4eb3-8471-8fd3f9233c38', // 6 « Le périmètre d'un disque est proportionnel à son diamètre »
+	'60f165a8-3aba-4983-95c0-6b92b0cc6257', // 6 « Périmètres de figures composées »
+	'66f9abbf-6e85-42ff-bf3c-af6d573491c3', // 6 « Calcul du périmètre d'un rectangle »
+	'cfb4c692-04d8-4cd9-9849-3b5cb94628e5', // 6 « Calculer le périmètre d'un disque »
+	'd6633d24-6d18-43e1-9306-e556e777178d', // CM1 « Problèmes : retrouver un côté connaissant le périmètre »
+	'da2e705f-ca7b-4715-b0fc-992d440f02b5' // CM1 « Relations entre les unités de longueur »
+];
+
 const ANGLES_ERREURS_6: readonly string[] = [
 	'c8741112-74d0-47e5-8131-e31eec8cf93f', // 6 « Le vocabulaire des angles »,
 	'e60b68f8-4e58-452f-a92f-d17382d8043f' // 6 « Définition de la bissectrice d'un angle »
@@ -571,6 +589,24 @@ const SERIES_2DE_VARIATIONS: readonly string[] = [
 	'd49de3f3-05c3-4986-8825-9e13b4544161', // 2 « Résoudre f(x) = k (fonction affine) »
 	'e372112e-c0f1-4b8d-9fad-cf84372bd1dc', // 2 « Maximum et minimum sur un intervalle »
 	'f34d0f5f-08fc-40ee-b102-ab835f93681b' // 2 « Longueur approchée d'une portion de courbe, en Python »
+];
+
+/** Erreurs prévues des modèles publiés repris dans les séries des Statistiques (2de) */
+const SERIES_2DE_STATISTIQUES: readonly string[] = [
+	'03d8f171-09b1-43e3-987d-1c19f963372b', // 2 « Moyenne à partir des moyennes des classes »
+	'3c411c3b-354b-4e66-91ce-64c6308860e0', // 2 « Médiane après l'ajout ou le retrait d'une valeur »
+	'4ce02817-c5b4-4500-9d0c-0bbf7be0a662', // 2,1_TECHNO « Lire une fonction Python qui renvoie une moyenne »
+	'6b2b7055-f935-4481-98b2-f0704be3a0f3', // 2 « Comparer deux séries : médiane et écart interquartile »
+	'7a56029d-3c3b-4dcd-a7fc-c94912d9d80f', // 2 « Lire un polygone des fréquences cumulées »
+	'7bb351d0-be4f-4b90-a70c-471560537518', // 4 « Problèmes avec les indicateurs »
+	'7ca1d2da-5519-4968-b903-5003ed4b1502', // 2 « Lire un histogramme »
+	'8d94fd69-4375-4773-8eef-63f59f05a0ce', // 2 « Estimer la médiane d'une série regroupée en classes »
+	'90e2e7d8-4c6a-4ce9-b870-79e300381d14', // 2 « Moyenne d'une série regroupée en classes »
+	'a4de4154-a681-48b9-802a-f5f1b9df6fb9', // 2 « Moyenne après l'ajout ou le retrait d'une valeur »
+	'ba0925ce-e338-4a87-91f5-270c55329e0b', // 2 « Linéarité de la moyenne »
+	'e8990535-33cf-43c2-ae54-c72a94136afb', // 4 « Interpréter la médiane »
+	'ef92701a-a752-42b5-9873-7aa9f2035166', // 2 « Écart type d'une série »
+	'f77e86cf-e00f-41e7-a214-2b5ccefecf01' // 2 « Lire une fonction Python qui renvoie un écart type »
 ];
 
 /** Erreurs prévues des modèles publiés repris dans les séries des Équations et inéquations (2de) */
@@ -1011,6 +1047,10 @@ const LOTS: Record<string, Lot> = {
 		dossier: 'scripts/questions/6e-series-symetrie-erreurs',
 		cibles: SYMETRIE_ERREURS_6
 	},
+	'perimetres-aires-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-perimetres-aires-erreurs',
+		cibles: PERIMETRES_AIRES_ERREURS_6
+	},
 	'angles-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-angles-erreurs',
 		cibles: ANGLES_ERREURS_6
@@ -1122,6 +1162,10 @@ const LOTS: Record<string, Lot> = {
 	'series-2de-variations': {
 		dossier: 'scripts/questions/2-series-variations-publies',
 		cibles: SERIES_2DE_VARIATIONS
+	},
+	'series-2de-statistiques': {
+		dossier: 'scripts/questions/2-series-statistiques-publies',
+		cibles: SERIES_2DE_STATISTIQUES
 	},
 	'ajustement-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-ajustement-erreurs',

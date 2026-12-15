@@ -1,0 +1,91 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres > disque",
+		"point": "6-145"
+	},
+	"title": "Méthode : périmètre d'un disque plus grand, sans π",
+	"description": "Choix de la démarche : diamètre k fois plus grand, périmètre k fois plus grand (valeurs tirées ; pièges : + k, × k × k, impossible sans le diamètre)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un disque a un périmètre de ${{p}}~\\unit{cm}$. Un autre disque a un diamètre ${{k}}$ fois plus grand. Comment trouver le périmètre du second disque ?\n\n```choix\n- Multiplier ${{p}}$ par ${{k}}$\n- Ajouter ${{k}}$ à ${{p}}$\n- Multiplier ${{p}}$ par ${{k}}$, puis encore par ${{k}}$\n- On ne peut pas, sans connaître le diamètre du premier disque\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "12..40"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le périmètre d'un disque est **proportionnel à son diamètre** ($P = \\pi \\times D$) : si le diamètre est ${{k}}$ fois plus grand, le périmètre aussi. On calcule $\\textcolor{{{color:primary.0}}}{{{p}} \\times {{k}}}$.",
+					"Ajouter ${{k}}$ ne tient pas compte de la proportionnalité. Multiplier deux fois par ${{k}}$, c'est ce qui arrive à l'aire, pas au périmètre. Et la proportionnalité suffit : pas besoin de connaître le diamètre."
+				]
+			},
+			"hint": "Quand le diamètre est multiplié par un nombre, que devient le périmètre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "× k",
+			"variationIndex": 0,
+			"variables": {
+				"p": "25",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : + k",
+			"variationIndex": 0,
+			"variables": {
+				"p": "25",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × k × k",
+			"variationIndex": 0,
+			"variables": {
+				"p": "25",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {
+				"p": "25",
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

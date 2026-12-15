@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, chapitre 11 fait (#4083, #4088)._
+_Mis à jour le 2026-12-15, chapitre 12 fait (#4100, #4103)._
 
 - **État** : 14 modèles de chapitre `T_SPE` en prod ; répartition des points validée ; chapitre 1 (`series-tspe-suites`)
   **fait** : 21 séries rattachées au modèle et 5 séries de Préparation (`scripts/series/chapitres/T_SPE-suites.json`, journaux archivés) ;
-  chapitres 2 (Dénombrement), 3 (Limites de fonctions), 4 (Vecteurs de l'espace), 5 (Convexité), 6 (Continuité), 7 (Logarithme), 8 (Produit scalaire), 9 (Loi binomiale), 10 (Équations de l'espace) et 11 (Sinus et cosinus) faits · **Prochaine action** :
-  `/series-chapitre T_SPE` → chapitre 12, Équations différentielles (`series-tspe-equa-diff`) · **En attente de David** : rien · **Pièges en cours** : modèles de chapitre en `draft`, sans chapitre de classe lié : les
+  chapitres 2 (Dénombrement), 3 (Limites de fonctions), 4 (Vecteurs de l'espace), 5 (Convexité), 6 (Continuité), 7 (Logarithme), 8 (Produit scalaire), 9 (Loi binomiale), 10 (Équations de l'espace) 11 (Sinus et cosinus) et 12 (Équations différentielles) faits · **Prochaine action** :
+  `/series-chapitre T_SPE` → chapitre 13, Calcul intégral (`series-tspe-integrales`) · **En attente de David** : rien · **Pièges en cours** : modèles de chapitre en `draft`, sans chapitre de classe lié : les
   séries rattachées ne sont publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** : aucun
   (journal sur `main`).
 
@@ -81,7 +81,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 | 9   | Loi binomiale                    | ✅ 24 séries (`scripts/series/chapitres/T_SPE-binomiale.json`)                                                   | `series-tspe-binomiale`      |
 | 10  | Équations de l'espace            | ✅ 22 séries (`scripts/series/chapitres/T_SPE-equations-espace.json`)                                            | —                            |
 | 11  | Sinus et cosinus                 | ✅ 19 séries (`scripts/series/chapitres/T_SPE-trigo.json`)                                                       | `series-tspe-trigo`          |
-| 12  | Équations différentielles        | à faire                                                                                                          | `series-tspe-equa-diff`      |
+| 12  | Équations différentielles        | ✅ 26 séries (`scripts/series/chapitres/T_SPE-equa-diff.json`)                                                   | `series-tspe-equa-diff`      |
 | 13  | Calcul intégral                  | à faire                                                                                                          | `series-tspe-integrales`     |
 | 14  | Loi des grands nombres           | à faire                                                                                                          | `series-tspe-grands-nombres` |
 
@@ -134,6 +134,7 @@ Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore inc
 | 9. Loi binomiale                   | 1 série neuve de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, composition validée par David le 2026-12-14) : variable aléatoire et loi (définition, phrase ↔ notation, événements {X = a}, {X ⩽ a}, P(X ⩽ a) et P(X > a), loi à partir d'un arbre pondéré) ; arbres pondérés et probabilités totales mis dans la partie 1 du chapitre, que le programme de Tle spé redemande     | aucun manque relevé en 1re spé ; erreurs prévues ajoutées à 3 modèles de 1re spé de la Préparation ; espérance et variance laissées au chapitre 14                                                                                                                             |
 | 10. Équations de l'espace          | 2 séries neuves (`niveauxPreparation: ["1_SPE", "2"]`, composition validée par David le 2026-12-14) : équations de droites dans le plan (équation cartésienne, vecteur directeur, vecteur normal, 2de et 1re spé) ; systèmes de deux équations (2de)                                                                                                                                     | aucun manque relevé en 2de ni en 1re spé ; 13 modèles neufs `T_SPE` (cartes, Cours, Méthodes, problèmes dans un cube et un tétraèdre) ; erreurs prévues ajoutées à 17 modèles publiés                                                                                          |
 | 11. Sinus et cosinus               | 2 séries neuves de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, composition validée par David le 2026-12-14) : le cercle trigonométrique (radian, réel associé à un point, ramener dans ]−π ; π]) ; cosinus et sinus d'un réel (valeurs remarquables, signes, angles associés)                                                                                                   | aucun manque relevé en 1re spé ; 14 modèles neufs `T_SPE` (cartes, Cours, Méthodes, deux problèmes) ; erreurs prévues ajoutées à 20 modèles publiés ; `679a2e3e` (1re spé) garde deux anciennes erreurs prévues qui égalent la bonne réponse sur certains tirages (écart L194) |
+| 12. Équations différentielles      | 1 série neuve de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, composition validée par David le 2026-12-14), la même qu'au ch. 8 de Tle comp. : « Dériver pour reconnaître une primitive (rappels de 1re) » (dérivées usuelles, de exp et de e^(at), polynôme, e^(ax + b), fonction de dérivée nulle)                                                                             | aucun manque relevé en 1re spé ; 15 modèles `T_COMP` empruntés (`niveauxAcceptes`), 7 neufs `T_SPE` (cartes sinus/cosinus et (v′∘u)×u′, méthode des formes, groupe y′ = ay + f) ; erreurs prévues ajoutées à 5 modèles publiés                                                 |
 
 **2026-12-13 : la 1re spé est complète** (séries des 8 chapitres faites, journal `premiere-spe-progress.md`). Relu
 d'après la nouvelle étape de `/series-chapitre` § 6 :

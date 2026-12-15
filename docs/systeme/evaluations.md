@@ -26,6 +26,188 @@ verifie: 2026-12-13
 > Ils décrivent l'histoire, pas le code actuel.
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Cette partie de l'appli fait travailler les élèves sur des **séries de questions** et note les
+**contrôles en ligne**. Elle tient aussi les **observations** de compétences et les **presques
+évaluations**. Le mot « évaluation » seul n'est plus employé : il désignait quatre choses
+différentes.
+
+**Une série** est une liste de modèles de questions : tel modèle, tant de questions, tant de
+secondes par question. Elle n'enregistre pas des questions toutes faites : à chaque lancement, les
+nombres sont tirés à neuf. Dans une même série, une question ne revient jamais deux fois, et les
+variations d'un modèle sont réparties à parts égales (10 questions sur 3 variations : 4 + 3 + 3).
+Le prof peut choisir quelles variations entrent dans la série, et en faire poser certaines « en
+QCM » : l'élève choisit alors parmi la bonne réponse et les erreurs prévues par l'auteur du modèle.
+
+Une série se joue sous **cinq formes** :
+
+| Forme                  | À quoi elle sert                                                                          | Ce qui est retenu                         |
+| ---------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------- |
+| **En classe**          | Projeter les questions une à une devant la classe, avec un chrono par question.           | Rien.                                     |
+| **Flash-cards**        | L'élève retourne chaque carte et dit lui-même s'il avait trouvé. Sans chrono.             | Chaque réponse, pour ses révisions.       |
+| **Saisie**             | L'élève tape sa réponse, la carte se retourne pour le corriger. Sans chrono.              | Chaque réponse ; points pour son Palotin. |
+| **Contrôle blanc**     | Une question à la fois, chacune chronométrée ; score sur 10. Pour préparer un contrôle.   | Chaque réponse ; points pour son Palotin. |
+| **Course aux nombres** | Toutes les questions à l'écran, un seul temps pour tout (5 min proposées) ; score sur 10. | Chaque réponse ; points pour son Palotin. |
+
+« Retenu » veut dire : pour un élève connecté, chaque réponse nourrit ses révisions (la révision
+espacée) et le suivi du prof. Un visiteur sans compte peut jouer une série : rien n'est gardé. Dans
+ces formes libres, c'est le navigateur de l'élève qui corrige.
+
+<!-- capture: /automaths/test?modeles=%255B%257B%2522templateId%2522%253A%25220e39dbfb-cd2c-4d78-b070-7bdc1d7a62cc%2522%252C%2522quantity%2522%253A10%252C%2522delay%2522%253A20%257D%255D&mode=display compte=prof zone=".series-fullscreen .max-w-2xl" -->
+
+![La page d'attente d'une série « En classe » : réglages, touches du clavier, « C'est parti ! »](images/serie-en-classe.webp)
+
+**Un contrôle** est une série donnée à des élèves et **noté sur 20 par le serveur**, jamais par le
+navigateur : la bonne réponse ne quitte pas le serveur tant que l'élève compose. Il se passe sous
+la forme Contrôle blanc ou Course aux nombres. Chaque question vaut 1 point, ½ point si la réponse
+est juste mais pas sous la forme attendue, 0 sinon. Le prof en voit ensuite les résultats, question
+par question et notion par notion, avec les erreurs des élèves regroupées.
+
+**Une observation** est une séance où le prof coche, élève par élève, ce qu'il a vu réussir
+(les **observables** d'une compétence mathématique : chercher, modéliser, représenter, raisonner,
+calculer, communiquer). Un observable est acquis après au moins 2 réussites, et plus de réussites
+que d'échecs. Le niveau de la compétence en découle (Insuffisante, Fragile, Satisfaisante, Très
+bonne maîtrise) ; il reste « Insuffisante » tant que l'élève n'a pas été observé dans 2 séances, et
+ne dépasse pas « Satisfaisante » avant 3.
+
+**Les presques évaluations** sont des PDF parodiques déposés par le prof, que tout le monde peut
+lire, même sans compte (entrée « Zygomatics » du menu du site).
+
+### Comment s'en servir
+
+**Le prof — préparer une série.** Remplir le panier (« Ma série ») depuis le catalogue des
+questions, régler le nombre de questions et la durée de chacune, puis « Enregistrer comme série ».
+On peut lui donner une notion et un type (Cours, Méthodes, Applications, Bilan…) : ils servent au
+bloc « Je vérifie que j'ai compris » d'un chapitre. Sous la durée d'une question, deux aides
+peuvent apparaître quand assez d'élèves l'ont faite :
+
+- « Durée sans doute trop courte » : plus de la moitié des élèves (5 au moins) n'ont rien répondu
+  dans le temps donné ;
+- « Durée observée : 35 s » avec un bouton « Appliquer » : le temps dans lequel 80 % des élèves ont
+  répondu. Rien ne change sans ce clic.
+
+**Le prof — « Mes séries »** (entrée « Séries » du menu) : chercher une série, filtrer par niveau,
+puis pour chacune :
+
+- **« Lancer »** : choisir la forme. En classe, une page d'attente permet de régler le plein écran,
+  la correction après chaque question, la **multivue** (2 ou 3 versions de la même question côte à
+  côte, une par rangée d'élèves), la pause à la fin du temps et le son. Pendant la série : Espace
+  met en pause, les flèches changent de question, −5 s / +5 s changent la durée des questions du
+  modèle.
+- **« Partager : lien et QR code »** : un lien vers la série, avec ou sans forme imposée. Avec une
+  forme, la case « Mêmes nombres pour tous » donne à tous ceux qui ouvrent le lien les mêmes
+  questions dans le même ordre.
+- **« Créer un contrôle »**, **« Modifier »**, **« Dupliquer »**, **« Supprimer »**. Une série
+  qu'un élève a commencée dans un contrôle est **verrouillée** : on ne peut plus la modifier, il
+  faut la dupliquer.
+
+**Le prof — un contrôle** (entrée « Contrôles en ligne », onglets « Brouillons », « Publiées »,
+« Archivées ») :
+
+1. Depuis « Mes séries », « Créer un contrôle » : choisir la forme (Contrôle blanc, ou Course aux
+   nombres avec son temps limite, 7 min par défaut), une date limite et un nombre de tentatives
+   (facultatifs), mélanger ou non l'ordre des questions ; « Suivant », puis « Enregistrer en
+   brouillon » ou « Publier ». Les cartes de cours et les questions de programme Python n'entrent
+   pas dans un contrôle (la page le dit).
+2. Un brouillon se modifie ; un contrôle publié ne se modifie plus.
+3. **« Assigner »** : des classes entières et/ou des élèves précis de ses classes. Un élève qui a
+   déjà le contrôle n'est pas compté deux fois. Les élèves reçoivent une notification. On peut aussi
+   le donner par le cahier de texte (« Ajouter au cahier de texte », puis « Le donner à la
+   classe »).
+4. **« Résultats »** : chaque élève avec sa meilleure note, ses tentatives et son statut ; la
+   moyenne, la plus basse et la plus haute des meilleures notes ; le bilan par question et par
+   notion (juste, partiel, faux, sans réponse). Une question se déplie sur ses erreurs : réponses
+   identiques regroupées avec les noms des élèves, type d'erreur reconnu (« Erreur de signe »…) ou
+   erreur prévue par l'auteur.
+5. **« Archiver »** : les élèves gardent leur note mais ne peuvent plus composer.
+   « Désarchiver » le remet parmi les publiés.
+
+<!-- capture: /dashboard/teacher/assessments/new?series=e56e750e-5101-425d-a1be-1e5e0d99e939 compte=prof zone=".container.max-w-4xl" -->
+
+![La création d'un contrôle depuis une série : forme, date limite, tentatives, ordre des questions](images/controle-nouveau.webp)
+
+**Le prof — une observation** (entrée « Observations ») : « Nouvelle observation » (nom, niveau,
+classe, date), « Créer et déclarer le périmètre », cocher les observables à observer, « Enregistrer
+le périmètre ». En séance, « Saisir en séance » : une grille élèves × observables, cocher ce qui est
+réussi, « Enregistrer la saisie ». Ce qui n'est pas coché compte comme un échec. Le prof lit ensuite
+les niveaux dans son suivi des élèves, et peut les exporter vers l'ENT (« Export des compétences »).
+
+**Le prof — le mode test.** L'interrupteur « Mode Test » en haut des pages du prof bascule entre les
+vrais élèves et les élèves de test : classes, résultats des contrôles, énigmes, paquets de
+révisions. Jamais les deux ensemble.
+
+**L'élève — un contrôle.** Il le trouve dans « Mon travail » (et tous ses contrôles sous « Tous mes
+contrôles », onglets « À faire », « Terminées », « Expirées »). Une page d'attente annonce le titre,
+la forme, le nombre de questions et la durée ; rien ne démarre avant « C'est parti ! ». À l'envoi, il
+reçoit aussitôt sa note et la correction. À savoir :
+
+- une tentative compte **dès qu'elle commence**, même abandonnée ;
+- une tentative commencée se **reprend** (« Reprendre »), mêmes questions, même après la date
+  limite, sans compter une tentative de plus ; mais les réponses déjà tapées sont perdues ;
+- en Course aux nombres, le temps continue de courir pendant qu'il est parti ; une copie envoyée
+  plus de 30 s après la fin vaut 0.
+
+**L'élève — en entraînement** : il joue les séries données par le prof (lien, QR code, chapitre de
+son cours) ou celles du travail libre. Flash-cards et Saisie offrent un « Coup de pouce » quand la
+question a un indice. Sa page de compétence lui montre son niveau, les observables validés et ce
+qui manque pour le niveau suivant.
+
+**Le prof — les presques évaluations** : page « Les presques évaluations » de son espace, « Ajouter
+une parodie d'évaluation » (PDF de 10 Mo au plus, titre, niveaux, thèmes) ; il modifie et supprime
+les siennes.
+
+### Les décisions et pourquoi
+
+- **Séries libres corrigées par le navigateur** (2026-09-28, ADR 0001) : leurs résultats sont un
+  outil pour l'élève, jamais une note ; s'il fallait noter, il faudrait corriger sur le serveur.
+- **Contrôle corrigé par le serveur** (2026-09-30, ADR 0015) : dès qu'il y a une note, la bonne
+  réponse ne doit jamais arriver dans le navigateur de l'élève ; tout verdict envoyé par le
+  navigateur est ignoré.
+- **Une série enregistre des modèles, pas des questions** (2026-11-04, ADR 0035) : chaque passage
+  donne de nouveaux nombres ; les anciennes séries par « catégorie » ont été converties.
+- **Les questions d'une tentative sont figées à son démarrage** : un modèle modifié ensuite ne change
+  ni la reprise ni la correction d'une copie.
+- **Barème et tentatives** (2026-09-30) : 1, ½ ou 0 point par question, note sur 20 au demi-point ;
+  une tentative compte dès son démarrage ; s'il y en a plusieurs, la **meilleure** note compte ; une
+  tentative commencée avant la date limite peut finir après ; on reprend la même tentative, sans les
+  réponses déjà tapées.
+- **Série verrouillée** dès qu'un élève a commencé un contrôle qui l'utilise ; pour la changer, on
+  la duplique. C'est la base de données qui tient le verrou, pas seulement l'écran.
+- **Pas de cartes de cours dans une forme qui note** (contrôle, Contrôle blanc, Course ; précisé le
+  2026-11-09) : une carte de cours ne se corrige pas.
+- **Les compétences seulement** : le suivi par « capacités » (famille A) a été abandonné (ADR 0008).
+- **Mode test** : un prof ne voit jamais vrais élèves et élèves de test mélangés.
+- **Assigner à des élèves précis** et **archiver** un contrôle (décidés le 2026-11-24, faits le
+  2026-12-05).
+- **Une réponse perdue par une coupure réseau n'est pas renvoyée** (2026-11-11) : elle a pu être
+  enregistrée quand même, et l'envoyer deux fois compterait deux révisions ; mieux vaut en perdre une.
+- **Course aux nombres : 5 min proposées en entraînement, 7 min pour un contrôle** : voulu.
+
+### Ce qu'on pourrait améliorer
+
+- La page de dépôt des presques évaluations n'a **aucun lien** dans le menu du prof : on n'y arrive
+  qu'en tapant son adresse.
+- Le prof n'a pas de bouton pour **essayer son contrôle comme un élève** ; il peut lancer la série
+  en Contrôle blanc depuis « Mes séries ».
+- **Supprimer une assignation** se confirme par la fenêtre du navigateur, pas par une fenêtre de
+  l'appli.
+- Quelques libellés à reprendre : onglets « Publiées » / « Archivées » au féminin alors que la carte
+  dit « Archivé » ; majuscules en trop (« Assignations Actuelles », « Détails des Résultats »,
+  « En Attente ») ; « Étudiants » dans l'interrupteur du mode test, là où le reste dit « élèves ».
+- Un élève **nommé** dans un contrôle le garde s'il quitte sa classe : le prof doit retirer
+  l'assignation à la main.
+- Les élèves **sans classe** ne peuvent pas recevoir de contrôle.
+- La marque « Durée sans doute trop courte » ne se calcule pas pour une **Course aux nombres** (un
+  seul chrono pour tout), ni pour un modèle présent deux fois avec deux durées différentes.
+- Deux « Ajouter au cahier de texte » lancés en même temps sur la même séance : l'un des deux peut
+  disparaître sans message.
+- La page « Nouveau contrôle » écrit le niveau de la série en code (« T_SPE ») au lieu de son nom.
+- La fenêtre de choix de la forme dépasse un écran bas (elle défile).
+- Ni le dépôt des presques évaluations ni le mode test n'ont de test automatique à eux.
+
 ## À quoi ça sert
 
 Le code nomme `evaluation*` **quatre choses sans lien de code entre elles**, plus deux faux amis ;

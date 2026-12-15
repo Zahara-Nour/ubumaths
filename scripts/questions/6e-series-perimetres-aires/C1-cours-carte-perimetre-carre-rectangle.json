@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres",
+		"point": "6-199"
+	},
+	"title": "Cours : le périmètre d'une figure, du carré et du rectangle",
+	"description": "Carte de cours : le périmètre, longueur du contour ; P = 4 × c ; P = 2 × (L + l) ; même unité",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le périmètre d'une figure ? Comment calculer celui d'un carré et celui d'un rectangle ?\n\n```figure\nfenetre: -0.8 ; 12.4 ; -1.2 ; 3.8\ngrille: non\ndescription: À gauche, un carré dont les quatre côtés sont codés égaux, de côté c ; à droite, un rectangle de longueur L et de largeur l.\n---\nA = point(0, 0, visible=faux)\nB = point(3, 0, visible=faux)\nC = point(3, 3, visible=faux)\nD = point(0, 3, visible=faux)\npolygone(A, B, C, D, couleur=\"noir\", epaisseur=2)\nmarque_segment(A, B)\nmarque_segment(B, C)\nmarque_segment(C, D)\nmarque_segment(D, A)\ntexte(1.5, -0.6, \"c\")\nG = point(5, 0, visible=faux)\nH = point(11, 0, visible=faux)\nJ = point(11, 3, visible=faux)\nK = point(5, 3, visible=faux)\npolygone(G, H, J, K, couleur=\"noir\", epaisseur=2)\ntexte(8, -0.6, \"L\")\ntexte(11.6, 1.5, \"l\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **périmètre** d'une figure est la **longueur de son contour** : la longueur du tour de la figure.",
+					"Carré de côté $c$ : $P = 4 \\times c$. Rectangle de longueur $L$ et de largeur $l$ : $P = 2 \\times (L + l)$.",
+					"Les longueurs doivent être écrites dans la **même unité** ; le périmètre est une longueur, il s'écrit dans cette unité ($\\unit{cm}$, $\\unit{m}$…)."
+				]
+			},
+			"hint": "Fais le tour de la figure avec le doigt : combien de côtés rencontres-tu ?"
+		}
+	],
+	"testSpecs": []
+}

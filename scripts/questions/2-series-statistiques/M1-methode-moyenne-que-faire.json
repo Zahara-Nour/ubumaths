@@ -1,0 +1,285 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-371"
+	},
+	"title": "Méthode : moyenne, que faire ?",
+	"description": "Choisir la démarche, sans calculer : ajout d'une valeur (somme, puis N + 1), ax + b → am + b, moyenne de deux groupes pondérée, note à obtenir (différence des sommes), tableau d'effectifs (pièges : diviser par N au lieu de N + 1, moyenne des moyennes)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une série de $N$ valeurs a pour moyenne $\\bar{x}$. On lui ajoute une valeur $v$. Comment trouver la nouvelle moyenne ?\n\n```choix\n- calculer la somme $N\\times\\bar{x}$, lui ajouter $v$, puis diviser par $N+1$\n- calculer $N\\times\\bar{x}+v$, puis diviser par $N$\n- calculer la moyenne de $\\bar{x}$ et de $v$ : $\\dfrac{\\bar{x}+v}{2}$\n- ajouter $v$ à $\\bar{x}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La moyenne est la somme divisée par l'effectif : on $\\textcolor{{{color:primary.0}}}{\\text{retrouve la somme}}$ $N\\times\\bar{x}$, on ajoute $v$, et il y a maintenant $N+1$ valeurs.",
+					"Diviser par $N$ oublie la nouvelle valeur dans l'effectif ; $\\dfrac{\\bar{x}+v}{2}$ donne à $v$ autant de poids qu'aux $N$ autres valeurs réunies."
+				]
+			},
+			"hint": "Reviens à la définition : la moyenne, c'est la somme des valeurs divisée par leur nombre."
+		},
+		{
+			"statement": "Chaque valeur $x$ d'une série de moyenne $\\bar{x}$ est remplacée par $1{,}8x+32$ (degrés Celsius en degrés Fahrenheit). Comment trouver la nouvelle moyenne ?\n\n```choix\n- calculer $1{,}8\\bar{x}+32$, sans recalculer toutes les valeurs\n- calculer $1{,}8\\bar{x}$ : ajouter $32$ ne change pas la moyenne\n- calculer $\\bar{x}+32$\n- on ne peut pas sans connaître toutes les valeurs\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La moyenne suit la même transformation que les valeurs : les valeurs $ax+b$ ont pour moyenne $\\textcolor{{{color:primary.0}}}{a\\bar{x}+b}$.",
+					"Ajouter $32$ à chaque valeur ajoute $32$ à la moyenne ; multiplier par $1{,}8$ la multiplie par $1{,}8$ : il faut les deux."
+				]
+			},
+			"hint": "Reviens à la définition : la moyenne, c'est la somme des valeurs divisée par leur nombre."
+		},
+		{
+			"statement": "Un groupe de $20$ élèves a pour moyenne $11$, un autre de $10$ élèves a pour moyenne $14$. Comment trouver la moyenne des $30$ élèves ?\n\n```choix\n- calculer $\\dfrac{20\\times 11+10\\times 14}{30}$\n- calculer $\\dfrac{11+14}{2}$\n- calculer $\\dfrac{10\\times 11+20\\times 14}{30}$\n- calculer $\\dfrac{20\\times 11+10\\times 14}{2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On $\\textcolor{{{color:primary.0}}}{\\text{pondère par les effectifs}}$ : la somme des notes des $30$ élèves est $20\\times 11+10\\times 14$.",
+					"La moyenne des deux moyennes oublie que le premier groupe compte deux fois plus d'élèves ; échanger les effectifs, ou diviser par $2$, donne aussi une moyenne fausse."
+				]
+			},
+			"hint": "Reviens à la définition : la moyenne, c'est la somme des valeurs divisée par leur nombre."
+		},
+		{
+			"statement": "Après $4$ devoirs, la moyenne de Lina est $11$. Elle veut $12$ de moyenne après le cinquième. Comment trouver la note qu'il lui faut ?\n\n```choix\n- calculer la somme visée $5\\times 12$, puis lui retirer la somme actuelle $4\\times 11$\n- calculer $12-11$ : il lui faut $1$ point\n- il lui faut $12$, la moyenne visée\n- calculer $12+(12-11)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme visée est $5\\times 12=60$, la somme actuelle $4\\times 11=44$ : il lui faut $\\textcolor{{{color:primary.0}}}{\\text{la différence des sommes}}$.",
+					"$12$ ne suffit pas : la cinquième note doit aussi rattraper le point qui manque sur chacun des $4$ premiers devoirs, pas sur un seul."
+				]
+			},
+			"hint": "Reviens à la définition : la moyenne, c'est la somme des valeurs divisée par leur nombre."
+		},
+		{
+			"statement": "Une série est donnée par un tableau d'effectifs (chaque valeur et le nombre de fois qu'elle apparaît). Comment calculer la moyenne ?\n\n```choix\n- multiplier chaque valeur par son effectif, additionner, puis diviser par l'effectif total\n- additionner les valeurs du tableau et diviser par le nombre de colonnes\n- additionner les effectifs et diviser par le nombre de valeurs différentes\n- multiplier chaque valeur par son effectif, additionner, puis diviser par le nombre de colonnes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une valeur qui apparaît $n$ fois compte $n$ fois dans la somme : c'est la $\\textcolor{{{color:primary.0}}}{\\text{moyenne pondérée}}$.",
+					"On divise par l'effectif total, le nombre de valeurs de la série, pas par le nombre de colonnes du tableau ; la moyenne des effectifs n'est pas une valeur de la série."
+				]
+			},
+			"hint": "Reviens à la définition : la moyenne, c'est la somme des valeurs divisée par leur nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "somme, puis division par N + 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : division par N",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (moyenne + v)/2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moyenne + v",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1,8m + 32",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans + 32",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans × 1,8",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "moyenne pondérée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : moyenne des moyennes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : effectifs échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : division par 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "différence des sommes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 12 − 11",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : la moyenne visée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 12 + (12 − 11)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "moyenne pondérée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans les effectifs",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moyenne des effectifs",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre de colonnes",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -4,13 +4,13 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : composition validée (2026-12-15) ; phase 0 du lot proposée (validation 3), en attente de David.
-- **Prochaine action** : à la réponse de David, ouvrir le worktree `../ubumaths-wt-series-seconde-statistiques`
-  (branche `feat/series-seconde-statistiques`) et écrire le lot.
-- **En attente de David** : « oui » à la phase 0 du lot (section ci-dessous).
+- **État** : lot écrit et essayé en local (17 neufs, erreurs prévues de 14 publiés) ; PR du lot ouverte.
+- **Prochaine action** : PR du lot mergée → worktree de rangement ; David lance `create-questions --publier` et
+  `update-published-questions --lot series-2de-statistiques --publier` ; migration de rangement des 17 neufs.
+- **En attente de David** : rien avant le merge de la PR du lot.
 - **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; quatre modèles de séries en classes
   n'ont qu'une variation (`quantity` 1 au plus).
-- **Worktree / branche** : aucun (journal et composition sur `main`).
+- **Worktree / branche** : `../ubumaths-wt-series-seconde-statistiques`, `feat/series-seconde-statistiques`.
 
 ---
 
@@ -43,7 +43,7 @@ interpréter une moyenne : un niveau de plus pour une question) ; 3afa8d97, 410c
 Publiés retenus **sans erreur prévue** sur une case d'écriture (`question:specs`, variations depuis 0) :
 `ba0925ce` (v1, v2), `a4de4154` (v1), `7bb351d0` (v0, v2), `3c411c3b` (v0 à v2), `e8990535` (v1), `ef92701a`
 (v0, v1), `4ce02817` (v0, v2), `f77e86cf` (v1), `6b2b7055` (v0), `7ca1d2da` (v0, v1), `7a56029d` (v0, v1),
-`03d8f171` (v0), `90e2e7d8` (v0), `8d94fd69` (v0) : **15 à compléter** (`c2497d96` v3 écarté par `variations`).
+`03d8f171` (v0), `90e2e7d8` (v0), `8d94fd69` (v0) : **14 à compléter** (`c2497d96` v3 écarté par `variations`).
 
 Alertes de la page à cocher : blocs `effectifs` et `ranger` non dessinés par la page (6 fiches) ; à voir dans
 l'aperçu.
@@ -117,7 +117,7 @@ Nœud : le point doit être sur le nœud du modèle ou sur sa notion (`question_
 modèles de séries en classes sont donc rangés sur la sous-notion de leur point (moyenne, médiane), pas sur
 « Indicateurs ». La série, elle, garde son rangement validé.
 
-**Erreurs prévues de 15 modèles publiés** repris dans les séries (`export-question-templates.ts`, puis
+**Erreurs prévues de 14 modèles publiés** repris dans les séries (`export-question-templates.ts`, puis
 `update-published-questions.ts --publier` lancé par David) : trois par case d'écriture, vérifiées sur les tirages
 (aucune qui coïncide avec la bonne réponse) ; un avertissement gardé seulement avec sa raison écrite ici. Les deux
 modèles de 4e (`7bb351d0`, `e8990535`) gardent leurs niveaux.
@@ -147,4 +147,20 @@ rangement de la PR du lot range les 17 neufs (question d'accès : aucune, seul l
 - 2026-12-15 : chapitre retrouvé (9e de l'année), 16 points relevés, 48 modèles exportés et lus ; découpage et
   composition publiés sur une seule page.
 - 2026-12-15 : composition et trois recommandations validées par David (« je valide ») ; phase 0 du lot proposée
-  (17 neufs, 15 publiés à compléter).
+  (17 neufs, 14 publiés à compléter).
+- 2026-12-15 : phase 0 du lot validée par David (« oui ») ; 14 publiés à compléter, pas 15 (`b7c71958` a déjà ses
+  erreurs prévues, cité par erreur dans le message à David). Worktree `../ubumaths-wt-series-seconde-statistiques`
+  ouvert ; lot en cours d'écriture.
+- 2026-12-15 : lot écrit (deux agents `pedagogy-expert`, relus). **17 neufs**
+  (`docs/wip/questions/series-seconde-statistiques.py` → `scripts/questions/2-series-statistiques/`) : specs vertes,
+  aucun avertissement ; erreurs de A1, P1, P2 parcourues sur tous les tirages (19 604), aucune collision (gardes
+  `{{if}}` sur A1 v0, A1 v1, P2 v0, P2 v2). Écarts à la composition : A1 v1 reçoit une case d'écriture (effectif
+  cumulé lu) avant la classe médiane (case choix) ; P1 v2 donne les quartiles par deux boîtes à moustaches.
+  Simulation prod : 17 à créer, aucun titre en base. Essai local (copie) : 17 brouillons ; aperçu admin de A1, P1,
+  P2 sur petit téléphone : 0 erreur de console ; dernière graduation du polygone coupée au bord, défaut du bloc
+  (déjà sur `7a56029d`) inscrit au registre (V288). **14 publiés**
+  (`docs/wip/questions/series-seconde-statistiques-publies.py` → `scripts/questions/2-series-statistiques-publies/`,
+  lot `series-2de-statistiques`) : 3 erreurs par case sur 23 cases, specs vertes ; simulation : 14 cibles, 88 preuves
+  rouges, aucun refus ; seuls `expectedErrors` et des specs ajoutées changent. Gardes : `4ce02817` v0, `f77e86cf` v1,
+  `3c411c3b` v2, `7ca1d2da` v0, `7a56029d` v0 et v1, `03d8f171`, `90e2e7d8` (« centres sans effectifs » remplacée sur
+  ~20 % des tirages), `8d94fd69`. `7bb351d0` v1 (hors série) garde son avertissement.
