@@ -1,0 +1,1059 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Se faire un répertoire de courbes : les fonctions de référence",
+		"id": "aef53772-76b8-44d2-a2a4-0bd695ced66c"
+	},
+	"grade": "2",
+	"niveauxPreparation": ["4", "3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "1796ce1d-f948-4008-a4c8-ba2e7ccaffbb",
+			"title": "2nde · Fonction carré : courbe, signe, variations · Cours",
+			"series_type": "course",
+			"notion": "Fonction carré",
+			"notion_node_id": "fef2a93e-22b4-48b3-9dd4-2bd1b043e9dc",
+			"group_name": "Fonction carré : courbe, signe, variations",
+			"part_name": "Fonction carré",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fonction carré",
+					"templateId": "88e0b0b9-e816-496e-82bd-ec82ffef749a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction carré, vrai ou faux",
+					"templateId": "f4fd3a1a-deab-432d-bb08-cc106d8a0416",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "La fonction carré",
+					"templateId": "602bd8d7-589e-4bf5-9b8c-40f113b5e219",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Signe de la fonction carré",
+					"templateId": "71c7933f-edca-45b8-9847-b180a8c05196",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Variations de la fonction carré",
+					"templateId": "a1cd5403-c607-42d2-a49d-a73d076e1f16",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				}
+			]
+		},
+		{
+			"id": "3af0e8b4-0bac-46bb-8655-b7e969e5f070",
+			"title": "2nde · Fonction carré : courbe, signe, variations · Démonstrations",
+			"series_type": "proofs",
+			"notion": "Fonction carré",
+			"notion_node_id": "fef2a93e-22b4-48b3-9dd4-2bd1b043e9dc",
+			"group_name": "Fonction carré : courbe, signe, variations",
+			"part_name": "Fonction carré",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer le sens de variation de la fonction carré",
+					"templateId": "a3f25691-9a4c-4b45-87e1-51c898687f92",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer la position relative des courbes d'équation y = x et y = x² pour x ≥ 0",
+					"templateId": "d28706b9-23f4-41f5-a35e-2e62a8b81b15",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8160d803-1fe4-44e9-ac85-89727f5a239f",
+			"title": "2nde · Fonction carré : courbe, signe, variations · Applications",
+			"series_type": "applications",
+			"notion": "Fonction carré",
+			"notion_node_id": "fef2a93e-22b4-48b3-9dd4-2bd1b043e9dc",
+			"group_name": "Fonction carré : courbe, signe, variations",
+			"part_name": "Fonction carré",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "La fonction carré",
+					"templateId": "602bd8d7-589e-4bf5-9b8c-40f113b5e219",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Variations de la fonction carré",
+					"templateId": "a1cd5403-c607-42d2-a49d-a73d076e1f16",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Signe de la fonction carré",
+					"templateId": "71c7933f-edca-45b8-9847-b180a8c05196",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Encadrer le carré d'un nombre",
+					"templateId": "70828a15-57bc-414c-8855-0299e3c704bc",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "98457d36-0204-4da0-8256-995951a18130",
+			"title": "2nde · x² = k et x² < k · Méthodes",
+			"series_type": "methods",
+			"notion": "x² = k, x² < k",
+			"notion_node_id": "b43e40ab-8f4c-448e-a92a-89144d6d8577",
+			"group_name": "x² = k et x² < k",
+			"part_name": "Fonction carré",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : x² = k ou x² < k, que faire ?",
+					"templateId": "37669651-8ef1-44d0-948c-e7b05558f98a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "62769641-e1fe-4c23-87ba-97c12c5eaf77",
+			"title": "2nde · x² = k et x² < k · Applications",
+			"series_type": "applications",
+			"notion": "x² = k, x² < k",
+			"notion_node_id": "b43e40ab-8f4c-448e-a92a-89144d6d8577",
+			"group_name": "x² = k et x² < k",
+			"part_name": "Fonction carré",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre graphiquement une équation x² = k",
+					"templateId": "9c4f6b4f-5ad7-4f63-9c6c-de8cb229d8ce",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation x² < k",
+					"templateId": "08c059b8-2efc-483e-9a7d-cdb9d146c9f9",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Antécédents par la fonction carré",
+					"templateId": "37f39db3-985b-4ee9-84e1-ad28afeb59df",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 3, 4]
+				},
+				{
+					"modele": "Résoudre x² < k",
+					"templateId": "8bc8159f-1095-4b71-ba96-329ffe90471b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "dab0f172-cb24-45ec-bfc9-4141526bec7e",
+			"title": "2nde · Fonction carré · Bilan",
+			"series_type": "review",
+			"notion": "Fonction carré",
+			"notion_node_id": "fef2a93e-22b4-48b3-9dd4-2bd1b043e9dc",
+			"group_name": null,
+			"part_name": "Fonction carré",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : la fonction carré, vrai ou faux",
+					"templateId": "f4fd3a1a-deab-432d-bb08-cc106d8a0416",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : x² = k ou x² < k, que faire ?",
+					"templateId": "37669651-8ef1-44d0-948c-e7b05558f98a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "La fonction carré",
+					"templateId": "602bd8d7-589e-4bf5-9b8c-40f113b5e219",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Variations de la fonction carré",
+					"templateId": "a1cd5403-c607-42d2-a49d-a73d076e1f16",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Signe de la fonction carré",
+					"templateId": "71c7933f-edca-45b8-9847-b180a8c05196",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Encadrer le carré d'un nombre",
+					"templateId": "70828a15-57bc-414c-8855-0299e3c704bc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une équation x² = k",
+					"templateId": "9c4f6b4f-5ad7-4f63-9c6c-de8cb229d8ce",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation x² < k",
+					"templateId": "08c059b8-2efc-483e-9a7d-cdb9d146c9f9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Antécédents par la fonction carré",
+					"templateId": "37f39db3-985b-4ee9-84e1-ad28afeb59df",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 3, 4]
+				},
+				{
+					"modele": "Résoudre x² < k",
+					"templateId": "8bc8159f-1095-4b71-ba96-329ffe90471b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b11f89dc-f3d8-4c6f-bd72-f809baabc6cc",
+			"title": "2nde · Fonction inverse : courbe, signe, variations · Cours",
+			"series_type": "course",
+			"notion": "Fonction inverse",
+			"notion_node_id": "c787b75d-e412-4b0b-a7dd-4987f18c2499",
+			"group_name": "Fonction inverse : courbe, signe, variations",
+			"part_name": "Fonction inverse",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fonction inverse",
+					"templateId": "9122223f-0fce-4d42-b4b9-ab6bba6beead",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction inverse, vrai ou faux",
+					"templateId": "44461dbd-cf6b-4eb7-96f3-87e7efd18977",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "La fonction inverse",
+					"templateId": "1048e462-5585-4cf1-8915-2c6d7bf95244",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Signe des fonctions de référence",
+					"templateId": "0cecc7f2-9741-4d83-ad08-99b5d0c3007c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "ac35950a-10f6-45e6-9604-2a6c3e104285",
+			"title": "2nde · Fonction inverse : courbe, signe, variations · Démonstrations",
+			"series_type": "proofs",
+			"notion": "Fonction inverse",
+			"notion_node_id": "c787b75d-e412-4b0b-a7dd-4987f18c2499",
+			"group_name": "Fonction inverse : courbe, signe, variations",
+			"part_name": "Fonction inverse",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer le sens de variation de la fonction inverse",
+					"templateId": "b0a94f05-cd9d-437d-8481-79f619d3d2ac",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8f4b21ee-3bb7-4fa8-83c6-e4d23a3dace1",
+			"title": "2nde · Fonction inverse : courbe, signe, variations · Applications",
+			"series_type": "applications",
+			"notion": "Fonction inverse",
+			"notion_node_id": "c787b75d-e412-4b0b-a7dd-4987f18c2499",
+			"group_name": "Fonction inverse : courbe, signe, variations",
+			"part_name": "Fonction inverse",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "La fonction inverse",
+					"templateId": "1048e462-5585-4cf1-8915-2c6d7bf95244",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [1, 2, 3, 4]
+				},
+				{
+					"modele": "Signe des fonctions de référence",
+					"templateId": "0cecc7f2-9741-4d83-ad08-99b5d0c3007c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				}
+			]
+		},
+		{
+			"id": "5f4b39eb-ce3a-4d36-a0fc-fc0dc6945f1b",
+			"title": "2nde · 1/x = k et 1/x < k · Méthodes",
+			"series_type": "methods",
+			"notion": "1/x = k, 1/x < k",
+			"notion_node_id": "608b4ed1-64b8-4376-aa57-f0dba8010d07",
+			"group_name": "1/x = k et 1/x < k",
+			"part_name": "Fonction inverse",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : 1/x = k ou 1/x < k, que faire ?",
+					"templateId": "2c7f6c4d-8097-4974-9aef-edff76b68cb1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a3bf34df-925d-4af5-8a92-62144b99ab49",
+			"title": "2nde · 1/x = k et 1/x < k · Applications",
+			"series_type": "applications",
+			"notion": "1/x = k, 1/x < k",
+			"notion_node_id": "608b4ed1-64b8-4376-aa57-f0dba8010d07",
+			"group_name": "1/x = k et 1/x < k",
+			"part_name": "Fonction inverse",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre graphiquement une équation 1/x = k",
+					"templateId": "60207cfd-4e73-455e-9be8-a01f8d4bf37e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation 1/x < k",
+					"templateId": "2d4c0b35-1eb0-454e-bf7d-e246a65b5055",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre 1/x < k",
+					"templateId": "214f91c0-997a-4086-9fd9-747f0311ca30",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre 1/x = k par le calcul",
+					"templateId": "a491a380-33ab-4d63-bce5-543c4d860efd",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c96cc487-ee66-4003-8b96-1e58feb6934a",
+			"title": "2nde · Fonction inverse · Bilan",
+			"series_type": "review",
+			"notion": "Fonction inverse",
+			"notion_node_id": "c787b75d-e412-4b0b-a7dd-4987f18c2499",
+			"group_name": null,
+			"part_name": "Fonction inverse",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : la fonction inverse, vrai ou faux",
+					"templateId": "44461dbd-cf6b-4eb7-96f3-87e7efd18977",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : 1/x = k ou 1/x < k, que faire ?",
+					"templateId": "2c7f6c4d-8097-4974-9aef-edff76b68cb1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre 1/x = k par le calcul",
+					"templateId": "a491a380-33ab-4d63-bce5-543c4d860efd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "La fonction inverse",
+					"templateId": "1048e462-5585-4cf1-8915-2c6d7bf95244",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2, 4]
+				},
+				{
+					"modele": "Signe des fonctions de référence",
+					"templateId": "0cecc7f2-9741-4d83-ad08-99b5d0c3007c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Résoudre graphiquement une équation 1/x = k",
+					"templateId": "60207cfd-4e73-455e-9be8-a01f8d4bf37e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation 1/x < k",
+					"templateId": "2d4c0b35-1eb0-454e-bf7d-e246a65b5055",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre 1/x < k",
+					"templateId": "214f91c0-997a-4086-9fd9-747f0311ca30",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f341cad6-d2fa-4ecf-8bb7-ef188495a6c2",
+			"title": "2nde · Fonction valeur absolue : courbe, signe, variations · Cours",
+			"series_type": "course",
+			"notion": "Fonction valeur absolue",
+			"notion_node_id": "0049d7a3-e462-42b5-b270-b8a15fcda402",
+			"group_name": "Fonction valeur absolue : courbe, signe, variations",
+			"part_name": "Fonction valeur absolue",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fonction valeur absolue",
+					"templateId": "eb16edeb-51d6-429b-91c6-3b53175f6f0e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "La fonction valeur absolue",
+					"templateId": "b44e582b-a999-43c0-873a-16309427bf59",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Signe de la fonction valeur absolue",
+					"templateId": "23908ef7-a9ac-4218-a8a7-5faf479a8158",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Variations de la fonction valeur absolue",
+					"templateId": "752c6c5e-8bb3-4e35-9d94-1447a07a2cf4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				}
+			]
+		},
+		{
+			"id": "e42546e2-48db-4f51-b1bc-78bede08ad53",
+			"title": "2nde · Fonction valeur absolue : courbe, signe, variations · Applications",
+			"series_type": "applications",
+			"notion": "Fonction valeur absolue",
+			"notion_node_id": "0049d7a3-e462-42b5-b270-b8a15fcda402",
+			"group_name": "Fonction valeur absolue : courbe, signe, variations",
+			"part_name": "Fonction valeur absolue",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "La fonction valeur absolue",
+					"templateId": "b44e582b-a999-43c0-873a-16309427bf59",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Signe de la fonction valeur absolue",
+					"templateId": "23908ef7-a9ac-4218-a8a7-5faf479a8158",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Variations de la fonction valeur absolue",
+					"templateId": "752c6c5e-8bb3-4e35-9d94-1447a07a2cf4",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"id": "019d03fb-d7f1-451b-8c1d-85ef387008fa",
+			"title": "2nde · |x| = k et |x| < k · Applications",
+			"series_type": "applications",
+			"notion": "équations et inéquations",
+			"notion_node_id": "e3d5ad7a-425e-4ca8-9d19-a6709b70bd14",
+			"group_name": "|x| = k et |x| < k",
+			"part_name": "Fonction valeur absolue",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre graphiquement une équation |x| = k",
+					"templateId": "b807cc6c-a78e-4f28-94b1-afa99517d179",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation |x| < k",
+					"templateId": "cbf00ce7-71c1-4bec-9dc8-7ae53972cbeb",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre |x| < k",
+					"templateId": "80a87e34-251c-481a-a086-7b7add231cc9",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre |x| = k par le calcul",
+					"templateId": "e0249b03-99c1-4d35-90ba-65c229f33389",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4c866211-9c74-4189-a98a-c95b56f16a1f",
+			"title": "2nde · Fonction valeur absolue · Bilan",
+			"series_type": "review",
+			"notion": "Fonction valeur absolue",
+			"notion_node_id": "0049d7a3-e462-42b5-b270-b8a15fcda402",
+			"group_name": null,
+			"part_name": "Fonction valeur absolue",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Résoudre |x| = k par le calcul",
+					"templateId": "e0249b03-99c1-4d35-90ba-65c229f33389",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "La fonction valeur absolue",
+					"templateId": "b44e582b-a999-43c0-873a-16309427bf59",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Signe de la fonction valeur absolue",
+					"templateId": "23908ef7-a9ac-4218-a8a7-5faf479a8158",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Variations de la fonction valeur absolue",
+					"templateId": "752c6c5e-8bb3-4e35-9d94-1447a07a2cf4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Résoudre graphiquement une équation |x| = k",
+					"templateId": "b807cc6c-a78e-4f28-94b1-afa99517d179",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation |x| < k",
+					"templateId": "cbf00ce7-71c1-4bec-9dc8-7ae53972cbeb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre |x| < k",
+					"templateId": "80a87e34-251c-481a-a086-7b7add231cc9",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e76968aa-fa1f-4386-9718-a5938e29a586",
+			"title": "2nde · Fonction racine carrée · Cours",
+			"series_type": "course",
+			"notion": "Fonction racine carrée",
+			"notion_node_id": "d248afdc-5843-4f0c-aad4-d6f775511ea8",
+			"group_name": "Fonction racine carrée",
+			"part_name": "Fonctions racine carrée et cube",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fonction racine carrée",
+					"templateId": "87c4d22f-fa8f-42ed-82af-88505035cfcc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction racine carrée, vrai ou faux",
+					"templateId": "7b3a08c4-5171-44c8-a94b-4874718595e9",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "aba17e43-cefb-4278-ae34-6038354478de",
+			"title": "2nde · Fonction racine carrée · Applications",
+			"series_type": "applications",
+			"notion": "Fonction racine carrée",
+			"notion_node_id": "d248afdc-5843-4f0c-aad4-d6f775511ea8",
+			"group_name": "Fonction racine carrée",
+			"part_name": "Fonctions racine carrée et cube",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre graphiquement une équation √x = k",
+					"templateId": "1ac09759-00b1-498f-ae7c-2a773ca175c4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation √x < k",
+					"templateId": "a371b402-df21-4f20-ac46-250ef1a36b7c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre √x = k",
+					"templateId": "05e8453d-71c7-443b-8045-72291ed5e860",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre √x < k",
+					"templateId": "cd8f96ba-2aab-4e4f-b0ff-de7dd4713b54",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "151435ed-d41f-4893-a500-ef2ce8f22df3",
+			"title": "2nde · Fonction cube · Cours",
+			"series_type": "course",
+			"notion": "Fonction cube",
+			"notion_node_id": "a469c6fa-06e2-4581-a972-7ccfa7143c6e",
+			"group_name": "Fonction cube",
+			"part_name": "Fonctions racine carrée et cube",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fonction cube",
+					"templateId": "efe5716d-8b65-40ab-816e-b8eee00e1590",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction cube, vrai ou faux",
+					"templateId": "6b44a2fe-11ae-4cc6-8c81-1276cdbed516",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "17281ef1-dd26-4b8b-a680-7a2078ee615c",
+			"title": "2nde · Fonction cube · Applications",
+			"series_type": "applications",
+			"notion": "Fonction cube",
+			"notion_node_id": "a469c6fa-06e2-4581-a972-7ccfa7143c6e",
+			"group_name": "Fonction cube",
+			"part_name": "Fonctions racine carrée et cube",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre graphiquement une équation x³ = k",
+					"templateId": "98892db9-7034-4883-89a5-1e64c8b1fc9a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation x³ < k",
+					"templateId": "52e58bd6-9482-4501-84a1-19e6a710c5db",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre x³ = k",
+					"templateId": "e7b37987-fcb4-42e1-b133-b3b83ba55865",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre x³ < k",
+					"templateId": "811f6004-df26-437a-976d-3ac11eec62be",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "66fc81e3-630e-42fd-b110-cabf4ce410a5",
+			"title": "2nde · Fonctions racine carrée et cube · Pour aller plus loin · Applications",
+			"series_type": "applications",
+			"notion": "Fonction racine carrée",
+			"notion_node_id": "d248afdc-5843-4f0c-aad4-d6f775511ea8",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Fonctions racine carrée et cube",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Relier les courbes de la fonction racine carrée et de la fonction carré",
+					"templateId": "4014a007-61cf-41a4-aa5d-963ebf8636c8",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "eb797e4b-5781-4e27-b364-3bf139354569",
+			"title": "2nde · Fonctions racine carrée et cube · Bilan",
+			"series_type": "review",
+			"notion": "Fonctions",
+			"notion_node_id": "b138aafc-ad8a-4c13-8865-46fa2684e888",
+			"group_name": null,
+			"part_name": "Fonctions racine carrée et cube",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : la fonction racine carrée, vrai ou faux",
+					"templateId": "7b3a08c4-5171-44c8-a94b-4874718595e9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction cube, vrai ou faux",
+					"templateId": "6b44a2fe-11ae-4cc6-8c81-1276cdbed516",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une équation √x = k",
+					"templateId": "1ac09759-00b1-498f-ae7c-2a773ca175c4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation √x < k",
+					"templateId": "a371b402-df21-4f20-ac46-250ef1a36b7c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre √x = k",
+					"templateId": "05e8453d-71c7-443b-8045-72291ed5e860",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre √x < k",
+					"templateId": "cd8f96ba-2aab-4e4f-b0ff-de7dd4713b54",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une équation x³ = k",
+					"templateId": "98892db9-7034-4883-89a5-1e64c8b1fc9a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation x³ < k",
+					"templateId": "52e58bd6-9482-4501-84a1-19e6a710c5db",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre x³ = k",
+					"templateId": "e7b37987-fcb4-42e1-b133-b3b83ba55865",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre x³ < k",
+					"templateId": "811f6004-df26-437a-976d-3ac11eec62be",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7e36b5db-1c2f-4e69-97d3-f1b3f1c479c5",
+			"title": "2nde · Signe et comparaison des images · Cours",
+			"series_type": "course",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Signe et comparaison des images",
+			"part_name": "Comparer et modéliser",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le répertoire des courbes de référence",
+					"templateId": "e737f52e-485f-4e50-9e9d-0fd09ea97aa2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : comparer des images, vrai ou faux",
+					"templateId": "338a5f4b-0b2a-438f-829b-a30ee7b8b59c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Signe des fonctions de référence",
+					"templateId": "0cecc7f2-9741-4d83-ad08-99b5d0c3007c",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		},
+		{
+			"id": "e095ce33-e128-4297-9f17-1ee3d8cc0f31",
+			"title": "2nde · Signe et comparaison des images · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Signe et comparaison des images",
+			"part_name": "Comparer et modéliser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : comparer f(a) et f(b), que regarder ?",
+					"templateId": "4a9d6e7c-16f9-4b05-bbc3-048c1d2a7e4a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1837bad5-e9a0-4bc8-a966-afd82dcd6f76",
+			"title": "2nde · Signe et comparaison des images · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Signe et comparaison des images",
+			"part_name": "Comparer et modéliser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Relier une courbe à sa fonction de référence",
+					"templateId": "5eec6d7d-a69b-4ef9-bebd-524e28044929",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer des images sur la courbe",
+					"templateId": "275cb665-f0ab-4649-8188-df9ae44bb322",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer des images par le sens de variation",
+					"templateId": "4f887f53-263e-4ef3-b497-b3b50d83ec59",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 7, 8]
+				},
+				{
+					"modele": "Ranger des carrés et des cubes",
+					"templateId": "c7840c10-3e06-4aa7-ab97-257f80cd16d2",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f6664757-34d7-432f-8434-0e2f35959b99",
+			"title": "2nde · Se ramener à une fonction de référence · Applications",
+			"series_type": "applications",
+			"notion": "équations et inéquations f(x) = k",
+			"notion_node_id": "f3e4bee0-dc79-4d45-9ad2-540640df7c3b",
+			"group_name": "Se ramener à une fonction de référence",
+			"part_name": "Comparer et modéliser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre f(x) = k en se ramenant à une fonction de référence",
+					"templateId": "2a249385-5832-40da-b1f4-afe13707d2c3",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre f(x) < k en se ramenant à une fonction de référence",
+					"templateId": "d86c9577-898c-4c0b-8fc0-bf789c20bc89",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4184980a-65cc-4810-b0f9-d7fbafb33671",
+			"title": "2nde · Se ramener à une fonction de référence · Problèmes",
+			"series_type": "problems",
+			"notion": "équations et inéquations f(x) = k",
+			"notion_node_id": "f3e4bee0-dc79-4d45-9ad2-540640df7c3b",
+			"group_name": "Se ramener à une fonction de référence",
+			"part_name": "Comparer et modéliser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : modéliser avec une fonction de référence",
+					"templateId": "ee4937fa-90e6-411a-a1aa-5ddecce7b793",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ad8f0da7-7b4c-446a-b5f4-0565f1dc425b",
+			"title": "2nde · Comparer et modéliser · Bilan",
+			"series_type": "review",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": null,
+			"part_name": "Comparer et modéliser",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : comparer des images, vrai ou faux",
+					"templateId": "338a5f4b-0b2a-438f-829b-a30ee7b8b59c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : comparer f(a) et f(b), que regarder ?",
+					"templateId": "4a9d6e7c-16f9-4b05-bbc3-048c1d2a7e4a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : modéliser avec une fonction de référence",
+					"templateId": "ee4937fa-90e6-411a-a1aa-5ddecce7b793",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe des fonctions de référence",
+					"templateId": "0cecc7f2-9741-4d83-ad08-99b5d0c3007c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				},
+				{
+					"modele": "Relier une courbe à sa fonction de référence",
+					"templateId": "5eec6d7d-a69b-4ef9-bebd-524e28044929",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer des images sur la courbe",
+					"templateId": "275cb665-f0ab-4649-8188-df9ae44bb322",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer des images par le sens de variation",
+					"templateId": "4f887f53-263e-4ef3-b497-b3b50d83ec59",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 7, 8]
+				},
+				{
+					"modele": "Ranger des carrés et des cubes",
+					"templateId": "c7840c10-3e06-4aa7-ab97-257f80cd16d2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre f(x) = k en se ramenant à une fonction de référence",
+					"templateId": "2a249385-5832-40da-b1f4-afe13707d2c3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre f(x) < k en se ramenant à une fonction de référence",
+					"templateId": "d86c9577-898c-4c0b-8fc0-bf789c20bc89",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7ef99a76-4a62-405c-b863-4b46af757a58",
+			"title": "2nde · Préparation · Carrés, racines carrées et inverses (4e, 3e)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Carré et racine carrée",
+					"templateId": "4df558f0-37b9-4093-a3e4-fdc45a05e847",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "L'inverse d'un nombre",
+					"templateId": "62eae788-7844-4b17-a9fa-9b938d566dc7",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "La courbe de la fonction carré",
+					"templateId": "7407f328-e770-49da-8bc8-38cdf6081b6d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Résoudre x² = a graphiquement",
+					"templateId": "8cb2cdfd-d905-4e37-bff4-cceeb774fdc9",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		}
+	]
+}

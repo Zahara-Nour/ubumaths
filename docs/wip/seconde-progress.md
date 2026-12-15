@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4078 (ch. 7)._
+_Mis à jour le 2026-12-15, après le ch. 10 (fonctions de référence)._
 
-- **État** : 14 modèles `2` en prod ; ch. 1 (26 séries), ch. 2 (17 séries), ch. 3 (21 séries), ch. 4 (27 séries), ch. 5 (20 séries), ch. 6 (24 séries) et ch. 7 (20 séries) faits · **Prochaine action** :
-  `/series-chapitre 2` (ch. 8, variations et extrémums) · **En attente de David** : rien · **Pièges en cours** :
-  modèles en `draft`, liés à aucune classe (David les publiera et les liera d'un coup en préparant ses classes) · **Worktree / branche** : aucun.
+- **État** : 14 modèles `2` en prod ; ch. 1 à 10 faits (séries enregistrées et rattachées, tableau « Chapitres de
+  l'année ») · **Prochaine action** : `/series-chapitre 2` (ch. 11, équations de droites) · **En attente de David** :
+  rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe (David les publiera et les liera d'un coup en
+  préparant ses classes) · **Worktree / branche** : aucun.
 
 ---
 
@@ -163,7 +164,7 @@ ne seront publiées nulle part tant qu'une classe n'est pas liée.
 | 7   | Équations et inéquations     | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-equations-inequations.json`, #4078  | `series-seconde-equations`        |
 | 8   | Variations et extrémums      | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-variations-extremums.json`, #4098   | `series-seconde-variations`       |
 | 9   | Statistiques                 | ✅ 22 (21 + 1 de Préparation), `scripts/series/chapitres/2-statistiques.json`, #4113           | `series-seconde-statistiques`     |
-| 10  | Fonctions de référence       | à faire                                                                                        | `series-seconde-reference`        |
+| 10  | Fonctions de référence       | ✅ 29 (28 + 1 de Préparation), `scripts/series/chapitres/2-fonctions-de-reference.json`, #4132 | `series-seconde-reference`        |
 | 11  | Équations de droites         | à faire                                                                                        | `series-seconde-droites`          |
 | 12  | Tableaux de signes           | à faire                                                                                        | `series-seconde-signe`            |
 | 13  | Tableaux croisés             | à faire                                                                                        | `series-seconde-tableaux-croises` |
@@ -184,3 +185,4 @@ Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore inc
 | 7 · Équations et inéquations (2026-12-14) | 4e et 3e, 1 série : équations du premier degré (x/u = v, k(ax + b) = cx + d, problèmes d'âges et d'entiers consécutifs). Seulement des Applications, aucun modèle de Cours d'équations du collège ; les séries de 2de empruntent aussi « Résoudre un problème par une équation » (4e-3e)                                                | ouverte par 2 Cours de 3e sur l'analyse-synthèse (`2ceb0932`, `b102a557`, #4095) ; reste : un Cours de résolution d'équation du collège |
 | 8 · Variations et extrémums (2026-12-14)  | 3e, 1 série : fonctions affines (vocabulaire, reconnaître une fonction affine, image, tracer la droite). Seulement des Applications, aucun modèle de Cours de fonctions affines au collège (fonctions linéaires seulement) ; les séries de 2de empruntent aussi 5 modèles de 3e (droites tracées, coefficients sur l'expression)        | quand le collège aura un Cours de fonctions affines                                                                                     |
 | 9 · Statistiques (2026-12-15)             | 4e et 3e, 1 série : carte de la boîte à moustaches (3e) en tête ; moyenne pondérée (4e) ; médiane d'une série à effectifs, effectifs cumulés, quartiles, lire une boîte à moustaches (3e). Les séries de 2de empruntent aussi 10 modèles du collège (cartes et vrai/faux de la médiane et des quartiles, rangs, interpréter la médiane) | quand le collège aura un Cours de moyenne (pondérée) : l'ajouter en tête de la Préparation                                              |
+| 10 · Fonctions de référence (2026-12-15)  | 4e et 3e, 1 série : carré et racine carrée d'un nombre, inverse d'un nombre (4e) ; courbe de la fonction carré, résoudre x² = a graphiquement (3e). Seulement des Applications, aucun modèle de Cours du collège sur ces fonctions                                                                                                      | quand le collège aura un Cours de la fonction carré ou de l'inverse d'un nombre : l'ajouter en tête de la Préparation                   |

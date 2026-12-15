@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15._
+_Mis à jour le 2026-12-15. Chantier clos, journal archivé._
 
-- **État** : 4 migrations en prod ; 17 brouillons rangés sous « Fonctions » (2de) ; série de relecture des 31 publiés
-  enregistrée par David (`7bf25d64`, `scripts/series/2-relecture-reference-publies.json`) · **Prochaine action** :
-  quand David a relu, lire les verdicts dans `question_template_reviews` (ceux dont `reviewed_at` suit l'écriture du
-  lot), corriger les « À revoir », puis publier les 17 brouillons et les séries du chapitre · **En attente de David** :
-  relecture dans `/dev/modeles` : brouillons `?noeud=2~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft` (20, dont 3
-  d'avant le chantier) ; publiés `?serie=7bf25d64-17c2-4480-9308-f86365709495` · **Pièges en cours** : modèle de
-  chapitre en `draft` ; A3 v2 (k = 0) deux erreurs faibles (ℝ, [0 ; +∞[) à montrer ; P1 v1 « au plus » ; V294 ·
-  **Worktree / branche** : aucun (retiré après la PR de la série).
+- **État** : 17 modèles neufs publiés, 31 publiés complétés ; 29 séries du chapitre (28 + 1 de Préparation)
+  enregistrées et rattachées au modèle de chapitre (`2-fonctions-de-reference.json`) ; Préparations de 1re spé
+  (« Fonction carré ») et de Tle spé (« Fonctions de référence ») ouvertes par des Cours du chantier · **Prochaine
+  action** : aucune (chapitre suivant : `/series-chapitre 2`, ch. 11) · **En attente de David** : rien · **Pièges en
+  cours** : modèle de chapitre en `draft`, lié à aucune classe (publié et lié par David avec les autres) ; V294 au
+  registre · **Worktree / branche** : aucun.
 
 ---
 
@@ -59,7 +57,7 @@ Alertes de la page à cocher : `5eec6d7d` (« Relier une courbe à sa fonction d
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-15)
 
-Données : [`questions/series-seconde-reference-composition.py`](questions/series-seconde-reference-composition.py)
+Données : [`questions/series-seconde-reference-composition.py`](../../wip/questions/series-seconde-reference-composition.py)
 (28 séries + 1 de Préparation, 174 + 7 questions comptées par script). Page à cocher, composition en tête puis une
 fiche par modèle publié retenu (41) : https://claude.ai/artifact/58hMkE4WYvTr3afSabAyVs
 
@@ -220,3 +218,17 @@ la PR du lot range les 17 neufs (question d'accès : aucune, seul le rangement d
 - 2026-12-15 : `db:migrate` lancé par David : les 4 migrations (dont les 2 de `series-3e-fonctions-affines`) en prod.
   Série de relecture des 31 publiés écrite, dans l'ordre des parties ; simulation verte.
 - 2026-12-15 : série de relecture enregistrée en prod par David : `7bf25d64-17c2-4480-9308-f86365709495`.
+- 2026-12-15 : #4131 mergée (série de relecture). Relecture validée par David (« je valide », en conversation ; aucun
+  verdict en base) ; `publier-lot --publier` (David) : 17/17 publiés. Fichier des séries
+  `scripts/series/chapitres/2-fonctions-de-reference.json`, écrit par
+  `docs/wip/questions/series-seconde-reference-fichier.py` (29 séries, 181 questions). Simulation prod : un refus, titre
+  « 2nde · Pour aller plus loin · Applications » déjà pris → titre avec la partie, comme le prévoit le skill ; puis 29
+  prêtes. Essai local (chapitre d'essai dans « Seconde Locale », 17 neufs publiés en local) : 29 enregistrées,
+  rattachées, publiées ; relance : 0 écriture ; page prof (`pnpm voir --ordi`) : Préparation dans sa section, cinq
+  parties, groupes, bilans en fin de partie, « Non classé » vide, 0 erreur de console. `creer-series-chapitre
+--publier` (David) : 29 enregistrées, 29 rattachées, 0 publication (0 chapitre lié) ; vérifié en prod (aucune sans
+  notion ni partie, 1 en Préparation).
+- 2026-12-15 : Préparations des années suivantes relues ; validé par David (« oui ») : 2 Cours du carré en tête de
+  « 1ère Spé · Préparation · Fonction carré », 4 cartes (carré, inverse, racine carrée, cube) en tête de « Term Spé ·
+  Préparation · Fonctions de référence » ; `--publier` par David, vérifié en prod. Rien à verser dans `docs/systeme/` ;
+  aucun piège neuf pour le skill. Journal archivé.
