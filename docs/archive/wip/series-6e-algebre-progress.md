@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, fichier des séries prêt._
+_Mis à jour le 2026-12-15, chantier clos._
 
-- **État** : 17 modèles publiés ; fichier `scripts/series/chapitres/6-nombre-cache-schemas-et-motifs.json` simulé
-  (19 séries) et essayé en local · **Prochaine action** : après l'écriture de David, vérifier en prod (19 séries, 19
-  rattachements), commiter le fichier avec ses ids, PR, merge, puis finir (§ 6 du skill) · **En attente de David** :
-  `creer-series-chapitre --publier` (chemins absolus du worktree) · **Pièges** : modèle de chapitre sans chapitre de
-  classe lié (0 publication attendue) · **Worktree / branche** : `ubumaths-wt-series-6e-algebre-fichier`,
-  `feat/series-6e-algebre-fichier`.
+- **État** : chantier clos ; 19 séries en prod, rattachées au modèle de chapitre (0 chapitre de classe lié, donc
+  publiées nulle part pour l'instant) · **Prochaine action** : aucune ; chapitre suivant `/series-chapitre 6`
+  (ch. 12, triangles) · **En attente de David** : rien · **Pièges** : les séries se diffuseront quand une classe
+  sera liée au modèle · **Worktree / branche** : aucun.
 
 ---
 
@@ -44,7 +42,7 @@ inconnu), 557f32a9, 37dd213b, ac5fcd5c, 4baa1364, 6223743f, dcb448fb, 3ffa86cd (
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-15)
 
-Données : [`questions/series-6e-algebre-composition.py`](questions/series-6e-algebre-composition.py) (`python3` le
+Données : [`questions/series-6e-algebre-composition.py`](../../wip/questions/series-6e-algebre-composition.py) (`python3` le
 fichier donne les comptes). Page à cocher par série : https://claude.ai/artifact/54Gc63JKXYcoCZLdVdjPty (capacité `db`).
 
 | Partie           | Groupes · types (rangement)                                                                                                                                                                     | Séries | À écrire |
@@ -132,7 +130,7 @@ Une erreur prévue qui égale la bonne réponse sur un tirage est remplacée par
 
 **C. Erreurs prévues de 12 modèles publiés** (`export-question-templates.ts` puis `update-published-questions.ts`,
 lancé par David ; seuls `expectedErrors` et leurs specs changent, contrôlé par script) : celles de `ERREURS_A_ECRIRE`
-du [fichier de composition](questions/series-6e-algebre-composition.py), trois par case : d79ea0bc v1, v2 ; 2af325bb
+du [fichier de composition](../../wip/questions/series-6e-algebre-composition.py), trois par case : d79ea0bc v1, v2 ; 2af325bb
 v1, v2 ; 399342ff v1, v2 ; e97ca3dd v1, v2 ; 4c967bde v1, v2 ; 39bafe0e v1 à v4 ; a8ec4c14 v3 ; et pour la
 Préparation c4011427 v1, v3 ; b28c7f78 v2 ; d962df2c v2 ; b47f2699 v1 ; 37dd213b v3. Une case où aucune erreur ne
 se prévoit sans coïncider garde l'avertissement, raison au journal.
@@ -204,3 +202,5 @@ préfixes `a-`, `b-`), `…-erreurs/` (12), instantané `…-publies/` (12), lot
 - Essai local (vrai modèle de chapitre présent en local ; chapitre d'essai dans « 6A West Bay », lien, `source_id` de
   sa Préparation ; 17 neufs publiés en local) : 19 enregistrées, rattachées, publiées ; relance : rien d'écrit. Page du
   chapitre côté prof (`--ordi`) : Préparation, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
+- `creer-series-chapitre --publier` (David) : 19 séries enregistrées, 19 rattachées au modèle, 0 publication
+  (0 chapitre lié). Vérifié en prod : 19 rattachements, aucune série typée sans notion ni partie, 1 Préparation.

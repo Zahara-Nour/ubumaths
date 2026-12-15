@@ -6,8 +6,10 @@
 	"grade": "6",
 	"niveauxAcceptes": ["CM2"],
 	"niveauxPreparation": ["CM1", "CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "3458cd8f-916a-4537-9600-f5c52eaed595",
 			"title": "6e · Lire un schéma en barres · Cours",
 			"series_type": "course",
 			"notion": "nombre inconnu",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "ae2865d0-f426-4cc1-bbc8-640131035539",
 			"title": "6e · Lire un schéma en barres · Méthodes",
 			"series_type": "methods",
 			"notion": "nombre inconnu",
@@ -55,6 +58,7 @@
 			]
 		},
 		{
+			"id": "c5b7e540-4352-4e6d-ab78-9e059168058a",
 			"title": "6e · Lire un schéma en barres · Applications",
 			"series_type": "applications",
 			"notion": "nombre inconnu",
@@ -72,6 +76,7 @@
 			]
 		},
 		{
+			"id": "42d48486-17c1-4749-8fb5-fe2e29580632",
 			"title": "6e · Parts égales · Méthodes",
 			"series_type": "methods",
 			"notion": "nombre inconnu",
@@ -95,6 +100,7 @@
 			]
 		},
 		{
+			"id": "d1ce46cc-179c-42aa-b098-1400f82d2a78",
 			"title": "6e · Parts égales · Applications",
 			"series_type": "applications",
 			"notion": "nombre inconnu",
@@ -120,6 +126,7 @@
 			]
 		},
 		{
+			"id": "f6a44642-8923-41e3-9c36-756275badf70",
 			"title": "6e · Somme et écarts · Méthodes",
 			"series_type": "methods",
 			"notion": "nombre inconnu",
@@ -143,6 +150,7 @@
 			]
 		},
 		{
+			"id": "5088dbe0-f7eb-46e4-bbe8-a62d17c3aec1",
 			"title": "6e · Somme et écarts · Applications",
 			"series_type": "applications",
 			"notion": "nombre inconnu",
@@ -167,6 +175,7 @@
 			]
 		},
 		{
+			"id": "41a7384d-6dc0-4d69-aba6-d161e6ba5a86",
 			"title": "6e · Problèmes à deux nombres inconnus · Méthodes",
 			"series_type": "methods",
 			"notion": "nombre inconnu",
@@ -184,6 +193,7 @@
 			]
 		},
 		{
+			"id": "3e7dc7a1-0bdf-4599-8a0c-2bc862c01194",
 			"title": "6e · Problèmes à deux nombres inconnus · Problèmes",
 			"series_type": "problems",
 			"notion": "nombre inconnu",
@@ -233,6 +243,7 @@
 			]
 		},
 		{
+			"id": "381e8bc6-5228-44ad-a6f8-45b81f320015",
 			"title": "6e · Schémas en barre · Bilan",
 			"series_type": "review",
 			"notion": "nombre inconnu",
@@ -357,6 +368,7 @@
 			]
 		},
 		{
+			"id": "a33f1a57-7e08-45a2-8c4e-a1db5194687c",
 			"title": "6e · Motifs évolutifs · Cours",
 			"series_type": "course",
 			"notion": "suites de motifs",
@@ -380,6 +392,7 @@
 			]
 		},
 		{
+			"id": "98b541c6-41f8-4c11-b9f2-14da728a1771",
 			"title": "6e · Motifs évolutifs · Méthodes",
 			"series_type": "methods",
 			"notion": "suites de motifs",
@@ -409,6 +422,7 @@
 			]
 		},
 		{
+			"id": "feee6250-215b-444b-b53e-9bad62b05da9",
 			"title": "6e · Motifs évolutifs · Applications",
 			"series_type": "applications",
 			"notion": "suites de motifs",
@@ -438,6 +452,7 @@
 			]
 		},
 		{
+			"id": "67e0e5b7-f1e0-4df1-86f0-06fd0d08973b",
 			"title": "6e · Motifs répétitifs · Méthodes",
 			"series_type": "methods",
 			"notion": "suites de motifs",
@@ -455,6 +470,7 @@
 			]
 		},
 		{
+			"id": "9b58de64-0a18-46eb-96a3-533156a36ffc",
 			"title": "6e · Motifs répétitifs · Applications",
 			"series_type": "applications",
 			"notion": "suites de motifs",
@@ -472,6 +488,7 @@
 			]
 		},
 		{
+			"id": "2b5a5658-9795-4f30-9087-595bfea83ebc",
 			"title": "6e · Problèmes de motifs · Problèmes",
 			"series_type": "problems",
 			"notion": "suites de motifs",
@@ -495,6 +512,7 @@
 			]
 		},
 		{
+			"id": "dbdf96ae-20a1-483c-9a69-4a3c190b9658",
 			"title": "6e · Répéter une séquence · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Préalgorithmique",
@@ -519,6 +537,7 @@
 			]
 		},
 		{
+			"id": "1b9309b0-a8c4-4b88-a6cb-ad7d60a294ce",
 			"title": "6e · Motifs · Bilan",
 			"series_type": "review",
 			"notion": "suites de motifs",
@@ -597,6 +616,7 @@
 			]
 		},
 		{
+			"id": "11e2ecec-2e9d-48de-9c27-165393c4a806",
 			"title": "6e · Préparation · Nombres inconnus et motifs au CM1 et au CM2",
 			"section": "Préparation",
 			"items": [
