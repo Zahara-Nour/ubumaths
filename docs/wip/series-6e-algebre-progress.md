@@ -188,3 +188,4 @@ préfixes `a-`, `b-`), `…-erreurs/` (12), instantané `…-publies/` (12), lot
   toujours publiés.
 - Migration `20261215105336_questions_6e_algebre_rangement_tags.sql` (17 modèles, 6-142 et 6-143 sur leurs nœuds) ;
   test `migrations-rangement-tags` vert.
+- `security-auditor` : aucun finding bloquant (même forme que la migration des périmètres, 17 ids seuls touchés, gardes vérifiées sur la prod).
