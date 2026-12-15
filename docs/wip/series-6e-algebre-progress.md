@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot écrit, PR du lot ouverte._
+_Mis à jour le 2026-12-15, PR du lot #4126 mergée._
 
-- **État** : lot écrit et vérifié (17 neufs dans `scripts/questions/6e-series-algebre/`, erreurs prévues de 12 publiés,
-  lot `algebre-erreurs-6`) ; PR du lot ouverte · **Prochaine action** : merger la PR, puis worktree de rangement
-  (`<sujet>-rangement`) : David lance `create-questions --publier` et `update-published-questions --lot
-algebre-erreurs-6 --publier`, puis migration de rangement · **En attente de David** : rien avant le merge ·
+- **État** : lot mergé (#4126) ; worktree de rangement ouvert · **Prochaine action** : après les deux écritures de
+  David, commiter les ids, écrire la migration de rangement (`migration-rangement.ts`), question d'accès, test,
+  `security-auditor` · **En attente de David** : `create-questions --publier` (17 brouillons) et
+  `update-published-questions --lot algebre-erreurs-6 --publier` (12 publiés), lancés depuis ce worktree ·
   **Pièges** : modèle de chapitre sans chapitre de classe lié ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) ; la base
-  locale a déjà les 17 brouillons de l'essai · **Worktree / branche** : `ubumaths-wt-series-6e-algebre`,
-  `feat/series-6e-algebre`.
+  locale a déjà les 17 brouillons de l'essai · **Worktree / branche** : `ubumaths-wt-series-6e-algebre-rangement`,
+  `feat/series-6e-algebre-rangement`.
 
 ---
 
@@ -180,3 +180,5 @@ préfixes `a-`, `b-`), `…-erreurs/` (12), instantané `…-publies/` (12), lot
   e97ca3dd (u ≠ v ; argent : « pas partagé en trois »), 4c967bde v1 (prix inversés), 39bafe0e v2 (trois erreurs
   propres à « ce qu'on ajoute »), a8ec4c14 v3 (« distance ÷ pas arrondi » est juste → « pas recopié »), d962df2c
   (n > 2), b47f2699 (« décalage » = « écart doublé » → « +1 au lieu de l'écart »).
+
+- PR du lot #4126 mergée (2026-12-15).
