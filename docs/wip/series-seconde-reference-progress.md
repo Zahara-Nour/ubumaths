@@ -4,11 +4,12 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : phase 0 validée (2026-12-15) ; lot en cours d'écriture par quatre agents dans le worktree ·
-  **Prochaine action** : relire les quatre rapports, specs et simulations, puis PR du lot · **En attente de David** :
-  rien · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; le journal se tient désormais sur
-  la branche (plus sur `main`) · **Worktree / branche** : `../ubumaths-wt-series-seconde-reference`
-  (`feat/series-seconde-reference`).
+- **État** : lot écrit et contrôlé, commité sur la branche (pas de PR) : 17 neufs, 31 publiés complétés · **Prochaine
+  action** : essai en base locale des 17 neufs (copie, brouillons) et aperçu admin sur petit téléphone (`pnpm voir
+--petit`) de C10, A2, A3, P1 et d'une Méthode ; puis PR du lot (sans revue de code : contenu) · **En attente de
+  David** : rien · **Pièges en cours** : modèle de chapitre en `draft` ; A3 v2 (k = 0) a deux erreurs faibles (ℝ,
+  [0 ; +∞[) à montrer à David à la relecture ; P1 v1 dit « au plus » (inégalité large) · **Worktree / branche** :
+  `../ubumaths-wt-series-seconde-reference` (`feat/series-seconde-reference`).
 
 ---
 
@@ -185,3 +186,16 @@ la PR du lot range les 17 neufs (question d'accès : aucune, seul le rangement d
   `../ubumaths-wt-series-seconde-reference` ouvert ; 31 publiés exportés dans `scripts/questions/2-series-reference-publies/`,
   lot `series-2de-reference` inscrit dans `update-published-questions.ts` ; quatre agents `pedagogy-expert` (C1–C11 ;
   M1–M3, A2, A3, P1 ; publiés carré et inverse ; publiés valeur absolue, racine, cube, comparer).
+- 2026-12-15 : lot écrit par les quatre agents, relu. **17 neufs** (`series-seconde-reference-cours.py` : C1–C11 ;
+  `series-seconde-reference.py` : M1–M3, A2, A3, P1 → `scripts/questions/2-series-reference/`) : specs vertes, aucun
+  avertissement ; A2, A3, P1 : 3 erreurs par case, 134 tirages parcourus, 0 collision (arête 6 retirée de P1 v2). Écarts :
+  C3, exemple réécrit (« 1/(−1) = −1 < 1/1 = 1, l'ordre est conservé ») ; A2 v2 tire k = 0 ou un décimal négatif ; A3 v2
+  (k = 0) : ∅, ℝ, [0 ; +∞[ (les deux dernières faibles) ; P1 v1 « en m minutes au plus ». Simulation `create-questions` :
+  17 à créer, 0 en base. **31 publiés** (`series-seconde-reference-publies-a.py` : carré, inverse ;
+  `-publies-b.py` : valeur absolue, racine, cube, comparer → `scripts/questions/2-series-reference-publies/`, lot
+  `series-2de-reference`) : `--tirages` 0 collision ; seuls `expectedErrors` et les specs ajoutées changent (contrôle par
+  script contre l'export) ; simulation : 31 cibles, 298 preuves rouges, aucun refus. Avertissements gardés, avec raison :
+  `a1cd5403` v2 et `752c6c5e` v2 (minimum et abscisse valent 0 tous deux : aucune erreur d'élève ne se prévoit) ;
+  `37f39db3` v2, hors des séries (écartée par `variations`). Écarts aux pistes : `b0a94f05` 1/(a − b) remplacé par 0
+  (la case est un numérateur) ; `4014a007` troisième erreur = symétrie par rapport à y = −x ; quelques erreurs ajoutées
+  (« k pris positif », crochets, signe).

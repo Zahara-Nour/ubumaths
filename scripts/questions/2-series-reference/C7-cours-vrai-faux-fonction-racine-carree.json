@@ -1,0 +1,193 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction racine carrée > √x = k, √x < k",
+		"point": "2-469"
+	},
+	"title": "Cours : la fonction racine carrée, vrai ou faux",
+	"description": "Vrai ou faux : √x défini sur ℝ, 0 ⩽ a < b ⇒ √a < √b, √x = −2, √x < 3 sur ]−∞ ; 9[, √x = 5",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : $\\sqrt{x}$ est défini pour tout réel $x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un nombre négatif n'a pas de racine carrée : $\\sqrt{-4}$ n'existe pas, car aucun carré ne vaut $-4$.",
+					"La fonction racine carrée est définie sur $\\textcolor{{{color:primary.0}}}{\\left[0\\,;+\\infty\\right[}$ seulement."
+				]
+			},
+			"hint": "Pense à l'ensemble de définition de $\\sqrt{x}$, au signe d'une racine carrée et au sens de variation de la fonction."
+		},
+		{
+			"statement": "Vrai ou faux : pour tous réels $a$ et $b$, si $0\\leqslant a<b$, alors $\\sqrt{a}<\\sqrt{b}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La fonction racine carrée est croissante sur $\\left[0\\,;+\\infty\\right[$ : elle conserve l'ordre. Par exemple $4<9$ et $\\textcolor{{{color:primary.0}}}{\\sqrt{4}=2<\\sqrt{9}=3}$."
+				]
+			},
+			"hint": "Pense à l'ensemble de définition de $\\sqrt{x}$, au signe d'une racine carrée et au sens de variation de la fonction."
+		},
+		{
+			"statement": "Vrai ou faux : l'équation $\\sqrt{x}=-2$ a pour solution $4$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\sqrt{4}=2$, pas $-2$ : une racine carrée n'est jamais négative, donc $\\sqrt{x}=-2$ n'a $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$.",
+					"Le piège : élever $-2$ au carré sans regarder le signe."
+				]
+			},
+			"hint": "Pense à l'ensemble de définition de $\\sqrt{x}$, au signe d'une racine carrée et au sens de variation de la fonction."
+		},
+		{
+			"statement": "Vrai ou faux : les solutions de $\\sqrt{x}<3$ forment l'intervalle $\\left]-\\infty\\,;9\\right[$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\sqrt{x}$ n'existe que pour $x\\geqslant 0$ : les solutions forment $\\textcolor{{{color:primary.0}}}{\\left[0\\,;9\\right[}$.",
+					"Le piège : oublier l'ensemble de définition ; $\\sqrt{-1}$ n'existe pas, $-1$ n'est pas solution."
+				]
+			},
+			"hint": "Pense à l'ensemble de définition de $\\sqrt{x}$, au signe d'une racine carrée et au sens de variation de la fonction."
+		},
+		{
+			"statement": "Vrai ou faux : l'équation $\\sqrt{x}=5$ a pour solution $25$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$5\\geqslant 0$, donc $\\sqrt{x}=5\\iff x=5^2=\\textcolor{{{color:primary.0}}}{25}$ : c'est la seule solution."
+				]
+			},
+			"hint": "Pense à l'ensemble de définition de $\\sqrt{x}$, au signe d'une racine carrée et au sens de variation de la fonction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

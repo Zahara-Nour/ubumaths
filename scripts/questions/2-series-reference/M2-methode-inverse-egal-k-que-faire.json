@@ -1,0 +1,287 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction inverse > 1/x = k, 1/x < k",
+		"point": "2-466"
+	},
+	"title": "Méthode : 1/x = k ou 1/x < k, que faire ?",
+	"description": "Choisir la démarche, sans calculer : 1/x = k (une seule solution, 1/k), 1/x = 0 (aucune), 1/x < k avec k > 0 (branche négative et x > 1/k), avec k < 0 (entre 1/k et 0), 0 jamais solution (pièges : branche négative oubliée, 0 gardé, sens non changé)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour résoudre l'équation $\\dfrac{1}{x}=4$, que faire ?\n\n```choix\n- prendre l'inverse de $4$ : une seule solution, $S=\\left\\{\\dfrac{1}{4}\\right\\}$\n- chercher deux solutions opposées, comme pour $x^2=4$ : $S=\\left\\{-\\dfrac{1}{4}\\,;\\dfrac{1}{4}\\right\\}$\n- prendre l'opposé de $4$ : $S=\\{-4\\}$\n- recopier le nombre de droite : $S=\\{4\\}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x\\neq 0$, $\\dfrac{1}{x}=4\\iff 1=4x\\iff x=\\dfrac{1}{4}$ : $\\textcolor{{{color:primary.0}}}{\\text{une seule solution}}$, l'inverse de $4$.",
+					"$\\dfrac{1}{-1/4}=-4$, pas $4$ : la fonction inverse ne prend chaque valeur qu'une fois. L'inverse n'est pas l'opposé, et $\\dfrac{1}{4}=0{,}25$, pas $4$."
+				]
+			},
+			"hint": "Le nombre $0$ n'a pas d'inverse, et $\\dfrac{1}{x}$ a toujours le même signe que $x$."
+		},
+		{
+			"statement": "Pour résoudre l'équation $\\dfrac{1}{x}=0$, que faire ?\n\n```choix\n- conclure qu'il n'y a aucune solution : l'inverse d'un nombre n'est jamais nul\n- $S=\\{0\\}$, car l'inverse de $0$ est $0$\n- $S=\\mathbb{R}\\setminus\\{0\\}$ : ce sont les nombres qui ont un inverse\n- $S=\\mathbb{R}$, car l'équation n'a pas de solution\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient est nul seulement si son numérateur est nul ; celui de $\\dfrac{1}{x}$ est $1$. $\\textcolor{{{color:primary.0}}}{S=\\varnothing}$.",
+					"$0$ n'a pas d'inverse : il n'est jamais solution. $\\mathbb{R}\\setminus\\{0\\}$ est l'ensemble de définition, et une équation sans solution a pour ensemble $\\varnothing$, pas $\\mathbb{R}$."
+				]
+			},
+			"hint": "Le nombre $0$ n'a pas d'inverse, et $\\dfrac{1}{x}$ a toujours le même signe que $x$."
+		},
+		{
+			"statement": "Pour résoudre l'inéquation $\\dfrac{1}{x}<2$, que faire ?\n\n```choix\n- garder tous les nombres négatifs, et les positifs plus grands que $\\dfrac{1}{2}$ : $S=\\left]-\\infty\\,;0\\right[\\cup\\left]\\dfrac{1}{2}\\,;+\\infty\\right[$\n- garder les nombres plus grands que $\\dfrac{1}{2}$ : $S=\\left]\\dfrac{1}{2}\\,;+\\infty\\right[$\n- inverser sans changer le sens : $S=\\left]-\\infty\\,;\\dfrac{1}{2}\\right[$\n- garder les nombres entre $0$ et $\\dfrac{1}{2}$ : $S=\\left]0\\,;\\dfrac{1}{2}\\right[$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x<0$, $\\dfrac{1}{x}<0<2$ : $\\textcolor{{{color:primary.0}}}{\\text{tous les négatifs}}$ sont solutions.",
+					"Pour $x>0$, la fonction inverse est décroissante : $\\dfrac{1}{x}<2\\iff x>\\dfrac{1}{2}$, le sens change.",
+					"Oublier la branche négative perd $-1$ ; garder le sens garde $0$, qui n'a pas d'inverse, et $0{,}25$, dont l'inverse $4$ dépasse $2$."
+				]
+			},
+			"hint": "Le nombre $0$ n'a pas d'inverse, et $\\dfrac{1}{x}$ a toujours le même signe que $x$."
+		},
+		{
+			"statement": "Pour résoudre l'inéquation $\\dfrac{1}{x}<-2$, que faire ?\n\n```choix\n- garder seulement les nombres situés strictement entre $-\\dfrac{1}{2}$ et $0$ : $S=\\left]-\\dfrac{1}{2}\\,;0\\right[$\n- garder les nombres plus petits que $-\\dfrac{1}{2}$ : $S=\\left]-\\infty\\,;-\\dfrac{1}{2}\\right[$\n- garder tous les nombres négatifs : $S=\\left]-\\infty\\,;0\\right[$\n- garder les nombres entre $-\\dfrac{1}{2}$ et $0$, $0$ compris : $S=\\left]-\\dfrac{1}{2}\\,;0\\right]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x>0$, $\\dfrac{1}{x}>0$ : aucun positif n'est solution.",
+					"Pour $x<0$, la fonction inverse est décroissante : $\\dfrac{1}{x}<-2\\iff x>-\\dfrac{1}{2}$. Les solutions sont $\\textcolor{{{color:primary.0}}}{\\text{entre}}$ $-\\dfrac{1}{2}$ et $0$.",
+					"$-1$ a pour inverse $-1$, plus grand que $-2$ : ni « plus petits que $-\\dfrac{1}{2}$ », ni « tous les négatifs ». Et $0$ n'est jamais solution."
+				]
+			},
+			"hint": "Le nombre $0$ n'a pas d'inverse, et $\\dfrac{1}{x}$ a toujours le même signe que $x$."
+		},
+		{
+			"statement": "Pour résoudre l'inéquation $\\dfrac{1}{x}\\geqslant 3$, que faire du nombre $0$ ?\n\n```choix\n- l'exclure : $0$ n'a pas d'image par la fonction inverse\n- l'inclure : près de $0$, $\\dfrac{1}{x}$ devient très grand\n- l'inclure, car l'inégalité est large ($\\geqslant$)\n- l'inclure, car $0$ est plus petit que $\\dfrac{1}{3}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{0}$ n'existe pas : $0$ n'est $\\textcolor{{{color:primary.0}}}{\\text{jamais solution}}$, quelle que soit l'inégalité. Ici $S=\\left]0\\,;\\dfrac{1}{3}\\right]$.",
+					"Près de $0$, côté positif, les inverses sont grands, mais en $0$ il n'y a pas d'image ; l'inégalité large ne concerne que la borne $\\dfrac{1}{3}$."
+				]
+			},
+			"hint": "Le nombre $0$ n'a pas d'inverse, et $\\dfrac{1}{x}$ a toujours le même signe que $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "inverse de 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux solutions opposées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : opposé de 4",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 4 recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "aucune solution",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : {0}",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ℝ \\ {0}",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ℝ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "négatifs et x > 1/2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : branche négative oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sens gardé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : entre 0 et 1/2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "entre −1/2 et 0",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x < −1/2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous les négatifs",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0 compris",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0 exclu",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : grand près de 0",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inégalité large",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0 < 1/3",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
