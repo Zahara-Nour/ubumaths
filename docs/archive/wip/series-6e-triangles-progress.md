@@ -2,14 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, fichier des séries prêt, essai local fait._
+_Mis à jour le 2026-12-15, chantier clos._
 
-- **État** : 23 modèles publiés ; `scripts/series/chapitres/6-triangles.json` (22 séries) simulé contre la prod et
-  essayé en local · **Prochaine action** : après l'écriture par David, vérifier en prod, commiter le fichier avec ses
-  ids, PR, merge, puis finir (journal archivé, journal d'année) · **En attente de David** :
-  `creer-series-chapitre --publier` (chemins absolus du worktree `-fichier`) · **Pièges en cours** : 0 chapitre de
-  classe lié (rien publié) ; worktree détaché `../ubumaths-wt-series-6e-triangles-migrate` à retirer ·
-  **Worktree / branche** : `../ubumaths-wt-series-6e-triangles-fichier`, `feat/series-6e-triangles-fichier`.
+- **État** : clos — 22 séries en prod, rattachées au modèle de chapitre (0 chapitre de classe lié), 23 modèles neufs
+  publiés, erreurs prévues de 3 publiés · **Prochaine action** : aucune (ch. 13 : `/series-chapitre 6`) · **En attente
+  de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun après le merge.
 
 ---
 
@@ -53,7 +50,7 @@ construire.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-15)
 
-Données : [`questions/series-6e-triangles-composition.py`](questions/series-6e-triangles-composition.py) (séries,
+Données : [`questions/series-6e-triangles-composition.py`](../../wip/questions/series-6e-triangles-composition.py) (séries,
 modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/9qDEp99brpzgFRjjJgbb1B (capacité `db`).
 
@@ -261,6 +258,11 @@ Générateurs `questions/series-6e-triangles.py` (23 neufs, préfixes `A-` à `G
   Préparation ; 23 neufs publiés en local) : 22 enregistrées, rattachées, publiées ; relance : rien d'écrit. Page du
   chapitre côté prof (`--ordi`) : Préparation, trois parties, groupes, bilans en fin de partie, 0 erreur de console.
 
+- `creer-series-chapitre --publier` (David) : 22 séries enregistrées, 22 rattachées au modèle, 0 publication
+  (0 chapitre lié). Vérifié en prod : 22 rattachements, 21 typées toutes avec notion et partie, 1 Préparation.
+- Fin : journal d'année coché (ch. 12, ligne « Préparations à revoir ») ; pas de journal d'année de 5e, et rien sur
+  les triangles dans les Préparations à revoir de 2de ; deux pièges ajoutés au skill `series-chapitre`.
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé, 7 points, 7 modèles de 6e et 8 de CM exportés et lus ; composition et page publiées.
@@ -270,3 +272,4 @@ Générateurs `questions/series-6e-triangles.py` (23 neufs, préfixes `A-` à `G
 - 2026-12-15 : 23 brouillons créés en prod (David) ; migration de rangement écrite, test vert.
 - 2026-12-15 : erreurs des publiés écrites ; PR #4142 mergée ; `db:migrate` fait, rangement vérifié en prod.
 - 2026-12-15 : relecture validée, 23 modèles publiés ; fichier des séries simulé et essayé en local.
+- 2026-12-15 : 22 séries écrites en prod (David), vérifiées ; chantier clos.

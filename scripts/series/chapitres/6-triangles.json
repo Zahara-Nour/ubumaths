@@ -5,8 +5,10 @@
 	},
 	"grade": "6",
 	"niveauxPreparation": ["CM1", "CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "dd535f58-8bfe-416b-a65f-0a0da5fdf050",
 			"title": "6e · Construire un triangle · Cours",
 			"series_type": "course",
 			"notion": "triangles",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "dfa3a362-779a-49ec-b7ce-1cb2245e6e52",
 			"title": "6e · Construire un triangle · Méthodes",
 			"series_type": "methods",
 			"notion": "triangles",
@@ -59,6 +62,7 @@
 			]
 		},
 		{
+			"id": "a6394b0e-df27-4137-ac44-2663fb6da598",
 			"title": "6e · Construire un triangle · Applications",
 			"series_type": "applications",
 			"notion": "triangles",
@@ -77,6 +81,7 @@
 			]
 		},
 		{
+			"id": "eee71afb-a571-4bc4-9613-b4e9bf41b75f",
 			"title": "6e · Trois longueurs, un triangle ? · Cours",
 			"series_type": "course",
 			"notion": "triangles",
@@ -94,6 +99,7 @@
 			]
 		},
 		{
+			"id": "5213aee3-9576-4e67-8275-3597dfeb7e42",
 			"title": "6e · Trois longueurs, un triangle ? · Méthodes",
 			"series_type": "methods",
 			"notion": "triangles",
@@ -111,6 +117,7 @@
 			]
 		},
 		{
+			"id": "40a437dc-b7ba-4b4d-ae48-f52d7f20dd57",
 			"title": "6e · Trois longueurs, un triangle ? · Applications",
 			"series_type": "applications",
 			"notion": "triangles",
@@ -129,6 +136,7 @@
 			]
 		},
 		{
+			"id": "41d3760a-f5ed-4902-855b-fc5a822ae547",
 			"title": "6e · Construire un triangle · Bilan",
 			"series_type": "review",
 			"notion": "triangles",
@@ -183,6 +191,7 @@
 			]
 		},
 		{
+			"id": "79dc0e46-3111-42e8-aedc-9caa34f4ba0c",
 			"title": "6e · Somme des angles d'un triangle · Cours",
 			"series_type": "course",
 			"notion": "triangles",
@@ -213,6 +222,7 @@
 			]
 		},
 		{
+			"id": "f4c41d7c-1f71-4fef-90c2-0fea26406bb5",
 			"title": "6e · Somme des angles d'un triangle · Méthodes",
 			"series_type": "methods",
 			"notion": "triangles",
@@ -236,6 +246,7 @@
 			]
 		},
 		{
+			"id": "4b37ad37-626b-4b88-96e2-8278376bfd96",
 			"title": "6e · Somme des angles d'un triangle · Applications",
 			"series_type": "applications",
 			"notion": "triangles",
@@ -261,6 +272,7 @@
 			]
 		},
 		{
+			"id": "46a307bb-07d3-4f3d-80e5-0d05eb25c82e",
 			"title": "6e · Angles des triangles particuliers · Cours",
 			"series_type": "course",
 			"notion": "triangles",
@@ -291,6 +303,7 @@
 			]
 		},
 		{
+			"id": "81e17df1-14e0-4137-940b-7342133e16a0",
 			"title": "6e · Angles des triangles particuliers · Méthodes",
 			"series_type": "methods",
 			"notion": "triangles",
@@ -314,6 +327,7 @@
 			]
 		},
 		{
+			"id": "2adbd241-ba7d-4d73-beb9-d44f439fadd5",
 			"title": "6e · Angles des triangles particuliers · Applications",
 			"series_type": "applications",
 			"notion": "triangles",
@@ -339,6 +353,7 @@
 			]
 		},
 		{
+			"id": "226c26e2-a2d1-44d1-be7b-2254a0343eb1",
 			"title": "6e · Problèmes d'angles · Méthodes",
 			"series_type": "methods",
 			"notion": "triangles",
@@ -356,6 +371,7 @@
 			]
 		},
 		{
+			"id": "45ffdb36-a805-4892-a062-be4664396147",
 			"title": "6e · Problèmes d'angles · Problèmes",
 			"series_type": "problems",
 			"notion": "triangles",
@@ -385,6 +401,7 @@
 			]
 		},
 		{
+			"id": "b5e8220d-ac6f-4d36-ace4-0c59ae82ff47",
 			"title": "6e · Les angles d'un triangle · Bilan",
 			"series_type": "review",
 			"notion": "triangles",
@@ -476,6 +493,7 @@
 			]
 		},
 		{
+			"id": "7f0acb00-cd0b-4636-861f-7a857c29a9b3",
 			"title": "6e · Médiatrices et cercle circonscrit · Cours",
 			"series_type": "course",
 			"notion": "triangles",
@@ -506,6 +524,7 @@
 			]
 		},
 		{
+			"id": "2231fa9b-0dc9-45f7-afd4-89205a4b2d47",
 			"title": "6e · Médiatrices et cercle circonscrit · Méthodes",
 			"series_type": "methods",
 			"notion": "triangles",
@@ -529,6 +548,7 @@
 			]
 		},
 		{
+			"id": "1d7c0523-8fc1-4e64-be61-39f8f9092fad",
 			"title": "6e · Médiatrices et cercle circonscrit · Applications",
 			"series_type": "applications",
 			"notion": "triangles",
@@ -553,6 +573,7 @@
 			]
 		},
 		{
+			"id": "c0380af0-ec7e-4c61-b4d4-f225e782dfb0",
 			"title": "6e · Médiatrices et cercle circonscrit · Problèmes",
 			"series_type": "problems",
 			"notion": "triangles",
@@ -570,6 +591,7 @@
 			]
 		},
 		{
+			"id": "eddf7237-5460-4528-a75c-e7aad5116cb4",
 			"title": "6e · Le cercle circonscrit · Bilan",
 			"series_type": "review",
 			"notion": "triangles",
@@ -618,6 +640,7 @@
 			]
 		},
 		{
+			"id": "112d6cc8-d8f3-4756-8493-b61d7d46171e",
 			"title": "6e · Préparation · Les triangles au CM1 et au CM2",
 			"section": "Préparation",
 			"items": [

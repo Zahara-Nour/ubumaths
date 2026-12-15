@@ -400,6 +400,14 @@ Pièges propres à ces modèles :
 - Carte de cours vue par `pnpm voir` (WebKit) : le verso s'affiche en miroir par-dessus le recto ; `--chrome` montre le
   recto, juste. Capture, pas défaut (le composant a `-webkit-backface-visibility`).
 
+- `db:migrate` quand le dépôt principal est occupé par une autre session (en retard sur `origin/main`, index non vide :
+  il ne voit pas la migration mergée) : worktree détaché sur `origin/main` (`git worktree add --detach …`), y copier
+  `.env` **et les fichiers de `supabase/.temp/`** (sinon `ProjectRefNotLinkedError`), `supabase db push --dry-run`
+  pour lister ce qui part, puis `db:migrate` par David depuis ce worktree ; le journal se pousse de là (`git push
+  origin HEAD:main`, docs seuls) (Triangles 6e, 2026-12-15).
+- Port 5177 pris par le serveur d'une autre session : `pnpm voir` le refuse (« serveur d'un autre dossier ») ; prendre
+  le premier port libre (`lsof -ti tcp:N`), sans toucher au serveur des autres.
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`

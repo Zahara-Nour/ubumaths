@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le ch. 11 (series-6e-algebre)._
+_Mis à jour le 2026-12-15, après le ch. 12 (series-6e-triangles)._
 
-- **État** : ch. 1 à 11 faits (séries en prod) ; 15 modèles `6` en prod, 111 points reliés (vérifié en prod : 0 sans modèle) · **Prochaine
-  action** : `/series-chapitre 6` (ch. 12, triangles) · **En attente de David** : rien · **Pièges en
+- **État** : ch. 1 à 12 faits (séries en prod) ; 15 modèles `6` en prod, 111 points reliés (vérifié en prod : 0 sans modèle) · **Prochaine
+  action** : `/series-chapitre 6` (ch. 13, horaires et durées) · **En attente de David** : rien · **Pièges en
   cours** : modèles en `draft`, sans chapitre de classe lié : leurs séries ne seront publiées nulle part tant
   qu'une classe n'est pas liée · **Worktree / branche** : aucun (journal sur `main`).
 
@@ -170,7 +170,7 @@ Contrôle : 11 + 11 + 5 + 4 + 12 + 6 + 6 + 11 + 5 + 12 + 3 + 7 + 5 + 7 + 6 = 111
 | 9   | Médiatrice et symétrie axiale | ✅ 18 (`6-mediatrice-et-symetrie-axiale.json`)  | `series-6e-symetrie`         |
 | 10  | Périmètres et aires           | ✅ 21 (`6-perimetres-et-aires.json`)            | `series-6e-perimetres-aires` |
 | 11  | Schémas en barre et motifs    | ✅ 19 (`6-nombre-cache-schemas-et-motifs.json`) | `series-6e-algebre`          |
-| 12  | Triangles                     | à faire                                         | `series-6e-triangles`        |
+| 12  | Triangles                     | ✅ 22 (`6-triangles.json`)                      | `series-6e-triangles`        |
 | 13  | Horaires et durées            | à faire                                         | `series-6e-durees`           |
 | 14  | Données et probabilités       | à faire                                         | `series-6e-probabilites`     |
 | 15  | Cubes et volumes              | à faire                                         | `series-6e-volumes`          |
@@ -192,3 +192,4 @@ Une ligne par chapitre fait : prérequis retenus (CM1, CM2), niveaux antérieurs
 | 9. Médiatrice et symétrie axiale | « La symétrie axiale au CM1 et au CM2 » (2026-12-14) : droites perpendiculaires ? (54c0f87f v0), tracer la perpendiculaire par un point (66b4d4ed v0), axe de symétrie d'une figure usuelle (f521ccf8 v2), axes d'une lettre (f521ccf8 v3), compléter une figure symétrique (74e6d19d v0), symétrique d'un point, axe sur une diagonale (0cb5aa4f v0) | rien de manquant relevé ; modèles de CE2 (axes, compléter) écartés au profit de ceux de CM                                                                 |
 | 10. Périmètres et aires          | « Périmètres et aires au CM1 et au CM2 » (2026-12-15) : qu'est-ce que le périmètre ? (a43667e9 v0), périmètre d'un polygone (3a6017c8 v1, v3), conversions de longueurs (da2e705f ×2, v0, v3, v4), aire en carreaux (31d64c00 v0, v1), choisir l'unité d'aire (087df1a4)                                                                              | conversions de longueurs : automatisme de 6e sans point ni modèle de 6e, d'où da2e705f (CM1) ; 3a6017c8, da2e705f, 31d64c00 ont reçu leurs erreurs prévues |
 | 11. Schémas en barre et motifs   | « Nombres inconnus et motifs au CM1 et au CM2 » (2026-12-15) : schéma en barres, nombre choisi et « k fois plus » (c4011427 v0, v2), balance avec une masse (b28c7f78 v1), égalités à symboles (d962df2c v1, CM2), suite où l'on ajoute toujours le même nombre (b47f2699 v0), motif d'allumettes, étapes suivantes (37dd213b v2)                     | rien de manquant relevé ; les 5 modèles ont reçu leurs erreurs prévues dans le chantier (sur les variations retenues)                                      |
+| 12. Triangles                    | « Les triangles au CM1 et au CM2 » (2026-12-15) : triangle isocèle, côté de même longueur (20907b18 v2, CM1), codes de longueur (6108cc4c v2, CM1), codes d'angle (5834743b v1, CM2), nature d'après les longueurs (5f2c283f v3, CM2), construire un triangle rectangle de côtés donnés (3a888b08, CM1-CM2)                                           | rien de manquant relevé ; variations numérotées depuis 0 ; nommer une figure (5f2c283f v0, 273dce6f) écarté : mélange triangles et quadrilatères           |
