@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après #4163._
+_Mis à jour le 2026-12-15, après #4164._
 
-- **État** : PR 1 (#4159, migration en prod) et PR « été + libellé » (#4163) **mergées**. Code
-  pas encore en prod : il part au prochain `deploy:prod` (demandé par David).
+- **État** : PR 1 (#4159, migration en prod), « été + libellé » (#4163) et borne de l'été à
+  100 jours (#4164) **mergées**. Code pas encore en prod : prochain `deploy:prod` (David).
 - **Prochaine action** : PR 2, automatismes de 1re (Q4a/Q4b → A : 1re seulement, tous les
-  automatismes du niveau) : phase 0 détaillée (dose, format, où) avant de coder.
+  automatismes du niveau) : courte phase 0 (combien de questions, quelle forme, où) avant de coder.
 - **En attente de David** : rien.
 - **Pièges** : D54 ; la ligne révisions compte les cartes nouvelles des chapitres ; une séance
   future est un brouillon masqué. Dossier restant `../ubumaths-wt-aujourd-hui` (`.svelte-kit`
