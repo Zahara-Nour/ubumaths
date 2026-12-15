@@ -792,6 +792,24 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : tableau des dérivées usuelles",
+					"templateId": "f22234af-f725-4eb7-82c3-4566c09c40f8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formules des opérations sur les dérivées",
+					"templateId": "41b6bf9f-86aa-41d3-a7c6-3c422c8ac209",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle formule pour dériver cette fonction ?",
+					"templateId": "685c7096-e4ac-4c61-a5c5-0debd1b0513c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
 					"modele": "Calculer une dérivée",
 					"templateId": "74d77343-34b9-4259-94c2-c9e2c473b052",
 					"quantity": 2,
@@ -816,6 +834,18 @@
 			"title": "Term Spé · Préparation · Tangente et sens de variation",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Cours : équation de la tangente en a",
+					"templateId": "8784b67b-10c0-42e7-95b3-bcebdcab8208",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe de f′ et sens de variation de f",
+					"templateId": "8556b0dd-d977-46f3-9ca3-69db15b43c46",
+					"quantity": 2,
+					"delay": 0
+				},
 				{
 					"modele": "Équation de la tangente à un polynôme",
 					"templateId": "05387201-2403-409a-8ebe-5898b6e77e3c",

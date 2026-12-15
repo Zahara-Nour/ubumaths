@@ -677,6 +677,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : cercle trigonométrique, radian, longueur d'arc",
+					"templateId": "9e5300fe-6beb-470b-b404-ea08d06a0abe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : enroulement et image d'un réel",
+					"templateId": "126aa951-5989-4a73-bdc8-79f016c988cd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Cours : image d'un réel sur le cercle",
 					"templateId": "99c7a066-5877-41c6-80d8-5f5cf8162d98",
 					"quantity": 1,
@@ -707,6 +719,18 @@
 			"title": "Term Spé · Préparation · Cosinus et sinus d'un réel",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Carte : cosinus, sinus et valeurs remarquables",
+					"templateId": "782472cf-b3b7-42d5-8b02-14bcaf3fc714",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : angles associés sur le cercle",
+					"templateId": "392889bd-abe1-4698-833c-85543d52d303",
+					"quantity": 1,
+					"delay": 0
+				},
 				{
 					"modele": "Cours : cosinus et sinus d'un réel",
 					"templateId": "8841143f-83e3-4f86-ad2a-cda4b6be3102",

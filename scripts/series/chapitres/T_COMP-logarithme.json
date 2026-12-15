@@ -885,6 +885,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : propriétés algébriques de l'exponentielle",
+					"templateId": "895aad2a-a0f1-469a-a299-83b066be11b4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Exponentielle d'une somme",
 					"templateId": "c24d21e1-1441-4f0a-90fd-12a0288a234a",
 					"quantity": 1,

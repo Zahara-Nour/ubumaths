@@ -848,6 +848,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Méthode : trouver un seuil, par le calcul ou par un algorithme ?",
+					"templateId": "8222c89c-aadc-44d4-8d61-3cb179e45638",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
 					"modele": "Cours : formule du terme général d'une suite géométrique",
 					"templateId": "5394f049-d2f5-4b46-a7e9-6e0c964c77f6",
 					"quantity": 1,

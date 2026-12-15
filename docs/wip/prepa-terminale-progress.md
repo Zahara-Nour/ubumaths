@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phase 0 écrite, rien de codé._
+_Mis à jour le 2026-12-15, ajouts écrits et simulés, PR ouverte._
 
-- **État** : inventaire des 32 Préparations (19 Tle spé, 13 Tle comp.) et des Cours, Méthodes et cartes de 1re spé ;
-  manques relus en prod ; proposition ci-dessous · **Prochaine action** : attendre la validation de David, puis
-  ajouter les modèles dans les `items` des fichiers `scripts/series/chapitres/T_*.json` (Cours en tête), simulation,
-  PR, `--publier` par David · **En attente de David** : validation de la phase 0 (A, B, C) · **Pièges** : la
-  Préparation de l'Ajustement (Tle comp.) est traitée par la PR #4114 (autre branche), ne pas y toucher ; outil
-  n° 123 = ajouts seulement, jamais dans l'appli · **Worktree** : `../ubumaths-wt-prepa-terminale`, branche
-  `feat/series-prepa-terminale`.
+- **État** : phase 0 validée par David ; 15 Préparations complétées dans 10 fichiers `T_*.json` (ajouts seulement,
+  items copiés des fichiers de 1re spé, ids des 2 modèles de 2de lus en prod) ; simulation contre la prod : 15 « à
+  compléter », 0 refus ; journaux d'année mis à jour · **Prochaine action** : `--publier` par David sur les 10
+  fichiers, relire en prod, merger · **En attente de David** : la commande `--publier` · **Pièges** : Ajustement
+  (Tle comp.) dans la PR #4114, pas ici ; quantités copiées des séries de 1re spé (2 ou 3 pour certaines
+  méthodes) · **Worktree** : `../ubumaths-wt-prepa-terminale`, branche `feat/series-prepa-terminale`.
 
 ---
 
@@ -75,3 +74,5 @@ clos par un renvoi à ce journal.
 ## Journal
 
 - 2026-12-15 : inventaire, relecture des manques en prod, phase 0 écrite.
+- 2026-12-15 : phase 0 validée par David (« je valide ») ; ajouts écrits par script, simulation : 15 séries « à
+  compléter », 0 refus.
