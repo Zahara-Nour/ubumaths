@@ -111,6 +111,11 @@
 			description: 'Lignes à case et « Ta réponse » : dos de flash-card et liste de résultats.'
 		},
 		{
+			href: '/dev/resultat-attendu',
+			title: 'Résultat attendu',
+			description: 'Les réponses seules, sorte d’énoncé par sorte d’énoncé.'
+		},
+		{
 			href: '/dev/carte-question',
 			title: 'Carte question',
 			description: 'Le composant FlashCard, ses réglages, son état et ses événements.'
