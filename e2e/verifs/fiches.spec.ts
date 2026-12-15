@@ -1267,6 +1267,11 @@ test('#1352 — corrigé de classe d’une affectation individualisée : choix d
 	// Chaque élève a sa copie : la liste des élèves s'ouvre (MySelect), le corrigé part de la copie choisie
 	await expect(page.getByRole('dialog', { name: 'Corrigé de classe' })).toBeVisible();
 	await expect(page.getByRole('combobox', { name: /Choisir un élève|Élève/ })).toBeVisible();
+	// Le clic sur « PDF » a pu produire un premier fichier (la fiche, pas le corrigé) : sous Firefox
+	// il arrive après la capture et serait pris pour le corrigé ; on repart d'une capture vide
+	await page.evaluate(() => {
+		(window as unknown as { __pdf?: number[] }).__pdf = undefined;
+	});
 	await page.getByRole('button', { name: 'Produire le corrigé' }).click();
 	const pdf = await collectOpenedPdf(page, 'corrige-de-classe.pdf');
 	pdfToPng(pdf, 'corrige-de-classe');

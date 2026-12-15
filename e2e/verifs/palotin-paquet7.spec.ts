@@ -1216,11 +1216,11 @@ test('#2574 — catalogue rempli : rangé par famille avec prix, « Il te manque
 	await expect(emblem.getByRole('button', { name: 'Porter' })).toBeVisible();
 });
 
-/** Décor : E19 sans consentement parental (délai de grâce passé), 100 gidouilles, un avatar déjà acquis */
-async function plantWithoutConsent(): Promise<void> {
-	await baseline(E19);
+/** Décor : `student` (E19 par défaut) sans consentement parental (grâce passée), 100 gidouilles, un avatar acquis */
+async function plantWithoutConsent(student: Student = E19): Promise<void> {
+	await baseline(student);
 	await plantCatalog();
-	await setProfile(E19, {
+	await setProfile(student, {
 		gidouilles: 100,
 		consent_required: true,
 		consent_granted_at: null,
@@ -1228,10 +1228,10 @@ async function plantWithoutConsent(): Promise<void> {
 		avatar_url: GOOGLE_PHOTO,
 		google_avatar_url: GOOGLE_PHOTO
 	});
-	await sql(`delete from student_avatars where student_id = $1`, [E19.id]);
+	await sql(`delete from student_avatars where student_id = $1`, [student.id]);
 	await sql(
 		`insert into student_avatars (student_id, avatar_key, price_paid) values ($1, 'verifs7_galopin', 30)`,
-		[E19.id]
+		[student.id]
 	);
 }
 
@@ -1239,9 +1239,12 @@ test('#2574 — sans consentement parental, Marché : la page s’affiche, « Ac
 	page
 }) => {
 	test.setTimeout(120_000);
-	await plantWithoutConsent();
+	// La question d'âge ne se pose qu'en 2nde et changer le niveau d'un profil rouvre le délai de
+	// grâce (trigger de consentement) : on prend eleve20, déjà en 2nde dans le décor du
+	// db:neuf du 2026-12-14 (eleve19 y est en 1re spé)
+	await plantWithoutConsent(E20);
 	await stubAvatarImages(page);
-	await loginAs(page, E19);
+	await loginAs(page, E20);
 	await visit(page, '/dashboard/student/marketplace');
 	// Attendu de la ligne : le Marché s'affiche, « Acheter » y est bloqué, « Porter » marche
 	// Sélecteurs prouvés en positif plus haut : l'onglet (`avatarsTab`, test « catalogue vide »,
@@ -1273,6 +1276,15 @@ test('#2574 — sans consentement parental, « Mon profil » : « Porter » marc
 	await loginAs(page, E19);
 	await visit(page, '/dashboard/profile');
 	const section = page.getByRole('region', { name: 'Avatars' });
+	// Solde de départ lu en base ici : le premier passage du jour d'un élève peut lui verser des
+	// gidouilles (succès débloqués à la connexion, +18 vus pour eleve19) avant tout achat ; ce
+	// que le test garantit, c'est que le refus ne débite rien, pas la valeur plantée
+	const startBalance = Number(
+		(
+			await sql<{ g: string }>('select gidouilles::text as g from profiles where id = $1', [E19.id])
+		)[0].g
+	);
+	expect(startBalance, 'le solde paierait l’Emblème (15)').toBeGreaterThanOrEqual(100);
 	// Porter celui qu'on a déjà : marche, et l'en-tête change
 	const owned = section.locator('article', { hasText: 'Verifs7 Galopin' });
 	await owned.getByRole('button', { name: 'Porter' }).click();
@@ -1298,7 +1310,7 @@ test('#2574 — sans consentement parental, « Mon profil » : « Porter » marc
 		'select gidouilles::text as g from profiles where id = $1',
 		[E19.id]
 	);
-	expect(Number(balance[0].g)).toBe(100);
+	expect(Number(balance[0].g)).toBe(startBalance);
 	const bought = await sql<{ n: string }>(
 		`select count(*)::text as n from student_avatars where student_id = $1 and avatar_key = 'verifs7_emblem'`,
 		[E19.id]

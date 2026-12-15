@@ -55,7 +55,12 @@ const DATES = {
 	question: '2026-12-10'
 };
 const ADDITION_5E = '71ee6212-6739-4b1c-adf9-358cfda13cea';
-const UNRANKED_TEMPLATE = 'ca7436ae-72f2-4f8c-9489-22642ee71570';
+/**
+ * Un modèle sans nœud : lu en base (la copie de la prod change ; l'ancien ca7436ae n'existe plus
+ * depuis la remise à neuf du 2026-12-14). Les modèles « ZZ … verifs » sont ceux des vérifications.
+ */
+const UNRANKED_TEMPLATE_SQL = `select id from question_templates
+	where classification_node_id is null and title not like '%verifs%' order by title limit 1`;
 const COMPLETER_UNE_SOMME = '372d4f79-d0d9-4016-bd07-56fd782b5b95';
 const SHOTS = '.captures/verifs/programme';
 
@@ -357,7 +362,9 @@ test('#1577 — admin : un modèle rangé montre « Points de programme » (un m
 	);
 
 	// Un modèle sans nœud
-	await open(page, `/dashboard/admin/questions/${UNRANKED_TEMPLATE}/edit`);
+	const [unranked] = await sql<{ id: string }>(UNRANKED_TEMPLATE_SQL);
+	expect(unranked, 'un modèle sans nœud dans la base locale').toBeDefined();
+	await open(page, `/dashboard/admin/questions/${unranked.id}/edit`);
 	await expect(card).toContainText("Rangez d'abord ce modèle", { timeout: 30_000 });
 });
 

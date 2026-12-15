@@ -1,0 +1,91 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > suites de motifs",
+		"point": "6-143"
+	},
+	"title": "Méthode : la forme n° R d'un motif répétitif",
+	"description": "Choix de la démarche : le reste de la division de R par la longueur du bloc donne la place dans le bloc (valeurs tirées, reste non nul ; pièges : le quotient, R − b, R ÷ b arrondi)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une frise répète toujours le même bloc de ${{b}}$ formes, dans le même ordre. Pour trouver la forme n° ${{R}}$, que faut-il faire ?\n\n```choix\n- Diviser ${{R}}$ par ${{b}}$ : le reste donne la place de la forme dans le bloc\n- Diviser ${{R}}$ par ${{b}}$ : le quotient donne la place de la forme dans le bloc\n- Calculer ${{R}} - {{b}}$ : le résultat donne la place de la forme dans le bloc\n- Calculer ${{R}} \\div {{b}}$ et l'arrondir : le résultat donne la place de la forme dans le bloc\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "R",
+					"expression": "40..99"
+				}
+			],
+			"conditions": ["mod(R,b)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{R}} = {{b}} \\times {{eval:floor(R/b)}} + {{eval:mod(R,b)}}$ : avant la forme n° ${{R}}$, il y a ${{eval:floor(R/b)}}$ blocs entiers, puis ${{eval:mod(R,b)}}$ formes de plus. La forme n° ${{R}}$ est donc à la place $\\textcolor{{{color:primary.0}}}{{{eval:mod(R,b)}}}$ du bloc.",
+					"Le quotient compte les blocs entiers, pas la place dans le bloc. ${{R}} - {{b}}$ ne retire qu'un seul bloc. Arrondir ${{R}} \\div {{b}}$ perd le reste, qui est justement la réponse."
+				]
+			},
+			"hint": "Combien de blocs entiers avant la forme n° ${{R}}$ ? Combien de formes en plus ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "le reste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"R": "58"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : le quotient",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"R": "58"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : R − b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"R": "58"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : R ÷ b arrondi",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"R": "58"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

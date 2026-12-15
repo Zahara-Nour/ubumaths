@@ -202,6 +202,9 @@ test.afterAll(async () => {
 	await wipe();
 });
 
+/** Les fiches reprises sont toutes antérieures à cette date (la première fiche écrite après est du 2026-12-02) */
+const FIN_DE_LA_REPRISE = '2026-12-02T00:00:00Z';
+
 test('#2938 #2939 — liste du prof : titres par branche des fiches reprises, titres libres inchangés, « Evaluation : Produit scalaire » est une évaluation', async ({
 	page
 }) => {
@@ -222,10 +225,11 @@ test('#2938 #2939 — liste du prof : titres par branche des fiches reprises, ti
 		 where created_by = $1
 		   and (description is null or (description not like $2 and description not like 'Verifs%'))
 		   and title not like 'Verifs%'
-		   -- Les fiches reprises gardent leur date d'origine, toutes d'avant le remplissage ;
-		   -- une fiche créée à la main sur la base locale après lui n'est pas de la reprise
-		   and created_at <= (select created_at from auth.users where email = 'eleve02@local.test')`,
-		[TEACHER_ID, `${PREFIX}%`]
+		   -- Les fiches reprises gardent leur date d'origine : les 50 sont toutes d'avant le 2026-12-02.
+		   -- La base locale est une copie de la prod du jour, qui compte des fiches écrites depuis
+		   -- (6 au 2026-12-15 : 4 le 2026-12-02, 2 le 2026-12-07) : elles ne sont pas de la reprise
+		   and created_at < $3::timestamptz`,
+		[TEACHER_ID, `${PREFIX}%`, FIN_DE_LA_REPRISE]
 	);
 	expect(all.length).toBe(50);
 

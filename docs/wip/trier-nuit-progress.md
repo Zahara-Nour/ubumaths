@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après #4050, le `pnpm db:neuf` de David et #4053._
+_Mis à jour le 2026-12-15, tri de la nuit du 2026-12-15 (PR #4110 mergée)._
 
-- **État** : nuit du 2026-12-14 triée (#4050). Base locale remise à neuf par David le 2026-12-14 : le décor a changé (30 élèves dans 8 classes, 4 par classe au lieu de 6) ; `base-locale-paquet9` sur Chrome : 16 rouges sur 43, attendus du décor du 2026-11-23. Les compteurs de Mathoux lisent désormais la base (#4053).
-- **Prochaine action** : trier la nuit du 2026-12-15, qui jouera sur la base neuve : attendre beaucoup de rouges de décor dans `base-locale-paquet9` (et sans doute ailleurs) ; les remettre sur le décor neuf, en lisant la base quand le nombre dépend du remplissage. Suivre aussi `changement-de-compte` (iPhone) et E107 (état de l'éditeur dans le message d'échec).
-- **En attente de David** : rien.
-- **Pièges en cours** : le décor de `db:neuf` dépend du contenu de la prod et de l'arbre des notions du jour : un nombre du décor écrit en dur casse au remplissage suivant ; WebKit interdit de jour ; un rejeu raté de `cahier-pastilles` laisse sa pastille dans la séance ; la tâche de nuit n'ouvre pas le tri tant que la session `trier-nuit-2026-12-11` reste ouverte.
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : nuit du 2026-12-15 triée : 123 rouges nouveaux, presque tous du décor du `db:neuf` du 14 ; 12 fichiers de tests recalés sur la base, E109 inscrit (participants d'un tournoi = parties), PR #4110 mergée le 2026-12-15.
+- **Prochaine action** : lire la nuit du 2026-12-16 : `mathoux-decorations` (#1681 et la suite de la série, jamais jouée la nuit), WebKit des tests recalés de jour sans WebKit ; E107 (`cahier-encadres` Android) toujours ouvert.
+- **En attente de David** : rien. Le remplissage qui donne un Palotin à chaque élève (décision du 2026-12-15) ne vaudra qu'au prochain `db:neuf`.
+- **Pièges en cours** : le décor de `db:neuf` dépend du contenu de la prod et des identifiants de ses classes : l'élève « étoile » (première classe à égalité de remplissage, départagée par l'id) change d'un remplissage à l'autre, comme les noms affichés (`helpers/carnet.ts` renomme les trois premiers élèves de la première classe) ; lire en base, jamais écrire un élève ou un nombre en dur. WebKit interdit de jour.
+- **Worktree / branche** : aucun (retirés par `pr:merger`) ; la nuit suivante en crée un.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
@@ -28,6 +28,79 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-15
+
+_Main joué : 3c7b58ae07. 123 rouges nouveaux (~30 tests, dont la moitié sous WebKit), 0 preuve
+cassée. Première nuit sur la base remise à neuf par David le 2026-12-14. Rejoués sur 3c7b58ae07
+(Chrome, Firefox, Android ; WebKit jamais de jour), PR `test/verifs-nuit-2026-12-15`. Tri en
+trois parts : `base-locale-paquet9` par la session, deux lots d'agents (Sonnet) pour le reste._
+
+- **base-locale-paquet9** (16 tests sur 43, les cinq navigateurs) : **défaut du test, décor**.
+  Cause commune : le remplissage choisit l'élève « étoile » (20/20, trois paquets, demande de
+  carte VIP, échanges, notifications, 1re au démineur, exercice illustré « Pour aller plus loin. »)
+  comme premier élève de la classe la plus remplie, à égalité départagée par l'id de la classe
+  (`scripts/db-seed-riche/index.ts`). Avec 4 élèves partout, c'est Élève 06 de JADE019, plus
+  Élève 02 de 1SPE 2 (d'où aussi le 403 de #3012 : l'exercice est assigné à l'élève 06, la règle
+  d'E78 tient). Le test lit maintenant l'étoile en base (repère : l'assignation « Pour aller plus
+  loin. », `5eed5c01-`), s'y connecte, et lit avec elle sa classe (carnet), son nom à l'écran
+  (prénom + nom : « Anouk Fictivea » vient de `helpers/carnet.ts`, qui renomme les trois premiers
+  élèves de la première classe), le signalant du message en attente, l'élève muet du seed
+  (`5eed5c03-`), le tour de l'échange en cours, les élèves par classe des Palotins. Le parent
+  « refus » du décor est effacé par la vérification du carnet (même classe désormais) : garde de
+  décor comme celle du parent en attente. Le programme de « Ma progression » suit la classe de
+  l'étoile (3e). Vert sur Chrome (40/43 au dernier passage complet, puis les deux restants seuls),
+  Firefox et Android, sauf le tournoi (E109).
+- **base-locale-paquet9 › #2986 Démineur › tournois** : **vrai défaut, E109**. « 21 participants »
+  pour 21 parties de 7 élèves : `/api/games/minesweeper/tournaments` compte les lignes de
+  `minesweeper_tournament_games` sans `distinct`. Le test attend le nombre d'élèves lu en base ;
+  laissé rouge.
+- **blocs-paquet6 #2420, modeles-paquet6 #2509** : **décor**. La fiche « Évaluation de rattrapage :
+  second degré » a été recréée en prod (nouvel id, même contenu) : lue par son titre.
+- **blocs-paquet7 #2644** : **décor** (prod) : le brouillon 2de `5eec6d7d` est publié en prod
+  (`updated_at` 2026-11-29), attendu `published`. **#2646** : **défaut du test** : le modèle a gagné
+  les courbes « U retourné » (−x²) et « V retourné » (−|x|) ; l'aide `etiquetteDeReference`
+  prenait « en U retourné » pour « en U ». Reproduit (graine 102), deux cas ajoutés ; l'appli
+  était juste.
+- **programme #1577** : **décor** : le modèle sans nœud `ca7436ae` n'existe plus ; un modèle sans
+  nœud est lu en base.
+- **fiches-paquet9 #2938 #2939** (56 au lieu de 50) : **décor** : la borne « avant la création
+  d'eleve02 » ne coupe plus rien depuis la remise à neuf ; borne fixe au 2026-12-02 (première
+  fiche écrite après la reprise, déduite des dates en base).
+- **pages-paquet9 #2914** : **décor** : la conversation « 1SPE ZZ » a disparu ; le test prend la
+  conversation de classe vide « Czar verifs » (posée par `czar.spec`, fragile si ce test la
+  retire un jour).
+- **palotin-paquet7 #2574** : **décor** : eleve19 est en 1re spé, la question d'âge ne se pose
+  qu'en 2nde ; le test prend eleve20 (2nde). Le test « Mon profil » voisin lit son solde de
+  départ en base (des succès versés à la connexion le faisaient passer de 100 à 118).
+- **seances-paquet6 #2550 (et #2544)** : **décor** : eleve17 a Giron, plus Pile ; Palotin lu en
+  base. Le titre de #2544 nomme désormais l'élève, pas le Palotin (clé du bilan changée).
+- **gamification #1599 #1588** (et deux tests de la même série) : **décor** : eleve15 (6e) n'a
+  pas de Palotin, eleve10 et eleve14 ont changé de Palotin ; le test pose Pile (table remise par
+  `afterAll`) ou lit la base.
+- **mathoux-decorations › trois Mathoux éveillés** : **décor** : 18 cartes de révision sur 25
+  d'eleve14 sont dues dès le remplissage ; les cartes dues sont repoussées sauf une. Vert sur
+  Chrome, **mais** le test suivant de la série, #1681 (races à motif), rougit à son tour sur le
+  décor, et les 18 derniers n'ont pas tourné : laissé à la nuit du 16.
+- **fiches #1352** (Firefox seul) : **défaut du test, course** : le clic « PDF » produit d'abord
+  la fiche, que `collectOpenedPdf` prenait pour le corrigé sous Firefox ; capture remise à vide
+  avant « Produire le corrigé ». Attendu inchangé ; 3/3 verts sur Firefox et Chrome.
+- **cahier-encadres › `/` au milieu d'une phrase** (Android) : **vrai défaut déjà inscrit, E107**
+  (« Entrée sans ligne »). Rien changé.
+- Rouges WebKit (Safari, iPhone) des mêmes tests : mêmes causes, la nuit suivante dira.
+
+Hors nuit, vu en rejouant : `base-locale-paquet9 › 2048` sous Firefox, 1 rouge sur 8 (module
+Python de Vite qui échoue à se charger, capté par la page) : serveur de dev, rien changé.
+
+**Question pour David, tranchée le 2026-12-15 (« oui »)** : le remplissage laissait exprès trois
+joueurs sans Palotin (`jeux.ts`, « tous les joueurs sauf trois » ; NOELIE à 0/3), plus l'absent et
+l'élève hors classe, alors que depuis le 2026-12-08 tout compte élève reçoit un Palotin à sa
+création. Désormais chaque élève fictif en a un : les joueurs le leur, avec de l'expérience ;
+l'absent et l'élève hors classe celui tiré à la création (xp 0, `chosen_at` vide, comme le
+déclencheur, le bandeau « Choisis ton Palotin » les attend). Les joueurs l'ont choisi
+(`chosen_at` = création, comme la migration du 2026-12-08 ; pas de bandeau : seconde décision du
+2026-12-15, « je te suis »). Tests du remplissage mis à jour (`scripts/__tests__/db-seed-jeux.test.ts`). Effet
+visible au prochain `pnpm db:neuf` seulement : la base locale actuelle n'est pas refaite.
 
 ## Nuit du 2026-12-14
 

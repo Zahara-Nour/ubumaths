@@ -1009,7 +1009,13 @@ test('#2550 — révision d’un paquet : 5 « Réussi » d’affilée → même
 	await page.getByRole('button', { name: 'Voir la réponse' }).click();
 	await page.keyboard.press('2');
 	await expect(palotinIn(page)).toBeVisible({ timeout: 4000 });
-	await expectLineFrom(page, 'pile', 'correct');
+	// Le Palotin d'eleve17 est lu en base : le décor du db:neuf du 2026-12-14 lui a donné Giron
+	// (le test attendait Pile, celui de l'ancien décor)
+	const palotinRows = await sql<{ palotin_type: 'giron' | 'pile' | 'cotice' }>(
+		'select palotin_type from student_buddies where student_id = $1',
+		[E17.id]
+	);
+	await expectLineFrom(page, palotinRows[0].palotin_type, 'correct');
 	// La carte suivante attend le départ du Palotin
 	await expect(page.getByText('Carte 5 sur 7')).toBeVisible();
 	await expect(page.getByText('Carte 6 sur 7')).toHaveCount(0);
@@ -1219,14 +1225,21 @@ const PASSAGE_PAGES = [
 	'/dashboard/student/cours',
 	'/dashboard/revisions'
 ] as const;
-for (const [who, palotin, pages] of [
-	[E16, 'giron', PASSAGE_PAGES],
-	[E17, 'pile', PASSAGE_PAGES]
+// Le Palotin de chaque élève est lu en base dans le test : le décor du db:neuf du 2026-12-14
+// a donné Giron à eleve17 (qui avait Pile avant) ; on distingue donc les deux par l'élève
+for (const [who, label, pages] of [
+	[E16, 'eleve16', PASSAGE_PAGES],
+	[E17, 'eleve17', PASSAGE_PAGES]
 ] as const) {
-	test(`#2544 — passages (${NAMES[palotin]}) : Mon travail (ex-Devoirs), Cours, Révisions → plus de Palotin mais un écusson à sa pièce, en bas à droite, qui ne cache aucun bouton ; clic → il entre avec son état, fermer → il repart`, async ({
+	test(`#2544 — passages (${label}) : Mon travail (ex-Devoirs), Cours, Révisions → plus de Palotin mais un écusson à sa pièce, en bas à droite, qui ne cache aucun bouton ; clic → il entre avec son état, fermer → il repart`, async ({
 		page
 	}) => {
 		test.setTimeout(240_000);
+		const [buddy] = await sql<{ palotin_type: keyof typeof NAMES }>(
+			'select palotin_type from student_buddies where student_id = $1',
+			[who.id]
+		);
+		const palotin = buddy.palotin_type;
 		await loginAs(page, who);
 		for (const path of pages) {
 			await openStudentPage(page, path);

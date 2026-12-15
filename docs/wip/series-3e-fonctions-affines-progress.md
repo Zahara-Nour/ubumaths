@@ -4,12 +4,12 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : 11 brouillons créés en prod (ids commités), 3 publiés mis à jour ; PR de rangement #4122 (2
-  migrations, verte sans/rouge avec prouvé, `security-auditor` sans bloquant) en CI · **Prochaine action** : merge,
-  `migration list --linked`, puis `db:migrate` par David ; page à cocher + relecture `/dev/modeles?noeud=3&statut=draft` ;
-  fichier des séries (worktree `…-fichier`, générateur dans le scratchpad) · **En attente de David** : `db:migrate`
-  après le merge · **Pièges en cours** : titres de groupe du ch. 7 déjà pris · **Worktree / branche** :
-  `ubumaths-wt-series-3e-fonctions-affines-rangement`, `feat/series-3e-fonctions-affines-rangement`.
+- **État** : 11 brouillons rangés en prod (#4122 mergée, `db:migrate` fait, vérifié) ; page à cocher publiée
+  (artefact ee26c627) · **Prochaine action** : à la relecture de David, corriger, puis `publier-lot --publier` par
+  David ; fichier des séries (worktree `…-fichier`, générateur dans le scratchpad) · **En attente de David** :
+  relecture des 11 brouillons (page à cocher, `/dev/modeles?noeud=3&statut=draft`) · **Pièges en cours** : titres de
+  groupe du ch. 7 déjà pris ; un brouillon 3e d'un autre chantier (27ac630c, 2026-11-14) dans `/dev/modeles` ·
+  **Worktree / branche** : aucun (rangement retiré au merge).
 
 ---
 
@@ -192,3 +192,5 @@ les fonctions » → « expression et droite » ; 3-039 garde 9 modèles publié
   Migrations `20261215101126` (rangement des 11) et `20261215101133` (b213f446 : 3-039 → 3-044) ; tests verts avec,
   10 rouges sans ; décor du test « déplacé ailleurs » sans triggers (le trigger refusait 3-039 sur « Fonctions
   affines ») ; `security-auditor` : aucun bloquant (non bloquant : pas d'assertion `tgenabled` après échec). PR #4122.
+- 2026-12-15 : #4122 mergée ; `db:migrate` de David (a aussi poussé 2 migrations 2de déjà mergées) ; rangement vérifié en
+  prod (12 modèles, nœud et point attendus). Page à cocher publiée pour la relecture.

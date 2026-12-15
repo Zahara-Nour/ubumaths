@@ -1,0 +1,104 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > suites de motifs",
+		"point": "6-143"
+	},
+	"title": "Méthode : à quelle étape le motif compte-t-il N éléments ?",
+	"description": "Choix de la démarche : étape = (N − étape 1) ÷ ajout + 1 (valeurs tirées, étape 1 > ajout ; pièges : N ÷ ajout, N − étape 1, oublier + 1)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un motif d'allumettes compte ${{a}}$ allumettes à l'étape $1$, et on ajoute ${{b}}$ allumettes à chaque étape. Pour trouver l'étape qui compte ${{N}}$ allumettes, que faut-il faire ?\n\n```choix\n- Retirer ${{a}}$ de ${{N}}$, diviser par ${{b}}$, puis ajouter $1$\n- Diviser ${{N}}$ par ${{b}}$\n- Retirer ${{a}}$ de ${{N}}$, et s'arrêter là\n- Retirer ${{a}}$ de ${{N}}$, diviser par ${{b}}$, et s'arrêter là\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "s",
+					"expression": "15..40"
+				},
+				{
+					"name": "N",
+					"expression": "eval:a+(s-1)*b"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{N}} - {{a}} = {{eval:N-a}}$ : ce sont les allumettes ajoutées après l'étape $1$.",
+					"${{eval:N-a}} \\div {{b}} = {{eval:s-1}}$ : on a ajouté ${{eval:s-1}}$ fois. Avec l'étape $1$, c'est l'étape $\\textcolor{{{color:primary.0}}}{{{s}}}$.",
+					"Diviser ${{N}}$ par ${{b}}$ oublie que l'étape $1$ compte ${{a}}$ allumettes, pas ${{b}}$. ${{N}} - {{a}}$ est un nombre d'allumettes, pas un numéro d'étape. Sans ajouter $1$, on a le nombre d'ajouts, pas le numéro de l'étape."
+				]
+			},
+			"hint": "Combien d'allumettes ont été ajoutées après l'étape $1$ ? Combien d'ajouts cela fait-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "retirer, diviser, + 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"s": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : N ÷ ajout",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"s": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : retirer seulement",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"s": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans + 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"s": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
