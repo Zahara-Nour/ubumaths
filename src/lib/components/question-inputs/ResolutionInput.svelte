@@ -251,14 +251,14 @@
 	}
 
 	.resolution-ligne[data-etat='ok'] .resolution-champ {
-		border: 2px solid var(--color-success);
-		background: color-mix(in oklab, var(--color-success) 10%, transparent);
+		border: 2px solid var(--color-answer-correct);
+		background: color-mix(in oklab, var(--color-answer-correct) 15%, transparent);
 	}
 
 	.resolution-ligne[data-etat='not-equivalent'] .resolution-champ,
 	.resolution-ligne[data-etat='unreadable'] .resolution-champ {
-		border: 2px solid var(--color-destructive);
-		background: color-mix(in oklab, var(--color-destructive) 12%, transparent);
+		border: 2px solid var(--color-answer-incorrect);
+		background: color-mix(in oklab, var(--color-answer-incorrect) 15%, transparent);
 	}
 
 	.resolution-marque {
@@ -268,12 +268,12 @@
 	}
 
 	.resolution-ligne[data-etat='ok'] .resolution-marque {
-		color: var(--color-success);
+		color: var(--color-answer-correct);
 	}
 
 	.resolution-ligne[data-etat='not-equivalent'] .resolution-marque,
 	.resolution-ligne[data-etat='unreadable'] .resolution-marque {
-		color: var(--color-destructive);
+		color: var(--color-answer-incorrect);
 	}
 
 	/* Cibles tactiles de 44 px */
