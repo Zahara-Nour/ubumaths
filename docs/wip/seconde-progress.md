@@ -164,7 +164,7 @@ ne seront publiées nulle part tant qu'une classe n'est pas liée.
 | 7   | Équations et inéquations     | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-equations-inequations.json`, #4078  | `series-seconde-equations`        |
 | 8   | Variations et extrémums      | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-variations-extremums.json`, #4098   | `series-seconde-variations`       |
 | 9   | Statistiques                 | ✅ 22 (21 + 1 de Préparation), `scripts/series/chapitres/2-statistiques.json`, #4113           | `series-seconde-statistiques`     |
-| 10  | Fonctions de référence       | ✅ 29 (28 + 1 de Préparation), `scripts/series/chapitres/2-fonctions-de-reference.json`, #PR   | `series-seconde-reference`        |
+| 10  | Fonctions de référence       | ✅ 29 (28 + 1 de Préparation), `scripts/series/chapitres/2-fonctions-de-reference.json`, #4132 | `series-seconde-reference`        |
 | 11  | Équations de droites         | à faire                                                                                        | `series-seconde-droites`          |
 | 12  | Tableaux de signes           | à faire                                                                                        | `series-seconde-signe`            |
 | 13  | Tableaux croisés             | à faire                                                                                        | `series-seconde-tableaux-croises` |
