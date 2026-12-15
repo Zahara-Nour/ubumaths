@@ -111,6 +111,25 @@ describe('FlashCard — message d’une règle décrite', () => {
 		expect(front(container).textContent).not.toContain(NOT_A_COUNTER_EXAMPLE);
 	});
 
+	it('arrondi au centième raté : le message d’arrondi en remarque au verso', async () => {
+		const rounding = {
+			...counterExample,
+			statement: resolvedMarkdown('Arrondis $\\pi$ au centième : $\\placeholder[0]{}$'),
+			blanks: [
+				{
+					expectedAnswer: '3.14',
+					expectedAnswerLatex: '3{,}14',
+					type: 'math',
+					precision: { type: 'decimal', digits: 2 }
+				}
+			]
+		} as QuestionInstance;
+		const { container } = await show(rounding);
+		await answer(container, '3.1416');
+		await expect.poll(() => remarks(container).toLowerCase()).toContain('centième');
+		expect(front(container).querySelector('[data-testid="front-verdict"]')).toBeNull();
+	});
+
 	it('autre contre-exemple juste : pas de message de règle', async () => {
 		const { container } = await show();
 		await answer(container, '2');

@@ -422,7 +422,13 @@ Integrale definie : $\\int_0^1 x^2 \\, dx = \\frac{1}{3}$
 		</Slide>
 
 		<Slide background="#2d1b4e">
-			<FlashCard instance={qcmQuestion} interactive size="lg" onAnswerSubmit={handleAnswer} />
+			<FlashCard
+				instance={qcmQuestion}
+				interactive
+				flipOnSubmit
+				size="lg"
+				onAnswerSubmit={handleAnswer}
+			/>
 		</Slide>
 
 		<!-- ============================================ -->
