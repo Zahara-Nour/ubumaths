@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : lot écrit, PR ouverte._
+_Mis à jour le 2026-12-15 : brouillons créés, erreurs des 7 publiés écrites, PR de rangement ouverte._
 
-- **État** : phase 0 validée (« oui ») ; lot écrit et vérifié (15 neufs, 7 publiés complétés, specs vertes, rendu vu en
-  local) · **Prochaine action** : PR du lot mergée, puis David crée les 15 brouillons en prod (`create-questions
---publier`, dossier `3-series-probabilites`), migration de rangement, relecture dans `/dev/modeles` ·
-  **En attente de David** : création des brouillons, puis `update-published-questions --lot probabilites-erreurs-3
---publier` · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-3e-probabilites`,
-  `feat/series-3e-probabilites`.
+- **État** : 15 brouillons en prod (ids dans les fichiers) ; 7 publiés complétés (`probabilites-erreurs-3`, écrit
+  par David) ; migration de rangement en PR · **Prochaine action** : merge, puis `db:migrate` par David (après
+  `migration list --linked`), relecture dans `/dev/modeles?noeud=3&statut=draft`, `publier-lot --publier` par David,
+  puis fichier des séries (worktree `series-3e-probabilites-fichier`, générateur prêt) · **En attente de David** :
+  `db:migrate` après le merge · **Pièges en cours** : aucun · **Worktree / branche** : retiré au merge.
 
 ---
 
@@ -210,3 +209,13 @@ Bilans (composition validée) : C2, C3, M1, M2 (partie 1) ; C5, M4, A1, C6, M5 (
 - Pièges : le bloc `scratch` refuse « quand le drapeau vert est cliqué » (écrire « quand @greenFlag est cliqué ») et
   « si <…> alors » (écrire « si <> alors », case vide) ; le même « <…> » est dans `ee0bb30c`, publié au chapitre 12 :
   écart C70. Le juge réécrit `P(A)` en `P \left( A \right)` dans un message, sauf dans une formule qui contient ∩ ou ∪.
+- 2026-12-15 : PR #4172 (lot) mergée ; worktree de rangement ouvert. Fichier des séries : générateur
+  [`questions/series-3e-probabilites-fichier.py`](questions/series-3e-probabilites-fichier.py) (15 séries, 75 items : les
+  73 de la composition et les 2 cartes neuves). Essai local (copie, ids locaux, sans les deux cartes de 6e absentes de
+  la base locale) : chapitre « Probabilités (essai) » de la classe JADE lié au vrai modèle ; 15 séries enregistrées,
+  rattachées, publiées ; relance vide ; page du prof vue (Préparation dans sa section, bloc par partie et groupe),
+  0 erreur de console.
+- 2026-12-15 : 15 brouillons créés en prod par David (ids dans les fichiers) ; `update-published-questions --lot
+probabilites-erreurs-3 --publier` par David : 7 modifiés, relus conformes. Migration de rangement générée (15
+  rangés : 3-033 ×6, 3-034 ×2, 3-035 ×4, 3-051 ×3) ; `migrations-rangement-tags.test.ts` vert avec (808 passés),
+  rouge sans (5 échecs) ; `security-auditor` : aucun finding bloquant, personne ne gagne ni ne perd d'accès.
