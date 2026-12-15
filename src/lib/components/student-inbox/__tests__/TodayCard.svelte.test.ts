@@ -82,11 +82,11 @@ describe('TodayCard', () => {
 
 	it('mène aux révisions sans aucun nombre', async () => {
 		await render(TodayCard, { today: view({ showReview: true }) });
-		const lien = page.getByRole('link', { name: 'Réviser quelques cartes (5 min)' });
+		const lien = page.getByRole('link', { name: 'Réviser quelques cartes', exact: true });
 		await expect.element(lien).toHaveAttribute('href', '/dashboard/revisions');
-		// D54 : aucun nombre de cartes (le seul chiffre est le « 5 min »)
+		// D54 : aucun nombre de cartes ; pas de durée promise non plus (David, 2026-12-15)
 		const texte = page.getByTestId('today-card').element().textContent ?? '';
-		expect(texte.replace('5 min', '')).not.toMatch(/\d/);
+		expect(texte).not.toMatch(/\d/);
 	});
 
 	it("propose de s'avancer quand rien ne presse", async () => {

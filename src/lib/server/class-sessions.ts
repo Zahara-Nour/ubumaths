@@ -51,6 +51,13 @@ export interface ClassSessionCalendar {
 	 * field instead of blocking the teacher.
 	 */
 	hasSchedule: boolean;
+	/**
+	 * Le jour de référence tombe ENTRE deux années scolaires : l'école de la
+	 * classe a une année finie avant lui, et aucune ne le contient (l'été).
+	 * Faux sans école ou sans aucune année saisie : une école mal configurée ne
+	 * doit pas passer pour en vacances (« Aujourd'hui », David le 2026-12-15).
+	 */
+	betweenSchoolYears: boolean;
 }
 
 // ============================================================================
@@ -97,13 +104,13 @@ export async function getClassSessionCalendar(
 	}
 
 	const weekdays = (schedules ?? []).map((row) => row.day_of_week);
-	const { holidays, until } = await getSchoolCalendar(
+	const { holidays, until, betweenSchoolYears } = await getSchoolCalendar(
 		supabase,
 		classData?.school_id ?? null,
 		referenceDate
 	);
 
-	return { weekdays, holidays, until, hasSchedule: weekdays.length > 0 };
+	return { weekdays, holidays, until, hasSchedule: weekdays.length > 0, betweenSchoolYears };
 }
 
 /**
@@ -118,9 +125,9 @@ async function getSchoolCalendar(
 	supabase: SupabaseClient<Database>,
 	schoolId: string | null,
 	referenceDate: string
-): Promise<{ holidays: HolidayPeriod[]; until: string }> {
+): Promise<{ holidays: HolidayPeriod[]; until: string; betweenSchoolYears: boolean }> {
 	const fallbackUntil = addDays(referenceDate, FALLBACK_HORIZON_DAYS);
-	if (!schoolId) return { holidays: [], until: fallbackUntil };
+	if (!schoolId) return { holidays: [], until: fallbackUntil, betweenSchoolYears: false };
 
 	// The school year whose span contains the entry's date. `.maybeSingle()` and
 	// not `.single()`: a school with no year on record is an ordinary state, not
@@ -139,7 +146,13 @@ async function getSchoolCalendar(
 		logger.error('[class-sessions] Année scolaire illisible :', yearError);
 		throw new Error(yearError.message);
 	}
-	if (!year) return { holidays: [], until: fallbackUntil };
+	if (!year) {
+		return {
+			holidays: [],
+			until: fallbackUntil,
+			betweenSchoolYears: await hasEndedSchoolYear(supabase, schoolId, referenceDate)
+		};
+	}
 
 	const { data: holidays, error: holidaysError } = await supabase
 		.from('school_holidays')
@@ -156,8 +169,28 @@ async function getSchoolCalendar(
 
 	return {
 		holidays: (holidays ?? []).map((h) => ({ startDate: h.start_date, endDate: h.end_date })),
-		until: year.end_date
+		until: year.end_date,
+		betweenSchoolYears: false
 	};
+}
+
+/** L'école a-t-elle une année scolaire finie avant ce jour ? */
+async function hasEndedSchoolYear(
+	supabase: SupabaseClient<Database>,
+	schoolId: string,
+	referenceDate: string
+): Promise<boolean> {
+	const { data, error } = await supabase
+		.from('school_years')
+		.select('id')
+		.eq('school_id', schoolId)
+		.lt('end_date', referenceDate)
+		.limit(1);
+	if (error) {
+		logger.error('[class-sessions] Années scolaires passées illisibles :', error);
+		throw new Error(error.message);
+	}
+	return (data ?? []).length > 0;
 }
 
 /**
