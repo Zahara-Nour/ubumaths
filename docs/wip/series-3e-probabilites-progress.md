@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-15 : lot écrit, PR ouverte._
 
-- **État** : découpage, composition et les 4 recommandations validés (« je te suis ») ; phase 0 du lot écrite ci-dessous
-  · **Prochaine action** : après la validation de la phase 0, ouvrir le worktree `series-3e-probabilites` et écrire le
-  lot (`questions/series-3e-probabilites.py`, `…-publies.py`) · **En attente de David** : validation de la phase 0 ·
-  **Pièges en cours** : le bloc `calcul` n'a pas de nombre aléatoire (outil n° 125) · **Worktree / branche** : aucun.
+- **État** : phase 0 validée (« oui ») ; lot écrit et vérifié (15 neufs, 7 publiés complétés, specs vertes, rendu vu en
+  local) · **Prochaine action** : PR du lot mergée, puis David crée les 15 brouillons en prod (`create-questions
+--publier`, dossier `3-series-probabilites`), migration de rangement, relecture dans `/dev/modeles` ·
+  **En attente de David** : création des brouillons, puis `update-published-questions --lot probabilites-erreurs-3
+--publier` · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-3e-probabilites`,
+  `feat/series-3e-probabilites`.
 
 ---
 
@@ -85,7 +87,7 @@ programmes Scratch à lire et à compléter, outil « nombre aléatoire » du bl
 [outils-manquants.md](outils-manquants.md)) ; pas de « Pour aller plus loin » ; Préparation en deux séries,
 `niveauxPreparation` `["4", "6"]`, `niveauxAcceptes` `["4"]`, erreurs prévues des publiés dans le lot.
 
-## Lot des modèles : phase 0 (proposée le 2026-12-15)
+## Lot des modèles : phase 0 (validée le 2026-12-15)
 
 15 modèles neufs, en brouillon, `grades: ['3']`, un point de 3e par modèle, rangés sur le nœud de leur point (les quatre
 points sont sur leur nœud : 3-033 → « événements », 3-034 et 3-035 → « fréquences », 3-051 → « Variables et
@@ -193,3 +195,18 @@ Bilans (composition validée) : C2, C3, M1, M2 (partie 1) ; C5, M4, A1, C6, M5 (
   composition publiés sur une seule page.
 - 2026-12-15 : découpage, composition et les 4 recommandations validés (« je te suis ») ; outil n° 125 noté ; phase 0
   du lot proposée.
+- 2026-12-15 : phase 0 validée (« oui ») ; worktree ouvert. Lot écrit
+  ([`questions/series-3e-probabilites.py`](questions/series-3e-probabilites.py),
+  [`questions/series-3e-probabilites-publies.py`](questions/series-3e-probabilites-publies.py)) : `question:specs` vert
+  sur les 22 fichiers ; erreurs prévues de A1 et des 7 publiés vérifiées sur tous les tirages ; contrôle par script :
+  seuls `expectedErrors` et les specs ajoutées changent dans les publiés ; simulation `create-questions` (15 à créer,
+  0 refus) et du lot `probabilites-erreurs-3` (7 à modifier, 122 specs neuves rouges sur le contenu actuel) ; rendu vu
+  en local (aperçu admin : Scratch, tableau croisé, carte), 0 erreur de console.
+- Écarts à la phase 0 : A1 v0 sans les m multiples de 5 (pour m = 25, j = 5, l'effectif 250 valait « une chance sur
+  deux ») ; A1 v1 avec `acceptDecimal` (sinon 0,27 refusé en « mauvaise forme ») ; erreurs des publiés comme au § I,
+  avec des gardes `{{if}}` : `cd2ffd9b` v1 (b = 2c), `e73b947f` v1 (m = n, n = 2m), `247fddd1` v2 (m = 1, m = n − 1)
+  et v3 (r = v + b) ; troisièmes erreurs choisies autrement là où celles de la phase 0 tombaient sur la bonne réponse
+  (`e73b947f` v0 : 1 ÷ total au lieu de 1 ÷ favorables ; `cd2ffd9b` v3 : « A sans B » au lieu de P(A ∩ B)).
+- Pièges : le bloc `scratch` refuse « quand le drapeau vert est cliqué » (écrire « quand @greenFlag est cliqué ») et
+  « si <…> alors » (écrire « si <> alors », case vide) ; le même « <…> » est dans `ee0bb30c`, publié au chapitre 12 :
+  écart C70. Le juge réécrit `P(A)` en `P \left( A \right)` dans un message, sauf dans une formule qui contient ∩ ou ∪.

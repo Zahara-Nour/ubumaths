@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Méthode : que calculer avec P(A ∪ B) + P(A ∩ B) = P(A) + P(B) ?",
+	"description": "Choisir ce que la relation permet de calculer : P(A ∪ B), P(A ∩ B), cas des évènements incompatibles (pièges : « il manque P(A ∩ B) », le produit)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît $P(A)$, $P(B)$ et $P(A \\cap B)$. Avec la relation $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$, on peut calculer :\n\n```choix\n- $P(A \\cup B)$\n- rien de plus\n- $P(A) \\times P(B)$\n- $P(A \\cap B)$ une seconde fois\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la relation, une seule probabilité est inconnue : $\\textcolor{{{color:primary.0}}}{P(A \\cup B)}$.",
+					"$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$."
+				]
+			},
+			"hint": "Écris la relation $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$ et repère la seule probabilité inconnue."
+		},
+		{
+			"statement": "On connaît $P(A)$, $P(B)$ et $P(A \\cup B)$. Avec la relation $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$, on peut calculer :\n\n```choix\n- $P(A \\cap B)$\n- rien de plus\n- $P(A) \\times P(B)$\n- $P(A \\cup B)$ une seconde fois\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La seule probabilité inconnue de la relation est $\\textcolor{{{color:primary.0}}}{P(A \\cap B)}$.",
+					"$P(A \\cap B) = P(A) + P(B) - P(A \\cup B)$."
+				]
+			},
+			"hint": "Écris la relation $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$ et repère la seule probabilité inconnue."
+		},
+		{
+			"statement": "$A$ et $B$ sont incompatibles. On connaît $P(A)$ et $P(B)$. Pour calculer $P(A \\cup B)$ :\n\n```choix\n- on additionne $P(A)$ et $P(B)$\n- il manque $P(A \\cap B)$ : on ne peut pas\n- on multiplie $P(A)$ par $P(B)$\n- on calcule $1 - P(A) - P(B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Incompatibles : $A \\cap B$ est impossible, donc $P(A \\cap B) = 0$.",
+					"La relation donne $\\textcolor{{{color:primary.0}}}{P(A \\cup B) = P(A) + P(B)}$ : rien ne manque."
+				]
+			},
+			"hint": "Écris la relation $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$ et repère la seule probabilité inconnue."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "P(A ∪ B)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(A ∩ B)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P(A ∩ B)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(A ∪ B)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : il manque",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 − somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
