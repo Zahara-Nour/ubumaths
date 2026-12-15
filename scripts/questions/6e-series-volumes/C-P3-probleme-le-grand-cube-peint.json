@@ -1,0 +1,302 @@
+{
+	"id": "05a6ced1-d3a8-447b-be4a-8b7f922f1ba8",
+	"rangement": {
+		"noeud": "Géométrie > Solides",
+		"point": "6-209"
+	},
+	"title": "Problème : le grand cube peint",
+	"description": "Problème : grand cube de 3 ou 4 peint puis démonté ; petits cubes à 3, 2, 1, 0 faces peintes (erreurs prévues : faces, arêtes, coins, cœur)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On assemble des petits cubes blancs pour faire un grand cube de ${{n}}$ petits cubes sur chaque arête. On peint en rouge tout l'extérieur du grand cube, puis on le démonte.\n\n```cubes\nhauteurs: {{if:n==3|3 3 3 / 3 3 3 / 3 3 3|4 4 4 4 / 4 4 4 4 / 4 4 4 4 / 4 4 4 4}}\ntourner: oui\n```\n\nPetits cubes à $3$ faces peintes : $?$\n\nPetits cubes à $2$ faces peintes : $?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "8",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"message": "Tu as compté les faces du grand cube. Un petit cube à $3$ faces peintes est dans un **coin**.",
+							"label": "les 6 faces"
+						},
+						{
+							"answer": "4",
+							"message": "Un grand cube a plus de $4$ coins : compte ceux du dessus et ceux du dessous.",
+							"label": "4 coins"
+						},
+						{
+							"answer": "12",
+							"message": "$12$, ce sont les arêtes du grand cube. Les petits cubes à $3$ faces peintes sont aux coins.",
+							"label": "les 12 arêtes"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:12*(n-2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:12*n}}",
+							"message": "Tu as compté tous les petits cubes des arêtes, coins compris. Les coins ont $3$ faces peintes : retire-les.",
+							"label": "arêtes avec les coins"
+						},
+						{
+							"answer": "8",
+							"message": "Tu as compté les coins. Les petits cubes à $2$ faces peintes sont sur les arêtes, entre deux coins.",
+							"label": "les coins"
+						},
+						{
+							"answer": "{{eval:12*(n-1)}}",
+							"message": "Sur chaque arête, retire les $2$ coins : il reste ${{eval:n-2}}$ petit(s) cube(s) par arête, pas ${{eval:n-1}}$.",
+							"label": "un coin retiré par arête"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**$3$ faces peintes** : les petits cubes des coins. Un cube a $\\textcolor{{{color:primary.0}}}{8}$ coins.",
+					"**$2$ faces peintes** : sur les $12$ arêtes, sans les coins : ${{n}} - 2 = {{eval:n-2}}$ par arête, $12 \\times {{eval:n-2}} = \\textcolor{{{color:primary.0}}}{{{eval:12*(n-2)}}}$."
+				]
+			},
+			"hint": "Où est un petit cube qui touche trois faces du grand cube ? Et deux faces ?"
+		},
+		{
+			"statement": "On assemble des petits cubes blancs pour faire un grand cube de ${{n}}$ petits cubes sur chaque arête. On peint en rouge tout l'extérieur du grand cube, puis on le démonte.\n\n```cubes\nhauteurs: {{if:n==3|3 3 3 / 3 3 3 / 3 3 3|4 4 4 4 / 4 4 4 4 / 4 4 4 4 / 4 4 4 4}}\ntourner: oui\n```\n\nPetits cubes à $1$ face peinte : $?$\n\nPetits cubes sans face peinte : $?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:6*(n-2)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:6*n^2}}",
+							"message": "Tu as compté tous les petits cubes des faces. Seuls ceux du milieu de chaque face, loin des arêtes, ont une seule face peinte.",
+							"label": "toutes les faces"
+						},
+						{
+							"answer": "{{eval:(n-2)^2}}",
+							"message": "Tu as compté le milieu d'une seule face. Le grand cube a $6$ faces.",
+							"label": "une seule face"
+						},
+						{
+							"answer": "{{eval:6*(n-1)^2}}",
+							"message": "Sur chaque face, retire le tour : il reste un carré de ${{eval:n-2}}$ sur ${{eval:n-2}}$ petits cubes, pas de ${{eval:n-1}}$ sur ${{eval:n-1}}$.",
+							"label": "un seul rang retiré"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(n-2)^3}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "Il reste des petits cubes cachés au cœur du grand cube : eux ne sont pas peints.",
+							"label": "aucun"
+						},
+						{
+							"answer": "{{eval:(n-1)^3}}",
+							"message": "Tu as pris un cube de ${{eval:n-1}}$ sur chaque arête. Le cœur non peint a ${{eval:n-2}}$ petits cubes sur chaque arête.",
+							"label": "cœur trop grand"
+						},
+						{
+							"answer": "{{eval:6*(n-2)^2}}",
+							"message": "Tu as compté les petits cubes à une face peinte. Ceux qui n'ont aucune face peinte sont au cœur, cachés.",
+							"label": "une face peinte"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**$1$ face peinte** : au milieu de chaque face, un carré de ${{eval:n-2}}$ sur ${{eval:n-2}}$ petits cubes ; $6$ faces : $6 \\times {{eval:(n-2)^2}} = \\textcolor{{{color:primary.0}}}{{{eval:6*(n-2)^2}}}$.",
+					"**Aucune face peinte** : le cœur, un cube de ${{eval:n-2}}$ petits cubes sur chaque arête : $\\textcolor{{{color:primary.0}}}{{{eval:(n-2)^3}}}$."
+				]
+			},
+			"hint": "Où est un petit cube qui ne touche qu'une face du grand cube ? Et un qui n'en touche aucune ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 8, 24",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["8", "24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté les faces du grand cube. Un petit cube à $3$ faces peintes est dans un **coin**.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["6", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les faces du grand cube. Un petit cube à $3$ faces peintes est dans un **coin**."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Un grand cube a plus de $4$ coins : compte ceux du dessus et ceux du dessous.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["4", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un grand cube a plus de $4$ coins : compte ceux du dessus et ceux du dessous."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : $12$, ce sont les arêtes du grand cube. Les petits cubes à $3$ faces peintes sont aux coins.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["12", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$12$, ce sont les arêtes du grand cube. Les petits cubes à $3$ faces peintes sont aux coins."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as compté tous les petits cubes des arêtes, coins compris. Les coins ont $3$ faces peintes : retire-les.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["8", "48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les petits cubes des arêtes, coins compris. Les coins ont $3$ faces peintes : retire-les."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as compté les coins. Les petits cubes à $2$ faces peintes sont sur les arêtes, entre deux coins.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["8", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les coins. Les petits cubes à $2$ faces peintes sont sur les arêtes, entre deux coins."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Sur chaque arête, retire les $2$ coins : il reste $2$ petit(s) cube(s) par arête, pas $3$.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["8", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur chaque arête, retire les $2$ coins : il reste $2$ petit(s) cube(s) par arête, pas $3$."
+			}
+		},
+		{
+			"description": "Réponses justes : 6, 1",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["6", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté tous les petits cubes des faces. Seuls ceux du milieu de chaque face, loin des arêtes, ont une seule face peinte.",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["54", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les petits cubes des faces. Seuls ceux du milieu de chaque face, loin des arêtes, ont une seule face peinte."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté le milieu d'une seule face. Le grand cube a $6$ faces.",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté le milieu d'une seule face. Le grand cube a $6$ faces."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Sur chaque face, retire le tour : il reste un carré de $1$ sur $1$ petits cubes, pas de $2$ sur $2$.",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["24", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur chaque face, retire le tour : il reste un carré de $1$ sur $1$ petits cubes, pas de $2$ sur $2$."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Il reste des petits cubes cachés au cœur du grand cube : eux ne sont pas peints.",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste des petits cubes cachés au cœur du grand cube : eux ne sont pas peints."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as pris un cube de $2$ sur chaque arête. Le cœur non peint a $1$ petits cubes sur chaque arête.",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["6", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un cube de $2$ sur chaque arête. Le cœur non peint a $1$ petits cubes sur chaque arête."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as compté les petits cubes à une face peinte. Ceux qui n'ont aucune face peinte sont au cœur, cachés.",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les petits cubes à une face peinte. Ceux qui n'ont aucune face peinte sont au cœur, cachés."
+			}
+		}
+	]
+}

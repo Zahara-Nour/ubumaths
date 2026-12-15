@@ -1,0 +1,120 @@
+{
+	"id": "00322414-3a39-4fcb-ab6a-41e349f01e0c",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes",
+		"point": "6-155"
+	},
+	"title": "Problème : la boîte de sucres",
+	"description": "Problème : 3 couches de a × b sucres de 1 cm³, n utilisés ; volume restant (erreurs prévues : n oublié, une couche, n ajouté)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une boîte de sucres contient $3$ couches. Chaque couche a ${{a}}$ rangées de ${{b}}$ morceaux. Chaque morceau est un cube de $1~\\unit{cm^3}$. On a utilisé ${{n}}$ morceaux.\n\nIl reste $?~\\unit{cm^3}$ de sucre dans la boîte.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "n",
+					"expression": "5..15"
+				}
+			],
+			"conditions": ["a*b>n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*a*b-n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*a*b}}",
+							"message": "Tu as trouvé le volume de la boîte pleine. On a déjà utilisé ${{n}}$ morceaux.",
+							"label": "morceaux utilisés oubliés"
+						},
+						{
+							"answer": "{{eval:a*b-n}}",
+							"message": "Tu as compté une seule couche. La boîte en a $3$.",
+							"label": "une seule couche"
+						},
+						{
+							"answer": "{{eval:3*a*b+n}}",
+							"message": "Les morceaux utilisés ne sont plus dans la boîte : on les retire, on ne les ajoute pas.",
+							"label": "morceaux ajoutés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une couche : ${{a}} \\times {{b}} = {{eval:a*b}}$ morceaux. Trois couches : $3 \\times {{eval:a*b}} = {{eval:3*a*b}}$ morceaux.",
+					"Il en reste ${{eval:3*a*b}} - {{n}} = {{eval:3*a*b-n}}$, chacun de $1~\\unit{cm^3}$ : $\\textcolor{{{color:primary.0}}}{{{eval:3*a*b-n}}}~\\unit{cm^3}$."
+				]
+			},
+			"hint": "Combien de morceaux dans la boîte pleine ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 53",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"n": "7"
+			},
+			"answers": ["53"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as trouvé le volume de la boîte pleine. On a déjà utilisé $7$ morceaux.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"n": "7"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le volume de la boîte pleine. On a déjà utilisé $7$ morceaux."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté une seule couche. La boîte en a $3$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"n": "7"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une seule couche. La boîte en a $3$."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Les morceaux utilisés ne sont plus dans la boîte : on les retire, on ne les ajoute pas.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"n": "7"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les morceaux utilisés ne sont plus dans la boîte : on les retire, on ne les ajoute pas."
+			}
+		}
+	]
+}

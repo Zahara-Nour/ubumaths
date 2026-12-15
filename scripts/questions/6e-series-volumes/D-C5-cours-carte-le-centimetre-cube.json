@@ -1,0 +1,34 @@
+{
+	"id": "2bbf37c8-15cc-4c7b-910c-a8f000ce3c32",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > conversions",
+		"point": "6-153"
+	},
+	"title": "Cours : le centimètre cube",
+	"description": "Carte de cours : volume = place occupée ; 1 cm³ = cube de 1 cm d'arête ; cm, cm², cm³ ; n cubes de 1 cm → n cm³",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le volume d'un solide ? Qu'est-ce qu'un centimètre cube ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **volume** d'un solide, c'est la place qu'il occupe.",
+					"Le **centimètre cube**, $1~\\unit{cm^3}$, est le volume d'un cube de $1~\\unit{cm}$ d'arête.",
+					"$\\unit{cm}$ pour une longueur, $\\unit{cm^2}$ pour une aire, $\\unit{cm^3}$ pour un volume.",
+					"Un assemblage de $12$ cubes de $1~\\unit{cm}$ d'arête a un volume de $12~\\unit{cm^3}$.\n\n```cubes\nhauteurs: 2 2 2 / 2 2 2\n```"
+				]
+			},
+			"hint": "Pense à un petit dé à jouer de $1~\\unit{cm}$ de côté."
+		}
+	],
+	"testSpecs": []
+}

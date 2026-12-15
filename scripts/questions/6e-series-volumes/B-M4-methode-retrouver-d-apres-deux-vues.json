@@ -1,0 +1,58 @@
+{
+	"id": "97dbd4bb-5732-4910-ab7a-a98fe610b122",
+	"rangement": {
+		"noeud": "Géométrie > Solides",
+		"point": "6-208"
+	},
+	"title": "Méthode : retrouver un assemblage d'après deux vues",
+	"description": "Étapes à ranger : piles d'après le dessus, hauteurs d'après la face, puis compléter",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît la vue de dessus et la vue de face d'un assemblage de cubes. Range les étapes pour retrouver la hauteur de chaque pile.\n\n```ranger\nsigne: aucun\n- Placer les piles d'après la vue de dessus.\n- Lire sur la vue de face la hauteur la plus grande de chaque colonne.\n- Écrire ces hauteurs sur une pile de chaque colonne.\n- Compléter les autres piles, sans dépasser la hauteur de leur colonne.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La vue de dessus dit **où** sont les piles.",
+					"La vue de face dit, colonne par colonne, la hauteur de la pile la plus haute.",
+					"On écrit d'abord ces piles-là, puis on complète les autres sans les dépasser."
+				]
+			},
+			"hint": "Que dit chaque vue : la place des piles, ou leur hauteur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

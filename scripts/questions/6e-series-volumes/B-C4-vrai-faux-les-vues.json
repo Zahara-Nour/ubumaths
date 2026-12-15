@@ -1,0 +1,182 @@
+{
+	"id": "a6420311-18d1-4157-818c-3d05ad639cfc",
+	"rangement": {
+		"noeud": "Géométrie > Solides",
+		"point": "6-181"
+	},
+	"title": "Vrai ou faux : les vues d'un assemblage de cubes",
+	"description": "Vrai ou faux : dessus ≠ hauteurs, deux assemblages de même vue de face, la face montre la pile la plus haute, la face seule ne donne pas le nombre de cubes",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La vue de dessus d'un assemblage montre la hauteur de chaque pile.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}D'en haut, on voit un carré par pile, que la pile soit haute ou basse.",
+					"La vue de dessus montre **où** sont les piles, pas leur hauteur."
+				]
+			},
+			"hint": "Une pile de $1$ cube et une pile de $3$ cubes : que voit-on d'en haut ?"
+		},
+		{
+			"statement": "Ces deux assemblages sont différents, mais ils ont la même vue de face.\n\n**Assemblage A**\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / 1 1 1\n```\n\n**Assemblage B**\n\n```cubes\nhauteurs: 1 1 1 / {{a}} {{b}} {{c}}\n```\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..3"
+				},
+				{
+					"name": "c",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}De face, chaque colonne montre sa pile la plus haute : ${{a}}$, ${{b}}$ et ${{c}}$ cubes, dans A comme dans B.",
+					"Les hautes piles sont au fond dans A, devant dans B : de face, on ne voit pas la différence."
+				]
+			},
+			"hint": "Dans chaque colonne, quelle est la pile la plus haute ?"
+		},
+		{
+			"statement": "La vue de face d'un assemblage montre, pour chaque colonne, la pile la plus haute.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}De face, les piles de derrière se cachent derrière celles de devant.",
+					"Dans chaque colonne, on voit donc la hauteur de la pile la plus haute."
+				]
+			},
+			"hint": "Place-toi devant l'assemblage : une petite pile derrière une grande se voit-elle ?"
+		},
+		{
+			"statement": "Avec la vue de face seule, on connaît le nombre de cubes d'un assemblage.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La vue de face ne montre ni les piles cachées derrière, ni combien il y a de rangées.",
+					"Deux assemblages de même vue de face peuvent avoir un nombre de cubes différent."
+				]
+			},
+			"hint": "Combien de rangées y a-t-il derrière ? La vue de face le dit-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

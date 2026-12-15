@@ -1,0 +1,137 @@
+{
+	"id": "074f8a7e-3330-439c-9311-c6447bd3021b",
+	"rangement": {
+		"noeud": "Géométrie > Solides",
+		"point": "6-208"
+	},
+	"title": "Problème : au moins combien de cubes ?",
+	"description": "Problème : nombre minimal de cubes d'après la vue de face et la vue de droite (erreurs prévues : le nombre au plus, somme des deux vues, une pile par case)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici la vue de face et la vue de droite d'un assemblage de cubes posé sur un sol de $3 \\times 3$ cases.\n\n**Vue de face**\n\n```cubes\nhauteurs: {{H}}\nvue: face\n```\n\n**Vue de droite**\n\n```cubes\nhauteurs: {{H}}\nvue: droite\n```\n\nCet assemblage compte au moins $?$ cubes.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6"
+				},
+				{
+					"name": "H",
+					"expression": "{{if:k==1|3 2 2 / 1 1 2 / 3 2 1|{{if:k==2|1 3 1 / 1 1 2 / 1 1 2|{{if:k==3|1 3 2 / 1 1 1 / 2 3 2|{{if:k==4|2 1 1 / 2 1 1 / 3 3 3|{{if:k==5|2 2 1 / 1 1 3 / 1 2 3|1 3 3 / 1 2 3 / 2 3 3}}}}}}}}}}"
+				},
+				{
+					"name": "X",
+					"expression": "{{if:k==1|20|{{if:k==2|16|{{if:k==3|17|{{if:k==4|21|{{if:k==5|20|24}}}}}}}}}}"
+				},
+				{
+					"name": "N",
+					"expression": "{{if:k==1|10|{{if:k==2|8|{{if:k==3|11|{{if:k==4|13|{{if:k==5|10|11}}}}}}}}}}"
+				},
+				{
+					"name": "S",
+					"expression": "{{if:k==1|15|{{if:k==2|13|{{if:k==3|14|{{if:k==4|16|{{if:k==5|15|17}}}}}}}}}}"
+				},
+				{
+					"name": "T",
+					"expression": "{{if:k==1|7|{{if:k==2|6|{{if:k==3|7|{{if:k==4|9|{{if:k==5|7|8}}}}}}}}}}"
+				},
+				{
+					"name": "Z",
+					"expression": "{{if:k==1|27|{{if:k==2|27|{{if:k==3|27|{{if:k==4|27|{{if:k==5|27|27}}}}}}}}}}"
+				},
+				{
+					"name": "F",
+					"expression": "{{if:k==1|3 ; 2 ; 2|{{if:k==2|1 ; 3 ; 2|{{if:k==3|2 ; 3 ; 2|{{if:k==4|3 ; 3 ; 3|{{if:k==5|2 ; 2 ; 3|2 ; 3 ; 3}}}}}}}}}}"
+				},
+				{
+					"name": "G",
+					"expression": "{{if:k==1|3 ; 2 ; 3|{{if:k==2|3 ; 2 ; 2|{{if:k==3|3 ; 1 ; 3|{{if:k==4|2 ; 2 ; 3|{{if:k==5|2 ; 3 ; 3|3 ; 3 ; 3}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{X}}",
+							"message": "Tu as trouvé le nombre **au plus**. Ici on cherche le moins de cubes possible : une même pile peut servir à la fois pour la vue de face et pour la vue de droite.",
+							"label": "le nombre au plus"
+						},
+						{
+							"answer": "{{S}}",
+							"message": "Tu as ajouté les cubes des deux vues : une pile bien placée compte dans les deux vues à la fois.",
+							"label": "somme des deux vues"
+						},
+						{
+							"answer": "9",
+							"message": "Tu as mis une pile sur chaque case. On n'est pas obligé : une case peut rester vide si les vues restent les mêmes.",
+							"label": "une pile par case"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Colonnes, de gauche à droite (vue de face) : ${{F}}$. Rangées, du devant au fond (vue de droite) : ${{G}}$.",
+					"Une pile placée au croisement d'une colonne et d'une rangée de même hauteur compte pour les deux vues : pour chaque hauteur, on place autant de piles que le plus grand des deux nombres de colonnes et de rangées de cette hauteur.",
+					"En ajoutant : au moins $\\textcolor{{{color:primary.0}}}{{{N}}}$ cubes."
+				]
+			},
+			"hint": "Une seule pile peut donner à la fois la hauteur d'une colonne et celle d'une rangée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 10",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as trouvé le nombre **au plus**. Ici on cherche le moins de cubes possible : une même pile peut servir à la fois pour la vue de face et pour la vue de droite.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le nombre **au plus**. Ici on cherche le moins de cubes possible : une même pile peut servir à la fois pour la vue de face et pour la vue de droite."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as ajouté les cubes des deux vues : une pile bien placée compte dans les deux vues à la fois.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les cubes des deux vues : une pile bien placée compte dans les deux vues à la fois."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as mis une pile sur chaque case. On n'est pas obligé : une case peut rester vide si les vues restent les mêmes.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis une pile sur chaque case. On n'est pas obligé : une case peut rester vide si les vues restent les mêmes."
+			}
+		}
+	]
+}

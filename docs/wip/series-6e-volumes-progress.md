@@ -4,10 +4,12 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : composition validée (2026-12-15) ; phase 0 du lot proposée (19 neufs + 9 cases d'erreurs prévues) ·
-  **Prochaine action** : à la validation, worktree `series-6e-volumes`, générateur du lot, specs, essai local ·
-  **En attente de David** : la phase 0 du lot (validation 3) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun (rien hors `docs/` pour l'instant).
+- **État** : 19 brouillons créés en prod par David (ids commités), migration de rangement
+  `20261215215842_questions_6_series_volumes_rangement_tags.sql` sur la branche (test vert) · **Prochaine action** :
+  audit de la migration, CI verte, merge de la PR #4171, puis `db:migrate` par David · **En attente de David** :
+  `update-published-questions --lot volumes-erreurs-6 --publier` (depuis le worktree tant que le lot n'est pas sur
+  `main`) · **Pièges en cours** : arrêter le serveur 5177 avant `pr:merger` · **Worktree / branche** :
+  `../ubumaths-wt-series-6e-volumes`, `feat/series-6e-volumes`.
 
 ---
 
@@ -184,3 +186,45 @@ dimensions ; v3 : pavé complet sans retirer les manquants) ; ce3c4e11 v1 à v3 
 rangée de devant seule) ; 08337d34 v2 (nombre de piles ; cubes visibles ; rangée du fond seule). Chaque erreur est
 vérifiée sur tous les tirages ; une erreur qui peut égaler la bonne réponse (pile unique, tout visible) est gardée
 par `{{if}}`.
+
+## Lot écrit (2026-12-15)
+
+- Modèles neufs : `questions/series-6e-volumes.py` → `scripts/questions/6e-series-volumes/` (19 fichiers, sans id).
+  Specs vertes sur les 19 (`question:specs --file`, 0 avertissement) ; erreurs des 6 problèmes vérifiées sur tous
+  les tirages (227). `create-questions` simulé contre la prod : 19 à créer, 0 en base. Essai local (copie dans le
+  scratchpad) : 19 brouillons créés ; aperçus admin vus (`pnpm voir --chrome`) de B-C3, C-P1, C-P3, C-P4, B-C4, A-M2 :
+  0 erreur de console, vues de face et de droite conformes aux tables. Écarts à la phase 0 : P4, tirages où
+  n × w = 1 + 2 + … + n exclus (`2*w!=n+1`) ; P5, tirages où L + l + h égale L × l ou L × h exclus.
+- Erreurs prévues des publiés : `questions/series-6e-volumes-erreurs.py`, instantané
+  `scripts/questions/6e-series-volumes-publies/` → `scripts/questions/6e-series-volumes-erreurs/`, lot
+  `volumes-erreurs-6` (5 cibles, 9 cases, 3 erreurs par case sauf ce3c4e11 v1 : 2). Vérifiées sur 21 425 tirages
+  (aucune n'égale la réponse ; une valeur répétée garde son message) ; une erreur qui tomberait sur la réponse ou sur
+  une erreur précédente reprend la première (garde `{{if}}`, spec de repli). Contrôle par script : seuls
+  `expectedErrors` et les specs ajoutées changent. Simulation du lot : 5 cibles, preuves rouges sur le contenu actuel.
+  Écarts à la phase 0 : 5db370fc v2 → 6n, n³, 3n ; ce3c4e11 v1 (une rangée) → une pile = un cube (4 si toutes les
+  piles valent 1), toutes à la plus haute ; ce3c4e11 v3 → piles, rangée de devant, toutes à la plus haute (selon
+  la table) ; 650dcfc6 v2 → l'aire du tour, un étage, somme ; v3 → complet, un étage retiré, somme. 08337d34 garde
+  l'avertissement sur v1 et v3 (hors des séries).
+
+### Écriture en prod (David)
+
+Brouillons des 19 neufs (écrit leurs ids dans les fichiers de la branche) : taper `!` à la main, puis coller
+
+```
+cd /Users/david/Coding/js/ubumaths-wt-series-6e-volumes && pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-6e-volumes/scripts/questions/6e-series-volumes --publier
+```
+
+Erreurs prévues des 5 publiés (depuis le worktree tant qu'il existe) :
+
+```
+cd /Users/david/Coding/js/ubumaths-wt-series-6e-volumes && pnpm tsx scripts/update-published-questions.ts --lot volumes-erreurs-6 --publier
+```
+
+## Journal
+
+- 2026-12-15 : chapitre retrouvé (6 points, 0 série) ; 6 modèles de 6e et 4 de CM exportés et lus ; composition et
+  page publiées.
+- 2026-12-15 : composition validée par David (4 × oui) ; phase 0 du lot proposée, puis validée (oui).
+- 2026-12-15 : lot écrit et vérifié ; brouillons à créer par David.
+- 2026-12-15 : 19 brouillons créés en prod par David (sans nœud, vérifié) ; migration de rangement générée
+  (19 rangés, 0 refus), test d'intégration vert.

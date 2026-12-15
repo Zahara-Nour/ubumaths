@@ -46,7 +46,8 @@
  *          fonctions-affines-erreurs-3, algebre-erreurs-6, grands-nombres-erreurs-tspe,
  *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
  *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement,
- *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3, series-2de-signe
+ *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
+ *          series-2de-signe, volumes-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1175,6 +1176,14 @@ const PROBABILITES_ERREURS_6: readonly string[] = [
 	'd8a1484c-3a3c-46ca-8396-5aaacd8c261f' // CM2 6 « Lis le diagramme circulaire »
 ];
 
+const VOLUMES_ERREURS_6: readonly string[] = [
+	'0464c3f6-3b73-49fb-8af2-576574fcaa87', // 6 « Comparer les volumes de deux assemblages de cubes »
+	'08337d34-d1fe-4c28-984e-ff71d9833b9e', // CM1 CM2 « Combien de petits cubes ? »
+	'5db370fc-6573-4398-aaee-7014947e25b9', // 6 « Connaître le centimètre cube »
+	'650dcfc6-19f5-40a5-a9a1-13d3e657d60f', // 6 « Volume d'un assemblage de cubes »
+	'ce3c4e11-d2ac-4b56-bf45-58211f085be9' // 6 « Compter les cubes d'un assemblage »
+];
+
 /** Chantier `series-3e-probabilites` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Simuler pour prévoir : les probabilités » (3e) ; rien d'autre ne change */
 const PROBABILITES_ERREURS_3: readonly string[] = [
@@ -1486,6 +1495,10 @@ const LOTS: Record<string, Lot> = {
 	'probabilites-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-probabilites-erreurs',
 		cibles: PROBABILITES_ERREURS_6
+	},
+	'volumes-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-volumes-erreurs',
+		cibles: VOLUMES_ERREURS_6
 	},
 	'probabilites-erreurs-3': {
 		dossier: 'scripts/questions/3-series-probabilites-publies',

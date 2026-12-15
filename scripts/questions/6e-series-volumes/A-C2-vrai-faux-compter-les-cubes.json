@@ -1,0 +1,182 @@
+{
+	"id": "e2317b17-2130-427a-8462-0bf5f89e0489",
+	"rangement": {
+		"noeud": "Géométrie > Solides",
+		"point": "6-209"
+	},
+	"title": "Vrai ou faux : compter les cubes d'un assemblage",
+	"description": "Vrai ou faux : cubes cachés comptés, pile vue d'en haut, pavé (étage × étages), grand cube de 3 ≠ 9",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour compter les cubes d'un assemblage, on compte seulement les cubes que l'on voit.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Des cubes sont cachés : derrière, et sous le dessus de chaque pile.",
+					"On compte pile par pile : une pile de $3$ compte $3$ cubes, même si on n'en voit qu'un."
+				]
+			},
+			"hint": "Un cube posé en haut d'une pile repose sur quoi ?"
+		},
+		{
+			"statement": "Une pile compte $3$ cubes. Vue d'en haut, on en voit $1$ : les $2$ autres sont cachés dessous.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}D'en haut, on ne voit que le cube du dessus.",
+					"Les $2$ autres sont dessous : ils comptent aussi."
+				]
+			},
+			"hint": "Regarde la pile d'en haut : que vois-tu ?"
+		},
+		{
+			"statement": "Un pavé plein a ${{h}}$ étages de ${{p}}$ rangées de ${{l}}$ cubes. Il compte ${{eval:h*p*l}}$ cubes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "2..3"
+				},
+				{
+					"name": "l",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un étage : ${{p}} \\times {{l}} = {{eval:p*l}}$ cubes.",
+					"${{h}}$ étages : ${{h}} \\times {{eval:p*l}} = {{eval:h*p*l}}$ cubes."
+				]
+			},
+			"hint": "Compte d'abord les cubes d'un étage."
+		},
+		{
+			"statement": "Un grand cube a $3$ petits cubes sur chaque arête. Il compte $9$ petits cubes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un étage : $3 \\times 3 = 9$ petits cubes. Mais il y a $3$ étages.",
+					"$3 \\times 9 = 27$ petits cubes."
+				]
+			},
+			"hint": "Combien d'étages a ce grand cube ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"h": "3",
+				"p": "2",
+				"l": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"h": "3",
+				"p": "2",
+				"l": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

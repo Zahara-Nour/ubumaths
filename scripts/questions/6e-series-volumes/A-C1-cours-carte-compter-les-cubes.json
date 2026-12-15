@@ -1,0 +1,34 @@
+{
+	"id": "cb29202a-fdc1-4998-899a-b644bf780c49",
+	"rangement": {
+		"noeud": "Géométrie > Solides",
+		"point": "6-209"
+	},
+	"title": "Cours : compter les cubes d'un assemblage",
+	"description": "Carte de cours : cubes cachés sous les piles ; pile par pile ; pavé plein : étage × nombre d'étages ; pavé incomplet : complet moins manquants",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment compter les cubes d'un assemblage, même ceux que l'on ne voit pas ?\n\n```cubes\nhauteurs: 3 2 1 / 2 1 1\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un cube est toujours posé sur le sol ou sur un autre cube : sous le dessus d'une pile, il y a **toute la pile**, même les cubes que l'on ne voit pas.",
+					"On compte **pile par pile** (ou rangée par rangée), puis on ajoute.",
+					"Un **pavé plein** : on compte les cubes d'un étage, puis on multiplie par le nombre d'étages ($3$ étages de $2 \\times 4 = 8$ cubes : $3 \\times 8 = 24$ cubes).",
+					"Un pavé auquel il **manque** des cubes : on compte le pavé complet, puis on retire les cubes qui manquent."
+				]
+			},
+			"hint": "Un cube ne flotte pas dans l'air : qu'y a-t-il dessous ?"
+		}
+	],
+	"testSpecs": []
+}
