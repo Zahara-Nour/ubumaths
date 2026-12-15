@@ -1,0 +1,537 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Décrire un glissement : translations et vecteurs",
+		"id": "8a50c265-45bf-4a78-830b-c321b00a7e70"
+	},
+	"grade": "3",
+	"niveauxAcceptes": ["4"],
+	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "8508483e-86bd-4b53-819b-40a8bd2ec7b5",
+			"title": "3e · Translation · Cours",
+			"series_type": "course",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Translations",
+			"part_name": "Translation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la translation et le parallélogramme",
+					"templateId": "6dd778e0-81b8-444f-a1ac-a94699c06570",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ce que conserve une translation",
+					"templateId": "e7ef2835-a2c6-4666-b288-a56c2570e7a5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 4]
+				},
+				{
+					"modele": "Cours : translation, vrai ou faux",
+					"templateId": "11b25659-d4e4-4028-8c2e-9367604297fd",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "68ccfd4e-25d4-4abc-802f-eac8bada2668",
+			"title": "3e · Translation · Méthodes",
+			"series_type": "methods",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Translations",
+			"part_name": "Translation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : translation, quelle démarche ?",
+					"templateId": "a24bb462-c1e6-4c65-aed2-c781300ed8bb",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "012bdcb4-ac26-42a4-a25d-c990b5c99a85",
+			"title": "3e · Translation · Applications",
+			"series_type": "applications",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Translations",
+			"part_name": "Translation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Translation et parallélogramme",
+					"templateId": "c8306505-e030-4d65-8a56-3271669f28b5",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Effet d'une translation",
+					"templateId": "0150ef82-b5bf-4a87-8fa9-8144e4f3e284",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3]
+				},
+				{
+					"modele": "Ce que conserve une translation",
+					"templateId": "e7ef2835-a2c6-4666-b288-a56c2570e7a5",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Image d'un point par une translation dans un repère",
+					"templateId": "c30aba98-455d-47ba-9d7a-dcd875cb29a7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a33f90bc-7d9a-41cf-9ab3-fa5345f36658",
+			"title": "3e · Translation · Problèmes",
+			"series_type": "problems",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": "Translations",
+			"part_name": "Translation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : translations dans un pavage",
+					"templateId": "0b5e8250-a628-4565-97d0-deff65683c16",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un courant qui déplace les bateaux",
+					"templateId": "ac665f1e-7fcc-43ce-874f-deab4af6782b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2d55799d-673c-4eb2-a0fe-7edd59f4a3a9",
+			"title": "3e · Translation · Bilan",
+			"series_type": "review",
+			"notion": "Translations",
+			"notion_node_id": "34971ab0-5b2c-4dfd-bb9c-674a2877d9a3",
+			"group_name": null,
+			"part_name": "Translation",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Translation et parallélogramme",
+					"templateId": "c8306505-e030-4d65-8a56-3271669f28b5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Effet d'une translation",
+					"templateId": "0150ef82-b5bf-4a87-8fa9-8144e4f3e284",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Ce que conserve une translation",
+					"templateId": "e7ef2835-a2c6-4666-b288-a56c2570e7a5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Cours : translation, vrai ou faux",
+					"templateId": "11b25659-d4e4-4028-8c2e-9367604297fd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : translation, quelle démarche ?",
+					"templateId": "a24bb462-c1e6-4c65-aed2-c781300ed8bb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Image d'un point par une translation dans un repère",
+					"templateId": "c30aba98-455d-47ba-9d7a-dcd875cb29a7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : translations dans un pavage",
+					"templateId": "0b5e8250-a628-4565-97d0-deff65683c16",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un courant qui déplace les bateaux",
+					"templateId": "ac665f1e-7fcc-43ce-874f-deab4af6782b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2461a018-a6da-4e47-a33e-6fd40196d905",
+			"title": "3e · Vecteurs égaux, opposés, nul · Cours",
+			"series_type": "course",
+			"notion": "égalité de vecteurs",
+			"notion_node_id": "5cc5fd1c-d2c0-4cb9-9c5d-7caaebb65142",
+			"group_name": "Vecteurs égaux, opposés, nul",
+			"part_name": "Vecteurs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : vecteur, vecteurs égaux et opposés",
+					"templateId": "435230fc-81a6-40c8-bf00-7eb6246c5885",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vecteurs égaux, opposés, nul",
+					"templateId": "ff3bd841-6d22-40f6-a4e3-4ddc7e017905",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Cours : vecteurs égaux et opposés, vrai ou faux",
+					"templateId": "5abb25f6-7132-4fde-bf29-7688edf5e604",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "92d672df-14b9-4683-a48c-aaf7d1809896",
+			"title": "3e · Vecteurs égaux, opposés, nul · Méthodes",
+			"series_type": "methods",
+			"notion": "égalité de vecteurs",
+			"notion_node_id": "5cc5fd1c-d2c0-4cb9-9c5d-7caaebb65142",
+			"group_name": "Vecteurs égaux, opposés, nul",
+			"part_name": "Vecteurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : démontrer avec des vecteurs égaux",
+					"templateId": "35f4b5cb-42a2-4b99-bc94-782509b72ca1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bf0f9ef8-a359-4b5d-9ace-6eb5913272d1",
+			"title": "3e · Vecteurs égaux, opposés, nul · Applications",
+			"series_type": "applications",
+			"notion": "égalité de vecteurs",
+			"notion_node_id": "5cc5fd1c-d2c0-4cb9-9c5d-7caaebb65142",
+			"group_name": "Vecteurs égaux, opposés, nul",
+			"part_name": "Vecteurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Vecteurs égaux, opposés, nul",
+					"templateId": "ff3bd841-6d22-40f6-a4e3-4ddc7e017905",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Placer un point défini par une égalité de vecteurs",
+					"templateId": "fd7b5085-dee4-4169-b672-cab56779f27d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d8dae85b-1c41-490a-8552-d9ac9d51e202",
+			"title": "3e · Somme de deux vecteurs · Cours",
+			"series_type": "course",
+			"notion": "somme et relation de Chasles",
+			"notion_node_id": "145027b5-b412-43a2-9e90-a2b86d82438d",
+			"group_name": "Somme de deux vecteurs",
+			"part_name": "Vecteurs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : somme de deux vecteurs et translations",
+					"templateId": "5acd7521-1d0e-4818-b290-20398fe2b4aa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : somme de deux vecteurs et translations, vrai ou faux",
+					"templateId": "5f575123-1b0a-45e7-b97d-08880daa6353",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4025535d-01cd-4fb9-a8e7-788c664d46dc",
+			"title": "3e · Somme de deux vecteurs · Méthodes",
+			"series_type": "methods",
+			"notion": "somme et relation de Chasles",
+			"notion_node_id": "145027b5-b412-43a2-9e90-a2b86d82438d",
+			"group_name": "Somme de deux vecteurs",
+			"part_name": "Vecteurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : construire la somme de deux vecteurs",
+					"templateId": "b6f715bb-9dea-4b4f-ae79-94488e3251cc",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5a2502e8-8f3d-4458-b696-b8844d509112",
+			"title": "3e · Somme de deux vecteurs · Applications",
+			"series_type": "applications",
+			"notion": "somme et relation de Chasles",
+			"notion_node_id": "145027b5-b412-43a2-9e90-a2b86d82438d",
+			"group_name": "Somme de deux vecteurs",
+			"part_name": "Vecteurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Somme de deux vecteurs",
+					"templateId": "787cc937-5bc7-435f-9a63-7d4d0f102ea1",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Image d'un point par deux translations à la suite",
+					"templateId": "9373d0ae-152a-457d-a00a-91f50b52c8d1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8870c581-895c-4001-b562-1fc265145c8e",
+			"title": "3e · Somme de deux vecteurs · Problèmes",
+			"series_type": "problems",
+			"notion": "somme et relation de Chasles",
+			"notion_node_id": "145027b5-b412-43a2-9e90-a2b86d82438d",
+			"group_name": "Somme de deux vecteurs",
+			"part_name": "Vecteurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : deux déplacements à la suite",
+					"templateId": "cfa9e691-1114-4a4d-a5b9-2b40c9eb35cf",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bcbfbd1d-ad3b-4345-b26a-9ce90d6ebe7b",
+			"title": "3e · Relation de Chasles · Cours",
+			"series_type": "course",
+			"notion": "somme et relation de Chasles",
+			"notion_node_id": "145027b5-b412-43a2-9e90-a2b86d82438d",
+			"group_name": "Relation de Chasles",
+			"part_name": "Vecteurs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la relation de Chasles",
+					"templateId": "95ff24a5-d546-4b2f-9e27-bce224a2c44b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : relation de Chasles, vrai ou faux",
+					"templateId": "e6efd998-3ac4-4e8f-9d3b-e63bd1b8cede",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "61f982a0-b777-4ef0-94bd-5ae658aa4e5a",
+			"title": "3e · Relation de Chasles · Méthodes",
+			"series_type": "methods",
+			"notion": "somme et relation de Chasles",
+			"notion_node_id": "145027b5-b412-43a2-9e90-a2b86d82438d",
+			"group_name": "Relation de Chasles",
+			"part_name": "Vecteurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : relation de Chasles, quelle écriture ?",
+					"templateId": "89f3b8dd-9c38-4625-8b17-642b251be170",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6d865638-e17f-4434-a1ae-e3ced69294fa",
+			"title": "3e · Relation de Chasles · Applications",
+			"series_type": "applications",
+			"notion": "somme et relation de Chasles",
+			"notion_node_id": "145027b5-b412-43a2-9e90-a2b86d82438d",
+			"group_name": "Relation de Chasles",
+			"part_name": "Vecteurs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Relation de Chasles",
+					"templateId": "d157dfb2-3666-484d-93f9-9fe46a0e2fcf",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une relation de Chasles",
+					"templateId": "1191f8d2-cba4-4dc0-accd-1d797842fac6",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "205561e9-59ee-4edb-b4b1-130881211ff2",
+			"title": "3e · Vecteurs · Bilan",
+			"series_type": "review",
+			"notion": "Vecteurs",
+			"notion_node_id": "c3205350-1c8b-404c-bf3c-a0b59bf69318",
+			"group_name": null,
+			"part_name": "Vecteurs",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Vecteurs égaux, opposés, nul",
+					"templateId": "ff3bd841-6d22-40f6-a4e3-4ddc7e017905",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Somme de deux vecteurs",
+					"templateId": "787cc937-5bc7-435f-9a63-7d4d0f102ea1",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Relation de Chasles",
+					"templateId": "d157dfb2-3666-484d-93f9-9fe46a0e2fcf",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 3]
+				},
+				{
+					"modele": "Cours : vecteurs égaux et opposés, vrai ou faux",
+					"templateId": "5abb25f6-7132-4fde-bf29-7688edf5e604",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : démontrer avec des vecteurs égaux",
+					"templateId": "35f4b5cb-42a2-4b99-bc94-782509b72ca1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Placer un point défini par une égalité de vecteurs",
+					"templateId": "fd7b5085-dee4-4169-b672-cab56779f27d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : somme de deux vecteurs et translations, vrai ou faux",
+					"templateId": "5f575123-1b0a-45e7-b97d-08880daa6353",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : construire la somme de deux vecteurs",
+					"templateId": "b6f715bb-9dea-4b4f-ae79-94488e3251cc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Image d'un point par deux translations à la suite",
+					"templateId": "9373d0ae-152a-457d-a00a-91f50b52c8d1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : deux déplacements à la suite",
+					"templateId": "cfa9e691-1114-4a4d-a5b9-2b40c9eb35cf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : relation de Chasles, vrai ou faux",
+					"templateId": "e6efd998-3ac4-4e8f-9d3b-e63bd1b8cede",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : relation de Chasles, quelle écriture ?",
+					"templateId": "89f3b8dd-9c38-4625-8b17-642b251be170",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une relation de Chasles",
+					"templateId": "1191f8d2-cba4-4dc0-accd-1d797842fac6",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7ac40eae-abbc-4d77-bcc2-8bab8112d9aa",
+			"title": "3e · Préparation · Parallélogramme",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Définir le parallélogramme",
+					"templateId": "9920615f-cf91-46f6-a2ae-1daf52fd5f90",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Côtés opposés et diagonales d'un parallélogramme",
+					"templateId": "95bea43b-c956-47f0-b66b-31c93a79fde6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Est-ce un parallélogramme ?",
+					"templateId": "b23f88b2-db8a-4934-90c4-438c5a3c6bb9",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Placer le 4e sommet d'un parallélogramme",
+					"templateId": "fc22e0ae-99fb-472c-9c83-7667ab45e8e7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		}
+	]
+}
