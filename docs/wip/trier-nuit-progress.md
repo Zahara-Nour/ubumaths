@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, tri de la nuit du 2026-12-15 (PR `test/verifs-nuit-2026-12-15`, pas mergée)._
+_Mis à jour le 2026-12-15, tri de la nuit du 2026-12-15 (PR #4110 mergée)._
 
-- **État** : nuit du 2026-12-15 triée : 123 rouges nouveaux, presque tous du décor du `db:neuf` du 14 ; 12 fichiers de tests recalés sur la base, E109 inscrit (participants d'un tournoi = parties), PR ouverte, à merger par David.
-- **Prochaine action** : après le merge, lire la nuit du 2026-12-16 : `mathoux-decorations` (#1681 et la suite de la série, jamais jouée la nuit), WebKit des tests recalés de jour sans WebKit ; E107 (`cahier-encadres` Android) toujours ouvert.
-- **En attente de David** : merger la PR (elle porte aussi le remplissage qui donne un Palotin à chaque élève, décision du 2026-12-15).
+- **État** : nuit du 2026-12-15 triée : 123 rouges nouveaux, presque tous du décor du `db:neuf` du 14 ; 12 fichiers de tests recalés sur la base, E109 inscrit (participants d'un tournoi = parties), PR #4110 mergée le 2026-12-15.
+- **Prochaine action** : lire la nuit du 2026-12-16 : `mathoux-decorations` (#1681 et la suite de la série, jamais jouée la nuit), WebKit des tests recalés de jour sans WebKit ; E107 (`cahier-encadres` Android) toujours ouvert.
+- **En attente de David** : rien. Le remplissage qui donne un Palotin à chaque élève (décision du 2026-12-15) ne vaudra qu'au prochain `db:neuf`.
 - **Pièges en cours** : le décor de `db:neuf` dépend du contenu de la prod et des identifiants de ses classes : l'élève « étoile » (première classe à égalité de remplissage, départagée par l'id) change d'un remplissage à l'autre, comme les noms affichés (`helpers/carnet.ts` renomme les trois premiers élèves de la première classe) ; lire en base, jamais écrire un élève ou un nombre en dur. WebKit interdit de jour.
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-15`, `test/verifs-nuit-2026-12-15` (retirés par `pr:merger`).
+- **Worktree / branche** : aucun (retirés par `pr:merger`) ; la nuit suivante en crée un.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
