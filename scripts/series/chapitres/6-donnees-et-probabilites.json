@@ -1,0 +1,780 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Mesurer la chance : données et probabilités",
+		"id": "f6b65087-fd5c-4ab2-99b6-66b4b69598c0"
+	},
+	"grade": "6",
+	"niveauxPreparation": ["CM1", "CM2"],
+	"series": [
+		{
+			"title": "6e · Lire un tableau, un diagramme ou une courbe · Cours",
+			"series_type": "course",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Lire un tableau, un diagramme ou une courbe",
+			"part_name": "Organiser et lire des données",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : lire un tableau, un diagramme, une courbe",
+					"templateId": "8435e844-9a25-415e-b34d-b036b2cd5470",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : lire un tableau, un diagramme, une courbe",
+					"templateId": "bc331c81-f11e-4289-b411-909be31c4438",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Lire un tableau, un diagramme ou une courbe · Méthodes",
+			"series_type": "methods",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Lire un tableau, un diagramme ou une courbe",
+			"part_name": "Organiser et lire des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver le pas d'une graduation",
+					"templateId": "df574c92-c53c-48f3-89f8-29b47cc96c02",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Lire un tableau, un diagramme ou une courbe · Applications",
+			"series_type": "applications",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Lire un tableau, un diagramme ou une courbe",
+			"part_name": "Organiser et lire des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lis un tableau (grands nombres, décimaux, double entrée)",
+					"templateId": "c382e240-277c-44eb-a79d-e6a763daa8bf",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3]
+				},
+				{
+					"modele": "Lire un emploi du temps",
+					"templateId": "04cccd58-2b24-4525-acf7-fdd48af4b9a7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lis le diagramme en barres (axe de 100, 200 ou 500)",
+					"templateId": "9d601156-86e1-4b56-ac11-f6cbf96182b4",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Lis le diagramme circulaire",
+					"templateId": "d8a1484c-3a3c-46ca-8396-5aaacd8c261f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 4]
+				},
+				{
+					"modele": "Lis la courbe (heure par heure, kg, km)",
+					"templateId": "4e196673-02f1-43e1-b895-394185bad8d2",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Mener une enquête · Cours",
+			"series_type": "course",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Mener une enquête",
+			"part_name": "Organiser et lire des données",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : les étapes d'une enquête",
+					"templateId": "89e9b458-22f6-40ba-99fc-f246baf29a7d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : mener une enquête",
+					"templateId": "8549a96e-b880-43bc-9a6f-6d14a72e598d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Mener une enquête · Méthodes",
+			"series_type": "methods",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Mener une enquête",
+			"part_name": "Organiser et lire des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : ranger les étapes d'une enquête",
+					"templateId": "211cec71-590b-45e7-b33e-148ceccc9ccf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle question poser dans une enquête ?",
+					"templateId": "ba455fa4-860d-42af-8044-8c89280231eb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : qui interroger dans une enquête ?",
+					"templateId": "08011b93-78c1-4f4a-bd1c-bd23315c97d5",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Construire un tableau · Cours",
+			"series_type": "course",
+			"notion": "tableaux",
+			"notion_node_id": "5b23f7ba-e6fc-43c1-b8c2-44f522bd4aeb",
+			"group_name": "Construire un tableau",
+			"part_name": "Organiser et lire des données",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : présenter des données dans un tableau",
+					"templateId": "a38a7852-58eb-4e4a-a9d5-bb27689a155f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : présenter des données dans un tableau",
+					"templateId": "6eb3a906-05de-4d36-85af-8849bc5e9230",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Construire un tableau · Méthodes",
+			"series_type": "methods",
+			"notion": "tableaux",
+			"notion_node_id": "5b23f7ba-e6fc-43c1-b8c2-44f522bd4aeb",
+			"group_name": "Construire un tableau",
+			"part_name": "Organiser et lire des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : ranger des réponses dans un tableau",
+					"templateId": "b2dfda8a-2e8a-4999-825a-7142b1c92c1a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le total ne tombe pas juste",
+					"templateId": "1d4622b5-7670-4f0d-a2e8-49b340b6c8ae",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Construire un tableau · Applications",
+			"series_type": "applications",
+			"notion": "tableaux",
+			"notion_node_id": "5b23f7ba-e6fc-43c1-b8c2-44f522bd4aeb",
+			"group_name": "Construire un tableau",
+			"part_name": "Organiser et lire des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Construire un tableau pour présenter des données",
+					"templateId": "6cabd2db-ade8-4e08-b1bb-715d0eaa5a99",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Filtrer les données d'un tableau · Méthodes",
+			"series_type": "methods",
+			"notion": "tableaux",
+			"notion_node_id": "5b23f7ba-e6fc-43c1-b8c2-44f522bd4aeb",
+			"group_name": "Filtrer les données d'un tableau",
+			"part_name": "Organiser et lire des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : filtrer selon un critère",
+					"templateId": "790ff0c0-20a3-470c-a027-0a4be2220e65",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : filtrer selon deux critères",
+					"templateId": "91833186-7c2d-41af-8366-70e5fdd5c63d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Filtrer les données d'un tableau · Applications",
+			"series_type": "applications",
+			"notion": "tableaux",
+			"notion_node_id": "5b23f7ba-e6fc-43c1-b8c2-44f522bd4aeb",
+			"group_name": "Filtrer les données d'un tableau",
+			"part_name": "Organiser et lire des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Filtrer les données d'un tableau",
+					"templateId": "b371908d-14fc-44a5-a286-d32cc55e6cd5",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Filtrer les données d'un tableau · Problèmes",
+			"series_type": "problems",
+			"notion": "tableaux",
+			"notion_node_id": "5b23f7ba-e6fc-43c1-b8c2-44f522bd4aeb",
+			"group_name": "Filtrer les données d'un tableau",
+			"part_name": "Organiser et lire des données",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : choisir une sortie",
+					"templateId": "219c8028-97f5-445c-bbe3-fef8b43f7588",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le trajet le moins cher qui arrive à l'heure",
+					"templateId": "87c59d92-30cb-4ba8-ae5b-938aec3bc516",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Organiser et lire des données · Bilan",
+			"series_type": "review",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": null,
+			"part_name": "Organiser et lire des données",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Lis un tableau (grands nombres, décimaux, double entrée)",
+					"templateId": "c382e240-277c-44eb-a79d-e6a763daa8bf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Lis le diagramme en barres (axe de 100, 200 ou 500)",
+					"templateId": "9d601156-86e1-4b56-ac11-f6cbf96182b4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Lis le diagramme circulaire",
+					"templateId": "d8a1484c-3a3c-46ca-8396-5aaacd8c261f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 4]
+				},
+				{
+					"modele": "Lis la courbe (heure par heure, kg, km)",
+					"templateId": "4e196673-02f1-43e1-b895-394185bad8d2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Construire un tableau pour présenter des données",
+					"templateId": "6cabd2db-ade8-4e08-b1bb-715d0eaa5a99",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2, 4]
+				},
+				{
+					"modele": "Filtrer les données d'un tableau",
+					"templateId": "b371908d-14fc-44a5-a286-d32cc55e6cd5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Vrai ou faux : lire un tableau, un diagramme, une courbe",
+					"templateId": "bc331c81-f11e-4289-b411-909be31c4438",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver le pas d'une graduation",
+					"templateId": "df574c92-c53c-48f3-89f8-29b47cc96c02",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : mener une enquête",
+					"templateId": "8549a96e-b880-43bc-9a6f-6d14a72e598d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : ranger les étapes d'une enquête",
+					"templateId": "211cec71-590b-45e7-b33e-148ceccc9ccf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle question poser dans une enquête ?",
+					"templateId": "ba455fa4-860d-42af-8044-8c89280231eb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : qui interroger dans une enquête ?",
+					"templateId": "08011b93-78c1-4f4a-bd1c-bd23315c97d5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : présenter des données dans un tableau",
+					"templateId": "6eb3a906-05de-4d36-85af-8849bc5e9230",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : ranger des réponses dans un tableau",
+					"templateId": "b2dfda8a-2e8a-4999-825a-7142b1c92c1a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le total ne tombe pas juste",
+					"templateId": "1d4622b5-7670-4f0d-a2e8-49b340b6c8ae",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : filtrer selon un critère",
+					"templateId": "790ff0c0-20a3-470c-a027-0a4be2220e65",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : filtrer selon deux critères",
+					"templateId": "91833186-7c2d-41af-8366-70e5fdd5c63d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : choisir une sortie",
+					"templateId": "219c8028-97f5-445c-bbe3-fef8b43f7588",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le trajet le moins cher qui arrive à l'heure",
+					"templateId": "87c59d92-30cb-4ba8-ae5b-938aec3bc516",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Une probabilité, de 0 à 1 · Cours",
+			"series_type": "course",
+			"notion": "probabilité simple",
+			"notion_node_id": "a96ca5c4-229b-48af-87ae-119c7e7610f0",
+			"group_name": "Une probabilité, de 0 à 1",
+			"part_name": "Probabilités",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Une probabilité est comprise entre 0 et 1",
+					"templateId": "78dcb478-bcde-4234-99bf-4f396d1511e6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 4]
+				},
+				{
+					"modele": "Cours : une probabilité est un nombre de 0 à 1",
+					"templateId": "c1da3261-7fc4-4678-9966-3e47aa03a87c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : une probabilité, de 0 à 1",
+					"templateId": "8cda0456-c560-4c0c-8e89-af3da1b40c2b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Une probabilité, de 0 à 1 · Applications",
+			"series_type": "applications",
+			"notion": "probabilité simple",
+			"notion_node_id": "a96ca5c4-229b-48af-87ae-119c7e7610f0",
+			"group_name": "Une probabilité, de 0 à 1",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Une probabilité est comprise entre 0 et 1",
+					"templateId": "78dcb478-bcde-4234-99bf-4f396d1511e6",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [1, 2, 3, 5, 6]
+				},
+				{
+					"modele": "Probabilité simple",
+					"templateId": "101cd4bd-b042-44cc-8065-d27bed53454b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"title": "6e · Calculer une probabilité · Cours",
+			"series_type": "course",
+			"notion": "équiprobabilité",
+			"notion_node_id": "52f15108-5231-47e5-96c6-bd133a6617fe",
+			"group_name": "Calculer une probabilité",
+			"part_name": "Probabilités",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : calculer une probabilité",
+					"templateId": "9507c1eb-1aaf-4570-9bb4-604e722707e8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : calculer une probabilité",
+					"templateId": "7a0b61c7-c858-4fd2-83d5-e31f0fbde58b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Calculer une probabilité · Méthodes",
+			"series_type": "methods",
+			"notion": "équiprobabilité",
+			"notion_node_id": "52f15108-5231-47e5-96c6-bd133a6617fe",
+			"group_name": "Calculer une probabilité",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer une probabilité, que divise-t-on ?",
+					"templateId": "218e78e9-e0f2-4e97-ac77-481788bcb769",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les issues ont-elles autant de chances ?",
+					"templateId": "dc2b10dc-7b5d-4020-afa8-437581c9ba52",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Calculer une probabilité · Applications",
+			"series_type": "applications",
+			"notion": "équiprobabilité",
+			"notion_node_id": "52f15108-5231-47e5-96c6-bd133a6617fe",
+			"group_name": "Calculer une probabilité",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Probabilité simple",
+					"templateId": "101cd4bd-b042-44cc-8065-d27bed53454b",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 2, 3, 4]
+				},
+				{
+					"modele": "Tirer au hasard : une sorte, ne pas, ou",
+					"templateId": "cc4bd4ba-a833-4bc7-aa16-2a2b81d9b36d",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Calculer une probabilité · Problèmes",
+			"series_type": "problems",
+			"notion": "équiprobabilité",
+			"notion_node_id": "52f15108-5231-47e5-96c6-bd133a6617fe",
+			"group_name": "Calculer une probabilité",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : on ajoute des boules",
+					"templateId": "174b0da9-c305-473d-84fe-668ed125f900",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la roue de la kermesse",
+					"templateId": "41892930-ab67-4a1a-8ce5-81f6b8da0d28",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quel sac choisir ?",
+					"templateId": "a6f6629a-29ec-4938-8d5c-5acc52ec1579",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Fréquence et probabilité · Cours",
+			"series_type": "course",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Fréquence et probabilité",
+			"part_name": "Probabilités",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : fréquence et probabilité",
+					"templateId": "ee4f1c09-e79f-453b-8fe7-8b888d810a2b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : fréquence et probabilité",
+					"templateId": "06af6d1b-7bf1-47e6-8ad8-96dfad38d29d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Fréquence et probabilité · Méthodes",
+			"series_type": "methods",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Fréquence et probabilité",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : le dé est-il truqué ?",
+					"templateId": "818ef381-a38a-40a5-8760-7fe5f59f6ada",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Fréquence et probabilité · Applications",
+			"series_type": "applications",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Fréquence et probabilité",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Fréquence",
+					"templateId": "4290259a-df97-4cd9-a932-a1c22dbf12e7",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer une fréquence à la probabilité",
+					"templateId": "42d192c4-ff98-4965-8cc5-a2cc9f9a6698",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Fréquence et probabilité · Problèmes",
+			"series_type": "problems",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Fréquence et probabilité",
+			"part_name": "Probabilités",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : le dé de la classe",
+					"templateId": "eab9c477-5aa1-415a-ba96-eec5c04a7bed",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Probabilités · Bilan",
+			"series_type": "review",
+			"notion": "Expériences aléatoires",
+			"notion_node_id": "ef42f135-69a9-41ce-a7d5-9b2c5df5d0cb",
+			"group_name": null,
+			"part_name": "Probabilités",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Une probabilité est comprise entre 0 et 1",
+					"templateId": "78dcb478-bcde-4234-99bf-4f396d1511e6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 3, 6]
+				},
+				{
+					"modele": "Probabilité simple",
+					"templateId": "101cd4bd-b042-44cc-8065-d27bed53454b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				},
+				{
+					"modele": "Tirer au hasard : une sorte, ne pas, ou",
+					"templateId": "cc4bd4ba-a833-4bc7-aa16-2a2b81d9b36d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Fréquence",
+					"templateId": "4290259a-df97-4cd9-a932-a1c22dbf12e7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : une probabilité, de 0 à 1",
+					"templateId": "8cda0456-c560-4c0c-8e89-af3da1b40c2b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : calculer une probabilité",
+					"templateId": "7a0b61c7-c858-4fd2-83d5-e31f0fbde58b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer une probabilité, que divise-t-on ?",
+					"templateId": "218e78e9-e0f2-4e97-ac77-481788bcb769",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les issues ont-elles autant de chances ?",
+					"templateId": "dc2b10dc-7b5d-4020-afa8-437581c9ba52",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : on ajoute des boules",
+					"templateId": "174b0da9-c305-473d-84fe-668ed125f900",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : la roue de la kermesse",
+					"templateId": "41892930-ab67-4a1a-8ce5-81f6b8da0d28",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quel sac choisir ?",
+					"templateId": "a6f6629a-29ec-4938-8d5c-5acc52ec1579",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : fréquence et probabilité",
+					"templateId": "06af6d1b-7bf1-47e6-8ad8-96dfad38d29d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : le dé est-il truqué ?",
+					"templateId": "818ef381-a38a-40a5-8760-7fe5f59f6ada",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer une fréquence à la probabilité",
+					"templateId": "42d192c4-ff98-4965-8cc5-a2cc9f9a6698",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : le dé de la classe",
+					"templateId": "eab9c477-5aa1-415a-ba96-eec5c04a7bed",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "6e · Préparation · Le hasard et les chances au CM2",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Toutes les issues possibles",
+					"templateId": "5081e180-a313-4003-b57a-3f51316b93d5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Les issues qui réalisent l'évènement",
+					"templateId": "c8ea1f9a-f793-4b6b-9acd-e35e82c1227d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "… chances sur …",
+					"templateId": "07fdaf1b-0faf-47ba-90a9-89fece48b2ac",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Qu'est-ce qui est le plus probable ?",
+					"templateId": "0f60db1a-077f-42a4-a3be-2306fb0d2cbd",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Le hasard n'a pas de mémoire",
+					"templateId": "400f5c43-7880-4bbb-b98f-f5be4feb076d",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		}
+	]
+}
