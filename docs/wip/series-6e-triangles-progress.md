@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot écrit._
+_Mis à jour le 2026-12-15, migration de rangement appliquée en prod._
 
-- **État** : phases 0 validées ; lot écrit (23 neufs, erreurs prévues de 3 publiés), specs vertes, essai local ·
-  **Prochaine action** : PR du lot (`feat/series-6e-triangles`), merge ; puis brouillons en prod et erreurs des
-  publiés (David), migration de rangement · **En attente de David** : rien avant le merge · **Pièges en cours** : 0
-  chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-triangles`, `feat/series-6e-triangles`.
+- **État** : 23 brouillons rangés en prod (« triangles », un tag chacun) ; erreurs prévues des 3 publiés écrites ·
+  **Prochaine action** : après la relecture, simulation `publier-lot`, puis fichier des séries dans un worktree neuf
+  (`../ubumaths-wt-series-6e-triangles-fichier`) · **En attente de David** : relecture (validation 4) des 23
+  brouillons dans `/dev/modeles?noeud=6&statut=draft` · **Pièges en cours** : 0 chapitre de classe lié ; worktree
+  détaché `../ubumaths-wt-series-6e-triangles-migrate` (lien Supabase copié) à retirer · **Worktree / branche** :
+  aucun chantier ouvert.
 
 ---
 
@@ -230,8 +232,29 @@ Générateurs `questions/series-6e-triangles.py` (23 neufs, préfixes `A-` à `G
   passe de 90 − b à 180 − 2b pour b = 45. 5 tirages n'ont plus qu'une valeur d'erreur (b = 60 ou c = 45 : triangle
   équilatéral ou rectangle isocèle, où les erreurs se confondent).
 
+- PR du lot #4138 mergée (2026-12-15) ; conflit avec `main` dans `update-published-questions.ts` (lot
+  `series-2de-droites`), résolu en gardant les deux lots, simulés tous deux.
+
+## Brouillons et rangement (2026-12-15)
+
+- `create-questions --publier` (David) : 23 brouillons créés en prod, ids commités sur la branche de rangement.
+- Migration `20261215140436_questions_6_series_triangles_rangement_tags.sql` : 23 modèles sur « Géométrie › Figures
+  planes › triangles », points 6-173 (construire, trois longueurs), 6-174 (triangles particuliers), 6-175 (somme),
+  6-176 (calculer un angle), 6-177, 6-178, 6-207 (cercle circonscrit) ; test `migrations-rangement-tags` vert.
+- `security-auditor` : aucun finding bloquant (même gabarit que la migration de l'algèbre, 23 ids seuls touchés,
+  gardes vérifiées sur la prod, aucun accès gagné).
+- `update-published-questions --lot triangles-erreurs-6 --publier` (David) : 3 modèles modifiés, relus conformes,
+  toujours publiés.
+- Question d'accès : David d'accord (personne ne gagne d'accès). PR #4142 mergée.
+- `db:migrate` (David), depuis un worktree détaché sur `origin/main` (le dépôt principal, occupé par une autre session,
+  était en retard) : il a poussé aussi `20261215125439_questions_2de_series_droites_rangement_tags` (session des
+  droites de 2de, mergée). Vérifié en prod : 23 brouillons sous « triangles », 23 tags.
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé, 7 points, 7 modèles de 6e et 8 de CM exportés et lus ; composition et page publiées.
 - 2026-12-15 : composition validée par David (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-15 : phases 0 validées ; lot écrit (23 neufs, erreurs de 3 publiés), specs vertes, essai local, aperçus vus.
+- 2026-12-15 : PR du lot #4138 mergée ; worktree de rangement ouvert.
+- 2026-12-15 : 23 brouillons créés en prod (David) ; migration de rangement écrite, test vert.
+- 2026-12-15 : erreurs des publiés écrites ; PR #4142 mergée ; `db:migrate` fait, rangement vérifié en prod.

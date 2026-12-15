@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : phase 0 du lot proposée._
+_Mis à jour le 2026-12-15 : phase 0 du lot validée._
 
-- **État** : découpage et composition validés (« oui », 2026-12-15) ; phase 0 du lot proposée · **Prochaine action** :
-  après le « oui » de David, écrire le lot dans un worktree `series-3e-trigonometrie` · **En attente de David** : la
-  phase 0 du lot · **Pièges en cours** : aucun · **Worktree / branche** : aucun (ouvert au lot).
+- **État** : découpage, composition et phase 0 du lot validés (« oui », 2026-12-15) ; lot en cours d'écriture ·
+  **Prochaine action** : écrire le lot (13 modèles + erreurs de `22d947f4`) dans le worktree, specs, simulation, PR ·
+  **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-series-3e-trigonometrie`, `feat/series-3e-trigonometrie`.
 
 ---
 
@@ -71,7 +72,7 @@ plus loin ».
 Vérifié après coup : « Échelle contre un mur » (`b14419e7`, 3e) est un problème de Pythagore (point 3-009, racine
 carrée), pas un double de P1.
 
-## Lot des modèles : phase 0 (proposée le 2026-12-15)
+## Lot des modèles : phase 0 (validée le 2026-12-15)
 
 13 modèles neufs, en brouillon, `grades: ['3']`, un point de 3e par modèle. Titres vérifiés absents de la prod.
 **Formes** : Cours = 2 cartes (`courseCard`, chacune un modèle à part, non évaluable) et vrai/faux ou choix ;
@@ -154,3 +155,4 @@ Bilan : C2, C3, M2, M3, P1, C5, M5, P2 (un exemplaire chacun), avec les 8 de l'e
 - 2026-12-15 : chapitre retrouvé, 2 points, 6 modèles de 3e et 5 de Préparation exportés et lus variation par
   variation, `question:specs` sur chacun ; découpage et composition publiés sur une seule page.
 - 2026-12-15 : découpage, composition et les 5 recommandations validés (« oui ») ; phase 0 du lot proposée.
+- 2026-12-15 : phase 0 du lot validée (« oui ») ; worktree ouvert pour le lot.

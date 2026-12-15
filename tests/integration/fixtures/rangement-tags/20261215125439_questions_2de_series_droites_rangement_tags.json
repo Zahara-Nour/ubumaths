@@ -1,0 +1,133 @@
+{
+	"migration": "supabase/migrations/20261215125439_questions_2de_series_droites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "396096fe-fa69-4b85-b538-6f194227e976",
+			"title": "Cours : vecteur directeur et pente d'une droite",
+			"fichier": "C1-cours-carte-vecteur-directeur-et-pente.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur directeur",
+			"points": ["2-311"]
+		},
+		{
+			"id": "52ee9f76-b803-43f5-8a51-93b2292f4725",
+			"title": "Cours : vecteur directeur et pente, vrai ou faux",
+			"fichier": "C2-cours-vrai-faux-vecteur-directeur-et-pente.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur directeur",
+			"points": ["2-311"]
+		},
+		{
+			"id": "c48be9fb-178f-49f1-8188-206a62d8175e",
+			"title": "Cours : équations d'une droite",
+			"fichier": "C3-cours-carte-equations-d-une-droite.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équations de droites",
+			"points": ["2-312"]
+		},
+		{
+			"id": "be17584b-3b72-4dae-b704-aef235bde05a",
+			"title": "Cours : équations d'une droite, vrai ou faux",
+			"fichier": "C4-cours-vrai-faux-equations-d-une-droite.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équations de droites",
+			"points": ["2-439"]
+		},
+		{
+			"id": "062fb5ea-a772-40ed-9143-478071d97509",
+			"title": "Cours : positions relatives de deux droites",
+			"fichier": "C5-cours-carte-positions-relatives-de-deux-droites.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "intersection de deux droites",
+			"points": ["2-318"]
+		},
+		{
+			"id": "e973ff00-abad-4893-8377-3583d8fd71d1",
+			"title": "Cours : positions relatives de deux droites, vrai ou faux",
+			"fichier": "C6-cours-vrai-faux-positions-relatives.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "intersection de deux droites",
+			"points": ["2-318"]
+		},
+		{
+			"id": "4542a3e5-7920-486f-a29d-0bfdefb5e392",
+			"title": "Méthode : trouver la pente ou un vecteur directeur",
+			"fichier": "M1-methode-pente-ou-vecteur-directeur.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "vecteur directeur",
+			"points": ["2-442"]
+		},
+		{
+			"id": "2b8bcfaf-667d-422d-bb6d-df3990fdf46e",
+			"title": "Méthode : que faire avec une équation de droite ?",
+			"fichier": "M2-methode-que-faire-avec-une-equation-de-droite.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équations de droites",
+			"points": ["2-316"]
+		},
+		{
+			"id": "10b57514-9f1f-4569-b0b7-97e1987ffa9a",
+			"title": "Méthode : quelle démarche pour une équation de droite ?",
+			"fichier": "M3-methode-demarche-equation-de-droite.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équations de droites",
+			"points": ["2-314"]
+		},
+		{
+			"id": "2fb4c1b9-b774-43cd-9ed6-43599c6977ba",
+			"title": "Méthode : équation de droite par deux points, les étapes",
+			"fichier": "M4-methode-equation-par-deux-points-ranger-les-etapes.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équations de droites",
+			"points": ["2-314"]
+		},
+		{
+			"id": "2533b84a-f1c2-4103-b000-c698a1cd16ab",
+			"title": "Méthode : trois points alignés, comment le savoir ?",
+			"fichier": "M5-methode-trois-points-alignes.json",
+			"branche": "Géométrie",
+			"notion": "Vecteurs",
+			"sousNotion": "colinéarité",
+			"points": ["2-317"]
+		},
+		{
+			"id": "b1176362-b26b-4d9c-867a-f67217e05ef0",
+			"title": "Méthode : parallèles, sécantes, point d'intersection",
+			"fichier": "M6-methode-paralleles-secantes-intersection.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "intersection de deux droites",
+			"points": ["2-319"]
+		},
+		{
+			"id": "6d2e92c1-686b-4c3a-bef3-5965355d32a1",
+			"title": "Problème : une droite dans une situation",
+			"fichier": "P1-probleme-une-droite-dans-une-situation.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équations de droites",
+			"points": ["2-314"]
+		},
+		{
+			"id": "691d31b1-b620-4598-b087-6a7f407059f6",
+			"title": "Problème : quand deux droites se croisent",
+			"fichier": "P2-probleme-quand-deux-droites-se-croisent.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "intersection de deux droites",
+			"points": ["2-319"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
