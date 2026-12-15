@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul d'angles",
+		"point": "3-061"
+	},
+	"title": "Cours : vrai ou faux sur le calcul d'un angle",
+	"description": "Vrai ou faux : cos B = 0,5 donne 60°, pas de cosinus 1,2, angles aigus complémentaires, le cosinus diminue quand l'angle grandit",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un triangle rectangle, si $\\cos\\widehat{B}=0{,}5$, alors $\\widehat{B}=60^\\circ$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}À la calculatrice, en degrés : $\\cos^{-1}(0{,}5)=60^\\circ$.",
+					"C'est une valeur exacte : $\\cos60^\\circ=0{,}5$."
+				]
+			},
+			"hint": "Le cosinus d'un angle aigu est compris entre 0 et 1 ; les deux angles aigus d'un triangle rectangle ont pour somme 90°."
+		},
+		{
+			"statement": "Dans un triangle rectangle, un angle aigu peut avoir un cosinus égal à $1{,}2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le cosinus est le quotient du côté adjacent par l'hypoténuse, le plus long côté : il est toujours plus petit que $1$.",
+					"La calculatrice affiche d'ailleurs une erreur pour $\\cos^{-1}(1{,}2)$."
+				]
+			},
+			"hint": "Le cosinus d'un angle aigu est compris entre 0 et 1 ; les deux angles aigus d'un triangle rectangle ont pour somme 90°."
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$ et $\\widehat{ABC}=35^\\circ$. Alors $\\widehat{ACB}=55^\\circ$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La somme des angles d'un triangle est $180^\\circ$, et l'angle droit en prend $90^\\circ$.",
+					"$\\widehat{ACB}=90^\\circ-35^\\circ=55^\\circ$."
+				]
+			},
+			"hint": "Le cosinus d'un angle aigu est compris entre 0 et 1 ; les deux angles aigus d'un triangle rectangle ont pour somme 90°."
+		},
+		{
+			"statement": "Plus un angle aigu est grand, plus son cosinus est grand.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est l'inverse : $\\cos30^\\circ\\approx0{,}87$ et $\\cos60^\\circ=0{,}5$.",
+					"Quand l'angle grandit, le côté adjacent raccourcit par rapport à l'hypoténuse : le cosinus diminue."
+				]
+			},
+			"hint": "Le cosinus d'un angle aigu est compris entre 0 et 1 ; les deux angles aigus d'un triangle rectangle ont pour somme 90°."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul d'angles",
+		"point": "3-061"
+	},
+	"title": "Méthode : de la valeur du cosinus à l'angle",
+	"description": "Passer de la valeur du rapport à l'angle : touche inverse en degrés (pièges : cos(0,6), × 90, mauvaise touche)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un triangle rectangle, on a trouvé $\\cos\\widehat{B}=0{,}6$. Pour obtenir la mesure de $\\widehat{B}$, on calcule :\n\n```choix\n- $\\cos^{-1}(0{,}6)$, calculatrice en degrés\n- $\\cos(0{,}6)$\n- $0{,}6\\times90$\n- rien : $\\widehat{B}=0{,}6^\\circ$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche l'angle dont le cosinus vaut $0{,}6$ : c'est la touche inverse, $\\textcolor{{{color:primary.0}}}{\\cos^{-1}(0{,}6)}\\approx53^\\circ$.",
+					"$\\cos(0{,}6)$ est le cosinus d'un angle de $0{,}6^\\circ$ ; $0{,}6$ n'est pas une fraction de $90^\\circ$, ni une mesure d'angle."
+				]
+			},
+			"hint": "On connaît la valeur du rapport et on cherche l'angle : il faut la touche qui fait le chemin inverse."
+		},
+		{
+			"statement": "Dans un triangle rectangle, on a trouvé $\\tan\\widehat{B}=1{,}5$. Pour obtenir la mesure de $\\widehat{B}$, on calcule :\n\n```choix\n- $\\tan^{-1}(1{,}5)$, calculatrice en degrés\n- $\\tan(1{,}5)$\n- $\\cos^{-1}(1{,}5)$\n- $1{,}5\\times90$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche l'angle dont la tangente vaut $1{,}5$ : c'est la touche inverse de la tangente, $\\textcolor{{{color:primary.0}}}{\\tan^{-1}(1{,}5)}\\approx56^\\circ$.",
+					"$\\tan(1{,}5)$ est la tangente d'un angle de $1{,}5^\\circ$ ; $\\cos^{-1}$ ne va pas avec une tangente (et un cosinus ne vaut jamais $1{,}5$)."
+				]
+			},
+			"hint": "On connaît la valeur du rapport et on cherche l'angle : il faut la touche qui fait le chemin inverse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "cos⁻¹(0,6)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cos(0,6)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0,6 × 90",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0,6°",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "tan⁻¹(1,5)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tan(1,5)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cos⁻¹(1,5)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1,5 × 90",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

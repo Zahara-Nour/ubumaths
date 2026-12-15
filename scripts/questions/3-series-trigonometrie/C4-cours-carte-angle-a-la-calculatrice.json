@@ -1,0 +1,48 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul d'angles",
+		"point": "3-061"
+	},
+	"title": "Carte : calculer un angle avec la calculatrice",
+	"description": "Carte de cours : rapport des côtés connus, touches cos⁻¹, sin⁻¹, tan⁻¹ en degrés, somme des angles aigus 90°",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$, avec $AB=3$ cm et $BC=5$ cm. Comment obtenir la mesure de l'angle $\\widehat{ABC}$ à la calculatrice ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A, l'angle en B marqué.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On choisit le rapport qui relie les deux côtés connus à l'angle : ici le côté adjacent $[AB]$ et l'hypoténuse $[BC]$, donc le **cosinus**.",
+					"$$\\cos\\widehat{ABC}=\\dfrac{AB}{BC}=\\dfrac{3}{5}=0{,}6$$",
+					"On utilise la touche **inverse** $\\cos^{-1}$ (souvent « seconde » ou « shift » puis $\\cos$), calculatrice en **degrés** : $\\widehat{ABC}=\\cos^{-1}(0{,}6)\\approx53^\\circ$.",
+					"De même, $\\sin^{-1}$ donne l'angle à partir de son sinus, $\\tan^{-1}$ à partir de sa tangente.",
+					"Les deux angles aigus d'un triangle rectangle ont pour somme $90^\\circ$ : $\\widehat{ACB}\\approx90^\\circ-53^\\circ=37^\\circ$."
+				]
+			},
+			"hint": "Quel rapport relie les deux côtés connus à l'angle ?"
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$, et $\\cos\\widehat{ABC}=0{,}6$. Quelle touche donne $\\widehat{ABC}$, et que vaut alors $\\widehat{ACB}$ ?\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A, l'angle en B marqué.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On choisit le rapport qui relie les deux côtés connus à l'angle : ici le côté adjacent $[AB]$ et l'hypoténuse $[BC]$, donc le **cosinus**.",
+					"$$\\cos\\widehat{ABC}=\\dfrac{AB}{BC}=\\dfrac{3}{5}=0{,}6$$",
+					"On utilise la touche **inverse** $\\cos^{-1}$ (souvent « seconde » ou « shift » puis $\\cos$), calculatrice en **degrés** : $\\widehat{ABC}=\\cos^{-1}(0{,}6)\\approx53^\\circ$.",
+					"De même, $\\sin^{-1}$ donne l'angle à partir de son sinus, $\\tan^{-1}$ à partir de sa tangente.",
+					"Les deux angles aigus d'un triangle rectangle ont pour somme $90^\\circ$ : $\\widehat{ACB}\\approx90^\\circ-53^\\circ=37^\\circ$."
+				]
+			},
+			"hint": "On cherche l'angle dont le cosinus vaut 0,6."
+		}
+	],
+	"testSpecs": []
+}
