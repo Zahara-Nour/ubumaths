@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot jeux-et-economie (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot conduite (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
   `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3), `outils-prof` (1),
   `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
-  `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3). ·
-  **Prochaine action** : parties de l'élève, dans cet ordre (choisi par la session) : `conduite`,
+  `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
+  (0 : pas d'écran à elle). ·
+  **Prochaine action** : parties de l'élève, dans cet ordre (choisi par la session) :
   `descente`, `grand-prix`, `bataille-czar`, `buddy-palotins`, `mathoux`, `univers-chiphre`, puis
   outils (`calculatrice`, `grapheur`, `dictionnaire`, `simulateur-moyennes`, `blockly`) ; puis la
   technique ; puis `pratiques/`. ·
@@ -21,9 +22,9 @@ _Mis à jour le 2026-12-15, après le lot jeux-et-economie (commit direct sur `m
   `pratiques/captures-de-la-doc.md` ; rendu de la page Documentation : `pnpm voir
 /dashboard/admin/docs/systeme/<doc> --compte admin --ordi --chrome` ; une capture ne clique pas
   (classe retenue par le navigateur : page des avertissements non photographiable). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-jeux`. Pour la suite, en
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-conduite`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -608,3 +609,19 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   ouvre sur la première classe (« 1SPE 1 » en local). Données du seed seulement.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
   console. Revue : aucune (doc seule).
+
+## Lot conduite — `conduite.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-conduite`. « En clair » écrit sous l'intro, confronté au code
+  et aux décisions : ADR 0048 (trois étages, critère de David), complément du 2026-12-05 de l'ADR
+  0049 (la calculatrice passe par la conduite, les trois réponses divergentes d'avant), précision
+  du 2026-12-06 (questions des applications au registre direct), « Remplacer f ? » / « Remplacer
+  f » / « Annuler » (`CalculsApp.svelte`), « seulement dans l'Atelier », 30 noms (`MAX_NAMES`).
+  Le paragraphe technique d'ouverture est passé sous un titre « Le principe », pour rester dans
+  les détails repliés.
+- Améliorations : registre (V268, V253, M75), limite connue de l'aperçu sur l'Atelier, modules
+  d'aide restés dans `atelier/` (journal archivé de `conduite-commune`). Aucune inventée.
+- Capture : aucune. La conduite n'a pas d'écran, et une capture ne tape pas de ligne ; la doc
+  renvoie à l'Atelier et à la calculatrice.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et bloc replié, 0 erreur
+  de console. Revue : aucune (doc seule).
