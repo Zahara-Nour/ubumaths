@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot en cours d'écriture._
+_Mis à jour le 2026-12-15, lot écrit, PR du lot ouverte._
 
-- **État** : phase 0 du lot validée ; instantané des 12 publiés exporté (`scripts/questions/6e-series-algebre-publies/`) ;
-  trois agents écrivent le lot (A `series-6e-algebre-a.py`, B `-b.py` → `scripts/questions/6e-series-algebre/`, C
-  `-erreurs.py` → `…-erreurs/`, lot `algebre-erreurs-6`) · **Prochaine action** : relire leurs sorties, `question:specs`
-  sur chaque fichier, simulation `create-questions`, essai local · **En attente de David** : rien · **Pièges** : modèle
-  de chapitre sans chapitre de classe lié ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) · **Worktree / branche** :
-  `ubumaths-wt-series-6e-algebre`, `feat/series-6e-algebre`.
+- **État** : lot écrit et vérifié (17 neufs dans `scripts/questions/6e-series-algebre/`, erreurs prévues de 12 publiés,
+  lot `algebre-erreurs-6`) ; PR du lot ouverte · **Prochaine action** : merger la PR, puis worktree de rangement
+  (`<sujet>-rangement`) : David lance `create-questions --publier` et `update-published-questions --lot
+algebre-erreurs-6 --publier`, puis migration de rangement · **En attente de David** : rien avant le merge ·
+  **Pièges** : modèle de chapitre sans chapitre de classe lié ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) ; la base
+  locale a déjà les 17 brouillons de l'essai · **Worktree / branche** : `ubumaths-wt-series-6e-algebre`,
+  `feat/series-6e-algebre`.
 
 ---
 
@@ -148,3 +149,34 @@ Phase 0 du lot (17 modèles neufs) et des erreurs prévues (12 modèles publiés
 ### Réponse de David (2026-12-15)
 
 « oui » : phase 0 du lot et des erreurs prévues validée.
+
+## Lot écrit (2026-12-15)
+
+Trois agents en parallèle : générateurs `questions/series-6e-algebre-a.py` (schémas en barre, C1, C2, M1–M5, P1–P3),
+`-b.py` (motifs, C3, C4, M6–M8, P4, P5), `-erreurs.py` (publiés). Sorties `scripts/questions/6e-series-algebre/` (17,
+préfixes `a-`, `b-`), `…-erreurs/` (12), instantané `…-publies/` (12), lot `algebre-erreurs-6`.
+
+- `question:specs` : code 0 sur les 29 fichiers ; aucun avertissement sur les 17 neufs. Les avertissements restants
+  des publiés portent sur des variations hors séries (37dd213b v1, v2, v4 ; b28c7f78 v1, v3 ; b47f2699 v2 à v4 ;
+  c4011427 v2, v4 ; d962df2c v1, v3).
+- Tirages énumérés : P1 748, P2 14, P3 65, motifs 1 543, publiés 1 370 745 ; aucune erreur n'égale la bonne réponse,
+  aucune paire d'erreurs d'une même case ne coïncide (neufs).
+- `create-questions` simulé contre la prod : 17 à créer, 0 en base. Essai local : 17 créés ; aperçus de C1, C3, P4,
+  P5 vus (Chrome : 0 erreur de console ; verso des cartes en miroir dans la capture WebKit, artefact connu).
+- Simulation `update-published-questions --lot algebre-erreurs-6` : 12 cibles, 112 specs neuves ; contrôle par script
+  (moi) : seuls `expectedErrors` neufs et `testSpecs` ajoutées changent, aucune erreur existante touchée.
+  `check:incremental` : 0 erreur.
+
+Écarts avec la phase 0 :
+
+- **P2** : n de 4 à 6 (pour n = 3, « total ÷ (n − 1) » = « total ÷ 2 ») ; livre = m × n × (n − 1) ≤ 90 €, 14 tirages.
+  Erreurs de la case album : total ÷ 2, le total, le prix du livre. **P1**, **P3** : erreurs des autres cases
+  reportées de la case de base (veste : total ÷ 2 + écart, prix du pantalon, total − écart ; Léa et Zoé de même).
+- **M1** : n de 4 à 7 (total) et 3 à 6 (écart), sinon deux options identiques ; **M2** : règle ≠ cahier ; **M3**
+  « de moins » : la question porte sur la plus petite quantité ; **M4** : u ≠ v.
+- **P4** case « 1 maison » : 6 × n = 6 ; erreurs 4 (toit oublié), 7, 5. **P5** : trois erreurs par case (places :
+  4n, 2n, 3n + 1 ; tables : N ÷ 4, N ÷ 2, (N + 2) ÷ 2), t impair de 9 à 25, n ≠ t. **C4 v1** : étape tirée de 8 à 15.
+- Publiés, erreurs remplacées ou sous `{{if}}` : d79ea0bc (Léa : total − total ÷ n ; v2 n > 2), 399342ff (p > d),
+  e97ca3dd (u ≠ v ; argent : « pas partagé en trois »), 4c967bde v1 (prix inversés), 39bafe0e v2 (trois erreurs
+  propres à « ce qu'on ajoute »), a8ec4c14 v3 (« distance ÷ pas arrondi » est juste → « pas recopié »), d962df2c
+  (n > 2), b47f2699 (« décalage » = « écart doublé » → « +1 au lieu de l'écart »).
