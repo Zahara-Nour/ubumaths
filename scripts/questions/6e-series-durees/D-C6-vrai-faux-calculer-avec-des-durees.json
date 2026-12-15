@@ -1,0 +1,208 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > calcul de durées",
+		"point": "6-206"
+	},
+	"title": "Vrai ou faux : calculer avec des durées",
+	"description": "Vrai ou faux : plus de 60 min laissées (tirées), 1 h 45 + 1 h 45, 3 h − 1 h 20, échange de 100 min (tiré)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "${{a}}~\\unit{h}~{{b}}~\\unit{min} + {{c}}~\\unit{min} = {{a}}~\\unit{h}~{{eval:b+c}}~\\unit{min}$, et le calcul est fini.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "40..55"
+				},
+				{
+					"name": "c",
+					"expression": "15..35"
+				}
+			],
+			"conditions": ["b+c>60"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{eval:b+c}}~\\unit{min}$, c'est plus d'une heure : on échange $60~\\unit{min}$ contre $1~\\unit{h}$.",
+					"${{a}}~\\unit{h}~{{b}}~\\unit{min} + {{c}}~\\unit{min} = \\textcolor{{{color:primary.0}}}{{{eval:a+1}}~\\unit{h}~{{eval:b+c-60}}~\\unit{min}}$."
+				]
+			},
+			"hint": "Peut-on garder plus de $60~\\unit{min}$ dans un résultat ?"
+		},
+		{
+			"statement": "$1~\\unit{h}~45~\\unit{min} + 1~\\unit{h}~45~\\unit{min} = 3~\\unit{h}~30~\\unit{min}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1 + 1 = 2~\\unit{h}$ et $45 + 45 = 90~\\unit{min}$, soit $1~\\unit{h}~30~\\unit{min}$.",
+					"En tout : $2~\\unit{h} + 1~\\unit{h}~30~\\unit{min} = 3~\\unit{h}~30~\\unit{min}$."
+				]
+			},
+			"hint": "Ajoute les minutes : en as-tu plus de $60$ ?"
+		},
+		{
+			"statement": "$3~\\unit{h} - 1~\\unit{h}~20~\\unit{min} = 1~\\unit{h}~40~\\unit{min}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On échange $1~\\unit{h}$ contre $60~\\unit{min}$ : $3~\\unit{h} = 2~\\unit{h}~60~\\unit{min}$.",
+					"$2~\\unit{h}~60~\\unit{min} - 1~\\unit{h}~20~\\unit{min} = 1~\\unit{h}~40~\\unit{min}$."
+				]
+			},
+			"hint": "Écris $3~\\unit{h}$ avec des minutes pour pouvoir retirer $20~\\unit{min}$."
+		},
+		{
+			"statement": "${{a}}~\\unit{h}~{{b}}~\\unit{min} - {{c}}~\\unit{h}~{{d}}~\\unit{min} = {{eval:a-c-1}}~\\unit{h}~{{eval:b+100-d}}~\\unit{min}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "b",
+					"expression": "5..25"
+				},
+				{
+					"name": "c",
+					"expression": "1..2"
+				},
+				{
+					"name": "d",
+					"expression": "30..55"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}En échangeant $1~\\unit{h}$, on obtient $60~\\unit{min}$, pas $100$ : ${{a}}~\\unit{h}~{{b}}~\\unit{min} = {{eval:a-1}}~\\unit{h}~{{eval:b+60}}~\\unit{min}$.",
+					"${{a}}~\\unit{h}~{{b}}~\\unit{min} - {{c}}~\\unit{h}~{{d}}~\\unit{min} = \\textcolor{{{color:primary.0}}}{{{eval:a-c-1}}~\\unit{h}~{{eval:b+60-d}}~\\unit{min}}$."
+				]
+			},
+			"hint": "Une heure échangée donne combien de minutes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "50",
+				"c": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "50",
+				"c": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "10",
+				"c": "1",
+				"d": "30"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "10",
+				"c": "1",
+				"d": "30"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,225 @@
+{
+	"id": "7a1bce0f-7db4-4e93-a1ea-2bed457995d3",
+	"title": "Ajouter des durées (2)",
+	"description": "en HMS (2)",
+	"grades": ["6"],
+	"level": 3,
+	"delay": 20,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:(c*10)+(d*10)>=60|{{eval:(a+b)}}|{{eval:(a+b)+1}}}}",
+							"message": "{{if:(c*10)+(d*10)>=60|Plus de $60$ min : n'oublie pas l'heure de retenue.|Les minutes ne dépassent pas $60$ : il n'y a pas d'heure de retenue.}}",
+							"label": "Plus de 60 min"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:(c*10)+(d*10)>=60|{{eval:(c*10)+(d*10)}}|{{if:(c*10)>(d*10)|{{eval:(c*10)-(d*10)}}|{{eval:(d*10)-(c*10)}}}}}}",
+							"message": "{{if:(c*10)+(d*10)>=60|Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.|{{if:(c*10)>(d*10)|Tu as soustrait les minutes : on ajoute les deux durées.|Tu as soustrait les minutes : on ajoute les deux durées.}}}}",
+							"label": "Plus de 60 min"
+						},
+						{
+							"answer": "{{if:(c*10)+(d*10)>=100|{{eval:(c*10)+(d*10)-100}}|{{if:(c*10)+(d*10)>=60|{{eval:(c*10)+(d*10)}}|{{if:(c*10)>(d*10)|{{eval:(c*10)-(d*10)}}|{{eval:(d*10)-(c*10)}}}}}}}}",
+							"message": "{{if:(c*10)+(d*10)>=100|Une heure fait $60$ min, pas $100$.|{{if:(c*10)+(d*10)>=60|Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.|{{if:(c*10)>(d*10)|Tu as soustrait les minutes : on ajoute les deux durées.|Tu as soustrait les minutes : on ajoute les deux durées.}}}}}}",
+							"label": "Une heure fait 60 min, pas 100"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n${{a}}~\\unit{h}~{{eval:c*10}}~\\unit{min} + {{b}}~\\unit{h}~{{eval:d*10}}~\\unit{min} = ?~\\unit{h}~?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..5!{{eval:6-c}}"
+				},
+				{
+					"name": "q",
+					"expression": "eval:a+b+floor(((c*10)+(d*10))/60)"
+				},
+				{
+					"name": "r",
+					"expression": "eval:(c*10)+(d*10)-60*floor(((c*10)+(d*10))/60)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:c+d>=6|$$\\begin{align}{{a}}~\\unit{h}~{{eval:c*10}}~\\unit{min} + {{b}}~\\unit{h}~{{eval:d*10}}~\\unit{min} &= {{a}}~\\unit{h} + {{b}}~\\unit{h} + {{eval:c*10}}~\\unit{min} + {{eval:d*10}}~\\unit{min}\\\\ &= {{eval:a+b}}~\\unit{h} + 60~\\unit{min} + {{r}}~\\unit{min}\\\\ &= {{eval:a+b}}~\\unit{h} + 1~\\unit{h} + {{r}}~\\unit{min}\\\\ &= {{q}}~\\unit{h}~{{r}}~\\unit{min}\\end{align}$$|${{a}}~\\unit{h}~{{eval:c*10}}~\\unit{min} + {{b}}~\\unit{h}~{{eval:d*10}}~\\unit{min} = {{q}}~\\unit{h}~{{r}}~\\unit{min}$}}"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["8", "30"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5",
+				"d": "4"
+			},
+			"description": "3 h 50 min + 4 h 40 min = 8 h 30 min",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "90"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5",
+				"d": "4"
+			},
+			"description": "90 min non convertis",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "30"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "5",
+				"d": "4"
+			},
+			"description": "retenue oubliée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5", "40"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "1",
+				"c": "1",
+				"d": "3"
+			},
+			"description": "sans retenue : 5 h 40 min",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Les minutes ne dépassent pas $60$ : il n'y a pas d'heure de retenue.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "1",
+				"d": "1"
+			},
+			"answers": ["3", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les minutes ne dépassent pas $60$ : il n'y a pas d'heure de retenue."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as soustrait les minutes : on ajoute les deux durées.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "1",
+				"d": "1"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les minutes : on ajoute les deux durées."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as soustrait les minutes : on ajoute les deux durées.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["2", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait les minutes : on ajoute les deux durées."
+			}
+		},
+		{
+			"description": "Erreur prévue : Plus de $60$ min : n'oublie pas l'heure de retenue.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["2", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $60$ min : n'oublie pas l'heure de retenue."
+			}
+		},
+		{
+			"description": "Erreur prévue : Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["3", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une heure fait $60$ min, pas $100$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "1",
+				"c": "5",
+				"d": "5"
+			},
+			"answers": ["3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure fait $60$ min, pas $100$."
+			}
+		}
+	]
+}

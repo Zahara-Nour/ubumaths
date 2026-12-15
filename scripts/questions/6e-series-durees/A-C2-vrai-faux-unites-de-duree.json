@@ -1,0 +1,159 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > conversions",
+		"point": "6-156"
+	},
+	"title": "Vrai ou faux : les unités de durée",
+	"description": "Vrai ou faux : année bissextile, siècle, une heure ≠ 100 min, trois quarts d'heure",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une année compte toujours $365$ jours.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une année **bissextile** compte $366$ jours : elle revient tous les $4$ ans.",
+					"Les autres années comptent $365$ jours."
+				]
+			},
+			"hint": "Pense au 29 février."
+		},
+		{
+			"statement": "Un siècle dure $100$ ans.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1~\\text{siècle} = 100~\\text{ans}$, et $1~\\text{millénaire} = 1\\,000~\\text{ans}$."
+				]
+			},
+			"hint": "Le XXIe siècle a commencé en 2001."
+		},
+		{
+			"statement": "Une heure dure $100$ minutes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une heure dure $60$ minutes.",
+					"Les durées se comptent par $60$, pas par $100$ comme les nombres décimaux."
+				]
+			},
+			"hint": "Regarde le cadran d'une horloge : combien de graduations pour un tour ?"
+		},
+		{
+			"statement": "Trois quarts d'heure, c'est $45$ minutes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un quart d'heure, c'est $60 \\div 4 = 15~\\unit{min}$.",
+					"Trois quarts d'heure : $3 \\times 15 = 45~\\unit{min}$."
+				]
+			},
+			"hint": "Partage une heure en quatre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

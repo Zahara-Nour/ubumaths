@@ -1,0 +1,96 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > conversions",
+		"point": "6-159"
+	},
+	"title": "Méthode : convertir des minutes en heures et minutes",
+	"description": "Choix de la démarche : n min → h et min par la division euclidienne par 60 (pièges : ÷ 100, chiffres après la virgule, 60 retiré une seule fois)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire ${{n}}~\\unit{min}$ en heures et minutes, que fait-on ?\n\n```choix\n- On cherche combien de fois $60$ dans ${{n}}$ : le quotient donne les heures, le reste les minutes.\n- On divise ${{n}}$ par $100$ : les centaines donnent les heures, le reste les minutes.\n- On calcule ${{n}} \\div 60$ et on lit les chiffres après la virgule comme des minutes.\n- On retire $60$ une fois : $1~\\unit{h}$ et ${{eval:n-60}}~\\unit{min}$.\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..4"
+				},
+				{
+					"name": "r",
+					"expression": "5..55"
+				},
+				{
+					"name": "n",
+					"expression": "eval:60*q+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une heure, c'est $60~\\unit{min}$ : on fait la division euclidienne de ${{n}}$ par $60$.",
+					"${{n}} = \\textcolor{{{color:primary.0}}}{{{q}}} \\times 60 + {{r}}$, donc ${{n}}~\\unit{min} = {{q}}~\\unit{h}~{{r}}~\\unit{min}$.",
+					"Retirer $60$ une seule fois laisse plus de $60~\\unit{min}$ : il reste des heures entières dedans."
+				]
+			},
+			"hint": "Combien d'heures entières tiennent dans ces minutes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "division euclidienne par 60",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"r": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 100",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"r": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : chiffres après la virgule",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"r": "25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 60 retiré une fois",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"r": "25"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

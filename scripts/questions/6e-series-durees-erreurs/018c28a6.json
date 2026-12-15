@@ -1,0 +1,116 @@
+{
+	"id": "018c28a6-a7a5-4a18-81ab-127ec6ee8083",
+	"title": "Convertir des durées",
+	"description": "minutes en heures",
+	"grades": ["6"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:60*a/100;d}}",
+							"message": "Pour passer des minutes aux heures, on divise par $60$, pas par $100$.",
+							"label": "Pour passer des minutes aux heures, on divise par 60,…"
+						},
+						{
+							"answer": "{{eval:60*a}}",
+							"message": "Tu as recopié le nombre de minutes : cherche combien d'heures il contient.",
+							"label": "Tu as recopié le nombre de minutes"
+						},
+						{
+							"answer": "{{eval:3600*a}}",
+							"message": "Tu as multiplié : on passe à une unité plus grande, le nombre doit devenir plus petit. Divise par $60$.",
+							"label": "Tu as multiplié"
+						}
+					]
+				}
+			],
+			"statement": "Convertis.\n\n${{eval:a*60}}~\\unit{min} = ?~\\unit{h}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..10"
+				}
+			],
+			"correction": {
+				"steps": ["${{eval:a*60}}~\\unit{min} = {{a}} \\times 60~\\unit{min} = {{a}}~\\unit{h}$"]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8"
+			},
+			"description": "bonne conversion",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4{,}8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8"
+			},
+			"description": "division par 100",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "10"
+			},
+			"description": "borne 10 h",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Pour passer des minutes aux heures, on divise par $60$, pas par $100$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour passer des minutes aux heures, on divise par $60$, pas par $100$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as recopié le nombre de minutes : cherche combien d'heures il contient.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre de minutes : cherche combien d'heures il contient."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié : on passe à une unité plus grande, le nombre doit devenir plus petit. Divise par $60$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["3600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : on passe à une unité plus grande, le nombre doit devenir plus petit. Divise par $60$."
+			}
+		}
+	]
+}

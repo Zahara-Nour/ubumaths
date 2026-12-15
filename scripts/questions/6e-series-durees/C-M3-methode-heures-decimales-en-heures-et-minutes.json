@@ -1,0 +1,91 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > conversions",
+		"point": "6-159"
+	},
+	"title": "Méthode : convertir des heures décimales en heures et minutes",
+	"description": "Choix de la démarche : a,d h → a h et 0,d × 60 min (pièges : chiffres recopiés, × 100)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire ${{a}}{,}{{d}}~\\unit{h}$ en heures et minutes, que fait-on ?\n\n```choix\n- On garde ${{a}}~\\unit{h}$, puis on calcule $0{,}{{d}} \\times 60$ pour les minutes.\n- On écrit ${{a}}~\\unit{h}~{{d}}~\\unit{min}$.\n- On écrit ${{a}}~\\unit{h}~{{d}}0~\\unit{min}$.\n- On garde ${{a}}~\\unit{h}$, puis on calcule $0{,}{{d}} \\times 100$ pour les minutes.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les chiffres après la virgule ne sont pas des minutes : $0{,}{{d}}~\\unit{h}$, c'est $0{,}{{d}}$ fois une heure, donc $0{,}{{d}} \\times 60~\\unit{min}$.",
+					"${{a}}{,}{{d}}~\\unit{h} = {{a}}~\\unit{h}~\\textcolor{{{color:primary.0}}}{{{eval:6*d}}}~\\unit{min}$."
+				]
+			},
+			"hint": "Une heure, c'est $60~\\unit{min}$ : que vaut $0{,}{{d}}$ heure ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "partie décimale × 60",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : chiffre recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : chiffre × 10",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : partie décimale × 100",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

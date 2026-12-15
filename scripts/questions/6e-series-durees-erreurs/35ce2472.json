@@ -1,0 +1,192 @@
+{
+	"id": "35ce2472-0efc-4119-9b61-0c25985411d8",
+	"title": "Convertir des durées",
+	"description": "heures en minutes, heures décimales",
+	"grades": ["6"],
+	"level": 10,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*60+k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k==6|{{eval:60*a+10}}|{{if:k==30|{{eval:60*a+50}}|{{eval:60*a+25}}}}}}",
+							"message": "{{if:k==6|Les chiffres après la virgule ne sont pas des minutes : multiplie la partie décimale par $60$.|{{if:k==30|Les chiffres après la virgule ne sont pas des minutes : multiplie la partie décimale par $60$.|Les chiffres après la virgule ne sont pas des minutes : multiplie la partie décimale par $60$.}}}}",
+							"label": "Les chiffres après la virgule ne sont pas des minutes"
+						},
+						{
+							"answer": "{{if:k==6|{{eval:100*a+10}}|{{if:k==30|{{eval:100*a+50}}|{{eval:100*a+25}}}}}}",
+							"message": "{{if:k==6|Une heure fait $60$ min, pas $100$ : multiplie la partie décimale par $60$.|{{if:k==30|Une heure fait $60$ min, pas $100$ : multiplie la partie décimale par $60$.|Une heure fait $60$ min, pas $100$ : multiplie la partie décimale par $60$.}}}}",
+							"label": "Une heure fait 60 min, pas 100"
+						},
+						{
+							"answer": "{{eval:60*a}}",
+							"message": "Tu as oublié la partie décimale : elle fait aussi des minutes.",
+							"label": "Tu as oublié la partie décimale"
+						}
+					]
+				}
+			],
+			"statement": "Convertis en minutes.\n\n${{eval:a+k/60;d}}~\\unit{h} = ?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "k",
+					"expression": "6|30|15"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a+k/60;d}}~\\unit{h} = {{a}}~\\unit{h} + {{eval:k/60;d}}~\\unit{h} = {{a}} \\times 60~\\unit{min} + {{eval:k/60;d}} \\times 60~\\unit{min} = {{eval:a*60}}~\\unit{min} + {{k}}~\\unit{min} = {{eval:a*60+k}}~\\unit{min}$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["135"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"k": "15"
+			},
+			"description": "2,25 h = 135 min",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["145"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"k": "15"
+			},
+			"description": "2,25 h lu 2 h 25 min = 145 min",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["225"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"k": "15"
+			},
+			"description": "×100 au lieu de ×60",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["306"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"k": "6"
+			},
+			"description": "5,1 h = 306 min",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Les chiffres après la virgule ne sont pas des minutes : multiplie la partie décimale par $60$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "6"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les chiffres après la virgule ne sont pas des minutes : multiplie la partie décimale par $60$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une heure fait $60$ min, pas $100$ : multiplie la partie décimale par $60$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "6"
+			},
+			"answers": ["110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure fait $60$ min, pas $100$ : multiplie la partie décimale par $60$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as oublié la partie décimale : elle fait aussi des minutes.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "6"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la partie décimale : elle fait aussi des minutes."
+			}
+		},
+		{
+			"description": "Erreur prévue : Les chiffres après la virgule ne sont pas des minutes : multiplie la partie décimale par $60$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "30"
+			},
+			"answers": ["110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les chiffres après la virgule ne sont pas des minutes : multiplie la partie décimale par $60$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une heure fait $60$ min, pas $100$ : multiplie la partie décimale par $60$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "30"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure fait $60$ min, pas $100$ : multiplie la partie décimale par $60$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Les chiffres après la virgule ne sont pas des minutes : multiplie la partie décimale par $60$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "15"
+			},
+			"answers": ["85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les chiffres après la virgule ne sont pas des minutes : multiplie la partie décimale par $60$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Une heure fait $60$ min, pas $100$ : multiplie la partie décimale par $60$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "15"
+			},
+			"answers": ["125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure fait $60$ min, pas $100$ : multiplie la partie décimale par $60$."
+			}
+		}
+	]
+}
