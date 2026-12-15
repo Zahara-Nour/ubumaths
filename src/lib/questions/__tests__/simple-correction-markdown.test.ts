@@ -149,9 +149,9 @@ describe('décor des lignes', () => {
 		);
 	});
 
-	it('juste : toute l’égalité encadrée en vert', () => {
+	it('juste : seule la réponse est verte et encadrée', () => {
 		expect(comparisonMarkdown('3+5', '=', answer('correct', '8'))).toBe(
-			'$\\textcolor{var(--expected-correct)}{\\class{cadre-mesure}{\\hspace{6px}3+5 = 8\\hspace{6px}}}$'
+			'$3+5 = \\textcolor{var(--expected-correct)}{\\class{cadre-mesure}{\\hspace{6px}8\\hspace{6px}}}$'
 		);
 	});
 

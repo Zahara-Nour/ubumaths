@@ -158,18 +158,9 @@
 <style>
 	/* Couleurs du résultat attendu (mêmes valeurs que `SimpleCorrectionView`) */
 	.choice-list {
-		--choice-correct: var(
-			--expected-correct,
-			light-dark(var(--color-green-700, #15803d), var(--color-green-400, #4ade80))
-		);
-		--choice-incorrect: var(
-			--expected-incorrect,
-			light-dark(var(--color-red-700, #b91c1c), var(--color-red-400, #f87171))
-		);
-		--choice-unoptimal: var(
-			--expected-unoptimal,
-			light-dark(var(--color-amber-700, #b45309), var(--color-amber-400, #fbbf24))
-		);
+		--choice-correct: var(--expected-correct, var(--color-answer-correct));
+		--choice-incorrect: var(--expected-incorrect, var(--color-answer-incorrect));
+		--choice-unoptimal: var(--expected-unoptimal, var(--color-answer-unoptimal));
 		list-style: none;
 		padding: 0;
 		margin: 0.5rem 0;

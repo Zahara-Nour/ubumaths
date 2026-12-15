@@ -695,9 +695,12 @@
 									<div class="correct-answer">
 										{#if simpleCorrection && simpleCorrection.lines.length > 0}
 											<!-- Correction simple : la réponse de l'élève face à la bonne (3a) -->
+											<!-- Statut déjà en haut de la carte : pas répété sur la ligne -->
 											<SimpleCorrectionView
 												result={simpleCorrection}
 												class={expectedSizeClasses[size]}
+												showStatus={!globalVerdict}
+												centered
 											/>
 										{:else if expectedResult && expectedResult.items.length > 0}
 											<!-- Résultat attendu : les réponses seules (3b) -->
@@ -849,15 +852,15 @@
 	}
 
 	.verdict-correct {
-		color: light-dark(var(--color-green-700, #15803d), var(--color-green-400, #4ade80));
+		color: var(--color-answer-correct);
 	}
 
 	.verdict-half {
-		color: light-dark(var(--color-amber-700, #b45309), var(--color-amber-400, #fbbf24));
+		color: var(--color-answer-unoptimal);
 	}
 
 	.verdict-incorrect {
-		color: light-dark(var(--color-red-700, #b91c1c), var(--color-red-400, #f87171));
+		color: var(--color-answer-incorrect);
 	}
 
 	.statement-section,

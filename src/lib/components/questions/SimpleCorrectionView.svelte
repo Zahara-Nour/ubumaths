@@ -51,9 +51,16 @@
 	interface Props {
 		result: SimpleCorrection;
 		class?: string;
+		/**
+		 * Statut en toutes lettres sur chaque ligne. `false` quand le statut global est
+		 * déjà écrit au-dessus (verso de `FlashCard`) : jamais « Juste » deux fois.
+		 */
+		showStatus?: boolean;
+		/** Lignes centrées (verso de la carte) */
+		centered?: boolean;
 	}
 
-	let { result, class: className = '' }: Props = $props();
+	let { result, class: className = '', showStatus = true, centered = false }: Props = $props();
 
 	const hasComparison = $derived(result.lines.some((l) => l.kind === 'comparison'));
 	// R1 faux / forme : la solution rejoint la comparaison dans UN bloc aligné
@@ -81,7 +88,7 @@
 </script>
 
 {#snippet statusTag(status: ExpectedStatus)}
-	{#if EXPECTED_STATUS_LABEL[status]}
+	{#if showStatus && EXPECTED_STATUS_LABEL[status]}
 		<span class="status-tag {toneClass(status)}" data-status-label>
 			{#if status === 'correct' || status === 'solution'}
 				<Check class="h-3.5 w-3.5" aria-hidden="true" />
@@ -95,7 +102,7 @@
 	{/if}
 {/snippet}
 
-<div class="simple-correction space-y-3 {className}" data-testid="simple-correction">
+<div class="simple-correction space-y-3 {className}" class:centered data-testid="simple-correction">
 	{#each result.lines as line, i (i)}
 		{#if line.kind === 'comparison'}
 			<div class="line-row" data-kind="comparison" data-status={line.answer.status}>
@@ -142,7 +149,9 @@
 					<span class="line-label">Ta réponse :</span>
 					<InlineMarkdown content={yourAnswerMarkdown(line.fills)} />
 				</p>
-				<p class="text-xs text-muted-foreground" data-fill-statuses>{fillStatuses(line.fills)}</p>
+				{#if showStatus || line.fills.length > 1}
+					<p class="text-xs text-muted-foreground" data-fill-statuses>{fillStatuses(line.fills)}</p>
+				{/if}
 			</div>
 		{:else if line.kind === 'remark'}
 			<p class="remark" data-kind="remark">
@@ -221,18 +230,11 @@
 </div>
 
 <style>
-	/* Couleurs du résultat attendu, à partir des tokens (docs/pratiques/css-color-tokens.md) :
-	   teintes foncées en clair, claires en sombre, pour un contraste suffisant */
+	/* Couleurs du résultat attendu : palette de TinyMath (`--color-answer-*`, app.css) */
 	.simple-correction {
-		--expected-correct: light-dark(
-			var(--color-green-700, #15803d),
-			var(--color-green-400, #4ade80)
-		);
-		--expected-incorrect: light-dark(var(--color-red-700, #b91c1c), var(--color-red-400, #f87171));
-		--expected-unoptimal: light-dark(
-			var(--color-amber-700, #b45309),
-			var(--color-amber-400, #fbbf24)
-		);
+		--expected-correct: var(--color-answer-correct);
+		--expected-incorrect: var(--color-answer-incorrect);
+		--expected-unoptimal: var(--color-answer-unoptimal);
 		--expected-empty: var(--color-muted-foreground);
 	}
 
@@ -243,6 +245,17 @@
 		gap: 0.25rem 0.5rem;
 	}
 
+	.centered {
+		text-align: center;
+	}
+	.centered .line-row {
+		justify-content: center;
+	}
+	/* Centrée, la réponse n'a pas de filet à gauche (il flotterait loin du texte) */
+	.centered .your-answer {
+		border-left: none;
+		padding-left: 0;
+	}
 	.aligned-block {
 		min-width: 0;
 		max-width: 100%;
