@@ -1,0 +1,1029 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Mesurer une aire, mesurer une variation : le calcul intégral",
+		"id": "4ecf0a50-e202-435a-8f9a-262997142fb0"
+	},
+	"grade": "T_SPE",
+	"niveauxAcceptes": ["T_COMP"],
+	"niveauxPreparation": ["5", "1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "3ea21f65-685d-4dea-9e4c-3d2a32b0ee18",
+			"title": "Term Spé · L'intégrale, une aire · Cours",
+			"series_type": "course",
+			"notion": "aire algébrique",
+			"notion_node_id": "67c9888e-f15c-4bb8-81c6-28d6ff624089",
+			"group_name": "L'intégrale, une aire",
+			"part_name": "Intégrale et aire",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : l'intégrale, une aire (carte)",
+					"templateId": "54b8bd27-7c13-433a-91c1-eb565cb06957",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : intégrale et aire (choix)",
+					"templateId": "2378be0c-a9ff-4f53-9c35-bf13a873d7e7",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cd29ef1e-9b3e-4a7e-a25c-eb26104a0b9c",
+			"title": "Term Spé · L'intégrale, une aire · Applications",
+			"series_type": "applications",
+			"notion": "aire algébrique",
+			"notion_node_id": "67c9888e-f15c-4bb8-81c6-28d6ff624089",
+			"group_name": "L'intégrale, une aire",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Intégrale d'une fonction positive : aire d'une figure simple",
+					"templateId": "6ed907d7-03b3-43b2-b737-37bf7c633f16",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Intégrale d'une fonction de signe quelconque : aire algébrique",
+					"templateId": "a32e6d38-6472-41fe-8499-cb4a85a9b718",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0fd88d25-b791-4674-9659-752539fc3614",
+			"title": "Term Spé · Estimer et encadrer une intégrale · Méthodes",
+			"series_type": "methods",
+			"notion": "Intégration",
+			"notion_node_id": "e27a4755-c362-4e46-b5e1-3ee2581dabe3",
+			"group_name": "Estimer et encadrer une intégrale",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : une intégrale, valeur exacte ou estimation ?",
+					"templateId": "caa5cd6f-958e-45fc-a009-c8bd123f845e",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e4dccb62-a685-40ad-84cb-a46fc52bcb98",
+			"title": "Term Spé · Estimer et encadrer une intégrale · Applications",
+			"series_type": "applications",
+			"notion": "Intégration",
+			"notion_node_id": "e27a4755-c362-4e46-b5e1-3ee2581dabe3",
+			"group_name": "Estimer et encadrer une intégrale",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Estimer graphiquement une intégrale",
+					"templateId": "affbbde3-d883-401a-a190-6145bfac350f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer une intégrale",
+					"templateId": "dd0ee69a-2203-47a3-b2b8-af70a77281d3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d4d08c96-bcd3-4bd5-8f86-1c3a8a391db8",
+			"title": "Term Spé · Méthode des rectangles · Cours",
+			"series_type": "course",
+			"notion": "méthode des rectangles",
+			"notion_node_id": "1df44081-d11c-4dbb-9a4a-03c4c3f8cf8c",
+			"group_name": "Méthode des rectangles",
+			"part_name": "Intégrale et aire",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la méthode des rectangles (carte)",
+					"templateId": "272e09a9-37c5-4ea9-a926-9b38d704095b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0d7fd68f-b634-4069-8774-9f5b5aa5344c",
+			"title": "Term Spé · Méthode des rectangles · Applications",
+			"series_type": "applications",
+			"notion": "méthode des rectangles",
+			"notion_node_id": "1df44081-d11c-4dbb-9a4a-03c4c3f8cf8c",
+			"group_name": "Méthode des rectangles",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode des rectangles : calculer la somme pour n petit",
+					"templateId": "822d0318-0c4d-4e60-9c4d-1082302e09f3",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2d2ae7c4-014a-4389-9104-893e839d2d88",
+			"title": "Term Spé · Méthode des rectangles · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "méthode des rectangles",
+			"notion_node_id": "1df44081-d11c-4dbb-9a4a-03c4c3f8cf8c",
+			"group_name": "Méthode des rectangles",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Programmer la méthode des rectangles en Python",
+					"templateId": "894e6a02-62a0-46b1-b93e-0dfa4684b902",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode des trapèzes en Python",
+					"templateId": "4625cdec-00da-44bf-86ca-f73bc18ef073",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer la méthode des trapèzes en Python",
+					"templateId": "6d82f15f-ba0a-4dae-a00b-e7a453dd4e13",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cb90d028-d77e-4c6a-a1c5-cd09fb05054c",
+			"title": "Term Spé · Méthode des milieux · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "méthode des rectangles",
+			"notion_node_id": "1df44081-d11c-4dbb-9a4a-03c4c3f8cf8c",
+			"group_name": "Méthode des milieux",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode des milieux en Python",
+					"templateId": "c9cd3e4e-acdf-4696-bf88-6f958e786de5",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer la méthode des milieux en Python",
+					"templateId": "49aaf323-eee2-4387-855f-87578150ca29",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "160b5c76-87ba-420e-89f6-aec4f39c2993",
+			"title": "Term Spé · Méthode de Monte-Carlo · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "aire algébrique",
+			"notion_node_id": "67c9888e-f15c-4bb8-81c6-28d6ff624089",
+			"group_name": "Méthode de Monte-Carlo",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode de Monte-Carlo pour une intégrale en Python",
+					"templateId": "4cf87b77-b2f9-4681-b98c-f7a7448a277a",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer la méthode de Monte-Carlo pour une intégrale en Python",
+					"templateId": "dc5ae580-3cc3-4565-a52d-110e429c73ca",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c7dbff80-e954-4aa4-916d-d6dacbdd2832",
+			"title": "Term Spé · Algorithme de Brouncker · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "méthode des rectangles",
+			"notion_node_id": "1df44081-d11c-4dbb-9a4a-03c4c3f8cf8c",
+			"group_name": "Algorithme de Brouncker",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Algorithme de Brouncker pour ln 2 en Python",
+					"templateId": "baf6dc34-8ffb-4e8f-bac7-a59775d18e0d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer l'algorithme de Brouncker pour ln 2 en Python",
+					"templateId": "4f95bcc7-0fad-43af-9808-815a4b33b7f7",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1301622e-389e-431c-ad4c-8a2b50239991",
+			"title": "Term Spé · Intégrale et aire · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "méthode des rectangles",
+			"notion_node_id": "1df44081-d11c-4dbb-9a4a-03c4c3f8cf8c",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Intégrale et aire",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Approcher une aire par deux suites adjacentes",
+					"templateId": "22f0fe4b-59dd-4750-ac1b-78417647246b",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f2ea5a61-06d8-4d84-8596-2496a5a4af6e",
+			"title": "Term Spé · Intégrale et aire · Bilan",
+			"series_type": "review",
+			"notion": "Intégration",
+			"notion_node_id": "e27a4755-c362-4e46-b5e1-3ee2581dabe3",
+			"group_name": null,
+			"part_name": "Intégrale et aire",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : intégrale et aire (choix)",
+					"templateId": "2378be0c-a9ff-4f53-9c35-bf13a873d7e7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Intégrale d'une fonction positive : aire d'une figure simple",
+					"templateId": "6ed907d7-03b3-43b2-b737-37bf7c633f16",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Intégrale d'une fonction de signe quelconque : aire algébrique",
+					"templateId": "a32e6d38-6472-41fe-8499-cb4a85a9b718",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : une intégrale, valeur exacte ou estimation ?",
+					"templateId": "caa5cd6f-958e-45fc-a009-c8bd123f845e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Estimer graphiquement une intégrale",
+					"templateId": "affbbde3-d883-401a-a190-6145bfac350f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer une intégrale",
+					"templateId": "dd0ee69a-2203-47a3-b2b8-af70a77281d3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode des rectangles : calculer la somme pour n petit",
+					"templateId": "822d0318-0c4d-4e60-9c4d-1082302e09f3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3e4b95d6-cbb7-456e-a21a-b2dfd094bdea",
+			"title": "Term Spé · Fonction intégrale · Cours",
+			"series_type": "course",
+			"notion": "dérivée d'une fonction intégrale",
+			"notion_node_id": "05c3048e-6cbc-4110-845f-ade63096906e",
+			"group_name": "Fonction intégrale",
+			"part_name": "Intégrale et primitives",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la fonction intégrale (carte)",
+					"templateId": "6153f201-5f09-41ac-b125-338793099582",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction intégrale (choix)",
+					"templateId": "a497be81-5073-45d7-8342-44405c64eb21",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Existence de primitives d'une fonction continue",
+					"templateId": "31defbfe-6b65-4b30-9c42-f60eab110f23",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9d321462-c3b4-4cc9-b32a-7440a9b96b98",
+			"title": "Term Spé · Fonction intégrale · Applications",
+			"series_type": "applications",
+			"notion": "dérivée d'une fonction intégrale",
+			"notion_node_id": "05c3048e-6cbc-4110-845f-ade63096906e",
+			"group_name": "Fonction intégrale",
+			"part_name": "Intégrale et primitives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Dérivée de x ↦ ∫ₐˣ f(t) dt",
+					"templateId": "95ee8348-8d34-4cf4-a798-544ee0622aa7",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Fonction x ↦ ∫ₐˣ f(t) dt : sens de variation et valeur en a",
+					"templateId": "5e702745-c4ba-4d75-9188-902ac7373531",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1f79cbb7-244c-4366-8678-9cd02ccebb40",
+			"title": "Term Spé · Fonction intégrale · Démonstrations",
+			"series_type": "proofs",
+			"notion": "dérivée d'une fonction intégrale",
+			"notion_node_id": "05c3048e-6cbc-4110-845f-ade63096906e",
+			"group_name": "Fonction intégrale",
+			"part_name": "Intégrale et primitives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer que la fonction intégrale d'une fonction positive croissante est une primitive",
+					"templateId": "0b85dc50-b2e6-4343-a81b-98b27752743f",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7c9918ca-54ca-451f-887c-fcf3e7a0dd39",
+			"title": "Term Spé · Calculer avec une primitive · Cours",
+			"series_type": "course",
+			"notion": "par une primitive",
+			"notion_node_id": "607fd944-ac11-49d9-9625-0ad246b63a54",
+			"group_name": "Calculer avec une primitive",
+			"part_name": "Intégrale et primitives",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "∫ = F(b) − F(a) avec une primitive donnée",
+					"templateId": "cbf68747-4c79-4ba0-8ee9-8c0ac6b6acb5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 4]
+				},
+				{
+					"modele": "Cours : calculer une intégrale avec une primitive (carte)",
+					"templateId": "a5965651-580e-4e6a-b028-0ba03889c314",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "218e763f-e879-477b-a85b-ea8bf149d355",
+			"title": "Term Spé · Calculer avec une primitive · Applications",
+			"series_type": "applications",
+			"notion": "par une primitive",
+			"notion_node_id": "607fd944-ac11-49d9-9625-0ad246b63a54",
+			"group_name": "Calculer avec une primitive",
+			"part_name": "Intégrale et primitives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "∫ = F(b) − F(a) avec une primitive donnée",
+					"templateId": "cbf68747-4c79-4ba0-8ee9-8c0ac6b6acb5",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Calculer une intégrale à l'aide d'une primitive",
+					"templateId": "b52c53d8-df28-48a3-b494-56fb1cd72009",
+					"quantity": 7,
+					"delay": 0
+				},
+				{
+					"modele": "Intégrale de cos et de sin",
+					"templateId": "1093da29-4e73-4403-be21-4b25e9eb4b37",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "37cc2cfb-2739-48f6-b84b-086c065896b2",
+			"title": "Term Spé · Propriétés de l'intégrale · Cours",
+			"series_type": "course",
+			"notion": "Calcul d'intégrales",
+			"notion_node_id": "83a394d1-ba60-4dcc-82b5-642908b88925",
+			"group_name": "Propriétés de l'intégrale",
+			"part_name": "Intégrale et primitives",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la relation de Chasles pour les intégrales (carte)",
+					"templateId": "34e6278f-4a07-4852-a639-18d6bc2fc89f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Positivité et intégration des inégalités",
+					"templateId": "74da1cd6-9220-4170-8419-5274fb8b4348",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : linéarité et positivité de l'intégrale (carte)",
+					"templateId": "f185736c-47cc-4735-a5df-49eceb9589bc",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "19abb357-e5d1-4f7a-8475-f1ca899bc1bb",
+			"title": "Term Spé · Propriétés de l'intégrale · Applications",
+			"series_type": "applications",
+			"notion": "Calcul d'intégrales",
+			"notion_node_id": "83a394d1-ba60-4dcc-82b5-642908b88925",
+			"group_name": "Propriétés de l'intégrale",
+			"part_name": "Intégrale et primitives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Linéarité de l'intégrale",
+					"templateId": "e68152f7-f990-4788-ae8f-0e49ec6e2778",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Relation de Chasles pour les intégrales",
+					"templateId": "3b396d9c-5e35-42dd-8c21-f63323418f37",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Majorer une intégrale par une autre fonction",
+					"templateId": "fafe2d94-06f5-43b4-b720-611708835b2b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "82b9c7df-6168-4cbc-8c92-7e05a2d6f670",
+			"title": "Term Spé · Intégrale et primitives · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "positivité et inégalités",
+			"notion_node_id": "0cc8d703-c7f8-42e9-970e-1d4af24901d1",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Intégrale et primitives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Encadrer Hₙ par des intégrales",
+					"templateId": "a4fab858-4011-4fda-9dec-5a3550ffa589",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c4c587de-9560-40fd-bfb0-af6c46d9b8ff",
+			"title": "Term Spé · Intégrale et primitives · Bilan",
+			"series_type": "review",
+			"notion": "Intégration",
+			"notion_node_id": "e27a4755-c362-4e46-b5e1-3ee2581dabe3",
+			"group_name": null,
+			"part_name": "Intégrale et primitives",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : la fonction intégrale (choix)",
+					"templateId": "a497be81-5073-45d7-8342-44405c64eb21",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Existence de primitives d'une fonction continue",
+					"templateId": "31defbfe-6b65-4b30-9c42-f60eab110f23",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dérivée de x ↦ ∫ₐˣ f(t) dt",
+					"templateId": "95ee8348-8d34-4cf4-a798-544ee0622aa7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Fonction x ↦ ∫ₐˣ f(t) dt : sens de variation et valeur en a",
+					"templateId": "5e702745-c4ba-4d75-9188-902ac7373531",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "∫ = F(b) − F(a) avec une primitive donnée",
+					"templateId": "cbf68747-4c79-4ba0-8ee9-8c0ac6b6acb5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Calculer une intégrale à l'aide d'une primitive",
+					"templateId": "b52c53d8-df28-48a3-b494-56fb1cd72009",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Intégrale de cos et de sin",
+					"templateId": "1093da29-4e73-4403-be21-4b25e9eb4b37",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Positivité et intégration des inégalités",
+					"templateId": "74da1cd6-9220-4170-8419-5274fb8b4348",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Linéarité de l'intégrale",
+					"templateId": "e68152f7-f990-4788-ae8f-0e49ec6e2778",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Relation de Chasles pour les intégrales",
+					"templateId": "3b396d9c-5e35-42dd-8c21-f63323418f37",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Majorer une intégrale par une autre fonction",
+					"templateId": "fafe2d94-06f5-43b4-b720-611708835b2b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e2f4db82-8b78-4be2-9b28-e77d527db23a",
+			"title": "Term Spé · Intégration par parties · Cours",
+			"series_type": "course",
+			"notion": "intégration par parties",
+			"notion_node_id": "a6d00328-4702-40ed-afbc-839673b0ee60",
+			"group_name": "Intégration par parties",
+			"part_name": "Calcul intégral",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Formule d'intégration par parties",
+					"templateId": "b4554528-8ca6-4966-8850-f541fe91d505",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : l'intégration par parties (carte)",
+					"templateId": "e2a231de-a2ea-435f-b759-7b5f1c41e277",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0fd666a8-4805-461b-a82a-ed889ff703c2",
+			"title": "Term Spé · Intégration par parties · Méthodes",
+			"series_type": "methods",
+			"notion": "intégration par parties",
+			"notion_node_id": "a6d00328-4702-40ed-afbc-839673b0ee60",
+			"group_name": "Intégration par parties",
+			"part_name": "Calcul intégral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : intégration par parties, que poser ?",
+					"templateId": "1bd91c5b-06af-4dd4-a315-0788c844bb4b",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "552ed2f0-1e2a-409a-81a7-a2919111f2d5",
+			"title": "Term Spé · Intégration par parties · Applications",
+			"series_type": "applications",
+			"notion": "intégration par parties",
+			"notion_node_id": "a6d00328-4702-40ed-afbc-839673b0ee60",
+			"group_name": "Intégration par parties",
+			"part_name": "Calcul intégral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Intégration par parties",
+					"templateId": "fc2ea212-c23b-407a-b4b7-6f3a48b40ef5",
+					"quantity": 5,
+					"delay": 0,
+					"variations": [1, 2, 4, 5, 6]
+				}
+			]
+		},
+		{
+			"id": "fcce6cc7-6eae-46dd-8b37-674b965849b7",
+			"title": "Term Spé · Intégration par parties · Démonstrations",
+			"series_type": "proofs",
+			"notion": "intégration par parties",
+			"notion_node_id": "a6d00328-4702-40ed-afbc-839673b0ee60",
+			"group_name": "Intégration par parties",
+			"part_name": "Calcul intégral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer la formule d'intégration par parties",
+					"templateId": "6e4e779c-cbe0-4061-b6d1-ad7e2ae6ddc1",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "aac35e9b-8308-426c-875c-96f1e3e6a0c6",
+			"title": "Term Spé · Aire sous une courbe, entre deux courbes · Méthodes",
+			"series_type": "methods",
+			"notion": "Intégrale et aire",
+			"notion_node_id": "7edbe90f-eb83-4186-9014-8a8f2fbddd84",
+			"group_name": "Aire sous une courbe, entre deux courbes",
+			"part_name": "Calcul intégral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : une aire, quelle intégrale écrire ?",
+					"templateId": "2bab4895-561d-4f01-b90f-ae211708a3d7",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9d3373ec-9afe-472a-9f5a-37e3feda7265",
+			"title": "Term Spé · Aire sous une courbe, entre deux courbes · Applications",
+			"series_type": "applications",
+			"notion": "Intégrale et aire",
+			"notion_node_id": "7edbe90f-eb83-4186-9014-8a8f2fbddd84",
+			"group_name": "Aire sous une courbe, entre deux courbes",
+			"part_name": "Calcul intégral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer l'aire sous une courbe",
+					"templateId": "2c643669-9389-4ee0-b99a-16f91a7df3d0",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Aire entre deux courbes",
+					"templateId": "164edf6b-d68c-4a19-8f81-1a0d596496a4",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "55e0f1d8-c1fe-4dc4-97b4-6a70e9b374fa",
+			"title": "Term Spé · Suites d'intégrales · Méthodes",
+			"series_type": "methods",
+			"notion": "suites d'intégrales",
+			"notion_node_id": "c1701651-2bf4-42d7-9122-45597fe46fcc",
+			"group_name": "Suites d'intégrales",
+			"part_name": "Calcul intégral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : étudier une suite d'intégrales",
+					"templateId": "cdfcedb6-bd40-4764-b799-cd5103822460",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "48469e36-92a2-4a95-a564-191d45c28b9d",
+			"title": "Term Spé · Suites d'intégrales · Applications",
+			"series_type": "applications",
+			"notion": "suites d'intégrales",
+			"notion_node_id": "c1701651-2bf4-42d7-9122-45597fe46fcc",
+			"group_name": "Suites d'intégrales",
+			"part_name": "Calcul intégral",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Suite d'intégrales",
+					"templateId": "6035aa61-12d4-4a6e-82b1-9455d46fae82",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "acaf105d-85e2-4f1b-82cf-5b64f60bf6cd",
+			"title": "Term Spé · Calcul intégral · Bilan",
+			"series_type": "review",
+			"notion": "Intégration",
+			"notion_node_id": "e27a4755-c362-4e46-b5e1-3ee2581dabe3",
+			"group_name": null,
+			"part_name": "Calcul intégral",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Formule d'intégration par parties",
+					"templateId": "b4554528-8ca6-4966-8850-f541fe91d505",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Intégration par parties",
+					"templateId": "fc2ea212-c23b-407a-b4b7-6f3a48b40ef5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2, 4, 5, 6]
+				},
+				{
+					"modele": "Méthode : une aire, quelle intégrale écrire ?",
+					"templateId": "2bab4895-561d-4f01-b90f-ae211708a3d7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer l'aire sous une courbe",
+					"templateId": "2c643669-9389-4ee0-b99a-16f91a7df3d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Aire entre deux courbes",
+					"templateId": "164edf6b-d68c-4a19-8f81-1a0d596496a4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite d'intégrales",
+					"templateId": "6035aa61-12d4-4a6e-82b1-9455d46fae82",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : intégration par parties, que poser ?",
+					"templateId": "1bd91c5b-06af-4dd4-a315-0788c844bb4b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : étudier une suite d'intégrales",
+					"templateId": "cdfcedb6-bd40-4764-b799-cd5103822460",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cd38ce41-d0b2-40a5-b67a-68541fcccef5",
+			"title": "Term Spé · Valeur moyenne · Cours",
+			"series_type": "course",
+			"notion": "Valeur moyenne",
+			"notion_node_id": "933094d2-56ef-4c43-9658-18b9e9294354",
+			"group_name": "Valeur moyenne",
+			"part_name": "Valeur moyenne",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la valeur moyenne d'une fonction",
+					"templateId": "c537dba8-9413-47c7-86f6-4f4fdd5af0a7",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la valeur moyenne est entre le minimum et le maximum",
+					"templateId": "3e7d47c6-cd88-4fde-b66c-9e676129de04",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la valeur moyenne, formule et sens (carte)",
+					"templateId": "74a9a876-0edb-41ae-99a0-d4bec159245a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fc2b8b6a-cf89-4e18-973b-8e1c83174591",
+			"title": "Term Spé · Valeur moyenne · Applications",
+			"series_type": "applications",
+			"notion": "Valeur moyenne",
+			"notion_node_id": "933094d2-56ef-4c43-9658-18b9e9294354",
+			"group_name": "Valeur moyenne",
+			"part_name": "Valeur moyenne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Valeur moyenne d'une fonction sur un intervalle",
+					"templateId": "76843d15-31fa-42a3-9da3-8ee1490d6018",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Estimer graphiquement une valeur moyenne",
+					"templateId": "b9d542d5-467c-429e-a4ef-dbc918067673",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer une valeur moyenne",
+					"templateId": "7a0b795c-b802-44c2-b06c-e3631610908c",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6f9b4adc-e84e-461d-93da-7232d7d75ff9",
+			"title": "Term Spé · Interpréter en contexte · Problèmes",
+			"series_type": "problems",
+			"notion": "Intégration",
+			"notion_node_id": "e27a4755-c362-4e46-b5e1-3ee2581dabe3",
+			"group_name": "Interpréter en contexte",
+			"part_name": "Valeur moyenne",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Interpréter une intégrale en contexte",
+					"templateId": "f26151ff-9b70-414b-9c92-b53a1839bd79",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter une valeur moyenne en contexte : vitesse moyenne",
+					"templateId": "298e2335-130a-4121-ab16-51c800b2edb0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : interpréter une intégrale en contexte (coût, énergie, Gini)",
+					"templateId": "ef513335-c26e-4dd4-a92e-cd713d3cf003",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9322e0d8-1437-4615-994f-dc3ad31d1ce0",
+			"title": "Term Spé · Valeur moyenne · Bilan",
+			"series_type": "review",
+			"notion": "Intégration",
+			"notion_node_id": "e27a4755-c362-4e46-b5e1-3ee2581dabe3",
+			"group_name": null,
+			"part_name": "Valeur moyenne",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : la valeur moyenne d'une fonction",
+					"templateId": "c537dba8-9413-47c7-86f6-4f4fdd5af0a7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la valeur moyenne est entre le minimum et le maximum",
+					"templateId": "3e7d47c6-cd88-4fde-b66c-9e676129de04",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur moyenne d'une fonction sur un intervalle",
+					"templateId": "76843d15-31fa-42a3-9da3-8ee1490d6018",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Estimer graphiquement une valeur moyenne",
+					"templateId": "b9d542d5-467c-429e-a4ef-dbc918067673",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer une valeur moyenne",
+					"templateId": "7a0b795c-b802-44c2-b06c-e3631610908c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter une intégrale en contexte",
+					"templateId": "f26151ff-9b70-414b-9c92-b53a1839bd79",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpréter une valeur moyenne en contexte : vitesse moyenne",
+					"templateId": "298e2335-130a-4121-ab16-51c800b2edb0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : interpréter une intégrale en contexte (coût, énergie, Gini)",
+					"templateId": "ef513335-c26e-4dd4-a92e-cd713d3cf003",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ae1bfca1-4805-4820-aed5-5a9a394cf42a",
+			"title": "Term Spé · Préparation · Aires des figures usuelles (rappels)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Calcul de l'aire d'un triangle rectangle.",
+					"templateId": "f3ae46e9-f305-429e-b9e9-f33d0062b7f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calcul de l'aire d'un triangle quelconque.",
+					"templateId": "72ac333e-4d40-44d3-bd27-25e8fd775729",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Aire d'une figure composée : ajouter",
+					"templateId": "dc220b3b-f555-44ba-8425-fcf24f7db10f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Aire d'une figure composée : retrancher",
+					"templateId": "e206964d-c612-43df-a086-33b6180bd14b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Aire sous la parabole par Monte-Carlo",
+					"templateId": "e05ecec7-216a-4ab6-89ea-5fd8f09ff731",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		},
+		{
+			"id": "375dbe86-f967-4e34-8804-bcf503cb1377",
+			"title": "Term Spé · Préparation · Dériver un produit (rappels de 1re)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : dérivée d'un produit",
+					"templateId": "821df556-58d5-4fa1-99a0-40d44158188c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Dériver un produit",
+					"templateId": "8997f7c6-4a99-44e0-bd03-e76c7e69c596",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Dériver un produit avec une exponentielle",
+					"templateId": "2f0add65-4ac6-4f63-87a6-fc8ba0e6bce6",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
