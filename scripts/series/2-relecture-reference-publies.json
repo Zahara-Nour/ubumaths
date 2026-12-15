@@ -1,0 +1,193 @@
+{
+	"title": "Relecture — fonctions de référence de Seconde, 31 modèles publiés complétés",
+	"grade": "2",
+	"description": "Relecture dans /dev/modeles des 31 modèles publiés de 2de complétés par le chantier series-seconde-reference (erreurs prévues et specs ajoutées), dans l’ordre des parties du chapitre : carré, inverse, valeur absolue, racine carrée, cube, se ramener à une fonction de référence.",
+	"items": [
+		{
+			"modele": "La fonction carré",
+			"templateId": "602bd8d7-589e-4bf5-9b8c-40f113b5e219",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Signe de la fonction carré",
+			"templateId": "71c7933f-edca-45b8-9847-b180a8c05196",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Variations de la fonction carré",
+			"templateId": "a1cd5403-c607-42d2-a49d-a73d076e1f16",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Démontrer le sens de variation de la fonction carré",
+			"templateId": "a3f25691-9a4c-4b45-87e1-51c898687f92",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Démontrer la position relative des courbes d'équation y = x et y = x² pour x ≥ 0",
+			"templateId": "d28706b9-23f4-41f5-a35e-2e62a8b81b15",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Antécédents par la fonction carré",
+			"templateId": "37f39db3-985b-4ee9-84e1-ad28afeb59df",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Résoudre graphiquement une équation x² = k",
+			"templateId": "9c4f6b4f-5ad7-4f63-9c6c-de8cb229d8ce",
+			"quantity": 1,
+			"delay": 45
+		},
+		{
+			"modele": "Résoudre graphiquement une inéquation x² < k",
+			"templateId": "08c059b8-2efc-483e-9a7d-cdb9d146c9f9",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Résoudre x² < k",
+			"templateId": "8bc8159f-1095-4b71-ba96-329ffe90471b",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "La fonction inverse",
+			"templateId": "1048e462-5585-4cf1-8915-2c6d7bf95244",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Démontrer le sens de variation de la fonction inverse",
+			"templateId": "b0a94f05-cd9d-437d-8481-79f619d3d2ac",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Résoudre graphiquement une équation 1/x = k",
+			"templateId": "60207cfd-4e73-455e-9be8-a01f8d4bf37e",
+			"quantity": 1,
+			"delay": 45
+		},
+		{
+			"modele": "Résoudre graphiquement une inéquation 1/x < k",
+			"templateId": "2d4c0b35-1eb0-454e-bf7d-e246a65b5055",
+			"quantity": 1,
+			"delay": 75
+		},
+		{
+			"modele": "Résoudre 1/x < k",
+			"templateId": "214f91c0-997a-4086-9fd9-747f0311ca30",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "La fonction valeur absolue",
+			"templateId": "b44e582b-a999-43c0-873a-16309427bf59",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Signe de la fonction valeur absolue",
+			"templateId": "23908ef7-a9ac-4218-a8a7-5faf479a8158",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Variations de la fonction valeur absolue",
+			"templateId": "752c6c5e-8bb3-4e35-9d94-1447a07a2cf4",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Résoudre graphiquement une équation |x| = k",
+			"templateId": "b807cc6c-a78e-4f28-94b1-afa99517d179",
+			"quantity": 1,
+			"delay": 45
+		},
+		{
+			"modele": "Résoudre graphiquement une inéquation |x| < k",
+			"templateId": "cbf00ce7-71c1-4bec-9dc8-7ae53972cbeb",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Résoudre |x| < k",
+			"templateId": "80a87e34-251c-481a-a086-7b7add231cc9",
+			"quantity": 1,
+			"delay": 75
+		},
+		{
+			"modele": "Résoudre graphiquement une équation √x = k",
+			"templateId": "1ac09759-00b1-498f-ae7c-2a773ca175c4",
+			"quantity": 1,
+			"delay": 45
+		},
+		{
+			"modele": "Résoudre graphiquement une inéquation √x < k",
+			"templateId": "a371b402-df21-4f20-ac46-250ef1a36b7c",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Résoudre √x = k",
+			"templateId": "05e8453d-71c7-443b-8045-72291ed5e860",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Résoudre √x < k",
+			"templateId": "cd8f96ba-2aab-4e4f-b0ff-de7dd4713b54",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Relier les courbes de la fonction racine carrée et de la fonction carré",
+			"templateId": "4014a007-61cf-41a4-aa5d-963ebf8636c8",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Résoudre graphiquement une équation x³ = k",
+			"templateId": "98892db9-7034-4883-89a5-1e64c8b1fc9a",
+			"quantity": 1,
+			"delay": 45
+		},
+		{
+			"modele": "Résoudre graphiquement une inéquation x³ < k",
+			"templateId": "52e58bd6-9482-4501-84a1-19e6a710c5db",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Résoudre x³ = k",
+			"templateId": "e7b37987-fcb4-42e1-b133-b3b83ba55865",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Résoudre x³ < k",
+			"templateId": "811f6004-df26-437a-976d-3ac11eec62be",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Résoudre f(x) = k en se ramenant à une fonction de référence",
+			"templateId": "2a249385-5832-40da-b1f4-afe13707d2c3",
+			"quantity": 1,
+			"delay": 90
+		},
+		{
+			"modele": "Résoudre f(x) < k en se ramenant à une fonction de référence",
+			"templateId": "d86c9577-898c-4c0b-8fc0-bf789c20bc89",
+			"quantity": 1,
+			"delay": 120
+		}
+	]
+}
