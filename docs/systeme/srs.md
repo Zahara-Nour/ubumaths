@@ -44,12 +44,12 @@ la même sorte de question, pas la même question.
 
 Les questions à revoir sont rangées en **paquets** :
 
-| Paquet                   | D'où viennent les cartes                                                                                      | Où l'élève le trouve                                                          |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| **Programme**            | Toute seule : chaque question rattachée à un point du programme, dès que l'élève y répond une fois.           | Par « Réveiller » sur un Mathou de la Chatterie qui a une carte à revoir.     |
-| **Paquet d'un chapitre** | Les questions des séries publiées dans les chapitres visibles de sa classe, recalculées à chaque ouverture.   | Bouton « Réviser ce chapitre (N à revoir) » sur la page du chapitre.          |
-| **Paquet du prof**       | Le prof le compose (questions de la banque, cartes écrites à la main) et l'attribue ; l'élève en a une copie. | Page « Mes Révisions », aujourd'hui sans lien pour y arriver (voir plus bas). |
-| **Paquet personnel**     | L'élève l'écrit lui-même, carte par carte (recto, verso).                                                     | Même page.                                                                    |
+| Paquet                   | D'où viennent les cartes                                                                                      | Où l'élève le trouve                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Programme**            | Toute seule : chaque question rattachée à un point du programme, dès que l'élève y répond une fois.           | Par « Réveiller » sur un Mathou de la Chatterie qui a une carte à revoir. |
+| **Paquet d'un chapitre** | Les questions des séries publiées dans les chapitres visibles de sa classe, recalculées à chaque ouverture.   | Bouton « Réviser ce chapitre (N à revoir) » sur la page du chapitre.      |
+| **Paquet du prof**       | Le prof le compose (questions de la banque, cartes écrites à la main) et l'attribue ; l'élève en a une copie. | Page « Mes Révisions », ouverte depuis « Mon travail ».                   |
+| **Paquet personnel**     | L'élève l'écrit lui-même, carte par carte (recto, verso).                                                     | Même page.                                                                |
 
 Les **questions de cours** (cartes de cours) n'entrent jamais au Programme. Elles reviennent par le
 paquet de leur chapitre, si une série publiée du chapitre les contient.
@@ -98,9 +98,10 @@ s'entraîne. Sur la page « Programme », « Lancer une session » à côté de 
 revoir) » lance une séance : toutes les questions du chapitre arrivées à échéance, plus au plus
 10 qu'il n'a jamais vues. « Rien à revoir aujourd'hui » quand tout est à jour.
 
-**L'élève — ses paquets.** La page « Mes Révisions » liste ses paquets (onglets « Tous »,
-« Attribués », « Personnels ») avec, pour chacun, le nombre de cartes à réviser, et ses
-chapitres. « Nouveau deck » crée un paquet personnel : un nom, puis « Ajouter une carte » (recto et
+**L'élève — ses paquets.** La page « Mes Révisions », ouverte par le bouton « Mes révisions » de
+« Mon travail » (un simple lien, sans nombre de cartes : un nombre peut faire peur à l'élève ;
+D54, 2026-12-15), liste ses paquets (onglets « Tous », « Attribués », « Personnels ») avec,
+pour chacun, le nombre de cartes à réviser, et ses chapitres. « Nouveau deck » crée un paquet personnel : un nom, puis « Ajouter une carte » (recto et
 verso, avec un aperçu). Dans un paquet personnel, « Nouvelle section » range les cartes par thème.
 Un paquet attribué par le prof se lit, se révise, mais ne se modifie pas.
 
@@ -162,9 +163,6 @@ aujourd'hui, puisque la détection est éteinte.
 
 ### Ce qu'on pourrait améliorer
 
-- **La page « Mes Révisions » n'a plus de lien d'entrée** (ni au menu, ni sur le tableau de bord) :
-  l'élève ne trouve ni ses paquets personnels ni ceux du prof. À trancher : remettre une entrée,
-  ou laisser ces pages en sommeil (D54).
 - **Un paquet attribué par le prof n'apparaît jamais comme attribué** sur sa page : compteur « Decks
   Attribués » à 0, pas de « Voir les attributions », « Modifier » et « Supprimer » encore offerts
   (L200). Aucun prof n'a encore de paquet en prod.

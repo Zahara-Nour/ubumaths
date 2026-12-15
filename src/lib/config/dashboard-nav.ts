@@ -231,7 +231,8 @@ export function getNavLinks(
  * Liens de la barre latérale qui restent surlignés au-delà de leur propre adresse,
  * avec les débuts d'adresse qui les allument. Une rubrique l'est sur ses sous-pages ;
  * « Mon travail » l'est aussi sur les listes complètes de fiches et de contrôles,
- * qui s'ouvrent depuis lui et y reviennent (#1121).
+ * qui s'ouvrent depuis lui et y reviennent (#1121), et sur « Mes révisions », qui
+ * n'a pas d'entrée au menu (D54).
  */
 const ACTIVE_PREFIXES: Record<string, string[]> = {
 	'/dashboard/admin/docs': ['/dashboard/admin/docs'],
@@ -243,7 +244,8 @@ const ACTIVE_PREFIXES: Record<string, string[]> = {
 	'/dashboard/student/work': [
 		'/dashboard/student/work',
 		'/dashboard/student/worksheets',
-		'/dashboard/student/assessments'
+		'/dashboard/student/assessments',
+		'/dashboard/revisions'
 	],
 	'/dashboard/bug-reports': ['/dashboard/bug-reports'],
 	// `/messages` renvoie à `/messages/inbox` : toute la messagerie surligne le lien

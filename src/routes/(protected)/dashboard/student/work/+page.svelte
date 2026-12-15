@@ -18,7 +18,7 @@
 	import { lore } from '#lib/config/lore.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
-	import { Inbox, Code, FileText, ClipboardCheck } from '@lucide/svelte';
+	import { Inbox, Code, FileText, ClipboardCheck, Layers } from '@lucide/svelte';
 	import WorkInboxSection from '#lib/components/student-inbox/WorkInboxSection.svelte';
 	import type { PageData } from './$types';
 
@@ -69,7 +69,9 @@
 			</p>
 		{/if}
 		<!-- « Mon travail » montre ce qui reste à faire et ce qui a été fait cette semaine ;
-		     les listes complètes, anciens travaux compris, n'ont pas d'autre entrée (#1121) -->
+		     les listes complètes, anciens travaux compris, n'ont pas d'autre entrée (#1121).
+		     « Mes révisions » non plus (D54) : un simple lien, sans nombre de cartes à réviser,
+		     qui pourrait faire peur à l'élève. -->
 		<div class="mt-4 flex flex-wrap gap-2">
 			<Button href="/dashboard/student/worksheets" variant="outline" size="sm">
 				<FileText class="mr-2 h-4 w-4" />
@@ -78,6 +80,10 @@
 			<Button href="/dashboard/student/assessments" variant="outline" size="sm">
 				<ClipboardCheck class="mr-2 h-4 w-4" />
 				Tous mes contrôles
+			</Button>
+			<Button href="/dashboard/revisions" variant="outline" size="sm">
+				<Layers class="mr-2 h-4 w-4" />
+				Mes révisions
 			</Button>
 		</div>
 	</div>
