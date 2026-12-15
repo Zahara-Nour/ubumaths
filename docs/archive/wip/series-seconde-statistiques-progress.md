@@ -4,15 +4,13 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : 17 brouillons créés et rangés en prod (#4107, migration appliquée, relu en prod : nœud et point
-  attendus, toujours `draft`) ; erreurs prévues des 14 publiés écrites en prod.
-- **Prochaine action** : après la relecture de David, `publier-lot --publier` (David) ; puis fichier des séries
-  dans un worktree neuf `series-seconde-statistiques-fichier` (générateur, simulation, essai local, `--publier` par David).
-- **En attente de David** : `publier-lot --dir scripts/questions/2-series-statistiques --publier` (relecture
-  validée le 2026-12-15 ; simulation : 17 brouillons passent le contrôle).
-- **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; quatre modèles de séries en classes
-  n'ont qu'une variation (`quantity` 1 au plus).
-- **Worktree / branche** : aucun (retirés au merge de #4107).
+- **État** : ✅ chantier clos (2026-12-15). 22 séries (21 + 1 de Préparation) créées en prod et rattachées au
+  modèle de chapitre, `scripts/series/chapitres/2-statistiques.json` ; 17 modèles neufs publiés, 14 publiés complétés.
+- **Prochaine action** : aucune ; chapitre suivant de 2de : `/series-chapitre 2` (Fonctions de référence).
+- **En attente de David** : rien.
+- **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe : les séries seront diffusées quand un
+  chapitre de classe lui sera lié.
+- **Worktree / branche** : `../ubumaths-wt-series-seconde-statistiques-fichier` (retiré au merge).
 
 ---
 
@@ -52,7 +50,7 @@ l'aperçu.
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-15)
 
-Données : [`questions/series-seconde-statistiques-composition.py`](questions/series-seconde-statistiques-composition.py)
+Données : [`questions/series-seconde-statistiques-composition.py`](../../wip/questions/series-seconde-statistiques-composition.py)
 (21 séries + 1 de Préparation, 116 + 10 questions comptées par script). Page à cocher, composition en tête puis une
 fiche par modèle publié retenu (31) : https://claude.ai/artifact/AYrfmggaVWyfVEUUPks1X1
 
@@ -93,7 +91,7 @@ Tous `grades: ['2']`, un point chacun (le point impose le niveau). Titres sur la
 prod (vérifié le 2026-12-15). Cartes, vrai/faux, choix simples et étapes à ranger : pas d'erreur prévue (cases écrites
 par l'auteur, outil n° 124) ; le piège de chaque option va dans la correction. A1, P1 et P2 : trois erreurs prévues par
 case d'écriture, vérifiées sur les tirages. Contenu : celui de la composition validée
-([fichier](questions/series-seconde-statistiques-composition.py)).
+([fichier](../../wip/questions/series-seconde-statistiques-composition.py)).
 
 | N   | Série                            | Titre proposé                                                          | Forme                  | Point | Nœud                    |
 | --- | -------------------------------- | ---------------------------------------------------------------------- | ---------------------- | ----- | ----------------------- |
@@ -175,3 +173,11 @@ rangement de la PR du lot range les 17 neufs (question d'accès : aucune, seul l
   d'une autre session. Rangement relu en prod : 17 brouillons, nœud et point de la phase 0.
 - 2026-12-15 : relecture des 17 brouillons validée par David (« je valide »). Simulation de `publier-lot` : 17
   passent le contrôle.
+- 2026-12-15 : 17 modèles publiés par David (`publier-lot --publier`, 17/17). Fichier des séries
+  (`docs/wip/questions/series-seconde-statistiques-fichier.py` → `scripts/series/chapitres/2-statistiques.json`) :
+  22 séries, 126 questions. Simulation prod : 22 prêtes. Essai local (vrai modèle de chapitre, chapitre d'essai dans
+  « Seconde Locale ») : 22 enregistrées, rattachées, publiées ; relance sans écriture ; page du prof : Préparation,
+  deux parties, bilans en fin de partie, tableau du prof, 0 erreur de console. David lance `--publier` : 22
+  enregistrées et rattachées, 0 chapitre lié. Relu en prod : 22 rattachements, aucune série typée sans notion ni
+  partie. Préparations des niveaux suivants : aucune ligne « À revoir quand » n'attend ces modèles ; la Préparation
+  « Droites et indicateurs » de Tle comp. (Ajustement) pourrait prendre la carte C1 (`aa37aa1c`), proposé à David.

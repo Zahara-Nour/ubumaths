@@ -354,6 +354,9 @@ Pièges propres à ces modèles :
   (Intégration de Tle comp., 2026-12-14). Lot d'erreurs généré dans le worktree : après chaque commit, l'index laissé
   par lint-staged montre `MM` sur les JSON → `git restore --staged <dossier>`.
 
+- `pnpm prevenir geste "…"` refuse une phrase qui contient un chemin ou une adresse (`/dev/modeles`, « la
+  notification passe par un service extérieur ») : écrire le geste en mots (« relire les 17 brouillons… ») et donner
+  l'adresse dans le message (Statistiques 2de, 2026-12-15).
 - Phase 0 : le point d'un modèle doit être **sur son nœud ou sur la notion de ce nœud** (`curriculum_points.node_id`),
   sinon `migration-rangement.ts` refuse tout le lot. Un problème de loi uniforme n'a pas « calculer des probabilités »
   (point rangé sous « densité et aire ») mais la répartition de sa loi ; une simulation par random() se range sous le
