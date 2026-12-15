@@ -35,10 +35,20 @@ const COMPARER = [
 	'0021eee7-2b1d-4228-ada9-6c759c01d0ec'
 ];
 const CART_KEY = 'chiphre_question_cart';
-const RATTRAPAGE_ID = 'f337aa82-b020-4348-bf05-f99f4782f99b';
+/** Titre de l'évaluation : la fiche a été recréée en prod (nouvel identifiant), le titre est resté */
+const RATTRAPAGE_TITRE = 'Évaluation de rattrapage : second degré';
 const ELEVATION_LIMITS = `delete from public.rate_limits where key = 'ratelimit:elevate:email:admin@local.test' or key like 'ratelimit:elevate:ip:%'`;
 
 // Fonctions
+
+/** Identifiant de l'évaluation de rattrapage dans la base locale, lu par son titre (il change si la fiche est recréée) */
+async function rattrapageId(): Promise<string> {
+	const rows = await sql<{ id: string }>(`select id from worksheets where title = $1`, [
+		RATTRAPAGE_TITRE
+	]);
+	expect(rows.length, `fiche « ${RATTRAPAGE_TITRE} » dans la base locale`).toBe(1);
+	return rows[0].id;
+}
 
 const projectName = (): string => test.info().project.name;
 const isTouch = (): boolean => test.info().project.use.hasTouch === true;
@@ -563,6 +573,7 @@ test.describe('#2509 — évaluation de rattrapage', { tag: '@bureau' }, () => {
 	test('#2509 — la fiche : les trois exercices dans l’ordre, durée, pas de points ; PDF : en-tête d’évaluation sans points, figures du dauphin et du massif, corrigés ; version anglaise', async ({
 		page
 	}) => {
+		const RATTRAPAGE_ID = await rattrapageId();
 		const [row] = await sql<{
 			estimated_duration_minutes: number | null;
 			translations: { en?: { title?: string } } | null;
@@ -653,6 +664,7 @@ test.describe('#2509 — évaluation de rattrapage', { tag: '@bureau' }, () => {
 	test('#2509 — version anglaise, l’en-tête du PDF porte le titre anglais de la fiche (« Retake test: quadratic functions »)', async ({
 		page
 	}) => {
+		const RATTRAPAGE_ID = await rattrapageId();
 		// E57 (corrigé) : le schéma de réponse de `GET /api/worksheets/<id>` retirait `translations`, donc
 		// l'onglet PDF imprimait le titre français malgré la traduction en base
 		const [row] = await sql<{ translations: { en?: { title?: string } } | null }>(
@@ -671,7 +683,7 @@ test.describe('#2509 — évaluation de rattrapage', { tag: '@bureau' }, () => {
 
 /** Le PDF anglais de l'évaluation, par l'onglet PDF (langue d'impression « English ») */
 async function englishPdf(page: Page): Promise<string> {
-	await page.goto(`/dashboard/teacher/contenu/worksheets/${RATTRAPAGE_ID}`);
+	await page.goto(`/dashboard/teacher/contenu/worksheets/${await rattrapageId()}`);
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('tab', { name: 'PDF' }).click();
 	await chooseOption(page, "Langue d'impression", 'English');
