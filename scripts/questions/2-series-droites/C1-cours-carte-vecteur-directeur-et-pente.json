@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur directeur",
+		"point": "2-311"
+	},
+	"title": "Cours : vecteur directeur et pente d'une droite",
+	"description": "Carte de cours : vecteur directeur (colinéaire à AB, non nul, ses multiples), pente (y_B − y_A)/(x_B − x_A), vecteur (1 ; m), droite verticale sans pente",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un vecteur directeur d'une droite $d$ ? Qu'est-ce que sa pente, et quand en a-t-elle une ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un vecteur $\\vec{u}$ **non nul** est un $\\textcolor{{{color:primary.0}}}{\\text{vecteur directeur}}$ de $d$ s'il est colinéaire à $\\overrightarrow{AB}$, pour deux points distincts $A$ et $B$ de $d$. Tout multiple non nul de $\\vec{u}$ dirige aussi $d$.",
+					"Si $d$ n'est pas parallèle à l'axe des ordonnées ($x_A\\neq x_B$), sa **pente** (ou coefficient directeur) est $\\textcolor{{{color:primary.0}}}{m=\\dfrac{y_B-y_A}{x_B-x_A}}$, la même pour tous points $A\\neq B$ de $d$.",
+					"Quand $x$ augmente de $1$, $y$ augmente de $m$ : le vecteur $\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}1\\\\m\\end{pmatrix}}$ dirige $d$. Pente positive : $d$ monte ; négative : $d$ descend ; nulle : $d$ est horizontale.",
+					"Si $d$ est parallèle à l'axe des ordonnées, elle n'a **pas de pente** ; le vecteur $\\begin{pmatrix}0\\\\1\\end{pmatrix}$ la dirige."
+				]
+			},
+			"hint": "Pense à deux points A et B de la droite : quel vecteur et quel quotient en tirer ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,480 @@
+{
+	"id": "9a05a09f-636c-4079-9a8c-210a960644d3",
+	"title": "Équation réduite d'une droite par deux points, en Python",
+	"description": "equation(xA, yA, xB, yB) renvoie la pente m et l'ordonnée à l'origine p : valeurs renvoyées (deux cases), compléter la ligne de p, cas d'erreur (xA == xB, division par zéro)",
+	"grades": ["2"],
+	"level": 11,
+	"delay": 90,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:dy!=0|{{eval:-(m);d}}|{{dx}}}}",
+							"message": "{{if:dy!=0|Vérifie le signe : le programme calcule yB − yA, puis divise par xB − xA.|Tu as donné xB − xA : le programme divise yB − yA par ce nombre.}}",
+							"label": "Signe de m (m = 0 : xB − xA)"
+						},
+						{
+							"answer": "{{if:(dy)*mod(dy,3)*((dy)*(dy)-(dx)*(dx))!=0|{{eval:(dx)/(dy);d}}|{{if:dy!=0|{{eval:-(m);d}}|{{dx}}}}}}",
+							"message": "Tu as inversé le quotient : le programme divise yB − yA par xB − xA, pas l'inverse.",
+							"label": "Quotient inversé"
+						},
+						{
+							"answer": "{{if:(p)-(m)!=0|{{eval:p;d}}|{{if:dy!=0|{{eval:-(m);d}}|{{dx}}}}}}",
+							"message": "Tu as donné la valeur de p : la fonction renvoie d'abord m, puis p.",
+							"label": "Valeur de p donnée pour m"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:p;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:(m)*(xa)!=0|{{eval:(ya)+(m)*(xa);d}}|{{if:(m)-(p)!=0|{{eval:m;d}}|{{if:p!=0|{{eval:-(p);d}}|{{if:xa!=0|{{eval:(ya)-(xa)}}|{{xb}}}}}}}}}}",
+							"message": "{{if:(m)*(xa)!=0|Vérifie le signe : le programme retranche m × xA à yA, il ne l'ajoute pas.|{{if:(m)-(p)!=0|Tu as donné la valeur de m : la fonction renvoie d'abord m, puis p.|{{if:p!=0|Tu as fait la soustraction dans l'autre ordre : le programme calcule yA − m × xA.|{{if:xa!=0|Tu as oublié de multiplier xA par m : le programme calcule yA − m × xA.|Tu as donné l'abscisse de B : p se calcule avec les coordonnées de A et la pente m.}}}}}}}}",
+							"label": "Signe de m × xA (m × xA = 0 : autre confusion)"
+						},
+						{
+							"answer": "{{if:(m)*(xa)!=0|{{eval:ya;d}}|{{if:(m)*(xa)!=0|{{eval:(ya)+(m)*(xa);d}}|{{if:(m)-(p)!=0|{{eval:m;d}}|{{if:p!=0|{{eval:-(p);d}}|{{if:xa!=0|{{eval:(ya)-(xa)}}|{{xb}}}}}}}}}}}}",
+							"message": "Tu as oublié de retrancher m × xA : le programme calcule yA − m × xA.",
+							"label": "p = yA"
+						},
+						{
+							"answer": "{{if:(m)-(p)!=0|{{eval:m;d}}|{{if:(m)*(xa)!=0|{{eval:(ya)+(m)*(xa);d}}|{{if:(m)-(p)!=0|{{eval:m;d}}|{{if:p!=0|{{eval:-(p);d}}|{{if:xa!=0|{{eval:(ya)-(xa)}}|{{xb}}}}}}}}}}}}",
+							"message": "Tu as donné la valeur de m : la fonction renvoie d'abord m, puis p.",
+							"label": "Valeur de m donnée pour p"
+						},
+						{
+							"answer": "{{if:p!=0|{{eval:-(p);d}}|{{if:(m)*(xa)!=0|{{eval:(ya)+(m)*(xa);d}}|{{if:(m)-(p)!=0|{{eval:m;d}}|{{if:p!=0|{{eval:-(p);d}}|{{if:xa!=0|{{eval:(ya)-(xa)}}|{{xb}}}}}}}}}}}}",
+							"message": "Tu as fait la soustraction dans l'autre ordre : le programme calcule yA − m × xA.",
+							"label": "Soustraction dans l’autre ordre (m × xA − yA)"
+						}
+					]
+				}
+			],
+			"statement": "On considère la fonction Python suivante, où `(xA, yA)` et `(xB, yB)` sont les coordonnées de deux points $A$ et $B$ d'abscisses différentes.\n\n```python\ndef equation(xA, yA, xB, yB):\n    m = (yB - yA) / (xB - xA)\n    p = yA - m * xA\n    return m, p\n```\n\nQue renvoie `equation({{eval:xa}}, {{eval:ya}}, {{eval:xb}}, {{eval:yb}})` ?\n\n$m=?$ et $p=?$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-3..3"
+				},
+				{
+					"name": "ya",
+					"expression": "-4..4"
+				},
+				{
+					"name": "dx",
+					"expression": "1|2"
+				},
+				{
+					"name": "dy",
+					"expression": "-5..5"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xa+dx"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:ya+dy"
+				},
+				{
+					"name": "m",
+					"expression": "eval:dy/dx"
+				},
+				{
+					"name": "p",
+					"expression": "eval:ya-m*xa"
+				}
+			],
+			"correction": {
+				"steps": [
+					"`m` est la pente de la droite $(AB)$ : $m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{{{eval:yb}}-{{eval:ya;()}}}{{{eval:xb}}-{{eval:xa;()}}}=\\dfrac{{{eval:dy}}}{{{eval:dx}}}=\\textcolor{{{color:primary.0}}}{{{eval:m;d}}}$.",
+					"`p` est l'ordonnée à l'origine : $A$ est sur la droite, donc $y_A=mx_A+p$ et $p=y_A-mx_A={{eval:ya}}-{{eval:m;d;()}}\\times{{eval:xa;()}}=\\textcolor{{{color:primary.0}}}{{{eval:p;d}}}$.",
+					"La fonction renvoie $m=\\textcolor{{{color:primary.0}}}{{{eval:m;d}}}$ et $p=\\textcolor{{{color:primary.0}}}{{{eval:p;d}}}$ : la droite $(AB)$ a pour équation réduite $y=mx+p$ avec ces valeurs. (À l'écran, Python écrit des nombres à virgule, avec un point : la division `/` donne `2.0` pour $2$.)"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La fonction Python ci-dessous doit renvoyer la pente $m$ et l'ordonnée à l'origine $p$ de la droite $(AB)$, d'équation réduite $y=mx+p$, où $A(x_A\\,;y_A)$ et $B(x_B\\,;y_B)$ ont des abscisses différentes.\n\n```python\ndef equation(xA, yA, xB, yB):\n    m = (yB - yA) / (xB - xA)\n    ...\n    return m, p\n```\n\nQue faut-il écrire à la place des points de suspension ?\n\n```choix\n- `p = yA - m * xA`\n- `p = yA + m * xA`\n- `p = m * xA - yA`\n- `p = yA - xA`\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$A$ est sur la droite d'équation $y=mx+p$ : $y_A=mx_A+p$.",
+					"Donc $p=y_A-mx_A$, qui s'écrit `p = yA - m * xA` en Python.",
+					"`yA + m * xA` et `m * xA - yA` se trompent de signe ; `yA - xA` oublie la pente."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "On considère la fonction Python suivante, où `(xA, yA)` et `(xB, yB)` sont les coordonnées de deux points $A$ et $B$ distincts.\n\n```python\ndef equation(xA, yA, xB, yB):\n    m = (yB - yA) / (xB - xA)\n    p = yA - m * xA\n    return m, p\n```\n\nDans quel cas l'appel `equation(xA, yA, xB, yB)` provoque-t-il une erreur ?\n\n```choix\n- Quand `xA == xB`\n- Quand `yA == yB`\n- Quand `xA == yA`\n- Quand `xA == 0`\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La seule opération qui peut échouer est la division `(yB - yA) / (xB - xA)` : Python refuse de diviser par $0$ (erreur `ZeroDivisionError`).",
+					"Elle échoue quand $x_B-x_A=0$, c'est-à-dire quand `xA == xB` : la droite $(AB)$ est alors parallèle à l'axe des ordonnées. Elle n'a pas de pente ni d'équation réduite, mais une équation de la forme $x=x_A$.",
+					"Quand `yA == yB`, la pente vaut $0$ (droite parallèle à l'axe des abscisses) : aucune erreur. `xA == yA` ou `xA == 0` ne rendent pas le dénominateur nul."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1,5", "0,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "3/2",
+				"p": "1/2",
+				"dx": "2",
+				"dy": "3",
+				"xa": "1",
+				"xb": "3",
+				"ya": "2",
+				"yb": "5"
+			},
+			"description": "A(1 ; 2), B(3 ; 5) : 1,5 et 0,5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{2}", "\\frac{1}{2}"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form", "form"]
+			},
+			"variables": {
+				"m": "3/2",
+				"p": "1/2",
+				"dx": "2",
+				"dy": "3",
+				"xa": "1",
+				"xb": "3",
+				"ya": "2",
+				"yb": "5"
+			},
+			"description": "Fractions : forme décimale demandée (Python renvoie 1.5)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-4", "-7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "-4",
+				"p": "-7",
+				"dx": "1",
+				"dy": "-4",
+				"xa": "-2",
+				"xb": "-1",
+				"ya": "1",
+				"yb": "-3"
+			},
+			"description": "Négatifs : −4 et −7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-4", "9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "-4",
+				"p": "-7",
+				"dx": "1",
+				"dy": "-4",
+				"xa": "-2",
+				"xb": "-1",
+				"ya": "1",
+				"yb": "-3"
+			},
+			"description": "Erreur : p = yA + m·xA",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2/3", "0,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "3/2",
+				"p": "1/2",
+				"dx": "2",
+				"dy": "3",
+				"xa": "1",
+				"xb": "3",
+				"ya": "2",
+				"yb": "5"
+			},
+			"description": "Erreur : pente inversée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "p = yA - m * xA",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : yA + m * xA",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : m * xA - yA",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : yA - xA",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "xA == xB",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : yA == yB",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : xA == yA",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : xA == 0",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : m : −m",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "2",
+				"dy": "1"
+			},
+			"answers": ["-0,5", "1,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le programme calcule yB − yA, puis divise par xB − xA."
+			}
+		},
+		{
+			"description": "Erreur prévue : m = 0 : xB − xA",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "2",
+				"dy": "0"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné xB − xA : le programme divise yB − yA par ce nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue : m : dx/dy",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "2",
+				"dy": "1"
+			},
+			"answers": ["2", "1,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé le quotient : le programme divise yB − yA par xB − xA, pas l'inverse."
+			}
+		},
+		{
+			"description": "Erreur prévue : m : p",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "2",
+				"dy": "1"
+			},
+			"answers": ["1,5", "1,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la valeur de p : la fonction renvoie d'abord m, puis p."
+			}
+		},
+		{
+			"description": "Erreur prévue : p : yA + m·xA",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "2",
+				"dy": "1"
+			},
+			"answers": ["0,5", "2,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le programme retranche m × xA à yA, il ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : xA = 0 : m",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "0",
+				"ya": "2",
+				"dx": "2",
+				"dy": "1"
+			},
+			"answers": ["0,5", "0,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la valeur de m : la fonction renvoie d'abord m, puis p."
+			}
+		},
+		{
+			"description": "Erreur prévue : xA = 0, m = p : −p",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "0",
+				"ya": "2",
+				"dx": "2",
+				"dy": "4"
+			},
+			"answers": ["2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la soustraction dans l'autre ordre : le programme calcule yA − m × xA."
+			}
+		},
+		{
+			"description": "Erreur prévue : m = 0, p = 0 : yA − xA",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "0",
+				"dx": "1",
+				"dy": "0"
+			},
+			"answers": ["0", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier xA par m : le programme calcule yA − m × xA."
+			}
+		},
+		{
+			"description": "Erreur prévue : A(0;0), m = 0 : xB",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "0",
+				"ya": "0",
+				"dx": "1",
+				"dy": "0"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'abscisse de B : p se calcule avec les coordonnées de A et la pente m."
+			}
+		},
+		{
+			"description": "Erreur prévue : p : yA",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "2",
+				"dy": "1"
+			},
+			"answers": ["0,5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher m × xA : le programme calcule yA − m × xA."
+			}
+		},
+		{
+			"description": "Erreur prévue : p : m",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "2",
+				"dy": "1"
+			},
+			"answers": ["0,5", "0,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la valeur de m : la fonction renvoie d'abord m, puis p."
+			}
+		},
+		{
+			"description": "Erreur prévue : p : −p",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"dx": "2",
+				"dy": "1"
+			},
+			"answers": ["0,5", "-1,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la soustraction dans l'autre ordre : le programme calcule yA − m × xA."
+			}
+		}
+	]
+}

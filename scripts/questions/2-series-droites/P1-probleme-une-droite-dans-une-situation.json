@@ -1,0 +1,395 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équations de droites",
+		"point": "2-314"
+	},
+	"title": "Problème : une droite dans une situation",
+	"description": "Température et altitude (pente et ordonnée à l'origine par deux relevés), route d'un bateau par deux positions (ordonnée en x = c), taxi (prix d'une course par deux courses) ; pièges : signe de la pente, pente renversée, p = ordonnée d'un relevé, proportionnalité",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Lors d'une randonnée en montagne, on relève la température : à $1$ km d'altitude, il fait ${{t1}}$ °C ; à $3$ km, il fait ${{eval:t1-2*d}}$ °C. On admet que la température $T$ (en °C) en fonction de l'altitude $h$ (en km) se représente par une droite.\n\nComplète son équation réduite.\n\n$T=?\\,h+?$",
+			"variables": [
+				{
+					"name": "t1",
+					"expression": "10..20"
+				},
+				{
+					"name": "d",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"message": "La température baisse quand l'altitude augmente : la pente est négative.",
+							"label": "Signe de la pente"
+						},
+						{
+							"answer": "{{eval:-2*d}}",
+							"message": "La température change de $\\Delta T$ en $2$ km : divise par la variation d'altitude pour l'avoir par kilomètre.",
+							"label": "Variation sur 2 km"
+						},
+						{
+							"answer": "{{eval:-1/d}}",
+							"message": "Tu as divisé la variation d'altitude par la variation de température : la pente est $\\dfrac{\\Delta T}{\\Delta h}$.",
+							"label": "Pente renversée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:t1+d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t1}}",
+							"message": "$p$ est la température à l'altitude $0$, pas à $1$ km : remplace $h$ et $T$ par un relevé pour trouver $p$.",
+							"label": "Relevé à 1 km"
+						},
+						{
+							"answer": "{{eval:t1-d}}",
+							"message": "Vérifie avec le relevé à $1$ km : $T=m\\times 1+p$ ; attention au signe de $m$.",
+							"label": "Signe de m"
+						},
+						{
+							"answer": "{{eval:t1-2*d}}",
+							"message": "C'est la température relevée à $3$ km ; $p$ est la température à l'altitude $0$.",
+							"label": "Relevé à 3 km"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pente : $m=\\dfrac{ {{eval:t1-2*d}}-{{t1}} }{3-1}=\\dfrac{ {{eval:-2*d}} }{2}=\\textcolor{{{color:primary.0}}}{{{eval:-d}}}$ : la température baisse de ${{d}}$ °C par kilomètre.",
+					"Avec le relevé à $1$ km : ${{t1}}={{eval:-d}}\\times 1+p$, donc $\\textcolor{{{color:primary.0}}}{p={{eval:t1+d}}}$ (température au niveau $0$).",
+					"$T={{eval:-d}}h+{{eval:t1+d}}$."
+				]
+			},
+			"hint": "Les deux relevés sont deux points $(h\\,;T)$ de la droite : commence par la pente."
+		},
+		{
+			"statement": "Sur une carte munie d'un repère (unité : $1$ km), un bateau passe en $A({{xa}}\\,;{{ya}})$, puis en $B({{eval:xa+2}}\\,;{{eval:ya+2*m}})$, et garde son cap : sa route est la droite $(AB)$. Un phare est sur la droite d'équation $x={{xc}}$.\n\nComplète l'ordonnée du point où la route du bateau coupe cette droite.\n\n$y=?$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-4..0"
+				},
+				{
+					"name": "ya",
+					"expression": "-3..3"
+				},
+				{
+					"name": "m",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "xc",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["ya != m*xa", "m*ya+(xc-xa) != m*m*xc"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ya+m*(xc-xa)}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ya+(xc-xa)/m}}",
+							"message": "Tu as divisé la variation de $x$ par celle de $y$ : la pente est $\\dfrac{y_B-y_A}{x_B-x_A}$.",
+							"label": "Pente renversée"
+						},
+						{
+							"answer": "{{eval:m*xc}}",
+							"message": "Tu as calculé $m\\times x$ sans ordonnée à l'origine : la route ne passe pas par l'origine du repère.",
+							"label": "Ordonnée à l'origine oubliée"
+						},
+						{
+							"answer": "{{eval:ya+2*m*(xc-xa)}}",
+							"message": "La route monte de $\\Delta y$ quand on avance de $2$, pas de $1$ : divise par $2$ pour avoir la pente.",
+							"label": "Montée pour une avancée de 2"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pente de $(AB)$ : $m=\\dfrac{ {{eval:2*m}} }{2}=\\textcolor{{{color:primary.0}}}{{{m}}}$.",
+					"Avec $A$ : ${{ya}}={{m}}\\times({{xa}})+p$, donc $p={{eval:ya-m*xa}}$ ; la route a pour équation $y={{m}}x{{eval:ya-m*xa;+}}$.",
+					"Pour $x={{xc}}$ : $y={{m}}\\times {{xc}}{{eval:ya-m*xa;+}}=\\textcolor{{{color:primary.0}}}{{{eval:ya+m*(xc-xa)}}}$."
+				]
+			},
+			"hint": "Trouve d'abord l'équation réduite de la route, puis remplace $x$."
+		},
+		{
+			"statement": "Un taxi facture une prise en charge fixe, puis un prix par kilomètre. Une course de ${{x1}}$ km coûte ${{eval:a*x1+b}}$ €, une course de ${{eval:x1+dx}}$ km coûte ${{eval:a*(x1+dx)+b}}$ €. Le point (distance ; prix) décrit une droite.\n\nComplète le prix d'une course de ${{eval:4*x1}}$ km.\n\n$?$ €",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "x1",
+					"expression": "4|5"
+				},
+				{
+					"name": "dx",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*a*x1+b}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*(a*x1+b)}}",
+							"message": "Le prix n'est pas proportionnel à la distance : il y a une prise en charge, payée une seule fois.",
+							"label": "Proportionnalité"
+						},
+						{
+							"answer": "{{eval:4*a*x1}}",
+							"message": "Tu as oublié la prise en charge, comprise dans chaque course.",
+							"label": "Prise en charge oubliée"
+						},
+						{
+							"answer": "{{eval:4*x1/a+b}}",
+							"message": "Le prix au kilomètre est la variation de prix divisée par la variation de distance, pas l'inverse.",
+							"label": "Prix au km renversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Prix au kilomètre (pente) : $\\dfrac{ {{eval:a*(x1+dx)+b}}-{{eval:a*x1+b}} }{ {{dx}} }=\\textcolor{{{color:primary.0}}}{{{a}}}$ €.",
+					"Prise en charge : ${{eval:a*x1+b}}={{a}}\\times {{x1}}+p$, donc $\\textcolor{{{color:primary.0}}}{p={{b}}}$ €.",
+					"Prix d'une course de ${{eval:4*x1}}$ km : ${{a}}\\times {{eval:4*x1}}+{{b}}=\\textcolor{{{color:primary.0}}}{{{eval:4*a*x1+b}}}$ €."
+				]
+			},
+			"hint": "Les deux courses sont deux points de la droite : trouve sa pente, puis la prise en charge."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "10",
+				"d": "6"
+			},
+			"answers": ["-6", "16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe de la pente",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "10",
+				"d": "6"
+			},
+			"answers": ["6", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La température baisse quand l'altitude augmente : la pente est négative."
+			}
+		},
+		{
+			"description": "Erreur : variation sur 2 km",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "10",
+				"d": "6"
+			},
+			"answers": ["-12", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La température change de $\\Delta T$ en $2$ km : divise par la variation d'altitude pour l'avoir par kilomètre."
+			}
+		},
+		{
+			"description": "Erreur : pente renversée",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "10",
+				"d": "6"
+			},
+			"answers": ["-1/6", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé la variation d'altitude par la variation de température : la pente est $\\dfrac{\\Delta T}{\\Delta h}$."
+			}
+		},
+		{
+			"description": "Erreur : p = relevé à 1 km",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "10",
+				"d": "6"
+			},
+			"answers": ["-6", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$p$ est la température à l'altitude $0$, pas à $1$ km : remplace $h$ et $T$ par un relevé pour trouver $p$."
+			}
+		},
+		{
+			"description": "Erreur : signe de m dans p",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "10",
+				"d": "6"
+			},
+			"answers": ["-6", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec le relevé à $1$ km : $T=m\\times 1+p$ ; attention au signe de $m$."
+			}
+		},
+		{
+			"description": "Erreur : relevé à 3 km",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "10",
+				"d": "6"
+			},
+			"answers": ["-6", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la température relevée à $3$ km ; $p$ est la température à l'altitude $0$."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-2",
+				"ya": "1",
+				"m": "2",
+				"xc": "3"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : pente renversée",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-2",
+				"ya": "1",
+				"m": "2",
+				"xc": "3"
+			},
+			"answers": ["3.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé la variation de $x$ par celle de $y$ : la pente est $\\dfrac{y_B-y_A}{x_B-x_A}$."
+			}
+		},
+		{
+			"description": "Erreur : p oublié",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-2",
+				"ya": "1",
+				"m": "2",
+				"xc": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $m\\times x$ sans ordonnée à l'origine : la route ne passe pas par l'origine du repère."
+			}
+		},
+		{
+			"description": "Erreur : montée pour 2",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "-2",
+				"ya": "1",
+				"m": "2",
+				"xc": "3"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La route monte de $\\Delta y$ quand on avance de $2$, pas de $1$ : divise par $2$ pour avoir la pente."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"x1": "5",
+				"dx": "3"
+			},
+			"answers": ["44"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proportionnalité",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"x1": "5",
+				"dx": "3"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le prix n'est pas proportionnel à la distance : il y a une prise en charge, payée une seule fois."
+			}
+		},
+		{
+			"description": "Erreur : prise en charge oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"x1": "5",
+				"dx": "3"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la prise en charge, comprise dans chaque course."
+			}
+		},
+		{
+			"description": "Erreur : prix au km renversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"x1": "5",
+				"dx": "3"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le prix au kilomètre est la variation de prix divisée par la variation de distance, pas l'inverse."
+			}
+		}
+	]
+}
