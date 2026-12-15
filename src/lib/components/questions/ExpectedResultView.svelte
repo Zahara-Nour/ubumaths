@@ -34,9 +34,11 @@
 	interface Props {
 		result: ExpectedResult;
 		class?: string;
+		/** Lignes centrées (verso de la carte), comme la correction simple */
+		centered?: boolean;
 	}
 
-	let { result, class: className = '' }: Props = $props();
+	let { result, class: className = '', centered = false }: Props = $props();
 
 	/** La valeur seule : formule, ou texte en formule, couleur des solutions */
 	function valueMarkdown(value: string, context: 'math' | 'text'): string {
@@ -44,7 +46,7 @@
 	}
 </script>
 
-<div class="expected-result space-y-3 {className}" data-testid="expected-result">
+<div class="expected-result space-y-3 {className}" class:centered data-testid="expected-result">
 	{#each result.items as item, i (i)}
 		{#if item.kind === 'value'}
 			<div class="space-y-1 text-center" data-kind="value">
@@ -110,6 +112,15 @@
 	.expected-value {
 		font-size: calc(1.875rem * var(--font-scale, 1));
 		line-height: 1.3;
+	}
+
+	/* Centrée (verso de la carte) : énoncé rempli et lignes ; les choix d'un QCM
+	   gardent leur alignement de liste */
+	.centered :is([data-kind='filled-statement'], [data-kind='solution']) {
+		text-align: center;
+	}
+	.centered .line-row {
+		justify-content: center;
 	}
 
 	.line-row {

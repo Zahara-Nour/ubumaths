@@ -154,7 +154,8 @@ describe('FlashCard — verso sans réponse : le résultat attendu seul (3c)', (
 		const filled = expected!.querySelector<HTMLElement>('[data-kind="filled-statement"]');
 		expect(filled).not.toBeNull();
 		expect(formulas(filled!)).toContain('7 + \\textcolor{var(--expected-correct)}{3} = 10');
-		expect(back(container).querySelector('[data-testid="instruction"]')).toBeNull();
+		expect(back(container).querySelector('[data-testid="instruction"]')).toBeNull(); // Centrées sur la carte, comme la correction simple (David, 2026-12-15)
+		expect(getComputedStyle(filled!).textAlign).toBe('center');
 	});
 
 	it('case choix : le bon choix seul, avec sa lettre affichée', async () => {

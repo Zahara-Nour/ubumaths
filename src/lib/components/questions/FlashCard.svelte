@@ -639,6 +639,7 @@
 											<ExpectedResultView
 												result={expectedResult}
 												class={expectedSizeClasses[size]}
+												centered
 											/>
 										{:else}
 											<!-- Ni case ni correction : le verso ne reste pas muet -->
