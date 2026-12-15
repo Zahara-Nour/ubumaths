@@ -259,28 +259,17 @@
 		background: color-mix(in srgb, var(--color-primary) 10%, transparent);
 	}
 
+	/* Couleurs de la correction (`--color-answer-*`, app.css) : mêmes qu'au verso */
 	.choice-button.correct {
-		border-color: rgb(34, 197, 94); /* green-600 */
-		background: rgb(220, 252, 231); /* green-100 */
-		color: rgb(22, 101, 52); /* green-900 */
-	}
-
-	:global(.dark) .choice-button.correct {
-		border-color: rgb(34, 197, 94);
-		background: rgb(20, 83, 45); /* green-950 */
-		color: rgb(187, 247, 208); /* green-200 */
+		border-color: var(--color-answer-correct);
+		background: color-mix(in oklab, var(--color-answer-correct) 15%, transparent);
+		color: var(--color-foreground);
 	}
 
 	.choice-button.incorrect {
-		border-color: rgb(220, 38, 38); /* red-600 */
-		background: rgb(254, 226, 226); /* red-100 */
-		color: rgb(127, 29, 29); /* red-900 */
-	}
-
-	:global(.dark) .choice-button.incorrect {
-		border-color: rgb(220, 38, 38);
-		background: rgb(69, 10, 10); /* red-950 */
-		color: rgb(254, 202, 202); /* red-200 */
+		border-color: var(--color-answer-incorrect);
+		background: color-mix(in oklab, var(--color-answer-incorrect) 15%, transparent);
+		color: var(--color-foreground);
 	}
 
 	.choice-button.disabled {
@@ -318,13 +307,13 @@
 	}
 
 	.choice-button.correct .choice-letter {
-		background: rgb(34, 197, 94); /* green-600 */
-		color: white;
+		background: var(--color-answer-correct);
+		color: light-dark(#ffffff, #1a1a1a);
 	}
 
 	.choice-button.incorrect .choice-letter {
-		background: rgb(220, 38, 38); /* red-600 */
-		color: white;
+		background: var(--color-answer-incorrect);
+		color: light-dark(#ffffff, #1a1a1a);
 	}
 
 	.choice-content {

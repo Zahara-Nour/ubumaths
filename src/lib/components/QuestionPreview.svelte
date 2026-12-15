@@ -317,8 +317,10 @@
 						<Card.Title class="text-base">Aperçu visuel (tel que vu par l'étudiant)</Card.Title>
 					</Card.Header>
 					<Card.Content>
+						<!-- Retournée après « Valider » : le statut est au verso (plus de bandeau au recto) -->
 						<FlashCard
 							{interactive}
+							flipOnSubmit={interactive}
 							{instance}
 							size={displaySize}
 							{showCorrectionOnWrong}

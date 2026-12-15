@@ -13,12 +13,150 @@ couvre:
   - src/lib/utils/buddy-xp.ts
   - src/lib/utils/student-buddy-fetch.ts
   - 'src/routes/api/student/buddy/**'
-verifie: 2026-12-08
+verifie: 2026-12-15
 ---
 
 # Buddy System — Les Palotins
 
 > Le compagnon virtuel des eleves : ce que fait le code. Revérifiée en entier le 2026-12-08 (`verifie:`). Les parties de la specification d'origine qui n'ont jamais ete construites sont listees en fin de document (« Specifie, jamais construit »).
+
+## En clair
+
+### Ce que ça fait
+
+Chaque élève a un **Palotin**, un petit compagnon tiré d'_Ubu Roi_ (les hommes de main du Père
+Ubu). Il y en a trois, qui portent chacun une pièce de blason, d'où un lien avec la géométrie :
+
+- **Giron**, « le triangle qui fonce » : fonceur et enthousiaste (« Yes ! Bien joué ! ») ;
+- **Pile**, « la pointe qui observe » : calme, rêveur (« Bien vu, on dirait que les nombres t'ont
+  murmuré leur secret. ») ;
+- **Cotice**, « la diagonale qui relie » : le copain chaleureux (« Nickel ! Comme un tir cadré en
+  pleine lucarne ! »).
+
+**Le Palotin grossit avec le travail de l'élève.** Chaque réponse lui fait gagner des **pansées**
+(10 pour une bonne réponse, 3 pour une fausse : l'effort compte), et à force de pansées il passe des
+**tours de panse** (20 au plus). Les mots « pansées » et « tour de panse » jouent sur panse et
+pensée : l'appli n'affiche jamais « XP » ni « niveau ». Rapportent aussi des pansées : le premier
+exercice du jour, une branche du programme travaillée pour la première fois, les révisions
+espacées (20 pansées une fois par jour, après 10 cartes révisées dans la journée ou un paquet vidé),
+et la **Constance Royale** (plus bas). Les pansées ne s'achètent pas avec des gidouilles, ne se
+perdent jamais, et sont plafonnées à **100 par jour** (garde contre la triche), sauf les gros bonus
+de Constance. Le « jour » change à minuit en temps universel, soit 1 h ou 2 h du matin à Paris.
+
+**La Constance Royale** compte les **semaines** tenues d'affilée : une semaine est tenue quand
+l'élève a travaillé **3 jours** dedans. Le 3ᵉ jour rapporte 30 pansées ; aux 4ᵉ, 8ᵉ et 16ᵉ
+semaines tenues, un gros bonus à la place (50, 100, 300). Une semaine manquée remet la Constance à zéro **sans que le Palotin le
+dise ni que l'élève le voie** : pas de série perdue affichée. Son record, lui, reste affiché.
+
+**Où on le voit** :
+
+- **Dans sa maison** — l'accueil de l'élève et la Chatterie : le Palotin est toujours là, en bas à
+  droite. Il salue, lance une réplique de temps en temps (toutes les 45 à 90 secondes) et annonce les
+  nouvelles de la Chatterie (« 2 Mathoux font la sieste. », avec le lien « Aller à la Chatterie »).
+- **Ailleurs dans l'espace élève** : seulement un petit **écusson** à son blason. Le Palotin entre pour dire une
+  phrase et repart : une nouvelle (retour à fêter, nouveautés de la Chatterie) dès qu'il y en a une,
+  sinon au plus une fois toutes les 10 minutes (« des Mathoux font la sieste »).
+- **Pendant une séance** (Entraînement, révisions) : au plus **une réaction par séance**, après 5
+  bonnes réponses d'affilée ou 3 erreurs sur la même notion (un encouragement, jamais un indice),
+  jamais sur la dernière question. La question suivante attend qu'il soit reparti.
+- **En fin de série** (Entraînement, Course aux nombres, Contrôle blanc, Saisie, révisions) : une
+  carte « Cotice a gagné 12 pansées », avec une réplique, « Nouveau tour
+  de panse : 12 ! » s'il en a passé un, ou « Sa panse est pleine pour aujourd'hui… » si le plafond du
+  jour est atteint.
+
+**Ce qu'il fête** : la première activité de la semaine, 3, 5 ou 10 semaines actives d'affilée, le
+retour après une pause de 3 semaines ou plus (« Te revoilà ! Trop bien de bosser de nouveau
+ensemble ! »), et une question longtemps ratée enfin réussie (au moins 3 échecs d'affilée, le premier il y a
+au moins une semaine). **Ce qu'il ne dit jamais** : une
+absence, sa durée, une série perdue, une comparaison avec un camarade. Il ne fête qu'**après** une
+activité, et rien ne part hors du site (ni courriel ni notification).
+
+Toutes ses phrases sont **écrites à l'avance** (environ 150 par Palotin) : aucune IA, rien à
+payer, réponse immédiate.
+
+**Le prof** voit, pour ses classes actives (pas ses élèves hors classe), le Palotin de chaque élève, son tour de panse, sa Constance et
+sa dernière activité. **Ni l'admin ni le parent** n'ont de page sur les Palotins.
+
+### Comment s'en servir
+
+**L'élève** :
+
+1. **À son arrivée, il a déjà un Palotin, tiré au hasard.** Son accueil affiche un bandeau « Ton
+   Palotin, c'est Cotice. Choisis celui qui te ressemble ! » avec **« Choisir »** et une croix (le
+   bandeau ne revient plus, sur aucun appareil).
+
+<!-- capture: /dashboard compte=eleve zone="div:has(> button[aria-label='Fermer le rappel'])" -->
+
+![Le bandeau de l'accueil élève sur téléphone : le visage de Cotice, « Ton Palotin, c'est Cotice. Choisis celui qui te ressemble ! », le bouton « Choisir » et la croix](images/palotin-bandeau.webp)
+
+2. **« Choisir »** ouvre un petit quiz de 4 questions (« Un exercice te resiste. Tu fais quoi ? »,
+   « Les maths pour toi c'est... », sans accents à l'écran), qu'on quitte par « Plus tard ». À la fin : « On te suggere Pile ! »,
+   puis les trois Palotins en cartes, le suggéré en premier. L'élève touche celui qu'il veut, puis
+   confirme : « Tu pars avec Pile ? » → « Oui, c'est parti ! ». Ce premier choix est **gratuit et ne
+   compte pas** comme un changement.
+3. **Toucher son Palotin** (ou l'écusson) ouvre sa fiche : « Tour de panse 11 », « 56 / 200
+   pansées » avec une barre, « Constance Royale : 3 semaines » (seulement si elle dépasse 0),
+   « Cette semaine : 2 jours sur 3 », « Record : 5 semaines », et le bouton **« Changer de
+   Palotin »**.
+4. **Changer de Palotin** : le premier changement est gratuit, les suivants coûtent **50
+   gidouilles**. Les pansées sont toujours gardées.
+
+Rien d'autre à faire : le Palotin gagne ses pansées tout seul quand l'élève travaille.
+
+**Le prof** — menu « Récompenses », onglet **« Palotins »** : une carte par classe active, avec
+« 18/24 eleves avec un Palotin », le tour de panse moyen (« Niv. moy. »), la Constance moyenne et combien d'élèves
+ont chaque Palotin. Un clic sur la carte déplie la liste des élèves : nom, Palotin, tour de panse
+avec sa barre, Constance en semaines, dernière activité. Le prof ne peut rien y changer.
+
+### Les décisions et pourquoi
+
+- **Le Palotin mesure l'effort et la régularité, pas le talent ni l'argent** : une erreur rapporte
+  aussi des pansées, elles ne s'achètent pas et ne se perdent jamais. C'est ce qui le distingue des
+  gidouilles (qu'on dépense) et des cartes VIP (qu'on collectionne).
+- **« Pansées » et « tour de panse »** (David, 2026-10-18) : le Compendium interdit « XP » et
+  « niveau » à l'écran.
+- **Constance en semaines, pas en jours** (David, 2026-10-18) : 3 jours travaillés par semaine, du
+  lundi au dimanche ; l'ancien bonus de série quotidienne a disparu.
+- **Aucune série perdue dite ni montrée, aucune absence reprochée** (chantier « régularité »,
+  2026-11-12) : le Palotin fête un retour, joyeux, sans dire combien de temps l'élève est parti.
+  L'ancienne réplique triste « Tu m'as manqué » a été retirée. Après une erreur, il est **déterminé**
+  (sourire en coin), pas triste.
+- **Retour = 21 jours d'absence ou plus** (2026-10-21) : 14 jours attraperaient les petites vacances.
+- **Le Palotin n'est plus affiché partout** (2026-11-11) : il vit dans sa maison (accueil, Chatterie)
+  et ne fait que passer ailleurs, au plus une fois toutes les 10 minutes, pour ne pas encombrer.
+- **Jamais pendant une question, une réaction au plus par séance, jamais d'indice** (2026-11-11) :
+  il ne doit ni distraire ni aider à répondre.
+- **Un Palotin tiré au hasard dès l'inscription** (2026-12-08) : le quiz obligatoire bloquait
+  l'élève à son arrivée ; il le fait maintenant quand il veut, ou jamais.
+- **Phrases écrites à l'avance plutôt qu'une IA** : instantané et gratuit.
+- **Seul le serveur écrit le Palotin** (2026-10-18) : l'élève ne peut pas se donner des pansées.
+- **Le jour du dernier passage n'est lisible que par le serveur** (2026-10-21), ni par le prof ni
+  par l'admin ; il figure dans l'export des données de l'élève.
+- **Accepté** : deux onglets ouverts peuvent fêter deux fois la même semaine ; une panne au mauvais
+  moment peut laisser un changement de Palotin non payé (plutôt qu'un élève débité sans changement).
+- **Pas de classement des Palotins, pas de pansées données par le prof** : décisions tenues.
+
+### Ce qu'on pourrait améliorer
+
+- **La page de choix du Palotin est à refaire** (David, 2026-12-08, autre chantier) ; ses textes,
+  comme le quiz, sont sans accents (« Reponds a 4 questions », « On te suggere »).
+- **Changer de Palotin : un seul message d'erreur du serveur**, « Erreur lors du changement de
+  Palotin », quelle qu'en soit la raison (solde changé entre-temps, conflit, panne). Le manque de
+  gidouilles connu d'avance, lui, est bien dit (« Il te faut 50 gidouilles (tu en as 12). ») (V311).
+- **Révision faite quand la panse était déjà pleine : aucune carte**, ni gain ni « Sa panse est
+  pleine », contrairement aux autres séances ; et « eleves » sans accent sur la page du prof (V269).
+- La page du prof affiche **« Niv. moy. »** (le mot « niveau », banni ailleurs), n'a **pas de titre
+  français** dans ses onglets (« Gamification », « Rewards », « Marche ») et s'ouvre toutes classes
+  repliées (V310 pour « Niv. moy. »).
+- **Écrit mais jamais joué** (M78) : des phrases sur les thèmes, les cartes VIP et les anciennes
+  séries de jours, 10 anecdotes par Palotin, et le bonus « exercice corrigé après une erreur » ;
+  seule la première réplique de présentation de chaque Palotin sert.
+- **Prévu à l'origine, jamais construit** : des tenues (skins) et accessoires, dont la table existe
+  sans servir (M63) ; des cartes VIP pour le Palotin (pansées doublées, Constance protégée) ; des
+  déblocages par tour de panse (au-delà des répliques de lore dès le tour 5) ; des indices.
+- Le Palotin pourrait un jour rappeler les devoirs et les révisions dues (chantier suivant prévu
+  le 2026-11-11).
+- Pendant la pause du Palotin en séance, **le chrono de la question continue** (limite connue).
 
 ## Concept
 

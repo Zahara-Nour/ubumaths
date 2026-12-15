@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Cours : compléter la relation entre P(A ∪ B) et P(A ∩ B)",
+	"description": "Compléter la relation : P(A ∪ B) = P(A) + P(B) − P(A ∩ B), et P(A ∩ B) = P(A) + P(B) − P(A ∪ B)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tous évènements $A$ et $B$ : $P(A \\cup B) = P(A) + P(B) - \\ldots$\n\n```choix\n- $P(A \\cap B)$\n- $P(A) \\times P(B)$\n- $1$\n- $P(A \\cup B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\textcolor{{{color:primary.0}}}{P(A \\cup B) = P(A) + P(B) - P(A \\cap B)}$ : on retire une fois les issues comptées deux fois.",
+					"C'est la relation $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$ du cours."
+				]
+			},
+			"hint": "Dans $P(A) + P(B)$, les issues de $A \\cap B$ sont comptées deux fois."
+		},
+		{
+			"statement": "Pour tous évènements $A$ et $B$ : $P(A \\cap B) = P(A) + P(B) - \\ldots$\n\n```choix\n- $P(A \\cup B)$\n- $P(A) \\times P(B)$\n- $1$\n- $P(A \\cap B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$, on tire $\\textcolor{{{color:primary.0}}}{P(A \\cap B) = P(A) + P(B) - P(A \\cup B)}$.",
+					"$P(A) \\times P(B)$ n'est pas au programme de la relation."
+				]
+			},
+			"hint": "Dans $P(A) + P(B)$, les issues de $A \\cap B$ sont comptées deux fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "P(A ∩ B)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(A ∪ B)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P(A ∪ B)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(A ∩ B)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

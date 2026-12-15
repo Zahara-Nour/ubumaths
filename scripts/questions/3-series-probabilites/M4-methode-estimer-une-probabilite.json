@@ -1,0 +1,147 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "3-035"
+	},
+	"title": "Méthode : estimer une probabilité par une fréquence",
+	"description": "Estimer une probabilité par la fréquence sur un grand nombre de répétitions ; choisir l'estimation qui porte sur le plus de répétitions",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une punaise peut tomber pointe en haut ou pointe en bas. Pour estimer la probabilité qu'elle tombe pointe en haut, on :\n\n```choix\n- la lance un grand nombre de fois et on calcule la fréquence de « pointe en haut »\n- la lance deux fois et on regarde le résultat\n- dit $\\dfrac{1}{2}$, car il y a deux issues\n- ne peut rien faire : cette probabilité ne se calcule pas\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux issues n'ont pas la même chance : $\\dfrac{1}{2}$ ne convient pas.",
+					"On $\\textcolor{{{color:primary.0}}}{\\text{répète un grand nombre de fois}}$ : la fréquence se stabilise autour de la probabilité et l'estime."
+				]
+			},
+			"hint": "Une fréquence est d'autant plus fiable qu'elle porte sur beaucoup de répétitions."
+		},
+		{
+			"statement": "Pour estimer la probabilité qu'une punaise tombe pointe en haut, Inès l'a lancée ${{p}}$ fois et Malo ${{g}}\\,000$ fois. Quelle estimation choisir ?\n\n```choix\n- celle de Malo, qui a fait le plus de lancers\n- celle dont la fréquence est la plus proche de $0{,}5$\n- celle d'Inès, qui a lancé en premier\n- les deux se valent\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "10..30"
+				},
+				{
+					"name": "g",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Plus il y a de lancers, plus la fréquence est proche de la probabilité, en général.",
+					"On choisit $\\textcolor{{{color:primary.0}}}{\\text{l'estimation de Malo}}$ : ${{g}}\\,000$ lancers contre ${{p}}$."
+				]
+			},
+			"hint": "Une fréquence est d'autant plus fiable qu'elle porte sur beaucoup de répétitions."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "grand nombre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux fois",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1/2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "le plus de lancers",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"g": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proche de 0,5",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"g": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : le premier",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"g": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : se valent",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"g": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

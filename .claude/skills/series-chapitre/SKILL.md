@@ -424,6 +424,9 @@ Pièges propres à ces modèles :
   s'écrivent sur sa branche, pas dans le dépôt principal (Ajustement affine de 1re G, 2026-12-15).
 - Arrêter son `pnpm dev` du worktree **avant** `pr:merger` : sinon ses caches (`.svelte-kit`, `.vite`) laissent le
   dossier du worktree sur le disque (« Directory not empty »), et son effacement demande David.
+- Message d'erreur prévu : `$i$` (un indice, un compteur) est lu comme le nombre imaginaire et la spec reste rouge ;
+  nommer la variable autrement (`$k$`). `\sqrt{ 20 }` est réécrit `\sqrt{20}` : recopier le message « obtenu »
+  (Racine carrée de 3e, 2026-12-15).
 
 ## 5. Le fichier des séries
 

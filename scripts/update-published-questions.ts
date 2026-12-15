@@ -46,7 +46,7 @@
  *          fonctions-affines-erreurs-3, algebre-erreurs-6, grands-nombres-erreurs-tspe,
  *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
  *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement,
- *          racine-carree-erreurs-3, probabilites-erreurs-6, series-2de-signe
+ *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3, series-2de-signe
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1175,6 +1175,18 @@ const PROBABILITES_ERREURS_6: readonly string[] = [
 	'd8a1484c-3a3c-46ca-8396-5aaacd8c261f' // CM2 6 « Lis le diagramme circulaire »
 ];
 
+/** Chantier `series-3e-probabilites` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Simuler pour prévoir : les probabilités » (3e) ; rien d'autre ne change */
+const PROBABILITES_ERREURS_3: readonly string[] = [
+	'247fddd1-1467-46db-888a-0871b02617c5', // 4 2 « Évènement contraire »,
+	'302655b9-3be3-485c-9d68-0a5fcf49dad4', // 3 « Stabilisation des fréquences »,
+	'abd1eeb7-24dd-4f51-bb29-0c85223cd553', // 4 « Contraire, réunion, intersection »,
+	'b28ed4fa-8a9c-4aaa-986f-00da7fde2215', // 4 « Deux épreuves »,
+	'bb4dc318-4dbc-4411-92f2-5c27a67763e0', // 4 « Fréquences et probabilités »,
+	'cd2ffd9b-287b-4409-9384-9060b5ad3fe0', // 3 « Probabilité de A ou B, de A et B »,
+	'e73b947f-b2c7-4003-97b3-32ec00ffdaf4' // 4 « Probabilité d'un évènement »
+];
+
 /** Chantier `series-1gen-lineaire` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Ajouter la même quantité : la variation linéaire » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_LINEAIRE: readonly string[] = [
@@ -1474,6 +1486,10 @@ const LOTS: Record<string, Lot> = {
 	'probabilites-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-probabilites-erreurs',
 		cibles: PROBABILITES_ERREURS_6
+	},
+	'probabilites-erreurs-3': {
+		dossier: 'scripts/questions/3-series-probabilites-publies',
+		cibles: PROBABILITES_ERREURS_3
 	}
 };
 

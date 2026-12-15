@@ -2,14 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : migration appliquée, relecture des brouillons demandée._
+_Mis à jour le 2026-12-15 : chantier clos._
 
-- **État** : lot et migration mergés (#4161) ; migration appliquée en prod (partie avec le `db:migrate` de la session
-  « sixieme ») ; 13 brouillons rangés, vérifiés en prod · **Prochaine action** : après la relecture, publication
-  (`publier-lot`) et `update-published-questions --lot racine-carree-erreurs-3 --publier` par David, depuis le dépôt
-  principal ; puis le fichier des séries dans `ubumaths-wt-series-3e-racine-carree-fichier` · **En attente de
-  David** : relecture des 13 brouillons (`/dev/modeles?noeud=3&statut=draft`) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun.
+- **État** : fait. 13 modèles neufs publiés et rangés, 11 publiés complétés (erreurs prévues), 13 séries en prod
+  (12 du bloc + 1 de Préparation), `scripts/series/chapitres/3-racine-carree.json` (#4161, #4168) · **Prochaine
+  action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -57,7 +54,7 @@ Aucun Cours ni Méthode de 3e. Aucun modèle de ces notions rangé sous un autre
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-15)
 
-Données : [`questions/series-3e-racine-carree-composition.py`](questions/series-3e-racine-carree-composition.py).
+Données : [`questions/series-3e-racine-carree-composition.py`](../../wip/questions/series-3e-racine-carree-composition.py).
 Page unique : https://claude.ai/artifact/28gpppuzN87xAcTkMVokwU
 
 | Partie                | Groupe                      | Notion               | Types                           |
@@ -206,3 +203,7 @@ Bilans (composition validée) : C2, C3, M1, M3, P1 (partie 1) ; C5, M4, A1 (part
 - 2026-12-15 : PR #4161 mergée (CI verte) ; `db push --dry-run` : seule `20261215180804_…racine_carree…` en attente.
 - 2026-12-15 : migration appliquée en prod par le `db:migrate` de la session « sixieme » ; vérifié (MCP) : 13
   brouillons, chacun sur son nœud avec un seul point (3-008 ×5, 3-009 ×2, 3-046 ×2, 3-049 ×2, 3-053 ×2).
+- 2026-12-15 : 13 modèles publiés par David (`publier-lot`), 11 publiés complétés (`update-published-questions`, 11/11
+  relus conformes) ; 13 séries créées en prod par David (13 rattachées, 0 chapitre lié), vérifiées (MCP) ; #4168
+  mergée. `3806ee3d` (forme `S = {…}`) inscrit au registre (D55) pour le lot de reprise des énoncés. Préparation de
+  2de « Carrés, racines carrées et inverses » ouverte par C4 et C5 (PR #4170). Chantier clos, journal archivé.

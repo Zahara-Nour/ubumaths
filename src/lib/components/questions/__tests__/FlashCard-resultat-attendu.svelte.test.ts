@@ -154,7 +154,8 @@ describe('FlashCard — verso sans réponse : le résultat attendu seul (3c)', (
 		const filled = expected!.querySelector<HTMLElement>('[data-kind="filled-statement"]');
 		expect(filled).not.toBeNull();
 		expect(formulas(filled!)).toContain('7 + \\textcolor{var(--expected-correct)}{3} = 10');
-		expect(back(container).querySelector('[data-testid="instruction"]')).toBeNull();
+		expect(back(container).querySelector('[data-testid="instruction"]')).toBeNull(); // Centrées sur la carte, comme la correction simple (David, 2026-12-15)
+		expect(getComputedStyle(filled!).textAlign).toBe('center');
 	});
 
 	it('case choix : le bon choix seul, avec sa lettre affichée', async () => {
@@ -385,10 +386,10 @@ describe('FlashCard — réponse déjà enregistrée (3c)', () => {
 });
 
 /**
- * Recto et verso d'accord (ajustement du lot 3) : le bandeau du recto dit le
- * même statut global que le badge du verso — barème de l'évaluation (Q105).
+ * Statut après « Valider » : la pastille du verso seule, au barème de
+ * l'évaluation (Q105) ; plus de bandeau au recto (David, 2026-12-15).
  */
-describe('FlashCard interactive — recto et verso disent le même statut', () => {
+describe('FlashCard interactive — le statut est sur le verso seulement', () => {
 	const twoTextBlanks = instance({
 		statement: resolvedMarkdown('Le triangle est {{blank:0}} et {{blank:1}}.'),
 		blanks: [
@@ -397,28 +398,40 @@ describe('FlashCard interactive — recto et verso disent le même statut', () =
 		]
 	});
 
-	it('une case vide sur deux : « ½ point » au recto et au verso', async () => {
+	it('une case vide sur deux : « ½ point » au verso, rien au recto', async () => {
 		const { container } = await show({ instance: twoTextBlanks, interactive: true });
 		const inputs = front(container).querySelectorAll<HTMLInputElement>('input');
 		await userEvent.fill(inputs[0], 'isocèle');
 		await submit(container);
-		const banner = front(container).querySelector('[data-testid="front-verdict"]');
-		expect(banner?.textContent).toContain('½ point');
-		expect(banner?.getAttribute('data-kind')).toBe('half');
-		expect(back(container).querySelector('[data-testid="global-verdict"]')?.textContent).toContain(
-			'½ point'
-		);
+		await expect
+			.poll(() =>
+				back(container).querySelector('[data-testid="global-verdict"]')?.getAttribute('data-kind')
+			)
+			.toBe('half');
+		const badge = back(container).querySelector('[data-testid="global-verdict"]');
+		expect(badge?.textContent).toContain('½ point');
+		expect(front(container).querySelector('[data-testid="front-verdict"]')).toBeNull();
 	});
 
-	it('réponse fausse : « Faux » au recto et au verso', async () => {
+	it('réponse fausse : « Faux » au verso, rien au recto', async () => {
 		const { container } = await show({ instance: calc, interactive: true });
 		await typeInPrompt(container, '9');
 		await submit(container);
-		expect(front(container).querySelector('[data-testid="front-verdict"]')?.textContent).toContain(
-			'Faux'
-		);
-		expect(back(container).querySelector('[data-testid="global-verdict"]')?.textContent).toContain(
-			'Faux'
-		);
+		await expect
+			.poll(() => back(container).querySelector('[data-testid="global-verdict"]')?.textContent)
+			.toContain('Faux');
+		expect(front(container).querySelector('[data-testid="front-verdict"]')).toBeNull();
+		expect(front(container).textContent).not.toContain('Tentative');
+	});
+
+	// Recto après « Valider » : figé mais lisible, jamais grisé (David, 2026-12-15)
+	it('recto après « Valider » : une case texte n’est pas estompée', async () => {
+		const { container } = await show({ instance: twoTextBlanks, interactive: true });
+		const inputs = front(container).querySelectorAll<HTMLInputElement>('input');
+		await userEvent.fill(inputs[0], 'isocèle');
+		await userEvent.fill(inputs[1], 'carré');
+		await submit(container);
+		await expect.poll(() => inputs[0].disabled).toBe(true);
+		for (const input of inputs) expect(getComputedStyle(input).opacity).toBe('1');
 	});
 });

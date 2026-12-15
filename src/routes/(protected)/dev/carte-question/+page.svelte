@@ -570,6 +570,7 @@
 			{#key selectedQuestionType}
 				<FlashCard
 					{interactive}
+					flipOnSubmit={interactive}
 					instance={currentInstance as QuestionInstance}
 					onAnswerSubmit={handleAnswerSubmit}
 					_onAnswerChange={handleAnswerChange}

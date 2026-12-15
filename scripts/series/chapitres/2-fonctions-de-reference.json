@@ -1027,6 +1027,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : la fonction carré",
+					"templateId": "53a974d3-4072-4625-866b-c70e5d2a47cb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction carré en 3e, vrai ou faux",
+					"templateId": "30483b6a-6df4-4c0f-a676-78ff02e71490",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
 					"modele": "Carré et racine carrée",
 					"templateId": "4df558f0-37b9-4093-a3e4-fdc45a05e847",
 					"quantity": 1,

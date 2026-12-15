@@ -1,0 +1,59 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Méthode : les étapes pour calculer P(A ∪ B)",
+	"description": "Étapes à ranger : écrire A et B, puis A ∩ B, les probabilités, la relation",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à douze faces. $A$ est l'évènement « obtenir un nombre pair » et $B$ l'évènement « obtenir un multiple de $3$ ». On veut calculer $P(A \\cup B)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire $A$ et $B$ comme des ensembles d'issues.\n- Écrire l'évènement $A \\cap B$.\n- Calculer $P(A)$, $P(B)$ et $P(A \\cap B)$.\n- Calculer $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$A=\\{2;4;6;8;10;12\\}$, $B=\\{3;6;9;12\\}$, donc $A \\cap B=\\{6;12\\}$.",
+					"$P(A \\cup B)=\\dfrac{6}{12}+\\dfrac{4}{12}-\\dfrac{2}{12}=\\textcolor{{{color:primary.0}}}{\\dfrac{8}{12}=\\dfrac{2}{3}}$."
+				]
+			},
+			"hint": "Pour calculer $P(A \\cap B)$, il faut d'abord savoir quelles issues sont dans $A$ et dans $B$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

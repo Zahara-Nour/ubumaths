@@ -39,6 +39,7 @@ beforeAll(async () => {
 
 // Functions
 const front = (c: HTMLElement) => c.querySelector('.flip-card-front') as HTMLElement;
+const back = (c: HTMLElement) => c.querySelector('.flip-card-back') as HTMLElement;
 
 function lineFields(c: HTMLElement): MathfieldElement[] {
 	return [...front(c).querySelectorAll<MathfieldElement>('.resolution math-field')];
@@ -84,7 +85,8 @@ describe('FlashCard — case résolution', () => {
 				)
 			)
 			.toEqual(['not-equivalent', undefined]);
-		expect(front(container).textContent).toContain(
+		// Plus de bandeau au recto (David, 2026-12-15) : le message passe au verso
+		expect(back(container).textContent).toContain(
 			"La ligne 1 n'a pas les mêmes solutions que la précédente."
 		);
 	});
