@@ -178,6 +178,60 @@ describe("« Aujourd'hui » lu par l'élève", () => {
 		expect(view.items.map((line) => line.item.itemId)).toEqual(['rentree']);
 	});
 
+	it("l'été : l'année de l'école finie et aucune en cours, c'est les vacances", async () => {
+		// L'année va jusqu'à J+200 ; à J+230, plus d'année en cours (David, 2026-12-15).
+		const view = await getStudentToday(
+			eleve,
+			eleveId,
+			boite([travail('demain', isoPlus(231))]),
+			midi(isoPlus(230))
+		);
+		expect(view.mode).toBe('holidays');
+		expect(view.items).toEqual([]);
+	});
+
+	it("le dernier jour de l'année scolaire n'est pas encore l'été", async () => {
+		const view = await getStudentToday(eleve, eleveId, boite([]), midi(isoPlus(200)));
+		expect(view.mode).toBe('school');
+	});
+
+	it("une école sans aucune année saisie n'est jamais en vacances", async () => {
+		const sansAnnee = (
+			await un<{ id: string }>(
+				`insert into public.schools (name, city, country) values ('École ZZ sans année', 'Ville ZZ', 'France') returning id`
+			)
+		).id;
+		const autre = await TestData.profile().withRole('student').create();
+		await pg.query('update public.profiles set school_id = $1 where id = $2', [
+			sansAnnee,
+			autre.id
+		]);
+		const autreClasse = ((await TestData.class().create()) as { id: string }).id;
+		await pg.query('update public.classes set school_id = $1 where id = $2', [
+			sansAnnee,
+			autreClasse
+		]);
+		await pg.query(
+			`insert into public.class_members (class_id, student_id, joined_at)
+			 values ($1, $2, now() - interval '30 days')`,
+			[autreClasse, autre.id]
+		);
+		const client = createClient<Database>(SUPABASE_URL, ANON_KEY, {
+			auth: { persistSession: false, autoRefreshToken: false }
+		});
+		const { error } = await client.auth.signInWithPassword({
+			email: autre.email,
+			password: DEFAULT_TEST_PASSWORD
+		});
+		if (error) throw new Error(`connexion impossible : ${error.message}`);
+		try {
+			const view = await getStudentToday(client, autre.id, boite([]), midi(today));
+			expect(view.mode).toBe('school');
+		} finally {
+			await pg.query('delete from public.schools where id = $1', [sansAnnee]);
+		}
+	});
+
 	it('hors vacances : le prochain cours est le lendemain', async () => {
 		const view = await getStudentToday(
 			eleve,

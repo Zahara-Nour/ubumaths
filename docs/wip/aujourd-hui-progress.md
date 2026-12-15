@@ -6,10 +6,9 @@ _Mis à jour le 2026-12-15, après #4159._
 
 - **État** : PR 1 **mergée** (#4159) ; migration des vacances **en prod** (`db:migrate`, policy
   vérifiée). Code pas encore en prod : il part au prochain `deploy:prod` (demandé par David).
-- **Prochaine action** : selon la réponse de David, petite PR « été + libellé », puis PR 2
+- **Prochaine action** : PR « été + libellé » (branche `feat/aujourd-hui-ete`), puis PR 2
   (automatismes de 1re, Q4a/Q4b → A).
-- **En attente de David** : été (reco : vacances si l'année de l'école est finie et aucune en
-  cours ; pas d'école ou pas d'année → non) ; « (5 min) » (reco : le retirer).
+- **En attente de David** : rien.
 - **Pièges** : D54 ; la ligne révisions compte les cartes nouvelles des chapitres ; une séance
   future est un brouillon masqué. Le worktree `../ubumaths-wt-aujourd-hui` n'a pas pu être
   retiré (fichiers non suivis restants) : à ranger.
@@ -169,3 +168,10 @@ classes). Migration additive (une policy de lecture), tests d'intégration rouge
   « (5 min) » gardé tel que validé, alors que la séance de révision peut être plus longue.
 - Tests à l'écran de « Mon travail » (6 specs, `ordi-chrome`) : 90 verts ; 2 rouges rejoués seuls,
   hors de cette PR (tournoi du démineur : 21 participants dans la base locale ; séance « Saisie »).
+- **Été et libellé → recos suivies (2026-12-15, « je te suis »)** : l'été compte comme des
+  vacances quand l'école a une année finie et aucune en cours (`betweenSchoolYears` de
+  `getClassSessionCalendar`) ; sans école ou sans année saisie, jamais. « (5 min) » retiré : la
+  ligne dit « Réviser quelques cartes ». Tests rouges puis verts (été en intégration, libellé).
+- Revue `code-reviewer` (PR été) : aucun bloquant ; mock complété ; cas « dernier jour de l'année »
+  testé. **Limite à dire à David** : une école dont on oublie de saisir l'année suivante reste
+  « en vacances » sans fin (borne possible : année finie depuis moins de N jours).

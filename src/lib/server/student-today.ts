@@ -81,7 +81,10 @@ async function readClassCalendar(
 		});
 		return {
 			nextSession: nextSession ?? null,
-			onHoliday: todayMs !== null && isWithinHoliday(todayMs, calendar.holidays)
+			// L'été (entre deux années de l'école) compte comme des vacances
+			onHoliday:
+				calendar.betweenSchoolYears ||
+				(todayMs !== null && isWithinHoliday(todayMs, calendar.holidays))
 		};
 	} catch (err) {
 		logger.error(`Calendrier de la classe ${classId} illisible :`, err);

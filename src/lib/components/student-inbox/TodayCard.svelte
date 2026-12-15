@@ -65,7 +65,7 @@
 				class="flex items-center gap-2 rounded-md border p-3 transition-colors hover:bg-accent/50"
 			>
 				<Layers class="h-4 w-4 text-primary" />
-				<span class="font-medium">Réviser quelques cartes (5 min)</span>
+				<span class="font-medium">Réviser quelques cartes</span>
 				<ChevronRight class="ml-auto h-4 w-4 text-muted-foreground" />
 			</a>
 		{/if}
