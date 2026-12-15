@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, brouillons validés par David._
+_Mis à jour le 2026-12-15, fichier des séries prêt, écriture en prod à lancer par David._
 
-- **État** : 14 brouillons en prod, 13 publiés complétés ; migration `20261215125439` jouée en prod (rien en attente),
-  rangement vérifié (14/14 : bon nœud, bon tag, toujours `draft`) · **Prochaine action** : 14 brouillons validés par David
-  (« je valide »), simulation `publier-lot` : 14 passent ; après la publication, fichier des séries (skill
-  `series-chapitre` § 5) · **En attente de David** : `publier-lot --dir scripts/questions/2-series-droites --publier` · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
-  aucun.
+- **État** : 14 neufs publiés (David) ; fichier `scripts/series/chapitres/2-droites.json` (22 séries, 124 q.) généré
+  par `docs/wip/questions/series-seconde-droites-fichier.py` ; simulation prod : 22 prêtes, 0 refus ; essai local
+  vert · **Prochaine action** : après l'écriture, vérifier en prod (22 séries, 22 rattachements, 0 publication : aucun
+  chapitre lié), commiter les ids, PR, merge, puis finir (§ 6 du skill) · **En attente de David** :
+  `creer-series-chapitre --publier` sur le fichier du worktree · **Pièges en cours** : modèle de chapitre en `draft`,
+  lié à aucune classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-droites-fichier`,
+  `feat/series-seconde-droites-fichier`.
 
 ---
 
@@ -164,3 +166,11 @@ series-2de-droites --publier` (13/13 modifiés, relus conformes). Migration
   `migration list --linked` et `db:migrate` reportés.
 - 2026-12-15 : migration de rangement jouée en prod (par une autre voie), rangement relu : 14/14 conformes. Relecture
   dans `/dev/modeles` : David valide les 14 brouillons. Simulation `publier-lot` : 14 passent le contrôle.
+- 2026-12-15 : David publie les 14 neufs (`publier-lot --publier`, 14/14). Worktree
+  `ubumaths-wt-series-seconde-droites-fichier`. Fichier des séries généré (22 séries dont la Préparation, 124 questions,
+  comme la composition) ; ids des 31 modèles existants (tous publiés) et des 6 nœuds lus en prod. Simulation prod : 22
+  prêtes, 0 refus. Essai local sur une copie : les 14 neufs locaux (brouillons d'un essai précédent) publiés en SQL,
+  chapitre « Équations de droites (essai) » créé dans « Seconde Locale », lié au modèle, Préparation reliée par
+  `source_id` ; 22 enregistrées, rattachées, publiées ; relance : 0 écriture ; `pnpm voir` prof (ordi) et élève (petit
+  téléphone) : Préparation dans sa section, deux parties, groupes, deux bilans, « Pour aller plus loin », 0 erreur de
+  console.
