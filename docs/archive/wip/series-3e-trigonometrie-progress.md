@@ -5,7 +5,8 @@
 _Mis à jour le 2026-12-15 : chantier clos._
 
 - **État** : chantier clos : 13 séries en prod (11 du bloc + 2 de Préparation), rattachées au modèle, 0 chapitre lié ;
-  13 modèles neufs publiés, `22d947f4` complété ; `scripts/series/chapitres/3-trigonometrie.json` (#4150) ·
+  13 modèles neufs publiés, `22d947f4` complété ; `scripts/series/chapitres/3-trigonometrie.json` (#4150) ; `1044ba78` et
+  `9a57f548` en tête de la Préparation « Cosinus et sinus dans un triangle rectangle » de 1re spé (#4152) ·
   **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
   branche** : aucun.
 
