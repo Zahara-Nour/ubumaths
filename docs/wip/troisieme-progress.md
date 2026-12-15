@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-15, chapitre 9 fait._
 
 - **État** : chapitres 1 à 9 faits (séries en prod, 0 classe liée) ; ch. 10 en cours (`series-3e-fonctions-affines`,
-  composition proposée) · **Prochaine action** : suivre le journal du ch. 10 · **En attente de David** : validation de la
-  composition du ch. 10 · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+  phase 0 du lot validée, lot en écriture) · **Prochaine action** : suivre le journal du ch. 10 · **En attente de
+  David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 

@@ -4,11 +4,11 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : composition validée par David (2026-12-15) ; phase 0 du lot proposée · **Prochaine action** : à la
-  réponse de David, worktree `ubumaths-wt-series-3e-fonctions-affines`, générateur du lot, `question:specs`, essai
-  local, page à cocher · **En attente de David** : « oui » ou remarques sur la phase 0 · **Pièges en cours** : titres
-  de groupe du ch. 7 déjà pris (« Définition et image », « Représentation graphique ») · **Worktree / branche** :
-  aucun.
+- **État** : phase 0 du lot validée par David (2026-12-15) ; lot en écriture dans le worktree · **Prochaine
+  action** : générateur `docs/wip/questions/series-3e-fonctions-affines.py`, `question:specs`, essai local, page à
+  cocher, PR du lot · **En attente de David** : rien · **Pièges en cours** : titres de groupe du ch. 7 déjà pris
+  (« Définition et image », « Représentation graphique ») · **Worktree / branche** :
+  `ubumaths-wt-series-3e-fonctions-affines`, `feat/series-3e-fonctions-affines`.
 
 ---
 
@@ -80,7 +80,7 @@ groupes, bilan sous « Fonctions affines ») ; **2. oui** (noms de groupe distin
 aller plus loin », `8725107f` v0 seule) ; **4. oui** (`niveauxPreparation` = `["5"]`, `niveauxAcceptes` vide) ;
 **5. oui** (`b213f446` déplacé dans la migration du lot).
 
-## Lot des modèles : phase 0 (proposée le 2026-12-15)
+## Lot des modèles : phase 0 (proposée le 2026-12-15, validée par David le même jour : « oui »)
 
 11 modèles neufs, en brouillon, `grades: ['3']`, un point de 3e par modèle, titres vérifiés absents de la prod.
 Cartes = modèles à part (`courseCard`, non évaluables) ; vrai/faux et Méthodes = choix **simple**, sans calcul (le
