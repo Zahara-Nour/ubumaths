@@ -7,7 +7,8 @@ couvre:
   - 'src/lib/components/{moderation,notifications,student-inbox}/**'
   - 'src/lib/components/{AddFriend,FriendRequests,FriendsList,OnlineStatus}.svelte'
   - 'src/lib/stores/{privateMessages,notifications,hashtags}.svelte.ts'
-  - 'src/lib/server/{notifications,auto-notifications,warnings,student-inbox}.ts'
+  - 'src/lib/server/{notifications,auto-notifications,warnings,student-inbox,student-today}.ts'
+  - src/lib/utils/student-today.ts
   - 'src/lib/server/validation/{messages,moderation,notifications,warnings}.ts'
   - src/lib/server/message-attachments.ts
   - src/lib/server/moderation-attachments.ts
