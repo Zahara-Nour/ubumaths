@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, migration de rangement prouvée, merge lancé._
+_Mis à jour le 2026-12-15, PR du lot mergée._
 
-- **État** : 14 brouillons créés en prod par David ; migration de rangement `20261215104555` prouvée (test rouge
-  sans, vert avec ; `security-auditor` sans finding bloquant) ; PR #4127 en merge · **Prochaine action** : après le
-  merge, `migration list --linked`, puis `db:migrate` par David ; relecture des 14 brouillons · **En attente de David** :
-  `db:migrate` après le merge · **Pièges** : 4 migrations d'autres chantiers (3e fonctions affines, 2de référence)
-  sont sur `main` et pas en prod : `db:migrate` les pousse aussi · **Worktree / branche** :
-  `../ubumaths-wt-series-tspe-grands-nombres`, `feat/series-tspe-grands-nombres` (retirés au merge).
+- **État** : PR #4127 mergée (lot, ids des 14 brouillons, migration de rangement) ; worktree retiré · **Prochaine
+  action** : `db push --include-all` par David, vérifier le rangement en prod, puis relecture des 14 brouillons ·
+  **En attente de David** : la migration en prod · **Pièges** : `db:migrate` refuse (une migration plus récente,
+  `20261215105336`, est déjà en prod) : `db push --include-all`, la simulation ne pousse que la nôtre ·
+  **Worktree / branche** : aucun (le fichier des séries se fera dans `../ubumaths-wt-series-tspe-grands-nombres-fichier`).
 
 ---
 
@@ -180,3 +179,9 @@ Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`
 - `security-auditor` : aucun finding bloquant ; additive, gardes « tout ou rien » et rollback justes, aucune donnée
   d'élève, identique à la migration sœur de la Loi binomiale hors ids. Non bloquant : 4 migrations d'autres chantiers
   (`20261215101126`, `…101133`, `…101320`, `…101717`) sont sur `main` sans être en prod ; `db:migrate` les pousserait.
+- CI : « Garde SECURITY DEFINER » rouge une fois (runner : port 54322 déjà pris, Supabase pas démarré), relancé ;
+  conflit avec `main` sur la liste des lots de `update-published-questions.ts`, les deux gardés (simulation : 20
+  cibles). PR #4127 mergée par `pr:merger`.
+- Prod (lecture) : seule notre migration est en attente ; les 4 des autres chantiers ont été appliquées par leurs
+  sessions. `20261215105336` (plus récente) est déjà en prod : `db push --include-all --dry-run` ne pousserait que
+  `20261215104555`.
