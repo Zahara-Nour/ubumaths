@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot messagerie (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot organisation (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
   `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3), `outils-prof` (1),
-  `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2). ·
+  `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
+  `organisation-et-documents` (1). ·
   **Prochaine action** : la suite de `systeme/` dans l'ordre choisi :
-  `organisation-et-documents`, `export-competences` ; puis les parties de l'élève, puis la
+  `export-competences` ; puis les parties de l'élève, puis la
   technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -19,9 +20,9 @@ _Mis à jour le 2026-12-15, après le lot messagerie (commit direct sur `main`).
   `pratiques/captures-de-la-doc.md` ; rendu de la page Documentation : `pnpm voir … --chrome` ;
   une capture ne clique pas (classe retenue par le navigateur : page des avertissements non
   photographiable). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-messagerie`. Pour la suite, en créer
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-organisation`. Pour la suite, en créer
   un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord de
-  David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-messagerie`, `-tableaux-de-bord`,
+  David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-organisation`, `-messagerie`, `-tableaux-de-bord`,
   `-outils-prof`, `-analytique-prof`, ancien `ubumaths-wt-doc-en-clair`
   (`docs/doc-en-clair-fiches`), dossier `ubumaths-wt-doc-en-clair-exercices`, branche
   `docs/doc-en-clair-cahier`.
@@ -542,4 +543,21 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Trouvé hors lot : en-tête de la page Modération sans accents, titre en double, « Status » →
   **V304** au registre.
 - Rendu vu sur la page Documentation (admin, Chrome) : texte et images, 0 erreur de console.
+  Revue : aucune (doc seule).
+
+## Lot organisation — `organisation-et-documents.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-organisation`. « En clair » écrit sous l'intro, confronté au
+  code : libellés du pomodoro (« Démarrer », « Pause », « Reprendre », « Passer », « Réinitialiser »,
+  « Réglages », « Avant pause longue », « Son de fin », « Notifications du navigateur »), page
+  « Documents RAG » réservée au prof (le layout `dashboard/teacher` refuse l'admin), tuteur en
+  pause (D21). Raisons : journal archivé du pomodoro (aucune raison écrite au choix « pas de
+  base » : décision donnée sans pourquoi inventé), commits du 2026-08-30 (finding M6) et du
+  2026-10-14 (modèles).
+- Améliorations : registre (V113, V114, V115, L97, suspendus avec le tuteur) et limites de la doc.
+- Trouvé hors lot : **V305** (titre « Documents RAG », aucun lien vers la page ; pomodoro sans menu
+  pour le prof et l'élève).
+- Capture (1, regardée, aucun nom) : le pomodoro à l'ouverture (19 Ko) ; la légende dit que les
+  réglages sont sous l'écran.
+- Rendu vu sur la page Documentation (admin, Chrome) : texte et image, 0 erreur de console.
   Revue : aucune (doc seule).
