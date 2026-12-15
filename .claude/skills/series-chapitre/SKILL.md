@@ -376,6 +376,9 @@ Pièges propres à ces modèles :
   Périmètres et aires 6e, même jour : 19 sur 30, nœud = la notion quand le point est sur une sous-notion).
 - Générateur relancé sur un dossier où l'essai local a écrit des ids : il **garde l'id** du fichier existant (un id
   local) ; retirer la ligne `"id"` des fichiers avant la PR du lot, sinon `create-questions` cherche ces ids en prod.
+- Erreurs prévues d'un modèle neuf : vérifier aussi, sur tous les tirages, que **deux erreurs d'une même case** ne
+  tombent pas sur le même nombre (« total ÷ (n − 1) » = « total ÷ 2 » pour n = 3) ; `question:specs` ne le voit pas.
+  La phase 0 donne souvent les erreurs d'une seule case : les écrire pour chaque case (Schémas en barre 6e, 2026-12-15).
 - Total de la composition qui compte les cartes de cours pour 0 : le fichier des séries les compte comme items
   (149 questions + 5 cartes = 154 items, Périmètres et aires 6e) ; le dire, ce n'est pas un écart.
 - Commande d'écriture donnée à David : une ligne **collée** qui commence par `!` arrive comme un message, rien ne
