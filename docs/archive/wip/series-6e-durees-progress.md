@@ -2,15 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, fichier des séries prêt._
+_Mis à jour le 2026-12-15, chantier clos._
 
-- **État** : relecture validée par David ; fichier des séries écrit (17 séries, 105 items = 101 questions + 4 cartes),
-  simulé contre la prod (seuls refus : les 21 neufs encore en brouillon) et essayé en local (17 enregistrées,
-  rattachées, publiées ; relance : rien ; page prof vue, 0 erreur) · **Prochaine action** : après les deux commandes
-  de David, vérifier en prod, commiter le fichier avec ses ids, PR, merge, clôture · **En attente de David** :
-  (1) `publier-lot --publier`, (2) `creer-series-chapitre --publier` (commandes au § « Fichier des séries ») ·
-  **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-6e-durees-fichier`,
-  `feat/series-6e-durees-fichier` (1 commit, pas poussé).
+- **État** : clos — 17 séries en prod (16 typées + 1 Préparation), rattachées au modèle de chapitre (0 chapitre de
+  classe lié), 21 modèles neufs publiés, erreurs prévues de 22 publiés · **Prochaine action** : aucune (ch. 14 :
+  `/series-chapitre 6`) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
+  aucun après le merge.
 
 ---
 
@@ -54,7 +51,7 @@ ont.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-15)
 
-Données : [`questions/series-6e-durees-composition.py`](questions/series-6e-durees-composition.py) (séries,
+Données : [`questions/series-6e-durees-composition.py`](../../wip/questions/series-6e-durees-composition.py) (séries,
 modèles × quantité, variations retenues, à écrire, notes, écartés ; totaux par le script). Page à cocher par série :
 https://claude.ai/artifact/J37aRN751pkGWezjJbrzXu (capacité `db`).
 
@@ -296,3 +293,8 @@ cd /Users/david/Coding/js/ubumaths && pnpm tsx scripts/questions/publier-lot.ts 
 ```
 pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-6e-durees-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-6e-durees-fichier/scripts/series/chapitres/6-horaires-et-durees.json --publier
 ```
+
+- `publier-lot --publier` (David) : 21/21 publiés, statut relu. Simulation relancée : 17 séries prêtes, 0 refus.
+- `creer-series-chapitre --publier` (David) : 17 séries enregistrées, 17 rattachées au modèle, 0 publication
+  (0 chapitre lié). Vérifié en prod : 17 rattachements, 16 typées toutes avec notion et partie, 1 Préparation.
+  Fichier avec ses ids mergé (PR #4156). Chantier clos ; ch. 13 coché dans le journal de 6e.
