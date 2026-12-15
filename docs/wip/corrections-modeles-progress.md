@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-15, phase 0 de 3c écrite._
 
-- **État** : étapes 1 (#4123), 2 (R1, #4128), 3a (#4139) et **3b (#4146)** faites. 3b : `buildExpectedResult` (`expected-result.ts`) = résultat attendu (une case → valeur seule en grand ; plusieurs → lignes à case ; QCM → bons choix avec leur lettre ; QCM mêlé → bloc réduit aux bons choix, `onlyCorrect` ; objets remplis justes ; figure de travail absente), rendu `ExpectedResultView.svelte`, banc `/dev/resultat-attendu`, **pas encore branché** · **Prochaine action** : **3c**, la carte : tests rouges puis code, dès la phase 0 validée (§ Phase 0 de 3c) · **En attente de David** : **Q3c-1 à Q3c-4** et les 8 comportements de 3c ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 ; parler à David **par situation**, jamais par composant ; `main p` impose la taille du texte (`app.css`, `!important`) : valeur en grand dans un `div` ; cas rares L201, L202 au registre ; la garde n'est PAS dans `checkTemplate` ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles-3c` (`feat/correction-carte-unique`, 3c) ; `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, périmé)
+- **État** : étapes 1 (#4123), 2 (R1, #4128), 3a (#4139) et **3b (#4146)** faites. 3b : `buildExpectedResult` (`expected-result.ts`) = résultat attendu (une case → valeur seule en grand ; plusieurs → lignes à case ; QCM → bons choix avec leur lettre ; QCM mêlé → bloc réduit aux bons choix, `onlyCorrect` ; objets remplis justes ; figure de travail absente), rendu `ExpectedResultView.svelte`, banc `/dev/resultat-attendu`, **pas encore branché** · **Prochaine action** : **3c**, la carte : tests rouges puis code, dès la phase 0 validée (§ Phase 0 de 3c) · **En attente de David** : rien pour 3c (phase 0 validée) ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 ; parler à David **par situation**, jamais par composant ; `main p` impose la taille du texte (`app.css`, `!important`) : valeur en grand dans un `div` ; cas rares L201, L202 au registre ; la garde n'est PAS dans `checkTemplate` ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles-3c` (`feat/correction-carte-unique`, 3c) ; `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, périmé)
 
 ## Origine
 
@@ -235,7 +235,7 @@ tantôt devant, tantôt nulle part) : **harmoniser**.
 - **3d** : branchement : listes de résultats sur la carte (fin de `CorrectionCard`), faces de départ, grille de
   fin d'En classe retournable ; ADR de la carte unique.
 
-### Phase 0 de 3c : la carte (proposée le 2026-12-15, en attente de David)
+### Phase 0 de 3c : la carte (validée le 2026-12-15, point 2 corrigé par David ; Q3c-1 à Q3c-4 : (a))
 
 Worktree `ubumaths-wt-corrections-modeles-3c`, branche `feat/correction-carte-unique`. 3c change la carte des
 flash-cards, de la Saisie, d'En classe, du Grand Prix et du Czar ; les listes de résultats (fin de Contrôle
@@ -246,8 +246,10 @@ Comportements (situation par situation) :
 1. **Flash-card retournée sans répondre** (`3 × 4 = ?`) : verso = « 12 » en grand, rien d'autre (ni consigne,
    ni énoncé). En bas, bouton « Correction » : la correction écrite (concise, interrupteur « Voir le détail »)
    **remplace** le « 12 », sans retourner ; le bouton devient « Réponse » et ramène le « 12 ».
-2. **Saisie, l'élève a tapé 13** : la carte se retourne ; verso = statut « Faux », la ligne à case complétée
-   (`3 × 4 = 12`), « Ta réponse : 13 » en rouge ; bouton « Correction » comme en 1.
+2. **Saisie, l'élève a tapé 13** : la carte se retourne ; verso = statut « Faux », puis, pour un calcul ou une
+   transformation (`… = ?` en fin d'énoncé), **la mise en forme actuelle, inchangée** : `3 × 4 ≠ 13` en rouge,
+   `= 12` en vert aligné dessous (correction de David) ; pour une phrase à trou ou plusieurs cases : les lignes à
+   case complétées puis « Ta réponse : … » (3a). Bouton « Correction » comme en 1.
 3. **Saisie, l'élève retourne la carte vers le recto** : l'énoncé avec son « 13 » dans la case, grisée et
    colorée comme aujourd'hui après « Valider » ; rien à retaper.
 4. **Modèle sans correction écrite** (51 publiés) : pas de bouton « Correction » ; plus jamais « Aucune
@@ -287,6 +289,7 @@ Questions (recommandation en premier) :
 
 ## Journal
 
+- 2026-12-15 : 3c, phase 0 validée (point 2 corrigé : calcul = comparaison alignée `≠` / `=` gardée ; Q3c-1 à Q3c-4 : (a)).
 - 2026-12-15 : 3c, phase 0 écrite (8 comportements, Q3c-1 à Q3c-4) ; worktree `ubumaths-wt-corrections-modeles-3c`.
 - 2026-12-15 : 3b — #4146 mergée (résultat attendu, `ExpectedResultView`, banc `/dev/resultat-attendu` vérifié à l'écran ; revue : aucun problème).
 - 2026-12-15 : 3b, phase 0 validée (QCM avec lettre, objets remplis justes, mélange → bons choix seuls, pas de figure de travail) ; worktree `ubumaths-wt-corrections-modeles-3b`, branche `feat/correction-resultat-attendu`.
