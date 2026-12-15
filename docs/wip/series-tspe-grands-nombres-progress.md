@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phase 0 du lot proposée._
+_Mis à jour le 2026-12-15, phase 0 validée._
 
-- **État** : découpage et composition validés (« oui », aucune case décochée) ; phase 0 du lot proposée ·
-  **Prochaine action** : sur réponse de David, worktree `../ubumaths-wt-series-tspe-grands-nombres`, générateur des
-  14 neufs et des erreurs prévues des 20 publiés · **En attente de David** : « oui » à la phase 0 · **Pièges** : aucun ·
-  **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 du lot validée (« oui » de David, 2026-12-15) · **Prochaine action** : générateur des 14 neufs
+  (`docs/wip/questions/series-tspe-grands-nombres.py`) et des erreurs prévues des 20 publiés, `question:specs`,
+  simulation · **En attente de David** : rien · **Pièges** : aucun ·
+  **Worktree / branche** : `../ubumaths-wt-series-tspe-grands-nombres`, `feat/series-tspe-grands-nombres`.
 
 ---
 
@@ -83,7 +83,9 @@ Titres de groupe grepés dans `scripts/series/chapitres/T_SPE-*.json` : aucun d�
 **Réponse de David (2026-12-15)** : « oui » au découpage, à la composition et aux 6 questions (aucune case décochée
 sur la page à cocher).
 
-## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-15)
+## Lot des modèles : phase 0 (validation 3, validée le 2026-12-15)
+
+Réponse de David : « oui » (2026-12-15).
 
 Tous `T_SPE`, un point chacun, rangés sous le nœud de leur point (`node_id` lu en base). Titres grepés en prod : aucun
 déjà pris. Cartes, cases à choix et vrai/faux écrits par l'auteur : pas d'erreur prévue (le piège de chaque option va
