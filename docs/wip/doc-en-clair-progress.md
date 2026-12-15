@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot srs (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot analytique-prof (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
-  `exercices` (4), `atelier` (3), `srs` (3). ·
-  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi : `analytique-prof`,
+  `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3). ·
+  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi :
   `outils-prof`, `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`,
   `organisation-et-documents`, `export-competences` ; puis les parties de l'élève, puis la
   technique ; puis `pratiques/`. ·
@@ -18,7 +18,8 @@ _Mis à jour le 2026-12-15, après le lot srs (commit direct sur `main`)._
   Documentation : `pnpm voir … --chrome` (en WebKit, les images différées sortent vides) ; une
   capture ne clique pas (pas d'onglet Géométrie ni Données : un lien `?a=` forgé à la main, JSON
   en base64url préfixé de `0`, porte un atelier fictif). ·
-  **Worktree / branche** : aucun ; `ubumaths-wt-doc-en-clair-srs` et sa branche retirés. Pour la suite,
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-analytique-prof` (à retirer, comme les autres).
+  `ubumaths-wt-doc-en-clair-srs` et sa branche retirés. Pour la suite,
   en créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord de David en fin de chantier : dossier
   `ubumaths-wt-doc-en-clair-exercices`, ancien `ubumaths-wt-doc-en-clair`
   (`docs/doc-en-clair-fiches` ; son `questions.md` modifié n'est qu'un ancien alignement de
@@ -464,5 +465,27 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Captures (3, regardées, aucun nom) : Programme de `eleve01` sur téléphone (40 Ko), séance
   « À remédier » (25 Ko), « Gestion des decks SRS » du prof (34 Ko, montre L200). Données du seed
   seulement.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chromium) : texte et images, 0 erreur.
+  Revue : aucune (doc seule).
+
+## Lot analytique-prof — `analytique-prof.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-analytique-prof`. « En clair » écrit sous l'intro d'après un
+  relevé des libellés (agent Sonnet), raisons des décisions tirées des journaux archivés
+  (`regularite`, `taux-par-point`, `suivi-eleve`, `erreurs-frequentes`), puis confronté au code par un
+  second agent : 1 inexacte (« aucune date » : vrai du suivi seulement ; la page de classe montre des
+  semaines et la date de dernière tentative d'un observable) et 6 imprécisions reprises (pied de
+  colonne = À remédier + À renforcer ; sources et contenu de l'onglet Erreurs ; taux compté par la
+  source, la liste des séries n'est qu'un exemple ; régularité : flash-cards et révisions comprises ;
+  « Dernière saisie » pour toute la classe ; statut « Non rendu, contrôle archivé »).
+- Trouvé hors lot : **V298** (mode projection : vrais noms dans la liste du « Détail par Galopin »,
+  le survol des cases, les fenêtres « Voir » ; « Galopin 1 » quel que soit l'élève dans la
+  Surveillance), **V299** (libellés : « l'Galopin », « Analytics » / « Acquisition », jargon FSRS,
+  reviews, flags…).
+- Donnée locale créée (base locale seulement) : `eleve04`, `eleve12`, `eleve20` (Seconde, seed, avec
+  réponses) ajoutés à la Seconde Locale ; ils restent aussi dans « 2DE 3 », classe locale non
+  photographiée.
+- Captures (3, regardées, aucun nom réel) : grille points × élèves (24 Ko), régularité (15 Ko), suivi
+  de `eleve04` (43 Ko). Zones par `[data-slot=card]:has-text('…')`.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chromium) : texte et images, 0 erreur.
   Revue : aucune (doc seule).
