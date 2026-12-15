@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR du lot #4126 mergée._
+_Mis à jour le 2026-12-15, brouillons créés, publiés mis à jour, migration de rangement écrite._
 
-- **État** : lot mergé (#4126) ; worktree de rangement ouvert · **Prochaine action** : après les deux écritures de
-  David, commiter les ids, écrire la migration de rangement (`migration-rangement.ts`), question d'accès, test,
-  `security-auditor` · **En attente de David** : `create-questions --publier` (17 brouillons) et
-  `update-published-questions --lot algebre-erreurs-6 --publier` (12 publiés), lancés depuis ce worktree ·
-  **Pièges** : modèle de chapitre sans chapitre de classe lié ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) ; la base
-  locale a déjà les 17 brouillons de l'essai · **Worktree / branche** : `ubumaths-wt-series-6e-algebre-rangement`,
-  `feat/series-6e-algebre-rangement`.
+- **État** : 17 brouillons en prod, 12 publiés à jour, migration de rangement commitée (test vert) · **Prochaine
+  action** : `security-auditor`, PR, `pr:merger`, `db:migrate` (David), puis relecture dans `/dev/modeles` ·
+  **En attente de David** : question d'accès de la migration (proposé : personne ne gagne d'accès) · **Pièges** :
+  modèle de chapitre sans chapitre de classe lié ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) · **Worktree / branche** :
+  `ubumaths-wt-series-6e-algebre-rangement`, `feat/series-6e-algebre-rangement`.
 
 ---
 
@@ -182,3 +180,11 @@ préfixes `a-`, `b-`), `…-erreurs/` (12), instantané `…-publies/` (12), lot
   (n > 2), b47f2699 (« décalage » = « écart doublé » → « +1 au lieu de l'écart »).
 
 - PR du lot #4126 mergée (2026-12-15).
+
+## Brouillons et rangement (2026-12-15)
+
+- `create-questions --publier` (David) : 17 brouillons créés en prod, ids commités sur la branche de rangement.
+- `update-published-questions --lot algebre-erreurs-6 --publier` (David) : 12 modèles modifiés, relus conformes,
+  toujours publiés.
+- Migration `20261215105336_questions_6e_algebre_rangement_tags.sql` (17 modèles, 6-142 et 6-143 sur leurs nœuds) ;
+  test `migrations-rangement-tags` vert.
