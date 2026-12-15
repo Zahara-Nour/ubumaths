@@ -91,14 +91,14 @@ séries n'arriveront dans la classe `1_GEN` qu'au lien.
 
 ## Chapitres de l'année
 
-| #   | Chapitre                 | Séries  | Chantier                     |
-| --- | ------------------------ | ------- | ---------------------------- |
-| 1   | Variation linéaire       | à faire | `series-1gen-lineaire`       |
-| 2   | Ajustement affine        | à faire | `series-1gen-ajustement`     |
-| 3   | Second degré             | à faire | `series-1gen-second-degre`   |
-| 4   | Suites géométriques      | à faire | `series-1gen-geometriques`   |
-| 5   | Indépendance             | à faire | `series-1gen-independance`   |
-| 6   | Fonctions exponentielles | à faire | `series-1gen-exponentielles` |
+| #   | Chapitre                 | Séries   | Chantier                     |
+| --- | ------------------------ | -------- | ---------------------------- |
+| 1   | Variation linéaire       | en cours | `series-1gen-lineaire`       |
+| 2   | Ajustement affine        | à faire  | `series-1gen-ajustement`     |
+| 3   | Second degré             | à faire  | `series-1gen-second-degre`   |
+| 4   | Suites géométriques      | à faire  | `series-1gen-geometriques`   |
+| 5   | Indépendance             | à faire  | `series-1gen-independance`   |
+| 6   | Fonctions exponentielles | à faire  | `series-1gen-exponentielles` |
 
 ## Répartition des points (validée le 2026-12-15)
 
