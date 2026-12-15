@@ -10,6 +10,7 @@ couvre:
   - 'src/routes/(public)/demo/+page.ts'
   - src/lib/seo/demo-pages.ts
   - 'src/routes/(protected)/dev/carte-question/+page.svelte'
+  - 'src/routes/(protected)/dev/carte-question/SituationsCarte.svelte'
   - 'src/routes/(protected)/dev/correction-simple/+page.svelte'
   - 'src/routes/(protected)/dev/resultat-attendu/+page.svelte'
   - 'src/routes/(protected)/dev/bancs-essai/+page.svelte'
