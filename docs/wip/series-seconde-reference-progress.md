@@ -4,10 +4,11 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : composition validée (2026-12-15) ; phase 0 du lot proposée (validation 3) · **Prochaine action** : la
-  réponse de David, puis le worktree du lot · **En attente de David** : la phase 0 ci-dessous ·
-  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun (journal sur
-  `main`).
+- **État** : phase 0 validée (2026-12-15) ; lot en cours d'écriture par quatre agents dans le worktree ·
+  **Prochaine action** : relire les quatre rapports, specs et simulations, puis PR du lot · **En attente de David** :
+  rien · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; le journal se tient désormais sur
+  la branche (plus sur `main`) · **Worktree / branche** : `../ubumaths-wt-series-seconde-reference`
+  (`feat/series-seconde-reference`).
 
 ---
 
@@ -129,7 +130,8 @@ d'écriture, parcourues sur les tirages. Contenu : celui de la composition valid
 Points hors du chapitre : P1 sur 2-495 (« modéliser par des fonctions », ch. 2), seul point de modélisation, sur la
 notion « Généralités sur les fonctions » de son nœud. C6 et C8 sur un point d'équation : le BO ne donne ni définition
 ni courbe de la racine carrée et du cube. C5 rangé sous « valeur absolue › courbe » (nœud vide), point 2-333 sur la
-notion. Hors lot : `5eec6d7d` sans point, à relier à 2-329 ? (à dire, pas fait d'office).
+notion. `5eec6d7d` (« Relier une courbe à sa fonction de référence »), publié sans point : relié à 2-329 par la
+migration de rangement (David, 2026-12-15).
 
 **Erreurs prévues de 31 modèles publiés** (`export-question-templates.ts`, puis `update-published-questions.ts
 --publier` lancé par David) : confirmés par `question:specs` le 2026-12-15 (variations depuis 0 ; `70828a15` et
@@ -179,3 +181,7 @@ la PR du lot range les 17 neufs (question d'accès : aucune, seul le rangement d
   page.
 - 2026-12-15 : composition et trois recommandations validées par David (« je valide ») ; 31 publiés à compléter
   confirmés par `question:specs` ; phase 0 du lot proposée (17 neufs, 31 publiés).
+- 2026-12-15 : phase 0 validée par David (« oui »), avec le lien de `5eec6d7d` à 2-329. Worktree
+  `../ubumaths-wt-series-seconde-reference` ouvert ; 31 publiés exportés dans `scripts/questions/2-series-reference-publies/`,
+  lot `series-2de-reference` inscrit dans `update-published-questions.ts` ; quatre agents `pedagogy-expert` (C1–C11 ;
+  M1–M3, A2, A3, P1 ; publiés carré et inverse ; publiés valeur absolue, racine, cube, comparer).
