@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phase 0 de 3c écrite._
+_Mis à jour le 2026-12-15, 3c mergée (#4155)._
 
-- **État** : étapes 1 (#4123), 2 (R1, #4128), 3a (#4139) et **3b (#4146)** faites. 3b : `buildExpectedResult` (`expected-result.ts`) = résultat attendu (une case → valeur seule en grand ; plusieurs → lignes à case ; QCM → bons choix avec leur lettre ; QCM mêlé → bloc réduit aux bons choix, `onlyCorrect` ; objets remplis justes ; figure de travail absente), rendu `ExpectedResultView.svelte`, banc `/dev/resultat-attendu`, **pas encore branché** · **Prochaine action** : **3c**, la carte : tests rouges puis code, dès la phase 0 validée (§ Phase 0 de 3c) · **En attente de David** : rien pour 3c (phase 0 validée) ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 ; parler à David **par situation**, jamais par composant ; `main p` impose la taille du texte (`app.css`, `!important`) : valeur en grand dans un `div` ; cas rares L201, L202 au registre ; la garde n'est PAS dans `checkTemplate` ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles-3c` (`feat/correction-carte-unique`, 3c) ; `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, périmé)
+- **État** : étapes 1 (#4123), 2 (R1, #4128), 3a (#4139), 3b (#4146) et **3c (#4155)** faites. 3c : `FlashCard` = recto l'énoncé, verso la réponse (correction simple, comparaison `≠`/`=` gardée) ou, sans réponse, le résultat attendu ; bouton « Correction » / « Réponse » (titre suit la vue, statut en haut, vue gardée par question) ; consigne jamais au verso ; prop `answer` (réponse enregistrée) ; banc `/dev/carte-question` (8 situations) · **Prochaine action** : **3d** (branchement : résultats d'un contrôle sur la carte, fin de `CorrectionCard`, faces de départ, grille de fin d'En classe retournable, ligne Temps/Tentatives supprimée (Q3c-4), ADR de la carte unique) : phase 0 par situation d'abord · **En attente de David** : confirmer deux choix pris seul en 3c : (1) question sans case avec correction → correction affichée directement, sans bouton ; (2) consigne de la case « figure » absente du verso ; plus tard Q2, Q4, Q5 · **Pièges en cours** : pour 3d, `answer` arrivée APRÈS le montage n'est pas testée (revue 3c, point 3) ; ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 ; parler à David **par situation** ; `main p` impose la taille du texte (`app.css`) ; le journal vit sur `main` · **Worktrees** : aucun pour 3d ; `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, périmé) ; dossier résiduel `ubumaths-wt-corrections-modeles-3c` (fichiers ignorés, plus un worktree git) à effacer par David
 
 ## Origine
 
@@ -289,6 +289,7 @@ Questions (recommandation en premier) :
 
 ## Journal
 
+- 2026-12-15 : 3c mergée (#4155) ; vérifs à l'écran mises à jour (13 fichiers verts en ordi-chrome) ; rouges sans rapport au registre : E110, E111.
 - 2026-12-15 : 3c, phase 0 validée (point 2 corrigé : calcul = comparaison alignée `≠` / `=` gardée ; Q3c-1 à Q3c-4 : (a)).
 - 2026-12-15 : 3c, phase 0 écrite (8 comportements, Q3c-1 à Q3c-4) ; worktree `ubumaths-wt-corrections-modeles-3c`.
 - 2026-12-15 : 3b — #4146 mergée (résultat attendu, `ExpectedResultView`, banc `/dev/resultat-attendu` vérifié à l'écran ; revue : aucun problème).

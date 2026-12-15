@@ -12,6 +12,83 @@ verifie: 2026-12-08
 > conduite est le passage commun du troisième étage. Avant ce chantier, elle vivait dans
 > `src/lib/atelier/calcul.ts`.
 
+## En clair
+
+### Ce que ça fait
+
+La conduite n'est pas une page : c'est le passage par lequel va **chaque ligne tapée** dans un outil
+de calcul. Ces outils sont au nombre de trois : l'**Atelier**, la **calculatrice** (l'application
+Calculs, et les cases des applications Fonctions, Tableau et Statistiques) et **`pnpm math`**, le
+calcul en ligne de commande qui sert à vérifier une réponse pendant le travail sur Chiphre.
+
+Pour chaque ligne, la conduite décide ce qu'elle est et la traite dans le même ordre, quel que soit
+l'outil :
+
+- **une définition** (`f(x) = 2x + 3`, `a = 2`, `u(0) = 3`, un point `A = (1 ; 2)`) : lue, puis
+  rangée dans la mémoire de l'outil ;
+- **un calcul** (`f(3)`, `3 km en m`) : calculé, puis écrit à la française (virgule, degrés, `=`
+  ou `≈` selon que la valeur est exacte ou approchée) ;
+- **une commande** (`.résoudre`, `.dériver`, une loi de probabilité…) : confiée au registre des
+  commandes ;
+- **un refus**, avec une phrase qui dit pourquoi. Par exemple, `f'(x) = 3x` quand f existe déjà
+  ne définit rien, puisque f′ est la dérivée de f : la conduite le dit, au lieu de répondre
+  « faux ».
+
+Le résultat : **la même ligne reçoit la même réponse partout**. Ce qu'un élève voit dans la
+calculatrice est ce qu'il verrait dans l'Atelier, et ce qu'on vérifie avec `pnpm math`.
+
+Elle sait aussi faire **un essai sans rien changer**. Avant de ranger une définition, la
+calculatrice lui demande ce que ferait la ligne : si elle remplace un nom déjà gardé, l'élève voit
+« Remplacer f ? » et choisit « Remplacer f » ou « Annuler ».
+
+Certaines commandes travaillent sur l'écran de l'Atelier (ses cartes, son graphe, la carte de la
+réciproque) : ailleurs, elles répondent « seulement dans l'Atelier ».
+
+Pas d'image ici : la conduite n'a pas d'écran à elle. On la voit à l'œuvre dans
+[l'Atelier](atelier.md) et la [calculatrice](calculatrice.md).
+
+### Comment s'en servir
+
+Personne ne s'en sert directement : l'élève et le prof tapent dans l'Atelier ou la calculatrice,
+la conduite fait le reste. Pendant le travail sur Chiphre, `pnpm math` passe par elle : une réponse
+vérifiée là est celle que l'élève recevra.
+
+### Les décisions et pourquoi
+
+- **Un seul passage pour les trois outils** (chantier `conduite-commune`, 2026-12-05). Avant, la
+  conduite vivait dans l'Atelier et la calculatrice appelait le registre directement. La même
+  ligne y recevait une autre réponse : `f'(x) = 3x` jugé « faux », un point `A = (0;0)` refusé
+  comme une liste, `3 km en m` lu comme un produit de lettres. David a tranché le 2026-12-05 : la
+  calculatrice passe par la conduite.
+- **Trois étages** (ADR 0048, 2026-12-01) : le calcul (le registre, qui ne retient rien), la
+  mémoire des objets (qui range et relie), les outils (chacun sa mémoire et son écran). La
+  conduite est la porte commune du troisième étage. Critère de David : « le résultat le plus
+  propre et le plus maintenable, quelle que soit la quantité de travail demandée ».
+- **Ce que chaque outil garde pour lui.** La calculatrice refuse ses propres cas **avant** la
+  conduite (un 31e nom gardé, la géométrie, ce que son préréglage interdit) et habille la réponse
+  **après** (7 chiffres significatifs). Les questions qu'une de ses applications pose elle-même
+  (tangente, tableau de valeurs, résumé statistique) vont au registre directement, comme le graphe
+  de l'Atelier : une même question n'a qu'un chemin (2026-12-06).
+- **L'essai sans rien changer est garanti, pas seulement promis** : pendant l'essai, tout geste
+  qui rangerait quelque chose arrête la conduite. Une nouvelle façon de ranger doit être ajoutée à
+  cette garde.
+
+### Ce qu'on pourrait améliorer
+
+- **Un refus perdu en route** : pour `.asymptotes a/x` ou `.tangente a x^2 en 1`, le registre
+  répond « Le résultat dépend de a… », mais l'Atelier et `pnpm math` affichent « Je n'ai pas su
+  lire cette expression… » (V268, V253). La conduite ne transmet ce refus que pour résoudre et
+  intégrer.
+- **Dans l'Atelier, l'essai sans rien changer ne distingue pas les commandes** : il répond
+  toujours « à lancer pour de vrai ». Seule la calculatrice s'en sert, et elle n'est pas
+  concernée.
+- **Un rangement laissé pour plus tard** : une quarantaine de modules dont la conduite se sert
+  sont restés dans le dossier de l'Atelier. Les déplacer ne changerait aucune réponse (proposé au
+  chantier, « si David le veut »).
+- **Un peu de code mort** dans la conduite (M75), sans effet visible.
+
+## Le principe
+
 Ce qu'on tape dans un champ (définition, calcul ou commande) passe par **une seule conduite**, la
 même pour l'Atelier, `pnpm math` et, depuis la phase B1 du chantier `calculatrice`, l'application
 Calculs de la calculatrice, puis en B2 les cases de ses autres applications (les questions qu'elles

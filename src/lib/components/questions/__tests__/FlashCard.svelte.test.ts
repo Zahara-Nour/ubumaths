@@ -29,7 +29,7 @@ describe('FlashCard — face réponse sans réponse structurée', () => {
 		await new Promise((r) => setTimeout(r, 0));
 	}
 
-	it('renvoie vers l’explication quand il y en a une', async () => {
+	it('sans case : la correction directement, sans bouton « Correction » (3c)', async () => {
 		const { container } = await render(FlashCard, {
 			instance: instance({
 				correction: { steps: [resolvedMarkdown('On réduit au même dénominateur.')] }
@@ -38,7 +38,10 @@ describe('FlashCard — face réponse sans réponse structurée', () => {
 
 		await flipToAnswer(container);
 
-		expect(container.textContent).toContain("voir l'explication ci-dessous");
+		const verso = container.querySelector<HTMLElement>('.flip-card-back')!;
+		expect(verso.textContent).toContain('On réduit au même dénominateur.');
+		expect(verso.querySelector('[data-verso-title]')?.textContent?.trim()).toBe('Correction');
+		expect(verso.querySelector('[data-testid="verso-toggle"]')).toBeNull();
 	});
 
 	it('le dit explicitement quand il n’y a rien à montrer', async () => {
@@ -197,6 +200,9 @@ describe('FlashCard — hauteur des deux faces', () => {
 		const { container } = await render(FlashCard, { instance: INSTANCE });
 
 		expect(container.querySelectorAll('.flip-card-front').length).toBe(1);
+		// La correction remplace la réponse au verso (3c) : « Correction » d'abord
+		container.querySelector<HTMLButtonElement>('[data-testid="verso-toggle"]')!.click();
+		await new Promise((r) => setTimeout(r, 0));
 		expect(container.textContent?.split('Étape 12').length).toBe(2);
 	});
 
@@ -265,6 +271,8 @@ describe('FlashCard — verso allégé', () => {
 
 	it('ni badge du type, ni « Réponse correcte », ni « Explication »', async () => {
 		const { container } = await render(FlashCard, { instance: instance() });
+		back(container).querySelector<HTMLButtonElement>('[data-testid="verso-toggle"]')!.click();
+		await new Promise((r) => setTimeout(r, 0));
 		const text = back(container).textContent ?? '';
 
 		expect(text).not.toContain('fill_in_blanks');
@@ -279,14 +287,15 @@ describe('FlashCard — verso allégé', () => {
 		// Le contenu du verso, pas la carte elle-même (qui garde son bord)
 		const content = back(container).querySelector('[data-slot="card-content"]');
 		expect(content).not.toBeNull();
-		expect(content!.querySelector('.border, .border-2')).toBeNull();
+		// Le bouton « Correction » (contour de bouton) n'est pas un encadré
+		expect(content!.querySelector('.border:not(button), .border-2:not(button)')).toBeNull();
 	});
 
 	// Lot 3 du résultat attendu (R14) : la réponse seule en 3xl est remplacée par
 	// le résultat attendu, agrandi sur les cartes moyennes et grandes
 	it('un seul trou : la bonne réponse (résultat attendu), en plus gros, sans l’énoncé', async () => {
 		const { container } = await render(FlashCard, { instance: instance() });
-		const answer = back(container).querySelector<HTMLElement>('[data-testid="simple-correction"]');
+		const answer = back(container).querySelector<HTMLElement>('[data-testid="expected-result"]');
 
 		expect(answer).not.toBeNull();
 		expect(answer?.className).toMatch(/text-(lg|xl|2xl|3xl)/);
@@ -373,6 +382,8 @@ describe('FlashCard — correction concise par défaut', () => {
 			} as unknown as QuestionInstance
 		});
 		const face = container.querySelector<HTMLElement>('.flip-card-back');
+		face?.querySelector<HTMLButtonElement>('[data-testid="verso-toggle"]')?.click();
+		await new Promise((r) => setTimeout(r, 0));
 		expect(face?.textContent).toContain('On multiplie 2 par 8 dizaines');
 		expect(face?.textContent).not.toContain('soit 16 dizaines');
 
