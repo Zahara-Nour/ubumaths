@@ -156,4 +156,7 @@ simulation, essai en base locale, brouillons créés en prod par David, migratio
   par David : `create-questions --publier` (14 brouillons créés, ids commités) ; `update-published-questions --lot
 series-2de-droites --publier` (13/13 modifiés, relus conformes). Migration
   `20261215125439_questions_2de_series_droites_rangement_tags.sql` (outil) : test d'intégration vert avec, 4 échecs
-  sans.
+  sans. `security-auditor` : aucun finding bloquant
+  (non bloquant : état prod non relu, MCP en panne ; les gardes arrêtent la migration si un modèle est déjà rangé ou
+  tagué, et `create-questions` force le statut `draft`). Question d'accès : aucune policy ne change, personne ne gagne
+  ni ne perd de lecture ; les brouillons restent invisibles aux élèves.
