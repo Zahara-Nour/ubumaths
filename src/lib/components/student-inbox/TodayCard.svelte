@@ -10,7 +10,7 @@
 
 <script lang="ts">
 	import * as Card from '#lib/components/ui/card/index.ts';
-	import { Layers, Sun, ChevronRight } from '@lucide/svelte';
+	import { Layers, Sun, ChevronRight, AlertTriangle } from '@lucide/svelte';
 	import WorkItemCard from './WorkItemCard.svelte';
 	import type { TodayView } from '#lib/utils/student-today.ts';
 
@@ -35,7 +35,17 @@
 		{#if hasUrgent}
 			<div class="space-y-2">
 				{#each today.items as line (`${line.item.source}:${line.item.itemId}`)}
-					<WorkItemCard item={line.item} />
+					{#if line.late}
+						<div class="space-y-1 border-l-4 border-destructive pl-2">
+							<p class="flex items-center gap-1 text-sm font-medium text-destructive">
+								<AlertTriangle class="h-4 w-4" />
+								En retard
+							</p>
+							<WorkItemCard item={line.item} />
+						</div>
+					{:else}
+						<WorkItemCard item={line.item} />
+					{/if}
 				{/each}
 			</div>
 			{#if today.hiddenCount > 0}

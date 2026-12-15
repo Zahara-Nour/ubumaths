@@ -23,13 +23,16 @@ import { parseIsoDate, toIsoDate } from '#lib/utils/class-sessions.ts';
 // TYPES
 // ============================================================================
 
-/** Le calendrier d'une classe de l'élève, vu d'aujourd'hui. */
+/**
+ * Le calendrier d'une classe de l'élève, vu d'aujourd'hui. Une classe dont le
+ * calendrier est illisible n'est PAS dans la table : son travail est urgent
+ * aujourd'hui ou demain, et elle ne compte pas pour les vacances (une panne
+ * retire des lignes, n'en ajoute jamais).
+ */
 export interface ClassCalendarToday {
-	/** La classe a un emploi du temps. */
-	hasSchedule: boolean;
 	/**
 	 * Premier jour de cours STRICTEMENT après aujourd'hui, vacances retirées.
-	 * `null` : aucun (pas d'emploi du temps, fin de l'année).
+	 * `null` : aucun (pas d'emploi du temps, fin de l'année) → urgent = demain au plus.
 	 */
 	nextSession: string | null;
 	/** Aujourd'hui tombe dans des vacances de l'école de la classe. */
@@ -40,7 +43,7 @@ export interface TodayInput {
 	inbox: StudentWorkInbox;
 	/** Jour civil à Paris, `YYYY-MM-DD`. */
 	today: string;
-	/** Par id de classe active de l'élève. */
+	/** Par id de classe active de l'élève dont le calendrier a pu être lu. */
 	calendars: ReadonlyMap<string, ClassCalendarToday>;
 	/** Au moins une carte à revoir ; `null` : révisions illisibles (panne). */
 	hasCardsToReview: boolean | null;
@@ -48,7 +51,7 @@ export interface TodayInput {
 
 export interface TodayLine {
 	item: WorkItem;
-	/** Échéance passée (section « En retard »). */
+	/** Échéance passée : affichée « En retard », en premier. */
 	late: boolean;
 }
 
@@ -139,13 +142,16 @@ export function buildToday(input: TodayInput): TodayView {
 		.filter((item) => item.status === 'todo')
 		.map((item) => ({ item, late: true }));
 
+	// Échéance d'hier encore rangée « cette semaine » (l'heure qui suit minuit à
+	// Paris, les sections comptent en UTC) : en retard ici aussi.
 	const upcoming = [...inbox.thisWeek, ...inbox.later].filter((item) => item.status === 'todo');
-	const dueSoon: TodayLine[] = upcoming
-		.filter((item) => {
-			const due = dueDateOf(item);
-			return due !== null && due <= urgentUntil(item, input);
-		})
-		.map((item) => ({ item, late: false }));
+	const dueSoon: TodayLine[] = [];
+	for (const item of upcoming) {
+		const due = dueDateOf(item);
+		if (due === null || due > urgentUntil(item, input)) continue;
+		if (due < input.today) late.push({ item, late: true });
+		else dueSoon.push({ item, late: false });
+	}
 
 	const urgent = [...late, ...dueSoon];
 	const nextUp =

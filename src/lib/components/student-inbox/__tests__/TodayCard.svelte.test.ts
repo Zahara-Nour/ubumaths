@@ -75,6 +75,11 @@ describe('TodayCard', () => {
 			.toBeVisible();
 	});
 
+	it('marque en rouge le travail en retard', async () => {
+		render(TodayCard, { today: view({ items: [{ item: makeItem(), late: true }] }) });
+		await expect.element(page.getByText('En retard')).toBeVisible();
+	});
+
 	it('mène aux révisions sans aucun nombre', async () => {
 		render(TodayCard, { today: view({ showReview: true }) });
 		const lien = page.getByRole('link', { name: 'Réviser quelques cartes (5 min)' });

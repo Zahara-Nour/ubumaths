@@ -45,7 +45,6 @@ function inbox(overrides: Partial<StudentWorkInbox> = {}): StudentWorkInbox {
 }
 
 const calendrierB: ClassCalendarToday = {
-	hasSchedule: true,
 	nextSession: '2026-12-17',
 	onHoliday: false
 };
@@ -69,6 +68,13 @@ describe('dueDateOf', () => {
 		// 0 h 30 à Paris le 18 = 23 h 30 UTC le 17
 		expect(dueDateOf(item({ source: 'worksheet', dueAt: '2026-12-17T23:30:00.000Z' }))).toBe(
 			'2026-12-18'
+		);
+	});
+
+	it("lit l'échéance d'une affectation à l'heure d'été de Paris (UTC+2)", () => {
+		// 0 h 30 à Paris le 2 juillet = 22 h 30 UTC le 1er
+		expect(dueDateOf(item({ source: 'worksheet', dueAt: '2026-07-01T22:30:00.000Z' }))).toBe(
+			'2026-07-02'
 		);
 	});
 
@@ -117,9 +123,23 @@ describe('buildToday — dû au prochain cours', () => {
 		]);
 	});
 
+	it("travail d'hier encore rangé « cette semaine » : en retard, en premier", () => {
+		const hier = item({ itemId: 'hier', dueAt: homeworkDue('2026-12-15') });
+		const jeudi = item({ itemId: 'jeudi', dueAt: homeworkDue('2026-12-17') });
+		const view = buildToday({
+			inbox: inbox({ thisWeek: [jeudi, hier] }),
+			today: TODAY,
+			calendars: calendars(),
+			hasCardsToReview: false
+		});
+		expect(view.items.map((line) => [line.item.itemId, line.late])).toEqual([
+			['hier', true],
+			['jeudi', false]
+		]);
+	});
+
 	it("suit le prochain cours de CHAQUE classe de l'élève", () => {
 		const option: ClassCalendarToday = {
-			hasSchedule: true,
 			nextSession: '2026-12-18',
 			onHoliday: false
 		};
@@ -156,9 +176,7 @@ describe('buildToday — dû au prochain cours', () => {
 		const view = buildToday({
 			inbox: inbox({ thisWeek: [demain, vendredi] }),
 			today: TODAY,
-			calendars: calendars([
-				[CLASS_SANS_EDT, { hasSchedule: false, nextSession: null, onHoliday: false }]
-			]),
+			calendars: calendars([[CLASS_SANS_EDT, { nextSession: null, onHoliday: false }]]),
 			hasCardsToReview: false
 		});
 		expect(view.items.map((line) => line.item.itemId)).toEqual(['demain']);
@@ -188,7 +206,7 @@ describe('buildToday — dû au prochain cours', () => {
 		const view = buildToday({
 			inbox: inbox({ thisWeek: [item({ itemId: 'demain', dueAt: homeworkDue('2026-12-17') })] }),
 			today: TODAY,
-			calendars: calendars([[CLASS_B, { hasSchedule: true, nextSession: null, onHoliday: false }]]),
+			calendars: calendars([[CLASS_B, { nextSession: null, onHoliday: false }]]),
 			hasCardsToReview: false
 		});
 		expect(view.items.map((line) => line.item.itemId)).toEqual(['demain']);
@@ -295,7 +313,6 @@ describe("buildToday — rien d'urgent (Q6)", () => {
 
 describe('buildToday — vacances (comportement 5)', () => {
 	const enVacances: ClassCalendarToday = {
-		hasSchedule: true,
 		nextSession: '2027-01-04',
 		onHoliday: true
 	};
@@ -327,6 +344,21 @@ describe('buildToday — vacances (comportement 5)', () => {
 			hasCardsToReview: false
 		});
 		expect(view.mode).toBe('school');
+	});
+
+	it('une classe au calendrier illisible (absente) ne retire pas les vacances', () => {
+		// L'élève a deux classes ; seule la 4e B a pu être lue, et elle est en vacances.
+		const view = buildToday({
+			inbox: inbox({
+				thisWeek: [
+					item({ itemId: 'illisible', classId: 'illisible', dueAt: homeworkDue('2026-12-23') })
+				]
+			}),
+			today: '2026-12-22',
+			calendars: calendars([[CLASS_B, enVacances]]),
+			hasCardsToReview: false
+		});
+		expect(view.mode).toBe('holidays');
 	});
 
 	it('élève sans classe : jamais en vacances', () => {

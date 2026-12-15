@@ -213,6 +213,13 @@ describe('calendrier du professeur sur plusieurs écoles', () => {
 		expect(await voit(elevePrincipale, 'school_holidays', vacancesSecondaire)).toBe(false);
 	});
 
+	it('un élève sans école ne voit aucune vacance', async () => {
+		const sansEcole = await TestData.profile().withRole('student').create();
+		const client = await clientFor(sansEcole.email);
+		expect(await voit(client, 'school_holidays', vacancesPrincipale)).toBe(false);
+		expect(await voit(client, 'school_holidays', vacancesSecondaire)).toBe(false);
+	});
+
 	it('un visiteur anonyme ne voit aucun calendrier', async () => {
 		// Deux issues acceptables, et elles DIFFÈRENT entre local et production :
 		// en production `anon` détient un GRANT SELECT hérité sur ces tables, donc

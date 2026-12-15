@@ -158,3 +158,13 @@ classes). Migration additive (une policy de lecture), tests d'intégration rouge
 - Vu à l'écran (`pnpm voir`, iPhone, `eleve01`) : 3 travaux pour jeudi, « Et 2 autres », 0 erreur.
   Les cartes de l'encadré sont les mêmes que celles des sections (comportement 1) : sur téléphone,
   l'encadré occupe tout le premier écran.
+- **Revues (2026-12-15)** : `security-auditor` : aucun bloquant (élève sans école, autre école,
+  anonyme : rien ; test « élève sans école » ajouté). `code-reviewer` : corrigés : lectures
+  lancées en même temps que la boîte (`readTodayContext`), paquets de l'élève lus en parallèle,
+  classe au calendrier illisible retirée de la table (une panne n'annule plus les vacances),
+  retard recalculé à l'heure de Paris et affiché « En retard » en rouge, champ mort `hasSchedule`
+  retiré, cas heure d'été testé. **Laissés, à dire à David** : l'été (aucune année scolaire en
+  cours → pas de vacances connues, « prochain cours » = prochain jour de l'emploi du temps) ;
+  « (5 min) » gardé tel que validé, alors que la séance de révision peut être plus longue.
+- Tests à l'écran de « Mon travail » (6 specs, `ordi-chrome`) : 90 verts ; 2 rouges rejoués seuls,
+  hors de cette PR (tournoi du démineur : 21 participants dans la base locale ; séance « Saisie »).

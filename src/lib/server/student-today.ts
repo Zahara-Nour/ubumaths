@@ -3,12 +3,14 @@
  * =====================================================
  *
  * Rassemble, aux droits de l'élève connecté, ce que la règle pure
- * `buildToday` (`#lib/utils/student-today.ts`) attend : le calendrier de
- * chacune de ses classes actives et s'il a des cartes à revoir.
+ * `buildToday` (`#lib/utils/student-today.ts`) attend en plus de « Mon
+ * travail » : le calendrier de chacune de ses classes actives et s'il a des
+ * cartes à revoir. `readTodayContext` ne dépend pas de la boîte de travail :
+ * la page le lance en même temps qu'elle.
  *
  * Chaque lecture qui échoue retire sa seule ligne de l'encadré (comportement 6) :
- * calendrier illisible → la classe compte comme sans emploi du temps ;
- * révisions illisibles → pas de ligne de révisions.
+ * calendrier illisible → la classe sort de la table (travail urgent demain au
+ * plus, ne compte pas pour les vacances) ; révisions illisibles → pas de ligne.
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -31,18 +33,18 @@ import {
 
 type SB = SupabaseClient<Database>;
 
+/** Ce que `buildToday` attend, hors boîte de travail. */
+export interface TodayContext {
+	today: string;
+	calendars: Map<string, ClassCalendarToday>;
+	hasCardsToReview: boolean | null;
+}
+
 // ============================================================================
 // CONSTANTS
 // ============================================================================
 
 const logger = createServerLogger('server/student-today');
-
-/** Un calendrier qu'on n'a pas pu lire : traité comme une classe sans emploi du temps. */
-const UNKNOWN_CALENDAR: ClassCalendarToday = {
-	hasSchedule: false,
-	nextSession: null,
-	onHoliday: false
-};
 
 // ============================================================================
 // FUNCTIONS
@@ -61,12 +63,12 @@ async function readActiveClassIds(supabase: SB, userId: string): Promise<string[
 	return [...new Set((data ?? []).map((row) => row.class_id))];
 }
 
-/** Le calendrier d'une classe vu d'aujourd'hui (jour de Paris). */
+/** Le calendrier d'une classe vu d'aujourd'hui (jour de Paris) ; `null` : illisible. */
 async function readClassCalendar(
 	supabase: SB,
 	classId: string,
 	today: string
-): Promise<ClassCalendarToday> {
+): Promise<ClassCalendarToday | null> {
 	try {
 		const calendar = await getClassSessionCalendar(supabase, classId, today);
 		const todayMs = parseIsoDate(today);
@@ -78,19 +80,38 @@ async function readClassCalendar(
 			limit: 1
 		});
 		return {
-			hasSchedule: calendar.hasSchedule,
 			nextSession: nextSession ?? null,
 			onHoliday: todayMs !== null && isWithinHoliday(todayMs, calendar.holidays)
 		};
 	} catch (err) {
 		logger.error(`Calendrier de la classe ${classId} illisible :`, err);
-		return UNKNOWN_CALENDAR;
+		return null;
 	}
+}
+
+/** Paquets de l'élève (pas ceux de chapitre) avec au moins une carte due. */
+async function ownDecksHaveDueCards(supabase: SB, userId: string): Promise<boolean> {
+	const { data: decks, error } = await supabase
+		.from('srs_decks')
+		.select('id')
+		.eq('owner_id', userId);
+	if (error) throw new Error(error.message);
+	const counts = await Promise.all(
+		(decks ?? []).map(async (deck) => {
+			const { data: stats, error: statsError } = await supabase.rpc('get_deck_stats', {
+				p_user_id: userId,
+				p_deck_id: deck.id
+			});
+			if (statsError) throw new Error(statsError.message);
+			return stats?.[0]?.due_count ?? 0;
+		})
+	);
+	return counts.some((count) => count > 0);
 }
 
 /**
  * Au moins une carte à revoir, comme les compte « Mes révisions » : paquets de
- * chapitre (à revoir + nouvelles) et paquets de l'élève (`due_count`).
+ * chapitre (à revoir + nouvelles) ou paquets de l'élève (`due_count`).
  * `null` : illisible.
  */
 async function readHasCardsToReview(
@@ -99,47 +120,51 @@ async function readHasCardsToReview(
 	now: Date
 ): Promise<boolean | null> {
 	try {
-		const chapterDecks = await summarizeChapterDecks(supabase, userId, { now });
-		if (chapterDecks.some((deck) => deck.toReview > 0)) return true;
-
-		const { data: decks, error } = await supabase
-			.from('srs_decks')
-			.select('id')
-			.eq('owner_id', userId);
-		if (error) throw new Error(error.message);
-		for (const deck of decks ?? []) {
-			const { data: stats, error: statsError } = await supabase.rpc('get_deck_stats', {
-				p_user_id: userId,
-				p_deck_id: deck.id
-			});
-			if (statsError) throw new Error(statsError.message);
-			if ((stats?.[0]?.due_count ?? 0) > 0) return true;
-		}
-		return false;
+		const [chapterDecks, ownDue] = await Promise.all([
+			summarizeChapterDecks(supabase, userId, { now }),
+			ownDecksHaveDueCards(supabase, userId)
+		]);
+		return ownDue || chapterDecks.some((deck) => deck.toReview > 0);
 	} catch (err) {
 		logger.error('Révisions illisibles :', err);
 		return null;
 	}
 }
 
-/** L'encadré « Aujourd'hui » de l'élève connecté. */
+/** Calendriers et révisions de l'élève connecté, vus d'aujourd'hui. */
+export async function readTodayContext(
+	supabase: SB,
+	userId: string,
+	now: Date = new Date()
+): Promise<TodayContext> {
+	const today = parisDate(now);
+	const [classIds, hasCardsToReview] = await Promise.all([
+		readActiveClassIds(supabase, userId),
+		readHasCardsToReview(supabase, userId, now)
+	]);
+	const read = await Promise.all(
+		classIds.map(
+			async (classId) => [classId, await readClassCalendar(supabase, classId, today)] as const
+		)
+	);
+	const calendars = new Map<string, ClassCalendarToday>();
+	for (const [classId, calendar] of read) {
+		if (calendar !== null) calendars.set(classId, calendar);
+	}
+	return { today, calendars, hasCardsToReview };
+}
+
+/** L'encadré « Aujourd'hui » à partir d'une boîte de travail déjà lue. */
+export function todayFrom(inbox: StudentWorkInbox, context: TodayContext): TodayView {
+	return buildToday({ inbox, ...context });
+}
+
+/** L'encadré « Aujourd'hui » de l'élève connecté (lectures en série ; tests). */
 export async function getStudentToday(
 	supabase: SB,
 	userId: string,
 	inbox: StudentWorkInbox,
 	now: Date = new Date()
 ): Promise<TodayView> {
-	const today = parisDate(now);
-	const [classIds, hasCardsToReview] = await Promise.all([
-		readActiveClassIds(supabase, userId),
-		readHasCardsToReview(supabase, userId, now)
-	]);
-	const calendars = new Map(
-		await Promise.all(
-			classIds.map(
-				async (classId) => [classId, await readClassCalendar(supabase, classId, today)] as const
-			)
-		)
-	);
-	return buildToday({ inbox, today, calendars, hasCardsToReview });
+	return todayFrom(inbox, await readTodayContext(supabase, userId, now));
 }
