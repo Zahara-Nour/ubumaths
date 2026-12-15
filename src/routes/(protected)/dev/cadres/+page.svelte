@@ -265,11 +265,8 @@
 <style>
 	/* Mêmes couleurs que le résultat attendu (SimpleCorrectionView) */
 	.test-cadres {
-		--expected-correct: light-dark(
-			var(--color-green-700, #15803d),
-			var(--color-green-400, #4ade80)
-		);
-		--expected-incorrect: light-dark(var(--color-red-700, #b91c1c), var(--color-red-400, #f87171));
+		--expected-correct: var(--color-answer-correct);
+		--expected-incorrect: var(--color-answer-incorrect);
 	}
 
 	th,

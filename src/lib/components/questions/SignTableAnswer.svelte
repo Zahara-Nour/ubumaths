@@ -193,14 +193,14 @@
 	/* Couleurs posées par SimpleCorrectionView ; repli sur les tokens hors de lui */
 	.tone-correct,
 	.tone-solution {
-		color: var(--expected-correct, var(--color-green-700, #15803d));
+		color: var(--expected-correct, var(--color-answer-correct));
 	}
 
 	.tone-incorrect {
-		color: var(--expected-incorrect, var(--color-red-700, #b91c1c));
+		color: var(--expected-incorrect, var(--color-answer-incorrect));
 	}
 
 	.tone-unoptimal {
-		color: var(--expected-unoptimal, var(--color-amber-700, #b45309));
+		color: var(--expected-unoptimal, var(--color-answer-unoptimal));
 	}
 </style>
