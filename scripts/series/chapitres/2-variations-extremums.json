@@ -692,6 +692,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : la fonction affine",
+					"templateId": "6dbcc10a-9b41-459a-96c4-67782b1e190b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les fonctions affines",
+					"templateId": "7a596506-330a-49f4-aa16-3dbb3e0e1c75",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
 					"modele": "Vocabulaire des fonctions affines",
 					"templateId": "2d29792b-f7d7-4950-90db-9530ca3b02c4",
 					"quantity": 1,
