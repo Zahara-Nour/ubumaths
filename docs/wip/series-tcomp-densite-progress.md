@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, brouillons en prod, migration de rangement écrite._
+_Mis à jour le 2026-12-15, PR 4108 mergée, brouillons rangés en prod._
 
-- **État** : 13 brouillons créés en prod (ids dans les fichiers) ; migration
-  `20261215043844_questions_tcomp_densite_rangement_tags.sql` écrite et testée · **Prochaine action** : PR du lot +
-  migration, merge, puis `db:migrate` (David), relecture dans `/dev/modeles?noeud=T_COMP&statut=draft` ·
-  **En attente de David** : `db:migrate` après le merge · **Pièges en cours** : modèle de chapitre sans chapitre de classe
-  lié (0 publication) ; titres « Term Comp · Loi uniforme · … » déjà pris · **Worktree / branche** :
-  `ubumaths-wt-series-tcomp-densite`, `feat/series-tcomp-densite`.
+- **État** : 13 brouillons en prod, rangés et tagués (`db:migrate` fait) ; erreurs des 12 publiés écrites ; simulation de
+  `publier-lot` verte (13 passent) · **Prochaine action** : après la relecture, `publier-lot --publier` (David), puis
+  fichier des séries `scripts/series/chapitres/T_COMP-densite.json` dans un worktree neuf `series-tcomp-densite-fichier` ·
+  **En attente de David** : relecture dans `/dev/modeles?noeud=T_COMP&statut=draft` (les 13 seuls brouillons de Tle comp.) ·
+  **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 publication) ; titres « Term Comp · Loi
+  uniforme · … » déjà pris · **Worktree** : retiré au merge.
 
 ## Chapitre (prod, lecture seule, 2026-12-15)
 
@@ -174,3 +174,5 @@ P2 + P3 ; ids disjoints ; seules les `expectedErrors` et leurs specs changent, c
   celle de son groupe.
 - 2026-12-15 : erreurs prévues des 12 publiés écrites en prod par David (12 modifiés, relus conformes).
   `security-auditor` sur la migration : aucun finding bloquant (additive, 13 ids, gardes et rollback justes).
+- 2026-12-15 : PR 4108 mergée (conflit sur la liste des lots résolu en gardant tous les lots) ; `db:migrate` par David
+  (avec les rangements de 3e vecteurs et 2de statistiques) ; 13 rangés et tagués, vérifié en prod.

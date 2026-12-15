@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR de rangement #4109 ouverte._
+_Mis à jour le 2026-12-15, PR de rangement #4109 mergée._
 
 - **État** : 30 brouillons créés en prod ; erreurs prévues des 11 publiés en prod (vérifié) ; migration de
   rangement `20261215045012_questions_6e_perimetres_aires_rangement_tags.sql` (security-auditor : rien de bloquant,
-  T45 déjà au registre), PR #4109 en CI · **Prochaine action** : merge de #4109, `migration list --linked`, puis
-  `db:migrate` (David) ; relecture des brouillons dans `/dev/modeles?noeud=6&statut=draft` · **En attente de David** :
+  T45 déjà au registre), PR #4109 mergée, seule migration en attente en prod · **Prochaine action** : `db:migrate` (David),
+  vérifier le rangement en prod ; relecture des brouillons dans `/dev/modeles?noeud=6&statut=draft` · **En attente de David** :
   question d'accès de la migration (aucun accès nouveau : brouillons) · **Pièges en cours** : P1–P4 rangés sous
   « Longueurs » (nœud du point 6-149), pas sous « Périmètres » : notion de la série « Problèmes de longueurs » à
   trancher au fichier des séries ; 0 chapitre de classe lié · **Worktree / branche** :
