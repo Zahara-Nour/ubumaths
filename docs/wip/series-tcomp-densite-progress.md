@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot écrit, simulations vertes._
+_Mis à jour le 2026-12-15, brouillons en prod, migration de rangement écrite._
 
-- **État** : phase 0 validée ; 13 neufs (`scripts/questions/tcomp-series-densite/`) et erreurs des 12 publiés (lot
-  `densite-erreurs-tcomp`) écrits, specs et simulations vertes, essai local fait · **Prochaine action** : après les
-  écritures de David, commiter les ids, écrire la migration de rangement (13 modèles), PR ·
-  **En attente de David** : `create-questions --publier` et `update-published-questions --publier` (chemins absolus
-  du worktree) · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 publication) ; titres
-  « Term Comp · Loi uniforme · … » déjà pris, d'où « Loi uniforme sur [a ; b] » · **Worktree / branche** :
+- **État** : 13 brouillons créés en prod (ids dans les fichiers) ; migration
+  `20261215043844_questions_tcomp_densite_rangement_tags.sql` écrite et testée · **Prochaine action** : PR du lot +
+  migration, merge, puis `db:migrate` (David), relecture dans `/dev/modeles?noeud=T_COMP&statut=draft` ·
+  **En attente de David** : `update-published-questions --lot densite-erreurs-tcomp --publier` (depuis le worktree tant
+  que le lot n'est pas sur `main`), puis `db:migrate` · **Pièges en cours** : modèle de chapitre sans chapitre de classe
+  lié (0 publication) ; titres « Term Comp · Loi uniforme · … » déjà pris · **Worktree / branche** :
   `ubumaths-wt-series-tcomp-densite`, `feat/series-tcomp-densite`.
 
 ## Chapitre (prod, lecture seule, 2026-12-15)
@@ -168,3 +168,8 @@ P2 + P3 ; ids disjoints ; seules les `expectedErrors` et leurs specs changent, c
 - 2026-12-15 : chapitre pris (premier non coché du journal d'année), inventaire, découpage, composition, page à cocher.
 - 2026-12-15 : composition validée par David ; phase 0 du lot proposée (titres greppés en prod, aucun doublon).
 - 2026-12-15 : phase 0 validée ; worktree, instantané des 12 publiés et lot `densite-erreurs-tcomp` ; lot écrit par quatre agents, specs et simulations vertes, essai local ; E108 au registre.
+- 2026-12-15 : 13 brouillons créés en prod par David. Migration de rangement : trois points changés par rapport à la
+  phase 0, refusés par `migration-rangement.ts` (point ni sur le nœud ni sur sa notion) : W8 → TCOMP-372 (répartition
+  de la loi uniforme), W11 → TCOMP-375 (répartition de la loi exponentielle), W12 rangé sous Statistiques ›
+  Échantillonnage › simulation (son point TCOMP-317 y est, comme `2bf630e5`). La notion de la série Algorithmes reste
+  celle de son groupe.

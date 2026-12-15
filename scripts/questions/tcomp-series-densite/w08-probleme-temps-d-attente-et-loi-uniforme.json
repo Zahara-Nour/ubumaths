@@ -2,7 +2,7 @@
 	"id": "3d3327df-4f2c-4fca-869b-e7514705b61d",
 	"rangement": {
 		"noeud": "Probabilités > Autres lois > loi uniforme continue",
-		"point": "TCOMP-315"
+		"point": "TCOMP-372"
 	},
 	"title": "Problème : temps d'attente et loi uniforme",
 	"description": "Modéliser une attente par une loi uniforme : bus toutes les N min, P(attendre plus de s min) ; retard uniforme sur [0 ; 20], P(c ⩽ X ⩽ d) ; arrivée entre 8 h et 8 h 30, P(avant 8 h k) ; attente moyenne → intervalle → probabilité",

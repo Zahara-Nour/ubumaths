@@ -2,7 +2,7 @@
 	"id": "01a856f8-fd5d-4354-a2e9-5d80d74ece45",
 	"rangement": {
 		"noeud": "Probabilités > Autres lois > loi exponentielle",
-		"point": "TCOMP-315"
+		"point": "TCOMP-375"
 	},
 	"title": "Problème : durée de vie et loi exponentielle",
 	"description": "Loi exponentielle en contexte : λ d'après la durée moyenne ; demi-vie d'un atome, ln 2/λ (valeur exacte) ; λ d'après P(X > t) = p, −ln(p)/t (au millième) ; durée médiane d'un composant (à l'unité) ; P(X ⩽ 2) entre deux appels (au centième)",
