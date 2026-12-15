@@ -90,12 +90,13 @@ async function answer(lines: string[]) {
 }
 
 describe('FlashCard — case droite paramétrique', () => {
-	it('vecteur non colinéaire : case fausse, message sous la case', async () => {
+	it('vecteur non colinéaire : case fausse, message en remarque au verso', async () => {
 		const container = await answer(['1+2t', '2+t', '-1+3t']);
 		await expect
 			.poll(() => front(container).querySelector<HTMLElement>('.parametrique')?.dataset.etat)
 			.toBe('faux');
-		expect(front(container).textContent).toContain(
+		// Plus de bandeau au recto (David, 2026-12-15) : le message passe au verso
+		expect(back(container).textContent).toContain(
 			"Ton vecteur directeur n'est pas colinéaire à celui de la droite."
 		);
 	});

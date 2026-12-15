@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Cours : vrai ou faux sur la réunion et l'intersection",
+	"description": "Vrai ou faux : P(A ∪ B) n'est pas toujours P(A) + P(B), incompatibles, P(A ∪ B) ⩽ P(A) + P(B), « et » demande les deux",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tous évènements $A$ et $B$, $P(A \\cup B) = P(A) + P(B)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans $P(A) + P(B)$, les issues de $A \\cap B$ sont comptées deux fois : $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+					"L'égalité n'est vraie que si $A$ et $B$ sont incompatibles."
+				]
+			},
+			"hint": "Pense aux issues qui sont à la fois dans $A$ et dans $B$."
+		},
+		{
+			"statement": "Si $A$ et $B$ sont incompatibles, alors $P(A \\cap B) = 0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Incompatibles veut dire que $A$ et $B$ ne peuvent pas être réalisés en même temps : $A \\cap B$ est impossible.",
+					"Sa probabilité est donc $0$."
+				]
+			},
+			"hint": "Pense aux issues qui sont à la fois dans $A$ et dans $B$."
+		},
+		{
+			"statement": "Pour tous évènements $A$ et $B$, $P(A \\cup B)$ est inférieure ou égale à $P(A) + P(B)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$, et $P(A \\cap B) \\geqslant 0$.",
+					"On retire un nombre positif ou nul : $P(A \\cup B) \\leqslant P(A) + P(B)$."
+				]
+			},
+			"hint": "Pense aux issues qui sont à la fois dans $A$ et dans $B$."
+		},
+		{
+			"statement": "Dès que $A$ est réalisé, $A \\cap B$ est réalisé.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$A \\cap B$ demande que $A$ **et** $B$ soient réalisés tous les deux.",
+					"C'est $A \\cup B$ qui est réalisé dès que $A$ l'est."
+				]
+			},
+			"hint": "Pense aux issues qui sont à la fois dans $A$ et dans $B$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

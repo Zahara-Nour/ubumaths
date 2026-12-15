@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > événements",
+		"point": "3-033"
+	},
+	"title": "Carte : réunion et intersection d'évènements",
+	"description": "Carte de cours : A ∩ B (et), A ∪ B (ou), P(A ∪ B) + P(A ∩ B) = P(A) + P(B), incompatibles, exemple du dé",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veulent dire $A \\cap B$ et $A \\cup B$ ? Quelle relation relie leurs probabilités ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$A \\cap B$ se lit « $A$ **et** $B$ » : il est réalisé quand $A$ et $B$ sont réalisés **tous les deux**.",
+					"$A \\cup B$ se lit « $A$ **ou** $B$ » : il est réalisé quand **l'un au moins** des deux est réalisé.",
+					"Pour tous évènements $A$ et $B$ : $\\textcolor{{{color:primary.0}}}{P(A \\cup B) + P(A \\cap B) = P(A) + P(B)}$, donc $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+					"Si $A$ et $B$ sont **incompatibles** ($A \\cap B$ est impossible) : $P(A \\cup B) = P(A) + P(B)$.",
+					"Dé à six faces, $A$ « pair », $B$ « multiple de $3$ » : $A \\cap B=\\{6\\}$ et $P(A \\cup B)=\\dfrac{3}{6}+\\dfrac{2}{6}-\\dfrac{1}{6}=\\dfrac{4}{6}=\\dfrac{2}{3}$."
+				]
+			},
+			"hint": "Pense aux issues de $A \\cap B$ : dans $P(A) + P(B)$, elles sont comptées deux fois."
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "3-035"
+	},
+	"title": "Carte : la stabilisation des fréquences",
+	"description": "Carte de cours : fréquence, fluctuation, stabilisation autour de la probabilité, estimer une probabilité (punaise)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que devient la fréquence d'une issue quand on répète une expérience un très grand nombre de fois ? À quoi cela sert-il ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Fréquence d'une issue $=\\dfrac{\\text{nombre de fois où elle est sortie}}{\\text{nombre de répétitions}}$.",
+					"Sur peu de répétitions, la fréquence **fluctue** : elle change d'une série à l'autre.",
+					"Quand le nombre de répétitions augmente, elle $\\textcolor{{{color:primary.0}}}{\\text{se stabilise autour de la probabilité}}$.",
+					"Lancers d'une punaise, fréquence de « pointe en haut » :\n\n| Lancers | Fréquence |\n|---|---|\n| $10$ | $0{,}5$ |\n| $100$ | $0{,}41$ |\n| $1\\,000$ | $0{,}383$ |\n| $10\\,000$ | $0{,}379$ |",
+					"On **estime** ainsi une probabilité qu'on ne sait pas calculer : ici environ $0{,}38$. Une fréquence reste une estimation, jamais la probabilité exacte."
+				]
+			},
+			"hint": "Pense à ce qui se passe si on lance une pièce $10$ fois, puis $10\\,000$ fois."
+		}
+	],
+	"testSpecs": []
+}
