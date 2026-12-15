@@ -99,12 +99,15 @@
 @theme static {
 	/*
 	 * Correction d'une réponse : juste, forme à améliorer, faux. Palette de TinyMath
-	 * (demande de David, 2026-12-15), la même dans les deux modes. Le statut est
-	 * toujours écrit en toutes lettres à côté : la couleur n'est jamais seule.
+	 * (demande de David, 2026-12-15) : en sombre, ses teintes telles quelles ; en
+	 * clair, la même teinte foncée jusqu'à un contraste ≥ 4,5 sur la page et sur une
+	 * carte (rouge un peu plus saturé, sinon il tourne au brun). Vérifié par
+	 * src/lib/theme/__tests__/answer-colors.test.ts. Le statut est toujours écrit en
+	 * toutes lettres à côté : la couleur n'est jamais seule.
 	 */
-	--color-answer-correct: #a3d651;
-	--color-answer-unoptimal: #ffc400;
-	--color-answer-incorrect: #ef9a9a;
+	--color-answer-correct: light-dark(#538000, #a3d651);
+	--color-answer-unoptimal: light-dark(#9f6700, #ffc400);
+	--color-answer-incorrect: light-dark(#c74650, #ef9a9a);
 
 	/*
 	 * Grapheur. Fond du graphique et couleurs des courbes : une courbe stocke son
