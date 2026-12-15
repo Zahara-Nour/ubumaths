@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, découpage validé, SQL de création donné à David._
+_Mis à jour le 2026-12-15, modèles créés en prod, répartition des points proposée._
 
-- **État** : découpage validé (6 chapitres, titres compris) ; aucun modèle `1_GEN` encore en prod · **Prochaine
-  action** : relire la création en prod, noter les ids, puis proposer la répartition des points (exceptions)
-  · **En attente de David** : passer le SQL de création (une transaction) dans l'éditeur Supabase · **Pièges en
-  cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 6 modèles `1_GEN` créés en prod (ids ci-dessous) ; répartition des points proposée · **Prochaine
+  action** : migration de répartition (worktree `ubumaths-wt-points-1gen`) · **En attente de David** : validation
+  de la répartition · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -73,13 +72,57 @@ Choix de structure :
   chapitre, et la coupe suit celle du BO lui-même (« prolongement des suites géométriques »).
 - Automatismes répartis : 063, 064 au ch. 1 ; 062 au ch. 3.
 
+## Création en prod
+
+SQL (une transaction) passé par David le 2026-12-15 : 6 modèles `draft`, `grades = {1_GEN}`, auteur = celui des
+autres modèles de chapitre, six sections chacun, `created_at` = 2026-12-15 18:00:00 UTC + rang en secondes. Relu
+en lecture seule : 6 modèles dans l'ordre, six sections chacun, titres exacts. Aucun chapitre de classe lié : les
+séries n'arriveront dans la classe `1_GEN` qu'au lien.
+
+| #   | Modèle                                                         | id                                     |
+| --- | -------------------------------------------------------------- | -------------------------------------- |
+| 1   | Ajouter la même quantité : la variation linéaire               | `33488b06-ef58-4d3c-9c89-6e6e63759c65` |
+| 2   | Prévoir à partir de données : l'ajustement affine              | `d2bf309e-47fa-4bb4-a7b5-f1a09ba978f5` |
+| 3   | Trouver un sommet : les fonctions du second degré              | `3c92b11e-8268-4bf6-9442-74ea904980f0` |
+| 4   | Évoluer au même taux : les suites géométriques                 | `c26b9e6b-1987-47a0-bb5f-8656d2a41e23` |
+| 5   | Répéter une expérience : l'indépendance                        | `2410d7cc-4c64-4937-b38f-fce28f6cb667` |
+| 6   | Évoluer en continu au même taux : les fonctions exponentielles | `3962d3c0-575d-4db0-af9f-369f490f87f5` |
+
 ## Chapitres de l'année
 
-À remplir après la validation et la création en prod.
+| #   | Chapitre                 | Séries  | Chantier                     |
+| --- | ------------------------ | ------- | ---------------------------- |
+| 1   | Variation linéaire       | à faire | `series-1gen-lineaire`       |
+| 2   | Ajustement affine        | à faire | `series-1gen-ajustement`     |
+| 3   | Second degré             | à faire | `series-1gen-second-degre`   |
+| 4   | Suites géométriques      | à faire | `series-1gen-geometriques`   |
+| 5   | Indépendance             | à faire | `series-1gen-independance`   |
+| 6   | Fonctions exponentielles | à faire | `series-1gen-exponentielles` |
 
-## Répartition des points
+## Répartition des points (proposée le 2026-12-15, à valider)
 
-À proposer après la création en prod.
+Règle : la rubrique du BO donne le chapitre (linéaire → 1, information chiffrée → 2, quadratique → 3, aléatoire
+→ 5). La rubrique « Variation exponentielle » est coupée entre 4 et 6 : ses 23 points sont tous listés.
+
+Exceptions (automatismes) :
+
+| Point    | Chapitre | Raison                                                       |
+| -------- | -------- | ------------------------------------------------------------ |
+| 1GEN-063 | 1        | tracer une droite par un point et son coefficient directeur  |
+| 1GEN-064 | 1        | coefficient directeur par deux points                        |
+| 1GEN-062 | 3        | signe lu sur la courbe, avec le signe d'une forme factorisée |
+
+Variation exponentielle → ch. 4 (12) : 028, 029, 030, 031 (définition, terme de rang n, variation, représentation
+des suites géométriques), 039, 057 (terme de rang donné), 041, 058 (représentation des termes), 038, 056
+(reconnaître, modéliser un phénomène discret ou continu : introduit avec les suites), 044 (seuil par le calcul :
+termes successifs), 061 (seuil avec un outil numérique : tableur sur la suite).
+
+Variation exponentielle → ch. 6 (11) : 032 à 036 (fonctions a^x, propriétés, variations, courbe, exposant 1/n),
+037, 040 (taux moyen, qui demande l'exposant 1/n), 042, 059 (courbe d'une exponentielle), 043 (ordres de
+grandeur), 060 (seuil sur la courbe).
+
+Laissés dans leur rubrique malgré un lien : 003, 007, 045 (ajustement affine, réinvestit les droites du ch. 1) ;
+017, 048 (phénomène linéaire discret ou continu, ch. 1).
 
 ## Préparations à revoir
 
