@@ -47,7 +47,7 @@
  *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
  *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement,
  *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
- *          volumes-erreurs-6
+ *          series-2de-signe, volumes-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1086,6 +1086,21 @@ const SERIES_2DE_DROITES: readonly string[] = [
 	'f381c646-80fa-4cd2-86c0-0c3d9ad934be' // 2 « Lire la pente d'une droite sur un graphique »
 ];
 
+/** Chantier series-seconde-signe (2026-12-15) : erreurs prévues ajoutées aux cases d'écriture de 8 modèles
+ *  publiés repris dans les séries du chapitre « Signe d'un produit, d'un quotient » (2de), variations
+ *  listées par David (docs/wip/questions/series-seconde-signe-publies.py) ; les variations à tableau de
+ *  signes reçoivent `blanks` (cases vides, la réponse vient du tableau) pour les porter ; rien d'autre ne change */
+const SERIES_2DE_SIGNE: readonly string[] = [
+	'0f673c27-9814-445f-9643-97c5fab9ce5b', // 1_SPE,1_TECHNO,2 « Tableau de signes d'une expression du premier degré »
+	'f0163416-0610-49cc-bf2d-83db744dbf43', // 2 « Tableau de signes d'un produit »
+	'9c7ab1c7-d3f3-4c78-96f4-c14e5a657574', // 2 « Tableau de signes d'un quotient »
+	'd80a7d42-d377-415e-b5b1-5fc0a0b01b5a', // 2 « Résoudre A(x) = 0 avec un tableau de signes »
+	'71174c9c-2ab7-4829-9f0f-d8e81e2eb7a8', // 2 « Résoudre A(x) > 0 avec un tableau de signes »
+	'284bc012-619b-4692-b0b0-6a26097ca326', // 2 « Résoudre B(x) = 0 avec un tableau de signes (quotient) »
+	'118c4696-2486-4ab8-9012-e27ab1986e50', // 2 « Résoudre B(x) > 0 avec un tableau de signes (quotient) »
+	'9ed8c72e-60b7-4960-bbbc-fa766f11fd66' // 2 « Résoudre une équation quotient »
+];
+
 /** Chantier `series-6e-triangles` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Calculer un angle sans le mesurer : les triangles » (6e) ; rien d'autre ne change */
 /** Erreurs prévues de 22d947f4 v3 et v4, repris dans la Préparation de « Trigonométrie » (3e,
@@ -1448,6 +1463,10 @@ const LOTS: Record<string, Lot> = {
 	'series-2de-droites': {
 		dossier: 'scripts/questions/2-series-droites-publies',
 		cibles: SERIES_2DE_DROITES
+	},
+	'series-2de-signe': {
+		dossier: 'scripts/questions/2-series-signe-publies',
+		cibles: SERIES_2DE_SIGNE
 	},
 	'triangles-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-triangles-erreurs',

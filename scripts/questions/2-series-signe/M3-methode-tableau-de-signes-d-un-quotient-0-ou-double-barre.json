@@ -1,0 +1,285 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-446"
+	},
+	"title": "Méthode : tableau de signes d'un quotient, 0 ou double barre ?",
+	"description": "Choisir, sans calculer : 0 sous la valeur qui annule le numérateur, double barre sous la valeur interdite, règle des signes entre deux valeurs, double barre quand les deux s'annulent, dénominateur x² + 1 (pièges : 0 sous la valeur interdite, double barre oubliée)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans le tableau de signes de $\\dfrac{2x-4}{x+3}$, sous $x=2$, la ligne du quotient porte :\n\n```choix\n- un $0$ : $2$ annule le numérateur, pas le dénominateur\n- une double barre, car $2$ annule un facteur\n- le signe $+$\n- rien, car $2$ n'est pas une valeur interdite\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$2\\times 2-4=0$ et $2+3\\neq 0$ : le quotient est $\\textcolor{{{color:primary.0}}}{\\text{nul}}$ en $2$, on écrit $0$.",
+					"La double barre est réservée aux valeurs qui annulent le dénominateur."
+				]
+			},
+			"hint": "Une valeur qui annule le numérateur donne 0 ; une valeur qui annule le dénominateur est interdite."
+		},
+		{
+			"statement": "Dans le tableau de signes de $\\dfrac{2x-4}{x+3}$, sous $x=-3$, la ligne du quotient porte :\n\n```choix\n- une double barre : $-3$ annule le dénominateur, le quotient n'existe pas\n- un $0$, car $-3$ annule un facteur\n- le signe de la colonne voisine\n- rien : on met seulement un $0$ dans la ligne de $x+3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-3+3=0$ : $-3$ est la $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$, marquée d'une double barre dans la ligne du quotient.",
+					"Un $0$ dirait que le quotient est nul, alors qu'il n'existe pas ; sans double barre, on oublie de l'exclure des solutions."
+				]
+			},
+			"hint": "Une valeur qui annule le numérateur donne 0 ; une valeur qui annule le dénominateur est interdite."
+		},
+		{
+			"statement": "Entre $-3$ et $2$, pour trouver le signe de $\\dfrac{2x-4}{x+3}$, on :\n\n```choix\n- applique la règle des signes aux lignes de $2x-4$ et de $x+3$, comme pour un produit\n- prend le signe du numérateur seulement\n- prend le signe du dénominateur seulement\n- soustrait le signe du dénominateur à celui du numérateur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient suit la $\\textcolor{{{color:primary.0}}}{\\text{règle des signes}}$ d'un produit : ici $2x-4<0$ et $x+3>0$, le quotient est négatif.",
+					"Les deux lignes comptent : le signe d'une seule ne suffit pas."
+				]
+			},
+			"hint": "Une valeur qui annule le numérateur donne 0 ; une valeur qui annule le dénominateur est interdite."
+		},
+		{
+			"statement": "Pour $\\dfrac{x-1}{(x-1)(x+2)}$, la valeur $1$ annule le numérateur et le dénominateur. Sous $1$, la ligne du quotient porte :\n\n```choix\n- une double barre : le quotient n'existe pas en $1$\n- un $0$, car le numérateur est nul\n- le nombre $\\dfrac{1}{3}$, car on simplifie par $x-1$\n- un $0$ et une double barre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur est nul en $1$ : la $\\textcolor{{{color:primary.0}}}{\\text{double barre}}$ l'emporte, même si le numérateur est nul aussi.",
+					"Simplifier par $x-1$ n'est permis que pour $x\\neq 1$."
+				]
+			},
+			"hint": "Une valeur qui annule le numérateur donne 0 ; une valeur qui annule le dénominateur est interdite."
+		},
+		{
+			"statement": "Le dénominateur de $\\dfrac{x-5}{x^2+1}$ est toujours strictement positif. Le signe du quotient est :\n\n```choix\n- celui de $x-5$\n- celui de $x^2+1$, donc toujours positif\n- le contraire de celui de $x-5$\n- impossible à trouver sans la valeur interdite\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2+1>0$ ne change aucun signe et ne s'annule jamais : il n'y a $\\textcolor{{{color:primary.0}}}{\\text{pas de valeur interdite}}$, et le quotient a le signe de $x-5$.",
+					"Un dénominateur positif garde le signe du numérateur."
+				]
+			},
+			"hint": "Une valeur qui annule le numérateur donne 0 ; une valeur qui annule le dénominateur est interdite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : double barre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe +",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "double barre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe voisin",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "règle des signes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : numérateur seul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur seul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraction",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "double barre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : simplifier",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0 et double barre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe de x − 5",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : toujours positif",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contraire",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : valeur interdite",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

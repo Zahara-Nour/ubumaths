@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > équation quotient",
+		"point": "2-269"
+	},
+	"title": "Cours : équation quotient, vrai ou faux",
+	"description": "Vrai ou faux : A/B = 0 équivaut à A = 0 et B ≠ 0, (x − 2)/(x − 2) = 0 sans solution, 3/x = 6, valeur interdite d'abord, (x² − 1)/(x − 1) = 0 qui rejette 1",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$\\dfrac{A(x)}{B(x)}=0$ équivaut à $A(x)=0$ et $B(x)\\neq 0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un quotient est nul quand son $\\textcolor{{{color:primary.0}}}{\\text{numérateur est nul}}$, et il n'existe que si son dénominateur n'est pas nul."
+				]
+			},
+			"hint": "Un quotient est nul quand son numérateur est nul, à condition que son dénominateur ne le soit pas."
+		},
+		{
+			"statement": "L'équation $\\dfrac{x-2}{x-2}=0$ a pour solution $2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$2$ est la $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$ : le quotient n'existe pas en $2$. Ailleurs, il vaut $1$ : l'équation n'a aucune solution."
+				]
+			},
+			"hint": "Un quotient est nul quand son numérateur est nul, à condition que son dénominateur ne le soit pas."
+		},
+		{
+			"statement": "L'équation $\\dfrac{3}{x}=6$ a pour solution $x=\\dfrac{1}{2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour $x\\neq 0$ : $3=6x$, donc $\\textcolor{{{color:primary.0}}}{x=\\dfrac{1}{2}}$, qui n'est pas interdite."
+				]
+			},
+			"hint": "Un quotient est nul quand son numérateur est nul, à condition que son dénominateur ne le soit pas."
+		},
+		{
+			"statement": "Pour résoudre une équation quotient, on cherche d'abord la valeur interdite.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On cherche d'abord la $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$ : une solution qui lui est égale sera rejetée."
+				]
+			},
+			"hint": "Un quotient est nul quand son numérateur est nul, à condition que son dénominateur ne le soit pas."
+		},
+		{
+			"statement": "L'équation $\\dfrac{x^2-1}{x-1}=0$ a deux solutions.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$x^2-1=0$ pour $x=1$ ou $x=-1$, mais $1$ est la $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$ : la seule solution est $-1$."
+				]
+			},
+			"hint": "Un quotient est nul quand son numérateur est nul, à condition que son dénominateur ne le soit pas."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
