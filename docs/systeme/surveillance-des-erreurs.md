@@ -372,7 +372,8 @@ _Vérifié le 2026-12-08._
   (« Agrandir l’image : <texte> ») ; un clic, ou Entrée au clavier, l'ouvre en grand dans une
   fenêtre (`Dialog`, jusqu'à 95 % de la largeur et 85 % de la hauteur de l'écran, son texte en
   légende) ; Échap ou un clic hors de l'image la ferme. Un seul écouteur par texte
-  (`zoomImagesOnClick`, attachement de `DocArticle.svelte`).
+  (`zoomImagesOnClick`, attachement de `DocArticle.svelte`). Limite : une image dans un lien
+  (`[![…](…)](…)`) donnerait un bouton dans un lien ; aucune doc ne le fait.
   Limite : les liens HTML bruts (`<a href>`, `<img src>`) ne sont pas résolus. _Vérifié le 2026-12-15._
 
 - `/dev/*` (admin seul, hors du tableau de bord) : pages d'essai (session, RLS, avatar, roue,

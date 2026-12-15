@@ -192,7 +192,7 @@ export async function parseMarkdown(
 					return `<a href="${escapeHtml(target)}">${escapeHtml(text)}</a>`;
 				}
 				// Dans un bouton : la page Documentation l'ouvre en grand (DocArticle.svelte)
-				const label = escapeHtml(`Agrandir l’image : ${text}`);
+				const label = escapeHtml(text ? `Agrandir l’image : ${text}` : 'Agrandir l’image');
 				const img = `<img src="${escapeHtml(src)}" alt="${escapeHtml(text)}" loading="lazy" />`;
 				return `<button type="button" class="doc-image-zoom" aria-label="${label}">${img}</button>`;
 			},
