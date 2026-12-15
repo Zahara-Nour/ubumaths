@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot bataille-czar (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot buddy-palotins (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
   `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3), `outils-prof` (1),
   `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
-  (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3). ·
+  (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
+  `buddy-palotins` (1). ·
   **Prochaine action** : parties de l'élève, dans cet ordre (choisi par la session) :
-  `buddy-palotins`, `mathoux`, `univers-chiphre`, puis
+  `mathoux`, `univers-chiphre`, puis
   outils (`calculatrice`, `grapheur`, `dictionnaire`, `simulateur-moyennes`, `blockly`) ; puis la
   technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
@@ -21,12 +22,14 @@ _Mis à jour le 2026-12-15, après le lot bataille-czar (commit direct sur `main
   regarder chaque image ; compte `eleve` = `eleve01` ; données locales hors seed listées dans
   `pratiques/captures-de-la-doc.md` ; rendu de la page Documentation : `pnpm voir
 /dashboard/admin/docs/systeme/<doc> --compte admin --ordi --chrome` ; une capture ne clique pas
-  (classe retenue par le navigateur : page des avertissements non photographiable) ; la course
+  (classe retenue par le navigateur : page des avertissements non photographiable) ; Palotins et
+  Mathoux flottants masqués sur toute capture (`data-hors-capture`), un SVG nu ne se photographie
+  pas ; la course
   `9a000000-…-0001` en salle d'attente occupe la Seconde Locale (la bataille finie
   `c2a20000-…-0001` y a été insérée en `session_replication_role = replica`). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-bataille-czar`. Pour la suite, en
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-buddy-palotins`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -693,3 +696,29 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   photographient pas (salle d'attente du Grand Prix dans la classe ; sablier qui tourne).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
   console. Revue : aucune (doc seule).
+
+## Lot buddy-palotins — `buddy-palotins.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-buddy-palotins`. « En clair » écrit sous l'intro d'après un
+  relevé des libellés (agent Sonnet : widget, fiche, écusson, bandeau, quiz, changement, carte de
+  fin de série, page du prof) et la doc technique (revérifiée le 2026-12-08, aucun changement de
+  code depuis). Une erreur du relevé écartée (« jours sur 7 » : c'est bien « sur 3 »). Deux raisons
+  que j'avais déduites retirées (Constance en semaines, phrases sans IA), aucune trace écrite.
+- Confronté au code par un second agent Sonnet : 2 fausses (textes du quiz sans accents à l'écran ;
+  V269 trop absolu : la révision ne montre aucune carte seulement si la panse était déjà pleine,
+  vérifié dans `review-session-reward.ts`) et 10 imprécisions corrigées (paliers 50/100/300 hors
+  plafond, aux 4ᵉ/8ᵉ/16ᵉ semaines seulement ; condition du forfait de révision ; jour en UTC ;
+  plafond des 10 min pour les passages spontanés seulement ; « fête » après une activité, pas
+  « parle » ; « Niv. moy. » ; manque de gidouilles bien dit d'avance ; règle de la question
+  longtemps ratée ; classes actives seulement ; carte de fin aussi en Course, Contrôle blanc,
+  Saisie ; record qui reste affiché).
+- Trouvés : **V310** (« Niv. moy. » sur la page du prof, preuve rouge rejouée) et **V311**
+  (changement de Palotin : un seul toast pour toute erreur du serveur), au registre et dans les
+  améliorations. Améliorations aussi : V269, M78, M63, page de choix à refaire, rappels prévus,
+  chrono en séance. Aucune inventée.
+- Capture (1, regardée, aucun nom) : le bandeau « Ton Palotin, c'est Cotice » de `eleve01` sur
+  téléphone, avec le visage de Cotice (10 Ko). Écartées : le Palotin flottant (masqué sur toute
+  capture), sa fiche (un clic), la carte de fin (une série), le SVG seul (pas de `<head>` :
+  `addStyleTag` échoue), la page du prof (toutes classes repliées, noms non fictifs dans la liste).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, image et bloc replié,
+  0 erreur de console. Revue : aucune (doc seule).
