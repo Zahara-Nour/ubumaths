@@ -1,0 +1,1044 @@
+{
+	"id": "cd2ffd9b-287b-4409-9384-9060b5ad3fe0",
+	"title": "Probabilité de A ou B, de A et B",
+	"description": "Appliquer la relation P(A ∪ B) + P(A ∩ B) = P(A) + P(B) : réunion, intersection, « ou » exclusif, en équiprobabilité",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/100}}",
+							"message": "Les issues de $A \\cap B$ sont dans $P(A)$ et dans $P(B)$ : en additionnant, tu les comptes deux fois. Retire $P(A \\cap B)$.",
+							"label": "P(A ∩ B) pas retirée"
+						},
+						{
+							"answer": "{{eval:(a+b+c)/100}}",
+							"message": "Tu as ajouté $P(A \\cap B)$ : il faut la retirer, car elle est comptée deux fois.",
+							"label": "P(A ∩ B) ajoutée"
+						},
+						{
+							"answer": "{{eval:(a+b-2*c)/100}}",
+							"message": "Tu as retiré $P(A \\cap B)$ deux fois : on ne la retire qu'une fois.",
+							"label": "P(A ∩ B) retirée deux fois"
+						}
+					]
+				}
+			],
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que $P(A)=0{,}{{a}}$, $P(B)=0{,}{{b}}$ et $P(A \\cap B)=0{,}{{c}}$.\n\nCalcule $P(A \\cup B)$.\n\n$P(A \\cup B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "25..60"
+				},
+				{
+					"name": "b",
+					"expression": "25..60"
+				},
+				{
+					"name": "c",
+					"expression": "11..19"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c<a",
+				"c<b",
+				"u<=95",
+				"u>=20",
+				"a!=b",
+				"a-10*floor(a/10)!=0",
+				"b-10*floor(b/10)!=0",
+				"u-10*floor(u/10)!=0"
+			],
+			"correction": {
+				"steps": [
+					"On utilise la relation $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$, soit $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+					"$P(A \\cup B) = 0{,}{{a}} + 0{,}{{b}} - 0{,}{{c}} = \\textcolor{{{color:primary.0}}}{0{,}{{u}}}$.",
+					"Les issues de $A \\cap B$ sont dans $A$ **et** dans $B$ : sans la soustraction, elles seraient comptées deux fois."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-c/100}}",
+							"message": "Une probabilité n'est jamais négative : $P(A \\cap B) = P(A) + P(B) - P(A \\cup B)$.",
+							"label": "Soustraction à l'envers"
+						},
+						{
+							"answer": "{{if:b==2*c|{{eval:(a-c)/100}}|{{eval:(b-c)/100}}}}",
+							"message": "Tu n'as retiré qu'une des deux probabilités : $P(A \\cap B) = P(A) + P(B) - P(A \\cup B)$.",
+							"label": "Une seule retirée"
+						},
+						{
+							"answer": "{{eval:(a+b)/100}}",
+							"message": "$P(A) + P(B)$ compte deux fois les issues de $A \\cap B$ : retire $P(A \\cup B)$ pour trouver $P(A \\cap B)$.",
+							"label": "P(A) + P(B)"
+						}
+					]
+				}
+			],
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que $P(A)=0{,}{{a}}$, $P(B)=0{,}{{b}}$ et $P(A \\cup B)=0{,}{{u}}$.\n\nCalcule $P(A \\cap B)$.\n\n$P(A \\cap B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "25..60"
+				},
+				{
+					"name": "b",
+					"expression": "25..60"
+				},
+				{
+					"name": "c",
+					"expression": "11..19"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c<a",
+				"c<b",
+				"u<=95",
+				"u>=20",
+				"a!=b",
+				"a-10*floor(a/10)!=0",
+				"b-10*floor(b/10)!=0",
+				"u-10*floor(u/10)!=0"
+			],
+			"correction": {
+				"steps": [
+					"On utilise la relation $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$.",
+					"Donc $P(A \\cap B) = P(A) + P(B) - P(A \\cup B) = 0{,}{{a}} + 0{,}{{b}} - 0{,}{{u}} = \\textcolor{{{color:primary.0}}}{0{,}{{c}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:({{if:j==0|6|{{if:j==1|3|{{if:j==2|5|5}}}}}}+{{if:j==0|4|{{if:j==1|4|{{if:j==2|6|6}}}}}}-{{if:j==0|2|{{if:j==1|1|{{if:j==2|2|4}}}}}})/12}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:{{if:j==0|10|{{if:j==1|7|{{if:j==2|11|11}}}}}}/12}}",
+							"message": "Les issues de $A \\cap B$ sont à la fois dans $A$ et dans $B$ : tu les as comptées deux fois. Retire-les une fois.",
+							"label": "Issues communes comptées deux fois"
+						},
+						{
+							"answer": "{{eval:{{if:j==0|2|{{if:j==1|1|{{if:j==2|2|4}}}}}}/12}}",
+							"message": "Tu as calculé la probabilité de « $A$ et $B$ » : « $A$ ou $B$ » compte les issues de l'un au moins.",
+							"label": "« et » au lieu de « ou »"
+						},
+						{
+							"answer": "{{eval:{{if:j==0|6|{{if:j==1|5|{{if:j==2|7|3}}}}}}/12}}",
+							"message": "Tu as retiré deux fois les issues de $A \\cap B$ : elles font partie de « $A$ ou $B$ », on ne les retire qu'une fois.",
+							"label": "Issues communes retirées deux fois"
+						}
+					]
+				}
+			],
+			"statement": "On lance un dé équilibré à douze faces, numérotées de $1$ à $12$. On note $A$ l'évènement « {{if:j==0|obtenir un nombre pair|{{if:j==1|obtenir un multiple de $4$|{{if:j==2|obtenir un nombre inférieur ou égal à $5$|obtenir un nombre premier}}}}}} » et $B$ l'évènement « {{if:j==0|obtenir un multiple de $3$|{{if:j==1|obtenir un multiple de $3$|{{if:j==2|obtenir un nombre pair|obtenir un nombre impair}}}}}} ».\n\nCalcule la probabilité de l'évènement « $A$ ou $B$ ».\n\n$P(A \\cup B)=?$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les $12$ issues sont équiprobables.",
+					"$A$ : {{if:j==0|2, 4, 6, 8, 10, 12|{{if:j==1|4, 8, 12|{{if:j==2|1, 2, 3, 4, 5|2, 3, 5, 7, 11}}}}}}, donc $P(A)=\\dfrac{{{if:j==0|6|{{if:j==1|3|{{if:j==2|5|5}}}}}}}{12}$ ; $B$ : {{if:j==0|3, 6, 9, 12|{{if:j==1|3, 6, 9, 12|{{if:j==2|2, 4, 6, 8, 10, 12|1, 3, 5, 7, 9, 11}}}}}}, donc $P(B)=\\dfrac{{{if:j==0|4|{{if:j==1|4|{{if:j==2|6|6}}}}}}}{12}$.",
+					"$A \\cap B$ : {{if:j==0|6, 12|{{if:j==1|12|{{if:j==2|2, 4|3, 5, 7, 11}}}}}}, donc $P(A \\cap B)=\\dfrac{{{if:j==0|2|{{if:j==1|1|{{if:j==2|2|4}}}}}}}{12}$.",
+					"$P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = \\dfrac{{{if:j==0|6|{{if:j==1|3|{{if:j==2|5|5}}}}}}+{{if:j==0|4|{{if:j==1|4|{{if:j==2|6|6}}}}}}-{{if:j==0|2|{{if:j==1|1|{{if:j==2|2|4}}}}}}}{12} = \\textcolor{{{color:primary.0}}}{{{solution}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:w/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u/100}}",
+							"message": "Tu as calculé $P(A \\cup B)$ : elle compte aussi les issues où $A$ et $B$ sont réalisés tous les deux. Retire encore $P(A \\cap B)$.",
+							"label": "Réunion au lieu du « ou » exclusif"
+						},
+						{
+							"answer": "{{eval:(a+b)/100}}",
+							"message": "$P(A) + P(B)$ compte deux fois les issues de $A \\cap B$, qu'il faut ici retirer entièrement : retire deux fois $P(A \\cap B)$.",
+							"label": "P(A) + P(B)"
+						},
+						{
+							"answer": "{{eval:(a-c)/100}}",
+							"message": "Tu as compté « $A$ mais pas $B$ » seulement : ajoute « $B$ mais pas $A$ ».",
+							"label": "A sans B seulement"
+						}
+					]
+				}
+			],
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que $P(A)=0{,}{{a}}$, $P(B)=0{,}{{b}}$ et $P(A \\cap B)=0{,}{{c}}$.\n\nCalcule la probabilité que $A$ **ou** $B$ soit réalisé, **mais pas les deux**.\n\n$P=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "25..60"
+				},
+				{
+					"name": "b",
+					"expression": "25..60"
+				},
+				{
+					"name": "c",
+					"expression": "11..19"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				},
+				{
+					"name": "w",
+					"expression": "eval:u-c"
+				}
+			],
+			"conditions": [
+				"c<a",
+				"c<b",
+				"u<=95",
+				"u>=20",
+				"a!=b",
+				"a-10*floor(a/10)!=0",
+				"b-10*floor(b/10)!=0",
+				"u-10*floor(u/10)!=0",
+				"w>=11",
+				"w-10*floor(w/10)!=0"
+			],
+			"correction": {
+				"steps": [
+					"« $A$ ou $B$, mais pas les deux » : on retire $A \\cap B$ de $A \\cup B$.",
+					"$P(A \\cup B) = 0{,}{{a}} + 0{,}{{b}} - 0{,}{{c}} = 0{,}{{u}}$.",
+					"$P = P(A \\cup B) - P(A \\cap B) = 0{,}{{u}} - 0{,}{{c}} = \\textcolor{{{color:primary.0}}}{0{,}{{w}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Écris la relation entre $P(A \\cup B)$, $P(A \\cap B)$, $P(A)$ et $P(B)$, puis isole $P(A)$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/100}}",
+					"expectedErrors": [
+						{
+							"label": "P(A ∩ B) oubliée",
+							"answer": "{{eval:(u-b)/100}}",
+							"message": "Tu as oublié $P(A \\cap B)$ : $P(A) = P(A \\cup B) - P(B) + P(A \\cap B)$."
+						},
+						{
+							"label": "P(A ∩ B) retirée",
+							"answer": "{{eval:(u-b-c)/100}}",
+							"message": "Tu as retiré $P(A \\cap B)$ au lieu de l'ajouter : $P(A) = P(A \\cup B) - P(B) + P(A \\cap B)$."
+						},
+						{
+							"label": "P(B) oubliée",
+							"answer": "{{eval:(u+c)/100}}",
+							"message": "Tu as oublié de retirer $P \\left( B \\right)$ : $P(A) = P(A \\cup B) - P(B) + P(A \\cap B)$."
+						}
+					]
+				}
+			],
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que $P(B)=0{,}{{b}}$, $P(A \\cap B)=0{,}{{c}}$ et $P(A \\cup B)=0{,}{{u}}$.\n\nCalcule $P(A)$.\n\n$P(A)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "25..60"
+				},
+				{
+					"name": "b",
+					"expression": "25..60"
+				},
+				{
+					"name": "c",
+					"expression": "11..19"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c<a",
+				"c<b",
+				"u<=95",
+				"u>=20",
+				"a!=b",
+				"a-10*floor(a/10)!=0",
+				"b-10*floor(b/10)!=0",
+				"u-10*floor(u/10)!=0",
+				"u-b-c > 0",
+				"u+c < 100"
+			],
+			"correction": {
+				"steps": [
+					"On utilise la relation $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$. On en tire $P(A) = P(A \\cup B) - P(B) + P(A \\cap B)$.",
+					"$P(A) = 0{,}{{u}} - 0{,}{{b}} + 0{,}{{c}} = \\textcolor{{{color:primary.0}}}{0{,}{{a}}}$."
+				]
+			}
+		},
+		{
+			"hint": "Deux évènements incompatibles ne peuvent pas se réaliser en même temps : que vaut $P(A \\cap B)$ ?",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b)/100}}",
+					"expectedErrors": [
+						{
+							"label": "Produit des probabilités",
+							"answer": "{{eval:a*b/10000}}",
+							"message": "Tu as multiplié : des évènements incompatibles n'ont aucune issue commune, $P(A \\cap B) = 0$ et $P(A \\cup B) = P(A) + P(B)$."
+						},
+						{
+							"label": "P(A ∩ B) au lieu de P(A ∪ B)",
+							"answer": "0",
+							"message": "$0$, c'est $P(A \\cap B)$ : $A$ et $B$ n'ont aucune issue commune, mais la réunion contient les issues de $A$ et celles de $B$."
+						},
+						{
+							"label": "Contraire de la réunion",
+							"answer": "{{eval:1-(a+b)/100}}",
+							"message": "Tu as calculé la probabilité que ni $A$ ni $B$ ne soit réalisé : on demande $P(A \\cup B)$."
+						}
+					]
+				}
+			],
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements **incompatibles** tels que $P(A)={{eval:a/100;d}}$ et $P(B)={{eval:b/100;d}}$.\n\nCalcule $P(A \\cup B)$.\n\n$P(A \\cup B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..40"
+				},
+				{
+					"name": "b",
+					"expression": "1..40"
+				}
+			],
+			"conditions": ["a != b", "a+b != 50"],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ sont incompatibles : ils n'ont aucune issue commune, donc $P(A \\cap B) = 0$.",
+					"On utilise la relation $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$. Ici, $P(A \\cup B) = P(A) + P(B)$.",
+					"$P(A \\cup B) = {{eval:a/100;d}} + {{eval:b/100;d}} = \\textcolor{{{color:primary.0}}}{ {{eval:(a+b)/100;d}} }$."
+				]
+			}
+		},
+		{
+			"hint": "Retrouve d'abord $P(A)$ et $P(B)$ à partir des probabilités des évènements contraires.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u/100}}",
+					"expectedErrors": [
+						{
+							"label": "P(Ā) prise pour P(A)",
+							"answer": "{{eval:(200-a-b-c)/100}}",
+							"message": "Tu as utilisé $P(\\bar{A})$ et $P(\\bar{B})$ à la place de $P \\left( A \\right)$ et $P \\left( B \\right)$ : commence par $P(A) = 1 - P(\\bar{A})$."
+						},
+						{
+							"label": "P(A ∩ B) non retirée",
+							"answer": "{{eval:(a+b)/100}}",
+							"message": "Tu as additionné $P \\left( A \\right)$ et $P \\left( B \\right)$ sans retirer $P(A \\cap B)$ : ses issues sont comptées deux fois."
+						},
+						{
+							"label": "Contraire de la réunion",
+							"answer": "{{eval:(100-u)/100}}",
+							"message": "Tu as calculé $1 - P(A \\cup B)$ : on demande $P(A \\cup B)$."
+						}
+					]
+				}
+			],
+			"statement": "Lors d'une expérience aléatoire, $A$ et $B$ sont deux évènements tels que $P(\\bar{A})=0{,}{{eval:100-a}}$, $P(\\bar{B})=0{,}{{eval:100-b}}$ et $P(A \\cap B)=0{,}{{c}}$.\n\nCalcule $P(A \\cup B)$.\n\n$P(A \\cup B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "25..60"
+				},
+				{
+					"name": "b",
+					"expression": "25..60"
+				},
+				{
+					"name": "c",
+					"expression": "11..19"
+				},
+				{
+					"name": "u",
+					"expression": "eval:a+b-c"
+				}
+			],
+			"conditions": [
+				"c<a",
+				"c<b",
+				"u<=95",
+				"u>=20",
+				"a!=b",
+				"a-10*floor(a/10)!=0",
+				"b-10*floor(b/10)!=0",
+				"u-10*floor(u/10)!=0",
+				"a+b != 100",
+				"2*u != 100"
+			],
+			"correction": {
+				"steps": [
+					"$P(A) = 1 - P(\\bar{A}) = 1 - 0{,}{{eval:100-a}} = 0{,}{{a}}$ et $P(B) = 1 - 0{,}{{eval:100-b}} = 0{,}{{b}}$.",
+					"On utilise la relation $P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$. Donc $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+					"$P(A \\cup B) = 0{,}{{a}} + 0{,}{{b}} - 0{,}{{c}} = \\textcolor{{{color:primary.0}}}{0{,}{{u}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0{,}65"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "0,45 + 0,35 − 0,15 = 0,65",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{13}{20}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "En fraction : 13/20",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "Erreur : P(A) + P(B) = 0,8",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}15"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "0,45 + 0,35 − 0,65 = 0,15",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "Erreur : P(A ∪ B) − P(A) = 0,2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "0"
+			},
+			"description": "Pair ou multiple de 3 : 8/12 = 2/3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{8}{12}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"variables": {
+				"j": "0"
+			},
+			"description": "8/12 non réduite (ambre)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"j": "0"
+			},
+			"description": "Erreur : 10/12 (sans retirer 6 et 12)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{7}{12}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "3"
+			},
+			"description": "Premier ou impair : 7/12",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}56"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "45",
+				"b": "41",
+				"c": "15"
+			},
+			"description": "« Ou » exclusif : 0,71 − 0,15 = 0,56",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0{,}71"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "45",
+				"b": "41",
+				"c": "15"
+			},
+			"description": "Erreur : P(A ∪ B) = 0,71",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["\\frac{14}{25}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "45",
+				"b": "41",
+				"c": "15"
+			},
+			"description": "En fraction : 14/25",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0{,}45"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "P(A) : 0,45",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["\\frac{9}{20}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "P(A) : fraction 9/20",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié $P(A \\cap B)$ : $P(A) = P(A \\cup B) - P(B) + P(A \\cap B)$."
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "P(A) : sans P(A∩B)",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0{,}15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré $P(A \\cap B)$ au lieu de l'ajouter : $P(A) = P(A \\cup B) - P(B) + P(A \\cap B)$."
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "P(A) : P(A∩B) retirée",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer $P \\left( B \\right)$ : $P(A) = P(A \\cup B) - P(B) + P(A \\cap B)$."
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "P(A) : P(B) oubliée",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["0{,}47"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12",
+				"b": "35"
+			},
+			"description": "Incompatibles : 0,47",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0{,}042"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : des évènements incompatibles n'ont aucune issue commune, $P(A \\cap B) = 0$ et $P(A \\cup B) = P(A) + P(B)$."
+			},
+			"variables": {
+				"a": "12",
+				"b": "35"
+			},
+			"description": "Incompatibles : produit",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$0$, c'est $P(A \\cap B)$ : $A$ et $B$ n'ont aucune issue commune, mais la réunion contient les issues de $A$ et celles de $B$."
+			},
+			"variables": {
+				"a": "12",
+				"b": "35"
+			},
+			"description": "Incompatibles : 0",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0{,}53"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité que ni $A$ ni $B$ ne soit réalisé : on demande $P(A \\cup B)$."
+			},
+			"variables": {
+				"a": "12",
+				"b": "35"
+			},
+			"description": "Incompatibles : contraire",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["0{,}65"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "Contraires : 0,65",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["\\frac{13}{20}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "Contraires : fraction 13/20",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["1{,}05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé $P(\\bar{A})$ et $P(\\bar{B})$ à la place de $P \\left( A \\right)$ et $P \\left( B \\right)$ : commence par $P(A) = 1 - P(\\bar{A})$."
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "Contraires : P(Ā) prise pour P(A)",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné $P \\left( A \\right)$ et $P \\left( B \\right)$ sans retirer $P(A \\cap B)$ : ses issues sont comptées deux fois."
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "Contraires : sans retirer",
+			"variationIndex": 6
+		},
+		{
+			"answers": ["0{,}35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $1 - P(A \\cup B)$ : on demande $P(A \\cup B)$."
+			},
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15"
+			},
+			"description": "Contraires : contraire",
+			"variationIndex": 6
+		},
+		{
+			"description": "Erreur prévue : v0, somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15",
+				"u": "65"
+			},
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les issues de $A \\cap B$ sont dans $P \\left( A \\right)$ et dans $P \\left( B \\right)$ : en additionnant, tu les comptes deux fois. Retire $P(A \\cap B)$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, ajout",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15",
+				"u": "65"
+			},
+			"answers": ["0{,}95"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $P(A \\cap B)$ : il faut la retirer, car elle est comptée deux fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15",
+				"u": "65"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré $P(A \\cap B)$ deux fois : on ne la retire qu'une fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15",
+				"u": "65"
+			},
+			"answers": ["-0{,}15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité n'est jamais négative : $P(A \\cap B) = P(A) + P(B) - P(A \\cup B)$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, une seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15",
+				"u": "65"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré qu'une des deux probabilités : $P(A \\cap B) = P(A) + P(B) - P(A \\cup B)$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, une seule, garde b = 2c",
+			"variationIndex": 1,
+			"variables": {
+				"a": "43",
+				"b": "26",
+				"c": "13",
+				"u": "56"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré qu'une des deux probabilités : $P(A \\cap B) = P(A) + P(B) - P(A \\cup B)$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "45",
+				"b": "35",
+				"c": "15",
+				"u": "65"
+			},
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P \\left( A \\right) + P \\left( B \\right)$ compte deux fois les issues de $A \\cap B$ : retire $P(A \\cup B)$ pour trouver $P(A \\cap B)$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 j=0, somme",
+			"variationIndex": 2,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les issues de $A \\cap B$ sont à la fois dans $A$ et dans $B$ : tu les as comptées deux fois. Retire-les une fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 j=0, et",
+			"variationIndex": 2,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de « $A$ et $B$ » : « $A$ ou $B$ » compte les issues de l'un au moins."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 j=0, deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"j": "0"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré deux fois les issues de $A \\cap B$ : elles font partie de « $A$ ou $B$ », on ne les retire qu'une fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 j=1, somme",
+			"variationIndex": 2,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["\\frac{7}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les issues de $A \\cap B$ sont à la fois dans $A$ et dans $B$ : tu les as comptées deux fois. Retire-les une fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 j=1, et",
+			"variationIndex": 2,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["\\frac{1}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de « $A$ et $B$ » : « $A$ ou $B$ » compte les issues de l'un au moins."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 j=1, deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"j": "1"
+			},
+			"answers": ["\\frac{5}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré deux fois les issues de $A \\cap B$ : elles font partie de « $A$ ou $B$ », on ne les retire qu'une fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 j=2, somme",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["\\frac{11}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les issues de $A \\cap B$ sont à la fois dans $A$ et dans $B$ : tu les as comptées deux fois. Retire-les une fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 j=2, et",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de « $A$ et $B$ » : « $A$ ou $B$ » compte les issues de l'un au moins."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 j=2, deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"j": "2"
+			},
+			"answers": ["\\frac{7}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré deux fois les issues de $A \\cap B$ : elles font partie de « $A$ ou $B$ », on ne les retire qu'une fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 j=3, somme",
+			"variationIndex": 2,
+			"variables": {
+				"j": "3"
+			},
+			"answers": ["\\frac{11}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les issues de $A \\cap B$ sont à la fois dans $A$ et dans $B$ : tu les as comptées deux fois. Retire-les une fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 j=3, et",
+			"variationIndex": 2,
+			"variables": {
+				"j": "3"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de « $A$ et $B$ » : « $A$ ou $B$ » compte les issues de l'un au moins."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2 j=3, deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"j": "3"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré deux fois les issues de $A \\cap B$ : elles font partie de « $A$ ou $B$ », on ne les retire qu'une fois."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, union",
+			"variationIndex": 3,
+			"variables": {
+				"a": "43",
+				"b": "36",
+				"c": "12",
+				"u": "67",
+				"w": "55"
+			},
+			"answers": ["0{,}67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $P(A \\cup B)$ : elle compte aussi les issues où $A$ et $B$ sont réalisés tous les deux. Retire encore $P(A \\cap B)$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, somme",
+			"variationIndex": 3,
+			"variables": {
+				"a": "43",
+				"b": "36",
+				"c": "12",
+				"u": "67",
+				"w": "55"
+			},
+			"answers": ["0{,}79"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P \\left( A \\right) + P \\left( B \\right)$ compte deux fois les issues de $A \\cap B$, qu'il faut ici retirer entièrement : retire deux fois $P(A \\cap B)$."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, A seul",
+			"variationIndex": 3,
+			"variables": {
+				"a": "43",
+				"b": "36",
+				"c": "12",
+				"u": "67",
+				"w": "55"
+			},
+			"answers": ["0{,}31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté « $A$ mais pas $B$ » seulement : ajoute « $B$ mais pas $A$ »."
+			}
+		}
+	]
+}

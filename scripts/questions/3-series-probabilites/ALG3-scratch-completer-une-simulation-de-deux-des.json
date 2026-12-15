@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Variables et instructions",
+		"point": "3-051"
+	},
+	"title": "Scratch : compléter une simulation de deux dés",
+	"description": "Compléter la condition d'un programme Scratch qui simule deux dés : somme égale à 7, doubles (pièges : un seul dé, un nombre entre 2 et 12)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Ce programme simule $1\\,000$ lancers de deux dés. Il doit compter les lancers dont la **somme** vaut $7$.\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter (1000) fois\nmettre [a v] à (nombre aléatoire entre (1) et (6))\nmettre [b v] à (nombre aléatoire entre (1) et (6))\nsi <> alors\najouter (1) à [compteur v]\nfin\nfin\ndire (compteur)\n```\n\nLa condition à écrire après « si » est :\n\n```choix\n- $a + b = 7$\n- $a = 7$\n- « nombre aléatoire entre $2$ et $12$ » $= 7$\n- $a = b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a$ et $b$ sont les deux dés : la somme vaut $7$ quand $\\textcolor{{{color:primary.0}}}{a + b = 7}$.",
+					"$a = 7$ n'arrive jamais ; un nombre au hasard entre $2$ et $12$ ne simule pas deux dés : toutes les sommes y auraient la même chance."
+				]
+			},
+			"hint": "Les variables $a$ et $b$ sont les deux dés : la condition doit parler des deux."
+		},
+		{
+			"statement": "Ce programme simule $1\\,000$ lancers de deux dés. Il doit compter les **doubles** (les deux dés donnent le même nombre).\n\n```scratch\nquand @greenFlag est cliqué\nmettre [compteur v] à (0)\nrépéter (1000) fois\nmettre [a v] à (nombre aléatoire entre (1) et (6))\nmettre [b v] à (nombre aléatoire entre (1) et (6))\nsi <> alors\najouter (1) à [compteur v]\nfin\nfin\ndire (compteur)\n```\n\nLa condition à écrire après « si » est :\n\n```choix\n- $a = b$\n- $a = 1$ et $b = 1$\n- $a + b = 2$\n- $a + b = 12$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un double, c'est le même nombre sur les deux dés : $\\textcolor{{{color:primary.0}}}{a = b}$.",
+					"$a = 1$ et $b = 1$ (somme $2$) ne compte que le double $1$ ; il y a six doubles."
+				]
+			},
+			"hint": "Les variables $a$ et $b$ sont les deux dés : la condition doit parler des deux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a + b = 7",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a = 7",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aléatoire 2 à 12",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a = b",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a = b",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a = 1 et b = 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme 12",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
