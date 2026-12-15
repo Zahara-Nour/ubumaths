@@ -1,0 +1,34 @@
+{
+	"id": "1ddb8d9c-6596-4c27-91b2-e69b1aab25a4",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré",
+		"point": "2-280"
+	},
+	"title": "Cours : inéquations du premier degré",
+	"description": "Carte de cours : résoudre comme une équation, sens changé par un négatif, intervalle et crochets, ax + b > 0, au plus / au moins",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment résout-on une inéquation du premier degré ? Quand le sens change-t-il ? Comment écrire l'ensemble des solutions ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On résout comme une équation (mêmes opérations sur les deux membres), mais le sens $\\textcolor{{{color:primary.0}}}{\\text{change}}$ quand on multiplie ou divise par un nombre **négatif**.",
+					"L'ensemble des solutions est un **intervalle** (ou $\\varnothing$, ou $\\mathbb{R}$) : inégalité stricte → crochet ouvert ; inégalité large → crochet fermé ; jamais de crochet fermé en $\\pm\\infty$.",
+					"$ax+b>0$ avec $a>0$ : $x>-\\dfrac{b}{a}$, $\\textcolor{{{color:primary.0}}}{S=\\left]-\\frac{b}{a}\\,;\\,+\\infty\\right[}$.",
+					"En français : « au plus » → $\\leqslant$ ; « au moins » → $\\geqslant$."
+				]
+			},
+			"hint": "Pense à ce qui change par rapport à une équation : le sens, et la réponse en intervalle."
+		}
+	],
+	"testSpecs": []
+}

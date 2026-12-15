@@ -20,73 +20,8 @@ import { mapNode } from '../../transforms';
 import { sequenceTermsAsCalls } from './session-sequences';
 
 // =============================================================================
-// Constantes
-// =============================================================================
-
-/**
- * Les noms qu'une fonction ne peut pas porter : x, y et n sont des variables,
- * e et i des constantes. La même liste que l'Atelier (`RESERVED_NAMES` de
- * `atelier/names.ts`, où `pi` ne peut de toute façon pas s'écrire en un nom).
- */
-const RESERVED_FUNCTION_NAMES: ReadonlySet<string> = new Set(['x', 'y', 'n', 'e', 'i']);
-
-/**
- * « sur [0;+∞[ », « pour x > 2 », « si x > 0 » derrière une formule :
- * l'ensemble et les morceaux d'une fonction de l'Atelier.
- */
-const INTERVAL_WORD = /(?:^|[\s)\]}\d])(sur|pour|si)(?=\s|$)/;
-
-// =============================================================================
 // Fonctions
 // =============================================================================
-
-/** Le refus d'un nom réservé (`e(x) = 2x`), ou `null` — le message de l'Atelier. */
-export function reservedFunctionName(name: string): string | null {
-	return RESERVED_FUNCTION_NAMES.has(name)
-		? `« ${name} » est réservé : c'est le nom d'une variable ou d'une constante. Choisis une autre lettre.`
-		: null;
-}
-
-/**
- * Le refus d'une formule suivie de « sur … », « pour … » ou « si … », ou
- * `null` : l'ensemble de définition écrit à la main et les fonctions par
- * morceaux vivent dans l'Atelier, le registre ne les lit pas encore. Sans ce refus, `x pour x > 2` se lisait `o·p·r·u·x² > 2`.
- */
-export function intervalWordRefusal(name: string, body: string): string | null {
-	const word = INTERVAL_WORD.exec(body)?.[1];
-	return word === undefined
-		? null
-		: `« ${word} » n'est pas encore lu ici : écris la formule seule, par exemple ${name}(x) = x^2.`;
-}
-
-/** Les fonctions de la session que cette formule cite, par un appel (`f(2x)`, `f'(x)`) ou par leur nom. */
-function citedFunctions(node: MathNode, functions: FunctionBindings): Set<string> {
-	const cited = new Set<string>();
-	mapNode(node, (n) => {
-		if ((isFunction(n) || isVariable(n)) && n.name in functions) cited.add(n.name);
-		return n;
-	});
-	return cited;
-}
-
-/**
- * Cette formule finit-elle par citer la fonction qu'elle définit
- * (`f(x) = f(x)+1`, ou `f(x) = g(x)+1` puis `g(x) = f(x)+1`) ? Une telle
- * fonction ne se déplierait jamais.
- */
-export function definesItself(name: string, body: MathNode, functions: FunctionBindings): boolean {
-	const all: FunctionBindings = { ...functions, [name]: { expression: body, parameters: ['x'] } };
-	const seen = new Set<string>();
-	const pending = [...citedFunctions(body, all)];
-	while (pending.length > 0) {
-		const cited = pending.pop();
-		if (cited === undefined || seen.has(cited)) continue;
-		if (cited === name) return true;
-		seen.add(cited);
-		pending.push(...citedFunctions(all[cited].expression, all));
-	}
-	return false;
-}
 
 /**
  * L'expression, les fonctions de la session remplacées par leur formule :

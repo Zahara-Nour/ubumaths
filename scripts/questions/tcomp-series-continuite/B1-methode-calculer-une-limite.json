@@ -1,0 +1,226 @@
+{
+	"id": "1b56ba63-c89e-4ae3-81ed-61f406c670c2",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TCOMP-230"
+	},
+	"title": "Méthode : quelle démarche pour calculer cette limite ?",
+	"description": "Choisir la démarche sans calculer : limite de référence, opérations, dénominateur qui tend vers 0, e^(−kt) en contexte",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sans faire le calcul, quelle démarche choisir pour trouver $\\displaystyle\\lim_{x\\to-\\infty}\\mathrm{e}^{x}$ ?\n\n```choix\n- utiliser directement la limite d'une fonction de référence\n- utiliser les opérations sur les limites (somme, produit)\n- étudier le signe du dénominateur, qui tend vers $0$\n- utiliser que $\\mathrm{e}^{-kt}$ tend vers $0$ quand $t$ tend vers $+\\infty$ ($k>0$)\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{x}$ est une fonction de référence : sa limite en $-\\infty$ se connaît ($0$)."
+				]
+			},
+			"hint": "Regarde d'abord la forme de l'expression : une seule fonction de référence, une somme, un quotient, une exponentielle de −kt ?"
+		},
+		{
+			"statement": "Sans faire le calcul, quelle démarche choisir pour trouver $\\displaystyle\\lim_{x\\to+\\infty}\\left(x^3+\\sqrt{x}\\right)$ ?\n\n```choix\n- utiliser les opérations sur les limites (somme, produit)\n- utiliser directement la limite d'une fonction de référence\n- étudier le signe du dénominateur, qui tend vers $0$\n- utiliser que $\\mathrm{e}^{-kt}$ tend vers $0$ quand $t$ tend vers $+\\infty$ ($k>0$)\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une somme de deux fonctions de référence qui tendent vers $+\\infty$ : la somme tend vers $+\\infty$."
+				]
+			},
+			"hint": "Regarde d'abord la forme de l'expression : une seule fonction de référence, une somme, un quotient, une exponentielle de −kt ?"
+		},
+		{
+			"statement": "Sans faire le calcul, quelle démarche choisir pour trouver $\\displaystyle\\lim_{x\\to2}\\dfrac{5}{x-2}$ pour $x>2$ ?\n\n```choix\n- étudier le signe du dénominateur, qui tend vers $0$\n- utiliser directement la limite d'une fonction de référence\n- utiliser les opérations sur les limites (somme, produit)\n- utiliser que $\\mathrm{e}^{-kt}$ tend vers $0$ quand $t$ tend vers $+\\infty$ ($k>0$)\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur vaut $5$ et le dénominateur tend vers $0$ : la limite est infinie, et son signe est celui de $x-2$, positif pour $x>2$ ($+\\infty$)."
+				]
+			},
+			"hint": "Regarde d'abord la forme de l'expression : une seule fonction de référence, une somme, un quotient, une exponentielle de −kt ?"
+		},
+		{
+			"statement": "La température d'un café est $T(t)=20+60\\,\\mathrm{e}^{-0{,}1t}$ ($t$ en minutes). Sans faire le calcul, quelle démarche choisir pour trouver la limite de $T$ en $+\\infty$ ?\n\n```choix\n- utiliser que $\\mathrm{e}^{-kt}$ tend vers $0$ quand $t$ tend vers $+\\infty$ ($k>0$)\n- utiliser directement la limite d'une fonction de référence\n- utiliser les opérations sur les limites (somme, produit)\n- étudier le signe du dénominateur, qui tend vers $0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{-0{,}1t}$ tend vers $0$, donc $T(t)$ tend vers $20$ : le café finit à la température de la pièce."
+				]
+			},
+			"hint": "Regarde d'abord la forme de l'expression : une seule fonction de référence, une somme, un quotient, une exponentielle de −kt ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "référence",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : e^{−kt}",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "opérations",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : référence",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : e^{−kt}",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dénominateur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : référence",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : e^{−kt}",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "e^{−kt}",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : référence",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

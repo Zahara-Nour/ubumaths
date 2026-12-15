@@ -128,15 +128,33 @@ describe('intégrale définie : aucun pôle dans [a ; b] → valeur juste', () =
 });
 
 describe('repli numérique : singularité intégrable de f → valeur approchée gardée', () => {
-	// Valeurs de main avant V53 (Simpson adaptatif) : non-régression, l'ordre
-	// 1/2 et 0,6 est sous le seuil de pôle (≈ 0,85)
+	// L'ordre 1/2 et 0,6 est sous le seuil de pôle (≈ 0,85) : une valeur, JUSTE.
+	// Les valeurs figées avant (1,203744 et 1,379242) étaient celles du Simpson
+	// adaptatif, faux dès la 3e décimale près de ∛2 (registre-reference, après
+	// #3648). Valeurs de référence : changement de variable x = ∛2 ∓ t^k, qui
+	// retire la singularité, puis Simpson composé à 400 000 et 800 000 pas
+	// (accord à 10⁻¹¹). Précision demandée : celle de l'arrondi affiché (4 décimales)
 	it.each([
-		['\\frac{1}{\\sqrt{|x^3-2|}}', '1', '2', 1.203743795088617],
-		['\\frac{1}{|x^3-2|^{0.6}}', '1', '2', 1.3792424108916688]
+		['\\frac{1}{\\sqrt{|x^3-2|}}', '1', '2', 1.20540516448],
+		['\\frac{1}{|x^3-2|^{0.6}}', '1', '2', 1.38669658671]
 	])('%s sur [%s ; %s] ≈ %f', (latex, lower, upper, expected) => {
 		const result = definite(latex, lower, upper);
 		expect(result.status).toBe('approximate');
-		expect(result.approximate ?? Number.NaN).toBeCloseTo(expected, 6);
+		expect(Math.abs((result.approximate ?? Number.NaN) - expected)).toBeLessThan(5e-6);
+	});
+
+	// Revue de V207 : ordre 0,7 à 0,85, la part trop près de la singularité pour
+	// être calculée fausse la 2e à 4e décimale (≈ 10,2623 pour 10,2694) → refus
+	it.each([
+		['\\frac{1}{|x-1|^{0.8}}', '0', '2.3'],
+		['\\frac{1}{|x-1|^{0.7}}', '0', '2.3']
+	])('%s sur [%s ; %s] : pas de valeur fausse, refus honnête', (latex, lower, upper) => {
+		const result = definite(latex, lower, upper);
+		expect(result.status).toBe('unsupported');
+		expect(result.approximate).toBeUndefined();
+		expect(result.error).toMatch(
+			/^Je ne sais pas calculer cette intégrale avec assez de précision/
+		);
 	});
 });
 

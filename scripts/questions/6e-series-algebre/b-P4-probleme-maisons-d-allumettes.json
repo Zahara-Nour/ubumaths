@@ -1,0 +1,216 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > suites de motifs",
+		"point": "6-143"
+	},
+	"title": "Problème : les maisons d'allumettes",
+	"description": "Problème : maisons d'allumettes accolées (exemple du BO), 1, 4 et n maisons, 6 + (n − 1) × 5 (n tiré de 20 à 40 ; erreurs prévues : toit oublié, toit de trois allumettes, l'ajout pris pour la première maison ; 6 × n, 5 × n, 6 + n × 5)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Avec des allumettes, on construit une rangée de maisons accolées : chaque nouvelle maison partage un mur avec la précédente.\n\n```figure\nfenetre: -0.5 ; 9.5 ; -1.5 ; 2.1\ntaille: grande\ndescription: Trois étapes d'un motif d'allumettes : une rangée de 1, 2 puis 3 maisons accolées (un carré surmonté d'un toit en triangle), qui comptent 6, 11 puis 16 allumettes.\n---\nM1B0 = point(0, 0, visible=faux)\nM1H0 = point(0, 1, visible=faux)\nM1B1 = point(1, 0, visible=faux)\nM1H1 = point(1, 1, visible=faux)\nM1T0 = point(0.5, 1.6, visible=faux)\nsegment(M1B0, M1B1, couleur=\"marron\", epaisseur=3)\nsegment(M1H0, M1H1, couleur=\"marron\", epaisseur=3)\nsegment(M1B0, M1H0, couleur=\"marron\", epaisseur=3)\nsegment(M1B1, M1H1, couleur=\"marron\", epaisseur=3)\nsegment(M1H0, M1T0, couleur=\"marron\", epaisseur=3)\nsegment(M1T0, M1H1, couleur=\"marron\", epaisseur=3)\ntexte(0.5, -0.9, \"1 maison\")\nM2B0 = point(2.5, 0, visible=faux)\nM2H0 = point(2.5, 1, visible=faux)\nM2B1 = point(3.5, 0, visible=faux)\nM2H1 = point(3.5, 1, visible=faux)\nM2B2 = point(4.5, 0, visible=faux)\nM2H2 = point(4.5, 1, visible=faux)\nM2T0 = point(3, 1.6, visible=faux)\nM2T1 = point(4, 1.6, visible=faux)\nsegment(M2B0, M2B1, couleur=\"marron\", epaisseur=3)\nsegment(M2H0, M2H1, couleur=\"marron\", epaisseur=3)\nsegment(M2B1, M2B2, couleur=\"marron\", epaisseur=3)\nsegment(M2H1, M2H2, couleur=\"marron\", epaisseur=3)\nsegment(M2B0, M2H0, couleur=\"marron\", epaisseur=3)\nsegment(M2B1, M2H1, couleur=\"marron\", epaisseur=3)\nsegment(M2B2, M2H2, couleur=\"marron\", epaisseur=3)\nsegment(M2H0, M2T0, couleur=\"marron\", epaisseur=3)\nsegment(M2T0, M2H1, couleur=\"marron\", epaisseur=3)\nsegment(M2H1, M2T1, couleur=\"marron\", epaisseur=3)\nsegment(M2T1, M2H2, couleur=\"marron\", epaisseur=3)\ntexte(3.5, -0.9, \"2 maisons\")\nM3B0 = point(6, 0, visible=faux)\nM3H0 = point(6, 1, visible=faux)\nM3B1 = point(7, 0, visible=faux)\nM3H1 = point(7, 1, visible=faux)\nM3B2 = point(8, 0, visible=faux)\nM3H2 = point(8, 1, visible=faux)\nM3B3 = point(9, 0, visible=faux)\nM3H3 = point(9, 1, visible=faux)\nM3T0 = point(6.5, 1.6, visible=faux)\nM3T1 = point(7.5, 1.6, visible=faux)\nM3T2 = point(8.5, 1.6, visible=faux)\nsegment(M3B0, M3B1, couleur=\"marron\", epaisseur=3)\nsegment(M3H0, M3H1, couleur=\"marron\", epaisseur=3)\nsegment(M3B1, M3B2, couleur=\"marron\", epaisseur=3)\nsegment(M3H1, M3H2, couleur=\"marron\", epaisseur=3)\nsegment(M3B2, M3B3, couleur=\"marron\", epaisseur=3)\nsegment(M3H2, M3H3, couleur=\"marron\", epaisseur=3)\nsegment(M3B0, M3H0, couleur=\"marron\", epaisseur=3)\nsegment(M3B1, M3H1, couleur=\"marron\", epaisseur=3)\nsegment(M3B2, M3H2, couleur=\"marron\", epaisseur=3)\nsegment(M3B3, M3H3, couleur=\"marron\", epaisseur=3)\nsegment(M3H0, M3T0, couleur=\"marron\", epaisseur=3)\nsegment(M3T0, M3H1, couleur=\"marron\", epaisseur=3)\nsegment(M3H1, M3T1, couleur=\"marron\", epaisseur=3)\nsegment(M3T1, M3H2, couleur=\"marron\", epaisseur=3)\nsegment(M3H2, M3T2, couleur=\"marron\", epaisseur=3)\nsegment(M3T2, M3H3, couleur=\"marron\", epaisseur=3)\ntexte(7.5, -0.9, \"3 maisons\")\n```\n\nPour $1$ maison, il faut $?$ allumettes.\n\nPour $4$ maisons, il faut $?$ allumettes.\n\nPour ${{n}}$ maisons, il faut $?$ allumettes.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:6}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4}}",
+							"message": "Tu n'as compté que le carré : le toit demande encore deux allumettes.",
+							"label": "Toit oublié"
+						},
+						{
+							"answer": "{{eval:7}}",
+							"message": "Le toit ne demande que deux allumettes : sa base est le haut du carré, qui est déjà compté.",
+							"label": "Toit de trois allumettes"
+						},
+						{
+							"answer": "{{eval:5}}",
+							"message": "Cinq, c'est ce qu'on ajoute pour chaque nouvelle maison. Une maison seule a ses quatre murs et son toit.",
+							"label": "L'ajout pris pour la première"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:21}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:24}}",
+							"message": "Tu as compté six allumettes par maison : chaque nouvelle maison prend un mur à la précédente, elle n'en demande que cinq.",
+							"label": "6 × 4"
+						},
+						{
+							"answer": "{{eval:20}}",
+							"message": "Tu as compté cinq allumettes pour chaque maison, la première aussi : la première maison en demande six.",
+							"label": "5 × 4"
+						},
+						{
+							"answer": "{{eval:26}}",
+							"message": "Tu as ajouté cinq allumettes une fois de trop : la première maison en compte six, et on ajoute une maison de moins que le nombre de maisons.",
+							"label": "6 + 4 × 5"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:5*n+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:6*n}}",
+							"message": "Tu as compté six allumettes par maison : chaque nouvelle maison prend un mur à la précédente, elle n'en demande que cinq.",
+							"label": "6 × n"
+						},
+						{
+							"answer": "{{eval:5*n}}",
+							"message": "Tu as compté cinq allumettes pour chaque maison, la première aussi : la première maison en demande six.",
+							"label": "5 × n"
+						},
+						{
+							"answer": "{{eval:5*n+6}}",
+							"message": "Tu as ajouté cinq allumettes une fois de trop : la première maison en compte six, et on ajoute une maison de moins que le nombre de maisons.",
+							"label": "6 + n × 5"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**La régularité.** Une maison seule demande $6$ allumettes : $4$ pour le carré, $2$ pour le toit. Chaque nouvelle maison prend un mur à la précédente : on ajoute $5$ allumettes.",
+					"**Pour $4$ maisons.** On ajoute $3$ maisons à la première : $6 + 3 \\times 5 = \\textcolor{{{color:primary.0}}}{21}$.",
+					"**Pour ${{n}}$ maisons.** On ajoute ${{eval:n-1}}$ maisons à la première : $6 + {{eval:n-1}} \\times 5 = \\textcolor{{{color:primary.0}}}{{{eval:5*n+1}}}$."
+				]
+			},
+			"hint": "Compte les allumettes d'une maison seule, puis celles qu'il faut pour chaque nouvelle maison."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 6, 21, 126",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["6", "21", "126"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu n'as compté que le carré : le toit demande encore deux allumettes.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["4", "21", "126"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que le carré : le toit demande encore deux allumettes."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Le toit ne demande que deux allumettes : sa base est le haut du carré, qui est déjà compté.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["7", "21", "126"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le toit ne demande que deux allumettes : sa base est le haut du carré, qui est déjà compté."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Cinq, c'est ce qu'on ajoute pour chaque nouvelle maison. Une maison seule a ses quatre murs et son toit.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["5", "21", "126"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cinq, c'est ce qu'on ajoute pour chaque nouvelle maison. Une maison seule a ses quatre murs et son toit."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as compté six allumettes par maison : chaque nouvelle maison prend un mur à la précédente, elle n'en demande que cinq.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["6", "24", "126"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté six allumettes par maison : chaque nouvelle maison prend un mur à la précédente, elle n'en demande que cinq."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as compté cinq allumettes pour chaque maison, la première aussi : la première maison en demande six.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["6", "20", "126"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté cinq allumettes pour chaque maison, la première aussi : la première maison en demande six."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as ajouté cinq allumettes une fois de trop : la première maison en compte six, et on ajoute une maison de moins que le nombre de maisons.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["6", "26", "126"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté cinq allumettes une fois de trop : la première maison en compte six, et on ajoute une maison de moins que le nombre de maisons."
+			}
+		},
+		{
+			"description": "Case 3, erreur prévue : Tu as compté six allumettes par maison : chaque nouvelle maison prend un mur à la précédente, elle n'en demande que cinq.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["6", "21", "150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté six allumettes par maison : chaque nouvelle maison prend un mur à la précédente, elle n'en demande que cinq."
+			}
+		},
+		{
+			"description": "Case 3, erreur prévue : Tu as compté cinq allumettes pour chaque maison, la première aussi : la première maison en demande six.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["6", "21", "125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté cinq allumettes pour chaque maison, la première aussi : la première maison en demande six."
+			}
+		},
+		{
+			"description": "Case 3, erreur prévue : Tu as ajouté cinq allumettes une fois de trop : la première maison en compte six, et on ajoute une maison de moins que le nombre de maisons.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["6", "21", "131"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté cinq allumettes une fois de trop : la première maison en compte six, et on ajoute une maison de moins que le nombre de maisons."
+			}
+		}
+	]
+}

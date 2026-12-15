@@ -1,21 +1,21 @@
 /**
- * Pedagogical Simplify — `réduire` et `auto` sans `normalize`
+ * Pedagogical Simplify — `reduced` et `cleanest` sans `normalize`
  *
  * Chantier simplify-carte, lot 3 (`docs/archive/wip/simplify-carte-progress.md` § 33,
  * validé par David le 2026-10-23). Avant, les deux intentions finissaient par
  * `normalize`, qui développe tout : `2(x+3) → 2x+6`, `(x+1)² → x²+2x+1`, et
- * `auto` montrait l'aller-retour `x²+2x+1 → (x+1)² → x²+2x+1`.
+ * `cleanest` montrait l'aller-retour `x²+2x+1 → (x+1)² → x²+2x+1`.
  *
  * - **`réduire`** (ne développe ni ne factorise) : après les règles de la
  *   phase A, `tidy`, qui raconte ses gestes (`tidy-*`).
- * - **`auto`** : `réduire`, puis les fractions de polynômes simplifiées en
- *   montrant la factorisation, avec la condition (Q4 : « `auto` ne factorise
+ * - **`cleanest`** : `réduire`, puis les fractions de polynômes simplifiées en
+ *   montrant la factorisation, avec la condition (Q4 : « `cleanest` ne factorise
  *   jamais » vise le résultat, pas les étapes), puis « développer seulement si
  *   c'est plus court », la règle de `simplify` (tidy-spec §B), rédigé comme
  *   `.développer` (« une intention, une rédaction »).
  *
  * Les intentions voisines sont passées en fonctions (`factorise`, `develop`),
- * comme pour les stratégies de `factoriser` : ce module ne rappelle pas le
+ * comme pour les stratégies de `factored` : ce module ne rappelle pas le
  * pipeline qui l'appelle.
  *
  * @module mathAST/pedagogical-simplify/reduce-steps
@@ -23,20 +23,31 @@
 
 import type { MathNode } from '../types';
 import type { Rational } from '../normal/types';
-import { divide, multiply, number, opposite, parentheses, superscript } from '../factory';
+import {
+	divide,
+	fraction as fractionOf,
+	multiply,
+	number,
+	opposite,
+	parentheses,
+	superscript
+} from '../factory';
 import { flattenProductShallow, flattenSumShallow } from '../flatten';
 import { findNodes, mapNode, mapNodeTopDown } from '../transforms';
 import { nodesEqual } from '../pattern/match';
 import { nodesEqual as sameWriting } from '../normal/hash';
-import { tidy, TidyStepRecorder } from '../tidy';
+import { describeConditions, tidy, TidyStepRecorder } from '../tidy';
 import { hasDecimalLiteral } from '../tidy/decimal';
-import { computeCost } from '../simplify/cost';
+import { computeCost } from '../common/cost';
 import { divRational, equalRational, isNegative, negRational } from '../normal/rational';
 import { readWrittenPolynomial } from './pedagogical-rules/polynomial-identities';
-import { getVariables } from '../eval/substitute';
+import { getVariables, substitute } from '../eval/substitute';
+import { evaluate } from '../eval/evaluate';
+import { exactValueToShow } from '../eval/exact-value';
 import { isPolynomialIn } from '../analysis/expression-classify';
 import { toCustom } from '../custom-generator';
-import { orderExpanded } from './expand-order';
+import { toLatex } from '../latex-generator';
+import { isMonomial, magnitudeOfNegative, orderExpanded, sumOf } from './expand-order';
 import { writeExpandSteps } from './expand-steps';
 import { writesDuration } from '../tidy/duration';
 import {
@@ -68,7 +79,7 @@ interface Stage {
 }
 
 /** Un facteur d'un produit factorisé : sa base, son exposant, son polynôme. */
-interface Factor {
+export interface Factor {
 	readonly base: MathNode;
 	readonly exponent: number;
 	/**
@@ -80,7 +91,7 @@ interface Factor {
 }
 
 /** Un produit factorisé lu facteur par facteur. */
-interface FactoredProduct {
+export interface FactoredProduct {
 	readonly negative: boolean;
 	/** Les nombres du produit (`2(x+1)` : `2`). */
 	readonly numbers: readonly MathNode[];
@@ -154,7 +165,7 @@ function baseAndExponent(node: MathNode): { base: MathNode; exponent: number } {
 }
 
 /** Un polynôme en chacune de ses lettres, et au moins une lettre. */
-function isPolynomial(node: MathNode): boolean {
+export function isPolynomial(node: MathNode): boolean {
 	const names = [...getVariables(node)];
 	return names.length > 0 && names.every((name) => isPolynomialIn(node, name));
 }
@@ -163,7 +174,10 @@ function isPolynomial(node: MathNode): boolean {
  * Un produit factorisé, lu facteur par facteur, ou `null` hors du champ.
  * `variable` : la seule lettre de la fraction, `null` s'il y en a plusieurs.
  */
-function readFactoredProduct(node: MathNode, variable: string | null): FactoredProduct | null {
+export function readFactoredProduct(
+	node: MathNode,
+	variable: string | null
+): FactoredProduct | null {
 	let current = unwrapGrouping(node);
 	let negative = false;
 	while (current.type === 'opposite') {
@@ -184,19 +198,130 @@ function readFactoredProduct(node: MathNode, variable: string | null): FactoredP
 			continue;
 		}
 		const written = readWrittenPolynomial(base, variable);
-		if (written === null) return null;
-		factors.push({ base, exponent, poly: written.poly });
+		if (written !== null) {
+			factors.push({ base, exponent, poly: written.poly });
+			continue;
+		}
+		// `x − √2` (coefficients irrationnels, § 3.15) : comparé par son écriture
+		if (!isPolynomial(base)) return null;
+		factors.push({ base, exponent, poly: null });
 	}
 	return { negative, numbers, factors };
 }
 
 /** Deux facteurs égaux : mêmes coefficients, ou même écriture mise au propre. */
-function sameFactor(a: Factor, b: Factor): boolean {
+export function sameFactor(a: Factor, b: Factor): boolean {
 	if (a.poly !== null && b.poly !== null) {
 		const [p, q] = [a.poly, b.poly];
 		return p.length === q.length && p.every((c, i) => equalRational(c, q[i]));
 	}
 	return sameWriting(tidy(a.base), tidy(b.base));
+}
+
+/** Deux facteurs opposés : `1 − x` et `x − 1` (coefficients opposés). */
+function oppositeFactor(a: Factor, b: Factor): boolean {
+	if (a.poly === null || b.poly === null) return false;
+	const [p, q] = [a.poly, b.poly];
+	return p.length === q.length && p.every((c, i) => equalRational(c, negRational(q[i])));
+}
+
+/** Points d'essai d'un facteur du premier degré (aucune racine « ronde » ne tombe dessus). */
+const PROBES: readonly number[] = [0.37, 1.91, 4.53];
+
+/** Écart relatif toléré entre deux rapports décimaux. */
+const RATIO_TOLERANCE = 1e-9;
+
+/** La valeur de `node` pour `letter = at`, en décimal ; `null` si elle n'existe pas. */
+function decimalAt(node: MathNode, letter: string, at: number): number | null {
+	try {
+		const result = evaluate(substitute(node, { [letter]: at }), { mode: 'decimal' });
+		return result.status === 'value' && typeof result.value === 'number' && isFinite(result.value)
+			? result.value
+			: null;
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * Le nombre c tel que `b = c·a`, deux facteurs du premier degré en une même
+ * lettre (`2x − √2 = 2(x − √2/2)`, `√2 − x = −(x − √2)`), écrit exactement ;
+ * `null` s'ils ne sont pas proportionnels (§ 3.15, revue : les coefficients
+ * irrationnels ne se comparent pas par `poly`).
+ */
+function proportionalRatio(a: Factor, b: Factor): MathNode | null {
+	const letters = new Set([...getVariables(a.base), ...getVariables(b.base)]);
+	if (letters.size !== 1 || a.exponent !== 1 || b.exponent !== 1) return null;
+	const [letter] = [...letters];
+	if (!isPolynomialIn(a.base, letter) || !isPolynomialIn(b.base, letter)) return null;
+	const ratios: number[] = [];
+	for (const at of PROBES) {
+		const top = decimalAt(a.base, letter, at);
+		const bottom = decimalAt(b.base, letter, at);
+		if (top === null || bottom === null || Math.abs(top) < RATIO_TOLERANCE) return null;
+		ratios.push(bottom / top);
+	}
+	const [first] = ratios;
+	if (ratios.some((r) => Math.abs(r - first) > RATIO_TOLERANCE * Math.max(1, Math.abs(first)))) {
+		return null;
+	}
+	// Le rapport exact, en un point où a ne s'annule pas : le premier point d'essai
+	// est décimal, on prend un entier
+	for (const at of [1, 2, 3]) {
+		try {
+			const quotient = fractionOf(
+				substitute(b.base, { [letter]: at }),
+				substitute(a.base, { [letter]: at })
+			);
+			const result = evaluate(quotient, { mode: 'exact' });
+			if (result.status === 'value') return exactValueToShow(result.node, { source: quotient });
+		} catch {
+			// a s'annule en ce point : le suivant
+		}
+	}
+	return null;
+}
+
+/**
+ * Le dénominateur dont un facteur est proportionnel à un facteur du
+ * numérateur, écrit avec celui du numérateur : `1 − x` → `−(x − 1)` en face
+ * de `x − 1`, `2x − √2` → `2(x − √2/2)` en face de `x − √2/2` (chantier
+ * fusion-moteurs, § 3.15). `null` s'il n'y en a pas.
+ */
+function withProportionalFactorsTurned(
+	top: FactoredProduct,
+	bottom: FactoredProduct
+): { bottom: FactoredProduct; turned: readonly { from: MathNode; to: MathNode }[] } | null {
+	let negative = bottom.negative;
+	const numbers = [...bottom.numbers];
+	const turned: { from: MathNode; to: MathNode }[] = [];
+	const factors = bottom.factors.map((factor) => {
+		if (top.factors.some((f) => sameFactor(f, factor))) return factor;
+		const flipped = top.factors.find((f) => oppositeFactor(f, factor));
+		if (flipped !== undefined) {
+			if (factor.exponent % 2 === 1) negative = !negative;
+			const written = { negative: true, numbers: [], factors: [{ ...flipped, exponent: 1 }] };
+			turned.push({ from: factor.base, to: writeProduct(written) });
+			return { ...factor, base: flipped.base, poly: flipped.poly };
+		}
+		for (const candidate of top.factors) {
+			const ratio = proportionalRatio(candidate, factor);
+			if (ratio === null) continue;
+			const bare = unwrapGrouping(ratio);
+			const minus = bare.type === 'opposite';
+			const size = bare.type === 'opposite' ? bare.operand : bare;
+			const scale = size.type === 'number' && size.value === '1' ? [] : [size];
+			if (minus) negative = !negative;
+			numbers.push(...scale);
+			turned.push({
+				from: factor.base,
+				to: writeProduct({ negative: minus, numbers: scale, factors: [candidate] })
+			});
+			return { ...candidate, exponent: factor.exponent };
+		}
+		return factor;
+	});
+	return turned.length === 0 ? null : { bottom: { ...bottom, negative, numbers, factors }, turned };
 }
 
 /** Un facteur écrit dans un produit : une somme entre parenthèses, une puissance. */
@@ -207,7 +332,7 @@ function writeFactor(base: MathNode, exponent: number): MathNode {
 }
 
 /** Le produit de ce qui reste, `1` s'il ne reste rien. */
-function writeProduct(product: {
+export function writeProduct(product: {
 	negative: boolean;
 	numbers: readonly MathNode[];
 	factors: readonly { base: MathNode; exponent: number }[];
@@ -251,12 +376,18 @@ function conditionText(factor: Factor): string {
 		const root = divRational(negRational(written.poly[0]), written.poly[1]);
 		return `${written.variable} ≠ ${rationalText(root)}`;
 	}
+	// Coefficients irrationnels (`x − √2`, § 3.15) : la condition écrite comme
+	// celle du bouton, en texte (« x ≠ √2 »)
+	if (factor.poly === null) {
+		const written = describeConditions([{ expression: factor.base, relation: 'nonzero' }])[0];
+		if (written !== undefined) return written.text;
+	}
 	return `${plainText(factor.base)} ≠ 0`;
 }
 
 /**
  * Ce qui reste après la simplification, développé s'il est écrit en facteurs :
- * le résultat d'`auto` n'est jamais une forme factorisée qu'il a produite
+ * le résultat de `cleanest` n'est jamais une forme factorisée qu'il a produite
  * (`(x³+6x²+11x+6)/(x+3)` → `(x+1)(x+2)` → `x²+3x+2`). Une fraction : son
  * numérateur et son dénominateur, chacun.
  */
@@ -299,8 +430,14 @@ function simplifyOneFraction(
 			continue;
 		}
 		const top = readFactoredProduct(numerator, variable);
-		const bottom = readFactoredProduct(denominator, variable);
+		let bottom = readFactoredProduct(denominator, variable);
 		if (top === null || bottom === null) continue;
+		// `(x−1)(x+1)/(1−x)` : le dénominateur écrit `−(x−1)`, le facteur commun paraît
+		const opposites = withProportionalFactorsTurned(top, bottom);
+		if (opposites !== null) {
+			bottom = opposites.bottom;
+			denominator = writeProduct(bottom);
+		}
 
 		// Les facteurs communs, à la plus petite des deux puissances
 		const common: { factor: Factor; exponent: number }[] = [];
@@ -319,12 +456,13 @@ function simplifyOneFraction(
 		const keep = (f: { exponent: number }) => f.exponent > 0;
 		const remainingBottom = { ...bottom, factors: restBottom.filter(keep) };
 		const newTop = writeProduct({ ...top, factors: restTop.filter(keep) });
-		const simplified =
-			remainingBottom.factors.length === 0 &&
-			remainingBottom.numbers.length === 0 &&
-			!remainingBottom.negative
-				? newTop
-				: divide(newTop, writeProduct(remainingBottom), fraction.displayStyle);
+		// Il ne reste au dénominateur que le signe : il passe devant (`−(x + 1)`)
+		const onlySign = remainingBottom.factors.length === 0 && remainingBottom.numbers.length === 0;
+		const simplified = !onlySign
+			? divide(newTop, writeProduct(remainingBottom), fraction.displayStyle)
+			: remainingBottom.negative
+				? opposite(newTop.type === 'opposite' ? parentheses(newTop) : newTop)
+				: newTop;
 		const reduced = tidy(simplified);
 
 		// Par le haut : `mapNode` reconstruit les parents avant de les voir, et la
@@ -333,7 +471,19 @@ function simplifyOneFraction(
 		const withReduced = mapNodeTopDown(node, (n) => (n === fraction ? reduced : n));
 		const steps: PedagogicalSimplifyStep[] = [];
 		if (!nodesEqual(unwrapGrouping(factored), unwrapGrouping(fraction))) {
-			steps.push(makeStep('fraction-factorise', fraction, factored, node, withFactored));
+			const factorise = makeStep('fraction-factorise', fraction, factored, node, withFactored);
+			// Le facteur opposé se dit : `1 − x = −(x − 1)`
+			const written = (opposites?.turned ?? []).map(
+				({ from, to }) => `$${toLatex(from)} = ${toLatex(to)}$`
+			);
+			steps.push(
+				written.length === 0
+					? factorise
+					: {
+							...factorise,
+							description: `On factorise, et on écrit ${written.join(' et ')}, pour faire apparaître un facteur commun`
+						}
+			);
 		}
 		const cancel = makeStep('fraction-cancel', factored, reduced, withFactored, withReduced);
 		const conditions = [...new Set(common.map(({ factor }) => conditionText(factor)))];
@@ -396,7 +546,7 @@ function isSum(node: MathNode): boolean {
  * ou précédée d'un signe −. Pas sous une fonction ni dans une fraction : la
  * rédaction de `.développer` ne les sait pas.
  */
-function hasSumToDevelop(node: MathNode): boolean {
+export function hasSumToDevelop(node: MathNode): boolean {
 	return (
 		findNodes(node, (n) => {
 			if (n.type === 'multiplication') {
@@ -417,24 +567,44 @@ function termCount(node: MathNode): number {
 	return flattenSumShallow(node).length;
 }
 
+/** Un développement rédigé : la réponse, ses étapes détaillées et résumées. */
+interface Expanded {
+	result: MathNode;
+	steps: PedagogicalSimplifyStep[];
+	summary: PedagogicalSimplifyStep[];
+}
+
+/**
+ * Une somme dont les termes n'ont pas tous un degré (`−1/(n + 1) + 1/n`,
+ * `−3 × 0,8^{n+1} + 3 × 0,8ⁿ`) garde l'ordre du module, qu'aucune règle ne
+ * justifie : s'il met un terme négatif en tête, le premier terme positif y
+ * passe (`1/n − 1/(n + 1)`, chantier fusion-moteurs). Une somme de monômes
+ * garde l'ordre du manuel, signes compris (`−x² + x + 1`).
+ */
+function positiveFirst(node: MathNode): MathNode {
+	const terms = flattenSumShallow(node).map(({ sign, term }) => {
+		const magnitude = magnitudeOfNegative(term);
+		return magnitude === null
+			? { sign, term }
+			: { sign: sign === '+' ? ('-' as const) : ('+' as const), term: magnitude };
+	});
+	if (terms.length < 2 || terms.every(({ term }) => isMonomial(term))) return node;
+	if (terms[0].sign === '+') return node;
+	const positive = terms.findIndex(({ sign }) => sign === '+');
+	if (positive === -1) return node;
+	return sumOf([terms[positive], ...terms.filter((_, index) => index !== positive)]);
+}
+
 /**
  * La forme développée, si elle est plus courte, avec les étapes de
  * `.développer` (détaillées et résumées) ; `null` sinon.
  *
  * Plus courte : la règle de `simplify` (tidy-spec §B) — coût strictement
  * inférieur, ou égal sans plus de termes (`2(x+1)` reste : 13 contre 13, mais
- * deux termes). Une forme qu'on ne sait pas rédiger n'est pas retenue : `auto`
+ * deux termes). Une forme qu'on ne sait pas rédiger n'est pas retenue : `cleanest`
  * ne montre jamais un résultat tombé du ciel.
  */
-export function expandIfShorter(
-	node: MathNode,
-	develop: (node: MathNode) => MathNode
-): {
-	result: MathNode;
-	steps: PedagogicalSimplifyStep[];
-	summary: PedagogicalSimplifyStep[];
-} | null {
-	const start = unwrapGrouping(node);
+function expandWhole(start: MathNode, develop: (node: MathNode) => MathNode): Expanded | null {
 	// Rien à développer : le développement par `normalize` ferait passer en
 	// silence ses autres réductions (`cos(−x) → cos(x)`) sous « On réduit »
 	if (!hasSumToDevelop(start)) return null;
@@ -444,19 +614,82 @@ export function expandIfShorter(
 	} catch {
 		return null;
 	}
-	const ordered = orderExpanded(developed);
 	const decimal = hasDecimalLiteral(start);
 	const format = (image: MathNode) => (decimal ? mapNode(image, decimalFraction) : image);
-	const answer = format(ordered);
-	if (nodesEqual(answer, start) || hasUnfinishedArithmetic(answer)) return null;
-
-	const answerCost = computeCost(answer);
+	// « Plus court » se décide sur l'ordre du manuel : le terme positif mis en
+	// tête ne fait qu'afficher, sans quoi le − de tête perdu ferait retenir un
+	// développement plus long (`−2(x + 1) + √x` reste, revue fusion-moteurs)
+	const measured = format(orderExpanded(developed));
+	if (nodesEqual(measured, start) || hasUnfinishedArithmetic(measured)) return null;
+	const answerCost = computeCost(measured);
 	const startCost = computeCost(start);
 	const shorter =
-		answerCost < startCost || (answerCost === startCost && termCount(answer) <= termCount(start));
+		answerCost < startCost || (answerCost === startCost && termCount(measured) <= termCount(start));
 	if (!shorter) return null;
+
+	const ordered = positiveFirst(orderExpanded(developed));
+	const answer = format(ordered);
+	if (nodesEqual(answer, start)) return null;
 
 	const raw = writeExpandSteps(start, ordered, { format });
 	if (raw === null) return null;
 	return { result: answer, steps: [...raw.steps], summary: [...raw.summary] };
+}
+
+/**
+ * Un quotient : son numérateur, puis son dénominateur, développés chacun s'il
+ * est une somme et y gagne, sous la barre qui ne bouge pas — `(3(n + 1) − 5)/(3n − 5)` →
+ * `(3n + 3 − 5)/(3n − 5)` → `(3n − 2)/(3n − 5)` (`.simplifier u_{n+1}/u_n`,
+ * chantier fusion-moteurs). Le quotient n'est pas touché autrement.
+ */
+function expandQuotientParts(
+	quotient: MathNode & { type: 'division' },
+	develop: (node: MathNode) => MathNode
+): Expanded | null {
+	let numerator = quotient.numerator;
+	let denominator = quotient.denominator;
+	const whole = (top: MathNode, bottom: MathNode) =>
+		divide(top, bottom, quotient.displayStyle, {
+			operatorMetadata: quotient.operatorMetadata,
+			metadata: quotient.metadata
+		});
+	const steps: PedagogicalSimplifyStep[] = [];
+	const summary: PedagogicalSimplifyStep[] = [];
+	for (const part of ['numerator', 'denominator'] as const) {
+		const written = unwrapGrouping(quotient[part]);
+		// Une somme seulement : un produit (`n(n + 1)`, le même dénominateur) reste écrit
+		if (written.type !== 'addition' && written.type !== 'subtraction') continue;
+		const expanded = expandWhole(written, develop);
+		if (expanded === null) continue;
+		// Les images de la partie, posées dans le quotient entier
+		const placed = (image: MathNode) =>
+			part === 'numerator' ? whole(image, denominator) : whole(numerator, image);
+		const lift = (step: PedagogicalSimplifyStep): PedagogicalSimplifyStep => ({
+			...step,
+			globalBefore: placed(step.globalBefore ?? step.before),
+			globalAfter: placed(step.globalAfter ?? step.after)
+		});
+		steps.push(...expanded.steps.map(lift));
+		summary.push(...expanded.summary.map(lift));
+		if (part === 'numerator') numerator = expanded.result;
+		else denominator = expanded.result;
+	}
+	if (steps.length === 0) return null;
+	return { result: whole(numerator, denominator), steps, summary };
+}
+
+/**
+ * La forme développée, si elle est plus courte, avec les étapes de
+ * `.développer` (`expandWhole`) ; à défaut, pour un quotient, ses deux parties
+ * chacune (`expandQuotientParts`) ; `null` sinon.
+ */
+export function expandIfShorter(
+	node: MathNode,
+	develop: (node: MathNode) => MathNode
+): Expanded | null {
+	const start = unwrapGrouping(node);
+	const whole = expandWhole(start, develop);
+	// `(x + 1)²/2` se développe entier (`½(x + 1)²`) ; sinon chaque partie
+	if (whole !== null || start.type !== 'division') return whole;
+	return expandQuotientParts(start, develop);
 }

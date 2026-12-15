@@ -1,6 +1,7 @@
 ---
 couvre:
   - 'scripts/voir/**'
+verifie: 2026-12-08
 ---
 
 # `pnpm voir` : regarder une page sans écran
@@ -19,10 +20,10 @@ pnpm voir /atelier --chrome             # Chromium au lieu de WebKit
 pnpm voir /atelier --port 5177          # si deux serveurs tournent dans le worktree
 ```
 
-> ⚠️ **Depuis macOS 27.2.1 (2026-11-28), WebKit ne démarre plus** sur le Mac mini : Playwright
-> 1.65 n'a qu'un WebKit pour macOS 26 (`webkit-mac-26-arm64`, révision 2388), qui attend en vain
-> (« browserType.launch: Timeout ») ; la réinstallation n'y change rien. **Ajouter `--chrome`**
-> jusqu'à une version de Playwright qui livre un WebKit pour macOS 27.
+> WebKit démarre sous macOS 27.2.1 (relevé du 2026-12-05 : WebKit 27.2, page ouverte en
+> 0,7 s ; non revérifié le 2026-12-08). L'avertissement du 2026-11-30 (« WebKit ne démarre plus ») datait sans doute de la
+> session graphique tombée ce jour-là (WindowServer planté par WebKit : voir
+> [tache-de-nuit.md](tache-de-nuit.md)).
 
 ## Ce qu'elle fait
 
@@ -46,7 +47,7 @@ pnpm voir /atelier --port 5177          # si deux serveurs tournent dans le work
 - **Hauteur de la page** : l'appli défile dans un cadre intérieur, pas dans la fenêtre. La commande
   agrandit donc la fenêtre du navigateur de ce qui reste à faire défiler : un élément dimensionné
   sur la hauteur de l'écran (`h-screen`, `vh`) paraît plus haut que sur un vrai téléphone. Les
-  660 premiers pixels sont fidèles ; pour un doute sur le reste, le vrai iPhone fait foi.
+  660 premiers pixels sont fidèles (non vérifié le 2026-12-08) ; pour un doute sur le reste, le vrai iPhone fait foi.
 - **Élève** : `eleve01@local.test` (base remplie par `pnpm db:neuf`), à défaut
   `student@local.test` (seed de base, sans classe ni activité). Le compte utilisé est affiché.
 - WebKit de Playwright n'est pas Safari d'iOS : même moteur, pas le même clavier ni les mêmes
@@ -71,5 +72,9 @@ pnpm voir /atelier --port 5177          # si deux serveurs tournent dans le work
 
 `scripts/voir/logique.ts` (tout ce qui se décide sans navigateur, testé par
 `scripts/__tests__/voir.test.ts`) · `scripts/voir/index.ts` (pilotage du navigateur, vérifié en
-lançant la commande) · `scripts/voir/serveurs.ts` (serveurs de dev du Mac et leur environnement,
+lançant la commande) · `scripts/voir/navigateur.ts` (lancement, connexion, attente du chargement,
+garde de la base locale ; partagé avec `pnpm doc:captures`, cf.
+[captures-de-la-doc.md](captures-de-la-doc.md)) · `scripts/voir/serveurs.ts` (serveurs de dev du Mac et leur environnement,
 partagé avec `pnpm lien`, cf. [tester-sur-un-autre-appareil.md](tester-sur-un-autre-appareil.md)).
+
+Revérifiée en entier le 2026-12-08 (`verifie:`).

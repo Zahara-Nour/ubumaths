@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-17, à la reprise._
+_Mis à jour le 2026-12-15, après #4123 (garde de rédaction)._
 
-- **État** : phase 0 ; page de démonstration `/dev/corrections` (14 modèles × Flash-cards / Saisie / fin de série) sur la branche `feat/corrections-demo`, commitée et poussée, **sans PR** (serveur `pnpm dev --port 5178 --strictPort` depuis le worktree ; 5176 pris par `questions-1techno`) · **Prochaine action** : recueillir les retours de David sur la page (§ Retours ; RC1 → chantier `mots-cliquables`), puis choisir quoi reprendre de TinyMath et répondre aux Q1–Q5 · **En attente de David** : Q1 à Q5 ci-dessous · **Pièges en cours** : ne pas refaire ce que l'ADR 0017 et Q91–Q101 ont déjà tranché ; le dire si une proposition y revient ; le journal vit sur `main` (l'exemplaire de la branche est périmé) · **Worktree / branche** : `ubumaths-wt-corrections-modeles` · `feat/corrections-demo`, migrée en `#lib` le 2026-11-18 (#2826)
+- **État** : étape 1 faite et étendue (R10 : consignes communes à l'impératif en `exerciseInstruction`, liste fermée ; affichage selon le support ; équations `Résous.`, ℝ implicite, `x = ?` collège / `S = ?` lycée) ; doc `enonces-redaction.md` + skills à jour ; **#4123 mergée** : `create-questions` refuse un modèle neuf qui ne suit pas la règle (`statementStyleIssues`), avertit pour un modèle en base · **Prochaine action** : étape 2 (R1 : 7 `feedback` supprimés, 2 énoncés de durées en phrase à trou), puis étape 3 (R3) ; la reprise de l'existant (étape 6) est **automatisée au maximum** (David), point de départ : 528 modèles relevés par la garde (478 consignes communes, 48 « Résous dans ℝ », 12 équations de lycée) · **En attente de David** : rien pour l'étape 2 ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 (résultat attendu / correction simple) ; `expected-result.ts` = correction simple (renommer à l'étape 3) ; la garde n'est PAS dans `checkTemplate` (publication par le prof libre) ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, démonstration, périmé) ; étape avec code → nouveau worktree depuis `origin/main`
 
 ## Origine
 
@@ -111,6 +111,86 @@ détaillée. Ce chantier ne se contente pas de marquer les 30 cartes : il repren
 - **RC1 (2026-11-16)** : les mots soulignés alourdissent la lecture → chantier
   [`mots-cliquables`](../archive/wip/mots-cliquables-progress.md) (mots récents seulement, rien dans la correction).
 
+## Reprise du 2026-12-14 : trois sortes de correction
+
+**Cadre posé par David** : distinguer (1) la **correction simple** (les bonnes réponses sans détail, dans une
+phrase venue ou non de l'énoncé), (2) les **réponses seules** (ex. dos d'une flash-card, vérifier vite sans
+bruit), (3) la **correction plus ou moins détaillée** (`correction.steps`) ; décider quand et où chacune s'affiche.
+
+Constats (prod lue le 2026-12-14, code de `main`) :
+
+- **Anciennes corrections faites à la main** = `correctionDetails` de TinyMath → `correction.steps` à l'import.
+  Modèles importés = créés en septembre 2026 (624 publiés : 552 avec étapes, 72 sans, 11 avec image). Depuis
+  octobre, ~3 100 modèles ont des étapes écrites par Claude, dans le même champ.
+- **`correctionFormats` de TinyMath** = phrase qui remplaçait la correction simple automatique (`correct`,
+  `uncorrect`, `answer`, gabarits `&exp`, `&sol`, `&ans`). 161 dans `ubumaths-old2` (2022-23), 11 dans
+  TinyMath (dont 4 commentés) : remplacés par `answerFields` (phrase à trous, 78 → 159). Les 7 restes →
+  `correction.feedback.correct` (7 modèles en prod), **ajouté à la fin des étapes** et non à la place de la
+  correction simple. 5 sur 7 ont déjà leur phrase en case dans l'énoncé (doublon) ; les 2 de durées ont une
+  case seule, leur dernière étape dit la même chose.
+- **TinyMath** : correction simple seulement après une réponse (recto, remarques manuscrites à côté) ;
+  « Détails » au verso, sans bouton de retournement s'il n'y en a pas. Flash-card : verso « Réponse : » en
+  très grand = **réponses seules** (une case : la valeur seule ; plusieurs : la phrase complétée ; QCM : bons
+  choix encadrés), puis les détails. Jamais la correction simple sur une flash-card.
+- **Chiphre** : correction simple = **résultat attendu** (`expected-result.ts`, spécification R1-R10 dans
+  `docs/archive/wip/resultat-attendu-progress.md`), affiché au recto de `CorrectionCard` **et** au verso de
+  `FlashCard`. **Pas de « réponses seules » pour les modèles** (seulement « Réponses » des fiches, `answers_md`).
+- R3 recopie **l'énoncé entier** rempli (et « Ta réponse » = l'énoncé entier encore) ; la spécification notait
+  « long énoncé → répétition : à juger à l'écran », jamais jugé.
+- Énoncés publiés (relevé grossier par expressions régulières) : calcul `… = ?` seul sur sa ligne (`$$`) 113,
+  dans la phrase (`$`) 242 ; consigne puis phrase à trou (« Calcule… Le terme suivant est ? ») ≈ 73 ; question
+  puis case seule sur sa ligne ≈ 151. Aucune règle écrite de rédaction des énoncés (seulement
+  `docs/pratiques/corrections-redaction.md` pour les corrections).
+
+Remarques de David (2026-12-14), à traiter :
+
+- **Énoncés au plus court** : pas de consigne redondante avec la phrase à trou (« L'un de ses termes vaut 5.
+  Le terme suivant est ?. ») ; question + case seule → phrase à trou (« La durée de cet épisode est ?
+  (n'oublie pas l'unité). »). Problème jugé récurrent.
+- **Calcul seul sur sa ligne** : « Calcule : $$3+5=?$$ » plutôt qu'en ligne ; vérifier le rendu dans les
+  fiches imprimées.
+- **R3** : pourquoi l'énoncé entier, et pas seulement les phrases qui portent des cases ?
+- **Cases particulières (cas 3)** : chercher l'affichage le plus léger possible.
+
+## Décisions du 2026-12-15 (David valide les recommandations)
+
+- **R1 (QA)** : correction simple **toujours automatique** (résultat attendu). Les 7 `feedback` sont supprimés
+  des modèles (tous redondants) ; les 2 de durées passent en phrase à trou (« La durée de cet épisode est ?
+  (n'oublie pas l'unité). »). Le champ `feedback` reste dans le code tant qu'on n'a pas besoin de le retirer.
+- **R2 (rédaction)** : règle écrite, lue par les skills qui créent des modèles : la phrase à trou remplace la
+  question ; pas de consigne qui la répète ; pas de question suivie d'une case seule ; un calcul à faire seul
+  sur sa ligne (« Calcule : $$3+5=?$$ », rendu des fiches imprimées à vérifier). Nouveaux modèles tout de suite ;
+  existant par un lot de reprise relu sur page à cocher (≈ 73 + 151 énoncés repérés).
+- **R3 (correction simple)** : seulement les **lignes** de l'énoncé qui portent une case, plus l'énoncé entier ;
+  avec réponse fausse, « Ta réponse » ne montre que les valeurs de l'élève (pas l'énoncé une seconde fois).
+- **R4 (QB, réponses seules)** : une case → la valeur seule en grand ; plusieurs cases → les lignes à cases
+  complétées ; QCM → le ou les bons choix seuls ; figure → la figure avec la bonne réponse. Puis la correction
+  (concise ↔ détaillée) dessous.
+- **R5 (QC)** : correction simple **seulement quand l'élève a tapé une réponse** ; jamais sur une flash-card
+  retournée sans réponse. La Saisie a la correction simple.
+- **R6 (QD)** : flash-cards, révision → réponses seules puis correction ; Saisie, Entraînement, Contrôle blanc,
+  Course aux nombres, résultats d'un contrôle → correction simple, correction au dos, **pas de bouton de
+  retournement sans correction écrite** ; grille En classe → réponses seules, correction sur demande ; fiches
+  PDF → « Réponses » / « Corrigé » (inchangé) ; aperçu du prof → les trois, et les deux vues de la correction.
+- **R7 (cas 3)** : cases particulières traitées en dernier, sorte par sorte, image de l'actuel + proposition
+  plus légère ; d'abord choix (749), courbe (124), ranger (85).
+- **R8 (ordre)** : 1) règle de rédaction (doc, skills) ; 2) R1 ; 3) R3 ; 4) R4 + R6 branchés partout ; 5) R7 ; 6) lot de reprise des énoncés. Une PR par étape ; marquage concise / détaillée (Q4) après.
+- **R10 (consignes, 2026-12-15, remarques de David sur le PDF)** : consigne courte à l'**impératif** au
+  tutoiement, avec un point (`Calcule.`), jamais l'infinitif (voix de Chiphre, du CP à la Terminale, 882
+  modèles publiés déjà à l'impératif contre 7 à l'infinitif) ; une consigne qui peut être commune va dans
+  `exerciseInstruction` (déjà factorisée dans les séries imprimées, 19 modèles publiés l'utilisent), l'énoncé
+  ne garde que le calcul. **Validés ensuite** : Q2-PDF (calcul sur la ligne du numéro au PDF) ; Q3-cases
+  (« = …… » gardé sur la fiche imprimée et en Saisie, enlevé au recto d'une flash-card ; équation seule au
+  recto, sans champ) ; liste fermée des consignes communes (`enonces-redaction.md`) ; reprise de l'existant
+  **automatisée au maximum** (David ne veut quasiment rien faire à la main). Équations : `Résous.`, ℝ implicite ; case
+  `x = ?` au collège, `S = ?` (une case, `intervalles`) dès la Seconde. **À faire (David)** : que les scripts
+  qui créent les modèles et les skills appliquent ces choix (skills faites le 2026-12-15 ; garde dans
+  `create-questions` / `checkTemplate` : PR à ouvrir).
+- **R9 (vocabulaire, `CONTEXT.md`)** : **résultat attendu** = les réponses seules (même notion que le PDF
+  « Réponses » d'une fiche) ; **correction simple** (terme nouveau) = lignes de l'énoncé à cases complétées, face
+  à la réponse de l'élève ; **correction** concise ↔ détaillée inchangée. Dans ce journal, « réponses seules »
+  (R4, R6) se lit désormais « résultat attendu ».
+
 ## Questions de phase 0 (en attente de David)
 
 - **Q1 : sort du journal `correction-concise-detaillee`.** Ce chantier reprend-il ses lots 2 et 4, son journal
@@ -127,6 +207,15 @@ détaillée. Ce chantier ne se contente pas de marquer les 30 cartes : il repren
   ce sont des calculs), ou la réponse attendue suffit-elle ?
 
 ## Journal
+
+- 2026-12-15 : #4123 mergée (garde `statementStyleIssues` dans `create-questions`, gabarit `lot-c.py` avec `instruction`) ; mesure prod : 528 modèles à reprendre.
+- 2026-12-15 : équations validées (`Résous.`, ℝ implicite, `x = ?` collège, `S = ?` lycée) ; skills `series-chapitre`, `idees-rubrique`, `automatismes`, `couvrir-niveau` (par `couvrir-un-niveau.md`) à jour.
+- 2026-12-15 : Q2-PDF, Q3-cases, liste des consignes communes validées ; reprise automatisée au maximum ; `enonces-redaction.md` complétée.
+- 2026-12-15 : R10 validée (consignes à l'impératif avec un point, mises en commun par `exerciseInstruction`) ; `enonces-redaction.md` réécrite ; Q2-PDF et Q3-cases en attente.
+- 2026-12-15 : étape 1 (R2) — `docs/pratiques/enonces-redaction.md` écrite et citée ; série imprimée d'essai (`buildSerie` + `pnpm fiche:verifier`) : `$$3+5=?$$` centré, case « …… », réponse en gras au corrigé, 0 débord.
+- 2026-12-15 : R9, vocabulaire changé dans `CONTEXT.md` (résultat attendu / correction simple).
+- 2026-12-15 : David valide R1–R8 (trois sortes de correction, rédaction des énoncés, ordre des étapes).
+- 2026-12-14 : reprise ; trois sortes de correction (David), TinyMath relu, prod relevée ; questions QA–QD une par une.
 
 - 2026-11-16 : situations et cases relevées ; page `/dev/corrections` ; RC1 → chantier `mots-cliquables`.
 - 2026-11-16 : état des lieux (prod, code, mathAST) ; lot 2 réduit à l'aperçu prof (D10) ; Q4–Q5 ajoutées.

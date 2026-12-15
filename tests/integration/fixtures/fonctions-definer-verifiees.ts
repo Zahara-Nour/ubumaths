@@ -158,7 +158,8 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'student_has_exercise_access(p_exercise_id uuid, p_student_id uuid)': {
 		categorie: 'compte-appelant-ou-prof',
-		justification: 'garde p_student_id = auth.uid() ou is_teacher_or_admin (lot 5)'
+		justification:
+			'garde p_student_id = auth.uid() ou is_teacher_or_admin (lot 5) ; assignation de l’auteur seulement (L163)'
 	},
 	'check_daily_trade_limit(p_user_id uuid)': {
 		categorie: 'compte-appelant-ou-prof',
@@ -344,7 +345,8 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'soft_delete_message(p_message_id uuid)': {
 		categorie: 'participant',
-		justification: 'auteur du message, ou prof créateur de la conversation'
+		justification:
+			'auteur du message, ou créateur du chat de groupe : admin, ou prof pour un message d’élève (T42)'
 	},
 	'start_match(p_match_id uuid)': {
 		categorie: 'participant',
@@ -444,7 +446,7 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'get_message_context_for_moderation(p_message_id uuid, p_before_count integer)': {
 		categorie: 'prof',
-		justification: 'is_teacher_or_admin'
+		justification: 'is_teacher_or_admin ; message signalé seulement, 50 au plus (T39)'
 	},
 	'get_next_export_counter(p_class_id uuid, p_export_date date)': {
 		categorie: 'prof',
@@ -540,7 +542,7 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'review_report(p_report_id uuid, p_new_status text, p_review_notes text, p_delete_message boolean)':
 		{
 			categorie: 'prof',
-			justification: 'is_teacher_or_admin'
+			justification: 'is_teacher_or_admin ; suppression : message d’élève, sauf admin (T39)'
 		},
 	'set_riddle_of_the_day(p_riddle_id uuid, p_date date, p_selected_by uuid)': {
 		categorie: 'prof',
@@ -646,7 +648,8 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'had_class_access_to_assignment(p_assignment_id uuid)': {
 		categorie: 'predicat-rls',
-		justification: 'adhésion de auth.uid() à une classe visée'
+		justification:
+			'adhésion de auth.uid() à une classe visée (student_former_departures, filtrée sur auth.uid())'
 	},
 	'has_individual_assignment(p_assignment_id uuid)': {
 		categorie: 'predicat-rls',
@@ -708,6 +711,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		categorie: 'predicat-rls',
 		justification: 'student_id = auth.uid()'
 	},
+	'is_blockly_exercise_assigned_to_me(p_exercise_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'affectation de l’exercice à auth.uid() (à son nom, ou classe où il est actif) ; booléen seul'
+	},
 	'is_teacher()': {
 		categorie: 'predicat-rls',
 		justification: 'rôle de auth.uid()'
@@ -739,11 +747,51 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'student_has_exercise_access(p_exercise_id uuid)': {
 		categorie: 'predicat-rls',
 		justification:
-			'fiche : délègue à student_has_worksheet_access ; hors fiche : assignation active à auth.uid() ou à sa classe (membre actif)'
+			'fiche : délègue à student_has_worksheet_line_access (ligne de la version et de la déclinaison de son affectation, ADR 0050) ; hors fiche : assignation active à auth.uid() ou à sa classe (membre actif)'
 	},
 	'student_has_worksheet_access(p_worksheet_id uuid)': {
 		categorie: 'predicat-rls',
 		justification: 'classe ou affectation individuelle de auth.uid()'
+	},
+	'student_can_report_worksheet_line(p_assignment_id uuid, p_line_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'la vue de auth.uid() sur l’affectation donnée (student_assignment_view) est la version de la ligne et une déclinaison dont elle n’est pas exclue (signalement, ADR 0050, Q30)'
+	},
+	'student_has_worksheet_line_access(p_line_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'une affectation dont la vue de auth.uid() (student_assignment_view) est la version de la ligne et une déclinaison dont elle n’est pas exclue (ADR 0050, B10, Q30)'
+	},
+	'student_has_worksheet_section_access(p_section_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'une affectation dont la vue de auth.uid() (student_assignment_view) est la version de la section, vide ou avec une ligne de sa déclinaison (ADR 0050, Q17, Q30)'
+	},
+	'student_reaches_worksheet_assignment(p_assignment_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'affectation active et ouverte, à une classe active dont auth.uid() est membre actif, à auth.uid() nommé, ou ancien membre (had_class_access_to_assignment)'
+	},
+	'student_has_worksheet_version_access(p_version_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'une affectation dont la vue de auth.uid() (student_assignment_view : classe, nommé, ou ancien membre à la version de son départ) est cette version de fiche (ADR 0050, Q30)'
+	},
+	'student_assignment_views(p_assignment_ids uuid[])': {
+		categorie: 'auth-uid',
+		justification:
+			'pour chaque affectation donnée (500 au plus), la version, la déclinaison et le guidage que auth.uid() lit (student_assignment_view : classe active, nommé, ou ancien membre à la version de son départ ; déclinaison et guidage de SON groupe) ; aucune ligne pour une affectation qu’il n’atteint pas ; ni nom ni identifiant de groupe, ni nom de déclinaison, ni historique rendu (ADR 0050, Q30 ; ADR 0054)'
+	},
+	'student_worksheet_line_labels(p_assignment_id uuid)': {
+		categorie: 'auth-uid',
+		justification:
+			'rend les numéros des lignes de la version et de la déclinaison que auth.uid() lit par l’affectation donnée (student_assignment_view : rien s’il ne l’atteint pas) ; ni nom de déclinaison ni ligne exclue (ADR 0050, Q22, Q30)'
+	},
+	'student_worksheet_version_total_points(p_version_id uuid)': {
+		categorie: 'auth-uid',
+		justification:
+			'rend le seul total de points de la version si student_has_worksheet_version_access (affectation de auth.uid()), null sinon (ADR 0050, Q9)'
 	},
 	'teacher_owns_riddle(p_riddle_id uuid)': {
 		categorie: 'predicat-rls',
@@ -779,6 +827,59 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'get_worksheet_by_share_token(p_token text, p_worksheet_id uuid)': {
 		categorie: 'jeton',
 		justification: 'jeton du cahier de textes + fiche citée par une séance',
+		anon: true
+	},
+	'get_assessment_worksheet_for_student(p_worksheet_id uuid)': {
+		categorie: 'auth-uid',
+		justification:
+			'auth.uid() membre actif d’une classe active dont une séance publiée et passée cite la fiche, ET sujet d’évaluation dont l’heure est passée (cahier de texte PR 5)'
+	},
+	'hidden_assessment_worksheets(p_ids uuid[])': {
+		categorie: 'non-personnel',
+		justification:
+			'auth.uid() non NULL ; parmi les identifiants DONNÉS (500 au plus) et cités dans une séance publiée et passée d’une classe dont auth.uid() est membre actif, ceux encore cachés — aucune donnée de compte (cahier de texte PR 5)'
+	},
+	'student_can_check_journal_homework(p_homework_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'booléen sur auth.uid() seul : ligne d’une séance du jour ou passée d’une classe active dont l’appelant est membre actif, due depuis son arrivée (policies de journal_homework_completions, mon-travail PR 1)'
+	},
+	'get_my_journal_homework(p_since date)': {
+		categorie: 'auth-uid',
+		justification:
+			'auth.uid() seul (NULL → rien) : travaux des séances du jour ou passées des classes actives dont il est membre actif, sa seule coche, sujets cachés retirés du texte, jamais le contenu de séance (mon-travail PR 1)'
+	},
+	'get_my_journal_homework_worksheets(p_homework_ids uuid[])': {
+		categorie: 'auth-uid',
+		justification:
+			'auth.uid() seul (NULL → rien), 500 ids au plus : fiches citées par les seules lignes que l’appelant voit (student_can_check_journal_homework), sujets cachés exclus ; rend des identifiants (distribution retenue, à défaut la plus récente active de SA classe), n’ouvre aucune fiche (mon-travail PR 2)'
+	},
+	'get_journal_homework_completion_counts(p_entry_id uuid)': {
+		categorie: 'prof',
+		justification:
+			'is_teacher_or_admin() sinon 42501 ; rend des NOMBRES par ligne (coches, élèves actifs arrivés au plus tard à l’échéance), aucun nom (mon-travail PR 1)'
+	},
+	'is_unreleased_assessment_worksheet(p_worksheet_id uuid)': {
+		categorie: 'prof',
+		justification:
+			'is_teacher_or_admin() sinon 42501 ; rend un booléen seul (sujet d’évaluation pas encore passé), ni date ni classe (L188)'
+	},
+	'get_series_items_for_launch(p_series_id uuid)': {
+		categorie: 'non-personnel',
+		justification:
+			'items d’UNE série par sa clé (aucune autre colonne), lien /automaths/serie (décision 17 cahier-de-texte)',
+		anon: true
+	},
+	'get_public_constructions()': {
+		categorie: 'non-personnel',
+		justification:
+			'constructions PUBLIÉES seules (is_public), colonnes projetées id, titre, description, niveau, groupe, rang, dates ; écrites par le prof seul, sans auteur (chantier constructions-publiques)',
+		anon: true
+	},
+	'get_public_construction(p_id uuid)': {
+		categorie: 'non-personnel',
+		justification:
+			'UNE construction PUBLIÉE par sa clé (brouillon → 0 ligne), colonnes projetées id, titre, description, dsl_script, dates ; sans auteur (chantier constructions-publiques)',
 		anon: true
 	},
 	'exercise_has_valid_share_token(exercise_uuid uuid)': {
@@ -888,8 +989,32 @@ export const DECLENCHEURS_DEFINER_VERIFIES: Record<string, DeclencheurDefinerVer
 		justification:
 			'efface les liens de tag de la figure supprimée, seulement eux ; DEFINER car la suppression d’un compte arrive en cascade sous supabase_auth_admin (ADR 0027) ; garde d’appelant prof ou admin'
 	},
+	'worksheet_version_guard_delete()': {
+		justification:
+			'refuse la suppression de la seule version d’une fiche ou d’une version dont une ligne est citée par un signalement (ADR 0050) ; DEFINER pour voir les signalements que la RLS cache à l’appelant ; ne rend rien ; garde d’appelant prof ou admin'
+	},
+	'worksheet_version_guard_update()': {
+		justification:
+			'refuse le retour « en préparation » d’une version utilisée par une affectation, et le changement de numéro (ADR 0050, Q11) ; DEFINER pour voir les affectations que la RLS cache à l’appelant ; ne rend rien ; garde d’appelant prof ou admin'
+	},
+	'worksheet_exercises_composition_guard()': {
+		justification:
+			'déclencheur : refuse l’ajout, le retrait et le déplacement d’un exercice d’une version prête hors brouillon (ADR 0050, VF012), cascades permises ; DEFINER pour que la RLS ne fasse pas passer un parent caché pour supprimé ; ne rend rien, ne lit rien pour l’appelant'
+	},
+	'worksheet_assignment_history_write()': {
+		justification:
+			'déclencheur AFTER de worksheet_assignments : écrit la version et la déclinaison de la ligne que l’appelant vient d’écrire sous SA RLS dans worksheet_assignment_history, table sans droit pour authenticated (ADR 0050, Q30) ; ne lit rien, ne rend rien'
+	},
+	'worksheet_head_guard()': {
+		justification:
+			'déclencheur différé : refuse qu’une version de fiche commence par un exercice absent de la principale (ADR 0050, Q26, VF013), cascade d’un exercice supprimé permise ; DEFINER pour lire toutes les exclusions quelle que soit la RLS ; ne rend rien ; garde d’appelant prof ou admin'
+	},
+	'exercises_cited_by_ready_version_guard()': {
+		justification:
+			'déclencheur BEFORE DELETE d’exercises : refuse la suppression d’un exercice cité par une version prête d’une fiche publiée (L144, VF014) ; DEFINER pour compter les fiches que la RLS cache à l’appelant ; ne rend que les identifiants des fiches de l’auteur de l’exercice ; garde d’appelant prof ou admin'
+	},
 	'dictionary_entries_keep_version()': {
 		justification:
-			'historique du dictionnaire : seule voie d’écriture des versions (plus d’INSERT direct) ; garde d’appelant admin ; auteur = auth.uid()'
+			'historique du dictionnaire : seule voie d’écriture des versions (plus d’INSERT direct) ; garde d’appelant prof (écart D43, avant : admin) ; auteur = auth.uid()'
 	}
 };

@@ -1,0 +1,34 @@
+{
+	"id": "95ff24a5-d546-4b2f-9e27-bce224a2c44b",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-027"
+	},
+	"title": "Cours : la relation de Chasles",
+	"description": "Carte de cours : AB + BC = AC, AB + BA = 0, ordre des termes, passer par un point M",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que dit la **relation de Chasles** ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tous points $A$, $B$, $C$ : $\\boxed{\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}}$. L'extrémité du premier vecteur est l'origine du second.",
+					"Aller de $A$ à $B$, puis de $B$ à $C$, c'est aller de $A$ à $C$.",
+					"$\\overrightarrow{AB} + \\overrightarrow{BA} = \\overrightarrow{AA} = \\vec{0}$.",
+					"On peut changer l'ordre des termes : $\\overrightarrow{BC} + \\overrightarrow{AB} = \\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$. On peut aussi « passer par » un point $M$ : $\\overrightarrow{AC} = \\overrightarrow{AM} + \\overrightarrow{MC}$."
+				]
+			},
+			"hint": "Les lettres du milieu se « touchent » : $A\\underline{B}$ puis $\\underline{B}C$."
+		}
+	],
+	"testSpecs": []
+}

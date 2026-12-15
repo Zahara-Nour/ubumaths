@@ -9,7 +9,8 @@ import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { ATELIER_STATE_VERSION } from '../persistence';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcSession } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import type { LawScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
 
 function session(): CalcSession {
@@ -137,7 +138,7 @@ describe('redéfinir, oublier, refuser', () => {
 
 	it('une variable sans loi : refus qui dit comment la définir', () => {
 		expect(refusal(session(), 'P(X ⩽ 3)')).toBe(
-			'X n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale), par exemple .normale X 0 1'
+			'X n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .poisson, .student, .khideux, .fisher, .gamma, .bêta, .hypergéométrique, .loi), par exemple .normale X 0 1'
 		);
 		const s = session();
 		runInput(s, '.binomiale X 10 0,3');
@@ -159,12 +160,37 @@ describe('redéfinir, oublier, refuser', () => {
 		expect(message).toContain('bornes dans l’ordre');
 	});
 
-	it('X objet de l’atelier ET variable aléatoire : P(…) lit la loi', () => {
+	// V187 (David, 2026-12-04) : un nom, un objet — avant, la loi se posait à côté de X
+	it('X déjà objet de l’atelier : la loi est refusée, X reste tel quel', () => {
 		const s = session();
 		runInput(s, 'X = 5');
+		expect(refusal(s, '.binomiale X 10 0,3')).toBe(
+			'X est déjà une valeur : choisis une autre lettre pour la variable aléatoire'
+		);
+		expect(s.atelier.lawOf('X')).toBeUndefined();
+		expect(s.atelier.get('X')?.definition).toBe('5');
+	});
+
+	// V202 (David, 2026-12-04, choix A) : le miroir de V187 — X ne devient pas
+	// une valeur à côté de sa loi, qui servait encore à P(X ⩽ 3)
+	it.each(['X = 5', 'X = 1;2;3', 'X(t) = 2t'])(
+		'%s après la loi : refusé, la loi reste',
+		(input) => {
+			const s = session();
+			runInput(s, '.binomiale X 10 0,3');
+			expect(refusal(s, input)).toBe(
+				'X est déjà une variable aléatoire (X suit B(10 ; 0,3)) : choisis une autre lettre'
+			);
+			expect(s.atelier.get('X')).toBeUndefined();
+			expect(output(s, 'P(X ⩽ 3)')).toContain('≈ 0,650');
+		}
+	);
+
+	it('retaper une loi sur X la remplace', () => {
+		const s = session();
 		runInput(s, '.binomiale X 10 0,3');
-		expect(output(s, 'P(X ⩽ 3)')).toContain('≈ 0,650');
-		expect(s.atelier.get('X')).toBeDefined();
+		expect(output(s, '.binomiale X 20 0,5')).toBe('X suit B(20 ; 0,5)');
+		expect(output(s, 'E(X)')).toBe('E(X) = 10');
 	});
 
 	it('aucune liste créée (Q142)', () => {
@@ -172,5 +198,64 @@ describe('redéfinir, oublier, refuser', () => {
 		runInput(s, '.binomiale X 10 0,3');
 		runInput(s, 'P(X ⩽ 3)');
 		expect(s.atelier.objects).toEqual([]);
+	});
+});
+
+describe('grandeurs et questions tapées seules (V187, V191)', () => {
+	it('E(X), V(X), σ(X) lisent la loi retenue', () => {
+		const s = session();
+		runInput(s, '.binomiale X 10 0,3');
+		expect(output(s, 'E(X)')).toBe('E(X) = 3');
+		expect(output(s, 'V(X)')).toBe('V(X) = 2,1');
+		expect(output(s, 'σ(X)')).toBe('σ(X) ≈ 1,45');
+		expect(output(s, '\\sigma(X)')).toBe('σ(X) ≈ 1,45');
+	});
+
+	it('E(X) sans loi : le refus de P(X ⩽ 3)', () => {
+		expect(refusal(session(), 'E(X)')).toContain('X n’a pas de loi');
+	});
+
+	it('la fonction E de l’élève gagne', () => {
+		const result = typed(session(), 'E(x) = 2x', '.binomiale X 10 0,3', 'E(X)');
+		expect(result.kind).toBe('calcul');
+		expect('output' in result && result.output).toBe('2X');
+	});
+
+	it('plusieurs questions séparées par « ; » : une ligne chacune', () => {
+		const s = session();
+		runInput(s, '.binomiale X 10 0,3');
+		expect(output(s, 'P(X ⩽ 3) ; P(X ⩽ 4) ; E(X)')).toBe(
+			'P(X ⩽ 3) ≈ 0,650\nP(X ⩽ 4) ≈ 0,850\nE(X) = 3'
+		);
+	});
+
+	it('une question refusée : le refus de la première', () => {
+		const s = session();
+		runInput(s, '.binomiale X 10 0,3');
+		expect(refusal(s, 'P(X ⩽ 3) ; P(Y ⩽ 4)')).toContain('Y n’a pas de loi');
+	});
+
+	it('un « ; » dans P(…) : toujours une seule probabilité, refusée', () => {
+		const s = session();
+		runInput(s, '.binomiale X 10 0,3');
+		expect(refusal(s, 'P(X ⩽ 3 ; X ⩽ 4)')).toBe(
+			'Écris une seule probabilité, par exemple P(X ⩽ 3)'
+		);
+	});
+
+	it('la fonction E de l’élève mêlée à une probabilité : refus clair', () => {
+		const result = typed(session(), 'E(x) = 2x', '.binomiale X 10 0,3', 'E(X) ; P(X ⩽ 1,5)');
+		expect(result.kind).toBe('refus');
+		expect('message' in result && result.message).toBe(
+			'E est une de tes fonctions : écris E(…) sur sa propre ligne'
+		);
+	});
+
+	it('une loi sur un nom de liste : refus', () => {
+		const s = session();
+		runInput(s, 'L = 1;2;3');
+		expect(refusal(s, '.binomiale L 10 0,3')).toBe(
+			'L est déjà une liste : choisis une autre lettre pour la variable aléatoire'
+		);
 	});
 });

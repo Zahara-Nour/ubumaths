@@ -377,7 +377,8 @@ const INLINE_NODE_TYPES: ReadonlySet<string> = new Set([
 	'hashtag',
 	'mention',
 	'hint-reference',
-	'internal-link'
+	'internal-link',
+	'curriculum-point'
 ]);
 
 function isBlockLike(node: ASTNode): node is BlockNode {

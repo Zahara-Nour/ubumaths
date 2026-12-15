@@ -1,0 +1,94 @@
+{
+	"id": "9c6e9e04-dcf7-45d8-bd8b-c592917b76aa",
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > intervalle de fluctuation",
+		"point": "TCOMP-299"
+	},
+	"title": "Méthode : un intervalle pour X avec la table des probabilités cumulées (étapes)",
+	"description": "Ranger les étapes : loi de X, table des probabilités cumulées, premier k tel que P(X ⩽ k) ⩾ 1 − α (ou a et b), conclure ou décider",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une compagnie vend $100$ billets ; le nombre $X$ de passagers présents suit la loi $\\mathcal{B}(100\\,;0{,}9)$. Elle cherche le plus petit nombre $k$ de places tel que $P(X\\leqslant k)\\geqslant0{,}95$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Identifier la loi de $X$ : $\\mathcal{B}(100\\,;0{,}9)$.\n- Afficher (ou lire) la table des $P(X\\leqslant k)$, pour $k$ croissant.\n- S'arrêter au premier $k$ tel que $P(X\\leqslant k)\\geqslant0{,}95$.\n- Conclure : avec $k$ places, $P(X\\in[0\\,;k])\\geqslant0{,}95$, et $k$ est le plus petit possible.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le premier $k$ qui convient est le plus petit, car $P(X\\leqslant k)$ augmente avec $k$ : ici $k=95$."
+				]
+			},
+			"hint": "Les probabilités cumulées P(X ⩽ k) augmentent avec k : on les parcourt dans l'ordre."
+		},
+		{
+			"statement": "On veut tester si une pièce est équilibrée en la lançant $100$ fois ; $X$ est le nombre de « pile ». Remets les étapes du test dans l'ordre.\n\n```ranger\nsigne: aucun\n- Supposer la pièce équilibrée : $X$ suit alors la loi $\\mathcal{B}(100\\,;0{,}5)$.\n- Avec la table des $P(X\\leqslant k)$, chercher $a$ et $b$ tels que $P(X<a)\\leqslant0{,}025$ et $P(X>b)\\leqslant0{,}025$ : $P(a\\leqslant X\\leqslant b)\\geqslant0{,}95$.\n- Lancer la pièce $100$ fois et compter le nombre $x$ de « pile ».\n- Si $x$ n'est pas dans $[a\\,;b]$, rejeter l'hypothèse « la pièce est équilibrée » ; sinon, ne pas la rejeter.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On fixe la règle de décision **avant** de regarder les résultats ; ici $[a\\,;b]=[40\\,;60]$."
+				]
+			},
+			"hint": "Les probabilités cumulées P(X ⩽ k) augmentent avec k : on les parcourt dans l'ordre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

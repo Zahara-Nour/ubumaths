@@ -1,0 +1,135 @@
+{
+	"id": "62590cd3-c811-4acc-9b0d-0ff9e19c4c55",
+	"title": "Définition d'un pourcentage",
+	"description": "Convertir un pourcentage en une fraction de dénominateur $100$.",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 10,
+	"status": "published",
+	"options": {
+		"constraints": {
+			"reducedFractions": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"requiredForm": {
+						"pattern": "u/100",
+						"acceptable": "u/v"
+					},
+					"expectedAnswer": "\\dfrac{{{a}}}{100}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{{{a}}}{10}",
+							"message": "Tu as écrit la fraction sur dix : un pourcentage, c'est une fraction de dénominateur cent.",
+							"label": "Sur dix"
+						}
+					]
+				}
+			],
+			"statement": "Écris sous la forme d'une fraction de dénominateur $100$ :\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..100"
+				},
+				{
+					"name": "expression1",
+					"expression": "a%"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Pourcentage.** $p\\,\\%$ signifie « $p$ pour cent » : $p\\,\\% = \\dfrac{p}{100}$.",
+					"$$\\begin{align} \\textcolor{{{color:primary.0}}}{{{a}}}\\,\\% &= \\dfrac{\\textcolor{{{color:primary.0}}}{{{a}}}}{100} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{71}{100}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "71"
+			},
+			"description": "Fraction sur 100",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["71"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "71"
+			},
+			"description": "Oubli du dénominateur",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}71"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "71"
+			},
+			"description": "Décimal",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["71\\%"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "71"
+			},
+			"description": "Pourcentage recopié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{50}{100}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "50"
+			},
+			"description": "50 % : 50/100 juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "50"
+			},
+			"description": "50 % : 1/2 perfectible (dénominateur 100 demandé)",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as écrit la fraction sur dix : un pourcentage, c'est une fraction de dénominateur cent.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "71"
+			},
+			"answers": ["\\frac{71}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la fraction sur dix : un pourcentage, c'est une fraction de dénominateur cent."
+			}
+		}
+	]
+}

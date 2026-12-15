@@ -8,7 +8,7 @@
  * - un produit ou quotient de puissances prend sa valeur exacte, calculée sur ses facteurs
  *   (`productValue`) — la comparaison reste exacte ;
  * - sinon, la relation se tranche sur des ENCADREMENTS rigoureux des deux membres
- *   (`interval.ts` : 256 bits, arrondis vers l'extérieur à chaque opération, la valeur exacte
+ *   (`eval/enclosure` : 256 bits, arrondis vers l'extérieur à chaque opération, la valeur exacte
  *   toujours dedans) : disjoints, le sens est sûr ; sinon, refus. Ce qui ne s'encadre pas (π,
  *   une racine, une fonction, une variable) est refusé.
  *
@@ -28,7 +28,7 @@ import { isLogical, isLogicalNot, isRelation } from '../guards';
 import { boolean, logical, relation } from '../factory';
 import { rationalToNode } from '../common/numeric';
 import { getVariables } from '../eval/substitute';
-import { compareEnclosures, enclosure } from './interval';
+import { compareEnclosures, enclosure } from '../eval/enclosure';
 import { isTooLongToCompute, productValue, shortFactorialValue } from './exact-size';
 
 // =============================================================================

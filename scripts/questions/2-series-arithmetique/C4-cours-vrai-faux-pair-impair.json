@@ -1,0 +1,196 @@
+{
+	"id": "ec63900d-8522-4c72-8299-308c63e44616",
+	"rangement": {
+		"noeud": "Arithmétique > Divisibilité > pair ou impair",
+		"point": "2-419"
+	},
+	"title": "Cours : vrai ou faux sur les entiers pairs et impairs",
+	"description": "Vrai ou faux : impair + impair, pair × entier, n(n + 1), 2k + 1, 3n",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La somme de deux entiers impairs est impaire.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$(2k+1)+(2m+1)=2k+2m+2=2(k+m+1)$, avec $k+m+1$ entier.",
+					"La somme de deux impairs est **paire** : $3+5=8$."
+				]
+			},
+			"hint": "Écris les entiers sous la forme $2k$ ou $2k+1$, ou essaie un exemple."
+		},
+		{
+			"statement": "Le produit d'un entier pair par n'importe quel entier est pair.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$2k\\times m=2(km)$, avec $km$ entier.",
+					"Par exemple $4\\times7=28$."
+				]
+			},
+			"hint": "Écris les entiers sous la forme $2k$ ou $2k+1$, ou essaie un exemple."
+		},
+		{
+			"statement": "Pour tout entier $n$, $n(n+1)$ est pair.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$n$ et $n+1$ sont consécutifs : l'un des deux est pair.",
+					"Le produit d'un pair par un entier est pair."
+				]
+			},
+			"hint": "Écris les entiers sous la forme $2k$ ou $2k+1$, ou essaie un exemple."
+		},
+		{
+			"statement": "Pour tout entier $k$, $2k+1$ est impair.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la définition : $n$ est impair s'il existe un entier $k$ tel que $n=2k+1$.",
+					"Par exemple $k=4$ donne $9$."
+				]
+			},
+			"hint": "Écris les entiers sous la forme $2k$ ou $2k+1$, ou essaie un exemple."
+		},
+		{
+			"statement": "Pour tout entier $n$, $3n$ est impair.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Contre-exemple : pour $n=2$, $3n=6$ est pair.",
+					"$3n$ a la parité de $n$ : pair si $n$ est pair."
+				]
+			},
+			"hint": "Écris les entiers sous la forme $2k$ ou $2k+1$, ou essaie un exemple."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

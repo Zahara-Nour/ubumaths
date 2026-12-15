@@ -45,6 +45,16 @@ describe('bloc ```operation au PDF', () => {
 		expect(typst('calcul: 2,5 + 1,5')).toContain('text(weight: "bold")[,]');
 	});
 
+	it('nombres à placer (outil 119, Q5) : le calcul en ligne, puis un quadrillage vide', () => {
+		const out = typst('calcul: 1245 + 87', 'placer: oui');
+		expect(out).toContain('Pose et calcule : 1\u202F245 + 87');
+		// Signe + 5 colonnes, retenues + 2 termes + résultat : 24 carreaux vides, aucun chiffre
+		expect(out).toContain('columns: (0.7cm,) * 6');
+		expect(out).not.toMatch(/\[#\[\d\]\]/);
+		expect(out).not.toContain('table.hline');
+		expect(typst('calcul: 12,5 - 3,75', 'placer: oui')).toContain('Pose et calcule : 12,5 − 3,75');
+	});
+
 	it('bloc en erreur : cadre neutre, jamais d’erreur de compilation', () => {
 		expect(typst('calcul: 3 - 5')).toContain(OPERATION_UNAVAILABLE);
 	});

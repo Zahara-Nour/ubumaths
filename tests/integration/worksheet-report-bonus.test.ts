@@ -127,17 +127,21 @@ describe('gidouille du signalement d’erreur', () => {
 			position: 1
 		});
 
-		// L'affectation vise les DEUX classes. La colonne historique ne retient que
-		// la première — celle dont l'élève n'est PAS membre.
-		assignmentId = await insert('worksheet_assignments', {
-			worksheet_id: worksheetId,
-			status: 'active',
-			available_from: new Date(Date.now() - 86_400_000).toISOString(),
-			created_by: profId
-		});
+		// Une distribution par classe (ADR 0054) : celle de la première classe, dont l'élève
+		// n'est PAS membre, et celle de la seconde, qui est la sienne. Le signalement porte
+		// sur la seconde.
+		const distribuer = () =>
+			insert('worksheet_assignments', {
+				worksheet_id: worksheetId,
+				status: 'active',
+				available_from: new Date(Date.now() - 86_400_000).toISOString(),
+				created_by: profId
+			});
+		const distributionPremiere = await distribuer();
+		assignmentId = await distribuer();
 
 		const { error: jonctionError } = await service.from('worksheet_assignment_classes').insert([
-			{ assignment_id: assignmentId, class_id: classePremiere },
+			{ assignment_id: distributionPremiere, class_id: classePremiere },
 			{ assignment_id: assignmentId, class_id: classeSeconde }
 		]);
 		expect(jonctionError).toBeNull();

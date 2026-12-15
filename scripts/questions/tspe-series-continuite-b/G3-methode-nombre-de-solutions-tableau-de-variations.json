@@ -1,0 +1,175 @@
+{
+	"id": "8f1bf0e5-8fd0-435f-ace1-2d96f1fa9efb",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-430"
+	},
+	"title": "Méthode : compter les solutions de f(x) = k avec un tableau de variations",
+	"description": "Choisir la démarche sans calculer : découper en intervalles de stricte monotonie, appliquer le corollaire du TVI sur chacun, additionner.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour compter les solutions de l'équation $f(x)=k$ à partir du tableau de variations d'une fonction continue $f$, on :\n\n```choix\n- applique le corollaire du théorème des valeurs intermédiaires sur chaque intervalle où $f$ est strictement monotone, puis on additionne\n- compte les flèches du tableau de variations\n- applique une seule fois le théorème des valeurs intermédiaires sur tout le domaine\n- vérifie seulement que $k$ est compris entre le minimum et le maximum de $f$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur chaque intervalle où $f$ est continue et strictement monotone, l'équation a une solution si $k$ est compris entre les valeurs (ou limites) aux bornes, aucune sinon.",
+					"Le nombre total de solutions est la somme des nombres trouvés sur chaque intervalle."
+				]
+			},
+			"hint": "Découpe le domaine en intervalles où $f$ est strictement monotone, et traite chaque intervalle à part."
+		},
+		{
+			"statement": "Le tableau ci-dessous donne les variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, -1, 2, +inf\n\nvariation: f(x)\n  -inf: -inf, bottom\n  -1: 3, top\n  2: -2, bottom\n  +inf: +inf, top\n```\n\nPour compter les solutions de $f(x)=k$, sur quels intervalles applique-t-on le corollaire du théorème des valeurs intermédiaires ?\n\n```choix\n- $\\left]-\\infty\\,;-1\\right]$, $\\left[-1\\,;2\\right]$ et $\\left[2\\,;+\\infty\\right[$\n- $\\left]-\\infty\\,;0\\right]$ et $\\left[0\\,;+\\infty\\right[$\n- $\\left[-2\\,;3\\right]$\n- $\\left]-\\infty\\,;-1\\right]$ et $\\left[2\\,;+\\infty\\right[$ seulement\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ change de sens de variation en $-1$ et en $2$ : elle est strictement monotone sur chacun des trois intervalles $\\left]-\\infty\\,;-1\\right]$, $\\left[-1\\,;2\\right]$ et $\\left[2\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Découpe le domaine en intervalles où $f$ est strictement monotone, et traite chaque intervalle à part."
+		},
+		{
+			"statement": "Sur un intervalle où $f$ est continue et strictement monotone, le réel $k$ n'est pas compris entre les valeurs (ou les limites) de $f$ aux bornes. On en conclut que, sur cet intervalle, l'équation $f(x)=k$ :\n\n```choix\n- n'a aucune solution\n- a exactement une solution\n- a au moins une solution\n- peut avoir une solution : on ne peut pas conclure\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Strictement monotone, $f$ prend sur cet intervalle seulement les valeurs comprises entre ses valeurs (ou limites) aux bornes : $k$ n'en fait pas partie, il n'est jamais atteint."
+				]
+			},
+			"hint": "Une fonction strictement croissante sur $\\left[a\\,;b\\right]$ prend-elle des valeurs plus grandes que $f(b)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

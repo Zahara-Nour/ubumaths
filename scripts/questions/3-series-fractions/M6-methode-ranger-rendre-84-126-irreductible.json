@@ -1,0 +1,60 @@
+{
+	"id": "9ffa1a39-edda-44a7-9fa7-08912c1e8303",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "3-001"
+	},
+	"title": "Méthode : rendre 84/126 irréductible, étape par étape",
+	"description": "Étapes à ranger : décomposer, repérer les facteurs communs, diviser, vérifier",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut écrire $\\dfrac{84}{126}$ sous forme irréductible. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Décomposer : $84=2^2\\times3\\times7$ et $126=2\\times3^2\\times7$\n- Repérer les facteurs premiers communs : $2$, $3$ et $7$\n- Diviser le numérateur et le dénominateur par $2\\times3\\times7=42$ : $\\dfrac{84}{126}=\\dfrac{2}{3}$\n- Vérifier : $2$ et $3$ n'ont aucun facteur premier commun\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On décompose d'abord, pour voir tous les facteurs communs.",
+					"On divise par leur produit, puis on vérifie qu'il ne reste aucun facteur commun : $\\dfrac{84}{126}=\\textcolor{{{color:primary.0}}}{\\dfrac{2}{3}}$."
+				]
+			},
+			"hint": "Pour voir les facteurs communs, il faut d'abord les écrire."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

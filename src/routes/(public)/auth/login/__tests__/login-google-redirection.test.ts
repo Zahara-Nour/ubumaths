@@ -16,7 +16,8 @@ vi.mock('#lib/utils/logger.ts', () => ({
 vi.mock('#lib/server/rateLimiter.ts', () => ({
 	checkLoginRateLimitByIP: vi.fn(async () => ({ allowed: true })),
 	checkLoginRateLimitByEmail: vi.fn(async () => ({ allowed: true })),
-	checkOAuthRateLimitByIP: vi.fn(async () => ({ allowed: true }))
+	checkOAuthRateLimitByIP: vi.fn(async () => ({ allowed: true })),
+	clearLoginRateLimitByEmail: vi.fn(async () => undefined)
 }));
 
 vi.mock('#lib/config/google-login.ts', () => ({ GOOGLE_LOGIN_ENABLED: true }));

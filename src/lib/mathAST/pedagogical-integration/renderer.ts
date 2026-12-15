@@ -212,6 +212,16 @@ function formatExpressionLatex(step: PedagogicalIntegrationStep): string {
 			);
 		}
 
+		case 'apply-trig-parity': {
+			// ∫ eˣ cos(−2x) dx = ∫ eˣ cos(2x) dx : l'intégrale réécrite, pas encore
+			// calculée (V222)
+			const lines = [
+				`  & \\textcolor{blue}{${integralLatex(step, dx)}}`,
+				`  & = ${definiteIntegralPrefix(step)}${integrandLatex(step.after)}${dx}`
+			];
+			return `\\begin{aligned}\n${lines.join(' \\\\\n')}\n\\end{aligned}`;
+		}
+
 		case 'apply-parts-formula': {
 			// uv − ∫ v du, l'intégrale restante ÉCRITE ; puis, quand elle est
 			// calculée (`result`), la primitive. Sans cela, l'IPP cyclique
@@ -277,6 +287,13 @@ function integralLatex(step: PedagogicalIntegrationStep, dx: string): string {
 	return step.definite
 		? `\\int_{${toLatex(step.definite.lower)}}^{${toLatex(step.definite.upper)}} ${integrand}${dx}`
 		: `\\int ${integrand}${dx}`;
+}
+
+/** `\\int_{a}^{b} ` (ou `\\int ` sans bornes) */
+function definiteIntegralPrefix(step: PedagogicalIntegrationStep): string {
+	return step.definite
+		? `\\int_{${toLatex(step.definite.lower)}}^{${toLatex(step.definite.upper)}} `
+		: '\\int ';
 }
 
 /** Chiffres significatifs d'une valeur interdite approchée */

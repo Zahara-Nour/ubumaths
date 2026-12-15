@@ -1,0 +1,127 @@
+{
+	"id": "845e4c44-55cf-441e-8ebb-c68eee11846d",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs",
+		"point": "3-003"
+	},
+	"title": "Méthode : prendre une fraction du reste",
+	"description": "Une fraction du reste : calculer d'abord la fraction qui reste (1 − a/b), puis en prendre la fraction",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Tom dépense les $\\dfrac{1}{4}$ de son argent, puis les $\\dfrac{2}{3}$ de ce qui lui reste. Pour trouver la fraction de son argent dépensée la seconde fois, par quoi commencer ?\n\n```choix\n- calculer la fraction qui reste : $1-\\dfrac{1}{4}=\\dfrac{3}{4}$, puis en prendre les $\\dfrac{2}{3}$\n- calculer $\\dfrac{1}{4}\\times\\dfrac{2}{3}$\n- calculer $\\dfrac{2}{3}-\\dfrac{1}{4}$\n- calculer $\\dfrac{1}{4}+\\dfrac{2}{3}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après la première dépense, il reste $1-\\dfrac{1}{4}=\\dfrac{3}{4}$ de l'argent.",
+					"La seconde fois : $\\dfrac{2}{3}$ de $\\dfrac{3}{4}$, soit $\\dfrac{2}{3}\\times\\dfrac{3}{4}=\\dfrac{1}{2}$ de l'argent."
+				]
+			},
+			"hint": "La seconde fraction ne porte pas sur le tout, mais sur ce qui reste après la première."
+		},
+		{
+			"statement": "Un fermier plante des tomates sur les $\\dfrac{2}{5}$ de son champ, puis des salades sur les $\\dfrac{1}{2}$ du reste. Pour trouver la fraction du champ plantée de salades, par quoi commencer ?\n\n```choix\n- calculer la fraction qui reste : $1-\\dfrac{2}{5}=\\dfrac{3}{5}$, puis en prendre la moitié\n- calculer $\\dfrac{2}{5}\\times\\dfrac{1}{2}$\n- calculer $\\dfrac{1}{2}-\\dfrac{2}{5}$\n- calculer $\\dfrac{2}{5}+\\dfrac{1}{2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après les tomates, il reste $1-\\dfrac{2}{5}=\\dfrac{3}{5}$ du champ.",
+					"Les salades : $\\dfrac{1}{2}\\times\\dfrac{3}{5}=\\dfrac{3}{10}$ du champ."
+				]
+			},
+			"hint": "La seconde fraction ne porte pas sur le tout, mais sur ce qui reste après la première."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "calculer le reste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit des fractions",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "calculer le reste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit des fractions",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

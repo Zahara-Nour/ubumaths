@@ -13,11 +13,13 @@
 	 * @component
 	 */
 
+	import type { Snippet } from 'svelte';
 	import { useGrapheurStore } from '#lib/stores/grapheur-context.ts';
 
 	// L'instance de l'atelier qui nous contient, ou celle par défaut.
 	const grapheurStore = useGrapheurStore();
-	import { createTransformer } from '#lib/grapheur/viewport.ts';
+	import { createTransformer, type CoordinateTransformer } from '#lib/grapheur/viewport.ts';
+	import { pinchViewport } from '#lib/grapheur/gestes-fenetre.ts';
 	import type { Viewport } from '#lib/grapheur/types.ts';
 	import GridLines from './GridLines.svelte';
 	import AxisLines from './AxisLines.svelte';
@@ -39,17 +41,36 @@
 	import { curveColorValue } from '#lib/grapheur/colors.ts';
 	import { SvelteMap } from 'svelte/reactivity';
 	import { isExplicitFunction } from '#lib/grapheur/types.ts';
-	import { snapReading } from '#lib/grapheur/image-reading.ts';
+	import { readingAt, snapReading } from '#lib/grapheur/image-reading.ts';
 	import ImageReadings from './ImageReadings.svelte';
 	import ReadingSliders from './ReadingSliders.svelte';
 
 	// Props
 	let {
 		class: className = '',
-		onSvgReady
+		onSvgReady,
+		analysisMarks = true,
+		readingOnTouch = false,
+		overlay,
+		xName = 'x'
 	}: {
 		class?: string;
 		onSvgReady?: (svg: SVGSVGElement, width: number, height: number) => void;
+		/**
+		 * `false` : ni asymptotes, ni points remarquables, ni intersections marqués
+		 * d'office (la calculatrice, K8 : les points ne viennent que des outils).
+		 */
+		analysisMarks?: boolean;
+		/**
+		 * `true` : le point glissant n'est pas posé d'office ; toucher la courbe le
+		 * pose là, toucher ailleurs le retire (la calculatrice, K8-N2 ; David,
+		 * 2026-12-06). L'Atelier le pose d'office au milieu de la fenêtre.
+		 */
+		readingOnTouch?: boolean;
+		/** Ce que l'appelant dessine par-dessus les courbes (la calculatrice : ses points). */
+		overlay?: Snippet<[transformer: CoordinateTransformer, width: number, height: number]>;
+		/** Le nom de l'axe horizontal (la calculatrice : n pour le nuage d'une suite) */
+		xName?: string;
 	} = $props();
 
 	// ==========================================================================
@@ -135,8 +156,49 @@
 			grapheurStore.visibleFunctions
 				.filter(isExplicitFunction)
 				.filter((func) => func.reading !== undefined)
-				.map((func) => [func.id, movedSliders.get(func.id) ?? snapReading((xMin + xMax) / 2)])
+				.flatMap((func): [string, number][] => {
+					const moved = movedSliders.get(func.id);
+					if (moved !== undefined) return [[func.id, moved]];
+					return readingOnTouch ? [] : [[func.id, snapReading((xMin + xMax) / 2)]];
+				})
 		);
+	});
+
+	/** Distance en pixels sous laquelle un toucher est « sur la courbe ». */
+	const TOUCH_DISTANCE = 24;
+
+	/**
+	 * Un toucher (`readingOnTouch`) au point (`svgX`, `svgY`) : sur une courbe lue,
+	 * son point glissant vient là ; ailleurs, les points glissants s'en vont.
+	 */
+	function touchReading(svgX: number, svgY: number): void {
+		// La distance se mesure à l'abscisse touchée ; le point posé est aimanté ensuite
+		const x = transformer.svgToMath(svgX, svgY).x;
+		const touched = grapheurStore.visibleFunctions
+			.filter(isExplicitFunction)
+			.filter((func) => func.reading !== undefined)
+			.find((func) => {
+				const point = readingAt(func, x, grapheurStore.parameterBindings);
+				if (point === null) return false;
+				const onScreen = transformer.mathToSvg(point.at, point.y);
+				return Math.hypot(onScreen.x - svgX, onScreen.y - svgY) <= TOUCH_DISTANCE;
+			});
+		movedSliders.clear();
+		if (touched === undefined) return;
+		// Aimanté au demi, sauf si le demi sort de la restriction (revue)
+		const snapped = snapReading(x);
+		const fits = readingAt(touched, snapped, grapheurStore.parameterBindings) !== null;
+		movedSliders.set(touched.id, fits ? snapped : x);
+	}
+
+	// Au toucher, une courbe cachée ou supprimée perd son point : réaffichée, elle
+	// ne le retrouve pas sans un nouveau toucher (revue)
+	$effect(() => {
+		if (!readingOnTouch) return;
+		const shown = new Set(grapheurStore.visibleFunctions.map((func) => func.id));
+		for (const id of [...movedSliders.keys()]) {
+			if (!shown.has(id)) movedSliders.delete(id);
+		}
 	});
 
 	// ==========================================================================
@@ -265,6 +327,51 @@
 	/** Pixels of travel still counted as a click rather than a drag. */
 	const CLICK_TOLERANCE = 4;
 
+	/** Les doigts (ou le pointeur) posés sur le graphe, en coordonnées de la page. */
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- lu par les gestes seulement, rien ne s'affiche d'après lui
+	const activePointers = new Map<number, { x: number; y: number; type: string }>();
+
+	/**
+	 * Le geste à deux doigts en cours : la fenêtre et la place des deux doigts
+	 * quand le second s'est posé. Tout le geste se calcule depuis ce départ.
+	 */
+	let pinch: {
+		ids: [number, number];
+		viewport: Viewport;
+		from: [{ x: number; y: number }, { x: number; y: number }];
+	} | null = null;
+
+	/** Un pointeur déjà levé ne se capture plus : le navigateur lève une erreur. */
+	function capturePointer(target: EventTarget | null, pointerId: number): void {
+		try {
+			(target as Element).setPointerCapture(pointerId);
+		} catch {
+			// Le geste continue sans capture.
+		}
+	}
+
+	function releasePointer(target: EventTarget | null, pointerId: number): void {
+		try {
+			(target as Element).releasePointerCapture(pointerId);
+		} catch {
+			// Déjà relâché.
+		}
+	}
+
+	/** Un point de la page, ramené aux pixels du graphe. */
+	function toSvg(point: { x: number; y: number }, rect: DOMRect): { x: number; y: number } {
+		return { x: point.x - rect.left, y: point.y - rect.top };
+	}
+
+	/** Commence un déplacement depuis ce point, sur la fenêtre actuelle. */
+	function startPan(clientX: number, clientY: number): void {
+		dragMode = 'pan';
+		isDragging = true;
+		dragStart = { x: clientX, y: clientY };
+		viewportStart = { ...grapheurStore.viewport };
+		scaleCenter = null;
+	}
+
 	/**
 	 * Un démontage pendant la molette clôt le geste : le magasin survit au
 	 * graphe (changement de vue de l'atelier), et un `isInteracting` resté vrai
@@ -277,6 +384,35 @@
 	 */
 	function handlePointerDown(e: PointerEvent): void {
 		if (e.button !== 0) return; // Left click only
+
+		// Le premier doigt d'un nouveau geste : un doigt dont la levée s'est
+		// perdue ne doit pas faire croire à un zoom à deux doigts. `isPrimary`
+		// vaut par type de pointeur : la souris n'efface pas les doigts posés.
+		if (e.isPrimary) {
+			for (const [id, pointer] of activePointers) {
+				if (pointer.type === e.pointerType) activePointers.delete(id);
+			}
+		}
+		activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
+		capturePointer(e.target, e.pointerId);
+
+		// Second doigt : le glisser d'un doigt devient un zoom à deux doigts.
+		if (activePointers.size === 2) {
+			const [first, second] = [...activePointers.entries()];
+			pinch = {
+				ids: [first[0], second[0]],
+				viewport: { ...grapheurStore.viewport },
+				from: [first[1], second[1]]
+			};
+			press = null;
+			isDragging = false;
+			dragStart = null;
+			viewportStart = null;
+			grapheurStore.setInteracting(true);
+			return;
+		}
+		// Un troisième doigt ne change rien au geste en cours.
+		if (activePointers.size > 2) return;
 
 		press = { x: e.clientX, y: e.clientY, target: hoveredTarget };
 
@@ -293,7 +429,6 @@
 		scaleCenter = transformer.svgToMath(svgX, svgY);
 
 		grapheurStore.setInteracting(true);
-		(e.target as Element).setPointerCapture(e.pointerId);
 	}
 
 	/**
@@ -307,6 +442,25 @@
 		// Update cursor position in math coordinates
 		const mathPoint = transformer.svgToMath(svgX, svgY);
 		grapheurStore.setCursor(mathPoint);
+
+		if (activePointers.has(e.pointerId)) {
+			activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
+		}
+		if (pinch) {
+			const a = activePointers.get(pinch.ids[0]);
+			const b = activePointers.get(pinch.ids[1]);
+			if (a && b) {
+				grapheurStore.setViewport(
+					pinchViewport(
+						pinch.viewport,
+						{ width, height },
+						[toSvg(pinch.from[0], rect), toSvg(pinch.from[1], rect)],
+						[toSvg(a, rect), toSvg(b, rect)]
+					)
+				);
+			}
+			return;
+		}
 
 		// Update hover mode for cursor display (only when not dragging)
 		if (!isDragging) {
@@ -366,25 +520,64 @@
 	 * Handle pointer up - end dragging
 	 */
 	function handlePointerUp(e: PointerEvent): void {
+		activePointers.delete(e.pointerId);
+		releasePointer(e.target, e.pointerId);
+
+		// Un doigt du zoom se lève : celui qui reste déplace la vue depuis là où
+		// le zoom l'a laissée, sans saut. Un autre doigt qui se lève n'y change rien.
+		if (pinch) {
+			if (!pinch.ids.includes(e.pointerId)) return;
+			const other = pinch.ids.find((id) => id !== e.pointerId);
+			pinch = null;
+			const remaining = other === undefined ? undefined : activePointers.get(other);
+			if (remaining) {
+				startPan(remaining.x, remaining.y);
+				return;
+			}
+			endGesture();
+			return;
+		}
+		if (activePointers.size > 0) return;
+
 		// A press that did not travel is a click: pin what it landed on, or cycle
 		// the label already there. The target comes from the press, not from now:
 		// pressing marks the graph as interacting, which puts the analyses to
 		// sleep and leaves nothing under the cursor.
-		if (press?.target) {
+		if (press) {
 			const travel = Math.hypot(e.clientX - press.x, e.clientY - press.y);
-			if (travel <= CLICK_TOLERANCE) {
+			if (travel <= CLICK_TOLERANCE && press.target) {
 				grapheurStore.togglePinnedLabel(press.target);
+			} else if (travel <= CLICK_TOLERANCE && readingOnTouch) {
+				const rect = (e.currentTarget as Element).getBoundingClientRect();
+				touchReading(press.x - rect.left, press.y - rect.top);
 			}
 		}
-		press = null;
+		endGesture();
+	}
 
+	/**
+	 * Un geste interrompu par le navigateur (appel entrant, défilement de la
+	 * page) : rien n'est épinglé, le geste s'arrête là où il en est.
+	 */
+	function handlePointerCancel(e: PointerEvent): void {
+		activePointers.delete(e.pointerId);
+		releasePointer(e.target, e.pointerId);
+		if (pinch && !pinch.ids.includes(e.pointerId)) return;
+		if (activePointers.size > 0 && !pinch) return;
+		activePointers.clear();
+		pinch = null;
+		endGesture();
+	}
+
+	/** Fin de tout geste : le graphe redevient au repos, les analyses reprennent. */
+	function endGesture(): void {
+		press = null;
 		isDragging = false;
 		dragStart = null;
 		viewportStart = null;
 		scaleCenter = null;
 		dragMode = 'pan';
 		grapheurStore.setInteracting(false);
-		(e.target as Element).releasePointerCapture(e.pointerId);
 	}
 
 	/**
@@ -460,6 +653,7 @@
 			onpointerdown={handlePointerDown}
 			onpointermove={handlePointerMove}
 			onpointerup={handlePointerUp}
+			onpointercancel={handlePointerCancel}
 			onpointerleave={handlePointerLeave}
 			onwheel={handleWheel}
 			style="touch-action: none; cursor: {cursorStyle}"
@@ -470,13 +664,15 @@
 			{/if}
 
 			<!-- Coordinate axes -->
-			<AxisLines viewport={grapheurStore.viewport} {transformer} {width} {height} />
+			<AxisLines viewport={grapheurStore.viewport} {transformer} {width} {height} {xName} />
 
 			<!-- Asymptotes : AU-DESSUS des axes, en dessous des courbes.
 		     Dessinées sous les axes, celles de 1/x étaient invisibles : x = 0 et
 		     y = 0 SONT les axes, et un pointillé à 50 % d'opacité disparaît sous
 		     un trait plein. C'est pourtant l'exemple d'asymptotes par excellence. -->
-			<AsymptoteLines {transformer} {width} {height} />
+			{#if analysisMarks}
+				<AsymptoteLines {transformer} {width} {height} />
+			{/if}
 
 			<!-- Function curves and sequence plots -->
 			<g class="function-curves">
@@ -593,7 +789,9 @@
 			<ImageReadings {transformer} {width} {height} {sliders} />
 
 			<!-- Special points (roots, extrema) -->
-			<SpecialPoints {transformer} />
+			{#if analysisMarks}
+				<SpecialPoints {transformer} />
+			{/if}
 
 			<!-- Curve hover point -->
 			<CurveHover
@@ -604,7 +802,11 @@
 			/>
 
 			<!-- Intersection points -->
-			<IntersectionPoints {transformer} />
+			{#if analysisMarks}
+				<IntersectionPoints {transformer} />
+			{/if}
+
+			{@render overlay?.(transformer, width, height)}
 		</svg>
 	</div>
 	<ReadingSliders

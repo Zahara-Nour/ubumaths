@@ -3,7 +3,7 @@
 > **Archivé le 2026-11-26.** Ce fichier ne fait plus foi : depuis le 2026-11-24, un écart s'écrit dans
 > [docs/ecarts/registre.md](../../ecarts/registre.md) seul (`pnpm ecarts`). Gardé pour l'historique.
 
-> **Journal du chantier (bloc « Reprendre ici »)** : [ecarts-a-trier-progress.md](../../wip/ecarts-a-trier-progress.md).
+> **Journal du chantier (bloc « Reprendre ici »)** : [ecarts-a-trier-progress.md](ecarts-a-trier-progress.md).
 
 > **Date** : 2026-10-10. **Source** : les sections d'écarts de toutes les docs de
 > [docs/systeme/](../../systeme/) (« Écarts connus », « Doutes », « Points ouverts », « Lacunes »,
@@ -39,7 +39,7 @@ Les 22 écarts ouverts et les 11 T ont été revérifiés contre `origin/main` (
 
 ## État au 2026-11-04
 
-**Les tableaux font foi.** La revérification du 2026-10-18 (main `ab1aeb7b2` : sondes vitest hors dépôt pour mathAST et l'atelier, grep et lecture pour le reste) et les décisions de David du 2026-11-03 (page à cocher du lot B, détail dans le [journal](../../wip/ecarts-a-trier-progress.md)) y sont reportées ligne par ligne depuis le 2026-11-04. Une ligne barrée (`~~V4~~`) est close : corrigée, fermée par décision ou sans objet.
+**Les tableaux font foi.** La revérification du 2026-10-18 (main `ab1aeb7b2` : sondes vitest hors dépôt pour mathAST et l'atelier, grep et lecture pour le reste) et les décisions de David du 2026-11-03 (page à cocher du lot B, détail dans le [journal](ecarts-a-trier-progress.md)) y sont reportées ligne par ligne depuis le 2026-11-04. Une ligne barrée (`~~V4~~`) est close : corrigée, fermée par décision ou sans objet.
 
 **Bilan au 2026-11-04** : **22 écarts ouverts** hors RGPD : 16 à faire, 3 en attente (V48, C13, D6), 3 suspendus avec le tuteur (V31, L32, L33). Plus **11 T** pour la session RGPD. Ouverts : V17, V31, V34, V35, V39, V40, V48, V64 (restes) · L9, L12, L15, L20, L25, L28 bis, L32, L33, L36 · M4 (`DROP`), M19 · C13, C14 · D6 · T1, T2, T3, T6, T7, T8, T9, T12, T13, T14, T15.
 

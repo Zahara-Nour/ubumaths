@@ -266,6 +266,16 @@ async function rejuvenateReviews(student: { id: string }): Promise<void> {
 		 ) where user_id = $1`,
 		[student.id]
 	);
+	// Le décor du db:neuf du 2026-12-14 porte DÈS le remplissage 18 cartes dues sur 25 chez eleve14
+	// (le décalage ci-dessus n'y change rien) : presque tous ses Mathoux dorment. On repousse
+	// toutes les cartes dues sauf la plus ancienne, pour retrouver « quelques endormis, les autres
+	// éveillés » que le test attend.
+	await sql(
+		`update srs_card_stats set next_review = now() + interval '30 days'
+		  where user_id = $1 and next_review <= now()
+		    and id <> (select id from srs_card_stats where user_id = $1 order by next_review limit 1)`,
+		[student.id]
+	);
 }
 
 async function setStage(

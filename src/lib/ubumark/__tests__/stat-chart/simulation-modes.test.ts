@@ -148,7 +148,7 @@ describe('mode moyenne — scène', () => {
 		if (!outcome.ok) throw new Error(outcome.message);
 
 		expect(scene.kind).toBe('moyenne-selon-n');
-		expect(scene.reference.value).toBe(3.5);
+		expect(scene.reference?.value).toBe(3.5);
 		expect(scene.points.at(-1)).toEqual({ x: 600, y: outcome.value.means[599] });
 	});
 

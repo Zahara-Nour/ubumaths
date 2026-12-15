@@ -27,8 +27,8 @@ export interface PrivateMessage {
 	recipient_count: number;
 	has_attachments: boolean;
 	attachment_count: number;
-	parent_message_id: string | null;
-	thread_root_id: string | null;
+	/** Le fil compte au moins deux messages que l'utilisateur voit (L130) */
+	in_conversation: boolean;
 }
 
 export interface SentMessage {
@@ -41,8 +41,8 @@ export interface SentMessage {
 	is_group_message: boolean;
 	recipient_count: number;
 	has_attachments: boolean;
-	thread_root_id?: string | null;
-	parent_message_id?: string | null;
+	/** Le fil compte au moins deux messages que l'utilisateur voit (L130) */
+	in_conversation: boolean;
 	recipients: Array<{
 		id: string;
 		name: string;
@@ -102,6 +102,8 @@ export interface MessageDetails {
 	status: string;
 	attachments: MessageAttachment[] | null;
 	recipients: MessageRecipientDisplay[] | null;
+	/** Le fil compte au moins deux messages que l'utilisateur voit (L130) */
+	in_conversation: boolean;
 }
 
 /** Un message du fil, tel que le rend GET /api/messages/thread

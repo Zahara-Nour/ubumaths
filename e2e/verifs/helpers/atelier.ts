@@ -377,7 +377,10 @@ export async function readClipboard(page: Page): Promise<string> {
 			relay.id = 'verifs-presse-papiers';
 			relay.style.position = 'fixed';
 			relay.style.inset = '0 auto auto 0';
-			document.body.append(relay);
+			// Une fenêtre ouverte garde le focus (« Partager cette série » du panier, 2026-12-09) :
+			// le champ va dedans, sinon le collage tombe ailleurs
+			const dialogs = document.querySelectorAll('[role="dialog"][data-state="open"]');
+			(dialogs.length > 0 ? dialogs[dialogs.length - 1] : document.body).append(relay);
 		});
 		// Le collage arrive après coup : coller dans un champ vide jusqu'à lire quelque chose
 		let text = '';

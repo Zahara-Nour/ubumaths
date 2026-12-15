@@ -4,6 +4,11 @@
  */
 
 import { error } from '@sveltejs/kit';
+import {
+	editedWorksheetVersionId,
+	requestedWorksheetVersionId,
+	resolveEditedWorksheetVersion
+} from '#lib/server/worksheets/worksheet-version.ts';
 import type { RequestHandler } from './$types';
 import { fetchResourceTagNames, syncResourceTags } from '#lib/server/resource-tags.ts';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
@@ -21,7 +26,7 @@ const logger = createServerLogger('api/worksheets/[id]/duplicate/+server');
  * Duplicate an existing worksheet
  * Teachers and admins only
  */
-export const POST: RequestHandler = async ({ locals, params }) => {
+export const POST: RequestHandler = async ({ locals, params, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
 	// Validate URL parameter
@@ -50,18 +55,26 @@ export const POST: RequestHandler = async ({ locals, params }) => {
 		}
 	}
 
+	// La version recopiée : celle que montre l'éditeur (`?version=`), sinon la dernière (ADR 0050, A9)
+	const sourceVersion = await resolveEditedWorksheetVersion(
+		locals.supabase,
+		worksheetId,
+		requestedWorksheetVersionId(url)
+	);
+	const sourceVersionId = sourceVersion.id;
+
 	// Lire TOUT le contenu avant d'écrire quoi que ce soit : une lecture qui
 	// échoue s'arrête ici, sans copie à nettoyer.
 	const { data: sections, error: sectionsError } = await locals.supabase
 		.from('worksheet_sections')
 		.select('*')
-		.eq('worksheet_id', worksheetId)
+		.eq('worksheet_version_id', sourceVersionId)
 		.order('position');
 
 	const { data: exercises, error: exercisesError } = await locals.supabase
 		.from('worksheet_exercises')
 		.select('*')
-		.eq('worksheet_id', worksheetId)
+		.eq('worksheet_version_id', sourceVersionId)
 		.order('position');
 
 	// Une section ou un exercice illisible sortirait de la copie sans le dire.
@@ -94,7 +107,8 @@ export const POST: RequestHandler = async ({ locals, params }) => {
 			// Le style suit la copie (le trigger laisse l'admin prendre le style du prof)
 			style_id: original.style_id,
 			estimated_duration_minutes: original.estimated_duration_minutes,
-			total_points: original.total_points,
+			// Le total de la version recopiée : la base le passe à la v1 de la copie (ADR 0050)
+			total_points: sourceVersion.total_points,
 			grades: original.grades,
 			// Catégorie et titre libre (ADR 0041) ; les notions sont recopiées plus bas
 			category: original.category,
@@ -133,13 +147,23 @@ export const POST: RequestHandler = async ({ locals, params }) => {
 		throw error(500, 'Impossible de dupliquer la fiche : la copie incomplète a été annulée');
 	}
 
-	// Sections, une à une pour connaître l'id de chaque section copiée
+	// La copie est une fiche neuve : sa v1, posée par la base à sa création (ADR 0050)
+	const copyVersionId =
+		(await editedWorksheetVersionId(locals.supabase, copyId)) ??
+		(await abortCopy('version', 'version de la copie illisible'));
+
+	// Sections, une à une pour connaître l'id de chaque section copiée. Fiche neuve : chaque
+	// section et chaque ligne prend son propre id pour référence fixe.
 	const sectionMapping: Record<string, string> = {};
 	for (const section of sections ?? []) {
+		const newSectionId = crypto.randomUUID();
 		const { data: newSection, error: newSectionError } = await locals.supabase
 			.from('worksheet_sections')
 			.insert({
+				id: newSectionId,
+				line_id: newSectionId,
 				worksheet_id: duplicate.id,
+				worksheet_version_id: copyVersionId,
 				title: section.title,
 				instructions: section.instructions,
 				translations: section.translations,
@@ -158,24 +182,30 @@ export const POST: RequestHandler = async ({ locals, params }) => {
 
 	// Exercices, en une insertion ; chaque ligne doit revenir
 	if (exercises && exercises.length > 0) {
-		const exerciseInserts = exercises.map((ex) => ({
-			worksheet_id: duplicate.id,
-			exercise_id: ex.exercise_id,
-			// La copie garde la version de chaque exercice (ADR 0044) : même contenu que l'original
-			exercise_version_id: ex.exercise_version_id,
-			section_id: ex.section_id ? (sectionMapping[ex.section_id] ?? null) : null,
-			position: ex.position,
-			points: ex.points,
-			variant_mode: ex.variant_mode,
-			variant_config: ex.variant_config,
-			variation_index: ex.variation_index,
-			custom_instructions: ex.custom_instructions,
-			translations: ex.translations,
-			is_essential: ex.is_essential,
-			correction_visible: ex.correction_visible,
-			// Les cadres de réponse réglés par le prof suivent la copie (ADR 0030, lot 4)
-			answer_frame_lines: ex.answer_frame_lines
-		}));
+		const exerciseInserts = exercises.map((ex) => {
+			const newLineId = crypto.randomUUID();
+			return {
+				id: newLineId,
+				line_id: newLineId,
+				worksheet_id: duplicate.id,
+				worksheet_version_id: copyVersionId,
+				exercise_id: ex.exercise_id,
+				// La copie garde la version de chaque exercice (ADR 0044) : même contenu que l'original
+				exercise_version_id: ex.exercise_version_id,
+				section_id: ex.section_id ? (sectionMapping[ex.section_id] ?? null) : null,
+				position: ex.position,
+				points: ex.points,
+				variant_mode: ex.variant_mode,
+				variant_config: ex.variant_config,
+				variation_index: ex.variation_index,
+				custom_instructions: ex.custom_instructions,
+				translations: ex.translations,
+				is_essential: ex.is_essential,
+				correction_visible: ex.correction_visible,
+				// Les cadres de réponse réglés par le prof suivent la copie (ADR 0030, lot 4)
+				answer_frame_lines: ex.answer_frame_lines
+			};
+		});
 
 		const { data: insertedExercises, error: insertExercisesError } = await locals.supabase
 			.from('worksheet_exercises')

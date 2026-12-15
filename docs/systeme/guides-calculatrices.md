@@ -3,11 +3,12 @@ couvre:
   - 'src/lib/calculatrices/**'
   - 'src/lib/components/calculatrices/**'
   - 'src/routes/(public)/calculatrices/**'
+verifie: 2026-12-08
 ---
 
 # Guides calculatrices
 
-> Vérifié contre le code le 2026-10-12. Le chantier (décisions, sources, simulateur) est dans
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Le chantier (décisions, sources, simulateur) est dans
 > [guides-calculatrices-progress.md](../wip/guides-calculatrices-progress.md) — cette doc ne le
 > recopie pas.
 
@@ -43,18 +44,17 @@ bouton « Télécharger la fiche PDF »).
 - ⚠️ **Une séquence non relue sur la vraie machine (`verifiedOnDevice: false`) est invisible en
   production**, visible en local (`dev`). Un modèle sans séquence visible est « Bientôt ». Les
   `load` sont des `+page.server.ts` et aucun fichier client n'importe `models/` : le texte non
-  relu n'est même pas dans le JavaScript du navigateur (mesuré sur un `pnpm build` le 2026-10-12 ;
-  test `page-data.test.ts`).
+  relu n'est même pas dans le JavaScript du navigateur (test `page-data.test.ts`).
   `checkedInSimulator` dit qu'elle a été rejouée au simulateur officiel : utile, mais ne remplace
   pas la relecture sur machine (libellés imprimés des touches).
 - **Tâche sans fonction dédiée** : jamais omise, `noDedicatedFunction` + le contournement.
   **Fonction récente** : `sinceVersion` (« à partir de la version 26 »).
-- **Niveaux sans guide** : CP-CE2 (le programme du cycle 2 exclut la calculatrice), CM (reporté),
+- **Niveaux sans guide** : CP-CE2 (le programme du cycle 2 exclut la calculatrice), CM (pas de calculatrice personnelle, guide pas encore écrit),
   Tle générale (pas de maths) — l'adresse affiche la raison au lieu d'une page vide.
 
 - **Fiche PDF** : tout texte y est écrit en chaîne Typst `#"…"`, affichée telle quelle (ni liste,
-  ni titre, ni guillemets typographiques). Compilée avec typst.ts 0.6.1-rc5 pour les 12 guides
-  NumWorks le 2026-10-12.
+  ni titre, ni guillemets typographiques ; test `typst.test.ts`). Compilée avec typst.ts 0.6.1-rc5
+  (`package.json`).
 
 - ⚠️ **Sitemap** : `/calculatrices/**` est exclu (`src/lib/seo/sitemap-pages.ts`) tant que rien
   n'est relu, pour ne pas montrer à Google des pages « Bientôt ». La PR qui publie les premières

@@ -1,0 +1,34 @@
+{
+	"migration": "supabase/migrations/20261213203029_questions_tspe_series_logarithme_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "4b5a3d83-e1fc-4d11-a0ba-4455b31c8a87",
+			"title": "Cours : croissances comparées du logarithme et des puissances (carte)",
+			"fichier": "N1-cours-carte-croissances-comparees-ln.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-443"]
+		},
+		{
+			"id": "9fb99c64-9114-4e51-8ef0-594ae39edb8e",
+			"title": "Cours : limite par croissances comparées avec ln",
+			"fichier": "N2-cours-limite-croissances-comparees-ln.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-443"]
+		},
+		{
+			"id": "d4d4ddcc-3ce4-4f10-9f93-dff823c7c9cb",
+			"title": "Méthode : limite avec ln, quel outil ?",
+			"fichier": "N3-methode-limite-avec-ln-quel-outil.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-443"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

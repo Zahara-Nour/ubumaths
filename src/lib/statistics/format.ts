@@ -116,10 +116,11 @@ export function formatFraction(value: Fraction): string {
 }
 
 /**
- * Une valeur exacte en fraction, suivie de son décimal : `7/2 = 3,5` s'il tombe
- * juste, `35/12 ≈ 2,92` sinon ; un entier seul.
+ * Une valeur exacte en fraction, suivie de son décimal : `= 7/2 = 3,5` s'il tombe
+ * juste, `= 35/12 ≈ 2,92` sinon ; un entier seul. Aussi les probabilités d'une loi
+ * donnée par un tableau (K12c du chantier calculatrice), écrites comme E(X).
  */
-function exactWithDecimal(value: Fraction, locale: StatLocale): string {
+export function exactWithDecimal(value: Fraction, locale: StatLocale): string {
 	const exact = formatFraction(value);
 	if (value.den === 1n) return `= ${exact}`;
 	return `= ${exact} ${formatLawApproxValue(value.toNumber(), locale)}`;

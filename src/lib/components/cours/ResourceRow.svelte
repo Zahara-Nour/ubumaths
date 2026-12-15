@@ -13,7 +13,7 @@
 -->
 <script lang="ts">
 	import { cn } from '#lib/utils.ts';
-	import { Download, ExternalLink } from '@lucide/svelte';
+	import { CircleCheck, Download, ExternalLink } from '@lucide/svelte';
 	import type { ResourceKind } from './plan-groups';
 
 	// Types
@@ -28,6 +28,8 @@
 		newTab?: boolean;
 		/** Téléchargement direct ; absent = pas de bouton. */
 		downloadHref?: string | null;
+		/** Exercice Blocs réussi : mention « Réussi » à droite. */
+		done?: boolean;
 	}
 
 	// Constantes
@@ -53,6 +55,10 @@
 		exercise: {
 			label: 'EXO',
 			classes: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300'
+		},
+		blocks: {
+			label: 'BLOCS',
+			classes: 'bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300'
 		}
 	};
 
@@ -62,7 +68,8 @@
 		kind,
 		href,
 		newTab = false,
-		downloadHref = null
+		downloadHref = null,
+		done = false
 	}: Props = $props();
 
 	const badge = $derived(BADGES[kind]);
@@ -88,6 +95,14 @@
 			<span class="sr-only">(nouvel onglet)</span>
 		{/if}
 	</span>
+	{#if done}
+		<span
+			class="flex shrink-0 items-center gap-1 text-xs font-medium text-green-700 dark:text-green-400"
+		>
+			<CircleCheck class="h-4 w-4" aria-hidden="true" />
+			Réussi
+		</span>
+	{/if}
 	{#if newTab && kind === 'drive'}
 		<ExternalLink class="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
 	{/if}

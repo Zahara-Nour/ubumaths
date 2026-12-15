@@ -1,0 +1,140 @@
+{
+	"id": "6e26f757-e44a-468b-945f-b0a31c4a8d6f",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Angles > mesure en degrés",
+		"point": "6-169"
+	},
+	"title": "Méthode : quelle graduation du rapporteur lire",
+	"description": "Choix de la démarche : estimer aigu ou obtus pour choisir entre n et 180 − n (nombres tirés ; pièges : l'autre nombre, 180, impossible)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On mesure un angle **{{if:k==0|aigu|obtus}}** au rapporteur. Le second côté passe sur la graduation où on lit ${{n}}$ sur une échelle et ${{eval:180-n}}$ sur l'autre. Quelle est la mesure de l'angle ?\n\n```choix\n- ${{if:k==0|{{n}}|{{eval:180-n}}}}^\\circ$\n- ${{if:k==0|{{eval:180-n}}|{{n}}}}^\\circ$\n- $180^\\circ$\n- On ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..1"
+				},
+				{
+					"name": "n",
+					"expression": "20..70"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un angle {{if:k==0|aigu mesure moins|obtus mesure plus}} de $90^\\circ$ : des deux nombres lus, c'est le {{if:k==0|plus petit|plus grand}}.",
+					"L'angle mesure $\\textcolor{{{color:primary.0}}}{{{if:k==0|{{n}}|{{eval:180-n}}}}^\\circ}$. L'autre nombre se lit sur la graduation qui ne part pas du $0$ placé sur le premier côté."
+				]
+			},
+			"hint": "Un angle {{if:k==0|aigu|obtus}} est-il plus petit ou plus grand qu'un angle droit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "la graduation qui va avec la nature",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"n": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : l'autre nombre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"n": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 180",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"n": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"n": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "aigu : le plus petit nombre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"n": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : l'autre nombre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"n": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 180",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"n": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {
+				"k": "0",
+				"n": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

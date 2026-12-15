@@ -1,0 +1,140 @@
+{
+	"id": "b13ea56f-fed7-42a6-a222-a17cd8ba740f",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-409"
+	},
+	"title": "Problème : distance le long d'un méridien",
+	"description": "Terre de rayon 6 400 km : distance entre deux latitudes d'un même méridien (degrés → radians, ℓ = Rθ) ; écart de latitude pour une distance donnée.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On assimile la Terre à une boule de rayon $R=6\\,400~\\unit{km}$. Deux points d'un même méridien sont sur un cercle de centre le centre de la Terre et de rayon $R$ ; l'écart de leurs latitudes est l'angle au centre qui les sépare.\n\nLa ville $A$ est à la latitude ${{a}}^\\circ$ Nord, la ville $B$, sur le même méridien, à ${{b}}^\\circ$ Nord. Quelle distance les sépare le long du méridien ? Arrondis au kilomètre.\n\n$?~\\unit{km}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "43..50"
+				},
+				{
+					"name": "b",
+					"expression": "30..38"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:6400*(a-b)*\\pi/180;a0}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:6400*(a-b)}}",
+							"message": "La formule $\\ell=R\\times\\theta$ demande un angle en radians : convertis les degrés.",
+							"label": "Angle en degrés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'angle au centre mesure ${{a}}-{{b}}={{eval:a-b}}^\\circ$, soit $\\dfrac{ {{eval:a-b}}\\pi}{180}$ rad.",
+					"$\\ell=R\\times\\theta=6\\,400\\times\\dfrac{ {{eval:a-b}}\\pi}{180}\\approx\\mathbf{ {{eval:6400*(a-b)*\\pi/180;a0}} }~\\unit{km}$."
+				]
+			},
+			"hint": "Quel est l'angle au centre, en degrés, puis en radians ?"
+		},
+		{
+			"statement": "On assimile la Terre à une boule de rayon $R=6\\,400~\\unit{km}$. Deux points d'un même méridien sont sur un cercle de centre le centre de la Terre et de rayon $R$ ; l'écart de leurs latitudes est l'angle au centre qui les sépare.\n\nUn avion vole vers le Nord le long d'un méridien et parcourt ${{d}}~\\unit{km}$. De combien de degrés sa latitude augmente-t-elle ? Arrondis au dixième.\n\n$?~^\\circ$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "500|800|1200|1500|2000"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d*180/(6400*\\pi);a1}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d/6400;a1}}",
+							"message": "C'est l'angle en radians : convertis-le en degrés.",
+							"label": "Angle en radians"
+						},
+						{
+							"answer": "{{eval:d*6400*180/\\pi;a1}}",
+							"message": "Tu as multiplié au lieu de diviser : l'angle est $\\theta=\\dfrac{\\ell}{R}$ en radians.",
+							"label": "Multiplié par R"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ell=R\\times\\theta$ donne $\\theta=\\dfrac{ {{d}} }{6\\,400}$ rad.",
+					"En degrés : $\\dfrac{ {{d}} }{6\\,400}\\times\\dfrac{180}{\\pi}\\approx\\mathbf{ {{eval:d*180/(6400*\\pi);a1}} }^\\circ$."
+				]
+			},
+			"hint": "Trouve d'abord l'angle au centre en radians."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a 48, b 33",
+			"variationIndex": 0,
+			"variables": {
+				"a": "48",
+				"b": "33"
+			},
+			"answers": ["1676"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle en degrés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "48",
+				"b": "33"
+			},
+			"answers": ["96000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule $\\ell=R\\times\\theta$ demande un angle en radians : convertis les degrés."
+			}
+		},
+		{
+			"description": "d 1200",
+			"variationIndex": 1,
+			"variables": {
+				"d": "1200"
+			},
+			"answers": ["10.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle en radians",
+			"variationIndex": 1,
+			"variables": {
+				"d": "1200"
+			},
+			"answers": ["0.2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -181,11 +181,17 @@ const ADMIN_WRITE_API_PREFIXES = [
 	'/api/bug-reports/config'
 ] as const;
 
-/** Liste publique des modèles (anonyme, lue par tous) : jamais d'élévation à vérifier */
-const PUBLIC_TEMPLATES_LIST_PATH = '/api/questions/templates/all';
+/**
+ * Listes publiques des modèles (anonymes, lues par tous : tous les publiés, ceux
+ * d'une série) : jamais d'élévation à vérifier
+ */
+const PUBLIC_TEMPLATES_LIST_PATHS: ReadonlySet<string> = new Set([
+	'/api/questions/templates/all',
+	'/api/questions/templates/series'
+]);
 
 function isAdminWriteApiPath(pathname: string): boolean {
-	if (pathname === PUBLIC_TEMPLATES_LIST_PATH) return false;
+	if (PUBLIC_TEMPLATES_LIST_PATHS.has(pathname)) return false;
 	return ADMIN_WRITE_API_PREFIXES.some(
 		(prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
 	);

@@ -1,0 +1,43 @@
+{
+	"id": "b7d181d7-3526-4819-90ae-8359240c520e",
+	"rangement": {
+		"noeud": "Fonctions > Convexité > dérivée seconde",
+		"point": "TSPE-409"
+	},
+	"title": "Cours : la dérivée seconde",
+	"description": "Carte de cours : dérivée seconde f″ = (f′)′, exemples x³, e^(kx), ax² + bx + c",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la dérivée seconde $f''$ d'une fonction $f$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $f'$ est elle-même dérivable sur $I$, sa dérivée est la **dérivée seconde** de $f$, notée $f''$ : $f''=(f')'$. On dit que $f$ est **deux fois dérivable** sur $I$.",
+					"On dérive donc deux fois de suite : $f(x)=x^{3}$, $f'(x)=3x^{2}$, $f''(x)=6x$ ; $f(x)=e^{kx}$, $f'(x)=k\\,e^{kx}$, $f''(x)=k^{2}e^{kx}$ ; $f(x)=ax^{2}+bx+c$, $f''(x)=2a$."
+				]
+			},
+			"hint": "C'est la dérivée d'une dérivée."
+		},
+		{
+			"statement": "Donne $f''$ pour $f(x)=x^{3}$ et pour $f(x)=e^{kx}$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $f'$ est elle-même dérivable sur $I$, sa dérivée est la **dérivée seconde** de $f$, notée $f''$ : $f''=(f')'$. On dit que $f$ est **deux fois dérivable** sur $I$.",
+					"On dérive donc deux fois de suite : $f(x)=x^{3}$, $f'(x)=3x^{2}$, $f''(x)=6x$ ; $f(x)=e^{kx}$, $f'(x)=k\\,e^{kx}$, $f''(x)=k^{2}e^{kx}$ ; $f(x)=ax^{2}+bx+c$, $f''(x)=2a$."
+				]
+			},
+			"hint": "Dérive une première fois, puis une seconde."
+		}
+	],
+	"testSpecs": []
+}

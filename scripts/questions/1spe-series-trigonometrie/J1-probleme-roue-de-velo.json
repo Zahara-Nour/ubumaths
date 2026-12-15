@@ -1,0 +1,219 @@
+{
+	"id": "eb4f8168-8a02-4df0-9cc2-b97a1affd4ad",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-408"
+	},
+	"title": "Problème : la roue de vélo",
+	"description": "Roue de rayon r : distance en n tours (m), distance pour un angle en radians (ℓ = rθ), nombre de tours pour une distance.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une roue de vélo a un rayon de ${{r}}~\\unit{cm}$ et roule sans glisser.\n\nQuelle distance parcourt le vélo quand la roue fait ${{n}}$ tours ? Arrondis au centième de mètre.\n\n$?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "30..35"
+				},
+				{
+					"name": "n",
+					"expression": "10|20|50|100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*\\pi*r*n/100;a2}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:\\pi*r*n/100;a2}}",
+							"message": "Le rayon n'est pas le diamètre : la longueur d'un tour est $2 \\pi r$.",
+							"label": "Rayon pris pour le diamètre"
+						},
+						{
+							"answer": "{{eval:2*\\pi*r*n;a2}}",
+							"message": "La réponse est demandée en mètres : divise les centimètres par $100$.",
+							"label": "Centimètres"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un tour de roue fait avancer le vélo de la longueur du cercle : $2\\pi\\times{{r}}={{eval:2*r}}\\pi~\\unit{cm}$.",
+					"En ${{n}}$ tours : ${{n}}\\times{{eval:2*r}}\\pi={{eval:2*r*n}}\\pi~\\unit{cm}\\approx\\mathbf{ {{eval:2*\\pi*r*n/100;a2}} }~\\unit{m}$."
+				]
+			},
+			"hint": "Quelle distance le vélo parcourt-il en un seul tour de roue ?"
+		},
+		{
+			"statement": "Une roue de vélo a un rayon de ${{r}}~\\unit{cm}$ et roule sans glisser.\n\nLa roue tourne d'un angle de ${{t}}$ radians. Quelle distance parcourt le vélo ?\n\n$?~\\unit{cm}$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "30..35"
+				},
+				{
+					"name": "t",
+					"expression": "1.5|2|2.5|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*t*\\pi;a2}}",
+							"message": "L'angle est en radians : la longueur de l'arc est $r\\times\\theta$, sans $\\pi$ de plus.",
+							"label": "π en trop"
+						},
+						{
+							"answer": "{{eval:r*t*\\pi/180;a2}}",
+							"message": "L'angle est déjà en radians : pas de conversion.",
+							"label": "Angle pris en degrés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance parcourue est la longueur de l'arc intercepté par l'angle de ${{t}}$ rad sur un cercle de rayon ${{r}}~\\unit{cm}$ :",
+					"$\\ell=r\\times\\theta={{r}}\\times{{t}}=\\mathbf{ {{eval:r*t}} }~\\unit{cm}$."
+				]
+			},
+			"hint": "Longueur d'un arc : quelle formule, avec un angle en radians ?"
+		},
+		{
+			"statement": "Une roue de vélo a un rayon de ${{r}}~\\unit{cm}$ et roule sans glisser.\n\nLe vélo a parcouru ${{d}}~\\unit{m}$. Combien de tours complets la roue a-t-elle faits ?\n\n$?$ tours",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "30..35"
+				},
+				{
+					"name": "d",
+					"expression": "100|200|500"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(100*d/(2*\\pi*r))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(100*d/(\\pi*r))}}",
+							"message": "Un tour fait $2 \\pi r$, pas $\\pi r$.",
+							"label": "Un tour = πr"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un tour fait $2\\pi\\times{{r}}\\approx{{eval:2*\\pi*r;a2}}~\\unit{cm}$, et ${{d}}~\\unit{m}={{eval:100*d}}~\\unit{cm}$.",
+					"$\\dfrac{ {{eval:100*d}} }{2\\pi\\times{{r}}}\\approx{{eval:100*d/(2*\\pi*r);a2}}$ : la roue a fait $\\mathbf{ {{eval:floor(100*d/(2*\\pi*r))}} }$ tours complets."
+				]
+			},
+			"hint": "Combien de centimètres fait un tour ? Combien de fois cette longueur tient-elle dans la distance ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "r 32, n 50",
+			"variationIndex": 0,
+			"variables": {
+				"r": "32",
+				"n": "50"
+			},
+			"answers": ["100.53"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rayon pris pour le diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "32",
+				"n": "50"
+			},
+			"answers": ["50.27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rayon n'est pas le diamètre : la longueur d'un tour est $2 \\pi r$."
+			}
+		},
+		{
+			"description": "Centimètres",
+			"variationIndex": 0,
+			"variables": {
+				"r": "32",
+				"n": "50"
+			},
+			"answers": ["10053.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réponse est demandée en mètres : divise les centimètres par $100$."
+			}
+		},
+		{
+			"description": "r 34, t 2.5",
+			"variationIndex": 1,
+			"variables": {
+				"r": "34",
+				"t": "2.5"
+			},
+			"answers": ["85"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "π en trop",
+			"variationIndex": 1,
+			"variables": {
+				"r": "34",
+				"t": "2.5"
+			},
+			"answers": ["267.04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'angle est en radians : la longueur de l'arc est $r\\times\\theta$, sans $\\pi$ de plus."
+			}
+		},
+		{
+			"description": "r 30, d 200",
+			"variationIndex": 2,
+			"variables": {
+				"r": "30",
+				"d": "200"
+			},
+			"answers": ["106"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour = πr",
+			"variationIndex": 2,
+			"variables": {
+				"r": "30",
+				"d": "200"
+			},
+			"answers": ["212"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tour fait $2 \\pi r$, pas $\\pi r$."
+			}
+		}
+	]
+}

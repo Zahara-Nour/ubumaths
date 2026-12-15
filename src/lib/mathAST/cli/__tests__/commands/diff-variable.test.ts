@@ -91,6 +91,11 @@ describe('splitVariableArgument', () => {
 		// Point-virgule dans des parenthèses ou des crochets : pas un séparateur
 		['f(x ; y)', { expression: 'f(x ; y)', variable: null }],
 		['[a ; b]', { expression: '[a ; b]', variable: null }],
+		// Intervalle à la française, crochet laissé « ouvert » (PR C10b-3) : le
+		// bouton « Variations » d'une fonction sur [0 ; +∞[ posait cette ligne
+		['x^2 dans [0 ; +∞[ ; x', { expression: 'x^2 dans [0 ; +∞[', variable: 'x' }],
+		['x^2 dans ]0 ; 1] ; t', { expression: 'x^2 dans ]0 ; 1]', variable: 't' }],
+		['x^2 dans ]-∞ ; 2[', { expression: 'x^2 dans ]-∞ ; 2[', variable: null }],
 		// Après le point-virgule, autre chose qu'un nom : pas un séparateur
 		['x^2 ; 2', { expression: 'x^2 ; 2', variable: null }],
 		// La virgule n'est PLUS un séparateur (décimale en français)

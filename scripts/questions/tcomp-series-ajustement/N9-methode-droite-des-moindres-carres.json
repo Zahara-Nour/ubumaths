@@ -1,0 +1,92 @@
+{
+	"id": "726c15b3-f736-4e10-87d8-abbf840266a5",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "TCOMP-327"
+	},
+	"title": "Méthode : trouver la droite des moindres carrés (étapes)",
+	"description": "Ranger les étapes : moyennes, a par la formule (ou lu à la calculatrice), b = ȳ − a x̄ (G sur la droite), équation",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut l'équation $y=ax+b$ de la droite des moindres carrés d'une série, **par le calcul**. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Calculer les moyennes $\\overline{x}$ et $\\overline{y}$.\n- Calculer $a$ par la formule, avec les écarts $x_i-\\overline{x}$ et $y_i-\\overline{y}$.\n- Calculer $b=\\overline{y}-a\\overline{x}$.\n- Écrire l'équation $y=ax+b$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$\\overline{x}$ et $\\overline{y}$ d'abord (la formule de $a$ les utilise), puis $a$, puis $b=\\overline{y}-a\\overline{x}$."
+				]
+			},
+			"hint": "On commence toujours par le point moyen $G\\left(\\overline{x}\\,;\\overline{y}\\right)$."
+		},
+		{
+			"statement": "La calculatrice a donné le coefficient $a$ de la droite des moindres carrés $y=ax+b$, mais pas $b$. Remets les étapes dans l'ordre pour trouver $b$.\n\n```ranger\nsigne: aucun\n- Calculer les moyennes $\\overline{x}$ et $\\overline{y}$.\n- Écrire que $G\\left(\\overline{x}\\,;\\overline{y}\\right)$ est sur la droite : $\\overline{y}=a\\overline{x}+b$.\n- En déduire $b=\\overline{y}-a\\overline{x}$.\n- Écrire l'équation $y=ax+b$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["La droite passe par $G$ : $\\overline{y}=a\\overline{x}+b$ donne $b$."]
+			},
+			"hint": "On commence toujours par le point moyen $G\\left(\\overline{x}\\,;\\overline{y}\\right)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

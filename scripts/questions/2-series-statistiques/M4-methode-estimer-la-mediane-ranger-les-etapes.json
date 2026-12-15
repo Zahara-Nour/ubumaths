@@ -1,0 +1,99 @@
+{
+	"id": "1e52357e-bb6c-42f3-a200-cbb7d9e8e9e8",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "2-482"
+	},
+	"title": "Méthode : estimer la médiane d'une série en classes, ranger les étapes",
+	"description": "Ranger : effectif total et moitié, effectifs cumulés, classe médiane, part à parcourir, borne inférieure + part × amplitude (cas général, puis un tableau de 50 appels)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut estimer la médiane d'une série regroupée en classes, en supposant les valeurs réparties uniformément dans chaque classe. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Calculer l'effectif total $N$, puis sa moitié $\\dfrac{N}{2}$.\n- Calculer les effectifs cumulés croissants.\n- Repérer la classe médiane : la première où l'effectif cumulé atteint $\\dfrac{N}{2}$.\n- Calculer la part de la classe médiane à parcourir : le nombre de valeurs qui manquent pour atteindre $\\dfrac{N}{2}$, divisé par l'effectif de la classe.\n- Ajouter à la borne inférieure de la classe cette part multipliée par l'amplitude.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"D'abord toute la série : l'$\\textcolor{{{color:primary.0}}}{\\text{effectif total}}$ et les effectifs cumulés, qui désignent la classe médiane.",
+					"Puis le calcul dans cette seule classe : la $\\textcolor{{{color:primary.0}}}{\\text{part à parcourir}}$, multipliée par l'amplitude, ajoutée à la borne inférieure."
+				]
+			},
+			"hint": "Commence par ce qui concerne toute la série, et finis par le calcul dans une seule classe."
+		},
+		{
+			"statement": "On a relevé la durée, en minutes, de $50$ appels :\n\n| Durée (min) | Effectif |\n|---|---|\n| $[0\\,;10[$ | $6$ |\n| $[10\\,;20[$ | $14$ |\n| $[20\\,;30[$ | $20$ |\n| $[30\\,;40[$ | $10$ |\n\nOn veut estimer la médiane, en supposant les durées réparties uniformément dans chaque classe. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- $N=50$, donc $\\dfrac{N}{2}=25$.\n- Effectifs cumulés croissants : $6$ ; $20$ ; $40$ ; $50$.\n- La classe médiane est $[20\\,;30[$ : l'effectif cumulé y passe de $20$ à $40$.\n- Il manque $25-20=5$ valeurs sur les $20$ de la classe : on parcourt $\\dfrac{5}{20}=\\dfrac{1}{4}$ de la classe.\n- Médiane $\\approx 20+\\dfrac{1}{4}\\times 10=22{,}5$ min.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$\\dfrac{N}{2}=25$, puis les effectifs cumulés : la $25^{\\text{e}}$ valeur est dans la classe $\\textcolor{{{color:primary.0}}}{\\text{[20 ; 30[}}$.",
+					"On y parcourt $\\dfrac{1}{4}$ de l'amplitude $10$ : médiane $\\approx\\textcolor{{{color:primary.0}}}{22{,}5}$ min."
+				]
+			},
+			"hint": "Commence par ce qui concerne toute la série, et finis par le calcul dans une seule classe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

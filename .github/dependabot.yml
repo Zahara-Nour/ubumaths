@@ -21,8 +21,16 @@ updates:
       - dependency-name: '@myriaddreamin/typst.ts'
       - dependency-name: '@myriaddreamin/typst-ts-web-compiler'
     groups:
-      # One PR for all non-major bumps (patch + minor).
-      minor-and-patch:
+      # Patch et mineures, en deux PR : dépendances de l'appli et outils de dev.
+      # Une PR unique de 59 montées restait rouge pour une seule (#3591,
+      # chantier `failles-auto`) et bloquait les 58 autres.
+      appli-minor-and-patch:
+        dependency-type: production
+        update-types:
+          - minor
+          - patch
+      dev-minor-and-patch:
+        dependency-type: development
         update-types:
           - minor
           - patch

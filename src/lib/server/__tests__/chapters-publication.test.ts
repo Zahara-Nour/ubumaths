@@ -16,28 +16,37 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { createMockSupabase, mockSuccess, mockError } from '#tests/helpers/index.ts';
 
+// Publier un exercice Blocs l'ouvre à la classe : l'ouverture est testée en intégration
+// (tests/integration/chapitre-exercices-blocs.test.ts) ; ici, seulement l'ordre des gestes.
+const openChapterBlocklyRow = vi.fn();
+vi.mock('../chapter-blockly.ts', () => ({ openChapterBlocklyRow }));
+
 const CHAPITRE = '99999999-9999-4999-8999-999999999999';
 const ELEMENT = '11111111-1111-4111-8111-111111111111';
 const PROF = '22222222-2222-4222-8222-222222222222';
 const CLASSE = '33333333-3333-4333-8333-333333333333';
 const FICHE = '44444444-4444-4444-8444-444444444444';
+const VERSION_PRETE = '55555555-5555-4555-8555-555555555555';
+const PRINCIPALE = '66666666-6666-4666-8666-666666666666';
 
 beforeEach(() => {
 	vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 
 describe('setContentPublication — les quatre types de contenu', () => {
+	// Publier un exercice l'ouvre d'abord à la classe (mon-travail PR 8) : le test d'intégration
+	// `mon-travail-exercices` le couvre ; ici, le dépublier vise la bonne table.
 	it.each([
-		['document', 'chapter_documents'],
-		['exercise', 'chapter_exercises'],
-		['checklist', 'chapter_checklist_items']
-	])('%s vise la table %s', async (type, table) => {
+		['document', 'chapter_documents', true],
+		['exercise', 'chapter_exercises', false],
+		['checklist', 'chapter_checklist_items', true]
+	])('%s vise la table %s', async (type, table, published) => {
 		const { setContentPublication } = await import('../chapters-publication');
 		const supabase = createMockSupabase();
 		mockSuccess(supabase, { id: ELEMENT, chapter_id: CHAPITRE }, 'single');
 
 		const { error } = await setContentPublication(
-			{ contentType: type as never, itemId: ELEMENT, published: true, teacherId: PROF },
+			{ contentType: type as never, itemId: ELEMENT, published, teacherId: PROF },
 			supabase as never
 		);
 
@@ -141,6 +150,8 @@ describe('publier une fiche la distribue', () => {
 		const supabase = createMockSupabase();
 		lienDeFiche(supabase);
 		mockSuccess(supabase, [], 'then'); // aucune affectation existante
+		mockSuccess(supabase, { id: VERSION_PRETE }, 'maybeSingle'); // dernière version prête
+		mockSuccess(supabase, { id: PRINCIPALE }, 'maybeSingle'); // déclinaison principale
 		mockSuccess(supabase, { id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' }, 'single'); // brouillon créé
 		mockSuccess(supabase, null, 'then'); // lien vers la classe
 		mockSuccess(supabase, null, 'then'); // activation
@@ -162,6 +173,8 @@ describe('publier une fiche la distribue', () => {
 			.map((c) => c[0] as Record<string, unknown>)
 			.find((row) => 'worksheet_id' in row);
 		expect(affectation?.status).toBe('draft');
+		expect(affectation?.worksheet_version_id).toBe(VERSION_PRETE);
+		expect(affectation?.worksheet_track_id).toBe(PRINCIPALE);
 		expect(affectation?.created_by).toBe(PROF);
 		expect(supabase._mockChain.update).toHaveBeenCalledWith({ status: 'active' });
 	});
@@ -195,6 +208,8 @@ describe('publier une fiche la distribue', () => {
 		const supabase = createMockSupabase();
 		lienDeFiche(supabase);
 		mockSuccess(supabase, [], 'then');
+		mockSuccess(supabase, { id: VERSION_PRETE }, 'maybeSingle');
+		mockSuccess(supabase, { id: PRINCIPALE }, 'maybeSingle');
 		mockError(supabase, 'insertion refusée', 'single', '23503'); // affectation KO
 
 		const { data, error } = await setContentPublication(
@@ -271,5 +286,58 @@ describe('la définition de « distribuée » — une seule, partagée', () => {
 
 		expect(data?.size).toBe(0);
 		expect(supabase.from).not.toHaveBeenCalled();
+	});
+});
+
+describe('publier un exercice Blocs l’ouvre à la classe (mon-travail PR 5)', () => {
+	beforeEach(() => {
+		openChapterBlocklyRow.mockReset();
+	});
+
+	it('ouvre d’abord, puis publie', async () => {
+		const { setContentPublication } = await import('../chapters-publication');
+		const supabase = createMockSupabase();
+		openChapterBlocklyRow.mockResolvedValue({ error: null });
+		mockSuccess(supabase, { id: ELEMENT, chapter_id: CHAPITRE, published_at: 'x' }, 'single');
+
+		const { error } = await setContentPublication(
+			{ contentType: 'blockly', itemId: ELEMENT, published: true, teacherId: PROF },
+			supabase as never
+		);
+
+		expect(error).toBeNull();
+		expect(openChapterBlocklyRow).toHaveBeenCalledWith(supabase, PROF, ELEMENT);
+		expect(supabase.from).toHaveBeenCalledWith('chapter_blockly_exercises');
+	});
+
+	it('ne publie PAS si l’ouverture échoue, et dit pourquoi', async () => {
+		const { setContentPublication } = await import('../chapters-publication');
+		const supabase = createMockSupabase();
+		openChapterBlocklyRow.mockResolvedValue({
+			error: new Error('Cet exercice est archivé : il ne s’ouvre plus à une classe.')
+		});
+
+		const { data, error } = await setContentPublication(
+			{ contentType: 'blockly', itemId: ELEMENT, published: true, teacherId: PROF },
+			supabase as never
+		);
+
+		expect(data).toBeNull();
+		expect(error?.message).toMatch(/archivé/);
+		expect(supabase.from).not.toHaveBeenCalled();
+	});
+
+	it('dépublier ne touche pas à l’affectation (Q24)', async () => {
+		const { setContentPublication } = await import('../chapters-publication');
+		const supabase = createMockSupabase();
+		mockSuccess(supabase, { id: ELEMENT, chapter_id: CHAPITRE, published_at: null }, 'single');
+
+		const { error } = await setContentPublication(
+			{ contentType: 'blockly', itemId: ELEMENT, published: false, teacherId: PROF },
+			supabase as never
+		);
+
+		expect(error).toBeNull();
+		expect(openChapterBlocklyRow).not.toHaveBeenCalled();
 	});
 });

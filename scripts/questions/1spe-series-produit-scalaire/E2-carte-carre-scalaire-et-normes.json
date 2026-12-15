@@ -1,0 +1,33 @@
+{
+	"id": "11218e79-7d10-45c9-b2bc-cf75f02791f2",
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > angles et longueurs",
+		"point": "1SPE-315"
+	},
+	"title": "Carte : carré d'une somme de vecteurs, produit scalaire et normes",
+	"description": "Carte : ‖u + v‖² et ‖u − v‖² développés ; produit scalaire à partir des normes.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Développer $\\lVert \\vec{u}+\\vec{v}\\rVert^2$ et $\\lVert \\vec{u}-\\vec{v}\\rVert^2$ ? En déduire $\\vec{u}\\cdot\\vec{v}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\lVert \\vec{u}+\\vec{v}\\rVert^2=\\lVert \\vec{u}\\rVert^2+2\\vec{u}\\cdot\\vec{v}+\\lVert \\vec{v}\\rVert^2$.",
+					"$\\lVert \\vec{u}-\\vec{v}\\rVert^2=\\lVert \\vec{u}\\rVert^2-2\\vec{u}\\cdot\\vec{v}+\\lVert \\vec{v}\\rVert^2$.",
+					"Donc $\\vec{u}\\cdot\\vec{v}=\\dfrac{1}{2}\\left(\\lVert \\vec{u}+\\vec{v}\\rVert^2-\\lVert \\vec{u}\\rVert^2-\\lVert \\vec{v}\\rVert^2\\right)=\\dfrac{1}{2}\\left(\\lVert \\vec{u}\\rVert^2+\\lVert \\vec{v}\\rVert^2-\\lVert \\vec{u}-\\vec{v}\\rVert^2\\right)$."
+				]
+			},
+			"hint": "Comme les identités remarquables."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

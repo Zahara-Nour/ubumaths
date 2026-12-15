@@ -1,0 +1,180 @@
+{
+	"id": "1ed32749-82ea-4965-b4aa-39b2db3e4e38",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > nombre dérivé",
+		"point": "1SPE-269"
+	},
+	"title": "Lire une vitesse instantanée sur la courbe des distances",
+	"description": "Courbe distance-temps et tangente tracée : la vitesse instantanée est la pente de la tangente.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un mobile part à l'instant $t=0$. La courbe donne la distance $d(t)$ parcourue, en mètres, au bout de $t$ secondes ; la droite en pointillés est la tangente à la courbe au point $A$ d'abscisse ${{t}}$.\n\n```courbe\nx: 0 ; 8\ny: 0 ; 10\ngrille: 1 ; 1\nf(x) = 1/4*x^2   bleu\ng(x) = ({{t}}/2)*(x-({{t}}))+1/4*({{t}})^2   rouge   pointillé\npoints: A({{t}} ; f({{t}}))\ntaille: moyenne\ndescription: Courbe de la distance parcourue en fonction du temps et sa tangente, en pointillés, au point A.\n```\n\nQuelle est la vitesse instantanée du mobile à l'instant $t={{t}}$ s ?\n\n$v=?~\\unit{m/s}$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2|4|6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t^2/4}}",
+							"message": "C'est la distance parcourue au bout de ${{t}}$ s : la vitesse est la pente de la tangente.",
+							"label": "Distance lue"
+						},
+						{
+							"answer": "{{eval:t/4}}",
+							"message": "C'est la vitesse moyenne entre $0$ et ${{t}}$ s : la vitesse instantanée est la pente de la tangente en $A$.",
+							"label": "Vitesse moyenne"
+						},
+						{
+							"answer": "{{eval:2/t}}",
+							"message": "Le coefficient directeur se calcule « vertical sur horizontal », pas l'inverse.",
+							"label": "Quotient renversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La vitesse instantanée à $t={{t}}$ est $d'({{t}})$ : le coefficient directeur de la tangente en $A$.",
+					"La tangente passe par $A({{t}}\\,;{{eval:t^2/4}})$ et $B({{eval:t+2}}\\,;{{eval:t^2/4+t}})$ : quand $t$ augmente de $2$, la distance augmente de ${{t}}$.",
+					"$v=\\dfrac{ {{t}} }{2}=\\mathbf{ {{eval:t/2}} }~\\unit{m/s}$."
+				]
+			},
+			"hint": "Choisis deux points de la tangente sur le quadrillage."
+		},
+		{
+			"statement": "Un mobile part à l'instant $t=0$. La courbe donne la distance $d(t)$ parcourue, en mètres, au bout de $t$ secondes ; la droite en pointillés est la tangente à la courbe au point $A$ d'abscisse ${{t}}$.\n\n```courbe\nx: 0 ; 6\ny: 0 ; 10\ngrille: 1 ; 1\nf(x) = 1/2*x^2   bleu\ng(x) = ({{t}})*(x-({{t}}))+1/2*({{t}})^2   rouge   pointillé\npoints: A({{t}} ; f({{t}}))\ntaille: moyenne\ndescription: Courbe de la distance parcourue en fonction du temps et sa tangente, en pointillés, au point A.\n```\n\nQuelle est la vitesse instantanée du mobile à l'instant $t={{t}}$ s ?\n\n$v=?~\\unit{m/s}$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2|3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t^2/2}}",
+							"message": "C'est la distance parcourue au bout de ${{t}}$ s : la vitesse est la pente de la tangente.",
+							"label": "Distance lue"
+						},
+						{
+							"answer": "{{eval:t/2}}",
+							"message": "C'est la vitesse moyenne entre $0$ et ${{t}}$ s : la vitesse instantanée est la pente de la tangente en $A$.",
+							"label": "Vitesse moyenne"
+						},
+						{
+							"answer": "{{eval:1/t}}",
+							"message": "Le coefficient directeur se calcule « vertical sur horizontal », pas l'inverse.",
+							"label": "Quotient renversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La vitesse instantanée à $t={{t}}$ est $d'({{t}})$ : le coefficient directeur de la tangente en $A$.",
+					"La tangente passe par $A({{t}}\\,;{{eval:t^2/2}})$ et $B({{eval:t+1}}\\,;{{eval:t^2/2+t}})$ : quand $t$ augmente de $1$, la distance augmente de ${{t}}$.",
+					"$v=\\mathbf{ {{t}} }~\\unit{m/s}$."
+				]
+			},
+			"hint": "Choisis deux points de la tangente sur le quadrillage."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "t = 4 : v = 2",
+			"variationIndex": 0,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance lue",
+			"variationIndex": 0,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance parcourue au bout de $4$ s : la vitesse est la pente de la tangente."
+			}
+		},
+		{
+			"description": "Vitesse moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la vitesse moyenne entre $0$ et $4$ s : la vitesse instantanée est la pente de la tangente en $A$."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"t": "4"
+			},
+			"answers": ["0.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur se calcule « vertical sur horizontal », pas l'inverse."
+			}
+		},
+		{
+			"description": "t = 3 : v = 3",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance lue",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["4.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance parcourue au bout de $3$ s : la vitesse est la pente de la tangente."
+			}
+		},
+		{
+			"description": "Vitesse moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la vitesse moyenne entre $0$ et $3$ s : la vitesse instantanée est la pente de la tangente en $A$."
+			}
+		}
+	]
+}

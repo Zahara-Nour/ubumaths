@@ -1,0 +1,417 @@
+{
+	"id": "86acff60-b130-410f-8876-7b770a646e50",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > changement de variable",
+		"point": "TCOMP-323"
+	},
+	"title": "Problème : ajustement exponentiel en contexte (z = ln y)",
+	"description": "Ajustement exponentiel z = ln y = ax + b : k = eᵇ au dixième, puis estimation k·eᵃˣ à l'unité ; désintégration, médicament, transistors",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On compte les noyaux radioactifs $y$ (en milliers) d'un échantillon au bout de $x$ jours. Le nuage $\\left(x_i\\,;z_i\\right)$, où $z_i=\\ln y_i$, est presque aligné ; la calculatrice donne $z=-{{eval:A/100;d}}x+{{eval:B/10;d}}$.\n\nOn en déduit un ajustement de la forme $y=k\\,\\mathrm{e}^{ -{{eval:A/100;d}}x}$. Donne $k$ arrondi au dixième.\n\n$k\\approx ?$\n\nAvec cette valeur de $k$, estime le nombre de noyaux, en milliers, au bout de ${{x0}}$ jours, arrondi à l'unité.\n\n$?$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "10..20"
+				},
+				{
+					"name": "B",
+					"expression": "45..48"
+				},
+				{
+					"name": "x0",
+					"expression": "10|12|15"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-A/100"
+				},
+				{
+					"name": "k",
+					"expression": "eval:round(exp(B/10),1)"
+				}
+			],
+			"conditions": [
+				"round(k*exp(a*x0),0) != round(a*x0+B/10,0)",
+				"round(k*exp(a*x0),0) != round(exp(a*x0),0)",
+				"round(k*exp(a*x0),0) != round(k*x0*a,0)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k;a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:B/10;d}}",
+							"message": "$b$ est le logarithme de $k$ : $k=\\mathrm{e}^{b}$.",
+							"label": "k = b"
+						},
+						{
+							"answer": "{{eval:round(ln(B/10),1);a1}}",
+							"message": "On revient de $z=\\ln y$ à $y$ par l'exponentielle : $k=\\mathrm{e}^{b}$, pas $\\ln b$.",
+							"label": "k = ln b"
+						},
+						{
+							"answer": "{{eval:round(exp(a),1);a1}}",
+							"message": "$k$ vient de $b$, le terme constant : $k=\\mathrm{e}^{b}$.",
+							"label": "k = e puissance a"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(k*exp(a*x0),0)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(a*x0+B/10,0)}}",
+							"message": "$ax+b$ donne $z=\\ln y$ : il reste à revenir à $y$.",
+							"label": "z au lieu de y"
+						},
+						{
+							"answer": "{{eval:round(exp(a*x0),0)}}",
+							"message": "N'oublie pas le facteur $k$ devant l'exponentielle.",
+							"label": "k oublié"
+						},
+						{
+							"answer": "{{eval:round(k*x0*a,0)}}",
+							"message": "Dans $k\\,\\mathrm{e}^{ax}$, l'exponentielle ne disparaît pas : calcule $\\mathrm{e}^{ax}$.",
+							"label": "Exponentielle oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y=\\mathrm{e}^{z}=\\mathrm{e}^{ {{eval:B/10;d}} }\\times\\mathrm{e}^{-{{eval:A/100;d}}x}$, donc $k=\\mathrm{e}^{ {{eval:B/10;d}} }\\approx\\textcolor{{{color:primary.0}}}{{{eval:k;a1}}}$.",
+					"$y\\approx{{eval:k;a1}}\\times\\mathrm{e}^{-{{eval:A/100;d}}\\times{{x0}}}\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(k*exp(a*x0),0)}} }$ milliers de noyaux."
+				]
+			},
+			"hint": "$z=\\ln y$ donne $y=\\mathrm{e}^{z}=\\mathrm{e}^{ax+b}=\\mathrm{e}^{b}\\,\\mathrm{e}^{ax}$."
+		},
+		{
+			"statement": "Après une injection, on mesure la concentration $y$ d'un médicament dans le sang (en mg/L) au bout de $x$ heures. Le nuage $\\left(x_i\\,;z_i\\right)$, où $z_i=\\ln y_i$, est presque aligné ; la calculatrice donne $z=-{{eval:A/100;d}}x+{{eval:B/10;d}}$.\n\nOn en déduit un ajustement de la forme $y=k\\,\\mathrm{e}^{ -{{eval:A/100;d}}x}$. Donne $k$ arrondi au dixième.\n\n$k\\approx ?$\n\nAvec cette valeur de $k$, estime la concentration, en mg/L, au bout de ${{x0}}$ heures, arrondi à l'unité.\n\n$?$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "15..30"
+				},
+				{
+					"name": "B",
+					"expression": "32..36"
+				},
+				{
+					"name": "x0",
+					"expression": "4|5|6"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-A/100"
+				},
+				{
+					"name": "k",
+					"expression": "eval:round(exp(B/10),1)"
+				}
+			],
+			"conditions": [
+				"round(k*exp(a*x0),0) != round(a*x0+B/10,0)",
+				"round(k*exp(a*x0),0) != round(exp(a*x0),0)",
+				"round(k*exp(a*x0),0) != round(k*x0*a,0)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k;a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:B/10;d}}",
+							"message": "$b$ est le logarithme de $k$ : $k=\\mathrm{e}^{b}$.",
+							"label": "k = b"
+						},
+						{
+							"answer": "{{eval:round(ln(B/10),1);a1}}",
+							"message": "On revient de $z=\\ln y$ à $y$ par l'exponentielle : $k=\\mathrm{e}^{b}$, pas $\\ln b$.",
+							"label": "k = ln b"
+						},
+						{
+							"answer": "{{eval:round(exp(a),1);a1}}",
+							"message": "$k$ vient de $b$, le terme constant : $k=\\mathrm{e}^{b}$.",
+							"label": "k = e puissance a"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(k*exp(a*x0),0)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(a*x0+B/10,0)}}",
+							"message": "$ax+b$ donne $z=\\ln y$ : il reste à revenir à $y$.",
+							"label": "z au lieu de y"
+						},
+						{
+							"answer": "{{eval:round(exp(a*x0),0)}}",
+							"message": "N'oublie pas le facteur $k$ devant l'exponentielle.",
+							"label": "k oublié"
+						},
+						{
+							"answer": "{{eval:round(k*x0*a,0)}}",
+							"message": "Dans $k\\,\\mathrm{e}^{ax}$, l'exponentielle ne disparaît pas : calcule $\\mathrm{e}^{ax}$.",
+							"label": "Exponentielle oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y=\\mathrm{e}^{z}=\\mathrm{e}^{ {{eval:B/10;d}} }\\times\\mathrm{e}^{-{{eval:A/100;d}}x}$, donc $k=\\mathrm{e}^{ {{eval:B/10;d}} }\\approx\\textcolor{{{color:primary.0}}}{{{eval:k;a1}}}$.",
+					"$y\\approx{{eval:k;a1}}\\times\\mathrm{e}^{-{{eval:A/100;d}}\\times{{x0}}}\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(k*exp(a*x0),0)}} }$ mg/L."
+				]
+			},
+			"hint": "$z=\\ln y$ donne $y=\\mathrm{e}^{z}=\\mathrm{e}^{ax+b}=\\mathrm{e}^{b}\\,\\mathrm{e}^{ax}$."
+		},
+		{
+			"statement": "Le nombre de transistors $y$ (en millions) des processeurs d'une marque a été relevé selon le rang $x$ de l'année de sortie. Le nuage $\\left(x_i\\,;z_i\\right)$, où $z_i=\\ln y_i$, est presque aligné ; la calculatrice donne $z={{eval:A/100;d}}x+{{eval:B/10;d}}$.\n\nOn en déduit un ajustement de la forme $y=k\\,\\mathrm{e}^{ {{eval:A/100;d}}x}$. Donne $k$ arrondi au dixième.\n\n$k\\approx ?$\n\nAvec cette valeur de $k$, estime le nombre de transistors, en millions, pour le rang ${{x0}}$, arrondi à l'unité.\n\n$?$",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "30..40"
+				},
+				{
+					"name": "B",
+					"expression": "10..15"
+				},
+				{
+					"name": "x0",
+					"expression": "10|12"
+				},
+				{
+					"name": "a",
+					"expression": "eval:A/100"
+				},
+				{
+					"name": "k",
+					"expression": "eval:round(exp(B/10),1)"
+				}
+			],
+			"conditions": [
+				"round(k*exp(a*x0),0) != round(a*x0+B/10,0)",
+				"round(k*exp(a*x0),0) != round(exp(a*x0),0)",
+				"round(k*exp(a*x0),0) != round(k*x0*a,0)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k;a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:B/10;d}}",
+							"message": "$b$ est le logarithme de $k$ : $k=\\mathrm{e}^{b}$.",
+							"label": "k = b"
+						},
+						{
+							"answer": "{{eval:round(ln(B/10),1);a1}}",
+							"message": "On revient de $z=\\ln y$ à $y$ par l'exponentielle : $k=\\mathrm{e}^{b}$, pas $\\ln b$.",
+							"label": "k = ln b"
+						},
+						{
+							"answer": "{{eval:round(exp(a),1);a1}}",
+							"message": "$k$ vient de $b$, le terme constant : $k=\\mathrm{e}^{b}$.",
+							"label": "k = e puissance a"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(k*exp(a*x0),0)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(a*x0+B/10,0)}}",
+							"message": "$ax+b$ donne $z=\\ln y$ : il reste à revenir à $y$.",
+							"label": "z au lieu de y"
+						},
+						{
+							"answer": "{{eval:round(exp(a*x0),0)}}",
+							"message": "N'oublie pas le facteur $k$ devant l'exponentielle.",
+							"label": "k oublié"
+						},
+						{
+							"answer": "{{eval:round(k*x0*a,0)}}",
+							"message": "Dans $k\\,\\mathrm{e}^{ax}$, l'exponentielle ne disparaît pas : calcule $\\mathrm{e}^{ax}$.",
+							"label": "Exponentielle oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$y=\\mathrm{e}^{z}=\\mathrm{e}^{ {{eval:B/10;d}} }\\times\\mathrm{e}^{ {{eval:A/100;d}}x}$, donc $k=\\mathrm{e}^{ {{eval:B/10;d}} }\\approx\\textcolor{{{color:primary.0}}}{{{eval:k;a1}}}$.",
+					"$y\\approx{{eval:k;a1}}\\times\\mathrm{e}^{ {{eval:A/100;d}}\\times{{x0}}}\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(k*exp(a*x0),0)}} }$ millions."
+				]
+			},
+			"hint": "$z=\\ln y$ donne $y=\\mathrm{e}^{z}=\\mathrm{e}^{ax+b}=\\mathrm{e}^{b}\\,\\mathrm{e}^{ax}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Noyaux z = −0,15x + 4,6, x = 10 : k ≈ 99,5 ; 22",
+			"variationIndex": 0,
+			"variables": {
+				"A": "15",
+				"B": "46",
+				"x0": "10",
+				"a": "-0.15",
+				"k": "99.5"
+			},
+			"answers": ["99{,}5", "22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k = b",
+			"variationIndex": 0,
+			"variables": {
+				"A": "15",
+				"B": "46",
+				"x0": "10",
+				"a": "-0.15",
+				"k": "99.5"
+			},
+			"answers": ["4{,}6", "22"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "z au lieu de y",
+			"variationIndex": 0,
+			"variables": {
+				"A": "15",
+				"B": "46",
+				"x0": "10",
+				"a": "-0.15",
+				"k": "99.5"
+			},
+			"answers": ["99{,}5", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "k = ln b",
+			"variationIndex": 0,
+			"variables": {
+				"A": "15",
+				"B": "46",
+				"x0": "10",
+				"a": "-0.15",
+				"k": "99.5"
+			},
+			"answers": ["1{,}5", "22"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "k = e puissance a",
+			"variationIndex": 0,
+			"variables": {
+				"A": "15",
+				"B": "46",
+				"x0": "10",
+				"a": "-0.15",
+				"k": "99.5"
+			},
+			"answers": ["0{,}9", "22"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "k oublié",
+			"variationIndex": 0,
+			"variables": {
+				"A": "15",
+				"B": "46",
+				"x0": "10",
+				"a": "-0.15",
+				"k": "99.5"
+			},
+			"answers": ["99{,}5", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Exponentielle oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"A": "15",
+				"B": "46",
+				"x0": "10",
+				"a": "-0.15",
+				"k": "99.5"
+			},
+			"answers": ["99{,}5", "-149"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Médicament z = −0,2x + 3,4, x = 5 : k ≈ 30 ; 11",
+			"variationIndex": 1,
+			"variables": {
+				"A": "20",
+				"B": "34",
+				"x0": "5",
+				"a": "-0.2",
+				"k": "30"
+			},
+			"answers": ["30{,}0", "11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Transistors z = 0,35x + 1,2, x = 10 : k ≈ 3,3 ; 109",
+			"variationIndex": 2,
+			"variables": {
+				"A": "35",
+				"B": "12",
+				"x0": "10",
+				"a": "0.35",
+				"k": "3.3"
+			},
+			"answers": ["3{,}3", "109"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k oublié",
+			"variationIndex": 2,
+			"variables": {
+				"A": "35",
+				"B": "12",
+				"x0": "10",
+				"a": "0.35",
+				"k": "3.3"
+			},
+			"answers": ["3{,}3", "33"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

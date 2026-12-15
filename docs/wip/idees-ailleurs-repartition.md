@@ -128,7 +128,7 @@ anciennes versions. Les deux fichiers d'automatismes `6AutoN4` ne sont pas repri
 | Organisation et gestion de données | 6P1   | 6         | publiée (2026-11-29) | `idees-6e-donnees`          |
 | Probabilités                       | 6P2   | 3         | publiée (2026-11-29) | `idees-6e-probabilites`     |
 | Proportionnalité                   | 6P3   | 16        | publiée (2026-11-26) | `idees-6e-proportionnalite` |
-| Pensée informatique                | 6I1   | 10        | prise (2026-11-29)   | `idees-6e-informatique`     |
+| Pensée informatique                | 6I1   | 10        | publiée (2026-12-13) | `idees-6e-informatique`     |
 
 ## Troisième
 
@@ -197,7 +197,3 @@ Ce sont des idées notées pour un modèle déjà réservé, ou reportées par D
   1/5 000 000) pour calculer une distance réelle ou sur le plan (6P3E, clone d'un exercice de 5e) ; la 5e
   n'a que « trouver l'échelle » (c1a54695, 24a8e2b1).
 - `idees-6e-aires` (2026-11-27, pour la session de 5e) : conversions d'aire au-delà de m², dm², cm² (mm², dam², hm², km², ha, a ; deux sauts, QCM ×10/×100) et assemblages carré + rectangle + triangle où l'on déduit un côté d'une aire puis l'aire d'un triangle (6M2A-1, 6M2B-2) : hors bornes de 6e.
-- `idees-3e-algorithmique` (2026-11-28, pour la session de la rubrique « Pensée informatique » de 6e, 6I1) : 3I12-5
-  n'est que le niveau « 3 » de 6I1B-6 (cocher, parmi cinq programmes, tous ceux qui tracent un segment, un
-  carré ou un compte à rebours donné ; erreurs d'une unité dans « répéter n fois »), contenu de 5e (5-106).
-  Notre ``choix accepte plusieurs bonnes réponses.

@@ -1,0 +1,181 @@
+{
+	"id": "d90214d4-6691-4e88-ab86-191ab6f59842",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > tangente",
+		"point": "1SPE-261"
+	},
+	"title": "Cours : nombre dérivé et pente de la tangente",
+	"description": "f′(a) est le coefficient directeur de la tangente au point d'abscisse a.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $f$ une fonction dérivable en $a$. Le nombre dérivé $f'(a)$ est :\n\n```choix\n- le coefficient directeur de la tangente à la courbe de $f$ au point d'abscisse $a$\n- l'ordonnée du point de la courbe d'abscisse $a$\n- l'ordonnée à l'origine de la tangente au point d'abscisse $a$\n- le coefficient directeur de la sécante entre les points d'abscisses $0$ et $a$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $h$ tend vers $0$, les sécantes entre $a$ et $a+h$ se rapprochent de la tangente au point d'abscisse $a$.",
+					"Leurs pentes tendent donc vers celle de la tangente : $f'(a)$ est le coefficient directeur de la tangente."
+				]
+			},
+			"hint": "À quoi correspond le taux de variation sur le graphique ? Et sa limite ?"
+		},
+		{
+			"statement": "On sait que $f'({{a}})={{m}}$. Que peut-on dire de la tangente à la courbe de $f$ au point d'abscisse ${{a}}$ ?\n\n```choix\n- son coefficient directeur est ${{m}}$\n- elle passe par le point $({{a}}\\,;{{m}})$\n- son ordonnée à l'origine est ${{m}}$\n- elle est parallèle à l'axe des abscisses\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "m",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["a != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'({{a}})$ est le coefficient directeur de la tangente au point d'abscisse ${{a}}$ : il vaut ${{m}}$.",
+					"Le point de contact est $({{a}}\\,;f({{a}}))$ : on ne connaît pas $f({{a}})$."
+				]
+			},
+			"hint": "Que représente $f'(a)$ pour la tangente : un point, ou une pente ?"
+		},
+		{
+			"statement": "Vrai ou faux : si $f'(a)=0$, la tangente à la courbe de $f$ au point d'abscisse $a$ est parallèle à l'axe des abscisses.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} La tangente a pour coefficient directeur $f'(a)=0$ : elle est horizontale, donc parallèle à l'axe des abscisses."
+				]
+			},
+			"hint": "Une droite de coefficient directeur $0$, comment est-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "-3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

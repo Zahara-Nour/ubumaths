@@ -1,0 +1,1096 @@
+{
+	"migration": "supabase/migrations/20261211095355_questions_tcomp_0a_rattachements_rangement_tags.sql",
+	"ranges": [],
+	"niveaux": [
+		{
+			"id": "04e65a91-c47e-4aa9-a92f-aa652e03adbb",
+			"title": "Coefficients binomiaux au triangle de Pascal (n ⩽ 10)",
+			"fichier": "04e65a91.json",
+			"avant": ["T_TECHNO"],
+			"apres": ["T_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "0b85dc50-b2e6-4343-a81b-98b27752743f",
+			"title": "Démontrer que la fonction intégrale d'une fonction positive croissante est une primitive",
+			"fichier": "0b85dc50.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "10c6d48e-22b6-4e03-90a2-2cc25bf6dc87",
+			"title": "Primitive de x ↦ 1/√x",
+			"fichier": "10c6d48e.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "12ed13ec-d4d8-43e2-9da0-48eff48effc9",
+			"title": "Convexité : position par rapport aux sécantes",
+			"fichier": "12ed13ec.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "16974687-c9a6-41ca-9faa-c11c7e881a1e",
+			"title": "Allure des solutions de y′ = ay",
+			"fichier": "16974687.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "19961e67-88c4-43bf-a76b-6a2af61dedf3",
+			"title": "Valeur renvoyée par une fonction Python de seuil",
+			"fichier": "19961e67.json",
+			"avant": ["1_SPE", "1_TECHNO"],
+			"apres": ["1_SPE", "1_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "2874ad8b-a562-4847-b684-2fd226e3ae0c",
+			"title": "Une étape de dichotomie à la main",
+			"fichier": "2874ad8b.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "2bf630e5-d983-4123-a5b8-17a9a0eddbe6",
+			"title": "Simuler un échantillon d'une loi de Bernoulli",
+			"fichier": "2bf630e5.json",
+			"avant": ["1_TECHNO", "1_SPE"],
+			"apres": ["1_TECHNO", "1_SPE", "T_COMP"]
+		},
+		{
+			"id": "2d8d1efd-3882-4797-b7ed-adf3b3e40b31",
+			"title": "Démontrer la dérivée de la fonction logarithme népérien",
+			"fichier": "2d8d1efd.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "3207b0f8-92cb-4315-aa8b-cd4307802677",
+			"title": "Méthode : montrer qu'une équation a au moins une solution",
+			"fichier": "3207b0f8.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "37c78d5e-347c-46ba-a70c-21d99917d75e",
+			"title": "Méthode : relation de récurrence ou formule explicite ?",
+			"fichier": "37c78d5e.json",
+			"avant": ["1_SPE"],
+			"apres": ["1_SPE", "T_COMP"]
+		},
+		{
+			"id": "3885e298-197d-4813-a368-993b045e3495",
+			"title": "Démontrer la résolution de l'équation différentielle y′ = ay",
+			"fichier": "3885e298.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "42bb2d66-4559-4a1b-8124-de6977fbb0b1",
+			"title": "Arbre de trois épreuves de Bernoulli",
+			"fichier": "42bb2d66.json",
+			"avant": ["1_SPE", "1_GEN", "1_TECHNO"],
+			"apres": ["1_SPE", "1_GEN", "1_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "4329e837-f3ca-48e9-9d4b-b1e34418fb2a",
+			"title": "F est-elle une primitive de f ?",
+			"fichier": "4329e837.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "43f277b2-0bbd-470f-93ce-357bc913e4f6",
+			"title": "Cours : conjecturer une limite à partir d'une description",
+			"fichier": "43f277b2.json",
+			"avant": ["1_SPE"],
+			"apres": ["1_SPE", "T_COMP"]
+		},
+		{
+			"id": "44196bc2-c1f7-4c66-8727-fb31d3a61dc4",
+			"title": "Écrire un algorithme de seuil en Python",
+			"fichier": "44196bc2.json",
+			"avant": ["1_SPE"],
+			"apres": ["1_SPE", "T_COMP"]
+		},
+		{
+			"id": "45da9678-f16d-4168-9e19-aefcd4197edb",
+			"title": "De l'énoncé à l'expression de la suite",
+			"fichier": "45da9678.json",
+			"avant": ["1_SPE", "1_TECHNO"],
+			"apres": ["1_SPE", "1_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "4625cdec-00da-44bf-86ca-f73bc18ef073",
+			"title": "Méthode des trapèzes en Python",
+			"fichier": "4625cdec.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "4981126a-1c72-44a3-913b-5c3c5698c2b1",
+			"title": "Programmer un seuil pour une suite convergente en Python",
+			"fichier": "4981126a.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "4ccf75c2-eae2-4d85-8045-50bdf26add73",
+			"title": "Espérance d'une loi de Bernoulli",
+			"fichier": "4ccf75c2.json",
+			"avant": ["1_TECHNO"],
+			"apres": ["1_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "4cf87b77-b2f9-4681-b98c-f7a7448a277a",
+			"title": "Méthode de Monte-Carlo pour une intégrale en Python",
+			"fichier": "4cf87b77.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "4f328c8c-16c8-40b0-b192-bc2eaa94a867",
+			"title": "Le point moyen d'un nuage de points",
+			"fichier": "4f328c8c.json",
+			"avant": ["1_GEN", "1_TECHNO"],
+			"apres": ["1_GEN", "1_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "560effd0-8fce-46a7-b59e-bc4988f4f1fc",
+			"title": "Transformer une écriture exponentielle",
+			"fichier": "560effd0.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "5dfda1d8-34e6-40d1-8e3c-4d62049d9814",
+			"title": "Programmer la méthode d'Euler en Python",
+			"fichier": "5dfda1d8.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "5ffe398a-1f35-4681-8b47-e123e3ee03f7",
+			"title": "Point d'inflexion lu sur la courbe de f″",
+			"fichier": "5ffe398a.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "6137a555-a62d-4382-b509-4a6f7cbd346b",
+			"title": "Quotient d'exponentielles",
+			"fichier": "6137a555.json",
+			"avant": ["1_SPE"],
+			"apres": ["1_SPE", "T_COMP"]
+		},
+		{
+			"id": "641e5a83-8e88-41ba-80d1-b8c170686839",
+			"title": "Méthode de dichotomie en Python",
+			"fichier": "641e5a83.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "69a05f98-9dd9-4ce5-b23e-5376e85fbbaf",
+			"title": "Probabilité « inverse » à partir d'un arbre",
+			"fichier": "69a05f98.json",
+			"avant": ["1_SPE", "T_TECHNO"],
+			"apres": ["1_SPE", "T_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "6d611634-f7a1-4100-b931-9035ea5c0d29",
+			"title": "Limites usuelles d'une fonction",
+			"fichier": "6d611634.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "6d82f15f-ba0a-4dae-a00b-e7a453dd4e13",
+			"title": "Programmer la méthode des trapèzes en Python",
+			"fichier": "6d82f15f.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "7461bb44-6811-4f56-9397-6fb3ff82c1b9",
+			"title": "Lire un nuage de points",
+			"fichier": "7461bb44.json",
+			"avant": ["1_GEN", "1_TECHNO"],
+			"apres": ["1_GEN", "1_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "77a5b60b-d501-4648-b3a6-91443c2384b9",
+			"title": "Tour de Hanoï",
+			"fichier": "77a5b60b.json",
+			"avant": ["1_SPE"],
+			"apres": ["1_SPE", "T_COMP"]
+		},
+		{
+			"id": "7c8b341b-34e4-4328-9e21-d4b508796021",
+			"title": "Propriétés algébriques du logarithme",
+			"fichier": "7c8b341b.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "7e357962-aa93-43cd-a3d5-3c0020f0020b",
+			"title": "Probabilité d'une issue (x₁, …, xₙ)",
+			"fichier": "7e357962.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "848e62ff-b404-4dba-910a-9346012bfd51",
+			"title": "Méthode d'Euler en Python : y′ = f et y′ = ay + b",
+			"fichier": "848e62ff.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "857e8a44-8cb0-43b7-a301-ef53de360bdf",
+			"title": "Dichotomie : combien d'étapes pour une précision donnée ?",
+			"fichier": "857e8a44.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "894e6a02-62a0-46b1-b93e-0dfa4684b902",
+			"title": "Programmer la méthode des rectangles en Python",
+			"fichier": "894e6a02.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "8b599a53-7e46-44a1-8e48-860c4d501b14",
+			"title": "Dériver g(ax + b)",
+			"fichier": "8b599a53.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "9102bbb0-1e20-45d0-9af6-575a6a6f1f86",
+			"title": "Point d'inflexion lu sur la courbe de f′",
+			"fichier": "9102bbb0.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "92120570-1a05-4caa-a0da-5e4d3e20e897",
+			"title": "Rang à partir duquel une suite dépasse une autre",
+			"fichier": "92120570.json",
+			"avant": ["1_TECHNO"],
+			"apres": ["1_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "9de80159-979b-4917-81e4-8e956147dafc",
+			"title": "Dérivée de la fonction logarithme",
+			"fichier": "9de80159.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "9f47bf89-8973-4047-bf46-3e88b8700dd2",
+			"title": "Primitive de x ↦ xⁿ",
+			"fichier": "9f47bf89.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "9fa1b0e9-82b4-487d-a97b-cc7c16d29a76",
+			"title": "La loi binomiale B(n ; p) : ce que compte X",
+			"fichier": "9fa1b0e9.json",
+			"avant": ["T_TECHNO"],
+			"apres": ["T_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "a1d2cb60-8303-45b8-acee-8d5710413c50",
+			"title": "Programmer l'algorithme de Briggs pour le logarithme en Python",
+			"fichier": "a1d2cb60.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "a4272b10-cb61-42d1-8127-6c0224fc1d9b",
+			"title": "Simplifier une expression exponentielle",
+			"fichier": "a4272b10.json",
+			"avant": ["1_SPE"],
+			"apres": ["1_SPE", "T_COMP"]
+		},
+		{
+			"id": "a476f893-47ad-40f1-ba6a-4ff3e8106a67",
+			"title": "Problème : la température a-t-elle valu 20 °C ?",
+			"fichier": "a476f893.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "a48f550e-a30a-40ea-9318-e2bb6966dc1c",
+			"title": "Programmer la méthode de dichotomie en Python",
+			"fichier": "a48f550e.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "a540eb67-7d12-41b0-bf6d-988548b96683",
+			"title": "Développer avec des exponentielles",
+			"fichier": "a540eb67.json",
+			"avant": ["1_SPE"],
+			"apres": ["1_SPE", "T_COMP"]
+		},
+		{
+			"id": "aa3cb8e7-1f20-4dd1-b93d-caaca88c6682",
+			"title": "Seuil d'une suite récurrente en Python",
+			"fichier": "aa3cb8e7.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "affbbde3-d883-401a-a190-6145bfac350f",
+			"title": "Estimer graphiquement une intégrale",
+			"fichier": "affbbde3.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "b107cbf1-7978-4289-b662-aca886ac7752",
+			"title": "Simuler un échantillon en Python",
+			"fichier": "b107cbf1.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "b46ed512-5233-415b-9cfa-f5f448f846d4",
+			"title": "Primitive de la fonction exponentielle",
+			"fichier": "b46ed512.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "b9d542d5-467c-429e-a4ef-dbc918067673",
+			"title": "Estimer graphiquement une valeur moyenne",
+			"fichier": "b9d542d5.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "ba77e306-c810-4150-98a8-c9649423c4cc",
+			"title": "Cours : tend vers +∞, converge vers ℓ",
+			"fichier": "ba77e306.json",
+			"avant": ["1_SPE"],
+			"apres": ["1_SPE", "T_COMP"]
+		},
+		{
+			"id": "bacd052e-9780-4f1d-9f6a-2e97733168a9",
+			"title": "Diagramme en bâtons d'une loi binomiale",
+			"fichier": "bacd052e.json",
+			"avant": ["T_TECHNO"],
+			"apres": ["T_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "bd45ed7f-0e09-4777-9f66-1b932cd087d0",
+			"title": "Puissance et inverse d'une exponentielle",
+			"fichier": "bd45ed7f.json",
+			"avant": ["1_SPE"],
+			"apres": ["1_SPE", "T_COMP"]
+		},
+		{
+			"id": "c10096eb-7403-4986-863e-e497ea477f44",
+			"title": "Théorème des valeurs intermédiaires",
+			"fichier": "c10096eb.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "c1e35c06-bcf1-4764-9f3e-bb201d3fcdd7",
+			"title": "Programmer la simulation d'un échantillon en Python",
+			"fichier": "c1e35c06.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "c79a1c43-18c6-4ea6-b729-d32819d30419",
+			"title": "Solutions de l'équation y′ = ay + b",
+			"fichier": "c79a1c43.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "cfd13223-e81b-427b-8a99-f7c126b9ad19",
+			"title": "Convexité et croissance de la dérivée",
+			"fichier": "cfd13223.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "d8c9cb60-e9c5-4f38-a8d9-b5c2b83de908",
+			"title": "Probabilités d'une répétition (n ⩽ 4)",
+			"fichier": "d8c9cb60.json",
+			"avant": ["1_SPE", "1_GEN", "1_TECHNO"],
+			"apres": ["1_SPE", "1_GEN", "1_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "db8b5dc8-2d2d-41ed-9af5-a4f5551c6aaa",
+			"title": "Un couple appartient-il à A × B ?",
+			"fichier": "db8b5dc8.json",
+			"avant": ["2", "1_SPE"],
+			"apres": ["2", "1_SPE", "T_COMP"]
+		},
+		{
+			"id": "e6b429b4-e6b4-41a1-b25b-57b66c989ce4",
+			"title": "Produit d'exponentielles",
+			"fichier": "e6b429b4.json",
+			"avant": ["1_SPE"],
+			"apres": ["1_SPE", "T_COMP"]
+		},
+		{
+			"id": "eaf0f7f5-3c73-407c-8fa7-d5233b461e3f",
+			"title": "Démontrer que deux primitives d'une même fonction diffèrent d'une constante",
+			"fichier": "eaf0f7f5.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "eeb72d3a-8a31-494a-afcf-6a6a580dfe69",
+			"title": "Convexité : position par rapport aux tangentes",
+			"fichier": "eeb72d3a.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "ef34cc66-8aac-4e06-8cb0-d6c4acf93997",
+			"title": "Cours : loi de Bernoulli",
+			"fichier": "ef34cc66.json",
+			"avant": ["1_TECHNO"],
+			"apres": ["1_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "ef8ade24-f79c-4bd8-b51c-77852ed0496c",
+			"title": "Interpolation ou extrapolation ?",
+			"fichier": "ef8ade24.json",
+			"avant": ["1_GEN"],
+			"apres": ["1_GEN", "T_COMP"]
+		},
+		{
+			"id": "f2ed0ea0-e285-49fc-93df-9e388cc36eb0",
+			"title": "Répéter une épreuve de Bernoulli",
+			"fichier": "f2ed0ea0.json",
+			"avant": ["1_SPE", "1_GEN", "1_TECHNO"],
+			"apres": ["1_SPE", "1_GEN", "1_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "f3957863-98db-49b8-a739-c32c1c974e21",
+			"title": "Méthode : montrer qu'une équation a exactement une solution",
+			"fichier": "f3957863.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "f3cb0c7a-5fa9-4578-ba55-769581dcc64b",
+			"title": "Représenter une série à deux variables par un nuage de points",
+			"fichier": "f3cb0c7a.json",
+			"avant": ["1_GEN", "1_TECHNO"],
+			"apres": ["1_GEN", "1_TECHNO", "T_COMP"]
+		},
+		{
+			"id": "f8d3aff1-a924-4db6-966c-4d827b6ef298",
+			"title": "Programmer la méthode de Newton avec un test d'arrêt en Python",
+			"fichier": "f8d3aff1.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		},
+		{
+			"id": "fe7f5218-5a09-4ef4-844b-e0d1202dda83",
+			"title": "Théorème des valeurs intermédiaires : cas strictement monotone",
+			"fichier": "fe7f5218.json",
+			"avant": ["T_SPE"],
+			"apres": ["T_SPE", "T_COMP"]
+		}
+	],
+	"tags": [
+		{
+			"id": "04e65a91-c47e-4aa9-a92f-aa652e03adbb",
+			"title": "Coefficients binomiaux au triangle de Pascal (n ⩽ 10)",
+			"fichier": "04e65a91.json",
+			"noeud": "Dénombrement > Combinaisons > coefficients binomiaux",
+			"avant": ["TTECHNO-061"],
+			"ajoutes": ["TCOMP-296"]
+		},
+		{
+			"id": "0b85dc50-b2e6-4343-a81b-98b27752743f",
+			"title": "Démontrer que la fonction intégrale d'une fonction positive croissante est une primitive",
+			"fichier": "0b85dc50.json",
+			"noeud": "Intégration > Fonction intégrale > dérivée d'une fonction intégrale",
+			"avant": ["TSPE-494"],
+			"ajoutes": ["TCOMP-282"]
+		},
+		{
+			"id": "10c6d48e-22b6-4e03-90a2-2cc25bf6dc87",
+			"title": "Primitive de x ↦ 1/√x",
+			"fichier": "10c6d48e.json",
+			"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+			"avant": ["TSPE-603"],
+			"ajoutes": ["TCOMP-251"]
+		},
+		{
+			"id": "12ed13ec-d4d8-43e2-9da0-48eff48effc9",
+			"title": "Convexité : position par rapport aux sécantes",
+			"fichier": "12ed13ec.json",
+			"noeud": "Fonctions > Convexité > caractérisations",
+			"avant": ["TSPE-410"],
+			"ajoutes": ["TCOMP-260"]
+		},
+		{
+			"id": "16974687-c9a6-41ca-9faa-c11c7e881a1e",
+			"title": "Allure des solutions de y′ = ay",
+			"fichier": "16974687.json",
+			"noeud": "Équations différentielles > Généralités > allure des courbes",
+			"avant": ["TSPE-465"],
+			"ajoutes": ["TCOMP-249"]
+		},
+		{
+			"id": "19961e67-88c4-43bf-a76b-6a2af61dedf3",
+			"title": "Valeur renvoyée par une fonction Python de seuil",
+			"fichier": "19961e67.json",
+			"noeud": "Suites > Modèles d'évolution > seuil",
+			"avant": ["1SPE-237", "1TECHNO-052"],
+			"ajoutes": ["TCOMP-216"]
+		},
+		{
+			"id": "2874ad8b-a562-4847-b684-2fd226e3ae0c",
+			"title": "Une étape de dichotomie à la main",
+			"fichier": "2874ad8b.json",
+			"noeud": "Fonctions > Continuité > encadrement d'une solution",
+			"avant": ["TSPE-431"],
+			"ajoutes": ["TCOMP-348"]
+		},
+		{
+			"id": "2bf630e5-d983-4123-a5b8-17a9a0eddbe6",
+			"title": "Simuler un échantillon d'une loi de Bernoulli",
+			"fichier": "2bf630e5.json",
+			"noeud": "Statistiques > Échantillonnage > simulation",
+			"avant": ["1TECHNO-103", "1SPE-362"],
+			"ajoutes": ["TCOMP-317"]
+		},
+		{
+			"id": "2d8d1efd-3882-4797-b7ed-adf3b3e40b31",
+			"title": "Démontrer la dérivée de la fonction logarithme népérien",
+			"fichier": "2d8d1efd.json",
+			"noeud": "Fonctions > Logarithmes > dérivée",
+			"avant": ["TSPE-448"],
+			"ajoutes": ["TCOMP-241"]
+		},
+		{
+			"id": "3207b0f8-92cb-4315-aa8b-cd4307802677",
+			"title": "Méthode : montrer qu'une équation a au moins une solution",
+			"fichier": "3207b0f8.json",
+			"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+			"avant": ["TSPE-428"],
+			"ajoutes": ["TCOMP-222"]
+		},
+		{
+			"id": "37c78d5e-347c-46ba-a70c-21d99917d75e",
+			"title": "Méthode : relation de récurrence ou formule explicite ?",
+			"fichier": "37c78d5e.json",
+			"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+			"avant": ["1SPE-375"],
+			"ajoutes": ["TCOMP-377"]
+		},
+		{
+			"id": "3885e298-197d-4813-a368-993b045e3495",
+			"title": "Démontrer la résolution de l'équation différentielle y′ = ay",
+			"fichier": "3885e298.json",
+			"noeud": "Équations différentielles > y′ = ay",
+			"avant": ["TSPE-472"],
+			"ajoutes": ["TCOMP-257"]
+		},
+		{
+			"id": "42bb2d66-4559-4a1b-8124-de6977fbb0b1",
+			"title": "Arbre de trois épreuves de Bernoulli",
+			"fichier": "42bb2d66.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+			"avant": ["1SPE-343", "1GEN-011", "1TECHNO-094"],
+			"ajoutes": ["TCOMP-303"]
+		},
+		{
+			"id": "4329e837-f3ca-48e9-9d4b-b1e34418fb2a",
+			"title": "F est-elle une primitive de f ?",
+			"fichier": "4329e837.json",
+			"noeud": "Équations différentielles > y′ = f > primitives : notion",
+			"avant": ["TSPE-462"],
+			"ajoutes": ["TCOMP-246"]
+		},
+		{
+			"id": "43f277b2-0bbd-470f-93ce-357bc913e4f6",
+			"title": "Cours : conjecturer une limite à partir d'une description",
+			"fichier": "43f277b2.json",
+			"noeud": "Suites > Limites de suites > définition",
+			"avant": ["1SPE-231"],
+			"ajoutes": ["TCOMP-203"]
+		},
+		{
+			"id": "44196bc2-c1f7-4c66-8727-fb31d3a61dc4",
+			"title": "Écrire un algorithme de seuil en Python",
+			"fichier": "44196bc2.json",
+			"noeud": "Suites > Modèles d'évolution > seuil",
+			"avant": ["1SPE-237"],
+			"ajoutes": ["TCOMP-216"]
+		},
+		{
+			"id": "45da9678-f16d-4168-9e19-aefcd4197edb",
+			"title": "De l'énoncé à l'expression de la suite",
+			"fichier": "45da9678.json",
+			"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+			"avant": ["1SPE-375", "1TECHNO-032"],
+			"ajoutes": ["TCOMP-377"]
+		},
+		{
+			"id": "4625cdec-00da-44bf-86ca-f73bc18ef073",
+			"title": "Méthode des trapèzes en Python",
+			"fichier": "4625cdec.json",
+			"noeud": "Intégration > Calcul d'intégrales > méthode des rectangles",
+			"avant": ["TSPE-611"],
+			"ajoutes": ["TCOMP-356"]
+		},
+		{
+			"id": "4981126a-1c72-44a3-913b-5c3c5698c2b1",
+			"title": "Programmer un seuil pour une suite convergente en Python",
+			"fichier": "4981126a.json",
+			"noeud": "Suites > Modèles d'évolution > seuil",
+			"avant": ["TSPE-392"],
+			"ajoutes": ["TCOMP-216"]
+		},
+		{
+			"id": "4ccf75c2-eae2-4d85-8045-50bdf26add73",
+			"title": "Espérance d'une loi de Bernoulli",
+			"fichier": "4ccf75c2.json",
+			"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+			"avant": ["1TECHNO-136"],
+			"ajoutes": ["TCOMP-358"]
+		},
+		{
+			"id": "4cf87b77-b2f9-4681-b98c-f7a7448a277a",
+			"title": "Méthode de Monte-Carlo pour une intégrale en Python",
+			"fichier": "4cf87b77.json",
+			"noeud": "Intégration > Intégrale et aire > aire algébrique",
+			"avant": ["TSPE-499"],
+			"ajoutes": ["TCOMP-284"]
+		},
+		{
+			"id": "4f328c8c-16c8-40b0-b192-bc2eaa94a867",
+			"title": "Le point moyen d'un nuage de points",
+			"fichier": "4f328c8c.json",
+			"noeud": "Statistiques > Statistique à deux variables > point moyen",
+			"avant": ["1TECHNO-084", "1GEN-004"],
+			"ajoutes": ["TCOMP-320"]
+		},
+		{
+			"id": "560effd0-8fce-46a7-b59e-bc4988f4f1fc",
+			"title": "Transformer une écriture exponentielle",
+			"fichier": "560effd0.json",
+			"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+			"avant": ["TSPE-626"],
+			"ajoutes": ["TCOMP-379"]
+		},
+		{
+			"id": "5dfda1d8-34e6-40d1-8e3c-4d62049d9814",
+			"title": "Programmer la méthode d'Euler en Python",
+			"fichier": "5dfda1d8.json",
+			"noeud": "Équations différentielles > Généralités > méthode d'Euler",
+			"avant": ["TSPE-474"],
+			"ajoutes": ["TCOMP-258"]
+		},
+		{
+			"id": "5ffe398a-1f35-4681-8b47-e123e3ee03f7",
+			"title": "Point d'inflexion lu sur la courbe de f″",
+			"fichier": "5ffe398a.json",
+			"noeud": "Fonctions > Convexité > point d'inflexion",
+			"avant": ["TSPE-591"],
+			"ajoutes": ["TCOMP-263"]
+		},
+		{
+			"id": "6137a555-a62d-4382-b509-4a6f7cbd346b",
+			"title": "Quotient d'exponentielles",
+			"fichier": "6137a555.json",
+			"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+			"avant": ["1SPE-294"],
+			"ajoutes": ["TCOMP-379"]
+		},
+		{
+			"id": "641e5a83-8e88-41ba-80d1-b8c170686839",
+			"title": "Méthode de dichotomie en Python",
+			"fichier": "641e5a83.json",
+			"noeud": "Fonctions > Continuité > encadrement d'une solution",
+			"avant": ["TSPE-433"],
+			"ajoutes": ["TCOMP-348"]
+		},
+		{
+			"id": "69a05f98-9dd9-4ce5-b23e-5376e85fbbaf",
+			"title": "Probabilité « inverse » à partir d'un arbre",
+			"fichier": "69a05f98.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+			"avant": ["1SPE-340", "TTECHNO-056"],
+			"ajoutes": ["TCOMP-302"]
+		},
+		{
+			"id": "6d611634-f7a1-4100-b931-9035ea5c0d29",
+			"title": "Limites usuelles d'une fonction",
+			"fichier": "6d611634.json",
+			"noeud": "Fonctions > Limites de fonctions > limites usuelles",
+			"avant": ["TSPE-403"],
+			"ajoutes": ["TCOMP-333"]
+		},
+		{
+			"id": "6d82f15f-ba0a-4dae-a00b-e7a453dd4e13",
+			"title": "Programmer la méthode des trapèzes en Python",
+			"fichier": "6d82f15f.json",
+			"noeud": "Intégration > Calcul d'intégrales > méthode des rectangles",
+			"avant": ["TSPE-611"],
+			"ajoutes": ["TCOMP-356"]
+		},
+		{
+			"id": "7461bb44-6811-4f56-9397-6fb3ff82c1b9",
+			"title": "Lire un nuage de points",
+			"fichier": "7461bb44.json",
+			"noeud": "Statistiques > Statistique à deux variables > nuage de points",
+			"avant": ["1GEN-002", "1TECHNO-082"],
+			"ajoutes": ["TCOMP-319"]
+		},
+		{
+			"id": "77a5b60b-d501-4648-b3a6-91443c2384b9",
+			"title": "Tour de Hanoï",
+			"fichier": "77a5b60b.json",
+			"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+			"avant": ["1SPE-240"],
+			"ajoutes": ["TCOMP-377"]
+		},
+		{
+			"id": "7c8b341b-34e4-4328-9e21-d4b508796021",
+			"title": "Propriétés algébriques du logarithme",
+			"fichier": "7c8b341b.json",
+			"noeud": "Fonctions > Logarithmes > propriétés algébriques",
+			"avant": ["TSPE-439"],
+			"ajoutes": ["TCOMP-226"]
+		},
+		{
+			"id": "7e357962-aa93-43cd-a3d5-3c0020f0020b",
+			"title": "Probabilité d'une issue (x₁, …, xₙ)",
+			"fichier": "7e357962.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+			"avant": ["TSPE-501"],
+			"ajoutes": ["TCOMP-303"]
+		},
+		{
+			"id": "848e62ff-b404-4dba-910a-9346012bfd51",
+			"title": "Méthode d'Euler en Python : y′ = f et y′ = ay + b",
+			"fichier": "848e62ff.json",
+			"noeud": "Équations différentielles > Généralités > méthode d'Euler",
+			"avant": ["TSPE-474"],
+			"ajoutes": ["TCOMP-258"]
+		},
+		{
+			"id": "857e8a44-8cb0-43b7-a301-ef53de360bdf",
+			"title": "Dichotomie : combien d'étapes pour une précision donnée ?",
+			"fichier": "857e8a44.json",
+			"noeud": "Fonctions > Continuité > encadrement d'une solution",
+			"avant": ["TSPE-433"],
+			"ajoutes": ["TCOMP-348"]
+		},
+		{
+			"id": "894e6a02-62a0-46b1-b93e-0dfa4684b902",
+			"title": "Programmer la méthode des rectangles en Python",
+			"fichier": "894e6a02.json",
+			"noeud": "Intégration > Calcul d'intégrales > méthode des rectangles",
+			"avant": ["TSPE-498"],
+			"ajoutes": ["TCOMP-283"]
+		},
+		{
+			"id": "8b599a53-7e46-44a1-8e48-860c4d501b14",
+			"title": "Dériver g(ax + b)",
+			"fichier": "8b599a53.json",
+			"noeud": "Fonctions > Dérivation > fonctions composées",
+			"avant": ["TSPE-408"],
+			"ajoutes": ["TCOMP-341"]
+		},
+		{
+			"id": "9102bbb0-1e20-45d0-9af6-575a6a6f1f86",
+			"title": "Point d'inflexion lu sur la courbe de f′",
+			"fichier": "9102bbb0.json",
+			"noeud": "Fonctions > Convexité > point d'inflexion",
+			"avant": ["TSPE-589"],
+			"ajoutes": ["TCOMP-263"]
+		},
+		{
+			"id": "92120570-1a05-4caa-a0da-5e4d3e20e897",
+			"title": "Rang à partir duquel une suite dépasse une autre",
+			"fichier": "92120570.json",
+			"noeud": "Suites > Modèles d'évolution > seuil",
+			"avant": ["1TECHNO-122"],
+			"ajoutes": ["TCOMP-216"]
+		},
+		{
+			"id": "9de80159-979b-4917-81e4-8e956147dafc",
+			"title": "Dérivée de la fonction logarithme",
+			"fichier": "9de80159.json",
+			"noeud": "Fonctions > Logarithmes > dérivée",
+			"avant": ["TSPE-440"],
+			"ajoutes": ["TCOMP-227"]
+		},
+		{
+			"id": "9f47bf89-8973-4047-bf46-3e88b8700dd2",
+			"title": "Primitive de x ↦ xⁿ",
+			"fichier": "9f47bf89.json",
+			"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+			"avant": ["TSPE-463"],
+			"ajoutes": ["TCOMP-251"]
+		},
+		{
+			"id": "9fa1b0e9-82b4-487d-a97b-cc7c16d29a76",
+			"title": "La loi binomiale B(n ; p) : ce que compte X",
+			"fichier": "9fa1b0e9.json",
+			"noeud": "Probabilités > Loi binomiale",
+			"avant": ["TTECHNO-057"],
+			"ajoutes": ["TCOMP-289"]
+		},
+		{
+			"id": "a1d2cb60-8303-45b8-acee-8d5710413c50",
+			"title": "Programmer l'algorithme de Briggs pour le logarithme en Python",
+			"fichier": "a1d2cb60.json",
+			"noeud": "Fonctions > Logarithmes > propriétés algébriques",
+			"avant": ["TSPE-450"],
+			"ajoutes": ["TCOMP-244"]
+		},
+		{
+			"id": "a4272b10-cb61-42d1-8127-6c0224fc1d9b",
+			"title": "Simplifier une expression exponentielle",
+			"fichier": "a4272b10.json",
+			"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+			"avant": ["1SPE-294"],
+			"ajoutes": ["TCOMP-379"]
+		},
+		{
+			"id": "a476f893-47ad-40f1-ba6a-4ff3e8106a67",
+			"title": "Problème : la température a-t-elle valu 20 °C ?",
+			"fichier": "a476f893.json",
+			"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+			"avant": ["TSPE-428"],
+			"ajoutes": ["TCOMP-222"]
+		},
+		{
+			"id": "a48f550e-a30a-40ea-9318-e2bb6966dc1c",
+			"title": "Programmer la méthode de dichotomie en Python",
+			"fichier": "a48f550e.json",
+			"noeud": "Fonctions > Continuité > encadrement d'une solution",
+			"avant": ["TSPE-433"],
+			"ajoutes": ["TCOMP-348"]
+		},
+		{
+			"id": "a540eb67-7d12-41b0-bf6d-988548b96683",
+			"title": "Développer avec des exponentielles",
+			"fichier": "a540eb67.json",
+			"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+			"avant": ["1SPE-294"],
+			"ajoutes": ["TCOMP-379"]
+		},
+		{
+			"id": "a80a780f-bed5-404c-b5fe-db4211437ac8",
+			"title": "Caractérisations de la convexité et du point d'inflexion",
+			"fichier": "a80a780f.json",
+			"noeud": "Fonctions > Convexité > caractérisations",
+			"avant": ["TSPE-586"],
+			"ajoutes": ["TCOMP-352"]
+		},
+		{
+			"id": "aa3cb8e7-1f20-4dd1-b93d-caaca88c6682",
+			"title": "Seuil d'une suite récurrente en Python",
+			"fichier": "aa3cb8e7.json",
+			"noeud": "Suites > Modèles d'évolution > seuil",
+			"avant": ["TSPE-392"],
+			"ajoutes": ["TCOMP-216"]
+		},
+		{
+			"id": "affbbde3-d883-401a-a190-6145bfac350f",
+			"title": "Estimer graphiquement une intégrale",
+			"fichier": "affbbde3.json",
+			"noeud": "Intégration > Intégrale et aire > aire algébrique",
+			"avant": ["TSPE-485"],
+			"ajoutes": ["TCOMP-274"]
+		},
+		{
+			"id": "b107cbf1-7978-4289-b662-aca886ac7752",
+			"title": "Simuler un échantillon en Python",
+			"fichier": "b107cbf1.json",
+			"noeud": "Probabilités > Sommes et concentration > échantillons",
+			"avant": ["TSPE-515"],
+			"ajoutes": ["TCOMP-318"]
+		},
+		{
+			"id": "b46ed512-5233-415b-9cfa-f5f448f846d4",
+			"title": "Primitive de la fonction exponentielle",
+			"fichier": "b46ed512.json",
+			"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+			"avant": ["TSPE-604"],
+			"ajoutes": ["TCOMP-251"]
+		},
+		{
+			"id": "b9d542d5-467c-429e-a4ef-dbc918067673",
+			"title": "Estimer graphiquement une valeur moyenne",
+			"fichier": "b9d542d5.json",
+			"noeud": "Intégration > Valeur moyenne",
+			"avant": ["TSPE-486"],
+			"ajoutes": ["TCOMP-275"]
+		},
+		{
+			"id": "ba77e306-c810-4150-98a8-c9649423c4cc",
+			"title": "Cours : tend vers +∞, converge vers ℓ",
+			"fichier": "ba77e306.json",
+			"noeud": "Suites > Limites de suites > définition",
+			"avant": ["1SPE-220"],
+			"ajoutes": ["TCOMP-203"]
+		},
+		{
+			"id": "bacd052e-9780-4f1d-9f6a-2e97733168a9",
+			"title": "Diagramme en bâtons d'une loi binomiale",
+			"fichier": "bacd052e.json",
+			"noeud": "Probabilités > Loi binomiale",
+			"avant": ["TTECHNO-067"],
+			"ajoutes": ["TCOMP-292"]
+		},
+		{
+			"id": "bd45ed7f-0e09-4777-9f66-1b932cd087d0",
+			"title": "Puissance et inverse d'une exponentielle",
+			"fichier": "bd45ed7f.json",
+			"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+			"avant": ["1SPE-294"],
+			"ajoutes": ["TCOMP-379"]
+		},
+		{
+			"id": "c10096eb-7403-4986-863e-e497ea477f44",
+			"title": "Théorème des valeurs intermédiaires",
+			"fichier": "c10096eb.json",
+			"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+			"avant": ["TSPE-428"],
+			"ajoutes": ["TCOMP-222"]
+		},
+		{
+			"id": "c1e35c06-bcf1-4764-9f3e-bb201d3fcdd7",
+			"title": "Programmer la simulation d'un échantillon en Python",
+			"fichier": "c1e35c06.json",
+			"noeud": "Probabilités > Sommes et concentration > échantillons",
+			"avant": ["TSPE-515"],
+			"ajoutes": ["TCOMP-318"]
+		},
+		{
+			"id": "c79a1c43-18c6-4ea6-b729-d32819d30419",
+			"title": "Solutions de l'équation y′ = ay + b",
+			"fichier": "c79a1c43.json",
+			"noeud": "Équations différentielles > y′ = ay + b",
+			"avant": ["TSPE-466"],
+			"ajoutes": ["TCOMP-248"]
+		},
+		{
+			"id": "cfd13223-e81b-427b-8a99-f7c126b9ad19",
+			"title": "Convexité et croissance de la dérivée",
+			"fichier": "cfd13223.json",
+			"noeud": "Fonctions > Convexité > caractérisations",
+			"avant": ["TSPE-585"],
+			"ajoutes": ["TCOMP-262"]
+		},
+		{
+			"id": "d8c9cb60-e9c5-4f38-a8d9-b5c2b83de908",
+			"title": "Probabilités d'une répétition (n ⩽ 4)",
+			"fichier": "d8c9cb60.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+			"avant": ["1GEN-010", "1TECHNO-093", "1SPE-426"],
+			"ajoutes": ["TCOMP-303"]
+		},
+		{
+			"id": "db8b5dc8-2d2d-41ed-9af5-a4f5551c6aaa",
+			"title": "Un couple appartient-il à A × B ?",
+			"fichier": "db8b5dc8.json",
+			"noeud": "Ensembles > Cardinal et produit cartésien > produit cartésien",
+			"avant": ["2-205"],
+			"ajoutes": ["TCOMP-330"]
+		},
+		{
+			"id": "e6b429b4-e6b4-41a1-b25b-57b66c989ce4",
+			"title": "Produit d'exponentielles",
+			"fichier": "e6b429b4.json",
+			"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+			"avant": ["1SPE-294"],
+			"ajoutes": ["TCOMP-379"]
+		},
+		{
+			"id": "eaf0f7f5-3c73-407c-8fa7-d5233b461e3f",
+			"title": "Démontrer que deux primitives d'une même fonction diffèrent d'une constante",
+			"fichier": "eaf0f7f5.json",
+			"noeud": "Équations différentielles > y′ = f > primitives : notion",
+			"avant": ["TSPE-471"],
+			"ajoutes": ["TCOMP-256"]
+		},
+		{
+			"id": "eeb72d3a-8a31-494a-afcf-6a6a580dfe69",
+			"title": "Convexité : position par rapport aux tangentes",
+			"fichier": "eeb72d3a.json",
+			"noeud": "Fonctions > Convexité > caractérisations",
+			"avant": ["TSPE-411"],
+			"ajoutes": ["TCOMP-261"]
+		},
+		{
+			"id": "ef34cc66-8aac-4e06-8cb0-d6c4acf93997",
+			"title": "Cours : loi de Bernoulli",
+			"fichier": "ef34cc66.json",
+			"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+			"avant": ["1TECHNO-097"],
+			"ajoutes": ["TCOMP-286"]
+		},
+		{
+			"id": "ef8ade24-f79c-4bd8-b51c-77852ed0496c",
+			"title": "Interpolation ou extrapolation ?",
+			"fichier": "ef8ade24.json",
+			"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+			"avant": ["1GEN-005"],
+			"ajoutes": ["TCOMP-324"]
+		},
+		{
+			"id": "f2ed0ea0-e285-49fc-93df-9e388cc36eb0",
+			"title": "Répéter une épreuve de Bernoulli",
+			"fichier": "f2ed0ea0.json",
+			"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+			"avant": ["1GEN-010", "1TECHNO-093", "1SPE-339"],
+			"ajoutes": ["TCOMP-303"]
+		},
+		{
+			"id": "f3957863-98db-49b8-a739-c32c1c974e21",
+			"title": "Méthode : montrer qu'une équation a exactement une solution",
+			"fichier": "f3957863.json",
+			"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+			"avant": ["TSPE-429"],
+			"ajoutes": ["TCOMP-339"]
+		},
+		{
+			"id": "f3cb0c7a-5fa9-4578-ba55-769581dcc64b",
+			"title": "Représenter une série à deux variables par un nuage de points",
+			"fichier": "f3cb0c7a.json",
+			"noeud": "Statistiques > Statistique à deux variables > nuage de points",
+			"avant": ["1TECHNO-085", "1GEN-002"],
+			"ajoutes": ["TCOMP-325"]
+		},
+		{
+			"id": "f8d3aff1-a924-4db6-966c-4d827b6ef298",
+			"title": "Programmer la méthode de Newton avec un test d'arrêt en Python",
+			"fichier": "f8d3aff1.json",
+			"noeud": "Fonctions > Continuité > encadrement d'une solution",
+			"avant": ["TSPE-434"],
+			"ajoutes": ["TCOMP-349"]
+		},
+		{
+			"id": "fe7f5218-5a09-4ef4-844b-e0d1202dda83",
+			"title": "Théorème des valeurs intermédiaires : cas strictement monotone",
+			"fichier": "fe7f5218.json",
+			"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+			"avant": ["TSPE-429"],
+			"ajoutes": ["TCOMP-339"]
+		}
+	]
+}

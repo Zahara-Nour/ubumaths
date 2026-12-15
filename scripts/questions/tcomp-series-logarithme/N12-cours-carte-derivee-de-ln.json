@@ -1,0 +1,47 @@
+{
+	"id": "029e053c-5304-4831-821f-c596729654cc",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > dérivée",
+		"point": "TCOMP-227"
+	},
+	"title": "Cours : dérivée de ln et de ln u (carte)",
+	"description": "Carte de cours : ln′(x) = 1/x, ln strictement croissante, (ln u)′ = u′/u (u > 0), exemple ln(x² + 1)",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est la dérivée de $\\ln$ ? Qu'en déduit-on sur son sens de variation ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La fonction $\\ln$ est dérivable sur $\\left]0\\,;+\\infty\\right[$ et $\\ln'(x)=\\dfrac{1}{x}$.",
+					"Comme $\\dfrac{1}{x}>0$ pour $x>0$, la fonction $\\ln$ est **strictement croissante** sur $\\left]0\\,;+\\infty\\right[$.",
+					"Si $u$ est dérivable et **strictement positive** sur un intervalle $I$, alors $\\ln u$ est dérivable sur $I$ et $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$.",
+					"Exemple : $\\left(\\ln\\left(x^{2}+1\\right)\\right)'=\\dfrac{2x}{x^{2}+1}$."
+				]
+			},
+			"hint": "Pense au signe de $\\dfrac{1}{x}$ quand $x>0$."
+		},
+		{
+			"statement": "Comment dériver $x\\mapsto\\ln\\left(u(x)\\right)$ ? Dérive $\\ln\\left(x^{2}+1\\right)$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La fonction $\\ln$ est dérivable sur $\\left]0\\,;+\\infty\\right[$ et $\\ln'(x)=\\dfrac{1}{x}$.",
+					"Comme $\\dfrac{1}{x}>0$ pour $x>0$, la fonction $\\ln$ est **strictement croissante** sur $\\left]0\\,;+\\infty\\right[$.",
+					"Si $u$ est dérivable et **strictement positive** sur un intervalle $I$, alors $\\ln u$ est dérivable sur $I$ et $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$.",
+					"Exemple : $\\left(\\ln\\left(x^{2}+1\\right)\\right)'=\\dfrac{2x}{x^{2}+1}$."
+				]
+			},
+			"hint": "La dérivée de la fonction « intérieure » passe au numérateur."
+		}
+	],
+	"testSpecs": []
+}

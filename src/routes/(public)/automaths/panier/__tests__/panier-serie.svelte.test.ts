@@ -41,6 +41,11 @@ async function seedTemplatesCache(templates: unknown[] = []) {
 	vi.unstubAllGlobals();
 }
 
+/** Le partage est dans une fenêtre, ouverte par le bouton « Partager » de la barre */
+async function openShare() {
+	await page.getByRole('button', { name: 'Partager' }).click();
+}
+
 async function renderPanier(userRole: string | null) {
 	await seedTemplatesCache();
 	const main = document.body.appendChild(document.createElement('main'));
@@ -71,24 +76,29 @@ describe('Panier — série (C18)', () => {
 
 	it('prof : « Enregistrer comme série » est proposé', async () => {
 		await renderPanier('teacher');
-		await expect.element(page.getByText('Enregistrer comme série')).toBeVisible();
+		await expect
+			.element(page.getByRole('button', { name: 'Enregistrer comme série' }))
+			.toBeVisible();
 	});
 
 	it('admin : « Enregistrer comme série » est proposé', async () => {
 		await renderPanier('admin');
-		await expect.element(page.getByText('Enregistrer comme série')).toBeVisible();
+		await expect
+			.element(page.getByRole('button', { name: 'Enregistrer comme série' }))
+			.toBeVisible();
 	});
 
 	it('élève et visiteur : pas d’enregistrement de série', async () => {
 		for (const role of ['student', null]) {
 			const { container, unmount } = await renderPanier(role);
-			expect(container.textContent).not.toContain('Enregistrer comme série');
+			expect(container.querySelector('[aria-label="Enregistrer comme série"]')).toBeNull();
 			await unmount();
 		}
 	});
 
 	it('« Copier le lien » par défaut : lien SANS forme vers le panier, et toast', async () => {
 		await renderPanier('student');
+		await openShare();
 		await page.getByRole('button', { name: 'Copier le lien' }).click();
 
 		await vi.waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
@@ -105,6 +115,7 @@ describe('Panier — série (C18)', () => {
 
 	it('Q44 : forme « Flash-cards » → lien qui lance la série sous cette forme', async () => {
 		await renderPanier('student');
+		await openShare();
 		await page.getByRole('combobox', { name: 'Forme du lien' }).click();
 		await page.getByRole('option', { name: 'Flash-cards' }).click();
 		await page.getByRole('button', { name: 'Copier le lien' }).click();
@@ -118,6 +129,7 @@ describe('Panier — série (C18)', () => {
 
 	it('Q44 : « Course aux nombres » → le lien porte le temps limite réglé', async () => {
 		await renderPanier('student');
+		await openShare();
 		await page.getByRole('combobox', { name: 'Forme du lien' }).click();
 		await page.getByRole('option', { name: 'Course aux nombres' }).click();
 		await expect.element(page.getByLabelText('Temps limite (minutes)')).toHaveValue(5);
@@ -133,6 +145,7 @@ describe('Panier — série (C18)', () => {
 
 	it('Q44 : temps limite hors de 1 à 60 min → rien n’est copié, message', async () => {
 		await renderPanier('student');
+		await openShare();
 		await page.getByRole('combobox', { name: 'Forme du lien' }).click();
 		await page.getByRole('option', { name: 'Course aux nombres' }).click();
 		await page.getByLabelText('Temps limite (minutes)').fill('90');
@@ -147,6 +160,7 @@ describe('Panier — série (C18)', () => {
 	it('presse-papiers refusé : toast d’erreur', async () => {
 		writeText.mockRejectedValueOnce(new Error('refusé'));
 		await renderPanier(null);
+		await openShare();
 		await page.getByRole('button', { name: 'Copier le lien' }).click();
 
 		await vi.waitFor(() =>
@@ -162,7 +176,7 @@ describe('Panier — série (C18)', () => {
 			);
 		try {
 			await renderPanier('teacher');
-			await page.getByText('Enregistrer comme série').click();
+			await page.getByRole('button', { name: 'Enregistrer comme série' }).click();
 			await page.getByLabelText('Titre').fill('Tables de 7');
 			await page.getByRole('button', { name: 'Enregistrer', exact: true }).click();
 
@@ -184,7 +198,7 @@ describe('Panier — série (C18)', () => {
 			.mockResolvedValue(new Response(JSON.stringify({ error: 'Titre requis' }), { status: 400 }));
 		try {
 			await renderPanier('teacher');
-			await page.getByText('Enregistrer comme série').click();
+			await page.getByRole('button', { name: 'Enregistrer comme série' }).click();
 			await page.getByLabelText('Titre').fill('x');
 			await page.getByRole('button', { name: 'Enregistrer', exact: true }).click();
 
@@ -193,5 +207,42 @@ describe('Panier — série (C18)', () => {
 		} finally {
 			fetchSpy.mockRestore();
 		}
+	});
+
+	it('ligne à 0 : gardée, mais absente du lien ; le résumé la compte à part', async () => {
+		const OTHER_ID = '22222222-2222-4222-8222-222222222222';
+		questionCart.addToCart(OTHER_ID, 1, 20);
+		questionCart.decrementQuantity(OTHER_ID);
+		await renderPanier('student');
+
+		await vi.waitFor(() =>
+			expect(
+				document.querySelector('[data-resume-serie]')?.textContent?.replace(/\s+/g, ' ').trim()
+			).toBe('3 questions · 1 modèle · 1 à 0')
+		);
+		await openShare();
+		await page.getByRole('button', { name: 'Copier le lien' }).click();
+		await vi.waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
+		const link = new URL(writeText.mock.calls[0][0] as string);
+		expect(parseSeriesLink(link.searchParams)).toMatchObject({
+			success: true,
+			lines: [{ templateId: TEMPLATE_ID, quantity: 3 }]
+		});
+		expect(questionCart.allItems).toHaveLength(2);
+	});
+
+	it('toutes les lignes à 0 : Commencer, Partager, Enregistrer indisponibles, et pourquoi', async () => {
+		questionCart.updateQuantity(TEMPLATE_ID, 0);
+		await renderPanier('teacher');
+
+		for (const name of ['Commencer', 'Partager', 'Enregistrer comme série']) {
+			const button = page.getByRole('button', { name, exact: true });
+			await expect.element(button).toHaveAttribute('aria-disabled', 'true');
+			await expect
+				.element(button)
+				.toHaveAccessibleDescription('Toutes les questions sont à 0 répétition');
+		}
+		await page.getByRole('button', { name: 'Partager', exact: true }).click({ force: true });
+		expect(document.querySelector('[role="dialog"]')).toBeNull();
 	});
 });

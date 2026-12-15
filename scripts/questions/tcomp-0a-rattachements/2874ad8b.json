@@ -1,0 +1,220 @@
+{
+	"id": "2874ad8b-a562-4847-b684-2fd226e3ae0c",
+	"title": "Une étape de dichotomie à la main",
+	"description": "Le signe de f au milieu de l'intervalle donne la moitié qui contient la solution : intervalle suivant de la dichotomie.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"hint": "Garde la moitié aux bornes de laquelle $f$ prend des valeurs de signes contraires.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+(1-sign(fm))/2*(m-a);d}}",
+					"expectedErrors": [
+						{
+							"label": "Mauvaise moitié",
+							"answer": "{{eval:a+(1+sign(fm))/2*(m-a)}}",
+							"message": "{{if:fm>0|$f\\left( m \\right)$ est positif, comme $f$ à la borne de droite : $\\alpha$ est dans la moitié de gauche.|$f\\left( m \\right)$ est négatif, comme $f$ à la borne de gauche : $\\alpha$ est dans la moitié de droite.}}"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m+(1-sign(fm))/2*(b-m);d}}",
+					"expectedErrors": [
+						{
+							"label": "Mauvaise moitié",
+							"answer": "{{eval:m+(1+sign(fm))/2*(b-m)}}",
+							"message": "{{if:fm>0|$f\\left( m \\right)$ est positif, comme $f$ à la borne de droite : $\\alpha$ est dans la moitié de gauche.|$f\\left( m \\right)$ est négatif, comme $f$ à la borne de gauche : $\\alpha$ est dans la moitié de droite.}}"
+						}
+					]
+				}
+			],
+			"statement": "La fonction $f$ définie par $f(x)=x^2-{{c}}$ est continue et strictement croissante sur $\\left[0\\,;+\\infty\\right[$. L'équation $f(x)=0$ admet une unique solution $\\alpha=\\sqrt{ {{c}} }$ dans $\\left[{{a}}\\,;{{b}}\\right]$, car $f({{a}})={{eval:a^2-c}}<0$ et $f({{b}})={{eval:b^2-c}}>0$.\n\nOn applique une étape de la méthode de dichotomie : le milieu de $\\left[{{a}}\\,;{{b}}\\right]$ est $m={{m}}$, et $f(m)={{fmt}}$. Dans quel intervalle d'amplitude $0{,}5$ se trouve $\\alpha$ ?\n\n$?<\\alpha<?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|5|6|7|8|10|11|12|13|14|15|17|18|19|20|21|22|23|24"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:floor(sqrt(c))}}"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+1}}"
+				},
+				{
+					"name": "m",
+					"expression": "{{eval:(a+b)/2;d}}"
+				},
+				{
+					"name": "fm",
+					"expression": "{{eval:m^2-c}}"
+				},
+				{
+					"name": "fmt",
+					"expression": "{{eval:fm;d}}"
+				}
+			],
+			"conditions": ["fm != 0"],
+			"correction": {
+				"steps": [
+					"$f({{a}})<0$, $f({{b}})>0$ et $f(m)={{fmt}}$ {{if:fm>0|est positif : $f$ change de signe entre ${{a}}$ et $m$.|est négatif : $f$ change de signe entre $m$ et ${{b}}$.}}",
+					"$f$ est continue et strictement croissante : d'après le corollaire du théorème des valeurs intermédiaires, $\\textcolor{{{color:primary.0}}}{ {{eval:a+(1-sign(fm))/2*(m-a);d}}<\\alpha<{{eval:m+(1-sign(fm))/2*(b-m);d}} }$."
+				]
+			}
+		},
+		{
+			"hint": "Garde la moitié aux bornes de laquelle $f$ prend des valeurs de signes contraires.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+(1-sign(fm))/2*(m-a);d}}",
+					"expectedErrors": [
+						{
+							"label": "Mauvaise moitié",
+							"answer": "{{eval:a+(1+sign(fm))/2*(m-a)}}",
+							"message": "{{if:fm>0|$f\\left( m \\right)$ est positif, comme $f$ à la borne de droite : $\\alpha$ est dans la moitié de gauche.|$f\\left( m \\right)$ est négatif, comme $f$ à la borne de gauche : $\\alpha$ est dans la moitié de droite.}}"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m+(1-sign(fm))/2*(b-m);d}}",
+					"expectedErrors": [
+						{
+							"label": "Mauvaise moitié",
+							"answer": "{{eval:m+(1+sign(fm))/2*(b-m)}}",
+							"message": "{{if:fm>0|$f\\left( m \\right)$ est positif, comme $f$ à la borne de droite : $\\alpha$ est dans la moitié de gauche.|$f\\left( m \\right)$ est négatif, comme $f$ à la borne de gauche : $\\alpha$ est dans la moitié de droite.}}"
+						}
+					]
+				}
+			],
+			"statement": "La fonction $f$ définie par $f(x)=x^3+2x-{{c}}$ est continue et strictement croissante sur $\\mathbb{R}$. L'équation $f(x)=0$ admet une unique solution $\\alpha$ dans $\\left[{{a}}\\,;{{b}}\\right]$, car $f({{a}})={{eval:3-c}}<0$ et $f({{b}})={{eval:12-c}}>0$.\n\nOn applique une étape de la méthode de dichotomie : le milieu de $\\left[{{a}}\\,;{{b}}\\right]$ est $m={{m}}$, et $f(m)={{fmt}}$. Dans quel intervalle d'amplitude $0{,}5$ se trouve $\\alpha$ ?\n\n$?<\\alpha<?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "4..11"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:1}}"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:2}}"
+				},
+				{
+					"name": "m",
+					"expression": "{{eval:3/2;d}}"
+				},
+				{
+					"name": "fm",
+					"expression": "{{eval:6.375-c}}"
+				},
+				{
+					"name": "fmt",
+					"expression": "{{eval:fm;d}}"
+				}
+			],
+			"conditions": ["fm != 0"],
+			"correction": {
+				"steps": [
+					"$f({{a}})<0$, $f({{b}})>0$ et $f(m)={{fmt}}$ {{if:fm>0|est positif : $f$ change de signe entre ${{a}}$ et $m$.|est négatif : $f$ change de signe entre $m$ et ${{b}}$.}}",
+					"$f$ est continue et strictement croissante : d'après le corollaire du théorème des valeurs intermédiaires, $\\textcolor{{{color:primary.0}}}{ {{eval:a+(1-sign(fm))/2*(m-a);d}}<\\alpha<{{eval:m+(1-sign(fm))/2*(b-m);d}} }$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2{,}5", "3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "7"
+			},
+			"description": "c = 7 : f(2,5) < 0 → 2,5 < α < 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2", "2{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( m \\right)$ est négatif, comme $f$ à la borne de gauche : $\\alpha$ est dans la moitié de droite."
+			},
+			"variables": {
+				"c": "7"
+			},
+			"description": "Erreur : mauvaise moitié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2", "2{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "5"
+			},
+			"description": "c = 5 : f(2,5) > 0 → 2 < α < 2,5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2{,}5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( m \\right)$ est positif, comme $f$ à la borne de droite : $\\alpha$ est dans la moitié de gauche."
+			},
+			"variables": {
+				"c": "5"
+			},
+			"description": "Erreur : mauvaise moitié (c = 5)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1{,}5", "2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "9"
+			},
+			"description": "c = 9 : f(1,5) < 0 → 1,5 < α < 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1", "1{,}5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "5"
+			},
+			"description": "c = 5 : f(1,5) > 0 → 1 < α < 1,5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1{,}5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( m \\right)$ est positif, comme $f$ à la borne de droite : $\\alpha$ est dans la moitié de gauche."
+			},
+			"variables": {
+				"c": "5"
+			},
+			"description": "Erreur : mauvaise moitié (c = 5)",
+			"variationIndex": 1
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-348"]
+	}
+}

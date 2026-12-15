@@ -20,9 +20,10 @@ import { substitute } from '../../eval/substitute';
 import { substituteFunction } from '../../eval/function-bindings';
 import { parse } from '../core/pipeline';
 import { getFunction } from '../core/eval-state';
-import { intervalWord } from '../core/interval-words';
 import { typedExpressionRefusal } from '../core/limit-answer';
+import { NOT_BIJECTIVE } from '../core/context-reciprocals';
 import {
+	reciprocalLineParts,
 	reciprocalLineRefusal,
 	reciprocalOfExpression,
 	reciprocalOfNamedFunction,
@@ -51,9 +52,10 @@ export class ReciprocalCommand extends BaseCommand {
 
 	execute(ctx: CommandContext): CommandResult {
 		// Tapée seule : un refus, jamais « la dernière expression » du terminal
-		const word = intervalWord(ctx.input.trim(), 'detect');
-		const body = (word === null ? ctx.input : word.before).trim();
-		const on = word === null ? undefined : word.after.trim();
+		// `sur I`, ou `avec` / `dans`, lus comme `sur` (V154)
+		const parts = reciprocalLineParts(ctx.input);
+		if (!parts.ok) return refusal(parts.message);
+		const { body, on } = parts;
 		const missing = reciprocalLineRefusal(body);
 		if (missing !== null) return refusal(missing);
 
@@ -126,15 +128,20 @@ function withSessionValues(ast: MathNode, ctx: CommandContext, letter: string): 
 }
 
 function resultOf(conclusion: ReciprocalConclusion): CommandResult {
-	if (!conclusion.ok) return refusal(conclusion.message);
+	if (!conclusion.ok) return refusal(conclusion.message, conclusion.formulas === true);
 	return {
 		success: true,
 		output: conclusion.output,
 		ast: conclusion.expression,
-		answer: conclusion.answer
+		answer: conclusion.answer,
+		steps: conclusion.steps
 	};
 }
 
-function refusal(message: string): CommandResult {
-	return { success: false, output: '', error: { code: 'INPUT_REFUSED', message } };
+function refusal(message: string, formulas = false): CommandResult {
+	return {
+		success: false,
+		output: '',
+		error: { code: formulas ? NOT_BIJECTIVE : 'INPUT_REFUSED', message }
+	};
 }

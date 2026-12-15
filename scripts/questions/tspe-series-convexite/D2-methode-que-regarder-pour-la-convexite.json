@@ -1,0 +1,230 @@
+{
+	"id": "bf866011-2684-4a39-8c12-d9d127afbee4",
+	"rangement": {
+		"noeud": "Fonctions > Convexité > caractérisations",
+		"point": "TSPE-586"
+	},
+	"title": "Méthode : que regarder pour étudier la convexité ?",
+	"description": "Choix, sans calculer : que regarder pour la convexité selon ce qu'on connaît (f, courbe de f′, courbe de f″, tableau de f′)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît l'expression de $f(x)$, et $f$ est deux fois dérivable. Pour étudier la convexité de $f$, on étudie :\n\n```choix\n- le signe de $f''(x)$\n- le signe de $f'(x)$\n- le sens de variation de $f$\n- le signe de $f(x)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule $f'$, puis $f''$.",
+					"$f$ est convexe là où $\\textcolor{{{color:primary.0}}}{f''\\geqslant 0}$, concave là où $f''\\leqslant 0$."
+				]
+			},
+			"hint": "Choisis la caractérisation qui se lit directement sur ce qu'on te donne."
+		},
+		{
+			"statement": "On connaît seulement la **courbe de $f'$**. Pour lire la convexité de $f$, on regarde :\n\n```choix\n- le sens de variation de $f'$\n- le signe de $f'$\n- les points où la courbe de $f'$ coupe l'axe des abscisses\n- la position de la courbe de $f'$ par rapport à ses tangentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est convexe $\\iff$ $f'$ est croissante.",
+					"On lit donc les intervalles où $\\textcolor{{{color:primary.0}}}{f'\\text{ croît}}$ (convexe) et où elle décroît (concave). Le signe de $f'$ donne les variations de $f$, pas sa convexité."
+				]
+			},
+			"hint": "Choisis la caractérisation qui se lit directement sur ce qu'on te donne."
+		},
+		{
+			"statement": "On connaît seulement la **courbe de $f''$**. Pour lire la convexité de $f$, on regarde :\n\n```choix\n- le signe de $f''$ (position de sa courbe par rapport à l'axe des abscisses)\n- le sens de variation de $f''$\n- les extremums de $f''$\n- la position de la courbe de $f''$ par rapport à ses tangentes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est convexe $\\iff$ $f''\\geqslant 0$.",
+					"On lit où la courbe de $f''$ est $\\textcolor{{{color:primary.0}}}{\\text{au-dessus de l'axe}}$ (convexe) ou en dessous (concave)."
+				]
+			},
+			"hint": "Choisis la caractérisation qui se lit directement sur ce qu'on te donne."
+		},
+		{
+			"statement": "On connaît le **tableau de variations de $f'$**. Pour la convexité de $f$, on lit :\n\n```choix\n- les intervalles où $f'$ est croissante ou décroissante\n- le signe de $f'$\n- les valeurs extrêmes de $f'$\n- les variations de $f$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est convexe là où $f'$ est croissante, concave là où elle est décroissante.",
+					"Le tableau donne directement les $\\textcolor{{{color:primary.0}}}{\\text{variations de } f'}$."
+				]
+			},
+			"hint": "Choisis la caractérisation qui se lit directement sur ce qu'on te donne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "signe de f″",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe de f′",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : variations de f",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de f",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "variations de f′",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe de f′",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : zéros de f′",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tangentes de f′",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe de f″",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : variations de f″",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : extremums de f″",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tangentes de f″",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "variations de f′",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe de f′",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : extremums de f′",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : variations de f",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

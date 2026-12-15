@@ -1,0 +1,45 @@
+{
+	"id": "fc7e86be-0bdf-4833-a30c-32dc5ef1163f",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > asymptotes",
+		"point": "TCOMP-219"
+	},
+	"title": "Cours : asymptote horizontale, asymptote verticale (complémentaires)",
+	"description": "Carte de cours : limite finie en ±∞ et asymptote horizontale, limite infinie en a et asymptote verticale",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quel lien y a-t-il entre une limite et une asymptote horizontale ? Et une asymptote verticale ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Limite finie à l'infini.** Si $f(x)$ tend vers un réel $\\ell$ quand $x$ tend vers $+\\infty$ (ou $-\\infty$), la droite d'équation $y=\\ell$ est **asymptote horizontale** à la courbe de $f$.",
+					"**Limite infinie en un réel.** Si $f(x)$ tend vers $+\\infty$ ou $-\\infty$ quand $x$ tend vers $a$, la droite d'équation $x=a$ est **asymptote verticale** à la courbe de $f$.",
+					"Exemple : $f(x)=2+\\dfrac{1}{x-1}$ tend vers $2$ en $\\pm\\infty$ (asymptote $y=2$) et vers $\\pm\\infty$ en $1$ (asymptote $x=1$)."
+				]
+			},
+			"hint": "Une limite finie se lit sur une droite horizontale ; une limite infinie, sur une droite verticale."
+		},
+		{
+			"statement": "La fonction $f(x)=2+\\dfrac{1}{x-1}$ a-t-elle des asymptotes ? Lesquelles ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Limite finie à l'infini.** Si $f(x)$ tend vers un réel $\\ell$ quand $x$ tend vers $+\\infty$ (ou $-\\infty$), la droite d'équation $y=\\ell$ est **asymptote horizontale** à la courbe de $f$.",
+					"**Limite infinie en un réel.** Si $f(x)$ tend vers $+\\infty$ ou $-\\infty$ quand $x$ tend vers $a$, la droite d'équation $x=a$ est **asymptote verticale** à la courbe de $f$.",
+					"Exemple : $f(x)=2+\\dfrac{1}{x-1}$ tend vers $2$ en $\\pm\\infty$ (asymptote $y=2$) et vers $\\pm\\infty$ en $1$ (asymptote $x=1$)."
+				]
+			},
+			"hint": "Cherche la limite en $\\pm\\infty$, puis en $1$."
+		}
+	],
+	"testSpecs": []
+}

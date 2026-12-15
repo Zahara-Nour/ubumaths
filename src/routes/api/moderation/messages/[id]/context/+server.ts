@@ -2,6 +2,11 @@ import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
+import {
+	listReportedMessageAttachments,
+	type ReportedAttachment
+} from '#lib/server/moderation-attachments.ts';
 
 const logger = createServerLogger('api/moderation/messages/[id]/context/+server');
 
@@ -9,7 +14,10 @@ const logger = createServerLogger('api/moderation/messages/[id]/context/+server'
  * GET /api/moderation/messages/[id]/context
  *
  * Get surrounding messages for context when reviewing a reported message.
- * Returns the reported message plus N messages before it.
+ * Returns the reported message plus N messages before it, and the attachments of the
+ * reported message ONLY (écart L143, décision de David du 2026-12-05 : jamais celles
+ * des messages de contexte). Chaque pièce jointe s'ouvre par
+ * GET /api/moderation/messages/[id]/attachments/[attachmentId].
  *
  * URL params:
  * - id: UUID - Message ID to get context for
@@ -64,5 +72,17 @@ export const GET: RequestHandler = async ({ params, url, locals }) => {
 		throw error(500, 'Failed to get message context');
 	}
 
-	return Response.json({ messages: data || [] });
+	// 6. Pièces jointes du message signalé (liste vide s'il n'est pas signalé)
+	let reportedAttachments: ReportedAttachment[];
+	try {
+		reportedAttachments = await listReportedMessageAttachments(
+			createServiceRoleClient(),
+			messageId
+		);
+	} catch (err) {
+		logger.error('Failed to list reported message attachments:', err);
+		throw error(500, 'Failed to get message context');
+	}
+
+	return Response.json({ messages: data || [], reported_attachments: reportedAttachments });
 };

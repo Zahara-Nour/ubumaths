@@ -82,7 +82,16 @@ import {
 } from '../factory';
 import { toPolynomial } from '../factor/polynomial';
 import { getBuiltinDomain, hasRestrictedDomain, getBuiltinRangeEntry } from './builtins';
-import { isNegativeInfinity, isPositiveInfinity } from '#lib/mathAST/guards.ts';
+import {
+	isAddition,
+	isDelimiter,
+	isDivision,
+	isMultiplication,
+	isNegativeInfinity,
+	isOpposite,
+	isPositiveInfinity,
+	isSubtraction
+} from '#lib/mathAST/guards.ts';
 import { ZERO_TOLERANCE } from '../common';
 import {
 	solveLinearInequality,
@@ -831,6 +840,37 @@ function getPeriodicExclusionDomain(
 }
 
 /**
+ * Le rationnel exact d'une constante écrite avec des opérations : `extractLinearForm`
+ * rend `2·1` pour le coefficient de `2(x + 1)` et `2·1` pour son décalage ;
+ * lus tels quels, ils n'étaient pas rationnels et la famille sortait en
+ * valeurs approchées à seize décimales (V146). `null` dès qu'un morceau n'est
+ * pas rationnel.
+ */
+function foldedRational(node: MathNode): Rational | null {
+	const direct = constantRational(node);
+	if (direct !== null) return direct;
+	if (isDelimiter(node)) return foldedRational(node.content);
+	if (isOpposite(node)) {
+		const inner = foldedRational(node.operand);
+		return inner === null ? null : negRational(inner);
+	}
+	if (isMultiplication(node) || isAddition(node) || isSubtraction(node)) {
+		const left = foldedRational(node.left);
+		const right = foldedRational(node.right);
+		if (left === null || right === null) return null;
+		if (isMultiplication(node)) return mulRational(left, right);
+		return isAddition(node) ? addRational(left, right) : subRational(left, right);
+	}
+	if (isDivision(node)) {
+		const top = foldedRational(node.numerator);
+		const bottom = foldedRational(node.denominator);
+		if (top === null || bottom === null || isRationalZero(bottom)) return null;
+		return divRational(top, bottom);
+	}
+	return null;
+}
+
+/**
  * Create a periodic exclusion domain for a trigonometric function with linear argument.
  *
  * For f(ax + b) where f is tan, sec, cot, or csc:
@@ -848,8 +888,8 @@ function createLinearPeriodicExclusion(
 	offsetNode: MathNode | null
 ): Domain | null {
 	// Coefficients rationnels exacts : base et période exactes (π/4, π/2)
-	const aExact = constantRational(coeffNode);
-	const bExact = offsetNode ? constantRational(offsetNode) : RATIONAL_ZERO;
+	const aExact = foldedRational(coeffNode);
+	const bExact = offsetNode ? foldedRational(offsetNode) : RATIONAL_ZERO;
 	if (aExact && bExact && !isRationalZero(aExact)) {
 		// a·x + b = s + kπ → x = (s − b)/a + kπ/a, s = π/2 (tan, sec) ou 0
 		const piCoefficient = divRational(

@@ -520,8 +520,14 @@ test('#2347 — combinaison en fractions : u, v, w dessinés et nommés sur le t
 	await expect(formulas.nth(1)).toContainText(
 		'\\frac{1}{3}\\vec{u}+\\frac{1}{3}\\vec{v}+\\frac{1}{3}\\vec{w}'
 	);
-	const box = await formulas.nth(1).boundingBox();
-	expect(box?.width ?? 0, 'formule dessinée').toBeGreaterThan(20);
+	// Dessinée quand MathLive est chargé : sous la charge de la nuit, après la
+	// première lecture (rouge du 2026-12-04, vert joué seul) → attendre
+	await expect
+		.poll(async () => (await formulas.nth(1).boundingBox())?.width ?? 0, {
+			message: 'formule dessinée',
+			timeout: 15_000
+		})
+		.toBeGreaterThan(20);
 	const html = await sentence.innerHTML();
 	console.log(
 		`#2347 ${projectName()} : phrase = « ${(await sentence.innerText()).replace(/\s+/g, ' ')} »`
@@ -1413,7 +1419,8 @@ test('#2306 — 2-298 « Représenter un vecteur » : origine libre (Origine pui
 	const { seed, instance } = await findSeed(
 		page,
 		MODELS.tracerVecteur,
-		(i) => !i.statement.includes('depuis A')
+		// Origine libre : ni « depuis A » (xa, ya) ni extrémité imposée « vers B » (xb, yb, outil 93)
+		(i) => !('xa' in i.vars) && !('xb' in i.vars)
 	);
 	const a = Number(instance.vars.a);
 	const b = Number(instance.vars.b);
@@ -1482,7 +1489,12 @@ test('#2296 — 2-316 droite d’équation réduite : deux points justes → ver
 	const { seed, instance } = await findSeed(
 		page,
 		MODELS.droiteReduite,
-		(i) => i.statement.includes('Trace la droite') && !i.statement.includes('dfrac')
+		// y = mx + p : les variations y = mx et y = p (2026-12-01) n'ont pas les deux variables
+		(i) =>
+			i.statement.includes('Trace la droite') &&
+			!i.statement.includes('dfrac') &&
+			'm' in i.vars &&
+			'p' in i.vars
 	);
 	const m = Number(instance.vars.m);
 	const p = Number(instance.vars.p);

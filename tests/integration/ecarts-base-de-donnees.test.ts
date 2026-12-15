@@ -2,10 +2,11 @@
  * Preuves du registre des écarts — suppressions en cascade (base locale)
  * =====================================================================
  *
- * Deux écarts de `docs/ecarts/registre.md` (L112, L113), corrigés le
- * 2026-11-28 par la migration `suppressions_refusees_points_exercices` : une
- * suppression qui effaçait en silence du travail d'élève ou une trace du
- * cahier de texte est désormais REFUSÉE. Chacun a ici :
+ * Écart L112 de `docs/ecarts/registre.md`, corrigé le 2026-11-28 par la
+ * migration `suppressions_refusees_points_exercices` : une suppression qui
+ * effaçait en silence du travail d'élève est désormais REFUSÉE. (L113, l'exercice
+ * cité par une ancienne activité de séance, est parti avec la table
+ * `journal_entry_activities` le 2026-12-09.) Il a ici :
  *
  *  - un **témoin** : le même geste, sur un cas permis, marche ;
  *  - ses **preuves** : la suppression refusée, les données toujours là.
@@ -19,8 +20,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
 	cleanupAllTestData,
-	createServiceRoleClient,
-	insertTestExercise
+	createServiceRoleClient
 } from '../helpers/database/trigger-test-helpers';
 import { TestData } from '../helpers/database/test-data-factory';
 
@@ -31,9 +31,6 @@ const service = createServiceRoleClient() as unknown as SupabaseClient;
 // Variables
 const nodeIds: string[] = [];
 const pointIds: string[] = [];
-const exerciseIds: string[] = [];
-const entryIds: string[] = [];
-const classIds: string[] = [];
 
 // Functions
 async function insertId(table: string, row: Record<string, unknown>): Promise<string> {
@@ -89,10 +86,6 @@ describe('preuves des écarts — suppressions en cascade (base locale)', () => 
 
 	afterAll(async () => {
 		// Enfants d'abord : ce que la preuve n'a pas pu supprimer est encore là.
-		await service.from('journal_entry_activities').delete().in('entry_id', entryIds);
-		await service.from('class_journal_entries').delete().in('id', entryIds);
-		await service.from('exercises').delete().in('id', exerciseIds);
-		await service.from('classes').delete().in('id', classIds);
 		await service.from('student_point_state').delete().in('point_id', pointIds);
 		await service.from('curriculum_points').delete().in('id', pointIds);
 		for (const kind of ['notion', 'branch']) {
@@ -131,53 +124,6 @@ describe('preuves des écarts — suppressions en cascade (base locale)', () => 
 
 		it('L112 : la suppression est refusée, l’acquisition de l’élève est toujours là', () => {
 			expect(etatsRestants).toBe(1);
-		});
-	});
-
-	describe('suppression d’un exercice cité par une séance du cahier de texte', () => {
-		let libresRestants: number;
-		let citesRestants: number;
-		let codeDuRefus: string | undefined;
-
-		beforeAll(async () => {
-			const prof = await TestData.profile().withRole('teacher').create();
-
-			const libre = await insertTestExercise({ createdBy: prof.id });
-			exerciseIds.push(libre.id);
-			await service.from('exercises').delete().eq('id', libre.id);
-			libresRestants = await compter('exercises', 'id', libre.id);
-
-			const cite = await insertTestExercise({ createdBy: prof.id });
-			exerciseIds.push(cite.id);
-			const classe = await TestData.class().withName('5e Preuves').create();
-			classIds.push(classe.id);
-			const seance = await insertId('class_journal_entries', {
-				class_id: classe.id,
-				entry_date: '2026-02-10'
-			});
-			entryIds.push(seance);
-			await insertId('journal_entry_activities', {
-				entry_id: seance,
-				kind: 'exercise',
-				exercise_id: cite.id
-			});
-			const { error: refus } = await service.from('exercises').delete().eq('id', cite.id);
-			codeDuRefus = refus?.code;
-			citesRestants = await compter('exercises', 'id', cite.id);
-		});
-
-		it('témoin : un exercice qu’aucune séance ne cite se supprime', () => {
-			expect(libresRestants).toBe(0);
-		});
-
-		it('L113 : l’exercice cité par une séance reste, la séance garde sa trace', () => {
-			expect(citesRestants).toBe(1);
-		});
-
-		// Refus VOULU (ON DELETE NO ACTION, 23503), plus l'accident du CHECK de
-		// forme (23514) : c'est ce code que l'appli traduit pour le prof
-		it('L113 : le refus est celui de la clé étrangère', () => {
-			expect(codeDuRefus).toBe('23503');
 		});
 	});
 });

@@ -1,0 +1,34 @@
+{
+	"id": "3d4b2216-e140-4346-b7d6-3d5201e3177e",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > coordonnées",
+		"point": "2-292"
+	},
+	"title": "Cours : base orthonormée et coordonnées d'un vecteur",
+	"description": "Carte de cours : base orthonormée, u = xi + yj, lecture sur un repère, vecteur position",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une base orthonormée ? Que sont les coordonnées d'un vecteur ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$(\\vec{i},\\vec{j})$ est une **base orthonormée** quand $\\vec{i}$ et $\\vec{j}$ ont des directions perpendiculaires et $\\|\\vec{i}\\|=\\|\\vec{j}\\|=1$.",
+					"Tout vecteur s'écrit $\\vec{u}=x\\vec{i}+y\\vec{j}$ : on note $\\textcolor{{{color:primary.0}}}{\\vec{u}\\begin{pmatrix}x\\\\y\\end{pmatrix}}$, ce sont ses **coordonnées**.",
+					"Sur un repère : $x$ est le déplacement horizontal, $y$ le déplacement vertical (comptés avec leur signe).",
+					"Le vecteur position $\\overrightarrow{OM}$ a les coordonnées du point $M$."
+				]
+			},
+			"hint": "Pense aux pas que l'on fait : combien vers la droite, combien vers le haut ?"
+		}
+	],
+	"testSpecs": []
+}

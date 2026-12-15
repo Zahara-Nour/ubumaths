@@ -5,6 +5,8 @@
 - **Date** : 2026-11-25 · **Décidée par** : David (« je suis tes recommandations »)
 - Complète l'[ADR 0023](0023-copie-d-une-fiche-niveau-de-guidage-par-affectation.md) (niveau de
   guidage choisi à l'affectation), qui reste valable dans chaque version.
+- **Complétée par l'[ADR 0050](0050-versions-et-declinaisons-d-une-fiche.md)** (versions et
+  déclinaisons d'une fiche), qui corrige le premier point de « Écarté ».
 
 ## Contexte
 

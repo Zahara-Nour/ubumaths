@@ -1,0 +1,114 @@
+{
+	"id": "6473806d-671a-4a3b-a226-dc5315c96340",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Méthode : évolution à taux fixe, suite géométrique, étapes",
+	"description": "Ranger : coefficient multiplicateur 1 + t/100, relation de récurrence, suite géométrique, terme général.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une quantité augmente de $t~\\%$ par an. On note $u_n$ sa valeur au bout de $n$ années. Remets les étapes dans l'ordre pour obtenir $u_n$.\n\n```ranger\nsigne: aucun\n- On calcule le coefficient multiplicateur : $1+\\dfrac{t}{100}$.\n- Chaque année, la quantité est multipliée par ce coefficient : $u_{n+1}=\\left(1+\\dfrac{t}{100}\\right)u_n$.\n- La suite $(u_n)$ est donc géométrique de raison $q=1+\\dfrac{t}{100}$.\n- On en déduit le terme général : $u_n=u_0\\times q^{n}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Taux → coefficient multiplicateur → suite géométrique → terme général.",
+					"1. On calcule le coefficient multiplicateur : $1+\\dfrac{t}{100}$.\n2. Chaque année, la quantité est multipliée par ce coefficient : $u_{n+1}=\\left(1+\\dfrac{t}{100}\\right)u_n$.\n3. La suite $(u_n)$ est donc géométrique de raison $q=1+\\dfrac{t}{100}$.\n4. On en déduit le terme général : $u_n=u_0\\times q^{n}$."
+				]
+			},
+			"hint": "Augmenter de $t~\\%$, c'est multiplier par quel nombre ?"
+		},
+		{
+			"statement": "Une population de ${{c}}$ habitants augmente de ${{t}}~\\%$ par an. On note $u_n$ l'effectif au bout de $n$ années. Remets les étapes dans l'ordre pour obtenir $u_n$.\n\n```ranger\nsigne: aucun\n- On calcule le coefficient multiplicateur : $1+\\dfrac{ {{t}} }{100}={{eval:1+t/100;d}}$.\n- Chaque année, l'effectif est multiplié par ce coefficient : $u_{n+1}={{eval:1+t/100;d}}\\,u_n$.\n- La suite $(u_n)$ est donc géométrique de raison $q={{eval:1+t/100;d}}$.\n- On en déduit le terme général : $u_n={{c}}\\times{{eval:1+t/100;d}}^{n}$.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1200|2500|5000|8000"
+				},
+				{
+					"name": "t",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": ["Taux → coefficient multiplicateur → suite géométrique → terme général."]
+			},
+			"hint": "Augmenter de ${{t}}~\\%$, c'est multiplier par quel nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2500",
+				"t": "3"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2500",
+				"t": "3"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2500",
+				"t": "3"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

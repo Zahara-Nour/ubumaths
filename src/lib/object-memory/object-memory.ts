@@ -96,7 +96,13 @@ import {
 	readNumber,
 	referencesOf
 } from '#lib/atelier/parse.ts';
-import { expressionOf, graphLatexOf, substitutedAstOf, termsOf } from '#lib/atelier/engine.ts';
+import {
+	expressionOf,
+	firstTermValue,
+	graphLatexOf,
+	substitutedAstOf,
+	termsOf
+} from '#lib/atelier/engine.ts';
 import { isUnit } from '#lib/mathAST/guards.ts';
 import { findNodes } from '#lib/mathAST/transforms.ts';
 import { INTERNAL_LETTER, letterRejection } from '#lib/atelier/letter.ts';
@@ -115,12 +121,15 @@ import {
 	type IntervalValues
 } from '#lib/atelier/interval.ts';
 import { piecesOf, PIECEWISE_ONLY_FUNCTIONS, SEQUENCE_PIECES } from '#lib/atelier/piecewise.ts';
+import { firstRankOf } from '#lib/mathAST/cli/core/integer-ranks.ts';
 import type { Domain } from '#lib/mathAST/domain/types.ts';
 import { getVariables } from '#lib/mathAST/eval/substitute.ts';
 import { listCitedMessage } from '#lib/atelier/list-cited.ts';
 import { figureCitedMessage, figureFullMessage } from '#lib/atelier/geometry.ts';
 import { partsOf, specOf, type ConstructionSpec } from '#lib/atelier/construction-spec.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
+import type { EvalMode } from '#lib/mathAST/cli/core/eval-state.ts';
+import type { LastAnswer } from '#lib/mathAST/cli/core/calculation-context.ts';
 import { quantityProblem } from '#lib/mathAST/cli/quantities.ts';
 import {
 	citesMeasure,
@@ -289,16 +298,24 @@ export interface CreateInput {
 /** Plus grand rang de départ accepté : au-delà, rien ne s'afficherait. */
 const MAX_FIRST_INDEX = 1000;
 
+/** Le premier terme d'une récurrence, au plus : un calcul court (`3/2`, `sqrt(2) + a`). */
+export const MAX_FIRST_TERM_LENGTH = 60;
+
 /** Ce qu'un réglage de suite peut changer (S1, U1). */
 const sequencePatchSchema = z
 	.object({
 		mode: z.enum(['explicit', 'recurrence']),
 		firstIndex: z.number().int().min(0).max(MAX_FIRST_INDEX),
+		// Toute expression qui se lit (Q-C5-1) : sa valeur est jugée au calcul (`firstTermValue`)
 		firstTerm: z
 			.string()
 			.trim()
-			.max(20)
-			.refine((t) => readNumber(t) !== null || hasObjectNameShape(t))
+			.min(1)
+			.max(MAX_FIRST_TERM_LENGTH)
+			.refine(
+				(t) =>
+					readNumber(t) !== null || hasObjectNameShape(t) || astOfDefinition(t, 'text') !== null
+			)
 	})
 	.partial()
 	.strict();
@@ -310,9 +327,12 @@ function sequenceSettings(
 ): Pick<SequenceObject, 'mode' | 'firstIndex' | 'firstTerm'> {
 	const read = sequencePatchSchema.safeParse(input);
 	const data = read.success ? read.data : {};
+	const mode = data.mode ?? built.mode;
 	return {
-		mode: data.mode ?? built.mode,
-		firstIndex: data.firstIndex ?? built.firstIndex,
+		mode,
+		// Rang absent = rang par défaut du mode RELU : 0 pour une récurrence, même
+		// si sa définition seule partirait de 1 (`1/n` passée en récurrence)
+		firstIndex: data.firstIndex ?? (mode === 'recurrence' ? 0 : built.firstIndex),
 		firstTerm: data.firstTerm ?? built.firstTerm
 	};
 }
@@ -402,6 +422,12 @@ export interface ObjectStore {
 	 * `setAngleUnit` seulement.
 	 */
 	angleUnit: AngleUnit;
+	/**
+	 * Le mode exact / décimal : un réglage de calcul (ADR 0048, PR C9a), rangé ici
+	 * pour que l'écran de l'outil le suive (la carte d'une mesure). Écrit par
+	 * `setCalcMode` seulement ; ni enregistré, ni annulé.
+	 */
+	calcMode: EvalMode;
 }
 
 /**
@@ -418,7 +444,8 @@ export function plainStore(): ObjectStore {
 		get listEntries() {
 			return listEntriesOf(this.items);
 		},
-		angleUnit: DEFAULT_ANGLE_UNIT
+		angleUnit: DEFAULT_ANGLE_UNIT,
+		calcMode: 'exact'
 	};
 }
 
@@ -486,8 +513,62 @@ export class ObjectMemory {
 		this.#owner = options.owner ?? NO_POUCH;
 	}
 
+	/**
+	 * Les lois RETENUES des variables aléatoires (PR C8b, Q-C8-3) : variable →
+	 * ligne de tête du bloc ```loi (`X ~ B(10 ; 0,3)`), rendue par une commande de
+	 * loi du registre. À CÔTÉ des objets : ni carte, ni nom pris, rien de rangé
+	 * d'une visite à l'autre. L'Atelier refuse une loi sur un nom qui est déjà un
+	 * objet (`.binomiale L 10 0,3` quand L est une liste, V187) ; un objet nommé
+	 * APRÈS la loi, et `pnpm math`, ne sont pas vérifiés.
+	 */
+	#laws = new Map<string, string>();
+
+	/** Retenir la loi de `variable` : remplace la précédente. */
+	rememberLaw(variable: string, head: string): void {
+		this.#laws.set(variable, head);
+	}
+
+	/** La ligne de tête de la loi de `variable`, si une commande l'a définie. */
+	lawOf(variable: string): string | undefined {
+		return this.#laws.get(variable);
+	}
+
+	/** Toutes les lois retenues, pour l'outil qui les garde d'un état à l'autre. */
+	get laws(): readonly [string, string][] {
+		return [...this.#laws];
+	}
+
+	/** Remplacer toutes les lois retenues (vide : les oublier). */
+	setLaws(laws: readonly (readonly [string, string])[]): void {
+		this.#laws = new Map(laws.map(([variable, head]) => [variable, head]));
+	}
+
 	get angleUnit(): AngleUnit {
 		return this.#store.angleUnit;
+	}
+
+	/** Le mode exact / décimal, donné au calcul par le contexte (PR C9a). */
+	get calcMode(): EvalMode {
+		return this.#store.calcMode;
+	}
+
+	setCalcMode(mode: EvalMode): void {
+		if (mode !== this.#store.calcMode) this.#store.calcMode = mode;
+	}
+
+	/**
+	 * La dernière réponse de la console (PR C9a, Q-C9-1 (a)) : ce que reprennent
+	 * `.arbre` tapé seul et `.convertir`. Pas un objet : ni enregistrée, ni
+	 * annulée, ni suivie par l'écran. Seule une ligne de la console la change.
+	 */
+	#lastAnswer: LastAnswer | undefined = undefined;
+
+	get lastAnswer(): LastAnswer | undefined {
+		return this.#lastAnswer;
+	}
+
+	setLastAnswer(answer: LastAnswer): void {
+		this.#lastAnswer = answer;
 	}
 
 	/** Changer l'unité des angles recalcule les mesures d'angle (`T = angle(…)`). */
@@ -783,7 +864,7 @@ export class ObjectMemory {
 
 	/**
 	 * Tout ce qu'un objet cite : sa définition, ET le premier terme d'une
-	 * récurrence quand c'est le nom d'une valeur (`u₀ = a`, décision S1) — sans
+	 * récurrence, qui peut citer des valeurs (`u₀ = a`, `a + 1` — Q-C5-1) — sans
 	 * quoi supprimer `a` laisserait la suite « ok » et muette.
 	 */
 	#refsOf(o: AtelierObject): readonly MissingReference[] {
@@ -818,8 +899,11 @@ export class ObjectMemory {
 		const base = reciprocalOf(o.name);
 		if (base !== null) return [{ name: base, as: 'function' }];
 		const refs = [...this.cited(o.kind, o.definition, o.provenance)];
-		if (isSequence(o) && o.mode === 'recurrence' && hasObjectNameShape(o.firstTerm)) {
-			if (!refs.some((r) => r.name === o.firstTerm)) refs.push({ name: o.firstTerm, as: 'value' });
+		// Le premier terme d'une récurrence cite ce qu'il veut (`a + 1`, Q-C5-1) : la suite le suit
+		if (isSequence(o) && o.mode === 'recurrence') {
+			for (const ref of this.cited('value', o.firstTerm, 'text')) {
+				if (!refs.some((r) => r.name === ref.name)) refs.push(ref);
+			}
 		}
 		// Les valeurs des bornes (`f(x) = x sur [k;5]`) : f attend k, et suit son curseur
 		if (isFunction(o) && o.interval !== undefined) {
@@ -828,6 +912,34 @@ export class ObjectMemory {
 			}
 		}
 		return refs;
+	}
+
+	/**
+	 * Le premier rang d'une suite explicite : 0, sauf si son terme n'existe pas
+	 * (`1/n` → 1, règle validée le 2026-12-01 ; V167). 0 quand on ne peut pas
+	 * le garantir (lettre sans valeur, ensemble non établi).
+	 */
+	#firstExistingRank(definition: string, provenance: Provenance): number {
+		const ast = astOfDefinition(definition, provenance, this.functionNames);
+		if (ast === null) return 0;
+		return Math.min(firstRankOf(ast) ?? 0, MAX_FIRST_INDEX);
+	}
+
+	/**
+	 * Le rang d'une suite dont la formule change (V167, revue du lot) : une
+	 * récurrence garde le sien ; un rang trouvé tout seul suit la nouvelle formule
+	 * (`1/n` retapé en `2n+1` repart de 0) ; un rang réglé sur la carte survit,
+	 * mais pas sous le premier terme qui existe (`2n+1` au rang 0 retapé en `1/n`
+	 * part du rang 1).
+	 */
+	#keptFirstIndex(previous: SequenceObject, rebuilt: SequenceObject): number {
+		const mode = rebuilt.mode === 'recurrence' ? rebuilt.mode : previous.mode;
+		if (mode === 'recurrence') return previous.firstIndex;
+		const foundAlone =
+			previous.mode === 'explicit' &&
+			previous.firstIndex ===
+				this.#firstExistingRank(previous.definition, previous.provenance ?? 'url');
+		return foundAlone ? rebuilt.firstIndex : Math.max(previous.firstIndex, rebuilt.firstIndex);
 	}
 
 	/** La définition cite-t-elle la suite elle-même (`u_n`, `u(n)`) ? */
@@ -897,16 +1009,18 @@ export class ObjectMemory {
 					...(letter !== undefined && letter !== INTERNAL_LETTER && { letter }),
 					...(interval !== undefined && { interval })
 				};
-			case 'sequence':
+			case 'sequence': {
 				// S4 : une définition qui se cite elle-même est une récurrence
+				const mode = this.citesItself(name, definition, provenance) ? 'recurrence' : 'explicit';
 				return {
 					...base,
 					kind: 'sequence',
 					variable: 'n',
-					mode: this.citesItself(name, definition, provenance) ? 'recurrence' : 'explicit',
-					firstIndex: 0,
+					mode,
+					firstIndex: mode === 'explicit' ? this.#firstExistingRank(definition, provenance) : 0,
 					firstTerm: '0'
 				} satisfies SequenceObject;
+			}
 			// Géométrie (v2) : rien de plus que la définition, lue par `parseDefinition`
 			case 'point':
 				return { ...base, kind: 'point' };
@@ -1216,8 +1330,11 @@ export class ObjectMemory {
 				return;
 			}
 			const rewritten = this.#renamedIn(o, from, to);
-			// Le premier terme d'une suite peut citer la valeur renommée (S1)
-			const firstTerm = isSequence(o) && o.firstTerm === from ? to : undefined;
+			// Le premier terme d'une suite peut citer l'objet renommé (`a + 1`)
+			const renamedFirst = isSequence(o)
+				? renameInObject({ kind: 'value', definition: o.firstTerm }, from, to, () => false)
+				: undefined;
+			const firstTerm = isSequence(o) && renamedFirst !== o.firstTerm ? renamedFirst : undefined;
 			// Les bornes d'un ensemble aussi (`[k;5]` → `[m;5]`)
 			const interval =
 				isFunction(o) && o.interval !== undefined
@@ -1325,7 +1442,7 @@ export class ObjectMemory {
 						// le mode par la forme tapée (`u(n) =` / `u(n+1) =`) : c'est là que
 						// le cas B1 du lot 5a (u(3) = 5 au lieu de 7) est réglé.
 						mode: rebuilt.mode === 'recurrence' ? rebuilt.mode : previous.mode,
-						firstIndex: previous.firstIndex,
+						firstIndex: this.#keptFirstIndex(previous, rebuilt),
 						firstTerm: previous.firstTerm
 					}
 				: undefined;
@@ -1392,9 +1509,15 @@ export class ObjectMemory {
 		return { ok: true, removed };
 	}
 
+	/** Pourquoi ce premier terme n'a pas de valeur (`z`, une grandeur), ou `null` : il en a une. */
+	firstTermRefusal(term: string): string | null {
+		const value = firstTermValue(this, term);
+		return typeof value === 'string' ? value : null;
+	}
+
 	/**
 	 * Régler le mode, le rang du premier terme et le premier terme d'une suite
-	 * (S1 à S4). Le premier terme est un nombre ou le nom d'une valeur.
+	 * (S1 à S4). Le premier terme est toute expression qui a une valeur (Q-C5-1).
 	 */
 	setSequence(
 		name: string,
@@ -1410,11 +1533,14 @@ export class ObjectMemory {
 			return {
 				ok: false,
 				message:
-					'Le rang doit être un entier positif, le premier terme un nombre ou le nom d’une valeur.'
+					'Le rang doit être un entier positif, le premier terme un nombre ou un calcul (3/2, a + 1).'
 			};
 		}
 		const next = { ...current, ...read.data };
-		if (next.firstTerm === name) {
+		if (
+			next.firstTerm === name ||
+			this.cited('value', next.firstTerm, 'text').some((ref) => ref.name === name)
+		) {
 			return {
 				ok: false,
 				message: `Le premier terme de « ${name} » ne peut pas être la suite elle-même.`
@@ -1428,6 +1554,20 @@ export class ObjectMemory {
 				ok: false,
 				message: `« ${name} » se cite elle-même : c'est une récurrence, pas une suite explicite.`
 			};
+		}
+		// Une explicite ne part pas sous son premier terme qui existe (`1/n` : rang 1) ;
+		// sinon le rang réglé se perdrait au rechargement, qui le recalcule (revue du lot)
+		if (next.mode === 'explicit') {
+			const first = this.#firstExistingRank(next.definition, next.provenance ?? 'url');
+			if (next.firstIndex < first) {
+				if (read.data.firstIndex !== undefined) {
+					return {
+						ok: false,
+						message: `${name}(${next.firstIndex}) n'existe pas : la suite commence au rang ${first}.`
+					};
+				}
+				next.firstIndex = first;
+			}
 		}
 		this.items[index] = this.#pouched(next, current, 'settings');
 		this.recomputeAll();
@@ -2044,14 +2184,15 @@ export class ObjectMemory {
 	/**
 	 * La réciproque de f telle que `f⁻¹` tapé dans une ligne la calcule, à la volée
 	 * (`engine.ts`) : sur l'intervalle tapé pour la carte `f⁻¹` quand elle
-	 * existe, pour que la carte et `f⁻¹(5)` disent la même chose.
+	 * existe, pour que la carte et `f⁻¹(5)` disent la même chose. Avec `on`
+	 * (`.réciproque f sur I`) : sur cet intervalle, croisé avec l'ensemble de f.
 	 */
-	reciprocalOutcome(base: string): ReciprocalOutcome {
+	reciprocalOutcome(base: string, on?: string): ReciprocalOutcome {
 		const card = this.get(reciprocalName(base));
 		return reciprocalOfFunction(
 			this,
 			base,
-			card !== undefined && isFunction(card) ? card.reciprocalOn : undefined
+			on ?? (card !== undefined && isFunction(card) ? card.reciprocalOn : undefined)
 		);
 	}
 

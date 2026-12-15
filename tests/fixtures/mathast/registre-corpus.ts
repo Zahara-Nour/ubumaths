@@ -1,7 +1,7 @@
 /**
  * Corpus du registre des commandes — le CONTRAT de la réponse brute
  * (chantier `registre-reference`, décision D4, question Q6 ; journal
- * `docs/wip/registre-reference-progress.md`).
+ * `docs/archive/wip/registre-reference-progress.md`).
  *
  * Une entrée = une ligne tapée par l'élève et la réponse brute écrite À
  * L'AVANCE, d'après l'ADR 0032 (la forme se choisit par le but de la
@@ -1322,13 +1322,14 @@ export const REGISTRE_CORPUS: Readonly<Record<string, readonly RegistreCase[]>> 
 			id: 'refus-01',
 			ligne: '.foo x',
 			refus: true,
-			attendu: "« .foo » n'est pas une commande. Peut-être : « .domaine » ou « .fonctions » ?"
+			attendu: "« .foo » n'est pas une commande. Peut-être : « .loi » ou « .domaine » ?"
 		},
 		{
 			id: 'refus-02',
 			ligne: '.dériver',
 			refus: true,
-			attendu: 'Rien à dériver : écris une expression après la commande.'
+			// V217, phrase validée par David le 2026-12-07
+			attendu: 'Rien à dériver : écris une expression après « dériver », comme dériver x^3.'
 		},
 		{
 			id: 'refus-03',

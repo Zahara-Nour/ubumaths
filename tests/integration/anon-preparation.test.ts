@@ -50,7 +50,9 @@ const POLICIES = [
 		'Students can view schedules for their classes',
 		'4821babcccdee049c9a7df7cbbe96599'
 	],
-	['conversations', 'Users can view their conversations', '7d5e44ff789475cf5c23ef682f109efc'],
+	// conversations et messages : conditions réécrites par 20261213112931 (écart T41,
+	// tests/integration/ecarts-rgpd-acces-messages.test.ts).
+	['conversations', 'Users can view their conversations', '39a994d3af72f4a8f88a1ac9296daccb'],
 	[
 		'game_class_settings',
 		'Students can view class game settings',
@@ -65,14 +67,15 @@ const POLICIES = [
 	[
 		'messages',
 		'Users can view messages in their conversations',
-		'b1c597780bfe691497077dea77ca66a6'
+		'a803b8342f171a1b43d23d2761083b08'
 	],
 	[
 		'notifications',
 		'Teachers can create notifications for their classes',
-		// Changée exprès par 20261128163026 (L83 : adhésion active exigée en
-		// ciblage nominatif) ; avant : e4ff05319199094167b49bec6a20e1d9.
-		'49989b797469f2d1175f4b61ce2b1c3e'
+		// Changée exprès par 20261205144955 (D37 : tout élève, hors-classe
+		// compris, en ciblage nominatif) ; avant : 49989b797469f2d1175f4b61ce2b1c3e
+		// (20261128163026, L83), puis e4ff05319199094167b49bec6a20e1d9.
+		'0161b6f57dcac9a4daae80e08f25175c'
 	],
 	[
 		'notifications',

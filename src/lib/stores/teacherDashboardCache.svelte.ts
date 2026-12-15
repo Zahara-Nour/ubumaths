@@ -9,7 +9,8 @@
  * 3. Class Info (24h TTL)
  *
  * FEATURES:
- * - Automatic TTL-based expiration
+ * - Automatic TTL-based expiration : une entrée déjà lue est relue toute seule à
+ *   son échéance, l'écran garde l'ancienne valeur jusque-là (écart L141)
  * - Manual invalidation
  * - Optimistic UI updates
  * - Composite key for warnings (classId:periodId)
@@ -69,6 +70,39 @@ export class TeacherDashboardCache {
 	private readonly CLASS_TTL = 24 * 60 * 60 * 1000; // 24 hours
 	private readonly PERIODS_TTL = 60 * 60 * 1000; // 1 hour (quasi-static)
 
+	/**
+	 * Relecture à l'échéance (écart L141, même comportement que le cache élève,
+	 * écart L43, suivi par David le 2026-11-28) : à la fin de sa durée de vie, une
+	 * entrée déjà lue (élèves, récompenses, avertissements d'une période, classes)
+	 * est relue toute seule. L'écran garde l'ancienne valeur jusqu'à l'arrivée de
+	 * la nouvelle. Un onglet caché ne relit pas : il relit au retour sur l'onglet.
+	 * Navigateur seulement (le singleton existe aussi au serveur, vide).
+	 * Clés : 'students:<classId>', 'rewards:<classId>',
+	 * 'warnings:<classId>:<periodId>', 'classes'.
+	 */
+	private refreshTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+	/** Nouvel essai après une relecture en échec : 1 minute. */
+	private readonly RETRY_DELAY = 60 * 1000;
+
+	/** Relectures en cours (même clé) : une seule à la fois. */
+	private refreshing = new Set<string>();
+
+	/**
+	 * Compteur d'écritures du cache des classes : une relecture n'est gardée que
+	 * si aucune écriture n'a eu lieu pendant qu'elle lisait.
+	 */
+	private classesWrites = 0;
+
+	/** Écouteur du retour sur l'onglet, retiré par `destroy()`. */
+	private readonly onVisibilityChange = () => {
+		if (document.visibilityState === 'visible') this.refreshExpired();
+	};
+
+	constructor() {
+		if (browser) document.addEventListener('visibilitychange', this.onVisibilityChange);
+	}
+
 	// Monitoring (controlled by ENABLE_CACHE_MONITORING env variable)
 	private readonly monitoringEnabled =
 		browser && import.meta.env.VITE_ENABLE_CACHE_MONITORING === 'true';
@@ -125,6 +159,7 @@ export class TeacherDashboardCache {
 			return cached?.students ?? [];
 		}
 		this.studentsCache.set(classId, { students, fetchedAt: now });
+		this.armRefresh(`students:${classId}`, now + this.STUDENTS_TTL);
 
 		const elapsed = (performance.now() - startTime).toFixed(2);
 		this.log(
@@ -163,6 +198,7 @@ export class TeacherDashboardCache {
 			return cached?.rewards ?? new SvelteMap();
 		}
 		this.rewardsCache.set(classId, { rewards, fetchedAt: now });
+		this.armRefresh(`rewards:${classId}`, now + this.REWARDS_TTL);
 
 		const elapsed = (performance.now() - startTime).toFixed(2);
 		this.log(
@@ -209,6 +245,7 @@ export class TeacherDashboardCache {
 			return cached?.warnings ?? new SvelteMap();
 		}
 		this.warningsCache.set(key, { warnings, fetchedAt: now });
+		this.armRefresh(`warnings:${key}`, now + this.WARNINGS_TTL);
 
 		const elapsed = (performance.now() - startTime).toFixed(2);
 		this.log(
@@ -224,19 +261,14 @@ export class TeacherDashboardCache {
 
 	/**
 	 * Get cached rewards synchronously (for $derived)
-	 * Returns null if not cached
+	 * Dernière valeur connue, même arrivée à échéance (elle est alors en cours de
+	 * relecture, écart L141) ; null seulement si rien n'a été lu.
 	 *
 	 * @param classId - The class ID
 	 * @returns Cached rewards map or null
 	 */
 	getRewardsSync(classId: string): Map<string, StudentRewards> | null {
-		const cached = this.rewardsCache.get(classId);
-		if (!cached) return null;
-
-		const now = Date.now();
-		if (now - cached.fetchedAt >= this.REWARDS_TTL) return null;
-
-		return cached.rewards;
+		return this.rewardsCache.get(classId)?.rewards ?? null;
 	}
 
 	/**
@@ -255,7 +287,7 @@ export class TeacherDashboardCache {
 
 	/**
 	 * Get cached warnings synchronously (for $derived)
-	 * Returns null if not cached
+	 * Dernière valeur connue, même arrivée à échéance (voir getRewardsSync)
 	 *
 	 * Note: StudentWarningCounts includes warnings: Warning[] array
 	 *
@@ -264,51 +296,37 @@ export class TeacherDashboardCache {
 	 * @returns Cached warnings map (counts + warnings array) or null
 	 */
 	getWarningsSync(classId: string, periodId: string): Map<string, StudentWarningCounts> | null {
-		const key = `${classId}:${periodId}`;
-		const cached = this.warningsCache.get(key);
-		if (!cached) return null;
-
-		const now = Date.now();
-		if (now - cached.fetchedAt >= this.WARNINGS_TTL) return null;
-
-		return cached.warnings;
+		return this.warningsCache.get(`${classId}:${periodId}`)?.warnings ?? null;
 	}
 
 	/**
 	 * Get cached students synchronously (for $derived)
-	 * Returns empty array if not cached
+	 * Dernière valeur connue, même arrivée à échéance (voir getRewardsSync) ;
+	 * tableau vide si rien n'a été lu
 	 *
 	 * @param classId - The class ID
 	 * @returns Cached students array or empty array
 	 */
 	getStudentsSync(classId: string): BasicStudent[] {
-		const cached = this.studentsCache.get(classId);
-		if (!cached) return [];
-
-		const now = Date.now();
-		if (now - cached.fetchedAt >= this.STUDENTS_TTL) return [];
-
-		return cached.students;
+		return this.studentsCache.get(classId)?.students ?? [];
 	}
 
 	/**
 	 * Check if students are cached for a class (for loading state detection)
-	 * Returns true if valid cache exists, false if loading is needed
+	 * Vrai dès qu'une liste a été lue, même arrivée à échéance : elle reste à
+	 * l'écran pendant sa relecture (écart L141), sans état de chargement.
 	 *
 	 * @param classId - The class ID
-	 * @returns true if students are cached and not expired
+	 * @returns true if students have been read for this class
 	 */
 	hasStudentsCached(classId: string): boolean {
-		const cached = this.studentsCache.get(classId);
-		if (!cached) return false;
-
-		const now = Date.now();
-		return now - cached.fetchedAt < this.STUDENTS_TTL;
+		return this.studentsCache.has(classId);
 	}
 
 	/**
 	 * Get all cached classes synchronously (for $derived)
-	 * Returns empty array if cache is empty or expired
+	 * Dernière liste connue, même arrivée à échéance (voir getRewardsSync) ;
+	 * tableau vide si rien n'a été lu
 	 *
 	 * Converts ClassInfo (Cache 3) to ClassWithData format
 	 *
@@ -316,12 +334,8 @@ export class TeacherDashboardCache {
 	 */
 	getAllClassesSync(): ClassWithData[] {
 		const classes: ClassWithData[] = [];
-		const now = Date.now();
 
 		for (const [_classId, cached] of this.classesCache) {
-			// Skip if expired
-			if (now - cached.fetchedAt >= this.CLASS_TTL) continue;
-
 			// Convert ClassInfo to ClassWithData format
 			classes.push({
 				id: cached.classInfo.id,
@@ -378,6 +392,7 @@ export class TeacherDashboardCache {
 			rewards: newRewardsMap,
 			fetchedAt: Date.now()
 		});
+		this.armRefresh(`rewards:${classId}`, Date.now() + this.REWARDS_TTL);
 
 		this.log(
 			'trace',
@@ -419,6 +434,7 @@ export class TeacherDashboardCache {
 			rewards: newRewardsMap,
 			fetchedAt: Date.now()
 		});
+		this.armRefresh(`rewards:${classId}`, Date.now() + this.REWARDS_TTL);
 
 		this.log('trace', `[Cache] Optimistic bonus update: student ${studentId} → ${newBonus}`);
 	}
@@ -451,6 +467,7 @@ export class TeacherDashboardCache {
 		cached.rewards.set(studentId, updatedRewards);
 		// L'échéance repart de maintenant (écart L44, voir updateGidouillesOptimistic)
 		this.rewardsCache.set(classId, { ...cached, fetchedAt: Date.now() });
+		this.armRefresh(`rewards:${classId}`, Date.now() + this.REWARDS_TTL);
 
 		this.log('trace', `[Cache] Optimistic VIP cards update: student ${studentId}`);
 	}
@@ -493,6 +510,7 @@ export class TeacherDashboardCache {
 		cached.rewards.set(studentId, updatedRewards);
 		// L'échéance repart de maintenant (écart L44, voir updateGidouillesOptimistic)
 		this.rewardsCache.set(classId, { ...cached, fetchedAt: Date.now() });
+		this.armRefresh(`rewards:${classId}`, Date.now() + this.REWARDS_TTL);
 		this.log(
 			'trace',
 			`[Cache] Optimistic VIP card add: student ${studentId}, card ${cardInstance.card_id}`
@@ -522,6 +540,8 @@ export class TeacherDashboardCache {
 		// Update the EXISTING SvelteMap to trigger reactivity
 		// (Don't create a new SvelteMap - mutate the existing one)
 		cached.warnings.set(studentId, counts);
+		// Entrée remplacée (même échéance) : une relecture partie avant ne l'écrase pas
+		this.warningsCache.set(key, { ...cached });
 
 		const total = counts.C + counts.M + counts.R + counts.T;
 		this.log('trace', `[Cache] Optimistic warnings update: student ${studentId}, total: ${total}`);
@@ -538,6 +558,7 @@ export class TeacherDashboardCache {
 	 */
 	invalidateStudents(classId: string): void {
 		this.studentsCache.delete(classId);
+		this.disarmRefresh(`students:${classId}`);
 		this.log('trace', 'Cache invalidated: students for class:', classId);
 	}
 
@@ -548,6 +569,7 @@ export class TeacherDashboardCache {
 	 */
 	invalidateRewards(classId: string): void {
 		this.rewardsCache.delete(classId);
+		this.disarmRefresh(`rewards:${classId}`);
 		this.log('trace', 'Cache invalidated: rewards for class:', classId);
 	}
 
@@ -560,6 +582,7 @@ export class TeacherDashboardCache {
 	invalidateWarnings(classId: string, periodId: string): void {
 		const key = `${classId}:${periodId}`;
 		this.warningsCache.delete(key);
+		this.disarmRefresh(`warnings:${key}`);
 		this.log('trace', 'Cache invalidated: warnings for class:period:', key);
 	}
 
@@ -573,6 +596,7 @@ export class TeacherDashboardCache {
 		const deleted = keys.filter((key) => {
 			if (key.startsWith(`${classId}:`)) {
 				this.warningsCache.delete(key);
+				this.disarmRefresh(`warnings:${key}`);
 				return true;
 			}
 			return false;
@@ -592,6 +616,8 @@ export class TeacherDashboardCache {
 	 */
 	invalidateClass(classId: string): void {
 		this.classesCache.delete(classId);
+		this.classesWrites++;
+		if (this.classesCache.size === 0) this.disarmRefresh('classes');
 		this.log('trace', 'Cache invalidated: class info for:', classId);
 	}
 
@@ -603,7 +629,163 @@ export class TeacherDashboardCache {
 		this.rewardsCache.clear();
 		this.warningsCache.clear();
 		this.classesCache.clear();
+		this.classesWrites++;
+		for (const key of [...this.refreshTimers.keys()]) this.disarmRefresh(key);
 		this.log('trace', 'Cache: All caches cleared');
+	}
+
+	/**
+	 * Arrête les relectures programmées et l'écoute de l'onglet (tests, instance jetée)
+	 */
+	destroy(): void {
+		for (const key of [...this.refreshTimers.keys()]) this.disarmRefresh(key);
+		if (browser) document.removeEventListener('visibilitychange', this.onVisibilityChange);
+	}
+
+	// ========================================================================
+	// RELECTURE À L'ÉCHÉANCE (écart L141)
+	// ========================================================================
+
+	/** Programme la relecture d'une entrée à son échéance (remplace la précédente). */
+	private armRefresh(key: string, expiresAt: number): void {
+		if (!browser) return;
+		this.disarmRefresh(key);
+		const delay = Math.max(0, expiresAt - Date.now());
+		this.refreshTimers.set(
+			key,
+			setTimeout(() => {
+				this.refreshTimers.delete(key);
+				// Onglet caché : la relecture attend le retour sur l'onglet
+				if (document.visibilityState === 'hidden') return;
+				void this.refresh(key);
+			}, delay)
+		);
+	}
+
+	private disarmRefresh(key: string): void {
+		const timer = this.refreshTimers.get(key);
+		if (timer !== undefined) clearTimeout(timer);
+		this.refreshTimers.delete(key);
+	}
+
+	/** Retour sur l'onglet : relit les entrées arrivées à échéance pendant l'absence. */
+	private refreshExpired(): void {
+		const now = Date.now();
+		for (const [classId, cached] of this.studentsCache) {
+			if (now - cached.fetchedAt >= this.STUDENTS_TTL) void this.refresh(`students:${classId}`);
+		}
+		for (const [classId, cached] of this.rewardsCache) {
+			if (now - cached.fetchedAt >= this.REWARDS_TTL) void this.refresh(`rewards:${classId}`);
+		}
+		for (const [key, cached] of this.warningsCache) {
+			if (now - cached.fetchedAt >= this.WARNINGS_TTL) void this.refresh(`warnings:${key}`);
+		}
+		for (const cached of this.classesCache.values()) {
+			if (now - cached.fetchedAt >= this.CLASS_TTL) {
+				void this.refresh('classes');
+				break;
+			}
+		}
+	}
+
+	/**
+	 * Relit une entrée. Un échec ne touche pas au cache : l'écran garde l'ancienne
+	 * valeur, et un nouvel essai part dans une minute (onglet visible).
+	 * Le résultat n'est gardé que si l'entrée n'a pas changé pendant la lecture
+	 * (mise à jour optimiste, hydratation, lecture refaite, invalidation) : il ne
+	 * doit jamais écraser une valeur plus récente.
+	 */
+	private async refresh(key: string): Promise<void> {
+		if (this.refreshing.has(key)) return;
+		this.refreshing.add(key);
+		try {
+			const kept = await this.refreshEntry(key);
+			if (kept === 'failed') this.armRefresh(key, Date.now() + this.RETRY_DELAY);
+			else if (kept === 'kept') this.log('trace', `[Cache] Relu à l'échéance : ${key}`);
+		} finally {
+			this.refreshing.delete(key);
+			this.rearmIfOrphan(key);
+		}
+	}
+
+	/**
+	 * Relecture jetée (entrée changée pendant la lecture par une écriture qui ne
+	 * réarme pas : avertissement optimiste, classe retirée) : l'entrée encore là
+	 * retrouve une minuterie à son échéance, sinon elle ne serait plus relue.
+	 */
+	private rearmIfOrphan(key: string): void {
+		if (this.refreshTimers.has(key)) return;
+		const expiresAt = this.expiryOf(key);
+		if (expiresAt !== null) this.armRefresh(key, expiresAt);
+	}
+
+	/** Échéance d'une entrée en cache, null si elle n'y est plus. */
+	private expiryOf(key: string): number | null {
+		if (key === 'classes') {
+			let oldest: number | null = null;
+			for (const cached of this.classesCache.values()) {
+				if (oldest === null || cached.fetchedAt < oldest) oldest = cached.fetchedAt;
+			}
+			return oldest === null ? null : oldest + this.CLASS_TTL;
+		}
+		const [kind, ...rest] = key.split(':');
+		const id = rest.join(':');
+		if (kind === 'students') {
+			const cached = this.studentsCache.get(id);
+			return cached ? cached.fetchedAt + this.STUDENTS_TTL : null;
+		}
+		if (kind === 'rewards') {
+			const cached = this.rewardsCache.get(id);
+			return cached ? cached.fetchedAt + this.REWARDS_TTL : null;
+		}
+		const cached = this.warningsCache.get(id);
+		return cached ? cached.fetchedAt + this.WARNINGS_TTL : null;
+	}
+
+	/** Lit et range une entrée ; dit si le résultat est gardé, écarté ou en échec. */
+	private async refreshEntry(key: string): Promise<'kept' | 'dropped' | 'failed'> {
+		const now = () => Date.now();
+		if (key === 'classes') {
+			if (this.classesCache.size === 0) return 'dropped';
+			const writes = this.classesWrites;
+			const classes = await this.fetchAllClasses();
+			if (this.classesWrites !== writes) return 'dropped';
+			if (classes === null) return 'failed';
+			this.hydrateAllClasses(classes);
+			return 'kept';
+		}
+		const [kind, ...rest] = key.split(':');
+		const id = rest.join(':');
+		if (kind === 'students') {
+			const before = this.studentsCache.get(id);
+			if (!before) return 'dropped';
+			const students = await this.fetchStudentBasic(id);
+			if (this.studentsCache.get(id) !== before) return 'dropped';
+			if (students === null) return 'failed';
+			this.studentsCache.set(id, { students, fetchedAt: now() });
+			this.armRefresh(key, now() + this.STUDENTS_TTL);
+			return 'kept';
+		}
+		if (kind === 'rewards') {
+			const before = this.rewardsCache.get(id);
+			if (!before) return 'dropped';
+			const rewards = await this.fetchStudentRewards(id);
+			if (this.rewardsCache.get(id) !== before) return 'dropped';
+			if (rewards === null) return 'failed';
+			this.rewardsCache.set(id, { rewards, fetchedAt: now() });
+			this.armRefresh(key, now() + this.REWARDS_TTL);
+			return 'kept';
+		}
+		// 'warnings:<classId>:<periodId>' : `id` est la clé du cache des avertissements
+		const before = this.warningsCache.get(id);
+		if (!before) return 'dropped';
+		const [classId, periodId] = id.split(':');
+		const warnings = await this.fetchStudentWarnings(classId, periodId);
+		if (this.warningsCache.get(id) !== before) return 'dropped';
+		if (warnings === null) return 'failed';
+		this.warningsCache.set(id, { warnings, fetchedAt: now() });
+		this.armRefresh(key, now() + this.WARNINGS_TTL);
+		return 'kept';
 	}
 
 	// ========================================================================
@@ -694,6 +876,32 @@ export class TeacherDashboardCache {
 		}
 	}
 
+	/**
+	 * Lit toutes les classes du prof (`/api/teacher/classes`, comme
+	 * TeacherDashboard) ; null en cas d'échec
+	 */
+	private async fetchAllClasses(): Promise<ClassWithData[] | null> {
+		try {
+			const response = await fetch('/api/teacher/classes', { credentials: 'include' });
+			if (!response.ok) {
+				throw new Error(`Impossible de charger les classes : ${response.statusText}`);
+			}
+			const data: unknown = await response.json();
+			if (
+				typeof data !== 'object' ||
+				data === null ||
+				!('classes' in data) ||
+				!Array.isArray(data.classes)
+			) {
+				throw new Error('Réponse des classes mal formée');
+			}
+			return data.classes as ClassWithData[];
+		} catch (error) {
+			console.error('[Cache] Error fetching classes:', error);
+			return null;
+		}
+	}
+
 	// ========================================================================
 	// HYDRATION METHODS (for pre-filling cache from load functions)
 	// ========================================================================
@@ -709,6 +917,7 @@ export class TeacherDashboardCache {
 			students,
 			fetchedAt: Date.now()
 		});
+		this.armRefresh(`students:${classId}`, Date.now() + this.STUDENTS_TTL);
 		this.log(
 			'trace',
 			`[Cache] Hydrated students for class ${classId}: ${students.length} students`
@@ -741,6 +950,7 @@ export class TeacherDashboardCache {
 			rewards: rewardsMap,
 			fetchedAt: Date.now()
 		});
+		this.armRefresh(`rewards:${classId}`, Date.now() + this.REWARDS_TTL);
 
 		this.log('trace', `[Cache] Hydrated rewards for class ${classId}: ${students.length} students`);
 	}
@@ -768,6 +978,7 @@ export class TeacherDashboardCache {
 			warnings: reactiveWarningsMap,
 			fetchedAt: Date.now()
 		});
+		this.armRefresh(`warnings:${key}`, Date.now() + this.WARNINGS_TTL);
 
 		this.log(
 			'trace',
@@ -786,6 +997,8 @@ export class TeacherDashboardCache {
 			classInfo,
 			fetchedAt: Date.now()
 		});
+		this.classesWrites++;
+		this.armRefresh('classes', Date.now() + this.CLASS_TTL);
 
 		this.log('trace', `[Cache] Hydrated class info for class ${classId}`);
 	}
@@ -806,6 +1019,8 @@ export class TeacherDashboardCache {
 		for (const cachedId of Array.from(this.classesCache.keys())) {
 			if (!ids.has(cachedId)) this.classesCache.delete(cachedId);
 		}
+		this.classesWrites++;
+		if (classes.length === 0) this.disarmRefresh('classes');
 		for (const classData of classes) {
 			this.hydrateClassInfo(classData.id, classData);
 		}

@@ -5,7 +5,8 @@
  * Les copies au nom des élèves partent de la liste de l'affectation
  * (`GET /api/worksheets/assignments/[assignmentId]/students`), résolue par le
  * serveur : membres ACTIFS des classes visées, plus les élèves visés
- * nommément, chacun une seule fois. L'élève archivé (parti de la classe) ne
+ * nommément. Une distribution vise UNE classe OU des élèves choisis (ADR 0054) :
+ * les deux listes sont donc lues sur deux distributions. L'élève archivé (parti de la classe) ne
  * reçoit plus rien : pas de copie à son nom. La liste est au prof seul : un
  * élève, même destinataire, est refusé.
  *
@@ -100,7 +101,10 @@ async function call(fn: () => unknown): Promise<{ status: number; body: unknown 
 
 describe('copies par élève : les élèves de l’affectation', () => {
 	let teacher: { id: string; client: SupabaseClient };
+	/** Distribution visant la classe (une classe OU des élèves nommés, ADR 0054). */
 	let assignmentId: string;
+	/** Distribution visant nommément un élève hors classe. */
+	let assignmentNominale: string;
 	let inClass: { id: string; email: string };
 	let both: { id: string; email: string };
 	let archived: { id: string; email: string };
@@ -137,30 +141,31 @@ describe('copies par élève : les élèves de l’affectation', () => {
 			status: 'published',
 			created_by: teacher.id
 		});
-		assignmentId = await insert('worksheet_assignments', {
-			worksheet_id: worksheetId,
-			status: 'active',
-			available_from: new Date(Date.now() - 86_400_000).toISOString(),
-			created_by: teacher.id
-		});
+		const nouvelleDistribution = () =>
+			insert('worksheet_assignments', {
+				worksheet_id: worksheetId,
+				status: 'active',
+				available_from: new Date(Date.now() - 86_400_000).toISOString(),
+				created_by: teacher.id
+			});
+		assignmentId = await nouvelleDistribution();
+		assignmentNominale = await nouvelleDistribution();
 		await insert('worksheet_assignment_classes', {
 			assignment_id: assignmentId,
 			class_id: classId
 		});
-		// Visés nommément : un élève hors classe, et un membre de la classe (doublon)
-		for (const named of [individual, both]) {
-			await insert('worksheet_assignment_students', {
-				assignment_id: assignmentId,
-				student_id: named.id
-			});
-		}
+		// Visé nommément, sur une distribution à part : un élève hors classe
+		await insert('worksheet_assignment_students', {
+			assignment_id: assignmentNominale,
+			student_id: individual.id
+		});
 	});
 
 	afterAll(async () => {
 		await cleanupAllTestData();
 	});
 
-	it('le prof reçoit chaque élève visé une fois, sans l’élève archivé', async () => {
+	it('le prof reçoit les membres actifs de la classe visée, sans l’élève archivé', async () => {
 		const { status, body } = await call(() =>
 			assignmentStudents({
 				locals: localsOf(teacher.id, teacher.client),
@@ -170,18 +175,40 @@ describe('copies par élève : les élèves de l’affectation', () => {
 		expect(status).toBe(200);
 		const students = (body as { students: ListedStudent[] }).students;
 		const ids = students.map((s) => s.id);
-		expect(new Set(ids)).toEqual(new Set([inClass.id, both.id, individual.id]));
-		expect(ids).toHaveLength(3);
+		expect(new Set(ids)).toEqual(new Set([inClass.id, both.id]));
+		expect(ids).toHaveLength(2);
 		expect(ids).not.toContain(archived.id);
+		expect(ids).not.toContain(individual.id);
 		expect(ids).not.toContain(outsider.id);
+		// Visé par sa classe : la classe est connue
+		expect(students.find((s) => s.id === both.id)?.class_name).not.toBeNull();
+	});
+
+	it('la distribution nominale ne liste que l’élève visé, avec son nom', async () => {
+		const { status, body } = await call(() =>
+			assignmentStudents({
+				locals: localsOf(teacher.id, teacher.client),
+				params: { assignmentId: assignmentNominale }
+			} as never)
+		);
+		expect(status).toBe(200);
+		const students = (body as { students: ListedStudent[] }).students;
+		expect(students.map((s) => s.id)).toEqual([individual.id]);
 		// Le nom vient de la fiche de l'élève
-		expect(students.find((s) => s.id === individual.id)).toMatchObject({
+		expect(students[0]).toMatchObject({
 			first_name: 'Élise',
 			last_name: 'Écureuil',
 			class_name: null
 		});
-		// Visé par sa classe et nommément : la classe est connue
-		expect(students.find((s) => s.id === both.id)?.class_name).not.toBeNull();
+	});
+
+	it('nommer un élève sur la distribution d’une classe est refusé (DG001) : pas de doublon possible', async () => {
+		// Avant l'ADR 0054, un membre de la classe pouvait aussi être nommé et la liste
+		// devait le dédoublonner. Désormais l'écriture elle-même est refusée.
+		const { error } = await service
+			.from('worksheet_assignment_students')
+			.insert({ assignment_id: assignmentId, student_id: both.id });
+		expect(error?.code).toBe('DG001');
 	});
 
 	it('un élève de l’affectation est refusé (403) : la liste est au prof', async () => {

@@ -49,6 +49,7 @@ export { GRADE_CODES, GRADES, type GradeCode } from '#lib/types/grades.ts';
 import type { RenderedStep, SchoolLevel } from '#lib/mathAST/common/step-renderer-base.ts';
 import type { CapitalPairs } from '#lib/mathAST/parser/types.ts';
 import type { SuperfluRuleId } from '#lib/mathAST/superflu/rules.ts';
+import type { CalculatorOption } from '#lib/calculator/question.ts';
 import type { ConstructionCheck } from '#lib/ubumark/types/construction.ts';
 import type { HiddenCellKind } from '#lib/ubumark/types/variation-table.ts';
 
@@ -700,6 +701,10 @@ export interface QuestionTemplate {
 		 *  réponse : `{ x: 'positive', n: 'natural' }`. Transmises à
 		 *  `areEquivalent` par la correction ; jamais sur une variable tirée. */
 		answerAssumptions?: AnswerAssumptions;
+
+		/** Calculatrice (chantier calculatrice, K3) : préréglage et applications
+		 *  choisis par le prof. Lue côté élève par `readCalculatorOption`. */
+		calculator?: CalculatorOption;
 	};
 
 	// ---- Metadata (shared across all variations) ----
@@ -1617,16 +1622,17 @@ export type GeneratedSteps =
 			/** Template expression to simplify. */
 			readonly expression: string;
 			/**
-			 * Required pedagogical intent — drives rule selection.
-			 * - `'factoriser'` : push toward factored form
-			 * - `'developper'` : push toward expanded form
-			 * - `'reduire'`    : tidy up (like terms, fractions, radicals,
-			 *                    identities) — no factoring/expansion
-			 * - `'auto'`       : `reduire` + polynomial fractions simplified
-			 *                    (factoring shown, never kept) + expansion only
-			 *                    if shorter (chantier simplify-carte § 33)
+			 * Required form the expression is rewritten toward — drives rule
+			 * selection (`RewriteToward`, ADR 0007).
+			 * - `'factored'` : push toward factored form
+			 * - `'expanded'` : push toward expanded form
+			 * - `'reduced'`  : tidy up (like terms, fractions, radicals,
+			 *                  identities) — no factoring/expansion
+			 * - `'cleanest'` : `reduced` + polynomial fractions simplified
+			 *                  (factoring shown, never kept) + expansion only
+			 *                  if shorter (chantier simplify-carte § 33)
 			 */
-			readonly intent: 'factoriser' | 'developper' | 'reduire' | 'auto';
+			readonly intent: 'factored' | 'expanded' | 'reduced' | 'cleanest';
 			/** Variable hint for descriptions (e.g. `'x'`, `'t'`). */
 			readonly variable?: string;
 			/** Override school-level default for trig identities. */

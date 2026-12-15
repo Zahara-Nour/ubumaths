@@ -1,0 +1,233 @@
+{
+	"id": "8f161127-8a8a-4cb9-b2ae-6b11f629b17e",
+	"rangement": {
+		"noeud": "Logique > Raisonnements > contre-exemple",
+		"point": "2-212"
+	},
+	"title": "Méthode : contre-exemple, exemple, disjonction des cas ou démonstration générale",
+	"description": "Choisir la démarche : contre-exemple, disjonction des cas, exemple, démonstration générale (pièges : quelques valeurs, contre-exemple d'une vraie)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut démontrer ou réfuter : « pour tout réel $x$, $x^2\\geqslant x$ ». Quelle démarche choisir ?\n\n```choix\n- un contre-exemple\n- une disjonction des cas\n- un exemple\n- la vérifier sur quelques valeurs\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Elle est fausse : $x=\\dfrac12$ donne $x^2=\\dfrac14<\\dfrac12$.",
+					"Pour réfuter un « pour tout », $\\textcolor{{{color:primary.0}}}{\\text{un contre-exemple}}$ suffit."
+				]
+			},
+			"hint": "Est-ce un « pour tout » ou un « il existe » ? La proposition te semble-t-elle vraie ?"
+		},
+		{
+			"statement": "On veut démontrer ou réfuter : « pour tout entier $n$, $n^2+n$ est pair ». Quelle démarche choisir ?\n\n```choix\n- une disjonction des cas\n- un contre-exemple\n- un exemple\n- la vérifier sur quelques valeurs\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On distingue $n$ pair ($n=2k$) et $n$ impair ($n=2k+1$).",
+					"Dans chaque cas $n^2+n=n(n+1)$ s'écrit $2\\times(\\text{entier})$ : $\\textcolor{{{color:primary.0}}}{\\text{disjonction des cas}}$."
+				]
+			},
+			"hint": "Est-ce un « pour tout » ou un « il existe » ? La proposition te semble-t-elle vraie ?"
+		},
+		{
+			"statement": "On veut démontrer ou réfuter : « il existe un entier $n$ tel que $n^2=2n$ ». Quelle démarche choisir ?\n\n```choix\n- un exemple\n- un contre-exemple\n- une disjonction des cas\n- la vérifier sur quelques valeurs\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une proposition « il existe » se prouve par $\\textcolor{{{color:primary.0}}}{\\text{un exemple}}$.",
+					"$n=2$ : $2^2=4=2\\times2$."
+				]
+			},
+			"hint": "Est-ce un « pour tout » ou un « il existe » ? La proposition te semble-t-elle vraie ?"
+		},
+		{
+			"statement": "On veut démontrer ou réfuter : « pour tout entier $n$, $2n+1$ est impair ». Quelle démarche choisir ?\n\n```choix\n- une démonstration générale\n- un contre-exemple\n- une disjonction des cas\n- la vérifier sur quelques valeurs\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Elle est vraie pour tout $n$ : quelques valeurs ne suffisent pas, et il n'y a pas de contre-exemple.",
+					"$2n+1$ est de la forme $2k+1$ avec $k=n$ entier : $\\textcolor{{{color:primary.0}}}{\\text{démonstration générale}}$."
+				]
+			},
+			"hint": "Est-ce un « pour tout » ou un « il existe » ? La proposition te semble-t-elle vraie ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "contre-exemple",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : disjonction",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : exemple",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quelques valeurs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "disjonction",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : contre-exemple",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : exemple",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quelques valeurs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "exemple",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : contre-exemple",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : disjonction",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quelques valeurs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "démonstration générale",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : contre-exemple",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : disjonction",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quelques valeurs",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

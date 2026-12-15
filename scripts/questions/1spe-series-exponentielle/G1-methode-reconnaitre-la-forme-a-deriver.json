@@ -1,0 +1,227 @@
+{
+	"id": "602c9bb6-c90e-4f38-a759-353486bd8081",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Méthode : quelle formule pour dériver une fonction avec exponentielle",
+	"description": "Choix : k e^(at), somme, produit u e^(at), quotient → quelle formule de dérivation.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour dériver $f(x)=5\\mathrm{e}^{-2x}$, on utilise :\n\n```choix\n- la dérivée de $t\\mapsto\\mathrm{e}^{at}$, multipliée par une constante\n- la dérivée d'une somme, terme à terme\n- la dérivée d'un produit $uv$\n- la dérivée d'un quotient $\\dfrac{u}{v}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est le produit de $t\\mapsto\\mathrm{e}^{-2x}$ par la constante $5$ : $f'(x)=5\\times(-2)\\mathrm{e}^{-2x}=-10\\mathrm{e}^{-2x}$."
+				]
+			},
+			"hint": "Quelle est l'opération principale entre les morceaux de $f(x)$ ?"
+		},
+		{
+			"statement": "Pour dériver $f(x)=x^{2}+\\mathrm{e}^{3x}$, on utilise :\n\n```choix\n- la dérivée d'une somme, terme à terme\n- la dérivée de $t\\mapsto\\mathrm{e}^{at}$, multipliée par une constante\n- la dérivée d'un produit $uv$\n- la dérivée d'un quotient $\\dfrac{u}{v}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$f$ est une somme : on dérive chaque terme, $f'(x)=2x+3\\mathrm{e}^{3x}$."]
+			},
+			"hint": "Quelle est l'opération principale entre les morceaux de $f(x)$ ?"
+		},
+		{
+			"statement": "Pour dériver $f(x)=(2x+1)\\mathrm{e}^{x}$, on utilise :\n\n```choix\n- la dérivée d'un produit $uv$\n- la dérivée de $t\\mapsto\\mathrm{e}^{at}$, multipliée par une constante\n- la dérivée d'une somme, terme à terme\n- la dérivée d'un quotient $\\dfrac{u}{v}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est le produit de $u(x)=2x+1$ et $v(x)=\\mathrm{e}^{x}$, deux fonctions de $x$ : $f'=u'v+uv'$."
+				]
+			},
+			"hint": "Quelle est l'opération principale entre les morceaux de $f(x)$ ?"
+		},
+		{
+			"statement": "Pour dériver $f(x)=\\dfrac{\\mathrm{e}^{x}}{x+1}$, on utilise :\n\n```choix\n- la dérivée d'un quotient $\\dfrac{u}{v}$\n- la dérivée de $t\\mapsto\\mathrm{e}^{at}$, multipliée par une constante\n- la dérivée d'une somme, terme à terme\n- la dérivée d'un produit $uv$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est le quotient de $u(x)=\\mathrm{e}^{x}$ par $v(x)=x+1$ : $f'=\\dfrac{u'v-uv'}{v^{2}}$."
+				]
+			},
+			"hint": "Quelle est l'opération principale entre les morceaux de $f(x)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

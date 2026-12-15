@@ -1,0 +1,161 @@
+{
+	"id": "d3f013a5-cec6-4e90-9e7a-0e8f3822e079",
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : premier degré > ax + b < c",
+		"point": "3-014"
+	},
+	"title": "Cours : inéquation ax ⩾ b, vrai ou faux",
+	"description": "Vrai ou faux : 5 solution de 3x ⩾ 12 (vrai) ; −2x < 6 ⇔ x < −3 (faux) ; 4x > 8 ⇔ x > 2 (vrai) ; 4 solution de 3x > 12 (faux)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$5$ est une solution de l'inéquation $3x\\geqslant 12$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour $x=5$ : $3\\times 5=15$ et $15\\geqslant 12$ est vrai.",
+					"$5$ est donc solution (comme tout nombre supérieur ou égal à $4$)."
+				]
+			},
+			"hint": "Une solution rend l'inégalité vraie. Diviser par un nombre négatif change le sens de l'inégalité."
+		},
+		{
+			"statement": "L'inéquation $-2x<6$ équivaut à $x<-3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On divise par $-2$, un nombre **négatif** : le sens de l'inégalité change.",
+					"$-2x<6 \\iff x>-3$."
+				]
+			},
+			"hint": "Une solution rend l'inégalité vraie. Diviser par un nombre négatif change le sens de l'inégalité."
+		},
+		{
+			"statement": "Les inéquations $4x>8$ et $x>2$ ont les mêmes solutions.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On divise les deux membres de $4x>8$ par $4$, nombre positif : le sens reste.",
+					"$4x>8 \\iff x>2$."
+				]
+			},
+			"hint": "Une solution rend l'inégalité vraie. Diviser par un nombre négatif change le sens de l'inégalité."
+		},
+		{
+			"statement": "$4$ est une solution de l'inéquation $3x>12$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour $x=4$ : $3\\times 4=12$, et $12>12$ est faux (inégalité stricte).",
+					"$4$ n'est pas solution ; les solutions sont les nombres $x>4$."
+				]
+			},
+			"hint": "Une solution rend l'inégalité vraie. Diviser par un nombre négatif change le sens de l'inégalité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

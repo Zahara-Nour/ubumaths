@@ -15,6 +15,7 @@ import {
 	checkNotificationDeleteRateLimit
 } from '#lib/server/rateLimiter.ts';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
+import { getUnassignedStudents } from '#lib/server/students.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('(protected)/dashboard/teacher/notifications/+page.server');
@@ -82,12 +83,27 @@ export const load: PageServerLoad = async ({ locals: { supabase, safeGetSession 
 			}) || [];
 	}
 
+	// Élèves hors-classe (rubrique « Non assignés ») : eux aussi peuvent recevoir
+	// une notification à leur nom (écart D37).
+	let unassignedStudents: Array<{ id: string; firstname: string; lastname: string }>;
+	try {
+		unassignedStudents = (await getUnassignedStudents(user.id, supabase)).map((s) => ({
+			id: s.id,
+			firstname: s.firstname,
+			lastname: s.lastname ?? ''
+		}));
+	} catch (err) {
+		logger.error('Élèves hors-classe illisibles :', err);
+		throw error(500, 'Impossible de charger les données');
+	}
+
 	// Get teacher's created notifications with stats
 	const notificationStats = await getCreatedNotifications(supabase, user.id);
 
 	return {
 		classes: classes || [],
 		students,
+		unassignedStudents,
 		notificationStats
 	};
 };

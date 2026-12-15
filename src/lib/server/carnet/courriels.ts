@@ -14,13 +14,15 @@
  *  3. **Exceptions** (E1-E3, E7) : épisodes ouverts et fermés
  *     (`carnet_sync_exception_episodes`), puis un courriel par adresse qui a des
  *     épisodes non signalés, dans la limite d'un par semaine (`carnet_exception_plan`).
+ *     Une adresse inscrite pour plusieurs enfants reçoit UN courriel qui parle
+ *     de chacun (D38), comme pour le message trimestriel.
  *  4. **Message trimestriel** (E4, Q34) : lu APRÈS l'envoi des exceptions (une
  *     adresse qui vient d'en recevoir un est sous le plafond, Q19).
  *
  * Au plus `MAX_EMAILS_PER_RUN` courriels par passage (la moitié du quota Brevo,
  * partagé avec tous les autres courriels) ; le reste part le lendemain (Q36).
  *
- * Chaque courriel d'exception ou trimestriel porte son PROPRE jeton (Q38) :
+ * Chaque enfant d'un courriel d'exception ou trimestriel a sa ligne et son PROPRE jeton (Q38) :
  * 32 octets aléatoires, haché sur sa ligne de `parent_notifications`, qui ouvre
  * le carnet et arrête les courriels tant que le lien actif au moment de l'envoi
  * vit. La ligne est écrite AVANT l'envoi, en « sent », et repassée en « failed »
@@ -103,42 +105,69 @@ function firstnameOr(firstname: string | null): string {
 }
 
 /**
- * Écrit la ligne du journal AVANT l'envoi, avec l'empreinte du jeton, puis
- * l'envoie. Rend l'issue de l'envoi, ou `null` si la ligne n'a pas pu être
- * écrite (rien n'est parti : un jeton sans ligne n'ouvrirait rien).
+ * D38 : les lignes d'un plan regroupées par adresse (casse et espaces ignorés),
+ * dans l'ordre du plan. Un parent inscrit pour deux enfants reçoit un seul
+ * courriel ; deux adresses différentes ne sont jamais regroupées.
  */
-async function sendWithToken(
+export function groupByEmail<T extends { email: string }>(rows: T[]): T[][] {
+	const groups = new Map<string, T[]>();
+	for (const row of rows) {
+		const key = row.email.trim().toLowerCase();
+		const group = groups.get(key);
+		if (group) group.push(row);
+		else groups.set(key, [row]);
+	}
+	return [...groups.values()];
+}
+
+/**
+ * Écrit les lignes du journal AVANT l'envoi, une par enfant, chacune avec
+ * l'empreinte de son propre jeton (Q38), puis envoie le courriel. Rend l'issue
+ * de l'envoi, ou `null` si les lignes n'ont pas pu être écrites (rien n'est
+ * parti : un jeton sans ligne n'ouvrirait rien). Les jetons sont passés à
+ * `send` dans l'ordre de `rows`.
+ */
+async function sendWithTokens(
 	service: SB,
-	row: {
+	rows: {
 		student_id: string;
 		contact_id: string;
 		kind: 'exception' | 'quarterly';
 		reasons: CarnetExceptionReason[];
-	},
-	send: (token: string) => Promise<EmailSendResult>
+	}[],
+	send: (tokens: string[]) => Promise<EmailSendResult>
 ): Promise<boolean | null> {
-	const token = generateCarnetToken();
+	const tokens = rows.map(() => generateCarnetToken());
 	const { data: inserted, error } = await service
 		.from('parent_notifications')
-		.insert({ ...row, status: 'sent', access_token_hash: hashCarnetToken(token) })
-		.select('id')
-		.single();
-	if (error || !inserted) {
-		logger.error('[parent_notifications] ligne non écrite, courriel non envoyé', error);
+		.insert(
+			rows.map((row, i) => ({
+				...row,
+				status: 'sent',
+				access_token_hash: hashCarnetToken(tokens[i])
+			}))
+		)
+		.select('id');
+	if (error || inserted?.length !== rows.length) {
+		logger.error('[parent_notifications] lignes non écrites, courriel non envoyé', error);
 		return null;
 	}
 
-	const sent = await send(token);
+	const sent = await send(tokens);
 	if (sent.success) return true;
 
+	const ids = inserted.map((row) => row.id);
 	const { data: updated, error: updateError } = await service
 		.from('parent_notifications')
 		.update({ status: 'failed' })
-		.eq('id', inserted.id)
+		.in('id', ids)
 		.select('id');
-	if (updateError || !updated?.length) {
-		// Reste « sent » : le plafond retient une semaine de trop, rien ne part en double.
-		logger.error('[parent_notifications] échec non marqué', updateError ?? 'aucune ligne');
+	if (updateError || updated?.length !== ids.length) {
+		// Restent « sent » : le plafond retient une semaine de trop, rien ne part en double.
+		logger.error(
+			'[parent_notifications] échec non marqué',
+			updateError ?? `${updated?.length ?? 0}/${ids.length}`
+		);
 	}
 	return false;
 }
@@ -226,23 +255,26 @@ async function sendExceptions(
 	}
 
 	const total = { sent: 0, failed: 0 };
-	for (const row of plan.data.slice(0, Math.max(0, budget))) {
-		const outcome = await sendWithToken(
+	for (const group of groupByEmail(plan.data).slice(0, Math.max(0, budget))) {
+		const outcome = await sendWithTokens(
 			service,
-			{
+			group.map((row) => ({
 				student_id: row.student_id,
 				contact_id: row.contact_id,
-				kind: 'exception',
+				kind: 'exception' as const,
 				reasons: row.reasons
-			},
-			(token) =>
-				sendCarnetExceptionEmail(row.email, {
-					studentFirstname: firstnameOr(row.firstname),
-					token,
-					reasons: row.reasons,
-					overdueDays: row.overdue_days ?? DEFAULT_OVERDUE_DAYS,
-					inactivityDays: row.inactivity_days ?? DEFAULT_INACTIVITY_DAYS
-				})
+			})),
+			(tokens) =>
+				sendCarnetExceptionEmail(
+					group[0].email,
+					group.map((row, i) => ({
+						studentFirstname: firstnameOr(row.firstname),
+						token: tokens[i],
+						reasons: row.reasons,
+						overdueDays: row.overdue_days ?? DEFAULT_OVERDUE_DAYS,
+						inactivityDays: row.inactivity_days ?? DEFAULT_INACTIVITY_DAYS
+					}))
+				)
 		);
 		if (outcome !== true) {
 			// Épisodes laissés non signalés : nouvel essai demain, sans doublon (E6).
@@ -251,16 +283,17 @@ async function sendExceptions(
 		}
 		total.sent += 1;
 
+		const episodeIds = group.flatMap((row) => row.episode_ids);
 		const { data: marked, error: markError } = await service
 			.from('parent_exception_episodes')
 			.update({ notified_at: new Date().toISOString() })
-			.in('id', row.episode_ids)
+			.in('id', episodeIds)
 			.is('notified_at', null)
 			.select('id');
-		if (markError || (marked?.length ?? 0) !== row.episode_ids.length) {
+		if (markError || (marked?.length ?? 0) !== episodeIds.length) {
 			logger.error(
 				'[parent_exception_episodes] épisodes non marqués',
-				markError ?? `${marked?.length ?? 0}/${row.episode_ids.length}`
+				markError ?? `${marked?.length ?? 0}/${episodeIds.length}`
 			);
 			errors.push(new Error("Épisodes d'exception non marqués après leur courriel"));
 		}
@@ -287,17 +320,25 @@ async function sendQuarterly(
 	const total = { sent: 0, failed: 0 };
 	// Rien de vrai à dire : rien ne part (la fonction SQL l'écarte déjà).
 	const rows = plan.data.filter((row) => row.regular || row.reviews_up_to_date);
-	for (const row of rows.slice(0, Math.max(0, budget))) {
-		const outcome = await sendWithToken(
+	for (const group of groupByEmail(rows).slice(0, Math.max(0, budget))) {
+		const outcome = await sendWithTokens(
 			service,
-			{ student_id: row.student_id, contact_id: row.contact_id, kind: 'quarterly', reasons: [] },
-			(token) =>
-				sendCarnetQuarterlyEmail(row.email, {
-					studentFirstname: firstnameOr(row.firstname),
-					token,
-					regular: row.regular,
-					reviewsUpToDate: row.reviews_up_to_date
-				})
+			group.map((row) => ({
+				student_id: row.student_id,
+				contact_id: row.contact_id,
+				kind: 'quarterly' as const,
+				reasons: []
+			})),
+			(tokens) =>
+				sendCarnetQuarterlyEmail(
+					group[0].email,
+					group.map((row, i) => ({
+						studentFirstname: firstnameOr(row.firstname),
+						token: tokens[i],
+						regular: row.regular,
+						reviewsUpToDate: row.reviews_up_to_date
+					}))
+				)
 		);
 		if (outcome === true) total.sent += 1;
 		else total.failed += 1;

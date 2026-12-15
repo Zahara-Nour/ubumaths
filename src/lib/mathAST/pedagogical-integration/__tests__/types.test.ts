@@ -261,6 +261,8 @@ describe('pedagogical-integration types', () => {
 			'choose-u-dv',
 			'apply-parts-formula',
 			'apply-cyclic-ipp',
+			// Parité avant l'IPP cyclique (V222)
+			'apply-trig-parity',
 			// Partial fractions (V2)
 			'decompose-rational',
 			'apply-partial-fractions',
@@ -275,7 +277,7 @@ describe('pedagogical-integration types', () => {
 		// Count sentinel — matches the union cardinality. Useful as a quick
 		// human-readable check ; the real exhaustiveness guarantee is the
 		// `_MissingFromAllRules` compile-time check below.
-		expect(allRules).toHaveLength(31);
+		expect(allRules).toHaveLength(32);
 
 		// Compile-time exhaustiveness check : if any rule of
 		// `PedagogicalIntegrationRule` is not in `allRules`, the type

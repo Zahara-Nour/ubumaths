@@ -1,0 +1,230 @@
+{
+	"id": "caa5cd6f-958e-45fc-a009-c8bd123f845e",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > positivité et inégalités",
+		"point": "TCOMP-354"
+	},
+	"title": "Méthode : une intégrale, valeur exacte ou estimation ?",
+	"description": "Choisir la démarche : primitive connue → F(b) − F(a) ; e^(−x²) → rectangles ; courbe seule → carreaux ; f croissante, f(a), f(b) connus → encadrer",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut la valeur exacte de $\\displaystyle\\int_0^2\\left(3x^2+1\\right)\\mathrm{d}x$.\n\nQuelle démarche choisir ?\n\n```choix\n- chercher une primitive $F$ de $f$ et calculer $F(b)-F(a)$\n- estimer l'intégrale par la méthode des rectangles\n- compter les carreaux sous la courbe\n- encadrer l'intégrale avec les valeurs de $f$ aux bornes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x\\mapsto x^3+x$ est une primitive connue de $3x^2+1$ : l'intégrale vaut $F(2)-F(0)=10$, valeur exacte.",
+					"Les rectangles, les carreaux et l'encadrement ne donnent qu'une valeur approchée ou un encadrement."
+				]
+			},
+			"hint": "Demande-toi ce que tu connais de f : une formule dont tu sais la primitive, une formule seule, une courbe ?"
+		},
+		{
+			"statement": "On veut une valeur approchée de $\\displaystyle\\int_0^1 e^{-x^2}\\,\\mathrm{d}x$. On ne connaît aucune primitive de $x\\mapsto e^{-x^2}$ qui s'écrive avec les fonctions usuelles.\n\nQuelle démarche choisir ?\n\n```choix\n- estimer l'intégrale par la méthode des rectangles\n- chercher une primitive $F$ de $f$ et calculer $F(b)-F(a)$\n- compter les carreaux sous la courbe\n- encadrer l'intégrale avec les valeurs de $f$ aux bornes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans primitive connue, on approche l'intégrale par une somme d'aires de rectangles, de plus en plus précise quand leur nombre augmente.",
+					"Le piège : chercher une primitive « à la main » ; on ne dispose ici que de la formule, pas d'une courbe sur quadrillage."
+				]
+			},
+			"hint": "Demande-toi ce que tu connais de f : une formule dont tu sais la primitive, une formule seule, une courbe ?"
+		},
+		{
+			"statement": "$f$ est positive sur $[0;6]$ et n'est connue que par sa courbe, tracée sur un papier quadrillé. On veut une valeur approchée de $\\displaystyle\\int_0^6 f(x)\\,\\mathrm{d}x$.\n\nQuelle démarche choisir ?\n\n```choix\n- compter les carreaux sous la courbe\n- chercher une primitive $F$ de $f$ et calculer $F(b)-F(a)$\n- estimer l'intégrale par la méthode des rectangles\n- encadrer l'intégrale avec les valeurs de $f$ aux bornes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans formule, on lit l'aire sur le dessin : on compte les carreaux entiers sous la courbe, puis on estime les morceaux.",
+					"Le piège : chercher une primitive, alors qu'on ne connaît pas l'expression de $f$."
+				]
+			},
+			"hint": "Demande-toi ce que tu connais de f : une formule dont tu sais la primitive, une formule seule, une courbe ?"
+		},
+		{
+			"statement": "$f$ est croissante sur $[1;3]$, avec $f(1)=2$ et $f(3)=5$. On veut, sans autre calcul, deux nombres entre lesquels se trouve $\\displaystyle\\int_1^3 f(x)\\,\\mathrm{d}x$.\n\nQuelle démarche choisir ?\n\n```choix\n- encadrer l'intégrale avec les valeurs de $f$ aux bornes\n- chercher une primitive $F$ de $f$ et calculer $F(b)-F(a)$\n- estimer l'intégrale par la méthode des rectangles\n- compter les carreaux sous la courbe\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ croissante : $2\\leqslant f(x)\\leqslant5$ sur $[1;3]$, donc, par positivité de l'intégrale, $2\\times2\\leqslant\\displaystyle\\int_1^3 f(x)\\,\\mathrm{d}x\\leqslant5\\times2$.",
+					"Le piège : vouloir une primitive, alors qu'on ne connaît pas l'expression de $f$ ; un encadrement suffit à la question."
+				]
+			},
+			"hint": "Demande-toi ce que tu connais de f : une formule dont tu sais la primitive, une formule seule, une courbe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "primitive",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rectangles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carreaux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : encadrer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "rectangles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : primitive",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carreaux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : encadrer",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "carreaux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : primitive",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rectangles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : encadrer",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "encadrer",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : primitive",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rectangles",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carreaux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

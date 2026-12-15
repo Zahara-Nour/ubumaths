@@ -13,7 +13,9 @@ import { tableMock, type TableMock } from '#lib/server/worksheets/__tests__/tabl
 const FICHE = '550e8400-e29b-41d4-a716-446655440000';
 const PROF = '550e8400-e29b-41d4-a716-446655440001';
 const CLASSE = '550e8400-e29b-41d4-a716-446655440002';
+const VERSION_PRETE = '550e8400-e29b-41d4-a716-446655440009';
 const AFFECTATION = '550e8400-e29b-41d4-a716-446655440003';
+const PRINCIPALE = '550e8400-e29b-41d4-a716-446655440010';
 
 function locals(mock: TableMock) {
 	return {
@@ -23,17 +25,30 @@ function locals(mock: TableMock) {
 }
 
 function supabase(writtenRow: Record<string, unknown> | null = null): TableMock {
-	const row = writtenRow ?? {
+	// La ligne rendue porte la déclinaison écrite (la route la vérifie : RLS silencieuse)
+	const row = writtenRow && {
+		worksheet_track_id: PRINCIPALE,
+		...writtenRow
+	};
+	const rendered = row ?? {
 		id: AFFECTATION,
 		worksheet_id: FICHE,
 		created_by: PROF,
-		guidance_level: 'guided'
+		guidance_level: 'guided',
+		worksheet_track_id: PRINCIPALE
 	};
 	return tableMock({
 		worksheets: { data: { id: FICHE, created_by: PROF, status: 'published' }, error: null },
 		profiles: { data: { role: 'teacher' }, error: null },
 		classes: { data: [{ id: CLASSE, name: '6e A', is_active: true }], error: null },
-		worksheet_assignments: { data: row, error: null },
+		worksheet_versions: { data: { id: VERSION_PRETE, status: 'ready' }, error: null },
+		worksheet_tracks: { data: { id: PRINCIPALE }, error: null },
+		// Une ligne à la fois (`single`) ; en liste pour l'activation des brouillons (ADR 0054)
+		worksheet_assignments: {
+			data: [rendered],
+			error: null,
+			single: { data: rendered, error: null }
+		},
 		worksheet_assignment_classes: { data: [], error: null }
 	});
 }

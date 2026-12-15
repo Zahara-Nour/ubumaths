@@ -1,0 +1,103 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > nombre inconnu",
+		"point": "6-142"
+	},
+	"title": "Méthode : trois primes et leurs écarts, par quoi commencer ?",
+	"description": "Choix de la démarche : trois primes, or = argent + u, bronze = argent − v → (T − u + v) ÷ 3 (exemple du BO, valeurs tirées ; pièges : T ÷ 3, T − u − v, T + u − v)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une prime de ${{T}}$ € est partagée entre les trois premiers d'une course. La prime d'or vaut ${{u}}$ € de plus que la prime d'argent, et la prime de bronze ${{v}}$ € de moins que la prime d'argent. Pour trouver la prime d'argent, que faut-il faire ?\n\n```choix\n- Calculer ${{T}} - {{u}} + {{v}}$, puis diviser par $3$\n- Diviser ${{T}}$ par $3$\n- Calculer ${{T}} - {{u}} - {{v}}$, puis diviser par $3$\n- Calculer ${{T}} + {{u}} - {{v}}$, puis diviser par $3$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "40..150"
+				},
+				{
+					"name": "u",
+					"expression": "5..40"
+				},
+				{
+					"name": "v",
+					"expression": "5..40"
+				},
+				{
+					"name": "T",
+					"expression": "eval:3*a+u-v"
+				}
+			],
+			"conditions": ["u!=v", "a-v>=10"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On se ramène à **trois barres égales** à celle de l'argent : on **enlève** les ${{u}}$ € de trop de l'or, et on **ajoute** les ${{v}}$ € qui manquent au bronze, puis on partage : $\\textcolor{{{color:primary.0}}}{({{T}} - {{u}} + {{v}}) \\div 3}$.\n\n```schema-barres\nOr : ? (4) ; {{u}} (2)\nArgent : ? (4)\nBronze : ? (2,5) ; -{{v}} (1,5)\ntotal : {{T}} €\n```\n\n",
+					"Diviser ${{T}}$ par $3$ fait comme si les trois primes étaient égales. Retirer ${{v}}$ € alors qu'ils **manquent** au bronze creuse encore l'écart. Ajouter ${{u}}$ € et retirer ${{v}}$ €, c'est faire l'inverse de ce qu'il faut pour égaliser les barres."
+				]
+			},
+			"hint": "Sur le schéma, que faut-il enlever ou ajouter pour que les trois barres aient la même longueur que celle de l'argent ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "T − u + v puis ÷ 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "100",
+				"u": "30",
+				"v": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : T ÷ 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "100",
+				"u": "30",
+				"v": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : T − u − v",
+			"variationIndex": 0,
+			"variables": {
+				"a": "100",
+				"u": "30",
+				"v": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : T + u − v",
+			"variationIndex": 0,
+			"variables": {
+				"a": "100",
+				"u": "30",
+				"v": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

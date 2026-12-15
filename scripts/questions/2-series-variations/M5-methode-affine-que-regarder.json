@@ -1,0 +1,286 @@
+{
+	"id": "0046a051-fdd4-480d-bed2-38a0fb0b09ca",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > variations et signe",
+		"point": "2-352"
+	},
+	"title": "Méthode : fonction affine, que regarder pour le sens et le signe ?",
+	"description": "Choisir ce qu'on regarde, sans calculer : signe de m, racine −p/m et signe de m, coefficient de x, m pente et p hauteur, comparer par le sens (pièges : regarder p, prendre −m/p)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour trouver le sens de variation de $f(x)=mx+p$, que regarde-t-on ?\n\n```choix\n- le signe de $m$ seulement\n- le signe de $p$\n- les signes de $m$ et de $p$\n- le signe de $f(0)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m>0$ : croissante ; $m<0$ : décroissante. Le sens dépend $\\textcolor{{{color:primary.0}}}{\\text{de m seul}}$.",
+					"$p=f(0)$ donne la hauteur de la droite en $0$, pas sa pente."
+				]
+			},
+			"hint": "Le sens de variation se lit sur m seul ; le signe demande aussi où f s'annule."
+		},
+		{
+			"statement": "Pour trouver le signe de $f(x)=mx+p$, avec $m\\neq 0$, que regarde-t-on ?\n\n```choix\n- la valeur $-\\dfrac{p}{m}$ où $f$ s'annule, et le signe de $m$\n- le signe de $p$ seulement\n- la valeur $-\\dfrac{m}{p}$ et le signe de $m$\n- le signe de $m$ seulement\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=0$ pour $\\textcolor{{{color:primary.0}}}{x=-\\dfrac{p}{m}}$ ; à droite, $f(x)$ a le signe de $m$, à gauche le signe contraire.",
+					"$-\\dfrac{m}{p}$ est le quotient inversé ; le signe de $m$ seul ne dit pas où $f$ change de signe."
+				]
+			},
+			"hint": "Le sens de variation se lit sur m seul ; le signe demande aussi où f s'annule."
+		},
+		{
+			"statement": "$f(x)=5-2x$. Quel nombre donne le sens de variation de $f$ ?\n\n```choix\n- $-2$ : $f$ est décroissante\n- $5$ : $f$ est croissante\n- $2$ : $f$ est croissante\n- $5$ et $-2$ ont des signes contraires : on ne peut pas conclure\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=-2x+5$ : le coefficient de $x$ est $\\textcolor{{{color:primary.0}}}{m=-2}$, négatif ; $f$ est décroissante.",
+					"$5$ est le premier nombre écrit, mais c'est $p$ ; écrire $2$ oublie le signe."
+				]
+			},
+			"hint": "Le sens de variation se lit sur m seul ; le signe demande aussi où f s'annule."
+		},
+		{
+			"statement": "Sur un graphique, que disent $m$ et $p$ de la droite qui représente $f(x)=mx+p$ ?\n\n```choix\n- $m$ donne la pente (elle monte ou descend), $p$ la hauteur où elle coupe l'axe des ordonnées\n- $p$ donne la pente, $m$ la hauteur où elle coupe l'axe des ordonnées\n- $m$ donne l'endroit où elle coupe l'axe des abscisses\n- $m$ et $p$ donnent tous les deux la pente\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m$ est le $\\textcolor{{{color:primary.0}}}{\\text{coefficient directeur}}$ : la pente ; $p=f(0)$ est l'ordonnée à l'origine.",
+					"La droite coupe l'axe des abscisses en $-\\dfrac{p}{m}$, qui dépend de $m$ et de $p$."
+				]
+			},
+			"hint": "Le sens de variation se lit sur m seul ; le signe demande aussi où f s'annule."
+		},
+		{
+			"statement": "$f(x)=-3x+4$. Comment comparer $f(1{,}2)$ et $f(1{,}7)$ ?\n\n```choix\n- $f$ est décroissante ($m=-3$) et $1{,}2<1{,}7$, donc $f(1{,}2)>f(1{,}7)$\n- $1{,}2<1{,}7$, donc $f(1{,}2)<f(1{,}7)$\n- $4>0$, donc $f$ est croissante et $f(1{,}2)<f(1{,}7)$\n- on ne peut pas comparer sans calculer les deux images\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On utilise le $\\textcolor{{{color:primary.0}}}{\\text{sens de variation}}$ : $m=-3<0$, $f$ est décroissante, elle inverse l'ordre.",
+					"Pas besoin de calculer ; et le signe de $4$ ne dit rien du sens."
+				]
+			},
+			"hint": "Le sens de variation se lit sur m seul ; le signe demande aussi où f s'annule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "signe de m",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe de p",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : m et p",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(0)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "racine et signe de m",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe de p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −m/p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de m seul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "m = −2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : premier nombre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas de conclusion",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "m pente, p hauteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : axe des abscisses",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les deux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "sens de variation",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ordre gardé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de p",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : calcul nécessaire",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

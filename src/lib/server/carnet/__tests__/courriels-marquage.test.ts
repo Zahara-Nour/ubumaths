@@ -49,7 +49,7 @@ function base(marquage: Reponse) {
 	};
 	const parTable: Record<string, Reponse> = {
 		class_carnet_settings: { data: [], error: null },
-		parent_notifications: { data: { id: 'journal-1' }, error: null },
+		parent_notifications: { data: [{ id: 'journal-1' }], error: null },
 		parent_exception_episodes: marquage
 	};
 	const tablesMisesAJour: string[] = [];

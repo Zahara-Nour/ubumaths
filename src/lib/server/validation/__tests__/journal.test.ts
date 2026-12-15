@@ -13,7 +13,9 @@ import {
 	weekViewQuerySchema,
 	upcomingHomeworkQuerySchema,
 	dateSchema,
-	futureDateSchema
+	futureDateSchema,
+	parseHomeworkItems,
+	homeworkDoneSchema
 } from '../journal';
 
 describe('dateSchema', () => {
@@ -338,5 +340,50 @@ describe('upcomingHomeworkQuerySchema', () => {
 			daysAhead: 14
 		});
 		expect(result.success).toBe(false);
+	});
+});
+
+describe('parseHomeworkItems — identifiant de ligne (ADR 0053)', () => {
+	const ID = 'da41e400-0000-4000-8000-00000000f001';
+
+	it('garde l’identifiant d’une ligne enregistrée', () => {
+		const result = parseHomeworkItems(
+			JSON.stringify([
+				{ id: ID, content: 'Ex. 12', dueDate: '2026-12-14' },
+				{ content: 'Neuve', dueDate: '' }
+			])
+		);
+		expect(result.success).toBe(true);
+		if (!result.success) return;
+		expect(result.data[0].id).toBe(ID);
+		expect(result.data[1].id).toBeUndefined();
+	});
+
+	it('accepte un identifiant nul (ligne neuve)', () => {
+		const result = parseHomeworkItems(JSON.stringify([{ id: null, content: 'Neuve' }]));
+		expect(result.success).toBe(true);
+	});
+
+	it('refuse un identifiant qui n’est pas un UUID', () => {
+		const result = parseHomeworkItems(JSON.stringify([{ id: 'abc', content: 'Ex. 12' }]));
+		expect(result.success).toBe(false);
+	});
+});
+
+describe('homeworkDoneSchema', () => {
+	const ID = 'da41e400-0000-4000-8000-00000000f001';
+
+	it('accepte une coche et une décoche', () => {
+		expect(homeworkDoneSchema.safeParse({ homeworkId: ID, done: true }).success).toBe(true);
+		expect(homeworkDoneSchema.safeParse({ homeworkId: ID, done: false }).success).toBe(true);
+	});
+
+	it('refuse un identifiant invalide, un état absent ou une clé en trop', () => {
+		expect(homeworkDoneSchema.safeParse({ homeworkId: 'x', done: true }).success).toBe(false);
+		expect(homeworkDoneSchema.safeParse({ homeworkId: ID }).success).toBe(false);
+		expect(homeworkDoneSchema.safeParse({ homeworkId: ID, done: 'oui' }).success).toBe(false);
+		expect(
+			homeworkDoneSchema.safeParse({ homeworkId: ID, done: true, studentId: ID }).success
+		).toBe(false);
 	});
 });

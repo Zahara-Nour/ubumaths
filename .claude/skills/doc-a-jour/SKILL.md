@@ -36,11 +36,24 @@ parle de ce code** : carte du code, modèle, invariants, « comment étendre »,
 - Un comportement décrit se **lit dans le code** (ou dans un test), pas dans un ancien journal.
 - `pnpm docs:check-refs --strict` et `pnpm docs:check-links` : 0.
 - Date de vérification **dans la section touchée**, à sa fin : « _Vérifié le AAAA-MM-JJ._ » (remplacer celle qui y est). **Jamais** dans la ligne « Vérifié contre le code » d'en tête : elle ne bouge plus. Toutes les PR la rallongeaient, d'où un conflit à chaque merge (2026-12-01, accord de David).
+- **`verifie:` de l'en-tête YAML : n'y pas toucher.** Il date la dernière revérification **complète** de la doc (chantier `page-documentation`, 2026-12-08), qui décide de son affichage en prod ; une PR qui met une section à jour date la section, pas la doc.
 - Conflit sur cette ligne d'en tête (branche partie avant le 2026-12-01) : garder celle de `main`, mettre la date dans la section.
 
 ## 3 bis. Pas de gros tableau
 
 Un inventaire (fichiers, natures, pages) s'écrit en **liste**, une puce par entrée (`` - `chemin` — rôle ``), jamais en tableau : prettier réaligne tout le tableau quand une cellule s'allonge, et deux PR qui ajoutent chacune une ligne se heurtent. Tableau seulement s'il est court (cellules brèves) et sert à comparer.
+
+## 3 ter. La section « En clair »
+
+Une doc qui a une section `## En clair` (la partie écrite pour David, affichée seule sur la page
+Documentation ; chantier `doc-en-clair`) : la **relire** quand la PR change un comportement qu'elle
+raconte (ce que ça fait, comment s'en servir, décisions, améliorations possibles), et la corriger
+dans les mêmes mots simples : vocabulaire de l'écran et de `CONTEXT.md`, aucun nom de fichier, de
+table, de fonction ni de code d'écart. Une amélioration listée que la PR réalise en sort.
+
+Une image déclarée (`<!-- capture: … -->` au-dessus d'elle) montre un écran que la PR change :
+`pnpm doc:captures <doc>` dans le worktree, image regardée, commitée avec la doc
+([captures-de-la-doc.md](../../../docs/pratiques/captures-de-la-doc.md)).
 
 ## 4. Quand la doc ne change pas
 

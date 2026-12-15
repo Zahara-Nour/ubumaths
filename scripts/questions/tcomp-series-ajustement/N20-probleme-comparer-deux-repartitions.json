@@ -1,0 +1,479 @@
+{
+	"id": "36c4ab7e-c775-43dc-b07a-c79a56e12752",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > déciles et rapport interdécile",
+		"point": "TCOMP-331"
+	},
+	"title": "Problème : comparer deux répartitions par le rapport interdécile",
+	"description": "Comparer deux répartitions : rapports interdéciles D₉/D₁ au dixième, puis la plus inégale ; salaires de deux entreprises, revenus d'un pays à deux dates, deux régions",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a relevé les salaires mensuels nets de deux entreprises.\n\n| | Entreprise A | Entreprise B |\n|---|---|---|\n| $D_1$ (€) | ${{a1}}$ | ${{b1}}$ |\n| Médiane (€) | ${{am}}$ | ${{bm}}$ |\n| $D_9$ (€) | ${{a9}}$ | ${{b9}}$ |\n\nCalcule le rapport interdécile de l'entreprise A, arrondi au dixième.\n\n$?$\n\nCalcule le rapport interdécile de l'entreprise B, arrondi au dixième.\n\n$?$\n\nQuelle répartition est la plus inégale ?\n\n```choix\nmelanger: non\n- L'entreprise A\n- L'entreprise B\n- Les deux sont aussi inégales\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "1200|1300|1400"
+				},
+				{
+					"name": "am",
+					"expression": "1800|1900|2000"
+				},
+				{
+					"name": "a9",
+					"expression": "3200|3300|3400|3500|3600|3700|3800"
+				},
+				{
+					"name": "b1",
+					"expression": "1100|1200"
+				},
+				{
+					"name": "bm",
+					"expression": "2000|2100|2200"
+				},
+				{
+					"name": "b9",
+					"expression": "4600|4800|5000|5200|5400"
+				}
+			],
+			"conditions": [
+				"round(a9/a1,1) != round(a9/am,1)",
+				"round(b9/b1,1) != round(b9/bm,1)",
+				"round(b9/b1,1) > round(a9/a1,1) + 0.5"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(a9/a1,1);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(a1/a9,1);a1}}",
+							"message": "Le rapport interdécile est $D_9$ divisé par $D_1$, pas l'inverse.",
+							"label": "D₁ / D₉"
+						},
+						{
+							"answer": "{{eval:a9-a1}}",
+							"message": "On divise les deux déciles, on ne les soustrait pas.",
+							"label": "Différence"
+						},
+						{
+							"answer": "{{eval:round(a9/am,1);a1}}",
+							"message": "On divise $D_9$ par $D_1$, pas par la médiane.",
+							"label": "D₉ / médiane"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(b9/b1,1);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(b1/b9,1);a1}}",
+							"message": "Le rapport interdécile est $D_9$ divisé par $D_1$, pas l'inverse.",
+							"label": "D₁ / D₉"
+						},
+						{
+							"answer": "{{eval:b9-b1}}",
+							"message": "On divise les deux déciles, on ne les soustrait pas.",
+							"label": "Différence"
+						},
+						{
+							"answer": "{{eval:round(b9/bm,1);a1}}",
+							"message": "On divise $D_9$ par $D_1$, pas par la médiane.",
+							"label": "D₉ / médiane"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Rapport de l'entreprise A : $\\dfrac{ {{a9}} }{ {{a1}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(a9/a1,1);a1}} }$.",
+					"Rapport de l'entreprise B : $\\dfrac{ {{b9}} }{ {{b1}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(b9/b1,1);a1}} }$.",
+					"Le plus grand rapport est celui de l'entreprise B : sa répartition est la plus inégale."
+				]
+			},
+			"hint": "Le rapport interdécile est $\\dfrac{D_9}{D_1}$ ; le plus grand dit la répartition la plus inégale."
+		},
+		{
+			"statement": "On a relevé les revenus mensuels des ménages d'un pays à deux dates, en euros de 2025.\n\n| | 2025 | 1995 |\n|---|---|---|\n| $D_1$ (€) | ${{b1}}$ | ${{a1}}$ |\n| Médiane (€) | ${{bm}}$ | ${{am}}$ |\n| $D_9$ (€) | ${{b9}}$ | ${{a9}}$ |\n\nCalcule le rapport interdécile de 2025, arrondi au dixième.\n\n$?$\n\nCalcule le rapport interdécile de 1995, arrondi au dixième.\n\n$?$\n\nQuelle répartition est la plus inégale ?\n\n```choix\nmelanger: non\n- Celle de 2025\n- Celle de 1995\n- Les deux sont aussi inégales\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "1200|1300|1400"
+				},
+				{
+					"name": "am",
+					"expression": "1800|1900|2000"
+				},
+				{
+					"name": "a9",
+					"expression": "3200|3300|3400|3500|3600|3700|3800"
+				},
+				{
+					"name": "b1",
+					"expression": "1100|1200"
+				},
+				{
+					"name": "bm",
+					"expression": "2000|2100|2200"
+				},
+				{
+					"name": "b9",
+					"expression": "4600|4800|5000|5200|5400"
+				}
+			],
+			"conditions": [
+				"round(a9/a1,1) != round(a9/am,1)",
+				"round(b9/b1,1) != round(b9/bm,1)",
+				"round(b9/b1,1) > round(a9/a1,1) + 0.5"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(b9/b1,1);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(b1/b9,1);a1}}",
+							"message": "Le rapport interdécile est $D_9$ divisé par $D_1$, pas l'inverse.",
+							"label": "D₁ / D₉"
+						},
+						{
+							"answer": "{{eval:b9-b1}}",
+							"message": "On divise les deux déciles, on ne les soustrait pas.",
+							"label": "Différence"
+						},
+						{
+							"answer": "{{eval:round(b9/bm,1);a1}}",
+							"message": "On divise $D_9$ par $D_1$, pas par la médiane.",
+							"label": "D₉ / médiane"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(a9/a1,1);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(a1/a9,1);a1}}",
+							"message": "Le rapport interdécile est $D_9$ divisé par $D_1$, pas l'inverse.",
+							"label": "D₁ / D₉"
+						},
+						{
+							"answer": "{{eval:a9-a1}}",
+							"message": "On divise les deux déciles, on ne les soustrait pas.",
+							"label": "Différence"
+						},
+						{
+							"answer": "{{eval:round(a9/am,1);a1}}",
+							"message": "On divise $D_9$ par $D_1$, pas par la médiane.",
+							"label": "D₉ / médiane"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Rapport de 2025 : $\\dfrac{ {{b9}} }{ {{b1}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(b9/b1,1);a1}} }$.",
+					"Rapport de 1995 : $\\dfrac{ {{a9}} }{ {{a1}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(a9/a1,1);a1}} }$.",
+					"Le plus grand rapport est celui de 2025 : sa répartition est la plus inégale."
+				]
+			},
+			"hint": "Le rapport interdécile est $\\dfrac{D_9}{D_1}$ ; le plus grand dit la répartition la plus inégale."
+		},
+		{
+			"statement": "On a relevé les revenus mensuels des ménages de deux régions.\n\n| | Région Nord | Région Sud |\n|---|---|---|\n| $D_1$ (€) | ${{a1}}$ | ${{b1}}$ |\n| Médiane (€) | ${{am}}$ | ${{bm}}$ |\n| $D_9$ (€) | ${{a9}}$ | ${{b9}}$ |\n\nCalcule le rapport interdécile de la région Nord, arrondi au dixième.\n\n$?$\n\nCalcule le rapport interdécile de la région Sud, arrondi au dixième.\n\n$?$\n\nQuelle répartition est la plus inégale ?\n\n```choix\nmelanger: non\n- La région Nord\n- La région Sud\n- Les deux sont aussi inégales\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "1200|1300|1400"
+				},
+				{
+					"name": "am",
+					"expression": "1800|1900|2000"
+				},
+				{
+					"name": "a9",
+					"expression": "3200|3300|3400|3500|3600|3700|3800"
+				},
+				{
+					"name": "b1",
+					"expression": "1100|1200"
+				},
+				{
+					"name": "bm",
+					"expression": "2000|2100|2200"
+				},
+				{
+					"name": "b9",
+					"expression": "4600|4800|5000|5200|5400"
+				}
+			],
+			"conditions": [
+				"round(a9/a1,1) != round(a9/am,1)",
+				"round(b9/b1,1) != round(b9/bm,1)",
+				"round(b9/b1,1) > round(a9/a1,1) + 0.5"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(a9/a1,1);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(a1/a9,1);a1}}",
+							"message": "Le rapport interdécile est $D_9$ divisé par $D_1$, pas l'inverse.",
+							"label": "D₁ / D₉"
+						},
+						{
+							"answer": "{{eval:a9-a1}}",
+							"message": "On divise les deux déciles, on ne les soustrait pas.",
+							"label": "Différence"
+						},
+						{
+							"answer": "{{eval:round(a9/am,1);a1}}",
+							"message": "On divise $D_9$ par $D_1$, pas par la médiane.",
+							"label": "D₉ / médiane"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(b9/b1,1);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(b1/b9,1);a1}}",
+							"message": "Le rapport interdécile est $D_9$ divisé par $D_1$, pas l'inverse.",
+							"label": "D₁ / D₉"
+						},
+						{
+							"answer": "{{eval:b9-b1}}",
+							"message": "On divise les deux déciles, on ne les soustrait pas.",
+							"label": "Différence"
+						},
+						{
+							"answer": "{{eval:round(b9/bm,1);a1}}",
+							"message": "On divise $D_9$ par $D_1$, pas par la médiane.",
+							"label": "D₉ / médiane"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				},
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Rapport de la région Nord : $\\dfrac{ {{a9}} }{ {{a1}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(a9/a1,1);a1}} }$.",
+					"Rapport de la région Sud : $\\dfrac{ {{b9}} }{ {{b1}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(b9/b1,1);a1}} }$.",
+					"Le plus grand rapport est celui de la région Sud : sa répartition est la plus inégale."
+				]
+			},
+			"hint": "Le rapport interdécile est $\\dfrac{D_9}{D_1}$ ; le plus grand dit la répartition la plus inégale."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Entreprises : 3600/1200 = 3 ; 5000/1200 ≈ 4,2 ; B",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "1200",
+				"am": "1800",
+				"a9": "3600",
+				"b1": "1200",
+				"bm": "2000",
+				"b9": "5000"
+			},
+			"answers": ["3{,}0", "4{,}2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "D₁ / D₉",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "1200",
+				"am": "1800",
+				"a9": "3600",
+				"b1": "1200",
+				"bm": "2000",
+				"b9": "5000"
+			},
+			"answers": ["0{,}3", "4{,}2", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "1200",
+				"am": "1800",
+				"a9": "3600",
+				"b1": "1200",
+				"bm": "2000",
+				"b9": "5000"
+			},
+			"answers": ["3{,}0", "3800", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "1200",
+				"am": "1800",
+				"a9": "3600",
+				"b1": "1200",
+				"bm": "2000",
+				"b9": "5000"
+			},
+			"answers": ["3{,}0", "4{,}2", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "D₉ / médiane (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "1200",
+				"am": "1800",
+				"a9": "3600",
+				"b1": "1200",
+				"bm": "2000",
+				"b9": "5000"
+			},
+			"answers": ["2{,}0", "4{,}2", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "D₁ / D₉ (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "1200",
+				"am": "1800",
+				"a9": "3600",
+				"b1": "1200",
+				"bm": "2000",
+				"b9": "5000"
+			},
+			"answers": ["3{,}0", "0{,}2", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Différence (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "1200",
+				"am": "1800",
+				"a9": "3600",
+				"b1": "1200",
+				"bm": "2000",
+				"b9": "5000"
+			},
+			"answers": ["3{,}0", "3800", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "D₉ / médiane (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "1200",
+				"am": "1800",
+				"a9": "3600",
+				"b1": "1200",
+				"bm": "2000",
+				"b9": "5000"
+			},
+			"answers": ["3{,}0", "2{,}5", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Pays : 2025 plus inégal",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "1200",
+				"am": "1800",
+				"a9": "3600",
+				"b1": "1200",
+				"bm": "2000",
+				"b9": "5000"
+			},
+			"answers": ["4{,}2", "3{,}0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Régions : B plus inégale",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "1200",
+				"am": "1800",
+				"a9": "3600",
+				"b1": "1200",
+				"bm": "2000",
+				"b9": "5000"
+			},
+			"answers": ["3{,}0", "4{,}2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "D₉ / médiane",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "1200",
+				"am": "1800",
+				"a9": "3600",
+				"b1": "1200",
+				"bm": "2000",
+				"b9": "5000"
+			},
+			"answers": ["2{,}0", "4{,}2", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

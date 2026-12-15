@@ -1,0 +1,166 @@
+{
+	"id": "4d09d748-8385-4ac2-b28f-0229effdd1cf",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > nombre dérivé",
+		"point": "1SPE-269"
+	},
+	"title": "Interpréter un nombre dérivé : coût marginal, vitesse d'évolution",
+	"description": "Lire le sens de C′(n) ou de T′(u) en contexte.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le coût de production, en euros, de $q$ objets est $C(q)$. On a $C'({{n}})={{k}}$. Comment interpréter ce nombre ?\n\n```choix\n- Produire un objet de plus, au-delà de ${{n}}$, coûte environ ${{k}}$ €.\n- Produire ${{n}}$ objets coûte ${{k}}$ €.\n- Chaque objet coûte en moyenne ${{k}}$ €.\n- Produire ${{k}}$ objets coûte ${{n}}$ €.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "100|200|500"
+				},
+				{
+					"name": "k",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C'({{n}})$ est le coût marginal : pour $h$ petit, $C({{n}}+h)\\approx C({{n}})+{{k}}h$.",
+					"Pour $h=1$ : un objet de plus coûte environ ${{k}}$ €."
+				]
+			},
+			"hint": "$C'({{n}})$ dit-il combien coûte toute la production, ou à quelle vitesse le coût augmente ?"
+		},
+		{
+			"statement": "La température d'un four, en °C, est $T(t)$ au bout de $t$ minutes. On a $T'({{u}})={{w}}$. Comment interpréter ce nombre ?\n\n```choix\n- Au bout de ${{u}}$ minutes, la température augmente d'environ ${{w}}$ °C par minute.\n- Au bout de ${{u}}$ minutes, la température est de ${{w}}$ °C.\n- En ${{u}}$ minutes, la température a augmenté de ${{w}}$ °C.\n- La température augmente de ${{w}}$ °C toutes les ${{u}}$ minutes.\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "5..20"
+				},
+				{
+					"name": "w",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["u != w"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$T'({{u}})$ est la vitesse d'évolution de la température à l'instant ${{u}}$ : en °C par minute.",
+					"Juste après ${{u}}$ minutes, la température monte d'environ ${{w}}$ °C par minute."
+				]
+			},
+			"hint": "Quelle est l'unité de $T'(t)$ : des °C, ou des °C par minute ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"n": "200",
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"n": "200",
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"n": "200",
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"n": "200",
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"u": "10",
+				"w": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"u": "10",
+				"w": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"u": "10",
+				"w": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"u": "10",
+				"w": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

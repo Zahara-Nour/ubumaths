@@ -111,6 +111,15 @@ const SKIPPED_COMMANDS = new Set([
 	'>'
 ]);
 
+/**
+ * Décor en premier argument (classe, style, identifiant), contenu en second :
+ * seul le contenu se lit (V279 : la solution encadrée était épelée)
+ */
+const DECORATION_COMMANDS = new Set(['class', 'htmlClass', 'htmlStyle', 'cssId', 'htmlId']);
+
+/** Espaces à dimension : `\hspace{6px}`, `\kern2pt`, `\mkern3mu` — rien à lire */
+const SPACE_WITH_DIMENSION = new Set(['hspace', 'hskip', 'kern', 'mkern', 'mskip']);
+
 /** Couleur en premier argument, contenu en second */
 const COLORED_COMMANDS = new Set(['textcolor', 'colorbox', 'fcolorbox']);
 
@@ -339,6 +348,19 @@ class LatexReader {
 			return null;
 		}
 		if (TEXT_COMMANDS.has(name)) return { kind: 'text', value: this.rawArgument() };
+		if (SPACE_WITH_DIMENSION.has(name)) {
+			this.skipSpaces();
+			if (this.source[this.position] === '{') this.rawArgument();
+			else {
+				const dimension = /^-?[\d.,]*\s*[a-z]{0,2}/.exec(this.source.slice(this.position));
+				this.position += dimension ? dimension[0].length : 0;
+			}
+			return null;
+		}
+		if (DECORATION_COMMANDS.has(name)) {
+			this.rawArgument();
+			return { kind: 'group', children: this.argument(depth) };
+		}
 		if (COLORED_COMMANDS.has(name)) {
 			this.rawArgument();
 			if (name === 'fcolorbox') this.rawArgument();

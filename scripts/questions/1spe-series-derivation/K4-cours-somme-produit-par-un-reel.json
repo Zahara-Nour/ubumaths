@@ -1,0 +1,119 @@
+{
+	"id": "3102789a-6c4c-422e-b825-49785f348d3e",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "1SPE-265"
+	},
+	"title": "Cours : vrai ou faux sur les opérations",
+	"description": "Vrai ou faux : (u + v)′ = u′ + v′, (ku)′ = ku′, (uv)′ = u′v′.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : si $u$ et $v$ sont dérivables sur $I$, alors $(u+v)'=u'+v'$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}} La dérivée d'une somme est la somme des dérivées."]
+			},
+			"hint": "Teste avec $u(x)=x^2$ et $v(x)=x$."
+		},
+		{
+			"statement": "Vrai ou faux : si $u$ est dérivable sur $I$ et $k$ est un réel, alors $(ku)'=ku'$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Un facteur constant se garde : $(ku)'=ku'$. Exemple : $(5x^2)'=10x$."
+				]
+			},
+			"hint": "Teste avec $k=5$ et $u(x)=x^2$."
+		},
+		{
+			"statement": "Vrai ou faux : si $u$ et $v$ sont dérivables sur $I$, alors $(uv)'=u'v'$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} $(uv)'=u'v+uv'$.",
+					"Contre-exemple : $u(x)=v(x)=x$ ; $(x^2)'=2x$, alors que $u'v'=1$."
+				]
+			},
+			"hint": "Teste avec $u(x)=v(x)=x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

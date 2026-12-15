@@ -1,0 +1,276 @@
+{
+	"id": "7b5a733c-eeca-400b-bfef-350e2a1810fa",
+	"rangement": {
+		"noeud": "Fonctions > Convexité",
+		"point": "TSPE-420"
+	},
+	"title": "Convexité en situation : coût de production et coût marginal",
+	"description": "Problème : coût C(q) = q³ − 3pq² + rq + c ; C″, intervalle de convexité ou de concavité, interprétation par le coût marginal",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"form": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une usine fabrique $q$ tonnes d'un produit par jour ($q\\geqslant 0$). Le coût de production, en centaines d'euros, est $C(q)=q^{3}-{{eval:3*p}}q^{2}+{{eval:3*p^2+s}}q+{{c}}$.\n\nCalcule $C''(q)$, puis donne le plus grand intervalle sur lequel $C$ est **convexe**.\n\n$C''(q)=?$\n\n$I=?$\n\nQue peut-on en conclure ?\n\n```choix\n- Au-delà de ${{p}}$ tonnes, le coût marginal $C'$ est croissant : chaque tonne de plus coûte de plus en plus cher.\n- Au-delà de ${{p}}$ tonnes, le coût total $C$ diminue.\n- Le coût marginal est le plus élevé pour ${{p}}$ tonnes.\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "s",
+					"expression": "5..20"
+				},
+				{
+					"name": "c",
+					"expression": "50..200"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "6q-{{eval:6*p}}",
+					"expectedErrors": [
+						{
+							"answer": "3q^2-{{eval:6*p}}q+{{eval:3*p^2+s}}",
+							"message": "C'est $C'(q)$, le coût marginal. La convexité se lit sur la dérivée seconde $C''(q)$.",
+							"label": "Dérivée première"
+						},
+						{
+							"answer": "6q-{{eval:3*p}}",
+							"message": "Dérive $-{{eval:3*p}}q^{2}$ deux fois : $-{{eval:6*p}}q$, puis $-{{eval:6*p}}$.",
+							"label": "Coefficient"
+						},
+						{
+							"answer": "6q",
+							"message": "Le terme en $q^2$ donne une constante dans $C''(q)$ : ne l'oublie pas.",
+							"label": "Constante oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "[{{p}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{p}}]",
+							"message": "C'est l'intervalle où $C''\\leqslant 0$ : là, $C$ est concave.",
+							"label": "Intervalle de concavité"
+						},
+						{
+							"answer": "[{{eval:2*p}};+\\infty[",
+							"message": "C'est l'endroit où $C'$ s'annulerait si $r$ valait 0. Résous $C''(q)=0$.",
+							"label": "Racine de C′ sans r"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C'(q)=3q^{2}-{{eval:6*p}}q+{{eval:3*p^2+s}}$, puis $C''(q)=\\textcolor{{{color:primary.0}}}{6q-{{eval:6*p}}}$.",
+					"$C''(q)\\geqslant 0$ pour $q\\geqslant{{p}}$ : $C$ est convexe sur $[{{p}}\\,;+\\infty[$ et concave sur $[0\\,;{{p}}]$.",
+					"$C'(q)$ est le **coût marginal** (coût d'une tonne de plus) : il décroît jusqu'à ${{p}}$ tonnes, puis croît."
+				]
+			},
+			"hint": "La convexité se lit sur le signe de $C''$."
+		},
+		{
+			"statement": "Une usine fabrique $q$ tonnes d'un produit par jour ($q\\geqslant 0$). Le coût de production, en centaines d'euros, est $C(q)=q^{3}-{{eval:3*p}}q^{2}+{{eval:3*p^2+s}}q+{{c}}$.\n\nCalcule $C''(q)$, puis donne le plus grand intervalle sur lequel $C$ est **concave**.\n\n$C''(q)=?$\n\n$I=?$\n\nQue peut-on en conclure ?\n\n```choix\n- Jusqu'à ${{p}}$ tonnes, le coût marginal $C'$ est décroissant : produire plus revient de moins en moins cher par tonne.\n- Jusqu'à ${{p}}$ tonnes, le coût total $C$ diminue.\n- Jusqu'à ${{p}}$ tonnes, le coût marginal $C'$ est croissant.\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "s",
+					"expression": "5..20"
+				},
+				{
+					"name": "c",
+					"expression": "50..200"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "6q-{{eval:6*p}}",
+					"expectedErrors": [
+						{
+							"answer": "3q^2-{{eval:6*p}}q+{{eval:3*p^2+s}}",
+							"message": "C'est $C'(q)$, le coût marginal. La convexité se lit sur la dérivée seconde $C''(q)$.",
+							"label": "Dérivée première"
+						},
+						{
+							"answer": "6q-{{eval:3*p}}",
+							"message": "Dérive $-{{eval:3*p}}q^{2}$ deux fois : $-{{eval:6*p}}q$, puis $-{{eval:6*p}}$.",
+							"label": "Coefficient"
+						},
+						{
+							"answer": "6q",
+							"message": "Le terme en $q^2$ donne une constante dans $C''(q)$ : ne l'oublie pas.",
+							"label": "Constante oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "[0;{{p}}]",
+					"expectedErrors": [
+						{
+							"answer": "[{{p}};+\\infty[",
+							"message": "C'est l'intervalle où $C''\\geqslant 0$ : là, $C$ est convexe.",
+							"label": "Intervalle de convexité"
+						},
+						{
+							"answer": "[0;{{eval:2*p}}]",
+							"message": "C'est l'endroit où $C'$ s'annulerait si $r$ valait 0. Résous $C''(q)=0$.",
+							"label": "Racine de C′ sans r"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C'(q)=3q^{2}-{{eval:6*p}}q+{{eval:3*p^2+s}}$, puis $C''(q)=\\textcolor{{{color:primary.0}}}{6q-{{eval:6*p}}}$.",
+					"$C''(q)\\geqslant 0$ pour $q\\geqslant{{p}}$ : $C$ est convexe sur $[{{p}}\\,;+\\infty[$ et concave sur $[0\\,;{{p}}]$.",
+					"$C'(q)$ est le **coût marginal** (coût d'une tonne de plus) : il décroît jusqu'à ${{p}}$ tonnes, puis croît."
+				]
+			},
+			"hint": "La convexité se lit sur le signe de $C''$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"s": "10",
+				"c": "100"
+			},
+			"answers": ["6q-24", "[4;+\\infty[", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dérivée première",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"s": "10",
+				"c": "100"
+			},
+			"answers": ["3q^2-24q+58", "[4;+\\infty[", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $C'(q)$, le coût marginal. La convexité se lit sur la dérivée seconde $C''(q)$."
+			}
+		},
+		{
+			"description": "Erreur : coefficient",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"s": "10",
+				"c": "100"
+			},
+			"answers": ["6q-12", "[4;+\\infty[", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"s": "10",
+				"c": "100"
+			},
+			"answers": ["6q", "[4;+\\infty[", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $q^2$ donne une constante dans $C''(q)$ : ne l'oublie pas."
+			}
+		},
+		{
+			"description": "Erreur : intervalle de concavité",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"s": "10",
+				"c": "100"
+			},
+			"answers": ["6q-24", "[0;4]", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $C''\\leqslant 0$ : là, $C$ est concave."
+			}
+		},
+		{
+			"description": "Erreur : coût total décroissant (choix)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"s": "10",
+				"c": "100"
+			},
+			"answers": ["6q-24", "[4;+\\infty[", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "7",
+				"c": "80"
+			},
+			"answers": ["6q-18", "[0;3]", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : intervalle de convexité",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "7",
+				"c": "80"
+			},
+			"answers": ["6q-18", "[3;+\\infty[", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $C''\\geqslant 0$ : là, $C$ est convexe."
+			}
+		},
+		{
+			"description": "Erreur : coût marginal croissant (choix)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"s": "7",
+				"c": "80"
+			},
+			"answers": ["6q-18", "[0;3]", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

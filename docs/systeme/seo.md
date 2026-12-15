@@ -3,11 +3,12 @@ couvre:
   - src/lib/seo/JsonLd.svelte
   - src/lib/seo/SeoHead.svelte
   - src/lib/seo/site.ts
+verifie: 2026-12-08
 ---
 
 # Référencement (SEO) : en-tête des pages et données structurées
 
-> Vérifié contre le code le 2026-10-12 (commit 4ab55c5e8).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 > Voisins, non recopiés ici : la liste des pages proposées aux moteurs (`src/lib/seo/sitemap-pages.ts`)
 > est dans [carte-des-fonctionnalites.md](carte-des-fonctionnalites.md) ; le plan du site
 > (`src/routes/sitemap.xml/`) est dans [univers-chiphre.md](univers-chiphre.md).
@@ -51,7 +52,7 @@ Props : `title`, `description`, `type` (`website` par défaut, `article` pour le
 L'URL canonique est `absoluteUrl(page.url.pathname)` : **le chemin seul**, la query string est
 ignorée (`?depuis=…` ne fait pas une autre page).
 
-Utilisé par 53 pages de `src/routes/(public)/` (accueil, Shtam, chiffrement, outils, jeux, pages
+Utilisé par 55 fichiers de `src/routes/(public)/` (accueil, Shtam, chiffrement, outils, jeux, pages
 légales, `/a-propos`, `/upsilon`, page d'un terme du glossaire `/glossaire/[slug]`…) et par `src/lib/components/kingdom-tour/AudienceView.svelte`
 (pages `/eleves`, `/parents`, `/professeurs`).
 

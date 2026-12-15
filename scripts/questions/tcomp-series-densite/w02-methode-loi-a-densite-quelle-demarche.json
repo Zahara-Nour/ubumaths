@@ -1,0 +1,231 @@
+{
+	"id": "2e344d57-eba3-4b3a-bd17-ab61416cd8eb",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > densité et aire",
+		"point": "TCOMP-314"
+	},
+	"title": "Méthode : loi à densité, quelle démarche ?",
+	"description": "Choisir la démarche, sans calcul : est-ce une densité (continue, positive, intégrale 1) ; trouver k (intégrale = 1) ; P(X ⩾ c) (intégrale de c à b ou 1 − P(X < c)) ; P(X = c) = 0",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut savoir si une fonction $f$, donnée par sa formule sur $[0\\,;2]$, est une densité de probabilité sur $[0\\,;2]$.\n\nQuelle démarche choisir ?\n\n```choix\n- vérifier que $f$ est continue et positive sur $[0\\,;2]$, puis que $\\displaystyle\\int_0^2 f(x)\\,\\mathrm{d}x=1$\n- vérifier seulement que $\\displaystyle\\int_0^2 f(x)\\,\\mathrm{d}x=1$\n- vérifier que $f(x)\\leqslant1$ pour tout $x$ de $[0\\,;2]$\n- vérifier que $f(2)=1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une densité est continue, **positive**, et l'aire totale sous sa courbe vaut $1$ : il faut les trois conditions.",
+					"Le piège : l'intégrale seule ; une fonction négative par endroits peut avoir une intégrale égale à $1$, mais ses « probabilités » négatives n'ont pas de sens.",
+					"$f(x)$ n'est pas une probabilité : une densité peut dépasser $1$ (sur $[0\\,;0{,}5]$, la densité constante vaut $2$). Et $f(2)=1$ ne dit rien de l'aire."
+				]
+			},
+			"hint": "Une probabilité, pour une loi à densité, est une aire sous la courbe ; et l'aire totale vaut 1."
+		},
+		{
+			"statement": "$f(x)=kx^2$ sur $[0\\,;3]$, avec $k$ réel strictement positif. On cherche $k$ pour que $f$ soit une densité de probabilité sur $[0\\,;3]$.\n\nQuelle démarche choisir ?\n\n```choix\n- résoudre l'équation $\\displaystyle\\int_0^3 kx^2\\,\\mathrm{d}x=1$\n- résoudre l'équation $f(3)=1$\n- résoudre l'équation $\\displaystyle\\int_0^3 kx^2\\,\\mathrm{d}x=0$\n- choisir $k$ pour que $f(x)\\leqslant1$ sur $[0\\,;3]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est continue et positive pour $k>0$ ; il reste à imposer une aire totale égale à $1$ : $\\displaystyle\\int_0^3 kx^2\\,\\mathrm{d}x=9k=1$, donc $k=\\dfrac{1}{9}$.",
+					"Le piège : $f(3)=1$ confond la densité avec une probabilité ; c'est l'**aire** sous la courbe qui vaut $1$, pas une valeur de $f$."
+				]
+			},
+			"hint": "Une probabilité, pour une loi à densité, est une aire sous la courbe ; et l'aire totale vaut 1."
+		},
+		{
+			"statement": "$X$ a pour densité une fonction $f$ sur $[0\\,;4]$. On veut calculer $P(X\\geqslant1)$.\n\nQuelle démarche choisir ?\n\n```choix\n- calculer $\\displaystyle\\int_1^4 f(x)\\,\\mathrm{d}x$, ou $1-P(X<1)$\n- calculer $f(1)$\n- calculer $\\displaystyle\\int_0^1 f(x)\\,\\mathrm{d}x$\n- calculer $1-f(1)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X\\geqslant1)$ est l'aire sous la courbe entre $1$ et $4$ ; ou bien, par le complémentaire, $1$ moins l'aire entre $0$ et $1$.",
+					"Le piège : $f(1)$ est une valeur de la densité, pas une probabilité ; et $\\displaystyle\\int_0^1 f(x)\\,\\mathrm{d}x$ est $P(X\\leqslant1)$, l'événement contraire."
+				]
+			},
+			"hint": "Une probabilité, pour une loi à densité, est une aire sous la courbe ; et l'aire totale vaut 1."
+		},
+		{
+			"statement": "$X$ a pour densité une fonction $f$ sur $[0\\,;5]$. On veut calculer $P(X=2)$.\n\nQuelle démarche choisir ?\n\n```choix\n- rien à calculer : $P(X=2)=0$\n- calculer $f(2)$\n- calculer $\\displaystyle\\int_0^2 f(x)\\,\\mathrm{d}x$\n- calculer $\\displaystyle\\int_2^5 f(x)\\,\\mathrm{d}x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X=2)=\\displaystyle\\int_2^2 f(x)\\,\\mathrm{d}x=0$ : l'aire au-dessus d'un seul point est nulle.",
+					"Le piège : $f(2)$, la valeur de la densité, n'est pas une probabilité ; les deux intégrales donnent $P(X\\leqslant2)$ et $P(X\\geqslant2)$."
+				]
+			},
+			"hint": "Une probabilité, pour une loi à densité, est une aire sous la courbe ; et l'aire totale vaut 1."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "continue, positive, intégrale 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : intégrale seule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f ⩽ 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(2) = 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "intégrale = 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(3) = 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intégrale = 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f ⩽ 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "intégrale de 1 à 4",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intégrale de 0 à 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 − f(1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P(X = 2) = 0",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(2)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intégrale de 0 à 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intégrale de 2 à 5",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

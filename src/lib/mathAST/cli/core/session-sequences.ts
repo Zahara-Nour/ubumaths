@@ -6,8 +6,8 @@
  *   l'écriture du cours `u_n = 2n+1`), rangée dans `functions` ;
  * - une suite RÉCURRENTE d'ordre 1 (`u(n+1) = 0,5u(n)+3 avec u(0) = 3`) est
  *   rangée à part (`EvalState.recurrences`) : ce n'est pas une fonction de n,
- *   ses termes s'itèrent un par un, comme dans l'Atelier (`recurrenceTermsIn`,
- *   `atelier/calcul.ts`).
+ *   ses termes s'itèrent un par un (`withRecurrenceTerms`) — l'Atelier les lit
+ *   ici depuis la PR C5.
  *
  * `u_5`, `u_{n+1}` se lisent `u(5)`, `u(n+1)` dès la lecture de la ligne. La
  * calculatrice et `pnpm math` n'ont pas d'Atelier devant eux : c'est ici que se
@@ -16,11 +16,11 @@
 
 import type { MathNode } from '../../types';
 import type { EvalState, RecurrenceSequence } from './eval-state';
-import { bindingsToRecord, removeFunctionBinding } from './eval-state';
+import { bindingsToRecord } from './eval-state';
 import { compile } from '../../eval/compile';
 import { getVariables, substitute } from '../../eval/substitute';
 import { numericNode } from '../../common/numeric';
-import { add, func, multiply, number, power, relation, variable } from '../../factory';
+import { func, multiply, number, power, variable } from '../../factory';
 import {
 	isDerivativeFunction,
 	isFunction,
@@ -32,7 +32,6 @@ import {
 } from '../../guards';
 import { mapNode } from '../../transforms';
 import { substituteFunction } from '../../eval/function-bindings';
-import { toCustom, toLatex } from '../../index';
 import {
 	exactRecurrenceTerm,
 	exactTermNode,
@@ -53,26 +52,18 @@ export type TermsRead =
 	| { readonly ok: true; readonly value: MathNode; readonly approximate: boolean }
 	| { readonly ok: false; readonly message: string };
 
-/** Une ligne `u(n+1) = …` lue : la suite à ranger, et la réponse à montrer. */
-export interface RecurrenceLine {
-	readonly name: string;
-	readonly body: MathNode;
-	/** `avec u(0) = 3` : le premier terme écrit sur la ligne */
-	readonly first?: { readonly index: number; readonly term: MathNode };
-}
-
 // =============================================================================
 // Constantes
 // =============================================================================
 
 /** La lettre du rang : une suite explicite est une fonction de n. */
-const INDEX = 'n';
+export const INDEX = 'n';
 
 /** Le terme précédent, tel que l'itération le lit (le nom du grapheur, `PREV_TERM_VARIABLE`). */
-const PREVIOUS_TERM = '__prev';
+export const PREVIOUS_TERM = '__prev';
 
 /** Comme l'Atelier (`MAX_SEQUENCE_TERMS` du grapheur) : au-delà, le calcul s'arrête. */
-const MAX_TERMS = 1000;
+export const MAX_TERMS = 1000;
 
 /** Les rangs de départ qu'on écrit au registre (u₀ ou u₁). */
 const FIRST_INDEXES: ReadonlySet<number> = new Set([0, 1]);
@@ -85,7 +76,6 @@ const RECURRENCE_LINE =
 	/^([A-Za-z])\s*(?:\\left)?\(\s*n\s*\+\s*(\d+)\s*(?:\\right)?\)\s*=(?![=>])\s*(.*)$/s;
 
 /** `u(n) = …` : la ligne d'une suite explicite (son corps ne doit pas citer u). */
-const EXPLICIT_LINE = /^([A-Za-z])\s*(?:\\left)?\(\s*n\s*(?:\\right)?\)\s*=(?![=>])\s*(.*)$/s;
 
 /** `u(0) = 3`, `u_0 = 3`, `u_{1} = 5` : un terme posé à un rang entier. */
 const TERM_LINE =
@@ -93,6 +83,9 @@ const TERM_LINE =
 
 /** `u_n = …`, `u_{n+1} = …` : l'écriture du cours, en tête de ligne. */
 const COURSE_LINE = /^([A-Za-z])_(?:n|\{\s*(n(?:\s*\+\s*\d+)?)\s*\})\s*=(?![=>])/;
+
+/** `u_3`, `u_{12}` tels que tapés sur une ligne : la lettre, puis l'indice entier. */
+const TYPED_INDEXED_TERM = /(?<![A-Za-z_\\])([A-Za-z])_(?:(\d+)|\{\s*(\d+)\s*\})/g;
 
 /** « avec » qui sépare la relation de son premier terme. */
 const WITH_FIRST_TERM = /^(.*?)\s+avec\s+(.+)$/s;
@@ -121,7 +114,7 @@ export function explicitSequenceBody(state: EvalState, name: string): MathNode |
 }
 
 /** u est-elle une suite de la session, explicite ou récurrente ? */
-function isSessionSequence(state: EvalState, name: string): boolean {
+export function isSessionSequence(state: EvalState, name: string): boolean {
 	return state.recurrences.has(name) || isExplicitSequence(state, name);
 }
 
@@ -147,16 +140,6 @@ function derivedCallMessage(node: MathNode, name: string): string | null {
 	return isInverseFunction(node) ? inverseMessage(name) : null;
 }
 
-/** La première dérivée ou réciproque de la suite `name` dans l'arbre, dite en refus. */
-function derivedCallIn(node: MathNode, name: string): string | null {
-	let found: string | null = null;
-	mapNode(node, (n) => {
-		found ??= derivedCallMessage(n, name);
-		return n;
-	});
-	return found;
-}
-
 /**
  * Le refus de donner à `name` une suite (une récurrence, ou `u_n = …`), ou
  * `null` — les règles de l'Atelier : une fonction de x ou un nombre gardent
@@ -179,41 +162,9 @@ export function sequenceNameRefusal(state: EvalState, name: string): string | nu
 	return `${clash} existe déjà : avec une suite ${name}, ${clash} désignerait son terme de rang ${index}. Renomme ${clash}, ou choisis un autre nom.`;
 }
 
-/** Le refus d'un premier terme sans valeur (`u(0) = x`, `u(0) = u(1)`). */
-function firstTermMessage(name: string, index: number): string {
-	return `Le premier terme de ${name} doit être un nombre (ou une valeur de la session) : ${name}(${index}) = 3, par exemple.`;
-}
-
-/**
- * Le premier terme posé, s'il a une valeur dès maintenant (`3`, `1/3`, une
- * valeur `a` de la session) ; le refus sinon — rien n'est alors défini.
- */
-export function checkedFirstTerm(
-	state: EvalState,
-	name: string,
-	index: number,
-	term: MathNode
-): SequenceRead<MathNode> {
-	return compiledValue(state, term) === null
-		? { ok: false, message: firstTermMessage(name, index) }
-		: { ok: true, value: term };
-}
-
 /** Le refus de ce qui n'est pas une récurrence d'ordre 1, avec la forme qu'on lit. */
 function orderOneMessage(name: string): string {
 	return `Je ne lis qu'une récurrence d'ordre 1 : ${name}(n+1) = … en fonction de ${name}(n).`;
-}
-
-/**
- * La récurrence de la session que cite l'argument d'une commande (`u`, `u(…)`,
- * `u_…`), ou `null`. Lue dans le texte, comme l'Atelier : l'argument porte des
- * mots (`en +∞`, `; t`) qu'aucun parseur ne lit en entier.
- */
-export function citedRecurrence(state: EvalState, argument: string): string | null {
-	for (const name of state.recurrences.keys()) {
-		if (new RegExp(`(?<![A-Za-z\\\\])${name}(?![A-Za-z])`).test(argument)) return name;
-	}
-	return null;
 }
 
 // =============================================================================
@@ -264,7 +215,7 @@ export function sequenceTermsAsCalls(node: MathNode, state: EvalState): MathNode
 
 /**
  * `u_5`, `u_{12}` d'une suite ou d'une fonction de la session : le terme de
- * rang 5, `u(5)`, comme dans l'Atelier (`indexedTermsAsCalls`). Sur une ligne de
+ * rang 5, `u(5)` (le sens qu'il a dans une définition de l'Atelier). Sur une ligne de
  * calcul, `u_n` seul garde son écriture : c'est la notation, pas un calcul. `u_5`
  * reste un nom quand la session lui donne une valeur (`u_5 := 3`).
  */
@@ -284,50 +235,16 @@ export function rankedTermsAsCalls(node: MathNode, state: EvalState): MathNode {
 // =============================================================================
 
 /**
- * `u(n) = u(n-1)+2` : une suite explicite qui se cite — le refus montre la
- * forme qu'on lit. `null` pour toute autre ligne.
+ * Le refus d'une récurrence qui n'est pas d'ordre 1 (`u(n+2) = u(n+1) + u(n)`),
+ * ou `null`. Une récurrence d'ordre 1 est lue par `readDefinitionLine` ; si n a
+ * une valeur, `u(n+2) = 7` est un test.
  */
-export function selfCitingExplicitRefusal(line: string): string | null {
-	const match = EXPLICIT_LINE.exec(line);
-	if (match === null) return null;
-	const [, name, body] = match;
-	return new RegExp(`(?<![A-Za-z\\\\])${name}\\s*(?:\\(|\\\\left|_)`).test(body)
-		? orderOneMessage(name)
-		: null;
-}
-
-/**
- * La ligne `u(n+1) = … [avec u(0) = 3]` lue, ou `null` si ce n'en est pas une
- * (ou si n a une valeur dans la session : `u(n+1) = 7` y est un test).
- */
-export function readRecurrenceLine(
-	line: string,
-	state: EvalState,
-	parseBody: (text: string, withName: string) => SequenceRead<MathNode>
-): SequenceRead<RecurrenceLine> | null {
+export function orderOneRefusal(line: string, state: EvalState): string | null {
 	const match = RECURRENCE_LINE.exec(line);
 	if (match === null || state.bindings.has(INDEX)) return null;
-	const [, name, shift, written] = match;
-	const named = sequenceNameRefusal(state, name);
-	if (named !== null) return { ok: false, message: named };
-	if (shift !== '1') return { ok: false, message: orderOneMessage(name) };
-
-	const { relation: bodyText, clause } = splitFirstTerm(written);
-	const body = parseBody(bodyText, name);
-	if (!body.ok) return body;
-	const derived = derivedCallIn(body.value, name);
-	if (derived !== null) return { ok: false, message: derived };
-	if (!citesOnlyPreviousTerm(body.value, name))
-		return { ok: false, message: orderOneMessage(name) };
-
-	if (clause === null) return { ok: true, value: { name, body: body.value } };
-	const first = readFirstTermClause(clause, name);
-	if (!first.ok) return first;
-	const { index, termText } = first.value;
-	const parsed = parseBody(termText, name);
-	const term = parsed.ok ? checkedFirstTerm(state, name, index, parsed.value) : parsed;
-	if (!term.ok) return term;
-	return { ok: true, value: { name, body: body.value, first: { index, term: term.value } } };
+	const [, name, shift] = match;
+	if (shift === '1') return null;
+	return sequenceNameRefusal(state, name) ?? orderOneMessage(name);
 }
 
 /** Le corps d'une récurrence et ce qui suit « avec » (`u(0) = 3`), s'il y en a. */
@@ -370,93 +287,6 @@ export function isFirstIndex(index: number): boolean {
 	return FIRST_INDEXES.has(index);
 }
 
-/** Le corps ne cite-t-il la suite qu'au rang n (`u(n)`), jamais `u(n-1)`, `u(n+1)` ni `u` seule ? */
-function citesOnlyPreviousTerm(body: MathNode, name: string): boolean {
-	let only = true;
-	mapNode(body, (n) => {
-		if (isFunction(n) && n.name === name) {
-			const [argument] = n.args;
-			if (n.args.length !== 1 || !isVariable(argument) || argument.name !== INDEX) only = false;
-		}
-		if (
-			(isVariable(n) && n.name === name) ||
-			(isSubscript(n) && isVariable(n.base) && n.base.name === name)
-		) {
-			only = false;
-		}
-		return n;
-	});
-	return only;
-}
-
-/**
- * Ranger la récurrence : elle remplace la fonction u s'il y en avait une. Sans
- * premier terme écrit, celui d'avant reste (la relation retapée ne le perd
- * pas) ; sinon u₀ = 0.
- */
-export function defineRecurrence(state: EvalState, line: RecurrenceLine): RecurrenceSequence {
-	const before = state.recurrences.get(line.name);
-	const sequence: RecurrenceSequence = {
-		body: line.body,
-		firstIndex: line.first?.index ?? before?.firstIndex ?? 0,
-		firstTerm: line.first?.term ?? before?.firstTerm ?? number('0')
-	};
-	removeFunctionBinding(state, line.name);
-	state.recurrences.set(line.name, sequence);
-	return sequence;
-}
-
-/** La réponse d'une récurrence définie : la relation, puis son premier terme. */
-export function recurrenceAnswer(
-	name: string,
-	sequence: RecurrenceSequence
-): {
-	readonly output: string;
-	readonly answer: string;
-	readonly ast: MathNode;
-} {
-	const defined = relation('=', func(name, [add(variable(INDEX), number('1'))]), sequence.body);
-	const first = relation(
-		'=',
-		func(name, [number(String(sequence.firstIndex))]),
-		sequence.firstTerm
-	);
-	return {
-		output: `${toCustom(defined)} ; ${toCustom(first)}`,
-		answer: `${toLatex(defined)} \\quad ${toLatex(first)}`,
-		ast: defined
-	};
-}
-
-/**
- * `u(0) = 3`, `u_1 = 5` tapé seul quand u est DÉJÀ une récurrence : le premier
- * terme, au rang 0 ou 1. `null` pour toute autre ligne : un autre rang, une
- * suite explicite, restent des tests d'égalité.
- */
-export function firstTermLine(
-	line: string,
-	state: EvalState
-): { readonly name: string; readonly index: number; readonly termText: string } | null {
-	const term = readTermLine(line);
-	return term !== null && state.recurrences.has(term.name) && isFirstIndex(term.index)
-		? term
-		: null;
-}
-
-/** Poser le premier terme d'une récurrence. */
-export function setFirstTerm(
-	state: EvalState,
-	name: string,
-	index: number,
-	term: MathNode
-): RecurrenceSequence | null {
-	const sequence = state.recurrences.get(name);
-	if (sequence === undefined) return null;
-	const next = { ...sequence, firstIndex: index, firstTerm: term };
-	state.recurrences.set(name, next);
-	return next;
-}
-
 // =============================================================================
 // Fonctions — les termes
 // =============================================================================
@@ -482,6 +312,12 @@ export function withRecurrenceTerms(node: MathNode, state: EvalState, typed: str
 			if (isExplicitSequence(state, n.name) && isNumber(argument) && !isWhole(argument.value)) {
 				failure = rankMessage(n.name, typed, (rank) => /^-?\d+[.,]\d+$/.test(rank));
 			}
+			// Un rang sous le premier de la carte : refusé comme pour une récurrence (V176)
+			const first = state.firstRanks?.get(n.name) ?? 0;
+			const rank = computedRank(state, argument);
+			if (failure === null && isExplicitSequence(state, n.name) && rank !== null && rank < first) {
+				failure = beforeFirstRankMessage(n.name, rank, first);
+			}
 			return n;
 		}
 		const rank = rankOf(argument);
@@ -499,7 +335,38 @@ export function withRecurrenceTerms(node: MathNode, state: EvalState, typed: str
 	});
 	return failure === null
 		? { ok: true, value: replaced, approximate }
-		: { ok: false, message: failure };
+		: { ok: false, message: withTypedTerms(failure, typed, state) };
+}
+
+/**
+ * Le refus d'un terme, rendu à ce qui a été tapé : `u_3 n'existe pas…` quand la
+ * ligne écrit `u_3`, pas l'appel `u(3)` qu'on y a lu — l'élève ne doit pas lire
+ * une écriture qu'il n'a pas faite.
+ */
+function withTypedTerms(message: string, typed: string, state: EvalState): string {
+	let out = message;
+	for (const [whole, name, plain, braced] of typed.matchAll(TYPED_INDEXED_TERM)) {
+		if (!isSessionSequence(state, name) || state.bindings.has(`${name}_${plain ?? braced}`))
+			continue;
+		out = out.split(`${name}(${plain ?? braced})`).join(whole);
+	}
+	return out;
+}
+
+/**
+ * `.évaluer u en n=3` (`u(n)`, `u_n`) d'une suite récurrente : la ligne du terme,
+ * `u(3)` — ce que la commande répond (Q-C5-2, David, 2026-12-02 : « u(3), c'est
+ * comme f(3) »). `null` pour toute autre ligne.
+ */
+export function evaluatedTermLine(
+	argument: string,
+	isRecurrence: (name: string) => boolean
+): string | null {
+	const match =
+		/^\s*([A-Za-z])(?:_n|_\{\s*n\s*\}|\s*(?:\\left)?\(\s*n\s*(?:\\right)?\))?\s+en\s+n\s*=\s*([^;=]+?)\s*$/.exec(
+			argument
+		);
+	return match !== null && isRecurrence(match[1]) ? `${match[1]}(${match[2]})` : null;
 }
 
 function isWhole(value: string): boolean {
@@ -512,13 +379,35 @@ function rankOf(argument: MathNode): number | null {
 }
 
 /**
+ * Le rang d'une suite explicite, calculé s'il le faut (`u(2-1)`, `u(k)` avec
+ * k = 1 : revue du lot, V176) ; `null` s'il cite une lettre sans valeur ou
+ * n'est pas entier.
+ */
+function computedRank(state: EvalState, argument: MathNode): number | null {
+	const written = rankOf(argument);
+	if (written !== null) return written;
+	const ready = substitute(argument, bindingsToRecord(state.bindings));
+	if (getVariables(ready).size > 0) return null;
+	const value = compiledValue(state, argument);
+	return value !== null && Number.isInteger(value) ? value : null;
+}
+
+/**
  * Le refus d'un rang, qui cite le rang tel que tapé (`u(5/1)`, pas sa forme
  * relue) : le premier argument de `name(…)` dans la ligne que `refused` refuse.
  */
 function rankMessage(name: string, typed: string, refused: (rank: string) => boolean): string {
 	const calls = typed.matchAll(new RegExp(`(?<![A-Za-z\\\\])${name}\\s*\\(([^()]*)\\)`, 'g'));
-	const shown = [...calls].map((call) => call[1].trim()).find(refused) ?? '…';
-	return `Le rang de ${name} doit être un entier positif : ${name}(5), pas ${name}(${shown}).`;
+	const shown = [...calls].map((call) => call[1].trim()).find(refused);
+	// Un rang calculé (`u(u(1))`, `u(f(2))`) ne se retrouve pas tel quel dans la ligne
+	return shown === undefined
+		? `Le rang de ${name} doit être un entier positif : ${name}(5), par exemple.`
+		: `Le rang de ${name} doit être un entier positif : ${name}(5), pas ${name}(${shown}).`;
+}
+
+/** « u(1) n'existe pas : la suite commence au rang 3. », récurrente ou explicite. */
+function beforeFirstRankMessage(name: string, rank: number, first: number): string {
+	return `${name}(${rank}) n'existe pas : la suite commence au rang ${first}.`;
 }
 
 /**
@@ -532,10 +421,11 @@ function recurrenceTerm(
 	sequence: RecurrenceSequence,
 	rank: number
 ): SequenceRead<{ readonly node: MathNode; readonly exact: boolean }> {
+	if (sequence.waiting !== undefined) return { ok: false, message: sequence.waiting };
 	if (rank < sequence.firstIndex) {
 		return {
 			ok: false,
-			message: `${name}(${rank}) n'existe pas : la suite commence au rang ${sequence.firstIndex}.`
+			message: beforeFirstRankMessage(name, rank, sequence.firstIndex)
 		};
 	}
 	if (rank - sequence.firstIndex >= MAX_TERMS) {
@@ -580,7 +470,7 @@ function recurrenceTerm(
  * Le corps prêt à itérer : `u(n)` devient le terme précédent, les fonctions et
  * les valeurs de la session leur formule. Une lettre sans valeur est refusée.
  */
-function compiledStep(
+export function compiledStep(
 	state: EvalState,
 	name: string,
 	sequence: RecurrenceSequence
@@ -608,7 +498,7 @@ function compiledStep(
 }
 
 /** Les fonctions de la session citées par le corps (`u(n+1) = f(u(n))`), remplacées par leur formule. */
-function withFunctionsReplaced(node: MathNode, state: EvalState): MathNode {
+export function withFunctionsReplaced(node: MathNode, state: EvalState): MathNode {
 	try {
 		return substituteFunction(node, state.functions);
 	} catch {
@@ -617,7 +507,7 @@ function withFunctionsReplaced(node: MathNode, state: EvalState): MathNode {
 }
 
 /** La valeur d'un premier terme (`3`, `1/2`, `a`), ou `null`. */
-function compiledValue(state: EvalState, term: MathNode): number | null {
+export function compiledValue(state: EvalState, term: MathNode): number | null {
 	if (isRelation(term)) return null;
 	try {
 		const value = compile(substitute(term, bindingsToRecord(state.bindings)))({});
@@ -628,7 +518,7 @@ function compiledValue(state: EvalState, term: MathNode): number | null {
 }
 
 /** Un nombre calculé en nœud : `5.8125`, ou `3.2·10^301` pour l'écriture en puissance de JS. */
-function termNode(value: number): MathNode {
+export function termNode(value: number): MathNode {
 	const [mantissa, exponent] = String(value).split('e');
 	return exponent === undefined
 		? numericNode(mantissa)

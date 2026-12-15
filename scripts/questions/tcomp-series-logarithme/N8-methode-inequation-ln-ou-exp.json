@@ -1,0 +1,226 @@
+{
+	"id": "80c48f6c-2d5b-4382-991d-90ecfb213baa",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > équations et inéquations",
+		"point": "TCOMP-345"
+	},
+	"title": "Méthode : inéquation avec ln ou exp, le sens change-t-il ?",
+	"description": "Choisir la démarche d'une inéquation : appliquer ln ou exp (le sens reste), diviser par un négatif (le sens change), condition d'existence",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sans faire le calcul, comment résoudre l'inéquation $\\ln x<3$ sur $\\left]0\\,;+\\infty\\right[$ ?\n\n```choix\n- Appliquer $\\exp$ : le sens ne change pas, et on garde $x>0$.\n- Appliquer $\\exp$ : le sens change.\n- Appliquer $\\ln$ : le sens ne change pas.\n- Diviser par $\\ln$ : le sens change.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\exp$ est strictement croissante : $\\ln x<3\\iff x<\\mathrm{e}^{3}$, d'où $S=\\left]0\\,;\\mathrm{e}^{3}\\right[$."
+				]
+			},
+			"hint": "$\\ln$ et $\\exp$ sont strictement croissantes : les appliquer garde le sens. Seule une division par un nombre négatif le change."
+		},
+		{
+			"statement": "Sans faire le calcul, comment résoudre l'inéquation $\\mathrm{e}^{-2x}\\geqslant 5$ ?\n\n```choix\n- Appliquer $\\ln$ (le sens ne change pas), puis diviser par $-2$ : le sens change.\n- Appliquer $\\ln$, puis diviser par $-2$ : le sens ne change pas.\n- Appliquer $\\exp$ : le sens ne change pas.\n- Appliquer $\\ln$ : le sens change, car l'exposant est négatif.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{-2x}\\geqslant5\\iff -2x\\geqslant\\ln 5\\iff x\\leqslant-\\dfrac{\\ln 5}{2}$ : c'est la division par $-2<0$ qui change le sens."
+				]
+			},
+			"hint": "$\\ln$ et $\\exp$ sont strictement croissantes : les appliquer garde le sens. Seule une division par un nombre négatif le change."
+		},
+		{
+			"statement": "Sans faire le calcul, comment résoudre l'inéquation $\\ln(2x-1)\\leqslant 0$ ?\n\n```choix\n- Garder $2x-1>0$, puis appliquer $\\exp$ : le sens ne change pas.\n- Appliquer $\\exp$ : le sens ne change pas ; aucune condition.\n- Appliquer $\\exp$ : le sens change.\n- Appliquer $\\ln$ : le sens ne change pas.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut $2x-1>0$ ; puis $\\ln(2x-1)\\leqslant0\\iff 2x-1\\leqslant\\mathrm{e}^{0}=1$ : $S=\\left]\\dfrac{1}{2}\\,;1\\right]$."
+				]
+			},
+			"hint": "$\\ln$ et $\\exp$ sont strictement croissantes : les appliquer garde le sens. Seule une division par un nombre négatif le change."
+		},
+		{
+			"statement": "Sans faire le calcul, comment résoudre l'inéquation $0{,}7^{n}<0{,}1$, d'inconnue l'entier $n$ ?\n\n```choix\n- Appliquer $\\ln$ (le sens ne change pas), puis diviser par $\\ln 0{,}7<0$ : le sens change.\n- Appliquer $\\ln$, puis diviser par $\\ln 0{,}7$ : le sens ne change pas.\n- Appliquer $\\exp$ : le sens ne change pas.\n- Appliquer $\\ln$ : le sens change, car $0{,}7<1$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n\\ln 0{,}7<\\ln 0{,}1$ ; $\\ln 0{,}7<0$ car $0{,}7<1$, donc $n>\\dfrac{\\ln 0{,}1}{\\ln 0{,}7}$."
+				]
+			},
+			"hint": "$\\ln$ et $\\exp$ sont strictement croissantes : les appliquer garde le sens. Seule une division par un nombre négatif le change."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "exp, sens gardé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : exp, sens change",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ln",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par ln",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ln puis ÷(−2) change",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷(−2) garde",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : exp",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ln change",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2x − 1 > 0 puis exp",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans condition",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : exp change",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ln",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ln puis ÷ ln 0,7 change",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷ ln 0,7 garde",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : exp",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ln change",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

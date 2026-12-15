@@ -1,0 +1,34 @@
+{
+	"id": "3614ae45-eb16-4c52-8188-cb21a4e58b94",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-272"
+	},
+	"title": "Cours : calculer avec des quotients",
+	"description": "Carte de cours : somme (même dénominateur), produit, quotient (inverse), 1 + k/x, simplifier des facteurs et non des termes",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment écrire en un seul quotient $\\dfrac{a}{b}+\\dfrac{c}{d}$, $\\dfrac{a}{b}\\times\\dfrac{c}{d}$, $\\dfrac{a}{b}\\div\\dfrac{c}{d}$ ? Que peut-on simplifier ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Somme : même dénominateur, $\\dfrac{a}{b}+\\dfrac{c}{d}=\\dfrac{ad+bc}{bd}$ ; et $\\dfrac{a}{b}+\\dfrac{c}{b}=\\dfrac{a+c}{b}$.",
+					"Produit : $\\dfrac{a}{b}\\times\\dfrac{c}{d}=\\dfrac{ac}{bd}$. Quotient : diviser, c'est multiplier par l'inverse, $\\dfrac{a}{b}\\div\\dfrac{c}{d}=\\dfrac{a}{b}\\times\\dfrac{d}{c}$.",
+					"Un nombre devient un quotient : $1+\\dfrac{k}{x}=\\dfrac{x}{x}+\\dfrac{k}{x}=\\dfrac{x+k}{x}$.",
+					"On simplifie des **facteurs**, jamais des termes : $\\dfrac{2x}{2y}=\\dfrac{x}{y}$, mais $\\dfrac{x+3}{x+5}\\neq\\dfrac{3}{5}$."
+				]
+			},
+			"hint": "Pense aux règles des fractions de nombres : elles valent pour les lettres."
+		}
+	],
+	"testSpecs": []
+}

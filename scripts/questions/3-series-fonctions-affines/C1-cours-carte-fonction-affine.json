@@ -1,0 +1,34 @@
+{
+	"id": "6dbcc10a-9b41-459a-96c4-67782b1e190b",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-044"
+	},
+	"title": "Cours : la fonction affine",
+	"description": "Carte de cours : f(x) = ax + b, coefficient directeur et ordonnée à l'origine, cas linéaire et constant, image (exemple 3x − 2), droite qui coupe l'axe des ordonnées en (0 ; b)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une **fonction affine** ? Comment se représente-t-elle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une fonction **affine** est une fonction $f$ définie par $f(x)=ax+b$, où $a$ et $b$ sont deux nombres fixés. $a$ est le **coefficient directeur**, $b$ l'**ordonnée à l'origine**.",
+					"Si $b=0$, $f(x)=ax$ : $f$ est **linéaire**. Si $a=0$, $f(x)=b$ : $f$ est **constante**.",
+					"Pour calculer l'image d'un nombre, on le **multiplie par $a$**, puis on **ajoute $b$**. Exemple avec $f(x)=3x-2$ : $f(4)=3\\times 4-2=10$ et $f(0)=-2$.",
+					"Sa représentation graphique est une **droite**. Elle coupe l'axe des ordonnées au point $(0\\,;\\,b)$, car $f(0)=b$."
+				]
+			},
+			"hint": "Affine : on multiplie par $a$, puis on ajoute $b$."
+		}
+	],
+	"testSpecs": []
+}

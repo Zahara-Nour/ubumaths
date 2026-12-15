@@ -17,6 +17,7 @@ import type { TablesInsert } from '#lib/types/database.ts';
 import { toJson } from '#lib/types/database-helpers.ts';
 import { syncResourceTags } from '#lib/server/resource-tags.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { librarySchema } from '#lib/constructions-library/library.ts';
 
 const logger = createServerLogger('api/constructions/+server');
 
@@ -51,6 +52,8 @@ const createConstructionSchema = z.object({
 		.string({ error: 'Le script DSL est requis' })
 		.max(50000, 'Le script DSL est trop long'),
 	is_public: z.boolean().default(false),
+	// Rangement dans la bibliothèque (chantier constructions-bibliotheque).
+	...librarySchema,
 	tags: z.array(z.string().min(1).max(50)).max(10, '10 tags au maximum').optional()
 });
 
@@ -145,7 +148,8 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 		throw error(400, `Données invalides : ${errorMsg}`);
 	}
 
-	const { title, description, format, dsl_script, is_public, tags } = validation.data;
+	const { title, description, format, dsl_script, is_public, grade, group_label, rank, tags } =
+		validation.data;
 
 	// Insert construction
 	const { data, error: insertError } = await locals.supabase
@@ -158,7 +162,10 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 			// `script` (jsonb) ne servait qu'à l'ancien format JSON : toujours vide.
 			script: toJson({}),
 			dsl_script,
-			is_public
+			is_public,
+			grade: grade ?? null,
+			group_label: group_label ?? null,
+			rank: rank ?? null
 		} satisfies TablesInsert<'constructions'>)
 		.select(CONSTRUCTION_COLUMNS)
 		.single();

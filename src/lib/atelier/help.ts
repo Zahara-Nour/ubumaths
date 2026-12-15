@@ -144,10 +144,16 @@ const SYNTAX_REMINDER: readonly string[] = [
  *
  * Une commande du catalogue sans rubrique, ou indisponible dans l'atelier,
  * n'y figure pas : c'est une commande de développeur (`.aide dev`).
+ *
+ * @param hidden - Les commandes que l'outil ne sert pas (`pnpm math` : celles
+ *   de l'écran seul, `SCREEN_COMMANDS`)
  */
-export function studentHelp(engine: WebReplEngine): HelpBlock[] {
+export function studentHelp(
+	engine: WebReplEngine,
+	hidden: ReadonlySet<string> = new Set()
+): HelpBlock[] {
 	const shown = commandCatalog(engine).filter(
-		(c) => c.section !== undefined && c.example !== undefined
+		(c) => c.section !== undefined && c.example !== undefined && !hidden.has(c.name)
 	);
 
 	const blocks: HelpBlock[] = [...WITHOUT_COMMAND];
@@ -173,10 +179,12 @@ export function studentHelp(engine: WebReplEngine): HelpBlock[] {
 /**
  * L'aide en texte : une rubrique par titre, une commande par ligne, la
  * commande de développeur sur la DERNIÈRE ligne.
+ *
+ * @param hidden - Les commandes que l'outil ne sert pas (`studentHelp`)
  */
-export function studentHelpText(engine: WebReplEngine): string {
+export function studentHelpText(engine: WebReplEngine, hidden?: ReadonlySet<string>): string {
 	const lines: string[] = [TITLE];
-	for (const block of studentHelp(engine)) {
+	for (const block of studentHelp(engine, hidden)) {
 		lines.push('', block.title);
 		for (const entry of block.entries) {
 			lines.push(`  ${entry.example}  — ${entry.description}`);

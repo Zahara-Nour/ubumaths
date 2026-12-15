@@ -37,6 +37,7 @@
 	```
 -->
 <script lang="ts">
+	import { worksheetApiUrl } from '#lib/worksheets/worksheet-version-url.ts';
 	import type { Snippet } from 'svelte';
 	import { flip } from 'svelte/animate';
 	import { SvelteSet } from 'svelte/reactivity';
@@ -73,6 +74,12 @@
 	import { estOmbre } from '#lib/components/cours/teacher/section-dnd.ts';
 	import AnswerFrameLinesEditor from './AnswerFrameLinesEditor.svelte';
 	import LineVersionControl from './LineVersionControl.svelte';
+	import LineTracksControl from './LineTracksControl.svelte';
+	import {
+		editorLineLabel,
+		hasNamedTracks,
+		type WorksheetTracksView
+	} from '#lib/worksheets/worksheet-tracks.ts';
 	import type { WorksheetVersionChoices } from '#lib/worksheets/line-version.ts';
 	import type {
 		AnswerFrameLines,
@@ -86,6 +93,8 @@
 	// Types
 	interface Props {
 		worksheetId: string;
+		/** La version de la fiche visée par les écritures (ADR 0050) ; absente : la dernière */
+		worksheetVersionId?: string | null;
 		exercises?: WorksheetExerciseWithExercise[];
 		sections: WorksheetSectionRow[];
 		readonly?: boolean;
@@ -109,6 +118,10 @@
 		versionsLocked?: boolean;
 		/** Après un changement de version (ou un refus) : recharger la fiche */
 		onVersionChange?: () => void | Promise<void>;
+		/** Déclinaisons de la fiche (ADR 0050, Q25) ; absentes ou sans nommée : ni pastille, ni « 2+ » */
+		tracks?: WorksheetTracksView | null;
+		/** Après un changement des déclinaisons d'un exercice (ou un refus) : recharger la fiche */
+		onTracksChange?: () => void | Promise<void>;
 	}
 
 	/** Ce que manipule une zone de dépose : un identifiant, rien d'autre. */
@@ -124,6 +137,7 @@
 	// Props
 	let {
 		worksheetId,
+		worksheetVersionId = null,
 		exercises = $bindable([]),
 		sections = $bindable([]),
 		readonly = false,
@@ -137,7 +151,9 @@
 		frameSaveDelayMs,
 		versionChoices,
 		versionsLocked = false,
-		onVersionChange
+		onVersionChange,
+		tracks = null,
+		onTracksChange
 	}: Props = $props();
 
 	const isEnglishWorksheet = $derived(language === 'en');
@@ -150,6 +166,8 @@
 	let numberById = $derived(
 		new Map(outline.flatMap((z) => z.exercises.map((x) => [x.exercise.id, x.number] as const)))
 	);
+	// Avec une déclinaison nommée : les numéros de la base (« 2+ », ADR 0050 Q21, Q27)
+	let trackView = $derived(hasNamedTracks(tracks) ? tracks : null);
 
 	// Glisser-déposer : les zones touchées par le geste en cours (sinon `null`)
 	let zonesEnGlisser = $state<Record<string, ZoneItem[]> | null>(null);
@@ -268,11 +286,14 @@
 		isSaving = true;
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/exercises`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ exercises: updates })
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/exercises`, worksheetVersionId),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ exercises: updates })
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -284,6 +305,7 @@
 			toaster.error(err instanceof Error ? err.message : 'Erreur lors de la sauvegarde');
 		} finally {
 			isSaving = false;
+			refreshTrackNumbers();
 		}
 	}
 
@@ -313,11 +335,14 @@
 		isSaving = true;
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/sections`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ sections: updates })
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/sections`, worksheetVersionId),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ sections: updates })
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -329,7 +354,16 @@
 			toaster.error(err instanceof Error ? err.message : 'Erreur lors de la sauvegarde');
 		} finally {
 			isSaving = false;
+			refreshTrackNumbers();
 		}
+	}
+
+	/**
+	 * Avec une déclinaison nommée, les numéros (« 2+ ») viennent de la base : après un rangement
+	 * ou une suppression (refus compris, un refus pouvant laisser une partie écrite), relire.
+	 */
+	function refreshTrackNumbers() {
+		if (trackView) void onTracksChange?.();
 	}
 
 	// ===== État partagé avec la page =====
@@ -370,15 +404,18 @@
 			const nextPosition =
 				sections.length > 0 ? Math.max(...sections.map((s) => s.position)) + 1 : 1;
 
-			const response = await fetch(`/api/worksheets/${worksheetId}/sections`, {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					title: newSectionTitle.trim(),
-					instructions: newSectionInstructions.trim() || null,
-					position: nextPosition
-				})
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/sections`, worksheetVersionId),
+				{
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						title: newSectionTitle.trim(),
+						instructions: newSectionInstructions.trim() || null,
+						position: nextPosition
+					})
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -439,15 +476,18 @@
 		isSavingEdit = true;
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/sections/${sectionId}`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					title: editTitle.trim(),
-					instructions: editInstructions.trim() || null,
-					translations: sectionTranslations()
-				})
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/sections/${sectionId}`, worksheetVersionId),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						title: editTitle.trim(),
+						instructions: editInstructions.trim() || null,
+						translations: sectionTranslations()
+					})
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -479,9 +519,12 @@
 		isDeletingSection = true;
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/sections/${sectionId}`, {
-				method: 'DELETE'
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/sections/${sectionId}`, worksheetVersionId),
+				{
+					method: 'DELETE'
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -502,6 +545,7 @@
 			isDeletingSection = false;
 			deletingSectionId = null;
 			deleteSectionOpen = false;
+			refreshTrackNumbers();
 		}
 	}
 
@@ -519,7 +563,10 @@
 
 		try {
 			const response = await fetch(
-				`/api/worksheets/${worksheetId}/exercises/${deletingExerciseId}`,
+				worksheetApiUrl(
+					`/api/worksheets/${worksheetId}/exercises/${deletingExerciseId}`,
+					worksheetVersionId
+				),
 				{
 					method: 'DELETE'
 				}
@@ -541,6 +588,7 @@
 			isDeleting = false;
 			deletingExerciseId = null;
 			deleteConfirmOpen = false;
+			refreshTrackNumbers();
 		}
 	}
 
@@ -566,11 +614,17 @@
 		onExercisesChange?.(exercises);
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/exercises/${exercise.id}`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ is_essential: newValue })
-			});
+			const response = await fetch(
+				worksheetApiUrl(
+					`/api/worksheets/${worksheetId}/exercises/${exercise.id}`,
+					worksheetVersionId
+				),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ is_essential: newValue })
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -613,11 +667,11 @@
 			<Star class="h-4 w-4 shrink-0 fill-amber-500 text-amber-500" />
 		{/if}
 
-		<!-- Numéro continu, celui de la fiche imprimée -->
+		<!-- Numéro continu, celui de la fiche imprimée ; avec des déclinaisons, celui de la base -->
 		<div
-			class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium"
+			class="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-muted px-1 text-xs font-medium"
 		>
-			{numberById.get(exercise.id)}
+			{(trackView && editorLineLabel(trackView, exercise.id)) ?? numberById.get(exercise.id)}
 		</div>
 
 		<div class="min-w-0 flex-1 basis-48">
@@ -627,12 +681,23 @@
 			{#if versionChoices?.lines[exercise.id]}
 				<LineVersionControl
 					{worksheetId}
+					{worksheetVersionId}
 					lineId={exercise.id}
 					exerciseNumber={numberById.get(exercise.id)}
 					choice={versionChoices.lines[exercise.id]}
 					activeAssignments={versionChoices.active_assignments}
 					disabled={versionsLocked}
 					onchanged={onVersionChange}
+				/>
+			{/if}
+			{#if trackView}
+				<LineTracksControl
+					{worksheetId}
+					{worksheetVersionId}
+					lineId={exercise.id}
+					view={trackView}
+					disabled={readonly}
+					onchanged={onTracksChange}
 				/>
 			{/if}
 		</div>
@@ -695,6 +760,7 @@
 	{#if answersOnSheet}
 		<AnswerFrameLinesEditor
 			{worksheetId}
+			{worksheetVersionId}
 			{exercise}
 			mode={answerFrameMode}
 			{language}

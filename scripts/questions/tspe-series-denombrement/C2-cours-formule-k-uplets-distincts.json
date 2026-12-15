@@ -1,0 +1,161 @@
+{
+	"id": "290ace67-1df4-490d-9e21-ee2b81e7a7c5",
+	"rangement": {
+		"noeud": "Dénombrement > Arrangements et permutations > arrangements",
+		"point": "TSPE-309"
+	},
+	"title": "Cours : la formule des k-uplets d'éléments distincts",
+	"description": "Nombre de k-uplets d'éléments distincts : forme produit, forme factorielles",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$E$ a ${{n}}$ éléments. Combien y a-t-il de $3$-uplets d'éléments **distincts** de $E$ ?\n\n```choix\n- ${{n}}\\times{{eval:n-1}}\\times{{eval:n-2}}$\n- ${{n}}^3$\n- $\\dbinom{ {{n}} }{3}$\n- $3!$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier terme : ${{n}}$ choix ; le deuxième, différent : ${{eval:n-1}}$ ; le troisième : ${{eval:n-2}}$.",
+					"${{n}}^3$ compterait les répétitions, $\\dbinom{ {{n}} }{3}$ oublie l'ordre, et $3!$ range seulement $3$ éléments."
+				]
+			},
+			"hint": "L'ordre compte et un élément ne peut pas servir deux fois : à chaque terme, il y a un choix de moins."
+		},
+		{
+			"statement": "$E$ a ${{n}}$ éléments. Combien y a-t-il de ${{k}}$-uplets d'éléments **distincts** de $E$ ?\n\n```choix\n- $\\dfrac{ {{n}}! }{ {{eval:n-k}}! }$\n- $\\dfrac{ {{n}}! }{ {{k}}! }$\n- $\\dfrac{ {{n}}! }{ {{k}}!\\,{{eval:n-k}}! }$\n- ${{n}}!$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..10"
+				},
+				{
+					"name": "k",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le produit ${{n}}\\times{{eval:n-1}}\\times\\cdots\\times{{eval:n-k+1}}$ a ${{k}}$ facteurs.",
+					"Il vaut $\\dfrac{ {{n}}! }{ {{eval:n-k}}! }$ : on retire de ${{n}}!$ les facteurs de $1$ à ${{eval:n-k}}$. Diviser aussi par ${{k}}!$ donnerait le nombre de combinaisons."
+				]
+			},
+			"hint": "L'ordre compte et un élément ne peut pas servir deux fois : à chaque terme, il y a un choix de moins."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n puissance 3",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : combinaisons",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3!",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "n!/(n-k)!",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n!/k!",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : combinaisons",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n!",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -234,16 +234,12 @@ test.describe('#2632 — la tortue', () => {
 // ============================================================================
 
 test.describe('#2634 — La Tortue publique', () => {
-	test('#2634 — lien « La Tortue » du menu (sans connexion) → /tortue ; le titre et les blocs sont visibles, pas une zone vide', async ({
+	// La Tortue a quitté le menu (décision de David, 2026-12-09) : on y va depuis la page Blocs
+	test('#2634 — lien « La Tortue » de la page Blocs (sans connexion) → /tortue ; le titre et les blocs sont visibles, pas une zone vide', async ({
 		page
 	}) => {
-		await gotoSettled(page, '/');
-		if (estTactile()) {
-			await page.getByRole('button', { name: 'Ouvrir le menu' }).click();
-			await page.getByRole('dialog').getByRole('link', { name: 'La Tortue' }).click();
-		} else {
-			await page.getByRole('link', { name: 'La Tortue' }).first().click();
-		}
+		await gotoSettled(page, '/blocs');
+		await page.getByRole('main').getByRole('link', { name: 'La Tortue' }).first().click();
 		await expect(page).toHaveURL(/\/tortue$/);
 		await expect(page.getByRole('heading', { name: 'La Tortue', level: 1 })).toBeVisible();
 		await expect(page.getByRole('button', { name: 'Lancer' })).toBeEnabled();

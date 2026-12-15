@@ -1,0 +1,34 @@
+{
+	"id": "2ceb0932-8669-48c2-baf5-846139f74f4c",
+	"rangement": {
+		"noeud": "Algèbre > Équations : premier degré",
+		"point": "3-017"
+	},
+	"title": "Cours : raisonner par analyse-synthèse",
+	"description": "Carte de cours : analyse (valeurs possibles), synthèse (vérifier chacune et qu'elle convient), vérifier = remplacer dans chaque membre, exemple d'une solution écartée",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que raisonner par **analyse-synthèse** pour résoudre une équation ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Analyse** : on suppose que $x$ est solution, et on en déduit les valeurs possibles de $x$.",
+					"**Synthèse** : on vérifie que chaque valeur trouvée est bien solution, et qu'elle convient au problème (une longueur est positive, un nombre de personnes est entier).",
+					"Vérifier qu'un nombre est solution : on remplace $x$ par ce nombre dans **chaque membre**, et on compare les deux résultats.",
+					"Exemple : un côté mesure $x+3$ et l'on trouve $(x+3)(4-x)=0$. Analyse : $x=-3$ ou $x=4$. Synthèse : $x=-3$ donne un côté nul, il ne convient pas ; la réponse est $x=4$."
+				]
+			},
+			"hint": "Trouver les valeurs possibles, puis les vérifier une à une."
+		}
+	],
+	"testSpecs": []
+}

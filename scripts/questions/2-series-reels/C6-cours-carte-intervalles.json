@@ -1,0 +1,47 @@
+{
+	"id": "e76a44f3-1aaf-4ae8-a14b-cb42657705e7",
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > intervalles",
+		"point": "2-244"
+	},
+	"title": "Cours : écrire un intervalle de ℝ",
+	"description": "Carte de cours : notations des intervalles, crochets ouverts et fermés, infini",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment écrit-on avec des intervalles $a\\leqslant x\\leqslant b$, $a<x<b$, $x\\geqslant a$ et $x<a$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$a\\leqslant x\\leqslant b \\iff x\\in[a\\,;b]$ ; $a<x<b \\iff x\\in\\,]a\\,;b[$ ; $a\\leqslant x<b \\iff x\\in[a\\,;b[$.",
+					"$x\\geqslant a \\iff x\\in[a\\,;+\\infty[$ ; $x<a \\iff x\\in\\,]-\\infty\\,;a[$.",
+					"Crochet tourné **vers** le nombre : la borne est comprise. Crochet tourné vers l'extérieur : elle est exclue.",
+					"Du côté de $+\\infty$ ou de $-\\infty$, le crochet est **toujours ouvert** : l'infini n'est pas un nombre."
+				]
+			},
+			"hint": "Le sens du crochet dit si la borne est comprise."
+		},
+		{
+			"statement": "Quand met-on un crochet fermé, quand un crochet ouvert ? Et du côté de l'infini ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$a\\leqslant x\\leqslant b \\iff x\\in[a\\,;b]$ ; $a<x<b \\iff x\\in\\,]a\\,;b[$ ; $a\\leqslant x<b \\iff x\\in[a\\,;b[$.",
+					"$x\\geqslant a \\iff x\\in[a\\,;+\\infty[$ ; $x<a \\iff x\\in\\,]-\\infty\\,;a[$.",
+					"Crochet tourné **vers** le nombre : la borne est comprise. Crochet tourné vers l'extérieur : elle est exclue.",
+					"Du côté de $+\\infty$ ou de $-\\infty$, le crochet est **toujours ouvert** : l'infini n'est pas un nombre."
+				]
+			},
+			"hint": "Une borne comprise ou exclue ; l'infini est-il un nombre ?"
+		}
+	],
+	"testSpecs": []
+}

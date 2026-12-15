@@ -56,6 +56,14 @@
 			href: '/games/2048',
 			color: 'from-amber-500 to-orange-600',
 			public: true
+		},
+		{
+			// Course lancée par le prof : l'élève la rejoint avec le code du tableau
+			title: 'Grand Prix',
+			description: 'Rejoins la course lancée par ton prof avec le code affiché au tableau.',
+			href: '/grand-prix?depuis=jeux',
+			color: 'from-yellow-500 to-emerald-600',
+			public: false
 		}
 		// {
 		// 	title: 'Navadra',

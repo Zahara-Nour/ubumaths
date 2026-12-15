@@ -1,0 +1,159 @@
+{
+	"id": "6857415f-14cd-42bc-acda-26627492ab61",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-555"
+	},
+	"title": "Cours : vrai ou faux sur les règles de calcul du produit scalaire dans l'espace",
+	"description": "Vrai ou faux : symétrie, nombres qui sortent, produit nul sans vecteur nul, distributivité mal faite",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tous vecteurs $\\vec{u}$ et $\\vec{v}$ de l'espace, $\\vec{u}\\cdot\\vec{v}=\\vec{v}\\cdot\\vec{u}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la **symétrie** du produit scalaire, vraie dans l'espace comme dans le plan."
+				]
+			},
+			"hint": "Le produit scalaire se calcule comme un produit, mais son résultat est un nombre."
+		},
+		{
+			"statement": "Pour tous vecteurs $\\vec{u}$ et $\\vec{v}$ de l'espace, $\\left(2\\vec{u}\\right)\\cdot\\left(3\\vec{v}\\right)=6\\,\\vec{u}\\cdot\\vec{v}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Par **bilinéarité**, les nombres sortent du produit scalaire : $\\left(2\\vec{u}\\right)\\cdot\\left(3\\vec{v}\\right)=2\\times3\\times\\vec{u}\\cdot\\vec{v}=6\\,\\vec{u}\\cdot\\vec{v}$."
+				]
+			},
+			"hint": "Le produit scalaire se calcule comme un produit, mais son résultat est un nombre."
+		},
+		{
+			"statement": "Si $\\vec{u}\\cdot\\vec{v}=0$, alors $\\vec{u}=\\vec{0}$ ou $\\vec{v}=\\vec{0}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans un cube $ABCDEFGH$, $\\overrightarrow{AB}\\cdot\\overrightarrow{AE}=0$ alors que ni $\\overrightarrow{AB}$ ni $\\overrightarrow{AE}$ n'est nul : ils sont **orthogonaux**.",
+					"La règle « produit nul » des réels ne vaut pas pour le produit scalaire."
+				]
+			},
+			"hint": "Le produit scalaire se calcule comme un produit, mais son résultat est un nombre."
+		},
+		{
+			"statement": "Pour tous vecteurs $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ de l'espace, $\\vec{u}\\cdot\\left(\\vec{v}+\\vec{w}\\right)=\\vec{u}\\cdot\\vec{v}+\\vec{w}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\vec{u}\\cdot\\vec{v}$ est un nombre : on ne peut pas lui ajouter le vecteur $\\vec{w}$.",
+					"La distributivité donne $\\vec{u}\\cdot\\left(\\vec{v}+\\vec{w}\\right)=\\vec{u}\\cdot\\vec{v}+\\vec{u}\\cdot\\vec{w}$."
+				]
+			},
+			"hint": "Le produit scalaire se calcule comme un produit, mais son résultat est un nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

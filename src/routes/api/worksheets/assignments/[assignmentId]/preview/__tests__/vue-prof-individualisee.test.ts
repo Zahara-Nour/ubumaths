@@ -24,6 +24,12 @@ import { assignmentCopyScope, copyExerciseOrder } from '#lib/worksheets/workshee
 
 const currentUser = vi.hoisted(() => ({ id: '' }));
 
+// Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) =>
+	(await import('#lib/server/worksheets/__tests__/track-labels-mock.ts')).allLinesInTrack(
+		await importOriginal()
+	)
+);
 vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireRole: async () => ({ user: { id: currentUser.id } }),
 	// Garde commune simulée : la session vient de `locals.safeGetSession` (le prof)
@@ -62,11 +68,13 @@ const STUDENTS = [
 const ROWS = [
 	...[1, 2, 3, 4, 5, 6].map((n) => ({
 		id: `550e8400-e29b-41d4-a716-4466554401${n}0`,
+		line_id: `550e8400-e29b-41d4-a716-4466554401${n}0`,
 		position: n,
 		section_id: SECTION_ID as string | null
 	})),
 	...[1, 2].map((n) => ({
 		id: `550e8400-e29b-41d4-a716-4466554402${n}0`,
+		line_id: `550e8400-e29b-41d4-a716-4466554402${n}0`,
 		position: n,
 		section_id: null
 	}))
@@ -145,7 +153,14 @@ function supabase(
 			? { data: null, error: { message: 'panne' } }
 			: {
 					data: [
-						{ id: SECTION_ID, title: 'A', instructions: null, translations: null, position: 1 }
+						{
+							id: SECTION_ID,
+							line_id: SECTION_ID,
+							title: 'A',
+							instructions: null,
+							translations: null,
+							position: 1
+						}
 					],
 					error: null
 				}
@@ -184,9 +199,14 @@ function studentOrder(studentId: string): string[] {
 		},
 		{ studentId }
 	);
-	return (copyExerciseOrder(ROWS, [{ id: SECTION_ID, position: 1 }], scope, SHUFFLE) ?? []).map(
-		(row) => row.id
-	);
+	return (
+		copyExerciseOrder(
+			ROWS,
+			[{ id: SECTION_ID, line_id: SECTION_ID, position: 1 }],
+			scope,
+			SHUFFLE
+		) ?? []
+	).map((row) => row.id);
 }
 
 const SHUFFLE = { shuffle_exercises: true };

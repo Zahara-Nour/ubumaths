@@ -6,7 +6,10 @@
  *   pnpm outils lancer [<lot>…] [--essai]
  *   pnpm outils reserver <lot> [--essai]
  *
- * Les lots et leurs règles : docs/wip/outils-lots.md. La réservation est un
+ * Les lots et leurs règles : docs/wip/outils-lots.md. Un outil du § 1 « À
+ * faire » de docs/wip/outils-manquants.md qu'aucun lot ne cite est signalé par
+ * `pnpm outils`, et rangé par `lancer` et `reserver` dans un lot neuf (nommé
+ * par son numéro, en bas du tableau), dans le commit de la réservation. La réservation est un
  * commit de ce seul fichier sur `main`, poussé avant tout travail (comme
  * /prendre-lot pour les écarts). `lancer` crée ensuite, pour chaque lot pris,
  * le worktree `../ubumaths-wt-outil-<lot>` (branche `feat/outil-<lot>`) et une
@@ -23,64 +26,42 @@
  * local du dépôt principal le reçoit au prochain `git pull --rebase`.
  */
 
-import { execFileSync, spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { fileURLToPath } from 'node:url';
-import { dirname, join, resolve } from 'node:path';
+import { resolve } from 'node:path';
+import {
+	LotsError,
+	aujourdhui,
+	commitSurOrigine,
+	depotPrincipal,
+	lireSurOrigine,
+	ouvrirFenetre,
+	pousserSurMain,
+	preparerWorktree,
+	recupererMain
+} from '../lots/effets';
 import {
 	OutilsError,
 	choisir,
 	commandeDeSession,
 	lireLots,
+	lireOutilsAFaire,
 	messageDeCommit,
+	outilsSansLot,
 	parseArgs,
+	rangerOutils,
 	reserver,
 	sujet,
-	type Lot
+	type Lot,
+	type OutilAFaire
 } from './logique';
 
 // Constantes
 
 const FICHIER = 'docs/wip/outils-lots.md';
+const FICHIER_OUTILS = 'docs/wip/outils-manquants.md';
 const SESSION_TMUX = process.env.OUTILS_TMUX ?? 'main';
-const FICHIERS_ENV = ['.env', '.env.local'];
 const ESSAIS_DE_PUSH = 3;
-const RACINE_DU_SCRIPT = fileURLToPath(new URL('../..', import.meta.url));
-const PRETTIER = join(RACINE_DU_SCRIPT, 'node_modules/.bin/prettier');
 
 // Functions
-
-/** `git …` dont l'échec n'est pas une exception : code et sortie. */
-function essayerGit(
-	dossier: string,
-	args: string[],
-	options: { entree?: string; env?: NodeJS.ProcessEnv } = {}
-): { ok: boolean; sortie: string; erreur: string } {
-	const r = spawnSync('git', ['-C', dossier, ...args], {
-		encoding: 'utf8',
-		input: options.entree,
-		env: options.env ?? process.env
-	});
-	return { ok: r.status === 0, sortie: r.stdout.trim(), erreur: r.stderr.trim() };
-}
-
-function git(dossier: string, args: string[], options: Parameters<typeof essayerGit>[2] = {}) {
-	const r = essayerGit(dossier, args, options);
-	if (!r.ok) throw new OutilsError(`git ${args[0]} refusé :\n${r.erreur}`);
-	return r.sortie;
-}
-
-function depotPrincipal(): string {
-	const commun = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], {
-		encoding: 'utf8'
-	}).trim();
-	return dirname(commun);
-}
-
-function aujourdhui(): string {
-	return new Date().toLocaleDateString('sv-SE');
-}
 
 function afficherLots(lots: Lot[]): void {
 	for (const lot of lots) {
@@ -89,74 +70,44 @@ function afficherLots(lots: Lot[]): void {
 	}
 }
 
-function recupererMain(principal: string): void {
-	const r = essayerGit(principal, ['fetch', 'origin', 'main']);
-	if (!r.ok) throw new OutilsError(`Fetch refusé, rien n'est réservé :\n${r.erreur}`);
-}
-
-function lireOrigine(principal: string): string {
-	return git(principal, ['show', `origin/main:${FICHIER}`]);
-}
-
-/** Le commit de réservation, fait sur `origin/main` sans toucher l'arbre ni l'index du dépôt. */
-function commitDeReservation(principal: string, contenu: string, message: string): string {
-	// Config et plugins de prettier : ceux du dépôt du script (même dépôt que `principal`).
-	const formate = execFileSync(PRETTIER, ['--stdin-filepath', FICHIER], {
-		cwd: RACINE_DU_SCRIPT,
-		input: contenu,
-		encoding: 'utf8'
-	});
-	const blob = git(principal, ['hash-object', '-w', '--stdin'], { entree: formate });
-	const dossier = mkdtempSync(join(tmpdir(), 'outils-index-'));
-	try {
-		const env = { ...process.env, GIT_INDEX_FILE: join(dossier, 'index') };
-		git(principal, ['read-tree', 'origin/main'], { env });
-		git(principal, ['update-index', '--cacheinfo', `100644,${blob},${FICHIER}`], { env });
-		const arbre = git(principal, ['write-tree'], { env });
-		return git(principal, ['commit-tree', arbre, '-p', 'origin/main', '-m', message]);
-	} finally {
-		rmSync(dossier, { recursive: true, force: true });
-	}
+function sansLot(principal: string, lots: Lot[]): OutilAFaire[] {
+	return outilsSansLot(lireOutilsAFaire(lireSurOrigine(principal, FICHIER_OUTILS)), lots);
 }
 
 /**
- * Choisit et réserve. Rien n'est écrit tant que le push n'a pas réussi : un
+ * Range les outils sans lot, puis choisit et réserve. Rien n'est écrit tant que le push n'a pas réussi : un
  * échec laisse au plus un objet git orphelin, jamais un fichier modifié ni un
  * commit local à pousser.
  */
 function reserverSurMain(principal: string, noms: string[], essai: boolean): Lot[] {
 	for (let essaiDePush = 1; essaiDePush <= ESSAIS_DE_PUSH; essaiDePush++) {
 		recupererMain(principal);
-		const texte = lireOrigine(principal);
+		const lu = lireSurOrigine(principal, FICHIER);
+		const ranges = sansLot(principal, lireLots(lu));
+		const texte = rangerOutils(lu, ranges, aujourdhui());
+		for (const o of ranges) console.log(`Outil ${o.numero} sans lot : lot neuf « ${o.numero} ».`);
 		const { pris, refus } = choisir(lireLots(texte), noms);
 		for (const r of refus) console.log(`- ${r.nom} : ${r.raison}`);
-		if (pris.length === 0) {
-			console.log('Aucun lot à prendre.');
-			return [];
-		}
-		console.log(`Lots pris : ${pris.map((l) => l.nom).join(', ')}`);
-		if (essai) return pris;
+		if (pris.length === 0) console.log('Aucun lot à prendre.');
+		else console.log(`Lots pris : ${pris.map((l) => l.nom).join(', ')}`);
+		if (essai || (pris.length === 0 && ranges.length === 0)) return pris;
 
-		const commit = commitDeReservation(
+		const commit = commitSurOrigine(
 			principal,
-			reserver(texte, pris, aujourdhui()),
-			messageDeCommit(pris)
+			FICHIER,
+			// Rangement seul : la ligne `status:` n'est réécrite que par une réservation
+			pris.length > 0 ? reserver(texte, pris, aujourdhui()) : texte,
+			messageDeCommit(pris, ranges)
 		);
-		const push = essayerGit(principal, ['push', 'origin', `${commit}:refs/heads/main`]);
-		if (push.ok) {
-			console.log('Réservation poussée sur main.');
+		if (pousserSurMain(principal, commit) === 'poussee') {
+			console.log(
+				pris.length > 0 ? 'Réservation poussée sur main.' : 'Lots neufs poussés sur main.'
+			);
 			return pris;
-		}
-		if (!/rejected|fetch first|non-fast-forward/i.test(push.erreur)) {
-			throw new OutilsError(`Push refusé, rien n'est réservé : prévenir David.\n${push.erreur}`);
 		}
 		console.log('main a bougé pendant la réservation : relecture.');
 	}
 	throw new OutilsError(`Push refusé ${ESSAIS_DE_PUSH} fois, rien n'est réservé : prévenir David.`);
-}
-
-function tmux(args: string[]): boolean {
-	return spawnSync('tmux', args, { stdio: 'ignore' }).status === 0;
 }
 
 /** Worktree, fichiers d'environnement, fenêtre tmux. Un lot qui échoue n'arrête pas les autres. */
@@ -170,27 +121,12 @@ function ouvrirSession(principal: string, lot: Lot, essai: boolean): boolean {
 		console.log(`  tmux ${SESSION_TMUX} : ${commande}`);
 		return true;
 	}
-	if (existsSync(worktree)) {
-		console.log(`[${lot.nom}] ${worktree} existe déjà : session non lancée.`);
+	const refus = preparerWorktree(principal, worktree, branche);
+	if (refus !== null) {
+		console.log(`[${lot.nom}] ${refus} : session non lancée.`);
 		return false;
 	}
-	const ajout = essayerGit(principal, ['worktree', 'add', '-b', branche, worktree, 'origin/main']);
-	if (!ajout.ok) {
-		console.log(`[${lot.nom}] worktree refusé : session non lancée.\n${ajout.erreur}`);
-		return false;
-	}
-	for (const f of FICHIERS_ENV) {
-		if (existsSync(join(principal, f))) copyFileSync(join(principal, f), join(worktree, f));
-	}
-	// Rien de la session qui lance ne passe à la nouvelle (variables CLAUDE*).
-	const variables = Object.keys(process.env)
-		.filter((k) => k.startsWith('CLAUDE'))
-		.flatMap((k) => ['-u', k]);
-	const lancement = ['env', ...variables, 'zsh', '-lc', commande];
-	const fenetre = tmux(['has-session', '-t', SESSION_TMUX])
-		? tmux(['new-window', '-d', '-t', `${SESSION_TMUX}:`, '-n', nom, '-c', principal, ...lancement])
-		: tmux(['new-session', '-d', '-s', SESSION_TMUX, '-n', nom, '-c', principal, ...lancement]);
-	if (!fenetre) {
+	if (!ouvrirFenetre(SESSION_TMUX, nom, principal, commande)) {
 		console.log(`[${lot.nom}] fenêtre tmux refusée ; worktree prêt : ${worktree}`);
 		return false;
 	}
@@ -203,7 +139,15 @@ function main(): void {
 	const principal = process.env.OUTILS_DEPOT ?? depotPrincipal();
 	if (commande.action === 'liste') {
 		recupererMain(principal);
-		afficherLots(lireLots(lireOrigine(principal)));
+		const lots = lireLots(lireSurOrigine(principal, FICHIER));
+		afficherLots(lots);
+		const ranges = sansLot(principal, lots);
+		if (ranges.length > 0) {
+			console.log(
+				`\nÀ ranger (outils « à faire » sans lot) : ${ranges.map((o) => o.numero).join(', ')} ` +
+					'— `pnpm outils lancer` leur crée un lot chacun.'
+			);
+		}
 		return;
 	}
 	if (commande.action === 'reserver') {
@@ -226,7 +170,7 @@ function main(): void {
 try {
 	main();
 } catch (e) {
-	if (e instanceof OutilsError) {
+	if (e instanceof OutilsError || e instanceof LotsError) {
 		console.error(e.message);
 		process.exit(1);
 	}

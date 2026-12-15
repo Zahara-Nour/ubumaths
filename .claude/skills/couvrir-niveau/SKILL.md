@@ -42,7 +42,7 @@ monnaie ; réponses en case, QCM écrit en case « choix » (ADR 0033 ; l'ancien
 figure à compléter, gestes `placer:` (droite, repère, cercle trigo, horloge). Un point classé C à
 tort coûte un chantier. **Puis la liste unique des outils manquants,
 `docs/wip/outils-manquants.md`** : le geste y est peut-être déjà prévu ; un point classé C s'y ajoute
-(jamais une liste à part dans le journal du niveau).
+(jamais une liste à part dans le journal du niveau). Une ligne au § 1 « À faire » suffit : `pnpm outils` la signale « à ranger » et `pnpm outils lancer` lui crée son lot (nommé par son numéro) ; ne rien écrire à la main dans `outils-lots.md`.
 
 Un point qui demande un outil absent n'est pas abandonné : je **propose l'outil** (bloc ubumark
 d'affichage, QCM de dessins, geste de réponse comme « construire » ou « placer »), ce qu'il
@@ -61,7 +61,8 @@ couvre (ce niveau et les suivants) et sa place dans l'ordre des lots. David déc
    plages, niveaux numérotés, forme de réponse, **question d'accès** de la migration. Attendre
    la validation ; consigner les décisions dans le journal.
 2. **Écrire** : script `docs/wip/questions/lot-<x>.py` (gabarit `lot-c.py`) → JSON de
-   `scripts/questions/<niveau>-<lot>/` ; `testSpecs` justes ET erreurs typiques ; **erreurs prévues** des cases (réponse +
+   `scripts/questions/<niveau>-<lot>/` ; **énoncés au plus court** ([enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md) :
+   phrase à trou au lieu d'une question, `exerciseInstruction` `Calcule.` + calcul seul) ; `testSpecs` justes ET erreurs typiques ; **erreurs prévues** des cases (réponse +
    message à l'élève, `couvrir-un-niveau.md` § 5), proposées par le script, que le prof complète,
    trois par case visées (QCM possible) ; un **coup de pouce** par variation (`hint` ou
    `hintFromFirstStep`, jamais la réponse) ; forme et réglages du modèle selon les faits vérifiés du même § ;

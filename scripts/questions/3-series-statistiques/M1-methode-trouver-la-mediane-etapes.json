@@ -1,0 +1,98 @@
+{
+	"id": "e647533a-93c7-4bc8-94e4-b6278dd3cd7a",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "3-056"
+	},
+	"title": "Méthode : trouver la médiane d'un tableau d'effectifs, les étapes",
+	"description": "Ranger les étapes pour trouver la médiane d'une série à effectifs (N = 25, N = 30) : effectif total, rang, effectifs cumulés, lecture",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une série est donnée par un tableau d'effectifs ; son effectif total est $25$. On veut trouver sa médiane.\n\nRange les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Calculer l'effectif total : $N=25$\n- Trouver le rang de la médiane : $\\dfrac{25+1}{2}=13$, la $13^{\\text{e}}$ valeur\n- Calculer les effectifs cumulés croissants\n- Lire la première valeur dont l'effectif cumulé atteint ce rang\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On compte d'abord toutes les valeurs : $N=25$.",
+					"On en déduit le rang du milieu : $\\dfrac{25+1}{2}=13$, la $13^{\\text{e}}$ valeur.",
+					"Les effectifs cumulés croissants disent combien de valeurs sont inférieures ou égales à chaque valeur : la médiane est la première qui atteint ce rang."
+				]
+			},
+			"hint": "Compter, trouver le rang du milieu, cumuler les effectifs, puis lire la valeur qui atteint ce rang."
+		},
+		{
+			"statement": "Une série est donnée par un tableau d'effectifs ; son effectif total est $30$. On veut trouver sa médiane.\n\nRange les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Calculer l'effectif total : $N=30$\n- Trouver le rang de la médiane : $\\dfrac{30}{2}=15$, la moyenne des $15^{\\text{e}}$ et $16^{\\text{e}}$ valeurs\n- Calculer les effectifs cumulés croissants\n- Lire la première valeur dont l'effectif cumulé atteint ce rang\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On compte d'abord toutes les valeurs : $N=30$.",
+					"On en déduit le rang du milieu : $\\dfrac{30}{2}=15$, la moyenne des $15^{\\text{e}}$ et $16^{\\text{e}}$ valeurs.",
+					"Les effectifs cumulés croissants disent combien de valeurs sont inférieures ou égales à chaque valeur : la médiane est la première qui atteint ce rang."
+				]
+			},
+			"hint": "Compter, trouver le rang du milieu, cumuler les effectifs, puis lire la valeur qui atteint ce rang."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

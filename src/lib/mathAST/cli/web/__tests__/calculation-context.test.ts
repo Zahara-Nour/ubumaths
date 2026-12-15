@@ -20,7 +20,11 @@ function ast(text: string): MathNode {
 function context(): CalculationContext {
 	return {
 		values: new Map([['a', ast('3')]]),
-		functions: { f: { parameters: ['x'], expression: ast('2x+1') } }
+		functions: { f: { parameters: ['x'], expression: ast('2x+1') } },
+		names: new Map([
+			['a', 'value'],
+			['f', 'function']
+		])
 	};
 }
 
@@ -42,26 +46,25 @@ describe('la porte reçoit le contexte de calcul', () => {
 describe('le registre ne retient rien (C1-N3)', () => {
 	it('une valeur posée par une ligne ne se lit pas à la suivante', () => {
 		const engine = new WebReplEngine();
-		engine.execute('b := 5', context());
+		engine.execute('b = 5', context());
 		expect(engine.execute('b + 1', context()).output).not.toBe('6');
-		expect([...engine.getState().bindings.keys()]).toEqual([]);
 	});
 
 	it('une fonction définie par une ligne ne se lit pas à la suivante', () => {
 		const engine = new WebReplEngine();
-		engine.execute('.def g(x) = x^2', context());
 		engine.execute('h(x) = x+1', context());
-		expect(engine.getFunctions().map((f) => f.name)).toEqual([]);
-		expect(engine.getState().recurrences.size).toBe(0);
+		engine.execute('u(n+1) = 2u(n) avec u(0) = 1', context());
+		expect(engine.execute('h(2)', context()).output).not.toBe('3');
+		expect(engine.execute('u(3)', context()).output).not.toBe('8');
 	});
 
 	it('le contexte donné n’est pas modifié', () => {
 		const engine = new WebReplEngine();
 		const given = context();
 		const f = given.functions.f;
-		engine.execute('a := 10', given);
-		engine.execute('.def f(x) = 0', given);
-		engine.execute('c := 1', given);
+		engine.execute('a = 10', given);
+		engine.execute('f(x) = 0', given);
+		engine.execute('c = 1', given);
 		expect([...given.values.keys()]).toEqual(['a']);
 		expect(Object.keys(given.functions)).toEqual(['f']);
 		expect(given.functions.f).toBe(f);
@@ -70,7 +73,6 @@ describe('le registre ne retient rien (C1-N3)', () => {
 
 	it('une ligne qui LÈVE ne laisse pas le contexte dans le registre', () => {
 		const engine = new WebReplEngine();
-		engine.execute('z := 9');
 		const failing = vi
 			.spyOn(
 				engine as unknown as { executeUnderHypotheses: (input: string) => unknown },
@@ -81,23 +83,27 @@ describe('le registre ne retient rien (C1-N3)', () => {
 			});
 		expect(() => engine.execute('a + 1', context())).toThrow('panne');
 		failing.mockRestore();
-		// Le sac d'avant est revenu, sans rien du contexte
-		expect([...engine.getState().bindings.keys()]).toEqual(['z']);
-		expect(Object.keys(engine.getState().functions)).toEqual([]);
+		// L'appel suivant, sans contexte, ne voit rien de celui qui a levé
+		expect(engine.execute('a + 1').output).not.toBe('4');
+		expect(engine.execute('f(2)').output).not.toBe('5');
 	});
 });
 
-describe('ce qui reste au registre jusqu’à C9', () => {
-	it('le mode exact / décimal tient d’un appel à l’autre (C1-N4)', () => {
+describe('le mode exact / décimal vient du contexte (PR C9a)', () => {
+	it('le registre le dit, l’appelant le range, l’appel suivant le lit dans le contexte', () => {
 		const engine = new WebReplEngine();
-		engine.execute('.decimal', context());
-		expect(engine.getState().mode).toBe('decimal');
-		expect(engine.execute('1/3', context()).output.startsWith('≈')).toBe(true);
+		expect(engine.execute('.decimal', context()).mode).toBe('decimal');
+		expect(engine.execute('1/3', context()).output.startsWith('≈')).toBe(false);
+		expect(engine.execute('1/3', { ...context(), mode: 'decimal' }).output.startsWith('≈')).toBe(
+			true
+		);
 	});
+});
 
-	it('sans contexte, le sac d’avant sert encore', () => {
+describe('sans contexte, le contexte vide (PR C9b)', () => {
+	it('a := 2 est refusée, rien n’est rangé', () => {
 		const engine = new WebReplEngine();
-		engine.execute('a := 2');
-		expect(engine.execute('a + 1').output).toBe('3');
+		expect(engine.execute('a := 2').output).toBe('Pour définir « a », écris a = 2.');
+		expect(engine.execute('a + 1').output).not.toBe('3');
 	});
 });

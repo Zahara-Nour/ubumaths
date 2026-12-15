@@ -1,0 +1,92 @@
+{
+	"id": "6db86c85-bf17-4993-a0eb-8f13a428ce2d",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > équations et inéquations",
+		"point": "TCOMP-238"
+	},
+	"title": "Méthode : résoudre une équation avec ln ou exp (étapes)",
+	"description": "Ranger les étapes : conditions d'existence, ln A = ln B ⟺ A = B (ou appliquer ln), résoudre, vérifier",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut résoudre l'équation $\\ln(2x-1)=\\ln(x+3)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire les conditions d'existence : $2x-1>0$ et $x+3>0$, soit $x>\\dfrac{1}{2}$.\n- $\\ln$ est strictement croissante, donc $\\ln A=\\ln B\\iff A=B$ : $2x-1=x+3$.\n- Résoudre l'équation du premier degré : $x=4$.\n- Vérifier la condition : $4>\\dfrac{1}{2}$, donc $S=\\left\\{4\\right\\}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Pour $x>\\dfrac{1}{2}$ : $\\ln(2x-1)=\\ln(x+3)\\iff 2x-1=x+3\\iff x=4$, qui convient."
+				]
+			},
+			"hint": "On vérifie d'abord que l'équation a un sens, puis on se débarrasse de ln ou de exp."
+		},
+		{
+			"statement": "On veut résoudre l'équation $\\mathrm{e}^{3x-1}=5$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Constater que $5>0$ : l'équation a une solution, car une exponentielle prend toutes les valeurs strictement positives.\n- Appliquer $\\ln$ aux deux membres : $3x-1=\\ln 5$.\n- Isoler le terme en $x$ : $3x=\\ln 5+1$.\n- Conclure : $x=\\dfrac{\\ln 5+1}{3}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["$\\mathrm{e}^{3x-1}=5\\iff 3x-1=\\ln 5\\iff x=\\dfrac{\\ln 5+1}{3}$."]
+			},
+			"hint": "On vérifie d'abord que l'équation a un sens, puis on se débarrasse de ln ou de exp."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

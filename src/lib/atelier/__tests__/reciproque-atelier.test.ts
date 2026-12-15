@@ -272,7 +272,7 @@ describe('les refus : en français, sans carte', () => {
 
 	it('un nom qui n’existe pas', () => {
 		const desk = deskWith('.réciproque g');
-		expect(last(desk)).toMatchObject({ failed: true, text: "« g » n'existe pas dans l'atelier." });
+		expect(last(desk)).toMatchObject({ failed: true, text: "« g » n'existe pas." });
 	});
 
 	it.each(['f^-1', 'f^{-1}', 'f^(-1)', 'f⁻¹', 'f^{-1}(x)'])(

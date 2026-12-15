@@ -54,9 +54,7 @@ describe('CorrectionCard — recto : résultat attendu et statut global', () => 
 		const recto = front(container);
 		expect(recto.querySelector('[data-testid="expected-result"]')).not.toBeNull();
 		expect(formulas(recto)).toContain('\\neq');
-		expect(formulas(recto)).toContain(
-			'\\htmlStyle{display:inline-block;border:1px solid var(--expected-correct);border-radius:4px;padding:3px 5px}{160}'
-		);
+		expect(formulas(recto)).toContain('\\class{cadre-mesure}{\\hspace{6px}160\\hspace{6px}}');
 		expect(recto.querySelector('[data-testid="global-verdict"]')?.textContent).toContain('Faux');
 		expect(recto.querySelector('code')).toBeNull();
 		expect(recto.textContent).not.toContain('Votre réponse');

@@ -1,0 +1,58 @@
+{
+	"id": "c2dec3b3-1150-40fe-8b78-f598a8c1f77f",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > boîte à moustaches",
+		"point": "3-030"
+	},
+	"title": "Méthode : construire une boîte à moustaches, les étapes",
+	"description": "Ranger les étapes de la construction d'une boîte à moustaches : extrêmes, effectifs cumulés, quartiles et médiane, tracé",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une série est donnée par un tableau d'effectifs. On veut construire sa boîte à moustaches.\n\nRange les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Repérer la plus petite et la plus grande valeur\n- Calculer les effectifs cumulés croissants\n- Trouver $Q_1$, la médiane et $Q_3$ par leurs rangs\n- Tracer l'axe gradué, la boîte de $Q_1$ à $Q_3$, le trait de la médiane et les moustaches\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le minimum et le maximum se lisent dans le tableau : ce sont les bouts des moustaches.",
+					"Les effectifs cumulés donnent ensuite $Q_1$, la médiane et $Q_3$, par leurs rangs.",
+					"On dessine en dernier, une fois les cinq valeurs connues."
+				]
+			},
+			"hint": "Pour dessiner la boîte, il faut ses cinq valeurs ; les quartiles et la médiane se lisent dans les effectifs cumulés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,1089 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Situer et encadrer un nombre : les nombres réels",
+		"id": "ce0c5746-a661-42fa-9cd2-9e5f38aaec5e"
+	},
+	"grade": "2",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["5", "4", "3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "0e413010-3e24-4a61-ab77-dd945817662c",
+			"title": "2nde · Ensembles et symboles · Cours",
+			"series_type": "course",
+			"notion": "Ensembles",
+			"notion_node_id": "9bf01295-e760-4f2d-9054-55abe581a376",
+			"group_name": "Ensembles et symboles",
+			"part_name": "Ensembles de nombres",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : les symboles ∈, ⊂, ∅, ∩ et ∪",
+					"templateId": "cc02f2a9-f06c-4ccf-b124-7af9b7ce1c85",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : intersection ou réunion de deux ensembles",
+					"templateId": "4364c29a-c61b-4d31-a511-bf6525635425",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "∈, ∉, ⊂ ou ⊄ ?",
+					"templateId": "e41081cc-c3ef-4881-a781-558d86142e2b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Le bon symbole : ∈, ⊂, ∩, ∪",
+					"templateId": "c22d387e-5d6e-4da9-83eb-efc56748e1ea",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d096fd45-5260-4693-bc1f-e9fdc8954584",
+			"title": "2nde · Ensembles et symboles · Applications",
+			"series_type": "applications",
+			"notion": "Ensembles",
+			"notion_node_id": "9bf01295-e760-4f2d-9054-55abe581a376",
+			"group_name": "Ensembles et symboles",
+			"part_name": "Ensembles de nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Élément d'un ensemble, appartenance",
+					"templateId": "99af2696-1482-43e8-bd02-714b279180ed",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Réunion de deux ensembles finis",
+					"templateId": "9724dc3d-8df6-4c45-b936-439b18ed4c39",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Intersection de deux ensembles finis",
+					"templateId": "0598a535-b015-4367-a775-fccf2e9b3151",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "L'ensemble vide",
+					"templateId": "e7db99fc-d513-4979-8084-e1caa0279735",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "03e08da8-8d39-4a13-a10e-9f961687034a",
+			"title": "2nde · ℕ, ℤ, 𝔻, ℚ, ℝ · Cours",
+			"series_type": "course",
+			"notion": "Ensembles de nombres",
+			"notion_node_id": "0c77615b-8e29-4928-892b-670c55da2d7a",
+			"group_name": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"part_name": "Ensembles de nombres",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : les ensembles de nombres ℕ, ℤ, 𝔻, ℚ, ℝ",
+					"templateId": "8e204c16-ef47-41b4-8c81-1778b8087958",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : définitions d'un décimal, d'un rationnel, d'un irrationnel",
+					"templateId": "efa6f449-93a6-45d5-9414-b2c8ad39e3f9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les ensembles de nombres",
+					"templateId": "2495a25f-ed4d-4dac-b9af-9cadce544438",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : inclusion",
+					"templateId": "5062197a-5ffa-47bf-805d-8ec39d4445b8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ca19d3b6-eed5-4d3c-962f-310bdfb727bb",
+			"title": "2nde · ℕ, ℤ, 𝔻, ℚ, ℝ · Applications",
+			"series_type": "applications",
+			"notion": "Ensembles de nombres",
+			"notion_node_id": "0c77615b-8e29-4928-892b-670c55da2d7a",
+			"group_name": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"part_name": "Ensembles de nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "À quels ensembles de nombres appartient ce nombre ?",
+					"templateId": "5b20321f-e86a-4a13-b478-1cf4f441e920",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Le plus petit ensemble de nombres",
+					"templateId": "bfcbf381-d454-41f3-9097-939f72c0df16",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Le plus petit ensemble qui contient le résultat",
+					"templateId": "da94a049-ae7d-4c2e-9239-f5b89a077dc8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre décimal ou non",
+					"templateId": "d7392618-e2e9-4c4e-a4ff-188f4e9f6be1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un décimal comme quotient d'entiers",
+					"templateId": "b6ece43a-7394-4074-83f9-ab61a7fc155e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur décimale d'une fraction simple",
+					"templateId": "a1a20304-015a-4c63-807e-aa69a58cbb7d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombres irrationnels de la géométrie",
+					"templateId": "30585711-5e3e-40b1-a910-7f5d60b48980",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "21c21586-19ee-419e-95c6-e12a2327eb20",
+			"title": "2nde · Démonstrations du cours · Démonstrations",
+			"series_type": "proofs",
+			"notion": "nombres irrationnels",
+			"notion_node_id": "8a06f704-d530-481f-b480-fa4ae6bf2edf",
+			"group_name": "Démonstrations du cours",
+			"part_name": "Ensembles de nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Raisonner par l'absurde",
+					"templateId": "d9a627e4-4dbe-44aa-b668-ad70194d6d8e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer que 1/3 n'est pas un nombre décimal",
+					"templateId": "d8f7648f-1187-4867-a048-1cb86b87767d",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer que √2 est irrationnel",
+					"templateId": "8de4b8c9-a2b1-4d71-9325-f03fad245b0e",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "de60a34c-2f69-4589-a04d-5d7d2efaa42c",
+			"title": "2nde · Ensembles de nombres · Bilan",
+			"series_type": "review",
+			"notion": "Ensembles de nombres",
+			"notion_node_id": "0c77615b-8e29-4928-892b-670c55da2d7a",
+			"group_name": null,
+			"part_name": "Ensembles de nombres",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : intersection ou réunion de deux ensembles",
+					"templateId": "4364c29a-c61b-4d31-a511-bf6525635425",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : définitions d'un décimal, d'un rationnel, d'un irrationnel",
+					"templateId": "efa6f449-93a6-45d5-9414-b2c8ad39e3f9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les ensembles de nombres",
+					"templateId": "2495a25f-ed4d-4dac-b9af-9cadce544438",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "∈, ∉, ⊂ ou ⊄ ?",
+					"templateId": "e41081cc-c3ef-4881-a781-558d86142e2b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le bon symbole : ∈, ⊂, ∩, ∪",
+					"templateId": "c22d387e-5d6e-4da9-83eb-efc56748e1ea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Élément d'un ensemble, appartenance",
+					"templateId": "99af2696-1482-43e8-bd02-714b279180ed",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Réunion de deux ensembles finis",
+					"templateId": "9724dc3d-8df6-4c45-b936-439b18ed4c39",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Intersection de deux ensembles finis",
+					"templateId": "0598a535-b015-4367-a775-fccf2e9b3151",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "L'ensemble vide",
+					"templateId": "e7db99fc-d513-4979-8084-e1caa0279735",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vrai ou faux : inclusion",
+					"templateId": "5062197a-5ffa-47bf-805d-8ec39d4445b8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "À quels ensembles de nombres appartient ce nombre ?",
+					"templateId": "5b20321f-e86a-4a13-b478-1cf4f441e920",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le plus petit ensemble de nombres",
+					"templateId": "bfcbf381-d454-41f3-9097-939f72c0df16",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le plus petit ensemble qui contient le résultat",
+					"templateId": "da94a049-ae7d-4c2e-9239-f5b89a077dc8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre décimal ou non",
+					"templateId": "d7392618-e2e9-4c4e-a4ff-188f4e9f6be1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un décimal comme quotient d'entiers",
+					"templateId": "b6ece43a-7394-4074-83f9-ab61a7fc155e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur décimale d'une fraction simple",
+					"templateId": "a1a20304-015a-4c63-807e-aa69a58cbb7d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombres irrationnels de la géométrie",
+					"templateId": "30585711-5e3e-40b1-a910-7f5d60b48980",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9affd757-d37f-4a71-93c6-e945a68de72d",
+			"title": "2nde · Pour aller plus loin · Applications",
+			"series_type": "applications",
+			"notion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"notion_node_id": "95c61310-b86d-49f4-a02e-0aab67893a76",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Ensembles de nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Développement décimal illimité d'un nombre réel",
+					"templateId": "726d42bd-ec32-4718-ab05-5c26da9c1f72",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Développement décimal périodique d'un rationnel",
+					"templateId": "85e575ea-bdb6-4358-a920-e7f70bc53334",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1495cddb-b40b-4c47-b763-b280cdbe3f8a",
+			"title": "2nde · Droite numérique · Applications",
+			"series_type": "applications",
+			"notion": "ℕ, ℤ, 𝔻, ℚ, ℝ",
+			"notion_node_id": "95c61310-b86d-49f4-a02e-0aab67893a76",
+			"group_name": "Droite numérique",
+			"part_name": "Droite numérique, intervalles et valeur absolue",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire l'abscisse d'un point",
+					"templateId": "a692569a-ec38-413b-a774-4991d8c88b94",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Placer un réel sur une droite graduée",
+					"templateId": "3b0a04c0-1af8-4040-9537-0aef99b31dd0",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "112cebdf-42ea-4464-a50e-c460753e0b78",
+			"title": "2nde · Intervalles · Cours",
+			"series_type": "course",
+			"notion": "intervalles",
+			"notion_node_id": "26ec6c98-5274-44e1-8b6c-14349d0217f9",
+			"group_name": "Intervalles",
+			"part_name": "Droite numérique, intervalles et valeur absolue",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : écrire un intervalle de ℝ",
+					"templateId": "e76a44f3-1aaf-4ae8-a14b-cb42657705e7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la bonne notation d'un intervalle",
+					"templateId": "6240931f-d1c2-4a8c-a810-840a772b0a7c",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "45a07a17-3593-47d3-9702-518cf208f59f",
+			"title": "2nde · Intervalles · Applications",
+			"series_type": "applications",
+			"notion": "intervalles",
+			"notion_node_id": "26ec6c98-5274-44e1-8b6c-14349d0217f9",
+			"group_name": "Intervalles",
+			"part_name": "Droite numérique, intervalles et valeur absolue",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Inégalités et intervalles",
+					"templateId": "b720edd7-fe00-4ff7-a26a-f23b4dbd72ec",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Représenter un intervalle sur la droite graduée",
+					"templateId": "2069ac7e-ce15-41f3-9b8d-b0ff52fdcb68",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Un réel appartient-il à un intervalle ?",
+					"templateId": "98eee50d-af83-4663-91db-e71129ff1469",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Compter les entiers d'un intervalle",
+					"templateId": "c6634cf8-b7d9-42f6-b12d-a504fd32bc34",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Réunion, intersection et complémentaire d'intervalles",
+					"templateId": "8c31675a-44af-48df-bb3e-cde85a8d3f35",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c1f1000a-e987-45dd-aa1d-06fdd35b3e33",
+			"title": "2nde · « Et », « ou » et intervalles · Applications",
+			"series_type": "applications",
+			"notion": "et, ou, non",
+			"notion_node_id": "60c84755-f27d-4111-9819-26a5dec79db8",
+			"group_name": "« Et », « ou » et intervalles",
+			"part_name": "Droite numérique, intervalles et valeur absolue",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "« Et » : vrai ou faux ?",
+					"templateId": "219c9470-ffe0-48a6-bebf-39fb814ad613",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "« Ou » : vrai ou faux ?",
+					"templateId": "1e9a534f-b04c-4a1d-88fb-5aba696422e0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "« Et » et intervalles",
+					"templateId": "6c3ee9e6-3c71-4ff9-943b-22691a9a92c7",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "« Ou » et intervalles",
+					"templateId": "55341e85-6782-4ccd-84a4-8b2d3ef10a80",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "79b39b52-dc86-4c34-b874-5795771e4a09",
+			"title": "2nde · Valeur absolue et distance · Cours",
+			"series_type": "course",
+			"notion": "Fonction valeur absolue",
+			"notion_node_id": "0049d7a3-e462-42b5-b270-b8a15fcda402",
+			"group_name": "Valeur absolue et distance",
+			"part_name": "Droite numérique, intervalles et valeur absolue",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : valeur absolue et distance",
+					"templateId": "92f57b40-46df-4a33-8b3f-8b28c22505f1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : lire une valeur absolue comme une distance",
+					"templateId": "ee7593cb-3880-49a3-937e-730d15324963",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Distance entre deux nombres",
+					"templateId": "a0018475-8694-4bfb-8823-b722394687d0",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f72d063a-1aee-4feb-a16d-e476a2f0aa8e",
+			"title": "2nde · Valeur absolue et distance · Méthodes",
+			"series_type": "methods",
+			"notion": "Fonction valeur absolue",
+			"notion_node_id": "0049d7a3-e462-42b5-b270-b8a15fcda402",
+			"group_name": "Valeur absolue et distance",
+			"part_name": "Droite numérique, intervalles et valeur absolue",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : résoudre une inéquation avec une valeur absolue par la distance",
+					"templateId": "87f8412c-f7f6-490e-ae7d-064aea58f90d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les solutions sont-elles dans l'intervalle centré, ou en dehors ?",
+					"templateId": "7af29344-2a5e-4bb2-b32f-7d99873ed1ab",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fa20e87c-4e00-4dcb-a2b0-977a723057e2",
+			"title": "2nde · Valeur absolue et distance · Applications",
+			"series_type": "applications",
+			"notion": "Fonction valeur absolue",
+			"notion_node_id": "0049d7a3-e462-42b5-b270-b8a15fcda402",
+			"group_name": "Valeur absolue et distance",
+			"part_name": "Droite numérique, intervalles et valeur absolue",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer la valeur d'une valeur absolue",
+					"templateId": "d540f96e-6656-434f-bdbd-72347a2232a9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer la valeur d'une valeur absolue",
+					"templateId": "d03e49c0-ba65-4e1b-80ef-c595bba65d10",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer avec plusieurs valeurs absolues",
+					"templateId": "896125d8-9c88-44e3-a1eb-9cf070077634",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Distance entre deux nombres",
+					"templateId": "a0018475-8694-4bfb-8823-b722394687d0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation avec une valeur absolue",
+					"templateId": "939153b6-9aa8-4a59-809e-071a7d3b8b77",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "|x − a| ⩽ r : un intervalle centré",
+					"templateId": "f4a12cab-b62e-473e-92f0-b5cdc7e82d19",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre |x − a| > r",
+					"templateId": "37b3a637-bd6e-46ae-bf85-a19175d41c9a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8baa550d-9513-4c70-8c47-7f53382e6293",
+			"title": "2nde · Droite numérique, intervalles et valeur absolue · Bilan",
+			"series_type": "review",
+			"notion": "Ensembles de nombres",
+			"notion_node_id": "0c77615b-8e29-4928-892b-670c55da2d7a",
+			"group_name": null,
+			"part_name": "Droite numérique, intervalles et valeur absolue",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : la bonne notation d'un intervalle",
+					"templateId": "6240931f-d1c2-4a8c-a810-840a772b0a7c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : lire une valeur absolue comme une distance",
+					"templateId": "ee7593cb-3880-49a3-937e-730d15324963",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre une inéquation avec une valeur absolue par la distance",
+					"templateId": "87f8412c-f7f6-490e-ae7d-064aea58f90d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les solutions sont-elles dans l'intervalle centré, ou en dehors ?",
+					"templateId": "7af29344-2a5e-4bb2-b32f-7d99873ed1ab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire l'abscisse d'un point",
+					"templateId": "a692569a-ec38-413b-a774-4991d8c88b94",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Placer un réel sur une droite graduée",
+					"templateId": "3b0a04c0-1af8-4040-9537-0aef99b31dd0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Inégalités et intervalles",
+					"templateId": "b720edd7-fe00-4ff7-a26a-f23b4dbd72ec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Représenter un intervalle sur la droite graduée",
+					"templateId": "2069ac7e-ce15-41f3-9b8d-b0ff52fdcb68",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Un réel appartient-il à un intervalle ?",
+					"templateId": "98eee50d-af83-4663-91db-e71129ff1469",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compter les entiers d'un intervalle",
+					"templateId": "c6634cf8-b7d9-42f6-b12d-a504fd32bc34",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Réunion, intersection et complémentaire d'intervalles",
+					"templateId": "8c31675a-44af-48df-bb3e-cde85a8d3f35",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "« Et » et intervalles",
+					"templateId": "6c3ee9e6-3c71-4ff9-943b-22691a9a92c7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "« Ou » et intervalles",
+					"templateId": "55341e85-6782-4ccd-84a4-8b2d3ef10a80",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer la valeur d'une valeur absolue",
+					"templateId": "d540f96e-6656-434f-bdbd-72347a2232a9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer la valeur d'une valeur absolue",
+					"templateId": "d03e49c0-ba65-4e1b-80ef-c595bba65d10",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Distance entre deux nombres",
+					"templateId": "a0018475-8694-4bfb-8823-b722394687d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation avec une valeur absolue",
+					"templateId": "939153b6-9aa8-4a59-809e-071a7d3b8b77",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "|x − a| ⩽ r : un intervalle centré",
+					"templateId": "f4a12cab-b62e-473e-92f0-b5cdc7e82d19",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre |x − a| > r",
+					"templateId": "37b3a637-bd6e-46ae-bf85-a19175d41c9a",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "436de6bd-2a77-47e7-abfe-09568c86ce63",
+			"title": "2nde · Encadrements décimaux · Cours",
+			"series_type": "course",
+			"notion": "encadrement",
+			"notion_node_id": "da9d04e7-1292-40c6-baf5-c1c3ca81becc",
+			"group_name": "Encadrements décimaux",
+			"part_name": "Encadrer, arrondir, estimer",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : encadrement décimal à 10⁻ⁿ près",
+					"templateId": "6a8b8483-74ed-420a-88ad-9fe41daf1a73",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : reconnaître l'amplitude d'un encadrement",
+					"templateId": "dc69f96c-b59f-4a6a-8495-060ecc2cf60b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f7c05784-385d-44cc-85ab-d87a355e1250",
+			"title": "2nde · Encadrements décimaux · Applications",
+			"series_type": "applications",
+			"notion": "encadrement",
+			"notion_node_id": "da9d04e7-1292-40c6-baf5-c1c3ca81becc",
+			"group_name": "Encadrements décimaux",
+			"part_name": "Encadrer, arrondir, estimer",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Encadrement décimal à 10⁻ⁿ près",
+					"templateId": "c99ae1e8-25bd-4cf4-b2ed-dbcf2b3c672d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrement d'amplitude donnée",
+					"templateId": "7d411132-aecc-4788-bb06-9c9d27012e1f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "382c791d-bdbc-45f5-9b2c-5fc3571a3daa",
+			"title": "2nde · Encadrer √2 par balayage · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "encadrement",
+			"notion_node_id": "da9d04e7-1292-40c6-baf5-c1c3ca81becc",
+			"group_name": "Encadrer √2 par balayage",
+			"part_name": "Encadrer, arrondir, estimer",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Encadrer √2 par balayage en Python",
+					"templateId": "66cd841d-ddcb-474a-a0fd-c3ab85f25774",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bac78647-3e22-45de-9645-30bd8a89e788",
+			"title": "2nde · Arrondis et ordres de grandeur · Cours",
+			"series_type": "course",
+			"notion": "arrondis et ordres de grandeur",
+			"notion_node_id": "883b5c2e-93c3-42f8-9f07-78b89d4798fe",
+			"group_name": "Arrondis et ordres de grandeur",
+			"part_name": "Encadrer, arrondir, estimer",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : chiffres significatifs et valeurs approchées",
+					"templateId": "0a92c8d4-443a-416d-800a-1a74935a93a4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les chiffres significatifs",
+					"templateId": "ddce1451-e761-4fee-9497-a244ebe1b462",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "93ebb985-dfa1-4f0f-baf4-653ada4a0747",
+			"title": "2nde · Arrondis et ordres de grandeur · Méthodes",
+			"series_type": "methods",
+			"notion": "arrondis et ordres de grandeur",
+			"notion_node_id": "883b5c2e-93c3-42f8-9f07-78b89d4798fe",
+			"group_name": "Arrondis et ordres de grandeur",
+			"part_name": "Encadrer, arrondir, estimer",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : choisir le nombre de chiffres significatifs d'un résultat",
+					"templateId": "22a0b1d5-8f66-47e1-aa3e-fa94c08628bc",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : contrôler un résultat de calculatrice",
+					"templateId": "5f2ba24a-ec18-4aa2-90bc-19c57ea5b6d3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7a072aa1-e24e-4c08-b25e-1b0bd420bd54",
+			"title": "2nde · Arrondis et ordres de grandeur · Applications",
+			"series_type": "applications",
+			"notion": "arrondis et ordres de grandeur",
+			"notion_node_id": "883b5c2e-93c3-42f8-9f07-78b89d4798fe",
+			"group_name": "Arrondis et ordres de grandeur",
+			"part_name": "Encadrer, arrondir, estimer",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Arrondir un nombre décimal",
+					"templateId": "10a51999-6d45-41fb-80db-03b70dfeecb8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Arrondir avec le bon nombre de chiffres significatifs",
+					"templateId": "22b0a9d6-2d43-4db8-a3be-599b9f9e3a37",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer entre deux puissances de 10",
+					"templateId": "9f01ca57-6330-40b6-a423-997ff357a6f3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Estimer un ordre de grandeur",
+					"templateId": "76fad8ba-c075-4dac-8c8c-4185a61af099",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Ordre de grandeur : est-ce vraisemblable ?",
+					"templateId": "ca1a1201-e819-4ad2-8237-dd61c3d1dbc2",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fb2660c6-82f4-4843-8073-9fb3dbbf04a2",
+			"title": "2nde · Arrondis et ordres de grandeur · Problèmes",
+			"series_type": "problems",
+			"notion": "arrondis et ordres de grandeur",
+			"notion_node_id": "883b5c2e-93c3-42f8-9f07-78b89d4798fe",
+			"group_name": "Arrondis et ordres de grandeur",
+			"part_name": "Encadrer, arrondir, estimer",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : longueurs en géométrie, arrondies selon la précision de la mesure",
+					"templateId": "abdbdf17-d90d-4ed6-9b62-02407936a7ab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : grandeurs physiques, arrondies selon la précision des mesures",
+					"templateId": "da2446fe-b705-4c50-84c8-4ffb31585c08",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Arrondir avec le bon nombre de chiffres significatifs",
+					"templateId": "22b0a9d6-2d43-4db8-a3be-599b9f9e3a37",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "S'assurer de la vraisemblance d'un résultat",
+					"templateId": "c1efaedb-a44e-48b7-b9a4-0705fa76adce",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ae61744c-847e-443f-b964-3cefeebb8689",
+			"title": "2nde · Encadrer, arrondir, estimer · Bilan",
+			"series_type": "review",
+			"notion": "Décimaux : numération",
+			"notion_node_id": "c1718129-d89c-4291-8015-905e41307b0d",
+			"group_name": null,
+			"part_name": "Encadrer, arrondir, estimer",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : reconnaître l'amplitude d'un encadrement",
+					"templateId": "dc69f96c-b59f-4a6a-8495-060ecc2cf60b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les chiffres significatifs",
+					"templateId": "ddce1451-e761-4fee-9497-a244ebe1b462",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir le nombre de chiffres significatifs d'un résultat",
+					"templateId": "22a0b1d5-8f66-47e1-aa3e-fa94c08628bc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : contrôler un résultat de calculatrice",
+					"templateId": "5f2ba24a-ec18-4aa2-90bc-19c57ea5b6d3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : longueurs en géométrie, arrondies selon la précision de la mesure",
+					"templateId": "abdbdf17-d90d-4ed6-9b62-02407936a7ab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : grandeurs physiques, arrondies selon la précision des mesures",
+					"templateId": "da2446fe-b705-4c50-84c8-4ffb31585c08",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrement décimal à 10⁻ⁿ près",
+					"templateId": "c99ae1e8-25bd-4cf4-b2ed-dbcf2b3c672d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrement d'amplitude donnée",
+					"templateId": "7d411132-aecc-4788-bb06-9c9d27012e1f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Arrondir un nombre décimal",
+					"templateId": "10a51999-6d45-41fb-80db-03b70dfeecb8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Arrondir avec le bon nombre de chiffres significatifs",
+					"templateId": "22b0a9d6-2d43-4db8-a3be-599b9f9e3a37",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer entre deux puissances de 10",
+					"templateId": "9f01ca57-6330-40b6-a423-997ff357a6f3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Estimer un ordre de grandeur",
+					"templateId": "76fad8ba-c075-4dac-8c8c-4185a61af099",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ordre de grandeur : est-ce vraisemblable ?",
+					"templateId": "ca1a1201-e819-4ad2-8237-dd61c3d1dbc2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "S'assurer de la vraisemblance d'un résultat",
+					"templateId": "c1efaedb-a44e-48b7-b9a4-0705fa76adce",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7db4a617-f6f9-4405-b6cc-8fd1fc977a0b",
+			"title": "2nde · Préparation · Droite graduée et comparaison",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Lire l'abscisse d'un point sur une droite graduée",
+					"templateId": "2f1302fe-9caf-42b8-823d-a33dcd9c7681",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Placer un point d'abscisse relative",
+					"templateId": "64a067cf-beb1-4479-9b08-85645937b8e6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux nombres relatifs.",
+					"templateId": "e0b6d00a-cc63-43bb-b2a0-c13d0e0fa00e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux fractions",
+					"templateId": "7abb09ef-bf3b-4e09-b013-777e3d4ad92e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ranger des nombres relatifs",
+					"templateId": "8683328e-34af-47f6-8a1e-9d53b8f4f9eb",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "20f978a8-4210-4f37-b1e6-bccdeb242a28",
+			"title": "2nde · Préparation · Racines carrées et rationnels",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Existence d'une racine carrée",
+					"templateId": "ee4e4979-12cf-46c6-b631-ac148b1df005",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carré et racine carrée",
+					"templateId": "4df558f0-37b9-4093-a3e4-fdc45a05e847",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer une racine carrée",
+					"templateId": "207d451a-7aba-4824-8bf0-8c70a33a8ad0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre rationnel",
+					"templateId": "70c52ae9-4bdf-45be-b1e5-6fbde1ede513",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3328dc8b-056e-4eda-a5bf-8ce110788b31",
+			"title": "2nde · Préparation · Inéquations",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : l'inéquation ax ⩾ b",
+					"templateId": "b9f25c01-ca26-462b-8496-be94d97aab78",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : inéquation ax ⩾ b, vrai ou faux",
+					"templateId": "d3f013a5-cec6-4e90-9e7a-0e8f3822e079",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une inéquation ax ⩾ b",
+					"templateId": "24aff7b0-dded-4530-b743-1072643bd7be",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Représenter les solutions d'une inéquation ax ⩾ b",
+					"templateId": "06601c87-7abb-4a3d-a0fc-750d61760faa",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,251 @@
+{
+	"id": "37c78d5e-347c-46ba-a70c-21d99917d75e",
+	"title": "Méthode : relation de récurrence ou formule explicite ?",
+	"description": "Choisir la forme que donne un énoncé : ce qui change d'un terme au suivant → récurrence ; la valeur au rang n → explicite.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {},
+	"options": {
+		"courseQuestion": true
+	},
+	"variations": [
+		{
+			"hint": "L'énoncé décrit-il le passage d'un mois au suivant, ou la somme au bout de $n$ mois ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Léa a ${{a}}~\\unit{€}$ dans sa tirelire. Chaque mois, elle y ajoute ${{r}}~\\unit{€}$. On note $u_n$ la somme dans la tirelire au bout de $n$ mois.\n\nQuelle écriture l'énoncé donne-t-il **directement** ?\n\n```choix\n- une relation de récurrence, qui donne $u_{n+1}$ à partir de $u_n$\n- une formule explicite, qui donne $u_n$ à partir de $n$\n- aucune : il faut d'abord calculer les premiers termes\n- une formule qui donne $n$ à partir de $u_n$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..80"
+				},
+				{
+					"name": "r",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'énoncé dit ce qui change **d'un mois au suivant** : on ajoute ${{r}}$.",
+					"Il donne donc directement $u_{n+1}=u_n+{{r}}$, avec $u_0={{a}}$ : une relation de récurrence."
+				]
+			}
+		},
+		{
+			"hint": "L'énoncé dit-il comment passer d'un terme au suivant, ou combien vaut $u_n$ pour $n$ kilomètres ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Une agence loue une voiture ${{f}}~\\unit{€}$ la journée, plus $0{,}{{k}}~\\unit{€}$ par kilomètre parcouru. On note $u_n$ le prix d'une journée de location avec $n$ kilomètres parcourus.\n\nQuelle écriture l'énoncé donne-t-il **directement** ?\n\n```choix\n- une formule explicite, qui donne $u_n$ à partir de $n$\n- une relation de récurrence, qui donne $u_{n+1}$ à partir de $u_n$\n- aucune : il faut d'abord calculer les premiers termes\n- une formule qui donne $n$ à partir de $u_n$\n```",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "30..60"
+				},
+				{
+					"name": "k",
+					"expression": "15..35"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'énoncé donne le prix pour $n$ kilomètres : $u_n={{f}}+0{,}{{k}}\\,n$.",
+					"C'est une formule explicite : $u_n$ s'obtient directement à partir de $n$."
+				]
+			}
+		},
+		{
+			"hint": "Repère, dans l'énoncé, les mots « chaque année » : que décrivent-ils ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Un lac contient ${{p}}$ poissons. Chaque année, ${{t}}\\,\\%$ des poissons meurent, puis on en introduit ${{m}}$. On note $u_n$ le nombre de poissons au bout de $n$ années.\n\nQuelle écriture l'énoncé donne-t-il **directement** ?\n\n```choix\n- une relation de récurrence, qui donne $u_{n+1}$ à partir de $u_n$\n- une formule explicite, qui donne $u_n$ à partir de $n$\n- aucune : il faut d'abord calculer les premiers termes\n- une formule qui donne $n$ à partir de $u_n$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1000|1500|2000|3000"
+				},
+				{
+					"name": "t",
+					"expression": "5..20"
+				},
+				{
+					"name": "m",
+					"expression": "100|150|200"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'énoncé décrit ce qui se passe **d'une année à la suivante** : on retire ${{t}}\\,\\%$, puis on ajoute ${{m}}$.",
+					"Il donne donc $u_{n+1}=\\left(1-\\dfrac{ {{t}} }{100}\\right)u_n+{{m}}$ : une relation de récurrence."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "50",
+				"r": "10"
+			},
+			"description": "Bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "50",
+				"r": "10"
+			},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "50",
+				"r": "10"
+			},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "50",
+				"r": "10"
+			},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"f": "40",
+				"k": "20"
+			},
+			"description": "Bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"f": "40",
+				"k": "20"
+			},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"f": "40",
+				"k": "20"
+			},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"f": "40",
+				"k": "20"
+			},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"m": "150",
+				"p": "2000",
+				"t": "10"
+			},
+			"description": "Bonne réponse",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "150",
+				"p": "2000",
+				"t": "10"
+			},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "150",
+				"p": "2000",
+				"t": "10"
+			},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"m": "150",
+				"p": "2000",
+				"t": "10"
+			},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-377"]
+	}
+}

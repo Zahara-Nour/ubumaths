@@ -1,0 +1,177 @@
+{
+	"id": "a5148699-26e3-4a21-b7b0-49839195ebf1",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-325"
+	},
+	"title": "Méthode : image ou antécédents d'un nombre par une formule",
+	"description": "Avec une formule : l'image se calcule, les antécédents se trouvent en résolvant f(x) = k",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est la fonction définie par $f(x)=2x^2-5$. Pour trouver l'**image** de $3$ par $f$, que fait-on ?\n\n```choix\n- On calcule $f(3)$.\n- On résout l'équation $f(x)=3$.\n- On résout l'équation $f(x)=0$.\n- On calcule $f(3)$, puis on résout $f(x)=f(3)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'image de $3$ est $f(3)$ : on remplace $x$ par $3$ dans la formule.",
+					"Résoudre $f(x)=3$ donnerait les antécédents de $3$."
+				]
+			},
+			"hint": "L'image de $3$ s'écrit $f(3)$."
+		},
+		{
+			"statement": "$f$ est la fonction définie par $f(x)=2x^2-5$. Pour trouver les **antécédents** de $3$ par $f$, que fait-on ?\n\n```choix\n- On résout l'équation $f(x)=3$.\n- On calcule $f(3)$.\n- On résout l'équation $f(x)=0$.\n- On résout l'équation $f(3)=x$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un antécédent de $3$ est un nombre $x$ tel que $f(x)=3$ : on résout $2x^2-5=3$.",
+					"Calculer $f(3)$ donnerait l'image de $3$."
+				]
+			},
+			"hint": "Un antécédent de $3$ est un nombre $x$ dont l'image vaut $3$."
+		},
+		{
+			"statement": "$f$ est la fonction définie par $f(x)=x^2+8$. Pour savoir si $7$ a un antécédent par $f$, que fait-on ?\n\n```choix\n- On résout l'équation $f(x)=7$ : s'il n'y a pas de solution, $7$ n'a pas d'antécédent.\n- On calcule $f(7)$.\n- On calcule $f(7)$ et on regarde si le résultat est positif.\n- Rien : tout nombre a un antécédent.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avoir un antécédent, c'est être l'image d'au moins un nombre : on cherche les $x$ tels que $f(x)=7$.",
+					"Ici $x^2+8=7$ donne $x^2=-1$, sans solution : $7$ n'a pas d'antécédent."
+				]
+			},
+			"hint": "Un antécédent de $7$ est un $x$ tel que $f(x)=7$. En existe-t-il toujours un ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "calculer f(3)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : résoudre f(x) = 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : résoudre f(x) = 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les deux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "résoudre f(x) = 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : calculer f(3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : résoudre f(x) = 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(3) = x",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "résoudre f(x) = 7",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : calculer f(7)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de f(7)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien à faire",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

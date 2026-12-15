@@ -22,6 +22,7 @@
 	import type { Snippet } from 'svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import EasyReadingToggle from '#lib/components/EasyReadingToggle.svelte';
 	import { Play } from '@lucide/svelte';
 
 	// Types
@@ -56,7 +57,11 @@
 </script>
 
 <div class="mx-auto flex max-w-2xl flex-col gap-6 py-6">
-	<BackLink href={quitHref} label="Quitter" kind="quit" class="mb-0" />
+	<div class="flex items-center gap-2">
+		<BackLink href={quitHref} label="Quitter" kind="quit" class="mb-0" />
+		<!-- L'en-tête du site est couvert : lecture facilitée ici (E103) -->
+		<EasyReadingToggle />
+	</div>
 
 	<header class="space-y-1 text-center">
 		<h2 class="text-3xl font-bold">{title}</h2>

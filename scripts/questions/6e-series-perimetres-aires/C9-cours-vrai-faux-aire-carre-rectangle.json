@@ -1,0 +1,135 @@
+{
+	"id": "b1be1a3e-c10b-4f68-86b2-2080bc6b24f0",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > rectangle",
+		"point": "6-200"
+	},
+	"title": "Cours : vrai ou faux sur l'aire du carré et du rectangle",
+	"description": "Vrai ou faux : l'aire d'un carré n'est pas 4 × c (côté tiré), une aire ne s'écrit pas en cm, doubler la longueur double l'aire",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'aire d'un carré de ${{c}}~\\unit{cm}$ de côté est ${{eval:4*c}}~\\unit{cm^2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["c!=4"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$4\\times{{c}}={{eval:4*c}}$ est le **périmètre** du carré, en $\\unit{cm}$.",
+					"Son aire est ${{c}}\\times{{c}}=\\textcolor{{{color:primary.0}}}{{{eval:c*c}}~\\unit{cm^2}}$."
+				]
+			},
+			"hint": "L'aire d'un carré : faut-il ajouter les côtés, ou multiplier le côté par lui-même ?"
+		},
+		{
+			"statement": "L'aire d'un rectangle de $6~\\unit{cm}$ sur $4~\\unit{cm}$ s'exprime en $\\unit{cm}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une aire s'exprime dans une **unité d'aire** : $6\\times4=24$, l'aire est $\\textcolor{{{color:primary.0}}}{24~\\unit{cm^2}}$.",
+					"Le $\\unit{cm}$ est une unité de longueur, celle du périmètre."
+				]
+			},
+			"hint": "Des $\\unit{cm}$ multipliés par des $\\unit{cm}$ donnent quelle unité ?"
+		},
+		{
+			"statement": "Si on double la longueur d'un rectangle sans changer sa largeur, son aire double.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\mathcal{A}=L\\times\\ell$ : avec une longueur deux fois plus grande, l'aire est $2\\times L\\times\\ell$, elle $\\textcolor{{{color:primary.0}}}{\\text{double}}$.",
+					"Par exemple, $3\\times2=6$ et $6\\times2=12$."
+				]
+			},
+			"hint": "Essaie avec un rectangle de $3$ sur $2$, puis de $6$ sur $2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

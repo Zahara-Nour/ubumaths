@@ -157,6 +157,24 @@ export function roughPolygon(
 	return rc.polygon(points, opts);
 }
 
+/**
+ * Options rough d'une zone : jamais de trait (les arcs déjà tracés font le
+ * bord), remplie de sa couleur de remplissage, sinon de sa couleur.
+ */
+export function zoneRoughOptions(opts: RoughOptions, sty: GeoStyleResolved): RoughOptions {
+	return {
+		...opts,
+		stroke: 'none',
+		fill: sty.fillColor ?? sty.color,
+		fillStyle: sty.roughFillStyle
+	};
+}
+
+/** Zone en rough : `svgPath` vient de `zoneToSVG` (arcs `A` compris). */
+export function roughZone(rc: RoughSVG, svgPath: string, opts: RoughOptions): SVGGElement {
+	return rc.path(svgPath, opts);
+}
+
 export function roughAngle(rc: RoughSVG, svg: AngleSVG, opts: RoughOptions): SVGGElement {
 	const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
 	for (const path of svg.paths) {
@@ -226,6 +244,10 @@ export function roughPolygonHTML(
 	opts: RoughOptions
 ): string {
 	return themedHTML(roughPolygon(rc, points, opts));
+}
+
+export function roughZoneHTML(rc: RoughSVG, svgPath: string, opts: RoughOptions): string {
+	return themedHTML(roughZone(rc, svgPath, opts));
 }
 
 export function roughAngleHTML(rc: RoughSVG, svg: AngleSVG, opts: RoughOptions): string {

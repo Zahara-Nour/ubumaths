@@ -27,15 +27,29 @@ import { TestData } from '../helpers/database/test-data-factory';
 
 // Faux Brevo : rien ne part, chaque appel est gardé.
 const envois = vi.hoisted(() => ({
-	exception: [] as { to: string; token: string; reasons: string[] }[],
+	// Un courriel = une adresse, un ou plusieurs enfants (D38)
+	exception: [] as {
+		to: string;
+		enfants: { prenom: string; token: string; reasons: string[] }[];
+	}[],
 	link: [] as { to: string }[],
 	echec: false
 }));
 
 vi.mock('#lib/server/email/brevo.ts', () => ({
 	sendCarnetExceptionEmail: vi.fn(
-		async (to: string, data: { token: string; reasons: string[] }) => {
-			envois.exception.push({ to, token: data.token, reasons: data.reasons });
+		async (
+			to: string,
+			enfants: { studentFirstname: string; token: string; reasons: string[] }[]
+		) => {
+			envois.exception.push({
+				to,
+				enfants: enfants.map((e) => ({
+					prenom: e.studentFirstname,
+					token: e.token,
+					reasons: e.reasons
+				}))
+			});
 			return envois.echec ? { success: false, error: 'simulé' } : { success: true };
 		}
 	),
@@ -193,7 +207,7 @@ describe('carnet de liaison — passage quotidien (base locale)', () => {
 		// d'exception part (le lien ne compte pas dans le plafond).
 		const benoit = envois.exception.filter((e) => e.to === `p-benoit@${DOMAINE}`);
 		expect(benoit).toHaveLength(1);
-		expect(benoit[0].reasons).toEqual(['inactivity']);
+		expect(benoit[0].enfants.map((e) => e.reasons)).toEqual([['inactivity']]);
 		expect(rapport.exceptions.sent).toBeGreaterThanOrEqual(1);
 
 		const lignes = await notifications(inactif);
@@ -202,11 +216,11 @@ describe('carnet de liaison — passage quotidien (base locale)', () => {
 				kind: 'exception',
 				status: 'sent',
 				reasons: ['inactivity'],
-				access_token_hash: sha256(benoit[0].token)
+				access_token_hash: sha256(benoit[0].enfants[0].token)
 			}
 		]);
 		const { data: carnet } = await brut.rpc('get_carnet_by_token', {
-			p_token: benoit[0].token
+			p_token: benoit[0].enfants[0].token
 		});
 		expect((carnet as { firstname: string }).firstname).toBe('Benoît');
 
@@ -274,5 +288,71 @@ describe('carnet de liaison — passage quotidien (base locale)', () => {
 		const partis = envois.exception.map((e) => e.to);
 		expect(partis).toContain(`p-doriane@${DOMAINE}`);
 		expect(partis).toContain(`p-eliott@${DOMAINE}`);
+	});
+
+	it('deux enfants, la même adresse : un seul courriel, une ligne et un jeton par enfant (D38)', async () => {
+		const lea = await nouvelEleve('Léa');
+		const tom = await nouvelEleve('Tom');
+		const contactLea = await parentConfirme(lea, `p-fratrie@${DOMAINE}`);
+		const contactTom = await parentConfirme(tom, `P-Fratrie@${DOMAINE}`);
+		// Un autre parent des mêmes enfants : son propre courriel
+		await parentConfirme(lea, `p-autre@${DOMAINE}`);
+
+		const rapport = await runCarnetDaily(service);
+
+		const fratrie = envois.exception.filter((e) => e.to.toLowerCase() === `p-fratrie@${DOMAINE}`);
+		expect(fratrie).toHaveLength(1);
+		expect(fratrie[0].enfants.map((e) => e.prenom).sort()).toEqual(['Léa', 'Tom']);
+		expect(envois.exception.filter((e) => e.to === `p-autre@${DOMAINE}`)).toHaveLength(1);
+		expect(rapport.exceptions.failed).toBe(0);
+
+		// Chaque enfant : sa ligne du journal, avec l'empreinte de SON jeton, qui ouvre SON carnet
+		for (const [eleve, prenom] of [
+			[lea, 'Léa'],
+			[tom, 'Tom']
+		] as const) {
+			const jeton = fratrie[0].enfants.find((e) => e.prenom === prenom)!.token;
+			const lignes = (await notifications(eleve)).filter(
+				(n) => n.access_token_hash === sha256(jeton)
+			);
+			expect(lignes).toEqual([
+				{
+					kind: 'exception',
+					status: 'sent',
+					reasons: ['inactivity'],
+					access_token_hash: sha256(jeton)
+				}
+			]);
+			const { data: carnet } = await brut.rpc('get_carnet_by_token', { p_token: jeton });
+			expect((carnet as { firstname: string }).firstname).toBe(prenom);
+		}
+
+		// Les épisodes des deux enfants sont marqués signalés
+		const { data: episodes } = await brut
+			.from('parent_exception_episodes')
+			.select('notified_at')
+			.in('contact_id', [contactLea, contactTom]);
+		expect(episodes).toHaveLength(2);
+		for (const e of episodes as { notified_at: string | null }[]) {
+			expect(e.notified_at).not.toBeNull();
+		}
+	});
+
+	it('courriel de deux enfants refusé par Brevo : les deux lignes en « failed », nouvel essai (D38, E6)', async () => {
+		const ines = await nouvelEleve('Inès');
+		const jules = await nouvelEleve('Jules');
+		await parentConfirme(ines, `p-echec-fratrie@${DOMAINE}`);
+		await parentConfirme(jules, `p-echec-fratrie@${DOMAINE}`);
+
+		envois.echec = true;
+		await runCarnetDaily(service);
+		expect(envois.exception.filter((e) => e.to === `p-echec-fratrie@${DOMAINE}`)).toHaveLength(1);
+		expect((await notifications(ines)).map((n) => n.status)).toEqual(['failed']);
+		expect((await notifications(jules)).map((n) => n.status)).toEqual(['failed']);
+
+		envois.echec = false;
+		await runCarnetDaily(service);
+		expect((await notifications(ines)).map((n) => n.status)).toEqual(['failed', 'sent']);
+		expect((await notifications(jules)).map((n) => n.status)).toEqual(['failed', 'sent']);
 	});
 });

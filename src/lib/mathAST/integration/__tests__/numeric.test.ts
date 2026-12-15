@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { simpson, adaptiveSimpson, numericIntegrate } from '../numeric';
+import { simpson, adaptiveSimpson, adaptiveGaussKronrod, numericIntegrate } from '../numeric';
 import {
 	variable,
 	number,
@@ -349,5 +349,55 @@ describe('Numeric Integration', () => {
 			// Reference value ≈ 0.746824
 			expect(result.value).toBeCloseTo(0.746824, 5);
 		});
+	});
+});
+
+// =============================================================================
+// Gauss-Kronrod adaptatif (repli de `integrateDefinite`, registre-reference)
+// =============================================================================
+
+describe('adaptiveGaussKronrod', () => {
+	it('fonction régulière : juste à 10⁻¹⁰ (sin(x²) sur [0 ; 3], ∫ sin(100x) sur [0 ; 10])', () => {
+		expect(
+			Math.abs(adaptiveGaussKronrod((x) => Math.sin(x * x), 0, 3).value - 0.773562526894)
+		).toBeLessThan(1e-10);
+		const exact = (1 - Math.cos(1000)) / 100;
+		expect(
+			Math.abs(adaptiveGaussKronrod((x) => Math.sin(100 * x), 0, 10).value - exact)
+		).toBeLessThan(1e-10);
+	});
+
+	it('singularité intégrable intérieure, f(∛2) = ∞ en flottants : valeur juste', () => {
+		const f = (x: number) => 1 / Math.sqrt(Math.abs(x ** 3 - 2));
+		expect(Math.abs(adaptiveGaussKronrod(f, 1, 2).value - 1.20540516448)).toBeLessThan(1e-7);
+	});
+
+	it('saut intérieur (partie entière) : juste', () => {
+		expect(adaptiveGaussKronrod(Math.floor, 0, 3.5).value).toBeCloseTo(4.5, 8);
+	});
+
+	it('bornes inversées : l’opposé', () => {
+		expect(adaptiveGaussKronrod((x) => x * x, 1, 0).value).toBeCloseTo(-1 / 3, 12);
+	});
+
+	it('f non définie sur tout un intervalle : NaN', () => {
+		expect(adaptiveGaussKronrod(Math.sqrt, -1, 1).value).toBeNaN();
+	});
+
+	it('a = b : 0', () => {
+		expect(adaptiveGaussKronrod(Math.exp, 2, 2).value).toBe(0);
+	});
+
+	it('singularité trop forte pour être cernée (ordre 0,8) : erreur estimée grande', () => {
+		const { error } = adaptiveGaussKronrod((x) => 1 / Math.abs(x - 1) ** 0.8, 0, 2.3);
+		expect(error).toBeGreaterThan(1e-4);
+	});
+
+	it('oscillations trop nombreuses pour 2000 morceaux : erreur estimée grande', () => {
+		expect(adaptiveGaussKronrod((x) => Math.sin(x * x), 0, 200).error).toBeGreaterThan(1e-4);
+	});
+
+	it('cas réguliers : erreur estimée petite', () => {
+		expect(adaptiveGaussKronrod((x) => Math.exp(-x * x), 0, 1).error).toBeLessThan(1e-9);
 	});
 });

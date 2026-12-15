@@ -179,6 +179,15 @@ describe('une suite', () => {
 				'def u(n):\n    u = a\n    for k in range(n):\n        u = 2*u\n    return u\n'
 		);
 	});
+
+	it('premier terme écrit comme un calcul (PR C5) : a + 1/2, le curseur part aussi', () => {
+		const atelier = atelierWith(['value', 'a', '5'], ['sequence', 'u', '2u_n']);
+		atelier.setSequence('u', { firstTerm: 'a + 1/2' });
+		expect(codeOf(atelier, 'u')).toBe(
+			'a = 5  # curseur de l’atelier\n\n' +
+				'def u(n):\n    u = a + 1/2\n    for k in range(n):\n        u = 2*u\n    return u\n'
+		);
+	});
 });
 
 describe('revue de #1697', () => {

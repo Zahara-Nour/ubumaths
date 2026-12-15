@@ -1,0 +1,64 @@
+{
+	"id": "f8d3aff1-a924-4db6-966c-4d827b6ef298",
+	"title": "Programmer la méthode de Newton avec un test d'arrêt en Python",
+	"description": "Écrire en Python la méthode de Newton arrêtée quand deux termes consécutifs sont proches, avec exp ou ln",
+	"grades": ["T_SPE"],
+	"level": 6,
+	"delay": 240,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "Il faut garder deux termes consécutifs pour mesurer leur écart : `x` et `y`.",
+			"statement": "On cherche une valeur approchée de $\\ln {{c}}$, solution de $f(x) = 0$ avec $f(x) = \\text{e}^x - {{c}}$, par la méthode de Newton : $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$ ; `fp` est la fonction dérivée $f'$.\n\nÉcris la fonction `newton(x, eps)` qui part de $x_0 =$ `x` et renvoie le premier terme $x_{n+1}$ tel que $|x_{n+1} - x_n| <$ `eps`. En Python, $|y|$ s'écrit `abs(y)`. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: newton\ndepart: |\n  from math import exp\n\n  def f(x):\n      return exp(x) - {{c}}\n\n  def fp(x):\n      return exp(x)\n\n  def newton(x, eps):\n      y = x - f(x) / fp(x)\n      while ...:\n          ...\n      return y\nsolution: |\n  from math import exp\n\n  def f(x):\n      return exp(x) - {{c}}\n\n  def fp(x):\n      return exp(x)\n\n  def newton(x, eps):\n      y = x - f(x) / fp(x)\n      while abs(y - x) >= eps:\n          x = y\n          y = x - f(x) / fp(x)\n      return y\nessais: newton(0, 0.1) ; newton(1, 0.001) ; newton(3, 0.0000001) ; newton(2, 10)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|5|10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la boucle, `x` est le terme $x_n$ et `y` le terme suivant $x_{n+1}$. Tant que `abs(y - x) >= eps`, on avance d'un rang : `x = y`, puis `y = x - f(x) / fp(x)`.",
+					"L'ordre compte : il faut d'abord ranger `y` dans `x`, puis calculer le nouveau `y`."
+				]
+			}
+		},
+		{
+			"hint": "$(\\ln x)' = \\dfrac{1}{x}$.",
+			"statement": "On cherche la solution de $f(x) = 0$ avec $f(x) = \\ln x + x - {{c}}$ sur $]0\\,;+\\infty[$, par la méthode de Newton : $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. En Python, $\\ln x$ s'écrit `log(x)`.\n\nComplète la fonction `fp`, dérivée de $f$, puis la fonction `newton(x, eps)` qui part de $x_0 =$ `x` et renvoie le premier terme $x_{n+1}$ tel que $|x_{n+1} - x_n| <$ `eps`. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: newton\ndepart: |\n  from math import log\n\n  def f(x):\n      return log(x) + x - {{c}}\n\n  def fp(x):\n      return ...\n\n  def newton(x, eps):\n      y = x - f(x) / fp(x)\n      while ...:\n          ...\n      return y\nsolution: |\n  from math import log\n\n  def f(x):\n      return log(x) + x - {{c}}\n\n  def fp(x):\n      return 1 / x + 1\n\n  def newton(x, eps):\n      y = x - f(x) / fp(x)\n      while abs(y - x) >= eps:\n          x = y\n          y = x - f(x) / fp(x)\n      return y\nessais: newton(1, 0.1) ; newton(2, 0.001) ; newton(1, 0.0000001) ; newton(4, 0.01)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|5"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $\\ln x$ est $\\dfrac{1}{x}$, celle de $x - {{c}}$ est $1$ : `return 1 / x + 1`.",
+					"Dans la boucle, `x` est le terme $x_n$ et `y` le terme suivant $x_{n+1}$. Tant que `abs(y - x) >= eps`, on avance d'un rang : `x = y`, puis `y = x - f(x) / fp(x)`.",
+					"L'ordre compte : il faut d'abord ranger `y` dans `x`, puis calculer le nouveau `y`."
+				]
+			}
+		},
+		{
+			"hint": "Que vaut `n` quand $|x_1 - x_0| <$ `eps` dès le départ ?",
+			"statement": "Méthode de Newton pour $f(x) = x + \\text{e}^x - {{c}}$ (`fp` est la dérivée) : $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$.\n\nComplète la fonction `etapes(x, eps)` : partant de $x_0 =$ `x`, elle renvoie le premier rang $n \\geqslant 1$ tel que $|x_n - x_{n-1}| <$ `eps`, c'est-à-dire le nombre de termes calculés. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: etapes\ndepart: |\n  from math import exp\n\n  def f(x):\n      return x + exp(x) - {{c}}\n\n  def fp(x):\n      return 1 + exp(x)\n\n  def etapes(x, eps):\n      y = x - f(x) / fp(x)\n      n = 1\n      while ...:\n          ...\n      return n\nsolution: |\n  from math import exp\n\n  def f(x):\n      return x + exp(x) - {{c}}\n\n  def fp(x):\n      return 1 + exp(x)\n\n  def etapes(x, eps):\n      y = x - f(x) / fp(x)\n      n = 1\n      while abs(y - x) >= eps:\n          x = y\n          y = x - f(x) / fp(x)\n          n = n + 1\n      return n\nessais: etapes(0, 0.1) ; etapes(3, 0.001) ; etapes(-2, 0.000001) ; etapes(1, 10)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|5|10"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque tour de boucle, on calcule un terme de plus (`x = y`, `y = x - f(x) / fp(x)`) et on l'ajoute au compte : `n = n + 1`.",
+					"Au départ, un terme ($x_1$, dans `y`) est déjà calculé : `n = 1`."
+				]
+			}
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-349"]
+	}
+}

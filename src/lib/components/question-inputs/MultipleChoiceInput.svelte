@@ -93,6 +93,14 @@
 		}
 	}
 
+	/**
+	 * Choix qui est un schéma en barres : la lettre au-dessus, le dessin sur toute la
+	 * largeur du bouton (E99 : à côté de la lettre, 8 cases « 88 » tombaient à 9,5 px)
+	 */
+	function isSchemaBarres(content: string): boolean {
+		return content.trimStart().startsWith('```schema-barres');
+	}
+
 	// Check if choice is selected
 	function isSelected(index: number): boolean {
 		return selectedIndexes.includes(index);
@@ -148,7 +156,8 @@
 					selected && !showValidation && 'selected',
 					correct && 'correct',
 					incorrect && 'incorrect',
-					disabled && 'disabled'
+					disabled && 'disabled',
+					isSchemaBarres(choice.content) && 'figure-dessous'
 				)}
 				role={multipleAnswers ? 'checkbox' : 'radio'}
 				aria-checked={selected}
@@ -330,6 +339,20 @@
 		/* Monnaie d'un choix (bloc ```monnaie sans taille:) : 10 cm, réduits ensemble si la colonne
 		   est trop étroite (`monnaieChoiceSize`, qui mesure la colonne en `cqw`) */
 		container-type: inline-size;
+	}
+
+	/* Schéma en barres : lettre et indicateur sur une ligne, le dessin dessous, pleine largeur */
+	.choice-button.figure-dessous {
+		flex-wrap: wrap;
+	}
+
+	.choice-button.figure-dessous .choice-content {
+		order: 1;
+		flex-basis: 100%;
+	}
+
+	.choice-button.figure-dessous .validation-icon {
+		margin-left: auto;
 	}
 
 	/* Images within choice content (rendered by MarkdownRenderer) */

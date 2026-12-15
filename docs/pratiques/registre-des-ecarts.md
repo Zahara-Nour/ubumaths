@@ -1,16 +1,20 @@
 ---
 couvre:
   - 'scripts/ecarts/**'
+  - 'scripts/lots/**'
   - 'tests/ecarts/**'
+verifie: 2026-12-08
 ---
 
 # Registre des écarts : `pnpm ecarts`
+
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 > Un **écart** est un défaut connu et pas encore corrigé : bug, code mort, commentaire faux,
 > décision qui attend. Ils vivent tous dans **un seul fichier**,
 > [docs/ecarts/registre.md](../ecarts/registre.md), une ligne par écart, chacune avec sa **preuve
 > rejouable**. Décision de David du 2026-11-24 (journal :
-> [ecarts-a-trier-progress.md](../wip/ecarts-a-trier-progress.md)).
+> [ecarts-a-trier-progress.md](../archive/wip/ecarts-a-trier-progress.md)).
 
 Ce qui n'y va pas : les vérifications à faire à l'écran
 ([verifications-manuelles.md](../wip/verifications-manuelles.md)) sont des choses à regarder, pas
@@ -43,20 +47,24 @@ l'état commence par `en attente de David`, même à preuve verte : le bilan la 
 barré ». La session qui constate le geste fait (et le vérifie) barre la ligne et retire celle de
 `verifications-manuelles.md`, dans le même commit.
 
-### Qui fait quoi (chantiers au 2026-11-26)
+### Qui fait quoi (depuis le 2026-12-04)
 
-| Chantier         | Rôle                                                                          | Effet sur le registre |
-| ---------------- | ----------------------------------------------------------------------------- | --------------------- |
-| `verifs-auto`    | remplace les vérifications à la main par des tests qui ouvrent les pages      | ajoute des écarts E   |
-| `ecarts-verifs`  | clos le 2026-11-26 : a corrigé les écarts E1 à E87 trouvés par ces tests      | a barré des E         |
-| `ecarts-a-trier` | trie et corrige tous les écarts (V, L, M, C, D, T, et E depuis E88), par lots | barre tout            |
+**Une liste, une commande** (décision de David du 2026-12-04). Le registre dit quels écarts
+existent ; [`docs/wip/ecarts-lots.md`](../wip/ecarts-lots.md) dit qui s'en occupe : chaque écart
+ouvert y est à une seule place (un lot, un chantier en cours, « Attend David », « Suspendus ou
+reportés », ou « À ranger » tant que personne ne l'a classé). Pour traiter des écarts, de tout
+type, E des vérifications à l'écran compris, David tape **`/prendre-lot`** : la session range
+d'abord les écarts neufs, puis prend le premier lot libre (skill `prendre-lot`).
 
-Depuis la clôture d'`ecarts-verifs`, un nouvel écart E (E88 et suivants) est inscrit au registre
-comme les autres et corrigé par `ecarts-a-trier` (tranché par David le 2026-11-26).
+| Qui                             | Rôle                                                                         | Effet sur le registre |
+| ------------------------------- | ---------------------------------------------------------------------------- | --------------------- |
+| `verifs-auto`, la tâche de nuit | tests qui ouvrent les pages ; un rouge confirmé devient un écart E           | ajoute des écarts E   |
+| les revues, toute session       | inscrivent ce qu'elles laissent hors de leur PR                              | ajoutent              |
+| un lot `ecarts-<lot>`           | corrige les écarts de son lot (`/prendre-lot`)                               | barre                 |
+| un chantier qui porte un écart  | le corrige dans son fil, ou le remet dans un lot s'il finit sans le corriger | barre                 |
 
-Un lot de `ecarts-a-trier` peut avoir son propre journal (`ecarts-moderation`,
-`ecarts-valeurs-fausses`…) : c'est une PR ou une suite de PR sur un même sujet, clos dès que ses
-écarts sont barrés.
+Avant le 2026-12-04, les écarts E passaient par le chantier `ecarts-a-trier` et les autres par les
+lots : ce chantier et son dossier `ecarts-tri/` sont archivés.
 
 ### Ce qu'une doc système contient
 
@@ -72,6 +80,8 @@ suivre ce renvoi :
 
 Les anciennes listes (`ecarts-a-trier.md`, sa recollecte) sont dans `docs/archive/wip/` et ne font
 plus foi.
+
+_Vérifié le 2026-12-08._
 
 ## Une ligne
 
@@ -105,6 +115,8 @@ Une ligne close est barrée et datée, jamais effacée :
 ```
 - ~~L9 · bug latent · PDF · … · à faire~~ · clos le 2026-11-25 (preuve verte)
 ```
+
+_Vérifié le 2026-12-08._
 
 ## Les trois preuves
 
@@ -150,6 +162,8 @@ disparu.
   introuvable. Une ligne n'est **jamais** fermée sur une preuve cassée ; elle sort à part dans le
   bilan, à réparer.
 
+_Vérifié le 2026-12-08._
+
 ## Commandes
 
 ```bash
@@ -159,6 +173,7 @@ pnpm ecarts rejouer V35 L9     # seulement ceux-là
 pnpm ecarts rejouer --barrer   # barre en plus les lignes à preuve verte (sauf « en attente de David »)
 pnpm ecarts rejouer --json=<f> # écrit en plus le bilan dans <f>, pour un script
 pnpm ecarts ajouter V --domaine mathAST --constat "…" --preuve "à la main" [--etat "en attente"]
+pnpm ecarts lancer [<lot>…] [--essai]   # range, réserve, ouvre une session par lot (voir plus bas)
 ```
 
 - `ajouter` donne le numéro : le suivant du plus grand jamais donné pour la lettre, lignes closes
@@ -169,6 +184,32 @@ pnpm ecarts ajouter V --domaine mathAST --constat "…" --preuve "à la main" [-
 - La ligne ajoutée va sous la dernière ligne de la liste ; le reste du fichier ne bouge pas.
 - `rejouer --barrer` et `ajouter` modifient le registre sans commiter : c'est un commit de doc,
   direct sur `main`.
+
+### `pnpm ecarts lancer` : plusieurs lots en parallèle
+
+Pour lancer plusieurs `/prendre-lot` à la fois sans que David ait rien à faire (décision du
+2026-12-05). Code : `scripts/ecarts/lancer/` ; git et tmux : `scripts/lots/effets.ts`, commun avec
+`pnpm outils lancer`.
+
+1. **Ranger d'abord.** S'il y a des écarts à ranger sur `origin/main`, la commande ouvre une
+   fenêtre tmux `ecarts-rangement` (Claude, Remote Control, `/prendre-lot --ranger`), attend que
+   `main` n'ait plus rien à ranger (lecture toutes les 20 s, 15 min au plus), puis ferme la
+   fenêtre. Au-delà de 15 min, elle ferme la fenêtre, lance quand même et prévient David
+   (`pnpm prevenir geste`) ; les écarts restants attendent le rangement suivant. L'attente ne
+   vérifie qu'une chose : chaque écart ouvert est cité dans `ecarts-lots.md` ; le choix de sa
+   place reste celui de la session.
+2. **Réserver** les lots nommés, ou les premiers lots libres jusqu'à 6 en cours, avec les règles
+   de la skill : un seul lot mathAST (tableau mathAST, ou « mathAST » dans les Notes), lot sauté
+   si ses Notes contiennent « attend », `formatdate` seulement quand aucun autre lot n'est en
+   cours ou libre (un lot libre qui « attend » le retient aussi). Un commit de `docs/wip/ecarts-lots.md` construit sur `origin/main`, poussé
+   avant tout travail ; le dépôt principal n'est jamais touché.
+3. **Ouvrir** pour chaque lot le worktree `../ubumaths-wt-ecarts-<lot>` (branche
+   `fix/ecarts-<lot>`) et une fenêtre tmux `ecarts-<lot>` (session `main`) : Claude, Remote Control,
+   `/prendre-lot <lot>`. La skill reconnaît le lot déjà réservé et le worktree créé : elle ne range
+   pas et ne réserve pas.
+
+`--essai` montre les écarts à ranger, les lots choisis et les commandes, sans rien écrire.
+
 - Le bilan a quatre parties : preuves vertes, preuves cassées, toujours ouverts, à la main.
   `rejouer` sort en 0 même avec des preuves rouges ou cassées : c'est le bilan qui le dit.
 - `--json=<fichier>` : une ligne par écart rejoué (`id`, `outcome` parmi `green`, `red`, `broken`,
@@ -182,3 +223,5 @@ pnpm ecarts ajouter V --domaine mathAST --constat "…" --preuve "à la main" [-
 
 Code : `scripts/ecarts/` (`logique.ts` décide, `index.ts` lance), tests
 `scripts/__tests__/ecarts.test.ts`.
+
+_Vérifié le 2026-12-08._

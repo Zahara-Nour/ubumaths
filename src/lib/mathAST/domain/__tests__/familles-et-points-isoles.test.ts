@@ -17,7 +17,7 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult } from '#lib/atelier/calcul.ts';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 import { divide, multiply, number, piConstant } from '#lib/mathAST/factory.ts';
 import { containsValue, excludePoints, intersect } from '../algebra';
 import { tanDomain, UNIVERSAL_SET } from '../factory';
@@ -218,9 +218,11 @@ describe('Lecteurs sur plusieurs familles ou des points isolés', () => {
 		expect(messageOf(run(input))).toBe(message);
 	});
 
-	it('.intégrer 1/((x − 1) cos x) de 0 à 1 : refus (pas de primitive connue)', () => {
+	// PR C10b-3 (Q-C10b3-3 (a)) : sans primitive connue, le repli numérique cherche
+	// — et dit la vraie raison du refus, le pôle en 1
+	it('.intégrer 1/((x − 1) cos x) de 0 à 1 : refus (diverge en 1)', () => {
 		expect(messageOf(run('.intégrer \\frac{1}{(x-1)\\cos(x)} de 0 à 1'))).toBe(
-			"Impossible d'intégrer cette expression avec les techniques disponibles"
+			"L'intégrale diverge ou n'est pas définie sur [0 ; 1] : la fonction diverge en x = 1"
 		);
 	});
 

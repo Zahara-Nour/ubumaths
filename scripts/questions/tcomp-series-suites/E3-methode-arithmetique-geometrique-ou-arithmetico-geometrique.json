@@ -1,0 +1,221 @@
+{
+	"id": "b221ea08-45e5-4f44-a8d1-5f2d9774e3cf",
+	"rangement": {
+		"noeud": "Suites > Suites arithmético-géométriques",
+		"point": "TCOMP-208"
+	},
+	"title": "Méthode : arithmétique, géométrique ou arithmético-géométrique ?",
+	"description": "Reconnaître la famille de uₙ₊₁ = a·uₙ + b (a = 1, b = 0, ou les deux) et la méthode qui va avec",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ vérifie $u_{n+1}=u_n+{{r}}$ pour tout $n$. Quelle est sa nature, et donc quelle méthode s'applique ?\n\n```choix\n- arithmétique : $u_n=u_0+{{r}}n$\n- géométrique : $u_n=u_0\\times{{r}}^n$\n- arithmético-géométrique : chercher $\\ell$ tel que $\\ell=a\\ell+b$, puis poser $v_n=u_n-\\ell$\n- aucune de ces familles\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute ${{r}}$ à chaque étape ($a=1$) : la suite est arithmétique de raison ${{r}}$."
+				]
+			},
+			"hint": "Regarde si l'on ajoute un nombre, si l'on multiplie, ou les deux."
+		},
+		{
+			"statement": "La suite $(u_n)$ vérifie $u_{n+1}={{eval:k/100;d}}u_n$ pour tout $n$. Quelle est sa nature, et donc quelle méthode s'applique ?\n\n```choix\n- géométrique : $u_n=u_0\\times{{eval:k/100;d}}^n$\n- arithmétique : $u_n=u_0+{{eval:k/100;d}}n$\n- arithmético-géométrique : chercher $\\ell$ tel que $\\ell=a\\ell+b$, puis poser $v_n=u_n-\\ell$\n- aucune de ces familles\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "105|120|80|90"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par ${{eval:k/100;d}}$ à chaque étape ($b=0$) : la suite est géométrique de raison ${{eval:k/100;d}}$."
+				]
+			},
+			"hint": "Regarde si l'on ajoute un nombre, si l'on multiplie, ou les deux."
+		},
+		{
+			"statement": "La suite $(u_n)$ vérifie $u_{n+1}={{eval:k/100;d}}u_n-{{b}}$ pour tout $n$. Quelle est sa nature, et donc quelle méthode s'applique ?\n\n```choix\n- arithmético-géométrique : chercher $\\ell$ tel que $\\ell=a\\ell+b$, puis poser $v_n=u_n-\\ell$\n- arithmétique : $u_n=u_0+{{b}}n$\n- géométrique : $u_n=u_0\\times{{eval:k/100;d}}^n$\n- aucune de ces familles\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "105|120|80|90"
+				},
+				{
+					"name": "b",
+					"expression": "10|20|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par ${{eval:k/100;d}}$ puis on retranche ${{b}}$ : la suite est arithmético-géométrique ; on passe par la solution constante."
+				]
+			},
+			"hint": "Regarde si l'on ajoute un nombre, si l'on multiplie, ou les deux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "arithmétique",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : géométrique",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arithmético-géométrique",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "géométrique",
+			"variationIndex": 1,
+			"variables": {
+				"k": "105"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : arithmétique",
+			"variationIndex": 1,
+			"variables": {
+				"k": "105"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arithmético-géométrique",
+			"variationIndex": 1,
+			"variables": {
+				"k": "105"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 1,
+			"variables": {
+				"k": "105"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "arithmético-géométrique",
+			"variationIndex": 2,
+			"variables": {
+				"k": "80",
+				"b": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : arithmétique",
+			"variationIndex": 2,
+			"variables": {
+				"k": "80",
+				"b": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : géométrique",
+			"variationIndex": 2,
+			"variables": {
+				"k": "80",
+				"b": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 2,
+			"variables": {
+				"k": "80",
+				"b": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

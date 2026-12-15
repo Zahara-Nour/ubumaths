@@ -25,6 +25,7 @@ import {
 	wipeFiches,
 	type FicheExercise
 } from './helpers/fiches';
+import { gotoSettled } from './helpers/pages';
 
 /**
  * Fiches d'exercices et leurs PDF — base LOCALE
@@ -512,9 +513,9 @@ test('#1379 — page des templates : un template créé apparaît dans « Style 
 	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Nom du template').fill('Verifs mon style renommé');
 	await page.getByRole('button', { name: 'Sauvegarder' }).click();
-	await expect(
-		page.getByText(/Sauvegard|sauvegard|mis à jour|Operation reussie/).first()
-	).toBeVisible();
+	// Le message de l'action, pas « Sauvegard… » : le bouton « Sauvegarder » le contenait déjà et
+	// la page des fiches s'ouvrait avant l'enregistrement (rouge sous Firefox, nuit du 2026-12-06)
+	await expect(page.getByText('Template mis a jour', { exact: true })).toBeVisible();
 	const renamed = await open();
 	expect(renamed).toContain('Verifs mon style renommé');
 	expect(renamed).not.toContain('Verifs mon style');
@@ -757,8 +758,11 @@ test('#1445 #1446 #1457 — « Imprimer une copie par élève » : toutes les co
 	};
 
 	await login(page, TEACHER.email, TEACHER.password);
-	// Depuis l'aperçu de l'affectation : le bouton mène à la page des copies
-	await page.goto(
+	// Depuis l'aperçu de l'affectation : le bouton mène à la page des copies. Page posée
+	// avant le clic : sous WebKit, un clic pendant l'hydratation lançait la navigation
+	// puis l'abandonnait, l'aperçu restait (nuit du 2026-12-07)
+	await gotoSettled(
+		page,
 		`/dashboard/teacher/contenu/worksheets/${wCopies}/assignments/${assignment}/preview`
 	);
 	await page.getByRole('link', { name: 'Imprimer une copie par élève' }).click();
@@ -1123,6 +1127,11 @@ test('#1441 #1443 — dupliquer une fiche : la copie garde traductions, « indis
 		.getByTitle('Dupliquer')
 		.click();
 	await expect(page.getByText('Feuille dupliquee')).toBeVisible();
+	// La liste se recharge après l'annonce (refreshAll) : la quitter avant fait échouer
+	// `page.goto` plus bas sous WebKit (nuit du 2026-12-08)
+	await expect(
+		page.getByRole('row', { name: /Verifs source à dupliquer \(copie\)/ })
+	).toBeVisible();
 
 	const copies = await sql<{ id: string; translations: unknown }>(
 		`select id, translations from worksheets where created_by = $1 and title like 'Verifs source à dupliquer%' and id <> $2`,
@@ -1258,6 +1267,11 @@ test('#1352 — corrigé de classe d’une affectation individualisée : choix d
 	// Chaque élève a sa copie : la liste des élèves s'ouvre (MySelect), le corrigé part de la copie choisie
 	await expect(page.getByRole('dialog', { name: 'Corrigé de classe' })).toBeVisible();
 	await expect(page.getByRole('combobox', { name: /Choisir un élève|Élève/ })).toBeVisible();
+	// Le clic sur « PDF » a pu produire un premier fichier (la fiche, pas le corrigé) : sous Firefox
+	// il arrive après la capture et serait pris pour le corrigé ; on repart d'une capture vide
+	await page.evaluate(() => {
+		(window as unknown as { __pdf?: number[] }).__pdf = undefined;
+	});
 	await page.getByRole('button', { name: 'Produire le corrigé' }).click();
 	const pdf = await collectOpenedPdf(page, 'corrige-de-classe.pdf');
 	pdfToPng(pdf, 'corrige-de-classe');

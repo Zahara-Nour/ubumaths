@@ -1,0 +1,230 @@
+{
+	"id": "526af634-88af-4625-a915-2756dbf8e1d4",
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "2-490"
+	},
+	"title": "Méthode : proportion, partie ou tout, quel calcul",
+	"description": "Choisir le calcul : partie ÷ tout, p × N, n ÷ p, proportion de proportion = produit (pièges : tout ÷ partie, p × n, ajouter les pourcentages)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un club, on connaît le nombre d'adhérents et le nombre d'adhérents de moins de $18$ ans. Pour obtenir la proportion d'adhérents de moins de $18$ ans, quel calcul fait-on ?\n\n```choix\n- (nombre de moins de $18$ ans) $\\div$ (nombre d'adhérents)\n- (nombre d'adhérents) $\\div$ (nombre de moins de $18$ ans)\n- (nombre d'adhérents) $-$ (nombre de moins de $18$ ans)\n- (nombre d'adhérents) $\\times$ (nombre de moins de $18$ ans)\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La proportion est « partie sur tout » : $p=\\dfrac{n}{N}$, toujours entre $0$ et $1$."
+				]
+			},
+			"hint": "Que connaît-on : la partie, le tout, la proportion ? Lequel des trois cherche-t-on ?"
+		},
+		{
+			"statement": "Un lycée compte $N$ élèves, dont une proportion $p$ sont internes. Pour obtenir le nombre d'internes, quel calcul fait-on ?\n\n```choix\n- $p\\times N$\n- $\\dfrac{N}{p}$\n- $\\dfrac{p}{N}$\n- $N-p$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La partie vaut la proportion du tout : $\\textcolor{{{color:primary.0}}}{n=p\\times N}$."
+				]
+			},
+			"hint": "Que connaît-on : la partie, le tout, la proportion ? Lequel des trois cherche-t-on ?"
+		},
+		{
+			"statement": "Dans un lycée, une proportion $p$ des élèves sont internes, et on connaît le nombre $n$ d'internes. Pour obtenir le nombre total d'élèves, quel calcul fait-on ?\n\n```choix\n- $\\dfrac{n}{p}$\n- $p\\times n$\n- $\\dfrac{p}{n}$\n- $n+p$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $n=p\\times N$, on tire $\\textcolor{{{color:primary.0}}}{N=\\dfrac{n}{p}}$. Par exemple $60$ élèves pour $30\\,\\%$ : $N=\\dfrac{60}{0{,}3}=200$."
+				]
+			},
+			"hint": "Que connaît-on : la partie, le tout, la proportion ? Lequel des trois cherche-t-on ?"
+		},
+		{
+			"statement": "Dans un lycée, $40\\,\\%$ des élèves sont internes, et $25\\,\\%$ des internes sont en seconde. Pour obtenir la proportion des élèves du lycée qui sont des internes de seconde, quel calcul fait-on ?\n\n```choix\n- $0{,}4\\times0{,}25$\n- $40\\,\\%+25\\,\\%$\n- $40\\,\\%-25\\,\\%$\n- $\\dfrac{0{,}25}{0{,}4}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les internes de seconde sont $25\\,\\%$ **des internes**, qui sont eux-mêmes $40\\,\\%$ des élèves : on prend une proportion d'une proportion, on multiplie.",
+					"$0{,}4\\times0{,}25=\\textcolor{{{color:primary.0}}}{0{,}1}$, soit $10\\,\\%$ des élèves."
+				]
+			},
+			"hint": "Que connaît-on : la partie, le tout, la proportion ? Lequel des trois cherche-t-on ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "partie ÷ tout",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : tout ÷ partie",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "p × N",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : N ÷ p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : p ÷ N",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : N − p",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "n ÷ p",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : p × n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : p ÷ n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : n + p",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

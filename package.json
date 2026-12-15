@@ -1,7 +1,7 @@
 {
 	"name": "chiphre",
 	"private": true,
-	"version": "0.127.0",
+	"version": "0.152.0",
 	"type": "module",
 	"imports": {
 		"#lib/*": "./src/lib/*",
@@ -95,6 +95,9 @@
 		"migration:horodatage": "bash scripts/garde-migrations-horodatage.sh --prochain",
 		"check:ubumark": "tsx scripts/check-ubumark.ts",
 		"fiche:verifier": "bash scripts/fiches/verifier-fiche.sh",
+		"evaluation:verifier": "tsx scripts/evaluations/verifier.ts",
+		"evaluation:creer": "tsx scripts/evaluations/creer.ts",
+		"evaluation:traduire": "tsx scripts/evaluations/traduire.ts",
 		"db:migrate": "supabase db push",
 		"db:start": "bash scripts/with-db-lock.sh bash scripts/pile-de-dev.sh start",
 		"db:stop": "bash scripts/with-db-lock.sh bash scripts/pile-de-dev.sh stop",
@@ -122,6 +125,7 @@
 		"docs:check-links": "tsx scripts/check-doc-links.ts",
 		"docs:check-refs": "tsx scripts/check-doc-refs.ts",
 		"docs:check-a-jour": "tsx scripts/check-doc-a-jour.ts",
+		"docs:a-reverifier": "tsx scripts/docs-a-reverifier.ts",
 		"garde:donnees": "tsx scripts/garde-donnees-sensibles.ts",
 		"openapi:generate": "npx tsx scripts/generate-openapi.ts",
 		"migrate:sanitize": "tsx scripts/sanitize-existing-notifications.ts",
@@ -129,7 +133,8 @@
 		"lien": "tsx scripts/lien/index.ts",
 		"prevenir": "tsx scripts/prevenir/index.ts",
 		"retours": "tsx scripts/retours/index.ts",
-		"voir": "tsx scripts/voir/index.ts"
+		"voir": "tsx scripts/voir/index.ts",
+		"doc:captures": "tsx scripts/doc-captures/index.ts"
 	},
 	"devDependencies": {
 		"@asteasolutions/zod-to-openapi": "^8.5.0",
@@ -156,7 +161,6 @@
 		"@types/pg": "^8.23.1",
 		"@types/proper-lockfile": "^4.1.4",
 		"@types/ws": "^8.18.2",
-		"@types/xml2js": "^0.4.14",
 		"@typescript/native-preview": "7.0.0-dev.20260707.2",
 		"@vitest/browser-playwright": "^4.1.12",
 		"bits-ui": "^2.20.6",
@@ -196,8 +200,7 @@
 		"typescript-eslint": "^8.72.1",
 		"vite": "^8.3.6",
 		"vitest": "^4.1.12",
-		"vitest-browser-svelte": "^3.1.0",
-		"xml2js": "^0.6.2"
+		"vitest-browser-svelte": "^3.1.0"
 	},
 	"dependencies": {
 		"@codemirror/autocomplete": "^6.20.4",

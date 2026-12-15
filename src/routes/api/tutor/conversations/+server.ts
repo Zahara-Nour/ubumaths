@@ -112,7 +112,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// celle que l'élève a sous les yeux, pas la dernière.
 	const { data: assignment, error: assignmentError } = await locals.supabase
 		.from('worksheet_assignments')
-		.select('worksheet_id')
+		.select('worksheet_id, worksheet_version_id')
 		.eq('id', assignmentId)
 		.maybeSingle();
 	if (assignmentError) {
@@ -124,7 +124,8 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	const { data: lines, error: exerciseError } = await locals.supabase
 		.from('worksheet_exercises')
 		.select(`exercise:exercises (id), ${WORKSHEET_LINE_VERSION}`)
-		.eq('worksheet_id', assignment.worksheet_id)
+		// La version de la fiche que désigne l'affectation (ADR 0050)
+		.eq('worksheet_version_id', assignment.worksheet_version_id)
 		.eq('exercise_id', exerciseId)
 		.order('position')
 		.limit(1);

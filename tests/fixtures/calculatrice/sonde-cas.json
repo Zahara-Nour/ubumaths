@@ -1,0 +1,75 @@
+[
+	[
+		["2+3", "2+3"],
+		["2/3+1/4", "\\frac{2}{3}+\\frac{1}{4}"],
+		["sqrt(8)", "\\sqrt{8}"],
+		["1,5*4", "1{,}5\\times4"],
+		["x^2+2x+1", "x^2+2x+1"],
+		["x/x", "\\frac{x}{x}"],
+		["1/0", "\\frac{1}{0}"],
+		["sqrt(-1)", "\\sqrt{-1}"],
+		["ln(0)", "\\ln(0)"],
+		["cos(pi/3)", "\\cos(\\frac{\\pi}{3})"]
+	],
+	[
+		["ln x", "\\ln x"],
+		["sin x", "\\sin x"],
+		["2 = 2", "2=2"],
+		["x = 3", "x=3"],
+		["e(x) = x+1", "e(x)=x+1"]
+	],
+	[
+		["f(x) = x^2 - 3x", "f(x)=x^2-3x"],
+		["f(2)", "f(2)"],
+		["f(2) = -2", "f(2)=-2"],
+		["f(a)", "f(a)"],
+		["f'(x) = 3x", "f'(x)=3x"],
+		["g(t) = 2t+1", "g(t)=2t+1"],
+		["g(3)", "g(3)"]
+	],
+	[
+		["a = 2", "a=2"],
+		["a + 1", "a+1"],
+		["b = 2a", "b=2a"],
+		["b", "b"],
+		["a := 3", "a:=3"],
+		["c(x) = k x", "c(x)=kx"],
+		["c(2)", "c(2)"]
+	],
+	[
+		["f(x) = x^2 sur [0;5]", "f(x)=x^2\\text{ sur }[0;5]"],
+		["f(7)", "f(7)"],
+		["h(x) = x pour x < 0 ; x^2 pour x >= 0", "h(x)=x\\text{ pour }x<0;x^2\\text{ pour }x\\ge0"],
+		["h(-2)", "h(-2)"]
+	],
+	[
+		["u(n) = 2n+1", "u(n)=2n+1"],
+		["u(3)", "u(3)"],
+		["v(n+1) = 2v(n)", "v(n+1)=2v(n)"],
+		["u_3", "u_3"]
+	],
+	[
+		["A = (0;0)", "A=(0;0)"],
+		["(1 ; 2)", "(1;2)"],
+		["A(1 ; 2)", "A(1;2)"],
+		["milieu(A, B)", "\\text{milieu}(A,B)"],
+		["L = 1 ; 2 ; 3", "L=1;2;3"],
+		["mediane(L)", "\\text{mediane}(L)"]
+	],
+	[
+		["3 km", "3\\text{ km}"],
+		["3 km en m", "3\\text{ km en m}"],
+		["2 h 30 min", "2\\text{ h }30\\text{ min}"],
+		["d = 5 km", "d=5\\text{ km}"],
+		["cos(60°)", "\\cos(60\\degree)"]
+	],
+	[
+		[".dériver x^3", "\\text{dériver }x^3"],
+		[".résoudre x^2 = 4", "\\text{résoudre }x^2=4"],
+		[".limite 1/x en 0+", "\\text{limite }\\frac{1}{x}\\text{ en }0^+"],
+		[".simplifier ln(e^2)", "\\text{simplifier }\\ln(e^2)"],
+		[".factoriser x^2-1", "\\text{factoriser }x^2-1"],
+		[".résoudre 2+2", "\\text{résoudre }2+2"],
+		[".dériver", "\\text{dériver}"]
+	]
+]

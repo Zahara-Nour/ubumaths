@@ -41,8 +41,8 @@ const PLACEMENTS: Placement[] = [
 ];
 
 const SECTIONS = [
-	{ id: 'sB', title: 'B', instructions: null, position: 2 },
-	{ id: 'sA', title: 'A', instructions: null, position: 1 }
+	{ id: 'sB', line_id: 'sB', title: 'B', instructions: null, position: 2 },
+	{ id: 'sA', line_id: 'sA', title: 'A', instructions: null, position: 1 }
 ];
 
 function exerciseContent(id: string) {
@@ -72,6 +72,7 @@ function worksheet(
 		// Ordre de la base volontairement mélangé : le calcul ne s'y fie pas
 		worksheet_exercises: [...placements].reverse().map((p) => ({
 			id: `we-${p.id}`,
+			line_id: `we-${p.id}`,
 			exercise_id: `ex-${p.id}`,
 			position: p.position,
 			points: null,
@@ -221,7 +222,12 @@ describe('mélange : limites', () => {
 	});
 
 	it('copyExerciseOrder : `null` sans mélange, sinon les lignes reçues, réordonnées', () => {
-		const rows = PLACEMENTS.map((p) => ({ id: p.id, position: p.position, section_id: p.section }));
+		const rows = PLACEMENTS.map((p) => ({
+			id: p.id,
+			line_id: p.id,
+			position: p.position,
+			section_id: p.section
+		}));
 		expect(copyExerciseOrder(rows, SECTIONS, assignmentCopyScope(ASSIGNMENT), {})).toBeNull();
 		const ordered = copyExerciseOrder(rows, SECTIONS, assignmentCopyScope(ASSIGNMENT), SHUFFLE);
 		expect(ordered?.map((r) => r.id)).toEqual(

@@ -12,7 +12,8 @@
 import { describe, expect, it } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcSession } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 
 function session(setup: readonly string[] = []): CalcSession {
 	const s: CalcSession = { atelier: new Atelier(), engine: new WebReplEngine() };

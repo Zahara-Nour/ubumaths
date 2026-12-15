@@ -21,7 +21,7 @@ import {
 
 function row(id = 'we-1', variationIndex: number | null = null): WorksheetExerciseCopyRow {
 	return {
-		id,
+		line_id: id,
 		variation_index: variationIndex,
 		exercise: {
 			id: 'ex-1',
@@ -173,11 +173,12 @@ function worksheetOf(rows: WorksheetExerciseCopyRow[]): WorksheetForCopy {
 		id: 'fiche-1',
 		config: {},
 		sections: [
-			{ id: 's2', title: 'B', instructions: null, position: 2 },
-			{ id: 's1', title: 'A', instructions: 'Lire', position: 1 }
+			{ id: 's2', line_id: 's2', title: 'B', instructions: null, position: 2 },
+			{ id: 's1', line_id: 's1', title: 'A', instructions: 'Lire', position: 1 }
 		],
 		worksheet_exercises: rows.map((r, i) => ({
-			id: r.id,
+			id: r.line_id,
+			line_id: r.line_id,
 			exercise_id: r.exercise.id,
 			position: rows.length - i,
 			points: i + 1,

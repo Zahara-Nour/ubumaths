@@ -1,0 +1,124 @@
+{
+	"id": "f1d532d5-d40f-4a59-8b74-57097035db53",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > fonction linéaire",
+		"point": "3-043"
+	},
+	"title": "Méthode : antécédent par une fonction linéaire",
+	"description": "Choisir le calcul d'un antécédent par f(x) = ax sans le faire : diviser par a (pièges : multiplier, c'est l'image ; soustraire ; « impossible »)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=5x$. On cherche le nombre qui a pour image $30$. Que faut-il calculer ?\n\n```choix\n- $30\\div 5$\n- $30\\times 5$\n- $30-5$\n- On ne peut pas le savoir\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que $5x=30$.",
+					"On divise $30$ par $5$. Calculer $30\\times 5$ donnerait l'**image** de $30$."
+				]
+			},
+			"hint": "Le nombre cherché $x$ vérifie $a\\times x=k$ : quelle opération défait la multiplication par $a$ ?"
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=-3x$. On cherche l'antécédent de $12$. Que faut-il calculer ?\n\n```choix\n- $12\\div(-3)$\n- $12\\times(-3)$\n- $12-(-3)$\n- On ne peut pas le savoir\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $x$ tel que $-3x=12$.",
+					"On divise $12$ par $-3$. Calculer $12\\times(-3)$ donnerait l'**image** de $12$."
+				]
+			},
+			"hint": "Le nombre cherché $x$ vérifie $a\\times x=k$ : quelle opération défait la multiplication par $a$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "30 ÷ 5",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 30 × 5",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 30 − 5",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "12 ÷ (−3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 12 × (−3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 12 − (−3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -323,6 +323,7 @@
 							size={displaySize}
 							{showCorrectionOnWrong}
 							maxAttempts={0}
+							showCalculator
 						/>
 					</Card.Content>
 				</Card.Root>

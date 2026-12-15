@@ -1,0 +1,242 @@
+{
+	"id": "11cadd9d-1b9c-4c0e-8cdd-e68c2be8d391",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > calcul de longueurs",
+		"point": "3-060"
+	},
+	"title": "Problème : mesurer la largeur d'une rivière avec Thalès",
+	"description": "Largeur d'une rivière, configuration en papillon ; v1 : ON à calculer d'abord (erreurs : rapport renversé, CN au lieu de ON, division oubliée)",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour mesurer la largeur $OB$ d'une rivière, Malo repère un arbre $B$ sur l'autre rive, plante un piquet $O$ en face sur sa rive, puis un piquet $C$ et un piquet $N$ sur sa rive, de part et d'autre de $O$. Il recule ensuite jusqu'au point $M$, aligné avec $B$ et $O$, d'où il voit le piquet $N$ dans une direction parallèle à $(BC)$ : les droites $(MN)$ et $(BC)$ sont parallèles. Il mesure $OC={{oc}}$ m, $ON={{on}}$ m et $OM={{om}}$ m. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Rivière entre deux rives horizontales ; O, C, N sur la rive du bas ; B sur l'autre rive, en face de O ; M derrière O ; segments [BM], [CN], [BC], [MN].\n---\nR1 = point(0.2, 3, visible=faux)\nR2 = point(9.8, 3, visible=faux)\nR3 = point(0.2, 5.6, visible=faux)\nR4 = point(9.8, 5.6, visible=faux)\nsegment(R1, R2)\nsegment(R3, R4)\ntexte(1.2, 4.3, \"rivière\")\nO = point(4, 3, etiquette=\"bas-droite\")\nB = point(4, 5.6, etiquette=\"haut\")\nM = point(4, 1.2, etiquette=\"bas\")\nC = point(9, 3, etiquette=\"bas\")\nN = point(0.54, 3, etiquette=\"haut\")\nsegment(B, M)\nsegment(B, C)\nsegment(M, N)\n```\n\nQuelle est la largeur $OB$ de la rivière ?\n\n$OB=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "oc",
+					"expression": "20..40"
+				},
+				{
+					"name": "on",
+					"expression": "4..10"
+				},
+				{
+					"name": "om",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [
+				"on/oc <= 0.5",
+				"round(10*(om*oc/on)) == 10*(om*oc/on)",
+				"round(100*(om*oc/on)) != round(100*(om*on/oc))",
+				"round(100*(om*oc/on)) != round(100*(om+oc-on))",
+				"round(100*(om*oc/on)) != round(100*(om*oc))",
+				"round(100*(om*on/oc)) != round(100*(om+oc-on))",
+				"round(100*(om*on/oc)) != round(100*(om*oc))",
+				"round(100*(om+oc-on)) != round(100*(om*oc))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:om*oc/on;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(om*on/oc))/100;d}}",
+							"message": "Tu as renversé le rapport : OB est un côté du grand triangle OBC, il est plus long que OM.",
+							"label": "Rapport renversé"
+						},
+						{
+							"answer": "{{eval:round(100*(om+oc-on))/100;d}}",
+							"message": "Dans une configuration de Thalès, les longueurs sont proportionnelles : on les multiplie par un même rapport, on n'ajoute pas la même différence.",
+							"label": "Même différence ajoutée"
+						},
+						{
+							"answer": "{{eval:round(100*(om*oc))/100;d}}",
+							"message": "Tu as oublié de diviser par ON.",
+							"label": "Division oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites $(BM)$ et $(CN)$ sont sécantes en $O$ et $(MN)$ est parallèle à $(BC)$. D'après le théorème de Thalès : $\\dfrac{OM}{OB}=\\dfrac{ON}{OC}$.",
+					"$\\dfrac{ {{om}} }{OB}=\\dfrac{ {{on}} }{ {{oc}} }$, donc $OB=\\dfrac{ {{om}}\\times{{oc}} }{ {{on}} }=\\textcolor{{{color:primary.0}}}{ {{eval:om*oc/on;d}} }$ m."
+				]
+			},
+			"hint": "C'est un papillon : cherche les deux triangles opposés par le sommet $O$."
+		},
+		{
+			"statement": "Pour mesurer la largeur $OB$ d'une rivière, Malo repère un arbre $B$ sur l'autre rive, plante un piquet $O$ en face sur sa rive, puis un piquet $C$ et un piquet $N$ sur sa rive, de part et d'autre de $O$. Il recule ensuite jusqu'au point $M$, aligné avec $B$ et $O$, d'où il voit le piquet $N$ dans une direction parallèle à $(BC)$ : les droites $(MN)$ et $(BC)$ sont parallèles. Il mesure $OC={{oc}}$ m, $OM={{om}}$ m, et la distance entre les deux piquets : $CN={{cn}}$ m. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Rivière entre deux rives horizontales ; O, C, N sur la rive du bas ; B sur l'autre rive, en face de O ; M derrière O ; segments [BM], [CN], [BC], [MN].\n---\nR1 = point(0.2, 3, visible=faux)\nR2 = point(9.8, 3, visible=faux)\nR3 = point(0.2, 5.6, visible=faux)\nR4 = point(9.8, 5.6, visible=faux)\nsegment(R1, R2)\nsegment(R3, R4)\ntexte(1.2, 4.3, \"rivière\")\nO = point(4, 3, etiquette=\"bas-droite\")\nB = point(4, 5.6, etiquette=\"haut\")\nM = point(4, 1.2, etiquette=\"bas\")\nC = point(9, 3, etiquette=\"bas\")\nN = point(0.54, 3, etiquette=\"haut\")\nsegment(B, M)\nsegment(B, C)\nsegment(M, N)\n```\n\nQuelle est la largeur $OB$ de la rivière ?\n\n$OB=?~\\unit{m}$",
+			"variables": [
+				{
+					"name": "oc",
+					"expression": "20..40"
+				},
+				{
+					"name": "cn",
+					"expression": "24..50"
+				},
+				{
+					"name": "om",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [
+				"cn > oc",
+				"(cn-oc)/oc <= 0.5",
+				"round(10*(om*oc/(cn-oc))) == 10*(om*oc/(cn-oc))",
+				"round(100*(om*oc/(cn-oc))) != round(100*(om*oc/cn))",
+				"round(100*(om*oc/(cn-oc))) != round(100*(om*(cn-oc)/oc))",
+				"round(100*(om*oc/(cn-oc))) != round(100*(om*oc))",
+				"round(100*(om*oc/cn)) != round(100*(om*(cn-oc)/oc))",
+				"round(100*(om*oc/cn)) != round(100*(om*oc))",
+				"round(100*(om*(cn-oc)/oc)) != round(100*(om*oc))"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:om*oc/(cn-oc);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(om*oc/cn))/100;d}}",
+							"message": "ON n'est pas donnée : les piquets C et N sont de part et d'autre de O, donc ON = CN − OC.",
+							"label": "CN au lieu de ON"
+						},
+						{
+							"answer": "{{eval:round(100*(om*(cn-oc)/oc))/100;d}}",
+							"message": "Tu as renversé le rapport : OB est un côté du grand triangle OBC, il est plus long que OM.",
+							"label": "Rapport renversé"
+						},
+						{
+							"answer": "{{eval:round(100*(om*oc))/100;d}}",
+							"message": "Tu as oublié de diviser par ON.",
+							"label": "Division oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$O$ est entre $C$ et $N$ : $ON=CN-OC={{cn}}-{{oc}}={{eval:cn-oc}}$ m.",
+					"Les droites $(BM)$ et $(CN)$ sont sécantes en $O$ et $(MN)$ est parallèle à $(BC)$. D'après le théorème de Thalès : $\\dfrac{OM}{OB}=\\dfrac{ON}{OC}$.",
+					"$OB=\\dfrac{ {{om}}\\times{{oc}} }{ {{eval:cn-oc}} }=\\textcolor{{{color:primary.0}}}{ {{eval:om*oc/(cn-oc);d}} }$ m."
+				]
+			},
+			"hint": "Commence par calculer $ON$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : OC = 30, ON = 6, OM = 4",
+			"variationIndex": 0,
+			"variables": {
+				"oc": "30",
+				"on": "6",
+				"om": "4"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rapport renversé",
+			"variationIndex": 0,
+			"variables": {
+				"oc": "30",
+				"on": "6",
+				"om": "4"
+			},
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le rapport : OB est un côté du grand triangle OBC, il est plus long que OM."
+			}
+		},
+		{
+			"description": "Erreur : même différence ajoutée",
+			"variationIndex": 0,
+			"variables": {
+				"oc": "30",
+				"on": "6",
+				"om": "4"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une configuration de Thalès, les longueurs sont proportionnelles : on les multiplie par un même rapport, on n'ajoute pas la même différence."
+			}
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"oc": "30",
+				"on": "6",
+				"om": "4"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par ON."
+			}
+		},
+		{
+			"description": "v1 : OC = 30, CN = 36, OM = 4",
+			"variationIndex": 1,
+			"variables": {
+				"oc": "30",
+				"cn": "36",
+				"om": "4"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : CN au lieu de ON",
+			"variationIndex": 1,
+			"variables": {
+				"oc": "30",
+				"cn": "36",
+				"om": "4"
+			},
+			"answers": ["3{,}33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "ON n'est pas donnée : les piquets C et N sont de part et d'autre de O, donc ON = CN − OC."
+			}
+		},
+		{
+			"description": "Erreur : rapport renversé",
+			"variationIndex": 1,
+			"variables": {
+				"oc": "30",
+				"cn": "36",
+				"om": "4"
+			},
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le rapport : OB est un côté du grand triangle OBC, il est plus long que OM."
+			}
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"oc": "30",
+				"cn": "36",
+				"om": "4"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par ON."
+			}
+		}
+	]
+}

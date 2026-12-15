@@ -10,7 +10,7 @@
 _Chantier clos le 2026-12-01 (lot publié, pas de fiche d'automatismes : choix de David)._
 
 - **État** : clos ; journal archivé. Le correctif `cross-spawn` (après le 2026-12-02 04:00) a son propre journal :
-  [cross-spawn-audit-progress.md](../../../wip/cross-spawn-audit-progress.md).
+  [cross-spawn-audit-progress.md](../cross-spawn-audit/cross-spawn-audit-progress.md).
 
 ## 1. Cadrage
 

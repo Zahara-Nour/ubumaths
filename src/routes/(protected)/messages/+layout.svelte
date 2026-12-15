@@ -4,18 +4,21 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Inbox, Send, PencilLine, Archive, Trash2, Menu } from '@lucide/svelte';
 	import MobileNavDrawer, { type NavItem } from '#lib/components/navigation/MobileNavDrawer.svelte';
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 
 	const { children }: { children: Snippet } = $props();
 
 	// Mobile menu state
 	let mobileMenuOpen = $state(false);
 
-	// Note: Unread count updates are handled by activityStore (manual refresh only, no polling)
-	// See dashboard layout for initial load. Updates occur after user actions only.
+	// Le tableau de bord charge le compteur (activityStore), mais la messagerie n'est pas sous
+	// /dashboard : en y arrivant directement (lien, rechargement), il resterait à 0 (V215).
+	onMount(() => {
+		privateMessages.loadUnreadCount();
+	});
 
-	// Navigation items for MobileNavDrawer
-	const mobileNavItems: NavItem[] = [
+	// Navigation items for MobileNavDrawer ($derived : la pastille suit le compteur)
+	const mobileNavItems: NavItem[] = $derived([
 		{
 			href: '/messages/inbox',
 			label: 'Boîte de réception',
@@ -26,7 +29,7 @@
 		{ href: '/messages/drafts', label: 'Brouillons', icon: PencilLine },
 		{ href: '/messages/compose', label: 'Nouveau message', icon: PencilLine },
 		{ href: '/messages/archived', label: 'Archivés', icon: Archive }
-	];
+	]);
 
 	// Desktop navigation items (original structure)
 	const navItems = [

@@ -1,0 +1,177 @@
+{
+	"id": "8135e1b0-3715-4ab4-830a-78805db36624",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Méthode : suite géométrique ou fonction exponentielle ?",
+	"description": "Choix : mesure à chaque année entière (suite géométrique) ou à tout instant (C e^(kt)).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le nombre d'abonnés d'un site est relevé le $1^{\\text{er}}$ janvier de chaque année ; il augmente de $4~\\%$ par an. Pour modéliser ce nombre, on utilise :\n\n```choix\n- une suite géométrique $(u_n)$\n- une fonction $t\\mapsto C\\,\\mathrm{e}^{kt}$\n- une suite arithmétique $(u_n)$\n- une fonction affine $t\\mapsto at+b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La quantité est relevée une fois par an et multipliée à chaque fois par $1{,}04$ : c'est une suite géométrique de raison $1{,}04$."
+				]
+			},
+			"hint": "La quantité est-elle relevée à des instants entiers, ou à tout instant ?"
+		},
+		{
+			"statement": "La masse d'une substance radioactive diminue à tout instant, et sa vitesse de diminution est proportionnelle à la masse restante. Pour modéliser la masse à l'instant $t$, on utilise :\n\n```choix\n- une fonction $t\\mapsto C\\,\\mathrm{e}^{kt}$\n- une suite géométrique $(u_n)$\n- une suite arithmétique $(u_n)$\n- une fonction affine $t\\mapsto at+b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La masse évolue à tout instant $t$, et sa dérivée est proportionnelle à elle-même : on la modélise par $t\\mapsto C\\,\\mathrm{e}^{kt}$, avec $k<0$."
+				]
+			},
+			"hint": "La quantité est-elle relevée à des instants entiers, ou à tout instant ?"
+		},
+		{
+			"statement": "Une population de bactéries double toutes les heures ; on la compte au bout de $1$, $2$, $3$… heures. Pour modéliser l'effectif au bout de $n$ heures, on utilise :\n\n```choix\n- une suite géométrique $(u_n)$\n- une fonction $t\\mapsto C\\,\\mathrm{e}^{kt}$\n- une suite arithmétique $(u_n)$\n- une fonction affine $t\\mapsto at+b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'effectif est compté à des instants entiers et multiplié par $2$ à chaque heure : c'est une suite géométrique de raison $2$."
+				]
+			},
+			"hint": "La quantité est-elle relevée à des instants entiers, ou à tout instant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

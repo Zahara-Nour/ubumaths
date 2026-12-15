@@ -1,0 +1,251 @@
+{
+	"id": "1101af87-7b97-4ff3-b35f-cd3ea360dedd",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "2-495"
+	},
+	"title": "Problème : une grandeur qui dépend du temps, lue sur sa courbe",
+	"description": "Hauteur d'eau, population de bactéries, masse de glace en fonction du temps : lire une image, un instant, une durée sur la courbe",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On remplit un bassin, puis on le vide. La courbe ci-dessous donne la hauteur d'eau $h(t)$, en cm, $t$ heures après le début du remplissage.\n\n```courbe\nx: -1 ; 11\ny: -1 ; 14\ngrille: 1 ; 1\naxes: x = Temps (h) ; y = Hauteur (cm)\nf(x) = x*(10-x)/2 sur [0 ; 10]   bleu\ntaille: grande\ndescription: Courbe en cloche : la hauteur part de 0, monte jusqu'à 12,5 cm à t = 5 h, puis redescend à 0 à t = 10 h.\n```\n\n1. Quelle est la hauteur d'eau au bout de ${{if:m==0|4|{{if:m==1|2|{{if:m==2|8|6}}}}}}$ heures ?\n\n$h({{if:m==0|4|{{if:m==1|2|{{if:m==2|8|6}}}}}})=?$ cm\n\n2. À quel instant la hauteur atteint-elle ${{if:m==0|8|{{if:m==1|12|{{if:m==2|12|8}}}}}}$ cm pour la première fois ?\n\n$t=?$ h\n\n3. Pendant combien de temps la hauteur est-elle supérieure ou égale à ${{if:m==0|8|{{if:m==1|12|{{if:m==2|12|8}}}}}}$ cm ?\n\n$?$ h",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|12|{{if:m==1|8|{{if:m==2|8|12}}}}}}"
+				},
+				{
+					"expectedAnswer": "{{if:m==0|2|{{if:m==1|4|{{if:m==2|4|2}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|8|{{if:m==1|6|{{if:m==2|6|8}}}}}}",
+							"message": "C'est la deuxième fois : la grandeur atteint cette valeur une première fois plus tôt.",
+							"label": "Deuxième instant"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:m==0|6|{{if:m==1|2|{{if:m==2|2|6}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|8|{{if:m==1|6|{{if:m==2|6|8}}}}}}",
+							"message": "C'est un instant, pas une durée : la durée est l'écart entre deux instants.",
+							"label": "Un instant"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $t={{if:m==0|4|{{if:m==1|2|{{if:m==2|8|6}}}}}}$ sur l'axe du temps et on lit l'ordonnée du point de la courbe : $h=\\textcolor{{{color:primary.0}}}{{{if:m==0|12|{{if:m==1|8|{{if:m==2|8|12}}}}}}}$ cm.",
+					"La droite $y={{if:m==0|8|{{if:m==1|12|{{if:m==2|12|8}}}}}}$ coupe la courbe en $t={{if:m==0|2|{{if:m==1|4|{{if:m==2|4|2}}}}}}$ et $t={{if:m==0|8|{{if:m==1|6|{{if:m==2|6|8}}}}}}$ : la première fois, c'est à $t=\\textcolor{{{color:primary.0}}}{{{if:m==0|2|{{if:m==1|4|{{if:m==2|4|2}}}}}}}$ h.",
+					"La courbe est sur ou au-dessus de cette droite entre ces deux instants : ${{if:m==0|8|{{if:m==1|6|{{if:m==2|6|8}}}}}}-{{if:m==0|2|{{if:m==1|4|{{if:m==2|4|2}}}}}}=\\textcolor{{{color:primary.0}}}{{{if:m==0|6|{{if:m==1|2|{{if:m==2|2|6}}}}}}}$ h."
+				]
+			},
+			"hint": "Le temps est en abscisse, la hauteur en ordonnée. Pour la question 3, trace la droite horizontale de la hauteur donnée."
+		},
+		{
+			"statement": "Dans un laboratoire, on observe une population de bactéries. La courbe ci-dessous donne le nombre $N(t)$ de bactéries, en milliers, $t$ heures après le début de l'observation, qui dure $6$ heures.\n\n```courbe\nx: -1 ; 7\ny: -1 ; 21\ngrille: 1 ; 2\naxes: x = Temps (h) ; y = Bactéries (milliers)\nf(x) = 0.5*x^2+2 sur [0 ; 6]   bleu\ntaille: grande\ndescription: Courbe croissante : 2 milliers à t = 0, 4 à t = 2, 10 à t = 4, 20 à t = 6.\n```\n\n1. Combien y a-t-il de bactéries, en milliers, au bout de ${{if:m==0|4|{{if:m==1|2|6}}}}$ heures ?\n\n$N({{if:m==0|4|{{if:m==1|2|6}}}})=?$\n\n2. À quel instant la population atteint-elle ${{if:m==0|4|{{if:m==1|10|10}}}}$ milliers ?\n\n$t=?$ h\n\n3. Pendant combien de temps, jusqu'à la fin de l'observation, la population est-elle supérieure ou égale à ${{if:m==0|4|{{if:m==1|10|10}}}}$ milliers ?\n\n$?$ h",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|10|{{if:m==1|4|20}}}}"
+				},
+				{
+					"expectedAnswer": "{{if:m==0|2|{{if:m==1|4|4}}}}"
+				},
+				{
+					"expectedAnswer": "{{if:m==0|4|{{if:m==1|2|2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|2|{{if:m==1|4|4}}}}",
+							"message": "C'est un instant, pas une durée : la durée est l'écart entre deux instants.",
+							"label": "Un instant"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la courbe d'abscisse ${{if:m==0|4|{{if:m==1|2|6}}}}$ a pour ordonnée $\\textcolor{{{color:primary.0}}}{{{if:m==0|10|{{if:m==1|4|20}}}}}$.",
+					"La droite $y={{if:m==0|4|{{if:m==1|10|10}}}}$ coupe la courbe en $t=\\textcolor{{{color:primary.0}}}{{{if:m==0|2|{{if:m==1|4|4}}}}}$ h.",
+					"La population est au moins de {{if:m==0|4|{{if:m==1|10|10}}}} milliers de $t={{if:m==0|2|{{if:m==1|4|4}}}}$ à $t=6$ : $6-{{if:m==0|2|{{if:m==1|4|4}}}}=\\textcolor{{{color:primary.0}}}{{{if:m==0|4|{{if:m==1|2|2}}}}}$ h."
+				]
+			},
+			"hint": "Le temps est en abscisse. La population ne fait qu'augmenter : une fois la valeur atteinte, elle reste au-dessus."
+		},
+		{
+			"statement": "Un bloc de glace fond. La courbe ci-dessous donne sa masse $M(t)$, en kg, $t$ heures après sa sortie du congélateur.\n\n```courbe\nx: -1 ; 7\ny: -1 ; 19\ngrille: 1 ; 2\naxes: x = Temps (h) ; y = Masse (kg)\nf(x) = (6-x)^2/2 sur [0 ; 6]   bleu\ntaille: grande\ndescription: Courbe décroissante : 18 kg à t = 0, 8 kg à t = 2, 2 kg à t = 4, 0 kg à t = 6.\n```\n\n1. Quelle est la masse du bloc au bout de ${{if:m==0|2|{{if:m==1|4|0}}}}$ heures ?\n\n$M({{if:m==0|2|{{if:m==1|4|0}}}})=?$ kg\n\n2. À quel instant la masse vaut-elle ${{if:m==0|2|{{if:m==1|8|8}}}}$ kg ?\n\n$t=?$ h\n\n3. Pendant combien de temps la masse est-elle supérieure ou égale à ${{if:m==0|2|{{if:m==1|8|8}}}}$ kg ?\n\n$?$ h",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|8|{{if:m==1|2|18}}}}"
+				},
+				{
+					"expectedAnswer": "{{if:m==0|4|{{if:m==1|2|2}}}}"
+				},
+				{
+					"expectedAnswer": "{{if:m==0|4|{{if:m==1|2|2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|2|{{if:m==1|4|4}}}}",
+							"message": "C'est la durée pendant laquelle la grandeur est en dessous de la valeur, pas au-dessus.",
+							"label": "Au-dessous"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point de la courbe d'abscisse ${{if:m==0|2|{{if:m==1|4|0}}}}$ a pour ordonnée $\\textcolor{{{color:primary.0}}}{{{if:m==0|8|{{if:m==1|2|18}}}}}$ kg.",
+					"La droite $y={{if:m==0|2|{{if:m==1|8|8}}}}$ coupe la courbe en $t=\\textcolor{{{color:primary.0}}}{{{if:m==0|4|{{if:m==1|2|2}}}}}$ h.",
+					"La masse ne fait que diminuer : elle est au moins de {{if:m==0|2|{{if:m==1|8|8}}}} kg de $t=0$ à $t={{if:m==0|4|{{if:m==1|2|2}}}}$, pendant $\\textcolor{{{color:primary.0}}}{{{if:m==0|4|{{if:m==1|2|2}}}}}$ h."
+				]
+			},
+			"hint": "La masse ne fait que diminuer : jusqu'à quand reste-t-elle au-dessus de la valeur donnée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bassin : t0 = 4, k = 8",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["12", "2", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième instant",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["12", "8", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la deuxième fois : la grandeur atteint cette valeur une première fois plus tôt."
+			}
+		},
+		{
+			"description": "Erreur : un instant au lieu d'une durée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["12", "2", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un instant, pas une durée : la durée est l'écart entre deux instants."
+			}
+		},
+		{
+			"description": "Bassin : t0 = 2, k = 12",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["8", "4", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bactéries : t0 = 4, k = 4",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["10", "2", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un instant au lieu d'une durée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["10", "2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un instant, pas une durée : la durée est l'écart entre deux instants."
+			}
+		},
+		{
+			"description": "Bactéries : t0 = 6, k = 10",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["20", "4", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Glace : t0 = 2, k = 2",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["8", "4", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : durée au-dessous",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["8", "4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la durée pendant laquelle la grandeur est en dessous de la valeur, pas au-dessus."
+			}
+		},
+		{
+			"description": "Glace : t0 = 0, k = 8",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["18", "2", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

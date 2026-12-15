@@ -22,10 +22,11 @@
  * @module atelier/domain-steps
  */
 
+import { intersect } from '#lib/mathAST/domain/algebra.ts';
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { Domain, IntervalSet } from '#lib/mathAST/domain/types.ts';
-import { computeDomain } from '#lib/mathAST/domain/compute.ts';
+import { computeDomain, normalizeExcludedPoints } from '#lib/mathAST/domain/compute.ts';
 import { formatDomainInterval } from '#lib/mathAST/domain/format.ts';
 import { compile } from '#lib/mathAST/eval/compile.ts';
 import { findNodes } from '#lib/mathAST/transforms.ts';
@@ -113,6 +114,23 @@ export function domainLine(
 		steps: explained.steps,
 		...(explained.summary !== undefined && { summary: explained.summary })
 	};
+}
+
+/**
+ * La ligne `.domaine` d'une expression qui cite des fonctions à ensemble choisi
+ * (`f(x+1)`, f sur [0 ; +∞[ — Q-C6-2, David, 2026-12-02) : le domaine croisé avec
+ * `within`, l'ensemble que le registre a lu pour ces fonctions. Les étapes ne
+ * sont montrées que si elles concluent cet ensemble.
+ */
+export function domainLineWithin(
+	expression: MathNode,
+	variable: string,
+	within: Domain
+): DomainLine | null {
+	const domain = computedDomain(expression, variable);
+	return domain === null
+		? null
+		: domainLine(expression, variable, normalizeExcludedPoints(intersect(domain, within)));
 }
 
 // =============================================================================

@@ -36,6 +36,12 @@
 export interface NumberableExercise {
 	section_id?: string | null;
 	position: number;
+	/**
+	 * Numéro affiché d'une déclinaison (« 3 », « 3+ », ADR 0050 point 10), calculé en base
+	 * (`server/worksheets/track-labels.ts`) ; absent : le rang continu. Jamais posé sur une copie
+	 * mélangée (Q18).
+	 */
+	display_label?: string | null;
 }
 
 /** Un exercice qu'on peut en plus DÉSIGNER, pour `[[exos:fiche#3]]`. */
@@ -52,8 +58,13 @@ export interface NumberableSection {
 /** Un exercice et le numéro sous lequel l'élève le connaît. */
 export interface NumberedExercise<E> {
 	exercise: E;
-	/** Ordinal continu, 1-based, tel qu'affiché sur la fiche et dans le PDF. */
+	/** Rang continu, 1-based, dans la copie. */
 	number: number;
+	/**
+	 * Numéro affiché sur la fiche et dans le PDF : celui de la déclinaison (« 3+ », trous) s'il
+	 * est posé, sinon le rang.
+	 */
+	label: string;
 }
 
 /**
@@ -108,7 +119,10 @@ export function groupExercisesForDisplay<E extends NumberableExercise, S extends
 		const ordered = options.preserveExerciseOrder ? [...list] : [...list].sort(byPosition);
 		groups.push({
 			section,
-			exercises: ordered.map((exercise) => ({ exercise, number: ++counter }))
+			exercises: ordered.map((exercise) => {
+				const number = ++counter;
+				return { exercise, number, label: exercise.display_label ?? String(number) };
+			})
 		});
 	};
 

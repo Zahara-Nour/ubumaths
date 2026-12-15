@@ -1,0 +1,276 @@
+{
+	"id": "f7aa89d4-5796-4782-a1df-853104293678",
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TCOMP-297"
+	},
+	"title": "Méthode : quel calcul pour cette probabilité binomiale ?",
+	"description": "Choisir le calcul sans le faire : formule (n petit), calculatrice (P(X = k), P(X ⩽ k)), 1 − P(X ⩽ k − 1), 1 − P(X = 0)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi $\\mathcal{B}(4\\,;0{,}3)$. Sans faire le calcul, quelle démarche est la plus adaptée pour calculer $P(X=2)$ ?\n\n```choix\n- la formule $\\dbinom{n}{k}p^k(1-p)^{n-k}$, calculée à la main\n- la calculatrice : probabilité cumulée $P(X\\leqslant k)$\n- l'événement contraire : $1-P(X\\leqslant k-1)$\n- l'événement contraire : $1-P(X=0)=1-(1-p)^n$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n=4$ est petit : $P(X=2)=\\dbinom{4}{2}\\times0{,}3^2\\times0{,}7^2$ se calcule à la main."
+				]
+			},
+			"hint": "Regarde la taille de n et la forme de l'événement : « = », « ⩽ », « ⩾ », « au moins un »."
+		},
+		{
+			"statement": "$X$ suit la loi $\\mathcal{B}(50\\,;0{,}3)$. Sans faire le calcul, quelle démarche est la plus adaptée pour calculer $P(X=17)$ ?\n\n```choix\n- la calculatrice : probabilité $P(X=k)$ de la loi binomiale\n- la calculatrice : probabilité cumulée $P(X\\leqslant k)$\n- l'événement contraire : $1-P(X\\leqslant k-1)$\n- l'événement contraire : $1-P(X=0)=1-(1-p)^n$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$\\dbinom{50}{17}$ est énorme : la calculatrice donne directement $P(X=17)$."]
+			},
+			"hint": "Regarde la taille de n et la forme de l'événement : « = », « ⩽ », « ⩾ », « au moins un »."
+		},
+		{
+			"statement": "$X$ suit la loi $\\mathcal{B}(50\\,;0{,}3)$. Sans faire le calcul, quelle démarche est la plus adaptée pour calculer $P(X\\leqslant 12)$ ?\n\n```choix\n- la calculatrice : probabilité cumulée $P(X\\leqslant k)$\n- la formule $\\dbinom{n}{k}p^k(1-p)^{n-k}$, calculée à la main\n- l'événement contraire : $1-P(X\\leqslant k-1)$\n- l'événement contraire : $1-P(X=0)=1-(1-p)^n$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X\\leqslant 12)$ additionne treize probabilités : la calculatrice donne la probabilité cumulée d'un coup."
+				]
+			},
+			"hint": "Regarde la taille de n et la forme de l'événement : « = », « ⩽ », « ⩾ », « au moins un »."
+		},
+		{
+			"statement": "$X$ suit la loi $\\mathcal{B}(50\\,;0{,}3)$. Sans faire le calcul, quelle démarche est la plus adaptée pour calculer $P(X\\geqslant 20)$ ?\n\n```choix\n- l'événement contraire : $1-P(X\\leqslant k-1)$\n- la calculatrice : probabilité cumulée $P(X\\leqslant k)$\n- la formule $\\dbinom{n}{k}p^k(1-p)^{n-k}$, calculée à la main\n- l'événement contraire : $1-P(X=0)=1-(1-p)^n$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X\\geqslant 20)=1-P(X\\leqslant 19)$ : attention, c'est $19$ et non $20$ qu'il faut retirer."
+				]
+			},
+			"hint": "Regarde la taille de n et la forme de l'événement : « = », « ⩽ », « ⩾ », « au moins un »."
+		},
+		{
+			"statement": "$X$ suit la loi $\\mathcal{B}(10\\,;0{,}1)$. Sans faire le calcul, quelle démarche est la plus adaptée pour calculer la probabilité d'obtenir **au moins un** succès ?\n\n```choix\n- l'événement contraire : $1-P(X=0)=1-(1-p)^n$\n- la formule $\\dbinom{n}{k}p^k(1-p)^{n-k}$, calculée à la main\n- la calculatrice : probabilité $P(X=k)$ de la loi binomiale\n- la calculatrice : probabilité cumulée $P(X\\leqslant k)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Au moins un » a pour contraire « aucun » : $P(X\\geqslant1)=1-P(X=0)=1-0{,}9^{10}$."
+				]
+			},
+			"hint": "Regarde la taille de n et la forme de l'événement : « = », « ⩽ », « ⩾ », « au moins un »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "formule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cumulée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contraire k − 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contraire 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "calculatrice",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cumulée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contraire k − 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contraire 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "cumulée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : formule",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contraire k − 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contraire 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "contraire k − 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cumulée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : formule",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contraire 0",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "contraire 0",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : formule",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : calculatrice",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cumulée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

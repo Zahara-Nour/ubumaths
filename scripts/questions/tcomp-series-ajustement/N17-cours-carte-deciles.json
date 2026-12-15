@@ -1,0 +1,45 @@
+{
+	"id": "01ec82c7-381b-4108-b77d-6dd48d181f18",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > déciles et rapport interdécile",
+		"point": "TCOMP-202"
+	},
+	"title": "Cours : les déciles D₁ et D₉ (carte)",
+	"description": "Carte de cours : D₁ (au moins 10 % des valeurs inférieures ou égales), D₉ (90 %), rang n/10 arrondi au-dessus, lecture sur les fréquences cumulées",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que sont le premier décile $D_1$ et le neuvième décile $D_9$ d'une série ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **premier décile** $D_1$ est la plus petite valeur de la série telle qu'au moins $10\\,\\%$ des valeurs lui soient inférieures ou égales. Le **neuvième décile** $D_9$ : de même avec $90\\,\\%$.",
+					"Série rangée dans l'ordre croissant, de $n$ valeurs : $D_1$ est la valeur de rang $\\dfrac{n}{10}$ (arrondi à l'entier égal ou juste au-dessus) ; $D_9$, celle de rang $\\dfrac{9n}{10}$ (de même).",
+					"Même idée que les quartiles $Q_1$ ($25\\,\\%$) et $Q_3$ ($75\\,\\%$). Sur un polygone des fréquences cumulées croissantes, $D_1$ et $D_9$ se lisent en face de $0{,}1$ et de $0{,}9$."
+				]
+			},
+			"hint": "Pense aux quartiles, avec $10\\,\\%$ et $90\\,\\%$."
+		},
+		{
+			"statement": "Comment trouver $D_1$ dans une série rangée de $n$ valeurs ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **premier décile** $D_1$ est la plus petite valeur de la série telle qu'au moins $10\\,\\%$ des valeurs lui soient inférieures ou égales. Le **neuvième décile** $D_9$ : de même avec $90\\,\\%$.",
+					"Série rangée dans l'ordre croissant, de $n$ valeurs : $D_1$ est la valeur de rang $\\dfrac{n}{10}$ (arrondi à l'entier égal ou juste au-dessus) ; $D_9$, celle de rang $\\dfrac{9n}{10}$ (de même).",
+					"Même idée que les quartiles $Q_1$ ($25\\,\\%$) et $Q_3$ ($75\\,\\%$). Sur un polygone des fréquences cumulées croissantes, $D_1$ et $D_9$ se lisent en face de $0{,}1$ et de $0{,}9$."
+				]
+			},
+			"hint": "Calcule $\\dfrac{n}{10}$."
+		}
+	],
+	"testSpecs": []
+}

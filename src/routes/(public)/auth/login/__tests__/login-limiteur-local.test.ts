@@ -22,7 +22,8 @@ vi.mock('#lib/server/rateLimiter.ts', () => ({
 		allowed: false,
 		message: 'Trop de tentatives.'
 	})),
-	checkOAuthRateLimitByIP: vi.fn(async () => ({ allowed: true }))
+	checkOAuthRateLimitByIP: vi.fn(async () => ({ allowed: true })),
+	clearLoginRateLimitByEmail: vi.fn(async () => undefined)
 }));
 
 const { actions } = await import('../+page.server');
@@ -58,7 +59,13 @@ describe('/auth/login — limiteur levé sur le serveur de dev local', () => {
 			expect(checkLoginRateLimitByIP).not.toHaveBeenCalled();
 			expect(checkLoginRateLimitByEmail).not.toHaveBeenCalled();
 			expect(signInWithPassword).toHaveBeenCalled();
-			expect(res).toMatchObject({ status: 400, data: { error: 'Identifiants invalides.' } });
+			expect(res).toMatchObject({
+				status: 400,
+				data: {
+					error:
+						"Identifiants invalides. Tu viens de t'inscrire ? Clique d'abord le lien reçu par mail."
+				}
+			});
 		}
 	);
 

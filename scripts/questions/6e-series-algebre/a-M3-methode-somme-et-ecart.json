@@ -1,0 +1,173 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > nombre inconnu",
+		"point": "6-142"
+	},
+	"title": "Méthode : une somme et un écart, par quoi commencer ?",
+	"description": "Choix de la démarche : somme et écart de deux quantités → retirer l’écart, puis partager en deux (« de plus » et « de moins » ; pièges : T ÷ 2, ajouter l’écart, retirer seulement)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Hugo et Nina ont ${{T}}$ cartes à eux deux. Nina en a ${{d}}$ de plus que Hugo. Pour trouver le nombre de cartes de Hugo, par quoi faut-il commencer ?\n\n```choix\n- Retirer ${{d}}$ du total, puis partager en deux\n- Diviser ${{T}}$ par $2$\n- Ajouter ${{d}}$ au total, puis partager en deux\n- Retirer ${{d}}$ du total, et s'arrêter là\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "10..60"
+				},
+				{
+					"name": "d",
+					"expression": "3..25"
+				},
+				{
+					"name": "T",
+					"expression": "eval:2*h+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans l'écart de ${{d}}$, il reste **deux barres égales** : $\\textcolor{{{color:primary.0}}}{({{T}} - {{d}}) \\div 2}$ cartes pour Hugo.\n\n```schema-barres\nHugo : ? (3)\nNina : ? (3) ; {{d}} (1,5)\ntotal : {{T}} cartes\n```\n\n",
+					"Diviser ${{T}}$ par $2$ fait comme si les deux quantités étaient égales : l'écart est partagé à tort. Ajouter l'écart donne deux fois la plus grande quantité, pas la plus petite. Retirer l'écart sans partager donne **deux** parts égales, pas une."
+				]
+			},
+			"hint": "Sur le schéma, que reste-t-il si tu enlèves le morceau qui dépasse ?"
+		},
+		{
+			"statement": "Hugo et Nina ont ${{T}}$ cartes à eux deux. Nina en a ${{d}}$ de moins que Hugo. Pour trouver le nombre de cartes de Nina, par quoi faut-il commencer ?\n\n```choix\n- Retirer ${{d}}$ du total, puis partager en deux\n- Diviser ${{T}}$ par $2$\n- Ajouter ${{d}}$ au total, puis partager en deux\n- Retirer ${{d}}$ du total, et s'arrêter là\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "10..60"
+				},
+				{
+					"name": "d",
+					"expression": "3..25"
+				},
+				{
+					"name": "T",
+					"expression": "eval:2*h+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Hugo a ${{d}}$ cartes de plus que Nina. Sans cet écart, il reste **deux barres égales** : $\\textcolor{{{color:primary.0}}}{({{T}} - {{d}}) \\div 2}$ cartes pour Nina.\n\n```schema-barres\nHugo : ? (3) ; {{d}} (1,5)\nNina : ? (3)\ntotal : {{T}} cartes\n```\n\n",
+					"Diviser ${{T}}$ par $2$ fait comme si les deux quantités étaient égales : l'écart est partagé à tort. Ajouter l'écart donne deux fois la plus grande quantité, pas la plus petite. Retirer l'écart sans partager donne **deux** parts égales, pas une."
+				]
+			},
+			"hint": "Qui a le plus de cartes ? Sur le schéma, que reste-t-il si tu enlèves le morceau qui dépasse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "retirer l’écart puis ÷ 2",
+			"variationIndex": 0,
+			"variables": {
+				"h": "30",
+				"d": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : T ÷ 2",
+			"variationIndex": 0,
+			"variables": {
+				"h": "30",
+				"d": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter l’écart",
+			"variationIndex": 0,
+			"variables": {
+				"h": "30",
+				"d": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : retirer seulement",
+			"variationIndex": 0,
+			"variables": {
+				"h": "30",
+				"d": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "retirer l’écart puis ÷ 2",
+			"variationIndex": 1,
+			"variables": {
+				"h": "30",
+				"d": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : T ÷ 2",
+			"variationIndex": 1,
+			"variables": {
+				"h": "30",
+				"d": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter l’écart",
+			"variationIndex": 1,
+			"variables": {
+				"h": "30",
+				"d": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : retirer seulement",
+			"variationIndex": 1,
+			"variables": {
+				"h": "30",
+				"d": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

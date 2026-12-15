@@ -10,7 +10,7 @@
  *    quand le domaine de f le permet (Q18, S3), cherché sur le numérateur BRUT
  *    — réduit d'abord, `2x(x−1)² − 2x²(x−1)` perdait son facteur (x − 1) :
  *    `(2x − x²)/x⁴ → (2 − x)/x³`, `(1 − x)eˣ/(eˣ)² → (1 − x)/eˣ`,
- *    `x²/(x−1)² → −2x/(x−1)³`. Puis numérateur réduit (politique `auto`),
+ *    `x²/(x−1)² → −2x/(x−1)³`. Puis numérateur réduit (politique `cleanest`),
  *    dénominateur gardé, et le quotient entier simplifié s'il raccourcit
  *    (fraction de polynômes `(x² + 2x + 1)/(x + 1)² → 1`, nombres
  *    `−2/(4x²) → −1/(2x²)`), le signe de la barre celui de `tidy`. Le dénominateur de
@@ -23,7 +23,7 @@
  *    une somme divisée par un nombre se distribue d'abord (David, 2026-11-03) :
  *    `((1/3)x²eˣ)′` et `(x²eˣ/3)′` donnent `(x²/3 + 2x/3)eˣ`, comme
  *    `(0,5x²eˣ)′ = (0,5x² + x)eˣ` ; sans exponentielle commune, la barre reste.
- * 3. **Sinon** : la politique `auto`, qui ne factorise jamais (`5(x+1)⁴` reste,
+ * 3. **Sinon** : la politique `cleanest`, qui ne factorise jamais (`5(x+1)⁴` reste,
  *    `x²(x + 1)` donne `3x² + 2x`).
  *
  * L'ordre est celui de `tidy` (canonique, sans − en tête pour deux termes ou
@@ -54,7 +54,7 @@ import {
 	isSuperscript
 } from '../guards';
 import { hashMathNode } from '../normal/hash';
-import { generatePedagogicalSimplifySteps } from '../pedagogical-simplify/pipeline';
+import { rewrite } from '../pedagogical-simplify/pipeline';
 import { differentiate } from '../differentiation';
 import { generatePedagogicalDifferentiationSteps } from './pipeline';
 import { tidy } from '../tidy';
@@ -63,7 +63,7 @@ import { nonZeroBases } from '../tidy/sign';
 import { nodeCount, tidyTerms } from '../tidy/terms';
 import { findNodes, mapNode } from '../transforms';
 
-/** Le budget de la politique `auto` : au-delà, la dérivée rangée reste. */
+/** Le budget de la politique `cleanest` : au-delà, la dérivée rangée reste. */
 const AUTO_TIMEOUT_MS = 1000;
 
 /** Un facteur d'un terme : sa base et son exposant entier (`x⁴` : x, 4). */
@@ -166,7 +166,7 @@ function finalForm(written: MathNode, f: MathNode, options: TidyOptions): MathNo
  * Les sommes que la dérivée brute porte sans parenthèse écrite, ouvertes :
  * `1 − (eˣ + xeˣ)` → `1 − eˣ − xeˣ`. La forme finale RÉDUIT, alors que `tidy`
  * garde une parenthèse sous-entendue comme écrite (Q40, lot 5f-1) : sans cette
- * ouverture, `auto` gardait `−(eˣ + xeˣ)` au lieu de `−(x + 1)eˣ` (revue de
+ * ouverture, `cleanest` gardait `−(eˣ + xeˣ)` au lieu de `−(x + 1)eˣ` (revue de
  * 5f-1). Une parenthèse écrite (`delimiter`) reste fermée.
  */
 function withImpliedSumsOpened(node: MathNode): MathNode {
@@ -185,7 +185,7 @@ function isSum(node: MathNode): boolean {
  * `c·(u/v)′` → `(c·u′v − c·uv′)/v²` : le coefficient numérique entre dans
  * CHAQUE terme du numérateur, comme si f était écrite `cu/v`. `2x/(x²−9)` tapé
  * se lit `2·(x/(x²−9))` : sa dérivée brute `2·(…)/(x²−9)²` n'était pas un
- * quotient, et `auto` gardait `2(−x² − 9)` (distribuer n'est pas plus court),
+ * quotient, et `cleanest` gardait `2(−x² − 9)` (distribuer n'est pas plus court),
  * là où la forme écrite donne `−(2x² + 18)/(x² − 9)²` (rat-18, lot 5a).
  */
 function withCoefficientInNumerator(node: MathNode): MathNode {
@@ -209,7 +209,7 @@ function withCoefficientInNumerator(node: MathNode): MathNode {
  * `−(u/v)′` → `(−u′)/v` : le − entre au numérateur, distribué sur chacun de
  * ses termes, qui est alors réduit comme celui d'un quotient. `−x²/(x+2)` se
  * lit `−(x²/(x+2))` : sa dérivée brute `−(2x(x+2) − x²)/(x+2)²` n'était pas un
- * quotient, et `auto` gardait `(x² − 2x(x+2))/(x+2)²` (revue du lot 5b).
+ * quotient, et `cleanest` gardait `(x² − 2x(x+2))/(x+2)²` (revue du lot 5b).
  * ⚠️ Distribué ICI : `tidy` garde `−(a − b)`, parenthèse sous-entendue
  * comprise (Q40, lot 5f-1).
  */
@@ -231,7 +231,7 @@ function isNumericCoefficient(node: MathNode): boolean {
 }
 
 /**
- * Le quotient entier passé par `auto`, s'il raccourcit : une fraction de
+ * Le quotient entier passé par `cleanest`, s'il raccourcit : une fraction de
  * polynômes (`(x² + 2x + 1)/(x + 1)² → 1`, ses facteurs communs sont ceux du
  * dénominateur de f, donc non nuls sur son domaine) ou des nombres
  * (`−2/(4x²) → −1/(2x²)`).
@@ -257,24 +257,24 @@ function lengthWithoutSigns(node: MathNode): number {
 }
 
 /**
- * La politique `auto` (réduire, développer si plus court, jamais factoriser),
+ * La politique `cleanest` (réduire, développer si plus court, jamais factoriser),
  * précédée et suivie de `tidy` : avant, pour les simplifications que permet le
- * domaine de f (`x·(1/x) → 1`, S3), que `auto` ignore ; après, pour l'ordre.
- * `developper` pour le facteur d'une exponentielle commune : « le reste
+ * domaine de f (`x·(1/x) → 1`, S3), que `cleanest` ignore ; après, pour l'ordre.
+ * `expanded` pour le facteur d'une exponentielle commune : « le reste
  * développé réduit » (`2x + 2(x² + 1)` → `2x² + 2x + 2`).
  */
 function reduce(
 	node: MathNode,
 	options: TidyOptions,
-	intent: 'auto' | 'developper' = 'auto'
+	toward: 'cleanest' | 'expanded' = 'cleanest'
 ): MathNode {
 	const start = tidy(node, { ...options, order: 'kept' });
-	const result = generatePedagogicalSimplifySteps(start, {
-		intent,
+	const result = rewrite(start, {
+		toward,
 		schoolLevel: 'lycee',
 		timeoutMs: AUTO_TIMEOUT_MS
 	});
-	if (result.aborted === true) throw new Error(`${intent} : budget dépassé`);
+	if (result.aborted === true) throw new Error(`${toward} : budget dépassé`);
 	return tidy(result.result, options);
 }
 
@@ -347,7 +347,7 @@ function exponentOf(term: MathNode, key: string): number {
  * terme ne porte pas cette exponentielle, ou s'il n'y a qu'un terme.
  */
 function withCommonExponential(written: MathNode, options: TidyOptions): MathNode {
-	// Une somme divisée par un nombre (`(x²eˣ + 2xeˣ)/3`, rendue par `auto`) : la
+	// Une somme divisée par un nombre (`(x²eˣ + 2xeˣ)/3`, rendue par `cleanest`) : la
 	// barre se distribue d'abord, comme sur le chemin du quotient
 	const node = distributable(written) ?? written;
 	const terms = flattenSumShallow(node);
@@ -359,7 +359,7 @@ function withCommonExponential(written: MathNode, options: TidyOptions): MathNod
 		sign,
 		term: withoutFactor(term, key)
 	}));
-	const rest = reduce(unflattenSum(rests) ?? number('0'), options, 'developper');
+	const rest = reduce(unflattenSum(rests) ?? number('0'), options, 'expanded');
 	const isSum = rest.type === 'addition' || rest.type === 'subtraction';
 	return tidy(multiply(isSum ? parentheses(rest) : rest, exponential, 'implicit'), options);
 }

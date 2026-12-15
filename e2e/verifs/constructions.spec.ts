@@ -387,6 +387,14 @@ test.describe('lecteur des essais (prof)', () => {
 		// Fin de lecture : le bouton redevient « Lecture »
 		await expect(page.getByTitle('Pause')).toBeVisible();
 		await expect(page.getByTitle('Lecture', { exact: true })).toBeVisible({ timeout: 30000 });
+		// Le bouton et la figure nue changent dans la même mise à jour de la page, mais la boucle
+		// ne note l'image qu'à l'image suivante : attendre qu'elle l'ait notée (nuit du 2026-12-08)
+		await expect
+			.poll(
+				() => page.evaluate(() => (window as unknown as { __frames: string[] }).__frames.at(-1)),
+				{ message: 'à la fin, plus d’instrument', timeout: 2000 }
+			)
+			.toBe('');
 		const frames = await page.evaluate(
 			() => (window as unknown as { __frames: string[] }).__frames
 		);
@@ -1109,13 +1117,16 @@ test.describe('pages et droits', () => {
 		await expect(page.locator('[data-slot="card"]')).toHaveCount(Number(n));
 		for (const titre of [
 			"Construction d'un parallélogramme",
-			'Symétrie axiale au compas',
+			'Symétrique d’un point au compas',
 			"Partage d'un segment en trois parts égales"
 		]) {
 			await expect(page.locator('[data-slot="card"]', { hasText: titre })).toBeVisible();
 		}
 		await expect(page.getByText('Exercice de repérage de points')).toHaveCount(0);
-		await expect(page.locator('main')).not.toContainText(/Auteur/i);
+		// Dépubliée le 2026-12-09 (299c82c055), remplacée par « Symétrique d’un point au compas »
+		await expect(page.getByText('Symétrie axiale au compas')).toHaveCount(0);
+		// « Auteur » seul : « Hauteur d’un triangle » (bibliothèque du 2026-12-09) n'en est pas une ligne
+		await expect(page.locator('main')).not.toContainText(/(^|[^\p{L}])auteur/iu);
 	});
 
 	test('#1659/#1662 (base locale) : parallélogramme — le compas arrive presque fermé, s’ouvre jusqu’à B, puis reporte OB', async ({
@@ -1147,7 +1158,7 @@ test.describe('pages et droits', () => {
 		await page.screenshot({ path: `${SHOTS}/1659-parallelogramme-figure-finie.png` });
 	});
 
-	test('#1659/#1662 (base locale) : partage en trois et symétrie axiale — I, J, K reportés, deux arcs, M′ au croisement', async ({
+	test('#1659/#1662 (base locale) : partage en trois — I, J, K reportés, marques AM, MN, NB', async ({
 		page
 	}) => {
 		await login(page, STUDENT.email, STUDENT.password);
@@ -1168,12 +1179,7 @@ test.describe('pages et droits', () => {
 		expect(partage.paths.filter((p) => p.startsWith('arc')).length).toBeGreaterThanOrEqual(3);
 		expect(partage.lines.filter((l) => l.startsWith('segment-mark'))).toHaveLength(3); // AM, MN, NB
 		await page.screenshot({ path: `${SHOTS}/1659-partage-figure-finie.png` });
-		const symetrie = await lire('Symétrie axiale au compas');
-		expect(symetrie.paths.filter((p) => p.startsWith('arc')).length).toBeGreaterThanOrEqual(2);
-		const m = pointAt(symetrie, 'M');
-		expect(m).toBeDefined();
-		expect(symetrie.lines.filter((l) => l.startsWith('segment-mark'))).toHaveLength(4); // MH, HM′
-		await page.screenshot({ path: `${SHOTS}/1659-symetrie-figure-finie.png` });
+		// « Symétrie axiale au compas » dépubliée le 2026-12-09 (299c82c055) : l'élève ne la lit plus
 	});
 
 	test('#1659/#1662 : médiatrice @euclide — le compas s’ouvre à sa première apparition', async ({

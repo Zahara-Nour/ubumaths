@@ -1,0 +1,209 @@
+{
+	"id": "cc27d46b-e6b4-43c0-8594-183221896c60",
+	"title": "Reconnaître une addition de décimaux bien posée",
+	"description": "QCM à trois grilles (bien posée, calée à gauche, calée à droite) : 25,06 + 7,3 ; 125,4 + 3,75 ; 124,75 + 8,3",
+	"grades": ["CM1"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Quelle addition est bien posée ?\n\n````choix\n- ```operation\n  calcul: {{eval:A/100;d}} + {{eval:B/10;d}}\n  cases: termes\n  ```\n- ```operation\n  calcul: {{eval:A/100;d}} + {{eval:B/10;d}}\n  cases: termes\n  alignement: gauche\n  ```\n- ```operation\n  calcul: {{eval:A/100;d}} + {{eval:B/10;d}}\n  cases: termes\n  alignement: droite\n  ```\n````",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "1001..9999"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				}
+			],
+			"conditions": ["mod(A,10) != 0", "mod(B,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"hint": "Pour poser, on met les unités sous les unités : les virgules sont alors l’une sous l’autre.",
+			"correction": {
+				"steps": [
+					"Pour poser une addition, on met les unités sous les unités, les dixièmes sous les dixièmes… : les virgules sont l’une sous l’autre.",
+					"Calée à gauche, le premier chiffre de ${{eval:B/10;d}}$ est sous le premier chiffre de ${{eval:A/100;d}}$, mais ${{eval:A/100;d}}$ a plus de chiffres avant la virgule : les unités ne sont pas l’une sous l’autre, la grille est fausse.",
+					"Calée à droite, les derniers chiffres sont l’un sous l’autre, mais ${{eval:A/100;d}}$ s’arrête aux centièmes et ${{eval:B/10;d}}$ aux dixièmes : les virgules ne sont pas alignées, la grille est fausse.",
+					"$\\textcolor{{{color:primary.0}}}{\\text{L’addition bien posée}}$ :\n\n```operation\ncalcul: {{eval:A/100;d}} + {{eval:B/10;d}}\ncases: termes\n```"
+				]
+			}
+		},
+		{
+			"statement": "Quelle addition est bien posée ?\n\n````choix\n- ```operation\n  calcul: {{eval:A/10;d}} + {{eval:B/100;d}}\n  cases: termes\n  ```\n- ```operation\n  calcul: {{eval:A/10;d}} + {{eval:B/100;d}}\n  cases: termes\n  alignement: gauche\n  ```\n- ```operation\n  calcul: {{eval:A/10;d}} + {{eval:B/100;d}}\n  cases: termes\n  alignement: droite\n  ```\n````",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "1001..9999"
+				},
+				{
+					"name": "B",
+					"expression": "101..999"
+				}
+			],
+			"conditions": ["mod(A,10) != 0", "mod(B,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"hint": "Pour poser, on met les unités sous les unités : les virgules sont alors l’une sous l’autre.",
+			"correction": {
+				"steps": [
+					"Pour poser une addition, on met les unités sous les unités, les dixièmes sous les dixièmes… : les virgules sont l’une sous l’autre.",
+					"Calée à gauche, le premier chiffre de ${{eval:B/100;d}}$ est sous le premier chiffre de ${{eval:A/10;d}}$, mais ${{eval:A/10;d}}$ a plus de chiffres avant la virgule : les unités ne sont pas l’une sous l’autre, la grille est fausse.",
+					"Calée à droite, les derniers chiffres sont l’un sous l’autre, mais ${{eval:A/10;d}}$ s’arrête aux dixièmes et ${{eval:B/100;d}}$ aux centièmes : les virgules ne sont pas alignées, la grille est fausse.",
+					"$\\textcolor{{{color:primary.0}}}{\\text{L’addition bien posée}}$ :\n\n```operation\ncalcul: {{eval:A/10;d}} + {{eval:B/100;d}}\ncases: termes\n```"
+				]
+			}
+		},
+		{
+			"statement": "Quelle addition est bien posée ?\n\n````choix\n- ```operation\n  calcul: {{eval:A/100;d}} + {{eval:B/10;d}}\n  cases: termes\n  ```\n- ```operation\n  calcul: {{eval:A/100;d}} + {{eval:B/10;d}}\n  cases: termes\n  alignement: gauche\n  ```\n- ```operation\n  calcul: {{eval:A/100;d}} + {{eval:B/10;d}}\n  cases: termes\n  alignement: droite\n  ```\n````",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "10001..99999"
+				},
+				{
+					"name": "B",
+					"expression": "11..99"
+				}
+			],
+			"conditions": ["mod(A,10) != 0", "mod(B,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"hint": "Pour poser, on met les unités sous les unités : les virgules sont alors l’une sous l’autre.",
+			"correction": {
+				"steps": [
+					"Pour poser une addition, on met les unités sous les unités, les dixièmes sous les dixièmes… : les virgules sont l’une sous l’autre.",
+					"Calée à gauche, le premier chiffre de ${{eval:B/10;d}}$ est sous le premier chiffre de ${{eval:A/100;d}}$, mais ${{eval:A/100;d}}$ a plus de chiffres avant la virgule : les unités ne sont pas l’une sous l’autre, la grille est fausse.",
+					"Calée à droite, les derniers chiffres sont l’un sous l’autre, mais ${{eval:A/100;d}}$ s’arrête aux centièmes et ${{eval:B/10;d}}$ aux dixièmes : les virgules ne sont pas alignées, la grille est fausse.",
+					"$\\textcolor{{{color:primary.0}}}{\\text{L’addition bien posée}}$ :\n\n```operation\ncalcul: {{eval:A/100;d}} + {{eval:B/10;d}}\ncases: termes\n```"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "25,06 + 7,3 : la grille bien posée",
+			"variationIndex": 0,
+			"variables": {
+				"A": "2506",
+				"B": "73"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "25,06 + 7,3 : erreur, calée à gauche",
+			"variationIndex": 0,
+			"variables": {
+				"A": "2506",
+				"B": "73"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "25,06 + 7,3 : erreur, calée à droite",
+			"variationIndex": 0,
+			"variables": {
+				"A": "2506",
+				"B": "73"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "125,4 + 3,75 : la grille bien posée",
+			"variationIndex": 1,
+			"variables": {
+				"A": "1254",
+				"B": "375"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "125,4 + 3,75 : erreur, calée à gauche",
+			"variationIndex": 1,
+			"variables": {
+				"A": "1254",
+				"B": "375"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "125,4 + 3,75 : erreur, calée à droite",
+			"variationIndex": 1,
+			"variables": {
+				"A": "1254",
+				"B": "375"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "124,75 + 8,3 : la grille bien posée",
+			"variationIndex": 2,
+			"variables": {
+				"A": "12475",
+				"B": "83"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "124,75 + 8,3 : erreur, calée à gauche",
+			"variationIndex": 2,
+			"variables": {
+				"A": "12475",
+				"B": "83"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "124,75 + 8,3 : erreur, calée à droite",
+			"variationIndex": 2,
+			"variables": {
+				"A": "12475",
+				"B": "83"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		}
+	],
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > addition",
+		"point": "CM1-050"
+	}
+}

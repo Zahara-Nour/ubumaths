@@ -1,0 +1,34 @@
+{
+	"id": "a29a6928-3a0a-4bcc-b6cf-c27b49bf6750",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > variations et signe",
+		"point": "2-348"
+	},
+	"title": "Cours : variations et signe d'une fonction affine",
+	"description": "Carte de cours : m > 0 croissante, m < 0 décroissante, m = 0 constante ; racine −p/m ; signe de m à droite de la racine",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f(x)=mx+p$. Quel est le sens de variation de $f$ ? Où s'annule-t-elle, et quel est son signe ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $\\textcolor{{{color:primary.0}}}{m>0}$, $f$ est **croissante** : la droite monte. Si $\\textcolor{{{color:primary.0}}}{m<0}$, $f$ est **décroissante** : la droite descend. Si $m=0$, $f$ est constante.",
+					"Le sens de variation ne dépend $\\textcolor{{{color:primary.0}}}{\\text{que du signe de m}}$, jamais de $p$.",
+					"Pour $m\\neq 0$ : $f(x)=0$ pour $\\textcolor{{{color:primary.0}}}{x=-\\dfrac{p}{m}}$.",
+					"$f(x)$ est du **signe de $m$** à droite de $-\\dfrac{p}{m}$, du signe contraire à gauche : on le résume dans un tableau de signes."
+				]
+			},
+			"hint": "Pense à la droite : monte-t-elle ou descend-elle ? Où coupe-t-elle l'axe des abscisses ?"
+		}
+	],
+	"testSpecs": []
+}

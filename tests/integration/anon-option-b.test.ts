@@ -75,7 +75,6 @@ const RELATIONS_FERMEES = [
 	'google_classroom_materials',
 	'google_classroom_topics',
 	'google_integrations',
-	'journal_entry_activities',
 	'journal_entry_points',
 	'kanban_boards',
 	'kanban_card_assignees',
@@ -370,9 +369,10 @@ describe('(a) anon n’a plus aucun droit sur les objets fermés', () => {
 	// `message_template_versions`, `template_audit_log`, `template_usage_stats`,
 	// `user_favorite_templates` et leurs 3 fonctions de trigger supprimées
 	// → 126 relations, 128 fonctions.
-	it('l’inventaire compte 126 relations et 128 fonctions', () => {
-		expect(RELATIONS_FERMEES).toHaveLength(126);
-		expect(new Set(RELATIONS_FERMEES).size).toBe(126);
+	// 2026-12-09 (cahier-de-texte) : `journal_entry_activities` supprimée → 125 relations, 128 fonctions.
+	it('l’inventaire compte 125 relations et 128 fonctions', () => {
+		expect(RELATIONS_FERMEES).toHaveLength(125);
+		expect(new Set(RELATIONS_FERMEES).size).toBe(125);
 		expect(FONCTIONS_REVOQUEES).toHaveLength(128);
 		expect(new Set(FONCTIONS_REVOQUEES).size).toBe(128);
 	});

@@ -70,6 +70,8 @@ export interface ExerciseFilters {
 	grades?: GradeCode[];
 	search?: string; // Full-text search on title and source
 	parameterized?: boolean; // Filter for exercises with/without variables
+	/** Seulement les exercices rangés sur aucune notion (D41, liste du prof) */
+	unranked?: boolean;
 }
 
 /**
@@ -523,19 +525,58 @@ export async function updateExercise(
 export const EXERCISE_NOT_DELETED = 'Exercise not deleted';
 
 /**
- * Refus de `deleteExercise` : des séances du cahier de texte citent l'exercice
- * (L113, ON DELETE NO ACTION). Le cahier garde la trace de ce qui a été fait :
- * le prof retire d'abord l'exercice de ces séances. `sessions` est null quand
- * le compte n'a pas pu être lu.
+ * Refus de `deleteExercise` : une version prête d'une fiche publiée cite
+ * l'exercice (L144, VF014). `worksheetTitles` : les fiches de l'auteur de
+ * l'exercice que l'appelant peut lire (vide si aucune).
  */
-export class ExerciseCitedError extends Error {
-	constructor(readonly sessions: number | null) {
-		super('Exercise cited by journal entries');
+export class ExerciseInWorksheetError extends Error {
+	constructor(readonly worksheetTitles: string[]) {
+		super('Exercise cited by a ready worksheet version');
 	}
 }
 
-/** Violation de clé étrangère (Postgres) : une autre ligne cite celle-ci */
-const FOREIGN_KEY_VIOLATION = '23503';
+/**
+ * Message du refus `ExerciseInWorksheetError`, pour le professeur. La version
+ * prête peut être celle d'une fiche archivée ou jamais distribuée : le message
+ * ne parle pas des copies des élèves.
+ */
+export function exerciseInWorksheetMessage(titles: string[]): string {
+	const where =
+		titles.length === 0
+			? 'd’une version prête d’une fiche'
+			: titles.length === 1
+				? `d’une version prête de la fiche « ${titles[0]} »`
+				: `de versions prêtes des fiches ${titles.map((t) => `« ${t} »`).join(', ')}`;
+	return `Cet exercice fait partie ${where} : il ne peut plus être supprimé.`;
+}
+
+/** Refus de la base : exercice cité par une version prête (L144) */
+const CITED_BY_READY_VERSION = 'VF014';
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Titres des fiches dont la base a rendu les identifiants (détail du refus VF014) */
+async function citingWorksheetTitles(
+	supabase: SupabaseClient<Database>,
+	details: string | undefined
+): Promise<string[]> {
+	const ids = (details ?? '')
+		.split(',')
+		.map((id) => id.trim())
+		.filter((id) => UUID_PATTERN.test(id))
+		.slice(0, 20);
+	if (ids.length === 0) return [];
+	const { data, error } = await supabase
+		.from('worksheets')
+		.select('title')
+		.in('id', ids)
+		.order('title');
+	if (error) {
+		logger.error('Fiches citant l’exercice illisibles :', error);
+		return [];
+	}
+	return (data ?? []).map((w) => w.title);
+}
 
 /**
  * Delete an exercise
@@ -566,12 +607,10 @@ export async function deleteExercise(
 		.eq('created_by', userId)
 		.select('id');
 
-	if (error?.code === FOREIGN_KEY_VIOLATION) {
-		const { count } = await supabase
-			.from('journal_entry_activities')
-			.select('id', { count: 'exact', head: true })
-			.eq('exercise_id', id);
-		return { error: new ExerciseCitedError(typeof count === 'number' ? count : null) };
+	if (error?.code === CITED_BY_READY_VERSION) {
+		return {
+			error: new ExerciseInWorksheetError(await citingWorksheetTitles(supabase, error.details))
+		};
 	}
 
 	if (error) {
@@ -603,11 +642,17 @@ export async function getTeacherExercises(
 	const sortOrder = pagination.sortOrder || 'desc';
 
 	// Idem : lecture groupée des tags après la requête principale.
+	// Rangements lus avec la ligne : la liste marque les exercices non rangés (D41).
 	let query = supabase
 		.from('exercises')
-		.select('*', { count: 'exact' })
+		.select('*, exercise_classifications(node_id)', { count: 'exact' })
 		.eq('created_by', teacherId)
 		.order(sortBy, { ascending: sortOrder === 'asc' });
+
+	if (filters.unranked) {
+		// Ressource jointe vide (jointure à gauche) : aucun rangement.
+		query = query.filter('exercise_classifications', 'is', null);
+	}
 
 	// Apply filters (same as getExercises)
 	if (filters.category) {
@@ -670,8 +715,13 @@ export async function getTeacherExercises(
 		(data ?? []).map((row) => (row as { id: string }).id)
 	);
 
+	// `ranked` remplace la liste des rangements, que l'écran n'a pas à recevoir.
+	const rows = (data ?? []).map(({ exercise_classifications: placements, ...row }) => ({
+		...row,
+		ranked: placements.length > 0
+	}));
 	// Contenu : la DERNIÈRE version de chaque exercice (hors fiche, ADR 0044).
-	const withContent = await withLatestVersions(supabase, data ?? []);
+	const withContent = await withLatestVersions(supabase, rows);
 	const enriched = withContent.map((row) => ({
 		...row,
 		tags: tagsByExercise.get(row.id) ?? []

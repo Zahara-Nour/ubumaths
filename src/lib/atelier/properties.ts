@@ -119,7 +119,7 @@ function sequenceRows(object: SequenceObject): PropertyRow[] {
 		wordRow('Définition', recurrence ? 'par récurrence' : 'explicite'),
 		mathRow('Premier rang', String(object.firstIndex), String(object.firstIndex))
 	];
-	// Le premier terme est TAPÉ (un nombre, le nom d'une valeur) : son LaTeX est
+	// Le premier terme est TAPÉ (un nombre, un calcul, le nom d'une valeur) : son LaTeX est
 	// régénéré depuis sa lecture, jamais recopié
 	const first = recurrence ? astOf(object.firstTerm, 'text') : null;
 	if (first !== null) {

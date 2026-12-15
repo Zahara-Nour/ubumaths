@@ -1,0 +1,26 @@
+[
+	[
+		["3 km", "3\\,km"],
+		["3 km en m", "3\\,\\mathrm{km}\\,en\\,m"],
+		["2 h 30 min", "2\\,\\mathrm{h}\\,30\\,\\min"],
+		["d = 5 km", "d\\,=\\,5\\,km"]
+	],
+	[
+		["A = (0;0)", "A=(0;0)"],
+		["B = (4;2)", "B=(4;2)"],
+		["milieu(A, B)", "milieu\\left(A,\\,B\\right)"]
+	],
+	[
+		["L = 1 ; 2 ; 3", "L=1;2;3"],
+		["mediane(L)", "\\operatorname{\\mathrm{median}}e\\left(L\\right)"]
+	],
+	[
+		["ln x", "\\ln\\,x"],
+		["ln x + 1", "\\ln\\,x+1"]
+	],
+	[
+		["u(n) = 2n+1", "u(n)=2n+1"],
+		["u_3", "u_3"]
+	],
+	[[".dériver", "\\text{dériver}\\,"]]
+]

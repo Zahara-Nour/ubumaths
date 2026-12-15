@@ -15,7 +15,7 @@
 import { describe, it, expect } from 'vitest';
 import { generateInstance } from '../generator/instance-generator';
 import { questionTemplateSchema, requiredFormSchema } from '../template-schema';
-import { judgeRequiredForm } from '../required-form-validator';
+import { judgeRequiredForm, REQUIRED_FORM_FEEDBACK } from '../required-form-validator';
 import {
 	EXACT_NO_RADICAL_DENOMINATOR_FEEDBACK,
 	EXACT_REDUCED_FEEDBACK
@@ -146,7 +146,6 @@ describe('sans racine au dénominateur : juge de forme', () => {
 	it.each([
 		['\\frac{6\\sqrt{2}}{4}', EXACT_REDUCED_FEEDBACK.fraction],
 		['\\frac{\\sqrt{18}}{2}', EXACT_REDUCED_FEEDBACK.radical],
-		['\\sqrt{\\frac{9}{2}}', EXACT_REDUCED_FEEDBACK.radical],
 		['\\frac{\\sqrt{5}+2}{1}', EXACT_REDUCED_FEEDBACK.calculation],
 		['\\frac{\\sqrt{5}+2}{5-4}', EXACT_REDUCED_FEEDBACK.calculation],
 		['\\frac{3\\sqrt{2}}{2}\\times1', EXACT_REDUCED_FEEDBACK.calculation],
@@ -154,6 +153,18 @@ describe('sans racine au dénominateur : juge de forme', () => {
 	])('défaut de l’outil 62 : %s refusé avec son message', (latex, feedback) => {
 		expect(verdict(latex)).toEqual({ verdict: 'violated', feedback });
 	});
+
+	// E95 (David, 2026-12-05) : la racine d'une fraction cache une racine au dénominateur ;
+	// la valeur est juste, la forme est à améliorer (½ point), pas « faux »
+	it.each(['\\sqrt{\\frac{9}{2}}', '3\\sqrt{\\frac{1}{2}}'])(
+		'racine d’une fraction : %s acceptable, « pas sous la forme demandée »',
+		(latex) => {
+			expect(verdict(latex)).toEqual({
+				verdict: 'acceptable',
+				feedback: REQUIRED_FORM_FEEDBACK.acceptable
+			});
+		}
+	);
 
 	it('réponse illisible : refusée pour la forme', () => {
 		expect(verdict('\\frac{').verdict).toBe('violated');
@@ -198,6 +209,12 @@ describe('sans racine au dénominateur : case', () => {
 		const r = judge(CONJUGATE_CASE, '\\frac{\\sqrt{5}+2}{1}');
 		expect(r.status).toBe('bad_form');
 		expect(r.feedback).toContain(EXACT_REDUCED_FEEDBACK.calculation);
+	});
+
+	it('E95 : 3/√2 → 3√(1/2) : juste, forme à améliorer (pas « faux »)', () => {
+		const r = judge(SQRT_CASE, '3\\sqrt{\\frac{1}{2}}');
+		expect(r).toMatchObject({ isCorrect: true, status: 'unoptimal_form' });
+		expect(r.feedback).toBe(REQUIRED_FORM_FEEDBACK.acceptable);
 	});
 
 	it('erreur : dénominateur oublié (3√2) → faux', () => {

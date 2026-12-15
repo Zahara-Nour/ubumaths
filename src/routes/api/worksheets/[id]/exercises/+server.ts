@@ -7,11 +7,20 @@
 
 import { throwServerError } from '#lib/server/utils/error-handler.ts';
 import {
+	assertWorksheetVersionEditable,
+	requestedWorksheetVersionId,
+	resolveEditedWorksheetVersion
+} from '#lib/server/worksheets/worksheet-version.ts';
+import {
 	latestVersionId,
 	WORKSHEET_LINE_VERSION,
 	withLineVersion
 } from '#lib/server/exercise-versions.ts';
 import { error } from '@sveltejs/kit';
+import {
+	HEAD_NOT_MAIN_MESSAGE,
+	isHeadNotMainError
+} from '#lib/server/worksheets/worksheet-tracks.ts';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import {
@@ -75,7 +84,7 @@ async function verifyWorksheetAccess(
  * List all exercises in a worksheet with joined exercise data
  * Teachers and admins only
  */
-export const GET: RequestHandler = async ({ locals, params }) => {
+export const GET: RequestHandler = async ({ locals, params, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
 	// Verify worksheet access
@@ -86,6 +95,14 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		profile.role as string,
 		profile.school_id
 	);
+
+	// La version affichée par l'éditeur (`?version=`), sinon la dernière (ADR 0050)
+	const version = await resolveEditedWorksheetVersion(
+		locals.supabase,
+		params.id,
+		requestedWorksheetVersionId(url)
+	);
+	const versionId = version.id;
 
 	// Fetch worksheet exercises with joined exercise data
 	const { data: exerciseLines, error: dbError } = await locals.supabase
@@ -102,7 +119,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			${WORKSHEET_LINE_VERSION}
 		`
 		)
-		.eq('worksheet_id', params.id)
+		.eq('worksheet_version_id', versionId)
 		.order('position', { ascending: true });
 
 	if (dbError) {
@@ -127,7 +144,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
  * Add an exercise to the worksheet
  * Teachers and admins only
  */
-export const POST: RequestHandler = async ({ locals, params, request }) => {
+export const POST: RequestHandler = async ({ locals, params, request, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
 	// Verify worksheet access
@@ -139,13 +156,15 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		profile.school_id
 	);
 
-	// Cannot modify published/archived worksheets
-	if (worksheet.status !== 'draft') {
-		throw error(
-			400,
-			`Impossible d’ajouter des exercices à cette fiche (statut « ${worksheet.status} ») : seul un brouillon peut être modifié.`
-		);
-	}
+	// La version affichée par l'éditeur (`?version=`), sinon la dernière (ADR 0050)
+	const version = await resolveEditedWorksheetVersion(
+		locals.supabase,
+		params.id,
+		requestedWorksheetVersionId(url)
+	);
+	const versionId = version.id;
+	// Brouillon, ou version en préparation (ADR 0050)
+	assertWorksheetVersionEditable(worksheet.status, version, 'ajouter des exercices');
 
 	// Parse and validate request body
 	let body: unknown;
@@ -184,13 +203,13 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		throw error(500, "Impossible d'ajouter l'exercice à la fiche");
 	}
 
-	// Verify section exists if provided
+	// Verify section exists if provided (in the edited version)
 	if (data.section_id) {
 		const { data: sectionExists, error: sectionError } = await locals.supabase
 			.from('worksheet_sections')
 			.select('id')
 			.eq('id', data.section_id)
-			.eq('worksheet_id', params.id)
+			.eq('worksheet_version_id', versionId)
 			.single();
 
 		if (sectionError || !sectionExists) {
@@ -198,11 +217,17 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		}
 	}
 
+	// Ligne neuve : sa référence fixe est son propre id (ADR 0050)
+	const lineId = crypto.randomUUID();
+
 	// Create worksheet exercise
 	const { data: worksheetExercise, error: dbError } = await locals.supabase
 		.from('worksheet_exercises')
 		.insert({
+			id: lineId,
+			line_id: lineId,
 			worksheet_id: params.id,
+			worksheet_version_id: versionId,
 			exercise_id: data.exercise_id,
 			exercise_version_id: exerciseVersionId,
 			section_id: data.section_id ?? null,
@@ -244,7 +269,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
  * Reorder exercises in the worksheet
  * Teachers and admins only
  */
-export const PUT: RequestHandler = async ({ locals, params, request }) => {
+export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
 	// Verify worksheet access
@@ -256,13 +281,15 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 		profile.school_id
 	);
 
-	// Cannot modify published/archived worksheets
-	if (worksheet.status !== 'draft') {
-		throw error(
-			400,
-			`Impossible de réordonner les exercices de cette fiche (statut « ${worksheet.status} ») : seul un brouillon peut être modifié.`
-		);
-	}
+	// La version affichée par l'éditeur (`?version=`), sinon la dernière (ADR 0050)
+	const version = await resolveEditedWorksheetVersion(
+		locals.supabase,
+		params.id,
+		requestedWorksheetVersionId(url)
+	);
+	const versionId = version.id;
+	// Brouillon, ou version en préparation (ADR 0050)
+	assertWorksheetVersionEditable(worksheet.status, version, 'réordonner les exercices');
 
 	// Parse and validate request body
 	let body: unknown;
@@ -282,12 +309,12 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 
 	const { exercises } = validation.data;
 
-	// Verify all exercises belong to this worksheet
+	// Verify all exercises belong to this worksheet, in the edited version
 	const exerciseIds = exercises.map((e) => e.id);
 	const { data: existingExercises, error: fetchError } = await locals.supabase
 		.from('worksheet_exercises')
 		.select('id')
-		.eq('worksheet_id', params.id)
+		.eq('worksheet_version_id', versionId)
 		.in('id', exerciseIds);
 
 	if (fetchError) {
@@ -319,6 +346,10 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 		}
 	);
 
+	// Un « + » en tête de fiche (ADR 0050, Q26)
+	if (isHeadNotMainError(rpcError)) {
+		throw error(409, HEAD_NOT_MAIN_MESSAGE);
+	}
 	if (rpcError) {
 		throwServerError(
 			'api/worksheets/exercises/reorder',

@@ -1,0 +1,192 @@
+{
+	"id": "97d09fda-64a6-4f9d-9077-784eec9ce10f",
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > règles de calcul",
+		"point": "2-424"
+	},
+	"title": "Cours : règles de calcul sur les inégalités, vrai ou faux",
+	"description": "Vrai ou faux : multiplier par −3, soustraire 5, ajouter deux inégalités, les soustraire, diviser par 2",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : si $a<b$, alors $-3a<-3b$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On multiplie par $-3$, négatif : le sens $\\textcolor{{{color:primary.0}}}{\\text{change}}$, $-3a>-3b$.",
+					"Avec $a=1$, $b=2$ : $-3>-6$."
+				]
+			},
+			"hint": "Teste avec des nombres simples, par exemple a = 1 et b = 2."
+		},
+		{
+			"statement": "Vrai ou faux : si $a<b$, alors $a-5<b-5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Soustraire un même nombre aux deux membres $\\textcolor{{{color:primary.0}}}{\\text{garde le sens}}$."
+				]
+			},
+			"hint": "Teste avec des nombres simples, par exemple a = 1 et b = 2."
+		},
+		{
+			"statement": "Vrai ou faux : si $a<b$ et $c<d$, alors $a+c<b+d$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux inégalités de même sens $\\textcolor{{{color:primary.0}}}{\\text{s'ajoutent}}$ membre à membre."
+				]
+			},
+			"hint": "Teste avec des nombres simples, par exemple a = 1 et b = 2."
+		},
+		{
+			"statement": "Vrai ou faux : si $a<b$ et $c<d$, alors $a-c<b-d$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On ne soustrait pas deux inégalités. Contre-exemple : $0<1$ et $0<10$ donnent $0-0<1-10$, soit $0<\\textcolor{{{color:primary.0}}}{-9}$, faux."
+				]
+			},
+			"hint": "Teste avec des nombres simples, par exemple a = 1 et b = 2."
+		},
+		{
+			"statement": "Vrai ou faux : si $a<b$, alors $\\dfrac{a}{2}<\\dfrac{b}{2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Diviser par $2$, nombre $\\textcolor{{{color:primary.0}}}{\\text{positif}}$, garde le sens."
+				]
+			},
+			"hint": "Teste avec des nombres simples, par exemple a = 1 et b = 2."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

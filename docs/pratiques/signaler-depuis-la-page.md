@@ -3,6 +3,7 @@ couvre:
   - 'scripts/retours/**'
   - 'src/lib/dev/**'
   - 'src/lib/components/dev/**'
+verifie: 2026-12-08
 ---
 
 # Bouton « Signaler » : envoyer un retour depuis la page (serveur de dev)
@@ -62,7 +63,10 @@ Les 200 retours les plus récents sont gardés, les plus anciens effacés.
 - **Le bouton** et la collecte des erreurs ne sont chargés que sous `import.meta.env.DEV`
   (`src/routes/+layout.svelte`, `src/hooks.client.ts`), remplacé par `false` au build.
 - **Garde** : étape « Bouton signaler absent du build » de la CI (`quality.yml`), qui cherche
-  l'adresse de la route, l'identifiant du bouton et le nom du tampon d'erreurs dans tout le build.
+  l'adresse de la route, l'identifiant du bouton et le nom du tampon d'erreurs dans tout le build,
+  sauf dans les `.md` de `docs/` embarqués pour la page admin des docs (fichiers dont la première
+  ligne est `// docs/….md?raw` : du texte qui parle de l'outil, pas le code ; décision de David
+  du 2026-12-08). La garde des comptes fictifs (ci-dessous) les ignore de la même façon.
 
 Le même dossier (`src/lib/dev/`, `src/lib/components/dev/`) porte un autre outil du serveur de dev,
 sans lien avec le bouton : la connexion en un geste aux comptes fictifs
@@ -86,3 +90,5 @@ avec sa propre garde de CI, « Comptes fictifs absents du build ».
 - **Corps de plus de 1 Mo**, JSON illisible, champ inconnu ou hors bornes (Zod, objets stricts).
 - Le nom du fichier ne reprend rien de l'entrée ; le compte rendu de `pnpm retours` retire les
   caractères de contrôle du terminal, les caractères invisibles et ceux d'inversion du sens d'écriture.
+
+Revérifiée en entier le 2026-12-08 (`verifie:`).

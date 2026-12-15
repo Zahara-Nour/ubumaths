@@ -142,6 +142,20 @@ export const updateChapterSchema = z
 
 export type UpdateChapterInput = z.infer<typeof updateChapterSchema>;
 
+/**
+ * Ordre des chapitres d'une classe, glissé par le professeur : le chapitre
+ * `chapterIds[i]` prend le rang `i`. Sans doublon (un chapitre n'a qu'un rang).
+ */
+export const reorderChaptersSchema = z.object({
+	chapterIds: z
+		.array(uuidSchema)
+		.min(1, 'Au moins un chapitre requis')
+		.max(100, 'Trop de chapitres (max 100)')
+		.refine((ids) => new Set(ids).size === ids.length, 'Un chapitre figure deux fois')
+});
+
+export type ReorderChaptersInput = z.infer<typeof reorderChaptersSchema>;
+
 // ============================================================================
 // DOCUMENT SCHEMAS
 // ============================================================================

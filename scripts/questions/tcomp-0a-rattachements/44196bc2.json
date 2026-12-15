@@ -1,0 +1,69 @@
+{
+	"id": "44196bc2-c1f7-4c66-8727-fb31d3a61dc4",
+	"title": "Écrire un algorithme de seuil en Python",
+	"description": "Écrire en Python une fonction de seuil avec une boucle while : suite géométrique, baisse en pourcentage, somme des premiers entiers",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "La boucle tourne tant que la condition est fausse : c'est le contraire de $u_n > M$.",
+			"statement": "La suite $(u_n)$ est définie par $u_0 = {{a}}$ et $u_{n+1} = {{q}}\\,u_n$.\n\nÉcris la fonction `seuil(M)` qui renvoie le plus petit entier $n$ tel que $u_n > M$. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: seuil\ndepart: |\n  def seuil(M):\n      n = 0\n      u = {{a}}\n      while ...:\n          ...\n      return n\nsolution: |\n  def seuil(M):\n      n = 0\n      u = {{a}}\n      while u <= M:\n          u = {{q}} * u\n          n = n + 1\n      return n\nessais: seuil(1) ; seuil(100) ; seuil({{m}}) ; seuil(5000)\nexiger: boucle\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "2|3"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a*q^3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tant que $u_n \\leqslant M$ (`while u <= M`), le seuil n'est pas atteint : on calcule le terme suivant (`u = {{q}} * u`) et on augmente le rang (`n = n + 1`). La boucle s'arrête au premier rang où $u_n > M$.",
+					"Avec `while u < M`, un terme égal à $M$ arrêterait la boucle trop tôt : on veut $u_n > M$."
+				]
+			}
+		},
+		{
+			"hint": "Baisser de ${{p}}\\,\\%$ ne veut pas dire retirer ${{p}}$ mg : par quel nombre multiplie-t-on la quantité ?",
+			"statement": "On injecte $100$ mg d'un médicament. Chaque heure, la quantité dans le sang baisse de ${{p}}\\,\\%$ : $u_0 = 100$ et $u_{n+1} = 0{,}{{d}}\\,u_n$.\n\nÉcris la fonction `heures(S)` qui renvoie le nombre d'heures $n$ au bout duquel la quantité devient strictement inférieure à `S` mg. Utilise une boucle `while`.\n\n```python-a-ecrire\nfonction: heures\ndepart: |\n  def heures(S):\n      n = 0\n      u = 100\n      while ...:\n          ...\n      return n\nsolution: |\n  def heures(S):\n      n = 0\n      u = 100\n      while u >= S:\n          u = 0.{{d}} * u\n          n = n + 1\n      return n\nessais: heures(150) ; heures(50) ; heures(7) ; heures(1)\nexiger: boucle\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "7|8|9"
+				},
+				{
+					"name": "p",
+					"expression": "eval:100-10*d"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Baisser de ${{p}}\\,\\%$, c'est multiplier par $1 - \\dfrac{ {{p}} }{100} = 0{,}{{d}}$ : `u = 0.{{d}} * u`. Tant que `u >= S`, on passe à l'heure suivante (`n = n + 1`)."
+				]
+			}
+		},
+		{
+			"hint": "Tant que la somme ne dépasse pas `M`, ajoute l'entier suivant. Dans quel ordre mettre à jour `n` et `s` ?",
+			"statement": "Écris la fonction `seuil(M)` qui renvoie le plus petit entier $n$ tel que $1 + 2 + \\cdots + n > M$. Utilise une boucle `while`.\n\nPar exemple, `seuil(5)` renvoie $3$, car $1 + 2 = 3 \\leqslant 5$ et $1 + 2 + 3 = 6 > 5$.\n\n```python-a-ecrire\nfonction: seuil\ndepart: |\n  def seuil(M):\n      n = 0\n      s = 0\n      while ...:\n          ...\n      return n\nsolution: |\n  def seuil(M):\n      n = 0\n      s = 0\n      while s <= M:\n          n = n + 1\n          s = s + n\n      return n\nessais: seuil(5) ; seuil(10) ; seuil(0) ; seuil(100)\nexiger: boucle\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"`s` garde la somme $1 + 2 + \\cdots + n$. Tant que `s <= M`, on passe à l'entier suivant (`n = n + 1`) puis on l'ajoute (`s = s + n`). À la sortie, `s > M` pour la première fois.",
+					"L'ordre compte : augmenter `n` d'abord, puis l'ajouter à `s`."
+				]
+			}
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-216"]
+	}
+}

@@ -19,6 +19,7 @@ import type { CourbeColor, CourbeSize } from './courbe';
 import type { NamedColor } from '#lib/theme/named-colors.ts';
 import type { LawIndicator } from '#lib/statistics/format.ts';
 import type { VariableChange } from '#lib/statistics/variable-change.ts';
+import type { TwoParameterFamily } from '#lib/statistics/two-parameter-densities.ts';
 
 // ============================================================================
 // VALEURS
@@ -101,18 +102,53 @@ export interface QueryInterval {
 }
 
 /**
+ * Une probabilité d'une loi donnée par un tableau (K12c du chantier calculatrice) :
+ * les valeurs x telles que `low` ⩽ x ⩽ `high` (`<` si strict) ; une borne `null`
+ * n'en est pas une. Bornes en nombres écrits (`1,5`, `-1`), comparées en fractions.
+ */
+export interface TableQuery {
+	display: string;
+	low: string | null;
+	lowStrict: boolean;
+	high: string | null;
+	highStrict: boolean;
+}
+
+/**
+ * Le cadre du dessin d'une loi (L1h) : quand un curseur fait bouger la loi, le
+ * dessin s'élargit sans sauter à chaque cran, et ne rétrécit qu'au relâchement.
+ * Loi à densité : l'axe horizontal et le haut de l'axe vertical ; bâtons : le
+ * haut de l'axe vertical seul (`xMin`, `xMax` ignorés).
+ */
+export interface LawFrame {
+	readonly xMin: number;
+	readonly xMax: number;
+	readonly yMax: number;
+}
+
+/**
  * Loi d'une variable aléatoire finie (lot 6, Q41) : valeurs et probabilités
  * TELLES QU'ÉCRITES par l'auteur (`1/6` reste `1/6`).
  */
 export interface LawData {
 	/** Une lettre majuscule, autre que P */
 	variable: string;
+	/**
+	 * Le cadre imposé au dessin (L1h, paramètres au curseur) : posé par le code,
+	 * jamais par l'écriture du bloc. Absent : le cadre de la loi.
+	 */
+	frame?: LawFrame;
 	values: string[];
 	/** `null` : probabilité `?`, inconnue et cachée */
 	probabilities: (string | null)[];
 	/** Indices des valeurs dont la probabilité est à compléter (`masquer:`) */
 	masked: number[];
 	indicators: LawIndicator[];
+	/**
+	 * Loi donnée par un tableau, `probabilités:` (K12c du chantier calculatrice) :
+	 * calculées après E, V, σ ; absent ou vide : aucune
+	 */
+	tableQueries?: TableQuery[];
 	/**
 	 * Loi binomiale (`X ~ B(n ; p)`, manche 11) : les valeurs sont 0 à n, les
 	 * probabilités calculées (exactes, affichées arrondies) ; sinon null.
@@ -152,8 +188,40 @@ export interface LawData {
 		threshold: LawThreshold | null;
 	} | null;
 	/**
+	 * Loi de Poisson (`X ~ P(λ)`, chantier lois-post-bac, L1b) : valeurs 0 à
+	 * `upTo` dans le tableau, puis « … » ; probabilités en flottants ; sinon null.
+	 */
+	poisson?: {
+		/** λ tel qu'écrit (`3`, `2,5`) */
+		lambda: string;
+		places: number;
+		/** Dernière valeur du tableau : `jusqu'à:`, sinon max(10, ⌈λ + 4√λ⌉) */
+		upTo: number;
+		/** Plus de 30 valeurs (λ grand, sans `jusqu'à:`) : ni tableau ni bâtons */
+		tableHidden: boolean;
+		/** Comme la loi binomiale ; `high` null : pas de borne haute */
+		queries: PoissonQuery[];
+		chart: boolean;
+	} | null;
+	/**
+	 * Loi binomiale au-delà de n = 1 000 (L1b) : les probabilités en flottants,
+	 * sans tableau ni bâtons ; sinon null (et `binomial` porte la loi exacte)
+	 */
+	binomialFloat?: {
+		n: number;
+		/** p tel qu'écrit */
+		p: string;
+		places: number;
+		queries: QueryInterval[];
+		/** `intervalle:` (L1c) : le niveau en fraction, sinon null ; absent : null */
+		interval?: string | null;
+		/** `seuil:` (L1c), sinon null ; absent : null */
+		threshold?: LawThreshold | null;
+	} | null;
+	/**
 	 * Loi à densité (`X ~ U([a ; b])`, `X ~ E(λ)`, manche 13, PR b ;
-	 * `X ~ N(μ ; σ²)`, 2026-10-09) : pas de tableau ; sinon null
+	 * `X ~ N(μ ; σ²)`, 2026-10-09 ; `T ~ T(ν)`, `K ~ χ²(ν)`, L1b) : pas de
+	 * tableau ; sinon null
 	 */
 	density: {
 		/** Paramètres tels qu'écrits (`0,5`, `1/3`) */
@@ -161,7 +229,16 @@ export interface LawData {
 			| { family: 'uniform'; a: string; b: string }
 			| { family: 'exponential'; lambda: string }
 			/** `X ~ N(μ ; σ²)` : μ et σ² tels qu'écrits (2026-10-09) */
-			| { family: 'normal'; mu: string; variance: string };
+			| { family: 'normal'; mu: string; variance: string }
+			/** `T ~ T(ν)`, loi de Student, ν réel > 0 (L1b, Q-L1-2) */
+			| { family: 'student'; nu: string }
+			/** `K ~ χ²(ν)`, loi du khi-deux, ν réel > 0 (L1b) */
+			| { family: 'chi-squared'; nu: string }
+			/**
+			 * `F ~ F(d₁ ; d₂)`, `G ~ Γ(k ; λ)`, `Y ~ Bêta(a ; b)` (L4b) : `first`
+			 * (d₁, k, a) et `second` (d₂, λ, b), réels > 0
+			 */
+			| { family: TwoParameterFamily; first: string; second: string };
 		places: number;
 		queries: DensityQuery[];
 		/** `diagramme: oui` : la courbe de densité */
@@ -171,6 +248,22 @@ export interface LawData {
 		/** `répartition: oui` : la fonction de répartition F */
 		cdf: boolean;
 	} | null;
+	/**
+	 * Loi hypergéométrique (`X ~ H(N ; K ; n)`, chantier lois-post-bac, L4b-H) :
+	 * valeurs de max(0, n − (N − K)) à min(n, K), probabilités exactes ; sinon
+	 * null ou absente
+	 */
+	hypergeometric?: {
+		/** N, la taille de la population */
+		population: number;
+		/** K, le nombre de succès dans la population */
+		successes: number;
+		/** n, le nombre de tirages sans remise */
+		draws: number;
+		places: number;
+		queries: QueryInterval[];
+		chart: boolean;
+	} | null;
 	/** Loi uniforme discrète (`X ~ U(a ; b)`, manche 13) : valeurs a à b ; sinon null */
 	uniform: {
 		a: number;
@@ -179,6 +272,93 @@ export interface LawData {
 		queries: QueryInterval[];
 		chart: boolean;
 	} | null;
+	/**
+	 * Les quantiles de `probabilités:` (`P(X ⩽ ?) = 0,95`, L1c), toutes lois ;
+	 * absent ou vide : aucun. Les autres probabilités restent dans la loi.
+	 */
+	quantiles?: LawQuantile[];
+	/**
+	 * Le premier morceau de `probabilités:` est un quantile, sans `aire:` : le
+	 * dessin montre son aire (ou ses bâtons) et la flèche vers a (L1c)
+	 */
+	quantileDrawn?: boolean;
+	/** `approximation:` (L1d) : la loi qui approche, sinon absente */
+	approximation?: LawApproximation;
+	/** `S = X + Y` (L1e) : la somme d'où vient la loi, sinon absente */
+	sum?: LawSum;
+	/**
+	 * `répartition: oui` avec `diagramme: oui` (L1f) : la fonction de répartition
+	 * dessinée à côté de la loi ; absente sinon
+	 */
+	cdfDrawn?: boolean;
+}
+
+/**
+ * La loi d'une somme `S = X + Y` (L1e) : X et Y supposées indépendantes. La loi
+ * de S est portée par le reste de `LawData` — une loi nommée reconnue
+ * (`family`), ou une loi donnée par un tableau, calculée (valeurs et
+ * probabilités en fractions sans plafond de chiffres).
+ */
+export interface LawSum {
+	left: string;
+	right: string;
+	/** La loi reconnue (`B(15 ; 0,3)`), sinon null : la loi calculée par toutes les paires */
+	family: string | null;
+	/** `diagramme: oui` : les bâtons de la loi calculée (au plus 60 valeurs) */
+	chart: boolean;
+}
+
+/**
+ * La loi qui approche (`approximation: N`, `approximation: Z ~ N(0 ; 1)`, L1d) :
+ * paramètres TELS QU'ÉCRITS, ou choisis (`chosen`) et écrits comme le bloc les
+ * lit (`30`, `21`, `5/4`, `2,5`).
+ */
+export interface LawApproximation {
+	law:
+		| { family: 'normal'; mu: string; variance: string }
+		| { family: 'poisson'; lambda: string }
+		/** `approximation: B` d'une loi hypergéométrique (L4b-H) : B(n ; K/N) */
+		| { family: 'binomial'; n: number; p: string }
+		| { family: 'student'; nu: string }
+		| { family: 'chi-squared'; nu: string };
+	/** Sa variable (`.approcher T par Z`), sinon null */
+	variable: string | null;
+	/**
+	 * Paramètres choisis : même espérance et même variance (N), même espérance
+	 * (P), les mêmes tirages avec remise (B, L4b-H) ; null : écrits
+	 */
+	chosen: 'moments' | 'expectation' | 'with-replacement' | null;
+	/** `diagramme: oui` : les deux lois superposées */
+	drawn: boolean;
+}
+
+/**
+ * Un quantile demandé (L1c) : `P(X ⩽ ?) = 0,95`, `P(X > ?) = 0,05`,
+ * `P(? ⩽ X ⩽ ?) = 0,95`. `position` : son rang parmi les morceaux de
+ * `probabilités:`, pour répondre dans l'ordre écrit.
+ */
+export interface LawQuantile {
+	display: string;
+	/** L'opérateur, ou deux `?` (`between`) */
+	shape: '⩽' | '<' | '⩾' | '>' | 'between';
+	/** Deux `?` écrits avec `<` */
+	strict?: boolean;
+	/** p tel qu'écrit (`0,95`, `95 %`), strictement entre 0 et 1 */
+	probability: string;
+	position: number;
+}
+
+/**
+ * Une probabilité d'une loi de Poisson (L1b) : comme `QueryInterval`, sans
+ * borne haute (`null`) quand l'événement ne s'arrête pas (P(X > 5)) — un
+ * infini ne survit pas au JSON
+ */
+export interface PoissonQuery {
+	display: string;
+	low: number;
+	high: number | null;
+	complement?: boolean;
+	condition?: { low: number; high: number | null };
 }
 
 /**

@@ -1,7 +1,7 @@
 # 0046 — Le registre des commandes parle la langue interne ; une porte unique traduit
 
 - **Statut** : acceptée — complète l'[ADR 0031](0031-parseur-maison-langue-interne-bipm.md) (mise en
-  œuvre : chantier `registre-reference`, `docs/wip/registre-reference-progress.md`)
+  œuvre : chantier `registre-reference`, `docs/archive/wip/registre-reference-progress.md`)
 - **Date** : 2026-11-29 · **Décidée par** : David (« je valide tout »)
 
 ## Contexte

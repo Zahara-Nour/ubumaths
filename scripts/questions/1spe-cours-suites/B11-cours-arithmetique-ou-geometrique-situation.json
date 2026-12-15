@@ -6,10 +6,10 @@
 	"level": 1,
 	"delay": 60,
 	"status": "draft",
+	"shared": {},
 	"options": {
 		"courseQuestion": true
 	},
-	"shared": {},
 	"variations": [
 		{
 			"statement": "Associe chaque situation au type de suite qui la modélise.\n\n```associer\ngeste: étiquettes\n- Chaque mois, Léa ajoute ${{m}}~\\unit{€}$ dans sa tirelire. -> arithmétique\n- Un capital augmente de ${{t}}\\,\\%$ par an. -> géométrique\n- Chaque jour, un réservoir perd ${{v}}$ litres d'eau. -> arithmétique\n- Une population de bactéries double toutes les heures. -> géométrique\n- -> ni l'une ni l'autre\n```",
@@ -68,84 +68,84 @@
 	],
 	"testSpecs": [
 		{
-			"description": "Toutes les situations bien classées",
-			"variationIndex": 0,
-			"variables": {
-				"m": "10",
-				"t": "3",
-				"v": "5"
-			},
 			"answers": ["2", "0", "2", "0"],
 			"expected": {
 				"status": "correct"
-			}
-		},
-		{
-			"description": "Erreur : capital classé arithmétique",
-			"variationIndex": 0,
+			},
 			"variables": {
 				"m": "10",
 				"t": "3",
 				"v": "5"
 			},
+			"description": "Toutes les situations bien classées",
+			"variationIndex": 0
+		},
+		{
 			"answers": ["2", "2", "2", "0"],
 			"expected": {
 				"status": "incorrect"
-			}
-		},
-		{
-			"description": "Erreur : arithmétique et géométrique inversées",
-			"variationIndex": 0,
+			},
 			"variables": {
 				"m": "10",
 				"t": "3",
 				"v": "5"
 			},
+			"description": "Erreur : capital classé arithmétique",
+			"variationIndex": 0
+		},
+		{
 			"answers": ["0", "2", "0", "2"],
 			"expected": {
 				"status": "incorrect"
-			}
-		},
-		{
-			"description": "Erreur : l'intrus partout",
-			"variationIndex": 0,
+			},
 			"variables": {
 				"m": "10",
 				"t": "3",
 				"v": "5"
 			},
+			"description": "Erreur : arithmétique et géométrique inversées",
+			"variationIndex": 0
+		},
+		{
 			"answers": ["1", "1", "1", "1"],
 			"expected": {
 				"status": "incorrect"
-			}
-		},
-		{
-			"description": "Toutes les situations bien classées",
-			"variationIndex": 1,
+			},
 			"variables": {
 				"m": "10",
 				"t": "3",
-				"v": "5",
-				"r": "12"
+				"v": "5"
 			},
+			"description": "Erreur : l'intrus partout",
+			"variationIndex": 0
+		},
+		{
 			"answers": ["2", "0", "0", "2"],
 			"expected": {
 				"status": "correct"
-			}
-		},
-		{
-			"description": "Erreur : voiture classée arithmétique",
-			"variationIndex": 1,
+			},
 			"variables": {
 				"m": "10",
+				"r": "12",
 				"t": "3",
-				"v": "5",
-				"r": "12"
+				"v": "5"
 			},
+			"description": "Toutes les situations bien classées",
+			"variationIndex": 1
+		},
+		{
 			"answers": ["0", "0", "0", "2"],
 			"expected": {
 				"status": "incorrect"
-			}
+			},
+			"variables": {
+				"m": "10",
+				"r": "12",
+				"t": "3",
+				"v": "5"
+			},
+			"description": "Erreur : voiture classée arithmétique",
+			"variationIndex": 1
 		}
 	]
 }

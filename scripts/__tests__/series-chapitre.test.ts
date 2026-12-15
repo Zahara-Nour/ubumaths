@@ -4,10 +4,14 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { controlerModeles } from '../lib/serie-fichier';
 import {
+	completionSerie,
 	ecartsSerie,
 	ecrireIdSerieChapitre,
 	estFichierDuDepot,
+	formeDe,
 	lireChapitre,
+	niveauxAcceptesDe,
+	sectionPreparation,
 	refusBase,
 	remplacerParTitre
 } from '../lib/series-chapitre';
@@ -67,6 +71,43 @@ describe('lireChapitre', () => {
 		expect(() =>
 			lireChapitre(fichier(chapitre([serie({ series_type: 'review', form: 'typing' })])))
 		).toThrow(/interactive attendue/);
+	});
+
+	it('refuse dans un bilan un modèle d’une série Algorithmes ou Démonstrations', () => {
+		const bilan = (items: unknown[]) =>
+			serie({
+				title: '1ère Spé · Probas · Bilan',
+				series_type: 'review',
+				form: 'interactive',
+				items
+			});
+		const algo = serie({
+			title: '1ère Spé · Espérance · Algorithmes',
+			series_type: 'algorithms',
+			form: 'typing',
+			items: [{ modele: 'Python', templateId: M3, quantity: 1, delay: 0 }]
+		});
+		const demo = serie({
+			title: '1ère Spé · Espérance · Démonstrations',
+			series_type: 'proofs',
+			form: 'typing',
+			items: [{ modele: 'Linéarité', templateId: M2, quantity: 1, delay: 0 }]
+		});
+		const formule = { modele: 'Formule', templateId: M1, quantity: 1, delay: 0 };
+		// Un bilan sans eux passe
+		expect(() => lireChapitre(fichier(chapitre([algo, demo, bilan([formule])])))).not.toThrow();
+		expect(() =>
+			lireChapitre(
+				fichier(
+					chapitre([algo, bilan([formule, { ...formule, modele: 'Python', templateId: M3 }])])
+				)
+			)
+		).toThrow(/bilan : « Python » vient de la série Algorithmes/);
+		expect(() =>
+			lireChapitre(
+				fichier(chapitre([demo, bilan([{ ...formule, modele: 'Linéarité', templateId: M2 }])]))
+			)
+		).toThrow(/bilan : « Linéarité » vient de la série Démonstrations/);
 	});
 
 	it('refuse une série sans type, un titre en double, un modèle en double', () => {
@@ -213,6 +254,16 @@ describe('ecartsSerie', () => {
 		expect(ecartsSerie(autre, s)).toEqual(['part_name', 'items']);
 		expect(ecartsSerie({ ...base, items: 'x' }, s)).toEqual(['items']);
 	});
+
+	it('voit un écart de variations retenues', () => {
+		const avecVariations = [
+			{ templateId: M1, quantity: 1, delay: 0, variations: [0, 2] },
+			{ templateId: M2, quantity: 1, delay: 0 }
+		];
+		const r = lireChapitre(fichier(chapitre([serie({ items: avecVariations })]))).series[0];
+		expect(ecartsSerie(base, r)).toEqual(['items']);
+		expect(ecartsSerie({ ...base, items: avecVariations }, r)).toEqual([]);
+	});
 });
 
 describe('estFichierDuDepot', () => {
@@ -221,5 +272,127 @@ describe('estFichierDuDepot', () => {
 		expect(estFichierDuDepot('/Users/a/wt/scripts/series/chapitres/1_SPE-x.json')).toBe(true);
 		expect(estFichierDuDepot('/tmp/essai.json')).toBe(false);
 		expect(estFichierDuDepot('scripts/series/1_SPE-x.json')).toBe(false);
+	});
+});
+
+describe('séries de Préparation (outil n° 121)', () => {
+	function prepa(plus: Record<string, unknown> = {}) {
+		return {
+			title: 'Term Spé · Préparation · Ce qu’il faut savoir de 1re',
+			section: 'Préparation',
+			items: [{ modele: 'Seuil', templateId: M3, quantity: 2, delay: 0 }],
+			...plus
+		};
+	}
+
+	it('lit une série de Préparation sans type, en Saisie par défaut', () => {
+		const c = lireChapitre(fichier(chapitre([serie(), prepa()], { niveauxPreparation: ['2'] })));
+		expect(c.series[1].section).toBe('Préparation');
+		expect(formeDe(c.series[1])).toBe('typing');
+		expect(formeDe(c.series[0])).toBe('flash');
+		expect(formeDe(lireChapitre(fichier(chapitre([prepa({ form: 'flash' })]))).series[0])).toBe(
+			'flash'
+		);
+	});
+
+	it('refuse une série de Préparation avec un type, une notion, un groupe ou une partie', () => {
+		for (const plus of [
+			{ series_type: 'course' },
+			{ notion_node_id: NOTION },
+			{ group_name: 'Seuil' },
+			{ part_name: 'Suites' }
+		]) {
+			expect(() => lireChapitre(fichier(chapitre([prepa(plus)])))).toThrow(
+				/Préparation : ni type, ni notion, ni groupe, ni partie/
+			);
+		}
+	});
+
+	it('refuse une autre section, et une série du bloc sans forme', () => {
+		expect(() => lireChapitre(fichier(chapitre([prepa({ section: 'Le cours' })])))).toThrow();
+		const { form: _form, ...sansForme } = serie();
+		expect(() => lireChapitre(fichier(chapitre([sansForme])))).toThrow(/forme requise/);
+		expect(() => lireChapitre(fichier(chapitre([sansForme])))).not.toThrow(/forme undefined/);
+	});
+
+	it('niveaux acceptés : niveauxPreparation pour la Préparation, niveauxAcceptes pour le bloc', () => {
+		const c = lireChapitre(
+			fichier(chapitre([serie(), prepa()], { niveauxAcceptes: ['2'], niveauxPreparation: ['3'] }))
+		);
+		expect(niveauxAcceptesDe(c, c.series[0])).toEqual(['2']);
+		expect(niveauxAcceptesDe(c, c.series[1])).toEqual(['3']);
+	});
+
+	it('trouve la section Préparation du modèle, refuse zéro ou deux', () => {
+		const sections = [
+			{ id: 'a', title: 'Préparation' },
+			{ id: 'b', title: 'Le cours' }
+		];
+		expect(sectionPreparation(sections)).toEqual({ id: 'a' });
+		expect(sectionPreparation(sections.slice(1))).toEqual({
+			refus: 'le modèle de chapitre n’a pas de section « Préparation »'
+		});
+		expect(sectionPreparation([...sections, { id: 'c', title: 'Préparation' }])).toEqual({
+			refus: 'le modèle de chapitre a 2 sections « Préparation »'
+		});
+	});
+});
+
+describe('completionSerie (outil n° 123)', () => {
+	const item = (templateId: string, plus: Record<string, unknown> = {}) => ({
+		templateId,
+		quantity: 1,
+		delay: 0,
+		...plus
+	});
+	const s = (items: unknown[]) => lireChapitre(fichier(chapitre([serie({ items })]))).series[0];
+
+	it('nomme les modèles ajoutés en tête, avec leur place dans le fichier', () => {
+		const r = completionSerie(
+			[{ delay: 0, quantity: 1, templateId: M2 }, item(M3)],
+			s([{ modele: 'Cours', ...item(M1) }, item(M2), item(M3)])
+		);
+		expect(r).toEqual({ ajouts: [{ place: 0, modele: 'Cours' }] });
+	});
+
+	it('accepte un ajout au milieu ou à la fin', () => {
+		expect(completionSerie([item(M1), item(M3)], s([item(M1), item(M2), item(M3)]))).toEqual({
+			ajouts: [{ place: 1, modele: M2 }]
+		});
+		expect(completionSerie([item(M1)], s([item(M1), item(M2), item(M3)]))).toEqual({
+			ajouts: [
+				{ place: 1, modele: M2 },
+				{ place: 2, modele: M3 }
+			]
+		});
+	});
+
+	it('ne voit aucun ajout quand la base et le fichier ont la même composition', () => {
+		expect(completionSerie([item(M1), item(M2)], s([item(M1), item(M2)]))).toEqual({
+			ajouts: []
+		});
+	});
+
+	it('refuse un modèle retiré du fichier', () => {
+		const r = completionSerie([item(M1), item(M2), item(M3)], s([item(M1), item(M3)]));
+		expect(r).toHaveProperty('refus');
+	});
+
+	it('refuse un changement d’ordre des modèles déjà en base', () => {
+		const r = completionSerie([item(M1), item(M2)], s([item(M3), item(M2), item(M1)]));
+		expect(r).toHaveProperty('refus');
+	});
+
+	it('refuse un réglage changé d’un modèle déjà en base', () => {
+		expect(completionSerie([item(M1)], s([item(M3), item(M1, { quantity: 2 })]))).toHaveProperty(
+			'refus'
+		);
+		expect(
+			completionSerie([item(M1)], s([item(M3), item(M1, { variations: [0, 1] })]))
+		).toHaveProperty('refus');
+	});
+
+	it('refuse une composition illisible en base', () => {
+		expect(completionSerie('x', s([item(M1)]))).toHaveProperty('refus');
 	});
 });

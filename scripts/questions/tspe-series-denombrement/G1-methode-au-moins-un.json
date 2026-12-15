@@ -1,0 +1,180 @@
+{
+	"id": "e2ccbd07-a7b9-4d80-83f5-04eb9f1bf482",
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-318"
+	},
+	"title": "Méthode : dénombrer avec « au moins un »",
+	"description": "Choisir la démarche sans calculer : « au moins un » se compte par le contraire",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une classe compte $12$ filles et $10$ garçons. On veut compter les comités de $4$ élèves qui comptent **au moins un garçon**. Sans calculer : quelle démarche suivre ?\n\n```choix\n- compter tous les comités, puis retirer ceux qui n'ont aucun garçon\n- compter seulement les comités qui n'ont aucun garçon\n- choisir d'abord un garçon, puis les $3$ autres élèves parmi les $21$ restants\n- multiplier le nombre de garçons par le nombre de comités\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de « au moins un garçon » est « aucun garçon » : des comités de $4$ filles.",
+					"Nombre cherché : $\\dbinom{22}{4}-\\dbinom{12}{4}$.",
+					"Choisir d'abord un garçon compte plusieurs fois un comité qui a deux garçons ou plus."
+				]
+			},
+			"hint": "« Au moins un » réunit beaucoup de cas (un, deux, trois…). Son contraire, lui, n'en a qu'un."
+		},
+		{
+			"statement": "Un code est formé de $4$ chiffres de $0$ à $9$, répétitions permises. On veut compter les codes qui contiennent **au moins un $7$**. Sans calculer : quelle démarche suivre ?\n\n```choix\n- compter tous les codes, puis retirer ceux qui n'ont aucun $7$\n- compter seulement les codes qui n'ont aucun $7$\n- placer d'abord un $7$ à l'un des $4$ rangs, puis compléter avec $3$ chiffres quelconques\n- retirer $1$ au nombre total de codes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de « au moins un $7$ » est « aucun $7$ » : $9$ choix par chiffre.",
+					"Nombre cherché : $10^4-9^4$.",
+					"Placer d'abord un $7$ compte plusieurs fois le code $7777$, ou $7177$."
+				]
+			},
+			"hint": "« Au moins un » réunit beaucoup de cas (un, deux, trois…). Son contraire, lui, n'en a qu'un."
+		},
+		{
+			"statement": "On tire simultanément $5$ cartes d'un jeu de $32$ cartes. On veut compter les mains qui contiennent **au moins un as**. Sans calculer : quelle démarche suivre ?\n\n```choix\n- compter tous les mains, puis retirer ceux qui n'ont aucun as\n- compter seulement les mains qui n'ont aucun as\n- choisir d'abord un as, puis les $4$ autres cartes parmi les $31$ restantes\n- compter les mains qui ont exactement un as\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de « au moins un as » est « aucun as » : $5$ cartes parmi les $28$ autres.",
+					"Nombre cherché : $\\dbinom{32}{5}-\\dbinom{28}{5}$.",
+					"Choisir d'abord un as compte plusieurs fois les mains à deux as ou plus."
+				]
+			},
+			"hint": "« Au moins un » réunit beaucoup de cas (un, deux, trois…). Son contraire, lui, n'en a qu'un."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "contraire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aucun seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un garçon d'abord",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "contraire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aucun seulement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un 7 d'abord",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : moins 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "contraire",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aucun seulement",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un as d'abord",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : exactement un",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,724 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Se repérer et se déplacer dans l'espace : les vecteurs",
+		"id": "504c0704-b722-4b20-a5e0-fe361f9a8fc1"
+	},
+	"grade": "T_SPE",
+	"niveauxAcceptes": [],
+	"niveauxPreparation": ["2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "24ac6317-1d25-4495-9536-47ea556b8329",
+			"title": "Term Spé · Combinaisons linéaires · Cours",
+			"series_type": "course",
+			"notion": "vecteurs de l'espace",
+			"notion_node_id": "5ac82044-a866-4723-8f80-465779049f9a",
+			"part_name": "Vecteurs, droites et plans",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : vecteurs de l'espace, translations et combinaisons linéaires",
+					"templateId": "ed8e5c1f-179e-471d-83c6-da4d40796348",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : parallélogramme, translations et combinaisons linéaires dans l'espace",
+					"templateId": "c5f2f4b4-1c5c-4e47-9099-395e92db251f",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Combinaisons linéaires"
+		},
+		{
+			"id": "d2a1f97f-7c24-4dc6-865e-c01fb077ef1d",
+			"title": "Term Spé · Combinaisons linéaires · Applications",
+			"series_type": "applications",
+			"notion": "vecteurs de l'espace",
+			"notion_node_id": "5ac82044-a866-4723-8f80-465779049f9a",
+			"part_name": "Vecteurs, droites et plans",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : tracer une combinaison linéaire de vecteurs",
+					"templateId": "7ce9936b-7835-4b99-9e2b-f3644f2956af",
+					"quantity": 5,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : exprimer un vecteur à l'aide des arêtes",
+					"templateId": "d7a361ca-3a71-430a-82e4-720a1b14c0ad",
+					"quantity": 3,
+					"delay": 0
+				}
+			],
+			"group_name": "Combinaisons linéaires"
+		},
+		{
+			"id": "aa5eff46-c2d1-4cc0-81ca-a6e975836314",
+			"title": "Term Spé · Droites et colinéarité · Cours",
+			"series_type": "course",
+			"notion": "colinéarité et alignement",
+			"notion_node_id": "88f73ff0-dbc1-44ff-b20b-f8ba1ade6d80",
+			"part_name": "Vecteurs, droites et plans",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Droite : un point et un vecteur directeur",
+					"templateId": "d3ae0ac1-2a8e-4d07-bad1-f5d396297313",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : droites de l'espace et vecteurs colinéaires",
+					"templateId": "e931ae8f-e575-4dea-b036-beceef360ae6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les vecteurs directeurs et la colinéarité",
+					"templateId": "bc0e677f-3ea7-4ee4-9514-b3a37ebdc175",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Droites et colinéarité"
+		},
+		{
+			"id": "4d7cbe44-16ae-485b-b3e7-bd477ce5004d",
+			"title": "Term Spé · Droites et colinéarité · Applications",
+			"series_type": "applications",
+			"notion": "colinéarité et alignement",
+			"notion_node_id": "88f73ff0-dbc1-44ff-b20b-f8ba1ade6d80",
+			"part_name": "Vecteurs, droites et plans",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : vecteurs colinéaires, points alignés",
+					"templateId": "affceacd-5dab-474e-aa7e-75d2d542a935",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : trois points alignés ?",
+					"templateId": "40ddef82-52e9-4e2a-8073-e87c7b8918ed",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : lire un vecteur directeur d'une droite sur un cube",
+					"templateId": "614d481b-fdf7-43e5-9bec-84aa18aaa493",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Droites et colinéarité"
+		},
+		{
+			"id": "47eed59c-4c88-4a98-981f-2bd52345ee22",
+			"title": "Term Spé · Plans et coplanarité · Cours",
+			"series_type": "course",
+			"notion": "coplanarité et décomposition",
+			"notion_node_id": "4c2e809b-040c-48ab-8386-b12e13951050",
+			"part_name": "Vecteurs, droites et plans",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Plan : un point et deux vecteurs non colinéaires",
+					"templateId": "66685cd0-b15c-4592-a791-31aa7bef4f62",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : plans de l'espace et vecteurs coplanaires",
+					"templateId": "7463ee64-823b-4a1d-a678-f5d2528dd96f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : direction d'un plan et coplanarité",
+					"templateId": "48ed0fea-7b64-46f1-b47f-ccc26158486a",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Plans et coplanarité"
+		},
+		{
+			"id": "adfe07f3-c0be-4425-950b-a4d7489d16ff",
+			"title": "Term Spé · Plans et coplanarité · Applications",
+			"series_type": "applications",
+			"notion": "coplanarité et décomposition",
+			"notion_node_id": "4c2e809b-040c-48ab-8386-b12e13951050",
+			"part_name": "Vecteurs, droites et plans",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : décomposer un vecteur, vecteurs coplanaires",
+					"templateId": "ac94a453-5a3f-43f0-9984-d832e9117263",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : coplanarité et parallélisme sur un cube",
+					"templateId": "a45a315b-9610-4452-9ab3-df00d5eb24bf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Espace : trois vecteurs du cube sont-ils coplanaires ?",
+					"templateId": "bd038c3e-e76a-44bb-8152-439a82512fd1",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Plans et coplanarité"
+		},
+		{
+			"id": "a83f872d-ece6-476a-bbee-dd2eaaff9d7a",
+			"title": "Term Spé · Alignement et coplanarité · Méthodes",
+			"series_type": "methods",
+			"notion": "Espace",
+			"notion_node_id": "8f7d9107-69f8-42ab-bfaa-db1f65e8b5dd",
+			"part_name": "Vecteurs, droites et plans",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : alignement, point d'un plan, parallélisme : quelle démarche",
+					"templateId": "e3212625-405c-488e-9d6a-493e381e08e1",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes d'une preuve de coplanarité par les coordonnées",
+					"templateId": "2ef75a32-cda6-4083-b2f9-1179aa7bf561",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Alignement et coplanarité"
+		},
+		{
+			"id": "f0aeeba8-c19b-4824-803a-4f675593e90a",
+			"title": "Term Spé · Vecteurs, droites et plans · Bilan",
+			"series_type": "review",
+			"notion": "Espace",
+			"notion_node_id": "8f7d9107-69f8-42ab-bfaa-db1f65e8b5dd",
+			"part_name": "Vecteurs, droites et plans",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Espace : tracer une combinaison linéaire de vecteurs",
+					"templateId": "7ce9936b-7835-4b99-9e2b-f3644f2956af",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : exprimer un vecteur à l'aide des arêtes",
+					"templateId": "d7a361ca-3a71-430a-82e4-720a1b14c0ad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Droite : un point et un vecteur directeur",
+					"templateId": "d3ae0ac1-2a8e-4d07-bad1-f5d396297313",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : vecteurs colinéaires, points alignés",
+					"templateId": "affceacd-5dab-474e-aa7e-75d2d542a935",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : trois points alignés ?",
+					"templateId": "40ddef82-52e9-4e2a-8073-e87c7b8918ed",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Plan : un point et deux vecteurs non colinéaires",
+					"templateId": "66685cd0-b15c-4592-a791-31aa7bef4f62",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : décomposer un vecteur, vecteurs coplanaires",
+					"templateId": "ac94a453-5a3f-43f0-9984-d832e9117263",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : coplanarité et parallélisme sur un cube",
+					"templateId": "a45a315b-9610-4452-9ab3-df00d5eb24bf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : parallélogramme, translations et combinaisons linéaires dans l'espace",
+					"templateId": "c5f2f4b4-1c5c-4e47-9099-395e92db251f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les vecteurs directeurs et la colinéarité",
+					"templateId": "bc0e677f-3ea7-4ee4-9514-b3a37ebdc175",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : lire un vecteur directeur d'une droite sur un cube",
+					"templateId": "614d481b-fdf7-43e5-9bec-84aa18aaa493",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : direction d'un plan et coplanarité",
+					"templateId": "48ed0fea-7b64-46f1-b47f-ccc26158486a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : trois vecteurs du cube sont-ils coplanaires ?",
+					"templateId": "bd038c3e-e76a-44bb-8152-439a82512fd1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : alignement, point d'un plan, parallélisme : quelle démarche",
+					"templateId": "e3212625-405c-488e-9d6a-493e381e08e1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes d'une preuve de coplanarité par les coordonnées",
+					"templateId": "2ef75a32-cda6-4083-b2f9-1179aa7bf561",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "98d95634-cea0-42ad-93fb-4a3e78f80a0d",
+			"title": "Term Spé · Vecteurs, droites et plans · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "combinaison linéaire",
+			"notion_node_id": "d101bb12-4dfd-4e7a-9b95-72795c37a430",
+			"part_name": "Vecteurs, droites et plans",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Barycentre de trois ou quatre points de l'espace",
+					"templateId": "77581bce-b0b6-459b-bbdc-fda93623fc8d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Associativité du barycentre : bimédianes d'un tétraèdre",
+					"templateId": "27203b17-d0a1-4e55-9d8f-fee3e7ffa88c",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Fonction vectorielle de Leibniz",
+					"templateId": "e50f68d0-ae5f-4a5d-b4c7-28a4a9da2e30",
+					"quantity": 3,
+					"delay": 0
+				}
+			],
+			"group_name": "Pour aller plus loin"
+		},
+		{
+			"id": "3b7dd9a1-89fb-45ae-a89c-31301d0c3b27",
+			"title": "Term Spé · Bases et décomposition · Cours",
+			"series_type": "course",
+			"notion": "coplanarité et décomposition",
+			"notion_node_id": "4c2e809b-040c-48ab-8386-b12e13951050",
+			"part_name": "Bases, repères et positions relatives",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : bases d'un plan et de l'espace, décomposition",
+					"templateId": "0678eb00-c693-411c-9c76-db75668b6763",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les bases de l'espace",
+					"templateId": "47610c7f-560e-419d-a367-2814f776ec66",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Bases et décomposition"
+		},
+		{
+			"id": "04659230-2557-448c-821a-dd398cd32471",
+			"title": "Term Spé · Bases et décomposition · Applications",
+			"series_type": "applications",
+			"notion": "coplanarité et décomposition",
+			"notion_node_id": "4c2e809b-040c-48ab-8386-b12e13951050",
+			"part_name": "Bases, repères et positions relatives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : deux vecteurs forment-ils une base d'un plan ?",
+					"templateId": "4c19f2cb-1c90-4b43-83ad-521ee4edb1f0",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : trois vecteurs forment-ils une base ?",
+					"templateId": "f9df1cd9-9791-42a3-bb5f-c0c84ad84d9c",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : coordonnées d'un vecteur dans une base",
+					"templateId": "63669e60-3140-4f55-8d5e-cc9d390adaf1",
+					"quantity": 3,
+					"delay": 0
+				}
+			],
+			"group_name": "Bases et décomposition"
+		},
+		{
+			"id": "5e02cdc8-cfff-46fb-ab0f-196287438d64",
+			"title": "Term Spé · Repères et coordonnées · Cours",
+			"series_type": "course",
+			"notion": "coordonnées",
+			"notion_node_id": "091bc001-bf79-42b3-8ac0-33046883d0e5",
+			"part_name": "Bases, repères et positions relatives",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : repère de l'espace et coordonnées",
+					"templateId": "f93ee7db-8680-4aea-bb8d-50c12b5d3868",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : coordonnées d'un vecteur, d'un milieu, d'une image dans l'espace",
+					"templateId": "63c1caf8-2f3d-447d-95a9-b04a307cb31f",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Repères et coordonnées"
+		},
+		{
+			"id": "ac340953-9741-4e03-b796-a6a9001c7ad2",
+			"title": "Term Spé · Repères et coordonnées · Applications",
+			"series_type": "applications",
+			"notion": "coordonnées",
+			"notion_node_id": "091bc001-bf79-42b3-8ac0-33046883d0e5",
+			"part_name": "Bases, repères et positions relatives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : coordonnées d'un point dans un repère du cube",
+					"templateId": "d2ad4df0-bbb6-4fa3-9d16-f55794249e65",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : coordonnées de vecteurs et de points",
+					"templateId": "d6938108-2f87-430c-bc69-c2b148356087",
+					"quantity": 6,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : translations",
+					"templateId": "158e5e1a-c501-404e-b270-253c2b9e86a3",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Repères et coordonnées"
+		},
+		{
+			"id": "ec237a4f-0392-4729-97ac-0bbf68057289",
+			"title": "Term Spé · Positions relatives · Cours",
+			"series_type": "course",
+			"notion": "positions relatives et intersections",
+			"notion_node_id": "2fa8e507-20f2-4cb1-b95e-ec43eaab12a3",
+			"part_name": "Bases, repères et positions relatives",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : positions relatives de droites et de plans",
+					"templateId": "177e8d74-d452-4f0b-850c-73d1d08b0ad2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les positions relatives dans l'espace",
+					"templateId": "88d8eb70-3083-4010-bafc-e494a1cf5b9b",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Positions relatives"
+		},
+		{
+			"id": "74d5e053-0003-4ba3-ad09-182d5b24c1f5",
+			"title": "Term Spé · Positions relatives · Méthodes",
+			"series_type": "methods",
+			"notion": "positions relatives et intersections",
+			"notion_node_id": "2fa8e507-20f2-4cb1-b95e-ec43eaab12a3",
+			"part_name": "Bases, repères et positions relatives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : parallélisme et intersection dans l'espace : quelle démarche",
+					"templateId": "bca34573-e58d-4c99-bf77-6f2f3730a301",
+					"quantity": 3,
+					"delay": 0
+				}
+			],
+			"group_name": "Positions relatives"
+		},
+		{
+			"id": "2716fdd4-91e6-4e32-912b-4f9cb988b5a8",
+			"title": "Term Spé · Positions relatives · Applications",
+			"series_type": "applications",
+			"notion": "positions relatives et intersections",
+			"notion_node_id": "2fa8e507-20f2-4cb1-b95e-ec43eaab12a3",
+			"part_name": "Bases, repères et positions relatives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : position relative de deux droites",
+					"templateId": "d6d9d5f7-8af1-45ba-aa9f-fb5f9e0fc82e",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : position relative d'une droite et d'un plan",
+					"templateId": "f61cd451-0435-4fa7-ba72-93b1f98f65b8",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : position relative de deux plans",
+					"templateId": "14a02a32-092f-4c1c-83cc-44f912c66f43",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : coplanarité et parallélisme sur un cube",
+					"templateId": "a45a315b-9610-4452-9ab3-df00d5eb24bf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			],
+			"group_name": "Positions relatives"
+		},
+		{
+			"id": "183684ba-a617-497e-bba3-e29a19886fd1",
+			"title": "Term Spé · Configurations de l'espace · Problèmes",
+			"series_type": "problems",
+			"notion": "Espace",
+			"notion_node_id": "8f7d9107-69f8-42ab-bfaa-db1f65e8b5dd",
+			"part_name": "Bases, repères et positions relatives",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Espace : droite parallèle à un plan dans un tétraèdre",
+					"templateId": "24341535-1e55-4e09-bd1c-0b1a320dc9f8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : points alignés ou coplanaires dans un cube",
+					"templateId": "97639918-b3d2-45e4-af69-a937fa8f63f4",
+					"quantity": 2,
+					"delay": 0
+				}
+			],
+			"group_name": "Configurations de l'espace"
+		},
+		{
+			"id": "85dd3591-f239-4228-9489-a578644e3986",
+			"title": "Term Spé · Bases, repères et positions relatives · Bilan",
+			"series_type": "review",
+			"notion": "Espace",
+			"notion_node_id": "8f7d9107-69f8-42ab-bfaa-db1f65e8b5dd",
+			"part_name": "Bases, repères et positions relatives",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Espace : deux vecteurs forment-ils une base d'un plan ?",
+					"templateId": "4c19f2cb-1c90-4b43-83ad-521ee4edb1f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : trois vecteurs forment-ils une base ?",
+					"templateId": "f9df1cd9-9791-42a3-bb5f-c0c84ad84d9c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : coordonnées d'un vecteur dans une base",
+					"templateId": "63669e60-3140-4f55-8d5e-cc9d390adaf1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : coordonnées d'un point dans un repère du cube",
+					"templateId": "d2ad4df0-bbb6-4fa3-9d16-f55794249e65",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : coordonnées de vecteurs et de points",
+					"templateId": "d6938108-2f87-430c-bc69-c2b148356087",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : translations",
+					"templateId": "158e5e1a-c501-404e-b270-253c2b9e86a3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : position relative de deux droites",
+					"templateId": "d6d9d5f7-8af1-45ba-aa9f-fb5f9e0fc82e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : position relative d'une droite et d'un plan",
+					"templateId": "f61cd451-0435-4fa7-ba72-93b1f98f65b8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : position relative de deux plans",
+					"templateId": "14a02a32-092f-4c1c-83cc-44f912c66f43",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : coplanarité et parallélisme sur un cube",
+					"templateId": "a45a315b-9610-4452-9ab3-df00d5eb24bf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les bases de l'espace",
+					"templateId": "47610c7f-560e-419d-a367-2814f776ec66",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : coordonnées d'un vecteur, d'un milieu, d'une image dans l'espace",
+					"templateId": "63c1caf8-2f3d-447d-95a9-b04a307cb31f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les positions relatives dans l'espace",
+					"templateId": "88d8eb70-3083-4010-bafc-e494a1cf5b9b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : parallélisme et intersection dans l'espace : quelle démarche",
+					"templateId": "bca34573-e58d-4c99-bf77-6f2f3730a301",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : droite parallèle à un plan dans un tétraèdre",
+					"templateId": "24341535-1e55-4e09-bd1c-0b1a320dc9f8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espace : points alignés ou coplanaires dans un cube",
+					"templateId": "97639918-b3d2-45e4-af69-a937fa8f63f4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "518f750b-1a76-4d20-b4e8-399bf5c1c178",
+			"title": "Term Spé · Préparation · Calculer avec les vecteurs du plan",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Représenter la somme de deux vecteurs",
+					"templateId": "51192dc4-78df-4d5d-b6be-7062f456cef3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Produit d'un vecteur par un réel",
+					"templateId": "8d099a87-ac26-4c0c-98fd-39cf18be69f2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Vecteurs colinéaires, sur la figure",
+					"templateId": "da5554a9-71e7-46e7-92d6-b42f808a791f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un vecteur avec deux vecteurs non colinéaires",
+					"templateId": "1422eeb1-1915-4c40-841f-5e08cffb89fb",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e440ec2a-9564-4f7e-b4de-857605e560d6",
+			"title": "Term Spé · Préparation · Coordonnées et colinéarité dans le plan",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Coordonnées du vecteur AB",
+					"templateId": "5a97d95a-8d28-40d6-a64c-79dbad34bc63",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Milieu d'un segment et vecteurs",
+					"templateId": "37a1b7ab-94c8-4ad7-9286-934d10cc7b5f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Quatrième sommet d'un parallélogramme",
+					"templateId": "9bc52d3e-417f-42c4-b747-3e0db2997acf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Critère de colinéarité",
+					"templateId": "84227334-c406-4d8f-a25a-ca0024599ae3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Trois points alignés ?",
+					"templateId": "6514d084-b34e-4277-9e13-c1e3e65e0b78",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

@@ -18,11 +18,27 @@ import {
 import { assignmentCopyScope, copyDisplayNumbers } from '#lib/worksheets/worksheet-copy.ts';
 
 const user = vi.hoisted(() => ({ id: '' }));
+// Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/worksheets/student-assignment-view.ts', async () =>
+	(
+		await import('#lib/server/worksheets/__tests__/student-assignment-view-mock.ts')
+	).reachesEveryAssignment({
+		// La version du décor (FICHE_VERSION_ID) : la numérotation recoupe les lignes par version
+		worksheet_version_id: '550e8400-e29b-41d4-a716-4466554403f2',
+		worksheet_track_id: 'declinaison-de-la-vue'
+	})
+);
+vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) =>
+	(await import('#lib/server/worksheets/__tests__/track-labels-mock.ts')).allLinesInTrack(
+		await importOriginal()
+	)
+);
 vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireRole: async () => ({ user: { id: user.id } })
 }));
 
 const WORKSHEET_ID = '550e8400-e29b-41d4-a716-446655440011';
+const FICHE_VERSION_ID = '550e8400-e29b-41d4-a716-4466554403f2';
 const ASSIGNMENT_ID = '550e8400-e29b-41d4-a716-446655440010';
 const STUDENTS = [1, 2, 3, 4, 5, 6].map((n) => `550e8400-e29b-41d4-a716-44665544050${n}`);
 const CONFIG = { shuffle_exercises: true };
@@ -30,6 +46,8 @@ const EXERCISE = twoLevelExercise();
 
 const ROWS = [1, 2, 3, 4, 5, 6].map((n) => ({
 	id: `550e8400-e29b-41d4-a716-4466554401${n}0`,
+	line_id: `550e8400-e29b-41d4-a716-4466554401${n}0`,
+	worksheet_version_id: FICHE_VERSION_ID,
 	section_id: null,
 	position: n
 }));
@@ -38,18 +56,19 @@ const REPORTED = ROWS[0];
 const ASSIGNMENT = {
 	id: ASSIGNMENT_ID,
 	worksheet_id: WORKSHEET_ID,
+	worksheet_version_id: FICHE_VERSION_ID,
 	guidance_level: 'guided',
 	individualized: true
 };
 
-function copyNumber(studentId: string): number {
+function copyNumber(studentId: string): string {
 	return copyDisplayNumbers(ROWS, [], assignmentCopyScope(ASSIGNMENT, { studentId }), CONFIG).get(
 		REPORTED.id
 	)!;
 }
 
 /** Un élève dont le numéro diffère de la position : le test prouve quelque chose */
-const STUDENT = STUDENTS.find((s) => copyNumber(s) !== REPORTED.position)!;
+const STUDENT = STUDENTS.find((s) => copyNumber(s) !== String(REPORTED.position))!;
 
 const REPORT = {
 	id: '550e8400-e29b-41d4-a716-446655440030',
@@ -118,7 +137,7 @@ async function tabList(mock = supabase()) {
 		locals: { supabase: mock.client } as unknown as App.Locals,
 		params: { assignmentId: ASSIGNMENT_ID }
 	} as never);
-	return ((await response.json()) as { reports: Array<{ exercise_position: number | null }> })
+	return ((await response.json()) as { reports: Array<{ exercise_position: string | null }> })
 		.reports;
 }
 
@@ -128,7 +147,7 @@ async function ownList(mock = supabase()) {
 		locals: { supabase: mock.client } as unknown as App.Locals,
 		url: new URL('http://localhost/api/student/reports')
 	} as never);
-	return ((await response.json()) as { reports: Array<{ exercise_position: number | null }> })
+	return ((await response.json()) as { reports: Array<{ exercise_position: string | null }> })
 		.reports;
 }
 
@@ -140,7 +159,7 @@ async function created(mock = supabase()) {
 		locals: { supabase: mock.client } as unknown as App.Locals,
 		request: { json: async () => ({ description: 'Il manque une parenthèse' }) }
 	} as never);
-	return ((await response.json()) as { report: { exercise_position: number | null } }).report;
+	return ((await response.json()) as { report: { exercise_position: string | null } }).report;
 }
 
 describe('signalements de l’élève : numéro de SA copie', () => {

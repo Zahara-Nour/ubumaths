@@ -53,6 +53,9 @@ import type { Interval } from '#lib/math/intervals/types.ts';
 import type { Sign } from '../types';
 import { evaluate } from '../../eval/evaluate';
 import { substitute } from '../../eval/substitute';
+import { isOpposite } from '../../guards';
+import { negateSign, signOfProduct, signOfQuotient } from '../rules';
+import { analyzeExpressionStructure, determineSignOnInterval } from './interval-sign';
 
 // =============================================================================
 // Constants
@@ -188,6 +191,58 @@ export function sampleSignOnInterval(
 	}
 
 	return afterFarBound(sign, interval);
+}
+
+/**
+ * Le signe d'un produit ou d'un quotient, lu FACTEUR PAR FACTEUR : chaque
+ * facteur que les règles ne tranchent pas est échantillonné seul, puis la
+ * règle des signes conclut. Le reste : `sampleSignOnInterval` sur le tout.
+ *
+ * ⚠️ Échantillonner le produit entier lisait « nul » quand un facteur est
+ * minuscule : (x − 50)·e^{−x} vaut ≈ 10⁻²³ sur ]50 ; +∞[, sous la tolérance,
+ * et `(x-50)*e^(-x) > 0` répondait S = ∅ (V164, 2026-12-06). Seul, chaque
+ * facteur se mesure.
+ *
+ * Pourquoi c'est sûr : l'intervalle est pris entre deux zéros ou valeurs
+ * interdites consécutifs de f. Un zéro d'un facteur, là où les autres sont
+ * définis, est un zéro de f ; un zéro d'un dénominateur est une valeur
+ * interdite. Aucun facteur ne change donc de signe sur l'intervalle.
+ */
+export function sampleSignByFactors(
+	expr: MathNode,
+	variable: string,
+	interval: Interval,
+	options?: SamplingOptions
+): Sign {
+	const structure = analyzeExpressionStructure(expr, variable);
+	const factors = structure.components ?? [];
+	// Un « nul » lu par échantillonnage ne se croit pas pour un facteur : un
+	// facteur minuscule de signe certain (e^{−x} − e^{−2x} ≈ 10⁻³¹ vers 70)
+	// rendait tout le produit « nul », et `(e^(-x)-e^(-2x))*(x-70) > 0` une
+	// réponse fausse donnée pour complète (revue de V164). Il vaut « inconnu »,
+	// et le « nul » du produit entier échantillonné, minuscule lui aussi, ne se
+	// croit pas davantage : le signe reste inconnu, la réponse « partielle ».
+	let sampledZeroFactor = false;
+	const factorSign = (factor: MathNode): Sign => {
+		const sign = determineSignOnInterval(factor, variable, interval);
+		if (sign !== 'unknown') return sign;
+		const sampled = sampleSignByFactors(factor, variable, interval, options);
+		if (sampled !== 'zero') return sampled;
+		sampledZeroFactor = true;
+		return 'unknown';
+	};
+
+	let combined: Sign = 'unknown';
+	if (structure.type === 'product' && factors.length === 1 && isOpposite(factors[0])) {
+		combined = negateSign(factorSign(factors[0].operand));
+	} else if (structure.type === 'product' && factors.length > 1) {
+		combined = factors.map(factorSign).reduce((acc, sign) => signOfProduct(acc, sign));
+	} else if (structure.type === 'quotient' && factors.length === 2) {
+		combined = signOfQuotient(factorSign(factors[0]), factorSign(factors[1]));
+	}
+	if (combined !== 'unknown') return combined;
+	const whole = sampleSignOnInterval(expr, variable, interval, options);
+	return whole === 'zero' && sampledZeroFactor ? 'unknown' : whole;
 }
 
 /**

@@ -17,10 +17,17 @@ _Ménage du 2026-11-28 : n° 41 et 46 passés au § 4 ; #2914 vérifié dans la 
 
 ## 1. À faire
 
+_2026-12-13 : n° 123 passé au § 4 ; aucun outil à faire._
+
+_2026-12-12 : n° 121 passé au § 4 ; aucun outil à faire._
+
+_2026-12-11 : n° 120 passé au § 4._
+
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste | Points | Où c'est écrit | État |
-| --- | ------------- | ------ | -------------- | ---- |
+| #   | Outil / geste                                                                                                                                                                                                                                                                        | Points                                                                           | Où c'est écrit                                                                           | État                         |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------- |
+| 124 | Erreur prévue sur une case **choix écrite par l'auteur** (message propre à chaque mauvaise option) : le générateur la refuse (« une erreur prévue ne va que dans une case à écriture mathématique ordinaire… ») ; `expectedErrorOfChoice` ne sert qu'au QCM tiré des erreurs prévues | Cours et Méthodes en choix de tous les chapitres (TSPE-345, 352, 354, 560, 561…) | `docs/archive/wip/series-tspe-produit-scalaire-progress.md` (phase 0 du lot, 2026-12-14) | À faire, à soumettre à David |
 
 ## 2. Transformations géométriques
 
@@ -70,6 +77,20 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 2-452, 454, 351 (Q6, `questions-2de` l. 222) ; CP-053, 063-066, 074 ; 6e (« non évaluable », `questions-6` l. 173).
 
 ## 4. Livré (pour mémoire)
+
+Compléter une série de Préparation déjà enregistrée depuis le fichier du chapitre (ancien n° 123 : ajouter les modèles dans ses `items`, en tête ou à une autre place ; `creer-series-chapitre.ts` les écrit, simulation d'abord, « à compléter : + n modèle(s) — … », `--publier` par David ; seuls des ajouts, retrait / ordre / réglage changé seulement signalés, série verrouillée par une évaluation commencée laissée) — #4003, 2026-12-13, lot `completer-serie`.
+
+Étapes de `.simplifier` pour un calcul de nombres (ancien n° 122 : `pedagogical-simplify/number-calculation.ts`, intention `auto`, sans lettre ; quotient de complexes par le conjugué `(3+i)/(2−i)` → `1 + i`, racine chassée d'un dénominateur numérique par la quantité conjuguée `1/(√2−1)` → `1 + √2`, valeurs remarquables de arcsin, arccos, arctan, factorielles et binomiaux `10!/6!` → `10 × 9 × 8 × 7` → `5040`, `binom(10;2)` → `45`, rien de calculé au-delà de `20!` ; note pour `arcsin(2)` et `(1,5)!`) — #3991, 2026-12-13, lot `122`.
+
+Séries de Préparation d'un modèle de chapitre (ancien n° 121 : dans le fichier du chapitre, `"section": "Préparation"` sur une série neuve sans type, `niveauxPreparation` pour ses modèles des niveaux antérieurs, forme facultative (Saisie) ; `creer-series-chapitre.ts` la range dans la section « Préparation » du modèle, à la suite ; phase 0 : séries neuves adaptées au chapitre, jamais celles du niveau antérieur rattachées telles quelles) — #3907, 2026-12-12, lot `121`.
+
+Remplir une zone bordée d'arcs (ancien n° 120 : `zone(coin, [arc], coin, [arc], …)`, entre deux coins tout droit ou le long de l'arc cité, petit arc sur un cercle ; sans bord, sous les traits, bleu 30 % par défaut ; constructions animées et bloc ` ```figure ` (écran et PDF) ; rosace, Reuleaux, ogive du lot 4 de `/constructions` à remplir dans une PR de contenu à part) — #3868, 2026-12-11.
+
+Opération posée, placer les nombres (ancien n° 119 : ` ```operation ` avec `placer: oui`, addition et soustraction à remplir ; nombres collés à gauche, l'élève décale chaque ligne avec ◀ ▶ puis calcule et pose la virgule ; juste si bien placés et résultat juste ; ligne mal placée surlignée ; PDF : calcul en ligne au-dessus d'un quadrillage vide) — #3838, 2026-12-10, lot `operation-placer` ; modèles : 8 « Place les nombres, puis calcule » (CE1 → 6e, addition et soustraction) publiés le 2026-12-10 (#3839, #3841, chantier [`questions-operation-placer`](../archive/wip/questions-operation-placer-progress.md), clos)
+
+Probabilité sans déclarer X (ancien n° 118 : `binomiale(10 ; 0,5 ; 3)` → P(X = 3), `binomialecumul(…)` → P(X ⩽ 3), de même `géométrique(…)`, `géométriquecumul(…)` ; un nombre dans un calcul, calculatrice et Atelier) — #3754, 2026-12-07, lot `lois-ecriture`
+
+Loi déclarée par l'écriture du cours (ancien n° 117 : `X ~ B(10 ; 0,5)`, `X ~ binomiale(10 ; 0,5)`, `X suit B(10 ; 0,5)`, et G, U, E, N, P, T, χ² dans l'Atelier ; `N(μ ; σ²)` avec la variance ; `X = B(10 ; 0,5)` refusé ; calculatrice : binomiale et géométrique, touche « ~ ») — #3751
 
 Fraction irréductible, décimal refusé (ancien n° 113 : forme exigée `reducedFraction`, éditeur « Fraction irréductible (−12/5 ; décimal refusé) » ; signe devant la barre juste, au numérateur ou au dénominateur ½ point ; décimal de même valeur refusé ; fraction à réduire, `÷`, `:`, n/1 refusés ; entier seul juste) — #3595, #3598, 2026-12-02, lot `fraction-signe`. Débouchés : 2-249 a692569a v8, 5-047 d4f38d30 v6 (bascule à faire par migration de contenu).
 
@@ -286,3 +307,5 @@ utilisé par `ce2-7c/08` (CE2-082) ; aucun modèle n'utilise encore les contrôl
 `bissectrice`, ni le patron `designer:` / `completer:`, ni la trotteuse — **recommandé** (2026-11-09) : un modèle témoin par contrôle (6e : médiatrice, bissectrice 6-172, angle, mesure), seul moyen de les exercer de bout en bout ; **ordre décidé par David le 2026-11-09** : ces témoins d'abord (lot 11 de `questions-6`, [journal § 25](../archive/wip/questions-6-progress.md)), puis le n° 24 du § 1 ; `ce2-11/04`, `05` sans `spacesFromFourDigits` (01, 02, 03, 06 l'ont) ; CM2-082 à 084, 153 attendent leurs modèles (1SPE-306 : fait, `questions-1spe-analyse`). Point au tiers d'une arête (` ```solide ` `M tel que AM = 1/3 AB`, `graduer: AB 3`, ancien n° 65) : une variation « au tiers » du modèle N3 de TSPE-332 (`idees-tle-geometrie-espace`, s'arrête aux quarts).
 
 **Base locale, emploi du temps du prof** (2026-11-24, chantier `verifs-auto`) : le prof local (`teacher@local.test`) n'a pas d'école à emploi du temps (« Aucun emploi du temps n'est configuré pour votre école » sur la page Classes), donc ajouter ou supprimer un créneau ne se joue pas en local. Manque : des périodes pour son école dans `pnpm db:seed-riche`. Le test attend, sauté en le disant : `e2e/verifs/creneau-paquet9.spec.ts` (#2825).
+
+**Cahier de texte, séance ancienne dont le contenu est rattaché au programme plus tard** (2026-12-09, chantier `cahier-de-texte`, Q3 de la PR 4) : Avancement et « vu en classe » lisent la couverture enregistrée (`journal_entry_points`) ; une séance qui cite un exercice, un modèle ou une série rattaché au programme après coup ne s'y allume qu'une fois réenregistrée. Choix (a) de David : on laisse ainsi. Suite notée : (b) au rattachement d'un contenu (tags de modèle, exercices de fiche, composition de série), réconcilier les séances qui le citent — tous les chemins de rattachement à brancher, avec tests.

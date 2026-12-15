@@ -186,7 +186,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 		// mélangé compris. Pas `position`, qui redémarre à 1 dans chaque section.
 		const numbering =
 			(reports ?? []).length > 0
-				? await fetchCopyNumbering(locals.supabase, worksheetId, [assignmentId])
+				? await fetchCopyNumbering(locals.supabase, worksheetId, [assignmentId], 'teacher')
 				: null;
 
 		// Step 4: Transform to TeacherErrorReportView
@@ -198,9 +198,10 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				id: report.id,
 				assignment_id: report.assignment_id,
 				worksheet_exercise_id: report.worksheet_exercise_id,
-				// 0 : numéro inconnu (fiche illisible), jamais un numéro faux
+				// null : numéro inconnu (fiche illisible), jamais un numéro faux
 				exercise_position:
-					numbering?.numberOf(assignmentId, report.student_id, report.worksheet_exercise_id) ?? 0,
+					numbering?.numberOf(assignmentId, report.student_id, report.worksheet_exercise_id) ??
+					null,
 				student_id: report.student_id,
 				student_first_name: student?.firstname ?? null,
 				student_last_name: student?.lastname ?? null,

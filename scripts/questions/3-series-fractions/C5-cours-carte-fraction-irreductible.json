@@ -1,0 +1,45 @@
+{
+	"id": "2e1902bf-18a8-4c6b-8a1c-922fc165b9fc",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "3-001"
+	},
+	"title": "Cours : simplifier une fraction, fraction irréductible",
+	"description": "Carte de cours : simplifier une fraction, fraction irréductible, simplifier avec les décompositions",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une fraction irréductible ? Comment simplifie-t-on une fraction ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Simplifier** une fraction, c'est diviser son numérateur et son dénominateur par un même diviseur commun : $\\dfrac{12}{18}=\\dfrac{12\\div6}{18\\div6}=\\dfrac{2}{3}$.",
+					"Une fraction est **irréductible** quand son numérateur et son dénominateur n'ont pas d'autre diviseur commun positif que $1$.",
+					"Avec les décompositions en facteurs premiers : on divise par tous les facteurs communs. $\\dfrac{84}{126}=\\dfrac{2^2\\times3\\times7}{2\\times3^2\\times7}=\\dfrac{2}{3}$."
+				]
+			},
+			"hint": "On divise le numérateur et le dénominateur par le même nombre."
+		},
+		{
+			"statement": "Comment écrire $\\dfrac{84}{126}$ sous forme irréductible à l'aide des décompositions en facteurs premiers ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Simplifier** une fraction, c'est diviser son numérateur et son dénominateur par un même diviseur commun : $\\dfrac{12}{18}=\\dfrac{12\\div6}{18\\div6}=\\dfrac{2}{3}$.",
+					"Une fraction est **irréductible** quand son numérateur et son dénominateur n'ont pas d'autre diviseur commun positif que $1$.",
+					"Avec les décompositions en facteurs premiers : on divise par tous les facteurs communs. $\\dfrac{84}{126}=\\dfrac{2^2\\times3\\times7}{2\\times3^2\\times7}=\\dfrac{2}{3}$."
+				]
+			},
+			"hint": "Décompose le numérateur et le dénominateur."
+		}
+	],
+	"testSpecs": []
+}

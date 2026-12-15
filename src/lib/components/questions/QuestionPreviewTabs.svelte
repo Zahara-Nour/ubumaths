@@ -110,7 +110,7 @@
 				Série en flash-cards et révisions : l'élève retourne la carte pour voir la correction.
 			</p>
 		{/if}
-		<FlashCard {instance} interactive={false} size="lg" />
+		<FlashCard {instance} interactive={false} size="lg" showCalculator />
 	</Tabs.Content>
 
 	<Tabs.Content value="training" class="space-y-2">
@@ -136,7 +136,13 @@
 			<!-- Sans `unitKeys`, comme un item de buildSeriesItems : FillBlanksInput déduit
 			     les touches d'unités de l'instance, exactement comme en série -->
 			{#key attempt}
-				<QuestionCard interactive={true} {instance} onAnswerSubmit={handleAnswerSubmit} size="lg" />
+				<QuestionCard
+					interactive={true}
+					{instance}
+					onAnswerSubmit={handleAnswerSubmit}
+					size="lg"
+					showCalculator
+				/>
 			{/key}
 		{/if}
 	</Tabs.Content>

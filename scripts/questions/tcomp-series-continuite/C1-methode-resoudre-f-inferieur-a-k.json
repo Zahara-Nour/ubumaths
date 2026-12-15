@@ -1,0 +1,96 @@
+{
+	"id": "ca26b9b6-ecea-44ef-b859-095015f86b13",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "TCOMP-234"
+	},
+	"title": "Méthode : résoudre f(x) ⩽ k avec le tableau de variation (étapes)",
+	"description": "Ranger les étapes : solutions de f(x) = k dans le tableau, côté de k, réunion d'intervalles, crochets (inégalité large ou stricte)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variation d'une fonction $f$ continue sur $\\left[0\\,;6\\right]$.\n\n```variation\nvariable: x\ndomain: 0, 3, 6\n\nvariation: f(x)\n  0: -1, bottom\n  3: 5, top\n  6: 0, bottom\n```\n\nPour résoudre l'inéquation $f(x)\\leqslant 2$, remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Repérer dans le tableau les réels $\\alpha$ et $\\beta$ tels que $f(\\alpha)=f(\\beta)=2$ (un sur chaque intervalle où $f$ est strictement monotone).\n- Lire sur quels intervalles $f(x)$ est en dessous de $2$.\n- Écrire l'ensemble des solutions comme un intervalle ou une réunion d'intervalles.\n- Choisir les crochets : fermés en $\\alpha$ et $\\beta$, car l'inégalité est large ($f(\\alpha)=2$ convient).\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On repère $\\alpha\\in\\left[0\\,;3\\right]$ et $\\beta\\in\\left[3\\,;6\\right]$ avec $f(\\alpha)=f(\\beta)=2$ ; $f$ est sous $2$ avant $\\alpha$ et après $\\beta$.",
+					"$S=\\left[0\\,;\\alpha\\right]\\cup\\left[\\beta\\,;6\\right]$."
+				]
+			},
+			"hint": "On cherche d'abord où f vaut exactement 2, puis on regarde de quel côté de 2 elle est."
+		},
+		{
+			"statement": "Voici le tableau de variation d'une fonction $f$ continue sur $\\left[0\\,;6\\right]$.\n\n```variation\nvariable: x\ndomain: 0, 3, 6\n\nvariation: f(x)\n  0: -1, bottom\n  3: 5, top\n  6: 0, bottom\n```\n\nPour résoudre l'inéquation $f(x)>2$, remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Repérer dans le tableau les réels $\\alpha$ et $\\beta$ tels que $f(\\alpha)=f(\\beta)=2$ (un sur chaque intervalle où $f$ est strictement monotone).\n- Lire sur quels intervalles $f(x)$ est strictement au-dessus de $2$.\n- Écrire l'ensemble des solutions comme un intervalle ou une réunion d'intervalles.\n- Choisir les crochets : ouverts en $\\alpha$ et $\\beta$, car l'inégalité est stricte ($f(\\alpha)=2$ ne convient pas).\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On repère $\\alpha$ et $\\beta$ avec $f(\\alpha)=f(\\beta)=2$ ; $f$ est au-dessus de $2$ entre les deux.",
+					"$S=\\left]\\alpha\\,;\\beta\\right[$."
+				]
+			},
+			"hint": "On cherche d'abord où f vaut exactement 2, puis on regarde de quel côté de 2 elle est."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

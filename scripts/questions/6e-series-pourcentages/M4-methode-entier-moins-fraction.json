@@ -1,0 +1,100 @@
+{
+	"id": "fabab9f8-943e-4be3-bdcc-bd5f5176fa12",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > addition et soustraction",
+		"point": "6-205"
+	},
+	"title": "Méthode : soustraire une fraction d'un entier",
+	"description": "Choix de la démarche : écrire l'entier avec le dénominateur d (pièges : n − c, toucher au dénominateur, c − n), nombres tirés",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer ${{n}} - \\dfrac{{{c}}}{{{d}}}$, que faut-il faire d'abord ?\n\n```choix\n- Écrire ${{n}}$ sous la forme d'une fraction de dénominateur ${{d}}$\n- Retrancher ${{c}}$ à ${{n}}$\n- Retrancher ${{c}}$ au dénominateur ${{d}}$\n- Retrancher ${{n}}$ au numérateur ${{c}}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["c!=n"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}} = \\textcolor{{{color:primary.0}}}{\\dfrac{{{eval:n*d}}}{{{d}}}}$ : avec le même dénominateur, on retranche les numérateurs, ${{n}} - \\dfrac{{{c}}}{{{d}}} = \\dfrac{{{eval:n*d-c}}}{{{d}}}$.",
+					"${{n}}$ unités ne sont pas ${{n}}$ parts de taille $\\dfrac{1}{{{d}}}$ : on ne retranche pas ${{c}}$ à ${{n}}$, et on ne touche pas au dénominateur."
+				]
+			},
+			"hint": "Combien de parts de taille $\\dfrac{1}{{{d}}}$ y a-t-il dans ${{n}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "n en fraction",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"d": "3",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : n − c",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"d": "3",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : d − c",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"d": "3",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : c − n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"d": "3",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

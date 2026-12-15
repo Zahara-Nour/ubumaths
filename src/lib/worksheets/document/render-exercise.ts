@@ -407,7 +407,7 @@ export function renderDocumentPreamble(
 		typst += `#block(fill: rgb("#eff6ff"), radius: 4pt, inset: 12pt, width: 100%)[
   #text(weight: "bold", fill: rgb("#1d4ed8"))[${labels.instructions}]
   #v(0.5em)
-  ${escapeTypst(instructions)}
+  ${escapeTypstBrackets(instructions)}
 ]\n\n`;
 	}
 	if (doc.exercises.some((exercise) => exercise.essential)) {

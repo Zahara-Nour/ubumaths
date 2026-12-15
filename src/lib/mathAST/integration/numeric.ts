@@ -226,6 +226,140 @@ export function adaptiveSimpson(
 }
 
 // =============================================================================
+// Gauss-Kronrod adaptatif (G7-K15)
+// =============================================================================
+
+/**
+ * Nœuds positifs de Kronrod à 15 points sur [−1 ; 1] (0 compris), et leurs
+ * poids ; les nœuds d'indice impair sont ceux de Gauss à 7 points (QUADPACK,
+ * `xgk`, `wgk`, `wg`, arrondis à la double précision).
+ */
+const KRONROD_NODES = [
+	0.9914553711208126, 0.9491079123427585, 0.8648644233597691, 0.7415311855993945,
+	0.5860872354676911, 0.4058451513773972, 0.20778495500789848, 0
+] as const;
+const KRONROD_WEIGHTS = [
+	0.022935322010529224, 0.06309209262997856, 0.10479001032225019, 0.14065325971552592,
+	0.1690047266392679, 0.19035057806478542, 0.20443294007529889, 0.20948214108472782
+] as const;
+/** Poids de Gauss à 7 points, pour les nœuds de Kronrod 1, 3, 5 et 0. */
+const GAUSS_WEIGHTS = [
+	0.1294849661688697, 0.27970539148927664, 0.3818300505051189, 0.4179591836734694
+] as const;
+
+/** Un morceau de [a ; b] : son estimation, son erreur, et celle de son jumeau. */
+interface Piece {
+	readonly a: number;
+	readonly b: number;
+	readonly value: number;
+	readonly error: number;
+	/** L'estimation de l'autre moitié née de la même coupe (∞ pour le morceau de départ). */
+	readonly sibling: number;
+}
+
+/** Ce que rend `adaptiveGaussKronrod`. */
+export interface GaussKronrodResult {
+	readonly value: number;
+	/**
+	 * L'erreur estimée : |K − G| des morceaux restants, plus, pour chaque
+	 * morceau laissé de côté faute de pouvoir le couper, sa part supposée
+	 * (celle de son jumeau, même largeur, juste à côté de la singularité).
+	 */
+	readonly error: number;
+}
+
+/** G7-K15 sur [a ; b] : estimation de Kronrod, erreur |K − G|. */
+function kronrod15(f: (x: number) => number, a: number, b: number, sibling: number): Piece {
+	const center = (a + b) / 2;
+	const half = (b - a) / 2;
+	const fc = f(center);
+	let kronrod = KRONROD_WEIGHTS[7] * fc;
+	let gauss = GAUSS_WEIGHTS[3] * fc;
+	for (let i = 0; i < 7; i++) {
+		const dx = half * KRONROD_NODES[i];
+		const sum = f(center - dx) + f(center + dx);
+		kronrod += KRONROD_WEIGHTS[i] * sum;
+		if (i % 2 === 1) gauss += GAUSS_WEIGHTS[(i - 1) / 2] * sum;
+	}
+	const value = kronrod * half;
+	// Un nœud sur la singularité (f(∛2) = ∞ en flottants) : à couper d'abord
+	if (!Number.isFinite(value)) {
+		return { a, b, value: Number.NaN, error: Number.POSITIVE_INFINITY, sibling };
+	}
+	return { a, b, value, error: Math.abs((kronrod - gauss) * half), sibling };
+}
+
+/** Les deux moitiés d'un morceau, chacune connaissant l'estimation de l'autre. */
+function halves(f: (x: number) => number, piece: Piece, middle: number): [Piece, Piece] {
+	const left = kronrod15(f, piece.a, middle, Number.POSITIVE_INFINITY);
+	const right = kronrod15(f, middle, piece.b, Math.abs(left.value));
+	return [{ ...left, sibling: Math.abs(right.value) }, right];
+}
+
+/**
+ * Intégrale de f sur [a ; b] par Gauss-Kronrod adaptatif global : on coupe en
+ * deux le morceau à la plus grande erreur, jusqu'à ce que l'erreur passe sous
+ * `max(absolute, relative·|I|)` ou que `maxPieces` soit atteint ; l'erreur
+ * estimée est rendue avec la valeur, à l'appelant de juger.
+ *
+ * Les extrémités d'un morceau ne sont jamais évaluées : une singularité
+ * INTÉGRABLE intérieure (1/√|x³ − 2| en ∛2) est cernée par les coupes, là où le
+ * Simpson adaptatif, borné en profondeur, gardait une erreur de 10⁻³
+ * (registre-reference, après #3648). Un morceau trop étroit pour être coupé en
+ * flottants (10⁻¹⁶) garde son estimation ; s'il touche la singularité (f non
+ * finie en un nœud), il est laissé de côté et sa part, supposée celle de son
+ * jumeau, va dans l'erreur : ≈ 10⁻⁸ pour un ordre 1/2, 10⁻³ pour un ordre 0,8.
+ * ⚠️ C'est l'appelant qui refuse les pôles (`numericIntegrand`) : ici, une
+ * singularité est supposée intégrable. Des morceaux non finis au bout de
+ * `maxPieces` (f non définie sur tout un intervalle) : valeur NaN.
+ */
+export function adaptiveGaussKronrod(
+	f: (x: number) => number,
+	a: number,
+	b: number,
+	{
+		absolute = 1e-10,
+		relative = 1e-10,
+		maxPieces = 2000
+	}: { absolute?: number; relative?: number; maxPieces?: number } = {}
+): GaussKronrodResult {
+	if (a === b) return { value: 0, error: 0 };
+	const open: Piece[] = [kronrod15(f, a, b, Number.POSITIVE_INFINITY)];
+	let frozen = 0;
+	let lost = 0;
+	let pieces = 1;
+	for (;;) {
+		let value = frozen;
+		let error = lost;
+		let worst = 0;
+		for (let i = 0; i < open.length; i++) {
+			value += open[i].value;
+			error += open[i].error;
+			if (open[i].error > open[worst].error) worst = i;
+		}
+		if (open.length === 0 || pieces >= maxPieces) return { value, error };
+		if (error <= Math.max(absolute, relative * Math.abs(value))) return { value, error };
+		const piece = open[worst];
+		const middle = (piece.a + piece.b) / 2;
+		open.splice(worst, 1);
+		// Trop étroit pour être coupé : son estimation gardée, ou, s'il touche la
+		// singularité, rien — sa part supposée (le jumeau) passe dans l'erreur
+		if (middle <= Math.min(piece.a, piece.b) || middle >= Math.max(piece.a, piece.b)) {
+			if (Number.isFinite(piece.value)) {
+				frozen += piece.value;
+				lost += piece.error;
+			} else {
+				// Jumeau non fini aussi : part inconnue, erreur infinie
+				lost += Number.isFinite(piece.sibling) ? piece.sibling : Number.POSITIVE_INFINITY;
+			}
+			continue;
+		}
+		open.push(...halves(f, piece, middle));
+		pieces++;
+	}
+}
+
+// =============================================================================
 // MathNode Wrapper
 // =============================================================================
 

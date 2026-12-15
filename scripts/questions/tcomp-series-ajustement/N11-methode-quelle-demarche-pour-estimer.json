@@ -1,0 +1,172 @@
+{
+	"id": "387e71e4-7207-4464-b638-94c97183cce5",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "TCOMP-328"
+	},
+	"title": "Méthode : quelle démarche pour estimer avec un ajustement ?",
+	"description": "Choisir la démarche sans calculer : estimer y en une année (rang), trouver l'année d'un seuil (inéquation), estimer y avec z = ln y (exponentielle)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'ajustement $y=ax+b$ a été obtenu avec $x$ le rang de l'année ($x=1$ pour 2015). On veut estimer $y$ en 2030. Sans faire le calcul, quelle démarche suivre ?\n\n```choix\n- Calculer le rang $x$ de l'année, puis remplacer $x$ dans $ax+b$\n- Remplacer $x$ par l'année elle-même dans $ax+b$\n- Résoudre l'inéquation $ax+b>y_0$, puis revenir du rang à l'année\n- Calculer $z=ax+b$, puis $y=\\mathrm{e}^{z}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["2030 a pour rang $x=2030-2015+1=16$ ; on calcule $16a+b$."]
+			},
+			"hint": "Repère ce qu'on connaît ($x$, $y$ ou $z$) et ce qu'on cherche."
+		},
+		{
+			"statement": "L'ajustement $y=ax+b$ a été obtenu avec $x$ le rang de l'année ($x=1$ pour 2015). On veut l'année à partir de laquelle $y$ dépasse $y_0$. Sans faire le calcul, quelle démarche suivre ?\n\n```choix\n- Résoudre l'inéquation $ax+b>y_0$, puis revenir du rang à l'année\n- Calculer le rang $x$ de l'année, puis remplacer $x$ dans $ax+b$\n- Remplacer $x$ par l'année elle-même dans $ax+b$\n- Calculer $z=ax+b$, puis $y=\\mathrm{e}^{z}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout $ax+b>y_0$ ; on prend le plus petit rang entier qui convient, puis l'année correspondante."
+				]
+			},
+			"hint": "Repère ce qu'on connaît ($x$, $y$ ou $z$) et ce qu'on cherche."
+		},
+		{
+			"statement": "Le nuage a une allure exponentielle : on a posé $z=\\ln y$ et obtenu l'ajustement $z=ax+b$. On veut estimer $y$ pour une valeur de $x$. Sans faire le calcul, quelle démarche suivre ?\n\n```choix\n- Calculer $z=ax+b$, puis $y=\\mathrm{e}^{z}$\n- Calculer le rang $x$ de l'année, puis remplacer $x$ dans $ax+b$\n- Remplacer $x$ par l'année elle-même dans $ax+b$\n- Résoudre l'inéquation $ax+b>y_0$, puis revenir du rang à l'année\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ajustement donne $z$ ; comme $z=\\ln y$, on revient à $y$ par $y=\\mathrm{e}^{z}$."
+				]
+			},
+			"hint": "Repère ce qu'on connaît ($x$, $y$ ou $z$) et ce qu'on cherche."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "rang puis remplacer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : année",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : résoudre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : z puis exp",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "résoudre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rang",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : année",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : z puis exp",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "z puis exp",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rang",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : année",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : résoudre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

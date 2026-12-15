@@ -1,0 +1,281 @@
+{
+	"id": "a5663a1e-6da5-4800-a4cc-d6044c44016e",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > coordonnées",
+		"point": "2-294"
+	},
+	"title": "Méthode : vecteurs et coordonnées, quel calcul",
+	"description": "Choisir le calcul : AB arrivée moins départ, B = A + AB, translation, AB = DC, norme (pièges : départ − arrivée, AB = CD, x + y)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît les points $A(x_A\\,;\\,y_A)$ et $B(x_B\\,;\\,y_B)$. Pour obtenir les coordonnées de $\\overrightarrow{AB}$, quel calcul fait-on ?\n\n```choix\n- $\\begin{pmatrix}x_B-x_A\\\\y_B-y_A\\end{pmatrix}$\n- $\\begin{pmatrix}x_A-x_B\\\\y_A-y_B\\end{pmatrix}$\n- $\\begin{pmatrix}x_A+x_B\\\\y_A+y_B\\end{pmatrix}$\n- $\\begin{pmatrix}x_B-x_A\\\\x_B-y_A\\end{pmatrix}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Arrivée moins départ : $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AB}\\begin{pmatrix}x_B-x_A\\\\y_B-y_A\\end{pmatrix}}$."
+				]
+			},
+			"hint": "Écris d'abord ce que tu connais, puis la relation entre les vecteurs : la formule vient après."
+		},
+		{
+			"statement": "On connaît le point $A(x_A\\,;\\,y_A)$ et le vecteur $\\overrightarrow{AB}\\begin{pmatrix}a\\\\b\\end{pmatrix}$. Pour obtenir les coordonnées de $B$, quel calcul fait-on ?\n\n```choix\n- $x_B=x_A+a$ et $y_B=y_A+b$\n- $x_B=x_A-a$ et $y_B=y_A-b$\n- $x_B=a$ et $y_B=b$\n- $x_B=a-x_A$ et $y_B=b-y_A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a=x_B-x_A$, donc $\\textcolor{{{color:primary.0}}}{x_B=x_A+a}$ ; de même $y_B=y_A+b$."
+				]
+			},
+			"hint": "Écris d'abord ce que tu connais, puis la relation entre les vecteurs : la formule vient après."
+		},
+		{
+			"statement": "$A'$ est l'image du point $A(x_A\\,;\\,y_A)$ par la translation de vecteur $\\vec{u}\\begin{pmatrix}a\\\\b\\end{pmatrix}$. Pour obtenir les coordonnées de $A'$, quel calcul fait-on ?\n\n```choix\n- $x_{A'}=x_A+a$ et $y_{A'}=y_A+b$, car $\\overrightarrow{AA'}=\\vec{u}$\n- $x_{A'}=x_A-a$ et $y_{A'}=y_A-b$\n- $x_{A'}=a\\,x_A$ et $y_{A'}=b\\,y_A$\n- $x_{A'}=a$ et $y_{A'}=b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La translation de vecteur $\\vec{u}$ envoie $A$ sur $A'$ tel que $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AA'}=\\vec{u}}$ : $x_{A'}-x_A=a$, donc $x_{A'}=x_A+a$."
+				]
+			},
+			"hint": "Écris d'abord ce que tu connais, puis la relation entre les vecteurs : la formule vient après."
+		},
+		{
+			"statement": "On connaît les points $A$, $B$ et $C$. Pour trouver le point $D$ tel que $ABCD$ soit un parallélogramme, quelle égalité utilise-t-on ?\n\n```choix\n- $\\overrightarrow{AB}=\\overrightarrow{DC}$\n- $\\overrightarrow{AB}=\\overrightarrow{CD}$\n- $\\overrightarrow{AB}=\\overrightarrow{AC}$\n- $AB=DC$ (les longueurs)\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$ABCD$ est un parallélogramme si et seulement si $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AB}=\\overrightarrow{DC}}$ : on lit les sommets dans l'ordre, $A\\to B$ et $D\\to C$ vont dans le même sens."
+				]
+			},
+			"hint": "Écris d'abord ce que tu connais, puis la relation entre les vecteurs : la formule vient après."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées $x$ et $y$ de $\\vec{u}$. Pour obtenir la longueur $\\|\\vec{u}\\|$, quel calcul fait-on ?\n\n```choix\n- $\\sqrt{x^2+y^2}$\n- $x+y$\n- $x^2+y^2$\n- $\\sqrt{x+y}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par le théorème de Pythagore : $\\textcolor{{{color:primary.0}}}{\\|\\vec{u}\\|=\\sqrt{x^2+y^2}}$."
+				]
+			},
+			"hint": "Écris d'abord ce que tu connais, puis la relation entre les vecteurs : la formule vient après."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "arrivée − départ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : départ − arrivée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : abscisse et ordonnée mêlées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "x_A + a",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x_A − a",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les coordonnées du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a − x_A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "AA' = u",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x_A − a",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : les coordonnées du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "AB = DC",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AB = CD",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AB = AC",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : longueurs",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "√(x² + y²)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x + y",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : √(x + y)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

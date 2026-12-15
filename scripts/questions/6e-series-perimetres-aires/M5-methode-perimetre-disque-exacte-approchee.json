@@ -1,0 +1,150 @@
+{
+	"id": "f6d5bf5b-9e70-447b-87b1-8a67c9b8d44a",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres > disque",
+		"point": "6-147"
+	},
+	"title": "Méthode : périmètre d'un disque, valeur exacte ou approchée",
+	"description": "Choix de la démarche : valeur exacte (garder π) ou approchée (× 3,14) du périmètre d'un disque (diamètre décimal tiré ; pièges : π = 3, 3,14 dans une valeur exacte, arrondir le diamètre)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un disque a un diamètre de ${{eval:k+0.5;d}}~\\unit{cm}$. On demande la **valeur exacte** de son périmètre. Que faut-il faire ?\n\n```choix\n- Garder $\\pi$ dans le résultat : écrire ${{eval:k+0.5;d}}\\pi~\\unit{cm}$\n- Remplacer $\\pi$ par $3$\n- Remplacer $\\pi$ par $3{,}14$\n- Arrondir ${{eval:k+0.5;d}}$ à l'unité, puis multiplier par $\\pi$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\pi$ n'a pas d'écriture décimale exacte : la **valeur exacte** du périmètre garde $\\pi$, $\\textcolor{{{color:primary.0}}}{P = {{eval:k+0.5;d}}\\pi~\\unit{cm}}$.",
+					"Remplacer $\\pi$ par $3$ ou par $3{,}14$ donne une valeur **approchée**, pas la valeur exacte. Arrondir le diamètre change la longueur du disque : le résultat n'est plus exact."
+				]
+			},
+			"hint": "Le nombre $3{,}14$ est-il exactement égal à $\\pi$ ?"
+		},
+		{
+			"statement": "Un disque a un diamètre de ${{eval:k+0.5;d}}~\\unit{cm}$. On demande son périmètre **avec $\\pi \\approx 3{,}14$**. Que faut-il faire ?\n\n```choix\n- Multiplier ${{eval:k+0.5;d}}$ par $3{,}14$\n- Multiplier ${{eval:k+0.5;d}}$ par $3$\n- Écrire ${{eval:k+0.5;d}}\\pi$ sans remplacer $\\pi$\n- Arrondir ${{eval:k+0.5;d}}$ à l'unité, puis multiplier par $3{,}14$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On demande une valeur approchée avec $\\pi \\approx 3{,}14$ : on calcule $\\textcolor{{{color:primary.0}}}{3{,}14 \\times {{eval:k+0.5;d}}}$, en $\\unit{cm}$.",
+					"Remplacer $\\pi$ par $3$ n'est pas ce qui est demandé, et c'est moins précis. Écrire ${{eval:k+0.5;d}}\\pi$ donne la valeur exacte, pas la valeur avec $3{,}14$. Arrondir le diamètre d'abord ajoute une erreur avant même le calcul."
+				]
+			},
+			"hint": "Quelle valeur de $\\pi$ l'énoncé te dit-il d'utiliser ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "garder π",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : π = 3",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : π = 3,14",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arrondir le diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "× 3,14",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : × 3",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : garder π",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arrondir le diamètre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

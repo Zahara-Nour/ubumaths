@@ -15,15 +15,16 @@
 
 import { describe, it, expect } from 'vitest';
 import { WebReplEngine } from '../web-repl-engine';
+import { consoleSession } from './console-session';
 
 // =============================================================================
 // Fonctions
 // =============================================================================
 
 function run(input: string, mode: 'exact' | 'decimal' = 'exact') {
-	const engine = new WebReplEngine();
-	if (mode === 'decimal') engine.execute('.mode decimal');
-	return engine.execute(input);
+	return mode === 'decimal'
+		? consoleSession('.mode décimal').run(input)
+		: new WebReplEngine().execute(input);
 }
 
 // =============================================================================
@@ -67,9 +68,7 @@ describe('une grandeur garde son unité', () => {
 	});
 
 	it('une conversion (`.convert`) n’a pas encore de réponse brute', () => {
-		const engine = new WebReplEngine();
-		engine.execute('1[km]');
-		const result = engine.execute('.convert m');
+		const result = consoleSession('1[km]').run('.convert m');
 		expect(result.success).toBe(true);
 		expect(result.answer).toBeUndefined();
 		expect(result.decimal).toBeUndefined();

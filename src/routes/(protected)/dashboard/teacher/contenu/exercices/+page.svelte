@@ -16,6 +16,7 @@
 	import ExerciseDisplay from '#lib/components/exercises/ExerciseDisplay.svelte';
 	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
 	import GradeBadgeSelector from '#lib/components/GradeBadgeSelector.svelte';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import { Send, Pencil, Trash2, Loader2, ArrowUp, ArrowDown, Eye, Globe } from '@lucide/svelte';
 	import type { Exercise, ExerciseCategory } from '#lib/exercises/types.ts';
 	import { EXERCISE_CATEGORIES } from '#lib/exercises/types.ts';
@@ -35,7 +36,10 @@
 	// Local state for exercises (allows fetch-based updates).
 	// The server returns a reshaped object where tags are lifted to top-level string[];
 	// cast to Exercise[] so property accesses are typed correctly.
-	let exercises = $state<Exercise[]>(initialData.exercises as unknown as Exercise[]);
+	// `ranked` : rangée sur au moins une notion (D41).
+	let exercises = $state<(Exercise & { ranked?: boolean })[]>(
+		initialData.exercises as unknown as (Exercise & { ranked?: boolean })[]
+	);
 	let pagination = $state(initialData.pagination);
 	let sortBy = $state<SortByField>((initialData.sortBy as SortByField) || 'updated_at');
 	let sortOrder = $state<'asc' | 'desc'>(initialData.sortOrder || 'desc');
@@ -47,6 +51,7 @@
 		(initialData.filters.category as ExerciseCategory) || ''
 	);
 	let selectedGradeLevels = $state<GradeCode[]>((initialData.filters.grades || []) as GradeCode[]);
+	let unrankedOnly = $state(initialData.filters.unranked);
 
 	// Delete confirmation
 	let deletingId = $state<string | null>(null);
@@ -150,6 +155,7 @@
 		if (searchQuery) params.set('search', searchQuery);
 		if (selectedCategory) params.set('category', selectedCategory);
 		if (selectedGradeLevels.length > 0) params.set('grades', selectedGradeLevels.join(','));
+		if (unrankedOnly) params.set('non_rangees', '1');
 		// grades sorting is client-side only, don't send to API
 		if (sortBy !== 'updated_at' && sortBy !== 'grades') params.set('sortBy', sortBy);
 		if (sortBy === 'grades') params.set('sortBy', 'grades'); // For URL persistence
@@ -227,6 +233,7 @@
 		searchQuery = '';
 		selectedCategory = '';
 		selectedGradeLevels = [];
+		unrankedOnly = false;
 		fetchExercises(1);
 	}
 
@@ -330,6 +337,14 @@
 				<div class="space-y-2">
 					<Label>Niveau</Label>
 					<GradeBadgeSelector bind:value={selectedGradeLevels} placeholder="Tous niveaux" />
+				</div>
+
+				<!-- Non rangées (D41) -->
+				<div class="flex items-end pb-2 md:col-span-4">
+					<MyCheckbox
+						bind:checked={unrankedOnly}
+						label="Seulement les {lore.learning.exercise}s rangées sur aucune notion"
+					/>
 				</div>
 
 				<!-- Actions -->
@@ -452,6 +467,11 @@
 								<Table.Cell class="font-medium">
 									<div class="flex items-center gap-2">
 										{exercise.title || '(Sans titre)'}
+										{#if exercise.ranked === false}
+											<Badge variant="outline" class="text-xs font-normal text-muted-foreground">
+												Non rangée
+											</Badge>
+										{/if}
 										{#if exercise.is_public}
 											<Tooltip.Provider>
 												<Tooltip.Root>

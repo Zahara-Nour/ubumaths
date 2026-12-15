@@ -3,6 +3,7 @@ import { buildSeriesLink, type SeriesItem } from '../../src/lib/validation/serie
 import { allowClipboard, readClipboard } from './helpers/atelier';
 import { ADMIN, login, sql, TEACHER } from './helpers/carnet';
 import { gotoSettled, shoot } from './helpers/pages';
+import { openCartShare, startCart } from './helpers/panier';
 
 /**
  * Automaths, « Ma série » et séries du prof — paquet 5 du tri (ADR 0035 : séries sur le modèle)
@@ -115,7 +116,8 @@ test.describe('#2380 — séries sur le modèle (ADR 0035)', () => {
 
 		await gotoSettled(page, '/automaths/panier');
 		await allowClipboard(page);
-		await page.getByRole('button', { name: 'Copier le lien' }).click();
+		const share = await openCartShare(page);
+		await share.getByRole('button', { name: 'Copier le lien' }).click();
 		const url = new URL(await readClipboard(page));
 		expect(url.pathname).toBe('/automaths/panier');
 		expect(url.searchParams.has('modeles')).toBe(true);
@@ -260,7 +262,7 @@ test.describe('#2369 #2377 — série des limites et lancer d’un clic', () => 
 		}) => {
 			await seedCart(page, LIMITS);
 			await gotoSettled(page, '/automaths/panier');
-			await page.getByRole('button', { name: /Commencer un test/ }).click();
+			await startCart(page);
 			await page.getByRole('dialog').getByText(form, { exact: true }).click();
 			await expect(page).toHaveURL(/\/automaths\/test\?/);
 		});
@@ -271,7 +273,7 @@ test.describe('#2369 #2377 — série des limites et lancer d’un clic', () => 
 	}) => {
 		await seedCart(page, LIMITS);
 		await gotoSettled(page, '/automaths/panier');
-		await page.getByRole('button', { name: /Commencer un test/ }).click();
+		await startCart(page);
 		const dialog = page.getByRole('dialog');
 		await dialog.getByText('Course aux nombres', { exact: true }).click();
 		await expect(page).toHaveURL(/\/automaths\/panier/);

@@ -1,7 +1,7 @@
 # 0048 — Calcul, mémoire, outils : trois étages
 
 - **Statut** : acceptée — complète l'[ADR 0046](0046-registre-en-langue-interne-une-porte-traduit.md)
-  (mise en œuvre : chantier `registre-reference`, `docs/wip/registre-reference-progress.md`)
+  (mise en œuvre : chantier `registre-reference`, `docs/archive/wip/registre-reference-progress.md`)
   · point ouvert fermé par l'[ADR 0049](0049-memoire-six-genres-calcul-trois-calculateurs.md)
 - **Date** : 2026-12-01 · **Décidée par** : David (« je valide », sur la forme en trois étages puis
   sur les deux termes)
@@ -74,6 +74,13 @@ ou approché, l'unité d'angle. Jamais une couleur, une carte ou un tracé.
 - L'`EvalState` cesse d'être un état caché du registre : ce qu'il porte devient le contexte de
   calcul, donné à chaque appel. Les commandes qui écrivent un état (`.def`, `.let`, `.undef`,
   `.unset`, `.clear`, `.inv`, `.def'`) deviennent des gestes de la mémoire des objets.
+  **Précisé le 2026-12-05** (Q-C9-2 (a), David : « je valide » ; fait en PR C9b) : ces sept
+  commandes sont **retirées** du registre, avec `.vars`, `.fns`, `:=` et `<-`, plutôt que gardées
+  comme autres écritures des gestes — les gestes existent déjà (`f(x) = …`, `a = 2`,
+  `.supprimer f`, `.objets`, `.valeurs`, `.fonctions`). `a := 2` répond la phrase de l'Atelier
+  (« Pour définir « a », écris a = 2. ») ; `pnpm math` garde ses phrases pour les commandes
+  retirées. Sans contexte, le registre calcule sur le contexte vide : entre deux appels, il ne
+  garde rien (le mode et la dernière réponse sont tenus par la mémoire depuis la PR C9a).
 - L'Atelier cesse de recopier ses objets dans le moteur et de remplacer les noms dans le texte : une
   seule lecture des noms, celle du calcul, dans le contexte. Les arguments passés à la main
   (`startsAt`) disparaissent dans le contexte.
@@ -103,6 +110,13 @@ ou approché, l'unité d'angle. Jamais une couleur, une carte ou un tracé.
   mémoire seule ne saurait plus calculer un angle.
 - Reste inchangé : les étapes de résolution vivent dans l'Atelier (D3 du chantier) ; statistiques,
   lois, `.tabuler`, `.relever` aussi (Q1), avec leurs listes.
+  **Précisé le 2026-12-05** (étape C, PR C8a, C8b, C8c ; Q-C8c-5 (a), David : « je valide ») : le
+  CALCUL de `.stats`, `.ajustement`, des cinq lois et de `.tabuler` est passé au registre, qui le
+  rend en texte et rangé ; l'Atelier garde son geste (listes, scène du bloc ```loi, formules de la
+  grille). Les commandes de données (`.relever`, `.simuler`, `.fréquence`, `.échantillons`,
+  `.croiser`, `.filtrer`, `.comparer`) restent à l'Atelier, hors du registre et hors de la mémoire :
+  elles créent leurs listes par une étape qu'on annule, et personne d'autre ne les appelle (le
+  tirage reste à la calculatrice).
 - **Ouvert, à étudier avant le code** : les liens traversent les genres d'objets (un point sur une
   courbe cite une fonction, une formule de liste cite une valeur). La mémoire des objets
   connaît-elle les six genres de l'Atelier, ou trois (valeur, fonction, suite) avec des genres

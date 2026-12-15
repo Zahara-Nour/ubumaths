@@ -67,7 +67,9 @@ const buddyStateSchema = z.object({
 	change_count: z.number(),
 	equipped_skin_id: nullableString,
 	constance_week_start: nullableString,
-	constance_days_this_week: z.number()
+	constance_days_this_week: z.number(),
+	chosen_at: nullableString,
+	choice_reminder_dismissed_at: nullableString
 });
 
 export const buddyPresenceSchema = z.object({

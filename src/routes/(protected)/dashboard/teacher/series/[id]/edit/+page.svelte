@@ -3,10 +3,13 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import { page } from '$app/state';
+	import { templatePreviewReturn } from '#lib/navigation/return-links.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
+	import AddSeriesToJournalDialog from '#lib/components/journal/AddSeriesToJournalDialog.svelte';
 	import SeriesPlacementFields from '#lib/components/series/SeriesPlacementFields.svelte';
 	import { Clock, Minus, Plus, Trash2 } from '@lucide/svelte';
 	import TooShortMark from '#lib/components/series/TooShortMark.svelte';
@@ -22,6 +25,9 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+
+	/** Ouverte depuis l'aperçu d'un modèle de chapitre : retour à l'aperçu */
+	const previewReturn = $derived(templatePreviewReturn(page.url.searchParams));
 
 	const gradeItems = getGradeSelectItems();
 
@@ -106,8 +112,17 @@
 
 <div class="container mx-auto max-w-4xl px-4 py-8">
 	<div class="mb-8">
-		<BackLink href="/dashboard/teacher/series" label="Retour aux séries" />
-		<h1 class="text-3xl font-bold tracking-tight">Modifier la série</h1>
+		<BackLink
+			href={previewReturn?.href ?? '/dashboard/teacher/series'}
+			label={previewReturn?.label ?? 'Retour aux séries'}
+		/>
+		<div class="flex flex-wrap items-center justify-between gap-3">
+			<h1 class="text-3xl font-bold tracking-tight">Modifier la série</h1>
+			<!-- « Ajouter au cahier de texte » (mon-travail PR 10) : sa propre série seulement -->
+			{#if data.canAddToJournal}
+				<AddSeriesToJournalDialog seriesId={data.series.id} />
+			{/if}
+		</div>
 	</div>
 
 	<form

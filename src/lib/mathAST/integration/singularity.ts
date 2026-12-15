@@ -67,6 +67,10 @@ const POLE_RATIO = 100;
 const POLE_GROWTH = 50;
 /** Croissance en deçà de laquelle f est tenue pour bornée près de z (saut fini) */
 const BOUNDED_GROWTH = 2;
+/** Défauts non polaires (sauts) franchis au plus en cherchant un pôle plus loin */
+const MAX_DEFECTS = 50;
+/** Reprise du balayage après un défaut, en fraction de [a ; b] */
+const DEFECT_SKIP = 1e-9;
 
 // =============================================================================
 // Outils
@@ -202,8 +206,14 @@ function singularityKind(
 	return growth > BOUNDED_GROWTH ? 'integrable' : 'bounded';
 }
 
+/** Point où `fn` n'est pas continue, et la raison (en français) */
+interface Discontinuity {
+	readonly reason: string;
+	readonly at: number;
+}
+
 /**
- * Raison pour laquelle `fn` n'est pas continue sur [lo ; hi], ou null.
+ * Point où `fn` n'est pas continue sur [lo ; hi], avec sa raison, ou null.
  * `subject` nomme la fonction contrôlée dans les messages, `variable` le point
  * (`t ≈ 0` pour `.intégrer 1/t`, pas `x ≈ 0` : mesuré le 2026-10-14).
  */
@@ -213,7 +223,7 @@ function scanDiscontinuity(
 	hi: number,
 	subject: 'la primitive' | 'la fonction',
 	variable: string
-): string | null {
+): Discontinuity | null {
 	const length = hi - lo;
 
 	// Grille : bornes approchées de l'intérieur (F peut y valoir 0·∞, x ln x en 0)
@@ -222,7 +232,12 @@ function scanDiscontinuity(
 	xs.push(hi - length * NEAR_END);
 	const values = xs.map(fn);
 	const bad = values.findIndex((v) => !Number.isFinite(v));
-	if (bad !== -1) return `${subject} n'y est pas définie (${variable} ≈ ${format(xs[bad])})`;
+	if (bad !== -1) {
+		return {
+			reason: `${subject} n'y est pas définie (${variable} ≈ ${format(xs[bad])})`,
+			at: xs[bad]
+		};
+	}
 
 	const magnitudes = values.map(Math.abs).sort((p, q) => p - q);
 	const tolerance = RELATIVE_TOLERANCE * Math.max(1, magnitudes[magnitudes.length >> 1]);
@@ -235,7 +250,7 @@ function scanDiscontinuity(
 		const near = fn(end + toward * length * NEAR_END);
 		const nearer = fn(end + toward * length * NEARER_END);
 		if (!Number.isFinite(nearer) || Math.abs(nearer - near) > tolerance) {
-			return `${subject} diverge en ${variable} = ${format(end)}`;
+			return { reason: `${subject} diverge en ${variable} = ${format(end)}`, at: end };
 		}
 	}
 
@@ -255,7 +270,7 @@ function scanDiscontinuity(
 		// f (repli numérique) non bornée mais intégrable (1/√|x³ − 2|) : Simpson
 		// garde sa valeur approchée ; F, elle, ne doit jamais diverger
 		if (subject === 'la fonction' && singularityKind(fn, at, lo, hi) === 'integrable') continue;
-		return `la fonction a une singularité en ${variable} ≈ ${format(at)}`;
+		return { reason: `la fonction a une singularité en ${variable} ≈ ${format(at)}`, at };
 	}
 	return null;
 }
@@ -315,12 +330,9 @@ export function antiderivativeDiscontinuity(
 	if (!Number.isFinite(lower) || !Number.isFinite(upper) || lower === upper) return null;
 	const F = compiledIn(antiderivative, variable);
 	if (F === null) return null;
-	return scanDiscontinuity(
-		F,
-		Math.min(lower, upper),
-		Math.max(lower, upper),
-		'la primitive',
-		variable
+	return (
+		scanDiscontinuity(F, Math.min(lower, upper), Math.max(lower, upper), 'la primitive', variable)
+			?.reason ?? null
 	);
 }
 
@@ -400,10 +412,16 @@ export function denominatorPole(
 	return null;
 }
 
-/** Intégrande prêt pour la quadrature, ou raison du refus */
+/**
+ * Intégrande prêt pour la quadrature, ou raison du refus. `singular` : f a un
+ * pôle, l'intégrale diverge ; `unsure` : f saute ou devient infinie sans pôle
+ * (partie entière, 1/√x), l'intégrale peut exister mais n'est pas calculée —
+ * jamais « diverge » (V205, V206, V210).
+ */
 export type NumericIntegrand =
 	| { readonly kind: 'regular'; readonly f: (x: number) => number }
 	| { readonly kind: 'singular'; readonly reason: string }
+	| { readonly kind: 'unsure'; readonly reason: string }
 	| { readonly kind: 'unchecked' };
 
 /**
@@ -429,11 +447,53 @@ export function numericIntegrand(
 	// Les bornes elles-mêmes (Simpson les évalue) : prolongeables, ou refus
 	for (const end of [lo, hi]) {
 		if (!Number.isFinite(extended(end))) {
-			return { kind: 'singular', reason: `la fonction diverge en ${variable} = ${format(end)}` };
+			return refusalAt(
+				extended,
+				end,
+				lo,
+				hi,
+				`la fonction diverge en ${variable} = ${format(end)}`,
+				variable
+			);
 		}
 	}
+	// Un saut (partie entière) ne doit pas masquer un pôle plus loin : le
+	// balayage reprend juste après chaque défaut qui n'est pas un pôle
+	let firstUnsure: NumericIntegrand | null = null;
+	let start = lo;
+	for (let defect = 0; defect < MAX_DEFECTS && start < hi; defect++) {
+		const found = scanDiscontinuity(extended, start, hi, 'la fonction', variable);
+		if (found === null) break;
+		const refusal = refusalAt(extended, found.at, lo, hi, found.reason, variable);
+		if (refusal.kind === 'singular') return refusal;
+		firstUnsure ??= refusal;
+		start = Math.max(found.at, start) + (hi - lo) * DEFECT_SKIP;
+	}
+	const pole = denominatorPole(integrand, variable, lo, hi);
+	if (pole !== null) return { kind: 'singular', reason: pole };
+	return firstUnsure ?? { kind: 'regular', f: extended };
+}
+
+/**
+ * Refus du repli numérique en `at` : « diverge » seulement pour un pôle. Un
+ * saut fini (partie entière) ou une f infinie sans pôle (1/√x, ln x en 0)
+ * laisse l'intégrale possible : la raison dit seulement que f n'est pas
+ * définie (borne, point de la grille) ou pas continue, jamais « diverge ».
+ */
+function refusalAt(
+	f: (x: number) => number,
+	at: number,
+	lo: number,
+	hi: number,
+	poleReason: string,
+	variable: string
+): NumericIntegrand {
+	if (singularityKind(f, at, lo, hi) === 'pole') return { kind: 'singular', reason: poleReason };
 	const reason =
-		scanDiscontinuity(extended, lo, hi, 'la fonction', variable) ??
-		denominatorPole(integrand, variable, lo, hi);
-	return reason === null ? { kind: 'regular', f: extended } : { kind: 'singular', reason };
+		at === lo || at === hi
+			? `la fonction n'est pas définie en ${variable} = ${format(at)}`
+			: Number.isFinite(f(at))
+				? `la fonction n'est pas continue en ${variable} ≈ ${format(at)}`
+				: `la fonction n'y est pas définie (${variable} ≈ ${format(at)})`;
+	return { kind: 'unsure', reason };
 }

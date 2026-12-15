@@ -83,6 +83,7 @@ export type CustomTokenType =
 	| 'NOT_EQUAL' // !=
 	| 'IFF' // <=>
 	| 'IMPLIES' // =>
+	| 'MOD' // `7 mod 3` : le mot mod entre deux termes, sans parenthèse (V193)
 	| 'COMMA' // , (arguments d'une fonction, éléments d'une matrice ; jamais décimale)
 	| 'SEMICOLON' // ; (refusé par les parseurs : SEMICOLON)
 	| 'EOF';
@@ -774,6 +775,13 @@ export class CustomTokenizer {
 			}
 		}
 
+		// `7 mod 3` (V193) : le mot `mod` seul, que ne suit pas `(`, est l'opérateur ;
+		// `mod(7 ; 3)` reste l'appel de fonction
+		if (identifier === 'mod' && this.input.slice(tempPos).trimStart()[0] !== '(') {
+			this.position = tempPos;
+			return { type: 'MOD', value: 'mod', position: startPos, length: 3 };
+		}
+
 		// Alias (`acos(` → arccos) ou nom inconnu (`racine(`) : un FUNC, que le
 		// parseur refuse s'il n'est pas connu — jamais une suite de lettres muette
 		const call = readFunctionCall(this.input, startPos);
@@ -1123,6 +1131,8 @@ export function isRightDelimiter(token: CustomToken): boolean {
  */
 export function tokenTypeToString(type: CustomTokenType): string {
 	switch (type) {
+		case 'MOD':
+			return 'mod';
 		case 'NUMBER':
 			return 'number';
 		case 'LETTER':

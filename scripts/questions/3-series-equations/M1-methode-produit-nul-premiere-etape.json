@@ -1,0 +1,177 @@
+{
+	"id": "f5ba9615-1d0a-4742-a186-f791d36babfa",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > produit nul",
+		"point": "3-015"
+	},
+	"title": "Méthode : équation produit nul, quelle première étape ?",
+	"description": "Choisir la première étape sans calculer : produit nul direct ; factoriser x² − 5x ; tout passer dans un membre avant de factoriser (pièges : développer, diviser par un facteur)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour résoudre l'équation $(x+2)(3x-1)=0$, quelle est la première étape ?\n\n```choix\n- Écrire $x+2=0$ ou $3x-1=0$\n- Développer $(x+2)(3x-1)$\n- Diviser les deux membres par $x+2$\n- Ajouter $1$ aux deux membres\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est déjà un produit égal à $0$ : on applique directement la règle du produit nul.",
+					"Développer ferait apparaître $x^2$ et compliquerait tout ; diviser par $x+2$ ferait perdre la solution $-2$."
+				]
+			},
+			"hint": "Pour utiliser la règle du produit nul, il faut un **produit** dans un membre et **0** dans l'autre."
+		},
+		{
+			"statement": "Pour résoudre l'équation $x^2-5x=0$, quelle est la première étape ?\n\n```choix\n- Factoriser par $x$ : $x(x-5)=0$\n- Diviser les deux membres par $x$\n- Écrire $x^2=5x$, donc $x=5$\n- Écrire $x^2=5x$, donc $x=\\sqrt{5}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2-5x$ n'est pas un produit : on le factorise par $x$, facteur commun.",
+					"Diviser par $x$ (ou « simplifier » $x^2=5x$) ferait perdre la solution $0$."
+				]
+			},
+			"hint": "Pour utiliser la règle du produit nul, il faut un **produit** dans un membre et **0** dans l'autre."
+		},
+		{
+			"statement": "Pour résoudre l'équation $(x+1)(x-2)=(x+1)(2x+3)$, quelle est la première étape ?\n\n```choix\n- Tout passer dans le membre de gauche, puis factoriser par $x+1$\n- Diviser les deux membres par $x+1$\n- Écrire $x-2=2x+3$\n- Écrire $x+1=0$ ou $x-2=2x+3$, puis s'arrêter\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le membre de droite n'est pas $0$ : on écrit $(x+1)(x-2)-(x+1)(2x+3)=0$, puis on factorise par $x+1$.",
+					"Diviser par $x+1$ (ou écrire $x-2=2x+3$) ferait perdre la solution $-1$."
+				]
+			},
+			"hint": "Pour utiliser la règle du produit nul, il faut un **produit** dans un membre et **0** dans l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "règle du produit nul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par x + 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ajouter 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "factoriser par x",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser par x",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x = 5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x = √5",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "tout passer à gauche et factoriser",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diviser par x + 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x − 2 = 2x + 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit nul mal posé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

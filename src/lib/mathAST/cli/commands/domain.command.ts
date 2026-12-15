@@ -27,7 +27,8 @@ import {
 	readCommandArguments,
 	keywordCommandLabel
 } from '../core/variable-argument';
-import { computeDomain } from '../../domain/compute';
+import { computeDomain, normalizeExcludedPoints } from '../../domain/compute';
+import { intersect } from '../../domain/algebra';
 import { formatDomainInterval, formatDomainCondition } from '../../domain/format';
 import { toCustom } from '../../custom-generator';
 import { domainToLatex } from '../../pedagogical-domain/renderer';
@@ -79,9 +80,10 @@ export class DomainCommand extends BaseCommand {
 			return {
 				success: false,
 				output: '',
+				// Tapée seule : un refus écrit pour l'élève (V247)
 				error: {
-					code: 'PARSE_ERROR',
-					message: 'Aucune expression fournie. Usage : .domain <expression>[ ; <variable>]'
+					code: 'INPUT_REFUSED',
+					message: 'Il manque l’expression : écris-la après « domaine », comme domaine 1/x.'
 				}
 			};
 		}
@@ -159,10 +161,17 @@ export class DomainCommand extends BaseCommand {
 				};
 			}
 
+			// L'ensemble choisi des fonctions citées (`f(x+1)`, f sur [0 ; +∞[) : croisé (Q-C6-2)
+			const studied = ctx.evalState?.studiedSet;
+			const domain =
+				studied === undefined
+					? result.domain
+					: normalizeExcludedPoints(intersect(result.domain, studied));
+
 			// Format output
 			const exprCustom = toCustom(parseResult.ast);
-			const intervalStr = formatDomainInterval(result.domain);
-			const conditionStr = formatDomainCondition(result.domain, variable);
+			const intervalStr = formatDomainInterval(domain);
+			const conditionStr = formatDomainCondition(domain, variable);
 
 			const lines: string[] = [];
 
@@ -188,7 +197,7 @@ export class DomainCommand extends BaseCommand {
 				success: true,
 				output: lines.join('\n'),
 				ast: parseResult.ast,
-				answer: `D = ${domainToLatex(result.domain)}`
+				answer: `D = ${domainToLatex(domain)}`
 			};
 		} catch (err) {
 			const message = err instanceof Error ? err.message : 'Erreur lors du calcul du domaine';

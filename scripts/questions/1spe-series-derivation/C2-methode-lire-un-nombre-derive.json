@@ -1,0 +1,176 @@
+{
+	"id": "3d6820c8-8ede-4652-ba0d-0c3f2cca515e",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > nombre dérivé",
+		"point": "1SPE-270"
+	},
+	"title": "Méthode : que lire pour trouver f′(a) sur un graphique ?",
+	"description": "Lire la pente de la tangente, pas l'ordonnée du point ni celle d'une sécante.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a tracé la courbe de $f$ et sa tangente $T$ au point $A$ d'abscisse $a$. Pour lire $f'(a)$ sur le graphique, on lit :\n\n```choix\n- le coefficient directeur de la tangente $T$\n- l'ordonnée du point $A$\n- l'ordonnée à l'origine de $T$\n- le coefficient directeur de la droite qui joint $A$ à l'origine\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(a)$ est le coefficient directeur de la tangente en $A$.",
+					"L'ordonnée de $A$, c'est $f(a)$, pas $f'(a)$."
+				]
+			},
+			"hint": "Quel lien entre $f'(a)$ et la tangente ?"
+		},
+		{
+			"statement": "Pour lire le coefficient directeur de la tangente $T$, on repère deux points $A$ et $B$ de $T$ sur le quadrillage, puis on calcule :\n\n```choix\n- $\\dfrac{y_B-y_A}{x_B-x_A}$\n- $\\dfrac{x_B-x_A}{y_B-y_A}$\n- $y_B-y_A$\n- $\\dfrac{y_B+y_A}{x_B+x_A}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur d'une droite est $\\dfrac{y_B-y_A}{x_B-x_A}$ : la variation verticale divisée par la variation horizontale."
+				]
+			},
+			"hint": "Quand on avance de $1$ horizontalement, de combien monte ou descend la droite ?"
+		},
+		{
+			"statement": "Sur le graphique, la tangente à la courbe de $f$ au point $A$ d'abscisse $a$ est horizontale. Sans rien mesurer, $f'(a)$ vaut :\n\n```choix\n- $0$\n- l'ordonnée de $A$\n- $1$\n- on ne peut pas savoir sans calcul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["Une droite horizontale a pour coefficient directeur $0$.", "Donc $f'(a)=0$."]
+			},
+			"hint": "Quel est le coefficient directeur d'une droite horizontale ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

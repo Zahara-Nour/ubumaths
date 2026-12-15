@@ -31,6 +31,7 @@ function sentRow(overrides: Record<string, unknown> = {}) {
 		is_group_message: false,
 		recipient_count: 1,
 		has_attachments: false,
+		in_conversation: false,
 		recipients: [{ id: STUDENT, name: 'Élève Un', avatar_url: null }],
 		...overrides
 	};
@@ -80,6 +81,7 @@ describe('GET /api/messages/sent', () => {
 			is_group_message: false,
 			recipient_count: 1,
 			has_attachments: false,
+			in_conversation: false,
 			recipients: [{ id: STUDENT, name: 'Élève Un', avatar_url: null }]
 		});
 

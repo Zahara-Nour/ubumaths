@@ -1,0 +1,71 @@
+{
+	"id": "3fc4d098-ee40-47b7-84c6-55c19934952c",
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TCOMP-217"
+	},
+	"title": "Programmer le calcul des termes d'une suite récurrente en Python",
+	"description": "Écrire en Python u(n) (uₙ₊₁ = auₙ − b, uₙ₊₁ = 6/(uₙ + 1)) et termes(n), la liste [u₀, …, uₙ]",
+	"grades": ["T_COMP"],
+	"level": 4,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{u0}}$ et, pour tout entier naturel $n$, $u_{n+1}={{a}}u_n-{{b}}$.\n\nÉcris la fonction `u(n)` qui renvoie $u_n$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: u\ndepart: |\n  def u(n):\n      x = ...\n      for k in range(...):\n          ...\n      return x\nsolution: |\n  def u(n):\n      x = {{u0}}\n      for k in range(n):\n          x = {{a}} * x - {{b}}\n      return x\nessais: u(0) ; u(1) ; u(3) ; u(6)\nexiger: boucle\n```",
+			"variables": [
+				{
+					"name": "u0",
+					"expression": "1..4"
+				},
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On part de $u_0$ : `x = {{u0}}`.",
+					"Pour aller de $u_0$ à $u_n$, on applique $n$ fois la relation : `for k in range(n):` puis `x = {{a}} * x - {{b}}`."
+				]
+			},
+			"hint": "Combien de fois faut-il appliquer la relation pour aller de $u_0$ à $u_n$ ?",
+			"conditions": ["a*u0-b != u0"]
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et, pour tout entier naturel $n$, $u_{n+1}=0{,}5u_n+{{b}}$.\n\nÉcris la fonction `termes(n)` qui renvoie la liste $[u_0, u_1, \\ldots, u_n]$. Par exemple, `termes(2)` renvoie `[0, {{b}}, {{eval:1.5*b}}]`. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: termes\ndepart: |\n  def termes(n):\n      x = 0\n      L = [x]\n      for k in range(...):\n          ...\n      return L\nsolution: |\n  def termes(n):\n      x = 0\n      L = [x]\n      for k in range(n):\n          x = 0.5 * x + {{b}}\n          L.append(x)\n      return L\nessais: termes(0) ; termes(1) ; termes(4)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|4|6|8"
+				}
+			],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"La liste part de $[u_0]$ : `L = [x]`.",
+					"À chaque tour, on calcule le terme suivant, `x = 0.5 * x + {{b}}`, et on l'ajoute à la fin : `L.append(x)`. Il faut $n$ tours : `range(n)`."
+				]
+			},
+			"hint": "Ajoute chaque nouveau terme à la fin de la liste avec `L.append(…)`."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=\\dfrac{6}{u_n+1}$.\n\nÉcris la fonction `u(n)` qui renvoie $u_n$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: u\ndepart: |\n  def u(n):\n      x = 1\n      for k in range(...):\n          ...\n      return x\nsolution: |\n  def u(n):\n      x = 1\n      for k in range(n):\n          x = 6 / (x + 1)\n      return x\nessais: u(0) ; u(1) ; u(2) ; u(10)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On part de `x = 1` et on applique $n$ fois la relation : `for k in range(n):`.",
+					"Attention aux parenthèses : `x = 6 / (x + 1)`, et non `6 / x + 1`."
+				]
+			},
+			"hint": "Comment écrire $\\dfrac{6}{u_n+1}$ en Python ? Pense aux parenthèses."
+		}
+	]
+}

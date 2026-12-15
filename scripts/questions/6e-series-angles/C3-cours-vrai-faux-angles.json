@@ -1,0 +1,124 @@
+{
+	"id": "372572f4-b553-4f1d-9dab-b9131f80e98a",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Angles",
+		"point": "6-168"
+	},
+	"title": "Cours : vrai ou faux sur le vocabulaire des angles",
+	"description": "Vrai ou faux : le sommet est la lettre du milieu, un angle obtus mesure moins de 180 degrés, des angles supplémentaires ne sont pas forcément adjacents",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans l'angle $\\widehat{ABC}$, le sommet de l'angle est le point $B$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans la notation d'un angle, la lettre du **sommet** est toujours **au milieu** : le sommet de $\\widehat{ABC}$ est $\\textcolor{{{color:primary.0}}}{B}$."
+				]
+			},
+			"hint": "Où est écrite la lettre du sommet dans la notation d'un angle ?"
+		},
+		{
+			"statement": "Un angle obtus mesure plus de $180^\\circ$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un angle **obtus** mesure entre $90^\\circ$ et $180^\\circ$ : il est plus grand qu'un angle droit, mais plus petit qu'un angle plat."
+				]
+			},
+			"hint": "Compare un angle obtus à l'angle droit et à l'angle plat."
+		},
+		{
+			"statement": "Deux angles supplémentaires sont toujours adjacents.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux angles sont **supplémentaires** quand la somme de leurs mesures est $180^\\circ$, où qu'ils soient.",
+					"Ils peuvent être adjacents, mais aussi éloignés, par exemple deux angles de deux figures différentes."
+				]
+			},
+			"hint": "La définition de « supplémentaires » parle-t-elle de la position des angles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

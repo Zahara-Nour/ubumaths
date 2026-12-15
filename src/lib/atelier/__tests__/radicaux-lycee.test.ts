@@ -16,7 +16,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcSession } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 
 function session(): CalcSession {
 	return { atelier: new Atelier(), engine: new WebReplEngine() };
@@ -134,10 +135,10 @@ describe('revue : x² qui s’annulent, singletons, <= et ≤ (2026-10-08)', () 
 		expect(answer(inequality)).toBe(expected);
 	});
 
-	// Une borne en ln s'écrit en seuil, valeur approchée comprise (décision de
-	// David, 2026-10-09)
+	// Une borne en ln : l'ensemble du lycée ; le seuil `n > … ≈ …` est celui
+	// des suites (décision du 2026-10-09, K9-L2 du 2026-12-06)
 	it('e^(2x) >= 3 est résolue (borne ln(3)/2)', () => {
-		expect(answer('e^(2x)>=3')).toBe('x \\geq \\dfrac{\\ln\\left( 3 \\right)}{2} \\approx 0{,}55');
+		expect(answer('e^(2x)>=3')).toBe('S = [\\dfrac{\\ln\\left( 3 \\right)}{2} ; +\\infty[');
 	});
 
 	it('le nombre e s’écrit \\exponentialE, que MathLive rend « e » (vérifié)', () => {

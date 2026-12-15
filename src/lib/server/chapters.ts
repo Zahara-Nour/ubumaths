@@ -229,7 +229,10 @@ export async function getTeacherChapters(
 			exercises:chapter_exercises(count)
 		`
 		)
-		.order('display_order', { ascending: true });
+		.order('display_order', { ascending: true })
+		// À rang égal, le même départage que le lien du cours
+		// (`get_class_course_by_share_token` : `display_order, id`).
+		.order('id', { ascending: true });
 
 	if (classId) {
 		query = query.eq('class_id', classId);
@@ -256,6 +259,102 @@ export async function getTeacherChapters(
 }
 
 /**
+ * Le rang qui place un nouveau chapitre EN DERNIER dans sa classe.
+ *
+ * Partagé par la création à la main et l'ajout depuis un modèle : ce dernier
+ * posait le rang 0, ex aequo avec les autres chapitres, et chaque page les
+ * départageait à sa façon.
+ *
+ * Aucune ligne = premier chapitre, cas légitime. Toute autre panne est
+ * rendue : un rang 0 par défaut insérait l'élément EN TÊTE et réordonnait la
+ * liste du professeur sans rien dire.
+ */
+export async function nextChapterDisplayOrder(
+	classId: string,
+	supabase: SupabaseClient<Database>
+): Promise<{ displayOrder: number; error: null } | { displayOrder: null; error: Error }> {
+	const { data: maxOrder, error } = await supabase
+		.from('class_chapters')
+		.select('display_order')
+		.eq('class_id', classId)
+		.order('display_order', { ascending: false })
+		.limit(1)
+		.maybeSingle();
+
+	if (error) {
+		logger.error('[chapters] Rang suivant illisible (class_chapters) :', error);
+		return { displayOrder: null, error: new Error(error.message) };
+	}
+
+	return { displayOrder: (maxOrder?.display_order ?? -1) + 1, error: null };
+}
+
+/**
+ * La liste reçue n'est pas exactement celle des chapitres de la classe (un
+ * chapitre ajouté, supprimé ou étranger) : rien n'a été écrit.
+ */
+export class ChapterListMismatchError extends Error {
+	constructor() {
+		super('La liste des chapitres a changé : rechargez la page');
+		this.name = 'ChapterListMismatchError';
+	}
+}
+
+/**
+ * Enregistre l'ordre des chapitres d'une classe : le chapitre `chapterIds[i]`
+ * prend le rang `i`.
+ *
+ * La liste doit être EXACTEMENT celle des chapitres de la classe, vérifié AVANT
+ * toute écriture ({@link ChapterListMismatchError}) : un identifiant étranger
+ * est refusé, et un onglet périmé (chapitre ajouté ou supprimé ailleurs) ne
+ * laisse pas d'ex aequo derrière lui.
+ *
+ * Séquentiel et non transactionnel, comme `reorderSections` : un ordre
+ * partiellement appliqué reste un ordre valide, et le professeur est seul.
+ * Chaque mise à jour relit sa ligne : un refus RLS rend zéro ligne sans erreur.
+ */
+export async function reorderChapters(
+	classId: string,
+	chapterIds: string[],
+	supabase: SupabaseClient<Database>
+): Promise<{ error: Error | null }> {
+	const { data: owned, error: readError } = await supabase
+		.from('class_chapters')
+		.select('id')
+		.eq('class_id', classId);
+
+	if (readError) {
+		logger.error('[reorderChapters] Lecture impossible :', readError);
+		return { error: new Error(readError.message) };
+	}
+	const ownedIds = new Set((owned ?? []).map((c) => c.id));
+	const requested = new Set(chapterIds);
+	if (ownedIds.size !== requested.size || chapterIds.some((id) => !ownedIds.has(id))) {
+		return { error: new ChapterListMismatchError() };
+	}
+
+	for (const [index, id] of chapterIds.entries()) {
+		const { data, error } = await supabase
+			.from('class_chapters')
+			.update({ display_order: index })
+			.eq('id', id)
+			.eq('class_id', classId)
+			.select('id');
+
+		if (error) {
+			logger.error('[reorderChapters] Erreur :', error);
+			return { error: new Error(error.message) };
+		}
+		if (!data || data.length !== 1) {
+			logger.error('[reorderChapters] Aucune ligne mise à jour :', { classId, id });
+			return { error: new Error('Chapitre non mis à jour') };
+		}
+	}
+
+	return { error: null };
+}
+
+/**
  * Create a new chapter
  *
  * @param data - Chapter creation data
@@ -279,26 +378,12 @@ export async function createChapter(
 		return { data: null, error: new Error(classError?.message || 'Class not found') };
 	}
 
-	// Get max display order for the class if not provided
+	// Rang suivant si l'appelant n'en donne pas : le nouveau chapitre va à la fin.
 	let displayOrder = data.displayOrder;
 	if (displayOrder === undefined) {
-		const { data: maxOrder, error: maxOrderError } = await supabase
-			.from('class_chapters')
-			.select('display_order')
-			.eq('class_id', data.classId)
-			.order('display_order', { ascending: false })
-			.limit(1)
-			.maybeSingle();
-
-		// Aucune ligne = premier élément, cas légitime. Toute autre panne laissait
-		// le rang à 0, ce qui insérait l'élément EN TÊTE et réordonnait la liste
-		// du professeur sans rien dire.
-		if (maxOrderError) {
-			logger.error('[chapters] Rang suivant illisible (class_chapters) :', maxOrderError);
-			return { data: null, error: new Error(maxOrderError.message) };
-		}
-
-		displayOrder = (maxOrder?.display_order ?? -1) + 1;
+		const next = await nextChapterDisplayOrder(data.classId, supabase);
+		if (next.error) return { data: null, error: next.error };
+		displayOrder = next.displayOrder;
 	}
 
 	const { data: chapter, error } = await supabase

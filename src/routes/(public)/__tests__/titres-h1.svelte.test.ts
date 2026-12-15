@@ -41,7 +41,8 @@ const PAGES: [string, RenderPage, RegExp][] = [
 	['connexion', async () => await render(Login, { props: { form: null } }), /Connexion/],
 	[
 		'inscription',
-		async () => await render(Register, { props: { form: null } }),
+		async () =>
+			await render(Register, { props: { data: { classLink: null }, form: null } as never }),
 		/Créer ton compte/
 	],
 	[

@@ -1,0 +1,211 @@
+{
+	"id": "75c5a842-2fc7-41f0-9a06-6cdba6bd53a1",
+	"title": "Place les nombres et calcule une soustraction",
+	"description": "Soustraction posée (cassage) où l’élève place lui-même les nombres : 345 − 27 ; 582 − 9 ; 604 − 38",
+	"grades": ["CE1"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Place les nombres, puis calcule.\n\n```operation\ncalcul: {{a}} − {{b}}\nplacer: oui\nméthode: cassage\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "101..999"
+				},
+				{
+					"name": "b",
+					"expression": "11..99"
+				}
+			],
+			"conditions": ["mod(b,10) > mod(a,10)", "mod(a,100) >= 10"],
+			"blanks": [],
+			"hint": "Avant de calculer, place les nombres : unités sous unités, dizaines sous dizaines… Le dernier chiffre de chaque nombre va dans la même colonne.",
+			"correction": {
+				"steps": [
+					"On place les nombres : unités sous unités, dizaines sous dizaines… Le dernier chiffre de chaque nombre va dans la colonne des unités.",
+					"On calcule colonne par colonne, en partant de la droite.",
+					"```operation\ncalcul: {{a}} − {{b}}\nméthode: cassage\ncases: aucune\n```",
+					"$${{a}} - {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:a - b}}}$$"
+				]
+			}
+		},
+		{
+			"statement": "Place les nombres, puis calcule.\n\n```operation\ncalcul: {{a}} − {{b}}\nplacer: oui\nméthode: cassage\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "101..999"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["b > mod(a,10)", "mod(a,100) >= 10"],
+			"blanks": [],
+			"hint": "Avant de calculer, place les nombres : unités sous unités, dizaines sous dizaines… Le dernier chiffre de chaque nombre va dans la même colonne.",
+			"correction": {
+				"steps": [
+					"On place les nombres : unités sous unités, dizaines sous dizaines… Le dernier chiffre de chaque nombre va dans la colonne des unités.",
+					"On calcule colonne par colonne, en partant de la droite.",
+					"```operation\ncalcul: {{a}} − {{b}}\nméthode: cassage\ncases: aucune\n```",
+					"$${{a}} - {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:a - b}}}$$"
+				]
+			}
+		},
+		{
+			"statement": "Place les nombres, puis calcule.\n\n```operation\ncalcul: {{a}} − {{b}}\nplacer: oui\nméthode: cassage\n```",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "1..9"
+				},
+				{
+					"name": "a3",
+					"expression": "0..8"
+				},
+				{
+					"name": "a",
+					"expression": "eval:100*a1 + a3"
+				},
+				{
+					"name": "b",
+					"expression": "11..99"
+				}
+			],
+			"conditions": ["mod(b,10) > a3"],
+			"blanks": [],
+			"hint": "Avant de calculer, place les nombres : unités sous unités, dizaines sous dizaines… Le dernier chiffre de chaque nombre va dans la même colonne.",
+			"correction": {
+				"steps": [
+					"On place les nombres : unités sous unités, dizaines sous dizaines… Le dernier chiffre de chaque nombre va dans la colonne des unités.",
+					"On calcule colonne par colonne, en partant de la droite.",
+					"```operation\ncalcul: {{a}} − {{b}}\nméthode: cassage\ncases: aucune\n```",
+					"$${{a}} - {{b}} = \\textcolor{{{color:primary.0}}}{{{eval:a - b}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "345 − 27 = 318, bien placés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "345",
+				"b": "27"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["318"]
+		},
+		{
+			"description": "345 − 27 : résultat juste, dernier nombre mal placé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "345",
+				"b": "27"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["318@0;-1"]
+		},
+		{
+			"description": "345 − 27 : bien placés, résultat faux (328)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "345",
+				"b": "27"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["328"]
+		},
+		{
+			"description": "582 − 9 = 573, bien placés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "582",
+				"b": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["573"]
+		},
+		{
+			"description": "582 − 9 : résultat juste, dernier nombre mal placé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "582",
+				"b": "9"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["573@0;-1"]
+		},
+		{
+			"description": "582 − 9 : bien placés, résultat faux (583)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "582",
+				"b": "9"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["583"]
+		},
+		{
+			"description": "604 − 38 = 566, bien placés",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "6",
+				"a3": "4",
+				"a": "604",
+				"b": "38"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["566"]
+		},
+		{
+			"description": "604 − 38 : résultat juste, dernier nombre mal placé",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "6",
+				"a3": "4",
+				"a": "604",
+				"b": "38"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["566@0;-1"]
+		},
+		{
+			"description": "604 − 38 : bien placés, résultat faux (576)",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "6",
+				"a3": "4",
+				"a": "604",
+				"b": "38"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["576"]
+		}
+	],
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : addition et soustraction > calcul posé",
+		"point": "CE1-100"
+	}
+}

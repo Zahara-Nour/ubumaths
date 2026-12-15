@@ -401,9 +401,21 @@ function isNaNValue(value: GeoValue): boolean {
 export function measuredText(
 	memory: ObjectMemory,
 	text: string,
-	provenance: Provenance
+	provenance: Provenance,
+	options?: { readonly bare?: boolean }
 ): MeasuredText {
 	const latex = isLatex(provenance);
+	// `bare` (l'argument d'une commande, dont les étapes montrent le texte) : un nombre
+	// simple s'écrit sans parenthèses là où elles ne servent à rien (`AC x` → `5 x`)
+	const shown = (value: GeoValue, source: string, start: number, end: number): string => {
+		const full = written(value, latex);
+		if (options?.bare !== true || latex) return full;
+		const inner = full.slice(1, -1);
+		if (!PLAIN_NUMBER.test(inner)) return full;
+		const before = source.slice(0, start).trimEnd().at(-1) ?? '';
+		const after = source.slice(end).trimStart().at(0) ?? '';
+		return GLUED_BEFORE.test(before) || GLUED_AFTER.test(after) ? full : inner;
+	};
 	const isPoint = (name: string) => memory.get(name)?.kind === 'point';
 	let out = text;
 	let changed = false;
@@ -418,11 +430,11 @@ export function measuredText(
 			const value =
 				call.word === 'angle'
 					? writtenAngle(result.value, memory.angleUnit, latex)
-					: written(result.value, latex);
+					: shown(result.value, out, call.start, call.end);
 			out = `${out.slice(0, call.start)}${value}${out.slice(call.end)}`;
 			changed = true;
 		}
-		out = out.replace(PAIR, (whole, a: string, b: string) => {
+		out = out.replace(PAIR, (whole, a: string, b: string, offset: number, source: string) => {
 			const [p, q] = [plainName(a), plainName(b)];
 			if (!isPoint(p) || !isPoint(q)) return whole;
 			const result = measure(memory, 'distance', [
@@ -431,7 +443,7 @@ export function measuredText(
 			]);
 			changed = true;
 			approximate ||= isApproximate(result);
-			return written(result.value, latex);
+			return shown(result.value, source, offset, offset + whole.length);
 		});
 	} catch (error) {
 		if (error instanceof Failure) {
@@ -475,6 +487,15 @@ function valueNode(value: GeoValue): MathNode {
 	}
 	return nodeOf(value);
 }
+
+/** Un nombre écrit seul : `5`, `2.5` — rien qui demande des parenthèses. */
+const PLAIN_NUMBER = /^\d+(?:\.\d+)?$/;
+
+/** Ce qui, juste avant un nombre nu, changerait sa lecture : `2 5`, `x 5`, `(1) 5`, `1,5`. */
+const GLUED_BEFORE = /[\p{L}\d_.,)}\]]/u;
+
+/** Ce qui, juste après un nombre nu, changerait sa lecture : `5 2`, `5,2`. */
+const GLUED_AFTER = /[\d.,]/;
 
 /** La marque d'une mesure dans le texte relu : un nom indicé que personne n'écrit. */
 const MARK_BASE = 90000;

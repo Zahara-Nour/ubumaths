@@ -1,0 +1,233 @@
+{
+	"id": "9fb99c64-9114-4e51-8ef0-594ae39edb8e",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > croissances comparées",
+		"point": "TSPE-443"
+	},
+	"title": "Cours : limite par croissances comparées avec ln",
+	"description": "Choix : limites de ln x / x², x³ ln x en 0, x / ln x, et ln x / x en 0 (pas une forme indéterminée)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est la limite de $\\dfrac{\\ln x}{x^{2}}$ en $+\\infty$ ?\n\n```choix\n- $0$\n- C'est une forme indéterminée : pas de limite.\n- $+\\infty$\n- $1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Forme « $\\dfrac{\\infty}{\\infty}$ », levée par croissance comparée : la puissance l'emporte.",
+					"$\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\ln x}{x^{2}}=\\textcolor{{{color:primary.0}}}{0}$."
+				]
+			},
+			"hint": "En $+\\infty$ comme en $0$, la puissance l'emporte sur le logarithme."
+		},
+		{
+			"statement": "Quelle est la limite de $x^{3}\\ln x$ en $0$ (avec $x>0$) ?\n\n```choix\n- $0$\n- C'est une forme indéterminée : pas de limite.\n- $-\\infty$\n- $1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Forme « $0\\times(-\\infty)$ », levée par croissance comparée : la puissance l'emporte.",
+					"$\\displaystyle\\lim_{x\\to 0^{+}}x^{3}\\ln x=\\textcolor{{{color:primary.0}}}{0}$."
+				]
+			},
+			"hint": "En $+\\infty$ comme en $0$, la puissance l'emporte sur le logarithme."
+		},
+		{
+			"statement": "Quelle est la limite de $\\dfrac{x}{\\ln x}$ en $+\\infty$ ?\n\n```choix\n- $+\\infty$\n- C'est une forme indéterminée : pas de limite.\n- $0$\n- $1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{x}{\\ln x}=\\dfrac{1}{\\frac{\\ln x}{x}}$, et $\\dfrac{\\ln x}{x}\\to 0^{+}$ (croissance comparée, quotient positif pour $x>1$).",
+					"L'inverse d'une quantité qui tend vers $0^{+}$ tend vers $+\\infty$ : la limite est $\\textcolor{{{color:primary.0}}}{+\\infty}$."
+				]
+			},
+			"hint": "En $+\\infty$ comme en $0$, la puissance l'emporte sur le logarithme."
+		},
+		{
+			"statement": "Quelle est la limite de $\\dfrac{\\ln x}{x}$ en $0$ (avec $x>0$) ?\n\n```choix\n- $-\\infty$\n- C'est une forme indéterminée : pas de limite.\n- $0$\n- $+\\infty$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ce n'est pas une forme indéterminée : $\\ln x\\to-\\infty$ et $\\dfrac{1}{x}\\to+\\infty$.",
+					"Produit de limites : $\\ln x\\times\\dfrac{1}{x}\\to\\textcolor{{{color:primary.0}}}{-\\infty}$. Pas besoin de croissance comparée."
+				]
+			},
+			"hint": "Regarde d'abord si c'est vraiment une forme indéterminée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : forme indéterminée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : forme indéterminée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −∞",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "+∞",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : forme indéterminée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "−∞",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : forme indéterminée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

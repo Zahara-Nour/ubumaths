@@ -14,7 +14,7 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { shiftFormula, remapColumns, toRelative, fromRelative } from '../formula';
 import type { AtelierState } from '../persistence';
 

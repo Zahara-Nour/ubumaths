@@ -1,0 +1,33 @@
+{
+	"id": "8cf3a394-9d88-4170-83d3-f8f7a4ce1e4e",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres > disque",
+		"point": "6-146"
+	},
+	"title": "Cours : le périmètre d'un disque",
+	"description": "Carte de cours : P = π × D = 2 × π × R ; proportionnel au diamètre, π ≈ 3,14 ; valeur exacte et valeur approchée",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calculer le périmètre d'un disque de diamètre $D$ et de rayon $R$ ?\n\n```figure\nfenetre: -4 ; 4 ; -4 ; 4\ngrille: non\ndescription: Un disque de centre O ; un diamètre horizontal, noté D, et un rayon, noté R.\n---\nO = point(0, 0, etiquette=\"bas\")\ncercle(O, rayon=3, couleur=\"noir\", epaisseur=2, remplissage=\"bleu\", opacite_fond=0.2)\nA = point(-3, 0, visible=faux)\nB = point(3, 0, visible=faux)\nsegment(A, B, couleur=\"noir\", epaisseur=2)\nC = point(2.121, 2.121, visible=faux)\nsegment(O, C, couleur=\"rouge\", epaisseur=2)\ntexte(-1.6, -0.5, \"D\")\ntexte(0.7, 1.5, \"R\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **périmètre d'un disque** (on dit aussi « périmètre du cercle ») est la longueur du cercle qui le borde : $P = \\pi \\times D = 2 \\times \\pi \\times R$.",
+					"Le périmètre est **proportionnel au diamètre** : le coefficient est le nombre $\\pi$, avec $\\pi \\approx 3{,}14$.",
+					"Pour un diamètre de $12~\\unit{cm}$ : **valeur exacte** $P = 12\\pi~\\unit{cm}$ ; **valeur approchée** $P \\approx 3{,}14 \\times 12 \\approx 37{,}7~\\unit{cm}$."
+				]
+			},
+			"hint": "Le diamètre est le double du rayon."
+		}
+	],
+	"testSpecs": []
+}

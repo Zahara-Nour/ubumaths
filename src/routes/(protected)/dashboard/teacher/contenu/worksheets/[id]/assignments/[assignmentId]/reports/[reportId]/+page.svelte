@@ -44,7 +44,7 @@
 		id: string;
 		assignment_id: string;
 		worksheet_exercise_id: string;
-		exercise_position: number;
+		exercise_position: string | null;
 		student_id: string;
 		student_first_name: string | null;
 		student_last_name: string | null;
@@ -69,7 +69,7 @@
 	interface ContextData {
 		worksheet_title: string;
 		student_name: string;
-		exercise_position: number;
+		exercise_position: string | null;
 		/** Encore destinataire de l'affectation ? null : inconnu */
 		student_is_recipient: boolean | null;
 	}
@@ -90,8 +90,8 @@
 	const nextPendingReportId = initialData.nextPendingReportId as string | null;
 
 	// Numéro de l'exercice dans LA COPIE de l'élève (D6), servi par l'API ;
-	// 0 : inconnu (fiche illisible) — un tiret plutôt qu'un numéro faux.
-	const exerciseNumber = context.exercise_position > 0 ? String(context.exercise_position) : '—';
+	// null : inconnu (fiche illisible) — un tiret plutôt qu'un numéro faux.
+	const exerciseNumber = context.exercise_position ?? '—';
 	const studentFirstName = report.student_first_name ?? context.student_name;
 	// La copie de l'élève : aperçu « vue élève » présélectionné, ancré sur l'exercice signalé
 	// (l'aperçu revient ici : `?depuis=signalement`)

@@ -54,17 +54,20 @@ export function randomVariable(
 	if (outside !== undefined) {
 		return failure(`La probabilité ${outside} n'est pas entre 0 et 1.`);
 	}
-	const sum = probabilities.reduce((total, p) => total.add(p), Fraction.ZERO);
+	const sum = Fraction.sum(probabilities);
 	if (!sum.equals(Fraction.ONE)) {
 		return failure(`La somme des probabilités fait ${sum}, pas 1.`);
 	}
 
-	let expectation = Fraction.ZERO;
-	let squares = Fraction.ZERO;
-	values.forEach((value, i) => {
-		expectation = expectation.add(value.mul(probabilities[i]));
-		squares = squares.add(value.mul(value).mul(probabilities[i]));
-	});
+	const expectation = Fraction.sum(
+		values.map((x, i) => ({ num: x.num * probabilities[i].num, den: x.den * probabilities[i].den }))
+	);
+	const squares = Fraction.sum(
+		values.map((x, i) => ({
+			num: x.num * x.num * probabilities[i].num,
+			den: x.den * x.den * probabilities[i].den
+		}))
+	);
 	// König-Huygens : V(X) = E(X²) − E(X)²
 	const variance = squares.sub(expectation.mul(expectation));
 

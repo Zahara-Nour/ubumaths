@@ -13,12 +13,13 @@ import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import { setLineVersionSchema } from '#lib/server/validation/worksheets.ts';
 import { verifyWorksheetLineAccess } from '#lib/server/worksheets/worksheet-line-access.ts';
+import { requestedWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
 import { setLineVersion } from '#lib/server/exercise-versions.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/worksheets/[id]/exercises/[exerciseId]/version/+server');
 
-export const PUT: RequestHandler = async ({ locals, params, request }) => {
+export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
 	const parsed = setLineVersionSchema.safeParse(await request.json().catch(() => null));
@@ -32,7 +33,9 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 		params.exerciseId,
 		user.id,
 		profile.role as string,
-		profile.school_id
+		profile.school_id,
+		// La ligne de la version affichée par l'éditeur (ADR 0050)
+		requestedWorksheetVersionId(url)
 	);
 
 	if (worksheet.status === 'archived') {

@@ -491,14 +491,15 @@ function splitTopLevel(text: string, separator: string): string[] {
 }
 
 function parsePair(value: string, what: string): [number, number] {
-	const parts = splitTopLevel(value, ';');
+	// Le point-virgule sépare les bornes : la virgule y est décimale (`x: -2,5 ; 3`, D40)
+	const parts = splitTopLevel(decimalPoint(value), ';');
 	if (parts.length !== 2 || parts.some((p) => p === '')) {
 		throw new LineError(`${what} attend deux valeurs séparées par « ; » (ex. -4 ; 6)`);
 	}
 	return [evaluateConstant(parts[0]), evaluateConstant(parts[1])];
 }
 
-/** Virgule décimale (`1,5`) lue comme un point (`1.5`) : `grille:` et `placer:` */
+/** Virgule décimale (`1,5`) lue comme un point (`1.5`) : `x:`, `y:`, `grille:` et `placer:` */
 function decimalPoint(raw: string): string {
 	return raw.replace(/(\d),(\d)/g, '$1.$2');
 }

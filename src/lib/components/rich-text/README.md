@@ -363,7 +363,7 @@ The editor automatically detects `$$...$$` patterns and converts them to interac
 ```svelte
 <script>
 	import RichTextEditor from '$lib/components/rich-text/RichTextEditor.svelte';
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 
 	let content = $state(null);
 

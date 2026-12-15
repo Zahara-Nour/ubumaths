@@ -896,6 +896,8 @@ interface Cote {
 	at: EspacePoint;
 	value: number;
 	side: 'dessous' | 'droite' | 'gauche' | 'dessus' | 'bas-droite' | 'haut-gauche' | 'renvoi';
+	/** Écrite à `side` si elle n'y touche aucun trait ; sinon renvoyée hors du solide (E93) */
+	sinonRenvoi?: true;
 }
 
 /** Ce que la géométrie d'une forme donne, avant mise à l'échelle (repère de calcul) */
@@ -1436,8 +1438,14 @@ function roundDraft(spec: SolideSpec): Draft {
 				if (spec.cotes && cut.distance > 0) {
 					lines.push(segment({ x: 0, y: 0 }, { x: 0, y: low }, true));
 					// Contre le trait, en haut à gauche de son bout au centre de la base : sous la
-					// base, il était loin du trait court ; à mi-hauteur, sur le bord de la coupe (V110)
-					cotes.push({ at: { x: 0, y: 0 }, value: cut.distance, side: 'haut-gauche' });
+					// base, il était loin du trait court ; à mi-hauteur, sur le bord de la coupe (V110).
+					// Ovale très aplati (petit rayon) : le bord caché de la base passe là, renvoi (E93)
+					cotes.push({
+						at: { x: 0, y: 0 },
+						value: cut.distance,
+						side: 'haut-gauche',
+						sinonRenvoi: true
+					});
 				}
 			}
 			if (section !== null) lines.push(sectionOutline(section));
@@ -1614,8 +1622,13 @@ function turnedRoundDraft(spec: SolideSpec, vue: EspaceVue): TurnedDraft {
 				];
 				if (spec.cotes && cut.distance > 0) {
 					lines.push(segment(place(0, 0, 0), place(0, 0, -cut.distance), true));
-					// Contre le trait, comme la vue fixe (V110)
-					cotes.push({ at: place(0, 0, 0), value: cut.distance, side: 'haut-gauche' });
+					// Contre le trait, comme la vue fixe (V110, E93)
+					cotes.push({
+						at: place(0, 0, 0),
+						value: cut.distance,
+						side: 'haut-gauche',
+						sinonRenvoi: true
+					});
 				}
 			}
 			if (section !== null) lines.push(sectionOutline(section));
@@ -2158,8 +2171,22 @@ function layoutSolide(
 	for (const cote of writtenCotes) {
 		const text = coteText(cote);
 		const p = toScreen(cote.at);
-		if (cote.side === 'renvoi') {
-			const leader = leaderCote(p, text, vertices, lines, labels);
+		const besideTrait = cote.side === 'renvoi' ? null : sideCote(cote.side, p, text);
+		const blocked =
+			besideTrait !== null &&
+			cote.sinonRenvoi === true &&
+			!isFree(
+				besideTrait,
+				labels,
+				lines.flatMap((l) =>
+					l.points.slice(1).map((q, i): [EspacePoint, EspacePoint] => [l.points[i], q])
+				),
+				[]
+			);
+		if (besideTrait === null || blocked) {
+			// Solide rond (E93) : ses seuls sommets sont les centres, le renvoi passe à droite de ses traits
+			const extent = blocked ? lines.flatMap((l) => l.points) : vertices;
+			const leader = leaderCote(p, text, extent, lines, labels);
 			lines.push(leader.line);
 			labels.push(leader.label);
 			coteLines.push(leader.line);
@@ -2167,7 +2194,7 @@ function layoutSolide(
 			coteMarks.push(...leader.line.points, ...labelBox(leader.label));
 			continue;
 		}
-		const label = sideCote(cote.side, p, text);
+		const label = besideTrait;
 		labels.push(label);
 		coteLabels.push(label);
 		coteMarks.push(...labelBox(label));

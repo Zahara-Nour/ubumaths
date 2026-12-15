@@ -69,6 +69,7 @@ export {
 export {
 	simplifyRadical,
 	createRadical,
+	reduceRadicalIndex,
 	mulRadicalsSameIndex,
 	mulRadicals,
 	compareRadicals,

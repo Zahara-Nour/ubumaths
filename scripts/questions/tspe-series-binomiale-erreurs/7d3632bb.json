@@ -1,0 +1,143 @@
+{
+	"id": "7d3632bb-f590-446f-8a4e-26e1e5fdcdbf",
+	"title": "Loi géométrique : absence de mémoire",
+	"description": "P(X > m + n | X > m) = P(X > n) (piège : mémoire non utilisée)",
+	"grades": ["T_SPE", "T_COMP"],
+	"level": 4,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-1/q)^j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1-1/q)^(m+j)}}",
+							"message": "C'est $P(X>{{eval:m+j}})$. On sait déjà que $X>{{m}}$ : la loi géométrique est sans mémoire, $P_{(X>m)}(X>m+n)=P(X>n)$.",
+							"label": "Sans mémoire oubliée"
+						},
+						{
+							"answer": "{{eval:(1-1/q)^(m+j)*(1-1/q)^m}}",
+							"message": "Une probabilité conditionnelle se calcule en divisant : $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$.",
+							"label": "Multiplié au lieu de divisé"
+						}
+					]
+				}
+			],
+			"statement": "La durée de vie $X$, en jours entiers, d'un composant suit la loi géométrique $\\mathcal{G}\\left(\\dfrac{1}{ {{q}} }\\right)$. Le composant fonctionne encore après ${{m}}$ jours.\n\nQuelle est la probabilité qu'il fonctionne encore après ${{eval:m+j}}$ jours ?\n\n$P_{(X>{{m}})}(X>{{eval:m+j}})=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La loi géométrique est **sans mémoire** : $P_{(X>m)}(X>m+n)=P(X>n)$.",
+					"$P_{(X>{{m}})}(X>{{eval:m+j}})=P(X>{{j}})=\\left(\\dfrac{ {{eval:q-1}} }{ {{q}} }\\right)^{ {{j}} }=\\textcolor{{{color:primary.0}}}{{{eval:(1-1/q)^j}}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{9}{16}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"j": "2",
+				"m": "5",
+				"q": "4"
+			},
+			"description": "v0 : G(1/4), m = 5, j = 2 → 9/16",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{2187}{16384}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"j": "2",
+				"m": "5",
+				"q": "4"
+			},
+			"description": "v0 : sans mémoire oubliée (3/4)⁷",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{7}{16}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"j": "2",
+				"m": "5",
+				"q": "4"
+			},
+			"description": "v0 : 1 − (3/4)²",
+			"variationIndex": 0
+		},
+		{
+			"description": "v0 : erreur prévue « Sans mémoire oubliée » ({'q': 4, 'm': 5, 'j': 2})",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"m": "5",
+				"j": "2"
+			},
+			"answers": ["\\frac{2187}{16384}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( X > 7 \\right)$. On sait déjà que $X > 5$ : la loi géométrique est sans mémoire, $P_{\\left( X > m \\right)} \\left( X > m + n \\right) = P \\left( X > n \\right)$."
+			}
+		},
+		{
+			"description": "v0 : erreur prévue « Multiplié au lieu de divisé » ({'q': 4, 'm': 5, 'j': 2})",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"m": "5",
+				"j": "2"
+			},
+			"answers": ["\\frac{531441}{16777216}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité conditionnelle se calcule en divisant : $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$."
+			}
+		},
+		{
+			"description": "v0 : réponse juste sous les variables des erreurs",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"m": "5",
+				"j": "2"
+			},
+			"answers": ["\\frac{9}{16}"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

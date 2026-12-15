@@ -19,7 +19,7 @@ import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect, afterEach } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { valueAnswerOf } from '../calcul';
 import { figureSummaryOf, followsOf } from '../card-state';
 import { AtelierFigure, syncFigure } from '../figure-sync';

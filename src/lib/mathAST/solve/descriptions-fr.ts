@@ -80,8 +80,6 @@ export type SolvingRule =
 	| 'common-factor'
 	| 'difference-of-squares'
 	| 'solve-factor'
-	// Trig recursive decomposition
-	| 'trig-recursive-decomposition'
 	// Exp/log recursive decomposition
 	| 'exp-log-recursive-decomposition'
 	| 'equal-exponentials'
@@ -182,10 +180,6 @@ const RULE_DESCRIPTIONS: Record<SolvingRule, string> = {
 	'solve-factor': 'On resout chaque facteur separement',
 	'common-factor': 'On factorise par le facteur commun à tous les termes',
 	'difference-of-squares': 'On factorise avec l’identité a² − b² = (a + b)(a − b)',
-
-	// Trig recursive decomposition
-	'trig-recursive-decomposition':
-		'On decompose en resolvant f(x) = u pour chaque u-valeur trigonometrique',
 
 	// Exp/log recursive decomposition
 	'exp-log-recursive-decomposition':

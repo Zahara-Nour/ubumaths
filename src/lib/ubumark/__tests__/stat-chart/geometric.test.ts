@@ -271,7 +271,7 @@ describe('X ~ G(p) — erreurs situées', () => {
 		expect(errorOf(`${G}\njusqu'à: 31`)).toBe(upTo);
 		expect(errorOf(`${G}\njusqu'à: 2,5`)).toBe(upTo);
 		expect(errorOf("X ~ B(10 ; 0,3)\njusqu'à: 5")).toBe(
-			"Ligne 2 : jusqu'à : seulement avec une loi géométrique (X ~ G(p))"
+			"Ligne 2 : jusqu'à : seulement avec une loi géométrique ou de Poisson (X ~ G(p) ou P(λ))"
 		);
 	});
 

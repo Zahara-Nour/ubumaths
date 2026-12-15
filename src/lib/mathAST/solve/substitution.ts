@@ -22,7 +22,7 @@
 
 import type { MathNode, RelationNode } from '../types';
 import type { PeriodicSolutionFamily, Solution, SolveOptions, SolveResult } from './types';
-import { isSolverFailure } from './types';
+import { hasPeriodicFamily, isSolverFailure } from './types';
 import {
 	isDivision,
 	isEulerConstant,
@@ -437,7 +437,12 @@ export function trySubstitution(
 			const back = equals(atom, uSolution.value);
 			const backResult = solveFn(back, { variable, verbosity: opts.verbosity });
 			if (isSolverFailure(backResult) || backResult.status === 'infinite') return null;
-			if (parameters.size > 0 && backResult.periodicSolutions) return null;
+			if (parameters.size > 0 && hasPeriodicFamily(backResult)) return null;
+			// Une famille écartée (coupée par un domaine) ne se réunit pas : la
+			// prendre pour des points isolés perdait ses autres membres
+			if (backResult.periodicSolutions === undefined && hasPeriodicFamily(backResult)) {
+				return null;
+			}
 
 			recorder.recordStep(
 				'change-of-variable-back',

@@ -40,7 +40,8 @@ export function placeExercises<E extends NumberableExercise, S extends Numberabl
 	return groupExercisesForDisplay(exercises, sections, { preserveExerciseOrder }).flatMap((group) =>
 		group.exercises.map(({ exercise, number }) => ({
 			exercise,
-			number: formatNumber(number, numberingStyle),
+			// Numéro d'une déclinaison (« 3+ », ADR 0050) tel quel ; sinon le rang, au style
+			number: exercise.display_label ?? formatNumber(number, numberingStyle),
 			sectionId: group.section?.id ?? null
 		}))
 	);

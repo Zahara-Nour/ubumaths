@@ -1,0 +1,53 @@
+{
+	"id": "894e6a02-62a0-46b1-b93e-0dfa4684b902",
+	"title": "Programmer la méthode des rectangles en Python",
+	"description": "Écrire en Python les sommes des rectangles à gauche et à droite, et l'encadrement d'une intégrale",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "published",
+	"variations": [
+		{
+			"hint": "Le dernier rectangle a pour base $[x_{n-1}\\,;\\,x_n]$ : quelle borne donne sa hauteur ?",
+			"statement": "On découpe $[a\\,;\\,b]$ en $n$ intervalles de même longueur $h = \\dfrac{b - a}{n}$ ; leurs bornes sont $x_k = a + kh$, pour $k$ allant de $0$ à $n$. La méthode des rectangles **à gauche** donne pour hauteur au rectangle de base $[x_k\\,;\\,x_{k+1}]$ l'image $f(x_k)$ de sa borne de gauche.\n\nAvec $f(x) = x^2 + {{c}}$, écris la fonction `gauche(a, b, n)` qui renvoie la somme des aires des $n$ rectangles. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: gauche\ndepart: |\n  def f(x):\n      return x**2 + {{c}}\n\n  def gauche(a, b, n):\n      h = (b - a) / n\n      s = 0\n      for k in range(...):\n          ...\n      return s * h\nsolution: |\n  def f(x):\n      return x**2 + {{c}}\n\n  def gauche(a, b, n):\n      h = (b - a) / n\n      s = 0\n      for k in range(n):\n          s = s + f(a + k * h)\n      return s * h\nessais: gauche(0, 1, 1) ; gauche(0, 1, 4) ; gauche(1, 3, 10) ; gauche(-1, 2, 100)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1|2|3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les bornes de gauche sont $x_0, \\ldots, x_{n-1}$ : `k` parcourt `range(n)` et on ajoute `f(a + k * h)`.",
+					"Chaque rectangle a pour largeur $h$ : la somme des hauteurs est multipliée par `h` à la fin."
+				]
+			}
+		},
+		{
+			"hint": "Le premier rectangle a pour base $[x_0\\,;\\,x_1]$ : sa hauteur est $f(x_1)$.",
+			"statement": "On découpe $[a\\,;\\,b]$ en $n$ intervalles de même longueur $h = \\dfrac{b - a}{n}$ ; leurs bornes sont $x_k = a + kh$, pour $k$ allant de $0$ à $n$. La méthode des rectangles **à droite** donne pour hauteur au rectangle de base $[x_k\\,;\\,x_{k+1}]$ l'image $f(x_{k+1})$ de sa borne de droite.\n\nAvec $f(x) = \\dfrac{1}{x}$ (et $0 < a < b$), écris la fonction `droite(a, b, n)` qui renvoie la somme des aires des $n$ rectangles. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: droite\ndepart: |\n  def f(x):\n      return 1 / x\n\n  def droite(a, b, n):\n      h = (b - a) / n\n      s = 0\n      for k in range(...):\n          ...\n      return s * h\nsolution: |\n  def f(x):\n      return 1 / x\n\n  def droite(a, b, n):\n      h = (b - a) / n\n      s = 0\n      for k in range(1, n + 1):\n          s = s + f(a + k * h)\n      return s * h\nessais: droite(1, 2, 1) ; droite(1, 2, 10) ; droite(2, 5, 100) ; droite(1, 3, 7)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Les bornes de droite sont $x_1, \\ldots, x_n$ : `k` parcourt `range(1, n + 1)` et on ajoute `f(a + k * h)`.",
+					"La somme des hauteurs est multipliée par la largeur `h` à la fin."
+				]
+			}
+		},
+		{
+			"hint": "Le rectangle numéro $k$ a pour base $[a + kh\\,;\\,a + (k + 1)h]$.",
+			"statement": "On découpe $[a\\,;\\,b]$ en $n$ intervalles de même longueur $h = \\dfrac{b - a}{n}$ ; leurs bornes sont $x_k = a + kh$, pour $k$ allant de $0$ à $n$. La fonction exponentielle est croissante : sur $[a\\,;\\,b]$, la méthode des rectangles à gauche donne une valeur approchée **par défaut** de $\\displaystyle\\int_a^b \\text{e}^x\\,\\mathrm{d}x$, celle à droite une valeur approchée **par excès**.\n\nÉcris la fonction `encadrement(a, b, n)` qui calcule les deux sommes dans la **même** boucle et renvoie la liste `[g * h, d * h]` (à gauche, puis à droite). Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: encadrement\ndepart: |\n  from math import exp\n\n  def f(x):\n      return exp(x)\n\n  def encadrement(a, b, n):\n      h = (b - a) / n\n      g = 0\n      d = 0\n      for k in range(...):\n          ...\n      return [g * h, d * h]\nsolution: |\n  from math import exp\n\n  def f(x):\n      return exp(x)\n\n  def encadrement(a, b, n):\n      h = (b - a) / n\n      g = 0\n      d = 0\n      for k in range(n):\n          g = g + f(a + k * h)\n          d = d + f(a + (k + 1) * h)\n      return [g * h, d * h]\nessais: encadrement(0, 1, 1) ; encadrement(0, 1, 10) ; encadrement(-1, 2, 100) ; encadrement(1, 3, 7)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans la boucle, pour `k` de $0$ à $n - 1$ : `g = g + f(a + k * h)` (borne de gauche) et `d = d + f(a + (k + 1) * h)` (borne de droite).",
+					"Les deux sommes ne diffèrent que par $f(a)$ et $f(b)$ : $d = g - f(a) + f(b)$."
+				]
+			}
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-283"]
+	}
+}

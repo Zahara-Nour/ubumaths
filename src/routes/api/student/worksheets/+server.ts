@@ -24,6 +24,7 @@
  * - Access via class membership or individual assignment
  */
 
+import { fetchStudentAssignmentViews } from '#lib/server/worksheets/student-assignment-view.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRole } from '#lib/server/middleware/auth.ts';
@@ -154,25 +155,21 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 			(assignments ?? []).map((a) => a.id)
 		);
 
-		// Get exercise counts for all worksheets in a separate query
-		const worksheetIds = [
-			...new Set(
-				(assignments ?? []).map((a) => {
-					const worksheet = getFirstOrSelf(
-						a.worksheets as unknown as { id: string; title: string; type: string }
-					);
-					return worksheet.id;
-				})
-			)
-		];
+		// Nombre d'exercices de la version que l'élève lit par chaque affectation (ADR 0050) : un
+		// ancien membre garde celle du jour de son départ (Q30)
+		const views = await fetchStudentAssignmentViews(
+			locals.supabase,
+			(assignments ?? []).map((a) => a.id)
+		);
+		const versionIds = [...new Set([...views.values()].map((v) => v.worksheet_version_id))];
 
 		const exerciseCountMap = new Map<string, number>();
 
-		if (worksheetIds.length > 0) {
+		if (versionIds.length > 0) {
 			const { data: exerciseCounts, error: exerciseCountsError } = await locals.supabase
 				.from('worksheet_exercises')
-				.select('worksheet_id')
-				.in('worksheet_id', worksheetIds);
+				.select('worksheet_version_id')
+				.in('worksheet_version_id', versionIds);
 
 			// Enrichissement d'affichage : son absence ne ferme pas l'écran, mais elle
 			// laisse une trace.
@@ -183,8 +180,8 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 			if (exerciseCounts) {
 				// Count exercises per worksheet
 				for (const ec of exerciseCounts) {
-					const current = exerciseCountMap.get(ec.worksheet_id) ?? 0;
-					exerciseCountMap.set(ec.worksheet_id, current + 1);
+					const current = exerciseCountMap.get(ec.worksheet_version_id) ?? 0;
+					exerciseCountMap.set(ec.worksheet_version_id, current + 1);
 				}
 			}
 		}
@@ -206,7 +203,8 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 				available_from: assignment.available_from,
 				closes_at: assignment.closes_at,
 				show_corrections: assignment.show_corrections ?? false,
-				exercise_count: exerciseCountMap.get(worksheet.id) ?? 0
+				exercise_count:
+					exerciseCountMap.get(views.get(assignment.id)?.worksheet_version_id ?? '') ?? 0
 			};
 		});
 

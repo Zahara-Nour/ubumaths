@@ -1,0 +1,251 @@
+{
+	"id": "50c3bc2f-57c4-4f71-852b-128dada545a9",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs > produit de puissances",
+		"point": "3-005"
+	},
+	"title": "Cours : le produit ou le quotient de deux puissances",
+	"description": "Choisir le résultat de aᵐ × aⁿ, aᵐ / aⁿ et pⁿ × qⁿ (pièges : exposants multipliés, base doublée, bases ajoutées)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$a^{ {{m}} }\\times a^{ {{n}} }$ est égal à :\n\n```choix\n- $a^{ {{eval:m+n}} }$\n- $a^{ {{eval:m*n}} }$\n- $2a^{ {{eval:m+n}} }$\n- $(2a)^{ {{eval:m+n}} }$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "3..7"
+				}
+			],
+			"conditions": ["m*n!=m+n"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ facteurs $a$, puis ${{n}}$ facteurs $a$ : ${{m}}+{{n}}={{eval:m+n}}$ facteurs.",
+					"$a^{ {{m}} }\\times a^{ {{n}} }=\\textcolor{{{color:primary.0}}}{a^{ {{eval:m+n}} }}$ : on ajoute les exposants."
+				]
+			},
+			"hint": "Écris les puissances comme des produits et compte les facteurs."
+		},
+		{
+			"statement": "$\\dfrac{a^{ {{m}} }}{a^{ {{n}} }}$ est égal à :\n\n```choix\n- $a^{ {{eval:m-n}} }$\n- $a^{ {{eval:m+n}} }$\n- $1^{ {{eval:m-n}} }$\n- $a^{ {{eval:m*n}} }$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "7..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On simplifie ${{n}}$ facteurs $a$ en haut et en bas : il en reste ${{m}}-{{n}}={{eval:m-n}}$.",
+					"$\\dfrac{a^{ {{m}} }}{a^{ {{n}} }}=\\textcolor{{{color:primary.0}}}{a^{ {{eval:m-n}} }}$ : on soustrait les exposants."
+				]
+			},
+			"hint": "Écris les puissances comme des produits et compte les facteurs."
+		},
+		{
+			"statement": "${{p}}^{ {{n}} }\\times{{q}}^{ {{n}} }$ est égal à :\n\n```choix\n- ${{eval:p*q}}^{ {{n}} }$\n- ${{eval:p*q}}^{ {{eval:2*n}} }$\n- ${{eval:p+q}}^{ {{n}} }$\n- ${{eval:p*q}}^{ {{eval:n*n}} }$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2|3"
+				},
+				{
+					"name": "q",
+					"expression": "5|7"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Même exposant : on regroupe les facteurs deux par deux, ${{p}}\\times{{q}}={{eval:p*q}}$.",
+					"${{p}}^{ {{n}} }\\times{{q}}^{ {{n}} }=({{p}}\\times{{q}})^{ {{n}} }=\\textcolor{{{color:primary.0}}}{ {{eval:p*q}}^{ {{n}} }}$."
+				]
+			},
+			"hint": "Écris les puissances comme des produits et compte les facteurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a^(m+n)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a^(mn)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2a^(m+n)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (2a)^(m+n)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"n": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a^(m−n)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a^(m+n)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1^(m−n)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a^(mn)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(pq)^n",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (pq)^2n",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (p+q)^n",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (pq)^(n²)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "5",
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,115 @@
+{
+	"id": "76eb2ff8-f65d-488e-859b-59568e738c4c",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "1SPE-274"
+	},
+	"title": "Méthode : les étapes pour dériver un produit ou un quotient",
+	"description": "Ranger : repérer u et v, dériver u et v, appliquer la formule, réduire.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Remets dans l'ordre les étapes pour dériver $f(x)=(x^2+{{c}})\\sqrt{x}$ sur $]0\\,;+\\infty[$.\n\n```ranger\nsigne: aucun\n- On repère un produit $uv$, avec $u(x)=x^2+{{c}}$ et $v(x)=\\sqrt x$.\n- On dérive : $u'(x)=2x$ et $v'(x)=\\dfrac{1}{2\\sqrt x}$.\n- On applique $(uv)'=u'v+uv'$.\n- On réduit l'expression obtenue.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": ["Reconnaître la forme, dériver chaque morceau, appliquer la formule, réduire."]
+			},
+			"hint": "Que faut-il connaître avant d'appliquer la formule du produit ?"
+		},
+		{
+			"statement": "Remets dans l'ordre les étapes pour dériver $f(x)=\\dfrac{2x+1}{x^2+{{c}}}$.\n\n```ranger\nsigne: aucun\n- On repère un quotient $\\dfrac uv$, avec $u(x)=2x+1$ et $v(x)=x^2+{{c}}$.\n- On dérive : $u'(x)=2$ et $v'(x)=2x$.\n- On applique $\\left(\\dfrac uv\\right)'=\\dfrac{u'v-uv'}{v^2}$.\n- On développe et on réduit le numérateur.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": ["Reconnaître la forme, dériver chaque morceau, appliquer la formule, réduire."]
+			},
+			"hint": "Que faut-il connaître avant d'appliquer la formule du quotient ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

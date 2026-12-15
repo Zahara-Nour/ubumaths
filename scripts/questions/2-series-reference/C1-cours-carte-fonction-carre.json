@@ -1,0 +1,35 @@
+{
+	"id": "88e0b0b9-e816-496e-82bd-ec82ffef749a",
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > définition et courbe",
+		"point": "2-334"
+	},
+	"title": "Cours : la fonction carré",
+	"description": "Carte de cours : fonction carré définie sur ℝ, parabole symétrique par rapport à l'axe des ordonnées, x² ⩾ 0, variations et minimum 0 en 0, position de x² et x",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur quel ensemble la fonction carré est-elle définie ? À quoi ressemble sa courbe ? Quels sont son signe et son sens de variation ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **fonction carré** est définie sur $\\mathbb{R}$ par $\\textcolor{{{color:primary.0}}}{f(x)=x^2}$.",
+					"Sa courbe est une **parabole** de sommet l'origine, symétrique par rapport à l'axe des ordonnées, car $\\textcolor{{{color:primary.0}}}{(-x)^2=x^2}$ : deux nombres opposés ont le même carré.\n\n```courbe\nx: -3 ; 3\ny: -1 ; 9\ngrille: 1 ; 1\nf(x) = x^2   bleu\npoints: A(-2 ; 4), B(2 ; 4)\ntaille: petite\ndescription: Parabole tournée vers le haut, sommet à l'origine, symétrique par rapport à l'axe des ordonnées ; passe par (−2 ; 4), (−1 ; 1), (1 ; 1) et (2 ; 4).\n```",
+					"**Signe** : pour tout réel $x$, $\\textcolor{{{color:primary.0}}}{x^2\\geqslant 0}$, et $x^2=0$ seulement pour $x=0$.",
+					"**Variations** : la fonction carré est décroissante sur $\\left]-\\infty\\,;0\\right]$ et croissante sur $\\left[0\\,;+\\infty\\right[$ ; son minimum est $\\textcolor{{{color:primary.0}}}{0}$, atteint en $0$.",
+					"Sur $\\left[0\\,;1\\right]$, $x^2\\leqslant x$ (par exemple $0{,}5^2=0{,}25$) ; pour $x\\geqslant 1$, $x^2\\geqslant x$."
+				]
+			},
+			"hint": "Calcule quelques carrés : $(-2)^2$, $(-1)^2$, $0^2$, $1^2$, $2^2$. Que remarques-tu ?"
+		}
+	],
+	"testSpecs": []
+}

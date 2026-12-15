@@ -87,14 +87,27 @@
 		 * élève. `reader` : voir et télécharger, rien d'autre.
 		 *
 		 * `reader` sert au lien de consultation du cahier de texte. Ce n'est pas
-		 * qu'une question d'encombrement : le mode « correction » y serait une
-		 * fuite, et les onglets de source n'ont aucun sens pour une famille.
+		 * qu'une question d'encombrement : le choix du mode « correction » y
+		 * serait une fuite (la correction n'y vient que par `withCorrection`,
+		 * décidé en base), et les onglets de source n'ont aucun sens pour une famille.
 		 * Un seul réglage plutôt qu'un drapeau par bouton à masquer.
 		 */
 		variant?: 'editor' | 'reader';
+		/**
+		 * Lecteur seulement : énoncé suivi de la correction (« Fiche + corrigé »),
+		 * sans choix. Pour un sujet d'évaluation passée (cahier de texte, PR 5) ;
+		 * la base décide quand, jamais ce composant.
+		 */
+		withCorrection?: boolean;
 	}
 
-	let { worksheet, classId, students = [], variant = 'editor' }: Props = $props();
+	let {
+		worksheet,
+		classId,
+		students = [],
+		variant = 'editor',
+		withCorrection = false
+	}: Props = $props();
 
 	const estLecteur = $derived(variant === 'reader');
 
@@ -115,7 +128,13 @@
 
 	// Verrou, pas simple masquage : même si un sélecteur subsistait quelque part,
 	// le mode retomberait sur « fiche ».
-	const mode = $derived(estLecteur ? ('worksheet' as const) : modeChoisi);
+	const mode = $derived(
+		estLecteur
+			? withCorrection
+				? ('worksheet_correction' as const)
+				: ('worksheet' as const)
+			: modeChoisi
+	);
 	// Ce que le générateur reçoit : « Fiche + corrigé » est une fiche, corrections sous les énoncés
 	const generatorMode = $derived(mode === 'worksheet_correction' ? ('worksheet' as const) : mode);
 	const inlineCorrections = $derived(mode === 'worksheet_correction');

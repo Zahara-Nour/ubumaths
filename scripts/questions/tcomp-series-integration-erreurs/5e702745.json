@@ -1,0 +1,345 @@
+{
+	"id": "5e702745-c4ba-4d75-9188-902ac7373531",
+	"title": "Fonction x ↦ ∫ₐˣ f(t) dt : sens de variation et valeur en a",
+	"description": "F(x) = ∫ₐˣ g(t) dt : sens de variation par le signe de g, F(a) = 0 (pièges : F′ = g′, F(a) ≠ 0)",
+	"grades": ["T_SPE", "T_COMP"],
+	"level": 3,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "{{if:s>0|[{{a}};+\\infty[|]-\\infty;{{a}}]}}",
+					"openableBounds": true,
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|]-\\infty;{{a}}]|[{{a}};+\\infty[}}",
+							"message": "F est croissante là où sa dérivée, la fonction sous l'intégrale, est positive : regarde le signe du facteur affine.",
+							"label": "Sens inversé"
+						},
+						{
+							"answer": "{{if:s>0|[{{eval:-a}};+\\infty[|]-\\infty;{{eval:-a}}]}}",
+							"message": "Vérifie où s'annule le facteur affine : résous l'équation, attention au signe.",
+							"label": "Zéro mal lu"
+						},
+						{
+							"answer": "{{if:s>0|[0;+\\infty[|]-\\infty;0]}}",
+							"message": "La borne 0 de l'intégrale ne joue aucun rôle : le sens de variation de F vient du signe de sa dérivée, la fonction sous l'intégrale.",
+							"label": "Borne 0"
+						}
+					]
+				}
+			],
+			"statement": "Soit $F$ la fonction définie sur $\\mathbb{R}$ par\n\n$$F(x)=\\displaystyle\\int_{0}^{x}{{if:s>0|(t{{eval:-a;+}})|({{a}}-t)}}e^{-t^{2}}\\,\\mathrm{d}t.$$\n\nDétermine le plus grand intervalle sur lequel $F$ est **croissante**.\n\n$I=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "-1|1"
+				},
+				{
+					"name": "a",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": ["a != 0"],
+			"correction": {
+				"steps": [
+					"$F$ est la primitive de $g:t\\mapsto {{if:s>0|(t{{eval:-a;+}})|({{a}}-t)}}e^{-t^{2}}$ qui s'annule en $0$ : $F'(x)=g(x)={{if:s>0|(x{{eval:-a;+}})|({{a}}-x)}}e^{-x^{2}}$.",
+					"Comme $e^{-x^{2}}>0$, $F'(x)$ a le signe de ${{if:s>0|x{{eval:-a;+}}|{{a}}-x}}$ : positif pour $x{{if:s>0|\\geqslant|\\leqslant}}{{a}}$.",
+					"$F$ est croissante sur $\\textcolor{{{color:primary.0}}}{ {{if:s>0|\\left[{{a}}\\,;+\\infty\\right[|\\left]-\\infty\\,;{{a}}\\right]}} }$. On lit le signe de la **fonction intégrée**, pas celui de $F$, et la borne $0$ de l'intégrale ne joue aucun rôle."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a^2+c!=0|{{eval:a^2+c}}|{{eval:-(a^3+3*c*a)/3}}}}",
+							"message": "{{if:a^2+c!=0|F(a) n'est pas la valeur de la fonction sous l'intégrale en a : c'est l'intégrale de a à a.|Tu as pris 0 pour borne : F(a) est l'intégrale de a à a, les deux bornes sont égales.}}",
+							"label": "f(a) / Primitive en 0 moins en a"
+						},
+						{
+							"answer": "{{if:(a^3+3*c*a)/3!=-(a^3+3*c*a)/3|{{eval:(a^3+3*c*a)/3}}|{{eval:a*(a^2+c)}}}}",
+							"message": "{{if:(a^3+3*c*a)/3!=-(a^3+3*c*a)/3|Tu as calculé une primitive en a sans retrancher sa valeur en la borne du bas, qui vaut aussi a : les deux bornes sont égales.|Tu as multiplié la valeur en a par a : F(a) est l'intégrale de a à a, une bande de largeur nulle.}}",
+							"label": "Primitive en a / Rectangle de largeur a"
+						},
+						{
+							"answer": "{{if:2*a!=a^2+c && 2*a!=(a^3+3*c*a)/3|{{eval:2*a}}|{{eval:c}}}}",
+							"message": "{{if:2*a!=a^2+c && 2*a!=(a^3+3*c*a)/3|Tu as dérivé la fonction sous l'intégrale : F(a) est une intégrale entre deux bornes égales.|Tu as pris la valeur en 0 de la fonction sous l'intégrale : F(a) est l'intégrale de a à a, une bande de largeur nulle.}}",
+							"label": "Dérivée / Valeur en 0"
+						}
+					]
+				}
+			],
+			"statement": "Soit $F$ la fonction définie sur $\\mathbb{R}$ par\n\n$$F(x)=\\displaystyle\\int_{ {{a}} }^{x}\\left(t^{2}{{c;+}}\\right)\\mathrm{d}t.$$\n\nCalcule $F({{a}})$.\n\n$F({{a}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["a != 0"],
+			"correction": {
+				"steps": [
+					"$F({{a}})=\\displaystyle\\int_{ {{a}} }^{ {{a}} }\\left(t^{2}{{c;+}}\\right)\\mathrm{d}t$ : les deux bornes sont égales, l'intégrale est nulle.",
+					"$F({{a}})=\\textcolor{{{color:primary.0}}}{0}$ : $F$ est la primitive de $t\\mapsto t^{2}{{c;+}}$ qui **s'annule** en ${{a}}$. (La valeur ${{eval:a^2+c}}$ est celle de la fonction intégrée en ${{a}}$, pas celle de $F$.)"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["[2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"s": "1"
+			},
+			"description": "v0 : s=1, a=2 → [2;+∞[",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"s": "1"
+			},
+			"description": "v0 : borne ouverte acceptée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"s": "1"
+			},
+			"description": "v0 : intervalle de décroissance",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[0;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"s": "1"
+			},
+			"description": "v0 : part de la borne 0 de l'intégrale",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;-1]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-1",
+				"s": "-1"
+			},
+			"description": "v0 : s=−1, a=−1 → ]−∞;−1]",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[-1;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-1",
+				"s": "-1"
+			},
+			"description": "v0 : s=−1, signe de t − a pris au lieu de a − t",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"description": "v1 : F(a) = 0",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"description": "v1 : F(a) ≠ 0 : g(a) donné",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{26}{3}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"description": "v1 : primitive en a (a³/3 + ca)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"description": "v1 : borne donnée",
+			"variationIndex": 1
+		},
+		{
+			"description": "Erreur prévue : F(a) n'est pas la valeur de la fonction sous l'intégrale en a : c'est l'intégrale de a à a.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"c": "1"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "F(a) n'est pas la valeur de la fonction sous l'intégrale en a : c'est l'intégrale de a à a."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as pris 0 pour borne : F(a) est l'intégrale de a à a, les deux bornes sont égales.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"c": "-4"
+			},
+			"answers": ["-\\frac{16}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris 0 pour borne : F(a) est l'intégrale de a à a, les deux bornes sont égales."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as calculé une primitive en a sans retrancher sa valeur en la borne du bas, qui vaut aussi a : les deux bornes sont égales.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"c": "1"
+			},
+			"answers": ["-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé une primitive en a sans retrancher sa valeur en la borne du bas, qui vaut aussi a : les deux bornes sont égales."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié la valeur en a par a : F(a) est l'intégrale de a à a, une bande de largeur nulle.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"c": "-3"
+			},
+			"answers": ["-18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la valeur en a par a : F(a) est l'intégrale de a à a, une bande de largeur nulle."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as dérivé la fonction sous l'intégrale : F(a) est une intégrale entre deux bornes égales.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"c": "1"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as dérivé la fonction sous l'intégrale : F(a) est une intégrale entre deux bornes égales."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as pris la valeur en 0 de la fonction sous l'intégrale : F(a) est l'intégrale de a à a, une bande de largeur nulle.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"c": "-1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la valeur en 0 de la fonction sous l'intégrale : F(a) est l'intégrale de a à a, une bande de largeur nulle."
+			}
+		},
+		{
+			"description": "Erreur prévue : F est croissante là où sa dérivée, la fonction sous l'intégrale, est positive : regarde le signe du facteur affine.",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "F est croissante là où sa dérivée, la fonction sous l'intégrale, est positive : regarde le signe du facteur affine."
+			}
+		},
+		{
+			"description": "Erreur prévue : Vérifie où s'annule le facteur affine : résous l'équation, attention au signe.",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"a": "2"
+			},
+			"answers": ["[-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie où s'annule le facteur affine : résous l'équation, attention au signe."
+			}
+		},
+		{
+			"description": "Erreur prévue : La borne 0 de l'intégrale ne joue aucun rôle : le sens de variation de F vient du signe de sa dérivée, la fonction sous l'intégrale.",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"a": "2"
+			},
+			"answers": ["]-\\infty;0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne 0 de l'intégrale ne joue aucun rôle : le sens de variation de F vient du signe de sa dérivée, la fonction sous l'intégrale."
+			}
+		}
+	]
+}

@@ -1,0 +1,98 @@
+{
+	"id": "21340b60-5820-4c9e-bdff-b68d1e2af3fa",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "3-039"
+	},
+	"title": "Méthode : calculer une image, les étapes",
+	"description": "Ranger les étapes du calcul de f(−3) pour 2x² − x, de f(−2) pour 3x² + 2x : remplacer entre parenthèses, carré, produits, somme",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut calculer l'image de $-3$ par la fonction $f$ définie par $f(x)=2x^2-x$.\n\nRange les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Remplacer $x$ par $(-3)$ : $f(-3)=2\\times(-3)^2-(-3)$\n- Calculer le carré : $(-3)^2=9$\n- Calculer le produit : $2\\times 9=18$\n- Calculer la somme : $18-(-3)=18+3=21$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par $-3$, **entre parenthèses** : $f(-3)=2\\times(-3)^2-(-3)$.",
+					"Le carré d'abord : $(-3)^2=9$ ; puis le produit : $2\\times 9=18$.",
+					"Enfin la somme : $f(-3)=18+3=\\textcolor{{{color:primary.0}}}{21}$."
+				]
+			},
+			"hint": "Le nombre négatif s'écrit entre parenthèses ; puis les priorités : les carrés, les produits, et la somme en dernier."
+		},
+		{
+			"statement": "On veut calculer l'image de $-2$ par la fonction $f$ définie par $f(x)=3x^2+2x$.\n\nRange les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Remplacer $x$ par $(-2)$ : $f(-2)=3\\times(-2)^2+2\\times(-2)$\n- Calculer le carré : $(-2)^2=4$\n- Calculer les produits : $3\\times 4=12$ et $2\\times(-2)=-4$\n- Calculer la somme : $12+(-4)=8$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On remplace $x$ par $-2$, **entre parenthèses** : $f(-2)=3\\times(-2)^2+2\\times(-2)$.",
+					"Le carré d'abord : $(-2)^2=4$ ; puis les produits : $12$ et $-4$.",
+					"Enfin la somme : $f(-2)=12-4=\\textcolor{{{color:primary.0}}}{8}$."
+				]
+			},
+			"hint": "Le nombre négatif s'écrit entre parenthèses ; puis les priorités : les carrés, les produits, et la somme en dernier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

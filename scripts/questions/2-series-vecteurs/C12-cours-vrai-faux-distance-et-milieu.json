@@ -1,0 +1,193 @@
+{
+	"id": "fde7baab-3004-47ce-9f0a-6f09cc23f1bf",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > milieu et distance",
+		"point": "2-301"
+	},
+	"title": "Cours : distance et milieu, vrai ou faux",
+	"description": "Vrai ou faux : formule de la distance, somme des écarts, milieu = moyenne, diagonales, AB = BA",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : dans un repère orthonormé, $AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$AB$ est la norme de $\\overrightarrow{AB}\\begin{pmatrix}x_B-x_A\\\\y_B-y_A\\end{pmatrix}$ : $\\textcolor{{{color:primary.0}}}{\\text{Pythagore}}$."
+				]
+			},
+			"hint": "La distance : Pythagore dans un repère orthonormé. Le milieu : la moyenne des coordonnées."
+		},
+		{
+			"statement": "Vrai ou faux : dans un repère orthonormé, $AB=(x_B-x_A)+(y_B-y_A)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On n'ajoute pas les écarts : $\\textcolor{{{color:primary.0}}}{AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}}$.",
+					"Ta formule peut même donner une longueur négative."
+				]
+			},
+			"hint": "La distance : Pythagore dans un repère orthonormé. Le milieu : la moyenne des coordonnées."
+		},
+		{
+			"statement": "Vrai ou faux : le milieu de $[AB]$ a pour coordonnées $\\left(\\dfrac{x_B-x_A}{2}\\,;\\,\\dfrac{y_B-y_A}{2}\\right)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la moyenne : $\\textcolor{{{color:primary.0}}}{\\left(\\dfrac{x_A+x_B}{2}\\,;\\,\\dfrac{y_A+y_B}{2}\\right)}$.",
+					"$\\dfrac{x_B-x_A}{2}$ est la moitié de l'écart, pas une abscisse."
+				]
+			},
+			"hint": "La distance : Pythagore dans un repère orthonormé. Le milieu : la moyenne des coordonnées."
+		},
+		{
+			"statement": "Vrai ou faux : $ABCD$ est un parallélogramme si et seulement si $[AC]$ et $[BD]$ ont le même milieu.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un quadrilatère est un parallélogramme si et seulement si $\\textcolor{{{color:primary.0}}}{\\text{ses diagonales ont le même milieu}}$."
+				]
+			},
+			"hint": "La distance : Pythagore dans un repère orthonormé. Le milieu : la moyenne des coordonnées."
+		},
+		{
+			"statement": "Vrai ou faux : $AB=BA$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une distance ne dépend pas de l'ordre : $(x_A-x_B)^2=(x_B-x_A)^2$. En revanche $\\overrightarrow{BA}=\\textcolor{{{color:primary.0}}}{-\\overrightarrow{AB}}$."
+				]
+			},
+			"hint": "La distance : Pythagore dans un repère orthonormé. Le milieu : la moyenne des coordonnées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

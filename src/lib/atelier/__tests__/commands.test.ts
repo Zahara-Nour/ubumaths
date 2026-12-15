@@ -7,6 +7,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import {
 	commandCatalog,
@@ -14,11 +15,10 @@ import {
 	resolveCommand,
 	suggestFor,
 	ATELIER_ONLY_COMMANDS,
-	ENGINE_COMMANDS_LEFT_OUT,
 	stageExampleSetup
 } from '../commands';
 import { Atelier } from '../atelier.svelte';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { CalcDesk } from '../desk.svelte';
 
 describe('le catalogue des commandes', () => {
@@ -30,6 +30,14 @@ describe('le catalogue des commandes', () => {
 		// Le défaut d'aujourd'hui : 8 commandes en dur dans UnifiedInput.svelte
 		expect(catalog.length).toBeGreaterThan(8);
 		expect(catalog.map((c) => c.name)).toContain('variations');
+	});
+
+	it('garde les raccourcis de .valeurs et .fonctions, que le registre n’a plus (C9b)', () => {
+		const catalog = commandCatalog(new WebReplEngine());
+		const aliasesOf = (name: string) => catalog.find((c) => c.name === name)?.aliases;
+
+		expect(aliasesOf('vars')).toEqual(expect.arrayContaining(['v', 'variables']));
+		expect(aliasesOf('fns')).toEqual(expect.arrayContaining(['functions', 'funcs']));
 	});
 
 	it('décrit chaque commande en français', () => {
@@ -90,14 +98,11 @@ describe('le catalogue des commandes', () => {
 
 	// L'invariant qui compte : une commande ajoutée au moteur ne doit pas rester
 	// en anglais dans l'atelier. Sans ce test, elle passerait inaperçue.
-	// Seules les commandes laissées dehors EXPRÈS (`ENGINE_COMMANDS_LEFT_OUT`) y échappent.
 	it('ne laisse aucune commande du registre sans traduction', () => {
 		const engine = new WebReplEngine();
 
 		const traduites = new Set(commandCatalog(engine).map((c) => c.name));
-		const oubliees = engine
-			.getCommands()
-			.filter((c) => !traduites.has(c.name) && !ENGINE_COMMANDS_LEFT_OUT.has(c.name));
+		const oubliees = engine.getCommands().filter((c) => !traduites.has(c.name));
 
 		expect(oubliees.map((c) => c.name)).toEqual([]);
 	});
@@ -145,13 +150,36 @@ describe('le catalogue des commandes', () => {
 					command.name === 'filter' &&
 					result.kind === 'commande' &&
 					/^\d+ individus? sur \d+ /.test(result.output);
+				// `.test` (lois-post-bac, L2b) : la réponse EST le texte du test, bâti pareil (D8)
+				const tested =
+					command.name === 'test' &&
+					result.kind === 'commande' &&
+					/^Test d.+\nH₀ : .+\n[\s\S]*p-valeur : /.test(result.output);
+				// `.confiance` (lois-post-bac, L2g) : la réponse EST le texte de l'intervalle
+				const confided =
+					command.name === 'confidence' &&
+					result.kind === 'commande' &&
+					/^Intervalle de confiance de [pμ] au niveau .+\n[\s\S]*\n\[.+ ; .+\]/.test(result.output);
 				// `.tabuler` écrit dans la grille (tableur, lot 3) : la réponse est le tableau
 				const tabulated = staged && command.name === 'tabulate' && atelier.cell(1, 1) !== '';
+				// `.valeurs`, `.fonctions` : la liste des cartes, en phrases (`listing.ts`, PR C9b)
+				const listed =
+					(command.name === 'vars' || command.name === 'fns') &&
+					result.kind === 'commande' &&
+					result.output !== '';
 				expect(
 					{
 						commande: command.french,
 						kind: result.kind,
-						repond: latex !== undefined || created || drawn || answered || tabulated
+						repond:
+							latex !== undefined ||
+							created ||
+							drawn ||
+							answered ||
+							tested ||
+							confided ||
+							tabulated ||
+							listed
 					},
 					`l'exemple de « .${command.french} » ne montre pas ce qu'elle fait`
 				).toMatchObject({ kind: 'commande', repond: true });
@@ -161,14 +189,17 @@ describe('le catalogue des commandes', () => {
 			// Un moteur neuf par exemple : aucun ne doit dépendre d'un autre.
 			// Le décor passe par `resolveCommand` comme le ferait la vue — sans
 			// quoi c'est le DÉCOR qui échoue, et l'exemple est accusé à tort.
-			const engine = new WebReplEngine();
-			engine.execute(resolveCommand('.poser a = 3'));
-			engine.execute(resolveCommand('.définir f(x) = x^2'));
 			// `.convertir` agit sur le DERNIER résultat : sans grandeur calculée
 			// avant, elle n'a rien à convertir. Le décor ressemble donc à un
-			// atelier où l'élève a déjà travaillé, pas à un moteur vierge.
-			engine.execute('1200[m]');
-			const result = engine.execute(resolveCommand(command.example));
+			// atelier où l'élève a déjà travaillé, pas à un moteur vierge — posé
+			// par la mémoire des objets, comme dans la console (PR C9b)
+			// `.seuil`, `.somme` (K10b) : leur exemple cite une suite, déclarée par son décor
+			const sequences = Object.entries(command.exampleSetup ?? {})
+				.filter(([key]) => /^[A-Za-z]\(n\)$/.test(key))
+				.map(([key, definition]) => `${key} = ${definition}`);
+			const result = consoleSession('a = 3', 'f(x) = x^2', '1200[m]', ...sequences).run(
+				resolveCommand(command.example)
+			);
 			expect(
 				{ commande: command.french, sortie: result.output.slice(0, 80), ok: result.success },
 				`l'exemple de « .${command.french} » n'aboutit pas`
@@ -194,6 +225,7 @@ describe('le catalogue des commandes', () => {
 	 * qu'elles étaient « indisponibles » (grisées, mais exécutées une fois
 	 * tapées). Décision de David (2026-10-13) : elles n'existent pas ici.
 	 * Le comportement tapé est vérifié dans `commandes-inexistantes.svelte.test.ts`.
+	 * Depuis C9b, le registre lui-même ne les a plus.
 	 */
 	it('ne met au catalogue aucune commande qui écrirait dans le moteur', () => {
 		const catalog = commandCatalog(new WebReplEngine());
@@ -354,5 +386,34 @@ describe('les commandes qui se lancent seules', () => {
 				answered: answer === null ? downloads.length === 1 : !answer.failed
 			}).toEqual({ commande: command.french, answered: true });
 		}
+	});
+});
+
+// K6 du chantier calculatrice (Q-K6-4, 2026-12-03) : les deux commandes aussi dans l'Atelier
+describe('diviser et décomposer, dans l’Atelier', () => {
+	it('se traduisent vers le moteur', () => {
+		expect(resolveCommand('.diviser 17 par 5')).toBe('.divide 17 par 5');
+		expect(resolveCommand('.décomposer 360')).toBe('.decompose 360');
+		expect(resolveCommand('.decomposer 360')).toBe('.decompose 360');
+	});
+
+	it('sont dans la rubrique « calculer » de l’aide', () => {
+		const catalog = commandCatalog(new WebReplEngine());
+		const sections = ['diviser', 'décomposer'].map(
+			(french) => catalog.find((c) => c.french === french)?.section
+		);
+		expect(sections).toEqual(['calculer', 'calculer']);
+	});
+
+	it('répondent dans l’Atelier, une valeur de l’Atelier comprise', () => {
+		const atelier = new Atelier();
+		const session = { atelier, engine: new WebReplEngine() };
+		const divided = runInput(session, '.diviser 17 par 5');
+		expect(divided.kind === 'commande' && divided.latex).toBe('17 = 5 \\times 3 + 2');
+		expect(runInput(session, 'a = 360').kind).toBe('definition');
+		const decomposed = runInput(session, '.décomposer a');
+		expect(decomposed.kind === 'commande' && decomposed.latex).toBe(
+			'2^{3} \\times 3^{2} \\times 5'
+		);
 	});
 });

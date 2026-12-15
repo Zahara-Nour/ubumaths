@@ -9,9 +9,10 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
-import { runInput, type CalcResult } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 import { resolveCommand } from '../commands';
 import { parse } from '#lib/mathAST/cli/core/pipeline.ts';
 import { firstRankOf } from '#lib/mathAST/cli/core/integer-ranks.ts';
@@ -30,12 +31,12 @@ interface Read {
 
 /** La réponse du registre à la ligne, après les lignes de mise en place. */
 function registre(line: string, setup: readonly string[] = []): Read {
-	const engine = new WebReplEngine();
+	const session = consoleSession();
 	for (const s of setup) {
-		const defined = engine.executeTyped(resolveCommand(s));
+		const defined = session.runTyped(resolveCommand(s));
 		if (!defined.success) throw new Error(`mise en place refusée : ${s} — ${defined.output}`);
 	}
-	const result = engine.executeTyped(resolveCommand(line));
+	const result = session.runTyped(resolveCommand(line));
 	if (!result.success) return { refus: result.error?.message ?? result.output };
 	return {
 		...(result.answer !== undefined && { reponse: result.answer }),
@@ -341,17 +342,34 @@ describe('V162 : un seuil au-delà de 100', () => {
 });
 
 describe('revue de V162 : une valeur minuscule au-delà de 100, refus et pas une réponse fausse', () => {
-	it.each([['.résoudre (x-100)*e^(-x) > 0'], ['.résoudre e^(-x) < e^(-150)']])('%s', (line) => {
-		const read = both(line, []);
+	it('.résoudre e^(-x) < e^(-150)', () => {
+		const read = both('.résoudre e^(-x) < e^(-150)', []);
 		for (const side of [read.registre, read.atelier]) {
 			expect(side.refus).toBe('Je ne sais pas encore résoudre cette inéquation.');
 		}
 	});
 
+	it('.résoudre (x-100)*e^(-x) > 0 : la réponse, lue facteur par facteur (V164)', () => {
+		const read = both('.résoudre (x-100)*e^(-x) > 0', []);
+		for (const side of [read.registre, read.atelier]) {
+			expect(side.refus).toBeUndefined();
+			expect(side.reponse).toBe('S = ]100 ; +\\infty[');
+		}
+	});
+
 	it('.variations de (x-101)e^(-x) : jamais « constante » sur ]102 ; +∞[', () => {
+		// f′ y est « inconnue », pas « nulle » : la forme factorisée n'est reprise
+		// que sur un signe nul (V164), le refus honnête reste au-delà de 100
 		const read = both('.variations f', ['f(x) = (x-101)*e^(-x)']);
 		for (const side of [read.registre, read.atelier]) {
 			expect(side.output ?? '').toContain(']102 ; +∞[ : ?  (sens indéterminé)');
+		}
+	});
+
+	it('.variations de (x-60)e^(-x) : décroissante sur ]61 ; +∞[, f′ lue factorisée (V164)', () => {
+		const read = both('.variations f', ['f(x) = (x-60)*e^(-x)']);
+		for (const side of [read.registre, read.atelier]) {
+			expect(side.output ?? '').toContain(']61 ; +∞[ : -  (f décroissante)');
 		}
 	});
 });
@@ -519,9 +537,9 @@ describe('A-N1 : `f(x) = 0` quand f existe, dans l’Atelier', () => {
 // =============================================================================
 
 describe('revue 1 : une valeur de la session dans la formule', () => {
-	it('`a := 2`, `u(n) = a n` (Atelier : `a = 2`)', () => {
-		const reg = ['a := 2', 'u(n) = a n'];
-		const at = ['a = 2', 'u(n) = a n'];
+	it('`a = 2`, `u(n) = a n`', () => {
+		const reg = ['a = 2', 'u(n) = a n'];
+		const at = reg;
 		const note = 'u(n+1) − u(n) > 0 pour tout n : u est croissante. Limite en +∞ : +∞.';
 		for (const side of [registre('.variations u', reg), shown(atelier('.variations u', at))]) {
 			expect(side).toMatchObject({ reponse: `${DIFFERENCE}2`, note });

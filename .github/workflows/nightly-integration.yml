@@ -74,6 +74,7 @@ on:
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       # src/lib : dossiers atteints par la suite
+      - 'src/lib/calculator/**'
       - 'src/lib/dictionary/**'
       - 'src/lib/math/**'
       # Passage quotidien du carnet de liaison (courriels, forme du carnet)
@@ -82,9 +83,13 @@ on:
       - 'src/lib/mathAST/**'
       - 'src/lib/mathoux/**'
       - 'src/lib/descente/**'
+      - 'src/lib/grand-prix/**'
+      - 'src/lib/class-game/**'
+      - 'src/lib/czar/**'
       - 'src/lib/programmes/**'
       - 'src/lib/questions/**'
       - 'src/lib/resources/**'
+      - 'src/lib/journal/**'
       - 'src/lib/server/**'
       # Versions d'exercices (versions-exercices-lectures.test.ts) : import, slug, tuteur
       - 'src/lib/exercises/markdown-frontmatter.ts'
@@ -98,6 +103,11 @@ on:
       - 'src/lib/geometry-core/**'
       # Rapporteur posé imprimé (protractor-typst.ts) : rayon de référence du dessin
       - 'src/lib/constructions-v2/constants.ts'
+      # Constructions classiques insérées par migration (constructions-bibliotheque-classiques.test.ts)
+      - 'src/lib/constructions-library/classiques.ts'
+      - 'src/lib/constructions-library/classiques-lot2.ts'
+      - 'src/lib/constructions-library/classiques-lot3.ts'
+      - 'src/lib/constructions-library/classiques-lot4.ts'
       # Bloc ```courbe : suites (parseur)
       - 'src/lib/grapheur/sequence.ts'
       # Bloc ```qr : adresse (parseur) et matrice (générateur Typst)
@@ -108,6 +118,9 @@ on:
       - 'src/lib/shared/blockly/calcul/**'
       - 'src/lib/shared/blockly/lecture.ts'
       - 'src/lib/shared/blockly/nombres.ts'
+      - 'src/lib/shared/blockly/exercices/**'
+      - 'src/lib/shared/blockly/programme/**'
+      - 'src/routes/api/blockly-exercises/**'
       - 'src/lib/seo/site.ts'
       - 'src/lib/utils/**'
       # src/lib : fichiers atteints ponctuellement
@@ -122,6 +135,8 @@ on:
       - 'src/lib/games/leaderboards.ts'
       # Chat et échanges : les stores clients tournent contre Realtime local (canal privé)
       - 'src/lib/stores/chat.svelte.ts'
+      - 'src/lib/stores/notifications.svelte.ts'
+      - 'src/lib/stores/notificationsRealtime.svelte.ts'
       - 'src/lib/stores/supabaseRealtime.svelte.ts'
       - 'src/lib/stores/toaster.svelte.ts'
       - 'src/lib/stores/tradeRealtime.svelte.ts'
@@ -179,11 +194,13 @@ on:
       - 'src/routes/*/dashboard/teacher/contenu/worksheets/templates/*/*page.server.ts'
       - 'src/routes/*/dashboard/teacher/programme/*page.server.ts'
       - 'src/routes/*/dashboard/teacher/cours/*/*/*page.server.ts'
+      - 'src/routes/*/dashboard/teacher/cours/*/*page.server.ts'
       - 'src/routes/*/dashboard/teacher/contenu/templates/*/*page.server.ts'
       - 'src/routes/*/presques-evaluations/*page.server.ts'
       - 'src/routes/*/automaths/test/*page.server.ts'
       - 'src/routes/api/questions/templates/all/*server.ts'
       - 'src/routes/*/dashboard/student/*layout.server.ts'
+      - 'src/routes/*/dashboard/student/cahier-texte/*/*page.server.ts'
       - 'src/routes/api/evaluations/assignments/*/start/*server.ts'
       - 'src/routes/api/worksheets/templates/*/*server.ts'
       - 'src/routes/api/worksheets/*/sections/*/*server.ts'
@@ -203,11 +220,13 @@ on:
       - 'src/routes/api/tests/save/*server.ts'
       - 'src/routes/api/student/buddy/*server.ts'
       - 'src/routes/api/student/buddy/change/*server.ts'
+      - 'src/routes/api/student/buddy/choice-reminder/*server.ts'
       - 'src/routes/api/student/buddy/presence/*server.ts'
       - 'src/routes/api/student/reports/*server.ts'
       - 'src/routes/api/student/worksheets/*server.ts'
       - 'src/routes/api/student/worksheets/*/*server.ts'
       - 'src/routes/api/worksheets/assignments/*/preview/*server.ts'
+      - 'src/routes/api/worksheets/assignments/*/groups/*server.ts'
       - 'src/routes/api/worksheets/assignments/*/correction/*server.ts'
       # Versions d'un exercice (versions-exercices-editeur.test.ts)
       - 'src/routes/api/exercises/*/*server.ts'
@@ -217,9 +236,9 @@ on:
       - 'src/routes/api/worksheets/*/exercises/*/version/*server.ts'
       - 'src/routes/api/tutor/conversations/*server.ts'
       - 'src/routes/api/worksheets/assignments/*/students/*server.ts'
-      - 'src/routes/api/teacher/curriculum/activities/*server.ts'
-      - 'src/routes/api/teacher/curriculum/activities/*/*server.ts'
+      - 'src/routes/api/worksheets/*/assignments/*/students/*server.ts'
       - 'src/routes/api/teacher/curriculum/coverage/*server.ts'
+      - 'src/routes/api/teacher/curriculum/coverage/*/*server.ts'
       - 'src/routes/api/teacher/curriculum/exercise-tags/*server.ts'
       - 'src/routes/api/teacher/curriculum/points/*/*server.ts'
       - 'src/routes/api/teacher/curriculum/template-tags/*server.ts'
@@ -227,10 +246,17 @@ on:
       - 'src/routes/api/documents/*/*server.ts'
       - 'src/routes/api/teacher/chapter-templates/*/document-upload-url/*server.ts'
       - 'src/routes/api/teacher/chapter-templates/*/documents/*server.ts'
+      - 'src/routes/api/teacher/chapter-templates/*/points/*server.ts'
       - 'src/routes/api/worksheets/*/*server.ts'
+      - 'src/routes/api/worksheets/*/assignments/*server.ts'
+      - 'src/routes/api/worksheets/assignments/*/*server.ts'
       - 'src/routes/api/worksheets/*/assignments/*/reports/*/*server.ts'
       - 'src/routes/api/worksheets/*/duplicate/*server.ts'
       - 'src/routes/api/worksheets/*/exercise-number/*/*server.ts'
+      - 'src/routes/api/worksheets/*/exercises/*/*server.ts'
+      - 'src/routes/api/worksheets/*/sections/*server.ts'
+      - 'src/routes/api/worksheets/*/versions/*server.ts'
+      - 'src/routes/api/worksheets/*/versions/*/*server.ts'
 concurrency:
   # Un nouveau push sur la même branche (ou la même PR) annule le run en cours.
   group: ${{ github.workflow }}-${{ github.ref }}

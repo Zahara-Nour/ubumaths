@@ -1,0 +1,34 @@
+{
+	"id": "d0510908-6863-436b-8007-7bd79116a66d",
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > règles de calcul",
+		"point": "2-263"
+	},
+	"title": "Cours : règles de calcul sur les inégalités",
+	"description": "Carte de cours : ajouter garde le sens, multiplier par un positif le garde, par un négatif le change, somme de deux inégalités, lien avec mx + p",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles opérations gardent le sens d'une inégalité ? Lesquelles le changent ? Peut-on ajouter ou soustraire deux inégalités ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Ajouter ou soustraire un même nombre aux deux membres $\\textcolor{{{color:primary.0}}}{\\text{garde le sens}}$ : $a<b\\Rightarrow a+c<b+c$.",
+					"Multiplier ou diviser par un nombre $\\textcolor{{{color:primary.0}}}{\\text{strictement positif}}$ garde le sens ; par un nombre $\\textcolor{{{color:primary.0}}}{\\text{strictement négatif}}$, il **change le sens** : $a<b\\Rightarrow -2a>-2b$.",
+					"On peut **ajouter** membre à membre deux inégalités de même sens : $a<b$ et $c<d\\Rightarrow a+c<b+d$. On ne peut pas les soustraire.",
+					"Lien avec les fonctions affines : $f(x)=mx+p$ est croissante si $m>0$ (l'ordre est gardé), décroissante si $m<0$ (l'ordre est inversé)."
+				]
+			},
+			"hint": "Teste avec deux nombres : 2 < 3, puis multiplie par −1."
+		}
+	],
+	"testSpecs": []
+}

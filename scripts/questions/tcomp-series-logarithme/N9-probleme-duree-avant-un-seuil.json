@@ -1,0 +1,324 @@
+{
+	"id": "28359b03-ea54-4936-bc9f-333fa53bee45",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > équations et inéquations",
+		"point": "TCOMP-345"
+	},
+	"title": "Problème : durée avant de passer un seuil (exp et ln)",
+	"description": "Instant où C₀e^(−kt), 20 + a e^(−kt) passent sous un seuil, ou N₀e^(kt) le dépasse : valeur exacte m ln r, puis arrondie au dixième",
+	"grades": ["T_COMP"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Après une injection, la concentration d'un médicament dans le sang est $C(t)={{eval:s*r}}\\,\\mathrm{e}^{-{{eval:1/m;d}}t}$ (en mg/L), où $t$ est le temps en heures.\n\nOn cherche l'instant $t_0$ à partir duquel la concentration est inférieure à ${{s}}$ mg/L. Donne sa valeur exacte, puis son arrondi au dixième.\n\n$t_0=?$\n\n$t_0\\approx ?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5|10|20"
+				},
+				{
+					"name": "r",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "s",
+					"expression": "5|10"
+				}
+			],
+			"conditions": ["round(10*m*ln(r)) != floor(10*m*ln(r))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}\\ln {{r}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{m}}\\ln {{s}}",
+							"message": "Divise d'abord les deux membres par ${{eval:s*r}}$, puis applique $\\ln$.",
+							"label": "Seuil non divisé"
+						},
+						{
+							"answer": "-{{m}}\\ln {{r}}",
+							"message": "Un temps est positif : en divisant par un nombre négatif, vérifie le signe de chaque membre.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:1/m;d}}\\ln {{r}}",
+							"message": "Pour isoler $t$, on **divise** par le coefficient de $t$, on ne multiplie pas.",
+							"label": "Multiplié par k"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:round(10*m*ln(r))/10;a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(10*m*ln(r))/10;a1}}",
+							"message": "Arrondir au dixième, ce n'est pas couper : regarde le chiffre des centièmes.",
+							"label": "Troncature"
+						},
+						{
+							"answer": "{{eval:-round(10*m*ln(r))/10;a1}}",
+							"message": "Un temps est positif : vérifie le signe.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:round(10*ln(r)/m)/10;a1}}",
+							"message": "Pour isoler $t$, on **divise** par le coefficient de $t$.",
+							"label": "Multiplié par k"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C(t)<{{s}}\\iff\\mathrm{e}^{-{{eval:1/m;d}}t}<\\dfrac{ {{s}} }{ {{eval:s*r}} }=\\dfrac{1}{ {{r}} }\\iff -{{eval:1/m;d}}t<-\\ln {{r}}$.",
+					"On divise par $-{{eval:1/m;d}}<0$ : le sens change, $t>{{m}}\\ln {{r}}$.",
+					"$t_0=\\textcolor{{{color:primary.0}}}{ {{m}}\\ln {{r}} }\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(10*m*ln(r))/10;a1}}}$ heures."
+				]
+			},
+			"hint": "Isole l'exponentielle, puis applique $\\ln$ : $\\mathrm{e}^{X}<c\\iff X<\\ln c$."
+		},
+		{
+			"statement": "Un café est servi chaud ; sa température, en °C, au bout de $t$ minutes est $T(t)=20+{{eval:r*d}}\\,\\mathrm{e}^{-{{eval:1/m;d}}t}$.\n\nOn cherche l'instant $t_0$ à partir duquel sa température est inférieure à ${{eval:20+d}}$ °C. Donne sa valeur exacte, puis son arrondi au dixième.\n\n$t_0=?$\n\n$t_0\\approx ?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5|10|20"
+				},
+				{
+					"name": "r",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "d",
+					"expression": "10|15"
+				}
+			],
+			"conditions": ["round(10*m*ln(r)) != floor(10*m*ln(r))", "r*d != 20+d"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}\\ln {{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}\\ln\\dfrac{ {{eval:r*d}} }{ {{eval:20+d}} }",
+							"message": "Retire d'abord $20$ des deux membres, puis divise par ${{eval:r*d}}$.",
+							"label": "20 non retiré"
+						},
+						{
+							"answer": "-{{m}}\\ln {{r}}",
+							"message": "Un temps est positif : en divisant par un nombre négatif, vérifie le signe de chaque membre.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:1/m;d}}\\ln {{r}}",
+							"message": "Pour isoler $t$, on **divise** par le coefficient de $t$, on ne multiplie pas.",
+							"label": "Multiplié par k"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:round(10*m*ln(r))/10;a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(10*m*ln(r))/10;a1}}",
+							"message": "Arrondir au dixième, ce n'est pas couper : regarde le chiffre des centièmes.",
+							"label": "Troncature"
+						},
+						{
+							"answer": "{{eval:-round(10*m*ln(r))/10;a1}}",
+							"message": "Un temps est positif : vérifie le signe.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:round(10*ln(r)/m)/10;a1}}",
+							"message": "Pour isoler $t$, on **divise** par le coefficient de $t$.",
+							"label": "Multiplié par k"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$T(t)<{{eval:20+d}}\\iff{{eval:r*d}}\\,\\mathrm{e}^{-{{eval:1/m;d}}t}<{{d}}\\iff\\mathrm{e}^{-{{eval:1/m;d}}t}<\\dfrac{1}{ {{r}} }\\iff -{{eval:1/m;d}}t<-\\ln {{r}}$.",
+					"On divise par $-{{eval:1/m;d}}<0$ : le sens change, $t>{{m}}\\ln {{r}}$.",
+					"$t_0=\\textcolor{{{color:primary.0}}}{ {{m}}\\ln {{r}} }\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(10*m*ln(r))/10;a1}}}$ minutes."
+				]
+			},
+			"hint": "Retire d'abord $20$, puis isole l'exponentielle et applique $\\ln$."
+		},
+		{
+			"statement": "Le nombre de bactéries d'une culture au bout de $t$ heures est $N(t)={{n0}}\\,\\mathrm{e}^{{{eval:1/m;d}}t}$.\n\nOn cherche l'instant $t_0$ à partir duquel le nombre de bactéries dépasse ${{eval:r*n0}}$. Donne sa valeur exacte, puis son arrondi au dixième.\n\n$t_0=?$\n\n$t_0\\approx ?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5|10|20"
+				},
+				{
+					"name": "r",
+					"expression": "2|3|5"
+				},
+				{
+					"name": "n0",
+					"expression": "100|200|500"
+				}
+			],
+			"conditions": ["round(10*m*ln(r)) != floor(10*m*ln(r))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}\\ln {{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}\\ln {{eval:r*n0}}",
+							"message": "Divise d'abord les deux membres par ${{n0}}$, puis applique $\\ln$.",
+							"label": "Seuil non divisé"
+						},
+						{
+							"answer": "{{eval:1/m;d}}\\ln {{r}}",
+							"message": "Pour isoler $t$, on **divise** par le coefficient de $t$, on ne multiplie pas.",
+							"label": "Multiplié par k"
+						},
+						{
+							"answer": "{{eval:m*r}}",
+							"message": "$\\mathrm{e}^{X}>{{r}}$ ne donne pas $X>{{r}}$ : applique $\\ln$.",
+							"label": "ln oublié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:round(10*m*ln(r))/10;a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(10*m*ln(r))/10;a1}}",
+							"message": "Arrondir au dixième, ce n'est pas couper : regarde le chiffre des centièmes.",
+							"label": "Troncature"
+						},
+						{
+							"answer": "{{eval:round(10*ln(r)/m)/10;a1}}",
+							"message": "Pour isoler $t$, on **divise** par le coefficient de $t$.",
+							"label": "Multiplié par k"
+						},
+						{
+							"answer": "{{eval:m*r}}",
+							"message": "$\\mathrm{e}^{X}>{{r}}$ ne donne pas $X>{{r}}$ : applique $\\ln$.",
+							"label": "ln oublié"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$N(t)>{{eval:r*n0}}\\iff\\mathrm{e}^{{{eval:1/m;d}}t}>{{r}}\\iff {{eval:1/m;d}}t>\\ln {{r}}\\iff t>{{m}}\\ln {{r}}$.",
+					"$t_0=\\textcolor{{{color:primary.0}}}{ {{m}}\\ln {{r}} }\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(10*m*ln(r))/10;a1}}}$ heures."
+				]
+			},
+			"hint": "Isole l'exponentielle, puis applique $\\ln$ : $\\mathrm{e}^{X}<c\\iff X<\\ln c$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "C = 15e^{−0,2t} < 5 : 5 ln 3 ≈ 5,5",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"r": "3",
+				"s": "5"
+			},
+			"answers": ["5\\ln 3", "5{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seuil non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"r": "3",
+				"s": "5"
+			},
+			"answers": ["-5\\ln 5", "5{,}5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Troncature",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"r": "3",
+				"s": "5"
+			},
+			"answers": ["5\\ln 3", "5{,}4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Café 20 + 45e^{−0,1t} < 35 : 10 ln 3 ≈ 11,0",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"r": "3",
+				"d": "15"
+			},
+			"answers": ["10\\ln 3", "11{,}0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplié par k",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"r": "3",
+				"d": "15"
+			},
+			"answers": ["0{,}1\\ln 3", "11{,}0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bactéries 200e^{0,05t} > 400 : 20 ln 2 ≈ 13,9",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"r": "2",
+				"n0": "200"
+			},
+			"answers": ["20\\ln 2", "13{,}9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "20",
+				"r": "2",
+				"n0": "200"
+			},
+			"answers": ["40", "13{,}9"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

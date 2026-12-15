@@ -18,7 +18,7 @@
  */
 
 import { z } from 'zod';
-import type { Alternative } from './calcul';
+import type { Alternative } from '#lib/conduite/line.ts';
 import type { Entry, ReplayStep } from './desk.svelte';
 import { isQuotaExceeded } from './persistence';
 import { messageParts } from './reciprocal';

@@ -1,0 +1,444 @@
+# Chantier `doc-en-clair` — des docs lisibles par David
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-15, après le lot atelier (commit direct sur `main`)._
+
+- **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
+  `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
+  `exercices` (4), `atelier` (3). ·
+  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi : `srs`, `analytique-prof`,
+  `outils-prof`, `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`,
+  `organisation-et-documents`, `export-competences` ; puis les parties de l'élève, puis la
+  technique ; puis `pratiques/`. ·
+  **En attente de David** : rien. ·
+  **Pièges** : classes locales aux noms non fictifs → Seconde Locale, jamais une liste ; une
+  `zone=` plus haute que l'écran sort blanche ; regarder chaque image ; compte `eleve` = `eleve01` ;
+  données locales hors seed listées dans `pratiques/captures-de-la-doc.md` ; rendu de la page
+  Documentation : `pnpm voir … --chrome` (en WebKit, les images différées sortent vides) ; une
+  capture ne clique pas (pas d'onglet Géométrie ni Données : un lien `?a=` forgé à la main, JSON
+  en base64url préfixé de `0`, porte un atelier fictif). ·
+  **Worktree / branche** : aucun ; `ubumaths-wt-doc-en-clair-atelier` et sa branche retirés. Pour la suite,
+  en créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord de David en fin de chantier : dossier
+  `ubumaths-wt-doc-en-clair-exercices`, ancien `ubumaths-wt-doc-en-clair`
+  (`docs/doc-en-clair-fiches` ; son `questions.md` modifié n'est qu'un ancien alignement de
+  tableau), branche `docs/doc-en-clair-cahier`.
+
+## Demande de David (2026-12-14)
+
+« J'ai feuilleté la doc : c'est destiné à qui ? À moi ou à toi ? Tu as besoin de docs complètes pour
+travailler, mais moi j'ai besoin de docs lisibles et sans aller trop loin dans la technique. Pour
+l'instant, je considère que les pages sont illisibles pour moi. »
+
+Choix : **option 1**, une partie pour David en tête de chaque doc, la page Documentation n'affiche
+qu'elle, la technique reste dessous, repliée. Pas forcément concise : claire mais assez détaillée pour
+savoir :
+
+- ce que fait l'appli, partie par partie ;
+- les décisions d'architecture et leurs raisons ;
+- comment utiliser les différentes parties ;
+- les améliorations qu'on pourrait apporter.
+
+Écartée : une doc à part (`docs/guide/`), deux textes à tenir d'accord par sujet.
+
+## Phase 0 — proposition (2026-12-14)
+
+- **Titre** : « En clair » (pas « En bref » : la partie n'est pas courte).
+- **Quatre sous-parties, toujours dans cet ordre** : Ce que ça fait · Comment s'en servir (par
+  personne : prof, élève, parent, admin) · Les décisions et pourquoi · Ce qu'on pourrait améliorer.
+- **Règles d'écriture** : vocabulaire de l'écran et de CONTEXT.md ; aucun nom de fichier, de table, de
+  fonction, de code d'écart ; une date quand une décision en a une ; les améliorations viennent des
+  limites connues, des ADR et du registre des écarts, jamais inventées.
+- **Page** (PR) : « En clair » affiché ; le reste sous un bloc replié « Détails techniques ».
+- **Tenue à jour** : la skill `doc-a-jour` relit l'« En clair » quand elle touche une doc.
+
+Questions :
+
+- **Q1** — la forme de l'exemple ci-dessous convient-elle (longueur, ton, niveau de détail) ?
+- **Q2** — ordre : les parties que David utilise comme prof d'abord ?
+- **Q3** — `pratiques/` (comment on travaille ensemble) : un « En clair » aussi, ou seulement `systeme/` ?
+
+## Réponses de David (2026-12-14)
+
+- **Q1, Q2, Q3** : oui (forme de l'exemple, prof d'abord, `pratiques/` aussi).
+- **Ajout de David** : des images (captures) bien choisies pour illustrer.
+- **Q4 et découpage** : validés (« oui »), avec relance de session avant de commencer.
+
+## Captures — proposition (2026-12-14)
+
+- **Q4** — captures **refaites par une commande** : la doc dit ce qu'elle montre (page, compte
+  fictif, téléphone ou ordinateur) ; `pnpm doc:captures` refait toutes les images quand l'écran
+  change, depuis le serveur de dev du worktree et la base locale (comme `pnpm voir`). Prof en format
+  ordinateur, élève et parent en format téléphone. Images compressées ; publiques comme tout le
+  dépôt (données fictives seulement).
+
+## Découpage (2026-12-14, validé par David)
+
+1. **PR A — la page** : « En clair » affiché, le reste replié sous « Détails techniques » ; images
+   des docs affichées (poids embarqué mesuré).
+2. **PR B — `pnpm doc:captures`** : images déclarées dans les docs, refaites depuis le serveur de dev
+   du worktree.
+3. **Lots d'écriture** (doc seule, commits sur `main`, en parallèle de A) : parties du prof d'abord
+   (classes, évaluations, cahier, cours, fiches), puis le reste de `systeme/`, puis `pratiques/`.
+   Chaque « En clair » confronté au code ; captures ajoutées une fois B mergée.
+
+## Exemple : `systeme/carnet-de-liaison.md`
+
+### Ce que ça fait
+
+Le carnet de liaison permet aux parents de suivre le travail de leur enfant **sans créer de compte**.
+Chaque parent (deux au plus par élève) reçoit par courriel un lien personnel vers une page qui montre :
+
+- le prénom de l'enfant ;
+- une case par semaine depuis la rentrée, qui dit combien de jours il a travaillé : 0, 1, 2 ou 3,
+  4 et plus (jamais le nombre exact, ni les jours) ;
+- le nombre de révisions en retard ;
+- les évaluations faites ou non (jamais la note) ;
+- les liens du cahier de texte et du cours de sa classe.
+
+L'élève voit exactement la même page dans son Cabinet (« Tes parents voient cette page »), avec la
+liste des courriels envoyés à ses parents.
+
+Les parents ne reçoivent pas un bilan chaque semaine. Un courriel part **seulement quand quelque chose
+cloche** : une évaluation pas faite une semaine après l'échéance, des révisions en retard depuis
+longtemps, plusieurs jours de classe sans travail. Au plus un par semaine, et rien pendant les
+vacances, sauf pour une évaluation à rendre. Une fois par trimestre, un courriel **positif** part s'il
+y a du vrai à dire (« a travaillé régulièrement », « révisions à jour »). Un parent de deux enfants
+reçoit un seul courriel qui parle des deux.
+
+Tout se compte depuis la rentrée, ou depuis l'arrivée de l'élève dans la classe ; un changement de
+classe en cours d'année ne remet rien à zéro.
+
+### Comment s'en servir
+
+**Le prof** — bouton « Carnet de liaison » de la liste des classes :
+
+1. **Activer** le carnet pour la classe ; la page annonce d'avance combien de courriels vont partir.
+2. Régler les **seuils** des alertes (combien de jours de retard ou d'inactivité).
+3. **« Envoyer les liens manquants »** : les parents déjà connus (consentement parental) reçoivent
+   leur lien ; les adresses à confirmer reçoivent une demande de confirmation.
+4. Par élève : voir où en est chaque adresse (à confirmer, confirmée, rejetée par la messagerie…),
+   ajouter une adresse, renvoyer la confirmation, envoyer un nouveau lien, **retirer** une adresse
+   fausse, **couper le partage** (par exemple un élève majeur qui le demande).
+
+Ensuite, rien à faire : chaque jour vers 17 h (18 h l'été), Chiphre envoie les liens aux nouveaux
+arrivés et les alertes.
+
+**L'élève** — entrée « Carnet de liaison » du menu : voir sa page, les courriels partis, ajouter
+l'adresse d'un parent.
+
+**Le parent** :
+
+1. Il reçoit « Confirmer mon adresse » (sauf si l'adresse vient du consentement parental : elle est
+   déjà confirmée). Il peut aussi répondre « Je ne suis pas le parent ».
+2. Après confirmation, il reçoit son lien par courriel ; à garder.
+3. « Ne plus recevoir ces courriels » en un clic : la page reste ouverte.
+4. Lien perdu : page « J'ai perdu mon lien » ; un nouveau lien arrive, l'ancien ne marche plus.
+
+**L'admin** — page des tâches planifiées : lancer le passage du jour à la main.
+
+### Les décisions et pourquoi
+
+Décidé le 2026-11-16 (ADR 0040), complété ensuite :
+
+- **Pas de compte parent** : trop lourd, et la règle d'octobre est que le parent ne voit rien du compte
+  de l'enfant. À rediscuter pour l'offre payante.
+- **Un lien par parent**, pas un par famille : on peut couper l'un sans l'autre, et on sait d'où
+  vient une fuite.
+- **Des courriels sur alerte seulement**, pas de bilan hebdomadaire : les familles sont déjà
+  submergées.
+- **Jamais les notes** : elles relèvent de l'offre payante et ouvriraient une nouvelle question de
+  confidentialité.
+- **L'élève ne peut pas cacher son carnet** : l'autorité parentale court jusqu'à 18 ans. Un élève
+  majeur demande au prof de couper le partage ; pas d'arrêt automatique à 18 ans, qui obligerait à
+  enregistrer la date de naissance.
+- **Ni temps passé** (mal mesuré : un onglet ouvert compterait comme du travail), **ni avertissements
+  de comportement** (mal compris hors de la classe).
+- **« Retirer une adresse » sert à corriger une adresse fausse**, pas à écarter un parent : un parent
+  qui a l'autorité parentale a le droit d'être informé.
+- **Accepté le 2026-11-16** : un nouveau lien annule l'ancien avant l'envoi du courriel ; si l'envoi
+  échoue, le parent attend le renvoi (le prof voit « dernier envoi en échec »). Une gêne, sans fuite.
+- **Un seul courriel par parent et par jour** (2026-11-24), même avec deux enfants.
+
+### Ce qu'on pourrait améliorer
+
+- Les **élèves hors classe** n'ont pas de carnet.
+- Un **nouveau type de travail** n'apparaît dans le carnet que si on l'y ajoute exprès.
+- Retirer une adresse ou couper le partage **ne ferme pas les liens du cahier et du cours** que le
+  parent a déjà vus : il faut que le prof les renouvelle.
+- Dans un courriel qui parle de deux enfants, le « Se désabonner » de la messagerie n'arrête que le
+  **premier** ; les autres s'arrêtent par leur propre bouton.
+- Un parent de deux enfants dont les alertes tombent des jours différents peut recevoir **deux
+  courriels dans la semaine**.
+- L'historique des courriels est effacé au bout d'**un an** : ni l'élève ni le prof ne voient les
+  plus anciens.
+- Plus tard, avec l'offre payante : les notes, un compte parent.
+
+## PR A — comportements (2026-12-14)
+
+**Nominal**
+
+- Une doc qui a une section `## En clair` (titre exact, n'importe où, d'habitude juste sous le
+  titre) : la page montre le titre, la date de revérification, puis le texte de « En clair » (ses
+  `###` compris) ; tout le reste (intro technique, autres sections, code décrit, sommaire) est dans
+  un bloc replié « Détails techniques ».
+- Le sommaire ne liste que les titres de la partie technique ; les ancres restent uniques sur toute
+  la page, dans l'ordre du fichier (comme GitHub).
+- Une image `![texte](images/x.webp)` écrite dans une doc publiée (chemin relatif à la doc, comme
+  sur GitHub) est embarquée au build et affichée (chargement différé), en format png, jpg, webp,
+  avif ou gif.
+
+**Limites**
+
+- Doc sans « En clair » : affichée comme aujourd'hui, rien de replié en plus.
+- Section « En clair » vide : traitée comme absente.
+- Une adresse `#ancre` qui vise la partie technique ouvre le bloc replié.
+- Une image dans un bloc de code n'est pas une image (pas embarquée).
+
+**Erreurs**
+
+- Image non embarquée (doc non publiée, fichier hors de `systeme/` `pratiques/` `adr/`, adresse
+  externe, SVG — un SVG ouvert seul peut porter du script) : un lien vers le fichier sur GitHub, avec
+  le texte de l'image ; jamais une image cassée ni une adresse externe (CSP `img-src 'self'`).
+- Image référencée mais absente du disque : pas importée (sinon toute la page tombe, revue du
+  2026-12-14), avertissement du plugin au build, lien au rendu.
+
+## PR A — fait (2026-12-14)
+
+- Code : `parseMarkdown` rend `enClair` à part ; `DocArticle.svelte` replie le reste sous « Détails
+  techniques » (ancre `#…` → ouvert) ; plugin `virtual:docs-index` : `DOC_IMAGES` (`?url`) des images
+  citées par les docs publiées ; une image non embarquée devient un lien. Skill `doc-a-jour` : § 3 ter
+  (relire l'« En clair »). Doc : `systeme/surveillance-des-erreurs.md` (rendu).
+- Vu à l'écran (`pnpm voir`, admin, iPhone WebKit et ordinateur Chrome) avec un « En clair » et une
+  image d'essai, non commités : texte seul, image affichée, « Détails techniques » fermé en bas ;
+  `#le-jeton` l'ouvre. 0 erreur de console.
+- **Poids mesuré** (build avec une image de 235 Ko) : l'image sort dans les fichiers statiques ET
+  dans la fonction Vercel (l'adaptateur y copie tout asset importé côté serveur, comme les avatars
+  et les polices KaTeX). Fonction : 96 Mo, plafond 250 Mo. Une centaine de captures webp de ~80 Ko
+  ≈ +8 Mo : acceptable ; PR B compresse (webp) pour rester bas.
+
+## En clair du carnet — confronté au code du carnet (2026-12-14)
+
+22 affirmations exactes. À corriger avant le commit sur `main` :
+
+**Fausses**
+
+1. « Envoyer les liens manquants » n'envoie aucune demande de confirmation : il crée les adresses
+   des consentements accordés (déjà confirmées), confirme d'office celles en attente qu'un
+   consentement couvre, et envoie un lien aux adresses confirmées qui n'en ont pas. La demande de
+   confirmation part quand le prof ajoute l'adresse (« Envoyer la confirmation ») ou la renvoie
+   (« Renvoyer la confirmation », 3 envois au plus).
+2. Évaluation : l'alerte part dès l'échéance passée (évaluation pas rendue) ; au-delà d'une semaine
+   de retard elle n'alerte plus (fenêtre de rattrapage, pas un délai d'attente).
+3. Page parent : « J'ai perdu le lien de mon carnet » (bouton « Recevoir un nouveau lien »).
+4. Admin : page « CRON Jobs », bouton « Relancer ce job ».
+
+**Imprécises**
+
+5. Évaluations : celles des 5 dernières semaines et à venir (plus celles sans échéance non faites
+   de l'année), faites ou non ; la régularité, elle, compte depuis la rentrée.
+6. Réglages : interrupteur « Une évaluation n'est pas faite à son échéance », « Révisions en retard
+   depuis (jours) » (7), « Aucun travail depuis (jours) » (15, min 3, jours de classe hors
+   vacances), interrupteur « Un message positif en fin de trimestre » (se coupe par classe).
+7. Trimestriel : dans les 30 jours après la fin du trimestre, hors vacances ; « régulier » = un jour
+   actif dans au moins 2 semaines de classe sur 3 ; phrases réelles « a travaillé régulièrement ce
+   trimestre », « Ses révisions sont à jour ».
+8. « Au plus un par semaine » : par adresse et par élève (6 j 12 h), trimestriel compris ; un seul
+   courriel pour deux enfants seulement dans un même passage.
+9. Bouton exact : « Je ne suis pas le parent de cet élève ».
+10. Envoi de lien en échec : le passage du lendemain réessaie tout seul ; le prof voit « dernier
+    envoi en échec » en attendant.
+11. Historique : l'élève ne voit que les 30 derniers courriels ; effacés au bout d'un an ; le prof
+    n'a pas de liste.
+
+**Fait (2026-12-14)** : les 11 corrections appliquées, « En clair » inséré sous le titre de
+`systeme/carnet-de-liaison.md` (libellés de l'écran revérifiés par grep : « Envoyer la confirmation »,
+« Renvoyer la confirmation », « Retirer cette adresse », « Je ne suis pas le parent de cet élève »).
+
+## PR B — `pnpm doc:captures` (2026-12-14)
+
+- Phase 0 : David suit mes recommandations (« je suis tes recos ») : déclaration `<!-- capture: … -->`
+  au-dessus de l'image, prof en ordinateur, élève en téléphone, `zone=`, refus hors base locale ;
+  pages du parent plus tard. Images = fichiers du dépôt à côté de la doc, pas la base (réponse à
+  sa question, déjà décidé en PR A).
+- Code : `scripts/doc-captures/{logique,index}.ts`, `scripts/voir/navigateur.ts` (partagé avec
+  `pnpm voir`), attribut `data-hors-capture` (Signaler, bug, Mathoux, Palotins, bandeau des
+  notifications). Doc : `pratiques/captures-de-la-doc.md`.
+- Vu : les 2 captures du carnet (48 et 39 Ko), propres ; refus vérifiés en vrai (page sans compte →
+  connexion, zone absente) ; zone valide.
+- Trouvé : la base locale porte des classes aux noms non fictifs (créées à la main) → seulement des
+  pages de la classe « Seconde Locale ».
+- Revue `code-reviewer` (Sonnet) : aucun bloquant (garde de base locale, cible locale, écriture sous
+  `docs/` vérifiées) ; corrigé : une erreur de Playwright n'arrête plus la série, blocs de code
+  fermés par la même clôture, option répétée refusée, doublons à la casse près.
+
+## Lot classes — `comptes-classes-ecoles.md` (2026-12-14)
+
+- « En clair » écrit sous le titre, confronté au code de « Mes Bataillons », de la carte
+  « Groupes », des pages admin (classes, composition, écoles, utilisateurs, import, cours
+  particuliers) et de la question d'âge. Corrigé pendant la confrontation : l'élévation demande le
+  mot de passe de **l'admin** ; l'import rattache aussitôt un élève qui a déjà un compte ; le prof
+  peut annuler la réponse d'âge (page des consentements) ; « Mode Test » est en haut des pages du
+  prof, sur ordinateur seulement.
+- Améliorations relevées (limites constatées dans le code ou la doc, aucune inventée) : codes de
+  classe inconnus ignorés en silence à l'import, UAI absent de l'import d'écoles par tableur, page
+  des écoles en partie en anglais, suppression d'un créneau par la fenêtre du navigateur, renvoi
+  d'invitation dont le courriel échoue, groupes seulement manuels.
+- **Pas de capture** : « Mes Bataillons » ouvre l'onglet de la première classe par ordre
+  alphabétique (en local : une classe aux noms non fictifs, avec ses élèves) et affiche tous les
+  noms de classes dans la barre d'onglets. Question à David : (a) petite PR, la page lit
+  `?classe=<id>` pour ouvrir un onglet, et la capture vise la Seconde Locale avec une `zone=` qui
+  exclut la barre ; (b) renommer en local les classes non fictives (base locale seulement) ; (c) pas
+  d'image pour cette doc.
+- **Réponse de David (2026-12-14)** : « je suis tes recos » → (a). Fait : `initialClassTab`
+  (`?classe=<id>`, sinon la première classe ; testé), capture de l'en-tête de la Seconde Locale
+  (8 Ko, regardée : aucune autre classe, compte fictif). Un premier essai sur l'onglet entier était
+  coupé en bas (le tableau de bord défile dans un cadre de la hauteur de l'écran) : limite écrite
+  dans `captures-de-la-doc.md`. Revue : aucune (correctif d'UI < 30 lignes sans logique).
+
+## Lot évaluations — `evaluations.md` (2026-12-15)
+
+- « En clair » écrit sous l'intro, confronté au code : menu du prof (« Séries », « Contrôles en
+  ligne », « Observations »), cartes et onglets des contrôles, page « Nouveau contrôle » (en deux
+  temps : « Suivant », puis récapitulatif, « Enregistrer en brouillon » / « Publier »), page
+  d'assignation, résultats, observations (« Créer et déclarer le périmètre », « Saisir en séance »,
+  « Enregistrer la saisie »), niveaux de compétence (Insuffisante, Fragile, Satisfaisante, Très
+  bonne maîtrise), presques évaluations (« Zygomatics », « Ajouter une parodie d'évaluation »),
+  mode test (« Mode Test », « Affichage : Étudiants réels »). Raisons des décisions : seulement
+  celles écrites (ADR 0001, 0015, 0035 ; journal archivé `series-formes-progress.md`, Q24, Q33-Q37 :
+  dates seules, aucune raison écrite, donc aucune donnée).
+- Améliorations relevées dans le code : page de dépôt des presques évaluations sans lien dans le
+  menu ; pas de bouton d'essai du contrôle ; suppression d'une assignation par `confirm()` ;
+  libellés (genres, majuscules, « Étudiants ») ; niveau en code (« T_SPE ») ; L192 (cahier).
+- Captures : page d'attente « En classe » (lien public, modèle `0e39dbfb…` posé par migration,
+  15 Ko) ; « Nouveau contrôle » (22 Ko). Toutes deux regardées : aucun nom d'élève.
+- Trouvé : le champ de date sortait en `mm/dd/yyyy` ; ni `locale` du contexte ni `--lang` ne
+  suffisent avec le Chromium allégé de Playwright, seul le Chromium complet (`channel: 'chromium'`)
+  - `--lang=fr-FR` l'écrit en `jj/mm/aaaa` (essai isolé, 4 variantes). `doc:captures` seulement ;
+    `pnpm voir` inchangé.
+- Trouvé hors lot : le seed de la série de démonstration ne crée plus rien (points `2-089`… absents)
+  → L196 au registre (commit sur `main`).
+- Rendu vu sur la page Documentation (admin, ordinateur) : texte, tableau des formes, images ; 0
+  erreur de console. Revue : aucune (doc + réglage de lancement < 30 lignes sans logique).
+
+## Lot cahier + cours — `cours-et-chapitres.md` (2026-12-15)
+
+- Une seule doc pour le cahier, Mon cours et le programme : un « En clair » pour les trois (les lots
+  « cahier » et « cours » du découpage sont donc faits ensemble). Confronté au code : menu
+  (« Mes cours », « Cahier de textes », « Programme », « Avancement »), page de la semaine, page de
+  séance (« Contenu de la séance », « Travail à faire », « À rendre pour », « Publier immédiatement
+  (visible par les élèves) », « Programme travaillé »), composants `Cited*` (« L'ouvrir à la
+  classe », « Le donner à la classe »), « Mon travail » de l'élève (5 sections, case « Fait »),
+  plan du chapitre (menu « Ajouter » : Objectif, **Corvée**, Fiche, Document, Série, Exercice
+  Blocs), `PublicationToggle`, liens de consultation, raccourcis « Ajouter au cahier de texte »
+  (fiche, exercice, Blocs, Python, construction, série, carte d'un contrôle).
+- Données locales créées pour les captures (Seconde Locale, base locale seulement) : emploi du
+  temps mardi, jeudi, vendredi (`day_of_week` : dimanche = 0, essai à 1 = lundi corrigé) ; séance
+  publiée du 2026-12-15 (`c6fe8e9d…`, encadrés Cours + Exercices, 2 travaux) ; `eleve01` ajouté à
+  la classe et déclaré « 15 ans ou plus » (sinon question d'âge et « Période de grâce » à l'écran).
+- Captures (4, regardées, aucun nom réel ; « Prof Local » = compte fictif) : semaine du cahier
+  (8 Ko), séance lue par l'élève (38 Ko), une section du plan d'un chapitre (7 Ko), cahier de
+  l'élève (37 Ko). Abandonnées : l'éditeur de séance (références en texte brut, UUID à l'écran) et
+  le plan entier (zone trop haute, coupée).
+- Pièges écrits dans `pratiques/captures-de-la-doc.md` : compte `eleve` hors Seconde Locale ;
+  captures sur données hors seed.
+- Trouvé : la page Documentation de cette doc plantait (`each_key_duplicate`) sur un chemin en
+  double dans `couvre:` → doublon retiré, fragilité de la page au registre (**L197**) ; libellés
+  (accents du tableau des objectifs, « Cahier de texte(s) », « Gestion des cours », « Seconde
+  Locale- 2nde ») → **V289**.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot fiches — `fiches-et-pdf.md` (2026-12-15)
+
+- « En clair » écrit sous l'intro, confronté au code par un agent en lecture seule (Sonnet) :
+  7 fausses corrigées (création sans langue ni notions : elles se règlent sur la fiche ; examen
+  blanc imprime aussi durée, points et total ; bouton « Nouvelle assignation », fenêtre
+  « Distribuer la fiche » ; le moment de la correction se règle après la création, « Manuel » /
+  « Immediat » / « Programme » ; trois boutons de l'élève « Non fait » / « OK » / « A revoir » ;
+  « Repasser en brouillon » existe ; QR code et pied de page propres à deux styles), imprécisions
+  reprises (libellés exacts, choix du PDF de l'élève, « Modifier l'assignation », « Corvées
+  individualisées » à la création seulement). Améliorations : registre (V255, V273, L157, L158,
+  L190, L191, E64) et ADR 0011, aucune inventée.
+- Données locales créées (Seconde Locale, base locale seulement) : distribution `b94eac0e…` de
+  « Second degré · Applications » (correction immédiate), séance publiée du 2026-12-08 qui cite la
+  fiche, lien de partage `DocCaptureSecondeLocale` (le jeton doit faire 16 à 64 caractères
+  alphanumériques, sans tiret).
+- Captures (3, regardées, aucun nom réel) : première page du PDF par le lien public du cahier
+  (l'aperçu se fabrique seul à l'ouverture ; `format=ordi`, en téléphone l'image était floue ;
+  54 Ko), cartes « Informations » et « Options » de la fiche (13 Ko), fiche sur le téléphone de
+  l'élève (29 Ko).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : tableau, texte, images ; 0
+  erreur de console. Revue : aucune (doc seule).
+
+## Lot questions — `questions.md` (2026-12-15)
+
+- Ordre de la suite de `systeme/` choisi par la session (« go » de David sans choix) : ce que le
+  prof et l'admin utilisent d'abord, voir « Reprendre ici ».
+- « En clair » écrit sous l'intro, d'après un relevé des libellés de l'écran (agent Sonnet, lecture
+  seule), puis confronté au code par un second agent : 10 points corrigés, dont un faux de fond
+  (une réponse juste qui ne respecte pas la forme demandée est « Faux », pas « ½ point » ;
+  « ½ point » = écriture admise mais pas la meilleure, ou réponse en partie bonne) ; « jusqu'à »
+  dix questions dans Automaths ; Grand Prix corrigé par le serveur (ADR 0052) ; coup de pouce
+  seulement en Saisie, Flash-cards et révision ; « Export PDF » de « Ma série » retiré des
+  actions (factice) ; E108 donné comme à confirmer. Améliorations : registre (V254, V272, L182,
+  M65, V284, V288, E108, L194, L195, D35, T45, V290) et libellés relevés dans le code.
+- Trouvé hors lot : « Export PDF » de « Ma série » n'ouvre qu'une alerte « Fonctionnalité à
+  venir » → **V290** au registre.
+- Captures (3, regardées, aucun nom réel) : une question en Saisie sur le téléphone de l'élève
+  (lien de série à un modèle, `graine=7`, 14 Ko), la carte « Énoncé » de l'éditeur (10 Ko ; la
+  carte des variations et la page entière sortaient blanches hors de l'écran), la page de
+  relecture `/dev/modeles` (46 Ko). Modèle : « Développer (a + b)² et (a − b)² » (`18e2afca…`,
+  publié, données de la base locale).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot exercices — `exercices.md` (2026-12-15)
+
+- Nouveau worktree `ubumaths-wt-doc-en-clair-exercices` : l'ancien a des fichiers non suivis
+  (copies identiques à `main`) qui bloquent la fusion d'`origin/main`, et rien ne s'y supprime
+  sans l'accord de David.
+- « En clair » écrit sous l'intro, d'après un relevé des libellés de l'écran (agent Sonnet, lecture
+  seule), puis confronté au code par un second agent : aucune fausse, 8 imprécisions reprises
+  (liens de partage aussi pour un exercice public ; « Ajouter au cahier de texte » : classe,
+  séance, « Pour le », « L'ouvrir à la classe » cochée d'office ; suppression refusée hors
+  brouillon, pas « fiche publiée » ; curseur et « Régénérer » de la page publique sous condition ;
+  « Donner » liste tous les envois ; « 0/N terminé » de V285 donné comme à confirmer). Vérifiés
+  exacts : mode des valeurs tirées réglable nulle part à l'écran (`on_demand` à la création) ;
+  solution toujours visible sur la page élève hors fiche.
+- Améliorations : registre (V285, L192, L193, D33) et relevé des libellés (vocabulaire,
+  accents, « Rookie / Scout / Boss », « Seed », « Token invalide »).
+- Trouvé hors lot : **V291** (page élève sur téléphone : « Marquer comme complété » coupé,
+  « 1_SPE »), **V292** (liste : colonne des actions coupée, accord, bouton dans un bouton),
+  **L198** (supprimer un exercice d'une fiche au brouillon l'en retire sans le dire).
+- Donnée locale créée (base locale seulement) : affectation `dc0e0000-…-0e01` de « Convexité de la
+  fonction exponentielle » (`47730c10-…`, public, à `teacher@local.test`) à `eleve01`, échéance
+  2026-12-18.
+- Captures (4, regardées, aucun nom réel) : liste « Banque de Corvées » (46 Ko), barre des
+  versions (9 Ko), exercice donné sur le téléphone de l'élève (38 Ko, montre V291), page publique
+  sur téléphone (44 Ko).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chromium par `pnpm voir --chrome`) :
+  texte et images, 0 erreur de console. Revue : aucune (doc seule).
+
+## PR #4125 — une image de la doc s'ouvre en grand (2026-12-15)
+
+- Demande de David en regardant le lot exercices. `parseMarkdown` met chaque image embarquée dans
+  un bouton « Agrandir l’image : … » ; `DocArticle.svelte` l'ouvre dans une fenêtre (95 % × 85 %
+  de l'écran, texte en légende). Vu à l'écran (Playwright Chromium) : clic, clavier, Échap, 0
+  erreur. Revue `code-reviewer` (Sonnet) : rien de bloquant. Mergée.
+
+## Lot atelier — `atelier.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-atelier`. « En clair » écrit sous l'intro d'après un relevé
+  des libellés (agent Sonnet), puis confronté au code par un second agent : 5 affirmations
+  reprises (Annuler n'annule pas tout : réglages, zoom, onglet, console, 100 étapes ; message de
+  taille du lien, pas une fenêtre ; « Garder » ajoute à l'atelier personnel, noms changés dits ;
+  « Repartir de zéro » confirmé ; `.convertir` marche alors que le bouton est grisé) et les
+  imprécisions (atelier de passage pour `?a=`, `?f=` et Python, une seule copie mise de côté,
+  confirmations de Charger et du rejeu, seuils téléphone, Calculatrice du menu ≠ `/calc`).
+- Trouvé hors lot : **V295** (libellés « Calcul » restés, « Intersection: », « Convertir » grisé).
+- Captures (3, regardées, aucun nom, sans compte) : vue Graphe de `/grapheur?f=x^3-3x` (31 Ko),
+  atelier reçu par lien avec la console (33 Ko), téléphone (34 Ko). Liens `?a=` forgés (JSON
+  brut, préfixe `0`) : aucune donnée de base nécessaire.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chromium) : texte et images, 0 erreur.
+  Revue : aucune (doc seule).

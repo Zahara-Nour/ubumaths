@@ -1,0 +1,632 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Décrire une dépendance : la notion de fonction",
+		"id": "cba078c0-df82-4a8c-bc3f-8be528108081"
+	},
+	"grade": "2",
+	"niveauxAcceptes": ["3"],
+	"niveauxPreparation": ["5", "4", "3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "dde4197c-efe6-4ded-966e-8bfd4d9318ae",
+			"title": "2nde · Images et antécédents · Cours",
+			"series_type": "course",
+			"notion": "images et antécédents",
+			"notion_node_id": "233d6b1b-cfd9-4fd6-9655-209506598322",
+			"group_name": "Images et antécédents",
+			"part_name": "Fonction et courbe représentative",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : fonction, image et antécédent",
+					"templateId": "e0462bd8-882b-490b-92d3-7b9941c22987",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les images et les antécédents",
+					"templateId": "b56022e4-1ff2-4665-88ee-7351d95dbf64",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Traduire f(a) = b avec image et antécédent",
+					"templateId": "6897aa8b-6685-4a6a-95ff-25c155e1578d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "08c9b182-f2c5-4c54-82f2-1c4d983772fb",
+			"title": "2nde · Images et antécédents · Méthodes",
+			"series_type": "methods",
+			"notion": "images et antécédents",
+			"notion_node_id": "233d6b1b-cfd9-4fd6-9655-209506598322",
+			"group_name": "Images et antécédents",
+			"part_name": "Fonction et courbe représentative",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : lire une image ou des antécédents sur une courbe",
+					"templateId": "47574c36-2fe9-4239-b356-e694330be133",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : image ou antécédents d'un nombre par une formule",
+					"templateId": "a5148699-26e3-4a21-b7b0-49839195ebf1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d1b7dc5d-8ffc-432a-93df-6ed33d8ea7f6",
+			"title": "2nde · Images et antécédents · Applications",
+			"series_type": "applications",
+			"notion": "images et antécédents",
+			"notion_node_id": "233d6b1b-cfd9-4fd6-9655-209506598322",
+			"group_name": "Images et antécédents",
+			"part_name": "Fonction et courbe représentative",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer graphiquement des images",
+					"templateId": "cc88ebd3-411a-4a86-80f9-084b9840f863",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer graphiquement des antécédents",
+					"templateId": "17809937-5109-4af9-87a6-988f33bb33fc",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une image ou un antécédent avec une formule",
+					"templateId": "7c7b7593-a9c3-409f-bb1d-eaa9d6dacd84",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer f(n + 1)",
+					"templateId": "af6aa5ef-764d-4c7b-9c18-16cbdbd36050",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "75b954cb-da57-4430-83ab-35b1778c255b",
+			"title": "2nde · Ensemble de définition · Cours",
+			"series_type": "course",
+			"notion": "ensemble de définition",
+			"notion_node_id": "f097a63d-e748-4282-99b0-a06239c4b97d",
+			"group_name": "Ensemble de définition",
+			"part_name": "Fonction et courbe représentative",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : l'ensemble de définition d'une fonction",
+					"templateId": "2a8eed8a-123a-4253-b504-cda9d2cca6bc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'ensemble de définition",
+					"templateId": "475bef5e-3cc6-483f-8d19-58c02ee236d1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6df2ec4c-3b84-4efb-b287-fc99b648bcb5",
+			"title": "2nde · Ensemble de définition · Applications",
+			"series_type": "applications",
+			"notion": "ensemble de définition",
+			"notion_node_id": "f097a63d-e748-4282-99b0-a06239c4b97d",
+			"group_name": "Ensemble de définition",
+			"part_name": "Fonction et courbe représentative",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire l'ensemble de définition sur une courbe",
+					"templateId": "345beb60-d98f-4392-8470-cfe1414a6e03",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Ensemble de définition d'un quotient",
+					"templateId": "9723b1e4-ff05-4b08-961a-5207bc879cce",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "eee736e8-4e6a-4b35-b5ab-0a229313ad72",
+			"title": "2nde · Courbe représentative · Cours",
+			"series_type": "course",
+			"notion": "appartenance à une courbe",
+			"notion_node_id": "21894096-a555-414a-b94f-9a77cf5bdfa8",
+			"group_name": "Courbe représentative",
+			"part_name": "Fonction et courbe représentative",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la courbe représentative d'une fonction",
+					"templateId": "2862184a-5ef5-4cc6-9697-9d6278faeb94",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Point d'une courbe : image et antécédent",
+					"templateId": "42c19a19-4533-4dc5-81a3-2dba70b5cdb4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Un couple appartient-il à A × B ?",
+					"templateId": "db8b5dc8-2d2d-41ed-9af5-a4f5551c6aaa",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "126eccb8-17ae-48a5-9541-4481994f1e11",
+			"title": "2nde · Courbe représentative · Méthodes",
+			"series_type": "methods",
+			"notion": "appartenance à une courbe",
+			"notion_node_id": "21894096-a555-414a-b94f-9a77cf5bdfa8",
+			"group_name": "Courbe représentative",
+			"part_name": "Fonction et courbe représentative",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel calcul pour un point de la courbe ?",
+					"templateId": "effef972-112a-4250-bf51-9ec75f761aa1",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ee26155d-c4dd-4722-a831-e52031cfd8d8",
+			"title": "2nde · Courbe représentative · Applications",
+			"series_type": "applications",
+			"notion": "appartenance à une courbe",
+			"notion_node_id": "21894096-a555-414a-b94f-9a77cf5bdfa8",
+			"group_name": "Courbe représentative",
+			"part_name": "Fonction et courbe représentative",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Un point est-il sur la courbe ? (par le calcul)",
+					"templateId": "bcfbf5f8-367e-4927-8041-489acaeb9831",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Coordonnées d'un point de la courbe",
+					"templateId": "ddc60d24-ddce-473b-8e23-58af62ec8b78",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Point au-dessus, sur ou en dessous d'une courbe",
+					"templateId": "0eb2056b-1888-4206-adde-9a6fbb684594",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3cf4a973-65d3-4ba5-9fed-af604a3673ea",
+			"title": "2nde · Fonctions en Python · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Fonctions Python",
+			"notion_node_id": "6b00cf7d-3928-4080-a857-e5a3fff307c0",
+			"group_name": "Fonctions en Python",
+			"part_name": "Fonction et courbe représentative",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Appeler une fonction Python",
+					"templateId": "8d46dd50-34ea-4504-b92f-d269a84f0179",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Fonction Python à un ou plusieurs arguments",
+					"templateId": "da04078f-0afb-4ca3-910e-45cb480e3b48",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire une fonction Python plus complexe",
+					"templateId": "e4784c78-13d5-49ac-b50b-b07efca03d19",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire une fonction simple en Python",
+					"templateId": "6afa0305-d8cd-4847-88e9-36ab8c21a26e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b66bc959-8d1b-41f9-8bfb-034997cf1867",
+			"title": "2nde · Fonction et courbe représentative · Bilan",
+			"series_type": "review",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": null,
+			"part_name": "Fonction et courbe représentative",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur les images et les antécédents",
+					"templateId": "b56022e4-1ff2-4665-88ee-7351d95dbf64",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : lire une image ou des antécédents sur une courbe",
+					"templateId": "47574c36-2fe9-4239-b356-e694330be133",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : image ou antécédents d'un nombre par une formule",
+					"templateId": "a5148699-26e3-4a21-b7b0-49839195ebf1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'ensemble de définition",
+					"templateId": "475bef5e-3cc6-483f-8d19-58c02ee236d1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul pour un point de la courbe ?",
+					"templateId": "effef972-112a-4250-bf51-9ec75f761aa1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Traduire f(a) = b avec image et antécédent",
+					"templateId": "6897aa8b-6685-4a6a-95ff-25c155e1578d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer graphiquement des images",
+					"templateId": "cc88ebd3-411a-4a86-80f9-084b9840f863",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer graphiquement des antécédents",
+					"templateId": "17809937-5109-4af9-87a6-988f33bb33fc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une image ou un antécédent avec une formule",
+					"templateId": "7c7b7593-a9c3-409f-bb1d-eaa9d6dacd84",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer f(n + 1)",
+					"templateId": "af6aa5ef-764d-4c7b-9c18-16cbdbd36050",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire l'ensemble de définition sur une courbe",
+					"templateId": "345beb60-d98f-4392-8470-cfe1414a6e03",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ensemble de définition d'un quotient",
+					"templateId": "9723b1e4-ff05-4b08-961a-5207bc879cce",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Point d'une courbe : image et antécédent",
+					"templateId": "42c19a19-4533-4dc5-81a3-2dba70b5cdb4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Un couple appartient-il à A × B ?",
+					"templateId": "db8b5dc8-2d2d-41ed-9af5-a4f5551c6aaa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Un point est-il sur la courbe ? (par le calcul)",
+					"templateId": "bcfbf5f8-367e-4927-8041-489acaeb9831",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coordonnées d'un point de la courbe",
+					"templateId": "ddc60d24-ddce-473b-8e23-58af62ec8b78",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Point au-dessus, sur ou en dessous d'une courbe",
+					"templateId": "0eb2056b-1888-4206-adde-9a6fbb684594",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b499def3-2dc3-4051-9a02-3a684bd09d18",
+			"title": "2nde · Équations et inéquations · Cours",
+			"series_type": "course",
+			"notion": "équations et inéquations f(x) = k",
+			"notion_node_id": "f3e4bee0-dc79-4d45-9ad2-540640df7c3b",
+			"group_name": "Équations et inéquations",
+			"part_name": "Résoudre graphiquement, modéliser",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : résoudre graphiquement une équation ou une inéquation",
+					"templateId": "1aebfe04-a783-4e88-b73e-9d17dcc07115",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la résolution graphique",
+					"templateId": "5c9da6af-135a-4945-b59e-597bc23810b0",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4bfd35a8-ef74-424d-be04-eae97e20a133",
+			"title": "2nde · Équations et inéquations · Méthodes",
+			"series_type": "methods",
+			"notion": "équations et inéquations f(x) = k",
+			"notion_node_id": "f3e4bee0-dc79-4d45-9ad2-540640df7c3b",
+			"group_name": "Équations et inéquations",
+			"part_name": "Résoudre graphiquement, modéliser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : résoudre graphiquement, par le calcul ou avec un outil numérique ?",
+					"templateId": "02977291-4677-4664-9483-13bf2d4e502a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle partie du graphique lire pour une inéquation ?",
+					"templateId": "2e6abac2-7d0e-451a-9cab-ddf943238433",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fa729066-194a-4197-8d17-edab901fe8b5",
+			"title": "2nde · Équations et inéquations · Applications",
+			"series_type": "applications",
+			"notion": "équations et inéquations f(x) = k",
+			"notion_node_id": "f3e4bee0-dc79-4d45-9ad2-540640df7c3b",
+			"group_name": "Équations et inéquations",
+			"part_name": "Résoudre graphiquement, modéliser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Encadrer la solution de f(x) = g(x) avec un tableau de valeurs",
+					"templateId": "9f46a440-a75d-42b0-9efb-da2114bd64a5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre f(x) < g(x) avec un tableau de valeurs",
+					"templateId": "6f84bbd9-24dc-43c4-8a69-cd6bf8c6f563",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation f(x) < k sur une courbe",
+					"templateId": "95ee57c8-4e16-4554-add5-cb8f72ee6f28",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une équation f(x) = g(x)",
+					"templateId": "406fd9a8-ad71-4c24-ab35-5029ddc1b18b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation f(x) < g(x)",
+					"templateId": "7efd2e76-f27c-4b9c-b8f0-71dfa86265e2",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f648df27-7236-46ed-ba3e-5afab58ae104",
+			"title": "2nde · Modéliser par une fonction · Problèmes",
+			"series_type": "problems",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": "Modéliser par une fonction",
+			"part_name": "Résoudre graphiquement, modéliser",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : une grandeur qui dépend du temps, lue sur sa courbe",
+					"templateId": "1101af87-7b97-4ff3-b35f-cd3ea360dedd",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une aire en fonction d'une longueur",
+					"templateId": "2067e731-3173-4950-ab5b-e5791c65e8b3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Modéliser une situation par une fonction affine",
+					"templateId": "2d014bcb-a938-4674-b221-33225a7ef903",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e8ff34b9-3987-4f26-99bb-7be309bfc205",
+			"title": "2nde · Résoudre graphiquement, modéliser · Bilan",
+			"series_type": "review",
+			"notion": "Généralités sur les fonctions",
+			"notion_node_id": "acb6a17e-fce8-4647-86bc-972dfdad0c8f",
+			"group_name": null,
+			"part_name": "Résoudre graphiquement, modéliser",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur la résolution graphique",
+					"templateId": "5c9da6af-135a-4945-b59e-597bc23810b0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : résoudre graphiquement, par le calcul ou avec un outil numérique ?",
+					"templateId": "02977291-4677-4664-9483-13bf2d4e502a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle partie du graphique lire pour une inéquation ?",
+					"templateId": "2e6abac2-7d0e-451a-9cab-ddf943238433",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer la solution de f(x) = g(x) avec un tableau de valeurs",
+					"templateId": "9f46a440-a75d-42b0-9efb-da2114bd64a5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre f(x) < g(x) avec un tableau de valeurs",
+					"templateId": "6f84bbd9-24dc-43c4-8a69-cd6bf8c6f563",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une grandeur qui dépend du temps, lue sur sa courbe",
+					"templateId": "1101af87-7b97-4ff3-b35f-cd3ea360dedd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : une aire en fonction d'une longueur",
+					"templateId": "2067e731-3173-4950-ab5b-e5791c65e8b3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation f(x) < k sur une courbe",
+					"templateId": "95ee57c8-4e16-4554-add5-cb8f72ee6f28",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une équation f(x) = g(x)",
+					"templateId": "406fd9a8-ad71-4c24-ab35-5029ddc1b18b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation f(x) < g(x)",
+					"templateId": "7efd2e76-f27c-4b9c-b8f0-71dfa86265e2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Modéliser une situation par une fonction affine",
+					"templateId": "2d014bcb-a938-4674-b221-33225a7ef903",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "694b4db4-2653-4c85-b5bc-a3d764fa8e16",
+			"title": "2nde · Préparation · Image et antécédent",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : image et antécédents par une fonction",
+					"templateId": "5864581f-71bf-4d7a-900f-2ec8985a7add",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur image et antécédents",
+					"templateId": "2d56e75d-3587-44e4-b8ee-2a34aa2fc103",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Image et antécédent",
+					"templateId": "d820232a-62a0-422f-9c08-33b279258af1",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Formule, tableau de valeurs, courbe",
+					"templateId": "6ad254b4-69c3-49db-9541-fa921964cefc",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "7cd65bc7-9728-40e9-bb04-7aaeaed2957a",
+			"title": "2nde · Préparation · Formules et grandeurs",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Employer « en fonction de »",
+					"templateId": "fa0c8afd-e769-4717-ae69-a8c96f9cca27",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Produire une formule",
+					"templateId": "cb545bd7-befe-4bec-94f2-1fe37328b73b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Formule, tableau et graphique",
+					"templateId": "e678f1d0-9b29-4829-a3fa-96420eb9cff2",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

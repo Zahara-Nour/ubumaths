@@ -1,17 +1,21 @@
 ---
 couvre:
   - 'src/lib/math-terminal/**'
+verifie: 2026-12-08
 ---
 
 # `pnpm math` — le terminal (`src/lib/math-terminal/`)
 
-> Chantier `registre-reference`, étape B (2026-12-02). Décisions :
+> Chantier `registre-reference`, étape B (2026-12-02), branché sur la conduite de l'Atelier à
+> l'étape D (PR D1 pour les lignes, PR D2 pour les commandes, 2026-12-05). Décisions :
 > ADR [0046](../adr/0046-registre-en-langue-interne-une-porte-traduit.md) (la porte),
 > [0048](../adr/0048-calcul-memoire-outils-trois-etages.md) (calcul, mémoire, outils).
 
 `pnpm math` est un **outil**, au sens de l'ADR 0048 : il crée SA mémoire des objets
 (`ObjectMemory`, sans rangement prêté) et passe par la porte du registre. Il n'a pas d'écran :
-c'est la preuve que la mémoire des objets vit sans l'Atelier, hors de Vite (sous `tsx`).
+c'est la preuve que la mémoire des objets vit sans l'Atelier, hors de Vite (sous `tsx`). **La
+réponse de l'Atelier fait foi** : toute ligne, commande comprise, passe par la même conduite
+(`runInput`) et rend la même réponse, mot pour mot, sauf ce que seul l'écran sert.
 
 ## Trois usages
 
@@ -23,7 +27,7 @@ c'est la preuve que la mémoire des objets vit sans l'Atelier, hors de Vite (sou
 
 Les sous-commandes à un coup (`parse`, `tree`, `latex`, `custom`, `simplify`, `normal`, `hash`,
 `equiv`, leurs raccourcis, `help`, toute option `-…`) sont celles de `src/lib/mathAST/cli/cli.ts`,
-inchangées jusqu'à l'étape D ; `ONE_SHOT` (`cli.ts`) en tient la liste. Tout autre premier
+gardées telles quelles (Q-D4 : pour le développement) ; `ONE_SHOT` (`math-terminal/cli.ts`) en tient la liste. Tout autre premier
 argument est une ligne à rejouer.
 
 ## Les fichiers
@@ -31,8 +35,9 @@ argument est une ligne à rejouer.
 - `cli.ts` — l'entrée (`"math"` de `package.json`) : choisit entre terminal, rejeu et sous-commande.
 - `terminal.ts` — `startTerminal` (readline, invite `math> `) et `replay` : lisent et écrivent,
   rien d'autre.
-- `session.ts` — `createSession()` (une `ObjectMemory`, un `WebReplEngine` sans mémoire) et
-  `runLine(session, ligne)` → `{ text, quit? }`. Toute la conduite est là, testée sans terminal.
+- `session.ts` — `createSession()` (une `ObjectMemory`, un `WebReplEngine` sans mémoire, et la
+  `LineSession` de la conduite commune sur cette mémoire : `bareHolderOf`, `conduite/bare-holder.ts`) et
+  `runLine(session, ligne)` → `{ text, quit? }`, testée sans terminal.
 
 ## Ce que fait une ligne
 
@@ -40,41 +45,60 @@ argument est une ligne à rejouer.
 2. **Mots de la session** : `.objets` (une ligne par objet, suivie de son état s'il n'est pas
    prêt : `g(x) = b x — En attente de « b », …`), `.supprimer f` (`removeWithDependents` : ce qui
    en dépendait part avec, et c'est dit), `.renommer f g` (`rename`).
-3. **Définition** — `f(x) = 2x+3`, `f(t) = t^2`, `u(n) = 2n+1`, `u_n = 2n+1`, `a = 2` : un geste
-   de la mémoire (`create` ou `update`). `a = 2` crée la valeur, comme dans l'Atelier. La réponse
-   est la ligne de l'objet, écrite dans sa lettre. Refus : ceux de la mémoire et des règles de
-   nom de l'Atelier (nom réservé, lettre prise, objet qui se cite), plus « « a » est déjà une
-   valeur. » quand le genre changerait.
-4. **Tout le reste** : le registre, par sa porte (`executeTyped` : virgule décimale à l'aller et
-   au retour), après traduction du nom français de la commande (`resolveCommand`). `.aide` seule
-   fait précéder l'aide du registre des mots de la session.
+3. **Toute autre ligne, commande comprise,** passe par **la conduite de l'Atelier** (`runInput`,
+   `conduite/line.ts`, étape D, PR D1 et D2 ; [conduite.md](conduite.md)) : mêmes contrôles dans le même ordre, même rangement
+   dans la mémoire, même réponse. `session.ts` écrit seulement ce qu'elle rend : le texte d'un
+   calcul ou d'un refus (suivi de sa note sur une ligne à elle), ou la ligne de l'objet rangé,
+   comme sa carte l'écrit (`f(x) = x^2 sur [0 ; 5]`, `u(n+1) = 2u(n) avec u(0) = 3`,
+   `d : y = 3x - 2`) ; un point donné par ses coordonnées et une grandeur s'écrivent comme leur
+   réponse (`A = (0;0)` → `A(0 ; 0)`, `d = 5 km` → `d = 5 km`, pas `5[km]`) ; un point construit
+   garde sa construction (`I = milieu(A, B)`). Une récurrence sans premier terme s'écrit
+   `avec u(0) = 0` : c'est la valeur de la carte de l'Atelier, et le calcul s'en sert
+   (`u(5)` → `0`). Les six genres se lisent donc : suites récurrentes et premier
+   terme (`u(0) = 3`, `u_0 = 4`), « sur », fonctions par morceaux, points, courbes, constructions
+   (`I = milieu(A, B)`), mesures (`AC`, `aire(A, B, C)`), listes (`.stats L`), grandeurs
+   (`d = 5 km`, `3 km`, `3 km en m`, `2 h 30 min` puis `.convertir min`), avec les garde-fous de
+   l'Atelier (`ln x`, `mediane(L)`, `(1 ; 2)`, `A(1 ; 2)`, `a := 2`). Une ligne de calcul s'écrit
+   comme dans l'Atelier, sans « (variables: …) » (`g(2)` → `2b`).
+4. **Une commande** : la même conduite (PR D2), donc le catalogue de l'Atelier (noms français,
+   raccourcis arbitrés par lui : `.s` simplifie, `.h` est l'aide), ses refus et ses listes
+   (`.valeurs`, `.fonctions`). Différences, toutes dues à l'absence d'écran :
+   - **`.aide`** est celle de l'Atelier (`studentHelpText`), précédée des mots de la session, sans
+     les commandes de l'écran seul ; `.aide dev` montre la liste du registre (« MathAST CAS »).
+   - **L'écran seul** (`SCREEN_COMMANDS`, `conduite/line.ts` ; Q-D2) : `.simuler`, `.fréquence`,
+     `.échantillons`, `.croiser`, `.filtrer`, `.comparer`, `.relever`, `.exporter` répondent
+     « .simuler : seulement dans l'Atelier. ». Elles rangent des listes pour la grille et les
+     graphiques, ou téléchargent l'historique.
+   - **`.tabuler f de 0 à 3`** : sans grille, le tableau du registre, en texte.
+   - **Une loi** (`.binomiale X 10 0,3`) : la phrase, puis E, V, σ sur les lignes suivantes (dans
+     l'Atelier, ils sont sur la scène).
+   - Une commande de calcul n'écrit pas ses lignes « LaTeX: », « Custom: », « Hash: »
+     (`withoutOtherWritings`) ; les commandes d'écriture (`parse`, `tree`, `latex`, `custom`,
+     `normal`, `hash`) gardent tout.
+     Les écritures de l'ancien sac (`.def`, `.let`, `.undef`, `.unset`, `.clear`, `.inv`, `.def'` et
+     leurs raccourcis) répondent ce qu'il faut taper à la place (Q-B5).
 
-## Limites (écrites dans le code, levées au fil de l'étape C)
+Le mode exact / décimal et la dernière réponse (`.arbre` tapé seul, `.convertir m`) sont tenus par
+la mémoire de la session (PR C9a) ; la loi posée par `.binomiale X 10 0,3` aussi (`P(X ⩽ 3)` la
+relit, PR C8b). Ni tracé, ni curseur, ni « Garder », ni étapes : pas d'écran. Pas de grille non
+plus : `B2+1` se lit comme un calcul.
 
-- **Genres lus** : valeur, fonction, suite explicite. Points, listes, « sur [0;5] », fonctions
-  par morceaux et suites récurrentes sont refusés d'une phrase (« … : pas encore dans pnpm math. »).
-- **Le contexte de calcul** (étape C, PR C1) : chaque calcul passe la porte avec le contexte que
-  la mémoire fabrique (`calculationContextOf`, `atelier/engine.ts` : les objets prêts). Le
-  registre ne retient rien. Un objet en attente ou en erreur n'est pas dans le contexte : une
-  ligne de calcul qui le cite (`g(2)`, `.dériver g`) reçoit sa ligne et son état (`g(x) = b x —
-En attente de « b », …`), sans aller au registre (`unreadyCitedIn`, lu sur le texte).
-- **Rien à côté de la mémoire** : les lignes qui écriraient un sac sont refusées avec ce qu'il
-  faut taper à la place — `.def`, `.def'`, `.let`, `.inv` (écrire `f(x) = …`, `a = 2`),
-  `.undef`, `.unset`, `.clear` (`.supprimer f`), `.fns`, `.vars` (`.objets`), `a := 2`, `b <- 5`.
-  Ce qu'une autre ligne écrirait part avec elle ; le mode exact / décimal, lui, reste (jusqu'à C9).
-- **Refusés aussi d'une phrase** : courbe (`d : y = 3x-2` ; `6 : 3` reste la division), fonction
-  de plusieurs variables (`f(x,y) = …`), grandeur
-  (`d = 5 km`), dérivée définie à la main (`f'(x) = …` → « elle se calcule : .dériver f »).
-- Un refus du registre qui ne porte son message que dans `error` (`.résoudre 2+2`) est écrit.
-- **Habillage** : une commande de calcul n'écrit pas ses lignes « LaTeX: », « Custom: »,
-  « Hash: » (`withoutOtherWritings`) ; les commandes d'écriture (`parse`, `tree`, `latex`,
-  `custom`, `normal`, `hash`) gardent tout.
-- **La lecture d'une définition** (`define`) est une version courte de `defineObject`
-  (`atelier/calcul.ts`), qui deviendra un geste de la mémoire.
+## Les phrases communes
+
+Une phrase que la conduite dit à tous les outils ne nomme pas de lieu (Q-D3) : « « z » n'existe
+pas. », « a vaut déjà 2 : efface a avant. ». Les phrases de l'écran seul (grille, `.relever`,
+Python) gardent « dans l'atelier ».
 
 ## Tests
 
 - `__tests__/session.test.ts` — les comportements B1 à B12 de la phase 0, une ligne → un texte.
+- `__tests__/pnpm-math-complet.test.ts` — étape D (D-N1 à D-N7) : chaque enchaînement joué dans
+  l'Atelier ET dans `pnpm math`, chaque calcul ou refus comparé mot pour mot ; plus aucun « pas
+  encore ».
+- `__tests__/commandes-par-la-conduite.test.ts` — PR D2 : les commandes jouées des deux côtés,
+  l'écran seul refusé, `.aide`, les phrases sans lieu, l'écriture des points et des grandeurs.
+- `__tests__/commandes-hypotheses-et-refus.test.ts`, `commandes-tapees-seules.test.ts`, `evaluer-apres-une-expression.test.ts`, `valeur-absolue-par-la-conduite.test.ts` — les écarts du registre
+  rejoués par la conduite.
 - `__tests__/sans-ecran.test.ts` — aucun fichier du dossier ne charge Svelte ni un module à
   runes ; `pnpm math` lancé pour de bon sous `tsx` (rejeu, sous-commande à un coup). Ce second
   test a trouvé que la mémoire lisait `import.meta.env.DEV`, absent hors de Vite

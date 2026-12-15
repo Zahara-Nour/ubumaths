@@ -1,0 +1,185 @@
+{
+	"id": "886eb8e3-3e5f-4686-bfe8-8ba55a72d75c",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "1SPE-274"
+	},
+	"title": "Méthode : quotient, inverse ou réel fois une fonction ?",
+	"description": "Un dénominateur constant n'impose pas la formule du quotient ; un numérateur constant → 1/v.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $f(x)=\\dfrac{ {{a}}x{{b;+}} }{ {{k}} }$. Pour dériver $f$, le plus simple est d'écrire :\n\n```choix\n- $f(x)=\\dfrac{1}{ {{k}} }\\times({{a}}x{{b;+}})$, un réel fois une fonction\n- $f=\\dfrac{u}{v}$ avec $v(x)={{k}}$, et la formule du quotient\n- $f=\\dfrac{1}{v}$ avec $v(x)={{a}}x{{b;+}}$\n- $f=uv$ avec deux fonctions de $x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur ${{k}}$ est un nombre : $f$ est ${{a}}x{{b;+}}$ multipliée par $\\dfrac{1}{ {{k}} }$.",
+					"Donc $f'(x)=\\dfrac{ {{a}} }{ {{k}} }$, sans formule du quotient."
+				]
+			},
+			"hint": "Le dénominateur dépend-il de $x$ ?"
+		},
+		{
+			"statement": "Soit $f(x)=\\dfrac{ {{k}} }{ {{a}}x{{b;+}} }$. Pour dériver $f$, le plus simple est d'écrire :\n\n```choix\n- $f={{k}}\\times\\dfrac{1}{v}$ avec $v(x)={{a}}x{{b;+}}$\n- $f(x)=\\dfrac{ {{k}} }{ {{a}} }\\times\\dfrac{1}{x}$\n- $f(x)={{k}}\\times({{a}}x{{b;+}})$\n- $f'(x)=\\dfrac{0}{ {{a}} }$ : la dérivée du numérateur sur celle du dénominateur\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur ${{k}}$ est un nombre, le dénominateur dépend de $x$.",
+					"$f={{k}}\\times\\dfrac{1}{v}$, et $\\left(\\dfrac1v\\right)'=-\\dfrac{v'}{v^2}$."
+				]
+			},
+			"hint": "Qu'est-ce qui dépend de $x$ : le numérateur, le dénominateur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-5",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-5",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-5",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-5",
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

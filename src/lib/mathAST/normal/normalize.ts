@@ -71,17 +71,26 @@ import {
 	floorRational,
 	ceilRational,
 	roundRational,
+	roundHalfAwayFromZero,
 	floatToRational,
 	divRational,
 	powRational,
+	addRational,
+	subRational,
+	mulRational,
 	parseRational,
 	ZERO
 } from './rational';
-import { simplifyRadical, integerNthRoot } from './radical';
+import { simplifyRadical, integerNthRoot, reduceRadicalIndex } from './radical';
 import { preprocess, expandTrigDefinitions, expandCommensurableArcs } from './rules/index.js';
 import { denormalize, denormalizeMonomial } from './denormalize';
 import { tryUnivariateGcd, dividePolynomials } from './univariate-gcd';
-import { evaluateNodeToApproximatedNumber, exactBinomial, exactFactorial } from '../eval/evaluate';
+import {
+	evaluateNodeToApproximatedNumber,
+	exactBinomial,
+	exactFactorial,
+	sureIntegerPart
+} from '../eval/evaluate';
 import { parse as parseUnit } from '../units/parser';
 import { exactConversion } from '../units/exact';
 import { isMultipliedTemperature } from '../units/conversion';
@@ -97,7 +106,7 @@ import {
 	superscript
 } from '../factory';
 import { isDelimiter, isEulerConstant, isNumber, isOpposite, isSuperscript } from '../guards';
-import { findFirst } from '../transforms';
+import { findFirst, mapNode } from '../transforms';
 import { isNonPositiveConstant } from '../common/numeric';
 import { expandEulerPowers } from './rules/euler-power';
 import { applyEulerIdentities } from './rules/euler-identities';
@@ -164,6 +173,14 @@ export interface NormalizeContext {
 	 * comportement est celui d'avant les hypothèses.
 	 */
 	readonly assumptions?: AssumptionOracle;
+	/**
+	 * Puissance opaque (exposant non rationnel) bâtie sur sa base et son exposant
+	 * mis sous forme normale, pour que `x^{i/2}` rencontre `x^{\frac12 i}` et
+	 * `x^{y+1}` rencontre `x^{1+y}` (écart L137). Posé par `equivalenceForm` seul :
+	 * sur le chemin de l'affichage, le nœud opaque est rendu tel quel par
+	 * `denormalize`, et l'écriture de l'élève (`x^{1.5}`, `\ln(0.1)`) doit rester.
+	 */
+	readonly canonicalOpaquePowers?: boolean;
 }
 
 /**
@@ -455,6 +472,91 @@ function applyTrigPiShift(
 
 	recordNormalizationStep(ctx, 'trig-pi-shift', originalNode, finalResult, 'summarized');
 	return finalResult;
+}
+
+/**
+ * Une fonction trigonométrique d'une réciproque, en un rationnel `t` :
+ *
+ * | f \ g | arcsin t      | arccos t      | arctan t      |
+ * |-------|---------------|---------------|---------------|
+ * | sin   | t             | √(1 − t²)     | t / √(1 + t²) |
+ * | cos   | √(1 − t²)     | t             | 1 / √(1 + t²) |
+ * | tan   | t / √(1 − t²) | √(1 − t²) / t | t             |
+ *
+ * L'argument peut être l'OPPOSÉ de la réciproque (sin et tan impaires, cos
+ * paire) ; un décalage de 2π (π pour tan) est retiré avant par
+ * `applyTrigPiShift`, qui renormalise la fonction du reste. `sin(−2π − arccos(−1/5))`
+ * vaut ainsi `−2√6/5` (chantier registre-reference, C10b-2 : ordonnée d'un
+ * extremum réduite).
+ *
+ * `null` — rien ne change — hors du domaine (`arccos 2`), là où tan n'est pas
+ * définie (`tan(arccos 0)`, `tan(arcsin 1)`), ou quand `t` n'est pas un
+ * rationnel exact.
+ */
+function reduceTrigOfInverseTrig(
+	argForm: NormalForm,
+	name: string,
+	ctx: NormalizeContext | undefined
+): NormalForm | null {
+	if (argForm.numerator.length !== 1 || !isOnePolynomial(argForm.denominator)) return null;
+	const term = argForm.numerator[0];
+	const sign = getPureRationalCoeff(term.coefficient);
+	if (sign === null || sign.d !== 1n || (sign.n !== 1n && sign.n !== -1n)) return null;
+	if (term.monomial.length !== 1 || !isOneRational(term.monomial[0].exponent)) return null;
+	const inner = term.monomial[0].base;
+	if (inner.type !== 'function' || inner.args.length !== 1) return null;
+	if (inner.power !== undefined || inner.base !== undefined) return null;
+	const inverse = inner.name;
+	if (inverse !== 'arcsin' && inverse !== 'arccos' && inverse !== 'arctan') return null;
+
+	const t = constantRationalOfForm(normalizeNode(inner.args[0], ctx));
+	if (t === null) return null;
+
+	const tSquared = mulRational(t, t);
+	const radicand = inverse === 'arctan' ? addRational(ONE, tSquared) : subRational(ONE, tSquared);
+	if (radicand.n < 0n) return null;
+
+	const tForm = rationalNormalForm(t);
+	const rootForm = (): NormalForm =>
+		normalizeNode(func('sqrt', [rationalToExponentNode(radicand)]), ctx);
+
+	let value: NormalForm | null;
+	const key = `${name}:${inverse}`;
+	switch (key) {
+		case 'sin:arcsin':
+		case 'cos:arccos':
+		case 'tan:arctan':
+			value = tForm;
+			break;
+		case 'cos:arcsin':
+		case 'sin:arccos':
+			value = rootForm();
+			break;
+		case 'tan:arcsin':
+			value = radicand.n === 0n ? null : divNormalForms(tForm, rootForm());
+			break;
+		case 'tan:arccos':
+			value = t.n === 0n ? null : divNormalForms(rootForm(), tForm);
+			break;
+		case 'sin:arctan':
+			value = divNormalForms(tForm, rootForm());
+			break;
+		case 'cos:arctan':
+			value = divNormalForms(ONE_NORMAL_FORM, rootForm());
+			break;
+		default:
+			value = null;
+	}
+	if (value === null) return null;
+
+	const negate = sign.n === -1n && (name === 'sin' || name === 'tan');
+	return negate ? negNormalForm(value) : value;
+}
+
+/** La forme normale d'un rationnel (0 compris). */
+function rationalNormalForm(r: Rational): NormalForm {
+	if (r.n === 0n) return ZERO_NORMAL_FORM;
+	return normalFormFromPolynomial(polynomialFromTerm(termFromRational(r)));
 }
 
 // =============================================================================
@@ -1605,6 +1707,8 @@ function getRationalExponent(node: MathNode): Rational | null {
 				return null;
 			}
 		}
+		const whole = exactIntegerOf(node.value);
+		if (whole !== null) return fromInteger(whole);
 		const val = parseFloat(node.value);
 		if (Number.isInteger(val)) {
 			return fromInteger(val);
@@ -1613,24 +1717,32 @@ function getRationalExponent(node: MathNode): Rational | null {
 
 	// Handle opposite nodes (e.g., -1, -2)
 	if (node.type === 'opposite' && node.operand.type === 'number') {
+		const whole = exactIntegerOf(node.operand.value);
+		if (whole !== null) return fromInteger(-whole);
 		const val = parseFloat(node.operand.value);
 		if (Number.isInteger(val)) {
 			return fromInteger(-val);
 		}
 	}
 
-	// Handle fraction nodes (e.g., 1/2, 2/3)
+	// Handle fraction nodes (e.g., 1/2, 2/3) — en entiers EXACTS : `1/10^{30}` lu par
+	// `parseInt` donnait 1/1000000000000000019884624838656 (PR 2 de `ecarts-mathast-refus-valeurs`)
 	if (node.type === 'division') {
 		if (node.numerator.type === 'number' && node.denominator.type === 'number') {
-			const num = parseInt(node.numerator.value, 10);
-			const den = parseInt(node.denominator.value, 10);
-			if (Number.isInteger(num) && Number.isInteger(den) && den !== 0) {
-				return rational(BigInt(num), BigInt(den));
+			const num = exactIntegerOf(node.numerator.value);
+			const den = exactIntegerOf(node.denominator.value);
+			if (num !== null && den !== null && den !== 0n) {
+				return rational(num, den);
 			}
 		}
 	}
 
 	return null;
+}
+
+/** L'entier exact d'une écriture en chiffres seuls (`"42"`, `"-3"`), ou `null`. */
+function exactIntegerOf(value: string): bigint | null {
+	return /^-?\d+$/.test(value) ? BigInt(value) : null;
 }
 
 // =============================================================================
@@ -2171,7 +2283,7 @@ export function normalize(node: MathNode, ctx?: NormalizeContext): NormalForm {
 	// `powPolynomial` et leurs voisins sont appelés depuis une centaine
 	// d'endroits qui n'en ont pas. Le signal d'interruption leur est donc rendu
 	// lisible par le canal ambiant prévu pour ça dans `common/abort.ts`, comme
-	// le fait déjà `rewriting-engine` pour l'appariement de motifs.
+	// le lit déjà l'appariement de motifs (`combinations()` de `pattern/match.ts`).
 	//
 	// Sans ça, `timeoutMs` ne bornait rien sur le chemin le plus coûteux :
 	// mesuré, `(x+y+z+w+a+b+c+d)^8` tuait le processus avec un budget de 500 ms
@@ -2296,9 +2408,24 @@ export function equivalenceForm(node: MathNode, ctx?: NormalizeContext): NormalF
 	// Formule d'Euler : `exp(a + iθ)` (θ constant) devient `exp(a)(cos θ + i sin θ)`,
 	// et `2e^{i\frac{\pi}{3}}` rencontre `1+i\sqrt{3}`. Détail dans
 	// `rules/euler-formula.ts`.
-	const withEuler = expandImaginaryExponentials(expandEulerPowers(expandLogBases(node)), {
-		normalizeArgument: (argument) => normalize(argument, arcDecompositionContext(ctx))
-	});
+	// `cbrt(u)` et `root(u, n)` — écritures de `denormalize` et du solveur —
+	// prennent d'abord la forme `ⁿ√u` des parseurs : les réécritures qui
+	// suivent (dont `rules/nth-root-power.ts`) ne connaissent qu'elle. Sans ce
+	// pas, `cbrt(x²) ≢ x^{\frac23}` (2026-12-14).
+	const isNamedRoot = (current: MathNode): boolean =>
+		current.type === 'function' && namedRootAsSqrt(current) !== null;
+	const withWrittenRoots =
+		findFirst(node, isNamedRoot) === undefined
+			? node
+			: mapNode(node, (current) =>
+					current.type === 'function' ? (namedRootAsSqrt(current) ?? current) : current
+				);
+	const withEuler = expandImaginaryExponentials(
+		expandEulerPowers(expandLogBases(withWrittenRoots)),
+		{
+			normalizeArgument: (argument) => normalize(argument, arcDecompositionContext(ctx))
+		}
+	);
 	// `2^{x}` devient `exp(x·ln 2)` : sans ça, un exposant symbolique sur une
 	// base numérique restait opaque (`2^{x+1} ≢ 2·2^{x}`). Bases rationnelles
 	// strictement positives seulement — détail dans `rules/general-power.ts`.
@@ -2331,7 +2458,9 @@ export function equivalenceForm(node: MathNode, ctx?: NormalizeContext): NormalF
 		abortChecker: ctx?.abortChecker
 	});
 	const form = canonicalizeDenominatorExponentials(
-		promoteEulerPowers(mergeNegativeBasePowers(normalize(withArcs, ctx), ctx)),
+		promoteEulerPowers(
+			mergeNegativeBasePowers(normalize(withArcs, { ...ctx, canonicalOpaquePowers: true }), ctx)
+		),
 		ctx
 	);
 	return reducePythagorasInNormalForm(form, ctx);
@@ -2761,7 +2890,8 @@ export function equivalenceForms(
 		return [equivalenceForm(a, ctx), equivalenceForm(b, ctx)];
 	} catch (error) {
 		if (error instanceof PythagoreanReductionError) {
-			return [normalize(a, ctx), normalize(b, ctx)];
+			const comparisonCtx: NormalizeContext = { ...ctx, canonicalOpaquePowers: true };
+			return [normalize(a, comparisonCtx), normalize(b, comparisonCtx)];
 		}
 		throw error;
 	}
@@ -3073,8 +3203,15 @@ function normalizeNode(node: MathNode, ctx?: NormalizeContext): NormalForm {
 				return normalizeSymbolicPower(node.base, ratExp, ctx);
 			}
 
-			// General case: treat as opaque term
-			return normalizeOpaqueNode(node);
+			// Cas général : terme opaque. Pour la comparaison seule
+			// (`canonicalOpaquePowers`), bâti sur la base et l'exposant mis sous forme
+			// normale, comme les arguments d'une fonction (`canonicalizeFunctionNode`) :
+			// sur l'arbre brut, `x^{i/2}` ≢ `x^{\frac12 i}` (son tidy) et `x^{y+1}` ≢
+			// `x^{1+y}` (écart L137).
+			if (!ctx?.canonicalOpaquePowers) return normalizeOpaqueNode(node);
+			return normalizeOpaqueNode(
+				superscript(denormalize(baseForm), denormalize(normalizeNode(node.superscript, ctx)))
+			);
 		}
 
 		case 'function': {
@@ -3415,6 +3552,8 @@ function isIntegerValue(form: NormalForm, value: bigint): boolean {
 
 	const coeff = term.coefficient.terms[0];
 	if (coeff.radicals.length !== 0) return false;
+	// `i` n'est pas 1 : `exp(i)` lu comme `exp(1)` répondait e, `ln(i)` 0 (V213)
+	if (coeff.hasImaginaryUnit) return false;
 
 	return coeff.rational.n === value && coeff.rational.d === 1n;
 }
@@ -4225,19 +4364,15 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 	// `true` à `ⁿ√x² ≡ x`, `¹√x² ≡ x` et `⁰√x² ≡ x` : trois faux positifs, donc
 	// trois réponses fausses comptées justes. On rend le nœud opaque : on ne
 	// sait pas, on ne conclut pas.
+	// L'indice se lit en ENTIER EXACT : par son flottant, 10³⁰ devenait
+	// 1000000000000000019884624838656 (`e^{10^{-30}}`, PR 2 de `ecarts-mathast-refus-valeurs`)
+	let rootIndex = 2n;
 	if (node.base !== undefined) {
 		const indexValue = getRationalExponent(node.base);
 		if (indexValue === null || indexValue.d !== 1n || indexValue.n < 2n) {
 			return normalizeOpaqueNode(node);
 		}
-	}
-
-	let rootIndex = 2n;
-	if (node.base && node.base.type === 'number') {
-		const indexVal = parseFloat(node.base.value);
-		if (Number.isInteger(indexVal) && indexVal >= 2) {
-			rootIndex = BigInt(Math.floor(indexVal));
-		}
+		rootIndex = indexValue.n;
 	}
 
 	// A0. Indice IMPAIR d'un entier négatif : ⁿ√(−m) = −ⁿ√m. La racine impaire
@@ -4328,10 +4463,10 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 	const arg = canonicalNode.args[0];
 
 	// B1. √[n]{m} for positive integer m — use AlgebraicCoefficient (existing logic)
-	if (arg.type === 'number') {
-		const val = parseFloat(arg.value);
-		if (Number.isInteger(val) && val >= 0) {
-			const n = BigInt(Math.floor(val));
+	if (arg.type === 'number' && /^\d+$/.test(arg.value)) {
+		{
+			// Le radicande entier, exact (son flottant arrondit au-delà de 2⁵³)
+			const n = BigInt(arg.value);
 
 			// √0 = 0
 			if (n === 0n) {
@@ -4349,12 +4484,10 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 				return result;
 			}
 
-			// Not a perfect power: coefficient × √[k]{radicand}
+			// Not a perfect power: coefficient × √[k]{radicand}, indice réduit
+			// à son minimum (`∜4 = √2`, `⁶√8 = √2` : écart V137)
 			const coeffTerm = algebraicFromRational(fromInteger(simplified.coefficient));
-			const radicalCoeff = algebraicFromRadical({
-				radicand: simplified.radicand,
-				index: rootIndex
-			});
+			const radicalCoeff = algebraicFromRadical(reduceRadicalIndex(simplified.radicand, rootIndex));
 			const combined = mulAlgebraic(coeffTerm, radicalCoeff);
 
 			const term: NormalTerm = {
@@ -4392,6 +4525,11 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 	// `√(−8)`. Un radical d'indice supérieur dont le radicande n'est ni un entier
 	// positif, ni une variable, ni un symbole, reste donc opaque.
 	if (rootIndex !== 2n) {
+		const rationalized = rationalizeNthRootOfFraction(arg, rootIndex, ctx);
+		if (rationalized !== null) {
+			recordNormalizationStep(ctx, 'radical-simplify', node, rationalized, 'summarized');
+			return rationalized;
+		}
 		return normalizeOpaqueNode(node);
 	}
 
@@ -4789,6 +4927,13 @@ function normalizeFunction(
 			}
 		}
 
+		// sin(arccos t) = √(1 − t²), cos(arctan t) = 1/√(1 + t²)… pour t rationnel
+		const inverseResult = reduceTrigOfInverseTrig(argForm, name, ctx);
+		if (inverseResult !== null) {
+			recordNormalizationStep(ctx, 'trig-known-value', node, inverseResult, 'summarized');
+			return inverseResult;
+		}
+
 		// Apply π-shift reduction: sin(x+π) = -sin(x), cos(x+π/2) = -sin(x), etc.
 		const piShiftResult = applyTrigPiShift(argForm, name, node, ctx);
 		if (piShiftResult !== null) return piShiftResult;
@@ -5176,7 +5321,22 @@ function normalizeFunction(
 			return result;
 		}
 
-		// Fall back to numeric evaluation (handles radicals, opaque functions like sin(1), etc.)
+		// Une valeur garantie (radicaux, π, fonctions comme sin(1)) : l'encadrement tranche la
+		// partie entière, jamais le flottant (V173 : `floor(e^40)`, `floor(1 − π·10^{-20})`) ;
+		// à cheval sur un entier, la fonction reste écrite (la valeur approchée la refuse)
+		try {
+			const sure = sureIntegerPart(name, denormalize(argForm));
+			if (sure === 'undecided') return normalizeOpaqueNode(canonicalNode);
+			if (sure !== null) {
+				const result = normalFormFromRational(fromInteger(sure));
+				recordNormalizationStep(ctx, 'rounding-function', node, result, 'summarized');
+				return result;
+			}
+		} catch {
+			// Arbre que l'évaluation ne lit pas : le chemin d'avant
+		}
+
+		// Fall back to numeric evaluation (fonctions que l'encadrement ne connaît pas)
 		try {
 			const argNode = denormalize(argForm);
 			const numericArg = evaluateNodeToApproximatedNumber(argNode);
@@ -5190,7 +5350,7 @@ function normalizeFunction(
 						resultValue = Math.ceil(numericArg);
 						break;
 					case 'round':
-						resultValue = Math.round(numericArg);
+						resultValue = roundHalfAwayFromZero(numericArg);
 						break;
 				}
 				const result = normalFormFromRational(fromInteger(BigInt(resultValue)));
@@ -5402,6 +5562,16 @@ function normalizeSymbolicPower(
 		return exponent.n < 0n ? divNormalForms(ONE_NORMAL_FORM, positive) : positive;
 	}
 
+	// Exposant p/q, q ≥ 3, base rationnelle STRICTEMENT positive : la même
+	// réduction que le demi-entier, `b^{p/q} = b^k · ᵠ√(b^r)` (k, r : quotient et
+	// reste de |p| par q). `∛2⁴ = 2∛2`, `∛2² = ∛4` (comme `∛2 · ∛2`),
+	// `(1/5)^{5/4} = (1/5)·∜(1/5)`. Sans ce pas, la valeur restait une puissance
+	// opaque `2^{4/3}`, que rien ne réunissait à `∛2` (chantier
+	// registre-reference, C10b-2 : ordonnée d'un extremum réduite). Base nulle,
+	// négative ou non numérique : rien ne change.
+	const splitRoot = splitRationalBaseRoot(baseForm, exponent, ctx);
+	if (splitRoot !== null) return splitRoot;
+
 	// Complex base with rational exponent - treat as opaque
 	//
 	// ⚠️ L'exposant s'écrit en VRAI nœud (fraction, `opposite` si négatif),
@@ -5413,6 +5583,83 @@ function normalizeSymbolicPower(
 	const powerNode: MathNode = superscript(base, rationalToExponentNode(exponent));
 
 	return normalizeOpaqueNode(powerNode);
+}
+
+/**
+ * `ⁿ√(u/v) = ⁿ√(u·vⁿ⁻¹)/v` pour une fraction numérique positive non entière
+ * et n ≥ 3 : la convention de la racine carrée (`√(1/5) = √5/5`, branche B4 de
+ * `normalizeSqrt`) étendue aux indices supérieurs, `∜(1/5) = ∜125/5`. Le
+ * radical devient un coefficient algébrique, que l'addition sait réunir :
+ * `∜(1/5) − (1/5)∜(1/5) = (4/5)∜(1/5)`. `null` hors de ce cas ou au-delà de
+ * `MAX_RATIONALIZED_RADICAND`.
+ */
+function rationalizeNthRootOfFraction(
+	arg: MathNode,
+	rootIndex: bigint,
+	ctx: NormalizeContext | undefined
+): NormalForm | null {
+	if (rootIndex > MAX_SPLIT_ROOT_INDEX) return null;
+	const value = constantRationalOfForm(normalizeNode(arg, ctx));
+	if (value === null || value.n <= 0n || value.d === 1n) return null;
+	const radicand = value.n * value.d ** (rootIndex - 1n);
+	if (radicand > MAX_RATIONALIZED_RADICAND) return null;
+	const root = func('sqrt', [number(radicand.toString())], { base: number(rootIndex.toString()) });
+	const inverse = normalFormFromPolynomial(
+		polynomialFromTerm(termFromRational(rational(1n, value.d)))
+	);
+	return mulNormalForms(inverse, normalizeNode(root, ctx));
+}
+
+/** Plafonds de `splitRationalBaseRoot`, alignés sur `rules/fractional-power.ts`. */
+const MAX_SPLIT_ROOT_INDEX = 12n;
+const MAX_SPLIT_ROOT_POWER = 48n;
+
+/**
+ * La valeur rationnelle d'une forme normale constante (0 compris), sans
+ * radical ni unité imaginaire, sinon `null`.
+ */
+function constantRationalOfForm(form: NormalForm): Rational | null {
+	if (form.numerator.length === 0 && isOnePolynomial(form.denominator)) return ZERO;
+	const value = extractPureRational(form);
+	if (value === null) return null;
+	if (form.numerator[0].coefficient.terms[0].hasImaginaryUnit === true) return null;
+	return value;
+}
+
+/**
+ * `b^{p/q} = b^k · ᵠ√(b^r)` pour une base rationnelle `b > 0` et `q ≥ 3`
+ * (k, r : quotient et reste de |p| par q), son inverse si p < 0. La racine
+ * passe par `normalizeSqrt`, qui sait extraire les puissances parfaites et
+ * rationaliser une fraction. `null` hors de ce cas ou au-delà des plafonds.
+ */
+function splitRationalBaseRoot(
+	baseForm: NormalForm,
+	exponent: Rational,
+	ctx: NormalizeContext | undefined
+): NormalForm | null {
+	const absN = exponent.n < 0n ? -exponent.n : exponent.n;
+	const g = gcdBigInt(absN, exponent.d);
+	const p = absN / g;
+	const q = exponent.d / g;
+	if (q < 3n || q > MAX_SPLIT_ROOT_INDEX || p > MAX_SPLIT_ROOT_POWER) return null;
+
+	const base = constantRationalOfForm(baseForm);
+	if (base === null || base.n <= 0n) return null;
+
+	const k = p / q;
+	const r = p % q;
+	let positive = k === 0n ? ONE_NORMAL_FORM : powNormalForm(baseForm, Number(k));
+	if (r !== 0n) {
+		const radicand = powRational(base, Number(r));
+		if (radicand.n > MAX_RATIONALIZED_RADICAND || radicand.d > MAX_RATIONALIZED_RADICAND) {
+			return null;
+		}
+		const root = func('sqrt', [rationalToExponentNode(radicand)], {
+			base: number(q.toString())
+		});
+		positive = mulNormalForms(positive, normalizeNode(root, ctx));
+	}
+	return exponent.n < 0n ? divNormalForms(ONE_NORMAL_FORM, positive) : positive;
 }
 
 /**

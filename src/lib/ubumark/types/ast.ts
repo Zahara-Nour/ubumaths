@@ -14,6 +14,7 @@
  */
 
 import type { CalloutKind, DetailKind } from '../utils/detail-kinds';
+import type { ActivityKind } from '../utils/activity-kinds';
 import type { NamedColor } from '#lib/theme/named-colors.ts';
 
 // ============================================================================
@@ -204,12 +205,14 @@ export type InternalLinkReferenceType =
 	| 'document'
 	| 'exercise'
 	| 'assessment'
+	| 'series'
 	| 'question'
 	| 'worksheet'
 	| 'worksheet_exercise'
 	| 'python_exercise'
 	| 'python_notebook'
-	| 'construction';
+	| 'construction'
+	| 'blockly_exercise';
 
 /**
  * Internal link node - references internal resources
@@ -246,6 +249,20 @@ export interface InternalLinkNode extends BaseNode {
 }
 
 /**
+ * Pastille de point du programme : `[[point:<uuid>|<intitulé>]]`
+ *
+ * Écrite par le prof dans une séance du cahier de texte pour dire qu'un point
+ * du programme y a été travaillé. Ce n'est PAS un lien : elle ne s'affiche que
+ * dans l'éditeur du prof ; partout ailleurs (élève, lien public, aperçus) elle
+ * ne rend rien. `label` n'est qu'un repère : l'identifiant fait foi.
+ */
+export interface CurriculumPointNode extends BaseNode {
+	type: 'curriculum-point';
+	uuid: string;
+	label: string;
+}
+
+/**
  * Union of inline nodes (can appear within paragraphs, headings, etc.)
  */
 export type InlineNode =
@@ -257,7 +274,8 @@ export type InlineNode =
 	| HashtagNode
 	| MentionNode
 	| HintReferenceNode
-	| InternalLinkNode;
+	| InternalLinkNode
+	| CurriculumPointNode;
 
 // ============================================================================
 // BLOCK NODES
@@ -537,6 +555,8 @@ export interface BlockquoteNode extends BaseNode {
 	children: BlockNode[]; // Can contain paragraphs, lists, nested blockquotes
 	/** Encadré typé `> [!méthode]` (ADR 0017) ; absent pour une citation ordinaire */
 	callout?: CalloutKind;
+	/** Encadré d'activité du cahier `> [!cours]` (option `activityCallouts`) */
+	activity?: ActivityKind;
 }
 
 /**

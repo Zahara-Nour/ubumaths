@@ -1,0 +1,47 @@
+{
+	"id": "cc02f2a9-f06c-4ccf-b124-7af9b7ce1c85",
+	"rangement": {
+		"noeud": "Ensembles > Opérations sur les ensembles",
+		"point": "2-203"
+	},
+	"title": "Cours : les symboles ∈, ⊂, ∅, ∩ et ∪",
+	"description": "Carte de cours : appartenance, inclusion, ensemble vide, intersection, réunion",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que signifient les symboles $\\in$, $\\subset$, $\\varnothing$, $\\cap$ et $\\cup$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$x\\in A$ : $x$ est un **élément** de $A$ ($x$ appartient à $A$). Sinon, $x\\notin A$.",
+					"$B\\subset A$ : $B$ est un **sous-ensemble** de $A$ ($B$ est inclus dans $A$) : tout élément de $B$ est un élément de $A$.",
+					"$\\varnothing$ : l'**ensemble vide**, qui n'a aucun élément.",
+					"$A\\cap B$ (« $A$ inter $B$ ») : les éléments qui sont dans $A$ **et** dans $B$.\n\n$A\\cup B$ (« $A$ union $B$ ») : les éléments qui sont dans $A$ **ou** dans $B$, y compris ceux qui sont dans les deux."
+				]
+			},
+			"hint": "Deux symboles comparent un objet et un ensemble, ou deux ensembles ; deux autres fabriquent un ensemble à partir de deux."
+		},
+		{
+			"statement": "Comment se lisent $x\\in A$, $B\\subset A$, $A\\cap B$ et $A\\cup B$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$x\\in A$ : $x$ est un **élément** de $A$ ($x$ appartient à $A$). Sinon, $x\\notin A$.",
+					"$B\\subset A$ : $B$ est un **sous-ensemble** de $A$ ($B$ est inclus dans $A$) : tout élément de $B$ est un élément de $A$.",
+					"$\\varnothing$ : l'**ensemble vide**, qui n'a aucun élément.",
+					"$A\\cap B$ (« $A$ inter $B$ ») : les éléments qui sont dans $A$ **et** dans $B$.\n\n$A\\cup B$ (« $A$ union $B$ ») : les éléments qui sont dans $A$ **ou** dans $B$, y compris ceux qui sont dans les deux."
+				]
+			},
+			"hint": "L'un parle d'un élément, l'autre d'une partie ; « et », « ou »."
+		}
+	],
+	"testSpecs": []
+}

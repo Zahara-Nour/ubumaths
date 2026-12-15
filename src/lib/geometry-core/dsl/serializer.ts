@@ -7,6 +7,7 @@
 
 import type { Figure } from '../graph/figure';
 import type { GeoElement } from '../types/elements';
+import { isRotatedPoint } from '../types/elements';
 import type { GeoValue, ScalarParam } from '../types/geo-value';
 import { isScalarRef, isInfinityParam } from '../types/geo-value';
 import { geoToNumber } from '../compute/to-number';
@@ -418,8 +419,22 @@ function serializeElement(
 		case 'line':
 			return `${n.startsWith('_') ? '' : n + ' = '}droite(${name(idToName, el.point1Id)}, ${name(idToName, el.point2Id)})`;
 
-		case 'ray':
-			return `${n.startsWith('_') ? '' : n + ' = '}demidroite(${name(idToName, el.originId)}, ${name(idToName, el.throughId)})`;
+		case 'ray': {
+			const prefix = n.startsWith('_') ? '' : n + ' = ';
+			// Forme `demidroite(O, A, angle=θ)` : passe par l'image cachée de A
+			// par la rotation de centre O (point d'appui que le builtin crée).
+			const through = figure.getElementById(el.throughId);
+			if (
+				through &&
+				isRotatedPoint(through) &&
+				through.visible === false &&
+				through.centerId === el.originId
+			) {
+				const angleDeg = fmtScalarParamDeg(through.angle, idToName);
+				return `${prefix}demidroite(${name(idToName, el.originId)}, ${name(idToName, through.sourceId)}, angle=${angleDeg})`;
+			}
+			return `${prefix}demidroite(${name(idToName, el.originId)}, ${name(idToName, el.throughId)})`;
+		}
 
 		case 'vectorByPoints':
 			return `${n.startsWith('_') ? '' : n + ' = '}vecteur(${name(idToName, el.startId)}, ${name(idToName, el.endId)})`;

@@ -15,7 +15,7 @@
 
 import type { MathNode } from '../types';
 import type { RenderedStep } from '../common/step-renderer-base';
-import { generatePedagogicalSimplifySteps } from './pipeline';
+import { rewrite } from './pipeline';
 import { PedagogicalSimplifyRenderer } from './renderer';
 import { keepingDomain } from './keep-domain';
 import { engineUnderCondition, type UnderCondition } from './under-condition';
@@ -131,8 +131,8 @@ export function factorAnswer(parsed: MathNode | null, written: string): FactorAn
 		}
 		const node = unwrapGrouping(parsed);
 
-		const full = generatePedagogicalSimplifySteps(node, {
-			intent: 'factoriser',
+		const full = rewrite(node, {
+			toward: 'factored',
 			schoolLevel: 'lycee',
 			verbosity: 'detailed'
 		});

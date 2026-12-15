@@ -5,7 +5,7 @@
   lit l'identifiant à transmettre. Vouvoiement : la page s'adresse au parent.
 -->
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance } from '#lib/utils/enhance.ts';
 	import { stayOnPage } from '#lib/utils/enhance-stay-on-page.ts';
 	import { resolve } from '$app/paths';
 	import type { ActionData, PageData } from './$types';

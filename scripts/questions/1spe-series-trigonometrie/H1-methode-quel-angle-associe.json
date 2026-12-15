@@ -1,0 +1,233 @@
+{
+	"id": "14e2512c-10be-449d-a312-df201a670de6",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > angles associés",
+		"point": "1SPE-307"
+	},
+	"title": "Méthode : quel réel remarquable, quelle symétrie ?",
+	"description": "Choix de la démarche : pour cos(5π/6), sin(7π/6), cos(−π/3), sin(2π/3), le réel remarquable et la symétrie du cercle à utiliser.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $\\cos\\left(\\dfrac{5\\pi}{6}\\right)$ en lisant le cercle trigonométrique, on utilise :\n\n```choix\n- le symétrique du point associé à $\\dfrac{\\pi}{6}$ par rapport à l'axe des ordonnées\n- le symétrique du point associé à $\\dfrac{\\pi}{6}$ par rapport à l'axe des abscisses\n- le symétrique du point associé à $\\dfrac{\\pi}{6}$ par rapport à $O$\n- le symétrique du point associé à $\\dfrac{\\pi}{3}$ par rapport à l'axe des ordonnées\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{5\\pi}{6}=\\pi-\\dfrac{\\pi}{6}$ : le point associé à $\\dfrac{5\\pi}{6}$ est le symétrique du point associé à $\\dfrac{\\pi}{6}$ par rapport à l'axe des ordonnées.",
+					"On lit alors la valeur sur ce point remarquable, avec le signe du quart de cercle où il se trouve."
+				]
+			},
+			"hint": "Écris $\\dfrac{5\\pi}{6}$ à l'aide d'un réel remarquable de $\\left]0\\,;\\dfrac{\\pi}{2}\\right[$."
+		},
+		{
+			"statement": "Pour calculer $\\sin\\left(\\dfrac{7\\pi}{6}\\right)$ en lisant le cercle trigonométrique, on utilise :\n\n```choix\n- le symétrique du point associé à $\\dfrac{\\pi}{6}$ par rapport à $O$\n- le symétrique du point associé à $\\dfrac{\\pi}{6}$ par rapport à l'axe des abscisses\n- le symétrique du point associé à $\\dfrac{\\pi}{6}$ par rapport à l'axe des ordonnées\n- le symétrique du point associé à $\\dfrac{\\pi}{3}$ par rapport à $O$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{7\\pi}{6}=\\pi+\\dfrac{\\pi}{6}$ : le point associé à $\\dfrac{7\\pi}{6}$ est le symétrique du point associé à $\\dfrac{\\pi}{6}$ par rapport à $O$.",
+					"On lit alors la valeur sur ce point remarquable, avec le signe du quart de cercle où il se trouve."
+				]
+			},
+			"hint": "Écris $\\dfrac{7\\pi}{6}$ à l'aide d'un réel remarquable de $\\left]0\\,;\\dfrac{\\pi}{2}\\right[$."
+		},
+		{
+			"statement": "Pour calculer $\\cos\\left(-\\dfrac{\\pi}{3}\\right)$ en lisant le cercle trigonométrique, on utilise :\n\n```choix\n- le symétrique du point associé à $\\dfrac{\\pi}{3}$ par rapport à l'axe des abscisses\n- le symétrique du point associé à $\\dfrac{\\pi}{3}$ par rapport à l'axe des ordonnées\n- le symétrique du point associé à $\\dfrac{\\pi}{3}$ par rapport à $O$\n- le symétrique du point associé à $\\dfrac{\\pi}{6}$ par rapport à l'axe des abscisses\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-\\dfrac{\\pi}{3}=-\\dfrac{\\pi}{3}$ : le point associé à $-\\dfrac{\\pi}{3}$ est le symétrique du point associé à $\\dfrac{\\pi}{3}$ par rapport à l'axe des abscisses.",
+					"On lit alors la valeur sur ce point remarquable, avec le signe du quart de cercle où il se trouve."
+				]
+			},
+			"hint": "Écris $-\\dfrac{\\pi}{3}$ à l'aide d'un réel remarquable de $\\left]0\\,;\\dfrac{\\pi}{2}\\right[$."
+		},
+		{
+			"statement": "Pour calculer $\\sin\\left(\\dfrac{2\\pi}{3}\\right)$ en lisant le cercle trigonométrique, on utilise :\n\n```choix\n- le symétrique du point associé à $\\dfrac{\\pi}{3}$ par rapport à l'axe des ordonnées\n- le symétrique du point associé à $\\dfrac{\\pi}{3}$ par rapport à l'axe des abscisses\n- le symétrique du point associé à $\\dfrac{\\pi}{3}$ par rapport à $O$\n- le symétrique du point associé à $\\dfrac{\\pi}{6}$ par rapport à l'axe des ordonnées\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{2\\pi}{3}=\\pi-\\dfrac{\\pi}{3}$ : le point associé à $\\dfrac{2\\pi}{3}$ est le symétrique du point associé à $\\dfrac{\\pi}{3}$ par rapport à l'axe des ordonnées.",
+					"On lit alors la valeur sur ce point remarquable, avec le signe du quart de cercle où il se trouve."
+				]
+			},
+			"hint": "Écris $\\dfrac{2\\pi}{3}$ à l'aide d'un réel remarquable de $\\left]0\\,;\\dfrac{\\pi}{2}\\right[$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

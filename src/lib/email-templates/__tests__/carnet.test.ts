@@ -14,6 +14,7 @@
 import { describe, it, expect } from 'vitest';
 import {
 	carnetExceptionPhrase,
+	carnetFirstnames,
 	carnetQuarterlyPhrases,
 	getCarnetConfirmationEmailHtml,
 	getCarnetExceptionEmailHtml,
@@ -98,8 +99,8 @@ describe("courriel d'exception (E1, E5, Q38)", () => {
 	};
 
 	it('une phrase par motif, le lien du carnet et « ne plus recevoir »', () => {
-		const text = getCarnetExceptionEmailText({ ...data, reasons: [...data.reasons] });
-		expect(getCarnetExceptionSubject({ ...data, reasons: [...data.reasons] })).toContain('Léa');
+		const text = getCarnetExceptionEmailText([{ ...data, reasons: [...data.reasons] }]);
+		expect(getCarnetExceptionSubject([{ ...data, reasons: [...data.reasons] }])).toContain('Léa');
 		expect(text).toContain("Léa n'a pas fait une évaluation avant son échéance.");
 		expect(text).toContain('depuis plus de 7 jours.');
 		expect(text).toContain('ces 15 derniers jours de classe.');
@@ -109,18 +110,20 @@ describe("courriel d'exception (E1, E5, Q38)", () => {
 	});
 
 	it('un seul motif : une seule phrase, ni note ni titre d’évaluation', () => {
-		const text = getCarnetExceptionEmailText({ ...data, reasons: ['inactivity'] });
+		const text = getCarnetExceptionEmailText([{ ...data, reasons: ['inactivity'] }]);
 		expect(text.match(/^- /gm)).toHaveLength(1);
 		expect(text).not.toContain('évaluation');
 		expect(text).not.toContain('révisions');
 	});
 
 	it('HTML échappé', () => {
-		const html = getCarnetExceptionEmailHtml({
-			...data,
-			reasons: ['inactivity'],
-			studentFirstname: '<b>Léa</b>'
-		});
+		const html = getCarnetExceptionEmailHtml([
+			{
+				...data,
+				reasons: ['inactivity'],
+				studentFirstname: '<b>Léa</b>'
+			}
+		]);
 		expect(html).not.toContain('<b>Léa</b>');
 		expect(html).toContain('&lt;b&gt;Léa&lt;/b&gt;');
 	});
@@ -128,11 +131,13 @@ describe("courriel d'exception (E1, E5, Q38)", () => {
 	it('prénom manquant : « Votre enfant » en début de phrase ; objet sans retour à la ligne', () => {
 		const sans = { ...data, studentFirstname: 'votre enfant' };
 		expect(carnetExceptionPhrase('inactivity', sans)).toMatch(/^Votre enfant /);
-		const objet = getCarnetExceptionSubject({
-			...data,
-			reasons: ['inactivity'],
-			studentFirstname: 'Léa\r\nBcc: x@example.test'
-		});
+		const objet = getCarnetExceptionSubject([
+			{
+				...data,
+				reasons: ['inactivity'],
+				studentFirstname: 'Léa\r\nBcc: x@example.test'
+			}
+		]);
 		expect(objet).not.toMatch(/[\r\n]/);
 	});
 
@@ -153,14 +158,86 @@ describe('message trimestriel (E4, Q34)', () => {
 		expect(carnetQuarterlyPhrases({ ...base, regular: false, reviewsUpToDate: true })).toEqual([
 			'Ses révisions sont à jour.'
 		]);
-		const text = getCarnetQuarterlyEmailText({ ...base, regular: true, reviewsUpToDate: true });
+		const text = getCarnetQuarterlyEmailText([{ ...base, regular: true, reviewsUpToDate: true }]);
 		const sansLiens = text.replace(/https:\S+/g, '');
 		expect(sansLiens).not.toMatch(/\d/);
-		expect(getCarnetQuarterlySubject({ ...base, regular: true, reviewsUpToDate: true })).toContain(
-			'Léa'
-		);
 		expect(
-			getCarnetQuarterlyEmailHtml({ ...base, regular: true, reviewsUpToDate: false })
+			getCarnetQuarterlySubject([{ ...base, regular: true, reviewsUpToDate: true }])
+		).toContain('Léa');
+		expect(
+			getCarnetQuarterlyEmailHtml([{ ...base, regular: true, reviewsUpToDate: false }])
 		).toContain(`/carnet/${JETON}#courriels`);
+	});
+});
+
+describe('un courriel pour plusieurs enfants de la même adresse (D38)', () => {
+	const JETON_TOM = 'b'.repeat(43);
+	const lea = {
+		studentFirstname: 'Léa',
+		token: JETON,
+		reasons: ['evaluation_missed' as const],
+		overdueDays: 7,
+		inactivityDays: 15
+	};
+	const tom = {
+		...lea,
+		studentFirstname: 'Tom',
+		token: JETON_TOM,
+		reasons: ['reviews_overdue' as const]
+	};
+
+	it('les prénoms : « Léa et Tom », « Léa, Tom et Zoé »', () => {
+		expect(carnetFirstnames(['Léa'])).toBe('Léa');
+		expect(carnetFirstnames(['Léa', 'Tom'])).toBe('Léa et Tom');
+		expect(carnetFirstnames(['Léa', 'Tom', 'Zoé'])).toBe('Léa, Tom et Zoé');
+	});
+
+	it('exception : un objet aux deux prénoms, une partie par enfant avec SON lien', () => {
+		expect(getCarnetExceptionSubject([lea, tom])).toBe(
+			"Carnet de liaison de Léa et Tom : des points d'attention"
+		);
+		const text = getCarnetExceptionEmailText([lea, tom]);
+		expect(text).toContain("Léa n'a pas fait une évaluation avant son échéance.");
+		expect(text).toContain('Des révisions de Tom attendent depuis plus de 7 jours.');
+		expect(text).toContain(`Le carnet de liaison de Léa :\nhttps://www.chiph.re/carnet/${JETON}\n`);
+		expect(text).toContain(
+			`Le carnet de liaison de Tom :\nhttps://www.chiph.re/carnet/${JETON_TOM}\n`
+		);
+		expect(text).toContain(
+			`pour Tom (le carnet reste ouvert) :\nhttps://www.chiph.re/carnet/${JETON_TOM}#courriels`
+		);
+		// La partie de Léa vient avant celle de Tom, chaque motif sous son enfant
+		expect(text.indexOf('Tom attendent')).toBeGreaterThan(
+			text.indexOf(`carnet/${JETON}#courriels`)
+		);
+	});
+
+	it('exception HTML : deux boutons, deux « ne plus recevoir », prénoms échappés', () => {
+		const html = getCarnetExceptionEmailHtml([lea, { ...tom, studentFirstname: '<b>Tom</b>' }]);
+		expect(html).toContain(`/carnet/${JETON}#courriels`);
+		expect(html).toContain(`/carnet/${JETON_TOM}#courriels`);
+		expect(html.match(/Ouvrir le carnet de /g)).toHaveLength(2);
+		expect(html).not.toContain('<b>Tom</b>');
+	});
+
+	it('trimestre : un objet aux deux prénoms, les phrases de chacun', () => {
+		const a = { studentFirstname: 'Léa', token: JETON, regular: true, reviewsUpToDate: false };
+		const b = { studentFirstname: 'Tom', token: JETON_TOM, regular: false, reviewsUpToDate: true };
+		expect(getCarnetQuarterlySubject([a, b])).toBe(
+			'Carnet de liaison de Léa et Tom : le trimestre'
+		);
+		const text = getCarnetQuarterlyEmailText([a, b]);
+		expect(text).toContain('Léa a travaillé régulièrement ce trimestre.');
+		expect(text).toContain(`carnet/${JETON_TOM}#courriels`);
+		expect(getCarnetQuarterlyEmailHtml([a, b])).toContain(`/carnet/${JETON_TOM}#courriels`);
+	});
+
+	it('un seul enfant : le courriel d’avant, mot pour mot', () => {
+		const text = getCarnetExceptionEmailText([lea]);
+		expect(getCarnetExceptionSubject([lea])).toBe(
+			"Carnet de liaison de Léa : un point d'attention"
+		);
+		expect(text).toContain('Un point mérite votre attention cette semaine :');
+		expect(text).toContain('Ce lien est personnel : ne le transférez pas.');
 	});
 });

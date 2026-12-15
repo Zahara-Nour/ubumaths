@@ -1,0 +1,140 @@
+{
+	"id": "ab9fa42c-a753-43df-a691-f8e037ad140c",
+	"title": "Calculer le pourcentage d'une quantité",
+	"description": "$$75\\%$$",
+	"grades": ["6"],
+	"level": 6,
+	"delay": 10,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:75%*a*4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"message": "Tu as pris le quart : soixante-quinze pour cent, ce sont trois quarts, il faut encore multiplier par trois.",
+							"label": "Quart"
+						},
+						{
+							"answer": "{{eval:4*a-75}}",
+							"message": "Tu as soustrait soixante-quinze : soixante-quinze pour cent, ce sont trois quarts, on divise par quatre puis on multiplie par trois.",
+							"label": "Soustrait 75"
+						},
+						{
+							"answer": "{{eval:4*a/75}}",
+							"message": "Tu as divisé par soixante-quinze : soixante-quinze pour cent, ce sont trois quarts, on divise par quatre puis on multiplie par trois.",
+							"label": "Divisé par soixante-quinze"
+						}
+					]
+				}
+			],
+			"statement": "Calcule $75\\%$ de ${{eval:a*4}}$.\n\n$75\\%$ de ${{eval:a*4}}$ est égal à $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..12"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$75\\%$ signifie $\\frac{3}{4}$ donc $75\\%$ de ${{eval:a*4}}$ est égal à $\\left({{eval:a*4}} \\div 4 \\right) \\times 3= {{solution}}$. "
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["27"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "juste a=9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1"
+			},
+			"description": "juste a=1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "12"
+			},
+			"description": "juste a=12",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "seulement le quart",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "9"
+			},
+			"description": "nombre de départ",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Tu as pris le quart : soixante-quinze pour cent, ce sont trois quarts, il faut encore multiplier par trois.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le quart : soixante-quinze pour cent, ce sont trois quarts, il faut encore multiplier par trois."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as soustrait soixante-quinze : soixante-quinze pour cent, ce sont trois quarts, on divise par quatre puis on multiplie par trois.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["-39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait soixante-quinze : soixante-quinze pour cent, ce sont trois quarts, on divise par quatre puis on multiplie par trois."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par soixante-quinze : soixante-quinze pour cent, ce sont trois quarts, on divise par quatre puis on multiplie par trois.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "9"
+			},
+			"answers": ["0{,}48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par soixante-quinze : soixante-quinze pour cent, ce sont trois quarts, on divise par quatre puis on multiplie par trois."
+			}
+		}
+	]
+}

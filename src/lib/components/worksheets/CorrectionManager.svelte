@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { worksheetApiUrl } from '#lib/worksheets/worksheet-version-url.ts';
 	import { lore } from '#lib/config/lore.ts';
 	import { onMount } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
@@ -20,9 +21,18 @@
 	interface ExerciseWithVisibility {
 		id: string;
 		exercise_id: string;
-		position: number;
+		/** Numéro dans la copie (« 3+ » dans une déclinaison, ADR 0050) */
+		label: string;
 		title: string | null;
 		show_correction: boolean;
+	}
+
+	/** Une ligne de la version, telle que la rend l'API des exercices */
+	interface LineOfVersion {
+		id: string;
+		exercise_id: string;
+		correction_visible: boolean;
+		exercise?: { title: string | null };
 	}
 
 	interface CorrectionStatus {
@@ -97,6 +107,14 @@
 	let exercises = $state<ExerciseWithVisibility[]>([]);
 	let exercisePopoverOpen = $state(false);
 
+	// Distribution différenciée par groupes (ADR 0054, Q6) : le corrigé de la fiche d'un groupe ;
+	// `''` = le reste de la classe. Groupes illisibles : le choix n'apparaît pas, le corrigé est
+	// celui du reste, comme avant les groupes.
+	let groupItems = $state<{ value: string; label: string }[]>([]);
+	/** Élèves de chaque groupe : la copie de référence (D6) est prise dans la fiche du corrigé */
+	let groupMembers = $state<Record<string, string[]>>({});
+	let correctionGroupId = $state('');
+
 	let visibleCorrectionsCount = $derived(exercises.filter((e) => e.show_correction).length);
 	let isCorrectionsReleased = $derived(correctionStatus?.isReleased ?? false);
 	let hasChanges = $derived(
@@ -116,12 +134,39 @@
 
 	onMount(() => {
 		loadExercisesWithSettings();
+		// Seule une distribution à une classe se différencie par groupes
+		if (classes.length === 1) loadGroups();
 	});
+
+	async function loadGroups(): Promise<void> {
+		try {
+			const response = await fetch(`/api/worksheets/assignments/${assignment.id}/groups`);
+			if (!response.ok) throw new Error(`HTTP ${response.status}`);
+			const data: { groups?: { id: string; name: string; student_ids: string[] }[] } =
+				await response.json();
+			const groups = data.groups ?? [];
+			groupMembers = Object.fromEntries(groups.map((g) => [g.id, g.student_ids]));
+			groupItems =
+				groups.length > 0
+					? [
+							{ value: '', label: 'Reste de la classe' },
+							...groups.map((g) => ({ value: g.id, label: g.name }))
+						]
+					: [];
+		} catch (err) {
+			console.error('Groupes de la distribution illisibles :', err);
+			groupItems = [];
+		}
+	}
 
 	async function loadExercisesWithSettings() {
 		isLoadingExercises = true;
 		try {
-			const exercisesRes = await fetch(`/api/worksheets/${worksheetId}/exercises`);
+			// Les exercices de la version de la fiche que désigne l'affectation (ADR 0050), pas ceux
+			// de la dernière : les réglages de correction sont rangés par ligne de cette version
+			const exercisesRes = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/exercises`, assignment.worksheet_version_id)
+			);
 			if (!exercisesRes.ok) throw new Error('Erreur chargement');
 			const exercisesData = await exercisesRes.json();
 
@@ -136,28 +181,27 @@
 				settingsMap.set(setting.worksheet_exercise_id, setting.show_correction);
 			}
 
-			exercises = (exercisesData.exercises || [])
-				.sort(
-					(a: { position: number }, b: { position: number }) =>
-						(a.position ?? 0) - (b.position ?? 0)
-				)
-				.map(
-					(ex: {
-						id: string;
-						exercise_id: string;
-						position: number;
-						correction_visible: boolean;
-						exercise?: { title: string | null };
-					}) => ({
-						id: ex.id,
-						exercise_id: ex.exercise_id,
-						position: ex.position,
-						title: ex.exercise?.title ?? null,
-						show_correction: settingsMap.has(ex.id)
-							? settingsMap.get(ex.id)!
-							: (ex.correction_visible ?? true)
-					})
-				);
+			// Les exercices de la copie (déclinaison de l'affectation), dans l'ordre de la fiche
+			const byId = new SvelteMap<string, LineOfVersion>(
+				(exercisesData.exercises || []).map((ex: LineOfVersion) => [ex.id, ex])
+			);
+			exercises = (settingsData.track_lines || []).flatMap(
+				(line: { worksheet_exercise_id: string; label: string }) => {
+					const ex = byId.get(line.worksheet_exercise_id);
+					if (!ex) return [];
+					return [
+						{
+							id: ex.id,
+							exercise_id: ex.exercise_id,
+							label: line.label,
+							title: ex.exercise?.title ?? null,
+							show_correction: settingsMap.has(ex.id)
+								? settingsMap.get(ex.id)!
+								: (ex.correction_visible ?? true)
+						}
+					];
+				}
+			);
 		} catch (err) {
 			console.error('Error:', err);
 		} finally {
@@ -292,7 +336,12 @@
 					class_name: string | null;
 				}[];
 			} = await response.json();
+			// Distribution par groupes : les élèves de la fiche du corrigé (groupe choisi, ou reste)
+			const grouped = new Set(Object.values(groupMembers).flat());
+			const inSheet = (id: string): boolean =>
+				correctionGroupId ? (groupMembers[correctionGroupId] ?? []).includes(id) : !grouped.has(id);
 			copyStudentItems = (data.students ?? [])
+				.filter((s) => inSheet(s.id))
 				.map((s) => ({
 					value: s.id,
 					label: [s.first_name, s.last_name].filter(Boolean).join(' ') || 'Élève sans nom',
@@ -319,6 +368,7 @@
 		try {
 			const query = new URLSearchParams({ format: 'typst' });
 			if (studentId) query.set('studentId', studentId);
+			if (correctionGroupId) query.set('group', correctionGroupId);
 			const response = await fetch(
 				`/api/worksheets/assignments/${assignment.id}/correction?${query.toString()}`
 			);
@@ -467,8 +517,8 @@
 						{#each exercises as exercise (exercise.id)}
 							<div class="flex items-center justify-between rounded px-2 py-1.5 hover:bg-muted/50">
 								<span class="text-sm">
-									<span class="text-muted-foreground">#{exercise.position}</span>
-									{exercise.title || `${lore.learning.exercise} ${exercise.position}`}
+									<span class="text-muted-foreground">#{exercise.label}</span>
+									{exercise.title || `${lore.learning.exercise} ${exercise.label}`}
 								</span>
 								<MyCheckbox
 									checked={exercise.show_correction}
@@ -482,6 +532,21 @@
 				</div>
 			</Popover.Content>
 		</Popover.Root>
+
+		{#if groupItems.length > 0}
+			<!-- Distribution par groupes : le corrigé de quelle fiche (ADR 0054, Q6) -->
+			<div class="flex items-center gap-2">
+				<span class="text-xs text-muted-foreground">Corrigé de :</span>
+				<MySelect
+					type="single"
+					bind:value={correctionGroupId}
+					items={groupItems}
+					triggerClass="h-8 text-xs"
+					triggerAriaLabel="Corrigé de"
+					fitContent
+				/>
+			</div>
+		{/if}
 
 		<!-- PDF preview -->
 		<Button

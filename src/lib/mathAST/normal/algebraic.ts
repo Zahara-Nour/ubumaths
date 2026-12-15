@@ -18,7 +18,7 @@ import {
 	gcd as gcdBigInt,
 	rationalToNumber
 } from './rational';
-import { simplifyRadical } from './radical';
+import { simplifyRadical, reduceRadicalIndex } from './radical';
 import { sortAlgebraicTerms, equalRadicalArrays, sortRadicals } from './compare';
 import { hashRadicalArray } from './hash';
 
@@ -252,6 +252,55 @@ export function negAlgebraic(a: AlgebraicCoefficient): AlgebraicCoefficient {
 }
 
 /**
+ * Produit d'une liste de radicaux : regroupement par indice, extraction des
+ * puissances parfaites, puis réduction de l'indice (`∜4 = √2`). Une réduction
+ * peut faire naître deux radicaux de même indice (`∜2·∜2·√3` → `√2·√3`) : on
+ * recommence jusqu'à ce que chaque indice n'apparaisse qu'une fois (`√6`).
+ * Chaque tour réduit strictement un indice, la boucle termine.
+ */
+function mulRadicalList(radicals: readonly SimplifiedRadical[]): {
+	coefficient: bigint;
+	radicals: SimplifiedRadical[];
+} {
+	let coefficient = 1n;
+	let current: readonly SimplifiedRadical[] = radicals;
+
+	while (true) {
+		// Group by index
+		const byIndex = new Map<bigint, SimplifiedRadical[]>();
+		for (const rad of current) {
+			const existing = byIndex.get(rad.index) ?? [];
+			existing.push(rad);
+			byIndex.set(rad.index, existing);
+		}
+
+		const next: SimplifiedRadical[] = [];
+		let reduced = false;
+
+		for (const [index, group] of byIndex) {
+			if (group.length === 1) {
+				next.push(group[0]);
+				continue;
+			}
+			// Multiply all radicals with same index
+			let product = group[0].radicand;
+			for (let i = 1; i < group.length; i++) {
+				product *= group[i].radicand;
+			}
+			const simplified = simplifyRadical(product, index);
+			coefficient *= simplified.coefficient;
+			if (simplified.radicand === 1n) continue;
+			const radical = reduceRadicalIndex(simplified.radicand, index);
+			if (radical.index !== index) reduced = true;
+			next.push(radical);
+		}
+
+		if (!reduced) return { coefficient, radicals: next };
+		current = next;
+	}
+}
+
+/**
  * Multiplies two algebraic terms.
  *
  * For terms a = r_a * prod(radicals_a) and b = r_b * prod(radicals_b):
@@ -297,41 +346,11 @@ function mulTerms(a: AlgebraicTerm, b: AlgebraicTerm): AlgebraicTerm {
 		return { rational: rationalProduct, radicals: [] };
 	}
 
-	// Group by index
-	const byIndex = new Map<bigint, SimplifiedRadical[]>();
-	for (const rad of allRadicals) {
-		const existing = byIndex.get(rad.index) ?? [];
-		existing.push(rad);
-		byIndex.set(rad.index, existing);
+	const product = mulRadicalList(allRadicals);
+	if (product.coefficient !== 1n) {
+		rationalProduct = mulRational(rationalProduct, { n: product.coefficient, d: 1n });
 	}
-
-	// Multiply radicals within each index group
-	const resultRadicals: SimplifiedRadical[] = [];
-
-	for (const [index, radicals] of byIndex) {
-		if (radicals.length === 1) {
-			resultRadicals.push(radicals[0]);
-		} else {
-			// Multiply all radicals with same index
-			let product = radicals[0].radicand;
-			for (let i = 1; i < radicals.length; i++) {
-				product *= radicals[i].radicand;
-			}
-
-			// Simplify the product
-			const simplified = simplifyRadical(product, index);
-
-			// Extract coefficient into rational
-			if (simplified.coefficient !== 1n) {
-				rationalProduct = mulRational(rationalProduct, { n: simplified.coefficient, d: 1n });
-			}
-
-			// Add remaining radical if not 1
-			if (simplified.radicand !== 1n) {
-				resultRadicals.push({ radicand: simplified.radicand, index });
-			}
-		}
-	}
+	const resultRadicals = product.radicals;
 
 	// Sort radicals for canonical form
 	const sortedRadicals = sortRadicals(resultRadicals);
@@ -516,7 +535,7 @@ export function divAlgebraic(
 						terms: [
 							{
 								rational: finalRational,
-								radicals: [{ radicand: simplified.radicand, index: radA.index }]
+								radicals: [reduceRadicalIndex(simplified.radicand, radA.index)]
 							}
 						]
 					};

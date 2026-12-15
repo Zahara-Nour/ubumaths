@@ -230,7 +230,10 @@ function rewriteCitations(
 					? (name: string) => !arrivals.some((a) => a.stored.name === name)
 					: undefined;
 			definition = renameInObject({ kind: stored.kind, definition }, from, to, isPoint, isTerm);
-			if (firstTerm === from) firstTerm = to;
+			// Le premier terme d'une récurrence cite ce qu'il veut (`a + 1`, PR C5)
+			if (firstTerm !== undefined) {
+				firstTerm = renameInObject({ kind: 'value', definition: firstTerm }, from, to, isPoint);
+			}
 		}
 		return {
 			stored: { ...stored, definition, ...(firstTerm !== undefined && { firstTerm }) },

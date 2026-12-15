@@ -74,6 +74,14 @@ export function integerNthRoot(n: bigint, index: bigint): bigint | null {
 }
 
 /**
+ * Plus grand facteur essayé par la division d'essai de `extractPerfectPower` (~5 × 10⁵
+ * divisions, quelques dizaines de ms). Au-delà, une puissance d'un grand premier qui ne fait
+ * pas tout le radicande reste dessous : la racine est juste, moins simplifiée. Jusqu'à 10¹²,
+ * le radicande est factorisé entièrement, comme avant la borne.
+ */
+const MAX_TRIAL_FACTOR = 1_000_000n;
+
+/**
  * Finds the largest integer k such that k^index divides n.
  * Returns the pair (k, n/k^index).
  *
@@ -120,11 +128,11 @@ export function extractPerfectPower(n: bigint, index: bigint): [bigint, bigint] 
 		}
 	}
 
-	// Handle any remaining large factors
-	// If remaining > 1 and is a perfect power, extract it
+	// Handle any remaining large factors, jusqu'à MAX_TRIAL_FACTOR : au-delà, un radicande
+	// exact de 40 chiffres sans petit facteur demanderait 10¹⁹ divisions
 	if (remaining > 1n) {
 		let factor = 41n; // Continue from where small primes left off
-		while (factor * factor <= remaining) {
+		while (factor <= MAX_TRIAL_FACTOR && factor * factor <= remaining) {
 			let count = 0n;
 			while (remaining % factor === 0n) {
 				remaining /= factor;
@@ -143,6 +151,11 @@ export function extractPerfectPower(n: bigint, index: bigint): [bigint, bigint] 
 			}
 
 			factor += 2n; // Only odd numbers after 41
+		}
+		// Borne atteinte : le reste peut encore être une puissance exacte (p², p premier géant)
+		if (factor * factor <= remaining) {
+			const root = integerNthRoot(remaining, index);
+			if (root !== null) return [extracted * root, 1n];
 		}
 	}
 
@@ -194,6 +207,38 @@ export function simplifyRadical(n: bigint, index: bigint): SimplifiedRadicalResu
 	const [coefficient, radicand] = extractPerfectPower(n, index);
 
 	return { coefficient, radicand };
+}
+
+/**
+ * Réduit l'indice d'un radical à son minimum : si radicande = ∏ pᵢ^eᵢ et
+ * g = pgcd(e₁, …, indice) > 1, alors ⁿ√radicande = ⁿᐟᵍ√(∏ pᵢ^(eᵢ/g)).
+ *
+ * Sans cette réduction, `⁴√4` et `√2` (même valeur) avaient deux formes
+ * normales distinctes, et `areEquivalent('2^{1/2}', '4^{1/4}')` rendait
+ * `false` (écart V137).
+ *
+ * g est le plus grand diviseur d de l'indice tel que le radicande soit une
+ * puissance d-ième exacte (d divise alors chaque eᵢ) : pas besoin de
+ * factoriser le radicande. Un radicande puissance n-ième exacte rend un
+ * indice 1 ; les appelants l'ont déjà extrait par `simplifyRadical`.
+ *
+ * @example
+ * reduceRadicalIndex(4n, 4n)  // { radicand: 2n, index: 2n } : ⁴√4 = √2
+ * reduceRadicalIndex(4n, 6n)  // { radicand: 2n, index: 3n } : ⁶√4 = ∛2
+ * reduceRadicalIndex(8n, 4n)  // { radicand: 8n, index: 4n } : pgcd(3, 4) = 1
+ */
+export function reduceRadicalIndex(radicand: bigint, index: bigint): SimplifiedRadical {
+	if (radicand <= 1n || index < 2n) return { radicand, index };
+	// Un radicande < 2^d n'est pas une puissance d-ième : d ≤ nombre de bits
+	const bitLength = BigInt(radicand.toString(2).length);
+	const start = index < bitLength ? index : bitLength;
+	// Diviseurs de l'indice, du plus grand au plus petit (1 exclu)
+	for (let d = start; d >= 2n; d--) {
+		if (index % d !== 0n) continue;
+		const root = integerNthRoot(radicand, d);
+		if (root !== null) return { radicand: root, index: index / d };
+	}
+	return { radicand, index };
 }
 
 /**

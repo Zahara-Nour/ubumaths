@@ -30,15 +30,22 @@ import {
 	describeApplyPartsFormula
 } from '../descriptions-fr';
 import { integrate } from '../integrate';
-import { multiply, subtract, divide, number, add, func, opposite } from '../../factory';
-import { numericNode } from '../../common/numeric';
 import {
-	isMultiplication,
-	isFunction,
-	isSuperscript,
-	isEulerConstant,
-	isOpposite
-} from '../../guards';
+	multiply,
+	subtract,
+	divide,
+	number,
+	add,
+	func,
+	opposite,
+	superscript,
+	euler
+} from '../../factory';
+import { numericNode, rationalToNode } from '../../common/numeric';
+import type { Rational } from '../../normal/types';
+import { addRational, divRational, mulRational, negRational } from '../../normal/rational';
+import { extractExpTrigPattern, isZeroAt, type ExpTrigPattern } from '../exp-trig';
+import { isMultiplication, isFunction, isSuperscript, isEulerConstant } from '../../guards';
 import { preprocess } from '../../normal/rules';
 import { toCustom } from '../../custom-generator';
 import { hashMathNode } from '../../normal/hash';
@@ -575,221 +582,42 @@ function applyPartsFormula(
 // =============================================================================
 
 /**
- * Extract e^(ax)·trig(bx) pattern components from an expression.
- * Used for detecting cyclic integration cases.
+ * Intègre c·E·sin(w) ou c·E·cos(w) (E = e^{ax + p}, w = bx + q) par les
+ * formules de l'IPP cyclique, coefficients exacts :
  *
- * @param expr - Expression to analyze
- * @param variable - Variable of integration
- * @returns Pattern components or null if not matching
- */
-function extractExpTrigPattern(
-	expr: MathNode,
-	variable: string
-): { a: string; b: string; trigFunc: 'sin' | 'cos' } | null {
-	if (!isMultiplication(expr)) {
-		return null;
-	}
-
-	let expPart: MathNode | null = null;
-	let trigPart: MathNode | null = null;
-
-	// Check both orderings: exp*trig or trig*exp
-	const left = expr.left;
-	const right = expr.right;
-
-	// Check left for exp
-	if (isExpPattern(left)) {
-		expPart = left;
-		if (isTrigPattern(right)) {
-			trigPart = right;
-		}
-	}
-	// Check right for exp
-	if (isExpPattern(right)) {
-		expPart = right;
-		if (isTrigPattern(left)) {
-			trigPart = left;
-		}
-	}
-
-	if (!expPart || !trigPart) {
-		return null;
-	}
-
-	// Extract coefficient 'a' from e^(ax)
-	const a = extractExpCoefficient(expPart, variable);
-	if (a === null) return null;
-
-	// Extract coefficient 'b' and trig function type
-	const trigInfo = extractTrigInfo(trigPart, variable);
-	if (!trigInfo) return null;
-
-	return { a, b: trigInfo.b, trigFunc: trigInfo.func };
-}
-
-/**
- * Check if node is exp(something)
- */
-function isExpPattern(node: MathNode): boolean {
-	// Function notation: exp(x)
-	if (isFunction(node) && node.name === 'exp') {
-		return true;
-	}
-	// Power notation: e^x
-	if (isSuperscript(node) && isEulerConstant(node.base)) {
-		return true;
-	}
-	return false;
-}
-
-/**
- * Check if node is sin or cos
- */
-function isTrigPattern(node: MathNode): boolean {
-	return isFunction(node) && (node.name === 'sin' || node.name === 'cos');
-}
-
-/**
- * Extract coefficient from exp(ax) or e^(ax)
- * Returns the coefficient as a string, or null if not matching
- */
-function extractExpCoefficient(node: MathNode, variable: string): string | null {
-	let arg: MathNode | undefined;
-
-	if (isFunction(node) && node.name === 'exp') {
-		arg = node.args[0];
-	} else if (isSuperscript(node) && isEulerConstant(node.base)) {
-		arg = node.superscript;
-	} else {
-		return null;
-	}
-
-	// Safety check: arg must exist
-	if (!arg) {
-		return null;
-	}
-
-	// Simple case: just x (coefficient = 1)
-	if (isVariable(arg) && arg.name === variable) {
-		return '1';
-	}
-
-	// Case: a*x
-	if (isMultiplication(arg)) {
-		if (isNumber(arg.left) && isVariable(arg.right) && arg.right.name === variable) {
-			return arg.left.value;
-		}
-		if (isNumber(arg.right) && isVariable(arg.left) && arg.left.name === variable) {
-			return arg.right.value;
-		}
-	}
-
-	// Case: -x (coefficient = -1)
-	if (isOpposite(arg) && isVariable(arg.operand) && arg.operand.name === variable) {
-		return '-1';
-	}
-
-	return null;
-}
-
-/**
- * Extract info from sin(bx) or cos(bx)
- */
-function extractTrigInfo(
-	node: MathNode,
-	variable: string
-): { func: 'sin' | 'cos'; b: string } | null {
-	if (!isFunction(node)) return null;
-	if (node.name !== 'sin' && node.name !== 'cos') return null;
-
-	const arg = node.args[0];
-
-	// Simple case: just x (coefficient = 1)
-	if (isVariable(arg) && arg.name === variable) {
-		return { func: node.name as 'sin' | 'cos', b: '1' };
-	}
-
-	// Case: b*x
-	if (isMultiplication(arg)) {
-		if (isNumber(arg.left) && isVariable(arg.right) && arg.right.name === variable) {
-			return { func: node.name as 'sin' | 'cos', b: arg.left.value };
-		}
-		if (isNumber(arg.right) && isVariable(arg.left) && arg.left.name === variable) {
-			return { func: node.name as 'sin' | 'cos', b: arg.right.value };
-		}
-	}
-
-	return null;
-}
-
-/**
- * Integrate e^(ax)·sin(bx) or e^(ax)·cos(bx) directly using known formulas.
+ * ∫E·sin(w) dx = E·(a·sin(w) − b·cos(w)) / (a² + b²)
+ * ∫E·cos(w) dx = E·(a·cos(w) + b·sin(w)) / (a² + b²)
  *
- * Formulas:
- * ∫e^(ax)·sin(bx) dx = e^(ax) / (a² + b²) · (a·sin(bx) - b·cos(bx))
- * ∫e^(ax)·cos(bx) dx = e^(ax) / (a² + b²) · (a·cos(bx) + b·sin(bx))
- *
- * @param expr - Expression to integrate
- * @param variable - Variable of integration
- * @param pattern - Extracted pattern components
- * @param options - Integration options
- * @param recorder - Step recorder
- * @returns Integration result
+ * La forme de classe (½(sin x − cos x)eˣ) est posée à la fin par
+ * `exponentialFactorForm` (integrate.ts).
  */
 function integrateExpTrigPattern(
 	expr: MathNode,
 	variable: string,
-	pattern: { a: string; b: string; trigFunc: 'sin' | 'cos' },
+	pattern: ExpTrigPattern,
 	options: ResolvedIntegrateOptions,
 	recorder: IntegrateStepRecorder
 ): IntegrateResult {
-	const { a, b, trigFunc } = pattern;
-	const aNum = parseFloat(a);
-	const bNum = parseFloat(b);
-	const denominator = aNum * aNum + bNum * bNum;
-
-	// Build the variable node
-	const x = { type: 'variable' as const, name: variable };
-
-	// Build e^(ax)
-	let expArg: MathNode;
-	if (aNum === 1) {
-		expArg = x;
-	} else if (aNum === -1) {
-		expArg = opposite(x);
-	} else {
-		expArg = multiply(numericNode(a), x, 'implicit');
-	}
-	const expTerm = func('exp', [expArg]);
-
-	// Build bx for trig argument
-	let trigArg: MathNode;
-	if (bNum === 1) {
-		trigArg = x;
-	} else {
-		trigArg = multiply(numericNode(b), x, 'implicit');
-	}
-
-	// Build the result based on trig function
-	let innerExpr: MathNode;
-	if (trigFunc === 'sin') {
-		// a·sin(bx) - b·cos(bx)
-		const sinTerm = multiply(numericNode(a), func('sin', [trigArg]), 'implicit');
-		const cosTerm = multiply(numericNode(b), func('cos', [trigArg]), 'implicit');
-		innerExpr = subtract(sinTerm, cosTerm);
-	} else {
-		// a·cos(bx) + b·sin(bx)
-		const cosTerm = multiply(numericNode(a), func('cos', [trigArg]), 'implicit');
-		const sinTerm = multiply(numericNode(b), func('sin', [trigArg]), 'implicit');
-		innerExpr = add(cosTerm, sinTerm);
-	}
-
-	// e^(ax) · (inner) / (a² + b²)
-	const numeratorExpr = multiply(expTerm, innerExpr, 'implicit');
-	const result = divide(numeratorExpr, number(denominator.toString()), 'fraction');
+	const { coefficient, a, b, trigFunc, trigArg } = pattern;
+	// e^{x/2} réécrite e^{½x}, comme ∫ e^{x/2} dx (pas de barre en ligne) ;
+	// exposant avec constante (e^{2x+1}) ou exp(…) gardés tels quels
+	const exponent = isSuperscript(pattern.exp) ? pattern.exp.superscript : null;
+	const exp =
+		exponent !== null && isZeroAt(exponent, variable)
+			? superscript(euler(), linearTerm(a, variable))
+			: pattern.exp;
+	const squares = addRational(mulRational(a, a), mulRational(b, b));
+	const k = divRational(coefficient, squares);
+	// α sin(w) + β cos(w)
+	const alpha = mulRational(k, trigFunc === 'sin' ? a : b);
+	const beta = mulRational(k, trigFunc === 'sin' ? negRational(b) : a);
+	const term = (r: Rational, name: 'sin' | 'cos'): MathNode =>
+		multiply(multiply(rationalToNode(r), func(name, [trigArg]), 'implicit'), exp, 'implicit');
+	const result = add(term(alpha, 'sin'), term(beta, 'cos'));
 	const simplified = options.simplify ? preprocess(result) : result;
 
-	// Record steps
+	const aText = rationalText(a);
+	const bText = rationalText(b);
 	recorder.recordStep(
 		'cyclic-solve',
 		'Cas cyclique e^(ax)·trig(bx) reconnu',
@@ -797,7 +625,7 @@ function integrateExpTrigPattern(
 		expr,
 		'detailed',
 		undefined,
-		`Forme: e^(${a}x)·${trigFunc}(${b}x)`
+		`Forme: e^(${aText}x)·${trigFunc}(${bText}x)`
 	);
 
 	recorder.recordStep(
@@ -821,6 +649,19 @@ function integrateExpTrigPattern(
 		steps: recorder.getSteps(),
 		constantNote: CONSTANT_OF_INTEGRATION_NOTE
 	};
+}
+
+/** a·x, x pour a = 1, −x pour a = −1 */
+function linearTerm(a: Rational, variable: string): MathNode {
+	const x: MathNode = { type: 'variable', name: variable };
+	if (a.d === 1n && a.n === 1n) return x;
+	if (a.d === 1n && a.n === -1n) return opposite(x);
+	return multiply(rationalToNode(a), x, 'implicit');
+}
+
+/** p ou p/q */
+function rationalText(r: Rational): string {
+	return r.d === 1n ? r.n.toString() : `${r.n}/${r.d}`;
 }
 
 /**
@@ -1079,6 +920,8 @@ export const partsIntegrator: Integrator = {
 	priority: 20,
 
 	canIntegrate(expr: MathNode, variable: string): boolean {
+		// c·e^{ax}·sin/cos(bx), coefficient et signe moins compris (V220)
+		if (extractExpTrigPattern(expr, variable) !== null) return true;
 		// Check if expression is a product or a single logarithmic/inverse-trig function
 		if (isMultiplication(expr)) {
 			// Can integrate products if we can choose u and dv

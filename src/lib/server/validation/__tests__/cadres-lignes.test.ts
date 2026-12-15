@@ -66,6 +66,8 @@ describe('answer_frame_lines en écriture', () => {
 	it('la réponse la garde (le schéma de réponse retire les clés non déclarées)', () => {
 		const row = {
 			id: '550e8400-e29b-41d4-a716-446655440001',
+			line_id: '550e8400-e29b-41d4-a716-446655440001',
+			worksheet_version_id: '550e8400-e29b-41d4-a716-446655440009',
 			worksheet_id: '550e8400-e29b-41d4-a716-446655440002',
 			exercise_id: '550e8400-e29b-41d4-a716-446655440003',
 			section_id: null,

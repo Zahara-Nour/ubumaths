@@ -324,6 +324,8 @@
 			{/if}
 		{:else if child.type === 'hint-reference'}
 			<HintReference hintId={child.hintId} {hints} {onHintOpen} />
+		{:else if child.type === 'curriculum-point'}
+			<!-- Pastille de point du programme : invisible hors de l'éditeur du prof -->
 		{:else if child.type === 'internal-link'}
 			<InternalLink
 				referenceType={child.referenceType}

@@ -1,0 +1,91 @@
+{
+	"id": "ed230d35-5b45-42cf-a713-d72fe6c6a23a",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > boîte à moustaches",
+		"point": "3-062"
+	},
+	"title": "Cours : vrai ou faux sur une boîte à moustaches",
+	"description": "Vrai ou faux sur une boîte dessinée : la partie la plus longue contient le plus de valeurs (faux), la moitié des valeurs dans la boîte (vrai)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La boîte à moustaches résume les notes sur $20$ des élèves d'une classe.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\nNotes = 2 ; 8 ; 11 ; 13 ; 19\n```\n\nIl y a plus de notes entre $2$ et $8$ qu'entre $11$ et $13$, car la première partie est plus longue.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Chacune des quatre parties contient environ un quart des notes.",
+					"La partie de $2$ à $8$ est plus longue parce que ces notes sont plus **écartées**, pas plus nombreuses."
+				]
+			},
+			"hint": "Une partie longue veut dire des valeurs écartées, pas des valeurs plus nombreuses : chaque partie en contient environ un quart."
+		},
+		{
+			"statement": "La boîte à moustaches résume les notes sur $20$ des élèves d'une classe.\n\n```boite-a-moustaches\naxe: 0 à 20\ntitre: Note sur 20\nNotes = 2 ; 8 ; 11 ; 13 ; 19\n```\n\nEnviron la moitié des notes sont comprises entre $8$ et $13$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La boîte va de $Q_1=8$ à $Q_3=13$.",
+					"Elle contient environ la moitié des notes : deux quarts."
+				]
+			},
+			"hint": "Une partie longue veut dire des valeurs écartées, pas des valeurs plus nombreuses : chaque partie en contient environ un quart."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

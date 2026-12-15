@@ -1,0 +1,166 @@
+{
+	"id": "7af29344-2a5e-4bb2-b32f-7d99873ed1ab",
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-246"
+	},
+	"title": "Méthode : les solutions sont-elles dans l'intervalle centré, ou en dehors ?",
+	"description": "Choisir sans calculer : |x − a| ⩽ r dans l'intervalle centré, |x − a| ⩾ r en dehors",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sans calculer : les solutions de $|x-{{a}}|\\leqslant{{r}}$ sont…\n\n```choix\n- les réels de l'intervalle de centre ${{a}}$ et de rayon ${{r}}$\n- les réels en dehors de l'intervalle de centre ${{a}}$ et de rayon ${{r}}$\n- les réels de l'intervalle de centre $-{{a}}$ et de rayon ${{r}}$\n- les réels supérieurs ou égaux à ${{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "r",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$|x-{{a}}|\\leqslant{{r}}$ : $x$ est à distance **au plus** ${{r}}$ de ${{a}}$, il reste près du centre.",
+					"Ce sont les réels de $[{{a}}-{{r}}\\,;{{a}}+{{r}}]$."
+				]
+			},
+			"hint": "Au plus r : on reste près du centre. Au moins r : on s'en éloigne."
+		},
+		{
+			"statement": "Sans calculer : les solutions de $|x-{{a}}|\\geqslant{{r}}$ sont…\n\n```choix\n- les réels en dehors de l'intervalle ouvert de centre ${{a}}$ et de rayon ${{r}}$\n- les réels de l'intervalle de centre ${{a}}$ et de rayon ${{r}}$\n- les réels supérieurs ou égaux à ${{a}}+{{r}}$, et eux seuls\n- les réels en dehors de l'intervalle de centre $-{{a}}$ et de rayon ${{r}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "r",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$|x-{{a}}|\\geqslant{{r}}$ : $x$ est à distance **au moins** ${{r}}$ de ${{a}}$, il s'éloigne du centre, à gauche comme à droite.",
+					"Ce sont les réels de $]-\\infty\\,;{{a}}-{{r}}]\\cup[{{a}}+{{r}}\\,;+\\infty[$."
+				]
+			},
+			"hint": "Au plus r : on reste près du centre. Au moins r : on s'en éloigne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "dans l'intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : en dehors",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : centre −a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : à droite de a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "en dehors",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dedans",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul côté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : centre −a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

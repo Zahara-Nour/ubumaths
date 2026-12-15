@@ -1,0 +1,180 @@
+{
+	"id": "7a05fbcd-939e-45c0-9d0f-0511111c1b2d",
+	"rangement": {
+		"noeud": "Géométrie > Théorème de Thalès > réciproque",
+		"point": "3-055"
+	},
+	"title": "Méthode : théorème, réciproque ou contraposée de Thalès",
+	"description": "Choisir : réciproque (parallèles), contraposée (non parallèles), théorème (longueur) ; piège Pythagore",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les points $A$, $M$, $B$ et $A$, $N$, $C$ sont alignés dans le même ordre. On connaît $AM$, $AB$, $AN$ et $AC$, et on veut démontrer que les droites $(MN)$ et $(BC)$ sont parallèles. Quelle propriété utiliser ?\n\n```choix\n- la réciproque du théorème de Thalès\n- le théorème de Thalès\n- la contraposée du théorème de Thalès\n- le théorème de Pythagore\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On veut **prouver un parallélisme** à partir de rapports : c'est la réciproque.",
+					"Le théorème, lui, demande de savoir déjà que les droites sont parallèles."
+				]
+			},
+			"hint": "Demande-toi ce que l'on veut obtenir : une longueur, un parallélisme ou un non-parallélisme ?"
+		},
+		{
+			"statement": "Les points $A$, $M$, $B$ et $A$, $N$, $C$ sont alignés dans le même ordre, et on a trouvé $\\dfrac{AM}{AB}\\neq\\dfrac{AN}{AC}$. On veut démontrer que les droites $(MN)$ et $(BC)$ ne sont pas parallèles. Quelle propriété utiliser ?\n\n```choix\n- la contraposée du théorème de Thalès\n- la réciproque du théorème de Thalès\n- le théorème de Thalès\n- le théorème de Pythagore\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On veut **prouver que les droites ne sont pas parallèles** : c'est la contraposée.",
+					"Si elles étaient parallèles, les rapports seraient égaux d'après le théorème."
+				]
+			},
+			"hint": "Demande-toi ce que l'on veut obtenir : une longueur, un parallélisme ou un non-parallélisme ?"
+		},
+		{
+			"statement": "Les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et les droites $(MN)$ et $(BC)$ sont parallèles. On connaît $AM$, $AB$ et $BC$, et on veut calculer $MN$. Quelle propriété utiliser ?\n\n```choix\n- le théorème de Thalès\n- la réciproque du théorème de Thalès\n- la contraposée du théorème de Thalès\n- le théorème de Pythagore\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On sait que les droites sont parallèles et on veut **une longueur** : c'est le théorème.",
+					"$\\dfrac{AM}{AB}=\\dfrac{MN}{BC}$ donne $MN$."
+				]
+			},
+			"hint": "Demande-toi ce que l'on veut obtenir : une longueur, un parallélisme ou un non-parallélisme ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réciproque",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : théorème",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contraposée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Pythagore",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "contraposée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : réciproque",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : théorème",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Pythagore",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "théorème",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : réciproque",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contraposée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Pythagore",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

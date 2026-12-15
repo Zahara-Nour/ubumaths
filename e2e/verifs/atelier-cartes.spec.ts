@@ -410,7 +410,8 @@ test('cartes de fonction (lot 3) — une ligne, Entrée range, point de couleur,
 	// Bornes par défaut −5 et 5 : ∫ x² = 2 × 125/3 = 250/3 ≈ 83,33
 	await expect(shown.getByRole('spinbutton', { name: /borne inférieure/ })).toHaveValue('-5');
 	await expect(shown.getByRole('spinbutton', { name: /borne supérieure/ })).toHaveValue('5');
-	await expect(shown).toContainText('aire = 83,33');
+	// Valeur exacte puis approchée depuis C10b-3 (#3648) : « aire = 250/3 ≈ 83,33 »
+	await expect(shown).toContainText(/aire = .*250.*3.*≈ 83,33/);
 
 	// Tabuler : une petite fenêtre de / à / pas
 	await (await openOptions(page, 'f')).getByRole('menuitem', { name: 'Tabuler' }).click();
@@ -570,7 +571,9 @@ test('cartes valeur, suite, liste (lot 4a) — curseur, bornes, escalier, liste,
 	await options.focus();
 	await page.keyboard.press('Enter');
 	await expect(page.getByRole('menuitem', { name: 'Statistiques', exact: true })).toBeFocused();
-	for (let press = 0; press < 3; press++) await page.keyboard.press('ArrowDown');
+	// Statistiques, Diagramme en bâtons, Histogramme (4c08b50aef, L3b), Diagramme en points
+	// (fe299623d7, L3c), Ouvrir dans Python, puis « Avec une autre liste »
+	for (let press = 0; press < 5; press++) await page.keyboard.press('ArrowDown');
 	await expect(page.getByRole('menuitem', { name: 'Avec une autre liste' })).toBeFocused();
 	await page.keyboard.press('ArrowRight');
 	await expect(page.getByRole('menuitem', { name: 'Statistiques avec effectifs M' })).toBeFocused();

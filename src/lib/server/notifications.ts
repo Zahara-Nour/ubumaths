@@ -110,26 +110,24 @@ export async function createNotification(
 			}
 
 			if (data.target_type === 'users' && data.target_user_ids) {
-				// Mono-teacher: every enrolled student is "ours". Targets just have to be
-				// students enrolled in some class — d'une adhésion ACTIVE : un élève dont
-				// toutes les adhésions sont archivées a quitté les classes du professeur
-				// (écart L83).
-				const { data: teacherStudents, error: teacherStudentsError } = await supabase
-					.from('class_members')
-					.select('student_id')
-					.eq('status', 'active');
+				// Mono-professeur : tout élève est un élève du professeur, qu'il soit
+				// dans une classe ou hors-classe (écart D37). Seuls des comptes élèves
+				// peuvent être visés ; la policy d'insertion dit la même chose.
+				const { data: targetStudents, error: targetStudentsError } = await supabase
+					.from('profiles')
+					.select('id')
+					.in('id', data.target_user_ids)
+					.eq('role', 'student');
 
-				// Même contrôle, même piège : la liste vide accusait le professeur de
-				// cibler des élèves qui ne sont pas les siens.
-				if (teacherStudentsError) {
-					logger.error('[createNotification] Élèves illisibles :', teacherStudentsError);
+				// Une lecture en échec rendrait la liste vide : le professeur se verrait
+				// reprocher de cibler des élèves qui ne sont pas les siens.
+				if (targetStudentsError) {
+					logger.error('[createNotification] Élèves illisibles :', targetStudentsError);
 					return { success: false, error: 'Impossible de vérifier les élèves ciblés' };
 				}
 
-				const teacherStudentIds = teacherStudents?.map((cm) => cm.student_id) || [];
-				const invalidStudents = data.target_user_ids.filter(
-					(id) => !teacherStudentIds.includes(id)
-				);
+				const studentIds = new Set((targetStudents ?? []).map((p) => p.id));
+				const invalidStudents = data.target_user_ids.filter((id) => !studentIds.has(id));
 
 				if (invalidStudents.length > 0) {
 					return {

@@ -73,13 +73,7 @@ describe('GET /dashboard/teacher/contenu/templates (Gallery)', () => {
 		const { load } = await import('../+page.server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.student, mockSupabase);
-
-		// Mock student profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(TEST_IDS.student, mockSupabase, 'student');
 
 		const params = {};
 		const url = new URL('http://localhost/dashboard/teacher/contenu/templates');
@@ -97,13 +91,7 @@ describe('GET /dashboard/teacher/contenu/templates (Gallery)', () => {
 		const { load } = await import('../+page.server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock templates query
 		mockSupabase._mockChain.select.mockReturnThis();
@@ -132,13 +120,7 @@ describe('GET /dashboard/teacher/contenu/templates (Gallery)', () => {
 		const { load } = await import('../+page.server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock templates query with grade filter
 		mockSupabase._mockChain.select.mockReturnThis();
@@ -164,13 +146,7 @@ describe('GET /dashboard/teacher/contenu/templates (Gallery)', () => {
 		const { load } = await import('../+page.server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		// Mock templates query with search
 		mockSupabase._mockChain.select.mockReturnThis();
@@ -224,13 +200,7 @@ describe('POST /dashboard/teacher/contenu/templates/new (Create Template)', () =
 		const { actions } = await import('../new/+page.server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.student, mockSupabase);
-
-		// Mock student profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(TEST_IDS.student, mockSupabase, 'student');
 
 		const formData = new FormData();
 		formData.append('title', 'New Template');
@@ -253,13 +223,7 @@ describe('POST /dashboard/teacher/contenu/templates/new (Create Template)', () =
 		const { actions } = await import('../new/+page.server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		const formData = new FormData();
 		formData.append('title', ''); // Empty title
@@ -279,13 +243,7 @@ describe('POST /dashboard/teacher/contenu/templates/new (Create Template)', () =
 		const { actions } = await import('../new/+page.server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		const formData = new FormData();
 		formData.append('title', 'a'.repeat(201)); // Too long
@@ -305,13 +263,7 @@ describe('POST /dashboard/teacher/contenu/templates/new (Create Template)', () =
 		const { actions } = await import('../new/+page.server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
-
-		// Mock teacher profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'teacher' },
-			error: null
-		});
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		mockSupabase._mockChain.insert.mockReturnThis();
 		mockSupabase._mockChain.select.mockReturnThis();
@@ -381,13 +333,7 @@ describe('GET /dashboard/teacher/contenu/templates/[templateId] (Detail)', () =>
 		const { load } = await import('../[templateId]/+page.server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.student, mockSupabase);
-
-		// Mock student profile check
-		mockSupabase._mockChain.single.mockResolvedValueOnce({
-			data: { role: 'student' },
-			error: null
-		});
+		const locals = createMockLocals(TEST_IDS.student, mockSupabase, 'student');
 
 		const params = { templateId: TEST_IDS.template };
 		const url = new URL(
@@ -407,14 +353,9 @@ describe('GET /dashboard/teacher/contenu/templates/[templateId] (Detail)', () =>
 		const { load } = await import('../[templateId]/+page.server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
-		// Mock teacher profile check
 		mockSupabase._mockChain.single
-			.mockResolvedValueOnce({
-				data: { role: 'teacher' },
-				error: null
-			})
 			// Mock template not found
 			.mockResolvedValueOnce({
 				data: null,
@@ -439,19 +380,14 @@ describe('GET /dashboard/teacher/contenu/templates/[templateId] (Detail)', () =>
 		const { load } = await import('../[templateId]/+page.server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(mockTeacher.id, mockSupabase);
+		const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
 		const fullTemplate = {
 			...mockTemplate,
 			created_by: mockTeacher.id
 		};
 
-		// Mock teacher profile check
 		mockSupabase._mockChain.single
-			.mockResolvedValueOnce({
-				data: { role: 'teacher' },
-				error: null
-			})
 			// Mock template fetch
 			.mockResolvedValueOnce({
 				data: fullTemplate,
@@ -487,7 +423,7 @@ describe('GET /dashboard/teacher/contenu/templates/[templateId] (Detail)', () =>
 		const { load } = await import('../[templateId]/+page.server');
 
 		const mockSupabase = createMockSupabase();
-		const locals = createMockLocals(TEST_IDS.teacher2, mockSupabase);
+		const locals = createMockLocals(TEST_IDS.teacher2, mockSupabase, 'teacher');
 
 		const draftTemplate = {
 			...mockTemplate,
@@ -495,12 +431,7 @@ describe('GET /dashboard/teacher/contenu/templates/[templateId] (Detail)', () =>
 			created_by: mockTeacher.id // Different owner
 		};
 
-		// Mock teacher profile check
 		mockSupabase._mockChain.single
-			.mockResolvedValueOnce({
-				data: { role: 'teacher' },
-				error: null
-			})
 			// Mock template fetch
 			.mockResolvedValueOnce({
 				data: draftTemplate,
@@ -532,14 +463,9 @@ describe('Template Actions', () => {
 			const { actions } = await import('../[templateId]/+page.server');
 
 			const mockSupabase = createMockSupabase();
-			const locals = createMockLocals(mockTeacher.id, mockSupabase);
+			const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
-			// Mock teacher profile check
 			mockSupabase._mockChain.single
-				.mockResolvedValueOnce({
-					data: { role: 'teacher' },
-					error: null
-				})
 				// Mock template ownership check
 				.mockResolvedValueOnce({
 					data: { id: TEST_IDS.template, created_by: mockTeacher.id, status: 'draft' },
@@ -595,14 +521,9 @@ describe('Template Actions', () => {
 			const { actions } = await import('../[templateId]/+page.server');
 
 			const mockSupabase = createMockSupabase();
-			const locals = createMockLocals(TEST_IDS.teacher2, mockSupabase);
+			const locals = createMockLocals(TEST_IDS.teacher2, mockSupabase, 'teacher');
 
-			// Mock teacher profile check
 			mockSupabase._mockChain.single
-				.mockResolvedValueOnce({
-					data: { role: 'teacher' },
-					error: null
-				})
 				// Mock template ownership check - different owner
 				.mockResolvedValueOnce({
 					data: { id: TEST_IDS.template, created_by: mockTeacher.id },
@@ -633,14 +554,9 @@ describe('Template Actions', () => {
 			const { actions } = await import('../[templateId]/+page.server');
 
 			const mockSupabase = createMockSupabase();
-			const locals = createMockLocals(mockTeacher.id, mockSupabase);
+			const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
-			// Mock teacher profile check
 			mockSupabase._mockChain.single
-				.mockResolvedValueOnce({
-					data: { role: 'teacher' },
-					error: null
-				})
 				// Mock template ownership check
 				.mockResolvedValueOnce({
 					data: {
@@ -694,14 +610,9 @@ describe('Template Actions', () => {
 			const { actions } = await import('../[templateId]/+page.server');
 
 			const mockSupabase = createMockSupabase();
-			const locals = createMockLocals(mockTeacher.id, mockSupabase);
+			const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
-			// Mock teacher profile check
 			mockSupabase._mockChain.single
-				.mockResolvedValueOnce({
-					data: { role: 'teacher' },
-					error: null
-				})
 				// Mock template ownership check WITH empty content
 				.mockResolvedValueOnce({
 					data: {
@@ -732,14 +643,9 @@ describe('Template Actions', () => {
 			const { actions } = await import('../[templateId]/+page.server');
 
 			const mockSupabase = createMockSupabase();
-			const locals = createMockLocals(mockTeacher.id, mockSupabase);
+			const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
-			// Mock teacher profile check
 			mockSupabase._mockChain.single
-				.mockResolvedValueOnce({
-					data: { role: 'teacher' },
-					error: null
-				})
 				// Mock class ownership check
 				.mockResolvedValueOnce({
 					data: { id: TEST_IDS.class, teacher_id: mockTeacher.id },
@@ -765,6 +671,11 @@ describe('Template Actions', () => {
 					data: { id: 'inst-1' },
 					error: null
 				});
+			// Rang le plus haut de la classe : le chapitre se range après (`nextChapterDisplayOrder`)
+			mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
+				data: { display_order: 2 },
+				error: null
+			});
 
 			const formData = new FormData();
 			formData.append('classId', TEST_IDS.class);
@@ -783,20 +694,18 @@ describe('Template Actions', () => {
 
 			expect(result).toHaveProperty('success', true);
 			expect(result).toHaveProperty('chapterId', TEST_IDS.chapter);
+			expect(mockSupabase._mockChain.insert).toHaveBeenCalledWith(
+				expect.objectContaining({ display_order: 3 })
+			);
 		});
 
 		it('should reject instantiation into class not owned by teacher', async () => {
 			const { actions } = await import('../[templateId]/+page.server');
 
 			const mockSupabase = createMockSupabase();
-			const locals = createMockLocals(mockTeacher.id, mockSupabase);
+			const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
-			// Mock teacher profile check
 			mockSupabase._mockChain.single
-				.mockResolvedValueOnce({
-					data: { role: 'teacher' },
-					error: null
-				})
 				// Mock class ownership check - different teacher.
 				// PostgREST signale « zéro ligne » sur un `.single()` par le code
 				// PGRST116. Sans ce code, la simulation décrivait une PANNE, pas une
@@ -840,14 +749,12 @@ describe('Template Actions', () => {
 			const { actions } = await import('../[templateId]/+page.server');
 
 			const mockSupabase = createMockSupabase();
-			const locals = createMockLocals(mockTeacher.id, mockSupabase);
+			const locals = createMockLocals(mockTeacher.id, mockSupabase, 'teacher');
 
-			mockSupabase._mockChain.single
-				.mockResolvedValueOnce({ data: { role: 'teacher' }, error: null })
-				.mockResolvedValueOnce({
-					data: null,
-					error: { code: '42501', message: 'permission denied' }
-				});
+			mockSupabase._mockChain.single.mockResolvedValueOnce({
+				data: null,
+				error: { code: '42501', message: 'permission denied' }
+			});
 
 			const formData = new FormData();
 			formData.append('classId', TEST_IDS.class);

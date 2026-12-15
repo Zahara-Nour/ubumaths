@@ -286,9 +286,32 @@ export function simulateLawSamples(
 	if (invalid) return failure(invalid);
 
 	const { law, draw } = sampler;
-	const mu = law.expectation.toNumber();
-	const margin = (2 * law.deviation) / Math.sqrt(sampleSize);
+	const drawn = drawSampleMeans(
+		draw,
+		law.expectation.toNumber(),
+		law.deviation,
+		sampleCount,
+		sampleSize,
+		random
+	);
+	return success({ ...drawn, expectation: law.expectation, deviation: law.deviation });
+}
 
+/**
+ * Les moyennes de N échantillons de taille n d'un tirage quelconque, et combien
+ * sont à moins de 2σ/√n de μ. Partagé par `.échantillons` et le curseur n du
+ * théorème central limite (lois-post-bac, L3g) : même graine, mêmes moyennes.
+ * N et n sont vérifiés par l'appelant.
+ */
+export function drawSampleMeans(
+	draw: (random: RandomSource) => number,
+	mu: number,
+	deviation: number,
+	sampleCount: number,
+	sampleSize: number,
+	random: RandomSource
+): { means: number[]; margin: number; within: number } {
+	const margin = (2 * deviation) / Math.sqrt(sampleSize);
 	const means: number[] = [];
 	let within = 0;
 	for (let s = 0; s < sampleCount; s++) {
@@ -300,11 +323,13 @@ export function simulateLawSamples(
 		// une pièce) était comptée dehors par un arrondi flottant (revue)
 		if (Math.abs(mean - mu) <= margin + 1e-9 * Math.max(1, Math.abs(mu))) within++;
 	}
-	return success({
-		means,
-		expectation: law.expectation,
-		deviation: law.deviation,
-		margin,
-		within
-	});
+	return { means, margin, within };
+}
+
+/** N et n d'une simulation d'échantillons, ou le message (bornes de `SIMULATION_LIMITS`) */
+export function checkSampleCounts(sampleCount: number, sampleSize: number): string | null {
+	return (
+		checkCount(sampleCount, SIMULATION_LIMITS.samples, 'N') ??
+		checkCount(sampleSize, SIMULATION_LIMITS.sampleSize, 'n')
+	);
 }

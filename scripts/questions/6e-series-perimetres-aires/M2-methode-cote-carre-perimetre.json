@@ -1,0 +1,88 @@
+{
+	"id": "0bbfe33d-4abd-4b1b-975d-16d49fcb1b71",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres > carré",
+		"point": "6-144"
+	},
+	"title": "Méthode : le côté d'un carré d'après son périmètre",
+	"description": "Choix de la démarche : côté d'un carré = périmètre ÷ 4 (périmètre tiré ; pièges : ÷ 2, × 4, − 4)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un carré a un périmètre de ${{p}}~\\unit{cm}$. Comment trouver la longueur de son côté ?\n\n```choix\n- Diviser ${{p}}$ par $4$\n- Diviser ${{p}}$ par $2$\n- Multiplier ${{p}}$ par $4$\n- Soustraire $4$ à ${{p}}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3..15"
+				},
+				{
+					"name": "p",
+					"expression": "eval:4*c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un carré a quatre côtés de même longueur : $P = 4 \\times c$. Le côté est donc $\\textcolor{{{color:primary.0}}}{{{p}} \\div 4}$.",
+					"Diviser par $2$ donne deux côtés, la moitié du tour. Multiplier par $4$ donne une longueur plus grande que le tour entier. Retirer $4$ ne partage pas le tour en quatre."
+				]
+			},
+			"hint": "Le tour d'un carré est fait de combien de côtés égaux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "÷ 4",
+			"variationIndex": 0,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 2",
+			"variationIndex": 0,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : × 4",
+			"variationIndex": 0,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : − 4",
+			"variationIndex": 0,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

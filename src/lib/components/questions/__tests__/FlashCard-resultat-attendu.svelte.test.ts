@@ -97,8 +97,7 @@ const front = (c: HTMLElement) => c.querySelector('.flip-card-front') as HTMLEle
 /** Source LaTeX des formules rendues */
 const formulas = (root: HTMLElement) =>
 	[...root.querySelectorAll('math-span')].map((m) => m.textContent ?? '').join('\n');
-const SOLUTION_8 =
-	'\\htmlStyle{display:inline-block;border:1px solid var(--expected-correct);border-radius:4px;padding:3px 5px}{8}';
+const SOLUTION_8 = '\\class{cadre-mesure}{\\hspace{6px}8\\hspace{6px}}';
 
 async function submit(container: HTMLElement) {
 	const button = [...front(container).querySelectorAll('button')].find(
@@ -244,7 +243,7 @@ describe('FlashCard interactive — verso avec la réponse de l’élève (R1-R7
 		expect(formulas(comparison!)).toContain('9');
 		// Comparaison et solution dans UN bloc aligné : `= 8` sous le `≠`
 		expect(formulas(comparison!)).toMatch(
-			/\\begin\{aligned\}.*&\\mathrel.*\\\\ &= .*\\end\{aligned\}/
+			/\\begin\{aligned\}.*&\\mathrel.*\\\\\[6px\] &= .*\\end\{aligned\}/
 		);
 		expect(formulas(comparison!)).toContain(SOLUTION_8);
 		expect(verso.querySelector('[data-testid="global-verdict"]')?.textContent).toContain('Faux');

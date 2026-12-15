@@ -151,7 +151,8 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 							await fetchCopyNumbering(
 								locals.supabase,
 								worksheetId,
-								reports.filter((r) => r.worksheet_id === worksheetId).map((r) => r.assignment_id)
+								reports.filter((r) => r.worksheet_id === worksheetId).map((r) => r.assignment_id),
+								'student'
 							)
 						] as const
 				)

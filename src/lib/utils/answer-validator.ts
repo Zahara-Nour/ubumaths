@@ -122,6 +122,7 @@ import {
 	isRepresentedIntervalCorrect
 } from '#lib/ubumark/utils/number-line-representer.ts';
 import { isColoringCorrect } from '#lib/ubumark/utils/partage-colorier.ts';
+import { placementVerdict } from '#lib/ubumark/utils/operation-answer.ts';
 import { isCubesAnswerCorrect } from '#lib/ubumark/utils/cubes-gestes.ts';
 import { isPatronAnswerCorrect } from '#lib/ubumark/utils/patron-gestes.ts';
 import { isSolideAnswerCorrect } from '#lib/ubumark/utils/solide-gestes.ts';
@@ -916,6 +917,8 @@ function validateBlankValue(
 	if (isLineToRepresentBlank(blank)) {
 		return isRepresentedIntervalCorrect(userAnswer, blank.expectedAnswer);
 	}
+	// Opération à placer (outil 119) : une valeur qui porte des décalages est fausse
+	if (blank.operation && placementVerdict(userAnswer) !== null) return false;
 	// Horloge à placer : la même lecture des aiguilles que la correction
 	if (blank.construire === 'horloge') return isPlacedTimeCorrect(userAnswer, blank.expectedAnswer);
 	// Repère : les coordonnées exactes du nœud posé, ou deux points distincts de la droite à tracer
@@ -1645,6 +1648,9 @@ function validateSingleBlank(
 	userAnswerLatex: string | undefined,
 	instance: QuestionInstance
 ): SingleBlankVerdict {
+	// Opération à placer (outil 119) : une valeur qui porte des décalages (`1332@0;-2`) est
+	// fausse, sans remarque ni relecture (la lire comme une formule inventerait un message)
+	if (blank.operation && placementVerdict(userAnswer) !== null) return { isCorrect: false };
 	const rereadable = isBareFormulaBlank(blank);
 	const repaired = rereadable ? malformedBareNumber(userAnswer) : null;
 	let verdict: SingleBlankVerdict;
@@ -1717,6 +1723,11 @@ function judgeSingleBlank(
 			? { isCorrect: true, status: 'correct' }
 			: { isCorrect: false };
 	}
+
+	// Opération à placer (outil 119) : un nombre mal placé, ou bien placés sans résultat. Pas
+	// de remarque : la grille dit « Ce nombre est mal placé » et le corrigé « (nombre mal placé) »
+	// (déjà écartée par `validateSingleBlank` ; gardée pour les autres appelants)
+	if (blank.operation && placementVerdict(userAnswer) !== null) return { isCorrect: false };
 
 	// Horloge à placer : les deux aiguilles de l'élève, petite aiguille jugée sur son secteur
 	if (blank.construire === 'horloge') {

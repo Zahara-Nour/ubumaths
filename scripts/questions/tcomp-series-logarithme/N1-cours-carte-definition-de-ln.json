@@ -1,0 +1,47 @@
+{
+	"id": "76ff70eb-efda-4ba7-8233-16c9b3d125f7",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > réciproque de l'exponentielle",
+		"point": "TCOMP-224"
+	},
+	"title": "Cours : le logarithme népérien, réciproque de l'exponentielle",
+	"description": "Carte de cours : ln réciproque de exp, ln x = y ⟺ x = eʸ, e^(ln x) = x, ln(eʸ) = y, ln 1 = 0, ln e = 1, ln définie sur ]0 ; +∞[",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment la fonction $\\ln$ est-elle définie ? Sur quel ensemble ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La fonction exponentielle est continue et strictement croissante sur $\\mathbb{R}$, à valeurs dans $\\left]0\\,;+\\infty\\right[$. Sa fonction réciproque est la fonction **logarithme népérien**, notée $\\ln$, définie sur $\\left]0\\,;+\\infty\\right[$ seulement.",
+					"Pour $x>0$ et $y$ réel : $\\ln x=y\\iff x=\\mathrm{e}^{y}$.",
+					"Donc $\\mathrm{e}^{\\ln x}=x$ pour $x>0$, et $\\ln\\left(\\mathrm{e}^{y}\\right)=y$ pour tout réel $y$.",
+					"Valeurs à connaître : $\\ln 1=0$ (car $\\mathrm{e}^{0}=1$) et $\\ln\\mathrm{e}=1$ (car $\\mathrm{e}^{1}=\\mathrm{e}$)."
+				]
+			},
+			"hint": "Pense à la fonction exponentielle : $\\ln$ fait le chemin inverse."
+		},
+		{
+			"statement": "Que valent $\\mathrm{e}^{\\ln x}$, $\\ln\\left(\\mathrm{e}^{y}\\right)$, $\\ln 1$ et $\\ln\\mathrm{e}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La fonction exponentielle est continue et strictement croissante sur $\\mathbb{R}$, à valeurs dans $\\left]0\\,;+\\infty\\right[$. Sa fonction réciproque est la fonction **logarithme népérien**, notée $\\ln$, définie sur $\\left]0\\,;+\\infty\\right[$ seulement.",
+					"Pour $x>0$ et $y$ réel : $\\ln x=y\\iff x=\\mathrm{e}^{y}$.",
+					"Donc $\\mathrm{e}^{\\ln x}=x$ pour $x>0$, et $\\ln\\left(\\mathrm{e}^{y}\\right)=y$ pour tout réel $y$.",
+					"Valeurs à connaître : $\\ln 1=0$ (car $\\mathrm{e}^{0}=1$) et $\\ln\\mathrm{e}=1$ (car $\\mathrm{e}^{1}=\\mathrm{e}$)."
+				]
+			},
+			"hint": "$\\ln x=y$ veut dire $x=\\mathrm{e}^{y}$."
+		}
+	],
+	"testSpecs": []
+}

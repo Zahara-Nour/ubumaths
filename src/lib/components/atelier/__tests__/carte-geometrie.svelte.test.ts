@@ -13,7 +13,7 @@ import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { figureNatureOf } from '#lib/atelier/card-state.ts';
 import { isCurve, isPoint } from '#lib/atelier/types.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput } from '#lib/atelier/calcul.ts';
+import { runInput } from '#lib/conduite/line.ts';
 import { onDesktopScreen } from './harness/desktop-screen';
 
 // À 414 px (la page des tests), « Mes objets » est replié : on teste les cartes sur bureau

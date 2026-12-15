@@ -155,7 +155,13 @@ describe('« Sur le graphique »', () => {
 		setInput(card(), 'à, borne supérieure de l’aire', '1');
 
 		await vi.waitFor(() => expect(displayOf(atelier).integral).toEqual({ from: 0, to: 1 }));
-		await vi.waitFor(() => expect(text(card(), '.aire')).toBe('aire = 0,3333'));
+		// Valeur exacte du registre (C10b-3), formule composée, puis l'approchée
+		await vi.waitFor(() =>
+			expect(card().querySelector('.aire [data-latex]')?.getAttribute('data-latex')).toBe(
+				'\\dfrac{1}{3}'
+			)
+		);
+		expect(text(card(), '.aire')).toMatch(/^aire = .*1 sur 3 ≈ 0,3333$/);
 	});
 
 	it('la longueur se lit sur les bornes de l’aire', async () => {

@@ -1,0 +1,53 @@
+{
+	"id": "f185736c-47cc-4735-a5df-49eceb9589bc",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > linéarité",
+		"point": "TSPE-480"
+	},
+	"title": "Cours : linéarité et positivité de l'intégrale (carte)",
+	"description": "Carte de cours : linéarité, positivité (a ⩽ b), intégration des inégalités, réciproque fausse ; exemples ∫(2f − g) = 7 et 0 ⩽ ∫₀¹ x² ⩽ 1/2",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce la linéarité de l'intégrale, sa positivité et l'intégration des inégalités. Quelle condition sur les bornes faut-il ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ et $g$ sont continues sur un intervalle $I$, $a$ et $b$ sont dans $I$, $\\alpha$ et $\\beta$ sont des réels.",
+					"**Linéarité** : $\\displaystyle\\int_a^b\\left(\\alpha f(x)+\\beta g(x)\\right)\\mathrm{d}x=\\alpha\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x+\\beta\\displaystyle\\int_a^b g(x)\\,\\mathrm{d}x$.",
+					"**Positivité** : si $a\\leqslant b$ et $f(x)\\geqslant0$ pour tout $x$ de $[a;b]$, alors $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x\\geqslant0$.",
+					"**Intégration des inégalités** : si $a\\leqslant b$ et $f(x)\\leqslant g(x)$ pour tout $x$ de $[a;b]$, alors $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x\\leqslant\\displaystyle\\int_a^b g(x)\\,\\mathrm{d}x$.",
+					"Attention : il faut $a\\leqslant b$ ; et la réciproque est fausse, une intégrale positive ne dit pas que $f$ est positive.",
+					"Exemple : si $\\displaystyle\\int_a^b f=3$ et $\\displaystyle\\int_a^b g=-1$, alors $\\displaystyle\\int_a^b\\left(2f-g\\right)=2\\times3-(-1)=7$.",
+					"Exemple : sur $[0;1]$, $0\\leqslant x^2\\leqslant x$, donc $0\\leqslant\\displaystyle\\int_0^1 x^2\\,\\mathrm{d}x\\leqslant\\displaystyle\\int_0^1 x\\,\\mathrm{d}x=\\dfrac{1}{2}$."
+				]
+			},
+			"hint": "Pense à l'aire : une fonction positive a une aire positive, si l'on va de gauche à droite."
+		},
+		{
+			"statement": "On sait que $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x=3$ et $\\displaystyle\\int_a^b g(x)\\,\\mathrm{d}x=-1$. Que vaut $\\displaystyle\\int_a^b\\left(2f(x)-g(x)\\right)\\mathrm{d}x$ ? Et que dire de $\\displaystyle\\int_0^1 x^2\\,\\mathrm{d}x$, sachant que $0\\leqslant x^2\\leqslant x$ sur $[0;1]$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ et $g$ sont continues sur un intervalle $I$, $a$ et $b$ sont dans $I$, $\\alpha$ et $\\beta$ sont des réels.",
+					"**Linéarité** : $\\displaystyle\\int_a^b\\left(\\alpha f(x)+\\beta g(x)\\right)\\mathrm{d}x=\\alpha\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x+\\beta\\displaystyle\\int_a^b g(x)\\,\\mathrm{d}x$.",
+					"**Positivité** : si $a\\leqslant b$ et $f(x)\\geqslant0$ pour tout $x$ de $[a;b]$, alors $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x\\geqslant0$.",
+					"**Intégration des inégalités** : si $a\\leqslant b$ et $f(x)\\leqslant g(x)$ pour tout $x$ de $[a;b]$, alors $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x\\leqslant\\displaystyle\\int_a^b g(x)\\,\\mathrm{d}x$.",
+					"Attention : il faut $a\\leqslant b$ ; et la réciproque est fausse, une intégrale positive ne dit pas que $f$ est positive.",
+					"Exemple : si $\\displaystyle\\int_a^b f=3$ et $\\displaystyle\\int_a^b g=-1$, alors $\\displaystyle\\int_a^b\\left(2f-g\\right)=2\\times3-(-1)=7$.",
+					"Exemple : sur $[0;1]$, $0\\leqslant x^2\\leqslant x$, donc $0\\leqslant\\displaystyle\\int_0^1 x^2\\,\\mathrm{d}x\\leqslant\\displaystyle\\int_0^1 x\\,\\mathrm{d}x=\\dfrac{1}{2}$."
+				]
+			},
+			"hint": "Sépare l'intégrale en deux, puis intègre l'inégalité."
+		}
+	],
+	"testSpecs": []
+}

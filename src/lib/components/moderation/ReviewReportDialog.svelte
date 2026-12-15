@@ -30,6 +30,7 @@
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import RestrictUserDialog from './RestrictUserDialog.svelte';
 	import ReportedMessageContent from './ReportedMessageContent.svelte';
+	import ReportedMessageAttachments from './ReportedMessageAttachments.svelte';
 	import { CheckCircle, XCircle, AlertTriangle, Loader2, Trash2, UserX } from '@lucide/svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { formatDistanceToNow, format } from 'date-fns';
@@ -69,6 +70,14 @@
 		is_reported_message: boolean;
 	}
 
+	// Pièce jointe du message signalé (écart L143), rendue par l'API de contexte
+	interface ReportedAttachment {
+		id: string;
+		file_name: string;
+		file_type: string;
+		file_size: number;
+	}
+
 	// Component Props
 	interface Props {
 		open?: boolean;
@@ -86,6 +95,7 @@
 	let reviewNotes = $state('');
 	let isSubmitting = $state(false);
 	let contextMessages = $state<ContextMessage[]>([]);
+	let reportedAttachments = $state<ReportedAttachment[]>([]);
 	let isLoadingContext = $state(false);
 
 	/**
@@ -225,6 +235,7 @@
 		restrictUser = false;
 		reviewNotes = '';
 		contextMessages = [];
+		reportedAttachments = [];
 	}
 
 	/**
@@ -237,13 +248,16 @@
 			if (response.ok) {
 				const data = await response.json();
 				contextMessages = data.messages || [];
+				reportedAttachments = data.reported_attachments || [];
 			} else {
 				console.error('Failed to load context:', await response.text());
 				contextMessages = [];
+				reportedAttachments = [];
 			}
 		} catch (error) {
 			console.error('Failed to load context:', error);
 			contextMessages = [];
+			reportedAttachments = [];
 		} finally {
 			isLoadingContext = false;
 		}
@@ -270,6 +284,7 @@
 			restrictUser = false;
 			reviewNotes = '';
 			contextMessages = [];
+			reportedAttachments = [];
 			// Load context messages
 			loadContext(report.message_id);
 		}
@@ -348,6 +363,10 @@
 									content={report.message_content}
 									plainText={report.message_plain_text}
 								/>
+								<ReportedMessageAttachments
+									messageId={report.message_id}
+									attachments={reportedAttachments}
+								/>
 							</div>
 						{:else}
 							<div class="space-y-2">
@@ -373,6 +392,13 @@
 											</span>
 										</div>
 										<ReportedMessageContent content={msg.content} plainText={msg.plain_text} />
+										{#if msg.is_reported_message}
+											<!-- Message signalé seulement, jamais le contexte (L143) -->
+											<ReportedMessageAttachments
+												messageId={msg.id}
+												attachments={reportedAttachments}
+											/>
+										{/if}
 									</div>
 								{/each}
 							</div>

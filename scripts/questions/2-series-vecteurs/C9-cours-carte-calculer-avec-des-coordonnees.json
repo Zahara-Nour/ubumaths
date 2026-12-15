@@ -1,0 +1,34 @@
+{
+	"id": "f7ed03ed-55ed-4b36-9840-e0781c939434",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > coordonnées",
+		"point": "2-300"
+	},
+	"title": "Cours : calculer avec des coordonnées",
+	"description": "Carte de cours : coordonnées de AB, de u + v, de ku, égalité, norme en base orthonormée",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une base, comment calcule-t-on les coordonnées de $\\overrightarrow{AB}$, de $\\vec{u}+\\vec{v}$, de $k\\vec{u}$ ? Et la norme de $\\vec{u}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\textcolor{{{color:primary.0}}}{\\overrightarrow{AB}\\begin{pmatrix}x_B-x_A\\\\y_B-y_A\\end{pmatrix}}$ : arrivée moins départ.",
+					"Avec $\\vec{u}\\begin{pmatrix}x\\\\y\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}x'\\\\y'\\end{pmatrix}$ : $\\vec{u}+\\vec{v}\\begin{pmatrix}x+x'\\\\y+y'\\end{pmatrix}$ et $k\\vec{u}\\begin{pmatrix}kx\\\\ky\\end{pmatrix}$.",
+					"$\\vec{u}=\\vec{v}$ si et seulement si $x=x'$ et $y=y'$.",
+					"Dans une base **orthonormée** : $\\textcolor{{{color:primary.0}}}{\\|\\vec{u}\\|=\\sqrt{x^2+y^2}}$."
+				]
+			},
+			"hint": "Pense « arrivée moins départ » pour un vecteur entre deux points."
+		}
+	],
+	"testSpecs": []
+}

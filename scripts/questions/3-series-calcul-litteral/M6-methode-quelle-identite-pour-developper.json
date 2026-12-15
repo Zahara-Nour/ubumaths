@@ -1,0 +1,180 @@
+{
+	"id": "66de03a6-eb4f-4fb4-9de1-e287eb18f17e",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-016"
+	},
+	"title": "Méthode : quelle identité remarquable pour développer",
+	"description": "Reconnaître l'identité et ses termes a et b (pièges : identité voisine, a = 3 au lieu de 3x, a et b échangés)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour développer $(3x-2)^2$, quelle identité utiliser ?\n\n```choix\n- $(a-b)^2=a^2-2ab+b^2$ avec $a=3x$ et $b=2$\n- $(a+b)^2=a^2+2ab+b^2$ avec $a=3x$ et $b=2$\n- $(a-b)^2=a^2-2ab+b^2$ avec $a=3$ et $b=2$\n- $(a+b)(a-b)=a^2-b^2$ avec $a=3x$ et $b=2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est le carré d'une **différence** : $(a-b)^2=a^2-2ab+b^2$.",
+					"Le premier terme est $a=\\textcolor{{{color:primary.0}}}{3x}$ en entier, pas seulement $3$ ; $b=2$."
+				]
+			},
+			"hint": "Regarde la forme de l'expression : un carré d'une somme, d'une différence, ou un produit d'une somme par une différence ?"
+		},
+		{
+			"statement": "Pour développer $(x+7)(x-7)$, quelle identité utiliser ?\n\n```choix\n- $(a+b)(a-b)=a^2-b^2$ avec $a=x$ et $b=7$\n- $(a-b)^2=a^2-2ab+b^2$ avec $a=x$ et $b=7$\n- $(a+b)^2=a^2+2ab+b^2$ avec $a=x$ et $b=7$\n- $(a+b)(a-b)=a^2-b^2$ avec $a=7$ et $b=x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est le produit d'une **somme** par une **différence** des mêmes termes : $(a+b)(a-b)=a^2-b^2$.",
+					"$a=x$ est le terme qui ne change pas de signe, $b=7$ celui qui change : le résultat est $\\textcolor{{{color:primary.0}}}{x^2-49}$."
+				]
+			},
+			"hint": "Regarde la forme de l'expression : un carré d'une somme, d'une différence, ou un produit d'une somme par une différence ?"
+		},
+		{
+			"statement": "Pour développer $(2x+5)^2$, quelle identité utiliser ?\n\n```choix\n- $(a+b)^2=a^2+2ab+b^2$ avec $a=2x$ et $b=5$\n- $(a+b)(a-b)=a^2-b^2$ avec $a=2x$ et $b=5$\n- $(a+b)^2=a^2+2ab+b^2$ avec $a=2$ et $b=5$\n- $(a-b)^2=a^2-2ab+b^2$ avec $a=2x$ et $b=5$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est le carré d'une **somme** : $(a+b)^2=a^2+2ab+b^2$.",
+					"Le premier terme est $a=\\textcolor{{{color:primary.0}}}{2x}$ en entier ; $b=5$."
+				]
+			},
+			"hint": "Regarde la forme de l'expression : un carré d'une somme, d'une différence, ou un produit d'une somme par une différence ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(a − b)², a = 3x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : identité voisine (a + b)²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a = 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (a + b)(a − b)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(a + b)(a − b), a = x",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (a − b)²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (a + b)²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a et b échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(a + b)², a = 2x",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (a + b)(a − b)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a = 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (a − b)²",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

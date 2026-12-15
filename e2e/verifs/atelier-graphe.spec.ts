@@ -94,7 +94,7 @@ test('#1405 — sin(x)/x dézoomé : aucune asymptote verticale', async ({ page 
 	expect(await settledVerticalCount(page)).toBe(0);
 });
 
-/** Les lectures dessinées depuis la console : le texte de leurs deux étiquettes (« 2 4 ») */
+/** Les lectures dessinées depuis la console : le texte de leur étiquette unique, collée au point (« f(2) = 4 », becfc8775b) */
 async function consoleReadings(page: Page): Promise<string[]> {
 	return page
 		.locator('.image-readings g[data-source="console"]')
@@ -154,17 +154,17 @@ test('lecture graphique — losange glissé ou au clavier, lectures de la consol
 		await expect(handle).toHaveAttribute('aria-valuenow', String(dragged + 0.5));
 	}
 
-	// f(2) dans la console : pointillés de 2 à 4, qui restent
+	// f(2) dans la console : pointillés et étiquette « f(2) = 4 », qui restent
 	await calc(page, 'f(2)');
-	await expect.poll(() => consoleReadings(page)).toEqual(['2 4']);
+	await expect.poll(() => consoleReadings(page)).toEqual(['f(2) = 4']);
 	// f(-1), f(3), f(5) : seules les 3 dernières restent
 	for (const input of ['f(-1)', 'f(3)', 'f(5)']) await calc(page, input);
-	await expect.poll(() => consoleReadings(page)).toEqual(['-1 1', '3 9', '5 25']);
+	await expect.poll(() => consoleReadings(page)).toEqual(['f(-1) = 1', 'f(3) = 9', 'f(5) = 25']);
 
 	// f(x) = √x et f(-1) : rien en −1 (f(3) et f(5) se relisent sur la nouvelle courbe)
 	await calc(page, 'f(x) = sqrt(x)');
 	await calc(page, 'f(-1)');
-	await expect.poll(() => consoleReadings(page)).toEqual(['3 ≈ 1,73', '5 ≈ 2,24']);
+	await expect.poll(() => consoleReadings(page)).toEqual(['f(3) ≈ 1,73', 'f(5) ≈ 2,24']);
 
 	// Décocher l'option : tout disparaît, losange compris
 	await page.getByRole('button', { name: 'Options de f', exact: true }).click();

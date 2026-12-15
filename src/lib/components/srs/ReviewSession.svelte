@@ -499,6 +499,7 @@
 						instance={currentCard.instance}
 						size="lg"
 						showHint
+						showCalculator
 						onHintOpen={() => (helped = true)}
 						onFlip={handleFlip}
 					/>

@@ -1,0 +1,60 @@
+{
+	"id": "70d5c443-415e-4f93-8e4a-b8f1dea108d3",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-408"
+	},
+	"title": "Méthode : longueur d'un arc dont l'angle est en degrés",
+	"description": "Étapes à ranger : convertir en radians, écrire ℓ = r × θ, remplacer, conclure.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut la longueur de l'arc intercepté par un angle au centre de $72^\\circ$ sur un cercle de rayon $5~\\unit{cm}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Convertir l'angle en radians : $72^\\circ=\\dfrac{72\\pi}{180}=\\dfrac{2\\pi}{5}$ rad\n- Écrire la formule $\\ell=r\\times\\theta$, avec $\\theta$ en radians\n- Remplacer : $\\ell=5\\times\\dfrac{2\\pi}{5}$\n- Conclure : $\\ell=2\\pi\\approx6{,}28~\\unit{cm}$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La formule $\\ell=r\\times\\theta$ ne vaut que pour un angle **en radians** : on convertit d'abord.",
+					"Puis on écrit la formule, on remplace, on calcule."
+				]
+			},
+			"hint": "Par quoi faut-il commencer, puisque l'angle est donné en degrés ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

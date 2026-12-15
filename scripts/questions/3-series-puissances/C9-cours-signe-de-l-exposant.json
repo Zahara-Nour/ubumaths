@@ -1,0 +1,127 @@
+{
+	"id": "cbae3564-db07-4326-8585-ec575fd9fa82",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Cours : le signe de l'exposant en notation scientifique",
+	"description": "Le signe de l'exposant : négatif pour un nombre plus petit que 1, positif pour un nombre plus grand que 10",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "En notation scientifique, $0{,}000\\,3$ s'écrit avec un exposant :\n\n```choix\n- négatif\n- positif\n- nul\n- qui dépend du chiffre $3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0{,}000\\,3$ est plus petit que $1$ : il faut diviser $3$ par $10$ plusieurs fois.",
+					"$0{,}000\\,3=3\\times10^{-4}$ : exposant $\\textcolor{{{color:primary.0}}}{\\text{négatif}}$."
+				]
+			},
+			"hint": "Compare le nombre à $1$ et à $10$."
+		},
+		{
+			"statement": "En notation scientifique, $52\\,000$ s'écrit avec un exposant :\n\n```choix\n- positif\n- négatif\n- nul\n- qui dépend du chiffre $5$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$52\\,000$ est plus grand que $10$ : il faut multiplier $5{,}2$ par $10$ plusieurs fois.",
+					"$52\\,000=5{,}2\\times10^{4}$ : exposant $\\textcolor{{{color:primary.0}}}{\\text{positif}}$."
+				]
+			},
+			"hint": "Compare le nombre à $1$ et à $10$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "négatif",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : positif",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dépend",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "positif",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : négatif",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dépend",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

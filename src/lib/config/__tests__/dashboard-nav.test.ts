@@ -158,18 +158,17 @@ describe('getNavLinks', () => {
 	describe('admin', () => {
 		it('ne touche pas aux items techniques (Schools, Users, etc.)', () => {
 			const lbls = labels(getNavLinks('admin'));
-			[
-				'Schools',
-				'Users',
-				'Classes',
-				'Dictionnaire',
-				'VIP Cards',
-				'CRON Jobs',
-				'Debug',
-				'Settings'
-			].forEach((label) => {
-				expect(lbls).toContain(label);
-			});
+			['Schools', 'Users', 'Classes', 'VIP Cards', 'CRON Jobs', 'Debug', 'Settings'].forEach(
+				(label) => {
+					expect(lbls).toContain(label);
+				}
+			);
+		});
+
+		// Écart D43 : le dictionnaire est au prof (onglet de « Mes contenus »)
+		it('ne mène plus au dictionnaire', () => {
+			const hrefs = getNavLinks('admin').map((link) => link.href);
+			expect(hrefs.some((href) => href.includes('dictionnaire'))).toBe(false);
 		});
 
 		it('inclut Tableau de bord en premier et footer en dernier', () => {

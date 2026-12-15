@@ -21,7 +21,7 @@ import type { MathNode, RelationNode } from '../types';
 // (`f` substitué en `((x+1)^2)`) ne serait pas reconnue
 import { explainExpansion, unwrapGrouping, type ExpansionSteps } from './expand-explained';
 import { isMonomial } from './expand-order';
-import { tidyUnderCondition, type UnderCondition } from './under-condition';
+import { simplifyWithCondition, tidyUnderCondition, type UnderCondition } from './under-condition';
 import { toLatex } from '../latex-generator';
 import { displayUnitsInLatex } from '../units/display';
 import { toCustom } from '../custom-generator';
@@ -222,8 +222,13 @@ export function expandAnswer(
 		if (answer.trim() === '') {
 			return { kind: 'inchangee', message: unchangedMessage(node, typed) };
 		}
-		// Le développement garde le domaine ; la simplification sous condition va plus loin
-		const under = tidyUnderCondition(explained.answer, { order: 'kept' });
+		// Le développement garde le domaine ; la simplification sous condition va plus loin.
+		// `tidy` seul ne refactorise pas le numérateur qu'on vient de développer
+		// (`(x+1)(x-1)/(x+1)` → `(x²−1)/(x+1)`) : le calcul de `.simplifier` le fait,
+		// et dit la même condition (V152)
+		const under =
+			tidyUnderCondition(explained.answer, { order: 'kept' }) ??
+			simplifyWithCondition(explained.answer).under;
 		return {
 			kind: 'developpee',
 			ast: explained.answer,

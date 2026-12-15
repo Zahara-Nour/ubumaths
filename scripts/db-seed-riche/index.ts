@@ -462,6 +462,7 @@ async function genererSuivi(
 	for (const a of activite.plan.assignations) {
 		assignations.push({
 			id: a.id,
+			worksheetId: a.worksheet_id,
 			classe:
 				activite.plan.assignationsClasses.find((x) => x.assignment_id === a.id)?.class_id ?? '',
 			exercicesDeFiche: await ids(

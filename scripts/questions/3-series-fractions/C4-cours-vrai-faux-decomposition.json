@@ -1,0 +1,106 @@
+{
+	"id": "17511ccd-b412-4ca3-b266-530c71d7b208",
+	"rangement": {
+		"noeud": "Arithmétique > Nombres premiers > décomposition en facteurs premiers",
+		"point": "3-010"
+	},
+	"title": "Cours : reconnaître une décomposition en facteurs premiers",
+	"description": "Reconnaître une décomposition en produit de facteurs premiers : un facteur qui n'est pas premier, une décomposition juste",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$60=2^2\\times15$ est la décomposition de $60$ en produit de facteurs premiers.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le produit vaut bien $60$, mais $15=3\\times5$ n'est pas premier.",
+					"La décomposition de $60$ est $2^2\\times3\\times5$."
+				]
+			},
+			"hint": "Pour chaque facteur, demande-toi : est-il premier ? Puis vérifie le produit."
+		},
+		{
+			"statement": "${{eval:2^a*9*p}}=2^{ {{a}} }\\times3^2\\times{{p}}$ est la décomposition de ${{eval:2^a*9*p}}$ en produit de facteurs premiers.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "p",
+					"expression": "5|7|11"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$2$, $3$ et ${{p}}$ sont premiers.",
+					"Et $2^{ {{a}} }\\times3^2\\times{{p}}={{eval:2^a}}\\times9\\times{{p}}={{eval:2^a*9*p}}$ : c'est bien sa décomposition."
+				]
+			},
+			"hint": "Pour chaque facteur, demande-toi : est-il premier ? Puis vérifie le produit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

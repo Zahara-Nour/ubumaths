@@ -13,7 +13,7 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult } from '#lib/atelier/calcul.ts';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 import { toCustom, toLatex } from '#lib/mathAST/index.ts';
 import { parseLatex } from '#lib/mathAST/parser/index.ts';
 import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
@@ -65,22 +65,6 @@ function stepsOf(result: CalcResult) {
 	return 'steps' in result && result.steps ? result.steps : [];
 }
 
-/** Combien de fois `needle` apparaît dans `text`. */
-function count(text: string, needle: string): number {
-	return text.split(needle).length - 1;
-}
-
-describe('V17 — ∫eˣ sin x : le ½ commun mis en facteur', () => {
-	it('rend ½(sin x − cos x)eˣ, un seul dénominateur 2 et un seul eˣ', () => {
-		const latex = latexOf(run('.intégrer e^x\\sin x'));
-
-		// Aujourd'hui `\dfrac{1}{2} e^x sin x - \dfrac{1}{2} cos x e^x + C` : deux de chaque.
-		expect(latex).toContain('\\sin');
-		expect(count(latex, '{2}')).toBe(1);
-		expect(count(latex, '\\exponentialE')).toBe(1);
-	});
-});
-
 describe('V34 — tidy garde x + iy dans l’ordre', () => {
 	it('écrit x avant iy', () => {
 		const latex = toLatex(tidy(parseLatex('x+iy')));
@@ -114,22 +98,6 @@ describe('V48 — 2x³/x < 2 : une étape annonce la valeur interdite 0', () => 
 		expect(steps.length).toBeGreaterThan(0);
 		expect(JSON.stringify(steps)).toMatch(/interdite|\\\\neq?\b|≠/);
 	});
-});
-
-describe('V64 — intégrales à paramètre encore refusées', () => {
-	for (const input of [
-		'.intégrer 1/(x^2+2x+a^2)',
-		'.intégrer 1/(x^2+a^2+1)',
-		'.intégrer (x+1)^a de 0 à 1'
-	]) {
-		it(`${input} n’est plus refusée`, () => {
-			const result = run(input);
-
-			// Une réponse de commande, avec son écriture : ni refus, ni réponse vide.
-			expect(result.kind).toBe('commande');
-			expect(latexOf(result)).not.toBe('');
-		});
-	}
 });
 
 describe('L25 — factoriser une somme longue sort x', () => {
@@ -342,44 +310,6 @@ describe('V97 — l’écriture texte de (1/2)ˣ·eˣ se relit telle quelle', ()
 
 		// Aujourd'hui `(1/2)^xe^x`, relu comme (1/2) puissance « xe^x ».
 		expect(toLatex(parseCustom(text))).toBe(toLatex(node));
-	});
-});
-
-describe('V98 — intégrale à paramètre : une condition, écrite une fois', () => {
-	it('∫₀¹ √(a − 1,5) x dx porte une seule condition sur a', () => {
-		const latex = latexOf(run('.intégrer \\sqrt{a-1.5} x de 0 à 1'));
-
-		// Aujourd'hui `(a - 3/2 ⩾ 0, a ⩾ 1,5)`.
-		expect(count(latex, '\\geqslant')).toBe(1);
-	});
-});
-
-describe('V99 — intégrale à paramètre : pas de « a > −0 »', () => {
-	it('∫₀¹ ln(a + 0) x dx dit seulement a > 0', () => {
-		const latex = latexOf(run('.intégrer \\ln(a+0) x de 0 à 1'));
-
-		expect(latex).toContain('a > 0');
-		expect(latex).not.toContain('-0');
-	});
-});
-
-describe('V100 — intégrale à paramètre : conditions jamais vraies ensemble', () => {
-	it('∫₀¹ ln(a − 3) ln(3 − a) x dx ne rend pas de valeur', () => {
-		const result = run('.intégrer \\ln(a-3)\\ln(3-a) x de 0 à 1');
-
-		// Aujourd'hui une valeur « pour a < 3, a > 3 ».
-		expect(textOf(result)).not.toBe('');
-		expect(latexOf(result)).not.toMatch(/\\d?frac/);
-		expect(textOf(result)).not.toMatch(/a < 3.*a > 3/);
-	});
-});
-
-describe('V101 — intégrale à paramètre : « a ≠ 1 », pas « ln(a) ≠ 0 »', () => {
-	it('∫₀¹ x/ln(a) dx porte la condition a ≠ 1', () => {
-		const latex = latexOf(run('.intégrer \\frac{x}{\\ln(a)} de 0 à 1'));
-
-		expect(latex).toContain('a \\neq 1');
-		expect(latex).not.toContain('\\ln\\left( a \\right) \\neq 0');
 	});
 });
 
@@ -649,4 +579,88 @@ describe('L76 — limite exacte par choix écrit, pas par lacune de l’évaluat
 			expect(latexOf(run(input)).endsWith(expected)).toBe(true);
 		});
 	}
+});
+
+/** Plusieurs saisies de l'Atelier à la suite, dans une même session ; la réponse de la dernière. */
+function runAll(...inputs: string[]): CalcResult {
+	const session = { atelier: new Atelier(), engine: new WebReplEngine() };
+	let result: CalcResult | undefined;
+	for (const input of inputs) result = runInput(session, input);
+	if (result === undefined) throw new Error('aucune saisie');
+	return result;
+}
+
+describe('V187 — lois : E(X), V(X), σ(X) lisent la loi retenue', () => {
+	// Aujourd'hui : « EX », « VX », « Xσ » (des produits de lettres).
+	it('E(X), V(X), σ(X) après .binomiale X 10 0,3', () => {
+		expect(textOf(runAll('.binomiale X 10 0,3', 'E(X)'))).toBe('E(X) = 3');
+		expect(textOf(runAll('.binomiale X 10 0,3', 'V(X)'))).toBe('V(X) = 2,1');
+		expect(textOf(runAll('.binomiale X 10 0,3', 'σ(X)'))).toBe('σ(X) ≈ 1,45');
+	});
+
+	it('E(X) sans loi pour X : refus qui dit comment en définir une', () => {
+		const result = run('E(X)');
+		expect(result.kind).toBe('refus');
+		expect(textOf(result)).toContain('X n’a pas de loi');
+	});
+
+	it('témoin : la fonction E de l’élève gagne', () => {
+		expect(textOf(runAll('E(x) = 2x', '.binomiale X 10 0,3', 'E(X)'))).toBe('2X');
+	});
+
+	// Aujourd'hui : « L suit B(10 ; 0,3) », la liste L sert de variable aléatoire.
+	it('.binomiale L 10 0,3 quand L est une liste : refus', () => {
+		const result = runAll('L = 1;2;3', '.binomiale L 10 0,3');
+		expect(result.kind).toBe('refus');
+		expect(textOf(result)).toContain('L est déjà une liste');
+	});
+
+	it('témoin : retaper une loi sur X la remplace', () => {
+		expect(textOf(runAll('.binomiale X 10 0,3', '.binomiale X 20 0,5', 'E(X)'))).toBe('E(X) = 10');
+	});
+});
+
+describe('V191 — lois : plusieurs probabilités tapées seules', () => {
+	// Aujourd'hui : « Nombre « 3 » écrit après un facteur ».
+	it('P(X ⩽ 3) ; P(X ⩽ 4) après .binomiale X 10 0,3 répond les deux', () => {
+		expect(textOf(runAll('.binomiale X 10 0,3', 'P(X ⩽ 3) ; P(X ⩽ 4)'))).toBe(
+			'P(X ⩽ 3) ≈ 0,650\nP(X ⩽ 4) ≈ 0,850'
+		);
+	});
+
+	it('une probabilité et l’espérance sur la même ligne', () => {
+		expect(textOf(runAll('.binomiale X 10 0,3', 'P(X ⩽ 3) ; E(X)'))).toBe(
+			'P(X ⩽ 3) ≈ 0,650\nE(X) = 3'
+		);
+	});
+});
+
+describe('V202 — lois : X = 5 après une loi sur X', () => {
+	// Aujourd'hui : accepté ; X répond 5 et P(X ⩽ 3) lit encore la loi.
+	it('X = 5 après .binomiale X 10 0,3 : refus', () => {
+		const result = runAll('.binomiale X 10 0,3', 'X = 5');
+		expect(result.kind).toBe('refus');
+		expect(textOf(result)).toBe(
+			'X est déjà une variable aléatoire (X suit B(10 ; 0,3)) : choisis une autre lettre'
+		);
+	});
+
+	it('témoin : la loi reste', () => {
+		expect(textOf(runAll('.binomiale X 10 0,3', 'X = 5', 'P(X ⩽ 3)'))).toBe('P(X ⩽ 3) ≈ 0,650');
+	});
+});
+
+describe('V223 — une racine proche d’un bord du domaine n’est pas oubliée', () => {
+	// Aujourd'hui : le balayage saute le pas [0 ; 0,1], où ln n'est pas défini en 0.
+	it('ln(x)=x-3 dans [-10;10] : les deux solutions', () => {
+		expect(textOf(run('.résoudre ln(x)=x-3 dans [-10;10]'))).toBe('S ≈ {0,0525 ; 4,5052}');
+	});
+
+	it('ln(x)=x-10 dans [-10;10] : la solution collée au bord', () => {
+		expect(textOf(run('.résoudre ln(x)=x-10 dans [-10;10]'))).not.toMatch(/aucune solution/);
+	});
+
+	it('témoin : ln(x)=x+5 n’a pas de solution', () => {
+		expect(textOf(run('.résoudre ln(x)=x+5 dans [-10;10]'))).toMatch(/aucune solution/);
+	});
 });

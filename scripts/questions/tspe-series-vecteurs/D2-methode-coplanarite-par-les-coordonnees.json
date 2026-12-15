@@ -1,0 +1,96 @@
+{
+	"id": "2ef75a32-cda6-4083-b2f9-1179aa7bf561",
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-339"
+	},
+	"title": "Méthode : les étapes d'une preuve de coplanarité par les coordonnées",
+	"description": "Étapes à ranger : montrer par les coordonnées qu'un point est dans un plan, qu'une droite est parallèle à un plan",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère de l'espace, on donne $A$, $B$, $C$ non alignés et un point $D$. On veut montrer que $D$ appartient au plan $(ABC)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Calculer les coordonnées de $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$.\n- Écrire $\\overrightarrow{AD}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AC}$ sur deux coordonnées : un système de deux équations.\n- Résoudre ce système : on trouve $a$ et $b$.\n- Vérifier que ces valeurs de $a$ et $b$ conviennent aussi pour la troisième coordonnée.\n- Conclure : $D$ appartient au plan $(ABC)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On traduit le but par $\\overrightarrow{AD}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AC}$.",
+					"Deux coordonnées donnent $a$ et $b$ ; la troisième sert de **vérification** : si elle échoue, $D$ n'est pas dans le plan."
+				]
+			},
+			"hint": "Commence par les vecteurs ; finis par la conclusion."
+		},
+		{
+			"statement": "Dans un repère de l'espace, on donne $A$, $B$, $C$ non alignés et une droite $(d)$ de vecteur directeur $\\vec{u}$. On veut montrer que $(d)$ est parallèle au plan $(ABC)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Calculer les coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$.\n- Écrire $\\vec{u}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AC}$ sur deux coordonnées : un système de deux équations.\n- Résoudre ce système : on trouve $a$ et $b$.\n- Vérifier que ces valeurs de $a$ et $b$ conviennent aussi pour la troisième coordonnée.\n- Conclure : $\\vec{u}$ est dans la direction du plan, donc $(d)$ est parallèle au plan $(ABC)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On traduit le but par $\\vec{u}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AC}$.",
+					"Deux coordonnées donnent $a$ et $b$ ; la troisième sert de vérification."
+				]
+			},
+			"hint": "Commence par les vecteurs ; finis par la conclusion."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

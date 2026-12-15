@@ -3,6 +3,7 @@ couvre:
   - 'src/lib/questions/**'
   - 'src/lib/exercises/**'
   - src/lib/validation/series.ts
+  - src/lib/series/series-filters.ts
   - src/lib/srs/generator.ts
   - src/lib/utils/answer-validator.ts
   - src/lib/utils/text-answer.ts
@@ -13,20 +14,22 @@ couvre:
   - src/lib/mathAST/cosmetic-transforms.ts
   - 'src/lib/questions/review/**'
   - 'src/lib/types/{question-display,question-template}.ts'
-  - 'src/lib/server/{evaluation-attempts,questions-bulk-status,template-publication,template-fact-sheet,grading-budget,corrected-detail,template-review,point-bounds,classification-node-error,classification-nodes,question-template-columns}.ts'
+  - 'src/lib/server/{evaluation-attempts,questions-bulk-status,template-publication,template-fact-sheet,grading-budget,corrected-detail,template-review,point-bounds,classification-node-error,classification-nodes,question-template-columns,templates-cache-headers}.ts'
   - 'src/routes/(protected)/dev/modeles/**'
   - src/lib/components/MathKeyboardClose.svelte
+  - src/lib/utils/series-keyboard.ts
   - 'src/lib/components/dev/**'
   - scripts/questions/reprise-verdicts.ts
   - src/lib/server/exercise-search-indexed.ts
   - src/lib/server/validation/questions.ts
   - src/lib/server/seen-in-class.ts
+  - src/lib/server/series-launch.ts
   - 'src/lib/components/questions/**'
   - 'src/lib/components/question-inputs/**'
   - src/lib/components/markdown/nodes/BlankInput.svelte
   - 'src/lib/components/{QuestionTemplateForm,SharedFieldsEditor,ChoiceCaseEditor,JsonEditor}.svelte'
   - 'src/lib/components/{QuestionTemplateCard,QuestionPreview*,QuestionCategoryFields,QuestionTemplateHelpDialogs,CategorySelector,CartQuestionCard,DisplayOptionsEditor,ValidationOptionsEditor,PrecisionEditor,VariableEditor,AnswerEditor,ExpectedErrorsEditor,CourseQuestionToggle}.svelte'
-  - 'src/lib/stores/{questionCart,questionCategories,questionTemplates}.svelte.ts'
+  - 'src/lib/stores/{questionCart,questionTemplates}.svelte.ts'
   - 'src/lib/components/series/{MySeriesPreview,MySeriesDock}.svelte'
   - src/lib/components/exercises/VariationEditor.svelte
   - 'src/routes/api/questions/**'
@@ -34,35 +37,237 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/series/**'
   - 'src/routes/(public)/automaths/**'
   - 'src/lib/components/free-practice/**'
+verifie: 2026-12-13
 ---
 
 # Questions, exercices de fiche, validation des réponses
 
 > Première doc de référence du module ; le savoir était éparpillé dans les journaux de
 > [`archive/wip/`](../archive/wip/) (cités ici pour le **pourquoi**, jamais pour le code).
-> Vérifié contre le code le 2026-10-11. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+
+## En clair
+
+### Ce que ça fait
+
+**Un modèle de question** est une recette, pas une question figée : « Développe (a + b)² »,
+où a et b sont tirés au hasard dans des bornes que l'auteur fixe. Chaque fois qu'un élève
+l'ouvre, Chiphre en tire **une question** neuve (une **instance**) : d'autres nombres, parfois
+une autre rédaction. Un même tirage se retrouve à l'identique : l'élève, le prof qui relit sa
+copie et la correction voient la même question.
+
+Un modèle a une ou plusieurs **variations** : plusieurs rédactions du même exercice, de
+difficulté équivalente (par exemple (a + b)² dans l'une, (a − b)² dans l'autre). Chaque élève en
+reçoit une au hasard.
+
+**Les réponses** se donnent dans des **cases**, placées dans l'énoncé :
+
+- une case à remplir au clavier (un nombre, une expression, un intervalle, une unité…), avec le
+  clavier de maths adapté à ce qu'on attend ;
+- une **case choix** (le QCM) : cocher une ou plusieurs propositions, à côté d'autres cases s'il
+  le faut (« Les points sont-ils alignés ? » sous une figure) ;
+- des **gestes** : placer un point sur une droite graduée, construire une figure, colorier,
+  ranger des étiquettes, compléter un tableau de variations, écrire un petit programme…
+
+Une **carte de cours** est un modèle à part : un recto (la question, « Énoncer le théorème de
+Pythagore ») et un verso (la réponse), sans case. L'élève se juge lui-même. Une **question de
+cours** est une question qui vérifie une connaissance (définition, propriété, méthode) ; une carte
+de cours en est toujours une.
+
+**Le jugement de la réponse** regarde deux choses : **la valeur** et **l'écriture**. 2x + 6 et
+2(x + 3) ont la même valeur ; si la question demande de développer, seule la première est bien
+écrite. L'élève voit l'un de trois verdicts :
+
+- **« Juste »** ;
+- **« ½ point »** : la réponse est juste mais son écriture, admise, n'est pas la meilleure
+  (« La réponse est juste, mais pas écrite sous la forme demandée. »), ou elle n'est bonne
+  qu'en partie (une case laissée vide, un QCM à plusieurs réponses coché en partie) ;
+- **« Faux »**, avec la bonne réponse. Une réponse de bonne valeur mais qui ne respecte pas la
+  forme demandée est aussi « Faux », avec un message qui dit quoi réécrire (« La réponse doit
+  être écrite sous forme de produit. », « Arrondis comme demandé. », « N'oublie pas le
+  symbole %. »).
+
+Deux réponses de même valeur sont comptées égales même quand elles s'écrivent très différemment
+(tan x et sin x / cos x). Quand l'énoncé dit « Soit x > 0 », le modèle peut le déclarer : la
+réponse n'est alors jugée que pour x > 0. Une **erreur prévue** par l'auteur (oublier le double
+produit) reçoit son propre message.
+
+**La correction** suit le verdict : d'abord ce qu'il fallait trouver, à côté de la réponse de
+l'élève, puis l'explication. Elle s'ouvre **courte** ; un seul bouton, « Voir le détail »,
+déplie les calculs intermédiaires, rappels, méthodes et mises en garde que l'auteur a marqués. Un
+**coup de pouce** (un indice qui ne donne jamais la réponse), quand l'auteur en a écrit un, peut
+s'ouvrir avant de répondre en Saisie, en Flash-cards et en révision ; jamais ailleurs (Contrôle
+blanc, Course aux nombres, En classe, contrôles, combats), ni sur une carte de cours.
+
+**Où servent les modèles** :
+
+- dans les **séries** : une liste de modèles, chacun répété un certain nombre de fois, que l'on
+  passe sous une **forme** au choix : Flash-cards, Saisie, Contrôle blanc, Course aux nombres,
+  En classe (projetée au tableau), et aussi le Grand Prix et la Bataille contre le Czar ;
+- dans **Automaths**, ouvert à tous sans compte : un niveau, une notion, jusqu'à dix questions ;
+- dans les **contrôles** du prof ([évaluations](evaluations.md)), notés pour de vrai ;
+- dans les **révisions** de l'élève : un modèle publié (sauf question de cours) entre dans son
+  paquet de révisions du programme ([srs](srs.md)) ;
+- dans les **fiches d'automatismes**, figées pour toute la classe ([fiches](fiches-et-pdf.md)).
+
+Les exercices des fiches (rédigés, avec énoncé et corrigé) sont une autre chose : voir
+[exercices](exercices.md).
+
+**Rangement.** Chaque modèle est rangé dans l'arbre des notions (branche, notion, sous-notion),
+avec un **niveau de difficulté** qui l'ordonne dans sa notion, des **niveaux scolaires** (6e,
+2de…) et, pour chaque programme, le **point du programme** qu'il permet de valider.
+
+**Brouillon ou publié.** Un modèle en brouillon n'est proposé à aucun élève. Pour
+être publié, il doit passer un contrôle : ses tests réussissent (au moins une réponse juste
+écrite et vérifiée par variation), et 50 tirages de chaque variation se font sans erreur. Un
+modèle publié qui ne passe plus le contrôle ne se modifie qu'après l'avoir repassé en brouillon.
+
+<!-- capture: /automaths/test?modeles=%5B%7B%22templateId%22%3A%2218e2afca-3e36-4dfc-b92b-38c9a6f4bb1a%22%2C%22quantity%22%3A1%2C%22delay%22%3A60%7D%5D&mode=typing&graine=7 compte=eleve -->
+
+![Une question tirée du modèle « Développer (a + b)² et (a − b)² », en Saisie, sur le téléphone de l'élève](images/question-eleve.webp)
+
+### Comment s'en servir
+
+**L'admin (ou le prof, après avoir donné le mot de passe de l'admin) — écrire un modèle** :
+menu « Questions », page « Banque de Questions ».
+
+1. Onglets « Brouillons » et « Publiés », « Filtres et tri » (type, niveau, branche et notion,
+   recherche par titre, difficulté, questions de cours). Sur chaque ligne : « Aperçu »,
+   « Modifier », « Dupliquer », « Supprimer ».
+2. « Nouvelle Question » ouvre l'éditeur, fait de cartes :
+   - « Informations générales » : titre, description, type (« Texte à trous » ou « Carte de
+     cours »), délai ;
+   - « Rangement » : la notion et le niveau de difficulté ; les « Niveaux scolaires » ;
+   - les réglages du modèle : consigne, « Question de cours », « Calculatrice » (un bouton sous
+     l'énoncé, avec les applications permises), « Hypothèses de l'énoncé », « Nettoyer les
+     coefficients (1x → x, +0) » ;
+   - « Variations de la question » : un onglet par variation, avec son « Énoncé », ses
+     « Variables », sa « Réponse », sa « Correction (optionnel) », son « Coup de pouce
+     (optionnel) » et, repliées, ses « Surcharges » (forme demandée, message si la forme n'est
+     pas respectée, règles de jugement). Chaque carte a son aide (« ? »).
+3. « Tests » : écrire des réponses d'élève et ce qu'elles doivent recevoir (juste, juste mais
+   perfectible, forme refusée, faux, vide) ; le contrôle de publication les rejoue. Une carte de
+   cours n'a pas de test.
+4. « Enregistrer brouillon » ou « Publier ». Un refus s'affiche dans l'encadré « Erreurs à
+   corriger : ». Un modèle publié a « Enregistrer » (il reste publié et repasse le contrôle) et
+   « Repasser en brouillon » (« Ce modèle ne sera plus proposé aux élèves »).
+5. Sur la page « Modifier », la carte « Points de programme » : pour chaque programme, le point
+   que la question permet de valider.
+6. Publier ou dépublier en nombre : cocher dans la liste, « Publier la sélection » ou « Repasser
+   en brouillon » ; un modèle qui ne passe pas le contrôle reste en brouillon, avec sa raison.
+
+<!-- capture: /dashboard/admin/questions/18e2afca-3e36-4dfc-b92b-38c9a6f4bb1a/edit compte=admin zone="[data-slot=card]:has(> [data-slot=card-header] [aria-label*=nonc])" -->
+
+![L'énoncé d'une variation dans l'éditeur : le texte avec ses variables à gauche, l'aperçu à droite](images/question-editeur.webp)
+
+**David — relire les modèles** : page « Revue des modèles de questions », dans les pages de dev.
+L'arbre des programmes (programme, branche, notion, sous-notion) liste les modèles, avec des
+totaux « validés », « à revoir », « sans verdict », « modifiés depuis leur verdict ». Les filtres
+gardent un verdict, un statut, les modèles avec alerte, un titre ou un point du programme. Chaque
+modèle a sa fiche (niveaux, rangement, point du programme, plages des nombres tirés, tests,
+aperçu de chaque variation) et un verdict : « ✅ Validé » ou « 🔶 À revoir », avec un commentaire.
+En choisissant une série, la page montre ses modèles dans l'ordre, et « Parcours » la fait passer
+comme un élève (Flash-card, Contrôle blanc, En classe).
+
+<!-- capture: /dev/modeles compte=admin -->
+
+![La page de relecture des modèles : totaux des verdicts et filtres](images/question-relecture.webp)
+
+**Le prof — composer une série** : dans Automaths, le bouton « Catalogue des questions » (recherche, niveau,
+parcours par programme ou par notions). Chaque question a « Ajouter à ma série ». Le bouton « Voir
+ma série » ouvre « Ma série » : « Commencer » (choisir la forme), « Partager » (un lien ou un QR
+code, avec ou sans forme imposée), « Vider ma série » et, pour le prof, « Enregistrer comme
+série ». Les séries enregistrées sont dans le menu « Séries » (page « Mes séries ») : les
+modifier (titre, niveau, nombre de questions par modèle), dupliquer, partager. Un contrôle se fait à partir d'une série
+([évaluations](evaluations.md)).
+
+**L'élève (ou un visiteur sans compte) — Automaths** : « Tu es en quelle classe ? », puis une
+branche du programme, puis une notion ; la forme (« Saisie », « Flash-cards », « Contrôle
+blanc ») et « C'est parti ! ». Pour chaque question : répondre, « Valider », lire le verdict et la
+correction (« Voir le détail »). En Flash-cards, il retourne la carte (« Voir la correction ») et
+se juge : « Pas réussi » ou « Réussi ». Le même jeu de boutons sert pour les cartes de cours.
+
+### Les décisions et pourquoi
+
+- **Corriger dans le navigateur, sauf pour une note** (ADR 0001 du 2026-09-13, ADR 0015 du
+  2026-09-30) : hors contrôle, un élève qui tricherait n'embellirait que ses propres
+  statistiques, et corriger sur le serveur coûterait cher. Un contrôle noté est corrigé par le
+  serveur (le Grand Prix aussi, depuis le 2026-12-10, ADR 0052), et rien de la réponse ne part
+  dans la page de l'élève, pas même dans l'énoncé d'un geste.
+- **Réduire pour comparer, jamais pour écrire** (2026-09-20, ADR 0006) : le juge simplifie les
+  deux réponses pour les comparer, mais l'écriture se juge sur ce que l'élève a tapé.
+  (x² − y²)/(x − y) et x + y sont comptés égaux.
+- **Les hypothèses de l'énoncé** (2026-09-29, ADR 0012) : sans elles, « Soit x > 0, simplifie
+  xᵃ·xᵇ » comptait faux la bonne réponse.
+- **La forme est exigée par défaut** (2026-09-29, ADR 0013) : quand il faut transformer une
+  expression (développer, factoriser), l'écriture est l'objet de l'exercice ; quand il faut
+  trouver une expression, l'auteur assouplit, question par question.
+- **Carte de cours** (2026-09-28, ADR 0009) : reprise des questions « Flash » de l'ancienne
+  application ; jamais notée, donc retirée du Contrôle blanc, de la Course et des contrôles.
+- **Auto-évaluation : le meilleur résultat du jour** (2026-09-30, ADR 0016) : l'élève peut
+  refaire une carte, mais un seul résultat par jour compte pour ses révisions, pour qu'il ne les
+  repousse pas en se déclarant juste en boucle, sans le pénaliser s'il réussit le soir.
+- **Correction courte, détail à la demande** (2026-10-02, ADR 0017) : demandé par David ; le
+  détail est marqué dans le texte de la correction par l'auteur.
+- **Le QCM est une case** (2026-10-26, ADR 0033) : pour répondre oui ou non à côté d'une figure,
+  il fallait taper du texte ; tous les QCM ont été réécrits en cases choix.
+- **Une série est une liste de modèles** (2026-11-04, ADR 0035) : elle enregistrait des
+  catégories, mais une catégorie ne contenait qu'un modèle ; plusieurs modèles cohabitent
+  maintenant dans une notion.
+- **Cinq formes, deux boutons** (2026-11-11, ADR 0037) : Saisie ajoutée, l'ancien Entraînement
+  devient Contrôle blanc (note non enregistrée), et partout la même auto-évaluation « Réussi /
+  Pas réussi ».
+- **Un programme Python n'est jamais corrigé par le serveur** (2026-11-28) : il tourne dans le
+  navigateur de l'élève ; un modèle qui en demande un est donc retiré des contrôles.
+
+### Ce qu'on pourrait améliorer
+
+- Libellés (relevés dans le code) : « Banque de Questions » et « Nouvelle Question »
+  (majuscules) ; « Vérifier que la réponse est un nombre valide » à l'infinitif quand les autres
+  messages tutoient ; les verdicts des tests en anglais (« bad_form »…) ; « Apercu » et
+  « inserer » sans accents dans l'éditeur ; dans la relecture, « Tout retirer » qui retire en
+  fait de nouvelles questions au sort.
+- « Export PDF », dans « Ma série », n'exporte rien : il annonce une fonction à venir.
+- Relecture : une durée laissée à « par défaut » compte pour 0 seconde dans les totaux d'une
+  série.
+- Écrire un modèle : le message « Fonction inconnue » ne cite pas toutes les fonctions qui
+  existent (factorielle, binomial, pgcd, modulo) ; une factorielle d'un nombre tiré négatif fait
+  échouer le tirage au lieu d'en refaire un ; l'autocomplétion promise pour certaines cases
+  n'existe pas.
+- À l'écran : sur téléphone, des droites graduées trop serrées pour viser une graduation, et la
+  dernière graduation de l'axe des fréquences cumulées coupée ; dans les captures sous Safari, le
+  verso d'une carte de cours se voit en miroir à travers le recto (à confirmer sur un vrai
+  iPhone).
+- Messages ciblés : dans deux modèles publiés, des erreurs prévues tombent parfois sur la bonne
+  réponse et leur message manque.
+- Les modèles écrits avant la correction automatique gardent une correction tapée à la main ; ils
+  passent à la nouvelle au fil des relectures.
+- Un élève connecté peut savoir qu'un modèle en brouillon existe et à quels points du programme
+  il se rattache (jamais son contenu).
 
 ## À quoi ça sert
 
 Un professeur (ou l'admin) rédige des **modèles de question** paramétrés ; le moteur en tire des
 **instances** (une par élève, par graine), les affiche, juge la réponse de l'élève (valeur **et**
 écriture), puis montre une **correction**. Les instances alimentent les **séries** (Automaths, en
-classe, flash-cards, contrôle blanc, course aux nombres, évaluation), les paquets **SRS** et les
-**fiches**.
+classe, flash-cards, saisie, contrôle blanc, course aux nombres, contrôle), les paquets **SRS** et
+les **fiches**.
 
 Termes ([CONTEXT.md](../../CONTEXT.md), sections « Les questions » et « Les usages des questions ») :
 modèle de question, variation, instance, case, case choix, QCM, question de cours, carte de cours, résultat
 attendu, correction concise / détaillée, détail, motif de forme, série, série figée, relecture,
-évaluation, tentative. ⚠️ « Publier » a trois sens (même fichier) : ici, c'est
-`question_templates.status`.
+contrôle, trace. ⚠️ « Publier » a déjà trois autres sens (même fichier, encadré « Publier ») : ici,
+c'est `question_templates.status`.
 
 Hors sujet : le moteur mathématique ([mathast/](mathast/README.md)), la notation ubumark
 ([notation-unites](../pratiques/notation-unites.md), [fiches-exercices](../pratiques/fiches-exercices.md)),
 le SRS ([srs.md](srs.md)).
 
+_Vérifié le 2026-12-08._
+
 ## Carte du code
 
-### `src/lib/questions/` — le moteur des modèles (208 fichiers suivis, 118 fichiers de test)
+### `src/lib/questions/` — le moteur des modèles (445 fichiers suivis, 289 fichiers de test)
 
 - `src/lib/questions/types.ts` — **Le contrat** : `QuestionTemplate`, `QuestionVariation`, `SharedVariationDefaults`, `TemplateBlank`, `BlankDefaults`, `InstanceBlank`, `QuestionInstance`, `ValidationStatus`, `ConstraintId`, `RequiredForm`, `ValidationRule`, `GeneratedSteps`, `TestSpec`. Aussi `getQuestionType`, `isCourseCard`, `isCourseQuestion`, `mapDbTemplateToForm`.
 - `src/lib/questions/template-schema.ts` — Schéma Zod **strict** `questionTemplateSchema` (éditeur JSON, `checkTemplate`).
@@ -72,7 +277,7 @@ le SRS ([srs.md](srs.md)).
 - `intervals/`, `equations/`, `vectors/`, `matrices/`, `calculus/`, `resolution/`, `parametric/` — Une chaîne de jugement par **nature de case** (`AnswerKind`) : `interval-answer.ts`, `equation-answer.ts`, `vector-answer.ts`, `matrix-answer.ts`, `primitive-answer.ts` + `differential-equation-answer.ts`, `resolution-answer.ts` (équation résolue ligne par ligne ; `resolution-lines.ts` : lignes ↔ valeur de la case), `parametric/parametric-line-answer.ts` (droite paramétrique de l'espace ; `parametric-lines.ts` : lignes ↔ valeur de la case). Les `keyboard-*.ts` sont les claviers MathLive de ces cases.
 - `units/` — Correction des cases à unité : `parser.ts`, `validator.ts` (`validateQuantityAnswer`), `quantity-comparison.ts` (`compareQuantities`), messages (`feedback.ts`), `student-input.ts`, calcul écrit par l'élève (`student-calculation.ts`), durées composées (`composite-duration.ts`, h-min-s puis jours, semaines, mois, années le 2026-11-30, mots en majuscule et « et » entre deux termes (outil 109), raccourcis de MathLive pris dans un nom de durée coupés dans le champ d'une case à unité (`withoutDurationWordShortcuts`, posé par `FillBlanksInput.svelte`, 2026-12-01) ; attendu composé de `{{eval}}` lu en une durée : `singleExpectedDuration`, 2026-11-03), touches du clavier par grandeur (`keyboard-units.ts`, octets compris depuis le 2026-10-13) — contrat : [grandeurs.md](grandeurs.md).
 - `combinatorics/` — Clavier du dénombrement ; la notation non calculée est jugée par `combinatorial-notation.ts`.
-- `parser/color-parser.ts`, `colors.ts` — Couleurs dans les énoncés (palettes ; `colors.ts` sert aussi l'atelier).
+- `parser/color-parser.ts`, `colors.ts` — Couleurs dans les énoncés (palettes ; références `{{color:…}}` résolues par `generator/content-resolver.ts`).
 - `src/lib/questions/required-form-validator.ts` — `requiredForm` : `checkRequiredForm`, `requiredFormVerdict` (`ok` / `acceptable` / `violated`), `judgeRequiredForm` (verdict + message de la réponse), `REQUIRED_FORM_FEEDBACK`. Produit de facteurs premiers : `prime-factors-form.ts`. Formes complexes : `complex-forms.ts` (base de `re^{iθ}` : la constante `euler()` ; `i` : le nœud `complex(0, 1)`, lettre comme `\imaginaryI`).
 - `src/lib/questions/validation-rule-evaluator.ts` — `validationRules` : `evaluateRule`, `evaluateRules`, `createEvaluationContext`.
 - `src/lib/questions/constraint-validators.ts` — Ancien jeu de contrôles cosmétiques sur le LaTeX brut. **En service : `checkUnit` et `checkReducedFractions` seulement** (les anciens contrôles, morts, ont été retirés ; le jugement passe par `cosmetic-transforms.ts`).
@@ -86,23 +291,28 @@ le SRS ([srs.md](srs.md)).
 - Case choix — `choice-case.ts` (réponse « 0;2 », positions affichées → indices d'origine), `choices.ts` (`statusFromChoices`, `choiceLetter`).
 - Cours — `course-card.ts` (`excludeCourseCards`, `seriesFormExcludesCourseCards`), `course-question.ts`.
 - Case programme Python — `python/` (outil 49) : `python-answer.ts` (valeur de la case = code + verdict, `python1:` + JSON ; attendu `python-attendu1:` + JSON), `judge-python-case.ts` (`judgePythonCase`, dans le navigateur), `python-case.ts` (`hasPythonCase`, `excludePythonCases`).
-- Séries et évaluations — `series-items.ts` (`drawSeriesQuestions`, `buildSeriesItems`), `series-draw.ts` (variations réparties, doublons refusés, `variationOfSeed`, `distinctQuestionCount`, `distinctLimit`), `grading.ts` (`gradeQuestion`, `gradeOutOf20`), `public-question.ts` (`toPublicQuestion`, `toDisplayInstance`), `submission.ts` (copie d'un contrôle : réponses, durée et fin de chaque question, même vide), `series-trace.ts` (`buildSeriesTrace`, `createTraceRecorder` : une trace par question d'une série libre, ADR 0038 — voir [evaluations.md](evaluations.md)).
+- Séries et évaluations — `series-items.ts` (`drawSeriesQuestions`, `buildSeriesItems`), `series-draw.ts` (variations réparties, doublons refusés, `variationOfSeed`, `distinctQuestionCount`, `distinctLimit`), `series-views.ts` (multivue d’En classe : `drawOtherViews`), `grading.ts` (`gradeQuestion`, `gradeOutOf20`), `public-question.ts` (`toPublicQuestion`, `toDisplayInstance`), `submission.ts` (copie d'un contrôle : réponses, durée et fin de chaque question, même vide), `series-trace.ts` (`buildSeriesTrace`, `createTraceRecorder` : une trace par question d'une série libre, ADR 0038 — voir [evaluations.md](evaluations.md)).
 - Catalogue, éditeur, publication — `catalogue.ts`, `catalogue-search.ts` (recherche du catalogue Automaths), `series-summary.ts` (nombre et durée de « Ma série »), `classification-tree.ts` (chemin d'un nœud, cascade du sélecteur, filtre de liste), `cart-preview.ts`, `form-options.ts`, `template-put-body.ts`, `bulk-status.ts`, `test-spec-runner.ts` (`runAllTestSpecs`), `constants.ts` (bucket des images), `template-fact-sheet.ts` (fiche du modèle : types, réglages en mots, chemin dans l'arbre).
+
+_Vérifié le 2026-12-08._
 
 ### Hors du dossier
 
-| Fichier                                                                             | Rôle                                                                                                                                                                 |
-| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/lib/utils/answer-validator.ts`                                                 | **Le juge** : `validateAnswer`, `validateAnswerDetailed`, `validateBlanks`, `validateChoice`, `isBlankValueCorrect` (≈ 2 500 lignes).                                |
-| `src/lib/mathAST/cosmetic-transforms.ts`                                            | Contrôle de forme unifié `checkForm` (importé sous le nom `checkFormUnified`) et `cosmeticViolations` : les contraintes cosmétiques réelles.                         |
-| `src/lib/math/index.ts`                                                             | `areEquivalent`, `evaluateExpression` : le décideur d'équivalence → [convention-equivalence](mathast/convention-equivalence.md).                                     |
-| `src/lib/mathAST/pedagogical-*/`                                                    | Étapes de correction générées (mode B) ; stratégies par niveau `STRATEGIES`, `STRATEGIES_QUADRATIC`, `STRATEGIES_RATIONAL` (`pedagogical-solve/types.ts`).           |
-| `src/lib/types/question-display.ts`, `src/lib/types/question-template.ts`           | `ValidationResult` ; `toQuestionTemplate` (ligne de base → modèle).                                                                                                  |
-| `src/lib/server/validation/questions.ts`                                            | Zod des routes : `createQuestionTemplateSchema`, `updateQuestionTemplateSchema`, `bulkTemplateStatusSchema`, `generateQuestionSchema`.                               |
-| `src/lib/questions/review/check-template.ts`                                        | `checkTemplate` : le contrôle complet (structure, schéma strict, specs, 50 tirages par variation, figure de chaque case « figure » construite, aucune variable `e`). |
-| `src/lib/server/template-publication.ts`                                            | `templatePublicationErrors` : **le** contrôle de publication, partagé par le `PUT` d'un modèle et la publication par lot.                                            |
-| `src/lib/server/questions-bulk-status.ts`                                           | Publication par lot.                                                                                                                                                 |
-| `src/lib/server/evaluation-attempts.ts`, `grading-budget.ts`, `corrected-detail.ts` | Évaluations notées, corrigées par le serveur (ADR 0015).                                                                                                             |
+| Fichier                                                                             | Rôle                                                                                                                                                                                                                                                                      |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/utils/answer-validator.ts`                                                 | **Le juge** : `validateAnswer`, `validateAnswerDetailed`, `validateBlanks`, `isBlankValueCorrect` (≈ 3 200 lignes).                                                                                                                                                       |
+| `src/lib/mathAST/cosmetic-transforms.ts`                                            | Contrôle de forme unifié `checkForm` (importé sous le nom `checkFormUnified`) et `cosmeticViolations` : les contraintes cosmétiques réelles.                                                                                                                              |
+| `src/lib/math/index.ts`                                                             | `areEquivalent`, `evaluateExpression` : le décideur d'équivalence → [convention-equivalence](mathast/convention-equivalence.md).                                                                                                                                          |
+| `src/lib/mathAST/pedagogical-*/`                                                    | Étapes de correction générées (mode B) ; stratégies par niveau `STRATEGIES`, `STRATEGIES_QUADRATIC`, `STRATEGIES_RATIONAL` (`pedagogical-solve/types.ts`).                                                                                                                |
+| `src/lib/types/question-display.ts`, `src/lib/types/question-template.ts`           | `ValidationResult` ; `toQuestionTemplate` (ligne de base → modèle).                                                                                                                                                                                                       |
+| `src/lib/server/validation/questions.ts`                                            | Zod des routes : `createQuestionTemplateSchema`, `updateQuestionTemplateSchema`, `bulkTemplateStatusSchema`, `generateQuestionSchema`.                                                                                                                                    |
+| `src/lib/questions/review/check-template.ts`                                        | `checkTemplate` : le contrôle complet (structure, schéma strict, specs, 50 tirages par variation, figure de chaque case « figure » construite, aucune variable `e`).                                                                                                      |
+| `src/lib/questions/review/statement-style.ts`                                       | `statementStyleIssues` : rédaction des énoncés ([enonces-redaction](../pratiques/enonces-redaction.md)), lue par `create-questions` seulement (refus d'un modèle neuf, avertissement sinon), jamais par `checkTemplate` : la publication par le prof n'y est pas soumise. |
+| `src/lib/server/template-publication.ts`                                            | `templatePublicationErrors` : **le** contrôle de publication, partagé par le `POST` et le `PUT` d'un modèle et la publication par lot.                                                                                                                                    |
+| `src/lib/server/questions-bulk-status.ts`                                           | Publication par lot.                                                                                                                                                                                                                                                      |
+| `src/lib/server/evaluation-attempts.ts`, `grading-budget.ts`, `corrected-detail.ts` | Évaluations notées, corrigées par le serveur (ADR 0015).                                                                                                                                                                                                                  |
+
+_Vérifié le 2026-12-08._
 
 ### `src/lib/exercises/` — exercices de fiche (autre moteur)
 
@@ -123,15 +333,24 @@ de cocher). La case exige « public » : contrainte en base (23514), refine Zod,
 rend un exercice privé écrit `search_indexed: false` dans la même requête
 (`src/lib/server/exercise-search-indexed.ts` ; formulaire, restauration, import).
 
+_Vérifié le 2026-12-08._
+
 ### `src/lib/validation/` — schémas partagés client / serveur
 
 Seul `series.ts` concerne les questions : composition d'une série (`seriesItemSchema`,
 `seriesItemsSchema`, `savedSeriesItemsSchema`, bornes `MAX_SERIES_ITEMS`, `MAX_ITEM_QUANTITY`,
-`MAX_SERIES_QUESTIONS`, `MAX_QUESTION_DELAY_SECONDS`), relue aussi pour un lien
-`/automaths/panier?modeles=…` (`buildSeriesLink`, qui porte aussi la forme et, pour « Mêmes nombres
-pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catégories) n'est plus relue
+`MAX_SERIES_QUESTIONS`, `MAX_QUESTION_DELAY_SECONDS`), relue aussi pour un lien de série
+`?modeles=…` (`buildSeriesLink` : `/automaths/panier` sans forme ; `/automaths/test` avec la forme
+et, pour « Mêmes nombres pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catégories) n'est plus relue
+Le **lien d'une série enregistrée**, `/automaths/serie/<id>` (`src/lib/server/series-launch.ts`), relit
+sa composition en base (`get_series_items_for_launch`) puis redirige vers `/automaths/test` en
+Saisie (`mode=typing`) ; composition illisible → page « Cette série n'a plus de questions » ;
+identifiant mal formé ou série inconnue → même 404, `noindex`.
 ([evaluations.md § Les formes d'une série](evaluations.md#les-formes-dune-série)).
-`shop.ts` et `marketplace.ts` relèvent de [jeux-et-economie](jeux-et-economie.md).
+`series-type.ts` (type de série) relève d'[evaluations.md](evaluations.md) ; `shop.ts` et
+`marketplace.ts` de [jeux-et-economie](jeux-et-economie.md).
+
+_Vérifié le 2026-12-08._
 
 ### Composants et routes
 
@@ -157,16 +376,16 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   `exercises/VariationEditor.svelte`. Au-dessus de l'énoncé, un lien vers le catalogue des blocs
   (`/aide-ecriture/blocs`, nouvel onglet pour garder le modèle ouvert), affiché au prof seulement :
   un vrai compte admin est refusé dans cet espace (`reservedAreasHandle`). Son mode « JSON brut » charge à la demande
-  `src/lib/components/JsonEditor.svelte` (CodeMirror ; venu de l'ancien moteur de constructions,
-  retiré le 2026-11-28). Ses sous-composants, à la racine de `src/lib/components/`
-  (vérifié le 2026-10-13) : `questions/ClassificationNodePicker` (« Rangé dans » : branche →
+  `src/lib/components/JsonEditor.svelte` (CodeMirror). Ses sous-composants, à la racine de
+  `src/lib/components/` : `questions/ClassificationNodePicker` (« Rangé dans » : branche →
   notion → sous-notion en cascade, trois `MySelect`, tout facultatif ; écrit
   `classification_node_id` ; l'arbre non archivé est lu par `server/classification-nodes.ts`, et
   un refus de rangement de la base devient un 400 en français par
   `server/classification-node-error.ts`), `VariableEditor`, `AnswerEditor` (cases ; une case choix a sa carte `ChoiceCaseEditor`, voir « Case choix dans l'éditeur »), `PrecisionEditor` (`none`, `decimal`, `significant`, `magnitude`, `tolerance`) — ces
   trois-là servent aussi à `SharedFieldsEditor` —, `DisplayOptionsEditor`,
   `ValidationOptionsEditor`, `CourseQuestionToggle` (`options.courseQuestion`, cochée et
-  désactivée pour une carte de cours), `QuestionPreview` (instance générée, graine affichée, autre
+  désactivée pour une carte de cours), `CalculatorOptionEditor` (`options.calculator`), `QuestionPreview` (instance générée, régénérée à chaque changement du modèle, bonne réponse
+  d'une case comprise, car `buildTemplate` copie les cases en profondeur ; graine affichée, autre
   graine, choix de la variation, taille d'affichage) et `QuestionTemplateHelpDialogs` (sept fenêtres d'aide statiques).
 - Liste admin (`dashboard/admin/questions/`) : une `QuestionTemplateCard` par modèle (badge de
   type, « Cours », niveaux ; aperçu, édition, duplication, suppression).
@@ -190,7 +409,8 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   sans point → « Hors programme » ; sans nœud → « Non rangé »). Chaque étage compte ✅ validé · 🔶 à
   revoir · ⚪ sans verdict ; filtres dans l'adresse (`verdict`, `statut`, `alertes`, `noeud`, `titre` —
   sans casse ni accents, `normalizeSearch` —, `point` — code exact, « Point inconnu » s'il n'est pas en
-  base —, `serie`), bornés par Zod (400). Une **série** enregistrée (`loadReviewSeries`, composition lue
+  base —, `serie`) ; `noeud`, `titre`, `point` et `serie` bornés par Zod (400), une valeur inconnue de
+  `verdict` ou `statut` vaut le défaut (`parseFilters`). Une **série** enregistrée (`loadReviewSeries`, composition lue
   par `series-lines`) remplace le nœud : ses modèles dans son ordre, doublons compris, « × quantité ·
   délai s » sur chaque fiche, « Modèle introuvable » pour un modèle disparu (`seriesSelection`). Les
   fiches (`components/dev/TemplateReviewSheet.svelte`) ne se chargent que pour la série ou le nœud
@@ -201,8 +421,8 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   rendu par `QuestionPreviewTabs`), et le verdict « validé / à revoir » + commentaire (actions
   `saveReview` / `deleteReview`, table `question_template_reviews`, admin seul, un verdict par modèle).
   Alertes : sans point, sans nœud, deux points d'un programme, point absent des bornes ou archivé,
-  **modifié depuis le verdict** (`updated_at` du modèle postérieur au verdict — les migrations de
-  rangement le font bouger aussi). Reprise des verdicts des anciennes pages à cocher :
+  **modifié depuis le verdict** (`updated_at` du modèle postérieur au verdict — une migration de
+  rangement qui ne coupe pas le trigger `update_question_templates_updated_at` le fait bouger aussi). Reprise des verdicts des anciennes pages à cocher :
   `scripts/questions/reprise-verdicts.ts` (simulation par défaut, `--ecrire`).
   **Parcours d'une série** (chantier parcours-serie, phase 0 du 2026-11-19) : série choisie,
   l'affichage par défaut est « Parcours » (`components/dev/SeriesParcours.svelte`), « Fiches » celui
@@ -282,7 +502,7 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   `?vue=notions&notion=<id>`) ; un lien qui ne porte qu'une notion garde la vue Notions ; chapitre
   inconnu → premier chapitre. Les points (`points` : non archivés, avec niveau, tous niveaux) et les
   ids des points de chaque modèle publié (`templatePoints`) arrivent avec la liste des modèles (+~6 %
-  compressé). **Recherche**
+  compressé, non vérifié le 2026-12-08). **Recherche**
   (`src/lib/questions/catalogue-search.ts` : `searchCatalogue`, phase 0 du 2026-11-18, refaite le
   2026-11-26) : champ en haut, sans curseur automatique, « / » l'y met ; sans accents ni majuscules,
   singulier et pluriel confondus (-s, -x, -aux/-al), tous les mots, chacun au **début d'un mot**
@@ -308,7 +528,8 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   séries désignent le **modèle** par son id (ADR 0035). Les aperçus (graine `PREVIEW_SEED`) ne sont calculés qu'à l'approche de
   leur section (`LazyCatalogueGallery` : `IntersectionObserver`, 800 px d'avance, montée définitive)
   ou pour un groupe de résultats déplié (`CatalogueGallery`), une fois par modèle (`templatePreview`), et réutilisés par le
-  panier. Avant (novembre 2026), le serveur calculait les 1 912 aperçus à chaque visite : 7 à 11 s.
+  panier (le serveur qui calculait tous les aperçus à chaque visite mettait 7 à 11 s, non vérifié le
+  2026-12-08).
   `QuestionPreviewCard` (tuile du catalogue = la flash-card, plus « Ajouter » — nom accessible
   « Ajouter à ma série » —, puis « Dans ma série » qui retire la question entière, répétitions et
   durée comprises). Au-dessus de la carte des deux tuiles, catalogue et Ma série (`TileCard`, phase 0 du
@@ -321,7 +542,15 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   « Difficulté ». Bouton de retournement de 32 px dans ces tuiles (`compactFlip` de `FlashCard`) ; la
   carte de l'élève garde le sien. **« Ma série »** (PR 4, phase 0 du 2026-11-19) : à l'écran, le panier s'appelle
   « Ma série » partout (catalogue, page `/automaths/panier` « Ma série », « Retour à ma série » des
-  formes de série) ; l'adresse et le code (`questionCart`) gardent « panier ». `MySeriesPreview`
+  formes de série) ; l'adresse et le code (`questionCart`) gardent « panier ». Page « Ma série »
+  (2026-12-09) : une **barre d'actions** sous le titre (« 10 questions · 2 modèles · 1 à 0 », puis
+  des icônes seules, nom et description en infobulle, `IconActionButton` : Enregistrer comme série
+  (prof), Export PDF, Partager — fenêtre avec `SeriesLinkShare` —, Vider, et Commencer en couleur
+  d'accent) ; lignes toutes à 0 → Enregistrer, Export, Partager et Commencer indisponibles, la raison
+  en infobulle. Pour le prof (pas l'admin), « Commencer » propose aussi la carte « Grand Prix », qui
+  lance une course depuis le panier sans l'enregistrer (indisponible pour un panier de cartes de
+  cours seulement ; chantier `grand-prix-panier`, [grand-prix.md](grand-prix.md)), et la carte
+  « Bataille contre le Czar », de même ([bataille-czar.md](bataille-czar.md)). `MySeriesPreview`
   (aperçu : « 3 questions · environ 2 min 30 », chaque modèle avec ses répétitions « ×4 » et une
   croix qui le retire, « Ouvrir ma série » vers la page détaillée ; aucun réglage ; série vide → « Ta
   série est vide : ajoute des questions avec « Ajouter ». ») ; nombre et durée totale par
@@ -360,11 +589,13 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   Pour le prof, la page Ma série et l'éditeur de série chargent aussi l'arbre des notions
   (`loadActiveNodes`, illisible → tableau vide, la page reste) : l'enregistrement et la
   modification d'une série y choisissent sa notion et son type (`SeriesPlacementFields`,
-  [evaluations.md](evaluations.md)). _Vérifié le 2026-12-01._
+  [evaluations.md](evaluations.md)).
 - Stores (`src/lib/stores/`) :
   - `questionCart.svelte.ts` (`questionCart`) : le **panier**, des lignes `SeriesItem`
-    (`templateId`, nombre de questions 1 à 99, durée par question, variations choisies facultatives)
-    ; persistant en `localStorage` (`chiphre_question_cart`). `setVariations` règle le choix (vide =
+    (`templateId`, nombre de questions 0 à 99, durée par question, variations choisies facultatives)
+    ; persistant en `localStorage` (`chiphre_question_cart`). Une ligne à **0 répétition reste**
+    (David, 2026-12-09), atténuée avec « 0 question : ignorée » ; seule la corbeille la retire.
+    `activeItems` (lignes à au moins 1) est ce que reçoivent le test, le lien et l'enregistrement. `setVariations` règle le choix (vide =
     toutes, le champ disparaît). `replaceWith` / `mergeItems` y chargent une série (lien de série) ;
     une ligne déjà présente garde sa durée et ses variations.
     Un panier d'avant l'ADR 0035 (catégories) n'est plus relu : au chargement ses lignes sont
@@ -372,15 +603,20 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   - `questionTemplates.svelte.ts` (`questionTemplatesCache`) : modèles publiés et arbre des
     notions (`nodes`, nœuds non archivés), points du programme (`points`) et ids des points de
     chaque modèle (`templatePoints`), d'où il tire leurs intitulés (`pointNames`, pour la
-    recherche ; une réponse d'avant le déploiement apporte ses `pointNames` et aucun `points`), **seule source des pages Automaths** (catalogue, panier, `test`) — leurs `load` n'en envoient aucun.
+    recherche ; une réponse d'avant le déploiement apporte ses `pointNames` et aucun `points`), **seule source des pages Automaths** (travail libre, catalogue, panier, `test`) — leurs `load` n'en envoient aucun.
     `fetchTemplates()` lit `/api/questions/templates/all` une fois par onglet (lectures
     simultanées partagées) ; naviguer entre ces pages ne recharge rien. Les pages admin
-    invalident les deux caches après écriture : la relecture passe par `?frais=…`, adresse que
-    le cache de Vercel ne connaît pas.
+    invalident ce cache après écriture (`invalidate()`) : la relecture passe par `?frais=…`, adresse que
+    le cache de Vercel ne connaît pas. La page `test` lit seulement **les modèles de sa série**
+    (`fetchSeriesTemplates(ids)`) : pris dans la liste de l'onglet si elle est lue (venue du
+    catalogue ou du panier), sinon par `/api/questions/templates/series` (identifiants triés sans
+    doublon, même adresse pour une même série ; `&frais=…` après `invalidate()`) ; cette lecture ne
+    marque pas la liste complète comme lue. Avant, un lien de série ouvert directement lisait toute la
+    liste (15,6 Mo, 2,4 à 4,6 s avant le premier octet, mesuré en prod le 2026-12-09). _Vérifié le 2026-12-09._
 - `/api/questions/templates/all` : liste publique (`{ templates, nodes, points, templatePoints }` :
   modèles publiés, nœuds non archivés de l'arbre, colonnes du rangement seulement, points du
   programme non archivés avec un niveau (`id, name, grade, rubrique, display_order, node_id`, tous
-  niveaux, ~2 500) et ids des points de chaque modèle publié — liens lus en anonyme, policy
+  niveaux, ~2 500, non vérifié le 2026-12-08) et ids des points de chaque modèle publié — liens lus en anonyme, policy
   `20261118204254` ; leur lecture en échec sert la liste sans eux, `points: []`,
   `templatePoints: {}`) gardée **5 min par Vercel**
   (`Vercel-CDN-Cache-Control: max-age=300, stale-while-revalidate=300`, en-tête que Vercel ne
@@ -390,16 +626,21 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   toute réponse qui pose un cookie. Le navigateur reçoit `Cache-Control: public, max-age=0` et
   relit donc toujours, en local comme en prod (un `stale-while-revalidate` dans `Cache-Control`
   lui resservait la liste périmée sur le serveur de dev, E85) : le cache de Vercel se vérifie à
-  `x-vercel-cache` (`MISS` puis `HIT`).
-  Les modèles y sont **sans leurs cas de test** (`test_specs`, ~31 % du poids : 11 → 7,7 Mo bruts
-  en novembre 2026) : colonnes listées dans le `+server.ts`, avec une garde de compilation qui
-  échoue si une colonne ajoutée à `question_templates` n'y est pas rangée. Côté navigateur, la
+  `x-vercel-cache` (`MISS` puis `HIT` ; comportement de la prod, non vérifié le 2026-12-08).
+  Les modèles y sont **sans leurs cas de test** (`test_specs`, ~31 % du poids, non vérifié le
+  2026-12-08) : colonnes listées dans `server/question-template-columns.ts` (`TEMPLATE_COLUMNS`), avec
+  une garde de compilation qui échoue si une colonne ajoutée à `question_templates` n'y est pas rangée. Côté navigateur, la
   liste est typée `CatalogueTemplate` (`Omit<QuestionTemplate, 'testSpecs'>`) : lire `testSpecs`
   ou `test_specs` dans le cache ne compile pas, mais un modèle du cache passé à une fonction qui
   attend un `QuestionTemplate` reste accepté — la protection, c'est la liste de colonnes.
   L'éditeur, seul lecteur des cas de test, charge le modèle complet par son id. Le cache passe
   chaque ligne par `mapDbTemplateToForm` (`exercise_instruction` → `exerciseInstruction`…) : sans
-  elle, la consigne d'exercice disparaissait des cartes Automaths (corrigé en novembre 2026).
+  elle, la consigne d'exercice disparaîtrait des cartes Automaths.
+- `/api/questions/templates/series?ids=a,b,…` : les modèles publiés d'une série (1 à 50 UUID,
+  `MAX_SERIES_ITEMS`, validés par Zod, sinon 400), `{ templates }`. Mêmes règles que `/all` :
+  client anonyme, `TEMPLATE_COLUMNS`, publiés seulement, en-têtes de cache communs
+  (`server/templates-cache-headers.ts`), échec en 500 sans cache. Un identifiant inconnu ou non
+  publié est absent de la réponse : la ligne de la série est sautée. _Vérifié le 2026-12-09._
 - Routes : `src/routes/api/questions/` (`templates`, `templates/[id]`, `templates/bulk-status`,
   `generate/[id]`) ; leurs écritures (`POST`, `PUT`, `DELETE`, `bulk-status`) se gardent par
   `requireAdmin` et écrivent avec le client rendu (vrai compte admin, ou prof en mode
@@ -407,13 +648,27 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   au compte admin) ; un `DELETE` qui ne supprime aucune ligne répond 404. Admin
   `src/routes/(protected)/dashboard/admin/questions/`
   (liste, `create`, `[id]/edit`, `[id]/preview`), Automaths `src/routes/(public)/automaths/`
-  (catalogue, `panier`, `test`), séries du prof `src/routes/(protected)/dashboard/teacher/series/`.
+  (catalogue, `panier`, `test`), séries du prof `src/routes/(protected)/dashboard/teacher/series/` ; la page de modification de **sa** série porte « Ajouter au cahier de texte » (mon-travail PR 10, détail dans [cours-et-chapitres.md](cours-et-chapitres.md)).
+- Page « Mes séries » du prof (chantier `series-tuiles`) : recherche dans le titre (sans casse ni
+  accents) et menu des niveaux présents (`src/lib/series/series-filters.ts`) ; sur chaque tuile,
+  « Lancer » ouvre la fenêtre de choix de forme du panier (`TestModeDialog`) et lance la série dans
+  le même onglet avec `?depuis=series` (retour « Retour à mes séries », `practiceReturn`) ; pour le
+  prof seulement (pas l'admin), une sixième carte « Grand Prix » ouvre `GrandPrixLaunchDialog` (ses
+  classes actives, lues au chargement de la page par `loadGrandPrixClasses` : [grand-prix.md](grand-prix.md)),
+  une septième « Bataille contre le Czar » ouvre `CzarLaunchDialog` (mêmes classes :
+  [bataille-czar.md](bataille-czar.md)) ;
+  « Créer un contrôle » ; puis Modifier, Dupliquer, Supprimer, Partager en icônes seules
+  (`aria-label` + infobulle) ; Partager ouvre une fenêtre avec `SeriesLinkShare` (forme du lien,
+  « Copier le lien », QR code). Le nombre de contrôles n'apparaît que s'il y en a, en lien vers
+  « Mes contrôles » filtrés sur la série (`?serie=<id>`, identifiant validé par Zod ; inconnu ou
+  invalide : tous les contrôles).
 - Lecture de **tous** les modèles (`templates/all`, brouillons et arbre des
   filtres de l'admin) : par `readAllRows`
   (`src/lib/server/read-all-rows.ts`), page par page, tri terminé par `.order('id')`.
-  PostgREST tronque à 1 000 lignes sans erreur : en novembre 2026 (1 912 modèles publiés), des
-  séries sautaient des catégories (« Série : aucun modèle pour … »). Voir
+  PostgREST tronque à 1 000 lignes sans erreur. Voir
   [base-de-donnees.md](../pratiques/base-de-donnees.md#lire--toutes--les-lignes--le-plafond-de-1-000).
+
+_Vérifié le 2026-12-08._
 
 ### Tables
 
@@ -423,6 +678,8 @@ jsonb ; `status`), `question_template_points`, `series`, `chapter_series`, `eval
 (sections « Questions et exercices », « Évaluations »). Lecture : les modèles **publiés** sont
 lisibles par les élèves et par anon (Automaths) — réponses attendues comprises.
 
+_Vérifié le 2026-12-08._
+
 ## Le cycle de vie d'une question
 
 ### 1. Le modèle
@@ -430,13 +687,14 @@ lisibles par les élèves et par anon (Automaths) — réponses attendues compri
 Un `QuestionTemplate` est **rangé dans l'arbre des notions** (`classification_node_id`, une notion ou une sous-notion, facultatif ; [ADR 0035](../adr/0035-une-serie-enregistre-des-modeles.md)) et porte un `level` ≥ 1 qui l'ordonne dans sa rubrique. L'ancien quadruplet (`theme`, `domain`, `subdomain`) n'est plus lu ni écrit par le code : types, schémas Zod, API et OpenAPI ne le portent plus (les colonnes ont été supprimées au lot 4b, migration `20261104224856_automaths_fin_ancienne_forme` ; un vieil onglet qui l'envoie le voit retiré par le schéma, sans erreur). Les fichiers de lot (`scripts/questions/**`, `create-questions.ts`, `toTemplateInsertRow`) ne les portent plus non plus : ils sont refusés à la lecture, et un fichier retrouve son modèle par l'`id` écrit en tête après la création ([couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md)). Un nœud refusé par le trigger de la base (branche, archivé) ou la clé étrangère répond 400 en français.
 Il porte aussi
 des `grades`, un `status` (`draft` | `published`), des `options` (contraintes,
-`orderIndependent`, `courseCard`, `courseQuestion`, `answerAssumptions`), des `testSpecs`, un
+`orderIndependent`, `courseCard`, `courseQuestion`, `answerAssumptions`, `calculator` — la
+calculatrice réglée par le prof, voir [calculatrice.md](calculatrice.md) § « Dans une question »),
+des `testSpecs`, un
 `shared` (valeurs par défaut) et au moins une **variation**.
 
 Le **type** n'est pas déclaré : `getQuestionType` le déduit — `options.courseCard` → `course_card`
 (ADR 0009), sinon `fill_in_blanks`. Le type `multiple_choice` n'existe plus : un QCM est une
-question réduite à une **case choix** ([ADR 0033](../adr/0033-le-qcm-est-une-case.md), lot 5 du
-2026-10-28). Les champs du QCM de modèle (`choices`, `correctChoiceIndex`, `multipleAnswers`,
+question réduite à une **case choix** ([ADR 0033](../adr/0033-le-qcm-est-une-case.md)). Les champs du QCM de modèle (`choices`, `correctChoiceIndex`, `multipleAnswers`,
 `options.shuffleChoices`, `testSpecs[].selectedChoices`) sont **refusés** à l'enregistrement
 (400, « le QCM est une case… », `retiredQcmFieldSchema` ; `null` admis), jamais retirés en silence.
 
@@ -465,15 +723,17 @@ erreurs (`verifier:`, outil inconnu…) ; il se modifie dans l'énoncé. `TestSp
 rien (valeur vide). Garde : `AnswerEditor-figure-de-travail.svelte.test.ts`.
 
 **Cases de blocs omises de `blanks[]`** : le générateur permet d'omettre l'entrée d'une case de bloc
-(`operation, `figure-a-completer, `figure-de-travail, `collection / `monnaie à construire, `line / `horloge à placer, `barres à construire) ;
+(`operation, `figure-a-completer, `figure-de-travail, tout bloc à construire ou à placer — `buildBlanks`—, tableau à compléter`variation) ;
 `AnswerEditor` remet alors la liste à une entrée par case (`withBlockCases`, `choice-case-editor.ts` :
 entrée vide au rang de chaque bloc, les autres dans l'ordre, le sens que leur donne le générateur).
 Sans cela, la carte d'une figure prenait l'entrée que le générateur donne à la case suivante (énoncé
-collé dans un formulaire parti d'une entrée : pas de carte pour le choix, « aucune bonne réponse »). Seulement après une modification de l'énoncé (ouvrir un modèle ne le marque pas modifié), Énoncé à variables ou à expressions (`{{…}}`, `<<expr:…>>`) : le générateur compte les cases sur
+collé dans un formulaire parti d'une entrée : pas de carte pour le choix, « aucune bonne réponse »). Seulement après une modification de l'énoncé (ouvrir un modèle ne le marque pas modifié). Énoncé à variables ou à expressions (`{{…}}`, `<<expr:…>>`) : le générateur compte les cases sur
 l'énoncé résolu ; l'éditeur ne réaligne que si l'énoncé brut compte comme lui — aucune variable dans
 un ``operation (une division `{{a}} ÷ 7`porte deux cases), et même genre de cases dans le même
 ordre en comptant aussi l'énoncé où chaque`{{…}}`vaut`1`(un`{{if:k==1|[_]|…}}` qui porte une case
 les fait différer). Une expression (`<<expr:…>>`) n'est jamais réalignée : son format de réponse peut porter des cases (`?/?`) que l'éditeur ne connaît pas. Forme de CP-058 (`{{if:}}` dans le texte, variables dans la figure) : réalignée. Un tableau à compléter (``variation à `?`) qui porte une variable (`domain: -inf, {{al}}, +inf`) ne se lit pas sur l'énoncé brut et y compte pour une case, ni plus ni moins une fois chaque variable à `1` : jamais réaligné (`variationCasesUnresolved`, `assign-blank-indices.ts`). Pour la même raison, `choiceAnswerCountErrors` ne lit pas à l'enregistrement la bonne réponse des cases choix d'un tel énoncé (elle se lit par le rang de la case, connu au tirage seulement, où le générateur la contrôle sur l'énoncé résolu) ; un bloc choix mal écrit y reste signalé, « case choix » sans numéro. `figureNameWarnings` n'y lit que les cases d'avant le premier tableau (outil 63 : un choix après le tableau lisait la réponse vide d'une cellule, « aucune bonne réponse »).
+
+_Vérifié le 2026-12-08._
 
 ### 2. Fusion `shared` ⊕ variation (`resolveVariationWithShared`)
 
@@ -481,20 +741,27 @@ les fait différer). Une expression (`<<expr:…>>`) n'est jamais réalignée : 
   nom remplace celle de `shared` (`mergeVariables`).
 - Tout le reste (`statement`, `correction`, `conditions`, `validationRules`,
   `requiredForm`, `blankDefaults`, `answerFormats`) : la variation **remplace en bloc** la valeur
-  de `shared` (`??`), sans fusion champ par champ.
-- `blanks` : par variation seulement.
+  de `shared` (`??` ; `||` pour `statement`, un énoncé vide prend le partagé), sans fusion champ
+  par champ.
+- `blanks`, `hint` et `hintFromFirstStep` : par variation seulement.
 - `shared.genericFunctions`, `shared.cleanCoefficients` et `shared.capitalPairs` valent pour tout
   le modèle (pas de surcharge par variation).
+
+_Vérifié le 2026-12-08._
 
 ### 3. Génération (`generateInstance(template, seed?)`)
 
 1. `validateTemplate` ; un modèle invalide ne génère rien (`success: false`).
 2. **Une seule source de hasard** pour toute l'instance, consommée dans l'ordre : variation,
    variables (et nouveaux essais), énoncé, réponses, choix, corrigé. Même graine → même instance.
+   Erreurs prévues, autres réponses justes et coup de pouce tirent sur des sources à part, dérivées
+   de la graine : ils ne décalent aucun tirage.
 3. Fusion `shared` ⊕ variation, détection des dépendances circulaires.
 4. Variables résolues **dans l'ordre de déclaration** (une variable peut citer les précédentes :
    `{{random:1..{{max}}}}`, `{{eval:…}}`). Les `conditions` sont des gardes : si l'une est fausse,
-   on retire (`MAX_CONDITION_RETRIES = 100`) ; au-delà, échec de génération.
+   on retire (`MAX_CONDITION_RETRIES = 100`) ; au-delà, échec de génération. Même nouvel essai,
+   en condition implicite, pour une variable qui ne se calcule pas sur ce tirage (division par
+   zéro) et pour deux étiquettes ou éléments identiques (ranger, associer, trous, plus bas).
 5. Énoncé résolu, puis **indexation des cases** (`assignBlankIndices`), de gauche à droite :
    `?` dans une formule → `\placeholder[N]{}` ; `[_]` dans le texte → `{{blank:N}}` ;
    `<<expr:NAME>>` réserve les cases de `answerFormats[NAME]`. `NAME` doit commencer par
@@ -510,8 +777,8 @@ N, reste N + 1, seul N écrit ; `operationBlanks` les liste toutes deux). Sa ré
 (`operationExpectedAnswer` ; division : `divisionExpectedAnswers`, forme la plus simple), jamais du modèle : `blanks[]` peut l'omettre
 (case insérée à son rang ; un modèle sans autre case n'a pas besoin de `blanks`), ou lui donner
 une entrée de réglages avec `expectedAnswer` vide — une réponse écrite est refusée. Un bloc en
-erreur fait échouer la génération (message situé). Une ligne `case:` écrite par l'auteur aussi. Dans une carte de cours, le bloc ne porte aucune case. La case est `type: 'math'`,
-`operation: true`, jugée comme une case ordinaire. Un bloc ``construction (au premier niveau,
+erreur fait échouer la génération (message situé). Une ligne `case:` écrite par l'auteur aussi. Dans une carte de cours, le bloc ne porte aucune case. Un bloc `cases: aucune` (résolu) ou `cases: termes` (les nombres seuls, bien ou mal alignés, pour un QCM « Quelle opération est bien posée ? » dont chaque choix est un bloc) ne porte jamais de case, au premier niveau comme dans un choix (`isSolvedOperation` ; validateur : `hasOperationToFill`). La case est `type: 'math'`,
+`operation: true`, jugée comme une case ordinaire ; nombres à placer (`placer: oui`, outil 119) : une valeur qui porte des décalages (`1332@0;-2`) est fausse sans remarque (`placementVerdict`, `answer-validator.ts`), le corrigé montre le résultat suivi de « (nombre mal placé) », jamais les décalages (`operationStudentLatex`, `expected-result.ts`) — détail : [ubumark.md](ubumark.md) § Nombres à placer. Un bloc ``figure-a-completer (au premier niveau,
    sinon échec) compte aussi pour **une** case, `case: N` posé en tête du bloc ; son contenu est mis à
    l'abri (un `?` ou un `[_]` du bloc ne crée pas de case). `blanks[]` peut l'omettre ; une réponse
    écrite est refusée ; un bloc en erreur (vérification manquante, fenêtre…) fait échouer la
@@ -554,8 +821,13 @@ du modèle (`blanks[]` peut l'omettre, une réponse écrite est refusée, `case:
 erreur, non fermé ou avec `options.orderIndependent` → échec). Le bloc est délimité comme le parseur
 (`findBuildCollections`, `findBuildMonnaies`, `findLinesToPlace`, `findHorlogesToPlace`, `findBarsToPlace`, `findBoxPlotsToPlace`, `findCourbesToPlace`, `findTrigCirclesToPlace` : une ligne vide suivie d'une clé reste dans un bloc
 fermé) ; l'énoncé numéroté est relu par `parseMarkdown` : une case dont le bloc n'est pas lu à l'écran
-(fence de fin en retrait, bloc montré dans un bloc de code) → échec. La case est `type: 'math'`, `construire: 'collection' | 'monnaie' | 'line' | 'horloge' | 'barres' | 'partage' | 'courbe' | 'trig'` (`BuildKind` ; messages
-au prof par `buildKindName` : « droite graduée », « horloge », « diagramme en barres », « repère », « cercle trigonométrique »), jugée comme une case ordinaire : l'élève répond
+(fence de fin en retrait, bloc montré dans un bloc de code) → échec. La case porte `construire:` (`BuildKind`, 25 genres
+dans `questions/types.ts` : `collection`, `monnaie`, `line`, `horloge`, `barres`, `boite-a-moustaches`, `ranger`, `associer`,
+`trous`, `partage`, `cubes`, `patron`, `courbe`, `trig`, `solide`, `tortue`, `calcul`, `robot`, `labyrinthe`, `yohaku`,
+`tableur`, `echiquier`, `motif`, `python`, `schema-barres` ; messages au prof par `buildKindName` : « droite graduée »,
+« diagramme en barres », « repère », « cercle trigonométrique »…). Collection, monnaie, droite à placer ou à graduer,
+barres, boîte et schéma en barres : case `type: 'math'`, jugée comme une case ordinaire ; les autres genres sont des
+cases `type: 'text'` à juge à part (ci-dessous pour ceux que décrit cette page). L'élève répond
 par la valeur qu'il a posée (`'34'`, `'35'` €, graduation `'7'`, hauteur de barre `'8'`, `''` plan vide,
 aucun point ou barre pas construite).
 Horloge à placer : case `type: 'text'` (une heure n'est pas un calcul), réponse de l'élève = les crans
@@ -600,10 +872,10 @@ de l'élève de même (incomplète : `'2 comprise, côté ?'`) ; juge à part au
 choisi quand l'attendue est un intervalle (`isLineToRepresentBlank` → `isRepresentedIntervalCorrect`,
 `utils/number-line-representer.ts`). Masquée en `representer: ?` ou `? ; ?`. Réponse incomplète
 (`isIncompleteRepresentation`) = case vide : Valider grisé (`QuestionCard`), Entrée met le focus sur
-la droite (`FillBlanksInput`) — même critère aux deux endroits (`isLineToRepresentBlank`) ; le flash l'accepte comme une case vide.
+la droite (`FillBlanksInput`) — même critère aux deux endroits (`isLineToRepresentBlank`) ; le flash l'accepte comme une case vide (non vérifié le 2026-12-08).
 Droite à graduer (``line, `graduer: 3`, `placer: A=5/3` facultatif, outil n° 61) : case N = le nombre
    de parts (`type: 'math'`, attendue `'3'`, `partsAnswer`), puis une case par point (N + 1 + k, attendue
-   `placerAnswer` sur la droite partagée : `'\frac{5}{3}'`) ; `buildCaseCount` = `graduerCaseCount`,
+   `graduerPointAnswer`, `placerAnswer` sur la droite partagée : `'\frac{5}{3}'`) ; `buildCaseCount` = `graduerCaseCount`,
    `point` 0 = les parts. Juge ordinaire : chaque point sur sa valeur (6 parts et A sur 10/6 → parts
    fausses, A juste). Case des parts vide tant que l'élève n'a pas touché − / + (Valider grisé). Masquée
    en `graduer: ?` ; `graduer: ?` écrit dans un modèle est refusé (`MASKED_IN_TEMPLATE`). Détail :
@@ -619,7 +891,7 @@ publique n'a donc rien à cacher ni à reconvertir. Réponse attendue d'une plac
 **affichée** de l'étiquette écrite à ce rang (`'2'`) ; l'élève répond la position de l'étiquette posée ;
 juge à part : égalité stricte (l'étiquette, jamais sa valeur : `1 + 3/4` n'est pas `7/4`). Refus :
 moins de 3 (`RANGER_MIN_LABELS_IN_QUESTION` : à 2, l'affichage serait toujours l'inverse, la réponse se
-devinerait) ou plus de 8 étiquettes, vide, `signe:` autre que `<` / `>`. Deux étiquettes identiques après
+devinerait) ou plus de 8 étiquettes, vide, `signe:` autre que `<` / `>` / `aucun`. Deux étiquettes identiques après
 tirage : condition implicite, le tirage des variables est refait (`rangerLabelsCollide`, résolution à part
 sur une source jetable) ; toujours identiques après 100 essais → échec, message au prof.
 Éléments à associer (``associer, chantier [`associer`](../archive/wip/associer-progress.md), outils-manquants
@@ -639,11 +911,11 @@ sur une source jetable) ; toujours identiques après 100 essais → échec, mess
    tirage : le tirage est refait (`associerTextsCollide`) ; après 100 essais → échec, message au prof.
    Bloc dans un élément (` ```courbe ` au lot 2, tout bloc d'affichage à l'outil 27 : figure, variation,
    horloge, diagrammes… ; en retrait, clôture ```; détail [ubumark.md](ubumark.md)) : variables du bloc
-résolues au tirage, comparaison des éléments sur leur texte entier ; un bloc à case dans un élément
-(courbe ou droite à placer, horloge à régler, tableau à compléter…) n'est pas une case :
-`assignBlankIndices` écarte tout bloc à case et tout tableau à compléter situé dans un associer FERMÉ
-(`inAssocierOf`), le parseur associer le refuse ; au plus 6 éléments.
-Texte à trous (``trous, chantier [`trous-etiquettes`](../archive/wip/trous-etiquettes-progress.md),
+   résolues au tirage, comparaison des éléments sur leur texte entier ; un bloc à case dans un élément
+   (courbe ou droite à placer, horloge à régler, tableau à compléter…) n'est pas une case :
+   `assignBlankIndices` écarte tout bloc à construire ou à placer et tout tableau à compléter situé dans un associer FERMÉ
+   (`inAssocierOf`), le parseur associer le refuse ; au plus 6 éléments.
+   Texte à trous (``trous, chantier [`trous-etiquettes`](../archive/wip/trous-etiquettes-progress.md),
 outils-manquants n° 34 ; `trous-parser.ts`, `findTrousToPlace`) : le prof écrit son texte, chaque trou
 étant sa bonne étiquette entre crochets hors formule (`[arithmétique]`, `[$r$]`), et `intrus: a ; b` en
 dernière ligne ; une étiquette écrite deux fois n'est montrée qu'une fois. Même mécanique qu'associer à
@@ -655,26 +927,26 @@ réserve dans l'ordre affiché en dernière ligne `étiquettes: …` (`replaceTr
 étiquette, même avec `étiquettes:` : `trousHasFilledHole`). Réponse attendue d'un trou = la position **affichée** de sa bonne étiquette ; juge à part :
 égalité stricte, comme ranger et associer. Refus (messages du parseur, détail [ubumark.md](ubumark.md)) :
 aucun trou, plus de 10, trou vide, moins de 3 ou plus de 12 étiquettes différentes, `[_]` ou `?` en
-formule dans le bloc, un bloc dans le texte, `[` sans `]`, un lien, un trou dans du gras, un intrus déjà étiquette d'un trou ; trous vides écrits par le prof
+formule dans le bloc, un bloc dans le texte, `[` sans `]`, un lien, un trou dans du gras ou de l'italique, un intrus déjà étiquette d'un trou ; trous vides écrits par le prof
 (`étiquettes:`) ; `case:` écrite ; « ordre indifférent ». Deux étiquettes écrites différemment
 identiques après tirage : le tirage est refait (`trousLabelsCollide`) ; après 100 essais → échec,
 « Texte à trous : deux étiquettes identiques… ».
 Tableau de signes à compléter (``variation à `?`, chantier [tableau-signes](../archive/wip/tableau-signes-progress.md) ;
-`findVariationsToFill`, `questions/sign-table-case.ts`) : au premier niveau, une case par cellule cachée,
-N, N + 1… dans l'ordre de lecture du parseur (`cases` du nœud), seul N posé (`case: N`) ;
-`variationBlanks` (texte du bloc, rang de la cellule). Réponse attendue tirée du bloc
-(`readSignTableCases`), jamais écrite dans `blanks` (refusée : « sa réponse vient du tableau de signes ») ;
-`cellule` sur la case (`valeur` / `signe` / `marque` / `fleche`). Valeur (de x, ou d'une ligne `variation:`,
-`-2: ?4, top`, ou limite, `+inf: ?+inf, top`, `3: ||, ?-inf, +inf`) : `type: 'math'`, juge ordinaire avec
-`acceptDecimal` forcé (`1,5` vaut `\frac{3}{2}`) ; un infini attendu ou répondu est jugé au jeton
-(`infiniteCellVerdict`, `infinityToken` : `−∞`, `-inf`, `-\infty` se valent, ∞ sans signe est faux, aux
-deux endroits du juge) ;
-signe, marque et flèche (`-2,2: ?flèche`, chantier [variations-a-completer](../archive/wip/variations-a-completer-progress.md)) :
-`type: 'text'`, attendu `+` / `-` / `z` / `||` / `rien` / `↗` / `↘` (LaTeX du corrigé `\nearrow`, `\searrow`),
-juge à part aux deux endroits (`isSignCellCorrect` : même jeton, `0` vaut `z`, case vide jamais juste). Refus : bloc en retrait, cité ou dans un choix, non fermé, refusé par le parseur
-(son message « Ligne N : … »), `case:` écrit, `??n` ou `?` seul (formes de l'évaluation), « ordre
-indifférent », bloc illisible à l'écran. Tableau sans `?` : aucune case, rien ne change.
-Figure à colorier (``partage + `colorier: 3/8`, chantier `fractions-a-colorier` ; `partage-parser.ts`,
+   `findVariationsToFill`, `questions/sign-table-case.ts`) : au premier niveau, une case par cellule cachée,
+   N, N + 1… dans l'ordre de lecture du parseur (`cases` du nœud), seul N posé (`case: N`) ;
+   `variationBlanks` (texte du bloc, rang de la cellule). Réponse attendue tirée du bloc
+   (`readSignTableCases`), jamais écrite dans `blanks` (refusée : « sa réponse vient du tableau de signes ») ;
+   `cellule` sur la case (`valeur` / `signe` / `marque` / `fleche`). Valeur (de x, ou d'une ligne `variation:`,
+   `-2: ?4, top`, ou limite, `+inf: ?+inf, top`, `3: ||, ?-inf, +inf`) : `type: 'math'`, juge ordinaire avec
+   `acceptDecimal` forcé (`1,5` vaut `\frac{3}{2}`) ; un infini attendu ou répondu est jugé au jeton
+   (`infiniteCellVerdict`, `infinityToken` : `−∞`, `-inf`, `-\infty` se valent, ∞ sans signe est faux, aux
+   deux endroits du juge) ;
+   signe, marque et flèche (`-2,2: ?flèche`, chantier [variations-a-completer](../archive/wip/variations-a-completer-progress.md)) :
+   `type: 'text'`, attendu `+` / `-` / `z` / `||` / `rien` / `↗` / `↘` (LaTeX du corrigé `\nearrow`, `\searrow`),
+   juge à part aux deux endroits (`isSignCellCorrect` : même jeton, `0` vaut `z`, case vide jamais juste). Refus : bloc en retrait, cité ou dans un choix, non fermé, refusé par le parseur
+   (son message « Ligne N : … »), `case:` écrit, `??n` ou `?` seul (formes de l'évaluation), « ordre
+   indifférent », bloc illisible à l'écran. Tableau sans `?` : aucune case, rien ne change.
+   Figure à colorier (``partage + `colorier: 3/8`, chantier `fractions-a-colorier` ; `partage-parser.ts`,
 `findPartagesToColorier`) : au premier niveau, une case, `case: N` posé dans le bloc ; `construire: 'partage'`
 (« figure à colorier »), `type: 'text'`. Réponse attendue (`buildAnswerOf`, `expectedColoringAnswer`) :
 `parts à colorier / parts d'une figure` (`'3/8'` ; `1/2` sur une bande de 4 : `'2/4'` ; `7/4` sur trois bandes de 4, `unites: 3` : `'7/4'`), jamais du modèle
@@ -684,17 +956,17 @@ Figure à colorier (``partage + `colorier: 3/8`, chantier `fractions-a-colorier`
 `BuildAnswer` (`PartageColorier` verrouillé, phrase « Tu as colorié 2 parts sur 8 ; il fallait en colorier 3
 (3/8). », figure juste dessous ; vide : « Tu n'as rien colorié. »).
 Assemblage de cubes à geste (``cubes + `dessiner: face` ou `retrouver: face, droite`, chantier `solides`
-§ 7 ; `espace-parser.ts`, `findCubesToBuild`) : au premier niveau, une case, `case: N` posé dans le bloc ;
-`construire: 'cubes'` (« assemblage de cubes »), `type: 'text'`. Réponse attendue (`buildAnswerOf`,
-`expectedCubesAnswer`) : la vue sans marge (`'100/111'`) ou `'face, droite : 2 1 / 1 2'`, jamais du modèle
-(une réponse écrite est refusée, bloc en erreur → échec situé « Case 1 (assemblage de cubes) : … »).
-L'élève répond le quadrillage colorié (`'00000/01000/01110/00000'`) ou les hauteurs (`'1 2 / 2 1'`, `-` case
-vide) ; juge à part, `isCubesAnswerCorrect` (`utils/cubes-gestes.ts`, dans `validateSingleBlank` et
-`validateBlankValue`) : la vue à une translation près, ou les mêmes vues. Copie corrigée : `BuildAnswer`
-(`CubesGeste` verrouillé, phrases de la correction, solution dessous ; sans réponse : `solution`, la vue
-coloriée ou les hauteurs du bloc) ; vide : « Tu n'as rien colorié. » / « Tu n'as pas rempli toutes les cases. »
-(`emptyBuildText` lit le geste sur le bloc).
-Patron à geste (``patron + `designer: opposee` ou `completer: 5`, chantier `solides` § 10 ;
+   § 7 ; `espace-parser.ts`, `findCubesToBuild`) : au premier niveau, une case, `case: N` posé dans le bloc ;
+   `construire: 'cubes'` (« assemblage de cubes »), `type: 'text'`. Réponse attendue (`buildAnswerOf`,
+   `expectedCubesAnswer`) : la vue sans marge (`'100/111'`) ou `'face, droite : 2 1 / 1 2'`, jamais du modèle
+   (une réponse écrite est refusée, bloc en erreur → échec situé « Case 1 (assemblage de cubes) : … »).
+   L'élève répond le quadrillage colorié (`'00000/01000/01110/00000'`) ou les hauteurs (`'1 2 / 2 1'`, `-` case
+   vide) ; juge à part, `isCubesAnswerCorrect` (`utils/cubes-gestes.ts`, dans `validateSingleBlank` et
+   `validateBlankValue`) : la vue à une translation près, ou les mêmes vues. Copie corrigée : `BuildAnswer`
+   (`CubesGeste` verrouillé, phrases de la correction, solution dessous ; sans réponse : `solution`, la vue
+   coloriée ou les hauteurs du bloc) ; vide : « Tu n'as rien colorié. » / « Tu n'as pas rempli toutes les cases. »
+   (`emptyBuildText` lit le geste sur le bloc).
+   Patron à geste (``patron + `designer: opposee` ou `completer: 5`, chantier `solides` § 10 ;
 `espace-parser.ts`, `findPatronsToBuild`) : même chemin, `construire: 'patron'` (« patron à geste »),
 `type: 'text'`. Réponse attendue (`expectedPatronAnswer`) : les faces calculées par le pliage (`'6'`, `'1,2,4,6'`)
 ou le quadrillage du patron du prof (`'00000/00100/01112/00100/00000'`, `2` = face retirée). L'élève répond
@@ -703,16 +975,16 @@ les faces touchées ou son quadrillage (`2` = face posée) ; juge à part, `isPa
 (`PatronGeste` verrouillé, phrase, réponse du prof dessous, « Il y a d'autres réponses justes. » pour
 `completer:`) ; vide : « Tu n'as touché aucune face. » / « Tu n'as posé aucune face. ».
 Solide à geste (``solide + `tracer: vecteur AB + AD depuis A`, chantier `solide-vecteur`, lot 2 ;
-`espace-parser.ts`, `findSolidesToBuild`) : même chemin, `construire: 'solide'` (« solide à geste »),
-`type: 'text'`. Réponse attendue (`expectedSolideAnswer`) : les couples de points justes, calculés en 3D,
-séparés par `|`, celui de la correction d'abord (`'A/G'`, ou `'A/B|D/C|E/F|H/G'` quand l'origine est libre).
-L'élève répond `A/G` (origine/extrémité) ; juge à part, `isSolideAnswerCorrect`
-(`utils/solide-gestes.ts`) : l'un des couples. Vide : « Il faut placer l’origine et l’extrémité. ».
-Un bloc ``choix (case « choix », chantier `figure-et-choix`, au premier niveau, sinon échec)
-compte pour **une** case, `case: N` posé en tête du bloc (`choix-parser.ts`, lu dans
-`assignBlankIndices`) : réglages en tête (`plusieurs: oui`, `melanger: non` ; défauts : une
-réponse, mélangé), puis un choix par ligne `- …` (suite en retrait de 2 espaces ; clôture```
-   si un choix contient un bloc). Les choix sont résolus avec l'énoncé (variables, `{{if}}`). Une
+   `espace-parser.ts`, `findSolidesToBuild`) : même chemin, `construire: 'solide'` (« solide à geste »),
+   `type: 'text'`. Réponse attendue (`expectedSolideAnswer`) : les couples de points justes, calculés en 3D,
+   séparés par `|`, celui de la correction d'abord (`'A/G'`, ou `'A/B|D/C|E/F|H/G'` quand l'origine est libre).
+   L'élève répond `A/G` (origine/extrémité) ; juge à part, `isSolideAnswerCorrect`
+   (`utils/solide-gestes.ts`) : l'un des couples. Vide : « Il faut placer l’origine et l’extrémité. ».
+   Un bloc ``choix (case « choix », chantier `figure-et-choix`, au premier niveau, sinon échec)
+   compte pour **une** case, `case: N` posé en tête du bloc (`choix-parser.ts`, lu dans
+   `assignBlankIndices`) : réglages en tête (`plusieurs: oui`, `melanger: non` ; défauts : une
+   réponse, mélangé), puis un choix par ligne `- …` (suite en retrait de 2 espaces ; clôture
+   du bloc choix à quatre accents graves si un choix contient un bloc). Les choix sont résolus avec l'énoncé (variables, `{{if}}`). Une
    case dans un choix (`?` en formule, `[_]`) est refusée, message situé. La case **est** dans
    `blanks[]` : sa bonne réponse `expectedAnswer` = indice(s) d'**origine** (« 1 », « 0;2 »,
    `{{eval:…}}`), contrôlée (≥ 2 choix ; exactement une bonne sans `plusieurs: oui`,
@@ -730,7 +1002,7 @@ multiple }` (choix dans l'ordre d'origine, `order[position]` = indice d'origine)
    ⚠️ Exception : une case de tableau de signes à compléter est construite à part, **sans** cet
    héritage (`answerKind: 'intervalles'` aurait jugé `-3` faux). Les cases ``operation et « à
 construire » héritent encore (`answerKind`, unité, précision, `requiredForm`) ; aucun modèle
-``operation de prod n'a de `blankDefaults` (relevé du 2026-11-03), donc pas corrigé.
+``operation de prod n'a de `blankDefaults` (relevé du 2026-11-03 ; non vérifié le 2026-12-08), donc pas corrigé.
 7. Correction résolue, puis **mode B** : `generateCorrection` pré-rend les étapes si
    `correction.generatedSteps` est déclaré (voir § 7).
 
@@ -755,18 +1027,31 @@ correction relues en syntaxe maison (`resolveMarkdownContent`, `resolveCorrectio
 (`generateCorrection`, `readingOf(instance)`) et série figée — `AB^2` s'écrit `AB^2`, `ABC` reste
 `ABC`. À l'écran, les cartes (`QuestionCard`, `FlashCard`, `CorrectionCard`, `CourseCardView`,
 `QuestionPreviewBaseCard`) posent le sens par `provideCapitalPairs` pour les `~…~`. Le
-préremplissage n'est pas relu par le parseur (texte LaTeX tel quel).
+préremplissage n'est pas relu par le parseur (texte LaTeX tel quel). `QuestionCard` et `FlashCard`
+coupent aussi le curseur des lois (`provideLawCursorOff`, lois post-bac, PR L1f-b, Q-F-1) : il
+écrirait F(x) = P(X ⩽ x), la réponse d'une question ; le dessin reste.
 
 Qui génère : le navigateur (Automaths `test`, aperçus, `FlashCard` ; graine neuve par question, ou
 tirée de la graine d'un lien « Mêmes nombres pour tous » par `seriesSeedSequence`), le SRS (`src/lib/srs/generator.ts`,
-une graine neuve à chaque révision), le serveur pour les évaluations (graine enregistrée par élève)
-et pour une série figée (`src/lib/worksheets/serie-automatismes.ts`, ADR 0011).
+une graine neuve à chaque révision), le serveur pour les évaluations (graine enregistrée par élève),
+pour une série figée (`src/lib/worksheets/serie-automatismes.ts`, ADR 0011), pour la descente
+(`src/lib/server/descente/combat.ts`) et par `POST /api/questions/generate/[id]` (graine facultative).
+
+Multivue de la forme En classe (`src/lib/questions/series-views.ts`, `drawOtherViews`) : pour une
+question tirée, jusqu'à deux autres versions du même modèle et de la même variation, avec les
+empreintes de doublon du tirage de série (`questionFingerprints`, `isSeen`, `remember` de
+`series-draw.ts`) ; leurs graines sortent de celle de la question (`seedForVariation` sur une source
+tirée d'elle). Carte de cours ou génération en échec : aucune. Détail de la forme :
+[evaluations.md](evaluations.md).
+
+_Vérifié le 2026-12-08._
 
 ### 4. Affichage et saisie
 
 L'énoncé est du markdown ubumark ; les cases sont des `\placeholder[N]{}` d'un champ MathLive
-(`FillBlanksInput.svelte`) ou des cases de texte (`BlankInput.svelte`, `pool` = autocomplétion
-seulement, ne restreint pas la validation). Le clavier virtuel suit la nature de la case (unités,
+(`FillBlanksInput.svelte`) ou des cases de texte (`BlankInput.svelte` ; `pool` est recopié dans
+l'instance mais aucun composant ne le lit : pas d'autocomplétion, et il ne restreint pas la
+validation). Le clavier virtuel suit la nature de la case (unités,
 intervalles, vecteurs, matrices, dénombrement). Instance en mode longueur : les raccourcis
 MathLive qui transforment deux majuscules (`AA` → ∀, `EE`, `!EE`, `NN`, `ZZ`, `QQ`, `RR`, `CC`,
 `TT`) sont retirés du champ au montage (`MathPrompt`, `withoutCapitalPairShortcuts`) : `AA'` reste
@@ -775,13 +1060,11 @@ la longueur AA'. Ailleurs, ils restent.
 **Points de suspension : `\ldots` ou `\cdots`, jamais `\dots`.** MathLive ne connaît pas `\dots`
 (`convertLatexToMarkup` → `ML__error`) : l'élève verrait la commande brute. `\cdots` dans une somme ou
 une chaîne d'inégalités (voisin `+ < > =`), `\ldots` ailleurs (listes, ensembles, case de tableau,
-« sous la forme $1+\ldots$ »). Les 20 modèles publiés qui en portaient ont été corrigés le 2026-11-29
-(chantier `dots-ldots`, #3411). **Garde** (`validators/dots-command.ts`, lue par `checkTemplate`) : la
+« sous la forme $1+\ldots$ »). **Garde** (`validators/dots-command.ts`, lue par `checkTemplate`) : la
 publication d'un modèle qui porte `\dots` est refusée, avec une raison qui nomme chaque endroit (titre,
 description, consigne, valeurs communes, options, variation N, réponses attendues comprises) ; un brouillon
 l'enregistre, et la génération n'est jamais bloquée (pas dans `validateTemplate`). Les specs de test
-sont ignorées ; `\dotsc`, `\dotsb` ne sont pas visés. Choix « publication seule » : recommandation de
-Claude, suivie par David le 2026-11-29.
+sont ignorées ; `\dotsc`, `\dotsb` ne sont pas visés.
 
 **Case « programme Python »** (bloc ```python-a-ecrire, outil 49) : `FillBlanksInput` monte
 `PythonCaseInput.svelte`, l'éditeur CodeMirror des exercices Python (`PythonEditor`) prérempli par
@@ -813,7 +1096,9 @@ pas l'équation). Le corrigé affiche l'attendue (`x = 4`) dans le bloc ; les é
 ligne neutralisée à part (neutralisée entière, la valeur perdait ses `\\` : « 2x = 4 = 2 ») puis
 mise dans un groupe (un `[999em]` en tête de ligne serait sinon l'espacement du tableau), `&`
 rendus inertes, bornes de rendu mesurées sur la réponse ENTIÈRE ; au-delà, ou plus de 20 lignes,
-texte inerte. Hauteurs cumulées admises : ~97em au pire (20 lignes profondes), figé par un test. Le test du corpus (`student-answer-safety.render.test.ts`) lit de même les réponses des
+texte inerte. Hauteurs cumulées admises : ~97em au pire (20 lignes profondes, mesure du
+commentaire de `resolutionStudentLatex`) ; le test (`expected-result-resolution.test.ts`) fige un
+plafond de 120em. Le test du corpus (`student-answer-safety.render.test.ts`) lit de même les réponses des
 specs d'une case « résolution » ligne par ligne. ⚠️ `read-only` n'est posé que sur une case verrouillée :
 `read-only="false"` laisse MathLive en lecture seule. « Aller à la première case vide » vise la
 ligne marquée `data-resolution-focus` (la première vide, sinon la dernière).
@@ -845,7 +1130,16 @@ champs MathLive du site). Il fait passer le focus sur lui-même, et MathLive ref
 clavier. ⚠️ Ni `blur()` sur le champ, ni `mathVirtualKeyboard.hide()` (MathLive 0.111) : avec
 `blur()`, le champ se croit encore actif ; à la fermeture, il reprend le focus et rouvre le
 clavier. Sous 500 px de haut (téléphone en paysage), les touches passent de 42 à 32 px
-(`--keycap-height`, `src/app.css`) : le clavier passe de 242 à 202 px.
+(`--keycap-height`, `src/app.css`) : le clavier passe de 242 à 202 px (non vérifié le 2026-12-08).
+
+MathLive fait de la place au clavier en allongeant le bas du `body`, ce qui ne sert à rien
+quand la question défile dans un calque fixe (plein écran des séries, `.series-fullscreen`) :
+la page `test` suit la hauteur du clavier (`watchMathKeyboard`, `src/lib/utils/series-keyboard.ts`),
+la réserve en bas du calque (plus la place de « Fermer le clavier »), puis fait remonter la carte
+(`scrollAboveKeyboard`) : la case et le « Valider » de sa carte au-dessus du clavier, la case
+toujours visible si la carte est trop haute. Marquage dans `QuestionCard` et `FlashCard` :
+`data-keyboard-zone` sur la carte, `data-keyboard-keep` sur le bouton « Valider » (écart E102 ;
+au format iPhone 15, « Valider » finit 60 px au-dessus du clavier, vérifié le 2026-12-13).
 
 Case dans une cellule de tableau markdown (`| $?$ |`, cadre `table-with-blanks` de
 `FillBlanksInput.svelte`, outil n° 57) : sur écran tactile (`pointer: coarse`), pas de bouton
@@ -873,11 +1167,11 @@ Natures de réponse :
 - Assemblage de cubes à geste — Déclaration : bloc ```cubes (`dessiner: face`, `retrouver: face, droite`) · Jugée par : `isCubesAnswerCorrect` (`utils/cubes-gestes.ts`) : la vue à une translation près, ou les mêmes vues ; une case
 - Patron à geste — Déclaration : bloc ```patron (`designer: opposee`, `completer: 5`) · Jugée par : `isPatronAnswerCorrect` (`utils/patron-gestes.ts`) : mêmes faces, ou toute pose qui se plie en cube ; une case
 - Vecteur sur un solide — Déclaration : bloc ```solide (`tracer: vecteur AB + AD depuis A`) · Jugée par : `isSolideAnswerCorrect` (`utils/solide-gestes.ts`) : l'un des couples origine / extrémité calculés en 3D ; une case
-- Barres à construire — Déclaration : bloc ```barres (`placer: Danse`, `axe:`) · Jugée par : case ordinaire : la hauteur posée (`barres-placer.ts`), aimant à l'unité ; une case par barre
+- Barres à construire — Déclaration : bloc ```barres (`placer: Danse`, `axe:`) · Jugée par : case ordinaire : la hauteur posée (`barres-placer.ts`), aimant à l'unité (au pas de l'échelle pour une donnée au-delà de 100) ; une case par barre
 - Boîte à moustaches à construire — Déclaration : bloc ```boite-a-moustaches (`placer: Notes`, `axe:`) · Jugée par : case ordinaire : la valeur du trait posé (`boxplot-placer.ts`), aimant à la graduation ; cinq cases par boîte (note partielle), traits dans le désordre faux
 - Éléments à associer — Déclaration : bloc ```associer (`- élément -> étiquette`, `- -> intrus`) · Jugée par : égalité stricte : la position affichée de l'étiquette posée ; une case par élément
 - Texte à trous — Déclaration : bloc ```trous (`[étiquette]`, `intrus:`) · Jugée par : égalité stricte : la position affichée de l'étiquette posée ; une case par trou
-- Expression, ou bien : impossible — Déclaration : case ordinaire + `impossibleLabel` (« pas factorisable »), attendue `impossible` sur les tirages sans réponse (`{{if:delta<0|impossible|…}}`) · Jugée par : `impossibleVerdict` (`answer-validator.ts`), avant toute lecture : bouton enfoncé (valeur de la case = marque réservée `IMPOSSIBLE_ANSWER`, impossible à taper ; le texte du bouton tapé dans la case n'est PAS le bouton) et tirage sans réponse → juste ; l'un sans l'autre → faux, sans message de forme ; ni l'un ni l'autre → chaîne habituelle. Bouton sur TOUS les tirages, sous l'énoncé (`FillBlanksInput`, « Case N : » s'il y en a plusieurs) ; enfoncé, il vide la case et la verrouille (grisée par MathLive), second clic → case libre et vide ; garde défensive : une valeur qui porte déjà la marque (aucun parent ne la remonte aujourd'hui, `QuestionCard` et `FlashCard` repartent de `prefilled`) verrouille la case dès que MathLive est chargé ; la marque est montrée en texte du bouton dans la correction et les résultats du prof (`blankViews`, `expected-result.ts`) ; option dans « Valeurs par défaut des cases » du formulaire ; attendue `impossible` sans bouton → tirage en erreur (publication refusée) ; `impossible-answer.ts`
+- Expression, ou bien : impossible — Déclaration : case ordinaire + `impossibleLabel` (« pas factorisable »), attendue `impossible` sur les tirages sans réponse (`{{if:delta<0|impossible|…}}`) · Jugée par : `impossibleVerdict` (`answer-validator.ts`), avant toute lecture : bouton enfoncé (valeur de la case = marque réservée `IMPOSSIBLE_ANSWER`, impossible à taper ; le texte du bouton tapé dans la case n'est PAS le bouton) et tirage sans réponse → juste ; l'un sans l'autre → faux, sans message de forme ; ni l'un ni l'autre → chaîne habituelle. Bouton sur TOUS les tirages, sous l'énoncé (`FillBlanksInput`, « Case N : » s'il y en a plusieurs) ; enfoncé, il vide la case et la verrouille (grisée par MathLive), second clic → case libre et vide ; garde défensive : une valeur qui porte déjà la marque (aucun parent ne la remonte aujourd'hui, `QuestionCard` et `FlashCard` repartent de `prefilled`) verrouille la case dès que MathLive est chargé ; la marque est montrée en texte du bouton dans la correction et les résultats du prof (`blankViews`, `expected-result.ts`) ; option dans « Paramètres des trous » des champs partagés du formulaire (`SharedFieldsEditor.svelte`) ; attendue `impossible` sans bouton → tirage en erreur (publication refusée) ; `impossible-answer.ts`
 - Étiquettes à ranger — Déclaration : bloc ```ranger (`- …`, `signe: <`) · Jugée par : égalité stricte : la position affichée de l'étiquette posée ; une case par place
 - Tableau de signes à compléter — Déclaration : bloc ```variation (`?-3`, `?+`, `?z`, `?rien`) · Jugée par : valeur de x : case ordinaire, décimal exact accepté ; signe, marque : `isSignCellCorrect` (`sign-table-case.ts`), même jeton (`0` = `z`) ; une case par cellule cachée
 - Tableau de variations à compléter — Déclaration : bloc ```variation, ligne `variation:` (`?4, top`, `?flèche`) · Jugée par : valeur, limite : case ordinaire, décimal exact accepté, infini jugé au jeton signe compris (`infiniteCellVerdict`) ; flèche : `isSignCellCorrect`, jeton `↗` / `↘` lu sur les positions écrites ; une case par cellule cachée
@@ -891,7 +1185,7 @@ Natures de réponse :
 - Échiquier à construire — Déclaration : bloc ```echiquier (`construire: oui`) · Jugée par : `echiquierAnswerVerdict` (`ubumark/utils/echiquier-answer.ts`) : mêmes en-têtes que l'auteur (ordre indifférent, sans les majuscules), chaque donnée au croisement de sa ligne et de sa colonne ; avec `griser:`, le tableau juste doit aussi avoir les mêmes lignes et colonnes grisées (rangs `lignesGrises` / `colonnesGrises`, comparés par en-tête) ; attendu = JSON du tableau de l'auteur ; raison : en-têtes en trop ou manquants nommés, case fausse, ou ligne / colonne à griser (« … ne sert pas : grise-la. ») ou grisée à tort
 - Motif à continuer — Déclaration : bloc ```motif (la dernière `etape:`) · Jugée par : `motifAnswerVerdict` (`ubumark/utils/motif-answer.ts`) : les pièces posées sont la dernière étape à une translation près ; attendu = `jetons : 010/111/010`, ou `cubes : 1 2 3` (hauteurs des piles, comparées avec elles) ; raison : il manque N (des cubes : le total des hauteurs), N de trop, forme tournée ou retournée (faux), bon nombre mais pas la forme
 - Programme Python — Déclaration : bloc ```python-a-ecrire (`fonction:`, `solution:`, `essais:`) · Jugée par : `pythonAnswerVerdict` (`questions/python/python-answer.ts`) : LIT le verdict rangé dans la valeur ; le programme a tourné AVANT la validation, dans le navigateur (`judgePythonCase`, worker Pyodide, un appel par essai contre la solution de l'auteur, arrêt au premier raté) ; sans verdict (temps écoulé) : faux, « Ton programme n'a pas été essayé. » ; jamais cru par le serveur (`gradeWithinBudget` : faux ; pas `gradeQuestion`, qui donne aussi le badge de la carte d'entraînement) ; trace de la tentative raccourcie sous 2 000 caractères (`pythonAnswerForTrace`) ; une case, jugée avant la garde de complexité
-- Texte — Déclaration : `[_]` hors formule · Jugée par : casse et accents ignorés ; 1 lettre d'écart tolérée dès 5 lettres ; autres réponses justes : `alsoAccepted` (liste, `{{…}}` permis, entrée vide après tirage retirée ; correction = `expectedAnswer` ; tirée sur une source de hasard à part ; refusé hors case texte tapée (`isTypedTextCase` : ni bloc, ni choix, ni tableau) et en doublon, de l'attendu ou d'une autre entrée, au sens du juge (`normalizeForFuzzy`, `text-answer.ts`) ; Atelier : champ « Autres réponses justes », séparées par « ; », sous la réponse d'une case texte tapée, bandeau « Retirer » sur une case qui n'en est plus une ; erreurs prévues (outil 103) : reconnues avec la même tolérance que la bonne réponse, refusées quand la correction les jugerait justes, sans « Jamais en QCM » dans l'Atelier)
+- Texte — Déclaration : `[_]` hors formule · Jugée par : casse et accents ignorés ; 1 lettre d'écart tolérée dès 5 lettres ; autres réponses justes : `alsoAccepted` (liste, `{{…}}` permis, entrée vide après tirage retirée ; correction = `expectedAnswer` ; tirée sur une source de hasard à part ; refusé hors case texte tapée (`isTypedTextCase` : ni bloc, ni choix, ni tableau) et en doublon, de l'attendu ou d'une autre entrée, au sens du juge (`normalizeForFuzzy`, `text-answer.ts`) ; formulaire du modèle (`AnswerEditor.svelte`) : champ « Autres réponses justes », séparées par « ; », sous la réponse d'une case texte tapée, bandeau « Retirer » sur une case qui n'en est plus une ; erreurs prévues (outil 103) : reconnues avec la même tolérance que la bonne réponse, refusées quand la correction les jugerait justes, sans « Jamais en QCM » dans le formulaire)
 - Grandeur — Déclaration : `unit: { expected, required? }` · Jugée par : `validateQuantityAnswer` (conversion, unité imposée ; l'attendu est réécrit au tirage dans l'unité imposée, `expectedInRequiredUnit`)
 - Ensemble en intervalles — Déclaration : `answerKind: 'intervalles'` · Jugée par : `interval-answer.ts` ; option `openableBounds` ; contrainte `intervalForm` (morceaux non réunis, fraction ou racine simplifiable : ½ ; [détail](mathast/convention-equivalence.md))
 - Égalité de rapports de longueurs — Déclaration : aucun réglage : attendue faite de rapports de segments reliés par `=` (`\frac{AM}{AB}=\frac{AN}{AC}=\frac{MN}{BC}`), modèle en mode longueur · Jugée par : `ratio-equality.ts` (`judgeRatioEquality`, outil n° 68) : noms de segments comparés, jamais des valeurs ; juste à l'ordre des lettres d'un segment, à l'ordre des rapports et à l'inversion de TOUS les rapports près ; faux avec un message : sens mêlés, rapport manquant ou écrit deux fois (le modèle fixe leur nombre), autre relation que `=` dans la chaîne, mauvais segments, rapports d'un même triangle ou produit en croix (« Écris les rapports des longueurs des deux triangles. »), pas une égalité ; jugée avant les réglages de la case (règles, forme, précision, unité : ignorés, comme pour les autres chaînes à part)
@@ -899,7 +1193,7 @@ Natures de réponse :
 - Vecteur dans une case — Déclaration : `answerKind: 'vecteur'` · Jugée par : `vector-answer.ts` ; `vectorMode` `exact` ou `colineaire`
 - Matrice dans une case — Déclaration : `answerKind: 'matrice'` · Jugée par : `matrix-answer.ts` (dimensions, puis chaque coefficient)
 - Primitive / solution d'ED — Déclaration : `answerKind: 'primitive'` / `'solution-ed'` · Jugée par : `calculus/` (dérivation / substitution) ; `solutionMode`
-- Équation résolue ligne par ligne — Déclaration : `answerKind: 'resolution'`, `equation` (énoncé), `minLines` · Jugée par : `resolution-answer.ts` : chaque ligne a les mêmes solutions que la précédente (la première que `equation`, ensembles du solveur de mathAST) ; une ligne fausse = réponse fausse, même si la dernière est juste ; dernière ligne `x = valeur`, valeur jugée comme une case ordinaire, contre le membre droit de l'attendue (`expectedResolutionValues`), avec les réglages de la case (`x = 12/3` : ½ ; `x = 8-4` : mal écrit ; `acceptDecimal`) ; `minLines` (défaut 1, `x = 4` seul juste) ; 20 lignes au plus ; jugée avant la garde de complexité, qui mesure chaque ligne, avec une garde de coût du solveur (exposants ≤ 10, degré écrit ≤ 20) ; arrêt à la première ligne fausse ; message de la première ligne fausse en `feedback` ; attendue vérifiée par le lanceur de specs (`readExpectedResolution`) ; **outil 89** : `equation` peut être une **inéquation** (`-2x+1\ge 7` ; lignes `<`, `⩽`, `>`, `⩾` comparées par les ensembles de `solveInequality`, dernière ligne `x ⩽ valeur` x à gauche, sinon « Écris x à gauche : x ⩽ … » ; sens oublié → « en multipliant ou en divisant par un nombre négatif, on change le sens ») ou un **produit nul** (ligne coupée sur « ou » — `\text{ ou }`, `\mathrm{ou}`, lettres tapées `oux` —, solutions des morceaux réunies, racine double comptée une fois ; dernière ligne `x = a ou x = b` dans n'importe quel ordre, chaque valeur jugée contre la valeur attendue qui lui correspond ; « et » → « écris « ou » entre les solutions ») ; attendue `x\le {{k}}` ou `x={{a}}\text{ ou }x={{b}}` ; 4 morceaux « ou » au plus ; valeurs répétées acceptées (`x = 2 ou x = 2`, ensembles comparés) ; hors de portée : inéquation dont l'ensemble est un point, vide ou ℝ (`x^2 \le 0`, refusée à l'auteur par `readExpectedResolution`)
+- Équation résolue ligne par ligne — Déclaration : `answerKind: 'resolution'`, `equation` (énoncé), `minLines` · Jugée par : `resolution-answer.ts` : chaque ligne a les mêmes solutions que la précédente (la première que `equation`, ensembles du solveur de mathAST) ; une ligne fausse = réponse fausse, même si la dernière est juste ; dernière ligne `x = valeur`, valeur jugée comme une case ordinaire, contre le membre droit de l'attendue (`expectedResolutionValues`), avec les réglages de la case (`x = 12/3` : ½ ; `x = 8-4` : mal écrit ; `acceptDecimal`) ; `minLines` (défaut 1, `x = 4` seul juste) ; 20 lignes au plus ; jugée avant la garde de complexité, qui mesure chaque ligne, avec une garde de coût du solveur (exposants ≤ 10, degré écrit ≤ 20) ; arrêt à la première ligne fausse ; message de la première ligne fausse en `feedback` ; attendue vérifiée par le lanceur de specs (`readExpectedResolution`) ; **outil 89** : `equation` peut être une **inéquation** (`-2x+1\ge 7` ; lignes `<`, `⩽`, `>`, `⩾` comparées par les ensembles de `solveInequality`, dernière ligne `x ⩽ valeur` x à gauche, sinon « Écris x à gauche : x ⩽ … » ; sens oublié → « en multipliant ou en divisant par un nombre négatif, on change le sens ») ou un **produit nul** (ligne coupée sur « ou » — `\text{ ou }`, `\mathrm{ou}`, lettres tapées `oux` —, solutions des morceaux réunies, racine double comptée une fois ; dernière ligne `x = a ou x = b` dans n'importe quel ordre, chaque valeur jugée contre la valeur attendue qui lui correspond ; « et » → « écris « ou » entre les solutions ») ; attendue `x\le {{k}}` ou `x={{a}}\text{ ou }x={{b}}` ; 4 morceaux « ou » au plus ; valeurs répétées acceptées (`x = 2 ou x = 2`, ensembles comparés) ; hors de portée : inéquation dont l'ensemble est un point, vide ou ℝ (`x^2 \le 0`, refusée à l'auteur par `readExpectedResolution` ; non vérifié le 2026-12-08)
 - Droite paramétrique de l'espace — Déclaration : `answerKind: 'droite-parametrique'`, attendue `x=1+2t\\y=2\\z=-1+3t` · Jugée par : `parametric-line-answer.ts` : **même droite**, quel que soit le point ou le vecteur choisi ; chaque ligne a + b·p, vérifié exactement (f(p) − f(0) − (f(1) − f(0))·p = 0) ; une seule lettre de paramètre, la même partout, ni x, ni y, ni z (`k`, `\lambda` acceptées) ; point (p = 0) sur la droite attendue, vecteur non nul colinéaire (déterminants 2×2 nuls, valeurs exactes) ; l'écriture n'est pas jugée (`1+2t-0` juste) ; messages : ligne vide, illisible, deux lettres, pas affine, vecteur nul, point hors de la droite, vecteur non colinéaire ; jugée avant la garde de complexité, qui mesure chaque ligne ; aucune erreur prévue (refus du générateur) ; attendue vérifiée par le lanceur de specs (`readExpectedParametricLine`)
 - Case choix — Déclaration : bloc ```choix (`plusieurs:`, `melanger:`) · Jugée par : `statusFromChoices` (1 / ½ / 0) ; réponse = indices d'origine cochés, triés, séparés par `;` (`choice-case.ts`)
 - Carte de cours — Déclaration : `options.courseCard` · Jugée par : rien : auto-évaluation (`validateAnswer` rend un message)
@@ -907,19 +1201,31 @@ Natures de réponse :
 Après « Valider », la `FlashCard` colore chaque case au recto avec le verdict par case du
 validateur (`computeBlankColors`, `components/questions/blank-verdicts.ts` → `validateAnswerDetailed`,
 le même que le verso) : verte si juste, **ambre** si juste mais perfectible (`unoptimal_form`, «
-forme à améliorer », `InputState.unoptimal`), rouge sinon. Avant octobre 2026, une comparaison
-textuelle avec l'attendu rendait rouge toute bonne réponse d'une case à unité (`6m` pour `6[m]`),
-`3.1` pour `3{,}1` ou `\dfrac{1}{2}` pour `\frac{1}{2}`.
+forme à améliorer », `InputState.unoptimal`), rouge sinon. Aucune comparaison textuelle avec
+l'attendu : `6m` pour `6[m]`, `3.1` pour `3{,}1` ou `\dfrac{1}{2}` pour `\frac{1}{2}` sont verts.
+
+**Recto sans saisie** (`FillBlanksInput` en `flashMode`, donc toute `FlashCard` non interactive :
+En classe, Flash-cards, révisions, aperçus) : la case finale d'une formule, qui ne sert qu'à taper,
+est retirée (`withoutFinalBlanks`, `components/question-inputs/recto-sans-case-finale.ts`, décidé par
+David le 2026-12-09). `3+4=?` se lit `3+4` ; un paragraphe fait seulement de `lettre = ?` (`x = ?`,
+`S = ?`, `x = ? ou x = ?`, `x = ? et y = ?`) disparaît. Restent : case au milieu (`3+?=7`,
+`\frac{3}{4}=\frac{?}{8}`), case suivie d'une unité, inégalité, case préremplie, expression nommée,
+`lettre = ?` au milieu d'une phrase. Les cases gardent leur numéro (`\placeholder[N]{}`). Saisie et
+verso inchangés. Conséquence pour l'auteur : quand la ligne `… = ?` est la seule question, écrire une
+consigne avant (« Calcule : », « Détermine $n$. ») ; 11 modèles publiés complétés par
+`20261209210259_questions_carte_sans_case_contenu.sql`. Tests : `recto-sans-case-finale.test.ts`,
+`FillBlanksInput-recto-sans-case.svelte.test.ts`.
 
 Case « choix » : le parseur ubumark lit le bloc ```choix en nœud `choice` (`parseChoiceBlock`,
 choix gardés en markdown, formules non extraites) ; `FillBlanksInput` met à sa place un
 `MultipleChoiceInput` (ronds ou carrés, lettres A, B, C, groupe `radiogroup` / `group` nommé
 « Case N : choix », flèches) dont la valeur est `formatChoiceAnswer(...)` en indices d'origine ;
 après validation, choix coché à tort et bons choix marqués (réponse connue seulement). Une case
-choix vide compte comme une case vide (`QuestionCard` : Valider grisé). Le texte d'aide « Remplissez
-les blancs avec vos réponses » n'apparaît que s'il y a une case à écrire (ni choix, ni figure, ni
-collection ou monnaie à construire, ni droite ou horloge à placer, ni barres à construire : toute case
-`construire`). Hors question
+choix vide compte comme une case vide (`QuestionCard` : Valider grisé). Plus de texte d'aide
+« Remplissez les blancs » sous les cases, ni de bouton ☰ de MathLive dans une case à écrire
+(`FillBlanksInput`, partout ; le clic droit ouvre toujours le menu) ; dans les séries (Contrôle blanc,
+Course aux nombres, Saisie), `centerBlanks` centre chaque paragraphe qui porte une case sous l'énoncé
+(chantier `panier-test-ux`, décision 5 ; _vérifié le 2026-12-09_). Hors question
 (`MarkdownRenderer`, cours, aperçu) : liste A, B, C non cliquable ; PDF (typst) : « A) … ».
 
 Tableau de signes à compléter (chantier [tableau-signes](../archive/wip/tableau-signes-progress.md)) :
@@ -948,6 +1254,8 @@ cellule (« Case 2, ta réponse : moins, faux, attendu : plus » ; une fraction 
 retrouvée par son numéro de case ; tableau illisible : les cellules en liste. Vue concise de la carte : rien (comme une
 case à construire), la détaillée s'affiche.
 
+_Vérifié le 2026-12-08._
+
 ### 5. Validation d'une case (`validateAnswer` → `validateBlanks` → `validateSingleBlank`)
 
 Statuts (`ValidationStatus`) : `correct` (1), `unoptimal_form` (½), `bad_form` (0), `incorrect`
@@ -962,14 +1270,16 @@ grise pas « Valider » (`FlashCard`, `QuestionCard` ; la version publique porte
 
 0. Vide → `empty`. Nature `intervalles` → sa chaîne. Puis **garde de complexité**
    (`isAnswerTooComplex`) : une écriture démesurée est `incorrect` **avant** toute lecture.
-   Puis `equation`, `vecteur`, `matrice`, `primitive` / `solution-ed` : chacune sa chaîne.
+   Puis égalité de rapports (Thalès), `equation`, `vecteur`, `matrice`, `primitive` / `solution-ed` :
+   chacune sa chaîne.
    Nature `resolution` : sa chaîne AVANT la garde de complexité (plusieurs lignes dépassent
    vite la longueur d'une réponse), le juge mesure chaque ligne ; de même pour la nature
    `droite-parametrique`.
-   Case « figure » (`blank.construction`), juste après le vide : `judgeConstruction`. Principes
+   Case « figure » (`blank.construction`), juste après le vide et le bouton « impossible » :
+   `judgeConstruction`. Principes
    (verdict du conseil, chantier `geometrie-validation` clos le 2026-11-19, journal archivé dans
    `docs/archive/wip/geometrie-validation-progress.md`) : juger le **résultat**, jamais les gestes
-   (aucun geste enregistré : aucune réponse d'élève n'est conservée) ; vérifier des **propriétés**,
+   (aucun geste enregistré : la réponse est la figure finale) ; vérifier des **propriétés**,
    pas comparer à une figure attendue (plusieurs bonnes figures : le carré d'un côté ou de l'autre de
    [AB]) ; objets de l'élève retrouvés par leurs **coordonnées** (aimantation aux nœuds), pas par des
    identifiants ; **tout-ou-rien**, avec le message de la première vérification ratée. Chaque
@@ -1008,7 +1318,7 @@ grise pas « Valider » (`FlashCard`, `QuestionCard` ; la version publique porte
    prolongé au-delà d'un sommet pris au croisement mesure ce qu'il montre. [AB] doit être un trait de la
    figure (erreur de l'auteur sinon). Hors palette (compas, point) : faux, sans
    message. Erreurs de l'auteur : A ou B absents ou confondus, C ou D déjà dans la figure, [AB] pas au mm
-   près, fenêtre absente, côté plus long que la règle, la figure hors de la fenêtre des deux côtés ;
+   près (carré), fenêtre absente, côté plus long que la règle, la figure hors de la fenêtre des deux côtés ;
    quadrillage, autre vérification, palette autre : refus du parseur. Correction : [BC], [CD], [DA] du
    côté où l'élève a le plus tracé (sinon le plus haut), les deux règles (B vers C, A vers D,
    `solutionRulers`), les perpendiculaires et les deux angles droits (`solutionTriangle` rend une
@@ -1062,14 +1372,16 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    (`ruledGraduationOf`), et C se juge avec D construit. Messages, dans l'ordre : hors palette → faux sans
    message ; rien autour de la droite donnée → « Trace les côtés du losange ABCD. » ; « Ta figure n'est
    pas fermée. » ; « Trace un seul losange ABCD. » ; par la diagonale : B à l'œil (« Ton sommet B est
-   placé à l'œil : construis-le avec ton compas. »), [AB], [BC], D à l'œil, [CD], [DA] (« Ton côté [BC]
+   placé à l'œil : construis-le avec ton compas. », ou « Ton compas est ouvert à l'œil… » si un compas
+   piqué en A ou en C y passe, ouvert hors graduation), [AB], [BC], D à l'œil, [CD], [DA] (« Ton côté [BC]
    mesure 4,5 cm au lieu de 5 cm. », ou « … ne mesure pas exactement 5 cm. ») ; par un angle : D hors
    d'un côté d'angle (« Ton sommet D est placé à l'œil : trace [AD] avec le rapporteur. ») ou sur lui sans graduation ni compas
    (« Ton point D est placé à l'œil : arrête [AD] sur une graduation de la règle. »), angle DAB faux
    (mauvaise graduation si 180 − a et un repère centré en A porte [AD)), [AD], C à l'œil, [BC], [DC] ; enfin trait de trop, trait qui dépasse
    (admis : les diagonales dans leurs bouts et, par un angle, le côté d'angle prolongé au-delà de D sur
    [AD)). Erreurs de l'auteur : point donné absent, sommet à construire déjà dans la figure, droite
-   donnée pas tracée, fenêtre absente, losange plus grand que la règle ou presque plat (hauteur sous
+   donnée pas tracée, [AC] d'une autre longueur que celle écrite, [AB] pas au mm près (par un angle),
+   fenêtre absente, losange plus grand que la règle ou presque plat (hauteur sous
    5 mm), B et D hors de la fenêtre (par la diagonale, les deux doivent tenir), C et D hors de la fenêtre
    ou rapporteur qui ne tient pas des deux côtés (par un angle) ; parseur : côté pas plus long que la
    moitié de la diagonale, autre côté que [AB], angle ailleurs qu'en A, mesure hors de 1° à 179°,
@@ -1108,7 +1420,7 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    `point A' = …` et `symetrique` y sont permises (`assertLatticePaper` de `judge.ts`, « pas encore sur
    papier triangulaire »), outils segment, point, droite, demi-droite, compas. Une image invariante (droite perpendiculaire à l'axe, cercle
    centré sur l'axe) est déjà tracée : rien à refaire. Un segment posé sur une droite image hors de l'image
-   des segments, droite tracée : trait de trop. Correction : droites et demi-droites
+   des segments, droite tracée : faux (« Ce trait n'est pas à sa place… »). Correction : droites et demi-droites
    dans `solutionLines`, cercles dans `solutionCircles`. **Translation** (outil n° 1, § 1b, 2026-11-30,
    `TranslationCheck`) : `translation de A vers B` (ou `translation E ; F ; G de A vers B`), même juge
    (`judgeSymmetry`, `translationSettingOf`), sur quadrillage, au segment seul (tout autre trait : réponse
@@ -1156,7 +1468,9 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    déjà pris, point déjà dans la figure, hors de la fenêtre, hors des nœuds (quadrillage) ; sans
    quadrillage, autre chose que `symetrie(A, axe=d)` / `symetrie(A, centre=O)` / `milieu(A, B)` (comme
    la médiatrice, ci-dessous) / `centre(cercle_circonscrit(A, B, C))` (comme le cercle, ci-dessous) /
-   `sommet(parallelogramme(A, B, C), 4)` (A, B, C visibles ; lot 4), ou axe hors de la fenêtre ; deux
+   `sommet(parallelogramme(A, B, C), 4)` (A, B, C visibles ; lot 4) / une rotation, une homothétie ou une
+   translation (ci-dessous) / `intersection(segment(A, C), segment(B, D))` (outil n° 45), ou axe hors
+   de la fenêtre ; deux
    points au même endroit. 4e sommet mal placé, à l'autre intersection des reports (cercle de centre A
    de rayon BC, cercle de centre C de rayon AB) : « Avec ce point, ABCD est croisé : prends l'autre
    intersection. » (`crossedParallelogramFeedback` ; jamais quand cette intersection est un sommet
@@ -1166,8 +1480,8 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    (`plainPaperPointTools`) et dans `outils:`, et le juge n'admet un repère que si la palette l'a ; rien
    de neuf pour « construit » (côté tiré du repère, cercle de centre O par A). Erreurs de l'auteur
    (`rotationSupportError`) : angle non entier, nul ou au-delà de ±180, O ou A cachés, rapporteur posé en O
-   sur [OA) hors de la fenêtre ou fenêtre trop allongée (sauf à 180°), rotation dans une figure composée.
-   Messages (`rotationFeedback`, papier uni seulement) : même distance et angle opposé, « Tu as tourné
+   sur [OA) hors de la fenêtre ou fenêtre trop allongée (sauf à 180°) ; rotation dans une figure composée :
+   refus du parseur. Messages (`rotationFeedback`, papier uni et papier triangulaire ou hexagonal) : même distance et angle opposé, « Tu as tourné
    dans le mauvais sens : … » ; même distance, « L'angle AOA' doit mesurer 50°. » ; bonne direction,
    « OA' doit être égal à OA : garde l'écartement du compas. » ; sinon « Ce point n'est pas à sa place. ».
    Correction (papier uni) : [OA], [OA'] en pointillés codés égaux, arc de l'angle (`PointSolution.angle`,
@@ -1177,7 +1491,7 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    graduation d'une règle bien posée (0 sur un point construit, vers un point construit ou le long d'un
    trait droit construit) est construit (`rulerLength`, comme le milieu de l'outil n° 38). Erreurs de
    l'auteur (`homothetySupportError`) : rapport non numérique, 0 ou 1, O ou A cachés, OA ou OA' hors du
-   millimètre ou plus longs que la règle, homothétie dans une figure composée ; `outils:` écrit sans `regle`
+   millimètre ou plus longs que la règle ; parseur : homothétie dans une figure composée, `outils:` écrit sans `regle`
    (homothétie) ou sans `rapporteur` (rotation, sauf à 180°) est refusé par le parseur. Un point à l'œil
    ne reçoit le message du milieu (outil n° 38) que s'il est plus près d'un milieu attendu que d'un autre point. Messages
    (`homothetyFeedback`, papier uni seulement) : « O, A et A' doivent être alignés. », « Le rapport est
@@ -1187,7 +1501,7 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    pas pris) : M' est jugé comme le 4e sommet du parallélogramme ABM'M (reports AM depuis B et AB depuis M,
    ou parallèles à l'équerre) ; le report est déjà dans la palette, `outils:` écrit sans `report` est refusé
    par le parseur. Erreurs de l'auteur (`translationSupportError`) : A, B ou M cachés, M sur la droite (AB)
-   (parallélogramme aplati), translation dans une figure composée. Messages (`translationFeedback`, papier
+   (parallélogramme aplati) ; translation dans une figure composée : refus du parseur. Messages (`translationFeedback`, papier
    uni seulement) : « Tu as fait glisser dans le mauvais sens : la translation va de A vers B. » (point en
    M + BA), « Avec ce point, ABM'M est croisé : prends l'autre intersection. » ; sinon « Ce point n'est pas
    à sa place. ». Correction (papier uni) : [AM], [BM'], [MM'] en pointillés, côtés opposés codés. Vérification
@@ -1215,8 +1529,7 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    unités dans la fenêtre (`throughLineSupportError` ; l'élève pose l'équerre le long de (d) et la glisse
    jusqu'à A, la parallèle en deux équerres : `isSupported` le reconnaît depuis le lot 2b), A ou B invisible, ou médiatrice
    qui n'a pas 2 unités dans la fenêtre (`mediatriceSupportError`, aussi pour `milieu(A, B)` : l'élève y
-   croise deux cercles de même rayon, quel qu'il soit ; avant le lot 9, les cercles de rayon AB devaient
-   s'y couper). Médiatrice et milieu à la règle graduée (outil n° 38, papier uni, `regle` dans `outils:` ;
+   croise deux cercles de même rayon, quel qu'il soit). Médiatrice et milieu à la règle graduée (outil n° 38, papier uni, `regle` dans `outils:` ;
    médiatrice : `droite, regle, point, equerre`, milieu : `regle, point`) : l'élève pose la règle sur [AB],
    son 0 en A ou en B, marque le milieu au Point (aimanté aux graduations du mm, ‹ › le déplacent d'un
    millimètre, `nudgeRulerEnd` forme `point`), puis trace à l'équerre par ce point. Le juge lit la palette
@@ -1227,6 +1540,9 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    posé sur (AB), ni point de départ ni sur une graduation) : « Ton milieu est placé à l'œil : pose la règle
    sur [AB] et marque-le sur une graduation. » (`midpointEyeballedFeedback`). Erreur de l'auteur : [AB] qui
    ne mesure pas un nombre pair de millimètres ou plus long que la règle (`rulerMidpointError`).
+
+   _Vérifié le 2026-12-08._
+
    **Arcs de cercle** (outil n° 84, `construction/arc.ts`, `judgeArcs`) : `verifier: arc(A, O, B)`, une
    ligne par arc, la forme à reproduire. Réponse `arc(cx;cy;sx;sy;deg)` : centre, départ, angle balayé en
    degrés, signé dans le repère de la figure (positif = sens trigonométrique, comme `arc(A, O, B)` du
@@ -1248,7 +1564,7 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    des sommets à 10⁻³ près ; illisible, sommet inconnu, lettre posée deux fois, côté ou coin codé deux fois (un coin porte le carré OU des arcs), ou geste hors de la palette
    (`FigureShapes.tools`) : réponse forgée. Outil `noms` : toutes les lettres posées (« Place toutes les
    lettres sur les sommets. »), les côtés de l'élève sont ceux de la figure et chaque polygone se lit dans l'ordre, tourné ou retourné (`codesContours` : des diagonales tracées ne suffisent pas à relier tout le monde ; « Nomme les sommets dans l'ordre,
-   en tournant autour de la figure. »)), puis chaque fait vrai sur le dessin avec SES noms (« Sur la figure,
+   en tournant autour de la figure. »), puis chaque fait vrai sur le dessin avec SES noms (« Sur la figure,
    [AB] et [AC] n'ont pas la même longueur. », « Sur la figure, l'angle en A n'est pas droit. ») : B et C
    échangés d'un triangle isocèle en A restent justes. Outil `codes` : d'abord aucun code faux (« L'angle en
    B n'est pas droit : retire son code. », « [AB] et [BC] n'ont pas la même longueur : ne les code pas de la
@@ -1310,7 +1626,7 @@ disque(O, rayon=3 cm)` (rayon comme un cercle de centre donné : `rayon=… cm`,
    la même façon), `… dans polygone(A, B, C, D)` (partie commune avec un polygone de la figure, la chèvre dans
    son enclos). L'élève trace le cercle (jugé par `judgeCircles`, sous le nom interne `__disque`, `__trou`
    pour le petit), puis colorie au pot de peinture : réponse `colorier(x;y)`, un toucher sans aimantation.
-   Les zones se calculent sur les traits de la FIN (`regionGrid`) : la fenêtre en cases d'un demi-millimètre,
+   Les zones se calculent sur les traits de la FIN (`regionGrid`) : la fenêtre en cases d'un demi-millimètre (plus grandes au-delà de 250 000 cases),
    une case à moins de 1,2 case d'un trait (figure ou élève, `traitOf`) est un mur, les zones sont les
    morceaux d'un seul tenant des autres cases ; chaque toucher change la couleur de sa zone (retoucher
    décolore), sur un mur il ne fait rien. Juste : la zone coloriée est la région, une bande de 1,5 mm autour
@@ -1377,10 +1693,10 @@ D))` (aussi `droite(…)`), ses quatre points connus. Correction à l'écran : c
    `assertStraightIntersection` refuse `intersection(…, demidroite(C, D))` hors de la demi-droite (aussi
    par son nom, `x = demidroite(C, D)` dans la figure). Gardes de l'auteur (`assertComposite`) : sur
    quadrillage, les points d'un trait droit à tracer sont dans la fenêtre et sur un nœud
-   (`assertReachable`) ; le point F d'un `point F sur …` n'existe pas déjà. Hors d'une figure composée,
-   une demi-droite dans la réponse est une réponse forgée (`judgeConstruction`). Une
+   (`assertReachable`) ; le point F d'un `point F sur …` n'existe pas déjà. Hors d'une figure composée et d'un
+   symétrique (image d'une demi-droite), une demi-droite dans la réponse est une réponse forgée (`judgeConstruction`). Une
    figure composée faite seulement de `droite_par`, `segment [AC]`, `demidroite`, `point` et `point … sur`
-   se prend sur quadrillage (`isGridComposite`, touchers aux nœuds) ; les autres restent sur papier uni.
+   se prend aussi sur quadrillage (`isGridComposite`, touchers aux nœuds) ; les autres restent sur papier uni.
    Tests : `construction-demi-droite.test.ts`.
    **Droites à construire et leur point d'intersection** (outil n° 99, chantier
    `outil-figure-composee-plus`) : `droite m = mediatrice(A, B)` (et toute `droite` acceptée seule) est une
@@ -1410,7 +1726,7 @@ D))` (aussi `droite(…)`), ses quatre points connus. Correction à l'écran : c
    triangle part de [AB] tracé), et le triangle suivi de ses mesures mêlé à d'autres étapes. Tests : `construction-triangle-cercle-circonscrit.test.ts`,
    `figure-a-completer-triangle-cercle.svelte.test.ts`.
    Seules (sans autre famille), plusieurs `droite` restent jugées ensemble ; une
-   `droite` ne se mêle à aucune vérification hors d'une figure composée (mesure, triangle…),
+   `droite` ne se mêle à aucune vérification hors d'une figure composée (mesure, symétrique…),
    et sa palette ne prend que règle, équerre, compas, report (parseur : un point ou un segment
    tracé ferait une réponse forgée). Palette : règle, équerre, compas, avec ou sans quadrillage, et le report sur papier uni (lot 9 : il garde l'écartement des deux cercles égaux ; `LINE_GRID_TOOLS` sur quadrillage, où `outils: report` est refusé)
    (`PLAIN_PAPER_TOOLS.droite`) ; sur quadrillage, tous ses touchers vont aux nœuds (l'équerre choisit
@@ -1449,8 +1765,8 @@ D))` (aussi `droite(…)`), ses quatre points connus. Correction à l'écran : c
    sommet invisible, moins de deux médiatrices constructibles dans la fenêtre (`circumcenterSupportError`,
    même règle que `mediatriceSupportError` côté par côté ; aussi pour le centre seul), deux vérifications
    pour le même cercle, centre déjà dans la figure (point nommé ou bout d'un trait : rien à construire).
-   Mêmes règles de mélange et de palette que `droite`. Correction : le cercle et son
-   centre en pointillés, les médiatrices de deux côtés constructibles en traits fins (`solutionCircles`).
+   Mêmes règles de mélange et de palette que `droite`. Correction : le cercle en
+   pointillés et son centre, les médiatrices de deux côtés constructibles en traits fins (`solutionCircles`).
    Cercle de centre donné (chantier `cercle-triangle-rectangle`, n° 19, 2026-11-08) : `cercle c =
 cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A sur des nœuds) et `cercle c
 = cercle(O, rayon=distance(D, E))` (palette : compas, report ; papier uni seulement, refusé sur
@@ -1464,6 +1780,9 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    point nommé invisible, cercle qui sort de la fenêtre, centre ou point de passage hors des nœuds sur
    quadrillage. Correction : le cercle et son centre, sans médiatrice. Le cercle attendu de `rayon=` : la
    distance intérieure porte aussi le nom interne, `expectedPoints` prend l'élément qui est un cercle.
+
+   _Vérifié le 2026-12-08._
+
    **Rayon donné en cm** (chantier `regle-graduee`, PR 3, décision Q12) : `cercle c = cercle(O, rayon=4 cm)`
    (aussi `3,5 cm`, `3 cm 5 mm`, `35 mm`, au mm près ; `CenteredCircle.kind = 'longueur'`, lu par
    `readLengthText`, partagée avec le segment de longueur donnée). Palette Règle graduée · Compas
@@ -1483,7 +1802,7 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    Report : faux, sans message. Erreurs de l'auteur : quadrillage, fenêtre absente, O absent ou invisible,
    rayon plus grand que la règle (`rulerLengthOf`), cercle qui sort de la fenêtre ; au parseur : longueur
    pas au mm près ou nulle, outil hors de la palette, règle graduée ou compas absents, mélange avec une
-   autre vérification qu'un cercle. Correction (`solutionRulers` → `circleLengthRulers`, `solutionCircles`) :
+   autre vérification qu'un cercle (hors figure composée). Correction (`solutionRulers` → `circleLengthRulers`, `solutionCircles`) :
    une règle par centre, posée en O, dans la direction de la dernière règle de l'élève posée en O, sinon vers la
    droite, et le cercle.
    Vérification `triangle ABC : AC = u ; BC = v` (`construction/triangle.ts`, lot 4 du chantier) : [AB]
@@ -1499,7 +1818,8 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    absent, invisible ou hors de la fenêtre, C déjà dans la figure, longueur qui n'est ni un segment
    visible dans la fenêtre ni deux points visibles, longueurs qui ne font pas un triangle (cercles de
    centres A et B qui ne se coupent pas en deux points), les deux C hors de la fenêtre, quadrillage
-   (aussi refusé par le parseur). Seul dans la figure ; palette Segment · Compas · Report · Règle
+   (aussi refusé par le parseur). Seul dans la figure (hors figure composée et mesures qui le suivent,
+   ci-dessous) ; palette Segment · Compas · Report · Règle
    (`PLAIN_PAPER_TOOLS.triangle`). Le générateur exige que A, B et les longueurs soient nommés dans la
    figure, pas C (à construire). Correction : [AC] et [BC] en pointillés vers le C le plus proche du
    tracé de l'élève (sinon le plus haut, aussi à égalité), arcs de report (centre A rayon AC, centre B
@@ -1522,23 +1842,24 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    la règle ci-dessus ne suffit pas ; un cercle ou un report sans longueur donnée : faux, sans message.
    Messages, après ceux du lot 4 : « Trace un seul triangle ABC. » (plusieurs C distincts, revue de
    #2660 : sinon un éventail de [BC] arrêtés sur un côté d'angle, dont un seul au croisement, serait
-   juste), « Ton sommet C est placé à l'œil : trace ses côtés avec le rapporteur. » (aussi quand un
-   côté sans repère passe par le bout de l'autre sans que les deux se rejoignent : ce message remplace
-   alors « doivent se rejoindre », jamais au triangle rectangle), plusieurs C justes de part et d'autre
-   de (AB) compris, « Tes deux angles sont tracés de part et d'autre de [AB] : trace-les du même côté. »
+   juste ; plusieurs C justes de part et d'autre de (AB) compris), « Ton sommet C est placé à l'œil :
+   trace ses côtés avec le rapporteur. » (aussi quand un côté sans repère passe par le bout de l'autre
+   sans que les deux se rejoignent : ce message remplace alors « doivent se rejoindre », jamais au
+   triangle rectangle), « Tes deux angles sont tracés de part et d'autre de [AB] : trace-les du même côté. »
    (repères de côtés opposés ET un angle faux), « Ton angle ABC mesure 115° au lieu de 65° : tu as lu la
    mauvaise graduation du rapporteur. » (180 − a, repère du côté de C), « Ton angle CAB mesure 45° au
    lieu de 40°. », puis la longueur. Quand les côtés ne se rejoignent pas, la mauvaise graduation est déjà
    reconnue sur la direction du côté d'angle, avant de chercher C (`sideScaleFeedbackOf`). Erreurs de l'auteur, en plus : fenêtre trop allongée
    (`protractorWindowError`), rapporteur qui ne tient en A ou en B d'aucun côté de (AB), ou pas du même
-   côté aux deux sommets, A et B confondus. Correction : les côtés vers un C où le rapporteur tient, les
-   angles codés (`TriangleCorrection.angles`, dessinés comme l'arc du lot 5).
+   côté aux deux sommets, A et B confondus. Correction : les côtés vers le C le plus proche du tracé de
+   l'élève (sans tracé : un C où le rapporteur tient), les angles codés (`TriangleCorrection.angles`, dessinés comme l'arc du lot 5).
    Triangle rectangle (chantier `cercle-triangle-rectangle`, n° 20, 2026-11-08) : un angle de 90°
    (`rightAngleOf`) se construit à l'équerre, pas au rapporteur, seul (`CAB = 90`) ou avec la longueur du
    côté qui le porte (`CAB = 90 ; AC = u`, `AC = AB`), ou avec l'hypoténuse (outil n° 96, ci-dessous) ;
    jamais avec un autre angle (refus du parseur). Papier uni, palette Segment · Équerre (· Report) : C doit être sur une droite construite par
    le sommet de l'angle droit, puis (côté donné) au croisement de cette droite et d'un cercle construit
-   centré au même sommet. Quadrillage (le seul triangle admis sur quadrillage), palette Segment : A et B
+   centré au même sommet. Quadrillage (le seul triangle à construire admis sur quadrillage ; le triangle à
+   reproduire, ci-dessous, y est aussi), palette Segment : A et B
    sur des nœuds ; `AC = 3 carreaux` (`TriangleLength.squares`, `isSquaresLength`, 1..50) demande [AB]
    sur une ligne du quadrillage, `AC = AB` admet l'oblique, `CAB = 90` seul : C sur un nœud de la
    perpendiculaire ; `AC = u` y est refusé (le report se fait sur papier uni), les carreaux sans
@@ -1573,7 +1894,8 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    graduée) ou `BC = w` (segment à reporter, Segment · Équerre · Report) : la longueur donnée part de
    l'autre bout de [AB] (W). Papier uni seulement (refus du parseur sur quadrillage, C n'y tombe pas sur un
    nœud). C est sur la perpendiculaire en V à √(h² − AB²) (`rightVertices`) ; une hypoténuse pas plus
-   longue que [AB] est refusée à la publication. Verdict, pour chaque C : côté à l'œil (pas de droite
+   longue que [AB], ou qui donne [VC] de moins de 5 mm (triangle presque plat), est refusée à la
+   publication. Verdict, pour chaque C : côté à l'œil (pas de droite
    construite par V), angle non droit, puis en cm un compas piqué en W qui passe par C (sinon « Ton sommet
    C est placé à l'œil : construis-le avec ton compas. » : la règle tournée autour de W ne suffit pas, Q1 ;
    un compas piqué en V qui passe par C, ou à reporter un cercle construit centré en V qui croise la
@@ -1588,8 +1910,8 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    `judgeRuledTriangle`) : `triangle ABC : AC = 4 cm ; BC = 5 cm` (palette Segment · Compas · Règle
    graduée) et `triangle ABC : CAB = 50 ; AC = 4 cm` (Segment · Rapporteur · Règle graduée · Compas ;
    palette entière exigée), [AB] tracé, papier uni ; toutes les longueurs en cm ou
-   aucune (parseur). Hors palette (Report, point, droite) : faux sans message. Un seul C (Q17), puis,
-   dans l'ordre : côté manquant ; C placé à l'œil (trois longueurs : hors d'un cercle centré en A ou en
+   aucune (parseur). Hors palette (Report, point, droite) : faux sans message. Puis, dans l'ordre : côté
+   manquant ; un seul C (Q17) ; C placé à l'œil (trois longueurs : hors d'un cercle centré en A ou en
    B, « Ton sommet C est placé à l'œil : construis-le avec ton compas. » ; avec l'angle : hors d'un côté
    d'angle construit en V, le message du lot 7, puis ni sur une graduation d'une règle posée en V avant
    le côté, ni sur un cercle centré en V, « Ton point C est placé à l'œil : arrête [AC] sur une
@@ -1639,7 +1961,8 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    un trait droit construit qui passe par le centre (`constructionOf`, `isBuiltMark`). Juste : un segment
    partant de O, autre bout construit, à la mesure donnée (1e-6 degré), d'un côté ou de l'autre de (OA) ;
    le côté donné repassé ne compte pas ; un point, une droite ou un cercle : faux, sans message ; un
-   repère dans une case qui n'est ni un angle ni un triangle à angle donné : faux, sans message (`judgeConstruction`). Messages, dans
+   repère dans une case qui n'est ni un angle, ni un triangle à angle donné, ni une bissectrice, ni
+   l'image d'un point par une rotation sur papier uni : faux, sans message (`judgeConstruction`). Messages, dans
    l'ordre : « Trace le côté [Oy) de l'angle, depuis le sommet O. », « Ton côté est tracé à l'œil : place
    un repère avec le rapporteur. », « Ton angle mesure 130° au lieu de 50° : tu as lu la mauvaise
    graduation du rapporteur. » (180 − a), « Ton angle mesure 45° au lieu de 50°. ». Erreurs de l'auteur :
@@ -1649,8 +1972,10 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    de (OA) comme de l'autre (rayon `protractorRadiusOf` : 0,35 du plus petit côté de la fenêtre ; seuls
    les côtés où il tient comptent pour la correction).
    Seul dans la figure ; palette Rapporteur · Segment (`PLAIN_PAPER_TOOLS.angle`) ; le rapporteur est
-   refusé dans toute autre vérification que `mesure` et un triangle à angle donné (lot 7). Correction : [Oy) en
-   pointillés du côté où l'élève a tracé (sinon le sens trigonométrique), l'arc de l'angle codé de sa
+   refusé dans toute autre vérification que `mesure`, un triangle à angle donné (lot 7) ou suivi d'une
+   mesure d'angle, une bissectrice et l'image d'un point par une rotation sur papier uni. Correction : [Oy) en
+   pointillés du côté où l'élève a tracé (sinon un côté où le rapporteur tient, le sens trigonométrique
+   d'abord), l'arc de l'angle codé de sa
    mesure (`solutionAngle`). Écran : le rapporteur (`constructions-v2/.../Protractor.svelte`) a le même rayon (`protractorRadiusOf`) ; ‹ › décalent le dernier repère d'un degré (sans repère,
    en posent un) ; au clavier, le rapporteur a le focus (`role="slider"`), flèches ±1°, Maj ±10° ;
    « Effacer » retire ses repères, puis le lève.
@@ -1663,8 +1988,8 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    AOB arrondi au degré) ; juste : exacte ; messages : « L'angle mesure 50°, pas 130° : tu as lu la
    mauvaise graduation du rapporteur. » (180 − a), « L'angle mesure 50°, pas 45°. », et sans mesure
    tapée (repères seuls) « Tape la mesure de l'angle AOB, en degrés. » ; rien du tout : vide. Erreurs de
-   l'auteur : quadrillage, fenêtre trop allongée (même règle), point absent, O invisible ou hors de la
-   fenêtre, A ou B confondu avec O, mesure à plus de 0,01° d'un entier (« placer B avec rotation(A,
+   l'auteur : quadrillage, fenêtre trop allongée (même règle), point absent, A, O ou B invisible ou hors
+   de la fenêtre, A ou B confondu avec O, mesure à plus de 0,01° d'un entier (« placer B avec rotation(A,
    angle=…, centre=O) »), angle nul ou plat, côté [OA) ou [OB) non tracé (segment, demi-droite ou droite
    de la figure) ou arrêté avant le bord du rapporteur, rapporteur posé en O qui ne tient ni sur [OA)
    côté B ni sur [OB) côté A. Correction : l'arc de l'angle codé de sa mesure (`solutionAngle`), aucun
@@ -1708,8 +2033,7 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    Le 0 posé depuis B (graduations vers A) : « doit être sur B ». Limites connues (revue, comme
    `mesure AOB`) : une figure qui affiche la longueur (`cote(A, B)`, un `texte`) n'est pas refusée ; dans
    l'énoncé masqué, seuls les points sont réécrits (un `rayon=6` d'un objet caché reste écrit, la garde ne
-   cherche que `angle=` et `rotation(`). L'énoncé PDF n'est pas encore à l'échelle 1 unité = 1 cm (PR 2
-   du n° 26).
+   cherche que `angle=` et `rotation(`).
 
    Triangle puis mesures (`construction/triangle-measures.ts`, outil n° 97, phase 0 du 2026-11-29,
    `triangleMeasuresOf`) : `verifier: triangle ABC : AC = 4 cm ; BC = 5 cm · mesure MC` — un seul
@@ -1741,8 +2065,8 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    l'écran et au refus. L'élève pose la règle (outil `regle` : le 0, puis un point de la direction,
    aimantés comme le centre du rapporteur), qui entre dans la réponse (`regle(ox;oy;bx;by;sens)`,
    `DrawnRegle` : la dernière est la règle posée, `currentRuler` ; la reposer sans rien tracer depuis la
-   remplace) ; au segment, le départ va à un point nommé (A, le 0), sinon à une graduation ; le bout, près
-   du bord, va d'abord à la graduation du millimètre la plus proche (`rulerGraduationNear`, dans la
+   remplace) ; au segment, le départ va à un point nommé (A, le 0), sinon à une graduation ; le bout va
+   d'abord à un croisement de traits proche (revue de #2658, ci-dessus), puis, près du bord, à la graduation du millimètre la plus proche (`rulerGraduationNear`, dans la
    fenêtre : les petites longueurs se tracent au toucher), sinon à un point, sinon à l'aimantation des
    instruments ;
    ‹ › (et les flèches, la règle ayant le focus, Maj ±1 cm) décalent d'1 mm le bout du dernier segment
@@ -1762,9 +2086,11 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    faux, sans message (`judgeConstruction`). Erreurs de l'auteur : quadrillage, fenêtre absente, A absent,
    invisible ou hors de la fenêtre, B déjà un point de la figure, un autre point visible déjà à la longueur
    demandée de A (l'élève n'aurait qu'à tracer [AC]), longueur plus grande que la règle, ou
-   qui ne tient dans la fenêtre depuis A dans aucune direction (coin le plus loin). Seul dans la figure ;
-   palette Règle graduée · Segment (`PLAIN_PAPER_TOOLS.segment`), la règle graduée refusée dans toute
-   autre vérification, sauf le cercle de rayon donné en cm (PR 3, ci-dessus). Correction (`solutionRuler`, `solutionLines`) : la règle posée en A et le segment
+   qui ne tient dans la fenêtre depuis A dans aucune direction (coin le plus loin). Seul dans la figure
+   (hors figure composée) ; palette Règle graduée · Segment (`PLAIN_PAPER_TOOLS.segment`), la règle
+   graduée refusée dans toute autre vérification, sauf celles qui s'en servent : cercle de rayon donné et
+   triangles cotés en cm (ci-dessus), mesure d'un segment, carré / rectangle cotés, rectangle sans
+   équerre, losange, milieu marqué à la règle, image par une homothétie sur papier uni. Correction (`solutionRuler`, `solutionLines`) : la règle posée en A et le segment
    en pointillés, dans la direction de la dernière règle de l'élève posée en A, sinon de son segment,
    sinon vers la droite, la gauche, le haut, le bas, le coin le plus loin (la première où il tient).
    **Le long d'une demi-droite donnée** (décision Q7, PR 2 du chantier) : `segment AB = 6 cm sur [Ax)`,
@@ -1796,11 +2122,12 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    nom ; symétrique : [AA'] codé (angle droit pour un axe, une marque sur chaque moitié). Réponse illisible ou démesurée
    (`CONSTRUCTION_ANSWER_LIMITS`) → faux sans message. Les positions des points viennent d'un
    **registre** (`constructionPositions`), comme le PDF des figures : le juge reste léger (sans lui,
-   geometry-core ajoutait ~430 Ko minifiés à toutes les pages qui génèrent une question). Il est
-   inscrit par `construction/positions-setup.ts`, importé par `test-spec-runner.ts`,
-   `server/grading-budget.ts` et `server/corrected-detail.ts` (garde :
-   `server/__tests__/construction-correction-serveur.test.ts`) et par la vue de saisie
-   (`FigureACompleterView.svelte`). Sans inscription : exception, que `validateAnswer` rend dans
+   geometry-core ajoutait ~430 Ko minifiés à toutes les pages qui génèrent une question ; non vérifié le
+   2026-12-08). Il est inscrit par `construction/positions-setup.ts`, importé par `test-spec-runner.ts`,
+   `review/check-template.ts`, `server/grading-budget.ts` et `server/corrected-detail.ts` (garde :
+   `server/__tests__/construction-correction-serveur.test.ts`), par les générateurs Typst
+   (`figure-typst.ts`, `figure-correction-typst.ts`) et par les vues (`FigureACompleterView.svelte`,
+   `FigureCodesView.svelte`). Sans inscription : exception, que `validateAnswer` rend dans
    `message` — et que `validateAnswerDetailed` rend en `incorrect`. Une page qui juge sans avoir
    monté la vue (copie corrigée rechargée, `CorrectionCard`) charge d'abord le calcul à la demande
    (`loadConstructionPositions`) : pendant le chargement, la consigne et un cadre `aria-busy` ;
@@ -1809,7 +2136,8 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    Case « figure » **mêlée à d'autres cases** (une droite à tracer, puis une case texte ; CP-058 l'était avant de passer, au lot 3 de
    `figure-et-choix`, à une figure de travail et une case choix) :
    le message global est celui du juge si la figure est fausse (avant « Tu n'as pas tout complété. »),
-   sinon aucun — jamais « Les blancs suivants sont incorrects » (`aggregateOrderedBlanks`) ; la liste
+   sinon le message ordinaire (case vide, forme, message d'une case) ou aucun — jamais « Les blancs
+   suivants sont incorrects » (`aggregateOrderedBlanks`) ; la liste
    « Blanc N : » sous l'énoncé ne le répète pas et numérote sans compter la figure. Valider reste grisé tant que la figure est vide, à l'entraînement (`FlashCard`,
    qui accepte sinon les cases vides) comme en évaluation (`QuestionCard`) ; le temps écoulé avec
    la figure vide donne « Tu n'as pas tout complété. » et **0 point, jamais ½** : « oui » tapé
@@ -1828,13 +2156,17 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    d'origine avant de corriger et d'enregistrer (`toOriginalChoiceValues`, dans
    `submitEvaluationAttempt`) ; illisible → 400, rien d'écrit.
 
+   _Vérifié le 2026-12-08._
+
 1. **Bouton « impossible »** (case à `impossibleLabel`) : jugé en premier, sur la marque
    `IMPOSSIBLE_ANSWER` (jamais sur ce qui est tapé), sans rien lire ;
    l'attendue `impossible` n'atteint jamais le parseur (ni normalisation, ni `{{eval:}}`, ni unité
    au tirage ; affichée `\text{<texte>}` par `expectedAnswerLatex` et `{{solution}}`). Une erreur prévue
    `impossible` (clic sur un tirage qui a une réponse) est traitée de même ; casse ignorée. Une case à
    bouton n'est jamais changée en QCM (`canBeChoice`) ; bouton réservé aux cases ordinaires de
-   formule (ni opération, ni construction, ni bloc), sinon le tirage est en erreur.
+   formule (ni nature de réponse `answerKind`, ni case d'un bloc : opération, geste à construire),
+   ignoré ailleurs ; une attendue ou une erreur prévue `impossible` hors de ces cases, ou sans
+   bouton, met le tirage en erreur (`assertImpossibleAllowed`).
 2. **`validationRules`** (précondition) : `divisor`, `multiple`, `range`, `equation_root`,
    `equivalent`, `predicate` (`isPrime`, `isEven`…), `custom`, `ensemble`. Une règle violée → faux,
    avec son message français. `ensemble` (outil 90, `ensemble-rule.ts`) : la réponse appartient à un
@@ -1855,10 +2187,10 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    ADR 0012) ou valeur numérique (`precision` : `decimal`, `significant`, `magnitude`,
    `tolerance`), grandeur, `angleModulo: '2pi'`. Arrondi : plus de chiffres que demandé mais bon
    arrondi → `bad_form` (contrainte `rounding`, non réglable, message « Arrondis au … ») ; moins de
-   décimales, valeur exactement l'arrondi → juste en valeur, jugé à l'étape 5 (perfectible : la règle
-   est renversée le 2026-11-26, cf. **Zéros finaux** ci-dessous). Réponse comptée fausse sans autre
+   décimales, valeur exactement l'arrondi → juste en valeur, jugé à l'étape 5 (perfectible, cf.
+   **Zéros finaux** ci-dessous). Réponse comptée fausse sans autre
    message, dans une case de formule sans unité : si le parseur la refuse pour un nombre collé
-   derrière un facteur (`(n+2)4^n`, `x2` ; règle du 2026-10-08, `mathAST/parser/number-after-factor.ts`),
+   derrière un facteur (`(n+2)4^n`, `x2` ; `mathAST/parser/number-after-factor.ts`),
    la carte le dit (`numberAfterFactorFeedback` : « Nombre « 4 » écrit après un facteur : écris le
    nombre devant, ou mets un signe × entre les deux. »), en ordre fixé (`validateSingleBlank`)
    comme en ordre libre ; le verdict reste faux (écart E76).
@@ -1925,7 +2257,10 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    (`analyzeExactNoRadicalDenominator`). Juste : `3√2/2`, `3/2 × √2`, `1,5√2`, `√5 + 2`. Refusé :
    `3/√2`, `1/(√5 − 2)`, `1 + 1/√2`, `3 ÷ √2` → « Il reste une racine au dénominateur. », dit avant
    tout autre défaut (`6/(2√2)`) ; sinon les messages de la forme précédente (`6√2/4` → « Réduis la
-   fraction. »). Décisions de David du 2026-11-29.
+   fraction. »). Décisions de David du 2026-11-29. Une racine d'une fraction (`7√(1/2)` pour
+   `7/√2`, `√(9/2)`) cache une racine au dénominateur : valeur juste, forme à améliorer (verdict
+   `acceptable`, « La réponse est juste, mais pas écrite sous la forme demandée. », ½ point), et
+   non « Simplifie la racine. » (E95, décision de David du 2026-12-05).
    Virgule nue (`0,5n`) décimale comme `0{,}5n`, sauf écriture à virgule séparatrice
    (`mathAST/decimal-comma`). Même relecture dans `correction-generator.ts` : une formule du modèle
    à virgule décimale nue (`0,6x^2-0,6`) que le parseur refuse est relue une seconde fois, sans toucher
@@ -1933,7 +2268,7 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
 5. **Forme** selon la case : texte → rien ; `requiredForm` → seulement les violations cosmétiques ;
    grandeur → la partie numérique (`studentValueLatex`, la saisie sans ses unités : `2\times3`
    pour `2\times3\,m`) doit être un nombre simple, une fraction ou une notation scientifique ; `precision` / `rulesSuffice` →
-   nombre simple (fraction admise en `rulesSuffice`) — `isSimpleNumberLatex` : un nombre, un signe ; entre
+   nombre simple (fraction admise en `rulesSuffice` sans `precision`) — `isSimpleNumberLatex` : un nombre, un signe ; entre
    parenthèses inutiles (`(-3)`), il reste juste mais perfectible (`brackets`) ; un séparateur décimal sans
    chiffre d'un côté (`.5`, `5{,}`) est `bad_form` (BIPM § 5.4.4), y compris dans une fraction ou une
    notation scientifique (décisions de David du 2026-10-21) ; dans toute autre case sans unité, un
@@ -1964,7 +2299,7 @@ sans regarder la case (`questions/meaningful-zeros.ts`, option `meaningfulTraili
   (3,04 à 2 chiffres → `3,0` juste, `3` perfectible, « Arrondi à 2 chiffres significatifs : écris
   les 2 chiffres, même les zéros. ») ; aucune exigence quand le dernier chiffre gardé est dans la
   partie entière (`1 200` pour 1 234 à 2 chiffres) ;
-- **bonne réponse montrée** par le message d'une valeur fausse (« La réponse arrondie à 1 décimales
+- **bonne réponse montrée** par le message d'une valeur fausse (« La réponse arrondie à 1 décimale
   est 3,0 », « … avec 2 chiffres significatifs est 3,0 ») : écrite avec les mêmes zéros utiles,
   virgule française (`writtenRoundedValue`) ;
 - **grandeur en euros** (unité tapée `€`, `euro(s)`, `EUR`) : exactement deux décimales (`3,70 €`)
@@ -2023,6 +2358,8 @@ Où la validation tourne : **dans le navigateur** partout (ADR 0001 : le serveur
 budget de temps (`gradeWithinBudget`, 5 s par envoi) ; barème `gradeQuestion` / `gradeOutOf20`
 (1, ½ ou 0 par question, note sur 20 au demi-point).
 
+_Vérifié le 2026-12-08._
+
 ### 6. Résultat attendu (premier niveau de correction)
 
 `buildExpectedResult` décrit, en données sans couleur, ce que l'élève voit d'abord : `3 + 5 ≠ 9`
@@ -2031,6 +2368,18 @@ d'une case choix (bon / coché à tort / oublié, à leur place dans l'énoncé)
 [resultat-attendu-progress](../archive/wip/resultat-attendu-progress.md). Pur et sans exception
 (R10). Rendu par `ExpectedResultView.svelte` ; la réponse de l'élève passe par
 `student-answer-safety.ts` dès qu'elle s'affiche chez un autre (copie lue par le prof).
+Réponse attendue seule (R8, R10, opération posée) : `studentContext` dit comment écrire la réponse
+de l'élève, `math` (LaTeX neutralisé, rendu en formule : `224{,}41`, `\text{(nombre mal placé)}` de
+l'outil 119) ou `text` (case graphique ou texte, écrite telle quelle) ; écart V280, 2026-12-10.
+
+Cadre de la solution (`colorLatex(…, boxed)` de `expected-result-markdown.ts`) : coins arrondis,
+couleur du statut. Il n'est pas dans le LaTeX : la solution est marquée `\class{cadre-mesure}`
+(`framedLatex`, `src/lib/utils/measured-frame-latex.ts`) et le cadre est mesuré puis dessiné à
+l'écran par `MathInline` (voir [ubumark.md](ubumark.md), « Cadre mesuré »). MathLive 0.111.4 retire
+`display` de `\htmlStyle` (cadre haut comme la police, fractions débordantes), `\bbox` a des coins
+carrés, `\enclose{roundedbox}` se décale : décision de David du 2026-12-09, comparaison sur
+`/dev/cadres`. Dans le bloc aligné (réponse fausse puis solution), un interligne de 6 px
+(`\\[6px]`) garde le cadre loin de la ligne du dessus.
 
 Type d'erreur (chantier `type-erreur`, PR 3) : une case fausse sans remarque du validateur reçoit en
 remarque la phrase de son type d'erreur deviné (`blankErrorGuess` et `errorGuessSentence` de
@@ -2040,6 +2389,35 @@ réponse est 10 fois trop petite : vérifie la place de la virgule. ». Une rema
 d'erreur) : case hors écriture mathématique ordinaire, cases appariées librement, case `rulesSuffice` (son attendu
 n'est qu'un exemple), ambiguïté. Saisie,
 Contrôle blanc et copie corrigée montrent la phrase par ce seul chemin. La note ne change pas.
+
+Type d'erreur sur une expression (chantier `erreurs-expressions`) : quand l'attendu de la case contient
+une lettre, le moteur `guessExpressionErrorKind` prend le relais de `guessErrorKind`, par le même
+chemin et avec les mêmes exclusions. Sept familles, lues sur la relation entre l'attendu et la
+réponse, sans lire la consigne : terme oublié (`64 + 9x²` pour `64 + 48x + 9x²` : « Il te manque un
+terme. Vérifie ton calcul. »), signe d'un terme, réponse opposée, signe dans une parenthèse
+(`3(x + 4)²` pour `3(x − 4)²`), nombre en facteur oublié ou en trop (réponse = attendu × un entier ou
+son inverse : `5x` pour `6x` n'en est pas un), un exposant différent (un seul exposant entier écrit
+dans l'attendu remplacé par un autre : `−4x⁶` pour `−4x⁵`, `x + 4` pour `(x + 4)²` ; `x²` pour `x` ne
+dit rien : « Un exposant n'est pas le bon. Vérifie ton calcul. »), quotient renversé (un seul
+quotient de l'attendu retourné, celui de toute la réponse ou un quotient intérieur, jamais celui d'un
+exposant : « Un quotient est à l'envers. Vérifie ton calcul. »). Une puissance ou un quotient sans
+lettre (`2³`, `1/2`) est un nombre : ces deux familles n'y touchent pas, `2x` pour `½x` reste un
+nombre en facteur. La phrase ne nomme jamais ce qui manque ni où : les
+deux erreurs de signe partiel disent « Un signe n'est pas le bon. Vérifie ton calcul. », exposant et
+dénominateur compris ; le prof, lui, lit les deux noms. Deux familles possibles → rien, sauf exposant et quotient renversé ensemble (`x²` pour `1/x²`) : le quotient renversé l'emporte ; une réponse de bonne valeur mal écrite n'est pas une
+erreur → rien ; hors v1 : équation, inégalité, ensemble, vecteur, unité, pourcentage, réponse de
+plus de 300 caractères.
+
+Limites connues de ce moteur (chantier clos le 2026-12-13, journal
+`docs/archive/wip/erreurs-expressions-progress.md`) : `x − 20` pour `|x − 20|` peut passer pour la
+réponse opposée quand la différence ne se voit qu'au-delà des points d'évaluation ; un attendu à unité
+écrite sans `\unit` (`16cm^2`) est pris pour des lettres ; un signe changé dans un exposant est reconnu
+en base e, silencieux en base entière (`2^{x−1}` pour `2^{x+1}` : deux familles) ; `5x` pour
+`2x² + 3x` dit « exposant » ; un exposant de la réponse au-delà de ±9 ne dit rien ; `4/3 x` pour
+`3/4 x` ne dit rien ; les indices (`u_n`) et `f(x)` ne sont pas calculés → rien. Les erreurs propres à
+une règle (`u′/v′`, exposants multipliés au lieu d'additionnés) restent des erreurs prévues écrites par
+l'auteur. Nouvelles familles : à tirer des traces d'élèves quand il y en aura assez
+(`scripts/erreurs-expressions/lire-erreurs-des-traces.ts`, [evaluations.md](evaluations.md)).
 
 Erreurs prévues (chantier `idees-format`, idée 3, `expected-errors.ts`) : une case peut porter
 `expectedErrors` (`[{ answer, message, label? }]`, 10 au plus), écrites par l'auteur. L'élève dont la
@@ -2064,12 +2442,17 @@ frappe dès 5 lettres : « sphre » déclenche « sphère », « cine » ne déc
 prévue que la correction jugerait juste (l'attendu ou une autre réponse juste, à une faute près) fait
 échouer le tirage (« serait jugée juste »), une erreur prévue vide après tirage est retirée. Jamais posée en QCM. Autre case qu'une écriture
 mathématique ordinaire ou une case texte tapée (choix, geste, figure, case d'un bloc, case signe /
-marque / flèche d'un tableau, `rulesSuffice`, `orderIndependent`) : génération refusée, message situé. Case `valeur`
+marque / flèche d'un tableau, `rulesSuffice`, `orderIndependent`, réponse jugée sur autre chose que
+l'attendu : primitive, solution d'équation différentielle, résolution ligne par ligne, droite
+paramétrique) : génération refusée, message situé. Case `valeur`
 d'un tableau à compléter (valeur, limite ; chantier `variation-limite-infinie`) : erreurs prévues
 résolues comme pour une case de calcul, un infini écrit en LaTeX par `infinityToken`. Le rejeu de
 `checkTemplate` répond chaque erreur prévue de chaque tirage et refuse le modèle si elle n'est pas
 jugée fausse (ou de mauvaise forme, case à forme exigée) avec son message ; une spec peut nommer le message attendu
-(`expected.expectedErrorMessage`). La question publique d'une évaluation notée ne les porte pas
+(`expected.expectedErrorMessage`). Une case qui pourrait porter une erreur prévue (mêmes exclusions,
+carte de cours écartée) et n'en a aucune donne un **avertissement**, une ligne par modèle qui nomme
+variations et cases (« aucune erreur prévue : variation 1 (case 1) ; … ») : `warnings` du rapport,
+affiché par `pnpm question:specs`, sans effet sur le verdict ni sur la publication. La question publique d'une évaluation notée ne les porte pas
 (liste blanche de `public-question.ts`). Côté prof, l'erreur prévue compte sous son nom dans la
 ligne « Types d'erreur » des erreurs d'une question ([evaluations.md](evaluations.md)).
 Éditeur du prof : sous chaque case à écriture ordinaire d'`AnswerEditor`, `ExpectedErrorsEditor`
@@ -2087,8 +2470,8 @@ coche une variation « en QCM » sur une ligne de série (`choiceVariations`, [e
 `asChoiceInstance(instance, seed)` transforme la question **tirée** (le générateur n'y est pour rien :
 mêmes nombres en saisie et en QCM). Seulement pour une question à **une seule case** `math`, avec
 des erreurs prévues, sans veto de l'auteur (`neverChoice`, case « Jamais en QCM » d'`ExpectedErrorsEditor`),
-ni case d'opération posée, ni précision « ordre de grandeur » ou « tolérance » (pas un arrondi
-unique à montrer). Une case `valeur` (valeur ou limite d'une ligne `variation:`) seule case de l'unique
+ni case d'opération posée, ni bouton « impossible », ni case nommée (`expressionName`), ni précision
+« ordre de grandeur » ou « tolérance » (pas un arrondi unique à montrer). Une case `valeur` (valeur ou limite d'une ligne `variation:`) seule case de l'unique
 tableau à compléter compte aussi (`withSingleCellShown`) : le tableau devient ordinaire, sa case
 `\ldots` à sa hauteur, le bloc ``choix le suit ; deux cases cachées : pas de QCM. Case à arrondir (décimales, chiffres significatifs) : l'attendu du modèle est la
 valeur exacte, la bonne réponse montrée est son arrondi (`roundToPrecision`, zéros finaux gardés :
@@ -2152,7 +2535,9 @@ plus) ; `TortueCorrige` : tracé de l'élève vert ou rouge, l'attendu en pointi
 du bloc sans `case:`, valeur posée), sur le même patron que la figure. `BuildAnswer.svelte` dessine le
 plan **verrouillé, sans réserve** : la construction de l'élève (cadre vert si juste ; faux : « Tu as
 posé 32 €. » ou « Ta collection vaut 32. » et une construction juste à côté), ou la construction juste
-seule sans réponse (R9, verso de la flash-card) ou réponse vide (suivie de « Tu n'as rien posé. », propre à la case). Le plan vient après l'énoncé rempli (la figure, avant).
+seule sans réponse (R9, verso de la flash-card) ou réponse vide (suivie de « Tu n'as rien posé. », propre à la case). Les autres genres (figure à colorier, cubes, patron, solide, cercle
+trigonométrique, tableur, schéma en barres, robot à exécuter) suivent le même patron, chacun son
+texte de case vide (`emptyBuildText`). Le plan vient après l'énoncé rempli (la figure, avant).
 Le bloc est retiré de l'énoncé (`withoutBuildCases`), la consigne seule au-dessus. Seule la valeur est
 gardée : la construction de l'élève est redessinée « le moins d'objets » (3 × 10 € deviennent 20 + 10 €).
 
@@ -2174,6 +2559,8 @@ réponse attendue seule (vue concise). Correction : `{{solution}}` d'une case ch
 ses bons choix, séparés par « ; ». Série figée (PDF) : `**a)** …` à la place du bloc, `Réponse : **b)** …`
 dessous au corrigé ; le bloc compte pour une case.
 
+_Vérifié le 2026-12-08._
+
 ### 7. Correction (concise / détaillée, étapes)
 
 `QuestionCorrection` : `feedback` (correct / incorrect / partial), **mode A** `steps` (markdown
@@ -2184,7 +2571,8 @@ dessous au corrigé ; le bloc compte pour une case.
 **le mode A l'emporte à l'affichage**. Pour `limit`, l'expression et le point passent par
 `dispatchPedagogicalLimit`, qui lit la **syntaxe maison** (`parseCustomSafe` : `(x^2-4)/(x-2)`,
 `e^x/x`, `ln(x)`) et non le LaTeX : `\frac{1}{x}` y est une erreur de lecture, donc un repli
-silencieux sur le mode A (seul le point accepte aussi `\infty`, `+\infty`, `-\infty`).
+silencieux sur le mode A (le point, lui, se lit en LaTeX, `\infty`, `+\infty`, `-\infty` et `oo`
+compris).
 
 Mode B : `generateCorrection` résout les variables, appelle le pipeline `pedagogical-*` et range
 les étapes dans `correction._renderedSteps`. Les étapes de `linear-equation`,
@@ -2200,21 +2588,23 @@ la même suite d'opérations se rédige différemment. `verbosity` : `summarized
 Dans l'éditeur, le formulaire n'édite que le texte des étapes du mode A (un paragraphe = une étape) ;
 `feedback` et `generatedSteps` s'écrivent en mode JSON. Enregistré en mode formulaire, le modèle
 garde tel quel le reste de la correction chargée (`stringToCorrection`, variation et correction
-partagée ; la duplication d'une variation le copie aussi) — il l'effaçait avant le 2026-10-24.
+partagée ; la duplication d'une variation le copie aussi).
 Tests : `QuestionTemplateForm-correction-gardee.svelte.test.ts`.
 
-`simplify` avec `intent: 'developper'` ne montre **pas** la trace du pipeline (produits collés
+`simplify` avec `intent: 'expanded'` ne montre **pas** la trace du pipeline (produits collés
 « 2x1 », la même ligne répétée) : il montre la rédaction de `.développer` dans l'atelier,
 `explainExpansion` (`mathAST/pedagogical-simplify/expand-explained.ts`) — une intention, une seule
 rédaction (décision de David du 2026-10-14, option B). `summarized` en donne la version résumée ; un
 décimal écrit dans l'expression donne des décimaux, sinon des fractions. Sans rédaction (équation,
-rien à développer, somme sous une fonction, une racine, dans un exposant ou une fraction) : repli
-silencieux sur le mode A, jamais sur la trace. Tests : `correction-developper.test.ts`.
+rien à développer, somme sous une fonction, une racine, dans un exposant ou une fraction qui s'y
+développerait, `√(2(x+1))` ; celle qui reste écrite, `√(x+1)`, se rédige) : repli silencieux sur le
+mode A, jamais sur la trace. Tests : `correction-developper.test.ts`.
 
-`simplify` avec `intent: 'reduire'` ou `'auto'` ne passe plus par `normalize` (chantier
-simplify-carte § 33, 2026-10-23) : `reduire` ne développe ni ne factorise (`2(x+3)` reste) ; `auto`
+`simplify` avec `intent: 'reduced'` ou `'cleanest'` ne passe plus par `normalize` (chantier
+simplify-carte § 33, 2026-10-23) : `reduced` ne développe ni ne factorise (`2(x+3)` reste) ; `cleanest`
 simplifie les fractions de polynômes en montrant la factorisation et la condition, et ne développe
-que si c'est plus court. Aucun modèle en prod ne les emploie (mesuré le 2026-10-23).
+que si c'est plus court. Aucun modèle en prod ne les emploie (mesuré le 2026-10-23 ; non vérifié le
+2026-12-08).
 
 **Forme de la réponse finale demandée** (D4, chantier simplify-carte lot 5e, 2026-10-24) :
 `differentiate` et `integrate` acceptent `finalForm: 'developpee' | 'factorisee'` (`FinalForm`,
@@ -2228,7 +2618,7 @@ de la correction (`calculusFinalAnswerLatex`) par la forme exigée de chaque cas
 valeur (`isBlankValueCorrect`, puis `blank.requiredForm`, comme le juge de l'élève), avec ou sans `finalForm` : la forme par défaut doit aussi passer le juge
 (E1, Q37, David 2026-10-24). Pas de réponse finale (repli sur le mode A, intégrale sans valeur) :
 rien à juger. Aucun modèle de la prod n'emploie
-le mode B (mesuré le 2026-10-24) : la bascule des modèles existants vers la correction automatique
+le mode B (mesuré le 2026-10-24 ; non vérifié le 2026-12-08) : la bascule des modèles existants vers la correction automatique
 est un chantier à venir (David). Tests : `correction-forme-demandee.test.ts`,
 `check-template-forme-demandee.test.ts`.
 
@@ -2249,7 +2639,7 @@ un indice qui contient `{{solution…}}` ou `{{answer…}}` (`solution_0`, `solu
 étape » sur une correction de moins de deux étapes ou dont la première affiche `{{solution}}`. Une
 première étape qui calcule la réponse sans `{{solution}}` ne se voit pas : l'auteur qui coche en
 répond (mesure du 2026-11-22 : 991 variations publiées sur 7 685 ont une seule étape, 635 premières
-étapes affichent `{{solution}}`). Au tirage, `instance.hint` est la première étape déjà résolue, ou
+étapes affichent `{{solution}}` ; non vérifié le 2026-12-08). Au tirage, `instance.hint` est la première étape déjà résolue, ou
 l'indice résolu comme le corrigé sur sa **propre** source de hasard (`hintSeed`, comme les erreurs
 prévues) : aucun autre tirage ne bouge ; résolu en vide, pas d'indice. La question publique de l'évaluation ne le porte pas (liste
 blanche). Formulaire : carte « Coup de pouce » sous la correction (case « première étape », sinon le
@@ -2268,6 +2658,8 @@ après « Valider » s'il n'a pas été ouvert. `onHintOpen` prévient la forme 
 « (avec indice) » après le nom dans les erreurs d'un point ([analytique-prof.md](analytique-prof.md)).
 Tests : `FlashCard-coup-de-pouce.svelte.test.ts`, les tests des trois formes.
 
+_Vérifié le 2026-12-08._
+
 ### 8. Publication
 
 - Enregistrement (`POST` / `PUT /api/questions/templates`, admin ; lecture prof et admin) : Zod
@@ -2276,12 +2668,13 @@ Tests : `FlashCard-coup-de-pouce.svelte.test.ts`, les tests des trois formes.
   les champs du QCM retiré → 400.
 - **Un seul contrôle de publication** : `templatePublicationErrors`
   (`src/lib/server/template-publication.ts`) = `checkTemplate` (structure, schéma strict, specs
-  vertes, une spec `correct` par variation, 50 tirages par variation) + dépendances circulaires.
+  vertes, une spec `correct` par variation, sauf carte de cours ou modèle aux seules cases Python,
+  50 tirages par variation) + dépendances circulaires.
   Les trois chemins qui publient l'appellent : création (`POST`), `PUT` d'un modèle, lot.
 - **Plus de contrôle « catégorie occupée »** (ADR 0035) : plusieurs modèles cohabitent dans une
-  notion. Ni l'éditeur, ni le `POST`, ni le `PUT`, ni le lot ne le font ; seul l'index unique des
-  anciens quadruplets subsiste en base — s'il refuse un lot (23505), le paquet est signalé comme
-  refus, pas comme plantage.
+  notion. Ni l'éditeur, ni le `POST`, ni le `PUT`, ni le lot ne le font ; l'index unique des
+  anciens quadruplets est parti avec leurs colonnes
+  (`20261104224856_automaths_fin_ancienne_forme.sql`).
 - `POST /api/questions/templates` (statut `published` **par défaut**) : `templatePublicationErrors`.
   Un brouillon n'est pas contrôlé.
 - `PUT` d'un modèle dont le statut fusionné est `published` (publication, **ou toute modification
@@ -2295,13 +2688,15 @@ Tests : `FlashCard-coup-de-pouce.svelte.test.ts`, les tests des trois formes.
   (même confirmation que l'onglet « Publiés » de la liste ; on reste sur la page, refus → statut
   remis). Le contrôle côté client ne cherche plus de réponse dans `blanks` : les réponses écrites
   dans le texte (`?4`, `?flèche`) ne se lisent qu'au serveur, qui refuse une version sans réponse.
-- **Publication par lot** (`POST /api/questions/templates/bulk-status`, 1 à 100 modèles par envoi, `MAX_BULK_TEMPLATE_IDS` ; l’en-tête de la route dit encore 700) : chaque
+- **Publication par lot** (`POST /api/questions/templates/bulk-status`, 1 à 100 modèles par envoi, `MAX_BULK_TEMPLATE_IDS` ; l’en-tête de la route dit encore 700 et parle d'une collision de catégorie) : chaque
   modèle repasse `templatePublicationErrors` (le même contrôle que le `PUT`) ; un échec le laisse en brouillon avec sa raison, sans contrôle de catégorie. Seules les lignes **rendues** par
   `.update().select()` comptent (RLS silencieuse).
 - Tags du programme (`[id]/edit`, `#lib/server/programme-tags.ts`) : un point par programme, choisi
   parmi ceux du nœud du modèle et de sa notion ; un modèle sans nœud se range d'abord
   ([cours-et-chapitres.md](cours-et-chapitres.md)).
 - Un modèle publié devient lisible par tous et, sauf question de cours, entre au paquet SRS Programme (`entersProgrammeDeck`, [srs.md](srs.md)).
+
+_Vérifié le 2026-12-08._
 
 ## Invariants pédagogiques non évidents
 
@@ -2315,7 +2710,10 @@ Tests : `FlashCard-coup-de-pouce.svelte.test.ts`, les tests des trois formes.
 4. **Une variation = le même cas pédagogique** : tirée par élève, elle doit avoir une difficulté
    équivalente (CONTEXT.md).
 5. **Le hasard ne se recalcule jamais** depuis la graine : un tirage dépend de tout ce qui précède
-   (une source consommée en ordre). Ajouter un tirage avant un autre change les instances déjà vues.
+   (une source consommée en ordre, `utils/random.ts`). Ajouter un tirage avant un autre change les
+   instances déjà vues. Exceptions assumées : les erreurs prévues et le coup de pouce tirent d'une
+   source à part, sur une graine mélangée (`expectedErrorsSeed`, `hintSeed`), pour ne pas consommer
+   la source principale.
 6. **Indices d'origine vs positions affichées** (case choix) : `expectedAnswer`, la réponse
    enregistrée et `validateAnswer` parlent en ordre d'origine ; l'élève voit l'ordre mélangé
    (`choice.order`). En évaluation, le serveur ramène les positions affichées
@@ -2375,12 +2773,11 @@ Tests : `FlashCard-coup-de-pouce.svelte.test.ts`, les tests des trois formes.
 11. **`cleanCoefficients`** nettoie `1x-1y+0=0` en `x-y=0` partout (énoncé, attendu, choix,
     étapes) sans jamais toucher une fonction ni un facteur non premier d'un produit. La
     formule nettoyée est réécrite en notation maison (`readableCustom`) : `toCustom` y écrit la
-    constante d'Euler `e`, relue par le parseur LaTeX du validateur (le remplacement de `\euler`,
-    `CUSTOM_EULER`, est retiré le 2026-10-10). Une formule `$…$` reliée par `\iff`,
+    constante d'Euler `e`, relue par le parseur LaTeX du validateur. Une formule `$…$` reliée par `\iff`,
     `\Leftrightarrow`, `\implies` ou `\Rightarrow` (et leurs variantes `\Long…`) ne se lit pas en entier : chaque morceau est
     nettoyé pour lui-même (`cleanLogicalPieces`, `content-resolver.ts`), seulement s'il contient
     un chiffre (`(E)\iff …` garde ses parenthèses) ; un morceau illisible ou sans rien à
-    nettoyer reste à l'octet près. Avant le 2026-11-03, « −1x − 3 = 0 ⟺ x = −3 » s’affichait (corrigé de 2-330).
+    nettoyer reste à l'octet près.
 12. **Mode B échoue en silence** : une exception dans `generateCorrection` est journalisée
     (`console.warn`) et l'instance part sans `_renderedSteps` — l'élève voit la correction sans
     étapes plutôt qu'une erreur.
@@ -2391,6 +2788,8 @@ Tests : `FlashCard-coup-de-pouce.svelte.test.ts`, les tests des trois formes.
     (`units/composite-duration.ts`), passent par `numberToLatexSafe` (`mathAST/common/numeric.ts`,
     décimal développé). Les règles d'écriture de `{{eval:…}}` : [ubumark.md](ubumark.md).
 
+_Vérifié le 2026-12-08._
+
 ## Comment étendre
 
 Règle commune : **TDD collaboratif** (comportements en français validés par David → tests rouges
@@ -2399,7 +2798,9 @@ Règle commune : **TDD collaboratif** (comportements en français validés par D
 **Nouvelle nature de case (`AnswerKind`)** : l'ajouter à `AnswerKind` et `ANSWER_KINDS`
 (`types.ts`, repris par `template-schema.ts`) ; ses réglages dans `TemplateBlank`, `BlankDefaults`,
 `InstanceBlank` et la fusion de `instance-generator.ts` ; un module `src/lib/questions/<nature>/`
-(jugement pur) ; une branche dans `validateSingleBlank` **après** la garde de complexité ; un
+(jugement pur) ; une branche dans `judgeSingleBlank` (appelé par `validateSingleBlank`) **après**
+la garde de complexité (avant seulement si le juge mesure lui-même chaque morceau, comme
+`resolution`), et une dans `validateBlankValue` (valeur seule, cases dans le désordre) ; un
 clavier branché dans `FillBlanksInput.svelte` ; le rendu dans `expected-result.ts` ; les champs
 publics dans `public-question.ts` ; l'éditeur (`QuestionTemplateForm.svelte`,
 `SharedFieldsEditor.svelte`). Modèles : les lots `reponse-*` archivés (intervalles, équation,
@@ -2409,14 +2810,15 @@ vecteur) et `case-primitive-ed-progress.md`.
 case Python (outil 49). La case inscrit une préparation (`readAnswerPreparations().register`) qui
 range le verdict dans la valeur ; le juge de `validateSingleBlank` ne fait que le lire ; un
 verdict venu du navigateur n'est jamais cru par une correction serveur (exclure le modèle des
-contrôles, et `gradeQuestion`).
+contrôles, et le compter faux dans `gradeWithinBudget`, pas dans `gradeQuestion`).
 
 **Nouvelle vérification de figure** (bloc ```figure-a-completer) : un membre de `ConstructionCheck` et
 de `CONSTRUCTION_CHECK_KINDS` (`ubumark/types/construction.ts`), sa lecture dans `readCheck`
 (`construction-parser.ts`), son jugement et son message dans `judgeConstruction`. Un nouvel outil :
-`CONSTRUCTION_TOOLS`, `CHECK_TOOL` (l'outil de chaque vérification ; un seul pour `droite_par`, `carre`,
-`rectangle` ; une palette `PLAIN_PAPER_TOOLS` pour `point` et `symetrique` sans quadrillage, et pour
-`droite` toujours), et sa
+`CONSTRUCTION_TOOLS`, `CHECK_TOOL` (l'outil de chaque vérification, seul dans la palette déduite
+sans `outils:`, comme pour `droite_par`, `carre`, `rectangle` sur quadrillage), `PLAIN_PAPER_TOOLS`
+(palette sur papier uni : `point`, `symetrique`, `droite`, `cercle`, `triangle`, `angle`, mesures,
+`segment`… ; certaines gardées sur quadrillage, la droite y prenant `LINE_GRID_TOOLS`), et sa
 forme dans `parseConstructionAnswer`. `checkTemplate` construit la figure de chaque case « figure » à
 chaque tirage (`constructionPositions`, puis `assertConstructionChecks`) : une figure qui ne se
 construit pas (coordonnée en fraction LaTeX rendue par `eval:`), un point de `verifier:` sans position
@@ -2426,7 +2828,7 @@ Le premier échec (variation, tirage, raison) remonte à l'éditeur (`templatePu
 (`check-template-figure.test.ts`). Un outil qui ne trace aucun trait (le pot de peinture, `colorier`) :
 `traitOf` et `isSupported` (`instruments.ts`) l'écartent, `TOOL_OBJECTS` (`composite.ts`) et `TOOL_LABELS`
 (`FigureACompleterView.svelte`) le nomment. La case publique d'une évaluation
-notée (`toPublicQuestion`) ne porte que `type: 'graphical'`, jamais les vérifications.
+notée (`toPublicQuestion`) ne porte que `type: 'graphical'` et `figure: true`, jamais les vérifications.
 
 **Nouvelle règle de superflu** (écriture inutile qu'on signale à l'élève) : ajouter sa fiche
 dans le registre `src/lib/mathAST/superflu/rules.ts` (identifiant, libellé, message, et sa
@@ -2449,27 +2851,31 @@ réponse → `judgeRequiredForm` (modèle : `prime-factors-form.ts`). Préférer
 
 **Nouveau générateur d'étapes (mode B)** : un membre de `GeneratedSteps`, son schéma dans
 `generatedStepsSchema`, un `case` dans `generateCorrection` vers un pipeline `pedagogical-*`
-(invariants de l'agent mathast ; exemple le plus récent : `pedagogical-solve/quadratic-inequality.ts`).
+(invariants de l'agent mathast ; exemple : `pedagogical-solve/quadratic-inequality.ts`).
 
 **Nouvelle fonction de tirage** (`{{eval:…}}`, conditions) : `variable-resolver.ts` /
 `condition-evaluator.ts` ; pièges connus dans [fiches-exercices](../pratiques/fiches-exercices.md)
 (« Pièges de l'écriture d'un modèle ») et `generator/__tests__/pieges-generation-2.test.ts`.
 
+_Vérifié le 2026-12-08._
+
 ## Tests
 
-- Unitaires : `__tests__/` de chaque sous-dossier de `src/lib/questions/` (118 fichiers de test),
-  `src/lib/utils/__tests__/answer-validator-*.test.ts` (le juge), `src/lib/exercises/` (15).
+- Unitaires : `__tests__/` de chaque sous-dossier de `src/lib/questions/` (289 fichiers de test),
+  `src/lib/utils/__tests__/answer-validator-*.test.ts` (le juge), `src/lib/exercises/` (17).
   Lancer : `pnpm test:server <chemin>`.
 - **Specs de modèle** (`testSpecs`) : variables fixées, réponses, statut attendu ;
   `runAllTestSpecs`, `pnpm question:specs`. Une spec `correct` par variation est exigée pour publier
   (par lot comme modèle seul).
 - **Garde de rendu de `question:specs`** (`review/textcolor-hors-maths.ts`) : un `\textcolor` hors `$`
-  dans un tirage (énoncé, choix, corrigé, lus par `parseMarkdown`) fait échouer le script — ubumark n'a
-  pas de texte coloré, l'élève lirait le LaTeX brut. Propre au script : `checkTemplate` et la
+  dans un tirage (énoncé, choix, corrigé, lus par `parseMarkdown`) fait échouer le script — ubumark ne
+  lit pas `\textcolor` hors formule (le texte coloré s'y écrit `[texte]{.nom}`, ADR 0042), l'élève
+  lirait le LaTeX brut. Propre au script : `checkTemplate` et la
   publication dans l'appli ne l'appliquent pas (décision de David, 2026-11-02).
-- **Corpus de la relecture** : `data/relecture/` (633 modèles TinyMath relus, 13 lots), rejoué à
-  chaque PR par `src/lib/questions/review/__tests__/corpus-relecture.test.ts` (`checkTemplate`
-  complet) ; il borne aussi la garde de complexité (`answer-complexity-corpus.ts`, en 8 morceaux
+- **Corpus de la relecture** : `data/relecture/` (633 modèles TinyMath relus, 13 lots ; 632 rejoués,
+  un rejeté), rejoué à chaque PR par `src/lib/questions/review/__tests__/corpus-relecture.test.ts`
+  (`checkTemplate` complet) ; avec `scripts/questions`, il borne aussi la garde de complexité
+  (`answer-complexity-corpus.ts`, en 8 morceaux
   `answer-complexity-corpus-part<N>.test.ts` : un seul test dépassait 300 s sur la CI) et le rendu
   sûr (`student-answer-safety.render.test.ts`). Limite : instantané de la relecture, un modèle
   modifié ensuite dans l'éditeur n'est pas couvert.
@@ -2477,6 +2883,8 @@ réponse → `judgeRequiredForm` (modèle : `prime-factors-form.ts`). Préférer
   `pnpm corrections:check`, `pnpm corrections:import` ; rejoués par
   `scripts/corrections/__tests__/lots-ci.test.ts`.
 - Aucun test ne lit `docs/` ([garde](../../src/lib/__tests__/tests-sans-lecture-de-docs.test.ts)).
+
+_Vérifié le 2026-12-08._
 
 ## Décisions (ADR)
 
@@ -2488,7 +2896,13 @@ réponse → `judgeRequiredForm` (modèle : `prime-factors-form.ts`). Préférer
 [0013](../adr/0013-contrainte-de-forme-rebranchee-defaut-strict.md) contrainte `form` en `strict` ·
 [0015](../adr/0015-evaluation-notee-correction-serveur.md) évaluation notée corrigée par le serveur ·
 [0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md) auto-évaluation ·
-[0017](../adr/0017-correction-concise-et-detaillee.md) correction concise / détaillée.
+[0017](../adr/0017-correction-concise-et-detaillee.md) correction concise / détaillée ·
+[0033](../adr/0033-le-qcm-est-une-case.md) le QCM est une case ·
+[0035](../adr/0035-une-serie-enregistre-des-modeles.md) une série enregistre des modèles ·
+[0036](../adr/0036-le-cm-de-la-figure.md) le centimètre de la figure ·
+[0037](../adr/0037-cinq-formes-de-serie-deux-boutons.md) cinq formes de série ·
+[0039](../adr/0039-blocs-interpretes-par-chiphre.md) blocs tortue et calcul interprétés ·
+[0042](../adr/0042-texte-colore-dans-la-prose.md) texte coloré dans la prose.
 
 Décisions de David sans ADR, consignées dans les journaux archivés :
 [publication par lot, arrondi, réponses texte](../archive/wip/publication-lot-et-correction-progress.md) ·
@@ -2496,23 +2910,31 @@ Décisions de David sans ADR, consignées dans les journaux archivés :
 [hypothèses de l'énoncé](../archive/wip/hypotheses-enonce-progress.md) ·
 [pièges de génération](../archive/wip/pieges-generation-2-progress.md).
 
+_Vérifié le 2026-12-08._
+
 ## Écarts connus
 
 Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
 
+_Vérifié le 2026-12-08._
+
 ### Points non vérifiés
 
-- **Case graphique (droite graduée)** : `InstanceBlank.type` admet `'graphical'` et
-  `graphicalConfig`, mais aucun générateur ne la produit (la droite à placer passe par
-  `NumberLinePlacer.svelte` et `construire: 'line'`) ; `NumberLineInput.svelte` a été retiré.
+- **Case graphique (droite graduée)** : `InstanceBlank.graphicalConfig` existe (recopié par
+  `public-question.ts`), mais aucun générateur ne le pose (le type `'graphical'` ne sert qu'aux
+  figures, `construction` ; la droite à placer passe par `NumberLinePlacer.svelte` et
+  `construire: 'line'`).
 - **Réponses à placer, restes du chantier** (clos le 2026-10-29, journal
   `docs/archive/wip/reponses-a-placer-progress.md`) : au doigt, le
-  glisser qui suit la pose d'un point absent sur une droite attend un peu (relâcher et reprendre) ;
+  glisser qui suit la pose d'un point absent sur une droite attend un peu (relâcher et reprendre)
+  (non vérifié le 2026-12-08) ;
   CP-058 (alignement à la règle) relève de la figure de travail (`figure-et-choix`), pas d'un geste à
   placer. Contenu à faire par les sessions « questions » : les deux modèles « ranger » encore en case,
   `cp-a2/04` et `ce1-2/04`, à réécrire en ` ```ranger ` (au moins 3 étiquettes) ; 6e 06, 07 et CM2
-  sont réécrits (46 modèles publiés à ` ```ranger ` en prod le 2026-11-09). `axe: à choisir` est utilisé par
-  `ce2-7c/08` (CE2-082, publié). Liste tenue à jour : [outils-manquants.md](../wip/outils-manquants.md).
+  sont réécrits. `axe: à choisir` est utilisé par `ce2-7c/08` (CE2-082), `cm1-7/08`, `cm2-14b/03` et
+  `5-proportionnalite-fonctions/01`. Liste tenue à jour : [outils-manquants.md](../wip/outils-manquants.md).
 - `question_templates.type` existe en base et reste lu (filtre `type` de
-  `api/questions/templates`, entre autres), alors que l'affichage déduit le type de la structure (`getQuestionType`) : deux
-  sources pour une même notion.
+  `api/questions/templates`, entre autres), alors que l'affichage déduit le type du marqueur
+  `options.courseCard` (`getQuestionType`) : deux sources pour une même notion.
+
+_Vérifié le 2026-12-08._

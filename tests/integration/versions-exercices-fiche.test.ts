@@ -23,7 +23,9 @@ import { PUT as setLineVersionRoute } from '../../src/routes/api/worksheets/[id]
 import { loadWorksheetVersionChoices } from '#lib/server/exercise-versions.ts';
 import {
 	cleanupAllTestData,
-	createServiceRoleClient
+	createServiceRoleClient,
+	newTestLine,
+	testAssignmentVersion
 } from '../helpers/database/trigger-test-helpers';
 import { createAuthenticatedClient } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
@@ -88,6 +90,7 @@ function setVersion(locals: App.Locals, wsId: string, line: string, versionId: s
 		setLineVersionRoute({
 			locals,
 			params: { id: wsId, exerciseId: line },
+			url: new URL('http://localhost/test'),
 			request: new Request('http://localhost/test', {
 				method: 'PUT',
 				headers: { 'content-type': 'application/json' },
@@ -132,6 +135,7 @@ async function addLine(wsId: string, exId: string, versionId: string, position: 
 	const { data, error } = await service
 		.from('worksheet_exercises')
 		.insert({
+			...(await newTestLine(wsId)),
 			worksheet_id: wsId,
 			exercise_id: exId,
 			exercise_version_id: versionId,
@@ -171,9 +175,10 @@ beforeAll(async () => {
 	worksheetId = await newWorksheet('published');
 	lineId = await addLine(worksheetId, exerciseId, v1Id, 1);
 	singleLineId = await addLine(worksheetId, singleId, singleV1Id, 2);
+	const version = await testAssignmentVersion(worksheetId);
 	const { error: aError } = await service.from('worksheet_assignments').insert([
-		{ worksheet_id: worksheetId, status: 'active', created_by: teacherId },
-		{ worksheet_id: worksheetId, status: 'completed', created_by: teacherId }
+		{ worksheet_id: worksheetId, ...version, status: 'active', created_by: teacherId },
+		{ worksheet_id: worksheetId, ...version, status: 'completed', created_by: teacherId }
 	]);
 	if (aError) throw new Error(aError.message);
 

@@ -3,6 +3,7 @@ import { chromium, defineConfig, firefox, webkit } from '@playwright/test';
 import {
 	activeProjects,
 	DEFAULT_PROJECT,
+	traceFor,
 	VERIFS_PROJECTS,
 	type Engine
 } from './e2e/verifs/projets';
@@ -90,7 +91,8 @@ export default defineConfig({
 	},
 	projects: selected.map((project) => ({
 		name: project.name,
-		use: project.use,
+		// WebKit sous macOS : trace sans captures (`traceFor`, WindowServer)
+		use: { ...project.use, trace: traceFor(project.engine, 'retain-on-failure') },
 		...(project.phone ? { grepInvert: /@bureau/ } : {}),
 		...(project.only ? { grep: project.only } : {}),
 		// Le carnet : un seul navigateur (décor partagé de la base locale)

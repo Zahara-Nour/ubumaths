@@ -47,7 +47,9 @@ const buddy: BuddyState = {
 	change_count: 0,
 	equipped_skin_id: null,
 	constance_week_start: null,
-	constance_days_this_week: 0
+	constance_days_this_week: 0,
+	chosen_at: '2026-10-01T00:00:00.000Z',
+	choice_reminder_dismissed_at: null
 };
 const RETURN = buddyMessages.pile.return_after_pause;
 const WEEKS_3 = buddyMessages.pile.active_weeks_3;

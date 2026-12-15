@@ -157,9 +157,9 @@ export function isLaterWord(word: string): boolean {
 	);
 }
 
-/** « médiatrice » n'est pas encore dans l'atelier. */
+/** « médiatrice » ne se construit pas encore (phrase sans lieu, PR D2 de registre-reference). */
 export function laterWordMessage(typed: string): string {
-	return `« ${typed} » n’est pas encore dans l’atelier.`;
+	return `« ${typed} » ne se construit pas encore.`;
 }
 
 /**
@@ -368,7 +368,7 @@ function readCall(word: ConstructionWord, text: string, open: number, mask: Mask
 		if (key !== null) {
 			const name = plainWord(key[1]);
 			if (!NAMED_KEYS[word].includes(name)) {
-				throw new Refusal(`${word}(…) ne connaît pas l’argument « ${key[1]} » dans l’atelier.`);
+				throw new Refusal(`${word}(…) ne connaît pas l’argument « ${key[1]} ».`);
 			}
 			named.set(name, readArgument(key[2], mask));
 			continue;

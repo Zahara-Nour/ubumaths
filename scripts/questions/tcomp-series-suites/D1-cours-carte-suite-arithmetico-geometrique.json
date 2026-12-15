@@ -1,0 +1,47 @@
+{
+	"id": "afb2b603-bd64-469f-a49a-17b25039be74",
+	"rangement": {
+		"noeud": "Suites > Suites arithmético-géométriques",
+		"point": "TCOMP-208"
+	},
+	"title": "Cours : énoncer la méthode des suites arithmético-géométriques",
+	"description": "Carte de cours : solution constante, suite auxiliaire géométrique, forme explicite, limite",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que sait-on d'une suite vérifiant $u_{n+1}=a\\,u_n+b$ ($a\\neq1$) ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une suite **arithmético-géométrique** vérifie $u_{n+1}=a\\,u_n+b$ pour tout $n$ ($a\\neq 1$).",
+					"La **solution constante** $\\ell$ vérifie $\\ell=a\\ell+b$, soit $\\ell=\\dfrac{b}{1-a}$.",
+					"La suite $v_n=u_n-\\ell$ est **géométrique** de raison $a$ : $v_n=(u_0-\\ell)\\,a^n$, donc $u_n=(u_0-\\ell)\\,a^n+\\ell$.",
+					"Si $0<a<1$, $a^n$ tend vers $0$ : $(u_n)$ tend vers $\\ell$, quel que soit $u_0$."
+				]
+			},
+			"hint": "Une suite constante, une suite auxiliaire, une forme explicite, une limite."
+		},
+		{
+			"statement": "Comment exprimer $u_n$ en fonction de $n$ quand $u_{n+1}=a\\,u_n+b$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une suite **arithmético-géométrique** vérifie $u_{n+1}=a\\,u_n+b$ pour tout $n$ ($a\\neq 1$).",
+					"La **solution constante** $\\ell$ vérifie $\\ell=a\\ell+b$, soit $\\ell=\\dfrac{b}{1-a}$.",
+					"La suite $v_n=u_n-\\ell$ est **géométrique** de raison $a$ : $v_n=(u_0-\\ell)\\,a^n$, donc $u_n=(u_0-\\ell)\\,a^n+\\ell$.",
+					"Si $0<a<1$, $a^n$ tend vers $0$ : $(u_n)$ tend vers $\\ell$, quel que soit $u_0$."
+				]
+			},
+			"hint": "On se ramène à une suite géométrique."
+		}
+	],
+	"testSpecs": []
+}

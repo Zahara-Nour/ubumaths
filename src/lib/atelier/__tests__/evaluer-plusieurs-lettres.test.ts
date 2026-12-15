@@ -20,7 +20,8 @@ import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import { parse } from '#lib/mathAST/cli/core/pipeline.ts';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult, type CalcSession } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { evaluateSteps } from '../evaluate-steps';
 
 // =============================================================================
@@ -148,18 +149,18 @@ describe('refus', () => {
 		expect(refusal('.évaluer 2a+3b en a=1 ; b=2 ; c=3')).toBe("« c » n'apparaît pas dans 2a+3b.");
 	});
 
-	it('une valeur posée dans l’atelier, redonnée : « a vaut déjà 5 dans l’atelier »', () => {
+	it('une valeur posée dans l’atelier, redonnée : « a vaut déjà 5 »', () => {
 		expect(refusal('.évaluer 2a+3b en a=1 ; b=2', ['a = 5'])).toBe(
-			"a vaut déjà 5 dans l'atelier : retire « a=1 », ou efface a avant."
+			'a vaut déjà 5 : retire « a=1 », ou efface a avant.'
 		);
 	});
 
 	it('à une lettre aussi, virgule décimale gardée', () => {
 		expect(refusal('.évaluer 2a en a=1', ['a = 5'])).toBe(
-			"a vaut déjà 5 dans l'atelier : retire « a=1 », ou efface a avant."
+			'a vaut déjà 5 : retire « a=1 », ou efface a avant.'
 		);
 		expect(refusal('.évaluer 2a en a=0,5', ['a = 1,5'])).toBe(
-			"a vaut déjà 1,5 dans l'atelier : retire « a=0,5 », ou efface a avant."
+			'a vaut déjà 1,5 : retire « a=0,5 », ou efface a avant.'
 		);
 	});
 

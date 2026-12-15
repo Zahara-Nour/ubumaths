@@ -46,6 +46,19 @@ import { requireRole, requireRoles } from '#lib/server/middleware/auth.ts';
 import { z } from 'zod';
 import { formDataTransforms } from '#lib/server/validation/common.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import {
+	createGroupSchema,
+	renameGroupSchema,
+	deleteGroupSchema,
+	setGroupMembersSchema,
+	loadClassGroups,
+	createClassGroup,
+	renameClassGroup,
+	deleteClassGroup,
+	setClassGroupMembers,
+	type ClassGroup,
+	type GroupWriteResult
+} from '#lib/server/class-groups.ts';
 
 const logger = createServerLogger('(protected)/dashboard/teacher/classes/+page.server');
 
@@ -250,6 +263,15 @@ export const load: PageServerLoad = async ({ locals }) => {
 	}
 	const registrationOpenById = new Map((regRows ?? []).map((r) => [r.id, r.registration_open]));
 
+	// Groupes de chaque classe (ADR 0054). Enrichissement : illisibles, la carte « Groupes » est
+	// masquée (null) plutôt que montrée vide, et le reste de la page s'affiche.
+	let classGroupsMap: Record<string, ClassGroup[]> | null = null;
+	try {
+		classGroupsMap = await loadClassGroups(supabase, allClassIds);
+	} catch (groupsError) {
+		logger.error('Lecture des groupes impossible :', groupsError);
+	}
+
 	return {
 		classes: classesWithData.map((c) => ({
 			...c,
@@ -258,6 +280,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 		unassignedStudents,
 		school,
 		classStudentsMap,
+		classGroupsMap,
 		googleCourses: googleCourses || [],
 		associatedCourseIds: (associatedCourseIds || [])
 			.map((c) => c.google_classroom_course_id)
@@ -266,9 +289,9 @@ export const load: PageServerLoad = async ({ locals }) => {
 };
 
 /**
- * Schema for regenerating a class join code.
+ * Schema for « Nouveau code » (new join code of a class).
  */
-const regenerateJoinCodeSchema = z.object({
+const newJoinCodeSchema = z.object({
 	classId: formDataTransforms.uuid
 });
 
@@ -563,28 +586,30 @@ export const actions: Actions = {
 	},
 
 	/**
-	 * Regenerate a class's join code (invalidates the previous code for new sign-ups;
-	 * already-enrolled students are unaffected).
+	 * « Nouveau code » : remplace le code d'une classe. Les liens et QR codes déjà distribués ne
+	 * marchent plus ; les élèves déjà inscrits ne sont pas touchés. La page demande une
+	 * confirmation avant d'appeler l'action (décision de David du 2026-12-08, chantier
+	 * `lien-inscription-classe` : l'ancien « Régénérer » à un clic tuait les liens sans prévenir).
 	 */
-	regenerateJoinCode: async ({ request, locals }) => {
+	newJoinCode: async ({ request, locals }) => {
 		await requireRole(locals, 'teacher');
 
-		const validation = validateFormData(regenerateJoinCodeSchema, await request.formData());
+		const validation = validateFormData(newJoinCodeSchema, await request.formData());
 		if (!validation.success) {
 			return fail(400, { errors: validation.errors });
 		}
 		const { classId } = validation.data;
 
-		// New unique code from the DB helper (loops until unique).
+		// Code neuf et unique, tiré par la base
 		const { data: newCode, error: genError } = await locals.supabase.rpc('generate_join_code');
 		if (genError || !newCode) {
 			logger.error('Error generating join code:', genError);
 			return fail(500, { message: 'Erreur lors de la génération du code' });
 		}
 
-		// Mono-teacher: RLS scopes write access to the sole teacher/admin.
-		// Un refus de la RLS (ou une classe inconnue) touche zéro ligne sans erreur :
-		// sans les lignes rendues, l'écran affichait un code qui n'existait nulle part.
+		// Mono-professeur : la RLS borne l'écriture au prof et à l'admin. Un refus de la RLS (ou
+		// une classe inconnue) touche zéro ligne sans erreur : sans les lignes rendues, l'écran
+		// afficherait un code qui n'existe nulle part.
 		const { data: updatedClasses, error: updateError } = await locals.supabase
 			.from('classes')
 			.update({ join_code: newCode })
@@ -595,7 +620,7 @@ export const actions: Actions = {
 			return fail(500, { message: 'Erreur lors de la mise à jour du code' });
 		}
 		if (!updatedClasses || updatedClasses.length === 0) {
-			logger.error('[regenerateJoinCode] Aucune ligne modifiée pour', classId);
+			logger.error('[newJoinCode] Aucune ligne modifiée pour', classId);
 			return fail(404, { message: 'Classe introuvable : code non modifié' });
 		}
 
@@ -631,5 +656,45 @@ export const actions: Actions = {
 		}
 
 		return { success: true };
+	},
+
+	/** Groupes de la classe (ADR 0054) : créer un groupe vide */
+	createGroup: async ({ request, locals }) => {
+		await requireRole(locals, 'teacher');
+		const validation = validateFormData(createGroupSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return groupVerdict(await createClassGroup(locals.supabase, validation.data));
+	},
+
+	/** Groupes de la classe : renommer */
+	renameGroup: async ({ request, locals }) => {
+		await requireRole(locals, 'teacher');
+		const validation = validateFormData(renameGroupSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return groupVerdict(await renameClassGroup(locals.supabase, validation.data));
+	},
+
+	/** Groupes de la classe : supprimer (les élèves rejoignent le reste de la classe) */
+	deleteGroup: async ({ request, locals }) => {
+		await requireRole(locals, 'teacher');
+		const validation = validateFormData(deleteGroupSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return groupVerdict(await deleteClassGroup(locals.supabase, validation.data));
+	},
+
+	/** Groupes de la classe : fixer les élèves d'un groupe (ceux d'un autre groupe en changent) */
+	setGroupMembers: async ({ request, locals }) => {
+		await requireRole(locals, 'teacher');
+		const validation = validateFormData(setGroupMembersSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return groupVerdict(await setClassGroupMembers(locals.supabase, validation.data));
 	}
 };
+
+/**
+ * Verdict d'une écriture de groupe → réponse d'action.
+ */
+function groupVerdict<T>(result: GroupWriteResult<T>) {
+	if (!result.ok) return fail(result.status, { message: result.message });
+	return { success: true, ...result.data };
+}

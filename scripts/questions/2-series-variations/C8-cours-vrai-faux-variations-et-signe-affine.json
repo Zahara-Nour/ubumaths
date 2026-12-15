@@ -1,0 +1,192 @@
+{
+	"id": "eacf071e-24d8-4e47-b122-fe7add7a09d0",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > variations et signe",
+		"point": "2-352"
+	},
+	"title": "Cours : variations et signe d'une fonction affine, vrai ou faux",
+	"description": "Vrai ou faux : −3x + 5 croissante car 5 > 0, signe de 2x − 6, droite décroissante et axe des abscisses, 4 − x décroissante, croissante ≠ positive",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : $f(x)=-3x+5$ est croissante, car $5>0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le sens de variation se lit sur $m=-3<0$ : $f$ est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$.",
+					"$5$ est l'ordonnée à l'origine : il ne dit rien du sens."
+				]
+			},
+			"hint": "Le sens de variation dépend du signe de m seulement ; le signe de f(x) dépend de x."
+		},
+		{
+			"statement": "Vrai ou faux : $f(x)=2x-6$ est négative sur $\\left]-\\infty\\,;3\\right[$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$2x-6=0$ pour $x=3$, et $m=2>0$ : $f(x)$ est $\\textcolor{{{color:primary.0}}}{\\text{négative à gauche}}$ de $3$, positive à droite."
+				]
+			},
+			"hint": "Le sens de variation dépend du signe de m seulement ; le signe de f(x) dépend de x."
+		},
+		{
+			"statement": "Vrai ou faux : la droite qui représente une fonction affine décroissante coupe toujours l'axe des abscisses à droite de l'origine.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Cela dépend aussi de $p$ : $f(x)=-x-2$ est décroissante et s'annule en $x=\\textcolor{{{color:primary.0}}}{-2}$, à gauche de l'origine."
+				]
+			},
+			"hint": "Le sens de variation dépend du signe de m seulement ; le signe de f(x) dépend de x."
+		},
+		{
+			"statement": "Vrai ou faux : $f(x)=4-x$ est décroissante.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$f(x)=-x+4$ : $m=\\textcolor{{{color:primary.0}}}{-1}<0$, $f$ est décroissante."
+				]
+			},
+			"hint": "Le sens de variation dépend du signe de m seulement ; le signe de f(x) dépend de x."
+		},
+		{
+			"statement": "Vrai ou faux : une fonction affine croissante est positive.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Croissante ne veut pas dire positive : $f(x)=x-3$ est croissante, mais $\\textcolor{{{color:primary.0}}}{f(0)=-3<0}$."
+				]
+			},
+			"hint": "Le sens de variation dépend du signe de m seulement ; le signe de f(x) dépend de x."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

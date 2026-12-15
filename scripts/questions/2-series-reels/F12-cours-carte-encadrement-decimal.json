@@ -1,0 +1,45 @@
+{
+	"id": "6a8b8483-74ed-420a-88ad-9fe41daf1a73",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > encadrement",
+		"point": "2-421"
+	},
+	"title": "Cours : encadrement décimal à 10⁻ⁿ près",
+	"description": "Carte de cours : amplitude, encadrement décimal à 10⁻ⁿ près, troncature",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un encadrement décimal de $x$ à $10^{-n}$ près ? Que vaut son amplitude ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"L'**amplitude** d'un encadrement $m\\leqslant x\\leqslant M$ est $M-m$.",
+					"Un **encadrement décimal à $10^{-n}$ près** de $x$ : $a\\leqslant x\\leqslant a+10^{-n}$, où $a$ est un décimal à $n$ chiffres après la virgule. Par exemple, $1{,}41\\leqslant\\sqrt{2}\\leqslant1{,}42$ est un encadrement de $\\sqrt{2}$ à $10^{-2}$ près.",
+					"Pour un réel positif, la borne inférieure $a$ est la **troncature** de $x$ à $10^{-n}$ : on garde $n$ chiffres après la virgule, sans arrondir."
+				]
+			},
+			"hint": "Deux décimaux, avec $n$ chiffres après la virgule."
+		},
+		{
+			"statement": "Qu'est-ce que l'amplitude d'un encadrement ? et la troncature d'un nombre à $10^{-n}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"L'**amplitude** d'un encadrement $m\\leqslant x\\leqslant M$ est $M-m$.",
+					"Un **encadrement décimal à $10^{-n}$ près** de $x$ : $a\\leqslant x\\leqslant a+10^{-n}$, où $a$ est un décimal à $n$ chiffres après la virgule. Par exemple, $1{,}41\\leqslant\\sqrt{2}\\leqslant1{,}42$ est un encadrement de $\\sqrt{2}$ à $10^{-2}$ près.",
+					"Pour un réel positif, la borne inférieure $a$ est la **troncature** de $x$ à $10^{-n}$ : on garde $n$ chiffres après la virgule, sans arrondir."
+				]
+			},
+			"hint": "L'amplitude est un écart entre deux bornes."
+		}
+	],
+	"testSpecs": []
+}

@@ -9,7 +9,7 @@ status: #3168 mergée ; chantier clos
 _Mis à jour le 2026-11-26, après #3168._
 
 - **État** : #3168 mergée, V130 clos au registre ; la correction n'est PAS encore en prod (elle attend un `pnpm deploy:prod` demandé par David). Restes des revues inscrits : T36, L127, C44.
-- **Prochaine action** : aucune ici ; la suite est dans [ecarts-a-trier](../../wip/ecarts-a-trier-progress.md).
+- **Prochaine action** : aucune ici ; la suite est dans [ecarts-a-trier](ecarts-a-trier-progress.md).
 - **En attente de David** : la mise en prod, puis son essai de la messagerie (V104).
 - **Pièges en cours** : `pnpm test:verifs messagerie` dans un worktree dont le nom contient « messagerie » joue TOUTES les specs : écrire `verifs/messagerie.spec`.
 - **Worktree / branche** : aucun (retirés au merge de #3168).

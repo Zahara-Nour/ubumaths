@@ -7,7 +7,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcSession } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { commandCatalog } from '../commands';
 import { parseStatChartContent } from '#lib/ubumark/parser/stat-chart-parser.ts';
 import { buildStatChartScene, type LawScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
@@ -95,7 +96,7 @@ describe('erreurs : un message, rien de dessiné', () => {
 	});
 
 	it('les erreurs du bloc, sans numéro de ligne', () => {
-		expect(refusal('.binomiale X 0 0,3')).toBe('B(n ; p) : n est un entier de 1 à 1 000');
+		expect(refusal('.binomiale X 0 0,3')).toBe('B(n ; p) : n est un entier de 1 à 1 000 000');
 		expect(refusal('.binomiale X 10 2')).toBe('B(n ; p) : p est un nombre entre 0 et 1');
 		expect(refusal('.binomiale X 10 0,3 P(Y ⩽ 2)')).toBe(
 			'probabilités : « P(Y ⩽ 2) » parle de Y, la variable est X'

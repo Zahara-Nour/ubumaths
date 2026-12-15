@@ -280,12 +280,29 @@ describe('case choix : texte d’aide sous la question', () => {
 		expect(container.textContent).not.toContain(HELPER);
 	});
 
-	it('une case à écrire à côté du choix : le texte d’aide reste', async () => {
+	it('une case à écrire à côté du choix : plus de texte d’aide non plus (panier-test-ux, décision 5)', async () => {
 		const { container } = await render(QuestionCard, {
 			target: mainElement(),
 			props: { instance: MIXED(), interactive: true }
 		});
 		await expect.poll(() => container.querySelector('[role="radiogroup"]')).toBeTruthy();
-		expect(container.textContent).toContain(HELPER);
+		expect(container.textContent).not.toContain(HELPER);
+	});
+
+	it('case à écrire : sans le bouton ☰ de MathLive (le clic droit ouvre toujours le menu)', async () => {
+		const { container } = await render(QuestionCard, {
+			target: mainElement(),
+			props: { instance: MIXED(), interactive: true }
+		});
+		let menu: Element | null | undefined = null;
+		await expect
+			.poll(() => {
+				menu = container
+					.querySelector('math-field')
+					?.shadowRoot?.querySelector('[part~="menu-toggle"]');
+				return menu;
+			})
+			.toBeTruthy();
+		expect(getComputedStyle(menu as unknown as Element).display).toBe('none');
 	});
 });

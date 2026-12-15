@@ -1,0 +1,180 @@
+{
+	"id": "9982b4f8-bfac-44a1-b770-c1f8204594d5",
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > équation de cercle",
+		"point": "1SPE-332"
+	},
+	"title": "Méthode : équation d'un cercle, que calculer ?",
+	"description": "Choix simple : centre et point → r² = ΩA² ; diamètre [AB] → milieu et AB²/4 ; centre et tangente → distance du centre à la droite (projeté).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées du centre $\\Omega$ d'un cercle et d'un point $A$ du cercle. Pour écrire son équation $(x-a)^2+(y-b)^2=r^2$, il reste à calculer :\n\n```choix\n- $r^2=\\Omega A^2$\n- $r=\\Omega A^2$\n- $r^2=OA^2$, avec $O$ l'origine\n- le milieu de $[\\Omega A]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le rayon est la distance du centre à un point du cercle : $r=\\Omega A$.",
+					"L'équation demande $r^2=\\Omega A^2=(x_A-x_\\Omega)^2+(y_A-y_\\Omega)^2$ : pas de racine à prendre."
+				]
+			},
+			"hint": "Quelle distance est égale au rayon ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées de $A$ et $B$. Pour écrire l'équation du cercle de **diamètre $[AB]$**, on calcule :\n\n```choix\n- le milieu $I$ de $[AB]$ (le centre) et $r^2=\\dfrac{AB^2}{4}$\n- le milieu $I$ de $[AB]$ et $r^2=AB^2$\n- le point $A$ (le centre) et $r^2=AB^2$\n- le milieu $I$ de $[AB]$ et $r^2=\\dfrac{AB^2}{2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre est le milieu $I$ du diamètre, et le rayon vaut la moitié du diamètre : $r=\\dfrac{AB}{2}$.",
+					"Donc $r^2=\\dfrac{AB^2}{4}$ (on peut aussi calculer $IA^2$)."
+				]
+			},
+			"hint": "Le rayon est quelle fraction du diamètre ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, un cercle de centre $\\Omega$ connu est **tangent** à une droite $d$ dont on connaît une équation. Pour obtenir son rayon, on calcule :\n\n```choix\n- la distance $\\Omega H$, où $H$ est le projeté orthogonal de $\\Omega$ sur $d$\n- la distance de $\\Omega$ à l'origine\n- la distance de $\\Omega$ à un point quelconque de $d$\n- la norme d'un vecteur normal à $d$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cercle touche $d$ en un seul point $H$, et la tangente est perpendiculaire au rayon $[\\Omega H]$.",
+					"$H$ est donc le projeté orthogonal de $\\Omega$ sur $d$, et le rayon est la distance $\\Omega H$ de $\\Omega$ à $d$."
+				]
+			},
+			"hint": "Le rayon au point de contact est perpendiculaire à la tangente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

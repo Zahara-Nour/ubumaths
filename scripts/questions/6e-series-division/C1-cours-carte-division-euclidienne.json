@@ -1,0 +1,47 @@
+{
+	"id": "0842eebd-ab82-4104-a3e4-2e4c28c9b8ea",
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : division > division euclidienne",
+		"point": "6-123"
+	},
+	"title": "Cours : la division euclidienne et ses quatre nombres",
+	"description": "Carte de cours : dividende, diviseur, quotient, reste ; égalité N = (d × q) + r ; reste plus petit que le diviseur ; reste nul",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veut dire « effectuer la division euclidienne de $47$ par $5$ » ? Comment s'appellent les nombres de l'égalité obtenue ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Effectuer la **division euclidienne** de $47$ par $5$, c'est trouver le quotient $9$ et le reste $2$ tels que $47=(5\\times\\textcolor{{{color:primary.0}}}{9})+\\textcolor{{{color:primary.0}}}{2}$.",
+					"$47$ est le **dividende**, $5$ le **diviseur**, $9$ le **quotient** et $2$ le **reste**.",
+					"Le reste est **toujours plus petit que le diviseur** : $2<5$. S'il était plus grand, on pourrait encore enlever $5$.",
+					"Si le reste est $0$, le diviseur **divise** le dividende : $45=5\\times9$."
+				]
+			},
+			"hint": "Combien de fois $5$ tient-il dans $47$ ? Que reste-t-il ?"
+		},
+		{
+			"statement": "Dans une division euclidienne, que sait-on toujours du reste ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Effectuer la **division euclidienne** de $47$ par $5$, c'est trouver le quotient $9$ et le reste $2$ tels que $47=(5\\times\\textcolor{{{color:primary.0}}}{9})+\\textcolor{{{color:primary.0}}}{2}$.",
+					"$47$ est le **dividende**, $5$ le **diviseur**, $9$ le **quotient** et $2$ le **reste**.",
+					"Le reste est **toujours plus petit que le diviseur** : $2<5$. S'il était plus grand, on pourrait encore enlever $5$.",
+					"Si le reste est $0$, le diviseur **divise** le dividende : $45=5\\times9$."
+				]
+			},
+			"hint": "Compare le reste au diviseur."
+		}
+	],
+	"testSpecs": []
+}

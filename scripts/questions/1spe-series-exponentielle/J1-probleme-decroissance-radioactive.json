@@ -1,0 +1,407 @@
+{
+	"id": "5eba6a4c-34ea-4e27-a2f3-2c025037ba31",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Problème : décroissance radioactive m0 e^(−kt)",
+	"description": "Masse m(t) = m0 e^(−kt) : masse initiale, masse au bout de t, pourcentage disparu, instant où la masse passe sous la moitié (tableau de valeurs vertical).",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un échantillon contient ${{m0}}$ g d'une substance radioactive. Sa masse, en grammes, au bout de $t$ années est $m(t)={{m0}}\\,\\mathrm{e}^{-{{kd}}t}$.\n\n1. Quelle est la masse initiale de l'échantillon ?\n\n$m(0)=?~\\unit{g}$\n\n2. Quelle est sa masse au bout de ${{t1}}$ ans, arrondie au dixième de gramme ?\n\n$m({{t1}})\\approx?~\\unit{g}$",
+			"variables": [
+				{
+					"name": "m0",
+					"expression": "100|200|500"
+				},
+				{
+					"name": "r",
+					"expression": "2..8"
+				},
+				{
+					"name": "t1",
+					"expression": "5|10|15|20"
+				},
+				{
+					"name": "kd",
+					"expression": "{{eval:r/100;d}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m0*exp(-r/100);a1}}",
+							"message": "Tu as calculé la masse au bout d'une année : la masse initiale est celle de l'instant $0$.",
+							"label": "Masse en t = 1"
+						},
+						{
+							"answer": "0",
+							"message": "Pour $t = 0$, $\\mathrm{e}^{0}=1$, pas $0$.",
+							"label": "e^0 = 0"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m0*exp(-r*t1/100);a1}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m0*exp(r*t1/100);a1}}",
+							"message": "L'exposant est négatif : la masse diminue, elle ne peut pas dépasser la masse initiale.",
+							"label": "Signe oublié"
+						},
+						{
+							"answer": "{{eval:m0*exp(-r/100);a1}}",
+							"message": "Tu as calculé la masse au bout d'une seule unité de temps : remplace $t$ par ${{t1}}$.",
+							"label": "Une seule année"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m(0)={{m0}}\\,\\mathrm{e}^{0}={{m0}}$ : la masse initiale est $\\mathbf{ {{m0}} }$ g.",
+					"$m({{t1}})={{m0}}\\,\\mathrm{e}^{-{{kd}}\\times{{t1}}}\\approx\\mathbf{ {{eval:m0*exp(-r*t1/100);a1}} }$ g."
+				]
+			},
+			"hint": "Remplace $t$ par la valeur demandée ; souviens-toi que $\\mathrm{e}^{0}=1$."
+		},
+		{
+			"statement": "Un laboratoire reçoit ${{m0}}$ mg d'un produit radioactif utilisé en médecine. Sa masse, en milligrammes, au bout de $t$ jours est $m(t)={{m0}}\\,\\mathrm{e}^{-{{kd}}t}$.\n\nVoici quelques valeurs de $m(t)$, arrondies au dixième.\n\n| $t$ | $m(t)$ |\n|---|---|\n| ${{eval:j-2}}$ | ${{eval:m0*exp(-r*(j-2)/100);a1}}$ |\n| ${{eval:j-1}}$ | ${{eval:m0*exp(-r*(j-1)/100);a1}}$ |\n| ${{eval:j}}$ | ${{eval:m0*exp(-r*(j)/100);a1}}$ |\n| ${{eval:j+1}}$ | ${{eval:m0*exp(-r*(j+1)/100);a1}}$ |\n| ${{eval:j+2}}$ | ${{eval:m0*exp(-r*(j+2)/100);a1}}$ |\n\n1. Quelle est la masse au bout de ${{t1}}$ jours, arrondie au dixième de milligramme ?\n\n$m({{t1}})\\approx?~\\unit{mg}$\n\n2. On note $T$ l'instant où la masse devient égale à la moitié de la masse initiale. Encadre $T$ entre deux nombres entiers consécutifs de jours.\n\n$?<T<?$",
+			"variables": [
+				{
+					"name": "m0",
+					"expression": "100|200|400"
+				},
+				{
+					"name": "r",
+					"expression": "8|9|10|12"
+				},
+				{
+					"name": "t1",
+					"expression": "2..5"
+				},
+				{
+					"name": "kd",
+					"expression": "{{eval:r/100;d}}"
+				},
+				{
+					"name": "j",
+					"expression": "{{eval:floor(ln(2)*100/r)}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m0*exp(-r*t1/100);a1}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m0*exp(r*t1/100);a1}}",
+							"message": "L'exposant est négatif : la masse diminue, elle ne peut pas dépasser la masse initiale.",
+							"label": "Signe oublié"
+						},
+						{
+							"answer": "{{eval:m0*exp(-r/100);a1}}",
+							"message": "Tu as calculé la masse au bout d'une seule unité de temps : remplace $t$ par ${{t1}}$.",
+							"label": "Un seul jour"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:j+1}}",
+							"message": "À cet instant, la masse est déjà sous la moitié : l'encadrement commence une unité plus tôt.",
+							"label": "Encadrement décalé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:j+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:j+2}}",
+							"message": "La borne de droite est le premier instant du tableau où la masse est sous la moitié.",
+							"label": "Encadrement décalé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m({{t1}})={{m0}}\\,\\mathrm{e}^{-{{kd}}\\times{{t1}}}\\approx\\mathbf{ {{eval:m0*exp(-r*t1/100);a1}} }$ mg.",
+					"La moitié de la masse initiale est ${{eval:m0/2}}$ mg. $m$ est strictement décroissante, et d'après le tableau $m({{j}})>{{eval:m0/2}}>m({{eval:j+1}})$ : $\\mathbf{ {{j}}<T<{{eval:j+1}} }$."
+				]
+			},
+			"hint": "Pour l'encadrement, cherche dans le tableau les deux jours entre lesquels la masse passe sous la moitié de la masse initiale."
+		},
+		{
+			"statement": "Un échantillon contient ${{m0}}$ g d'une substance radioactive. Sa masse, en grammes, au bout de $t$ années est $m(t)={{m0}}\\,\\mathrm{e}^{-{{kd}}t}$.\n\nVoici quelques valeurs de $m(t)$, arrondies au dixième.\n\n| $t$ | $m(t)$ |\n|---|---|\n| ${{eval:j-2}}$ | ${{eval:m0*exp(-r*(j-2)/100);a1}}$ |\n| ${{eval:j-1}}$ | ${{eval:m0*exp(-r*(j-1)/100);a1}}$ |\n| ${{eval:j}}$ | ${{eval:m0*exp(-r*(j)/100);a1}}$ |\n| ${{eval:j+1}}$ | ${{eval:m0*exp(-r*(j+1)/100);a1}}$ |\n| ${{eval:j+2}}$ | ${{eval:m0*exp(-r*(j+2)/100);a1}}$ |\n\n1. Quel pourcentage de la masse initiale a disparu au bout de ${{t1}}$ ans ? Arrondis au dixième.\n\n$?~\\%$\n\n2. On note $T$ l'instant où la masse devient égale à la moitié de la masse initiale. Encadre $T$ entre deux nombres entiers consécutifs d'années.\n\n$?<T<?$",
+			"variables": [
+				{
+					"name": "m0",
+					"expression": "100|200|500"
+				},
+				{
+					"name": "r",
+					"expression": "4|5"
+				},
+				{
+					"name": "t1",
+					"expression": "5|10|15"
+				},
+				{
+					"name": "kd",
+					"expression": "{{eval:r/100;d}}"
+				},
+				{
+					"name": "j",
+					"expression": "{{eval:floor(ln(2)*100/r)}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-exp(-r*t1/100))*100;a1}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:exp(-r*t1/100)*100;a1}}",
+							"message": "C'est le pourcentage de la masse qui reste : on demande celui qui a disparu.",
+							"label": "Pourcentage restant"
+						},
+						{
+							"answer": "{{eval:r*t1}}",
+							"message": "La décroissance n'est pas linéaire : calcule $m({{t1}})$, puis compare-la à la masse initiale.",
+							"label": "Baisse linéaire"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:j+1}}",
+							"message": "À cet instant, la masse est déjà sous la moitié : l'encadrement commence une unité plus tôt.",
+							"label": "Encadrement décalé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:j+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:j+2}}",
+							"message": "La borne de droite est le premier instant du tableau où la masse est sous la moitié.",
+							"label": "Encadrement décalé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{m({{t1}})}{m(0)}=\\mathrm{e}^{-{{kd}}\\times{{t1}}}\\approx{{eval:exp(-r*t1/100);a3}}$ : il reste environ ${{eval:exp(-r*t1/100)*100;a1}}~\\%$ de la masse, donc $\\mathbf{ {{eval:(1-exp(-r*t1/100))*100;a1}} }~\\%$ a disparu.",
+					"La moitié de la masse initiale est ${{eval:m0/2}}$ g. $m$ est strictement décroissante, et d'après le tableau $m({{j}})>{{eval:m0/2}}>m({{eval:j+1}})$ : $\\mathbf{ {{j}}<T<{{eval:j+1}} }$."
+				]
+			},
+			"hint": "La proportion qui reste est $\\dfrac{m({{t1}})}{m(0)}$. Pour l'encadrement, cherche dans le tableau où la masse passe sous la moitié."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "m0 200, r 5, t1 10",
+			"variationIndex": 0,
+			"variables": {
+				"m0": "200",
+				"r": "5",
+				"t1": "10"
+			},
+			"answers": ["200", "121.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Masse en t = 1",
+			"variationIndex": 0,
+			"variables": {
+				"m0": "200",
+				"r": "5",
+				"t1": "10"
+			},
+			"answers": ["190.2", "121.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la masse au bout d'une année : la masse initiale est celle de l'instant $0$."
+			}
+		},
+		{
+			"description": "e^0 = 0",
+			"variationIndex": 0,
+			"variables": {
+				"m0": "200",
+				"r": "5",
+				"t1": "10"
+			},
+			"answers": ["0", "121.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $t = 0$, $\\mathrm{e}^{0}=1$, pas $0$."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m0": "200",
+				"r": "5",
+				"t1": "10"
+			},
+			"answers": ["200", "329.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : la masse diminue, elle ne peut pas dépasser la masse initiale."
+			}
+		},
+		{
+			"description": "Une seule année",
+			"variationIndex": 0,
+			"variables": {
+				"m0": "200",
+				"r": "5",
+				"t1": "10"
+			},
+			"answers": ["200", "190.2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "m0 100, r 10, t1 2 : 6 < T < 7",
+			"variationIndex": 1,
+			"variables": {
+				"m0": "100",
+				"r": "10",
+				"t1": "2"
+			},
+			"answers": ["81.9", "6", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m0": "100",
+				"r": "10",
+				"t1": "2"
+			},
+			"answers": ["122.1", "6", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : la masse diminue, elle ne peut pas dépasser la masse initiale."
+			}
+		},
+		{
+			"description": "Un seul jour",
+			"variationIndex": 1,
+			"variables": {
+				"m0": "100",
+				"r": "10",
+				"t1": "2"
+			},
+			"answers": ["90.5", "6", "7"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Encadrement décalé",
+			"variationIndex": 1,
+			"variables": {
+				"m0": "100",
+				"r": "10",
+				"t1": "2"
+			},
+			"answers": ["81.9", "7", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cet instant, la masse est déjà sous la moitié : l'encadrement commence une unité plus tôt."
+			}
+		},
+		{
+			"description": "m0 500, r 4, t1 15 : 17 < T < 18",
+			"variationIndex": 2,
+			"variables": {
+				"m0": "500",
+				"r": "4",
+				"t1": "15"
+			},
+			"answers": ["45.1", "17", "18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage restant",
+			"variationIndex": 2,
+			"variables": {
+				"m0": "500",
+				"r": "4",
+				"t1": "15"
+			},
+			"answers": ["54.9", "17", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le pourcentage de la masse qui reste : on demande celui qui a disparu."
+			}
+		},
+		{
+			"description": "Baisse linéaire",
+			"variationIndex": 2,
+			"variables": {
+				"m0": "500",
+				"r": "4",
+				"t1": "15"
+			},
+			"answers": ["60", "17", "18"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Encadrement décalé",
+			"variationIndex": 2,
+			"variables": {
+				"m0": "500",
+				"r": "4",
+				"t1": "15"
+			},
+			"answers": ["45.1", "18", "19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cet instant, la masse est déjà sous la moitié : l'encadrement commence une unité plus tôt."
+			}
+		}
+	]
+}

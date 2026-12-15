@@ -66,6 +66,7 @@
 	import ModalStackRenderer from '#lib/components/modals/ModalStackRenderer.svelte';
 	import MathKeyboardClose from '#lib/components/MathKeyboardClose.svelte';
 	import { provideReaderGrade } from '#lib/dictionary/reader-grade.ts';
+	import { barreAuBord } from '#lib/utils/barre-de-defilement-au-bord.ts';
 	import type { Component } from 'svelte';
 
 	let { children, data }: { children: import('svelte').Snippet; data: LayoutData } = $props();
@@ -218,6 +219,7 @@
 			class="relative flex-1 focus:outline-none"
 			class:overflow-y-auto={!isWhiteboardRoute && !isDashboardRoute}
 			class:overflow-hidden={isWhiteboardRoute || isDashboardRoute}
+			{@attach barreAuBord}
 		>
 			<!-- Always render children so page can load -->
 			<div
@@ -245,11 +247,11 @@
 		</main>
 	</div>
 
-	<!-- Pied de page réduit au bouton « Infos et confidentialité » : accueil seulement, dans le
-	     coin inférieur droit (centré, il collait à la dépêche du Shtam) -->
+	<!-- Bouton « Infos et confidentialité » : accueil seulement, icône flottante dans le coin
+	     inférieur droit, sans bande de pied de page (centré, il collait à la dépêche du Shtam) -->
 	{#if infoButtonShown}
-		<footer class="flex justify-end bg-background px-2 py-2">
+		<div class="fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30">
 			<InfoPanel />
-		</footer>
+		</div>
 	{/if}
 </div>

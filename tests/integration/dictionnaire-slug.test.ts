@@ -17,7 +17,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import type { DictionaryEntryInput } from '#lib/dictionary/entry-schema.ts';
-import { createEntry, updateEntry } from '#lib/server/dictionary/admin.ts';
+import { createEntry, updateEntry } from '#lib/server/dictionary/editor.ts';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
@@ -40,7 +40,7 @@ const CLIENT_OPTIONS = { auth: { persistSession: false, autoRefreshToken: false 
 // VARIABLES
 // ============================================================================
 
-let adminClient: SupabaseClient<Database>;
+let teacherClient: SupabaseClient<Database>;
 
 // ============================================================================
 // FONCTIONS
@@ -77,7 +77,7 @@ function entry(term: string, extra: Partial<DictionaryEntryInput> = {}): Diction
 }
 
 async function create(term: string, extra: Partial<DictionaryEntryInput> = {}): Promise<string> {
-	const created = await createEntry(adminClient, entry(term, extra));
+	const created = await createEntry(teacherClient, entry(term, extra));
 	if (!created.ok) throw new Error(created.problems.join(' '));
 	return created.row.id;
 }
@@ -95,8 +95,8 @@ async function slugOf(id: string): Promise<string> {
 describe('Dictionnaire : adresse fixe de chaque entrée', () => {
 	beforeAll(async () => {
 		await cleanupAllTestData();
-		const admin = await TestData.profile().withRole('admin').create();
-		adminClient = await signedIn(admin.email);
+		const teacher = await TestData.profile().withRole('teacher').create();
+		teacherClient = await signedIn(teacher.email);
 	});
 
 	afterAll(async () => {
@@ -127,7 +127,7 @@ describe('Dictionnaire : adresse fixe de chaque entrée', () => {
 
 	it('renommer le terme ne change pas l’adresse', async () => {
 		const id = await create('médiane');
-		const changed = await updateEntry(adminClient, id, { entry: entry('médiane renommée') });
+		const changed = await updateEntry(teacherClient, id, { entry: entry('médiane renommée') });
 		expect(changed.ok).toBe(true);
 		expect(await slugOf(id)).toBe(`${TAG}-mediane`);
 	});
@@ -142,7 +142,7 @@ describe('Dictionnaire : adresse fixe de chaque entrée', () => {
 	});
 
 	it('deux entrées qui donneraient la même adresse : la seconde reçoit -2', async () => {
-		// L'admin refuse déjà « côte » à côté de « cote » : écriture directe, pour le trigger seul
+		// Le prof se voit déjà refuser « côte » à côté de « cote » : écriture directe, pour le trigger seul
 		const pg = await getPostgresClient();
 		const insert = `insert into public.dictionary_entries (position, term, grade)
 			values ((select max(position) + 1 from public.dictionary_entries), $1, '6') returning id`;
@@ -152,8 +152,8 @@ describe('Dictionnaire : adresse fixe de chaque entrée', () => {
 		expect(await slugOf(second[0].id)).toBe(`${TAG}-cote-2`);
 	});
 
-	it('une entrée masquée de même adresse compte : la nouvelle, créée par l’admin, reçoit -2', async () => {
-		// La boucle du trigger tourne avec les droits de l'admin : elle voit les entrées masquées
+	it('une entrée masquée de même adresse compte : la nouvelle, créée par le prof, reçoit -2', async () => {
+		// La boucle du trigger tourne avec les droits du prof : elle voit les entrées masquées
 		const pg = await getPostgresClient();
 		const { rows } = await pg.query(
 			`insert into public.dictionary_entries (position, term, grade, hidden)
@@ -167,7 +167,7 @@ describe('Dictionnaire : adresse fixe de chaque entrée', () => {
 	it('un visiteur lit l’adresse d’une entrée visible, pas celle d’une entrée masquée', async () => {
 		const visible = await create('visible');
 		const hidden = await create('masquee');
-		expect((await updateEntry(adminClient, hidden, { hidden: true })).ok).toBe(true);
+		expect((await updateEntry(teacherClient, hidden, { hidden: true })).ok).toBe(true);
 
 		const anon = createClient<Database>(SUPABASE_URL, ANON_KEY, CLIENT_OPTIONS);
 		const { data, error } = await anon

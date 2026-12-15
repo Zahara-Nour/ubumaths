@@ -1,0 +1,192 @@
+{
+	"id": "8f3f3640-e068-4737-9b7a-395b9c8f05c4",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > évolutions successives et réciproque",
+		"point": "2-378"
+	},
+	"title": "Cours : évolutions successives, vrai ou faux",
+	"description": "Vrai ou faux : + 10 % puis + 20 % ≠ + 30 %, + 50 % puis − 50 %, − 20 % puis + 25 %, produit des coefficients, réciproque de + 10 %",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : augmenter de $10\\,\\%$ puis de $20\\,\\%$, c'est augmenter de $30\\,\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1{,}1\\times1{,}2=1{,}32$ : c'est une hausse de $\\textcolor{{{color:primary.0}}}{32\\,\\%}$."
+				]
+			},
+			"hint": "Écris le coefficient multiplicateur de chaque évolution."
+		},
+		{
+			"statement": "Vrai ou faux : augmenter de $50\\,\\%$ puis baisser de $50\\,\\%$ ramène à la valeur de départ.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1{,}5\\times0{,}5=0{,}75$ : c'est une baisse de $\\textcolor{{{color:primary.0}}}{25\\,\\%}$."
+				]
+			},
+			"hint": "Écris le coefficient multiplicateur de chaque évolution."
+		},
+		{
+			"statement": "Vrai ou faux : baisser de $20\\,\\%$ puis augmenter de $25\\,\\%$ ramène à la valeur de départ.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$0{,}8\\times1{,}25=\\textcolor{{{color:primary.0}}}{1}$ : la grandeur reprend sa valeur de départ."
+				]
+			},
+			"hint": "Écris le coefficient multiplicateur de chaque évolution."
+		},
+		{
+			"statement": "Vrai ou faux : le coefficient multiplicateur de deux évolutions successives est le produit de leurs coefficients.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$V_2=c_1V_1$ puis $V_3=c_2V_2=\\textcolor{{{color:primary.0}}}{c_1c_2}\\,V_1$."
+				]
+			},
+			"hint": "Écris le coefficient multiplicateur de chaque évolution."
+		},
+		{
+			"statement": "Vrai ou faux : après une hausse de $10\\,\\%$, une baisse de $10\\,\\%$ ramène à la valeur de départ.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$1{,}1\\times0{,}9=0{,}99$ : on perd $1\\,\\%$.",
+					"L'évolution réciproque a pour coefficient $\\dfrac{1}{1{,}1}\\approx0{,}909$ : une baisse d'environ $\\textcolor{{{color:primary.0}}}{9{,}1\\,\\%}$."
+				]
+			},
+			"hint": "Écris le coefficient multiplicateur de chaque évolution."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

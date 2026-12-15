@@ -877,7 +877,10 @@ test.describe('#2626 — Erreurs d’une question', () => {
 		await expect(line).toHaveCount(1);
 		await expect(line.locator('[data-status-label]')).toHaveText('faux');
 		await expect(line.locator('math-span')).toContainText(/\\neq\}\}\s*\\textcolor\{[^}]*\}\{5\}/);
-		await expect(line.locator('math-span')).toContainText(/\{7\}\}\\end\{aligned\}/);
+		// La bonne réponse 7 en fin de bloc, dans son cadre mesuré (b6cf22a95e, 2026-12-09)
+		await expect(line.locator('math-span')).toContainText(
+			/\\class\{cadre-mesure\}\{\\hspace\{6px\}7\\hspace\{6px\}\}\}\\end\{aligned\}/
+		);
 		// La copie partielle (s25, « 14/2 ») est un second groupe à part, au verdict « ½ point »
 		const partialGroup = panel.locator('div.space-y-2', { hasText: students[4].name });
 		await expect(partialGroup.getByTestId('global-verdict')).toHaveText('½ point');

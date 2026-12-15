@@ -4,7 +4,7 @@
  * ⚠️ C'est la première : toutes les autres passent par `engine.execute`. Le
  * registre du moteur n'a **aucune** commande de factorisation — mesuré, les 34
  * commandes du catalogue ne contiennent ni `factor` ni `expand`. L'intention
- * `factoriser` de `pedagogical-simplify` n'était donc atteignable depuis
+ * `factored` de `pedagogical-simplify` n'était donc atteignable depuis
  * aucune interface, et la règle de facteur commun livrée en #372 était du code
  * mort de fait.
  *
@@ -17,7 +17,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcSession } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { commandCatalog } from '../commands';
 import { factorSteps } from '../factor-steps';
 

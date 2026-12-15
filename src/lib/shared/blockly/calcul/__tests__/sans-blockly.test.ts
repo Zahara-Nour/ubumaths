@@ -45,6 +45,17 @@ describe('programme de calcul : la correction sans Blockly', () => {
 		).toEqual([]);
 	});
 
+	// Moteur de la page « Blocs » : même exigence, la correction des exercices Blocks tourne sous Node
+	it('programme/interpreteur.ts n’importe pas Blockly', () => {
+		const imports = importsDe(resolve(RACINE, '../programme/interpreteur.ts'));
+		expect(imports.length).toBeGreaterThan(0);
+		expect(
+			imports.filter(
+				(i) => i === 'blockly' || i.startsWith('blockly/') || /\/blocs(\.ts)?$/.test(i)
+			)
+		).toEqual([]);
+	});
+
 	it('témoin : blocs.ts, lui, importe Blockly', () => {
 		expect(importsDe(resolve(RACINE, 'blocs.ts'))).toContain('blockly');
 	});

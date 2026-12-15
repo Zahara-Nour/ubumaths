@@ -23,6 +23,11 @@ export interface ClassroomSettings {
 	pauseAtEnd: boolean;
 	/** Un son discret quand une nouvelle question apparaît */
 	chime: boolean;
+	/**
+	 * Multivue (chantier `multivue`) : nombre de versions de chaque question,
+	 * côte à côte (A, B, C), une par rangée d'élèves ; 1 = une seule question
+	 */
+	views: number;
 }
 
 // Constantes
@@ -30,13 +35,16 @@ export const CLASSROOM_SETTINGS_KEY = 'classroomSettings';
 export const CORRECTION_SECONDS_MIN = 5;
 export const CORRECTION_SECONDS_MAX = 60;
 export const CORRECTION_SECONDS_STEP = 5;
+/** Choix du réglage « Multivue » (au-delà de 3, illisible au vidéoprojecteur) */
+export const VIEW_CHOICES = [1, 2, 3] as const;
 
 export const DEFAULT_CLASSROOM_SETTINGS: ClassroomSettings = {
 	fullscreenOnStart: true,
 	correctionAfterEach: false,
 	correctionSeconds: 10,
 	pauseAtEnd: false,
-	chime: false
+	chime: false,
+	views: 1
 };
 
 // Champ par champ : une valeur fausse redonne le défaut de ce champ seulement
@@ -49,7 +57,8 @@ const storedSchema = z.object({
 		.max(3600)
 		.catch(DEFAULT_CLASSROOM_SETTINGS.correctionSeconds),
 	pauseAtEnd: z.boolean().catch(DEFAULT_CLASSROOM_SETTINGS.pauseAtEnd),
-	chime: z.boolean().catch(DEFAULT_CLASSROOM_SETTINGS.chime)
+	chime: z.boolean().catch(DEFAULT_CLASSROOM_SETTINGS.chime),
+	views: z.number().int().min(1).max(3).catch(DEFAULT_CLASSROOM_SETTINGS.views)
 });
 
 // Functions
@@ -59,8 +68,17 @@ export function clampCorrectionSeconds(seconds: number): number {
 	return Math.min(CORRECTION_SECONDS_MAX, Math.max(CORRECTION_SECONDS_MIN, stepped));
 }
 
+/** Un des choix de `VIEW_CHOICES` ; autre valeur → 1 */
+function clampViews(views: number): number {
+	return (VIEW_CHOICES as readonly number[]).includes(views) ? views : 1;
+}
+
 function normalize(settings: ClassroomSettings): ClassroomSettings {
-	return { ...settings, correctionSeconds: clampCorrectionSeconds(settings.correctionSeconds) };
+	return {
+		...settings,
+		correctionSeconds: clampCorrectionSeconds(settings.correctionSeconds),
+		views: clampViews(settings.views)
+	};
 }
 
 function readStored(): ClassroomSettings {

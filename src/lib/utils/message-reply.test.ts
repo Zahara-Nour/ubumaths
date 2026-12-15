@@ -7,7 +7,12 @@
  */
 import { describe, it, expect } from 'vitest';
 import { lore } from '#lib/config/lore.ts';
-import { messageRoleLabel, replyRecipientId } from './message-reply.ts';
+import {
+	MESSAGE_SUBJECT_MAX,
+	messageRoleLabel,
+	replyRecipientId,
+	replySubject
+} from './message-reply.ts';
 
 const ELEVE = 'eleve';
 const PROF = 'prof';
@@ -93,5 +98,40 @@ describe('messageRoleLabel', () => {
 		expect(messageRoleLabel('admin')).toBe('Administrateur');
 		expect(messageRoleLabel(null)).toBe('');
 		expect(messageRoleLabel('inconnu')).toBe('');
+	});
+});
+
+/**
+ * Sujet de la réponse (écart L130) : « Re: » devant un sujet de 197 caractères
+ * ou plus dépassait les 200 permis, et l'envoi était refusé.
+ */
+describe('replySubject', () => {
+	it('ajoute « Re: » à un sujet court', () => {
+		expect(replySubject('Devoir de lundi')).toBe('Re: Devoir de lundi');
+	});
+
+	it('ne double pas « Re: »', () => {
+		expect(replySubject('Re: Devoir de lundi')).toBe('Re: Devoir de lundi');
+	});
+
+	it('un sujet de 196 caractères tient tel quel', () => {
+		const sujet = 'a'.repeat(196);
+		expect(replySubject(sujet)).toBe(`Re: ${sujet}`);
+		expect(replySubject(sujet)).toHaveLength(MESSAGE_SUBJECT_MAX);
+	});
+
+	it('un sujet de 197 caractères ou plus est coupé pour tenir en 200', () => {
+		for (const longueur of [197, 200]) {
+			const reponse = replySubject('a'.repeat(longueur));
+			expect(reponse).toHaveLength(MESSAGE_SUBJECT_MAX);
+			expect(reponse.startsWith('Re: aaa')).toBe(true);
+			expect(reponse.endsWith('…')).toBe(true);
+		}
+	});
+
+	it('ne coupe pas un emoji en deux', () => {
+		const reponse = replySubject('a'.repeat(194) + '😀😀😀');
+		expect(reponse.length).toBeLessThanOrEqual(MESSAGE_SUBJECT_MAX);
+		expect(reponse).not.toMatch(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/);
 	});
 });

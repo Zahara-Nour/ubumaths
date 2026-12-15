@@ -98,3 +98,21 @@ export function called(query: RecordedQuery, method: string, ...args: unknown[])
 export function methods(query: RecordedQuery): string[] {
 	return query.calls.map((c) => c.method);
 }
+
+/**
+ * Réponse de `journal_entry_points` pour la réconciliation de la couverture :
+ * la lecture rend `existing`, une écriture ou une suppression rend les lignes
+ * touchées (la réconciliation les compte : un refus RLS rend zéro ligne).
+ */
+export function journalEntryPointsResponse(
+	calls: Call[],
+	existing: { point_id: string; source: string }[] = []
+): Result {
+	const upsert = calls.find((c) => c.method === 'upsert');
+	if (upsert) return { data: upsert.args[0] };
+	if (calls.some((c) => c.method === 'delete')) {
+		const ids = (calls.find((c) => c.method === 'in')?.args[1] as string[]) ?? [];
+		return { data: ids.map((point_id) => ({ point_id })) };
+	}
+	return { data: existing };
+}

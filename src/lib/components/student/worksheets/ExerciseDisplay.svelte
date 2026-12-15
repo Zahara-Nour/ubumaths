@@ -21,6 +21,7 @@
 	import type { StudentExerciseView } from '#lib/types/worksheets.ts';
 	import { detailedCorrection } from '#lib/questions/correction-detail.ts';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
+	import { provideLawCursorOff } from '#lib/components/markdown/law-cursor.ts';
 
 	interface Props {
 		exercise: StudentExerciseView;
@@ -31,6 +32,8 @@
 
 	// Sens de `AB` (longueur ou produit), résolu par le serveur depuis le thème (Q-J)
 	provideCapitalPairs(() => exercise.capital_pairs);
+	// Curseur des lois coupé : il écrirait P(X ⩽ x), la réponse d'une question (Q-F-1, L1f-b)
+	provideLawCursorOff();
 
 	// Fonctions déclarées par l'exercice (`P(x)`, `C'(x)`) : sans elles, `P(x)` se lit comme un produit
 	let exerciseFunctions = $derived(genericFunctionsConfig(exercise.generic_functions));

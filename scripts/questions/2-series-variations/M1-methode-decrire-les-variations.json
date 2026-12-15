@@ -1,0 +1,286 @@
+{
+	"id": "b14cc8c5-3303-4879-bbb8-d91526cd380b",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-349"
+	},
+	"title": "Méthode : comment décrire les variations ?",
+	"description": "Choisir l'outil, sans calculer : courbe de gauche à droite, flèches du tableau, calculatrice (conjecture), même intervalle monotone pour comparer, signe de m (pièges : lire de droite à gauche, croire qu'un tableau de valeurs prouve, comparer à travers un changement de sens)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La courbe de $f$ est tracée. Comment savoir si $f$ est croissante sur un intervalle ?\n\n```choix\n- regarder si la courbe monte quand on la parcourt de gauche à droite\n- regarder si la courbe monte quand on la parcourt de droite à gauche\n- regarder si la courbe est au-dessus de l'axe des abscisses\n- comparer seulement les images aux deux bornes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Croissante : quand $x$ augmente, $f(x)$ augmente ; on lit la courbe $\\textcolor{{{color:primary.0}}}{\\text{de gauche à droite}}$, et elle monte.",
+					"Être au-dessus de l'axe des abscisses, c'est être positive, pas croissante ; les deux bornes seules ne disent rien de ce qui se passe entre elles."
+				]
+			},
+			"hint": "Demande-toi ce que montre l'outil dont tu disposes : une courbe, un tableau, une formule ?"
+		},
+		{
+			"statement": "On a le tableau de variations de $f$. Comment y lire le sens de variation ?\n\n```choix\n- lire le sens des flèches, intervalle par intervalle\n- lire le signe des nombres écrits au bout des flèches\n- une flèche vers le bas signifie que $f$ est négative\n- comparer seulement le premier et le dernier nombre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque $\\textcolor{{{color:primary.0}}}{\\text{flèche}}$ donne le sens sur son intervalle : vers le haut, croissante ; vers le bas, décroissante.",
+					"Le signe des nombres dit si $f$ est positive ou négative, pas si elle monte ou descend."
+				]
+			},
+			"hint": "Demande-toi ce que montre l'outil dont tu disposes : une courbe, un tableau, une formule ?"
+		},
+		{
+			"statement": "$f$ est donnée par sa formule, $f(x)=x^3-3x$. Comment décrire ses variations en seconde ?\n\n```choix\n- tracer sa courbe ou un tableau de valeurs à la calculatrice : on obtient une conjecture\n- un tableau de valeurs de la calculatrice prouve le sens de variation\n- calculer $f(0)$ et $f(1)$ : leur ordre donne le sens de variation\n- regarder le signe du nombre devant $x^3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans autre outil, la calculatrice (courbe ou tableau de valeurs) permet de $\\textcolor{{{color:primary.0}}}{\\text{conjecturer}}$ les variations.",
+					"Un tableau ou deux valeurs ne prouvent rien : entre deux valeurs, la fonction peut changer de sens. Le signe du nombre devant $x$ ne vaut que pour une fonction affine."
+				]
+			},
+			"hint": "Demande-toi ce que montre l'outil dont tu disposes : une courbe, un tableau, une formule ?"
+		},
+		{
+			"statement": "$f$ est croissante sur $[0\\,;2]$ et décroissante sur $[2\\,;6]$. Comment comparer $f(3)$ et $f(5)$ ?\n\n```choix\n- $3$ et $5$ sont dans $[2\\,;6]$, où $f$ est décroissante : $f(3)\\geqslant f(5)$\n- $3<5$, donc $f(3)\\leqslant f(5)$\n- $f$ est croissante sur $[0\\,;2]$, donc $f(3)\\leqslant f(5)$\n- on ne peut pas comparer sans calculer $f(3)$ et $f(5)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche un intervalle où $f$ est monotone et qui contient $3$ et $5$ : c'est $[2\\,;6]$, où $f$ est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$ ; l'ordre est inversé.",
+					"« $3<5$, donc $f(3)\\leqslant f(5)$ » ne vaut que pour une fonction croissante. Si les deux nombres étaient de part et d'autre de $2$, on ne pourrait pas conclure."
+				]
+			},
+			"hint": "Demande-toi ce que montre l'outil dont tu disposes : une courbe, un tableau, une formule ?"
+		},
+		{
+			"statement": "$f(x)=7-2x$. Comment trouver son sens de variation ?\n\n```choix\n- regarder le signe du coefficient de $x$, ici $-2$\n- regarder le signe de $7$, le premier nombre écrit\n- regarder le signe de $f(0)$\n- on ne peut pas le savoir sans tracer la courbe\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est affine : son sens de variation est donné par le $\\textcolor{{{color:primary.0}}}{\\text{signe de m}}$, le coefficient de $x$. Ici $m=-2<0$ : $f$ est décroissante.",
+					"$7$ est l'ordonnée à l'origine : il dit où la droite coupe l'axe des ordonnées, pas si elle monte."
+				]
+			},
+			"hint": "Demande-toi ce que montre l'outil dont tu disposes : une courbe, un tableau, une formule ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "gauche à droite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : droite à gauche",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : au-dessus de l'axe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux bornes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "les flèches",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe des nombres",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : flèche = signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier et dernier",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "conjecture à la calculatrice",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : le tableau prouve",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux valeurs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe devant x³",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "même intervalle, décroissante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ordre gardé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mauvais intervalle",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe de m",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : premier nombre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de f(0)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : courbe nécessaire",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

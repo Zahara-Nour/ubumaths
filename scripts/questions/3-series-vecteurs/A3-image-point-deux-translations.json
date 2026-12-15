@@ -1,0 +1,489 @@
+{
+	"id": "9373d0ae-152a-457d-a00a-91f50b52c8d1",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "3-026"
+	},
+	"title": "Image d'un point par deux translations à la suite",
+	"description": "Coordonnées de l'image de M par la translation de vecteur u puis celle de vecteur v (u et v lus sur le quadrillage) ; erreurs : une translation oubliée, v retranché",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On applique au point $M$ la translation de vecteur $\\vec{u}$, puis la translation de vecteur $\\vec{v}$. On obtient le point $N$. Donne ses coordonnées.\n\n```figure\nfenetre: -1 ; 14 ; -1 ; 11\naxes: oui\ngrille: 1\ngraduations: 1 ; 1\ntaille: moyenne\ndescription: Repère gradué de 1 en 1 ; le point M et les vecteurs u et v, tracés à part.\n---\nvecteur({{ux}}, {{uy}}, ancre=(1, 7))\ntexte({{eval:round(100*(1+(ux)/2-0.7*(uy)/sqrt((ux)^2+(uy)^2)))/100;d}}, {{eval:round(100*(7+(uy)/2+0.7*(ux)/sqrt((ux)^2+(uy)^2)))/100;d}}, \"u⃗\")\nvecteur({{vx}}, {{vy}}, ancre=(1, 3))\ntexte({{eval:round(100*(1+(vx)/2-0.7*(vy)/sqrt((vx)^2+(vy)^2)))/100;d}}, {{eval:round(100*(3+(vy)/2+0.7*(vx)/sqrt((vx)^2+(vy)^2)))/100;d}}, \"v⃗\")\nM = point({{xm}}, {{ym}}, etiquette=\"bas\")\n```\n\n$N(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "ux",
+					"expression": "1..3"
+				},
+				{
+					"name": "uy",
+					"expression": "1..3"
+				},
+				{
+					"name": "vx",
+					"expression": "1..3"
+				},
+				{
+					"name": "vy",
+					"expression": "1..3"
+				},
+				{
+					"name": "xm",
+					"expression": "6..7"
+				},
+				{
+					"name": "ym",
+					"expression": "2..3"
+				},
+				{
+					"name": "xi",
+					"expression": "eval:xm+ux+vx"
+				},
+				{
+					"name": "yi",
+					"expression": "eval:ym+uy+vy"
+				}
+			],
+			"conditions": [
+				"ux != 0",
+				"uy != 0",
+				"vx != 0",
+				"vy != 0",
+				"xm != 0",
+				"ym != 0",
+				"xi >= 0",
+				"xi <= 13",
+				"yi >= 0",
+				"yi <= 10",
+				"xm+ux >= 0",
+				"xm+ux <= 13",
+				"ym+uy >= 0",
+				"ym+uy <= 10"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{xi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:xm+ux}}",
+							"message": "Tu n'as appliqué que la première translation : fais ensuite le déplacement $\\vec{v}$.",
+							"label": "Seconde translation oubliée"
+						},
+						{
+							"answer": "{{eval:xm+ux-vx}}",
+							"message": "Tu as retranché $\\vec{v}$ : il faut faire le déplacement $\\vec{v}$ dans son sens, après $\\vec{u}$.",
+							"label": "v retranché"
+						},
+						{
+							"answer": "{{eval:xm+vx}}",
+							"message": "Tu n'as appliqué que la seconde translation : fais d'abord le déplacement $\\vec{u}$.",
+							"label": "Première translation oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{yi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ym+uy}}",
+							"message": "Tu n'as appliqué que la première translation : fais ensuite le déplacement $\\vec{v}$.",
+							"label": "Seconde translation oubliée"
+						},
+						{
+							"answer": "{{eval:ym+uy-vy}}",
+							"message": "Tu as retranché $\\vec{v}$ : il faut faire le déplacement $\\vec{v}$ dans son sens, après $\\vec{u}$.",
+							"label": "v retranché"
+						},
+						{
+							"answer": "{{eval:ym+vy}}",
+							"message": "Tu n'as appliqué que la seconde translation : fais d'abord le déplacement $\\vec{u}$.",
+							"label": "Première translation oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Lire les vecteurs sur le quadrillage : $\\vec{u}$ fait ${{ux}}$ en abscisse et ${{uy}}$ en ordonnée ; $\\vec{v}$ fait ${{vx}}$ et ${{vy}}$.",
+					"Les deux translations à la suite reviennent à la translation de vecteur $\\vec{u}+\\vec{v}$ : $x = {{xm}} + {{eval:ux;()}} + {{eval:vx;()}} = {{xi}}$ et $y = {{ym}} + {{eval:uy;()}} + {{eval:vy;()}} = {{yi}}$.",
+					"$N(\\textcolor{{{color:primary.0}}}{{{xi}}}\\,;\\,\\textcolor{{{color:primary.0}}}{{{yi}}})$."
+				]
+			},
+			"hint": "Compte les carreaux de chaque vecteur, puis fais les deux déplacements à la suite depuis $M$."
+		},
+		{
+			"statement": "On applique au point $M$ la translation de vecteur $\\vec{u}$, puis la translation de vecteur $\\vec{v}$. On obtient le point $N$. Donne ses coordonnées.\n\n```figure\nfenetre: -1 ; 14 ; -1 ; 11\naxes: oui\ngrille: 1\ngraduations: 1 ; 1\ntaille: moyenne\ndescription: Repère gradué de 1 en 1 ; le point M et les vecteurs u et v, tracés à part.\n---\nvecteur({{ux}}, {{uy}}, ancre=(3, 7))\ntexte({{eval:round(100*(3+(ux)/2-0.7*(uy)/sqrt((ux)^2+(uy)^2)))/100;d}}, {{eval:round(100*(7+(uy)/2+0.7*(ux)/sqrt((ux)^2+(uy)^2)))/100;d}}, \"u⃗\")\nvecteur({{vx}}, {{vy}}, ancre=(3, 3))\ntexte({{eval:round(100*(3+(vx)/2-0.7*(vy)/sqrt((vx)^2+(vy)^2)))/100;d}}, {{eval:round(100*(3+(vy)/2+0.7*(vx)/sqrt((vx)^2+(vy)^2)))/100;d}}, \"v⃗\")\nM = point({{xm}}, {{ym}}, etiquette=\"bas\")\n```\n\n$N(?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "ux",
+					"expression": "-3..3"
+				},
+				{
+					"name": "uy",
+					"expression": "-3..3"
+				},
+				{
+					"name": "vx",
+					"expression": "-3..3"
+				},
+				{
+					"name": "vy",
+					"expression": "-3..3"
+				},
+				{
+					"name": "xm",
+					"expression": "8..10"
+				},
+				{
+					"name": "ym",
+					"expression": "4..6"
+				},
+				{
+					"name": "xi",
+					"expression": "eval:xm+ux+vx"
+				},
+				{
+					"name": "yi",
+					"expression": "eval:ym+uy+vy"
+				}
+			],
+			"conditions": [
+				"ux != 0",
+				"uy != 0",
+				"vx != 0",
+				"vy != 0",
+				"xm != 0",
+				"ym != 0",
+				"ux*uy*vx*vy < 0",
+				"xi >= 0",
+				"xi <= 13",
+				"yi >= 0",
+				"yi <= 10",
+				"xm+ux >= 0",
+				"xm+ux <= 13",
+				"ym+uy >= 0",
+				"ym+uy <= 10"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{xi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:xm+ux}}",
+							"message": "Tu n'as appliqué que la première translation : fais ensuite le déplacement $\\vec{v}$.",
+							"label": "Seconde translation oubliée"
+						},
+						{
+							"answer": "{{eval:xm+ux-vx}}",
+							"message": "Tu as retranché $\\vec{v}$ : il faut faire le déplacement $\\vec{v}$ dans son sens, après $\\vec{u}$.",
+							"label": "v retranché"
+						},
+						{
+							"answer": "{{eval:xm+vx}}",
+							"message": "Tu n'as appliqué que la seconde translation : fais d'abord le déplacement $\\vec{u}$.",
+							"label": "Première translation oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{yi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ym+uy}}",
+							"message": "Tu n'as appliqué que la première translation : fais ensuite le déplacement $\\vec{v}$.",
+							"label": "Seconde translation oubliée"
+						},
+						{
+							"answer": "{{eval:ym+uy-vy}}",
+							"message": "Tu as retranché $\\vec{v}$ : il faut faire le déplacement $\\vec{v}$ dans son sens, après $\\vec{u}$.",
+							"label": "v retranché"
+						},
+						{
+							"answer": "{{eval:ym+vy}}",
+							"message": "Tu n'as appliqué que la seconde translation : fais d'abord le déplacement $\\vec{u}$.",
+							"label": "Première translation oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Lire les vecteurs sur le quadrillage : $\\vec{u}$ fait ${{ux}}$ en abscisse et ${{uy}}$ en ordonnée ; $\\vec{v}$ fait ${{vx}}$ et ${{vy}}$.",
+					"Les deux translations à la suite reviennent à la translation de vecteur $\\vec{u}+\\vec{v}$ : $x = {{xm}} + {{eval:ux;()}} + {{eval:vx;()}} = {{xi}}$ et $y = {{ym}} + {{eval:uy;()}} + {{eval:vy;()}} = {{yi}}$.",
+					"$N(\\textcolor{{{color:primary.0}}}{{{xi}}}\\,;\\,\\textcolor{{{color:primary.0}}}{{{yi}}})$."
+				]
+			},
+			"hint": "Compte les carreaux de chaque vecteur, puis fais les deux déplacements à la suite depuis $M$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "2",
+				"uy": "1",
+				"vx": "3",
+				"vy": "2",
+				"xm": "6",
+				"ym": "2",
+				"xi": "11",
+				"yi": "5"
+			},
+			"answers": ["11", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : seconde oubliée (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "2",
+				"uy": "1",
+				"vx": "3",
+				"vy": "2",
+				"xm": "6",
+				"ym": "2",
+				"xi": "11",
+				"yi": "5"
+			},
+			"answers": ["8", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as appliqué que la première translation : fais ensuite le déplacement $\\vec{v}$."
+			}
+		},
+		{
+			"description": "v0 : seconde oubliée (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "2",
+				"uy": "1",
+				"vx": "3",
+				"vy": "2",
+				"xm": "6",
+				"ym": "2",
+				"xi": "11",
+				"yi": "5"
+			},
+			"answers": ["11", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as appliqué que la première translation : fais ensuite le déplacement $\\vec{v}$."
+			}
+		},
+		{
+			"description": "v0 : v retranché (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "2",
+				"uy": "1",
+				"vx": "3",
+				"vy": "2",
+				"xm": "6",
+				"ym": "2",
+				"xi": "11",
+				"yi": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché $\\vec{v}$ : il faut faire le déplacement $\\vec{v}$ dans son sens, après $\\vec{u}$."
+			}
+		},
+		{
+			"description": "v0 : v retranché (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "2",
+				"uy": "1",
+				"vx": "3",
+				"vy": "2",
+				"xm": "6",
+				"ym": "2",
+				"xi": "11",
+				"yi": "5"
+			},
+			"answers": ["11", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché $\\vec{v}$ : il faut faire le déplacement $\\vec{v}$ dans son sens, après $\\vec{u}$."
+			}
+		},
+		{
+			"description": "v0 : première oubliée (abscisse)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "2",
+				"uy": "1",
+				"vx": "3",
+				"vy": "2",
+				"xm": "6",
+				"ym": "2",
+				"xi": "11",
+				"yi": "5"
+			},
+			"answers": ["9", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as appliqué que la seconde translation : fais d'abord le déplacement $\\vec{u}$."
+			}
+		},
+		{
+			"description": "v0 : première oubliée (ordonnée)",
+			"variationIndex": 0,
+			"variables": {
+				"ux": "2",
+				"uy": "1",
+				"vx": "3",
+				"vy": "2",
+				"xm": "6",
+				"ym": "2",
+				"xi": "11",
+				"yi": "5"
+			},
+			"answers": ["11", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as appliqué que la seconde translation : fais d'abord le déplacement $\\vec{u}$."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "3",
+				"uy": "-2",
+				"vx": "1",
+				"vy": "3",
+				"xm": "9",
+				"ym": "5",
+				"xi": "13",
+				"yi": "6"
+			},
+			"answers": ["13", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : seconde oubliée (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "3",
+				"uy": "-2",
+				"vx": "1",
+				"vy": "3",
+				"xm": "9",
+				"ym": "5",
+				"xi": "13",
+				"yi": "6"
+			},
+			"answers": ["12", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as appliqué que la première translation : fais ensuite le déplacement $\\vec{v}$."
+			}
+		},
+		{
+			"description": "v1 : seconde oubliée (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "3",
+				"uy": "-2",
+				"vx": "1",
+				"vy": "3",
+				"xm": "9",
+				"ym": "5",
+				"xi": "13",
+				"yi": "6"
+			},
+			"answers": ["13", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as appliqué que la première translation : fais ensuite le déplacement $\\vec{v}$."
+			}
+		},
+		{
+			"description": "v1 : v retranché (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "3",
+				"uy": "-2",
+				"vx": "1",
+				"vy": "3",
+				"xm": "9",
+				"ym": "5",
+				"xi": "13",
+				"yi": "6"
+			},
+			"answers": ["11", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché $\\vec{v}$ : il faut faire le déplacement $\\vec{v}$ dans son sens, après $\\vec{u}$."
+			}
+		},
+		{
+			"description": "v1 : v retranché (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "3",
+				"uy": "-2",
+				"vx": "1",
+				"vy": "3",
+				"xm": "9",
+				"ym": "5",
+				"xi": "13",
+				"yi": "6"
+			},
+			"answers": ["13", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retranché $\\vec{v}$ : il faut faire le déplacement $\\vec{v}$ dans son sens, après $\\vec{u}$."
+			}
+		},
+		{
+			"description": "v1 : première oubliée (abscisse)",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "3",
+				"uy": "-2",
+				"vx": "1",
+				"vy": "3",
+				"xm": "9",
+				"ym": "5",
+				"xi": "13",
+				"yi": "6"
+			},
+			"answers": ["10", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as appliqué que la seconde translation : fais d'abord le déplacement $\\vec{u}$."
+			}
+		},
+		{
+			"description": "v1 : première oubliée (ordonnée)",
+			"variationIndex": 1,
+			"variables": {
+				"ux": "3",
+				"uy": "-2",
+				"vx": "1",
+				"vy": "3",
+				"xm": "9",
+				"ym": "5",
+				"xi": "13",
+				"yi": "6"
+			},
+			"answers": ["13", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as appliqué que la seconde translation : fais d'abord le déplacement $\\vec{u}$."
+			}
+		}
+	]
+}

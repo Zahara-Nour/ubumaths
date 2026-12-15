@@ -7,6 +7,7 @@
  * l'élève si elle est individualisée) ; `worksheet_instances` n'est plus lue.
  */
 
+import { MOCK_GUIDANCE } from '#lib/server/worksheets/__tests__/student-assignment-view-mock.ts';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
 	selectedColumns,
@@ -26,6 +27,17 @@ import {
 
 const currentStudent = vi.hoisted(() => ({ id: '' }));
 
+// Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/worksheets/student-assignment-view.ts', async () =>
+	(
+		await import('#lib/server/worksheets/__tests__/student-assignment-view-mock.ts')
+	).reachesEveryAssignment()
+);
+vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) =>
+	(await import('#lib/server/worksheets/__tests__/track-labels-mock.ts')).allLinesInTrack(
+		await importOriginal()
+	)
+);
 vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireRole: async () => ({ user: { id: currentStudent.id } })
 }));
@@ -98,6 +110,8 @@ function supabase(
 	type = 'worksheet',
 	answerFrameLines: unknown = null
 ): TableMock {
+	// Le guidage vient de la vue de l'élève (celui de son groupe, ADR 0054)
+	MOCK_GUIDANCE.level = guidanceLevel;
 	return tableMock({
 		worksheet_assignments: {
 			data: assignmentRow(guidanceLevel, individualized, config, type),
@@ -110,6 +124,7 @@ function supabase(
 				versionedLine(
 					{
 						id: WE_ID,
+						line_id: WE_ID,
 						position: 1,
 						points: null,
 						custom_instructions: null,
@@ -205,7 +220,7 @@ describe('API élève : la copie suit l’affectation', () => {
 		const studentId = STUDENTS[2];
 		const view = await fetchCopy(supabase('guided', true), studentId);
 		const expected = resolveWorksheetExerciseCopy(
-			{ id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
+			{ line_id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
 			assignmentCopyScope(
 				{
 					id: ASSIGNMENT_ID,
@@ -237,12 +252,13 @@ describe('API élève : la copie suit l’affectation', () => {
 		expect(mock.tablesRead).not.toContain('worksheet_instances');
 	});
 
-	it('l’affectation est lue AVEC son niveau et sa case « individualisés »', async () => {
-		// Sans ces colonnes, le mock les fournit quand même : seul le select le dit
+	it('l’affectation est lue AVEC sa case « individualisés », SANS son niveau (celui de la vue)', async () => {
+		// Sans ces colonnes, le mock les fournit quand même : seul le select le dit. Le niveau est
+		// celui du groupe de l'élève, rendu par sa vue (ADR 0054), jamais celui de l'affectation
 		const mock = supabase('autonomous', true);
 		await fetchCopy(mock, STUDENTS[0]);
 		const columns = selectedColumns(mock, 'worksheet_assignments');
-		expect(columns).toMatch(/\bguidance_level\b/);
+		expect(columns).not.toMatch(/\bguidance_level\b/);
 		expect(columns).toMatch(/\bindividualized\b/);
 	});
 

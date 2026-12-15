@@ -1,0 +1,233 @@
+{
+	"id": "674a756e-8bdf-426f-b354-758f3a28b1ba",
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "2-271"
+	},
+	"title": "Méthode : réduire une racine, l'ôter du dénominateur",
+	"description": "Choisir la démarche : plus grand carré parfait, multiplier haut et bas par √3 ou par √5 + 2, √((x − 3)²) = |x − 3| (pièges : √(a + b) = √a + √b, dénominateur seul, x − 3 toujours)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut écrire $\\sqrt{72}$ sous la forme $a\\sqrt{b}$, avec $b$ le plus petit possible. Par quoi commencer ?\n\n```choix\n- chercher le plus grand carré parfait qui divise $72$ : $72=36\\times2$\n- écrire $72=70+2$ et $\\sqrt{72}=\\sqrt{70}+\\sqrt{2}$\n- diviser $72$ par $2$ : $\\sqrt{72}=2\\sqrt{36}$\n- écrire $72=4\\times18$ et s'arrêter à $2\\sqrt{18}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{ab}=\\sqrt{a}\\sqrt{b}$ : un carré parfait sort de la racine.",
+					"$\\sqrt{72}=\\sqrt{36\\times2}=\\textcolor{{{color:primary.0}}}{6\\sqrt{2}}$. Avec $4\\times18$, il resterait à réduire $\\sqrt{18}=3\\sqrt{2}$."
+				]
+			},
+			"hint": "Que dit la règle $\\sqrt{ab}=\\sqrt{a}\\sqrt{b}$, ou $\\sqrt{a^2}=|a|$ ? Quel nombre, multiplié par lui-même ou par un autre, fait disparaître la racine ?"
+		},
+		{
+			"statement": "On veut écrire $\\dfrac{5}{\\sqrt{3}}$ sans racine carrée au dénominateur. Par quoi commencer ?\n\n```choix\n- multiplier le numérateur et le dénominateur par $\\sqrt{3}$\n- multiplier seulement le dénominateur par $\\sqrt{3}$\n- élever le numérateur et le dénominateur au carré\n- multiplier le numérateur et le dénominateur par $3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne change pas une fraction en multipliant son numérateur **et** son dénominateur par le même nombre non nul, et $\\sqrt{3}\\times\\sqrt{3}=3$.",
+					"$\\dfrac{5}{\\sqrt{3}}=\\dfrac{5\\sqrt{3}}{\\sqrt{3}\\times\\sqrt{3}}=\\textcolor{{{color:primary.0}}}{\\dfrac{5\\sqrt{3}}{3}}$."
+				]
+			},
+			"hint": "Que dit la règle $\\sqrt{ab}=\\sqrt{a}\\sqrt{b}$, ou $\\sqrt{a^2}=|a|$ ? Quel nombre, multiplié par lui-même ou par un autre, fait disparaître la racine ?"
+		},
+		{
+			"statement": "On veut écrire $\\dfrac{1}{\\sqrt{5}-2}$ sans racine carrée au dénominateur. Par quoi commencer ?\n\n```choix\n- multiplier le numérateur et le dénominateur par $\\sqrt{5}+2$\n- multiplier le numérateur et le dénominateur par $\\sqrt{5}-2$\n- multiplier le numérateur et le dénominateur par $\\sqrt{5}$\n- écrire $\\dfrac{1}{\\sqrt{5}}-\\dfrac{1}{2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(\\sqrt{5}-2)(\\sqrt{5}+2)=\\left(\\sqrt{5}\\right)^2-2^2=5-4=1$ : l'identité $(a-b)(a+b)=a^2-b^2$ fait disparaître la racine.",
+					"$\\dfrac{1}{\\sqrt{5}-2}=\\dfrac{\\sqrt{5}+2}{1}=\\textcolor{{{color:primary.0}}}{\\sqrt{5}+2}$."
+				]
+			},
+			"hint": "Que dit la règle $\\sqrt{ab}=\\sqrt{a}\\sqrt{b}$, ou $\\sqrt{a^2}=|a|$ ? Quel nombre, multiplié par lui-même ou par un autre, fait disparaître la racine ?"
+		},
+		{
+			"statement": "On sait que $x<3$. On veut écrire $\\sqrt{(x-3)^2}$ sans racine carrée. Par quoi commencer ?\n\n```choix\n- écrire $\\sqrt{(x-3)^2}=|x-3|$, puis regarder le signe de $x-3$\n- simplifier la racine et le carré : $\\sqrt{(x-3)^2}=x-3$\n- développer : $\\sqrt{x^2-6x+9}=x-3$\n- écrire $\\sqrt{(x-3)^2}=\\sqrt{x^2}-\\sqrt{9}=x-3$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout réel $a$, $\\sqrt{a^2}=|a|$ : la racine carrée est positive.",
+					"Comme $x<3$, $x-3<0$, donc $\\sqrt{(x-3)^2}=|x-3|=\\textcolor{{{color:primary.0}}}{3-x}$."
+				]
+			},
+			"hint": "Que dit la règle $\\sqrt{ab}=\\sqrt{a}\\sqrt{b}$, ou $\\sqrt{a^2}=|a|$ ? Quel nombre, multiplié par lui-même ou par un autre, fait disparaître la racine ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "plus grand carré parfait",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme sous la racine",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carré non maximal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "multiplier haut et bas par √3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur seul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : au carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : par 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "par √5 + 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : par √5 − 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : par √5",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : couper la fraction",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "valeur absolue",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : simplifier",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine d'une différence",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

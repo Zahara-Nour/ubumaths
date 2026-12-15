@@ -179,8 +179,9 @@ function differenceOf(body: MathNode): { readonly shown: MathNode; readonly sign
 	return { shown, signed: shown };
 }
 
+/** Un calcul interne : le résultat du moteur, même sans étape (`0,5n` → `n/2`). */
 function simplified(node: MathNode): MathNode {
-	return simplifyWithCondition(node).shown;
+	return simplifyWithCondition(node, { withoutSteps: 'computed' }).shown;
 }
 
 /**

@@ -1,14 +1,19 @@
 ---
 couvre:
   - 'scripts/nuit/**'
+verifie: 2026-12-08
 ---
 
 # La tâche de nuit : `pnpm nuit`
 
 > **Une seule** tâche de nuit sur le Mac mini (décision de David du 2026-11-24). Elle rejoue ce
 > que personne ne rejoue le jour : les preuves des écarts, les vérifications à l'écran sur les six
-> navigateurs, les gardes de doc. C'est un **script** lancé par launchd, pas une session Claude
-> (David, 2026-11-25) : il ne merge rien, n'ouvre aucune PR, n'analyse pas un rouge, il le signale.
+> navigateurs, les gardes de doc, les failles des dépendances. C'est un **script** lancé par launchd,
+> pas une session Claude (David, 2026-11-25) : il ne merge rien, n'ouvre aucune PR, n'analyse pas un
+> rouge, il le signale. **Deux exceptions** : la PR des failles du lundi (décision de David du
+> 2026-12-05, chantier `failles-auto`), qu'il ouvre et dont il active l'auto-merge si rien ne monte
+> d'une version majeure ; le **tri du matin** (David, 2026-12-06) : une session Claude qu'il ouvre
+> en fin de nuit pour trier les rouges nouveaux, qui ne merge jamais (§ « Tri du matin »).
 
 ```bash
 pnpm nuit                    # le bilan de la dernière nuit
@@ -18,6 +23,13 @@ pnpm nuit --lancer --essai   # joue tout, sans barrer, commiter, garder comme ve
 
 Un second `--lancer` le même jour s'arrête (code 1, « déjà jouée ») : le bilan de 2 h sert de
 veille à la nuit suivante, il ne s'écrase pas. Pour rejouer : `--essai`.
+
+**Pas de rejeu contre la prod** (R13, abandonnée par David le 2026-11-27) : rejouer `test:verifs`
+sur chiph.re après chaque `deploy:prod` ferait des rouges sans bug, car les tests dépendent du contenu
+publié. Une page qui plante en prod est déjà vue par le contrôle des pages publiques de
+`deploy:prod` (`scripts/check-production-health.ts`), et la nuit joue le code de `main`. Pour un
+défaut propre au site construit (comme Lightning CSS et `light-dark()`), il faudrait jouer les tests
+de la nuit sur un `build` + `preview` local, pas sur chiph.re.
 
 Installation : `pnpm surveillance:installer` (avec la surveillance du Mac mini et le relevé des
 durées ; `--desinstaller` retire les trois). Journal de launchd : `~/.local/state/nuit/launchd.log`.
@@ -31,11 +43,13 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
 `.env.local` recopiés du dépôt principal). Ce worktree n'est le chantier de personne : ne rien y
 écrire, ne pas le retirer.
 
-| Étape                      | Commande                                                                                     | Besoin                      |
-| -------------------------- | -------------------------------------------------------------------------------------------- | --------------------------- |
-| 1. Preuves des écarts      | `pnpm ecarts rejouer --barrer --json=…`                                                      | les fichiers seulement      |
-| 2. Vérifications à l'écran | `pnpm test:verifs:tout` (quatre navigateurs, WebKit sauté), puis ses rouges une seconde fois | serveur de dev, base locale |
-| 3. Gardes de doc           | `docs:check-links`, `docs:check-refs --strict`, `docs:check-a-jour --couverture`             | les fichiers seulement      |
+| Étape                      | Commande                                                                                                                        | Besoin                      |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| 1. Preuves des écarts      | `pnpm ecarts rejouer --barrer --json=…`                                                                                         | les fichiers seulement      |
+| 2. Vérifications à l'écran | `pnpm test:verifs:tout` (quatre navigateurs, puis WebKit à part, sous garde), puis les rouges de chaque partie une seconde fois | serveur de dev, base locale |
+| 3. Gardes de doc           | `docs:check-links`, `docs:check-refs --strict`, `docs:check-a-jour --couverture`                                                | les fichiers seulement      |
+| 4. Failles                 | `gh api …/dependabot/alerts`, `gh pr list` ; le lundi : `pnpm audit --fix`, `pnpm install`, `gh pr create`                      | `gh` connecté, réseau       |
+| 5. Docs à revérifier       | `pnpm docs:a-reverifier --json --max 10`                                                                                        | les fichiers seulement      |
 
 - **Preuve verte** : la ligne est barrée dans le [registre](../ecarts/registre.md), commitée et
   poussée sur `main` (`docs(ecarts): preuves vertes de la nuit…`). C'est le **seul** commit de la
@@ -55,14 +69,49 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
   navigateurs en une fois fait des rouges de charge). Rouge deux fois : rouge. Second essai qui ne
   peut pas tourner : les rouges restent rouges et le bilan le dit. Pas de second essai quand
   les seuls rouges sont des fichiers qui ne se chargent pas.
-- **Sans WebKit** (David, 2026-12-01) : la nuit joue ordi-chrome, ordi-firefox, android et
-  firefox-390, pas ordi-safari ni iphone. Sous macOS 27.2.1, le WebKit de Playwright 1.65
-  faisait planter WindowServer (nuits du 29 et du 30 novembre tuées, session graphique fermée) ;
-  la nuit du 1er décembre, sans lui, a fini. À remettre quand Playwright 1.66 aura un WebKit
-  pour macOS 27 : retirer `webkit` de `NIGHT_SKIPPED_ENGINES` (`scripts/nuit/logique.ts`).
+- **WebKit à part, en dernier, sous garde** (David, 2026-12-05). Le Mac mini n'a qu'une
+  télé, toujours en veille : écran endormi, WindowServer garde chaque image que WebKit capture
+  pour une trace (25 par seconde), jusqu'au réveil de l'écran, puis abandonne et ferme la
+  session graphique (nuits du 29 et du 30 novembre tuées ; Playwright #43066, défaut de macOS,
+  sans correctif). Depuis, les traces de WebKit n'ont plus de captures (`traceFor`,
+  `e2e/verifs/projets.ts`, pour les trois configs Playwright) : mesuré le 2026-12-05, 24 tests
+  WebKit, aucune image gardée. Par prudence, la nuit joue d'abord ordi-chrome, ordi-firefox,
+  android et firefox-390, puis ordi-safari et iphone à part : **pas joués** si WindowServer garde
+  déjà plus de 5 000 images qu'au début de la nuit, **arrêtés** s'il en garde plus de 20 000
+  pendant (`webkitHold`, `webkitRunaway`, `scripts/nuit/logique.ts`, compteur de
+  `ioclasscount IOSurface` relu toutes les 30 s). Le bilan le dit (« ⚠️ WebKit : … ») ; le
+  reste de la nuit est gardé. `NUIT_VERIFS` qui nomme ses `--project` : joués tels quels, en
+  une fois, sans garde.
 - **Décor daté de la base locale** : un test dont le décor a passé (tournoi fini, semaine
   changée…) se dit sauté, avec la date du remplissage, au lieu d'être rouge
   (`e2e/verifs/helpers/decor-date.ts`) ; `pnpm db:neuf` le remet au jour.
+- **Failles** (étape 4, la dernière). Chaque nuit : relevé des alertes Dependabot ouvertes du
+  dépôt (total, et graves = `high` + `critical`) et de la PR des failles ouverte (branche
+  `chore/failles-*`) avec l'état de sa CI : verte, rouge, en cours. **Le lundi** (jour de la
+  nuit), **si aucune PR des failles n'est ouverte** : `pnpm audit --fix` écrit des planchers
+  `overrides` dans `pnpm-workspace.yaml` ; rien de changé : rien d'autre. Sinon `pnpm install
+--no-frozen-lockfile`, puis **fusion des planchers** (`audit --fix` en écrit un par avis : 7 pour
+  `tar` une fois) : dans un paquet qu'il a touché, un plancher est retiré quand un autre couvre
+  les versions qu'il relève et mène au moins aussi haut (`coveredOverrides`), ancien plancher
+  compris, avec le commentaire juste au-dessus de lui. La nuit réinstalle et garde la fusion si
+  `pnpm-lock.yaml` n'a aucune version nouvelle et que chaque version disparue a une version plus
+  haute du même paquet (`lockRegressions`) ; sinon elle remet la liste complète et le dit dans la
+  PR. Ensuite : branche `chore/failles-<date>`, commit de `pnpm-workspace.yaml` et
+  `pnpm-lock.yaml`, push, `gh pr create` (le texte liste chaque faille corrigée, paquet, gravité,
+  version corrigée, et les planchers posés). **Auto-merge** (`gh pr merge --auto --merge`)
+  seulement si aucun plancher ne force une version **majeure** nouvelle (`tar` 7 → 8) ; sinon la
+  PR reste ouverte et le bilan dit « à relire : tar 7 → 8 ». Une clé neuve de `overrides` se
+  compare à la plus basse version installée (lue dans l'audit d'avant). Seconde garde : les majeures résolues dans
+  `pnpm-lock.yaml` avant et après `pnpm install` (un plancher `>=` peut résoudre plus haut que sa
+  valeur ; `0.x` compte la mineure) ; une majeure apparue pour un paquet déjà là est « à relire ».
+  Un plancher sans numéro (`workspace:*`, `latest`) est aussi à relire. `audit --fix` qui échoue
+  sans rien changer alors qu'une faille était corrigeable fait échouer l'étape ; `gh pr create`
+  refusé après le push : la branche distante est supprimée. Dans tous les cas, le
+  worktree est remis sur `origin/main` (`reset --hard`, propre), la branche locale supprimée (un worktree sale
+  bloquerait la nuit suivante ; resté sale, l'étape est en panne, notifiée). `pnpm install` en échec : worktree remis propre, étape en panne.
+  Une PR rouge n'est **pas** une panne : la ligne du bilan le dit, sans notification. `--essai` :
+  relevé fait, et le lundi le bilan montre ce que `audit --fix` changerait, puis le worktree est
+  remis propre ; aucun commit, push ni PR. Voir aussi [failles-de-dependances.md](failles-de-dependances.md).
 - Une étape qui échoue n'arrête pas les suivantes.
 
 ## Le bilan
@@ -86,7 +135,24 @@ Vérifications à l'écran : 812 verts, 1 rouge, 2 instables, 40 sautés
   instable (vert au second essai) : ordi-firefox › tortue.spec.ts › répéter 360 fois
 
 Gardes de doc : 3 vertes
+
+Failles : 23 ouvertes (19 graves) · PR des failles : #3702 en cours
+
+Docs à revérifier : 48 (code modifié après leur date verifie:)
+  systeme/geometrie/README.md — revérifiée le 2026-12-08, 71 fichiers modifiés depuis
+  …
+  … et 38 autres
 ```
+
+La ligne « Failles » : `PR des failles : #n verte | rouge | en cours | ouverte cette nuit
+(auto-merge | à relire : …) | aucune`. Les bilans écrits avant le 2026-12-05 n'ont pas ce champ
+(`failles`, facultatif) : ils restent lisibles.
+
+« Docs à revérifier » (étape 5, 2026-12-13) : les docs dont le code a changé après leur date
+`verifie:`, les dix plus touchées et le total ([docs/README.md § Doc revérifiée](../README.md#doc-revérifiée--verifie)).
+C'est un **signal, jamais un rouge** : ni rouge nouveau, ni notification, ni tri du matin ; une
+commande en échec l'écrit « pas relevées : <cause> » dans le bilan, sans panne notifiée. Champ
+`reverifier`, facultatif : les bilans d'avant restent lisibles.
 
 La première nuit (aucune nuit d'avant), le bilan l'écrit en tête : « Première nuit : tout rouge
 compte comme nouveau. »
@@ -108,7 +174,8 @@ combien, rien du contenu (ntfy est un service extérieur).
 | une preuve cassée, une garde de doc rouge                      | oui la première nuit, non ensuite    |
 | une preuve verte barrée                                        | non (elle est dans le bilan)         |
 | des lignes barrées mais pas poussées                           | oui, puis un rappel tous les 7 jours |
-| une étape n'a pas pu tourner                                   | oui, puis un rappel tous les 7 jours |
+| une étape n'a pas pu tourner (failles comprises)               | oui, puis un rappel tous les 7 jours |
+| la PR des failles est rouge                                    | non (la ligne du bilan le dit)       |
 | première nuit                                                  | oui s'il y a un rouge                |
 | la nuit d'avant est morte en route, sans bilan                 | oui, dès le départ de la suivante    |
 
@@ -123,11 +190,44 @@ une nuit sans ligne à pousser ne coupe pas la panne (on ne sait pas si le push 
 déjà longue de 7 jours quand la règle est arrivée (bilans sans `outages`) rappelle dès la première
 nuit qui la lit : son début compte comme notifié.
 
+## Tri du matin
+
+Décision de David du 2026-12-06 (chantier `verifs-auto`). En fin de nuit, après le bilan et avant
+la notification, s'il y a au moins un **test rouge** ou une **preuve cassée** nouveaux (les pannes
+d'étape et les gardes de doc ne se trient pas en rejouant), la nuit ouvre une session Claude :
+
+- worktree `../ubumaths-wt-trier-nuit-<date>` sur `origin/main`, branche `test/verifs-nuit-<date>`
+  (`preparerWorktree` de `scripts/lots/effets.ts`, `.env` et `.env.local` recopiés) ;
+- fenêtre tmux `trier-nuit-<date>` dans la session `main` (`NUIT_TMUX`), comme `pnpm ecarts
+lancer` : `pnpm install` dans le worktree, puis `claude '/trier-nuit <date>'` depuis le dépôt
+  principal, nommée et sous Remote Control ; le `PATH` de la tâche est complété de `~/.local/bin`
+  (launchd ne lit pas `.zshrc`) ;
+- la skill [`/trier-nuit`](../../.claude/skills/trier-nuit/SKILL.md) rejoue chaque rouge seul
+  (jamais WebKit), le classe, corrige les tests, inscrit les vrais défauts au registre, écrit la
+  section de la nuit dans [`docs/wip/trier-nuit-progress.md`](../wip/trier-nuit-progress.md), ouvre
+  la PR, **ne merge jamais**, et prévient David à la fin.
+
+| Cas                                           | Ce que fait la nuit                                                                                           |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| aucun test rouge ni preuve cassée nouveaux    | rien, aucune ligne au bilan                                                                                   |
+| au moins un, quel qu'en soit le nombre        | ouvre la session ; bilan « session … ouverte » (seuil de 15 retiré le 2026-12-10)                             |
+| une fenêtre `trier-nuit-…` d'une nuit d'avant | n'en ouvre pas une seconde ; raison dite                                                                      |
+| worktree ou tmux refusé                       | « ⚠️ Tri du matin : pas ouvert, … » au bilan ; tmux refusé : worktree et branche restent, à retirer à la main |
+
+Seuls comptent les rouges nouveaux de la nuit (`newReds`), pas ceux d'une notification d'hier
+restée en attente. La garde contre un second tri est le nom de la fenêtre tmux : une fenêtre
+`trier-nuit-…` fermée sans PR ne bloque plus la nuit suivante (son worktree daté reste).
+
+La notification de la nuit le dit en fin de phrase : « tri du matin ouvert », « pas de tri du
+matin », « tri du matin en panne ». La ligne est gardée dans le bilan (`triage`). Avec `--essai`,
+la nuit écrit la commande qu'elle lancerait sans rien ouvrir ; `NUIT_TRI=non` coupe le tri (tests
+du script).
+
 ## Pannes
 
 Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas jouées : … ») :
 
-- **préparation** (les trois étapes) : `.env.local` absent du dépôt principal (le serveur de dev
+- **préparation** (les quatre étapes) : `.env.local` absent du dépôt principal (le serveur de dev
   parlerait à la base distante : la tâche n'y va pas), `git fetch` en échec après 1 h 30 d'essais
   (internet coupé : un essai de 2 minutes toutes les 5 minutes, 18 fois, puis la panne dit
   « (18 essais) » ; un `.lock` laissé par un git tué arrête les essais aussitôt, la tâche ne l'efface pas ; chaque essai raté est écrit dans `launchd.log` ; défaut 12, nuit du 2026-12-02 tuée par une coupure d'une heure), `pnpm install` en
@@ -138,6 +238,8 @@ Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas j
   arrêtée : `pnpm db:start`), suite arrêtée au bout de 4 heures (la commande et toute sa
   descendance sont arrêtées, navigateurs compris ; le serveur de dev l'est par la tâche), fichier
   de test qui ne se charge pas (une ligne « erreur de chargement », rouge) ;
+- **failles** : `gh` pas connecté ou sans accès aux alertes, réseau coupé, `pnpm audit` illisible,
+  `pnpm install` ou `git push` refusé : la cause est dans le bilan, le worktree est remis propre ;
 - **panne réparée dans la journée** (`.env.local` remis, port libéré…) : le bilan de 2 h existe,
   `--lancer` est refusé jusqu'au lendemain ; `--lancer --essai` vérifie la réparation sans rien
   barrer ni notifier ;
@@ -145,7 +247,7 @@ Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas j
   verrou dont le processus a disparu, ou vieux de plus de 8 heures, est repris. La nuit n'attend
   aucun autre verrou (ni `supabase`, ni `typecheck`) : seuls les verrous d'élèves partagés entre
   fichiers de vérifications la font attendre ;
-- **erreur imprévue** : les trois étapes sont dites en panne avec le message, jamais un silence ;
+- **erreur imprévue** : les quatre étapes sont dites en panne avec le message, jamais un silence ;
 - **notification pas partie** (réseau coupé) : `pnpm nuit` le dit, et les mêmes rouges sont
   renvoyés la nuit suivante ;
 - **nuit tuée en route** (2026-11-29 : WindowServer a planté à 2 h 31, la session graphique s'est
@@ -173,14 +275,20 @@ Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas j
 NUIT_REF=feat/ma-branche NUIT_VERIFS="carnet.spec.ts" pnpm nuit --lancer --essai
 ```
 
-`--essai` joue les trois étapes sans rien barrer, commiter ni notifier, et écrit `essai.json`, qui
+`--essai` joue les quatre étapes sans rien barrer, commiter, pousser, ouvrir de PR ni notifier, et écrit `essai.json`, qui
 ne sert jamais de veille. `NUIT_REF` : le commit joué (`origin/main` par défaut). `NUIT_VERIFS` :
 arguments de Playwright en plus, pour ne jouer qu'un fichier ; s'il nomme des projets
 (`--project=iphone`), ils remplacent ceux de la nuit. Aussi `NUIT_ETAT` (dossier des
-bilans), `NUIT_WORKTREE`, `NUIT_PORT`.
+bilans), `NUIT_WORKTREE`, `NUIT_PORT`, `NUIT_TMUX` (session tmux du tri du matin, `main`),
+`NUIT_TRI=non` (pas de tri du matin). `NUIT_FAILLES_FORCER=1` : joue la PR des failles un autre jour
+que le lundi (avec `--essai` : voir ce que `audit --fix` changerait, sans rien ouvrir).
+`NUIT_SEULEMENT=failles`, avec `--essai` seulement : ne joue que l'étape des failles (les trois autres
+sont dites « sautées ») ; ex. `NUIT_SEULEMENT=failles NUIT_FAILLES_FORCER=1 pnpm nuit --lancer --essai`.
 
 Code : `scripts/nuit/` (`logique.ts` décide, `index.ts` lance ; lus par le typecheck, `tsconfig.json`),
 tests `scripts/__tests__/nuit.test.ts` (règles, et le script lui-même : bilan affiché, second
 lancement refusé). Plist : `scripts/surveillance-machine-installer.sh`, testé par
 `scripts/__tests__/surveillance-installer.test.ts` (`SURVEILLANCE_SANS_LAUNCHCTL=1` écrit les
 plists sans les charger).
+
+_Vérifié le 2026-12-08 contre `scripts/nuit/`, `scripts/surveillance-machine-installer.sh` et `e2e/verifs/projets.ts` (les chiffres des incidents passés et le comportement de launchd, de WindowServer et de ntfy en production ne se rejouent pas : non vérifiés)._

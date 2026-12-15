@@ -9,7 +9,7 @@ status: #3255 mergée ; journal archivé
 _Mis à jour le 2026-11-27, après #3255._
 
 - **État** : #3255 mergée : V124 corrigé et clos au registre. Journal archivé.
-- **Prochaine action** : aucune ici ; la suite (V125) est dans [ecarts-a-trier](../../wip/ecarts-a-trier-progress.md).
+- **Prochaine action** : aucune ici ; la suite (V125) est dans [ecarts-a-trier](ecarts-a-trier-progress.md).
 - **En attente de David** : rien. Les deux constats de « Vu en passant » ne sont pas inscrits au registre (décision de David, 2026-11-27 : aucun cas réel d'élève).
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : aucun (retirés au merge de #3255).

@@ -1,0 +1,553 @@
+{
+	"id": "d520539a-4d14-492d-8d85-a303a6c30798",
+	"title": "Bilinéarité du produit scalaire",
+	"description": "Développer un produit scalaire par bilinéarité à partir des normes et du produit scalaire de deux vecteurs",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:gm*a^2+bt*dl*b^2}}",
+							"message": "En développant, il y a quatre produits : les deux termes croisés comptent aussi.",
+							"label": "Termes croisés oubliés"
+						},
+						{
+							"answer": "{{eval:gm*a^2+bt*gm*p+bt*dl*b^2}}",
+							"message": "Il y a deux termes croisés, $\\vec{u}\\cdot\\vec{v}$ et $\\vec{v}\\cdot\\vec{u}$, qui sont égaux.",
+							"label": "Terme u·v oublié"
+						},
+						{
+							"answer": "{{eval:gm*a^2+dl*p+bt*dl*b^2}}",
+							"message": "Il y a deux termes croisés, $\\vec{u}\\cdot\\vec{v}$ et $\\vec{v}\\cdot\\vec{u}$, qui sont égaux.",
+							"label": "Terme v·u oublié"
+						}
+					]
+				}
+			],
+			"statement": "On donne $\\|\\vec{u}\\|={{a}}$, $\\|\\vec{v}\\|={{b}}$ et $\\vec{u}\\cdot\\vec{v}={{p}}$.\n\nCalcule $(\\vec{u}{{bt;+}}\\vec{v})\\cdot({{gm}}\\vec{u}{{dl;+}}\\vec{v})$.\n\n$(\\vec{u}{{bt;+}}\\vec{v})\\cdot({{gm}}\\vec{u}{{dl;+}}\\vec{v})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:max(-9,1-a*b)}}..{{eval:min(9,a*b-1)}}"
+				},
+				{
+					"name": "bt",
+					"expression": "-3..3"
+				},
+				{
+					"name": "gm",
+					"expression": "2..3"
+				},
+				{
+					"name": "dl",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c1",
+					"expression": "{{eval:dl+bt*gm}}"
+				},
+				{
+					"name": "R",
+					"expression": "{{eval:gm*a^2+(dl+bt*gm)*p+bt*dl*b^2}}"
+				}
+			],
+			"conditions": ["p != 0", "abs(p) < a*b", "abs(bt) >= 2", "abs(dl) >= 2", "dl + bt*gm != 0"],
+			"correction": {
+				"steps": [
+					"Le produit scalaire est **bilinéaire** : on développe comme un produit de deux sommes.",
+					"$(\\vec{u}{{bt;+}}\\vec{v})\\cdot({{gm}}\\vec{u}{{dl;+}}\\vec{v})={{gm}}\\,\\vec{u}\\cdot\\vec{u}{{dl;+}}\\,\\vec{u}\\cdot\\vec{v}{{eval:bt*gm;+}}\\,\\vec{v}\\cdot\\vec{u}{{eval:bt*dl;+}}\\,\\vec{v}\\cdot\\vec{v}$",
+					"soit $(\\vec{u}{{bt;+}}\\vec{v})\\cdot({{gm}}\\vec{u}{{dl;+}}\\vec{v})={{gm}}\\|\\vec{u}\\|^2{{eval:dl+bt*gm;+}}\\,\\vec{u}\\cdot\\vec{v}{{eval:bt*dl;+}}\\|\\vec{v}\\|^2$",
+					"Or $\\vec{u}\\cdot\\vec{u}=\\|\\vec{u}\\|^2={{eval:a^2}}$, $\\vec{v}\\cdot\\vec{v}=\\|\\vec{v}\\|^2={{eval:b^2}}$ et $\\vec{v}\\cdot\\vec{u}=\\vec{u}\\cdot\\vec{v}={{p}}$ (symétrie).",
+					"Donc $(\\vec{u}{{bt;+}}\\vec{v})\\cdot({{gm}}\\vec{u}{{dl;+}}\\vec{v})={{gm}}\\times {{eval:a^2}}{{eval:dl+bt*gm;+}}\\times {{p;()}}{{eval:bt*dl;+}}\\times {{eval:b^2}}=\\textcolor{{{color:primary.0}}}{ {{R}} }$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:al*a^2-dl*b^2}}",
+							"message": "En développant, il y a quatre produits : les deux termes croisés comptent aussi.",
+							"label": "Termes croisés oubliés"
+						},
+						{
+							"answer": "{{eval:al*a^2+al*dl*p-dl*b^2}}",
+							"message": "Il y a deux termes croisés : n'oublie pas $-\\vec{v}\\cdot\\vec{u}$.",
+							"label": "Terme −v·u oublié"
+						},
+						{
+							"answer": "{{eval:al*a^2+(al*dl-1)*p+dl*b^2}}",
+							"message": "Le produit de $-\\vec{v}$ par un multiple de $\\vec{v}$ donne un terme négatif en $\\|\\vec{v}\\|^2$.",
+							"label": "Signe du terme en ‖v‖²"
+						}
+					]
+				}
+			],
+			"statement": "On donne $\\|\\vec{u}\\|={{a}}$, $\\|\\vec{v}\\|={{b}}$ et $\\vec{u}\\cdot\\vec{v}={{p}}$.\n\nDéveloppe puis calcule $({{al}}\\vec{u}-\\vec{v})\\cdot(\\vec{u}+{{dl}}\\vec{v})$.\n\n$({{al}}\\vec{u}-\\vec{v})\\cdot(\\vec{u}+{{dl}}\\vec{v})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:max(-9,1-a*b)}}..{{eval:min(9,a*b-1)}}"
+				},
+				{
+					"name": "al",
+					"expression": "2..4"
+				},
+				{
+					"name": "dl",
+					"expression": "2..4"
+				},
+				{
+					"name": "R",
+					"expression": "{{eval:al*a^2+(al*dl-1)*p-dl*b^2}}"
+				}
+			],
+			"conditions": ["p != 0", "abs(p) < a*b"],
+			"correction": {
+				"steps": [
+					"Le produit scalaire est **bilinéaire** : on développe comme un produit de deux sommes.",
+					"$({{al}}\\vec{u}-\\vec{v})\\cdot(\\vec{u}+{{dl}}\\vec{v})={{al}}\\,\\vec{u}\\cdot\\vec{u}+{{eval:al*dl}}\\,\\vec{u}\\cdot\\vec{v}-\\vec{v}\\cdot\\vec{u}-{{dl}}\\,\\vec{v}\\cdot\\vec{v}={{al}}\\|\\vec{u}\\|^2+{{eval:al*dl-1}}\\,\\vec{u}\\cdot\\vec{v}-{{dl}}\\|\\vec{v}\\|^2$",
+					"Or $\\vec{u}\\cdot\\vec{u}=\\|\\vec{u}\\|^2={{eval:a^2}}$, $\\vec{v}\\cdot\\vec{v}=\\|\\vec{v}\\|^2={{eval:b^2}}$ et $\\vec{v}\\cdot\\vec{u}=\\vec{u}\\cdot\\vec{v}={{p}}$ (symétrie).",
+					"Donc $({{al}}\\vec{u}-\\vec{v})\\cdot(\\vec{u}+{{dl}}\\vec{v})={{al}}\\times {{eval:a^2}}+{{eval:al*dl-1}}\\times {{p;()}}-{{dl}}\\times {{eval:b^2}}=\\textcolor{{{color:primary.0}}}{ {{R}} }$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{R}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+a^2}}",
+							"message": "$\\overrightarrow{BA}=-\\overrightarrow{AB}$ : attention au signe.",
+							"label": "Signe de BA"
+						},
+						{
+							"answer": "{{p}}",
+							"message": "C'est $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ : la relation de Chasles fait apparaître un second terme.",
+							"label": "AB·AC recopié"
+						},
+						{
+							"answer": "{{eval:p-a}}",
+							"message": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AB}=AB^2$ : la longueur s'élève au carré.",
+							"label": "AB non élevé au carré"
+						}
+					]
+				}
+			],
+			"statement": "Dans un triangle $ABC$, on sait que $AB={{a}}$, $AC={{b}}$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}={{p}}$.\n\nEn décomposant $\\overrightarrow{BC}$ à l'aide de la relation de Chasles, calcule $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "p",
+					"expression": "{{eval:max(-9,1-a*b)}}..{{eval:min(9,a*b-1)}}"
+				},
+				{
+					"name": "R",
+					"expression": "{{eval:p-a^2}}"
+				}
+			],
+			"conditions": ["p != 0", "abs(p) < a*b"],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\overrightarrow{BC}=\\overrightarrow{BA}+\\overrightarrow{AC}=-\\overrightarrow{AB}+\\overrightarrow{AC}$.",
+					"Par bilinéarité : $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=\\overrightarrow{AB}\\cdot\\left(-\\overrightarrow{AB}+\\overrightarrow{AC}\\right)=-\\overrightarrow{AB}\\cdot\\overrightarrow{AB}+\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-AB^2+\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$",
+					"Donc $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-{{eval:a^2}}+{{p;()}}=\\textcolor{{{color:primary.0}}}{ {{R}} }$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["27"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "4",
+				"bt": "2",
+				"dl": "-2",
+				"gm": "3"
+			},
+			"description": "v0 : 27",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "4",
+				"bt": "2",
+				"dl": "-2",
+				"gm": "3"
+			},
+			"description": "v0 : termes croisés oubliés (3×9 − 4×4 = 11)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "4",
+				"bt": "2",
+				"dl": "-2",
+				"gm": "3"
+			},
+			"description": "v0 : u·v = v·u compté une seule fois (27 − 6×4 = 3)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "4",
+				"bt": "2",
+				"dl": "-2",
+				"gm": "3"
+			},
+			"description": "v0 : normes non élevées au carré (3×3 + 16 − 4×2 = 17)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["27+16-16"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "4",
+				"bt": "2",
+				"dl": "-2",
+				"gm": "3"
+			},
+			"description": "v0 : calcul laissé non effectué",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "-1",
+				"al": "2",
+				"dl": "3"
+			},
+			"description": "v1 : 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "-1",
+				"al": "2",
+				"dl": "3"
+			},
+			"description": "v1 : signe de −v oublié (18 + 7×(−1) + 12 = 23)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "-1",
+				"al": "2",
+				"dl": "3"
+			},
+			"description": "v1 : termes croisés oubliés (18 − 12 = 6)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-11"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"p": "5"
+			},
+			"description": "v2 : −11",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"p": "5"
+			},
+			"description": "v2 : signe de BA oublié (16 + 5 = 21)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"p": "5"
+			},
+			"description": "v2 : AB·AC recopié",
+			"variationIndex": 2
+		},
+		{
+			"description": "v0 : erreur prévue « Termes croisés oubliés » ({'a': 3, 'b': 2, 'p': 4, 'bt': 2, 'dl': -2, 'gm': 3})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "4",
+				"bt": "2",
+				"dl": "-2",
+				"gm": "3"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En développant, il y a quatre produits : les deux termes croisés comptent aussi."
+			}
+		},
+		{
+			"description": "v0 : erreur prévue « Terme u·v oublié » ({'a': 3, 'b': 2, 'p': 4, 'bt': 2, 'dl': -2, 'gm': 3})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "4",
+				"bt": "2",
+				"dl": "-2",
+				"gm": "3"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux termes croisés, $\\vec{u}\\cdot\\vec{v}$ et $\\vec{v}\\cdot\\vec{u}$, qui sont égaux."
+			}
+		},
+		{
+			"description": "v0 : erreur prévue « Terme v·u oublié » ({'a': 3, 'b': 2, 'p': 4, 'bt': 2, 'dl': -2, 'gm': 3})",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "4",
+				"bt": "2",
+				"dl": "-2",
+				"gm": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux termes croisés, $\\vec{u}\\cdot\\vec{v}$ et $\\vec{v}\\cdot\\vec{u}$, qui sont égaux."
+			}
+		},
+		{
+			"description": "v0 : réponse juste sous les variables des erreurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "4",
+				"bt": "2",
+				"dl": "-2",
+				"gm": "3"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Termes croisés oubliés » ({'a': 3, 'b': 2, 'p': -1, 'al': 2, 'dl': 3})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "-1",
+				"al": "2",
+				"dl": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En développant, il y a quatre produits : les deux termes croisés comptent aussi."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Terme −v·u oublié » ({'a': 3, 'b': 2, 'p': -1, 'al': 2, 'dl': 3})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "-1",
+				"al": "2",
+				"dl": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux termes croisés : n'oublie pas $-\\vec{v}\\cdot\\vec{u}$."
+			}
+		},
+		{
+			"description": "v1 : erreur prévue « Signe du terme en ‖v‖² » ({'a': 3, 'b': 2, 'p': -1, 'al': 2, 'dl': 3})",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "-1",
+				"al": "2",
+				"dl": "3"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit de $-\\vec{v}$ par un multiple de $\\vec{v}$ donne un terme négatif en $\\|\\vec{v}\\|^2$."
+			}
+		},
+		{
+			"description": "v1 : réponse juste sous les variables des erreurs",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "-1",
+				"al": "2",
+				"dl": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « Signe de BA » ({'a': 4, 'b': 3, 'p': 5})",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"p": "5"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BA}=-\\overrightarrow{AB}$ : attention au signe."
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « AB·AC recopié » ({'a': 4, 'b': 3, 'p': 5})",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"p": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ : la relation de Chasles fait apparaître un second terme."
+			}
+		},
+		{
+			"description": "v2 : erreur prévue « AB non élevé au carré » ({'a': 4, 'b': 3, 'p': 5})",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"p": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AB}=AB^2$ : la longueur s'élève au carré."
+			}
+		},
+		{
+			"description": "v2 : réponse juste sous les variables des erreurs",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"p": "5"
+			},
+			"answers": ["-11"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

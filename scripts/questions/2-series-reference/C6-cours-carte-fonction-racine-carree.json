@@ -1,0 +1,34 @@
+{
+	"id": "87c4d22f-fa8f-42ed-82af-88505035cfcc",
+	"rangement": {
+		"noeud": "Fonctions > Fonction racine carrée > √x = k, √x < k",
+		"point": "2-467"
+	},
+	"title": "Cours : la fonction racine carrée",
+	"description": "Carte de cours : racine carrée définie sur [0 ; +∞[, demi-parabole, positive et croissante ; √x = k ⟺ x = k² (k ⩾ 0), aucune solution si k < 0 ; √x < k ⟺ 0 ⩽ x < k²",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur quel ensemble la fonction racine carrée est-elle définie ? À quoi ressemble sa courbe ? Comment résout-on $\\sqrt{x}=k$ et $\\sqrt{x}<k$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **fonction racine carrée** est définie sur $\\textcolor{{{color:primary.0}}}{\\left[0\\,;+\\infty\\right[}$ par $f(x)=\\sqrt{x}$ : $\\sqrt{x}$ est le nombre positif dont le carré est $x$ ; un nombre négatif n'a pas de racine carrée.",
+					"Sa courbe est une **demi-parabole couchée** qui part de l'origine. Pour tout $x\\geqslant 0$, $\\sqrt{x}\\geqslant 0$, et la fonction est **croissante** sur $\\left[0\\,;+\\infty\\right[$.\n\n```courbe\nx: -1 ; 10\ny: -1 ; 4\ngrille: 1 ; 1\nf(x) = sqrt(x)   bleu\npoints: A(1 ; 1), B(4 ; 2), C(9 ; 3)\ntaille: petite\ndescription: Demi-parabole couchée qui part de l'origine et monte de plus en plus lentement ; passe par (1 ; 1), (4 ; 2) et (9 ; 3).\n```",
+					"**Équation** : pour $k\\geqslant 0$, $\\textcolor{{{color:primary.0}}}{\\sqrt{x}=k\\iff x=k^2}$ ; par exemple $\\sqrt{x}=5\\iff x=25$. Si $k<0$, $\\sqrt{x}=k$ n'a $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$ : une racine carrée n'est jamais négative.",
+					"**Inéquation** : pour $k>0$, $\\sqrt{x}<k\\iff \\textcolor{{{color:primary.0}}}{0\\leqslant x<k^2}$ ; par exemple les solutions de $\\sqrt{x}<3$ forment $\\left[0\\,;9\\right[$. Ne pas oublier $x\\geqslant 0$."
+				]
+			},
+			"hint": "Pense à $\\sqrt{4}$ et à $\\sqrt{9}$, et demande-toi si l'on peut prendre la racine carrée d'un nombre négatif."
+		}
+	],
+	"testSpecs": []
+}

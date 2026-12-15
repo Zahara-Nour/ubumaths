@@ -1,0 +1,84 @@
+{
+	"id": "a530a117-c7ba-45df-8b9b-6862ef81a799",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres > disque",
+		"point": "6-147"
+	},
+	"title": "Méthode : le périmètre d'un disque d'après son rayon",
+	"description": "Choix de la démarche : périmètre d'un disque de rayon R = 2 × π × R (rayon tiré ; pièges : π × R, π × R × R, 2 × R)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un disque a un rayon de ${{r}}~\\unit{cm}$. Comment calculer son périmètre ?\n\n```choix\n- Calculer $2 \\times \\pi \\times {{r}}$ : doubler le rayon pour avoir le diamètre, puis multiplier par $\\pi$\n- Calculer $\\pi \\times {{r}}$\n- Calculer $\\pi \\times {{r}} \\times {{r}}$\n- Calculer $2 \\times {{r}}$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le périmètre d'un disque est $\\pi \\times D$, et le diamètre est le double du rayon : $P = \\textcolor{{{color:primary.0}}}{2 \\times \\pi \\times {{r}}}$.",
+					"$\\pi \\times {{r}}$ n'est que la moitié du tour : c'est le diamètre qu'on multiplie par $\\pi$. $\\pi \\times {{r}} \\times {{r}}$ est l'aire du disque. $2 \\times {{r}}$ est le diamètre, pas le tour."
+				]
+			},
+			"hint": "Avec quelle longueur multiplie-t-on par $\\pi$ : le rayon ou le diamètre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2 × π × R",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : π × R",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : π × R × R",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2 × R",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

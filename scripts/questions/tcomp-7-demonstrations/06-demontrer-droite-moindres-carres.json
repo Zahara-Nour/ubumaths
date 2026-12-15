@@ -1,0 +1,246 @@
+{
+	"id": "582f94b1-b49b-470d-a9ee-00f658ad271d",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "TCOMP-329"
+	},
+	"title": "Démontrer la droite des moindres carrés",
+	"description": "Minimisation en b en général : coefficient de b² (choix), b = ȳ − a x̄ (choix), passage par G (choix) ; minimisation en a sur trois points chiffrés (case) ; étapes à ranger",
+	"grades": ["T_COMP"],
+	"level": 5,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère un nuage de $n$ points $M_i(x_i\\,;y_i)$, de point moyen $G(\\overline{x}\\,;\\overline{y})$. On cherche les réels $a$ et $b$ qui rendent minimale la somme $S=\\sum_{i=1}^{n}\\left(y_i-ax_i-b\\right)^2$ : la droite $y=ax+b$ obtenue est la droite des moindres carrés.\n\nOn fixe $a$. Développée, $S(b)=\\sum_{i=1}^{n}\\left(y_i-ax_i-b\\right)^2$ est un polynôme du second degré en $b$. Quel est son coefficient de $b^2$ ?\n\n```choix\n- $n$\n- $1$\n- $n^2$\n- $-2$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chacun des $n$ termes $\\left(y_i-ax_i-b\\right)^2$ contient $b^2$ avec le coefficient $1$.",
+					"La somme de $n$ termes donne $\\textcolor{{{color:primary.0}}}{n}b^2$."
+				]
+			},
+			"hint": "Combien de termes la somme a-t-elle ? Que vaut le coefficient de $b^2$ dans un seul terme ?"
+		},
+		{
+			"statement": "On considère un nuage de $n$ points $M_i(x_i\\,;y_i)$, de point moyen $G(\\overline{x}\\,;\\overline{y})$. On cherche les réels $a$ et $b$ qui rendent minimale la somme $S=\\sum_{i=1}^{n}\\left(y_i-ax_i-b\\right)^2$ : la droite $y=ax+b$ obtenue est la droite des moindres carrés.\n\nOn fixe $a$. On développe : $S(b)=nb^2-2b\\sum_{i=1}^{n}\\left(y_i-ax_i\\right)+\\sum_{i=1}^{n}\\left(y_i-ax_i\\right)^2$, avec $\\sum y_i=n\\overline{y}$ et $\\sum x_i=n\\overline{x}$. Un trinôme $\\alpha b^2+\\beta b+\\gamma$ ($\\alpha>0$) est minimal en $b=-\\dfrac{\\beta}{2\\alpha}$.\n\nPour quelle valeur de $b$ la somme $S(b)$ est-elle minimale ?\n\n```choix\n- $b=\\overline{y}-a\\overline{x}$\n- $b=\\overline{x}-a\\overline{y}$\n- $b=\\overline{y}+a\\overline{x}$\n- $b=n\\left(\\overline{y}-a\\overline{x}\\right)$\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\beta=-2\\sum\\left(y_i-ax_i\\right)=-2\\left(n\\overline{y}-an\\overline{x}\\right)$ et $\\alpha=n$.",
+					"$b=-\\dfrac{\\beta}{2\\alpha}=\\dfrac{2n\\left(\\overline{y}-a\\overline{x}\\right)}{2n}=\\textcolor{{{color:primary.0}}}{\\overline{y}-a\\overline{x}}$."
+				]
+			},
+			"hint": "Repère $\\alpha$ et $\\beta$ dans $S(b)$, puis remplace les sommes par $n\\overline{y}$ et $n\\overline{x}$."
+		},
+		{
+			"statement": "On considère un nuage de $n$ points $M_i(x_i\\,;y_i)$, de point moyen $G(\\overline{x}\\,;\\overline{y})$. On cherche les réels $a$ et $b$ qui rendent minimale la somme $S=\\sum_{i=1}^{n}\\left(y_i-ax_i-b\\right)^2$ : la droite $y=ax+b$ obtenue est la droite des moindres carrés.\n\nOn a montré que $S$ est minimale pour $b=\\overline{y}-a\\overline{x}$, soit $\\overline{y}=a\\overline{x}+b$. Qu'est-ce que cela signifie ?\n\n```choix\n- La droite des moindres carrés passe par le point moyen $G$.\n- La droite des moindres carrés passe par l'origine du repère.\n- La droite des moindres carrés passe par le premier point $M_1$.\n- La droite des moindres carrés est parallèle à l'axe des abscisses.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overline{y}=a\\overline{x}+b$ : les coordonnées de $G$ vérifient l'équation $y=ax+b$.",
+					"Donc $\\textcolor{{{color:primary.0}}}{G}$ est sur la droite : la droite des moindres carrés passe par le point moyen."
+				]
+			},
+			"hint": "Remplace $x$ par $\\overline{x}$ dans $y=ax+b$ : que trouves-tu ?"
+		},
+		{
+			"statement": "On considère le nuage des trois points $A(0\\,;{{y1}})$, $B(1\\,;{{y2}})$ et $C(2\\,;{{y3}})$. Son point moyen a pour abscisse $\\overline{x}=1$, et on a montré que la droite des moindres carrés passe par ce point moyen : elle a une équation $y=a(x-1)+\\overline{y}$.\n\nLe calcul donne $S(a)=2a^2-{{eval:2*d}}a+c$, où $c$ ne dépend pas de $a$. Pour quelle valeur de $a$ la somme $S(a)$ est-elle minimale ?\n\n$a=?$",
+			"variables": [
+				{
+					"name": "y1",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2|4|6|8"
+				},
+				{
+					"name": "y2",
+					"expression": "1..12"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:y1+d"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"message": "Le minimum de $\\alpha a^2+\\beta a+\\gamma$ est en $-\\dfrac{\\beta}{2\\alpha}$ : n'oublie pas $\\alpha=2$.",
+							"label": "Sans le 2 de 2α"
+						},
+						{
+							"answer": "{{eval:-d/2}}",
+							"message": "Attention au signe : $\\beta=-{{eval:2*d}}$, donc $-\\dfrac{\\beta}{2\\alpha}$ est positif.",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:2*d}}",
+							"message": "Tu as divisé par $\\alpha$ au lieu de multiplier : $-\\dfrac{\\beta}{2\\alpha}$ avec $\\alpha=2$.",
+							"label": "2d"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S(a)$ est un trinôme en $a$ avec $\\alpha=2>0$ et $\\beta=-{{eval:2*d}}$ : il est minimal en $a=-\\dfrac{\\beta}{2\\alpha}$.",
+					"$a=\\dfrac{ {{eval:2*d}} }{4}=\\textcolor{{{color:primary.0}}}{{{eval:d/2}}}$ : la pente vaut la moitié de ${{y3}}-{{y1}}$."
+				]
+			},
+			"hint": "Repère $\\alpha$ et $\\beta$ dans $S(a)$ : où un trinôme de coefficient $\\alpha>0$ est-il minimal ?"
+		},
+		{
+			"statement": "On considère un nuage de $n$ points $M_i(x_i\\,;y_i)$, de point moyen $G(\\overline{x}\\,;\\overline{y})$. On cherche les réels $a$ et $b$ qui rendent minimale la somme $S=\\sum_{i=1}^{n}\\left(y_i-ax_i-b\\right)^2$ : la droite $y=ax+b$ obtenue est la droite des moindres carrés.\n\nRemets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- On fixe $a$ : $S(b)$ est un trinôme en $b$, de coefficient $n>0$ devant $b^2$.\n- Ce trinôme est minimal pour $b=\\overline{y}-a\\overline{x}$.\n- Donc $\\overline{y}=a\\overline{x}+b$ : la droite cherchée passe par le point moyen $G$.\n- On remplace $b$ par $\\overline{y}-a\\overline{x}$ : $S$ devient un trinôme en $a$, que l'on minimise.\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On minimise d'abord en $b$, ce qui fait passer la droite par $G$, puis en $a$.",
+					"Conclusion : la $\\textcolor{{{color:primary.0}}}{\\text{droite des moindres carrés}}$ passe par $G$, et sa pente minimise un trinôme."
+				]
+			},
+			"hint": "La démonstration commence en fixant $a$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Choix : n",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : ȳ − a x̄",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : x̄ − a ȳ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Choix : passe par G",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : origine",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "d = 6 : a = 3",
+			"variationIndex": 3,
+			"variables": {
+				"y1": "2",
+				"d": "6",
+				"y2": "5",
+				"y3": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 6",
+			"variationIndex": 3,
+			"variables": {
+				"y1": "2",
+				"d": "6",
+				"y2": "5",
+				"y3": "8"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −3",
+			"variationIndex": 3,
+			"variables": {
+				"y1": "2",
+				"d": "6",
+				"y2": "5",
+				"y3": "8"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

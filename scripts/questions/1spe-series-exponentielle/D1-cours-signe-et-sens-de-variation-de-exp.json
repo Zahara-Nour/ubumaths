@@ -1,0 +1,126 @@
+{
+	"id": "49e4a5eb-0d99-4958-b12c-7a983acacf56",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-405"
+	},
+	"title": "Cours : signe et sens de variation de exp",
+	"description": "Choix : exp strictement croissante sur R ; e^x > 0 pour tout réel x.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur $\\mathbb{R}$, la fonction exponentielle est :\n\n```choix\n- strictement croissante\n- strictement décroissante\n- croissante, puis décroissante\n- décroissante, puis croissante\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction exponentielle est strictement croissante sur $\\mathbb{R}$ : sa dérivée $\\exp'=\\exp$ est strictement positive."
+				]
+			},
+			"hint": "Quel est le signe de sa dérivée, qui est elle-même ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, le nombre $\\mathrm{e}^{x}$ est :\n\n```choix\n- strictement positif\n- positif ou nul\n- du signe de $x$\n- négatif quand $x<0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x$, $\\mathrm{e}^{x}>0$ : même quand $x$ est négatif, $\\mathrm{e}^{x}=\\dfrac{1}{\\mathrm{e}^{-x}}$ est strictement positif.",
+					"Par exemple, $\\mathrm{e}^{-2}\\approx0{,}135$."
+				]
+			},
+			"hint": "Calcule $\\mathrm{e}^{-2}$ à la calculatrice."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

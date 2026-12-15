@@ -23,6 +23,18 @@ export interface InternalLinkReader {
 	classId?: string;
 	/** Jeton du cahier partagé, quand la lecture se fait par ce lien. */
 	shareToken?: string;
+	/** Où mène chaque fiche citée (`ResourceRouteContext.worksheetLinks`). */
+	worksheetLinks?: Readonly<Record<string, string | null>>;
+	/** Où mène chaque exercice Blocs cité (`ResourceRouteContext.blocklyLinks`). */
+	blocklyLinks?: Readonly<Record<string, string | null>>;
+	/** Où mène chaque contrôle cité (`ResourceRouteContext.assessmentLinks`). */
+	assessmentLinks?: Readonly<Record<string, string | null>>;
+	/** Où mène chaque exercice cité (`ResourceRouteContext.exerciseLinks`). */
+	exerciseLinks?: Readonly<Record<string, string | null>>;
+	/** Où mène chaque exercice Python cité (`ResourceRouteContext.pythonLinks`). */
+	pythonLinks?: Readonly<Record<string, string | null>>;
+	/** Où mène chaque construction citée (`ResourceRouteContext.constructionLinks`). */
+	constructionLinks?: Readonly<Record<string, string | null>>;
 }
 
 const INTERNAL_LINK_KEY = Symbol('markdown-internal-links');

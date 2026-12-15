@@ -1,0 +1,275 @@
+{
+	"id": "2895379c-49a5-4c8c-92d3-a24e2886aef8",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > opérations",
+		"point": "TCOMP-204"
+	},
+	"title": "Méthode : quelle démarche pour la limite d'une suite (complémentaires) ?",
+	"description": "Choisir la démarche sans calculer : opérations, gendarmes, limite de qⁿ, formule de la somme, forme indéterminée",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tout entier $n\\geqslant 1$, $u_n=2+\\dfrac{3}{n}$. Sans faire de calcul : quelle démarche est la plus adaptée pour étudier sa limite ?\n\n```choix\n- les opérations sur les limites, directement\n- un encadrement et le théorème des gendarmes\n- la limite de $q^n$ (suite géométrique)\n- forme indéterminée : on conjecture la limite avec des valeurs\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$\\dfrac{3}{n}$ tend vers $0$ : la somme tend vers $2$, par les opérations."]
+			},
+			"hint": "Regarde la forme de l'écriture : des termes dont on connaît la limite ? un terme qui oscille ? une puissance ? une somme de puissances ?"
+		},
+		{
+			"statement": "Pour tout entier $n\\geqslant 1$, $u_n=5+\\dfrac{(-1)^n}{n}$. Sans faire de calcul : quelle démarche est la plus adaptée pour étudier sa limite ?\n\n```choix\n- un encadrement et le théorème des gendarmes\n- les opérations sur les limites, directement\n- la limite de $q^n$ (suite géométrique)\n- forme indéterminée : on conjecture la limite avec des valeurs\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(-1)^n$ oscille, mais $5-\\dfrac{1}{n}\\leqslant u_n\\leqslant 5+\\dfrac{1}{n}$ : les deux bornes tendent vers $5$, et les gendarmes concluent."
+				]
+			},
+			"hint": "Regarde la forme de l'écriture : des termes dont on connaît la limite ? un terme qui oscille ? une puissance ? une somme de puissances ?"
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, $u_n=4\\times0{,}7^n+1$. Sans faire de calcul : quelle démarche est la plus adaptée pour étudier sa limite ?\n\n```choix\n- la limite de $q^n$ (suite géométrique)\n- la formule de la somme $1+q+\\cdots+q^n$, puis la limite de $q^{n+1}$\n- un encadrement et le théorème des gendarmes\n- forme indéterminée : on conjecture la limite avec des valeurs\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$0\\leqslant 0{,}7<1$, donc $0{,}7^n$ tend vers $0$, et $u_n$ vers $1$."]
+			},
+			"hint": "Regarde la forme de l'écriture : des termes dont on connaît la limite ? un terme qui oscille ? une puissance ? une somme de puissances ?"
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, $S_n=1+0{,}5+0{,}5^2+\\cdots+0{,}5^n$. Sans faire de calcul : quelle démarche est la plus adaptée pour étudier sa limite ?\n\n```choix\n- la formule de la somme $1+q+\\cdots+q^n$, puis la limite de $q^{n+1}$\n- la limite de $q^n$ (suite géométrique)\n- les opérations sur les limites, directement\n- forme indéterminée : on conjecture la limite avec des valeurs\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S_n=\\dfrac{1-0{,}5^{n+1}}{1-0{,}5}$ et $0{,}5^{n+1}$ tend vers $0$ : $S_n$ tend vers $2$."
+				]
+			},
+			"hint": "Regarde la forme de l'écriture : des termes dont on connaît la limite ? un terme qui oscille ? une puissance ? une somme de puissances ?"
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, $u_n=n-\\sqrt{n}$. Sans faire de calcul : quelle démarche est la plus adaptée pour étudier sa limite ?\n\n```choix\n- forme indéterminée : on conjecture la limite avec des valeurs\n- les opérations sur les limites, directement\n- un encadrement et le théorème des gendarmes\n- la limite de $q^n$ (suite géométrique)\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n$ et $\\sqrt{n}$ tendent tous les deux vers $+\\infty$ : « $+\\infty-\\infty$ » est une forme indéterminée, les opérations ne concluent pas.",
+					"Des valeurs ($u_{100}=90$, $u_{10\\,000}=9\\,900$) font conjecturer $+\\infty$."
+				]
+			},
+			"hint": "Regarde la forme de l'écriture : des termes dont on connaît la limite ? un terme qui oscille ? une puissance ? une somme de puissances ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "opérations",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : gendarmes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : qⁿ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : indéterminée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "gendarmes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : qⁿ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : indéterminée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "qⁿ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : gendarmes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : indéterminée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "somme",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : qⁿ",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : indéterminée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "indéterminée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : gendarmes",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : qⁿ",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

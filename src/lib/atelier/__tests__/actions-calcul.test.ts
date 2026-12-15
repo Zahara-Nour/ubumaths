@@ -9,7 +9,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runAction, type CalcSession } from '../calcul';
+import { runAction } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { actionsFor } from '../actions';
 
 function withFunction(definition = 'x^2-3x+1'): CalcSession {
@@ -217,7 +218,7 @@ describe('fonction à paramètre : les boutons alignés sur les commandes', () =
 	});
 
 	it('`.dériver f` crée f′ sans note d’attente', async () => {
-		const { runInput } = await import('../calcul');
+		const { runInput } = await import('#lib/conduite/line.ts');
 		const s = withParameter();
 
 		const result = runInput(s, '.dériver f');

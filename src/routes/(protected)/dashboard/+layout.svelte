@@ -64,6 +64,7 @@
 	import BugReportFAB from '#lib/components/bug-reports/BugReportFAB.svelte';
 	import BugReportDialog from '#lib/components/bug-reports/BugReportDialog.svelte';
 	import FreezeReportPrompt from '#lib/components/bug-reports/FreezeReportPrompt.svelte';
+	import AchievementNotifications from '#lib/components/achievements/AchievementNotifications.svelte';
 	import {
 		setFreezePromptCallback,
 		setAutoReportCallback,
@@ -71,6 +72,7 @@
 	} from '#lib/utils/freezeDetection.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { bugReportsConfigStore } from '#lib/stores/bugReportsConfig.svelte.ts';
+	import { barreAuBord } from '#lib/utils/barre-de-defilement-au-bord.ts';
 
 	import type { Snippet } from 'svelte';
 
@@ -490,6 +492,7 @@
 			id="contenu-principal"
 			tabindex="-1"
 			class="dashboard-content min-h-0 flex-1 overflow-y-auto bg-background focus:outline-none"
+			{@attach barreAuBord}
 		>
 			<!-- Notification Banner (sticky at top) -->
 			{#if !isFullWidthRoute}
@@ -534,6 +537,11 @@
 		showSettings
 	/>
 </div>
+
+<!-- Succès débloqués en direct (élèves) : toast « Succès débloqué » (écart M61) -->
+{#if data.profile.role === 'student' && data.supabase && data.user}
+	<AchievementNotifications supabase={data.supabase} userId={data.user.id} />
+{/if}
 
 <!-- Bug Report FAB (visible on all dashboard pages, if enabled) -->
 {#if bugReportsConfigStore.fabEnabled}

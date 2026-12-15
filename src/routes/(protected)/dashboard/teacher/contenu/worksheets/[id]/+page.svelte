@@ -3,6 +3,8 @@
 	import { refreshAll } from '$app/navigation';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import { page } from '$app/state';
+	import { templatePreviewReturn } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import * as Tabs from '#lib/components/ui/tabs/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
@@ -13,6 +15,7 @@
 	import PdfPreview from '#lib/components/worksheets/PdfPreview.svelte';
 	import CorrectionManager from '#lib/components/worksheets/CorrectionManager.svelte';
 	import WorksheetAssignmentForm from '#lib/components/worksheets/WorksheetAssignmentForm.svelte';
+	import AddWorksheetToJournalDialog from '#lib/components/journal/AddWorksheetToJournalDialog.svelte';
 	import MetadataCards from '#lib/components/worksheets/MetadataCards.svelte';
 	import ErrorReportsPanel from '#lib/components/worksheets/teacher/ErrorReportsPanel.svelte';
 	import {
@@ -55,8 +58,27 @@
 	import type { CopyRecipient } from '#lib/worksheets/student-copies.ts';
 	import UntranslatedExercisesNotice from '#lib/components/worksheets/UntranslatedExercisesNotice.svelte';
 	import WorksheetCitationsNotice from '#lib/components/worksheets/WorksheetCitationsNotice.svelte';
+	import WorksheetVersionsBar from '#lib/components/worksheets/WorksheetVersionsBar.svelte';
+	import WorksheetTracksCard from '#lib/components/worksheets/WorksheetTracksCard.svelte';
+	import MySelect from '#lib/components/MySelect.svelte';
+	import {
+		hasNamedTracks,
+		linesOfTrack,
+		sectionsOfTrack,
+		trackDisplayName
+	} from '#lib/worksheets/worksheet-tracks.ts';
+	import { worksheetApiUrl } from '#lib/worksheets/worksheet-version-url.ts';
+	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
+	import {
+		assignmentVersionBadge,
+		switchVersionMessage
+	} from '#lib/worksheets/assignment-version.ts';
+	import { assignmentBadgeLabel, assignmentTrackName } from '#lib/worksheets/assignment-track.ts';
 
 	let { data }: { data: PageData } = $props();
+
+	/** Ouverte depuis l'aperçu d'un modèle de chapitre : retour à l'aperçu */
+	const previewReturn = $derived(templatePreviewReturn(page.url.searchParams));
 
 	// Loading states
 	let publishing = $state(false);
@@ -79,6 +101,14 @@
 
 	// Assignment state
 	let assignments = $state<AssignmentWithExtras[]>([]);
+	// « Passer à la vN » (ADR 0050, A7) : l'affectation et la version visée, en attente de confirmation
+	let versionSwitch = $state<{
+		assignmentId: string;
+		versionId: string;
+		number: number;
+		students: number | null;
+	} | null>(null);
+	let versionSwitchOpen = $state(false);
 	let assignmentsLoading = $state(false);
 	let showAssignmentForm = $state(false);
 	let editingAssignment = $state<AssignmentWithExtras | null>(null);
@@ -118,6 +148,29 @@
 	// Derived values
 	let worksheet = $derived(worksheetData);
 	let isDraft = $derived(worksheet.status === 'draft');
+	// Le contenu de la version affichée (sections, exercices) se modifie dans un brouillon, ou
+	// quand la version est en préparation, même fiche publiée (ADR 0050, Q1)
+	let contentEditable = $derived(isDraft || worksheet.edited_version?.status === 'preparing');
+
+	// Déclinaisons (ADR 0050, 2b-2) : le PDF se fait par déclinaison (B6), la Principale d'abord
+	let namedTracks = $derived(hasNamedTracks(data.tracks));
+	let pdfTrackChoice = $state<string | null>(null);
+	let pdfTrackId = $derived(
+		data.tracks?.tracks.some((track) => track.id === pdfTrackChoice)
+			? pdfTrackChoice
+			: (data.tracks?.tracks.find((track) => track.is_main)?.id ?? null)
+	);
+	let pdfWorksheet = $derived.by(() => {
+		if (!namedTracks || !data.tracks || !pdfTrackId) return worksheet;
+		const labels = data.tracks.labels[pdfTrackId] ?? {};
+		const lines = worksheet.exercises ?? [];
+		return {
+			...worksheet,
+			// Mélangée : sans numéro posé, la copie se numérote en continu (Q18)
+			exercises: linesOfTrack(lines, labels, worksheet.config?.shuffle_exercises === true),
+			sections: sectionsOfTrack(worksheet.sections ?? [], lines, labels)
+		};
+	});
 	// Réponses sur le sujet (ADR 0030) : le réglage des cadres s'affiche sous chaque exercice
 	let answersOnSheet = $derived(worksheetHeader(worksheet.type, worksheet.config).answersOnSheet);
 
@@ -211,14 +264,17 @@
 			let addedCount = 0;
 			for (let i = 0; i < exercises.length; i++) {
 				const exercise = exercises[i];
-				const response = await fetch(`/api/worksheets/${worksheet.id}/exercises`, {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({
-						exercise_id: exercise.id,
-						position: currentMaxPosition + i + 1
-					})
-				});
+				const response = await fetch(
+					worksheetApiUrl(`/api/worksheets/${worksheet.id}/exercises`, data.editedVersionId),
+					{
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify({
+							exercise_id: exercise.id,
+							position: currentMaxPosition + i + 1
+						})
+					}
+				);
 
 				if (response.ok) {
 					addedCount++;
@@ -342,13 +398,55 @@
 		}
 	}
 
+	/** Élèves qui ont l'affectation, d'après l'état de la correction ; `null` : inconnu */
+	function assignmentStudentCount(assignment: AssignmentWithExtras): number | null {
+		const status = assignment.correctionStatus as { totalStudents?: number } | null | undefined;
+		return typeof status?.totalStudents === 'number' ? status.totalStudents : null;
+	}
+
+	function askVersionSwitch(
+		assignment: AssignmentWithExtras,
+		newer: { id: string; number: number },
+		event: MouseEvent
+	): void {
+		event.stopPropagation();
+		versionSwitch = {
+			assignmentId: assignment.id,
+			versionId: newer.id,
+			number: newer.number,
+			students: assignmentStudentCount(assignment)
+		};
+		versionSwitchOpen = true;
+	}
+
+	/** Passe l'affectation à la version choisie ; les réglages de correction suivent (Q14) */
+	async function confirmVersionSwitch(): Promise<void> {
+		if (!versionSwitch) return;
+		const { assignmentId, versionId, number } = versionSwitch;
+		const response = await fetch(`/api/worksheets/assignments/${assignmentId}`, {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ worksheet_version_id: versionId })
+		});
+		if (!response.ok) {
+			const body = await response.json().catch(() => ({ message: '' }));
+			toaster.error(body.message || 'Impossible de changer la version');
+			return;
+		}
+		toaster.success(`Affectation passée à la v${number}`);
+		versionSwitch = null;
+		// La liste et le nombre d'affectations de chaque version (menu de l'éditeur)
+		await Promise.all([loadAssignments(), refreshAll()]);
+	}
+
 	/**
 	 * Handle assignment form success (create or edit)
 	 */
 	async function handleAssignmentFormSuccess(): Promise<void> {
 		showAssignmentForm = false;
 		editingAssignment = null;
-		await loadAssignments();
+		// La liste, et les affectations de chaque version (bandeau de l'éditeur, ADR 0050)
+		await Promise.all([loadAssignments(), refreshAll()]);
 	}
 
 	/**
@@ -386,11 +484,15 @@
 		const body = classifications
 			? { ...fields, notions: classifications.map((n) => n.node_id) }
 			: fields;
-		const response = await fetch(`/api/worksheets/${worksheet.id}`, {
-			method: 'PUT',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify(body)
-		});
+		// Le total fixé à la main va sur la version affichée (ADR 0050, Q6)
+		const response = await fetch(
+			worksheetApiUrl(`/api/worksheets/${worksheet.id}`, data.editedVersionId),
+			{
+				method: 'PUT',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(body)
+			}
+		);
 
 		if (!response.ok) {
 			const errorData = await response.json().catch(() => ({ message: 'Erreur serveur' }));
@@ -425,7 +527,10 @@
 
 <div class="container mx-auto max-w-5xl py-6">
 	<!-- Header -->
-	<BackLink href="/dashboard/teacher/contenu/worksheets" label="Retour aux fiches" />
+	<BackLink
+		href={previewReturn?.href ?? '/dashboard/teacher/contenu/worksheets'}
+		label={previewReturn?.label ?? 'Retour aux fiches'}
+	/>
 	<div class="mb-6 flex items-start justify-between">
 		<div class="flex items-start gap-4">
 			<div>
@@ -448,7 +553,11 @@
 		</div>
 
 		<!-- Actions -->
-		<div class="flex gap-1">
+		<div class="flex items-center gap-1">
+			<!-- Travail à faire de la classe (ADR 0053, Q5) ; pas un sujet d'évaluation -->
+			{#if worksheet.status === 'published' && worksheet.type !== 'assessment' && worksheet.type !== 'exam'}
+				<AddWorksheetToJournalDialog worksheetId={worksheet.id} />
+			{/if}
 			{#if worksheet.status === 'draft'}
 				<Button
 					variant="default"
@@ -512,6 +621,24 @@
 		</div>
 	</div>
 
+	<!-- Versions de la fiche (ADR 0050) -->
+	<WorksheetVersionsBar
+		worksheetId={worksheet.id}
+		worksheetStatus={worksheet.status}
+		versions={data.worksheetVersions}
+		editedVersionId={data.editedVersionId}
+	/>
+
+	<!-- Déclinaisons de la fiche (ADR 0050, Q24) -->
+	{#if data.tracks}
+		<WorksheetTracksCard
+			worksheetId={worksheet.id}
+			view={data.tracks}
+			disabled={worksheet.status === 'archived'}
+			onchanged={refreshAll}
+		/>
+	{/if}
+
 	<!-- Content -->
 	<div class="space-y-6">
 		<!-- Metadata with inline editing -->
@@ -571,9 +698,10 @@
 
 					<ExerciseList
 						worksheetId={worksheet.id}
+						worksheetVersionId={data.editedVersionId}
 						exercises={worksheet.exercises ?? []}
 						sections={worksheet.sections ?? []}
-						readonly={!isDraft}
+						readonly={!contentEditable}
 						onExercisesChange={handleExercisesChange}
 						onSectionsChange={handleSectionsChange}
 						onEditExercise={handleEditExercise}
@@ -583,9 +711,11 @@
 						versionChoices={data.versionChoices}
 						versionsLocked={worksheet.status === 'archived'}
 						onVersionChange={refreshAll}
+						tracks={data.tracks}
+						onTracksChange={refreshAll}
 					>
 						{#snippet actions()}
-							{#if isDraft}
+							{#if contentEditable}
 								{#if addingExercises}
 									<Button variant="outline" disabled>
 										<Loader2 class="mr-2 h-4 w-4 animate-spin" />
@@ -620,6 +750,10 @@
 						worksheetTitle={worksheet.title}
 						{classes}
 						assignment={editingAssignment ?? undefined}
+						versions={data.worksheetVersions}
+						tracks={data.tracks?.tracks ?? []}
+						otherAssignments={assignments.filter((a) => a.id !== editingAssignment?.id)}
+						studentCount={editingAssignment ? assignmentStudentCount(editingAssignment) : null}
 						onSuccess={handleAssignmentFormSuccess}
 						onCancel={() => {
 							showAssignmentForm = false;
@@ -736,6 +870,15 @@
 								{#each assignments as assignment (assignment.id)}
 									{@const assignmentClasses = assignment.classes || []}
 									{@const assignedStudents = assignment.assigned_students || []}
+									{@const versionBadge = assignmentVersionBadge(
+										data.worksheetVersions,
+										assignment.worksheet_version_id
+									)}
+									<!-- « v2 · Soutien » ; rien de plus pour la Principale (ADR 0050, Q32) -->
+									{@const badgeLabel = assignmentBadgeLabel(
+										versionBadge?.number ?? null,
+										assignmentTrackName(data.tracks?.tracks ?? [], assignment.worksheet_track_id)
+									)}
 									<Card.Root
 										class="cursor-pointer transition-colors hover:bg-muted/50"
 										onclick={() => (selectedAssignment = assignment)}
@@ -752,7 +895,27 @@
 														>
 															{ASSIGNMENT_STATUS_LABELS[assignment.status] || assignment.status}
 														</Badge>
+														{#if badgeLabel}
+															<Badge variant="outline">{badgeLabel}</Badge>
+														{/if}
 													</div>
+
+													<!-- Version plus récente prête (ADR 0050, A7) -->
+													{#if versionBadge?.newer}
+														{@const newer = versionBadge.newer}
+														<div class="flex flex-wrap items-center gap-2">
+															<span class="text-sm text-muted-foreground">
+																Une version plus récente existe (v{newer.number})
+															</span>
+															<Button
+																variant="outline"
+																size="sm"
+																onclick={(e) => askVersionSwitch(assignment, newer, e)}
+															>
+																Passer à la v{newer.number}
+															</Button>
+														</div>
+													{/if}
 
 													<!-- Classes list -->
 													<div class="flex flex-wrap items-center gap-1.5">
@@ -885,17 +1048,43 @@
 			<!-- PDF Tab -->
 			<Tabs.Content value="pdf" class="space-y-6">
 				<!-- L'avertissement des exercices non traduits est dans l'aperçu : il suit la langue d'impression -->
-				<PdfPreview {worksheet} students={batchStudents} />
+				{#if namedTracks && data.tracks}
+					<div class="flex flex-wrap items-center gap-2">
+						<span class="text-sm font-medium">Déclinaison à imprimer</span>
+						<MySelect
+							value={pdfTrackId ?? undefined}
+							items={data.tracks.tracks.map((track) => ({
+								value: track.id,
+								label: trackDisplayName(track)
+							}))}
+							onValueChange={(value: string) => (pdfTrackChoice = value)}
+							triggerAriaLabel="Déclinaison à imprimer"
+						/>
+					</div>
+				{/if}
+				<PdfPreview worksheet={pdfWorksheet} students={batchStudents} />
 			</Tabs.Content>
 		</Tabs.Root>
 	</div>
 </div>
+
+<!-- Confirmation du changement de version d'une affectation (ADR 0050, A7, D2) -->
+<ConfirmDialog
+	bind:open={versionSwitchOpen}
+	title={versionSwitch ? `Passer à la v${versionSwitch.number} ?` : 'Changer de version ?'}
+	description={switchVersionMessage(versionSwitch?.students ?? null)}
+	confirmLabel={versionSwitch ? `Passer à la v${versionSwitch.number}` : 'Confirmer'}
+	variant="default"
+	onConfirm={() => void confirmVersionSwitch()}
+	onCancel={() => (versionSwitch = null)}
+/>
 
 <!-- Exercise configuration modal -->
 <ExerciseConfigModal
 	bind:open={configModalOpen}
 	exercise={selectedExercise}
 	worksheetId={worksheet.id}
+	worksheetVersionId={data.editedVersionId}
 	sections={worksheet.sections ?? []}
 	language={worksheetLocale(worksheet.config)}
 	onSave={handleExerciseSave}

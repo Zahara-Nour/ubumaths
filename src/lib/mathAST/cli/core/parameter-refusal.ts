@@ -17,7 +17,7 @@ import { solve as solveRelation } from '../../solve';
 import { getPolynomialDegree } from '../../analysis/expression-classify';
 import { differentiateN } from '../../differentiation/differentiate';
 import { mapNode } from '../../transforms';
-import { simplify } from '../../simplify/simplify';
+import { canonicalForm } from '../../normal/canonical-form';
 import { indexVariables } from '../../eval/index-variables';
 
 // =============================================================================
@@ -92,6 +92,7 @@ function citedParameters(ast: MathNode, parameters: readonly string[]): string[]
  *   paramètre au dénominateur de la réponse (`1/x = a` → 1/a) — sauf si le
  *   moteur a écrit la condition (`u_0 \cdot 0{,}5^n = 1` : « si u₀ > 0 »).
  * ⚠️ `x^2 = a` reste : pas de division, et la réponse dit « si a ⩾ 0 ».
+ * - degré 0 (`x − x = a`, `0x = a`) : ∅ ou tout réel selon a, refus (V142).
  *
  * Descendu de l'Atelier (`calcul.ts`) dans le registre le 2026-11-09
  * (registre-reference, PR 2c) : `pnpm math` et la calculatrice refusent aussi.
@@ -111,10 +112,19 @@ export function parameterSolveRefusal(
 	const rational = ast.relation === '=' ? forbiddenSolutions(ast, unknown, parameters, cited) : [];
 	if (rational.length > 0) return dependsOnMessage(rational);
 	const difference: MathNode = { type: 'subtraction', left: ast.left, right: ast.right };
-	const degree = getPolynomialDegree(difference, unknown);
-	if (degree === 0) return null;
+	// Le degré VRAI, lu après simplification : `x − x = a` s'écrit au degré 1,
+	// mais son coefficient dominant 1 − 1 est nul (V142).
+	const simplified = canonicalOrSelf(difference);
+	const degree = getPolynomialDegree(simplified, unknown);
+	// Degré 0 : l'inconnue s'en va (`x − x = a`, `0x = a`). La réponse dépend du
+	// paramètre — ∅ si a ≠ 0, tout réel si a = 0 (V142) ; `x − 1 = x − 1 + a − a`
+	// reste résolue (aucun paramètre après simplification).
+	if (degree === 0) {
+		const remaining = cited(simplified);
+		return remaining.length > 0 ? dependsOnMessage(remaining) : null;
+	}
 	if (degree !== null) {
-		const leading = leadingParameters(difference, degree, unknown, cited);
+		const leading = leadingParameters(simplified, degree, unknown, cited);
 		if (leading.length > 0) return dependsOnMessage(leading);
 	}
 	const conditioned = latex?.includes('\\text{si') ?? false;
@@ -189,11 +199,20 @@ function forbiddenSolutions(
 	const found = new Set<string>();
 	for (const solution of solutions) {
 		for (const denominator of denominators) {
-			const at = simplify(substitute(denominator, { [unknown]: solution.value })).result;
+			const at = canonicalOrSelf(substitute(denominator, { [unknown]: solution.value }));
 			for (const p of cited(at)) found.add(p);
 		}
 	}
 	return parameters.filter((p) => found.has(p));
+}
+
+/** La forme canonique d'une expression ; l'expression elle-même si `normalize` lève. */
+function canonicalOrSelf(node: MathNode): MathNode {
+	try {
+		return canonicalForm(node);
+	} catch {
+		return node;
+	}
 }
 
 /** Les paramètres du coefficient dominant d'un polynôme en `unknown`. */
@@ -204,7 +223,7 @@ function leadingParameters(
 	cited: (node: MathNode) => string[]
 ): string[] {
 	try {
-		const leading = simplify(differentiateN(polynomial, degree, { variable: unknown })).result;
+		const leading = canonicalForm(differentiateN(polynomial, degree, { variable: unknown }));
 		return cited(leading);
 	} catch {
 		return [];

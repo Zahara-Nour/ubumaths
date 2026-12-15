@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import RestrictedRichText from '#lib/components/rich-text/RestrictedRichText.svelte';
-	import { messageRoleLabel, replyRecipientId } from '#lib/utils/message-reply.ts';
+	import { messageRoleLabel, replyRecipientId, replySubject } from '#lib/utils/message-reply.ts';
 	import { page } from '$app/state';
 	import { privateMessages } from '#lib/stores/privateMessages.svelte.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -114,7 +114,7 @@
 		// Pass message context for reply
 		const params = new URLSearchParams({
 			replyTo: message.message_id,
-			subject: message.subject.startsWith('Re: ') ? message.subject : `Re: ${message.subject}`,
+			subject: replySubject(message.subject),
 			recipientId: replyTo
 		});
 		goto(`/messages/compose?${params.toString()}`);
@@ -127,10 +127,9 @@
 		goto(`/messages/thread/${rootId}`).then(() => {});
 	}
 
-	// Check if message is part of a thread
-	const isPartOfThread = $derived(
-		message && (message.thread_root_id !== null || message.parent_message_id !== null)
-	);
+	// Un message racine porte son propre thread_root_id : seule la base sait si
+	// le fil compte au moins deux messages que l'on voit (L130)
+	const isPartOfThread = $derived(message?.in_conversation === true);
 </script>
 
 <div class="flex h-full flex-col">

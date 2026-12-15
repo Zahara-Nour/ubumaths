@@ -30,7 +30,8 @@ import {
 import type { ExerciseBackup } from '../../src/lib/server/validation/backup';
 import {
 	cleanupAllTestData,
-	createServiceRoleClient
+	createServiceRoleClient,
+	newTestLine
 } from '../helpers/database/trigger-test-helpers';
 import { TestData } from '../helpers/database/test-data-factory';
 import { getPostgresClient } from '../helpers/database/postgres-client';
@@ -116,6 +117,7 @@ beforeAll(async () => {
 		.select('id')
 		.single();
 	await service.from('worksheet_exercises').insert({
+		...(await newTestLine((ws as { id: string }).id)),
 		worksheet_id: (ws as { id: string }).id,
 		exercise_id: pointedId,
 		exercise_version_id: pointedV1,

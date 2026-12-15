@@ -4,7 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import {
 	assignEvaluationSchema,
-	classIdsFieldSchema,
+	assignTargetsFieldSchema,
 	createEvaluationFormSchema,
 	createSeriesSchema,
 	evaluationSettingsSchema,
@@ -250,10 +250,21 @@ describe('assignations', () => {
 		expect(assignEvaluationSchema.safeParse({ class_ids: [CLASS_ID] }).success).toBe(true);
 	});
 
-	it('classIdsFieldSchema relit la liste sérialisée', () => {
-		expect(classIdsFieldSchema.safeParse(JSON.stringify([CLASS_ID])).success).toBe(true);
-		expect(classIdsFieldSchema.safeParse('[]').success).toBe(false);
-		expect(classIdsFieldSchema.safeParse('pas du json').success).toBe(false);
+	it('assignTargetsFieldSchema relit classes et élèves sérialisés (D23)', () => {
+		const read = (class_ids: string | null, student_ids: string | null) =>
+			assignTargetsFieldSchema.safeParse({ class_ids, student_ids });
+		expect(read(JSON.stringify([CLASS_ID]), null).data).toEqual({
+			class_ids: [CLASS_ID],
+			student_ids: []
+		});
+		expect(read(null, JSON.stringify([CLASS_ID])).data).toEqual({
+			class_ids: [],
+			student_ids: [CLASS_ID]
+		});
+		expect(read('[]', '[]').success).toBe(false);
+		expect(read(null, null).success).toBe(false);
+		expect(read('pas du json', null).success).toBe(false);
+		expect(read(null, JSON.stringify(['pas-un-uuid'])).success).toBe(false);
 	});
 });
 

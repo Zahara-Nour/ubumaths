@@ -6,7 +6,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, valueAnswerOf, type CalcResult, type CalcSession } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { valueAnswerOf, type CalcSession } from '../calcul';
 import { expressionOf } from '../engine';
 
 // =============================================================================
@@ -227,7 +228,7 @@ describe('revue : la carte suit le mode décimal de la console', () => {
 		const s = plane();
 		runInput(s, 'M = AC/3');
 		runInput(s, '.décimal');
-		s.atelier.setCalcMode('decimal');
+		s.atelier.memory.setCalcMode('decimal');
 		const console = answer(runInput(s, 'M'));
 		expect(console).toBe('≈ 1,6667');
 		expect(valueAnswerOf(s.atelier, 'M')?.text).toBe(console);

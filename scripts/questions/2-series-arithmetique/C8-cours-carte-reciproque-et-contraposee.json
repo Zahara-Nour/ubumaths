@@ -1,0 +1,34 @@
+{
+	"id": "9aec6ec0-0044-4a5c-b722-a566c82d1bbf",
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence",
+		"point": "2-214"
+	},
+	"title": "Cours : réciproque et contraposée d'une implication",
+	"description": "Carte de cours : réciproque, contraposée, implication et contraposée ensemble, réciproque parfois fausse",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est la réciproque de « si P, alors Q » ? Sa contraposée ? Sont-elles vraies quand l'implication l'est ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Implication : « **si** P, **alors** Q ».",
+					"**Réciproque** : « si Q, alors P ». **Contraposée** : « si non Q, alors non P ».",
+					"Une implication et sa **contraposée** sont vraies ensemble ou fausses ensemble.",
+					"La **réciproque** d'une implication vraie peut être fausse : « si $n$ est un multiple de $4$, alors $n$ est pair » est vraie, mais $6$ est pair sans être un multiple de $4$."
+				]
+			},
+			"hint": "L'une échange P et Q, l'autre les échange et les nie."
+		}
+	],
+	"testSpecs": []
+}

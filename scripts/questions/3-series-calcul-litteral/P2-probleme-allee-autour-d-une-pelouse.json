@@ -1,0 +1,247 @@
+{
+	"id": "b3df9a4b-9cd5-4744-b830-a3553e97ad79",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-058"
+	},
+	"title": "Problème : l'aire d'une allée autour d'une pelouse",
+	"description": "Aire d'une allée autour d'une pelouse (extérieure ou intérieure), développée puis factorisée (erreurs : carré d'une somme, largeur comptée une fois, coins)",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une pelouse carrée a des côtés de $x$ m. Elle est entourée d'une allée de ${{w}}$ m de large. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Pelouse carrée de côté x au centre, entourée d'une allée de largeur constante.\n---\nP0 = point(2, 0.3, visible=faux)\nP1 = point(8, 0.3, visible=faux)\nP2 = point(8, 6.3, visible=faux)\nP3 = point(2, 6.3, visible=faux)\nQ0 = point(3.2, 1.5, visible=faux)\nQ1 = point(6.8, 1.5, visible=faux)\nQ2 = point(6.8, 5.1, visible=faux)\nQ3 = point(3.2, 5.1, visible=faux)\npolygone(P0, P1, P2, P3, couleur=\"noir\", remplissage=\"gris\", opacite_fond=0.25)\npolygone(Q0, Q1, Q2, Q3, couleur=\"noir\", remplissage=\"vert\", opacite_fond=0.35)\ntexte(5, 3.3, \"pelouse\")\ntexte(5, 1.85, \"x\")\ntexte(5, 5.7, \"allée\")\n```\n\nExprime l'aire de l'allée en fonction de $x$, sous forme développée et réduite.\n\n$?~\\unit{m^2}$\n\nÉcris ensuite cette aire sous forme factorisée, en factorisant le plus possible.\n\n$?~\\unit{m^2}$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*w}}x+{{eval:4*w^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*w^2}}",
+							"message": "Le carré d'une somme n'est pas la somme des carrés : il manque le double produit.",
+							"label": "Carré d'une somme pris pour la somme des carrés"
+						},
+						{
+							"answer": "{{eval:2*w}}x+{{eval:w^2}}",
+							"message": "L'allée est des deux côtés de la pelouse : le côté du grand carré est $x+{{eval:2*w}}$, pas $x+{{w}}$.",
+							"label": "Largeur comptée une fois"
+						},
+						{
+							"answer": "{{eval:4*w}}x",
+							"message": "Tu as oublié les quatre coins de l'allée, des carrés de côté ${{w}}$ m.",
+							"label": "Coins oubliés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:4*w}}(x+{{w}})",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*w}}(x+{{eval:4*w^2}})",
+							"message": "Tu n'as pas divisé le second terme par ${{eval:4*w}}$ : développe ta réponse pour vérifier.",
+							"label": "Second terme non divisé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le grand carré a des côtés de $x+{{eval:2*w}}$ m : l'aire de l'allée est $(x+{{eval:2*w}})^2-x^2=x^2+{{eval:4*w}}x+{{eval:4*w^2}}-x^2=\\textcolor{{{color:primary.0}}}{{{eval:4*w}}x+{{eval:4*w^2}}}$ m².",
+					"Facteur commun ${{eval:4*w}}$ : ${{eval:4*w}}x+{{eval:4*w^2}}=\\textcolor{{{color:primary.0}}}{{{eval:4*w}}(x+{{w}})}$ m².",
+					"On peut aussi factoriser $a^2-b^2$ : $(x+{{eval:2*w}}-x)(x+{{eval:2*w}}+x)={{eval:2*w}}(2x+{{eval:2*w}})={{eval:4*w}}(x+{{w}})$."
+				]
+			},
+			"hint": "Aire de l'allée = aire du grand carré − aire de la pelouse. Quel est le côté du grand carré ?"
+		},
+		{
+			"statement": "Un terrain carré a des côtés de $x$ m, avec $x>{{eval:2*w}}$. Une allée de ${{w}}$ m de large longe ses quatre bords, à l'intérieur ; le reste est une pelouse. La figure n'est pas à l'échelle.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.6\ndescription: Terrain carré de côté x ; une allée de largeur constante longe ses bords, à l'intérieur ; pelouse carrée au centre.\n---\nP0 = point(2, 0.3, visible=faux)\nP1 = point(8, 0.3, visible=faux)\nP2 = point(8, 6.3, visible=faux)\nP3 = point(2, 6.3, visible=faux)\nQ0 = point(3.2, 1.5, visible=faux)\nQ1 = point(6.8, 1.5, visible=faux)\nQ2 = point(6.8, 5.1, visible=faux)\nQ3 = point(3.2, 5.1, visible=faux)\npolygone(P0, P1, P2, P3, couleur=\"noir\", remplissage=\"gris\", opacite_fond=0.25)\npolygone(Q0, Q1, Q2, Q3, couleur=\"noir\", remplissage=\"vert\", opacite_fond=0.35)\ntexte(5, 3.3, \"pelouse\")\ntexte(5, 0.05, \"x\")\ntexte(5, 5.7, \"allée\")\n```\n\nExprime l'aire de l'allée en fonction de $x$, sous forme développée et réduite.\n\n$?~\\unit{m^2}$\n\nÉcris ensuite cette aire sous forme factorisée, en factorisant le plus possible.\n\n$?~\\unit{m^2}$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*w}}x-{{eval:4*w^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*w^2}}",
+							"message": "$(a-b)^2$ n'est pas $a^2-b^2$ : il manque le double produit.",
+							"label": "Carré d'une différence pris pour la différence des carrés"
+						},
+						{
+							"answer": "{{eval:2*w}}x-{{eval:w^2}}",
+							"message": "L'allée est des deux côtés de la pelouse : le côté de la pelouse est $x-{{eval:2*w}}$, pas $x-{{w}}$.",
+							"label": "Largeur comptée une fois"
+						},
+						{
+							"answer": "{{eval:4*w}}x",
+							"message": "Tu as compté deux fois les quatre coins de l'allée, des carrés de côté ${{w}}$ m.",
+							"label": "Coins comptés deux fois"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:4*w}}(x-{{w}})",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*w}}(x-{{eval:4*w^2}})",
+							"message": "Tu n'as pas divisé le second terme par ${{eval:4*w}}$ : développe ta réponse pour vérifier.",
+							"label": "Second terme non divisé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pelouse a des côtés de $x-{{eval:2*w}}$ m : l'aire de l'allée est $x^2-(x-{{eval:2*w}})^2=x^2-x^2+{{eval:4*w}}x-{{eval:4*w^2}}=\\textcolor{{{color:primary.0}}}{{{eval:4*w}}x-{{eval:4*w^2}}}$ m².",
+					"Facteur commun ${{eval:4*w}}$ : ${{eval:4*w}}x-{{eval:4*w^2}}=\\textcolor{{{color:primary.0}}}{{{eval:4*w}}(x-{{w}})}$ m²."
+				]
+			},
+			"hint": "Aire de l'allée = aire du terrain − aire de la pelouse. Quel est le côté de la pelouse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : w = 2",
+			"variationIndex": 0,
+			"variables": {
+				"w": "2"
+			},
+			"answers": ["8x+16", "8(x+2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : forme factorisée incomplète",
+			"variationIndex": 0,
+			"variables": {
+				"w": "2"
+			},
+			"answers": ["8x+16", "4(2x+4)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "Erreur : carré d'une somme",
+			"variationIndex": 0,
+			"variables": {
+				"w": "2"
+			},
+			"answers": ["16", "8(x+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une somme n'est pas la somme des carrés : il manque le double produit."
+			}
+		},
+		{
+			"description": "Erreur : largeur comptée une fois",
+			"variationIndex": 0,
+			"variables": {
+				"w": "2"
+			},
+			"answers": ["4x+4", "8(x+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'allée est des deux côtés de la pelouse : le côté du grand carré est $x + 4$, pas $x + 2$."
+			}
+		},
+		{
+			"description": "Erreur : coins oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"w": "2"
+			},
+			"answers": ["8x", "8(x+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les quatre coins de l'allée, des carrés de côté $2$ m."
+			}
+		},
+		{
+			"description": "Erreur : second terme non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"w": "2"
+			},
+			"answers": ["8x+16", "8(x+16)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé le second terme par $8$ : développe ta réponse pour vérifier."
+			}
+		},
+		{
+			"description": "v1 : w = 1",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1"
+			},
+			"answers": ["4x-4", "4(x-1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : carré d'une différence",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1"
+			},
+			"answers": ["4", "4(x-1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( a - b \\right)^2$ n'est pas $a^2 - b^2$ : il manque le double produit."
+			}
+		},
+		{
+			"description": "Erreur : largeur comptée une fois",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1"
+			},
+			"answers": ["2x-1", "4(x-1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'allée est des deux côtés de la pelouse : le côté de la pelouse est $x - 2$, pas $x - 1$."
+			}
+		},
+		{
+			"description": "Erreur : coins comptés deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1"
+			},
+			"answers": ["4x", "4(x-1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté deux fois les quatre coins de l'allée, des carrés de côté $1$ m."
+			}
+		},
+		{
+			"description": "Erreur : second terme non divisé",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1"
+			},
+			"answers": ["4x-4", "4(x-4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas divisé le second terme par $4$ : développe ta réponse pour vérifier."
+			}
+		}
+	]
+}

@@ -344,6 +344,14 @@ test.describe('retour après une longue absence', () => {
 		onlyDesktopChrome(testInfo);
 		test.setTimeout(150_000);
 		const today = await utcToday();
+		// Le décor du db:neuf du 2026-12-14 ne donne plus de Palotin à eleve15 (6e, pas encore choisi) :
+		// on lui en pose un, Pile comme avant (la table est photographiée et remise par `afterAll`)
+		await sql(
+			`insert into student_buddies (student_id, palotin_type, chosen_at)
+			 values ($1, 'pile', now())
+			 on conflict (student_id) do update set palotin_type = 'pile', chosen_at = now()`,
+			[E15.id]
+		);
 		await studentPage(page, E15);
 		// Retour noté aujourd'hui, mais aucun jour travaillé depuis (R2, 2026-11-12)
 		await sql(
@@ -378,6 +386,9 @@ test.describe('retour après une longue absence', () => {
 		onlyDesktopChrome(testInfo);
 		test.setTimeout(150_000);
 		const today = await utcToday();
+		// Les répliques attendues sont celles de Pile ; depuis le db:neuf du 2026-12-14 eleve10 a Giron :
+		// on lui pose Pile (la table est photographiée et remise par `afterAll`)
+		await sql(`update student_buddies set palotin_type = 'pile' where student_id = $1`, [E10.id]);
 		await studentPage(page, E10);
 		// Retour noté aujourd'hui ET jour travaillé aujourd'hui : à fêter
 		await sql(
@@ -501,7 +512,13 @@ test.describe('retour après une longue absence', () => {
 		expect(body.gaming.retour_a_feter).toBe(visit.welcome_back_on);
 		expect(body.gaming.retour_a_feter).not.toBeNull();
 		// #1493/#1494 : sections mathoux et palotin ; #1587 : `asleep` présent
-		expect(body.gaming.palotin?.palotin_type).toBe('cotice');
+		// Le Palotin d'eleve14 est lu en base (Cotice avant le db:neuf du 2026-12-14, Giron depuis) :
+		// l'export doit rendre celui de la base, quel qu'il soit
+		const [buddy] = await sql<{ palotin_type: string }>(
+			'select palotin_type from student_buddies where student_id = $1',
+			[E14.id]
+		);
+		expect(body.gaming.palotin?.palotin_type).toBe(buddy.palotin_type);
 		expect(body.gaming.mathoux.length).toBeGreaterThan(0);
 		expect(body.gaming.mathoux.every((m) => typeof m.asleep === 'boolean')).toBe(true);
 	});
@@ -680,13 +697,17 @@ test.describe('Mathoux : fin de séance', () => {
 			// Un Mathou s'endort quand ses points sont à réviser : l'activité du décor vieillit.
 			// Sauté seulement si la base le prouve (eleve12 n'a rien fait depuis un remplissage
 			// vieux de plus de 3 jours) ; sinon, moins de deux Mathoux éveillés reste rouge.
+			// Les essais posés par ce fichier (depuis `startedAt`, retirés à la fin) ne comptent
+			// pas : ils ne réveillent rien (nuit du 2026-12-07, rouge en suite, sauté seul).
 			const stale =
 				awake.length < 2 &&
 				(await decorHolds(
 					`select coalesce(max(sa.created_at), '-infinity') < now() - interval '3 days'
 					    and min(u.created_at) < now() - interval '3 days' as ok
-					   from auth.users u left join skill_attempts sa on sa.student_id = u.id
-					  where u.email = 'eleve12@local.test'`
+					   from auth.users u
+					   left join skill_attempts sa on sa.student_id = u.id and sa.created_at < $1::timestamptz
+					  where u.email = 'eleve12@local.test'`,
+					[startedAt]
 				));
 			test.skip(
 				stale,

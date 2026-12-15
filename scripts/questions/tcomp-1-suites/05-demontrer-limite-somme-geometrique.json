@@ -1,0 +1,251 @@
+{
+	"id": "bb6dedba-e565-489b-8e19-d1aad5cd504a",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TCOMP-215"
+	},
+	"title": "Démontrer la limite de 1 + q + … + qⁿ quand 0 ⩽ q < 1",
+	"description": "Démonstration à trous : Sₙ − qSₙ (case), Sₙ (case), pourquoi qⁿ⁺¹ → 0 (choix), limite (case) ; étapes à ranger",
+	"grades": ["T_COMP"],
+	"level": 5,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $q$ un réel tel que $0\\leqslant q<1$. Pour tout entier naturel $n$, on pose $S_n=1+q+q^2+\\cdots+q^n$. On démontre que $\\displaystyle\\lim_{n\\to+\\infty}S_n=\\dfrac{1}{1-q}$.\n\nOn a $qS_n=q+q^2+\\cdots+q^{n+1}$. Complète en simplifiant.\n\n$S_n-qS_n=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1-q^{n+1}",
+					"expectedErrors": [
+						{
+							"answer": "1-q^n",
+							"message": "Le dernier terme de $q S_n$ est $q\\times q^n=q^{n+1}$.",
+							"label": "Dernier terme q^n au lieu de q^(n+1)"
+						},
+						{
+							"answer": "q^{n+1}-1",
+							"message": "On calcule $S_n - q S_n$ : le $1$ de $S_n$ reste, le $q^{n + 1}$ de $q S_n$ est retranché.",
+							"label": "Signes échangés"
+						},
+						{
+							"answer": "1-q",
+							"message": "Les termes de $q$ à $q^n$ s'en vont, mais le dernier terme de $qS_n$ est $q^{n+1}$.",
+							"label": "Seul le premier terme gardé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans $S_n-qS_n$, les termes $q$, $q^2$, …, $q^n$ apparaissent dans les deux sommes et s'en vont.",
+					"Il reste le $1$ de $S_n$ et le $q^{n+1}$ de $qS_n$ : $S_n-qS_n=\\textcolor{{{color:primary.0}}}{1-q^{n+1}}$."
+				]
+			},
+			"hint": "Écris $S_n$ et $qS_n$ l'une sous l'autre : quels termes se retrouvent dans les deux ?"
+		},
+		{
+			"statement": "Soit $q$ un réel tel que $0\\leqslant q<1$. Pour tout entier naturel $n$, on pose $S_n=1+q+q^2+\\cdots+q^n$. On démontre que $\\displaystyle\\lim_{n\\to+\\infty}S_n=\\dfrac{1}{1-q}$.\n\nOn a $S_n-qS_n=1-q^{n+1}$, et $q\\neq1$. Complète.\n\n$S_n=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1-q^{n+1}}{1-q}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1-q^n}{1-q}",
+							"message": "Recopie le numérateur sans le changer : c'est $1-q^{n+1}$.",
+							"label": "Exposant n au lieu de n + 1"
+						},
+						{
+							"answer": "\\frac{1-q^{n+1}}{1+q}",
+							"message": "On factorise : $S_n - q S_n = S_n \\left( 1 - q \\right)$.",
+							"label": "Dénominateur 1 + q"
+						},
+						{
+							"answer": "(1-q^{n+1})(1-q)",
+							"message": "Pour isoler $S_n$ dans $S_n(1-q)=1-q^{n+1}$, on divise par $1-q$.",
+							"label": "Multiplication au lieu de division"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S_n-qS_n=S_n(1-q)$, donc $S_n(1-q)=1-q^{n+1}$.",
+					"Comme $q\\neq1$, $1-q\\neq0$ et $S_n=\\textcolor{{{color:primary.0}}}{\\dfrac{1-q^{n+1}}{1-q}}$."
+				]
+			},
+			"hint": "Factorise $S_n-qS_n$ par $S_n$."
+		},
+		{
+			"statement": "Soit $q$ un réel tel que $0\\leqslant q<1$. Pour tout entier naturel $n$, on pose $S_n=1+q+q^2+\\cdots+q^n$. On démontre que $\\displaystyle\\lim_{n\\to+\\infty}S_n=\\dfrac{1}{1-q}$.\n\nOn a $S_n=\\dfrac{1-q^{n+1}}{1-q}$. Pourquoi $\\displaystyle\\lim_{n\\to+\\infty}q^{n+1}=0$ ?\n\n```choix\n- Car $0\\leqslant q<1$ : c'est la limite d'une suite géométrique de raison positive plus petite que $1$.\n- Car $n+1$ tend vers $+\\infty$, et toute puissance d'exposant infini tend vers $0$.\n- Car $q^{n+1}<1$ pour tout entier naturel $n$.\n- Car la suite $(S_n)$ converge.\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $0\\leqslant q<1$, $\\displaystyle\\lim_{n\\to+\\infty}q^n=0$, donc aussi $\\displaystyle\\lim_{n\\to+\\infty}q^{n+1}=0$.",
+					"L'exposant seul ne suffit pas : $2^{n+1}$ tend vers $+\\infty$. Et que la suite $(S_n)$ converge est ce qu'on veut démontrer : on ne peut pas s'en servir.",
+					"La bonne réponse : $\\textcolor{{{color:primary.0}}}{0\\leqslant q<1}$, limite d'une suite géométrique."
+				]
+			},
+			"hint": "Que fait $2^{n+1}$ quand $n$ grandit ? Qu'est-ce qui change avec $q$ ?"
+		},
+		{
+			"statement": "Soit $q$ un réel tel que $0\\leqslant q<1$. Pour tout entier naturel $n$, on pose $S_n=1+q+q^2+\\cdots+q^n$. On démontre que $\\displaystyle\\lim_{n\\to+\\infty}S_n=\\dfrac{1}{1-q}$.\n\nOn a $S_n=\\dfrac{1-q^{n+1}}{1-q}$ et $\\displaystyle\\lim_{n\\to+\\infty}q^{n+1}=0$. Complète.\n\n$\\displaystyle\\lim_{n\\to+\\infty}S_n=?$",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{1}{1-q}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1-q^{n+1}}{1-q}",
+							"message": "Une limite ne dépend plus de $n$ : remplace $q^{n+1}$ par sa limite.",
+							"label": "n encore présent"
+						},
+						{
+							"answer": "0",
+							"message": "C'est $q^{n + 1}$ qui tend vers $0$, pas $S_n$ : le numérateur tend vers $1$.",
+							"label": "Limite 0"
+						},
+						{
+							"answer": "1-q",
+							"message": "Le numérateur tend vers $1$ ; le dénominateur $1-q$ reste au dénominateur.",
+							"label": "Dénominateur perdu"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur $1-q^{n+1}$ tend vers $1-0=1$ ; le dénominateur $1-q$ ne dépend pas de $n$.",
+					"Donc $\\displaystyle\\lim_{n\\to+\\infty}S_n=\\textcolor{{{color:primary.0}}}{\\dfrac{1}{1-q}}$."
+				]
+			},
+			"hint": "Remplace $q^{n+1}$ par sa limite."
+		},
+		{
+			"statement": "Soit $q$ un réel tel que $0\\leqslant q<1$. Pour tout entier naturel $n$, on pose $S_n=1+q+q^2+\\cdots+q^n$. On démontre que $\\displaystyle\\lim_{n\\to+\\infty}S_n=\\dfrac{1}{1-q}$.\n\nRemets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- On écrit $qS_n=q+q^2+\\cdots+q^{n+1}$.\n- Par différence, les termes communs s'en vont : $S_n-qS_n=1-q^{n+1}$.\n- Comme $q\\neq1$, on divise par $1-q$ : $S_n=\\dfrac{1-q^{n+1}}{1-q}$.\n- Comme $0\\leqslant q<1$, $\\displaystyle\\lim_{n\\to+\\infty}q^{n+1}=0$.\n- Donc $\\displaystyle\\lim_{n\\to+\\infty}S_n=\\dfrac{1}{1-q}$.\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On calcule d'abord $qS_n$, puis $S_n-qS_n$, qui donne $S_n$.",
+					"On passe ensuite à la limite, avec celle de $q^{n+1}$."
+				]
+			},
+			"hint": "Avant de passer à la limite, il faut une formule de $S_n$ sans « $\\cdots$ »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "1 − qⁿ⁺¹",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1-q^{n+1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1 − qⁿ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1-q^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier terme de $q S_n$ est $q\\times q^n=q^{n+1}$."
+			}
+		},
+		{
+			"description": "Erreur : signes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["q^{n+1}-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On calcule $S_n - q S_n$ : le $1$ de $S_n$ reste, le $q^{n + 1}$ de $q S_n$ est retranché."
+			}
+		},
+		{
+			"description": "Sₙ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1-q^{n+1}}{1-q}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1 + q",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1-q^{n+1}}{1+q}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On factorise : $S_n - q S_n = S_n \\left( 1 - q \\right)$."
+			}
+		},
+		{
+			"description": "Choix : raison",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : exposant",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1/(1 − q)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\frac{1}{1-q}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $q^{n + 1}$ qui tend vers $0$, pas $S_n$ : le numérateur tend vers $1$."
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : division avant la différence",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -10,6 +10,7 @@
 import { describe, it, expect } from 'vitest';
 import {
 	RUNNING_MEAN_MAX_POINTS,
+	buildRunningFrequencyScene,
 	buildRunningMeanScene,
 	buildSampleMeansScene
 } from '../../utils/simulation-scene';
@@ -122,5 +123,31 @@ describe('Q81 — moyenne des tirages selon n', () => {
 		expect(scene.description).toBe(
 			'Moyenne des 5000 premiers tirages : elle passe de 0,9 à 0,5, pour une espérance de 1/2.'
 		);
+	});
+});
+
+describe('calculatrice, Hasard (K4) — fréquence observée d’une issue selon n', () => {
+	const steps = [1, 2, 3, 4, 1000];
+	const frequencies = [0, 0.5, 1 / 3, 0.25, 0.168];
+
+	it('les points donnés, un cadre de 0 à 1, aucune droite de probabilité', () => {
+		const scene = buildRunningFrequencyScene(steps, frequencies, '« 6 »', 'lancers');
+
+		expect(scene.kind).toBe('moyenne-selon-n');
+		expect(scene.points).toEqual(steps.map((x, i) => ({ x, y: frequencies[i] })));
+		expect(scene.yMin).toBe(0);
+		expect(scene.yMax).toBe(1);
+		expect(scene.xMin).toBe(1);
+		expect(scene.xMax).toBe(1000);
+		expect(scene.reference).toBeUndefined();
+		expect(scene.axisTitles).toEqual({ x: 'Nombre de lancers', y: 'Fréquence de « 6 »' });
+		expect(scene.description).toContain('0,168');
+		expect(scene.description).not.toMatch(/probabilit|espérance/i);
+	});
+
+	it('une seule répétition : le cadre va jusqu’à 2', () => {
+		const scene = buildRunningFrequencyScene([1], [1], '« Pile »', 'lancers');
+
+		expect(scene.xMax).toBe(2);
 	});
 });

@@ -38,6 +38,14 @@
 	/** Size of marker shapes in pixels */
 	const MARKER_SIZE = 8;
 
+	/**
+	 * Au-delà de ce nombre de zéros et d'extremums sur une courbe, aucune marque
+	 * au repos : elles couvraient x sin x ou sin(1/x). L'aimant du survol
+	 * (`CurveHover`) et le clic les trouvent toujours (V178, tranché par David le
+	 * 2026-12-02).
+	 */
+	const MARKER_LIMIT = 12;
+
 	// ==========================================================================
 	// Analysis
 	// ==========================================================================
@@ -182,7 +190,7 @@
 </script>
 
 <g class="special-points" pointer-events="none">
-	{#each analyses as analysis (analysis.functionId)}
+	{#each analyses.filter((analysis) => analysis.roots.length + analysis.extrema.length <= MARKER_LIMIT) as analysis (analysis.functionId)}
 		{@const color = getFunctionColor(analysis.functionId)}
 
 		<!-- Roots (diamonds) - hidden when CurveHover is snapped to them -->

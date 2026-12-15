@@ -1,0 +1,93 @@
+{
+	"id": "bcb8a4ce-b510-4fdb-abec-3051648c21f0",
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-386"
+	},
+	"title": "Méthode : résoudre avec le discriminant, étapes",
+	"description": "Ranger : a, b, c ; Δ ; nombre de solutions ; formules.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut résoudre $2x^2-5x-3=0$ avec le discriminant. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On identifie $a=2$, $b=-5$ et $c=-3$.\n- On calcule $\\Delta=b^2-4ac=25+24=49$.\n- Comme $\\Delta>0$, l'équation a deux solutions.\n- $x_1=\\dfrac{5-7}{4}=-\\dfrac{1}{2}$ et $x_2=\\dfrac{5+7}{4}=3$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["Coefficients, discriminant, nombre de solutions selon son signe, formules."]
+			},
+			"hint": "Avant tout calcul, il faut connaître $a$, $b$ et $c$."
+		},
+		{
+			"statement": "On veut résoudre $x^2-6x+9=0$ avec le discriminant. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On identifie $a=1$, $b=-6$ et $c=9$.\n- On calcule $\\Delta=b^2-4ac=36-36=0$.\n- Comme $\\Delta=0$, l'équation a une seule solution.\n- $x_0=-\\dfrac{b}{2a}=3$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["Coefficients, discriminant, nombre de solutions selon son signe, formule."]
+			},
+			"hint": "Avant tout calcul, il faut connaître $a$, $b$ et $c$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

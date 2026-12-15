@@ -1,0 +1,47 @@
+{
+	"id": "530a04b2-45f2-4f4b-8448-e333340e006b",
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TCOMP-286"
+	},
+	"title": "Cours : la loi de Bernoulli (complémentaires)",
+	"description": "Carte de cours : épreuve de Bernoulli, loi de Bernoulli de paramètre p, E(X) = p, σ(X) = √(p(1 − p)), exemple du dé",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une épreuve de Bernoulli ? Que vaut la loi de Bernoulli de paramètre p, son espérance, son écart type ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **épreuve de Bernoulli** a deux issues : le succès $S$, de probabilité $p$, et l'échec $\\overline{S}$, de probabilité $1-p$.",
+					"La variable $X$ qui vaut $1$ en cas de succès et $0$ en cas d'échec suit la **loi de Bernoulli de paramètre $p$** : $P(X=1)=p$ et $P(X=0)=1-p$.",
+					"Espérance : $E(X)=p$. Écart type : $\\sigma(X)=\\sqrt{p(1-p)}$.",
+					"Exemple : on lance un dé équilibré, succès « obtenir $6$ » : $p=\\dfrac{1}{6}$, $E(X)=\\dfrac{1}{6}$, $\\sigma(X)=\\sqrt{\\dfrac{1}{6}\\times\\dfrac{5}{6}}=\\dfrac{\\sqrt{5}}{6}$."
+				]
+			},
+			"hint": "Deux issues seulement : succès ou échec."
+		},
+		{
+			"statement": "On lance un dé équilibré ; $X$ vaut $1$ si on obtient $6$, $0$ sinon. Quelle est la loi de $X$ ? Son espérance ? Son écart type ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **épreuve de Bernoulli** a deux issues : le succès $S$, de probabilité $p$, et l'échec $\\overline{S}$, de probabilité $1-p$.",
+					"La variable $X$ qui vaut $1$ en cas de succès et $0$ en cas d'échec suit la **loi de Bernoulli de paramètre $p$** : $P(X=1)=p$ et $P(X=0)=1-p$.",
+					"Espérance : $E(X)=p$. Écart type : $\\sigma(X)=\\sqrt{p(1-p)}$.",
+					"Exemple : on lance un dé équilibré, succès « obtenir $6$ » : $p=\\dfrac{1}{6}$, $E(X)=\\dfrac{1}{6}$, $\\sigma(X)=\\sqrt{\\dfrac{1}{6}\\times\\dfrac{5}{6}}=\\dfrac{\\sqrt{5}}{6}$."
+				]
+			},
+			"hint": "Le paramètre est la probabilité du succès."
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,256 @@
+{
+	"id": "6b218346-5b53-4b6b-90be-3842c33df06b",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > tangente",
+		"point": "1SPE-271"
+	},
+	"title": "Méthode : tracer une tangente connaissant f′(a)",
+	"description": "Choisir le déplacement depuis A qui donne un deuxième point de la tangente.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$A({{a}}\\,;{{b}})$ est un point de la courbe de $f$, et $f'({{a}})={{m}}$. Pour tracer la tangente en $A$, on part de $A$ et on place un deuxième point en se déplaçant de :\n\n```choix\n- $1$ vers la droite et ${{m}}$ vers le haut\n- ${{m}}$ vers la droite et $1$ vers le haut\n- $1$ vers la droite et ${{m}}$ vers le bas\n- ${{m}}$ vers le haut seulement\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2..2"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "m",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La tangente a pour coefficient directeur ${{m}}$ : quand on avance de $1$, on monte de ${{m}}$."
+				]
+			},
+			"hint": "Le coefficient directeur dit de combien on monte quand on avance de $1$."
+		},
+		{
+			"statement": "$A({{a}}\\,;{{b}})$ est un point de la courbe de $f$, et $f'({{a}})=-{{k}}$. Pour tracer la tangente en $A$, on part de $A$ et on place un deuxième point en se déplaçant de :\n\n```choix\n- $1$ vers la droite et ${{k}}$ vers le bas\n- $1$ vers la droite et ${{k}}$ vers le haut\n- ${{k}}$ vers la droite et $1$ vers le bas\n- ${{k}}$ vers le bas seulement\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2..2"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La tangente a pour coefficient directeur $-{{k}}$ : quand on avance de $1$, on descend de ${{k}}$."
+				]
+			},
+			"hint": "Un coefficient directeur négatif : la droite monte-t-elle ou descend-elle ?"
+		},
+		{
+			"statement": "$A({{a}}\\,;{{b}})$ est un point de la courbe de $f$, et $f'({{a}})=\\dfrac{1}{2}$. Pour tracer la tangente en $A$, on part de $A$ et on place un deuxième point du quadrillage en se déplaçant de :\n\n```choix\n- $2$ vers la droite et $1$ vers le haut\n- $1$ vers la droite et $2$ vers le haut\n- $2$ vers la droite et $1$ vers le bas\n- $1$ vers la droite et $1$ vers le haut\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-2..2"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pente $\\dfrac12$ : quand on avance de $1$, on monte de $\\dfrac12$ ; quand on avance de $2$, on monte de $1$."
+				]
+			},
+			"hint": "Pour rester sur le quadrillage, de combien faut-il avancer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0",
+				"b": "2",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0",
+				"b": "2",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0",
+				"b": "2",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0",
+				"b": "2",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-1",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-1",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-1",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-1",
+				"b": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

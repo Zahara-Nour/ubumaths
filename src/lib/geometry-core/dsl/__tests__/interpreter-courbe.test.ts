@@ -515,3 +515,45 @@ describe('courbe — équation sans y (L59)', () => {
 		expect(marchingSquares(el.compiledFn, VIEW)).toEqual([]);
 	});
 });
+
+// PR C10b-2 (registre-reference, Q-C10b-4 (a)) : `extrema(f)` pose la même
+// question que le registre — même méthode de mathAST, même réponse
+describe('extrema — la méthode commune du registre (C10b-2)', () => {
+	function abscissas(script: string): number[] {
+		const { figure } = run(script);
+		return figure
+			.getAllElements()
+			.filter((e) => e.type === 'pointOnCurve')
+			.map((p) => {
+				const pos = figure.getPosition(p.id);
+				return pos ? geoToNumber(pos.x) : NaN;
+			})
+			.sort((a, b) => a - b);
+	}
+
+	it('x³ − 3x : exactement deux extremums, en −1 et 1', () => {
+		const xs = abscissas('f = courbe("y = x^3 - 3*x")\nE = extrema(f)');
+		expect(xs).toHaveLength(2);
+		expect(xs[0]).toBeCloseTo(-1, 8);
+		expect(xs[1]).toBeCloseTo(1, 8);
+	});
+
+	// ⚠️ Le DSL lit sin et cos en DEGRÉS : multiplier x² par 180/π y redonne sin(x²) en radians
+	it('sin(x²) sur ]-10 ; 10[ : les 65 extremums (l’étude en manque, le balayage les trouve)', () => {
+		expect(abscissas('f = courbe("y = sin(x^2*57.29577951308232)")\nE = extrema(f)')).toHaveLength(
+			65
+		);
+	});
+
+	it('cos(x²) + x : f’(x) = 0 non résolue, les extremums approchés quand même', () => {
+		const xs = abscissas('f = courbe("y = cos(x^2*57.29577951308232) + x")\nE = extrema(f)');
+		// Changements de sens de cos(x²) + x sur ]-10 ; 10[, comptés à part
+		let expected = 0;
+		const g = (x: number) => -2 * x * Math.sin(x * x) + 1;
+		for (let i = 1; i < 400_000; i++) {
+			const [a, b] = [-10 + ((i - 1) * 20) / 400_000, -10 + (i * 20) / 400_000];
+			if (g(a) * g(b) < 0) expected++;
+		}
+		expect(xs).toHaveLength(expected);
+	});
+});

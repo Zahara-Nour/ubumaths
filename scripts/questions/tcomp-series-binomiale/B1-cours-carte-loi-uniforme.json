@@ -1,0 +1,45 @@
+{
+	"id": "e52215b0-7d0c-4576-99b1-052669373672",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme discrète",
+		"point": "TCOMP-285"
+	},
+	"title": "Cours : la loi uniforme sur {1, …, n}",
+	"description": "Carte de cours : loi uniforme sur {1, …, n}, P(X = k) = 1/n, E(X) = (n + 1)/2, exemple du dé",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la loi uniforme sur $\\{1, 2, \\ldots, n\\}$ ? Que vaut son espérance ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$X$ suit la **loi uniforme sur $\\{1, 2, \\ldots, n\\}$** quand elle prend les valeurs $1$, $2$, …, $n$, toutes avec la même probabilité : $P(X=k)=\\dfrac{1}{n}$.",
+					"Espérance : $E(X)=\\dfrac{n+1}{2}$, le milieu de $1$ et $n$.",
+					"Exemple : le numéro obtenu avec un dé équilibré à $6$ faces : $P(X=k)=\\dfrac{1}{6}$ et $E(X)=\\dfrac{7}{2}=3{,}5$."
+				]
+			},
+			"hint": "Toutes les valeurs ont la même chance."
+		},
+		{
+			"statement": "On lance un dé équilibré à $6$ faces et on note $X$ le numéro obtenu. Quelle est la loi de $X$ ? Son espérance ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$X$ suit la **loi uniforme sur $\\{1, 2, \\ldots, n\\}$** quand elle prend les valeurs $1$, $2$, …, $n$, toutes avec la même probabilité : $P(X=k)=\\dfrac{1}{n}$.",
+					"Espérance : $E(X)=\\dfrac{n+1}{2}$, le milieu de $1$ et $n$.",
+					"Exemple : le numéro obtenu avec un dé équilibré à $6$ faces : $P(X=k)=\\dfrac{1}{6}$ et $E(X)=\\dfrac{7}{2}=3{,}5$."
+				]
+			},
+			"hint": "Six valeurs, la même probabilité pour chacune."
+		}
+	],
+	"testSpecs": []
+}

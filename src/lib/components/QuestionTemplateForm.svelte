@@ -89,6 +89,12 @@
 	import MySelect from './MySelect.svelte';
 	import MyCheckbox from './MyCheckbox.svelte';
 	import CourseQuestionToggle from './CourseQuestionToggle.svelte';
+	import CalculatorOptionEditor from './calculator/CalculatorOptionEditor.svelte';
+	import {
+		applyCalculatorOption,
+		readCalculatorOption,
+		type CalculatorOption
+	} from '#lib/calculator/question.ts';
 	import PrecisionEditor from './PrecisionEditor.svelte';
 	import { templateMarkdown, type TemplateMarkdown } from '#lib/ubumark/index.ts';
 	import ClassificationNodePicker from './questions/ClassificationNodePicker.svelte';
@@ -260,6 +266,10 @@
 	let optOrderIndependent = $state(initialTemplate?.options?.orderIndependent ?? false);
 	// Question de cours (Q110 b) : marqueur d'intention, forcé pour une carte de cours
 	let optCourseQuestion = $state(readCourseQuestionOption(initialTemplate?.options));
+	// Calculatrice (chantier calculatrice, K3) : préréglage et applications, `null` sans elle
+	let optCalculator = $state<CalculatorOption | null>(
+		readCalculatorOption(initialTemplate?.options)
+	);
 	let optAllowBracketsInFirstNegativeTerm = $state(
 		initialTemplate?.options?.constraints?.allowBracketsInFirstNegativeTerm ?? false
 	);
@@ -675,8 +685,10 @@
 			const cleaned: QuestionVariation = {
 				...(variation.statement?.trim() ? { statement: variation.statement } : {}),
 				...(filteredVars && filteredVars.length > 0 ? { variables: filteredVars } : {}),
+				// Copie profonde : elle lit chaque champ des cases (bonne réponse comprise), donc
+				// l'aperçu se recalcule quand seule une bonne réponse change (écart E101)
 				...(questionType === 'fill_in_blanks' && variation.blanks && variation.blanks.length > 0
-					? { blanks: variation.blanks }
+					? { blanks: $state.snapshot(variation.blanks) as QuestionVariation['blanks'] }
 					: {}),
 				...(cleanedBlankDefaults ? { blankDefaults: cleanedBlankDefaults } : {}),
 				// Coup de pouce (idée 5) : la case « première étape » l'emporte sur un texte resté
@@ -857,6 +869,8 @@
 		if (questionType === 'course_card') options.courseCard = true;
 		// Question de cours : case cochée, ou carte de cours (forcée)
 		applyCourseQuestionOption(options, { checked: optCourseQuestion, questionType });
+		// Calculatrice : case cochée seulement
+		applyCalculatorOption(options, optCalculator);
 		// Hypothèses de l'énoncé : lignes telles quelles, le schéma refuse les invalides
 		const answerAssumptions = rowsToAssumptions(assumptionRows);
 		if (answerAssumptions) options.answerAssumptions = answerAssumptions;
@@ -912,6 +926,7 @@
 		// Validation options
 		optOrderIndependent = t.options?.orderIndependent ?? false;
 		optCourseQuestion = readCourseQuestionOption(t.options);
+		optCalculator = readCalculatorOption(t.options);
 		optAllowBracketsInFirstNegativeTerm =
 			t.options?.constraints?.allowBracketsInFirstNegativeTerm ?? false;
 		optSpacesFromFourDigits = t.options?.constraints?.spacesFromFourDigits ?? false;
@@ -1502,6 +1517,8 @@
 			bind:checked={optCourseQuestion}
 			isCourseCard={questionType === 'course_card'}
 		/>
+
+		<CalculatorOptionEditor bind:option={optCalculator} {grades} />
 
 		<!-- Rangement -->
 		<!--

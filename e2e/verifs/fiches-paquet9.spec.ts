@@ -202,6 +202,9 @@ test.afterAll(async () => {
 	await wipe();
 });
 
+/** Les fiches reprises sont toutes antérieures à cette date (la première fiche écrite après est du 2026-12-02) */
+const FIN_DE_LA_REPRISE = '2026-12-02T00:00:00Z';
+
 test('#2938 #2939 — liste du prof : titres par branche des fiches reprises, titres libres inchangés, « Evaluation : Produit scalaire » est une évaluation', async ({
 	page
 }) => {
@@ -209,7 +212,8 @@ test('#2938 #2939 — liste du prof : titres par branche des fiches reprises, ti
 	await login(page, TEACHER.email, TEACHER.password);
 	const tree = await treeOf();
 
-	// Les 50 fiches reprises sont dans la base locale : même nombre que la reprise
+	// Les 50 fiches reprises sont dans la base locale : même nombre que la reprise (nuit du
+	// 2026-12-05 : « Essai déclinaisons », créée à la main le 2026-12-04, comptait en plus)
 	const all = await sql<{
 		id: string;
 		title: string;
@@ -220,8 +224,12 @@ test('#2938 #2939 — liste du prof : titres par branche des fiches reprises, ti
 		`select id, title, type, category, custom_title from worksheets
 		 where created_by = $1
 		   and (description is null or (description not like $2 and description not like 'Verifs%'))
-		   and title not like 'Verifs%'`,
-		[TEACHER_ID, `${PREFIX}%`]
+		   and title not like 'Verifs%'
+		   -- Les fiches reprises gardent leur date d'origine : les 50 sont toutes d'avant le 2026-12-02.
+		   -- La base locale est une copie de la prod du jour, qui compte des fiches écrites depuis
+		   -- (6 au 2026-12-15 : 4 le 2026-12-02, 2 le 2026-12-07) : elles ne sont pas de la reprise
+		   and created_at < $3::timestamptz`,
+		[TEACHER_ID, `${PREFIX}%`, FIN_DE_LA_REPRISE]
 	);
 	expect(all.length).toBe(50);
 
@@ -1028,9 +1036,19 @@ test.describe('lecture facilitée des PDF et fiches des élèves', () => {
 			`insert into chapter_worksheets (chapter_id, worksheet_id, published_at) values ($1, $2, now() - interval '1 minute')`,
 			[chapter, id]
 		);
+		// Une distribution vise UNE classe OU des élèves choisis (ADR 0054) : la classe a la sienne,
+		// l'élève nommé garde celle de plus haut.
+		const classAssignment = (
+			await sql<{ id: string }>(
+				`insert into worksheet_assignments
+				   (worksheet_id, title, individualized, status, created_by, show_corrections, correction_release_mode)
+				 values ($1, 'Verifs9 affectation reprise (classe)', false, 'active', $2, true, 'immediate') returning id`,
+				[id, TEACHER_ID]
+			)
+		)[0].id;
 		await sql(
 			`insert into worksheet_assignment_classes (assignment_id, class_id) values ($1, $2)`,
-			[assignment, classId]
+			[classAssignment, classId]
 		);
 		const existing = await sql<{ token: string }>(
 			`select token from class_course_share_tokens where class_id = $1 and is_active and (expires_at is null or expires_at > now()) limit 1`,

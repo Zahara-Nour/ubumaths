@@ -1,0 +1,32 @@
+{
+	"id": "979834ed-76a1-4569-88d9-0d5e90d7d8f7",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > nombre dérivé",
+		"point": "1SPE-260"
+	},
+	"title": "Cours : définition du nombre dérivé",
+	"description": "Carte de cours : f′(a), limite du taux de variation quand h tend vers 0.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Définition du nombre dérivé de $f$ en $a$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$f$ est dérivable en $a$ si le taux de variation $\\dfrac{f(a+h)-f(a)}{h}$ tend vers un réel quand $h$ tend vers $0$.",
+					"Ce réel est le nombre dérivé de $f$ en $a$ : $$f'(a)=\\lim\\limits_{h\\to0}\\dfrac{f(a+h)-f(a)}{h}$$"
+				]
+			},
+			"hint": "Pars du taux de variation entre $a$ et $a+h$."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

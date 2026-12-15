@@ -1,13 +1,18 @@
 ---
 couvre:
   - 'src/lib/stores/{notebookStore,pythonPlayground,pythonDebug}.svelte.ts'
+verifie: 2026-12-08
 ---
 
 # Python Playground — Store
 
-Documentation de `src/lib/stores/pythonPlayground.svelte.ts` (≈ 1 000 lignes), le store réactif du playground Python.
+Revérifiée en entier le 2026-12-08 (`verifie:`).
 
-> Pour le notebook, voir `src/lib/stores/notebookStore.svelte.ts` (mêmes patterns, contexte persistant). Pour le debugger, voir `src/lib/stores/pythonDebug.svelte.ts`. Ces 3 stores partagent la même brique d'exécution : voir [`executor-pattern.md`](executor-pattern.md).
+Documentation de `src/lib/stores/pythonPlayground.svelte.ts` (≈ 1 100 lignes), le store réactif du playground Python.
+
+> Pour le notebook, voir `src/lib/stores/notebookStore.svelte.ts` (mêmes patterns, contexte persistant). Pour le debugger, voir `src/lib/stores/pythonDebug.svelte.ts`. Le playground et le notebook délèguent l'exécution à un exécuteur (`PlaygroundExecutor`, `NotebookExecutor`) : voir [`executor-pattern.md`](executor-pattern.md). Le store debug ne contient pas d'exécuteur : il tient l'état de la session de debug (points d'arrêt, trace, navigation).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -30,6 +35,8 @@ Le store **délègue toute l'exécution** à un `PlaygroundExecutor` privé (`th
 
 L'état réactif (`state`, `stdout`, `plotData`, …) est **forwardé** depuis l'executor via des `get …()`. Aucun `$state` redéclaré dans le store pour les champs d'exécution.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Hiérarchie
@@ -49,6 +56,8 @@ pythonStore (PythonPlaygroundStore, singleton)
          ├─ DB sync : PUT /api/profile/python-settings (1 s debounce)
          └─ generateShareUrl() / loadFromUrl() (LZ-String)
 ```
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -99,6 +108,8 @@ hasCloudFile = currentFile !== null;
 currentFileName = currentFile?.title ?? 'Sans titre';
 isModifiedFromCloud = currentFile !== null && code !== currentFile.code;
 ```
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -186,6 +197,8 @@ initWithProfile(profile: Profile | null): void
 
 Appelé par `PythonPlayground.svelte` en réception des props `user` / `profile` chargés par `+page.server.ts`.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Persistance
@@ -206,11 +219,13 @@ Loadé au constructor (synchrone, fallback silencieux si JSON invalide). Sauvega
 ```
 Endpoint : PUT /api/profile/python-settings
 Body : { editorTheme, fontSize, showPedagogicErrors }
-Trigger : tout setter de paramètre, si userId connu
+Trigger : tout appel de `saveToStorage()` (setters de paramètres, mais aussi `setCode` et `resetCode`), si userId connu
 Debounce : 1 000 ms (plus long que localStorage pour réduire les calls)
 ```
 
-Cible la colonne `profiles.python_settings` (JSONB, migration `20251205160000_add_python_settings_to_profiles.sql`).
+Cible la colonne `profiles.python_settings` (JSONB, défaut `{"fontSize": 14, "editorTheme": "default", "showPedagogicErrors": true}`, créée dans la migration `20260616220000_baseline_schema.sql`). Le serveur valide le corps par `pythonSettingsSchema` (`#lib/server/validation/python-settings.ts`) ; rôles autorisés : élève et professeur.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -229,7 +244,7 @@ export type PythonFile = Database['public']['Tables']['python_files']['Row'];
 Constantes internes :
 
 ```typescript
-const STORAGE_KEY = 'ubumaths-python-playground';
+const STORAGE_KEY = 'chiphre-python-playground';
 const STORAGE_SAVE_DEBOUNCE_MS = 500; // localStorage
 // (DB sync debounce inline : 1000)
 const MIN_FONT_SIZE = 10;
@@ -237,6 +252,8 @@ const MAX_FONT_SIZE = 24;
 const DEFAULT_FONT_SIZE = 14;
 const DEFAULT_THEME: EditorTheme = 'default';
 ```
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -280,21 +297,26 @@ const DEFAULT_THEME: EditorTheme = 'default';
 
 L'intégration complète (toolbar, splitter, dialogs cloud, debug panel, …) est dans `PythonPlayground.svelte` — voir [`components.md`](components.md).
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Tests
 
 ```bash
-pnpm test:client src/lib/stores/pythonPlayground.svelte.test.ts
-# 64 tests : state transitions, localStorage (brouillon compris), URL sharing, cloud lifecycle,
-# autocomplete forwarding, font size bounds, theme validation
+pnpm test:client src/lib/stores/__tests__/pythonPlayground.svelte.test.ts
+# 66 tests : état initial, init Pyodide, exécution, annulation, clearOutput, resetCode, erreurs
+# pédagogiques, localStorage (brouillon compris), états dérivés, destroy, Worker non supporté.
+# Pas de test du partage par URL, du cloud, de l'auto-complétion ni des bornes de police.
 ```
 
 Le store debug a sa propre suite :
 
 ```bash
-pnpm test:server src/lib/stores/pythonDebug.svelte.test.ts
+pnpm test:client src/lib/stores/__tests__/pythonDebug.svelte.test.ts
 ```
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -305,3 +327,5 @@ pnpm test:server src/lib/stores/pythonDebug.svelte.test.ts
 - Composants Svelte → [`components.md`](components.md)
 - Vue fonctionnelle → [`README.md`](README.md)
 - Progress : [`progress/python-executor-pattern.md`](../../archive/python-progress/python-executor-pattern.md), [`progress/python-files-progress.md`](../../archive/python-progress/python-files-progress.md), [`progress/python-phase3-url-sharing.md`](../../archive/python-progress/python-phase3-url-sharing.md)
+
+_Vérifié le 2026-12-08._

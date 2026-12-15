@@ -14,6 +14,9 @@
  *                                     verdict, détail) : lu par la tâche de nuit
  *   pnpm ecarts ajouter <lettre> --domaine <d> --constat <c> --preuve <p> [--etat <e>]
  *                                     ajoute un écart, donne son numéro
+ *   pnpm ecarts lancer [<lot>…] [--essai]
+ *                                     range les écarts neufs, réserve des lots et
+ *                                     ouvre une session par lot (lancer/index.ts)
  *
  * Preuves : `à la main` (jamais rejouée) · `test tests/ecarts/<f>.test.ts [› nom]`
  * (test rouge tant que l'écart est vrai, joué par le projet vitest `ecarts`, hors
@@ -51,6 +54,7 @@ import {
 	type ReplayResult,
 	type VitestReport
 } from './logique.ts';
+import { lancer } from './lancer/index.ts';
 
 // ============================================================================
 // Constantes
@@ -62,7 +66,8 @@ const COMMAND_TIMEOUT_MS = 120_000;
 const VITEST_TIMEOUT_MS = 600_000;
 const USAGE = `Usage : pnpm ecarts
         pnpm ecarts rejouer [<id>…] [--barrer] [--json=<fichier>]
-        pnpm ecarts ajouter <${Object.keys(TYPES).join('|')}> --domaine <d> --constat <c> --preuve <p> [--etat <e>]`;
+        pnpm ecarts ajouter <${Object.keys(TYPES).join('|')}> --domaine <d> --constat <c> --preuve <p> [--etat <e>]
+        pnpm ecarts lancer [<lot>…] [--essai]`;
 
 // ============================================================================
 // Fonctions
@@ -205,6 +210,10 @@ function add(input: EntryInput): void {
 }
 
 function main(): void {
+	if (process.argv[2] === 'lancer') {
+		lancer(process.argv.slice(2));
+		return;
+	}
 	const args = parseArgs(process.argv.slice(2));
 	if (args === null) {
 		console.error(USAGE);

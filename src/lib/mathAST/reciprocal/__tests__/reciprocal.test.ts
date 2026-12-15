@@ -528,11 +528,16 @@ describe('computeReciprocal — non bijective : explication et réciproques par 
 		expect(refusal.message).toContain('Choisis un intervalle où f est strictement monotone.');
 	});
 
-	it('x⁵ − 5x³ : bornes ±√3 approchées par les variations, morceaux comptés et pas listés', () => {
+	// Les bornes ±√3 étaient approchées (f′ = 5x⁴ − 15x², résolue en flottants) : les
+	// morceaux étaient comptés, pas listés. Exactes depuis V190 (PR C10a de
+	// `registre-reference`) : listés avec leurs bornes exactes
+	it('x⁵ − 5x³ : bornes ±√3 exactes, morceaux listés', () => {
 		const refusal = notBijectiveOf('x^5-5x^3');
-		expect(refusal.pieces).toBeUndefined();
+		expect(refusal.pieces).toHaveLength(3);
 		expect(refusal.message).not.toMatch(/\d{7,}/);
-		expect(refusal.message).toContain('chacun de ses 3 intervalles de stricte monotonie');
+		expect(refusal.message).toContain('sur ]-∞ ; -√3]');
+		expect(refusal.message).toContain('sur [-√3 ; √3]');
+		expect(refusal.message).toContain('sur [√3 ; +∞[');
 	});
 
 	it('sin sur ℝ : une infinité de morceaux, pas de liste, un intervalle proposé', () => {

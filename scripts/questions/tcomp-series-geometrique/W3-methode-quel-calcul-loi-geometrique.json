@@ -1,0 +1,283 @@
+{
+	"id": "4fbb104d-f433-453c-a7c4-478c57a86184",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi géométrique",
+		"point": "TCOMP-298"
+	},
+	"title": "Méthode : loi géométrique, quelle expression pour cette probabilité ?",
+	"description": "Choisir l'expression sans calculer : P(X = k), P(X ⩽ k), P(X > k), P(X ⩾ k) et « déjà m échecs, encore plus de n » (absence de mémoire)",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$X$ est le rang du premier succès dans une répétition identique et indépendante d'une épreuve de succès $p$ : $X$ suit la loi géométrique de paramètre $p$. On cherche $P(X=k)$ : le premier succès arrive exactement au $k$-ième essai.\n\nSans calculer, quelle expression donne cette probabilité ?\n\n```choix\n- $(1-p)^{k-1}\\,p$\n- $(1-p)^k$\n- $p^k$\n- $1-(1-p)^k$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\{X=k\\}$ : $k-1$ échecs, puis un succès. Les essais sont indépendants : on multiplie, $P(X=k)=(1-p)^{k-1}\\,p$.",
+					"$p^k$ serait la probabilité de $k$ succès de suite."
+				]
+			},
+			"hint": "Traduis d'abord l'évènement : combien d'échecs de suite, et faut-il un succès à la fin ?"
+		},
+		{
+			"statement": "$X$ est le rang du premier succès dans une répétition identique et indépendante d'une épreuve de succès $p$ : $X$ suit la loi géométrique de paramètre $p$. On cherche $P(X\\leqslant k)$ : le premier succès arrive au plus tard au $k$-ième essai.\n\nSans calculer, quelle expression donne cette probabilité ?\n\n```choix\n- $1-(1-p)^k$\n- $(1-p)^k$\n- $(1-p)^{k-1}\\,p$\n- $k\\,(1-p)^{k-1}\\,p$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de $\\{X\\leqslant k\\}$ est $\\{X>k\\}$ : $k$ échecs de suite, de probabilité $(1-p)^k$. Donc $P(X\\leqslant k)=1-(1-p)^k$.",
+					"$k\\,(1-p)^{k-1}\\,p$ n'additionne pas les bonnes probabilités : $P(X=1)$, …, $P(X=k)$ sont différentes."
+				]
+			},
+			"hint": "Traduis d'abord l'évènement : combien d'échecs de suite, et faut-il un succès à la fin ?"
+		},
+		{
+			"statement": "$X$ est le rang du premier succès dans une répétition identique et indépendante d'une épreuve de succès $p$ : $X$ suit la loi géométrique de paramètre $p$. On cherche $P(X>k)$ : pas de succès lors des $k$ premiers essais.\n\nSans calculer, quelle expression donne cette probabilité ?\n\n```choix\n- $(1-p)^k$\n- $1-(1-p)^k$\n- $(1-p)^{k-1}$\n- $1-p^k$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\{X>k\\}$, ce sont $k$ échecs de suite : $P(X>k)=(1-p)^k$.",
+					"$1-(1-p)^k$ est la probabilité contraire, $P(X\\leqslant k)$."
+				]
+			},
+			"hint": "Traduis d'abord l'évènement : combien d'échecs de suite, et faut-il un succès à la fin ?"
+		},
+		{
+			"statement": "$X$ est le rang du premier succès dans une répétition identique et indépendante d'une épreuve de succès $p$ : $X$ suit la loi géométrique de paramètre $p$. On cherche $P(X\\geqslant k)$ : il faut **au moins** $k$ essais.\n\nSans calculer, quelle expression donne cette probabilité ?\n\n```choix\n- $(1-p)^{k-1}$\n- $(1-p)^k$\n- $1-(1-p)^k$\n- $(1-p)^{k-1}\\,p$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\{X\\geqslant k\\}=\\{X>k-1\\}$ : les $k-1$ premiers essais sont des échecs, d'où $P(X\\geqslant k)=(1-p)^{k-1}$.",
+					"$(1-p)^k$ est $P(X>k)$ : il manque $P(X=k)$."
+				]
+			},
+			"hint": "Traduis d'abord l'évènement : combien d'échecs de suite, et faut-il un succès à la fin ?"
+		},
+		{
+			"statement": "$X$ est le rang du premier succès dans une répétition identique et indépendante d'une épreuve de succès $p$ : $X$ suit la loi géométrique de paramètre $p$. On a déjà subi $m$ échecs. On cherche la probabilité de devoir faire encore **plus de** $n$ essais, c'est-à-dire $P_{X>m}(X>m+n)$.\n\nSans calculer, quelle expression donne cette probabilité ?\n\n```choix\n- $P(X>n)=(1-p)^n$\n- $(1-p)^{m+n}$\n- $(1-p)^m$\n- $1-(1-p)^n$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La loi géométrique est sans mémoire : $P_{X>m}(X>m+n)=P(X>n)=(1-p)^n$. Les $m$ échecs déjà subis ne comptent plus.",
+					"$(1-p)^{m+n}$ est $P(X>m+n)$, sans la condition « déjà $m$ échecs »."
+				]
+			},
+			"hint": "Traduis d'abord l'évènement : combien d'échecs de suite, et faut-il un succès à la fin ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "P(X = k)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : P(X > k)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : p^k",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(X ⩽ k)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P(X ⩽ k)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : P(X > k)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(X = k)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k P(X = k)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P(X > k)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : P(X ⩽ k)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : exposant k − 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 − p^k",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P(X ⩾ k)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : P(X > k)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(X ⩽ k)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(X = k)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "absence de mémoire",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (1 − p)^(m + n)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (1 − p)^m",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 − (1 − p)^n",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

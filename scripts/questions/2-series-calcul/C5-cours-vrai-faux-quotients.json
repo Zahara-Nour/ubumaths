@@ -1,0 +1,196 @@
+{
+	"id": "29b31405-0ec6-4ca4-b6a6-31415d032ce9",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-272"
+	},
+	"title": "Cours : vrai ou faux sur les calculs avec des quotients",
+	"description": "Vrai ou faux : (x + 3)/(x + 5) ≠ 3/5, 1/a + 1/b ≠ 1/(a + b), 2x/(2y) = x/y, (a/b)/c = a/(bc), a/b + c/b = (a + c)/b",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x\\neq-5$ : $\\dfrac{x+3}{x+5}=\\dfrac{3}{5}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On ne simplifie pas des **termes** : $x$ n'est pas un facteur du numérateur et du dénominateur.",
+					"Contre-exemple : $x=1$ donne $\\dfrac{4}{6}=\\dfrac{2}{3}\\neq\\dfrac{3}{5}$."
+				]
+			},
+			"hint": "Essaie avec des nombres simples ($x=1$, $a=b=1$) ; on ne simplifie que des facteurs."
+		},
+		{
+			"statement": "Pour tous réels $a$ et $b$ non nuls avec $a+b\\neq0$ : $\\dfrac{1}{a}+\\dfrac{1}{b}=\\dfrac{1}{a+b}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\dfrac{1}{a}+\\dfrac{1}{b}=\\dfrac{b+a}{ab}$ : on met au même dénominateur.",
+					"Contre-exemple : $a=b=1$ donne $1+1=2$, mais $\\dfrac{1}{2}$."
+				]
+			},
+			"hint": "Essaie avec des nombres simples ($x=1$, $a=b=1$) ; on ne simplifie que des facteurs."
+		},
+		{
+			"statement": "Pour tous réels $x$ et $y$ non nuls : $\\dfrac{2x}{2y}=\\dfrac{x}{y}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$2$ est un **facteur** du numérateur et du dénominateur : on peut le simplifier.",
+					"$\\dfrac{2x}{2y}=\\dfrac{2\\times x}{2\\times y}=\\dfrac{x}{y}$."
+				]
+			},
+			"hint": "Essaie avec des nombres simples ($x=1$, $a=b=1$) ; on ne simplifie que des facteurs."
+		},
+		{
+			"statement": "Pour tous réels $a$, $b$, $c$ non nuls : $\\dfrac{\\dfrac{a}{b}}{c}=\\dfrac{a}{bc}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Diviser par $c$, c'est multiplier par $\\dfrac{1}{c}$.",
+					"$\\dfrac{a}{b}\\times\\dfrac{1}{c}=\\dfrac{a}{bc}$."
+				]
+			},
+			"hint": "Essaie avec des nombres simples ($x=1$, $a=b=1$) ; on ne simplifie que des facteurs."
+		},
+		{
+			"statement": "Pour tous réels $a$, $c$ et tout réel $b$ non nul : $\\dfrac{a}{b}+\\dfrac{c}{b}=\\dfrac{a+c}{b}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les deux quotients ont le même dénominateur $b$.",
+					"On ajoute les numérateurs et on garde le dénominateur : $\\dfrac{a+c}{b}$."
+				]
+			},
+			"hint": "Essaie avec des nombres simples ($x=1$, $a=b=1$) ; on ne simplifie que des facteurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

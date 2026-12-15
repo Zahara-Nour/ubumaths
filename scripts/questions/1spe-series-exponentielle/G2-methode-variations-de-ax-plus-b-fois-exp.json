@@ -1,0 +1,98 @@
+{
+	"id": "7697d86b-0d08-403d-bce2-b4bebff6beea",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Méthode : variations de (ax + b)e^x, étapes",
+	"description": "Ranger : dériver le produit, factoriser par e^x, e^x > 0, signe du facteur affine, tableau.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $a\\neq0$ et $b$ deux réels. On veut étudier les variations de $f(x)=(ax+b)\\,\\mathrm{e}^{x}$ sur $\\mathbb{R}$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On dérive le produit : $f'(x)=a\\,\\mathrm{e}^{x}+(ax+b)\\,\\mathrm{e}^{x}$.\n- On factorise par $\\mathrm{e}^{x}$ : $f'(x)=(ax+a+b)\\,\\mathrm{e}^{x}$.\n- Comme $\\mathrm{e}^{x}>0$, $f'(x)$ a le signe de $ax+a+b$.\n- On dresse le tableau de signes de $f'$, puis le tableau de variations de $f$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On dérive, on factorise par l'exponentielle, qui est strictement positive, et on étudie le signe du facteur affine.",
+					"1. On dérive le produit : $f'(x)=a\\,\\mathrm{e}^{x}+(ax+b)\\,\\mathrm{e}^{x}$.\n2. On factorise par $\\mathrm{e}^{x}$ : $f'(x)=(ax+a+b)\\,\\mathrm{e}^{x}$.\n3. Comme $\\mathrm{e}^{x}>0$, $f'(x)$ a le signe de $ax+a+b$.\n4. On dresse le tableau de signes de $f'$, puis le tableau de variations de $f$."
+				]
+			},
+			"hint": "Il faut d'abord la dérivée. Quel facteur est toujours strictement positif ?"
+		},
+		{
+			"statement": "On veut étudier les variations de $f(x)=(2x-5)\\,\\mathrm{e}^{x}$ sur $\\mathbb{R}$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On dérive le produit : $f'(x)=2\\mathrm{e}^{x}+(2x-5)\\,\\mathrm{e}^{x}$.\n- On factorise par $\\mathrm{e}^{x}$ : $f'(x)=(2x-3)\\,\\mathrm{e}^{x}$.\n- Comme $\\mathrm{e}^{x}>0$, $f'(x)$ a le signe de $2x-3$.\n- On en déduit : $f$ est décroissante sur $\\left]-\\infty\\,;\\dfrac{3}{2}\\right]$ et croissante sur $\\left[\\dfrac{3}{2}\\,;+\\infty\\right[$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"1. On dérive le produit : $f'(x)=2\\mathrm{e}^{x}+(2x-5)\\,\\mathrm{e}^{x}$.\n2. On factorise par $\\mathrm{e}^{x}$ : $f'(x)=(2x-3)\\,\\mathrm{e}^{x}$.\n3. Comme $\\mathrm{e}^{x}>0$, $f'(x)$ a le signe de $2x-3$.\n4. On en déduit : $f$ est décroissante sur $\\left]-\\infty\\,;\\dfrac{3}{2}\\right]$ et croissante sur $\\left[\\dfrac{3}{2}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Il faut d'abord la dérivée. Quel facteur est toujours strictement positif ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

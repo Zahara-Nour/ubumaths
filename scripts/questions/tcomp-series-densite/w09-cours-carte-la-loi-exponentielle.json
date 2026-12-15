@@ -1,0 +1,51 @@
+{
+	"id": "aaf28d57-e13d-4aa5-92bd-06fea808625e",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi exponentielle",
+		"point": "TCOMP-312"
+	},
+	"title": "Cours : la loi exponentielle (carte)",
+	"description": "Carte de cours : densité λe^(−λx) sur [0 ; +∞[ (courbe décroissante) ; P(X ⩽ x) = 1 − e^(−λx) ; P(X > t) = e^(−λt) ; E(X) = 1/λ ; absence de mémoire ; exemple λ = 0,5",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi exponentielle de paramètre $\\lambda>0$. Quelle est sa densité ? Que valent $P(X\\leqslant x)$, $P(X>t)$ et $E(X)$ ? Qu'appelle-t-on l'absence de mémoire ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$X$ suit la **loi exponentielle** de paramètre $\\lambda>0$ : sa densité est $f(x)=\\lambda e^{-\\lambda x}$ sur $[0\\,;+\\infty[$. La courbe part du point $(0\\,;\\lambda)$ et décroît vers $0$ ; l'aire totale sous la courbe vaut $1$.\n\n```courbe\nx: -1 ; 8\ny: -0,25 ; 0,75\ngrille: 1 ; 0,25\nf(x) = 0.5*exp(-0.5*x) sur [0 ; 8]   bleu   nom=C_f\naxes: x = x ; y = densité\ntaille: petite\ndescription: Densité de la loi exponentielle de paramètre 0,5 : courbe décroissante sur [0 ; 8], qui part du point (0 ; 0,5) et se rapproche de l'axe des abscisses.\n```",
+					"Fonction de répartition : $P(X\\leqslant x)=\\displaystyle\\int_0^x\\lambda e^{-\\lambda t}\\,\\mathrm{d}t=1-e^{-\\lambda x}$ pour $x\\geqslant0$.",
+					"Probabilité de dépasser $t$ : $P(X>t)=1-P(X\\leqslant t)=e^{-\\lambda t}$ (c'est l'exponentielle **seule**).",
+					"Espérance : $E(X)=\\dfrac{1}{\\lambda}$. Plus $\\lambda$ est grand, plus les durées sont courtes en moyenne.",
+					"**Absence de mémoire** : pour tous $s,t\\geqslant0$, $P_{(X>s)}(X>s+t)=P(X>t)$. Un appareil qui a déjà fonctionné $s$ ans a la même probabilité de durer encore $t$ ans qu'un appareil neuf.",
+					"Exemple : $\\lambda=0{,}5$. $P(X\\leqslant2)=1-e^{-1}$, $P(X>2)=e^{-1}$, $E(X)=2$ ; et $P_{(X>3)}(X>5)=P(X>2)=e^{-1}$."
+				]
+			},
+			"hint": "Pars de la densité, puis intègre-la de 0 à x."
+		},
+		{
+			"statement": "La durée de vie $X$ d'un appareil, en années, suit la loi exponentielle de paramètre $\\lambda=0{,}5$. Que valent $P(X\\leqslant2)$, $P(X>2)$ et $E(X)$ ? L'appareil a déjà $3$ ans : quelle est la probabilité qu'il dure encore $2$ ans ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$X$ suit la **loi exponentielle** de paramètre $\\lambda>0$ : sa densité est $f(x)=\\lambda e^{-\\lambda x}$ sur $[0\\,;+\\infty[$. La courbe part du point $(0\\,;\\lambda)$ et décroît vers $0$ ; l'aire totale sous la courbe vaut $1$.\n\n```courbe\nx: -1 ; 8\ny: -0,25 ; 0,75\ngrille: 1 ; 0,25\nf(x) = 0.5*exp(-0.5*x) sur [0 ; 8]   bleu   nom=C_f\naxes: x = x ; y = densité\ntaille: petite\ndescription: Densité de la loi exponentielle de paramètre 0,5 : courbe décroissante sur [0 ; 8], qui part du point (0 ; 0,5) et se rapproche de l'axe des abscisses.\n```",
+					"Fonction de répartition : $P(X\\leqslant x)=\\displaystyle\\int_0^x\\lambda e^{-\\lambda t}\\,\\mathrm{d}t=1-e^{-\\lambda x}$ pour $x\\geqslant0$.",
+					"Probabilité de dépasser $t$ : $P(X>t)=1-P(X\\leqslant t)=e^{-\\lambda t}$ (c'est l'exponentielle **seule**).",
+					"Espérance : $E(X)=\\dfrac{1}{\\lambda}$. Plus $\\lambda$ est grand, plus les durées sont courtes en moyenne.",
+					"**Absence de mémoire** : pour tous $s,t\\geqslant0$, $P_{(X>s)}(X>s+t)=P(X>t)$. Un appareil qui a déjà fonctionné $s$ ans a la même probabilité de durer encore $t$ ans qu'un appareil neuf.",
+					"Exemple : $\\lambda=0{,}5$. $P(X\\leqslant2)=1-e^{-1}$, $P(X>2)=e^{-1}$, $E(X)=2$ ; et $P_{(X>3)}(X>5)=P(X>2)=e^{-1}$."
+				]
+			},
+			"hint": "Pour la dernière question, pense à l'absence de mémoire."
+		}
+	],
+	"testSpecs": []
+}

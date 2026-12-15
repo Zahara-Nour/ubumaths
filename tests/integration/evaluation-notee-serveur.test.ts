@@ -677,6 +677,48 @@ describe('évaluation notée, corrigée par le serveur (chantier 5)', () => {
 		});
 	});
 
+	describe('Contrôle archivé pendant une copie ouverte (D22)', () => {
+		let evaluationId: string;
+		let attempt: AttemptStart;
+
+		beforeAll(async () => {
+			let assignmentId: string;
+			({ evaluationId, assignmentId } = await createEvaluation());
+			attempt = await start(student, assignmentId);
+			const { error } = await service
+				.from('evaluations')
+				.update({ status: 'archived' })
+				.eq('id', evaluationId);
+			expect(error, 'décor : archivage').toBeNull();
+		});
+
+		it('envoi d’une copie ouverte avant l’archivage → 403, rien d’écrit', async () => {
+			const instances = await oracle(attempt.attemptId);
+			const status = await statusOf(
+				submitEvaluationAttempt(actors(student), attempt.attemptId, {
+					answers: instances.map((instance, position) => ({ position, ...rightAnswer(instance) }))
+				})
+			);
+			expect(status).toBe(403);
+			expect(await answersOf(attempt.attemptId)).toHaveLength(0);
+			expect((await sessionRow(attempt.attemptId)).completed_at).toBeNull();
+		});
+
+		it('désarchivé : la même copie s’envoie et se note', async () => {
+			const { error } = await service
+				.from('evaluations')
+				.update({ status: 'published' })
+				.eq('id', evaluationId);
+			expect(error, 'décor : désarchivage').toBeNull();
+			const instances = await oracle(attempt.attemptId);
+			const result = await submitEvaluationAttempt(actors(student), attempt.attemptId, {
+				answers: instances.map((instance, position) => ({ position, ...rightAnswer(instance) }))
+			});
+			expect(result.attemptId).toBe(attempt.attemptId);
+			expect((await sessionRow(attempt.attemptId)).completed_at).not.toBeNull();
+		});
+	});
+
 	describe('Course aux nombres : temps restant, envoi tardif (C12)', () => {
 		let assignmentId: string;
 

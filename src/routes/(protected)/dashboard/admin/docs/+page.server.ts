@@ -2,33 +2,37 @@ import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { z } from 'zod';
 import { requireAdmin } from '#lib/server/middleware/auth.ts';
-import { filterDocCategories, scanDocumentation } from '#lib/server/docs-scanner.ts';
+import { PUBLISHED_DOCS, readDocFile, searchPublishedDocs } from '#lib/server/docs-scanner.ts';
 import { parseMarkdown } from '#lib/server/markdown-parser.ts';
-import { readFile } from 'fs/promises';
-import { join } from 'path';
+
+// Constantes
 
 const searchQuerySchema = z.string().trim().max(100);
 
+/**
+ * Accueil : la carte de la doc (`docs/README.md`) ; avec `?q=`, les docs dont le titre, le chemin
+ * ou le texte contient la recherche, chacune avec la phrase trouvée (Q3 du 2026-12-08).
+ */
 export const load: PageServerLoad = async ({ locals, url }) => {
-	// Admin gate (admin login OR step-up elevation)
 	await requireAdmin(locals);
 
-	// Recherche : filtre sur le titre et le chemin des docs (V116), bornée
-	// comme le champ de saisie
 	const parsed = searchQuerySchema.safeParse(url.searchParams.get('q') ?? '');
 	if (!parsed.success) error(400, 'Recherche trop longue (100 caractères au plus)');
-	const searchQuery = parsed.data || null;
-	const categories = filterDocCategories(await scanDocumentation(), searchQuery);
+	const searchQuery = parsed.data;
 
-	// Load main README as default content
-	const readmePath = join(process.cwd(), 'docs', 'README.md');
-	const readmeContent = await readFile(readmePath, 'utf-8');
-	const parsedReadme = await parseMarkdown(readmeContent, 'README.md');
+	if (searchQuery) {
+		return {
+			kind: 'recherche' as const,
+			searchQuery,
+			search: await searchPublishedDocs(searchQuery)
+		};
+	}
 
+	const readme = await readDocFile('README.md');
+	if (readme === null) error(500, 'docs/README.md introuvable');
 	return {
-		categories,
-		searchQuery,
-		defaultDoc: parsedReadme,
-		currentPath: null
+		kind: 'carte' as const,
+		searchQuery: '',
+		doc: await parseMarkdown(readme, 'README.md', PUBLISHED_DOCS)
 	};
 };

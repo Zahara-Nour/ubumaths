@@ -11,7 +11,8 @@ import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult, type CalcSession } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { nameRejectionMessage, validateName } from '../names';
 import { actionsFor } from '../actions';
 import { MAX_FIGURE_OBJECTS } from '../types';
@@ -564,7 +565,7 @@ describe('5. commandes et couple tapé seul', () => {
 
 	it.each(['(1 ; 2 ; 3)', '(1;2)+(3;4)'])('%s garde le refus des couples', (input) => {
 		expect(refusal(runInput(session(), input))).toBe(
-			"Les couples (a ; b) ne sont pas encore pris en charge dans l'atelier."
+			'Les couples (a ; b) ne sont pas encore pris en charge.'
 		);
 	});
 });

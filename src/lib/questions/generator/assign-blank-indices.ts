@@ -299,6 +299,10 @@ function choiceBlockErrors(block: MarkedChoiceBlock, caseIndex: number): string[
 	if (findTrigCirclesToPlace(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('trig')}`);
 	}
+	// Horloge à régler en option : l'élève ne verrait pas de geste (L87)
+	if (findHorlogesToPlace(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('horloge')}`);
+	}
 	if (findTortuesToProgram(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('tortue')}`);
 	}
@@ -472,9 +476,12 @@ const inAssocierOf =
 const buildNestedMessage = (kind: BuildKind) =>
 	`${NESTED_BLOCK_NAMES[kind]} ${kind === 'ranger' || kind === 'associer' ? 'doivent' : 'doit'} être au premier niveau de l’énoncé (ni dans une liste, ni dans une citation)`;
 
-/** Bloc `cases: aucune` : opération résolue, rien à remplir (aussi lu par la série figée) */
+/**
+ * Bloc sans case : `cases: aucune` (opération résolue) ou `cases: termes` (les nombres
+ * posés seuls), rien à remplir (aussi lu par la série figée)
+ */
 export function isSolvedOperation(body: string[]): boolean {
-	return body.some((line) => /^\s*cases\s*:\s*aucune\s*$/i.test(line));
+	return body.some((line) => /^\s*cases\s*:\s*(aucune|termes)\s*$/i.test(line));
 }
 
 /** Cases portées par un bloc à remplir : 1, ou 2 pour une division euclidienne ; bloc en erreur : 1 (refusé au générateur) */

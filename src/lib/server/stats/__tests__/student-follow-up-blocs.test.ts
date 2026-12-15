@@ -170,9 +170,37 @@ describe('getStudentEvaluations', () => {
 
 		expect(getStudentAssignments).toHaveBeenCalledWith(supabase, STUDENT);
 		expect(result).toEqual([
-			{ evaluation_id: 'e2', title: 'Contrôle e2', best_grade: null, status: 'not_started' },
-			{ evaluation_id: 'e1', title: 'Contrôle e1', best_grade: 12.5, status: 'completed' }
+			{
+				evaluation_id: 'e2',
+				title: 'Contrôle e2',
+				best_grade: null,
+				status: 'not_started',
+				archived: false
+			},
+			{
+				evaluation_id: 'e1',
+				title: 'Contrôle e1',
+				best_grade: 12.5,
+				status: 'completed',
+				archived: false
+			}
 		]);
+	});
+
+	it('contrôle archivé (D22) : signalé comme tel, pas « date limite passée »', async () => {
+		vi.mocked(getStudentAssignments).mockResolvedValue([
+			{
+				...assignment('e3', '2026-10-10T10:00:00Z', { status: 'expired' }),
+				evaluation: {
+					id: 'e3',
+					created_at: '2026-10-10T10:00:00Z',
+					status: 'archived',
+					series: { title: 'Contrôle e3' }
+				}
+			}
+		] as never);
+		const [row] = await getStudentEvaluations(fakeSupabase(), STUDENT);
+		expect(row).toMatchObject({ status: 'expired', archived: true });
 	});
 
 	it('lecture en échec → erreur propagée', async () => {

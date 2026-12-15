@@ -57,14 +57,16 @@ export type CalcText = { ok: true; text: string } | { ok: false; message: string
 export const SMALL_WORDS: readonly string[] = 'de à en sur pour dans et ordre par'.split(' ');
 
 /** Les mots-clés qui séparent les cases d'un modèle (`atelier-syntaxe.md`). */
-const TEMPLATE_KEYWORDS: ReadonlySet<string> = new Set('de à en pour dans sur et ordre'.split(' '));
+const TEMPLATE_KEYWORDS: ReadonlySet<string> = new Set(
+	'de à en pour dans sur et ordre par'.split(' ')
+);
 
 /** Les formes conjuguées (décision 2) : « résous », « dérive ». */
 const CONJUGATIONS: ReadonlyMap<string, string> = new Map(
 	(
 		'simplifier simplifie, factoriser factorise, dériver dérive, résoudre résous, intégrer intègre, ' +
 		'évaluer évalue, développer développe, simuler simule, comparer compare, croiser croise, ' +
-		'filtrer filtre, convertir convertis, exporter exporte'
+		'filtrer filtre, convertir convertis, exporter exporte, diviser divise, décomposer décompose'
 	)
 		.split(', ')
 		.map((pair) => pair.split(' ') as [string, string])
@@ -370,6 +372,9 @@ export function calcTextOf(latex: string, words: readonly CommandWord[]): CalcTe
 		// Le ° tapé (`60\degree`, mesuré dans Chromium) : `60°`, comme en texte (`degrees.ts`)
 		.replace(/\\degree(?![A-Za-z])|(?:\{\})?\^\{\\circ\}/g, '°')
 		.replace(/\{,\}/g, ',')
+		// f′ du champ (`f^{\prime}`, `f^{\prime\prime}`, `f^{\doubleprime}`) : `f'`, `f''`
+		// comme en texte, que la conduite lit comme la dérivée (V218)
+		.replace(/\^\{((?:\\(?:double)?prime\s*)+)\}|\^\\(double)?prime(?![A-Za-z])/g, primes)
 		// Une fraction de nombres, comme la lecture des cartes (`mathfield.ts`) :
 		// `\frac12\,m` est un demi-mètre, `\frac14+\frac13` une somme
 		.replace(/\\d?frac\{(\d+)\}\{(\d+)\}|\\d?frac(\d)(\d)/g, '($1$3/$2$4)')
@@ -380,6 +385,14 @@ export function calcTextOf(latex: string, words: readonly CommandWord[]): CalcTe
 	const [head, ...rest] = text.split(' ');
 	const command = findCommand(words, head ?? '');
 	return { ok: true, text: command === null ? text : [`.${command.french}`, ...rest].join(' ') };
+}
+
+/** Les apostrophes d'un `^{\prime\prime}` ou `^{\doubleprime}` de MathLive. */
+function primes(_: string, group: string | undefined, bareDouble: string | undefined): string {
+	if (group === undefined) return bareDouble === undefined ? "'" : "''";
+	const single = (group.match(/\\prime/g) ?? []).length;
+	const double = (group.match(/\\doubleprime/g) ?? []).length;
+	return "'".repeat(single + 2 * double);
 }
 
 /**

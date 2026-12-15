@@ -16,13 +16,14 @@ couvre:
   - 'src/routes/api/admin/anti-fraud/**'
   - 'src/routes/api/teacher/classes/*/anti-fraud/**'
   - 'scripts/srs/**'
+verifie: 2026-12-08
 ---
 
 # Révisions espacées (SRS / FSRS)
 
 > Remplace les sept fichiers de [`srs/`](../archive/systeme-2026-06/srs/README.md) (juin 2026, archivés), écrits au temps de la
 > « famille A » du référentiel, abandonnée ([ADR 0008](../adr/0008-referentiel-famille-a-abandonne.md)).
-> Vérifié contre le code le 2026-10-11. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
@@ -61,18 +62,18 @@ Quatre sortes de paquets :
 
 ### Serveur — `src/lib/server/srs/`
 
-| Fichier                               | Rôle                                                                                                                                                                                                                                              |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fsrs-actions.ts`                     | **Seul écrivain de la mémoire** : `applyFsrsReview` (lit → `reviewCard` → écrit), `loadOrInitCardStats`, `upsertCardStats` (client service).                                                                                                      |
-| `best-of-day.ts`                      | `reviewBestOfDay` : auto-évaluation, un seul résultat par jour et par question, le meilleur ([ADR 0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md)).                                                                               |
-| `srs-attempt.ts`                      | `recordSrsReviewAttempt` : la trace `skill_attempts` (`student_self`, lieu `review`) d'une révision de modèle.                                                                                                                                    |
-| `../skill-attempts/record-attempt.ts` | `recordStudentAttempt` : cœur de `api/skill-attempts` et des réponses en combat de la Descente — modèle lu au client service, FSRS **puis** trace, puis Programme ; `insertClient` = client qui écrit la trace (service pour le lieu `descente`). |
-| `record-series-reviews.ts`            | `recordSeriesReviews` : FSRS + traces + Programme pour l'envoi d'une évaluation (`evaluation-attempts.ts`) ; une série libre passe par `api/skill-attempts`, question par question.                                                               |
-| `programme-deck.ts`                   | `ensureProgrammeDeck`, `ensureProgrammeDeckCard` : crée le paquet Programme et y ajoute une carte, au client service, idempotent (23505 = déjà là).                                                                                               |
-| `programme-deck-rule.ts`              | `entersProgrammeDeck` : la règle unique d'entrée au Programme (modèle publié, jamais une question de cours — décision Q113).                                                                                                                      |
-| `chapter-deck.ts`                     | Paquet calculé d'un chapitre : `loadChapterDeck`, `loadChapterDecks`, `selectChapterSession`, `summarizeChapterDecks`, `CHAPTER_SESSION_NEW_LIMIT` (10).                                                                                          |
-| `deck-copy.ts`                        | Copie d'un paquet assigné : `planDeckCopies`, `planSectionCopies`, `resolveCardSection`, `findAssignedDeckCopy` (par `source_deck_id`, jamais par le nom).                                                                                        |
-| `curriculum-point-badge.ts`           | Badge de mémoire d'un point du programme : `templateToBadge`, `worstBadge`, `aggregateBadge` (purs), `computePointBadges` (lit la base).                                                                                                          |
+| Fichier                               | Rôle                                                                                                                                                                                                                                                     |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fsrs-actions.ts`                     | **Seul écrivain de la mémoire** : `applyFsrsReview` (lit → `reviewCard` → écrit), `loadOrInitCardStats`, `upsertCardStats` (client service).                                                                                                             |
+| `best-of-day.ts`                      | `reviewBestOfDay` : auto-évaluation, un seul résultat par jour et par question, le meilleur ([ADR 0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md)).                                                                                      |
+| `srs-attempt.ts`                      | `recordSrsReviewAttempt` : la trace `skill_attempts` (`student_self`, lieu `review`) d'une révision de modèle.                                                                                                                                           |
+| `../skill-attempts/record-attempt.ts` | `recordStudentAttempt` : cœur de `api/skill-attempts` et des réponses en combat de la Descente — modèle lu au client service, FSRS **puis** trace, puis Programme ; `insertClient` = client qui écrit la trace (service pour le lieu `descente`).        |
+| `record-series-reviews.ts`            | `recordSeriesReviews` : FSRS + traces + Programme pour l'envoi d'une évaluation (`evaluation-attempts.ts`) et chaque réponse d'un Grand Prix (`grand-prix/race.ts`) ; une série libre passe par `api/skill-attempts`, question par question.             |
+| `programme-deck.ts`                   | `ensureProgrammeDeck`, `ensureProgrammeDeckCard` : crée le paquet Programme et y ajoute une carte, au client service, idempotent : la carte passe par la fonction en base `srs_ensure_programme_card` (serveur seul), qui ne la pose que si elle manque. |
+| `programme-deck-rule.ts`              | `entersProgrammeDeck` : la règle unique d'entrée au Programme (modèle publié, jamais une question de cours — décision Q113).                                                                                                                             |
+| `chapter-deck.ts`                     | Paquet calculé d'un chapitre : `loadChapterDeck`, `loadChapterDecks`, `selectChapterSession`, `summarizeChapterDecks`, `CHAPTER_SESSION_NEW_LIMIT` (10).                                                                                                 |
+| `deck-copy.ts`                        | Copie d'un paquet assigné : `planDeckCopies`, `planSectionCopies`, `resolveCardSection`, `findAssignedDeckCopy` (par `source_deck_id`, jamais par le nom).                                                                                               |
+| `curriculum-point-badge.ts`           | Badge de mémoire d'un point du programme : `templateToBadge`, `worstBadge`, `aggregateBadge` (purs), `computePointBadges` (lit la base).                                                                                                                 |
 
 Hors du dossier, `src/lib/server/course-card-attempts.ts` dit si une tentative porte sur une carte
 de cours, en lisant la base (`question_templates.options`), jamais l'instance envoyée par le
@@ -130,8 +131,7 @@ par `requireTeacherOfClass` (rôle `teacher` seul : le compte admin est refusé 
 (`AntiFraudFlagsList`, `FlagDetailsDialog`, `AntiFraudFilters`), onglet « Surveillance » de
 `dashboard/teacher/classes/[classId]/analytics`. La liste `GET …/flags` rend pour chaque drapeau son
 `point` (`{ id, name }`, lu par `curriculum_points(id, name)`, `null` hors point) et se filtre par
-`?point=<uuid>` ; jusqu'au 2026-11-04 elle lisait une jointure `skills` absente et chaque drapeau
-s'affichait « toutes capacités ».
+`?point=<uuid>`.
 
 ## Le modèle
 
@@ -184,6 +184,7 @@ s'affichait « toutes capacités ».
 | Révision d'un paquet / d'un chapitre            | Réussi → Good (3), Pas réussi → Again (1) (⁵)             | `student_self`, lieu `review` (¹)      |
 | Évaluation (`recordSeriesReviews`)              | juste → Good, faux → Again ; carte = meilleur du jour (⁴) | `auto`, lieu `evaluation` (²)          |
 | Combat de la Descente (`recordCombatAnswer`)    | juste → Good (3), faux → Again (1)                        | `auto`, lieu `descente` (³)            |
+| Grand Prix (`recordSeriesReviews`)              | juste → Good, faux → Again (verdict du serveur)           | `auto`, lieu `grand_prix` (⁶)          |
 
 (¹) `success = note ≥ 2`, note gardée dans `grade` (`recordSrsReviewAttempt`). Avant l'ADR 0038, la
 révision écrivait la source `srs` ; ces anciennes traces se lisent « déclaré », sans réécriture.
@@ -197,6 +198,10 @@ et fin calculées par `evaluationTraceOf` ([evaluations.md](evaluations.md), env
 (³) Même cœur que `api/skill-attempts` (`recordStudentAttempt`), trace écrite au client service
 (la policy élève refuse `descente`) ; graine, réponse et verdict par case, sans durée
 ([descente.md](descente.md), combat).
+
+(⁶) Une réponse à la fois, après la correction par le serveur (`src/lib/server/grand-prix/race.ts`,
+ADR 0052), trace écrite au client service (la policy élève refuse `grand_prix`) ; ni durée, ni fin,
+ni réponse (aucune durée allouée, CHECK de `skill_attempts`).
 
 (⁴) Question posée **en QCM** depuis ses erreurs prévues (chantier `idees-format`, idée 4,
 [questions.md](questions.md)) : juste → **Hard (2)**, demi-réussite, la question revient plus tôt ;
@@ -378,6 +383,10 @@ saute un drapeau identique non résolu de moins de 7 jours, écrit dans `srs_ant
 2. **Paquets Programme et assignés créés par le serveur seul** (`20261004213000_carnets_srs_acces`) :
    aucun compte connecté ne pose `is_assigned`, `is_auto_managed` ni `source_deck_id`.
    Les cartes du Programme aussi (`20261003100000_srs_cards_insert_policy_service_role`).
+   La carte est posée par `srs_ensure_programme_card` (`20261213110924_srs_carte_programme_sans_doublon`),
+   réservée à `service_role` : `on conflict do nothing` sur l'index partiel `uq_srs_cards_deck_template`,
+   que l'upsert de l'API ne sait pas viser (42P10). Une réponse sur un modèle déjà vu ne coûte plus une
+   insertion en échec.
 3. **FSRS avant la trace** sur `api/skill-attempts` : si la mémoire échoue → 500, pas de
    `skill_attempts` (fail-loud). Sur les révisions, l'ordre est le même, mais une trace ratée
    n'annule pas la révision (et la carte n'entre alors pas au Programme).
@@ -459,7 +468,3 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
   contrôle »). Serveur, policies et tests d'intégration sont en place ; manquent les écrans
   (rattacher un paquet côté prof, bouton « Tout réviser » côté élève). À construire le jour où un
   contrôle se prépare avec un paquet de chapitre ; ne pas les supprimer comme code mort.
-
----
-
-Vérifié contre le code le 2026-10-11.

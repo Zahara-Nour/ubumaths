@@ -72,7 +72,7 @@ const PATTERN_RULE_DESCRIPTIONS: Readonly<Record<string, string>> = {
 	'trinomial-integer-form': 'Factorisation à coefficients entiers',
 	'evident-root': 'Factorisation par (x - r), r racine évidente',
 	'develop-to-factor': 'Développement et réduction, pour faire apparaître une forme connue',
-	// Le résultat de `developper` (`expand.ts`)
+	// Le résultat de `expanded` (`expand.ts`)
 	expand: 'Développement et réduction',
 
 	// ---- valeur absolue -------------------------------------------------------
@@ -117,6 +117,7 @@ const PATTERN_RULE_DESCRIPTIONS: Readonly<Record<string, string>> = {
 	'ln-exp': 'Inverses : ln(eˣ) = x',
 	'exp-ln': 'Inverses : exp(ln(x)) = x',
 	'exp-n-ln': 'Inverses : exp(n·ln(x)) = xⁿ',
+	'exp-n-ln-inverse': 'Inverses : exp(n·ln(x)) = xⁿ',
 	'exp-product': 'exp(a) × exp(b) = exp(a + b)',
 	'pow-neg-one': 'Puissance −1 : a⁻¹ = 1/a',
 	'ln-one': 'ln(1) = 0',
@@ -146,6 +147,7 @@ const PATTERN_RULE_DESCRIPTIONS: Readonly<Record<string, string>> = {
 	'sqrt-zero': '√0 = 0',
 	'sqrt-square': '√(a²) = |a|',
 	'square-sqrt': '(√a)² = a (a positif)',
+	'half-power-of-square': 'On utilise $(a^2)^{\\frac{1}{2}} = \\sqrt{a^2} = |a|$',
 
 	// ---- règles de normalize dont le texte écrit `^` (V25) ---------------------
 	// La prose est rendue par `InlineMarkdown` : un `^` hors des `$…$` s'afficherait
@@ -166,6 +168,23 @@ function getPatternRuleDescription(name: string): string | undefined {
 	return PATTERN_RULE_DESCRIPTIONS[name];
 }
 
+/** Les titres par défaut des étapes d'un calcul de nombres (`number-calculation.ts`). */
+const NUMBER_CALCULATION_DESCRIPTIONS: Readonly<Record<string, string>> = {
+	'complex-conjugate':
+		'On multiplie le numérateur et le dénominateur par le conjugué du dénominateur',
+	'complex-conjugate-denominator': 'On calcule le dénominateur : (a − bi)(a + bi) = a² + b²',
+	'complex-divide': 'On divise la partie réelle et la partie imaginaire par le dénominateur',
+	'rationalize-difference-squares': 'On utilise (a − b)(a + b) = a² − b²',
+	'rationalize-compute-denominator': 'On calcule le dénominateur',
+	'rationalize-finish': 'On simplifie',
+	'inverse-trig-remarkable-value': 'Valeur remarquable',
+	'factorial-zero': 'Par convention, 0! = 1',
+	'factorial-expand': 'On écrit la factorielle en produit',
+	'factorial-cancel': 'On simplifie par la factorielle commune',
+	'factorial-compute': 'On calcule',
+	'binomial-formula': 'On utilise binom(n, k) = n(n − 1)…(n − k + 1)/k!'
+};
+
 /**
  * Public default-description resolver consulted by `pipeline.ts`.
  *
@@ -180,10 +199,18 @@ function getPatternRuleDescription(name: string): string | undefined {
 export function getPedagogicalSimplifyRuleDescription(name: string): string {
 	const pattern = getPatternRuleDescription(name);
 	if (pattern !== undefined) return pattern;
-	// Les gestes de `tidy` (`reduire` et `auto`, chantier simplify-carte § 33)
+	// Les gestes de `tidy` (`reduced` et `cleanest`, chantier simplify-carte § 33)
 	if (name in TIDY_RULE_DESCRIPTIONS) return TIDY_RULE_DESCRIPTIONS[name as TidyRule];
 	if (name === 'fraction-factorise') return 'On factorise pour faire apparaître un facteur commun';
 	if (name === 'fraction-develop') return 'On développe et on réduit';
+	if (name === 'quotient-nonzero-self') return 'On simplifie par un facteur qui ne s’annule jamais';
+	if (name === 'sqrt-write-as-square') return 'On écrit le nombre sous la racine comme un carré';
+	if (name === 'sqrt-cancel') return 'On simplifie par la racine';
+	if (name === 'same-denominator') return 'On met les fractions au même dénominateur';
+	if (name === 'same-denominator-merge') return 'On écrit une seule fraction';
+	if (name === 'same-denominator-numerator') return 'On réduit le numérateur';
+	// Calcul de nombres (outil 122) : chaque étape a son titre, celui-ci est le défaut
+	if (name in NUMBER_CALCULATION_DESCRIPTIONS) return NUMBER_CALCULATION_DESCRIPTIONS[name];
 	// Falls back to the normalize-side dictionary, which itself returns
 	// `"Règle : <name>"` for truly unknown names.
 	return getNormalizeRuleDescription(name);
@@ -197,7 +224,7 @@ export type TitleFn = (step: PedagogicalSimplifyStep) => string;
 export type ExplainFn = (step: PedagogicalSimplifyStep) => string | undefined;
 
 // =============================================================================
-// Titres qui nomment a et b, Δ et les racines (stratégies de `factoriser`)
+// Titres qui nomment a et b, Δ et les racines (stratégies de `factored`)
 // =============================================================================
 
 const SUPERSCRIPT_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
@@ -390,6 +417,7 @@ const LYCEE_TITLES: RuleFnMap<TitleFn> = {
 	'ln-exp': () => 'ln et exp sont réciproques : ln(eˣ) = x',
 	'exp-ln': () => 'ln et exp sont réciproques : exp(ln(x)) = x',
 	'exp-n-ln': () => 'ln et exp sont réciproques : exp(n·ln(x)) = exp(ln(xⁿ)) = xⁿ',
+	'exp-n-ln-inverse': () => 'ln et exp sont réciproques : exp(n·ln(x)) = exp(ln(xⁿ)) = xⁿ',
 	'ln-product': () => 'ln(a·b) = ln(a) + ln(b)',
 	'ln-quotient': () => 'ln(a/b) = ln(a) - ln(b)',
 	'ln-quotient-combine': () => 'ln(a) - ln(b) = ln(a/b)',
@@ -408,7 +436,8 @@ const LYCEE_TITLES: RuleFnMap<TitleFn> = {
 	// radicaux
 	'sqrt-product': () => '√(a·b) = √a · √b',
 	'sqrt-square': () => '√(a²) = |a|',
-	// tidy-side (`reduire`, `auto`) : les mots des étapes de normalize qu'elles remplacent
+	'half-power-of-square': () => 'On utilise $(a^2)^{\\frac{1}{2}} = \\sqrt{a^2} = |a|$',
+	// tidy-side (`reduced`, `cleanest`) : les mots des étapes de normalize qu'elles remplacent
 	'tidy-extract-radicals': () => 'On simplifie le radical',
 	'tidy-power-to-root': () => 'On écrit la puissance avec une racine carrée',
 	'tidy-fold-numbers': tidyTitle('On calcule les nombres'),
@@ -534,7 +563,7 @@ const LYCEE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
 		'On additionne (ou soustrait) les coefficients des termes ayant la même partie variable.',
 	'simplify-fraction': () => 'On divise numérateur et dénominateur par leur PGCD.',
 	'radical-simplify': () => 'On extrait du radical les facteurs qui sont des carrés parfaits.',
-	// tidy-side et fractions de `auto` (chantier simplify-carte § 33)
+	// tidy-side et fractions de `cleanest` (chantier simplify-carte § 33)
 	'tidy-collect-like-terms': () =>
 		'On additionne (ou soustrait) les coefficients des termes ayant la même partie variable.',
 	'tidy-extract-radicals': () => 'On extrait du radical les facteurs qui sont des carrés parfaits.',
@@ -556,6 +585,40 @@ const LYCEE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
 		'Pour simplifier une fraction, on factorise son numérateur et son dénominateur : un facteur commun aux deux peut alors disparaître.',
 	'fraction-cancel': () =>
 		'Un facteur commun au numérateur et au dénominateur se simplifie, à condition de ne pas être nul : la simplification ne vaut que pour les valeurs qui ne l’annulent pas.',
+	// Calcul de nombres (outil 122, `number-calculation.ts`)
+	'complex-conjugate': () =>
+		'Multiplier le numérateur et le dénominateur par un même nombre non nul ne change pas le quotient. Avec le conjugué, le dénominateur devient un réel : (a − bi)(a + bi) = a² + b².',
+	'complex-conjugate-denominator': () =>
+		'Un nombre complexe multiplié par son conjugué donne un réel positif : (a − bi)(a + bi) = a² − (bi)² = a² + b², car i² = −1.',
+	'complex-divide': () =>
+		'On écrit le résultat sous forme algébrique a + bi : la partie réelle et la partie imaginaire sont chacune divisées par le dénominateur.',
+	'rationalize-conjugate': () =>
+		'Multiplier le numérateur et le dénominateur par un même nombre non nul ne change pas le quotient. Avec la quantité conjuguée, la racine disparaît du dénominateur : (a − b)(a + b) = a² − b².',
+	'rationalize-difference-squares': () =>
+		'Le produit d’une somme par la différence des deux mêmes termes est la différence de leurs carrés ; le carré d’une racine carrée est le nombre sous la racine.',
+	'inverse-trig-remarkable-value': () =>
+		'arcsin, arccos et arctan donnent l’angle dont on connaît le sinus, le cosinus ou la tangente, pris dans [−π/2 ; π/2] pour arcsin et arctan, dans [0 ; π] pour arccos.',
+	'factorial-zero': () => 'On pose 0! = 1 : ainsi n! = n × (n − 1)! vaut aussi pour n = 1.',
+	'factorial-expand': () =>
+		'n! est le produit des entiers de 1 à n : n! = n × (n − 1) × … × 2 × 1.',
+	'factorial-cancel': () =>
+		'Le même facteur est au numérateur et au dénominateur : il se simplifie (il n’est pas nul).',
+	'binomial-formula': () =>
+		'Le coefficient binomial compte les façons de choisir k objets parmi n : n(n − 1)…(n − k + 1) choix ordonnés, divisés par les k! ordres possibles.',
+	'sqrt-write-as-square': () =>
+		'Pour u ≥ 0, (√u)² = u : le numérateur fait paraître la racine du dénominateur.',
+	'sqrt-cancel': () =>
+		'Un facteur commun au numérateur et au dénominateur se simplifie, à condition de ne pas être nul : √u ne s’annule pas pour u > 0.',
+	'quotient-nonzero-self': () =>
+		'Un nombre non nul divisé par lui-même vaut 1. Le dénominateur ne s’annule jamais : la simplification vaut pour toutes les valeurs, sans condition.',
+	'same-denominator': () =>
+		'Pour additionner des fractions, on les écrit avec le même dénominateur : on multiplie le numérateur et le dénominateur de chacune par les facteurs qui lui manquent.',
+	'same-denominator-merge': () =>
+		'Des fractions de même dénominateur s’additionnent en additionnant leurs numérateurs.',
+	'same-denominator-numerator': () =>
+		'On développe le numérateur et on regroupe les termes semblables ; le dénominateur reste écrit en produit.',
+	'half-power-of-square': () =>
+		'L’exposant 1/2 est la racine carrée : $(a^2)^{\\frac{1}{2}} = \\sqrt{a^2}$. Et $\\sqrt{a^2} = |a|$, car a et −a ont le même carré.',
 	'sqrt-extract-perfect-square': () =>
 		'On extrait du radical les facteurs qui sont des carrés parfaits.',
 	// « développer » rédigé (`expand-steps.ts`) : le titre est dans la description

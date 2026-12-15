@@ -202,12 +202,23 @@ export const FROM_FREE_PRACTICE = 'travail-libre';
 export const CART_RETURN: ReturnLink = { href: '/automaths/panier', label: 'Retour à ma série' };
 const FREE_PRACTICE_RETURN: ReturnLink = { href: '/automaths', label: 'Choisir un autre thème' };
 
+/** Origine d'une série lancée par la page « Mes séries » du prof (`?depuis=series`) */
+export const FROM_SERIES = 'series';
+const SERIES_RETURN: ReturnLink = {
+	href: '/dashboard/teacher/series',
+	label: 'Retour à mes séries'
+};
+
 /**
  * Retour d'un entraînement : la page de travail libre s'il en vient (chantier
- * `travail-libre`), le panier sinon (série composée dans le catalogue).
+ * `travail-libre`), « Mes séries » si le prof l'y a lancée (chantier
+ * `series-tuiles`), le panier sinon (série composée dans le catalogue).
  */
 export function practiceReturn(searchParams: ReadonlyURLSearchParams): ReturnLink {
-	return searchParams.get(FROM_PARAM) === FROM_FREE_PRACTICE ? FREE_PRACTICE_RETURN : CART_RETURN;
+	const from = searchParams.get(FROM_PARAM);
+	if (from === FROM_FREE_PRACTICE) return FREE_PRACTICE_RETURN;
+	if (from === FROM_SERIES) return SERIES_RETURN;
+	return CART_RETURN;
 }
 
 /**
@@ -274,4 +285,41 @@ export function evaluationResultsReturn(searchParams: ReadonlyURLSearchParams): 
 		return { href: studentFollowUpHref(studentId), label: 'Retour au suivi' };
 	}
 	return { href: '/dashboard/teacher/assessments', label: 'Retour aux contrôles' };
+}
+
+// ============================================================================
+// APERÇU D'UN MODÈLE DE CHAPITRE (prof) — « Voir comme un élève ». Chaque
+// ressource ouvre la page que le professeur a déjà pour elle (exercice, fiche,
+// série) ; cette page revient à l'aperçu par `?depuis=apercu-modele&modele=<uuid>`.
+// ============================================================================
+
+const TEMPLATE_PREVIEW_FROM = 'apercu-modele';
+const TEMPLATE_PARAM = 'modele';
+
+export function templatePreviewHref(templateId: string): string {
+	return `/dashboard/teacher/contenu/templates/${templateId}/apercu`;
+}
+
+/** Ajoute à la page d'une ressource de quoi revenir à l'aperçu du modèle. */
+export function fromTemplatePreview(pageHref: string, templateId: string): string {
+	return `${pageHref}?${FROM_PARAM}=${TEMPLATE_PREVIEW_FROM}&${TEMPLATE_PARAM}=${encodeURIComponent(templateId)}`;
+}
+
+/**
+ * Retour à l'aperçu si la page est ouverte depuis lui, `null` sinon (la page
+ * garde alors son retour habituel). Le modèle vient de l'URL : un UUID, jamais
+ * une adresse libre.
+ */
+export function templatePreviewReturn(
+	searchParams: ReadonlyURLSearchParams | URLSearchParams
+): ReturnLink | null {
+	const templateId = searchParams.get(TEMPLATE_PARAM);
+	if (
+		searchParams.get(FROM_PARAM) === TEMPLATE_PREVIEW_FROM &&
+		templateId &&
+		UUID_PATTERN.test(templateId)
+	) {
+		return { href: templatePreviewHref(templateId), label: 'Retour à l’aperçu' };
+	}
+	return null;
 }

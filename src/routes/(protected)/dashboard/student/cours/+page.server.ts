@@ -38,7 +38,9 @@ export const load: PageServerLoad = async ({ locals }) => {
 		`
 		)
 		.eq('is_visible', true)
-		.order('display_order', { ascending: true });
+		.order('display_order', { ascending: true })
+		// À rang égal, le même départage que la liste du professeur et le lien du cours.
+		.order('id', { ascending: true });
 
 	if (chaptersError) {
 		logger.error('[Student Cours] Error fetching chapters:', chaptersError);

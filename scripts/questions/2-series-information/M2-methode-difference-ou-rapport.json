@@ -1,0 +1,282 @@
+{
+	"id": "b752e9ac-634a-45f8-84b5-e8a51f4edd24",
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > comparaison et encadrement",
+		"point": "2-427"
+	},
+	"title": "Méthode : comparer par une différence ou par un rapport",
+	"description": "Choisir la comparaison : « de plus » → différence, « fois plus » → rapport, fractions → différence, puissances → rapport, x² + 9 et 6x → différence (pièges : l'autre comparaison, somme, produit)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Deux forfaits de téléphone coûtent $A$ € et $B$ € par mois. On veut savoir combien d'euros de plus coûte le forfait $A$. Quelle comparaison choisir ?\n\n```choix\n- calculer la différence\n- calculer le rapport\n- calculer la somme\n- calculer le produit\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Combien d'euros de plus » : c'est une variation additive, $\\textcolor{{{color:primary.0}}}{A-B}$."
+				]
+			},
+			"hint": "Que demande la question : « combien de plus », ou « combien de fois plus » ?"
+		},
+		{
+			"statement": "La ville $A$ compte $a$ habitants, la ville $B$ en compte $b$. On veut savoir combien de fois plus d'habitants compte $A$. Quelle comparaison choisir ?\n\n```choix\n- calculer le rapport\n- calculer la différence\n- calculer la somme\n- calculer le produit\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Combien de fois plus » : c'est une variation multiplicative, $\\textcolor{{{color:primary.0}}}{\\dfrac{a}{b}}$ (deux nombres strictement positifs)."
+				]
+			},
+			"hint": "Que demande la question : « combien de plus », ou « combien de fois plus » ?"
+		},
+		{
+			"statement": "On veut comparer $\\dfrac{7}{9}$ et $\\dfrac{5}{6}$. Quelle comparaison choisir ?\n\n```choix\n- calculer la différence\n- calculer le rapport\n- calculer la somme\n- calculer le produit\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le signe de la différence se lit après réduction au même dénominateur : $\\dfrac{7}{9}-\\dfrac{5}{6}=\\dfrac{14-15}{18}=-\\dfrac{1}{18}<0$, donc $\\textcolor{{{color:primary.0}}}{\\dfrac{7}{9}<\\dfrac{5}{6}}$."
+				]
+			},
+			"hint": "Que demande la question : « combien de plus », ou « combien de fois plus » ?"
+		},
+		{
+			"statement": "On veut comparer $3\\times10^{8}$ et $4\\times10^{9}$. Quelle comparaison choisir ?\n\n```choix\n- calculer le rapport\n- calculer la différence\n- calculer la somme\n- calculer le produit\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec des puissances, le rapport se simplifie : $\\dfrac{4\\times10^{9}}{3\\times10^{8}}=\\dfrac{40}{3}>1$, donc $\\textcolor{{{color:primary.0}}}{4\\times10^{9}>3\\times10^{8}}$, plus de $13$ fois plus grand."
+				]
+			},
+			"hint": "Que demande la question : « combien de plus », ou « combien de fois plus » ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, on veut comparer $x^2+9$ et $6x$. Quelle comparaison choisir ?\n\n```choix\n- calculer la différence\n- calculer le rapport\n- calculer la somme\n- calculer le produit\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$6x$ peut être négatif ou nul : le rapport ne convient pas.",
+					"$x^2+9-6x=(x-3)^2\\geqslant0$, donc $\\textcolor{{{color:primary.0}}}{x^2+9\\geqslant6x}$."
+				]
+			},
+			"hint": "Que demande la question : « combien de plus », ou « combien de fois plus » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "différence",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rapport",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "rapport",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "différence",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rapport",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "rapport",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "différence",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rapport (signe inconnu)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

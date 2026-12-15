@@ -1,0 +1,97 @@
+{
+	"id": "05806bad-c688-4564-a458-70e2f9729de9",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Périmètres > rectangle",
+		"point": "6-199"
+	},
+	"title": "Méthode : la largeur d'un rectangle d'après son périmètre",
+	"description": "Choix de la démarche : largeur = périmètre ÷ 2 − longueur (valeurs tirées ; pièges : P − L, ÷ 4, ÷ 2 seulement)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un rectangle a un périmètre de ${{p}}~\\unit{cm}$ et une longueur de ${{L}}~\\unit{cm}$. Comment trouver sa largeur ?\n\n```choix\n- Diviser ${{p}}$ par $2$, puis retirer ${{L}}$\n- Retirer ${{L}}$ de ${{p}}$\n- Diviser ${{p}}$ par $4$\n- Diviser ${{p}}$ par $2$, et s'arrêter là\n```",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "6..12"
+				},
+				{
+					"name": "l",
+					"expression": "2..5"
+				},
+				{
+					"name": "p",
+					"expression": "eval:2*(L+l)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le tour du rectangle, c'est deux fois « une longueur plus une largeur ». La moitié du périmètre, ${{p}} \\div 2$, vaut donc une longueur plus une largeur.",
+					"On retire ensuite la longueur : la largeur est $\\textcolor{{{color:primary.0}}}{{{p}} \\div 2 - {{L}}}$.",
+					"Retirer ${{L}}$ de ${{p}}$ oublie qu'il y a deux longueurs et deux largeurs. Diviser par $4$ ne marche que pour un carré. La moitié du périmètre contient encore la longueur."
+				]
+			},
+			"hint": "La moitié du tour du rectangle, c'est quelles longueurs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "÷ 2 puis − L",
+			"variationIndex": 0,
+			"variables": {
+				"L": "8",
+				"l": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : P − L",
+			"variationIndex": 0,
+			"variables": {
+				"L": "8",
+				"l": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 4",
+			"variationIndex": 0,
+			"variables": {
+				"L": "8",
+				"l": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 2 seulement",
+			"variationIndex": 0,
+			"variables": {
+				"L": "8",
+				"l": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

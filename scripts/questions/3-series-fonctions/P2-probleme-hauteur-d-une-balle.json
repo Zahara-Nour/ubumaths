@@ -1,0 +1,268 @@
+{
+	"id": "4e2defd2-ad85-444a-8338-52319feee2a9",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions",
+		"point": "3-039"
+	},
+	"title": "Problème : hauteur d'une balle lue sur sa courbe",
+	"description": "Hauteur d'une balle en fonction du temps, lue sur sa courbe : une image, puis les deux instants où elle est à une hauteur donnée (erreurs : graduation, temps recopié, un seul instant, sommet)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance une balle vers le haut. La courbe ci-dessous donne sa hauteur $h(t)$, en mètres, en fonction du temps $t$, en secondes.\n\n```courbe\nx: -1 ; 7\ny: -1 ; 10\ngrille: 1 ; 1\naxes: x = Temps (s) ; y = Hauteur (m)\nf(x) = 9-(x-3)^2 sur [0 ; 6]   bleu   nom=C_h\ntaille: moyenne\ndescription: Courbe en forme d'arche : la balle monte, atteint son point le plus haut, puis redescend.\n```\n\nQuelle est la hauteur de la balle au bout de $1$ s ?\n\n$h(1)=?$ m\n\nÀ quels instants la balle est-elle à $8$ m de haut ?\n\nL'ensemble des instants est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"message": "Relis la graduation : le point est sur la ligne juste au-dessus.",
+							"label": "Graduation au-dessous"
+						},
+						{
+							"answer": "6",
+							"message": "Relis la graduation : le point est sur la ligne juste en dessous.",
+							"label": "Graduation au-dessus"
+						},
+						{
+							"answer": "1",
+							"message": "Tu as recopié le temps : la hauteur se lit sur l'axe des ordonnées.",
+							"label": "Temps recopié"
+						}
+					]
+				},
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ 2 ; 4 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{2\\}",
+							"message": "La balle passe deux fois à cette hauteur : en montant, puis en descendant.",
+							"label": "Premier instant seulement"
+						},
+						{
+							"answer": "\\{4\\}",
+							"message": "La balle passe deux fois à cette hauteur : en montant, puis en descendant.",
+							"label": "Second instant seulement"
+						},
+						{
+							"answer": "\\{3\\}",
+							"message": "C'est l'instant où la balle est la plus haute, pas celui où elle est à cette hauteur.",
+							"label": "Instant du sommet"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $1$ sur l'axe du temps, on monte jusqu'à la courbe, on lit la hauteur : $h(1)=\\textcolor{{{color:primary.0}}}{5}$ m.",
+					"On part de $8$ sur l'axe des hauteurs, on trace l'horizontale : elle coupe la courbe en deux points.",
+					"La balle est à $8$ m aux instants $\\textcolor{{{color:primary.0}}}{\\{2\\,;\\,4\\}}$ (en montant, puis en descendant)."
+				]
+			},
+			"hint": "Le temps est en abscisse, la hauteur en ordonnée. Image : verticale depuis le temps ; instants : horizontale depuis la hauteur, tous les points."
+		},
+		{
+			"statement": "On lance une balle vers le haut. La courbe ci-dessous donne sa hauteur $h(t)$, en mètres, en fonction du temps $t$, en secondes.\n\n```courbe\nx: -1 ; 5\ny: -1 ; 9\ngrille: 1 ; 1\naxes: x = Temps (s) ; y = Hauteur (m)\nf(x) = 8-(x-2)^2 sur [0 ; 4]   bleu   nom=C_h\ntaille: moyenne\ndescription: Courbe en forme d'arche : la balle monte, atteint son point le plus haut, puis redescend.\n```\n\nQuelle est la hauteur de la balle au bout de $1$ s ?\n\n$h(1)=?$ m\n\nÀ quels instants la balle est-elle à $4$ m de haut ?\n\nL'ensemble des instants est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "7",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"message": "Relis la graduation : le point est sur la ligne juste au-dessus.",
+							"label": "Graduation au-dessous"
+						},
+						{
+							"answer": "8",
+							"message": "Relis la graduation : le point est sur la ligne juste en dessous.",
+							"label": "Graduation au-dessus"
+						},
+						{
+							"answer": "1",
+							"message": "Tu as recopié le temps : la hauteur se lit sur l'axe des ordonnées.",
+							"label": "Temps recopié"
+						}
+					]
+				},
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ 0 ; 4 \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{0\\}",
+							"message": "La balle passe deux fois à cette hauteur : en montant, puis en descendant.",
+							"label": "Premier instant seulement"
+						},
+						{
+							"answer": "\\{4\\}",
+							"message": "La balle passe deux fois à cette hauteur : en montant, puis en descendant.",
+							"label": "Second instant seulement"
+						},
+						{
+							"answer": "\\{2\\}",
+							"message": "C'est l'instant où la balle est la plus haute, pas celui où elle est à cette hauteur.",
+							"label": "Instant du sommet"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $1$ sur l'axe du temps, on monte jusqu'à la courbe, on lit la hauteur : $h(1)=\\textcolor{{{color:primary.0}}}{7}$ m.",
+					"On part de $4$ sur l'axe des hauteurs, on trace l'horizontale : elle coupe la courbe en deux points.",
+					"La balle est à $4$ m aux instants $\\textcolor{{{color:primary.0}}}{\\{0\\,;\\,4\\}}$ (en montant, puis en descendant)."
+				]
+			},
+			"hint": "Le temps est en abscisse, la hauteur en ordonnée. Image : verticale depuis le temps ; instants : horizontale depuis la hauteur, tous les points."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "\\{2;4\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Graduation au-dessous",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "\\{2;4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la graduation : le point est sur la ligne juste au-dessus."
+			}
+		},
+		{
+			"description": "Erreur : Graduation au-dessus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6", "\\{2;4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la graduation : le point est sur la ligne juste en dessous."
+			}
+		},
+		{
+			"description": "Erreur : Temps recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "\\{2;4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le temps : la hauteur se lit sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Erreur : Premier instant seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "\\{2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La balle passe deux fois à cette hauteur : en montant, puis en descendant."
+			}
+		},
+		{
+			"description": "Erreur : Second instant seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "\\{4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La balle passe deux fois à cette hauteur : en montant, puis en descendant."
+			}
+		},
+		{
+			"description": "Erreur : Instant du sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "\\{3\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'instant où la balle est la plus haute, pas celui où elle est à cette hauteur."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7", "\\{0;4\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Graduation au-dessous",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["6", "\\{0;4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la graduation : le point est sur la ligne juste au-dessus."
+			}
+		},
+		{
+			"description": "Erreur : Graduation au-dessus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["8", "\\{0;4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la graduation : le point est sur la ligne juste en dessous."
+			}
+		},
+		{
+			"description": "Erreur : Temps recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "\\{0;4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le temps : la hauteur se lit sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Erreur : Premier instant seulement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7", "\\{0\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La balle passe deux fois à cette hauteur : en montant, puis en descendant."
+			}
+		},
+		{
+			"description": "Erreur : Second instant seulement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7", "\\{4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La balle passe deux fois à cette hauteur : en montant, puis en descendant."
+			}
+		},
+		{
+			"description": "Erreur : Instant du sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7", "\\{2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'instant où la balle est la plus haute, pas celui où elle est à cette hauteur."
+			}
+		}
+	]
+}

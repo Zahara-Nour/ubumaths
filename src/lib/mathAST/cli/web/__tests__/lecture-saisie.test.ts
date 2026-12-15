@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { WebReplEngine } from '../web-repl-engine';
+import { consoleSession } from './console-session';
 import { ANGLE_POWER_MESSAGE, PI_IN_LETTERS_MESSAGE, readTypedLine } from '../../core/typed-line';
 import { STRAY_DEGREE_MESSAGE } from '../../core/degrees';
 
@@ -13,11 +13,9 @@ import { STRAY_DEGREE_MESSAGE } from '../../core/degrees';
 // Fonctions
 // =============================================================================
 
+/** Les lignes enchaînées sur la mémoire des objets (PR C9b) ; la réponse de la dernière. */
 function run(...lines: string[]) {
-	const engine = new WebReplEngine();
-	let result = engine.execute(lines[0]);
-	for (const line of lines.slice(1)) result = engine.execute(line);
-	return result;
+	return consoleSession(...lines.slice(0, -1)).run(lines[lines.length - 1]);
 }
 
 // =============================================================================

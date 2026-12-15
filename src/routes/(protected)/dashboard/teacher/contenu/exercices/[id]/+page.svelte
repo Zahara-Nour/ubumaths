@@ -5,6 +5,7 @@
 	import { browser } from '$app/env';
 	import ExerciseForm from '#lib/components/exercises/ExerciseForm.svelte';
 	import ExerciseVersionsBar from '#lib/components/exercises/ExerciseVersionsBar.svelte';
+	import AddExerciseToJournalDialog from '#lib/components/journal/AddExerciseToJournalDialog.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
@@ -30,8 +31,10 @@
 		Loader2,
 		ListTodo,
 		ChevronRight,
-		ChevronDown
+		ChevronDown,
+		FolderTree
 	} from '@lucide/svelte';
+	import { templatePreviewReturn } from '#lib/navigation/return-links.ts';
 	import { worksheetReturnHref } from '#lib/worksheets/exercise-edit-link.ts';
 	import { generateExerciseTypst } from '#lib/exercises/typst/exercise-typst-generator.ts';
 	import { getTypstService, PRIORITY } from '#lib/typst/service/index.ts';
@@ -51,6 +54,7 @@
 	import type { ExerciseShareToken } from '#lib/exercises/types.ts';
 	import { getExerciseContentSafe } from '#lib/exercises/types.ts';
 	import ProgrammePointLabel from '#lib/components/programme/ProgrammePointLabel.svelte';
+	import ExerciseNotionsEditor from '#lib/components/exercises/ExerciseNotionsEditor.svelte';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
 	import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 
@@ -68,6 +72,9 @@
 
 	/** Ouverte depuis une fiche (`?fiche=<uuid>`) : bouton « Retour à la fiche » */
 	const worksheetReturn = $derived(worksheetReturnHref(page.url.searchParams));
+
+	/** Ouverte depuis l'aperçu d'un modèle de chapitre : retour à l'aperçu */
+	const previewReturn = $derived(templatePreviewReturn(page.url.searchParams));
 
 	/**
 	 * Update URL when variation changes (without triggering navigation)
@@ -500,10 +507,14 @@
 </svelte:head>
 
 <div class="container mx-auto py-6">
-	<BackLink
-		href={worksheetReturn ?? '/dashboard/teacher/contenu/exercices'}
-		label={worksheetReturn ? 'Retour à la fiche' : `Retour aux ${lore.learning.exercise}s`}
-	/>
+	{#if previewReturn}
+		<BackLink href={previewReturn.href} label={previewReturn.label} />
+	{:else}
+		<BackLink
+			href={worksheetReturn ?? '/dashboard/teacher/contenu/exercices'}
+			label={worksheetReturn ? 'Retour à la fiche' : `Retour aux ${lore.learning.exercise}s`}
+		/>
+	{/if}
 	<div class="mb-6 flex items-start justify-between">
 		<div class="flex items-center gap-3">
 			<div>
@@ -565,7 +576,10 @@
 				Partager
 			</Button>
 
-			<!-- Assignments Quick Access -->
+			<!-- Toute la classe : par le cahier de texte (ADR 0053 ; mon-travail PR 8) -->
+			<AddExerciseToJournalDialog exerciseId={data.exercise.id} />
+
+			<!-- Élèves choisis : « Donner » -->
 			{#if data.assignmentCount > 0}
 				<Card.Root class="w-64">
 					<Card.Content class="p-4">
@@ -573,7 +587,7 @@
 							<div class="flex items-center gap-2">
 								<Users class="h-5 w-5 text-muted-foreground" />
 								<div>
-									<div class="text-sm font-medium">Assignations</div>
+									<div class="text-sm font-medium">Donné à des élèves</div>
 									<div class="text-xs text-muted-foreground">
 										{data.assignmentCount} active{data.assignmentCount > 1 ? 's' : ''}
 									</div>
@@ -595,7 +609,7 @@
 					href="/dashboard/teacher/contenu/exercices/{data.exercise.id}/assign"
 				>
 					<Users class="mr-2 h-4 w-4" />
-					Assigner
+					Donner à des élèves
 				</Button>
 			{/if}
 		</div>
@@ -620,6 +634,27 @@
 		/>
 	{/key}
 
+	<!-- Notions (rangement dans l'arbre, D41) : elles disent quels points se cochent plus bas -->
+	<Card.Root class="mt-6">
+		<Card.Header>
+			<Card.Title class="flex items-center gap-2">
+				<FolderTree class="h-5 w-5 text-primary" />
+				Notions
+			</Card.Title>
+			<Card.Description>
+				Range cette {lore.learning.exercise} sur ses notions : leurs points du programme deviennent cochables
+				ci-dessous. L’étoile marque la notion principale.
+			</Card.Description>
+		</Card.Header>
+		<Card.Content>
+			<ExerciseNotionsEditor
+				exerciseId={data.exercise.id}
+				nodes={data.nodes}
+				notions={data.notions}
+			/>
+		</Card.Content>
+	</Card.Root>
+
 	<!-- Points de programme (tagging → couverture auto dans le cahier de texte) -->
 	<Card.Root class="mt-6">
 		<Card.Header>
@@ -635,8 +670,8 @@
 		<Card.Content class="space-y-4">
 			{#if data.exerciseUnranked}
 				<p class="text-sm text-muted-foreground">
-					Cette {lore.learning.exercise} n’est rangée dans aucune notion : aucun point du programme ne
-					peut lui être associé.
+					Cette {lore.learning.exercise} n’est rangée dans aucune notion : ajoute une notion ci-dessus
+					pour cocher ses points du programme.
 				</p>
 			{:else if data.curriculumByGrade.length === 0}
 				<p class="text-sm text-muted-foreground">

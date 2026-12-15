@@ -1,7 +1,7 @@
 /**
  * GET /api/dictionnaire (ADR 0022, comportement 3 de
  * docs/wip/dictionnaire-en-base-spec.md) : une réponse publique, gardée en
- * cache ; une lecture fraîche pour l'admin seulement.
+ * cache ; une lecture fraîche pour le prof seulement (écart D43 : avant, l'admin).
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -57,7 +57,7 @@ describe('GET /api/dictionnaire', () => {
 		expect(loadDictionary).toHaveBeenCalledWith({}, { fresh: false });
 	});
 
-	it.each<Who>(['admin', 'prof élevé'])(
+	it.each<Who>(['prof', 'prof élevé'])(
 		'3. lecture fraîche, jamais en cache, pour %s',
 		async (who) => {
 			const { response, headers } = call(who, '?frais=1760000000000');
@@ -67,7 +67,7 @@ describe('GET /api/dictionnaire', () => {
 		}
 	);
 
-	it.each<Who>(['visiteur', 'élève', 'prof'])(
+	it.each<Who>(['visiteur', 'élève', 'admin'])(
 		'?frais est ignoré pour %s : la base n’est pas relue à volonté',
 		async (who) => {
 			const { response, headers } = call(who, '?frais=1');

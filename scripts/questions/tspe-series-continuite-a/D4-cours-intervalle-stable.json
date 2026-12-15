@@ -1,0 +1,179 @@
+{
+	"id": "f8782027-9255-49bd-a542-f41798006593",
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TSPE-432"
+	},
+	"title": "Cours : intervalle stable et suite récurrente",
+	"description": "Question de cours : f([a ; b]) ⊂ [a ; b] et u₀ ∈ [a ; b] ⟹ uₙ ∈ [a ; b] pour tout n",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0$ et $u_{n+1}=f(u_n)$. On sait que $u_0\\in[a\\,;b]$ et que, pour tout $x\\in[a\\,;b]$, $f(x)\\in[a\\,;b]$. Alors :\n\n```choix\n- pour tout entier naturel $n$, $u_n\\in[a\\,;b]$\n- la suite $(u_n)$ converge\n- la suite $(u_n)$ est croissante\n- la suite $(u_n)$ converge vers $a$ ou vers $b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par récurrence : $u_0\\in[a\\,;b]$, et si $u_n\\in[a\\,;b]$, alors $u_{n+1}=f(u_n)\\in[a\\,;b]$.",
+					"On ne sait rien, en revanche, du sens de variation ni de la convergence."
+				]
+			},
+			"hint": "Si $u_n$ est dans l'intervalle et si $f$ envoie l'intervalle dans lui-même, où est $u_{n+1}=f(u_n)$ ?"
+		},
+		{
+			"statement": "On sait que $u_0\\in[a\\,;b]$ et que $f(x)\\in[a\\,;b]$ pour tout $x\\in[a\\,;b]$. Pour démontrer que $u_n\\in[a\\,;b]$ pour tout entier naturel $n$, où $u_{n+1}=f(u_n)$, on utilise :\n\n```choix\n- un raisonnement par récurrence\n- le théorème des valeurs intermédiaires\n- le calcul de $u_1$ et de $u_2$\n- la limite de $f$ en $+\\infty$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Initialisation : $u_0\\in[a\\,;b]$. Hérédité : si $u_n\\in[a\\,;b]$, alors $u_{n+1}=f(u_n)\\in[a\\,;b]$. La propriété est vraie pour tout $n$."
+				]
+			},
+			"hint": "Si $u_n$ est dans l'intervalle et si $f$ envoie l'intervalle dans lui-même, où est $u_{n+1}=f(u_n)$ ?"
+		},
+		{
+			"statement": "La fonction $f$ définie par $f(x)=\\sqrt{x+2}$ est croissante sur $[0\\,;2]$, avec $f(0)=\\sqrt{2}$ et $f(2)=2$. La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=f(u_n)$. Que peut-on en déduire ?\n\n```choix\n- pour tout entier naturel $n$, $0\\leqslant u_n\\leqslant2$\n- pour tout entier naturel $n$, $u_n=2$\n- pour tout entier naturel $n$, $u_n\\geqslant2$\n- pour tout entier naturel $n$, $u_n\\leqslant\\sqrt{2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x\\in[0\\,;2]$, $f$ croissante donne $\\sqrt{2}\\leqslant f(x)\\leqslant2$ : $f$ envoie $[0\\,;2]$ dans $[0\\,;2]$.",
+					"Comme $u_0=0\\in[0\\,;2]$, une récurrence donne $0\\leqslant u_n\\leqslant2$ pour tout $n$."
+				]
+			},
+			"hint": "Si $u_n$ est dans l'intervalle et si $f$ envoie l'intervalle dans lui-même, où est $u_{n+1}=f(u_n)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "uₙ dans [a ; b]",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : converge",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : croissante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : limite a ou b",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "récurrence",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : TVI",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premiers termes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : limite en +∞",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0 ≤ uₙ ≤ 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ≥ 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ≤ √2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

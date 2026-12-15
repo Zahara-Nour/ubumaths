@@ -46,6 +46,7 @@ import {
 	type DensityQuery,
 	type LawData,
 	type LawIndicator,
+	type LawQuantile,
 	type LawThreshold,
 	SCATTER_INDICATORS,
 	type BoxPlotBox,
@@ -80,7 +81,9 @@ import {
 	type StatChartReading,
 	type StatChartSpec,
 	type StatChartUnit,
-	type QueryInterval
+	type PoissonQuery,
+	type QueryInterval,
+	type TableQuery
 } from '../types/stat-chart';
 import { COURBE_COLORS, COURBE_SIZES, type CourbeColor, type CourbeSize } from '../types/courbe';
 import { resolveNamedColor } from '#lib/theme/named-colors.ts';
@@ -98,12 +101,31 @@ import {
 	type VariableChange
 } from '#lib/statistics/variable-change.ts';
 import { BINOMIAL_MAX_N } from '#lib/statistics/binomial.ts';
+import { BINOMIAL_FLOAT_MAX_N } from '#lib/statistics/binomial-float.ts';
+import { chiSquaredQuantile } from '#lib/statistics/chi-squared.ts';
+import {
+	hasTwoParameters,
+	TWO_PARAMETER_NAMES,
+	twoParameterFrameHigh,
+	type TwoParameterFamily
+} from '#lib/statistics/two-parameter-densities.ts';
 import { GEOMETRIC_MAX_K } from '#lib/statistics/geometric.ts';
 import { UNIFORM_MAX_VALUES } from '#lib/statistics/uniform.ts';
+import { hypergeometricParameterError } from '#lib/statistics/hypergeometric.ts';
 import { carreauGrid, usesCarreaux } from '../utils/stat-chart-carreaux';
 import { adaptedScale, largestChosenAxis, scaleAxis, scaleSnap } from '../utils/barres-placer';
 import { isMaskedValue } from '../utils/masked-value';
 import { isOnGraduation } from '../utils/boxplot-placer';
+import { parseApproximation } from '../utils/law-approximation';
+import {
+	blockNumber,
+	combinationRefusal,
+	operandLines,
+	readSumLine,
+	resolveLawSum,
+	type SumLine
+} from '../utils/law-sum';
+import type { FiniteLaw } from '#lib/statistics/law-sum.ts';
 
 // ============================================================================
 // TYPES
@@ -159,6 +181,8 @@ interface Options {
 	/** Loi à densité : `répartition: oui`, `aire:` tel qu'écrit */
 	cdf: boolean;
 	areaQuery: string | null;
+	/** `approximation:` tel qu'écrit (L1d), vérifié une fois la loi lue */
+	approximation: string | null;
 	/** `classes: N` d'une simulation de loi à densité (manche 14) */
 	simulationClasses: number | null;
 	/** Barres : `axe: 0 à 20, de 2 en 2` */
@@ -194,7 +218,24 @@ type NamedLawLine =
 	| { family: 'uniform-density'; name: string; a: string; b: string; line: number }
 	| { family: 'exponential'; name: string; lambda: string; line: number }
 	| { family: 'normal'; name: string; mu: string; variance: string; line: number }
+	/** Lois post-bac (chantier lois-post-bac, L1b) : P(λ), T(ν), χ²(ν) */
+	| { family: 'poisson'; name: string; lambda: string; line: number }
+	| { family: 'student'; name: string; nu: string; line: number }
+	| { family: 'chi-squared'; name: string; nu: string; line: number }
+	/** Lois à densité à deux paramètres (L4b) : F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) */
+	| TwoParameterLine
+	/** H(N ; K ; n) (L4b-H), paramètres tels qu'écrits */
+	| { family: 'hypergeometric'; name: string; N: string; K: string; n: string; line: number }
 	| null;
+
+/** `F ~ F(3 ; 20)`, `G ~ Γ(2 ; 3)`, `Y ~ Bêta(2 ; 5)` (L4b), paramètres tels qu'écrits */
+interface TwoParameterLine {
+	family: TwoParameterFamily;
+	name: string;
+	first: string;
+	second: string;
+	line: number;
+}
 
 /** Une ligne de données d'un tableau croisé, avant le contrôle d'ensemble */
 interface TableRow {
@@ -269,6 +310,7 @@ const OPTION_KEYS = [
 	'jusqua',
 	'repartition',
 	'aire',
+	'approximation',
 	'axe',
 	'placer',
 	'case',
@@ -321,6 +363,7 @@ const OPTION_KINDS: Partial<Record<OptionKey, readonly StatChartKind[]>> = {
 	jusqua: ['loi', 'simulation'],
 	repartition: ['loi'],
 	aire: ['loi'],
+	approximation: ['loi'],
 	serie: ['barres', 'circulaire', 'histogramme', 'frequences-cumulees'],
 	// Diagramme en barres à construire (chantier « réponses à placer », § 17-18)
 	axe: ['barres'],
@@ -403,7 +446,52 @@ const EXPONENTIAL_REGEX = /^([A-Z])\s*(?:~|suit)\s*(?:E|Exp)\s*\(\s*(.+?)\s*\)$/
  */
 const NORMAL_REGEX = /^([A-Z])\s*(?:~|suit)\s*N\s*\(\s*(.+?)\s*(?:;|,\s+)\s*(.+?)\s*\)$/;
 
-const DENSITY_CDF_ONLY = 'seulement avec une loi à densité (X ~ U([a ; b]), E(λ) ou N(μ ; σ²))';
+const DENSITY_CDF_ONLY =
+	'seulement avec une loi à densité (X ~ U([a ; b]), E(λ), N(μ ; σ²), T(ν), χ²(ν), F(d₁ ; d₂), Γ(k ; λ) ou Bêta(a ; b))';
+
+/** `répartition:` (L1f) : les lois qui se dessinent */
+const CDF_LAWS_ONLY =
+	'seulement avec une loi nommée (B(n ; p), G(p), U, P(λ), E(λ), N(μ ; σ²), T(ν), χ²(ν), F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b)) ou la loi d’une somme';
+
+/** `X ~ P(3)`, `X ~ Poisson(3)` (L1b) */
+const POISSON_REGEX = /^([A-Z])\s*(?:~|suit)\s*(?:P|Poisson)\s*\(\s*(.+?)\s*\)$/;
+
+/** `T ~ T(10)`, `T ~ Student(10)` (L1b) */
+const STUDENT_REGEX = /^([A-Z])\s*(?:~|suit)\s*(?:T|Student)\s*\(\s*(.+?)\s*\)$/;
+
+/** `K ~ χ²(4)`, `K ~ khi2(4)`, `K ~ khideux(4)` (L1b) */
+const CHI_SQUARED_REGEX =
+	/^([A-Z])\s*(?:~|suit)\s*(?:χ\s*[²2]|[kK]hi\s*(?:2|²|-?deux))\s*\(\s*(.+?)\s*\)$/;
+
+/**
+ * Les lois à densité à deux paramètres (L4b) : `F ~ F(3 ; 20)`, `F ~ Fisher(3 ; 20)`,
+ * `G ~ Γ(2 ; 3)`, `G ~ gamma(2 ; 3)`, `Y ~ Bêta(2 ; 5)`, `Y ~ beta(2 ; 5)` ;
+ * « , » suivie d'une espace sépare aussi (comme N(0, 1))
+ */
+const TWO_PARAMETER_REGEXES: ReadonlyArray<readonly [TwoParameterFamily, RegExp]> = (
+	[
+		['fisher', '(?:F|Fisher|fisher)'],
+		['gamma', '(?:Γ|Gamma|gamma)'],
+		['beta', '(?:Bêta|Beta|bêta|beta)']
+	] as const
+).map(([family, name]) => [
+	family,
+	new RegExp(String.raw`^([A-Z])\s*(?:~|suit)\s*${name}\s*\(\s*(.+?)\s*(?:;|,\s+)\s*(.+?)\s*\)$`)
+]);
+
+/**
+ * `X ~ H(32 ; 4 ; 5)`, `X ~ Hypergéométrique(32 ; 4 ; 5)` (L4b-H) : la variable,
+ * N, K, n ; « , » suivie d'une espace sépare aussi
+ */
+const HYPERGEOMETRIC_REGEX =
+	/^([A-Z])\s*(?:~|suit)\s*(?:H|[Hh]yperg[ée]om[ée]trique)\s*\(\s*(.+?)\s*(?:;|,\s+)\s*(.+?)\s*(?:;|,\s+)\s*(.+?)\s*\)$/;
+
+/** λ et ν au plus (phase 0, § 1 ; n de la loi binomiale : § 3) */
+const POST_BAC_MAX_PARAMETER = 1_000_000;
+
+/** Une simulation ne tire pas encore ces lois (hors du lot 1) */
+const NOT_SIMULATED =
+	'pas encore de simulation pour les lois P(λ), H(N ; K ; n), T(ν), χ²(ν), F(d₁ ; d₂), Γ(k ; λ) et Bêta(a ; b)';
 
 /** Tableau d'une loi géométrique : k = 1 à 10 par défaut, puis « … » */
 const GEOMETRIC_TABLE_VALUES = 10;
@@ -855,6 +943,9 @@ function applyOption(kind: StatChartKind, key: OptionKey, value: string, options
 			return;
 		case 'aire':
 			options.areaQuery = value.trim();
+			return;
+		case 'approximation':
+			options.approximation = value.trim();
 			return;
 		case 'jusqua':
 			options.upTo = parseWhole(
@@ -1851,6 +1942,99 @@ const QUERY_TWO_SIDES = new RegExp(
 	`^P\\(\\s*(${PLAIN_NUMBER})\\s*${OPERATOR}\\s*([A-Za-z])\\s*${OPERATOR}\\s*(${PLAIN_NUMBER})\\s*\\)$`
 );
 
+/** `P(X ⩽ ?) = 0,95` (L1c) : la variable, l'opérateur, p */
+const QUANTILE_ONE_SIDE = new RegExp(
+	`^P\\(\\s*([A-Za-z])\\s*${OPERATOR}\\s*\\?\\s*\\)\\s*=\\s*(.*)$`
+);
+/** `P(? ⩽ X ⩽ ?) = 0,95` (L1c) */
+const QUANTILE_TWO_SIDES = new RegExp(
+	`^P\\(\\s*\\?\\s*${OPERATOR}\\s*([A-Za-z])\\s*${OPERATOR}\\s*\\?\\s*\\)\\s*=\\s*(.*)$`
+);
+/** `P(? ⩽ X ⩽ 3) = 0,4`, `P(2 ⩽ X ⩽ ?) = 0,4` : un seul `?` dans un encadrement */
+const QUANTILE_HALF = new RegExp(
+	`^P\\(\\s*(?:\\?|${PLAIN_NUMBER})\\s*${OPERATOR}\\s*[A-Za-z]\\s*${OPERATOR}\\s*(?:\\?|${PLAIN_NUMBER})\\s*\\)`
+);
+
+/**
+ * Un morceau de `probabilités:` avec un `?` : un quantile (L1c), ou le refus
+ * qui dit comment l'écrire (sans « Ligne n : »). `position` : son rang.
+ */
+function parseQuantile(text: string, name: string, position: number): LawQuantile | string {
+	const form = `probabilités : « ${text} » : écrire P(${name} ⩽ ?) = 0,95, P(${name} > ?) = 0,05 ou P(? ⩽ ${name} ⩽ ?) = 0,95`;
+	const one = QUANTILE_ONE_SIDE.exec(text);
+	const two = one ? null : QUANTILE_TWO_SIDES.exec(text);
+	if (one === null && two === null) {
+		// Un seul `?` dans un encadrement : refusé en v1 (phase 0 § 2)
+		if (QUANTILE_HALF.test(text)) {
+			return `probabilités : « ${text} » : un seul « ? » dans un encadrement ; écrire P(${name} ⩽ ?) = 0,95 ou P(? ⩽ ${name} ⩽ ?) = 0,95`;
+		}
+		return form;
+	}
+	const variable = one?.[1] ?? two![2];
+	if (variable !== name) {
+		return `probabilités : « ${text} » parle de ${variable}, la variable est ${name}`;
+	}
+	const written = (one?.[3] ?? two![4]).trim();
+	if (written === '') return form;
+	let shape: LawQuantile['shape'];
+	let strict = false;
+	if (one) {
+		const op = QUERY_OPERATORS[one[2]];
+		if (op === '=') {
+			return `probabilités : « ${text} » : un quantile se cherche avec ⩽, <, ⩾ ou >`;
+		}
+		shape = op;
+	} else {
+		const [left, right] = [QUERY_OPERATORS[two![1]], QUERY_OPERATORS[two![3]]];
+		if (!['<', '⩽'].includes(left) || left !== right) {
+			return `probabilités : « ${text} » : écrire P(? ⩽ ${name} ⩽ ?) = 0,95 ou P(? < ${name} < ?) = 0,95`;
+		}
+		shape = 'between';
+		strict = left === '<';
+	}
+	const p = Fraction.parse(written);
+	// Au-delà de 15 chiffres, les flottants ne départageraient plus p de ses voisins
+	if (p === null && written.replace(/\D/g, '').length > 15) {
+		return `probabilités : « ${text} » : la probabilité a au plus 15 chiffres`;
+	}
+	if (p === null || p.isNegative() || p.equals(Fraction.ZERO) || !Fraction.ONE.greaterThan(p)) {
+		return `probabilités : « ${text} » : la probabilité est strictement entre 0 et 1`;
+	}
+	const op = shape === 'between' ? (strict ? '<' : '⩽') : shape;
+	const display =
+		shape === 'between'
+			? `P(? ${op} ${name} ${op} ?) = ${written}`
+			: `P(${name} ${op} ?) = ${written}`;
+	return { display, shape, ...(strict && { strict: true }), probability: written, position };
+}
+
+/**
+ * Les quantiles de `probabilités:` (L1c), mis à part ; le reste repart vers la
+ * loi tel quel. `null` : aucun `?`, rien à changer.
+ */
+function splitQuantiles(
+	raw: string | null,
+	name: string
+): { rest: string | null; quantiles: LawQuantile[] } | string | null {
+	if (raw === null || !raw.includes('?')) return null;
+	const pieces = raw
+		.split(';')
+		.map((piece) => piece.trim())
+		.filter((piece) => piece !== '');
+	const quantiles: LawQuantile[] = [];
+	const rest: string[] = [];
+	for (const [position, piece] of pieces.entries()) {
+		if (!piece.includes('?')) {
+			rest.push(piece);
+			continue;
+		}
+		const quantile = parseQuantile(piece, name, position);
+		if (typeof quantile === 'string') return quantile;
+		quantiles.push(quantile);
+	}
+	return { rest: rest.length === 0 ? null : rest.join(' ; '), quantiles };
+}
+
 /**
  * Une ligne de `probabilités:` traduite en bornes entières P(low ⩽ X ⩽ high),
  * `low` et `high` valant par défaut les bornes de la loi (`high` infini pour
@@ -1871,7 +2055,12 @@ function parseQuery(
 	if (variable !== name) {
 		return `probabilités : « ${text} » parle de ${variable}, la variable est ${name}`;
 	}
-	const bound = (raw: string) => toNumber(raw);
+	const written: number[] = [];
+	const bound = (raw: string) => {
+		const value = toNumber(raw);
+		written.push(value);
+		return value;
+	};
 	let low = first;
 	let high = last;
 	let display: string;
@@ -1898,7 +2087,59 @@ function parseQuery(
 		}
 		display = `P(${two![1]} ${left} ${variable} ${right} ${two![5]})`;
 	}
+	// Une borne écrite au-delà des flottants (309 chiffres) : Infinity ne passe pas le JSON
+	if (written.some((value) => !Number.isFinite(value))) {
+		return `probabilités : « ${text} » : borne trop grande`;
+	}
 	return { display, low, high };
+}
+
+/** Les formes de `probabilités:` pour une loi donnée par un tableau (K12c du chantier calculatrice) */
+function tableQueryForms(name: string): string {
+	return `probabilités : pour une loi donnée par un tableau, écrire P(${name} = a), P(${name} ⩽ a), P(${name} ⩾ a) ou P(a ⩽ ${name} ⩽ b)`;
+}
+
+/**
+ * Une ligne de `probabilités:` d'une loi donnée par un tableau (K12c) : les bornes
+ * TELLES QU'ÉCRITES, les valeurs n'étant pas des entiers consécutifs. Ni
+ * « sachant que » ni valeur absolue. Rend le message d'erreur, sans « Ligne n : ».
+ */
+function parseTableQuery(text: string, name: string): TableQuery | string {
+	const one = QUERY_ONE_SIDE.exec(text);
+	if (!one && !QUERY_TWO_SIDES.test(text)) {
+		// `P(X ⩽ 1/2)` : la bonne forme, mais une borne en fraction (revue de K12c)
+		if (/\d\s*\/\s*\d/.test(text)) {
+			return `probabilités : « ${text} » : écrire la borne en décimal (0,5), pas en fraction`;
+		}
+		return tableQueryForms(name);
+	}
+	// Une borne que les fractions ne lisent pas (trop de chiffres) compterait comme absente (revue)
+	const bounds = one ? [one[3]] : [QUERY_TWO_SIDES.exec(text)![1], QUERY_TWO_SIDES.exec(text)![5]];
+	if (bounds.some((bound) => Fraction.parse(bound) === null)) {
+		return `probabilités : « ${text} » : une borne a trop de chiffres`;
+	}
+	// Variable et ordre des bornes : les contrôles et les messages de toutes les lois
+	const checked = parseQuery(text, name, -Infinity, Infinity);
+	if (typeof checked === 'string') return checked;
+	if (one) {
+		const op = QUERY_OPERATORS[one[2]];
+		const x = one[3];
+		return {
+			display: checked.display,
+			low: op === '=' || op === '⩾' || op === '>' ? x : null,
+			lowStrict: op === '>',
+			high: op === '=' || op === '⩽' || op === '<' ? x : null,
+			highStrict: op === '<'
+		};
+	}
+	const two = QUERY_TWO_SIDES.exec(text)!;
+	return {
+		display: checked.display,
+		low: two[1],
+		lowStrict: QUERY_OPERATORS[two[2]] === '<',
+		high: two[5],
+		highStrict: QUERY_OPERATORS[two[4]] === '<'
+	};
 }
 
 /** `P(|X| ⩽ 1,96)`, `P(|X − 3| > 1)`, `P(|X + 2| < 0,5)` : centre et rayon */
@@ -2042,8 +2283,11 @@ function checkBinomial(
 		error: { message: `Ligne ${line} : ${message}`, line }
 	});
 	const n = /^\d+$/.test(binomial.n) ? Number(binomial.n) : NaN;
-	if (!(n >= 1 && n <= BINOMIAL_MAX_N)) {
-		return at(binomial.line, 'B(n ; p) : n est un entier de 1 à 1 000');
+	if (/^\d+$/.test(binomial.n) && n > BINOMIAL_FLOAT_MAX_N) {
+		return at(binomial.line, 'B(n ; p) : n au plus 1 000 000');
+	}
+	if (!(n >= 1 && n <= BINOMIAL_FLOAT_MAX_N)) {
+		return at(binomial.line, 'B(n ; p) : n est un entier de 1 à 1 000 000');
 	}
 	const p = Fraction.parse(binomial.p);
 	// Un nombre bien écrit mais trop long : le dire, plutôt que « pas un nombre » (revue)
@@ -2103,6 +2347,31 @@ function checkBinomial(
 
 	const threshold = parseThreshold(options.binomialThreshold, binomial.name);
 	if (typeof threshold === 'string') return at(optionLines.seuil ?? 0, threshold);
+
+	// Au-delà de n = 1 000 : flottants ; `intervalle:` et `seuil:` aussi, approchés (L1c)
+	if (n > BINOMIAL_MAX_N) {
+		return {
+			law: {
+				variable: binomial.name,
+				values: [],
+				probabilities: [],
+				masked: [],
+				indicators: options.lawIndicators,
+				binomial: null,
+				binomialFloat: {
+					n,
+					p: binomial.p,
+					places: options.places ?? 3,
+					queries,
+					interval: options.binomialLevel === null ? null : options.binomialLevel.toString(),
+					threshold
+				},
+				geometric: null,
+				uniform: null,
+				density: null
+			}
+		};
+	}
 
 	return {
 		law: {
@@ -2276,6 +2545,156 @@ function checkGeometric(
 }
 
 /**
+ * Un paramètre strictement positif d'une loi post-bac (λ, ν), au plus 1 000 000 ;
+ * le message sinon. `law` : « P(λ) : λ », « T(ν) : ν ».
+ */
+function positiveParameter(written: string, law: string): Fraction | string {
+	const value = Fraction.parse(written);
+	if (value === null || value.isNegative() || value.equals(Fraction.ZERO)) {
+		return `${law} est un nombre strictement positif`;
+	}
+	if (value.greaterThan(new Fraction(BigInt(POST_BAC_MAX_PARAMETER)))) {
+		return `${law} au plus 1 000 000`;
+	}
+	return value;
+}
+
+/**
+ * Les paramètres d'une loi à densité à deux paramètres (L4b ; phase 0 lot 4,
+ * § 1) : strictement positifs, au plus 10⁶ ; le refus en français, sinon null.
+ * `drawn` : avec `diagramme: oui`, une loi toute collée à 0 (paramètre
+ * minuscule, comme χ²(ν)) n'a pas de courbe à dessiner.
+ */
+function checkTwoParameter(line: TwoParameterLine, drawn: boolean): string | null {
+	const { law: name, parameters } = TWO_PARAMETER_NAMES[line.family];
+	const values = [line.first, line.second].map((written) => Fraction.parse(written));
+	if (values.some((value) => value === null || value.isNegative() || value.equals(Fraction.ZERO))) {
+		return `${name} : ${parameters} sont des nombres strictement positifs`;
+	}
+	const max = new Fraction(BigInt(POST_BAC_MAX_PARAMETER));
+	if (values.some((value) => value!.greaterThan(max)))
+		return `${name} : ${parameters} au plus 1 000 000`;
+	if (!drawn || line.family === 'beta') return null;
+	// Le bord droit du cadre (quantile 99,9 %, Fisher coupée à 20 × médiane), ramené à
+	// l'échelle de la loi (λ = 1 pour Γ) : sous 0,5, toute la masse est collée à 0 (même
+	// seuil que χ²(ν) = 2 Γ(ν/2 ; 1) : quantile ⩾ 1)
+	const law = {
+		family: line.family,
+		first: values[0]!,
+		second: line.family === 'gamma' ? Fraction.ONE : values[1]!
+	};
+	if (!(twoParameterFrameHigh(law) >= 0.5)) {
+		return `diagramme : ${name} avec ${line.family === 'gamma' ? 'k' : 'd₁'} si petit est collée à 0, pas de courbe à dessiner`;
+	}
+	return null;
+}
+
+/**
+ * Une loi de Poisson `X ~ P(λ)` (L1b) : λ dans ]0 ; 10⁶] ; tableau de 0 à
+ * `jusqu'à:` (par défaut max(10, ⌈λ + 4√λ⌉) : au-delà, P(X = k) < 10⁻⁴),
+ * caché au-delà de 30 valeurs, comme la loi binomiale ; `probabilités:` en
+ * flottants, P(A | B) et valeurs absolues comprises. Une probabilité hors des
+ * valeurs de X (P(X = −1)) vaut 0, avec un avertissement.
+ */
+function checkPoisson(
+	poisson: { name: string; lambda: string; line: number },
+	options: Options,
+	optionLines: Partial<Record<OptionKey, number>>
+): { law: LawData; warnings: StatChartIssue[] } | { error: StatChartIssue } {
+	const at = (line: number, message: string) => ({
+		error: { message: `Ligne ${line} : ${message}`, line }
+	});
+	const lambda = positiveParameter(poisson.lambda, 'P(λ) : λ');
+	if (typeof lambda === 'string') return at(poisson.line, lambda);
+	const mean = lambda.toNumber();
+	const upTo = options.upTo ?? Math.max(10, Math.ceil(mean + 4 * Math.sqrt(mean)));
+	const tableHidden = upTo > STAT_CHART_LIMITS.binomialTableValues;
+	if (options.lawMasked.length > 0 && tableHidden) {
+		return at(
+			optionLines.masquer ?? 0,
+			'masquer : pas de tableau pour une loi de Poisson de λ si grand'
+		);
+	}
+	const masked = maskedIndices(options, 0, upTo, "n'est pas dans le tableau");
+	if (typeof masked === 'string') return at(optionLines.masquer ?? 0, masked);
+
+	const name = poisson.name;
+	const queriesLine = optionLines.probabilites ?? 0;
+	const queries: PoissonQuery[] = [];
+	const warnings: StatChartIssue[] = [];
+	const finite = (value: number) => (value === Infinity ? null : value);
+	const written = (options.binomialQueries ?? '')
+		.split(';')
+		.map((q) => q.trim())
+		.filter((q) => q !== '');
+	for (const raw of written) {
+		const absolute = absoluteQuery(raw, name);
+		if (typeof absolute === 'string') return at(queriesLine, absolute);
+		const text = absolute?.inner ?? raw;
+		const conditional =
+			absolute === null
+				? conditionalQuery(raw, name, 0, Infinity, { low: 0, high: Infinity })
+				: null;
+		if (typeof conditional === 'string') return at(queriesLine, conditional);
+		if (conditional !== null) {
+			queries.push({
+				display: conditional.display,
+				low: conditional.low,
+				high: finite(conditional.high),
+				condition: {
+					low: conditional.condition!.low,
+					high: finite(conditional.condition!.high)
+				}
+			});
+			continue;
+		}
+		const query = parseQuery(text, name, 0, Infinity);
+		if (typeof query === 'string') return at(queriesLine, query);
+		// P(X = −1), P(X < 0) : la borne ÉCRITE est sous 0 (P(X = 2,5) vaut 0 pour une autre raison)
+		const open = parseQuery(text, name, -Infinity, Infinity);
+		if (typeof open !== 'string' && open.low <= open.high && open.high < 0) {
+			warnings.push({
+				message: `Ligne ${queriesLine} : probabilités : « ${text} » : ${name} prend ses valeurs à partir de 0`,
+				line: queriesLine
+			});
+		}
+		queries.push(
+			withAbsolute({ display: query.display, low: query.low, high: finite(query.high) }, absolute)
+		);
+	}
+
+	if (tableHidden) {
+		warnings.push({
+			message: `Ligne ${poisson.line} : tableau de 0 à ${upTo} non affiché (jusqu’à ${STAT_CHART_LIMITS.binomialTableValues} au plus)${options.binomialChart ? ', diagramme non plus' : ''} ; les probabilités demandées restent données`,
+			line: poisson.line
+		});
+	}
+	return {
+		law: {
+			variable: name,
+			values: tableHidden ? [] : Array.from({ length: upTo + 1 }, (_, k) => String(k)),
+			probabilities: [],
+			masked,
+			// L'espérance par défaut, comme la loi géométrique
+			indicators: optionLines.indicateurs !== undefined ? options.lawIndicators : ['esperance'],
+			binomial: null,
+			geometric: null,
+			poisson: {
+				lambda: poisson.lambda,
+				places: options.places ?? 3,
+				upTo,
+				tableHidden,
+				queries,
+				chart: options.binomialChart
+			},
+			uniform: null,
+			density: null
+		},
+		warnings
+	};
+}
+
+/**
  * Une loi uniforme `X ~ U(a ; b)` (manche 13) : a et b entiers, a < b, au plus
  * 1 000 valeurs ; le reste comme la loi binomiale.
  */
@@ -2362,6 +2781,84 @@ function checkUniform(
 }
 
 /**
+ * Une loi hypergéométrique `X ~ H(N ; K ; n)` (L4b-H, phase 0 du lot 4 § 1) :
+ * N, K, n entiers, K ⩽ N, n ⩽ N, N au plus 1 000 ; valeurs de
+ * max(0, n − (N − K)) à min(n, K) ; le reste comme la loi uniforme discrète
+ * (tableau, bâtons, `probabilités:` exactes, `P(A | B)`, `masquer:`).
+ */
+function checkHypergeometric(
+	hyper: { name: string; N: string; K: string; n: string; line: number },
+	options: Options,
+	optionLines: Partial<Record<OptionKey, number>>
+): { law: LawData; warnings: StatChartIssue[] } | { error: StatChartIssue } {
+	const at = (line: number, message: string) => ({
+		error: { message: `Ligne ${line} : ${message}`, line }
+	});
+	const integer = (raw: string) => (/^\d{1,9}$/.test(raw) ? Number(raw) : NaN);
+	const [population, successes, draws] = [integer(hyper.N), integer(hyper.K), integer(hyper.n)];
+	const problem = hypergeometricParameterError(population, successes, draws);
+	// La phrase du module finit par un point ; celles du bloc, non
+	if (problem !== null) return at(hyper.line, problem.replace(/\.$/, ''));
+	const lowest = Math.max(0, draws - (population - successes));
+	const highest = Math.min(draws, successes);
+	const count = highest - lowest + 1;
+	if (options.lawMasked.length > 0 && count > STAT_CHART_LIMITS.binomialTableValues) {
+		return at(
+			optionLines.masquer ?? 0,
+			`masquer : pas de tableau au-delà de ${STAT_CHART_LIMITS.binomialTableValues} valeurs`
+		);
+	}
+	const masked = maskedIndices(options, lowest, highest, 'n’est pas une valeur possible');
+	if (typeof masked === 'string') return at(optionLines.masquer ?? 0, masked);
+
+	const queriesLine = optionLines.probabilites ?? 0;
+	const queries: QueryInterval[] = [];
+	const written = (options.binomialQueries ?? '')
+		.split(';')
+		.map((q) => q.trim())
+		.filter((q) => q !== '');
+	// P(B) > 0 : B rencontre les valeurs possibles
+	const support = { low: lowest, high: highest };
+	for (const raw of written) {
+		const absolute = absoluteQuery(raw, hyper.name);
+		if (typeof absolute === 'string') return at(queriesLine, absolute);
+		const conditional =
+			absolute === null ? conditionalQuery(raw, hyper.name, 0, draws, support) : null;
+		if (typeof conditional === 'string') return at(queriesLine, conditional);
+		if (conditional !== null) {
+			queries.push(conditional);
+			continue;
+		}
+		const query = parseQuery(absolute?.inner ?? raw, hyper.name, 0, draws);
+		if (typeof query === 'string') return at(queriesLine, query);
+		queries.push(withAbsolute(query, absolute));
+	}
+
+	return {
+		law: {
+			variable: hyper.name,
+			values: Array.from({ length: count }, (_, i) => String(lowest + i)),
+			probabilities: [],
+			masked,
+			indicators: optionLines.indicateurs !== undefined ? options.lawIndicators : ['esperance'],
+			binomial: null,
+			geometric: null,
+			hypergeometric: {
+				population,
+				successes,
+				draws,
+				places: options.places ?? 3,
+				queries,
+				chart: options.binomialChart
+			},
+			uniform: null,
+			density: null
+		},
+		warnings: []
+	};
+}
+
+/**
  * Une probabilité d'une loi à densité (PR b) : bornes TELLES QU'ÉCRITES ; les
  * contrôles de forme et de variable sont ceux de `parseQuery`.
  */
@@ -2423,7 +2920,10 @@ function checkDensity(
 	density:
 		| { family: 'uniform-density'; name: string; a: string; b: string; line: number }
 		| { family: 'exponential'; name: string; lambda: string; line: number }
-		| { family: 'normal'; name: string; mu: string; variance: string; line: number },
+		| { family: 'normal'; name: string; mu: string; variance: string; line: number }
+		| { family: 'student'; name: string; nu: string; line: number }
+		| { family: 'chi-squared'; name: string; nu: string; line: number }
+		| TwoParameterLine,
 	options: Options,
 	optionLines: Partial<Record<OptionKey, number>>
 ): { law: LawData; warnings: StatChartIssue[] } | { error: StatChartIssue } {
@@ -2454,15 +2954,42 @@ function checkDensity(
 		if (variance === null || variance.isNegative() || variance.equals(Fraction.ZERO)) {
 			return at(density.line, 'N(μ ; σ²) : σ² est un nombre strictement positif');
 		}
-		// F n'a pas de formule : Φ se lit à la calculatrice
-		if (options.cdf) {
-			return at(
-				optionLines.repartition ?? 0,
-				'répartition : la loi normale n’a pas de formule pour F(x)'
-			);
-		}
 		law = { family: 'normal', mu: density.mu, variance: density.variance };
 		support = { low: -Infinity, high: Infinity, text: 'dans ℝ' };
+	} else if (hasTwoParameters(density)) {
+		const checked = checkTwoParameter(density, options.binomialChart);
+		if (typeof checked === 'string') {
+			return at(
+				checked.startsWith('diagramme') ? (optionLines.diagramme ?? density.line) : density.line,
+				checked
+			);
+		}
+		law = { family: density.family, first: density.first, second: density.second };
+		support =
+			density.family === 'beta'
+				? { low: 0, high: 1, text: 'dans [0 ; 1]' }
+				: { low: 0, high: Infinity, text: 'à partir de 0' };
+	} else if (density.family === 'student' || density.family === 'chi-squared') {
+		const shown = density.family === 'student' ? 'T(ν) : ν' : 'χ²(ν) : ν';
+		const nu = positiveParameter(density.nu, shown);
+		if (typeof nu === 'string') return at(density.line, nu);
+		// ν minuscule : toute la masse du khi-deux est collée à 0 (quantile 99,9 % < 1, ou au-delà
+		// des flottants), la courbe n'apprend rien et son axe n'aurait plus de graduations
+		if (
+			density.family === 'chi-squared' &&
+			options.binomialChart &&
+			!(chiSquaredQuantile(nu.toNumber(), 'upper', 1e-3) >= 1)
+		) {
+			return at(
+				optionLines.diagramme ?? density.line,
+				'diagramme : χ²(ν) avec ν si petit est collée à 0, pas de courbe à dessiner'
+			);
+		}
+		law = { family: density.family, nu: density.nu };
+		support =
+			density.family === 'student'
+				? { low: -Infinity, high: Infinity, text: 'dans ℝ' }
+				: { low: 0, high: Infinity, text: 'à partir de 0' };
 	} else {
 		const lambda = Fraction.parse(density.lambda);
 		if (lambda === null || lambda.isNegative() || lambda.equals(Fraction.ZERO)) {
@@ -2560,6 +3087,15 @@ function checkSimulatedNamedLaw(
 		sampleSize: options.sampleSize,
 		binomial: null
 	};
+	if (
+		named.family === 'poisson' ||
+		named.family === 'hypergeometric' ||
+		named.family === 'student' ||
+		named.family === 'chi-squared' ||
+		hasTwoParameters(named)
+	) {
+		return { error: { message: `Ligne ${named.line} : ${NOT_SIMULATED}`, line: named.line } };
+	}
 	if (named.family === 'geometric') {
 		const checked = checkGeometric(named, options, optionLines);
 		if ('error' in checked) return checked;
@@ -2623,8 +3159,10 @@ function checkLaw(
 	});
 
 	// Les valeurs ont été lues ligne par ligne : toutes sont des nombres
-	const values = variable.texts.map((text) => Fraction.parse(text ?? '') ?? Fraction.ZERO);
-	const probs = probabilities.texts.map((text) => (text === null ? null : Fraction.parse(text)));
+	// Une loi calculée (somme, L1e) a des fractions sans plafond de chiffres
+	const read = (text: string) => Fraction.parse(text) ?? Fraction.parseComputed(text);
+	const values = variable.texts.map((text) => read(text ?? '') ?? Fraction.ZERO);
+	const probs = probabilities.texts.map((text) => (text === null ? null : read(text)));
 	if (probs.length !== values.length) {
 		return at(
 			probabilities.line,
@@ -2632,8 +3170,15 @@ function checkLaw(
 		);
 	}
 
+	const queriesLine = optionLines.probabilites ?? 0;
 	const known = probs.filter((p): p is Fraction => p !== null);
 	if (known.length < probs.length) {
+		if ((options.binomialQueries ?? '').trim() !== '') {
+			return at(
+				queriesLine,
+				'probabilités impossibles avec une probabilité « ? » : sa valeur est inconnue'
+			);
+		}
 		if (options.lawIndicators.length > 0) {
 			return at(
 				optionLines.indicateurs ?? 0,
@@ -2661,6 +3206,15 @@ function checkLaw(
 		if (outcome !== null && !outcome.ok) return at(probabilities.line, outcome.message);
 	}
 
+	// `probabilités:` (K12c du chantier calculatrice) : le même calcul que E(X)
+	const tableQueries: TableQuery[] = [];
+	for (const raw of (options.binomialQueries ?? '').split(';')) {
+		if (raw.trim() === '') continue;
+		const query = parseTableQuery(raw.trim(), variable.name);
+		if (typeof query === 'string') return at(queriesLine, query);
+		tableQueries.push(query);
+	}
+
 	const masked: number[] = [];
 	for (const raw of options.lawMasked) {
 		const wanted = Fraction.parse(raw);
@@ -2678,6 +3232,7 @@ function checkLaw(
 			probabilities: probabilities.texts,
 			masked,
 			indicators: options.lawIndicators,
+			...(tableQueries.length > 0 && { tableQueries }),
 			binomial: null,
 			geometric: null,
 			uniform: null,
@@ -3518,6 +4073,94 @@ function allEqual(texts: readonly string[]): boolean {
 }
 
 // ============================================================================
+// SOMME DE DEUX VARIABLES (L1e)
+// ============================================================================
+
+/** `S = X + Y` lue : la loi de S, et les lignes du bloc à lire à la place */
+interface LawSumRead {
+	source: string;
+	sum: SumLine;
+	line: number;
+	/** La loi nommée reconnue (`B(15 ; 0,3)`), écrite à la place de `S = X + Y` */
+	family: string | null;
+	/** La loi calculée par toutes les paires, posée après la lecture des lignes */
+	finite: FiniteLaw | null;
+}
+
+/**
+ * `S = X + Y` et les deux lignes qui suivent, les lois de X et de Y (L1e ;
+ * phase 0, § 5) : chacune lue comme un bloc ```loi à elle seule, puis la loi
+ * de S (`resolveLawSum`). Les trois lignes sont vidées (les numéros des autres
+ * restent justes) ; une famille reconnue s'écrit à la place de la première.
+ * null : pas de somme dans le bloc.
+ */
+function readLawSum(source: string): LawSumRead | { error: StatChartIssue } | null {
+	const lines = source.split('\n');
+	const at = (line: number, message: string) => ({
+		error: { message: `Ligne ${line} : ${message}`, line }
+	});
+	for (const [index, content] of lines.entries()) {
+		const refused = combinationRefusal(content);
+		if (refused !== null) return at(index + 1, refused);
+	}
+	const first = lines.findIndex((content) => readSumLine(content) !== null);
+	if (first === -1) return null;
+	const sum = readSumLine(lines[first])!;
+	const written = `${sum.variable} = ${sum.left} + ${sum.right}`;
+	if (sum.left === sum.right) {
+		const other = sum.left === 'Y' ? 'Z' : 'Y';
+		return at(
+			first + 1,
+			`${sum.left} + ${sum.left} = 2${sum.left}, ce n’est pas la somme de deux tirages : définis une deuxième variable ${other} de même loi`
+		);
+	}
+	if (sum.variable === sum.left || sum.variable === sum.right) {
+		return at(first + 1, `${written} : choisis une autre lettre pour la somme`);
+	}
+	if (lines.slice(first + 1).some((content) => readSumLine(content) !== null)) {
+		return at(first + 1, 'une seule somme par bloc');
+	}
+	// Les deux lignes non vides qui suivent : les lois de X et de Y, dans l'ordre qu'on veut
+	const following = lines
+		.map((content, index) => ({ content: content.trim(), index }))
+		.filter(({ content, index }) => index > first && content !== '')
+		.slice(0, 2)
+		.map(({ content, index }) => ({ index, operand: operandLines(content) }));
+	const laws: LawData[] = [];
+	for (const letter of [sum.left, sum.right]) {
+		const found = following.find(({ operand }) => operand?.variable === letter);
+		if (found === undefined || found.operand === null) {
+			return at(
+				first + 1,
+				`${written} : écrire la loi de ${letter} sur une des deux lignes suivantes, par exemple ${letter} ~ B(10 ; 0,3) ou ${letter} = 1 ; 2 : 0,5 ; 0,5`
+			);
+		}
+		const node = parseStatChartContent('loi', found.operand.lines.join('\n'));
+		const law = node.spec?.law ?? null;
+		if (law === null) {
+			const message = node.errors[0]?.message.replace(/^Ligne \d+ : /, '') ?? 'loi illisible';
+			return at(found.index + 1, `${letter} : ${message}`);
+		}
+		if (law.probabilities.some((p) => p === null)) {
+			return at(found.index + 1, `${letter} : écrire toutes les probabilités (pas de « ? »)`);
+		}
+		laws.push(law);
+	}
+	const resolution = resolveLawSum(sum, laws[0], laws[1]);
+	if (resolution.kind === 'refused') return at(first + 1, resolution.message);
+	const rewritten = [...lines];
+	for (const { index } of following) rewritten[index] = '';
+	rewritten[first] = resolution.kind === 'family' ? `${sum.variable} ~ ${resolution.law}` : '';
+	return {
+		source: rewritten.join('\n'),
+		sum,
+		line: first + 1,
+		family: resolution.kind === 'family' ? resolution.law : null,
+		finite: resolution.kind === 'finite' ? resolution.law : null
+	};
+}
+
+// ============================================================================
 // ANALYSE
 // ============================================================================
 
@@ -3527,6 +4170,11 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 	if (kind === 'nuage') return parseScatterContent(source);
 	// Cinq valeurs par boîte, ou une série brute : une grammaire à part
 	if (kind === 'boite-a-moustaches') return parseBoxPlotContent(source);
+	// `S = X + Y` (L1e) : la loi de S lue d'abord, le reste du bloc ensuite
+	const summed = kind === 'loi' ? readLawSum(source) : null;
+	if (summed !== null && 'error' in summed) {
+		return { type: 'stat-chart', kind, source, spec: null, errors: [summed.error], warnings: [] };
+	}
 	const errors: StatChartIssue[] = [];
 	const data: StatChartDatum[] = [];
 	// `as` : affectée dans le rappel de `forEach`, que TypeScript ne suit pas
@@ -3575,6 +4223,7 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		upTo: null,
 		cdf: false,
 		areaQuery: null,
+		approximation: null,
 		simulationClasses: null,
 		axis: null,
 		chooseScale: false,
@@ -3610,7 +4259,7 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 	// Tableau d'effectifs (Q126) : en classes si ses lignes s'écrivent [a ; b[
 	let tableClasses: boolean | null = null;
 
-	source.split('\n').forEach((rawLine, index) => {
+	(summed?.source ?? source).split('\n').forEach((rawLine, index) => {
 		const line = index + 1;
 		const content = rawLine.trim();
 		if (content === '') return;
@@ -3695,6 +4344,41 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 			if (isLaw) {
 				// Lois à densité (PR b) : `U([a ; b])` AVANT `U(a ; b)`, qui la lirait aussi
 				const density = UNIFORM_DENSITY_REGEX.exec(content);
+				// Lois post-bac (L1b) : P(λ), T(ν), χ²(ν)
+				const postBac = density
+					? null
+					: ((): NamedLawLine => {
+							const poisson = POISSON_REGEX.exec(content);
+							if (poisson) return { family: 'poisson', name: poisson[1], lambda: poisson[2], line };
+							const student = STUDENT_REGEX.exec(content);
+							if (student) return { family: 'student', name: student[1], nu: student[2], line };
+							const chi = CHI_SQUARED_REGEX.exec(content);
+							if (chi) return { family: 'chi-squared', name: chi[1], nu: chi[2], line };
+							// H(N ; K ; n) (L4b-H)
+							const hyper = HYPERGEOMETRIC_REGEX.exec(content);
+							if (hyper) {
+								const [, name, N, K, n] = hyper;
+								return { family: 'hypergeometric', name, N, K, n, line };
+							}
+							// F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) (L4b)
+							for (const [family, regex] of TWO_PARAMETER_REGEXES) {
+								const two = regex.exec(content);
+								if (two) return { family, name: two[1], first: two[2], second: two[3], line };
+							}
+							return null;
+						})();
+				if (postBac !== null) {
+					if (
+						lawVariable !== null ||
+						lawProbabilities !== null ||
+						lawBinomial !== null ||
+						lawNamed !== null
+					) {
+						throw new LineError(NAMED_ALONE);
+					}
+					lawNamed = postBac;
+					return;
+				}
 				const exponential = density ? null : EXPONENTIAL_REGEX.exec(content);
 				const normal = density || exponential ? null : NORMAL_REGEX.exec(content);
 				const geometric = density || exponential || normal ? null : GEOMETRIC_REGEX.exec(content);
@@ -4031,16 +4715,55 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 			line
 		});
 	}
+	// `S = X + Y` (L1e) : la loi calculée par toutes les paires, posée comme un tableau
+	// (sans les plafonds d'une écriture d'auteur : 1 000 valeurs, fractions géantes)
+	const sumFinite = summed?.finite ?? null;
+	if (errors.length === 0 && summed !== null && sumFinite !== null) {
+		if (
+			lawVariable !== null ||
+			lawProbabilities !== null ||
+			lawBinomial !== null ||
+			lawNamed !== null
+		) {
+			errors.push({
+				message: `Ligne ${summed.line} : une seule loi par bloc : celle de ${summed.sum.variable}`,
+				line: summed.line
+			});
+		} else {
+			lawVariable = {
+				name: summed.sum.variable,
+				texts: sumFinite.values.map(blockNumber),
+				line: summed.line
+			};
+			lawProbabilities = {
+				texts: sumFinite.probabilities.map((p) => p.toString()),
+				line: summed.line
+			};
+		}
+	}
 	// `répartition:` et `aire:` : les lois à densité (PR b)
 	const isDensity =
 		lawNamed?.family === 'uniform-density' ||
 		lawNamed?.family === 'exponential' ||
-		lawNamed?.family === 'normal';
-	for (const key of ['repartition', 'aire'] as const) {
-		if (errors.length === 0 && seenOptions.has(key) && !isDensity) {
-			const line = optionLines[key] ?? 0;
+		lawNamed?.family === 'normal' ||
+		lawNamed?.family === 'student' ||
+		lawNamed?.family === 'chi-squared' ||
+		(lawNamed != null && hasTwoParameters(lawNamed));
+	if (errors.length === 0 && seenOptions.has('aire') && !isDensity) {
+		const line = optionLines.aire ?? 0;
+		errors.push({ message: `Ligne ${line} : aire : ${DENSITY_CDF_ONLY}`, line });
+	}
+	// `répartition:` (L1f) : la formule de F pour U([a ; b]) et E(λ) ; son dessin, avec
+	// `diagramme: oui`, pour toute loi qui se dessine (nommée, ou loi d'une somme)
+	if (errors.length === 0 && seenOptions.has('repartition') && options.cdf) {
+		const line = optionLines.repartition ?? 0;
+		const drawable = lawBinomial !== null || lawNamed !== null || sumFinite !== null;
+		const formula = lawNamed?.family === 'uniform-density' || lawNamed?.family === 'exponential';
+		if (!drawable) {
+			errors.push({ message: `Ligne ${line} : répartition : ${CDF_LAWS_ONLY}`, line });
+		} else if (!formula && !options.binomialChart) {
 			errors.push({
-				message: `Ligne ${line} : ${OPTION_SPELLING[key] ?? key} : ${DENSITY_CDF_ONLY}`,
+				message: `Ligne ${line} : répartition : F se dessine à côté de la loi, avec diagramme: oui`,
 				line
 			});
 		}
@@ -4066,16 +4789,31 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		const line = optionLines.jusqua ?? 0;
 		errors.push({ message: `Ligne ${line} : jusqu'à : seulement en mode tirages`, line });
 	}
-	// `jusqu'à:` : le tableau d'une loi géométrique
-	if (errors.length === 0 && seenOptions.has('jusqua') && lawNamed?.family !== 'geometric') {
+	// `jusqu'à:` : le tableau d'une loi géométrique ou de Poisson (L1b)
+	if (
+		errors.length === 0 &&
+		seenOptions.has('jusqua') &&
+		lawNamed?.family !== 'geometric' &&
+		lawNamed?.family !== 'poisson'
+	) {
 		const line = optionLines.jusqua ?? 0;
 		errors.push({
-			message: `Ligne ${line} : jusqu'à : seulement avec une loi géométrique (X ~ G(p))`,
+			message: `Ligne ${line} : jusqu'à : seulement avec une loi géométrique ou de Poisson (X ~ G(p) ou P(λ))`,
 			line
 		});
 	}
 	for (const key of ['probabilites', 'arrondi', 'diagramme', 'intervalle', 'seuil'] as const) {
-		if (errors.length === 0 && seenOptions.has(key) && lawBinomial === null && lawNamed === null) {
+		// `probabilités:` d'une loi donnée par un tableau : calculées par `checkLaw` (K12c)
+		const tableQueries = key === 'probabilites' && kind === 'loi';
+		if (
+			errors.length === 0 &&
+			seenOptions.has(key) &&
+			lawBinomial === null &&
+			lawNamed === null &&
+			!tableQueries &&
+			// Les bâtons de la loi d'une somme (L1e)
+			!(key === 'diagramme' && sumFinite !== null)
+		) {
 			const line = optionLines[key] ?? 0;
 			// `probabilités:`, `arrondi:`, `diagramme:` : les trois lois nommées (manche 13)
 			const laws =
@@ -4090,6 +4828,19 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 			});
 		}
 	}
+	// Les quantiles (`P(X ⩽ ?) = 0,95`, L1c) : mis à part avant la loi, qui lit
+	// le reste de `probabilités:` comme avant ; rendus à la loi ensuite
+	let quantiles: LawQuantile[] = [];
+	const lawName = lawBinomial?.name ?? lawNamed?.name ?? lawVariable?.name ?? null;
+	if (errors.length === 0 && kind === 'loi' && lawName !== null) {
+		const split = splitQuantiles(options.binomialQueries, lawName);
+		const line = optionLines.probabilites ?? 0;
+		if (typeof split === 'string') errors.push({ message: `Ligne ${line} : ${split}`, line });
+		else if (split !== null) {
+			quantiles = split.quantiles;
+			options.binomialQueries = split.rest;
+		}
+	}
 	const warnings: StatChartIssue[] = [];
 	if (errors.length === 0 && lawBinomial !== null && isSimulation) {
 		// Simulation de B(n ; p) : au plus 30 valeurs, comme le tableau d'une loi (PR b)
@@ -4098,7 +4849,10 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		if (problem) errors.push(problem);
 		else if ('error' in checked) errors.push(checked.error);
 		// Même plafond que le tableau d'une loi : 30 valeurs, n ⩽ 29 (revue)
-		else if (checked.law.binomial!.n + 1 > STAT_CHART_LIMITS.binomialTableValues) {
+		else if (
+			checked.law.binomial === null ||
+			checked.law.binomial.n + 1 > STAT_CHART_LIMITS.binomialTableValues
+		) {
 			errors.push({
 				message: `Ligne ${lawBinomial.line} : B(n ; p) : au plus ${STAT_CHART_LIMITS.binomialTableValues} valeurs pour une simulation (n ⩽ ${STAT_CHART_LIMITS.binomialTableValues - 1})`,
 				line: lawBinomial.line
@@ -4122,7 +4876,7 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		if ('error' in checked) errors.push(checked.error);
 		else {
 			law = checked.law;
-			const count = checked.law.binomial!.n + 1;
+			const count = (checked.law.binomial?.n ?? checked.law.binomialFloat?.n ?? 0) + 1;
 			if (count > STAT_CHART_LIMITS.binomialTableValues) {
 				warnings.push({
 					// Le diagramme suit le tableau : le dire s'il était demandé (revue)
@@ -4139,15 +4893,20 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		const checked =
 			lawNamed.family === 'geometric'
 				? checkGeometric(lawNamed, options, optionLines)
-				: lawNamed.family === 'uniform'
-					? checkUniform(lawNamed, options, optionLines)
-					: checkDensity(lawNamed, options, optionLines);
+				: lawNamed.family === 'poisson'
+					? checkPoisson(lawNamed, options, optionLines)
+					: lawNamed.family === 'hypergeometric'
+						? checkHypergeometric(lawNamed, options, optionLines)
+						: lawNamed.family === 'uniform'
+							? checkUniform(lawNamed, options, optionLines)
+							: checkDensity(lawNamed, options, optionLines);
 		if ('error' in checked) errors.push(checked.error);
 		else {
 			law = checked.law;
 			warnings.push(...checked.warnings);
 			const count = checked.law.values.length;
-			if (lawNamed.family === 'uniform' && count > STAT_CHART_LIMITS.binomialTableValues) {
+			const finite = lawNamed.family === 'uniform' || lawNamed.family === 'hypergeometric';
+			if (finite && count > STAT_CHART_LIMITS.binomialTableValues) {
 				warnings.push({
 					message: `Ligne ${lawNamed.line} : ${count} valeurs : tableau non affiché (au plus ${STAT_CHART_LIMITS.binomialTableValues})${options.binomialChart ? ', diagramme non plus' : ''} ; les probabilités demandées restent données`,
 					line: lawNamed.line
@@ -4199,6 +4958,53 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		if (problem) {
 			errors.push({ message: `Ligne ${indicatorsLine} : ${problem}`, line: indicatorsLine });
 		}
+	}
+
+	if (errors.length === 0 && law !== null && quantiles.length > 0) {
+		const line = optionLines.probabilites ?? 0;
+		// Une probabilité « ? » dans le tableau : la loi est inconnue, comme pour `probabilités:`
+		if (law.probabilities.some((p) => p === null)) {
+			errors.push({
+				message: `Ligne ${line} : probabilités impossibles avec une probabilité « ? » : sa valeur est inconnue`,
+				line
+			});
+		} else {
+			// Le premier morceau est un quantile, sans `aire:` : le dessin le montre
+			const drawn = quantiles[0].position === 0 && options.areaQuery === null;
+			law = {
+				...law,
+				quantiles,
+				...(drawn && { quantileDrawn: true }),
+				...(drawn && law.density !== null && { density: { ...law.density, area: null } })
+			};
+		}
+	}
+
+	// `S = X + Y` (L1e) : la loi garde la somme d'où elle vient
+	if (errors.length === 0 && law !== null && summed !== null) {
+		law = {
+			...law,
+			sum: {
+				left: summed.sum.left,
+				right: summed.sum.right,
+				family: summed.family,
+				chart: options.binomialChart
+			}
+		};
+	}
+
+	// `approximation:` (L1d) : vérifiée contre la loi lue
+	if (errors.length === 0 && law !== null && options.approximation !== null) {
+		const line = optionLines.approximation ?? 0;
+		const approximation = parseApproximation(options.approximation, law, options.binomialChart);
+		if (typeof approximation === 'string') {
+			errors.push({ message: `Ligne ${line} : approximation : ${approximation}`, line });
+		} else law = { ...law, approximation };
+	}
+
+	// `répartition: oui` et `diagramme: oui` (L1f) : F dessinée à côté de la loi
+	if (errors.length === 0 && law !== null && options.cdf && options.binomialChart) {
+		law = { ...law, cdfDrawn: true };
 	}
 
 	let toPlace: number[] | null = null;

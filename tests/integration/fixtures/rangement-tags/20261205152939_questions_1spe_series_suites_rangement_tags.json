@@ -1,0 +1,223 @@
+{
+	"migration": "supabase/migrations/20261205152939_questions_1spe_series_suites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "9e029e35-4f9a-4f0d-99a3-9c64839a749f",
+			"title": "Méthode : calculer un terme éloigné d'une suite",
+			"fichier": "01-methode-calculer-un-terme-lointain.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-211"]
+		},
+		{
+			"id": "37c78d5e-347c-46ba-a70c-21d99917d75e",
+			"title": "Méthode : relation de récurrence ou formule explicite ?",
+			"fichier": "02-methode-traduire-un-enonce.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-375"]
+		},
+		{
+			"id": "9cbe0e49-5c2d-41cd-96bc-586a894803b8",
+			"title": "Méthode : suite définie par un motif",
+			"fichier": "03-methode-suite-definie-par-un-motif.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": null,
+			"points": ["1SPE-370"]
+		},
+		{
+			"id": "2b9ee139-76cc-41c5-a696-bce1d08aa07e",
+			"title": "Cours : définition d'une suite croissante, décroissante",
+			"fichier": "04-cours-definition-suite-croissante.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "sens de variation",
+			"points": ["1SPE-219"]
+		},
+		{
+			"id": "9371f836-a871-4e6a-9c6e-aecb38696229",
+			"title": "Méthode : étudier le sens de variation (étapes)",
+			"fichier": "05-methode-sens-de-variation-etapes.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "sens de variation",
+			"points": ["1SPE-219"]
+		},
+		{
+			"id": "97ef3367-7ad6-4955-8e6e-979722e34c89",
+			"title": "Sens de variation d'une suite par la fonction associée",
+			"fichier": "06-sens-de-variation-par-la-fonction-associee.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "sens de variation",
+			"points": ["1SPE-219"]
+		},
+		{
+			"id": "ba77e306-c810-4150-98a8-c9649423c4cc",
+			"title": "Cours : tend vers +∞, converge vers ℓ",
+			"fichier": "07-carte-limite-d-une-suite.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "définition",
+			"points": ["1SPE-220"]
+		},
+		{
+			"id": "494426b8-f625-45d4-bac6-972a78a3e758",
+			"title": "Conjecturer la limite d'une suite d'après des valeurs",
+			"fichier": "08-conjecturer-une-limite-d-apres-des-valeurs.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "définition",
+			"points": ["1SPE-231"]
+		},
+		{
+			"id": "2e6b5733-11ef-4cc8-bb4e-576e1c29bf17",
+			"title": "Méthode : montrer qu'une suite n'est pas arithmétique",
+			"fichier": "09-methode-montrer-qu-une-suite-n-est-pas-arithmetique.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "définition",
+			"points": ["1SPE-213"]
+		},
+		{
+			"id": "d60b13b6-ad3d-430e-8fd6-96058a616b10",
+			"title": "Cours : terme général d'une suite arithmétique (carte)",
+			"fichier": "10-carte-terme-general-arithmetique.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-371"]
+		},
+		{
+			"id": "d3e06ee8-c863-46ab-834a-573c5e03d730",
+			"title": "Cours : vrai ou faux sur le terme général d'une suite arithmétique",
+			"fichier": "11-cours-vrai-faux-terme-general-arithmetique.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-371"]
+		},
+		{
+			"id": "d5f82a95-cfa5-4c8e-94ac-b43002221657",
+			"title": "Cours : quelle formule pour une somme de termes d'une suite arithmétique ?",
+			"fichier": "12-cours-somme-termes-consecutifs-arithmetique.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "somme des termes",
+			"points": ["1SPE-226"]
+		},
+		{
+			"id": "87a4c384-1de1-4430-959b-c654a58c43dc",
+			"title": "Somme de termes d'une suite arithmétique en situation",
+			"fichier": "13-somme-en-situation-arithmetique.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "somme des termes",
+			"points": ["1SPE-226"]
+		},
+		{
+			"id": "e5bcf304-ea9f-4add-971f-21678964a97b",
+			"title": "Méthode : montrer qu'une suite n'est pas géométrique",
+			"fichier": "14-methode-montrer-qu-une-suite-n-est-pas-geometrique.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "définition",
+			"points": ["1SPE-216"]
+		},
+		{
+			"id": "f39405e8-e6e7-41c2-8ee0-0cdc7e4affe4",
+			"title": "Cours : terme général d'une suite géométrique (carte)",
+			"fichier": "15-carte-terme-general-geometrique.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-373"]
+		},
+		{
+			"id": "bce85a8f-b47b-4f16-ad84-13c83e9a0f1b",
+			"title": "Cours : vrai ou faux sur le terme général d'une suite géométrique",
+			"fichier": "16-cours-vrai-faux-terme-general-geometrique.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-373"]
+		},
+		{
+			"id": "df2538e5-7d2f-4474-83f1-c139f4719981",
+			"title": "Cours : quelle formule pour une somme de termes d'une suite géométrique ?",
+			"fichier": "17-cours-somme-termes-consecutifs-geometrique.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "somme des termes",
+			"points": ["1SPE-227"]
+		},
+		{
+			"id": "81fd9797-4e4d-4551-947d-1bfac58a45fa",
+			"title": "Somme de termes d'une suite géométrique en situation",
+			"fichier": "18-somme-en-situation-geometrique.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "somme des termes",
+			"points": ["1SPE-227"]
+		},
+		{
+			"id": "bb7ea1ae-e8dc-4ada-8305-384584d81e71",
+			"title": "Cours : croissance linéaire ou exponentielle",
+			"fichier": "19-cours-croissance-lineaire-ou-exponentielle.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1SPE-379"]
+		},
+		{
+			"id": "01c36f90-5c4b-4ea4-9fb0-d2de97122c2f",
+			"title": "Cours : accroissement constant, taux constant",
+			"fichier": "20-carte-accroissement-ou-taux-constant.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1SPE-230"]
+		},
+		{
+			"id": "70ace26c-f114-484c-96f2-9030d39cd923",
+			"title": "Méthode : modéliser des relevés, différences ou quotients ?",
+			"fichier": "21-methode-differences-ou-quotients.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1SPE-379"]
+		},
+		{
+			"id": "54a012bf-b4ca-4248-aee0-010159e1fefe",
+			"title": "Méthode : modéliser une situation par une suite (étapes)",
+			"fichier": "22-methode-modeliser-une-situation-etapes.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1SPE-230"]
+		},
+		{
+			"id": "8222c89c-aadc-44d4-8d61-3cb179e45638",
+			"title": "Méthode : trouver un seuil, par le calcul ou par un algorithme ?",
+			"fichier": "23-methode-trouver-un-seuil.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1SPE-237"]
+		},
+		{
+			"id": "4057b985-53e1-4849-bca2-005881e0c74b",
+			"title": "Comparer une évolution linéaire et une évolution exponentielle",
+			"fichier": "24-comparer-deux-evolutions.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1SPE-379"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

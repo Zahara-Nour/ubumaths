@@ -25,12 +25,15 @@ import { lore } from '#lib/config/lore.ts';
 import type { WorksheetExerciseWithExercise, WorksheetSectionRow } from '#lib/types/worksheets.ts';
 
 const FICHE = '808e2eee-162a-4493-81f6-8a945c81db3c';
+const VERSION = '0b6d3c64-6a39-4a54-9a8e-5b1f0a1c2d3e';
 const QUAND = '2026-10-16T08:00:00.000Z';
 const CORVEES = `${lore.learning.exercise.toLowerCase()}s`;
 
 function section(id: string, title: string, position: number, instructions: string | null = null) {
 	return {
 		id,
+		line_id: id,
+		worksheet_version_id: VERSION,
 		worksheet_id: FICHE,
 		title,
 		instructions,
@@ -45,6 +48,8 @@ function section(id: string, title: string, position: number, instructions: stri
 function corvee(id: string, title: string, section_id: string | null, position: number) {
 	return {
 		id,
+		line_id: id,
+		worksheet_version_id: VERSION,
 		worksheet_id: FICHE,
 		exercise_id: `exo-${id}`,
 		section_id,

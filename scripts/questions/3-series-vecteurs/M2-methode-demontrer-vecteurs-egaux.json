@@ -1,0 +1,124 @@
+{
+	"id": "35f4b5cb-42a2-4b99-bc94-782509b72ca1",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > égalité de vecteurs",
+		"point": "3-025"
+	},
+	"title": "Méthode : démontrer avec des vecteurs égaux",
+	"description": "Choisir la démarche : vecteurs égaux ⇔ parallélogramme (ordre des sommets) ; milieu ⇔ AI = IB",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour démontrer que $\\overrightarrow{AB} = \\overrightarrow{DC}$, on peut montrer que…\n\n```choix\n- $ABCD$ est un parallélogramme\n- les longueurs $AB$ et $DC$ sont égales\n- les droites $(AB)$ et $(DC)$ sont parallèles\n- $ABDC$ est un parallélogramme\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB} = \\overrightarrow{DC}$ si et seulement si $ABCD$ est un parallélogramme (les sommets $A$, $B$, $C$, $D$ dans cet ordre).",
+					"Une longueur égale ou des droites parallèles ne suffisent pas : il faut aussi la même direction et le même sens. Avec $ABDC$, on aurait $\\overrightarrow{AB} = \\overrightarrow{CD}$."
+				]
+			},
+			"hint": "Des vecteurs égaux se lisent sur un parallélogramme ; un milieu se lit sur deux vecteurs égaux."
+		},
+		{
+			"statement": "Pour démontrer que $I$ est le milieu du segment $[AB]$ avec des vecteurs, on peut montrer que…\n\n```choix\n- $\\overrightarrow{AI} = \\overrightarrow{IB}$\n- $\\overrightarrow{AI} = \\overrightarrow{BI}$\n- $\\overrightarrow{AI} + \\overrightarrow{IB} = \\overrightarrow{AB}$\n- les longueurs $IA$ et $IB$ sont égales\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AI} = \\overrightarrow{IB}$ : $I$ est à mi-chemin de $A$ à $B$, dans le même sens.",
+					"$\\overrightarrow{AI} + \\overrightarrow{IB} = \\overrightarrow{AB}$ est vrai pour **tout** point $I$ ; $IA = IB$ vaut pour tous les points de la médiatrice de $[AB]$."
+				]
+			},
+			"hint": "Des vecteurs égaux se lisent sur un parallélogramme ; un milieu se lit sur deux vecteurs égaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ABCD parallélogramme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : longueurs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parallèles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ABDC",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "AI = IB",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AI = BI",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Chasles toujours vraie",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : longueurs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

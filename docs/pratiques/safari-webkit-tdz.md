@@ -2,6 +2,7 @@
 couvre:
   - src/routes/+layout.ts
   - src/hooks.client.ts
+verifie: 2026-12-08
 ---
 
 # Safari/WebKit TDZ Bug - Root Layout Fix
@@ -64,7 +65,7 @@ import { createBrowserClient, createServerClient, isBrowser } from '@supabase/ss
 const { createBrowserClient, createServerClient, isBrowser } = await import('@supabase/ssr');
 ```
 
-This reduced the root layout chunk from **231KB to 49KB** because `@supabase/ssr` and its dependency tree are no longer statically linked into the route entry module.
+This reduced the root layout chunk from **231KB to 49KB** (sizes measured when the fix was made, not re-measured on 2026-12-08) because `@supabase/ssr` and its dependency tree are no longer statically linked into the route entry module.
 
 ### Why it works
 
@@ -75,13 +76,13 @@ This reduced the root layout chunk from **231KB to 49KB** because `@supabase/ssr
 
 ## Related Fixes in This Codebase
 
-| File                        | Fix                                   | Why                                                                                |
-| --------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------- |
-| `src/routes/+layout.ts`     | `await import('@supabase/ssr')`       | Main fix: removes heavy static dependency                                          |
-| `src/routes/+layout.ts`     | `await import('$app/navigation')`     | Prevents `invalidate` from creating circular chunk references                      |
-| `src/routes/+layout.ts`     | Static imports kept tiny              | Only `$app/env` (a constant) and `#lib/utils/work-data.ts` (no imports) — no chain |
-| `src/routes/+layout.svelte` | Dynamic import of `@vercel/analytics` | Brave blocks these; also reduces static dependency chain                           |
-| `src/hooks.client.ts`       | `handleError` with detailed message   | Error detail shown on the error page, under « Détails techniques »                 |
+| File                        | Fix                                   | Why                                                                                               |
+| --------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `src/routes/+layout.ts`     | `await import('@supabase/ssr')`       | Main fix: removes heavy static dependency                                                         |
+| `src/routes/+layout.ts`     | `await import('$app/navigation')`     | Prevents `invalidate` from creating circular chunk references                                     |
+| `src/routes/+layout.ts`     | Static imports kept tiny              | Only `$app/env`, `$app/env/public`, and small `#lib/utils/` modules (list below) — no heavy chain |
+| `src/routes/+layout.svelte` | Dynamic import of `@vercel/analytics` | Brave blocks these; also reduces static dependency chain                                          |
+| `src/hooks.client.ts`       | `handleError` with detailed message   | Error detail shown on the error page, under « Détails techniques »                                |
 
 ## Rules for Future Development
 
@@ -93,7 +94,8 @@ Any static import in the root `+layout.ts` becomes part of the route entry modul
 
 - `$app/env/public` (compile-time constants; SvelteKit 3 adds only `client/payload.js`, which imports nothing)
 - `$app/env` (a constant, does not go through `client.js`)
-- `#lib/utils/work-data.ts` (imports nothing; work data owner check, see `docs/systeme/conformite/rgpd.md`)
+- `#lib/utils/work-data.ts` (imports only `freezeDetection.ts`, `stores/pomodoro/logic.ts` — itself only `zod` — and through `freezeDetection.ts` the small `bugReportsConfig` store; work data owner check, see `docs/systeme/conformite/rgpd.md`)
+- `#lib/utils/session-cookies.ts` (imports nothing) and `#lib/utils/supabase-address.ts` (imports only `$app/env`, `$app/env/public` and `#lib/dev/supabase-relay.ts`, which imports nothing)
 - `#lib/utils/app-version.ts` (imports nothing; skips the hourly refresh after a deploy, see `docs/systeme/coquille-et-caches.md`)
 - Type imports (`import type { ... }`)
 
@@ -121,4 +123,4 @@ wc -c .svelte-kit/output/client/_app/immutable/nodes/0.*.js
 - To see the error: `src/hooks.client.ts` `handleError` puts it in `App.Error.detail`, shown folded under « Détails techniques » on the error page ([page-erreur.md](../systeme/page-erreur.md))
 - To see the console on iPad: Settings > Safari > Advanced > Web Inspector, then connect via Mac Safari DevTools
 
-Vérifié contre le code le 2026-10-10.
+Revérifiée en entier le 2026-12-08 (`verifie:`) : imports de `+layout.ts`, `+layout.svelte` et `handleError` confrontés au code ; le bug WebKit lui-même et les tailles de chunk ne se rejouent pas ici.

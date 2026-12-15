@@ -7,7 +7,8 @@ import {
 	getTeacherExercises,
 	deleteExercise,
 	EXERCISE_NOT_DELETED,
-	ExerciseCitedError
+	ExerciseInWorksheetError,
+	exerciseInWorksheetMessage
 } from '#lib/server/exercises.ts';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -16,17 +17,6 @@ const logger = createServerLogger('(protected)/dashboard/teacher/contenu/exercic
 
 /** Identifiant d'exercice reçu par l'action « delete ». */
 const exerciseIdSchema = z.string().uuid();
-
-/** Refus de suppression d'un exercice que des séances citent (L113) */
-function exerciseCitedMessage(sessions: number | null): string {
-	const where =
-		sessions === null
-			? 'des séances du cahier de texte'
-			: sessions === 1
-				? 'une séance du cahier de texte'
-				: `${sessions} séances du cahier de texte`;
-	return `Cet exercice est cité dans ${where} : retirez-le d'abord de ces séances pour le supprimer.`;
-}
 
 /**
  * Load teacher's exercises with optional filters
@@ -43,6 +33,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	const topic = url.searchParams.get('topic');
 	const grades = url.searchParams.get('grades')?.split(',').filter(Boolean);
 	const search = url.searchParams.get('search') || '';
+	const unranked = url.searchParams.get('non_rangees') === '1';
 	const page = parseInt(url.searchParams.get('page') || '1');
 	const limit = parseInt(url.searchParams.get('limit') || '50');
 	const sortByParam = url.searchParams.get('sortBy');
@@ -68,6 +59,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		topic?: string;
 		grades?: GradeCode[];
 		search?: string;
+		unranked?: boolean;
 	} = {};
 
 	if (category && validCategories.includes(category)) {
@@ -88,6 +80,10 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 
 	if (search) {
 		filters.search = search;
+	}
+
+	if (unranked) {
+		filters.unranked = true;
 	}
 
 	// Fetch exercises
@@ -116,7 +112,8 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 			tags: tags || [],
 			topic: topic || '',
 			grades: grades || [],
-			search
+			search,
+			unranked
 		},
 		sortBy,
 		sortOrder
@@ -144,9 +141,8 @@ export const actions: Actions = {
 		// Delete exercise
 		const result = await deleteExercise(locals.supabase, exerciseId, user.id);
 
-		// L113 : des séances du cahier de texte citent l'exercice, qui reste
-		if (result.error instanceof ExerciseCitedError) {
-			return fail(409, { message: exerciseCitedMessage(result.error.sessions) });
+		if (result.error instanceof ExerciseInWorksheetError) {
+			return fail(409, { message: exerciseInWorksheetMessage(result.error.worksheetTitles) });
 		}
 		if (result.error) {
 			logger.error('Error deleting exercise:', result.error);

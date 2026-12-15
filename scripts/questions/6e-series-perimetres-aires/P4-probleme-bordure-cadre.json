@@ -1,0 +1,112 @@
+{
+	"id": "e34c33ce-e4c9-4f68-bf2a-0bd37ac10823",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Longueurs",
+		"point": "6-149"
+	},
+	"title": "Problème : la bordure d'un cadre",
+	"description": "Problème : bordure d'un cadre de a m sur b cm, en cm (valeurs tirées ; erreurs prévues : unités mélangées, moitié du tour, 1 m = 10 cm)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un cadre rectangulaire mesure ${{a}}~\\unit{m}$ sur ${{b}}~\\unit{cm}$. On colle une bordure dorée tout autour.\n\nQuelle longueur de bordure faut-il, en centimètres ?\n\n$$?~\\unit{cm}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "30..90"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*(100*a+b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(a+b)}}",
+							"message": "Tu as additionné des mètres et des centimètres : écris d'abord la longueur du cadre en centimètres.",
+							"label": "Unités mélangées"
+						},
+						{
+							"answer": "{{eval:100*a+b}}",
+							"message": "Tu n'as fait que la moitié du tour : la bordure longe les deux longueurs et les deux largeurs du cadre.",
+							"label": "Moitié du tour"
+						},
+						{
+							"answer": "{{eval:2*(10*a+b)}}",
+							"message": "Un mètre fait cent centimètres, pas dix : reprends la conversion de la longueur.",
+							"label": "1 m = 10 cm"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Même unité** : ${{a}}~\\unit{m} = {{eval:100*a}}~\\unit{cm}$.",
+					"**Le tour du cadre** : $2 \\times ({{eval:100*a}} + {{b}}) = \\textcolor{{{color:primary.0}}}{{{eval:2*(100*a+b)}}~\\unit{cm}}$ de bordure."
+				]
+			},
+			"hint": "Les deux longueurs ne sont pas dans la même unité : que faut-il faire avant de calculer le tour ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 490",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "45"
+			},
+			"answers": ["490"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as additionné des mètres et des centimètres : écris d'abord la longueur du cadre en centimètres.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "45"
+			},
+			"answers": ["94"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné des mètres et des centimètres : écris d'abord la longueur du cadre en centimètres."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu n'as fait que la moitié du tour : la bordure longe les deux longueurs et les deux largeurs du cadre.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "45"
+			},
+			"answers": ["245"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as fait que la moitié du tour : la bordure longe les deux longueurs et les deux largeurs du cadre."
+			}
+		},
+		{
+			"description": "Erreur prévue : Un mètre fait cent centimètres, pas dix : reprends la conversion de la longueur.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "45"
+			},
+			"answers": ["130"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mètre fait cent centimètres, pas dix : reprends la conversion de la longueur."
+			}
+		}
+	]
+}

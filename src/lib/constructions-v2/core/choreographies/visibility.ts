@@ -72,8 +72,9 @@ export function applyFinalVisibility(
 		}
 	}
 
-	// Principal always visible at end of animation.
-	figure.showElement(produced.principal);
+	// Principal visible à la fin, sauf s'il est déclaré caché (`principalHidden`).
+	if (produced.principalHidden) figure.hideElement(produced.principal);
+	else figure.showElement(produced.principal);
 
 	// Charnières visible only in @squelette and @complet.
 	const showCharnieres = triple.visibilite === 'squelette' || triple.visibilite === 'complet';

@@ -6,16 +6,15 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { consoleSession } from '../../web/__tests__/console-session';
 import { WebReplEngine } from '../../web/web-repl-engine';
 
 const DEPENDS_ON = (letter: string) =>
 	`Le résultat dépend de ${letter} : donne-lui une valeur (${letter} = 2) pour l'étudier.`;
 
+/** `.solve` de la dernière ligne, les autres passées avant sur la mémoire des objets. */
 function solved(...lines: string[]) {
-	const engine = new WebReplEngine();
-	const setup = lines.slice(0, -1);
-	for (const line of setup) engine.execute(line);
-	return engine.execute(`.solve ${lines[lines.length - 1]}`);
+	return consoleSession(...lines.slice(0, -1)).run(`.solve ${lines[lines.length - 1]}`);
 }
 
 function flat(latex: string | undefined): string {
@@ -53,8 +52,8 @@ describe('.solve : un paramètre non posé est refusé (V57)', () => {
 		expect(flat(solved(line).answer)).toBe(flat(answer));
 	});
 
-	it('une lettre posée est une valeur : a := 2 puis a x = 4', () => {
-		expect(flat(solved('a := 2', 'a x = 4').answer)).toBe(flat('S = \\left\\{ 2 \\right\\}'));
+	it('une lettre posée est une valeur : a = 2 puis a x = 4', () => {
+		expect(flat(solved('a = 2', 'a x = 4').answer)).toBe(flat('S = \\left\\{ 2 \\right\\}'));
 	});
 });
 
@@ -88,7 +87,8 @@ describe('.solve : les degrés sont lus', () => {
 		['cos(60°)x=1', 'S = \\left\\{ 2 \\right\\}'],
 		['cos(-60°)x=1', 'S = \\left\\{ 2 \\right\\}'],
 		['x+cos(420°)=1', 'S = \\left\\{ \\dfrac{1}{2} \\right\\}'],
-		['x^3 = cos(60°)', 'S = \\left\\{ \\sqrt[3]{\\dfrac{1}{2}} \\right\\}']
+		// ∛(1/2) rationalisé en ∛4/2, comme √(1/2) = √2/2 (C10b-2, ordonnée réduite)
+		['x^3 = cos(60°)', 'S = \\left\\{ \\dfrac{\\sqrt[3]{4}}{2} \\right\\}']
 	])('valeur remarquable : %s', (line, answer) => {
 		expect(flat(solved(line).answer)).toBe(flat(answer));
 	});
@@ -296,17 +296,22 @@ describe('.solve : `dans [0;360]` se lit en degrés quand la réponse est en deg
 		);
 	});
 
-	// Tout ou rien : une solution sans mesure simple en degrés garde l'écriture en radians
-	it('sin(x) = 2sin(10°) dans [0;360] : deux solutions, écrites avec arcsin', () => {
+	// V136 (David, 2026-12-04) : sans mesure simple en degrés, la réponse reste en
+	// degrés, approchée au dixième — plus d'arcsin en radians face à un intervalle en degrés
+	it('sin(x) = 2sin(10°) dans [0;360] : deux solutions approchées en degrés', () => {
 		const answer = solved('sin(x) = 2sin(10°) dans [0;360]').answer ?? '';
-		expect(answer.match(/\\arcsin/g)).toHaveLength(2);
+		expect(answer).toContain('\\approx');
+		expect(answer).not.toContain('\\arcsin');
+		expect(answer).toContain('20.3');
+		expect(answer).toContain('159.7');
 	});
 
-	// Revue : une mesure quelconque ne passe pas pour un décimal exact (298,5648°)
-	it('cos(x) = cos(17°)/2 dans [180;360] : pas de décimal inventé', () => {
+	// Revue : une mesure quelconque ne passe pas pour un décimal exact : « ≈ » le dit
+	it('cos(x) = cos(17°)/2 dans [180;360] : approchée, dite approchée', () => {
 		const answer = solved('cos(x) = cos(17°)/2 dans [180;360]').answer ?? '';
-		expect(answer).toContain('\\arccos');
-		expect(answer).not.toContain('.');
+		expect(answer).toContain('\\approx');
+		expect(answer).not.toContain('\\arccos');
+		expect(answer).toContain('298.6');
 	});
 
 	// Une inéquation : son ensemble s'écrit en radians, l'intervalle se lit de même

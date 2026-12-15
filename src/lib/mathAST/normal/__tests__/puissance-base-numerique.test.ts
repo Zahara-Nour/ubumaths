@@ -14,8 +14,13 @@
 import { describe, it, expect } from 'vitest';
 import { areEquivalent } from '../../equivalence';
 import { parseLatex } from '../../parser';
-import { simplify } from '../../simplify';
+import { rewrite } from '../../pedagogical-simplify/pipeline';
+import type { MathNode } from '../../types';
 import { toLatex } from '../../index';
+
+/** Ce que montre le moteur pédagogique en `auto` (ADR 0007), sans ses étapes. */
+const shown = (node: MathNode): MathNode =>
+	rewrite(node, { toward: 'cleanest', schoolLevel: 'lycee' }).result;
 
 const eq = (a: string, b: string) => areEquivalent(parseLatex(a), parseLatex(b));
 
@@ -81,8 +86,8 @@ describe('ce qui marchait continue de marcher', () => {
 
 describe('réduire pour comparer, pas pour écrire (ADR 0006)', () => {
 	it('l’affichage garde la puissance de l’élève', () => {
-		expect(toLatex(simplify(parseLatex('2^{x}')).result)).toBe('2^x');
-		expect(toLatex(simplify(parseLatex('2^{x+1}')).result)).not.toContain('exp');
-		expect(toLatex(simplify(parseLatex('3\\cdot 2^{n}')).result)).not.toContain('ln');
+		expect(toLatex(shown(parseLatex('2^{x}')))).toBe('2^x');
+		expect(toLatex(shown(parseLatex('2^{x+1}')))).not.toContain('exp');
+		expect(toLatex(shown(parseLatex('3\\cdot 2^{n}')))).not.toContain('ln');
 	});
 });

@@ -1,0 +1,179 @@
+{
+	"id": "24fe1a42-9d3f-4d3f-a43b-01c712387ab6",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-291"
+	},
+	"title": "Cours : le nombre e et la notation e^x",
+	"description": "Choix : e = exp(1) ≈ 2,718 ; exp(x) se note e^x.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On note $\\mathrm{e}$ le nombre :\n\n```choix\n- $\\exp(1)$\n- $\\exp(0)$\n- $2{,}718$\n- $\\dfrac{1}{\\exp(1)}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $\\mathrm{e}$ est l'image de $1$ par la fonction exponentielle : $\\mathrm{e}=\\exp(1)$.",
+					"$2{,}718$ n'en est qu'une valeur approchée : $\\mathrm{e}\\approx2{,}718$."
+				]
+			},
+			"hint": "C'est l'image d'un nombre par la fonction exponentielle : lequel ?"
+		},
+		{
+			"statement": "Une valeur approchée du nombre $\\mathrm{e}$ est :\n\n```choix\n- $2{,}718$\n- $3{,}142$\n- $1{,}414$\n- $1$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}=\\exp(1)\\approx2{,}718$.",
+					"$3{,}142$ est une valeur approchée de $\\pi$, $1{,}414$ de $\\sqrt{2}$."
+				]
+			},
+			"hint": "Le nombre $\\mathrm{e}$ est compris entre $2$ et $3$."
+		},
+		{
+			"statement": "Pour tout réel $x$, $\\exp(x)$ se note aussi :\n\n```choix\n- $\\mathrm{e}^{x}$\n- $x^{\\mathrm{e}}$\n- $\\mathrm{e}\\times x$\n- $\\mathrm{e}^{x-1}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $\\exp(x)=\\mathrm{e}^{x}$ : la notation prolonge celle des puissances, avec $\\mathrm{e}^{0}=1$ et $\\mathrm{e}^{1}=\\mathrm{e}$."
+				]
+			},
+			"hint": "La notation ressemble à une puissance : quel nombre est à la base, quel nombre à l'exposant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

@@ -1,0 +1,272 @@
+{
+	"id": "1da5e8f9-16b9-4b88-9c93-b9d8767b0e68",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "TCOMP-229"
+	},
+	"title": "Méthode : quelle formule pour dériver cette fonction (composées) ?",
+	"description": "Choisir la formule de dérivation sans calculer : f(ax + b), eᵘ, u², produit, quotient",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sans faire le calcul, quelle formule faut-il utiliser en premier pour dériver $f(x)=(2x-5)^3$ ?\n\n```choix\n- $\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $(uv)'=u'v+uv'$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$f(x)=g(2x-5)$ avec $g(X)=X^3$ : $f'(x)=2\\times3(2x-5)^2=6(2x-5)^2$."]
+			},
+			"hint": "Regarde l'opération faite en dernier quand on calcule f(x) : une puissance, une exponentielle, un produit, un quotient ?"
+		},
+		{
+			"statement": "Sans faire le calcul, quelle formule faut-il utiliser en premier pour dériver $f(x)=\\mathrm{e}^{x^2-x}$ ?\n\n```choix\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$\n- $\\left(u^2\\right)'=2u'u$\n- $(uv)'=u'v+uv'$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$f=\\mathrm{e}^{u}$ avec $u(x)=x^2-x$ : $f'(x)=(2x-1)\\,\\mathrm{e}^{x^2-x}$."]
+			},
+			"hint": "Regarde l'opération faite en dernier quand on calcule f(x) : une puissance, une exponentielle, un produit, un quotient ?"
+		},
+		{
+			"statement": "Sans faire le calcul, quelle formule faut-il utiliser en premier pour dériver $f(x)=(x^2+3)^2$ ?\n\n```choix\n- $\\left(u^2\\right)'=2u'u$\n- $\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$f=u^2$ avec $u(x)=x^2+3$ : $f'(x)=2\\times2x(x^2+3)=4x(x^2+3)$."]
+			},
+			"hint": "Regarde l'opération faite en dernier quand on calcule f(x) : une puissance, une exponentielle, un produit, un quotient ?"
+		},
+		{
+			"statement": "Sans faire le calcul, quelle formule faut-il utiliser en premier pour dériver $f(x)=x\\,\\mathrm{e}^{x}$ ?\n\n```choix\n- $(uv)'=u'v+uv'$\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $\\left(u^2\\right)'=2u'u$\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=uv$ avec $u(x)=x$ et $v(x)=\\mathrm{e}^{x}$ : $f'(x)=\\mathrm{e}^{x}+x\\mathrm{e}^{x}=(x+1)\\mathrm{e}^{x}$."
+				]
+			},
+			"hint": "Regarde l'opération faite en dernier quand on calcule f(x) : une puissance, une exponentielle, un produit, un quotient ?"
+		},
+		{
+			"statement": "Sans faire le calcul, quelle formule faut-il utiliser en premier pour dériver $f(x)=\\dfrac{\\mathrm{e}^{x}}{x+1}$ (pour $x\\neq-1$) ?\n\n```choix\n- $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$\n- $\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$\n- $(uv)'=u'v+uv'$\n- $\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=\\dfrac{u}{v}$ avec $u(x)=\\mathrm{e}^{x}$ et $v(x)=x+1$ : $f'(x)=\\dfrac{\\mathrm{e}^{x}(x+1)-\\mathrm{e}^{x}}{(x+1)^2}=\\dfrac{x\\,\\mathrm{e}^{x}}{(x+1)^2}$."
+				]
+			},
+			"hint": "Regarde l'opération faite en dernier quand on calcule f(x) : une puissance, une exponentielle, un produit, un quotient ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "f(ax + b)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : eᵘ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "eᵘ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(ax + b)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u²",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(ax + b)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : eᵘ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : eᵘ",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u²",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "quotient",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : eᵘ",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(ax + b)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

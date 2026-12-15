@@ -42,10 +42,24 @@ export interface ScatterPrediction {
 	value: string;
 }
 
-/** Les lignes des prévisions, et les points prévus (à dessiner) */
+/**
+ * Une prévision, rangée (V188, pour la calculatrice) : la valeur prévue — exacte
+ * en affine, décimale avec un changement de variable, `null` quand il n'y en a
+ * pas (pente nulle, hors domaine, trop grande) —, interpolation ou extrapolation
+ * (`null` sans valeur), et sa ligne telle qu'écrite dans `lines`.
+ */
+export interface PredictionOutcome {
+	prediction: ScatterPrediction;
+	value: Fraction | number | null;
+	interpolation: boolean | null;
+	line: string;
+}
+
+/** Les lignes des prévisions, les points prévus (à dessiner), et chaque prévision rangée */
 export interface PredictionLines {
 	lines: string[];
 	points: { x: number; y: number }[];
+	outcomes: PredictionOutcome[];
 }
 
 // ============================================================================
@@ -283,24 +297,37 @@ export function exactPredictionLines(
 	const relation = (value: Fraction) => related(scatterNumber(value, places, locale));
 	const lines: string[] = [];
 	const points: PredictionLines['points'] = [];
+	const outcomes: PredictionOutcome[] = [];
+	const add = (
+		prediction: ScatterPrediction,
+		line: string,
+		value: Fraction | null,
+		interpolation: boolean | null
+	) => {
+		lines.push(line);
+		outcomes.push({ prediction, value, interpolation, line });
+	};
 	for (const prediction of predictions) {
 		const given = givenText(prediction, locale);
 		const known = readExactValue(prediction.value)!;
 		if (prediction.axis === 'x') {
 			const y = predictY(fit, known);
-			lines.push(text.prediction(given, `y ${relation(y)}`, isInterpolation(fit, known)));
+			const inside = isInterpolation(fit, known);
+			add(prediction, text.prediction(given, `y ${relation(y)}`, inside), y, inside);
 			points.push({ x: toSafeNumber(known), y: toSafeNumber(y) });
 			continue;
 		}
 		const x = predictX(fit, known);
 		if (x === null) {
-			lines.push(known.equals(fit.intercept) ? text.everyX(given) : text.noSolution(given));
+			const line = known.equals(fit.intercept) ? text.everyX(given) : text.noSolution(given);
+			add(prediction, line, null, null);
 			continue;
 		}
-		lines.push(text.prediction(given, `x ${relation(x)}`, isInterpolation(fit, x)));
+		const inside = isInterpolation(fit, x);
+		add(prediction, text.prediction(given, `x ${relation(x)}`, inside), x, inside);
 		points.push({ x: toSafeNumber(x), y: toSafeNumber(known) });
 	}
-	return { lines, points };
+	return { lines, points, outcomes };
 }
 
 /**
@@ -320,37 +347,49 @@ export function changedPredictionLines(
 	const interpolation = (x: number) => x >= fit.minX && x <= fit.maxX;
 	const lines: string[] = [];
 	const points: PredictionLines['points'] = [];
+	const outcomes: PredictionOutcome[] = [];
+	const add = (
+		prediction: ScatterPrediction,
+		line: string,
+		value: number | null,
+		inside: boolean | null
+	) => {
+		lines.push(line);
+		outcomes.push({ prediction, value, interpolation: inside, line });
+	};
 	for (const prediction of predictions) {
 		const given = givenText(prediction, locale);
 		const known = toSafeNumber(readExactValue(prediction.value)!);
 		if (prediction.axis === 'x') {
 			const y = relationY(change, fit, known, sign);
 			if (y === null || y === 'overflow') {
-				lines.push(y === null ? text.notDefined(given) : text.tooLarge(given));
+				add(prediction, y === null ? text.notDefined(given) : text.tooLarge(given), null, null);
 				continue;
 			}
-			lines.push(text.prediction(given, `y ${relation(y)}`, interpolation(known)));
+			const inside = interpolation(known);
+			add(prediction, text.prediction(given, `y ${relation(y)}`, inside), y, inside);
 			points.push({ x: known, y });
 			continue;
 		}
 		const x = relationX(change, fit, known, sign);
 		if (x === 'all') {
-			lines.push(text.everyX(given));
+			add(prediction, text.everyX(given), null, null);
 			continue;
 		}
 		if (x === null || x === 'flat' || x === 'overflow') {
 			// Le domaine passe avant la pente : « (pente nulle) » seulement si c'est la raison
-			lines.push(
+			const line =
 				x === 'flat'
 					? text.noSolution(given)
 					: x === 'overflow'
 						? text.tooLarge(given)
-						: text.noSolutionPlain(given)
-			);
+						: text.noSolutionPlain(given);
+			add(prediction, line, null, null);
 			continue;
 		}
-		lines.push(text.prediction(given, `x ${relation(x)}`, interpolation(x)));
+		const inside = interpolation(x);
+		add(prediction, text.prediction(given, `x ${relation(x)}`, inside), x, inside);
 		points.push({ x, y: known });
 	}
-	return { lines, points };
+	return { lines, points, outcomes };
 }

@@ -1,0 +1,34 @@
+{
+	"id": "49ce3a8e-fdcb-4c40-8fb9-b062b5fc851d",
+	"rangement": {
+		"noeud": "Logique > Proposition mathématique",
+		"point": "2-208"
+	},
+	"title": "Cours : ce qu'est une proposition mathématique",
+	"description": "Carte de cours : phrase vraie ou fausse, expression et consigne n'en sont pas, variable, « n est pair » écrit avec « il existe »",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une proposition mathématique ? Comment écrit-on « $n$ est pair » avec une variable ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **proposition** est une phrase dont on peut dire si elle est **vraie** ou **fausse** : « $7$ est pair » (fausse), « $2+3=5$ » (vraie).",
+					"« $3x+1$ » (une expression) ou « résoudre $2x=4$ » (une consigne) ne sont pas des propositions.",
+					"Une lettre peut désigner une **variable** : « soit $n$ un entier ». La proposition « $n$ est pair » est alors vraie ou fausse selon $n$.",
+					"« $n$ est pair » s'écrit : « il existe un entier $k$ tel que $n=2k$ »."
+				]
+			},
+			"hint": "Une proposition se juge : vraie ou fausse."
+		}
+	],
+	"testSpecs": []
+}

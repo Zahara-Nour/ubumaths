@@ -98,6 +98,28 @@ export default defineConfig(
 			'supabase/require-error-check': 'error'
 		}
 	},
+	// `use:enhance` passe par celui du projet (`#lib/utils/enhance.ts`) : sur une
+	// coupure réseau, il garde la page et la saisie au lieu d'afficher « 500 ».
+	// Un import direct de SvelteKit ferait retomber le formulaire dans le piège.
+	{
+		files: ['src/**/*.ts', 'src/**/*.svelte'],
+		ignores: ['src/lib/utils/enhance.ts'],
+		rules: {
+			'no-restricted-imports': [
+				'error',
+				{
+					paths: [
+						{
+							name: '$app/forms',
+							importNames: ['enhance', 'applyAction'],
+							message:
+								"Importer `enhance` et `applyAction` depuis '#lib/utils/enhance.ts' : ils gardent la page et la saisie quand la connexion est perdue."
+						}
+					]
+				}
+			]
+		}
+	},
 	// La forme canonique d'une expression a un nom : `canonicalForm`
 	// (`#lib/mathAST/normal/canonical-form.ts`). Écrit en ligne, l'appel se
 	// recopie sans qu'on sache qu'il sert à comparer ou à calculer, pas à

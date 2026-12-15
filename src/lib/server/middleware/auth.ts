@@ -88,7 +88,7 @@ export interface AuthResult {
  * @returns Promise resolving to `{ user, profile }` on success
  * @throws `401` if user is not authenticated
  * @throws `403` if user profile doesn't exist in database
- * @throws `500` if the profile read fails (other than PGRST116)
+ * @throws `503` if the auth server is unavailable or the profile read fails (other than PGRST116)
  *
  * @example Basic authentication check
  * ```typescript
@@ -133,10 +133,26 @@ export interface AuthResult {
  */
 export async function requireAuth(locals: App.Locals): Promise<AuthResult> {
 	// Check authentication
-	const { user } = await locals.safeGetSession();
+	const { user, unavailable } = await locals.safeGetSession();
+
+	// Serveur d'authentification lent : 503 « réessaie », jamais 401 (« déconnecté »),
+	// comme le hook userProfileHandle (2026-12-11, Grand Prix)
+	if (unavailable) {
+		throw error(503, 'Le serveur est lent, réessaie dans un instant');
+	}
 
 	if (!user) {
 		throw error(401, 'Non autorisé - Authentification requise');
+	}
+
+	// Le hook `userProfileHandle` a déjà lu cette ligne pour CET utilisateur vérifié : même
+	// client (`locals.supabase`), même `select('*')` sur `profiles`, même `id`. On la réutilise
+	// (une lecture de moins par requête) ; sans profil du hook, ou pour un autre `id`
+	// (jamais en pratique), la lecture ci-dessous reste le secours : on ne laisse rien passer.
+	// Conséquence : un profil modifié PENDANT la requête (action puis `load`) est vu dans son
+	// état d'avant, comme par `requireAdmin` et `accountStatusHandle` ; la requête suivante le relit.
+	if (locals.profile && locals.profile.id === user.id) {
+		return { user, profile: locals.profile };
 	}
 
 	// Fetch user profile
@@ -146,11 +162,11 @@ export async function requireAuth(locals: App.Locals): Promise<AuthResult> {
 		.eq('id', user.id)
 		.single();
 
-	// Panne de lecture (délai, 5xx…) ≠ profil absent : 500, pour qu'un compte légitime
-	// ne se voie pas refuser l'accès en silence. PGRST116 = `.single()` sans ligne.
+	// Panne de lecture (délai, 5xx…) ≠ profil absent : 503 « réessaie », pour qu'un compte
+	// légitime ne se voie pas refuser l'accès en silence. PGRST116 = `.single()` sans ligne.
 	if (profileError && profileError.code !== 'PGRST116') {
 		logger.error('Profile fetch error:', profileError);
-		throw error(500, 'Impossible de vérifier les droits');
+		throw error(503, 'Le serveur est lent, réessaie dans un instant');
 	}
 
 	if (!profile) {

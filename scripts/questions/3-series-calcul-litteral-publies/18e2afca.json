@@ -1,0 +1,830 @@
+{
+	"id": "18e2afca-3e36-4dfc-b92b-38c9a6f4bb1a",
+	"title": "Développer (a + b)² et (a − b)²",
+	"description": "Développer avec les identités remarquables : (x + 3)², (x − 5)², (2x + 5)², (3x − 4)², puis l'une des trois identités à reconnaître ((ax + b)², (ax − b)², (ax − b)(ax + b))",
+	"grades": ["3"],
+	"level": 10,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "x^2+{{eval:2*n}}x+{{eval:n^2}}",
+					"expectedErrors": [
+						{
+							"answer": "x^2+{{eval:n^2}}",
+							"message": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "x^2+{{n}}x+{{eval:n^2}}",
+							"message": "Dans le double produit $2ab$, n'oublie pas le facteur $2$.",
+							"label": "Facteur 2 oublié"
+						},
+						{
+							"answer": "x^2+{{eval:2*n}}x+{{eval:2*n}}",
+							"message": "Le dernier terme est le carré du nombre, pas son double.",
+							"label": "Double au lieu du carré"
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis :\n\n$$(x+{{n}})^2$$\n\n$?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Carré d'une somme** : $(a+b)^2=a^2+2ab+b^2$. Ici, $a=x$ et $b={{n}}$.",
+					"$$(x+{{n}})^2 = x^2 + 2 \\times x \\times {{n}} + {{n}}^2 = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "x^2-{{eval:2*n}}x+{{eval:n^2}}",
+					"expectedErrors": [
+						{
+							"answer": "x^2-{{eval:n^2}}",
+							"message": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "x^2-{{eval:2*n}}x-{{eval:n^2}}",
+							"message": "Dans $(a-b)^2=a^2-2ab+b^2$, le carré $b^2$ s'ajoute : seul le double produit est précédé d'un « − ».",
+							"label": "Signe du dernier terme"
+						},
+						{
+							"answer": "x^2-{{n}}x+{{eval:n^2}}",
+							"message": "Dans le double produit $2ab$, n'oublie pas le facteur $2$.",
+							"label": "Facteur 2 oublié"
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis :\n\n$$(x-{{n}})^2$$\n\n$?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Carré d'une différence** : $(a-b)^2=a^2-2ab+b^2$. Ici, $a=x$ et $b={{n}}$.",
+					"$$(x-{{n}})^2 = x^2 - 2 \\times x \\times {{n}} + {{n}}^2 = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2}}x^2+{{eval:2*a*b}}x+{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}x^2+{{eval:b^2}}",
+							"message": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "{{a}}x^2+{{eval:2*a*b}}x+{{eval:b^2}}",
+							"message": "Le carré porte aussi sur le coefficient : $(ax)^2=a^2x^2$.",
+							"label": "Coefficient non élevé au carré"
+						},
+						{
+							"answer": "{{eval:a^2}}x^2+{{eval:a*b}}x+{{eval:b^2}}",
+							"message": "Dans le double produit $2ab$, n'oublie pas le facteur $2$.",
+							"label": "Facteur 2 oublié"
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis :\n\n$$({{a}}x+{{b}})^2$$\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Carré d'une somme** : $(a+b)^2=a^2+2ab+b^2$. Ici, $a={{a}}x$ et $b={{b}}$.",
+					"$({{a}}x)^2 = {{a}}^2 \\times x^2 = {{eval:a^2}}x^2$ : le carré porte sur ${{a}}$ **et** sur $x$.",
+					"$$({{a}}x+{{b}})^2 = ({{a}}x)^2 + 2 \\times {{a}}x \\times {{b}} + {{b}}^2 = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2}}x^2-{{eval:2*a*b}}x+{{eval:b^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}x^2-{{eval:b^2}}",
+							"message": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés.",
+							"label": "Double produit oublié"
+						},
+						{
+							"answer": "{{a}}x^2-{{eval:2*a*b}}x+{{eval:b^2}}",
+							"message": "Le carré porte aussi sur le coefficient : $(ax)^2=a^2x^2$.",
+							"label": "Coefficient non élevé au carré"
+						},
+						{
+							"answer": "{{eval:a^2}}x^2-{{eval:2*a*b}}x-{{eval:b^2}}",
+							"message": "Dans $(a-b)^2=a^2-2ab+b^2$, le carré $b^2$ s'ajoute : seul le double produit est précédé d'un « − ».",
+							"label": "Signe du dernier terme"
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis :\n\n$$({{a}}x-{{b}})^2$$\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Carré d'une différence** : $(a-b)^2=a^2-2ab+b^2$. Ici, $a={{a}}x$ et $b={{b}}$.",
+					"$({{a}}x)^2 = {{a}}^2 \\times x^2 = {{eval:a^2}}x^2$ : le carré porte sur ${{a}}$ **et** sur $x$.",
+					"$$({{a}}x-{{b}})^2 = ({{a}}x)^2 - 2 \\times {{a}}x \\times {{b}} + {{b}}^2 = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|{{eval:a^2}}x^2+{{eval:2*a*b}}x+{{eval:b^2}}|{{if:t==1|{{eval:a^2}}x^2-{{eval:2*a*b}}x+{{eval:b^2}}|{{eval:a^2}}x^2-{{eval:b^2}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}x^2+{{eval:b^2}}",
+							"message": "{{if:t==2|Le produit $(a+b)(a-b)=a^2-b^2$ : le carré de $b$ se soustrait.|Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés.}}",
+							"label": "Double produit oublié, ou carré ajouté"
+						},
+						{
+							"answer": "{{if:t==0|{{a}}x^2+{{eval:2*a*b}}x+{{eval:b^2}}|{{if:t==1|{{a}}x^2-{{eval:2*a*b}}x+{{eval:b^2}}|{{a}}x^2-{{eval:b^2}}}}}}",
+							"message": "Le carré porte aussi sur le coefficient : $(ax)^2=a^2x^2$.",
+							"label": "Coefficient non élevé au carré"
+						},
+						{
+							"answer": "{{if:t==0|{{eval:a^2}}x^2+{{eval:a*b}}x+{{eval:b^2}}|{{if:t==1|{{eval:a^2}}x^2-{{eval:2*a*b}}x-{{eval:b^2}}|{{eval:a^2}}x^2-{{eval:2*a*b}}x+{{eval:b^2}}}}}}",
+							"message": "{{if:t==0|Dans le double produit $2ab$, n'oublie pas le facteur $2$.|{{if:t==1|Dans $(a-b)^2=a^2-2ab+b^2$, le carré $b^2$ s'ajoute : seul le double produit est précédé d'un « − ».|$(a-b)(a+b)$ n'est pas un carré : $(a+b)(a-b)=a^2-b^2$, il n'y a pas de double produit.}}}}",
+							"label": "Facteur 2, signe, ou pris pour un carré"
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis :\n\n$${{if:t==0|({{a}}x+{{b}})^2|{{if:t==1|({{a}}x-{{b}})^2|({{a}}x-{{b}})({{a}}x+{{b}})}}}}$$\n\n$?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..2"
+				},
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a>=2 || t==2"],
+			"correction": {
+				"steps": [
+					"**Quelle identité ?** {{if:t==0|**Carré d'une somme** : $(a+b)^2=a^2+2ab+b^2$.|{{if:t==1|**Carré d'une différence** : $(a-b)^2=a^2-2ab+b^2$.|**Produit d'une somme par une différence** : $(a-b)(a+b)=a^2-b^2$.}}}} Ici, $a={{a}}x$ et $b={{b}}$.",
+					"$${{if:t==0|({{a}}x+{{b}})^2 = ({{a}}x)^2 + 2 \\times {{a}}x \\times {{b}} + {{b}}^2|{{if:t==1|({{a}}x-{{b}})^2 = ({{a}}x)^2 - 2 \\times {{a}}x \\times {{b}} + {{b}}^2|({{a}}x-{{b}})({{a}}x+{{b}}) = ({{a}}x)^2 - {{b}}^2}}}} = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		},
+		{
+			"hint": "Reconnais l'identité remarquable, puis repère qui joue le rôle de $a$ et qui joue le rôle de $b$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b^2}}{{if:w==0|+|-}}{{eval:2*a*b}}x+{{eval:a^2}}x^2",
+					"expectedErrors": [
+						{
+							"label": "Double produit oublié",
+							"answer": "{{eval:b^2}}+{{eval:a^2}}x^2",
+							"message": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme des carrés."
+						},
+						{
+							"label": "b² − a²x²",
+							"answer": "{{if:w==1|{{eval:b^2}}-{{eval:a^2}}x^2|{{eval:b^2}}{{if:w==0|+|-}}{{eval:2*a*b}}x+{{eval:a^2}}x^2}}",
+							"message": "Le carré d'une différence n'est pas la différence des carrés : il y a un double produit, et le dernier carré est positif."
+						},
+						{
+							"label": "Signe du double produit",
+							"answer": "{{eval:b^2}}{{if:w==0|-|+}}{{eval:2*a*b}}x+{{eval:a^2}}x^2",
+							"message": "Vérifie le signe du double produit : il est celui du signe entre les deux termes."
+						},
+						{
+							"label": "(ax)² écrit ax²",
+							"answer": "{{eval:b^2}}{{if:w==0|+|-}}{{eval:2*a*b}}x+{{a}}x^2",
+							"message": "Le carré porte sur le nombre ET sur $x$ : il faut élever le coefficient au carré."
+						}
+					]
+				}
+			],
+			"statement": "Développe et réduis :\n\n$$({{b}}{{if:w==0|+|-}}{{a}}x)^2$$\n\n$?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "0..1"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"{{if:w==0|**Carré d'une somme** : $(a+b)^2=a^2+2ab+b^2$.|**Carré d'une différence** : $(a-b)^2=a^2-2ab+b^2$.}} Ici, $a={{b}}$ et $b={{a}}x$ : le terme en $x$ est le second.",
+					"$({{a}}x)^2 = {{a}}^2 \\times x^2 = {{eval:a^2}}x^2$ : le carré porte sur ${{a}}$ **et** sur $x$.",
+					"$$({{b}}{{if:w==0|+|-}}{{a}}x)^2 = {{b}}^2 {{if:w==0|+|-}} 2 \\times {{b}} \\times {{a}}x + ({{a}}x)^2 = \\textcolor{{{color:primary.0}}}{{{solution}}}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["x^2+6x+9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "3"
+			},
+			"description": "(x + 3)² = x² + 6x + 9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["x^2+9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "3"
+			},
+			"description": "Erreur : double produit oublié x² + 9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["x^2+3x+9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "3"
+			},
+			"description": "Erreur : double produit sans le 2 x² + 3x + 9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["x^2-10x+25"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "5"
+			},
+			"description": "(x − 5)² = x² − 10x + 25",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["x^2+10x+25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "5"
+			},
+			"description": "Erreur : signe du double produit x² + 10x + 25",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["x^2-25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "5"
+			},
+			"description": "Erreur : x² − 25",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4x^2+20x+25"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"description": "(2x + 5)² = 4x² + 20x + 25",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["25+20x+4x^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"description": "Ordre croissant 25 + 20x + 4x²",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2x^2+20x+25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"description": "Erreur : (2x)² écrit 2x²",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["4x^2+10x+25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"description": "Erreur : double produit sans le 2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["9x^2-24x+16"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "(3x − 4)² = 9x² − 24x + 16",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["9x^2-16"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "Erreur : 9x² − 16",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["9x^2-24x-16"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"description": "Erreur : + b² devenu − 16",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["4x^2-25"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"t": "2"
+			},
+			"description": "(2x − 5)(2x + 5) = 4x² − 25",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["4x^2-20x+25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"t": "2"
+			},
+			"description": "Erreur : traité comme un carré",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["9x^2+6x+1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"t": "0"
+			},
+			"description": "(3x + 1)² = 9x² + 6x + 1",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["9x^2+3x+3x+1"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"t": "0"
+			},
+			"description": "Non réduit 9x² + 3x + 3x + 1",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["9-12x+4x^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"w": "1"
+			},
+			"description": "F6 : (3 − 2x)² = 9 − 12x + 4x²",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["4x^2-12x+9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"w": "1"
+			},
+			"description": "F6 : ordre décroissant 4x² − 12x + 9",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["9-6x-6x+4x^2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"w": "1"
+			},
+			"description": "F6 : non réduit",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["9+4x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme des carrés."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"w": "1"
+			},
+			"description": "F6 : double produit oublié",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["9-4x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une différence n'est pas la différence des carrés : il y a un double produit, et le dernier carré est positif."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"w": "1"
+			},
+			"description": "F6 : 9 − 4x²",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["9+12x+4x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du double produit : il est celui du signe entre les deux termes."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"w": "1"
+			},
+			"description": "F6 : signe du double produit",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["9-12x+2x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte sur le nombre ET sur $x$ : il faut élever le coefficient au carré."
+			},
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"w": "1"
+			},
+			"description": "F6 : (2x)² écrit 2x²",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["25+30x+9x^2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"w": "0"
+			},
+			"description": "F6 : (5 + 3x)² = 25 + 30x + 9x²",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["25-30x+9x^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du double produit : il est celui du signe entre les deux termes."
+			},
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"w": "0"
+			},
+			"description": "F6 : signe du double produit (somme)",
+			"variationIndex": 5
+		},
+		{
+			"description": "Erreur prévue : double produit",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["x^2+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés."
+			}
+		},
+		{
+			"description": "Erreur prévue : facteur 2",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["x^2+3x+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le double produit $2 a b$, n'oublie pas le facteur $2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["x^2+6x+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier terme est le carré du nombre, pas son double."
+			}
+		},
+		{
+			"description": "Erreur prévue : double produit",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["x^2-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["x^2-10x-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\left( a - b \\right)^2 = a^2 - 2 a b + b^2$, le carré $b^2$ s'ajoute : seul le double produit est précédé d'un « − »."
+			}
+		},
+		{
+			"description": "Erreur prévue : facteur 2",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["x^2-5x+25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le double produit $2 a b$, n'oublie pas le facteur $2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : double produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["9x^2+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés."
+			}
+		},
+		{
+			"description": "Erreur prévue : coefficient",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3x^2+12x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte aussi sur le coefficient : $\\left( a x \\right)^2 = a^2 x^2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : facteur 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["9x^2+6x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le double produit $2 a b$, n'oublie pas le facteur $2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : double produit",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["4x^2-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés."
+			}
+		},
+		{
+			"description": "Erreur prévue : coefficient",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["2x^2-20x+25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte aussi sur le coefficient : $\\left( a x \\right)^2 = a^2 x^2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["4x^2-20x-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\left( a - b \\right)^2 = a^2 - 2 a b + b^2$, le carré $b^2$ s'ajoute : seul le double produit est précédé d'un « − »."
+			}
+		},
+		{
+			"description": "Erreur prévue : t0 double produit",
+			"variationIndex": 4,
+			"variables": {
+				"t": "0",
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["9x^2+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit : le carré d'une somme ou d'une différence n'est pas la somme ou la différence des carrés."
+			}
+		},
+		{
+			"description": "Erreur prévue : t2 carré ajouté",
+			"variationIndex": 4,
+			"variables": {
+				"t": "2",
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["9x^2+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit $\\left( a + b \\right) \\left( a - b \\right) = a^2 - b^2$ : le carré de $b$ se soustrait."
+			}
+		},
+		{
+			"description": "Erreur prévue : t1 coefficient",
+			"variationIndex": 4,
+			"variables": {
+				"t": "1",
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3x^2-12x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte aussi sur le coefficient : $\\left( a x \\right)^2 = a^2 x^2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : t0 facteur 2",
+			"variationIndex": 4,
+			"variables": {
+				"t": "0",
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["9x^2+6x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans le double produit $2 a b$, n'oublie pas le facteur $2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : t1 signe",
+			"variationIndex": 4,
+			"variables": {
+				"t": "1",
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["9x^2-12x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\left( a - b \\right)^2 = a^2 - 2 a b + b^2$, le carré $b^2$ s'ajoute : seul le double produit est précédé d'un « − »."
+			}
+		},
+		{
+			"description": "Erreur prévue : t2 pris pour un carré",
+			"variationIndex": 4,
+			"variables": {
+				"t": "2",
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["9x^2-12x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( a - b \\right) \\left( a + b \\right)$ n'est pas un carré : $\\left( a + b \\right) \\left( a - b \\right) = a^2 - b^2$, il n'y a pas de double produit."
+			}
+		}
+	]
+}

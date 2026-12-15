@@ -3,17 +3,25 @@
  * ====================================
  *
  * GET: List assignments for a worksheet
- * POST: Create a new assignment for a worksheet (supports multi-class)
+ * POST: distribuer la fiche (ADR 0054, points 4-5)
  *
- * Multi-Class Assignment Support (Dec 2024):
- * - Accepts class_ids[] array for assigning to multiple classes
- * - Accepts student_ids[] array for individual student assignments
- * - Backward compatible: still accepts a single `class_id` in the BODY (deprecated);
- *   it is merged into `class_ids` and stored only in the junction table
- * - Uses worksheet_assignment_classes junction table
+ * - `class_ids[]` : une distribution PAR classe cochée, mêmes réglages ;
+ * - `student_ids[]` : une distribution pour ces élèves choisis ;
+ * - jamais les deux (400) ; `class_id` seul (ancien champ) est fusionné dans `class_ids` ;
+ * - `groups[]` (ADR 0054, point 6) : la distribution à UNE classe est différenciée dès sa création
+ *   (groupes recopiés de la classe et ajustés par le formulaire).
+ * Réponse : `assignments` (toutes) et `assignment` (la première).
  */
 
 import { error } from '@sveltejs/kit';
+import {
+	assertAssignableWorksheetVersion,
+	latestReadyWorksheetVersionId
+} from '#lib/server/worksheets/worksheet-version.ts';
+import {
+	assertAssignableWorksheetTrack,
+	mainWorksheetTrackId
+} from '#lib/server/worksheets/worksheet-track.ts';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
 import { z } from 'zod';
@@ -21,8 +29,26 @@ import { CORRECTION_RELEASE_MODES, ASSIGNMENT_STATUSES } from '#lib/types/worksh
 import { getCorrectionReleaseStatus } from '#lib/server/worksheets/correction-release.ts';
 import { guidanceLevelSchema } from '#lib/server/validation/worksheets.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { CLASS_OR_STUDENTS_MESSAGE } from '#lib/server/worksheets/assignment-target.ts';
+import {
+	assignmentGroupsSchema,
+	writeAssignmentGroups
+} from '#lib/server/worksheets/assignment-groups.ts';
+
+/** Des groupes pour plusieurs classes, ou pour des élèves choisis */
+const GROUPS_ONE_CLASS_MESSAGE = 'Les groupes se règlent pour une seule classe à la fois';
 
 const logger = createServerLogger('api/worksheets/[id]/assignments/+server');
+
+// ============================================================================
+// TYPES
+// ============================================================================
+
+/** Les destinataires d'UNE distribution : une classe, ou des élèves choisis */
+interface Target {
+	classId: string | null;
+	studentIds: string[];
+}
 
 // ============================================================================
 // VALIDATION SCHEMAS
@@ -47,7 +73,7 @@ const createAssignmentSchema = z
 			.max(50, '50 classes au maximum par affectation')
 			.optional()
 			.default([]),
-		// Individual students (in addition to class members)
+		// Élèves choisis : jamais avec une classe (ADR 0054)
 		student_ids: z
 			.array(z.string().uuid())
 			.max(500, '500 élèves au maximum par affectation')
@@ -63,7 +89,13 @@ const createAssignmentSchema = z
 		correction_release_mode: z.enum(CORRECTION_RELEASE_MODES).optional().default('manual'),
 		correction_release_at: z.string().datetime().nullable().optional(),
 		show_corrections: z.boolean().optional().default(false),
-		status: z.enum(ASSIGNMENT_STATUSES).optional().default('active')
+		status: z.enum(ASSIGNMENT_STATUSES).optional().default('active'),
+		// La version distribuée (ADR 0050, A4) : sans elle, la dernière prête
+		worksheet_version_id: z.string().uuid().optional(),
+		// La déclinaison distribuée (ADR 0050, point 11, Q31) : sans elle, la principale
+		worksheet_track_id: z.string().uuid().optional(),
+		// Les groupes de la distribution (ADR 0054, point 6) : une seule classe
+		groups: assignmentGroupsSchema.optional().default([])
 	})
 	.refine(
 		(data) => {
@@ -76,7 +108,29 @@ const createAssignmentSchema = z
 			message: 'Choisir au moins une classe ou un élève',
 			path: ['class_ids']
 		}
+	)
+	// Une classe (ou plusieurs : une distribution chacune) OU des élèves choisis (ADR 0054)
+	.refine(
+		(data) => {
+			const classIds = data.class_id ? [data.class_id, ...data.class_ids] : data.class_ids;
+			return classIds.length === 0 || data.student_ids.length === 0;
+		},
+		{ message: CLASS_OR_STUDENTS_MESSAGE, path: ['student_ids'] }
+	)
+	// Des groupes : une seule classe, pas d'élèves choisis (ADR 0054, points 5 et 9)
+	.refine(
+		(data) => {
+			if (data.groups.length === 0) return true;
+			const classIds = new Set([...(data.class_id ? [data.class_id] : []), ...data.class_ids]);
+			return classIds.size === 1 && data.student_ids.length === 0;
+		},
+		{ message: GROUPS_ONE_CLASS_MESSAGE, path: ['groups'] }
 	);
+
+/** « Affectation créée » ou « 3 affectations créées » */
+function createdMessage(count: number): string {
+	return count > 1 ? `${count} affectations créées` : 'Affectation créée';
+}
 
 // ============================================================================
 // GET HANDLER - List assignments for worksheet
@@ -264,9 +318,8 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 	const data = validation.data;
 
 	// Merge legacy class_id into class_ids array (deduplicate)
-	const classIds = data.class_id
-		? [...new Set([data.class_id, ...data.class_ids])]
-		: data.class_ids;
+	// Sans doublon : une classe cochée deux fois ne reçoit pas deux distributions
+	const classIds = [...new Set([...(data.class_id ? [data.class_id] : []), ...data.class_ids])];
 	const studentIds = data.student_ids;
 
 	try {
@@ -345,76 +398,157 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 			}
 		}
 
-		const { data: assignment, error: createError } = await locals.supabase
-			.from('worksheet_assignments')
-			.insert({
-				worksheet_id: worksheetId,
-				title: data.title,
-				instructions: data.instructions,
-				individualized: data.individualized,
-				guidance_level: data.guidance_level,
-				available_from: data.available_from || new Date().toISOString(),
-				closes_at: data.closes_at,
-				correction_release_mode: data.correction_release_mode,
-				correction_release_at: data.correction_release_at,
-				show_corrections: data.show_corrections,
-				status: data.status,
-				created_by: user.id
-			})
-			.select('*')
-			.single();
-
-		if (createError) {
-			logger.error('Error creating assignment:', createError);
-			throw error(500, 'Impossible de créer l’affectation');
+		// La version distribuée : celle choisie (prête, de cette fiche), sinon la dernière prête
+		// (ADR 0050, A4, Q1)
+		const versionId = data.worksheet_version_id
+			? (
+					await assertAssignableWorksheetVersion(
+						locals.supabase,
+						worksheetId,
+						data.worksheet_version_id
+					)
+				).id
+			: await latestReadyWorksheetVersionId(locals.supabase, worksheetId);
+		if (!versionId) {
+			throw error(409, 'Aucune version prête de cette fiche à distribuer');
+		}
+		// La déclinaison distribuée : celle choisie (de cette fiche, B14), sinon la principale (Q31)
+		if (data.worksheet_track_id) {
+			await assertAssignableWorksheetTrack(locals.supabase, worksheetId, data.worksheet_track_id);
+		}
+		const trackId =
+			data.worksheet_track_id ?? (await mainWorksheetTrackId(locals.supabase, worksheetId));
+		if (!trackId) {
+			throw error(500, 'Impossible de lire la fiche à distribuer');
 		}
 
-		// La RLS refuse en silence : la ligne rendue doit porter ce qu'on a écrit
-		if (!assignment || assignment.guidance_level !== data.guidance_level) {
-			logger.error('Affectation non écrite telle que demandée :', assignment?.id);
-			throw error(500, 'Impossible de créer l’affectation');
-		}
+		// Une distribution par classe cochée, ou une pour les élèves choisis (ADR 0054, points 4-5).
+		// Chacune naît en BROUILLON, avec ses destinataires, puis toutes passent au statut demandé :
+		// la seule policy DELETE ne laisse supprimer que des brouillons, donc un échec en route se
+		// défait vraiment (une distribution active ne se supprimerait pas, en silence).
+		const targets: Target[] =
+			classIds.length > 0
+				? classIds.map((classId) => ({ classId, studentIds: [] }))
+				: [{ classId: null, studentIds }];
 
-		// Insert into junction table: worksheet_assignment_classes
-		if (classIds.length > 0) {
-			const classInserts = classIds.map((class_id) => ({
-				assignment_id: assignment.id,
-				class_id
-			}));
+		const createdIds: string[] = [];
+		const undo = async (): Promise<void> => {
+			if (createdIds.length === 0) return;
+			// Une activation partielle a pu en passer en actif : retour au brouillon, seul supprimable
+			const { error: draftError } = await locals.supabase
+				.from('worksheet_assignments')
+				.update({ status: 'draft' })
+				.in('id', createdIds)
+				.neq('status', 'draft');
+			if (draftError) logger.error('Retour au brouillon impossible :', draftError, createdIds);
+			const { data: removed, error: undoError } = await locals.supabase
+				.from('worksheet_assignments')
+				.delete()
+				.in('id', createdIds)
+				.select('id');
+			if (undoError || (removed ?? []).length !== createdIds.length) {
+				logger.error('Ménage des distributions incomplet :', undoError, createdIds);
+			}
+		};
 
-			const { error: classInsertError } = await locals.supabase
-				.from('worksheet_assignment_classes')
-				.insert(classInserts);
+		// Une distribution en brouillon, réglages communs
+		const insertDraft = () =>
+			locals.supabase
+				.from('worksheet_assignments')
+				.insert({
+					worksheet_id: worksheetId,
+					worksheet_version_id: versionId,
+					worksheet_track_id: trackId,
+					title: data.title,
+					instructions: data.instructions,
+					individualized: data.individualized,
+					guidance_level: data.guidance_level,
+					available_from: data.available_from || new Date().toISOString(),
+					closes_at: data.closes_at,
+					correction_release_mode: data.correction_release_mode,
+					correction_release_at: data.correction_release_at,
+					show_corrections: data.show_corrections,
+					status: 'draft',
+					created_by: user.id
+				})
+				.select('id, guidance_level, worksheet_track_id')
+				.single();
 
-			if (classInsertError) {
-				logger.error('Error inserting class assignments:', classInsertError);
-				// Rollback: delete the assignment
-				await locals.supabase.from('worksheet_assignments').delete().eq('id', assignment.id);
-				throw error(500, 'Impossible d’affecter la fiche aux classes');
+		for (const target of targets) {
+			const { data: assignment, error: createError } = await insertDraft();
+
+			// Version repassée en préparation entre la vérification et l'écriture (VF006)
+			if (createError?.code === 'VF006') {
+				await undo();
+				throw error(400, 'Cette version n’est plus prête : rechargez la page');
+			}
+			// La RLS refuse en silence : la ligne rendue doit porter ce qu'on a écrit
+			if (
+				createError ||
+				!assignment ||
+				assignment.guidance_level !== data.guidance_level ||
+				assignment.worksheet_track_id !== trackId
+			) {
+				logger.error('Affectation non écrite telle que demandée :', createError, assignment?.id);
+				await undo();
+				throw error(500, 'Impossible de créer l’affectation');
+			}
+			const assignmentId: string = assignment.id;
+			createdIds.push(assignmentId);
+
+			const { error: recipientsError } = target.classId
+				? await locals.supabase
+						.from('worksheet_assignment_classes')
+						.insert({ assignment_id: assignmentId, class_id: target.classId })
+				: await locals.supabase
+						.from('worksheet_assignment_students')
+						.insert(
+							target.studentIds.map((student_id) => ({ assignment_id: assignmentId, student_id }))
+						);
+			if (recipientsError) {
+				logger.error('Destinataires non écrits :', recipientsError);
+				await undo();
+				throw error(500, 'Impossible d’affecter la fiche');
+			}
+
+			// Les groupes (une seule classe, vérifié par le schéma) : personne n'a encore commencé
+			if (data.groups.length > 0) {
+				const groupsResult = await writeAssignmentGroups(
+					locals.supabase,
+					{ id: assignmentId, worksheet_version_id: versionId, worksheet_track_id: trackId },
+					data.groups,
+					{ confirm: true }
+				).catch((cause: unknown) => {
+					logger.error('Groupes non écrits :', cause);
+					return {
+						ok: false as const,
+						status: 500,
+						message: 'Impossible d’enregistrer les groupes'
+					};
+				});
+				if (!groupsResult.ok) {
+					await undo();
+					throw error(groupsResult.status, groupsResult.message);
+				}
 			}
 		}
 
-		// Insert individual student assignments
-		if (studentIds.length > 0) {
-			const studentInserts = studentIds.map((student_id) => ({
-				assignment_id: assignment.id,
-				student_id
-			}));
-
-			const { error: studentInsertError } = await locals.supabase
-				.from('worksheet_assignment_students')
-				.insert(studentInserts);
-
-			if (studentInsertError) {
-				logger.error('Error inserting student assignments:', studentInsertError);
-				// Rollback: delete the assignment (cascade will clean up classes)
-				await locals.supabase.from('worksheet_assignments').delete().eq('id', assignment.id);
-				throw error(500, 'Impossible d’affecter la fiche aux élèves');
+		// Toutes prêtes : elles passent ensemble au statut demandé
+		if (data.status !== 'draft') {
+			const { data: activated, error: activationError } = await locals.supabase
+				.from('worksheet_assignments')
+				.update({ status: data.status })
+				.in('id', createdIds)
+				.select('id');
+			if (activationError || (activated ?? []).length !== createdIds.length) {
+				logger.error('Activation incomplète :', activationError, createdIds);
+				await undo();
+				throw error(500, 'Impossible de créer l’affectation');
 			}
 		}
 
-		// Fetch the complete assignment with relations for response
-		const { data: fullAssignment, error: fetchError } = await locals.supabase
+		// Les distributions créées, avec leurs destinataires
+		const { data: created, error: fetchError } = await locals.supabase
 			.from('worksheet_assignments')
 			.select(
 				`
@@ -431,53 +565,55 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 				)
 			`
 			)
-			.eq('id', assignment.id)
-			.single();
+			.in('id', createdIds);
 
-		if (fetchError) {
-			logger.error('Error fetching created assignment:', fetchError);
-			// Assignment was created, just return basic data
+		if (fetchError || !created) {
+			logger.error('Error fetching created assignments:', fetchError);
+			// Créées : on rend au moins leurs identifiants
 			return Response.json({
 				success: true,
-				message: 'Affectation créée',
-				assignment
+				message: createdMessage(createdIds.length),
+				assignments: createdIds.map((id) => ({ id })),
+				assignment: { id: createdIds[0] }
 			});
 		}
 
-		// Transform response
-		const classes = (fullAssignment.worksheet_assignment_classes || [])
-			.map((wac: { classes: { id: string; name: string } | null }) => wac.classes)
-			.filter(Boolean);
-
-		const assigned_students = (fullAssignment.worksheet_assignment_students || [])
-			.map(
-				(was: {
-					profiles: { id: string; firstname: string | null; lastname: string | null } | null;
-				}) =>
-					was.profiles
-						? {
-								id: was.profiles.id,
-								first_name: was.profiles.firstname,
-								last_name: was.profiles.lastname
-							}
-						: null
-			)
-			.filter(Boolean);
-
-		const {
-			worksheet_assignment_classes: _wac,
-			worksheet_assignment_students: _was,
-			...rest
-		} = fullAssignment;
+		// Dans l'ordre des classes cochées
+		const order = new Map(createdIds.map((id, index) => [id, index]));
+		const assignments = [...created]
+			.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0))
+			.map((full) => {
+				const classes = (full.worksheet_assignment_classes || [])
+					.map((wac: { classes: { id: string; name: string } | null }) => wac.classes)
+					.filter(Boolean);
+				const assigned_students = (full.worksheet_assignment_students || [])
+					.map(
+						(was: {
+							profiles: { id: string; firstname: string | null; lastname: string | null } | null;
+						}) =>
+							was.profiles
+								? {
+										id: was.profiles.id,
+										first_name: was.profiles.firstname,
+										last_name: was.profiles.lastname
+									}
+								: null
+					)
+					.filter(Boolean);
+				const {
+					worksheet_assignment_classes: _wac,
+					worksheet_assignment_students: _was,
+					...rest
+				} = full;
+				return { ...rest, classes, assigned_students };
+			});
 
 		return Response.json({
 			success: true,
-			message: 'Affectation créée',
-			assignment: {
-				...rest,
-				classes,
-				assigned_students
-			}
+			message: createdMessage(assignments.length),
+			assignments,
+			// La première, pour les appelants qui n'en attendent qu'une
+			assignment: assignments[0]
 		});
 	} catch (err) {
 		logger.error('Error creating assignment:', err);

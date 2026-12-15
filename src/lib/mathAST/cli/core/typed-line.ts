@@ -77,7 +77,8 @@ export function withPiCommand(text: string): string {
  * readTypedLine('cos(pi/3)')  // { ok: false, message: PI_IN_LETTERS_MESSAGE }
  */
 export function readTypedLine(line: string): TypedLine {
-	const text = withDegreeUnits(line, 'detect');
+	// `f’(2)` : l'apostrophe typographique d'un clavier de téléphone, derrière un nom
+	const text = withDegreeUnits(line.replace(/(?<=[A-Za-z0-9'’])’/g, "'"), 'detect');
 	const stray = strayDegreeRefusal(text);
 	if (stray !== null) return { ok: false, message: stray };
 	if (DEGREE_POWER.test(text)) return { ok: false, message: ANGLE_POWER_MESSAGE };

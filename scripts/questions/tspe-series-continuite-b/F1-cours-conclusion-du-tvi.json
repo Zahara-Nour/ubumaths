@@ -1,0 +1,178 @@
+{
+	"id": "a1795515-c129-49bb-8c34-64ade62c5dbc",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-428"
+	},
+	"title": "Cours : ce que conclut le théorème des valeurs intermédiaires",
+	"description": "Question de cours : « au moins une » solution (TVI), « exactement une » (strictement monotone), hypothèses du théorème.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $f$ une fonction **continue** sur $\\left[a\\,;b\\right]$ et $k$ un réel compris entre $f(a)$ et $f(b)$. D'après le théorème des valeurs intermédiaires, l'équation $f(x)=k$ admet dans $\\left[a\\,;b\\right]$ :\n\n```choix\n- au moins une solution\n- exactement une solution\n- aucune solution\n- au plus une solution\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le théorème des valeurs intermédiaires dit que $f$ prend **au moins une fois** la valeur $k$ sur $\\left[a\\,;b\\right]$. Il ne dit rien du nombre exact de solutions : une courbe peut couper plusieurs fois la droite d'équation $y=k$."
+				]
+			},
+			"hint": "Le théorème des valeurs intermédiaires garantit l'existence d'une solution ; pour l'unicité, il faut une hypothèse de plus."
+		},
+		{
+			"statement": "Soit $f$ une fonction **continue et strictement monotone** sur $\\left[a\\,;b\\right]$ et $k$ un réel compris entre $f(a)$ et $f(b)$. L'équation $f(x)=k$ admet dans $\\left[a\\,;b\\right]$ :\n\n```choix\n- exactement une solution\n- au moins deux solutions\n- aucune solution\n- au moins une solution, sans qu'on puisse savoir combien\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le théorème des valeurs intermédiaires donne au moins une solution.",
+					"Strictement monotone, $f$ ne prend jamais deux fois la même valeur : la solution est unique (corollaire du théorème des valeurs intermédiaires)."
+				]
+			},
+			"hint": "Le théorème des valeurs intermédiaires garantit l'existence d'une solution ; pour l'unicité, il faut une hypothèse de plus."
+		},
+		{
+			"statement": "Le théorème des valeurs intermédiaires s'applique à une fonction $f$ sur $\\left[a\\,;b\\right]$ et à un réel $k$ lorsque :\n\n```choix\n- $f$ est continue sur $\\left[a\\,;b\\right]$ et $k$ est compris entre $f(a)$ et $f(b)$\n- $f$ est strictement monotone sur $\\left[a\\,;b\\right]$ et $k$ est compris entre $f(a)$ et $f(b)$\n- $f$ est continue sur $\\left[a\\,;b\\right]$ et $k$ est compris entre $a$ et $b$\n- $f$ est définie sur $\\left[a\\,;b\\right]$ et $f(a)\\neq f(b)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux hypothèses sont la **continuité** de $f$ sur $\\left[a\\,;b\\right]$ et un réel $k$ compris entre les **images** $f(a)$ et $f(b)$ (pas entre $a$ et $b$)."
+				]
+			},
+			"hint": "Il faut une hypothèse sur la fonction et une sur le réel $k$ : $k$ se compare-t-il à des abscisses ou à des images ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

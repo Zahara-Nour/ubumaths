@@ -1,0 +1,34 @@
+{
+	"id": "068042c2-dc8b-4887-ac0b-17a42730b57b",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > extremums",
+		"point": "2-346"
+	},
+	"title": "Cours : maximum et minimum d'une fonction",
+	"description": "Carte de cours : maximum (f(x) ⩽ M pour tout x, et atteint), minimum, valeur et non abscisse, à un changement de sens ou à une borne",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le maximum d'une fonction $f$ sur un intervalle $I$ ? Et le minimum ? Où les chercher ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$M$ est le **maximum** de $f$ sur $I$ s'il existe un nombre $a$ de $I$ tel que $\\textcolor{{{color:primary.0}}}{f(a)=M}$ et si $\\textcolor{{{color:primary.0}}}{f(x)\\leqslant M}$ pour tout $x$ de $I$. On dit que le maximum est **atteint** en $a$.",
+					"Le **minimum** $m$ : $f(x)\\geqslant m$ pour tout $x$ de $I$, et $m$ est atteint.",
+					"Le maximum est une $\\textcolor{{{color:primary.0}}}{\\text{valeur de f}}$ (une ordonnée), pas une abscisse : « le maximum vaut $M$, atteint en $x=a$ ».",
+					"Sur un intervalle fermé, on le trouve à un changement de sens ou à une **borne** de l'intervalle."
+				]
+			},
+			"hint": "Pense au point le plus haut de la courbe : que donnent son ordonnée et son abscisse ?"
+		}
+	],
+	"testSpecs": []
+}

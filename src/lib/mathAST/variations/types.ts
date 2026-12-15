@@ -392,3 +392,16 @@ export class VariationUnsupportedError extends VariationError {
 		this.name = 'VariationUnsupportedError';
 	}
 }
+
+/**
+ * La dérivée ne se calcule pas (`|x − 2|`, `floor(x)`) : la commande
+ * `.variations` se replie alors sur les extremums approchés (PR C10b-2). Le
+ * message reste `Cannot compute derivative` : `cli/web/french-errors.ts` le
+ * traduit (V46).
+ */
+export class DerivativeFailureError extends VariationError {
+	constructor(expression?: MathNode, details?: string) {
+		super('Cannot compute derivative', expression, 'derivative', details);
+		this.name = 'DerivativeFailureError';
+	}
+}

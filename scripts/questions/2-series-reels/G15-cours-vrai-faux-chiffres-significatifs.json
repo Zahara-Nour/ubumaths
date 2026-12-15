@@ -1,0 +1,157 @@
+{
+	"id": "ddce1451-e761-4fee-9497-a244ebe1b462",
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-254"
+	},
+	"title": "Cours : vrai ou faux sur les chiffres significatifs",
+	"description": "Vrai ou faux : compter les chiffres significatifs, zéro final, valeur affichée par la calculatrice",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$0{,}0340$ a trois chiffres significatifs.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : les deux zéros de tête ne comptent pas ; $3$, $4$ et le $0$ final comptent."
+				]
+			},
+			"hint": "Les zéros écrits devant le premier chiffre non nul ne comptent pas ; ceux écrits après comptent, ils disent la précision."
+		},
+		{
+			"statement": "Les mesures $12$ cm et $12{,}0$ cm sont aussi précises l'une que l'autre.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $12{,}0$ cm a trois chiffres significatifs, il est précis au millimètre ; $12$ cm n'en a que deux, il est précis au centimètre."
+				]
+			},
+			"hint": "Les zéros écrits devant le premier chiffre non nul ne comptent pas ; ceux écrits après comptent, ils disent la précision."
+		},
+		{
+			"statement": "Le nombre $0{,}3333333333$ affiché par la calculatrice pour $1\\div3$ est égal à $\\dfrac{1}{3}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : c'est une valeur approchée. $\\dfrac{1}{3}=0{,}333\\ldots$ a une infinité de chiffres, la calculatrice n'en affiche que dix."
+				]
+			},
+			"hint": "La calculatrice affiche-t-elle tous les chiffres d'un nombre ?"
+		},
+		{
+			"statement": "La mesure $2{,}50$ m est plus précise que la mesure $2{,}5$ m.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $2{,}50$ m a trois chiffres significatifs (précise au centimètre), $2{,}5$ m en a deux (précise au décimètre)."
+				]
+			},
+			"hint": "Les zéros écrits devant le premier chiffre non nul ne comptent pas ; ceux écrits après comptent, ils disent la précision."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

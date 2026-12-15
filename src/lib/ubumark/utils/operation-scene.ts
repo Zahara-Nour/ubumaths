@@ -30,6 +30,10 @@
  *   partiels ; résolue, les retenues de l'addition seules quand il y a des
  *   produits partiels (Q5).
  *
+ * - **Placer** (`placer: oui`, outil 119) : la grille de l'opération à remplir,
+ *   virgule du résultat non dessinée (l'élève la pose) ; les lignes de termes sont
+ *   redessinées à la place choisie par l'élève (`operationPlacement`,
+ *   `placedTermRow`), la scène garde la bonne.
  * - **Division** (lot 3) : sa propre scène, en potence
  *   (`operation-division-scene.ts`) ; ici, refusée.
  *
@@ -78,6 +82,19 @@ export interface OperationResultCell {
 	digit: string;
 	blank: boolean;
 	comma: boolean;
+}
+
+/**
+ * Outil 119 : colonne du premier chiffre de chaque nombre, une entrée par terme. `start` :
+ * collés à gauche (chaque nombre commence à la colonne de celui qui a le plus de chiffres
+ * avant la virgule) ; collés à droite quand ils seraient déjà bien placés à gauche ;
+ * `correct` : unités sous unités, virgule sous virgule ; `min`, `max` : les bornes de la grille.
+ */
+export interface OperationPlacement {
+	start: number[];
+	correct: number[];
+	min: number[];
+	max: number[];
 }
 
 export interface OperationScene {
@@ -289,12 +306,62 @@ function buildMultiplicationScene(spec: OperationSpec): OperationScene {
 }
 
 /**
+ * `cases: termes` : les nombres posés seuls (addition, soustraction), sans résultat ni
+ * retenues ; rangée du résultat en carreaux vides sous le trait. Sans `alignement:`,
+ * bien posés (unités sous unités, virgule sous virgule, aucune colonne de plus) ; avec,
+ * mal posés exprès (QCM « Quelle opération est bien posée ? ») : `gauche`, chaque
+ * nombre commence à la première colonne ; `droite`, chaque nombre finit à la
+ * dernière, virgule ignorée. La virgule est dessinée là où elle tombe.
+ */
+function buildTermsScene(spec: OperationSpec & { operator: ColumnOperator }): OperationScene {
+	const alignment = spec.alignment;
+	const decimals = alignment === undefined ? decimalsOf(spec) : 0;
+	const width = (t: OperationTerm) => t.integer.length + t.decimal.length;
+	const columns =
+		alignment === undefined
+			? Math.max(...spec.terms.map((t) => t.integer.length)) + decimals
+			: Math.max(...spec.terms.map(width));
+
+	/** Colonne du premier chiffre du terme */
+	const offsetOf = (t: OperationTerm): number => {
+		if (alignment === 'gauche') return 0;
+		if (alignment === 'droite') return columns - width(t);
+		return columns - decimals - t.integer.length;
+	};
+
+	const terms: OperationCell[][] = spec.terms.map((t) => {
+		const digits = (t.integer + t.decimal).split('');
+		const offset = offsetOf(t);
+		const unitsColumn = offset + t.integer.length - 1;
+		return Array.from({ length: columns }, (_, c) => ({
+			digit: digits[c - offset] ?? '',
+			struck: false,
+			mark: null,
+			comma: t.decimal !== '' && c === unitsColumn,
+			blank: false
+		}));
+	});
+
+	return {
+		operator: spec.operator,
+		columns,
+		decimals,
+		above: Array(columns).fill(null),
+		terms,
+		partialCarries: null,
+		partials: [],
+		result: Array.from({ length: columns }, () => ({ digit: '', blank: false, comma: false }))
+	};
+}
+
+/**
  * Construire la scène d'une opération. `spec` vient d'un bloc sans erreur :
  * une soustraction a deux termes, le premier le plus grand.
  */
 export function buildOperationScene(spec: OperationSpec): OperationScene {
 	assertNotDivision(spec);
 	if (spec.operator === '×') return buildMultiplicationScene(spec);
+	if (spec.cells === 'termes') return buildTermsScene(spec);
 	const decimals = decimalsOf(spec);
 	const toFill = spec.cells === 'résultat';
 	const digits = resultDigits(spec);
@@ -321,10 +388,12 @@ export function buildOperationScene(spec: OperationSpec): OperationScene {
 
 	// Résultat : zéros de tête jamais écrits, le chiffre des unités toujours
 	const padded = digits.padStart(columns, '0');
+	// Placer (Q2) : la virgule du résultat dirait où aligner, l'élève la pose
+	const gridComma = decimals > 0 && !(toFill && spec.placer === true);
 	const result: OperationResultCell[] = padded.split('').map((digit, c) => ({
 		digit: c < unitsColumn && /^0+$/.test(padded.slice(0, c + 1)) ? '' : digit,
 		blank: toFill,
-		comma: decimals > 0 && c === unitsColumn
+		comma: gridComma && c === unitsColumn
 	}));
 
 	const above: (OperationMark | null)[] = Array(columns).fill(null);
@@ -391,5 +460,49 @@ export function buildOperationScene(spec: OperationSpec): OperationScene {
 		partialCarries: null,
 		partials: [],
 		result
+	};
+}
+
+// ============================================================================
+// PLACER (outil 119)
+// ============================================================================
+
+/** Chiffres d'un terme, virgule ôtée */
+const termLength = (t: OperationTerm) => t.integer.length + t.decimal.length;
+
+/** Un terme posé à partir de la colonne `first` (son premier chiffre), virgule où elle tombe */
+export function placedTermRow(
+	term: OperationTerm,
+	first: number,
+	columns: number
+): OperationCell[] {
+	const digits = (term.integer + term.decimal).split('');
+	const unitsColumn = first + term.integer.length - 1;
+	return Array.from({ length: columns }, (_, c) => ({
+		digit: digits[c - first] ?? '',
+		struck: false,
+		mark: null,
+		comma: term.decimal !== '' && c === unitsColumn,
+		blank: false
+	}));
+}
+
+/**
+ * Places des nombres d'une opération à placer (`scene` : celle de `spec`). Des
+ * nombres de même forme (autant de chiffres avant et après la virgule) sont bien
+ * placés au départ : le bloc laisse passer, le modèle s'en garde (Q3).
+ */
+export function operationPlacement(spec: OperationSpec, scene: OperationScene): OperationPlacement {
+	const integerColumns = scene.columns - scene.decimals;
+	const longest = Math.max(...spec.terms.map((t) => t.integer.length));
+	const correct = spec.terms.map((t) => integerColumns - t.integer.length);
+	const left = spec.terms.map(() => integerColumns - longest);
+	const right = spec.terms.map((t) => scene.columns - termLength(t));
+	const alreadyPlaced = left.every((first, r) => first === correct[r]);
+	return {
+		start: alreadyPlaced ? right : left,
+		correct,
+		min: spec.terms.map(() => 0),
+		max: spec.terms.map((t) => scene.columns - termLength(t))
 	};
 }

@@ -368,7 +368,7 @@ describe('lois à densité — erreurs situées', () => {
 			'Ligne 2 : masquer : pas de tableau pour une loi à densité'
 		);
 		expect(errorOf(`${E}\njusqu'à: 5`)).toBe(
-			"Ligne 2 : jusqu'à : seulement avec une loi géométrique (X ~ G(p))"
+			"Ligne 2 : jusqu'à : seulement avec une loi géométrique ou de Poisson (X ~ G(p) ou P(λ))"
 		);
 	});
 
@@ -377,8 +377,45 @@ describe('lois à densité — erreurs situées', () => {
 		expect(errorOf(`${E}\ndiagramme: oui\naire: X ⩽ 2`)).toBe(
 			'Ligne 3 : aire : écrire P(X ⩽ 2), P(1 ⩽ X ⩽ 3) ou P(X > a | X > b)'
 		);
+		// L1f : l'escalier de F se dessine, avec `diagramme: oui`
 		expect(errorOf('X ~ G(0,2)\nrépartition: oui')).toBe(
-			'Ligne 2 : répartition : seulement avec une loi à densité (X ~ U([a ; b]), E(λ) ou N(μ ; σ²))'
+			'Ligne 2 : répartition : F se dessine à côté de la loi, avec diagramme: oui'
 		);
+	});
+});
+
+// La valeur sans arrondi de chaque probabilité (`indicatorValues`) : l'Atelier la
+// range dans une lettre (`A = P(X ⩽ 1)`, après #3724)
+describe('lois à densité : valeurs sans arrondi des probabilités', () => {
+	function valuesOf(source: string) {
+		const node = parseStatChartContent('loi', source);
+		if (node.spec === null) throw new Error(JSON.stringify(node.errors));
+		const scene = buildStatChartScene(node.spec, { locale: 'fr' }) as LawScene;
+		return { lines: scene.indicators, values: scene.indicatorValues };
+	}
+
+	it('normale : le flottant entier, aligné sur les lignes', () => {
+		const { lines, values } = valuesOf('X ~ N(0 ; 1)\nprobabilités: P(X ⩽ 1)');
+		expect(values).toHaveLength(lines.length);
+		expect(values?.at(-1)?.float).toBeCloseTo(0.8413447460685429, 14);
+	});
+
+	it('uniforme : la fraction exacte', () => {
+		const { values } = valuesOf('X ~ U([0 ; 3])\nprobabilités: P(X ⩽ 1)');
+		expect(values?.at(-1)).toEqual({ fraction: '1/3', float: 1 / 3 });
+	});
+
+	it('exponentielle : e^(−0,5), conditionnelle comprise', () => {
+		const { values } = valuesOf('T ~ E(0,5)\nprobabilités: P(T ⩾ 1) ; P(T > 3 | T > 2)');
+		expect(values?.at(-2)?.float).toBeCloseTo(Math.exp(-0.5), 14);
+		expect(values?.at(-1)?.float).toBeCloseTo(Math.exp(-0.5), 14);
+	});
+});
+
+describe('loi uniforme discrète : valeurs sans arrondi des probabilités', () => {
+	it('P(X ⩽ 2) = 1/3, pas 0,333', () => {
+		const node = parseStatChartContent('loi', 'X ~ U(1 ; 6)\nprobabilités: P(X ⩽ 2)');
+		const scene = buildStatChartScene(node.spec!, { locale: 'fr' }) as LawScene;
+		expect(scene.indicatorValues?.at(-1)).toEqual({ fraction: '1/3', float: 1 / 3 });
 	});
 });

@@ -9,6 +9,7 @@
  */
 
 import { absoluteUrl } from '#lib/seo/site.ts';
+import { escapeHtml } from '#lib/utils/html-escape.ts';
 
 export const WELCOME_EMAIL_SUBJECT = 'Cornegidouille, bienvenue sur Chiphre !';
 // Adresse du site lue dans `#lib/seo/site.ts`, seule constante du domaine (écart L55)
@@ -39,7 +40,8 @@ Bonne année de Mathres — et gare au Décervelage !`;
  * Get HTML version of the welcome email (for sending via Brevo)
  */
 export function getWelcomeEmailHtml(firstname: string | null | undefined): string {
-	const greeting = getGreeting(firstname);
+	// Prénom saisi : échappé avant d'entrer dans le HTML (écart L142)
+	const greeting = escapeHtml(getGreeting(firstname));
 	return `<!DOCTYPE html>
 <html>
 <head>

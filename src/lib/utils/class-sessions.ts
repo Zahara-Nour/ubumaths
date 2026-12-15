@@ -170,3 +170,31 @@ export function isSessionDate(date: string, options: SessionDatesOptions): boole
 
 	return !isWithinHoliday(target, options.holidays ?? []);
 }
+
+/**
+ * La séance à laquelle rattacher un travail donné ce jour (ADR 0053, Q5 bis) : ce jour
+ * s'il est un jour de cours hors vacances, sinon le dernier jour de cours des
+ * `lookBackDays` jours passés. `null` : aucun (pas d'emploi du temps, longues vacances,
+ * date illisible) ; l'appelant prend alors ce jour.
+ */
+export function lastSessionOnOrBefore(
+	date: string,
+	options: Pick<SessionDatesOptions, 'weekdays' | 'holidays'>,
+	lookBackDays = 30
+): string | null {
+	const start = parseIsoDate(date);
+	if (start === null) return null;
+
+	const meetingDays = new Set(
+		options.weekdays.filter((day) => Number.isInteger(day) && day >= 0 && day <= 6)
+	);
+	if (meetingDays.size === 0) return null;
+
+	for (let back = 0; back <= lookBackDays; back++) {
+		const timestamp = start - back * MS_PER_DAY;
+		if (!meetingDays.has(new Date(timestamp).getUTCDay())) continue;
+		if (isWithinHoliday(timestamp, options.holidays ?? [])) continue;
+		return toIsoDate(timestamp);
+	}
+	return null;
+}

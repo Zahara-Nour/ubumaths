@@ -1,0 +1,45 @@
+{
+	"id": "76439243-1c70-4c46-a59a-837dcfff1649",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TCOMP-228"
+	},
+	"title": "Cours : dériver f(ax + b), eᵘ et u²",
+	"description": "Carte de cours : (f(ax + b))′ = a f′(ax + b), (eᵘ)′ = u′eᵘ, (u²)′ = 2u′u, avec des exemples",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Donne les dérivées de $x\\mapsto f(ax+b)$, de $x\\mapsto\\mathrm{e}^{u(x)}$ et de $x\\mapsto u(x)^2$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$ : par exemple $\\left((3x-1)^4\\right)'=3\\times 4(3x-1)^3=12(3x-1)^3$.",
+					"$\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$ : par exemple $\\left(\\mathrm{e}^{x^2}\\right)'=2x\\,\\mathrm{e}^{x^2}$.",
+					"$\\left(u^2\\right)'=2u'u$ : par exemple $\\left((x^2+1)^2\\right)'=2\\times 2x(x^2+1)=4x(x^2+1)$."
+				]
+			},
+			"hint": "Dans les trois cas, la dérivée de la fonction « intérieure » apparaît en facteur."
+		},
+		{
+			"statement": "Dérive $(3x-1)^4$, $\\mathrm{e}^{x^2}$ et $(x^2+1)^2$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\left(f(ax+b)\\right)'=a\\,f'(ax+b)$ : par exemple $\\left((3x-1)^4\\right)'=3\\times 4(3x-1)^3=12(3x-1)^3$.",
+					"$\\left(\\mathrm{e}^{u}\\right)'=u'\\,\\mathrm{e}^{u}$ : par exemple $\\left(\\mathrm{e}^{x^2}\\right)'=2x\\,\\mathrm{e}^{x^2}$.",
+					"$\\left(u^2\\right)'=2u'u$ : par exemple $\\left((x^2+1)^2\\right)'=2\\times 2x(x^2+1)=4x(x^2+1)$."
+				]
+			},
+			"hint": "N'oublie pas le facteur u′ (ou a)."
+		}
+	],
+	"testSpecs": []
+}

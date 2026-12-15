@@ -1,0 +1,240 @@
+{
+	"id": "87f8412c-f7f6-490e-ae7d-064aea58f90d",
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-246"
+	},
+	"title": "Méthode : résoudre une inéquation avec une valeur absolue par la distance",
+	"description": "Choisir la démarche sans calculer : |x − a| ⩽ r se lit comme une distance au centre a, des deux côtés",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut résoudre $|x-{{a}}|\\leqslant{{r}}$. Sans calculer, quelle démarche suivre ?\n\n```choix\n- lire « la distance entre $x$ et ${{a}}$ est au plus ${{r}}$ », puis garder les réels à distance au plus ${{r}}$ de ${{a}}$, des deux côtés\n- résoudre seulement $x-{{a}}\\leqslant{{r}}$\n- garder les réels à distance au plus ${{r}}$ de $-{{a}}$\n- garder les réels compris entre ${{a}}$ et ${{a}}+{{r}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "r",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$|x-{{a}}|$ est la distance entre $x$ et ${{a}}$ : on cherche les réels à distance au plus ${{r}}$ de ${{a}}$, à gauche comme à droite.",
+					"Résoudre $x-{{a}}\\leqslant{{r}}$ seul, ou partir de ${{a}}$ d'un seul côté, oublie la moitié des solutions."
+				]
+			},
+			"hint": "Traduis la valeur absolue par une distance, puis regarde la droite graduée autour du centre."
+		},
+		{
+			"statement": "On veut résoudre $|x+{{a}}|<{{r}}$. Sans calculer, quelle démarche suivre ?\n\n```choix\n- lire « la distance entre $x$ et $-{{a}}$ est strictement inférieure à ${{r}}$ », puis garder les réels assez proches de $-{{a}}$, des deux côtés\n- garder les réels à distance strictement inférieure à ${{r}}$ de ${{a}}$\n- résoudre seulement $x+{{a}}<{{r}}$\n- garder les réels à distance strictement inférieure à ${{r}}$ de $0$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "r",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$|x+{{a}}|=|x-(-{{a}})|$ est la distance entre $x$ et $-{{a}}$.",
+					"On garde les réels à moins de ${{r}}$ de $-{{a}}$, à gauche comme à droite."
+				]
+			},
+			"hint": "Traduis la valeur absolue par une distance, puis regarde la droite graduée autour du centre."
+		},
+		{
+			"statement": "On cherche les réels $x$ dont la distance à ${{a}}$ est au plus ${{r}}$. Par quelle inéquation traduire cette phrase ?\n\n```choix\n- $|x-{{a}}|\\leqslant{{r}}$\n- $|x+{{a}}|\\leqslant{{r}}$\n- $|x|-{{a}}\\leqslant{{r}}$\n- $|x-{{r}}|\\leqslant{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:a-1}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance entre $x$ et ${{a}}$ s'écrit $|x-{{a}}|$.",
+					"« Au plus ${{r}}$ » : $\\textcolor{{{color:primary.0}}}{|x-{{a}}|\\leqslant{{r}}}$."
+				]
+			},
+			"hint": "Comment écrit-on la distance entre deux nombres avec une valeur absolue ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "distance des deux côtés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : une seule inégalité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : centre −a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un seul côté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "distance à −a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : centre a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une seule inégalité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : centre 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "|x − a| ⩽ r",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : centre −a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : |x| − a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a et r échangés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"r": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

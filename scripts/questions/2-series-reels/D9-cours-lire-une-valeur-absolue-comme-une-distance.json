@@ -1,0 +1,206 @@
+{
+	"id": "ee7593cb-3880-49a3-937e-730d15324963",
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > définition et distance",
+		"point": "2-420"
+	},
+	"title": "Cours : lire une valeur absolue comme une distance",
+	"description": "Lire |x − a|, |x + a| et |b − a| comme des distances (piège du signe)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$|x-{{a}}|$ est la distance entre $x$ et :\n\n```choix\n- ${{a}}$\n- $-{{a}}$\n- $0$\n- ${{eval:2*a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$|x-a|$ est la distance entre $x$ et $a$.",
+					"Ici $a={{a}}$ : $|x-{{a}}|$ est la distance entre $x$ et $\\textcolor{{{color:primary.0}}}{ {{a}} }$."
+				]
+			},
+			"hint": "$|x-a|$ est la distance entre $x$ et $a$. Écris l'expression sous cette forme."
+		},
+		{
+			"statement": "$|x+{{a}}|$ est la distance entre $x$ et :\n\n```choix\n- $-{{a}}$\n- ${{a}}$\n- $0$\n- $x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x+{{a}}=x-(-{{a}})$, donc $|x+{{a}}|=|x-(-{{a}})|$.",
+					"C'est la distance entre $x$ et $\\textcolor{{{color:primary.0}}}{-{{a}}}$."
+				]
+			},
+			"hint": "Écris $x+{{a}}$ comme une différence : $x$ moins quel nombre ?"
+		},
+		{
+			"statement": "Pour deux réels $a$ et $b$, que vaut $|b-a|$ ?\n\n```choix\n- $|a-b|$, car la distance de $b$ à $a$ est celle de $a$ à $b$\n- $b-a$, toujours\n- $-|a-b|$\n- $a+b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$|b-a|$ et $|a-b|$ sont la même distance, mesurée dans un sens ou dans l'autre.",
+					"$b-a$ peut être négatif, une distance ne l'est jamais."
+				]
+			},
+			"hint": "Une distance dépend-elle du sens dans lequel on la mesure ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "−a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "|a − b|",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : b − a",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : opposé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

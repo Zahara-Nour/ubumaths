@@ -1,0 +1,140 @@
+{
+	"id": "ef45f334-1da9-489c-95a2-4cff1fcaaf20",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "1SPE-395"
+	},
+	"title": "Cours : dérivée de 1/v",
+	"description": "Choisir (1/v)′ = −v′/v², en général puis sur un exemple.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$v$ est dérivable sur $I$ et ne s'annule pas sur $I$. La dérivée de $\\dfrac{1}{v}$ est :\n\n```choix\n- $-\\dfrac{v'}{v^2}$\n- $\\dfrac{v'}{v^2}$\n- $\\dfrac{1}{v'}$\n- $-\\dfrac{1}{v^2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(\\dfrac{1}{v}\\right)'=-\\dfrac{v'}{v^2}$.",
+					"Avec $v(x)=x$, on retrouve $\\left(\\dfrac1x\\right)'=-\\dfrac{1}{x^2}$."
+				]
+			},
+			"hint": "Vérifie ta réponse avec $v(x)=x$."
+		},
+		{
+			"statement": "Sur $\\mathbb{R}$, la dérivée de $x\\mapsto\\dfrac{1}{x^2+{{c}}}$ est :\n\n```choix\n- $x\\mapsto-\\dfrac{2x}{(x^2+{{c}})^2}$\n- $x\\mapsto\\dfrac{1}{2x}$\n- $x\\mapsto-\\dfrac{1}{(x^2+{{c}})^2}$\n- $x\\mapsto\\dfrac{2x}{(x^2+{{c}})^2}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $v(x)=x^2+{{c}}$ : $v'(x)=2x$.",
+					"$\\left(\\dfrac{1}{v}\\right)'=-\\dfrac{v'}{v^2}$, donc la dérivée est $x\\mapsto-\\dfrac{2x}{(x^2+{{c}})^2}$."
+				]
+			},
+			"hint": "Repère $v$, calcule $v'$, puis applique la formule de $\\dfrac1v$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

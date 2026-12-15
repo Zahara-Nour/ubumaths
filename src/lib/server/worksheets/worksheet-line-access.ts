@@ -3,13 +3,16 @@
  * =====================================================================================
  *
  * La fiche doit exister et être celle du prof (ou de l'école de l'admin) ; la ligne doit être une
- * ligne de CETTE fiche. Renvoie la fiche (avec son état) et la ligne.
+ * ligne de CETTE fiche et, si l'éditeur a dit quelle version il affiche (`?version=<id>`), de CETTE
+ * version (ADR 0050) : sans quoi l'éditeur ouvert sur la v2 modifierait une ligne de la v1 que
+ * voient des affectations. Renvoie la fiche (avec son état), la ligne et sa version.
  *
  * @module server/worksheets/worksheet-line-access
  */
 
 import { error } from '@sveltejs/kit';
 import { uuidSchema } from '#lib/server/validation/common.ts';
+import { fetchWorksheetVersion } from '#lib/server/worksheets/worksheet-version.ts';
 
 export async function verifyWorksheetLineAccess(
 	supabase: App.Locals['supabase'],
@@ -17,7 +20,8 @@ export async function verifyWorksheetLineAccess(
 	lineId: string,
 	userId: string,
 	role: string,
-	schoolId: string | null
+	schoolId: string | null,
+	requestedVersionId: string | null = null
 ) {
 	if (!uuidSchema.safeParse(worksheetId).success) {
 		throw error(400, 'Identifiant de fiche invalide');
@@ -54,6 +58,18 @@ export async function verifyWorksheetLineAccess(
 	if (exerciseError || !worksheetExercise) {
 		throw error(404, 'Exercice introuvable dans cette fiche');
 	}
+	if (requestedVersionId && worksheetExercise.worksheet_version_id !== requestedVersionId) {
+		throw error(404, 'Exercice introuvable dans cette version de la fiche');
+	}
 
-	return { worksheet, worksheetExercise };
+	const version = await fetchWorksheetVersion(
+		supabase,
+		worksheetId,
+		worksheetExercise.worksheet_version_id
+	);
+	if (!version) {
+		throw error(404, 'Version de fiche introuvable');
+	}
+
+	return { worksheet, worksheetExercise, version };
 }

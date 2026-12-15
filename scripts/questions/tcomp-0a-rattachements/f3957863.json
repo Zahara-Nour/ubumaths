@@ -1,0 +1,176 @@
+{
+	"id": "f3957863-98db-49b8-a739-c32c1c974e21",
+	"title": "Méthode : montrer qu'une équation a exactement une solution",
+	"description": "Choisir la démarche sans calculer : l'unicité demande la stricte monotonie (signe de la dérivée).",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"hint": "Pour que $f$ ne prenne pas deux fois la même valeur, que faut-il sur ses variations ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Le théorème des valeurs intermédiaires a montré que l'équation $f(x)=k$ admet au moins une solution dans $\\left[a\\,;b\\right]$. Pour montrer que cette solution est **unique**, il faut de plus :\n\n```choix\n- que $f$ soit strictement monotone sur $\\left[a\\,;b\\right]$\n- que $f$ soit dérivable sur $\\left[a\\,;b\\right]$\n- que $f(a)$ et $f(b)$ soient de signes contraires\n- que $k$ soit égal à $0$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Une fonction strictement monotone ne prend jamais deux fois la même valeur : la solution est unique (corollaire du théorème des valeurs intermédiaires)."
+				]
+			}
+		},
+		{
+			"hint": "Quel outil relie le sens de variation d'une fonction à un signe ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Pour justifier qu'une fonction dérivable $f$ est strictement monotone sur $\\left[a\\,;b\\right]$, on peut :\n\n```choix\n- étudier le signe de $f'(x)$ sur $\\left[a\\,;b\\right]$\n- comparer $f(a)$ et $f(b)$\n- vérifier que $f$ est continue sur $\\left[a\\,;b\\right]$\n- calculer $f\\left(\\dfrac{a+b}{2}\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Si $f'(x)>0$ sur $\\left[a\\,;b\\right]$ (sauf éventuellement en des points isolés), $f$ est strictement croissante ; si $f'(x)<0$, strictement décroissante.",
+					"Comparer $f(a)$ et $f(b)$ ne suffit pas : $f$ peut monter puis descendre entre les deux."
+				]
+			}
+		},
+		{
+			"hint": "Pour que $f$ ne prenne pas deux fois la même valeur, que faut-il sur ses variations ?",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Une fonction $f$ est continue sur $\\left[a\\,;b\\right]$, avec $f(a)<0<f(b)$, mais elle n'est pas monotone sur $\\left[a\\,;b\\right]$. Que peut-on dire du nombre de solutions de $f(x)=0$ dans $\\left[a\\,;b\\right]$ ?\n\n```choix\n- Il y en a au moins une, mais on ne peut pas dire combien\n- Il y en a exactement une\n- Il n'y en a aucune\n- Il y en a exactement deux\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le théorème des valeurs intermédiaires donne au moins une solution.",
+					"Sans monotonie, la courbe peut couper plusieurs fois l'axe des abscisses : on ne peut pas conclure à l'unicité."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Bonne réponse",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Bonne réponse",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2
+		}
+	],
+	"rangement": {
+		"niveauxAjoutes": ["T_COMP"],
+		"pointsAjoutes": ["TCOMP-339"]
+	}
+}

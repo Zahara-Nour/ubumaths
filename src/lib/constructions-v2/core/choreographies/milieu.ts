@@ -26,22 +26,12 @@ import {
 	type Voie
 } from './types';
 import { capitalize, de, nom, role, type Role } from './names';
+import { RULER_LENGTH, formatCm, readMm } from './graduations';
 import type { Figure } from '#lib/geometry-core/graph/figure.ts';
 import { isSegment } from '#lib/geometry-core/types/elements.ts';
 
-/** Longueur de la règle (`Ruler.svelte`, `length = 15`), en unités = cm. */
-const RULER_LENGTH = 15;
-
 /** Tolérance des comparaisons (unités math). */
 const EPS = 1e-9;
-
-/** Nombre écrit à la française, sans zéro inutile : 6,4 · 3,15 · 6. */
-function formatCm(value: number): string {
-	return value
-		.toFixed(2)
-		.replace(/\.?0+$/, '')
-		.replace('.', ',');
-}
 
 /** « AB » si les deux extrémités sont nommées, sinon null. */
 function segmentName(a: Role, b: Role): string | null {
@@ -95,8 +85,7 @@ export function measureSegment(
 	const ab = segmentName(nameA, nameB);
 	const length = Math.hypot(B.x - A.x, B.y - A.y);
 	// Lecture au millimètre ; le calcul de la consigne part de cette valeur.
-	// EPS : 6,35 se lit 6,4 malgré l'écriture binaire (63,4999…).
-	const read = Math.round(length * 10 + EPS) / 10;
+	const read = readMm(length);
 
 	// Moins d'un demi-millimètre : la règle lit 0, rien à mesurer.
 	if (read === 0) {

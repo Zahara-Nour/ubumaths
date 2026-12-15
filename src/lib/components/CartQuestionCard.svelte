@@ -19,6 +19,8 @@
 	 * de ma série » entre la durée et les répétitions, sans confirmation.
 	 * PR A2 : le prof choisit les variations (et le QCM) sur la carte même, plus de
 	 * fenêtre de `VariationPicker` ici.
+	 * Répétitions à 0 (David, 2026-12-09) : la tuile reste, atténuée, avec « 0 question :
+	 * ignorée » ; seule la corbeille la retire.
 	 */
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import TileCard from '#lib/components/questions/TileCard.svelte';
@@ -81,6 +83,9 @@
 
 	const titleId = $props.id();
 
+	/** Ligne mise de côté : elle n'entre ni dans le test, ni dans le lien, ni dans la série */
+	let isIgnored = $derived(item.quantity === 0);
+
 	function handleIncrementDelay() {
 		const newDelay = item.delay + DELAY_STEP;
 		if (newDelay <= DELAY_MAX) onUpdateDelay(item.templateId, newDelay);
@@ -112,40 +117,42 @@
 		<p class="text-sm font-medium text-muted-foreground">Modèle retiré</p>
 	{/if}
 
-	<!-- La flash-card elle-même -->
-	{#if !template}
-		<div
-			class="flex flex-col items-center gap-3 rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground"
-			role="status"
-			data-modele-retire
-		>
-			Ce modèle n'est plus publié : il sera sauté.
-			<Button size="sm" variant="outline" onclick={() => onRemove(item.templateId)}>
-				Retirer de ma série
-			</Button>
-		</div>
-	{:else if instance}
-		<TileCard
-			{template}
-			preview={instance}
-			variations={item.variations}
-			height={CATALOGUE_TILE_CARD_HEIGHT}
-			onvariationschange={onUpdateVariations
-				? (variations) => onUpdateVariations(item.templateId, variations)
-				: undefined}
-			choiceVariations={item.choiceVariations}
-			onchoicechange={onUpdateChoiceVariations
-				? (choiceVariations) => onUpdateChoiceVariations(item.templateId, choiceVariations)
-				: undefined}
-		/>
-	{:else}
-		<div
-			class="rounded-xl border p-6 text-center text-sm text-muted-foreground italic"
-			role="status"
-		>
-			Aperçu indisponible
-		</div>
-	{/if}
+	<!-- La flash-card elle-même (atténuée quand la ligne est mise de côté) -->
+	<div class="transition-opacity" class:opacity-40={isIgnored}>
+		{#if !template}
+			<div
+				class="flex flex-col items-center gap-3 rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground"
+				role="status"
+				data-modele-retire
+			>
+				Ce modèle n'est plus publié : il sera sauté.
+				<Button size="sm" variant="outline" onclick={() => onRemove(item.templateId)}>
+					Retirer de ma série
+				</Button>
+			</div>
+		{:else if instance}
+			<TileCard
+				{template}
+				preview={instance}
+				variations={item.variations}
+				height={CATALOGUE_TILE_CARD_HEIGHT}
+				onvariationschange={onUpdateVariations
+					? (variations) => onUpdateVariations(item.templateId, variations)
+					: undefined}
+				choiceVariations={item.choiceVariations}
+				onchoicechange={onUpdateChoiceVariations
+					? (choiceVariations) => onUpdateChoiceVariations(item.templateId, choiceVariations)
+					: undefined}
+			/>
+		{:else}
+			<div
+				class="rounded-xl border p-6 text-center text-sm text-muted-foreground italic"
+				role="status"
+			>
+				Aperçu indisponible
+			</div>
+		{/if}
+	</div>
 
 	<!-- Réglages : valeurs toujours visibles, boutons au survol -->
 	<div class="flex items-center justify-between gap-2">
@@ -199,6 +206,7 @@
 				variant="ghost"
 				class="h-6 w-6 text-primary-foreground hover:bg-primary-foreground/20 {revealOnHover}"
 				onclick={() => onDecrementQuantity(item.templateId)}
+				disabled={item.quantity <= 0}
 				aria-label="Diminuer le nombre de répétitions"
 			>
 				<Minus class="h-3 w-3" />
@@ -222,6 +230,12 @@
 			</Button>
 		</div>
 	</div>
+
+	{#if isIgnored && template}
+		<p class="text-sm text-muted-foreground" role="status" data-ligne-ignoree>
+			0 question : ignorée
+		</p>
+	{/if}
 
 	{#if distinctMax !== null}
 		<!-- Couleur d'accent sur l'icône seule : le texte garde son contraste -->

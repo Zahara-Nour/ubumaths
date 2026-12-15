@@ -31,6 +31,12 @@ import type { InstanceData } from '#lib/types/worksheets.ts';
 
 // Le rendu Typst réel est passé, la copie qu'il reçoit est captée
 const rendered = vi.hoisted(() => ({ instances: [] as InstanceData[] }));
+// Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) =>
+	(await import('#lib/server/worksheets/__tests__/track-labels-mock.ts')).allLinesInTrack(
+		await importOriginal()
+	)
+);
 vi.mock('#lib/typst/generators/index.ts', async (importOriginal) => {
 	const original = await importOriginal<typeof import('#lib/typst/generators/index.ts')>();
 	return {
@@ -102,6 +108,7 @@ function supabase(
 		worksheet_exercises: [
 			{
 				id: WE_ID,
+				line_id: WE_ID,
 				worksheet_id: WORKSHEET_ID,
 				exercise_id: twoLevelExercise().id,
 				section_id: null,
@@ -177,7 +184,7 @@ describe('Corrigé du prof : la copie de la classe', () => {
 		const mock = supabase('autonomous', false);
 		const body = await correction(mock);
 		const expected = resolveWorksheetExerciseCopy(
-			{ id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
+			{ line_id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
 			assignmentCopyScope({
 				id: ASSIGNMENT_ID,
 				worksheet_id: WORKSHEET_ID,
@@ -275,7 +282,7 @@ describe('Corrigé de classe d’une affectation individualisée (D6)', () => {
 	it('valeurs propres à chaque élève : la copie de l’élève choisi, avertissement en tête', async () => {
 		const json = await correction(supabase('guided', true), 'json', STUDENT);
 		const expected = resolveWorksheetExerciseCopy(
-			{ id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
+			{ line_id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
 			assignmentCopyScope(
 				{
 					id: ASSIGNMENT_ID,

@@ -1,0 +1,60 @@
+{
+	"id": "50b73c29-9542-459c-a655-d039837e6f73",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > factorisation",
+		"point": "3-054"
+	},
+	"title": "Méthode : factoriser par un facteur commun, étape par étape",
+	"description": "Étapes à ranger : facteur commun, crochets, enlever les parenthèses, réduire",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut factoriser $(x+3)(2x-1)-(x+3)(x+5)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On repère le facteur commun : $(x+3)$.\n- On l'écrit devant des crochets : $(x+3)\\left[(2x-1)-(x+5)\\right]$.\n- On enlève les parenthèses dans les crochets, en changeant les signes après le « $-$ » : $(x+3)(2x-1-x-5)$.\n- On réduit : $(x+3)(x-6)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On repère le facteur commun et on recopie ce qui reste entre crochets.",
+					"Le « $-$ » change le signe des deux termes de $(x+5)$ : $(x+3)(2x-1)-(x+3)(x+5)=\\textcolor{{{color:primary.0}}}{(x+3)(x-6)}$."
+				]
+			},
+			"hint": "Commence par chercher ce qui multiplie les deux termes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

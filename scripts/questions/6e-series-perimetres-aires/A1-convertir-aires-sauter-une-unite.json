@@ -1,0 +1,190 @@
+{
+	"id": "c88deb37-e151-459f-9c05-72875f2b3647",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Aires > unités et conversions",
+		"point": "6-150"
+	},
+	"title": "Convertir des aires en sautant une unité",
+	"description": "Saisie : m² en cm² (× 10 000) et cm² en m² (÷ 10 000) ; erreurs prévues : 100 une seule fois, 1 000, le sens inverse",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Convertis en $\\unit{cm^2}$.\n\n$${{eval:d/100;d}}~\\unit{m^2}=?~\\unit{cm^2}$$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "11..99"
+				}
+			],
+			"conditions": ["mod(d,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:d*100}}",
+					"expectedErrors": [
+						{
+							"label": "Multiplié par 100 une seule fois",
+							"answer": "{{eval:d}}",
+							"message": "Tu as multiplié par 100 : ça donne des dm². Pour aller jusqu'aux cm², il faut encore multiplier par 100."
+						},
+						{
+							"label": "Multiplié par 1 000",
+							"answer": "{{eval:d*10}}",
+							"message": "Tu as multiplié par 1 000 : entre deux unités d'aire voisines on passe par 100, donc par 10 000 des m² aux cm²."
+						},
+						{
+							"label": "Divisé au lieu de multiplier",
+							"answer": "{{eval:d/1000000;d}}",
+							"message": "Tu as divisé : l'unité demandée est plus petite, le nombre doit devenir plus grand."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~\\unit{m^2}=100~\\unit{dm^2}$ et $1~\\unit{dm^2}=100~\\unit{cm^2}$, donc $1~\\unit{m^2}=10\\,000~\\unit{cm^2}$ : on multiplie par $10\\,000$.",
+					"${{eval:d/100;d}}\\times10\\,000=\\textcolor{{{color:primary.0}}}{{{eval:d*100}}}$, donc ${{eval:d/100;d}}~\\unit{m^2}={{eval:d*100}}~\\unit{cm^2}$."
+				]
+			},
+			"hint": "Passe par les $\\unit{dm^2}$ : combien de fois multiplies-tu par $100$ ?"
+		},
+		{
+			"statement": "Convertis en $\\unit{m^2}$.\n\n$${{eval:10*k}}~\\unit{cm^2}=?~\\unit{m^2}$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "101..999"
+				}
+			],
+			"conditions": ["mod(k,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/1000;d}}",
+					"expectedErrors": [
+						{
+							"label": "Divisé par 100 une seule fois",
+							"answer": "{{eval:k/10;d}}",
+							"message": "Tu as divisé par 100 : ça donne des dm². Pour aller jusqu'aux m², il faut encore diviser par 100."
+						},
+						{
+							"label": "Divisé par 1 000",
+							"answer": "{{eval:k/100;d}}",
+							"message": "Tu as divisé par 1 000 : entre deux unités d'aire voisines on passe par 100, donc par 10 000 des cm² aux m²."
+						},
+						{
+							"label": "Multiplié au lieu de diviser",
+							"answer": "{{eval:k*100000}}",
+							"message": "Tu as multiplié : l'unité demandée est plus grande, le nombre doit devenir plus petit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~\\unit{m^2}=100~\\unit{dm^2}=10\\,000~\\unit{cm^2}$ : des $\\unit{cm^2}$ aux $\\unit{m^2}$, on divise par $10\\,000$.",
+					"${{eval:10*k}}\\div10\\,000=\\textcolor{{{color:primary.0}}}{{{eval:k/1000;d}}}$, donc ${{eval:10*k}}~\\unit{cm^2}={{eval:k/1000;d}}~\\unit{m^2}$."
+				]
+			},
+			"hint": "Passe par les $\\unit{dm^2}$ : combien de fois divises-tu par $100$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 3700",
+			"variationIndex": 0,
+			"variables": {
+				"d": "37"
+			},
+			"answers": ["3700"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 100 : ça donne des dm². Pour aller jusqu'aux cm², il faut encore multiplier par 100.",
+			"variationIndex": 0,
+			"variables": {
+				"d": "37"
+			},
+			"answers": ["37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 100 : ça donne des dm². Pour aller jusqu'aux cm², il faut encore multiplier par 100."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié par 1 000 : entre deux unités d'aire voisines on passe par 100, donc par 10 000 des m² aux cm².",
+			"variationIndex": 0,
+			"variables": {
+				"d": "37"
+			},
+			"answers": ["370"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par 1 000 : entre deux unités d'aire voisines on passe par 100, donc par 10 000 des m² aux cm²."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé : l'unité demandée est plus petite, le nombre doit devenir plus grand.",
+			"variationIndex": 0,
+			"variables": {
+				"d": "37"
+			},
+			"answers": ["0{,}000037"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé : l'unité demandée est plus petite, le nombre doit devenir plus grand."
+			}
+		},
+		{
+			"description": "Réponse juste : 0{,}453",
+			"variationIndex": 1,
+			"variables": {
+				"k": "453"
+			},
+			"answers": ["0{,}453"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par 100 : ça donne des dm². Pour aller jusqu'aux m², il faut encore diviser par 100.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "453"
+			},
+			"answers": ["45{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 100 : ça donne des dm². Pour aller jusqu'aux m², il faut encore diviser par 100."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as divisé par 1 000 : entre deux unités d'aire voisines on passe par 100, donc par 10 000 des cm² aux m².",
+			"variationIndex": 1,
+			"variables": {
+				"k": "453"
+			},
+			"answers": ["4{,}53"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 1 000 : entre deux unités d'aire voisines on passe par 100, donc par 10 000 des cm² aux m²."
+			}
+		},
+		{
+			"description": "Erreur prévue : Tu as multiplié : l'unité demandée est plus grande, le nombre doit devenir plus petit.",
+			"variationIndex": 1,
+			"variables": {
+				"k": "453"
+			},
+			"answers": ["45300000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : l'unité demandée est plus grande, le nombre doit devenir plus petit."
+			}
+		}
+	]
+}

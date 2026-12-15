@@ -317,7 +317,8 @@ describe('limites horizontales : le symbolique en renfort', () => {
 
 	it('garde le numérique là où le symbolique ne sait pas (arctan)', () => {
 		const found = analyze('\\arctan(x)');
-		expect(found.map((a) => a.y.toFixed(4))).toEqual(['1.5708', '-1.5708']);
+		// L'ordre est celui du registre (−∞ puis +∞, C10b-4) : seul compte l'ensemble
+		expect(found.map((a) => a.y.toFixed(4)).sort()).toEqual(['-1.5708', '1.5708']);
 	});
 
 	it("ne pose pas d'asymptote sur une constante", () => {

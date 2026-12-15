@@ -3,6 +3,7 @@ couvre:
   - 'src/lib/geometry-core/dsl/builtins*.ts'
   - scripts/lint-angle-builtins.ts
   - scripts/migrate-angle-builtins-supabase.ts
+verifie: 2026-12-08
 ---
 
 # DSL de géométrie — référence des builtins
@@ -15,10 +16,9 @@ ubumark ` ```figure `, constructions animées). Vue d'ensemble du système : [RE
 > aussi celles que liste son message d'erreur (`DslRuntimeError` → champ `forms`) : en cas de
 > doute, lire le handler `handleXxx`.
 >
-> Vérifié contre le code le 2026-10-10. Ajouts du 2026-10-18 (lot 2 de la géométrie dans l'atelier,
-> L2 b) : `cercle(O, r)`, `parallele(P, d)`, `perpendiculaire(P, d)` — rien de ce qui existait ne
-> change de sens ; aucun n'entre dans `REFUSED_CALLS` du bloc ` ```figure ` (des droites et des
-> cercles statiques, qu'il dessine et exporte déjà).
+> Revérifiée en entier le 2026-12-08 (`verifie:`). `cercle(O, r)`, `parallele(P, d)` et
+> `perpendiculaire(P, d)` n'entrent pas dans `REFUSED_CALLS` du bloc ` ```figure ` (des droites et
+> des cercles statiques, qu'il dessine et exporte déjà).
 
 ---
 
@@ -35,15 +35,15 @@ ubumark ` ```figure `, constructions animées). Vue d'ensemble du système : [RE
 | Macro utilisateur         | `macro creer(x, y):` … `retourne P` (profondeur ≤ 10)       | `macro-registry.ts`                                                                                                                                                             |
 | Coordonnée réactive       | `A.x`, `A.y` (seules propriétés acceptées)                  | `interpreter.ts` (`propertyAccess`)                                                                                                                                             |
 | Fonctions mathématiques   | `sqrt abs sin cos tan asin acos atan`                       | `MATH_FUNCTIONS`                                                                                                                                                                |
-| Constantes                | `\pi`, `inf` / `+inf` / `-inf`                              | `interpreter.ts`                                                                                                                                                                |
+| Constantes                | `\pi` (ou `π`), `e`, `inf` / `+inf` / `-inf`                | `interpreter.ts`                                                                                                                                                                |
 | Unité d'angle             | `unite_angle("degres")` (défaut) / `unite_angle("radians")` | appel spécial, hors `BUILTIN_NAMES` ; vaut aussi pour les équations de `courbe()` (`y = sin(x)` presque plate en degrés), sauf les polaires `r = f(theta)`, toujours en radians |
 | Calcul sur vecteurs       | `u + v`, `3*u`, `-u`                                        | `interpreter.ts` (`isVectorValue`)                                                                                                                                              |
 | Directive (animation)     | `@pause(500)`, `@instrument("regle")`                       | `DslDirective` → `onDirective`                                                                                                                                                  |
 | Décorateur (chorégraphie) | `d = mediatrice(A, B) @euclide @complet -arcs`              | `parseTrailingDecorators`                                                                                                                                                       |
 
 - Mots réservés : `KEYWORDS` (`dsl/keywords.ts`). Identifiants : lettres latines, chiffres,
-  lettres grecques Unicode (`Ω = point(0, 1)`), primes en fin de nom seulement (`M'`, `M''`) ; `α` et `alpha` sont deux noms différents, `π`
-  est un nom ordinaire (la constante s'écrit `\pi`).
+  lettres grecques Unicode (`Ω = point(0, 1)`), primes en fin de nom seulement (`M'`, `M''`) ; `α` et `alpha` sont deux noms différents ; `π` seul
+  est la constante (même jeton que `\pi`) : `π = 3` est refusé, comme `e = …` (`RESERVED_NAMES`).
 - Une expression « mathématique pure » (nombres, identifiants, opérateurs, fonctions non-builtins)
   est confiée à mathAST et reste **exacte** (`math-pure-expr.ts`) ; dès qu'un opérande est un
   curseur ou un scalaire, le résultat devient un scalaire réactif.
@@ -52,29 +52,33 @@ ubumark ` ```figure `, constructions animées). Vue d'ensemble du système : [RE
 - Limites : script ≤ 100 000 caractères (`MAX_DSL_SOURCE_LENGTH`), 1 000 tours par boucle, budget
   `maxSteps` optionnel (`InterpretOptions`, utilisé par le bloc ` ```figure `).
 
+_Vérifié le 2026-12-08._
+
 ## 2. Arguments communs (style)
 
 Acceptés par tout builtin qui crée un objet visible (`STYLE_ARGS`, appliqués par `applyInlineStyle`)
 et par `style(X, …)` / `montre(X, …)` :
 
-| Argument                                                 | Valeurs                                                                                                                 |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `couleur`                                                | nom (`bleu rouge vert orange violet jaune cyan marron rose gris noir blanc`, synonymes anglais acceptés) ou hexadécimal |
-| `trait` (alias `style`)                                  | `"continu"`, `"tirets"`, `"pointilles"` (`"pointille"` accepté) ; valeur inconnue = erreur                              |
-| `epaisseur`                                              | nombre                                                                                                                  |
-| `remplissage`, `opacite_fond`                            | couleur de fond ; opacité 0..1 (défaut de rendu 0,3)                                                                    |
-| `forme` (points)                                         | `point` (défaut), `cercle`, `croix`, `carre`/`carré` (+ `dot circle cross square`)                                      |
-| `etiquette` (points)                                     | `haut bas gauche droite haut-gauche haut-droite bas-gauche bas-droite aucune`                                           |
-| `visible`                                                | `faux` : objet créé masqué (comme `masque(X)`)                                                                          |
-| `rendu`, `rugosite`, `courbure`, `motif`, `sommets_nets` | mode main levée (rough.js) : `rendu="croquis"`, `motif="hachure"\|"plein"\|"zigzag"\|"croise"\|"points"\|"tirets"`      |
+| Argument                                                 | Valeurs                                                                                                                         |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `couleur`                                                | nom (`bleu rouge vert orange violet jaune cyan marron rose gris noir blanc`, synonymes anglais acceptés) ou hexadécimal         |
+| `trait` (alias `style`)                                  | `"continu"`, `"tirets"`, `"pointilles"` (`"pointille"` accepté) ; valeur inconnue : erreur pour `style=`, ignorée pour `trait=` |
+| `epaisseur`                                              | nombre                                                                                                                          |
+| `remplissage`, `opacite_fond`                            | couleur de fond ; opacité 0..1 (défaut de rendu 0,3)                                                                            |
+| `forme` (points)                                         | `point` (défaut), `cercle`, `croix`, `carre`/`carré` (+ `dot circle cross square`)                                              |
+| `etiquette` (points)                                     | `haut bas gauche droite haut-gauche haut-droite bas-gauche bas-droite aucune`                                                   |
+| `visible`                                                | `faux` : objet créé masqué (comme `masque(X)`)                                                                                  |
+| `rendu`, `rugosite`, `courbure`, `motif`, `sommets_nets` | mode main levée (rough.js) : `rendu="croquis"`, `motif="hachure"\|"plein"\|"zigzag"\|"croise"\|"points"\|"tirets"`              |
 
-Une couleur NOMMÉE suit le thème (variable `--color-fig-<nom>` à l'écran, variante claire au PDF) ;
-un hexadécimal reste fixe. Code : `src/lib/theme/named-colors.ts` (`resolveNamedColor`).
+Une couleur NOMMÉE suit le thème (variable `--color-fig-<nom>` à l'écran, `noir` et `blanc` suivent
+la page ; variante claire au PDF) ; un hexadécimal reste fixe. Code : `src/lib/theme/named-colors.ts` (`resolveNamedColor`).
 
 `etiquette=` est lue par le bloc ` ```figure ` (écran et PDF, table `rendering/label-placement.ts`) ;
 `GeometryCanvas` et les exports SVG/TikZ écrivent toujours le nom en haut à droite.
 
-## 3. Les 92 builtins par famille
+_Vérifié le 2026-12-08._
+
+## 3. Les 93 builtins par famille
 
 Retour : **point**, **ligne** (droite/segment/demi-droite), **objet**, **scalaire** (valeur réactive,
 invisible sauf `mesure`), **transf.** (objet transformation), **réf.** (référence à un objet
@@ -84,7 +88,7 @@ existant, rien n'est créé), **—** (effet seul).
 
 | Builtin          | Formes                                                                                                                                                                                                         | Retour           |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| `point`          | `point(x, y)` (libre, déplaçable) · `point(A, longueur=L, angle=θ \| direction=B \| vecteur=u)`                                                                                                                | point            |
+| `point`          | `point(x, y)` (libre, déplaçable) · `point(A, longueur=L, angle=θ \| direction=B \| vecteur=u)` (L nombre ou `distance(B, C)`, lue à la création)                                                              | point            |
 | `milieu`         | `milieu(A, B)` · `milieu(s)`                                                                                                                                                                                   | point            |
 | `point_sur`      | `point_sur(s)` (t = 0,5) · `point_sur(s, t)` · `point_sur(d, t)` · `point_sur(c, θ)` · `point_sur(f, x0)` · `point_sur(courbe_param, t0)`                                                                      | point (glissant) |
 | `intersection`   | `intersection(d1, d2)` · `(d, c, k)` · `(c1, c2, k)` · `(d, q, k)` · `(q1, q2, k)` (k = 1..4) · `(d, f, k)` · `(f1, f2, k)` · courbes paramétriques × {param., droite, cercle, fonction, segment, demi-droite} | point            |
@@ -96,56 +100,92 @@ existant, rien n'est créé), **—** (effet seul).
 | `foyers`         | `foyers(c)` (conique) : crée des points libres (`createFreePoint`)                                                                                                                                             | points           |
 
 `zeros`/`extrema`/`inflections` cherchent sur `[-10 ; 10]` (`FUNCTION_SEARCH_XMIN/XMAX`).
+`extrema` passe par la même méthode que `.variations f dans ]-10 ; 10[` du registre
+(`extremaBetween` de `mathAST/variations/extrema-on-interval.ts`, PR C10b-2) : étude exacte
+contrôlée par un balayage, repliée quand f'(x) = 0 n'est pas résolue. ⚠️ `courbe` lit sin et cos
+en degrés : `extrema` de `courbe("y = sin(x^2)")` trouve x² = 90 (non vérifié le 2026-12-08).
 `point_sur` d'une courbe paramétrique se déplace par Newton (`findClosestParameterOnCurve`).
+
+_Vérifié le 2026-12-08._
 
 ### Lignes
 
-| Builtin           | Formes                                                                                                                                   | Retour   |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| `segment`         | `segment(A, B)` · `segment(A, longueur=L, angle=θ \| direction=B \| vecteur=u)`                                                          | ligne    |
-| `droite`          | `droite(A, B)`                                                                                                                           | ligne    |
-| `demidroite`      | `demidroite(O, A)`                                                                                                                       | ligne    |
-| `mediatrice`      | `mediatrice(A, B)` · `mediatrice(s)` (segment `s`)                                                                                       | ligne    |
-| `perpendiculaire` | `perpendiculaire(P, A, B)` : par `P`, ⟂ `(AB)` · `perpendiculaire(P, d)` : ⟂ `d` (droite, segment, demi-droite ; `P` doit être un point) | ligne    |
-| `parallele`       | `parallele(P, A, B)` : par `P`, ∥ `(AB)` · `parallele(P, d)` : ∥ `d` (droite, segment, demi-droite ; `P` doit être un point)             | ligne    |
-| `mediane`         | `mediane(A, B, C)` : issue de `A`                                                                                                        | ligne    |
-| `hauteur`         | `hauteur(A, B, C)` : issue de `A`                                                                                                        | ligne    |
-| `bissectrice`     | `bissectrice(A, V, B)` · `bissectrice(α)` ; angle plat : ⟂ `(AB)` en `V` ; erreur si `A` ou `B` = `V`                                    | ligne    |
-| `droite_euler`    | `droite_euler(A, B, C)` (erreur si équilatéral)                                                                                          | ligne    |
-| `corde`           | `corde(c, d)` : segment entre les 2 intersections                                                                                        | ligne    |
-| `tangente`        | `tangente(f, x0)` · `tangente(f, P)` · `tangente(courbe_param, t0)` (+ vecteur tangent)                                                  | ligne    |
-| `asymptotes`      | `asymptotes(h)` (hyperbole)                                                                                                              | 2 lignes |
-| `axes`            | `axes(c)` (conique)                                                                                                                      | lignes   |
-| `directrice`      | `directrice(p)` (parabole)                                                                                                               | ligne    |
-| `polaire`         | `polaire(M, c)`                                                                                                                          | ligne    |
+| Builtin           | Formes                                                                                                                                                                          | Retour   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `segment`         | `segment(A, B)` · `segment(A, longueur=L, angle=θ \| direction=B \| vecteur=u)` (L comme pour `point`)                                                                          | ligne    |
+| `droite`          | `droite(A, B)`                                                                                                                                                                  | ligne    |
+| `demidroite`      | `demidroite(O, A)` · `demidroite(O, A, angle=θ)` : fait θ avec `[OA)`, sens inverse des aiguilles d'une montre (θ < 0 : l'autre côté) ; nombre, curseur ou angle ; suit O, A, θ | ligne    |
+| `mediatrice`      | `mediatrice(A, B)` · `mediatrice(s)` (segment `s`)                                                                                                                              | ligne    |
+| `perpendiculaire` | `perpendiculaire(P, A, B)` : par `P`, ⟂ `(AB)` · `perpendiculaire(P, d)` : ⟂ `d` (droite, segment, demi-droite ; `P` doit être un point)                                        | ligne    |
+| `parallele`       | `parallele(P, A, B)` : par `P`, ∥ `(AB)` · `parallele(P, d)` : ∥ `d` (droite, segment, demi-droite ; `P` doit être un point)                                                    | ligne    |
+| `mediane`         | `mediane(A, B, C)` : issue de `A`                                                                                                                                               | ligne    |
+| `hauteur`         | `hauteur(A, B, C)` : issue de `A`                                                                                                                                               | ligne    |
+| `bissectrice`     | `bissectrice(A, V, B)` · `bissectrice(α)` ; angle plat : ⟂ `(AB)` en `V` ; erreur si `A` ou `B` = `V`                                                                           | ligne    |
+| `droite_euler`    | `droite_euler(A, B, C)` (erreur si équilatéral)                                                                                                                                 | ligne    |
+| `corde`           | `corde(c, d)` : segment entre les 2 intersections                                                                                                                               | ligne    |
+| `tangente`        | `tangente(f, x0)` · `tangente(f, P)` · `tangente(courbe_param, t0)` (+ vecteur tangent)                                                                                         | ligne    |
+| `asymptotes`      | `asymptotes(h)` (hyperbole)                                                                                                                                                     | 2 lignes |
+| `axes`            | `axes(c)` (conique)                                                                                                                                                             | lignes   |
+| `directrice`      | `directrice(p)` (parabole)                                                                                                                                                      | ligne    |
+| `polaire`         | `polaire(M, c)`                                                                                                                                                                 | ligne    |
+
+_Vérifié le 2026-12-08._
 
 ### Cercles, arcs, polygones
 
-| Builtin                | Formes                                                                                                                                                                                                                                                                                                |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `cercle`               | `cercle(O, rayon=r)` · `cercle(O, r)` (nombre, valeur, curseur ; refusés : un point en second — `passant=` —, un centre qui n'est pas un point, un argument nommé en plus, un rayon fixé ≤ 0 ; `rayon=` accepte toujours 0, dont dépend `locus.test.ts`) · `cercle(O, passant=P)` · `cercle(A, B, C)` |
-| `arc`                  | `arc(A, O, B)` (sens trigonométrique) · `arc(O, rayon=r, debut=0, fin=90)`                                                                                                                                                                                                                            |
-| `secteur`              | `secteur(O, A, B)` · `secteur(O, rayon=r, debut=0, fin=90)`                                                                                                                                                                                                                                           |
-| `couronne`             | `couronne(O, r1=2, r2=3)`                                                                                                                                                                                                                                                                             |
-| `cercle_circonscrit`   | `cercle_circonscrit(A, B, C)`                                                                                                                                                                                                                                                                         |
-| `cercle_inscrit`       | `cercle_inscrit(A, B, C)`                                                                                                                                                                                                                                                                             |
-| `cercle_euler`         | `cercle_euler(A, B, C)` (cercle des neuf points)                                                                                                                                                                                                                                                      |
-| `cercle_osculateur`    | `cercle_osculateur(courbe_param, t0)`                                                                                                                                                                                                                                                                 |
-| `polygone`             | `polygone(A, B, C, …)`                                                                                                                                                                                                                                                                                |
-| `triangle`             | `triangle(A, B, C)`                                                                                                                                                                                                                                                                                   |
-| `triangle_equilateral` | `triangle_equilateral(A, B)`                                                                                                                                                                                                                                                                          |
-| `triangle_isocele`     | `triangle_isocele(A, B, angle=40)` (défaut 40)                                                                                                                                                                                                                                                        |
-| `triangle_rectangle`   | `triangle_rectangle(A, B, angle=45)` : rectangle en `A`                                                                                                                                                                                                                                               |
-| `parallelogramme`      | `parallelogramme(A, B, C)` : `D` calculé                                                                                                                                                                                                                                                              |
-| `rectangle`            | `rectangle(A, B, largeur=2)`                                                                                                                                                                                                                                                                          |
-| `carre`                | `carre(A, B)`                                                                                                                                                                                                                                                                                         |
-| `losange`              | `losange(A, B, angle=60)`                                                                                                                                                                                                                                                                             |
-| `polygone_regulier`    | `polygone_regulier(O, r, n)`                                                                                                                                                                                                                                                                          |
-| `etoile`               | `etoile(O, r, n, saut=2)`                                                                                                                                                                                                                                                                             |
+| Builtin                | Formes                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cercle`               | `cercle(O, rayon=r)` · `cercle(O, r)` (nombre, valeur, curseur ; refusés : un point en second — `passant=` —, un centre qui n'est pas un point, un argument nommé en plus, un rayon fixé ≤ 0 ; `rayon=` accepte toujours 0, dont dépend `locus.test.ts`) ; l'argument nommé refusé vaut aussi pour le style : `cercle(O, 2, couleur="rouge")` lève une erreur, écrire `cercle(O, rayon=2, couleur="rouge")` · `cercle(O, passant=P)` · `cercle(A, B, C)` |
+| `arc`                  | `arc(A, O, B)` (sens trigonométrique) · `arc(O, rayon=r, debut=0, fin=90)`                                                                                                                                                                                                                                                                                                                                                                               |
+| `secteur`              | `secteur(O, A, B)` · `secteur(O, rayon=r, debut=0, fin=90)`                                                                                                                                                                                                                                                                                                                                                                                              |
+| `couronne`             | `couronne(O, r1=2, r2=3)`                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `zone`                 | `zone(A, B, arc1, C, arc2)` : surface remplie, sans bord ; coins dans l'ordre, entre deux coins rien (tout droit) ou un arc / un cercle à suivre (voir plus bas)                                                                                                                                                                                                                                                                                         |
+| `cercle_circonscrit`   | `cercle_circonscrit(A, B, C)`                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `cercle_inscrit`       | `cercle_inscrit(A, B, C)`                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `cercle_euler`         | `cercle_euler(A, B, C)` (cercle des neuf points)                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `cercle_osculateur`    | `cercle_osculateur(courbe_param, t0)`                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `polygone`             | `polygone(A, B, C, …)`                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `triangle`             | `triangle(A, B, C)`                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `triangle_equilateral` | `triangle_equilateral(A, B)`                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `triangle_isocele`     | `triangle_isocele(A, B, angle=40)` (défaut 40)                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `triangle_rectangle`   | `triangle_rectangle(A, B, angle=45)` : marque d'angle droit en `A`, mais `C` est l'image de `B` par la rotation de centre `A` et d'angle `angle` : l'angle en `A` vaut `angle`, rectangle seulement pour `angle=90`                                                                                                                                                                                                                                      |
+| `parallelogramme`      | `parallelogramme(A, B, C)` : `D` calculé                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `rectangle`            | `rectangle(A, B, largeur=2)`                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `carre`                | `carre(A, B)`                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `losange`              | `losange(A, B, angle=60)`                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `polygone_regulier`    | `polygone_regulier(O, r, n)`                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `etoile`               | `etoile(O, r, n, saut=2)`                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 Convention « un builtin = un objet principal » : les points intermédiaires sont créés masqués ;
 on les récupère par les accesseurs (`centre(c)`, `sommet(p, i)`…) et on les montre par `montre()`.
-`polygone_regulier` et `etoile` rendent un polygone (plus un tableau de points).
+`polygone_regulier` et `etoile` rendent un polygone seul (sommets par `sommet(p, i)`).
+
+**`zone(…)`** (outil n° 120) : on fait le tour de la surface par ses **coins** (points), dans
+l'ordre ; entre deux coins, rien (on va tout droit) ou un **arc** / un **cercle** qu'on suit de l'un
+à l'autre ; le tour se referme seul (un arc après le dernier coin ramène au premier). Sur un arc,
+la portion entre les deux coins est celle contenue dans l'arc (sens trigo ou horaire selon l'ordre
+des coins) ; sur un cercle, le **petit** arc (demi-cercle exact : sens trigo). Exemples : ogive
+`zone(A, B, gauche, C, adroite)`, Reuleaux `zone(A, arcC, B, arcA, C, arcB)`, pétale
+`zone(O, arcA, B, arcC, remplissage="rose")`. Pas de bord (les arcs déjà tracés le dessinent) ;
+sans `remplissage=`, la couleur de l'objet (bleu, comme les aires) à 30 % ; `remplissage=` seul
+garde 30 %, `opacite_fond=` la change ; `motif=` avec `rendu="croquis"`. Erreurs à la ligne : moins
+de deux coins, deux coins sans arc, tour qui commence par un arc, deux arcs de suite, deux coins consécutifs confondus (le dernier
+suivi du premier compris), argument ni
+point ni arc / cercle, coin hors de l'arc cité à côté de lui (« le point D n'est pas sur l'arc
+gauche », tolérance 10⁻³ × rayon, plancher 10⁻⁹ ; pour `arc(A, O, B)` cité avec B comme
+coin alors que OB ≠ OA, l'indice dit que l'arc s'arrête sur la demi-droite [OB), pas en B). Un coin qui quitte son arc en bougeant rend la zone
+indéfinie (non dessinée). Élément `GeoZone` (`cornerIds`, `edgeCurveIds`), tour calculé par
+`graph/zone-contour.ts` (`figure.getZoneContour`) ; écran et export SVG en `A` natif, TikZ en
+`arc[…]`, Typst en polygone (arcs échantillonnés tous les 2°) ; toujours dessinée sous les traits.
+Dans une construction animée : apparaît d'un coup, sans instrument. Acceptée dans un bloc
+` ```figure ` (cours, fiches) : forme `zone` de `figure-svg.ts` (passe 0, avant les traits, par
+`zoneToSVG`) et même passe de `exportToTypst` au PDF ; couleur par défaut le bleu, pas le noir du
+bloc (`createZone` ignore la couleur par défaut de la figure). ⚠️ `droite` est un mot réservé
+(builtin) : ne pas l'utiliser comme nom d'arc. Tests : `dsl/__tests__/zone.test.ts`,
+`rendering/__tests__/zone-render.test.ts`, `constructions-v2/core/__tests__/zone-construction.test.ts`,
+`ubumark/__tests__/figure/figure-zone.test.ts`, `FigureBlockZone.svelte.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### Courbes
 
@@ -171,6 +211,8 @@ Domaine et morceaux (cartésien) : `courbe("y = x^2 sur ]-1 ; 2]")`, `… avec 0
 ne mélange pas `si` et `sur` (`dsl/piecewise-parser.ts`). Bornes : nombres, curseurs, `±infini`.
 Les formes polaires sont réécrites en paramétriques.
 
+_Vérifié le 2026-12-08._
+
 ### Vecteurs
 
 | Builtin            | Formes                                                                              | Retour   |
@@ -179,10 +221,14 @@ Les formes polaires sont réécrites en paramétriques.
 | `norme`            | `norme(u)`                                                                          | scalaire |
 | `produit_scalaire` | `produit_scalaire(u, v)`                                                            | scalaire |
 
+_Vérifié le 2026-12-08._
+
 ### Transformations
 
 Sans objet en 1ᵉʳ argument, le builtin rend un **objet transformation** réutilisable ; avec un
-objet, il rend son image (`dsl/transform-apply.ts`, toutes familles d'objets et de courbes).
+objet, il rend son image (`dsl/transform-apply.ts` : points, segments, droites, demi-droites,
+cercles, arcs, polygones, vecteurs, courbes, images ; l'inversion refuse segment, demi-droite, arc,
+polygone et vecteur). `compose(t1, t2, …)` applique `t1`, puis `t2`…
 
 | Builtin       | Formes                                                                                                                     |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -196,6 +242,8 @@ objet, il rend son image (`dsl/transform-apply.ts`, toutes familles d'objets et 
 | `inversion`   | `inversion(centre=O, rayon=r)` · `inversion(M, centre=O, rayon=r)`                                                         |
 | `transforme`  | `transforme(t, M)` : applique la transformation `t`                                                                        |
 | `compose`     | `compose(t1, t2, …)`                                                                                                       |
+
+_Vérifié le 2026-12-08._
 
 ### Mesures et calculs (scalaires)
 
@@ -216,6 +264,8 @@ objet, il rend son image (`dsl/transform-apply.ts`, toutes familles d'objets et 
 | `mesure`        | `mesure(α)` · `mesure(α, unite="deg")` · `mesure(A, V, B)` · `mesure(u, v)` : angles seulement (radians par défaut)              |
 | `slider`        | `slider(min=0, max=10, valeur=…, pas=…)` ou positionnel `slider(0, 5, 2)` (défauts : 0, 10, milieu) : curseur                    |
 
+_Vérifié le 2026-12-08._
+
 ### Angles et repères
 
 | Builtin          | Formes (détail §4)                                                         | Retour |
@@ -224,18 +274,24 @@ objet, il rend son image (`dsl/transform-apply.ts`, toutes familles d'objets et 
 | `transporte`     | `transporte(α, V')` · `(α, V', P)` · `(α, V', vec=v)` · `(α, V', angle=θ)` | objet  |
 | `marque_segment` | `marque_segment(A, B)` · `marque_segment(A, B, traits=2)`                  | objet  |
 
+_Vérifié le 2026-12-08._
+
 ### Accesseurs (réf. : rien n'est créé)
 
-| Builtin      | Formes                                                                    |
-| ------------ | ------------------------------------------------------------------------- |
-| `centre`     | `centre(c)` (cercle, arc, secteur, conique) · `centre(quad)` (diagonales) |
-| `extremite`  | `extremite(s, 1)` · `extremite(s, 2)`                                     |
-| `extremites` | `extremites(s)` (tuple)                                                   |
-| `sommet`     | `sommet(α)` · `sommet(p, i)` (i à partir de 1)                            |
-| `sommets`    | `sommets(p)` (tuple)                                                      |
-| `cote`       | `cote(α, 1)` · `cote(α, 2)`                                               |
+| Builtin      | Formes                                                                                                                                               |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `centre`     | `centre(c)` (cercle sauf par 3 points, arc, secteur, couronne, conique polaire ; erreur sur une conique `courbe("…")`) · `centre(quad)` (diagonales) |
+| `extremite`  | `extremite(s, 1)` · `extremite(s, 2)`                                                                                                                |
+| `extremites` | `extremites(s)` (tuple)                                                                                                                              |
+| `sommet`     | `sommet(α)` · `sommet(p, i)` (i à partir de 1)                                                                                                       |
+| `sommets`    | `sommets(p)` (tuple)                                                                                                                                 |
+| `cote`       | `cote(α, 1)` · `cote(α, 2)`                                                                                                                          |
 
-Un tuple n'est rendu que si le résultat est intrinsèquement pluriel (`sommets`, `extremites`, `foyers`).
+Un tuple n'est rendu que si le résultat est intrinsèquement pluriel (`sommets`, `extremites`, `foyers`,
+`zeros`, `extrema`, `inflections`, `asymptotes`, `axes`, et `tangente` d'une courbe paramétrique :
+droite et vecteur tangent).
+
+_Vérifié le 2026-12-08._
 
 ### Textes, images, visibilité
 
@@ -248,6 +304,8 @@ Un tuple n'est rendu que si le résultat est intrinsèquement pluriel (`sommets`
 | `style`  | `style(X, …args de style)` : modifie un objet existant                                                  |
 | `montre` | `montre(X, …args de style)` : rend visible et stylise                                                   |
 | `masque` | `masque(X)`                                                                                             |
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -265,8 +323,9 @@ Arguments nommés, sur toutes les formes : `marque` (`arc` défaut, `arcs2`, `ar
 `showLabel` (`aucun`, `nom`, `mesure`, `mesure+nom`), `unite` (`rad`, `deg`), `arcRadiusPx` (25),
 `arcSpacingPx` (6, strictement positif), `remplissage=` (secteur rempli pour les marques en arc).
 
-- Segments ou droites parallèles : erreur structurée. Pour `angle(d1, d2)`, le choix du côté est
-  figé à la construction : la mesure suit le déplacement mais peut franchir π/2 sans permutation.
+- Segments ou droites parallèles : erreur structurée. Pour `angle(d1, d2)`, la convention de l'angle
+  aigu est réévaluée à chaque déplacement (`createVectorOrientedAlongLine`) : la mesure reste dans
+  [0 ; π/2].
 - Réactif au déplacement dans toutes les combinaisons (vecteurs liés ou libres, via
   `createTranslatedPointByVector` / `createFreeVectorPoint`).
 - `mesure(α)` met le scalaire en cache sur l'angle (`measureScalarIds`) ; `mesure(A, V, B)` crée un
@@ -282,23 +341,25 @@ Arguments nommés, sur toutes les formes : `marque` (`arc` défaut, `arcs2`, `ar
   (vérifie le code) et `scripts/migrate-angle-builtins-supabase.ts` (colonne
   `constructions.dsl_script`, à blanc par défaut, `--apply` pour écrire).
 
+_Vérifié le 2026-12-08._
+
 ## 5. Intégrales et aires : `integrale`, `aire`, `aire_entre`
 
 Trois builtins, une même mécanique (`dsl/area-builtin-helper.ts`, `interpretAreaBuiltin`) : ils
 rendent un **scalaire** réactif ET dessinent une zone liée (les arguments de style vont à la zone,
 `styleTargetId`). `f` et `g` doivent être des courbes cartésiennes `courbe("…")`.
 
-| Builtin | Valeur | Zone fermée par | Couleur par défaut |
-| ------------------------ | ----------------- | ------------------- | ------------------------ | ------------------- | ---------------- |
-| `integrale(f, a, b)` | ∫ₐᵇ f, **signée** | l'axe des abscisses | bleu (défaut de la zone) |
-| `aire(f, a, b)` | ∫ | f | , toujours ≥ 0 | l'axe des abscisses | vert `#22c55e` |
-| `aire_entre(f, g, a, b)` | ∫ | f − g | , toujours ≥ 0 | la courbe `g` | orange `#fb923c` |
+| Builtin                  | Valeur                    | Zone fermée par     | Couleur par défaut       |
+| ------------------------ | ------------------------- | ------------------- | ------------------------ |
+| `integrale(f, a, b)`     | ∫ₐᵇ f, **signée**         | l'axe des abscisses | bleu (défaut de la zone) |
+| `aire(f, a, b)`          | ∫ \|f\|, toujours ≥ 0     | l'axe des abscisses | vert `#22c55e`           |
+| `aire_entre(f, g, a, b)` | ∫ \|f − g\|, toujours ≥ 0 | la courbe `g`       | orange `#fb923c`         |
 
 - **Vocabulaire** : l'intégrale peut être négative ; l'aire est une grandeur géométrique. Elles ne
   coïncident que si f ≥ 0 sur [a ; b]. `integrale(x^3 - x, -1, 1)` = 0, `aire(…)` = 0,5.
 - **Bornes** : nombres, curseurs ou scalaires (`distance(O, P)`…) ; elles suivent le mouvement.
   `integrale(f, b, a) = −integrale(f, a, b)` ; `aire` et `aire_entre` ignorent l'ordre. Bornes
-  égales → 0 ; `aire_entre(f, f, a, b)` → 0, rien n'est dessiné.
+  égales → 0 ; `aire_entre(f, f, a, b)` → 0 (« rien n'est dessiné » : non vérifié le 2026-12-08).
 - **Bornes infinies** (intégrales impropres) : `inf`, `+inf`, `-inf`. Exemples testés :
   `integrale(exp(-x), 0, +inf)` ≈ 1, `integrale(exp(-x^2), -inf, +inf)` ≈ √π ; une intégrale
   divergente rend `NaN` (`figure.createImproperIntegralArea`).
@@ -324,6 +385,8 @@ A = aire(f, a, b, couleur="rouge", opacite_fond=0.4)
 mtexte(2, 1.5, "\\int_{a}^{b} |\\sin(x)|\\, dx = {A:.3f}")
 ```
 
+_Vérifié le 2026-12-08._
+
 ## 6. Textes : `ancre=`, flèche combinante
 
 - `texte(x, y, "5 cm", ancre="bas-gauche")` : point de la boîte du texte posé sur la position
@@ -333,6 +396,8 @@ mtexte(2, 1.5, "\\int_{a}^{b} |\\sin(x)|\\, dx = {A:.3f}")
 - Flèche combinante dans `texte` : `"n⃗"` (n + U+20D7 ; aussi U+20D6, U+20E1, U+20D1) = lettre en
   italique surmontée de la flèche, à l'écran comme au PDF (`rendering/combining-accents.ts`).
   `texte` n'accepte pas de LaTeX : c'est le rôle de `mtexte`.
+
+_Vérifié le 2026-12-08._
 
 ## 7. Bloc ubumark ` ```figure ` : ce qui change
 
@@ -352,3 +417,5 @@ excentricite polaire`), `aire`, `aire_entre`, `lieu`, `trace`, `image`, `slider`
 - Budget : taille du script, nombre d'objets (`Figure.setElementLimit`), `maxSteps`.
 - PDF : `exportToTypst({ clipToViewport: true, underlay })` — traits et remplissages découpés à la
   fenêtre, noms et textes jamais coupés.
+
+_Vérifié le 2026-12-08._

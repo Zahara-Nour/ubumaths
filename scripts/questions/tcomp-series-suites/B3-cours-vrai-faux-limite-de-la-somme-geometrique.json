@@ -1,0 +1,89 @@
+{
+	"id": "2841543f-1300-46c4-9ddb-8e5d48715551",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TCOMP-207"
+	},
+	"title": "Cours : vrai ou faux sur la limite de 1 + q + … + qⁿ",
+	"description": "Question de cours : une somme de termes positifs qui augmente peut converger ; 1 + 0,5 + … reste sous 2",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une somme de termes positifs qui augmente chaque fois qu'on ajoute un terme tend forcément vers $+\\infty$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $1+0{,}5+0{,}5^2+\\cdots+0{,}5^n=\\dfrac{1-0{,}5^{n+1}}{1-0{,}5}$ augmente, mais tend vers $\\dfrac{1}{1-0{,}5}=2$."
+				]
+			},
+			"hint": "Écris la somme avec la formule de $1+q+\\cdots+q^n$, puis regarde la puissance de $q$."
+		},
+		{
+			"statement": "La somme $1+0{,}5+0{,}25+\\cdots+0{,}5^n$ finit par dépasser $2$ quand $n$ devient assez grand.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : elle vaut $\\dfrac{1-0{,}5^{n+1}}{1-0{,}5}=2-0{,}5^n$, toujours strictement inférieure à $2$ ; elle s'en approche sans jamais l'atteindre."
+				]
+			},
+			"hint": "Écris la somme avec la formule de $1+q+\\cdots+q^n$, puis regarde la puissance de $q$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

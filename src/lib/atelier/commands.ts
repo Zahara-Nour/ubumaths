@@ -47,7 +47,7 @@ export interface AtelierCommand {
 	 * Les listes que cite l'exemple (`.simuler L M 100`) : il se joue dans un
 	 * atelier qui les contient, sur le chemin réel de l'élève (Q79). Un décor
 	 * VIDE (`.binomiale`) déclare une commande qui montre un tableau ou un
-	 * graphique sans citer de liste.
+	 * graphique sans citer de liste. `law:X` : la loi retenue de X (`.approcher`).
 	 */
 	readonly exampleSetup?: Readonly<Record<string, string>>;
 	/** La rubrique de `.aide` ; absente = commande de développeur. */
@@ -123,6 +123,25 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 			section: 'calculer',
 			description: 'Développer et réduire une expression',
 			example: '.développer (2x-1)(x+3)'
+		}
+	],
+	[
+		// K6 du chantier calculatrice (Q-K6-4) : aussi dans l'Atelier
+		'divide',
+		{
+			french: 'diviser',
+			section: 'calculer',
+			description: 'Division euclidienne : quotient et reste de deux nombres entiers',
+			example: '.diviser 17 par 5'
+		}
+	],
+	[
+		'decompose',
+		{
+			french: 'décomposer',
+			section: 'calculer',
+			description: 'Décomposer un nombre entier en produit de facteurs premiers',
+			example: '.décomposer 360'
 		}
 	],
 	[
@@ -202,11 +221,112 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
+		// Loi donnée par un tableau (K12b du chantier calculatrice) : le bloc ```loi `X = …`, `P = …`
+		'distribution',
+		{
+			french: 'loi',
+			section: 'probabilites',
+			description: 'Loi donnée par un tableau : valeurs, puis probabilités → E, V, σ',
+			example: '.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3',
+			// Aucune liste à citer : un décor VIDE (Q79, Q80), comme `.binomiale`
+			exampleSetup: {}
+		}
+	],
+	[
+		// Lois post-bac (chantier lois-post-bac, L1b) : P(λ), T(ν), χ²(ν)
+		'poisson',
+		{
+			french: 'poisson',
+			section: 'probabilites',
+			description: 'Loi de Poisson P(λ) : tableau, E, V, σ, diagramme, probabilités',
+			example: '.poisson X 3 P(X ⩽ 4)',
+			exampleSetup: {}
+		}
+	],
+	[
+		'student',
+		{
+			french: 'student',
+			section: 'probabilites',
+			description: 'Loi de Student T(ν) : courbe, E, V, σ, probabilités',
+			example: '.student T 10 P(T ⩽ 2,228)',
+			exampleSetup: {}
+		}
+	],
+	[
+		'chisquared',
+		{
+			french: 'khideux',
+			section: 'probabilites',
+			description: 'Loi du khi-deux χ²(ν) : courbe, E, V, σ, probabilités',
+			example: '.khideux K 4 P(K > 9,488)',
+			exampleSetup: {}
+		}
+	],
+	[
+		// Lot 4 (lois-post-bac, L4b) : F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b)
+		'fisher',
+		{
+			french: 'fisher',
+			section: 'probabilites',
+			description: 'Loi de Fisher F(d₁ ; d₂) : courbe, E, V, σ, probabilités',
+			example: '.fisher F 3 20 P(F > 3,1)',
+			exampleSetup: {}
+		}
+	],
+	[
+		'gamma',
+		{
+			french: 'gamma',
+			section: 'probabilites',
+			description:
+				'Loi gamma Γ(k ; λ), de forme k et d’intensité λ : courbe, E, V, σ, probabilités',
+			example: '.gamma G 2 3 P(G ⩽ 1)',
+			exampleSetup: {}
+		}
+	],
+	[
+		'beta',
+		{
+			french: 'bêta',
+			section: 'probabilites',
+			description: 'Loi bêta Bêta(a ; b) : courbe sur [0 ; 1], E, V, σ, probabilités',
+			example: '.bêta Y 2 5 P(Y ⩽ 0,5)',
+			exampleSetup: {}
+		}
+	],
+	[
+		// L4b-H : H(N ; K ; n), n tirages sans remise parmi N individus dont K succès
+		'hypergeometric',
+		{
+			french: 'hypergéométrique',
+			section: 'probabilites',
+			description:
+				'Loi hypergéométrique H(N ; K ; n) : n tirages sans remise parmi N individus dont K succès ; tableau, bâtons, E, V, σ, probabilités',
+			example: '.hypergéométrique X 32 4 5 P(X ⩾ 1)',
+			exampleSetup: {}
+		}
+	],
+	[
+		// `.approcher X par N` (chantier lois-post-bac, L1d) : deux lois superposées
+		'approximate',
+		{
+			french: 'approcher',
+			section: 'probabilites',
+			description:
+				'Approcher une loi par une loi normale (N), de Poisson (P), binomiale (B, pour une loi hypergéométrique) ou une autre loi : valeurs approchées et écarts',
+			example: '.approcher X par N',
+			// La loi de X d'abord : le décor la retient
+			exampleSetup: { 'law:X': 'X ~ B(100 ; 0,3)' }
+		}
+	],
+	[
 		'compare',
 		{
 			french: 'comparer',
 			section: 'statistiques',
-			description: 'Comparer deux séries de nombres : un tableau d’indicateurs',
+			description:
+				'Comparer de 2 à 5 séries de nombres : un tableau d’indicateurs et leurs boîtes à moustaches',
 			example: '.comparer L M',
 			exampleSetup: { L: '12 ; 15 ; 9 ; 14', M: '8 ; 17 ; 11 ; 13 ; 16' }
 		}
@@ -219,6 +339,64 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 			description: 'Tableau croisé de deux listes de mots, une entrée par individu',
 			example: '.croiser L M',
 			exampleSetup: { L: 'fille ; garçon ; fille', M: 'oui ; oui ; non' }
+		}
+	],
+	[
+		// Servie par l'atelier (`test-command.ts`, chantier lois-post-bac, L2b)
+		'test',
+		{
+			french: 'test',
+			section: 'statistiques',
+			description:
+				'Tester une hypothèse : une proportion, deux proportions, une moyenne (z ou Student), deux moyennes (Welch, apparié), khi-deux (adéquation, indépendance) ; H₁ écrite, seuil facultatif',
+			example: '.test p > 0,5 ; 58 sur 100'
+		}
+	],
+	[
+		// Servie par l'atelier (`classes-command.ts`, chantier lois-post-bac, L3b)
+		'classes',
+		{
+			french: 'classes',
+			section: 'statistiques',
+			description:
+				'Regrouper une liste de nombres en classes : tableau des effectifs et histogramme (pas, début, ou bornes)',
+			example: '.classes L pas 5',
+			exampleSetup: { L: '151 ; 158 ; 163 ; 165 ; 171 ; 174 ; 180 ; 186' }
+		}
+	],
+	[
+		// Servie par l'atelier (`center-draw.ts`, chantier lois-post-bac, L3h)
+		'center',
+		{
+			french: 'centrer',
+			section: 'statistiques',
+			description:
+				'Centrer et réduire une liste de nombres : z = (x − x̄) / σ dans une nouvelle liste (avec s pour diviser par n − 1)',
+			example: '.centrer L',
+			exampleSetup: { L: '2 ; 4 ; 4 ; 4 ; 5 ; 5 ; 7 ; 9' }
+		}
+	],
+	[
+		// Servie par l'atelier (`center-draw.ts`, chantier lois-post-bac, L3h)
+		'draw',
+		{
+			french: 'tirer',
+			section: 'statistiques',
+			description:
+				'Tirer au hasard des individus d’une liste, sans remise (ou avec remise) : un échantillon dans une nouvelle liste',
+			example: '.tirer L 3',
+			exampleSetup: { L: '12 ; 15 ; 9 ; 14 ; 11 ; 17' }
+		}
+	],
+	[
+		// Servie par l'atelier (`confidence-command.ts`, chantier lois-post-bac, L2g)
+		'confidence',
+		{
+			french: 'confiance',
+			section: 'statistiques',
+			description:
+				'Intervalle de confiance d’une proportion ou d’une moyenne (Student, ou σ connu) ; niveau 95 % par défaut',
+			example: '.confiance p ; 58 sur 100'
 		}
 	],
 	[
@@ -246,7 +424,8 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		{
 			french: 'échantillons',
 			section: 'probabilites',
-			description: 'N échantillons de taille n, et l’écart de leur moyenne à μ',
+			description:
+				'N échantillons de taille n (de L avec probabilités M, ou .échantillons X 1000 30 pour la loi retenue de X), et l’écart de leur moyenne à μ',
 			example: '.échantillons L M 50 100',
 			exampleSetup: { L: '1 ; 2 ; 3 ; 4 ; 5 ; 6', M: '1/6 ; 1/6 ; 1/6 ; 1/6 ; 1/6 ; 1/6' }
 		}
@@ -318,6 +497,26 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 			section: 'analyser',
 			description: 'Calculer une limite (en un point, à droite ou à gauche, en +∞)',
 			example: '.limite (x^2-1)/(x-1) en 1'
+		}
+	],
+	[
+		// PR C10b-3 (registre-reference) : la vue Graphe pose la même ligne
+		'tangent',
+		{
+			french: 'tangente',
+			section: 'analyser',
+			description: 'Équation de la tangente à une courbe en un point (en …)',
+			example: '.tangente x^2-4x+1 en 1'
+		}
+	],
+	[
+		// PR C10b-4 (registre-reference) : la vue Graphe pose la même ligne
+		'asymptotes',
+		{
+			french: 'asymptotes',
+			section: 'analyser',
+			description: 'Trouver les asymptotes d’une courbe (verticales dans un intervalle : dans …)',
+			example: '.asymptotes (2x+1)/(x-1)'
 		}
 	],
 	[
@@ -413,35 +612,9 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 ]);
 
 /**
- * Les commandes du registre qui n'existent PAS dans l'atelier (décision de
- * David, 2026-10-13 : « elles ne sont pas censées exister »).
- *
- * Elles écrivent dans l'`EvalState` du moteur, alors que **l'atelier détient
- * les noms** (Q1 option B) : le panneau fait la même chose (`a = 3`,
- * `f(x) = x^2`, supprimer une carte). Hors du catalogue, tapées en entier,
- * elles répondent comme toute commande inconnue — sans refus particulier.
- *
- * ⚠️ Elles étaient d'abord « indisponibles » : grisées dans la liste, mais
- * exécutées quand on les tapait. Mesuré le 2026-10-13 : `.effacer` vidait le
- * moteur (`a + 1` rendait « a+1 » avec `a = 3` au panneau), `.définir` créait
- * une fonction invisible. Ne pas les remettre au catalogue sous une autre forme.
- *
- * `inv` : la réciproque donnée à la main, jamais vérifiée. La vraie
- * réciproque, calculée, est `.réciproque` (`reciprocal`, servie par l'atelier).
- */
-export const ENGINE_COMMANDS_LEFT_OUT: ReadonlySet<string> = new Set([
-	'let',
-	'def',
-	'clear',
-	'unset',
-	'undef',
-	'inv',
-	"def'"
-]);
-
-/**
  * Poser dans un atelier le décor d'un exemple (Q79) : `L` → une liste, `f(x)`
- * → une fonction (`.tabuler f`, lot 3 du tableur), `point:A` → un point et
+ * → une fonction (`.tabuler f`, lot 3 du tableur), `u(n)` → une suite
+ * (`.seuil`, `.somme`), `point:A` → un point et
  * `value:S` → une valeur, écrits comme dans Calcul (`.relever`, géométrie lot 2).
  */
 export function stageExampleSetup(
@@ -450,9 +623,16 @@ export function stageExampleSetup(
 ): void {
 	for (const [key, definition] of Object.entries(setup ?? {})) {
 		const call = /^([A-Za-z])\(x\)$/.exec(key);
+		// `u(n)` : une suite explicite (`.seuil`, `.somme`, K10b du chantier calculatrice)
+		const sequence = /^([A-Za-z])\(n\)$/.exec(key);
 		const kinded = /^(point|value):(.+)$/.exec(key);
-		if (call !== null) atelier.create({ kind: 'function', name: call[1], definition });
-		else if (kinded !== null) {
+		// `law:X` : la loi retenue de X (`.approcher X par N`, L1d), sans carte
+		const law = /^law:([A-Z])$/.exec(key);
+		if (law !== null) atelier.rememberLaw(law[1], definition);
+		else if (call !== null) atelier.create({ kind: 'function', name: call[1], definition });
+		else if (sequence !== null) {
+			atelier.create({ kind: 'sequence', name: sequence[1], definition }, 'text');
+		} else if (kinded !== null) {
 			const kind = kinded[1] === 'point' ? 'point' : 'value';
 			atelier.create({ kind, name: kinded[2], definition }, 'text');
 		} else atelier.create({ kind: 'list', name: key, definition });
@@ -476,11 +656,15 @@ export function stageExampleSetup(
  * (`mathAST/cli/core/reciprocal-answer.ts`, `reciproque-registre.test.ts`).
  */
 export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
+	// `.valeurs`, `.fonctions` : faites depuis les cartes (`listing.ts`) ; `vars` et `fns`
+	// du registre, qui listaient son sac, sont retirées (PR C9b de `registre-reference`)
+	'vars',
+	'fns',
 	'factor',
-	// `.développer` : l'intention `developper` (`expand.ts`)
+	// `.développer` : l'intention `expanded` (`expand.ts`)
 	'expand',
-	// `.réciproque` : calculée, vérifiée — rien à voir avec `inv` du moteur, laissée de
-	// côté (`ENGINE_COMMANDS_LEFT_OUT`). Au registre depuis le 2026-11-30 (même calcul,
+	// `.réciproque` : calculée, vérifiée — rien à voir avec l'ancienne `inv` du moteur,
+	// retirée en C9b. Au registre depuis le 2026-11-30 (même calcul,
 	// `cli/core/reciprocal-answer.ts`) ; l'Atelier la sert lui-même pour ses cartes `f⁻¹`,
 	// ses curseurs et ses étapes (`reciprocal.ts`)
 	'reciprocal',
@@ -497,11 +681,29 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'cross',
 	'filter',
 	'compare',
+	// `.test` (lois-post-bac, L2b) : lit H₁, des noms de listes et des données
+	'test',
+	// `.confiance` (lois-post-bac, L2g) : lit des noms de listes et des données
+	'confidence',
+	// `.classes` (lois-post-bac, L3b) : lit un nom de liste, un pas ou des bornes
+	'classes',
+	// `.centrer`, `.tirer` (lois-post-bac, L3h) : lisent un nom de liste, en créent une
+	'center',
+	'draw',
 	'binomial',
 	'geometric',
 	'uniform',
 	'exponential',
-	'gaussian'
+	'gaussian',
+	'distribution',
+	'poisson',
+	'student',
+	'chisquared',
+	'fisher',
+	'gamma',
+	'beta',
+	'hypergeometric',
+	'approximate'
 ]);
 
 /**
@@ -548,6 +750,28 @@ const OFF_REGISTRY: ReadonlyMap<string, Translation> = new Map([
 			example: '.ajustement 1 ; 2 ; 3 ; 4 ; 5 ; 6 : 12 ; 15 ; 19 ; 22 ; 27 ; 30 en x = 8'
 		}
 	],
+	[
+		// K10b du chantier calculatrice : servies par le moteur (`cli/core/threshold-sum.ts`)
+		'threshold',
+		{
+			french: 'seuil',
+			section: 'analyser',
+			description: 'Le premier rang n où une condition sur les termes d’une suite est vraie',
+			example: '.seuil u(n) > 100',
+			// L'exemple cite une suite : il se joue dans cet atelier (Q79)
+			exampleSetup: { 'u(n)': '2n+1' }
+		}
+	],
+	[
+		'sum',
+		{
+			french: 'somme',
+			section: 'analyser',
+			description: 'La somme des termes d’une suite, d’un rang à un autre',
+			example: '.somme u de 0 à 10',
+			exampleSetup: { 'u(n)': '2n+1' }
+		}
+	],
 	['exact', { french: 'exact', description: 'Passer aux valeurs exactes', runsAlone: true }],
 	['decimal', { french: 'décimal', description: 'Passer aux valeurs décimales', runsAlone: true }],
 	[
@@ -576,6 +800,15 @@ export function plain(text: string): string {
 // =============================================================================
 // Fonctions
 // =============================================================================
+
+/**
+ * Les raccourcis des commandes que l'atelier sert seul et que le registre n'a plus : ceux
+ * de `vars` et `fns`, retirées du registre en C9b (`registre-reference`), gardés tels quels.
+ */
+const ATELIER_ONLY_ALIASES: ReadonlyMap<string, readonly string[]> = new Map([
+	['vars', ['v', 'variables']],
+	['fns', ['functions', 'funcs']]
+]);
 
 /**
  * Les commandes à proposer, dans l'ordre d'affichage.
@@ -622,7 +855,7 @@ export function commandCatalog(engine: WebReplEngine): AtelierCommand[] {
 		// Une commande traduite mais absente du registre ne s'invente pas : le
 		// moteur ne saurait pas l'exécuter — sauf si c'est l'atelier qui la sert.
 		if (!registry && !OFF_REGISTRY.has(name) && !ATELIER_ONLY_COMMANDS.has(name)) continue;
-		add(name, translation, registry?.aliases ?? []);
+		add(name, translation, registry?.aliases ?? ATELIER_ONLY_ALIASES.get(name) ?? []);
 	}
 	for (const [name, translation] of OFF_REGISTRY) {
 		if (TRANSLATIONS.has(name)) continue;

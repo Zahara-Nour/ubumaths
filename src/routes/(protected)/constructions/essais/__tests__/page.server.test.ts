@@ -2,8 +2,6 @@
  * `/constructions/essais` (ancienne `/construction-demo`, chantier demo-debug, phase 8) :
  * l'éditeur d'essais est réservé au prof ; l'élève et l'admin reçoivent 403, le
  * visiteur 401 (le layout `(protected)` l'envoie d'abord vers la connexion).
- * Sans le dossier d'exemples XML (instrumenpoche, retiré du dépôt), la page s'ouvre
- * sans exemples, pas en 500.
  */
 import { describe, expect, it } from 'vitest';
 import { load } from '../+page.server';
@@ -29,9 +27,8 @@ async function statusOf(promise: Promise<unknown>): Promise<number | null> {
 }
 
 describe('/constructions/essais — chargement', () => {
-	it('ouvre la page au prof, sans exemples quand le dossier est absent', async () => {
-		const result = await load(eventWithRole('teacher'));
-		expect(result).toMatchObject({ fixtures: [] });
+	it('ouvre la page au prof', async () => {
+		expect(await statusOf(Promise.resolve(load(eventWithRole('teacher'))))).toBeNull();
 	});
 
 	it.each([

@@ -6,7 +6,7 @@
 
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { isDictionaryAdmin, loadGlossary } from '#lib/server/dictionary/load.ts';
+import { isDictionaryEditor, loadGlossary } from '#lib/server/dictionary/load.ts';
 import type { GlossarySlugs } from '#lib/dictionary/glossary-page.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -15,7 +15,7 @@ const logger = createServerLogger('(public)/glossaire/+page.server');
 export const load: PageServerLoad = async ({ locals }) => {
 	try {
 		const { entries, addresses } = await loadGlossary(locals.supabase, {
-			fresh: isDictionaryAdmin(locals)
+			fresh: isDictionaryEditor(locals)
 		});
 		const slugs: GlossarySlugs = Object.fromEntries(
 			[...addresses].map(([key, address]) => [key, address.slug])

@@ -20,7 +20,8 @@ import { GET as exerciseAtNumber } from '../../src/routes/api/worksheets/[id]/ex
 import {
 	cleanupAllTestData,
 	createServiceRoleClient,
-	latestTestVersionId
+	latestTestVersionId,
+	newTestLine
 } from '../helpers/database/trigger-test-helpers';
 import { TestData } from '../helpers/database/test-data-factory';
 
@@ -64,7 +65,12 @@ describe('numéro d’exercice → identifiant de jonction', () => {
 		for (const [index, title] of ['Section A', 'Section B'].entries()) {
 			const { data: section, error: sectionError } = await service
 				.from('worksheet_sections')
-				.insert({ worksheet_id: worksheetId, title, position: index + 1 })
+				.insert({
+					...(await newTestLine(worksheetId)),
+					worksheet_id: worksheetId,
+					title,
+					position: index + 1
+				})
 				.select('id')
 				.single();
 			if (sectionError) throw new Error(`section : ${sectionError.message}`);
@@ -78,6 +84,7 @@ describe('numéro d’exercice → identifiant de jonction', () => {
 				const { data: link, error: linkError } = await service
 					.from('worksheet_exercises')
 					.insert({
+						...(await newTestLine(worksheetId)),
 						worksheet_id: worksheetId,
 						exercise_id: exercise.id,
 						exercise_version_id: await latestTestVersionId(exercise.id),

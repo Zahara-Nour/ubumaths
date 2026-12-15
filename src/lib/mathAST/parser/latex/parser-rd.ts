@@ -692,17 +692,7 @@ class RDParser {
 				const sub = this.parseSubscriptOperand();
 				left = this.applyColor(MathAST.subscript(left, sub));
 			} else if (this.check('EXCLAMATION')) {
-				// Factorielle postfixe : `2^3!` = (2³)!, `n!^2` = (n!)² ; `3!!` refusé
-				this.advance();
-				if (this.check('EXCLAMATION')) {
-					this.error(
-						DOUBLE_FACTORIAL_ERROR,
-						this.currentToken.position,
-						this.currentToken.length,
-						'UNEXPECTED_TOKEN'
-					);
-				}
-				left = this.applyColor(factorialOf(left));
+				left = this.parseFactorial(left);
 			} else {
 				break;
 			}
@@ -1385,12 +1375,40 @@ class RDParser {
 	 * L'argument d'une fonction écrite sans parenthèses, avec la puissance qui le suit :
 	 * `\ln 5^2` est ln(5²), `\sin x^2` est sin(x²), comme dans les manuels (V39, décision
 	 * de David du 2026-11-03). `\ln(5)^2` garde sa lecture, (ln 5)².
+	 * L'indice et la factorielle suivent la même règle : `\ln u_n` est ln(uₙ), `\ln x!`
+	 * est ln(x!) (L138, L139) ; l'argument se lit comme il se lirait seul (`x^2_1`, `x!^2`).
 	 */
 	private withFollowingPower(arg: MathNode): MathNode {
-		if (!this.check('CARET')) return arg;
-		this.advance();
-		const exponent = this.parsePowerOperand();
-		return this.applyColor(MathAST.superscript(arg, exponent));
+		let node = arg;
+		while (true) {
+			if (this.check('CARET')) {
+				this.advance();
+				const exponent = this.parsePowerOperand();
+				node = this.applyColor(MathAST.superscript(node, exponent));
+			} else if (this.check('UNDERSCORE')) {
+				this.advance();
+				const sub = this.parseSubscriptOperand();
+				node = this.applyColor(MathAST.subscript(node, sub));
+			} else if (this.check('EXCLAMATION')) {
+				node = this.parseFactorial(node);
+			} else {
+				return node;
+			}
+		}
+	}
+
+	/** Factorielle postfixe : `2^3!` = (2³)!, `n!^2` = (n!)² ; `3!!` refusé */
+	private parseFactorial(left: MathNode): MathNode {
+		this.advance(); // consume !
+		if (this.check('EXCLAMATION')) {
+			this.error(
+				DOUBLE_FACTORIAL_ERROR,
+				this.currentToken.position,
+				this.currentToken.length,
+				'UNEXPECTED_TOKEN'
+			);
+		}
+		return this.applyColor(factorialOf(left));
 	}
 
 	/**

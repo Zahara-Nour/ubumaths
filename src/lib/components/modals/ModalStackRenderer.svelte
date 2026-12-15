@@ -7,6 +7,9 @@
 	- Fond assombri : un clic dessus ferme (sauf canDismiss === false), Échap aussi.
 	- Clavier (écart V73) : à l'ouverture, il entre dans la fenêtre ; Tab et Maj+Tab y
 	  tournent ; à la fermeture, il revient sur l'élément qui l'avait ouverte.
+	- Fenêtre empilée (écart V140) : la fenêtre d'en dessous est démontée puis recréée ; au
+	  retour, le clavier revient sur l'élément de même rang que celui qui avait ouvert la
+	  fenêtre du dessus (la carte touchée), sinon sur le premier.
 	- Lecteur d'écran : le reste de la page est `inert` tant que la fenêtre est ouverte,
 	  sauf les zones d'annonce (`aria-live`, les toasts), qu'une fenêtre émet souvent.
 	- Rôle `dialog` sur le conteneur seulement si la fenêtre n'en porte pas déjà un.
@@ -65,6 +68,27 @@
 		}
 	});
 
+	// Fenêtre empilée (écart V140) : rang, parmi les éléments focusables de la fenêtre du
+	// dessous, de celui qui avait le clavier quand une fenêtre a été posée dessus. Clé : id de
+	// la fenêtre du dessous. Relu (et oublié) quand elle revient au sommet.
+	// Map simple, non réactive : lue seulement par les effets, jamais par le rendu.
+	const focusRankById = new Map<string, number>();
+	let shownId: string | null = null;
+	let shownDepth = 0;
+
+	// Avant la mise à jour du DOM : la fenêtre encore affichée est celle d'avant le changement.
+	$effect.pre(() => {
+		const id = modalStack.current?.id ?? null;
+		const depth = modalStack.depth;
+		if (shownId && dialog && depth > shownDepth) {
+			const rank = focusableIn(dialog).findIndex((element) => element === document.activeElement);
+			if (rank >= 0) focusRankById.set(shownId, rank);
+		}
+		if (depth === 0) focusRankById.clear();
+		shownId = id;
+		shownDepth = depth;
+	});
+
 	// Side effect : à l'ouverture, rendre le reste de la page inerte ; à la fermeture, défaire
 	// et rendre le clavier à l'élément d'ouverture.
 	$effect(() => {
@@ -85,7 +109,10 @@
 		const target = dialog;
 		void tick().then(() => {
 			containerIsDialog = target.querySelector('[role="dialog"]') === null;
-			focusFirst(target);
+			const rank = focusRankById.get(id);
+			focusRankById.delete(id);
+			if (rank === undefined) focusFirst(target);
+			else focusRank(target, rank);
 		});
 	});
 
@@ -118,6 +145,13 @@
 		if (container.contains(document.activeElement)) return;
 		const [first] = focusableIn(container);
 		(first ?? container).focus();
+	}
+
+	/** Clavier sur l'élément de ce rang (retour d'une fenêtre empilée), sinon sur le premier. */
+	function focusRank(container: HTMLElement, rank: number): void {
+		const element = focusableIn(container)[rank];
+		if (element) element.focus();
+		else focusFirst(container);
 	}
 
 	function dismiss(): void {

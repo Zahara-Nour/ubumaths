@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { parseEspaceContent } from '#lib/ubumark/parser/espace-parser.ts';
 import type { SolideSpec } from '#lib/ubumark/types/espace.ts';
 import { buildSolideScene, labelBox } from '#lib/ubumark/utils/espace-solides.ts';
+import { VUE_DE_DEPART } from '#lib/ubumark/utils/espace-vue.ts';
 
 type Pt = { x: number; y: number };
 
@@ -72,4 +73,34 @@ describe('noms des sommets hors des traits', () => {
 		const scene = sceneOf('forme: pave 5 3 2', 'sommets: A B C D E F G H');
 		expect(namesOnStrokes(scene, 'A B C D E F G H')).toEqual([]);
 	});
+
+	// E93 : depuis V110, la distance à l'axe est posée en haut à gauche du centre de la
+	// base ; sur l'exemple de la page d'aide (rayon 2), elle touchait un trait
+	it.each([
+		['cylindre 2 5', 1],
+		['cylindre 4 5', 1],
+		['cylindre 3 4', 2]
+	])('E93 — %s coupé à %s cm de l’axe : la distance ne touche aucun trait', (forme, d) => {
+		const scene = sceneOf(`forme: ${forme}`, `section: parallele ${d}`, 'cotes: cm');
+		expectCoteClear(scene, d);
+	});
+
+	// Même cas, figure que l'on peut tourner, à la vue de départ (cotes du repos)
+	it('E93 — cylindre 2 5 à tourner, vue de départ : la distance ne touche aucun trait', () => {
+		const node = parseEspaceContent(
+			['forme: cylindre 2 5', 'section: parallele 1', 'cotes: cm', 'tourner: oui'].join('\n'),
+			'solide'
+		);
+		expect(node.errors).toEqual([]);
+		expectCoteClear(buildSolideScene(node.spec as SolideSpec, VUE_DE_DEPART), 1);
+	});
+
+	function expectCoteClear(scene: ReturnType<typeof buildSolideScene>, d: number): void {
+		const cotes = scene.labels.filter((l) => l.text === `${d} cm`);
+		expect(cotes).toHaveLength(1);
+		const segments = scene.lines.flatMap((l) =>
+			l.points.slice(1).map((p, i): [Pt, Pt] => [l.points[i], p])
+		);
+		expect(segments.filter(([a, b]) => hits(a, b, labelBox(cotes[0])))).toEqual([]);
+	}
 });

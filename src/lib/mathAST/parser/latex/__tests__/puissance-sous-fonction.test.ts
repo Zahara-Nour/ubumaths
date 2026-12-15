@@ -96,3 +96,70 @@ describe('V39, entrée de prod parseLatex', () => {
 		expect(toLatex(parseLatex('\\ln 5^2', { parser }))).toBe('\\ln\\left( 5^2 \\right)');
 	});
 });
+
+/**
+ * Même règle pour l'indice et la factorielle (écarts L138, L139) : `\ln x!` est ln(x!),
+ * `\ln u_n` est ln(uₙ), comme `\ln x^2` est ln(x²). Lecture comparée à l'écriture avec
+ * parenthèses autour de l'argument, lue par le même parseur.
+ */
+const SUFFIX_UNDER_THE_FUNCTION: [source: string, explicit: string][] = [
+	['\\ln x!', '\\ln(x!)'],
+	['\\ln 3!', '\\ln(3!)'],
+	['\\ln x^2!', '\\ln(x^2!)'],
+	['\\ln u_n', '\\ln(u_n)'],
+	['\\ln u_{n+1}', '\\ln(u_{n+1})'],
+	['\\ln u_n^2', '\\ln(u_n^2)'],
+	['\\ln x^2_1', '\\ln(x^2_1)'],
+	['3\\ln u_n+1', '3\\ln(u_n)+1'],
+	['\\sin x!', '\\sin(x!)'],
+	['\\sin x_1', '\\sin(x_1)']
+];
+
+/** Parenthèses ou racine écrites : la lecture d'avant, inchangée. */
+const SUFFIX_UNCHANGED: [source: string, read: string][] = [
+	['\\ln(x)!', '\\ln\\left( x \\right)!'],
+	['(\\ln x)!', '\\ln\\left( x \\right)!'],
+	['\\ln(u)_n', '\\ln\\left( u \\right)_n'],
+	['\\sqrt{x}!', '\\sqrt{x}!']
+];
+
+describe.each(PARSERS)(
+	'L138-L139, parseur %s : indice et factorielle sous la fonction',
+	(_name, parse) => {
+		it.each(SUFFIX_UNDER_THE_FUNCTION)('%s se lit %s', (source, explicit) => {
+			expect(toLatex(parse(source))).toBe(toLatex(parse(explicit)));
+		});
+
+		it.each(SUFFIX_UNCHANGED)('%s reste %s', (source, read) => {
+			expect(toLatex(parse(source))).toBe(read);
+		});
+
+		it('\\ln x! a le ln en tête et la factorielle dessous', () => {
+			const node = parse('\\ln x!');
+
+			expect(node.type).toBe('function');
+			if (node.type !== 'function') return;
+			expect(node.name).toBe('ln');
+			const arg = node.args[0];
+			expect(arg?.type === 'function' && arg.name).toBe('factorial');
+		});
+
+		it('\\ln u_n a le ln en tête et l’indice dessous', () => {
+			const node = parse('\\ln u_n');
+
+			expect(node.type).toBe('function');
+			if (node.type !== 'function') return;
+			expect(node.args[0]?.type).toBe('subscript');
+		});
+
+		it.each(['(\\ln x)!', '\\ln(x)!'])('%s garde la factorielle en tête', (source) => {
+			const node = parse(source);
+
+			expect(node.type === 'function' && node.name).toBe('factorial');
+		});
+
+		it('double factorielle sous la fonction refusée', () => {
+			expect(() => parse('\\ln x!!')).toThrow();
+		});
+	}
+);

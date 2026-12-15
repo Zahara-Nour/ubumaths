@@ -19,6 +19,10 @@
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { latestReadyWorksheetVersionId } from './worksheets/worksheet-version.ts';
+import { mainWorksheetTrackId } from './worksheets/worksheet-track.ts';
+import { openChapterBlocklyRow, HIDDEN_ON_PUBLISH_ERROR } from './chapter-blockly.ts';
+import { openExerciseToClass } from './journal-homework-exercises.ts';
 import type { Database } from '#lib/types/database.ts';
 import { chapterIdOf, type ChapterContentType } from '#lib/types/chapters.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -33,7 +37,7 @@ const logger = createServerLogger('server/chapters-publication');
  * table de correspondance, et un type inconnu ne produit aucune requête.
  */
 // `as const satisfies` et non `Record<…, string>` : le `satisfies` exige que les
-// cinq types soient couverts (un sixième ajouté au type casse ici), et le
+// six types soient couverts (un septième ajouté au type casse ici), et le
 // `as const` conserve les noms de tables comme types littéraux — sans quoi le
 // client Supabase typé n'accepterait plus `from()`.
 const TABLES = {
@@ -41,7 +45,8 @@ const TABLES = {
 	exercise: 'chapter_exercises',
 	checklist: 'chapter_checklist_items',
 	worksheet: 'chapter_worksheets',
-	series: 'chapter_series'
+	series: 'chapter_series',
+	blockly: 'chapter_blockly_exercises'
 } as const satisfies Record<ChapterContentType, string>;
 
 /** Les types acceptés, pour construire le schéma Zod de l'appelant. */
@@ -57,7 +62,7 @@ export interface SetContentPublicationInput {
 	itemId: string;
 	/** `true` met à disposition, `false` retire. */
 	published: boolean;
-	/** Auteur de l'affectation créée en distribuant une fiche. */
+	/** Auteur de l'affectation créée en distribuant une fiche ou en ouvrant un exercice (Blocs ou non). */
 	teacherId: string;
 }
 
@@ -65,6 +70,62 @@ export interface PublicationResult {
 	itemId: string;
 	chapterId: string;
 	publishedAt: string | null;
+}
+
+/**
+ * Un refus d'ouvrir l'exercice d'une ligne qu'on publie : son message se montre au prof
+ * (jamais le message brut de Postgres).
+ */
+export class ChapterExerciseOpenError extends Error {
+	constructor(message: string) {
+		super(message);
+		this.name = 'ChapterExerciseOpenError';
+	}
+}
+
+/** L'ouverture à la classe a échoué : rien n'est publié (même message que les Blocs). */
+const EXERCISE_OPEN_ON_PUBLISH_ERROR = 'L’exercice n’a pas pu être ouvert à la classe.';
+
+/**
+ * Ouvre à la classe du chapitre l'exercice d'une ligne qu'on publie (mon-travail PR 8, Q37).
+ *
+ * Ligne masquée → refus AVANT d'ouvrir (la publication échouerait après, exercice ouvert sans
+ * être publié). Exercice public d'un autre : rien à ouvrir. Exercice privé d'un autre ou
+ * illisible : refus.
+ */
+async function openChapterExerciseRow(
+	supabase: SupabaseClient<Database>,
+	teacherId: string,
+	rowId: string
+): Promise<{ error: Error | null }> {
+	const { data: ligne, error } = await supabase
+		.from('chapter_exercises')
+		.select('exercise_id, hidden, chapter:class_chapters!inner(class_id)')
+		.eq('id', rowId)
+		.maybeSingle();
+	if (error) {
+		logger.error('[openChapterExerciseRow] Ligne illisible :', error);
+		return { error: new ChapterExerciseOpenError(EXERCISE_OPEN_ON_PUBLISH_ERROR) };
+	}
+	if (!ligne) return { error: new Error('Contenu introuvable') };
+	if (ligne.hidden) return { error: new ChapterExerciseOpenError(HIDDEN_ON_PUBLISH_ERROR) };
+
+	const chapitre = Array.isArray(ligne.chapter) ? ligne.chapter[0] : ligne.chapter;
+	if (!chapitre) return { error: new Error('Contenu introuvable') };
+
+	const result = await openExerciseToClass(
+		supabase,
+		teacherId,
+		chapitre.class_id,
+		ligne.exercise_id
+	);
+	if (result.ok) return { error: null };
+	// Exercice privé d'un autre, classe inactive : le motif ; une panne : un mot (revue PR 8)
+	return {
+		error: new ChapterExerciseOpenError(
+			result.status === 404 ? result.error : EXERCISE_OPEN_ON_PUBLISH_ERROR
+		)
+	};
 }
 
 /**
@@ -101,6 +162,27 @@ export async function setContentPublication(
 		const distribution = await ensureWorksheetDistributed(input.itemId, input.teacherId, supabase);
 		if (distribution.error) {
 			return { data: null, error: distribution.error };
+		}
+	}
+
+	// Publier un exercice Blocs, c'est l'OUVRIR à la classe (ADR 0053 ; mon-travail
+	// PR 5) : affectation à la classe sans date ni nombre d'essais, rien dans « Mon
+	// travail ». Avant `published_at`, pour la même raison que la fiche. Dépublier
+	// ne ferme rien (Q24).
+	if (input.contentType === 'blockly' && input.published) {
+		const ouverture = await openChapterBlocklyRow(supabase, input.teacherId, input.itemId);
+		if (ouverture.error) {
+			return { data: null, error: ouverture.error };
+		}
+	}
+
+	// Publier un exercice, c'est l'OUVRIR à la classe (ADR 0053 ; mon-travail PR 8, Q37) :
+	// affectation à la classe sans date, rien dans « Mon travail ». Avant `published_at`, pour
+	// la même raison que la fiche. Dépublier ne ferme rien.
+	if (input.contentType === 'exercise' && input.published) {
+		const ouverture = await openChapterExerciseRow(supabase, input.teacherId, input.itemId);
+		if (ouverture.error) {
+			return { data: null, error: ouverture.error };
 		}
 	}
 
@@ -233,18 +315,45 @@ async function ensureWorksheetDistributed(
 		return { error: new Error('Chapitre sans classe') };
 	}
 
+	const { error } = await distributeWorksheetToClass(
+		lien.worksheet_id,
+		classId,
+		teacherId,
+		supabase
+	);
+	return { error };
+}
+
+/**
+ * Distribue une fiche à une classe, si elle ne l'est pas déjà : ce que fait la
+ * publication dans un chapitre (ADR 0005), et « L'ouvrir à la classe » depuis le
+ * cahier de texte (ADR 0053), sans chapitre. Dernière version prête,
+ * déclinaison principale, sans groupe.
+ *
+ * Idempotent : une classe qui a déjà une affectation active (et ouverte) n'en
+ * reçoit pas une seconde.
+ *
+ * `distributed` : la distribution vient d'être créée ; faux si la fiche l'était
+ * déjà.
+ */
+export async function distributeWorksheetToClass(
+	worksheetId: string,
+	classId: string,
+	teacherId: string,
+	supabase: SupabaseClient<Database>
+): Promise<{ distributed: boolean; error: Error | null }> {
 	const { data: dejaDistribuees, error: lectureError } = await listDistributedWorksheetIds(
-		[lien.worksheet_id],
+		[worksheetId],
 		classId,
 		supabase
 	);
 
 	if (lectureError) {
-		return { error: lectureError };
+		return { distributed: false, error: lectureError };
 	}
 
-	if (dejaDistribuees!.has(lien.worksheet_id)) {
-		return { error: null };
+	if (dejaDistribuees!.has(worksheetId)) {
+		return { distributed: false, error: null };
 	}
 
 	// Créée en BROUILLON d'abord, activée en dernier.
@@ -258,10 +367,25 @@ async function ensureWorksheetDistributed(
 	//
 	// Et tant qu'elle est en brouillon, elle n'atteint personne :
 	// `student_has_worksheet_access` exige `status = 'active'`.
+	// La version distribuée : la dernière prête au moment de publier (ADR 0050, Q7)
+	const versionId = await latestReadyWorksheetVersionId(supabase, worksheetId);
+	if (!versionId) {
+		logger.error('[ensureWorksheetDistributed] Aucune version prête :', worksheetId);
+		return { distributed: false, error: new Error('Distribution impossible') };
+	}
+	// La déclinaison distribuée : la principale (ADR 0050)
+	const trackId = await mainWorksheetTrackId(supabase, worksheetId);
+	if (!trackId) {
+		logger.error('[ensureWorksheetDistributed] Déclinaison principale illisible :', worksheetId);
+		return { distributed: false, error: new Error('Distribution impossible') };
+	}
+
 	const { data: affectation, error: affectationError } = await supabase
 		.from('worksheet_assignments')
 		.insert({
-			worksheet_id: lien.worksheet_id,
+			worksheet_id: worksheetId,
+			worksheet_version_id: versionId,
+			worksheet_track_id: trackId,
 			status: 'draft',
 			created_by: teacherId
 		})
@@ -270,7 +394,7 @@ async function ensureWorksheetDistributed(
 
 	if (affectationError || !affectation) {
 		logger.error('[ensureWorksheetDistributed] Affectation impossible :', affectationError);
-		return { error: new Error('Distribution impossible') };
+		return { distributed: false, error: new Error('Distribution impossible') };
 	}
 
 	const { error: lienClasseError } = await supabase
@@ -290,7 +414,7 @@ async function ensureWorksheetDistributed(
 		if (menageError) {
 			logger.error('[ensureWorksheetDistributed] Ménage impossible :', menageError);
 		}
-		return { error: new Error('Distribution impossible') };
+		return { distributed: false, error: new Error('Distribution impossible') };
 	}
 
 	// Activation en dernier : à cet instant seulement, et pas avant, la fiche
@@ -301,12 +425,22 @@ async function ensureWorksheetDistributed(
 		.eq('id', affectation.id);
 
 	if (activationError) {
-		logger.error('[ensureWorksheetDistributed] Activation impossible :', activationError);
-		// Le brouillon reste, invisible aux élèves, et supprimable.
-		return { error: new Error('Distribution impossible') };
+		logger.error('[ensureWorksheetDistributed] Activation impossible :', activationError.message);
+		// Le brouillon est supprimé (son lien à la classe part avec lui) : un échec ne laisse
+		// rien derrière lui (« Ajouter au cahier de texte », tout ou rien). `.select()` : un
+		// refus RLS rendrait zéro ligne sans erreur.
+		const { data: menage, error: menageError } = await supabase
+			.from('worksheet_assignments')
+			.delete()
+			.eq('id', affectation.id)
+			.select('id');
+		if (menageError || (menage ?? []).length !== 1) {
+			logger.error('[ensureWorksheetDistributed] Brouillon non supprimé :', affectation.id);
+		}
+		return { distributed: false, error: new Error('Distribution impossible') };
 	}
 
-	return { error: null };
+	return { distributed: true, error: null };
 }
 
 /**

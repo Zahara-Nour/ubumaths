@@ -1,0 +1,47 @@
+{
+	"id": "7bba4905-26f5-47be-b7a7-f75266e75aaf",
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TSPE-503"
+	},
+	"title": "Cours : épreuve, loi et schéma de Bernoulli",
+	"description": "Carte de cours : épreuve de Bernoulli, loi de Bernoulli de paramètre p, schéma de Bernoulli (n épreuves identiques et indépendantes), exemple du dé",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une épreuve de Bernoulli, la loi de Bernoulli de paramètre p, un schéma de Bernoulli de paramètres n et p ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **épreuve de Bernoulli** a deux issues : le succès, de probabilité $p$, et l'échec, de probabilité $1-p$.",
+					"La variable qui vaut $1$ en cas de succès et $0$ sinon suit la **loi de Bernoulli de paramètre $p$** : $P(X=1)=p$, $P(X=0)=1-p$.",
+					"Un **schéma de Bernoulli** de paramètres $n$ et $p$ est la répétition de $n$ épreuves de Bernoulli **identiques et indépendantes**, de même paramètre $p$.",
+					"Exemple : lancer $10$ fois un dé et noter à chaque fois « $6$ » ou « pas $6$ » est un schéma de Bernoulli de paramètres $10$ et $\\dfrac{1}{6}$."
+				]
+			},
+			"hint": "Deux issues seulement : succès ou échec."
+		},
+		{
+			"statement": "On lance $10$ fois un dé équilibré et on regarde à chaque lancer si l'on obtient $6$. Pourquoi est-ce un schéma de Bernoulli ? De quels paramètres ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **épreuve de Bernoulli** a deux issues : le succès, de probabilité $p$, et l'échec, de probabilité $1-p$.",
+					"La variable qui vaut $1$ en cas de succès et $0$ sinon suit la **loi de Bernoulli de paramètre $p$** : $P(X=1)=p$, $P(X=0)=1-p$.",
+					"Un **schéma de Bernoulli** de paramètres $n$ et $p$ est la répétition de $n$ épreuves de Bernoulli **identiques et indépendantes**, de même paramètre $p$.",
+					"Exemple : lancer $10$ fois un dé et noter à chaque fois « $6$ » ou « pas $6$ » est un schéma de Bernoulli de paramètres $10$ et $\\dfrac{1}{6}$."
+				]
+			},
+			"hint": "Une épreuve à deux issues, répétée à l'identique."
+		}
+	],
+	"testSpecs": []
+}

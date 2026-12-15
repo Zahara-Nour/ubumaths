@@ -1,0 +1,193 @@
+{
+	"id": "e7e9472d-38db-4586-8213-1a6779c57412",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > croissances comparées",
+		"point": "TSPE-580"
+	},
+	"title": "Cours : choisir une limite par croissances comparées",
+	"description": "Croissances comparées : limites de x^n/eˣ en +∞, de x eˣ en −∞, de eˣ/x en +∞",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est la limite de $\\dfrac{x^{ {{n}} }}{\\mathrm{e}^x}$ en $+\\infty$ ?\n\n```choix\n- $0$\n- $+\\infty$\n- $1$\n- C'est une forme indéterminée : pas de limite.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Forme « $\\dfrac{\\infty}{\\infty}$ », levée par croissances comparées : $\\dfrac{\\mathrm{e}^x}{x^{ {{n}} }}\\to+\\infty$.",
+					"Donc son inverse $\\dfrac{x^{ {{n}} }}{\\mathrm{e}^x}$ tend vers $\\textcolor{{{color:primary.0}}}{0}$."
+				]
+			},
+			"hint": "Quand une exponentielle et une puissance s'affrontent, c'est l'exponentielle qui l'emporte."
+		},
+		{
+			"statement": "Quelle est la limite de $x\\mathrm{e}^x$ en $-\\infty$ ?\n\n```choix\n- $0$\n- $-\\infty$\n- $+\\infty$\n- C'est une forme indéterminée : pas de limite.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x\\to-\\infty$ et $\\mathrm{e}^x\\to0$ : forme « $\\infty\\times0$ ».",
+					"Par croissances comparées, $\\displaystyle\\lim_{x\\to-\\infty}x\\mathrm{e}^x=\\textcolor{{{color:primary.0}}}{0}$."
+				]
+			},
+			"hint": "Quand une exponentielle et une puissance s'affrontent, c'est l'exponentielle qui l'emporte."
+		},
+		{
+			"statement": "Quelle est la limite de $\\dfrac{\\mathrm{e}^x}{x}$ en $+\\infty$ ?\n\n```choix\n- $+\\infty$\n- $0$\n- $1$\n- C'est une forme indéterminée : pas de limite.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Forme « $\\dfrac{\\infty}{\\infty}$ ».",
+					"Par croissances comparées, l'exponentielle l'emporte : $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\mathrm{e}^x}{x}=\\textcolor{{{color:primary.0}}}{+\\infty}$."
+				]
+			},
+			"hint": "Quand une exponentielle et une puissance s'affrontent, c'est l'exponentielle qui l'emporte."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "0",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : forme indéterminée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −∞",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : forme indéterminée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "+∞",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : forme indéterminée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

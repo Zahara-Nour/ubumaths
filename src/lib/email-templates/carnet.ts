@@ -314,44 +314,151 @@ ${items}
 	);
 }
 
+/** Prénoms d'un courriel à plusieurs enfants : « Léa et Tom », « Léa, Tom et Zoé » (D38). */
+export function carnetFirstnames(firstnames: string[]): string {
+	if (firstnames.length <= 1) return firstnames[0] ?? '';
+	return `${firstnames.slice(0, -1).join(', ')} et ${firstnames[firstnames.length - 1]}`;
+}
+
+/** Une partie d'un courriel : un enfant, ses phrases, le jeton de SA ligne du journal. */
+interface NoticeSection {
+	firstname: string;
+	phrases: string[];
+	token: string;
+}
+
+/** Courriel à plusieurs enfants pour une même adresse (D38) : une partie par enfant. */
+function multiNoticeText(intro: string, sections: NoticeSection[]): string {
+	const parts = sections
+		.map(
+			(s) => `${s.firstname}
+${s.phrases.map((p) => `- ${p}`).join('\n')}
+
+Le carnet de liaison de ${s.firstname} :
+${getCarnetLink(s.token)}
+
+Ne plus recevoir ces courriels pour ${s.firstname} (le carnet reste ouvert) :
+${getCarnetStopLink(s.token)}`
+		)
+		.join('\n\n');
+	return `Bonjour,
+
+${intro}
+
+${parts}
+
+Ces liens sont personnels : ne les transférez pas.
+
+Cordialement,
+L'équipe Chiphre`;
+}
+
+function multiNoticeHtml(intro: string, sections: NoticeSection[]): string {
+	const names = escapeHtml(carnetFirstnames(sections.map((s) => s.firstname)));
+	const parts = sections
+		.map((s) => {
+			const name = escapeHtml(s.firstname);
+			const items = s.phrases.map((p) => `      <li>${escapeHtml(p)}</li>`).join('\n');
+			return `  <div style="background-color: #f8fafc; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+    <h2 style="color: #1e40af; margin-top: 0;">${name}</h2>
+    <ul>
+${items}
+    </ul>
+    <div style="text-align: center; margin: 20px 0;">
+      <a href="${escapeHtml(getCarnetLink(s.token))}" style="${BUTTON_STYLE}">Ouvrir le carnet de ${name}</a>
+    </div>
+    <p style="color: #94a3b8; font-size: 0.85em;">
+      <a href="${escapeHtml(getCarnetStopLink(s.token))}">Ne plus recevoir ces courriels pour ${name}</a> (le carnet reste ouvert).
+    </p>
+  </div>`;
+		})
+		.join('\n\n');
+
+	return htmlPage(
+		'Carnet de liaison',
+		`  <h1 style="color: #1e40af;">Carnet de liaison de ${names}</h1>
+  <p>Bonjour,</p>
+  <p>${escapeHtml(intro)}</p>
+
+${parts}
+
+  <p style="color: #64748b; font-size: 0.9em; text-align: center;">
+    Ces liens sont <strong>personnels</strong> : ne les transférez pas.
+  </p>
+`
+	);
+}
+
+/** Un enfant : le courriel d'avant D38, inchangé ; plusieurs : une partie chacun. */
+function renderText(intro: string, sections: NoticeSection[]): string {
+	if (sections.length === 1) {
+		const [s] = sections;
+		return noticeText(s.firstname, intro, s.phrases, s.token);
+	}
+	return multiNoticeText(intro, sections);
+}
+
+function renderHtml(intro: string, sections: NoticeSection[]): string {
+	if (sections.length === 1) {
+		const [s] = sections;
+		return noticeHtml(s.firstname, intro, s.phrases, s.token);
+	}
+	return multiNoticeHtml(intro, sections);
+}
+
+function subjectNames(children: { studentFirstname: string }[]): string {
+	return subjectName(carnetFirstnames(children.map((c) => c.studentFirstname)));
+}
+
+// Courriels d'exception et trimestriels : `children` = les enfants d'une même
+// adresse dont le courriel part ce jour-là (D38), au moins un.
+
 const EXCEPTION_INTRO = 'Un point mérite votre attention cette semaine :';
+const EXCEPTION_INTRO_MULTI = 'Des points méritent votre attention cette semaine :';
 
-export function getCarnetExceptionSubject(data: CarnetExceptionEmailData): string {
-	return `Carnet de liaison de ${subjectName(data.studentFirstname)} : un point d'attention`;
+function exceptionSections(children: CarnetExceptionEmailData[]): NoticeSection[] {
+	return children.map((c) => ({
+		firstname: c.studentFirstname,
+		phrases: c.reasons.map((r) => carnetExceptionPhrase(r, c)),
+		token: c.token
+	}));
 }
 
-export function getCarnetExceptionEmailText(data: CarnetExceptionEmailData): string {
-	const phrases = data.reasons.map((r) => carnetExceptionPhrase(r, data));
-	return noticeText(data.studentFirstname, EXCEPTION_INTRO, phrases, data.token);
+export function getCarnetExceptionSubject(children: CarnetExceptionEmailData[]): string {
+	const attention = children.length > 1 ? "des points d'attention" : "un point d'attention";
+	return `Carnet de liaison de ${subjectNames(children)} : ${attention}`;
 }
 
-export function getCarnetExceptionEmailHtml(data: CarnetExceptionEmailData): string {
-	const phrases = data.reasons.map((r) => carnetExceptionPhrase(r, data));
-	return noticeHtml(data.studentFirstname, EXCEPTION_INTRO, phrases, data.token);
+export function getCarnetExceptionEmailText(children: CarnetExceptionEmailData[]): string {
+	const intro = children.length > 1 ? EXCEPTION_INTRO_MULTI : EXCEPTION_INTRO;
+	return renderText(intro, exceptionSections(children));
+}
+
+export function getCarnetExceptionEmailHtml(children: CarnetExceptionEmailData[]): string {
+	const intro = children.length > 1 ? EXCEPTION_INTRO_MULTI : EXCEPTION_INTRO;
+	return renderHtml(intro, exceptionSections(children));
 }
 
 // --- Message trimestriel (E4, Q34) --------------------------------------------
 
 const QUARTERLY_INTRO = 'Le trimestre vient de se terminer :';
 
-export function getCarnetQuarterlySubject(data: CarnetQuarterlyEmailData): string {
-	return `Carnet de liaison de ${subjectName(data.studentFirstname)} : le trimestre`;
+function quarterlySections(children: CarnetQuarterlyEmailData[]): NoticeSection[] {
+	return children.map((c) => ({
+		firstname: c.studentFirstname,
+		phrases: carnetQuarterlyPhrases(c),
+		token: c.token
+	}));
 }
 
-export function getCarnetQuarterlyEmailText(data: CarnetQuarterlyEmailData): string {
-	return noticeText(
-		data.studentFirstname,
-		QUARTERLY_INTRO,
-		carnetQuarterlyPhrases(data),
-		data.token
-	);
+export function getCarnetQuarterlySubject(children: CarnetQuarterlyEmailData[]): string {
+	return `Carnet de liaison de ${subjectNames(children)} : le trimestre`;
 }
 
-export function getCarnetQuarterlyEmailHtml(data: CarnetQuarterlyEmailData): string {
-	return noticeHtml(
-		data.studentFirstname,
-		QUARTERLY_INTRO,
-		carnetQuarterlyPhrases(data),
-		data.token
-	);
+export function getCarnetQuarterlyEmailText(children: CarnetQuarterlyEmailData[]): string {
+	return renderText(QUARTERLY_INTRO, quarterlySections(children));
+}
+
+export function getCarnetQuarterlyEmailHtml(children: CarnetQuarterlyEmailData[]): string {
+	return renderHtml(QUARTERLY_INTRO, quarterlySections(children));
 }

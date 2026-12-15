@@ -25,8 +25,11 @@
 		curvatureAt,
 		integralRefusal,
 		integralUnder,
-		tangentAt
+		tangentQuestion
 	} from '#lib/grapheur/analysis.ts';
+	import type { IntegralResult, TangentResult } from '#lib/grapheur/analysis.ts';
+	import { withDecimalCommas } from '#lib/atelier/mathfield.ts';
+	import FormulaText from '#lib/components/atelier/FormulaText.svelte';
 	import { fromSliderIndex, SLIDER_STEPS, toSliderIndex } from '#lib/grapheur/slider.ts';
 	import ColorPicker from '#lib/components/grapheur/ColorPicker.svelte';
 	import LineWidthPicker from '#lib/components/grapheur/LineWidthPicker.svelte';
@@ -99,11 +102,18 @@
 			? null
 			: areaRefusal(object, display.integral.from, display.integral.to)
 	);
-	const tangent = $derived(
+	// La tangente demandée au registre (PR C10b-3) : la même réponse que
+	// `.tangente` tapée — droite, tangente verticale (dite, pas tracée) ou refus
+	const tangentAnswer = $derived(
 		curve && display.tangentAt !== null && tangentRefused === null
-			? tangentAt(curve, display.tangentAt)
+			? tangentQuestion(curve, display.tangentAt)
 			: undefined
 	);
+	const tangent = $derived(tangentAnswer?.kind === 'line' ? tangentAnswer.tangent : undefined);
+	const verticalTangent = $derived(
+		tangentAnswer?.kind === 'vertical' ? tangentAnswer.equationLatex : null
+	);
+	const tangentFailure = $derived(tangentAnswer?.kind === 'refused' ? tangentAnswer.message : null);
 	const curvature = $derived(
 		curve && display.tangentAt !== null && display.showOsculating && tangentRefused === null
 			? curvatureAt(curve, display.tangentAt)
@@ -125,6 +135,46 @@
 			? arcLengthBetween(curve, display.integral.from, display.integral.to)
 			: undefined
 	);
+
+	/** Un nombre écrit seul, sans rien à calculer (`-2`, `0.5`) : l'exacte n'ajoute rien. */
+	const PLAIN_NUMBER = /^-?\d+(?:\.\d+)?$/;
+
+	/**
+	 * La pente lue : l'exacte du registre puis l'approchée quand elles diffèrent
+	 * (« f′(x₀) = −sin(6/5) ≈ −0,932 »), « ≈ » seul quand elle est mesurée.
+	 */
+	function slopeText(result: TangentResult): string {
+		if (result.approached || result.slopeLatex === undefined) {
+			return `f′(x₀) ≈ ${formatNumber(result.slope)}`;
+		}
+		if (PLAIN_NUMBER.test(result.slopeLatex)) return `f′(x₀) = ${formatNumber(result.slope)}`;
+		return `f′(x₀) = $${withDecimalCommas(result.slopeLatex)}$ ≈ ${formatNumber(result.slope)}`;
+	}
+
+	/**
+	 * Au-delà, l'équation exacte ne tient plus dans le panneau (cos x en 1,2 :
+	 * `y = -sin(6/5) x + cos(6/5) + 6 sin(6/5)/5`) : on montre l'approchée.
+	 */
+	const MAX_EQUATION_LATEX = 60;
+
+	/** L'équation de la tangente : celle du registre, ou l'approchée quand elle est trop longue. */
+	function equationText(result: TangentResult): string {
+		if (result.equationLatex.length <= MAX_EQUATION_LATEX) {
+			return `$${withDecimalCommas(result.equationLatex)}$`;
+		}
+		const intercept = result.y - result.slope * result.x;
+		const sign = intercept < 0 ? '-' : '+';
+		// La virgule entre accolades : en LaTeX, `0,932` laisserait une espace après elle
+		const written = (n: number) => formatNumber(n).replace(',', '{,}');
+		return `$y \\approx ${written(result.slope)} x ${sign} ${written(Math.abs(intercept))}$`;
+	}
+
+	/** L'aire lue : l'exacte puis l'approchée (« aire = e − 2 ≈ 0,7183 »), « ≈ » seul sans primitive. */
+	function areaText(result: IntegralResult): string {
+		if (result.exactLatex === undefined) return `aire ≈ ${formatNumber(result.value)}`;
+		if (PLAIN_NUMBER.test(result.exactLatex)) return `aire = ${formatNumber(result.value)}`;
+		return `aire = $${withDecimalCommas(result.exactLatex)}$ ≈ ${formatNumber(result.value)}`;
+	}
 
 	/** La tangente part du milieu de la fenêtre visible, comme dans le grapheur. */
 	function handleTangentChange(checked: boolean | 'indeterminate') {
@@ -290,13 +340,20 @@
 				<!-- Largeur fixe : un nombre qui change de largeur fait reculer le curseur -->
 				<span class="nombre fixe">{formatNumber(display.tangentAt)}</span>
 			</div>
-			<p class="refus refus-tangente" role="alert">{tangentRefused ?? ''}</p>
+			<p class="refus refus-tangente" role="alert">{tangentRefused ?? tangentFailure ?? ''}</p>
+			{#if tangent}
+				<p class="nombre equation">
+					<FormulaText text={equationText(tangent)} />
+				</p>
+			{/if}
 			<div class="ligne">
 				<span class="nombre pente">
-					{#if tangentRefused !== null}
+					{#if tangentRefused !== null || tangentFailure !== null}
 						pas de tangente
 					{:else if tangent}
-						f′(x₀) = {formatNumber(tangent.slope)}
+						<FormulaText text={slopeText(tangent)} />
+					{:else if verticalTangent !== null}
+						<FormulaText text={`tangente verticale : $${withDecimalCommas(verticalTangent)}$`} />
 					{:else}
 						pente non définie
 					{/if}
@@ -347,7 +404,9 @@
 			</div>
 			<p class="refus" role="alert">{boundRefusal?.message ?? areaRefused ?? areaFailure ?? ''}</p>
 			<div class="ligne">
-				<span class="nombre aire">aire = {area ? formatNumber(area.value) : '—'}</span>
+				<span class="nombre aire">
+					{#if area}<FormulaText text={areaText(area)} />{:else}aire = —{/if}
+				</span>
 				<MyCheckbox
 					checked={display.showArcLength}
 					onCheckedChange={(checked) => update({ showArcLength: checked === true })}

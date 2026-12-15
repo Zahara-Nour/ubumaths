@@ -1,0 +1,127 @@
+{
+	"id": "23ba48a4-c115-4a7d-85e9-4e5330e0aca3",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-293"
+	},
+	"title": "Méthode : facteur multiplicatif sur une durée",
+	"description": "Choix : sur une durée d, C e^(kt) est multipliée par e^(kd).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $Q(t)=C\\,\\mathrm{e}^{kt}$ et $d>0$. Entre les instants $t$ et $t+d$, la quantité est multipliée par :\n\n```choix\n- $\\mathrm{e}^{kd}$\n- $kd$\n- $\\mathrm{e}^{d}$\n- $1+kd$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$Q(t+d)=C\\,\\mathrm{e}^{k(t+d)}=C\\,\\mathrm{e}^{kt}\\times\\mathrm{e}^{kd}=Q(t)\\times\\mathrm{e}^{kd}$.",
+					"Le facteur $\\mathrm{e}^{kd}$ ne dépend pas de $t$."
+				]
+			},
+			"hint": "Écris $Q(t+d)$ et utilise $\\mathrm{e}^{a+b}=\\mathrm{e}^{a}\\times\\mathrm{e}^{b}$."
+		},
+		{
+			"statement": "Un capital vaut $Q(t)=1\\,000\\,\\mathrm{e}^{0{,}05t}$ euros au bout de $t$ années. En $10$ ans, il est multiplié par :\n\n```choix\n- $\\mathrm{e}^{0{,}5}$\n- $\\mathrm{e}^{0{,}05}$\n- $0{,}5$\n- $10\\,\\mathrm{e}^{0{,}05}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$Q(t+10)=Q(t)\\times\\mathrm{e}^{0{,}05\\times10}=Q(t)\\times\\mathrm{e}^{0{,}5}$.",
+					"En $10$ ans, le capital est multiplié par $\\mathrm{e}^{0{,}5}\\approx1{,}65$."
+				]
+			},
+			"hint": "Écris $Q(t+10)$ et utilise $\\mathrm{e}^{a+b}=\\mathrm{e}^{a}\\times\\mathrm{e}^{b}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

@@ -1,0 +1,169 @@
+{
+	"migration": "supabase/migrations/20261212231424_questions_tcomp_series_suites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "0e4949de-c280-4228-bda4-bd8e7b15539e",
+			"title": "Cours : énoncer le passage à la limite et les gendarmes (complémentaires)",
+			"fichier": "A1-cours-carte-inegalites-et-gendarmes.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TCOMP-205"]
+		},
+		{
+			"id": "7adbb7ac-274b-4377-b2cf-10df89154a01",
+			"title": "Cours : énoncer la limite de qⁿ et de 1 + q + … + qⁿ (q ⩾ 0)",
+			"fichier": "B1-cours-carte-limite-geometrique-raison-positive.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TCOMP-206"]
+		},
+		{
+			"id": "40b14b3f-d2d8-41ef-8cb8-bb8917e9cd13",
+			"title": "Cours : vrai ou faux sur la limite de qⁿ (q ⩾ 0)",
+			"fichier": "B2-cours-vrai-faux-limite-de-q-puissance-n.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TCOMP-206"]
+		},
+		{
+			"id": "2841543f-1300-46c4-9ddb-8e5d48715551",
+			"title": "Cours : vrai ou faux sur la limite de 1 + q + … + qⁿ",
+			"fichier": "B3-cours-vrai-faux-limite-de-la-somme-geometrique.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TCOMP-207"]
+		},
+		{
+			"id": "2895379c-49a5-4c8c-92d3-a24e2886aef8",
+			"title": "Méthode : quelle démarche pour la limite d'une suite (complémentaires) ?",
+			"fichier": "C1-methode-quelle-demarche-pour-une-limite.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "opérations",
+			"points": ["TCOMP-204"]
+		},
+		{
+			"id": "ea4f32d0-3e70-48db-8526-66c4d072379d",
+			"title": "Méthode : limite d'une somme de termes géométriques (étapes)",
+			"fichier": "C2-methode-limite-d-une-somme-geometrique-etapes.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TCOMP-210"]
+		},
+		{
+			"id": "afb2b603-bd64-469f-a49a-17b25039be74",
+			"title": "Cours : énoncer la méthode des suites arithmético-géométriques",
+			"fichier": "D1-cours-carte-suite-arithmetico-geometrique.json",
+			"branche": "Suites",
+			"notion": "Suites arithmético-géométriques",
+			"sousNotion": null,
+			"points": ["TCOMP-208"]
+		},
+		{
+			"id": "fdedc4a6-3ff5-4f3e-9243-819b618e0b89",
+			"title": "Cours : vrai ou faux sur une suite arithmético-géométrique",
+			"fichier": "D2-cours-vrai-faux-suite-arithmetico-geometrique.json",
+			"branche": "Suites",
+			"notion": "Suites arithmético-géométriques",
+			"sousNotion": null,
+			"points": ["TCOMP-208"]
+		},
+		{
+			"id": "b927fa43-90ac-47bf-b29e-0f5b39cedd76",
+			"title": "Méthode : exprimer uₙ quand uₙ₊₁ = a·uₙ + b (étapes)",
+			"fichier": "E1-methode-forme-explicite-arithmetico-geometrique-etapes.json",
+			"branche": "Suites",
+			"notion": "Suites arithmético-géométriques",
+			"sousNotion": "suite auxiliaire",
+			"points": ["TCOMP-214"]
+		},
+		{
+			"id": "f830c040-370d-45a5-b8bc-77b29b129994",
+			"title": "Méthode : à quoi sert la solution constante ?",
+			"fichier": "E2-methode-solution-constante-et-suite-auxiliaire.json",
+			"branche": "Suites",
+			"notion": "Suites arithmético-géométriques",
+			"sousNotion": "solution constante",
+			"points": ["TCOMP-213"]
+		},
+		{
+			"id": "b221ea08-45e5-4f44-a8d1-5f2d9774e3cf",
+			"title": "Méthode : arithmétique, géométrique ou arithmético-géométrique ?",
+			"fichier": "E3-methode-arithmetique-geometrique-ou-arithmetico-geometrique.json",
+			"branche": "Suites",
+			"notion": "Suites arithmético-géométriques",
+			"sousNotion": null,
+			"points": ["TCOMP-208"]
+		},
+		{
+			"id": "735fa166-e2b5-4ab3-b48b-7cf458aeabbb",
+			"title": "Refroidissement d'un café : loi de Newton, modèle discret",
+			"fichier": "F1-probleme-refroidissement-de-newton.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["TCOMP-377"]
+		},
+		{
+			"id": "23d42ba1-7b39-490c-b846-f0d4a69b8209",
+			"title": "Remboursement d'un emprunt : relation, solution constante, dette qui grandit",
+			"fichier": "F2-probleme-remboursement-d-un-emprunt.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["TCOMP-377"]
+		},
+		{
+			"id": "12a5da18-eb29-4d41-b105-9c8ade5d23fc",
+			"title": "Population de lapins : modèle de Verhulst discret",
+			"fichier": "F3-probleme-modele-de-verhulst-discret.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TCOMP-212"]
+		},
+		{
+			"id": "82d2e2f2-43b5-4921-807b-3b77ead48442",
+			"title": "Cours : construire l'escalier et conjecturer la limite",
+			"fichier": "G1-cours-carte-construction-en-escalier.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": "escalier",
+			"points": ["TCOMP-211"]
+		},
+		{
+			"id": "6087427d-28c4-4129-a8ed-76ed2a278060",
+			"title": "Cours : lire la construction en escalier",
+			"fichier": "G2-cours-lire-la-construction-en-escalier.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": "escalier",
+			"points": ["TCOMP-211"]
+		},
+		{
+			"id": "90af142b-3ecd-4bd3-8c51-4e9290bfd840",
+			"title": "Méthode : construire l'escalier d'une suite récurrente (étapes)",
+			"fichier": "H1-methode-construire-l-escalier-etapes.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": "escalier",
+			"points": ["TCOMP-211"]
+		},
+		{
+			"id": "76e250ba-8020-4d79-b9c7-461ba08ddb81",
+			"title": "Méthode : conjecturer le comportement d'une suite uₙ₊₁ = f(uₙ)",
+			"fichier": "H2-methode-conjecturer-le-comportement-d-une-suite-recurrente.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TCOMP-212"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

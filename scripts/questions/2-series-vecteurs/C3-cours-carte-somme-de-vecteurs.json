@@ -1,0 +1,34 @@
+{
+	"id": "43a219d3-841d-4fe8-8c61-28f1f5bbe00b",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs > somme et relation de Chasles",
+		"point": "2-297"
+	},
+	"title": "Cours : somme de deux vecteurs",
+	"description": "Carte de cours : somme = deux déplacements enchaînés, Chasles, règle du parallélogramme, opposé, différence",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment additionne-t-on deux vecteurs ? Qu'est-ce que la relation de Chasles ? La règle du parallélogramme ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\vec{u}+\\vec{v}$ : on enchaîne les deux déplacements, $\\vec{u}$ puis $\\vec{v}$.",
+					"**Relation de Chasles** : $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}}$ (l'extrémité du premier est l'origine du second).",
+					"**Règle du parallélogramme** : si $ABCD$ est un parallélogramme, $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}}$ (deux représentants de même origine).",
+					"L'opposé : $-\\overrightarrow{AB}=\\overrightarrow{BA}$ ; la différence : $\\vec{u}-\\vec{v}=\\vec{u}+\\left(-\\vec{v}\\right)$."
+				]
+			},
+			"hint": "Pense à deux trajets mis bout à bout."
+		}
+	],
+	"testSpecs": []
+}

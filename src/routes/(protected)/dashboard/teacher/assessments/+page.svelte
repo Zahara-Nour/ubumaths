@@ -1,35 +1,59 @@
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Tabs from '#lib/components/ui/tabs/index.ts';
 	import { Plus } from '@lucide/svelte';
 	import EvaluationCard from '#lib/components/assessments/EvaluationCard.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { refreshPageData, submitAction } from '#lib/utils/form-action.ts';
+	import { SERIES_FILTER_PARAM, evaluationsOfSeries } from '#lib/series/series-filters.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 
+	// Les contrôles d'une série (`?serie=<id>`, depuis « Mes séries »), ou tous
+	let filtered = $derived(
+		evaluationsOfSeries(data.evaluations, page.url.searchParams.get(SERIES_FILTER_PARAM))
+	);
+
 	// Évaluations par statut
-	let drafts = $derived(data.evaluations.filter((a) => a.status === 'draft'));
-	let published = $derived(data.evaluations.filter((a) => a.status === 'published'));
-	let archived = $derived(data.evaluations.filter((a) => a.status === 'archived'));
+	let drafts = $derived(filtered.evaluations.filter((a) => a.status === 'draft'));
+	let published = $derived(filtered.evaluations.filter((a) => a.status === 'published'));
+	let archived = $derived(filtered.evaluations.filter((a) => a.status === 'archived'));
+
+	/**
+	 * Onglet ouvert : « Publiées », sauf pour les contrôles d'une série qui n'en
+	 * a aucun de publié (le lien « N contrôles » les compte tous) : le premier
+	 * onglet qui en montre.
+	 */
+	function initialTab(): string {
+		if (!filtered.series || published.length > 0) return 'published';
+		return drafts.length > 0 ? 'drafts' : 'archived';
+	}
+
+	let tab = $state(initialTab());
 
 	// Une évaluation se crée depuis une série (page « Séries »)
 	function handleCreateNew() {
 		goto('/dashboard/teacher/series').then(() => {});
 	}
 
-	async function handlePublish(evaluationId: string) {
+	/** Publier, archiver ou désarchiver (D22), puis relire la liste */
+	async function changeStatus(
+		action: 'publish' | 'archive' | 'unarchive',
+		evaluationId: string,
+		successMessage: string
+	) {
 		const formData = new FormData();
 		formData.set('id', evaluationId);
-		const outcome = await submitAction('?/publish', formData);
+		const outcome = await submitAction(`?/${action}`, formData);
 		if (!outcome.ok) {
 			toaster.error(outcome.message);
 			return;
 		}
-		toaster.success('Contrôle publié');
+		toaster.success(successMessage);
 		await refreshPageData();
 	}
 
@@ -65,8 +89,19 @@
 		</Button>
 	</div>
 
+	{#if filtered.series}
+		<div
+			class="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-muted/50 px-4 py-3 text-sm"
+		>
+			<p>Contrôles de la série « {filtered.series.title} »</p>
+			<a href="/dashboard/teacher/assessments" class="underline underline-offset-2">
+				Voir tous les contrôles
+			</a>
+		</div>
+	{/if}
+
 	<!-- Tabs -->
-	<Tabs.Root value="published" class="space-y-6">
+	<Tabs.Root bind:value={tab} class="space-y-6">
 		<Tabs.List class="grid w-full grid-cols-3">
 			<Tabs.Trigger value="drafts">
 				Brouillons
@@ -108,7 +143,7 @@
 							{evaluation}
 							variant="teacher"
 							onEdit={() => handleEdit(evaluation.id)}
-							onPublish={() => handlePublish(evaluation.id)}
+							onPublish={() => changeStatus('publish', evaluation.id, 'Contrôle publié')}
 						/>
 					{/each}
 				</div>
@@ -134,6 +169,12 @@
 							variant="teacher"
 							onAssign={() => handleAssign(evaluation.id)}
 							onViewResults={() => handleViewResults(evaluation.id)}
+							onArchive={() =>
+								changeStatus(
+									'archive',
+									evaluation.id,
+									'Contrôle archivé : les élèves gardent leur note'
+								)}
 						/>
 					{/each}
 				</div>
@@ -145,11 +186,19 @@
 			{#if archived.length === 0}
 				<div class="py-12 text-center text-muted-foreground">
 					<p>Aucun contrôle archivé</p>
+					<p class="mt-2 text-sm">
+						Un contrôle archivé ne se compose plus ; les élèves gardent leur note
+					</p>
 				</div>
 			{:else}
 				<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 					{#each archived as evaluation (evaluation.id)}
-						<EvaluationCard {evaluation} variant="teacher" />
+						<EvaluationCard
+							{evaluation}
+							variant="teacher"
+							onViewResults={() => handleViewResults(evaluation.id)}
+							onUnarchive={() => changeStatus('unarchive', evaluation.id, 'Contrôle désarchivé')}
+						/>
 					{/each}
 				</div>
 			{/if}

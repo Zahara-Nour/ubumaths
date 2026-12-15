@@ -15,7 +15,7 @@ const CHANNEL_NAME = 'user-notifications';
 /**
  * Real-time Notifications Manager
  *
- * Subscribes to postgres_changes INSERT/UPDATE events on the notifications table
+ * Subscribes to postgres_changes INSERT events on the notifications table
  * and triggers the existing notificationStore to refetch when changes occur.
  *
  * This is a thin integration layer:
@@ -71,9 +71,7 @@ class NotificationsRealtimeManager {
 	/**
 	 * Start listening to real-time notification changes
 	 *
-	 * Subscribes to:
-	 * - INSERT events: New notifications for the current user
-	 * - UPDATE events: Notification status changes (e.g., mark as read)
+	 * Subscribes to INSERT events: new notifications the current user can read (RLS)
 	 */
 	async startListening(): Promise<void> {
 		if (!browser) {
@@ -96,33 +94,23 @@ class NotificationsRealtimeManager {
 		// Create channel
 		const channel = supabaseRealtimeManager.createChannel(CHANNEL_NAME);
 
-		// Subscribe to INSERT events (new notifications)
+		// Nouvelles notifications. Pas de filtre : une notification vise une liste
+		// d'utilisateurs, une classe, un rôle ou tout le monde (`target_*`), ce
+		// qu'un filtre postgres_changes ne sait pas tester. La RLS de la table
+		// décide : chacun ne reçoit que les lignes qu'il peut lire (écart L187 ;
+		// l'ancien filtre `user_id=eq.…` visait une colonne absente et le serveur
+		// refusait l'abonnement). Pas d'écoute des UPDATE : rien à en faire, la
+		// lecture est déjà appliquée de façon optimiste.
 		channel.on(
 			'postgres_changes',
 			{
 				event: 'INSERT',
 				schema: 'public',
-				table: 'notifications',
-				filter: `user_id=eq.${this.userId}`
+				table: 'notifications'
 			},
 			(payload) => {
 				logger.info('New notification received:', payload);
 				this.handleNewNotification(payload);
-			}
-		);
-
-		// Subscribe to UPDATE events (notification read status changes)
-		channel.on(
-			'postgres_changes',
-			{
-				event: 'UPDATE',
-				schema: 'public',
-				table: 'notifications',
-				filter: `user_id=eq.${this.userId}`
-			},
-			(payload) => {
-				logger.info('Notification updated:', payload);
-				this.handleNotificationUpdate(payload);
 			}
 		);
 
@@ -153,19 +141,6 @@ class NotificationsRealtimeManager {
 		notificationStore.fetchUnread().catch((err) => {
 			logger.error('Failed to refetch notifications after INSERT:', err);
 		});
-	}
-
-	/**
-	 * Handle notification update
-	 *
-	 * Currently no action needed - optimistic updates are already handled
-	 * in notificationStore.markAsRead() and markAllAsRead().
-	 *
-	 * @param _payload - Postgres change payload
-	 */
-	private handleNotificationUpdate(_payload: unknown): void {
-		logger.info('Notification update received (optimistic update already applied)');
-		// No action needed - optimistic updates already handled
 	}
 
 	/**

@@ -1,0 +1,161 @@
+{
+	"id": "5f352295-0c9e-4a18-9c98-8b423d04886b",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-067"
+	},
+	"title": "Cours : vrai ou faux, lire a et b sur une droite",
+	"description": "Vrai ou faux : b sur l'axe des ordonnées (vrai), sur l'axe des abscisses (faux), droite qui descend → a négatif (vrai), avancer de 1 vers le haut pour lire a (faux)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur la droite de $f(x)=ax+b$, on lit $b$ là où la droite coupe l'axe des ordonnées.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le point de la droite sur l'axe des ordonnées a pour abscisse $0$, et $f(0)=b$.",
+					"Son ordonnée est donc $b$."
+				]
+			},
+			"hint": "$b$ se lit sur l'axe des ordonnées ; $a$ : on avance de $1$ vers la droite et on compte de combien on monte ou descend."
+		},
+		{
+			"statement": "Sur la droite de $f(x)=ax+b$, on lit $b$ là où la droite coupe l'axe des abscisses.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Là où la droite coupe l'axe des abscisses, c'est l'ordonnée qui vaut $0$ : on y lit la solution de $f(x)=0$.",
+					"$b$ se lit sur l'axe des **ordonnées**."
+				]
+			},
+			"hint": "$b$ se lit sur l'axe des ordonnées ; $a$ : on avance de $1$ vers la droite et on compte de combien on monte ou descend."
+		},
+		{
+			"statement": "Si la droite de $f(x)=ax+b$ descend de gauche à droite, alors $a$ est négatif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Quand $x$ augmente de $1$, $f(x)$ change de $a$.",
+					"Si la droite descend, $f(x)$ diminue : $a$ est négatif."
+				]
+			},
+			"hint": "$b$ se lit sur l'axe des ordonnées ; $a$ : on avance de $1$ vers la droite et on compte de combien on monte ou descend."
+		},
+		{
+			"statement": "Pour lire $a$ sur la droite, on avance de $1$ vers le haut et on compte de combien on va vers la droite.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est l'inverse : on avance de $1$ **vers la droite** (x augmente de $1$) et on compte de combien on **monte ou descend**.",
+					"Sinon, on obtiendrait $\\dfrac{1}{a}$ au lieu de $a$."
+				]
+			},
+			"hint": "$b$ se lit sur l'axe des ordonnées ; $a$ : on avance de $1$ vers la droite et on compte de combien on monte ou descend."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

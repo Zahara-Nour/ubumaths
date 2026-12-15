@@ -173,7 +173,12 @@ async function templateInDb(
 }
 
 async function put(id: string, body: unknown): Promise<Response> {
-	return await updateWorksheet({ locals, params: { id }, request: jsonRequest(body) } as never);
+	return await updateWorksheet({
+		locals,
+		params: { id },
+		url: new URL('http://localhost/test'),
+		request: jsonRequest(body)
+	} as never);
 }
 
 // ============================================================================
@@ -243,7 +248,8 @@ describe('l’admin sur la fiche du prof', () => {
 		const id = await seedWorksheet('dupliquée par l’admin', ownId);
 		const response = await duplicateWorksheet({
 			locals: buildLocals(adminClient, adminId),
-			params: { id }
+			params: { id },
+			url: new URL('http://localhost/test')
 		} as never);
 		const { worksheet } = await response.json();
 		expect((await worksheetInDb(worksheet.id)).style_id).toBe(ownId);
@@ -315,7 +321,11 @@ describe('enregistrer le style d’une fiche', () => {
 
 	it('la lecture de la fiche rend son style', async () => {
 		const id = await seedWorksheet('relue', STANDARD);
-		const response = await getWorksheet({ locals, params: { id } } as never);
+		const response = await getWorksheet({
+			locals,
+			params: { id },
+			url: new URL('http://localhost/test')
+		} as never);
 		expect((await response.json()).worksheet.style_id).toBe(STANDARD);
 	});
 
@@ -334,7 +344,11 @@ describe('enregistrer le style d’une fiche', () => {
 	it('dupliquer une fiche recopie son style', async () => {
 		const ownId = await seedStyle(teacherId, 'à dupliquer');
 		const id = await seedWorksheet('à dupliquer', ownId);
-		const response = await duplicateWorksheet({ locals, params: { id } } as never);
+		const response = await duplicateWorksheet({
+			locals,
+			params: { id },
+			url: new URL('http://localhost/test')
+		} as never);
 		const { worksheet } = await response.json();
 
 		// Titre « … (copie) » : il garde le préfixe du run, le nettoyage le trouve
@@ -393,6 +407,7 @@ describe('l’API des gabarits : un gabarit et son style vont ensemble (D10)', (
 		const response = await updateTemplate({
 			locals,
 			params: { id },
+			url: new URL('http://localhost/test'),
 			request: jsonRequest({ name: `${RUN} renommé`, description: 'Pour les contrôles' })
 		} as never);
 
@@ -407,7 +422,11 @@ describe('l’API des gabarits : un gabarit et son style vont ensemble (D10)', (
 		const id = await createdTemplate('à supprimer');
 		// Le style existe : sinon la suite passerait à vide
 		expect(await styleInDb(id)).toBeDefined();
-		const response = await deleteTemplate({ locals, params: { id } } as never);
+		const response = await deleteTemplate({
+			locals,
+			params: { id },
+			url: new URL('http://localhost/test')
+		} as never);
 
 		expect(response.status).toBe(200);
 		expect(await templateInDb(id)).toBeUndefined();
@@ -418,7 +437,11 @@ describe('l’API des gabarits : un gabarit et son style vont ensemble (D10)', (
 		const id = await createdTemplate('en usage');
 		const worksheetId = await seedWorksheet('qui l’utilise', id);
 
-		expect(await statusOf(() => deleteTemplate({ locals, params: { id } } as never))).toBe(400);
+		expect(
+			await statusOf(() =>
+				deleteTemplate({ locals, params: { id }, url: new URL('http://localhost/test') } as never)
+			)
+		).toBe(400);
 		expect(await styleInDb(id)).toBeDefined();
 		expect((await worksheetInDb(worksheetId)).style_id).toBe(id);
 	});
@@ -448,6 +471,7 @@ describe('la page « Gabarits » (ses actions) : un gabarit et son style vont en
 			editActions.create({
 				locals,
 				params: { id: 'new' },
+				url: new URL('http://localhost/test'),
 				request: formRequest({ name: `${RUN} ${name}`, description: '', template_content: TYPST })
 			} as never)
 		);
@@ -493,6 +517,7 @@ describe('la page « Gabarits » (ses actions) : un gabarit et son style vont en
 		await editActions.update({
 			locals,
 			params: { id },
+			url: new URL('http://localhost/test'),
 			request: formRequest({
 				name: `${RUN} après`,
 				description: 'Évaluations',

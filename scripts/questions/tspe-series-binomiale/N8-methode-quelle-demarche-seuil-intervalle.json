@@ -1,0 +1,174 @@
+{
+	"id": "72bd0a54-aade-474b-bec1-1032f44e3b4e",
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > intervalle de fluctuation",
+		"point": "TSPE-511"
+	},
+	"title": "Méthode : seuil ou intervalle, quelle démarche pour une loi binomiale ?",
+	"description": "Choisir la démarche sans calculer : plus petit n tel que P(X ⩾ 1) ⩾ 0,99 (inéquation), plus petit k tel que P(X ⩽ k) ⩾ 0,95 (probabilités cumulées), intervalle [a ; b] à 0,025 de chaque côté",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un tireur atteint sa cible avec la probabilité $p=0{,}2$ à chaque tir, les tirs étant indépendants. Combien de tirs faut-il au minimum pour atteindre la cible **au moins une fois** avec une probabilité d'au moins $0{,}99$ ?\n\nSans faire le calcul, quelle démarche faut-il suivre ?\n\n```choix\n- résoudre l'inéquation $1-(1-p)^n\\geqslant0{,}99$ d'inconnue $n$ (logarithme, ou table de valeurs de $n$)\n- calculer les probabilités cumulées $P(X\\leqslant k)$ pour $k=0, 1, 2, \\ldots$ et prendre le premier $k$ où elle atteint $0{,}95$\n- chercher le plus petit $a$ tel que $P(X\\leqslant a)>0{,}025$, puis le plus petit $b$ tel que $P(X\\leqslant b)\\geqslant0{,}975$\n- calculer $P(X=k)$ pour chaque $k$ et prendre le $k$ où elle est la plus grande\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inconnue est le nombre $n$ de tirs. « Au moins une fois » a pour contraire « jamais » : $P(X\\geqslant1)=1-0{,}8^n$, et on résout $1-0{,}8^n\\geqslant0{,}99$."
+				]
+			},
+			"hint": "Que cherche-t-on : un nombre d'épreuves n, une valeur k, ou un intervalle [a ; b] ?"
+		},
+		{
+			"statement": "Une boutique reçoit $60$ clients par jour ; chacun achète un article avec la probabilité $0{,}3$, indépendamment des autres. Le nombre $X$ d'articles demandés suit la loi $\\mathcal{B}(60\\,;0{,}3)$. Quel stock minimal prévoir pour satisfaire toute la demande avec une probabilité d'au moins $0{,}95$ ?\n\nSans faire le calcul, quelle démarche faut-il suivre ?\n\n```choix\n- calculer les probabilités cumulées $P(X\\leqslant k)$ pour $k=0, 1, 2, \\ldots$ et prendre le premier $k$ où elle atteint $0{,}95$\n- résoudre l'inéquation $1-(1-p)^n\\geqslant0{,}99$ d'inconnue $n$ (logarithme, ou table de valeurs de $n$)\n- chercher le plus petit $a$ tel que $P(X\\leqslant a)>0{,}025$, puis le plus petit $b$ tel que $P(X\\leqslant b)\\geqslant0{,}975$\n- calculer $P(X=k)$ seulement, pour le $k$ cherché\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le plus petit $k$ tel que $P(X\\leqslant k)\\geqslant0{,}95$ : la table des probabilités cumulées (calculatrice ou programme) le donne."
+				]
+			},
+			"hint": "Que cherche-t-on : un nombre d'épreuves n, une valeur k, ou un intervalle [a ; b] ?"
+		},
+		{
+			"statement": "On lance $100$ fois une pièce et on compte le nombre $X$ de « pile ». Si la pièce est équilibrée, $X$ suit la loi $\\mathcal{B}(100\\,;0{,}5)$. On veut un intervalle $[a\\,;b]$ qui contienne $X$ avec une probabilité d'au moins $0{,}95$, en laissant au plus $0{,}025$ de chaque côté.\n\nSans faire le calcul, quelle démarche faut-il suivre ?\n\n```choix\n- chercher le plus petit $a$ tel que $P(X\\leqslant a)>0{,}025$, puis le plus petit $b$ tel que $P(X\\leqslant b)\\geqslant0{,}975$\n- calculer les probabilités cumulées $P(X\\leqslant k)$ pour $k=0, 1, 2, \\ldots$ et prendre le premier $k$ où elle atteint $0{,}95$\n- résoudre l'inéquation $1-(1-p)^n\\geqslant0{,}99$ d'inconnue $n$ (logarithme, ou table de valeurs de $n$)\n- calculer $P(X=k)$ pour chaque $k$ et prendre le $k$ où elle est la plus grande\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On laisse au plus $0{,}025$ sous $a$ et au plus $0{,}025$ au-dessus de $b$ : $P(X\\leqslant a-1)\\leqslant0{,}025<P(X\\leqslant a)$ et $P(X\\leqslant b)\\geqslant0{,}975$, avec $b$ le plus petit possible."
+				]
+			},
+			"hint": "Que cherche-t-on : un nombre d'épreuves n, une valeur k, ou un intervalle [a ; b] ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "inéquation en n",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cumulées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intervalle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : maximum",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "cumulées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : inéquation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intervalle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(X = k) seul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "intervalle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cumulées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inéquation",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : maximum",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

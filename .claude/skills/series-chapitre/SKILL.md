@@ -17,8 +17,20 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
 
 ## Règles fixées par David (2026-12-01), à ne pas rediscuter
 
-- **Petites séries** : une notion × un type, **5 à 10 questions**. Un **Bilan** par partie : au moins une
+- **Petites séries** : une notion × un type, **une dizaine de questions, ordre de grandeur et non limite ; pas de
+  minimum** (David, 2026-12-05 : un minimum force à meubler avec des questions sans intérêt ; quelques questions de
+  plus, bien choisies, valent mieux qu'un arrêt à 10). Une série de 2 ou 3 questions qui comptent vaut mieux
+  qu'une série remplie. On n'écrit un modèle que s'il vérifie quelque chose que la série ne vérifie pas encore,
+  après avoir lu **les variations** des modèles retenus : un modèle à 4 variations peut donner plusieurs questions
+  différentes (`quantity` > 1, le tirage ne répète pas). Un **Bilan** par partie : au moins une
   question par notion, coupé en `Bilan 1`, `Bilan 2` au-delà de ~30 questions.
+- **Un Bilan ne contient ni algorithme ni démonstration** (David, 2026-12-09) : aucun modèle des séries
+  Algorithmes ou Démonstrations, ni aucun autre modèle qui demande de lire, compléter ou écrire un programme
+  (Python, Blockly) ou de rédiger une démonstration du BO. Le script refuse un bilan qui reprend un modèle
+  d'une série `algorithms` ou `proofs` du fichier ; les autres (modèle à code rangé ailleurs), c'est à moi de
+  les écarter en composant le bilan. Une question de Cours ou de Méthodes qui *parle* d'une démarche
+  (« démontrer qu'une suite est arithmétique : ranger les étapes », « seuil : par le calcul ou par un
+  algorithme ? ») reste permise : elle ne demande ni programme ni démonstration.
 - **Types**, dans cet ordre : Cours (`course`), Méthodes (`methods`), Démonstrations (`proofs`),
   Algorithmes (`algorithms`, Python ou Blockly), Applications (`applications`), Problèmes (`problems`),
   Bilan (`review`).
@@ -35,24 +47,48 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
   couvre la série (une sous-notion → elle ; plusieurs sous-notions d'une notion → la notion ; rien de
   commun → aucune) ; **nom de groupe** (facultatif, quand le groupe n'est pas une notion de l'arbre) ;
   **partie** (facultative, vide → la notion de niveau notion).
+  Depuis l'Exponentielle (David, 2026-12-12) : la notion d'une série = **le rangement de son groupe** dans le
+  découpage validé (bilan : le nœud commun aux groupes de sa partie), même si un modèle emprunté est rangé
+  ailleurs ; plus de série sans notion.
+  Le nœud commun d'un bilan se **lit en base** (ancêtres de chaque nœud), jamais d'après les noms : « simplification »
+  n'est pas sous « Arithmétique » mais sous « Nombres et calculs › Fractions » (2de, 2026-12-13).
 - **Titre** : `<nom court du niveau> · <groupe> · <type>` ; bilan : `<nom court> · <partie> · Bilan`. Le nom
   court vient de `shortName` dans `src/lib/types/grades.ts` (« 1ère Spé », pas « 1re spé »).
+  Un même groupe dans deux parties (« Terme général » des arithmétiques et des géométriques) donnerait deux
+  titres identiques, que le script refuse : `<nom court> · <partie courte> · <groupe> · <type>` (Suites, 2026-12-05).
+- **Approfondissements possibles** du BO (David, 2026-12-12) : une série à part par partie, de type Problèmes
+  (ou Applications), nom de groupe « Pour aller plus loin », placée en fin de partie, **hors bilan** (le script ne
+  le vérifie pas : c'est à moi de ne pas les mettre dans le bilan). Les « Exemples d'algorithme », rangés eux
+  aussi en `approfondissement` dans l'arbre, vont dans la série Algorithmes comme avant.
+  Titre : `<nom court> · <partie> · Pour aller plus loin · <type>` — le titre sans partie existe déjà dans un autre
+  chapitre du niveau, et le script refuse un titre déjà en base (Dénombrement, 2026-12-13).
 - On peut prendre des modèles **des années antérieures** s'ils conviennent. Un modèle peut aller dans
   plusieurs séries (sa maîtrise compte partout).
 
 ## 0. Prendre le chapitre
 
-1. Sans niveau ou sans chapitre : demander. Retrouver le **modèle de chapitre** en prod (MCP en lecture
+1. **Journal d'année** (`docs/wip/<niveau>-progress.md`, ex. `terminale-spe-progress.md`) : s'il existe, il
+   fixe l'ordre des chapitres (section « Chapitres de l'année ») et la **répartition des points du programme**
+   entre eux (reportée dans l'appli : les points reliés au modèle font foi, cf. § 1). Sans chapitre donné, prendre le premier non coché ; ne jamais redécider la répartition (une
+   remarque sur elle se propose à David et se note dans ce journal).
+   Pas de journal d'année pour le niveau : proposer d'abord `/chapitres-niveau <niveau>`.
+   Sans niveau, ou sans chapitre et sans journal d'année : demander. Retrouver le **modèle de chapitre** en prod (MCP en lecture
    seule) : titre, id, chapitres de classe liés (`chapter_template_instantiations`, `is_detached = false`).
 2. Vérifier qu'il n'est pas déjà fait : `ls scripts/series/chapitres/`, `ls docs/wip/*-progress.md`, et les
    séries typées déjà rattachées au modèle en prod.
-3. Sujet = `series-<niveau>-<chapitre court>` (ex. `series-1spe-suites`). Il nomme le worktree, le journal
+3. Sujet = `series-<niveau>-<chapitre court>` (ex. `series-1spe-suites`, `series-tspe-suites` ; le nom est
+   prévu dans le journal d'année quand il existe). Il nomme le worktree, le journal
    `docs/wip/<sujet>-progress.md` (bloc « Reprendre ici ») et la session.
 4. Le découpage, l'inventaire et la composition se commitent dans le journal, directement sur `main`.
    On ouvre le worktree au premier fichier hors `docs/` (lot de modèles ou fichier des séries).
 
 ## 1. Découpage (validation 1)
 
+- Les points du chapitre : ceux **reliés au modèle de chapitre** dans l'appli (`chapter_template_points`,
+  ADR 0055 ; bloc « Points du programme » de la page du modèle), lus en prod (MCP en lecture seule) :
+  `select p.code, p.name from chapter_template_points ctp join curriculum_points p on p.id = ctp.point_id
+  where ctp.template_id = '<id>' order by p.display_order, p.code`. Modèle sans point relié : la
+  répartition du journal d'année, sinon sa rubrique du BO, et proposer à David de les relier.
 - Lire les points du chapitre dans le BO (`src/lib/server/programmes/transcriptions/`, points de l'arbre en
   prod) et le plan du modèle de chapitre.
 - Proposer, sous forme de liste : **parties** → **groupes** (un groupe = ce qu'un élève révise d'un coup)
@@ -63,23 +99,52 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
   pas d'Algorithmes sans point du BO qui en parle.
 - Attendre la validation. Une question sans réponse n'est pas tranchée.
 
+- **Découpage et composition sur une seule page**, validés en une fois (validations 1 et 2 réunies) : essayé en
+  Terminale spé, gardé (Dénombrement, 3e fractions : un seul « oui » de David pour les deux).
+
+### Section « Préparation »
+
+Chaque modèle de chapitre a une section « Préparation » : les prérequis des niveaux antérieurs (ex. les suites de
+1re spé avant le chapitre de récurrence de Terminale). **Séries neuves, courtes, adaptées au chapitre** — jamais
+les séries du niveau antérieur rattachées telles quelles (David, 2026-12-12) : on ne reprend que ce qui sert
+le chapitre. Composées de modèles **publiés** du niveau antérieur ; les niveaux antérieurs ne sont pas encore
+complets en modèles (David, 2026-12-12) : proposer ce qui existe, puis noter dans le journal d'année
+(« Préparations à revoir ») les prérequis retenus et ceux qui manquent, pour y revenir.
+
+Dans le fichier du chapitre (outil n° 121) : `"niveauxPreparation": ["1_SPE"]` au niveau du fichier, et pour
+chaque série de Préparation `"section": "Préparation"`, **sans** type, notion, groupe ni partie (une série
+typée irait au bloc « Je vérifie… ») ; `form` facultative, Saisie par défaut. `creer-series-chapitre.ts` la
+range dans la section « Préparation » du modèle, à la suite, et refuse un modèle de chapitre qui n'a pas
+cette section (ou en a deux). `niveauxPreparation` ne vaut que pour ces séries.
+
 ## 2. Inventaire des modèles existants
 
 - En prod (lecture seule), **tous niveaux**, **publiés** seulement : modèles des points et des
   sous-notions du chapitre, et ceux des années antérieures qui couvrent les mêmes notions.
 - Un tableau dans le journal : série → modèles existants (titre + 8 premiers caractères de l'id) → ce
   qui manque. Gabarit : « Inventaire des modèles existants » du journal modèle.
+- Noter dans le tableau les modèles retenus **sans erreur prévue** (`pnpm question:specs --template <uuid>`
+  l'avertit) : ils seront complétés dans le lot (§ 4).
 - Il manque en général les **Cours** et **toutes les Méthodes**. Les Applications sont souvent couvertes.
+- **Modèles du chapitre rangés sous un chapitre antérieur** (Exponentielle, 2026-12-12 : 10 modèles
+  d'exponentielle laissés sous la Dérivation, absents de ses séries) : les relever dans l'inventaire et proposer
+  à David de les **déplacer** sous le point du chapitre (l'élève les voit là où il les apprend). Le déplacement
+  se fait par une migration **écrite à la main** (`migration-rangement.ts` refuse un modèle déjà rangé), sur le
+  modèle de `questions_tcomp_0b` : ordre imposé par les triggers (tag retiré → nœud → tag posé), pas de « tout
+  ou rien » (la base locale n'a pas tous les modèles de la prod), chaque point retiré garde ≥ 2 modèles. Question
+  d'accès, test rouge sans la migration, `security-auditor`, `db:migrate` par David.
 
 ## 3. Composition (validation 2)
 
 - Page à cocher **par série** : `scripts/questions/page-a-cocher.ts` sur les modèles retenus, puis
   réarrangée par série (script jetable, dans le scratchpad). Publiée en artefact.
 - Mes recommandations, écrites dans la page et dans le journal :
+  - chaque bilan relu modèle par modèle : aucun programme, aucune démonstration (règle ci-dessus) ;
   - deux modèles qui se ressemblent ne sont pas forcément des doublons : « faire tourner un programme »
     puis « l'écrire » forment une progression, et on garde les deux ;
   - un « À savoir » à choix ou à phrase ↔ notation va en **Cours**, pas en Applications ;
-  - une série de plus de 10 modèles : proposer de la couper, sans le faire d'office ;
+  - une série nettement plus longue qu'une dizaine de questions : dire pourquoi chaque question en plus vaut sa
+    place, ou proposer de la couper, sans le faire d'office ;
   - la liste des modèles **à écrire**, série par série.
 - Attendre la validation.
 
@@ -90,19 +155,229 @@ section « Lot des modèles : phase 0 » du journal modèle. Ensuite, la démarc
 à 5 : gros lot, simulation, essai en base locale, brouillons créés en prod par David (**chemin absolu du
 worktree** dans `--dir`), migration de rangement, relecture dans `/dev/modeles`, publication par David.
 
+**Énoncés et consignes** (David, 2026-12-15) : règles de
+[enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md), à annoncer dans la phase 0 du lot :
+phrase à trou au lieu d'une question ; consigne courte à l'impératif avec un point, prise dans la **liste fermée
+des consignes communes** et mise en `exerciseInstruction` (l'énoncé ne garde que la formule) ; équations :
+`Résous.` (ℝ implicite), case `x = ?` au collège, `S = ?` (une case, `answerKind: 'intervalles'`) dès la Seconde.
+Un modèle publié repris dans une série qui ne les suit pas est corrigé par le lot de reprise du chantier
+`corrections-modeles`, pas dans le lot du chapitre.
+
+**Erreurs prévues, sur chaque modèle de la série** (David, 2026-12-13) :
+
+- **Modèle neuf** : trois erreurs prévues par case (jusqu'à cinq), de vraies erreurs d'élèves, avec leur message
+  ([couvrir-un-niveau.md](../../../docs/pratiques/couvrir-un-niveau.md) § 5). Les annoncer dans la phase 0 du lot.
+- **Modèle publié repris dans une série** et qui n'en a pas : le compléter dans le même lot
+  (`export-question-templates.ts`, puis `update-published-questions.ts` lancé par David), en le disant dans la
+  phase 0. Les relever dès l'inventaire (§ 2).
+- `pnpm question:specs` le dit : « Avertissement : aucune erreur prévue : variation 1 (case 1)… ». Le lot part
+  sans cet avertissement, ou le journal dit pour chaque modèle pourquoi il reste (case où aucune erreur d'élève
+  ne se prévoit).
+
 Pièges propres à ces modèles :
 
 - **Le point impose le niveau** : `migration-rangement.ts` refuse un point qui n'est pas d'un niveau du
   modèle (niveaux lus **en base**). Un cours de 2de rangé sous un point de 2de → modèle **de 2de seul**
   (`grades: ['2']`), et la série de 1re spé le prend quand même. Le dire en phase 0.
+- **Titre d'un brouillon déjà en prod** : `create-questions --mettre-a-jour` refuse tout titre changé ; un
+  renommage se fait dans la page admin du modèle, par David. Un titre neuf identique à un modèle de la prod est
+  refusé aussi : le choisir distinct dès le lot.
 - **`courseCard` vaut pour tout le modèle** et le rend non évaluable : une carte « énonce la définition »
   est un **modèle à part**, jamais une variation d'un modèle de questions.
 - Méthodes : un choix multiple incomplet est jugé « forme non optimale », pas faux. Le vérifier dans
   l'aperçu, ou passer à un choix simple.
 - Variable `e` interdite (Euler). Messages d'erreur prévus sans `P(A)` ni `E(Y)` bruts : ils sont
-  réécrits à la résolution.
+  réécrits à la résolution (`f(x)` → `f\left( x \right)`, `2x` → `2 x`, `q=5` → `q = 5`) : recopier dans la spec
+  le message « obtenu » que donne `question:specs` (Dérivation, 2026-12-11).
+- Spec d'une forme refusée : `status: 'bad_form'` **et** `constraintViolations: ['form']`, sinon « attendu
+  bad_form, obtenu bad_form » reste rouge ; et la consigne dit la forme attendue (« sous la forme d'un quotient »).
+- Essai local du fichier des séries : les modèles neufs y sont des **brouillons** (ids locaux) → les publier en
+  local (SQL, base locale seulement) avant l'essai ; modèle de chapitre d'essai = `chapter_templates` +
+  `class_chapters` + `chapter_template_instantiations` ; rattachements dans `chapter_series`. La section
+  « Préparation » du chapitre de classe d'essai doit porter `source_id` = celle du modèle, sinon le script dit les
+  séries « absentes du chapitre (diffusion ratée) » (3e fractions, 2026-12-13). Une série que la copie locale vide
+  (modèles absents en local) s'ôte de la copie.
 - Bloc ```python : jamais `{{eval:…}}` dedans (il rend du LaTeX dans le code), écrire `0.{{p}}`.
-- `pnpm -s tsx` est refusé ici : écrire `pnpm tsx …`.
+- `pnpm -s tsx` est refusé ici : écrire `pnpm tsx …` (de même `pnpm question:specs`, sans `-s` : dans une boucle
+  qui grepe la sortie, le refus passe pour un « OK » ; lire le code de sortie).
+- Aperçu d'un brouillon local avec `pnpm voir` : la page prof (`/dashboard/teacher/contenu/templates/<id>/apercu`)
+  rend 404 sur un brouillon ; prendre `/dashboard/admin/questions/<id>/preview --compte admin` (Puissances, 2026-12-13).
+- Essai local avec `--modeles-par-titre` : un titre partagé avec un modèle d'un autre niveau (« Puissances : bases
+  cachées », 2de et 3e) désigne en local celui qui existe, refusé pour son niveau ; l'ôter de la copie, la prod
+  vérifie les vrais ids.
+- Copie d'essai local : le schéma exige `modeleDeChapitre.id` et chaque `templateId` ; **garder les ids de prod**
+  (un id absent de la base locale est cherché par son titre avec `--modeles-par-titre`), n'ôter que `base` et les
+  ids de série. Base locale en retard sur la prod : modèles publiés en prod mais brouillons en local → les publier
+  en local (SQL) ; modèles absents → les ôter de la copie (Continuité de Tle comp., 2026-12-13).
+- `cleanCoefficients` ne nettoie pas l'intérieur d'un `\begin{cases}` (« 1x ») : écarter ±1 des tirages ou
+  écrire les signes avec des `{{if}}`.
+- Tableau de valeurs de plus de 4 colonnes : sur petit téléphone, le changement de signe sort de l'écran.
+  Tableau **vertical** (`| x | f(x) |`, une ligne par valeur), vérifié par `pnpm voir --petit`.
+- Générateur Python : `r'…\'…'` garde la barre oblique, que l'élève voit (« l\'écart ») ; retirer `\'` à
+  l'écriture (32 modèles publiés l'ont, écart V282 ; Tle comp., 2026-12-13). `{{eval:…;d}}` met la virgule dans
+  l'énoncé mais rend « 0.8 » dans un message d'erreur prévu : y écrire le nombre sans `eval`.
+- Essai local d'un niveau sans classe locale (Tle comp.) : modèle de chapitre « (essai) » aux bons `grades`, lié
+  à un chapitre créé dans une classe d'un autre niveau, plus sa section « Préparation » (`chapter_sections`,
+  `template_id`) ; la capture montre alors deux « Préparation » (celle semée par trigger), sans importance.
+- `db:migrate` et `publier-lot --publier` sont des écritures en prod : refusées à Claude, David les lance.
+- **Relecture des brouillons** : `creer-serie.ts` refuse un modèle non publié, donc pas de série de relecture
+  avant la publication. Adresse : `/dev/modeles?noeud=<niveau>&statut=draft` (tous les brouillons du niveau ;
+  nommer à David ceux d'autres chantiers) (Second degré, 2026-12-12).
+- **Générateur Python** : dans une chaîne brute `r"…"`, `\n\n` reste littéral (deux caractères) ; convertir en vrais
+  sauts de ligne avant d'écrire le JSON (fonction `sauts()` de `docs/wip/questions/series-1spe-second-degre.py`).
+- **Essai local avec Préparation** : un lien modèle → chapitre posé à la main en SQL
+  (`chapter_template_instantiations`) ne recopie pas les sections du modèle (l'appli le fait) ; poser dans le
+  chapitre d'essai une section « Préparation » de `source_id` = la section du modèle, sinon les séries de
+  Préparation tombent en « Non classé ». Section du modèle : `chapter_sections` avec `template_id`.
+  Un `class_chapters` inséré à la main reçoit déjà ses six sections par défaut : poser `source_id` sur sa
+  « Préparation » au lieu d'insérer des sections (sinon la page les montre en double ; Limites, 2026-12-13).
+  Modèle « (essai) » neuf, créé en SQL : il n'a pas de section « Préparation ». L'insérer (`template_id`) **après** le
+  lien : un trigger la recopie dans le chapitre lié, avec `source_id` ; ôter alors la « Préparation » par défaut du
+  chapitre d'essai (poser `source_id` sur elle heurte `chapter_sections_un_lien_par_chapitre`) (6e décimaux, 2026-12-13).
+- **Groupe sans nom de groupe** (le groupe est le nœud) : la page montre le nom du nœud, en minuscule
+  (« droite graduée ») entre des groupes nommés. Donner le nom du découpage (`group_name`), rangement inchangé, et le
+  dire à David (6e décimaux, 2026-12-13).
+  Sans `psql` sur le Mac mini : `docker exec supabase_db_ubumaths psql -U postgres -At -c "…"`.
+- Expression acceptée sous toute forme (aire développée ou factorisée) : `options.constraints.form: 'off'`, sinon
+  `question:specs` rend `bad_form` (Notion de fonction, 2026-12-13).
+- Étapes de correction : pas de « 1. », « 2. » en tête, l'appli les numérote déjà (« 1. 1. » à l'écran).
+- Courbe lue sur petit téléphone : grille au pas 1 jusqu'à 28 illisible ; pas plus large (`grille: 1 ; 4`) et valeurs
+  tirées sur les lignes de la grille.
+- PR de la migration de rangement : la garde `docs:check-a-jour` demande `Doc-inchangée: <raison>` dans le commit
+  (`docs/systeme/base-de-donnees.md` couvre les migrations). `pnpm prevenir` refuse plus de 80 caractères.
+- Pas de `psql` sur le Mac mini : SQL local par `docker exec -i supabase_db_ubumaths psql -U postgres -Atc "…"`.
+  Dans une boucle `while read`, **sans** `-i` : `docker exec -i` avale l'entrée et la boucle s'arrête après la
+  première ligne, en silence (Information chiffrée 2de, 2026-12-13).
+- `git merge origin/main` dans le worktree : commitlint refuse le message par défaut (« Merge … ») et la fusion
+  reste en suspens (le commit suivant l'emporte) ; écrire `git merge -m "chore: fusion de origin/main"`.
+- **Modèle partagé entre une série et la série Algorithmes** par ses variations (une variation en Python, les autres
+  non) : `creer-series-chapitre` le refuse dans le bilan de la partie. L'écarter du bilan dès la composition (Loi
+  binomiale de Tle comp., 2026-12-13 : `bacd052e`, bilan passé de 27 à 26 questions).
+- Essai local : un modèle emprunté peut avoir en local des **niveaux en retard** sur la prod (« niveau T_TECHNO, pas
+  T_COMP… ») ; ajouter le niveau en local par SQL (`array_append(grades, …)`), base locale seulement.
+- **Erreurs prévues de beaucoup de modèles publiés** (44 en Tle comp.) : un générateur par partie, confié à un agent
+  par partie (`pedagogy-expert`, même dossier de sortie, ids disjoints) ; puis un contrôle par script que seuls
+  `expectedErrors` et les specs ajoutées changent, avant la simulation d'`update-published-questions`. Les titres
+  recopiés en commentaire dans `LOTS` peuvent porter une espace insécable : le lint du pre-push la refuse.
+- Page à cocher (`page-a-cocher.ts`) : elle ne dessine pas `vecteurs:` ni `droites:` du bloc solide, que l'appli
+  dessine ; vérifier ces figures dans l'aperçu admin (Vecteurs de l'espace, 2026-12-13).
+- Fraction attendue (`{{eval:1/2}}`) : `0,5` est refusé en « mauvaise forme » sans `acceptDecimal: true` sur la case.
+- `\textcolor` hors `$` est refusé par `question:specs` : écrire `$\textcolor{…}{\text{mot}}$`.
+- Après un commit, `git status` montre `MM` sur un de mes fichiers : index laissé par lint-staged → `git add` du
+  fichier (ou `git restore --staged`), jamais le laisser.
+- Type de commit `data` refusé par commitlint : le fichier des séries se commite en `feat(series): …`.
+- `db:migrate` de la migration de rangement refusé (« inserted before ») quand une migration d'une autre session,
+  plus ancienne, est en attente : stop, puis David lance `pnpm exec supabase db push --include-all --dry-run`
+  (vérifier qu'il ne pousse que des migrations mergées), puis sans `--dry-run` ; prévenir l'autre session (2de
+  calcul, 2026-12-13).
+- `update-published-questions.ts` : la liste des lots et son commentaire d'usage changent dans chaque chantier ; un
+  conflit avec `main` s'y résout en gardant **tous** les lots, puis simulation du lot pour vérifier le fichier. Ne pas
+  le retoucher par `sed 'N;…;P;D'` (BSD) : il perd la dernière ligne du fichier.
+- commitlint limite aussi les **lignes du corps** à 100 caractères, pas seulement l'en-tête.
+- Essai local : le lien modèle → chapitre (`chapter_template_instantiations`) doit être posé **avant** le `source_id`
+  de la section « Préparation » du chapitre, sinon le trigger `modele_lien_garde` refuse (Produit scalaire, 2026-12-13).
+- Message d'erreur prévu qui contient une exponentielle seule (`$e^{x}$`, `$x = e^{X}$`) : `question:specs` le réécrit
+  avec `\exponentialE` et la spec reste rouge ; l'écrire en mots (« l'exponentielle de $x$ ») (Logarithme de Tle spé,
+  2026-12-13). Total de questions d'une composition : le calculer par script, jamais à la main (198 annoncé, 199 réels).
+- `question:specs --template <uuid>` (modèle lu en prod) sort en **code 1** « NON importable » à cause des clés `created_at`,
+  `updated_at`, `created_by` : sans importance pour l'inventaire, lire les lignes `Specs`, `Tirages` et `Avertissement`
+  (Convexité de Tle comp., 2026-12-14).
+- Chapitre déjà fait dans un niveau voisin (Convexité de Tle spé → Tle comp.) : partir de son fichier de séries, retirer ce
+  que le BO du niveau n'a pas, revoir les variations écartées (ln gardé quand il vient plus tôt dans l'année) ; souvent
+  aucun modèle à écrire, et le chantier se fait sans lot ni migration (Convexité de Tle comp., 2026-12-14).
+- Réponse attendue de 5 chiffres ou plus (15 000√3) : jugée « forme non optimale » (espace des milliers) ; choisir des
+  données qui la gardent sous 10 000. Commit du fichier des séries : le type `data` est refusé par commitlint
+  (`feat(series): …`).
+
+- Journal du chantier dans le dépôt principal : `git pull --rebase` **avant** de l'éditer. Édité sur un `main` en
+  retard, il se bloque lui-même : le pre-commit refuse le commit (`main` en retard) et le pull refuse le fichier
+  modifié ; le fichier bloque aussi le pull des autres sessions (Opérations 6e, 2026-12-13).
+- `pr:merger` lancé juste après le push d'une fusion de `main` peut lire l'ancien commit et dire « en conflit avec
+  main » : vérifier `gh pr view <n> --json headRefOid,mergeable`, puis relancer (Division 6e, 2026-12-13).
+- Migration de rangement ajoutée à la PR du lot : le pre-push la refuse (`docs:check-a-jour` réclame
+  `docs/systeme/base-de-donnees.md`) ; un commit porte `Doc-inchangée: migration de données générée, aucun schéma ni
+  code changé.` (ligne ≤ 100 caractères, commitlint) (Calcul intégral de Tle spé, 2026-12-15).
+- Migration de rangement mergée : la lire dans `migration list --linked` **avant** de demander `db:migrate` ; le
+  `db:migrate` d'une autre session a pu l'appliquer déjà (Division 6e, 2026-12-13). Vérifier alors le rangement en prod.
+- Commande `update-published-questions --publier` donnée avec le chemin du **worktree de rangement** : `pr:merger` retire
+  ce worktree au merge, et la commande ne marche plus si David ne l'a pas encore lancée. Le lot est sur `main` depuis
+  la PR du lot : la donner depuis le dépôt principal (`pnpm tsx scripts/update-published-questions.ts --lot …`)
+  (Vecteurs 2de, 2026-12-14).
+  Lot **pas encore sur `main`** : le chemin absolu du script ne suffit pas, il lit le dossier du lot en relatif
+  (`ENOENT … 6e-series-…-erreurs/…json`, rien d'écrit) ; donner `cd <worktree> && pnpm tsx scripts/update-published-questions.ts
+  --lot … --publier` (Proportionnalité 6e, 2026-12-14).
+- `pnpm voir` de la page du chapitre côté prof sur iPhone : image coupée à 6000 px, le bas du bloc (bilans) n'y est
+  pas ; ajouter `--ordi` pour voir la fin du bloc et le tableau du prof (Vecteurs 2de, 2026-12-14).
+- CI rouge sur des tests d'outillage hors sujet (`pr-merger`, `bilan-machine`, `series-chapitre`) en « Test timed out
+  in 5000ms » : runner chargé ; relancer le job (`gh run rerun <id> --failed`), puis `pr:merger` (Opérations 6e).
+- **Case choix ou vrai/faux écrite par l'auteur : pas d'erreur prévue** (le générateur la refuse : « une erreur prévue
+  ne va que dans une case à écriture mathématique ordinaire… » ; `expectedErrorOfChoice` ne sert qu'au QCM tiré des
+  erreurs prévues ; outil n° 124). Ne pas promettre en phase 0 « un message par mauvaise option » : le piège de chaque
+  option va dans la correction (Produit scalaire de Tle spé, 2026-12-14).
+- Erreurs prévues de modèles publiés à coordonnées tirées : beaucoup de candidates égalent la bonne réponse sur un tirage
+  (produit scalaire nul, longueur 1, coordonnée nulle, triangle isocèle). Les faire parcourir sur les tirages par
+  script (l'agent du Produit scalaire : 120 000 à 400 000 tirages par erreur) ; il reste parfois une erreur, ou aucune
+  (avertissement gardé, raison au journal), jamais une erreur qui coïncide.
+- Réponse attendue écrite en calcul sans `{{eval:…}}` (`r*a`) : la bonne réponse est rouge ; `a` seul passe sans bruit
+  (une coquille de nom de variable aussi). Tout entourer de `{{eval:…}}`. Le juge réécrit aussi les messages courts
+  (`$|t|$` → `$\left| t \right|$`, `$x=-3$` → `$x = -3$`).
+- Total de questions annoncé à la composition : le reprendre du **générateur du fichier des séries** (il fait foi), pas
+  de la page à cocher ni d'un compte à part (Loi binomiale de Tle spé, 2026-12-14 : 199 annoncé, 198 réels ; même
+  écart, dans l'autre sens, au Logarithme).
+- Essai local : la base locale peut déjà avoir le **vrai** modèle de chapitre (même id que la prod, avec sa section
+  « Préparation ») ; alors pas de modèle « (essai) » : un `class_chapters` dans la classe locale du niveau, le lien
+  (`chapter_template_instantiations`), puis `source_id` de sa « Préparation » = celle du modèle, et
+  `--modele-de-chapitre <id de prod>` (Loi binomiale de Tle spé, 2026-12-14).
+- Choix d'un problème qui compare deux situations : nommer les situations dans les options (« le jeu A », « Ana »),
+  pas recopier leurs données (« 2 succès sur 4 avec p = 0,6 ») ; vu dans l'aperçu (Loi binomiale de Tle spé).
+- `pr:merger` de la PR du lot retire le worktree : le fichier des séries se fait dans un worktree neuf
+  (`<sujet>-fichier`) ; préparer son générateur et l'essayer en local (ids locaux) avant, dans le worktree du lot.
+- `pnpm question:specs` n'a pas de `--dir` (code 1) : le lancer fichier par fichier (`--file`), en lisant chaque code
+  de sortie (Équations de l'espace, 2026-12-14).
+- Titre d'un modèle neuf identique à un modèle d'un autre chapitre (« Cours : vrai ou faux… ») : la simulation de
+  `create-questions` le refuse ; greper les titres en prod dès la phase 0.
+- Le bloc solide n'a pas de tétraèdre trirectangle (`pyramide triangle` est régulière) : sommets sur les axes →
+  problème sans figure, ou dans un cube.
+- Page du chapitre côté prof pour `pnpm voir` : `/dashboard/teacher/cours/<classId>/<chapterId> --compte prof --ordi`
+  (chapitre d'essai local) ; le bloc « Je vérifie… » et le tableau du prof sont en bas (Sinus et cosinus, 2026-12-14).
+- Un même modèle **deux fois dans une série** (deux items aux variations différentes) est refusé par le schéma
+  (« modèle … présent deux fois »), Préparation comprise : le prévoir dès la composition, en un seul item à
+  `quantity` > 1 sur l'union des variations (Équations de 3e, 2026-12-14 : `779ee55a` ×2 sur v0–v2).
+- Jamais de `| head` derrière une commande d'écriture (`--publier`, même en local) : SIGPIPE peut l'arrêter au milieu ;
+  rediriger dans un fichier du scratchpad.
+- Un modèle **sans programme** rangé dans la série Algorithmes (Euler à la main, « Exemple d'algorithme » du BO) est
+  refusé lui aussi dans le bilan, même validé là en composition : `creer-series-chapitre` regarde la série, pas le
+  modèle. Le mettre dans une seule des deux dès la composition (Primitives de Tle comp., 2026-12-14 : bilan 14 → 13).
+- Titre de groupe déjà pris par un autre chapitre du niveau (« Modéliser une évolution · Problèmes », suites et
+  équations différentielles) : la simulation refuse le titre. Greper les `title` de
+  `scripts/series/chapitres/<GRADE>-*.json` dès la composition ; partie dans le titre
+  (`<nom court> · <partie> · <groupe> · <type>`).
+- Une erreur prévue ne dépasse pas **500 caractères** : une réponse longue à `{{if}}` (coefficients ±1 d'une
+  exponentielle) est refusée ; l'écrire sans les `{{if}}` de coefficient quand les tirages excluent ±1 (Équations
+  différentielles de Tle spé, 2026-12-14, `e02fb162`). Une garde `{{if:…|erreur}}` sans branche « sinon » est jugée
+  « empty » : hors garde, reprendre la valeur d'une erreur précédente (doublon inerte, comme `3dbc5a7b`).
+- Chapitre fait dans un niveau voisin qui en couvre **moins** (Tle comp. → Tle spé) : emprunter ses modèles neufs
+  (`niveauxAcceptes`), écarter les variations fausses dans le niveau plus avancé (« (x + 1)², on développe » est
+  u′u² en Tle spé), et n'écrire que ce que le BO ajoute (Équations différentielles, 2026-12-14 : 7 neufs).
+
+- Erreur prévue qui égale la bonne réponse sur certains tirages : la garder par un `{{if}}` qui la remplace par une autre
+  vraie erreur (le message accepte aussi `{{if}}`) ; la condition refuse `||` : écrire un produit (`a*(a+b)==0`)
+  (Intégration de Tle comp., 2026-12-14). Lot d'erreurs généré dans le worktree : après chaque commit, l'index laissé
+  par lint-staged montre `MM` sur les JSON → `git restore --staged <dossier>`.
+
+- `pnpm prevenir geste "…"` refuse une phrase qui contient un chemin ou une adresse (`/dev/modeles`, « la
+  notification passe par un service extérieur ») : écrire le geste en mots (« relire les 17 brouillons… ») et donner
+  l'adresse dans le message (Statistiques 2de, 2026-12-15).
+- Phase 0 : le point d'un modèle doit être **sur son nœud ou sur la notion de ce nœud** (`curriculum_points.node_id`),
+  sinon `migration-rangement.ts` refuse tout le lot. Un problème de loi uniforme n'a pas « calculer des probabilités »
+  (point rangé sous « densité et aire ») mais la répartition de sa loi ; une simulation par random() se range sous le
+  nœud de son point (« simulation »), la série gardant la notion de son groupe. Lire `node_id` des points dès la phase 0
+  (Lois à densité de Tle comp., 2026-12-15 : 3 rangements sur 13 refusés après la création des brouillons ;
+  Périmètres et aires 6e, même jour : 19 sur 30, nœud = la notion quand le point est sur une sous-notion).
+- Générateur relancé sur un dossier où l'essai local a écrit des ids : il **garde l'id** du fichier existant (un id
+  local) ; retirer la ligne `"id"` des fichiers avant la PR du lot, sinon `create-questions` cherche ces ids en prod.
+- Total de la composition qui compte les cartes de cours pour 0 : le fichier des séries les compte comme items
+  (149 questions + 5 cartes = 154 items, Périmètres et aires 6e) ; le dire, ce n'est pas un écart.
 
 ## 5. Le fichier des séries
 
@@ -115,17 +390,22 @@ dans `scripts/lib/series-chapitre.ts`, et l'exemple est
   le script qui les écrit ;
 - une entrée par série, **dans l'ordre du bloc** : `title`, `series_type`, `notion` (nom lisible),
   `notion_node_id`, `group_name`, `part_name`, `form`, `items` (`modele` = titre, `templateId` lu en
-  prod, `quantity: 1`, `delay: 0`).
+  prod, `quantity: 1`, `delay: 0`, et au besoin `variations` : les numéros, depuis 0, des variations
+  retenues, comme le choix du prof dans l'appli). `variations` écarte d'un modèle emprunté les variations
+  hors programme à ce moment de l'année (ln avant son chapitre, cosinus en Tle comp.) ; `quantity` n'en
+  dépasse pas le nombre (Continuité de Tle comp., 2026-12-13).
 
 Générer le fichier à partir de la composition validée et des ids lus en prod, jamais à la main. Puis :
 
 1. **Simulation contre la prod** : `pnpm tsx scripts/series/creer-series-chapitre.ts --fichier <f>` →
    toutes les séries prêtes, 0 refus, les chapitres liés listés. Un modèle refusé (non publié, autre niveau)
    → corriger la composition ou demander à David d'ajouter le niveau.
-2. **Essai en base locale**, sur une **copie** du fichier sans ids, dans le scratchpad
+2. **Essai en base locale**, sur une **copie** du fichier (ids de modèles gardés, sans `base` ni ids de série), dans le scratchpad
    (`set -a; . ./.env.local; set +a`, `--modele-de-chapitre <modèle local>`, `--modeles-par-titre`) :
    enregistrées, rattachées, publiées ; une relance n'écrit rien ; puis `pnpm voir` de la page du chapitre
-   avec un élève local : parties, groupes, bilans en fin de partie, 0 erreur de console. ⛔ Jamais
+   avec un élève local : parties, groupes, bilans en fin de partie, 0 erreur de console. Pas de modèle de
+   chapitre du niveau en local : en créer un « (essai) » lié à un chapitre de la classe locale du niveau
+   (service role, base locale seulement) ; classe sans élève → page du chapitre côté prof (`--compte prof`). ⛔ Jamais
    `--publier` en local sur le fichier du dépôt (le script refuse).
 3. **David lance l'écriture en prod** (`!`) sur le fichier **de ma branche**, avec des **chemins
    absolus** vers le worktree. Le script écrit les ids et `base` dans ce fichier, donc sur ma branche :
@@ -141,7 +421,19 @@ par le script : une différence entre le fichier et la base est signalée, et se
 
 ## 6. Finir
 
+- Journal archivé (`git mv` vers `docs/archive/wip/`) : ses liens relatifs `questions/…` cassent et le pre-push refuse
+  (`check-doc-links`) ; les réécrire en `../../wip/questions/…` avant le commit (Proportionnalité 6e, 2026-12-14).
 - Journal : « Reprendre ici » à jour, puis versement (rien de neuf dans `docs/systeme/` d'ordinaire : le
   bloc est décrit une fois pour toutes ; un piège neuf va dans ce skill).
 - Ce que la démarche a appris qui vaudra pour le chapitre suivant : l'ajouter ici, dans les règles ou
   les pièges.
+- Journal d'année : cocher le chapitre (nombre de séries, fichier), remplir sa ligne « Préparations à revoir ».
+- **Préparations des autres années** (David, 2026-12-13) : relire le tableau « Préparations à revoir » des
+  journaux d'année des niveaux **suivants** (2de → 1re spé, Tle ; 1re spé → Tle spé, Tle comp. ; collège → 2de).
+  Si les modèles publiés par ce chapitre (Cours surtout) comblent une ligne « À revoir quand… », le dire à David
+  avec la ligne et les modèles. Une Préparation déjà en base se complète par le fichier du chapitre, jamais dans
+  l'appli (outil n° 123) : ajouter les modèles dans ses `items` (Cours en tête), puis simulation, où la ligne
+  dit « à compléter : + n modèle(s) — … », et `--publier` par David. Seuls des ajouts sont écrits : un retrait,
+  un ordre ou un réglage changé reste signalé ; une série verrouillée par une évaluation commencée aussi.
+  Un niveau dont tous les chapitres ont leurs séries : relire de même toutes les lignes qui l'attendaient.
+- Puis écrire à David : « Bon moment pour `/clear`. Chapitre suivant : **`/series-chapitre <niveau>`** ».

@@ -10,7 +10,8 @@ import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, promote, type CalcSession } from '../calcul';
+import { runInput, promote } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 
 function session(): CalcSession {
 	return { atelier: new Atelier(), engine: new WebReplEngine() };

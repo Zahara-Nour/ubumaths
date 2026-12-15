@@ -137,7 +137,11 @@ describe('dupliquer une fiche garde les lignes des cadres', () => {
 		['avec sections', true]
 	])('fiche %s : chaque exercice de la copie a le réglage de l’original', async (_, sections) => {
 		const id = await seedWorksheet(sections);
-		const response = await duplicateWorksheet({ locals, params: { id } } as never);
+		const response = await duplicateWorksheet({
+			locals,
+			params: { id },
+			url: new URL('http://localhost/test')
+		} as never);
 		expect(response.status).toBe(201);
 		const { worksheet } = await response.json();
 

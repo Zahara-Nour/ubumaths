@@ -14,7 +14,7 @@ import 'mathlive';
 import type { MathfieldElement } from 'mathlive';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
-import { runInput, type CalcResult } from '#lib/atelier/calcul.ts';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 import { commandCatalog } from '#lib/atelier/commands.ts';
 import { calcTextOf, commandWords, fieldLatexFromText } from '#lib/atelier/natural-input.ts';
 
@@ -97,5 +97,19 @@ describe('le texte passe par le champ MathLive sans perdre de sens', () => {
 		});
 		expect(examples.length).toBeGreaterThan(20);
 		expect(lost).toEqual([]);
+	});
+});
+
+// V218 : MathLive range le ′ tapé en `f^{\prime}`, que la conduite ne lisait pas
+describe('f′ tapé au clavier dans le champ (V218)', () => {
+	it.each([
+		["f'(x)=3x", "f'(x)=3x"],
+		["f''(x)=3x", "f''(x)=3x"],
+		["f'(2)", "f'(2)"]
+	])('%s', (typed, text) => {
+		field.value = '';
+		field.executeCommand(['typedText', typed]);
+		expect(field.value).toContain('\\prime');
+		expect(calcTextOf(field.value, words)).toEqual({ ok: true, text });
 	});
 });

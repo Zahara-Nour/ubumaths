@@ -1,0 +1,328 @@
+{
+	"id": "13b56c66-6128-4370-98c2-dc639ae87553",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > formes indéterminées",
+		"point": "TSPE-583"
+	},
+	"title": "Méthode : quelle méthode pour calculer cette limite",
+	"description": "Choisir la méthode pour une limite : opérations, terme prépondérant, croissances comparées, encadrement, quantité conjuguée",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)=x^2+\\dfrac{1}{x}$. Quelle méthode choisir ? (On ne calcule pas la limite.)\n\n```choix\n- opérations sur les limites, directement\n- factoriser par le terme prépondérant\n- utiliser les croissances comparées\n- encadrer, puis théorème des gendarmes\n- multiplier par la quantité conjuguée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2\\to+\\infty$ et $\\dfrac{1}{x}\\to0$ : pas de forme indéterminée.",
+					"Les opérations concluent directement : **la somme tend vers $+\\infty$**."
+				]
+			},
+			"hint": "Cherche d'abord la limite de chaque morceau : y a-t-il une forme indéterminée, et de quel type ?"
+		},
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)=3x^3-5x^2+1$. Quelle méthode choisir ? (On ne calcule pas la limite.)\n\n```choix\n- factoriser par le terme prépondérant\n- opérations sur les limites, directement\n- utiliser les croissances comparées\n- encadrer, puis théorème des gendarmes\n- multiplier par la quantité conjuguée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3x^3\\to+\\infty$ et $-5x^2\\to-\\infty$ : forme « $\\infty-\\infty$ ».",
+					"Pour un polynôme, on **factorise par le terme de plus haut degré** : $3x^3\\left(1-\\dfrac{5}{3x}+\\dfrac{1}{3x^3}\\right)$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de chaque morceau : y a-t-il une forme indéterminée, et de quel type ?"
+		},
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)=x^2\\mathrm{e}^{-x}$. Quelle méthode choisir ? (On ne calcule pas la limite.)\n\n```choix\n- utiliser les croissances comparées\n- opérations sur les limites, directement\n- factoriser par le terme prépondérant\n- encadrer, puis théorème des gendarmes\n- multiplier par la quantité conjuguée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2\\to+\\infty$ et $\\mathrm{e}^{-x}\\to0$ : forme « $\\infty\\times0$ ».",
+					"Un produit de puissance et d'exponentielle : **croissances comparées**, $\\dfrac{x^2}{\\mathrm{e}^{x}}\\to0$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de chaque morceau : y a-t-il une forme indéterminée, et de quel type ?"
+		},
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)=\\dfrac{\\cos x}{x}$. Quelle méthode choisir ? (On ne calcule pas la limite.)\n\n```choix\n- encadrer, puis théorème des gendarmes\n- opérations sur les limites, directement\n- factoriser par le terme prépondérant\n- utiliser les croissances comparées\n- multiplier par la quantité conjuguée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos x$ n'a pas de limite : les opérations ne s'appliquent pas.",
+					"Mais $\\cos x$ est **borné** : on **encadre** $-\\dfrac{1}{x}\\leqslant\\dfrac{\\cos x}{x}\\leqslant\\dfrac{1}{x}$ pour $x>0$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de chaque morceau : y a-t-il une forme indéterminée, et de quel type ?"
+		},
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)=\\sqrt{x+1}-\\sqrt{x}$. Quelle méthode choisir ? (On ne calcule pas la limite.)\n\n```choix\n- multiplier par la quantité conjuguée\n- opérations sur les limites, directement\n- factoriser par le terme prépondérant\n- utiliser les croissances comparées\n- encadrer, puis théorème des gendarmes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Forme « $\\infty-\\infty$ » avec deux racines carrées.",
+					"On **multiplie par la quantité conjuguée** $\\sqrt{x+1}+\\sqrt{x}$ : $f(x)=\\dfrac{1}{\\sqrt{x+1}+\\sqrt{x}}$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de chaque morceau : y a-t-il une forme indéterminée, et de quel type ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "opérations",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : terme prépondérant",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : croissances comparées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : encadrement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quantité conjuguée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "terme prépondérant",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : croissances comparées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : encadrement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quantité conjuguée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "croissances comparées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : terme prépondérant",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : encadrement",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quantité conjuguée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "encadrement",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : terme prépondérant",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : croissances comparées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quantité conjuguée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "quantité conjuguée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : opérations",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : terme prépondérant",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : croissances comparées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : encadrement",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

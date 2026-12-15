@@ -1,0 +1,47 @@
+{
+	"id": "583d6552-e822-4a11-9404-646ada03c82b",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "TCOMP-324"
+	},
+	"title": "Cours : interpoler et extrapoler avec un ajustement (carte)",
+	"description": "Carte de cours : interpoler (dans l'intervalle observé), extrapoler (au-delà, moins sûr), y pour x donné, x pour y donné, rang d'une année",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veut dire interpoler ? extrapoler ? Lequel est le plus risqué ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une fois l'ajustement $y=ax+b$ trouvé, on s'en sert pour **estimer**.",
+					"**Interpoler** : estimer une valeur à l'intérieur de l'intervalle des valeurs observées. **Extrapoler** : estimer au-delà ; c'est moins sûr, la tendance peut ne pas durer.",
+					"$y$ pour un $x$ donné : remplacer $x$ dans $ax+b$. $x$ pour un $y$ donné : résoudre $ax+b=y$ (ou une inéquation, pour un seuil).",
+					"Quand $x$ est le **rang** d'une année, calculer d'abord le rang de l'année cherchée, et revenir à l'année à la fin."
+				]
+			},
+			"hint": "À l'intérieur ou au-delà des valeurs observées ?"
+		},
+		{
+			"statement": "Avec l'ajustement $y=ax+b$, comment estimer $y$ pour un $x$ donné ? Et $x$ pour un $y$ donné ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une fois l'ajustement $y=ax+b$ trouvé, on s'en sert pour **estimer**.",
+					"**Interpoler** : estimer une valeur à l'intérieur de l'intervalle des valeurs observées. **Extrapoler** : estimer au-delà ; c'est moins sûr, la tendance peut ne pas durer.",
+					"$y$ pour un $x$ donné : remplacer $x$ dans $ax+b$. $x$ pour un $y$ donné : résoudre $ax+b=y$ (ou une inéquation, pour un seuil).",
+					"Quand $x$ est le **rang** d'une année, calculer d'abord le rang de l'année cherchée, et revenir à l'année à la fin."
+				]
+			},
+			"hint": "Remplacer, ou résoudre."
+		}
+	],
+	"testSpecs": []
+}

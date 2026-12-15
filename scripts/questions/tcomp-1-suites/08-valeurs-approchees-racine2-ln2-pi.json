@@ -1,0 +1,52 @@
+{
+	"id": "4c1a5c19-cc93-4935-96c4-76d06092a01c",
+	"rangement": {
+		"noeud": "Suites > Limites de suites",
+		"point": "TCOMP-218"
+	},
+	"title": "Valeurs approchées de √2, ln 2 et π en Python",
+	"description": "Écrire en Python la méthode de Héron (√2), la somme alternée de ln 2 et la somme de Leibniz (π), sans factorielle",
+	"grades": ["T_COMP"],
+	"level": 5,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ définie par $u_0=1$ et $u_{n+1}=\\dfrac{1}{2}\\left(u_n+\\dfrac{2}{u_n}\\right)$ converge vers $\\sqrt{2}$ (méthode de Héron).\n\nÉcris la fonction `heron(n)` qui renvoie $u_n$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: heron\ndepart: |\n  def heron(n):\n      u = 1\n      for k in range(...):\n          ...\n      return u\nsolution: |\n  def heron(n):\n      u = 1\n      for k in range(n):\n          u = (u + 2 / u) / 2\n      return u\nessais: heron(0) ; heron(1) ; heron(3) ; heron(10)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"On part de `u = 1` et on applique $n$ fois la relation : `range(n)`.",
+					"`u = (u + 2 / u) / 2` : $u_1=1{,}5$, $u_2\\approx1{,}4167$, $u_3\\approx1{,}414216$, déjà très proche de $\\sqrt{2}\\approx1{,}414214$."
+				]
+			},
+			"hint": "Combien de fois faut-il appliquer la relation pour aller de $u_0$ à $u_n$ ?"
+		},
+		{
+			"statement": "La somme $S_n=1-\\dfrac{1}{2}+\\dfrac{1}{3}-\\dfrac{1}{4}+\\cdots+\\dfrac{(-1)^{n+1}}{n}$ (pour $n\\geqslant1$) se rapproche de $\\ln 2$ quand $n$ grandit.\n\nÉcris la fonction `approx_ln2(n)` qui renvoie $S_n$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: approx_ln2\ndepart: |\n  def approx_ln2(n):\n      s = 0\n      for k in range(...):\n          ...\n      return s\nsolution: |\n  def approx_ln2(n):\n      s = 0\n      for k in range(1, n + 1):\n          s = s + (-1) ** (k + 1) / k\n      return s\nessais: approx_ln2(1) ; approx_ln2(2) ; approx_ln2(5) ; approx_ln2(1000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"`k` va de $1$ à $n$ : `range(1, n + 1)`.",
+					"Le terme numéro $k$ est $\\dfrac{(-1)^{k+1}}{k}$ : `(-1) ** (k + 1) / k`, positif pour $k$ impair."
+				]
+			},
+			"hint": "Le signe change à chaque terme : $(-1)^{k+1}$ vaut $1$ pour $k$ impair et $-1$ pour $k$ pair."
+		},
+		{
+			"statement": "La somme $S_n=4\\left(1-\\dfrac{1}{3}+\\dfrac{1}{5}-\\dfrac{1}{7}+\\cdots+\\dfrac{(-1)^{n}}{2n+1}\\right)$ se rapproche de $\\pi$ quand $n$ grandit (formule de Leibniz).\n\nÉcris la fonction `approx_pi(n)` qui renvoie $S_n$. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: approx_pi\ndepart: |\n  def approx_pi(n):\n      s = 0\n      for k in range(...):\n          ...\n      return ...\nsolution: |\n  def approx_pi(n):\n      s = 0\n      for k in range(n + 1):\n          s = s + (-1) ** k / (2 * k + 1)\n      return 4 * s\nessais: approx_pi(0) ; approx_pi(1) ; approx_pi(4) ; approx_pi(1000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"blanks": [],
+			"correction": {
+				"steps": [
+					"`k` va de $0$ à $n$ : `range(n + 1)`. Le terme numéro $k$ est $\\dfrac{(-1)^k}{2k+1}$.",
+					"On multiplie la somme par $4$ à la fin : `return 4 * s`. La convergence est lente : `approx_pi(1000)` ne donne que deux décimales justes, $3{,}14$."
+				]
+			},
+			"hint": "Écris d'abord la somme entre parenthèses, puis multiplie-la par $4$."
+		}
+	]
+}

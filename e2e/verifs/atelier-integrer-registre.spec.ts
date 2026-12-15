@@ -46,3 +46,23 @@ test('angle quelconque : réponse ET étapes en degrés', async ({ page }) => {
 	expect(derived.latex).toContain('20{}^{\\circ}');
 	await page.screenshot({ path: test.info().outputPath('degres.png'), fullPage: false });
 });
+
+// V222 (décision de David du 2026-12-06) : la parité est montrée avant l'IPP
+// cyclique, et « On sort le signe − » ne vient qu'après, le moins écrit
+test('IPP cyclique : la parité du sinus est une étape', async ({ page }) => {
+	const answer = await calc(page, '.intégrer e^x sin(-2x)');
+	await answer.line.getByRole('button', { name: /Comment/ }).click();
+	const steps = answer.line.locator('.etapes');
+	await expect(steps).toContainText('La fonction sinus est impaire');
+	const text = (await steps.textContent()) ?? '';
+	expect(text.indexOf('impaire')).toBeLessThan(text.indexOf('On sort le signe'));
+	// La console est basse : on amène l'étape de parité sous les yeux
+	const title = steps.getByText('La fonction sinus est impaire').first().locator('..');
+	await expect(title.locator('math-span')).toHaveText(
+		'\\sin\\left( -2 x \\right) = -\\sin\\left( 2 x \\right)'
+	);
+	await title.scrollIntoViewIfNeeded();
+	// Laisser MathLive dessiner la formule avant la capture
+	await page.waitForTimeout(500);
+	await page.screenshot({ path: test.info().outputPath('parite.png'), fullPage: false });
+});

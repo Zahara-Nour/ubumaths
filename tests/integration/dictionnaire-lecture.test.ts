@@ -7,8 +7,8 @@
  * docs/wip/dictionnaire-en-base-spec.md :
  *   1. le site lit exactement les entrées du fichier d'origine, suivies des 4 mots
  *      de la lecture ajoutés le 2026-10-11 (migration 20261016090300) ;
- *   3. une lecture est gardée 90 secondes, l'admin relit tout de suite ;
- *   4. une entrée masquée disparaît, y compris pour l'admin (à qui la RLS la
+ *   3. une lecture est gardée 90 secondes, le prof relit tout de suite ;
+ *   4. une entrée masquée disparaît, y compris pour le prof (à qui la RLS la
  *      montre) : le résultat est partagé par tous les visiteurs.
  * Et la contrainte `dictionary_entries_image_same_site` (20261013090000).
  *
@@ -50,7 +50,7 @@ const CLIENT_OPTIONS = { auth: { persistSession: false, autoRefreshToken: false 
 
 let service: SupabaseClient<Database>;
 let anon: SupabaseClient<Database>;
-let adminClient: SupabaseClient<Database>;
+let teacherClient: SupabaseClient<Database>;
 
 // ============================================================================
 // FONCTIONS
@@ -100,8 +100,8 @@ describe('Dictionnaire en base — lecture par le site (loadDictionary)', () => 
 		await cleanupAllTestData();
 		service = createClient<Database>(SUPABASE_URL, SERVICE_KEY, CLIENT_OPTIONS);
 		anon = createClient<Database>(SUPABASE_URL, ANON_KEY, CLIENT_OPTIONS);
-		const admin = await TestData.profile().withRole('admin').create();
-		adminClient = await signedIn(admin.email);
+		const teacher = await TestData.profile().withRole('teacher').create();
+		teacherClient = await signedIn(teacher.email);
 		await seedEntry('visible', false);
 		await seedEntry('masquée', true);
 	});
@@ -126,15 +126,17 @@ describe('Dictionnaire en base — lecture par le site (loadDictionary)', () => 
 		);
 	});
 
-	it('4. une entrée masquée n’est lue ni par un visiteur, ni par l’admin', async () => {
+	it('4. une entrée masquée n’est lue ni par un visiteur, ni par le prof', async () => {
 		expect(seeded(await loadDictionary(anon, { fresh: true }))).toEqual([`${TAG} visible`]);
-		// La RLS montre l'entrée masquée à l'admin : le filtre de lecture doit l'écarter
-		const { data } = await adminClient
+		// La RLS montre l'entrée masquée au prof (écart D43) : le filtre de lecture doit l'écarter
+		const { data } = await teacherClient
 			.from('dictionary_entries')
 			.select('id')
 			.like('term', `${TAG}%`);
 		expect(data).toHaveLength(2);
-		expect(seeded(await loadDictionary(adminClient, { fresh: true }))).toEqual([`${TAG} visible`]);
+		expect(seeded(await loadDictionary(teacherClient, { fresh: true }))).toEqual([
+			`${TAG} visible`
+		]);
 	});
 
 	it('3. une lecture est réutilisée pendant 90 s ; une lecture fraîche voit le changement', async () => {
@@ -145,7 +147,7 @@ describe('Dictionnaire en base — lecture par le site (loadDictionary)', () => 
 		const memo = await loadDictionary(anon, { now: now + 60_000 });
 		expect(memo).toBe(first);
 		expect(seeded(memo)).not.toContain(`${TAG} ajoutée`);
-		// Lecture fraîche (admin qui vient d'enregistrer) : l'ajout est là
+		// Lecture fraîche (prof qui vient d'enregistrer) : l'ajout est là
 		expect(seeded(await loadDictionary(anon, { fresh: true, now: now + 60_000 }))).toContain(
 			`${TAG} ajoutée`
 		);

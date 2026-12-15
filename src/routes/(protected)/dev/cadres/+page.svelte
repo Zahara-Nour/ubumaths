@@ -1,16 +1,20 @@
 <!--
-	Page de mise au point : cadres arrondis autour d'une formule (MathLive 0.111.1)
+	Page de mise au point : cadres arrondis autour d'une formule (MathLive 0.111.4)
 	==============================================================================
 
 	Encadre une large palette d'expressions (fractions, grandes parenthèses,
-	racines, matrices…) avec le cadre des solutions (`colorLatex`, par
-	`\htmlStyle`), à côté de `\enclose{roundedbox}` pour comparaison, plus un
-	champ libre. Rendu par le même chemin que le résultat attendu : markdown en
+	racines, matrices…) avec le cadre des solutions (`colorLatex` :
+	cadre mesuré et dessiné par-dessus, `measured-frame.ts`), à côté de `\bbox` et de `\enclose{roundedbox}` pour
+	comparaison, plus un champ libre. En bas, le bloc aligné de la correction
+	d'une réponse fausse (`alignedComparisonMarkdown`). Rendu par le même chemin que le résultat attendu : markdown en
 	ligne → `<math-span>`, locale fr.
 -->
 <script lang="ts">
 	import InlineMarkdown from '#lib/components/markdown/InlineMarkdown.svelte';
-	import { colorLatex } from '#lib/questions/expected-result-markdown.ts';
+	import {
+		alignedComparisonMarkdown,
+		colorLatex
+	} from '#lib/questions/expected-result-markdown.ts';
 
 	// Types
 	interface Sample {
@@ -101,14 +105,48 @@
 	const VARIANTS: Variant[] = [
 		{
 			label: 'Cadre des solutions',
-			note: '\\htmlStyle — celui de l’application (colorLatex)',
+			note: 'mesuré par-dessus — celui de l’application (colorLatex)',
 			frame: (latex) => colorLatex(latex, 'correct', true)
+		},
+		{
+			label: 'bbox',
+			note: '\\bbox — taille juste, coins carrés',
+			frame: (latex) =>
+				String.raw`\textcolor{${COLOR}}{\bbox[3px, border: 1px solid ${COLOR}]{${latex}}}`
 		},
 		{
 			label: 'roundedbox',
 			note: '\\enclose{roundedbox} — pour comparaison',
 			frame: (latex) =>
 				String.raw`\textcolor{${COLOR}}{\enclose{roundedbox}[1px solid ${COLOR}]{${latex}}}`
+		}
+	];
+
+	/**
+	 * Correction d'une réponse fausse (`ExpectedResultView`) : `lhs ≠ réponse`, puis
+	 * `= solution` encadrée, alignées sur la relation (`alignedComparisonMarkdown`)
+	 */
+	const ALIGNED_CASES: Array<{ label: string; lhs: string; answer: string; solution: string }> = [
+		{ label: 'Entiers', lhs: 'x', answer: '3', solution: '-2' },
+		{ label: 'Fraction', lhs: 'x', answer: '3', solution: String.raw`-\frac{9}{7}` },
+		{
+			label: 'Fractions des deux côtés',
+			lhs: String.raw`\frac{1}{2}+\frac{1}{3}`,
+			answer: String.raw`\frac{2}{5}`,
+			solution: String.raw`\frac{5}{6}`
+		},
+		{
+			label: 'Racine d’une fraction',
+			lhs: 'r',
+			answer: '1',
+			solution: String.raw`\sqrt{\frac{3}{4}}`
+		},
+		{ label: 'Puissance', lhs: 'A', answer: '6x', solution: 'x^2+5x' },
+		{
+			label: 'Ensemble',
+			lhs: 'S',
+			answer: String.raw`\{2\}`,
+			solution: String.raw`\left\{-2;\frac{1}{3}\right\}`
 		}
 	];
 
@@ -196,6 +234,32 @@
 			</tbody>
 		</table>
 	</div>
+
+	<section class="space-y-3">
+		<h2 class="text-xl font-semibold">Réponse fausse, puis solution (bloc aligné)</h2>
+		<p class="text-muted-foreground">
+			Le bloc de la correction : la solution encadrée sous la réponse, le « = » sous le « ≠ ».
+		</p>
+		<table class="w-full border-collapse" class:large>
+			<tbody>
+				{#each ALIGNED_CASES as c (c.label)}
+					<tr data-aligned-case={c.label}>
+						<td class="sample-label">{c.label}</td>
+						<td>
+							<InlineMarkdown
+								content={alignedComparisonMarkdown(
+									c.lhs,
+									'≠',
+									{ index: 0, value: c.answer, context: 'math', status: 'incorrect' },
+									c.solution
+								)}
+							/>
+						</td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	</section>
 </div>
 
 <style>
@@ -205,6 +269,7 @@
 			var(--color-green-700, #15803d),
 			var(--color-green-400, #4ade80)
 		);
+		--expected-incorrect: light-dark(var(--color-red-700, #b91c1c), var(--color-red-400, #f87171));
 	}
 
 	th,

@@ -1,0 +1,286 @@
+{
+	"id": "4a9d6e7c-16f9-4b05-bbc3-048c1d2a7e4a",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-356"
+	},
+	"title": "Méthode : comparer f(a) et f(b), que regarder ?",
+	"description": "Choisir la démarche, sans calculer : carré de deux positifs (ordre conservé), de deux négatifs (ordre renversé), de signes contraires (distances à 0), inverse de deux négatifs (décroissante sur la branche), de signes contraires (le signe suffit) (pièges : « décroissante » pour des signes contraires, ordre gardé pour le carré de négatifs)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sans calculer, comment comparer $1{,}3^2$ et $1{,}7^2$ ?\n\n```choix\n- les deux nombres sont positifs, et la fonction carré est croissante sur $\\left[0\\,;+\\infty\\right[$ : l'ordre est conservé, $1{,}3^2<1{,}7^2$\n- la fonction carré est décroissante : l'ordre est renversé, $1{,}3^2>1{,}7^2$\n- on ne peut pas : la fonction carré n'est pas monotone sur $\\mathbb{R}$\n- on ne peut pas : il faut calculer les deux carrés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1{,}3$ et $1{,}7$ sont dans $\\left[0\\,;+\\infty\\right[$, où la fonction carré est $\\textcolor{{{color:primary.0}}}{\\text{croissante}}$ : $1{,}3<1{,}7$ donne $1{,}3^2<1{,}7^2$.",
+					"La fonction carré n'est décroissante que sur $\\left]-\\infty\\,;0\\right]$. Elle n'est pas monotone sur $\\mathbb{R}$, mais elle l'est sur un intervalle qui contient les deux nombres : cela suffit."
+				]
+			},
+			"hint": "Regarde d'abord le signe des deux nombres, puis les variations de la fonction sur un intervalle qui les contient tous les deux."
+		},
+		{
+			"statement": "Sans calculer, comment comparer $(-3{,}1)^2$ et $(-2{,}4)^2$ ?\n\n```choix\n- les deux nombres sont négatifs, et la fonction carré est décroissante sur $\\left]-\\infty\\,;0\\right]$ : l'ordre est renversé, $(-3{,}1)^2>(-2{,}4)^2$\n- $-3{,}1<-2{,}4$ et la fonction carré conserve l'ordre : $(-3{,}1)^2<(-2{,}4)^2$\n- le carré d'un nombre négatif est négatif : $(-3{,}1)^2<(-2{,}4)^2$\n- on ne peut pas : la fonction carré n'est pas monotone sur $\\mathbb{R}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-3{,}1$ et $-2{,}4$ sont dans $\\left]-\\infty\\,;0\\right]$, où la fonction carré est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$ : $-3{,}1<-2{,}4$ donne $(-3{,}1)^2>(-2{,}4)^2$.",
+					"La fonction carré ne conserve l'ordre que pour des positifs ; un carré n'est jamais négatif ; elle est monotone sur $\\left]-\\infty\\,;0\\right]$, qui contient les deux nombres."
+				]
+			},
+			"hint": "Regarde d'abord le signe des deux nombres, puis les variations de la fonction sur un intervalle qui les contient tous les deux."
+		},
+		{
+			"statement": "Sans calculer, comment comparer $(-1{,}7)^2$ et $1{,}2^2$ ?\n\n```choix\n- les nombres sont de signes contraires : comparer leurs distances à $0$ ; $1{,}7>1{,}2$, donc $(-1{,}7)^2>1{,}2^2$\n- $-1{,}7<1{,}2$ et la fonction carré est croissante : $(-1{,}7)^2<1{,}2^2$\n- un nombre négatif a un carré plus petit qu'un nombre positif : $(-1{,}7)^2<1{,}2^2$\n- $-1{,}7<1{,}2$ et la fonction carré est décroissante : $(-1{,}7)^2>1{,}2^2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux nombres opposés ont le même carré : $(-1{,}7)^2=1{,}7^2$. On compare donc $\\textcolor{{{color:primary.0}}}{\\text{les distances à 0}}$ : $1{,}7>1{,}2$, et sur $\\left[0\\,;+\\infty\\right[$ la fonction carré est croissante.",
+					"Aucun intervalle où la fonction carré est monotone ne contient $-1{,}7$ et $1{,}2$ : ni « croissante », ni « décroissante » ne s'applique. Et $(-1{,}7)^2$ est positif."
+				]
+			},
+			"hint": "Regarde d'abord le signe des deux nombres, puis les variations de la fonction sur un intervalle qui les contient tous les deux."
+		},
+		{
+			"statement": "Sans calculer, comment comparer $\\dfrac{1}{-5}$ et $\\dfrac{1}{-2}$ ?\n\n```choix\n- les deux nombres sont négatifs, et la fonction inverse est décroissante sur $\\left]-\\infty\\,;0\\right[$ : l'ordre est renversé, $\\dfrac{1}{-5}>\\dfrac{1}{-2}$\n- la fonction inverse est croissante sur $\\left]-\\infty\\,;0\\right[$ : $\\dfrac{1}{-5}<\\dfrac{1}{-2}$\n- $\\dfrac{1}{5}<\\dfrac{1}{2}$, et le signe moins ne change rien : $\\dfrac{1}{-5}<\\dfrac{1}{-2}$\n- on ne peut pas : les deux inverses sont négatifs\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-5$ et $-2$ sont dans $\\left]-\\infty\\,;0\\right[$, où la fonction inverse est $\\textcolor{{{color:primary.0}}}{\\text{décroissante}}$ : $-5<-2$ donne $\\dfrac{1}{-5}>\\dfrac{1}{-2}$, soit $-0{,}2>-0{,}5$.",
+					"Le signe moins renverse l'ordre : $\\dfrac{1}{5}<\\dfrac{1}{2}$ donne $-\\dfrac{1}{5}>-\\dfrac{1}{2}$. Deux nombres négatifs se comparent comme les autres."
+				]
+			},
+			"hint": "Regarde d'abord le signe des deux nombres, puis les variations de la fonction sur un intervalle qui les contient tous les deux."
+		},
+		{
+			"statement": "Sans calculer, comment comparer $\\dfrac{1}{-3}$ et $\\dfrac{1}{2}$ ?\n\n```choix\n- regarder les signes : $\\dfrac{1}{-3}<0<\\dfrac{1}{2}$\n- $-3<2$ et la fonction inverse est décroissante : $\\dfrac{1}{-3}>\\dfrac{1}{2}$\n- comparer $3$ et $2$ : $3>2$, donc $\\dfrac{1}{-3}<\\dfrac{1}{2}$ car l'inverse renverse l'ordre\n- on ne peut pas : la fonction inverse n'est pas définie en $0$, entre les deux nombres\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un inverse a le signe de son nombre : $\\dfrac{1}{-3}$ est négatif, $\\dfrac{1}{2}$ est positif. $\\textcolor{{{color:primary.0}}}{\\text{Le signe suffit}}$.",
+					"La fonction inverse est décroissante sur chaque branche, pas sur $\\mathbb{R}\\setminus\\{0\\}$ : « décroissante » ne s'applique pas à deux nombres de signes contraires. Comparer $3$ et $2$ oublie le signe de $-3$."
+				]
+			},
+			"hint": "Regarde d'abord le signe des deux nombres, puis les variations de la fonction sur un intervalle qui les contient tous les deux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "positifs, croissante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : décroissante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas monotone sur ℝ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : il faut calculer",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "négatifs, décroissante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ordre conservé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carré négatif",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas monotone sur ℝ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "distances à 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : croissante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : négatif plus petit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : décroissante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "négatifs, décroissante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : croissante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe ignoré",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "le signe suffit",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : décroissante",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3 et 2 comparés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

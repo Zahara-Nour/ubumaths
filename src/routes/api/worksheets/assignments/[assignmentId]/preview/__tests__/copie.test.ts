@@ -9,6 +9,7 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
+import { MOCK_GUIDANCE } from '#lib/server/worksheets/__tests__/student-assignment-view-mock.ts';
 import {
 	selectedColumns,
 	tableMock,
@@ -27,6 +28,17 @@ import {
 
 const currentUser = vi.hoisted(() => ({ id: '' }));
 
+// Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/worksheets/student-assignment-view.ts', async () =>
+	(
+		await import('#lib/server/worksheets/__tests__/student-assignment-view-mock.ts')
+	).reachesEveryAssignment()
+);
+vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) =>
+	(await import('#lib/server/worksheets/__tests__/track-labels-mock.ts')).allLinesInTrack(
+		await importOriginal()
+	)
+);
 vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireRole: async () => ({ user: { id: currentUser.id } }),
 	// Garde commune simulée : la session vient de `locals.safeGetSession` (le prof)
@@ -74,6 +86,8 @@ function supabase(
 	exercise: object = twoLevelExercise(),
 	config: Record<string, unknown> = {}
 ): TableMock {
+	// L'API élève lit le guidage par sa vue (groupe de l'élève, sinon la distribution)
+	MOCK_GUIDANCE.level = guidanceLevel;
 	return tableMock({
 		worksheet_assignments: {
 			data: {
@@ -105,6 +119,7 @@ function supabase(
 				[
 					{
 						id: WE_ID,
+						line_id: WE_ID,
 						position: 1,
 						points: null,
 						custom_instructions: null,
@@ -177,7 +192,7 @@ describe('Aperçu d’affectation : la copie de l’élève', () => {
 		// Contenu de la VERSION de la ligne, jamais l'ancien contenu de l'exercice
 		expect(JSON.stringify(view)).not.toContain('PERIME');
 		const expected = resolveWorksheetExerciseCopy(
-			{ id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
+			{ line_id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
 			assignmentCopyScope(
 				{
 					id: ASSIGNMENT_ID,

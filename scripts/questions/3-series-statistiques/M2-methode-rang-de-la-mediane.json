@@ -1,0 +1,124 @@
+{
+	"id": "f51430d2-e6b6-4d38-9d8f-af8638c86243",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > médiane",
+		"point": "3-056"
+	},
+	"title": "Méthode : le rang de la médiane",
+	"description": "Choisir le rang de la médiane sans calculer : N = 30 → moyenne des 15e et 16e valeurs, N = 25 → 13e (pièges : N/2, rang non entier, milieu du tableau)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une série est donnée par un tableau d'effectifs ; son effectif total est $30$.\n\nLa médiane de cette série est…\n\n```choix\n- la moyenne de la $15^{\\text{e}}$ et de la $16^{\\text{e}}$ valeur\n- la $15^{\\text{e}}$ valeur\n- la $15{,}5^{\\text{e}}$ valeur\n- La valeur écrite au milieu de la ligne des valeurs du tableau\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$30$ est pair : il y a deux valeurs au milieu, de rangs $\\dfrac{30}{2}=15$ et $16$.",
+					"La médiane est la moyenne de la $15^{\\text{e}}$ et de la $16^{\\text{e}}$ valeur."
+				]
+			},
+			"hint": "Effectif impair : une seule valeur au milieu. Effectif pair : deux valeurs au milieu, on en fait la moyenne."
+		},
+		{
+			"statement": "Une série est donnée par un tableau d'effectifs ; son effectif total est $25$.\n\nLa médiane de cette série est…\n\n```choix\n- la $13^{\\text{e}}$ valeur\n- la $12^{\\text{e}}$ valeur\n- la $12{,}5^{\\text{e}}$ valeur\n- La valeur écrite au milieu de la ligne des valeurs du tableau\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$25$ est impair : la médiane est la valeur de rang $\\dfrac{25+1}{2}=13$.",
+					"Il y a $12$ valeurs avant elle et $12$ après."
+				]
+			},
+			"hint": "Effectif impair : une seule valeur au milieu. Effectif pair : deux valeurs au milieu, on en fait la moyenne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "moyenne des 15e et 16e",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 15e",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 15,5e",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de la ligne",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "13e",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 12e",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 12,5e",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de la ligne",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

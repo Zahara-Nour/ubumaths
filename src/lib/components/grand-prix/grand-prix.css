@@ -1,0 +1,52 @@
+/*
+ * Grand Prix de Phynances — habillage commun au tableau et au téléphone
+ * (maquette validée le 2026-12-10) : vert de pelouse, blanc des lisses, or du
+ * vainqueur. Couleurs propres au jeu, les mêmes en thème clair et sombre.
+ * Importé par les pages du Grand Prix seulement.
+ */
+
+.gp-scene {
+	--gp-turf: #0d3a2b;
+	--gp-turf-2: #124a37;
+	--gp-gold: #f6b81c;
+	--gp-ink: #2b1d00;
+	--gp-ok: #1e9e57;
+	--gp-ko: #d6402a;
+	color-scheme: dark;
+	background: linear-gradient(var(--gp-turf), var(--gp-turf-2));
+	color: #f3f7f4;
+}
+
+.gp-display {
+	font-family: 'Lora', Georgia, 'Times New Roman', serif;
+	font-weight: 900;
+	line-height: 1.05;
+}
+
+.gp-gold {
+	color: var(--gp-gold);
+}
+
+.gp-button-gold {
+	background: var(--gp-gold);
+	color: var(--gp-ink);
+}
+.gp-button-gold:hover:not(:disabled) {
+	background: #ffc93d;
+}
+
+.gp-pop {
+	animation: gp-pop 0.35s ease-out;
+}
+@keyframes gp-pop {
+	from {
+		transform: scale(0.6);
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.gp-pop {
+		animation: none;
+	}
+}

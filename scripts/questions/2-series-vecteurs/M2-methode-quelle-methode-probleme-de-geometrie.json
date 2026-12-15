@@ -1,0 +1,336 @@
+{
+	"id": "bfc9252f-b849-4f57-ad54-b3853346845d",
+	"rangement": {
+		"noeud": "Géométrie > Vecteurs",
+		"point": "2-493"
+	},
+	"title": "Méthode : problème de géométrie, quelle méthode",
+	"description": "Choisir l'outil : déterminant (alignement, parallélisme), AB = DC (parallélogramme), longueurs (rectangle, isocèle), Chasles et milieu (pièges : longueurs pour l'alignement, AB = CD, colinéarité pour l'angle droit)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un repère, on veut démontrer que les points $A$, $B$ et $C$ sont alignés. Quelle méthode choisit-on ?\n\n```choix\n- calculer $\\det\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)$ et vérifier qu'il est nul\n- calculer $AB$, $AC$ et $BC$ et vérifier que $AB=AC$\n- calculer les coordonnées du milieu de $[AB]$\n- vérifier que $\\overrightarrow{AB}=\\overrightarrow{AC}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Alignés $\\iff$ $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ colinéaires $\\iff$ $\\textcolor{{{color:primary.0}}}{\\det\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)=0}$."
+				]
+			},
+			"hint": "Que veut-on démontrer : un alignement, un parallélisme, une égalité de longueurs, un angle droit ?"
+		},
+		{
+			"statement": "Dans un repère, on veut démontrer que $ABCD$ est un parallélogramme. Quelle méthode choisit-on ?\n\n```choix\n- vérifier que $\\overrightarrow{AB}=\\overrightarrow{DC}$ (mêmes coordonnées)\n- vérifier que $\\overrightarrow{AB}=\\overrightarrow{CD}$\n- vérifier que $\\det\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)=0$\n- vérifier que $AB=BC$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$ABCD$ parallélogramme $\\iff$ $\\textcolor{{{color:primary.0}}}{\\overrightarrow{AB}=\\overrightarrow{DC}}$ (ou : $[AC]$ et $[BD]$ ont le même milieu)."
+				]
+			},
+			"hint": "Que veut-on démontrer : un alignement, un parallélisme, une égalité de longueurs, un angle droit ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on veut démontrer que le triangle $ABC$ est rectangle. Quelle méthode choisit-on ?\n\n```choix\n- calculer $AB^2$, $AC^2$ et $BC^2$ et appliquer la réciproque du théorème de Pythagore\n- vérifier que $\\det\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)=0$\n- vérifier que $\\overrightarrow{AB}=\\overrightarrow{BC}$\n- calculer les coordonnées du milieu de $[BC]$ seulement\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un angle droit se démontre ici par les longueurs : si $\\textcolor{{{color:primary.0}}}{BC^2=AB^2+AC^2}$, le triangle est rectangle en $A$.",
+					"Un déterminant nul dirait que $A$, $B$, $C$ sont alignés : ce ne serait plus un triangle."
+				]
+			},
+			"hint": "Que veut-on démontrer : un alignement, un parallélisme, une égalité de longueurs, un angle droit ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on veut démontrer que le triangle $ABC$ est isocèle en $A$. Quelle méthode choisit-on ?\n\n```choix\n- calculer $AB$ et $AC$ et vérifier qu'elles sont égales\n- vérifier que $\\overrightarrow{AB}=\\overrightarrow{AC}$\n- vérifier que $\\det\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)=0$\n- calculer $BC$ seulement\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Isocèle en $A$ : $\\textcolor{{{color:primary.0}}}{AB=AC}$, deux longueurs.",
+					"$\\overrightarrow{AB}=\\overrightarrow{AC}$ voudrait dire $B=C$."
+				]
+			},
+			"hint": "Que veut-on démontrer : un alignement, un parallélisme, une égalité de longueurs, un angle droit ?"
+		},
+		{
+			"statement": "Dans un repère, on veut démontrer que les droites $(AB)$ et $(CD)$ sont parallèles. Quelle méthode choisit-on ?\n\n```choix\n- calculer $\\det\\left(\\overrightarrow{AB},\\overrightarrow{CD}\\right)$ et vérifier qu'il est nul\n- vérifier que $AB=CD$\n- vérifier que $[AB]$ et $[CD]$ ont le même milieu\n- calculer $\\det\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(AB)\\parallel(CD)$ $\\iff$ $\\overrightarrow{AB}$ et $\\overrightarrow{CD}$ colinéaires $\\iff$ $\\textcolor{{{color:primary.0}}}{\\det\\left(\\overrightarrow{AB},\\overrightarrow{CD}\\right)=0}$.",
+					"Des longueurs égales ne disent rien de la direction."
+				]
+			},
+			"hint": "Que veut-on démontrer : un alignement, un parallélisme, une égalité de longueurs, un angle droit ?"
+		},
+		{
+			"statement": "Sans repère, on sait que $I$ est le milieu de $[AB]$ et on veut exprimer $\\overrightarrow{MA}+\\overrightarrow{MB}$ en fonction de $\\overrightarrow{MI}$. Quelle méthode choisit-on ?\n\n```choix\n- écrire $\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$ et $\\overrightarrow{MB}=\\overrightarrow{MI}+\\overrightarrow{IB}$ (Chasles), avec $\\overrightarrow{IA}+\\overrightarrow{IB}=\\vec{0}$\n- placer un repère et calculer des longueurs\n- écrire $\\overrightarrow{MA}+\\overrightarrow{MB}=\\overrightarrow{AB}$\n- utiliser le déterminant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chasles fait apparaître $I$, et $I$ milieu donne $\\overrightarrow{IA}+\\overrightarrow{IB}=\\vec{0}$ : $\\textcolor{{{color:primary.0}}}{\\overrightarrow{MA}+\\overrightarrow{MB}=2\\overrightarrow{MI}}$."
+				]
+			},
+			"hint": "Que veut-on démontrer : un alignement, un parallélisme, une égalité de longueurs, un angle droit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "déterminant",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : longueurs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : vecteurs égaux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "AB = DC",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : AB = CD",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : alignement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : côtés consécutifs égaux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : colinéarité",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : vecteurs égaux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu seul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "deux longueurs",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : vecteurs égaux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : alignement",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une seule longueur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "det(AB, CD)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : longueurs",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même milieu",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : det(AB, AC)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Chasles et milieu",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : longueurs",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme confondue avec AB",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : déterminant",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

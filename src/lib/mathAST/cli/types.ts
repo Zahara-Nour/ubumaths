@@ -6,8 +6,10 @@
  */
 
 import type { MathNode } from '../types';
+import type { RenderedStep } from '../common/step-renderer-base';
 import type { EvalState } from './core/eval-state';
 import type { UnderCondition } from '../pedagogical-simplify/under-condition';
+import type { AnswerAsymptote, AnswerCoordinate, AnswerPoint, AnswerQuantity } from './web/types';
 
 // =============================================================================
 // Input/Output Formats
@@ -63,8 +65,12 @@ export type ErrorCode =
 	| 'PARAMETER_DEPENDS'
 	/** `.eval` : valeur interdite (dénominateur nul, racine d'un négatif…) — message en français, destiné à l'élève */
 	| 'VALUE_FORBIDDEN'
+	/** Égalité ou comparaison qui cite un objet en attente d'une valeur (`f(2) = 4`, f(x) = a x) : message en français, destiné à l'élève */
+	| 'VALUE_AWAITED'
 	/** Comparaison que le calcul ne tranche pas (`2 ≈ 2`, `x > 1` sans valeur) : message en français, destiné à l'élève */
-	| 'RELATION_UNDECIDABLE';
+	| 'RELATION_UNDECIDABLE'
+	/** Réciproque refusée, le message cite des formules en `$…$` (`f⁻¹` par intervalle) : message en français, destiné à l'élève */
+	| 'NOT_BIJECTIVE';
 
 /**
  * Structured error for command execution
@@ -128,6 +134,8 @@ export interface CommandResult {
 	 * écriture tapée pour un résultat exact trop long (`exactTooLong`).
 	 */
 	readonly answer?: string;
+	/** Les étapes que le calcul rend avec sa réponse (`.reciprocal` : résoudre, renommer, ensembles). */
+	readonly steps?: readonly RenderedStep[];
 	/**
 	 * La simplification qui CHANGERAIT le domaine, à côté de `answer` qui le
 	 * garde (`x/x` : `1`, pour x ≠ 0) — ce que `avec` / `dans` autorisent
@@ -162,6 +170,36 @@ export interface CommandResult {
 	 * conclusion et la limite ; `.résoudre u(n) = 4` : les solutions écartées).
 	 */
 	readonly note?: string;
+
+	/** La réponse (ou le refus) porte sur les rangs entiers d'une suite, pas sur ℝ. */
+	readonly onRanks?: true;
+
+	/**
+	 * `.solve` : les solutions rangées, dans l'ordre (`solution1`, `solution2`…),
+	 * à pleine précision (C10a-N4, PR C10a de `registre-reference`).
+	 */
+	readonly quantities?: readonly AnswerQuantity[];
+
+	/**
+	 * `.solve` : les points de la réponse, triés par abscisse (PR C10b-1) ;
+	 * `.variations` : ses extremums (PR C10b-2).
+	 */
+	readonly points?: readonly AnswerPoint[];
+
+	/**
+	 * `.variations f dans I` : réponse en extremums approchés (PR C10b-2) ;
+	 * `.tangent` : pente mesurée (PR C10b-3).
+	 */
+	readonly approached?: true;
+
+	/** `.tangent` : tangente verticale (PR C10b-3). */
+	readonly verticalTangent?: true;
+
+	/** `.integrate f de a à b` : la valeur de l'intégrale (PR C10b-3). */
+	readonly integral?: AnswerCoordinate;
+
+	/** `.asymptotes` : les asymptotes rangées (PR C10b-4). */
+	readonly asymptotes?: readonly AnswerAsymptote[];
 }
 
 // =============================================================================

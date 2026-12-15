@@ -1,0 +1,47 @@
+{
+	"id": "8a868817-e74b-41bb-b9a8-c581871ffc96",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Cours : la notation scientifique",
+	"description": "Carte de cours : a × 10ⁿ avec 1 ⩽ a < 10, exemples, signe de l'exposant",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la notation scientifique d'un nombre ? Donne celle de $3\\,200$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **notation scientifique** d'un nombre positif est l'écriture $a\\times10^{n}$, où $1\\leqslant a<10$ (un seul chiffre, non nul, avant la virgule) et $n$ est un entier relatif.",
+					"$3\\,200=3{,}2\\times10^{3}$ et $0{,}0045=4{,}5\\times10^{-3}$.",
+					"Un nombre plus grand que $10$ a un exposant positif ; un nombre plus petit que $1$, un exposant négatif.",
+					"$32\\times10^{4}$ et $0{,}5\\times10^{3}$ ne sont pas des notations scientifiques."
+				]
+			},
+			"hint": "Combien de chiffres avant la virgule ?"
+		},
+		{
+			"statement": "Écris $0{,}0045$ en notation scientifique. Quel est le signe de l'exposant ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **notation scientifique** d'un nombre positif est l'écriture $a\\times10^{n}$, où $1\\leqslant a<10$ (un seul chiffre, non nul, avant la virgule) et $n$ est un entier relatif.",
+					"$3\\,200=3{,}2\\times10^{3}$ et $0{,}0045=4{,}5\\times10^{-3}$.",
+					"Un nombre plus grand que $10$ a un exposant positif ; un nombre plus petit que $1$, un exposant négatif.",
+					"$32\\times10^{4}$ et $0{,}5\\times10^{3}$ ne sont pas des notations scientifiques."
+				]
+			},
+			"hint": "Le nombre est-il plus petit que $1$ ?"
+		}
+	],
+	"testSpecs": []
+}

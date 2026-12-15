@@ -6,8 +6,10 @@ couvre:
   - scripts/questions/publier-lot.ts
   - scripts/questions/sonde-courbes.ts
   - scripts/questions/sonde-figures.ts
+  - scripts/questions/sonde-operations.ts
   - scripts/questions/sonde-cubes.ts
   - scripts/questions/sonde-collections.ts
+  - scripts/questions/sonde-horloges.ts
   - scripts/lib/page-a-cocher.ts
   - scripts/lib/lot-questions.ts
   - scripts/lib/lignes-a-sonder.ts
@@ -20,13 +22,14 @@ couvre:
   - scripts/questions/garde-niveaux-tags.ts
   - scripts/series/creer-serie.ts
   - scripts/lib/serie-fichier.ts
+verifie: 2026-12-08
 ---
 
 # Couvrir un niveau en modèles de questions — démarche, choix et pièges
 
-> Rédigé le 2026-10-26, après le chantier « questions » du CP (journal
+> Rédigé le 2026-10-26 ; revérifiée en entier le 2026-12-08 (`verifie:`). Écrit après le chantier « questions » du CP (journal
 > [questions-progress.md](../wip/questions-progress.md)) : 84 points, 9 lots (A1-A6, H, B1-B3,
-> M, C), 72 modèles publiés. Skill : `couvrir-niveau` ([.claude/skills/couvrir-niveau/](../../.claude/skills/couvrir-niveau/SKILL.md)).
+> M, C), 72 modèles publiés (non vérifié le 2026-12-08). Skill : `couvrir-niveau` ([.claude/skills/couvrir-niveau/](../../.claude/skills/couvrir-niveau/SKILL.md)).
 
 **But** : que chaque point du programme d'un niveau ait au moins un modèle de question juste,
 dans ses bornes, rangé sur le nœud de son point et tagué de ce point. Vocabulaire :
@@ -66,6 +69,8 @@ Les **bornes** de chaque point (plages, formats, exemples de réussite du BO) :
 `cycle4.json` (5, 4, 3) sous `[niveau].points[code]` ; lycée sous `bornes/lycee/`. Elles font foi
 pour les plages des variables **et** pour le corrigé.
 
+_Vérifié le 2026-12-08._
+
 ## 2. Vérifier l'existant
 
 **D'abord la passe déjà faite** : le chantier « arbre des notions » a jugé chaque modèle du primaire
@@ -81,6 +86,8 @@ notions du corrigé — un « × » dans un corrigé de CP est hors programme). 
 
 Modèles non tagués : un point du niveau, d'un niveau **suivant** (permis), ou aucun (à dire à
 David). Les corrections passent avant les lots neufs (§ 7).
+
+_Vérifié le 2026-12-08._
 
 ## 3. Classer les points sans modèle
 
@@ -143,6 +150,8 @@ ne trouve rien, on relit **chaque ligne du BO**. Skill : `/automatismes` (liste 
 - **Fiche d'automatismes** (série figée) : un bloc publié est signalé à David, qui décide. Pour
   le calcul, les proportions, les fonctions, les statistiques et les probabilités, il a répondu non.
 
+_Vérifié le 2026-12-08._
+
 ## 3 bis. Les outils qui existent déjà
 
 À relire **avant** de classer un point en C ou de proposer un outil : un point classé C à tort
@@ -151,20 +160,20 @@ coûte un chantier. Détail de chaque bloc : [ubumark.md § Blocs spéciaux](../
 
 **Afficher** (blocs ubumark, dans l'énoncé, le corrigé ou un choix de QCM) :
 
-| Bloc                                                                                                                           | Ce qu'il montre                                                                         |
-| ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| ` ```variation `                                                                                                               | tableau de variations (et de signes)                                                    |
-| ` ```trig `                                                                                                                    | cercle trigonométrique                                                                  |
-| ` ```courbe `                                                                                                                  | courbe de fonction, moteur du grapheur ([grapheur.md](../systeme/grapheur.md))          |
-| ` ```line `                                                                                                                    | droite graduée                                                                          |
-| ` ```probtree `                                                                                                                | arbre de probabilités                                                                   |
-| ` ```barres `, `circulaire`, `histogramme`, `frequences-cumulees`, `tableau-croise`, `loi`, `simulation`, `effectifs`, `nuage` | statistiques (`stat-chart`) ; `tableau-croise` à trous pour compléter                   |
-| ` ```figure `                                                                                                                  | figure de géométrie (DSL `geometry-core`, [geometrie/](../systeme/geometrie/README.md)) |
-| ` ```horloge `                                                                                                                 | cadran                                                                                  |
-| ` ```operation `                                                                                                               | opération posée (addition, soustraction, multiplication, division)                      |
-| ` ```collection `                                                                                                              | jetons, cubes, barres de dix, paquets                                                   |
-| ` ```monnaie `                                                                                                                 | pièces et billets en euros                                                              |
-| tableau markdown, image, ` ```qr `                                                                                             | tableaux, images fixes, QR code                                                         |
+| Bloc                                                                                                                                                 | Ce qu'il montre                                                                         |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| ` ```variation `                                                                                                                                     | tableau de variations (et de signes)                                                    |
+| ` ```trig `                                                                                                                                          | cercle trigonométrique                                                                  |
+| ` ```courbe `                                                                                                                                        | courbe de fonction, moteur du grapheur ([grapheur.md](../systeme/grapheur.md))          |
+| ` ```line `                                                                                                                                          | droite graduée                                                                          |
+| ` ```probtree `                                                                                                                                      | arbre de probabilités                                                                   |
+| ` ```barres `, `circulaire`, `histogramme`, `frequences-cumulees`, `boite-a-moustaches`, `tableau-croise`, `loi`, `simulation`, `effectifs`, `nuage` | statistiques (`stat-chart`) ; `tableau-croise` à trous pour compléter                   |
+| ` ```figure `                                                                                                                                        | figure de géométrie (DSL `geometry-core`, [geometrie/](../systeme/geometrie/README.md)) |
+| ` ```horloge `                                                                                                                                       | cadran                                                                                  |
+| ` ```operation `                                                                                                                                     | opération posée (addition, soustraction, multiplication, division)                      |
+| ` ```collection `                                                                                                                                    | jetons, cubes, barres de dix, paquets                                                   |
+| ` ```monnaie `                                                                                                                                       | pièces et billets en euros                                                              |
+| tableau markdown, image, ` ```qr `                                                                                                                   | tableaux, images fixes, QR code                                                         |
 
 **Répondre** (ce que l'élève saisit ou fait) :
 
@@ -203,16 +212,15 @@ programmes et les natures d'une case).
 
 **Hors questions, réutilisables comme briques** : le grapheur (`/grapheur`), l'Atelier,
 les constructions animées (`constructions-v2` : règle, compas, équerre, rapporteur), le champ
-glisser-déposer `StructureField` (en prod, mais pas encore branché aux questions), Blockly (à
-venir comme vraie fonctionnalité).
-
-⚠️ **Géométrie en refonte** (2026-10) : case « figure », figure de travail, QCM en cases et
-`deplacable:` bougent dans le chantier `figure-et-choix`. Lire son
-« Reprendre ici » (`docs/wip/`) avant de proposer un modèle ou un outil de géométrie.
+glisser-déposer `StructureField` (pas branché aux questions : seulement `/dev/structure` et
+`/demo/structure`), Blockly (éditeurs de blocs de la tortue et du programme de calcul,
+`src/lib/components/blockly/`).
 
 **Manquent encore** : **une seule liste, [outils-manquants.md](../wip/outils-manquants.md)** (gestes à
 créer, transformations géométriques, points à trancher). La lire avant de classer un point en C ;
 un point classé C s'y ajoute, au geste qui le couvre.
+
+_Vérifié le 2026-12-08._
 
 ## 3 ter. Créer l'outil qui manque (classe C)
 
@@ -242,6 +250,8 @@ Un point de classe C n'est pas laissé sans modèle : je propose l'outil.
 
 Outils encore à créer : [outils-manquants.md](../wip/outils-manquants.md).
 
+_Vérifié le 2026-12-08._
+
 ## 4. Phase 0 d'un lot
 
 Pour chaque modèle, proposer à David, en français et sans écrire de fichier :
@@ -255,6 +265,8 @@ Pour chaque modèle, proposer à David, en français et sans écrire de fichier 
 
 Les décisions vont dans le journal, section « Lot X : décisions (David, date) ».
 
+_Vérifié le 2026-12-08._
+
 ## 5. Écrire le lot
 
 Dans un worktree (`git worktree add -b feat/questions-<lot> ../ubumaths-wt-questions origin/main`) :
@@ -265,6 +277,13 @@ Dans un worktree (`git worktree add -b feat/questions-<lot> ../ubumaths-wt-quest
    **ni `theme`, ni `domain`, ni `subdomain`** (ancien quadruplet, ADR 0035 : refusés à la
    lecture) ; le `modele()` des anciens scripts de lot les écrit encore, à retirer en copiant le
    gabarit. Il ne porte pas d'`id` tant que le modèle n'est pas créé.
+   **Énoncés** : règles de [enonces-redaction.md](enonces-redaction.md) (2026-12-15) — la phrase à
+   trou remplace la question ; consigne courte à l'impératif avec un point, prise dans la liste fermée des
+   consignes communes et mise en `exerciseInstruction` (l'énoncé ne garde que la formule) ; équations :
+   `Résous.` (ℝ implicite), case `x = ?` au collège, `S = ?` dès la Seconde. `create-questions`
+   **refuse** un modèle neuf qui ne les suit pas (une ligne par écart) et avertit pour un modèle déjà en
+   base (`statementStyleIssues`, depuis le 2026-12-15) ; consigne d'exercice : `modele(…, instruction='Calcule.')`
+   du gabarit `lot-c.py`.
 2. Chaque modèle a des `testSpecs` : un juste par variation, et les **erreurs typiques** de
    l'élève en `incorrect`.
    **Erreurs prévues** (chantier `idees-format`, idée 3 ; décision de David du 2026-11-21) : le
@@ -286,6 +305,9 @@ d'additionner.", "label": "Soustraction au lieu d'addition"}]`. `answer` s'écri
    variation à une seule case qui en a trois peut se poser en QCM (le prof coche « en QCM »,
    idée 4) ; ne pas inventer une valeur au hasard pour atteindre trois. Le juge compare la
    **valeur** : une écriture fausse de même valeur (`2^3` pour `8`) n'est pas une erreur prévue.
+   Une case qui pourrait en porter et n'en a aucune est **signalée** par `checkTemplate` (donc par
+   `pnpm question:specs`) : « Avertissement : aucune erreur prévue : variation 1 (case 1)… », une
+   ligne par modèle, sans effet sur le verdict (2026-12-13).
    ⚠️ Le message est réécrit à la résolution (`$10^{3}$` → `$10^3$`, `$b-a$` → `$b - a$`) :
    l'écrire, et l'écrire dans la spec, sous sa forme réécrite, sinon la spec est rouge.
    **Coup de pouce** (idée 5, décision de David du 2026-11-22) : chaque variation en a un.
@@ -332,6 +354,13 @@ principe, chaque bloc ``figure passé au moteur de l'appli (`parseFigure` puis
    Lot d'horloges ou de droites graduées : `pnpm tsx scripts/questions/sonde-horloges.ts --dir …`, même
    principe, chaque bloc ` ```horloge ` et ` ```line ` (énoncé, corrigé, horloges d'un choix) passé à son
    parseur → **0 problème** (heure refusée, point hors de la droite : les specs ne le voient pas).
+   Lot d'opérations posées : `pnpm tsx scripts/questions/sonde-operations.ts --dir …`, même principe,
+   chaque bloc ` ```operation ` (énoncé, choix, corrigé) passé à `parseOperationContent` → **0 problème** ;
+   elle signale aussi deux grilles identiques dans un même énoncé (QCM « Quelle opération est bien
+   posée ? » : `alignement: gauche` et `droite` donnent la même grille quand les deux nombres ont
+   autant de chiffres en tout, 12,5 et 3,75 ; les specs ne le voient pas).
+   Elle signale encore un bloc `placer: oui` (outil 119) dont les nombres arrivent **déjà bien
+   placés** (même forme, `41 + 19` : rien à décaler ; lot `operation-placer`, 2026-12-10).
    Lot de formules (lycée) : passer chaque formule `$…$` des aperçus (`question:specs --apercu 40`) à
    `validateLatex` de `mathlive/ssr` **et** compter les accolades : `validateLatex` ne signale que les
    commandes inconnues et les environnements mal fermés, pas `\frac{1` ni `\sqrt{2}}` (vu le 2026-11-02,
@@ -343,6 +372,8 @@ principe, chaque bloc ``figure passé au moteur de l'appli (`parseFigure` puis
    `localhost` sont partagés entre les ports, donc avec la session de David sur 5173 (2026-11-15).
 5. PR des fichiers seuls (« revue : aucune, contenu » ; `Doc-inchangée: contenu`), CI verte,
    merge.
+
+_Vérifié le 2026-12-08._
 
 ## 6. En prod : brouillons, rangement, tags
 
@@ -417,12 +448,14 @@ principe, chaque bloc ``figure passé au moteur de l'appli (`parseFigure` puis
    `pnpm db:migrate` depuis le dépôt
    principal (les 4 conditions de `CLAUDE.md`), puis vérifier en prod : nœud, un tag, brouillon.
 
+_Vérifié le 2026-12-08._
+
 ## 7. Corriger un modèle déjà en prod
 
 Relevé MCP (contenu complet, md5, nœuds, points, tags, **0 donnée d'élève**) ; instantané dans
 `docs/wip/<chantier>/etat-prod-<date>/` (ses md5 = prod) ; nouveau contenu écrit par le script
 de lot, `checkTemplate` vert ; **David** lance `create-questions --publier --mettre-a-jour`
-(remplace contenu, description et délai ; `--dir` en chemin absolu du worktree, cf. § 6). Le script de lot réécrit les fichiers **sans leur `id`** :
+(remplace description, délai, variations, `shared`, options, specs et `grades` ; `--dir` en chemin absolu du worktree, cf. § 6). Le script de lot réécrit les fichiers **sans leur `id`** :
 le remettre (`git diff`) avant de lancer, sinon le lot est bloqué (homonyme en base). Niveau ou tag **ajouté** à un modèle déjà rangé → `rangement: { niveauxAjoutes, pointsAjoutes }` et la migration générée du § 6 ; retrait de tag ou de niveau → migration à la main.
 
 Modèle **publié** (`--mettre-a-jour` ne le touche pas) : **contenu** (variations, specs,
@@ -453,8 +486,9 @@ Changement de nœud, retrait de tag ou de niveau, statut d'un publié (ce que la
 consultatif des tags et la garde « tous ou aucun » :
 `20261130180239_questions_automatismes_lycee_calcul_niveaux_et_retags.sql`). Le
 rollback écrit **garde l'état laissé par la migration** (nœud, niveaux, statut, tags) : sans
-cette garde, une saisie faite depuis serait écrasée en silence. Copies de test publiées : un
-niveau chacune (`idx_question_templates_unique_category`).
+cette garde, une saisie faite depuis serait écrasée en silence.
+
+_Vérifié le 2026-12-08._
 
 ## 8. Relecture dans `/dev/modeles`, puis publication
 
@@ -482,7 +516,7 @@ plus la relecture dans `/dev/modeles`.
    ```
    Une fiche par fichier du lot, **un exemple par variation tiré par le vrai générateur**
    (`generateInstance`, graine fixe : page reproductible). Les blocs `figure`, `monnaie`,
-   `collection`, `horloge` et `courbe` sont dessinés par les scènes de l'appli (à construire :
+   `collection`, `horloge`, `courbe`, `partage`, `patron` et `robot` sont dessinés par les scènes de l'appli (à construire :
    réserve, plan vide, et la construction juste à part) ; un bloc `figure-a-completer` montre la
    figure de départ, et à part la construction juste en vert, calculée par les fonctions de la
    correction de l'appli (`solutionLines`, `solutionPoints`) pour trois vérifications : droite à
@@ -535,7 +569,7 @@ scripts/questions/<niveau>-0-<thème> --ids <id8>,…` ; chaque fichier porte so
    ```
    Retrouve chaque fichier en base par son `id` (titre et niveau doivent concorder), un modèle
    par fichier, et joue les **contrôles de la publication**
-   (`publishTemplates` en simulation : contrôle de l'admin, collisions de catégorie). Un seul
+   (`publishTemplates` en simulation : contrôle complet de l'admin). Un seul
    refus, et rien n'est écrit. **David** le lance avec `--publier`, puis le statut `published`
    est relu en base. Un modèle déjà publié est laissé tel quel : relancer reprend une
    publication interrompue. Il **alerte** (sans bloquer) si un tag d'un modèle du lot a un niveau
@@ -543,6 +577,8 @@ scripts/questions/<niveau>-0-<thème> --ids <id8>,…` ; chaque fichier porte so
 4. **Garde des niveaux**, après la migration de rangement et avant la publication :
    `pnpm tsx scripts/questions/garde-niveaux-tags.ts` (lecture seule, toute la base) liste les
    modèles tagués d'un point dont le niveau manque à `grades`, et sort en code 1 s'il y en a.
+
+_Vérifié le 2026-12-08._
 
 ## 8 bis. Une série de modèles publiés
 
@@ -583,6 +619,8 @@ pnpm tsx scripts/series/creer-serie.ts --fichier scripts/series/<nom>.json --pub
   le niveau, la description et les modèles. Une série verrouillée (un élève l'a commencée) est
   refusée par la base, et le script le dit.
 
+_Vérifié le 2026-12-08._
+
 ## 9. Pièges
 
 - **Un point par modèle** (ADR 0020) ; deux points → deux modèles.
@@ -592,10 +630,9 @@ pnpm tsx scripts/series/creer-serie.ts --fichier scripts/series/<nom>.json --pub
 - Prénoms écrits dans le texte ; montants en `$n~\unit{€}$`, jamais « : » juste après un montant
   ([notation-unites.md](notation-unites.md)).
 - **Niveaux numérotés dès l'écriture** (pas de migration de niveaux après coup) :
-  `--mettre-a-jour` ne change pas le niveau ; corriger après coup = migration + fichiers (CE1
-  lot 1, 2026-10-27). Un modèle créé sans thème ni domaine (depuis le 2026-11-04) n'entre plus
-  dans l'index d'unicité de l'ancienne catégorie (`idx_question_templates_unique_category`,
-  retiré au lot 4b d'`automaths-arbre`) ; seuls les anciens modèles y restent soumis.
+  `--mettre-a-jour` ne change pas le niveau (`level`) ; corriger après coup = migration + fichiers
+  (CE1 lot 1, 2026-10-27). L'index d'unicité de l'ancienne catégorie
+  (`idx_question_templates_unique_category`) n'existe plus (migration `20261104224856`).
 - Modèle tagué d'un point d'un autre niveau (1TECHNO, 1GEN compris) : `grades` porte les **deux** niveaux (`['2', '1_SPE']`), le
   cahier de texte filtrant `grades` par égalité exacte.
 - **Réponses refusées en `bad_form` sans erreur de l'élève** (1re spé) : décimal sans
@@ -655,6 +692,11 @@ pnpm tsx scripts/series/creer-serie.ts --fichier scripts/series/<nom>.json --pub
   bonne écriture (`5,2 × 10⁻⁴`). Un motif de puissance fixe la base du tirage (`(-{{a}})^n:integer`),
   sinon `(−4)²` passe pour une puissance de (−2). Le gras autour d'une formule dans le `message` d'un
   motif (`**plus petite que $1$**`) s'affiche avec ses étoiles : pas de gras dans un message.
+- **Pièges vus en 3e** (problèmes, 2026-12-12) : le juge réécrit aussi les crochets et les parenthèses
+  (`[AB]` → `\left[ AB \right]`, `-(-10)` → `\left( -10 \right)`) et écrit les décimaux avec un point dans
+  les messages d'erreur prévue : tourner le message autrement (« le milieu de la corde »), sans décimal. Une
+  spec `bad_form` déclare `constraintViolations: ['form']`. En notation scientifique, `1 × 10^{23}` est jugé
+  perfectible : exclure la mantisse 1 des tirages (`mod(m*c,100)!=0`).
 - **Modèle commun à deux niveaux qu'un autre chantier couvre** (CM1 + CM2) : `grades` des deux niveaux, tag des deux
   points, et prévenir la session de l'autre niveau (message, plus une ligne dans son journal) pour qu'elle retire
   ces points de ses lots.
@@ -691,3 +733,5 @@ couvert` dans un **commit** de la PR, pas dans son corps.
   vérifie ensuite en base. Sa commande tourne dans le dépôt principal : `--dir` en chemin absolu
   du worktree, toujours (§ 6).
 - Cas réels des élèves d'abord : pas de chasse aux cas exotiques.
+
+_Vérifié le 2026-12-08._

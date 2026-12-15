@@ -44,9 +44,27 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, it, expect } from 'vitest';
 import {
+	countAlerts,
 	deliveredNotice,
 	deadNight,
+	faillesLine,
+	faillesPrBody,
 	formatSummary,
+	installedVersions,
+	isMonday,
+	majorBumps,
+	lockMajors,
+	lockMajorBumps,
+	auditFixFailed,
+	parseAudit,
+	parseFaillesPr,
+	parseOverrides,
+	coveredOverrides,
+	overrideChanges,
+	removeOverrides,
+	lockVersions,
+	lockRegressions,
+	prState,
 	gitLockLeft,
 	isNight,
 	lockIsStale,
@@ -54,11 +72,17 @@ import {
 	readLock,
 	mergeReplay,
 	nightVerifsArgs,
+	SURFACES_BEFORE_WEBKIT,
+	SURFACES_DURING_WEBKIT,
+	surfaceCount,
+	webkitHold,
+	webkitRunaway,
 	notificationPhrase,
 	notifiedOutages,
 	struckIds,
 	newGaps,
 	newReds,
+	parseReverify,
 	parseArgs,
 	playwrightTests,
 	processTree,
@@ -66,6 +90,11 @@ import {
 	redsToNotify,
 	staleDays,
 	withPatience,
+	triageCommand,
+	triageDecision,
+	triageLine,
+	triageNote,
+	type FaillesData,
 	type Night
 } from '../nuit/logique.ts';
 import { parseArgs as parsePrevenirArgs } from '../prevenir/logique.ts';
@@ -378,6 +407,60 @@ describe('formatSummary', () => {
 	});
 });
 
+describe('formatSummary — docs à revérifier (signal, jamais un rouge)', () => {
+	const reverifier: Night['reverifier'] = {
+		ok: true,
+		data: {
+			total: 12,
+			docs: [
+				{ doc: 'docs/systeme/a.md', verifie: '2026-12-08', count: 71 },
+				{ doc: 'docs/systeme/b.md', verifie: '2026-12-09', count: 1 }
+			]
+		}
+	};
+
+	it('le total, puis les premières avec leur date et leur nombre de fichiers', () => {
+		const text = formatSummary(night({ reverifier }), [night()]);
+		expect(text).toContain('Docs à revérifier : 12 (code modifié après leur date verifie:)');
+		expect(text).toContain('systeme/a.md — revérifiée le 2026-12-08, 71 fichiers modifiés depuis');
+		expect(text).toContain('systeme/b.md — revérifiée le 2026-12-09, 1 fichier modifié depuis');
+		expect(text).toContain('… et 10 autres');
+	});
+
+	it('ne fait jamais un rouge nouveau', () => {
+		expect(newReds([night()], night({ reverifier }))).toEqual([]);
+	});
+
+	it('aucune doc : une ligne', () => {
+		const none = night({ reverifier: { ok: true, data: { total: 0, docs: [] } } });
+		expect(formatSummary(none, [night()])).toContain('Docs à revérifier : aucune');
+	});
+
+	it('pas relevé : la cause ; absent des bilans d’avant : rien', () => {
+		const down = night({ reverifier: { ok: false, failure: 'sortie illisible' } });
+		expect(formatSummary(down, [night()])).toContain(
+			'Docs à revérifier : pas relevées : sortie illisible'
+		);
+		expect(formatSummary(night(), [night()])).not.toContain('Docs à revérifier');
+	});
+
+	it('parseReverify lit la dernière ligne de la commande, refuse le reste', () => {
+		const json =
+			'{"total":1,"docs":[{"doc":"docs/systeme/a.md","verifie":"2026-12-08","count":3}]}';
+		expect(parseReverify(`> bruit de pnpm\n${json}\n`)).toEqual({
+			total: 1,
+			docs: [{ doc: 'docs/systeme/a.md', verifie: '2026-12-08', count: 3 }]
+		});
+		expect(parseReverify('pas du json')).toBeNull();
+		expect(parseReverify('{"total":1}')).toBeNull();
+	});
+
+	it('isNight relit le relevé, refuse un relevé abîmé', () => {
+		expect(isNight(JSON.parse(JSON.stringify(night({ reverifier }))))).toBe(true);
+		expect(isNight({ ...night(), reverifier: { ok: true, data: { total: '12' } } })).toBe(false);
+	});
+});
+
 describe('isNight', () => {
 	it('relit ce qui a été écrit', () => {
 		const written: unknown = JSON.parse(JSON.stringify(night()));
@@ -567,9 +650,9 @@ describe('struckIds', () => {
 	});
 });
 
-describe('navigateurs de la nuit (sans WebKit, 2026-12-01)', () => {
-	it('sans NUIT_VERIFS : tous les projets sauf ceux de WebKit', () => {
-		expect(nightVerifsArgs([], VERIFS_PROJECTS)).toEqual([
+describe('navigateurs de la nuit : WebKit à part, en dernier (2026-12-05)', () => {
+	it('sans NUIT_VERIFS : d’abord tous les projets sauf ceux de WebKit', () => {
+		expect(nightVerifsArgs([], VERIFS_PROJECTS, 'main')).toEqual([
 			'--project=ordi-chrome',
 			'--project=ordi-firefox',
 			'--project=android',
@@ -577,25 +660,76 @@ describe('navigateurs de la nuit (sans WebKit, 2026-12-01)', () => {
 		]);
 	});
 
-	it('un fichier dans NUIT_VERIFS : joué sur les mêmes projets', () => {
-		expect(nightVerifsArgs(['carnet.spec.ts'], VERIFS_PROJECTS)).toEqual([
+	it('puis ceux de WebKit, à part', () => {
+		expect(nightVerifsArgs([], VERIFS_PROJECTS, 'webkit')).toEqual([
+			'--project=ordi-safari',
+			'--project=iphone'
+		]);
+	});
+
+	it('un fichier dans NUIT_VERIFS : joué sur les mêmes projets, dans chaque partie', () => {
+		expect(nightVerifsArgs(['carnet.spec.ts'], VERIFS_PROJECTS, 'main')).toEqual([
 			'--project=ordi-chrome',
 			'--project=ordi-firefox',
 			'--project=android',
 			'--project=firefox-390',
 			'carnet.spec.ts'
 		]);
-	});
-
-	it('des projets nommés dans NUIT_VERIFS : ils remplacent ceux de la nuit, WebKit compris', () => {
-		expect(nightVerifsArgs(['--project=iphone', 'carnet.spec.ts'], VERIFS_PROJECTS)).toEqual([
+		expect(nightVerifsArgs(['carnet.spec.ts'], VERIFS_PROJECTS, 'webkit')).toEqual([
+			'--project=ordi-safari',
 			'--project=iphone',
 			'carnet.spec.ts'
 		]);
-		expect(nightVerifsArgs(['--project', 'ordi-safari'], VERIFS_PROJECTS)).toEqual([
+	});
+
+	it('des projets nommés dans NUIT_VERIFS : joués tels quels dans la première partie, pas de seconde', () => {
+		expect(
+			nightVerifsArgs(['--project=iphone', 'carnet.spec.ts'], VERIFS_PROJECTS, 'main')
+		).toEqual(['--project=iphone', 'carnet.spec.ts']);
+		expect(nightVerifsArgs(['--project', 'ordi-safari'], VERIFS_PROJECTS, 'main')).toEqual([
 			'--project',
 			'ordi-safari'
 		]);
+		expect(nightVerifsArgs(['--project=iphone'], VERIFS_PROJECTS, 'webkit')).toBeNull();
+	});
+});
+
+describe('garde de WindowServer avant et pendant WebKit (Playwright #43066)', () => {
+	it('compteur illisible : WebKit pas joué, dit pourquoi', () => {
+		expect(webkitHold(null, 1_000)).toMatch(/compteur des images de WindowServer illisible/);
+		expect(webkitHold(1_000, null)).toMatch(/compteur des images de WindowServer illisible/);
+	});
+
+	it('peu d’images gardées depuis le début de la nuit : WebKit joué', () => {
+		expect(webkitHold(30_000, 30_000 + SURFACES_BEFORE_WEBKIT)).toBeNull();
+	});
+
+	it('trop d’images gardées avant WebKit : pas joué, avec le compte', () => {
+		expect(webkitHold(30_000, 30_000 + SURFACES_BEFORE_WEBKIT + 1)).toBe(
+			`WindowServer garde déjà ${SURFACES_BEFORE_WEBKIT + 1} images de plus qu’au début de la nuit (au plus ${SURFACES_BEFORE_WEBKIT})`
+		);
+	});
+
+	it('pendant WebKit : arrêté au-delà de la limite, rien en deçà', () => {
+		expect(webkitRunaway(30_000, 30_000 + SURFACES_DURING_WEBKIT)).toBeNull();
+		expect(webkitRunaway(30_000, 30_000 + SURFACES_DURING_WEBKIT + 1)).toBe(
+			`arrêté : WindowServer a gardé ${SURFACES_DURING_WEBKIT + 1} images pendant WebKit (au plus ${SURFACES_DURING_WEBKIT})`
+		);
+		expect(webkitRunaway(30_000, null)).toBeNull();
+	});
+
+	it('le compteur de ioclasscount', () => {
+		expect(surfaceCount('IOSurface = 47675\n')).toBe(47_675);
+		expect(surfaceCount('rien\n')).toBeNull();
+	});
+});
+
+describe('bilan : WebKit pas joué ou arrêté', () => {
+	it('la raison est gardée et relue', () => {
+		const current = night({
+			verifs: { ok: true, data: { tests: { [TEST_A]: 'green' }, webkit: 'arrêté : trop d’images' } }
+		});
+		expect(formatSummary(current, [night()])).toContain('⚠️ WebKit : arrêté : trop d’images');
 	});
 });
 
@@ -770,7 +904,488 @@ describe('nuit morte en route (défaut 10)', () => {
 	});
 });
 
-describe('pnpm nuit (le script)', () => {
+describe('failles : la 4e étape de la nuit', () => {
+	const auditJson: unknown = JSON.parse(
+		readFileSync(resolve(__dirname, '../../tests/fixtures/nuit/audit-extrait.json'), 'utf8')
+	);
+
+	it.each([
+		['2026-12-07', true],
+		['2026-12-08', false],
+		['2026-12-06', false],
+		['2026-12-14', true]
+	])('lundi : %s → %s', (date, monday) => {
+		expect(isMonday(date)).toBe(monday);
+	});
+
+	describe('montées majeures entre deux jeux de planchers', () => {
+		it('>=7.5.21 → >=8.0.2 : majeure', () => {
+			expect(majorBumps({ tar: '>=7.5.21' }, { tar: '>=8.0.2' }, {})).toEqual(['tar 7 → 8']);
+		});
+		it('^3.4.12 → ^3.4.18 : pas une majeure', () => {
+			expect(majorBumps({ 'dompurify@3': '^3.4.12' }, { 'dompurify@3': '^3.4.18' }, {})).toEqual(
+				[]
+			);
+		});
+		it('plancher inchangé ou retiré : rien', () => {
+			expect(majorBumps({ tar: '>=7.5.21', a: '1.0.0' }, { tar: '>=7.5.21' }, {})).toEqual([]);
+		});
+		it('clé neuve : comparée à la version installée avant', () => {
+			const installed = { tar: ['7.5.22'], minimatch: ['11.0.5'] };
+			expect(majorBumps({}, { tar: '>=8.0.0' }, installed)).toEqual(['tar 7 → 8']);
+			expect(majorBumps({}, { minimatch: '>=11.0.7' }, installed)).toEqual([]);
+		});
+		it('clé neuve, version installée inconnue : à relire', () => {
+			expect(majorBumps({}, { 'cookie@<0.7.0': '>=0.7.0' }, {})).toEqual(['cookie ? → 0']);
+		});
+		it('valeur sans numéro (workspace:*, latest) : à relire', () => {
+			expect(majorBumps({}, { foo: 'workspace:*' }, { foo: ['1.0.0'] })).toEqual(['foo 1 → ?']);
+			expect(majorBumps({ foo: '1.0.0' }, { foo: 'latest' }, {})).toEqual(['foo 1 → ?']);
+		});
+		it('clé avec portée et sélecteur : le nom du paquet seul', () => {
+			expect(majorBumps({}, { '@scope/pkg@2': '>=3.0.0' }, { '@scope/pkg': ['2.1.0'] })).toEqual([
+				'@scope/pkg 2 → 3'
+			]);
+		});
+	});
+
+	describe('majeures résolues dans pnpm-lock.yaml', () => {
+		const lock = (versions: string[]): string =>
+			[
+				"lockfileVersion: '9.0'",
+				'',
+				'importers:',
+				'  .:',
+				'    dependencies:',
+				'      tar:',
+				'        version: 7.5.22',
+				'',
+				'packages:',
+				'',
+				...versions.flatMap((v) => [`  ${v}:`, '    resolution: {integrity: x}', '']),
+				'snapshots:',
+				'',
+				'  tar@7.5.22:',
+				'    dependencies: {}'
+			].join('\n');
+
+		it('relève les majeures de chaque paquet, 0.x compté par mineure, portée comprise', () => {
+			const majors = lockMajors(
+				lock(['tar@7.5.22', "'@scope/pkg@2.1.0'", 'cookie@0.6.0', 'cookie@0.7.1', 'tar@6.2.1'])
+			);
+			expect(majors).toEqual({
+				tar: ['6', '7'],
+				'@scope/pkg': ['2'],
+				cookie: ['0.6', '0.7']
+			});
+		});
+		it('une majeure apparue pour un paquet déjà là : à relire', () => {
+			const before = lockMajors(lock(['tar@7.5.22', 'esbuild@0.27.0', 'a@1.0.0']));
+			const after = lockMajors(lock(['tar@8.0.2', 'esbuild@0.28.1', 'a@1.2.0', 'neuf@3.0.0']));
+			expect(lockMajorBumps(before, after)).toEqual(['tar 7 → 8', 'esbuild 0.27 → 0.28']);
+		});
+		it('même majeure, paquet neuf ou disparu : rien', () => {
+			const before = lockMajors(lock(['tar@7.5.22', 'b@1.0.0']));
+			const after = lockMajors(lock(['tar@7.5.24', 'neuf@3.0.0']));
+			expect(lockMajorBumps(before, after)).toEqual([]);
+		});
+	});
+
+	describe('pnpm audit --fix sans effet', () => {
+		const fixable = parseAudit(auditJson) ?? [];
+		it('échec, worktree propre, faille corrigeable : erreur', () => {
+			expect(auditFixFailed(1, true, fixable)).toBe(true);
+		});
+		it('succès, ou rien modifié sans faille corrigeable, ou worktree modifié : pas une erreur', () => {
+			expect(auditFixFailed(0, true, fixable)).toBe(false);
+			expect(auditFixFailed(1, false, fixable)).toBe(false);
+			expect(auditFixFailed(1, true, [])).toBe(false);
+			expect(
+				auditFixFailed(
+					1,
+					true,
+					fixable.map((a) => ({ ...a, patched: '' }))
+				)
+			).toBe(false);
+		});
+	});
+
+	it('lit les planchers de pnpm-workspace.yaml (guillemets, sélecteurs, commentaires)', () => {
+		const yaml = [
+			'packages:',
+			'  - x',
+			'overrides:',
+			"  esbuild: '>=0.28.1'",
+			'  parse5: 7.2.1',
+			'  # commentaire',
+			'  dompurify@3: ^3.4.12',
+			"  cookie@<0.7.0: '>=0.7.0'",
+			'',
+			'minimumReleaseAge: 4320',
+			'  autre: 1'
+		].join('\n');
+		expect(parseOverrides(yaml)).toEqual({
+			esbuild: '>=0.28.1',
+			parse5: '7.2.1',
+			'dompurify@3': '^3.4.12',
+			'cookie@<0.7.0': '>=0.7.0'
+		});
+		expect(parseOverrides('packages: []\n')).toEqual({});
+	});
+
+	describe('planchers fusionnés après audit --fix (un par avis, 2026-12-08)', () => {
+		// Les planchers de la PR des failles du 2026-12-07 (#3739), avec les anciens.
+		const before = {
+			tar: '>=7.5.21',
+			'glob@13': '^14.0.4',
+			'minimatch@10': '^11.0.5',
+			'cross-spawn@7': '^7.1.2'
+		};
+		const added = {
+			'fast-xml-parser@<=5.12.0': '^5.12.1',
+			'minimatch@>=11.0.0 <=11.0.6': '^11.0.7',
+			'minimatch@>=11.0.3 <=11.0.7': '^11.0.8',
+			'minimatch@>=7.4.0 <=11.0.7': '^11.0.8',
+			'tar@<8.0.0': '^8.0.0',
+			'tar@<8.0.2': '^8.0.2',
+			'tar@>=7.0.0 <7.5.24': '^7.5.24',
+			'tar@>=7.0.0 <8.0.0': '^8.0.0',
+			'tar@>=7.5.0 <8.0.0': '^8.0.0',
+			'tar@>=7.5.22 <8.0.0': '^8.0.0',
+			'tar@>=7.5.5 <8.0.0': '^8.0.0'
+		};
+		const after = { ...before, ...added };
+
+		it('le 7 décembre : 11 planchers neufs → 3, anciens tar et minimatch@10 retirés', () => {
+			const removed = coveredOverrides(before, after);
+			const kept = Object.keys(after).filter((k) => !removed.includes(k));
+			expect(kept.sort()).toEqual(
+				[
+					'glob@13',
+					'cross-spawn@7',
+					'fast-xml-parser@<=5.12.0',
+					'minimatch@>=7.4.0 <=11.0.7',
+					'tar@<8.0.2'
+				].sort()
+			);
+		});
+		it('un paquet que audit --fix ne touche pas reste tel quel', () => {
+			const old = { 'dompurify@3': '^3.4.12', dompurify: '>=3.4.18' };
+			expect(coveredOverrides(old, { ...old, 'tar@<8.0.0': '^8.0.0' })).toEqual([]);
+		});
+		it('plancher qui mène moins haut : pas retiré par celui qui couvre moins de versions', () => {
+			const next = { 'x@<2.0.0': '^2.0.0', 'x@<1.5.0': '^1.5.0' };
+			expect(coveredOverrides({}, next)).toEqual(['x@<1.5.0']);
+			// L'inverse : couvre plus de versions mais mène moins haut → les deux restent.
+			expect(coveredOverrides({}, { 'y@<3.0.0': '^2.5.0', 'y@<2.0.0': '^3.0.0' })).toEqual([]);
+		});
+		it('deux planchers identiques : un seul reste', () => {
+			const next = { 'z@>=1.0.0 <1.2.0': '^1.2.0', 'z@>=1.0.0 <=1.1.9': '^1.2.0' };
+			expect(coveredOverrides({}, next)).toHaveLength(1);
+		});
+		it('deux planchers qui se couvrent l’un l’autre : un seul retiré', () => {
+			expect(coveredOverrides({}, { 'x@<2.0.0': '^2.0.0', x: '^2.0.0' })).toEqual(['x@<2.0.0']);
+		});
+		it('version figée, sélecteur illisible (||) : jamais retiré, ne couvre rien', () => {
+			const next = {
+				parse5: '7.2.1',
+				'parse5@<8.0.0': '^8.0.0',
+				'q@<1.0.0 || >=2.0.0 <2.1.0': '^2.1.0',
+				'q@<3.0.0': '^3.0.0'
+			};
+			const removed = coveredOverrides({}, next);
+			expect(removed).not.toContain('parse5');
+			expect(removed).not.toContain('q@<1.0.0 || >=2.0.0 <2.1.0');
+		});
+
+		it('retire les lignes et le commentaire juste au-dessus, garde celui d’un voisin', () => {
+			const yaml = [
+				'overrides:',
+				"  tar: '>=7.5.21'",
+				'  # glob 13 et minimatch 10 : commentaire de glob',
+				'  glob@13: ^14.0.4',
+				'  minimatch@10: ^11.0.5',
+				'  # cross-spawn 7.0.x : commentaire',
+				'  cross-spawn@7: ^7.1.2',
+				'  # commentaire de tar 8',
+				"  'tar@<8.0.0': ^8.0.0",
+				"  'tar@<8.0.2': ^8.0.2",
+				'',
+				'minimumReleaseAge: 4320'
+			].join('\n');
+			expect(removeOverrides(yaml, ['tar', 'minimatch@10', 'tar@<8.0.0']).split('\n')).toEqual([
+				'overrides:',
+				'  # glob 13 et minimatch 10 : commentaire de glob',
+				'  glob@13: ^14.0.4',
+				'  # cross-spawn 7.0.x : commentaire',
+				'  cross-spawn@7: ^7.1.2',
+				'  # commentaire de tar 8',
+				"  'tar@<8.0.2': ^8.0.2",
+				'',
+				'minimumReleaseAge: 4320'
+			]);
+		});
+
+		it('versions résolues de pnpm-lock.yaml : nom@version de packages:, triées', () => {
+			const lock = [
+				'packages:',
+				'',
+				'  tar@8.1.2:',
+				'    resolution: {integrity: x}',
+				"  '@scope/pkg@2.1.0':",
+				'    resolution: {integrity: y}',
+				'',
+				'snapshots:',
+				'',
+				'  tar@8.1.2: {}'
+			].join('\n');
+			expect(lockVersions(lock)).toEqual(['@scope/pkg@2.1.0', 'tar@8.1.2']);
+		});
+
+		it('fusion gardée : aucune version apparue, une version disparue remplacée plus haut', () => {
+			// Le 2026-12-08 : la liste complète gardait minimatch 11.0.5 (touché), la fusion non.
+			const full = ['minimatch@11.0.10', 'minimatch@11.0.5', 'tar@8.1.3'];
+			expect(lockRegressions(full, ['minimatch@11.0.10', 'tar@8.1.3'])).toEqual([]);
+		});
+		it('fusion refusée : version apparue, ou disparue sans version plus haute', () => {
+			const full = ['a@2.0.0', 'b@1.5.0', 'b@1.0.0'];
+			expect(lockRegressions(full, ['a@2.0.0', 'b@1.0.0'])).toEqual([
+				'b@1.5.0 disparue sans version plus haute'
+			]);
+			expect(lockRegressions(full, ['a@2.0.1', 'b@1.5.0', 'b@1.0.0'])).toEqual(['a@2.0.1 apparue']);
+		});
+
+		it('planchers retirés : listés dans la PR', () => {
+			expect(overrideChanges({ tar: '>=7.5.21' }, { 'tar@<8.0.2': '^8.0.2' })).toEqual([
+				'tar@<8.0.2 : (aucun) → ^8.0.2',
+				'tar : >=7.5.21 → (retiré)'
+			]);
+		});
+	});
+
+	describe('pnpm audit --json (extrait réel)', () => {
+		it('lit paquet, gravité, version corrigée, avis, version installée', () => {
+			const advisories = parseAudit(auditJson);
+			expect(advisories).not.toBeNull();
+			expect(advisories?.map((a) => [a.module, a.severity, a.patched])).toEqual([
+				['minimatch', 'high', '>=11.0.7'],
+				['minimatch', 'moderate', '>=11.0.8'],
+				['tar', 'high', '>=8.0.0']
+			]);
+			expect(advisories?.[2].ghsa).toMatch(/^GHSA-/);
+			expect(installedVersions(advisories ?? [])).toEqual({
+				minimatch: ['11.0.5'],
+				tar: ['7.5.22']
+			});
+		});
+		it('aucune faille : liste vide, pas une erreur', () => {
+			expect(parseAudit({ advisories: {}, metadata: {} })).toEqual([]);
+		});
+		it.each([[null], ['x'], [{}], [{ advisories: { 1: { module_name: 3 } } }]])(
+			'forme inattendue : refusée (%j)',
+			(value) => {
+				expect(parseAudit(value)).toBeNull();
+			}
+		);
+	});
+
+	it('compte les alertes ouvertes et les graves (high, critical)', () => {
+		expect(countAlerts('high\nmoderate\ncritical\nlow\n\n')).toEqual({ open: 4, severe: 2 });
+		expect(countAlerts('')).toEqual({ open: 0, severe: 0 });
+	});
+
+	describe('état de la PR des failles', () => {
+		const ok = { status: 'COMPLETED', conclusion: 'SUCCESS' };
+		it('verte, rouge, en cours', () => {
+			expect(prState([ok, { status: 'COMPLETED', conclusion: 'SKIPPED' }])).toBe('green');
+			expect(prState([ok, { status: 'COMPLETED', conclusion: 'FAILURE' }])).toBe('red');
+			expect(prState([ok, { status: 'IN_PROGRESS', conclusion: '' }])).toBe('pending');
+			expect(prState([{ state: 'SUCCESS' }])).toBe('green');
+			expect(prState([{ state: 'FAILURE' }])).toBe('red');
+			expect(prState([{ state: 'PENDING' }])).toBe('pending');
+		});
+		it('un rouge l’emporte sur un en cours ; aucune vérification : en cours', () => {
+			expect(
+				prState([
+					{ status: 'IN_PROGRESS', conclusion: '' },
+					{ status: 'COMPLETED', conclusion: 'FAILURE' }
+				])
+			).toBe('red');
+			expect(prState([])).toBe('pending');
+		});
+		it('la PR est celle de la branche chore/failles-*', () => {
+			const list = [
+				{ number: 5, url: 'u5', headRefName: 'chore/autre', statusCheckRollup: [ok] },
+				{ number: 7, url: 'u7', headRefName: 'chore/failles-2026-12-07', statusCheckRollup: [ok] }
+			];
+			expect(parseFaillesPr(list)).toEqual({ number: 7, url: 'u7', state: 'green' });
+			expect(parseFaillesPr([])).toBeNull();
+			expect(() => parseFaillesPr({})).toThrow();
+		});
+	});
+
+	describe('ligne du bilan', () => {
+		const base: FaillesData = { open: 4, severe: 2, pr: null };
+		const line = (changes: Partial<FaillesData>): string => {
+			const text = formatSummary(night({ failles: { ok: true, data: { ...base, ...changes } } }), [
+				night()
+			]);
+			return text.split('\n').find((l) => l.startsWith('Failles')) ?? '';
+		};
+		it('sans PR', () => {
+			expect(line({})).toBe('Failles : 4 ouvertes (2 graves) · PR des failles : aucune');
+			expect(faillesLine(base)).toBe(line({}));
+		});
+		it('PR verte, rouge, en cours', () => {
+			const pr = { number: 12, url: 'u' };
+			expect(line({ pr: { ...pr, state: 'green' } })).toContain('PR des failles : #12 verte');
+			expect(line({ pr: { ...pr, state: 'red' } })).toContain('PR des failles : #12 rouge');
+			expect(line({ pr: { ...pr, state: 'pending' } })).toContain('PR des failles : #12 en cours');
+		});
+		it('ouverte cette nuit : auto-merge, ou à relire', () => {
+			expect(line({ opened: { number: 13, url: 'u', review: [] } })).toContain(
+				'#13 ouverte cette nuit (auto-merge)'
+			);
+			expect(line({ opened: { number: 13, url: 'u', review: ['tar 7 → 8'] } })).toContain(
+				'#13 ouverte cette nuit (à relire : tar 7 → 8)'
+			);
+		});
+		it('1 faille, 0 grave : singulier', () => {
+			expect(line({ open: 1, severe: 0 })).toContain('1 ouverte (0 grave)');
+		});
+		it('essai : ce que audit --fix changerait', () => {
+			const text = formatSummary(
+				night({ failles: { ok: true, data: { ...base, preview: ['tar : >=7.5.21 → >=8.0.2'] } } }),
+				[night()]
+			);
+			expect(text).toContain('audit --fix changerait : tar : >=7.5.21 → >=8.0.2');
+		});
+		it('étape en panne : nommée avec sa cause', () => {
+			const text = formatSummary(night({ failles: { ok: false, failure: 'gh : pas de réseau' } }), [
+				night()
+			]);
+			expect(text).toContain('Failles : failles pas relevées : gh : pas de réseau');
+		});
+		it('nuit d’avant sans le champ : pas de ligne Failles', () => {
+			expect(formatSummary(night(), [night()])).not.toContain('Failles');
+		});
+	});
+
+	it('texte de la PR : chaque faille, les planchers, la ligne de doc', () => {
+		const advisories = parseAudit(auditJson) ?? [];
+		const body = faillesPrBody(advisories, ['tar : >=7.5.21 → >=8.0.2'], ['tar 7 → 8']);
+		expect(body).toContain('tar');
+		expect(body).toContain('>=8.0.0');
+		expect(body).toContain('high');
+		expect(body).toContain('GHSA-');
+		expect(body).toContain('tar : >=7.5.21 → >=8.0.2');
+		expect(body).toContain('à relire : tar 7 → 8');
+		expect(body).toContain(
+			'Doc-inchangée: planchers de sécurité, aucun comportement décrit ne change'
+		);
+		expect(faillesPrBody(advisories, [], [])).not.toContain('à relire');
+		expect(faillesPrBody(advisories, [], [], ['Planchers non fusionnés : x'])).toContain(
+			'Planchers non fusionnés : x'
+		);
+	});
+
+	it('une panne des failles se notifie comme les autres, une PR rouge non', () => {
+		const down = night({ failles: { ok: false, failure: 'gh : 401' } });
+		expect(notifiedOutages([night()], down)).toEqual(['failles']);
+		expect(newReds([night()], down)[0]).toContain('failles pas relevées : gh : 401');
+		const red = night({
+			failles: { ok: true, data: { open: 1, severe: 1, pr: { number: 3, url: 'u', state: 'red' } } }
+		});
+		expect(newReds([night()], red)).toEqual([]);
+	});
+
+	it('isNight : avec et sans failles', () => {
+		const data: FaillesData = { open: 0, severe: 0, pr: null };
+		expect(isNight(night())).toBe(true);
+		expect(isNight(JSON.parse(JSON.stringify(night({ failles: { ok: true, data } }))))).toBe(true);
+		expect(isNight(night({ failles: { ok: false, failure: 'x' } }))).toBe(true);
+		expect(isNight({ ...night(), failles: { ok: true, data: { open: 'x' } } })).toBe(false);
+		expect(isNight({ ...night(), failles: 3 })).toBe(false);
+		expect(isNight({ ...night(), outages: ['failles'] })).toBe(true);
+	});
+});
+
+describe('tri du matin', () => {
+	const reds = (n: number) => Array.from({ length: n }, (_, i) => `test rouge : t${i}`);
+
+	it('aucun rouge nouveau : pas de session', () => {
+		expect(triageDecision([], [], '2026-12-07')).toBeNull();
+	});
+
+	it('pannes et gardes de doc seules : pas de session (ni test rouge, ni preuve cassée)', () => {
+		expect(
+			triageDecision(
+				['vérifications à l’écran : en panne (port pris)', 'garde de doc rouge : docs:check-links'],
+				[],
+				'2026-12-07'
+			)
+		).toBeNull();
+		expect(
+			triageDecision(['preuve cassée : V35 (x)', 'garde de doc rouge : y'], [], '2026-12-07')
+		).toMatchObject({ open: true });
+	});
+
+	it('des rouges nouveaux : session trier-nuit-<date>, branche et worktree à elle', () => {
+		expect(triageDecision(reds(4), ['main', 'ecarts-divers'], '2026-12-07')).toEqual({
+			open: true,
+			subject: 'trier-nuit-2026-12-07',
+			branch: 'test/verifs-nuit-2026-12-07'
+		});
+	});
+
+	it('beaucoup de rouges nouveaux (113, nuit du 2026-12-10) : le tri s’ouvre quand même', () => {
+		expect(triageDecision(reds(113), [], '2026-12-10')).toEqual({
+			open: true,
+			subject: 'trier-nuit-2026-12-10',
+			branch: 'test/verifs-nuit-2026-12-10'
+		});
+	});
+
+	it('le tri de la veille encore ouvert : pas de second', () => {
+		expect(triageDecision(reds(2), ['trier-nuit-2026-12-06'], '2026-12-07')).toEqual({
+			open: false,
+			reason: 'trier-nuit-2026-12-06 encore ouvert'
+		});
+	});
+
+	it('commande : PATH de launchd complété, install dans le worktree, Claude depuis le dépôt principal', () => {
+		const c = triageCommand('2026-12-07', "/d/l'ubu", '/d/wt', ['/h/.local/bin', '/n/bin']);
+		expect(c).toBe(
+			`export PATH='/h/.local/bin:/n/bin':"$PATH" && cd '/d/wt' && pnpm install --prefer-offline && cd '/d/l'\\''ubu' && exec claude '/trier-nuit 2026-12-07' -n 'trier-nuit-2026-12-07' --remote-control 'trier-nuit-2026-12-07'; echo '⛔ lancement de trier-nuit-2026-12-07 raté'; exec zsh -l`
+		);
+	});
+
+	it('ligne du bilan et mot de la notification', () => {
+		expect(triageLine({ open: true, subject: 'trier-nuit-2026-12-07', branch: 'b' })).toBe(
+			'Tri du matin : session trier-nuit-2026-12-07 ouverte (tmux, Remote Control)'
+		);
+		expect(triageLine({ open: false, reason: 'x encore ouvert' })).toBe(
+			'Tri du matin : pas ouvert (x encore ouvert)'
+		);
+		expect(triageLine('tmux refusé')).toBe('⚠️ Tri du matin : pas ouvert, tmux refusé');
+		expect(triageNote({ open: true, subject: 's', branch: 'b' })).toBe('tri du matin ouvert');
+		expect(triageNote({ open: false, reason: 'r' })).toBe('pas de tri du matin');
+		expect(triageNote('panne')).toBe('tri du matin en panne');
+	});
+
+	it('le bilan montre la ligne du tri ; isNight l’accepte', () => {
+		const n = night({ triage: 'Tri du matin : pas ouvert (x)' });
+		expect(formatSummary(n, [night({ date: '2026-11-25' })])).toContain(
+			'Tri du matin : pas ouvert (x)'
+		);
+		expect(isNight(JSON.parse(JSON.stringify(n)))).toBe(true);
+		expect(isNight({ ...night(), triage: 3 })).toBe(false);
+	});
+});
+
+// Chaque test lance le vrai script (tsx, git fetch d'une référence absente) : 4 à 5 s
+// mesurées le 2026-12-13, au bord de la limite de 5 s de vitest sur une machine chargée.
+describe('pnpm nuit (le script)', { timeout: 30_000 }, () => {
 	const TSX = resolve(__dirname, '../../node_modules/.bin/tsx');
 	const INDEX = resolve(__dirname, '../nuit/index.ts');
 	let state = '';
@@ -788,6 +1403,7 @@ describe('pnpm nuit (le script)', () => {
 			env: {
 				...process.env,
 				NUIT_ETAT: state,
+				NUIT_TRI: 'non',
 				NUIT_WORKTREE: join(state, 'pas-de-worktree'),
 				NUIT_REF: 'refs/nuit/inexistante',
 				// … et sa notification ne partirait pas (canal ntfy absent).
@@ -877,6 +1493,7 @@ describe('pnpm nuit (le script)', () => {
 				env: {
 					...process.env,
 					NUIT_ETAT: state,
+					NUIT_TRI: 'non',
 					NUIT_WORKTREE: join(state, 'pas-de-worktree'),
 					NUIT_REF: 'refs/nuit/inexistante',
 					PREVENIR_CANAL: join(state, 'canal'),

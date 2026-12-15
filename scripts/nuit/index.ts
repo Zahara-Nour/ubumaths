@@ -8,16 +8,23 @@
  *   pnpm nuit --lancer --essai   joue tout sans rien barrer, commiter, garder
  *                                comme veille ni notifier
  *
- * Trois étapes, dans un worktree à elle (`../ubumaths-wt-nuit`, détaché sur
+ * Quatre étapes, dans un worktree à elle (`../ubumaths-wt-nuit`, détaché sur
  * `origin/main`, remis à jour chaque nuit ; jamais le dépôt principal) :
  *
  *   1. preuves des écarts : `pnpm ecarts rejouer --barrer` ; les lignes à preuve
  *      verte sont barrées et poussées sur `main` (commit de doc, seul commit de la
- *      tâche : elle ne merge rien, n'ouvre aucune PR) ;
+ *      tâche sur `main` : elle ne merge rien) ;
  *   2. vérifications à l'écran : `pnpm test:verifs:tout` (six navigateurs, serveur
  *      de dev du worktree lancé par la tâche, base locale), puis un second essai
  *      des seuls rouges, deux à la fois : un vert au second essai est « instable » ;
- *   3. gardes de doc : liens, renvois vers le code, couverture.
+ *      WebKit (iPhone, Safari) joue à part et en dernier, sous la garde du compteur
+ *      d'images de WindowServer (`webkitHold`, `webkitRunaway`) ;
+ *   3. gardes de doc : liens, renvois vers le code, couverture ;
+ *   4. failles : relevé des alertes Dependabot ouvertes et de la PR des failles ; le
+ *      LUNDI, si aucune PR des failles n'est ouverte, `pnpm audit --fix` puis une PR
+ *      `chore/failles-<date>` (auto-merge sauf montée de version majeure) : seule PR que
+ *      la tâche ouvre (décision de David du 2026-12-05, chantier failles-auto). Avec
+ *      `--essai` : montre ce que `audit --fix` changerait, remet le worktree propre.
  *
  * Bilan : un fichier par nuit, hors dépôt (`~/.local/state/nuit/AAAA-MM-JJ.json`).
  * David n'est prévenu (`pnpm prevenir`) que d'un rouge NOUVEAU par rapport aux
@@ -28,8 +35,10 @@
  *
  * Variables : `NUIT_ETAT` (dossier des bilans), `NUIT_WORKTREE`, `NUIT_PORT`
  * (5190), `NUIT_REF` (`origin/main` ; une branche pour essayer avant un merge),
+ * `NUIT_FAILLES_FORCER=1` (la PR des failles un autre jour que le lundi, pour essayer),
+ * `NUIT_SEULEMENT=failles` (avec `--essai` : la seule étape des failles),
  * `NUIT_VERIFS` (arguments de Playwright en plus : un fichier, pour un essai court ; ses
- * `--project` remplacent les navigateurs de la nuit, tous sauf WebKit).
+ * `--project` remplacent les navigateurs de la nuit, joués en une fois, sans garde).
  * Sorties : 0 fait (même avec des rouges : c'est le bilan qui le dit) · 1 une
  * autre nuit tourne déjà, ou celle du jour est déjà jouée · 2 usage.
  * Règles et tests : logique.ts, scripts/__tests__/nuit.test.ts.
@@ -56,17 +65,38 @@ import {
 	LOAD_ERROR,
 	deadNight,
 	deadNightLine,
+	countAlerts,
 	deliveredNotice,
 	formatSummary,
+	faillesPrBody,
+	installedVersions,
+	isMonday,
+	majorBumps,
+	lockMajorBumps,
+	lockMajors,
+	auditFixFailed,
+	overrideChanges,
+	coveredOverrides,
+	removeOverrides,
+	lockVersions,
+	lockRegressions,
+	parseAudit,
+	parseFaillesPr,
+	parseOverrides,
 	gitLockLeft,
 	nightVerifsArgs,
+	surfaceCount,
+	webkitHold,
+	webkitRunaway,
 	isNight,
 	lockIsStale,
 	lockText,
 	mergeReplay,
+	newReds,
 	notificationPhrase,
 	notifiedOutages,
 	parseArgs,
+	parseReverify,
 	playwrightTests,
 	processTree,
 	readLock,
@@ -75,14 +105,23 @@ import {
 	staleDays,
 	struckIds,
 	withPatience,
+	triageCommand,
+	triageDecision,
+	triageLine,
+	triageNote,
+	type Advisory,
 	type BrokenProof,
+	type FaillesData,
 	type Guard,
 	type Night,
+	type ReverifyData,
 	type ProofsData,
 	type Step,
 	type TestStatus,
+	type TriageDecision,
 	type VerifsData
 } from './logique.ts';
+import { ouvrirFenetre, preparerWorktree } from '../lots/effets.ts';
 import { VERIFS_PROJECTS } from '../../e2e/verifs/projets.ts';
 
 // ============================================================================
@@ -90,9 +129,11 @@ import { VERIFS_PROJECTS } from '../../e2e/verifs/projets.ts';
 // ============================================================================
 
 interface Run {
-	/** `null` : arrêtée au délai. */
+	/** `null` : arrêtée au délai, ou par `watch`. */
 	status: number | null;
 	output: string;
+	/** Arrêtée par `watch` : pourquoi. */
+	stopped?: string;
 }
 
 // ============================================================================
@@ -105,8 +146,13 @@ const LOCK = join(STATE, 'verrou');
 const OUTPUTS = join(STATE, 'sorties');
 /** Les rouges de la suite, pour son second essai (`--last-failed`). */
 const LAST_RUN = join(OUTPUTS, 'dernier-passage.json');
+const LAST_RUN_WEBKIT = join(OUTPUTS, 'dernier-passage-webkit.json');
+/** Toutes les 30 s, le compteur de WindowServer pendant WebKit. */
+const WATCH_MS = 30_000;
 const PORT = Number(process.env.NUIT_PORT ?? 5190);
 const REF = process.env.NUIT_REF ?? 'origin/main';
+/** Session tmux du tri du matin (celle de `pnpm ecarts lancer`). */
+const TRIAGE_TMUX = process.env.NUIT_TMUX ?? 'main';
 /** Pour essayer sans jouer toute la suite : `NUIT_VERIFS="carnet.spec.ts"` (arguments de Playwright). */
 const VERIFS_FILTER = (process.env.NUIT_VERIFS ?? '').split(' ').filter((a) => a !== '');
 const REGISTRY = 'docs/ecarts/registre.md';
@@ -129,6 +175,11 @@ const GUARDS: Array<[string, string[]]> = [
 	['docs:check-refs', ['docs:check-refs', '--strict']],
 	['docs:check-a-jour', ['docs:check-a-jour', '--couverture']]
 ];
+/** Docs à revérifier montrées au bilan (les plus touchées) ; le total est toujours dit. */
+const REVERIFY_SHOWN = 10;
+/** Le plus de temps que prend un audit ou une installation (réseau compris). */
+const FAILLES_MINUTES = 20;
+const FAILLES_BRANCH = 'chore/failles-';
 const USAGE = 'Usage : pnpm nuit [--lancer [--essai]]';
 
 // ============================================================================
@@ -164,11 +215,17 @@ function run(
 	command: string,
 	args: string[],
 	cwd: string,
-	options: { minutes: number; env?: NodeJS.ProcessEnv }
+	options: {
+		minutes: number;
+		env?: NodeJS.ProcessEnv;
+		/** Relu toutes les 30 s : une raison arrête la commande. */
+		watch?: () => string | null;
+	}
 ): Promise<Run> {
 	return new Promise((done) => {
 		let output = '';
 		let timedOut = false;
+		let stopped: string | undefined;
 		const child = spawn(command, args, {
 			cwd,
 			detached: true,
@@ -185,16 +242,41 @@ function run(
 			timedOut = true;
 			if (child.pid !== undefined) stopTrees([child.pid]);
 		}, options.minutes * MINUTE);
+		const watch = options.watch;
+		const watcher =
+			watch === undefined
+				? undefined
+				: setInterval(() => {
+						let why: string | null = null;
+						try {
+							why = watch();
+						} catch {
+							// Une garde qui lève n'arrête pas la commande : la nuit continue.
+						}
+						if (why === null || stopped !== undefined) return;
+						stopped = why;
+						if (child.pid !== undefined) stopTrees([child.pid]);
+					}, WATCH_MS);
 
 		child.once('error', (error) => {
 			clearTimeout(timer);
+			clearInterval(watcher);
 			done({ status: 127, output: `${output}${error.message}` });
 		});
 		// `exit` et non `close` : un petit-enfant resté en vie garde les tuyaux ouverts, et
 		// `close` n'arriverait jamais. Un court délai laisse arriver la fin de la sortie.
 		child.once('exit', (status) => {
 			clearTimeout(timer);
-			setTimeout(() => done({ status: timedOut ? null : (status ?? 1), output }), 300);
+			clearInterval(watcher);
+			setTimeout(
+				() =>
+					done({
+						status: timedOut || stopped !== undefined ? null : (status ?? 1),
+						output,
+						...(stopped === undefined ? {} : { stopped })
+					}),
+				300
+			);
 		});
 	});
 }
@@ -443,16 +525,25 @@ async function verifsStep(worktree: string): Promise<Step<VerifsData>> {
 	}
 }
 
+/** Le nombre d'images que garde WindowServer (`ioclasscount`), ou `null`. */
+function readSurfaces(): number | null {
+	const counted = spawnSync('ioclasscount', ['IOSurface'], { encoding: 'utf8', timeout: 10_000 });
+	return counted.status === 0 ? surfaceCount(counted.stdout) : null;
+}
+
 /**
- * Joue la suite (ou, `again`, ses seuls rouges de la fois d'avant, deux à la fois)
- * et lit son compte rendu. Chaque passage a son dossier : `--output` efface celui
+ * Joue une partie de la suite (ou, `again`, ses seuls rouges de la fois d'avant, deux à la
+ * fois) et lit son compte rendu. Chaque passage a son dossier : `--output` efface celui
  * qu'il reçoit, le second essai garderait sinon les traces des seuls rouges.
  */
 async function playSuite(
 	worktree: string,
-	again: boolean
+	args: string[],
+	part: 'main' | 'webkit',
+	again: boolean,
+	watch?: () => string | null
 ): Promise<Step<Record<string, TestStatus>>> {
-	const name = again ? 'verifs-second-essai' : 'verifs';
+	const name = `verifs${part === 'webkit' ? '-webkit' : ''}${again ? '-second-essai' : ''}`;
 	const file = join(OUTPUTS, `${name}.json`);
 	rmSync(file, { force: true });
 	const played = await run(
@@ -463,19 +554,21 @@ async function playSuite(
 			'--reporter=json',
 			`--output=${join(OUTPUTS, name)}`,
 			...(again ? ['--last-failed', '--workers=2'] : []),
-			...nightVerifsArgs(VERIFS_FILTER, VERIFS_PROJECTS)
+			...args
 		],
 		worktree,
 		{
 			minutes: again ? 120 : 240,
+			watch,
 			env: {
 				VERIFS_PORT: String(PORT),
 				PLAYWRIGHT_JSON_OUTPUT_NAME: file,
 				// Les rouges du premier passage, relus par `--last-failed` au second.
-				PLAYWRIGHT_LAST_RUN_OUTPUT_FILE: LAST_RUN
+				PLAYWRIGHT_LAST_RUN_OUTPUT_FILE: part === 'webkit' ? LAST_RUN_WEBKIT : LAST_RUN
 			}
 		}
 	);
+	if (played.stopped !== undefined) return { ok: false, failure: played.stopped };
 	if (played.status === null) return { ok: false, failure: 'arrêtées (délai dépassé)' };
 	// Sortie non nulle = des tests rouges, ou rien de joué : c'est le compte rendu qui tranche.
 	if (!existsSync(file)) return { ok: false, failure: cause(played) };
@@ -490,10 +583,15 @@ async function playSuite(
 	return { ok: true, data: tests };
 }
 
-/** La suite, puis un second essai de ses rouges : un vert au second essai est « instable ». */
-async function playVerifs(worktree: string): Promise<Step<VerifsData>> {
-	rmSync(LAST_RUN, { force: true });
-	const first = await playSuite(worktree, false);
+/** Une partie, puis un second essai de ses rouges : un vert au second essai est « instable ». */
+async function playPart(
+	worktree: string,
+	args: string[],
+	part: 'main' | 'webkit',
+	watch?: () => string | null
+): Promise<Step<VerifsData>> {
+	rmSync(part === 'webkit' ? LAST_RUN_WEBKIT : LAST_RUN, { force: true });
+	const first = await playSuite(worktree, args, part, false, watch);
 	if (!first.ok) return first;
 	const tests = first.data;
 	// Un fichier qui ne se charge pas n'a aucun test à rejouer : seuls les vrais rouges comptent.
@@ -501,9 +599,53 @@ async function playVerifs(worktree: string): Promise<Step<VerifsData>> {
 		([name, status]) => status === 'red' && !name.startsWith(LOAD_ERROR)
 	);
 	if (!replayable) return { ok: true, data: { tests } };
-	const again = await playSuite(worktree, true);
+	const again = await playSuite(worktree, args, part, true, watch);
 	if (!again.ok) return { ok: true, data: { tests, replay: again.failure } };
 	return { ok: true, data: { tests: mergeReplay(tests, again.data) } };
+}
+
+/**
+ * La suite sans WebKit, puis WebKit à part, en dernier, sous la garde de WindowServer
+ * (`webkitHold` avant, `webkitRunaway` pendant) : WebKit pas joué ou arrêté, la nuit
+ * garde le reste et le bilan dit pourquoi.
+ */
+async function playVerifs(worktree: string): Promise<Step<VerifsData>> {
+	const start = readSurfaces();
+	const main = await playPart(
+		worktree,
+		nightVerifsArgs(VERIFS_FILTER, VERIFS_PROJECTS, 'main') ?? [],
+		'main'
+	);
+	if (!main.ok) return main;
+	const webkitArgs = nightVerifsArgs(VERIFS_FILTER, VERIFS_PROJECTS, 'webkit');
+	if (webkitArgs === null) return main;
+	const before = readSurfaces();
+	const hold = webkitHold(start, before);
+	if (hold !== null || before === null) {
+		return {
+			ok: true,
+			data: { ...main.data, webkit: `pas joué : ${hold ?? 'compteur illisible'}` }
+		};
+	}
+	// Arrêté par la garde, WebKit n'a pas de résultats (le compte rendu JSON s'écrit à la
+	// fin) : le bilan dit « ⚠️ WebKit : arrêté… », le reste de la nuit est gardé.
+	const webkit = await playPart(worktree, webkitArgs, 'webkit', () =>
+		webkitRunaway(before, readSurfaces())
+	);
+	if (!webkit.ok) return { ok: true, data: { ...main.data, webkit: webkit.failure } };
+	// Les deux seconds essais peuvent manquer : chacun dit sa cause, celui de WebKit nommé.
+	const replays = [
+		main.data.replay,
+		webkit.data.replay === undefined ? undefined : `WebKit : ${webkit.data.replay}`
+	].filter((cause) => cause !== undefined);
+	const replay = replays.length === 0 ? undefined : replays.join(' ; ');
+	return {
+		ok: true,
+		data: {
+			tests: { ...main.data.tests, ...webkit.data.tests },
+			...(replay === undefined ? {} : { replay })
+		}
+	};
 }
 
 async function guardsStep(worktree: string): Promise<Step<Guard[]>> {
@@ -514,6 +656,264 @@ async function guardsStep(worktree: string): Promise<Step<Guard[]>> {
 		guards.push({ name, ok, detail: ok ? '' : lastLines(result.output, 8) || cause(result) });
 	}
 	return { ok: true, data: guards };
+}
+
+/** Docs dont le code a changé depuis `verifie:` : un signal, jamais un rouge (2026-12-13). */
+async function reverifierStep(worktree: string): Promise<Step<ReverifyData>> {
+	const result = await run(
+		'pnpm',
+		['--silent', 'docs:a-reverifier', '--json', '--max', String(REVERIFY_SHOWN)],
+		worktree,
+		{ minutes: 5 }
+	);
+	if (result.status !== 0)
+		return { ok: false, failure: lastLines(result.output, 3) || cause(result) };
+	const data = parseReverify(result.output);
+	return data === null ? { ok: false, failure: 'sortie illisible' } : { ok: true, data };
+}
+
+/** Remet le worktree sur `REF`, propre, sans la branche des failles. Rend la cause d'un échec, ou `null`. */
+async function resetWorktree(worktree: string, branch: string | null): Promise<string | null> {
+	// Worktree dédié : `reset --hard` désindexe aussi (un `git add` suivi d'un commit refusé).
+	await run('git', ['reset', '--quiet', '--hard'], worktree, { minutes: 2 });
+	const back = await run('git', ['checkout', '--quiet', '--detach', REF], worktree, { minutes: 5 });
+	if (back.status !== 0) return `retour sur ${REF} : ${cause(back)}`;
+	if (branch !== null) await run('git', ['branch', '-D', branch], worktree, { minutes: 1 });
+	const dirty = await run('git', ['status', '--porcelain'], worktree, { minutes: 1 });
+	return dirty.output.trim() === '' ? null : 'worktree de la nuit pas propre après les failles';
+}
+
+/** `pnpm audit --json` : sa sortie est lue même quand il sort en 1 (des failles). */
+async function readAudit(worktree: string): Promise<Advisory[]> {
+	const audited = await run('pnpm', ['--silent', 'audit', '--json'], worktree, {
+		minutes: FAILLES_MINUTES
+	});
+	if (audited.status === null || audited.status === 127)
+		throw new Error(`audit : ${cause(audited)}`);
+	let advisories: Advisory[] | null = null;
+	try {
+		advisories = parseAudit(JSON.parse(audited.output));
+	} catch {
+		// Illisible : dit juste en dessous.
+	}
+	if (advisories === null) throw new Error(`audit illisible : ${cause(audited)}`);
+	return advisories;
+}
+
+/** Une commande qui doit réussir, sinon l'étape échoue avec la cause. */
+async function mustRun(
+	label: string,
+	command: string,
+	args: string[],
+	cwd: string,
+	minutes = 10
+): Promise<Run> {
+	const result = await run(command, args, cwd, { minutes });
+	if (result.status !== 0) throw new Error(`${label} : ${cause(result)}`);
+	return result;
+}
+
+/**
+ * `pnpm audit --fix`, puis la PR des failles. Rend `preview` (essai) ou `opened`, ou rien si
+ * `audit --fix` ne change rien. Le worktree est remis propre par l'appelant.
+ */
+async function proposeFailles(
+	worktree: string,
+	date: string,
+	trial: boolean
+): Promise<Pick<FaillesData, 'opened' | 'preview'>> {
+	const workspace = join(worktree, 'pnpm-workspace.yaml');
+	const lockFile = join(worktree, 'pnpm-lock.yaml');
+	const lockBefore = lockMajors(readFileSync(lockFile, 'utf8'));
+	const before = parseOverrides(readFileSync(workspace, 'utf8'));
+	const found = await readAudit(worktree);
+
+	const fix = await run('pnpm', ['--silent', 'audit', '--fix'], worktree, {
+		minutes: FAILLES_MINUTES
+	});
+	if (fix.status === null || fix.status === 127) throw new Error(`audit --fix : ${cause(fix)}`);
+	const status = await mustRun('git status', 'git', ['status', '--porcelain'], worktree, 1);
+	if (auditFixFailed(fix.status, status.output.trim() === '', found)) {
+		throw new Error(`audit --fix a échoué sans rien changer : ${cause(fix)}`);
+	}
+	if (status.output.trim() === '') return trial ? { preview: [] } : {};
+
+	const fullYaml = readFileSync(workspace, 'utf8');
+	const full = parseOverrides(fullYaml);
+	// `audit --fix` écrit un plancher par avis : ceux qu'un autre couvre sont retirés.
+	const covered = coveredOverrides(before, full);
+	const compactYaml = removeOverrides(fullYaml, covered);
+	if (trial) return { preview: overrideChanges(before, parseOverrides(compactYaml)) };
+
+	const install = (): Promise<unknown> =>
+		mustRun(
+			'pnpm install',
+			'pnpm',
+			['install', '--no-frozen-lockfile', '--prefer-offline'],
+			worktree,
+			FAILLES_MINUTES
+		);
+	await install();
+	const notes: string[] = [];
+	if (covered.length > 0) {
+		// Fusion gardée si elle n'apporte aucune version et ne fait que relever (lockRegressions).
+		// Refusée ou en échec : les deux fichiers de la liste complète, tels quels.
+		const fullLock = readFileSync(lockFile, 'utf8');
+		let refused: string;
+		try {
+			const kept = parseOverrides(compactYaml);
+			if (covered.some((key) => kept[key] !== undefined)) {
+				refused = 'pnpm-workspace.yaml mal relu';
+			} else {
+				writeFileSync(workspace, compactYaml);
+				await install();
+				const regressions = lockRegressions(
+					lockVersions(fullLock),
+					lockVersions(readFileSync(lockFile, 'utf8'))
+				);
+				refused = regressions.join(', ');
+			}
+		} catch (error) {
+			refused = `installation en échec (${error instanceof Error ? error.message : String(error)})`;
+		}
+		if (refused !== '') {
+			writeFileSync(workspace, fullYaml);
+			writeFileSync(lockFile, fullLock);
+			notes.push(`Planchers non fusionnés : ${refused}.`);
+		}
+	}
+	const after = parseOverrides(readFileSync(workspace, 'utf8'));
+	const changes = overrideChanges(before, after);
+	const review = [
+		...new Set([
+			...majorBumps(before, after, installedVersions(found)),
+			...lockMajorBumps(lockBefore, lockMajors(readFileSync(lockFile, 'utf8')))
+		])
+	];
+	// Les failles corrigées : celles d'avant qui ne sont plus là ; audit illisible : toutes.
+	let fixed = found;
+	try {
+		const still = new Set((await readAudit(worktree)).map((a) => a.ghsa));
+		fixed = found.filter((a) => !still.has(a.ghsa));
+	} catch {
+		// Texte de la PR moins précis, la PR s'ouvre quand même.
+	}
+
+	const branch = `${FAILLES_BRANCH}${date}`;
+	const title = `chore(deps): failles du ${date}`;
+	const files = ['pnpm-workspace.yaml', 'pnpm-lock.yaml'];
+	await mustRun('git checkout -b', 'git', ['checkout', '-b', branch], worktree, 1);
+	await mustRun('git add', 'git', ['add', ...files], worktree, 1);
+	await mustRun('git commit', 'git', ['commit', '-m', title, '--', ...files], worktree, 10);
+	await mustRun('git push', 'git', ['push', '-u', 'origin', branch], worktree, 15);
+	// `gh pr create` refusé après le push : la branche distante ne reste pas orpheline.
+	const created = await run(
+		'gh',
+		[
+			'pr',
+			'create',
+			'--base',
+			'main',
+			'--head',
+			branch,
+			'--title',
+			title,
+			'--body',
+			faillesPrBody(fixed, changes, review, notes)
+		],
+		worktree,
+		{ minutes: 5 }
+	);
+	if (created.status !== 0) {
+		await run('git', ['push', 'origin', '--delete', branch], worktree, { minutes: 5 });
+		throw new Error(`gh pr create : ${cause(created)}`);
+	}
+	const url = lastLines(created.output, 1);
+	const number = Number(/\/pull\/(\d+)/.exec(url)?.[1]);
+	if (!Number.isInteger(number)) throw new Error(`gh pr create : adresse de PR illisible (${url})`);
+
+	if (review.length > 0) return { opened: { number, url, review } };
+	const merge = await run('gh', ['pr', 'merge', '--auto', '--merge', url], worktree, {
+		minutes: 2
+	});
+	// Auto-merge refusé : la PR reste ouverte, à relire, et le bilan le dit.
+	return {
+		opened: {
+			number,
+			url,
+			review: merge.status === 0 ? [] : [`auto-merge refusé (${cause(merge)})`]
+		}
+	};
+}
+
+/**
+ * Relevé des alertes Dependabot et de la PR des failles ; le lundi (ou `NUIT_FAILLES_FORCER=1`),
+ * sans PR des failles ouverte, `proposeFailles`. Toujours : worktree remis propre sur `REF`.
+ */
+async function faillesStep(
+	worktree: string,
+	trial: boolean,
+	date: string
+): Promise<Step<FaillesData>> {
+	let branch: string | null = null;
+	let result: Step<FaillesData>;
+	try {
+		const repo = await mustRun(
+			'gh repo view',
+			'gh',
+			['repo', 'view', '--json', 'nameWithOwner', '--jq', '.nameWithOwner'],
+			worktree,
+			2
+		);
+		const alerts = await mustRun(
+			'gh api alertes',
+			'gh',
+			[
+				'api',
+				`repos/${repo.output.trim()}/dependabot/alerts?state=open&per_page=100`,
+				'--paginate',
+				'--jq',
+				'.[].security_advisory.severity'
+			],
+			worktree,
+			5
+		);
+		const listed = await mustRun(
+			'gh pr list',
+			'gh',
+			[
+				'pr',
+				'list',
+				'--state',
+				'open',
+				// Pas de `--search head:` : le préfixe de branche est filtré par `parseFaillesPr`.
+				'--limit',
+				'200',
+				'--json',
+				'number,url,headRefName,statusCheckRollup'
+			],
+			worktree,
+			2
+		);
+		const data: FaillesData = {
+			...countAlerts(alerts.output),
+			pr: parseFaillesPr(JSON.parse(listed.output))
+		};
+		const monday = isMonday(date) || process.env.NUIT_FAILLES_FORCER === '1';
+		if (monday && data.pr === null) {
+			branch = `${FAILLES_BRANCH}${date}`;
+			Object.assign(data, await proposeFailles(worktree, date, trial));
+		}
+		result = { ok: true, data };
+	} catch (error) {
+		const detail = error instanceof Error ? error.message.split('\n')[0] : String(error);
+		result = { ok: false, failure: detail };
+	}
+	// Un worktree sale bloquerait toutes les nuits suivantes : retour sur REF quoi qu'il arrive,
+	// et s'il reste sale, l'étape est en panne (notifiée).
+	const left = await resetWorktree(worktree, branch);
+	if (left === null) return result;
+	return { ok: false, failure: result.ok ? left : `${left} (avant : ${result.failure})` };
 }
 
 // ============================================================================
@@ -547,6 +947,55 @@ function inspectLock(): {
 		date: lock.date,
 		trial: lock.trial
 	};
+}
+
+/** Les fenêtres tmux de toutes les sessions (aucune si tmux ne tourne pas). */
+function tmuxWindows(): string[] {
+	const r = spawnSync('tmux', ['list-windows', '-a', '-F', '#{window_name}'], { encoding: 'utf8' });
+	return r.status === 0 ? r.stdout.split('\n').filter((name) => name !== '') : [];
+}
+
+/**
+ * Tri du matin (David, 2026-12-06) : s'il y a des rouges nouveaux, une session Claude
+ * `/trier-nuit <date>` dans un worktree à elle, fenêtre tmux, Remote Control. Elle ne merge
+ * jamais. `null` : rien à trier. Avec `--essai`, dit ce qu'elle ferait sans rien ouvrir.
+ */
+async function openTriage(
+	date: string,
+	reds: string[],
+	trial: boolean
+): Promise<TriageDecision | string | null> {
+	if (process.env.NUIT_TRI === 'non') return null;
+	const decision = triageDecision(reds, tmuxWindows(), date);
+	if (decision === null || !decision.open) return decision;
+	let depot: string;
+	try {
+		depot = await mainRepository();
+	} catch (error) {
+		return error instanceof Error ? error.message : String(error);
+	}
+	const worktree = join(dirname(depot), `ubumaths-wt-${decision.subject}`);
+	// `.zshrc` n'est pas lu sous launchd : claude (~/.local/bin) et pnpm (PATH de la tâche)
+	const paths = [join(homedir(), '.local/bin'), ...(process.env.PATH ?? '').split(':')].filter(
+		(dir) => dir !== ''
+	);
+	const command = triageCommand(date, depot, worktree, paths);
+	if (trial) {
+		console.log(`\n(essai) tri du matin : ${worktree}, tmux ${TRIAGE_TMUX}:${decision.subject}`);
+		console.log(`  ${command}`);
+		return decision;
+	}
+	// Le bilan s'écrit toujours : une exception ici (`.env` illisible…) devient une ligne du bilan
+	try {
+		const failure = preparerWorktree(depot, worktree, decision.branch);
+		if (failure !== null) return failure.split('\n')[0];
+		if (!ouvrirFenetre(TRIAGE_TMUX, decision.subject, depot, command)) {
+			return `tmux refusé (${worktree} et ${decision.branch} à retirer)`;
+		}
+	} catch (error) {
+		return (error instanceof Error ? error.message : String(error)).split('\n')[0];
+	}
+	return decision;
 }
 
 /** Envoie la notification ; `true` si `pnpm prevenir` dit l'avoir envoyée. */
@@ -605,7 +1054,7 @@ function forget(): void {
 	for (const name of files.slice(NIGHTS_KEPT)) rmSync(join(STATE, name), { force: true });
 }
 
-/** Joue les trois étapes. Une erreur imprévue donne une nuit « tout en panne », jamais un silence. */
+/** Joue les quatre étapes. Une erreur imprévue donne une nuit « tout en panne », jamais un silence. */
 async function play(date: string, trial: boolean): Promise<Night> {
 	try {
 		const depot = await mainRepository();
@@ -613,20 +1062,34 @@ async function play(date: string, trial: boolean): Promise<Night> {
 		const failure = await prepare(depot, worktree);
 		if (failure !== null) {
 			const down = { ok: false, failure: `préparation : ${failure}` } as const;
-			return { date, commit: 'inconnu', proofs: down, verifs: down, guards: down };
+			return { date, commit: 'inconnu', proofs: down, verifs: down, guards: down, failles: down };
 		}
 		const head = await run('git', ['rev-parse', '--short', 'HEAD'], worktree, { minutes: 1 });
+		// Essai de la seule étape des failles (une nuit complète dure des heures) : `--essai` seulement.
+		if (trial && process.env.NUIT_SEULEMENT === 'failles') {
+			const skipped = { ok: false, failure: 'sautée (NUIT_SEULEMENT=failles)' } as const;
+			return {
+				date,
+				commit: head.output.trim() || 'inconnu',
+				proofs: skipped,
+				verifs: skipped,
+				guards: skipped,
+				failles: await faillesStep(worktree, trial, date)
+			};
+		}
 		return {
 			date,
 			commit: head.output.trim() || 'inconnu',
 			proofs: await proofsStep(worktree, trial),
 			verifs: await verifsStep(worktree),
-			guards: await guardsStep(worktree)
+			guards: await guardsStep(worktree),
+			failles: await faillesStep(worktree, trial, date),
+			reverifier: await reverifierStep(worktree)
 		};
 	} catch (error) {
 		const detail = error instanceof Error ? error.message.split('\n')[0] : String(error);
 		const down = { ok: false, failure: `erreur imprévue : ${detail}` } as const;
-		return { date, commit: 'inconnu', proofs: down, verifs: down, guards: down };
+		return { date, commit: 'inconnu', proofs: down, verifs: down, guards: down, failles: down };
 	}
 }
 
@@ -654,10 +1117,14 @@ async function launch(trial: boolean): Promise<void> {
 		// La nuit morte d'avant, ou celle dont la notification n'était pas partie.
 		const died = lock.died ?? previous.at(0)?.diedPending ?? null;
 		if (died !== null) night.died = died;
+		// Les rouges de cette nuit seuls : ceux dont la notification d'hier n'était pas partie
+		// (`pending`) ont pu être triés depuis
+		const triage = await openTriage(date, newReds(previous, night), trial);
+		if (triage !== null) night.triage = triageLine(triage);
 		console.log(formatSummary(night, previous));
 		if (trial) {
 			writeFileSync(join(STATE, 'essai.json'), `${JSON.stringify(night, null, '\t')}\n`);
-			console.log('\n(essai : rien de barré, rien de commité, pas de notification)');
+			console.log('\n(essai : rien de barré, rien de commité, aucune PR, pas de notification)');
 			return;
 		}
 
@@ -668,7 +1135,9 @@ async function launch(trial: boolean): Promise<void> {
 		const diedToNotify = diedNotified ? null : died;
 		if (reds.length > 0 || diedToNotify !== null) {
 			// Le message dit combien, rien du contenu : David lit le bilan par `pnpm nuit`.
-			if (!(await notify(notificationPhrase(reds, diedToNotify)))) {
+			const phrase = notificationPhrase(reds, diedToNotify);
+			const withTriage = triage === null ? phrase : `${phrase} ; ${triageNote(triage)}`;
+			if (!(await notify(withTriage))) {
 				if (reds.length > 0) night.pending = reds;
 				if (diedToNotify !== null) night.diedPending = diedToNotify;
 			}

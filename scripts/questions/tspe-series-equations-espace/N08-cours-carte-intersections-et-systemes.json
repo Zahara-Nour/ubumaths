@@ -1,0 +1,47 @@
+{
+	"id": "210dc698-e31c-402c-9429-bd6fd130ea79",
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-568"
+	},
+	"title": "Cours : intersections dans l'espace et solutions d'un système",
+	"description": "Carte de cours : intersection droite-plan par substitution, sens des solutions (un point, contenue, parallèle), deux plans, deux droites",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment trouve-t-on l'intersection d'une droite et d'un plan ? Que disent les solutions de l'équation obtenue ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Droite et plan** : on remplace $x$, $y$, $z$ par la représentation paramétrique de la droite dans l'équation du plan, et on résout en $t$.",
+					"Une solution $t$ : la droite **coupe** le plan en un point. Une équation **toujours vraie** ($0=0$) : la droite est **contenue** dans le plan. **Aucune** solution ($0=3$) : la droite est **strictement parallèle** au plan.",
+					"**Deux plans** : vecteurs normaux colinéaires → plans **parallèles** (confondus ou strictement parallèles) ; sinon ils sont **sécants** selon une droite, et le système de leurs deux équations a une infinité de solutions qui dépendent d'un paramètre.",
+					"**Deux droites** : on résout le système en $t$ et $s$ ; une solution → sécantes, aucune avec des vecteurs directeurs non colinéaires → **non coplanaires**."
+				]
+			},
+			"hint": "On remplace, puis on résout en $t$ : une, aucune, ou une infinité de solutions."
+		},
+		{
+			"statement": "Quelles positions relatives peuvent avoir deux plans de l'espace ? Que donne le système de leurs équations ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Droite et plan** : on remplace $x$, $y$, $z$ par la représentation paramétrique de la droite dans l'équation du plan, et on résout en $t$.",
+					"Une solution $t$ : la droite **coupe** le plan en un point. Une équation **toujours vraie** ($0=0$) : la droite est **contenue** dans le plan. **Aucune** solution ($0=3$) : la droite est **strictement parallèle** au plan.",
+					"**Deux plans** : vecteurs normaux colinéaires → plans **parallèles** (confondus ou strictement parallèles) ; sinon ils sont **sécants** selon une droite, et le système de leurs deux équations a une infinité de solutions qui dépendent d'un paramètre.",
+					"**Deux droites** : on résout le système en $t$ et $s$ ; une solution → sécantes, aucune avec des vecteurs directeurs non colinéaires → **non coplanaires**."
+				]
+			},
+			"hint": "Regarde les vecteurs normaux."
+		}
+	],
+	"testSpecs": []
+}

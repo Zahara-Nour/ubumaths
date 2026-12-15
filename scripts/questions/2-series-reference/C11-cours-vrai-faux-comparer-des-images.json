@@ -1,0 +1,193 @@
+{
+	"id": "338a5f4b-0b2a-438f-829b-a30ee7b8b59c",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-356"
+	},
+	"title": "Cours : comparer des images, vrai ou faux",
+	"description": "Vrai ou faux : comparer a² et b², 1/a et 1/b, √a et √b, |a| et |b| (a < b < 0), a³ et b³",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : pour tous réels $a$ et $b$, si $a<b$, alors $a^2<b^2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Contre-exemple : $-3<1$, mais $\\textcolor{{{color:primary.0}}}{(-3)^2=9>1^2=1}$.",
+					"La fonction carré n'est croissante que sur $\\left[0\\,;+\\infty\\right[$ ; sur $\\left]-\\infty\\,;0\\right]$, elle renverse l'ordre."
+				]
+			},
+			"hint": "Repère l'intervalle où se trouvent $a$ et $b$, puis le sens de variation de la fonction sur cet intervalle."
+		},
+		{
+			"statement": "Vrai ou faux : pour tous réels $a$ et $b$, si $0<a<b$, alors $\\dfrac{1}{a}>\\dfrac{1}{b}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : elle $\\textcolor{{{color:primary.0}}}{\\text{renverse l'ordre}}$. Par exemple $2<5$ et $\\dfrac{1}{2}>\\dfrac{1}{5}$."
+				]
+			},
+			"hint": "Repère l'intervalle où se trouvent $a$ et $b$, puis le sens de variation de la fonction sur cet intervalle."
+		},
+		{
+			"statement": "Vrai ou faux : pour tous réels $a$ et $b$, si $0\\leqslant a<b$, alors $\\sqrt{a}<\\sqrt{b}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La fonction racine carrée est croissante sur $\\left[0\\,;+\\infty\\right[$ : elle $\\textcolor{{{color:primary.0}}}{\\text{conserve l'ordre}}$. Par exemple $1<4$ et $\\sqrt{1}=1<\\sqrt{4}=2$."
+				]
+			},
+			"hint": "Repère l'intervalle où se trouvent $a$ et $b$, puis le sens de variation de la fonction sur cet intervalle."
+		},
+		{
+			"statement": "Vrai ou faux : pour tous réels $a$ et $b$, si $a<b<0$, alors $|a|<|b|$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Contre-exemple : $-5<-2<0$, mais $\\textcolor{{{color:primary.0}}}{|-5|=5>|-2|=2}$.",
+					"La fonction valeur absolue est décroissante sur $\\left]-\\infty\\,;0\\right]$ : elle renverse l'ordre, donc $|a|>|b|$ ; $-5$ est plus loin de $0$ que $-2$."
+				]
+			},
+			"hint": "Repère l'intervalle où se trouvent $a$ et $b$, puis le sens de variation de la fonction sur cet intervalle."
+		},
+		{
+			"statement": "Vrai ou faux : pour tous réels $a$ et $b$, si $a<b$, alors $a^3<b^3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La fonction cube est croissante sur $\\mathbb{R}$ : elle $\\textcolor{{{color:primary.0}}}{\\text{conserve l'ordre}}$, même pour des nombres négatifs. Par exemple $-3<-2$ et $-27<-8$."
+				]
+			},
+			"hint": "Repère l'intervalle où se trouvent $a$ et $b$, puis le sens de variation de la fonction sur cet intervalle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

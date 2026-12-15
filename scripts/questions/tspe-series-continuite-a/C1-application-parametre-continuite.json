@@ -1,0 +1,429 @@
+{
+	"id": "c14ffe55-c8c9-417f-83f5-5c60c6004249",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-425"
+	},
+	"title": "Trouver le paramètre qui rend une fonction par morceaux continue",
+	"description": "Valeur du paramètre a qui rend continue une fonction par morceaux (affine, second degré, exponentielle)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $a$ un réel et $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}ax{{if:q==0||{{if:q>0|+}}{{q}}}} & \\text{si } x<{{c}}\\\\{{p}}x{{if:r==0||{{if:r>0|+}}{{r}}}} & \\text{si } x\\geqslant {{c}}\\end{cases}$$\n\nDétermine la valeur de $a$ pour laquelle $f$ est continue en ${{c}}$.\n\n$a=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "{{eval:s*c+q-p*c}}"
+				}
+			],
+			"conditions": ["s != p", "s*c != p", "s*c*c != s*c+2*q", "p*c != s*c+2*q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s*c}}",
+							"message": "Tu as trouvé le produit de $a$ par ${{c}}$ : il reste à diviser par ${{c}}$.",
+							"label": "Division par c oubliée"
+						},
+						{
+							"answer": "{{p}}",
+							"message": "Continue ne veut pas dire même coefficient directeur : écris que les deux expressions prennent la même valeur en ${{c}}$.",
+							"label": "Même coefficient directeur"
+						},
+						{
+							"answer": "{{eval:s+2*q/c}}",
+							"message": "Vérifie les signes quand tu isoles le terme en $a$.",
+							"label": "Erreur de signe sur la constante"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche, $ax{{if:q==0||{{if:q>0|+}}{{q}}}}$ tend vers ${{c}}a{{if:q==0||{{if:q>0|+}}{{q}}}}$ ; et $f({{c}})={{p}}\\times{{c;()}}{{if:r==0||{{if:r>0|+}}{{r}}}}={{eval:p*c+r}}$.",
+					"$f$ est continue en ${{c}}$ si ${{c}}a{{if:q==0||{{if:q>0|+}}{{q}}}}={{eval:p*c+r}}$, soit ${{c}}a={{eval:s*c}}$, donc $a=\\textcolor{{{color:primary.0}}}{ {{s}} }$."
+				]
+			},
+			"hint": "Écris que les deux expressions donnent la même valeur au réel où la définition change, puis résous l'équation d'inconnue $a$."
+		},
+		{
+			"statement": "Soit $a$ un réel et $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}x^2+ax & \\text{si } x\\leqslant {{c}}\\\\{{p}}x{{if:r==0||{{if:r>0|+}}{{r}}}} & \\text{si } x>{{c}}\\end{cases}$$\n\nDétermine la valeur de $a$ pour laquelle $f$ est continue en ${{c}}$.\n\n$a=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "r",
+					"expression": "{{eval:s*c+c*c-p*c}}"
+				}
+			],
+			"conditions": ["s*c != s+c", "s*c != s+2*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s+c}}",
+							"message": "N'oublie pas le terme $x^2$ : il vaut ${{eval:c*c}}$ en ${{c}}$.",
+							"label": "Carré oublié"
+						},
+						{
+							"answer": "{{eval:s*c}}",
+							"message": "Tu as trouvé le produit de $a$ par ${{c}}$ : il reste à diviser par ${{c}}$.",
+							"label": "Division par c oubliée"
+						},
+						{
+							"answer": "{{eval:s+2*c}}",
+							"message": "Vérifie les signes quand tu isoles le terme en $a$.",
+							"label": "Erreur de signe sur le carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{c}})={{c;()}}^2{{if:c>0|+}}{{c}}a={{eval:c*c}}{{if:c>0|+}}{{c}}a$.",
+					"À droite, ${{p}}x{{if:r==0||{{if:r>0|+}}{{r}}}}$ tend vers ${{p}}\\times{{c;()}}{{if:r==0||{{if:r>0|+}}{{r}}}}={{eval:p*c+r}}$.",
+					"$f$ est continue en ${{c}}$ si ${{eval:c*c}}{{if:c>0|+}}{{c}}a={{eval:p*c+r}}$, soit ${{c}}a={{eval:s*c}}$, donc $a=\\textcolor{{{color:primary.0}}}{ {{s}} }$."
+				]
+			},
+			"hint": "Écris que les deux expressions donnent la même valeur au réel où la définition change, puis résous l'équation d'inconnue $a$."
+		},
+		{
+			"statement": "Soit $a$ un réel et $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}a\\,\\mathrm{e}^{x{{if:c==0||{{if:c>0|-{{c}}|+{{eval:-c}}}}}}}{{if:q==0||{{if:q>0|+}}{{q}}}} & \\text{si } x<{{c}}\\\\{{p}}x{{if:r==0||{{if:r>0|+}}{{r}}}} & \\text{si } x\\geqslant {{c}}\\end{cases}$$\n\nDétermine la valeur de $a$ pour laquelle $f$ est continue en ${{c}}$.\n\n$a=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "-2..2"
+				},
+				{
+					"name": "p",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "{{eval:s+q-p*c}}"
+				}
+			],
+			"conditions": ["p != s", "p != s+q", "p != s+2*q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s+q}}",
+							"message": "N'oublie pas le terme constant de la première expression.",
+							"label": "Constante oubliée"
+						},
+						{
+							"answer": "{{eval:s+2*q}}",
+							"message": "Vérifie les signes quand tu isoles le terme en $a$.",
+							"label": "Erreur de signe sur la constante"
+						},
+						{
+							"answer": "{{p}}",
+							"message": "Continue ne veut pas dire même pente : écris que les deux expressions prennent la même valeur en ${{c}}$.",
+							"label": "Même pente"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche, $x\\mapsto a\\,\\mathrm{e}^{x{{if:c==0||{{if:c>0|-{{c}}|+{{eval:-c}}}}}}}{{if:q==0||{{if:q>0|+}}{{q}}}}$ est continue : elle tend vers $a\\,\\mathrm{e}^{0}{{if:q==0||{{if:q>0|+}}{{q}}}}=a{{if:q==0||{{if:q>0|+}}{{q}}}}$.",
+					"$f({{c}})={{p}}\\times{{c;()}}{{if:r==0||{{if:r>0|+}}{{r}}}}={{eval:p*c+r}}$.",
+					"$f$ est continue en ${{c}}$ si $a{{if:q==0||{{if:q>0|+}}{{q}}}}={{eval:p*c+r}}$, donc $a=\\textcolor{{{color:primary.0}}}{ {{s}} }$."
+				]
+			},
+			"hint": "Que vaut $\\mathrm{e}^{x{{if:c==0||{{if:c>0|-{{c}}|+{{eval:-c}}}}}}}$ quand $x$ vaut ${{c}}$ ? Écris ensuite que les deux expressions donnent la même valeur en ${{c}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : a = 2",
+			"variationIndex": 0,
+			"variables": {
+				"s": "2",
+				"c": "3",
+				"p": "-2",
+				"q": "4",
+				"r": "16"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : 6/3, fraction non simplifiée",
+			"variationIndex": 0,
+			"variables": {
+				"s": "2",
+				"c": "3",
+				"p": "-2",
+				"q": "4",
+				"r": "16"
+			},
+			"answers": ["\\frac{6}{3}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			}
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"s": "2",
+				"c": "3",
+				"p": "-2",
+				"q": "4",
+				"r": "16"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le produit de $a$ par $3$ : il reste à diviser par $3$."
+			}
+		},
+		{
+			"description": "Erreur : même coefficient directeur",
+			"variationIndex": 0,
+			"variables": {
+				"s": "2",
+				"c": "3",
+				"p": "-2",
+				"q": "4",
+				"r": "16"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Continue ne veut pas dire même coefficient directeur : écris que les deux expressions prennent la même valeur en $3$."
+			}
+		},
+		{
+			"description": "Erreur : signe de la constante",
+			"variationIndex": 0,
+			"variables": {
+				"s": "2",
+				"c": "3",
+				"p": "-2",
+				"q": "4",
+				"r": "16"
+			},
+			"answers": ["\\frac{14}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes quand tu isoles le terme en $a$."
+			}
+		},
+		{
+			"description": "v0 : c négatif, a = −3",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-3",
+				"c": "-2",
+				"p": "2",
+				"q": "-1",
+				"r": "9"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : a = 3",
+			"variationIndex": 1,
+			"variables": {
+				"s": "3",
+				"c": "2",
+				"p": "4",
+				"r": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"s": "3",
+				"c": "2",
+				"p": "4",
+				"r": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le terme $x^2$ : il vaut $4$ en $2$."
+			}
+		},
+		{
+			"description": "Erreur : division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"s": "3",
+				"c": "2",
+				"p": "4",
+				"r": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le produit de $a$ par $2$ : il reste à diviser par $2$."
+			}
+		},
+		{
+			"description": "Erreur : signe du carré",
+			"variationIndex": 1,
+			"variables": {
+				"s": "3",
+				"c": "2",
+				"p": "4",
+				"r": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes quand tu isoles le terme en $a$."
+			}
+		},
+		{
+			"description": "v1 : c négatif, a = 1",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"c": "-3",
+				"p": "2",
+				"r": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : a = 3",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3",
+				"c": "1",
+				"p": "2",
+				"q": "-2",
+				"r": "-1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v2 : 3,0, zéro inutile",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3",
+				"c": "1",
+				"p": "2",
+				"q": "-2",
+				"r": "-1"
+			},
+			"answers": ["3{,}0"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["zeros"]
+			}
+		},
+		{
+			"description": "Erreur : constante oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3",
+				"c": "1",
+				"p": "2",
+				"q": "-2",
+				"r": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le terme constant de la première expression."
+			}
+		},
+		{
+			"description": "Erreur : signe de la constante",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3",
+				"c": "1",
+				"p": "2",
+				"q": "-2",
+				"r": "-1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes quand tu isoles le terme en $a$."
+			}
+		},
+		{
+			"description": "Erreur : même pente",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3",
+				"c": "1",
+				"p": "2",
+				"q": "-2",
+				"r": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Continue ne veut pas dire même pente : écris que les deux expressions prennent la même valeur en $1$."
+			}
+		}
+	]
+}

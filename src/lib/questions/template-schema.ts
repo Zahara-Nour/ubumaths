@@ -33,6 +33,7 @@ import { capitalPairsSchema } from './capital-pairs';
 import { hintSchema, refineHints } from './hint';
 import { IMPOSSIBLE_LABEL_MAX, IMPOSSIBLE_LABEL_PATTERN } from './impossible-answer';
 import { RESOLUTION_MAX_LINES } from './resolution/resolution-lines';
+import { calculatorOptionSchema } from '#lib/calculator/question.ts';
 
 // ============================================================================
 // BUILDING BLOCKS (exported, non-strict)
@@ -296,7 +297,7 @@ const generatedStepsIntegrate = z.object({
 const generatedStepsSimplify = z.object({
 	kind: z.literal('simplify'),
 	expression: z.string().min(1),
-	intent: z.enum(['factoriser', 'developper', 'reduire', 'auto']),
+	intent: z.enum(['factored', 'expanded', 'reduced', 'cleanest']),
 	variable: z.string().min(1).optional(),
 	enableTrig: z.boolean().optional(),
 	enableLogExp: z.boolean().optional(),
@@ -464,7 +465,9 @@ export const optionsSchema = z.object({
 	// Question de cours (Q110 b) : marqueur d'intention, cf. `isCourseQuestion`
 	courseQuestion: z.boolean().optional(),
 	// Hypothèses de l'énoncé (ADR 0012) : validées, jamais transmises sans contrôle
-	answerAssumptions: answerAssumptionsSchema.optional()
+	answerAssumptions: answerAssumptionsSchema.optional(),
+	// Calculatrice (chantier calculatrice, K3) : préréglage et applications du prof
+	calculator: calculatorOptionSchema.optional()
 });
 
 // ============================================================================
@@ -595,7 +598,7 @@ const generatedStepsSimplifyStrictZ = z
 	.object({
 		kind: z.literal('simplify'),
 		expression: z.string().min(1),
-		intent: z.enum(['factoriser', 'developper', 'reduire', 'auto']),
+		intent: z.enum(['factored', 'expanded', 'reduced', 'cleanest']),
 		variable: z.string().min(1).optional(),
 		enableTrig: z.boolean().optional(),
 		enableLogExp: z.boolean().optional(),
@@ -725,7 +728,8 @@ const optionsStrictZ = z
 		constraints: constraintsStrictZ.optional(),
 		courseCard: z.boolean().optional(),
 		courseQuestion: z.boolean().optional(),
-		answerAssumptions: answerAssumptionsSchema.optional()
+		answerAssumptions: answerAssumptionsSchema.optional(),
+		calculator: calculatorOptionSchema.optional()
 	})
 	.strict();
 

@@ -9,6 +9,7 @@ import { Features } from 'lightningcss';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { baseTestConfig } from './vitest.base.config';
 import { moduleSideEffects } from './scripts/side-effect-modules';
+import { docsIndex } from './scripts/docs-index/plugin.ts';
 import { retoursDev } from './scripts/retours/plugin.ts';
 import { supabaseRelay } from './scripts/relais/plugin.ts';
 
@@ -75,6 +76,8 @@ export default defineConfig(async ({ mode, isSsrBuild }): Promise<ViteUserConfig
 			retoursDev(),
 			// Supabase local relayé sous /__dev/supabase : serveur de dev et base locale seulement
 			supabaseRelay(),
+			// Docs publiées de la page Documentation de l'admin (`virtual:docs-index`)
+			docsIndex(),
 			tailwindcss(),
 			sveltekit({
 				// Consult https://svelte.dev/docs/kit/integrations

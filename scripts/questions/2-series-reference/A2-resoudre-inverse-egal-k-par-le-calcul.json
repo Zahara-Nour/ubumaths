@@ -1,0 +1,422 @@
+{
+	"id": "a491a380-33ab-4d63-bce5-543c4d860efd",
+	"rangement": {
+		"noeud": "Fonctions > Fonction inverse > 1/x = k, 1/x < k",
+		"point": "2-464"
+	},
+	"title": "Résoudre 1/x = k par le calcul",
+	"description": "Équation 1/x = k par le calcul : k entier (±2 à ±9), fraction (±p/q), décimal négatif ou k = 0 (∅) (pièges : k au lieu de 1/k, opposé, −1/k, {0} pour k = 0)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles",
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $\\dfrac{1}{x}={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:1/(k)}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{k}} \\}",
+							"message": "Tu as recopié le nombre : on cherche $x$, dont l'inverse vaut ce nombre. Remplace $x$ par ta réponse pour vérifier.",
+							"label": "k recopié"
+						},
+						{
+							"answer": "\\{ {{eval:-(k)}} \\}",
+							"message": "Tu as pris l'opposé : l'inverse de $a$ est $\\dfrac{1}{a}$, pas $-a$. Remplace $x$ par ta réponse pour vérifier.",
+							"label": "Opposé de k"
+						},
+						{
+							"answer": "\\{ {{eval:-1/(k)}} \\}",
+							"message": "L'inverse garde le signe : $\\dfrac{1}{x}$ et $x$ sont toujours de même signe.",
+							"label": "Signe changé (−1/k)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0$ n'a pas d'image par la fonction inverse : on cherche $x\\neq 0$.",
+					"Pour $x\\neq 0$ : $\\dfrac{1}{x}={{k}}\\iff 1={{k}}x\\iff x=\\dfrac{1}{ {{k}} }$.",
+					"L'équation a une seule solution, l'inverse de ${{k}}$ : $S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:1/(k)}} \\}}$."
+				]
+			},
+			"hint": "Pour $x\\neq 0$, multiplie les deux membres par $x$, puis isole $x$ ; vérifie ta réponse en la remplaçant dans l'équation."
+		},
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $\\dfrac{1}{x}={{if:n==1|-| }}\\dfrac{ {{p}} }{ {{q}} }$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "0|1"
+				},
+				{
+					"name": "p",
+					"expression": "2|4|5|8"
+				},
+				{
+					"name": "q",
+					"expression": "3|7|9"
+				},
+				{
+					"name": "sg",
+					"expression": "eval:1-2*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:sg*q/p}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:sg*p/q}} \\}",
+							"message": "Tu as recopié le nombre : on cherche $x$, dont l'inverse vaut ce nombre. Remplace $x$ par ta réponse pour vérifier.",
+							"label": "k recopié"
+						},
+						{
+							"answer": "\\{ {{eval:-sg*p/q}} \\}",
+							"message": "Tu as pris l'opposé : l'inverse de $a$ est $\\dfrac{1}{a}$, pas $-a$. Remplace $x$ par ta réponse pour vérifier.",
+							"label": "Opposé de k"
+						},
+						{
+							"answer": "\\{ {{eval:-sg*q/p}} \\}",
+							"message": "L'inverse garde le signe : $\\dfrac{1}{x}$ et $x$ sont toujours de même signe.",
+							"label": "Signe changé (−1/k)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0$ n'a pas d'image par la fonction inverse : on cherche $x\\neq 0$.",
+					"L'inverse d'une fraction s'obtient en échangeant numérateur et dénominateur ; son signe ne change pas : $\\dfrac{1}{x}={{if:n==1|-| }}\\dfrac{ {{p}} }{ {{q}} }\\iff x={{if:n==1|-| }}\\dfrac{ {{q}} }{ {{p}} }$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:sg*q/p}} \\}}$."
+				]
+			},
+			"hint": "Quel nombre a pour inverse cette fraction ? Pense à échanger numérateur et dénominateur."
+		},
+		{
+			"statement": "Résous dans $\\mathbb{R}$ l'équation $\\dfrac{1}{x}={{k;d}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0|1"
+				},
+				{
+					"name": "d",
+					"expression": "0.2|0.25|0.4|0.5|0.8|1.25|2.5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:0-(t)*(d)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:t==0|\\varnothing|\\{ {{eval:-1/(d)}} \\}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:t==0|\\{ 0 \\}|\\{ {{k}} \\}}}",
+							"message": "{{if:t==0|$0$ n'a pas d'image par la fonction inverse : il n'est jamais solution. Remplace $x$ par $0$ pour vérifier.|Tu as recopié le nombre : on cherche $x$, dont l'inverse vaut ce nombre. Remplace $x$ par ta réponse pour vérifier.}}",
+							"label": "k recopié, ou {0} pour k = 0"
+						},
+						{
+							"answer": "{{if:t==0|\\mathbb{R}\\setminus\\{0\\}|\\{ {{d}} \\}}}",
+							"message": "{{if:t==0|$\\mathbb{R}\\setminus\\{0\\}$ est l'ensemble de définition de la fonction inverse ; on cherche les $x$ dont l'inverse vaut $0$.|Tu as pris l'opposé : l'inverse de $a$ est $\\dfrac{1}{a}$, pas $-a$. Remplace $x$ par ta réponse pour vérifier.}}",
+							"label": "Opposé de k, ou ℝ \\ {0} pour k = 0"
+						},
+						{
+							"answer": "{{if:t==0|\\mathbb{R}|\\{ {{eval:1/(d)}} \\}}}",
+							"message": "{{if:t==0|Une équation sans solution a pour ensemble $\\varnothing$, pas $\\mathbb{R}$ : $\\mathbb{R}$ dirait que tout nombre est solution.|L'inverse garde le signe : $\\dfrac{1}{x}$ et $x$ sont toujours de même signe.}}",
+							"label": "Signe changé, ou ℝ pour k = 0"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0$ n'a pas d'image par la fonction inverse : on cherche $x\\neq 0$.",
+					"{{if:t==0|Un quotient est nul seulement si son numérateur est nul ; le numérateur de $\\dfrac{1}{x}$ est $1$ : $\\dfrac{1}{x}$ n'est jamais nul. $S=\\textcolor{{{color:primary.0}}}{\\varnothing}$.|Pour $x\\neq 0$ : $\\dfrac{1}{x}={{k;d}}\\iff x=\\dfrac{1}{ {{k;d}} }={{eval:-1/(d);d}}$. $S=\\textcolor{{{color:primary.0}}}{\\{ {{eval:-1/(d);d}} \\}}$.}}"
+				]
+			},
+			"hint": "Un quotient est nul seulement si son numérateur est nul. Sinon, pour $x\\neq 0$, multiplie les deux membres par $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "1/x = −4 : S = {−1/4}",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-4"
+			},
+			"answers": ["\\{-\\frac{1}{4}\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "1/x = −4 : S = {−0,25}",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-4"
+			},
+			"answers": ["\\{-0{,}25\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k recopié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-4"
+			},
+			"answers": ["\\{-4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : on cherche $x$, dont l'inverse vaut ce nombre. Remplace $x$ par ta réponse pour vérifier."
+			}
+		},
+		{
+			"description": "Opposé de k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-4"
+			},
+			"answers": ["\\{4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'opposé : l'inverse de $a$ est $\\dfrac{1}{a}$, pas $-a$. Remplace $x$ par ta réponse pour vérifier."
+			}
+		},
+		{
+			"description": "Signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-4"
+			},
+			"answers": ["\\{\\frac{1}{4}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse garde le signe : $\\dfrac{1}{x}$ et $x$ sont toujours de même signe."
+			}
+		},
+		{
+			"description": "Sans accolades",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-4"
+			},
+			"answers": ["-\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1/x = 7 : S = {1/7}",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["\\{\\frac{1}{7}\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "1/x = −4/3 : S = {−3/4}",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"p": "4",
+				"q": "3",
+				"sg": "-1"
+			},
+			"answers": ["\\{-\\frac{3}{4}\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k recopié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"p": "4",
+				"q": "3",
+				"sg": "-1"
+			},
+			"answers": ["\\{-\\frac{4}{3}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : on cherche $x$, dont l'inverse vaut ce nombre. Remplace $x$ par ta réponse pour vérifier."
+			}
+		},
+		{
+			"description": "Opposé de k",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"p": "4",
+				"q": "3",
+				"sg": "-1"
+			},
+			"answers": ["\\{\\frac{4}{3}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'opposé : l'inverse de $a$ est $\\dfrac{1}{a}$, pas $-a$. Remplace $x$ par ta réponse pour vérifier."
+			}
+		},
+		{
+			"description": "Signe changé",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"p": "4",
+				"q": "3",
+				"sg": "-1"
+			},
+			"answers": ["\\{\\frac{3}{4}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse garde le signe : $\\dfrac{1}{x}$ et $x$ sont toujours de même signe."
+			}
+		},
+		{
+			"description": "1/x = 2/9 : S = {9/2}",
+			"variationIndex": 1,
+			"variables": {
+				"n": "0",
+				"p": "2",
+				"q": "9",
+				"sg": "1"
+			},
+			"answers": ["\\{\\frac{9}{2}\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "1/x = −0,2 : S = {−5}",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"d": "0.2",
+				"k": "-0.2"
+			},
+			"answers": ["\\{-5\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k recopié",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"d": "0.2",
+				"k": "-0.2"
+			},
+			"answers": ["\\{-0{,}2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le nombre : on cherche $x$, dont l'inverse vaut ce nombre. Remplace $x$ par ta réponse pour vérifier."
+			}
+		},
+		{
+			"description": "Opposé de k",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"d": "0.2",
+				"k": "-0.2"
+			},
+			"answers": ["\\{0{,}2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris l'opposé : l'inverse de $a$ est $\\dfrac{1}{a}$, pas $-a$. Remplace $x$ par ta réponse pour vérifier."
+			}
+		},
+		{
+			"description": "Signe changé",
+			"variationIndex": 2,
+			"variables": {
+				"t": "1",
+				"d": "0.2",
+				"k": "-0.2"
+			},
+			"answers": ["\\{5\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inverse garde le signe : $\\dfrac{1}{x}$ et $x$ sont toujours de même signe."
+			}
+		},
+		{
+			"description": "1/x = 0 : S = ∅",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"d": "0.5",
+				"k": "0"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "{0} pour k = 0",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"d": "0.5",
+				"k": "0"
+			},
+			"answers": ["\\{0\\}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ℝ \\ {0} pour k = 0",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"d": "0.5",
+				"k": "0"
+			},
+			"answers": ["\\mathbb{R}\\setminus\\{0\\}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ℝ pour k = 0",
+			"variationIndex": 2,
+			"variables": {
+				"t": "0",
+				"d": "0.5",
+				"k": "0"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

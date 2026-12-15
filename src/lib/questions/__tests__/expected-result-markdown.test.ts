@@ -145,7 +145,7 @@ describe('décor des lignes', () => {
 
 	it('juste : toute l’égalité encadrée en vert', () => {
 		expect(comparisonMarkdown('3+5', '=', answer('correct', '8'))).toBe(
-			'$\\textcolor{var(--expected-correct)}{\\htmlStyle{display:inline-block;border:1px solid var(--expected-correct);border-radius:4px;padding:3px 5px}{3+5 = 8}}$'
+			'$\\textcolor{var(--expected-correct)}{\\class{cadre-mesure}{\\hspace{6px}3+5 = 8\\hspace{6px}}}$'
 		);
 	});
 
@@ -157,10 +157,10 @@ describe('décor des lignes', () => {
 
 	it('solution : `= 8` encadré vert (avec le membre gauche si elle est seule)', () => {
 		expect(solutionMarkdown('3+5', '8', false)).toBe(
-			'$= \\textcolor{var(--expected-correct)}{\\htmlStyle{display:inline-block;border:1px solid var(--expected-correct);border-radius:4px;padding:3px 5px}{8}}$'
+			'$= \\textcolor{var(--expected-correct)}{\\class{cadre-mesure}{\\hspace{6px}8\\hspace{6px}}}$'
 		);
 		expect(solutionMarkdown('3+5', '8', true)).toBe(
-			'$3+5 = \\textcolor{var(--expected-correct)}{\\htmlStyle{display:inline-block;border:1px solid var(--expected-correct);border-radius:4px;padding:3px 5px}{8}}$'
+			'$3+5 = \\textcolor{var(--expected-correct)}{\\class{cadre-mesure}{\\hspace{6px}8\\hspace{6px}}}$'
 		);
 	});
 
@@ -186,15 +186,15 @@ describe('R1 aligné (façon TinyMath)', () => {
 	it('faux : `lhs &≠ réponse \\\\ &= solution`, un seul environnement', () => {
 		expect(alignedComparisonMarkdown('3+5', '≠', fill('9', 'incorrect'), '8')).toBe(
 			'$\\begin{aligned}3+5 &\\mathrel{\\textcolor{var(--expected-incorrect)}{\\neq}} ' +
-				'\\textcolor{var(--expected-incorrect)}{9} \\\\ ' +
-				'&= \\textcolor{var(--expected-correct)}{\\htmlStyle{display:inline-block;border:1px solid var(--expected-correct);border-radius:4px;padding:3px 5px}{8}}' +
+				'\\textcolor{var(--expected-incorrect)}{9} \\\\[6px] ' +
+				'&= \\textcolor{var(--expected-correct)}{\\class{cadre-mesure}{\\hspace{6px}8\\hspace{6px}}}' +
 				'\\end{aligned}$'
 		);
 	});
 
 	it('forme non optimale : `= 08` ambre puis `= 8`', () => {
 		const md = alignedComparisonMarkdown('3+5', '=', fill('08', 'unoptimal'), '8');
-		expect(md).toContain('3+5 &= \\textcolor{var(--expected-unoptimal)}{08} \\\\ &= ');
+		expect(md).toContain('3+5 &= \\textcolor{var(--expected-unoptimal)}{08} \\\\[6px] &= ');
 	});
 
 	it('charge hostile : `&`, `\\\\`, `$`, accolades — inertes, une seule formule', () => {
@@ -213,7 +213,7 @@ describe('R1 aligné (façon TinyMath)', () => {
 			'0&8'
 		);
 		const second = md.split('\\\\')[1] ?? '';
-		expect(second.startsWith(' &=')).toBe(true);
-		expect(second.slice(3)).not.toMatch(/(?<!\\)&/);
+		expect(second.startsWith('[6px] &=')).toBe(true);
+		expect(second.slice(8)).not.toMatch(/(?<!\\)&/);
 	});
 });

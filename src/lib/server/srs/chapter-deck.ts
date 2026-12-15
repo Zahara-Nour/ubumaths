@@ -148,7 +148,9 @@ export async function loadChapterDecks(
 ): Promise<ChapterDeck[]> {
 	let chaptersQuery = supabase.from('class_chapters').select('id, title').eq('is_visible', true);
 	if (options.chapterId) chaptersQuery = chaptersQuery.eq('id', options.chapterId);
-	const { data: chapters, error: chaptersError } = await chaptersQuery.order('display_order');
+	const { data: chapters, error: chaptersError } = await chaptersQuery
+		.order('display_order')
+		.order('id');
 	if (chaptersError) throw new ChapterDeckError(chaptersError.message);
 	if (!chapters || chapters.length === 0) return [];
 

@@ -501,7 +501,8 @@ export const hypHigherPowerRules: Rule[] = [
 // COMBINED RULE SETS
 // ============================================================================
 
-// Rules used by simplify() — only sinh/cosh/tanh-level identities (no sech/csch/coth introduction)
+// Rules loaded by the pedagogical engine on demand (`enableHyperbolic`) — only
+// sinh/cosh/tanh-level identities (no sech/csch/coth introduction)
 const SIMPLIFY_PYTHAGOREAN = new Set([
 	'hyperbolic-pythagorean',
 	'one-plus-sinh-squared',

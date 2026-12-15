@@ -118,7 +118,7 @@ import {
 	type StoredFormat,
 	type StylePatch
 } from './cell-format';
-import { planTabulation, type TabulationRequest } from './tabulate';
+import { askTabulation, planTabulation, type TabulationRequest } from './tabulate';
 import { HistoryStack } from './history-stack';
 import { DEFAULT_SLIDER, pouchOf, toPouch, widenedSlider, type PouchOf } from './pouch';
 import {
@@ -418,8 +418,11 @@ export class Atelier {
 	#restoring = false;
 	/** L'étape gardée par la dernière `step` (voir `lastStepId`). */
 	#lastStepId: number | null = null;
-	/** Le point glissé à la souris, jusqu'au relâcher (`endGesture`). */
-	#draggedPoint: string | null = null;
+	/**
+	 * Le point glissé à la souris, jusqu'au relâcher (`endGesture`). Réactif : une
+	 * loi qui suit un point glissé garde son cadre jusqu'au relâcher (`sliding`).
+	 */
+	#draggedPoint = $state<string | null>(null);
 	/** La suppression d'un reçu → son étape : le toast « Annuler » ne défait qu'elle. */
 	#receipts = new WeakMap<RemovedWithDependents, StepToken>();
 	/** Les étapes de `replaceWith` qui veulent savoir quand on les quitte (`onLeave`). */
@@ -433,19 +436,6 @@ export class Atelier {
 	#settingsAcross = new Map<number, AtelierSettings>();
 	/** Ce que la barre affiche : l'étape qu'Annuler défera, celle que Rétablir refera. */
 	history = $state<HistoryState>({ undo: null, redo: null, steps: 0 });
-
-	/**
-	 * Les lois des variables aléatoires (décision de David, 2026-10-09) :
-	 * variable → ligne de tête du bloc ```loi (`X ~ B(10 ; 0,3)`), posée par
-	 * `.binomiale`, `.geometrique`, `.uniforme`, `.exponentielle`, `.normale`,
-	 * pour que `P(X ⩽ 3)` tapé seul se calcule.
-	 *
-	 * ⚠️ Hors de `serialize()` : rien de rangé d'une visite à l'autre, et ce
-	 * n'est PAS un objet de l'atelier (aucune liste créée, Q142) — X peut
-	 * nommer en même temps un objet et une variable aléatoire. Pas réactif :
-	 * aucune vue ne l'affiche. `restore()` (vider, rejouer, charger) l'oublie.
-	 */
-	#laws = new Map<string, string>();
 
 	/**
 	 * La mémoire des objets de CET atelier (ADR 0048) : les liens entre objets et
@@ -491,12 +481,22 @@ export class Atelier {
 		const setAngleUnit = (value: AngleUnit) => {
 			this.#angleUnit = value;
 		};
+		const calcMode = () => this.#calcMode;
+		const setCalcMode = (value: 'exact' | 'decimal') => {
+			this.#calcMode = value;
+		};
 		return {
 			get angleUnit() {
 				return angleUnit();
 			},
 			set angleUnit(value) {
 				setAngleUnit(value);
+			},
+			get calcMode() {
+				return calcMode();
+			},
+			set calcMode(value) {
+				setCalcMode(value);
 			},
 			cells,
 			titles,
@@ -548,6 +548,14 @@ export class Atelier {
 
 	get objects(): readonly AtelierObject[] {
 		return this.items;
+	}
+
+	/**
+	 * L'Atelier devant la conduite d'une ligne (`CalcHolder.screen`) : c'est lui
+	 * qui a la grille et les cartes. `pnpm math`, sans écran, n'en a pas.
+	 */
+	get screen(): Atelier {
+		return this;
 	}
 
 	/**
@@ -642,14 +650,34 @@ export class Atelier {
 		return this.#memory.constructionMemo();
 	}
 
-	/** Retenir la loi de `variable` : remplace la précédente (2026-10-09) */
+	/**
+	 * Retenir la loi de `variable` (décision de David, 2026-10-09) : la ligne de
+	 * tête du bloc ```loi (`X ~ B(10 ; 0,3)`), rendue par une commande de loi, pour
+	 * que `P(X ⩽ 3)` tapé seul se calcule. Gardée par la mémoire des objets, à côté
+	 * d'eux (PR C8b) : hors de `serialize()`, pas un objet, pas réactive (aucune
+	 * vue ne l'affiche). `restore()` (vider, rejouer, charger) l'oublie.
+	 */
 	rememberLaw(variable: string, head: string): void {
-		this.#laws.set(variable, head);
+		this.#memory.rememberLaw(variable, head);
+		this.#lawPosings.set(variable, (this.#lawPosings.get(variable) ?? 0) + 1);
+	}
+
+	/** Combien de fois une loi a été posée pour chaque variable (voir `lawPosings`). */
+	readonly #lawPosings = new Map<string, number>();
+
+	/**
+	 * Combien de fois une loi a été posée pour chaque variable (L1h) : la console
+	 * voit qu'une ligne a POSÉ une loi même quand elle a la même tête que la
+	 * précédente (`.normale Y m s` puis `.normale Y 5 2`, avec m = 5 et s = 2).
+	 * Une copie : comparer avant et après une ligne.
+	 */
+	lawPosings(): ReadonlyMap<string, number> {
+		return new Map(this.#lawPosings);
 	}
 
 	/** La ligne de tête de la loi de `variable`, si une commande l'a définie */
 	lawOf(variable: string): string | undefined {
-		return this.#laws.get(variable);
+		return this.#memory.lawOf(variable);
 	}
 
 	// ---------------------------------------------------------------------------
@@ -867,6 +895,7 @@ export class Atelier {
 			return { ok: true, object: current, recomputed: [] };
 		}
 		// Tout un glissé = UNE étape (lot 5, PR 2) : fermée au relâchement (`endGesture`)
+		this.#sliding = true;
 		return this.step(
 			`curseur de ${displayName(name)}`,
 			() => this.update(name, written, 'text'),
@@ -1140,7 +1169,22 @@ export class Atelier {
 	/** Fermer le geste continu en cours : le prochain fera une nouvelle étape. */
 	endGesture(): void {
 		this.#draggedPoint = null;
+		this.#sliding = false;
 		this.#history.seal();
+	}
+
+	/** Le curseur d'une valeur est-il en plein glissé (`slideTo` jusqu'à `endGesture`) ? */
+	#sliding = $state(false);
+
+	/**
+	 * Un curseur de valeur, ou un point de figure, est-il en plein glissé ? Une
+	 * loi qui suit le curseur (L1h) ne rétrécit son dessin qu'au relâchement, et
+	 * une loi lourde à calculer ne se redessine qu'à ce moment-là. Un point glissé
+	 * compte comme un curseur (décision de David du 2026-12-07) : une valeur qui
+	 * le cite bouge avec lui.
+	 */
+	get sliding(): boolean {
+		return this.#sliding || this.#draggedPoint !== null;
 	}
 
 	/**
@@ -1237,12 +1281,12 @@ export class Atelier {
 	/**
 	 * Remettre une photo. Comme `restore()`, sauf ce que `restore()` remet à zéro
 	 * pour un chargement et qu'une annulation doit garder : les lois des variables
-	 * aléatoires (`#laws`) et le repère de la vue Géométrie.
+	 * aléatoires (gardées par la mémoire) et le repère de la vue Géométrie.
 	 */
 	#apply(text: string): void {
 		const photo = JSON.parse(text) as AtelierPhoto;
 		const frame = this.#figureFrame;
-		const laws = [...this.#laws];
+		const laws = this.#memory.laws;
 		this.#restoring = true;
 		try {
 			this.#restoreState(
@@ -1253,13 +1297,13 @@ export class Atelier {
 			this.#restoring = false;
 		}
 		this.#figureFrame = frame;
-		for (const [variable, head] of laws) this.#laws.set(variable, head);
+		this.#memory.setLaws(laws);
 		for (const [list, chart] of photo.charts) this.charts.set(list, chart);
 		this.#baseline = this.#photo();
 	}
 
 	#settings(): AtelierSettings {
-		return { figureFrame: this.#figureFrame, laws: [...this.#laws] };
+		return { figureFrame: this.#figureFrame, laws: this.#memory.laws };
 	}
 
 	/** Une étape de `replaceWith` franchie : ses réglages d'en face contre ceux de l'écran. */
@@ -1268,7 +1312,7 @@ export class Atelier {
 		if (across === undefined) return;
 		this.#settingsAcross.set(id, this.#settings());
 		this.#figureFrame = across.figureFrame;
-		this.#laws = new Map(across.laws);
+		this.#memory.setLaws(across.laws);
 	}
 
 	/** Une étape de `replaceWith` quittée : son `onLeave` reçoit l'atelier quitté. */
@@ -1334,18 +1378,14 @@ export class Atelier {
 	}
 
 	/**
-	 * Le mode de la console (exact / décimal), que la carte d'une mesure recopie
-	 * pour dire ce que dit Calcul (`valueAnswerOf`, revue de la PR 2). Posé par le
-	 * pupitre après chaque saisie ; hors `serialize()`.
+	 * Le mode de la console (exact / décimal), que la carte d'une mesure suit pour
+	 * dire ce que dit Calcul (`valueAnswerOf`, revue de la PR 2). Tenu par la
+	 * mémoire (PR C9a), rangé ici pour que l'écran le suive ; hors `serialize()`.
 	 */
 	#calcMode = $state<'exact' | 'decimal'>('exact');
 
 	get calcMode(): 'exact' | 'decimal' {
-		return this.#calcMode;
-	}
-
-	setCalcMode(mode: 'exact' | 'decimal'): void {
-		this.#calcMode = mode;
+		return this.memory.calcMode;
 	}
 
 	/**
@@ -1395,10 +1435,15 @@ export class Atelier {
 	chartOf(name: string): ListChartState | undefined {
 		const chart = this.charts.get(name);
 		if (chart?.kind === undefined) return chart;
-		// Une liste redevenue numérique n'a que des bâtons : un « circulaire »
-		// resté collé faisait mentir le bouton (revue)
+		// Une liste redevenue numérique n'a pas de « circulaire » : resté collé, il
+		// faisait mentir le bouton (revue). Une liste devenue qualitative n'a pas
+		// d'histogramme (L3b) : aucun de ses boutons ne le retirerait ; il revient
+		// si elle redevient numérique. Le diagramme en points pareil (L3c)
 		const list = this.get(name);
 		const qualitative = list !== undefined && isList(list) && list.categories !== undefined;
+		if (chart.kind === 'histogramme' || chart.kind === 'points') {
+			return qualitative ? undefined : chart;
+		}
 		return qualitative ? chart : { partner: chart.partner };
 	}
 
@@ -1685,23 +1730,27 @@ export class Atelier {
 	 * titrées `x` et `f(x)`. Un seul geste (T6), tout ou rien ; jamais
 	 * d'écrasement (Q-L3-4 : tabuler deux fois écrit deux nouvelles colonnes).
 	 */
-	tabulate(request: TabulationRequest):
+	tabulate(request: TabulationRequest | string):
 		| {
 				ok: true;
+				/** Ce qui est tabulé : `f`, `f'`. */
+				name: string;
 				columns: [number, number];
 				rows: number;
 				note: string | null;
 		  }
 		| Refused {
-		const object = this.get(request.name);
+		// La lecture, les refus et les lignes : au registre (PR C8c)
+		const tabulation = askTabulation(this.#memory, request);
+		if ('ok' in tabulation) return tabulation;
+		const object = this.get(tabulation.name.replace(/'+$/, ''));
 		const [x = 0, image = 1] = this.freeColumns;
 		const letter = object === undefined ? INTERNAL_LETTER : typedLetterOf(this, object);
-		const plan = planTabulation(object, request, letter, { x, image });
-		if (!plan.ok) return plan;
+		const plan = planTabulation(tabulation, letter, { x, image });
 		if (this.freeColumns.length < 2) {
 			return { ok: false, message: 'Il faut deux colonnes libres dans la grille.' };
 		}
-		const written = this.step(`tabuler ${displayName(request.name)}`, () => {
+		const written = this.step(`tabuler ${displayName(tabulation.name)}`, () => {
 			const edited = this.editCells(plan.edits);
 			if (!edited.ok) return edited;
 			this.setTitle(x, plan.titles[0]);
@@ -1715,7 +1764,7 @@ export class Atelier {
 			plan.shortOf === null || last.kind !== 'number'
 				? null
 				: `Le pas ne tombe pas juste sur ${plan.shortOf} : le tableau s’arrête à ${last.shown}.`;
-		return { ok: true, columns: [x, image], rows: plan.rows, note };
+		return { ok: true, name: tabulation.name, columns: [x, image], rows: plan.rows, note };
 	}
 
 	/** La zone utilisée de la grille (`ObjectMemory.usedExtent`) ; la vue y ajoute sa marge. */
@@ -1927,7 +1976,7 @@ export class Atelier {
 		this.#formats = read.formats;
 		this.charts.clear();
 		this.#figureFrame = true;
-		this.#laws.clear();
+		this.#memory.setLaws([]);
 		const skipped: SkippedObject[] = [];
 		// Une mise en forme trop riche (lien forgé ou ancien) : la plus longue partie
 		// qui tient, et on le dit (contre-revue : elle disparaissait en silence)
@@ -2253,7 +2302,7 @@ export class Atelier {
 	 * Régler le mode, le rang du premier terme et le premier terme d'une suite
 	 * (phase 0 `/grapheur` §5 U1, décisions S1 à S4).
 	 *
-	 * Le premier terme est un nombre ou le nom d'une valeur ; une valeur absente
+	 * Le premier terme est toute expression qui a une valeur (Q-C5-1) ; une valeur absente
 	 * met la suite en attente, comme tout nom manquant.
 	 */
 	setSequence(
@@ -2261,6 +2310,11 @@ export class Atelier {
 		patch: Partial<Pick<SequenceObject, 'mode' | 'firstIndex' | 'firstTerm'>>
 	): { ok: true } | Refused {
 		return this.step(`modifier ${displayName(name)}`, () => this.#memory.setSequence(name, patch));
+	}
+
+	/** Pourquoi ce premier terme n'a pas de valeur, ou `null` (`ObjectMemory.firstTermRefusal`). */
+	firstTermRefusal(term: string): string | null {
+		return this.#memory.firstTermRefusal(term);
 	}
 
 	/** Ranger la pochette d'un objet : le seul chemin par lequel l'Atelier écrit son affichage. */

@@ -1,0 +1,177 @@
+{
+	"id": "d2f5d635-07c8-45b2-907d-9d53993ca472",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-044"
+	},
+	"title": "Méthode : expression d'une fonction affine, que faire ?",
+	"description": "Choisir la démarche sans calculer : (x + 3)² − x² affine ? → développer ; A(2 ; 7) sur la droite ? → f(2) ; coefficient directeur de 5 − 2x → −2",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour savoir si la fonction $f$ définie par $f(x)=(x+3)^2-x^2$ est affine, que faut-il faire ?\n\n```choix\n- Développer et réduire $f(x)$, puis regarder si on obtient la forme $ax+b$\n- Rien : elle n'est pas affine, à cause du carré\n- Rien : elle est affine, car il y a des $x$\n- Regarder seulement s'il y a un nombre seul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écriture de départ peut tromper : il faut **développer et réduire**. Ici $(x+3)^2-x^2=x^2+6x+9-x^2=6x+9$ : $f$ est affine.",
+					"Le carré disparaît en réduisant : on ne peut pas conclure sans calcul. Avoir des $x$ ou un nombre seul ne suffit pas non plus."
+				]
+			},
+			"hint": "Une fonction affine s'écrit $f(x)=ax+b$ : pense à ce que veulent dire $a$, $b$ et $f(x)$."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=3x+1$. Pour savoir si le point $A(2\\,;\\,7)$ est sur sa droite, que faut-il faire ?\n\n```choix\n- Calculer $f(2)$ et comparer le résultat à $7$\n- Calculer $f(7)$ et comparer le résultat à $2$\n- Résoudre l'équation $3x+1=2$\n- Regarder si $2$ et $7$ apparaissent dans l'expression\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point $A(2\\,;\\,7)$ est sur la droite si l'image de son **abscisse** $2$ est son **ordonnée** $7$.",
+					"On calcule donc $f(2)$ : ici $f(2)=7$, le point est sur la droite. Calculer $f(7)$, c'est inverser abscisse et ordonnée."
+				]
+			},
+			"hint": "Une fonction affine s'écrit $f(x)=ax+b$ : pense à ce que veulent dire $a$, $b$ et $f(x)$."
+		},
+		{
+			"statement": "La fonction $f$ est définie par $f(x)=5-2x$. Quel est son coefficient directeur ?\n\n```choix\n- $-2$, le nombre qui multiplie $x$, avec son signe\n- $5$, le premier nombre écrit\n- $2$\n- $-5$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit $f(x)=-2x+5$ : le coefficient directeur est le nombre qui **multiplie** $x$, avec son signe : $a=-2$.",
+					"$5$ est l'ordonnée à l'origine $b$ : l'ordre d'écriture ne compte pas."
+				]
+			},
+			"hint": "Une fonction affine s'écrit $f(x)=ax+b$ : pense à ce que veulent dire $a$, $b$ et $f(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "développer et réduire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : non à cause du carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : oui car des x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre seul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "f(2) comparé à 7",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(7)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 3x + 1 = 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombres dans l'expression",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "−2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 5",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −5",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

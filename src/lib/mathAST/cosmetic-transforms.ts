@@ -1634,12 +1634,84 @@ export function checkForm(
 	const backwards = comparisonReadBackwards(answerAST);
 	const backwardsFinal = backwards === null ? null : toLatex(withCrossMultiplication(backwards));
 
-	if (answerFinal !== expectedFinal && backwardsFinal !== expectedFinal) {
+	if (
+		answerFinal !== expectedFinal &&
+		backwardsFinal !== expectedFinal &&
+		!sameFactorsUpToSign(answerAST, expectedAST, options)
+	) {
 		return { valid: false, status: 'bad_form', violations, messages };
 	}
 
 	// Form OK — check constraint violations
 	return verdictOf(violations, messages);
+}
+
+/**
+ * Opposé d'un facteur écrit terme à terme : x − 3 → −x + 3, −x → x, 2 → −2. Il passe
+ * ensuite par la chaîne cosmétique : seul le signe change, jamais un calcul.
+ */
+function oppositeTermByTerm(factor: MathNode): MathNode {
+	if (factor.type === 'opposite') return factor.operand;
+	const terms = flattenSumShallow(factor);
+	if (terms.length < 2) return opposite(factor);
+	const flipped = terms.map(({ sign, term }) => ({
+		sign: (sign === '+' ? '-' : '+') as Sign,
+		term
+	}));
+	return unflattenSum(flipped) ?? opposite(factor);
+}
+
+/**
+ * Facteurs d'un produit, parenthèses et signes « − » de tête retirés : leurs écritures et le
+ * nombre de signes retirés. `null` si `node` n'est pas un produit d'au moins deux facteurs.
+ */
+function productFactors(node: MathNode): { factors: MathNode[]; flips: number } | null {
+	let flips = 0;
+	let current = withoutParentheses(node);
+	while (current.type === 'opposite') {
+		flips++;
+		current = withoutParentheses(current.operand);
+	}
+	const factors = flattenProductShallow(current).map(({ factor }) => withoutParentheses(factor));
+	return factors.length < 2 ? null : { factors, flips };
+}
+
+/**
+ * Deux produits de mêmes facteurs à un signe près, et de même signe d'ensemble :
+ * (3 − x)(−5x − 3) et −(3 − x)(5x + 3) ont la forme de (x − 3)(5x + 3) (V156, David,
+ * 2026-12-05). Chaque facteur de la réponse est comparé, écriture contre écriture, à un
+ * facteur attendu ou à son opposé écrit terme à terme : un facteur non réduit
+ * ((5x + 4 − 1)) ou non décomposé ((2x − 6) pour 2(x − 3)) reste une autre forme.
+ */
+function sameFactorsUpToSign(
+	answer: MathNode,
+	expected: MathNode,
+	options: CheckFormOptions
+): boolean {
+	const expectedProduct = productFactors(expected);
+	if (expectedProduct === null) return false;
+	const answerProduct = productFactors(answer);
+	if (answerProduct === null) return false;
+	if (answerProduct.factors.length !== expectedProduct.factors.length) return false;
+
+	const writing = (node: MathNode) =>
+		toLatex(withCrossMultiplication(applyFullASTPipeline(node, options)));
+	const candidates = expectedProduct.factors.map((factor) => ({
+		own: writing(factor),
+		opposed: writing(oppositeTermByTerm(factor)),
+		used: false
+	}));
+
+	let flips = answerProduct.flips + expectedProduct.flips;
+	for (const factor of answerProduct.factors) {
+		const written = writing(factor);
+		const same = candidates.find((c) => !c.used && c.own === written);
+		const match = same ?? candidates.find((c) => !c.used && c.opposed === written);
+		if (match === undefined) return false;
+		match.used = true;
+		if (same === undefined) flips++;
+	}
+	return flips % 2 === 0;
 }
 
 /** Verdict d'une forme conforme : les violations strictes refusent, les autres avertissent */

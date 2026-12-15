@@ -1,0 +1,74 @@
+{
+	"id": "152d379c-a007-455b-99f7-5f76b1059724",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > développement",
+		"point": "3-013"
+	},
+	"title": "Méthode : un signe moins devant un produit, par quoi commencer",
+	"description": "Signe − devant un produit : développer d'abord le produit, entre parenthèses (pièges : soustraire d'abord, enlever une parenthèse, multiplier par 5)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour développer et réduire $5-(x+2)(x-1)$, par quoi commencer ?\n\n```choix\n- développer $(x+2)(x-1)$ en gardant le résultat entre parenthèses\n- calculer $5-x-2$\n- enlever les parenthèses de $(x+2)$ : $5-x+2(x-1)$\n- multiplier $5$ par $(x+2)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La multiplication passe avant la soustraction : on développe d'abord le produit.",
+					"On garde des parenthèses, car le « $-$ » porte sur tout le produit : $5-\\textcolor{{{color:primary.0}}}{(x^2+x-2)}$, puis on enlève les parenthèses en changeant les signes."
+				]
+			},
+			"hint": "Quelle opération passe avant la soustraction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "développer en gardant des parenthèses",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : soustraction d'abord",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parenthèse enlevée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 5 multiplié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

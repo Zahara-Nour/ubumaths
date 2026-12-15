@@ -1,0 +1,97 @@
+{
+	"migration": "supabase/migrations/20261212194451_questions_3_problemes_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "1764d709-57a0-45aa-bd29-c430454e95a5",
+			"title": "Une partie, puis une partie du reste",
+			"fichier": "01-une-partie-puis-une-partie-du-reste.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "fraction d'une quantité",
+			"points": ["3-003"]
+		},
+		{
+			"id": "ac63bdae-faee-48e1-9d89-e496d42b4844",
+			"title": "Ce qui reste de la tarte",
+			"fichier": "02-ce-qui-reste-de-la-tarte.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "addition et soustraction",
+			"points": ["3-003"]
+		},
+		{
+			"id": "eede19fb-a23a-4a94-af93-3f3163370155",
+			"title": "Une partie d'une partie",
+			"fichier": "03-une-partie-d-une-partie.json",
+			"branche": "Nombres et calculs",
+			"notion": "Fractions : calculs",
+			"sousNotion": "multiplication",
+			"points": ["3-003"]
+		},
+		{
+			"id": "d95b5eff-201d-40e6-bb0a-570710330c57",
+			"title": "Le trajet de la lumière",
+			"fichier": "04-le-trajet-de-la-lumiere.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "f0ad3ff0-3785-4521-921d-ab43a71ca407",
+			"title": "Comparer de très petites masses",
+			"fichier": "05-comparer-de-tres-petites-masses.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "3a27da01-651a-41ff-b45a-4ba51963ec2a",
+			"title": "Beaucoup de très petits",
+			"fichier": "06-beaucoup-de-tres-petits.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "65d05984-666d-4749-9851-d4f60f83512f",
+			"title": "Méga, giga : clés USB et téléchargements",
+			"fichier": "07-mega-giga.json",
+			"branche": "Nombres et calculs",
+			"notion": "Puissances : sens et écritures",
+			"sousNotion": "notation scientifique",
+			"points": ["3-007"]
+		},
+		{
+			"id": "9fa43ab4-12a1-49f4-8ecc-f44383c073c4",
+			"title": "Une droite et un cercle",
+			"fichier": "08-une-droite-et-un-cercle.json",
+			"branche": "Nombres et calculs",
+			"notion": "Racines carrées : calculs",
+			"sousNotion": "techniques de calcul",
+			"points": ["3-009"]
+		},
+		{
+			"id": "b14419e7-d24f-4e82-a564-a48723b2dd24",
+			"title": "Échelle contre un mur",
+			"fichier": "09-echelle-contre-un-mur.json",
+			"branche": "Nombres et calculs",
+			"notion": "Racines carrées : calculs",
+			"sousNotion": "techniques de calcul",
+			"points": ["3-009"]
+		},
+		{
+			"id": "d9eb247d-70e3-49f2-b96a-1f5686cb7e66",
+			"title": "Agrandir une aire",
+			"fichier": "10-agrandir-une-aire.json",
+			"branche": "Nombres et calculs",
+			"notion": "Racines carrées : calculs",
+			"sousNotion": "techniques de calcul",
+			"points": ["3-009"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

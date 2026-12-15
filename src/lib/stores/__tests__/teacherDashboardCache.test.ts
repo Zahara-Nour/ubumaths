@@ -652,14 +652,14 @@ describe('Cache 2A: Student Rewards', () => {
 			expect(rewards).toBeNull();
 		});
 
-		it('should return null if TTL expired', async () => {
+		it('écart L141 : à échéance, la dernière valeur connue reste rendue', async () => {
 			await cache.getStudentRewards(classId);
 
 			advanceTime(10 * 60 * 1000 + 1);
 
 			const rewards = cache.getRewardsSync(classId);
 
-			expect(rewards).toBeNull();
+			expect(rewards).not.toBeNull();
 		});
 	});
 
@@ -924,14 +924,14 @@ describe('Cache 2B: Student Warnings', () => {
 			expect(warnings).toBeNull();
 		});
 
-		it('should return null if TTL expired', async () => {
+		it('écart L141 : à échéance, la dernière valeur connue reste rendue', async () => {
 			await cache.getStudentWarnings(classId, periodId);
 
 			advanceTime(10 * 60 * 1000 + 1);
 
 			const warnings = cache.getWarningsSync(classId, periodId);
 
-			expect(warnings).toBeNull();
+			expect(warnings).not.toBeNull();
 		});
 	});
 
@@ -993,9 +993,9 @@ describe('Cache 3: Class Info', () => {
 			advanceTime(23 * 60 * 60 * 1000);
 			expect(cache.getAllClassesSync()).toEqual([mockClassInfo]);
 
-			// Past TTL - expired entries are skipped
+			// Au-delà : la dernière liste connue reste rendue (écart L141)
 			advanceTime(2 * 60 * 60 * 1000);
-			expect(cache.getAllClassesSync()).toEqual([]);
+			expect(cache.getAllClassesSync()).toEqual([mockClassInfo]);
 		});
 
 		it('should cache multiple classes independently', () => {
@@ -1680,9 +1680,10 @@ describe('Échec réseau : jamais stocké', () => {
 		expect(await cache.getStudentBasic(classId)).toEqual(students);
 		expect((await cache.getStudentRewards(classId)).get('s1')?.gidouilles).toBe(4);
 
-		// Toujours expirée : l'échec n'a pas remis l'horodatage à neuf
-		expect(cache.hasStudentsCached(classId)).toBe(false);
-		expect(cache.getRewardsSync(classId)).toBeNull();
+		// Toujours expirée : l'échec n'a pas remis l'horodatage à neuf ; l'écran
+		// garde la dernière valeur connue (écart L141)
+		expect(cache.hasStudentsCached(classId)).toBe(true);
+		expect(cache.getRewardsSync(classId)?.get('s1')?.gidouilles).toBe(4);
 		await cache.getStudentBasic(classId);
 		expect(global.fetch).toHaveBeenCalledTimes(3);
 	});

@@ -11,7 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
-import { runInput, promote, type CalcResult } from '../calcul';
+import { runInput, promote, type CalcResult } from '#lib/conduite/line.ts';
 
 function session() {
 	return { atelier: new Atelier(), engine: new WebReplEngine() };

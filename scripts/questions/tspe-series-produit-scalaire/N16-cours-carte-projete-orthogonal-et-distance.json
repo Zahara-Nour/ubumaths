@@ -1,0 +1,47 @@
+{
+	"id": "cb0d7778-75c0-4cfc-b4ae-a7d48b0a6a0f",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > projeté orthogonal",
+		"point": "TSPE-350"
+	},
+	"title": "Cours : projeté orthogonal sur une droite, sur un plan, et distance",
+	"description": "Carte de cours : projeté orthogonal d'un point sur une droite, sur un plan ; point le plus proche ; distance d'un point à une droite, à un plan",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que le projeté orthogonal d'un point $M$ sur une droite $d$ ? sur un plan $\\mathcal{P}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **projeté orthogonal** de $M$ sur une droite $d$ de vecteur directeur $\\vec{u}$ est le point $H$ de $d$ tel que $\\overrightarrow{MH}$ soit orthogonal à $d$ : $H\\in d$ et $\\overrightarrow{MH}\\cdot\\vec{u}=0$.",
+					"Le projeté orthogonal de $M$ sur un plan $\\mathcal{P}$ est le point $H$ de $\\mathcal{P}$ tel que $\\overrightarrow{MH}$ soit normal à $\\mathcal{P}$ : colinéaire à un vecteur normal $\\vec{n}$, ou orthogonal à **deux** vecteurs non colinéaires de $\\mathcal{P}$.",
+					"$H$ est le point de $d$ (de $\\mathcal{P}$) **le plus proche** de $M$ : pour tout point $A$ de $\\mathcal{P}$, le triangle $MHA$ est rectangle en $H$, donc $MA^2=MH^2+HA^2\\geqslant MH^2$.",
+					"La **distance** de $M$ à $d$ (à $\\mathcal{P}$) est la longueur $MH$. Elle est nulle si et seulement si $M$ est sur $d$ (sur $\\mathcal{P}$)."
+				]
+			},
+			"hint": "Le vecteur qui va de $M$ à son projeté est orthogonal à la droite, ou au plan."
+		},
+		{
+			"statement": "Qu'appelle-t-on la distance d'un point $M$ à un plan $\\mathcal{P}$ ? Pourquoi le projeté orthogonal $H$ de $M$ est-il le point de $\\mathcal{P}$ le plus proche de $M$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **projeté orthogonal** de $M$ sur une droite $d$ de vecteur directeur $\\vec{u}$ est le point $H$ de $d$ tel que $\\overrightarrow{MH}$ soit orthogonal à $d$ : $H\\in d$ et $\\overrightarrow{MH}\\cdot\\vec{u}=0$.",
+					"Le projeté orthogonal de $M$ sur un plan $\\mathcal{P}$ est le point $H$ de $\\mathcal{P}$ tel que $\\overrightarrow{MH}$ soit normal à $\\mathcal{P}$ : colinéaire à un vecteur normal $\\vec{n}$, ou orthogonal à **deux** vecteurs non colinéaires de $\\mathcal{P}$.",
+					"$H$ est le point de $d$ (de $\\mathcal{P}$) **le plus proche** de $M$ : pour tout point $A$ de $\\mathcal{P}$, le triangle $MHA$ est rectangle en $H$, donc $MA^2=MH^2+HA^2\\geqslant MH^2$.",
+					"La **distance** de $M$ à $d$ (à $\\mathcal{P}$) est la longueur $MH$. Elle est nulle si et seulement si $M$ est sur $d$ (sur $\\mathcal{P}$)."
+				]
+			},
+			"hint": "Pense au théorème de Pythagore dans un triangle rectangle en $H$."
+		}
+	],
+	"testSpecs": []
+}

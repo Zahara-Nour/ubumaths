@@ -71,10 +71,8 @@ export { algebraicFactoringRules } from './algebraic-identities';
  * rules. Useful for direct pattern-based simplification via `applyRules()`
  * or `exp.simplifyWith()`.
  *
- * Note: The `simplify()` pipeline does NOT use these — arithmetic and power
- * rules are redundant with normalize (polynomial arithmetic handles x+0, x*1,
- * x^0, etc. implicitly). Le pipeline assemble ses propres jeux dans
- * `buildSimplifyRules()` (`simplify/simplify.ts`).
+ * Note: le moteur pédagogique n'utilise PAS cette liste — il assemble ses
+ * propres jeux par intention (`pedagogical-simplify/intent-rules.ts`).
  */
 export const allPatternRules: readonly Rule[] = [
 	...arithmeticRules,
@@ -92,8 +90,7 @@ export const allPatternRules: readonly Rule[] = [
  * - abs-even-pow / abs-pow-even: for variable n with TypeContext assumptions
  * - abs-positive / abs-negative: conditional, require TypeContext
  *
- * ⚠️ `simplify()` ne lit PAS cette constante : `buildSimplifyRules()`
- * (`simplify/simplify.ts`) assemble ses jeux selon `SimplifyOptions` —
- * `absSimplifyRules` et les identités trig/hyp/algébriques.
+ * ⚠️ Le moteur pédagogique ne lit PAS cette constante : il prend
+ * `absSimplifyRules` directement (`pedagogical-simplify/intent-rules.ts`).
  */
 export const simplifyRules: readonly Rule[] = [...absSimplifyRules] as const;

@@ -1,0 +1,106 @@
+{
+	"migration": "supabase/migrations/20261215101126_questions_3_series_fonctions_affines_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "6dbcc10a-9b41-459a-96c4-67782b1e190b",
+			"title": "Cours : la fonction affine",
+			"fichier": "C1-cours-carte-fonction-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-044"]
+		},
+		{
+			"id": "7a596506-330a-49f4-aa16-3dbb3e0e1c75",
+			"title": "Cours : vrai ou faux sur les fonctions affines",
+			"fichier": "C2-cours-vrai-faux-fonction-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-044"]
+		},
+		{
+			"id": "c6a30a08-357b-4766-9e1d-b31a9aadf644",
+			"title": "Cours : vrai ou faux sur la droite d'une fonction affine",
+			"fichier": "C3-cours-vrai-faux-droite-fonction-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-044"]
+		},
+		{
+			"id": "d4886570-635f-40b1-a0ed-5e781a9c9a30",
+			"title": "Cours : lire a et b sur la droite d'une fonction affine",
+			"fichier": "C4-cours-carte-lire-a-et-b.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-067"]
+		},
+		{
+			"id": "5f352295-0c9e-4a18-9c98-8b423d04886b",
+			"title": "Cours : vrai ou faux, lire a et b sur une droite",
+			"fichier": "C5-cours-vrai-faux-lire-a-et-b.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-067"]
+		},
+		{
+			"id": "d2f5d635-07c8-45b2-907d-9d53993ca472",
+			"title": "Méthode : expression d'une fonction affine, que faire ?",
+			"fichier": "M1-methode-expression-fonction-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-044"]
+		},
+		{
+			"id": "3b107d4d-297e-432a-81be-af9e0690a2af",
+			"title": "Méthode : quels points pour tracer la droite d'une fonction affine ?",
+			"fichier": "M2-methode-points-pour-tracer-fonction-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-044"]
+		},
+		{
+			"id": "bd86ee42-a529-43fb-ae24-a3d15265f719",
+			"title": "Méthode : lire a et b sur la droite d'une fonction affine",
+			"fichier": "M3-methode-lire-a-et-b.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-067"]
+		},
+		{
+			"id": "1250978f-1852-469b-970b-365d060fb3dc",
+			"title": "Problème : un tarif affine, image et antécédent",
+			"fichier": "P1-probleme-tarif-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-066"]
+		},
+		{
+			"id": "d65fe544-5d34-44ee-aa50-be49d40ae126",
+			"title": "Problème : comparer deux tarifs",
+			"fichier": "P2-probleme-comparer-deux-tarifs.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["3-066"]
+		},
+		{
+			"id": "8df7498a-57b2-484f-b1cd-941206c3a6db",
+			"title": "Problème : lire a et b sur une droite en contexte",
+			"fichier": "P3-probleme-lire-a-et-b-en-contexte.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["3-067"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

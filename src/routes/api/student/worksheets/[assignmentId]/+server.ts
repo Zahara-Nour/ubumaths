@@ -40,7 +40,10 @@
  *   (`copyExerciseOrder`) et `shuffled: true`.
  */
 
+import { fetchStudentAssignmentView } from '#lib/server/worksheets/student-assignment-view.ts';
+import { fetchStudentTrackLabels, keepTrackLines } from '#lib/server/worksheets/track-labels.ts';
 import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
+import { worksheetVersionTotalPoints } from '#lib/server/worksheets/worksheet-version.ts';
 import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -138,7 +141,6 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				`
 				id,
 				worksheet_id,
-				guidance_level,
 				individualized,
 				instructions,
 				available_from,
@@ -153,7 +155,6 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 					translations,
 					style_id,
 					created_by,
-					total_points,
 					estimated_duration_minutes,
 					grades,
 					category,
@@ -166,6 +167,13 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 
 		if (assignmentError || !assignment) {
 			logger.error('[API] Error fetching assignment:', assignmentError);
+			throw error(404, 'Devoir non trouve');
+		}
+
+		// La version et la déclinaison que CET élève lit : un ancien membre garde celles du jour de
+		// son départ (ADR 0050, Q30), jamais celles où l'affectation est passée ensuite
+		const view = await fetchStudentAssignmentView(locals.supabase, assignmentId);
+		if (!view) {
 			throw error(404, 'Devoir non trouve');
 		}
 
@@ -182,7 +190,6 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				translations: RowTranslations | null;
 				style_id: string | null;
 				created_by: string;
-				total_points: number | null;
 				estimated_duration_minutes: number | null;
 				grades: string[] | null;
 				category: string | null;
@@ -201,6 +208,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			.select(
 				`
 				id,
+				line_id,
 				position,
 				points,
 				custom_instructions,
@@ -221,21 +229,29 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				${WORKSHEET_LINE_VERSION}
 			`
 			)
-			.eq('worksheet_id', worksheet.id)
+			// La version de la fiche que lit l'élève (ADR 0050, Q30) ; la RLS ne lui montre de toute
+			// façon que celle-là
+			.eq('worksheet_version_id', view.worksheet_version_id)
 			.order('position', { ascending: true });
 
 		if (exercisesError) {
 			logger.error('[API] Error fetching exercises:', exercisesError);
 			throw error(500, 'Erreur lors de la recuperation des exercices');
 		}
+		// Les lignes de la version ET de la déclinaison de CETTE affectation, avec leur numéro
+		// (« 3+ », trous ; ADR 0050 point 10). La RLS montre à l'élève les lignes de toutes ses
+		// affectations de la version (F2) : la copie ne garde que celles de celle-ci.
+		const trackLabels = await fetchStudentTrackLabels(locals.supabase, assignmentId);
 		// Contenu : la version choisie par la fiche (ADR 0044), pas la dernière
-		const worksheetExercises = (worksheetLines ?? []).map((line) => withLineVersion(line));
+		const worksheetExercises = keepTrackLines(worksheetLines ?? [], trackLabels).map((line) =>
+			withLineVersion(line)
+		);
 
 		// Fetch worksheet sections
 		const { data: sections, error: sectionsError } = await locals.supabase
 			.from('worksheet_sections')
-			.select('id, title, instructions, translations, position')
-			.eq('worksheet_id', worksheet.id)
+			.select('id, line_id, title, instructions, translations, position')
+			.eq('worksheet_version_id', view.worksheet_version_id)
 			.order('position', { ascending: true });
 
 		if (sectionsError) {
@@ -257,7 +273,11 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		const locale = worksheetLocale(asWorksheetConfig(worksheet.config));
 
 		// La copie de CET élève pour CETTE affectation (ADR 0023)
-		const copyScope = assignmentCopyScope(assignment, { studentId: user.id, locale });
+		const copyScope = assignmentCopyScope(
+			// Le guidage de SON groupe (ADR 0054), pas celui de l'affectation
+			{ ...assignment, guidance_level: view.guidance_level },
+			{ studentId: user.id, locale }
+		);
 
 		// Build exercises array
 		const exercises: StudentExerciseView[] = [];
@@ -299,7 +319,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			}
 
 			const copy = resolveWorksheetExerciseCopy(
-				{ id: we.id, variation_index: we.variation_index, exercise: exerciseData },
+				{ line_id: we.line_id, variation_index: we.variation_index, exercise: exerciseData },
 				copyScope
 			);
 			const statement = copy.statement;
@@ -328,6 +348,8 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				// Réponses seules : EXACTEMENT sous la condition de la correction
 				answers: correctionVisible ? copy.answers || null : null,
 				section_id: we.section_id ?? null,
+				// Copie mélangée : numérotation continue (Q18)
+				display_label: shuffledRows ? null : (trackLabels.get(we.id) ?? null),
 				is_essential: we.is_essential ?? false
 			};
 
@@ -406,8 +428,13 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			// (D11) : l'accès de l'élève à l'affectation est vérifié plus haut
 			style_id: worksheet.style_id,
 			template: await loadAuthorStyleTemplate(worksheet),
-			// Cartouche du gabarit, comme le PDF du prof
-			total_points: worksheet.total_points,
+			// Cartouche du gabarit, comme le PDF du prof : le total de la version de l'affectation
+			// (ADR 0050, Q9), lu par la fonction réservée à l'élève de cette affectation
+			total_points: await worksheetVersionTotalPoints(
+				locals.supabase,
+				view.worksheet_version_id,
+				'student'
+			),
 			estimated_duration_minutes: worksheet.estimated_duration_minutes,
 			// Badge du niveau et titre composé du PDF (ADR 0041) : l'accès à la
 			// fiche est vérifié plus haut ; les notions se lisent sous sa RLS

@@ -4,13 +4,15 @@ couvre:
   - 'src/lib/server/competences/**'
   - 'src/routes/(protected)/dashboard/teacher/competences/export/**'
   - 'src/routes/api/teacher/competences/export/**'
+verifie: 2026-12-08
+verifie: 2026-12-08
 ---
 
 # Export des compétences vers l'ENT
 
-> Vérifié contre le code le 2026-10-11 (sauf les marches à suivre côté Pronote / EcoleDirecte /
+> Revérifiée en entier le 2026-12-08 (`verifie:`), sauf les marches à suivre côté Pronote / EcoleDirecte /
 > Sacoche : elles décrivent des logiciels tiers, relevées en juin 2026, non vérifiables dans ce
-> dépôt). Étude et journal : [export-competences-study.md](../archive/wip/export-competences-study.md),
+> dépôt. Étude et journal : [export-competences-study.md](../archive/wip/export-competences-study.md),
 > [export-competences-progress.md](../archive/wip/export-competences-progress.md) (archivés).
 
 ## À quoi ça sert
@@ -21,8 +23,9 @@ reporter dans son ENT. Aucun ENT n'accepte un import automatisé fiable depuis u
 l'export **réduit la ressaisie**, il ne la supprime pas.
 
 Page : `/dashboard/teacher/competences/export`, atteinte par l'entrée « Export des compétences » du
-menu prof (`src/lib/config/dashboard-nav.ts`) ou par le bouton « Export compétences » de la page
-analytique d'une classe ([analytique-prof.md](analytique-prof.md)).
+menu prof (`src/lib/config/dashboard-nav.ts`) ou par le bouton « Exporter les compétences » de la page
+analytique d'une classe ([analytique-prof.md](analytique-prof.md)) ; ce bouton ne transmet pas la classe,
+la page s'ouvre sur la première classe de la liste (`?class=<uuid>` la change).
 La page montre un **aperçu** (le même tableau que le CSV) et des options ; le lien de téléchargement
 appelle `GET /api/teacher/competences/export`.
 

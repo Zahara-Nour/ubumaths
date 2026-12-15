@@ -17,7 +17,7 @@ import type { MathNode } from '#lib/mathAST/types.ts';
 import { getVariables } from '#lib/mathAST/eval/substitute.ts';
 import { evaluateAt } from '#lib/grapheur/evaluator.ts';
 import { astOf } from './parse';
-import type { CalcResult } from './calcul';
+import type { CalcResult } from '#lib/conduite/line.ts';
 
 // =============================================================================
 // Constantes

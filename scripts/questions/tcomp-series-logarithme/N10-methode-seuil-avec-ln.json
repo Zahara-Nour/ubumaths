@@ -1,0 +1,94 @@
+{
+	"id": "a9e704c1-9d00-4e2e-8b36-7407f9cf692b",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "TCOMP-239"
+	},
+	"title": "Méthode : plus petit n tel que qⁿ passe un seuil (étapes)",
+	"description": "Ranger les étapes : appliquer ln, ln qⁿ = n ln q, diviser par ln q (sens selon son signe), plus petit entier",
+	"grades": ["T_COMP"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche le plus petit entier $n$ tel que $0{,}8^{n}<0{,}01$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Appliquer $\\ln$, strictement croissante : $\\ln\\left(0{,}8^{n}\\right)<\\ln 0{,}01$.\n- Utiliser $\\ln\\left(q^{n}\\right)=n\\ln q$ : $n\\ln 0{,}8<\\ln 0{,}01$.\n- Diviser par $\\ln 0{,}8$, qui est négatif : le sens change, $n>\\dfrac{\\ln 0{,}01}{\\ln 0{,}8}\\approx 20{,}6$.\n- Prendre le plus petit entier qui convient : $n=21$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$0{,}8^{n}<0{,}01\\iff n\\ln 0{,}8<\\ln 0{,}01\\iff n>\\dfrac{\\ln 0{,}01}{\\ln 0{,}8}$, car $\\ln 0{,}8<0$ ; donc $n=21$."
+				]
+			},
+			"hint": "$\\ln$ est croissante, et $\\ln q<0$ quand $0<q<1$."
+		},
+		{
+			"statement": "On cherche le plus petit entier $n$ tel que $1{,}05^{n}>2$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Appliquer $\\ln$, strictement croissante : $\\ln\\left(1{,}05^{n}\\right)>\\ln 2$.\n- Utiliser $\\ln\\left(q^{n}\\right)=n\\ln q$ : $n\\ln 1{,}05>\\ln 2$.\n- Diviser par $\\ln 1{,}05$, qui est positif : le sens ne change pas, $n>\\dfrac{\\ln 2}{\\ln 1{,}05}\\approx 14{,}2$.\n- Prendre le plus petit entier qui convient : $n=15$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$1{,}05^{n}>2\\iff n\\ln 1{,}05>\\ln 2\\iff n>\\dfrac{\\ln 2}{\\ln 1{,}05}$, car $\\ln 1{,}05>0$ ; donc $n=15$."
+				]
+			},
+			"hint": "$\\ln$ est croissante, et $\\ln q<0$ quand $0<q<1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

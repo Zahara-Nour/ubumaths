@@ -1,0 +1,33 @@
+{
+	"id": "9e5300fe-6beb-470b-b404-ea08d06a0abe",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-303"
+	},
+	"title": "Carte : cercle trigonométrique, radian, longueur d'arc",
+	"description": "Carte : cercle de rayon 1 orienté, longueur 2π ; radian ; π rad = 180° ; ℓ = r × θ.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Cercle trigonométrique ? Radian ? Longueur d'un arc ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Le **cercle trigonométrique** est le cercle de centre $O$ et de rayon $1$ d'un repère orthonormé, orienté dans le sens direct (sens inverse des aiguilles d'une montre). Sa longueur est $2\\pi$.",
+					"Un angle au centre de **$1$ radian** intercepte un arc de longueur égale au rayon. $\\pi$ rad $=180^\\circ$.",
+					"Sur un cercle de rayon $r$, un angle de $\\theta$ radians intercepte un arc de longueur $\\ell=r\\times\\theta$. Sur le cercle trigonométrique, $\\ell=\\theta$."
+				]
+			},
+			"hint": "Un rayon, un sens, une unité d'angle."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

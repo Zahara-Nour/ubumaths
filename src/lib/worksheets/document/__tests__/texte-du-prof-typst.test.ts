@@ -19,7 +19,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { escapeTypst } from '#lib/ubumark/generators/typst-generator.ts';
 import type { InstanceData, WorksheetConfig, WorksheetRow } from '#lib/types/worksheets.ts';
 
-import { renderExercises } from '../render-exercise';
+import { renderDocumentPreamble, renderExercises } from '../render-exercise';
 import { documentFromTeacherCopy } from '../teacher-adapter';
 
 // ============================================================================
@@ -42,7 +42,9 @@ const PLAIN = [
 	'  else if c.has("body") and c.body != none { plain(c.body) }',
 	'  else if c == [ ] { " " }',
 	'  else { "" }',
-	'}'
+	'}',
+	// Police de maths de la production (titres à formules, T38)
+	'#show math.equation: set text(font: "Chiphre Math")'
 ].join('\n');
 
 const CONFIG = { language: 'fr', show_points: false } as WorksheetConfig;
@@ -86,7 +88,12 @@ async function printed(body: string): Promise<string> {
 }
 
 /** Une fiche d'un exercice, dans une section, aux textes donnés */
-function worksheet(texts: { section: string; sectionInstructions: string; instructions: string }) {
+function worksheet(texts: {
+	section: string;
+	sectionInstructions: string;
+	instructions: string;
+	title?: string;
+}) {
 	const instance: InstanceData = {
 		exercises: [
 			{
@@ -97,7 +104,7 @@ function worksheet(texts: { section: string; sectionInstructions: string; instru
 				statement: 'Calcule.',
 				solution: '',
 				answers: '',
-				title: null,
+				title: texts.title ?? null,
 				points: null,
 				custom_instructions: texts.instructions,
 				generic_functions: null,
@@ -158,4 +165,111 @@ describe('T23 : `]` dans le texte du prof d’une fiche', () => {
 			expect(out).toContain('Voir [p. 3] puis ] fin // note');
 		}
 	);
+});
+
+describe('L140 : `]` hors formule dans le titre d’un exercice ou la consigne d’une affectation', () => {
+	it.each(['badge', 'heading'] as const)(
+		'« %s » : le titre s’imprime tel quel, sa formule comprise',
+		async (layout) => {
+			const doc = worksheet({
+				section: 'Partie A',
+				sectionInstructions: '',
+				instructions: '',
+				title: 'Intervalle ]0 ; $x$] puis [a] fin'
+			});
+			const out = await printed(renderExercises(doc, 'worksheet', layout));
+			expect(out).toContain('Intervalle ]0 ; x] puis [a] fin');
+		}
+	);
+
+	it('la consigne de l’affectation s’imprime telle quelle', async () => {
+		const doc = { ...worksheet({ section: 'A', sectionInstructions: '', instructions: '' }) };
+		doc.assignment = { instructions: 'Rendre avant ] lundi [p. 3]' };
+		const out = await printed(renderDocumentPreamble(doc));
+		expect(out).toContain('Rendre avant ] lundi [p. 3]');
+	});
+});
+
+describe('T38 : `#` dans une formule du titre d’un exercice', () => {
+	it('« $#panic(1)$ » n’est pas évalué : le dièse s’imprime', async () => {
+		const doc = worksheet({
+			section: 'Partie A',
+			sectionInstructions: '',
+			instructions: '',
+			title: 'Titre $#panic(1)$ fin'
+		});
+		const out = await printed(renderExercises(doc, 'worksheet', 'heading'));
+		expect(out).toContain('Titre');
+		expect(out).toContain('fin');
+		expect(out).toContain('#');
+	});
+
+	it('la couleur d’un \\textcolor n’est pas évaluée : le contenu s’imprime en noir', async () => {
+		const doc = worksheet({
+			section: 'Partie A',
+			sectionInstructions: '',
+			instructions: '',
+			title: 'Titre $\\textcolor{red)#panic(1)//}{x}$ fin'
+		});
+		const out = await printed(renderExercises(doc, 'worksheet', 'heading'));
+		expect(out).toContain('Titre');
+		expect(out).toContain('fin');
+	});
+
+	it('un dièse après un saut de ligne LaTeX (`\\\\#`) n’est pas évalué', async () => {
+		const doc = worksheet({
+			section: 'Partie A',
+			sectionInstructions: '',
+			instructions: '',
+			title: 'Titre $\\begin{aligned}a&=1\\\\#panic(1)\\end{aligned}$ fin'
+		});
+		const out = await printed(renderExercises(doc, 'worksheet', 'heading'));
+		expect(out).toContain('Titre');
+		expect(out).toContain('fin');
+	});
+
+	it('un dièse après trois antislashs (`\\\\\\#`) n’est pas évalué', async () => {
+		const doc = worksheet({
+			section: 'Partie A',
+			sectionInstructions: '',
+			instructions: '',
+			title: 'Titre $a\\\\\\#panic(1)$ fin'
+		});
+		const out = await printed(renderExercises(doc, 'worksheet', 'heading'));
+		expect(out).toContain('fin');
+	});
+
+	it('une couleur hexadécimale sans contenu n’est pas évaluée', async () => {
+		const doc = worksheet({
+			section: 'Partie A',
+			sectionInstructions: '',
+			instructions: '',
+			title: 'Titre $\\textcolor{#ABC}$ fin'
+		});
+		const out = await printed(renderExercises(doc, 'worksheet', 'heading'));
+		expect(out).toContain('fin');
+	});
+
+	it('une couleur hexadécimale de \\textcolor reste une couleur (témoin)', async () => {
+		const doc = worksheet({
+			section: 'Partie A',
+			sectionInstructions: '',
+			instructions: '',
+			title: 'Titre $\\textcolor{#FF5722}{x}$ fin'
+		});
+		const source = renderExercises(doc, 'worksheet', 'heading');
+		expect(source).toContain('rgb("#FF5722")');
+		expect(await printed(source)).toContain('fin');
+	});
+
+	it('« $\\#$ » (dièse écrit à la LaTeX) reste un dièse', async () => {
+		const doc = worksheet({
+			section: 'Partie A',
+			sectionInstructions: '',
+			instructions: '',
+			title: 'Numéro $\\#3$'
+		});
+		const out = await printed(renderExercises(doc, 'worksheet', 'heading'));
+		expect(out).toContain('#');
+	});
 });

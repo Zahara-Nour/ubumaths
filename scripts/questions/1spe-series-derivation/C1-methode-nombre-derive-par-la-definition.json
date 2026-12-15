@@ -1,0 +1,114 @@
+{
+	"id": "4b37bb0c-e714-4c53-9f07-e18eec980fde",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > nombre dérivé",
+		"point": "1SPE-260"
+	},
+	"title": "Méthode : calculer un nombre dérivé par la définition",
+	"description": "Ranger les étapes : taux de variation, développer, simplifier par h, limite.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut calculer $f'(a)$ à partir de la définition. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On écrit le taux de variation $\\dfrac{f(a+h)-f(a)}{h}$, pour $h\\neq0$.\n- On développe et on réduit le numérateur $f(a+h)-f(a)$.\n- On simplifie le quotient par $h$.\n- On cherche la limite quand $h$ tend vers $0$ : c'est $f'(a)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part du taux de variation, on le simplifie, puis on prend sa limite.",
+					"1. On écrit le taux de variation $\\dfrac{f(a+h)-f(a)}{h}$, pour $h\\neq0$.\n2. On développe et on réduit le numérateur $f(a+h)-f(a)$.\n3. On simplifie le quotient par $h$.\n4. On cherche la limite quand $h$ tend vers $0$ : c'est $f'(a)$."
+				]
+			},
+			"hint": "Par quoi la définition de $f'(a)$ commence-t-elle ? Par quoi finit-elle ?"
+		},
+		{
+			"statement": "Soit $f(x)=x^2{{b;+}}x$. On calcule $f'({{a}})$ par la définition. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Pour $h\\neq0$, on écrit $\\dfrac{f({{a}}+h)-f({{a}})}{h}$.\n- On développe : $f({{a}}+h)-f({{a}})=h^2+{{eval:2*a+b}}h$.\n- On simplifie : $\\dfrac{h^2+{{eval:2*a+b}}h}{h}=h+{{eval:2*a+b}}$.\n- Quand $h$ tend vers $0$, $h+{{eval:2*a+b}}$ tend vers ${{eval:2*a+b}}$ : $f'({{a}})={{eval:2*a+b}}$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": ["Taux de variation, développement, simplification par $h$, puis limite."]
+			},
+			"hint": "On ne peut simplifier par $h$ qu'après avoir développé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

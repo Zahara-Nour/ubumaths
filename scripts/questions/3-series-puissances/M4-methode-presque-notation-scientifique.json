@@ -1,0 +1,127 @@
+{
+	"id": "70a2f308-ed90-45eb-8179-e53fae6d3ca3",
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : sens et écritures > notation scientifique",
+		"point": "3-006"
+	},
+	"title": "Méthode : mettre en notation scientifique un nombre déjà écrit avec une puissance de 10",
+	"description": "a × 10ⁿ avec a hors de [1 ; 10[ : écrire a en notation scientifique, puis ajouter les exposants",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut écrire $45\\times10^{3}$ en notation scientifique. Par quoi commencer ?\n\n```choix\n- écrire $45=4{,}5\\times10^{1}$, puis ajouter les exposants\n- déplacer la virgule et garder l'exposant : $4{,}5\\times10^{3}$\n- écrire $45\\,000$ et s'arrêter\n- diviser l'exposant par $10$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$45$ n'est pas entre $1$ et $10$ : $45=4{,}5\\times10^{1}$.",
+					"$45\\times10^{3}=4{,}5\\times10^{1}\\times10^{3}=\\textcolor{{{color:primary.0}}}{4{,}5\\times10^{4}}$."
+				]
+			},
+			"hint": "Commence par écrire le nombre devant la puissance de $10$ en notation scientifique."
+		},
+		{
+			"statement": "On veut écrire $0{,}6\\times10^{-2}$ en notation scientifique. Par quoi commencer ?\n\n```choix\n- écrire $0{,}6=6\\times10^{-1}$, puis ajouter les exposants\n- déplacer la virgule et garder l'exposant : $6\\times10^{-2}$\n- écrire $0{,}006$ et s'arrêter\n- changer le signe de l'exposant : $6\\times10^{2}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0{,}6$ est plus petit que $1$ : $0{,}6=6\\times10^{-1}$.",
+					"$0{,}6\\times10^{-2}=6\\times10^{-1}\\times10^{-2}=\\textcolor{{{color:primary.0}}}{6\\times10^{-3}}$."
+				]
+			},
+			"hint": "Commence par écrire le nombre devant la puissance de $10$ en notation scientifique."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "décomposer 45",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : garder l'exposant",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 45 000",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "décomposer 0,6",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : garder l'exposant",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 0,006",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : changer le signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

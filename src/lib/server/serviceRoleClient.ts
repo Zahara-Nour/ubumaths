@@ -52,6 +52,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	// Inscription par code de classe : résolution du code par une RPC réservée à
 	// service_role, derrière les limites de débit (pas d'énumération des codes)
 	'/auth/register/+page.server',
+	// Lien d'inscription d'une classe : même RPC, puis nom de la classe et de l'école
+	// d'une classe aux inscriptions ouvertes, derrière le plafond par réseau (fermé en panne)
+	'lib/server/class-signup-link.ts',
 	// Invitation de cours particulier : lecture par le lien (RPC réservée à service_role,
 	// jeton vérifié en base) et création du compte de l'enfant, après la forme du jeton,
 	// le formulaire et la limite de débit
@@ -82,6 +85,11 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	'lib/server/descente/combat.ts',
 	// Question d'âge en 2nde : la base refuse à l'élève l'écriture de sa réponse
 	'/api/student/age-declaration',
+	// Exercices Blocs : solution et cas cachés (auteur seul en base) lus pour vérifier ou pour
+	// les cas visibles, APRÈS la lecture de l'exercice sous la RLS de la personne ; un cas
+	// caché ne sort jamais (`configurationPublique`, `verifierExercice`)
+	'/api/blockly-exercises/[id]/+server',
+	'/api/blockly-exercises/[id]/verifier/+server',
 	// GDPR account deletion (requires auth.admin.deleteUser)
 	'/api/account/delete',
 	// Export RGPD : jour du dernier passage (table sans policy), filtré sur l'identité de la session
@@ -97,6 +105,11 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	'/api/tests/save',
 	// Évaluation notée (ADR 0015) : séance, graines, réponses et note écrites par le serveur
 	'/api/evaluations/',
+	// Grand Prix (ADR 0052) : tables écrites par le serveur seul, fonctions
+	// `grand_prix_*` réservées à service_role, après vérification de l'utilisateur
+	'lib/server/grand-prix/',
+	// Bataille contre le Czar (ADR 0056) : même règle que le Grand Prix, fonctions `czar_*`
+	'lib/server/czar/',
 	'evaluation-attempts.ts',
 	// Marché : auto-acceptation vérifiée en base (serveur seul) et resoumission d'une
 	// proposition, que la RLS ne permet plus au proposant que de retirer (Q147)

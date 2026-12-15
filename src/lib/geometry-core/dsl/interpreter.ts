@@ -36,6 +36,7 @@ import { Figure } from '../graph/figure';
 import type { GeoValue } from '../types/geo-value';
 import { numeric, exact } from '../types/geo-value';
 import type { GeoPoint } from '../types/primitives';
+import { isPointElement } from '../types/elements';
 import { geoToNumber } from '../compute/to-number';
 import { simplifyExact } from '../compute/geo-arithmetic';
 import { DslRuntimeError } from './errors';
@@ -1000,7 +1001,20 @@ class Interpreter {
 			if (el && (!el.label || this.figure.hasProvisionalLabel(value.figureId))) {
 				this.figure.updateLabel(value.figureId, name);
 			}
+			this.hideUnderscoreLabel(value.figureId, name);
 		}
+	}
+
+	/**
+	 * Point nommé `_…` (V139) : dessiné sans son nom, partout, comme avec
+	 * `etiquette="aucune"`. Seulement si ce nom est bien le sien (un alias
+	 * `_q = A` ne masque pas A) et sans `etiquette=` explicite à la création.
+	 */
+	private hideUnderscoreLabel(figureId: string, name: string): void {
+		if (!name.startsWith('_')) return;
+		const el = this.figure.getElementById(figureId);
+		if (!el || !isPointElement(el) || el.label !== name || el.labelHidden !== undefined) return;
+		this.figure.setLabelHidden(figureId, true);
 	}
 
 	/** Make returned elements visible again after macro execution hid them. */

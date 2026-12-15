@@ -1072,7 +1072,6 @@ export function planEchanges(c: ContexteEchanges) {
 	const seances: Lignes = [];
 	const devoirs: Lignes = [];
 	const pointsSeances: Lignes = [];
-	const activitesSeances: Lignes = [];
 	c.classes.forEach((k, ik) => {
 		const jours = joursDeClasse(t0, ik === 0 ? 6 : 4, 3);
 		const pointsClasse = c.points[k.id] ?? [];
@@ -1112,26 +1111,6 @@ export function planEchanges(c: ContexteEchanges) {
 					created_at: iso(ms + 17 * HEURE)
 				});
 			}
-			const exercice = c.exercices[i % Math.max(c.exercices.length, 1)];
-			activitesSeances.push(
-				exercice && i % 2 === 1
-					? {
-							id: uuid(),
-							entry_id: id,
-							kind: 'exercise',
-							exercise_id: exercice,
-							display_order: 0,
-							created_at: iso(ms + 17 * HEURE)
-						}
-					: {
-							id: uuid(),
-							entry_id: id,
-							kind: 'course',
-							label: 'Cours au tableau',
-							display_order: 0,
-							created_at: iso(ms + 17 * HEURE)
-						}
-			);
 		});
 	});
 
@@ -1259,7 +1238,7 @@ export function planEchanges(c: ContexteEchanges) {
 	uniformiser(tuteurMessages, { cheat_detected: false });
 	// `reasons` : non nul, vide par défaut.
 	uniformiser(envoisParents, { reasons: [] });
-	for (const lignes of [signalementsMessages, activitesSeances, discussionsEchange]) {
+	for (const lignes of [signalementsMessages, discussionsEchange]) {
 		uniformiser(lignes, {});
 	}
 
@@ -1289,7 +1268,6 @@ export function planEchanges(c: ContexteEchanges) {
 		seances,
 		devoirs,
 		pointsSeances,
-		activitesSeances,
 		liensCours,
 		liensCahier,
 		liensExercice,
@@ -1381,7 +1359,6 @@ export const ECRITURE_ECHANGES: readonly {
 	{ partie: 'seances', table: 'class_journal_entries', unique: ['class_id', 'entry_date'] },
 	{ partie: 'devoirs', table: 'journal_entry_homework' },
 	{ partie: 'pointsSeances', table: 'journal_entry_points', unique: ['entry_id', 'point_id'] },
-	{ partie: 'activitesSeances', table: 'journal_entry_activities' },
 	{ partie: 'liensCours', table: 'class_course_share_tokens', unique: ['token'] },
 	{ partie: 'liensCahier', table: 'class_journal_share_tokens', unique: ['token'] },
 	{ partie: 'liensExercice', table: 'exercise_share_tokens', unique: ['token'] },

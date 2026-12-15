@@ -1,0 +1,120 @@
+{
+	"id": "a0592dec-cbe4-4dac-823e-377fc24cd1a9",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1SPE-247"
+	},
+	"title": "Vrai ou faux : orientation de la parabole et extremum",
+	"description": "Vrai ou faux : a > 0 tournée vers le haut ; a < 0 maximum ; minimum β en α.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si $a>0$, la parabole qui représente $x\\mapsto ax^2+bx+c$ est tournée vers le haut.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Vrai : si $a>0$, la parabole est tournée vers le haut ; si $a<0$, vers le bas."
+				]
+			},
+			"hint": "Pense à la parabole de $x\\mapsto x^2$, pour laquelle $a=1$."
+		},
+		{
+			"statement": "Si $a<0$, la fonction $x\\mapsto ax^2+bx+c$ admet un minimum, atteint au sommet de la parabole.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Faux : si $a<0$, la parabole est tournée vers le bas ; la fonction admet un maximum, atteint au sommet."
+				]
+			},
+			"hint": "Si $a<0$, la parabole est-elle tournée vers le haut ou vers le bas ?"
+		},
+		{
+			"statement": "Si $a>0$, la fonction $f(x)=a(x-\\alpha)^2+\\beta$ admet pour minimum $\\beta$, atteint en $x=\\alpha$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Vrai : $a(x-\\alpha)^2\\geqslant0$ si $a>0$, donc $f(x)\\geqslant\\beta$, avec égalité en $x=\\alpha$."
+				]
+			},
+			"hint": "Quel est le signe de $a(x-\\alpha)^2$ quand $a>0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

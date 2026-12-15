@@ -1,0 +1,37 @@
+{
+	"id": "e737f52e-485f-4e50-9e9d-0fd09ea97aa2",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > variations",
+		"point": "2-356"
+	},
+	"title": "Cours : le répertoire des courbes de référence",
+	"description": "Carte de cours : les cinq courbes de référence (carré, inverse, valeur absolue, racine carrée, cube) avec signe et variations ; comparer f(a) et f(b) : ordre conservé ou renversé, distances à 0",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les courbes des cinq fonctions de référence, leur signe et leur sens de variation ? Comment comparer $f(a)$ et $f(b)$ sans les calculer ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Carré** $x^2$ : positive ; décroissante sur $\\left]-\\infty\\,;0\\right]$, croissante sur $\\left[0\\,;+\\infty\\right[$.\n\n```courbe\nx: -3 ; 3\ny: -1 ; 9\ngrille: 1 ; 1\nf(x) = x^2   bleu\npoints: A(-2 ; 4), B(2 ; 4)\ntaille: petite\ndescription: Parabole tournée vers le haut, sommet à l'origine, symétrique par rapport à l'axe des ordonnées ; passe par (−2 ; 4), (−1 ; 1), (1 ; 1) et (2 ; 4).\n```",
+					"**Inverse** $\\dfrac{1}{x}$ : du signe de $x$ ; décroissante sur $\\left]-\\infty\\,;0\\right[$ et sur $\\left]0\\,;+\\infty\\right[$.\n\n```courbe\nx: -4 ; 4\ny: -4 ; 4\ngrille: 1 ; 1\nf(x) = 1/x   bleu\npoints: A(-1 ; -1), B(1 ; 1)\ntaille: petite\ndescription: Hyperbole en deux branches : pour x > 0, au-dessus de l'axe des abscisses ; pour x < 0, en dessous ; symétrique par rapport à l'origine, passe par (1 ; 1) et (−1 ; −1).\n```",
+					"**Valeur absolue** $|x|$ : positive ; décroissante sur $\\left]-\\infty\\,;0\\right]$, croissante sur $\\left[0\\,;+\\infty\\right[$.\n\n```courbe\nx: -4 ; 4\ny: -1 ; 4\ngrille: 1 ; 1\nf(x) = abs(x)   bleu\npoints: A(-2 ; 2), B(2 ; 2)\ntaille: petite\ndescription: Courbe en V, pointe à l'origine, symétrique par rapport à l'axe des ordonnées ; passe par (−2 ; 2) et (2 ; 2).\n```",
+					"**Racine carrée** $\\sqrt{x}$ : définie et positive sur $\\left[0\\,;+\\infty\\right[$ ; croissante.\n\n```courbe\nx: -1 ; 10\ny: -1 ; 4\ngrille: 1 ; 1\nf(x) = sqrt(x)   bleu\npoints: A(1 ; 1), B(4 ; 2), C(9 ; 3)\ntaille: petite\ndescription: Demi-parabole couchée qui part de l'origine et monte de plus en plus lentement ; passe par (1 ; 1), (4 ; 2) et (9 ; 3).\n```",
+					"**Cube** $x^3$ : du signe de $x$ ; croissante sur $\\mathbb{R}$.\n\n```courbe\nx: -3 ; 3\ny: -10 ; 10\ngrille: 1 ; 2\nf(x) = x^3   bleu\npoints: A(-2 ; -8), B(2 ; 8)\ntaille: petite\ndescription: Courbe qui monte sur tout son domaine, symétrique par rapport à l'origine, aplatie près de l'origine ; passe par (−2 ; −8), (−1 ; −1), (1 ; 1) et (2 ; 8).\n```",
+					"**Comparer sans calculer** : sur un intervalle où $f$ est croissante, l'ordre est $\\textcolor{{{color:primary.0}}}{\\text{conservé}}$ ; où elle est décroissante, il est $\\textcolor{{{color:primary.0}}}{\\text{renversé}}$. Par exemple $0<2<3$, donc $\\dfrac{1}{2}>\\dfrac{1}{3}$.",
+					"Pour le carré et la valeur absolue, si $a$ et $b$ sont de part et d'autre de $0$, on compare leurs $\\textcolor{{{color:primary.0}}}{\\text{distances à 0}}$ : $(-3)^2>2^2$ car $3>2$."
+				]
+			},
+			"hint": "Pour chaque fonction, revois sa courbe : où monte-t-elle, où descend-elle ?"
+		}
+	],
+	"testSpecs": []
+}

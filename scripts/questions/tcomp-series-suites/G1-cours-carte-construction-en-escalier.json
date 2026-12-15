@@ -1,0 +1,45 @@
+{
+	"id": "82d2e2f2-43b5-4921-807b-3b77ead48442",
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes > escalier",
+		"point": "TCOMP-211"
+	},
+	"title": "Cours : construire l'escalier et conjecturer la limite",
+	"description": "Carte de cours : construction en escalier, limite conjecturée sur la droite y = x",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment construit-on l'escalier d'une suite $u_{n+1}=f(u_n)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour $u_{n+1}=f(u_n)$, on trace $\\mathcal{C}_f$ et la droite d'équation $y=x$.",
+					"- On place $u_0$ sur l'axe des abscisses et on monte jusqu'à $\\mathcal{C}_f$ : l'ordonnée du point atteint est $u_1=f(u_0)$.\n- On rejoint horizontalement la droite $y=x$, puis on redescend : on lit $u_1$ sur l'axe des abscisses.\n- On recommence à partir de $u_1$.",
+					"Si les marches se resserrent vers un point, la limite conjecturée est l'**abscisse d'un point d'intersection** de $\\mathcal{C}_f$ et de la droite $y=x$."
+				]
+			},
+			"hint": "Deux tracés : la courbe de $f$ et une droite qui sert de miroir."
+		},
+		{
+			"statement": "Sur l'escalier d'une suite $u_{n+1}=f(u_n)$, où lit-on la limite conjecturée ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour $u_{n+1}=f(u_n)$, on trace $\\mathcal{C}_f$ et la droite d'équation $y=x$.",
+					"- On place $u_0$ sur l'axe des abscisses et on monte jusqu'à $\\mathcal{C}_f$ : l'ordonnée du point atteint est $u_1=f(u_0)$.\n- On rejoint horizontalement la droite $y=x$, puis on redescend : on lit $u_1$ sur l'axe des abscisses.\n- On recommence à partir de $u_1$.",
+					"Si les marches se resserrent vers un point, la limite conjecturée est l'**abscisse d'un point d'intersection** de $\\mathcal{C}_f$ et de la droite $y=x$."
+				]
+			},
+			"hint": "Là où les marches se resserrent."
+		}
+	],
+	"testSpecs": []
+}

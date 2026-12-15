@@ -1,0 +1,142 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > nombre inconnu",
+		"point": "6-142"
+	},
+	"title": "Cours : vrai ou faux sur le schéma en barres",
+	"description": "Vrai ou faux : même longueur = même quantité (vrai) ; « de plus » allonge la barre de celui qui en a plus (faux) ; « n fois plus » = n parts égales (vrai)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un schéma en barres, deux barres de même longueur représentent la même quantité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La longueur d'une barre représente la quantité : **même longueur, même quantité**.\n\n```schema-barres\nTom : ?\nLéa : ?\n```\n\n",
+					"C'est ce qui permet, en enlevant les écarts, de se ramener à des parts égales."
+				]
+			},
+			"hint": "Que représente la longueur d'une barre ?"
+		},
+		{
+			"statement": "Léa a ${{d}}$ billes de plus que Tom. Dans le schéma en barres, la barre de Tom est la plus longue.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Léa a **plus** de billes que Tom : c'est **sa** barre qui est la plus longue. Elle a la longueur de celle de Tom, plus l'écart de ${{d}}$ billes au bout.\n\n```schema-barres\nTom : ? (3)\nLéa : ? (3) ; {{d}} (1,5)\n```\n\n",
+					"« De plus » se dessine en **allongeant** la barre de celle qui en a le plus."
+				]
+			},
+			"hint": "Qui a le plus de billes ? Sa barre est-elle plus courte ou plus longue ?"
+		},
+		{
+			"statement": "Léa a ${{n}}$ fois plus de billes que Tom. Dans le schéma en barres, la barre de Léa est faite de ${{n}}$ parts égales à la barre de Tom.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}« ${{n}}$ fois plus » : la barre de Léa est **${{n}}$ fois** celle de Tom, donc ${{n}}$ parts égales à la barre de Tom.\n\n```schema-barres\nTom : ?\nLéa : ? ; ?{{if:n>2| ; ?|}}{{if:n>3| ; ?|}}{{if:n>4| ; ?|}}\n```\n\n"
+				]
+			},
+			"hint": "« Fois plus » : combien de fois la barre de Tom faut-il pour faire celle de Léa ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

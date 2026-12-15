@@ -1,0 +1,104 @@
+{
+	"id": "7760e9be-299b-41e8-9563-95862b0a5aa5",
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > égalité de fractions",
+		"point": "6-132"
+	},
+	"title": "Méthode : compléter une égalité de fractions",
+	"description": "Choix : trouver le multiplicateur du dénominateur, l'appliquer au numérateur (pièges : ajouter la différence, multiplier par D, diviser D par a)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour compléter $\\frac{{{a}}}{{{b}}}=\\frac{\\ldots}{{{D}}}$, que fait-on ?\n\n```choix\n- ${{D}}={{b}}\\times{{k}}$, donc on multiplie ${{a}}$ par ${{k}}$\n- ${{D}}-{{b}}={{eval:D-b}}$, donc on ajoute ${{eval:D-b}}$ à ${{a}}$\n- On multiplie ${{a}}$ par ${{D}}$\n- On divise ${{D}}$ par ${{a}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "k",
+					"expression": "3..6"
+				},
+				{
+					"name": "D",
+					"expression": "eval:b*k"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche par quoi on a multiplié le dénominateur : ${{b}}\\times{{k}}={{D}}$.",
+					"On multiplie le numérateur par le même nombre : $\\frac{{{a}}}{{{b}}}=\\frac{{{a}}\\times{{k}}}{{{b}}\\times{{k}}}=\\textcolor{{{color:primary.0}}}{\\frac{{{eval:a*k}}}{{{D}}}}$."
+				]
+			},
+			"hint": "Par quel nombre a-t-on multiplié le dénominateur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "multiplier par k",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ajouter D − b",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : multiplier par D",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : D ÷ a",
+			"variationIndex": 0,
+			"variables": {
+				"b": "4",
+				"a": "3",
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

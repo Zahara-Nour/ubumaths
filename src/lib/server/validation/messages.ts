@@ -113,12 +113,31 @@ export const sendMessageSchema = z.object({
 });
 
 /**
+ * Longueur du texte d'un brouillon : le HTML de l'éditeur, balises retirées et
+ * chaque entité (`&amp;`, `&#233;`…) comptée pour un caractère.
+ */
+export function draftHtmlTextLength(html: string): number {
+	return html.replace(/<[^>]*>/g, '').replace(/&(?:#\d+|#x[0-9a-f]+|[a-z]+);/gi, '_').length;
+}
+
+/**
  * Schema for saving a message draft
  */
 export const saveDraftSchema = z.object({
 	id: z.string().uuid().optional(),
 	subject: z.string().max(200).optional(),
-	content: z.string().max(10000).optional(),
+	// HTML de l'éditeur : mêmes limites qu'à l'envoi, texte et poids (écart L129 :
+	// la limite comptait le HTML, et un brouillon mis en forme ne se sauvait plus)
+	content: z
+		.string()
+		.max(
+			MESSAGE_MAX_JSON_LENGTH,
+			'Brouillon trop lourd : allégez la mise en forme ou retirez une image'
+		)
+		.refine((html) => draftHtmlTextLength(html) <= MESSAGE_MAX_CHARS, {
+			message: 'Brouillon trop long (10 000 caractères au plus)'
+		})
+		.optional(),
 	recipientIds: z.array(z.string().uuid()).max(100).optional(),
 	isGroupMessage: z.boolean().default(false),
 	classId: z.string().uuid().optional().nullable(),
@@ -200,7 +219,9 @@ export const inboxMessagesResponseSchema = z.object({
 				is_group_message: nullableFlag,
 				recipient_count: nullableRecipientCount,
 				has_attachments: z.boolean(),
-				attachment_count: z.number().int().nonnegative()
+				attachment_count: z.number().int().nonnegative(),
+				// Mention « Conversation » : fil d'au moins deux messages vus (L130)
+				in_conversation: z.boolean()
 			})
 			// Les pages lisent `id` (clé de liste) et `message_id` (actions)
 			.transform((row) => ({ ...row, id: row.message_id }))
@@ -223,6 +244,8 @@ export const sentMessagesResponseSchema = z.object({
 				is_group_message: nullableFlag,
 				recipient_count: nullableRecipientCount,
 				has_attachments: z.boolean(),
+				// Mention « Conversation » : fil d'au moins deux messages vus (L130)
+				in_conversation: z.boolean(),
 				// jsonb_agg rend null quand il ne reste aucune ligne de destinataire
 				recipients: z
 					.array(

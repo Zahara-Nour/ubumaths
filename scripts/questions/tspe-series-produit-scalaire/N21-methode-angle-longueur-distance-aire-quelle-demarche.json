@@ -1,0 +1,230 @@
+{
+	"id": "4c1ddaa2-6e42-4789-81e4-6198dffb0028",
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > angles",
+		"point": "TSPE-354"
+	},
+	"title": "Méthode : angle, longueur, distance ou aire dans l'espace : quelle démarche",
+	"description": "Choisir la démarche : mesure d'un angle, longueur, distance d'un point à un plan, aire d'un triangle (pièges : Pythagore sans angle droit, Al-Kashi sans longueur, distance à un point quelconque)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans l'espace, on connaît $AB=3$, $AC=4$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=6$, mais pas $BC$. Pour obtenir une mesure de l'angle $\\widehat{BAC}$, on peut… (On ne fait pas le calcul.)\n\n```choix\n- utiliser $\\cos\\widehat{BAC}=\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{AB\\times AC}$.\n- appliquer la formule d'Al-Kashi dans le triangle $ABC$.\n- appliquer le théorème de Pythagore dans le triangle $ABC$.\n- utiliser $\\cos\\widehat{BAC}=\\dfrac{AB}{AC}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=AB\\times AC\\times\\cos\\widehat{BAC}$ : avec le produit scalaire et les deux longueurs, on a le cosinus.",
+					"Al-Kashi demande les **trois** longueurs ($BC$ manque) ; rien ne dit que $ABC$ est rectangle ; $\\dfrac{AB}{AC}$ ne vaut le cosinus que dans un triangle rectangle en $B$."
+				]
+			},
+			"hint": "Regarde ce que l'on connaît : chaque formule demande des données précises."
+		},
+		{
+			"statement": "Dans l'espace, on connaît $OA=3$, $OB=5$ et $\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=4$. Pour calculer la longueur $AB$, on peut… (On ne fait pas le calcul.)\n\n```choix\n- écrire $AB^2=\\overrightarrow{AB}\\cdot\\overrightarrow{AB}=\\left(\\overrightarrow{OB}-\\overrightarrow{OA}\\right)^2$ et développer.\n- appliquer le théorème de Pythagore : $AB^2=OA^2+OB^2$.\n- écrire $AB=OB-OA$.\n- écrire $AB=\\overrightarrow{OA}\\cdot\\overrightarrow{OB}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB^2=OB^2-2\\,\\overrightarrow{OA}\\cdot\\overrightarrow{OB}+OA^2$ : on utilise les trois données.",
+					"Pythagore exigerait $\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=0$ (triangle rectangle en $O$) : ce n'est pas le cas ici."
+				]
+			},
+			"hint": "Regarde ce que l'on connaît : chaque formule demande des données précises."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît un point $M$ et le plan $\\mathcal{P}$ passant par $A$ de vecteur normal $\\vec{n}$. Pour calculer la distance de $M$ à $\\mathcal{P}$, on peut… (On ne fait pas le calcul.)\n\n```choix\n- chercher le projeté orthogonal $H$ de $M$ sur $\\mathcal{P}$ ($\\overrightarrow{MH}=t\\,\\vec{n}$ et $H\\in\\mathcal{P}$), puis calculer $MH$.\n- calculer $MA$.\n- calculer $\\|\\vec{n}\\|$.\n- calculer $\\overrightarrow{AM}\\cdot\\vec{n}$ : c'est la distance.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance de $M$ au plan est $MH$, où $H$ est le projeté orthogonal de $M$ : le point du plan le plus proche de $M$.",
+					"$MA$ est plus grande dès que $A\\neq H$ ; $\\|\\vec{n}\\|$ ne dépend pas de $M$."
+				]
+			},
+			"hint": "Regarde ce que l'on connaît : chaque formule demande des données précises."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées de $A$, $B$ et $C$. Pour calculer l'aire du triangle $ABC$, on peut… (On ne fait pas le calcul.)\n\n```choix\n- calculer $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ : s'il est nul, le triangle est rectangle en $A$ et l'aire vaut $\\dfrac{AB\\times AC}{2}$.\n- calculer directement $\\dfrac{AB\\times AC}{2}$, sans rien vérifier.\n- calculer $\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{2}$.\n- calculer $\\dfrac{AB^2+AC^2}{2}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{AB\\times AC}{2}$ n'est l'aire que si $[AB]$ et $[AC]$ sont perpendiculaires.",
+					"Un produit scalaire nul le prouve : $ABC$ est alors rectangle en $A$, de hauteur $AC$ sur la base $AB$."
+				]
+			},
+			"hint": "Regarde ce que l'on connaît : chaque formule demande des données précises."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "cos par le produit scalaire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Al-Kashi sans BC",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Pythagore",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AB/AC",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "développer AB·AB",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Pythagore sans angle droit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : OB − OA",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit scalaire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "projeté orthogonal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : MA quelconque",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : norme de n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AM·n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "triangle rectangle par un produit nul",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sans vérifier",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit / 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carrés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,157 @@
+{
+	"id": "607676a3-a6b6-4bdf-b8fb-8ff28c5089ff",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques",
+		"point": "TSPE-599"
+	},
+	"title": "Cours : vrai ou faux sur les fonctions sinus et cosinus",
+	"description": "Vrai ou faux : sin entre −1 et 1, la courbe de cos ne passe pas par l'origine, sin x ordonnée du point du cercle, maximum de sin atteint une infinité de fois",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x$, $-1\\leqslant\\sin x\\leqslant1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\sin x$ est l'ordonnée d'un point du cercle trigonométrique, de rayon $1$ : elle est entre $-1$ et $1$. De même pour $\\cos x$."
+				]
+			},
+			"hint": "$\\cos x$ est l'abscisse, $\\sin x$ l'ordonnée du point du cercle associé à $x$."
+		},
+		{
+			"statement": "La courbe de la fonction cosinus passe par l'origine du repère.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\cos 0=1$ : la courbe de cosinus passe par $\\left(0\\,;\\,1\\right)$. C'est celle de **sinus** qui passe par l'origine, car $\\sin 0=0$."
+				]
+			},
+			"hint": "$\\cos x$ est l'abscisse, $\\sin x$ l'ordonnée du point du cercle associé à $x$."
+		},
+		{
+			"statement": "$\\sin x$ est l'ordonnée du point du cercle trigonométrique associé au réel $x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le point $M$ associé à $x$ a pour coordonnées $\\left(\\cos x\\,;\\,\\sin x\\right)$ : l'abscisse est $\\cos x$, l'ordonnée $\\sin x$."
+				]
+			},
+			"hint": "$\\cos x$ est l'abscisse, $\\sin x$ l'ordonnée du point du cercle associé à $x$."
+		},
+		{
+			"statement": "La fonction sinus atteint son maximum $1$ en un seul réel.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\sin x=1$ pour $x=\\dfrac{\\pi}{2}$, mais aussi pour $\\dfrac{\\pi}{2}+2\\pi$, $\\dfrac{\\pi}{2}-2\\pi$… : la fonction est $2\\pi$-périodique, son maximum est atteint une infinité de fois."
+				]
+			},
+			"hint": "$\\cos x$ est l'abscisse, $\\sin x$ l'ordonnée du point du cercle associé à $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

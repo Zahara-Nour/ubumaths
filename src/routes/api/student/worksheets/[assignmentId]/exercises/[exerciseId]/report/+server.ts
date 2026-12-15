@@ -39,6 +39,7 @@
  *   a notification for the worksheet owner (teacher)
  */
 
+import { fetchStudentAssignmentView } from '#lib/server/worksheets/student-assignment-view.ts';
 import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -118,7 +119,6 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 				`
 				id,
 				worksheet_id,
-				guidance_level,
 				individualized,
 				worksheets!inner (
 					id,
@@ -141,13 +141,20 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 			created_by: string;
 		};
 
+		const view = await fetchStudentAssignmentView(locals.supabase, assignmentId);
+		if (!view) {
+			throw error(404, 'Devoir non trouve');
+		}
+
 		// Step 3: Find the worksheet_exercise by exercise_id within this worksheet
 		const { data: worksheetLine, error: weError } = await locals.supabase
 			.from('worksheet_exercises')
 			.select(
-				`id, position, variation_index, exercise:exercises (id, title), ${WORKSHEET_LINE_VERSION}`
+				`id, line_id, position, variation_index, exercise:exercises (id, title), ${WORKSHEET_LINE_VERSION}`
 			)
-			.eq('worksheet_id', worksheet.id)
+			// La ligne de la version que l'élève lit (ADR 0050, Q30 : un ancien membre garde celle
+			// du jour de son départ)
+			.eq('worksheet_version_id', view.worksheet_version_id)
 			.eq('exercise_id', exerciseId)
 			.single();
 
@@ -160,12 +167,16 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 
 		// Step 4: La version et la graine de la copie de l'élève (ADR 0023), par
 		// le même calcul que l'API élève : la page du prof montre ce qu'il a vu
-		const copyScope = assignmentCopyScope(assignment, { studentId: user.id });
+		const copyScope = assignmentCopyScope(
+			// Le guidage de SON groupe (ADR 0054), pas celui de l'affectation
+			{ ...assignment, guidance_level: view.guidance_level },
+			{ studentId: user.id }
+		);
 		const exerciseContent = worksheetExercise.exercise as unknown as ExerciseContentRow | null;
 		const variationIndex = exerciseContent
 			? resolveWorksheetExerciseCopy(
 					{
-						id: worksheetExercise.id,
+						line_id: worksheetExercise.line_id,
 						variation_index: worksheetExercise.variation_index,
 						exercise: exerciseContent
 					},
@@ -173,7 +184,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 				).variationIndex
 			: null;
 		// Graine de la copie : 31 bits, tient dans la colonne `integer`
-		const seed = worksheetExerciseSeed(worksheetExercise.id, copyScope);
+		const seed = worksheetExerciseSeed(worksheetExercise.line_id, copyScope);
 
 		// Step 5: Check report limit (max 10 per exercise per student)
 		const MAX_REPORTS_PER_EXERCISE = 10;
@@ -211,6 +222,11 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 			.select('id, worksheet_exercise_id, description, status, response, created_at, updated_at')
 			.single();
 
+		// Refus de la RLS : la ligne n'est pas dans la déclinaison de CETTE affectation (elle
+		// n'était lisible que par une autre affectation de l'élève)
+		if (insertError?.code === '42501') {
+			throw error(404, 'Exercice non trouve dans ce devoir');
+		}
 		if (insertError) {
 			logger.error('[API] Error inserting error report:', insertError);
 			throw error(500, 'Erreur lors de la creation du signalement');
@@ -221,7 +237,12 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 
 		// Step 7: le numéro de l'exercice dans LA COPIE de cet élève (D6) ;
 		// inconnu → null, jamais la position brute
-		const numbering = await fetchCopyNumbering(locals.supabase, worksheet.id, [assignmentId]);
+		const numbering = await fetchCopyNumbering(
+			locals.supabase,
+			worksheet.id,
+			[assignmentId],
+			'student'
+		);
 
 		// Step 8: Build response
 		const reportView: StudentErrorReportView = {

@@ -9,14 +9,14 @@ status: #3243 mergée ; journal archivé
 _Mis à jour le 2026-11-27, après #3243._
 
 - **État** : #3243 mergée : V39 corrigé et clos au registre ; L138 (`\ln x!`) et L139 (indice après une fonction sans parenthèses) ajoutés (restes de la revue). Journal archivé.
-- **Prochaine action** : aucune ici ; la suite est dans [ecarts-a-trier](../../wip/ecarts-a-trier-progress.md).
+- **Prochaine action** : aucune ici ; la suite est dans [ecarts-a-trier](ecarts-a-trier-progress.md).
 - **En attente de David** : rien.
 - **Pièges en cours** : `tests/ecarts/` n'est pas dans le projet `server` de vitest : une sonde s'écrit sous `src/`.
 - **Worktree / branche** : aucun (retirés au merge de #3243).
 
 ---
 
-Chantier fils de [ecarts-a-trier](../../wip/ecarts-a-trier-progress.md).
+Chantier fils de [ecarts-a-trier](ecarts-a-trier-progress.md).
 
 ## Mesure avant le changement (2026-11-27, prod en lecture seule)
 

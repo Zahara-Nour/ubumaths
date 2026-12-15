@@ -1,0 +1,180 @@
+{
+	"id": "70b88da1-d65a-4d84-bb99-8c86a62b2a54",
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "3-058"
+	},
+	"title": "Méthode : quelle identité remarquable pour factoriser",
+	"description": "Reconnaître a² − b², a² + 2ab + b², a² − 2ab + b² (pièges : identité voisine, « aucune », facteur commun x)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour factoriser $x^2-49$, quelle forme reconnaître ?\n\n```choix\n- $a^2-b^2$ avec $a=x$ et $b=7$\n- $a^2-2ab+b^2$ avec $a=x$ et $b=7$\n- $a^2+2ab+b^2$ avec $a=x$ et $b=7$\n- aucune : on met $x$ en facteur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux carrés séparés par un « $-$ » : $x^2-7^2$.",
+					"$x^2-49=\\textcolor{{{color:primary.0}}}{(x+7)(x-7)}$."
+				]
+			},
+			"hint": "Compte les termes et cherche des carrés : $a^2-b^2$ a deux termes, $a^2\\pm 2ab+b^2$ en a trois."
+		},
+		{
+			"statement": "Pour factoriser $x^2+10x+25$, quelle forme reconnaître ?\n\n```choix\n- $a^2+2ab+b^2$ avec $a=x$ et $b=5$\n- $a^2-b^2$ avec $a=x$ et $b=5$\n- $a^2-2ab+b^2$ avec $a=x$ et $b=5$\n- aucune : on met $x$ en facteur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2$ et $25=5^2$ sont des carrés, et $10x=2\\times x\\times 5$ est le double produit.",
+					"$x^2+10x+25=\\textcolor{{{color:primary.0}}}{(x+5)^2}$."
+				]
+			},
+			"hint": "Compte les termes et cherche des carrés : $a^2-b^2$ a deux termes, $a^2\\pm 2ab+b^2$ en a trois."
+		},
+		{
+			"statement": "Pour factoriser $9x^2-12x+4$, quelle forme reconnaître ?\n\n```choix\n- $a^2-2ab+b^2$ avec $a=3x$ et $b=2$\n- $a^2+2ab+b^2$ avec $a=3x$ et $b=2$\n- $a^2-b^2$ avec $a=3x$ et $b=2$\n- aucune : on met $x$ en facteur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$9x^2=(3x)^2$ et $4=2^2$ sont des carrés, et $12x=2\\times 3x\\times 2$ est le double produit, précédé d'un « $-$ ».",
+					"$9x^2-12x+4=\\textcolor{{{color:primary.0}}}{(3x-2)^2}$."
+				]
+			},
+			"hint": "Compte les termes et cherche des carrés : $a^2-b^2$ a deux termes, $a^2\\pm 2ab+b^2$ en a trois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a² − b²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a² − 2ab + b²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a² + 2ab + b²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x en facteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a² + 2ab + b²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a² − b²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a² − 2ab + b²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x en facteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a² − 2ab + b²",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a² + 2ab + b²",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a² − b²",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x en facteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

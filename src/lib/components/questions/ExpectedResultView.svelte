@@ -38,9 +38,11 @@
 	import {
 		EXPECTED_STATUS_LABEL,
 		alignedComparisonMarkdown,
+		colorLatex,
 		comparisonMarkdown,
 		expectedOnlyMarkdown,
 		filledMarkdown,
+		inlineMath,
 		remarkSegments,
 		solutionMarkdown
 	} from '#lib/questions/expected-result-markdown.ts';
@@ -159,9 +161,16 @@
 				{#if line.studentAnswer !== undefined && line.studentStatus}
 					<div class="line-row">
 						<span class="line-label">Ta réponse :</span>
-						<span class={toneClass(line.studentStatus)}>
-							{line.studentAnswer === '' ? '……' : line.studentAnswer}
-						</span>
+						{#if line.studentContext === 'math' && line.studentAnswer !== ''}
+							<!-- LaTeX neutralisé (V280) : en formule, jamais écrit brut -->
+							<InlineMarkdown
+								content={inlineMath(colorLatex(line.studentAnswer, line.studentStatus))}
+							/>
+						{:else}
+							<span class={toneClass(line.studentStatus)}>
+								{line.studentAnswer === '' ? '……' : line.studentAnswer}
+							</span>
+						{/if}
 						{@render statusTag(line.studentStatus)}
 					</div>
 				{/if}

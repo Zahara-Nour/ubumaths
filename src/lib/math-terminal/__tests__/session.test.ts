@@ -1,7 +1,8 @@
 /**
  * La session de `pnpm math` (registre-reference, étape B) : une mémoire des
- * objets à elle, sans écran, et le registre par sa porte. Une ligne → un texte.
- * Les cas suivent la phase 0 (B1 à B12, journal du chantier).
+ * objets à elle, sans écran. Une ligne → un texte. Les cas suivent la phase 0
+ * (B1 à B12, journal du chantier) ; depuis l'étape D, toute ligne passe par la
+ * conduite de l'Atelier, et la réponse de l'Atelier fait foi.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -16,16 +17,6 @@ function play(...lines: string[]): { texts: string[]; session: TerminalSession }
 /** Le texte de la dernière ligne jouée. */
 function last(...lines: string[]): string {
 	return play(...lines).texts.at(-1) ?? '';
-}
-
-/** Les noms que le sac du registre porte : rien qui ne soit dans la mémoire. */
-function sackNames(session: TerminalSession): string[] {
-	const state = session.engine.getState();
-	return [
-		...state.bindings.keys(),
-		...session.engine.getFunctions().map((f) => f.name),
-		...state.recurrences.keys()
-	];
 }
 
 describe('B1 — définir range dans la mémoire', () => {
@@ -148,14 +139,25 @@ describe('B7 — un objet en attente', () => {
 		expect(session.memory.get('g')?.status).toBe('pending');
 	});
 
-	it.each(['g(2)', '.dériver g', '2g(3) + 1', "g'(1)"])(
-		'%s dit ce que g attend, pas « fonction inconnue »',
-		(line) => {
-			expect(last('g(x) = b x', line)).toBe(
-				"g(x) = b x — En attente de « b », qui n'est pas encore défini."
-			);
-		}
-	);
+	it('.dériver g répond avec la lettre attendue, comme l’Atelier (PR C4)', () => {
+		expect(last('g(x) = b x', '.dériver g')).toBe("g'(x) = b");
+	});
+
+	it('.résoudre g(x) = 4 dit que le résultat dépend de b', () => {
+		expect(last('g(x) = b x', '.résoudre g(x) = 4')).toBe(
+			"Le résultat dépend de b : donne-lui une valeur (b = 2) pour l'étudier."
+		);
+	});
+
+	// PR C3 : une ligne de calcul répond avec la lettre attendue ; depuis l'étape D,
+	// écrite comme l'Atelier, sans « (variables: …) »
+	it.each([
+		['g(2)', '2b'],
+		['2g(3) + 1', '6b+1'],
+		["g'(1)", 'b']
+	])('%s répond avec la lettre attendue : %s', (line, expected) => {
+		expect(last('g(x) = b x', line)).toBe(expected);
+	});
 
 	it('un indice qui porte son nom n’est pas lui', () => {
 		expect(last('g(x) = b x', 'x_g + 1')).not.toContain('En attente');
@@ -170,23 +172,22 @@ describe('B7 — un objet en attente', () => {
 	});
 });
 
-describe('B8 — ce que `pnpm math` ne lit pas encore', () => {
+// Étape D (PR D1) : la conduite de l'Atelier lit tous les genres ; le détail est
+// dans `pnpm-math-complet.test.ts`
+describe('B8 — tous les genres se définissent', () => {
 	it.each([
-		['A = (1 ; 2)', 'Les points'],
-		['L = 1 ; 2 ; 3', 'Les listes'],
-		['f(x) = x^2 sur [0;5]', 'Un ensemble après « sur »'],
-		['f(x) = x pour x<2 ; x^2 pour x>=2', 'Les fonctions par morceaux'],
-		['u(n+1) = 2u(n)', 'Les suites récurrentes'],
-		['u_{n+1} = 2u_n', 'Les suites récurrentes'],
-		['f(x,y) = x+y', 'Les fonctions de plusieurs variables'],
-		['d : y = 3x-2', 'Les courbes'],
-		['d = 5 km', 'Les grandeurs']
-	])('%s', (line, subject) => {
+		['A = (1 ; 2)', 'A', 'point'],
+		['L = 1 ; 2 ; 3', 'L', 'list'],
+		['f(x) = x^2 sur [0;5]', 'f', 'function'],
+		['f(x) = x pour x<2 ; x^2 pour x>=2', 'f', 'function'],
+		['u(n+1) = 2u(n)', 'u', 'sequence'],
+		['u_{n+1} = 2u_n', 'u', 'sequence'],
+		['d : y = 3x-2', 'd', 'curve'],
+		['d = 5 km', 'd', 'value']
+	])('%s', (line, name, kind) => {
 		const { texts, session } = play(line);
-		expect(texts[0]).toContain(subject);
-		expect(texts[0]).toContain('pas encore dans pnpm math');
-		expect(session.memory.names).toEqual([]);
-		expect(sackNames(session)).toEqual([]);
+		expect(texts[0]).not.toContain('pas encore');
+		expect(session.memory.get(name)).toMatchObject({ kind });
 	});
 });
 
@@ -195,13 +196,13 @@ describe('B9 — les outils de développement restent', () => {
 		expect(last('.tree x^2')).toContain('Superscript');
 	});
 
-	it('.h, raccourci de l’empreinte, garde sa seule ligne', () => {
-		expect(last('.h x+1')).toBe(last('.hash x+1'));
-		expect(last('.h x+1')).toContain('Hash:');
+	it('.hash garde sa seule ligne ; `.h` est l’aide, comme au catalogue (PR D2)', () => {
+		expect(last('.hash x+1')).toContain('Hash:');
+		expect(last('.h x+1')).toMatch(/^Commandes disponibles/);
 	});
 
-	it('.parse garde ses lignes LaTeX et Custom', () => {
-		expect(last('.parse x^2')).toMatch(/LaTeX:[\s\S]*Custom:/);
+	it('.parse garde sa ligne Custom, comme dans l’Atelier (PR D2)', () => {
+		expect(last('.parse x^2')).toMatch(/Superscript[\s\S]*Custom:/);
 	});
 
 	it('.latex avec une expression', () => {
@@ -214,29 +215,39 @@ describe('B10 — rien ne s’écrit à côté de la mémoire (Q-B5)', () => {
 		['.def f(x) = x^2', 'f(x) = 2x+3'],
 		['.let a = 2', 'a = 2'],
 		['a := 2', 'a = 2'],
-		['b <- 5', 'a = 2'],
-		['f(x) := x^2', 'f(x) = 2x+3'],
+		// La phrase de l'Atelier, depuis l'étape D (une seule conduite)
+		['b <- 5', 'b = 5'],
+		['f(x) := x^2', 'f(x) = x^2'],
 		['.undef f', '.supprimer f'],
 		['.unset a', '.supprimer f'],
 		['.clear', '.supprimer f'],
-		['.fns', '.objets'],
-		['.vars', '.objets']
+		// Leurs raccourcis aussi, retirés du registre avec elles (PR C9b)
+		['.fn f(x) = x^2', 'f(x) = 2x+3'],
+		['.delete a', '.supprimer f']
 	])('%s est refusée et dit quoi taper', (line, instead) => {
 		const { texts, session } = play(line);
 		expect(texts[0]).toContain(instead);
-		expect(sackNames(session)).toEqual([]);
 		expect(session.memory.names).toEqual([]);
 	});
 
-	it('une ligne que la session ne lit pas comme une définition ne pose rien non plus', () => {
-		const { session } = play('f(x,y) = x+y', 'u(0) = 3', 'f(2) = 4', 'f_n = 3');
-		expect(sackNames(session)).toEqual([]);
+	// Les listes de l'Atelier, depuis la PR D2 (les commandes par la conduite)
+	it.each([
+		['.fns', 'Aucune fonction dans tes objets. Pour en créer une : f(x) = x^2'],
+		['.vars', 'Aucune valeur dans tes objets. Pour en créer une : a = 5'],
+		['.valeurs', 'Aucune valeur dans tes objets. Pour en créer une : a = 5']
+	])('%s : la liste de l’Atelier', (line, text) => {
+		expect(last(line)).toBe(text);
 	});
 
-	it('après un calcul, le sac du registre reste vide : le contexte part avec la ligne (C1)', () => {
+	it('une ligne que la session ne lit pas comme une définition ne pose rien non plus', () => {
+		const { session } = play('f(x,y) = x+y', 'u(0) = 3', 'f(2) = 4');
+		expect(session.memory.names).toEqual([]);
+	});
+
+	it('après un calcul, seule la mémoire porte les objets : le contexte part avec la ligne (C1)', () => {
 		const { texts, session } = play('f(x) = x+1', 'a = 2', '.dériver f', 'f(a)');
 		expect(texts.slice(2)).toEqual([expect.stringContaining("f'(x) = 1"), '3']);
-		expect(sackNames(session)).toEqual([]);
+		expect(session.memory.names).toEqual(['f', 'a']);
 	});
 
 	it('le mode exact ou décimal, lui, reste d’une ligne à l’autre', () => {
@@ -265,16 +276,26 @@ describe('B11 — les refus de la mémoire', () => {
 		expect(last('.renommer g h')).toBe("« g » n'existe pas.");
 	});
 
-	it('un genre ne change pas', () => {
-		expect(last('a = 2', 'a(x) = x^2')).toBe('« a » est déjà une valeur.');
+	it("un genre ne change pas : la phrase de l'Atelier (PR C2)", () => {
+		expect(last('a = 2', 'a(x) = x^2')).toBe(
+			'« a » est déjà un nombre : supprime-le ou choisis un autre nom pour créer une fonction.'
+		);
 	});
 
-	it('une dérivée ne se définit pas', () => {
-		expect(last("f'(x) = 3x")).toBe('Une dérivée ne se définit pas, elle se calcule : .dériver f');
+	it("une dérivée ne se définit pas : la phrase de l'Atelier (PR C2)", () => {
+		expect(last("f'(x) = 3x")).toBe(
+			"f′ est la dérivée de f : elle se calcule, elle ne se définit pas. Pour l'obtenir : .dériver f"
+		);
 	});
 
-	it('un refus du registre sans texte dit quand même son message', () => {
-		expect(last('.résoudre 2+2')).toBe("L'entrée doit être une équation (ex: 2x + 3 = 0)");
+	it('une fonction de plusieurs variables est refusée, rien ne reste (Q-C2-3)', () => {
+		const { texts, session } = play('f(x,y) = x+y');
+		expect(texts[0]).toBe('Les fonctions de plusieurs variables ne sont pas encore lues ici.');
+		expect(session.memory.names).toEqual([]);
+	});
+
+	it('un refus du registre dit ce qui ne va pas (V216, V217)', () => {
+		expect(last('.résoudre 2+2')).toBe('L’entrée doit être une équation, comme 2x + 3 = 0.');
 		expect(last('.dériver')).not.toBe('');
 	});
 
@@ -299,10 +320,10 @@ describe('l’aide', () => {
 		const text = last(line);
 		expect(text.startsWith('Dans pnpm math :')).toBe(true);
 		expect(text).toContain('.objets');
-		expect(text).toContain('diff');
+		expect(text).toContain('.dériver');
 	});
 
-	it('l’aide d’une commande reste celle du registre', () => {
+	it('`.aide diff` : l’aide générale de l’Atelier, sans les mots de la session', () => {
 		expect(last('.aide diff')).not.toContain('Dans pnpm math');
 	});
 });

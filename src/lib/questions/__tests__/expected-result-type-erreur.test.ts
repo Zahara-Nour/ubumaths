@@ -143,3 +143,27 @@ describe('phrase du type d’erreur', () => {
 		]);
 	});
 });
+
+describe('phrase du type d’erreur sur une expression (chantier `erreurs-expressions`)', () => {
+	it('terme oublié : la phrase ne nomme pas ce qui manque', () => {
+		const r = buildExpectedResult(
+			generate('Développe $(8+3x)^2$ : $?$', ['64+48x+9x^2']),
+			answer(['64+9x^2'])
+		);
+		expect(r.status).toBe('incorrect');
+		expect(remarks(r)).toEqual([{ index: 0, text: 'Il te manque un terme. Vérifie ton calcul.' }]);
+	});
+
+	it('signe dans une parenthèse', () => {
+		const r = buildExpectedResult(generate('Factorise : $?$', ['3(x-4)^2']), answer(['3(x+4)^2']));
+		expect(remarks(r)).toEqual([
+			{ index: 0, text: "Un signe n'est pas le bon. Vérifie ton calcul." }
+		]);
+	});
+
+	it('réponse fausse sans famille reconnue : aucune phrase', () => {
+		const r = buildExpectedResult(generate('Développe : $?$', ['64+48x+9x^2']), answer(['x^3']));
+		expect(r.status).toBe('incorrect');
+		expect(remarks(r)).toEqual([]);
+	});
+});

@@ -1,0 +1,47 @@
+{
+	"id": "ff607540-e4f9-4dbd-9ccc-9322382a8530",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-501"
+	},
+	"title": "Cours : succession d'épreuves indépendantes",
+	"description": "Carte de cours : épreuves indépendantes, univers produit cartésien, probabilité d'une liste = produit des probabilités, exemple dé puis pièce",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'une succession d'épreuves indépendantes ? Quel est son univers ? Comment calcule-t-on la probabilité d'une issue ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **succession de $n$ épreuves indépendantes** : le résultat d'une épreuve ne change pas les probabilités des suivantes (lancers de dés ou de pièces, tirages **avec remise**).",
+					"Une issue est une **liste** $(x_1, x_2, \\ldots, x_n)$ : l'univers est le produit cartésien $\\Omega_1\\times\\Omega_2\\times\\cdots\\times\\Omega_n$.",
+					"La probabilité d'une liste est le **produit** des probabilités de ses composantes : $P\\big((x_1, \\ldots, x_n)\\big)=P(x_1)\\times P(x_2)\\times\\cdots\\times P(x_n)$.",
+					"Exemple : on lance un dé puis une pièce équilibrés : $P\\big((6, \\text{pile})\\big)=\\dfrac{1}{6}\\times\\dfrac{1}{2}=\\dfrac{1}{12}$."
+				]
+			},
+			"hint": "Une issue est une liste de résultats."
+		},
+		{
+			"statement": "On lance un dé équilibré puis une pièce équilibrée. Quelle est la probabilité de l'issue $(6, \\text{pile})$ ? Pourquoi ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **succession de $n$ épreuves indépendantes** : le résultat d'une épreuve ne change pas les probabilités des suivantes (lancers de dés ou de pièces, tirages **avec remise**).",
+					"Une issue est une **liste** $(x_1, x_2, \\ldots, x_n)$ : l'univers est le produit cartésien $\\Omega_1\\times\\Omega_2\\times\\cdots\\times\\Omega_n$.",
+					"La probabilité d'une liste est le **produit** des probabilités de ses composantes : $P\\big((x_1, \\ldots, x_n)\\big)=P(x_1)\\times P(x_2)\\times\\cdots\\times P(x_n)$.",
+					"Exemple : on lance un dé puis une pièce équilibrés : $P\\big((6, \\text{pile})\\big)=\\dfrac{1}{6}\\times\\dfrac{1}{2}=\\dfrac{1}{12}$."
+				]
+			},
+			"hint": "Le dé ne change rien à la pièce."
+		}
+	],
+	"testSpecs": []
+}

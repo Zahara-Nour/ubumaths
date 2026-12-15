@@ -12,16 +12,20 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/consent/**'
   - 'src/routes/api/consent/**'
   - 'supabase/migrations/*consentement*.sql'
+verifie: 2026-12-08
 ---
 
 # Parental Consent System - Progress Document
+
+> Revérifiée en entier le 2026-12-08 (`verifie:`) contre le code et les migrations. Les phases
+> ci-dessous gardent le plan de janvier 2026 ; chaque ligne y dit l'état actuel.
 
 > ⚠️ **Règle actuelle des niveaux** : tout niveau sauf 1re/Tle (base, 2026-10-01 ; code aligné le
 > 2026-10-10) — voir [`README.md`](README.md) §4. Ce document cite encore « grades 6-2 ».
 
 > ⚠️ **DOCUMENT DATÉ (2026-01-16).** Drifts actuels : période de grâce **= 30 jours glissants** (la date
-> fixe 2026-06-30 a disparu) ; emails via **Brevo** (et non Gmail) ; **19** endpoints protégés (et non ~12). Voir
-> [`README.md`](README.md) §4.
+> fixe 2026-06-30 a disparu) ; emails via **Brevo** (et non Gmail) ; **22** routes API protégées par
+> `requireConsent` (liste en phase 3). Voir [`README.md`](README.md) §4.
 
 > **Invitation de cours particulier (2026-11-25)** : le consentement d'un élève invité par l'admin
 > est recueilli sur la page du lien d'invitation (`/auth/register/invitation/[token]`), dans le même
@@ -67,20 +71,24 @@ couvre:
 > **Started**: 2026-01-15
 > **Status**: COMPLETED
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Decisions Confirmed
 
-| Decision                 | Value                                        |
-| ------------------------ | -------------------------------------------- |
-| Grades requiring consent | `'6'`, `'5'`, `'4'`, `'3'`, `'2'`            |
-| Unknown grade            | Consent required (safe default)              |
-| Existing students        | Retroactive consent with 30-day grace period |
-| Access before consent    | Read-only (view only, no actions)            |
-| Email trigger            | Manual by teacher                            |
-| Parent email collection  | Both bulk CSV and individual edit            |
-| Token expiry             | 7 days                                       |
-| Max emails per student   | 5                                            |
+| Decision                 | Value                                                                                                                  |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Grades requiring consent | Tout niveau sauf 1re/Tle (`GRADES_EXEMPT_FROM_CONSENT`)                                                                |
+| Unknown grade            | Consent required (safe default)                                                                                        |
+| Existing students        | Comptes anciens soumis à leur retour en classe, 30 jours de grâce (`consent_rule_pending`, migration `20261015090100`) |
+| Access before consent    | Read-only (view only, no actions)                                                                                      |
+| Email trigger            | Manual by teacher                                                                                                      |
+| Parent email collection  | Saisie une à une (page du prof) ; l'import CSV ne lit aucune adresse de parent                                         |
+| Token expiry             | 7 days                                                                                                                 |
+| Max emails per student   | 5                                                                                                                      |
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -104,11 +112,12 @@ couvre:
 
    - Added `parent_email` column with email format constraint
 
-4. `src/lib/types/database.ts`
-   - Added `consent_status` enum
-   - Added `parental_consents` table types
-   - Added consent fields to `profiles`
-   - Added `parent_email` to `pending_students`
+4. `src/lib/types/database.ts` (généré : `pnpm db:types`)
+   - `consent_status` enum, `parental_consents`, consent fields of `profiles`, `parent_email` of
+     `pending_students`
+
+RLS actuelle de `parental_consents` (baseline, puis `20260620090000`) : le professeur lit, crée et
+modifie les demandes de ses élèves ; l'admin a tous les droits.
 
 ### Database Schema
 
@@ -124,7 +133,7 @@ parental_consents (new)
 ├── parent_email: TEXT (required, validated)
 ├── parent_name: TEXT (optional)
 ├── status: consent_status (pending/granted/expired)
-├── consent_token: UUID (unique, for verification link)
+├── consent_token: UUID (for verification link)
 ├── expires_at: TIMESTAMPTZ (default NOW + 7 days)
 ├── consent_given_at: TIMESTAMPTZ
 ├── consent_ip: INET
@@ -133,8 +142,15 @@ parental_consents (new)
 └── last_email_sent_at: TIMESTAMPTZ
 
 pending_students (modified)
-└── parent_email: TEXT (optional, validated)
+└── parent_email: TEXT (optional, validated) — aucun code ne la lit ni ne l'écrit
 ```
+
+Colonnes ajoutées depuis à `profiles` : `age_declaration`, `age_declared_at` (question d'âge en
+2nde, `20261001190000`), `consent_rule_pending` (`20261015090100`). Les champs de consentement ne
+sont modifiables que par le serveur, les fonctions `SECURITY DEFINER`, le professeur et l'admin
+(trigger `guard_profile_consent_fields_trg`, `20261001160000`).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -144,7 +160,7 @@ pending_students (modified)
 
 1. `src/lib/utils/consent.ts`
 
-   - `GRADES_REQUIRING_CONSENT` constant
+   - `GRADES_EXEMPT_FROM_CONSENT` constant (niveaux dispensés : 1re et terminale)
    - `requiresParentalConsent(grade)` - check if grade needs consent
    - `hasValidConsent(profile)` - check if student has valid consent
    - `isInGracePeriod(profile)` - check if in grace period
@@ -157,10 +173,9 @@ pending_students (modified)
    - `requireConsent(profile, action)` - throw 403 if unauthorized
    - `hasConsentFields(profile)` - type guard
 
-3. `src/lib/utils/__tests__/consent.test.ts`
-   - 73 comprehensive unit tests
-   - All edge cases covered
-   - Integration scenarios validated
+3. `src/lib/utils/__tests__/consent.test.ts` : tests unitaires de ces fonctions
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -202,9 +217,12 @@ Migration `20261014110000_lecture_seule_garde_base` :
   `src/lib/server/marketplace/hidden-creators.ts` (client service). Masquage pour les **élèves** ;
   le prof et l'admin voient toujours ces annonces (surveillance). Un élève ne peut lister par
   `creator_id` que ses propres annonces (sinon le paramètre contournait le masquage).
-- **Hors périmètre, décidé** : les récompenses. Seules les tâches automatiques sauteront ces élèves
-  (filtre dans la tâche, avec E19) ; le prof peut toujours en donner à la main.
+- **Hors périmètre, décidé** : les récompenses. Seules les tâches automatiques sautent ces élèves
+  (`run_weekly_rewards` et `award_weekly_best_bonuses` filtrent par `has_full_access`, migration
+  `20261014120000_gidouilles_history_e19`) ; le prof peut toujours en donner à la main.
 - `requireConsent` reste dans les routes (message clair, 403 avant tout travail).
+
+_Vérifié le 2026-12-08._
 
 ## Phase 3: Access Control Integration - COMPLETED
 
@@ -215,32 +233,38 @@ Migration `20261014110000_lecture_seule_garde_base` :
    - Added consent status to layout return data
    - Passes `consentStatus` object to child routes for UI display
 
-2. **15+ API Endpoints Modified** (added `requireConsent()` checks):
+2. **22 API Endpoints** appellent `requireConsent()` (état du 2026-12-08) :
 
    - `/api/exercises/[id]/complete` - submit_exercise
-   - `/api/student/chapters/[id]/quiz/submit` - submit_exercise
    - `/api/python-exercises/[id]/submit` - submit_exercise
    - `/api/riddles/[id]/submit` - submit_exercise
    - `/api/srs/review/submit` - submit_exercise
+   - `/api/srs/chapters/[chapterId]/submit` - submit_exercise
    - `/api/chat` - send_message
    - `/api/messages/send` - send_message
+   - `/api/messages/[id]/attachments` - send_message
    - `/api/games/2048/scores` - play_games
+   - `/api/games/mathemo/scores` - play_games
    - `/api/games/minesweeper/start` - play_games
-   - `/api/vip-cards/choose` - earn_rewards
+   - `/api/games/2048/use-power` - purchase_items
+   - `/api/games/mathemo/use-power` - purchase_items
+   - `/api/vip-cards/choose` - purchase_items
    - `/api/vip-cards/purchase` - purchase_items
    - `/api/vip-cards/request-activation` - purchase_items
-   - `/api/vip-cards/use-consumable` - purchase_items
+   - `/api/vip-cards/sell` - purchase_items
+   - `/api/vip-cards/use-card` - purchase_items
+   - `/api/student/avatars/buy` - purchase_items
+   - `/api/student/mathoux/decorations/buy` - purchase_items
    - `/api/rewards/draw-vip-cards` - earn_rewards
    - `/api/marketplace/trades` - purchase_items
 
-3. **Security Audit (Opus)** - Passed
-   - Validated consent checking logic
-   - Identified need for SECURITY DEFINER function (Phase 4)
-   - No critical vulnerabilities found
+3. **Security Audit (Opus)** - Passed (janvier 2026, non vérifié le 2026-12-08)
+
+_Vérifié le 2026-12-08._
 
 ---
 
-## Phase 4: Parent Consent Flow - IN PROGRESS
+## Phase 4: Parent Consent Flow - COMPLETED
 
 ### Files Created
 
@@ -253,14 +277,16 @@ Migration `20261014110000_lecture_seule_garde_base` :
 
 2. `supabase/migrations_archive/20260115141821_add_consent_verification_function.sql`
 
-   - `grant_parental_consent(token, ip, user_agent)` - SECURITY DEFINER function
-   - `get_consent_info(token)` - returns student info for consent page
-   - Anonymous access granted for parents without authentication
+   - `grant_parental_consent(token, ip, user_agent)` - SECURITY DEFINER function, exécutable par
+     `service_role` **seul** depuis `20261001150000` : la page l'appelle avec le client service et
+     l'IP et le navigateur de la requête
+   - `get_consent_info(token)` - returns student info for consent page (prénom, nom, niveau,
+     professeur, école) ; exécutable par `anon`
 
 3. `src/routes/(public)/consent/[token]/+page.server.ts`
 
    - Load function calls `get_consent_info()` RPC
-   - Form action calls `grant_parental_consent()` RPC
+   - Form action calls `grant_parental_consent()` RPC (client service)
    - Handles token validation, expiry, already-granted cases
 
 4. `src/routes/(public)/consent/[token]/+page.svelte`
@@ -285,22 +311,23 @@ Migration `20261014110000_lecture_seule_garde_base` :
 
 6. `src/routes/api/consent/send-email/+server.ts`
 
-   - Teacher-only endpoint
-   - Creates/updates parental_consents record
-   - Sends email via Gmail API
-   - Respects 5 email limit per student
+   - Teacher-only endpoint (`requireRole(locals, 'teacher')` : l'admin est refusé ; élève vérifié par
+     `verifyTeacherStudent`)
+   - Creates/updates parental_consents record (`consentRequestPlan`)
+   - Sends email via **Brevo** (`sendConsentEmail` de `src/lib/server/email/brevo.ts`)
+   - Respects 5 email limit per student (somme des `email_count` de toutes ses demandes)
 
-7. `src/lib/server/google/gmail.ts`
-
-   - Added `sendConsentEmail()` function
+7. `src/lib/server/google/gmail.ts` : son `sendConsentEmail()` n'a plus d'appelant (envoi par
+   Brevo)
 
 8. `src/lib/types/database.ts`
    - Added `get_consent_info` function type
    - Added `grant_parental_consent` function type
 
-### Remaining for Phase 4
+Tests : `src/routes/api/consent/send-email/__tests__/compteur-envois.test.ts`,
+`tests/integration/consentement-changement-adresse.test.ts`.
 
-- [ ] Write tests for consent flow
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -329,6 +356,11 @@ Migration `20261014110000_lecture_seule_garde_base` :
 - Added `verifyTeacherStudent()` check in updateParentEmail action
 - Fixed cumulative email limit check across all consent records
 - Email normalization (lowercase, trim)
+
+L'action `resetAgeDeclaration` annule la réponse d'âge d'un élève de 2nde (la question lui est
+reposée, 30 jours de grâce rouverts).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -359,7 +391,7 @@ Migration `20261014110000_lecture_seule_garde_base` :
 1. `src/routes/(protected)/dashboard/student/+layout.svelte`
 
    - Added ConsentBanner integration
-   - Hydrates consent store on mount
+   - Remplit aussi le magasin après la réponse à la question d'âge
 
    Depuis le 2026-11-25 (E67), le magasin est rempli par `src/routes/(protected)/+layout.svelte`, pour **toutes** les pages protégées et à chaque rechargement des données : « Mon profil » (`/dashboard/profile`, hors de l'espace élève) grise donc aussi « Acheter » un avatar. Le bandeau reste dans le layout de l'espace élève.
 
@@ -383,6 +415,10 @@ Migration `20261014110000_lecture_seule_garde_base` :
 6. `src/lib/components/student/worksheets/ExerciseModal.svelte`
    - Mastery status buttons (desktop + mobile) use ConsentButton
 
+7. `src/lib/components/avatars/AvatarShopSection.svelte` : achat d'un avatar par ConsentButton
+
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Phase 7: Retroactive Migration - COMPLETED
@@ -394,26 +430,20 @@ Migration `20261014110000_lecture_seule_garde_base` :
    - Grants 30-day grace period for consent collection
    - One-time migration for existing students
 
+Aujourd'hui, la règle par niveau s'applique à la création du profil et au changement de catégorie
+de niveau (`20261001190000`, `20261001210000`) ; les comptes anciens jamais soumis le sont à leur
+retour en classe (`20261015090100`).
+
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Phase 8: Quality Checks - COMPLETED
 
-### Checks Performed
+Typecheck, lint et tests unitaires passés en janvier 2026 (récit retiré ; non vérifié le
+2026-12-08).
 
-1. **TypeScript Check** (pnpm check:fast, supprimé le 2026-10-10 — aujourd'hui `pnpm check:incremental`)
-
-   - Fixed `gracePeriodEnds` type to `string | null` (SvelteKit serialization)
-   - Fixed consent tests to expect ISO strings
-   - Fixed Supabase array typing in teacher consent page
-   - Fixed missing consent fields in test mocks
-
-2. **ESLint**
-
-   - Removed unused `AlertTriangle` import
-   - All staged files pass lint
-
-3. **Unit Tests** (`pnpm test:server`)
-   - 73 consent tests pass
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -432,7 +462,7 @@ Migration `20261014110000_lecture_seule_garde_base` :
 | `src/routes/(protected)/+layout.server.ts`                   | Modified |
 | `src/routes/api/.../+server.ts` (15+ files)                  | Modified |
 | `src/lib/email-templates/parental-consent.ts`                | Created  |
-| `src/lib/server/google/gmail.ts`                             | Modified |
+| `src/lib/server/google/gmail.ts` (sans appelant aujourd'hui) | Modified |
 | `src/routes/(public)/consent/[token]/*`                      | Created  |
 | `src/routes/(public)/consent/success/*`                      | Created  |
 | `src/routes/api/consent/send-email/*`                        | Created  |
@@ -448,26 +478,24 @@ Migration `20261014110000_lecture_seule_garde_base` :
 | `src/routes/(protected)/dashboard/student/marketplace/*`     | Modified |
 | `supabase/migrations_archive/20260115144849_*.sql`           | Created  |
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Verification Checklist
 
-- [x] Database migrations created and tested
-- [x] Consent utilities with 73 unit tests
-- [x] Access control middleware integrated
-- [x] Parent consent flow (email, page, API)
-- [x] Teacher dashboard for consent management
-- [x] UI read-only mode with ConsentButton
-- [x] Retroactive migration for existing students
-- [x] TypeScript errors fixed
-- [x] ESLint passes
-- [x] All consent tests pass
+Liste de janvier 2026, cochée alors (non vérifié le 2026-12-08) ; l'état actuel est dans les
+phases ci-dessus.
+
+_Vérifié le 2026-12-08._
 
 ---
 
 ## Next Steps (For Deployment)
 
-1. Run `pnpm db:migrate` to apply new migrations
-2. Teachers need to collect parent emails
-3. Monitor grace period expirations (30 days from migration)
-4. Update RGPD documentation (`docs/systeme/conformite/rgpd.md`)
+Faits (migrations archivées, appliquées avant le baseline). Restent des gestes humains :
+
+1. Teachers need to collect parent emails (non vérifié le 2026-12-08)
+2. Update RGPD documentation (`docs/systeme/conformite/rgpd.md`)
+
+_Vérifié le 2026-12-08._

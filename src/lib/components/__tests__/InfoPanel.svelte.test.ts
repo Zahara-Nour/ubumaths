@@ -36,6 +36,8 @@ describe('InfoPanel', () => {
 		await expect
 			.element(page.getByRole('button', { name: 'Infos et confidentialité' }))
 			.toBeVisible();
+		// Icône « ? » seule : le libellé n'est plus écrit en toutes lettres
+		expect(page.getByText('Infos et confidentialité').query()).toBeNull();
 		expect(page.getByRole('link').query()).toBeNull();
 		expect(page.getByText(/Tous droits/).query()).toBeNull();
 	});

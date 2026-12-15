@@ -26,6 +26,8 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 
 const ROW = {
 	id: WE_ID,
+	line_id: WE_ID,
+	worksheet_version_id: '550e8400-e29b-41d4-a716-446655440014',
 	worksheet_id: WORKSHEET_ID,
 	exercise_id: '550e8400-e29b-41d4-a716-446655440013',
 	section_id: null,
@@ -64,7 +66,14 @@ function client(written: Record<string, unknown> | null, recorded: Recorded) {
 				recorded.updates.push(values);
 				return query;
 			};
-			query.single = async () => {
+			const one = async () => {
+				// La version de la ligne (ADR 0050) : en préparation n'importe pas, la fiche est un brouillon
+				if (table === 'worksheet_versions') {
+					return {
+						data: { id: ROW.worksheet_version_id, number: 1, status: 'ready', total_points: null },
+						error: null
+					};
+				}
 				if (table === 'worksheets') {
 					return {
 						data: { id: WORKSHEET_ID, created_by: TEACHER_ID, school_id: null, status: 'draft' },
@@ -79,6 +88,8 @@ function client(written: Record<string, unknown> | null, recorded: Recorded) {
 							error: { code: 'PGRST116', message: 'JSON object requested, 0 rows returned' }
 						};
 			};
+			query.single = one;
+			query.maybeSingle = one;
 			return query;
 		}
 	};
@@ -90,6 +101,7 @@ async function put(body: unknown, written: Record<string, unknown> | null = null
 	try {
 		const response = await PUT({
 			params: { id: WORKSHEET_ID, exerciseId: WE_ID },
+			url: new URL('http://localhost'),
 			request: new Request('http://localhost', { method: 'PUT', body: JSON.stringify(body) }),
 			locals: { supabase: client(written, recorded) } as unknown as App.Locals
 		} as never);

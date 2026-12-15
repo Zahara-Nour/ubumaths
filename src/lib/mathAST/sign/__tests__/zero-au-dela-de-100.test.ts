@@ -95,12 +95,14 @@ describe('les inéquations dont le seuil dépasse 100', () => {
 });
 
 describe('revue : une valeur minuscule au-delà de 100 n’est pas un signe nul', () => {
-	// Avant la borne lointaine, le signe se lit ; au-delà, il reste inconnu
+	// Au-delà de la borne lointaine, le signe d'un produit se lit facteur par
+	// facteur (règle affine, eˣ > 0, puissance d'un positif) : plus « inconnu »,
+	// la réponse (V164, 2026-12-06). Avant, il restait inconnu (#3552)
 	it.each([
-		['(x-100)*exp(-x)', ['negative', 'zero', 'unknown']],
-		['exp(-x)*(x-500)', ['negative', 'zero', 'unknown']],
-		['(x+150)*exp(x)', ['unknown', 'zero', 'positive']],
-		['(x-120)/(x^2+1)^5', ['negative', 'zero', 'unknown']]
+		['(x-100)*exp(-x)', ['negative', 'zero', 'positive']],
+		['exp(-x)*(x-500)', ['negative', 'zero', 'positive']],
+		['(x+150)*exp(x)', ['negative', 'zero', 'positive']],
+		['(x-120)/(x^2+1)^5', ['negative', 'zero', 'positive']]
 	])('%s', (custom, expected) => {
 		expect(signs(custom)).toEqual(expected);
 	});

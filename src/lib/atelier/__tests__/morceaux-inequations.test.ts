@@ -12,7 +12,7 @@ import { describe, it, expect } from 'vitest';
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 
 // =============================================================================
 // Aides

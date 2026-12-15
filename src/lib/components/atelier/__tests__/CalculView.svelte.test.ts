@@ -131,6 +131,118 @@ describe('le parcours de la vue Calcul', () => {
 		expect(lines.at(-1)?.textContent).not.toMatch(/=\s*6|^6$/);
 	});
 
+	// registre-reference, PR C2 (David, 2026-12-02) : « == » demande, ne définit jamais
+	it('`a == 2` répond vrai et la carte a garde sa valeur', async () => {
+		const { atelier, submit, container } = await open();
+		await submit('a = 2');
+
+		await submit('a == 2');
+
+		expect(atelier.get('a')).toMatchObject({ definition: '2', status: 'ok' });
+		expect(container.querySelector('.refus')).toBeNull();
+		const lines = [...container.querySelectorAll('.historique li')];
+		expect(lines.at(-1)?.textContent).toContain('vrai');
+	});
+
+	// PR C2, Q-C2-1 : `f(a) = 4` avec a et f existants est une question
+	it('`f(a) = 4` répond vrai quand a et f existent, f reste x^2', async () => {
+		const { atelier, submit, container } = await open();
+		await submit('a = 2');
+		await submit('f(x) = x^2');
+
+		await submit('f(a) = 4');
+
+		expect(atelier.get('f')?.definition).toBe('x^2');
+		expect(container.querySelector('.refus')).toBeNull();
+		const lines = [...container.querySelectorAll('.historique li')];
+		expect(lines.at(-1)?.textContent).toContain('vrai');
+	});
+
+	// PR C2, Q-C2-3 : la ligne était recopiée comme si f existait
+	it("refuse `f(x,y) = x+y` d'une phrase, sans rien créer", async () => {
+		const { atelier, submit, container } = await open();
+
+		await submit('f(x,y) = x+y');
+
+		expect(atelier.names).toEqual([]);
+		expect(container.querySelector('.refus')?.textContent).toContain(
+			'Les fonctions de plusieurs variables ne sont pas encore lues ici.'
+		);
+	});
+
+	// registre-reference, PR C3 : le registre remplace les appels d'après le contexte
+	it('`f(2)` d’une fonction à paramètre montre `2a`, et `f(2) = 4` est refusée', async () => {
+		const { submit, container } = await open();
+		await submit('f(x) = a x');
+
+		await submit('f(2)');
+		const lines = [...container.querySelectorAll('.historique li')];
+		const answer = lines.at(-1)?.querySelector('.reponse');
+		expect(answer?.querySelector('.math')).toBeTruthy();
+		expect(answer?.textContent?.replace(/\s/g, '')).toContain('2a');
+
+		await submit('f(2) = 4');
+		expect(container.querySelector('.refus')?.textContent).toContain('Le résultat dépend de a');
+	});
+
+	// PR C3, Q-C3-1 et Q-C3-2 (David, 2026-12-02)
+	it('`f(x+1)` montre la formule, `a + 1` la lettre attendue', async () => {
+		const { submit, container } = await open();
+		await submit('f(x) = x^2');
+		await submit('a = b + 1');
+		const last = () =>
+			[...container.querySelectorAll('.historique li')]
+				.at(-1)
+				?.querySelector('.reponse')
+				?.textContent?.replace(/\s/g, '') ?? '';
+
+		await submit('f(x+1)');
+		expect(last()).toContain('(x+1)2');
+		expect(last()).not.toContain('f');
+
+		await submit('a + 1');
+		expect(last()).toContain('b+2');
+
+		await submit("f'(3)");
+		expect(last()).toContain('6');
+		expect(container.querySelector('.refus')).toBeNull();
+	});
+
+	// registre-reference, PR C4 : le registre remplace les noms dans l'argument d'une commande
+	it('une commande répond dans la lettre de la fonction, et refuse ce qui attend', async () => {
+		const { submit, container } = await open();
+		await submit('g(t) = t^3');
+		await submit('c = b + 1');
+		await submit('p(x) = q(x) + 1');
+		const last = () => [...container.querySelectorAll('.historique li')].at(-1);
+		const answer = () => last()?.querySelector('.reponse')?.textContent?.replace(/\s/g, '') ?? '';
+
+		await submit('.dériver g');
+		expect(last()?.querySelector('.reponse .math')).toBeTruthy();
+		expect(answer()).toContain('g′(t)=3t2');
+
+		// Q-C4-5 : une valeur en attente d'une valeur, avec sa lettre
+		await submit('.simplifier c + 1');
+		expect(answer()).toContain('b+2');
+		expect(last()?.classList.contains('refus')).toBe(false);
+
+		// Q-C4-4 : la formule, sans parenthèses en trop
+		await submit('.latex g');
+		expect(answer()).not.toContain('(');
+
+		// Q-C4-1 : une fonction en attente d'une fonction, refusée d'une phrase
+		await submit('.dériver p');
+		expect(last()?.classList.contains('refus')).toBe(true);
+		expect(last()?.textContent).toContain('En attente de « q »');
+		await submit('p(2)');
+		expect(last()?.classList.contains('refus')).toBe(true);
+
+		// Q-C4-2 : la lettre nommée vaut déjà quelque chose
+		await submit('a = 2');
+		await submit('.dériver a^2 pour a');
+		expect(last()?.textContent).toContain('a vaut déjà 2');
+	});
+
 	// Décision de David (2026-10-08, Q1) : une seule lettre est la variable.
 	// L'ancienne indication « Calcul par rapport à x » n'a plus lieu d'être ;
 	// une note visible avec la réponse reste couverte par « f′ existe déjà ».

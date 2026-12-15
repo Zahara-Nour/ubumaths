@@ -13,7 +13,7 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput } from '#lib/atelier/calcul.ts';
+import { runInput } from '#lib/conduite/line.ts';
 
 /** Les membres de `S = {…, k ∈ ℤ}` tels que l'Atelier les écrit, sans les `\dfrac` ni les espaces. */
 function solutions(equation: string): string {

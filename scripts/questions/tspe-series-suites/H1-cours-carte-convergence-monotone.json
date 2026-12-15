@@ -1,0 +1,45 @@
+{
+	"id": "d1e0ea16-dbf5-41f7-89f4-f9ac80151f0c",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > convergence monotone",
+		"point": "TSPE-384"
+	},
+	"title": "Cours : énoncer le théorème de convergence monotone",
+	"description": "Carte de cours : convergence monotone, suite croissante non majorée",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce le théorème de convergence monotone.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Théorème** (admis) : toute suite croissante et majorée converge ; toute suite décroissante et minorée converge.",
+					"Une suite croissante **non majorée** tend vers $+\\infty$ ; une suite décroissante non minorée tend vers $-\\infty$.",
+					"Si $(u_n)$ est croissante et majorée par $M$, sa limite $\\ell$ vérifie $\\ell\\leqslant M$ (pas forcément $\\ell=M$)."
+				]
+			},
+			"hint": "Deux propriétés réunies : un sens de variation et une borne."
+		},
+		{
+			"statement": "Que peut-on dire d'une suite croissante qui n'est pas majorée ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Théorème** (admis) : toute suite croissante et majorée converge ; toute suite décroissante et minorée converge.",
+					"Une suite croissante **non majorée** tend vers $+\\infty$ ; une suite décroissante non minorée tend vers $-\\infty$.",
+					"Si $(u_n)$ est croissante et majorée par $M$, sa limite $\\ell$ vérifie $\\ell\\leqslant M$ (pas forcément $\\ell=M$)."
+				]
+			},
+			"hint": "Elle monte toujours, et ne reste sous aucun nombre."
+		}
+	],
+	"testSpecs": []
+}

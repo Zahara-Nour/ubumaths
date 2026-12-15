@@ -1,0 +1,173 @@
+{
+	"id": "a7bd6deb-5b31-44eb-8e6a-781b6af13f25",
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > coefficient de corrélation",
+		"point": "TCOMP-322"
+	},
+	"title": "Cours : coefficient de corrélation (choix)",
+	"description": "Choix : −1 ⩽ r ⩽ 1, lecture de r ≈ −0,98, corrélation n'est pas causalité",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Entre quelles valeurs le coefficient de corrélation $r$ est-il toujours compris ?\n\n```choix\n- $-1\\leqslant r\\leqslant 1$\n- $0\\leqslant r\\leqslant 1$\n- $r$ peut prendre toute valeur réelle\n- $-100\\leqslant r\\leqslant 100$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$r$ est toujours entre $-1$ et $1$ ; son signe dit le sens de la liaison."]
+			},
+			"hint": "$r$ dit si les points sont proches d'une droite, et dans quel sens elle va."
+		},
+		{
+			"statement": "Pour une série, la calculatrice donne $r\\approx-0{,}98$. Que peut-on dire ?\n\n```choix\n- Les points sont presque alignés, et $y$ diminue quand $x$ augmente\n- Il n'y a aucune liaison entre $x$ et $y$\n- La liaison entre $x$ et $y$ est faible\n- Les points sont presque alignés, et $y$ augmente avec $x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$|r|\\approx0{,}98$ est proche de $1$ : liaison affine forte ; $r<0$ : $y$ diminue quand $x$ augmente."
+				]
+			},
+			"hint": "$r$ dit si les points sont proches d'une droite, et dans quel sens elle va."
+		},
+		{
+			"statement": "Entre deux variables $x$ et $y$, on trouve $r\\approx0{,}95$. Peut-on en conclure que $x$ est la cause des variations de $y$ ?\n\n```choix\n- Non : un troisième facteur peut agir à la fois sur $x$ et sur $y$\n- Oui, car $r$ est proche de $1$\n- Oui, dès que $r>0{,}9$\n- Oui, dès que $r>0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["Corrélation n'est pas causalité : $r$ mesure un alignement, pas une cause."]
+			},
+			"hint": "Les ventes de glaces et les coups de soleil sont très corrélés : l'un cause-t-il l'autre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "[−1 ; 1]",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : [0 ; 1]",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ℝ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : [−100 ; 100]",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "forte, décroissante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : faible",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : forte, croissante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "non",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : oui r proche de 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : oui r > 0,9",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : oui r > 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

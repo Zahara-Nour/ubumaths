@@ -125,4 +125,35 @@ describe('SpecialPoints', () => {
 		expect(container.querySelectorAll('path.root-marker')).toHaveLength(0);
 		grapheurStore.setInteracting(false);
 	});
+
+	// V178 (2026-12-02, tranché par David) : sur une courbe dense, les marques
+	// couvraient la courbe. Au-delà de 12 zéros et extremums sur une courbe,
+	// aucune marque au repos ; l'aimant du survol et le clic les trouvent.
+	it('ne marque pas au repos une courbe de plus de 12 points', async () => {
+		// sin x sur [−10 ; 10] : 7 zéros et 6 extremums
+		grapheurStore.addFunction('\\sin(x)');
+		grapheurStore.addFunction('x^2-2');
+		const { container } = await renderPoints();
+
+		// Seuls restent les 2 zéros et le sommet de x² − 2
+		expect(container.querySelectorAll('path.root-marker')).toHaveLength(2);
+		expect(container.querySelectorAll('path.extremum-marker')).toHaveLength(1);
+	});
+
+	it('marque encore une courbe de 12 points', async () => {
+		// sin x sur [−9 ; 9,5] : 6 zéros (0, ±π, ±2π, 3π) et 6 extremums (±π/2, ±3π/2, ±5π/2)
+		grapheurStore.addFunction('\\sin(x)');
+		grapheurStore.setViewport({ xMin: -9, xMax: 9.5, yMin: -10, yMax: 10 });
+		const { container } = await render(SpecialPoints, {
+			context: grapheurContext(grapheurStore),
+			props: {
+				transformer: createTransformer({ xMin: -9, xMax: 9.5, yMin: -10, yMax: 10 }, 800, 800)
+			}
+		});
+
+		const count =
+			container.querySelectorAll('path.root-marker').length +
+			container.querySelectorAll('path.extremum-marker').length;
+		expect(count).toBe(12);
+	});
 });

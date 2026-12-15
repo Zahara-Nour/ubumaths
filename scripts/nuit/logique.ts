@@ -7,6 +7,9 @@
  * Tests : scripts/__tests__/nuit.test.ts. Doc : docs/pratiques/tache-de-nuit.md.
  */
 
+import { formatReport, type ReverifyLine } from '../docs-a-reverifier-ligne.ts';
+import { commandeDeSessionClaude } from '../lots/commandes.ts';
+
 // ============================================================================
 // Types
 // ============================================================================
@@ -15,7 +18,7 @@
 export type TestStatus = 'green' | 'red' | 'flaky' | 'skipped';
 
 /** Une panne qui peut durer : une étape qui ne tourne pas, ou le registre barré pas poussé. */
-export type OutageKey = 'proofs' | 'verifs' | 'guards' | 'push';
+export type OutageKey = 'proofs' | 'verifs' | 'guards' | 'push' | 'failles';
 
 /** Une étape a tourné (`data`) ou non (`failure` : pourquoi). */
 export type Step<T> = { ok: true; data: T } | { ok: false; failure: string };
@@ -40,6 +43,8 @@ export interface VerifsData {
 	tests: Record<string, TestStatus>;
 	/** Le second essai des rouges n'a pas pu tourner : pourquoi. */
 	replay?: string;
+	/** WebKit pas joué ou arrêté en route (WindowServer) : pourquoi. */
+	webkit?: string;
 }
 
 export interface Guard {
@@ -47,6 +52,50 @@ export interface Guard {
 	ok: boolean;
 	/** Dernières lignes de la garde quand elle est rouge. */
 	detail: string;
+}
+
+/**
+ * Docs dont le code a changé après leur date `verifie:` (`pnpm docs:a-reverifier`) :
+ * un signal pour décider d'un lot de revérification, jamais un rouge (2026-12-13).
+ */
+export interface ReverifyData {
+	total: number;
+	/** Les premières, la plus touchée d'abord. */
+	docs: ReverifyLine[];
+}
+
+/** Une PR des failles ouverte (`chore/failles-*`) et l'état de sa CI. */
+export type PrState = 'green' | 'red' | 'pending';
+
+export interface FaillesPr {
+	number: number;
+	url: string;
+	state: PrState;
+}
+
+export interface FaillesData {
+	/** Alertes Dependabot ouvertes du dépôt. */
+	open: number;
+	/** Dont graves (`high`, `critical`). */
+	severe: number;
+	/** La PR des failles déjà ouverte, ou `null`. */
+	pr: FaillesPr | null;
+	/** PR ouverte cette nuit ; `review` : les montées majeures qui la privent de l'auto-merge. */
+	opened?: { number: number; url: string; review: string[] };
+	/** Essai : ce que `pnpm audit --fix` changerait (rien n'est commité). */
+	preview?: string[];
+}
+
+/** Une faille lue dans `pnpm audit --json`. */
+export interface Advisory {
+	module: string;
+	severity: string;
+	/** Versions corrigées (`>=11.0.7`). */
+	patched: string;
+	ghsa: string;
+	title: string;
+	/** Versions installées touchées. */
+	installed: string[];
 }
 
 export interface Night {
@@ -57,6 +106,10 @@ export interface Night {
 	proofs: Step<ProofsData>;
 	verifs: Step<VerifsData>;
 	guards: Step<Guard[]>;
+	/** 4e étape (absente des bilans d'avant le 2026-12-05). */
+	failles?: Step<FaillesData>;
+	/** 5e étape (absente des bilans d'avant le 2026-12-13). */
+	reverifier?: Step<ReverifyData>;
 	/** Rouges nouveaux dont la notification n'est pas partie : repris la nuit suivante. */
 	pending?: string[];
 	/** Pannes notifiées cette nuit (la première fois, ou en rappel). */
@@ -65,7 +118,16 @@ export interface Night {
 	died?: string;
 	/** Nuit morte dont la notification n'est pas partie : reprise la nuit suivante. */
 	diedPending?: string;
+	/** Tri du matin : la ligne du bilan (absente sans rouge nouveau, et avant le 2026-12-06). */
+	triage?: string;
 }
+
+/**
+ * Tri du matin (David, 2026-12-06) : une session Claude ouverte en fin de nuit pour trier
+ * les rouges nouveaux, ou la raison de ne pas l'ouvrir.
+ */
+export type TriageDecision =
+	{ open: true; subject: string; branch: string } | { open: false; reason: string };
 
 /** Ce que dit le fichier verrou d'une nuit lancée. */
 export interface LockContent {
@@ -87,31 +149,43 @@ export type Args = { command: 'show' } | { command: 'run'; trial: boolean };
 // Constantes
 // ============================================================================
 
+const TRIAGE_PREFIX = 'trier-nuit-';
+/** Les rouges que le tri du matin rejoue : tests à l'écran et preuves d'écarts. */
+const TRIABLE = /^(test rouge|preuve cassée) : /;
+
 const WORST_FIRST: TestStatus[] = ['red', 'flaky', 'skipped', 'green'];
 const DAY_MS = 86_400_000;
 /** Une panne qui dure renotifie tous les 7 jours (David, 2026-11-25). */
 const REMINDER_DAYS = 7;
 /** Une nuit dure moins que cela : un verrou plus vieux est celui d'une nuit morte. */
 const LOCK_MAX_MS = 8 * 3_600_000;
-const OUTAGE_KEYS: OutageKey[] = ['proofs', 'verifs', 'guards', 'push'];
+const OUTAGE_KEYS: OutageKey[] = ['proofs', 'verifs', 'guards', 'push', 'failles'];
 const TEST_STATUSES: TestStatus[] = ['green', 'red', 'flaky', 'skipped'];
 /** Préfixe d'un fichier de test qui ne se charge pas (rouge sans test à rejouer). */
 export const LOAD_ERROR = 'erreur de chargement ›';
 /**
- * Moteurs que la nuit ne joue pas. WebKit (iPhone, Safari) faisait planter WindowServer
- * sous macOS 27.2.1 (nuits du 2026-11-29 et du 2026-11-30, session graphique fermée,
- * nuit tuée) ; la nuit du 2026-12-01, sans lui, a fini. David, 2026-12-01 : nuit sans
- * WebKit, à remettre quand Playwright 1.66 aura un WebKit pour macOS 27.
+ * WebKit et WindowServer (Playwright #43066, défaut de macOS). Écran en veille — le Mac
+ * mini n'a qu'une télé, toujours endormie —, WindowServer garde chaque image capturée de
+ * WebKit jusqu'au réveil de l'écran, puis abandonne et ferme la session graphique (nuits du
+ * 2026-11-29 et du 2026-11-30). Les traces de WebKit n'ont plus de captures (`traceFor`) ;
+ * par prudence, WebKit joue À PART et EN DERNIER : pas joué si WindowServer garde déjà
+ * plus de `SURFACES_BEFORE_WEBKIT` images qu'au début de la nuit, arrêté s'il en garde
+ * plus de `SURFACES_DURING_WEBKIT` pendant (David, 2026-12-05).
  */
-export const NIGHT_SKIPPED_ENGINES: readonly string[] = ['webkit'];
+export const SURFACES_BEFORE_WEBKIT = 5_000;
+export const SURFACES_DURING_WEBKIT = 20_000;
+const WEBKIT = 'webkit';
 
 const STEP_NAMES = {
 	proofs: 'preuves des écarts pas jouées',
 	verifs: 'vérifications à l’écran pas jouées',
-	guards: 'gardes de doc pas jouées'
+	guards: 'gardes de doc pas jouées',
+	failles: 'failles pas relevées',
+	reverifier: 'pas relevées'
 } as const;
 
-type StepKey = keyof typeof STEP_NAMES;
+/** Les trois étapes toujours présentes (`failles` est facultative dans le bilan). */
+type StepKey = 'proofs' | 'verifs' | 'guards';
 
 // ============================================================================
 // Fonctions : lecture
@@ -231,7 +305,29 @@ function isVerifsData(data: unknown): boolean {
 		isRecord(data) &&
 		isRecord(data.tests) &&
 		Object.values(data.tests).every((s) => TEST_STATUSES.includes(s as TestStatus)) &&
-		(data.replay === undefined || typeof data.replay === 'string')
+		(data.replay === undefined || typeof data.replay === 'string') &&
+		(data.webkit === undefined || typeof data.webkit === 'string')
+	);
+}
+
+function isFaillesData(data: unknown): boolean {
+	if (!isRecord(data)) return false;
+	const pr = data.pr;
+	const opened = data.opened;
+	return (
+		typeof data.open === 'number' &&
+		typeof data.severe === 'number' &&
+		(pr === null ||
+			(isRecord(pr) &&
+				typeof pr.number === 'number' &&
+				typeof pr.url === 'string' &&
+				(pr.state === 'green' || pr.state === 'red' || pr.state === 'pending'))) &&
+		(opened === undefined ||
+			(isRecord(opened) &&
+				typeof opened.number === 'number' &&
+				typeof opened.url === 'string' &&
+				isStringArray(opened.review))) &&
+		(data.preview === undefined || isStringArray(data.preview))
 	);
 }
 
@@ -248,6 +344,31 @@ function isGuards(data: unknown): boolean {
 	);
 }
 
+function isReverifyData(data: unknown): boolean {
+	return (
+		isRecord(data) &&
+		typeof data.total === 'number' &&
+		Array.isArray(data.docs) &&
+		data.docs.every(
+			(d) =>
+				isRecord(d) &&
+				typeof d.doc === 'string' &&
+				typeof d.verifie === 'string' &&
+				typeof d.count === 'number'
+		)
+	);
+}
+
+/** La sortie de `pnpm docs:a-reverifier --json`, ou `null` si elle est illisible. */
+export function parseReverify(output: string): ReverifyData | null {
+	try {
+		const data: unknown = JSON.parse(output.trim().split('\n').at(-1) ?? '');
+		return isReverifyData(data) ? (data as ReverifyData) : null;
+	} catch {
+		return null;
+	}
+}
+
 /** Une nuit relue du disque : un fichier abîmé ne sert pas de veille. */
 export function isNight(value: unknown): value is Night {
 	return (
@@ -257,9 +378,12 @@ export function isNight(value: unknown): value is Night {
 		isStep(value.proofs, isProofsData) &&
 		isStep(value.verifs, isVerifsData) &&
 		isStep(value.guards, isGuards) &&
+		(value.failles === undefined || isStep(value.failles, isFaillesData)) &&
+		(value.reverifier === undefined || isStep(value.reverifier, isReverifyData)) &&
 		(value.pending === undefined || isStringArray(value.pending)) &&
 		(value.died === undefined || typeof value.died === 'string') &&
 		(value.diedPending === undefined || typeof value.diedPending === 'string') &&
+		(value.triage === undefined || typeof value.triage === 'string') &&
 		(value.outages === undefined ||
 			(isStringArray(value.outages) &&
 				value.outages.every((k) => OUTAGE_KEYS.includes(k as OutageKey))))
@@ -329,6 +453,7 @@ export function newReds(previous: Night[], current: Night): string[] {
  * coupe pas une panne qui dure, elle est sautée.
  */
 function outageIn(night: Night, key: OutageKey): boolean | null {
+	if (key === 'failles') return night.failles === undefined ? null : !night.failles.ok;
 	if (key !== 'push') return !night[key].ok;
 	if (!night.proofs.ok || night.proofs.data.struck.length === 0) return null;
 	return night.proofs.data.pushFailure !== null;
@@ -339,8 +464,8 @@ function outageLine(current: Night, key: OutageKey): string {
 		const { pushFailure, struck } = current.proofs.data;
 		return `lignes barrées mais pas poussées sur main (${pushFailure}) : ${struck.join(', ')}`;
 	}
-	const step = current[key as StepKey];
-	return `${STEP_NAMES[key as StepKey]} : ${step.ok ? '' : step.failure}`;
+	const step = key === 'failles' ? current.failles : current[key as StepKey];
+	return `${STEP_NAMES[key as StepKey | 'failles']} : ${step === undefined || step.ok ? '' : step.failure}`;
 }
 
 function daysBetween(from: string, to: string): number {
@@ -490,6 +615,59 @@ export function newGaps(previous: Night[], current: Night): string[] {
 }
 
 // ============================================================================
+// Fonctions : tri du matin
+// ============================================================================
+
+/**
+ * Ouvrir ou non la session du tri du matin. `null` : aucun test rouge ni preuve cassée nouveaux. Jamais deux tris
+ * à la fois : celui d'une nuit d'avant encore ouvert (fenêtre tmux) l'empêche.
+ */
+export function triageDecision(
+	reds: string[],
+	windows: string[],
+	date: string
+): TriageDecision | null {
+	// Une panne d'étape ou une garde de doc ne se trie pas en rejouant : la session n'y peut rien
+	const triable = reds.filter((red) => TRIABLE.test(red));
+	if (triable.length === 0) return null;
+	// Aucun seuil (David, 2026-12-10) : un test cassé par un changement voulu rougit sur les cinq
+	// navigateurs, 27 et 113 rouges les nuits du 9 et du 10 n'étaient pas une panne. Le tri rejoue et le dit.
+	const running = windows.find((name) => name.startsWith(TRIAGE_PREFIX));
+	if (running !== undefined) return { open: false, reason: `${running} encore ouvert` };
+	return { open: true, subject: `${TRIAGE_PREFIX}${date}`, branch: `test/verifs-nuit-${date}` };
+}
+
+/** La commande de la fenêtre tmux du tri : `chemins` complète le PATH de launchd (sans `.zshrc`). */
+export function triageCommand(
+	date: string,
+	principal: string,
+	worktree: string,
+	chemins: string[]
+): string {
+	return commandeDeSessionClaude({
+		worktree,
+		principal,
+		argument: `/trier-nuit ${date}`,
+		nom: `${TRIAGE_PREFIX}${date}`,
+		chemins
+	});
+}
+
+/** La ligne du bilan : la décision, ou la panne à l'ouverture (texte). */
+export function triageLine(outcome: TriageDecision | string): string {
+	if (typeof outcome === 'string') return `⚠️ Tri du matin : pas ouvert, ${outcome}`;
+	return outcome.open
+		? `Tri du matin : session ${outcome.subject} ouverte (tmux, Remote Control)`
+		: `Tri du matin : pas ouvert (${outcome.reason})`;
+}
+
+/** Les mots ajoutés à la notification : sans détail ni barre oblique (`pnpm prevenir`). */
+export function triageNote(outcome: TriageDecision | string): string {
+	if (typeof outcome === 'string') return 'tri du matin en panne';
+	return outcome.open ? 'tri du matin ouvert' : 'pas de tri du matin';
+}
+
+// ============================================================================
 // Fonctions : bilan
 // ============================================================================
 
@@ -526,7 +704,7 @@ function proofsBlock(current: Night, previous: Night[]): string {
 function verifsBlock(current: Night): string {
 	const title = 'Vérifications à l’écran';
 	if (!current.verifs.ok) return `${title} : ${STEP_NAMES.verifs} : ${current.verifs.failure}`;
-	const { tests, replay } = current.verifs.data;
+	const { tests, replay, webkit } = current.verifs.data;
 	const statuses = Object.values(tests);
 	const count = (status: TestStatus): number => statuses.filter((s) => s === status).length;
 	const flaky = count('flaky') > 0 ? `, ${plural(count('flaky'), 'instable')}` : '';
@@ -534,6 +712,7 @@ function verifsBlock(current: Night): string {
 		`${title} : ${plural(count('green'), 'vert')}, ${plural(count('red'), 'rouge')}${flaky}, ${plural(count('skipped'), 'sauté')}`
 	];
 	if (replay !== undefined) lines.push(`  ⚠️ second essai pas joué : ${replay}`);
+	if (webkit !== undefined) lines.push(`  ⚠️ WebKit : ${webkit}`);
 	for (const name of redTests(current.verifs.data)) lines.push(`  rouge : ${name}`);
 	for (const [name, status] of Object.entries(tests)) {
 		if (status === 'flaky') lines.push(`  instable (vert au second essai) : ${name}`);
@@ -551,6 +730,50 @@ function guardsBlock(current: Night): string {
 		if (guard.detail !== '') lines.push(indent(guard.detail, '      '));
 	}
 	return lines.join('\n');
+}
+
+/** La ligne « Failles » du bilan (sans le bloc d'essai). */
+export function faillesLine(data: FaillesData): string {
+	const { open, severe, pr, opened } = data;
+	const counts = `${plural(open, 'ouverte')} (${plural(severe, 'grave')})`;
+	let state = 'aucune';
+	if (opened !== undefined) {
+		const how =
+			opened.review.length === 0 ? 'auto-merge' : `à relire : ${opened.review.join(', ')}`;
+		state = `#${opened.number} ouverte cette nuit (${how})`;
+	} else if (pr !== null) {
+		const names: Record<PrState, string> = { green: 'verte', red: 'rouge', pending: 'en cours' };
+		state = `#${pr.number} ${names[pr.state]}`;
+	}
+	return `Failles : ${counts} · PR des failles : ${state}`;
+}
+
+function faillesBlock(current: Night): string | null {
+	const step = current.failles;
+	if (step === undefined) return null;
+	if (!step.ok) return `Failles : ${STEP_NAMES.failles} : ${step.failure}`;
+	const lines = [faillesLine(step.data)];
+	if (step.data.preview !== undefined) {
+		const preview = step.data.preview;
+		lines.push(
+			preview.length === 0
+				? '  audit --fix ne changerait rien'
+				: `  audit --fix changerait : ${preview.join(' · ')}`
+		);
+	}
+	return lines.join('\n');
+}
+
+function reverifierBlock(current: Night): string | null {
+	const step = current.reverifier;
+	if (step === undefined) return null;
+	if (!step.ok) return `Docs à revérifier : ${STEP_NAMES.reverifier} : ${step.failure}`;
+	const { total, docs } = step.data;
+	if (total === 0) return 'Docs à revérifier : aucune';
+	return [
+		`Docs à revérifier : ${total} (code modifié après leur date verifie:)`,
+		...formatReport(docs, total).map((line) => `  ${line}`)
+	].join('\n');
 }
 
 /** La phrase du bilan et de `pnpm nuit` pour une nuit tuée en route. */
@@ -574,8 +797,13 @@ export function formatSummary(current: Night, previous: Night[]): string {
 		head,
 		proofsBlock(current, previous),
 		verifsBlock(current),
-		guardsBlock(current)
-	].join('\n\n');
+		guardsBlock(current),
+		faillesBlock(current),
+		reverifierBlock(current),
+		current.triage ?? null
+	]
+		.filter((block): block is string => block !== null)
+		.join('\n\n');
 }
 
 /**
@@ -608,16 +836,42 @@ export function parseArgs(args: string[]): Args | null {
 }
 
 /**
- * Arguments de Playwright de la nuit : `NUIT_VERIFS` tel quel s'il nomme ses projets
- * (`--project`), sinon les projets dont le moteur n'est pas sauté, devant lui.
+ * Arguments de Playwright d'une partie de la nuit : `main`, les projets dont le moteur
+ * n'est pas WebKit ; `webkit`, les siens, joués après. `NUIT_VERIFS` passe devant les
+ * deux ; s'il nomme ses projets (`--project`), il est joué tel quel dans `main` et
+ * `webkit` n'a rien à jouer (`null`).
  */
 export function nightVerifsArgs(
 	filter: readonly string[],
-	projects: readonly { name: string; engine: string }[]
-): string[] {
-	if (filter.some((arg) => arg === '--project' || arg.startsWith('--project='))) return [...filter];
-	const played = projects.filter((project) => !NIGHT_SKIPPED_ENGINES.includes(project.engine));
+	projects: readonly { name: string; engine: string }[],
+	part: 'main' | 'webkit'
+): string[] | null {
+	if (filter.some((arg) => arg === '--project' || arg.startsWith('--project='))) {
+		return part === 'main' ? [...filter] : null;
+	}
+	const played = projects.filter((project) => (project.engine === WEBKIT) === (part === WEBKIT));
+	if (played.length === 0) return null;
 	return [...played.map((project) => `--project=${project.name}`), ...filter];
+}
+
+/** Le nombre d'images que garde WindowServer, lu dans la sortie de `ioclasscount IOSurface`. */
+export function surfaceCount(output: string): number | null {
+	const found = /IOSurface = (\d+)/.exec(output);
+	return found === null ? null : Number(found[1]);
+}
+
+/** Pourquoi WebKit ne joue pas cette nuit, ou `null` : il joue. */
+export function webkitHold(start: number | null, now: number | null): string | null {
+	if (start === null || now === null) return 'compteur des images de WindowServer illisible';
+	const kept = now - start;
+	if (kept <= SURFACES_BEFORE_WEBKIT) return null;
+	return `WindowServer garde déjà ${kept} images de plus qu’au début de la nuit (au plus ${SURFACES_BEFORE_WEBKIT})`;
+}
+
+/** Pourquoi arrêter WebKit en route, ou `null` ; un compteur illisible ne l'arrête pas. */
+export function webkitRunaway(start: number, now: number | null): string | null {
+	if (now === null || now - start <= SURFACES_DURING_WEBKIT) return null;
+	return `arrêté : WindowServer a gardé ${now - start} images pendant WebKit (au plus ${SURFACES_DURING_WEBKIT})`;
 }
 
 /**
@@ -656,4 +910,466 @@ export async function withPatience(
  */
 export function gitLockLeft(failure: string): boolean {
 	return /\.lock'?: File exists/.test(failure);
+}
+
+// ============================================================================
+// Fonctions : failles (PR du lundi)
+// ============================================================================
+
+/** Le jour de la nuit (AAAA-MM-JJ) est un lundi. */
+export function isMonday(date: string): boolean {
+	return new Date(`${date}T12:00:00Z`).getUTCDay() === 1;
+}
+
+/** Alertes ouvertes et graves, d'après `gh api … --jq '.[].security_advisory.severity'` (une gravité par ligne). */
+export function countAlerts(output: string): { open: number; severe: number } {
+	const severities = output
+		.split('\n')
+		.map((line) => line.trim())
+		.filter((line) => line !== '');
+	return {
+		open: severities.length,
+		severe: severities.filter((s) => s === 'high' || s === 'critical').length
+	};
+}
+
+/** L'état de la CI d'une PR, d'après `statusCheckRollup` de `gh pr list --json` (vide : en cours). */
+export function prState(rollup: unknown): PrState {
+	const items = Array.isArray(rollup) ? rollup : [];
+	let pending = items.length === 0;
+	for (const item of items) {
+		if (!isRecord(item)) continue;
+		if (typeof item.status === 'string') {
+			if (item.status !== 'COMPLETED') {
+				pending = true;
+			} else if (!['SUCCESS', 'NEUTRAL', 'SKIPPED'].includes(String(item.conclusion))) {
+				return 'red';
+			}
+		} else if (item.state === 'FAILURE' || item.state === 'ERROR') {
+			return 'red';
+		} else if (item.state !== 'SUCCESS') {
+			pending = true;
+		}
+	}
+	return pending ? 'pending' : 'green';
+}
+
+/** La PR des failles ouverte parmi `gh pr list --json number,url,headRefName,statusCheckRollup`, ou `null`. */
+export function parseFaillesPr(list: unknown): FaillesPr | null {
+	if (!Array.isArray(list)) throw new Error('liste des PR illisible');
+	for (const pr of list) {
+		if (
+			isRecord(pr) &&
+			typeof pr.number === 'number' &&
+			typeof pr.url === 'string' &&
+			typeof pr.headRefName === 'string' &&
+			pr.headRefName.startsWith('chore/failles-')
+		) {
+			return { number: pr.number, url: pr.url, state: prState(pr.statusCheckRollup) };
+		}
+	}
+	return null;
+}
+
+/** Les failles de `pnpm audit --json` ; `null` si la forme est inattendue. */
+export function parseAudit(value: unknown): Advisory[] | null {
+	if (!isRecord(value) || !isRecord(value.advisories)) return null;
+	const advisories: Advisory[] = [];
+	for (const entry of Object.values(value.advisories)) {
+		if (
+			!isRecord(entry) ||
+			typeof entry.module_name !== 'string' ||
+			typeof entry.severity !== 'string' ||
+			typeof entry.github_advisory_id !== 'string'
+		) {
+			return null;
+		}
+		const findings = Array.isArray(entry.findings) ? entry.findings : [];
+		advisories.push({
+			module: entry.module_name,
+			severity: entry.severity,
+			patched: typeof entry.patched_versions === 'string' ? entry.patched_versions : '',
+			ghsa: entry.github_advisory_id,
+			title: typeof entry.title === 'string' ? entry.title : '',
+			installed: findings.flatMap((f) =>
+				isRecord(f) && typeof f.version === 'string' ? [f.version] : []
+			)
+		});
+	}
+	return advisories;
+}
+
+/** Les versions installées touchées, par paquet (pour juger une clé neuve de `overrides`). */
+export function installedVersions(advisories: Advisory[]): Record<string, string[]> {
+	const installed: Record<string, string[]> = {};
+	for (const advisory of advisories) {
+		const known = installed[advisory.module] ?? [];
+		installed[advisory.module] = [...new Set([...known, ...advisory.installed])];
+	}
+	return installed;
+}
+
+/** Les planchers de la section `overrides:` de pnpm-workspace.yaml (clé → valeur, sans guillemets). */
+export function parseOverrides(yaml: string): Record<string, string> {
+	const overrides: Record<string, string> = {};
+	let inside = false;
+	for (const line of yaml.split('\n')) {
+		if (/^overrides:\s*$/.test(line)) {
+			inside = true;
+			continue;
+		}
+		if (!inside) continue;
+		// Une ligne sans retrait (ni commentaire ni vide) ferme la section.
+		if (/^\S/.test(line) && !line.startsWith('#')) break;
+		const found = /^\s+(['"]?)([^'":\s#][^'":]*?)\1:\s*(['"]?)(.+?)\3\s*$/.exec(line);
+		if (found !== null) overrides[found[2]] = found[4];
+	}
+	return overrides;
+}
+
+/** Le premier nombre d'une version ou d'un plancher (`>=7.5.21` → 7, `^3.4.12` → 3). */
+function majorOf(spec: string): number | null {
+	const found = /\d+/.exec(spec);
+	return found === null ? null : Number(found[0]);
+}
+
+/** Le paquet d'une clé d'override (`@scope/nom@2` → `@scope/nom`, `cookie@<0.7.0` → `cookie`). */
+function overridePackage(key: string): string {
+	return /^@?[^@]+/.exec(key)?.[0] ?? key;
+}
+
+/**
+ * Les planchers posés ou changés qui font passer à une majeure plus haute : ceux-là se relisent,
+ * l'auto-merge est refusé. Une clé neuve se compare à la plus basse version installée (`installed`,
+ * lue dans l'audit d'avant) ; version inconnue : `?`, donc à relire.
+ */
+export function majorBumps(
+	before: Record<string, string>,
+	after: Record<string, string>,
+	installed: Record<string, string[]>
+): string[] {
+	const bumps: string[] = [];
+	for (const [key, value] of Object.entries(after)) {
+		if (before[key] === value) continue;
+		const next = majorOf(value);
+		const name = overridePackage(key);
+		let previous: number | null;
+		if (before[key] !== undefined) {
+			previous = majorOf(before[key]);
+		} else {
+			const majors = (installed[name] ?? []).flatMap((v) => majorOf(v) ?? []);
+			previous = majors.length === 0 ? null : Math.min(...majors);
+		}
+		// Ni numéro ni version (`workspace:*`, `latest`) : on ne sait pas où ça mène, à relire.
+		if (next === null) {
+			bumps.push(`${name} ${previous ?? '?'} → ?`);
+			continue;
+		}
+		if (previous === null || next > previous) bumps.push(`${name} ${previous ?? '?'} → ${next}`);
+	}
+	return bumps;
+}
+
+/** Ce que les planchers ont changé, une ligne par clé (`tar : >=7.5.21 → >=8.0.2`), retraits compris. */
+export function overrideChanges(
+	before: Record<string, string>,
+	after: Record<string, string>
+): string[] {
+	const changed = Object.entries(after)
+		.filter(([key, value]) => before[key] !== value)
+		.map(([key, value]) => `${key} : ${before[key] ?? '(aucun)'} → ${value}`);
+	const removed = Object.entries(before)
+		.filter(([key]) => after[key] === undefined)
+		.map(([key, value]) => `${key} : ${value} → (retiré)`);
+	return [...changed, ...removed];
+}
+
+// ----------------------------------------------------------------------------
+// Planchers fusionnés : `pnpm audit --fix` en écrit un par avis (7 pour tar le
+// 2026-12-07). Un plancher est retiré quand un autre du même paquet couvre les
+// versions qu'il relève et mène au moins aussi haut. La nuit vérifie ensuite que
+// pnpm-lock.yaml résout les mêmes versions (index.ts), sinon elle garde tout.
+// ----------------------------------------------------------------------------
+
+type Version = [number, number, number];
+
+/** Un intervalle de versions ; borne `null` : pas de borne. */
+interface Interval {
+	lo: Version | null;
+	loIncl: boolean;
+	hi: Version | null;
+	hiIncl: boolean;
+}
+
+const ALL_VERSIONS: Interval = { lo: null, loIncl: true, hi: null, hiIncl: true };
+
+function parseVersion(text: string): Version | null {
+	const found = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(text);
+	return found === null ? null : [Number(found[1]), Number(found[2]), Number(found[3])];
+}
+
+function compareVersions(a: Version, b: Version): number {
+	return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+}
+
+/** Intersection de deux intervalles (vide possible : voir `isEmpty`). */
+function intersect(a: Interval, b: Interval): Interval {
+	const result = { ...a };
+	if (b.lo !== null) {
+		const c = result.lo === null ? -1 : compareVersions(result.lo, b.lo);
+		if (c < 0 || (c === 0 && !b.loIncl)) Object.assign(result, { lo: b.lo, loIncl: b.loIncl });
+	}
+	if (b.hi !== null) {
+		const c = result.hi === null ? 1 : compareVersions(result.hi, b.hi);
+		if (c > 0 || (c === 0 && !b.hiIncl)) Object.assign(result, { hi: b.hi, hiIncl: b.hiIncl });
+	}
+	return result;
+}
+
+function isEmpty(r: Interval): boolean {
+	if (r.lo === null || r.hi === null) return false;
+	const c = compareVersions(r.lo, r.hi);
+	return c > 0 || (c === 0 && !(r.loIncl && r.hiIncl));
+}
+
+/** `a` ⊆ `b`. */
+function isSubset(a: Interval, b: Interval): boolean {
+	if (isEmpty(a)) return true;
+	if (b.lo !== null) {
+		if (a.lo === null) return false;
+		const c = compareVersions(a.lo, b.lo);
+		if (c < 0 || (c === 0 && a.loIncl && !b.loIncl)) return false;
+	}
+	if (b.hi !== null) {
+		if (a.hi === null) return false;
+		const c = compareVersions(a.hi, b.hi);
+		if (c > 0 || (c === 0 && a.hiIncl && !b.hiIncl)) return false;
+	}
+	return true;
+}
+
+/**
+ * Le sélecteur d'une clé (`tar` : toutes ; `glob@13` : 13.x ; `tar@>=7.0.0 <8.0.0`) ;
+ * `null` s'il n'est pas lisible ici (`||`, `1.2`, `x`…) : la clé n'est alors jamais touchée.
+ */
+function selectorOf(key: string): Interval | null {
+	const spec = key.slice(overridePackage(key).length);
+	if (spec === '') return ALL_VERSIONS;
+	const range = spec.slice(1).trim();
+	if (/^\d+$/.test(range)) {
+		const major = Number(range);
+		return { lo: [major, 0, 0], loIncl: true, hi: [major + 1, 0, 0], hiIncl: false };
+	}
+	let result = ALL_VERSIONS;
+	for (const token of range.split(/\s+/)) {
+		const found = /^(<=|>=|<|>|=)?(.+)$/.exec(token);
+		const version = found === null ? null : parseVersion(found[2]);
+		if (found === null || version === null) return null;
+		const op = found[1] ?? '=';
+		const bound: Interval =
+			op === '<' || op === '<='
+				? { lo: null, loIncl: true, hi: version, hiIncl: op === '<=' }
+				: op === '>' || op === '>='
+					? { lo: version, loIncl: op === '>=', hi: null, hiIncl: true }
+					: { lo: version, loIncl: true, hi: version, hiIncl: true };
+		result = intersect(result, bound);
+	}
+	return result;
+}
+
+/** Le plancher d'une valeur `^x.y.z` ou `>=x.y.z` ; `null` pour une version figée ou autre. */
+function floorOf(value: string): Version | null {
+	const found = /^(\^|>=)\s*(\S+)$/.exec(value.trim());
+	return found === null ? null : parseVersion(found[2]);
+}
+
+/**
+ * Les planchers devenus inutiles après `audit --fix`, parmi les paquets qu'il a touchés (anciens
+ * planchers compris, décision du 2026-12-08) : A est retiré quand un autre plancher B gardé du
+ * même paquet mène au moins aussi haut et que les versions qu'A relève (son sélecteur, sous son
+ * plancher) sont toutes dans le sélecteur de B. Approximation : pnpm compare un sélecteur à
+ * l'intervalle DEMANDÉ par le dépendant (`^7.0.0`), pas à une version ; c'est la garde du
+ * lockfile (`lockRegressions`, index.ts) qui décide si la fusion est gardée.
+ */
+export function coveredOverrides(
+	before: Record<string, string>,
+	after: Record<string, string>
+): string[] {
+	const touched = new Set(
+		Object.entries(after)
+			.filter(([key, value]) => before[key] !== value)
+			.map(([key]) => overridePackage(key))
+	);
+	const candidates = Object.entries(after).flatMap(([key, value]) => {
+		const selector = selectorOf(key);
+		const floor = floorOf(value);
+		const name = overridePackage(key);
+		if (!touched.has(name) || selector === null || floor === null) return [];
+		const below: Interval = { lo: null, loIncl: true, hi: floor, hiIncl: false };
+		return [{ key, name, selector, floor, raised: intersect(selector, below) }];
+	});
+	const removed = new Set<string>();
+	for (const a of candidates) {
+		const covered = candidates.some(
+			(b) =>
+				b.key !== a.key &&
+				b.name === a.name &&
+				!removed.has(b.key) &&
+				compareVersions(b.floor, a.floor) >= 0 &&
+				isSubset(a.raised, b.selector)
+		);
+		if (covered) removed.add(a.key);
+	}
+	return [...removed];
+}
+
+/**
+ * pnpm-workspace.yaml sans les planchers `keys`, ni le commentaire juste au-dessus de chacun,
+ * sauf si la ligne qui suit est un plancher gardé (le commentaire est alors aussi le sien).
+ */
+export function removeOverrides(yaml: string, keys: string[]): string {
+	const lines = yaml.split('\n');
+	const keyOf = (line: string): string | null =>
+		/^\s+(['"]?)([^'":\s#][^'":]*?)\1:/.exec(line)?.[2] ?? null;
+	const drop = new Set<number>();
+	let inside = false;
+	for (let i = 0; i < lines.length; i++) {
+		const line = lines[i];
+		if (/^overrides:\s*$/.test(line)) {
+			inside = true;
+			continue;
+		}
+		if (!inside) continue;
+		if (/^\S/.test(line) && !line.startsWith('#')) break;
+		const key = keyOf(line);
+		if (key === null || !keys.includes(key)) continue;
+		drop.add(i);
+		const next = keyOf(lines[i + 1] ?? '');
+		if (next !== null && !keys.includes(next)) continue;
+		for (let j = i - 1; j >= 0 && /^\s+#/.test(lines[j]); j--) drop.add(j);
+	}
+	return lines.filter((_, i) => !drop.has(i)).join('\n');
+}
+
+/**
+ * Ce qui interdit la fusion des planchers, d'après les versions résolues avec la liste complète
+ * (`full`) et avec la liste fusionnée (`compact`) : une version que la liste complète n'avait pas,
+ * ou une version disparue sans version plus haute du même paquet. Vide : fusion gardée.
+ * (2026-12-08 : la liste fusionnée retirait minimatch 11.0.5, touché, gardé par l'ancien plancher.)
+ */
+export function lockRegressions(full: string[], compact: string[]): string[] {
+	const split = (v: string): [string, Version | null] => {
+		const at = v.lastIndexOf('@');
+		return [v.slice(0, at), parseVersion(v.slice(at + 1))];
+	};
+	const added = compact.filter((v) => !full.includes(v)).map((v) => `${v} apparue`);
+	const lost = full
+		.filter((v) => !compact.includes(v))
+		.filter((v) => {
+			const [name, version] = split(v);
+			return !compact.some((w) => {
+				const [other, kept] = split(w);
+				return (
+					other === name && version !== null && kept !== null && compareVersions(kept, version) > 0
+				);
+			});
+		})
+		.map((v) => `${v} disparue sans version plus haute`);
+	return [...added, ...lost];
+}
+
+/** Les versions résolues de pnpm-lock.yaml (`nom@version`, section `packages:`), triées. */
+export function lockVersions(lock: string): string[] {
+	const found = new Set<string>();
+	let inside = false;
+	for (const line of lock.split('\n')) {
+		if (/^\S/.test(line)) inside = line === 'packages:';
+		if (!inside) continue;
+		const key = /^ {2}'?(@?[^@'\s]+)@([^'(:\s]+)/.exec(line);
+		if (key !== null) found.add(`${key[1]}@${key[2]}`);
+	}
+	return [...found].sort();
+}
+
+/** Le texte de la PR des failles. */
+export function faillesPrBody(
+	fixed: Advisory[],
+	changes: string[],
+	review: string[],
+	notes: string[] = []
+): string {
+	const lines = ['## Failles corrigées', ''];
+	if (fixed.length === 0) lines.push('(liste non relevée)');
+	for (const a of fixed) {
+		const version = a.patched === '' ? 'version corrigée inconnue' : `corrigée en ${a.patched}`;
+		lines.push(`- \`${a.module}\` : ${a.severity}, ${version} (${a.ghsa}) ${a.title}`.trimEnd());
+	}
+	lines.push('', '## Planchers posés (`overrides`, pnpm-workspace.yaml)', '');
+	for (const change of changes) lines.push(`- \`${change}\``);
+	for (const note of notes) lines.push('', note);
+	lines.push('');
+	lines.push(
+		review.length === 0
+			? 'Aucune montée de version majeure : auto-merge au vert de la CI.'
+			: `⚠️ à relire : ${review.join(', ')} (montée majeure, pas d'auto-merge).`
+	);
+	lines.push('', 'PR ouverte par la tâche de nuit (`pnpm nuit`, le lundi).', '');
+	lines.push('Doc-inchangée: planchers de sécurité, aucun comportement décrit ne change');
+	return lines.join('\n');
+}
+
+/** La majeure d'une version résolue ; `0.x` compte la mineure (`0.28.1` → `0.28`). */
+function resolvedMajor(version: string): string {
+	const [major = '', minor = ''] = version.split('.');
+	return major === '0' ? `0.${minor}` : major;
+}
+
+/**
+ * Les majeures résolues de chaque paquet dans pnpm-lock.yaml (clés `nom@version` de la section
+ * `packages:`, sans les suffixes de pairs), triées. Seconde garde de `majorBumps` : un plancher
+ * `>=` peut résoudre vers une majeure plus haute sans que sa valeur le dise.
+ */
+export function lockMajors(lock: string): Record<string, string[]> {
+	const found: Record<string, Set<string>> = {};
+	let inside = false;
+	for (const line of lock.split('\n')) {
+		if (/^\S/.test(line)) inside = line === 'packages:';
+		if (!inside) continue;
+		const key = /^ {2}'?(@?[^@'\s]+)@([^'(:\s]+)/.exec(line);
+		if (key === null) continue;
+		(found[key[1]] ??= new Set()).add(resolvedMajor(key[2]));
+	}
+	return Object.fromEntries(
+		Object.entries(found).map(([name, majors]) => [
+			name,
+			[...majors].sort((a, b) => Number(a.split('.').join('')) - Number(b.split('.').join('')))
+		])
+	);
+}
+
+/** Les paquets déjà là dont une majeure résolue est apparue : `tar 7 → 8`. */
+export function lockMajorBumps(
+	before: Record<string, string[]>,
+	after: Record<string, string[]>
+): string[] {
+	const bumps: string[] = [];
+	for (const [name, majors] of Object.entries(after)) {
+		const known = before[name];
+		if (known === undefined) continue;
+		const added = majors.filter((m) => !known.includes(m));
+		if (added.length > 0) bumps.push(`${name} ${known.join('/')} → ${added.join('/')}`);
+	}
+	return bumps;
+}
+
+/**
+ * `pnpm audit --fix` a échoué sans rien modifier alors que l'audit d'avant avait une faille
+ * corrigeable : un échec réseau, pas « rien à faire ». (Il sort en 0 quand il corrige.)
+ */
+export function auditFixFailed(
+	status: number | null,
+	worktreeClean: boolean,
+	found: Advisory[]
+): boolean {
+	return status !== 0 && worktreeClean && found.some((a) => a.patched !== '');
 }
