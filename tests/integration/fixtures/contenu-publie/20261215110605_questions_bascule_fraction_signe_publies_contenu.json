@@ -1,5 +1,5 @@
 {
-	"migration": "supabase/migrations/20261202115852_questions_bascule_fraction_signe_publies_contenu.sql",
+	"migration": "supabase/migrations/20261215110605_questions_bascule_fraction_signe_publies_contenu.sql",
 	"modeles": [
 		{
 			"id": "a692569a-ec38-413b-a774-4991d8c88b94",
@@ -3048,10 +3048,34 @@
 					{
 						"blanks": [
 							{
-								"expectedAnswer": "{{x}}"
+								"expectedAnswer": "{{x}}",
+								"expectedErrors": [
+									{
+										"label": "Coordonnées inversées",
+										"answer": "{{y}}",
+										"message": "Tu as inversé : on écrit d'abord l'abscisse (axe horizontal), puis l'ordonnée (axe vertical)."
+									},
+									{
+										"label": "Signe de l'abscisse",
+										"answer": "{{eval:-(x)}}",
+										"message": "Attention au signe : {{if:x>0|à droite de l'origine, l'abscisse est positive|à gauche de l'origine, l'abscisse est négative}}."
+									}
+								]
 							},
 							{
-								"expectedAnswer": "{{y}}"
+								"expectedAnswer": "{{y}}",
+								"expectedErrors": [
+									{
+										"label": "Coordonnées inversées (abscisse deux fois)",
+										"answer": "{{x}}",
+										"message": "Tu as inversé : on écrit d'abord l'abscisse (axe horizontal), puis l'ordonnée (axe vertical)."
+									},
+									{
+										"label": "Signe de l'ordonnée",
+										"answer": "{{eval:-(y)}}",
+										"message": "Attention au signe : {{if:y>0|au-dessus de l'origine, l'ordonnée est positive|en dessous de l'origine, l'ordonnée est négative}}."
+									}
+								]
 							}
 						],
 						"statement": "Lis les coordonnées du point $A$.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\npoints: A({{x}} ; {{y}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −5 à 5 sur chaque axe, et le point A.\n```\n\n$A(?\\,;\\,?)$",
@@ -4226,6 +4250,58 @@
 						},
 						"description": "Fractions : A(3/2 ; −4/3), signe devant la fraction",
 						"variationIndex": 5
+					},
+					{
+						"answers": ["-2", "-2"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as inversé : on écrit d'abord l'abscisse (axe horizontal), puis l'ordonnée (axe vertical)."
+						},
+						"variables": {
+							"x": "3",
+							"y": "-2"
+						},
+						"description": "Erreur prévue : ordonnée écrite deux fois",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["-3", "-2"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Attention au signe : à droite de l'origine, l'abscisse est positive."
+						},
+						"variables": {
+							"x": "3",
+							"y": "-2"
+						},
+						"description": "Erreur prévue : signe de l'abscisse",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["3", "3"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as inversé : on écrit d'abord l'abscisse (axe horizontal), puis l'ordonnée (axe vertical)."
+						},
+						"variables": {
+							"x": "3",
+							"y": "-2"
+						},
+						"description": "Erreur prévue : abscisse écrite deux fois",
+						"variationIndex": 0
+					},
+					{
+						"answers": ["3", "2"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Attention au signe : en dessous de l'origine, l'ordonnée est négative."
+						},
+						"variables": {
+							"x": "3",
+							"y": "-2"
+						},
+						"description": "Erreur prévue : signe de l'ordonnée",
+						"variationIndex": 0
 					}
 				],
 				"description": "Lire les coordonnées d'un point dans un repère orthogonal gradué de 1 en 1 : point quelconque (coordonnées relatives, distinctes pour repérer l'inversion), point sur l'axe des abscisses, point sur l'axe des ordonnées."
@@ -4235,10 +4311,34 @@
 					{
 						"blanks": [
 							{
-								"expectedAnswer": "{{x}}"
+								"expectedAnswer": "{{x}}",
+								"expectedErrors": [
+									{
+										"answer": "{{y}}",
+										"message": "Tu as inversé : on écrit d'abord l'abscisse (axe horizontal), puis l'ordonnée (axe vertical).",
+										"label": "Coordonnées inversées"
+									},
+									{
+										"answer": "{{eval:-(x)}}",
+										"message": "Attention au signe : {{if:x>0|à droite de l'origine, l'abscisse est positive|à gauche de l'origine, l'abscisse est négative}}.",
+										"label": "Signe de l'abscisse"
+									}
+								]
 							},
 							{
-								"expectedAnswer": "{{y}}"
+								"expectedAnswer": "{{y}}",
+								"expectedErrors": [
+									{
+										"answer": "{{x}}",
+										"message": "Tu as inversé : on écrit d'abord l'abscisse (axe horizontal), puis l'ordonnée (axe vertical).",
+										"label": "Coordonnées inversées (abscisse deux fois)"
+									},
+									{
+										"answer": "{{eval:-(y)}}",
+										"message": "Attention au signe : {{if:y>0|au-dessus de l'origine, l'ordonnée est positive|en dessous de l'origine, l'ordonnée est négative}}.",
+										"label": "Signe de l'ordonnée"
+									}
+								]
 							}
 						],
 						"statement": "Lis les coordonnées du point $A$.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\npoints: A({{x}} ; {{y}})\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −5 à 5 sur chaque axe, et le point A.\n```\n\n$A(?\\,;\\,?)$",
@@ -5447,6 +5547,58 @@
 						},
 						"description": "Fractions : A(3/2 ; −4/3), signe au dénominateur : ½ point",
 						"variationIndex": 5
+					},
+					{
+						"description": "Erreur prévue : ordonnée écrite deux fois",
+						"variationIndex": 0,
+						"variables": {
+							"x": "3",
+							"y": "-2"
+						},
+						"answers": ["-2", "-2"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as inversé : on écrit d'abord l'abscisse (axe horizontal), puis l'ordonnée (axe vertical)."
+						}
+					},
+					{
+						"description": "Erreur prévue : signe de l'abscisse",
+						"variationIndex": 0,
+						"variables": {
+							"x": "3",
+							"y": "-2"
+						},
+						"answers": ["-3", "-2"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Attention au signe : à droite de l'origine, l'abscisse est positive."
+						}
+					},
+					{
+						"description": "Erreur prévue : abscisse écrite deux fois",
+						"variationIndex": 0,
+						"variables": {
+							"x": "3",
+							"y": "-2"
+						},
+						"answers": ["3", "3"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Tu as inversé : on écrit d'abord l'abscisse (axe horizontal), puis l'ordonnée (axe vertical)."
+						}
+					},
+					{
+						"description": "Erreur prévue : signe de l'ordonnée",
+						"variationIndex": 0,
+						"variables": {
+							"x": "3",
+							"y": "-2"
+						},
+						"answers": ["3", "2"],
+						"expected": {
+							"status": "incorrect",
+							"expectedErrorMessage": "Attention au signe : en dessous de l'origine, l'ordonnée est négative."
+						}
 					}
 				],
 				"description": "Lire les coordonnées d'un point dans un repère orthogonal gradué de 1 en 1 : point quelconque (coordonnées relatives, distinctes pour repérer l'inversion), point sur l'axe des abscisses, point sur l'axe des ordonnées."
