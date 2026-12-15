@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot écrit, erreurs des publiés en cours._
+_Mis à jour le 2026-12-15, PR du lot ouverte._
 
-- **État** : 14 neufs écrits, verts, simulés contre la prod (14 à créer), essayés en local ; fichier des séries essayé
-  en local (28 séries) ; erreurs prévues des 20 publiés confiées à deux agents (`…-erreurs-a.py`, `…-erreurs-b.py`) ·
-  **Prochaine action** : contrôler leurs sorties, simuler le lot `grands-nombres-erreurs-tspe`, PR du lot ·
-  **En attente de David** : rien · **Pièges** : verso de carte en miroir dans `pnpm voir` WebKit (pas en Chromium) ·
-  **Worktree / branche** : `../ubumaths-wt-series-tspe-grands-nombres`, `feat/series-tspe-grands-nombres`.
+- **État** : lot complet (14 neufs + erreurs prévues de 20 publiés), vérifié, PR ouverte · **Prochaine action** : au
+  merge, David crée les 14 brouillons en prod (`create-questions --publier`), puis migration de rangement ·
+  **En attente de David** : création des brouillons après le merge · **Pièges** : verso de carte en miroir dans
+  `pnpm voir` WebKit (pas en Chromium) · **Worktree / branche** : `../ubumaths-wt-series-tspe-grands-nombres`,
+  `feat/series-tspe-grands-nombres`.
 
 ---
 
@@ -156,3 +156,14 @@ Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`
 - Erreurs prévues des 20 publiés : instantané `scripts/questions/tspe-series-grands-nombres-publies/`, lot
   `grands-nombres-erreurs-tspe` déclaré dans `update-published-questions.ts` (sortie
   `scripts/questions/tspe-series-grands-nombres-erreurs/`).
+- Erreurs prévues des 20 publiés : deux générateurs, un par partie
+  ([`…-erreurs-a.py`](questions/series-tspe-grands-nombres-erreurs-a.py),
+  [`…-erreurs-b.py`](questions/series-tspe-grands-nombres-erreurs-b.py)), écrits par deux agents `pedagogy-expert`.
+  Chaque erreur est vérifiée en fractions exactes sur tous les tirages (ni la bonne réponse, ni une autre erreur
+  active) ; celles qui coïncideraient sur quelques tirages sont gardées par `{{if}}`. Messages en mots, sans formule.
+  **148 erreurs** ajoutées, 3 par case (4 sur `f55ce309` v1). Aucune case à écriture laissée sans erreur ; les cases
+  sans erreur sont des choix ou des étapes à ranger.
+- Contrôle (mon script, refait après les agents) : sur les 20, seuls `expectedErrors` (ajouts) et `testSpecs` (ajouts à
+  la fin) changent ; `question:specs` 20/20 en code 0, specs vertes, aucun avertissement « aucune erreur prévue ».
+- Simulation `update-published-questions --lot grands-nombres-erreurs-tspe` contre la prod : 20 cibles « à modifier :
+  variations, testSpecs », specs vertes ; preuves rouges : les 148 specs ajoutées échouent sur le contenu actuel.
