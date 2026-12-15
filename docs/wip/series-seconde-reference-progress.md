@@ -4,15 +4,16 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : PR du lot #4120 mergée (17 neufs dans `scripts/questions/2-series-reference/`, 31 publiés complétés dans
-  `-publies/`, lot `series-2de-reference`) ; rien en prod · **Prochaine action** : worktree de rangement
-  `../ubumaths-wt-series-seconde-reference-rangement` (`feat/series-seconde-reference-rangement`, sur `origin/main`) ;
-  David lance `create-questions --dir <chemin absolu de ce worktree>/scripts/questions/2-series-reference --publier`
-  (brouillons en prod, ids écrits dans les fichiers du worktree) puis `update-published-questions.ts` lot
-  `series-2de-reference --publier` ; ensuite migration de rangement (17 neufs + lien de `5eec6d7d` à 2-329) ·
-  **En attente de David** : ces deux commandes · **Pièges en cours** : modèle de chapitre en `draft` ; A3 v2 (k = 0) a
-  deux erreurs faibles (ℝ, [0 ; +∞[) à montrer à David à la relecture ; P1 v1 dit « au plus » ; V294 au registre
-  (message « borne » générique sous l'erreur prévue d'un ensemble) · **Worktree / branche** : voir prochaine action.
+- **État** : 17 brouillons créés en prod par David (ids commités) ; 31 publiés complétés en prod
+  (`update-published-questions --publier`, 31 modifiés) ; PR de rangement ouverte : migration générée des 17 neufs
+  (`20261215101320`) et déplacement de `5eec6d7d` sous « Généralités › signe » + 2-329 (`20261215101717`, écrite à la
+  main, test rouge sans elle, 10/10 avec) ; `security-auditor` : rien de bloquant (L199, C69 au registre) ·
+  **Prochaine action** : PR verte → merge → `db:migrate` (4 conditions remplies) ; puis relecture par David dans
+  `/dev/modeles` (`?noeud=` des brouillons ; série de relecture pour les 31 publiés) · **En attente de David** :
+  accord pour supprimer `scripts/questions/2-series-reference-lien/` (export non suivi, inutile) · **Pièges en
+  cours** : modèle de chapitre en `draft` ; A3 v2 (k = 0) deux erreurs faibles (ℝ, [0 ; +∞[) à montrer ; P1 v1
+  « au plus » ; V294 · **Worktree / branche** : `../ubumaths-wt-series-seconde-reference-rangement`
+  (`feat/series-seconde-reference-rangement`).
 
 ---
 
@@ -211,3 +212,8 @@ la PR du lot range les 17 neufs (question d'accès : aucune, seul le rangement d
   miroir, déjà E108 ; recto correct sous Chrome.
 - 2026-12-15 : PR #4120 mergée (CI : « Garde SECURITY DEFINER » rouge une fois, port 54322 pris sur la machine de la
   CI, vert à la relance du job).
+- 2026-12-15 : `create-questions --publier` (David) : 17 brouillons en prod ; `update-published-questions --publier`
+  (David) : 31 publiés complétés. `5eec6d7d` refusé par `migration-rangement.ts` (2-329 sur « signe », modèle sur la
+  notion) : David choisit de le déplacer sous « signe » puis de le relier ; migration écrite à la main sur le modèle de
+  `20261214113828`. `security-auditor` : aucun bloquant ; quatre remarques faibles sur le générateur et le modèle de
+  migration → L199, C69.
