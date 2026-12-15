@@ -2360,11 +2360,18 @@ budget de temps (`gradeWithinBudget`, 5 s par envoi) ; barème `gradeQuestion` /
 
 _Vérifié le 2026-12-08._
 
-### 6. Résultat attendu (premier niveau de correction)
+### 6. Correction simple (premier niveau de correction)
 
 `buildSimpleCorrection` décrit, en données sans couleur, ce que l'élève voit d'abord : `3 + 5 ≠ 9`
-puis `= 8` encadré, l'énoncé rempli par les solutions, « Ta réponse : » case par case, les choix
-d'une case choix (bon / coché à tort / oublié, à leur place dans l'énoncé), les remarques de forme. Spécification R1–R10 :
+puis `= 8` encadré, les **lignes de l'énoncé qui portent une case** remplies par les solutions
+(`keepBlankLines` : un bloc insécable, formule `$$…$$` sur plusieurs lignes, tableau, bloc ```choix,
+est gardé entier ; `contextRemoved` dit si des lignes sans case ont été retirées), « Ta réponse : »
+réduit aux **valeurs** de l'élève séparées par « ; » (`yourAnswerMarkdown`), les choix d'une case
+choix (bon / coché à tort / oublié, à leur place dans les lignes à case), les remarques de forme.
+L'énoncé entier est au recto de la carte (décision « une seule carte » du 2026-12-15, journal
+[corrections-modeles](../wip/corrections-modeles-progress.md)) ; la carte des listes de résultats
+(`CorrectionCard`) le montre au-dessus, sans ses blocs choix, tant qu'elle n'a pas de recto
+d'énoncé. Banc d'essai : `/dev/correction-simple`. Spécification d'origine R1–R10 :
 [resultat-attendu-progress](../archive/wip/resultat-attendu-progress.md). Pur et sans exception
 (R10). Rendu par `SimpleCorrectionView.svelte` ; la réponse de l'élève passe par
 `student-answer-safety.ts` dès qu'elle s'affiche chez un autre (copie lue par le prof).

@@ -10,6 +10,7 @@ couvre:
   - 'src/routes/(public)/demo/+page.ts'
   - src/lib/seo/demo-pages.ts
   - 'src/routes/(protected)/dev/carte-question/+page.svelte'
+  - 'src/routes/(protected)/dev/correction-simple/+page.svelte'
   - 'src/routes/(protected)/dev/bancs-essai/+page.svelte'
   - 'src/routes/(protected)/dev/theme/+page.svelte'
   - 'src/routes/(protected)/aide-ecriture/cercle-trigo/+page.svelte'
@@ -171,6 +172,7 @@ sont de vraies pages.
 - `/demo` — Servie à : tous (prérendue : `+page.ts`, `prerender`) · Liens entrants : vues des publics, `InfoPanel`, sitemap · Contenu : Accueil de la vitrine : une carte par vitrine, dans l'ordre de `DEMO_PAGES` (`src/lib/seo/demo-pages.ts`) · Statut : Vitrine
 - `/dev/bancs-essai` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Champ MathLive (`MathField`, `DynamicMathField`), cartes retournables, journal (`LoggerDemo`), toasts (`ToastDemo`) · Statut : Mise au point
 - `/dev/modeles` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Revue de tous les modèles en base par programme, branche, notion : fiches, aperçus des variations, verdicts (voir [questions.md](questions.md)) · Statut : Mise au point
+- `/dev/correction-simple` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : correction simple sur quatre énoncés (problème à contexte, deux cases séparées par du texte, case dans un tableau, énoncé d'une ligne) : dos de flash-card sans réponse, carte d'une liste de résultats juste et fausse (chantier `corrections-modeles`) · Statut : Mise au point
 - `/dev/carte-question` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : `FlashCard` sur 15 questions d'exemple (dont les cases « figure » CP-058, 059, 060, le triangle puis ses mesures (outil 97, `?question=figure_triangle_mesures`), la case « résolution » pour une équation, une inéquation et un produit nul (outil 89) et la case « droite paramétrique » ; `?question=resolution`, `resolution_inequation`, `resolution_produit` ou `droite_parametrique` l'ouvre d'emblée) : réglages (`MySelect`, `MyCheckbox`), journaux des événements, instance en JSON · Statut : Mise au point
 - `/dev/editeur-riche` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : `RichTextEditor` : modes chat et form, import et export Markdown, onglet « Messagerie » (`Messagerie.svelte`) · Statut : Mise au point
 - `/dev/theme` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : « Référence des composants Shadcn » dans les deux thèmes (1 094 lignes) ; ex-`/demo/theme-test`, carte retirée de `/demo` · Statut : Démo
