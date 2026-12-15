@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, migration de rangement mergée (#4141)._
+_Mis à jour le 2026-12-15, rangement vérifié en prod._
 
-- **État** : 14 brouillons en prod, 13 publiés complétés ; migration `20261215125439` mergée, pas encore jouée en prod
-  (Supabase en maintenance programmée jusqu'à 15 h GMT le 2026-12-15) · **Prochaine action** : après la maintenance,
-  lire `migration list --linked` (seule `20261215125439` en attente ?), puis `db:migrate` par David, vérifier le
-  rangement en prod, relecture des 14 brouillons dans `/dev/modeles?noeud=2&statut=draft` · **En attente de David** :
-  `db:migrate` · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
+- **État** : 14 brouillons en prod, 13 publiés complétés ; migration `20261215125439` jouée en prod (rien en attente),
+  rangement vérifié (14/14 : bon nœud, bon tag, toujours `draft`) · **Prochaine action** : relecture des 14 brouillons
+  par David dans `/dev/modeles?noeud=2&statut=draft`, puis corrections et publication · **En attente de David** :
+  la relecture · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
   aucun.
 
 ---
