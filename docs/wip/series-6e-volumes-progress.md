@@ -4,11 +4,12 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : lot écrit et vérifié (19 neufs + 9 cases d'erreurs prévues), PR ouverte · **Prochaine action** :
-  David crée les brouillons en prod (commande dans « Écriture en prod »), puis migration de rangement sur la branche
-  · **En attente de David** : `create-questions --publier` et `update-published-questions --lot volumes-erreurs-6
---publier` · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-6e-volumes`,
-  `feat/series-6e-volumes`.
+- **État** : 19 brouillons créés en prod par David (ids commités), migration de rangement
+  `20261215215842_questions_6_series_volumes_rangement_tags.sql` sur la branche (test vert) · **Prochaine action** :
+  audit de la migration, CI verte, merge de la PR #4171, puis `db:migrate` par David · **En attente de David** :
+  `update-published-questions --lot volumes-erreurs-6 --publier` (depuis le worktree tant que le lot n'est pas sur
+  `main`) · **Pièges en cours** : arrêter le serveur 5177 avant `pr:merger` · **Worktree / branche** :
+  `../ubumaths-wt-series-6e-volumes`, `feat/series-6e-volumes`.
 
 ---
 
@@ -225,3 +226,5 @@ cd /Users/david/Coding/js/ubumaths-wt-series-6e-volumes && pnpm tsx scripts/upda
   page publiées.
 - 2026-12-15 : composition validée par David (4 × oui) ; phase 0 du lot proposée, puis validée (oui).
 - 2026-12-15 : lot écrit et vérifié ; brouillons à créer par David.
+- 2026-12-15 : 19 brouillons créés en prod par David (sans nœud, vérifié) ; migration de rangement générée
+  (19 rangés, 0 refus), test d'intégration vert.
