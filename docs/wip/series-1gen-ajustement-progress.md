@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot complet, PR ouverte._
+_Mis à jour le 2026-12-15, brouillons créés en prod, PR de rangement ouverte._
 
-- **État** : 9 neufs (`scripts/questions/1gen-series-ajustement/`) et erreurs prévues des 9 publiés + énoncé de
-  `ffabe2ce` (`scripts/questions/1gen-series-ajustement-publies/`, lot `series-1gen-ajustement`) prêts ; specs vertes,
-  simulations prod OK ; fichier des séries essayé en local (23 séries, relance sans écriture, page vue) ·
-  **Prochaine action** : PR du lot mergée → David crée les brouillons (`create-questions --publier`, chemin absolu
-  du worktree) et lance `update-published-questions --lot series-1gen-ajustement --publier` ; puis migration de
-  rangement · **En attente de David** : ces deux écritures en prod · **Pièges** : ids des brouillons écrits dans le
-  worktree ; générateur des publiés à relancer → `pnpm format` du dossier · **Worktree** :
-  `../ubumaths-wt-series-1gen-ajustement`, branche `feat/series-1gen-ajustement`, serveur de dev sur 5180.
+- **État** : PR #4158 (lot) mergée ; 9 brouillons créés en prod par David (ids dans
+  `scripts/questions/1gen-series-ajustement/`) ; migration de rangement générée (test d'intégration vert) ·
+  **Prochaine action** : PR de rangement mergée → `db:migrate` par David → relecture des brouillons dans
+  `/dev/modeles?noeud=1_GEN&statut=draft` → `publier-lot` par David → fichier des séries (worktree
+  `<sujet>-fichier`, générateur `questions/series-1gen-ajustement-fichier.py` déjà essayé en local) ·
+  **En attente de David** : `update-published-questions --lot series-1gen-ajustement --publier` (depuis le dépôt
+  principal), puis `db:migrate` · **Pièges** : dossier `../ubumaths-wt-series-1gen-ajustement` resté (caches de
+  build), non suivi · **Worktree** : `../ubumaths-wt-series-1gen-ajustement-rangement`.
 
 ---
 
@@ -158,3 +158,5 @@ Corrigé par `export-question-templates` puis `update-published-questions` (Davi
   2 sur ~47 %, effectifs de 12) ; 3fec6b41 v6 : repli de la troncature = valeur non arrondie (erreur hors phase 0) ;
   `ffabe2ce` v1 à v3 : `${{Y}}$`. Simulation `update-published-questions` : 10 cibles. Fichier des séries : générateur
   prêt ([fichier](questions/series-1gen-ajustement-fichier.py)), essai local OK (23 séries, page prof vue).
+- 2026-12-15 : PR #4158 mergée ; 9 brouillons créés en prod par David ; migration de rangement
+  `20261215180634` générée, test d'intégration vert.
