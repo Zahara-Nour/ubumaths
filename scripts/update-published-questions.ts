@@ -42,7 +42,8 @@
  *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3, symetrie-erreurs-6,
  *          series-2de-variations, integration-erreurs-tcomp, equa-diff-erreurs-tspe,
  *          vecteurs-erreurs-3, perimetres-aires-erreurs-6, series-2de-statistiques,
- *          densite-erreurs-tcomp, integrales-erreurs-tspe, series-2de-reference
+ *          densite-erreurs-tcomp, integrales-erreurs-tspe, series-2de-reference,
+ *          fonctions-affines-erreurs-3
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -898,6 +899,15 @@ const FONCTIONS_LINEAIRES_ERREURS_3: readonly string[] = [
 	'ef08a256-64ee-49d4-aad7-d87a8a9d7d02' // 5 « Utiliser un pourcentage : réduction »
 ];
 
+/** Erreurs prévues de 2 modèles publiés et correction de b213f446 v2, repris dans les séries de
+ *  « Fonctions affines » (3e, chantier series-3e-fonctions-affines, phase 0 validée par David le
+ *  2026-12-15 ; docs/wip/questions/series-3e-fonctions-affines-publies.py) */
+const FONCTIONS_AFFINES_ERREURS_3: readonly string[] = [
+	'15ddcc75-6c66-4ad1-a9e9-cd843241d006', // 3 « Déterminer une image par une fonction affine »
+	'b213f446-242b-4177-851a-2c50978a9f5f', // 3 « Représenter graphiquement une fonction affine »
+	'd4f38d30-3575-472f-827c-cc2d8ad6c651' // « Lire les coordonnées d'un point »
+];
+
 /** Erreurs prévues de 5 modèles publiés repris dans les séries d'« Équations et inéquations » (3e,
  *  chantier series-3e-equations, liste validée par David) */
 const EQUATIONS_ERREURS_3: readonly string[] = [
@@ -1143,6 +1153,10 @@ const LOTS: Record<string, Lot> = {
 	'fonctions-erreurs-3': {
 		dossier: 'scripts/questions/3-series-fonctions-publies',
 		cibles: FONCTIONS_ERREURS_3
+	},
+	'fonctions-affines-erreurs-3': {
+		dossier: 'scripts/questions/3-series-fonctions-affines-publies',
+		cibles: FONCTIONS_AFFINES_ERREURS_3
 	},
 	'fonctions-lineaires-erreurs-3': {
 		dossier: 'scripts/questions/3-series-fonctions-lineaires-publies',
