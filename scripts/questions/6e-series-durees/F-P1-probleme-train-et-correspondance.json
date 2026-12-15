@@ -1,0 +1,150 @@
+{
+	"id": "c1c9fa73-8450-441a-af81-827cc2406f32",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > calcul de durées",
+		"point": "6-158"
+	},
+	"title": "Problème : le train et sa correspondance",
+	"description": "Problème : départ, trajet, attente, second trajet ; heure d'arrivée (erreurs prévues : retenue oubliée, attente oubliée, minutes non converties)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Léo prend un train à ${{h}}~\\unit{h}~{{if:m<10|0{{m}}|{{m}}}}$. Le trajet dure ${{a}}~\\unit{h}~{{b}}~\\unit{min}$. Il attend sa correspondance ${{w}}~\\unit{min}$, puis le second train roule ${{c}}~\\unit{min}$.\n\nLéo arrive à $?~\\unit{h}~?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "7..15"
+				},
+				{
+					"name": "m",
+					"expression": "5..30"
+				},
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "10..30"
+				},
+				{
+					"name": "w",
+					"expression": "10..25"
+				},
+				{
+					"name": "c",
+					"expression": "15..40"
+				}
+			],
+			"conditions": ["m+b+c<60", "m+b+w+c>60"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h+a+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h+a}}",
+							"message": "Plus de $60$ min : n'oublie pas l'heure de retenue.",
+							"label": "retenue oubliée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m+b+w+c-60}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m+b+w+c}}",
+							"message": "Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.",
+							"label": "minutes non converties"
+						},
+						{
+							"answer": "{{eval:m+b+c}}",
+							"message": "Tu as oublié l'attente de la correspondance : elle compte dans le voyage.",
+							"label": "attente oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Les minutes.** ${{m}} + {{b}} + {{w}} + {{c}} = {{eval:m+b+w+c}}~\\unit{min}$, soit $1~\\unit{h}~{{eval:m+b+w+c-60}}~\\unit{min}$.",
+					"**Les heures.** ${{h}} + {{a}} + 1 = {{eval:h+a+1}}~\\unit{h}$.",
+					"Léo arrive à $\\textcolor{{{color:primary.0}}}{{{eval:h+a+1}}~\\unit{h}~{{eval:m+b+w+c-60}}}$."
+				]
+			},
+			"hint": "Ajoute toutes les durées du voyage à l'heure de départ, sans oublier l'attente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 10, 10",
+			"variationIndex": 0,
+			"variables": {
+				"h": "8",
+				"m": "15",
+				"a": "1",
+				"b": "20",
+				"w": "20",
+				"c": "15"
+			},
+			"answers": ["10", "10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Plus de $60$ min : n'oublie pas l'heure de retenue.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "8",
+				"m": "15",
+				"a": "1",
+				"b": "20",
+				"w": "20",
+				"c": "15"
+			},
+			"answers": ["9", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $60$ min : n'oublie pas l'heure de retenue."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "8",
+				"m": "15",
+				"a": "1",
+				"b": "20",
+				"w": "20",
+				"c": "15"
+			},
+			"answers": ["10", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plus de $60$ min : $60$ min font $1$ h, garde le reste en minutes."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as oublié l'attente de la correspondance : elle compte dans le voyage.",
+			"variationIndex": 0,
+			"variables": {
+				"h": "8",
+				"m": "15",
+				"a": "1",
+				"b": "20",
+				"w": "20",
+				"c": "15"
+			},
+			"answers": ["10", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'attente de la correspondance : elle compte dans le voyage."
+			}
+		}
+	]
+}

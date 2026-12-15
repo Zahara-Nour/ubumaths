@@ -1,0 +1,93 @@
+{
+	"id": "549c2fd2-3a33-4cdd-ace3-fabc87a79074",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > calcul de durées",
+		"point": "6-157"
+	},
+	"title": "Méthode : calculer une durée par bonds",
+	"description": "Étapes à ranger : jusqu'à l'heure pile, d'heure en heure, les minutes de la fin, ajouter (horaires tirés)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut calculer la durée de ${{h}}~\\unit{h}~{{if:p<10|0{{p}}|{{p}}}}$ à ${{g}}~\\unit{h}~{{if:q<10|0{{q}}|{{q}}}}$ en comptant par bonds. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- De ${{h}}~\\unit{h}~{{if:p<10|0{{p}}|{{p}}}}$ à ${{eval:h+1}}~\\unit{h}$ : ${{eval:60-p}}~\\unit{min}$\n- De ${{eval:h+1}}~\\unit{h}$ à ${{g}}~\\unit{h}$ : ${{eval:k-1}}~\\unit{h}$\n- De ${{g}}~\\unit{h}$ à ${{g}}~\\unit{h}~{{if:q<10|0{{q}}|{{q}}}}$ : ${{q}}~\\unit{min}$\n- On ajoute les bonds : ${{eval:k-1}}~\\unit{h}~{{eval:60-p+q}}~\\unit{min}$\n```",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "8..16"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				},
+				{
+					"name": "g",
+					"expression": "eval:h+k"
+				},
+				{
+					"name": "p",
+					"expression": "20..55"
+				},
+				{
+					"name": "q",
+					"expression": "5..50"
+				}
+			],
+			"conditions": ["q<p"],
+			"correction": {
+				"steps": [
+					"On compte d'abord jusqu'à l'**heure pile** qui suit le début, puis d'heure en heure, puis les minutes de la fin.",
+					"$\\textcolor{{{color:primary.0}}}{{{eval:60-p}}}~\\unit{min} + {{eval:k-1}}~\\unit{h} + \\textcolor{{{color:primary.0}}}{{{q}}}~\\unit{min} = {{eval:k-1}}~\\unit{h}~{{eval:60-p+q}}~\\unit{min}$."
+				]
+			},
+			"hint": "Commence par aller jusqu'à l'heure pile."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"h": "9",
+				"k": "2",
+				"p": "40",
+				"q": "15"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"h": "9",
+				"k": "2",
+				"p": "40",
+				"q": "15"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"h": "9",
+				"k": "2",
+				"p": "40",
+				"q": "15"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -45,7 +45,7 @@
  *          densite-erreurs-tcomp, integrales-erreurs-tspe, series-2de-reference,
  *          fonctions-affines-erreurs-3, algebre-erreurs-6, grands-nombres-erreurs-tspe,
  *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
- *          trigonometrie-erreurs-3
+ *          trigonometrie-erreurs-3, durees-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1099,6 +1099,33 @@ const TRIANGLES_ERREURS_6: readonly string[] = [
 	'ec11ca90-97a1-43b3-b36f-65a0e2f17fc8' // 6 « Le cercle circonscrit à un triangle »
 ];
 
+/** Chantier `series-6e-durees` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Organiser son temps : horaires et durées » (6e) ; rien d'autre ne change */
+const DUREES_ERREURS_6: readonly string[] = [
+	'018c28a6-a7a5-4a18-81ab-127ec6ee8083', // 6 « Convertir des durées »
+	'0bb7a4ca-9c8c-4d37-a7d9-889aa7ed152a', // 6 « Soustraire des durées (2) »
+	'0d7faf05-ac00-4492-a723-7217bb24e765', // 6 « Convertir des durées »
+	'16d78592-ccf2-491a-ac33-c83b7a007dce', // CM2 « Quelle heure est-il ? (avec les secondes) »
+	'2fda6db8-bec6-4f10-bbef-942d2da65bb5', // CM2 « Problèmes de durées (h, min, s, jours) »
+	'311bf024-36c9-4256-9c5a-9444d20086e5', // 6 « Convertir des durées »
+	'35ce2472-0efc-4119-9b61-0c25985411d8', // 6 « Convertir des durées »
+	'38ba3458-1561-4667-94e8-66302759fe2c', // 6 « Convertir des durées »
+	'4c1139bc-b581-4cc2-ab72-d007b6f08ff8', // 6 « Convertir des durées »
+	'65c32979-d51b-4c65-9759-f1e8fa9c676e', // 6 « Convertir des durées »
+	'66348f97-93b5-4b4e-8671-363d846641ad', // 6 « Ajouter des durées (3) »
+	'663fafd3-2a1f-4021-957a-2d94e318481e', // 6 « Soustraire des durées »
+	'68134013-62c4-4e4a-bea5-2e87fc4ba199', // CM1 « Problèmes de durées »
+	'7a1bce0f-7db4-4e93-a1ea-2bed457995d3', // 6 « Ajouter des durées (2) »
+	'9e655e1a-c193-48d5-9190-64ae918e1a03', // CM1 « Quelle heure est-il ? (cadran nu) »
+	'b409c04c-81ff-477e-a7fd-f1dc1548e39b', // 6 « Convertir des durées »
+	'de806bd6-d768-497c-81ad-c620a8d60aca', // 6 « Ajouter des durées »
+	'ebdc9d34-2444-4fe2-847e-7552611e4cfe', // 6 « Convertir des durées »
+	'ed61b1c5-4a2a-4c59-bab6-52ee2545fd53', // 6 « Convertir des durées »
+	'ee82f057-9b6a-46e6-9892-ca2f9578dd9d', // 6 « Résoudre un problème d'horaires et de durées »
+	'f3f00294-bee8-4d32-9a8b-f0218828dc76', // CM1 « Combien de temps a-t-il duré ? (heures et minutes) »
+	'ffca5b4a-cb8d-43c2-979e-fb7956046032' // 6 « Années, siècles et millénaires »
+];
+
 /** Chantier `series-1gen-lineaire` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Ajouter la même quantité : la variation linéaire » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_LINEAIRE: readonly string[] = [
@@ -1362,6 +1389,10 @@ const LOTS: Record<string, Lot> = {
 	'trigonometrie-erreurs-3': {
 		dossier: 'scripts/questions/3-series-trigonometrie-publies',
 		cibles: TRIGONOMETRIE_ERREURS_3
+	},
+	'durees-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-durees-erreurs',
+		cibles: DUREES_ERREURS_6
 	}
 };
 

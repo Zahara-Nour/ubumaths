@@ -1,0 +1,174 @@
+{
+	"id": "f1a25046-dc82-460a-966d-d84924748f58",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Durées > calcul de durées",
+		"point": "6-158"
+	},
+	"title": "Problème : le gâteau pour le goûter",
+	"description": "Problème : heure de début d'après l'heure de fin et deux durées (erreurs prévues : durées ajoutées, cuisson seule retirée, échange de 100)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le gâteau doit être prêt à ${{g}}~\\unit{h}~{{if:n<10|0{{n}}|{{n}}}}$. Il faut ${{p}}~\\unit{min}$ de préparation, puis ${{c}}~\\unit{min}$ de cuisson.\n\nIl faut commencer la préparation à $?~\\unit{h}~?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "15..17"
+				},
+				{
+					"name": "u",
+					"expression": "0..11"
+				},
+				{
+					"name": "n",
+					"expression": "eval:5*u"
+				},
+				{
+					"name": "k",
+					"expression": "3..8"
+				},
+				{
+					"name": "p",
+					"expression": "eval:5*k"
+				},
+				{
+					"name": "l",
+					"expression": "6..11"
+				},
+				{
+					"name": "c",
+					"expression": "eval:5*l"
+				}
+			],
+			"conditions": [
+				"p+c>n",
+				"p+c-n<60",
+				"p+c!=60",
+				"p+c!=90",
+				"mod((p+2*c),60)!=0",
+				"mod((n+p+c),60)!=100+n-p-c",
+				"mod((n-c+60),60)!=100+n-p-c"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:g-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor((60*g+n+p+c)/60)}}",
+							"message": "Le gâteau est prêt **à la fin** : pour trouver l'heure du début, retire les durées au lieu de les ajouter.",
+							"label": "durées ajoutées"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:60+n-p-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:mod((n+p+c),60)}}",
+							"message": "Le gâteau est prêt **à la fin** : pour trouver l'heure du début, retire les durées au lieu de les ajouter.",
+							"label": "durées ajoutées"
+						},
+						{
+							"answer": "{{eval:mod((n-c+60),60)}}",
+							"message": "Tu n'as retiré que la cuisson : la préparation vient avant, retire-la aussi.",
+							"label": "cuisson seule"
+						},
+						{
+							"answer": "{{eval:100+n-p-c}}",
+							"message": "Une heure fait $60$ min, pas $100$ : en échangeant $1$ h, ajoute $60$ min.",
+							"label": "échange de 100"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On recule dans le temps : $\\text{début} = \\text{fin} - \\text{durée}$.",
+					"Durée : ${{p}} + {{c}} = {{eval:p+c}}~\\unit{min}$.",
+					"${{g}}~\\unit{h}~{{if:n<10|0{{n}}|{{n}}}} = {{eval:g-1}}~\\unit{h}~{{eval:n+60}}$, et ${{eval:n+60}} - {{eval:p+c}} = {{eval:60+n-p-c}}$ : il faut commencer à $\\textcolor{{{color:primary.0}}}{{{eval:g-1}}~\\unit{h}~{{eval:60+n-p-c}}}$."
+				]
+			},
+			"hint": "Le gâteau est prêt à la fin : faut-il avancer ou reculer dans le temps ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 15, 5",
+			"variationIndex": 0,
+			"variables": {
+				"g": "16",
+				"u": "0",
+				"k": "4",
+				"l": "7"
+			},
+			"answers": ["15", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Le gâteau est prêt **à la fin** : pour trouver l'heure du début, retire les durées au lieu de les ajouter.",
+			"variationIndex": 0,
+			"variables": {
+				"g": "16",
+				"u": "0",
+				"k": "4",
+				"l": "7"
+			},
+			"answers": ["16", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le gâteau est prêt **à la fin** : pour trouver l'heure du début, retire les durées au lieu de les ajouter."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Le gâteau est prêt **à la fin** : pour trouver l'heure du début, retire les durées au lieu de les ajouter.",
+			"variationIndex": 0,
+			"variables": {
+				"g": "16",
+				"u": "0",
+				"k": "4",
+				"l": "7"
+			},
+			"answers": ["15", "55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le gâteau est prêt **à la fin** : pour trouver l'heure du début, retire les durées au lieu de les ajouter."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu n'as retiré que la cuisson : la préparation vient avant, retire-la aussi.",
+			"variationIndex": 0,
+			"variables": {
+				"g": "16",
+				"u": "0",
+				"k": "4",
+				"l": "7"
+			},
+			"answers": ["15", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré que la cuisson : la préparation vient avant, retire-la aussi."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Une heure fait $60$ min, pas $100$ : en échangeant $1$ h, ajoute $60$ min.",
+			"variationIndex": 0,
+			"variables": {
+				"g": "16",
+				"u": "0",
+				"k": "4",
+				"l": "7"
+			},
+			"answers": ["15", "45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure fait $60$ min, pas $100$ : en échangeant $1$ h, ajoute $60$ min."
+			}
+		}
+	]
+}

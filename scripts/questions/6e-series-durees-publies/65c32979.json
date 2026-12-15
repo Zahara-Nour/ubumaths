@@ -1,0 +1,84 @@
+{
+	"id": "65c32979-d51b-4c65-9759-f1e8fa9c676e",
+	"title": "Convertir des durées",
+	"description": "heures en minutes, heures décimales (2)",
+	"grades": ["6"],
+	"level": 12,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*60+6*b}}"
+				}
+			],
+			"statement": "Convertis en minutes.\n\n${{eval:a+b/10;d}}~\\unit{h} = ?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}{{eval:a+b/10;d}}~\\unit{h} &= {{a}}~\\unit{h} + {{eval:b/10;d}}~\\unit{h}\\\\ &= {{a}} \\times 60~\\unit{min} + {{b}} \\times 0.1~\\unit{h}\\\\ &= {{eval:a*60}}~\\unit{min} + {{b}} \\times 6~\\unit{min}\\\\ &= {{eval:a*60}}~\\unit{min} + {{eval:6*b}}~\\unit{min}\\\\ &= {{eval:a*60+6*b}}~\\unit{min}\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["102"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "7"
+			},
+			"description": "1,7 h = 102 min",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["67"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "7"
+			},
+			"description": "1,7 h lu 1 h 7 min = 67 min",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["170"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "7"
+			},
+			"description": "×100 : 170",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["150"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"description": "2,5 h = 150 min",
+			"variationIndex": 0
+		}
+	]
+}

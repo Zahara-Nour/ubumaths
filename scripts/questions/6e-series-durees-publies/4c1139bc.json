@@ -1,0 +1,52 @@
+{
+	"id": "4c1139bc-b581-4cc2-ab72-d007b6f08ff8",
+	"title": "Convertir des durées",
+	"description": "secondes en minutes",
+	"grades": ["6"],
+	"level": 4,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				}
+			],
+			"statement": "Convertis.\n\n${{eval:a*60}}~\\unit{s} = ?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..10"
+				}
+			],
+			"correction": {
+				"steps": ["${{eval:a*60}}~\\unit{s} = {{a}} \\times 60~\\unit{s} = {{a}}~\\unit{min}$"]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8"
+			},
+			"description": "bonne conversion",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["4{,}8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8"
+			},
+			"description": "division par 100",
+			"variationIndex": 0
+		}
+	]
+}

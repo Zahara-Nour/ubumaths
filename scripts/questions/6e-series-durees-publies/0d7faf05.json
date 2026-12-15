@@ -1,0 +1,63 @@
+{
+	"id": "0d7faf05-ac00-4492-a723-7217bb24e765",
+	"title": "Convertir des durées",
+	"description": "heures en minutes",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*60}}"
+				}
+			],
+			"statement": "Convertis.\n\n${{a}}~\\unit{h} = ?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..10"
+				}
+			],
+			"correction": {
+				"steps": ["${{a}}~\\unit{h} = {{a}} \\times 60~\\unit{min} = {{eval:a*60}}~\\unit{min}$"]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["480"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8"
+			},
+			"description": "bonne conversion",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["800"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "8"
+			},
+			"description": "facteur 100",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["600"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "10"
+			},
+			"description": "borne 10 h",
+			"variationIndex": 0
+		}
+	]
+}
