@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après #4159._
+_Mis à jour le 2026-12-15, après #4163._
 
-- **État** : PR 1 **mergée** (#4159) ; migration des vacances **en prod** (`db:migrate`, policy
-  vérifiée). Code pas encore en prod : il part au prochain `deploy:prod` (demandé par David).
-- **Prochaine action** : PR « été + libellé » (branche `feat/aujourd-hui-ete`), puis PR 2
-  (automatismes de 1re, Q4a/Q4b → A).
-- **En attente de David** : rien.
+- **État** : PR 1 (#4159, migration en prod) et PR « été + libellé » (#4163) **mergées**. Code
+  pas encore en prod : il part au prochain `deploy:prod` (demandé par David).
+- **Prochaine action** : PR 2, automatismes de 1re (Q4a/Q4b → A : 1re seulement, tous les
+  automatismes du niveau) : phase 0 détaillée (dose, format, où) avant de coder.
+- **En attente de David** : borne de l'été (reco : vacances seulement si l'année est finie depuis
+  moins de 100 jours ; sinon une année suivante non saisie laisse l'encadré « en vacances »).
 - **Pièges** : D54 ; la ligne révisions compte les cartes nouvelles des chapitres ; une séance
-  future est un brouillon masqué. Le worktree `../ubumaths-wt-aujourd-hui` n'a pas pu être
-  retiré (fichiers non suivis restants) : à ranger.
+  future est un brouillon masqué. Dossier restant `../ubumaths-wt-aujourd-hui` (`.svelte-kit`
+  seul) à supprimer à la main.
 - **Worktree / branche** : prochaine PR dans un worktree neuf depuis `origin/main`.
 
 ## Origine
