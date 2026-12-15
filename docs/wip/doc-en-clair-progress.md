@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot tableaux-de-bord (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot messagerie (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
   `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3), `outils-prof` (1),
-  `tableaux-de-bord-et-navigation` (2). ·
-  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi : `messagerie-et-moderation`,
+  `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2). ·
+  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi :
   `organisation-et-documents`, `export-competences` ; puis les parties de l'élève, puis la
   technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
@@ -17,10 +17,11 @@ _Mis à jour le 2026-12-15, après le lot tableaux-de-bord (commit direct sur `m
   seulement, sinon une `zone=` qui l'évite ; une `zone=` plus haute que l'écran sort blanche ;
   regarder chaque image ; compte `eleve` = `eleve01` ; données locales hors seed listées dans
   `pratiques/captures-de-la-doc.md` ; rendu de la page Documentation : `pnpm voir … --chrome` ;
-  une capture ne clique pas. ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-tableaux-de-bord`. Pour la suite, en créer
+  une capture ne clique pas (classe retenue par le navigateur : page des avertissements non
+  photographiable). ·
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-messagerie`. Pour la suite, en créer
   un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord de
-  David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-tableaux-de-bord`,
+  David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-messagerie`, `-tableaux-de-bord`,
   `-outils-prof`, `-analytique-prof`, ancien `ubumaths-wt-doc-en-clair`
   (`docs/doc-en-clair-fiches`), dossier `ubumaths-wt-doc-en-clair-exercices`, branche
   `docs/doc-en-clair-cahier`.
@@ -524,3 +525,21 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Captures (2, regardées, aucun nom réel) : accueil élève sur téléphone (32 Ko, seule « Seconde
   Locale » visible) ; bandeau du prof (`zone=header`, 7 Ko). Écartées : accueil prof entier et
   accueil élève sur ordinateur, qui montraient la classe « 1SPE 1 ».
+
+## Lot messagerie — `messagerie-et-moderation.md` (2026-12-15)
+
+- « En clair » écrit sous l'intro, confronté au code : menu (« Messages » et sa pastille,
+  « Conjurés », « Modération »), dossiers de la messagerie, onglets de « Gestion » (Signalements,
+  Messages marqués, Restrictions actives, Historique), motifs de signalement, restrictions
+  (« Muet », « Temporaire », « Ban »), page « Avertissements » (C, M, R, T, note sur 20,
+  « Historique »), carte VIP qui retire 1 à 5 avertissements, page « Mes notifications ».
+- Trouvé en relisant : toute la page « Modération » est refusée à l'admin (`requireRole` prof),
+  pas seulement l'onglet « Messages marqués » : écrit tel quel, et ajouté aux améliorations.
+- Améliorations : registre (V283, T43, T44, E104, L187) et limites de la doc ; aucune inventée.
+- Captures (2, regardées, noms fictifs seulement) : boîte de réception du prof (49 Ko), page
+  « Gestion » avec deux signalements (43 Ko). Abandonnée : la page des avertissements (classe lue
+  dans le navigateur, la capture tombe sur une classe au nom non fictif).
+- Trouvé hors lot : en-tête de la page Modération sans accents, titre en double, « Status » →
+  **V304** au registre.
+- Rendu vu sur la page Documentation (admin, Chrome) : texte et images, 0 erreur de console.
+  Revue : aucune (doc seule).
