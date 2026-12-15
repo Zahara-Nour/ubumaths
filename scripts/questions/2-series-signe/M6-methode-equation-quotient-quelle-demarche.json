@@ -1,0 +1,285 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > équation quotient",
+		"point": "2-269"
+	},
+	"title": "Méthode : équation quotient, quelle démarche ?",
+	"description": "Choisir la démarche : A/B = 0 (valeur interdite, puis A = 0), A/B = k (A = k B), a/x = b (x = a/b), A/B = C/D (produit en croix), solution égale à la valeur interdite rejetée (pièges : valeur interdite gardée, 5 non distribué, croix mal faite)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour résoudre $\\dfrac{x+4}{x-2}=0$, on :\n\n```choix\n- écarte la valeur interdite $2$, puis résout $x+4=0$ : $x=-4$ convient\n- résout $x+4=0$ et $x-2=0$ : $S=\\{-4\\,;2\\}$\n- écrit $x+4=x-2$\n- résout $x-2=0$ : $x=2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un quotient est nul quand son $\\textcolor{{{color:primary.0}}}{\\text{numérateur est nul}}$ : $x=-4$, différent de la valeur interdite $2$.",
+					"$2$ annule le dénominateur : le quotient n'y existe pas, ce n'est jamais une solution."
+				]
+			},
+			"hint": "Commence toujours par la valeur interdite : une solution qui lui est égale est rejetée."
+		},
+		{
+			"statement": "Pour résoudre $\\dfrac{2x+1}{x-3}=5$, on :\n\n```choix\n- écarte la valeur interdite $3$, puis résout $2x+1=5(x-3)$\n- résout $2x+1=5$\n- résout $2x+1=5x-3$\n- résout $2x+1=0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x\\neq 3$, on multiplie les deux membres par $x-3$ : $\\textcolor{{{color:primary.0}}}{2x+1=5(x-3)}$.",
+					"Le dénominateur ne disparaît pas ; dans $5(x-3)$, le $5$ multiplie aussi le $3$."
+				]
+			},
+			"hint": "Commence toujours par la valeur interdite : une solution qui lui est égale est rejetée."
+		},
+		{
+			"statement": "Pour résoudre $\\dfrac{6}{x}=4$, on :\n\n```choix\n- écrit, pour $x\\neq 0$ : $6=4x$, donc $x=\\dfrac{6}{4}=\\dfrac{3}{2}$\n- écrit $x=6\\times 4=24$\n- écrit $x=\\dfrac{4}{6}$\n- écrit $x=6-4=2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par $x$ (non nul) : $6=4x$, puis $\\textcolor{{{color:primary.0}}}{x=\\dfrac{6}{4}=\\dfrac{3}{2}}$.",
+					"$\\dfrac{6}{24}$ et $\\dfrac{6}{2/3}$ ne valent pas $4$ : on vérifie la solution."
+				]
+			},
+			"hint": "Commence toujours par la valeur interdite : une solution qui lui est égale est rejetée."
+		},
+		{
+			"statement": "Pour résoudre $\\dfrac{x+1}{x-2}=\\dfrac{3}{x}$, on :\n\n```choix\n- écarte les valeurs interdites $2$ et $0$, puis écrit $x(x+1)=3(x-2)$\n- écrit $3(x+1)=x(x-2)$\n- écrit $x+1=3$ et $x-2=x$\n- écrit $x(x+1)=3(x-2)$, sans valeur interdite\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux quotients égaux : $\\textcolor{{{color:primary.0}}}{\\text{produit en croix}}$, $A\\times D=B\\times C$, pour $x\\neq 2$ et $x\\neq 0$.",
+					"Le produit en croix multiplie le numérateur de l'un par le dénominateur de l'autre ; sans les valeurs interdites, on risque de garder une fausse solution."
+				]
+			},
+			"hint": "Commence toujours par la valeur interdite : une solution qui lui est égale est rejetée."
+		},
+		{
+			"statement": "En résolvant $\\dfrac{x^2-9}{x-3}=0$, on trouve que le numérateur s'annule pour $x=3$ ou $x=-3$. On conclut :\n\n```choix\n- $S=\\{-3\\}$ : $3$ est la valeur interdite, elle est rejetée\n- $S=\\{-3\\,;3\\}$\n- $S=\\{3\\}$\n- $S=\\varnothing$, car le numérateur et le dénominateur s'annulent tous les deux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3$ annule le dénominateur : le quotient n'y existe pas, $3$ est $\\textcolor{{{color:primary.0}}}{\\text{rejetée}}$. Seul $-3$ convient.",
+					"$-3$ annule le numérateur sans annuler le dénominateur : c'est bien une solution."
+				]
+			},
+			"hint": "Commence toujours par la valeur interdite : une solution qui lui est égale est rejetée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "valeur interdite, puis numérateur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : valeur interdite gardée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : numérateur = dénominateur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur nul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "A = k B",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 5 non distribué",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient nul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "x = a/b",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient renversé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraction",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "valeurs interdites, produit en croix",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : croix mal faite",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : termes égalés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : valeurs interdites oubliées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "rejeter la valeur interdite",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : valeur interdite gardée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : seulement 3",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune solution",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phase 0 du lot validée._
+_Mis à jour le 2026-12-15, PR du lot ouverte._
 
-- **État** : phase 0 validée par David ; lot en cours d'écriture (13 neufs, 8 publiés à compléter) · **Prochaine
-  action** : specs vertes, simulation, essai local, PR du lot · **En attente de David** : rien · **Pièges** : bilan 1
-  rangé sous « tableau de signes » (aucun nœud commun, validé) · **Worktree / branche** :
-  `../ubumaths-wt-series-seconde-signe`, `feat/series-seconde-signe`.
+- **État** : lot écrit et vérifié (13 neufs, 8 publiés complétés), PR du lot en cours · **Prochaine action** : après
+  le merge, worktree de rangement : David lance `create-questions --publier` puis `update-published-questions --lot
+series-2de-signe --publier` ; migration de rangement · **En attente de David** : ces deux écritures en prod ·
+  **Pièges** : bilan 1 rangé sous « tableau de signes » (validé) ; 10 variations de tableaux de signes reçoivent des
+  `blanks` vides (nécessaires aux erreurs prévues) · **Worktree / branche** : `../ubumaths-wt-series-seconde-signe`,
+  `feat/series-seconde-signe`.
 
 ---
 
@@ -133,3 +135,18 @@ simulation, essai en base locale, brouillons créés en prod par David, migratio
   8 publiés à compléter).
 - 2026-12-15 : phase 0 validée par David (« oui ») ; worktree `../ubumaths-wt-series-seconde-signe` (branche
   `feat/series-seconde-signe`).
+- 2026-12-15 : **13 neufs** (agent `pedagogy-expert`, `docs/wip/questions/series-seconde-signe.py` →
+  `scripts/questions/2-series-signe/`) : 13 `question:specs` en code 0, aucun avertissement ; erreurs de P1, P2
+  parcourues sur les 92 tirages (0 coïncidence avec la réponse ni entre erreurs) ; simulation prod : 13 à créer, 0
+  refus. Écarts : pas d'`exerciseInstruction` (aucun énoncé n'est une formule seule) ; « valeur interdite incluse »
+  seulement en P2 v2 (ailleurs hors du domaine), remplacée par « contexte oublié » ; M2 : l'élève qui place les 0
+  avant les signes est jugé faux (à voir à la relecture). Essai local (copie) : 13 brouillons ; aperçus admin de C1,
+  M4, P1 sur petit téléphone, 0 erreur de console ; verso de C1 : tableau dessiné, colonne +∞ en défilement sur
+  iPhone SE.
+- 2026-12-15 : **8 publiés** (agent `pedagogy-expert`, `docs/wip/questions/series-seconde-signe-publies.py` →
+  `scripts/questions/2-series-signe-publies/`, lot `series-2de-signe`) : 148 erreurs prévues sur 50 cases, 176 specs,
+  toutes vertes, plus aucun avertissement ; 456 000 tirages par le vrai juge, aucune erreur jugée juste ; doublons
+  inertes (jamais la réponse) quand r = ±1 (16 à 18 %), 9ed8c72e v0 (18 %), f0163416 v6 (ordonnée à l'origine = ±r
+  pour une pente ±1 : 58 %). Contrôle de diff : seuls `expectedErrors`, des `blanks` vides sur les 10 variations à
+  tableau (sans eux, « Blank count mismatch ») et des specs ajoutées. Simulation : 8 cibles, aucun refus. Conflit
+  avec `main` dans `update-published-questions.ts` résolu en gardant tous les lots, simulation rejouée.
