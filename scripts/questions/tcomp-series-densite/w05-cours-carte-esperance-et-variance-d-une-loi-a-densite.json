@@ -1,0 +1,49 @@
+{
+	"id": "e79af423-a711-4328-9481-94bdedaace17",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > espérance et variance",
+		"point": "TCOMP-310"
+	},
+	"title": "Cours : espérance et variance d'une loi à densité (carte)",
+	"description": "Carte de cours : E(X) = intégrale de x f(x) ; V(X) = intégrale de (x − E(X))² f(x) ; σ = √V ; la somme Σ xᵢpᵢ devient une intégrale ; exemple 2x sur [0 ; 1]",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$X$ a pour densité $f$ sur $[a\\,;b]$. Comment s'écrivent son espérance, sa variance et son écart type ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$X$ a pour densité $f$ sur $[a\\,;b]$. Son **espérance** est $E(X)=\\displaystyle\\int_a^b x\\,f(x)\\,\\mathrm{d}x$.",
+					"Sa **variance** est $V(X)=\\displaystyle\\int_a^b\\left(x-E(X)\\right)^2f(x)\\,\\mathrm{d}x$, et son **écart type** $\\sigma(X)=\\sqrt{V(X)}$.",
+					"C'est le passage du discret au continu : pour une loi discrète, $E(X)=\\sum x_ip_i$ et $V(X)=\\sum\\left(x_i-E(X)\\right)^2p_i$ ; la somme devient une intégrale, la probabilité $p_i$ devient $f(x)\\,\\mathrm{d}x$.",
+					"Le piège : $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$ vaut toujours $1$ ; pour l'espérance, on intègre $x\\,f(x)$, pas $f(x)$.",
+					"Exemple : $f(x)=2x$ sur $[0\\,;1]$ : $E(X)=\\displaystyle\\int_0^1 2x^2\\,\\mathrm{d}x=\\dfrac{2}{3}$."
+				]
+			},
+			"hint": "Pense aux formules d'une loi discrète : que devient la somme ?"
+		},
+		{
+			"statement": "Pour une loi discrète, $E(X)=\\sum x_ip_i$. Que devient cette formule pour une variable $X$ de densité $f$ sur $[a\\,;b]$ ? Calcule $E(X)$ pour $f(x)=2x$ sur $[0\\,;1]$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$X$ a pour densité $f$ sur $[a\\,;b]$. Son **espérance** est $E(X)=\\displaystyle\\int_a^b x\\,f(x)\\,\\mathrm{d}x$.",
+					"Sa **variance** est $V(X)=\\displaystyle\\int_a^b\\left(x-E(X)\\right)^2f(x)\\,\\mathrm{d}x$, et son **écart type** $\\sigma(X)=\\sqrt{V(X)}$.",
+					"C'est le passage du discret au continu : pour une loi discrète, $E(X)=\\sum x_ip_i$ et $V(X)=\\sum\\left(x_i-E(X)\\right)^2p_i$ ; la somme devient une intégrale, la probabilité $p_i$ devient $f(x)\\,\\mathrm{d}x$.",
+					"Le piège : $\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$ vaut toujours $1$ ; pour l'espérance, on intègre $x\\,f(x)$, pas $f(x)$.",
+					"Exemple : $f(x)=2x$ sur $[0\\,;1]$ : $E(X)=\\displaystyle\\int_0^1 2x^2\\,\\mathrm{d}x=\\dfrac{2}{3}$."
+				]
+			},
+			"hint": "La somme devient une intégrale ; p_i devient f(x) dx."
+		}
+	],
+	"testSpecs": []
+}

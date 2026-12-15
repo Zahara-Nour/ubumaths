@@ -1,0 +1,180 @@
+{
+	"id": "46865530-787a-4fb4-8b43-9acd1e06d01b",
+	"rangement": {
+		"noeud": "Probabilités > Autres lois > loi uniforme continue",
+		"point": "TCOMP-373"
+	},
+	"title": "Cours : la loi uniforme sur [a ; b] (choix)",
+	"description": "Choix : loi uniforme sur [a ; b] : E(X) = (a + b)/2, le milieu ; P(c ⩽ X ⩽ d) = (d − c)/(b − a), rapport des longueurs ; F(x) = (x − a)/(b − a)",
+	"grades": ["T_COMP"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi uniforme sur $[a\\,;b]$, avec $a<b$. Son espérance $E(X)$ vaut :\n\n```choix\n- $\\dfrac{a+b}{2}$\n- $\\dfrac{b-a}{2}$\n- $a+b$\n- $\\dfrac{(b-a)^2}{12}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X)=\\dfrac{a+b}{2}$ : le **milieu** de $[a\\,;b]$, comme la densité est constante.",
+					"Le piège : $\\dfrac{b-a}{2}$ est la demi-longueur de l'intervalle, pas son milieu ; $\\dfrac{(b-a)^2}{12}$ est la variance."
+				]
+			},
+			"hint": "Où se trouve le centre de l'intervalle $[a\\,;b]$ ?"
+		},
+		{
+			"statement": "$X$ suit la loi uniforme sur $[a\\,;b]$, avec $a<b$. Pour $a\\leqslant c\\leqslant d\\leqslant b$, $P(c\\leqslant X\\leqslant d)$ vaut :\n\n```choix\n- $\\dfrac{d-c}{b-a}$\n- $d-c$\n- $\\dfrac{d}{b}$\n- $\\dfrac{1}{b-a}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est l'aire du rectangle de base $d-c$ et de hauteur $\\dfrac{1}{b-a}$ : le rapport des longueurs $\\dfrac{d-c}{b-a}$.",
+					"Le piège : $d-c$ oublie la hauteur du rectangle (ce nombre peut dépasser $1$) ; $\\dfrac{1}{b-a}$ est la densité, pas une probabilité."
+				]
+			},
+			"hint": "La densité est constante : une probabilité est l'aire d'un rectangle de hauteur $\\dfrac{1}{b-a}$."
+		},
+		{
+			"statement": "$X$ suit la loi uniforme sur $[a\\,;b]$, avec $a<b$. Pour $x$ dans $[a\\,;b]$, sa fonction de répartition $F(x)=P(X\\leqslant x)$ vaut :\n\n```choix\n- $\\dfrac{x-a}{b-a}$\n- $\\dfrac{x}{b-a}$\n- $\\dfrac{1}{b-a}$\n- $\\dfrac{x-a}{b}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$F(x)=P(a\\leqslant X\\leqslant x)=\\dfrac{x-a}{b-a}$ : longueur de $[a\\,;x]$ sur longueur de $[a\\,;b]$. On vérifie $F(a)=0$ et $F(b)=1$.",
+					"Le piège : $\\dfrac{x}{b-a}$ oublie que l'intervalle part de $a$, et ne vaut pas $0$ en $a$ ; $\\dfrac{1}{b-a}$ est la densité."
+				]
+			},
+			"hint": "La densité est constante : une probabilité est l'aire d'un rectangle de hauteur $\\dfrac{1}{b-a}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(a + b)/2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (b − a)/2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a + b",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : variance",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(d − c)/(b − a)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : d − c",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : d/b",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1/(b − a)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(x − a)/(b − a)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x/(b − a)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1/(b − a)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (x − a)/b",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

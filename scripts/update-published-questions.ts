@@ -41,7 +41,8 @@
  *          proportionnalite-erreurs-6, equations-espace-erreurs-tspe, equa-diff-erreurs-tcomp,
  *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3, symetrie-erreurs-6,
  *          series-2de-variations, integration-erreurs-tcomp, equa-diff-erreurs-tspe,
- *          vecteurs-erreurs-3, perimetres-aires-erreurs-6, series-2de-statistiques
+ *          vecteurs-erreurs-3, perimetres-aires-erreurs-6, series-2de-statistiques,
+ *          densite-erreurs-tcomp
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -363,6 +364,21 @@ const INTEGRATION_ERREURS_TCOMP: readonly string[] = [
 	'e206964d-c612-43df-a086-33b6180bd14b', // 5 « Aire d'une figure composée : retrancher »
 	'f26151ff-9b70-414b-9c92-b53a1839bd79', // T_SPE,T_COMP « Interpréter une intégrale en contexte »
 	'f3ae46e9-f305-429e-b9e9-f33d0062b7f0' // 5 « Calcul de l'aire d'un triangle rectangle. »
+];
+
+const DENSITE_ERREURS_TCOMP: readonly string[] = [
+	'2af6296f-7863-40db-89de-eda542be5e45', // 1_SPE « Variance à partir de la loi »
+	'2bf630e5-d983-4123-a5b8-17a9a0eddbe6', // 1_TECHNO,1_SPE,T_COMP « Simuler un échantillon d'une loi de Bernoulli »
+	'3cfcc718-445a-42f5-8d5e-fe4d8339f4bf', // T_COMP « Loi à densité : constante de normalisation »
+	'441d7ed2-54b2-4100-a26c-25ff1913fc33', // T_COMP « Loi uniforme sur [a ; b] : temps d'attente moyen »
+	'63ee5d66-5623-4020-9be4-babbe6df97e6', // T_COMP « Loi exponentielle : durée moyenne »
+	'6b26aba3-ed27-43e3-97b9-3c6716b09975', // T_COMP « Loi à densité : probabilité = aire sous la courbe »
+	'88202a40-9bce-48f8-8c2c-6e1266e92a26', // T_COMP « Loi exponentielle : absence de mémoire »
+	'89e16891-1301-4b1c-af75-a8f03ba0dcdb', // T_COMP « Loi uniforme sur [a ; b] : probabilités »
+	'bad86bec-f4e9-4b2d-b238-7a7339e3f77f', // 1_SPE « Écart-type : valeur exacte »
+	'c6b5894c-c753-4dc4-b92b-18702b1f1f81', // T_COMP « Loi exponentielle : probabilités »
+	'd9ac0141-321b-47a0-abf4-8be4f710b0e1', // T_COMP « Loi uniforme sur [0 ; b] : fonction de répartition »
+	'df88eea9-eb08-427a-9d19-6037a481ad40' // T_COMP « Espérance d'une loi à densité par une intégrale »
 ];
 
 const EQUA_DIFF_ERREURS_TCOMP: readonly string[] = [
@@ -1054,6 +1070,10 @@ const LOTS: Record<string, Lot> = {
 	'integration-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-integration-erreurs',
 		cibles: INTEGRATION_ERREURS_TCOMP
+	},
+	'densite-erreurs-tcomp': {
+		dossier: 'scripts/questions/tcomp-series-densite-erreurs',
+		cibles: DENSITE_ERREURS_TCOMP
 	},
 	'series-2de-arithmetique': {
 		dossier: 'scripts/questions/2-series-arithmetique-publies',
