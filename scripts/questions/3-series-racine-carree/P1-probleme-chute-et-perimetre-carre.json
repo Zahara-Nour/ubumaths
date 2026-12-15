@@ -1,0 +1,194 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Problème : la chute d'un objet et le périmètre d'un carré",
+	"description": "Durée de chute d = 5t² (solution négative écartée), périmètre d'un carré d'aire donnée",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lâche une pierre du haut d'une falaise de ${{eval:5*m}}$ m. Pendant la chute, la distance parcourue (en mètres) au bout de $t$ secondes est $d=5t^2$.\n\nArrondie au dixième, la durée de la chute est $t\\approx ?~\\unit{s}$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..40"
+				}
+			],
+			"conditions": ["floor(sqrt(m))^2 != m", "m != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(sqrt(m)))/10;d}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"message": "Tu as trouvé $t^2$ : il reste à prendre sa racine carrée.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(5*m)/5))/10;d}}",
+							"message": "On isole d'abord $t^2$ en divisant par $5$, puis on prend la racine carrée du résultat : la racine se prend après la division.",
+							"label": "Racine avant la division"
+						},
+						{
+							"answer": "{{eval:round(10*(sqrt(5*m)))/10;d}}",
+							"message": "Tu as oublié le $5$ de la formule : on isole d'abord $t^2$ en divisant par $5$.",
+							"label": "Facteur 5 oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pierre touche le sol quand $d={{eval:5*m}}$ : $5t^2={{eval:5*m}}$, donc $t^2={{m}}$.",
+					"$t^2={{m}}$ a deux solutions, $\\sqrt{ {{m}} }$ et $-\\sqrt{ {{m}} }$ ; une durée est positive : on écarte $-\\sqrt{ {{m}} }$.",
+					"$t=\\sqrt{ {{m}} }\\approx\\textcolor{{{color:primary.0}}}{{{eval:round(10*(sqrt(m)))/10;d}}~\\unit{s}}$."
+				]
+			},
+			"hint": "Écris l'équation qui dit que la pierre a parcouru toute la hauteur, puis isole $t^2$."
+		},
+		{
+			"statement": "Un carré a une aire de ${{eval:c*c}}~\\unit{cm^2}$.\n\nSon périmètre est $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "3..15"
+				}
+			],
+			"conditions": ["c != 4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"message": "Tu as trouvé la longueur du côté : le périmètre en vaut quatre.",
+							"label": "Côté au lieu du périmètre"
+						},
+						{
+							"answer": "{{eval:c*c/4;d}}",
+							"message": "Diviser l'aire par $4$ ne donne pas le côté : le côté est la racine carrée de l'aire.",
+							"label": "Aire divisée par 4"
+						},
+						{
+							"answer": "{{eval:4*c*c}}",
+							"message": "Le périmètre se calcule avec le côté, pas avec l'aire : prends d'abord la racine carrée de l'aire.",
+							"label": "Aire multipliée par 4"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté $c$ vérifie $c^2={{eval:c*c}}$, et $c$ est positif : $c=\\sqrt{ {{eval:c*c}} }={{c}}$ cm.",
+					"Le périmètre vaut $4\\times{{c}}=\\textcolor{{{color:primary.0}}}{ {{eval:4*c}}~\\unit{cm} }$."
+				]
+			},
+			"hint": "Trouve d'abord la longueur du côté."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : 50 m",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10"
+			},
+			"answers": ["3{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé $t^2$ : il reste à prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur : racine avant la division",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10"
+			},
+			"answers": ["1{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On isole d'abord $t^2$ en divisant par $5$, puis on prend la racine carrée du résultat : la racine se prend après la division."
+			}
+		},
+		{
+			"description": "Erreur : facteur 5 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10"
+			},
+			"answers": ["7{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le $5$ de la formule : on isole d'abord $t^2$ en divisant par $5$."
+			}
+		},
+		{
+			"description": "v1 : aire 36",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : côté",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la longueur du côté : le périmètre en vaut quatre."
+			}
+		},
+		{
+			"description": "Erreur : aire ÷ 4",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser l'aire par $4$ ne donne pas le côté : le côté est la racine carrée de l'aire."
+			}
+		},
+		{
+			"description": "Erreur : 4 × aire",
+			"variationIndex": 1,
+			"variables": {
+				"c": "6"
+			},
+			"answers": ["144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le périmètre se calcule avec le côté, pas avec l'aire : prends d'abord la racine carrée de l'aire."
+			}
+		}
+	]
+}
