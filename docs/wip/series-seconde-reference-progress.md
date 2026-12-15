@@ -4,15 +4,14 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : PR #4124 mergée (ids des 17 brouillons ; migrations `20261215101320` rangement des 17 neufs et
-  `20261215101717` déplacement de `5eec6d7d` sous « signe » + 2-329), worktree retiré ; **migrations PAS encore en
-  prod** · **Prochaine action** : `db:migrate` quand plus aucune migration d'une autre session n'est en attente
-  (relevé du 2026-12-15 : `20261215101126` et `20261215101133` de `series-3e-fonctions-affines`, en attente aussi) ;
-  vérifier d'abord `pnpm exec supabase migration list --linked` ; puis relecture par David dans `/dev/modeles`
-  (`?noeud=` des brouillons ; série de relecture pour les 31 publiés) · **En attente de David** : qui lance
-  `db:migrate` (les 4 migrations ensemble, ou celles de 3e d'abord) · **Pièges en cours** : modèle de chapitre en
-  `draft` ; A3 v2 (k = 0) deux erreurs faibles (ℝ, [0 ; +∞[) à montrer ; P1 v1 « au plus » ; V294 · **Worktree /
-  branche** : aucun (dépôt principal pour `db:migrate`).
+- **État** : 4 migrations en prod ; 17 brouillons rangés sous « Fonctions » (2de) ; série de relecture des 31 publiés
+  enregistrée par David (`7bf25d64`, `scripts/series/2-relecture-reference-publies.json`) · **Prochaine action** :
+  quand David a relu, lire les verdicts dans `question_template_reviews` (ceux dont `reviewed_at` suit l'écriture du
+  lot), corriger les « À revoir », puis publier les 17 brouillons et les séries du chapitre · **En attente de David** :
+  relecture dans `/dev/modeles` : brouillons `?noeud=2~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft` (20, dont 3
+  d'avant le chantier) ; publiés `?serie=7bf25d64-17c2-4480-9308-f86365709495` · **Pièges en cours** : modèle de
+  chapitre en `draft` ; A3 v2 (k = 0) deux erreurs faibles (ℝ, [0 ; +∞[) à montrer ; P1 v1 « au plus » ; V294 ·
+  **Worktree / branche** : aucun (retiré après la PR de la série).
 
 ---
 
@@ -218,3 +217,6 @@ la PR du lot range les 17 neufs (question d'accès : aucune, seul le rangement d
   migration → L199, C69.
 - 2026-12-15 : PR #4124 mergée (CI : `deploy-prod.test.ts` hors délai une fois, vert à la relance). `db:migrate` non
   lancé : deux migrations de `series-3e-fonctions-affines` sont en attente aussi.
+- 2026-12-15 : `db:migrate` lancé par David : les 4 migrations (dont les 2 de `series-3e-fonctions-affines`) en prod.
+  Série de relecture des 31 publiés écrite, dans l'ordre des parties ; simulation verte.
+- 2026-12-15 : série de relecture enregistrée en prod par David : `7bf25d64-17c2-4480-9308-f86365709495`.

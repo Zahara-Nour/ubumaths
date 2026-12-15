@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après #4123 (garde de rédaction)._
+_Mis à jour le 2026-12-15, phase 0 de l'étape 3 (R3)._
 
-- **État** : étape 1 faite et étendue (R10 : consignes communes à l'impératif en `exerciseInstruction`, liste fermée ; affichage selon le support ; équations `Résous.`, ℝ implicite, `x = ?` collège / `S = ?` lycée) ; doc `enonces-redaction.md` + skills à jour ; **#4123 mergée** : `create-questions` refuse un modèle neuf qui ne suit pas la règle (`statementStyleIssues`), avertit pour un modèle en base · **Prochaine action** : étape 2 (R1 : 7 `feedback` supprimés, 2 énoncés de durées en phrase à trou), puis étape 3 (R3) ; la reprise de l'existant (étape 6) est **automatisée au maximum** (David), point de départ : 528 modèles relevés par la garde (478 consignes communes, 48 « Résous dans ℝ », 12 équations de lycée) · **En attente de David** : rien pour l'étape 2 ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 (résultat attendu / correction simple) ; `expected-result.ts` = correction simple (renommer à l'étape 3) ; la garde n'est PAS dans `checkTemplate` (publication par le prof libre) ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, démonstration, périmé) ; étape avec code → nouveau worktree depuis `origin/main`
+- **État** : étapes 1 (#4123) et 2 (R1, #4128, migration jouée en prod) faites · **Prochaine action** : étape 3 (R3), **phase 0 écrite (§ Étape 3), en attente de David** ; puis code dans `ubumaths-wt-corrections-modeles-r3` (`feat/correction-simple-lignes`) ; reprise de l'existant (étape 6) automatisée au maximum, 528 modèles relevés par la garde · **En attente de David** : S1–S3 de la phase 0 de l'étape 3 ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 (résultat attendu / correction simple) ; sur `CorrectionCard`, l'énoncé rempli **tient lieu d'énoncé** (`showStatement`) : couper les lignes sans case les ferait disparaître de la carte ; la garde n'est PAS dans `checkTemplate` ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, périmé), `ubumaths-wt-corrections-modeles-r3` (étape 3)
 
 ## Origine
 
@@ -191,6 +191,35 @@ Remarques de David (2026-12-14), à traiter :
   à la réponse de l'élève ; **correction** concise ↔ détaillée inchangée. Dans ce journal, « réponses seules »
   (R4, R6) se lit désormais « résultat attendu ».
 
+## Étape 3 (R3) : phase 0 (en attente de David)
+
+Code lu : `expected-result.ts` (`statementLines`, `buildAnswers`), `ExpectedResultView`, `CorrectionCard`
+(l'énoncé rempli remplace l'énoncé : `showStatement` faux dès qu'il y a `filled-statement`).
+
+Comportements proposés (exemple : « Léa achète 3 pizzas à 12 € l'une.⏎Elle paie ? €. ») :
+
+- **N1, juste (36)** : au-dessus, les lignes sans case, telles quelles (« Léa achète 3 pizzas à 12 € l'une. »),
+  comme la consigne d'un calcul R1 aujourd'hui ; dessous, la correction simple : « Elle paie **36** €. » en vert.
+- **N2, faux (30)** : les lignes sans case, puis « Elle paie **36** €. » (solution), puis « Ta réponse : 30 » en
+  rouge, sans la phrase recopiée.
+- **N3, plusieurs cases** : « Ta réponse : 4 ; 7 », chaque valeur colorée selon son statut, case vide « …… ».
+- **N4** : calcul R1 (`3 + 5 ≠ 9`, `= 8`) inchangé. **N5** : sans réponse (dos de flash-card, avant
+  l'étape 4), seulement les lignes à cases, remplies (le recto montre l'énoncé).
+- **L1** : « ligne » = ligne du texte ; un bloc qui ne se coupe pas est gardé entier dès qu'il porte une case :
+  formule `$$…$$` sur plusieurs lignes, tableau, bloc ```choix (la question du QCM reste au-dessus).
+- **L2** : énoncé d'une seule ligne : rien au-dessus, comme aujourd'hui. Figures, constructions, tableaux de
+  signes : inchangés (déjà à part).
+- **E1** : instance inattendue → comme aujourd'hui (R10, réponses attendues seules).
+
+Questions :
+
+- **S1** : sur la carte de correction, les lignes sans case restent-elles au-dessus (recommandé : la carte se lit
+  seule, résultats d'un contrôle, aperçu du prof), ou disparaissent-elles ?
+- **S2** : plusieurs valeurs dans « Ta réponse » séparées par « ; » (recommandé), ou une valeur par ligne ?
+- **S3** : renommage R9 : `expected-result.ts` → `simple-correction.ts` (`buildSimpleCorrection`,
+  `SimpleCorrectionView`, `simple-correction-markdown.ts`, tests), dans la même PR, commit à part ; le nom
+  « résultat attendu » est libéré pour l'étape 4.
+
 ## Questions de phase 0 (en attente de David)
 
 - **Q1 : sort du journal `correction-concise-detaillee`.** Ce chantier reprend-il ses lots 2 et 4, son journal
@@ -208,6 +237,8 @@ Remarques de David (2026-12-14), à traiter :
 
 ## Journal
 
+- 2026-12-15 : étape 3 (R3), phase 0 écrite ; worktree `ubumaths-wt-corrections-modeles-r3`.
+- 2026-12-15 : étape 2 (R1) — #4128 mergée (7 `feedback` retirés, 2 durées en phrase à trou ; migration générée, test contenu-publie vert, `security-auditor` sans finding bloquant) ; `db:migrate` joué (autorisé par David), vérifié en prod.
 - 2026-12-15 : #4123 mergée (garde `statementStyleIssues` dans `create-questions`, gabarit `lot-c.py` avec `instruction`) ; mesure prod : 528 modèles à reprendre.
 - 2026-12-15 : équations validées (`Résous.`, ℝ implicite, `x = ?` collège, `S = ?` lycée) ; skills `series-chapitre`, `idees-rubrique`, `automatismes`, `couvrir-niveau` (par `couvrir-un-niveau.md`) à jour.
 - 2026-12-15 : Q2-PDF, Q3-cases, liste des consignes communes validées ; reprise automatisée au maximum ; `enonces-redaction.md` complétée.

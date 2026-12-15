@@ -25,6 +25,171 @@ verifie: 2026-12-08
 > « famille A » du référentiel, abandonnée ([ADR 0008](../adr/0008-referentiel-famille-a-abandonne.md)).
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Les révisions font revenir une question **au moment où l'élève est sur le point de l'oublier**. Pour
+chaque modèle de question auquel un élève a répondu, l'appli tient une **mémoire** : depuis quand il
+la connaît, si elle lui est facile, et quand la lui reposer. Une réussite repousse la prochaine fois
+(à peu près 2 jours, puis 11, 46, 163, 497 jours si l'élève réussit à chaque fois) ; un échec la fait
+revenir vite. Le calcul est celui de FSRS, une méthode publiée, utilisée par les logiciels de
+cartes de révision.
+
+Cette mémoire se nourrit de **presque tout ce que l'élève fait** : séries en Flash-cards, Saisie,
+Contrôle blanc ou Course aux nombres, contrôles en ligne, combats de la Descente, Grand Prix,
+Bataille contre le Czar, et bien sûr les révisions elles-mêmes. Elle est **une seule par question et par élève** : réviser une
+question dans un paquet la repousse partout. Les nombres changent à chaque fois : l'élève revoit
+la même sorte de question, pas la même question.
+
+Les questions à revoir sont rangées en **paquets** :
+
+| Paquet                   | D'où viennent les cartes                                                                                      | Où l'élève le trouve                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| **Programme**            | Toute seule : chaque question rattachée à un point du programme, dès que l'élève y répond une fois.           | Par « Réveiller » sur un Mathou de la Chatterie qui a une carte à revoir.     |
+| **Paquet d'un chapitre** | Les questions des séries publiées dans les chapitres visibles de sa classe, recalculées à chaque ouverture.   | Bouton « Réviser ce chapitre (N à revoir) » sur la page du chapitre.          |
+| **Paquet du prof**       | Le prof le compose (questions de la banque, cartes écrites à la main) et l'attribue ; l'élève en a une copie. | Page « Mes Révisions », aujourd'hui sans lien pour y arriver (voir plus bas). |
+| **Paquet personnel**     | L'élève l'écrit lui-même, carte par carte (recto, verso).                                                     | Même page.                                                                    |
+
+Les **questions de cours** (cartes de cours) n'entrent jamais au Programme. Elles reviennent par le
+paquet de leur chapitre, si une série publiée du chapitre les contient.
+
+Le **Programme** range ses cartes en quatre groupes : **À remédier** (ratée la dernière fois, à
+revoir aujourd'hui), **À renforcer** (réussie, mais l'échéance est passée), **En apprentissage**
+(jamais révisée, ou vue une seule fois et pas encore à revoir), **Acquise en mémoire** (réussie
+plusieurs fois, pas encore à revoir). Chaque carte dit sa notion et la date de sa prochaine
+révision. Le même signal s'affiche, point par point, sur la page d'une notion de l'élève, **à
+côté** du verdict d'acquisition : les deux peuvent différer sans se contredire (un point acquis en
+septembre peut être en train de s'oublier en décembre).
+
+<!-- capture: /dashboard/revisions/decks/programme compte=eleve -->
+
+![Le paquet Programme de l'élève : « À remédier », « À renforcer », chaque carte avec sa notion](images/srs-programme.webp)
+
+**Une séance** montre les cartes une à une. L'élève cherche, retourne la carte pour voir la
+correction, puis dit lui-même s'il avait trouvé : **« Pas réussi »** ou **« Réussi »** (touches 1
+et 2 du clavier). Le « Coup de pouce », quand la question en a un, reste permis, mais une réussite
+avec l'aide compte moins (la question revient plus tôt). En fin de séance : cartes révisées,
+réussies, ratées, le taux de réussite, puis ce que la séance a rapporté et les nouvelles de la
+Chatterie.
+
+<!-- capture: /dashboard/revisions/decks/5eed5c01-09f6-48bd-8138-4a17c2cacba5/study?states=relearning&from=programme compte=eleve -->
+
+![Une séance de révision sur téléphone : « Carte 1 sur 5 », la question, la carte à retourner](images/srs-seance.webp)
+
+**Ce que la révision rapporte** (séances d'un paquet, pas d'un chapitre) : une fois par jour, la
+séance qui passe le cap donne **2 gidouilles** et 20 points d'expérience au Palotin, dans la
+limite de son plafond du jour. Le cap : 10 questions travaillées dans la journée, toutes activités
+comprises, ou un paquet vidé après au moins 3. C'est l'effort qui est récompensé, pas la réussite.
+Pendant la séance, le Palotin peut réagir une fois (5 réussites d'affilée, ou 3 erreurs sur une
+même notion), jamais sur la dernière carte.
+
+**Une surveillance des révisions** (anti-triche) existe côté prof : elle repérerait un élève qui
+clique « Réussi » trop vite, en rafale, sans jamais se tromper sur une longue suite, ou bien plus
+souvent qu'il ne réussit les mêmes questions ailleurs. Elle est **éteinte en prod**, et ne marcherait pas rallumée telle quelle.
+
+### Comment s'en servir
+
+**L'élève — le Programme.** Rien à préparer : il se remplit tout seul à mesure que l'élève
+s'entraîne. Sur la page « Programme », « Lancer une session » à côté de « À remédier » ou de
+« À renforcer » révise ce groupe seulement. « Quitter » ramène au Programme.
+
+**L'élève — un chapitre.** Sur la page d'un chapitre de son cours, « Réviser ce chapitre (N à
+revoir) » lance une séance : toutes les questions du chapitre arrivées à échéance, plus au plus
+10 qu'il n'a jamais vues. « Rien à revoir aujourd'hui » quand tout est à jour.
+
+**L'élève — ses paquets.** La page « Mes Révisions » liste ses paquets (onglets « Tous »,
+« Attribués », « Personnels ») avec, pour chacun, le nombre de cartes à réviser, et ses
+chapitres. « Nouveau deck » crée un paquet personnel : un nom, puis « Ajouter une carte » (recto et
+verso, avec un aperçu). Dans un paquet personnel, « Nouvelle section » range les cartes par thème.
+Un paquet attribué par le prof se lit, se révise, mais ne se modifie pas.
+
+**Le prof — un paquet pour ses élèves.** Depuis son tableau de bord, « Gérer les decks » ouvre
+« Gestion des decks SRS ». « Nouveau deck » : un nom, le type « Officiel » ou « Personnel », puis
+des cartes « Depuis la banque » (cocher des questions publiées) ou « Carte personnalisée ». À la
+création, l'appli ouvre « Attribuer un deck » : cocher des élèves (onglet « Galopins ») ou des
+classes entières (onglet « Bataillons »), puis « Attribuer le deck ». Chaque élève reçoit **sa
+copie** ; ce qu'il savait déjà d'une question y est repris, puisque la mémoire est partagée. Une
+page des attributions dit qui l'a reçu (« Reçu » / « Non reçu », avec « Renvoyer »), combien de
+cartes et combien à réviser ; aujourd'hui, aucun lien n'y mène (voir plus bas).
+
+<!-- capture: /dashboard/teacher/srs/decks compte=prof -->
+
+![« Gestion des decks SRS » côté prof : deux paquets ; « Automatismes de la semaine » a été attribué, mais la page compte 0 (L200)](images/srs-paquets-prof.webp)
+
+**Le prof — suivre la mémoire de ses élèves.** Dans le suivi d'un élève, chaque point travaillé
+porte une petite icône du signal (son nom au survol : « À remédier », « À renforcer », « En
+apprentissage », « Acquise », « Non commencée »), à côté du nombre de réussites corrigées et
+déclarées. Le prof voit la mémoire de tous ses élèves, pas seulement celle des paquets qu'il leur a
+donnés.
+
+**Le prof — la surveillance.** Bouton « Acquisition » d'une classe, onglet « Surveillance » :
+les élèves signalés, le motif, le point du programme ; « Détails » et « Marquer comme OK ». Vide
+aujourd'hui, puisque la détection est éteinte.
+
+### Les décisions et pourquoi
+
+- **Une seule mémoire par question et par élève** (décision Q165) : la même question dans le
+  Programme, un paquet du prof et un chapitre n'est pas trois souvenirs différents. Conséquence :
+  un taux de mémorisation par paquet n'aurait pas de sens, il est **fixé à 90 %** (2026-06-10), et
+  le réglage a disparu de l'écran (2026-10-12) ; « Rétention : 90% » reste affiché, pour rien, sur
+  « Attribuer un deck ».
+- **Deux boutons, « Pas réussi » / « Réussi »** (2026-11-11) : avant, quatre notes, de « Échec » à
+  « Facile ». « Aller au plus simple pour les élèves. » Les mêmes boutons servent aux Flash-cards et
+  aux cartes de cours.
+- **Quand l'élève se juge lui-même, seul le meilleur résultat du jour compte** (ADR 0016,
+  2026-09-30) : retenter une carte ratée le même jour ne la fait pas plonger deux fois ; toutes les
+  réponses restent quand même dans le suivi.
+- **Une réponse en QCM ou avec le coup de pouce est une demi-réussite** : la question revient plus
+  tôt, mais le suivi des points du programme la compte réussie (QCM le 2026-11-21, coup de pouce le
+  2026-11-22).
+- **La mémoire n'est écrite que par le serveur** (décision Q171) : un élève ne peut pas repousser
+  lui-même ses échéances, ni créer un Programme ou une copie de paquet du prof.
+- **Le Programme se remplit tout seul et sans les questions de cours** (Q113) : une question de
+  cours se révise avec son chapitre, pas loin de lui.
+- **Le paquet d'un chapitre est calculé, pas copié** (Q112) : une série publiée dans le chapitre y
+  entre aussitôt pour toute la classe ; **10 nouvelles questions au plus par séance** (Q166), pour
+  qu'une séance reste courte.
+- **L'algorithme corrigé le 2026-11-15** : l'ancien calcul gardait une difficulté bloquée et
+  effaçait tout après un premier échec ; les mémoires écrites avant ont été recalculées depuis leur
+  historique, en prod, le 2026-11-16.
+- **La récompense va à l'effort** (2026-10-18 pour le Palotin, 2026-10-24 pour les gidouilles) :
+  10 questions travaillées rapportent autant qu'on les réussisse ou non.
+- **La surveillance ne dit jamais rien à l'élève** : un faux signal accuserait un enfant de 10-12
+  ans ; c'est au prof d'en parler en classe s'il le juge utile.
+- **Paquet du prof rattaché à un chapitre, et « tout réviser la veille d'un contrôle »** : prêts
+  côté serveur, sans écran ; en sommeil, pas abandonnés (2026-10-12).
+
+### Ce qu'on pourrait améliorer
+
+- **La page « Mes Révisions » n'a plus de lien d'entrée** (ni au menu, ni sur le tableau de bord) :
+  l'élève ne trouve ni ses paquets personnels ni ceux du prof. À trancher : remettre une entrée,
+  ou laisser ces pages en sommeil (D54).
+- **Un paquet attribué par le prof n'apparaît jamais comme attribué** sur sa page : compteur « Decks
+  Attribués » à 0, pas de « Voir les attributions », « Modifier » et « Supprimer » encore offerts
+  (L200). Aucun prof n'a encore de paquet en prod.
+- **Les paquets de chapitre disparaissent** de « Mes Révisions » quand les chapitres de la classe
+  portent plusieurs centaines de questions (« Les chapitres n'ont pas pu être chargés ») ; la plus
+  grosse classe en prod en est à 244 (V296).
+- La **surveillance** ne marcherait pas rallumée telle quelle (L126). Et un de ses motifs, « Trop de
+  Easy », ne peut plus se déclencher depuis qu'il n'y a plus que deux boutons.
+- Après une révision, « Sa panse est pleine » ne s'affiche jamais quand le Palotin a atteint son
+  plafond du jour, contrairement aux autres séances (V269).
+- **Vocabulaire de l'écran** : « deck » partout au lieu de « paquet » (« Nouveau deck », « Total
+  Decks », « Retour aux decks », « Gestion des decks SRS »), « templates » et « Template ID » suivi
+  d'un identifiant brut, « Prochaine review : il y a 24 jours », « Easy », « Again », « flag »,
+  « anti-fraud », « breakdown » ; erreurs « Failed to load decks » en anglais ; « attribué » ici,
+  « assigné » là ; « Ratées » en fin de séance pour « Pas réussi ». Tutoiement et vouvoiement mêlés
+  dans la même séance (« Vérifie ta connexion », « Retournez la carte »). Majuscules en trop
+  (« Mes Révisions », « À Réviser »).
+- **Paquets personnels** : on ne peut ni en supprimer un, ni lui ajouter une carte après sa
+  création.
+- La page « Modifier » d'un paquet du prof annonce des cartes « depuis la banque de questions »
+  mais ne propose que la carte personnalisée.
+- Supprimer une section, un paquet, une carte, ou « Marquer comme OK » se confirme par la fenêtre
+  du navigateur, pas par une fenêtre de l'appli.
+- Une séance lancée depuis le Programme finit sur « Retour aux decks », qui mène à « Mes Révisions » et pas au Programme.
+
 ## À quoi ça sert
 
 Faire revenir une question au moment où l'élève est sur le point de l'oublier. Chaque
