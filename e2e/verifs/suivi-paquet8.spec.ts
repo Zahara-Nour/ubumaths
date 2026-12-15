@@ -1228,10 +1228,11 @@ test.describe('#2695 — phrase du type d’erreur', () => {
 			seen.push(label);
 			await typeInto(page, front, ERROR_ANSWERS[label]);
 			await validate(page).click();
-			// La carte se retourne sur CETTE question : sa réponse reste fausse (la note ne change pas)
-			await expect(back).toContainText(`Question ${label} (tirage`);
+			// La carte se retourne sur CETTE question : sa réponse reste fausse (la note ne change pas).
+			// Le verso montre la correction simple (la phrase à trou de D la reprend, ce n'est pas l'énoncé).
+			await expect(back.getByTestId('simple-correction')).toBeVisible();
 			await expect(verdictOf(card)).toHaveText('Faux');
-			await expect(back.getByText('Correction', { exact: true })).toBeVisible();
+			await expect(back.getByTestId('verso-toggle')).toHaveText('Correction');
 			await expect
 				.poll(() => remarksOf(back), { message: `phrases de la question ${label}` })
 				.toEqual(EXPECTED_REMARKS[label]);

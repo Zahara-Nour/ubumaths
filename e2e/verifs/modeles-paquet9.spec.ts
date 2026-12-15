@@ -272,7 +272,7 @@ test.describe('#2944 — le bloc ranger se joue', () => {
 		await shot(page, '2944-ranger-fraction-juste');
 	});
 
-	test('#2944 — même modèle : le piège 0,68 / 0,7 (comparer 68 et 7 comme des entiers) est refusé (Faux), la correction écrit 0,7 = 0,70', async ({
+	test('#2944 — même modèle : le piège 0,68 / 0,7 (comparer 68 et 7 comme des entiers) est refusé (Faux), la correction (bouton « Correction ») écrit 0,7 = 0,70', async ({
 		page
 	}) => {
 		const card = await openSeries(page, COMPARER_RANGER, 3, 2);
@@ -290,6 +290,8 @@ test.describe('#2944 — le bloc ranger se joue', () => {
 		const trap = order.map((i) => (i === petit ? grand : i === grand ? petit : i));
 		await arrange(card, trap);
 		expect(await validate(page, card)).toBe('Faux');
+		// La correction écrite s'ouvre par « Correction » (le verso montre d'abord la correction simple)
+		await card.getByTestId('verso-toggle').click();
 		const back = card.locator('.flip-card-back');
 		await expect(back.getByText(/on ne compare pas/).first()).toBeVisible();
 		await shot(page, '2944-ranger-piege-faux');
@@ -365,7 +367,7 @@ async function seedWithTW(page: Page): Promise<number> {
 	throw new Error('aucune graine de 1 à 60 ne tire « TW »');
 }
 
-test('#2945 — « Préfixes et puissances de 10 », 1 TW = 10^? W : « TW » lu à l’écran, ni \\mathrm ni \\text visibles, dans l’énoncé comme dans la correction', async ({
+test('#2945 — « Préfixes et puissances de 10 », 1 TW = 10^? W : « TW » lu à l’écran, ni \\mathrm ni \\text visibles, dans l’énoncé comme dans la correction (bouton « Correction »)', async ({
 	page
 }) => {
 	test.setTimeout(240_000);
@@ -382,13 +384,25 @@ test('#2945 — « Préfixes et puissances de 10 », 1 TW = 10^? W : « TW » lu
 	await typeInto(page, front.locator('math-field').first(), '5');
 	expect(await validate(page, card)).toBe('Faux');
 	const back = card.locator('.flip-card-back');
+	// Le verso montre d'abord la réponse (la correction simple), puis « Correction » ouvre les étapes
+	await expect(back.getByTestId('simple-correction')).toBeVisible();
+	await back.locator('math-span, math-field').first().scrollIntoViewIfNeeded();
+	await page.waitForTimeout(600);
+	const answerRendered = await renderedMath(back);
+	expect(
+		answerRendered.filter((t) => t.includes('TW')).length,
+		'« TW » dans la correction simple'
+	).toBeGreaterThanOrEqual(1);
+	for (const text of answerRendered) expectNoRawLatex(text, 'correction simple');
+	await card.getByTestId('verso-toggle').click();
+	await expect(back.getByTestId('simple-correction')).toHaveCount(0);
 	await back.locator('math-span, math-field').first().scrollIntoViewIfNeeded();
 	await page.waitForTimeout(600);
 	const backRendered = await renderedMath(back);
 	expect(
 		backRendered.filter((t) => t.includes('TW')).length,
-		'« TW » dans la réponse, la correction et le rappel des préfixes'
-	).toBeGreaterThanOrEqual(2);
+		'« TW » dans la correction écrite et le rappel des préfixes'
+	).toBeGreaterThanOrEqual(1);
 	for (const text of backRendered) expectNoRawLatex(text, 'correction');
 	await shot(page, '2945-tw-correction');
 
@@ -726,7 +740,7 @@ test('#2946 @clavier-mathlive — « Résoudre |x − a| > r », v1 : la réunio
 // #2869 — « Les faces d'une pyramide », variation 3, au téléphone
 // ============================================================================
 
-test('#2869 — « Les faces d’une pyramide » (CM1), variation 3 : réponse fausse, la correction passe à la ligne sans déborder, seul « triangles » est en couleur', async ({
+test('#2869 — « Les faces d’une pyramide » (CM1), variation 3 : réponse fausse, la correction (bouton « Correction ») passe à la ligne sans déborder, seul « triangles » est en couleur', async ({
 	page
 }) => {
 	const card = await openSeries(page, PYRAMIDE, 1, 2);
@@ -740,6 +754,8 @@ test('#2869 — « Les faces d’une pyramide » (CM1), variation 3 : réponse f
 		card.locator('.flip-card-front [role="radio"]').filter({ hasText: 'Sa base est un carré.' })
 	);
 	expect(await validate(page, card)).toBe('Faux');
+	// La correction écrite s'ouvre par « Correction » (le verso montre d'abord la correction simple)
+	await card.getByTestId('verso-toggle').click();
 	const back = card.locator('.flip-card-back');
 	const lastStep = back.getByText(/Ce qui est toujours vrai/).first();
 	await lastStep.scrollIntoViewIfNeeded();

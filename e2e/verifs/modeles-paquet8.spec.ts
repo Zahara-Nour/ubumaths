@@ -530,12 +530,14 @@ test.describe('#2706 — problèmes au CM1', () => {
 		await shot(page, '2706-problemes-cm1');
 	});
 
-	test('#2706 — « Problèmes parties-tout (jusqu’à 999 999) » : répondre faux montre le schéma en barres du corrigé, lisible, avec « ? » sur la partie cherchée', async ({
+	test('#2706 — « Problèmes parties-tout (jusqu’à 999 999) » : répondre faux puis ouvrir « Correction » montre le schéma en barres du corrigé, lisible, avec « ? » sur la partie cherchée', async ({
 		page
 	}) => {
 		const card = await openSeries(page, PARTIES_TOUT, 1, 0);
 		await typeInto(page, card.locator('.flip-card-front math-field').first(), '7');
 		expect(await validate(page, card)).toBe('Faux');
+		// Le verso montre d'abord la correction simple : le schéma est dans la correction écrite
+		await card.getByTestId('verso-toggle').click();
 		const figure = card.locator('svg.schema-barres-figure').first();
 		await figure.scrollIntoViewIfNeeded();
 		await expect(figure).toBeVisible();
@@ -619,7 +621,7 @@ test.describe('#2698 — périmètres au CM1', () => {
 // #2764 — corrigé de « Maximum local », variation 3
 // ============================================================================
 
-test('#2764 — « Maximum local d’une fonction polynôme de degré 3 », variation 3 : corrigé en 5 étapes ; la 2e « racines évidentes… f′(p) = … = 0 et f′(q) = … = 0 » sans « + − », la 3e « Donc f′(x) = 6(x − p)(x − q) » ; tableau et maximum présents', async ({
+test('#2764 — « Maximum local d’une fonction polynôme de degré 3 », variation 3 : « Correction » ouverte, corrigé en 5 étapes ; la 2e « racines évidentes… f′(p) = … = 0 et f′(q) = … = 0 » sans « + − », la 3e « Donc f′(x) = 6(x − p)(x − q) » ; tableau et maximum présents', async ({
 	page
 }) => {
 	const card = await openSeries(page, MAXIMUM_LOCAL, 1, 2);
@@ -628,6 +630,8 @@ test('#2764 — « Maximum local d’une fonction polynôme de degré 3 », vari
 	await typeInto(page, fields.nth(0), '9');
 	await typeInto(page, fields.nth(1), '9');
 	expect(await validate(page, card)).toBe('Faux');
+	// Le verso montre d'abord la correction simple : les étapes s'ouvrent par « Correction »
+	await card.getByTestId('verso-toggle').click();
 	const correction = card
 		.locator('[data-testid="correction-view"]:visible, .flip-card-back')
 		.first();

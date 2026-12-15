@@ -296,7 +296,7 @@ const validate = (page: Page): Locator =>
 /** Le verdict affiché au verso d'une carte (« Juste », « Faux », « ½ point ») */
 const verdictOf = (card: Locator): Locator => card.getByText(/^(Juste|Faux|½ point)$/).first();
 
-test('#2565 — forme Saisie : une question à la fois, ni chrono ni retournement avant « Valider », la carte se retourne seule (réponse, verdict, correction) ; « Suivante » puis « Terminer » ; valider à vide montre la réponse', async ({
+test('#2565 — forme Saisie : une question à la fois, ni chrono ni retournement avant « Valider », la carte se retourne seule (réponse, verdict ; la correction par le bouton « Correction ») ; « Suivante » puis « Terminer » ; valider à vide montre la réponse', async ({
 	page
 }) => {
 	test.setTimeout(240_000);
@@ -311,7 +311,8 @@ test('#2565 — forme Saisie : une question à la fois, ni chrono ni retournemen
 	// Question 1 : une seule question à l'écran, pas de chrono, pas de bouton de retournement
 	await expect(page.getByTestId('typing-position')).toHaveText('Question 1 / 3');
 	await expect(page.locator('.timer-container')).toHaveCount(0);
-	await expect(card.getByRole('button')).toHaveText(['Valider']);
+	// Au recto seulement : le verso (inerte, hors de vue) porte déjà son bouton « Correction »
+	await expect(card.locator('.flip-card-front').getByRole('button')).toHaveText(['Valider']);
 	await expect(card.getByRole('button', { name: 'Voir la correction' })).toHaveCount(0);
 	await expect(next).toHaveCount(0);
 
@@ -324,8 +325,13 @@ test('#2565 — forme Saisie : une question à la fois, ni chrono ni retournemen
 	await expect(card.getByText('Ta réponse :')).toBeVisible();
 	await expect(card.locator('.flip-card-back')).toContainText('5');
 	await expect(card.locator('.flip-card-back')).toContainText('7');
-	await expect(card.getByText('Correction', { exact: true })).toBeVisible();
+	// La correction écrite n'est pas d'office au verso : le bouton « Correction » l'ouvre à la place de la réponse
+	await expect(card.getByText('On additionne')).toHaveCount(0);
+	await card.getByTestId('verso-toggle').click();
 	await expect(card.getByText('On additionne')).toBeVisible();
+	await expect(card.getByTestId('verso-toggle')).toHaveText('Réponse');
+	await card.getByTestId('verso-toggle').click();
+	await expect(card.getByText('Ta réponse :')).toBeVisible();
 	await shootPage(page, '2565-saisie-faux');
 	await expect(next).toHaveText(/Suivante/);
 
@@ -333,7 +339,7 @@ test('#2565 — forme Saisie : une question à la fois, ni chrono ni retournemen
 	await next.click();
 	await expect(page.getByTestId('typing-position')).toHaveText('Question 2 / 3');
 	await card.locator('.flip-card-front').waitFor();
-	await expect(card.getByRole('button')).toHaveText(['Valider']);
+	await expect(card.locator('.flip-card-front').getByRole('button')).toHaveText(['Valider']);
 	await typeInto(page, card, '7');
 	await validate(page).click();
 	await expect(verdictOf(card)).toHaveText('Juste');
@@ -345,7 +351,7 @@ test('#2565 — forme Saisie : une question à la fois, ni chrono ni retournemen
 	await validate(page).click();
 	await expect(verdictOf(card)).toHaveText('Faux');
 	await expect(card.locator('.flip-card-back')).toContainText('7');
-	await expect(card.getByText('Correction', { exact: true })).toBeVisible();
+	await expect(card.getByTestId('verso-toggle')).toHaveText('Correction');
 	await expect(next).toHaveText(/Terminer/);
 	await next.click();
 
