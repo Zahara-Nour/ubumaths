@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR du lot ouverte._
+_Mis à jour le 2026-12-15, migration de rangement prouvée, merge lancé._
 
-- **État** : lot complet (14 neufs + erreurs prévues de 20 publiés), vérifié, PR ouverte · **Prochaine action** : au
-  merge, David crée les 14 brouillons en prod (`create-questions --publier`), puis migration de rangement ·
-  **En attente de David** : création des brouillons après le merge · **Pièges** : verso de carte en miroir dans
-  `pnpm voir` WebKit (pas en Chromium) · **Worktree / branche** : `../ubumaths-wt-series-tspe-grands-nombres`,
-  `feat/series-tspe-grands-nombres`.
+- **État** : 14 brouillons créés en prod par David ; migration de rangement `20261215104555` prouvée (test rouge
+  sans, vert avec ; `security-auditor` sans finding bloquant) ; PR #4127 en merge · **Prochaine action** : après le
+  merge, `migration list --linked`, puis `db:migrate` par David ; relecture des 14 brouillons · **En attente de David** :
+  `db:migrate` après le merge · **Pièges** : 4 migrations d'autres chantiers (3e fonctions affines, 2de référence)
+  sont sur `main` et pas en prod : `db:migrate` les pousse aussi · **Worktree / branche** :
+  `../ubumaths-wt-series-tspe-grands-nombres`, `feat/series-tspe-grands-nombres` (retirés au merge).
 
 ---
 
@@ -167,3 +168,15 @@ Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`
   la fin) changent ; `question:specs` 20/20 en code 0, specs vertes, aucun avertissement « aucune erreur prévue ».
 - Simulation `update-published-questions --lot grands-nombres-erreurs-tspe` contre la prod : 20 cibles « à modifier :
   variations, testSpecs », specs vertes ; preuves rouges : les 148 specs ajoutées échouent sur le contenu actuel.
+
+## Brouillons en prod, migration, PR (2026-12-15)
+
+- PR #4127 ouverte (contenu : pas de revue de code). David a créé les 14 brouillons en prod (`create-questions
+--publier`) : 14 créés, 0 mis à jour ; ids commités.
+- `migration-rangement.ts` : 14 « rangé », aucun refus → `20261215104555_questions_tspe_series_grands_nombres_rangement_tags.sql`.
+  Test `migrations-rangement-tags.test.ts` rouge sans elle (5 échecs, tous sur ce fichier), vert avec (753 tests).
+  Question d'accès : personne ne lit rien de neuf (brouillons, aucune policy changée). Prod (lecture) : 14 brouillons
+  `T_SPE`, sans nœud ni point.
+- `security-auditor` : aucun finding bloquant ; additive, gardes « tout ou rien » et rollback justes, aucune donnée
+  d'élève, identique à la migration sœur de la Loi binomiale hors ids. Non bloquant : 4 migrations d'autres chantiers
+  (`20261215101126`, `…101133`, `…101320`, `…101717`) sont sur `main` sans être en prod ; `db:migrate` les pousserait.
