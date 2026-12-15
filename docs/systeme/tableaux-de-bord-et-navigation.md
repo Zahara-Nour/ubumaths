@@ -17,6 +17,145 @@ verifie: 2026-12-13
 
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Une fois connecté, chacun arrive sur **son tableau de bord**. La charpente est la même pour tous :
+un bandeau en haut, une barre d'icônes à gauche, la page au milieu. Le contenu dépend de qui l'on
+est : élève, prof ou admin.
+
+**Le bandeau** porte, sur ordinateur, le nom de l'espace : « Mon cabinet » pour l'élève, « Espace enseignant » pour
+le prof, « Administration » pour l'admin. Dessous, la date du jour selon l'Almanach du Royaume. Sa
+couleur change avec le rôle. On y trouve aussi :
+
+- la **gidouille**, qui ramène à l'accueil du site ;
+- l'**avatar**, qui ouvre « Mon Blason », la page du profil ;
+- sur ordinateur, la **taille du texte**, la **Lecture facilitée** (une police plus lisible, des
+  lettres et des lignes plus espacées), le **mode sombre** et le **plein écran** ;
+- pour le prof, sur ordinateur seulement, l'interrupteur **« Mode Test »** (absent chez un prof qui
+  est lui-même un compte de test) : allumé, toutes les listes d'élèves montrent
+  ses élèves de test au lieu des vrais. Le réglage tient au compte, pas à l'ordinateur : il est le
+  même partout.
+
+<!-- capture: /dashboard compte=prof zone=header -->
+
+![Le bandeau du prof sur ordinateur : « Espace enseignant » et la date de l'Almanach, l'interrupteur « Mode Test », l'avatar, la taille du texte, la Lecture facilitée, le mode sombre et le plein écran](images/tableaux-de-bord-prof.webp)
+
+**La barre latérale** aligne des icônes avec leur nom. Sur téléphone, elle se range dans un menu
+qu'ouvre le bouton en haut à gauche ; ce menu reprend aussi la taille du texte, le thème et la
+Lecture facilitée. Une **pastille** compte les messages non lus et, chez le prof, les demandes de
+cartes VIP en attente. Sur ordinateur, la cloche des notifications est dans la barre. En bas, sous un trait,
+« Mon Blason » et « Quitter le Royaume » (la déconnexion).
+
+- **Élève** : Mon Cabinet (l'accueil), Mes cours, Ma progression, Mon travail, Cahier de textes,
+  Carnet de liaison (ce que reçoivent ses parents), Messages, Conjurés (les amis), Chat, le Marché
+  Polonais quand il est ouvert, La Chatterie, la Trappe à Trésors (l'inventaire), Mes
+  Signalements.
+- **Prof** : Mon Cabinet, Classes, Mes cours, Cahier de textes, Programme, Avancement, Mes contenus,
+  Aide à l'écriture, Recherche, Observations, Export des compétences, Séries, Contrôles en ligne,
+  Mes exercices Python, Mes exercices Blocs, Figures, Récompenses, Modération, Messages, Conjurés,
+  Chat, Administration : vingt-deux entrées, la barre défile.
+- **Admin** : Mon Cabinet, Administration, puis les pages de l'admin : écoles, cours particuliers,
+  utilisateurs, classes, questions, cartes VIP, signalements, « Suivi du site » (le kanban),
+  tâches planifiées, Documentation, Intégrité des données, « Debug » (les pages de démonstration)
+  et réglages.
+
+L'entrée de la page ouverte est **surlignée**. Une rubrique à onglets (Mes contenus, Récompenses,
+Modération…) le reste sur toutes ses pages, et « Mon travail » aussi sur les listes qu'il ouvre :
+toutes les fiches, tous les contrôles, les révisions.
+
+**La page** prend le reste de l'écran. Pendant un chargement, une silhouette grise de la page
+attend à sa place. Quand le signalement est activé, une **petite fourmi**, en bas à droite, ouvre « Signaler un
+problème ». Une
+page qu'on ouvre depuis la barre n'a pas de bouton retour ; une sous-page en a un, au-dessus du
+titre, qui mène toujours à la même page parente.
+
+**L'accueil de l'élève** (« Mon Cabinet »), de haut en bas :
+
+1. tant qu'il n'a ni choisi son Palotin ni fermé le rappel, une invitation à le choisir ;
+2. **« Mon travail »**, réduit à l'urgent : en retard ou à rendre cette semaine, cinq au plus ;
+   « Voir tout » mène à la page entière ;
+3. la tuile **« Ma progression »** : les notions atteintes et en cours, les compétences observées,
+   et les notions « à remédier ». Elle n'apparaît que s'il y a quelque chose à résumer ;
+4. la tuile **« Énigmes »**, avec le nombre d'énigmes résolues (« Découvre les énigmes » à zéro) ;
+5. les tuiles **« Grand Prix »** et **« Bataille contre le Czar »**, pour rejoindre une partie
+   lancée par le prof avec le code affiché au tableau ;
+6. ses **récompenses** : gidouilles, bonus et cartes VIP, et ses avertissements de la période.
+
+<!-- capture: /dashboard compte=eleve -->
+
+![L'accueil de l'élève sur téléphone : le bouton du menu en haut à gauche, l'invitation à choisir son Palotin, puis « Mon travail » réduit à ce qui est à rendre bientôt](images/tableaux-de-bord-eleve.webp)
+
+**L'accueil du prof** (« Espace enseignant ») sert pendant le cours :
+
+- la **période** en cours (trimestre, semestre…), en haut à droite ;
+- le choix de la **classe** (le bloc s'intitule « Ma Bataillon ») : une liste pour choisir la classe et un bouton **« Auto-détecter »**, qui
+  trouve la classe d'après l'emploi du temps, le jour et l'heure. Le week-end, sans emploi du
+  temps ou sans cours à cette heure, il le dit ;
+- une fois la classe choisie, la **roue de la fortune** (tirer un élève au sort ; grisée tant que
+  la classe est vide) et les cinq **cartes VIP** à jouer en classe : Batman & Robin, Mathémagie,
+  Jeu, Help !, Trou de mémoire ;
+- une fois la classe choisie, et s'il y a une période en cours, les **actions rapides** : un
+  tableau des élèves de la classe où, d'un clic, on donne une gidouille ou un bonus (avec sa
+  raison), on ajoute un avertissement, on regarde ses cartes VIP. Cliquer sur le score
+  d'avertissements applique la sanction graduée : trois gidouilles en moins, sinon une carte VIP
+  retirée au hasard, sinon un avertissement. Une petite icône à côté du nom
+  ouvre l'historique de ses récompenses (voir la doc des jeux et de l'économie) ;
+- un accès aux **paquets de révision** (« Gérer les decks »).
+
+**L'accueil de l'admin** surveille la santé du site : état critique, activité des utilisateurs,
+performances et erreurs, contenus et activité des dernières 24 heures, tâches de fond. Un bouton
+« Rafraîchir », et un interrupteur pour le rafraîchir toutes les deux minutes.
+
+### Comment s'en servir
+
+- **L'élève** commence par son accueil : le travail urgent d'abord, puis les tuiles. Toute liste
+  de son espace a une entrée : dans la barre, sur l'accueil (énigmes, Grand Prix, Czar), ou sur
+  « Mon travail » (toutes les fiches, tous les contrôles, « Mes révisions »).
+- **Le prof, en début de cours** : « Auto-détecter » (ou la liste) pour la bonne classe, puis la
+  roue, les cartes VIP et les actions rapides au fil de l'heure. La classe choisie est retenue
+  **dans le navigateur** : sur un autre ordinateur, il faut la rechoisir.
+- **Le prof qui veut voir ses élèves de test** : « Mode Test » dans le bandeau ; la page se
+  recharge.
+- **Le prof qui a besoin de l'admin** : « Administration » dans la barre. Le compte admin est un
+  compte à part : l'écran d'élévation le demande. Élevé, il a la barre de l'admin mais garde son
+  accueil de prof.
+- **Sur téléphone**, pour tous : le bouton en haut à gauche ouvre le menu.
+
+### Les décisions et pourquoi
+
+- **Un nom d'espace dans le bandeau, pas « Dashboard »** (2026-05-24) : pour qu'un élève comprenne
+  tout de suite où il est. Le nom va dans le bandeau parce que la barre, étroite, n'a pas la place
+  d'un titre. L'espace élève est devenu « Mon cabinet » le 2026-08-26, avec l'univers du Royaume.
+- **L'avatar mène au profil, sans menu déroulant** (2026-05-24) : le thème et la taille du texte
+  passent au menu du téléphone ; l'export des données et la suppression du compte, à « Mon
+  Blason ».
+- **Une seule entrée « Ma progression »** (2026-09-15) : « Mes objectifs » et « Mes compétences »
+  étaient côte à côte, avec les mêmes icônes et les mêmes couleurs, et on ne les distinguait pas.
+  Ce sont maintenant deux onglets d'une même page, résumés par une seule tuile.
+- **Toute liste de l'élève a une entrée** (2026-10-12) : trois listes (fiches, contrôles, énigmes)
+  n'étaient atteintes qu'en tapant leur adresse. Fiches et contrôles s'ouvrent depuis « Mon
+  travail » ; les énigmes ont leur tuile, qui ne promet pas d'énigme du jour : certains jours n'en
+  ont pas.
+- **« Mes révisions » s'ouvre depuis « Mon travail », sans nombre de cartes** (2026-12-15) : un
+  chiffre de cartes à réviser peut faire peur à l'élève.
+- **Le « Mode Test » suit le compte, pas l'ordinateur** : sur un autre appareil, l'interrupteur dit
+  la même chose que les listes d'élèves affichées.
+- **L'accueil suit le vrai rôle, la barre suit l'élévation** : un prof élevé en admin garde son
+  accueil de prof, mais navigue dans les pages de l'admin.
+
+### Ce qu'on pourrait améliorer
+
+- **Vocabulaire de l'écran** : la barre de l'admin est en partie en anglais (« Schools »,
+  « Users », « VIP Cards », « Bug Reports », « CRON Jobs », « Settings », « Debug ») ; la première
+  entrée s'appelle « Mon Cabinet » aussi chez le prof et l'admin, dont l'espace porte un autre
+  nom ; « Mode Test » affiche « Étudiants réels » et « Étudiants de test » ; l'accueil du prof
+  dit « Ma Bataillon » et parle de « Decks SRS » et d'« Actions Rapides », celui de l'admin d'« Auto-refresh (2 min) »
+  (V303).
+- **La classe choisie ne suit pas le prof d'un ordinateur à l'autre** : elle est retenue dans le
+  navigateur ; la retenir dans le compte, comme le « Mode Test », serait à décider.
+
 ## À quoi ça sert
 
 Toutes les pages sous `/dashboard` partagent une coquille : un en-tête, une barre latérale

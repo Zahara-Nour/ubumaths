@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V302 · L202 · M80 · C69 · D54 · T45 · E109
+Derniers numéros : V303 · L202 · M80 · C69 · D54 · T45 · E109
 
 ## Écarts
 
@@ -668,3 +668,4 @@ Derniers numéros : V302 · L202 · M80 · C69 · D54 · T45 · E109
 - V300 · bug visible · modèles de questions · 65e96f31 « Terme général d'une suite arithmétique » v2 : l'erreur prévue « u₀ et r échangés » égale la bonne réponse quand a = r (5,5 % des tirages), son message ne s'affiche jamais (relevé au lot d'erreurs de series-1gen-lineaire, 2026-12-15) · preuve : à la main · à faire
 - V301 · bug visible · modèles de questions · 7703e625 « Calculer un terme » v6 : les erreurs prévues « Carré du produit » (a = 1, 10 % des tirages) et « Carré pris pour un double » (20 %) égalent la bonne réponse, leur message ne s'affiche jamais (relevé au lot d'erreurs de series-1gen-lineaire, 2026-12-15) · preuve : à la main · à faire
 - V302 · bug visible · tableau blanc · Libellés du tableau blanc : le menu dit « Whiteboard » (public-nav-items.ts:92) et l'onglet « Whiteboard - Tableau interactif » alors que la page s'appelle « Tableau blanc » ; accents manquants dans la barre d'outils (« Selection », « Deplacer la vue », « Laser trainee », « Fleche », « Etoile », « Parametres de page », « Intensite », « Couleur personnalisee », FloatingToolbar.svelte) et la fenêtre des modèles (« Systeme », « Reessayer », « Police par defaut », modèles « Repere orth… », « Papier ligne », « Papier pointe », « defaut ») ; le même stylo s'appelle « Feutre » dans la barre et « Marqueur » en mode annotation ; l'en-tête affiche « Page 1/0 » tant que la fenêtre des modèles est ouverte ; « Local » demande le nom du fichier par la boîte du navigateur (prompt). Relevé par le lot outils-prof de doc-en-clair, 2026-12-15 · preuve : à la main · à faire
+- V303 · bug visible · navigation · Libellés des tableaux de bord : barre de l'admin en partie en anglais (Schools, Users, VIP Cards, Bug Reports, CRON Jobs, Settings, Debug) ; première entrée « Mon Cabinet » (lore.nav.dashboard) aussi chez le prof et l'admin, dont l'espace s'appelle « Espace enseignant » / « Administration » ; « Ma Bataillon » sur l'accueil du prof (TeacherDashboard.svelte, « Ma {lore.entities.class} ») ; Mode Test : « Affichage : Étudiants réels / de test » ; « Decks SRS (Révision Espacée) », « Actions Rapides - Galopins », « Tableau de Bord Administrateur », « Auto-refresh (2 min) » ; liste des classes de l'accueil prof en select natif (règle MySelect). Relevé par le chantier doc-en-clair (lot tableaux-de-bord), 2026-12-15 · preuve : à la main · à faire

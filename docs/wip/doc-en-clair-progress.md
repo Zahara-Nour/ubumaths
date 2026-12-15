@@ -2,30 +2,28 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot outils-prof (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot tableaux-de-bord (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
-  `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3), `outils-prof` (1). ·
-  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi :
-  `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`,
+  `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3), `outils-prof` (1),
+  `tableaux-de-bord-et-navigation` (2). ·
+  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi : `messagerie-et-moderation`,
   `organisation-et-documents`, `export-competences` ; puis les parties de l'élève, puis la
   technique ; puis `pratiques/`. ·
-  **En attente de David** : rien (D54 tranché et clos par #4144 : bouton « Mes révisions » dans
-  « Mon travail », sans nombre de cartes ; « Aujourd'hui » noté dans `futurs-chantiers.md`). ·
-  **Pièges** : classes locales aux noms non fictifs → Seconde Locale, jamais une liste ; une
-  `zone=` plus haute que l'écran sort blanche ; regarder chaque image ; compte `eleve` = `eleve01` ;
-  données locales hors seed listées dans `pratiques/captures-de-la-doc.md` ; rendu de la page
-  Documentation : `pnpm voir … --chrome` (en WebKit, les images différées sortent vides) ; une
-  capture ne clique pas (pas d'onglet Géométrie ni Données : un lien `?a=` forgé à la main, JSON
-  en base64url préfixé de `0`, porte un atelier fictif). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-outils-prof` (à retirer, comme les autres,
-  avec `ubumaths-wt-doc-en-clair-analytique-prof`).
-  `ubumaths-wt-doc-en-clair-srs` et sa branche retirés. Pour la suite,
-  en créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord de David en fin de chantier : dossier
-  `ubumaths-wt-doc-en-clair-exercices`, ancien `ubumaths-wt-doc-en-clair`
-  (`docs/doc-en-clair-fiches` ; son `questions.md` modifié n'est qu'un ancien alignement de
-  tableau), branche `docs/doc-en-clair-cahier`.
+  **En attente de David** : rien. ·
+  **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
+  l'accueil du prof et présente dans le travail d'`eleve01` sur ordinateur) → Seconde Locale
+  seulement, sinon une `zone=` qui l'évite ; une `zone=` plus haute que l'écran sort blanche ;
+  regarder chaque image ; compte `eleve` = `eleve01` ; données locales hors seed listées dans
+  `pratiques/captures-de-la-doc.md` ; rendu de la page Documentation : `pnpm voir … --chrome` ;
+  une capture ne clique pas. ·
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-tableaux-de-bord`. Pour la suite, en créer
+  un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord de
+  David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-tableaux-de-bord`,
+  `-outils-prof`, `-analytique-prof`, ancien `ubumaths-wt-doc-en-clair`
+  (`docs/doc-en-clair-fiches`), dossier `ubumaths-wt-doc-en-clair-exercices`, branche
+  `docs/doc-en-clair-cahier`.
 
 ## Demande de David (2026-12-14)
 
@@ -508,3 +506,21 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   (25 Ko). Une capture ne clique pas : pas d'image du tableau en usage.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chromium) : texte et image, 0 erreur.
   Revue : aucune (doc seule).
+
+## Lot tableaux-de-bord — `tableaux-de-bord-et-navigation.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-tableaux-de-bord`. « En clair » écrit sous l'intro d'après
+  le code (barre latérale, trois accueils, actions rapides, mode test), raisons tirées de
+  `archive/wip/sidebar-reorg-progress.md` et des commits (2026-05-24, 2026-08-26, 2026-09-15,
+  2026-10-12), puis confronté au code par un agent (Sonnet) : 9 imprécisions reprises (mode test
+  sur ordinateur seulement, jamais chez un prof de test ; cloche sur ordinateur seulement ; fourmi
+  quand le signalement est activé ; rappel du Palotin refermable ; récompenses cumulées, seuls
+  les avertissements par période ; actions rapides : classe ET période, bonus avec sa raison,
+  les cartes VIP s'ouvrent, le score applique la sanction graduée ; roue grisée si classe vide ;
+  nom de l'espace masqué sur téléphone). Dates des décisions vérifiées.
+- Trouvé hors lot : **V303** (libellés : barre de l'admin en anglais, « Mon Cabinet » chez le
+  prof et l'admin, « Ma Bataillon », « Étudiants réels », « Decks SRS », « Actions Rapides »,
+  « Auto-refresh » ; liste des classes de l'accueil prof en select natif).
+- Captures (2, regardées, aucun nom réel) : accueil élève sur téléphone (32 Ko, seule « Seconde
+  Locale » visible) ; bandeau du prof (`zone=header`, 7 Ko). Écartées : accueil prof entier et
+  accueil élève sur ordinateur, qui montraient la classe « 1SPE 1 ».
