@@ -2,17 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, fichier des séries prêt._
+_Mis à jour le 2026-12-15, chantier clos._
 
-- **État** : 30 brouillons rangés en prod (#4109) et relus par David ; fichier des séries généré
-  (`series-6e-perimetres-aires-fichier.py` → `scripts/series/chapitres/6-perimetres-et-aires.json`, 21 séries,
-  154 items dont 5 cartes) et essayé en local (21 enregistrées, relance vide, page vue, 0 erreur) · **Prochaine
-  action** : après la publication, simulation contre la prod (55 refus « pas publié » seulement avant), puis
-  `creer-series-chapitre --publier` (David), vérifications, PR · **En attente de David** : `publier-lot --dir
-scripts/questions/6e-series-perimetres-aires --publier` · **Pièges en cours** : P1–P4 rangés sous « Longueurs »,
-  série « Problèmes de longueurs » gardée sous « Périmètres » (rangement du groupe validé) ; 0 chapitre de classe
-  lié · **Worktree / branche** : `../ubumaths-wt-series-6e-perimetres-aires-fichier`,
-  `feat/series-6e-perimetres-aires-fichier`.
+- **État** : fait. 21 séries (20 du bloc + 1 de Préparation) créées en prod et rattachées au modèle de chapitre
+  `d0300d34` (0 chapitre de classe lié pour l'instant), `scripts/series/chapitres/6-perimetres-et-aires.json` (#4115) ;
+  30 modèles neufs publiés (#4101, rangement #4109) ; 11 publiés complétés (erreurs prévues) · **Prochaine action** :
+  aucune · **En attente de David** : rien · **Worktree / branche** : retirés.
 
 ---
 
@@ -67,7 +62,7 @@ da2e705f, 31d64c00). Les cases à choix n'en prennent pas.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-14)
 
-Données : [`questions/series-6e-perimetres-aires-composition.py`](questions/series-6e-perimetres-aires-composition.py)
+Données : [`questions/series-6e-perimetres-aires-composition.py`](../../wip/questions/series-6e-perimetres-aires-composition.py)
 (séries, modèles × quantité, variations retenues, à écrire, notes, erreurs à écrire, écartés ; `python3` le fichier
 donne les comptes). Page à cocher par série : https://claude.ai/artifact/9JJvyo3CMSwYMtt9MHpD6u (capacité `db`).
 
