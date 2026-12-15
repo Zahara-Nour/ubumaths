@@ -405,6 +405,9 @@ Pièges propres à ces modèles :
   `.env` **et les fichiers de `supabase/.temp/`** (sinon `ProjectRefNotLinkedError`), `supabase db push --dry-run`
   pour lister ce qui part, puis `db:migrate` par David depuis ce worktree ; le journal se pousse de là (`git push
   origin HEAD:main`, docs seuls) (Triangles 6e, 2026-12-15).
+- `migration-rangement.ts` n'a pas de mode simulation : chaque appel écrit une migration neuve (horodatage neuf). Un
+  second appel « pour voir » laisse deux migrations identiques ; n'en garder qu'une avant le commit (Durées 6e,
+  2026-12-15). Variable `i` refusée comme `e` (« Complex numbers not supported ») : la renommer.
 - Port 5177 pris par le serveur d'une autre session : `pnpm voir` le refuse (« serveur d'un autre dossier ») ; prendre
   le premier port libre (`lsof -ti tcp:N`), sans toucher au serveur des autres.
 - Essai local quand le modèle de chapitre **existe en local sous le même id** (base locale à jour) : pas de modèle
