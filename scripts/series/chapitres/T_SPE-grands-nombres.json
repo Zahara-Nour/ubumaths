@@ -6,8 +6,10 @@
 	"grade": "T_SPE",
 	"niveauxAcceptes": ["1_SPE", "T_COMP"],
 	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "1e392abf-25db-47e8-af8b-dae132a1c792",
 			"title": "Term Spé · Somme et linéarité · Cours",
 			"series_type": "course",
 			"notion": "espérance et variance d'une somme",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "bb3cdd4f-57d6-48f3-8e49-3f4531641200",
 			"title": "Term Spé · Somme et linéarité · Méthodes",
 			"series_type": "methods",
 			"notion": "espérance et variance d'une somme",
@@ -48,6 +51,7 @@
 			]
 		},
 		{
+			"id": "e6fdd60a-3994-4b52-b84e-946d2d081428",
 			"title": "Term Spé · Somme et linéarité · Applications",
 			"series_type": "applications",
 			"notion": "espérance et variance d'une somme",
@@ -77,6 +81,7 @@
 			]
 		},
 		{
+			"id": "932efb79-3b5d-47d4-a17c-1a1212116e13",
 			"title": "Term Spé · Variance d'une somme · Cours",
 			"series_type": "course",
 			"notion": "espérance et variance d'une somme",
@@ -100,6 +105,7 @@
 			]
 		},
 		{
+			"id": "0023557e-c128-4575-86a2-d73cef57469b",
 			"title": "Term Spé · Variance d'une somme · Applications",
 			"series_type": "applications",
 			"notion": "espérance et variance d'une somme",
@@ -123,6 +129,7 @@
 			]
 		},
 		{
+			"id": "737df1d0-2638-40ec-afd4-1544a47f6df6",
 			"title": "Term Spé · Variance d'une somme · Problèmes",
 			"series_type": "problems",
 			"notion": "espérance et variance d'une somme",
@@ -140,6 +147,7 @@
 			]
 		},
 		{
+			"id": "0f82451e-c399-4a9e-a6bf-75446e48157d",
 			"title": "Term Spé · Espérance et variance de la loi binomiale · Cours",
 			"series_type": "course",
 			"notion": "espérance et variance",
@@ -164,6 +172,7 @@
 			]
 		},
 		{
+			"id": "260a9da0-3eee-4d6d-a30a-2a8531f6c39f",
 			"title": "Term Spé · Espérance et variance de la loi binomiale · Applications",
 			"series_type": "applications",
 			"notion": "espérance et variance",
@@ -207,6 +216,7 @@
 			]
 		},
 		{
+			"id": "0a9294f1-d96f-4029-a076-ebacd91ab7f7",
 			"title": "Term Spé · Espérance et variance de la loi binomiale · Démonstrations",
 			"series_type": "proofs",
 			"notion": "espérance et variance",
@@ -230,6 +240,7 @@
 			]
 		},
 		{
+			"id": "e65186e1-1478-4e16-b52b-4fda9bc67a99",
 			"title": "Term Spé · Espérance et variance de la loi binomiale · Problèmes",
 			"series_type": "problems",
 			"notion": "espérance et variance",
@@ -247,6 +258,7 @@
 			]
 		},
 		{
+			"id": "02fc2988-a764-458a-9d7d-f634f3faeee9",
 			"title": "Term Spé · Échantillons · Cours",
 			"series_type": "course",
 			"notion": "échantillons",
@@ -270,6 +282,7 @@
 			]
 		},
 		{
+			"id": "d183a3f7-3561-48a1-9640-023e12f43783",
 			"title": "Term Spé · Échantillons · Applications",
 			"series_type": "applications",
 			"notion": "échantillons",
@@ -293,6 +306,7 @@
 			]
 		},
 		{
+			"id": "b01f139c-028f-483f-8a09-84fa63c9c481",
 			"title": "Term Spé · Sommes de variables aléatoires · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "espérance et variance d'une somme",
@@ -310,6 +324,7 @@
 			]
 		},
 		{
+			"id": "d826896a-2c47-497c-a39d-a58e461b89fc",
 			"title": "Term Spé · Sommes de variables aléatoires · Bilan",
 			"series_type": "review",
 			"notion": "Probabilités",
@@ -430,6 +445,7 @@
 			]
 		},
 		{
+			"id": "b51052b2-4445-41b0-ab6c-ee2f8682506c",
 			"title": "Term Spé · Inégalité de Bienaymé-Tchebychev · Cours",
 			"series_type": "course",
 			"notion": "Bienaymé-Tchebychev",
@@ -453,6 +469,7 @@
 			]
 		},
 		{
+			"id": "89191485-5f34-4c6c-85e9-6ef42fff28d5",
 			"title": "Term Spé · Inégalité de Bienaymé-Tchebychev · Applications",
 			"series_type": "applications",
 			"notion": "Bienaymé-Tchebychev",
@@ -470,6 +487,7 @@
 			]
 		},
 		{
+			"id": "62882f3f-b901-4b75-a3cd-442570dbeb3c",
 			"title": "Term Spé · Probabilité d'un écart à np · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Bienaymé-Tchebychev",
@@ -493,6 +511,7 @@
 			]
 		},
 		{
+			"id": "e9a2f9e7-26ec-49e6-a943-833cf95a3f98",
 			"title": "Term Spé · Comparer avec Bienaymé-Tchebychev · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Bienaymé-Tchebychev",
@@ -516,6 +535,7 @@
 			]
 		},
 		{
+			"id": "abe25fff-5907-4f9f-b2ca-1ae0385cec04",
 			"title": "Term Spé · Inégalité de concentration · Cours",
 			"series_type": "course",
 			"notion": "inégalité de concentration",
@@ -533,6 +553,7 @@
 			]
 		},
 		{
+			"id": "e729cac9-a9a4-4e2e-8f73-d29a69af16cc",
 			"title": "Term Spé · Inégalité de concentration · Méthodes",
 			"series_type": "methods",
 			"notion": "inégalité de concentration",
@@ -550,6 +571,7 @@
 			]
 		},
 		{
+			"id": "7b1e1714-51f1-4666-9a30-efd563baed13",
 			"title": "Term Spé · Inégalité de concentration · Applications",
 			"series_type": "applications",
 			"notion": "inégalité de concentration",
@@ -573,6 +595,7 @@
 			]
 		},
 		{
+			"id": "a0a59e2f-99ba-4d72-979d-42ecc64bd68f",
 			"title": "Term Spé · Inégalité de concentration · Problèmes",
 			"series_type": "problems",
 			"notion": "inégalité de concentration",
@@ -590,6 +613,7 @@
 			]
 		},
 		{
+			"id": "a64bf1ff-7fa6-4bef-9451-9d60f939639c",
 			"title": "Term Spé · Loi des grands nombres · Cours",
 			"series_type": "course",
 			"notion": "loi des grands nombres",
@@ -613,6 +637,7 @@
 			]
 		},
 		{
+			"id": "5fb8dcfa-c1cc-4520-88f2-81c2e1f9b245",
 			"title": "Term Spé · Loi des grands nombres · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "loi des grands nombres",
@@ -636,6 +661,7 @@
 			]
 		},
 		{
+			"id": "20e0943f-4585-4df8-90ee-779bbf647a09",
 			"title": "Term Spé · Marche aléatoire · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "épreuves indépendantes successives",
@@ -659,6 +685,7 @@
 			]
 		},
 		{
+			"id": "9caa59f3-9bf7-421a-94b5-1b037d99653c",
 			"title": "Term Spé · Concentration, loi des grands nombres · Pour aller plus loin · Problèmes",
 			"series_type": "problems",
 			"notion": "Sommes et concentration",
@@ -688,6 +715,7 @@
 			]
 		},
 		{
+			"id": "365cba50-3186-476c-8a04-ca6dc4ce7414",
 			"title": "Term Spé · Concentration, loi des grands nombres · Bilan",
 			"series_type": "review",
 			"notion": "Sommes et concentration",
@@ -740,6 +768,7 @@
 			]
 		},
 		{
+			"id": "04d7eec5-d571-4229-ac6b-1e009ed73e9e",
 			"title": "Term Spé · Préparation · Espérance, variance, écart type (rappels de 1re)",
 			"section": "Préparation",
 			"items": [
