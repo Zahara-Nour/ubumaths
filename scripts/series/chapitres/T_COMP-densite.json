@@ -6,8 +6,10 @@
 	"grade": "T_COMP",
 	"niveauxAcceptes": [],
 	"niveauxPreparation": ["1_SPE"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "23982e78-db41-47b9-9ed7-34786833372f",
 			"title": "Term Comp · Densité et probabilité · Cours",
 			"series_type": "course",
 			"notion": "densité et aire",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "fb64bed8-5ff5-41d6-86d5-cecb2e7b9ba0",
 			"title": "Term Comp · Densité et probabilité · Méthodes",
 			"series_type": "methods",
 			"notion": "densité et aire",
@@ -48,6 +51,7 @@
 			]
 		},
 		{
+			"id": "021f08ec-eaa9-47da-9146-edb784042284",
 			"title": "Term Comp · Densité et probabilité · Applications",
 			"series_type": "applications",
 			"notion": "densité et aire",
@@ -77,6 +81,7 @@
 			]
 		},
 		{
+			"id": "153e6b44-fa62-4461-8598-c548e916569c",
 			"title": "Term Comp · Fonction de répartition · Cours",
 			"series_type": "course",
 			"notion": "fonction de répartition",
@@ -101,6 +106,7 @@
 			]
 		},
 		{
+			"id": "b15f3eb3-9398-43ea-97e2-4e72472e40c5",
 			"title": "Term Comp · Fonction de répartition · Applications",
 			"series_type": "applications",
 			"notion": "fonction de répartition",
@@ -119,6 +125,7 @@
 			]
 		},
 		{
+			"id": "674b3837-f977-459b-acb0-cd7e41334e54",
 			"title": "Term Comp · Espérance et variance · Cours",
 			"series_type": "course",
 			"notion": "espérance et variance",
@@ -148,6 +155,7 @@
 			]
 		},
 		{
+			"id": "df0385da-5b58-4f56-8ace-a8934d110cf0",
 			"title": "Term Comp · Espérance et variance · Applications",
 			"series_type": "applications",
 			"notion": "espérance et variance",
@@ -165,6 +173,7 @@
 			]
 		},
 		{
+			"id": "2e717b29-61a5-482b-9f0f-ae7c959f7dae",
 			"title": "Term Comp · Lois à densité · Bilan",
 			"series_type": "review",
 			"notion": "Autres lois",
@@ -233,6 +242,7 @@
 			]
 		},
 		{
+			"id": "a388f9cb-569b-46e1-b2b6-da6abf6f023d",
 			"title": "Term Comp · Loi uniforme sur [a ; b] · Cours",
 			"series_type": "course",
 			"notion": "loi uniforme continue",
@@ -270,6 +280,7 @@
 			]
 		},
 		{
+			"id": "4a43182f-e86b-40d7-8bed-999832b20d16",
 			"title": "Term Comp · Loi uniforme sur [a ; b] · Applications",
 			"series_type": "applications",
 			"notion": "loi uniforme continue",
@@ -307,6 +318,7 @@
 			]
 		},
 		{
+			"id": "e386cec0-820d-4fc7-a4ca-0d735f303d79",
 			"title": "Term Comp · Loi uniforme sur [a ; b] · Problèmes",
 			"series_type": "problems",
 			"notion": "loi uniforme continue",
@@ -330,6 +342,7 @@
 			]
 		},
 		{
+			"id": "b7cb1f56-255f-4ed9-b8a3-ed871464508c",
 			"title": "Term Comp · Simuler une variable avec random() · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "loi uniforme continue",
@@ -353,6 +366,7 @@
 			]
 		},
 		{
+			"id": "eb2adf82-b970-439f-ad15-2bce5b04a879",
 			"title": "Term Comp · Simuler une somme de variables · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Autres lois",
@@ -376,6 +390,7 @@
 			]
 		},
 		{
+			"id": "5251f948-fcfa-4c60-8333-00cdb5de0639",
 			"title": "Term Comp · Loi uniforme sur [a ; b] · Bilan",
 			"series_type": "review",
 			"notion": "Autres lois",
@@ -431,6 +446,7 @@
 			]
 		},
 		{
+			"id": "e7a86f28-31f7-4bf4-9063-235f6ac15153",
 			"title": "Term Comp · Loi exponentielle · Cours",
 			"series_type": "course",
 			"notion": "loi exponentielle",
@@ -468,6 +484,7 @@
 			]
 		},
 		{
+			"id": "ac506bea-2c5b-4df7-bf39-ae660c64caba",
 			"title": "Term Comp · Loi exponentielle · Applications",
 			"series_type": "applications",
 			"notion": "loi exponentielle",
@@ -499,6 +516,7 @@
 			]
 		},
 		{
+			"id": "03f48395-8d0b-450e-aa12-4cfbf0e99922",
 			"title": "Term Comp · Loi exponentielle · Problèmes",
 			"series_type": "problems",
 			"notion": "loi exponentielle",
@@ -528,6 +546,7 @@
 			]
 		},
 		{
+			"id": "e70e69b5-08cc-4041-b0d8-2a40abc45f15",
 			"title": "Term Comp · Loi exponentielle · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "loi exponentielle",
@@ -545,6 +564,7 @@
 			]
 		},
 		{
+			"id": "cd5094d0-6103-4eac-8962-aeffc04ac9d9",
 			"title": "Term Comp · Loi exponentielle · Bilan",
 			"series_type": "review",
 			"notion": "loi exponentielle",
@@ -600,6 +620,7 @@
 			]
 		},
 		{
+			"id": "e933b424-e43c-499d-a6e6-b2ffd849a38c",
 			"title": "Term Comp · Préparation · Loi, variance et écart type (rappels de 1re)",
 			"section": "Préparation",
 			"items": [
