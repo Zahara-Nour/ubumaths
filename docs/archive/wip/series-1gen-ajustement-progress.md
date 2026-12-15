@@ -80,7 +80,7 @@ Statistique à deux variables.
 ## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-15)
 
 9 modèles neufs, `grades: ['1_GEN']`, `level` 1. Rédaction selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou au lieu d'une question, consignes à
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou au lieu d'une question, consignes à
 l'impératif. Contextes du BO (santé, emploi, climat, démographie), données fictives. Les cases à choix, vrai/faux ou à
 ranger n'ont pas d'erreur prévue : le piège de chaque option est dit dans la correction. Chaque case à saisir a trois
 erreurs prévues, vérifiées sur tous les tirages (aucune n'égale la bonne réponse, deux erreurs d'une case jamais
