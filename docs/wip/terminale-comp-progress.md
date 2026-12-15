@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après #4111 (séries des lois à densité) : l'année est complète._
+_Mis à jour le 2026-12-15, après #4117 (Préparations de Terminale) : l'année est complète._
 
 - **État** : chapitres 1 à 10 faits (10 : Lois à densité, 20 séries, `T_COMP-densite.json`, 13 modèles neufs) ·
-  **Prochaine action** : session « Préparations de Terminale » (Tle spé et Tle comp., ci-dessous ; outil n° 123 livré) · **En
+  **Prochaine action** : aucune ; session « Préparations de Terminale » faite (#4117, journal archivé `docs/archive/wip/prepa-terminale-progress.md`) · **En
   attente de David** : rien · **Pièges en cours** : modèles en `draft`, sans chapitre de classe lié : les séries
   rattachées ne seront publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** : aucun
   (journal sur `main`).
