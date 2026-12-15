@@ -5,8 +5,10 @@
 	},
 	"grade": "6",
 	"niveauxPreparation": ["CM1", "CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "aa162405-a246-4bb5-a774-8c0444f4afac",
 			"title": "6e · Lire un tableau, un diagramme ou une courbe · Cours",
 			"series_type": "course",
 			"notion": "Représenter des données",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "2b5db7ad-89bf-4fcf-bc34-0c2db9d6ad61",
 			"title": "6e · Lire un tableau, un diagramme ou une courbe · Méthodes",
 			"series_type": "methods",
 			"notion": "Représenter des données",
@@ -47,6 +50,7 @@
 			]
 		},
 		{
+			"id": "0e820bad-d1ee-4c2f-aba2-2a13d8520856",
 			"title": "6e · Lire un tableau, un diagramme ou une courbe · Applications",
 			"series_type": "applications",
 			"notion": "Représenter des données",
@@ -91,6 +95,7 @@
 			]
 		},
 		{
+			"id": "b74f6ec7-81e2-4719-9901-4306d921c6ba",
 			"title": "6e · Mener une enquête · Cours",
 			"series_type": "course",
 			"notion": "Représenter des données",
@@ -114,6 +119,7 @@
 			]
 		},
 		{
+			"id": "aeb2dc87-8973-4499-ab27-9b5aa4dae078",
 			"title": "6e · Mener une enquête · Méthodes",
 			"series_type": "methods",
 			"notion": "Représenter des données",
@@ -143,6 +149,7 @@
 			]
 		},
 		{
+			"id": "88fff19d-73f1-4b70-a173-20db3fd532c3",
 			"title": "6e · Construire un tableau · Cours",
 			"series_type": "course",
 			"notion": "tableaux",
@@ -166,6 +173,7 @@
 			]
 		},
 		{
+			"id": "4875ab2c-5f5f-4627-ae1f-4d5e63b59b4e",
 			"title": "6e · Construire un tableau · Méthodes",
 			"series_type": "methods",
 			"notion": "tableaux",
@@ -189,6 +197,7 @@
 			]
 		},
 		{
+			"id": "3ceb19de-ea81-4586-a7f4-d3379a221a49",
 			"title": "6e · Construire un tableau · Applications",
 			"series_type": "applications",
 			"notion": "tableaux",
@@ -206,6 +215,7 @@
 			]
 		},
 		{
+			"id": "81e828e9-9de5-4e7e-aad8-ae57aab6bd85",
 			"title": "6e · Filtrer les données d'un tableau · Méthodes",
 			"series_type": "methods",
 			"notion": "tableaux",
@@ -229,6 +239,7 @@
 			]
 		},
 		{
+			"id": "f0c9dd31-2afe-4d2d-9a6f-0c680f6763d1",
 			"title": "6e · Filtrer les données d'un tableau · Applications",
 			"series_type": "applications",
 			"notion": "tableaux",
@@ -246,6 +257,7 @@
 			]
 		},
 		{
+			"id": "0e3d110c-28bb-43cd-a849-402d93d9e2b9",
 			"title": "6e · Filtrer les données d'un tableau · Problèmes",
 			"series_type": "problems",
 			"notion": "tableaux",
@@ -269,6 +281,7 @@
 			]
 		},
 		{
+			"id": "5381cb99-901a-44dc-a9a8-17f422af4426",
 			"title": "6e · Organiser et lire des données · Bilan",
 			"series_type": "review",
 			"notion": "Représenter des données",
@@ -399,6 +412,7 @@
 			]
 		},
 		{
+			"id": "fbbbbfbe-62b3-4444-8b71-ab11bcf56822",
 			"title": "6e · Une probabilité, de 0 à 1 · Cours",
 			"series_type": "course",
 			"notion": "probabilité simple",
@@ -429,6 +443,7 @@
 			]
 		},
 		{
+			"id": "749d38f3-b6fe-47be-865e-b153300b8d77",
 			"title": "6e · Une probabilité, de 0 à 1 · Applications",
 			"series_type": "applications",
 			"notion": "probabilité simple",
@@ -454,6 +469,7 @@
 			]
 		},
 		{
+			"id": "d75d8b3d-8b93-4dc3-bcf6-9bf59fc5c452",
 			"title": "6e · Calculer une probabilité · Cours",
 			"series_type": "course",
 			"notion": "équiprobabilité",
@@ -477,6 +493,7 @@
 			]
 		},
 		{
+			"id": "3fe7ec90-5f6c-4441-8058-591d2e274ab2",
 			"title": "6e · Calculer une probabilité · Méthodes",
 			"series_type": "methods",
 			"notion": "équiprobabilité",
@@ -500,6 +517,7 @@
 			]
 		},
 		{
+			"id": "574ad6f3-6b43-4d6c-8c70-c8852ceaf762",
 			"title": "6e · Calculer une probabilité · Applications",
 			"series_type": "applications",
 			"notion": "équiprobabilité",
@@ -524,6 +542,7 @@
 			]
 		},
 		{
+			"id": "246af36e-739c-490f-893e-791bf786bdc4",
 			"title": "6e · Calculer une probabilité · Problèmes",
 			"series_type": "problems",
 			"notion": "équiprobabilité",
@@ -553,6 +572,7 @@
 			]
 		},
 		{
+			"id": "be3597f5-01b5-4751-9c30-70d30b2ef8e2",
 			"title": "6e · Fréquence et probabilité · Cours",
 			"series_type": "course",
 			"notion": "fréquences",
@@ -576,6 +596,7 @@
 			]
 		},
 		{
+			"id": "f3bcaf54-ccb1-4d1d-89ee-3a8485b2ab98",
 			"title": "6e · Fréquence et probabilité · Méthodes",
 			"series_type": "methods",
 			"notion": "fréquences",
@@ -593,6 +614,7 @@
 			]
 		},
 		{
+			"id": "d3eb8452-566c-43b1-bc72-5d418ba8a78e",
 			"title": "6e · Fréquence et probabilité · Applications",
 			"series_type": "applications",
 			"notion": "fréquences",
@@ -616,6 +638,7 @@
 			]
 		},
 		{
+			"id": "e4a929e9-1036-4d95-87e3-b5acbae36ed1",
 			"title": "6e · Fréquence et probabilité · Problèmes",
 			"series_type": "problems",
 			"notion": "fréquences",
@@ -633,6 +656,7 @@
 			]
 		},
 		{
+			"id": "21c75635-597b-4675-abed-3c8317fc7a3d",
 			"title": "6e · Probabilités · Bilan",
 			"series_type": "review",
 			"notion": "Expériences aléatoires",
@@ -736,6 +760,7 @@
 			]
 		},
 		{
+			"id": "33bd52c8-e87c-471c-9473-9e5aa72f583e",
 			"title": "6e · Préparation · Le hasard et les chances au CM2",
 			"section": "Préparation",
 			"items": [
