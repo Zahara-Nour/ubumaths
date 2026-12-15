@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V299 · L200 · M80 · C69 · D54 · T45 · E109
+Derniers numéros : V299 · L202 · M80 · C69 · D54 · T45 · E109
 
 ## Écarts
 
@@ -663,3 +663,5 @@ Derniers numéros : V299 · L200 · M80 · C69 · D54 · T45 · E109
 - V297 · bug visible · questions · Modèle publié ec2ccb2b (1re spé, « Cours : comparer deux dispersions », série de 1_SPE-quantifier-le-hasard) : \textcolor hors $ en v2 et v3 ; question:specs (export de prod, 2026-12-15) le signale en code 1 · preuve : à la main · à faire
 - V298 · bug visible · analytique · Mode projection de l'analytique d'une classe : des vrais noms restent à l'écran projeté. La liste « Choisir un Galopin » du « Détail par Galopin » montre le nom de l'élève choisi sans aucun geste (+page.svelte:47) ; l'infobulle des cases de la grille points × Galopins (ClassCurriculumPointGrid.svelte:183) ; les fenêtres « Voir » des deux Top (PointDetailsModal, AnalyticsModal) ; la confirmation et la fenêtre de détails de la Surveillance nomment « Galopin 1 » quel que soit l'élève (AntiFraudFlagsList.svelte:126, indice 0). Relevé par le lot analytique-prof de doc-en-clair, 2026-12-15 · preuve : à la main · à faire
 - V299 · bug visible · analytique · Libellés de l'analytique d'une classe et du suivi d'un élève : « l'Galopin » (ClassRegularityGrid, suivi) ; titre « Analytics » alors que le bouton dit « Acquisition » ; jargon visible « FSRS-6 », « Retrievability », « R̄ = 0.82 », « reviews », « flags », « anti-fraud SRS », « breakdown », « Trop de Easy », « Aucune Again », « Écart SRS vs Monde 1 », « Observables famille B », « en minus », « % de moins » ; « Galopins concernés (3 Galopins) » ; classe / Bataillon et vous / tu mêlés (« Réessaie dans un moment ») ; « Voir détails » annoncé pour un bouton « Détails » ; aucune légende des icônes de la grille points × Galopins ; « Non saisi » et « Insuffisante » de la même icône. Relevé par le lot analytique-prof de doc-en-clair, 2026-12-15 · preuve : à la main · à faire
+- L201 · bug latent · correction (correction simple) · keepBlankLines (simple-correction.ts) ne reconnaît un tableau markdown que si ses lignes commencent par « | » : un tableau écrit « a | b » / « --|-- » / « 1 | {{blank:0}} » est coupé, seule la ligne à case est gardée et le tableau devient illisible dans la correction (revue de #4139) · preuve : à la main · à faire
+- L202 · bug latent · correction (correction simple) · keepBlankLines (simple-correction.ts) traite chaque ligne d'une liste à part : la ligne de suite sans case d'un élément est retirée, et un élément parent sans case retiré laisse son sous-élément à case orphelin dans la correction (revue de #4139) · preuve : à la main · à faire
