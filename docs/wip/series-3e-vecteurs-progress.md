@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-15, après #4105._
 
 - **État** : 19 brouillons créés en prod (ids dans `scripts/questions/3-series-vecteurs/`), rangés (#4105 appliquée,
   vérifié en prod : 19 nœuds, 19 tags) · **Prochaine action** : relecture dans `/dev/modeles?noeud=3&statut=draft`, publication par David, fichier des séries
-  (worktree `series-3e-vecteurs-fichier`) · **En attente de David** : relecture des 19 brouillons, puis leur publication
+  (worktree `series-3e-vecteurs-fichier`) · **En attente de David** : `publier-lot --publier` (relecture validée, simulation : 19 passent)
   · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retirés au merge).
 
 ---
@@ -200,3 +200,5 @@ dans `/dev/modeles`, publication par David ; puis le fichier des séries.
   autre session) ; rangement vérifié en prod (19 nœuds, 19 tags).
 - 2026-12-15 : David lance `update-published-questions --lot vecteurs-erreurs-3 --publier` : 2 modifiés, relus
   conformes ; vérifié en prod (e7ef2835 : 3 cases avec erreurs prévues, 95bea43b : 1). Relecture demandée.
+- 2026-12-15 : « je valide » : relecture des 19 brouillons validée. `publier-lot` simulé : 19 passent le contrôle ;
+  `garde-niveaux-tags` : aucun niveau manquant. Publication demandée à David.
