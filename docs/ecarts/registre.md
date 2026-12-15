@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V307 · L203 · M80 · C69 · D54 · T45 · E111
+Derniers numéros : V309 · L204 · M80 · C69 · D54 · T45 · E111
 
 ## Écarts
 
@@ -676,3 +676,6 @@ Derniers numéros : V307 · L203 · M80 · C69 · D54 · T45 · E111
 - E110 · vérification à l'écran · lecture facilitée · e2e/verifs/lecture-facilitee-paquet9.spec.ts:260 (#2898 #2900) rouge en ordi-chrome, seul ou en lot : le bouton « Lecture facilitée » n'est jamais visible (getByRole('button', { name: 'Lecture facilitée' }).visible() expire à 15 s) ; vu par le chantier corrections-modeles (3c, branche sans rapport : ni en-tête ni réglages touchés), 2026-12-15 · preuve : à la main · à faire
 - E111 · vérification à l'écran · éditeur de modèles · e2e/verifs/modeles-corrections.spec.ts:1016 (#1691) rouge en ordi-chrome : la copie de « Calculer un terme d'une suite arithmétique » enregistrée garde le texte changé mais correction.feedback.correct vaut null au lieu de « Le terme précédent est {{answer}}. » (modèle source local sans feedback, ou formulaire qui le perd) ; vu par le chantier corrections-modeles (3c, branche sans rapport : formulaire non touché), 2026-12-15 · preuve : à la main · à faire
 - V307 · bug visible · modèles de questions · ffabe2ce « Problème : extrapoler avec un ajustement affine » (Tle comp., publié), v1 à v3 : l'énoncé écrit `${Y}$` au lieu de `{{Y}}`, l'élève lit « Estime le loyer moyen en $Y$ » sans l'année (relevé à l'inventaire de series-1gen-ajustement, 2026-12-15) · preuve : à la main · à faire
+- V308 · bug visible · descente · Combat de la Descente (CombatArena.svelte l. 296-297) : l'en-tête affiche « Tour 1· coup 1 sur 3 », sans espace avant le point médian ({fight.round} collé au bloc {#if}, l'espace du saut de ligne est retiré). Vu à la capture du lot descente de doc-en-clair, 2026-12-15 (eleve01, iPhone) · preuve : à la main · à faire
+- V309 · bug visible · grand-prix · Attente du départ côté élève (src/routes/(protected)/grand-prix/[id]/+page.svelte l. 305 et 308) : teamLabel.toLowerCase() met tout en minuscules, « Tu cours pour l'écurie a, sandomir » (point médian omis ici) au lieu de « l'écurie A, Sandomir » ; en individuelle, le nom de course du couloir passe aussi en minuscules. Vu à la capture du lot grand-prix de doc-en-clair, 2026-12-15 (eleve01, iPhone) · preuve : à la main · à faire
+- L204 · bug latent · base de données · school_holidays : anon et authenticated ont SELECT, INSERT, UPDATE, DELETE en prod (has_table_privilege), la RLS est la seule barrière ; policies admin en {public} (vu par security-auditor, chantier aujourd-hui, 2026-12-15) · preuve : à la main · à faire

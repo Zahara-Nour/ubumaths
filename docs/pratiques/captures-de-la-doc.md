@@ -108,7 +108,13 @@ et le bandeau « Période de grâce » couvrent l'écran : le déclarer « 15 an
 cite cette fiche, lien de partage du cahier `DocCaptureSecondeLocale` ; pour les exercices :
 affectation `dc0e0000-…-0e01` de l'exercice `47730c10-…` à `eleve01` ; pour l'analytique :
 `eleve04`, `eleve12` et `eleve20` membres de la Seconde Locale ; pour l'export des compétences :
-des niveaux de compétences fictifs pour les élèves de la Seconde Locale) : sur une base neuve, la
+des niveaux de compétences fictifs pour les élèves de la Seconde Locale ; pour la Descente : la
+Bête `be570000-0000-4000-8000-000000000001` d'`eleve01`, ordinaire, de Nombrilie, sur un point de
+Seconde, avec 120 points de vie et un départ trois jours plus tard, à redater ; pour le Grand Prix :
+la course `9a000000-0000-4000-8000-000000000001` « Second degré », en salle d'attente dans la
+Seconde Locale, code `KXR7`, trois écuries et quatre cavaliers (`eleve01` et `eleve20` dans A,
+`eleve04` dans B, `eleve12` dans C). ⚠️ Une salle d'attente occupe la classe : une Bataille contre
+le Czar ne s'y lance pas tant qu'elle existe) : sur une base neuve, la
 commande les déclare en échec. Les recréer, fictives, dans la Seconde Locale, puis corriger la déclaration.
 
 ## Masquer un élément

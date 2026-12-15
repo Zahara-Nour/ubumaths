@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > fréquences marginales et conditionnelles",
+		"point": "1GEN-001"
+	},
+	"title": "Méthode : quelle fréquence pour comparer deux groupes ?",
+	"description": "Choix de la démarche, sans calcul : comparer deux groupes par les fréquences conditionnelles (vélo selon le sexe, maladie selon la vaccination, emploi selon le diplôme) ; pièges : effectifs, effectif total, conditionnement inversé",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un lycée, on veut savoir si les filles viennent plus souvent à vélo que les garçons. On a le tableau croisé sexe × moyen de transport. Complète : on compare ?\n\n```choix\n- la part des cyclistes parmi les filles et la part des cyclistes parmi les garçons\n- le nombre de filles et le nombre de garçons qui viennent à vélo\n- le nombre de filles cyclistes divisé par l'effectif total du lycée, et de même pour les garçons\n- la part des filles parmi les cyclistes et la part des garçons parmi les cyclistes\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les filles et les garçons ne sont pas aussi nombreux : on compare des $\\textcolor{{{color:primary.0}}}{\\text{fréquences conditionnelles}}$, chacune dans son groupe (parmi les filles, parmi les garçons).",
+					"Comparer les effectifs avantage le groupe le plus nombreux ; diviser par l'effectif total aussi ; la part des filles parmi les cyclistes répond à une autre question."
+				]
+			},
+			"hint": "Deux groupes qui n'ont pas le même effectif se comparent en proportions, chacun dans son groupe."
+		},
+		{
+			"statement": "Lors d'une épidémie, on veut savoir si les personnes vaccinées tombent moins souvent malades que les autres. On a le tableau croisé vaccination × maladie. Complète : on compare ?\n\n```choix\n- la part des malades parmi les vaccinés et la part des malades parmi les non vaccinés\n- le nombre de malades vaccinés et le nombre de malades non vaccinés\n- le nombre de malades vaccinés divisé par l'effectif total, et de même pour les non vaccinés\n- la part des vaccinés parmi les malades et la part des non vaccinés parmi les malades\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Vaccinés et non vaccinés ne sont pas aussi nombreux : on compare la part des malades $\\textcolor{{{color:primary.0}}}{\\text{dans chaque groupe}}$.",
+					"S'il y a beaucoup plus de vaccinés, il peut y avoir plus de malades vaccinés alors que le vaccin protège : les effectifs trompent. La part des vaccinés parmi les malades dépend surtout du nombre de vaccinés."
+				]
+			},
+			"hint": "Deux groupes qui n'ont pas le même effectif se comparent en proportions, chacun dans son groupe."
+		},
+		{
+			"statement": "Six mois après la fin de leurs études, on veut savoir si les diplômés ont plus souvent un emploi que les non-diplômés. On a le tableau croisé diplôme × emploi. Complète : on compare ?\n\n```choix\n- la part des personnes en emploi parmi les diplômés et parmi les non-diplômés\n- le nombre de diplômés en emploi et le nombre de non-diplômés en emploi\n- le nombre de diplômés en emploi divisé par l'effectif total, et de même pour les non-diplômés\n- la part des diplômés parmi les personnes en emploi et celle des non-diplômés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare l'emploi $\\textcolor{{{color:primary.0}}}{\\text{dans chaque groupe}}$ : la fréquence de l'emploi parmi les diplômés, puis parmi les non-diplômés.",
+					"Les effectifs, ou la part de chaque groupe parmi les personnes en emploi, dépendent de la taille des groupes."
+				]
+			},
+			"hint": "Deux groupes qui n'ont pas le même effectif se comparent en proportions, chacun dans son groupe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Fréquences conditionnelles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : effectifs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sur l'effectif total",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conditionnement inversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Fréquences conditionnelles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : effectifs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sur l'effectif total",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conditionnement inversé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Fréquences conditionnelles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : effectifs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sur l'effectif total",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : conditionnement inversé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

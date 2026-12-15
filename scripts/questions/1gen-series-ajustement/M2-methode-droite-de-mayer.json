@@ -1,0 +1,97 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-007"
+	},
+	"title": "Méthode : la droite de Mayer (étapes)",
+	"description": "Étapes à ranger : droite de Mayer (groupes, points moyens, a, b, équation) ; droite par G de coefficient directeur donné (x̄, ȳ, G sur la droite, b, équation)",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut l'équation $y=ax+b$ de la droite de Mayer d'un nuage de points. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Partager le nuage en deux groupes de même effectif, selon les valeurs de $x$.\n- Calculer le point moyen $G_1$ du premier groupe et $G_2$ du second.\n- Calculer le coefficient directeur $a=\\dfrac{y_{G_2}-y_{G_1}}{x_{G_2}-x_{G_1}}$.\n- Calculer $b$ en écrivant que $G_1$ est sur la droite : $y_{G_1}=a\\,x_{G_1}+b$.\n- Écrire l'équation $y=ax+b$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La droite de Mayer passe par les $\\textcolor{{{color:primary.0}}}{\\text{deux points moyens}}$ des deux groupes : on les trouve d'abord.",
+					"Puis $a$ par ces deux points, $b$ par l'un d'eux, et l'équation."
+				]
+			},
+			"hint": "Deux points suffisent pour une droite : d'abord les trouver, puis a, puis b."
+		},
+		{
+			"statement": "On ajuste un nuage par la droite de coefficient directeur $a$ donné qui passe par son point moyen $G$. Remets les étapes dans l'ordre pour trouver son équation.\n\n```ranger\nsigne: aucun\n- Calculer la moyenne $\\overline{x}$ des $x_i$.\n- Calculer la moyenne $\\overline{y}$ des $y_i$.\n- Écrire que $G\\left(\\overline{x}\\,;\\overline{y}\\right)$ est sur la droite : $\\overline{y}=a\\overline{x}+b$.\n- En déduire $b=\\overline{y}-a\\overline{x}$.\n- Écrire l'équation $y=ax+b$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On calcule d'abord les $\\textcolor{{{color:primary.0}}}{\\text{coordonnées de $G$}}$, puis on écrit que $G$ est sur la droite pour trouver $b$."
+				]
+			},
+			"hint": "Deux points suffisent pour une droite : d'abord les trouver, puis a, puis b."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
