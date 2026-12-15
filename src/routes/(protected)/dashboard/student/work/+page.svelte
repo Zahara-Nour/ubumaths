@@ -20,6 +20,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Inbox, Code, FileText, ClipboardCheck, Layers } from '@lucide/svelte';
 	import WorkInboxSection from '#lib/components/student-inbox/WorkInboxSection.svelte';
+	import TodayCard from '#lib/components/student-inbox/TodayCard.svelte';
 	import type { PageData } from './$types';
 
 	interface Props {
@@ -87,6 +88,12 @@
 			</Button>
 		</div>
 	</div>
+
+	<!-- « Aujourd'hui » : quoi faire maintenant, au-dessus des sections (chantier aujourd-hui) ;
+	     rien d'assigné et rien à réviser : l'état vide suffit. -->
+	{#if !isEmpty || data.today.showReview}
+		<TodayCard today={data.today} />
+	{/if}
 
 	{#if isEmpty}
 		<!-- E1: empty state — centered card with practice suggestions -->
