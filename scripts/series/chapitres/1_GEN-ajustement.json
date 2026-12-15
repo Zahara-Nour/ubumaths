@@ -1,0 +1,762 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Prévoir à partir de données : l'ajustement affine",
+		"id": "d2bf309e-47fa-4bb4-a7b5-f1a09ba978f5"
+	},
+	"grade": "1_GEN",
+	"niveauxAcceptes": ["1_TECHNO", "2", "4", "T_COMP"],
+	"niveauxPreparation": ["2", "4"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "adf77a35-6998-477b-8a31-efdd96f0a85e",
+			"title": "1ère G · Tableau croisé d'effectifs · Cours",
+			"series_type": "course",
+			"notion": "tableau croisé d'effectifs",
+			"notion_node_id": "20901f3c-0801-4b82-9701-2bc81b72d608",
+			"group_name": "Tableau croisé d'effectifs",
+			"part_name": "Deux caractères qualitatifs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Vocabulaire statistique : population, caractère",
+					"templateId": "7c28efae-186e-4248-931a-8ed79b5776a5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : tableau croisé, vrai ou faux",
+					"templateId": "82ffb442-389c-4789-9062-8000853aafef",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f9906f08-9c7a-4125-8ae5-aa68335f63fa",
+			"title": "1ère G · Tableau croisé d'effectifs · Applications",
+			"series_type": "applications",
+			"notion": "tableau croisé d'effectifs",
+			"notion_node_id": "20901f3c-0801-4b82-9701-2bc81b72d608",
+			"group_name": "Tableau croisé d'effectifs",
+			"part_name": "Deux caractères qualitatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire un tableau croisé d'effectifs",
+					"templateId": "eb0dcd85-af63-442c-9bf4-3848b15891ea",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter un tableau croisé par les effectifs",
+					"templateId": "89e928a4-e0bf-4ba7-a3b8-46ff8abae375",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau croisé d'après des données brutes",
+					"templateId": "2405ca31-d856-454d-9e1e-682ec371e088",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter un tableau croisé avec une fréquence conditionnelle",
+					"templateId": "b6ab5599-6995-4eea-9701-cde577c43541",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d5af858b-8e4d-4469-bedd-1132ad2c1acc",
+			"title": "1ère G · Fréquences marginales et conditionnelles · Cours",
+			"series_type": "course",
+			"notion": "fréquences marginales et conditionnelles",
+			"notion_node_id": "794d04f6-7bf8-4694-9f1e-95e462adfe1c",
+			"group_name": "Fréquences marginales et conditionnelles",
+			"part_name": "Deux caractères qualitatifs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : fréquence marginale ou conditionnelle ?",
+					"templateId": "0757d69d-2f87-4f25-aa62-ad1785fc35d8",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6b212741-85c9-4701-95df-bd9437d9ea55",
+			"title": "1ère G · Fréquences marginales et conditionnelles · Méthodes",
+			"series_type": "methods",
+			"notion": "fréquences marginales et conditionnelles",
+			"notion_node_id": "794d04f6-7bf8-4694-9f1e-95e462adfe1c",
+			"group_name": "Fréquences marginales et conditionnelles",
+			"part_name": "Deux caractères qualitatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître une fréquence conditionnelle",
+					"templateId": "ba16b4f4-65d2-4850-8a9c-2b543f8cb379",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une fréquence marginale",
+					"templateId": "d64946e4-9383-484b-a9e8-41c9d8e208c3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle fréquence pour comparer deux groupes ?",
+					"templateId": "f60a9ce4-7051-4c43-b94b-17e51c40017f",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3c35d00b-4f61-4e40-9b03-6011b13995de",
+			"title": "1ère G · Fréquences marginales et conditionnelles · Applications",
+			"series_type": "applications",
+			"notion": "fréquences marginales et conditionnelles",
+			"notion_node_id": "794d04f6-7bf8-4694-9f1e-95e462adfe1c",
+			"group_name": "Fréquences marginales et conditionnelles",
+			"part_name": "Deux caractères qualitatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une fréquence marginale",
+					"templateId": "62105594-17b0-4a0e-91e1-f5be360db13f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une fréquence conditionnelle",
+					"templateId": "ed96107e-a0ba-49a2-afad-e5c75d5c4c3e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9330f976-1536-4d0a-b5ec-62ceb6c659a9",
+			"title": "1ère G · Comparer deux groupes · Cours",
+			"series_type": "course",
+			"notion": "Tableaux croisés",
+			"notion_node_id": "6924738e-9806-4033-98a9-44a4b9ff2a78",
+			"group_name": "Comparer deux groupes",
+			"part_name": "Deux caractères qualitatifs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : comparer deux groupes, vrai ou faux",
+					"templateId": "bb9b2cc5-306c-4196-bd77-c89b3b898bb6",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2275f22a-9950-48dd-b7c4-6b1eecb6bce3",
+			"title": "1ère G · Comparer deux groupes · Applications",
+			"series_type": "applications",
+			"notion": "Tableaux croisés",
+			"notion_node_id": "6924738e-9806-4033-98a9-44a4b9ff2a78",
+			"group_name": "Comparer deux groupes",
+			"part_name": "Deux caractères qualitatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Comparer deux groupes à l'aide de diagrammes",
+					"templateId": "9bedbaf4-d5d1-4464-947d-19b8946452ab",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 3]
+				},
+				{
+					"modele": "Angle d'un secteur d'un diagramme circulaire",
+					"templateId": "9852d62c-4109-4155-aa56-afef8c72d923",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1dc60b62-e0eb-4cb1-b31d-12a610c69547",
+			"title": "1ère G · Comparer deux groupes · Problèmes",
+			"series_type": "problems",
+			"notion": "Tableaux croisés",
+			"notion_node_id": "6924738e-9806-4033-98a9-44a4b9ff2a78",
+			"group_name": "Comparer deux groupes",
+			"part_name": "Deux caractères qualitatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Comparer deux groupes à l'aide de diagrammes",
+					"templateId": "9bedbaf4-d5d1-4464-947d-19b8946452ab",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Problème : comparer deux groupes avec un tableau croisé",
+					"templateId": "b08b60c8-a486-45c5-8899-515cfa613c6b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "25483b61-f00a-4681-bdee-b183125bcbaa",
+			"title": "1ère G · Tableur · Applications",
+			"series_type": "applications",
+			"notion": "Représenter des données",
+			"notion_node_id": "d5f49f81-c74a-4e91-a2ec-405f6962c296",
+			"group_name": "Tableur",
+			"part_name": "Deux caractères qualitatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Formules du tableur pour un tableau croisé",
+					"templateId": "2e898e54-bad7-4a92-b5ca-5d40561ca24d",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "eaeade2d-e415-4c35-89e0-b9391cb67241",
+			"title": "1ère G · Deux caractères qualitatifs · Bilan",
+			"series_type": "review",
+			"notion": "Statistiques",
+			"notion_node_id": "e00fbb8a-3363-4fdf-9881-420651325080",
+			"group_name": null,
+			"part_name": "Deux caractères qualitatifs",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Vocabulaire statistique : population, caractère",
+					"templateId": "7c28efae-186e-4248-931a-8ed79b5776a5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Lire un tableau croisé d'effectifs",
+					"templateId": "eb0dcd85-af63-442c-9bf4-3848b15891ea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter un tableau croisé par les effectifs",
+					"templateId": "89e928a4-e0bf-4ba7-a3b8-46ff8abae375",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau croisé d'après des données brutes",
+					"templateId": "2405ca31-d856-454d-9e1e-682ec371e088",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter un tableau croisé avec une fréquence conditionnelle",
+					"templateId": "b6ab5599-6995-4eea-9701-cde577c43541",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une fréquence conditionnelle",
+					"templateId": "ba16b4f4-65d2-4850-8a9c-2b543f8cb379",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une fréquence marginale",
+					"templateId": "d64946e4-9383-484b-a9e8-41c9d8e208c3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une fréquence marginale",
+					"templateId": "62105594-17b0-4a0e-91e1-f5be360db13f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une fréquence conditionnelle",
+					"templateId": "ed96107e-a0ba-49a2-afad-e5c75d5c4c3e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux groupes à l'aide de diagrammes",
+					"templateId": "9bedbaf4-d5d1-4464-947d-19b8946452ab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Angle d'un secteur d'un diagramme circulaire",
+					"templateId": "9852d62c-4109-4155-aa56-afef8c72d923",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Formules du tableur pour un tableau croisé",
+					"templateId": "2e898e54-bad7-4a92-b5ca-5d40561ca24d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : tableau croisé, vrai ou faux",
+					"templateId": "82ffb442-389c-4789-9062-8000853aafef",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : fréquence marginale ou conditionnelle ?",
+					"templateId": "0757d69d-2f87-4f25-aa62-ad1785fc35d8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle fréquence pour comparer deux groupes ?",
+					"templateId": "f60a9ce4-7051-4c43-b94b-17e51c40017f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : comparer deux groupes, vrai ou faux",
+					"templateId": "bb9b2cc5-306c-4196-bd77-c89b3b898bb6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : comparer deux groupes avec un tableau croisé",
+					"templateId": "b08b60c8-a486-45c5-8899-515cfa613c6b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e406556d-3cc1-4073-acc6-fc4f2d53830c",
+			"title": "1ère G · Nuage de points · Cours",
+			"series_type": "course",
+			"notion": "nuage de points",
+			"notion_node_id": "e3b66731-139d-42ef-9ba5-71cfa5bcc03c",
+			"group_name": "Nuage de points",
+			"part_name": "Deux caractères quantitatifs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le nuage de points d'une série à deux variables (carte)",
+					"templateId": "f00a198a-2792-453a-90e4-ad48517c4077",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un nuage de points",
+					"templateId": "7461bb44-6811-4f56-9397-6fb3ff82c1b9",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				}
+			]
+		},
+		{
+			"id": "d1845158-58a1-496a-9b46-c92b894c6d73",
+			"title": "1ère G · Nuage de points · Applications",
+			"series_type": "applications",
+			"notion": "nuage de points",
+			"notion_node_id": "e3b66731-139d-42ef-9ba5-71cfa5bcc03c",
+			"group_name": "Nuage de points",
+			"part_name": "Deux caractères quantitatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Représenter une série à deux variables par un nuage de points",
+					"templateId": "f3cb0c7a-5fa9-4578-ba55-769581dcc64b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un nuage de points",
+					"templateId": "7461bb44-6811-4f56-9397-6fb3ff82c1b9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "a8c921a9-ab1e-445d-9c31-3b9f1e3e2a0b",
+			"title": "1ère G · Point moyen · Cours",
+			"series_type": "course",
+			"notion": "point moyen",
+			"notion_node_id": "18fac696-97b0-4c0f-9577-2491f4fb0262",
+			"group_name": "Point moyen",
+			"part_name": "Deux caractères quantitatifs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le point moyen d'un nuage (carte)",
+					"templateId": "49d6cb57-9866-4a3c-8753-9b8c8b466dbb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : point moyen d'un nuage (choix)",
+					"templateId": "a625b2ba-ddd4-4131-88d5-eddf0e875bcf",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "06ef8774-5428-4002-8210-4cd7ea19f1ca",
+			"title": "1ère G · Point moyen · Applications",
+			"series_type": "applications",
+			"notion": "point moyen",
+			"notion_node_id": "18fac696-97b0-4c0f-9577-2491f4fb0262",
+			"group_name": "Point moyen",
+			"part_name": "Deux caractères quantitatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Statistique à deux variables : coordonnées du point moyen",
+					"templateId": "1c65d58e-8596-4e11-b917-6c8a86d8ef0f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Le point moyen d'un nuage de points",
+					"templateId": "4f328c8c-16c8-40b0-b192-bc2eaa94a867",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		},
+		{
+			"id": "335d3932-573e-4736-8031-082dde546d95",
+			"title": "1ère G · Ajustement affine · Cours",
+			"series_type": "course",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Ajustement affine",
+			"part_name": "Deux caractères quantitatifs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : ajuster un nuage par une droite (carte)",
+					"templateId": "e943ddbd-2835-42f8-9cd6-448fdca7d117",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : ajustement affine, vrai ou faux",
+					"templateId": "25014feb-1962-482e-9e25-91051d693b0c",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "86fb1d43-75a9-46e4-8b23-0c4552ac29bf",
+			"title": "1ère G · Ajustement affine · Méthodes",
+			"series_type": "methods",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Ajustement affine",
+			"part_name": "Deux caractères quantitatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : la droite de Mayer (étapes)",
+					"templateId": "b4eae937-034a-45e1-8b34-1efd468af1e3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e550999c-6232-496e-8af2-bd3a91e776e3",
+			"title": "1ère G · Ajustement affine · Applications",
+			"series_type": "applications",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Ajustement affine",
+			"part_name": "Deux caractères quantitatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer un ajustement affine",
+					"templateId": "3fec6b41-b401-430b-b602-017bd51e5f10",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Ajustement affine : interpréter le coefficient directeur et l'ordonnée à l'origine",
+					"templateId": "49fac266-f622-4ef5-8a2b-5638ca5a4c99",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Le point moyen d'un nuage de points",
+					"templateId": "4f328c8c-16c8-40b0-b192-bc2eaa94a867",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"id": "af04f191-dfb7-4fbb-9936-da46fb17e405",
+			"title": "1ère G · Interpoler, extrapoler · Cours",
+			"series_type": "course",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Interpoler, extrapoler",
+			"part_name": "Deux caractères quantitatifs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Interpolation ou extrapolation ?",
+					"templateId": "ef8ade24-f79c-4bd8-b51c-77852ed0496c",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Cours : interpoler et extrapoler avec un ajustement (carte)",
+					"templateId": "583d6552-e822-4a11-9404-646ada03c82b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8b55672a-3821-40f1-a611-333bdcf7414a",
+			"title": "1ère G · Interpoler, extrapoler · Méthodes",
+			"series_type": "methods",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Interpoler, extrapoler",
+			"part_name": "Deux caractères quantitatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle démarche pour estimer avec un ajustement ?",
+					"templateId": "387e71e4-7207-4464-b638-94c97183cce5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "87854d6e-38d8-44a7-ab7d-712a9927403d",
+			"title": "1ère G · Interpoler, extrapoler · Applications",
+			"series_type": "applications",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Interpoler, extrapoler",
+			"part_name": "Deux caractères quantitatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Droite de régression donnée par la calculatrice : estimer une valeur",
+					"templateId": "a573d517-be46-442b-a298-03469d286e79",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5f0db25a-c0f9-41f4-8122-ec3c85d3b173",
+			"title": "1ère G · Interpoler, extrapoler · Problèmes",
+			"series_type": "problems",
+			"notion": "ajustement affine",
+			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
+			"group_name": "Interpoler, extrapoler",
+			"part_name": "Deux caractères quantitatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Interpolation ou extrapolation ?",
+					"templateId": "ef8ade24-f79c-4bd8-b51c-77852ed0496c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Problème : extrapoler avec un ajustement affine",
+					"templateId": "ffabe2ce-50b2-4e99-ac9f-f58f66cc004e",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : ajuster par la droite de Mayer, puis prévoir",
+					"templateId": "814ef673-aa60-4d0a-9ad3-cee83a15078f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4d1ee8e8-b4e7-46c5-b51c-2e49a79d379e",
+			"title": "1ère G · Deux caractères quantitatifs · Bilan",
+			"series_type": "review",
+			"notion": "Statistique à deux variables",
+			"notion_node_id": "492d0ee4-d488-4a34-877d-6c569bbd881d",
+			"group_name": null,
+			"part_name": "Deux caractères quantitatifs",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Lire un nuage de points",
+					"templateId": "7461bb44-6811-4f56-9397-6fb3ff82c1b9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2, 3]
+				},
+				{
+					"modele": "Représenter une série à deux variables par un nuage de points",
+					"templateId": "f3cb0c7a-5fa9-4578-ba55-769581dcc64b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : point moyen d'un nuage (choix)",
+					"templateId": "a625b2ba-ddd4-4131-88d5-eddf0e875bcf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Statistique à deux variables : coordonnées du point moyen",
+					"templateId": "1c65d58e-8596-4e11-b917-6c8a86d8ef0f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Le point moyen d'un nuage de points",
+					"templateId": "4f328c8c-16c8-40b0-b192-bc2eaa94a867",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Déterminer un ajustement affine",
+					"templateId": "3fec6b41-b401-430b-b602-017bd51e5f10",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ajustement affine : interpréter le coefficient directeur et l'ordonnée à l'origine",
+					"templateId": "49fac266-f622-4ef5-8a2b-5638ca5a4c99",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Interpolation ou extrapolation ?",
+					"templateId": "ef8ade24-f79c-4bd8-b51c-77852ed0496c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Méthode : quelle démarche pour estimer avec un ajustement ?",
+					"templateId": "387e71e4-7207-4464-b638-94c97183cce5",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Droite de régression donnée par la calculatrice : estimer une valeur",
+					"templateId": "a573d517-be46-442b-a298-03469d286e79",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : extrapoler avec un ajustement affine",
+					"templateId": "ffabe2ce-50b2-4e99-ac9f-f58f66cc004e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : ajustement affine, vrai ou faux",
+					"templateId": "25014feb-1962-482e-9e25-91051d693b0c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : la droite de Mayer (étapes)",
+					"templateId": "b4eae937-034a-45e1-8b34-1efd468af1e3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : ajuster par la droite de Mayer, puis prévoir",
+					"templateId": "814ef673-aa60-4d0a-9ad3-cee83a15078f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "61acf056-207c-4d6a-8f58-0d916c292cb8",
+			"title": "1ère G · Préparation · Proportions et moyennes",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : proportion d'une partie dans un tout",
+					"templateId": "45a3c8bd-f01b-407b-974f-b9fd1cd89313",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : proportion, partie ou tout, quel calcul",
+					"templateId": "526af634-88af-4625-a915-2756dbf8e1d4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Effectifs, proportions et pourcentages",
+					"templateId": "5b3bef9f-f2b0-49e0-8b15-9ef7d19c9c4b",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Cours : moyenne, vrai ou faux",
+					"templateId": "d751d7b3-f0b5-443f-9446-d922cc616aae",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Méthode : moyenne, que faire ?",
+					"templateId": "8a679d73-d155-44cd-88b4-9ec9f45c3dff",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				},
+				{
+					"modele": "Moyenne pondérée",
+					"templateId": "c2497d96-498e-463a-82a0-611705a6e249",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		}
+	]
+}

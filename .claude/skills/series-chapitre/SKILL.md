@@ -419,6 +419,11 @@ Pièges propres à ces modèles :
   simulation sans `--publier` m'est permise) (Variation linéaire de 1re G, 2026-12-15).
 - `pnpm dev` du worktree : 5176 et 5177 peuvent être pris par d'autres sessions (`--strictPort` échoue) ; lire
   `lsof -nP -iTCP -sTCP:LISTEN | grep :51` et prendre le premier port libre.
+- Brouillons à créer **après** le merge de la PR du lot : ouvrir d'abord le worktree de rangement
+  (`<sujet>-rangement`, depuis `origin/main`) et donner `create-questions --dir <ce worktree>/… --publier` : les ids
+  s'écrivent sur sa branche, pas dans le dépôt principal (Ajustement affine de 1re G, 2026-12-15).
+- Arrêter son `pnpm dev` du worktree **avant** `pr:merger` : sinon ses caches (`.svelte-kit`, `.vite`) laissent le
+  dossier du worktree sur le disque (« Directory not empty »), et son effacement demande David.
 
 ## 5. Le fichier des séries
 
