@@ -358,7 +358,12 @@ Pièges propres à ces modèles :
   sinon `migration-rangement.ts` refuse tout le lot. Un problème de loi uniforme n'a pas « calculer des probabilités »
   (point rangé sous « densité et aire ») mais la répartition de sa loi ; une simulation par random() se range sous le
   nœud de son point (« simulation »), la série gardant la notion de son groupe. Lire `node_id` des points dès la phase 0
-  (Lois à densité de Tle comp., 2026-12-15 : 3 rangements sur 13 refusés après la création des brouillons).
+  (Lois à densité de Tle comp., 2026-12-15 : 3 rangements sur 13 refusés après la création des brouillons ;
+  Périmètres et aires 6e, même jour : 19 sur 30, nœud = la notion quand le point est sur une sous-notion).
+- Générateur relancé sur un dossier où l'essai local a écrit des ids : il **garde l'id** du fichier existant (un id
+  local) ; retirer la ligne `"id"` des fichiers avant la PR du lot, sinon `create-questions` cherche ces ids en prod.
+- Total de la composition qui compte les cartes de cours pour 0 : le fichier des séries les compte comme items
+  (149 questions + 5 cartes = 154 items, Périmètres et aires 6e) ; le dire, ce n'est pas un écart.
 
 ## 5. Le fichier des séries
 
