@@ -719,7 +719,8 @@ const fichePrefix = (): string => `${workerPrefix()} fiche`;
 /** Source des exercices de CE worker, pour les retrouver sans toucher ceux d'un autre */
 const exerciseSource = (): string => `verifs6 ${projectName()} w${test.info().parallelIndex}`;
 const REPERE_ID = 'c9e0effd-8d91-4e9d-89b2-4e40de2026c1';
-const RATTRAPAGE_ID = 'f337aa82-b020-4348-bf05-f99f4782f99b';
+/** Titre de l'évaluation : la fiche a été recréée en prod (nouvel identifiant), le titre est resté */
+const RATTRAPAGE_TITRE = 'Évaluation de rattrapage : second degré';
 /** Les repères des figures des exercices à colonnes : (P, Q), (R, S) … un segment de coin à coin */
 const PAIRES = [
 	['P', 'Q'],
@@ -1007,7 +1008,11 @@ test.describe('PDF de fiche', { tag: '@bureau' }, () => {
 			exercises: placed
 		});
 		repereId = await copyFiche(REPERE_ID, `${fichePrefix()} repere`);
-		rattrapageId = await copyFiche(RATTRAPAGE_ID, `${fichePrefix()} rattrapage`);
+		const [rattrapage] = await sql<{ id: string }>(`select id from worksheets where title = $1`, [
+			RATTRAPAGE_TITRE
+		]);
+		expect(rattrapage, `fiche « ${RATTRAPAGE_TITRE} » dans la base locale`).toBeDefined();
+		rattrapageId = await copyFiche(rattrapage.id, `${fichePrefix()} rattrapage`);
 		colonnesId = await createWorksheet({
 			title: `${fichePrefix()} colonnes`,
 			styleId: STYLE_IDS.ficheEleve,

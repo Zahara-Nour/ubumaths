@@ -164,6 +164,9 @@ async function descriptions(scope: Locator): Promise<string[]> {
 
 /** L'étiquette juste de la courbe de la 2de, d'après sa description (jamais d'après le panneau de débogage) */
 function etiquetteDeReference(description: string): string {
+	// Le modèle publié a gagné, le 2026-11-29, les courbes « U retourné » (−x²) et « V retourné » (−|x|)
+	if (/en U retourné/.test(description)) return 'x\\mapsto-x^2';
+	if (/en V retourné/.test(description)) return 'x\\mapsto-|x|';
 	if (/en U/.test(description)) return 'x\\mapstox^2';
 	if (/Deux branches/.test(description)) return 'x\\mapsto\\dfrac{1}{x}';
 	if (/en V/.test(description)) return 'x\\mapsto|x|';
@@ -473,13 +476,13 @@ const NB_COURBES_2DE = 4;
 const NB_COURBES_3E = 3;
 
 test.describe('#2644, #2646 — brouillons « associer » 3e 27ac630c et 2de 5eec6d7d', () => {
-	test('#2644 — état de la base LOCALE : les deux brouillons (2de, 3e) y existent en brouillon, de bon niveau ; les tests suivants les jouent depuis cette base ; la publication reste à David', async () => {
+	test('#2644 — état de la base LOCALE : les deux modèles (2de, 3e) y existent, de bon niveau (la 2de a été publiée en prod le 2026-11-29, la 3e reste brouillon) ; les tests suivants les jouent depuis cette base ; la publication reste à David', async () => {
 		const rows = await sql<{ id: string; title: string; status: string; grades: string[] }>(
 			`select id, title, status, grades from question_templates where id = any($1::uuid[]) order by title`,
 			[[MODELE_2DE, MODELE_3E]]
 		);
 		expect(rows.map((r) => `${r.id.slice(0, 8)} ${r.status} ${r.grades.join(',')}`).sort()).toEqual(
-			['27ac630c draft 3', '5eec6d7d draft 2']
+			['27ac630c draft 3', '5eec6d7d published 2']
 		);
 	});
 
