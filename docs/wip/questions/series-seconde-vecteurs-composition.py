@@ -90,8 +90,8 @@ S = [
 
 # Préparation (section « Préparation » du modèle de chapitre ; niveauxPreparation : ["3"]) : modèles publiés de 3e.
 PREPARATION = [
- dict(titre='Vecteurs et translations (3e)', m=[('ff3bd841', 3), ('787cc937', 3)],
-  note="6 questions : vecteur égal, opposé, nul (ff3bd841) ; enchaîner deux translations, vecteur somme sur quadrillage (787cc937). Aucun Cours de 3e sur les vecteurs."),
+ dict(titre='Vecteurs et translations (3e)', m=[('435230fc', 1), ('5acd7521', 1), ('ff3bd841', 3), ('787cc937', 3)],
+  note="6 questions : vecteur égal, opposé, nul (ff3bd841) ; enchaîner deux translations, vecteur somme sur quadrillage (787cc937). Ouverte par 2 cartes de Cours de 3e (435230fc, 5acd7521, chantier series-3e-vecteurs, validé par David le 2026-12-15)."),
 ]
 
 QUESTIONS = [

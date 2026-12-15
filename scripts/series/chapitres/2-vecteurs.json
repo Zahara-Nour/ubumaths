@@ -830,6 +830,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : vecteur, vecteurs égaux et opposés",
+					"templateId": "435230fc-81a6-40c8-bf00-7eb6246c5885",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : somme de deux vecteurs et translations",
+					"templateId": "5acd7521-1d0e-4818-b290-20398fe2b4aa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Vecteurs égaux, opposés, nul",
 					"templateId": "ff3bd841-6d22-40f6-a4e3-4ddc7e017905",
 					"quantity": 3,

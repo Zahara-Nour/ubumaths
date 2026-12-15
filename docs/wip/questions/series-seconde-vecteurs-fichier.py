@@ -38,6 +38,8 @@ EXISTANTS = {
     '6514d084': ('6514d084-b34e-4277-9e13-c1e3e65e0b78', 'Trois points alignés ?'),
     '67c491ca': ('67c491ca-1a70-4737-bf41-6edf4dc7c5d0', "Parallélogramme, trapèze ou ni l'un ni l'autre ?"),
     '6bd8366f': ('6bd8366f-028b-4619-afc1-db1aaa24113f', 'Barycentre de deux ou trois points'),
+    '435230fc': ('435230fc-81a6-40c8-bf00-7eb6246c5885', 'Cours : vecteur, vecteurs égaux et opposés'),
+    '5acd7521': ('5acd7521-1d0e-4818-b290-20398fe2b4aa', 'Cours : somme de deux vecteurs et translations'),
     '787cc937': ('787cc937-5bc7-435f-9a63-7d4d0f102ea1', 'Somme de deux vecteurs'),
     '7d07b0c2': ('7d07b0c2-dfa7-45a5-997e-0309d14af3bb', "Représentants d'un vecteur"),
     '835b0d8b': ('835b0d8b-c83d-47d0-a9f3-5b6dc7224727', 'Démontrer que deux vecteurs sont colinéaires si et seulement si leur déterminant est nul'),
