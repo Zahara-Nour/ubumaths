@@ -39,6 +39,44 @@ répète la phrase à trou, ou une question suivie d'une case seule, s'y retrouv
 
    Et non « 1) Calcule 3 + 4 », « 2) Calcule 7 + 8 ».
 
+## Les consignes communes (liste fermée, validée le 2026-12-15)
+
+Une consigne est mise en commun quand elle ne porte **aucune donnée** de la question (aucun nombre tiré)
+et que le reste de l'énoncé est **une formule seule** avec sa case. Seules ces formes s'écrivent ; une
+consigne nouvelle s'ajoute ici avant d'être utilisée.
+
+| Consigne d'exercice                                            | Remplace (formes relevées en prod le 2026-12-15)                                           |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `Calcule.`                                                     | « Calcule », « Calculer », « Calcule : »                                                   |
+| `Calcule astucieusement.`                                      | « Calcule de manière astucieuse. »                                                         |
+| `Complète.`                                                    | « Complète : », « Complète l'égalité. »                                                    |
+| `Complète avec le signe qui convient.`                         | « Complète avec le symbole qui convient. » (<, >, =)                                       |
+| `Développe et réduis.`                                         | « Développe et réduis : »                                                                  |
+| `Réduis.`                                                      | « Réduis : »                                                                               |
+| `Factorise.`                                                   | « Factorise : »                                                                            |
+| `Simplifie.`                                                   | « Simplifie : »                                                                            |
+| `Convertis.`                                                   | « Convertis dans l'unité demandée. »                                                       |
+| `Écris sous la forme d'une seule puissance.`                   | « … d'une seule puissance de $a$ », « … d'une seule puissance : »                          |
+| `Donne l'écriture décimale.`                                   | « Écris ce nombre en écriture décimale. », « Réécris sous la forme d'un nombre décimal. »… |
+| `Donne le résultat sous la forme d'une fraction irréductible.` | idem                                                                                       |
+| `Résous.`                                                      | « Résous cette équation. », « Résous l'équation $…$ » (l'équation passe seule en dessous)  |
+
+Restent dans l'énoncé : une consigne qui porte des données (« Écris un nombre compris entre $3$ et $4$. »,
+« Encadre $\sqrt{7}$… », « Complète le tableau de signes de $f$… »), une consigne à exemple (« Décompose
+comme dans cet exemple : »), et la question d'un problème.
+
+## Affichage selon le support (décisions du 2026-12-15)
+
+Le modèle s'écrit une seule fois ; l'affichage choisit :
+
+- **fiche imprimée** : le calcul sur la ligne du numéro (« 1) 3 + 4 = …… »), pas en bloc centré ; le
+  « = …… » est gardé (place pour écrire ; au corrigé « 3 + 4 = **7** ») ;
+- **Saisie à l'écran** : le « = …… » est la case où l'élève tape ;
+- **recto d'une flash-card** : le calcul seul (« 3 + 4 »), sans case ; une équation seule, sans champ de
+  réponse ; le verso donne le résultat attendu en grand.
+
+Ces trois points sont du code (étape 4 du chantier `corrections-modeles`), pas de l'écriture de modèle.
+
 ## Exemples
 
 | À éviter                                                                                             | À écrire                                                                                           |
@@ -60,11 +98,6 @@ répète la phrase à trou, ou une question suivie d'une case seule, s'y retrouv
 - La consigne d'exercice commune à une série imprimée (`exerciseInstruction`) n'est pas l'énoncé.
 
 ## Rendu vérifié
-
-En suspens (questions de David du 2026-12-15) : au PDF, un calcul seul en bloc centré prend beaucoup de
-place (le mettre sur la ligne du numéro serait un changement du rendu, pas de l'écriture des modèles) ;
-le « = …… » à garder ou non selon le support (fiche imprimée, flash-card). L'écriture du modèle ci-dessus
-ne change pas selon la réponse.
 
 Le calcul seul sur sa ligne a été rendu le 2026-12-15 dans une série imprimée (`buildSerie`, puis
 `pnpm fiche:verifier`, avec le compilateur de la prod). À l'énoncé, il est centré et la case devient
