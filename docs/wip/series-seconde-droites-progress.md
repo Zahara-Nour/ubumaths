@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, découpage et composition proposés._
+_Mis à jour le 2026-12-15, phase 0 du lot proposée._
 
-- **État** : découpage et composition publiés sur une seule page (validations 1 et 2) · **Prochaine action** : la
-  réponse de David, puis la phase 0 du lot (14 neufs, 13 publiés à compléter) · **En attente de David** : « oui » à la
-  composition et à la Préparation « Lire une droite (3e) » · **Pièges en cours** : modèle de chapitre en `draft`, lié à
+- **État** : composition validée ; phase 0 du lot proposée (14 neufs, 13 publiés à compléter) · **Prochaine action** :
+  la réponse de David, puis le lot dans le worktree `ubumaths-wt-series-seconde-droites` · **En attente de David** :
+  « oui » à la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, lié à
   aucune classe · **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
 
 ---
@@ -76,7 +76,64 @@ situation), P2 (intersection en contexte). Pas de Cours de points alignés : le 
 1. Préparation « Lire une droite (3e) » (d4886570, 5f352295, bd86ee42, 51a8db37), `niveauxPreparation: ["3"]` ?
    Recommandation : oui.
 
+**Réponse de David (2026-12-15)** : « oui » à la composition et à la Préparation « Lire une droite (3e) »,
+`niveauxPreparation: ["3"]`. Pas de `niveauxAcceptes` (tous les modèles des séries ont le niveau `2`).
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-15)
+
+Tous `grades: ['2']`, un point chacun, **sur le nœud du modèle** (`node_id` des points lu en prod). Titres vérifiés
+absents de la prod le 2026-12-15 (voisins : « Cours : vecteur normal ou vecteur directeur ? » de 1re spé, Cours de
+fonctions affines de 3e). Consignes et énoncés selon [enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à
+trou plutôt que question, consigne courte de la liste fermée en `exerciseInstruction`. Cartes, vrai/faux, choix simples
+et étapes à ranger : pas d'erreur prévue (cases écrites par l'auteur, outil n° 124), le piège de chaque option dans la
+correction. P1 et P2 : trois erreurs prévues par case d'écriture, parcourues sur les tirages. Contenu : celui de la
+composition validée.
+
+| N   | Série                                      | Titre proposé                                             | Forme                | Point | Nœud                         |
+| --- | ------------------------------------------ | --------------------------------------------------------- | -------------------- | ----- | ---------------------------- |
+| C1  | Vecteur directeur et pente · Cours         | Cours : vecteur directeur et pente d'une droite           | carte                | 2-311 | vecteur directeur            |
+| C2  | Vecteur directeur et pente · Cours         | Cours : vecteur directeur et pente, vrai ou faux          | vrai/faux, 5 var.    | 2-311 | vecteur directeur            |
+| M1  | Vecteur directeur et pente · Méthodes      | Méthode : trouver la pente ou un vecteur directeur        | choix simple, 5 var. | 2-442 | vecteur directeur            |
+| C3  | Équation réduite… · Cours                  | Cours : équations d'une droite                            | carte                | 2-312 | équations de droites         |
+| C4  | Équation réduite… · Cours                  | Cours : équations d'une droite, vrai ou faux              | vrai/faux, 5 var.    | 2-439 | équations de droites         |
+| M2  | Équation réduite… · Méthodes               | Méthode : que faire avec une équation de droite ?         | choix simple, 5 var. | 2-316 | équations de droites         |
+| M3  | Déterminer une équation… · Méthodes        | Méthode : quelle démarche pour une équation de droite ?   | choix simple, 5 var. | 2-314 | équations de droites         |
+| M4  | Déterminer une équation… · Méthodes        | Méthode : équation de droite par deux points, les étapes  | ranger, 2 var.       | 2-314 | équations de droites         |
+| P1  | Déterminer une équation… · Problèmes       | Problème : une droite dans une situation                  | saisie, 3 var.       | 2-314 | équations de droites         |
+| M5  | Points alignés · Méthodes                  | Méthode : trois points alignés, comment le savoir ?       | choix simple, 5 var. | 2-317 | colinéarité                  |
+| C5  | Droites parallèles ou sécantes · Cours     | Cours : positions relatives de deux droites               | carte                | 2-318 | intersection de deux droites |
+| C6  | Droites parallèles ou sécantes · Cours     | Cours : positions relatives de deux droites, vrai ou faux | vrai/faux, 5 var.    | 2-318 | intersection de deux droites |
+| M6  | Droites parallèles ou sécantes · Méthodes  | Méthode : parallèles, sécantes, point d'intersection      | choix simple, 5 var. | 2-319 | intersection de deux droites |
+| P2  | Droites parallèles ou sécantes · Problèmes | Problème : quand deux droites se croisent                 | saisie, 3 var.       | 2-319 | intersection de deux droites |
+
+**Erreurs prévues de 13 modèles publiés** (`export-question-templates.ts`, puis `update-published-questions.ts
+--publier` lancé par David), confirmées par `question:specs` le 2026-12-15 (variations depuis 0). Trois par case
+d'écriture, parcourues sur les tirages ; un avertissement gardé seulement avec sa raison écrite ici. Pistes :
+
+| Modèle   | Variations   | Pistes d'erreurs                                                                                   |
+| -------- | ------------ | -------------------------------------------------------------------------------------------------- |
+| 2540ca82 | v0, v1       | coordonnées échangées (m ; 1) ; signe (1 ; −m) ; coordonnées d'un point de la droite               |
+| 49df6491 | v0, v1       | v0 : p pris pour la pente ; −m ; 1/m · v1 : a/b ; −b/a ; a                                         |
+| 6564c2bf | v0           | déterminant des points (sans soustraire x_A, y_A) ; opposé (ordre inversé) ; produit des écarts    |
+| 6e074f0e | v0 à v2      | pente Δx/Δy ; p = y_A ; signe de p · v2 (x = c) : y = c ; x = y_A ; y = x_A                        |
+| 7a3b209d | v1           | p oublié (y = k x_C) ; x_C recopié ; signe de p                                                    |
+| 7d6cf480 | v1           | Δx/Δy ; signe ; différences dans des ordres différents                                             |
+| 7f308eb4 | v2, v3       | v2 : sans diviser par b ; signe de p ; m = a/b · v3 : y = y_A ; x = y_A ; y = x_A                  |
+| 8009fb19 | v0, v1       | v0 : k − 1 ; 2k ; abscisse d'un autre point · v1 : bornes échangées ; largeur a₂ − a₁ ; b ↔ a₂     |
+| 9a05a09f | v0 (2 cases) | m : Δx/Δy ; signe · p : y_A ; y_A + m x_A                                                          |
+| c23f5a94 | v2           | m = a ; signe opposé ; rapport renversé (b β / a)                                                  |
+| c6a96fbf | v0, v2       | v0 : y + y_A ; y_A − y ; x − x_A · v2 : signe de c ; un seul terme ; α y_A + β x_A (démonstration) |
+| e6552232 | v0, v1       | p = y_A ; p = y_A + m x_A ; x et y échangés                                                        |
+| f381c646 | v0, v1       | 1/m (horizontal sur vertical) ; −m (droite qui descend) ; p                                        |
+
+Lot neuf dans `scripts/questions/2-series-droites/`, erreurs des publiés dans `scripts/questions/2-series-droites-publies/`
+(générateurs Python sous `docs/wip/questions/`), dans le worktree `ubumaths-wt-series-seconde-droites`. Puis :
+simulation, essai en base locale, brouillons créés en prod par David, migration de rangement, relecture dans
+`/dev/modeles`, publication par David.
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé, 21 points relevés, 36 modèles lus ; découpage et composition publiés sur une seule
   page.
+- 2026-12-15 : composition et Préparation validées par David (« oui ») ; phase 0 du lot proposée (14 neufs, 13 publiés
+  à compléter).
