@@ -83,7 +83,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 | 11  | Sinus et cosinus                 | ✅ 19 séries (`scripts/series/chapitres/T_SPE-trigo.json`)                                                       | `series-tspe-trigo`          |
 | 12  | Équations différentielles        | ✅ 26 séries (`scripts/series/chapitres/T_SPE-equa-diff.json`)                                                   | `series-tspe-equa-diff`      |
 | 13  | Calcul intégral                  | ✅ 36 séries (`scripts/series/chapitres/T_SPE-integrales.json`)                                                  | `series-tspe-integrales`     |
-| 14  | Loi des grands nombres           | à faire                                                                                                          | `series-tspe-grands-nombres` |
+| 14  | Loi des grands nombres           | en cours (composition proposée)                                                                                  | `series-tspe-grands-nombres` |
 
 ## Répartition des points du programme entre les chapitres (validée par David le 2026-12-12)
 

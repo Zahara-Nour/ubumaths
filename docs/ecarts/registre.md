@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V293 · L198 · M80 · C68 · D53 · T45 · E109
+Derniers numéros : V294 · L198 · M80 · C68 · D53 · T45 · E109
 
 ## Écarts
 
@@ -653,3 +653,4 @@ Derniers numéros : V293 · L198 · M80 · C68 · D53 · T45 · E109
 - V292 · bug visible · exercices · liste « Banque de Corvées » (contenu/exercices) en ordinateur 1440 px : la colonne « Actions » est coupée à droite (seule l'icône Prévisualiser se voit) ; « 456 Corvées trouvés » (accord) ; erreur de console node_invalid_placement_ssr, un bouton dans le bouton d'une infobulle (famille de E80). Vu par pnpm voir pendant doc-en-clair, 2026-12-15 · preuve : à la main · à faire
 - L198 · bug latent · exercices · supprimer un exercice qui est dans une fiche au brouillon (ou dans une version de fiche en préparation) le retire de la fiche par cascade, sans que la confirmation le dise ni nomme la fiche (le refus VF014 ne joue que hors brouillon). Relevé par doc-en-clair, 2026-12-15 · preuve : à la main · à faire
 - V293 · bug visible · questions · « Dériver un produit de fonction affine et d'exponentielle » (496f958d, 1re spé, publié) : −(3x−1)eˣ est jugé juste alors que l'énoncé demande la forme (mx+p)eˣ ; sa spec « a < 0 : signe sorti » attend bad_form et obtient correct (pnpm question:specs sur l'export de prod, 1 rouge sur 25) ; ses variations 1 et 2 n'ont aucune erreur prévue. Écarté de la Préparation du ch. 13 de Tle spé (series-tspe-integrales, 2026-12-15) · preuve : à la main · à faire
+- V294 · bug visible · questions · Ensemble de solutions fini {a} faux (ex. modèle « Résoudre 1/x = k par le calcul », 1/x = −4/7, réponse {−4/7}) : sous le message de l'erreur prévue, l'élève lit aussi « La valeur de la borne est incorrecte. » (wrong_bound_value, src/lib/mathAST/domain/validation/mistake-descriptions.ts), mot « borne » hors de propos pour un ensemble de points. Vu dans l'aperçu admin pendant series-seconde-reference, 2026-12-15 · preuve : à la main · à faire
