@@ -1,0 +1,780 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Dompter le hasard à grande échelle : la loi des grands nombres",
+		"id": "ca3db65f-d553-4971-af74-0c343696abc3"
+	},
+	"grade": "T_SPE",
+	"niveauxAcceptes": ["1_SPE", "T_COMP"],
+	"niveauxPreparation": ["1_SPE"],
+	"series": [
+		{
+			"title": "Term Spé · Somme et linéarité · Cours",
+			"series_type": "course",
+			"notion": "espérance et variance d'une somme",
+			"notion_node_id": "8e93b86a-5aff-4b3b-bebc-e3a2beb97e5f",
+			"group_name": "Somme et linéarité",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Linéarité de l'espérance",
+					"templateId": "7a8a67fa-6950-4aa3-8497-b4da042d0c5f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : somme de variables aléatoires et linéarité de l'espérance (carte)",
+					"templateId": "4b044bbb-062c-408a-842c-54129b8c5300",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Somme et linéarité · Méthodes",
+			"series_type": "methods",
+			"notion": "espérance et variance d'une somme",
+			"notion_node_id": "8e93b86a-5aff-4b3b-bebc-e3a2beb97e5f",
+			"group_name": "Somme et linéarité",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle propriété pour l'espérance ou la variance d'une somme ?",
+					"templateId": "02e88f5b-6e4f-4084-bf07-e936805275dc",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Somme et linéarité · Applications",
+			"series_type": "applications",
+			"notion": "espérance et variance d'une somme",
+			"notion_node_id": "8e93b86a-5aff-4b3b-bebc-e3a2beb97e5f",
+			"group_name": "Somme et linéarité",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Loi de la somme de deux variables",
+					"templateId": "c413489d-a61f-44b4-b58b-fd23b31fb460",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Espérance de aX + bY : linéarité",
+					"templateId": "7974722d-6328-4388-a4fd-418cc0e25600",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire une variable comme somme",
+					"templateId": "e8e14e8f-9e4d-4195-ae90-b4203412059a",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Variance d'une somme · Cours",
+			"series_type": "course",
+			"notion": "espérance et variance d'une somme",
+			"notion_node_id": "8e93b86a-5aff-4b3b-bebc-e3a2beb97e5f",
+			"group_name": "Variance d'une somme",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Variance d'une somme de variables indépendantes",
+					"templateId": "26e12581-5fab-4ae0-8422-8cdb07cfe360",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : variance d'une somme de variables indépendantes (carte)",
+					"templateId": "77c07f9a-ee91-4437-902b-8e4f3218a4a5",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Variance d'une somme · Applications",
+			"series_type": "applications",
+			"notion": "espérance et variance d'une somme",
+			"notion_node_id": "8e93b86a-5aff-4b3b-bebc-e3a2beb97e5f",
+			"group_name": "Variance d'une somme",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Somme de variables aléatoires indépendantes : variance",
+					"templateId": "71cb8ab7-664a-45f6-83b0-6b0739ebb5a1",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Variance de aX + b : V(aX) = a²V(X)",
+					"templateId": "32bf80ae-9321-48cd-aa5a-12eeb6fbb9aa",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Variance d'une somme · Problèmes",
+			"series_type": "problems",
+			"notion": "espérance et variance d'une somme",
+			"notion_node_id": "8e93b86a-5aff-4b3b-bebc-e3a2beb97e5f",
+			"group_name": "Variance d'une somme",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : espérance et écart type d'un total de variables indépendantes",
+					"templateId": "067236d7-ead2-47da-a120-703d0dfd8c25",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Espérance et variance de la loi binomiale · Cours",
+			"series_type": "course",
+			"notion": "espérance et variance",
+			"notion_node_id": "aa1217ed-f9a7-4794-8329-f32797215ba8",
+			"group_name": "Espérance et variance de la loi binomiale",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Espérance d'une loi de Bernoulli",
+					"templateId": "4ccf75c2-eae2-4d85-8045-50bdf26add73",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Cours : espérance et variance de la loi binomiale (carte)",
+					"templateId": "2fba5566-2036-4459-b02b-02aabdbae8d9",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Espérance et variance de la loi binomiale · Applications",
+			"series_type": "applications",
+			"notion": "espérance et variance",
+			"notion_node_id": "aa1217ed-f9a7-4794-8329-f32797215ba8",
+			"group_name": "Espérance et variance de la loi binomiale",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Loi binomiale : espérance",
+					"templateId": "dbee4649-3ab6-49f0-8a5e-5814ce15ba43",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale : variance et écart type",
+					"templateId": "38001c3f-f4e9-46ec-beb7-0d2a373f54d4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Loi de Bernoulli : variance",
+					"templateId": "1043c29e-4d7c-4128-a5d8-f35ec390900e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espérance d'une loi de Bernoulli",
+					"templateId": "4ccf75c2-eae2-4d85-8045-50bdf26add73",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Écart type d'une loi de Bernoulli",
+					"templateId": "a5fd6528-d325-4d65-8416-44861d3b6142",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Espérance et variance de la loi binomiale · Démonstrations",
+			"series_type": "proofs",
+			"notion": "espérance et variance",
+			"notion_node_id": "aa1217ed-f9a7-4794-8329-f32797215ba8",
+			"group_name": "Espérance et variance de la loi binomiale",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer l'espérance de la loi binomiale",
+					"templateId": "040b57c3-e994-4e93-8cc4-daaef9f5467d",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer la variance de la loi binomiale",
+					"templateId": "3e797f0a-bcb2-49a7-850c-e673cbf32811",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Espérance et variance de la loi binomiale · Problèmes",
+			"series_type": "problems",
+			"notion": "espérance et variance",
+			"notion_node_id": "aa1217ed-f9a7-4794-8329-f32797215ba8",
+			"group_name": "Espérance et variance de la loi binomiale",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : loi binomiale et transformation affine",
+					"templateId": "6f6edeac-c87f-448d-b06e-71638a28141f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Échantillons · Cours",
+			"series_type": "course",
+			"notion": "échantillons",
+			"notion_node_id": "b1201df6-de70-431c-9caa-2c2f7d7b3a18",
+			"group_name": "Échantillons",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : échantillon de taille n, somme et moyenne (carte)",
+					"templateId": "527419dd-b076-4e9b-8044-1b1a82410909",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la somme et la moyenne d'un échantillon",
+					"templateId": "044036b4-e0f1-41d2-80ec-f36e924d1cfe",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Échantillons · Applications",
+			"series_type": "applications",
+			"notion": "échantillons",
+			"notion_node_id": "b1201df6-de70-431c-9caa-2c2f7d7b3a18",
+			"group_name": "Échantillons",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Échantillon de taille n : espérance de Sₙ",
+					"templateId": "de8fa591-56a6-4766-8799-0cb72b9f0073",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Échantillon de taille n : variance et écart type de Sₙ et Mₙ",
+					"templateId": "aced2e6c-0f00-49ac-bcde-821d2bc91e9b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Sommes de variables aléatoires · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "espérance et variance d'une somme",
+			"notion_node_id": "8e93b86a-5aff-4b3b-bebc-e3a2beb97e5f",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "E(XY) = E(X)E(Y) et variance d'une somme",
+					"templateId": "81353e4d-b232-417e-a8f6-c10244f8b4a3",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Sommes de variables aléatoires · Bilan",
+			"series_type": "review",
+			"notion": "Probabilités",
+			"notion_node_id": "99d61abc-f362-43c1-b745-d3e3da9003dd",
+			"part_name": "Sommes de variables aléatoires",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Linéarité de l'espérance",
+					"templateId": "7a8a67fa-6950-4aa3-8497-b4da042d0c5f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi de la somme de deux variables",
+					"templateId": "c413489d-a61f-44b4-b58b-fd23b31fb460",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espérance de aX + bY : linéarité",
+					"templateId": "7974722d-6328-4388-a4fd-418cc0e25600",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire une variable comme somme",
+					"templateId": "e8e14e8f-9e4d-4195-ae90-b4203412059a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variance d'une somme de variables indépendantes",
+					"templateId": "26e12581-5fab-4ae0-8422-8cdb07cfe360",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme de variables aléatoires indépendantes : variance",
+					"templateId": "71cb8ab7-664a-45f6-83b0-6b0739ebb5a1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variance de aX + b : V(aX) = a²V(X)",
+					"templateId": "32bf80ae-9321-48cd-aa5a-12eeb6fbb9aa",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Espérance d'une loi de Bernoulli",
+					"templateId": "4ccf75c2-eae2-4d85-8045-50bdf26add73",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Loi binomiale : espérance",
+					"templateId": "dbee4649-3ab6-49f0-8a5e-5814ce15ba43",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi binomiale : variance et écart type",
+					"templateId": "38001c3f-f4e9-46ec-beb7-0d2a373f54d4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi de Bernoulli : variance",
+					"templateId": "1043c29e-4d7c-4128-a5d8-f35ec390900e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écart type d'une loi de Bernoulli",
+					"templateId": "a5fd6528-d325-4d65-8416-44861d3b6142",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Échantillon de taille n : espérance de Sₙ",
+					"templateId": "de8fa591-56a6-4766-8799-0cb72b9f0073",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Échantillon de taille n : variance et écart type de Sₙ et Mₙ",
+					"templateId": "aced2e6c-0f00-49ac-bcde-821d2bc91e9b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle propriété pour l'espérance ou la variance d'une somme ?",
+					"templateId": "02e88f5b-6e4f-4084-bf07-e936805275dc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : espérance et écart type d'un total de variables indépendantes",
+					"templateId": "067236d7-ead2-47da-a120-703d0dfd8c25",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : loi binomiale et transformation affine",
+					"templateId": "6f6edeac-c87f-448d-b06e-71638a28141f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la somme et la moyenne d'un échantillon",
+					"templateId": "044036b4-e0f1-41d2-80ec-f36e924d1cfe",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Inégalité de Bienaymé-Tchebychev · Cours",
+			"series_type": "course",
+			"notion": "Bienaymé-Tchebychev",
+			"notion_node_id": "3dfa48d4-de94-494c-8611-17fa789dc731",
+			"group_name": "Inégalité de Bienaymé-Tchebychev",
+			"part_name": "Concentration, loi des grands nombres",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : l'inégalité de Bienaymé-Tchebychev (carte)",
+					"templateId": "0a55c6be-932c-497b-9eb9-3a6f60d7a0db",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'inégalité de Bienaymé-Tchebychev",
+					"templateId": "b527b6f1-2f33-4c37-8134-5bfc5e5752af",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Inégalité de Bienaymé-Tchebychev · Applications",
+			"series_type": "applications",
+			"notion": "Bienaymé-Tchebychev",
+			"notion_node_id": "3dfa48d4-de94-494c-8611-17fa789dc731",
+			"group_name": "Inégalité de Bienaymé-Tchebychev",
+			"part_name": "Concentration, loi des grands nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Inégalité de Bienaymé-Tchebychev",
+					"templateId": "0943e867-e639-45f5-939d-df7492d0ecaf",
+					"quantity": 6,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Probabilité d'un écart à np · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Bienaymé-Tchebychev",
+			"notion_node_id": "3dfa48d4-de94-494c-8611-17fa789dc731",
+			"group_name": "Probabilité d'un écart à np",
+			"part_name": "Concentration, loi des grands nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Probabilité de l'écart à pn en Python",
+					"templateId": "daa7f4e5-593c-4948-bf0b-feb3f96e797e",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer la probabilité d'un écart à np en Python",
+					"templateId": "49c9884c-45bc-436b-8573-4f2895079ff6",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Comparer avec Bienaymé-Tchebychev · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Bienaymé-Tchebychev",
+			"notion_node_id": "3dfa48d4-de94-494c-8611-17fa789dc731",
+			"group_name": "Comparer avec Bienaymé-Tchebychev",
+			"part_name": "Concentration, loi des grands nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Comparer avec Bienaymé-Tchebychev en Python",
+					"templateId": "d01b1293-f104-48da-a84b-70bd31ec1d41",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer la comparaison avec Bienaymé-Tchebychev en Python",
+					"templateId": "198aa4d1-51d6-4ffe-ba63-fd77ec1feb15",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Inégalité de concentration · Cours",
+			"series_type": "course",
+			"notion": "inégalité de concentration",
+			"notion_node_id": "b1884eb8-deea-4bc9-9e46-c262eb647734",
+			"group_name": "Inégalité de concentration",
+			"part_name": "Concentration, loi des grands nombres",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : l'inégalité de concentration (carte)",
+					"templateId": "125c539f-ca26-43ca-8231-a0fb86bfaa50",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Inégalité de concentration · Méthodes",
+			"series_type": "methods",
+			"notion": "inégalité de concentration",
+			"notion_node_id": "b1884eb8-deea-4bc9-9e46-c262eb647734",
+			"group_name": "Inégalité de concentration",
+			"part_name": "Concentration, loi des grands nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : Bienaymé-Tchebychev ou concentration, quelle démarche ?",
+					"templateId": "b5fdf7c5-23ed-411e-9f83-8b6668b9f0be",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Inégalité de concentration · Applications",
+			"series_type": "applications",
+			"notion": "inégalité de concentration",
+			"notion_node_id": "b1884eb8-deea-4bc9-9e46-c262eb647734",
+			"group_name": "Inégalité de concentration",
+			"part_name": "Concentration, loi des grands nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Inégalité de concentration : majorant",
+					"templateId": "95f73515-63c1-45e2-9b99-242335d8ad03",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Inégalité de concentration : taille d'échantillon",
+					"templateId": "91db0034-86d4-49bf-b190-0884db19e9b7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Inégalité de concentration · Problèmes",
+			"series_type": "problems",
+			"notion": "inégalité de concentration",
+			"notion_node_id": "b1884eb8-deea-4bc9-9e46-c262eb647734",
+			"group_name": "Inégalité de concentration",
+			"part_name": "Concentration, loi des grands nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : taille d'échantillon en contexte",
+					"templateId": "5d1fe092-e5db-40aa-9d1a-b2101a1453c9",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Loi des grands nombres · Cours",
+			"series_type": "course",
+			"notion": "loi des grands nombres",
+			"notion_node_id": "33ccee06-0f34-47f6-91a7-a1c47a88eb3b",
+			"group_name": "Loi des grands nombres",
+			"part_name": "Concentration, loi des grands nombres",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Loi des grands nombres : interpréter",
+					"templateId": "dc08795e-5d25-4458-b204-c254071dfc8c",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la loi des grands nombres (carte)",
+					"templateId": "a4c87090-076b-4251-86c5-e08067a68ee4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Loi des grands nombres · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "loi des grands nombres",
+			"notion_node_id": "33ccee06-0f34-47f6-91a7-a1c47a88eb3b",
+			"group_name": "Loi des grands nombres",
+			"part_name": "Concentration, loi des grands nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Écart type des moyennes d'échantillons en Python",
+					"templateId": "a24cffa6-79e7-4193-b738-c7a749377ba5",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer les moyennes d'échantillons et leur écart type en Python",
+					"templateId": "2575597d-0a7b-4c3a-bd50-21f8b27aa66b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Marche aléatoire · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "épreuves indépendantes successives",
+			"notion_node_id": "7f3ef718-852b-456a-bd02-ae574e6a69dc",
+			"group_name": "Marche aléatoire",
+			"part_name": "Concentration, loi des grands nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Simuler une marche aléatoire en Python",
+					"templateId": "957c2012-54af-4a3f-90e0-47487acb3d73",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer une marche aléatoire en Python",
+					"templateId": "8319bfce-9e94-425e-8de4-781cc42c68f1",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Concentration, loi des grands nombres · Pour aller plus loin · Problèmes",
+			"series_type": "problems",
+			"notion": "Sommes et concentration",
+			"notion_node_id": "4b942a44-3384-4c6b-aad5-b4824b0b8df1",
+			"group_name": "Pour aller plus loin",
+			"part_name": "Concentration, loi des grands nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Marche aléatoire et loi binomiale",
+					"templateId": "7f9366af-1eee-44c2-9afc-681370c0a9c7",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Estimer une proportion par l'inégalité de Bienaymé-Tchebychev",
+					"templateId": "38c8774e-6352-4cc3-974a-ed2f6e19636c",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Concentration : sondage, sex ratio, demi-vie",
+					"templateId": "f55ce309-ec88-4b89-86d6-3297a75aa269",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Concentration, loi des grands nombres · Bilan",
+			"series_type": "review",
+			"notion": "Sommes et concentration",
+			"notion_node_id": "4b942a44-3384-4c6b-aad5-b4824b0b8df1",
+			"part_name": "Concentration, loi des grands nombres",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Inégalité de Bienaymé-Tchebychev",
+					"templateId": "0943e867-e639-45f5-939d-df7492d0ecaf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Inégalité de concentration : majorant",
+					"templateId": "95f73515-63c1-45e2-9b99-242335d8ad03",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Inégalité de concentration : taille d'échantillon",
+					"templateId": "91db0034-86d4-49bf-b190-0884db19e9b7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi des grands nombres : interpréter",
+					"templateId": "dc08795e-5d25-4458-b204-c254071dfc8c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'inégalité de Bienaymé-Tchebychev",
+					"templateId": "b527b6f1-2f33-4c37-8134-5bfc5e5752af",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : Bienaymé-Tchebychev ou concentration, quelle démarche ?",
+					"templateId": "b5fdf7c5-23ed-411e-9f83-8b6668b9f0be",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : taille d'échantillon en contexte",
+					"templateId": "5d1fe092-e5db-40aa-9d1a-b2101a1453c9",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "Term Spé · Préparation · Espérance, variance, écart type (rappels de 1re)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Variance et écart type",
+					"templateId": "fba01378-d2d7-4d44-9236-300a5871ef1c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : linéarité de l'espérance",
+					"templateId": "b2261386-82dc-4751-bfbc-f3b50bf1eb40",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Espérance à partir de la loi",
+					"templateId": "8354a0e7-f707-48e0-ac3d-f43cc5b2e2fa",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Variance à partir de la loi",
+					"templateId": "2af6296f-7863-40db-89de-eda542be5e45",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Écart-type : valeur exacte",
+					"templateId": "bad86bec-f4e9-4b2d-b238-7a7339e3f77f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
