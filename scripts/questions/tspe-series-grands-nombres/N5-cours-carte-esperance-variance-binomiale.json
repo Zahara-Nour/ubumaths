@@ -1,0 +1,47 @@
+{
+	"id": "2fba5566-2036-4459-b02b-02aabdbae8d9",
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > espérance et variance",
+		"point": "TSPE-621"
+	},
+	"title": "Cours : espérance et variance de la loi binomiale (carte)",
+	"description": "Carte de cours : X ~ B(n ; p) somme de n variables de Bernoulli indépendantes, E(X) = np, V(X) = np(1 − p), σ(X) = √(np(1 − p)), exemple B(100 ; 0,3)",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que valent l'espérance, la variance et l'écart type d'une variable de loi $\\mathcal{B}(n\\,;p)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $X$ suit la loi $\\mathcal{B}(n\\,;p)$, $X=X_1+X_2+\\cdots+X_n$, où $X_i$ vaut $1$ si la $i$-ème épreuve est un succès et $0$ sinon : les $X_i$ sont des variables de Bernoulli **indépendantes**.",
+					"$E(X_i)=p$ et $V(X_i)=p(1-p)$.",
+					"Par linéarité : $E(X)=np$. Par indépendance : $V(X)=np(1-p)$, d'où $\\sigma(X)=\\sqrt{np(1-p)}$.",
+					"Exemple : $X\\sim\\mathcal{B}(100\\,;0{,}3)$ : $E(X)=30$, $V(X)=21$, $\\sigma(X)=\\sqrt{21}\\approx4{,}58$."
+				]
+			},
+			"hint": "Une somme de n variables de Bernoulli."
+		},
+		{
+			"statement": "Pourquoi une variable de loi $\\mathcal{B}(n\\,;p)$ a-t-elle pour espérance $np$ et pour variance $np(1-p)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $X$ suit la loi $\\mathcal{B}(n\\,;p)$, $X=X_1+X_2+\\cdots+X_n$, où $X_i$ vaut $1$ si la $i$-ème épreuve est un succès et $0$ sinon : les $X_i$ sont des variables de Bernoulli **indépendantes**.",
+					"$E(X_i)=p$ et $V(X_i)=p(1-p)$.",
+					"Par linéarité : $E(X)=np$. Par indépendance : $V(X)=np(1-p)$, d'où $\\sigma(X)=\\sqrt{np(1-p)}$.",
+					"Exemple : $X\\sim\\mathcal{B}(100\\,;0{,}3)$ : $E(X)=30$, $V(X)=21$, $\\sigma(X)=\\sqrt{21}\\approx4{,}58$."
+				]
+			},
+			"hint": "Écris X comme une somme de variables de Bernoulli."
+		}
+	],
+	"testSpecs": []
+}

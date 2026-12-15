@@ -1,0 +1,45 @@
+{
+	"id": "0a55c6be-932c-497b-9eb9-3a6f60d7a0db",
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > Bienaymé-Tchebychev",
+		"point": "TSPE-530"
+	},
+	"title": "Cours : l'inégalité de Bienaymé-Tchebychev (carte)",
+	"description": "Carte de cours : P(|X − μ| ⩾ δ) ⩽ V/δ², forme kσ (⩽ 1/k²), majorant valable pour toute loi mais peu précis",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce l'inégalité de Bienaymé-Tchebychev. Que devient-elle pour $\\delta=k\\sigma$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $X$ a pour espérance $\\mu$ et pour variance $V$, alors pour tout réel $\\delta>0$ : $P\\big(|X-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V}{\\delta^2}$.",
+					"Avec $\\delta=k\\sigma$ : $P\\big(|X-\\mu|\\geqslant k\\sigma\\big)\\leqslant\\dfrac{1}{k^2}$. Par exemple, $X$ s'écarte de $\\mu$ d'au moins $2\\sigma$ avec une probabilité au plus $\\dfrac{1}{4}$.",
+					"Elle vaut pour **toute** loi : c'est un majorant, souvent loin de la vraie probabilité (pour une loi binomiale de grand $n$, l'écart de $2\\sigma$ a une probabilité proche de $0{,}05$)."
+				]
+			},
+			"hint": "Elle majore la probabilité de s'écarter de l'espérance."
+		},
+		{
+			"statement": "Que dit l'inégalité de Bienaymé-Tchebychev d'un écart d'au moins $2\\sigma$ à l'espérance ? Ce majorant est-il précis ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $X$ a pour espérance $\\mu$ et pour variance $V$, alors pour tout réel $\\delta>0$ : $P\\big(|X-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V}{\\delta^2}$.",
+					"Avec $\\delta=k\\sigma$ : $P\\big(|X-\\mu|\\geqslant k\\sigma\\big)\\leqslant\\dfrac{1}{k^2}$. Par exemple, $X$ s'écarte de $\\mu$ d'au moins $2\\sigma$ avec une probabilité au plus $\\dfrac{1}{4}$.",
+					"Elle vaut pour **toute** loi : c'est un majorant, souvent loin de la vraie probabilité (pour une loi binomiale de grand $n$, l'écart de $2\\sigma$ a une probabilité proche de $0{,}05$)."
+				]
+			},
+			"hint": "Remplace $\\delta$ par $2\\sigma$."
+		}
+	],
+	"testSpecs": []
+}

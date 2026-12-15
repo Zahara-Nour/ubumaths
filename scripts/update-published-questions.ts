@@ -43,7 +43,7 @@
  *          series-2de-variations, integration-erreurs-tcomp, equa-diff-erreurs-tspe,
  *          vecteurs-erreurs-3, perimetres-aires-erreurs-6, series-2de-statistiques,
  *          densite-erreurs-tcomp, integrales-erreurs-tspe, series-2de-reference,
- *          fonctions-affines-erreurs-3, algebre-erreurs-6
+ *          fonctions-affines-erreurs-3, algebre-erreurs-6, grands-nombres-erreurs-tspe
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -815,6 +815,29 @@ const EQUA_DIFF_ERREURS_TSPE: readonly string[] = [
 	'e02fb162-ca4e-417c-ae37-e39a3798f16c' // T_SPE « Solution de y′ = ay + f à partir d'une solution particulière »
 ];
 
+const GRANDS_NOMBRES_ERREURS_TSPE: readonly string[] = [
+	'040b57c3-e994-4e93-8cc4-daaef9f5467d', // T_SPE « Démontrer l'espérance de la loi binomiale »,
+	'0943e867-e639-45f5-939d-df7492d0ecaf', // T_SPE « Inégalité de Bienaymé-Tchebychev »,
+	'32bf80ae-9321-48cd-aa5a-12eeb6fbb9aa', // T_SPE « Variance de aX + b : V(aX) = a²V(X) »,
+	'38c8774e-6352-4cc3-974a-ed2f6e19636c', // T_SPE « Estimer une proportion par l'inégalité de Bienaymé-Tchebychev »,
+	'3e797f0a-bcb2-49a7-850c-e673cbf32811', // T_SPE « Démontrer la variance de la loi binomiale »,
+	'71cb8ab7-664a-45f6-83b0-6b0739ebb5a1', // T_SPE « Somme de variables aléatoires indépendantes : variance »,
+	'7974722d-6328-4388-a4fd-418cc0e25600', // T_SPE « Espérance de aX + bY : linéarité »,
+	'7f9366af-1eee-44c2-9afc-681370c0a9c7', // T_SPE « Marche aléatoire et loi binomiale »,
+	'81353e4d-b232-417e-a8f6-c10244f8b4a3', // T_SPE « E(XY) = E(X)E(Y) et variance d'une somme »,
+	'91db0034-86d4-49bf-b190-0884db19e9b7', // T_SPE « Inégalité de concentration : taille d'échantillon »,
+	'957c2012-54af-4a3f-90e0-47487acb3d73', // T_SPE « Simuler une marche aléatoire en Python »,
+	'95f73515-63c1-45e2-9b99-242335d8ad03', // T_SPE « Inégalité de concentration : majorant »,
+	'a24cffa6-79e7-4193-b738-c7a749377ba5', // T_SPE « Écart type des moyennes d'échantillons en Python »,
+	'aced2e6c-0f00-49ac-bcde-821d2bc91e9b', // T_SPE « Échantillon de taille n : variance et écart type de Sₙ et Mₙ »,
+	'c413489d-a61f-44b4-b58b-fd23b31fb460', // T_SPE « Loi de la somme de deux variables »,
+	'd01b1293-f104-48da-a84b-70bd31ec1d41', // T_SPE « Comparer avec Bienaymé-Tchebychev en Python »,
+	'daa7f4e5-593c-4948-bf0b-feb3f96e797e', // T_SPE « Probabilité de l'écart à pn en Python »,
+	'de8fa591-56a6-4766-8799-0cb72b9f0073', // T_SPE « Échantillon de taille n : espérance de Sₙ »,
+	'e8e14e8f-9e4d-4195-ae90-b4203412059a', // T_SPE « Écrire une variable comme somme »,
+	'f55ce309-ec88-4b89-86d6-3297a75aa269' // T_SPE « Concentration : sondage, sex ratio, demi-vie »
+];
+
 const INTEGRALES_ERREURS_TSPE: readonly string[] = [
 	'fc2ea212-c23b-407a-b4b7-6f3a48b40ef5', // T_SPE « Intégration par parties »
 	'e68152f7-f990-4788-ae8f-0e49ec6e2778', // T_SPE « Linéarité de l'intégrale »
@@ -1219,6 +1242,10 @@ const LOTS: Record<string, Lot> = {
 	'equa-diff-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-equa-diff-erreurs',
 		cibles: EQUA_DIFF_ERREURS_TSPE
+	},
+	'grands-nombres-erreurs-tspe': {
+		dossier: 'scripts/questions/tspe-series-grands-nombres-erreurs',
+		cibles: GRANDS_NOMBRES_ERREURS_TSPE
 	},
 	'integrales-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-integrales-erreurs',

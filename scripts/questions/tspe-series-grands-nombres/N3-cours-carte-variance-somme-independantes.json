@@ -1,0 +1,47 @@
+{
+	"id": "77c07f9a-ee91-4437-902b-8e4f3218a4a5",
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-520"
+	},
+	"title": "Cours : variance d'une somme de variables indépendantes (carte)",
+	"description": "Carte de cours : V(X + Y) = V(X) + V(Y) pour X, Y indépendantes, V(aX + b) = a²V(X), σ(aX + b) = |a|σ(X), les écarts types ne s'ajoutent pas",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que vaut $V(X+Y)$ ? Sous quelle hypothèse ? Que valent $V(aX+b)$ et $\\sigma(aX+b)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $X$ et $Y$ sont **indépendantes** : $V(X+Y)=V(X)+V(Y)$.",
+					"Sans l'indépendance, cette égalité peut être fausse (si $Y=-X$, $V(X+Y)=0$).",
+					"Pour tous réels $a$ et $b$ : $V(aX+b)=a^2V(X)$ et $\\sigma(aX+b)=|a|\\,\\sigma(X)$.",
+					"Ce sont les **variances** qui s'ajoutent, pas les écarts types : $\\sigma(X+Y)=\\sqrt{V(X)+V(Y)}$, en général différent de $\\sigma(X)+\\sigma(Y)$."
+				]
+			},
+			"hint": "Une hypothèse est indispensable pour la somme."
+		},
+		{
+			"statement": "$X$ et $Y$ sont indépendantes, d'écarts types $3$ et $4$. Pourquoi $\\sigma(X+Y)$ ne vaut-il pas $7$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $X$ et $Y$ sont **indépendantes** : $V(X+Y)=V(X)+V(Y)$.",
+					"Sans l'indépendance, cette égalité peut être fausse (si $Y=-X$, $V(X+Y)=0$).",
+					"Pour tous réels $a$ et $b$ : $V(aX+b)=a^2V(X)$ et $\\sigma(aX+b)=|a|\\,\\sigma(X)$.",
+					"Ce sont les **variances** qui s'ajoutent, pas les écarts types : $\\sigma(X+Y)=\\sqrt{V(X)+V(Y)}$, en général différent de $\\sigma(X)+\\sigma(Y)$."
+				]
+			},
+			"hint": "Qu'est-ce qui s'ajoute : les variances ou les écarts types ?"
+		}
+	],
+	"testSpecs": []
+}

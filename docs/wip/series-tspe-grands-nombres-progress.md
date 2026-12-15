@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phase 0 validée._
+_Mis à jour le 2026-12-15, migration de rangement prouvée, merge lancé._
 
-- **État** : phase 0 du lot validée (« oui » de David, 2026-12-15) · **Prochaine action** : générateur des 14 neufs
-  (`docs/wip/questions/series-tspe-grands-nombres.py`) et des erreurs prévues des 20 publiés, `question:specs`,
-  simulation · **En attente de David** : rien · **Pièges** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-series-tspe-grands-nombres`, `feat/series-tspe-grands-nombres`.
+- **État** : 14 brouillons créés en prod par David ; migration de rangement `20261215104555` prouvée (test rouge
+  sans, vert avec ; `security-auditor` sans finding bloquant) ; PR #4127 en merge · **Prochaine action** : après le
+  merge, `migration list --linked`, puis `db:migrate` par David ; relecture des 14 brouillons · **En attente de David** :
+  `db:migrate` après le merge · **Pièges** : 4 migrations d'autres chantiers (3e fonctions affines, 2de référence)
+  sont sur `main` et pas en prod : `db:migrate` les pousse aussi · **Worktree / branche** :
+  `../ubumaths-wt-series-tspe-grands-nombres`, `feat/series-tspe-grands-nombres` (retirés au merge).
 
 ---
 
@@ -136,3 +138,45 @@ qui coïncide avec la bonne réponse) ; un avertissement gardé seulement avec s
 | f55ce309 | Concentration : sondage, sex ratio, demi-vie                  | Partie 2 · Pour aller plus loin         | v0 à v2                |
 
 Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`, ou chaque reste est expliqué ici.
+
+## Lot écrit (2026-12-15)
+
+- Générateur [`questions/series-tspe-grands-nombres.py`](questions/series-tspe-grands-nombres.py) → 14 fichiers dans
+  `scripts/questions/tspe-series-grands-nombres/`. `question:specs` : 14 en code 0, specs vertes, tirages réussis, aucun
+  avertissement. Deux messages réécrits par le juge (`1-\alpha` → `1 - \alpha` ; formule de N6 v2 remplacée par des mots).
+- Simulation `create-questions` contre la prod : 14 à créer, 0 déjà en base.
+- Essai local (copie, ids locaux) : 14 créés ; aperçus admin des 14 (`pnpm voir --compte admin`) : 0 erreur de console
+  (sauf le script d'analytique de Vercel, 403). Le verso d'une carte s'affiche en miroir dans la capture WebKit, pas en
+  Chromium ; le composant a déjà `-webkit-backface-visibility`.
+- Fichier des séries : générateur [`questions/series-tspe-grands-nombres-fichier.py`](questions/series-tspe-grands-nombres-fichier.py)
+  (ids des 37 publiés lus en prod) : **28 séries, 165 items** (157 du bloc, cartes comprises, + 8 de Préparation).
+  Essai local sur une copie : vrai modèle `ca3db65f` présent en local, chapitre d'essai `9a0d0e55-…-c1` dans la classe
+  locale de Tle spé, Préparation reliée à celle du modèle ; 28 enregistrées, 28 rattachées, 28 publiées ; relance :
+  0 écriture ; vu côté prof (`--ordi --chrome`) : deux parties, groupes, Pour aller plus loin puis Bilan, Non classé
+  vide, 0 erreur de console.
+- Erreurs prévues des 20 publiés : instantané `scripts/questions/tspe-series-grands-nombres-publies/`, lot
+  `grands-nombres-erreurs-tspe` déclaré dans `update-published-questions.ts` (sortie
+  `scripts/questions/tspe-series-grands-nombres-erreurs/`).
+- Erreurs prévues des 20 publiés : deux générateurs, un par partie
+  ([`…-erreurs-a.py`](questions/series-tspe-grands-nombres-erreurs-a.py),
+  [`…-erreurs-b.py`](questions/series-tspe-grands-nombres-erreurs-b.py)), écrits par deux agents `pedagogy-expert`.
+  Chaque erreur est vérifiée en fractions exactes sur tous les tirages (ni la bonne réponse, ni une autre erreur
+  active) ; celles qui coïncideraient sur quelques tirages sont gardées par `{{if}}`. Messages en mots, sans formule.
+  **148 erreurs** ajoutées, 3 par case (4 sur `f55ce309` v1). Aucune case à écriture laissée sans erreur ; les cases
+  sans erreur sont des choix ou des étapes à ranger.
+- Contrôle (mon script, refait après les agents) : sur les 20, seuls `expectedErrors` (ajouts) et `testSpecs` (ajouts à
+  la fin) changent ; `question:specs` 20/20 en code 0, specs vertes, aucun avertissement « aucune erreur prévue ».
+- Simulation `update-published-questions --lot grands-nombres-erreurs-tspe` contre la prod : 20 cibles « à modifier :
+  variations, testSpecs », specs vertes ; preuves rouges : les 148 specs ajoutées échouent sur le contenu actuel.
+
+## Brouillons en prod, migration, PR (2026-12-15)
+
+- PR #4127 ouverte (contenu : pas de revue de code). David a créé les 14 brouillons en prod (`create-questions
+--publier`) : 14 créés, 0 mis à jour ; ids commités.
+- `migration-rangement.ts` : 14 « rangé », aucun refus → `20261215104555_questions_tspe_series_grands_nombres_rangement_tags.sql`.
+  Test `migrations-rangement-tags.test.ts` rouge sans elle (5 échecs, tous sur ce fichier), vert avec (753 tests).
+  Question d'accès : personne ne lit rien de neuf (brouillons, aucune policy changée). Prod (lecture) : 14 brouillons
+  `T_SPE`, sans nœud ni point.
+- `security-auditor` : aucun finding bloquant ; additive, gardes « tout ou rien » et rollback justes, aucune donnée
+  d'élève, identique à la migration sœur de la Loi binomiale hors ids. Non bloquant : 4 migrations d'autres chantiers
+  (`20261215101126`, `…101133`, `…101320`, `…101717`) sont sur `main` sans être en prod ; `db:migrate` les pousserait.

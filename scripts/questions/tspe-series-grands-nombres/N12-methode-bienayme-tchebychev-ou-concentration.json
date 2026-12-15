@@ -1,0 +1,229 @@
+{
+	"id": "b5fdf7c5-23ed-411e-9f83-8b6668b9f0be",
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > inégalité de concentration",
+		"point": "TSPE-533"
+	},
+	"title": "Méthode : Bienaymé-Tchebychev ou concentration, quelle démarche ?",
+	"description": "Choisir la démarche sans calculer : Bienaymé-Tchebychev pour une variable, concentration pour une moyenne, résoudre en n pour une taille d'échantillon, passer au contraire pour minorer",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le nombre $X$ de visiteurs d'un musée en une journée a pour espérance $400$ et pour variance $900$ ; on ne connaît pas sa loi. On veut majorer la probabilité que $X$ s'écarte de $400$ d'au moins $100$.\n\nSans faire le calcul, quelle démarche faut-il suivre ?\n\n```choix\n- appliquer l'inégalité de Bienaymé-Tchebychev à $X$\n- appliquer l'inégalité de concentration à la moyenne $M_n$\n- invoquer la loi des grands nombres, qui donne la probabilité cherchée\n- calculer la probabilité exacte avec la loi binomiale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il s'agit d'**une** variable dont on connaît l'espérance et la variance : Bienaymé-Tchebychev donne $P\\big(|X-400|\\geqslant100\\big)\\leqslant\\dfrac{900}{100^2}$.",
+					"La loi de $X$ est inconnue : aucun calcul exact n'est possible."
+				]
+			},
+			"hint": "Une seule variable, ou la moyenne d'un échantillon ? Cherche-t-on une probabilité, ou une taille n ?"
+		},
+		{
+			"statement": "On mesure $50$ fois, de façon indépendante, la durée d'un trajet, de variance $16$. On veut majorer la probabilité que la **moyenne** des $50$ mesures s'écarte de l'espérance d'au moins $1$ minute.\n\nSans faire le calcul, quelle démarche faut-il suivre ?\n\n```choix\n- appliquer l'inégalité de concentration à la moyenne $M_n$\n- appliquer l'inégalité de Bienaymé-Tchebychev à $X$\n- résoudre l'inéquation $\\dfrac{V}{n\\delta^2}\\leqslant\\alpha$ d'inconnue $n$ et prendre le plus petit entier qui convient\n- invoquer la loi des grands nombres, qui donne la probabilité cherchée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La moyenne d'un échantillon de taille $50$ : $P\\big(|M_{50}-\\mu|\\geqslant1\\big)\\leqslant\\dfrac{16}{50\\times1^2}$.",
+					"Appliquer Bienaymé-Tchebychev à une seule mesure ne dit rien de la moyenne."
+				]
+			},
+			"hint": "Une seule variable, ou la moyenne d'un échantillon ? Cherche-t-on une probabilité, ou une taille n ?"
+		},
+		{
+			"statement": "Un fabricant veut estimer la proportion de pièces défectueuses par la fréquence observée sur un échantillon. Il veut que la fréquence s'écarte de la proportion de moins de $0{,}02$, avec un risque d'au plus $5\\,\\%$. Il cherche combien de pièces contrôler.\n\nSans faire le calcul, quelle démarche faut-il suivre ?\n\n```choix\n- résoudre l'inéquation $\\dfrac{V}{n\\delta^2}\\leqslant\\alpha$ d'inconnue $n$ et prendre le plus petit entier qui convient\n- appliquer l'inégalité de concentration à la moyenne $M_n$\n- appliquer l'inégalité de Bienaymé-Tchebychev à $X$\n- calculer la probabilité exacte avec la loi binomiale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inconnue est la taille $n$ : on impose au majorant de l'inégalité de concentration d'être au plus $0{,}05$, et on résout en $n$."
+				]
+			},
+			"hint": "Une seule variable, ou la moyenne d'un échantillon ? Cherche-t-on une probabilité, ou une taille n ?"
+		},
+		{
+			"statement": "$M_n$ est la moyenne d'un échantillon de taille $n=200$, de variance $V=4$. On veut **minorer** la probabilité $P\\big(|M_n-\\mu|<0{,}5\\big)$.\n\nSans faire le calcul, quelle démarche faut-il suivre ?\n\n```choix\n- passer à l'événement contraire, majorer sa probabilité par l'inégalité de concentration, puis retrancher de $1$\n- appliquer l'inégalité de concentration à la moyenne $M_n$\n- résoudre l'inéquation $\\dfrac{V}{n\\delta^2}\\leqslant\\alpha$ d'inconnue $n$ et prendre le plus petit entier qui convient\n- invoquer la loi des grands nombres, qui donne la probabilité cherchée\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inégalité majore $P\\big(|M_n-\\mu|\\geqslant0{,}5\\big)$, la probabilité du contraire : $P\\big(|M_n-\\mu|<0{,}5\\big)\\geqslant1-\\dfrac{4}{200\\times0{,}5^2}$.",
+					"L'appliquer telle quelle donnerait un majorant de l'autre événement."
+				]
+			},
+			"hint": "Une seule variable, ou la moyenne d'un échantillon ? Cherche-t-on une probabilité, ou une taille n ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bienaymé-Tchebychev",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : concentration",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : loi des grands nombres",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : exacte",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "concentration",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : BT",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : taille n",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : loi des grands nombres",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "taille n",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : concentration",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : BT",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : exacte",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "contraire",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : concentration seule",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : taille n",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : loi des grands nombres",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

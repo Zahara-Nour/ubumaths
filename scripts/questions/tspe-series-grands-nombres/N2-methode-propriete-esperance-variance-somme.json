@@ -1,0 +1,229 @@
+{
+	"id": "02e88f5b-6e4f-4084-bf07-e936805275dc",
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-525"
+	},
+	"title": "Méthode : quelle propriété pour l'espérance ou la variance d'une somme ?",
+	"description": "Choisir la propriété sans calculer : linéarité de l'espérance sans hypothèse, variance d'une somme de variables non indépendantes, somme de variables de Bernoulli, V(aX + b) = a²V(X)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Lina joue à deux jeux. Son gain au premier est $X$, son gain au second est $Y$ ; on connaît $E(X)$ et $E(Y)$, mais on ne sait pas si les deux jeux sont indépendants. On veut l'espérance de son gain total $X+Y$.\n\nSans faire le calcul, quelle propriété faut-il utiliser ?\n\n```choix\n- la linéarité de l'espérance : $E(X+Y)=E(X)+E(Y)$\n- aucune : il faudrait savoir que $X$ et $Y$ sont indépendantes\n- l'additivité de la variance : $V(X+Y)=V(X)+V(Y)$\n- écrire d'abord la loi de $X+Y$, valeur par valeur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X+Y)=E(X)+E(Y)$ est vraie **sans** hypothèse d'indépendance : on conclut tout de suite.",
+					"Écrire la loi de $X+Y$ serait possible, mais long, et ici impossible sans plus de données."
+				]
+			},
+			"hint": "Une espérance de somme se calcule toujours terme à terme ; une variance de somme, seulement si les variables sont indépendantes."
+		},
+		{
+			"statement": "On lance $10$ fois une pièce. $X$ est le nombre de « pile », $Y$ le nombre de « face ». On connaît $V(X)$ et $V(Y)$, et on veut $V(X+Y)$.\n\nSans faire le calcul, quelle propriété faut-il utiliser ?\n\n```choix\n- aucune des deux formules ne s'applique telle quelle : $X$ et $Y$ ne sont pas indépendantes, il faut d'abord la loi de $X+Y$\n- l'additivité de la variance : $V(X+Y)=V(X)+V(Y)$\n- la linéarité de l'espérance : $E(X+Y)=E(X)+E(Y)$\n- la propriété $V(X+Y)=V(X)\\times V(Y)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ et $Y$ ne sont pas indépendantes : $Y=10-X$. L'additivité de la variance ne vaut que pour des variables indépendantes.",
+					"Ici, $X+Y=10$ quel que soit le résultat : $V(X+Y)=0$, alors que $V(X)+V(Y)=5$."
+				]
+			},
+			"hint": "Une espérance de somme se calcule toujours terme à terme ; une variance de somme, seulement si les variables sont indépendantes."
+		},
+		{
+			"statement": "On tire $8$ fois une boule, avec remise, dans une urne qui contient une proportion $p$ de boules rouges. $X$ est le nombre de boules rouges tirées. On veut $E(X)$ sans écrire la loi de $X$.\n\nSans faire le calcul, quelle propriété faut-il utiliser ?\n\n```choix\n- écrire $X$ comme une somme de variables de Bernoulli, puis utiliser la linéarité de l'espérance\n- calculer $P(X=k)$ pour $k$ de $0$ à $8$, puis la somme des $kP(X=k)$\n- l'additivité de la variance : $V(X+Y)=V(X)+V(Y)$\n- la propriété $E(aX)=aE(X)$ avec $a=8$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X=X_1+\\cdots+X_8$, où $X_i$ vaut $1$ si le $i$-ème tirage donne une boule rouge : $E(X_i)=p$, donc $E(X)=8p$.",
+					"Le calcul par la loi aboutit aussi, mais c'est justement ce qu'on veut éviter."
+				]
+			},
+			"hint": "Une espérance de somme se calcule toujours terme à terme ; une variance de somme, seulement si les variables sont indépendantes."
+		},
+		{
+			"statement": "On connaît la variance $V(X)$ du nombre $X$ de clients d'une boutique en une heure. Chaque client dépense $3$ euros, et la boutique paie $5$ euros de frais : le bénéfice est $B=3X-5$. On veut $V(B)$.\n\nSans faire le calcul, quelle propriété faut-il utiliser ?\n\n```choix\n- la propriété $V(aX+b)=a^2V(X)$\n- la propriété $V(aX+b)=aV(X)+b$\n- la linéarité de l'espérance : $E(X+Y)=E(X)+E(Y)$\n- la propriété $V(aX+b)=aV(X)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ajouter une constante ne change pas la dispersion, et multiplier par $a$ multiplie la variance par $a^2$ : $V(3X-5)=9V(X)$."
+				]
+			},
+			"hint": "Une espérance de somme se calcule toujours terme à terme ; une variance de somme, seulement si les variables sont indépendantes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "linéarité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : indépendance exigée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : variance",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : loi d'abord",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas indépendantes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : additivité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : linéarité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "somme de Bernoulli",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : loi",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : variance",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : E(aX)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a²V(X)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : aV(X) + b",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : linéarité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aV(X)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
