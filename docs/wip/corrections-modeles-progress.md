@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après #4123 (garde de rédaction)._
+_Mis à jour le 2026-12-15, après #4128 (R1 : feedback retirés)._
 
-- **État** : étape 1 faite et étendue (R10 : consignes communes à l'impératif en `exerciseInstruction`, liste fermée ; affichage selon le support ; équations `Résous.`, ℝ implicite, `x = ?` collège / `S = ?` lycée) ; doc `enonces-redaction.md` + skills à jour ; **#4123 mergée** : `create-questions` refuse un modèle neuf qui ne suit pas la règle (`statementStyleIssues`), avertit pour un modèle en base · **Prochaine action** : étape 2 (R1 : 7 `feedback` supprimés, 2 énoncés de durées en phrase à trou), puis étape 3 (R3) ; la reprise de l'existant (étape 6) est **automatisée au maximum** (David), point de départ : 528 modèles relevés par la garde (478 consignes communes, 48 « Résous dans ℝ », 12 équations de lycée) · **En attente de David** : rien pour l'étape 2 ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 (résultat attendu / correction simple) ; `expected-result.ts` = correction simple (renommer à l'étape 3) ; la garde n'est PAS dans `checkTemplate` (publication par le prof libre) ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, démonstration, périmé) ; étape avec code → nouveau worktree depuis `origin/main`
+- **État** : étape 1 (R2 + R10, règle de rédaction, garde `statementStyleIssues` dans `create-questions`, #4123) et **étape 2 (R1, #4128 mergée)** faites : `feedback` retiré des 7 modèles publiés, durées en phrase à trou, migration `20261215104759_questions_corrections_feedback_contenu.sql` · **`db:migrate` de #4128 : refusé au classifieur, à lancer par David** (`! cd ~/Coding/js/ubumaths && pnpm db:migrate`), puis vérifier les 7 modèles en prod (MCP) · **Prochaine action** : étape 3 (R3 : correction simple = lignes à cases seulement ; « Ta réponse » = valeurs de l'élève ; renommer `expected-result.ts`) ; la reprise de l'existant (étape 6) est **automatisée au maximum** (David), point de départ : 528 modèles relevés par la garde (478 consignes communes, 48 « Résous dans ℝ », 12 équations de lycée), y compris les 4 suites de #4128 (consigne redondante « calcule le terme suivant. Le terme suivant est ? ») · **En attente de David** : le `db:migrate` ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 (résultat attendu / correction simple) ; la garde n'est PAS dans `checkTemplate` (publication par le prof libre) ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, démonstration, périmé) ; étape avec code → nouveau worktree depuis `origin/main`
 
 ## Origine
 
@@ -208,6 +208,7 @@ Remarques de David (2026-12-14), à traiter :
 
 ## Journal
 
+- 2026-12-15 : étape 2 (R1) — #4128 mergée (7 `feedback` retirés, 2 durées en phrase à trou ; migration générée, test contenu-publie vert, `security-auditor` sans finding bloquant) ; `db:migrate` refusé au classifieur → David.
 - 2026-12-15 : #4123 mergée (garde `statementStyleIssues` dans `create-questions`, gabarit `lot-c.py` avec `instruction`) ; mesure prod : 528 modèles à reprendre.
 - 2026-12-15 : équations validées (`Résous.`, ℝ implicite, `x = ?` collège, `S = ?` lycée) ; skills `series-chapitre`, `idees-rubrique`, `automatismes`, `couvrir-niveau` (par `couvrir-un-niveau.md`) à jour.
 - 2026-12-15 : Q2-PDF, Q3-cases, liste des consignes communes validées ; reprise automatisée au maximum ; `enonces-redaction.md` complétée.
