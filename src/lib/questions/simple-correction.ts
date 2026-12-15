@@ -120,6 +120,8 @@ export interface ExpectedChoiceCase {
 	index: number;
 	multiple: boolean;
 	choices: ExpectedChoice[];
+	/** Résultat attendu (R4) : le bloc ne montre que les bons choix, lettres d'origine */
+	onlyCorrect?: boolean;
 }
 
 /** Cellule cachée d'un tableau de signes à compléter, dans sa ligne `sign-table` */
