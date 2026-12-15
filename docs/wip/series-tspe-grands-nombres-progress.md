@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-15, rangement appliqué en prod._
 - **État** : 14 brouillons rangés en prod (nœud et point de la phase 0, relus) · **Prochaine action** : sur « je valide »
   de David, `publier-lot` en simulation puis `--publier` par David, puis `update-published-questions --lot
 grands-nombres-erreurs-tspe --publier` par David (depuis le dépôt principal), puis le fichier des séries ·
-  **En attente de David** : relecture des 14 brouillons dans `/dev/modeles?noeud=T_SPE&statut=draft` · **Pièges** :
+  **En attente de David** : relecture validée (« je valide ») ; `publier-lot --publier` et `update-published-questions --publier` · **Pièges** :
   aucun · **Worktree / branche** : aucun (le fichier des séries se fera dans
   `../ubumaths-wt-series-tspe-grands-nombres-fichier`).
 
@@ -189,3 +189,5 @@ Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`
 - `db push --linked --include-all` par David : notre migration **et** `20261215110605` (chantier
   `bascule-fraction-signe`, mergée entre ma simulation et le push ; son code #3595/#3598 était déjà en production, garde
   « tout ou rien » passée). Prod (lecture) : nos 14 modèles rangés, un point chacun (celui de la phase 0), brouillons.
+- Relecture des 14 brouillons : validée par David (« je valide », 2026-12-15). `publier-lot` en simulation : 14 passent.
+  `update-published-questions --lot grands-nombres-erreurs-tspe` resimulé depuis `main` : 20 cibles, specs vertes.
