@@ -4,8 +4,9 @@
 
 _Mis à jour le 2026-12-15, chapitre 10 fait._
 
-- **État** : chapitres 1 à 10 faits (séries en prod, 0 classe liée) · **Prochaine action** : chapitre 11,
-  Trigonométrie (`/series-chapitre 3`, chantier `series-3e-trigonometrie`) · **En attente de David** : rien ·
+- **État** : chapitres 1 à 10 faits (séries en prod, 0 classe liée) ; chapitre 11, Trigonométrie, en cours (chantier
+  `series-3e-trigonometrie`, son journal fait foi) · **Prochaine action** : finir le chapitre 11, puis chapitre 12
+  (`/series-chapitre 3`, chantier `series-3e-racine-carree`) · **En attente de David** : rien ici ·
   **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
