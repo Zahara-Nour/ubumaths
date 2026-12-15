@@ -98,3 +98,14 @@ montrent déjà. Pas de migration.
 
 **Découpage proposé** (après réponses) : PR 1 encadré + dû au prochain cours + révisions ·
 PR 2 automatismes du jour · PR 3 contrôle annoncé (si Q5 B, avec sa propre phase 0 d'accès).
+
+## Réponses de David
+
+- **Q4 (2026-12-15)** : « Automatismes » seulement pour les niveaux qui ont des automatismes
+  officiels d'après le BO, surtout la 1re (épreuve anticipée avec un exercice d'automatismes).
+  Restent à trancher : Q4a (quels niveaux, la base en marque de la 6e à la Tle) et Q4b (tous les
+  automatismes du niveau, ou seulement ceux vus en classe). Q3 et Q4 restent donc deux lignes.
+- **Faits (prod, 2026-12-15)** : `curriculum_point_automatismes` marque des points pour **tous**
+  les niveaux de la 6e à la Tle : 6e 39 points (60 modèles publiés), 5e 49, 4e 53, 3e 43,
+  2de 120 (383 modèles), 1re spé 189 (541), 1re gén. 166, 1re techno 181, Tle spé 200,
+  Tle compl. 193, Tle techno 138. Classes actives : 1re spé ×3, 2de, 3e ×2, 6e, Tle compl.
