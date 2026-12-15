@@ -2,19 +2,22 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot fiches (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot questions (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
-  `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3). Parties du prof : toutes faites. ·
-  **Prochaine action** : le reste de `systeme/` (choisir l'ordre : ce que David utilise d'abord),
-  puis `pratiques/`. ·
+  `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3). ·
+  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi (ce que David utilise
+  d'abord) : `exercices`, `atelier`, `srs`, `analytique-prof`, `outils-prof`,
+  `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`, `organisation-et-documents`,
+  `export-competences` ; puis les parties de l'élève, puis la technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs → Seconde Locale, jamais une liste ; une
-  `zone=` plus haute que l'écran est coupée ; regarder chaque image ; compte `eleve` = `eleve01` ;
-  données locales hors seed listées dans `pratiques/captures-de-la-doc.md` ; un onglet de page ne
-  s'ouvre pas par l'adresse (PDF d'une fiche : passer par le lien public du cahier). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`, rien dessus ;
-  l'ancienne branche `docs/doc-en-clair-cahier` porte 2 commits déjà sur `main` : à supprimer
+  `zone=` plus haute que l'écran sort blanche (l'éditeur de modèle aussi : viser une carte) ;
+  regarder chaque image ; compte `eleve` = `eleve01` ; données locales hors seed listées dans
+  `pratiques/captures-de-la-doc.md` ; une question seule s'ouvre par
+  `/automaths/test?modeles=<JSON encodé>&mode=typing&graine=N`. ·
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`, rien d'utile
+  dessus ; serveur de dev sur 5176 ; l'ancienne branche `docs/doc-en-clair-cahier` : à supprimer
   avec le worktree en fin de chantier).
 
 ## Demande de David (2026-12-14)
@@ -363,3 +366,25 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   l'élève (29 Ko).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : tableau, texte, images ; 0
   erreur de console. Revue : aucune (doc seule).
+
+## Lot questions — `questions.md` (2026-12-15)
+
+- Ordre de la suite de `systeme/` choisi par la session (« go » de David sans choix) : ce que le
+  prof et l'admin utilisent d'abord, voir « Reprendre ici ».
+- « En clair » écrit sous l'intro, d'après un relevé des libellés de l'écran (agent Sonnet, lecture
+  seule), puis confronté au code par un second agent : 10 points corrigés, dont un faux de fond
+  (une réponse juste qui ne respecte pas la forme demandée est « Faux », pas « ½ point » ;
+  « ½ point » = écriture admise mais pas la meilleure, ou réponse en partie bonne) ; « jusqu'à »
+  dix questions dans Automaths ; Grand Prix corrigé par le serveur (ADR 0052) ; coup de pouce
+  seulement en Saisie, Flash-cards et révision ; « Export PDF » de « Ma série » retiré des
+  actions (factice) ; E108 donné comme à confirmer. Améliorations : registre (V254, V272, L182,
+  M65, V284, V288, E108, L194, L195, D35, T45, V290) et libellés relevés dans le code.
+- Trouvé hors lot : « Export PDF » de « Ma série » n'ouvre qu'une alerte « Fonctionnalité à
+  venir » → **V290** au registre.
+- Captures (3, regardées, aucun nom réel) : une question en Saisie sur le téléphone de l'élève
+  (lien de série à un modèle, `graine=7`, 14 Ko), la carte « Énoncé » de l'éditeur (10 Ko ; la
+  carte des variations et la page entière sortaient blanches hors de l'écran), la page de
+  relecture `/dev/modeles` (46 Ko). Modèle : « Développer (a + b)² et (a − b)² » (`18e2afca…`,
+  publié, données de la base locale).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
+  console. Revue : aucune (doc seule).

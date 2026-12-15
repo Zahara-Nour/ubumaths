@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V289 · L197 · M80 · C68 · D53 · T45 · E109
+Derniers numéros : V290 · L197 · M80 · C68 · D53 · T45 · E109
 
 ## Écarts
 
@@ -648,3 +648,4 @@ Derniers numéros : V289 · L197 · M80 · C68 · D53 · T45 · E109
 - E109 · vérification à l'écran · démineur · liste des tournois du prof : « N participants » compte les PARTIES du tournoi, pas les élèves (/api/games/minesweeper/tournaments, count de minesweeper_tournament_games sans distinct, malgré le commentaire « Count unique students ») ; trouvé par la nuit du 2026-12-15 (base-locale-paquet9 › #2986 Démineur › tournois, Chrome Firefox Android), reproduit en base locale : « Tournoi de démineur de novembre » affiche 21 participants pour 21 parties de 7 élèves · preuve : à la main · à faire
 - V289 · bug visible · cours et cahier de texte · libellés : tableau « Progression des eleves » d'un chapitre sans accents (« Eleve », « Complete », « Non complete », « Aucun eleve », StudentProgressTable.svelte) sous le titre « Progression des Galopins » ; « Cahier de textes » (menu) / « Cahier de Texte » (titres prof et élève) / « Cahier de texte » (lien public, retour) ; menu « Mes cours » / page « Gestion des cours » ; espace manquant dans « Seconde Locale- 2nde » (semaine du cahier, prof et élève, et page d'une séance). Relevé par le chantier doc-en-clair, 2026-12-15 · preuve : à la main · à faire
 - L197 · bug latent · page Documentation (admin) · une doc dont l'en-tête couvre: liste deux fois le même chemin fait planter sa page (each_key_duplicate, DocArticle.svelte, #each couvre as path (path)) : erreur 500 côté client, doc illisible ; vu sur cours-et-chapitres.md (src/routes/api/teacher/journal/** en double, doublon retiré le 2026-12-15) ; correctif probable : dédoublonner à la lecture ou refuser le doublon dans docs:check. Relevé par le chantier doc-en-clair, 2026-12-15 · preuve : à la main · à faire
+- V290 · bug visible · questions · « Ma série » (/automaths/panier) : le bouton « Export PDF » (« Imprimer les questions ») n'exporte rien, il ouvre une alerte du navigateur « Export PDF - Fonctionnalité à venir ! » (src/routes/(public)/automaths/panier/+page.svelte ~l. 268-272). Relevé par le lot questions de doc-en-clair, 2026-12-15 · preuve : commande `! grep -q "Fonctionnalité à venir" 'src/routes/(public)/automaths/panier/+page.svelte'` · à faire
