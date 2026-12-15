@@ -81,7 +81,8 @@ Couleur de fond selon le rôle du profil (élève, prof, admin).
   commence par l'un de leurs préfixes. Ce sont les rubriques (docs et signalements de
   l'admin, Mes contenus, Figures, Récompenses, Modération, signalements, messagerie) et **Mon travail**, qui couvre
   aussi les listes complètes de fiches (`/dashboard/student/worksheets`) et de contrôles
-  (`/dashboard/student/assessments`) : elles s'ouvrent depuis lui et y reviennent (#1121).
+  (`/dashboard/student/assessments`) : elles s'ouvrent depuis lui et y reviennent (#1121) ; et
+  « Mes Révisions » (`/dashboard/revisions` et ses paquets), qui s'ouvre depuis lui (D54).
 
 ## La zone de contenu
 
@@ -125,7 +126,8 @@ Dans l'ordre :
    en cours, lus dans le cache élève (`studentCache`), chargé au montage.
 
 Les listes de l'espace élève absentes de la barre latérale ont chacune une entrée : fiches et
-contrôles depuis « Mon travail », énigmes, Grand Prix et bataille contre le Czar depuis cet accueil. Il n'y a plus de liste « Mes
+contrôles depuis « Mon travail », « Mes Révisions » aussi (bouton « Mes révisions », sans nombre de
+cartes : un nombre peut faire peur à l'élève ; D54, 2026-12-15), énigmes, Grand Prix et bataille contre le Czar depuis cet accueil. Il n'y a plus de liste « Mes
 exercices » (`/dashboard/student/exercises`, retirée le 2026-11-26) : un exercice hors fiche
 s'ouvre par sa carte de « Mon travail » ou par un chapitre de cours.
 
