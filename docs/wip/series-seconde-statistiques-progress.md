@@ -4,13 +4,16 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : lot écrit et essayé en local (17 neufs, erreurs prévues de 14 publiés) ; PR du lot ouverte.
-- **Prochaine action** : PR du lot mergée → worktree de rangement ; David lance `create-questions --publier` et
-  `update-published-questions --lot series-2de-statistiques --publier` ; migration de rangement des 17 neufs.
-- **En attente de David** : rien avant le merge de la PR du lot.
+- **État** : PR du lot #4106 mergée. 17 brouillons créés en prod par David (ids commités) ; migration de rangement
+  écrite (`20261215043623_…_rangement_tags.sql`), test rouge sans elle (5 échecs), vert avec.
+- **Prochaine action** : `security-auditor`, PR du rangement, `check:migrations --pr`, merge, `migration list
+--linked`, puis `db:migrate` par David ; relecture des brouillons (`/dev/modeles?noeud=2&statut=draft`).
+- **En attente de David** : `update-published-questions --lot series-2de-statistiques --publier` (depuis le dépôt
+  principal : le lot est sur `main`) ; aucun des 14 publiés n'avait changé à 2026-12-15.
 - **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; quatre modèles de séries en classes
   n'ont qu'une variation (`quantity` 1 au plus).
-- **Worktree / branche** : `../ubumaths-wt-series-seconde-statistiques`, `feat/series-seconde-statistiques`.
+- **Worktree / branche** : `../ubumaths-wt-series-seconde-statistiques-rangement`,
+  `feat/series-seconde-statistiques-rangement`.
 
 ---
 
@@ -164,3 +167,6 @@ rangement de la PR du lot range les 17 neufs (question d'accès : aucune, seul l
   rouges, aucun refus ; seuls `expectedErrors` et des specs ajoutées changent. Gardes : `4ce02817` v0, `f77e86cf` v1,
   `3c411c3b` v2, `7ca1d2da` v0, `7a56029d` v0 et v1, `03d8f171`, `90e2e7d8` (« centres sans effectifs » remplacée sur
   ~20 % des tirages), `8d94fd69`. `7bb351d0` v1 (hors série) garde son avertissement.
+- 2026-12-15 : #4106 mergée. Worktree de rangement ; simulations rejouées (17 à créer, 14 cibles). David crée les 17
+  brouillons en prod (relu en prod : `draft`, niveau `2`, sans nœud). Migration de rangement fabriquée par
+  `migration-rangement.ts` (17 rangés, aucun refus) ; test rouge sans elle (5 échecs), vert avec (728).
