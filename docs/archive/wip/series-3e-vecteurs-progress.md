@@ -2,14 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, séries en prod, #4116 mergée._
+_Mis à jour le 2026-12-15, chantier clos._
 
-- **État** : 17 séries en prod (`scripts/series/chapitres/3-vecteurs.json`, #4116) ; Préparation de 2de « Vecteurs et
-  translations (3e) » à ouvrir par C3 et C5 (validé par David), worktree `../ubumaths-wt-series-2de-vecteurs-preparation`,
-  branche `feat/series-2de-vecteurs-preparation` (commit local, simulation : + 2 modèles) · **Prochaine action** : après
-  `--publier` de David, vérifier en prod, PR, merge ; puis clore (journal de 3e coché, ligne de 2de, archivage)
-  · **En attente de David** : `creer-series-chapitre --publier` sur `2-vecteurs.json` du worktree · **Pièges en cours** :
-  aucun · **Worktree / branche** : ci-dessus.
+- **État** : clos ; 17 séries en prod (#4116), Préparation de 2de complétée (#4118), journal archivé · **Prochaine
+  action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -46,7 +42,7 @@ neufs à case écrite demandent des **coordonnées de points** dans un repère.
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-14)
 
-Données : [`questions/series-3e-vecteurs-composition.py`](questions/series-3e-vecteurs-composition.py)
+Données : [`questions/series-3e-vecteurs-composition.py`](../../wip/questions/series-3e-vecteurs-composition.py)
 (`--total` : 85 questions dans le bloc, plus 4 cartes ; 6 en Préparation ; 16 séries du bloc).
 Page unique : https://claude.ai/artifact/P9dFHRDYGX6L9BDTjFD4Q2 (découpage et composition en tête, puis les 10 modèles
 publiés retenus).
@@ -212,3 +208,5 @@ dans `/dev/modeles`, publication par David ; puis le fichier des séries.
 - 2026-12-15 : écrit en prod par David : 17 séries enregistrées, 17 rattachées (0 chapitre lié) ; vérifié en prod (aucune
   sans notion ni partie) ; #4116 mergée. Préparation de 2de « Vecteurs et translations (3e) » : ouverte par C3
   (`435230fc`) et C5 (`5acd7521`), « oui » de David ; simulation : + 2 modèles ; écriture demandée.
+- 2026-12-15 : écrit en prod par David (Préparation de 2de, 1 série complétée), vérifié (cartes en tête) ; #4118 mergée.
+  Journal de 3e coché, ligne « Vecteurs » de 2de mise à jour. Chantier clos, journal archivé.

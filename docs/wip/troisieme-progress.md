@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, chapitre 8 fait._
+_Mis à jour le 2026-12-15, chapitre 9 fait._
 
-- **État** : chapitres 1 à 8 faits (séries en prod, 0 classe liée) · **Prochaine action** :
-  `/series-chapitre 3 9` (ch. 9, Translations et vecteurs, chantier `series-3e-vecteurs`) · **En attente de David** :
+- **État** : chapitres 1 à 9 faits (séries en prod, 0 classe liée) · **Prochaine action** :
+  `/series-chapitre 3 10` (ch. 10, Fonctions affines, chantier `series-3e-fonctions-affines`) · **En attente de David** :
   rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
@@ -152,7 +152,7 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 | 6   | Médiane et quartiles            | ✅ 14   | `series-3e-statistiques`        |
 | 7   | Fonctions linéaires             | ✅ 18   | `series-3e-fonctions-lineaires` |
 | 8   | Équations et inéquations        | ✅ 18   | `series-3e-equations`           |
-| 9   | Translations et vecteurs        | à faire | `series-3e-vecteurs`            |
+| 9   | Translations et vecteurs        | ✅ 17   | `series-3e-vecteurs`            |
 | 10  | Fonctions affines               | à faire | `series-3e-fonctions-affines`   |
 | 11  | Trigonométrie                   | à faire | `series-3e-trigonometrie`       |
 | 12  | Racine carrée et fonction carré | à faire | `series-3e-racine-carree`       |
@@ -169,6 +169,7 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 | 6 Statistiques | « Moyenne, médiane, étendue » (4e : moyenne d'un tableau ou d'un diagramme, médiane d'une petite série, étendue)                                                                                                                                                | aucun Cours de 4e sur ces notions : en ajouter un en tête quand il existera                                                   |
 | 7 Linéaires    | « Reconnaître et utiliser la proportionnalité » (6e, 5e, 4e : 2 cartes de Cours de 6e en tête, quotients, coefficient, quatrième proportionnelle, droite par l'origine) ; « Pourcentages » (5e, 4e : t % d'une quantité, réduction, coefficient multiplicateur) | ✅ fait (2026-12-14) : « Pourcentages » ouverte par 2 Cours de 6e (`52b7b516`, `f68cfe27`, chantier `series-6e-pourcentages`) |
 | 8 Équations    | « Équations du premier degré » (4e : ax + b = c, ax + b = cx + d, avec parenthèses, mettre en équation)                                                                                                                                                         | aucun Cours de 4e sur les équations : en ajouter un en tête quand il existera                                                 |
+| 9 Vecteurs     | « Parallélogramme » (5e : définition, diagonales qui se coupent en leur milieu, reconnaître aux codages, placer le 4e sommet)                                                                                                                                   | aucune carte de Cours de 5e sur le parallélogramme : en ajouter une en tête quand elle existera                               |
 
 - 2026-12-13 : chapitre 1 (fractions) fait : 14 séries (12 du bloc + 2 de Préparation), `scripts/series/chapitres/3-fractions.json`, #3930 ; journal archivé (`docs/archive/wip/series-3e-fractions-progress.md`).
 - 2026-12-13 : chapitre 2 (puissances) fait : 15 séries (13 du bloc + 2 de Préparation), 18 modèles neufs, `scripts/series/chapitres/3-puissances.json` ; journal archivé (`docs/archive/wip/series-3e-puissances-progress.md`).
@@ -179,3 +180,4 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 - 2026-12-14 : chapitre 6 (médiane et quartiles) fait : 14 séries (13 du bloc + 1 de Préparation), 12 modèles neufs, 8 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-statistiques.json` ; journal archivé (`docs/archive/wip/series-3e-statistiques-progress.md`).
 - 2026-12-14 : chapitre 7 (fonctions linéaires) fait : 18 séries (16 du bloc + 2 de Préparation), 14 modèles neufs, 15 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-fonctions-lineaires.json`, #4072 ; Préparation de 2de « Information chiffrée » ouverte par 2 Cours de 3e ; journal archivé (`docs/archive/wip/series-3e-fonctions-lineaires-progress.md`).
 - 2026-12-14 : chapitre 8 (équations et inéquations) fait : 18 séries (17 du bloc + 1 de Préparation), 14 modèles neufs, 5 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-equations.json`, #4089 ; journal archivé (`docs/archive/wip/series-3e-equations-progress.md`).
+- 2026-12-15 : chapitre 9 (translations et vecteurs) fait : 17 séries (16 du bloc + 1 de Préparation), 19 modèles neufs, 2 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-vecteurs.json`, #4116 ; Préparation de 2de « Vecteurs et translations (3e) » ouverte par 2 Cours de 3e (#4118) ; journal archivé (`docs/archive/wip/series-3e-vecteurs-progress.md`).
