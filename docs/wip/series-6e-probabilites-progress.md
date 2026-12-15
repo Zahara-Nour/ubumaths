@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phases 0 proposées._
+_Mis à jour le 2026-12-15, lot écrit._
 
-- **État** : composition validée (4 × oui) ; phases 0 du lot (30 neufs) et des erreurs prévues proposées ·
-  **Prochaine action** : après le « oui », worktree `series-6e-probabilites`, générateur du lot, specs, essai local ·
-  **En attente de David** : les deux phases 0 · **Pièges en cours** : lecture (automatisme) sans point de 6e →
-  C1, C2, M1 en `grades: ['CM2', '6']` sur CM2-108 · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 30 neufs écrits et vérifiés (specs vertes, essai local) ; erreurs prévues des 11 publiés en cours
+  (agent) · **Prochaine action** : PR du lot ; brouillons en prod (David) ; migration de rangement · **En
+  attente de David** : création des brouillons en prod (commande ci-dessous) · **Pièges en cours** : lecture
+  (automatisme) sans point de 6e → C1, C2, M1 en `grades: ['CM2', '6']` sur CM2-108 · **Worktree / branche** :
+  `../ubumaths-wt-series-6e-probabilites`, `feat/series-6e-probabilites`, serveur de dev sur 5176.
 
 ---
 
@@ -236,7 +237,33 @@ remplacées, et le journal dit les écarts.
 
 Les deux phases 0 (30 modèles neufs ; erreurs prévues des modèles repris) : oui ? Recommandation : oui.
 
+## Lot écrit (2026-12-15)
+
+- Modèles neufs : `questions/series-6e-probabilites.py` → `scripts/questions/6e-series-probabilites/` (30
+  fichiers, sans id). Specs vertes sur les 30 (`question:specs --file`, 0 avertissement) ; erreurs vérifiées sur
+  479 tirages (valeurs comparées en fractions exactes). `create-questions` simulé contre la prod : 30 à créer, 0 en
+  base. Essai local : 30 brouillons créés (copie du dossier), aperçus admin vus (`pnpm voir --chrome`) de C1, M10,
+  P1, P5, P6, A1 : 0 erreur de console.
+- Écarts à la phase 0 :
+  - **P5** : « le sac qui a le plus de rouges » et « la probabilité de l'autre sac » sont la même valeur ; la
+    troisième erreur devient « rouges du bon sac sur les boules des deux sacs » ;
+  - **P1** : données fixes (2 variations), pour garantir trois erreurs distinctes ; P2 : une variation, n tiré ;
+  - tirages restreints là où deux erreurs tombaient ensemble : P4 (g ≠ parts perdues), A1 (c ≠ 5, c² ≠ N,
+    c² ≠ 2N) ;
+  - M1 : variable `e` renommée `w` (Euler) ; tableaux de P1 et P2 : en-têtes raccourcis (« Âge min. »,
+    « Prix (€) ») après la capture sur iPhone, où la 4e colonne sortait de l'écran ; A1 : les deux cases en
+    liste.
+
+### Écriture en prod (David)
+
+Brouillons des 30 neufs (écrit leurs ids dans les fichiers de la branche) : taper `!` à la main, puis coller
+
+```
+cd /Users/david/Coding/js/ubumaths-wt-series-6e-probabilites && pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-6e-probabilites/scripts/questions/6e-series-probabilites --publier
+```
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé (7 points, 0 série) ; 33 modèles exportés et lus ; composition et page publiées.
 - 2026-12-15 : composition validée (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
+- 2026-12-15 : phases 0 validées (oui) ; worktree ouvert ; 30 neufs écrits et vérifiés ; erreurs des publiés confiées à un agent.
