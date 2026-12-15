@@ -4,16 +4,14 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : 4 migrations en prod (`db:migrate` par David, contrôlé par `migration list --linked`) ; 17 brouillons
-  rangés sous « Fonctions » (2de) ; série de relecture des 31 publiés écrite
-  (`scripts/series/2-relecture-reference-publies.json`, simulation verte, 35 min 45 s), branche
-  `chore/series-seconde-reference-relecture` · **Prochaine action** : après `--publier` par David, commiter l'id écrit
-  dans le fichier, PR, merge ; puis lire les verdicts dans `question_template_reviews` · **En attente de David** :
-  `pnpm tsx scripts/series/creer-serie.ts --fichier scripts/series/2-relecture-reference-publies.json --publier`
-  (dans le worktree), puis relecture : brouillons `/dev/modeles?noeud=2~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft`
-  (20 brouillons, dont 3 d'avant le chantier), publiés `/dev/modeles?serie=<id>` · **Pièges en cours** : modèle de
+- **État** : 4 migrations en prod ; 17 brouillons rangés sous « Fonctions » (2de) ; série de relecture des 31 publiés
+  enregistrée par David (`7bf25d64`, `scripts/series/2-relecture-reference-publies.json`) · **Prochaine action** :
+  quand David a relu, lire les verdicts dans `question_template_reviews` (ceux dont `reviewed_at` suit l'écriture du
+  lot), corriger les « À revoir », puis publier les 17 brouillons et les séries du chapitre · **En attente de David** :
+  relecture dans `/dev/modeles` : brouillons `?noeud=2~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft` (20, dont 3
+  d'avant le chantier) ; publiés `?serie=7bf25d64-17c2-4480-9308-f86365709495` · **Pièges en cours** : modèle de
   chapitre en `draft` ; A3 v2 (k = 0) deux erreurs faibles (ℝ, [0 ; +∞[) à montrer ; P1 v1 « au plus » ; V294 ·
-  **Worktree / branche** : `../ubumaths-wt-series-seconde-reference-relecture`.
+  **Worktree / branche** : aucun (retiré après la PR de la série).
 
 ---
 
@@ -221,3 +219,4 @@ la PR du lot range les 17 neufs (question d'accès : aucune, seul le rangement d
   lancé : deux migrations de `series-3e-fonctions-affines` sont en attente aussi.
 - 2026-12-15 : `db:migrate` lancé par David : les 4 migrations (dont les 2 de `series-3e-fonctions-affines`) en prod.
   Série de relecture des 31 publiés écrite, dans l'ordre des parties ; simulation verte.
+- 2026-12-15 : série de relecture enregistrée en prod par David : `7bf25d64-17c2-4480-9308-f86365709495`.
