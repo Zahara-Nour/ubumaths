@@ -7,7 +7,8 @@ couvre:
   - 'src/lib/components/{moderation,notifications,student-inbox}/**'
   - 'src/lib/components/{AddFriend,FriendRequests,FriendsList,OnlineStatus}.svelte'
   - 'src/lib/stores/{privateMessages,notifications,hashtags}.svelte.ts'
-  - 'src/lib/server/{notifications,auto-notifications,warnings,student-inbox}.ts'
+  - 'src/lib/server/{notifications,auto-notifications,warnings,student-inbox,student-today}.ts'
+  - src/lib/utils/student-today.ts
   - 'src/lib/server/validation/{messages,moderation,notifications,warnings}.ts'
   - src/lib/server/message-attachments.ts
   - src/lib/server/moderation-attachments.ts
@@ -458,6 +459,18 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 
 ### Hors sujet malgré le nom
 
+- **« Aujourd'hui »** (chantier `aujourd-hui`, PR 1), encadré `TodayCard` en tête de « Mon
+  travail » : `getStudentToday` (`src/lib/server/student-today.ts`) lit, aux droits de l'élève, le
+  calendrier de chacune de ses classes actives (`getClassSessionCalendar` : emploi du temps et
+  vacances de son école) et s'il a des cartes à revoir (paquets de chapitre `toReview`, paquets à lui
+  `due_count`), puis la règle pure `buildToday` (`src/lib/utils/student-today.ts`) range la boîte
+  déjà construite : travaux en retard d'abord, puis dus au plus tard au **prochain cours de leur
+  classe** (premier jour de cours après aujourd'hui, à Paris, vacances retirées) ; sans classe ou
+  sans emploi du temps, dus aujourd'hui ou demain ; 3 au plus (`TODAY_MAX_ITEMS`), puis « Et N
+  autres » ; ligne « Réviser quelques cartes (5 min) » **sans nombre** (D54) ; rien d'urgent → « Tu
+  peux t'avancer » et le premier travail suivant ; toutes les classes en vacances → « Pendant les
+  vacances », révisions seules. Une lecture en échec retire sa seule ligne. Rien d'assigné et rien à
+  réviser : l'encadré ne s'affiche pas. _Vérifié le 2026-12-15._
 - `src/lib/server/student-inbox.ts` (`getStudentWorkInbox`) est la **boîte de travail** de
   l'élève : évaluations, exercices, fiches, Python et exercices Blocs à faire, rangés en cinq sections
   (`late`, `thisWeek`, `later`, `noDeadline`, `doneRecently`). Une affectation d'exercice

@@ -26,6 +26,11 @@ function emptyInbox() {
 	return { late: [], thisWeek: [], later: [], noDeadline: [], doneRecently: [] };
 }
 
+/** Encadré « Aujourd'hui » vide (chantier aujourd-hui) : ces tests visent les liens d'en-tête. */
+function quietToday() {
+	return { mode: 'school', items: [], hiddenCount: 0, showReview: false, nextUp: null };
+}
+
 function inboxWithOneItem() {
 	const item: WorkItem = {
 		source: 'assessment',
@@ -51,14 +56,18 @@ function linkHref(name: string | RegExp) {
 
 describe('Mon travail mène à toutes les fiches et à tous les contrôles', () => {
 	it('quand rien n’est assigné', async () => {
-		await render(WorkPage, { props: { data: { inbox: emptyInbox() } } as never });
+		await render(WorkPage, {
+			props: { data: { inbox: emptyInbox(), today: quietToday() } } as never
+		});
 
 		expect(linkHref('Toutes mes fiches')).toBe('/dashboard/student/worksheets');
 		expect(linkHref('Tous mes contrôles')).toBe('/dashboard/student/assessments');
 	});
 
 	it('quand du travail est assigné', async () => {
-		await render(WorkPage, { props: { data: { inbox: inboxWithOneItem() } } as never });
+		await render(WorkPage, {
+			props: { data: { inbox: inboxWithOneItem(), today: quietToday() } } as never
+		});
 
 		expect(linkHref('Toutes mes fiches')).toBe('/dashboard/student/worksheets');
 		expect(linkHref('Tous mes contrôles')).toBe('/dashboard/student/assessments');
@@ -67,13 +76,17 @@ describe('Mon travail mène à toutes les fiches et à tous les contrôles', () 
 
 describe('Mon travail mène à Mes révisions (D54)', () => {
 	it('quand rien n’est assigné', async () => {
-		await render(WorkPage, { props: { data: { inbox: emptyInbox() } } as never });
+		await render(WorkPage, {
+			props: { data: { inbox: emptyInbox(), today: quietToday() } } as never
+		});
 
 		expect(linkHref('Mes révisions')).toBe('/dashboard/revisions');
 	});
 
 	it('quand du travail est assigné, sans aucun nombre sur le lien', async () => {
-		await render(WorkPage, { props: { data: { inbox: inboxWithOneItem() } } as never });
+		await render(WorkPage, {
+			props: { data: { inbox: inboxWithOneItem(), today: quietToday() } } as never
+		});
 
 		const lien = page.getByRole('link', { name: 'Mes révisions' }).element();
 		expect(lien.getAttribute('href')).toBe('/dashboard/revisions');
