@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phase 0 du lot proposée._
+_Mis à jour le 2026-12-15, phase 0 du lot validée._
 
 - **État** : découpage et composition validés ; phase 0 du lot écrite (17 neufs, erreurs prévues de 12 publiés), titres
-  libres en prod, points sur les nœuds des groupes · **Prochaine action** : après le « oui » de David, ouvrir le
-  worktree, lancer les trois agents (A schémas, B motifs, C erreurs des publiés) · **En attente de David** : validation
-  3 (phase 0 du lot) · **Pièges** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part pour
+  libres en prod, points sur les nœuds des groupes · **Prochaine action** : ouvrir le
+  worktree, lancer les trois agents (A schémas, B motifs, C erreurs des publiés) · **En attente de David** : rien
+  · **Pièges** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part pour
   l'instant) ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
@@ -143,3 +143,7 @@ par David, migration de rangement, relecture dans `/dev/modeles`.
 ### Question posée à David
 
 Phase 0 du lot (17 modèles neufs) et des erreurs prévues (12 modèles publiés) : oui ? Recommandation : oui.
+
+### Réponse de David (2026-12-15)
+
+« oui » : phase 0 du lot et des erreurs prévues validée.

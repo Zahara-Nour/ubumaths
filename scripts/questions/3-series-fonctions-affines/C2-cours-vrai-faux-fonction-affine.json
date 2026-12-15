@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-044"
+	},
+	"title": "Cours : vrai ou faux sur les fonctions affines",
+	"description": "Vrai ou faux : 5 − 2x affine (vrai), x² + 1 (faux), linéaire est affine (vrai), 3/x (faux)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction $f$ définie par $f(x)=5-2x$ est affine.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$5-2x=-2x+5$ : c'est la forme $ax+b$ avec $a=-2$ et $b=5$.",
+					"L'ordre d'écriture ne compte pas : $f$ est affine."
+				]
+			},
+			"hint": "Une fonction est affine quand on peut écrire $f(x)=ax+b$ : $x$ multiplié par un nombre fixé, plus un nombre fixé."
+		},
+		{
+			"statement": "La fonction $g$ définie par $g(x)=x^2+1$ est affine.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$x^2=x\\times x$ : on ne multiplie pas $x$ par un nombre fixé.",
+					"$g$ n'est pas affine (sa courbe n'est pas une droite)."
+				]
+			},
+			"hint": "Une fonction est affine quand on peut écrire $f(x)=ax+b$ : $x$ multiplié par un nombre fixé, plus un nombre fixé."
+		},
+		{
+			"statement": "Une fonction linéaire est une fonction affine.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une fonction linéaire s'écrit $f(x)=ax$, c'est-à-dire $f(x)=ax+0$.",
+					"C'est une fonction affine, avec $b=0$."
+				]
+			},
+			"hint": "Une fonction est affine quand on peut écrire $f(x)=ax+b$ : $x$ multiplié par un nombre fixé, plus un nombre fixé."
+		},
+		{
+			"statement": "La fonction $h$ définie par $h(x)=\\dfrac{3}{x}$ est affine.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Dans $\\dfrac{3}{x}$, on **divise** par $x$ : ce n'est pas $x$ multiplié par un nombre fixé.",
+					"$h$ n'est pas affine."
+				]
+			},
+			"hint": "Une fonction est affine quand on peut écrire $f(x)=ax+b$ : $x$ multiplié par un nombre fixé, plus un nombre fixé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -4,12 +4,12 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : lot écrit (11 neufs, 3 publiés complétés), specs vertes, essai local fait ; PR du lot ouverte ·
-  **Prochaine action** : PR verte → merge ; worktree de rangement ; demander à David la création des brouillons et la
-  mise à jour des publiés ; migration de rangement · **En attente de David** : rien (bientôt : création des
-  brouillons) · **Pièges en cours** : titres de groupe du ch. 7 déjà pris (« Définition et image », « Représentation
-  graphique ») · **Worktree / branche** : `ubumaths-wt-series-3e-fonctions-affines`,
-  `feat/series-3e-fonctions-affines`.
+- **État** : 11 brouillons créés en prod (ids commités), 3 publiés mis à jour ; PR de rangement #4122 (2
+  migrations, verte sans/rouge avec prouvé, `security-auditor` sans bloquant) en CI · **Prochaine action** : merge,
+  `migration list --linked`, puis `db:migrate` par David ; page à cocher + relecture `/dev/modeles?noeud=3&statut=draft` ;
+  fichier des séries (worktree `…-fichier`, générateur dans le scratchpad) · **En attente de David** : `db:migrate`
+  après le merge · **Pièges en cours** : titres de groupe du ch. 7 déjà pris · **Worktree / branche** :
+  `ubumaths-wt-series-3e-fonctions-affines-rangement`, `feat/series-3e-fonctions-affines-rangement`.
 
 ---
 
@@ -183,3 +183,12 @@ les fonctions » → « expression et droite » ; 3-039 garde 9 modèles publié
     60, 80} : 6 tirages. Réservoir : (80 ; 4) écarté (5r = V₀ ÷ r) et (40 ; 5) écarté (point de lecture à 10 min sous
     l'axe) : 7 tirages.
   - P1 : séances 4 à 12, prix pour 5 à 15 séances ; taxi a ∈ {1,2 ; … ; 1,8}, prise en charge 3 à 6 €.
+- 2026-12-15 : #4121 (lot) mergée après fusion de `main` (conflit sur la liste des lots, les deux gardés). Worktree de
+  rangement ouvert. Demandé à David :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-fonctions-affines-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-fonctions-affines-rangement/scripts/questions/3-series-fonctions-affines --publier`
+  puis, depuis le dépôt principal : `pnpm tsx scripts/update-published-questions.ts --lot fonctions-affines-erreurs-3 --publier`.
+- 2026-12-15 : David crée les 11 brouillons (6dbcc10a, 7a596506, c6a30a08, d4886570, 5f352295, d2f5d635, 3b107d4d,
+  bd86ee42, 1250978f, d65fe544, 8df7498a) et met à jour 15ddcc75, b213f446, d4f38d30 (relus conformes, vérifiés en prod).
+  Migrations `20261215101126` (rangement des 11) et `20261215101133` (b213f446 : 3-039 → 3-044) ; tests verts avec,
+  10 rouges sans ; décor du test « déplacé ailleurs » sans triggers (le trigger refusait 3-039 sur « Fonctions
+  affines ») ; `security-auditor` : aucun bloquant (non bloquant : pas d'assertion `tgenabled` après échec). PR #4122.
