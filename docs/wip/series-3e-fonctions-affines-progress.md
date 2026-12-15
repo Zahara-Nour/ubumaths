@@ -4,12 +4,12 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : lot écrit (11 neufs, 3 publiés complétés), specs vertes, essai local fait ; PR du lot ouverte ·
-  **Prochaine action** : PR verte → merge ; worktree de rangement ; demander à David la création des brouillons et la
-  mise à jour des publiés ; migration de rangement · **En attente de David** : rien (bientôt : création des
-  brouillons) · **Pièges en cours** : titres de groupe du ch. 7 déjà pris (« Définition et image », « Représentation
-  graphique ») · **Worktree / branche** : `ubumaths-wt-series-3e-fonctions-affines`,
-  `feat/series-3e-fonctions-affines`.
+- **État** : lot mergé (#4121) ; worktree de rangement ouvert · **Prochaine action** : à la réponse de David, lire les
+  ids des 11 brouillons, migrations de rangement (11 neufs par `migration-rangement.ts` ; `b213f446` écrite à la main,
+  brouillon et test dans le scratchpad de la session), test rouge sans, `security-auditor` · **En attente de David** :
+  création des 11 brouillons et mise à jour des 3 publiés en prod (commandes dans le journal, 2026-12-15) · **Pièges en
+  cours** : titres de groupe du ch. 7 déjà pris · **Worktree / branche** :
+  `ubumaths-wt-series-3e-fonctions-affines-rangement`, `feat/series-3e-fonctions-affines-rangement`.
 
 ---
 
@@ -183,3 +183,7 @@ les fonctions » → « expression et droite » ; 3-039 garde 9 modèles publié
     60, 80} : 6 tirages. Réservoir : (80 ; 4) écarté (5r = V₀ ÷ r) et (40 ; 5) écarté (point de lecture à 10 min sous
     l'axe) : 7 tirages.
   - P1 : séances 4 à 12, prix pour 5 à 15 séances ; taxi a ∈ {1,2 ; … ; 1,8}, prise en charge 3 à 6 €.
+- 2026-12-15 : #4121 (lot) mergée après fusion de `main` (conflit sur la liste des lots, les deux gardés). Worktree de
+  rangement ouvert. Demandé à David :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-fonctions-affines-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-fonctions-affines-rangement/scripts/questions/3-series-fonctions-affines --publier`
+  puis, depuis le dépôt principal : `pnpm tsx scripts/update-published-questions.ts --lot fonctions-affines-erreurs-3 --publier`.
