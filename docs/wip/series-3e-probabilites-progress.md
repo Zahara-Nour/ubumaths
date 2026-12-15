@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : lot écrit, PR ouverte._
+_Mis à jour le 2026-12-15 : PR du lot mergée (#4172), brouillons à créer._
 
-- **État** : phase 0 validée (« oui ») ; lot écrit et vérifié (15 neufs, 7 publiés complétés, specs vertes, rendu vu en
-  local) · **Prochaine action** : PR du lot mergée, puis David crée les 15 brouillons en prod (`create-questions
---publier`, dossier `3-series-probabilites`), migration de rangement, relecture dans `/dev/modeles` ·
-  **En attente de David** : création des brouillons, puis `update-published-questions --lot probabilites-erreurs-3
---publier` · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-3e-probabilites`,
-  `feat/series-3e-probabilites`.
+- **État** : lot mergé (#4172) ; fichier des séries préparé (`questions/series-3e-probabilites-fichier.py`) et essayé en
+  local · **Prochaine action** : après la création des brouillons par David, migration de rangement
+  (`migration-rangement.ts --nom 3_series_probabilites`), test rouge sans elle, `security-auditor`, PR ·
+  **En attente de David** : `create-questions --publier` sur le dossier du worktree de rangement (commande dans le
+  message de la session) · **Pièges en cours** : aucun · **Worktree / branche** :
+  `ubumaths-wt-series-3e-probabilites-rangement`, `feat/series-3e-probabilites-rangement`.
 
 ---
 
@@ -210,3 +210,9 @@ Bilans (composition validée) : C2, C3, M1, M2 (partie 1) ; C5, M4, A1, C6, M5 (
 - Pièges : le bloc `scratch` refuse « quand le drapeau vert est cliqué » (écrire « quand @greenFlag est cliqué ») et
   « si <…> alors » (écrire « si <> alors », case vide) ; le même « <…> » est dans `ee0bb30c`, publié au chapitre 12 :
   écart C70. Le juge réécrit `P(A)` en `P \left( A \right)` dans un message, sauf dans une formule qui contient ∩ ou ∪.
+- 2026-12-15 : PR #4172 (lot) mergée ; worktree de rangement ouvert. Fichier des séries : générateur
+  [`questions/series-3e-probabilites-fichier.py`](questions/series-3e-probabilites-fichier.py) (15 séries, 75 items : les
+  73 de la composition et les 2 cartes neuves). Essai local (copie, ids locaux, sans les deux cartes de 6e absentes de
+  la base locale) : chapitre « Probabilités (essai) » de la classe JADE lié au vrai modèle ; 15 séries enregistrées,
+  rattachées, publiées ; relance vide ; page du prof vue (Préparation dans sa section, bloc par partie et groupe),
+  0 erreur de console.
