@@ -4,16 +4,15 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : PR du lot #4106 mergée. 17 brouillons créés en prod par David (ids commités) ; migration de rangement
-  écrite (`20261215043623_…_rangement_tags.sql`), test rouge sans elle (5 échecs), vert avec.
-- **Prochaine action** : `security-auditor`, PR du rangement, `check:migrations --pr`, merge, `migration list
---linked`, puis `db:migrate` par David ; relecture des brouillons (`/dev/modeles?noeud=2&statut=draft`).
-- **En attente de David** : `db:migrate` après le merge du rangement. Les 14 publiés ont leurs erreurs prévues
-  (`update-published-questions --publier` lancé par David, relu en prod : 14 modifiés, toujours publiés).
+- **État** : 17 brouillons créés et rangés en prod (#4107, migration appliquée, relu en prod : nœud et point
+  attendus, toujours `draft`) ; erreurs prévues des 14 publiés écrites en prod.
+- **Prochaine action** : après la relecture de David, `publier-lot --publier` (David) ; puis fichier des séries
+  dans un worktree neuf `series-seconde-statistiques-fichier` (générateur, simulation, essai local, `--publier` par David).
+- **En attente de David** : relecture des 17 brouillons dans `/dev/modeles?noeud=2&statut=draft` (aucun autre
+  brouillon de 2de en prod).
 - **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; quatre modèles de séries en classes
   n'ont qu'une variation (`quantity` 1 au plus).
-- **Worktree / branche** : `../ubumaths-wt-series-seconde-statistiques-rangement`,
-  `feat/series-seconde-statistiques-rangement`.
+- **Worktree / branche** : aucun (retirés au merge de #4107).
 
 ---
 
@@ -172,3 +171,5 @@ rangement de la PR du lot range les 17 neufs (question d'accès : aucune, seul l
   `migration-rangement.ts` (17 rangés, aucun refus) ; test rouge sans elle (5 échecs), vert avec (728).
 - 2026-12-15 : David lance `update-published-questions --lot series-2de-statistiques --publier` : 14 modifiés, relus
   conformes ; en prod, les 14 restent publiés et portent des `expectedErrors`.
+- 2026-12-15 : #4107 (rangement) mergée ; la migration `20261215043623` était déjà appliquée par le `db:migrate`
+  d'une autre session. Rangement relu en prod : 17 brouillons, nœud et point de la phase 0.
