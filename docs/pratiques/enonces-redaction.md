@@ -6,7 +6,7 @@ verifie: 2026-12-15
 # Rédiger l'énoncé d'un modèle de question — au plus court
 
 Règle de rédaction des énoncés de modèles, décidée par David le 2026-12-15 (chantier
-`corrections-modeles`, décision R2). Elle vaut pour **tout modèle neuf**, quelle que soit la skill qui
+`corrections-modeles`, décisions R2 et R10). Elle vaut pour **tout modèle neuf**, quelle que soit la skill qui
 l'écrit (`couvrir-niveau`, `idees-rubrique`, `automatismes`, `series-chapitre`). Les énoncés publiés qui ne
 la suivent pas seront repris par un lot relu sur une page à cocher (étape 6 du chantier), jamais au fil de
 l'eau. Pour la correction, voir [corrections-redaction.md](corrections-redaction.md).
@@ -15,7 +15,7 @@ l'eau. Pour la correction, voir [corrections-redaction.md](corrections-redaction
 l'énoncé qui portent une case, complétées. Un énoncé court donne une correction courte. Une consigne qui
 répète la phrase à trou, ou une question suivie d'une case seule, s'y retrouvent en double.
 
-## Les quatre règles
+## Les règles
 
 1. **La phrase à trou remplace la question.** Ce que l'élève doit trouver est la case d'une phrase
    affirmative, pas la réponse à une question posée avant.
@@ -23,8 +23,21 @@ répète la phrase à trou, ou une question suivie d'une case seule, s'y retrouv
    consigne en tête est en trop.
 3. **Pas de question suivie d'une case seule** (sur sa ligne, ou après « Réponse : »). La question devient la
    phrase à trou, et une précision attendue (l'unité, l'arrondi) reste entre parenthèses dans la phrase.
-4. **Un calcul à faire est seul sur sa ligne** : `Calcule :` puis `$$3+5=?$$`, et non `Calcule $3+5=?$.`
-   dans la phrase.
+4. **Une consigne courte est à l'impératif, au tutoiement, terminée par un point** : `Calcule.`,
+   `Développe.`, `Simplifie.`, `Résous.`, jamais `Calculer.` ni `Calcule :`. C'est la voix de Chiphre
+   (coups de pouce, erreurs prévues et corrections tutoient l'élève), du CP à la Terminale.
+5. **Une consigne qui peut être commune à plusieurs questions va dans la consigne d'exercice**
+   (`"exerciseInstruction": "Calcule."` dans le fichier du modèle), et l'énoncé ne garde que le calcul :
+   `$$3+5=?$$`. À l'écran, la consigne s'affiche au-dessus de l'énoncé ; dans une série imprimée, elle est
+   écrite une seule fois au-dessus des questions qui se suivent avec la même consigne :
+
+   ```text
+   Calcule.
+   1) 3 + 4 = ……
+   2) 7 + 8 = ……
+   ```
+
+   Et non « 1) Calcule 3 + 4 », « 2) Calcule 7 + 8 ».
 
 ## Exemples
 
@@ -33,8 +46,8 @@ répète la phrase à trou, ou une question suivie d'une case seule, s'y retrouv
 | `Une suite arithmétique a pour raison $3$. Calcule le terme qui suit $5$. Le terme suivant est $?$.` | `Une suite arithmétique a pour raison $3$. L'un de ses termes vaut $5$. Le terme suivant est $?$.` |
 | `Quelle est la durée de cet épisode ? (n'oublie pas l'unité)` puis `$?$` sur sa ligne                | `La durée de cet épisode est $?$ (n'oublie pas l'unité).`                                          |
 | `Quelle est l'image de $3$ par $f$ ?` puis `Réponse : $?$`                                           | `L'image de $3$ par $f$ est $?$.`                                                                  |
-| `Calcule $3+5=?$.`                                                                                   | `Calcule :` puis, à la ligne, `$$3+5=?$$`                                                          |
-| `Simplifie la fraction $\dfrac{12}{18}$. Sous forme simplifiée, $\dfrac{12}{18}=?$.`                 | `Simplifie :` puis, à la ligne, `$$\dfrac{12}{18}=?$$`                                             |
+| `Calcule $3+5=?$.` ou `Calculer :` puis `$$3+5=?$$`                                                  | consigne d'exercice `Calcule.`, énoncé `$$3+5=?$$`                                                 |
+| `Simplifie la fraction $\dfrac{12}{18}$. Sous forme simplifiée, $\dfrac{12}{18}=?$.`                 | consigne d'exercice `Simplifie.`, énoncé `$$\dfrac{12}{18}=?$$`                                    |
 
 ## Ce que la règle ne change pas
 
@@ -47,6 +60,11 @@ répète la phrase à trou, ou une question suivie d'une case seule, s'y retrouv
 - La consigne d'exercice commune à une série imprimée (`exerciseInstruction`) n'est pas l'énoncé.
 
 ## Rendu vérifié
+
+En suspens (questions de David du 2026-12-15) : au PDF, un calcul seul en bloc centré prend beaucoup de
+place (le mettre sur la ligne du numéro serait un changement du rendu, pas de l'écriture des modèles) ;
+le « = …… » à garder ou non selon le support (fiche imprimée, flash-card). L'écriture du modèle ci-dessus
+ne change pas selon la réponse.
 
 Le calcul seul sur sa ligne a été rendu le 2026-12-15 dans une série imprimée (`buildSerie`, puis
 `pnpm fiche:verifier`, avec le compilateur de la prod). À l'énoncé, il est centré et la case devient
