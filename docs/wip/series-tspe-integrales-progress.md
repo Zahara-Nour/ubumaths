@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, brouillons en prod, migration de rangement sur la PR #4112._
+_Mis à jour le 2026-12-15, PR #4112 mergée, `db:migrate` à lancer par David._
 
-- **État** : PR #4112 ouverte (lot N1 à N4, erreurs prévues des 7 publiés, lot `integrales-erreurs-tspe`) ; 4
-  brouillons créés en prod par David (`f185736c`, `e2a231de`, `1bd91c5b`, `cdfcedb6`), ids commités ; migration
-  `20261215052034_…_rangement_tags.sql` générée, test d'intégration vert ; `security-auditor` lancé ·
-  **Prochaine action** : audit sans finding bloquant → CI verte → `pr:merger 4112` → `db:migrate` (après
-  `migration list --linked`) ; puis David : `update-published-questions --lot integrales-erreurs-tspe --publier`
-  depuis le dépôt principal ; relecture des brouillons dans `/dev/modeles` ; publication ; fichier des séries dans un
-  worktree neuf `series-tspe-integrales-fichier` · **En attente de David** : rien · **Pièges en cours** : modèle de
-  chapitre sans chapitre de classe lié (0 publication) ; `2e-1` dans une erreur prévue = 2 × 10⁻¹, écrire `-1+2e` ·
-  **Worktree / branche** : `../ubumaths-wt-series-tspe-integrales`, `feat/series-tspe-integrales`.
+- **État** : PR #4112 mergée (N1 à N4, erreurs prévues des 7 publiés, migration de rangement `20261215052034`,
+  `security-auditor` sans finding bloquant) ; 4 brouillons en prod (`f185736c`, `e2a231de`, `1bd91c5b`,
+  `cdfcedb6`) ; worktree retiré · **Prochaine action** : vérifier en prod le rangement après le `db:migrate` de
+  David ; puis David : `update-published-questions --lot integrales-erreurs-tspe --publier` depuis le dépôt
+  principal ; relecture des brouillons dans `/dev/modeles` ; publication ; fichier des séries dans un worktree neuf
+  `series-tspe-integrales-fichier` · **En attente de David** : `pnpm db:migrate` (seule migration en attente :
+  `20261215052034`), puis la commande `update-published-questions` · **Pièges en cours** : modèle de chapitre sans
+  chapitre de classe lié (0 publication) ; `2e-1` dans une erreur prévue = 2 × 10⁻¹, écrire `-1+2e` ·
+  **Worktree / branche** : aucun (prochain : `../ubumaths-wt-series-tspe-integrales-fichier`).
 
 ## Chapitre (prod, lecture seule, 2026-12-15)
 
@@ -156,3 +156,5 @@ parcourue sur les tirages, jamais une qui égale la bonne réponse, sinon gardé
 - 2026-12-15 : PR #4112 ouverte ; `create-questions --publier` (David) : 4 brouillons créés en prod, ids écrits dans
   les fichiers et commités ; `migration-rangement.ts` : migration `20261215052034` (TSPE-480, 484, 488, 491),
   `migrations-rangement-tags.test.ts` vert.
+- 2026-12-15 : #4112 mergée ; `migration list --linked` : seule `20261215052034` en attente ; `db:migrate` refusé
+  à Claude (écriture en prod), demandé à David.
