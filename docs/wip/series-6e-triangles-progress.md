@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot écrit._
+_Mis à jour le 2026-12-15, PR du lot #4138 mergée._
 
-- **État** : phases 0 validées ; lot écrit (23 neufs, erreurs prévues de 3 publiés), specs vertes, essai local ·
-  **Prochaine action** : PR du lot (`feat/series-6e-triangles`), merge ; puis brouillons en prod et erreurs des
-  publiés (David), migration de rangement · **En attente de David** : rien avant le merge · **Pièges en cours** : 0
-  chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-triangles`, `feat/series-6e-triangles`.
+- **État** : lot mergé (23 neufs, erreurs prévues de 3 publiés) · **Prochaine action** : après les deux écritures de
+  David, vérifier les ids et la prod, puis migration de rangement (`migration-rangement.ts --nom 6_series_triangles`)
+  · **En attente de David** : `create-questions --publier` depuis le worktree de rangement, et
+  `update-published-questions --lot triangles-erreurs-6 --publier` · **Pièges en cours** : 0 chapitre de classe lié
+  · **Worktree / branche** : `../ubumaths-wt-series-6e-triangles-rangement`, `feat/series-6e-triangles-rangement`.
 
 ---
 
@@ -230,8 +231,12 @@ Générateurs `questions/series-6e-triangles.py` (23 neufs, préfixes `A-` à `G
   passe de 90 − b à 180 − 2b pour b = 45. 5 tirages n'ont plus qu'une valeur d'erreur (b = 60 ou c = 45 : triangle
   équilatéral ou rectangle isocèle, où les erreurs se confondent).
 
+- PR du lot #4138 mergée (2026-12-15) ; conflit avec `main` dans `update-published-questions.ts` (lot
+  `series-2de-droites`), résolu en gardant les deux lots, simulés tous deux.
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé, 7 points, 7 modèles de 6e et 8 de CM exportés et lus ; composition et page publiées.
 - 2026-12-15 : composition validée par David (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-15 : phases 0 validées ; lot écrit (23 neufs, erreurs de 3 publiés), specs vertes, essai local, aperçus vus.
+- 2026-12-15 : PR du lot #4138 mergée ; worktree de rangement ouvert.
