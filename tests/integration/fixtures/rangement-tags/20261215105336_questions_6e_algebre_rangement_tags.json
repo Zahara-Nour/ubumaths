@@ -1,0 +1,160 @@
+{
+	"migration": "supabase/migrations/20261215105336_questions_6e_algebre_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "6b7b6ba8-0ce0-45ab-a3b3-f58d1cfece7f",
+			"title": "Cours : le schéma en barres",
+			"fichier": "a-C1-cours-carte-schema-en-barres.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "nombre inconnu",
+			"points": ["6-142"]
+		},
+		{
+			"id": "c676a306-88e9-4393-a951-30b66d370fab",
+			"title": "Cours : vrai ou faux sur le schéma en barres",
+			"fichier": "a-C2-cours-vrai-faux-schema-en-barres.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "nombre inconnu",
+			"points": ["6-142"]
+		},
+		{
+			"id": "c77e086b-76d4-435d-8992-07d8d4003a30",
+			"title": "Méthode : combien de parts égales dans un schéma en barres ?",
+			"fichier": "a-M1-methode-combien-de-parts-egales.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "nombre inconnu",
+			"points": ["6-142"]
+		},
+		{
+			"id": "1dc99013-2289-4a0c-85d2-0eff08943254",
+			"title": "Méthode : des objets identiques et un objet en plus, par quoi commencer ?",
+			"fichier": "a-M2-methode-objets-identiques-et-un-en-plus.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "nombre inconnu",
+			"points": ["6-142"]
+		},
+		{
+			"id": "a3cb675d-edda-42e0-92a9-27699bc300ec",
+			"title": "Méthode : une somme et un écart, par quoi commencer ?",
+			"fichier": "a-M3-methode-somme-et-ecart.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "nombre inconnu",
+			"points": ["6-142"]
+		},
+		{
+			"id": "52af750c-76bd-48b8-a53f-456686ba12e7",
+			"title": "Méthode : trois primes et leurs écarts, par quoi commencer ?",
+			"fichier": "a-M4-methode-trois-primes.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "nombre inconnu",
+			"points": ["6-142"]
+		},
+		{
+			"id": "c69c5a4b-b504-45ce-8170-546f55d27caf",
+			"title": "Méthode : deux nombres inconnus, par quoi commencer ?",
+			"fichier": "a-M5-methode-deux-nombres-inconnus.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "nombre inconnu",
+			"points": ["6-142"]
+		},
+		{
+			"id": "fd24a1ef-5173-4c14-a24b-b00a26b2f4c8",
+			"title": "Problème : la veste et le pantalon",
+			"fichier": "a-P1-probleme-veste-et-pantalon.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "nombre inconnu",
+			"points": ["6-142"]
+		},
+		{
+			"id": "412ba446-b774-47c1-a2b2-95b33d082d01",
+			"title": "Problème : l'album et le livre",
+			"fichier": "a-P2-probleme-album-et-livre.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "nombre inconnu",
+			"points": ["6-142"]
+		},
+		{
+			"id": "fa26eddb-fb38-4350-8105-3e7af2894087",
+			"title": "Problème : un partage de billes en trois",
+			"fichier": "a-P3-probleme-partage-de-billes-en-trois.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "nombre inconnu",
+			"points": ["6-142"]
+		},
+		{
+			"id": "5a9211c9-520a-45e6-8723-b5becbf090ee",
+			"title": "Cours : le motif évolutif",
+			"fichier": "b-C3-cours-carte-motif-evolutif.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "suites de motifs",
+			"points": ["6-143"]
+		},
+		{
+			"id": "75da45f3-99b2-4432-94cf-d97180eb3087",
+			"title": "Cours : vrai ou faux sur le motif évolutif",
+			"fichier": "b-C4-cours-vrai-faux-motif-evolutif.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "suites de motifs",
+			"points": ["6-143"]
+		},
+		{
+			"id": "a2997652-6f0e-40c6-893f-640194659856",
+			"title": "Méthode : combien d'ajouts jusqu'à l'étape n ?",
+			"fichier": "b-M6-methode-combien-d-ajouts.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "suites de motifs",
+			"points": ["6-143"]
+		},
+		{
+			"id": "11df6ca6-30c3-4d62-98a2-1b6f0bf015ed",
+			"title": "Méthode : à quelle étape le motif compte-t-il N éléments ?",
+			"fichier": "b-M7-methode-quelle-etape.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "suites de motifs",
+			"points": ["6-143"]
+		},
+		{
+			"id": "c48a6695-461a-4da1-bd3f-b27fd8e3bc7d",
+			"title": "Méthode : la forme n° R d'un motif répétitif",
+			"fichier": "b-M8-methode-forme-motif-repetitif.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "suites de motifs",
+			"points": ["6-143"]
+		},
+		{
+			"id": "06627065-5d8c-412e-8322-7712defa6001",
+			"title": "Problème : les maisons d'allumettes",
+			"fichier": "b-P4-probleme-maisons-d-allumettes.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "suites de motifs",
+			"points": ["6-143"]
+		},
+		{
+			"id": "a746c8b7-9af8-4974-8bea-a81ad57df415",
+			"title": "Problème : les tables accolées",
+			"fichier": "b-P5-probleme-tables-accolees.json",
+			"branche": "Algèbre",
+			"notion": "Premiers pas algébriques",
+			"sousNotion": "suites de motifs",
+			"points": ["6-143"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
