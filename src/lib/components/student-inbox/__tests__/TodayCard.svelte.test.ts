@@ -65,7 +65,7 @@ function view(overrides: Partial<TodayView> = {}): TodayView {
 
 describe('TodayCard', () => {
 	it('montre les travaux urgents et compte ceux qui ne tiennent pas', async () => {
-		render(TodayCard, {
+		await render(TodayCard, {
 			today: view({ items: [{ item: makeItem(), late: false }], hiddenCount: 2 })
 		});
 		await expect.element(page.getByRole('heading', { name: "Aujourd'hui" })).toBeVisible();
@@ -76,12 +76,12 @@ describe('TodayCard', () => {
 	});
 
 	it('marque en rouge le travail en retard', async () => {
-		render(TodayCard, { today: view({ items: [{ item: makeItem(), late: true }] }) });
+		await render(TodayCard, { today: view({ items: [{ item: makeItem(), late: true }] }) });
 		await expect.element(page.getByText('En retard')).toBeVisible();
 	});
 
 	it('mène aux révisions sans aucun nombre', async () => {
-		render(TodayCard, { today: view({ showReview: true }) });
+		await render(TodayCard, { today: view({ showReview: true }) });
 		const lien = page.getByRole('link', { name: 'Réviser quelques cartes (5 min)' });
 		await expect.element(lien).toHaveAttribute('href', '/dashboard/revisions');
 		// D54 : aucun nombre de cartes (le seul chiffre est le « 5 min »)
@@ -90,7 +90,7 @@ describe('TodayCard', () => {
 	});
 
 	it("propose de s'avancer quand rien ne presse", async () => {
-		render(TodayCard, { today: view({ nextUp: makeItem({ content: 'DM 2 pour lundi' }) }) });
+		await render(TodayCard, { today: view({ nextUp: makeItem({ content: 'DM 2 pour lundi' }) }) });
 		await expect
 			.element(page.getByText("Rien d'urgent aujourd'hui. Tu peux t'avancer :"))
 			.toBeVisible();
@@ -98,12 +98,12 @@ describe('TodayCard', () => {
 	});
 
 	it('pendant les vacances : titre des vacances', async () => {
-		render(TodayCard, { today: view({ mode: 'holidays', showReview: true }) });
+		await render(TodayCard, { today: view({ mode: 'holidays', showReview: true }) });
 		await expect.element(page.getByRole('heading', { name: 'Pendant les vacances' })).toBeVisible();
 	});
 
 	it('rien du tout : le dit simplement', async () => {
-		render(TodayCard, { today: view() });
+		await render(TodayCard, { today: view() });
 		await expect.element(page.getByText("Rien à faire pour l'instant.")).toBeVisible();
 	});
 });
