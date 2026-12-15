@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, migration de répartition mergée, `db:migrate` à lancer par David._
+_Mis à jour le 2026-12-15, répartition appliquée en prod ; prêt pour les séries._
 
-- **État** : 6 modèles `1_GEN` en prod ; répartition validée, migration `20261215113912` mergée (#4135), seule en
-  attente en prod · **Prochaine action** : après `db:migrate`, vérifier en prod (15/9/11/12/6/11, 0 point sans
-  modèle), puis `/series-chapitre 1_GEN` · **En attente de David** : `pnpm db:migrate` · **Pièges en cours** :
-  aucun chapitre de classe lié aux modèles · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 6 modèles `1_GEN` en prod, 64 points reliés (15/9/11/12/6/11, 0 sans modèle ; `db:migrate` du
+  2026-12-15) · **Prochaine action** : `/series-chapitre 1_GEN` (ch. 1, variation linéaire) · **En attente de
+  David** : rien · **Pièges en cours** : aucun chapitre de classe lié aux modèles (les séries y arriveront au lien) ·
+  **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
