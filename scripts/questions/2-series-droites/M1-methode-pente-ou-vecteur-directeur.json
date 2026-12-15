@@ -1,0 +1,285 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur directeur",
+		"point": "2-442"
+	},
+	"title": "Méthode : trouver la pente ou un vecteur directeur",
+	"description": "Choisir la démarche, sans calculer : deux points (Δy/Δx), droite tracée (avancer de 1), y = mx + p (1 ; m), ax + by + c = 0 (−b ; a) et −a/b, x = c sans pente (pièges : Δx/Δy, (a ; b), p pris pour la pente)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît deux points $A$ et $B$ de la droite $d$, avec $x_A\\neq x_B$. Pour trouver sa pente, on calcule :\n\n```choix\n- $\\dfrac{y_B-y_A}{x_B-x_A}$\n- $\\dfrac{x_B-x_A}{y_B-y_A}$\n- $\\dfrac{y_B}{x_B}$\n- $(y_B-y_A)\\times(x_B-x_A)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente est la variation de $y$ divisée par la variation de $x$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{y_B-y_A}{x_B-x_A}}$.",
+					"Le quotient renversé donne l'inverse de la pente ; $\\dfrac{y_B}{x_B}$ ne vaut que pour une droite qui passe par l'origine."
+				]
+			},
+			"hint": "Demande-toi ce que tu connais de la droite : deux points, un dessin, une équation ?"
+		},
+		{
+			"statement": "La droite $d$ est tracée dans un repère. Pour lire sa pente, on part d'un point de la droite et on :\n\n```choix\n- avance de $1$ vers la droite, puis compte de combien il faut monter (ou descendre) pour la retrouver\n- monte de $1$, puis compte de combien il faut avancer vers la droite\n- lit l'ordonnée du point où la droite coupe l'axe des ordonnées\n- lit l'abscisse du point où la droite coupe l'axe des abscisses\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente est la montée pour une $\\textcolor{{{color:primary.0}}}{\\text{avancée de 1}}$ ; si la droite descend, la pente est négative.",
+					"Monter de $1$ donne l'inverse de la pente ; le point sur l'axe des ordonnées donne l'ordonnée à l'origine $p$, pas la pente."
+				]
+			},
+			"hint": "Demande-toi ce que tu connais de la droite : deux points, un dessin, une équation ?"
+		},
+		{
+			"statement": "La droite $d$ a pour équation $y=-3x+5$. Un vecteur directeur de $d$ est :\n\n```choix\n- $\\begin{pmatrix}1\\\\-3\\end{pmatrix}$\n- $\\begin{pmatrix}-3\\\\1\\end{pmatrix}$\n- $\\begin{pmatrix}1\\\\5\\end{pmatrix}$\n- $\\begin{pmatrix}-3\\\\5\\end{pmatrix}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pente est $m=-3$ : en avançant de $1$, on descend de $3$, donc $\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}1\\\\-3\\end{pmatrix}}$ dirige $d$.",
+					"$\\begin{pmatrix}-3\\\\1\\end{pmatrix}$ échange les coordonnées ; $5$ est l'ordonnée à l'origine, il ne dit rien de la direction."
+				]
+			},
+			"hint": "Demande-toi ce que tu connais de la droite : deux points, un dessin, une équation ?"
+		},
+		{
+			"statement": "La droite $d$ a pour équation $2x+5y-1=0$. Un vecteur directeur de $d$ et sa pente sont :\n\n```choix\n- $\\begin{pmatrix}-5\\\\2\\end{pmatrix}$ et $m=-\\dfrac{2}{5}$\n- $\\begin{pmatrix}2\\\\5\\end{pmatrix}$ et $m=\\dfrac{5}{2}$\n- $\\begin{pmatrix}-5\\\\2\\end{pmatrix}$ et $m=2$\n- $\\begin{pmatrix}5\\\\2\\end{pmatrix}$ et $m=\\dfrac{2}{5}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $ax+by+c=0$, le vecteur $\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}-b\\\\a\\end{pmatrix}}$ dirige la droite : ici $\\begin{pmatrix}-5\\\\2\\end{pmatrix}$. Comme $b\\neq 0$, la pente est $\\textcolor{{{color:primary.0}}}{m=\\dfrac{2}{-5}=-\\dfrac{2}{5}}$.",
+					"$\\begin{pmatrix}2\\\\5\\end{pmatrix}$ reprend $(a\\,;b)$ tel quel : ce n'est pas un vecteur directeur. La pente n'est pas le coefficient de $x$ tant que $y$ n'est pas isolé."
+				]
+			},
+			"hint": "Demande-toi ce que tu connais de la droite : deux points, un dessin, une équation ?"
+		},
+		{
+			"statement": "La droite $d$ a pour équation $x=4$. Sa pente et un vecteur directeur :\n\n```choix\n- $d$ n'a pas de pente ; $\\begin{pmatrix}0\\\\1\\end{pmatrix}$ la dirige\n- $d$ a pour pente $0$ ; $\\begin{pmatrix}1\\\\0\\end{pmatrix}$ la dirige\n- $d$ a pour pente $4$ ; $\\begin{pmatrix}1\\\\4\\end{pmatrix}$ la dirige\n- $d$ n'a pas de pente ; $\\begin{pmatrix}1\\\\0\\end{pmatrix}$ la dirige\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x=4$ : tous les points ont l'abscisse $4$, la droite est $\\textcolor{{{color:primary.0}}}{\\text{verticale}}$. Elle n'a pas de pente, et $\\begin{pmatrix}0\\\\1\\end{pmatrix}$ la dirige.",
+					"C'est $y=4$ qui serait horizontale, de pente $0$, dirigée par $\\begin{pmatrix}1\\\\0\\end{pmatrix}$."
+				]
+			},
+			"hint": "Demande-toi ce que tu connais de la droite : deux points, un dessin, une équation ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Δy/Δx",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Δx/Δy",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : y_B/x_B",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "avancer de 1, compter la montée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : monter de 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordonnée à l'origine",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : axe des abscisses",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(1 ; m)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (1 ; p)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (m ; p)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(−b ; a), −a/b",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : (a ; b)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : m = a",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas de pente, (0 ; 1)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : pente 0",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pente 4",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : (1 ; 0)",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

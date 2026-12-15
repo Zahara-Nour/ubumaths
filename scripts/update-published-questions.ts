@@ -43,8 +43,8 @@
  *          series-2de-variations, integration-erreurs-tcomp, equa-diff-erreurs-tspe,
  *          vecteurs-erreurs-3, perimetres-aires-erreurs-6, series-2de-statistiques,
  *          densite-erreurs-tcomp, integrales-erreurs-tspe, series-2de-reference,
- *          fonctions-affines-erreurs-3, algebre-erreurs-6, grands-nombres-erreurs-tspe
- *          triangles-erreurs-6
+ *          fonctions-affines-erreurs-3, algebre-erreurs-6, grands-nombres-erreurs-tspe,
+ *          series-2de-droites, triangles-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1065,6 +1065,24 @@ const ALGEBRE_ERREURS_6: readonly string[] = [
 	'e97ca3dd-6e83-429b-a81c-3f23d55b9a7c' // 6 « Schéma en barres : trois parts avec des écarts »
 ];
 
+/** Chantier series-seconde-droites (2026-12-15) : erreurs prévues ajoutées aux cases d'écriture de
+ *  13 modèles publiés repris dans les séries du chapitre « Droites » (2de) ; rien d'autre ne change */
+const SERIES_2DE_DROITES: readonly string[] = [
+	'2540ca82-26ca-443e-a5f7-5f87a49629e3', // 2 « Lire un vecteur directeur d'une droite sur un graphique »
+	'49df6491-f424-4560-8fba-a9c302449e3d', // 2 « Lire la pente d'une droite sur son équation »
+	'6564c2bf-4dbc-4558-8a1f-f2aa149991b4', // 2 « Tester l'alignement de trois points en Python »
+	'6e074f0e-0c3a-41b8-b70a-82cb402494b3', // 2 « Équation d'une droite passant par deux points »
+	'7a3b209d-05b1-400d-98ba-e57d85639d05', // 2 « Trois points alignés : par une équation de droite »
+	'7d6cf480-b062-4e45-a593-2e85fbeb28b3', // 2,1_SPE,1_GEN,1_TECHNO « Pente d'une droite passant par deux points »
+	'7f308eb4-40f9-408e-9c71-012464d0f79d', // 2 « Équation réduite d'une droite »
+	'8009fb19-34db-4736-a1bc-ddf88892a863', // 2 « Partie du plan décrite par des inégalités »
+	'9a05a09f-636c-4079-9a8c-210a960644d3', // 2 « Équation réduite d'une droite par deux points, en Python »
+	'c23f5a94-269d-4f2d-915a-ca234cec67a6', // 2 « Deux droites données par leurs équations : parallèles ou sécantes ? »
+	'c6a96fbf-04be-44c2-a9f0-a8a91689b236', // 2 « Démontrer qu'une droite a une équation de la forme ax + by + c = 0 »
+	'e6552232-b549-4966-8863-1cba6f945fcc', // 2 « Équation d'une droite par un point et sa pente »
+	'f381c646-80fa-4cd2-86c0-0c3d9ad934be' // 2 « Lire la pente d'une droite sur un graphique »
+];
+
 /** Chantier `series-6e-triangles` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Calculer un angle sans le mesurer : les triangles » (6e) ; rien d'autre ne change */
 const TRIANGLES_ERREURS_6: readonly string[] = [
@@ -1295,6 +1313,10 @@ const LOTS: Record<string, Lot> = {
 	'algebre-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-algebre-erreurs',
 		cibles: ALGEBRE_ERREURS_6
+	},
+	'series-2de-droites': {
+		dossier: 'scripts/questions/2-series-droites-publies',
+		cibles: SERIES_2DE_DROITES
 	},
 	'triangles-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-triangles-erreurs',

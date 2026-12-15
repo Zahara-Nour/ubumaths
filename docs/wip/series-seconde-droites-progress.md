@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phase 0 du lot proposée._
+_Mis à jour le 2026-12-15, lot écrit, PR ouverte._
 
-- **État** : composition validée ; phase 0 du lot proposée (14 neufs, 13 publiés à compléter) · **Prochaine action** :
-  la réponse de David, puis le lot dans le worktree `ubumaths-wt-series-seconde-droites` · **En attente de David** :
-  « oui » à la phase 0 · **Pièges en cours** : modèle de chapitre en `draft`, lié à
-  aucune classe · **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
+- **État** : lot écrit sur `feat/series-seconde-droites` (14 neufs, 13 publiés complétés, lot `series-2de-droites`),
+  PR en cours · **Prochaine action** : après le merge, écritures en prod par David (`create-questions --publier`,
+  `update-published-questions --lot series-2de-droites --publier`), puis migration de rangement des 14 brouillons
+  · **En attente de David** : les deux écritures en prod, après le merge · **Pièges en cours** : modèle de chapitre en
+  `draft`, lié à aucune classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-droites`,
+  `feat/series-seconde-droites`.
 
 ---
 
@@ -137,3 +139,17 @@ simulation, essai en base locale, brouillons créés en prod par David, migratio
   page.
 - 2026-12-15 : composition et Préparation validées par David (« oui ») ; phase 0 du lot proposée (14 neufs, 13 publiés
   à compléter).
+- 2026-12-15 : phase 0 validée par David (« oui ») ; worktree `../ubumaths-wt-series-seconde-droites` (branche
+  `feat/series-seconde-droites`). **14 neufs** (`docs/wip/questions/series-seconde-droites.py` →
+  `scripts/questions/2-series-droites/`) : specs vertes, aucun avertissement ; erreurs de P1, P2 parcourues sur tous les
+  tirages (aucune ne vaut la réponse ; deux conditions ajoutées contre des erreurs en doublon) ; P2 v2 (carrefour) :
+  deux erreurs sur l'abscisse seulement. Simulation prod : 14 à créer, 0 refus. Essai local (copie) : 14 brouillons ;
+  aperçus admin de P1, P2, M4 sur petit téléphone, 0 erreur de console. **13 publiés** (agent `pedagogy-expert`,
+  `docs/wip/questions/series-seconde-droites-publies.py` → `scripts/questions/2-series-droites-publies/`, lot
+  `series-2de-droites`) : 96 erreurs prévues sur 25 cases, 110 specs, toutes vertes, aucun avertissement ; 440 000
+  tirages par le vrai juge, aucune erreur jugée juste ; seuls `expectedErrors` et des specs changent ; simulation : 13
+  cibles, aucun refus. Écarts aux pistes : `6e074f0e` v2 (y = c = y = x_A, remplacé), `7d6cf480` v1 (−Δx/Δy) ; erreurs
+  qui reprennent une erreur précédente sur une part des tirages (doublon inerte, jamais la réponse) : `2540ca82` v0
+  (6 %), `6564c2bf` (7 %), `8009fb19` v1 (7 à 17 %), `9a05a09f` (4 à 8 %), `f381c646` v0 (11 %), quand m = ±1 ou de
+  petites valeurs rendent les erreurs égales. Hors lot, non touché : erreurs déjà publiées en doublon entre elles dans
+  `7d6cf480` v0, `7f308eb4` v1, `e6552232` v2, v3.

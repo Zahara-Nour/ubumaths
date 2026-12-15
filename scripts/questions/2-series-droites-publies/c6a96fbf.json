@@ -1,0 +1,491 @@
+{
+	"id": "c6a96fbf-04be-44c2-a9f0-a8a91689b236",
+	"title": "Démontrer qu'une droite a une équation de la forme ax + by + c = 0",
+	"description": "Démonstration à trous (A et u tirés) : coordonnées de AM (case), M ∈ d ⟺ det(AM, u) = 0 (choix), constante c en développant le déterminant (case) ; étapes à ranger",
+	"grades": ["2"],
+	"level": 10,
+	"delay": 90,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "y-{{ya}}",
+					"expectedErrors": [
+						{
+							"answer": "y+{{ya}}",
+							"message": "Vérifie le signe : on retranche l'ordonnée de $A$ à celle de $M$.",
+							"label": "y + y_A"
+						},
+						{
+							"answer": "{{ya}}-y",
+							"message": "Tu as fait la différence dans l'autre ordre : pour $\\overrightarrow{AM}$, c'est la coordonnée de $M$ moins celle de $A$.",
+							"label": "y_A − y"
+						},
+						{
+							"answer": "x-{{xa}}",
+							"message": "Tu as recopié la première coordonnée : la seconde se calcule avec les ordonnées de $M$ et de $A$.",
+							"label": "x − x_A"
+						}
+					]
+				}
+			],
+			"statement": "Dans un repère orthonormé, soit $d$ la droite passant par $A({{xa}}\\,;\\,{{ya}})$ et de vecteur directeur $\\vec{u}\\begin{pmatrix}{{al}}\\\\{{be}}\\end{pmatrix}$. On démontre que $d$ a une équation de la forme $ax+by+c=0$.\n\nSoit $M(x\\,;\\,y)$ un point du plan.\n\nComplète les coordonnées du vecteur $\\overrightarrow{AM}$.\n\n$\\overrightarrow{AM}\\begin{pmatrix}x-{{xa}}\\\\?\\end{pmatrix}$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "1..6"
+				},
+				{
+					"name": "ya",
+					"expression": "1..6"
+				},
+				{
+					"name": "al",
+					"expression": "2..5"
+				},
+				{
+					"name": "be",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(al)*(ya)-(be)*(xa)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AM}$ a pour coordonnées $\\begin{pmatrix}x_M-x_A\\\\y_M-y_A\\end{pmatrix}$.",
+					"Donc $\\overrightarrow{AM}\\begin{pmatrix}x-{{xa}}\\\\\\textcolor{{{color:primary.0}}}{y-{{ya}}}\\end{pmatrix}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un repère orthonormé, soit $d$ la droite passant par $A({{xa}}\\,;\\,{{ya}})$ et de vecteur directeur $\\vec{u}\\begin{pmatrix}{{al}}\\\\{{be}}\\end{pmatrix}$. On démontre que $d$ a une équation de la forme $ax+by+c=0$.\n\nSoit $M(x\\,;\\,y)$ un point du plan.\n\nPourquoi $M$ appartient-il à $d$ si et seulement si $\\det(\\overrightarrow{AM},\\vec{u})=0$ ?\n\n```choix\n- Car $M\\in d$ si et seulement si $\\overrightarrow{AM}$ et $\\vec{u}$ sont colinéaires.\n- Car $M\\in d$ si et seulement si $\\overrightarrow{AM}=\\vec{u}$.\n- Car $M\\in d$ si et seulement si $\\overrightarrow{AM}$ et $\\vec{u}$ sont orthogonaux.\n- Car la droite $d$ passe par l'origine du repère.\n```",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "1..6"
+				},
+				{
+					"name": "ya",
+					"expression": "1..6"
+				},
+				{
+					"name": "al",
+					"expression": "2..5"
+				},
+				{
+					"name": "be",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(al)*(ya)-(be)*(xa)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$d$ est la droite qui passe par $A$ et dirigée par $\\vec{u}$ : $M\\in d$ si et seulement si $\\overrightarrow{AM}$ et $\\vec{u}$ sont **colinéaires**.",
+					"Et deux vecteurs sont colinéaires si et seulement si leur déterminant est nul : $\\textcolor{{{color:primary.0}}}{\\det(\\overrightarrow{AM},\\vec{u})=0}$.",
+					"$\\overrightarrow{AM}=\\vec{u}$ ne donne qu'un seul point de $d$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(al)*(ya)+(be)*(xa)}}",
+							"message": "Vérifie les signes : développe chaque produit terme à terme, puis regroupe les deux nombres sans $x$ ni $y$.",
+							"label": "α y_A + β x_A"
+						},
+						{
+							"answer": "{{eval:(al)*(ya)}}",
+							"message": "Il manque un terme : chaque produit développé donne un nombre sans $x$ ni $y$, il faut les regrouper tous les deux.",
+							"label": "Un seul terme (α y_A)"
+						},
+						{
+							"answer": "{{eval:-(be)*(xa)}}",
+							"message": "Il manque un terme : chaque produit développé donne un nombre sans $x$ ni $y$, il faut les regrouper tous les deux.",
+							"label": "Un seul terme (−β x_A)"
+						},
+						{
+							"answer": "{{if:(c)*((be)*(xa)-2*(al)*(ya))*(2*(be)*(xa)-(al)*(ya))!=0|{{eval:-(c)}}|{{eval:(al)*(ya)+(be)*(xa)}}}}",
+							"message": "Tu as changé le signe des deux nombres : développe chaque produit avec son signe, le signe $-$ devant le second compris.",
+							"label": "Signe de c"
+						}
+					]
+				}
+			],
+			"statement": "Dans un repère orthonormé, soit $d$ la droite passant par $A({{xa}}\\,;\\,{{ya}})$ et de vecteur directeur $\\vec{u}\\begin{pmatrix}{{al}}\\\\{{be}}\\end{pmatrix}$. On démontre que $d$ a une équation de la forme $ax+by+c=0$.\n\nSoit $M(x\\,;\\,y)$ un point du plan.\n\nOn a $\\overrightarrow{AM}\\begin{pmatrix}x-{{xa}}\\\\y-{{ya}}\\end{pmatrix}$. On développe le déterminant. Complète.\n\n$\\det(\\overrightarrow{AM},\\vec{u})=(x-{{xa}})\\times {{be}}-(y-{{ya}})\\times {{al}}={{be}}x-{{al}}y+?$",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "1..6"
+				},
+				{
+					"name": "ya",
+					"expression": "1..6"
+				},
+				{
+					"name": "al",
+					"expression": "2..5"
+				},
+				{
+					"name": "be",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(al)*(ya)-(be)*(xa)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x-{{xa}})\\times {{be}}={{be}}x-{{eval:(be)*(xa)}}$ et $(y-{{ya}})\\times {{al}}={{al}}y-{{eval:(al)*(ya)}}$.",
+					"Donc $\\det(\\overrightarrow{AM},\\vec{u})={{be}}x-{{al}}y-{{eval:(be)*(xa)}}+{{eval:(al)*(ya)}}={{be}}x-{{al}}y+\\textcolor{{{color:primary.0}}}{{{c;()}}}$.",
+					"$M\\in d$ si et seulement si ${{be}}x-{{al}}y+{{c;()}}=0$ : c'est une équation de la forme $ax+by+c=0$."
+				]
+			}
+		},
+		{
+			"statement": "Dans un repère orthonormé, soit $d$ la droite passant par $A(x_A\\,;\\,y_A)$, de vecteur directeur non nul $\\vec{u}\\begin{pmatrix}\\alpha\\\\\\beta\\end{pmatrix}$, et $M(x\\,;\\,y)$ un point du plan. On démontre que $d$ a une équation de la forme $ax+by+c=0$.\n\nRemets les étapes de la démonstration dans l'ordre.\n\n```ranger\nsigne: aucun\n- $M\\in d$ si et seulement si $\\overrightarrow{AM}$ et $\\vec{u}$ sont colinéaires.\n- Si et seulement si $\\det(\\overrightarrow{AM},\\vec{u})=0$, soit $(x-x_A)\\beta-(y-y_A)\\alpha=0$.\n- Si et seulement si $\\beta x-\\alpha y+(\\alpha y_A-\\beta x_A)=0$.\n- On pose $a=\\beta$, $b=-\\alpha$ et $c=\\alpha y_A-\\beta x_A$ : $ax+by+c=0$, avec $(a\\,;\\,b)\\neq(0\\,;\\,0)$ car $\\vec{u}$ est non nul.\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On traduit l'appartenance de $M$ à $d$ par la colinéarité, puis par le déterminant, et on développe.",
+					"Conclusion : $d$ a une équation de la forme $\\textcolor{{{color:primary.0}}}{ax+by+c=0}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["y-3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "-2",
+				"al": "2",
+				"be": "4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"description": "y − 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-3+y"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "-2",
+				"al": "2",
+				"be": "4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"description": "Écriture −3 + y",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y+3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "-2",
+				"al": "2",
+				"be": "4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"description": "Erreur : y + 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3-y"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "-2",
+				"al": "2",
+				"be": "4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"description": "Erreur : 3 − y",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["y"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "-2",
+				"al": "2",
+				"be": "4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"description": "Erreur : y",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "-2",
+				"al": "2",
+				"be": "4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"description": "colinéaires",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "-2",
+				"al": "2",
+				"be": "4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"description": "Erreur : AM = u",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "-2",
+				"al": "2",
+				"be": "4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"description": "Erreur : orthogonaux",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "-2",
+				"al": "2",
+				"be": "4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"description": "Erreur : origine",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "-2",
+				"al": "2",
+				"be": "4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"description": "−2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "-2",
+				"al": "2",
+				"be": "4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"description": "Erreur : 2 (signe)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-14"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "-2",
+				"al": "2",
+				"be": "4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"description": "Erreur : −14 (deux signes moins)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "-2",
+				"al": "2",
+				"be": "4",
+				"xa": "2",
+				"ya": "3"
+			},
+			"description": "Erreur : 14",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "Étapes dans l’ordre",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : y + y_A",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "3",
+				"al": "2",
+				"be": "4"
+			},
+			"answers": ["y+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : on retranche l'ordonnée de $A$ à celle de $M$."
+			}
+		},
+		{
+			"description": "Erreur prévue : y_A − y",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "3",
+				"al": "2",
+				"be": "4"
+			},
+			"answers": ["3-y"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la différence dans l'autre ordre : pour $\\overrightarrow{AM}$, c'est la coordonnée de $M$ moins celle de $A$."
+			}
+		},
+		{
+			"description": "Erreur prévue : x − x_A",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "2",
+				"ya": "3",
+				"al": "2",
+				"be": "4"
+			},
+			"answers": ["x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la première coordonnée : la seconde se calcule avec les ordonnées de $M$ et de $A$."
+			}
+		},
+		{
+			"description": "Erreur prévue : αy_A + βx_A",
+			"variationIndex": 2,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"al": "3",
+				"be": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : développe chaque produit terme à terme, puis regroupe les deux nombres sans $x$ ni $y$."
+			}
+		},
+		{
+			"description": "Erreur prévue : αy_A",
+			"variationIndex": 2,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"al": "3",
+				"be": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un terme : chaque produit développé donne un nombre sans $x$ ni $y$, il faut les regrouper tous les deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : −βx_A",
+			"variationIndex": 2,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"al": "3",
+				"be": "2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un terme : chaque produit développé donne un nombre sans $x$ ni $y$, il faut les regrouper tous les deux."
+			}
+		},
+		{
+			"description": "Erreur prévue : −c",
+			"variationIndex": 2,
+			"variables": {
+				"xa": "1",
+				"ya": "2",
+				"al": "3",
+				"be": "2"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe des deux nombres : développe chaque produit avec son signe, le signe $-$ devant le second compris."
+			}
+		}
+	]
+}

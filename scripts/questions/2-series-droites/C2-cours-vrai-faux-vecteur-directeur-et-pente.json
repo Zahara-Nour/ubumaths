@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > vecteur directeur",
+		"point": "2-311"
+	},
+	"title": "Cours : vecteur directeur et pente, vrai ou faux",
+	"description": "Vrai ou faux : vecteurs colinéaires qui dirigent la même droite, pente Δy/Δx (pas Δx/Δy), droite verticale sans pente, pente négative qui descend, vecteur (1 ; m)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les vecteurs $\\begin{pmatrix}2\\\\-6\\end{pmatrix}$ et $\\begin{pmatrix}-1\\\\3\\end{pmatrix}$ dirigent une même droite\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\begin{pmatrix}2\\\\-6\\end{pmatrix}=-2\\times\\begin{pmatrix}-1\\\\3\\end{pmatrix}$ : les deux vecteurs sont $\\textcolor{{{color:primary.0}}}{\\text{colinéaires}}$, donc s'ils dirigent une droite, ils dirigent la même direction.",
+					"Un vecteur directeur n'est pas unique : tous ses multiples non nuls conviennent."
+				]
+			},
+			"hint": "Reviens aux définitions : un vecteur directeur est colinéaire à AB ; la pente est « montée sur avancée »."
+		},
+		{
+			"statement": "La pente de la droite $(AB)$ est $\\dfrac{x_B-x_A}{y_B-y_A}$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est l'inverse : $\\textcolor{{{color:primary.0}}}{m=\\dfrac{y_B-y_A}{x_B-x_A}}$, la variation de $y$ divisée par la variation de $x$."
+				]
+			},
+			"hint": "Reviens aux définitions : un vecteur directeur est colinéaire à AB ; la pente est « montée sur avancée »."
+		},
+		{
+			"statement": "Une droite parallèle à l'axe des ordonnées a pour pente $0$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Ses points ont tous la même abscisse : $x_B-x_A=0$, on ne peut pas diviser. Elle $\\textcolor{{{color:primary.0}}}{\\text{n'a pas de pente}}$.",
+					"C'est une droite parallèle à l'axe des **abscisses** qui a pour pente $0$."
+				]
+			},
+			"hint": "Reviens aux définitions : un vecteur directeur est colinéaire à AB ; la pente est « montée sur avancée »."
+		},
+		{
+			"statement": "Une droite de pente $-2$ descend quand on la parcourt de gauche à droite\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Quand $x$ augmente de $1$, $y$ augmente de $-2$, c'est-à-dire $\\textcolor{{{color:primary.0}}}{\\text{diminue}}$ de $2$ : la droite descend."
+				]
+			},
+			"hint": "Reviens aux définitions : un vecteur directeur est colinéaire à AB ; la pente est « montée sur avancée »."
+		},
+		{
+			"statement": "Si une droite a pour pente $m$, le vecteur $\\begin{pmatrix}1\\\\m\\end{pmatrix}$ est un vecteur directeur de cette droite\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}En avançant de $1$, on monte de $m$ : le déplacement $\\textcolor{{{color:primary.0}}}{\\begin{pmatrix}1\\\\m\\end{pmatrix}}$ reste sur la droite, c'est un vecteur directeur."
+				]
+			},
+			"hint": "Reviens aux définitions : un vecteur directeur est colinéaire à AB ; la pente est « montée sur avancée »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
