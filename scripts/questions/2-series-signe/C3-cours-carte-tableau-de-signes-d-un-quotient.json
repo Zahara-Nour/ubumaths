@@ -1,0 +1,35 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-446"
+	},
+	"title": "Cours : tableau de signes d'un quotient",
+	"description": "Carte de cours : A/B a la règle des signes de A × B, valeur interdite (B = 0) en double barre, nul quand A = 0 et B ≠ 0, une ligne pour A, B, A/B ; exemple dessiné (x − 1)/(x + 2)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment dresser le tableau de signes d'un quotient $\\dfrac{A(x)}{B(x)}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\dfrac{A}{B}$ suit la $\\textcolor{{{color:primary.0}}}{\\text{même règle des signes}}$ que $A\\times B$ : positif quand $A$ et $B$ ont le même signe, négatif sinon.",
+					"Il **n'existe pas** quand $B=0$ : c'est une $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$, marquée d'une **double barre** dans la ligne du quotient.",
+					"Il est **nul** quand $A=0$ et $B\\neq 0$.",
+					"Une ligne pour $A$, une ligne pour $B$, puis celle de $\\dfrac{A}{B}$.",
+					"Exemple : $Q(x)=\\dfrac{x-1}{x+2}$, valeur interdite $-2$.",
+					"```variation\nvariable: x\ndomain: -inf, -2, 1, +inf\n\nsign: x-1\n  -inf,-2: -\n  -2,1: -\n  1: z\n  1,+inf: +\n\nsign: x+2\n  -inf,-2: -\n  -2: z\n  -2,1: +\n  1,+inf: +\n\nsign: Q(x)\n  -inf,-2: +\n  -2: ||\n  -2,1: -\n  1: z\n  1,+inf: +\n```"
+				]
+			},
+			"hint": "Pense au produit A × B : qu'est-ce qui change quand B est au dénominateur ?"
+		}
+	],
+	"testSpecs": []
+}

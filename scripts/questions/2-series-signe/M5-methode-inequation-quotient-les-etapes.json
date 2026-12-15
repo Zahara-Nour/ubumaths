@@ -1,0 +1,98 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-451"
+	},
+	"title": "Méthode : inéquation quotient, les étapes",
+	"description": "Ranger : valeur interdite, valeur qui annule le numérateur, tableau, lecture des +, crochet ouvert à la valeur interdite ; puis tout d'un côté, même dénominateur, tableau, conclusion",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On résout $\\dfrac{2x-6}{x+1}\\geqslant 0$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Valeur interdite : $x+1=0$ pour $x=-1$.\n- Le numérateur $2x-6$ s'annule en $x=3$.\n- Tableau de signes : lignes de $2x-6$ et de $x+1$, puis celle du quotient $Q(x)$, avec une double barre sous $-1$.\n- On lit les $+$ et le $0$ de la ligne du quotient : $x<-1$ ou $x\\geqslant 3$.\n- Crochet ouvert en $-1$, même avec $\\geqslant$ : $S=\\left]-\\infty\\,;-1\\right[\\cup\\left[3\\,;+\\infty\\right[$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La $\\textcolor{{{color:primary.0}}}{\\text{valeur interdite}}$ d'abord, puis la valeur qui annule le numérateur, le tableau, la lecture, et la conclusion.",
+					"```variation\nvariable: x\ndomain: -inf, -1, 3, +inf\n\nsign: 2x-6\n  -inf,-1: -\n  -1,3: -\n  3: z\n  3,+inf: +\n\nsign: x+1\n  -inf,-1: -\n  -1: z\n  -1,3: +\n  3,+inf: +\n\nsign: Q(x)\n  -inf,-1: +\n  -1: ||\n  -1,3: -\n  3: z\n  3,+inf: +\n```"
+				]
+			},
+			"hint": "Cherche d'abord la valeur interdite, et compare le quotient à 0 avant le tableau."
+		},
+		{
+			"statement": "On résout $\\dfrac{x+5}{x-1}\\leqslant 2$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On passe tout d'un côté : $\\dfrac{x+5}{x-1}-2\\leqslant 0$.\n- Même dénominateur : $\\dfrac{x+5-2(x-1)}{x-1}=\\dfrac{-x+7}{x-1}\\leqslant 0$.\n- Tableau de signes de $-x+7$, de $x-1$ (valeur interdite $1$) et du quotient $Q(x)$.\n- Conclusion : $S=\\left]-\\infty\\,;1\\right[\\cup\\left[7\\,;+\\infty\\right[$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Un tableau de signes compare à $0$ : on $\\textcolor{{{color:primary.0}}}{\\text{passe tout d'un côté}}$, on réduit au même dénominateur, puis on dresse le tableau.",
+					"```variation\nvariable: x\ndomain: -inf, 1, 7, +inf\n\nsign: -x+7\n  -inf,1: +\n  1,7: +\n  7: z\n  7,+inf: -\n\nsign: x-1\n  -inf,1: -\n  1: z\n  1,7: +\n  7,+inf: +\n\nsign: Q(x)\n  -inf,1: -\n  1: ||\n  1,7: +\n  7: z\n  7,+inf: -\n```"
+				]
+			},
+			"hint": "Cherche d'abord la valeur interdite, et compare le quotient à 0 avant le tableau."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

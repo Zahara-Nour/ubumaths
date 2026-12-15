@@ -1,0 +1,35 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-330"
+	},
+	"title": "Cours : tableau de signes d'un produit",
+	"description": "Carte de cours : règle des signes d'un produit, une ligne par facteur (valeur qui annule, signe de a à droite), ligne du produit colonne par colonne, facteur toujours positif ; exemple dessiné (x + 1)(2 − x)",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quand un produit est-il positif ? Comment dresser le tableau de signes de $(ax+b)(cx+d)$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un produit est $\\textcolor{{{color:primary.0}}}{\\text{positif}}$ quand ses facteurs ont le même signe, $\\textcolor{{{color:primary.0}}}{\\text{négatif}}$ quand ils ont des signes contraires, **nul** quand un facteur est nul.",
+					"Pour $(ax+b)(cx+d)$ : **une ligne par facteur**. Le facteur $ax+b$ s'annule en $-\\dfrac{b}{a}$ ; il a le signe de $a$ à droite de cette valeur, le signe contraire à gauche.",
+					"Les valeurs qui annulent les facteurs sont rangées dans l'ordre croissant sur la ligne des $x$. La ligne du produit s'obtient par la $\\textcolor{{{color:primary.0}}}{\\text{règle des signes}}$, colonne par colonne, avec un $0$ sous chaque valeur.",
+					"Un facteur toujours positif (un carré, un nombre $>0$) ne change pas le signe.",
+					"Exemple : $A(x)=(x+1)(2-x)$.",
+					"```variation\nvariable: x\ndomain: -inf, -1, 2, +inf\n\nsign: x+1\n  -inf,-1: -\n  -1: z\n  -1,2: +\n  2,+inf: +\n\nsign: 2-x\n  -inf,-1: +\n  -1,2: +\n  2: z\n  2,+inf: -\n\nsign: A(x)\n  -inf,-1: -\n  -1: z\n  -1,2: +\n  2: z\n  2,+inf: -\n```"
+				]
+			},
+			"hint": "Pense à la règle des signes de la multiplication : que faut-il connaître de chaque facteur ?"
+		}
+	],
+	"testSpecs": []
+}

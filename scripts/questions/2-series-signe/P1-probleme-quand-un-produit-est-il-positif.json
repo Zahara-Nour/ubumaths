@@ -1,0 +1,321 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : produit et quotient > tableau de signes",
+		"point": "2-450"
+	},
+	"title": "Problème : quand un produit est-il positif ?",
+	"description": "Bénéfice (x − a)(b − x) sur [0 ; 10], hauteur d'une balle −5t(t − T), aire d'un rectangle x(c − x) sous une valeur, forme factorisée donnée ; S = ? en intervalles ; pièges : signe lu à l'envers, bornes incluses, ligne d'un facteur, contexte oublié",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une entreprise fabrique $x$ centaines d'objets, avec $x\\in\\left[0\\,;10\\right]$. Son bénéfice, en milliers d'euros, est $(x-{{a}})({{b}}-x)$.\n\nL'ensemble des quantités $x$ pour lesquelles l'entreprise gagne de l'argent est $S=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{a}};{{b}}[",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{a}}[\\cup]{{b}};10]",
+							"message": "Sur ces intervalles, le bénéfice est négatif : l'entreprise y perd de l'argent. Elle gagne là où la ligne du produit porte $+$.",
+							"label": "Signe lu à l'envers"
+						},
+						{
+							"answer": "[{{a}};{{b}}]",
+							"message": "Pour ${{a}}$ et ${{b}}$ centaines, le bénéfice est nul : l'entreprise ne gagne rien. Gagner de l'argent, c'est un bénéfice strictement positif : crochets ouverts.",
+							"label": "Bornes incluses"
+						},
+						{
+							"answer": "]{{a}};10]",
+							"message": "Tu as lu la ligne du facteur $x - {{a}}$ seulement : le facteur ${{b}} - x$ devient négatif après ${{b}}$, et le produit aussi.",
+							"label": "Ligne d'un facteur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x-{{a}}$ s'annule en ${{a}}$, ${{b}}-x$ s'annule en ${{b}}$ ; le facteur ${{b}}-x$ a le signe de $-1$ à droite de ${{b}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{a}}, {{b}}, +inf\n\nsign: x-{{a}}\n  -inf,{{a}}: -\n  {{a}}: z\n  {{a}},{{b}}: +\n  {{b}},+inf: +\n\nsign: {{b}}-x\n  -inf,{{a}}: +\n  {{a}},{{b}}: +\n  {{b}}: z\n  {{b}},+inf: -\n\nsign: (x-{{a}})({{b}}-x)\n  -inf,{{a}}: -\n  {{a}}: z\n  {{a}},{{b}}: +\n  {{b}}: z\n  {{b}},+inf: -\n```",
+					"L'entreprise gagne de l'argent quand le bénéfice est $\\textcolor{{{color:primary.0}}}{\\text{strictement positif}}$ : $S=\\textcolor{{{color:primary.0}}}{\\left]{{a}}\\,;{{b}}\\right[}$, contenu dans $\\left[0\\,;10\\right]$."
+				]
+			},
+			"hint": "Gagner de l'argent, c'est un bénéfice strictement positif : dresse le tableau de signes du produit."
+		},
+		{
+			"statement": "Une balle est lancée du sol. Sa hauteur, en mètres, au bout de $t$ secondes est $-5t(t-{{w}})$, pour $t\\geqslant 0$ jusqu'à ce qu'elle retombe.\n\nL'ensemble des instants $t$ où la balle est au-dessus du sol est $S=?$.",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;{{w}}[",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;0[\\cup]{{w}};+\\infty[",
+							"message": "Sur ces intervalles, la hauteur est négative : la balle serait sous le sol. Lis les $+$ de la dernière ligne.",
+							"label": "Signe lu à l'envers"
+						},
+						{
+							"answer": "[0;{{w}}]",
+							"message": "Aux instants $0$ et ${{w}}$, la hauteur est nulle : la balle touche le sol. « Au-dessus du sol » demande une hauteur strictement positive : crochets ouverts.",
+							"label": "Bornes incluses"
+						},
+						{
+							"answer": "]-\\infty;{{w}}[",
+							"message": "Tu as lu la ligne du facteur $t - {{w}}$ seulement : le facteur $-5 t$ change de signe en $0$, et un temps est positif.",
+							"label": "Ligne d'un facteur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-5t$ s'annule en $0$, $t-{{w}}$ s'annule en ${{w}}$.",
+					"```variation\nvariable: t\ndomain: -inf, 0, {{w}}, +inf\n\nsign: -5t\n  -inf,0: +\n  0: z\n  0,{{w}}: -\n  {{w}},+inf: -\n\nsign: t-{{w}}\n  -inf,0: -\n  0,{{w}}: -\n  {{w}}: z\n  {{w}},+inf: +\n\nsign: -5t(t-{{w}})\n  -inf,0: -\n  0: z\n  0,{{w}}: +\n  {{w}}: z\n  {{w}},+inf: -\n```",
+					"La balle est au-dessus du sol quand sa hauteur est $\\textcolor{{{color:primary.0}}}{\\text{strictement positive}}$ : $S=\\textcolor{{{color:primary.0}}}{\\left]0\\,;{{w}}\\right[}$."
+				]
+			},
+			"hint": "Au-dessus du sol, la hauteur est strictement positive : dresse le tableau de signes du produit."
+		},
+		{
+			"statement": "Un rectangle a pour côtés $x$ et ${{c}}-x$, en cm, avec $0<x<{{c}}$. On vérifie que $x({{c}}-x)-{{k}}=(x-{{p}})({{q}}-x)$.\n\nL'ensemble des valeurs de $x$ pour lesquelles l'aire du rectangle est strictement inférieure à ${{k}}$ cm² est $S=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..4"
+				},
+				{
+					"name": "g",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+g"
+				},
+				{
+					"name": "c",
+					"expression": "eval:2*p+g"
+				},
+				{
+					"name": "k",
+					"expression": "eval:p*(p+g)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;{{p}}[\\cup]{{q}};{{c}}[",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "]{{p}};{{q}}[",
+							"message": "Entre ${{p}}$ et ${{q}}$, le produit est positif : l'aire y dépasse ${{k}}$ cm². Lis les $-$ de la ligne du produit.",
+							"label": "Signe lu à l'envers"
+						},
+						{
+							"answer": "]0;{{p}}]\\cup[{{q}};{{c}}[",
+							"message": "Pour $x = {{p}}$ et $x = {{q}}$, l'aire vaut exactement ${{k}}$ cm² : elle n'est pas strictement inférieure. Crochets ouverts en ${{p}}$ et ${{q}}$.",
+							"label": "Bornes incluses"
+						},
+						{
+							"answer": "]-\\infty;{{p}}[\\cup]{{q}};+\\infty[",
+							"message": "$x$ et ${{c}} - x$ sont des longueurs : $x$ est entre $0$ et ${{c}}$. Ne garde que ces valeurs.",
+							"label": "Contexte oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire est $x({{c}}-x)$ ; elle est inférieure à ${{k}}$ quand $x({{c}}-x)-{{k}}<0$, c'est-à-dire $(x-{{p}})({{q}}-x)<0$.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: x-{{p}}\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}},+inf: +\n\nsign: {{q}}-x\n  -inf,{{p}}: +\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n\nsign: (x-{{p}})({{q}}-x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{q}}: +\n  {{q}}: z\n  {{q}},+inf: -\n```",
+					"Le produit est strictement négatif sur $\\left]-\\infty\\,;{{p}}\\right[$ et sur $\\left]{{q}}\\,;+\\infty\\right[$ ; avec $0<x<{{c}}$ : $S=\\textcolor{{{color:primary.0}}}{\\left]0\\,;{{p}}\\right[\\cup\\left]{{q}}\\,;{{c}}\\right[}$."
+				]
+			},
+			"hint": "Ramène la comparaison à « produit < 0 », puis garde seulement les $x$ entre $0$ et la somme des côtés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["]2;6["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe lu à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["[0;2[\\cup]6;10]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur ces intervalles, le bénéfice est négatif : l'entreprise y perd de l'argent. Elle gagne là où la ligne du produit porte $+$."
+			}
+		},
+		{
+			"description": "Erreur : bornes incluses",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["[2;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $2$ et $6$ centaines, le bénéfice est nul : l'entreprise ne gagne rien. Gagner de l'argent, c'est un bénéfice strictement positif : crochets ouverts."
+			}
+		},
+		{
+			"description": "Erreur : ligne d'un facteur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["]2;10]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la ligne du facteur $x - 2$ seulement : le facteur $6 - x$ devient négatif après $6$, et le produit aussi."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["]0;4["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe lu à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["]-\\infty;0[\\cup]4;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur ces intervalles, la hauteur est négative : la balle serait sous le sol. Lis les $+$ de la dernière ligne."
+			}
+		},
+		{
+			"description": "Erreur : bornes incluses",
+			"variationIndex": 1,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["[0;4]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aux instants $0$ et $4$, la hauteur est nulle : la balle touche le sol. « Au-dessus du sol » demande une hauteur strictement positive : crochets ouverts."
+			}
+		},
+		{
+			"description": "Erreur : ligne d'un facteur",
+			"variationIndex": 1,
+			"variables": {
+				"w": "4"
+			},
+			"answers": ["]-\\infty;4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la ligne du facteur $t - 4$ seulement : le facteur $-5 t$ change de signe en $0$, et un temps est positif."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"g": "3",
+				"q": "5",
+				"c": "7",
+				"k": "10"
+			},
+			"answers": ["]0;2[\\cup]5;7["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe lu à l'envers",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"g": "3",
+				"q": "5",
+				"c": "7",
+				"k": "10"
+			},
+			"answers": ["]2;5["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $2$ et $5$, le produit est positif : l'aire y dépasse $10$ cm². Lis les $-$ de la ligne du produit."
+			}
+		},
+		{
+			"description": "Erreur : bornes incluses",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"g": "3",
+				"q": "5",
+				"c": "7",
+				"k": "10"
+			},
+			"answers": ["]0;2]\\cup[5;7["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = 2$ et $x = 5$, l'aire vaut exactement $10$ cm² : elle n'est pas strictement inférieure. Crochets ouverts en $2$ et $5$."
+			}
+		},
+		{
+			"description": "Erreur : contexte oublié",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"g": "3",
+				"q": "5",
+				"c": "7",
+				"k": "10"
+			},
+			"answers": ["]-\\infty;2[\\cup]5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x$ et $7 - x$ sont des longueurs : $x$ est entre $0$ et $7$. Ne garde que ces valeurs."
+			}
+		}
+	]
+}
