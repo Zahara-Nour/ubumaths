@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, découpage et composition proposés._
+_Mis à jour le 2026-12-15, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition proposés sur la page à cocher (validations 1 et 2 réunies) ·
-  **Prochaine action** : sur réponse de David, phase 0 du lot (14 neufs, erreurs prévues de 20 publiés) ·
-  **En attente de David** : « oui » (ou cases décochées) sur la page, et les 6 questions ci-dessous · **Pièges** :
-  aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage et composition validés (« oui », aucune case décochée) ; phase 0 du lot proposée ·
+  **Prochaine action** : sur réponse de David, worktree `../ubumaths-wt-series-tspe-grands-nombres`, générateur des
+  14 neufs et des erreurs prévues des 20 publiés · **En attente de David** : « oui » à la phase 0 · **Pièges** : aucun ·
+  **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -79,3 +79,58 @@ Titres de groupe grepés dans `scripts/series/chapitres/T_SPE-*.json` : aucun d�
 5. Bilan 1 de notion « Probabilités » (nœud commun lu en base). Recommandation : oui.
 6. Marche aléatoire (Algorithmes et approfondissement) dans la partie 2, comme au BO, ses modèles restant rangés sous
    « épreuves indépendantes successives ». Recommandation : oui.
+
+**Réponse de David (2026-12-15)** : « oui » au découpage, à la composition et aux 6 questions (aucune case décochée
+sur la page à cocher).
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-15)
+
+Tous `T_SPE`, un point chacun, rangés sous le nœud de leur point (`node_id` lu en base). Titres grepés en prod : aucun
+déjà pris. Cartes, cases à choix et vrai/faux écrits par l'auteur : pas d'erreur prévue (le piège de chaque option va
+dans la correction). Case à écriture : trois erreurs prévues, vérifiées sur les tirages.
+
+| N   | Titre                                                                     | Série                                  | Ce qu'il demande                                                                                                                                                                              | Forme        | Point    | Erreurs prévues                                                                                                                                 |
+| --- | ------------------------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| N1  | Cours : somme de variables aléatoires et linéarité de l'espérance (carte) | Somme et linéarité · Cours             | Carte : X + Y, E(X + Y) = E(X) + E(Y), E(aX) = aE(X), sans hypothèse d'indépendance ; exemple de deux dés                                                                                     | carte        | TSPE-519 | —                                                                                                                                               |
+| N2  | Méthode : quelle propriété pour l'espérance ou la variance d'une somme ?  | Somme et linéarité · Méthodes          | Choix (4 var.) : E d'une somme → linéarité ; V d'une somme de variables non indépendantes → on ne peut pas conclure ; nombre de succès → somme de variables de Bernoulli ; V(aX + b) → a²V(X) | choix simple | TSPE-525 | —                                                                                                                                               |
+| N3  | Cours : variance d'une somme de variables indépendantes (carte)           | Variance d'une somme · Cours           | Carte : X, Y indépendantes → V(X + Y) = V(X) + V(Y) ; V(aX) = a²V(X) ; σ(aX) = \|a\|σ(X) ; σ ne s'additionne pas                                                                              | carte        | TSPE-520 | —                                                                                                                                               |
+| N4  | Problème : espérance et écart type d'un total de variables indépendantes  | Variance d'une somme · Problèmes       | 3 var., deux cases (E puis σ ou V) : gain total de n parties d'un jeu (loi donnée) ; score dé + pièce ; temps total de deux trajets indépendants                                              | saisie       | TSPE-527 | E : n oublié, valeurs ajoutées sans les probabilités, n × une seule valeur ; σ : nσ(G) (σ additionnés), nV(G) (racine oubliée), σ(G) (n oublié) |
+| N5  | Cours : espérance et variance de la loi binomiale (carte)                 | E et V de la loi binomiale · Cours     | Carte : X = X₁ + … + Xₙ, Xᵢ de Bernoulli indépendantes ; E(Xᵢ) = p, V(Xᵢ) = p(1 − p) ; E(X) = np, V(X) = np(1 − p), σ(X) = √(np(1 − p))                                                       | carte        | TSPE-621 | —                                                                                                                                               |
+| N6  | Problème : loi binomiale et transformation affine                         | E et V de la loi binomiale · Problèmes | 3 var., deux cases (E puis σ) : QCM noté +1 / −0,5 (N = 1,5X − 0,5n) ; coût d'un lot de pièces défectueuses ; surréservation (passagers présents)                                             | saisie       | TSPE-522 | E : np (transformation oubliée), a·np (b oublié), np + b ; σ : σ(X) (a oublié), a²np(1 − p) (variance), \|a\|np(1 − p) (racine oubliée)         |
+| N7  | Cours : échantillon de taille n, somme et moyenne (carte)                 | Échantillons · Cours                   | Carte : X₁, …, Xₙ indépendantes de même loi (μ, V) ; Sₙ et Mₙ ; E(Sₙ) = nμ, V(Sₙ) = nV ; E(Mₙ) = μ, V(Mₙ) = V/n, σ(Mₙ) = σ/√n                                                                 | carte        | TSPE-622 | —                                                                                                                                               |
+| N8  | Cours : vrai ou faux sur la somme et la moyenne d'un échantillon          | Échantillons · Cours                   | Vrai/faux (4 var.) : V(Mₙ) = V/n² (faux) ; σ(Mₙ) = σ/√n (vrai) ; E(Mₙ) dépend de n (faux) ; les Xᵢ sont indépendantes et de même loi (vrai)                                                   | vrai/faux    | TSPE-523 | —                                                                                                                                               |
+| N9  | Cours : l'inégalité de Bienaymé-Tchebychev (carte)                        | Bienaymé-Tchebychev · Cours            | Carte : énoncé ; δ = kσ → P(\|X − μ\| ⩾ kσ) ⩽ 1/k² ; majorant universel, loin d'être optimal (2σ : ⩽ 1/4, souvent ≈ 0,05)                                                                     | carte        | TSPE-530 | —                                                                                                                                               |
+| N10 | Cours : vrai ou faux sur l'inégalité de Bienaymé-Tchebychev               | Bienaymé-Tchebychev · Cours            | Vrai/faux (4 var.) : elle donne la valeur de la probabilité (faux) ; elle vaut pour tout δ > 0 (vrai) ; P(\|X − μ\| < δ) ⩾ 1 − V/δ² (vrai) ; un majorant ⩾ 1 n'apprend rien (vrai)            | vrai/faux    | TSPE-530 | —                                                                                                                                               |
+| N11 | Cours : l'inégalité de concentration (carte)                              | Inégalité de concentration · Cours     | Carte : P(\|Mₙ − μ\| ⩾ δ) ⩽ V/(nδ²) ; Bienaymé-Tchebychev appliquée à Mₙ ; taille d'échantillon : n ⩾ V/(αδ²)                                                                                 | carte        | TSPE-531 | —                                                                                                                                               |
+| N12 | Méthode : Bienaymé-Tchebychev ou concentration, quelle démarche ?         | Inégalité de concentration · Méthodes  | Choix (4 var.) : X donnée → BT ; moyenne d'un échantillon → concentration ; trouver n → résoudre V/(nδ²) ⩽ α ; minorer P(\|M − μ\| < δ) → passer au contraire                                 | choix simple | TSPE-533 | —                                                                                                                                               |
+| N13 | Problème : taille d'échantillon en contexte                               | Inégalité de concentration · Problèmes | 3 var. : contrôle de fabrication (p connu, δ, risque α) → plus petit n ; temps d'attente (σ connu) → plus petit n ; n donné → précision δ garantie                                            | saisie       | TSPE-533 | n : V/(αδ²) arrondi par défaut, V/(αδ) (δ non au carré), V/(α²δ) ; δ : V/(nα) (racine oubliée), √(V/n) (α oublié), √(Vα/n)                      |
+| N14 | Cours : la loi des grands nombres (carte)                                 | Loi des grands nombres · Cours         | Carte : pour tout δ > 0, P(\|Mₙ − μ\| ⩾ δ) → 0 ; la fréquence d'un événement se rapproche de sa probabilité ; ce n'est pas « Mₙ = μ pour n grand »                                            | carte        | TSPE-532 | —                                                                                                                                               |
+
+**Erreurs prévues de 20 modèles publiés** repris dans les séries (`export-question-templates.ts`, puis
+`update-published-questions.ts --publier` lancé par David) : trois par case à écriture, vérifiées sur les tirages (aucune
+qui coïncide avec la bonne réponse) ; un avertissement gardé seulement avec sa raison écrite ici. Variations depuis 0.
+
+| Modèle   | Titre                                                         | Série                                   | Variations à compléter |
+| -------- | ------------------------------------------------------------- | --------------------------------------- | ---------------------- |
+| c413489d | Loi de la somme de deux variables                             | Somme et linéarité · Applications       | v0, v1                 |
+| 7974722d | Espérance de aX + bY : linéarité                              | Somme et linéarité · Applications       | v0                     |
+| e8e14e8f | Écrire une variable comme somme                               | Somme et linéarité · Applications       | v1 à v3                |
+| 71cb8ab7 | Somme de variables aléatoires indépendantes : variance        | Variance d'une somme · Applications     | v0 à v3                |
+| 32bf80ae | Variance de aX + b : V(aX) = a²V(X)                           | Variance d'une somme · Applications     | v0 à v3                |
+| 040b57c3 | Démontrer l'espérance de la loi binomiale                     | E et V de la binomiale · Démonstrations | v0, v2                 |
+| 3e797f0a | Démontrer la variance de la loi binomiale                     | E et V de la binomiale · Démonstrations | v0, v2                 |
+| de8fa591 | Échantillon de taille n : espérance de Sₙ                     | Échantillons · Applications             | v0                     |
+| aced2e6c | Échantillon de taille n : variance et écart type de Sₙ et Mₙ  | Échantillons · Applications             | v0 à v2                |
+| 81353e4d | E(XY) = E(X)E(Y) et variance d'une somme                      | Partie 1 · Pour aller plus loin         | v1 à v3                |
+| 0943e867 | Inégalité de Bienaymé-Tchebychev                              | Bienaymé-Tchebychev · Applications      | v0 à v3                |
+| 95f73515 | Inégalité de concentration : majorant                         | Concentration · Applications            | v0                     |
+| 91db0034 | Inégalité de concentration : taille d'échantillon             | Concentration · Applications            | v0, v1                 |
+| daa7f4e5 | Probabilité de l'écart à pn en Python                         | Écart à np · Algorithmes                | v0                     |
+| d01b1293 | Comparer avec Bienaymé-Tchebychev en Python                   | Comparer avec BT · Algorithmes          | v0                     |
+| a24cffa6 | Écart type des moyennes d'échantillons en Python              | Loi des grands nombres · Algorithmes    | v1                     |
+| 957c2012 | Simuler une marche aléatoire en Python                        | Marche aléatoire · Algorithmes          | v2                     |
+| 7f9366af | Marche aléatoire et loi binomiale                             | Partie 2 · Pour aller plus loin         | v0 à v2                |
+| 38c8774e | Estimer une proportion par l'inégalité de Bienaymé-Tchebychev | Partie 2 · Pour aller plus loin         | v1 à v3                |
+| f55ce309 | Concentration : sondage, sex ratio, demi-vie                  | Partie 2 · Pour aller plus loin         | v0 à v2                |
+
+Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`, ou chaque reste est expliqué ici.
