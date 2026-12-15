@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, découpage et composition proposés._
+_Mis à jour le 2026-12-15, composition validée._
 
-- **État** : découpage et composition proposés à David (une page, validations 1 et 2 réunies) · **Prochaine action** :
-  phase 0 du lot (17 neufs + erreurs prévues de 12 publiés) dès la réponse · **En attente de David** : les 5 questions
-  ci-dessous · **Pièges** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part pour l'instant) ·
-  **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage et composition validés par David (« je valide », les 5 questions à oui) · **Prochaine action** :
+  écrire la phase 0 du lot (17 neufs + erreurs prévues de 12 publiés, `ERREURS_A_ECRIRE` du fichier de composition),
+  greper les titres neufs en prod, lire `node_id` des points, puis attendre la validation 3 · **En attente de David** :
+  rien · **Pièges** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part pour l'instant) ;
+  `niveauxAcceptes: ["CM2"]` (3ffa86cd) · **Worktree / branche** : aucun (journal sur `main`) ; le worktree s'ouvre au
+  premier fichier du lot.
 
 ---
 
@@ -65,3 +67,9 @@ BO ; P5 tables accolées). Tous les groupes ont un nom de groupe. Titres libres 
    `niveauxAcceptes: ["CM2"]` ? Recommandation : oui.
 4. Préparation « Nombres inconnus et motifs au CM1 et au CM2 », `niveauxPreparation: ["CM1", "CM2"]` ? Recommandation : oui.
 5. Erreurs prévues des 12 modèles publiés retenus (dont 5 de la Préparation) dans ce chantier ? Recommandation : oui.
+
+### Réponse de David (2026-12-15)
+
+« je valide » : composition validée ; **2. oui** (deux parties, un bilan chacune) ; **3. oui**
+(`niveauxAcceptes: ["CM2"]`, 3ffa86cd) ; **4. oui** (Préparation « Nombres inconnus et motifs au CM1 et au CM2 »,
+`niveauxPreparation: ["CM1", "CM2"]`) ; **5. oui** (erreurs prévues des 12 modèles publiés dans ce chantier).
