@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : découpage et composition proposés sur une seule page (validations 1 et 2) · **Prochaine action** : la
-  réponse de David, puis la phase 0 du lot · **En attente de David** : la composition et les trois questions ci-dessous ·
+- **État** : composition validée (2026-12-15) ; phase 0 du lot proposée (validation 3) · **Prochaine action** : la
+  réponse de David, puis le worktree du lot · **En attente de David** : la phase 0 ci-dessous ·
   **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun (journal sur
   `main`).
 
@@ -94,7 +94,88 @@ niveau dans les séries (pas de `niveauxAcceptes`).
 3. « Pour aller plus loin » de la partie 4 (4014a007, relier les courbes de la racine carrée et du carré) en
    Applications, hors bilan ? Recommandation : oui.
 
+**Réponse de David (2026-12-15)** : « je valide » : composition et trois recommandations (cinq parties ; Préparation
+« Carrés, racines carrées et inverses (4e, 3e) » avec `niveauxPreparation: ["4", "3"]` ; « Pour aller plus loin » en
+Applications, hors bilan).
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-15)
+
+Tous `grades: ['2']`, un point chacun, **sur le nœud du modèle ou sur sa notion** (`node_id` des points lu en prod).
+Titres sur la règle des Cours de 2de ; aucun déjà en prod (vérifié le 2026-12-15 : voisins « La fonction carré »,
+« La fonction inverse »… sans « Cours : »). Cartes, vrai/faux et choix simples : pas d'erreur prévue (cases écrites par
+l'auteur, outil n° 124), le piège de chaque option dans la correction. A2, A3, P1 : trois erreurs prévues par case
+d'écriture, parcourues sur les tirages. Contenu : celui de la composition validée.
+
+| N   | Série                            | Titre proposé                                       | Forme                | Point | Nœud                           |
+| --- | -------------------------------- | --------------------------------------------------- | -------------------- | ----- | ------------------------------ |
+| C1  | Carré : courbe… · Cours          | Cours : la fonction carré                           | carte                | 2-334 | carré › définition et courbe   |
+| C2  | Carré : courbe… · Cours          | Cours : la fonction carré, vrai ou faux             | vrai/faux, 5 var.    | 2-355 | carré › variations             |
+| M1  | x² = k · Méthodes                | Méthode : x² = k ou x² < k, que faire ?             | choix simple, 5 var. | 2-463 | carré › x² = k, x² < k         |
+| C3  | Inverse : courbe… · Cours        | Cours : la fonction inverse                         | carte                | 2-335 | inverse › définition et courbe |
+| C4  | Inverse : courbe… · Cours        | Cours : la fonction inverse, vrai ou faux           | vrai/faux, 5 var.    | 2-335 | inverse › définition et courbe |
+| M2  | 1/x = k · Méthodes               | Méthode : 1/x = k ou 1/x < k, que faire ?           | choix simple, 5 var. | 2-466 | inverse › 1/x = k, 1/x < k     |
+| A2  | 1/x = k · Applications           | Résoudre 1/x = k par le calcul                      | saisie, 3 var.       | 2-464 | inverse › 1/x = k, 1/x < k     |
+| C5  | Valeur absolue : courbe… · Cours | Cours : la fonction valeur absolue                  | carte                | 2-333 | valeur absolue › courbe        |
+| A3  | \|x\| = k · Applications         | Résoudre \|x\| = k par le calcul                    | saisie, 3 var.       | 2-458 | valeur absolue › équations…    |
+| C6  | Racine carrée · Cours            | Cours : la fonction racine carrée                   | carte                | 2-467 | racine › √x = k, √x < k        |
+| C7  | Racine carrée · Cours            | Cours : la fonction racine carrée, vrai ou faux     | vrai/faux, 5 var.    | 2-469 | racine › √x = k, √x < k        |
+| C8  | Cube · Cours                     | Cours : la fonction cube                            | carte                | 2-470 | cube › x³ = k, x³ < k          |
+| C9  | Cube · Cours                     | Cours : la fonction cube, vrai ou faux              | vrai/faux, 5 var.    | 2-472 | cube › x³ = k, x³ < k          |
+| C10 | Signe et comparaison · Cours     | Cours : le répertoire des courbes de référence      | carte                | 2-356 | Généralités › variations       |
+| C11 | Signe et comparaison · Cours     | Cours : comparer des images, vrai ou faux           | vrai/faux, 5 var.    | 2-356 | Généralités › variations       |
+| M3  | Signe et comparaison · Méthodes  | Méthode : comparer f(a) et f(b), que regarder ?     | choix simple, 5 var. | 2-356 | Généralités › variations       |
+| P1  | Se ramener à… · Problèmes        | Problème : modéliser avec une fonction de référence | saisie, 4 var.       | 2-495 | Généralités › f(x) = k         |
+
+Points hors du chapitre : P1 sur 2-495 (« modéliser par des fonctions », ch. 2), seul point de modélisation, sur la
+notion « Généralités sur les fonctions » de son nœud. C6 et C8 sur un point d'équation : le BO ne donne ni définition
+ni courbe de la racine carrée et du cube. C5 rangé sous « valeur absolue › courbe » (nœud vide), point 2-333 sur la
+notion. Hors lot : `5eec6d7d` sans point, à relier à 2-329 ? (à dire, pas fait d'office).
+
+**Erreurs prévues de 31 modèles publiés** (`export-question-templates.ts`, puis `update-published-questions.ts
+--publier` lancé par David) : confirmés par `question:specs` le 2026-12-15 (variations depuis 0 ; `70828a15` et
+`0cecc7f2` déjà complets). Trois par case d'écriture, parcourues sur les tirages ; un avertissement gardé seulement avec
+sa raison écrite ici. Lots confiés par partie à des agents `pedagogy-expert`. Pistes :
+
+| Modèle   | Variations      | Pistes d'erreurs                                                                                 |
+| -------- | --------------- | ------------------------------------------------------------------------------------------------ |
+| 602bd8d7 | v1, v2          | −a² ; 2a ; décimal : 0,3² = 0,9, signe gardé                                                     |
+| a1cd5403 | v0 à v2         | intervalles échangés ; ℝ ; bornes ouvertes ; minimum et abscisse échangés                        |
+| 71c7933f | v2 (case 2)     | −a ; 0 ; a²                                                                                      |
+| a3f25691 | v0              | b − a ; a − b ; b² + a² (démonstration, hors bilan)                                              |
+| d28706b9 | v0              | x + 1 ; 1 − x ; x                                                                                |
+| 9c4f6b4f | v0, v1          | {r} seul ; {k} ; {−k ; k} ; ∅ ↔ {0}                                                              |
+| 08c059b8 | v0, v1          | ]−∞ ; r[ ; entre ↔ en dehors ; crochets ; ∅ ↔ ℝ                                                  |
+| 37f39db3 | v0, v1          | solution positive seule ; p²/q² non racinés ; décimal : 0,12 pour √1,44                          |
+| 8bc8159f | v0 à v3         | ]−∞ ; n[ ; entre ↔ en dehors ; crochets ; ∅ ↔ ℝ ; ℝ \ {0} ↔ {0}                                  |
+| 1048e462 | v1, v2          | ℝ ; ]0 ; +∞[ ; −q/p (opposé) ; p/q (même nombre)                                                 |
+| b0a94f05 | v0              | b − a ; 1/(a − b) ; a + b (démonstration, hors bilan)                                            |
+| 60207cfd | v0              | {k} ; {−1/k} ; {−r ; r}                                                                          |
+| 2d4c0b35 | v0, v1          | branche négative oubliée ; 0 gardé ; sens inversé                                                |
+| 214f91c0 | v0, v1          | même chose, algébriquement ; k au lieu de 1/k                                                    |
+| b44e582b | v2              | −a ; 0 ; a²                                                                                      |
+| 23908ef7 | v1              | ℝ ; ]0 ; +∞[ ; ℝ⁺                                                                                |
+| 752c6c5e | v0 à v2         | comme a1cd5403                                                                                   |
+| b807cc6c | v0, v1          | {k} seul ; {−k ; k} pour k < 0 ; ∅ ↔ {0}                                                         |
+| cbf00ce7 | v0, v1          | ]−∞ ; k[ ; entre ↔ en dehors ; crochets ; ∅ ↔ ℝ                                                  |
+| 80a87e34 | v0 à v2         | comme cbf00ce7 ; {0} ↔ ℝ \ {0}                                                                   |
+| 1ac09759 | v0, v1          | {√k} ; {k} ; {−k² ; k²} ; {0} ↔ ∅                                                                |
+| a371b402 | v0, v1          | ]−∞ ; k²[ (sans x ⩾ 0) ; [0 ; k[ ; ∅ ↔ [0 ; +∞[                                                  |
+| 05e8453d | v0 à v3         | {√k} ; {2k} ; {k} ; {k²} pour k < 0                                                              |
+| cd8f96ba | v0 à v3         | ]−∞ ; k²[ ; [0 ; k[ ; sens inversé ; ∅ ↔ [0 ; +∞[                                                |
+| 98892db9 | v0              | {k} ; {k/3} ; {−r ; r}                                                                           |
+| 52e58bd6 | v0              | ]−∞ ; k[ ; sens inversé ; ]−r ; r[                                                               |
+| e7b37987 | v0 à v2         | {k/3} ; {−r ; r} ; √k ; décimal : 0,02 pour 0,008                                                |
+| 811f6004 | v0, v1          | ]−∞ ; k[ ; sens inversé ; ]−r ; r[                                                               |
+| 4014a007 | v0 (deux cases) | coordonnées non échangées ; (−a ; a²) ; (a ; −a²)                                                |
+| 2a249385 | v0 à v3         | k − c non divisé ; solution positive seule ; a/(k + c) ; (k − c)/a non élevé au carré ou au cube |
+| d86c9577 | v0 à v2         | comme 2a249385, et sens inversé                                                                  |
+
+Pas de migration de déplacement : aucun modèle du chapitre rangé sous un autre chapitre. La migration de rangement de
+la PR du lot range les 17 neufs (question d'accès : aucune, seul le rangement de modèles change).
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé, 34 points relevés, ~60 modèles lus ; découpage et composition publiés sur une seule
   page.
+- 2026-12-15 : composition et trois recommandations validées par David (« je valide ») ; 31 publiés à compléter
+  confirmés par `question:specs` ; phase 0 du lot proposée (17 neufs, 31 publiés).
