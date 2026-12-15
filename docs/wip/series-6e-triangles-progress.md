@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot écrit._
+_Mis à jour le 2026-12-15, brouillons créés, migration de rangement écrite._
 
-- **État** : phases 0 validées ; lot écrit (23 neufs, erreurs prévues de 3 publiés), specs vertes, essai local ·
-  **Prochaine action** : PR du lot (`feat/series-6e-triangles`), merge ; puis brouillons en prod et erreurs des
-  publiés (David), migration de rangement · **En attente de David** : rien avant le merge · **Pièges en cours** : 0
-  chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-triangles`, `feat/series-6e-triangles`.
+- **État** : 23 brouillons en prod (ids commités) ; migration `20261215140436_…_6_series_triangles_rangement_tags`
+  écrite, test vert, audit sans finding bloquant · **Prochaine action** : verdict de l'audit, PR de rangement, merge,
+  puis `db:migrate` (David) et relecture `/dev/modeles` · **En attente de David** :
+  `update-published-questions --lot triangles-erreurs-6 --publier` (depuis le dépôt principal, lot sur `main`) ;
+  question d'accès de la migration (personne ne gagne d'accès) · **Pièges en cours** : 0 chapitre de classe lié ·
+  **Worktree / branche** : `../ubumaths-wt-series-6e-triangles-rangement`, `feat/series-6e-triangles-rangement`.
 
 ---
 
@@ -230,8 +232,22 @@ Générateurs `questions/series-6e-triangles.py` (23 neufs, préfixes `A-` à `G
   passe de 90 − b à 180 − 2b pour b = 45. 5 tirages n'ont plus qu'une valeur d'erreur (b = 60 ou c = 45 : triangle
   équilatéral ou rectangle isocèle, où les erreurs se confondent).
 
+- PR du lot #4138 mergée (2026-12-15) ; conflit avec `main` dans `update-published-questions.ts` (lot
+  `series-2de-droites`), résolu en gardant les deux lots, simulés tous deux.
+
+## Brouillons et rangement (2026-12-15)
+
+- `create-questions --publier` (David) : 23 brouillons créés en prod, ids commités sur la branche de rangement.
+- Migration `20261215140436_questions_6_series_triangles_rangement_tags.sql` : 23 modèles sur « Géométrie › Figures
+  planes › triangles », points 6-173 (construire, trois longueurs), 6-174 (triangles particuliers), 6-175 (somme),
+  6-176 (calculer un angle), 6-177, 6-178, 6-207 (cercle circonscrit) ; test `migrations-rangement-tags` vert.
+- `security-auditor` : aucun finding bloquant (même gabarit que la migration de l'algèbre, 23 ids seuls touchés,
+  gardes vérifiées sur la prod, aucun accès gagné).
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé, 7 points, 7 modèles de 6e et 8 de CM exportés et lus ; composition et page publiées.
 - 2026-12-15 : composition validée par David (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-15 : phases 0 validées ; lot écrit (23 neufs, erreurs de 3 publiés), specs vertes, essai local, aperçus vus.
+- 2026-12-15 : PR du lot #4138 mergée ; worktree de rangement ouvert.
+- 2026-12-15 : 23 brouillons créés en prod (David) ; migration de rangement écrite, test vert.
