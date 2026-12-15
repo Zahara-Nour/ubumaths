@@ -1,0 +1,152 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": "3-061"
+	},
+	"title": "Méthode : Pythagore ou trigonométrie ?",
+	"description": "Choisir l'outil : Pythagore (deux côtés), trigonométrie (un angle connu ou cherché) ; piège Thalès",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$. On connaît $AB=6$ cm et $BC=10$ cm, et on cherche $AC$. Pour la calculer, on utilise :\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\n```\n\n```choix\n- le théorème de Pythagore\n- la trigonométrie (cosinus, sinus ou tangente)\n- le théorème de Thalès\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît deux côtés et on cherche le troisième, sans angle aigu : c'est $\\textcolor{{{color:primary.0}}}{\\text{le théorème de Pythagore}}$.",
+					"La trigonométrie demande un angle aigu ; Thalès demande deux droites parallèles."
+				]
+			},
+			"hint": "Regarde ce que l'on connaît : un angle aigu intervient-il, dans les données ou dans ce que l'on cherche ?"
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$. On connaît $BC=8$ cm et $\\widehat{ABC}=35^\\circ$, et on cherche $AB$. Pour la calculer, on utilise :\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A, l'angle en B marqué.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```\n\n```choix\n- la trigonométrie (cosinus, sinus ou tangente)\n- le théorème de Pythagore\n- le théorème de Thalès\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît un angle aigu et un côté : c'est la $\\textcolor{{{color:primary.0}}}{\\text{trigonométrie}}$ ($\\cos\\widehat{ABC}=\\dfrac{AB}{BC}$).",
+					"Pythagore demande deux côtés connus ; Thalès demande deux droites parallèles."
+				]
+			},
+			"hint": "Regarde ce que l'on connaît : un angle aigu intervient-il, dans les données ou dans ce que l'on cherche ?"
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$. On connaît $AB=4$ cm et $AC=3$ cm, et on cherche la mesure de l'angle $\\widehat{ABC}$. Pour la calculer, on utilise :\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A, l'angle en B marqué.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```\n\n```choix\n- la trigonométrie (cosinus, sinus ou tangente)\n- le théorème de Pythagore\n- le théorème de Thalès\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche un angle : c'est la $\\textcolor{{{color:primary.0}}}{\\text{trigonométrie}}$ ($\\tan\\widehat{ABC}=\\dfrac{AC}{AB}$, puis la touche $\\tan^{-1}$).",
+					"Pythagore ne donne que des longueurs ; Thalès demande deux droites parallèles."
+				]
+			},
+			"hint": "Regarde ce que l'on connaît : un angle aigu intervient-il, dans les données ou dans ce que l'on cherche ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "deux côtés : Pythagore",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trigonométrie",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Thalès",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "angle et côté : trigonométrie",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Pythagore",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Thalès",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "angle cherché : trigonométrie",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Pythagore",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Thalès",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

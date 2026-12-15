@@ -44,7 +44,8 @@
  *          vecteurs-erreurs-3, perimetres-aires-erreurs-6, series-2de-statistiques,
  *          densite-erreurs-tcomp, integrales-erreurs-tspe, series-2de-reference,
  *          fonctions-affines-erreurs-3, algebre-erreurs-6, grands-nombres-erreurs-tspe,
- *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire
+ *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
+ *          trigonometrie-erreurs-3
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1085,6 +1086,13 @@ const SERIES_2DE_DROITES: readonly string[] = [
 
 /** Chantier `series-6e-triangles` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Calculer un angle sans le mesurer : les triangles » (6e) ; rien d'autre ne change */
+/** Erreurs prévues de 22d947f4 v3 et v4, repris dans la Préparation de « Trigonométrie » (3e,
+ *  chantier series-3e-trigonometrie, phase 0 validée par David le 2026-12-15 ;
+ *  docs/wip/questions/series-3e-trigonometrie-publies.py) */
+const TRIGONOMETRIE_ERREURS_3: readonly string[] = [
+	'22d947f4-1093-44d1-8d58-96a976520fb7' // 4 « Calculer une longueur avec Pythagore »
+];
+
 const TRIANGLES_ERREURS_6: readonly string[] = [
 	'7a3e2bc9-bdcc-41b0-b54d-86061d0cba1d', // 6 « Calculer un angle d'un triangle »
 	'e4b77481-eacd-43f6-bf5a-6d7e37057a79', // 6 « Les angles des triangles particuliers »
@@ -1350,6 +1358,10 @@ const LOTS: Record<string, Lot> = {
 	'series-1gen-lineaire': {
 		dossier: 'scripts/questions/1gen-series-lineaire-publies',
 		cibles: SERIES_1GEN_LINEAIRE
+	},
+	'trigonometrie-erreurs-3': {
+		dossier: 'scripts/questions/3-series-trigonometrie-publies',
+		cibles: TRIGONOMETRIE_ERREURS_3
 	}
 };
 
