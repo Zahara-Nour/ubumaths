@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, découpage et composition proposés._
+_Mis à jour le 2026-12-15, phase 0 du lot proposée._
 
-- **État** : découpage et composition publiés sur une seule page (validations 1 et 2), en attente · **Prochaine
-  action** : à la réponse de David, phase 0 du lot (13 neufs, 8 publiés à compléter) · **En attente de David** : « oui »
-  ou corrections sur la page, et les 3 questions ci-dessous · **Pièges** : bilan 1 sans nœud commun (question 1) ·
+- **État** : composition validée ; phase 0 du lot proposée (13 neufs, 8 publiés à compléter) · **Prochaine action** :
+  à la validation, worktree, générateurs, specs, essai local · **En attente de David** : « oui » à la phase 0 ·
+  **Pièges** : bilan 1 rangé sous « tableau de signes » (aucun nœud commun, validé) ·
   **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
 
 ---
@@ -70,7 +70,64 @@ contexte), P2 (quotient en contexte). Préparation : « Règle des signes (4e) �
    Recommandation : oui.
 3. Groupe « Signe de mx + p » qui reprend du ch. 8 la carte a29a6928 et eacf071e v1, v4 ? Recommandation : oui.
 
+**Réponse de David (2026-12-15)** : « oui » à la composition et aux trois recommandations : bilan 1 rangé sous
+« tableau de signes » ; Préparation « Règle des signes (4e) », `niveauxPreparation: ["4"]` ; groupe « Signe de mx + p »
+avec la carte a29a6928 et eacf071e v1, v4. Pas de `niveauxAcceptes` : 0f673c27 a le niveau `2`.
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-15)
+
+Tous `grades: ['2']`, un point chacun, **sur le nœud du modèle** (`node_id` des points lu en prod : 2-268, 426, 330,
+446, 450, 451 sur « tableau de signes » ; 2-269 sur « équation quotient »). Titres vérifiés absents de la prod le
+2026-12-15 (voisin : « Résoudre une équation quotient », publié). Consignes et énoncés selon
+[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou plutôt que question, consigne courte de la
+liste fermée en `exerciseInstruction` ; ensembles de solutions en une case `S = ?` (`answerKind: 'intervalles'`).
+Cartes, vrai/faux, choix simples et étapes à ranger : pas d'erreur prévue (cases écrites par l'auteur, outil n° 124),
+le piège de chaque option dans la correction. P1 et P2 : trois erreurs prévues par case d'écriture, parcourues sur
+tous les tirages (aucune ne vaut la réponse, deux erreurs d'une case jamais égales). Contenu : celui de la
+composition validée.
+
+| N   | Série                                        | Titre proposé                                                     | Forme                | Point | Nœud              |
+| --- | -------------------------------------------- | ----------------------------------------------------------------- | -------------------- | ----- | ----------------- |
+| C1  | Signe d'un produit · Cours                   | Cours : tableau de signes d'un produit                            | carte                | 2-330 | tableau de signes |
+| C2  | Signe d'un produit · Cours                   | Cours : signe d'un produit, vrai ou faux                          | vrai/faux, 5 var.    | 2-268 | tableau de signes |
+| M1  | Signe d'un produit · Méthodes                | Méthode : étudier le signe d'une expression, par quoi commencer ? | choix simple, 5 var. | 2-268 | tableau de signes |
+| M2  | Signe d'un produit · Méthodes                | Méthode : tableau de signes d'un produit, les étapes              | ranger, 2 var.       | 2-330 | tableau de signes |
+| C3  | Signe d'un quotient · Cours                  | Cours : tableau de signes d'un quotient                           | carte                | 2-446 | tableau de signes |
+| C4  | Signe d'un quotient · Cours                  | Cours : signe d'un quotient, vrai ou faux                         | vrai/faux, 5 var.    | 2-426 | tableau de signes |
+| M3  | Signe d'un quotient · Méthodes               | Méthode : tableau de signes d'un quotient, 0 ou double barre ?    | choix simple, 5 var. | 2-446 | tableau de signes |
+| M4  | Équations et inéquations produit · Méthodes  | Méthode : lire les solutions dans un tableau de signes            | choix simple, 5 var. | 2-450 | tableau de signes |
+| P1  | Équations et inéquations produit · Problèmes | Problème : quand un produit est-il positif ?                      | saisie, 3 var.       | 2-450 | tableau de signes |
+| M5  | Inéquations quotient · Méthodes              | Méthode : inéquation quotient, les étapes                         | ranger, 2 var.       | 2-451 | tableau de signes |
+| P2  | Inéquations quotient · Problèmes             | Problème : un quotient en situation                               | saisie, 3 var.       | 2-451 | tableau de signes |
+| C5  | Équation quotient · Cours                    | Cours : équation quotient, vrai ou faux                           | vrai/faux, 5 var.    | 2-269 | équation quotient |
+| M6  | Équation quotient · Méthodes                 | Méthode : équation quotient, quelle démarche ?                    | choix simple, 5 var. | 2-269 | équation quotient |
+
+Erreurs prévues de P1 et P2 (case `S = ?` et cases de valeurs) : intervalle complémentaire (signe lu à l'envers) ;
+bornes incluses au lieu d'exclues (ou l'inverse) ; un seul des deux intervalles ; valeur interdite incluse (P2).
+
+**Erreurs prévues de 8 modèles publiés** (`export-question-templates.ts`, puis `update-published-questions.ts
+--publier` lancé par David), confirmées par `question:specs` le 2026-12-15 (variations depuis 0). Trois par case
+d'écriture, parcourues sur les tirages ; un avertissement gardé seulement avec sa raison écrite ici. Pistes :
+
+| Modèle   | Variations      | Pistes d'erreurs                                                                                                              |
+| -------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 0f673c27 | v0, v1          | valeur qui annule : b/a (signe) ; −a/b ; a/b                                                                                  |
+| f0163416 | v0, v1, v3 à v6 | valeurs qui annulent les facteurs : signe opposé ; −a/b ; b/a (v6, lues sur les droites : l'ordonnée à l'origine)             |
+| 9c7ab1c7 | v0, v1          | idem, numérateur et dénominateur                                                                                              |
+| d80a7d42 | v0 à v2         | une seule des deux valeurs ; valeurs de signe opposé ; ℝ ou ∅ (ligne lue)                                                     |
+| 71174c9c | v0 à v6         | intervalle complémentaire ; crochets inversés (stricte ↔ large) ; un seul intervalle ; v6 : point isolé oublié                |
+| 284bc012 | v0, v1          | { valeur interdite } ; les deux valeurs ; ∅                                                                                   |
+| 118c4696 | v0 à v9         | complémentaire ; valeur interdite fermée avec ⩾ / ⩽ ; un seul intervalle ; v9 : valeur interdite gardée                       |
+| 9ed8c72e | v0 à v5         | valeur interdite de signe opposé ; solution qui égale la valeur interdite gardée ; a·b au lieu de a/b ; produit en croix faux |
+
+Lot neuf dans `scripts/questions/2-series-signe/`, erreurs des publiés dans `scripts/questions/2-series-signe-publies/`
+(générateurs Python sous `docs/wip/questions/`), dans le worktree `ubumaths-wt-series-seconde-signe`. Puis :
+simulation, essai en base locale, brouillons créés en prod par David, migration de rangement, relecture dans
+`/dev/modeles`, publication par David.
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé, 10 points relevés, 27 modèles lus ; découpage et composition publiés sur une seule
   page.
+- 2026-12-15 : composition validée par David (« oui » aux trois recommandations) ; phase 0 du lot proposée (13 neufs,
+  8 publiés à compléter).
