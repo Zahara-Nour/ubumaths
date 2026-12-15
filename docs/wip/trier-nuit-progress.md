@@ -97,7 +97,9 @@ joueurs sans Palotin (`jeux.ts`, « tous les joueurs sauf trois » ; NOELIE à 0
 l'élève hors classe, alors que depuis le 2026-12-08 tout compte élève reçoit un Palotin à sa
 création. Désormais chaque élève fictif en a un : les joueurs le leur, avec de l'expérience ;
 l'absent et l'élève hors classe celui tiré à la création (xp 0, `chosen_at` vide, comme le
-déclencheur). Tests du remplissage mis à jour (`scripts/__tests__/db-seed-jeux.test.ts`). Effet
+déclencheur, le bandeau « Choisis ton Palotin » les attend). Les joueurs l'ont choisi
+(`chosen_at` = création, comme la migration du 2026-12-08 ; pas de bandeau : seconde décision du
+2026-12-15, « je te suis »). Tests du remplissage mis à jour (`scripts/__tests__/db-seed-jeux.test.ts`). Effet
 visible au prochain `pnpm db:neuf` seulement : la base locale actuelle n'est pas refaite.
 
 ## Nuit du 2026-12-14

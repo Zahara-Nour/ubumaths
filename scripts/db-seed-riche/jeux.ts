@@ -542,6 +542,7 @@ export function planJeux(c: ContexteJeux) {
 		const niveau = niveauPalotin(xp);
 		const tenues = c.tenues.filter((t) => t.palotin === type && t.niveau <= niveau);
 		const serie = entier(0, 6);
+		const cree = iso(t0 - entier(20, 60) * JOUR);
 		palotins.push({
 			student_id: eleve,
 			palotin_type: type,
@@ -554,12 +555,14 @@ export function planJeux(c: ContexteJeux) {
 			last_xp_date: jourParis(t0 - entier(1, 3) * JOUR),
 			change_count: r() < 0.2 ? 1 : 0,
 			equipped_skin_id: tenues.length > 0 && r() < 0.6 ? choisir(tenues).id : null,
-			// Vide : Palotin pas encore choisi par l'élève (bandeau « Choisis ton Palotin »)
-			chosen_at: null,
-			created_at: iso(t0 - entier(20, 60) * JOUR)
+			// Choisi par le quiz, comme les Palotins d'avant le tirage à la création (migration du
+			// 2026-12-08 : `chosen_at` = date de création) ; pas de bandeau (décision du 2026-12-15)
+			chosen_at: cree,
+			created_at: cree
 		});
 	}
-	// Mêmes colonnes que les joueurs : l'insertion prend celles de la première ligne.
+	// Mêmes colonnes que les joueurs : l'insertion prend celles de la première ligne. `chosen_at`
+	// vide : tiré au hasard, jamais choisi, le bandeau « Choisis ton Palotin » les attend.
 	for (const eleve of [absent, c.horsClasse]) {
 		if (!eleve) continue;
 		palotins.push({

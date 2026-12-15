@@ -399,6 +399,12 @@ describe('Palotins et cartes VIP', () => {
 			expect(p?.xp, qui).toBe(0);
 			expect(p?.chosen_at, qui).toBeNull();
 		}
+		// Les joueurs l'ont choisi (pas de bandeau), à la création de la ligne
+		for (const p of plan.palotins.filter(
+			(l) => l.student_id !== ABSENT && l.student_id !== HORS_CLASSE
+		)) {
+			expect(p.chosen_at, String(p.student_id)).toBe(p.created_at);
+		}
 		for (const p of plan.palotins) {
 			expect(p.level).toBe(niveauPalotin(p.xp as number));
 			expect(p.longest_streak as number).toBeGreaterThanOrEqual(p.current_streak as number);
