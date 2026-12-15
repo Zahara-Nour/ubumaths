@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, composition proposée._
+_Mis à jour le 2026-12-15, phases 0 proposées._
 
-- **État** : 11 points lus, 66 modèles exportés et lus, découpage et composition proposés (page à cocher publiée) ·
-  **Prochaine action** : après le « oui » de David, phases 0 du lot (12 neufs) et des erreurs prévues (12 publiés) ·
-  **En attente de David** : les 4 questions de la section « Découpage et composition » · **Pièges** : deux nœuds
-  « signe » (Second degré, c0113c26 ; Généralités sur les fonctions, 72117e2f) : prendre l'id, jamais le nom ·
-  **Worktree** : aucun (journal sur `main`).
+- **État** : découpage et composition validés (« oui » aux 4 questions) ; phases 0 du lot (12 neufs) et des erreurs
+  prévues (12 publiés) écrites ci-dessous · **Prochaine action** : après le « oui » de David, worktree
+  `series-1gen-second-degre`, générateur `docs/wip/questions/series-1gen-second-degre.py`, lot
+  `scripts/questions/1gen-series-second-degre` (+ `-erreurs`), simulation, essai local, PR · **En attente de David** :
+  validation 3 (section « Phase 0 ») · **Pièges** : deux nœuds « signe » (Second degré, c0113c26 ; Généralités,
+  72117e2f) : prendre l'id, jamais le nom ; erreurs candidates qui égalent la réponse sur un tirage → script sur les
+  tirages · **Worktree** : aucun (journal sur `main`).
 
 ---
 
@@ -65,7 +67,7 @@ Fonctions (nœud commun de Second degré et de Généralités, lu en base).
 Écartés : discriminant, forme canonique, −b/2a (9f00da01, 56b1803f v1, v2), somme et produit des racines, racine
 évidente, et les problèmes de 1re spé qui donnent ax² + bx + c à factoriser (5ca0aac5, 32a83509, 345fb23d).
 
-### Questions posées à David
+### Questions posées à David (réponse : « oui » aux quatre, 2026-12-15)
 
 1. Découpage et composition : oui ? Recommandation : oui.
 2. `niveauxAcceptes` : `1_SPE`, `1_TECHNO`, `2` ; Préparation `niveauxPreparation: ["2"]` ? Recommandation : oui.
@@ -73,6 +75,70 @@ Fonctions (nœud commun de Second degré et de Généralités, lu en base).
 4. « Signe lu sur une courbe » (automatisme 062) en série à part dans la partie 2, ce qui met le bilan 2 sous
    « Fonctions » ? Recommandation : oui (ses courbes ne sont pas toutes des paraboles, et l'élève le révise d'un coup).
 
+## Phase 0 du lot (validation 3, proposée le 2026-12-15)
+
+Règles communes : `grades: ['1_GEN']`, niveau 1 ; chaque point est sur le nœud du modèle (`node_id` lu en base :
+022, 024, 025, 052, 053, 054 → parabole 0bd9281a ; 023, 026 → racines b428ad5b ; 027, 055 → signe c0113c26).
+Titres grepés en prod : aucun pris. Énoncés selon `enonces-redaction.md` : phrase à trou, consigne courte à
+l'impératif ; un intervalle se donne en `S = ?` (`answerKind: 'intervalles'`). Aucune formule de sommet : l'axe vient
+du milieu des racines ou de f(x) = c. Cases choix, vrai/faux et étapes : pas d'erreur prévue (le piège de chaque
+option va dans la correction). Cases numériques : trois erreurs prévues, vérifiées sur les tirages par script
+(aucune ne coïncide avec la réponse ni avec une autre erreur de la case).
+
+| Id  | Titre                                                      | Série                  | Ce qu'il demande                                                                                                                                                                                                                                                                                                                                                                                                                       | Point |
+| --- | ---------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| C1  | Carte : la parabole d'une fonction du second degré (1re G) | Allure · C             | Carte. Recto : « la courbe de $x \mapsto ax^2 + bx + c$ ». Verso : une parabole, vers le haut si a > 0, vers le bas si a < 0 ; un axe de symétrie vertical qui passe par le sommet ; ax² : sommet O ; ax² + c : sommet (0 ; c) ; a(x − x1)(x − x2) : coupe l'axe des abscisses en x1 et x2                                                                                                                                             | 022   |
+| C2  | Expression et parabole : vrai ou faux                      | Allure · C             | 3 variations, affirmation tirée vraie ou fausse : orientation selon le signe de a ; ax² + c coupe l'axe des ordonnées en c ; a(x − x1)(x − x2) coupe l'axe des abscisses en x1 et x2 (piège : −x1 et −x2)                                                                                                                                                                                                                              | 024   |
+| C3  | Axe de symétrie et sommet : vrai ou faux                   | Axe et sommet · C      | 3 variations : l'axe passe par le milieu des racines ; le sommet de ax² + c est (0 ; c) ; f(p) = f(q) ⇒ axe x = (p + q)/2 (piège : x = q − p)                                                                                                                                                                                                                                                                                          | 052   |
+| M1  | Méthode : trouver l'axe de symétrie, quelle démarche ?     | Axe et sommet · M      | Choix simple, une variation par forme : ax² + c → « x = 0, la fonction est paire » ; a(x − x1)(x − x2) → « le milieu des racines » ; ax² + bx + c → « résoudre f(x) = c, puis le milieu des deux solutions » ; fausses options : résoudre f(x) = 0 pour ax² + bx + c, lire c                                                                                                                                                           | 052   |
+| M2  | Méthode : l'axe de symétrie en résolvant f(x) = c          | Axe et sommet · M      | 2 variations : ranger les étapes (f(x) = c ⇔ ax² + bx = 0 ⇔ x(ax + b) = 0 ⇔ x = 0 ou x = −b/a ; axe au milieu ; ordonnée du sommet = f(milieu)) ; choisir l'équation à résoudre pour f(x) = 2x² − 8x + 5 (f(x) = 5, et non f(x) = 0 ni f(x) = 2)                                                                                                                                                                                       | 025   |
+| P1  | Atteindre un maximum : modèle du second degré              | Modéliser · P          | 3 variations (chiffre d'affaires R(p) = k·p(m − p) ; hauteur h(t) = −5t(t − T) ; population P(t) = −a(t − t1)(t − t2) en milliers) : la valeur de la variable au maximum, puis le maximum. Erreurs : case 1 → la racine non nulle (m, T, t2), la somme des racines, l'opposé du milieu ; case 2 → la valeur en 0, le maximum sans le coefficient, l'image de la racine non nulle prise pour le maximum… (la 3e tranchée par le script) | 053   |
+| P2  | La parabole d'une arche                                    | Modéliser · P          | 2 variations : arche f(x) = a(x − x1)(x − x2) avec a < 0 (largeur au sol, hauteur) ; câble de pont suspendu f(x) = ax² + c (hauteur au plus bas, hauteur à un pylône d'abscisse donnée). Erreurs : largeur → x1 + x2, x2 seul,                                                                                                                                                                                                         | x1    | −   | x2  | ; hauteur → a·x1·x2 (valeur en 0), sans le coefficient, opposé ; câble → a, c + a, a·d² sans c | 024 |
+| C4  | Carte : racines d'une forme factorisée (1re G)             | Racines · C            | Carte. Recto : « les racines de a(x − x1)(x − x2) ». Verso : x1 et x2 (un produit est nul si l'un de ses facteurs l'est) ; attention aux signes : (x + 3) s'annule en −3, (4 − x) en 4 ; sans discriminant                                                                                                                                                                                                                             | 023   |
+| C5  | Carte : signe d'une forme factorisée (1re G)               | Signe · C              | Carte. Recto : « le signe de a(x − x1)(x − x2) ». Verso : du signe de a à l'extérieur des racines, du signe contraire entre elles ; nul en x1 et x2 ; le tableau de signes type                                                                                                                                                                                                                                                        | 055   |
+| C6  | Signe d'une forme factorisée : vrai ou faux                | Signe · C              | 3 variations : « 2(x − 1)(x − 3) est négatif entre 1 et 3 » ; même affirmation avec a < 0 ; « −(x + 2)(x − 4) est positif pour x = 5 » ; tirées vraies ou fausses                                                                                                                                                                                                                                                                      | 027   |
+| M3  | Méthode : signe de a(x − x1)(x − x2), les étapes           | Signe · M              | 2 variations : ranger les étapes (racines, les placer dans l'ordre, signe de a à l'extérieur, contraire entre, conclure) ; choix « que regarder d'abord ? » pour −3(x + 1)(x − 2) (les racines et le signe de a ; fausses options : développer, calculer Δ, regarder −3 seul)                                                                                                                                                          | 027   |
+| P3  | Quand la grandeur est-elle positive ?                      | Signe en situation · P | 3 variations, `S = ?` sur l'intervalle d'étude : bénéfice B(q) = −k(q − q1)(q − q2), q ∈ [0 ; Q] ; hauteur h(t) = −5t(t − T), t ∈ [0 ; T + 1] ; évolution d'une population P(t) = −a(t − t1)(t − t2). Erreurs : le complémentaire, l'intervalle ouvert, l'ensemble sans l'intervalle d'étude (]−∞ ; …])                                                                                                                                | 027   |
+
+Nouveaux modèles : 12 (Cours : 3 cartes et 3 vrai ou faux ; 3 Méthodes ; 3 Problèmes). Lot
+`scripts/questions/1gen-series-second-degre/`, générateur `docs/wip/questions/series-1gen-second-degre.py`.
+
+## Phase 0 des erreurs prévues des 12 modèles publiés (proposée le 2026-12-15)
+
+Lot à part `scripts/questions/1gen-series-second-degre-erreurs/` (`export-question-templates.ts`, puis
+`update-published-questions.ts --lot … --publier` par David) : seuls `expectedErrors` et leurs specs changent, contrôlé
+par script. Variations numérotées depuis 1 comme l'avertissement de `question:specs`.
+
+| Modèle                          | Variations · cases        | Erreurs prévues                                                                                                   |
+| ------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| f81b8735 axe, sans formule      | v1 (milieu de r et s)     | −(r + s)/2 (signes des racines), r + s (oubli du /2), (s − r)/2 (demi-écart)                                      |
+|                                 | v2 (ax² + c)              | c, −c, a                                                                                                          |
+|                                 | v3 (k(u − x)(x + v))      | (−u − v)/2 (racine de u − x lue −u), (u + v)/2 (racine de x + v lue v), u − v                                     |
+| 493adeb4 sommet par la symétrie | v1 case 1 / case 2        | −α, r + s, h / a·h², −h², f(0) = a·r·s                                                                            |
+|                                 | v2 case 1 / case 2        | c, −c, a / −c, a + c, a                                                                                           |
+| f95f05a0 f(x) = c               | v1 case 1 (2α)            | −2α, −b, α                                                                                                        |
+|                                 | v1 cases 2, 3 (α)         | 2α, −α, −b/2                                                                                                      |
+|                                 | v1 case 4 (β)             | c, −β, c + a·α²                                                                                                   |
+|                                 | v2 (α)                    | 2α, −α, c                                                                                                         |
+| 56b1803f sommet (v3)            | case 1 / case 2           | −h, r + s, d / a·d², −d², a·r·s                                                                                   |
+| e539088a tableau de variation   | v1 abscisse / extremum    | −α, r + s, h / a·h², −h², a·r·s                                                                                   |
+|                                 | v2 abscisse / extremum    | c, −c, a / −c, a + c, a                                                                                           |
+| 0113c53d variations et extremum | v1 à v4 case 1 (−b/2a)    | b/(2a), −b/a, −b/2                                                                                                |
+|                                 | v1 à v4 case 5 (extremum) | c, −extremum, c + b²/(4a)                                                                                         |
+| aab8e41c polynôme s'annulant    | v1                        | a(x + r)(x + s), (x − r)(x − s), a(x − r)(x + s)                                                                  |
+|                                 | v2 (a)                    | −a, a·r·s (P(0)), a·r·s − r·s                                                                                     |
+| 9adefa88 factoriser (v1)        | case 1                    | a(x + r)(x + s), (x − r)(x − s), a(x + r)(x − s)                                                                  |
+| 82e40d16 tableau de signes      | v2 racines                | case 1 : −s, s ; case 2 : −r, r (signes opposés, ordre inversé)                                                   |
+|                                 | v3 racines                | case 1 : −u, u ; case 2 : v, −v                                                                                   |
+| afe51ac4 P(x) ≤ 0 (v3)          | case 1                    | crochets ouverts, le complémentaire, [−s ; −r]                                                                    |
+| 33dffa7a f(x) ≥ 0 lu (v2)       | case 1                    | crochets ouverts, le complémentaire (f ≤ 0), ensemble prolongé à l'infini au lieu de l'intervalle de définition   |
+| 5397c20f tableau de signes lu   | v1 à v3 racines           | l'opposé de la racine ; pour la parabole (v2), l'abscisse du sommet ; pour la droite (v3), l'ordonnée à l'origine |
+
+Cases à moins de trois erreurs (tableaux de signes de 82e40d16 et 5397c20f) : une racine lue ou écrite n'a que
+deux erreurs d'élève réelles (signe, ordre) ; l'avertissement restant est dit ici.
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé, 11 points, 66 modèles exportés et lus ; composition et page publiées.
+- 2026-12-15 : « oui » de David aux 4 questions (découpage, composition, niveaux, erreurs prévues, série 062) ; phases
+  0 du lot et des erreurs prévues proposées.
