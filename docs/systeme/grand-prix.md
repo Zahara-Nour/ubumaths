@@ -154,6 +154,9 @@ Décidé par David le 2026-12-10 (ADR 0051 et 0052), complété ensuite :
   seraient illisibles. La course individuelle est plafonnée à 8 pour la même raison (2026-12-10).
 - **Jamais un prénom au tableau**, ni le pseudo Chiphre : un nom de course au hasard. Le bilan
   personnel reste sur l'appareil de l'élève.
+- **Le prof non plus ne voit pas, à l'écran, quel élève se cache derrière un nom de course**
+  (voulu, confirmé par David le 2026-12-15), même si les droits de la base le lui permettraient
+  (ADR 0052).
 - **Pas de rang sur l'appareil de l'élève pendant la course** : la course se suit au tableau.
 - **Aucune gidouille**, même pour le podium.
 - **Le serveur corrige les réponses**, pas l'appareil de l'élève : un tricheur gâcherait la
@@ -175,8 +178,6 @@ Décidé par David le 2026-12-10 (ADR 0051 et 0052), complété ensuite :
   vraie course en classe avant de décider d'aller plus loin (reporter les cartes de révision à la
   fin de la course, ce qui demande de garder les réponses une à une ; alléger le compteur anti-abus ou la vérification de session : ces deux
   derniers points touchent à la sécurité et restent à David).
-- **Le prof ne peut pas savoir, à l'écran, quel élève se cache derrière un nom de course** :
-  aucune page ne le montre, alors que les droits de la base le lui permettent (ADR 0052).
 - **Une salle d'attente oubliée bloque sa classe** jusqu'à environ 28 h, le temps de l'effacement
   de la nuit ; le prof peut l'abandonner lui-même pour en relancer une.
 - **Le rapport d'une question signalée ne contient pas la réponse de l'élève** : le serveur ne la

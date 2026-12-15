@@ -656,9 +656,8 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   auteur du rapport de signalement tranché le 2026-12-12 ; question sautée au premier signalement
   seulement). Ajouts : reprise après rechargement, retardataire refusé, traces gardées après un
   abandon, revue des questions effacée avec la course, place = celle de l'écurie.
-- Écart ADR / écran noté dans les améliorations : l'ADR 0052 dit « le prof voit qui est qui »
-  (droits de la base), aucune page ne le montre. Non inscrit au registre : à David de dire si
-  c'est un manque.
+- L'ADR 0052 dit « le prof voit qui est qui » (droits de la base), aucune page ne le montre :
+  **voulu** (David, 2026-12-15) → passé dans « Les décisions et pourquoi », pas au registre.
 - Améliorations : charge sur la base (journal `grand-prix-requetes`), salle d'attente oubliée,
   rapport sans la réponse de l'élève, V309. Aucune inventée.
 - Trouvé à la capture : **V309** (« Tu cours pour l'écurie a · sandomir », `toLowerCase`), au
