@@ -4,16 +4,15 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : 17 brouillons créés en prod par David (ids commités) ; 31 publiés complétés en prod
-  (`update-published-questions --publier`, 31 modifiés) ; PR de rangement ouverte : migration générée des 17 neufs
-  (`20261215101320`) et déplacement de `5eec6d7d` sous « Généralités › signe » + 2-329 (`20261215101717`, écrite à la
-  main, test rouge sans elle, 10/10 avec) ; `security-auditor` : rien de bloquant (L199, C69 au registre) ·
-  **Prochaine action** : PR verte → merge → `db:migrate` (4 conditions remplies) ; puis relecture par David dans
-  `/dev/modeles` (`?noeud=` des brouillons ; série de relecture pour les 31 publiés) · **En attente de David** :
-  accord pour supprimer `scripts/questions/2-series-reference-lien/` (export non suivi, inutile) · **Pièges en
-  cours** : modèle de chapitre en `draft` ; A3 v2 (k = 0) deux erreurs faibles (ℝ, [0 ; +∞[) à montrer ; P1 v1
-  « au plus » ; V294 · **Worktree / branche** : `../ubumaths-wt-series-seconde-reference-rangement`
-  (`feat/series-seconde-reference-rangement`).
+- **État** : PR #4124 mergée (ids des 17 brouillons ; migrations `20261215101320` rangement des 17 neufs et
+  `20261215101717` déplacement de `5eec6d7d` sous « signe » + 2-329), worktree retiré ; **migrations PAS encore en
+  prod** · **Prochaine action** : `db:migrate` quand plus aucune migration d'une autre session n'est en attente
+  (relevé du 2026-12-15 : `20261215101126` et `20261215101133` de `series-3e-fonctions-affines`, en attente aussi) ;
+  vérifier d'abord `pnpm exec supabase migration list --linked` ; puis relecture par David dans `/dev/modeles`
+  (`?noeud=` des brouillons ; série de relecture pour les 31 publiés) · **En attente de David** : qui lance
+  `db:migrate` (les 4 migrations ensemble, ou celles de 3e d'abord) · **Pièges en cours** : modèle de chapitre en
+  `draft` ; A3 v2 (k = 0) deux erreurs faibles (ℝ, [0 ; +∞[) à montrer ; P1 v1 « au plus » ; V294 · **Worktree /
+  branche** : aucun (dépôt principal pour `db:migrate`).
 
 ---
 
@@ -217,3 +216,5 @@ la PR du lot range les 17 neufs (question d'accès : aucune, seul le rangement d
   notion) : David choisit de le déplacer sous « signe » puis de le relier ; migration écrite à la main sur le modèle de
   `20261214113828`. `security-auditor` : aucun bloquant ; quatre remarques faibles sur le générateur et le modèle de
   migration → L199, C69.
+- 2026-12-15 : PR #4124 mergée (CI : `deploy-prod.test.ts` hors délai une fois, vert à la relance). `db:migrate` non
+  lancé : deux migrations de `series-3e-fonctions-affines` sont en attente aussi.
