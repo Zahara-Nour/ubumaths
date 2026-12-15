@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR de rangement #4129 mergée._
+_Mis à jour le 2026-12-15, brouillons rangés en prod._
 
-- **État** : 17 brouillons en prod, 12 publiés à jour, migration de rangement mergée (#4129), question d'accès
-  tranchée · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod, puis relecture des 17
-  brouillons dans `/dev/modeles?noeud=6&statut=draft` · **En attente de David** : `pnpm db:migrate` depuis le dépôt
-  principal · **Pièges** : modèle de chapitre sans chapitre de classe lié ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) ·
-  **Worktree / branche** : aucun (retirés au merge).
+- **État** : 17 brouillons rangés et tagués en prod, 12 publiés à jour · **Prochaine action** : retours de relecture
+  de David → corrections (`create-questions --mettre-a-jour`), puis publication (`publier-lot --publier`, David), puis
+  fichier des séries (`scripts/series/chapitres/6-*.json`, worktree `series-6e-algebre-fichier`) · **En attente de
+  David** : relecture des 17 brouillons dans `/dev/modeles?noeud=6&statut=draft` · **Pièges** : modèle de chapitre
+  sans chapitre de classe lié ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) · **Worktree / branche** : aucun.
 
 ---
 
@@ -190,3 +190,4 @@ préfixes `a-`, `b-`), `…-erreurs/` (12), instantané `…-publies/` (12), lot
   test `migrations-rangement-tags` vert.
 - `security-auditor` : aucun finding bloquant (même forme que la migration des périmètres, 17 ids seuls touchés, gardes vérifiées sur la prod).
 - Question d'accès : David d'accord (personne ne gagne d'accès). PR #4129 mergée ; en prod, seule cette migration est en attente.
+- `db:migrate` (David) : migration appliquée ; vérifié en prod : 10 brouillons sous « nombre inconnu » (6-142), 7 sous « suites de motifs » (6-143), un tag chacun.
