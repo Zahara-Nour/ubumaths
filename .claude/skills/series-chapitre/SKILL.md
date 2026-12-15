@@ -155,6 +155,14 @@ section « Lot des modèles : phase 0 » du journal modèle. Ensuite, la démarc
 à 5 : gros lot, simulation, essai en base locale, brouillons créés en prod par David (**chemin absolu du
 worktree** dans `--dir`), migration de rangement, relecture dans `/dev/modeles`, publication par David.
 
+**Énoncés et consignes** (David, 2026-12-15) : règles de
+[enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md), à annoncer dans la phase 0 du lot :
+phrase à trou au lieu d'une question ; consigne courte à l'impératif avec un point, prise dans la **liste fermée
+des consignes communes** et mise en `exerciseInstruction` (l'énoncé ne garde que la formule) ; équations :
+`Résous.` (ℝ implicite), case `x = ?` au collège, `S = ?` (une case, `answerKind: 'intervalles'`) dès la Seconde.
+Un modèle publié repris dans une série qui ne les suit pas est corrigé par le lot de reprise du chantier
+`corrections-modeles`, pas dans le lot du chapitre.
+
 **Erreurs prévues, sur chaque modèle de la série** (David, 2026-12-13) :
 
 - **Modèle neuf** : trois erreurs prévues par case (jusqu'à cinq), de vraies erreurs d'élèves, avec leur message
@@ -286,6 +294,9 @@ Pièges propres à ces modèles :
   modifié ; le fichier bloque aussi le pull des autres sessions (Opérations 6e, 2026-12-13).
 - `pr:merger` lancé juste après le push d'une fusion de `main` peut lire l'ancien commit et dire « en conflit avec
   main » : vérifier `gh pr view <n> --json headRefOid,mergeable`, puis relancer (Division 6e, 2026-12-13).
+- Migration de rangement ajoutée à la PR du lot : le pre-push la refuse (`docs:check-a-jour` réclame
+  `docs/systeme/base-de-donnees.md`) ; un commit porte `Doc-inchangée: migration de données générée, aucun schéma ni
+  code changé.` (ligne ≤ 100 caractères, commitlint) (Calcul intégral de Tle spé, 2026-12-15).
 - Migration de rangement mergée : la lire dans `migration list --linked` **avant** de demander `db:migrate` ; le
   `db:migrate` d'une autre session a pu l'appliquer déjà (Division 6e, 2026-12-13). Vérifier alors le rangement en prod.
 - Commande `update-published-questions --publier` donnée avec le chemin du **worktree de rangement** : `pr:merger` retire

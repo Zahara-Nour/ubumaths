@@ -2,24 +2,26 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot questions (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot exercices (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
-  `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3). ·
-  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi (ce que David utilise
-  d'abord) : `exercices`, `atelier`, `srs`, `analytique-prof`, `outils-prof`,
-  `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`, `organisation-et-documents`,
-  `export-competences` ; puis les parties de l'élève, puis la technique ; puis `pratiques/`. ·
+  `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
+  `exercices` (4). ·
+  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi : `atelier`, `srs`,
+  `analytique-prof`, `outils-prof`, `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`,
+  `organisation-et-documents`, `export-competences` ; puis les parties de l'élève, puis la
+  technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs → Seconde Locale, jamais une liste ; une
-  `zone=` plus haute que l'écran sort blanche (l'éditeur de modèle aussi : viser une carte) ;
-  regarder chaque image ; compte `eleve` = `eleve01` ; données locales hors seed listées dans
-  `pratiques/captures-de-la-doc.md` ; une question seule s'ouvre par
-  `/automaths/test?modeles=<JSON encodé>&mode=typing&graine=N`. ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`, rien d'utile
-  dessus ; il garde des copies de `questions.md` et des 3 images `question-*`, identiques à `main` :
-  les retirer (avec l'accord de David) avant d'y fusionner `origin/main` ; l'ancienne branche `docs/doc-en-clair-cahier` : à supprimer
-  avec le worktree en fin de chantier).
+  `zone=` plus haute que l'écran sort blanche ; regarder chaque image ; compte `eleve` = `eleve01` ;
+  données locales hors seed listées dans `pratiques/captures-de-la-doc.md` ; rendu de la page
+  Documentation : `pnpm voir … --chrome` (en WebKit, les images différées sortent vides). ·
+  **Worktree / branche** : travailler dans `ubumaths-wt-doc-en-clair-exercices`
+  (`docs/doc-en-clair-exercices`, partie d'`origin/main`, rien de commité dessus ; il garde des
+  copies de `exercices.md` et des 4 images `exercice-*`, identiques à `main`). L'ancien
+  `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`, 40 commits de retard, copies de
+  `questions.md` et images `question-*` identiques à `main`) et l'ancienne branche
+  `docs/doc-en-clair-cahier` : à retirer avec l'accord de David en fin de chantier.
 
 ## Demande de David (2026-12-14)
 
@@ -389,3 +391,30 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   publié, données de la base locale).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
   console. Revue : aucune (doc seule).
+
+## Lot exercices — `exercices.md` (2026-12-15)
+
+- Nouveau worktree `ubumaths-wt-doc-en-clair-exercices` : l'ancien a des fichiers non suivis
+  (copies identiques à `main`) qui bloquent la fusion d'`origin/main`, et rien ne s'y supprime
+  sans l'accord de David.
+- « En clair » écrit sous l'intro, d'après un relevé des libellés de l'écran (agent Sonnet, lecture
+  seule), puis confronté au code par un second agent : aucune fausse, 8 imprécisions reprises
+  (liens de partage aussi pour un exercice public ; « Ajouter au cahier de texte » : classe,
+  séance, « Pour le », « L'ouvrir à la classe » cochée d'office ; suppression refusée hors
+  brouillon, pas « fiche publiée » ; curseur et « Régénérer » de la page publique sous condition ;
+  « Donner » liste tous les envois ; « 0/N terminé » de V285 donné comme à confirmer). Vérifiés
+  exacts : mode des valeurs tirées réglable nulle part à l'écran (`on_demand` à la création) ;
+  solution toujours visible sur la page élève hors fiche.
+- Améliorations : registre (V285, L192, L193, D33) et relevé des libellés (vocabulaire,
+  accents, « Rookie / Scout / Boss », « Seed », « Token invalide »).
+- Trouvé hors lot : **V291** (page élève sur téléphone : « Marquer comme complété » coupé,
+  « 1_SPE »), **V292** (liste : colonne des actions coupée, accord, bouton dans un bouton),
+  **L198** (supprimer un exercice d'une fiche au brouillon l'en retire sans le dire).
+- Donnée locale créée (base locale seulement) : affectation `dc0e0000-…-0e01` de « Convexité de la
+  fonction exponentielle » (`47730c10-…`, public, à `teacher@local.test`) à `eleve01`, échéance
+  2026-12-18.
+- Captures (4, regardées, aucun nom réel) : liste « Banque de Corvées » (46 Ko), barre des
+  versions (9 Ko), exercice donné sur le téléphone de l'élève (38 Ko, montre V291), page publique
+  sur téléphone (44 Ko).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chromium par `pnpm voir --chrome`) :
+  texte et images, 0 erreur de console. Revue : aucune (doc seule).

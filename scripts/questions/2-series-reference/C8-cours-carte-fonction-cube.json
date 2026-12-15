@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction cube > x³ = k, x³ < k",
+		"point": "2-470"
+	},
+	"title": "Cours : la fonction cube",
+	"description": "Carte de cours : fonction cube définie sur ℝ, courbe symétrique par rapport à l'origine, signe de x, croissante ; x³ = k a une seule solution r, x³ < k ⟺ x < r",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur quel ensemble la fonction cube est-elle définie ? À quoi ressemble sa courbe ? Comment résout-on $x^3=k$ et $x^3<k$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **fonction cube** est définie sur $\\mathbb{R}$ par $\\textcolor{{{color:primary.0}}}{f(x)=x^3}$.",
+					"Sa courbe est symétrique par rapport à l'origine, car $\\textcolor{{{color:primary.0}}}{(-x)^3=-x^3}$.\n\n```courbe\nx: -3 ; 3\ny: -10 ; 10\ngrille: 1 ; 2\nf(x) = x^3   bleu\npoints: A(-2 ; -8), B(2 ; 8)\ntaille: petite\ndescription: Courbe qui monte sur tout son domaine, symétrique par rapport à l'origine, aplatie près de l'origine ; passe par (−2 ; −8), (−1 ; −1), (1 ; 1) et (2 ; 8).\n```",
+					"**Signe et variations** : $x^3$ a $\\textcolor{{{color:primary.0}}}{\\text{le signe de x}}$ ; la fonction cube est **croissante** sur $\\mathbb{R}$.",
+					"**Équation** : pour tout réel $k$, $x^3=k$ a $\\textcolor{{{color:primary.0}}}{\\text{une seule solution}}$ : $x^3=8\\iff x=2$ et $x^3=-8\\iff x=-2$.",
+					"**Inéquation** : si $r$ est la solution de $x^3=k$, alors $\\textcolor{{{color:primary.0}}}{x^3<k\\iff x<r}$ ; par exemple $x^3<8\\iff x<2$."
+				]
+			},
+			"hint": "Calcule $(-2)^3$, $(-1)^3$, $0^3$, $1^3$ et $2^3$ : que remarques-tu sur les signes ?"
+		}
+	],
+	"testSpecs": []
+}

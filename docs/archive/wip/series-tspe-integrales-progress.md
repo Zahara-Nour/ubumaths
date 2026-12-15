@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, rangement et erreurs prévues en prod, relecture des brouillons._
+_Mis à jour le 2026-12-15, chantier clos._
 
-- **État** : PR #4112 mergée (N1 à N4, erreurs prévues des 7 publiés, migration de rangement `20261215052034`,
-  `security-auditor` sans finding bloquant) ; 4 brouillons en prod (`f185736c`, `e2a231de`, `1bd91c5b`,
-  `cdfcedb6`) ; worktree retiré · **Prochaine action** : relecture des brouillons dans `/dev/modeles` ; publication ; fichier des séries dans un worktree neuf
-  `series-tspe-integrales-fichier` · **En attente de David** : relecture des 4 brouillons (`/dev/modeles?noeud=T_SPE&statut=draft`) · **Pièges en cours** : modèle de chapitre sans
-  chapitre de classe lié (0 publication) ; `2e-1` dans une erreur prévue = 2 × 10⁻¹, écrire `-1+2e` ·
-  **Worktree / branche** : aucun (prochain : `../ubumaths-wt-series-tspe-integrales-fichier`).
+- **État** : **clos**. 4 modèles neufs publiés ; erreurs prévues de 7 publiés en prod (#4112) ; 36 séries
+  (217 questions) rattachées au modèle de chapitre `4ecf0a50`, fichier `scripts/series/chapitres/T_SPE-integrales.json`
+  (#4119) ; journal archivé · **Prochaine action** : aucune (chapitre suivant : `/series-chapitre T_SPE`, ch. 14) ·
+  **En attente de David** : rien · **Pièges** : `496f958d` (1re spé) écarté de la Préparation, inscrit au registre
+  (V293) · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-15)
 
@@ -43,7 +42,7 @@ dans le lot. Préparation : `496f958d` sans erreur et une spec rouge, écarté.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-15)
 
-Données : [`questions/series-tspe-integrales-composition.py`](questions/series-tspe-integrales-composition.py) (le
+Données : [`questions/series-tspe-integrales-composition.py`](../../wip/questions/series-tspe-integrales-composition.py) (le
 total en vient). Page à cocher, une fiche par modèle publié retenu, dans l'ordre des séries :
 https://claude.ai/artifact/N6QEekvE4NoZspBEAAPnyR (capacité `db`).
 
@@ -159,3 +158,7 @@ parcourue sur les tirages, jamais une qui égale la bonne réponse, sinon gardé
   leur nœud, un point chacun (TSPE-480, 484, 488, 491).
 - 2026-12-15 : `update-published-questions --lot integrales-erreurs-tspe --publier` (David) : 7 cibles, 7 modifiées,
   relues conformes. Brouillons T_SPE en prod : seulement les 4 du chantier.
+- 2026-12-15 : relecture des 4 brouillons validée par David, aucun verdict « À revoir » ; `publier-lot --publier`
+  (David) : 4/4 publiés. Fichier des séries généré avec les ids de prod, simulation : 36 prêtes ;
+  `creer-series-chapitre --publier` (David) : 36 enregistrées, 36 rattachées, 0 publication (0 chapitre lié).
+- 2026-12-15 : #4119 mergée ; `496f958d` inscrit au registre (V293) ; journal d'année à jour ; chantier clos.

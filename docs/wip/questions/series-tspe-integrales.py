@@ -1,7 +1,7 @@
 """Écrit les 4 modèles neufs du chantier series-tspe-integrales (Terminale spécialité, « Mesurer une aire, mesurer
 une variation : le calcul intégral ») dans scripts/questions/tspe-series-integrales/.
 
-Phase 0 : docs/wip/series-tspe-integrales-progress.md, section « Lot des modèles : phase 0 », N1 à N4 (validée par
+Phase 0 : docs/archive/wip/series-tspe-integrales-progress.md, section « Lot des modèles : phase 0 », N1 à N4 (validée par
 David le 2026-12-15). Briques reprises de docs/wip/questions/series-tspe-equa-diff.py.
 
 Formes : cartes (`courseCard`, modèle à part) ; Méthodes = choix simple, sans calcul (pas d'erreur prévue : le

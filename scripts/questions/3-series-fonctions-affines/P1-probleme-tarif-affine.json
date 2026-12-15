@@ -1,0 +1,369 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "3-066"
+	},
+	"title": "Problème : un tarif affine, image et antécédent",
+	"description": "Salle de sport (abonnement + prix par séance) ou taxi (prise en charge + prix au km) : un prix, puis le nombre d'unités pour un prix donné (erreurs : partie fixe oubliée ou comptée à chaque unité, nombres échangés ; p ÷ a, (p + b) ÷ a, p − b)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une salle de sport fait payer un abonnement de ${{b}}$ € par mois, puis ${{a}}$ € par séance. Le prix payé dans le mois, en euros, est la fonction affine $P$ du nombre $x$ de séances : $P(x)={{a}}x+{{b}}$.\n\nCombien paie-t-on dans un mois avec ${{n}}$ séances ?\n\n$?$ €\n\nUn mois, on a payé ${{eval:b+a*k}}$ €. Combien de séances a-t-on faites ?\n\n$?$ séances",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "b",
+					"expression": "20|25|30|35|40"
+				},
+				{
+					"name": "n",
+					"expression": "4..12"
+				},
+				{
+					"name": "k",
+					"expression": "5..15"
+				}
+			],
+			"conditions": ["k != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b+(a)*n;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)*n;d}}",
+							"message": "Tu as oublié l'abonnement : on l'ajoute au prix des séances.",
+							"label": "partie fixe oubliée"
+						},
+						{
+							"answer": "{{eval:((a)+b)*n;d}}",
+							"message": "Tu as compté l'abonnement pour chaque séance : il se paie une seule fois.",
+							"label": "partie fixe à chaque unité"
+						},
+						{
+							"answer": "{{eval:(a)+b*n;d}}",
+							"message": "Tu as échangé les deux nombres : c'est le prix d'une unité qu'on multiplie par le nombre d'unités.",
+							"label": "a et b échangés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b+(a)*k)/(a)}}",
+							"message": "Tu as oublié d'enlever l'abonnement avant de diviser.",
+							"label": "p ÷ a"
+						},
+						{
+							"answer": "{{eval:((b+(a)*k)+b)/(a)}}",
+							"message": "Tu as ajouté l'abonnement : il faut l'enlever du prix payé, puis diviser.",
+							"label": "(p + b) ÷ a"
+						},
+						{
+							"answer": "{{eval:(a)*k;d}}",
+							"message": "Tu as trouvé le prix des unités seules : divise-le par le prix d'une unité.",
+							"label": "p − b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P({{n}})={{a}}\\times {{n}}+{{b}}=\\textcolor{{{color:primary.0}}}{{{eval:b+a*n}}}$ € pour ${{n}}$ séances.",
+					"On cherche $x$ tel que ${{a}}x+{{b}}={{eval:b+a*k}}$. On enlève l'abonnement : ${{a}}x={{eval:b+a*k}}-{{b}}={{eval:a*k}}$.",
+					"Puis on divise par le prix d'une séance : $x={{eval:a*k}}\\div {{a}}=\\textcolor{{{color:primary.0}}}{{{k}}}$ séances."
+				]
+			},
+			"hint": "Prix = partie fixe + prix d'une unité × nombre d'unités. Pour retrouver le nombre d'unités, enlève d'abord la partie fixe."
+		},
+		{
+			"statement": "Un taxi fait payer une prise en charge de ${{b}}$ €, puis ${{eval:t/10;d}}$ € par kilomètre. Le prix de la course, en euros, est la fonction affine $P$ de la distance $x$, en km : $P(x)={{eval:t/10;d}}x+{{b}}$.\n\nCombien coûte une course de ${{n}}$ km ?\n\n$?$ €\n\nUne course a coûté ${{eval:b+t*k/10;d}}$ €. Quelle distance a-t-on parcourue ?\n\n$?$ km",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "12..18"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "n",
+					"expression": "5..15"
+				},
+				{
+					"name": "k",
+					"expression": "6..20"
+				}
+			],
+			"conditions": ["k != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b+(t/10)*n;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(t/10)*n;d}}",
+							"message": "Tu as oublié la prise en charge : on l'ajoute au prix des kilomètres.",
+							"label": "partie fixe oubliée"
+						},
+						{
+							"answer": "{{eval:((t/10)+b)*n;d}}",
+							"message": "Tu as compté la prise en charge pour chaque kilomètre : elle se paie une seule fois.",
+							"label": "partie fixe à chaque unité"
+						},
+						{
+							"answer": "{{eval:(t/10)+b*n;d}}",
+							"message": "Tu as échangé les deux nombres : c'est le prix d'une unité qu'on multiplie par le nombre d'unités.",
+							"label": "a et b échangés"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b+(t/10)*k)/(t/10)}}",
+							"message": "Tu as oublié d'enlever la prise en charge avant de diviser.",
+							"label": "p ÷ a"
+						},
+						{
+							"answer": "{{eval:((b+(t/10)*k)+b)/(t/10)}}",
+							"message": "Tu as ajouté la prise en charge : il faut l'enlever du prix payé, puis diviser.",
+							"label": "(p + b) ÷ a"
+						},
+						{
+							"answer": "{{eval:(t/10)*k;d}}",
+							"message": "Tu as trouvé le prix des unités seules : divise-le par le prix d'une unité.",
+							"label": "p − b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P({{n}})={{eval:t/10;d}}\\times {{n}}+{{b}}=\\textcolor{{{color:primary.0}}}{{{eval:b+t*n/10;d}}}$ € pour ${{n}}$ km.",
+					"On cherche $x$ tel que ${{eval:t/10;d}}x+{{b}}={{eval:b+t*k/10;d}}$. On enlève la prise en charge : ${{eval:t/10;d}}x={{eval:b+t*k/10;d}}-{{b}}={{eval:t*k/10;d}}$.",
+					"Puis on divise par le prix d'un kilomètre : $x={{eval:t*k/10;d}}\\div {{eval:t/10;d}}=\\textcolor{{{color:primary.0}}}{{{k}}}$ km."
+				]
+			},
+			"hint": "Prix = partie fixe + prix d'une unité × nombre d'unités. Pour retrouver le nombre d'unités, enlève d'abord la partie fixe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "30",
+				"n": "8",
+				"k": "10"
+			},
+			"answers": ["70", "10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : abonnement oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "30",
+				"n": "8",
+				"k": "10"
+			},
+			"answers": ["40", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'abonnement : on l'ajoute au prix des séances."
+			}
+		},
+		{
+			"description": "v0 : abonnement à chaque séance",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "30",
+				"n": "8",
+				"k": "10"
+			},
+			"answers": ["280", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté l'abonnement pour chaque séance : il se paie une seule fois."
+			}
+		},
+		{
+			"description": "v0 : a et b échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "30",
+				"n": "8",
+				"k": "10"
+			},
+			"answers": ["245", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres : c'est le prix d'une unité qu'on multiplie par le nombre d'unités."
+			}
+		},
+		{
+			"description": "v0 : p ÷ a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "30",
+				"n": "8",
+				"k": "10"
+			},
+			"answers": ["70", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'enlever l'abonnement avant de diviser."
+			}
+		},
+		{
+			"description": "v0 : (p + b) ÷ a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "30",
+				"n": "8",
+				"k": "10"
+			},
+			"answers": ["70", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté l'abonnement : il faut l'enlever du prix payé, puis diviser."
+			}
+		},
+		{
+			"description": "v0 : p − b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "30",
+				"n": "8",
+				"k": "10"
+			},
+			"answers": ["70", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le prix des unités seules : divise-le par le prix d'une unité."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "15",
+				"b": "4",
+				"n": "10",
+				"k": "12"
+			},
+			"answers": ["19", "12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : prise en charge oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"t": "15",
+				"b": "4",
+				"n": "10",
+				"k": "12"
+			},
+			"answers": ["15", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la prise en charge : on l'ajoute au prix des kilomètres."
+			}
+		},
+		{
+			"description": "v1 : prise en charge à chaque km",
+			"variationIndex": 1,
+			"variables": {
+				"t": "15",
+				"b": "4",
+				"n": "10",
+				"k": "12"
+			},
+			"answers": ["55", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté la prise en charge pour chaque kilomètre : elle se paie une seule fois."
+			}
+		},
+		{
+			"description": "v1 : a et b échangés",
+			"variationIndex": 1,
+			"variables": {
+				"t": "15",
+				"b": "4",
+				"n": "10",
+				"k": "12"
+			},
+			"answers": ["41{,}5", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres : c'est le prix d'une unité qu'on multiplie par le nombre d'unités."
+			}
+		},
+		{
+			"description": "v1 : p ÷ a",
+			"variationIndex": 1,
+			"variables": {
+				"t": "15",
+				"b": "4",
+				"n": "10",
+				"k": "12"
+			},
+			"answers": ["19", "\\frac{44}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'enlever la prise en charge avant de diviser."
+			}
+		},
+		{
+			"description": "v1 : (p + b) ÷ a",
+			"variationIndex": 1,
+			"variables": {
+				"t": "15",
+				"b": "4",
+				"n": "10",
+				"k": "12"
+			},
+			"answers": ["19", "\\frac{52}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la prise en charge : il faut l'enlever du prix payé, puis diviser."
+			}
+		},
+		{
+			"description": "v1 : p − b",
+			"variationIndex": 1,
+			"variables": {
+				"t": "15",
+				"b": "4",
+				"n": "10",
+				"k": "12"
+			},
+			"answers": ["19", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le prix des unités seules : divise-le par le prix d'une unité."
+			}
+		}
+	]
+}

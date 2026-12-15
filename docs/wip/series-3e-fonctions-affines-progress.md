@@ -4,11 +4,12 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : composition validée par David (2026-12-15) ; phase 0 du lot proposée · **Prochaine action** : à la
-  réponse de David, worktree `ubumaths-wt-series-3e-fonctions-affines`, générateur du lot, `question:specs`, essai
-  local, page à cocher · **En attente de David** : « oui » ou remarques sur la phase 0 · **Pièges en cours** : titres
-  de groupe du ch. 7 déjà pris (« Définition et image », « Représentation graphique ») · **Worktree / branche** :
-  aucun.
+- **État** : 11 brouillons créés en prod (ids commités), 3 publiés mis à jour ; PR de rangement #4122 (2
+  migrations, verte sans/rouge avec prouvé, `security-auditor` sans bloquant) en CI · **Prochaine action** : merge,
+  `migration list --linked`, puis `db:migrate` par David ; page à cocher + relecture `/dev/modeles?noeud=3&statut=draft` ;
+  fichier des séries (worktree `…-fichier`, générateur dans le scratchpad) · **En attente de David** : `db:migrate`
+  après le merge · **Pièges en cours** : titres de groupe du ch. 7 déjà pris · **Worktree / branche** :
+  `ubumaths-wt-series-3e-fonctions-affines-rangement`, `feat/series-3e-fonctions-affines-rangement`.
 
 ---
 
@@ -80,7 +81,7 @@ groupes, bilan sous « Fonctions affines ») ; **2. oui** (noms de groupe distin
 aller plus loin », `8725107f` v0 seule) ; **4. oui** (`niveauxPreparation` = `["5"]`, `niveauxAcceptes` vide) ;
 **5. oui** (`b213f446` déplacé dans la migration du lot).
 
-## Lot des modèles : phase 0 (proposée le 2026-12-15)
+## Lot des modèles : phase 0 (proposée le 2026-12-15, validée par David le même jour : « oui »)
 
 11 modèles neufs, en brouillon, `grades: ['3']`, un point de 3e par modèle, titres vérifiés absents de la prod.
 Cartes = modèles à part (`courseCard`, non évaluables) ; vrai/faux et Méthodes = choix **simple**, sans calcul (le
@@ -158,3 +159,36 @@ Rangement : 3-044, 3-066 (point sur la notion « Fonctions affines ») → nœud
 les fonctions » → « expression et droite » ; 3-039 garde 9 modèles publiés), écrite à la main pour `b213f446`
 (`migration-rangement.ts` refuse un modèle déjà rangé). Question d'accès : personne ne gagne ni ne perd de lecture
 (rangement de modèles, lus de même). Test rouge sans la migration, `security-auditor`, `db:migrate` par David.
+
+## Lot écrit (2026-12-15)
+
+- Générateurs (sur la branche du lot) : `questions/series-3e-fonctions-affines.py` → 11 modèles dans
+  `scripts/questions/3-series-fonctions-affines/` ; `questions/series-3e-fonctions-affines-publies.py` → 3 publiés dans
+  `scripts/questions/3-series-fonctions-affines-publies/`, lot `fonctions-affines-erreurs-3` de
+  `update-published-questions.ts`.
+- `question:specs` : 14 fichiers verts, aucun avertissement d'erreur prévue manquante sur les variations retenues
+  (d4f38d30 garde le sien sur v2, v3, hors séries). Chaque erreur est vérifiée sur **tous** les tirages par les
+  générateurs (aucune ne vaut la bonne réponse). Simulation `create-questions` contre la prod : 11 à créer, 0 en base ;
+  `update-published-questions --lot fonctions-affines-erreurs-3` : 3 cibles, seuls `variations` et `testSpecs` changent.
+- Base locale : 11 brouillons (copie), 3 publiés mis à jour ; aperçu admin (`pnpm voir`, iPhone) de P2 et P3 : énoncés,
+  graphique, choix, cases, 0 erreur de console ; correction de `b213f446` v2 rendue avec B(−2 ; 0).
+- **Écarts à la phase 0** :
+  - `b213f446` : le point hors du repère est en **v2** (f(x) = n/2·x + b, B(2 ; −6) pour n = b = −3), pas en v0 (sa
+    condition a ≠ b exclut a = b = ±3). Correction de v2 : B pris en x = −2 quand n·b = 9.
+  - `15ddcc75` : « a + c + b » vaut la réponse pour a = c = 2 ; sur ce tirage, l'erreur bascule sur « a × c − b »
+    (signe de b).
+  - `d4f38d30` : deux erreurs par case (inversion, signe) ; « la même coordonnée deux fois » est l'inversion de la
+    case 2.
+  - P3 location : conditions b ≠ 100a et b + 100a ≠ 100 (erreurs distinctes de la réponse et entre elles), b ∈ {20, 40,
+    60, 80} : 6 tirages. Réservoir : (80 ; 4) écarté (5r = V₀ ÷ r) et (40 ; 5) écarté (point de lecture à 10 min sous
+    l'axe) : 7 tirages.
+  - P1 : séances 4 à 12, prix pour 5 à 15 séances ; taxi a ∈ {1,2 ; … ; 1,8}, prise en charge 3 à 6 €.
+- 2026-12-15 : #4121 (lot) mergée après fusion de `main` (conflit sur la liste des lots, les deux gardés). Worktree de
+  rangement ouvert. Demandé à David :
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-3e-fonctions-affines-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-3e-fonctions-affines-rangement/scripts/questions/3-series-fonctions-affines --publier`
+  puis, depuis le dépôt principal : `pnpm tsx scripts/update-published-questions.ts --lot fonctions-affines-erreurs-3 --publier`.
+- 2026-12-15 : David crée les 11 brouillons (6dbcc10a, 7a596506, c6a30a08, d4886570, 5f352295, d2f5d635, 3b107d4d,
+  bd86ee42, 1250978f, d65fe544, 8df7498a) et met à jour 15ddcc75, b213f446, d4f38d30 (relus conformes, vérifiés en prod).
+  Migrations `20261215101126` (rangement des 11) et `20261215101133` (b213f446 : 3-039 → 3-044) ; tests verts avec,
+  10 rouges sans ; décor du test « déplacé ailleurs » sans triggers (le trigger refusait 3-039 sur « Fonctions
+  affines ») ; `security-auditor` : aucun bloquant (non bloquant : pas d'assertion `tgenabled` après échec). PR #4122.
