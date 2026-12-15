@@ -1,0 +1,339 @@
+{
+	"id": "602bd8d7-589e-4bf5-9b8c-40f113b5e219",
+	"title": "La fonction carré",
+	"description": "Reconnaître la parabole de x ↦ x² ; image d'un négatif, d'un décimal (pièges : −3² = −9, parabole renversée, V de la valeur absolue, 0,3² = 0,9)",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Quelle figure représente la fonction carré $x\\mapsto x^2$ ?\n\n````choix\n- ```courbe\n  x: -3 ; 3\n  y: -4 ; 5\n  grille: 1 ; 1\n  f(x) = x^2   bleu\n  taille: petite\n  description: Parabole tournée vers le haut, sommet à l'origine, passant par (−1 ; 1), (1 ; 1) et (2 ; 4).\n  ```\n- ```courbe\n  x: -3 ; 3\n  y: -4 ; 5\n  grille: 1 ; 1\n  f(x) = -x^2   bleu\n  taille: petite\n  description: Parabole tournée vers le bas, sommet à l'origine, passant par (1 ; −1) et (2 ; −4).\n  ```\n- ```courbe\n  x: -3 ; 3\n  y: -4 ; 5\n  grille: 1 ; 1\n  f(x) = abs(x)   bleu\n  taille: petite\n  description: Courbe en V, pointe à l'origine, passant par (2 ; 2).\n  ```\n- ```courbe\n  x: -3 ; 3\n  y: -4 ; 5\n  grille: 1 ; 1\n  f(x) = 2*x   bleu\n  taille: petite\n  description: Droite passant par l'origine et par (2 ; 4).\n  ```\n````",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La courbe de $x\\mapsto x^2$ est une **parabole** de sommet l'origine, tournée vers le haut (un carré est positif), symétrique par rapport à l'axe des ordonnées ($(-x)^2=x^2$).",
+					"```courbe\nx: -3 ; 3\ny: -1 ; 5\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\npoints: A(-2 ; 4), B(-1 ; 1), C(1 ; 1), D(2 ; 4)\ntaille: moyenne\ndescription: Parabole de la fonction carré, passant par (−2 ; 4), (−1 ; 1), (0 ; 0), (1 ; 1) et (2 ; 4).\n```",
+					"Elle passe par $(1\\,;1)$ et $(2\\,;4)$ : ce n'est pas le V de la valeur absolue, qui passe par $(2\\,;2)$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(a)^2}}",
+							"message": "Le carré porte sur tout le nombre, signe compris : $({{eval:-(a)}})^2=({{eval:-(a)}})\\times({{eval:-(a)}})$, un produit de deux nombres négatifs.",
+							"label": "Signe hors du carré"
+						},
+						{
+							"answer": "{{if:a==2|{{eval:-(a)^2}}|{{eval:2*(a)}}}}",
+							"message": "Élever au carré, c'est multiplier le nombre par lui-même, pas par $2$ : $x^2=x\\times x$.",
+							"label": "Double au lieu du carré"
+						},
+						{
+							"answer": "{{if:a==2|{{eval:-(a)^2}}|{{eval:-2*(a)}}}}",
+							"message": "Tu as calculé $2\\times({{eval:-(a)}})$ : élever au carré, c'est multiplier le nombre par lui-même.",
+							"label": "Double, signe gardé"
+						}
+					]
+				}
+			],
+			"statement": "On note $f$ la fonction carré : $f(x)=x^2$.\n\nCalcule l'image de ${{eval:-(a)}}$ par $f$.\n\n$f({{eval:-(a)}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On élève au carré **tout** le nombre, signe compris : on écrit les parenthèses.",
+					"$$f({{eval:-(a)}})=({{eval:-(a)}})^2=({{eval:-(a)}})\\times({{eval:-(a)}})=\\textcolor{{{color:primary.0}}}{{{eval:(a)^2}}}$$",
+					"Un carré n'est jamais négatif."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n)^2/(d)^2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n)^2/(d);d}}",
+							"message": "Il y a deux fois plus de chiffres après la virgule dans le carré que dans le nombre : compte-les.",
+							"label": "Virgule mal placée"
+						},
+						{
+							"answer": "{{if:(n-2)*(n-2)+(sg-1)*(sg-1)==0|{{eval:(n)^2/(d);d}}|{{eval:2*(x0);d}}}}",
+							"message": "Élever au carré, c'est multiplier le nombre par lui-même, pas par $2$.",
+							"label": "Double au lieu du carré"
+						},
+						{
+							"answer": "{{if:sg==1|{{eval:(n)^2/(d);d}}|{{eval:-(n)^2/(d)^2;d}}}}",
+							"message": "Un carré n'est jamais négatif : le produit de deux nombres négatifs est positif.",
+							"label": "Signe gardé"
+						}
+					]
+				}
+			],
+			"statement": "On note $f$ la fonction carré : $f(x)=x^2$.\n\nCalcule l'image de ${{x0;d}}$ par $f$.\n\n$f({{x0;d}})=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "10|100"
+				},
+				{
+					"name": "sg",
+					"expression": "1|-1"
+				},
+				{
+					"name": "x0",
+					"expression": "eval:(sg)*(n)/(d)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$f({{x0;d}})=({{x0;d}})^2=\\textcolor{{{color:primary.0}}}{{{eval:(n)^2/(d)^2;d}}}$$",
+					"Il y a deux fois plus de chiffres après la virgule dans le carré que dans le nombre."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {},
+			"description": "La parabole",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {},
+			"description": "Erreur : le V",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3"
+			},
+			"description": "(−3)² = 9",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3"
+			},
+			"description": "Erreur : −9",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0.09"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"d": "10",
+				"n": "3",
+				"sg": "-1",
+				"x0": "-0.3"
+			},
+			"description": "(−0,3)² = 0,09",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0.9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"d": "10",
+				"n": "3",
+				"sg": "-1",
+				"x0": "-0.3"
+			},
+			"description": "Erreur : 0,9",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["-0.09"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"d": "10",
+				"n": "3",
+				"sg": "-1",
+				"x0": "-0.3"
+			},
+			"description": "Erreur : −0,09",
+			"variationIndex": 2
+		},
+		{
+			"description": "Erreur prévue : Signe hors du carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte sur tout le nombre, signe compris : $(-3)^2=(-3)\\times(-3)$, un produit de deux nombres négatifs."
+			}
+		},
+		{
+			"description": "Erreur prévue : Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élever au carré, c'est multiplier le nombre par lui-même, pas par $2$ : $x^2=x\\times x$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Double au lieu du carré (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte sur tout le nombre, signe compris : $(-2)^2=(-2)\\times(-2)$, un produit de deux nombres négatifs."
+			}
+		},
+		{
+			"description": "Erreur prévue : Double, signe gardé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $2\\times(-3)$ : élever au carré, c'est multiplier le nombre par lui-même."
+			}
+		},
+		{
+			"description": "Erreur prévue : Double, signe gardé (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte sur tout le nombre, signe compris : $(-2)^2=(-2)\\times(-2)$, un produit de deux nombres négatifs."
+			}
+		},
+		{
+			"description": "Erreur prévue : Virgule mal placée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"d": "10",
+				"sg": "-1",
+				"x0": "-0.3"
+			},
+			"answers": ["0.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux fois plus de chiffres après la virgule dans le carré que dans le nombre : compte-les."
+			}
+		},
+		{
+			"description": "Erreur prévue : Double au lieu du carré",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"d": "10",
+				"sg": "-1",
+				"x0": "-0.3"
+			},
+			"answers": ["-0.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Élever au carré, c'est multiplier le nombre par lui-même, pas par $2$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Double au lieu du carré (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"d": "10",
+				"sg": "1",
+				"x0": "0.2"
+			},
+			"answers": ["0.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux fois plus de chiffres après la virgule dans le carré que dans le nombre : compte-les."
+			}
+		},
+		{
+			"description": "Erreur prévue : Signe gardé",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"d": "10",
+				"sg": "-1",
+				"x0": "-0.3"
+			},
+			"answers": ["-0.09"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un carré n'est jamais négatif : le produit de deux nombres négatifs est positif."
+			}
+		},
+		{
+			"description": "Erreur prévue : Signe gardé (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"d": "10",
+				"sg": "1",
+				"x0": "0.3"
+			},
+			"answers": ["0.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux fois plus de chiffres après la virgule dans le carré que dans le nombre : compte-les."
+			}
+		}
+	]
+}

@@ -4,10 +4,15 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : composition validée (2026-12-15) ; phase 0 du lot proposée (validation 3) · **Prochaine action** : la
-  réponse de David, puis le worktree du lot · **En attente de David** : la phase 0 ci-dessous ·
-  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** : aucun (journal sur
-  `main`).
+- **État** : lot (17 neufs, 31 publiés complétés) essayé en base locale : 17 brouillons créés, relance sans écriture,
+  aperçu sans erreur de console ; PR du lot ouverte (sans revue de code : contenu), CI surveillée par `pr:merger` ·
+  **Prochaine action** : après le merge, worktree de rangement sur `origin/main`, puis commande à David :
+  `create-questions --dir <chemin absolu>/scripts/questions/2-series-reference --publier` (brouillons en prod) ;
+  `update-published-questions.ts` lot `series-2de-reference` (31 publiés) ; migration de rangement · **En attente de
+  David** : rien · **Pièges en cours** : modèle de chapitre en `draft` ; A3 v2 (k = 0) a deux erreurs faibles (ℝ,
+  [0 ; +∞[) à montrer à David à la relecture ; P1 v1 dit « au plus » (inégalité large) ; V294 (message « borne »
+  générique sous l'erreur prévue d'un ensemble) au registre · **Worktree / branche** :
+  `../ubumaths-wt-series-seconde-reference` (`feat/series-seconde-reference`).
 
 ---
 
@@ -129,7 +134,8 @@ d'écriture, parcourues sur les tirages. Contenu : celui de la composition valid
 Points hors du chapitre : P1 sur 2-495 (« modéliser par des fonctions », ch. 2), seul point de modélisation, sur la
 notion « Généralités sur les fonctions » de son nœud. C6 et C8 sur un point d'équation : le BO ne donne ni définition
 ni courbe de la racine carrée et du cube. C5 rangé sous « valeur absolue › courbe » (nœud vide), point 2-333 sur la
-notion. Hors lot : `5eec6d7d` sans point, à relier à 2-329 ? (à dire, pas fait d'office).
+notion. `5eec6d7d` (« Relier une courbe à sa fonction de référence »), publié sans point : relié à 2-329 par la
+migration de rangement (David, 2026-12-15).
 
 **Erreurs prévues de 31 modèles publiés** (`export-question-templates.ts`, puis `update-published-questions.ts
 --publier` lancé par David) : confirmés par `question:specs` le 2026-12-15 (variations depuis 0 ; `70828a15` et
@@ -179,3 +185,27 @@ la PR du lot range les 17 neufs (question d'accès : aucune, seul le rangement d
   page.
 - 2026-12-15 : composition et trois recommandations validées par David (« je valide ») ; 31 publiés à compléter
   confirmés par `question:specs` ; phase 0 du lot proposée (17 neufs, 31 publiés).
+- 2026-12-15 : phase 0 validée par David (« oui »), avec le lien de `5eec6d7d` à 2-329. Worktree
+  `../ubumaths-wt-series-seconde-reference` ouvert ; 31 publiés exportés dans `scripts/questions/2-series-reference-publies/`,
+  lot `series-2de-reference` inscrit dans `update-published-questions.ts` ; quatre agents `pedagogy-expert` (C1–C11 ;
+  M1–M3, A2, A3, P1 ; publiés carré et inverse ; publiés valeur absolue, racine, cube, comparer).
+- 2026-12-15 : lot écrit par les quatre agents, relu. **17 neufs** (`series-seconde-reference-cours.py` : C1–C11 ;
+  `series-seconde-reference.py` : M1–M3, A2, A3, P1 → `scripts/questions/2-series-reference/`) : specs vertes, aucun
+  avertissement ; A2, A3, P1 : 3 erreurs par case, 134 tirages parcourus, 0 collision (arête 6 retirée de P1 v2). Écarts :
+  C3, exemple réécrit (« 1/(−1) = −1 < 1/1 = 1, l'ordre est conservé ») ; A2 v2 tire k = 0 ou un décimal négatif ; A3 v2
+  (k = 0) : ∅, ℝ, [0 ; +∞[ (les deux dernières faibles) ; P1 v1 « en m minutes au plus ». Simulation `create-questions` :
+  17 à créer, 0 en base. **31 publiés** (`series-seconde-reference-publies-a.py` : carré, inverse ;
+  `-publies-b.py` : valeur absolue, racine, cube, comparer → `scripts/questions/2-series-reference-publies/`, lot
+  `series-2de-reference`) : `--tirages` 0 collision ; seuls `expectedErrors` et les specs ajoutées changent (contrôle par
+  script contre l'export) ; simulation : 31 cibles, 298 preuves rouges, aucun refus. Avertissements gardés, avec raison :
+  `a1cd5403` v2 et `752c6c5e` v2 (minimum et abscisse valent 0 tous deux : aucune erreur d'élève ne se prévoit) ;
+  `37f39db3` v2, hors des séries (écartée par `variations`). Écarts aux pistes : `b0a94f05` 1/(a − b) remplacé par 0
+  (la case est un numérateur) ; `4014a007` troisième erreur = symétrie par rapport à y = −x ; quelques erreurs ajoutées
+  (« k pris positif », crochets, signe).
+- 2026-12-15 : essai en base locale sur une copie (scratchpad) : 17 brouillons créés, relance « 0 créés, 17 déjà en
+  base ». Aperçu admin `pnpm voir --petit` de C10, A2, A3, P1, M1 : 0 erreur de console. Joués dans Chrome : A2
+  (1/x = −4/7 : {−4/7} refusé avec son message, {−7/4} juste), A3 (|x| = 2/3 : {2/3} refusé avec son message,
+  {−2/3 ; 2/3} juste), P1 v1 (60 km en 45 min au plus : ]0 ; 80] refusé, message de la fonction inverse ; [80 ; +∞[
+  juste), M1 (x² < 16 : A refusé, B donnée juste). Sous l'erreur prévue, un second message générique (« La valeur de
+  la borne est incorrecte. », « Il manque une partie de la réunion ») : V294 au registre. C10 sous WebKit : verso en
+  miroir, déjà E108 ; recto correct sous Chrome.

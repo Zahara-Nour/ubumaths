@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction inverse > définition et courbe",
+		"point": "2-335"
+	},
+	"title": "Cours : la fonction inverse",
+	"description": "Carte de cours : fonction inverse définie sur ℝ \\ {0}, hyperbole symétrique par rapport à l'origine, signe de x, décroissante sur chaque intervalle mais pas sur ℝ \\ {0}",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur quel ensemble la fonction inverse est-elle définie ? À quoi ressemble sa courbe ? Quels sont son signe et son sens de variation ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **fonction inverse** est définie sur $\\mathbb{R}\\setminus\\{0\\}$ par $\\textcolor{{{color:primary.0}}}{f(x)=\\dfrac{1}{x}}$ : $0$ n'a pas d'inverse.",
+					"Sa courbe est une **hyperbole** en deux branches, symétrique par rapport à l'origine, car $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{-x}=-\\dfrac{1}{x}}$.\n\n```courbe\nx: -4 ; 4\ny: -4 ; 4\ngrille: 1 ; 1\nf(x) = 1/x   bleu\npoints: A(-1 ; -1), B(1 ; 1)\ntaille: petite\ndescription: Hyperbole en deux branches : pour x > 0, au-dessus de l'axe des abscisses ; pour x < 0, en dessous ; symétrique par rapport à l'origine, passe par (1 ; 1) et (−1 ; −1).\n```",
+					"**Signe** : $\\dfrac{1}{x}$ a $\\textcolor{{{color:primary.0}}}{\\text{le signe de x}}$ : négatif sur $\\left]-\\infty\\,;0\\right[$, positif sur $\\left]0\\,;+\\infty\\right[$.",
+					"**Variations** : la fonction inverse est décroissante sur $\\left]-\\infty\\,;0\\right[$ et décroissante sur $\\left]0\\,;+\\infty\\right[$, mais $\\textcolor{{{color:primary.0}}}{\\text{pas sur}}$ $\\mathbb{R}\\setminus\\{0\\}$ : $-1<1$ et $\\dfrac{1}{-1}=-1<\\dfrac{1}{1}=1$, l'ordre est conservé."
+				]
+			},
+			"hint": "Calcule les inverses de $-2$, $-1$, $1$ et $2$, et demande-toi ce qui se passe en $0$."
+		}
+	],
+	"testSpecs": []
+}

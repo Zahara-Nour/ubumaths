@@ -1,0 +1,193 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > variations",
+		"point": "2-355"
+	},
+	"title": "Cours : la fonction carré, vrai ou faux",
+	"description": "Vrai ou faux : (−3)² = −9, a < b ⇒ a² < b², décroissante sur ]−∞ ; 0], x² ⩾ x, opposés de même carré",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Vrai ou faux : $(-3)^2=-9$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$(-3)^2=(-3)\\times(-3)=\\textcolor{{{color:primary.0}}}{9}$ : un carré n'est jamais négatif.",
+					"Le piège : $-3^2$, sans parenthèses, vaut $-(3^2)=-9$ ; c'est ce que donne la calculatrice si on oublie les parenthèses."
+				]
+			},
+			"hint": "Teste l'affirmation sur quelques nombres, négatifs ou compris entre $0$ et $1$, ou pense à la parabole."
+		},
+		{
+			"statement": "Vrai ou faux : pour tous réels $a$ et $b$, si $a<b$, alors $a^2<b^2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Contre-exemple : $-3<1$, mais $(-3)^2=9$ et $1^2=1$ : $\\textcolor{{{color:primary.0}}}{9>1}$.",
+					"La fonction carré n'est croissante que sur $\\left[0\\,;+\\infty\\right[$ : sur $\\left]-\\infty\\,;0\\right]$, elle $\\textcolor{{{color:primary.0}}}{\\text{renverse l'ordre}}$."
+				]
+			},
+			"hint": "Teste l'affirmation sur quelques nombres, négatifs ou compris entre $0$ et $1$, ou pense à la parabole."
+		},
+		{
+			"statement": "Vrai ou faux : la fonction carré est décroissante sur $\\left]-\\infty\\,;0\\right]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Sur $\\left]-\\infty\\,;0\\right]$, la parabole descend jusqu'à l'origine : par exemple $-3<-1$ et $\\textcolor{{{color:primary.0}}}{(-3)^2=9>(-1)^2=1}$."
+				]
+			},
+			"hint": "Teste l'affirmation sur quelques nombres, négatifs ou compris entre $0$ et $1$, ou pense à la parabole."
+		},
+		{
+			"statement": "Vrai ou faux : pour tout réel $x$, $x^2\\geqslant x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Contre-exemple : $\\textcolor{{{color:primary.0}}}{0{,}5^2=0{,}25<0{,}5}$.",
+					"Sur $\\left]0\\,;1\\right[$, $x^2<x$ : élever au carré un nombre entre $0$ et $1$ le rend plus petit."
+				]
+			},
+			"hint": "Teste l'affirmation sur quelques nombres, négatifs ou compris entre $0$ et $1$, ou pense à la parabole."
+		},
+		{
+			"statement": "Vrai ou faux : deux nombres opposés ont le même carré.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Pour tout réel $x$, $\\textcolor{{{color:primary.0}}}{(-x)^2=x^2}$ : par exemple $(-4)^2=4^2=16$. C'est pourquoi la parabole est symétrique par rapport à l'axe des ordonnées."
+				]
+			},
+			"hint": "Teste l'affirmation sur quelques nombres, négatifs ou compris entre $0$ et $1$, ou pense à la parabole."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
