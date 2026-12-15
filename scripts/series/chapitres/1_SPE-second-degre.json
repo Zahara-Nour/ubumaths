@@ -101,6 +101,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : la fonction carré",
+					"templateId": "88e0b0b9-e816-496e-82bd-ec82ffef749a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction carré, vrai ou faux",
+					"templateId": "f4fd3a1a-deab-432d-bb08-cc106d8a0416",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "La fonction carré",
 					"templateId": "602bd8d7-589e-4bf5-9b8c-40f113b5e219",
 					"quantity": 1,
