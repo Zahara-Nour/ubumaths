@@ -109,3 +109,6 @@ PR 2 automatismes du jour · PR 3 contrôle annoncé (si Q5 B, avec sa propre ph
   les niveaux de la 6e à la Tle : 6e 39 points (60 modèles publiés), 5e 49, 4e 53, 3e 43,
   2de 120 (383 modèles), 1re spé 189 (541), 1re gén. 166, 1re techno 181, Tle spé 200,
   Tle compl. 193, Tle techno 138. Classes actives : 1re spé ×3, 2de, 3e ×2, 6e, Tle compl.
+- **Q4a → A, Q4b → A (2026-12-15, « je valide tes propositions »)** : ligne « Automatismes » en
+  **1re seulement** (gén., spé, techno), élargissable ensuite ; questions tirées de **tous** les
+  automatismes du niveau, vus en classe ou non (entraînement à l'exercice de l'épreuve anticipée).
