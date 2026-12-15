@@ -23,6 +23,12 @@
 
 ## Élèves : travail et révision
 
+- **« Aujourd'hui » dans « Mon travail »** (décidé le 2026-12-10, Q4 du chantier `mon-travail`) :
+  quoi faire ce jour, avec ce qui est dû au prochain cours, les cartes de révision, l'automatisme,
+  préparer le contrôle. Bâti sur « Mon travail », qui l'accueillera. D'ici là, « Mon travail » a un
+  simple encart vers « Mes révisions », sans nombre de cartes (D54, David le 2026-12-15 : un nombre
+  peut faire peur à l'élève). Détail : [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)
+  (Q4), [mon-travail](../archive/wip/mon-travail-progress.md).
 - **Indices et rappels du Palotin** (2026-11-11) : indices pendant une question, rappels (devoirs à
   rendre, révisions dues). Ouvrable. Journal : [palotins](../archive/palotins-progress.md).
 - **Refaire la page de choix du Palotin** (2026-12-08) : l'élève neuf reçoit un Palotin au hasard et
