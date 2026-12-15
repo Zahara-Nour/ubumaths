@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, découpage et composition proposés._
+_Mis à jour le 2026-12-15, composition validée, phases 0 proposées._
 
-- **État** : découpage et composition proposés sur une page à cocher · **Prochaine action** : à la validation, phase 0
-  du lot (12 modèles neufs) et des erreurs prévues (21 modèles publiés) · **En attente de David** : les 4 questions
-  ci-dessous · **Pièges en cours** : 0 chapitre de classe lié au modèle · **Worktree / branche** : aucun (journal
-  sur `main`).
+- **État** : composition validée (4 × oui) ; phases 0 du lot (12 modèles neufs) et des erreurs prévues (21 modèles
+  publiés) proposées · **Prochaine action** : à la validation, worktree `../ubumaths-wt-series-1gen-lineaire`,
+  générateur `docs/wip/questions/series-1gen-lineaire.py` · **En attente de David** : les deux phases 0 · **Pièges en
+  cours** : 0 chapitre de classe lié au modèle · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -61,7 +61,7 @@ affine, P1 Celsius-Fahrenheit, P2 niveau des océans, P3 offre et demande, P4 se
 Écartés : sommes de termes (hors programme), démonstrations, algorithmes, les modèles qui parlent de taux constant ou
 de géométrique (ch. 4), doublons.
 
-### Questions posées à David
+### Questions posées à David (réponse : oui aux quatre, 2026-12-15)
 
 1. Découpage et composition : oui ? Recommandation : oui.
 2. `niveauxAcceptes` : `1_SPE`, `1_TECHNO`, `2`, `3` (Cours et Méthodes empruntés) ; Préparation
@@ -71,6 +71,83 @@ de géométrique (ch. 4), doublons.
 4. L'impôt sur le revenu (fonction affine par morceaux, situation du BO) : écarté, ou une série « Pour aller plus
    loin » de la partie 3 ? Recommandation : écarté (situation, pas contenu exigible).
 
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-15)
+
+12 modèles neufs, `grades: ['1_GEN']`, `level` 1. Rédaction selon
+[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou au lieu d'une question, consignes à
+l'impératif ; aucune consigne commune ne s'applique ici (énoncés en contexte). Notation `u(n)` dans les énoncés neufs,
+`u_n` en rappel quand la série emprunte des modèles qui l'écrivent ainsi. Nœud et point : le point est sur le nœud
+ou sur sa notion (`node_id` lu en prod). Les cases à choix, à associer ou à ranger n'ont pas d'erreur prévue : le
+piège de chaque option est dit dans la correction. Chaque case à saisir a trois erreurs prévues, vérifiées sur tous
+les tirages (aucune n'égale la bonne réponse, deux erreurs d'une case ne tombent pas sur le même nombre).
+
+| #   | Titre                                                 | Forme                    | Ce qu'il demande                                                                                                                                                                                                                                                                  | Nœud · point                             |
+| --- | ----------------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| C1  | Cours : sens de variation d'une fonction affine       | choix, 3 var.            | f(x) = mx + p avec m > 0 / m < 0 / m = 0 : croissante, décroissante, constante ; v3 : la suite arithmétique de raison r et la fonction x ↦ rx + u(0) ont le même sens de variation. Pièges : le signe de p, « on ne peut pas savoir »                                             | expression et droite · 1GEN-051          |
+| C2  | Cours : phénomène discret ou continu ?                | associer, 2 var.         | 4 situations → « suite arithmétique » ou « fonction affine » : versement chaque mois, prix selon les km parcourus, rangs d'un théâtre, Celsius → Fahrenheit, niveau des océans relevé chaque année ou au fil du temps                                                             | Modèles d'évolution · 1GEN-017           |
+| C3  | Cours : croissance linéaire, vrai ou faux             | vrai/faux, 4 var.        | même quantité ajoutée à pas constant → croissance linéaire (V) ; doubler chaque année est linéaire (F) ; les points d'une croissance linéaire sont alignés (V) ; +3 par an, donc +30 en 10 ans (V)                                                                                | Modèles d'évolution · 1GEN-017           |
+| M1  | Méthode : quel calcul pour un terme de rang donné ?   | choix simple, 3 var.     | u(0) et r connus, u(50) = u(0) + 50r ; u(1) et r connus, u(50) = u(1) + 49r ; u(3) et u(7) connus : d'abord r = (u(7) − u(3))/4. Pièges : u(0) + 49r, u(1) + 50r, 50r, calculer les termes un par un                                                                              | terme général · 1GEN-049 (sur la notion) |
+| M2  | Méthode : suite arithmétique ou fonction affine ?     | choix simple, 3 var.     | une situation : quel modèle et pourquoi (relevé à chaque étape → u(n) = u(0) + nr ; grandeur qui varie en continu → f(x) = mx + p). Pièges : r et u(0) échangés, mauvais pas de temps, un modèle linéaire pour un pourcentage                                                     | Modèles d'évolution · 1GEN-048           |
+| M3  | Méthode : un relevé est-il linéaire ?                 | choix simple, 3 var.     | pas constant → comparer les écarts successifs ; pas irrégulier → comparer les taux Δy/Δx ; nuage → points alignés. Pièges : comparer les quotients, seulement le premier et le dernier relevé                                                                                     | Modèles d'évolution · 1GEN-017           |
+| M4  | Méthode : problème de seuil d'une croissance linéaire | étapes à ranger, 2 var.  | discret : u(n) = u(0) + nr, poser u(n) > S, résoudre n > …, prendre le plus petit entier ; continu : f(x) = mx + p, poser f(x) ⩾ S, résoudre, conclure dans le contexte                                                                                                           | seuil · 1GEN-021                         |
+| A1  | Seuil d'une fonction affine                           | saisie, 2 var.           | « f(x) = mx + p. On a f(x) ⩾ S dès que x ⩾ ? » (m > 0) ; v2 m < 0, « f(x) ⩽ S dès que x ⩾ ? ». Valeur décimale exacte (tirages choisis). Erreurs : (S + p)/m, S/m − p, (S − p) × m (v2 : aussi −(S − p)/m à la place de la 3e)                                                    | seuil · 1GEN-021                         |
+| P1  | Problème : degrés Celsius et Fahrenheit               | saisie, 3 var.           | v1 : 0 °C = 32 °F et 100 °C = 212 °F, « F = ? » (1,8C + 32) ; erreurs 1,8C, 32C + 1,8, 2,12C + 32. v2 : convertir C tiré en °F ; erreurs 1,8C, 1,8(C + 32), C + 32. v3 : température égale dans les deux échelles (−40) ; erreurs 40, −32/1,8 ≈ −17,8, 32/2,8 ≈ 11,4              | Modèles d'évolution · 1GEN-048           |
+| P2  | Problème : niveau moyen des océans                    | saisie, 3 var.           | hausse de r mm par an depuis une année de référence. v1 : niveau (écart en mm) en une année donnée, h0 + rΔ ; erreurs rΔ, h0 + r(Δ + 1), h0 + r(Δ − 1). v2 : hausse sur une période, rΔ ; erreurs r(Δ + 1), r, Δ. v3 : r par deux relevés, Δh/Δt ; erreurs Δh, Δt/Δh, Δh/(Δt + 1) | Modèles d'évolution · 1GEN-048           |
+| P3  | Problème : offre et demande                           | saisie, 2 var. (2 cases) | offre O(p) = ap + b, demande D(p) = d − cp ; prix d'équilibre (d − b)/(a + c) ; erreurs (d − b)/(a − c), (d + b)/(a + c), (b − d)/(a + c) ; quantité échangée O(p*) ; erreurs p*, d, b                                                                                            | Modèles d'évolution · 1GEN-048           |
+| P4  | Problème de seuil d'une croissance linéaire           | saisie, 4 var.           | économies qui dépassent un prix, abonnement plus cher qu'un autre, niveau des océans qui dépasse une cote, réservoir qui se vide ; « au bout de ? mois/années ». Erreurs : N − 1, N + 1, le quotient non arrondi (S − u(0))/r                                                     | seuil · 1GEN-021                         |
+
+Titres vérifiés : aucun n'existe en prod (2026-12-15).
+
+## Erreurs prévues des modèles publiés repris : phase 0 (proposée le 2026-12-15)
+
+21 modèles, variations retenues seulement (numérotées depuis 1, comme dans l'appli). Trois erreurs par case, avec un
+message court qui dit l'erreur. Corrigé par `export-question-templates` puis `update-published-questions` (David lance
+`--publier`). Une erreur qui égale la bonne réponse sur un tirage est gardée par un `{{if}}`.
+
+| Modèle (id8) | Var. · case        | Erreurs prévues                                                                                     |
+| ------------ | ------------------ | --------------------------------------------------------------------------------------------------- |
+| 7703e625     | v1 bn + c          | b(a + c) ; ba (c oublié) ; b(a + 1) + c (rang suivant)                                              |
+| 7703e625     | v2 bn²             | (ba)² ; 2ab ; ba                                                                                    |
+| 7703e625     | v4 n² − bn         | 2a − ba (a² pris pour 2a) ; a² + ba ; a² − b                                                        |
+| 7247dbb0     | v1 terme suivant   | b − a (précédent) ; ab ; a (la raison)                                                              |
+| 337d31c3     | v1 terme précédent | b + a (suivant) ; a − b ; b (rien soustrait)                                                        |
+| 8ed02829     | v1 u(a + k)        | v + (k − 1)r ; v + (k + 1)r ; v + r                                                                 |
+| a8b51d16     | v1 u(b), b > a     | v + br ; v + (b − a − 1)r ; v + (b − a + 1)r                                                        |
+| a8b51d16     | v2 u(b), b < a     | v + kr (sens) ; v − (k − 1)r ; v − (k + 1)r                                                         |
+| 74333045     | v1 u_0 + ?         | (n − 1)r ; n + r ; r                                                                                |
+| 74333045     | v2 u_1 + ?         | nr ; (n + 1)r ; r                                                                                   |
+| 45da9678     | v1 a + rn          | r + an (échangés) ; a + r + rn (départ à u_1) ; a + n                                               |
+| 45da9678     | v4 u_1 = a         | a + rn (décalage oublié) ; r + an ; a + r + rn                                                      |
+| c23840b6     | v1 raison          | (b − a)d (écart non divisé) ; −d ; écart divisé par b − a + 1                                       |
+| 1315d326     | v1 raison          | −d ; c + d (le terme) ; c                                                                           |
+| 0af4bf32     | v1 a + bn          | b + an ; a + b + bn (départ à u_1) ; bn (gardée si a ≠ 0)                                           |
+| 98c3f740     | v1 a + 9r          | a + 8r ; a + 10r ; 9r                                                                               |
+| 98c3f740     | v2 r               | 5r (variation totale) ; −r ; 5r/6 (six années comptées)                                             |
+| 98c3f740     | v3 a + (k − 1)r    | a + kr ; (k − 1)r ; ak                                                                              |
+| 8d4e5302     | v1 u0 · r          | u0 : a + r (u1 lu), r, −a · r : −r, a + r, 1/r                                                      |
+| 8d4e5302     | v2 u0 · r = s/2    | u0 : a + s/2, s/2, −a · r : s (un carreau pour 1), −s/2, 2s                                         |
+| e17ce5be     | v1 f(c)            | (c − b)/a (antécédent lu) ; ac ; b                                                                  |
+| e17ce5be     | v2 antécédent      | f(c) lu à la place ; −c ; b                                                                         |
+| e17ce5be     | v3 ax + b          | bx + a ; −ax + b ; ax − b                                                                           |
+| 89594aa7     | v1 3k + 1          | 3k ; 4k ; 3k + 4 (étape suivante)                                                                   |
+| 89594aa7     | v2 4k + 1          | 4k ; 5k ; 4k + 5                                                                                    |
+| 05edc72b     | v1 3n + 4 − 3p     | 3n ; 4n ; l'autre départ (3n + 1 ↔ 3n + 4)                                                          |
+| 05edc72b     | v2 4n + 5 − 4p     | 4n ; 5n ; l'autre départ (4n + 1 ↔ 4n + 5)                                                          |
+| 7d6cf480     | v2 dy/dx           | dx/dy ; −dy/dx ; dy                                                                                 |
+| eb9517ed     | v1, v2 seuil N     | N − 1 (dernier rang qui ne dépasse pas) ; (A − a)/r non arrondi ; seuil sans le premier terme (A/r) |
+| bd27e002     | v2 ax + b          | bx + a ; ax ; ax + (a + b) (u1 pris pour l'ordonnée à l'origine)                                    |
+| bd27e002     | v3 par u2 et u6    | 4ax + b' (écart non divisé) ; ax + u2 ; bx + a                                                      |
+| 65e96f31     | v1 a + rn          | r + an ; a − r + rn ; rn (gardée si a ≠ 0)                                                          |
+| 373fc5b4     | v1 u_1 = c         | c + rn (décalage oublié) ; c + r + rn ; r + cn                                                      |
+| 373fc5b4     | v2 u_p = c         | c + rn ; c + pr + rn ; c − (p − 1)r + rn                                                            |
+| 103cf8d9     | v1 capital         | Cnt/100 (intérêts seuls) ; C(1 + t/100)ⁿ (intérêts composés) ; C(1 + t/100) (une seule année)       |
+
+### Questions posées à David
+
+1. Phase 0 du lot (12 modèles) : oui ? Recommandation : oui.
+2. Phase 0 des erreurs prévues (21 modèles publiés) : oui ? Recommandation : oui.
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé, 15 points, 55 modèles retenus exportés et lus ; composition et page publiées.
+- 2026-12-15 : composition validée par David (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
