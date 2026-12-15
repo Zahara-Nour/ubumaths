@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, brouillons créés, migration de rangement écrite._
+_Mis à jour le 2026-12-15, migration de rangement mergée (#4141)._
 
-- **État** : #4137 mergée ; 14 brouillons créés en prod et 13 publiés complétés (par David) ; migration de rangement
-  sur `feat/series-seconde-droites-rangement` · **Prochaine action** : PR de la migration, merge, `db:migrate` par
-  David, puis relecture des 14 brouillons dans `/dev/modeles` · **En attente de David** : `db:migrate` après le merge ·
-  **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
-  `../ubumaths-wt-series-seconde-droites-rangement`, `feat/series-seconde-droites-rangement`.
+- **État** : 14 brouillons en prod, 13 publiés complétés ; migration `20261215125439` mergée, pas encore jouée en prod
+  (Supabase en maintenance programmée jusqu'à 15 h GMT le 2026-12-15) · **Prochaine action** : après la maintenance,
+  lire `migration list --linked` (seule `20261215125439` en attente ?), puis `db:migrate` par David, vérifier le
+  rangement en prod, relecture des 14 brouillons dans `/dev/modeles?noeud=2&statut=draft` · **En attente de David** :
+  `db:migrate` · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
+  aucun.
 
 ---
 
@@ -160,3 +161,5 @@ series-2de-droites --publier` (13/13 modifiés, relus conformes). Migration
   (non bloquant : état prod non relu, MCP en panne ; les gardes arrêtent la migration si un modèle est déjà rangé ou
   tagué, et `create-questions` force le statut `draft`). Question d'accès : aucune policy ne change, personne ne gagne
   ni ne perd de lecture ; les brouillons restent invisibles aux élèves.
+- 2026-12-15 : #4141 mergée (migration de rangement). Prod injoignable (maintenance Supabase jusqu'à 15 h GMT) :
+  `migration list --linked` et `db:migrate` reportés.
