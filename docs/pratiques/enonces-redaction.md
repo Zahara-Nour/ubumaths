@@ -1,5 +1,6 @@
 ---
-couvre: []
+couvre:
+  - src/lib/questions/review/statement-style.ts
 verifie: 2026-12-15
 ---
 
@@ -108,6 +109,20 @@ Ces trois points sont du code (étape 4 du chantier `corrections-modeles`), pas 
   ranger), figure à compléter.
 - Le contexte d'un problème (données, situation) reste avant la phrase à trou.
 - La consigne d'exercice commune à une série imprimée (`exerciseInstruction`) n'est pas l'énoncé.
+
+## La garde
+
+`create-questions` lit ces règles (`statementStyleIssues`, `src/lib/questions/review/statement-style.ts`) :
+consigne commune en tête d'un énoncé fait de formules seules, consigne d'exercice hors de la liste, consigne à
+l'infinitif (le verbe suivi d'un point, de deux-points ou d'une formule qui finit la phrase), « Résous dans
+ℝ », équation de lycée à case `x = ?` (le modèle n'a que des classes de lycée, et sa consigne est « Résous »,
+ou deux cases séparées par « ou »). Un écart **refuse** un modèle neuf, il n'est qu'un avertissement pour un
+modèle déjà en base. `checkTemplate` ne la lit pas : la publication d'un modèle par le prof, dans l'éditeur,
+n'y est pas soumise.
+
+Mesure du 2026-12-15 sur les 4 052 modèles publiés de la prod : 528 avec au moins un écart (478 consignes
+communes dans l'énoncé, 48 « Résous dans ℝ », 12 équations de lycée à case `x = ?`, 1 consigne d'exercice à
+l'infinitif), 0 consigne commune suivie de mots hors des formules après le resserrement de la règle.
 
 ## Rendu vérifié
 

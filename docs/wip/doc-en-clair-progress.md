@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot exercices (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot exercices et la PR #4125 (image en grand au clic)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -16,12 +16,12 @@ _Mis à jour le 2026-12-15, après le lot exercices (commit direct sur `main`)._
   `zone=` plus haute que l'écran sort blanche ; regarder chaque image ; compte `eleve` = `eleve01` ;
   données locales hors seed listées dans `pratiques/captures-de-la-doc.md` ; rendu de la page
   Documentation : `pnpm voir … --chrome` (en WebKit, les images différées sortent vides). ·
-  **Worktree / branche** : travailler dans `ubumaths-wt-doc-en-clair-exercices`
-  (`docs/doc-en-clair-exercices`, partie d'`origin/main`, rien de commité dessus ; il garde des
-  copies de `exercices.md` et des 4 images `exercice-*`, identiques à `main`). L'ancien
-  `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`, 40 commits de retard, copies de
-  `questions.md` et images `question-*` identiques à `main`) et l'ancienne branche
-  `docs/doc-en-clair-cahier` : à retirer avec l'accord de David en fin de chantier.
+  **Worktree / branche** : aucun pour la suite : en créer un neuf (`docs/doc-en-clair-<doc>`)
+  depuis `origin/main`. `ubumaths-wt-doc-en-clair-exercices` retiré par `pr:merger` (#4125), mais
+  son dossier reste (`.svelte-kit`, `.vite` : à effacer avec l'accord de David) et son lien `:8444`
+  reste listé (serveur arrêté). L'ancien `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`,
+  copies identiques à `main`) et la branche `docs/doc-en-clair-cahier` : à retirer avec l'accord de
+  David en fin de chantier.
 
 ## Demande de David (2026-12-14)
 
@@ -418,3 +418,10 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   sur téléphone (44 Ko).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chromium par `pnpm voir --chrome`) :
   texte et images, 0 erreur de console. Revue : aucune (doc seule).
+
+## PR #4125 — une image de la doc s'ouvre en grand (2026-12-15)
+
+- Demande de David en regardant le lot exercices. `parseMarkdown` met chaque image embarquée dans
+  un bouton « Agrandir l’image : … » ; `DocArticle.svelte` l'ouvre dans une fenêtre (95 % × 85 %
+  de l'écran, texte en légende). Vu à l'écran (Playwright Chromium) : clic, clavier, Échap, 0
+  erreur. Revue `code-reviewer` (Sonnet) : rien de bloquant. Mergée.

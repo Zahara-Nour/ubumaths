@@ -311,6 +311,18 @@ describe('parseMarkdown : images', () => {
 		expect(doc.html).toContain('loading="lazy"');
 	});
 
+	it('une image embarquée est dans un bouton « Agrandir » (la page l’ouvre en grand)', async () => {
+		const doc = await parseMarkdown(
+			'# T\n\n![La page du parent](images/carnet.webp)\n',
+			'systeme/x.md',
+			PUBLIEES,
+			IMAGES
+		);
+		expect(doc.html).toMatch(
+			/<button type="button" class="doc-image-zoom" aria-label="Agrandir l’image : La page du parent"><img [^>]*><\/button>/
+		);
+	});
+
 	it('une image non embarquée (externe, svg, inconnue) : un lien vers GitHub ou l’adresse, jamais <img>', async () => {
 		const doc = await parseMarkdown(
 			'# T\n\n![schéma](images/schema.svg) ![loin](https://exemple.test/a.png)\n',

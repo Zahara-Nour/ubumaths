@@ -368,7 +368,13 @@ _Vérifié le 2026-12-08._
   embarquée devient un lien (GitHub, ou l'adresse) portant son texte. Une image citée mais absente du disque n'est pas importée (avertissement du plugin) : elle devient un lien, la page ne tombe pas. Chemin décodé (`%20`). Poids mesuré le 2026-12-14 : l'adaptateur Vercel copie tout asset importé
   côté serveur dans la fonction (avatars et polices KaTeX déjà), donc chaque image compte deux
   fois, dans les fichiers statiques et dans la fonction (96 Mo, plafond 250 Mo).
-  Limite : les liens HTML bruts (`<a href>`, `<img src>`) ne sont pas résolus. _Vérifié le 2026-12-14._
+  **Agrandir** (2026-12-15) : chaque image embarquée est dans un bouton `.doc-image-zoom`
+  (« Agrandir l’image : <texte> ») ; un clic, ou Entrée au clavier, l'ouvre en grand dans une
+  fenêtre (`Dialog`, jusqu'à 95 % de la largeur et 85 % de la hauteur de l'écran, son texte en
+  légende) ; Échap ou un clic hors de l'image la ferme. Un seul écouteur par texte
+  (`zoomImagesOnClick`, attachement de `DocArticle.svelte`). Limite : une image dans un lien
+  (`[![…](…)](…)`) donnerait un bouton dans un lien ; aucune doc ne le fait.
+  Limite : les liens HTML bruts (`<a href>`, `<img src>`) ne sont pas résolus. _Vérifié le 2026-12-15._
 
 - `/dev/*` (admin seul, hors du tableau de bord) : pages d'essai (session, RLS, avatar, roue,
   PDF Typst et LaTeX, MathField, carte question, éditeur riche…), listées par `/dev`. Plus rien
