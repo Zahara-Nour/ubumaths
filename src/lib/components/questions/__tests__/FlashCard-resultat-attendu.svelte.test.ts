@@ -230,6 +230,31 @@ describe('FlashCard — verso sans réponse : le résultat attendu seul (3c)', (
 	});
 });
 
+describe('FlashCard — recto : formule seule sur sa ligne centrée', () => {
+	const lines = instance({
+		statement: resolvedMarkdown(
+			'Complète.\n\n$7 + \\placeholder[0]{} = 10$\n\nPuis $\\placeholder[1]{} \\times 2 = 8$'
+		),
+		blanks: [
+			{ expectedAnswer: '3', expectedAnswerLatex: '3', type: 'math' },
+			{ expectedAnswer: '4', expectedAnswerLatex: '4', type: 'math' }
+		]
+	});
+
+	it('la ligne « formule seule » au centre, le texte et la ligne mixte à gauche', async () => {
+		const { container } = await show({ instance: lines });
+		const paragraphs = [...front(container).querySelectorAll<HTMLElement>('.statement-content p')];
+		const align = (text: string) => {
+			const p = paragraphs.find((el) => (el.textContent ?? '').includes(text));
+			expect(p, text).toBeDefined();
+			return getComputedStyle(p!).textAlign;
+		};
+		expect(align('Complète')).not.toBe('center');
+		expect(align('= 10')).toBe('center');
+		expect(align('Puis')).not.toBe('center');
+	});
+});
+
 describe('FlashCard interactive — verso avec la réponse de l’élève (R1-R7)', () => {
 	it('R1 faux : `3 + 5 ≠ 9`, puis `= 8` encadré, statut global « Faux »', async () => {
 		const { container } = await show({ instance: calc, interactive: true });

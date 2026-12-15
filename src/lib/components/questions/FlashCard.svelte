@@ -823,6 +823,12 @@
 		background: var(--color-answer-incorrect);
 	}
 
+	/* Recto : une ligne faite d'une seule formule est centrée, comme une formule
+	   en `$$` (David, 2026-12-15) ; le texte et les lignes mixtes restent à gauche */
+	.statement-content :global(p[data-formula-only]) {
+		text-align: center;
+	}
+
 	.statement-section,
 	.answer-section,
 	.answer-comparison,
