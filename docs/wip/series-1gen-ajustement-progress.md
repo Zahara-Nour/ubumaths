@@ -2,12 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, composition validée, phases 0 proposées._
+_Mis à jour le 2026-12-15, lot complet, PR ouverte._
 
-- **État** : composition validée (4 × oui) ; phases 0 du lot (9 neufs) et des erreurs prévues (9 publiés + énoncé
-  de `ffabe2ce`) proposées · **Prochaine action** : après le « oui », worktree `series-1gen-ajustement`, générateur
-  du lot · **En attente de David** : les deux phases 0 · **Pièges** : `ffabe2ce` (Tle comp.) n'affiche pas l'année
-  (V307, corrigé dans le lot) · **Worktree** : aucun (journal sur `main`).
+- **État** : 9 neufs (`scripts/questions/1gen-series-ajustement/`) et erreurs prévues des 9 publiés + énoncé de
+  `ffabe2ce` (`scripts/questions/1gen-series-ajustement-publies/`, lot `series-1gen-ajustement`) prêts ; specs vertes,
+  simulations prod OK ; fichier des séries essayé en local (23 séries, relance sans écriture, page vue) ·
+  **Prochaine action** : PR du lot mergée → David crée les brouillons (`create-questions --publier`, chemin absolu
+  du worktree) et lance `update-published-questions --lot series-1gen-ajustement --publier` ; puis migration de
+  rangement · **En attente de David** : ces deux écritures en prod · **Pièges** : ids des brouillons écrits dans le
+  worktree ; générateur des publiés à relancer → `pnpm format` du dossier · **Worktree** :
+  `../ubumaths-wt-series-1gen-ajustement`, branche `feat/series-1gen-ajustement`, serveur de dev sur 5180.
 
 ---
 
@@ -134,7 +138,7 @@ Corrigé par `export-question-templates` puis `update-published-questions` (Davi
 | ed96107e     | v1 % de garçons demi-pensionnaires | % sur l'effectif total ; part des garçons parmi les demi-pensionnaires ; l'effectif            |
 | ed96107e     | v2 fréquence des filles (externes) | filles externes ÷ total des filles ; ÷ effectif total ; garçons externes ÷ externes            |
 
-### Questions posées à David
+### Questions posées à David (réponse : oui aux deux, 2026-12-15)
 
 1. Phase 0 du lot (9 modèles) : oui ? Recommandation : oui.
 2. Phase 0 des erreurs prévues (9 publiés) et correction de l'énoncé de `ffabe2ce` : oui ? Recommandation : oui.
@@ -144,3 +148,13 @@ Corrigé par `export-question-templates` puis `update-published-questions` (Davi
 - 2026-12-15 : chapitre retrouvé, 9 points, 40 modèles exportés et lus ; défaut de `ffabe2ce` inscrit (V307) ;
   composition et page publiées.
 - 2026-12-15 : composition validée par David (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
+- 2026-12-15 : phases 0 validées par David (« oui ») ; worktree ouvert ; 9 neufs écrits
+  ([générateur](questions/series-1gen-ajustement.py)), erreurs vérifiées sur tous les tirages, specs vertes,
+  simulation prod OK. Écarts à la phase 0 : P1, conclusion réaliste selon le contexte (v1 : les vaccinés sont moins
+  souvent malades, mais plus nombreux parmi les malades ; v2 : les diplômés ont plus souvent un emploi ; v3 : les deux
+  sens), choix mélangés ; P2, tableau vertical (vu sur iPhone SE).
+- 2026-12-15 : erreurs prévues des 9 publiés (agent, [générateur](questions/series-1gen-ajustement-publies.py)) :
+  113 specs ajoutées, aucune erreur retirée, gardes `{{if}}` (2405ca31 : 3 erreurs distinctes sur ~48 % des tirages,
+  2 sur ~47 %, effectifs de 12) ; 3fec6b41 v6 : repli de la troncature = valeur non arrondie (erreur hors phase 0) ;
+  `ffabe2ce` v1 à v3 : `${{Y}}$`. Simulation `update-published-questions` : 10 cibles. Fichier des séries : générateur
+  prêt ([fichier](questions/series-1gen-ajustement-fichier.py)), essai local OK (23 séries, page prof vue).

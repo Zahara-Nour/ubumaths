@@ -1,0 +1,264 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "1GEN-001"
+	},
+	"title": "Cours : tableau croisé, vrai ou faux",
+	"description": "Vrai ou faux sur un tableau croisé sexe × régime : ce que compte une case, le total d'une ligne, l'effectif total (piège : total d'une ligne + total d'une colonne), somme des marges",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le tableau croisé ci-dessous répartit les élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Interne\nFilles = {{fx}} ; {{fi}}\nGarçons = {{gx}} ; {{gi}}\ncoin: Sexe \\ Régime\n```\n\nVrai ou faux : le nombre ${{fi}}$ compte les élèves qui sont à la fois des filles et des internes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "fx",
+					"expression": "20..60"
+				},
+				{
+					"name": "fi",
+					"expression": "5..30"
+				},
+				{
+					"name": "gx",
+					"expression": "20..60"
+				},
+				{
+					"name": "gi",
+					"expression": "5..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une case croise une ligne et une colonne : ${{fi}}$ compte les élèves qui ont $\\textcolor{{{color:primary.0}}}{\\text{les deux modalités}}$, fille et interne."
+				]
+			},
+			"hint": "Une case croise une ligne et une colonne ; les totaux sont au bord du tableau."
+		},
+		{
+			"statement": "Le tableau croisé ci-dessous répartit les élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Interne\nFilles = {{fx}} ; {{fi}}\nGarçons = {{gx}} ; {{gi}}\ncoin: Sexe \\ Régime\n```\n\nVrai ou faux : le total de la ligne « Filles », ${{eval:fx+fi}}$, est la somme des cases de cette ligne.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "fx",
+					"expression": "20..60"
+				},
+				{
+					"name": "fi",
+					"expression": "5..30"
+				},
+				{
+					"name": "gx",
+					"expression": "20..60"
+				},
+				{
+					"name": "gi",
+					"expression": "5..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{fx}}+{{fi}}={{eval:fx+fi}}$ : le total d'une ligne est la $\\textcolor{{{color:primary.0}}}{\\text{somme de ses cases}}$. C'est l'effectif des filles, une marge du tableau."
+				]
+			},
+			"hint": "Une case croise une ligne et une colonne ; les totaux sont au bord du tableau."
+		},
+		{
+			"statement": "Le tableau croisé ci-dessous répartit les élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Interne\nFilles = {{fx}} ; {{fi}}\nGarçons = {{gx}} ; {{gi}}\ncoin: Sexe \\ Régime\n```\n\nVrai ou faux : l'effectif total du lycée est le total des filles plus le total des internes, ${{eval:fx+fi}}+{{eval:fi+gi}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "fx",
+					"expression": "20..60"
+				},
+				{
+					"name": "fi",
+					"expression": "5..30"
+				},
+				{
+					"name": "gx",
+					"expression": "20..60"
+				},
+				{
+					"name": "gi",
+					"expression": "5..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les filles internes seraient comptées deux fois. L'effectif total est le total des filles plus le $\\textcolor{{{color:primary.0}}}{\\text{total des garçons}}$ : ${{eval:fx+fi}}+{{eval:gx+gi}}={{eval:fx+fi+gx+gi}}$."
+				]
+			},
+			"hint": "Une case croise une ligne et une colonne ; les totaux sont au bord du tableau."
+		},
+		{
+			"statement": "Le tableau croisé ci-dessous répartit les élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Interne\nFilles = {{fx}} ; {{fi}}\nGarçons = {{gx}} ; {{gi}}\ncoin: Sexe \\ Régime\n```\n\nVrai ou faux : la somme des totaux des lignes est égale à la somme des totaux des colonnes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "fx",
+					"expression": "20..60"
+				},
+				{
+					"name": "fi",
+					"expression": "5..30"
+				},
+				{
+					"name": "gx",
+					"expression": "20..60"
+				},
+				{
+					"name": "gi",
+					"expression": "5..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les deux sommes comptent chaque élève une fois : elles valent toutes deux $\\textcolor{{{color:primary.0}}}{\\text{l'effectif total}}$, ${{eval:fx+fi+gx+gi}}$."
+				]
+			},
+			"hint": "Une case croise une ligne et une colonne ; les totaux sont au bord du tableau."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"fx": "42",
+				"fi": "18",
+				"gx": "35",
+				"gi": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"fx": "42",
+				"fi": "18",
+				"gx": "35",
+				"gi": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"fx": "42",
+				"fi": "18",
+				"gx": "35",
+				"gi": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"fx": "42",
+				"fi": "18",
+				"gx": "35",
+				"gi": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"fx": "42",
+				"fi": "18",
+				"gx": "35",
+				"gi": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"fx": "42",
+				"fi": "18",
+				"gx": "35",
+				"gi": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"fx": "42",
+				"fi": "18",
+				"gx": "35",
+				"gi": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"fx": "42",
+				"fi": "18",
+				"gx": "35",
+				"gi": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
