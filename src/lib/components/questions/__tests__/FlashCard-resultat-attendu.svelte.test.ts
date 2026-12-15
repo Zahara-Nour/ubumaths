@@ -422,4 +422,15 @@ describe('FlashCard interactive — le statut est sur le verso seulement', () =>
 		expect(front(container).querySelector('[data-testid="front-verdict"]')).toBeNull();
 		expect(front(container).textContent).not.toContain('Tentative');
 	});
+
+	// Recto après « Valider » : figé mais lisible, jamais grisé (David, 2026-12-15)
+	it('recto après « Valider » : une case texte n’est pas estompée', async () => {
+		const { container } = await show({ instance: twoTextBlanks, interactive: true });
+		const inputs = front(container).querySelectorAll<HTMLInputElement>('input');
+		await userEvent.fill(inputs[0], 'isocèle');
+		await userEvent.fill(inputs[1], 'carré');
+		await submit(container);
+		await expect.poll(() => inputs[0].disabled).toBe(true);
+		for (const input of inputs) expect(getComputedStyle(input).opacity).toBe('1');
+	});
 });

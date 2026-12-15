@@ -352,6 +352,13 @@
 		line-height: 1.4;
 	}
 
+	/* Formule figée (après « Valider », réponse enregistrée) : lisible, jamais
+	   estompée — MathLive pose `opacity: .5` sur `:host([disabled])` (David, 2026-12-15) */
+	:global(math-field.math-prompt-block[disabled]),
+	:global(math-field.math-prompt-inline[disabled]) {
+		opacity: 1;
+	}
+
 	/* Style the prompts (editable areas) */
 	:global(math-field[readonly] .ML__prompt) {
 		background-color: color-mix(in srgb, var(--color-muted) 30%, transparent);

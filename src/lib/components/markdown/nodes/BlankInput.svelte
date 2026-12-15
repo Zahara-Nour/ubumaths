@@ -103,8 +103,10 @@
 			'bg-background',
 			// Focus state
 			'focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1',
-			// Disabled state
-			'disabled:opacity-50 disabled:cursor-not-allowed',
+			// Désactivée : estompée seulement sans verdict ; après « Valider », la réponse
+			// jugée reste lisible (David, 2026-12-15)
+			'disabled:cursor-not-allowed',
+			!validationState && isCorrect !== false && 'disabled:opacity-50',
 			// Validation states
 			validationState === 'correct' && 'border-green-500/80 bg-green-500/10',
 			validationState === 'unoptimal' && 'border-warning/80 bg-warning/10',
