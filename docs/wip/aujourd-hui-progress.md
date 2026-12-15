@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phase 0 validée._
+_Mis à jour le 2026-12-15, PR 1 codée, revues en cours._
 
-- **État** : phase 0 **validée** (comportements 1–7, Q1–Q7 → A, Q4a/Q4b → A) ; PR 1 en cours.
-- **Prochaine action** : PR 1 (encadré + dû au prochain cours + révisions), tests d'abord.
-- **En attente de David** : Q8 (l'élève peut-il lire les dates de vacances de son école ?).
-- **Pièges** : D54 (pas de nombre de cartes) ; l'élève ne lit PAS `school_holidays` (aucune
-  policy élève, la lecture rend zéro ligne en silence) ; une séance future est un brouillon
-  masqué (ADR 0053), donc un contrôle à venir n'est pas connu de la base.
-- **Worktree / branche** : `../ubumaths-wt-aujourd-hui`, `feat/aujourd-hui`.
+- **État** : PR 1 codée sur la branche (règle pure + 20 tests, lecture serveur, `TodayCard`, migration
+  vacances élève, tests d'intégration verts, rendu vu sur iPhone, doc à jour) ; revues
+  `code-reviewer` + `security-auditor` lancées, PR pas encore ouverte.
+- **Prochaine action** : traiter les findings → ouvrir la PR → `pnpm pr:merger` → `db:migrate`
+  (additive, Q8 tranchée) → PR 2 (automatismes de 1re).
+- **En attente de David** : rien.
+- **Pièges** : D54 (pas de nombre) ; la ligne révisions compte aussi les cartes NOUVELLES des
+  paquets de chapitre (comme « Mes révisions ») ; une séance future est un brouillon masqué.
+- **Worktree / branche** : `../ubumaths-wt-aujourd-hui`, `feat/aujourd-hui` ; serveur de dev 5177.
 
 ## Origine
 
@@ -143,3 +145,16 @@ vacances, « prochain cours » tomberait sur un jour de vacances. Proposition : 
 le nom et les dates des vacances de l'année scolaire de son école** (« Vacances de Noël, du 19/12
 au 04/01 »), qu'il ne pouvait pas lire avant ; rien d'autre (ni les autres écoles, ni les
 classes). Migration additive (une policy de lecture), tests d'intégration rouges sans elle.
+
+- **Q8 → A (2026-12-15, « oui »)** : l'élève lit les vacances de son école. Migration
+  `20261215170547_eleve_lit_vacances_de_son_ecole.sql` ; preuve rouge : le test « l'élève voit les
+  vacances de SON école » de `teacher-multi-school-calendar.test.ts` échouait sans elle.
+
+### PR 1 — fait (2026-12-15)
+
+- `src/lib/utils/student-today.ts` (`buildToday`, `dueDateOf`) + 20 tests ;
+  `src/lib/server/student-today.ts` (`getStudentToday`) ; `TodayCard.svelte` + 5 tests de rendu ;
+  `tests/integration/aujourd-hui.test.ts` (vacances, veille des vacances, hors vacances) : verts.
+- Vu à l'écran (`pnpm voir`, iPhone, `eleve01`) : 3 travaux pour jeudi, « Et 2 autres », 0 erreur.
+  Les cartes de l'encadré sont les mêmes que celles des sections (comportement 1) : sur téléphone,
+  l'encadré occupe tout le premier écran.
