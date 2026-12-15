@@ -27,10 +27,7 @@
 			"correction": {
 				"steps": [
 					"Si la raison est ${{a}}$, le terme précédent est ${{b}}{{eval:-(a);+}}={{solution}}$."
-				],
-				"feedback": {
-					"correct": "Le terme précédent est {{answer}}."
-				}
+				]
 			}
 		}
 	],

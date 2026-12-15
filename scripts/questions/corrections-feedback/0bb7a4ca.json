@@ -22,7 +22,7 @@
 					"expectedAnswer": "{{eval:b[h]+d[min]}}"
 				}
 			],
-			"statement": "J'ai commencé à regarder un film à ${{a}}~\\unit{h}~{{c}}~\\unit{min}$, et je l'ai terminé à ${{q}}~\\unit{h}~{{r}}~\\unit{min}$. Quelle était la durée de ce film ? (n'oublie pas l'unité)\n\n$?$",
+			"statement": "J'ai commencé à regarder un film à ${{a}}~\\unit{h}~{{c}}~\\unit{min}$, et je l'ai terminé à ${{q}}~\\unit{h}~{{r}}~\\unit{min}$.\n\nLa durée de ce film est $?$ (n'oublie pas l'unité).",
 			"variables": [
 				{
 					"name": "a",
@@ -53,10 +53,7 @@
 				"steps": [
 					"{{if:{{c}}+{{d}}<60|${{a}}~\\unit{h}~{{c}}~\\unit{min} + {{b}}~\\unit{h}~{{d}}~\\unit{min} = {{q}}~\\unit{h}~{{r}}~\\unit{min}$|$$\\begin{align}{{q}}~\\unit{h}~{{r}}~\\unit{min} &= {{a}}~\\unit{h}~{{c}}~\\unit{min} + {{eval:60-c}}~\\unit{min} + {{b}}~\\unit{h} + {{eval:c+d-60}}~\\unit{min}\\\\ &= {{a}}~\\unit{h}~{{c}}~\\unit{min} + {{b}}~\\unit{h}~{{d}}~\\unit{min}\\end{align}$$}}",
 					"Le film a duré ${{b}}~\\unit{h}~{{d}}~\\unit{min}$."
-				],
-				"feedback": {
-					"correct": "La durée du film est de {{answer}}."
-				}
+				]
 			}
 		}
 	],

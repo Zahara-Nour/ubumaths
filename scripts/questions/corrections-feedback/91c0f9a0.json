@@ -38,10 +38,7 @@
 			"correction": {
 				"steps": [
 					"La hauteur d'un triangle de base associée ${{c}}$ et d'aire ${{eval:c*d:2;[mm^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[mm^2]}}$."
-				],
-				"feedback": {
-					"correct": "La hauteur mesure {{answer}}."
-				}
+				]
 			}
 		},
 		{
@@ -75,10 +72,7 @@
 			"correction": {
 				"steps": [
 					"La hauteur d'un triangle de base associée ${{c}}$ et d'aire ${{eval:c*d:2;[cm^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[cm^2]}}$."
-				],
-				"feedback": {
-					"correct": "La hauteur mesure {{answer}}."
-				}
+				]
 			}
 		},
 		{
@@ -112,10 +106,7 @@
 			"correction": {
 				"steps": [
 					"La hauteur d'un triangle de base associée ${{c}}$ et d'aire ${{eval:c*d:2;[dm^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[dm^2]}}$."
-				],
-				"feedback": {
-					"correct": "La hauteur mesure {{answer}}."
-				}
+				]
 			}
 		},
 		{
@@ -149,10 +140,7 @@
 			"correction": {
 				"steps": [
 					"La hauteur d'un triangle de base associée ${{c}}$ et d'aire ${{eval:c*d:2;[m^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[m^2]}}$."
-				],
-				"feedback": {
-					"correct": "La hauteur mesure {{answer}}."
-				}
+				]
 			}
 		},
 		{
@@ -186,10 +174,7 @@
 			"correction": {
 				"steps": [
 					"La hauteur d'un triangle de base associée ${{c}}$ et d'aire ${{eval:c*d:2;[dam^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[dam^2]}}$."
-				],
-				"feedback": {
-					"correct": "La hauteur mesure {{answer}}."
-				}
+				]
 			}
 		},
 		{
@@ -223,10 +208,7 @@
 			"correction": {
 				"steps": [
 					"La hauteur d'un triangle de base associée ${{c}}$ et d'aire ${{eval:c*d:2;[hm^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[hm^2]}}$."
-				],
-				"feedback": {
-					"correct": "La hauteur mesure {{answer}}."
-				}
+				]
 			}
 		},
 		{
@@ -260,10 +242,7 @@
 			"correction": {
 				"steps": [
 					"La hauteur d'un triangle de base associée ${{c}}$ et d'aire ${{eval:c*d:2;[km^2]}}$ est {{solution:html}} car $\\frac{{{c}} \\times \\textcolor{{{color:primary.2}}}{{{d}}}}{2} = {{eval:c*d:2;[km^2]}}$."
-				],
-				"feedback": {
-					"correct": "La hauteur mesure {{answer}}."
-				}
+				]
 			}
 		}
 	],

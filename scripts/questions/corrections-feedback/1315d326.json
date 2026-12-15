@@ -35,10 +35,7 @@
 			"correction": {
 				"steps": [
 					"Si $u_{{a}}={{c}}$ et $u_{{b}}={{eval:c+(d)}}$, alors la raison est $r = u_{{b}}-u_{{a}} = {{eval:c+(d)}}-{{eval:c;()}}={{solution}}$."
-				],
-				"feedback": {
-					"correct": "La raison est {{answer}}."
-				}
+				]
 			}
 		}
 	],

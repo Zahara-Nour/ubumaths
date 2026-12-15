@@ -22,7 +22,7 @@
 					"expectedAnswer": "{{eval:c[min]}}"
 				}
 			],
-			"statement": "J'ai commencé à regarder un épisode d'une série à ${{eval:(a[h]+b[min]);hms}}$, et je l'ai terminé à ${{eval:(a[h]+b[min]) + c[min];hms}}$. Quelle était la durée de cet épisode ? (n'oublie pas l'unité)\n\n$?$",
+			"statement": "J'ai commencé à regarder un épisode d'une série à ${{eval:(a[h]+b[min]);hms}}$, et je l'ai terminé à ${{eval:(a[h]+b[min]) + c[min];hms}}$.\n\nLa durée de cet épisode est $?$ (n'oublie pas l'unité).",
 			"variables": [
 				{
 					"name": "a",
@@ -41,10 +41,7 @@
 				"steps": [
 					"{{if:{{b}}+{{c}}<60|${{eval:(a[h]+b[min]);hms}} + {{solution}} = {{eval:(a[h]+b[min]) + c[min];hms}}$|$$\\begin{align}{{eval:(a[h]+b[min]) + c[min];hms}} &= {{eval:(a[h]+b[min]);hms}} + {{eval:60-b}}~\\unit{min} + {{eval:c+b-60}}~\\unit{min}\\\\                  &= {{eval:(a[h]+b[min]);hms}} + {{solution}}\\end{align}$$}}",
 					"L'épisode a duré ${{solution}}$."
-				],
-				"feedback": {
-					"correct": "La durée de l'épisode est de {{answer}}."
-				}
+				]
 			}
 		}
 	],

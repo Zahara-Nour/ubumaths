@@ -35,10 +35,7 @@
 			"correction": {
 				"steps": [
 					"Si $u_{{a}}={{c}}$ et $u_{{b}}={{eval:c+(b-a)*(d)}}$, alors la raison est $r = \\dfrac{u_{{b}}-u_{{a}}}{ {{b}}-{{a}} } = \\dfrac{ {{eval:c+(b-a)*(d)}}-{{eval:c;()}} }{ {{eval:b-a}} }={{solution}}$."
-				],
-				"feedback": {
-					"correct": "La raison est {{answer}}."
-				}
+				]
 			}
 		}
 	],
