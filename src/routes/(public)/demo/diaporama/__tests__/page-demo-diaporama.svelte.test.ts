@@ -131,8 +131,13 @@ describe('/demo/diaporama', () => {
 		flushSync();
 		const correction = activeSlide(screen.container)?.textContent ?? '';
 		expect(correction).toMatch(/Correction/);
-		expect(correction).toMatch(/8 = 56/);
-		expect(correction).toMatch(/div 4 = 20/);
+		// Diapositive de correction : le verso montre d'abord le résultat attendu (3c)
+		const answers = [
+			...(activeSlide(screen.container)?.querySelectorAll('[data-testid="expected-result"]') ?? [])
+		].map((el) => el.textContent ?? '');
+		expect(answers).toHaveLength(2);
+		expect(answers[0]).toMatch(/56/);
+		expect(answers[1]).toMatch(/20/);
 	});
 
 	it('finit sur les liens vers les démonstrations et l’Atelier', async () => {

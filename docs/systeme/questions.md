@@ -2399,7 +2399,28 @@ QCM mêlé à d'autres cases → les lignes complétées, le bloc du QCM réduit
 construction, point à placer, tableau de signes → l'**objet rempli juste** ; figure de travail →
 absente. Construit depuis la correction simple sans réponse, puis réduit ; pur et sans exception.
 Rendu par `ExpectedResultView.svelte` (la valeur seule dans un `div` : `main p` impose sa taille,
-`app.css`). Banc : `/dev/resultat-attendu`. Pas encore branché sur les cartes (étape 3c).
+`app.css`). Banc : `/dev/resultat-attendu`. Branché au verso de la `FlashCard` (§ 6 ter).
+
+### 6 ter. La carte : recto l'énoncé, verso la correction
+
+`FlashCard.svelte` (chantier `corrections-modeles`, 3c ; décision « une seule carte » du 2026-12-15) :
+recto = l'énoncé ; verso = la correction, **jamais l'énoncé ni la consigne répétés**.
+
+- Verso **sans réponse** de l'élève (flash-cards, révision, En classe, aperçus) : le résultat attendu
+  seul (§ 6 bis).
+- Verso **avec réponse** (après « Valider », ou réponse déjà enregistrée, prop `answer`) : la
+  correction simple (§ 6), calcul `… = ?` en comparaison alignée (`3 × 4 ≠ 13`, puis `= 12` dessous),
+  avec le statut « Juste / ½ point / Faux » en haut.
+- Bouton **« Correction »** sous la réponse : la correction écrite (concise ↔ détaillée, ADR 0017),
+  sinon la correction générée, **remplace** la réponse sans retourner la carte ; il devient
+  « Réponse » pour revenir. Le titre du verso suit la vue (« Réponse » / « Correction ») ; le statut
+  reste en haut. Absent sans correction. Question sans case : la correction directement, sans bouton.
+- La vue du verso est gardée quand on revient du recto ; une nouvelle question repart sur la réponse.
+- Recto avec réponse : l'énoncé, la réponse dans ses cases, grisées et colorées (verdict par case).
+- Carte de cours : verso inchangé (`CourseCardBack`).
+
+Les listes de résultats (`CorrectionCard`) passent sur cette carte à l'étape 3d. Banc :
+`/dev/carte-question` (« Situations de la carte »). Tests : `FlashCard-resultat-attendu.svelte.test.ts`.
 
 Type d'erreur (chantier `type-erreur`, PR 3) : une case fausse sans remarque du validateur reçoit en
 remarque la phrase de son type d'erreur deviné (`blankErrorGuess` et `errorGuessSentence` de
@@ -2522,8 +2543,9 @@ la dessine en lecture seule : droites de l'élève (vertes si juste ; sinon la b
 pointillés par-dessus), ou la bonne droite seule sans réponse (R9) ; suivent le message du juge
 (remarque) ou « Tu n'as rien répondu. ». Le bloc est retiré de l'énoncé rempli (`withoutFigureCases`) ;
 s'il n'y a pas d'énoncé rempli (la figure est la seule case), la consigne seule au-dessus
-(`showsInstructionOnly`, `instructionOf`) : la figure n'apparaît qu'une fois, au verso de la `FlashCard`
-comme dans la copie corrigée, case « figure » mêlée à d'autres cases comprise.
+(`showsInstructionOnly`, `instructionOf`) dans la copie corrigée (`CorrectionCard`) : la figure n'apparaît
+qu'une fois, case « figure » mêlée à d'autres cases comprise. Au verso de la `FlashCard`, ni consigne ni
+énoncé (§ 6 ter).
 
 Case à construire (bloc `collection ou `monnaie, `construire:`), horloge à placer (``horloge, `placer:` :
 le cadran verrouillé avec les aiguilles de l'élève, ou à l'heure juste) ou droite à placer (``line,

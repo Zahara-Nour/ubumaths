@@ -1,14 +1,14 @@
 /**
- * FlashCard — verso = résultat attendu + correction (chantier « résultat
- * attendu », lot 3, R14, Q91)
+ * FlashCard — la carte unique (chantier `corrections-modeles`, 3c)
  * =====================================================================
  *
- * - Sans réponse d'élève (flash-cards, révision, En classe, aperçus) : R9 —
- *   l'énoncé rempli en vert, ou pour un calcul R1 la solution `3 + 5 = 8`
- *   encadrée, précédée de la consigne (Q104).
- * - Avec réponse (FlashCard `interactive`) : R1-R7 avec la réponse de l'élève,
- *   statut global du barème de l'entraînement (Q105).
- * - En bas : la correction concise ↔ détaillée (`CorrectionView`).
+ * - Sans réponse d'élève (flash-cards, révision, En classe, aperçus) : le
+ *   résultat attendu seul (3b) ; ni consigne, ni énoncé.
+ * - Avec réponse (`interactive` après « Valider », ou `answer` enregistrée) :
+ *   la correction simple (3a), calcul en comparaison alignée `≠` / `=`, statut
+ *   global du barème de l'entraînement (Q105).
+ * - Bouton « Correction » / « Réponse » : la correction écrite (ou générée)
+ *   remplace la réponse sans retourner la carte ; absent sans correction.
  * - Carte de cours : inchangée (Q96).
  *
  * Sécurité (audits #643) : la réponse de l'élève n'est rendue qu'en formule.
@@ -124,49 +124,46 @@ async function typeInPrompt(container: HTMLElement, keys: string) {
 }
 
 // Tests
-describe('FlashCard — verso sans réponse (R9)', () => {
-	it('calcul R1 : consigne, puis `3 + 5 = 8` encadré, puis la correction concise', async () => {
+/** Bouton « Correction » / « Réponse » du verso (3c) */
+const toggle = (c: HTMLElement) =>
+	back(c).querySelector<HTMLButtonElement>('[data-testid="verso-toggle"]');
+async function clickToggle(c: HTMLElement) {
+	toggle(c)!.click();
+	flushSync();
+	await tick();
+}
+
+describe('FlashCard — verso sans réponse : le résultat attendu seul (3c)', () => {
+	it('calcul : « 8 » en grand, ni consigne, ni énoncé, ni correction', async () => {
 		const { container } = await show({ instance: calc });
 		const verso = back(container);
-		const expected = verso.querySelector<HTMLElement>('[data-testid="simple-correction"]');
+		const expected = verso.querySelector<HTMLElement>('[data-testid="expected-result"]');
 		expect(expected).not.toBeNull();
-		const solution = expected!.querySelector<HTMLElement>('[data-kind="solution"]');
-		expect(solution).not.toBeNull();
-		expect(formulas(solution!)).toContain('3 + 5');
-		expect(formulas(solution!)).toContain(SOLUTION_8);
-		// Consigne seule (Q104) : jamais la formule à case vide
-		expect(verso.querySelector('[data-testid="instruction"]')?.textContent).toContain('Calcule');
-		expect(formulas(verso)).not.toContain('placeholder');
-		// Correction concise en dessous, détail masqué
-		expect(verso.textContent).toContain('On ajoute les unités');
-		expect(verso.textContent).not.toContain('3 + 5 donne 8');
-		const order = expected!.compareDocumentPosition(
-			verso.querySelector('.correction-steps') as HTMLElement
-		);
-		expect(order & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		expect(expected!.querySelector('[data-kind="value"]')).not.toBeNull();
+		expect(verso.querySelector('[data-testid="simple-correction"]')).toBeNull();
+		expect(verso.querySelector('[data-testid="instruction"]')).toBeNull();
+		expect(verso.textContent).not.toContain('Calcule');
+		// La correction n'est pas affichée tant qu'on ne la demande pas
+		expect(verso.textContent).not.toContain('On ajoute les unités');
+		expect(verso.querySelector('[data-verso-title]')?.textContent?.trim()).toBe('Réponse');
 	});
 
-	it('trou à deux cases : l’énoncé rempli, solutions en vert', async () => {
+	it('trou à deux cases : les lignes à case complétées', async () => {
 		const { container } = await show({ instance: twoBlanks });
-		const filled = back(container).querySelector<HTMLElement>('[data-kind="filled-statement"]');
+		const expected = back(container).querySelector<HTMLElement>('[data-testid="expected-result"]');
+		const filled = expected!.querySelector<HTMLElement>('[data-kind="filled-statement"]');
 		expect(filled).not.toBeNull();
-		const latex = formulas(filled!);
-		expect(latex).toContain('7 + \\textcolor{var(--expected-correct)}{3} = 10');
-		expect(latex).toContain('\\textcolor{var(--expected-correct)}{4} \\times 2 = 8');
-		// L'énoncé est déjà rempli : pas de consigne en double
+		expect(formulas(filled!)).toContain('7 + \\textcolor{var(--expected-correct)}{3} = 10');
 		expect(back(container).querySelector('[data-testid="instruction"]')).toBeNull();
 	});
 
-	it('case choix : tous les choix dans l’ordre affiché, le bon marqué « bonne réponse »', async () => {
+	it('case choix : le bon choix seul, avec sa lettre affichée', async () => {
 		const { container } = await show({ instance: choiceCase });
-		const items = [...back(container).querySelectorAll<HTMLElement>('[data-kind="choices"] li')];
-		expect(items.map((li) => li.getAttribute('data-status'))).toEqual([
-			'neutral',
-			'solution',
-			'neutral'
-		]);
-		expect(items[1].textContent).toContain('bonne réponse');
-		expect(items[1].textContent).toContain('12');
+		const expected = back(container).querySelector<HTMLElement>('[data-testid="expected-result"]');
+		const items = [...expected!.querySelectorAll<HTMLElement>('[data-kind="choices"] li')];
+		expect(items).toHaveLength(1);
+		expect(items[0].textContent).toContain('B');
+		expect(items[0].textContent).toContain('12');
 	});
 
 	it('unité (modèle réel) : la réponse attendue en formule, avec son unité', async () => {
@@ -174,9 +171,7 @@ describe('FlashCard — verso sans réponse (R9)', () => {
 		if (!generated.success) throw new Error('génération');
 		const inst = generated.instance;
 		const { container } = await show({ instance: inst });
-		const expected = back(container).querySelector<HTMLElement>(
-			'[data-testid="simple-correction"]'
-		);
+		const expected = back(container).querySelector<HTMLElement>('[data-testid="expected-result"]');
 		expect(expected).not.toBeNull();
 		// `40~\\unit{km.h^{-1}}` affiché en unités lisibles, en vert
 		expect(inst.blanks![0].expectedAnswerLatex).toBe('40~\\unit{km.h^{-1}}');
@@ -193,9 +188,9 @@ describe('FlashCard — verso sans réponse (R9)', () => {
 				blanks: [{ expectedAnswer: '2.5', expectedAnswerLatex: '2{,}5', type: 'graphical' }]
 			})
 		});
-		const only = back(container).querySelector<HTMLElement>('[data-kind="expected-only"]');
-		expect(only).not.toBeNull();
-		expect(formulas(only!)).toContain('2{,}5');
+		const expected = back(container).querySelector<HTMLElement>('[data-testid="expected-result"]');
+		expect(expected).not.toBeNull();
+		expect(formulas(expected!)).toContain('2{,}5');
 	});
 
 	it('carte de cours : verso inchangé, aucun résultat attendu', async () => {
@@ -203,6 +198,8 @@ describe('FlashCard — verso sans réponse (R9)', () => {
 		if (!generated.success) throw new Error('génération');
 		const { container } = await show({ instance: generated.instance });
 		expect(back(container).querySelector('[data-testid="simple-correction"]')).toBeNull();
+		expect(back(container).querySelector('[data-testid="expected-result"]')).toBeNull();
+		expect(toggle(container)).toBeNull();
 		expect(back(container).querySelector('[data-verso-title]')?.textContent?.trim()).toBe('Verso');
 	});
 
@@ -227,7 +224,7 @@ describe('FlashCard — verso sans réponse (R9)', () => {
 		expect(getComputedStyle(scroller).overflowY).toBe('auto');
 		expect(scroller.scrollWidth).toBeLessThanOrEqual(scroller.clientWidth + 1);
 		const card = verso.getBoundingClientRect();
-		const expected = verso.querySelector<HTMLElement>('[data-testid="simple-correction"]')!;
+		const expected = verso.querySelector<HTMLElement>('[data-testid="expected-result"]')!;
 		expect(expected.getBoundingClientRect().right).toBeLessThanOrEqual(card.right + 1);
 	});
 });
@@ -251,10 +248,10 @@ describe('FlashCard interactive — verso avec la réponse de l’élève (R1-R7
 		expect(verso.querySelector('[data-testid="global-verdict"]')?.textContent).toContain('Faux');
 	});
 
-	it('avant de répondre : le verso montre la solution seule (R9)', async () => {
+	it('avant de répondre : le verso montre le résultat attendu seul', async () => {
 		const { container } = await show({ instance: calc, interactive: true });
 		expect(back(container).querySelector('[data-kind="comparison"]')).toBeNull();
-		expect(back(container).querySelector('[data-kind="solution"]')).not.toBeNull();
+		expect(back(container).querySelector('[data-testid="expected-result"]')).not.toBeNull();
 		expect(back(container).querySelector('[data-testid="global-verdict"]')).toBeNull();
 	});
 
@@ -285,37 +282,105 @@ describe('FlashCard interactive — verso avec la réponse de l’élève (R1-R7
 });
 
 /**
- * Hiérarchie du verso (ajustement du lot 3) : en-tête « Réponse » (résultat
- * attendu), filet, puis « Correction » au-dessus de la correction concise.
- * Sans correction : ni filet ni intitulé.
+ * Bouton « Correction » / « Réponse » (3c, Q3c-1 à Q3c-3) : la correction écrite
+ * remplace la réponse sans retourner la carte ; le titre suit la vue ; le verso
+ * se souvient de la vue en revenant du recto.
  */
-describe('FlashCard — verso : « Réponse », filet, « Correction »', () => {
-	it('avec correction : en-tête « Réponse », filet puis intitulé « Correction » avant la correction', async () => {
-		const { container } = await show({ instance: twoBlanks });
+describe('FlashCard — bouton « Correction » / « Réponse » (3c)', () => {
+	it('« Correction » remplace la réponse par la correction concise, titre compris', async () => {
+		const { container } = await show({ instance: twoBlanks, startFlipped: true });
 		const verso = back(container);
+		expect(toggle(container)?.textContent?.trim()).toBe('Correction');
+		await clickToggle(container);
+		expect(verso.querySelector('[data-testid="expected-result"]')).toBeNull();
+		expect(verso.textContent).toContain('On ajoute les unités');
+		expect(verso.textContent).not.toContain('3 + 5 donne 8');
+		expect(verso.querySelector('[data-verso-title]')?.textContent?.trim()).toBe('Correction');
+		expect(toggle(container)?.textContent?.trim()).toBe('Réponse');
+		// La carte ne s'est pas retournée
+		expect(back(container).inert).toBe(false);
+		await clickToggle(container);
+		expect(verso.querySelector('[data-testid="expected-result"]')).not.toBeNull();
 		expect(verso.querySelector('[data-verso-title]')?.textContent?.trim()).toBe('Réponse');
-		const separator = verso.querySelector<HTMLElement>('[data-testid="correction-separator"]');
-		const heading = verso.querySelector<HTMLElement>('[data-testid="correction-heading"]');
-		expect(separator).not.toBeNull();
-		expect(heading?.textContent?.trim()).toBe('Correction');
-		// Ordre : résultat attendu, filet, intitulé, correction
-		const expected = verso.querySelector('[data-testid="simple-correction"]')!;
-		const steps = verso.querySelector('.correction-steps')!;
-		const follows = (a: Node, b: Node) =>
-			Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
-		expect(follows(expected, separator!)).toBe(true);
-		expect(follows(separator!, heading!)).toBe(true);
-		expect(follows(heading!, steps)).toBe(true);
-		// Un filet visible, mais pas un encadré
-		expect(getComputedStyle(separator!).borderTopStyle).not.toBe('none');
 	});
 
-	it('sans correction : ni filet ni intitulé', async () => {
+	it('sans correction écrite : aucun bouton, aucun « Aucune correction »', async () => {
 		const { container } = await show({ instance: { ...twoBlanks, correction: undefined } });
+		expect(toggle(container)).toBeNull();
+		expect(back(container).textContent).not.toContain('Aucune correction');
+	});
+
+	it('correction générée seule : « Correction » la montre', async () => {
+		const { container } = await show({
+			instance: {
+				...twoBlanks,
+				correction: {
+					_renderedSteps: [{ id: 1, rule: 'r', title: 'On regroupe les termes' }]
+				}
+			}
+		});
+		await clickToggle(container);
+		expect(back(container).textContent).toContain('On regroupe les termes');
+	});
+
+	it('retour au recto puis au verso : la vue regardée en dernier (Q3c-1)', async () => {
+		const { container } = await show({ instance: twoBlanks, startFlipped: true });
+		await clickToggle(container);
+		back(container).querySelector<HTMLButtonElement>('.flip-button')!.click();
+		flushSync();
+		await tick();
+		front(container).querySelector<HTMLButtonElement>('.flip-button')!.click();
+		flushSync();
+		await tick();
+		expect(back(container).querySelector('[data-verso-title]')?.textContent?.trim()).toBe(
+			'Correction'
+		);
+	});
+
+	it('nouvelle question : le verso repart sur la réponse', async () => {
+		const { container, rerender } = await show({ instance: twoBlanks, startFlipped: true });
+		await clickToggle(container);
+		await rerender({ instance: instance({ ...twoBlanks }) });
+		await tick();
+		expect(back(container).querySelector('[data-verso-title]')?.textContent?.trim()).toBe(
+			'Réponse'
+		);
+	});
+});
+
+/**
+ * Carte donnée avec une réponse déjà enregistrée (3c, point 8 ; branchée en 3d) :
+ * recto = l'énoncé avec la réponse dans ses cases, sans « Valider » ; verso = la
+ * correction simple, statut compris.
+ */
+describe('FlashCard — réponse déjà enregistrée (3c)', () => {
+	it('calcul faux : `≠ 13` puis `= 8` aligné, statut « Faux », gardé avec la correction', async () => {
+		const { container } = await show({
+			instance: calc,
+			answer: { values: ['13'], latex: ['13'] }
+		});
 		const verso = back(container);
-		expect(verso.querySelector('[data-verso-title]')?.textContent?.trim()).toBe('Réponse');
-		expect(verso.querySelector('[data-testid="correction-separator"]')).toBeNull();
-		expect(verso.querySelector('[data-testid="correction-heading"]')).toBeNull();
+		const comparison = verso.querySelector<HTMLElement>('[data-kind="comparison"]');
+		expect(comparison?.getAttribute('data-status')).toBe('incorrect');
+		expect(formulas(comparison!)).toMatch(/\\begin\{aligned\}/);
+		expect(verso.querySelector('[data-testid="global-verdict"]')?.textContent).toContain('Faux');
+		await clickToggle(container);
+		// Q3c-2 : le statut reste en haut quand la correction est affichée
+		expect(verso.querySelector('[data-testid="global-verdict"]')?.textContent).toContain('Faux');
+	});
+
+	it('recto : la réponse dans sa case, sans « Valider »', async () => {
+		const { container } = await show({
+			instance: textBlank,
+			answer: { values: ['isocèle'] }
+		});
+		const input = front(container).querySelector<HTMLInputElement>('input');
+		expect(input?.value).toBe('isocèle');
+		expect(input?.disabled).toBe(true);
+		const buttons = [...front(container).querySelectorAll('button')].map((b) =>
+			b.textContent?.trim()
+		);
+		expect(buttons).not.toContain('Valider');
 	});
 });
 
