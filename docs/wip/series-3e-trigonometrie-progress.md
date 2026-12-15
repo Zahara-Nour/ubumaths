@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : phase 0 du lot validée._
+_Mis à jour le 2026-12-15 : lot mergé (PR #4143)._
 
-- **État** : découpage, composition et phase 0 du lot validés (« oui », 2026-12-15) ; lot en cours d'écriture ·
-  **Prochaine action** : écrire le lot (13 modèles + erreurs de `22d947f4`) dans le worktree, specs, simulation, PR ·
-  **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-series-3e-trigonometrie`, `feat/series-3e-trigonometrie`.
+- **État** : lot mergé (PR #4143) ; fichier des séries généré et essayé en local (générateur dans le scratchpad,
+  à commiter avec le fichier) · **Prochaine action** : vérifier les ids écrits par `create-questions`, puis migration
+  de rangement (`migration-rangement.ts --nom 3_series_trigonometrie`) dans le worktree de rangement ·
+  **En attente de David** : créer les 13 brouillons en prod (commande donnée, chemin du worktree de rangement) ·
+  **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-3e-trigonometrie-rangement`,
+  `feat/series-3e-trigonometrie-rangement`.
 
 ---
 
@@ -156,3 +158,14 @@ Bilan : C2, C3, M2, M3, P1, C5, M5, P2 (un exemplaire chacun), avec les 8 de l'e
   variation, `question:specs` sur chacun ; découpage et composition publiés sur une seule page.
 - 2026-12-15 : découpage, composition et les 5 recommandations validés (« oui ») ; phase 0 du lot proposée.
 - 2026-12-15 : phase 0 du lot validée (« oui ») ; worktree ouvert pour le lot.
+- 2026-12-15 : lot écrit (`questions/series-3e-trigonometrie.py`, `questions/series-3e-trigonometrie-publies.py`) ;
+  `question:specs` vert sur les 14 fichiers, sans avertissement sur les variations retenues ; erreurs prévues de P1,
+  P2 et `22d947f4` vérifiées sur tous les tirages ; simulation `create-questions` (13 à créer, 0 refus) et du lot
+  `trigonometrie-erreurs-3` (59/65 sur le contenu actuel) ; rendu vu (aperçu admin, page à cocher) : verso de C1 trop
+  large sur téléphone, les trois rapports passés sur trois lignes. PR #4143 mergée.
+- Écarts à la phase 0 (dits à David) : P2 v0, au dixième, tan⁻¹(100/p) = cos⁻¹(p/100) et sin⁻¹ ≈ tan⁻¹ → erreurs
+  cos⁻¹, pourcentage pris pour l'angle, radians ; P2 v1 : cos⁻¹, tan⁻¹ (tirages où il diffère), radians ;
+  `22d947f4` v4 : « BC − AC » au lieu de « AB + AC » (AB est cherché).
+- 2026-12-15 : fichier des séries essayé en local (chapitre « Trigonométrie (essai) » de la classe JADE, lié au vrai
+  modèle ; 13 brouillons publiés en local) : 13 enregistrées, rattachées, publiées ; relance vide ; page du chapitre
+  vue côté prof, 0 erreur de console.

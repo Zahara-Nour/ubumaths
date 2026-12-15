@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V299 · L202 · M80 · C69 · D54 · T45 · E109
+Derniers numéros : V301 · L202 · M80 · C69 · D54 · T45 · E109
 
 ## Écarts
 
@@ -665,3 +665,5 @@ Derniers numéros : V299 · L202 · M80 · C69 · D54 · T45 · E109
 - V299 · bug visible · analytique · Libellés de l'analytique d'une classe et du suivi d'un élève : « l'Galopin » (ClassRegularityGrid, suivi) ; titre « Analytics » alors que le bouton dit « Acquisition » ; jargon visible « FSRS-6 », « Retrievability », « R̄ = 0.82 », « reviews », « flags », « anti-fraud SRS », « breakdown », « Trop de Easy », « Aucune Again », « Écart SRS vs Monde 1 », « Observables famille B », « en minus », « % de moins » ; « Galopins concernés (3 Galopins) » ; classe / Bataillon et vous / tu mêlés (« Réessaie dans un moment ») ; « Voir détails » annoncé pour un bouton « Détails » ; aucune légende des icônes de la grille points × Galopins ; « Non saisi » et « Insuffisante » de la même icône. Relevé par le lot analytique-prof de doc-en-clair, 2026-12-15 · preuve : à la main · à faire
 - L201 · bug latent · correction (correction simple) · keepBlankLines (simple-correction.ts) ne reconnaît un tableau markdown que si ses lignes commencent par « | » : un tableau écrit « a | b » / « --|-- » / « 1 | {{blank:0}} » est coupé, seule la ligne à case est gardée et le tableau devient illisible dans la correction (revue de #4139) · preuve : à la main · à faire
 - L202 · bug latent · correction (correction simple) · keepBlankLines (simple-correction.ts) traite chaque ligne d'une liste à part : la ligne de suite sans case d'un élément est retirée, et un élément parent sans case retiré laisse son sous-élément à case orphelin dans la correction (revue de #4139) · preuve : à la main · à faire
+- V300 · bug visible · modèles de questions · 65e96f31 « Terme général d'une suite arithmétique » v2 : l'erreur prévue « u₀ et r échangés » égale la bonne réponse quand a = r (5,5 % des tirages), son message ne s'affiche jamais (relevé au lot d'erreurs de series-1gen-lineaire, 2026-12-15) · preuve : à la main · à faire
+- V301 · bug visible · modèles de questions · 7703e625 « Calculer un terme » v6 : les erreurs prévues « Carré du produit » (a = 1, 10 % des tirages) et « Carré pris pour un double » (20 %) égalent la bonne réponse, leur message ne s'affiche jamais (relevé au lot d'erreurs de series-1gen-lineaire, 2026-12-15) · preuve : à la main · à faire

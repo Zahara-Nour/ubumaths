@@ -1,0 +1,59 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Trigonométrie du triangle rectangle > calcul de longueurs",
+		"point": "3-061"
+	},
+	"title": "Méthode : les étapes pour calculer une longueur par la trigonométrie",
+	"description": "Étapes à ranger : côtés repérés, choix du rapport, égalité, longueur isolée, calcul en degrés",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $A$, $BC=8$ cm et $\\widehat{ABC}=35^\\circ$. On veut calculer $AB$. Remets les étapes dans l'ordre.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6.5\ndescription: Triangle ABC rectangle en A, l'angle en B marqué.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(8.5, 1, etiquette=\"bas-droite\")\nC = point(1, 5.6, etiquette=\"haut-gauche\")\nsegment(A, B)\nsegment(B, C)\nsegment(C, A)\nangle(B, A, C, marque=\"carre\")\nangle(C, B, A)\n```\n\n```ranger\nsigne: aucun\n- Par rapport à l'angle $\\widehat{ABC}$ : $[BC]$ est l'hypoténuse et $[AB]$ le côté adjacent.\n- Le rapport qui relie le côté adjacent et l'hypoténuse est le cosinus.\n- $\\cos\\widehat{ABC}=\\dfrac{AB}{BC}$, donc $\\cos(35^\\circ)=\\dfrac{AB}{8}$.\n- $AB=8\\times\\cos(35^\\circ)$.\n- À la calculatrice, en degrés : $AB\\approx6{,}6$ cm (arrondi au dixième).\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On repère les côtés par rapport à l'angle, on choisit le rapport, puis on remplace.",
+					"On isole $AB$ et on calcule en degrés : $AB\\approx\\textcolor{{{color:primary.0}}}{6{,}6}$ cm."
+				]
+			},
+			"hint": "Avant tout calcul, repère la place de chaque côté par rapport à l'angle connu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
