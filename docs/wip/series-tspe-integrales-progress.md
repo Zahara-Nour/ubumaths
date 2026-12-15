@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, rangement et erreurs prévues en prod, relecture des brouillons._
+_Mis à jour le 2026-12-15, séries créées en prod, PR du fichier._
 
-- **État** : PR #4112 mergée (N1 à N4, erreurs prévues des 7 publiés, migration de rangement `20261215052034`,
-  `security-auditor` sans finding bloquant) ; 4 brouillons en prod (`f185736c`, `e2a231de`, `1bd91c5b`,
-  `cdfcedb6`) ; worktree retiré · **Prochaine action** : relecture des brouillons dans `/dev/modeles` ; publication ; fichier des séries dans un worktree neuf
-  `series-tspe-integrales-fichier` · **En attente de David** : relecture des 4 brouillons (`/dev/modeles?noeud=T_SPE&statut=draft`) · **Pièges en cours** : modèle de chapitre sans
-  chapitre de classe lié (0 publication) ; `2e-1` dans une erreur prévue = 2 × 10⁻¹, écrire `-1+2e` ·
-  **Worktree / branche** : aucun (prochain : `../ubumaths-wt-series-tspe-integrales-fichier`).
+- **État** : 4 modèles neufs publiés (David) ; erreurs prévues des 7 publiés en prod ; 36 séries (217 questions)
+  enregistrées et rattachées au modèle de chapitre `4ecf0a50` (vérifié en prod : 36 rattachements, 2 en
+  Préparation) ; fichier `scripts/series/chapitres/T_SPE-integrales.json` avec ses ids, PR à merger ·
+  **Prochaine action** : merger la PR du fichier, puis finir le chantier (journal archivé, versement) ·
+  **En attente de David** : rien · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0
+  publication : les séries arriveront dans une classe quand un chapitre sera créé depuis ce modèle) ·
+  **Worktree / branche** : `../ubumaths-wt-series-tspe-integrales-fichier`, `feat/series-tspe-integrales-fichier`.
 
 ## Chapitre (prod, lecture seule, 2026-12-15)
 
@@ -159,3 +160,6 @@ parcourue sur les tirages, jamais une qui égale la bonne réponse, sinon gardé
   leur nœud, un point chacun (TSPE-480, 484, 488, 491).
 - 2026-12-15 : `update-published-questions --lot integrales-erreurs-tspe --publier` (David) : 7 cibles, 7 modifiées,
   relues conformes. Brouillons T_SPE en prod : seulement les 4 du chantier.
+- 2026-12-15 : relecture des 4 brouillons validée par David, aucun verdict « À revoir » ; `publier-lot --publier`
+  (David) : 4/4 publiés. Fichier des séries généré avec les ids de prod, simulation : 36 prêtes ;
+  `creer-series-chapitre --publier` (David) : 36 enregistrées, 36 rattachées, 0 publication (0 chapitre lié).
