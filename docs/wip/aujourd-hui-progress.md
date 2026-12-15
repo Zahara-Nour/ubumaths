@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phase 0 écrite._
+_Mis à jour le 2026-12-15, phase 0 validée._
 
-- **État** : phase 0 écrite (comportements + Q1–Q7), **rien codé**.
-- **Prochaine action** : réponses de David → découpage en PR → tests rouges de la PR 1.
-- **En attente de David** : Q1 à Q7 ci-dessous (une question sans réponse n'est pas tranchée).
-- **Pièges** : D54 (pas de nombre de cartes à réviser) ; une séance future est un brouillon
+- **État** : phase 0 **validée** (comportements 1–7, Q1–Q7 → A, Q4a/Q4b → A) ; PR 1 en cours.
+- **Prochaine action** : PR 1 (encadré + dû au prochain cours + révisions), tests d'abord.
+- **En attente de David** : Q8 (l'élève peut-il lire les dates de vacances de son école ?).
+- **Pièges** : D54 (pas de nombre de cartes) ; l'élève ne lit PAS `school_holidays` (aucune
+  policy élève, la lecture rend zéro ligne en silence) ; une séance future est un brouillon
   masqué (ADR 0053), donc un contrôle à venir n'est pas connu de la base.
 - **Worktree / branche** : `../ubumaths-wt-aujourd-hui`, `feat/aujourd-hui`.
 
@@ -112,3 +113,33 @@ PR 2 automatismes du jour · PR 3 contrôle annoncé (si Q5 B, avec sa propre ph
 - **Q4a → A, Q4b → A (2026-12-15, « je valide tes propositions »)** : ligne « Automatismes » en
   **1re seulement** (gén., spé, techno), élargissable ensuite ; questions tirées de **tous** les
   automatismes du niveau, vus en classe ou non (entraînement à l'exercice de l'épreuve anticipée).
+- **Q1, Q2, Q3, Q5, Q6, Q7 → A (2026-12-15, « je valide »)**, comportements 1–7 compris.
+  Découpage : **PR 1** encadré + dû au prochain cours + révisions · **PR 2** automatismes de 1re ·
+  « Préparer le contrôle » reporté (retour dans `futurs-chantiers.md` à la clôture).
+
+## PR 1 — encadré, dû au prochain cours, révisions
+
+**Règles précises** (tirées des comportements validés) :
+
+- **Prochain cours d'une classe** : premier jour de cours **après aujourd'hui** (heure de Paris)
+  d'après `class_schedules`, vacances retirées. Aujourd'hui est un jour de cours : le travail dû
+  aujourd'hui est « à rendre aujourd'hui » et entre aussi.
+- **Dans l'encadré** : les travaux « à faire » **en retard** (rouges, en premier), puis ceux dont
+  l'échéance tombe **au plus tard au prochain cours de leur classe** ; travail sans classe
+  (donné à l'élève) ou classe sans emploi du temps : échéance **aujourd'hui ou demain** (Q2).
+  Au plus 3 lignes de travail, puis « et N autres dans la liste ».
+- **Révisions** : ligne « Réviser quelques cartes (5 min) » vers `/dashboard/revisions` s'il y a
+  au moins une carte à revoir (paquets de l'élève ou paquets de chapitre), **sans nombre** (Q3).
+- **Rien d'urgent** (Q6) : « Rien d'urgent aujourd'hui. Tu peux t'avancer : » + le premier travail
+  à faire de « Cette semaine », « Plus tard » ou « Sans échéance ». Rien du tout : « Rien à faire
+  pour l'instant. »
+- **Vacances** (comportement 5) : toutes les classes de l'élève en vacances aujourd'hui → titre
+  « Pendant les vacances », seulement la ligne des révisions.
+- **Panne** d'une source : sa ligne manque, le reste s'affiche.
+
+**Q8 — question d'accès (avant tout SQL)** : l'élève ne lit pas aujourd'hui les **dates de
+vacances** de son école (`school_holidays` n'a pas de policy pour lui). Sans elles, pendant les
+vacances, « prochain cours » tomberait sur un jour de vacances. Proposition : **l'élève pourra lire
+le nom et les dates des vacances de l'année scolaire de son école** (« Vacances de Noël, du 19/12
+au 04/01 »), qu'il ne pouvait pas lire avant ; rien d'autre (ni les autres écoles, ni les
+classes). Migration additive (une policy de lecture), tests d'intégration rouges sans elle.
