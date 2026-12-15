@@ -1,0 +1,35 @@
+{
+	"id": "a38a7852-58eb-4e4a-a9d5-bb27689a155f",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > tableaux",
+		"point": "6-184"
+	},
+	"title": "Cours : présenter des données dans un tableau",
+	"description": "Carte de cours : catégories, effectifs, total = nombre de réponses, unité dans l'en-tête, barrer en comptant",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment ranger les réponses d'une enquête, ou des mesures, dans un tableau ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **ligne** (ou une colonne) par **catégorie** : football, natation, danse…",
+					"L'**effectif** d'une catégorie, c'est le nombre de fois où elle apparaît dans les réponses.",
+					"La case **Total** est la somme des effectifs : elle est égale au **nombre de réponses**. Si elle ne tombe pas juste, on recompte.",
+					"Pour des mesures (pluie, température), on écrit l'**unité** une seule fois, dans l'en-tête : « Pluie (mm) ».",
+					"Pour compter sans oubli ni doublon, on **barre** chaque réponse comptée."
+				]
+			},
+			"hint": "Une ligne par catégorie, et une case de plus en bas."
+		}
+	],
+	"testSpecs": []
+}

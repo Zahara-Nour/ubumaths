@@ -1,0 +1,158 @@
+{
+	"id": "06af6d1b-7bf1-47e6-8ad8-96dfad38d29d",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "6-188"
+	},
+	"title": "Vrai ou faux : fréquence et probabilité",
+	"description": "Vrai ou faux : 10 lancers, 10 000 lancers, pas de mémoire, définition de la fréquence",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si on lance $10$ fois une pièce équilibrée, on obtient toujours $5$ fois pile.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Sur peu de lancers, le hasard peut donner $3$, $6$ ou $8$ piles.",
+					"La probabilité $\\dfrac{1}{2}$ ne dit pas ce qui arrive sur $10$ lancers."
+				]
+			},
+			"hint": "As-tu déjà eu trois piles de suite ?"
+		},
+		{
+			"statement": "Si on lance $10\\,000$ fois une pièce équilibrée, la fréquence de pile est proche de $0{,}5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Sur un grand nombre de lancers, la fréquence se rapproche de la probabilité, $\\dfrac{1}{2} = 0{,}5$."
+				]
+			},
+			"hint": "Que devient la fréquence quand on lance très souvent ?"
+		},
+		{
+			"statement": "Une pièce équilibrée vient de tomber $5$ fois de suite sur pile : au lancer suivant, face a plus de chances.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La pièce ne se souvient pas des lancers d'avant : pile et face ont toujours une chance sur deux."
+				]
+			},
+			"hint": "La pièce se souvient-elle des lancers d'avant ?"
+		},
+		{
+			"statement": "La fréquence d'une issue, c'est le nombre de fois où elle est sortie divisé par le nombre de lancers.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Sur $20$ lancers, $5$ fois le $6$ : la fréquence du $6$ est $\\dfrac{5}{20} = 0{,}25$."
+				]
+			},
+			"hint": "Pense à un exemple : $5$ fois sur $20$ lancers."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

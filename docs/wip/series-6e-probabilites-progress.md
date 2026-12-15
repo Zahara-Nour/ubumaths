@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phases 0 proposées._
+_Mis à jour le 2026-12-15, PR du lot ouverte._
 
-- **État** : composition validée (4 × oui) ; phases 0 du lot (30 neufs) et des erreurs prévues proposées ·
-  **Prochaine action** : après le « oui », worktree `series-6e-probabilites`, générateur du lot, specs, essai local ·
-  **En attente de David** : les deux phases 0 · **Pièges en cours** : lecture (automatisme) sans point de 6e →
-  C1, C2, M1 en `grades: ['CM2', '6']` sur CM2-108 · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 30 brouillons créés en prod (ids dans les fichiers) ; migration de rangement écrite (test vert) ;
+  erreurs prévues de 11 publiés écrites (lot `probabilites-erreurs-6`) ; fichier des séries généré, essayé en local
+  · **Prochaine action** : merge de la PR, puis `db:migrate` et `update-published-questions` (David), relecture
+  · **En attente de David** : `db:migrate` après le merge ; lot d'erreurs `--publier` · **Pièges en cours** : la PR
+  retire le worktree ; fichier des séries (`6-donnees-et-probabilites.json`, sans ids) déjà sur la branche
+  · **Worktree / branche** : `../ubumaths-wt-series-6e-probabilites`, `feat/series-6e-probabilites`.
 
 ---
 
@@ -236,7 +238,52 @@ remplacées, et le journal dit les écarts.
 
 Les deux phases 0 (30 modèles neufs ; erreurs prévues des modèles repris) : oui ? Recommandation : oui.
 
+## Lot écrit (2026-12-15)
+
+- Modèles neufs : `questions/series-6e-probabilites.py` → `scripts/questions/6e-series-probabilites/` (30
+  fichiers, sans id). Specs vertes sur les 30 (`question:specs --file`, 0 avertissement) ; erreurs vérifiées sur
+  479 tirages (valeurs comparées en fractions exactes). `create-questions` simulé contre la prod : 30 à créer, 0 en
+  base. Essai local : 30 brouillons créés (copie du dossier), aperçus admin vus (`pnpm voir --chrome`) de C1, M10,
+  P1, P5, P6, A1 : 0 erreur de console.
+- Écarts à la phase 0 :
+  - **P5** : « le sac qui a le plus de rouges » et « la probabilité de l'autre sac » sont la même valeur ; la
+    troisième erreur devient « rouges du bon sac sur les boules des deux sacs » ;
+  - **P1** : données fixes (2 variations), pour garantir trois erreurs distinctes ; P2 : une variation, n tiré ;
+  - tirages restreints là où deux erreurs tombaient ensemble : P4 (g ≠ parts perdues), A1 (c ≠ 5, c² ≠ N,
+    c² ≠ 2N) ;
+  - M1 : variable `e` renommée `w` (Euler) ; tableaux de P1 et P2 : en-têtes raccourcis (« Âge min. »,
+    « Prix (€) ») après la capture sur iPhone, où la 4e colonne sortait de l'écran ; A1 : les deux cases en
+    liste.
+
+### Écriture en prod (David)
+
+Brouillons des 30 neufs (écrit leurs ids dans les fichiers de la branche) : taper `!` à la main, puis coller
+
+```
+cd /Users/david/Coding/js/ubumaths-wt-series-6e-probabilites && pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-6e-probabilites/scripts/questions/6e-series-probabilites --publier
+```
+
+## Erreurs prévues des modèles publiés : lot écrit (2026-12-15)
+
+- Générateur `questions/series-6e-probabilites-erreurs.py` ; instantané de prod dans
+  `scripts/questions/6e-series-probabilites-publies/`, copies modifiées dans `…-erreurs/` ; lot
+  `probabilites-erreurs-6` de `update-published-questions.ts`.
+- 114 erreurs sur 40 cases, 145 specs ; vérifiées sur 1 703 001 tirages. Specs vertes sur les 11 ; contrôle par
+  script : seuls `expectedErrors` et `testSpecs` changent ; simulation : 11 cibles.
+- Écarts à la phase 0 :
+  - c382e240 v4 : deux cases de pluie égales font tomber « année voisine » ou « ville voisine » sur la réponse
+    (0,37 % des tirages) ; garde impossible sous 500 caractères ; le moteur ignore une erreur égale à la réponse ;
+  - c382e240 v1 : deux pays de même population (une chance sur 10⁸), non gardé ;
+  - 78dcb478 v7 : erreur retirée, la case est jugée par ses règles seules (`rulesSuffice`), le générateur refuse ;
+  - d8a1484c v5 : « numérateur lu » = u (étiquettes en fractions irréductibles) ;
+  - 4e196673 v1 : heure voisine qui tombe sur la réponse → heure recopiée, ou trait de grille voisin ;
+  - ailleurs, une erreur qui égalerait la réponse ou une autre erreur reprend une autre erreur de la case
+    (doublon inerte).
+- Avertissements restants : 07fdaf1b v3, v4 et c382e240 v3, variations hors des séries.
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé (7 points, 0 série) ; 33 modèles exportés et lus ; composition et page publiées.
 - 2026-12-15 : composition validée (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
+- 2026-12-15 : phases 0 validées (oui) ; worktree ouvert ; 30 neufs écrits et vérifiés ; erreurs des publiés confiées à un agent.
+- 2026-12-15 : 30 brouillons en prod (David) ; migration de rangement ; erreurs des 11 publiés ; fichier des séries essayé en local (24 séries) ; PR du lot.

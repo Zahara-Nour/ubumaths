@@ -1,0 +1,150 @@
+{
+	"id": "1d4622b5-7670-4f0d-a2e8-49b340b6c8ae",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > tableaux",
+		"point": "6-184"
+	},
+	"title": "Méthode : le total ne tombe pas juste",
+	"description": "Choix de la démarche quand le total ne tombe pas juste : recompter (pièges : changer une case, garder, enlever une catégorie)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a interrogé ${{n}}$ élèves. Le tableau des effectifs donne un total de ${{eval:n-1}}$. Que faire ?\n\n```choix\n- Recompter : une réponse a été oubliée.\n- Ajouter $1$ à une case pour tomber juste.\n- Garder le tableau, l'écart est petit.\n- Enlever une catégorie du tableau.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le total doit être égal au nombre d'élèves, ${{n}}$ : il manque une réponse.",
+					"On recompte en barrant chaque réponse ; changer une case au hasard fausserait le tableau."
+				]
+			},
+			"hint": "Combien de réponses le tableau devrait-il compter ?"
+		},
+		{
+			"statement": "On a interrogé ${{n}}$ élèves. Le tableau des effectifs donne un total de ${{eval:n+1}}$. Que faire ?\n\n```choix\n- Recompter : une réponse a été comptée deux fois.\n- Retirer $1$ à une case pour tomber juste.\n- Garder le tableau, l'écart est petit.\n- Enlever une catégorie du tableau.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le total doit être égal au nombre d'élèves, ${{n}}$ : une réponse est comptée deux fois.",
+					"On recompte en barrant chaque réponse ; changer une case au hasard fausserait le tableau."
+				]
+			},
+			"hint": "Combien de réponses le tableau devrait-il compter ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "recompter",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : changer une case",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : garder",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : enlever une catégorie",
+			"variationIndex": 0,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "recompter",
+			"variationIndex": 1,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : changer une case",
+			"variationIndex": 1,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : garder",
+			"variationIndex": 1,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : enlever une catégorie",
+			"variationIndex": 1,
+			"variables": {
+				"n": "25"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

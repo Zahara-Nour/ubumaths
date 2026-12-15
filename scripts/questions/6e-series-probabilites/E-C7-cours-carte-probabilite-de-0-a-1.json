@@ -1,0 +1,35 @@
+{
+	"id": "c1da3261-7fc4-4678-9966-3e47aa03a87c",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > probabilité simple",
+		"point": "6-186"
+	},
+	"title": "Cours : une probabilité est un nombre de 0 à 1",
+	"description": "Carte de cours : probabilité de 0 à 1, impossible 0, certain 1, une chance sur deux, écritures",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles valeurs une probabilité peut-elle prendre ? Que vaut celle d'un évènement impossible ? D'un évènement certain ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une **probabilité** est un nombre de $0$ à $1$ : jamais plus de $1$, jamais moins de $0$.",
+					"Un évènement **impossible** a une probabilité de $0$ ; un évènement **certain**, de $1$.",
+					"Une chance sur deux : $\\dfrac{1}{2} = 0{,}5 = 50~\\%$.",
+					"Plus la probabilité est proche de $1$, plus l'évènement a de chances d'arriver.",
+					"Elle s'écrit en fraction, en décimal ou en pourcentage : $\\dfrac{3}{4} = 0{,}75 = 75~\\%$."
+				]
+			},
+			"hint": "Pense à « aucune chance » et à « à coup sûr »."
+		}
+	],
+	"testSpecs": []
+}

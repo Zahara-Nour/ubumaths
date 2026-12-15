@@ -1,0 +1,35 @@
+{
+	"id": "9507c1eb-1aaf-4570-9bb4-604e722707e8",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "6-187"
+	},
+	"title": "Cours : calculer une probabilité",
+	"description": "Carte de cours : issues de même chance, a chances sur b → a/b, exemple du dé, écritures",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quand et comment calcule-t-on une probabilité à partir de « $a$ chances sur $b$ » ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On peut calculer une probabilité ainsi quand toutes les issues ont **autant de chances** : dé équilibré, boules pareilles au toucher, roue aux parts égales.",
+					"$a$ chances sur $b$ : la probabilité est $\\dfrac{a}{b}$ (« $a$ sur $b$ »).",
+					"$$\\text{probabilité} = \\dfrac{\\text{nombre d'issues favorables}}{\\text{nombre total d'issues}}$$",
+					"Avec un dé équilibré à $6$ faces, obtenir un nombre pair : $3$ issues sur $6$, probabilité $\\dfrac{3}{6} = \\dfrac{1}{2}$.",
+					"En décimal ou en pourcentage : $\\dfrac{1}{4} = 0{,}25 = 25~\\%$."
+				]
+			},
+			"hint": "Compte les issues favorables, puis toutes les issues."
+		}
+	],
+	"testSpecs": []
+}

@@ -1,0 +1,158 @@
+{
+	"id": "6eb3a906-05de-4d36-85af-8849bc5e9230",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > tableaux",
+		"point": "6-184"
+	},
+	"title": "Vrai ou faux : présenter des données dans un tableau",
+	"description": "Vrai ou faux : total = nombre de personnes, unité dans l'en-tête, effectif, total faux",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un tableau d'effectifs, le total est égal au nombre de personnes interrogées.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Chaque personne a donné une réponse, comptée une fois : la somme des effectifs est le nombre de personnes."
+				]
+			},
+			"hint": "Combien de fois chaque personne est-elle comptée ?"
+		},
+		{
+			"statement": "Dans un tableau de mesures, on peut écrire l'unité une seule fois, dans l'en-tête.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'en-tête « Pluie (mm) » dit que toutes les mesures de la colonne sont en millimètres."
+				]
+			},
+			"hint": "Où lit-on l'unité d'une colonne ?"
+		},
+		{
+			"statement": "L'effectif d'une catégorie, c'est le nombre de catégories du tableau.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'effectif d'une catégorie, c'est le nombre de fois où **cette** catégorie apparaît dans les réponses."
+				]
+			},
+			"hint": "Que compte-t-on pour le football ?"
+		},
+		{
+			"statement": "On a interrogé $25$ élèves et le total du tableau est $24$ : ce n'est pas grave, on garde le tableau.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Il manque une réponse : on a oublié de compter un élève.",
+					"On recompte avant d'utiliser le tableau."
+				]
+			},
+			"hint": "Combien de réponses le tableau devrait-il compter ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

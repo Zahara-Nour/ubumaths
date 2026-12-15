@@ -1,0 +1,158 @@
+{
+	"id": "8cda0456-c560-4c0c-8e89-af3da1b40c2b",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > probabilité simple",
+		"point": "6-186"
+	},
+	"title": "Vrai ou faux : une probabilité, de 0 à 1",
+	"description": "Vrai ou faux : 1,5, impossible = 0, 3/4 = 0,75 = 75 %, comparer deux probabilités",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une probabilité peut valoir $1{,}5$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une probabilité est toujours comprise entre $0$ et $1$.",
+					"$1{,}5$ est plus grand que $1$ : ce n'est pas une probabilité."
+				]
+			},
+			"hint": "Quelle est la plus grande valeur possible ?"
+		},
+		{
+			"statement": "Un évènement impossible a une probabilité de $0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un évènement impossible n'a aucune chance d'arriver : sa probabilité est $0$."
+				]
+			},
+			"hint": "Combien de chances a-t-il d'arriver ?"
+		},
+		{
+			"statement": "$\\dfrac{3}{4}$, $0{,}75$ et $75~\\%$ sont la même probabilité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$\\dfrac{3}{4} = 3 \\div 4 = 0{,}75$, et $0{,}75 = \\dfrac{75}{100} = 75~\\%$."
+				]
+			},
+			"hint": "Calcule $3 \\div 4$."
+		},
+		{
+			"statement": "Un évènement de probabilité $0{,}9$ a moins de chances d'arriver qu'un évènement de probabilité $0{,}3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$0{,}9$ est plus proche de $1$ que $0{,}3$ : l'évènement de probabilité $0{,}9$ a **plus** de chances d'arriver."
+				]
+			},
+			"hint": "Lequel des deux nombres est le plus proche de $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

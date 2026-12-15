@@ -1,0 +1,172 @@
+{
+	"id": "818ef381-a38a-40a5-8760-7fe5f59f6ada",
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "6-188"
+	},
+	"title": "Méthode : le dé est-il truqué ?",
+	"description": "Choix de la conclusion : peu de lancers, fréquence proche ou loin de 1/6 sur 6 000 lancers",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance un dé à $6$ faces $20$ fois. La fréquence du $6$ est $0{,}3$. Le dé est-il truqué ?\n\n```choix\nmelanger: non\n- On ne peut pas conclure : il y a trop peu de lancers.\n- Rien ne montre qu'il est truqué : la fréquence est proche de $\\dfrac{1}{6}$.\n- Il est sans doute truqué : sur autant de lancers, la fréquence est loin de $\\dfrac{1}{6}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour un dé équilibré, la probabilité du $6$ est $\\dfrac{1}{6}$, environ $0{,}17$.",
+					"Sur $20$ lancers seulement, la fréquence peut être loin de la probabilité par simple hasard : on ne peut pas conclure."
+				]
+			},
+			"hint": "Combien de lancers ? Et la fréquence est-elle loin de $0{,}17$ ?"
+		},
+		{
+			"statement": "On lance un dé à $6$ faces $6\\,000$ fois. La fréquence du $6$ est $0{,}{{f}}$. Le dé est-il truqué ?\n\n```choix\nmelanger: non\n- On ne peut pas conclure : il y a trop peu de lancers.\n- Rien ne montre qu'il est truqué : la fréquence est proche de $\\dfrac{1}{6}$.\n- Il est sans doute truqué : sur autant de lancers, la fréquence est loin de $\\dfrac{1}{6}$.\n```",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "16|17|18"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour un dé équilibré, la probabilité du $6$ est $\\dfrac{1}{6}$, environ $0{,}17$.",
+					"Sur $6\\,000$ lancers, la fréquence est proche de la probabilité : elle l'est ici, rien ne montre que le dé est truqué."
+				]
+			},
+			"hint": "Combien de lancers ? Et la fréquence est-elle loin de $0{,}17$ ?"
+		},
+		{
+			"statement": "On lance un dé à $6$ faces $6\\,000$ fois. La fréquence du $6$ est $0{,}{{f}}$. Le dé est-il truqué ?\n\n```choix\nmelanger: non\n- On ne peut pas conclure : il y a trop peu de lancers.\n- Rien ne montre qu'il est truqué : la fréquence est proche de $\\dfrac{1}{6}$.\n- Il est sans doute truqué : sur autant de lancers, la fréquence est loin de $\\dfrac{1}{6}$.\n```",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "28|30|32|35"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour un dé équilibré, la probabilité du $6$ est $\\dfrac{1}{6}$, environ $0{,}17$.",
+					"Sur $6\\,000$ lancers, la fréquence devrait être proche de $0{,}17$ ; ici, elle en est loin : le dé est sans doute truqué."
+				]
+			},
+			"hint": "Combien de lancers ? Et la fréquence est-elle loin de $0{,}17$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Peu de lancers : on ne peut pas conclure",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rien ne montre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : truqué",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Fréquence proche : rien ne montre",
+			"variationIndex": 1,
+			"variables": {
+				"f": "17"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trop peu de lancers",
+			"variationIndex": 1,
+			"variables": {
+				"f": "17"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : truqué",
+			"variationIndex": 1,
+			"variables": {
+				"f": "17"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Fréquence loin : truqué",
+			"variationIndex": 2,
+			"variables": {
+				"f": "30"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trop peu de lancers",
+			"variationIndex": 2,
+			"variables": {
+				"f": "30"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien ne montre",
+			"variationIndex": 2,
+			"variables": {
+				"f": "30"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

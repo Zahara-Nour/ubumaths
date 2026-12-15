@@ -1,0 +1,150 @@
+{
+	"id": "790ff0c0-20a3-470c-a027-0a4be2220e65",
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > tableaux",
+		"point": "6-185"
+	},
+	"title": "Méthode : filtrer selon un critère",
+	"description": "Choix de la démarche du filtre : colonne du critère, garder toutes les lignes qui le vérifient (pièges : la plus grande, l'autre colonne, le sens inverse)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un tableau donne, pour cinq villes, la température moyenne et la pluie tombée en juillet. On cherche les villes où il est tombé plus de ${{q}}~\\unit{mm}$ de pluie. Que fait-on ?\n\n```choix\n- On regarde la colonne « Pluie » et on garde chaque ville dont la valeur dépasse ${{q}}$.\n- On garde seulement la ville où il a le plus plu.\n- On regarde la colonne « Température » et on garde les valeurs qui dépassent ${{q}}$.\n- On garde les villes dont la valeur est inférieure à ${{q}}$.\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "30|40|50|60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le critère porte sur la **pluie** : on lit la colonne « Pluie », ligne par ligne.",
+					"On garde **toutes** les villes qui vérifient le critère, pas seulement la plus grande."
+				]
+			},
+			"hint": "Quelle colonne parle de la pluie ?"
+		},
+		{
+			"statement": "Un tableau donne, pour cinq forfaits de téléphone, le prix par mois et les données comprises. On cherche les forfaits qui coûtent moins de ${{b}}~\\unit{€}$ par mois. Que fait-on ?\n\n```choix\n- On regarde la colonne « Prix » et on garde chaque forfait dont le prix est inférieur à ${{b}}$.\n- On garde seulement le forfait le moins cher.\n- On regarde la colonne « Données » et on garde les valeurs inférieures à ${{b}}$.\n- On garde les forfaits dont le prix dépasse ${{b}}$.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "15|20|25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le critère porte sur le **prix** : on lit la colonne « Prix », ligne par ligne.",
+					"On garde **tous** les forfaits qui vérifient le critère."
+				]
+			},
+			"hint": "Quelle colonne parle du prix ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "colonne du critère",
+			"variationIndex": 0,
+			"variables": {
+				"q": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : le plus grand",
+			"variationIndex": 0,
+			"variables": {
+				"q": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : autre colonne",
+			"variationIndex": 0,
+			"variables": {
+				"q": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sens inverse",
+			"variationIndex": 0,
+			"variables": {
+				"q": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "colonne du critère",
+			"variationIndex": 1,
+			"variables": {
+				"b": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : le moins cher",
+			"variationIndex": 1,
+			"variables": {
+				"b": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : autre colonne",
+			"variationIndex": 1,
+			"variables": {
+				"b": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sens inverse",
+			"variationIndex": 1,
+			"variables": {
+				"b": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

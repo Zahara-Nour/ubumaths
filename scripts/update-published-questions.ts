@@ -46,7 +46,7 @@
  *          fonctions-affines-erreurs-3, algebre-erreurs-6, grands-nombres-erreurs-tspe,
  *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
  *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement,
- *          racine-carree-erreurs-3
+ *          racine-carree-erreurs-3, probabilites-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1144,6 +1144,22 @@ const DUREES_ERREURS_6: readonly string[] = [
 	'ffca5b4a-cb8d-43c2-979e-fb7956046032' // 6 « Années, siècles et millénaires »
 ];
 
+/** Chantier `series-6e-probabilites` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Mesurer la chance : données et probabilités » (6e) ; rien d'autre ne change */
+const PROBABILITES_ERREURS_6: readonly string[] = [
+	'07fdaf1b-0faf-47ba-90a9-89fece48b2ac', // CM2 « … chances sur … »
+	'101cd4bd-b042-44cc-8065-d27bed53454b', // 6 « Probabilité simple »
+	'4290259a-df97-4cd9-a932-a1c22dbf12e7', // 6 « Fréquence »
+	'4e196673-02f1-43e1-b895-394185bad8d2', // CM2 6 « Lis la courbe (heure par heure, kg, km) »
+	'5081e180-a313-4003-b57a-3f51316b93d5', // CM1 CM2 « Toutes les issues possibles »
+	'6cabd2db-ade8-4e08-b1bb-715d0eaa5a99', // 6 « Construire un tableau pour présenter des données »
+	'78dcb478-bcde-4234-99bf-4f396d1511e6', // 6 2 « Une probabilité est comprise entre 0 et 1 »
+	'9d601156-86e1-4b56-ac11-f6cbf96182b4', // CM2 6 « Lis le diagramme en barres (axe de 100, 200 ou 500) »
+	'b371908d-14fc-44a5-a286-d32cc55e6cd5', // 6 « Filtrer les données d'un tableau »
+	'c382e240-277c-44eb-a79d-e6a763daa8bf', // CM2 6 « Lis un tableau (grands nombres, décimaux, double entrée) »
+	'd8a1484c-3a3c-46ca-8396-5aaacd8c261f' // CM2 6 « Lis le diagramme circulaire »
+];
+
 /** Chantier `series-1gen-lineaire` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Ajouter la même quantité : la variation linéaire » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_LINEAIRE: readonly string[] = [
@@ -1435,6 +1451,10 @@ const LOTS: Record<string, Lot> = {
 	'racine-carree-erreurs-3': {
 		dossier: 'scripts/questions/3-series-racine-carree-publies',
 		cibles: RACINE_CARREE_ERREURS_3
+	},
+	'probabilites-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-probabilites-erreurs',
+		cibles: PROBABILITES_ERREURS_6
 	}
 };
 
