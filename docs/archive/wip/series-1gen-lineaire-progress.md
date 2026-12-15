@@ -2,14 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR #4149 mergée (rangement), migration appliquée._
+_Mis à jour le 2026-12-15, chantier clos (PR #4153 mergée)._
 
-- **État** : 12 brouillons créés en prod, rangés (nœud + point, vérifié en prod) ; 20 publiés complétés (« relu
-  conforme ») · **Prochaine action** : après la publication des 12 par David, worktree `series-1gen-lineaire-fichier`
-  depuis `origin/main`, `python3 docs/wip/questions/series-1gen-lineaire-fichier.py <worktree>`, simulation (confirme
-  les nœuds « Suites » et « Fonctions affines »), essai local, `--publier` par David · **En attente de David** :
-  relecture et publication des 12 brouillons, `/dev/modeles?noeud=1_GEN&statut=draft` (aucun brouillon d'un autre
-  chantier) · **Pièges** : 7d6cf480 hors lot (lot `series-2de-droites`) · **Worktree** : aucun.
+- **État** : fini. 24 séries en prod (23 du bloc, 1 de Préparation), rattachées au modèle de chapitre ; 0 chapitre de
+  classe lié, elles arriveront au premier lien · 12 modèles neufs publiés et rangés ; erreurs prévues de 20 publiés
+  complétées · **Prochaine action** : aucune · **En attente de David** : rien · **Worktree** : aucun.
 
 ---
 
@@ -44,7 +41,7 @@ et demande), le seuil d'une fonction affine et en contexte.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-15)
 
-Données : [`questions/series-1gen-lineaire-composition.py`](questions/series-1gen-lineaire-composition.py) (séries,
+Données : [`questions/series-1gen-lineaire-composition.py`](../../wip/questions/series-1gen-lineaire-composition.py) (séries,
 modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/TFHedX93xq3CwVAKQhGBgu (capacité `db`).
 
@@ -76,7 +73,7 @@ de géométrique (ch. 4), doublons.
 ## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-15)
 
 12 modèles neufs, `grades: ['1_GEN']`, `level` 1. Rédaction selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou au lieu d'une question, consignes à
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou au lieu d'une question, consignes à
 l'impératif ; aucune consigne commune ne s'applique ici (énoncés en contexte). Notation `u(n)` dans les énoncés neufs,
 `u_n` en rappel quand la série emprunte des modèles qui l'écrivent ainsi. Nœud et point : le point est sur le nœud
 ou sur sa notion (`node_id` lu en prod). Les cases à choix, à associer ou à ranger n'ont pas d'erreur prévue : le
@@ -157,3 +154,4 @@ message court qui dit l'erreur. Corrigé par `export-question-templates` puis `u
 - 2026-12-15 : 12 modèles neufs écrits (specs vertes, erreurs vérifiées sur tous les tirages, simulation prod OK) ; P3 v2 : prix « en dizaines d'euros » corrigé après l'aperçu.
 - 2026-12-15 : erreurs prévues des 20 publiés (agent), PR #4145 mergée ; défauts de prod hors lot inscrits (V300, V301).
 - 2026-12-15 : brouillons créés et 20 publiés complétés par David ; PR #4149 (rangement) mergée, `db:migrate` par David, rangement vérifié en prod.
+- 2026-12-15 : 12 neufs publiés par David ; fichier des séries simulé (prod), essayé en local (24 séries, relance sans écriture, page vue) ; `--publier` par David : 24 séries, 24 rattachements, 0 chapitre lié ; PR #4153 mergée. Chantier clos.
