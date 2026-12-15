@@ -354,6 +354,10 @@ Pièges propres à ces modèles :
   (Intégration de Tle comp., 2026-12-14). Lot d'erreurs généré dans le worktree : après chaque commit, l'index laissé
   par lint-staged montre `MM` sur les JSON → `git restore --staged <dossier>`.
 
+- `pnpm prevenir geste "…"` refuse une phrase qui contient un chemin ou une adresse (`/dev/modeles`, « la
+  notification passe par un service extérieur ») : écrire le geste en mots (« relire les 17 brouillons… ») et donner
+  l'adresse dans le message (Statistiques 2de, 2026-12-15).
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`
