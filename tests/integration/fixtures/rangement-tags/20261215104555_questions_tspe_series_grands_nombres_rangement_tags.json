@@ -1,0 +1,133 @@
+{
+	"migration": "supabase/migrations/20261215104555_questions_tspe_series_grands_nombres_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "4b044bbb-062c-408a-842c-54129b8c5300",
+			"title": "Cours : somme de variables aléatoires et linéarité de l'espérance (carte)",
+			"fichier": "N1-cours-carte-somme-linearite-esperance.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-519"]
+		},
+		{
+			"id": "b527b6f1-2f33-4c37-8134-5bfc5e5752af",
+			"title": "Cours : vrai ou faux sur l'inégalité de Bienaymé-Tchebychev",
+			"fichier": "N10-cours-vrai-faux-bienayme-tchebychev.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		},
+		{
+			"id": "125c539f-ca26-43ca-8231-a0fb86bfaa50",
+			"title": "Cours : l'inégalité de concentration (carte)",
+			"fichier": "N11-cours-carte-inegalite-de-concentration.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "inégalité de concentration",
+			"points": ["TSPE-531"]
+		},
+		{
+			"id": "b5fdf7c5-23ed-411e-9f83-8b6668b9f0be",
+			"title": "Méthode : Bienaymé-Tchebychev ou concentration, quelle démarche ?",
+			"fichier": "N12-methode-bienayme-tchebychev-ou-concentration.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "inégalité de concentration",
+			"points": ["TSPE-533"]
+		},
+		{
+			"id": "5d1fe092-e5db-40aa-9d1a-b2101a1453c9",
+			"title": "Problème : taille d'échantillon en contexte",
+			"fichier": "N13-probleme-taille-echantillon-contexte.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "inégalité de concentration",
+			"points": ["TSPE-533"]
+		},
+		{
+			"id": "a4c87090-076b-4251-86c5-e08067a68ee4",
+			"title": "Cours : la loi des grands nombres (carte)",
+			"fichier": "N14-cours-carte-loi-des-grands-nombres.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "loi des grands nombres",
+			"points": ["TSPE-532"]
+		},
+		{
+			"id": "02e88f5b-6e4f-4084-bf07-e936805275dc",
+			"title": "Méthode : quelle propriété pour l'espérance ou la variance d'une somme ?",
+			"fichier": "N2-methode-propriete-esperance-variance-somme.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-525"]
+		},
+		{
+			"id": "77c07f9a-ee91-4437-902b-8e4f3218a4a5",
+			"title": "Cours : variance d'une somme de variables indépendantes (carte)",
+			"fichier": "N3-cours-carte-variance-somme-independantes.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-520"]
+		},
+		{
+			"id": "067236d7-ead2-47da-a120-703d0dfd8c25",
+			"title": "Problème : espérance et écart type d'un total de variables indépendantes",
+			"fichier": "N4-probleme-esperance-ecart-type-total.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "espérance et variance d'une somme",
+			"points": ["TSPE-527"]
+		},
+		{
+			"id": "2fba5566-2036-4459-b02b-02aabdbae8d9",
+			"title": "Cours : espérance et variance de la loi binomiale (carte)",
+			"fichier": "N5-cours-carte-esperance-variance-binomiale.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TSPE-621"]
+		},
+		{
+			"id": "6f6edeac-c87f-448d-b06e-71638a28141f",
+			"title": "Problème : loi binomiale et transformation affine",
+			"fichier": "N6-probleme-binomiale-transformation-affine.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "espérance et variance",
+			"points": ["TSPE-522"]
+		},
+		{
+			"id": "527419dd-b076-4e9b-8044-1b1a82410909",
+			"title": "Cours : échantillon de taille n, somme et moyenne (carte)",
+			"fichier": "N7-cours-carte-echantillon-somme-moyenne.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-622"]
+		},
+		{
+			"id": "044036b4-e0f1-41d2-80ec-f36e924d1cfe",
+			"title": "Cours : vrai ou faux sur la somme et la moyenne d'un échantillon",
+			"fichier": "N8-cours-vrai-faux-somme-moyenne-echantillon.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "échantillons",
+			"points": ["TSPE-523"]
+		},
+		{
+			"id": "0a55c6be-932c-497b-9eb9-3a6f60d7a0db",
+			"title": "Cours : l'inégalité de Bienaymé-Tchebychev (carte)",
+			"fichier": "N9-cours-carte-bienayme-tchebychev.json",
+			"branche": "Probabilités",
+			"notion": "Sommes et concentration",
+			"sousNotion": "Bienaymé-Tchebychev",
+			"points": ["TSPE-530"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
