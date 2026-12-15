@@ -8,8 +8,7 @@ _Mis à jour le 2026-12-15, après #4163._
   pas encore en prod : il part au prochain `deploy:prod` (demandé par David).
 - **Prochaine action** : PR 2, automatismes de 1re (Q4a/Q4b → A : 1re seulement, tous les
   automatismes du niveau) : phase 0 détaillée (dose, format, où) avant de coder.
-- **En attente de David** : borne de l'été (reco : vacances seulement si l'année est finie depuis
-  moins de 100 jours ; sinon une année suivante non saisie laisse l'encadré « en vacances »).
+- **En attente de David** : rien.
 - **Pièges** : D54 ; la ligne révisions compte les cartes nouvelles des chapitres ; une séance
   future est un brouillon masqué. Dossier restant `../ubumaths-wt-aujourd-hui` (`.svelte-kit`
   seul) à supprimer à la main.
@@ -176,3 +175,5 @@ classes). Migration additive (une policy de lecture), tests d'intégration rouge
 - Revue `code-reviewer` (PR été) : aucun bloquant ; mock complété ; cas « dernier jour de l'année »
   testé. **Limite à dire à David** : une école dont on oublie de saisir l'année suivante reste
   « en vacances » sans fin (borne possible : année finie depuis moins de N jours).
+- **Borne de l'été → 100 jours (2026-12-15, « oui »)** : `SUMMER_MAX_DAYS` ; au-delà, une année
+  suivante non saisie ne laisse plus l'encadré « en vacances ». Test rouge puis vert.

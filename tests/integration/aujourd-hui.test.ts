@@ -190,6 +190,18 @@ describe("« Aujourd'hui » lu par l'élève", () => {
 		expect(view.items).toEqual([]);
 	});
 
+	it("année finie depuis plus de 100 jours : plus l'été (année suivante oubliée)", async () => {
+		// Fin d'année à J+200 ; J+310 = 110 jours après (David, 2026-12-15).
+		const view = await getStudentToday(
+			eleve,
+			eleveId,
+			boite([travail('demain', isoPlus(311))]),
+			midi(isoPlus(310))
+		);
+		expect(view.mode).toBe('school');
+		expect(view.items.map((line) => line.item.itemId)).toEqual(['demain']);
+	});
+
 	it("le dernier jour de l'année scolaire n'est pas encore l'été", async () => {
 		const view = await getStudentToday(eleve, eleveId, boite([]), midi(isoPlus(200)));
 		expect(view.mode).toBe('school');
