@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, brouillons créés, publiés mis à jour, migration de rangement écrite._
+_Mis à jour le 2026-12-15, PR de rangement #4129 mergée._
 
-- **État** : 17 brouillons en prod, 12 publiés à jour, migration de rangement commitée (test vert) · **Prochaine
-  action** : `security-auditor`, PR, `pr:merger`, `db:migrate` (David), puis relecture dans `/dev/modeles` ·
-  **En attente de David** : question d'accès de la migration (proposé : personne ne gagne d'accès) · **Pièges** :
-  modèle de chapitre sans chapitre de classe lié ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) · **Worktree / branche** :
-  `ubumaths-wt-series-6e-algebre-rangement`, `feat/series-6e-algebre-rangement`.
+- **État** : 17 brouillons en prod, 12 publiés à jour, migration de rangement mergée (#4129), question d'accès
+  tranchée · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod, puis relecture des 17
+  brouillons dans `/dev/modeles?noeud=6&statut=draft` · **En attente de David** : `pnpm db:migrate` depuis le dépôt
+  principal · **Pièges** : modèle de chapitre sans chapitre de classe lié ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) ·
+  **Worktree / branche** : aucun (retirés au merge).
 
 ---
 
@@ -189,3 +189,4 @@ préfixes `a-`, `b-`), `…-erreurs/` (12), instantané `…-publies/` (12), lot
 - Migration `20261215105336_questions_6e_algebre_rangement_tags.sql` (17 modèles, 6-142 et 6-143 sur leurs nœuds) ;
   test `migrations-rangement-tags` vert.
 - `security-auditor` : aucun finding bloquant (même forme que la migration des périmètres, 17 ids seuls touchés, gardes vérifiées sur la prod).
+- Question d'accès : David d'accord (personne ne gagne d'accès). PR #4129 mergée ; en prod, seule cette migration est en attente.
