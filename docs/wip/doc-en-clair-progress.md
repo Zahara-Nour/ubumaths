@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot grand-prix (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot bataille-czar (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
   `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3), `outils-prof` (1),
   `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
-  (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3). ·
+  (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3). ·
   **Prochaine action** : parties de l'élève, dans cet ordre (choisi par la session) :
-  `bataille-czar`, `buddy-palotins`, `mathoux`, `univers-chiphre`, puis
+  `buddy-palotins`, `mathoux`, `univers-chiphre`, puis
   outils (`calculatrice`, `grapheur`, `dictionnaire`, `simulateur-moyennes`, `blockly`) ; puis la
   technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
@@ -22,11 +22,11 @@ _Mis à jour le 2026-12-15, après le lot grand-prix (commit direct sur `main`).
   `pratiques/captures-de-la-doc.md` ; rendu de la page Documentation : `pnpm voir
 /dashboard/admin/docs/systeme/<doc> --compte admin --ordi --chrome` ; une capture ne clique pas
   (classe retenue par le navigateur : page des avertissements non photographiable) ; la course
-  `9a000000-…-0001` en salle d'attente occupe la Seconde Locale : une bataille contre le Czar ne
-  s'y lance pas tant qu'elle existe (pour `bataille-czar` : la supprimer, ou insérer la bataille). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-grand-prix`. Pour la suite, en
+  `9a000000-…-0001` en salle d'attente occupe la Seconde Locale (la bataille finie
+  `c2a20000-…-0001` y a été insérée en `session_replication_role = replica`). ·
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-bataille-czar`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -667,5 +667,29 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Captures (3, regardées, aucun nom) : tableau en attente (26 Ko), « Rejoindre la course » sur
   téléphone (28 Ko), attente du départ d'`eleve01` (34 Ko). La fenêtre de lancement, la piste et
   le podium ne se photographient pas (clics, course partie).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot bataille-czar — `bataille-czar.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-bataille-czar`. « En clair » écrit d'après les libellés des
+  écrans (fenêtre de lancement, tableau, pages de l'élève), l'ADR 0056 et le journal archivé
+  `boss` ; l'ancienne intro technique est passée sous « En bref ». Confronté au code par un agent
+  Sonnet : 4 imprécisions corrigées (rechargement pendant l'attente : décompte repris, sans la
+  correction ; une réponse fait avancer les révisions espacées, le paquet du programme seulement
+  pour une question rattachée ; effacement vers 3-4 h, la nuit d'après pour une bataille finie
+  moins de 2 h avant ; une bataille oubliée en attente empêche un Grand Prix, le prof y est ramené
+  en relançant) et 3 précisions (refus de la carte côté panier seulement, série sans question
+  refusée au lancement ; « N justes sur M », non classées sous 2 réponses ; resignalement).
+- « Le prof voit qui a rejoint » (ADR 0056) : tranché autrement par David le 2026-12-13 (Q1 de la
+  PR 3, boucliers sans nom) → dans « Les décisions et pourquoi ».
+- Améliorations : adversaire unique « pour commencer », nom et adresse provisoires, bataille
+  oubliée en attente, élève retiré de la classe qui joue jusqu'au bout (accepté à la revue de
+  sécurité). Registre : aucun écart du Czar. Aucune inventée.
+- Données locales ajoutées (fictives, listées dans `pratiques/captures-de-la-doc.md`) : la bataille
+  finie `c2a20000-…-0001` (défaite, 3 PV sur 20) dans la Seconde Locale, quatre élèves du seed.
+- Captures (3, regardées, aucun nom) : « Rejoindre la bataille » sur téléphone (25 Ko), tableau de
+  fin, défaite (18 Ko), bilan d'`eleve01` (31 Ko). L'attente et la bataille en cours ne se
+  photographient pas (salle d'attente du Grand Prix dans la classe ; sablier qui tourne).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
   console. Revue : aucune (doc seule).
