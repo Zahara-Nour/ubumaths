@@ -407,6 +407,10 @@ Pièges propres à ces modèles :
   origin HEAD:main`, docs seuls) (Triangles 6e, 2026-12-15).
 - Port 5177 pris par le serveur d'une autre session : `pnpm voir` le refuse (« serveur d'un autre dossier ») ; prendre
   le premier port libre (`lsof -ti tcp:N`), sans toucher au serveur des autres.
+- Essai local quand le modèle de chapitre **existe en local sous le même id** (base locale à jour) : pas de modèle
+  « (essai) » ; insérer un `class_chapters` dans la classe locale du niveau puis son `chapter_template_instantiations`,
+  poser `source_id` sur sa « Préparation » (section du modèle), et `--modele-de-chapitre <id du fichier>`. Script SQL
+  en heredoc : `docker exec -i` (sans `-i`, psql ne lit rien et ne dit rien) (Droites 2de, 2026-12-15).
 - « Je valide » après la relecture ne publie rien : lire le statut des brouillons en prod, puis donner à David
   `publier-lot.ts --dir scripts/questions/<dossier> --publier` (depuis le dépôt principal une fois le lot mergé ; la
   simulation sans `--publier` m'est permise) (Variation linéaire de 1re G, 2026-12-15).
