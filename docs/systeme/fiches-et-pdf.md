@@ -30,6 +30,197 @@ verifie: 2026-12-08
 > [`archive/wip/`](../archive/wip/) (cités pour le **pourquoi**, jamais pour le code).
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
+## En clair
+
+### Ce que ça fait
+
+**Une fiche** est une feuille d'exercices (des **Corvées**) que le prof compose, imprime et donne à
+ses élèves. Elle est rangée en **sections** (« Échauffement », « Pour aller plus loin »…) et existe
+sous quatre types, qui décident de ce que porte l'en-tête de la feuille :
+
+| Type                  | Ce que l'en-tête imprime en plus du titre                                                                      |
+| --------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Fiche d'exercices** | Une ligne « Nom » à remplir, si le prof le demande.                                                            |
+| **Évaluation écrite** | Nom, classe, date à remplir ; au choix les points de chaque exercice, la calculatrice, la place pour répondre. |
+| **Devoir maison**     | Nom, classe et la date à laquelle le rendre.                                                                   |
+| **Examen blanc**      | Nom, classe, date, la durée, les points et le total ; au choix la calculatrice et la place pour répondre.      |
+
+Une fiche d'exercices a en plus une **catégorie** (Entraînement technique, Applications,
+Automatismes, Révisions) et des **notions** du programme (« Suites », « Dérivation »…). Sans titre
+écrit à la main, c'est elles qui font le titre imprimé : « Suites · Dérivation » en grand, la
+catégorie en petit dessous, le badge du niveau (« 1ère Spé ») à gauche.
+
+**Le PDF** est fabriqué dans le navigateur, sans serveur d'impression. Une même fiche donne quatre
+documents :
+
+- **la fiche** : les énoncés, et pour une évaluation qui le demande, un **cadre de réponse** sous
+  chaque question, à la hauteur de la réponse attendue ;
+- **les réponses** : seulement les résultats, sans les énoncés ;
+- **le corrigé** : les corrections détaillées, écrites dans une police manuscrite (Shantell) ;
+- **la fiche + corrigé** : chaque correction sous son énoncé.
+
+L'apparence vient d'un **style** : « Fiche élève » par défaut, d'autres fournis (dont « 2 colonnes -
+paysage »), ou ceux que le prof écrit lui-même (page « Templates »). Avec « Fiche élève » et
+« 2 colonnes - paysage », la page 1 porte un QR code vers chiph.re, et le bas de chaque page le
+niveau, le titre et le numéro de page, pour retrouver la fiche d'une feuille imprimée. Le PDF ne coupe jamais un dessin, ne laisse jamais un titre d'exercice seul
+en bas de colonne ni un cadre de réponse seul en haut.
+
+**Une fiche peut s'imprimer en anglais** (sections euro) : énoncés, consignes, titres et habillage
+passent en anglais ; ce qui n'est pas traduit reste en français, morceau par morceau, et l'écran
+liste les exercices qui sortiraient en français.
+
+**La copie de l'élève est calculée à chaque ouverture**, jamais rangée toute faite. Trois choses la
+font varier, réglées par le prof quand il distribue :
+
+- **le niveau de guidage** (Guidé, Intermédiaire, Autonome) : la rédaction de l'exercice qu'il
+  reçoit, quand l'exercice en a plusieurs ;
+- **les nombres** : un exercice à valeurs tirées donne les mêmes nombres à toute la classe, ou des
+  nombres propres à chaque élève (« individualisée ») ;
+- **l'ordre** : si la fiche mélange ses exercices, chacun dans sa section.
+
+**Versions et déclinaisons.** Une fiche a des **versions** (v1, v2…) : le prof retouche la v2 pour
+l'an prochain pendant que la classe de cette année garde la v1. Une version est « en préparation »
+(aucun élève ne la voit) jusqu'à ce qu'il la marque « prête ». Une fiche a aussi des
+**déclinaisons** : la même fiche avec plus ou moins d'exercices (une « Principale » et, par
+exemple, « Soutien » ou « Autonomes »). Un exercice réservé à une déclinaison est numéroté « 3+ »
+pour ne pas décaler les autres numéros. Chaque exercice de la fiche est aussi pris dans **une
+version de l'exercice** : retoucher un exercice ne change pas les fiches déjà données, tant que le
+prof ne les fait pas passer à la nouvelle rédaction.
+
+<!-- capture: /cahier/DocCaptureSecondeLocale/fiche/d6c03510-8dbb-4500-9930-9efc67051bc1 format=ordi zone=".typst-page" -->
+
+![La première page d'une fiche imprimée : badge du niveau, titre composé, QR code, deux colonnes](images/fiche-pdf.webp)
+
+### Comment s'en servir
+
+**Le prof — composer une fiche** (menu « Mes contenus », onglet « Fiches », page « Feuilles de
+Corvées ») :
+
+1. « Nouvelle feuille » : titre, type, style, durée estimée, niveaux, tags et options du type.
+2. Sur la page de la fiche (onglets « Corvées », « Assignations », « Signalements », « PDF ») :
+   pour une fiche d'exercices, choisir la catégorie et les notions (qui font le titre), et la
+   langue. Ajouter des Corvées depuis la bibliothèque et les **glisser** dans les
+   sections. La liste montre la fiche telle qu'elle sera imprimée, sections vides comprises.
+3. Régler les options du type : « Nom de l'élève » (fiche d'exercices) ; « Points par Corvée et
+   total », calculatrice, réponses sur le sujet et place des cadres (évaluation écrite) ; date de
+   rendu (devoir maison) ; « Mélanger les Corvées ».
+4. Onglet « PDF » : choisir le document (Fiche, Réponses, Corrigé, Fiche + corrigé), le niveau de
+   guidage et la langue d'impression ; « Telecharger », ou tout d'un coup (« Tout télécharger
+   (.zip) » : les quatre documents en français puis en anglais).
+5. « Publier » : la rédaction est finie, et la fiche peut être distribuée. « Repasser en
+   brouillon » la rouvre ; pour retoucher une fiche déjà donnée sans changer la copie des élèves,
+   « Nouvelle version ». « Dupliquer » en fait une copie en brouillon.
+
+<!-- capture: /dashboard/teacher/contenu/worksheets/d6c03510-8dbb-4500-9930-9efc67051bc1 compte=prof zone=".container.max-w-5xl .grid.gap-4" -->
+
+![La page d'une fiche côté prof : catégorie, notions, titre composé, type, style, langue, options](images/fiche-prof.webp)
+
+**Le prof — distribuer** (onglet « Assignations », « Nouvelle assignation », fenêtre « Distribuer
+la fiche ») : deux façons, au choix.
+
+- **« Ouvrir à un Bataillon »** : la fiche s'ouvre à toute la classe, sans arriver dans leur
+  « Mon travail ». Pour qu'elle y arrive, le prof l'ajoute au cahier de texte (« Ajouter au cahier
+  de texte », [cours-et-chapitres](cours-et-chapitres.md)).
+- **« Donner à des élèves choisis »** : la fiche s'ouvre à ces élèves et arrive dans leur
+  « Mon travail ».
+
+Dans les deux cas : version de la fiche (seules les versions prêtes se distribuent), déclinaison,
+niveau de guidage, « Disponible a partir de » et « Visible jusqu'au », un titre et une consigne
+pour les élèves, et, à la création seulement, « Corvées individualisées » (des nombres propres à
+chaque élève). Pour une seule classe, **« Différencier par groupes »** reprend les groupes
+de la classe et donne à chacun sa déclinaison et son guidage, dans une seule distribution ; le nom
+du groupe n'est jamais montré aux élèves.
+
+**Le prof — suivre une distribution**, depuis sa carte sur la page de la fiche :
+
+- **« Previsualiser comme eleve »** : la copie d'un élève choisi, ou celle d'un groupe ;
+- **« Imprimer une copie par élève »** : un seul PDF, une copie par élève, son nom et sa classe
+  déjà imprimés, sa taille de texte et sa lecture facilitée appliquées ;
+- **« Voir l'avancement des élèves »** : exercice par exercice, ce que chaque élève dit avoir fait ;
+- **« Voir les signalements »** : les erreurs signalées par les élèves, avec le numéro de
+  l'exercice dans SA copie, « Voir la copie de… » et « Corriger l'exercice » ;
+- **la correction** (« Mode correction », réglé après la création) : « Manuel » (cachée tant que
+  le prof ne l'ouvre pas, le défaut), « Immediat » ou « Programme » (à une date) ; puis, exercice
+  par exercice, visible ou masquée. Le corrigé de classe s'imprime ; si chaque élève a sa version,
+  on choisit l'élève dont on imprime le corrigé.
+- **« Modifier l'assignation »** : changer ses réglages, sa version ou sa déclinaison (les élèves
+  voient la nouvelle composition à leur prochaine ouverture).
+
+**L'élève — sa fiche.** Il la trouve dans « Mon travail », ou sous « Toutes mes fiches ». Il ouvre
+chaque exercice à l'écran (énoncé, puis correction quand le prof l'a ouverte) et dit où il en est
+par trois boutons : « Non fait », « OK », « A revoir ». Le bouton de téléchargement (« Telecharger
+en PDF ») lui donne sa copie : « Sans corrections », « Avec réponses » ou « Avec corrigé », ces deux
+derniers pour les exercices dont la correction est ouverte. À côté, deux réglages valables pour
+toutes ses fiches : la **taille du texte** (Normale, Grande, Très grande ; « Fiche élève » passe
+alors en paysage) et la **lecture facilitée** (police Luciole, lettres et mots espacés, pour les
+élèves dys). « Signaler », dans un exercice, prévient le prof d'une erreur.
+
+<!-- capture: /dashboard/student/worksheets/b94eac0e-ec1d-4653-857c-d427f1b8bb61 compte=eleve -->
+
+![Une fiche sur le téléphone de l'élève : taille du texte, lecture facilitée, téléchargement, Corvées par section](images/fiche-eleve.webp)
+
+**Le prof — une fiche d'automatismes** : une fiche dont chaque exercice est une série de questions
+tirées une fois pour toutes, la même copie pour toute la classe. Elle est fabriquée par un script,
+pas à l'écran.
+
+**Sans compte** : une fiche citée dans une séance du cahier de texte partagé se lit par le lien du
+cahier ; un sujet d'évaluation n'y apparaît qu'une fois l'évaluation passée, avec sa correction.
+
+### Les décisions et pourquoi
+
+- **PDF fabriqué dans le navigateur, avec Typst** (ADR 0004) : le lot d'une copie par élève et les
+  numéros de page sont sûrs ; l'impression par la page web a été écartée.
+- **Une seule fabrique pour tous les PDF** (2026-10-16, ADR 0028) : la différence entre deux PDF
+  vient du document demandé, jamais de qui le télécharge ; avant, prof et élève avaient deux
+  fabriques qui divergeaient sur cinq points.
+- **Le type décide de l'en-tête** (2026-10-15, ADR 0030) : type, style et options d'affichage se
+  recouvraient (on pouvait choisir une « Fiche d'exercices » au style « Examen »). Les options
+  d'affichage ont disparu ; le corrigé imprimé est toujours détaillé.
+- **Une copie recalculée à chaque ouverture, guidage choisi par le prof, jamais tiré au hasard**
+  (2026-10-11, ADR 0023) : quatre calculs différents de « la copie » donnaient à l'élève et au prof
+  des versions différentes de la même fiche.
+- **Catégorie et notions plutôt qu'un titre libre** (2026-11-19, ADR 0041) : les titres écrits à
+  la main ne se filtraient pas, et deux fiches sur le même sujet ne se ressemblaient pas.
+- **Versions des exercices** (2026-11-25, ADR 0044) : David retouche un exercice après l'avoir
+  testé en classe et veut garder l'ancienne rédaction là où elle sert.
+- **Versions et déclinaisons de la fiche** (ADR 0050) : retoucher une fiche pour la classe suivante
+  sans changer celle déjà distribuée ; donner plus d'exercices aux autonomes, moins pour une
+  évaluation aménagée. Le nom d'une déclinaison n'est jamais montré aux élèves.
+- **Une distribution vise une classe ou des élèves choisis, et se différencie par groupes**
+  (2026-12-11, ADR 0054) : une seule distribution, donc une seule page d'avancement, pour une fiche
+  différenciée.
+- **Ouvrir n'est pas donner** (2026-12-10, ADR 0053) : ouvrir une fiche à la classe ne la met pas
+  dans « Mon travail » ; c'est le cahier de texte qui dit le travail de la classe.
+- **Fiche d'automatismes figée par une graine** (ADR 0011) : même copie pour toute la classe.
+- **Taille du texte et lecture facilitée** : demandées pour des élèves malvoyants (2026-10-16) et
+  dys (2026-11-19) ; c'est l'élève qui règle, et le prof peut le faire pour lui depuis l'aperçu
+  « comme élève ». La mise en page garde ses colonnes : David n'a pas voulu passer à une colonne.
+- **A4 partout, même en anglais.**
+
+### Ce qu'on pourrait améliorer
+
+- Libellés : la page s'appelle « Feuilles de Corvées » et dit « feuille » quand le menu dit
+  « Fiches » ; « assignation » et « distribution » pour la même chose ; beaucoup de textes sans
+  accents (« Previsualiser comme eleve », « Telecharger », « Immediat », « Programme »,
+  « Instructions supplementaires », « Creez et gerez », « PDF genere avec succes ») ; le bouton des
+  styles s'appelle « Templates ».
+- Le moment où la correction devient visible ne se règle pas en distribuant : il faut revenir sur
+  la carte de la distribution.
+- Quand le PDF ne se fabrique pas, le prof ne voit qu'un message général, pas l'erreur.
+- Une consigne de distribution qui contient un crochet fermant `]` peut empêcher le PDF de se
+  fabriquer.
+- Libérer la correction peut annoncer un succès alors que rien n'a été enregistré (refus silencieux
+  de la base).
+- Le lot de copies par élève peut sortir incomplet sans le dire si la liste d'une classe ne se lit
+  pas.
+- Une fiche choisie comme sujet d'une évaluation à venir peut encore être distribuée ou publiée dans
+  un chapitre : ses élèves la verraient avant l'évaluation.
+- À l'écran (pas sur le PDF), quelques blocs placés dans une liste numérotée ne s'affichent pas
+  (citation, associer, trous, tortue, calcul, robot, labyrinthe) ; aucune fiche n'en contient
+  aujourd'hui.
+- Une fiche d'automatismes ne suit plus ses modèles de questions : corriger un modèle ne corrige pas
+  la fiche, il faut la refaire par le script.
+
 ## À quoi ça sert
 
 Le professeur compose une **fiche** (`worksheets`) à partir d'**exercices** rédigés en ubumark

@@ -103,8 +103,10 @@ et le bandeau « Période de grâce » couvrent l'écran : le déclarer « 15 an
 (`profiles.age_declaration`). Vu le 2026-12-15.
 
 ⚠️ Certaines captures visent des données de la base locale **absentes du seed** (chapitre d'essai
-`e9e00000-…-e8`, séance `c6fe8e9d-…`, série `e56e750e-…`) : sur une base neuve, la commande les
-déclare en échec. Les recréer, fictives, dans la Seconde Locale, puis corriger la déclaration.
+`e9e00000-…-e8`, séance `c6fe8e9d-…`, série `e56e750e-…` ; pour les fiches : distribution
+`b94eac0e-…` de « Second degré · Applications » à la Seconde Locale, séance du 2026-12-08 qui
+cite cette fiche, lien de partage du cahier `DocCaptureSecondeLocale`) : sur une base neuve, la
+commande les déclare en échec. Les recréer, fictives, dans la Seconde Locale, puis corriger la déclaration.
 
 ## Masquer un élément
 
