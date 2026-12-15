@@ -2,17 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR 1 codée, revues en cours._
+_Mis à jour le 2026-12-15, après #4159._
 
-- **État** : PR 1 codée sur la branche (règle pure + 20 tests, lecture serveur, `TodayCard`, migration
-  vacances élève, tests d'intégration verts, rendu vu sur iPhone, doc à jour) ; revues
-  `code-reviewer` + `security-auditor` lancées, PR pas encore ouverte.
-- **Prochaine action** : traiter les findings → ouvrir la PR → `pnpm pr:merger` → `db:migrate`
-  (additive, Q8 tranchée) → PR 2 (automatismes de 1re).
-- **En attente de David** : rien.
-- **Pièges** : D54 (pas de nombre) ; la ligne révisions compte aussi les cartes NOUVELLES des
-  paquets de chapitre (comme « Mes révisions ») ; une séance future est un brouillon masqué.
-- **Worktree / branche** : `../ubumaths-wt-aujourd-hui`, `feat/aujourd-hui` ; serveur de dev 5177.
+- **État** : PR 1 **mergée** (#4159) ; migration des vacances **en prod** (`db:migrate`, policy
+  vérifiée). Code pas encore en prod : il part au prochain `deploy:prod` (demandé par David).
+- **Prochaine action** : selon la réponse de David, petite PR « été + libellé », puis PR 2
+  (automatismes de 1re, Q4a/Q4b → A).
+- **En attente de David** : été (reco : vacances si l'année de l'école est finie et aucune en
+  cours ; pas d'école ou pas d'année → non) ; « (5 min) » (reco : le retirer).
+- **Pièges** : D54 ; la ligne révisions compte les cartes nouvelles des chapitres ; une séance
+  future est un brouillon masqué. Le worktree `../ubumaths-wt-aujourd-hui` n'a pas pu être
+  retiré (fichiers non suivis restants) : à ranger.
+- **Worktree / branche** : prochaine PR dans un worktree neuf depuis `origin/main`.
 
 ## Origine
 
