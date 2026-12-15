@@ -11,8 +11,7 @@ _Mis à jour le 2026-12-15, après le lot srs (commit direct sur `main`)._
   `outils-prof`, `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`,
   `organisation-et-documents`, `export-competences` ; puis les parties de l'élève, puis la
   technique ; puis `pratiques/`. ·
-  **En attente de David** : **ne pas reprendre la suite avant la confrontation de l'« En clair » de
-  `atelier` (consigne du 2026-12-15)** ; D54 (remettre une entrée vers « Mes Révisions » de l'élève, ou laisser en sommeil). ·
+  **En attente de David** : D54 (remettre une entrée vers « Mes Révisions » de l'élève, ou laisser en sommeil). ·
   **Pièges** : classes locales aux noms non fictifs → Seconde Locale, jamais une liste ; une
   `zone=` plus haute que l'écran sort blanche ; regarder chaque image ; compte `eleve` = `eleve01` ;
   données locales hors seed listées dans `pratiques/captures-de-la-doc.md` ; rendu de la page

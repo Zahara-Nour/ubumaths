@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, modèles créés en prod, répartition des points proposée._
+_Mis à jour le 2026-12-15, répartition appliquée en prod ; prêt pour les séries._
 
-- **État** : 6 modèles `1_GEN` créés en prod (ids ci-dessous) ; répartition des points proposée · **Prochaine
-  action** : migration de répartition (worktree `ubumaths-wt-points-1gen`) · **En attente de David** : validation
-  de la répartition · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 6 modèles `1_GEN` en prod, 64 points reliés (15/9/11/12/6/11, 0 sans modèle ; `db:migrate` du
+  2026-12-15) · **Prochaine action** : `/series-chapitre 1_GEN` (ch. 1, variation linéaire) · **En attente de
+  David** : rien · **Pièges en cours** : aucun chapitre de classe lié aux modèles (les séries y arriveront au lien) ·
+  **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -99,7 +100,10 @@ séries n'arriveront dans la classe `1_GEN` qu'au lien.
 | 5   | Indépendance             | à faire | `series-1gen-independance`   |
 | 6   | Fonctions exponentielles | à faire | `series-1gen-exponentielles` |
 
-## Répartition des points (proposée le 2026-12-15, à valider)
+## Répartition des points (validée le 2026-12-15)
+
+Migration `20261215113912_chapter_template_points_1gen.sql` (#4135) : essai local 64/64, garde rouge si un point
+manque, rien sans les modèles ; `security-auditor` sans finding bloquant.
 
 Règle : la rubrique du BO donne le chapitre (linéaire → 1, information chiffrée → 2, quadratique → 3, aléatoire
 → 5). La rubrique « Variation exponentielle » est coupée entre 4 et 6 : ses 23 points sont tous listés.

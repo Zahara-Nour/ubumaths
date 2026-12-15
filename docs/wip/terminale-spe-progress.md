@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, chapitre 13 fait (#4112, #4119)._
+_Mis à jour le 2026-12-15, chapitre 14 fait (#4127, #4134) : les 14 chapitres ont leurs séries._
 
-- **État** : 14 modèles de chapitre `T_SPE` en prod ; répartition des points validée ; chapitre 1 (`series-tspe-suites`)
-  **fait** : 21 séries rattachées au modèle et 5 séries de Préparation (`scripts/series/chapitres/T_SPE-suites.json`, journaux archivés) ;
-  chapitres 2 (Dénombrement), 3 (Limites de fonctions), 4 (Vecteurs de l'espace), 5 (Convexité), 6 (Continuité), 7 (Logarithme), 8 (Produit scalaire), 9 (Loi binomiale), 10 (Équations de l'espace) 11 (Sinus et cosinus), 12 (Équations différentielles) et 13 (Calcul intégral) faits · **Prochaine action** :
-  `/series-chapitre T_SPE` → chapitre 14, Loi des grands nombres (`series-tspe-grands-nombres`) · **En attente de David** : rien · **Pièges en cours** : modèles de chapitre en `draft`, sans chapitre de classe lié : les
-  séries rattachées ne sont publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** : aucun
-  (journal sur `main`).
+- **État** : 14 modèles de chapitre `T_SPE` en prod ; répartition des points validée ; **les 14 chapitres sont faits**
+  (fichiers `scripts/series/chapitres/T_SPE-*.json`, journaux archivés), le dernier étant le chapitre 14 (Loi des grands
+  nombres, 28 séries) · **Prochaine action** : aucune pour les séries de Tle spé · **En attente de David** : rien ·
+  **Pièges en cours** : modèles de chapitre en `draft`, sans chapitre de classe lié : les séries rattachées ne sont
+  publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -83,7 +82,7 @@ Le skill prend ici le premier chapitre non coché, dans l'ordre. Une session pro
 | 11  | Sinus et cosinus                 | ✅ 19 séries (`scripts/series/chapitres/T_SPE-trigo.json`)                                                       | `series-tspe-trigo`          |
 | 12  | Équations différentielles        | ✅ 26 séries (`scripts/series/chapitres/T_SPE-equa-diff.json`)                                                   | `series-tspe-equa-diff`      |
 | 13  | Calcul intégral                  | ✅ 36 séries (`scripts/series/chapitres/T_SPE-integrales.json`)                                                  | `series-tspe-integrales`     |
-| 14  | Loi des grands nombres           | en cours (composition proposée)                                                                                  | `series-tspe-grands-nombres` |
+| 14  | Loi des grands nombres           | ✅ 28 séries (`scripts/series/chapitres/T_SPE-grands-nombres.json`)                                              | `series-tspe-grands-nombres` |
 
 ## Répartition des points du programme entre les chapitres (validée par David le 2026-12-12)
 
@@ -136,6 +135,7 @@ Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore inc
 | 11. Sinus et cosinus               | 2 séries neuves de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, composition validée par David le 2026-12-14) : le cercle trigonométrique (radian, réel associé à un point, ramener dans ]−π ; π]) ; cosinus et sinus d'un réel (valeurs remarquables, signes, angles associés)                                                                                                   | aucun manque relevé en 1re spé ; 14 modèles neufs `T_SPE` (cartes, Cours, Méthodes, deux problèmes) ; erreurs prévues ajoutées à 20 modèles publiés ; `679a2e3e` (1re spé) garde deux anciennes erreurs prévues qui égalent la bonne réponse sur certains tirages (écart L194)                                                                                                                                                             |
 | 12. Équations différentielles      | 1 série neuve de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, composition validée par David le 2026-12-14), la même qu'au ch. 8 de Tle comp. : « Dériver pour reconnaître une primitive (rappels de 1re) » (dérivées usuelles, de exp et de e^(at), polynôme, e^(ax + b), fonction de dérivée nulle)                                                                             | aucun manque relevé en 1re spé ; 15 modèles `T_COMP` empruntés (`niveauxAcceptes`), 7 neufs `T_SPE` (cartes sinus/cosinus et (v′∘u)×u′, méthode des formes, groupe y′ = ay + f) ; erreurs prévues ajoutées à 5 modèles publiés                                                                                                                                                                                                             |
 | 13. Calcul intégral                | 2 séries (`niveauxPreparation: ["5", "1_SPE"]`, composition validée par David le 2026-12-15) : aires des figures usuelles (rappels, 5e et 1re spé) ; dériver un produit (rappels de 1re, pour l'IPP)                                                                                                                                                                                     | aucun manque relevé ; 24 modèles `T_COMP` empruntés (`niveauxAcceptes`), 4 neufs `T_SPE` (cartes linéarité/positivité et IPP, méthodes IPP et suites d'intégrales) ; erreurs prévues ajoutées à 7 modèles publiés ; `496f958d` (1re spé, dériver un produit affine × exp) écarté : spec rouge, V293                                                                                                                                        |
+| 14. Loi des grands nombres         | 1 série neuve de modèles de 1re spé (`niveauxPreparation: ["1_SPE"]`, composition validée par David le 2026-12-15) : espérance, variance, écart type (rappels de 1re : définitions, E(aX + b), espérance, variance et écart type à partir de la loi)                                                                                                                                     | aucun manque relevé en 1re spé ; 14 modèles neufs `T_SPE` (cartes, vrai ou faux, Méthodes, trois problèmes) ; 5 modèles `T_COMP` empruntés (`niveauxAcceptes`) ; erreurs prévues ajoutées à 20 modèles publiés ; `ec2ccb2b` (1re spé, comparer deux dispersions) écarté : `\textcolor` hors `$`, V297                                                                                                                                      |
 
 **2026-12-13 : la 1re spé est complète** (séries des 8 chapitres faites, journal `premiere-spe-progress.md`). Relu
 d'après la nouvelle étape de `/series-chapitre` § 6 :

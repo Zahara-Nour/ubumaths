@@ -389,6 +389,16 @@ Pièges propres à ces modèles :
 - Test d'une migration de déplacement écrite à la main : le décor « modèle déjà rangé ailleurs » est refusé par le
   trigger des points (l'ancien tag n'est pas sur le nouveau nœud) ; déplacer sous `set local session_replication_role
   = replica`, comme le décor « tag posé depuis le relevé ».
+- `db push --include-all` (migration plus ancienne que la dernière en prod) : la simulation `--dry-run` ne vaut qu'à
+  l'instant ; une migration d'une autre session mergée entre-temps part avec la nôtre (Loi des grands nombres,
+  2026-12-15 : un contenu publié d'un autre chantier). Relancer la simulation juste avant de donner la commande, et après
+  le push lire la liste appliquée : une migration en plus → vérifier dans son journal que son code est en production,
+  et prévenir sa session.
+- Contrôle de CI rouge « Garde SECURITY DEFINER » par `address already in use` (port 54322 du runner) : panne du runner.
+  `gh run rerun --failed` est refusé tant que le run tourne ; attendre sa fin (boucle sur `gh run view --json status`),
+  relancer, puis `pr:merger`.
+- Carte de cours vue par `pnpm voir` (WebKit) : le verso s'affiche en miroir par-dessus le recto ; `--chrome` montre le
+  recto, juste. Capture, pas défaut (le composant a `-webkit-backface-visibility`).
 
 ## 5. Le fichier des séries
 
