@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : brouillons en prod, PR du lot et de la migration ouverte._
+_Mis à jour le 2026-12-15 : PR #4161 mergée, `db:migrate` à lancer._
 
-- **État** : 13 brouillons créés en prod par David ; migration de rangement
-  `20261215180804_questions_3_series_racine_carree_rangement_tags.sql` (vert avec, rouge sans, `security-auditor` sans
-  finding bloquant) dans la PR du lot · **Prochaine action** : merge, puis `db:migrate` (David), relecture dans
-  `/dev/modeles` · **En attente de David** : `db:migrate` après le merge, puis relecture des 13 brouillons ·
-  **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-3e-racine-carree` (retiré au merge) ;
-  le fichier des séries se fera dans `ubumaths-wt-series-3e-racine-carree-fichier`.
+- **État** : lot et migration de rangement mergés (#4161) ; 13 brouillons en prod, pas encore rangés · **Prochaine
+  action** : après `db:migrate`, vérifier le rangement en prod, demander la relecture (`/dev/modeles`), puis
+  publication (`publier-lot`) et `update-published-questions --lot racine-carree-erreurs-3 --publier` par David ;
+  ensuite le fichier des séries dans `ubumaths-wt-series-3e-racine-carree-fichier` · **En attente de David** :
+  `pnpm db:migrate` depuis le dépôt principal (seule migration en attente au `db push --dry-run`) · **Pièges en
+  cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -203,3 +203,4 @@ Bilans (composition validée) : C2, C3, M1, M3, P1 (partie 1) ; C5, M4, A1 (part
   passés), rouge sans (5 échecs) ; `security-auditor` : aucun finding bloquant, personne ne gagne ni ne perd d'accès ;
   un finding faible antérieur (policy `question_template_points_read_authenticated` en `using (true)`) inscrit au
   registre (L205). `check:incremental` : 0 erreur.
+- 2026-12-15 : PR #4161 mergée (CI verte) ; `db push --dry-run` : seule `20261215180804_…racine_carree…` en attente.
