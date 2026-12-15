@@ -4,12 +4,9 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : 11 brouillons rangés en prod (#4122 mergée, `db:migrate` fait, vérifié) ; page à cocher publiée
-  (artefact ee26c627) · **Prochaine action** : à la relecture de David, corriger, puis `publier-lot --publier` par
-  David ; fichier des séries (worktree `…-fichier`, générateur dans le scratchpad) · **En attente de David** :
-  relecture des 11 brouillons (page à cocher, `/dev/modeles?noeud=3&statut=draft`) · **Pièges en cours** : titres de
-  groupe du ch. 7 déjà pris ; un brouillon 3e d'un autre chantier (27ac630c, 2026-11-14) dans `/dev/modeles` ·
-  **Worktree / branche** : aucun (rangement retiré au merge).
+- **État** : ✅ chantier clos (2026-12-15) : 13 séries (12 du bloc + 1 de Préparation) en prod, rattachées au
+  modèle de chapitre (aucun chapitre de classe lié pour l'instant) ; 11 modèles neufs publiés, 3 publiés complétés,
+  `b213f446` déplacé · **Prochaine action** : aucune · **En attente de David** : rien · **Worktree / branche** : aucun.
 
 ---
 
@@ -48,7 +45,7 @@ déplacement de `b213f446`.
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-15)
 
-Données : [`questions/series-3e-fonctions-affines-composition.py`](questions/series-3e-fonctions-affines-composition.py)
+Données : [`questions/series-3e-fonctions-affines-composition.py`](../../wip/questions/series-3e-fonctions-affines-composition.py)
 (`--total` : 74 questions dans le bloc et la Préparation, plus 2 cartes ; 12 séries du bloc).
 Page unique : https://claude.ai/artifact/1YaiTxRbJw1tmssYT3MiXL (découpage et composition en tête, puis les 15 modèles
 publiés retenus).
@@ -194,3 +191,6 @@ les fonctions » → « expression et droite » ; 3-039 garde 9 modèles publié
   affines ») ; `security-auditor` : aucun bloquant (non bloquant : pas d'assertion `tgenabled` après échec). PR #4122.
 - 2026-12-15 : #4122 mergée ; `db:migrate` de David (a aussi poussé 2 migrations 2de déjà mergées) ; rangement vérifié en
   prod (12 modèles, nœud et point attendus). Page à cocher publiée pour la relecture.
+- 2026-12-15 : David relit et valide les 11 brouillons, les publie (`publier-lot`). Fichier des séries simulé (13
+  prêtes), essai local (13 enregistrées, relance vide, page du chapitre vue, 0 erreur de console), écrit en prod par
+  David, vérifié (13 rattachées, 0 série typée sans notion), #4130 mergée. Chantier clos, journal archivé.

@@ -378,6 +378,14 @@ Pièges propres à ces modèles :
   local) ; retirer la ligne `"id"` des fichiers avant la PR du lot, sinon `create-questions` cherche ces ids en prod.
 - Total de la composition qui compte les cartes de cours pour 0 : le fichier des séries les compte comme items
   (149 questions + 5 cartes = 154 items, Périmètres et aires 6e) ; le dire, ce n'est pas un écart.
+- Commande d'écriture donnée à David : une ligne **collée** qui commence par `!` arrive comme un message, rien ne
+  s'exécute. Lui dire de taper `!` à la main, puis de coller la commande sans `!` ; vérifier ensuite l'effet (ids dans
+  les fichiers, lignes en prod) avant d'enchaîner (Fonctions affines 3e, 2026-12-15).
+- `migration-rangement.ts --nom` préfixe déjà `questions_` : `--nom 3_series_<chapitre>`, sinon le fichier s'appelle
+  `…_questions_questions_…`.
+- Test d'une migration de déplacement écrite à la main : le décor « modèle déjà rangé ailleurs » est refusé par le
+  trigger des points (l'ancien tag n'est pas sur le nouveau nœud) ; déplacer sous `set local session_replication_role
+  = replica`, comme le décor « tag posé depuis le relevé ».
 
 ## 5. Le fichier des séries
 
