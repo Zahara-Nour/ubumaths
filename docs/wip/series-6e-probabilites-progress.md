@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR du lot ouverte._
+_Mis à jour le 2026-12-15 : PR #4165 mergée, `db:migrate` à lancer._
 
-- **État** : 30 brouillons créés en prod (ids dans les fichiers) ; migration de rangement écrite (test vert) ;
-  erreurs prévues de 11 publiés écrites (lot `probabilites-erreurs-6`) ; fichier des séries généré, essayé en local
-  · **Prochaine action** : merge de la PR, puis `db:migrate` et `update-published-questions` (David), relecture
-  · **En attente de David** : `db:migrate` après le merge ; lot d'erreurs `--publier` · **Pièges en cours** : la PR
-  retire le worktree ; fichier des séries (`6-donnees-et-probabilites.json`, sans ids) déjà sur la branche
-  · **Worktree / branche** : `../ubumaths-wt-series-6e-probabilites`, `feat/series-6e-probabilites`.
+- **État** : lot (30 brouillons en prod), migration de rangement, erreurs des 11 publiés et fichier des séries (sans
+  ids) mergés (#4165) · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod ; relecture des 30
+  dans `/dev/modeles?noeud=6&statut=draft` ; `publier-lot` puis fichier des séries dans un worktree neuf
+  `ubumaths-wt-series-6e-probabilites-fichier` · **En attente de David** : `pnpm db:migrate` (part aussi la
+  migration de la racine carrée 3e, mergée, additive) ; `update-published-questions --lot probabilites-erreurs-6
+--publier` · **Pièges en cours** : diff de la PR > 20 000 lignes → merge à la main · **Worktree** : aucun.
 
 ---
 
@@ -287,3 +287,4 @@ cd /Users/david/Coding/js/ubumaths-wt-series-6e-probabilites && pnpm tsx scripts
 - 2026-12-15 : composition validée (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-15 : phases 0 validées (oui) ; worktree ouvert ; 30 neufs écrits et vérifiés ; erreurs des publiés confiées à un agent.
 - 2026-12-15 : 30 brouillons en prod (David) ; migration de rangement ; erreurs des 11 publiés ; fichier des séries essayé en local (24 séries) ; PR du lot.
+- 2026-12-15 : PR #4165 mergée (job rouge hors sujet relancé, merge à la main : diff trop gros).
