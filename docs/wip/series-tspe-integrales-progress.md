@@ -2,14 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-15, brouillons en prod, migration de rangement sur la PR #4112._
 
-- **État** : découpage et composition validés par David (« oui », six recommandations) ; phase 0 du lot proposée
-  (validation 3) ; rien d'écrit hors `docs/` · **Prochaine action** : réponse de David à la phase 0, puis le lot dans
-  le worktree `../ubumaths-wt-series-tspe-integrales` (générateur de N1 à N4, erreurs prévues des 7 publiés par un
-  agent `pedagogy-expert`) · **En attente de David** : validation 3 · **Pièges en cours** : modèle de chapitre sans
-  chapitre de classe lié (0 publication) ; `496f958d` (1re spé) a une spec rouge, écarté de la Préparation ·
-  **Worktree / branche** : aucun.
+- **État** : PR #4112 ouverte (lot N1 à N4, erreurs prévues des 7 publiés, lot `integrales-erreurs-tspe`) ; 4
+  brouillons créés en prod par David (`f185736c`, `e2a231de`, `1bd91c5b`, `cdfcedb6`), ids commités ; migration
+  `20261215052034_…_rangement_tags.sql` générée, test d'intégration vert ; `security-auditor` lancé ·
+  **Prochaine action** : audit sans finding bloquant → CI verte → `pr:merger 4112` → `db:migrate` (après
+  `migration list --linked`) ; puis David : `update-published-questions --lot integrales-erreurs-tspe --publier`
+  depuis le dépôt principal ; relecture des brouillons dans `/dev/modeles` ; publication ; fichier des séries dans un
+  worktree neuf `series-tspe-integrales-fichier` · **En attente de David** : rien · **Pièges en cours** : modèle de
+  chapitre sans chapitre de classe lié (0 publication) ; `2e-1` dans une erreur prévue = 2 × 10⁻¹, écrire `-1+2e` ·
+  **Worktree / branche** : `../ubumaths-wt-series-tspe-integrales`, `feat/series-tspe-integrales`.
 
 ## Chapitre (prod, lecture seule, 2026-12-15)
 
@@ -126,3 +129,30 @@ parcourue sur les tirages, jamais une qui égale la bonne réponse, sinon gardé
 | `c9cd3e4e` | v0         | somme à gauche, somme à droite, s sans × h                                                                                                               |
 | `22f0fe4b` | v1 à v3    | v1 : a²/n, a/n, a³ ; v2 : 10ᵖ, a² × 10ᵖ, a³ × 10ᵖ⁻¹ ; v3 : a³, a²/3, a³/2                                                                                |
 | `a4fab858` | v1 à v3    | v1 : N, N − 1 ; v2 : 0, 1/N ; v3 : 0, +∞ (deux erreurs seulement : peu d'erreurs d'élèves vraisemblables sur ces cases)                                  |
+
+### Réponse de David (2026-12-15)
+
+« oui » : phase 0 validée (validation 3).
+
+## Lot écrit (2026-12-15)
+
+- **4 neufs** : `docs/wip/questions/series-tspe-integrales.py` → `scripts/questions/tspe-series-integrales/`.
+  `question:specs --file` 4/4 (code 0) ; `create-questions` en simulation contre la prod : 4 à créer, 0 refus. Essai
+  local : 4 brouillons créés sur une copie (ids locaux hors du dépôt) ; aperçus admin de N1, N3, N4 : rendu juste, 0
+  erreur de console.
+- **Erreurs des 7 publiés** (agent `pedagogy-expert`) : `…-erreurs.py` → `scripts/questions/tspe-series-integrales-erreurs/`,
+  instantané `…-publies/`, lot `integrales-erreurs-tspe` dans `update-published-questions.ts`. Seuls `expectedErrors`
+  et des specs ajoutées changent (contrôle par script) ; 7 `question:specs` en code 0 ; simulation : 7 cibles, preuves
+  rouges sur la prod = exactement les specs ajoutées. Toutes les cases balayées sur tous les tirages, aucune erreur
+  égale à la bonne réponse. Écarts avec la phase 0 : `e68152f7` v2, « kp + c » devient « k(p + c) » quand b − a = 1
+  (`{{if}}` dans la réponse et le message) ; `6035aa61` v2 « indice décalé » = multiplier par n au lieu de n + 1 ;
+  `fafe2d94` v1 « (b + 1)²/2 » gardée (b + b²/2 vaut b² si b = 2). Gardes `{{if}}` : 11, chacune repliée sur une
+  erreur antérieure active. `a4fab858` : deux erreurs par case, comme validé.
+- **Fichier des séries** : générateur `docs/wip/questions/series-tspe-integrales-fichier.py` (attend les ids de prod
+  des neufs). Essai local (copie aux ids locaux, `--modeles-par-titre`, vrai modèle de chapitre `4ecf0a50` présent en
+  local, chapitre d'essai `f06f4448` dans la classe locale de Tle spé) : 36 séries enregistrées, rattachées, publiées ;
+  relance sans écriture ; page du prof (`--ordi`) : parties, groupes, bilans en fin de partie, Préparation, 0 erreur.
+- Piège relevé : dans une erreur prévue, `2e-1` est lu `2 × 10⁻¹` ; écrire `-1+2e`.
+- 2026-12-15 : PR #4112 ouverte ; `create-questions --publier` (David) : 4 brouillons créés en prod, ids écrits dans
+  les fichiers et commités ; `migration-rangement.ts` : migration `20261215052034` (TSPE-480, 484, 488, 491),
+  `migrations-rangement-tags.test.ts` vert.

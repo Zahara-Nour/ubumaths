@@ -1,0 +1,177 @@
+{
+	"id": "cdfcedb6-bd40-4764-b799-cd5103822460",
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > suites d'intégrales",
+		"point": "TSPE-491"
+	},
+	"title": "Méthode : étudier une suite d'intégrales",
+	"description": "Choisir la démarche sur Iₙ = ∫₀¹ xⁿe⁻ˣ dx : sens de variation (signe de Iₙ₊₁ − Iₙ), limite (encadrement et gendarmes), relation de récurrence (intégration par parties)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $I_n=\\displaystyle\\int_0^1 x^n e^{-x}\\,\\mathrm{d}x$. On veut le sens de variation de $(I_n)$. Quelle démarche choisir ?\n\n```choix\n- écrire $I_{n+1}-I_n=\\displaystyle\\int_0^1 x^n(x-1)e^{-x}\\,\\mathrm{d}x$ et trouver son signe par la positivité de l'intégrale\n- calculer $I_0$ et $I_1$, puis conclure\n- dériver $x\\mapsto x^n e^{-x}$ et étudier son signe\n- montrer que $I_n\\geqslant0$ pour tout $n$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par linéarité, $I_{n+1}-I_n=\\displaystyle\\int_0^1 x^n(x-1)e^{-x}\\,\\mathrm{d}x$. Sur $[0;1]$, $x-1\\leqslant0$, donc l'intégrande est négatif et $I_{n+1}-I_n\\leqslant0$ : $(I_n)$ est décroissante.",
+					"Le piège : deux termes ne donnent pas le sens de variation ; le signe de $I_n$ non plus ; et le sens de variation de l'intégrande en $x$ ne dit rien de la suite en $n$."
+				]
+			},
+			"hint": "Chaque question sur $(I_n)$ a sa démarche : signe d'une différence, encadrement, ou intégration par parties."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $I_n=\\displaystyle\\int_0^1 x^n e^{-x}\\,\\mathrm{d}x$. On veut la limite de $(I_n)$. Quelle démarche choisir ?\n\n```choix\n- encadrer $I_n$, par exemple $0\\leqslant I_n\\leqslant\\displaystyle\\int_0^1 x^n\\,\\mathrm{d}x=\\dfrac{1}{n+1}$, puis le théorème des gendarmes\n- calculer la limite de $x^n e^{-x}$ quand $n$ tend vers $+\\infty$, pour tout $x$, et l'intégrer\n- montrer que $(I_n)$ est décroissante : elle tend alors vers $0$\n- calculer $I_n$ par une primitive de $x^n e^{-x}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $[0;1]$, $0\\leqslant e^{-x}\\leqslant1$, donc $0\\leqslant x^n e^{-x}\\leqslant x^n$. En intégrant : $0\\leqslant I_n\\leqslant\\dfrac{1}{n+1}$, et par les gendarmes $I_n\\to0$.",
+					"Le piège : une suite décroissante et minorée converge, mais pas forcément vers $0$ ; et passer à la limite sous l'intégrale n'est pas au programme."
+				]
+			},
+			"hint": "Chaque question sur $(I_n)$ a sa démarche : signe d'une différence, encadrement, ou intégration par parties."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $I_n=\\displaystyle\\int_0^1 x^n e^{-x}\\,\\mathrm{d}x$. On veut une relation entre $I_{n+1}$ et $I_n$. Quelle démarche choisir ?\n\n```choix\n- une intégration par parties sur $I_{n+1}$, avec $u(x)=x^{n+1}$ et $v'(x)=e^{-x}$\n- la linéarité : $I_{n+1}=\\displaystyle\\int_0^1 x\\times x^n e^{-x}\\,\\mathrm{d}x=xI_n$\n- la relation de Chasles entre $[0;n]$ et $[n;n+1]$\n- la positivité de l'intégrale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^{n+1}$, $u'(x)=(n+1)x^n$, et $v(x)=-e^{-x}$ : $I_{n+1}=\\big[-x^{n+1}e^{-x}\\big]_0^1+(n+1)\\displaystyle\\int_0^1 x^n e^{-x}\\,\\mathrm{d}x=-e^{-1}+(n+1)I_n$.",
+					"Le piège : $x$ est la variable d'intégration, on ne peut pas le sortir de l'intégrale ; et Chasles découpe les bornes, ici fixes."
+				]
+			},
+			"hint": "Chaque question sur $(I_n)$ a sa démarche : signe d'une différence, encadrement, ou intégration par parties."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "signe de Iₙ₊₁ − Iₙ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux termes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : signe de la dérivée de l'intégrande",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Iₙ ⩾ 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "encadrer puis gendarmes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : limite sous l'intégrale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : décroissante donc 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : primitive de xⁿe⁻ˣ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "intégration par parties",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : x sorti de l'intégrale",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : Chasles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : positivité",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
