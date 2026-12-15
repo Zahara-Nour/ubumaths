@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phase 0 validée._
+_Mis à jour le 2026-12-15, lot écrit, erreurs des publiés en cours._
 
-- **État** : phase 0 du lot validée (« oui » de David, 2026-12-15) · **Prochaine action** : générateur des 14 neufs
-  (`docs/wip/questions/series-tspe-grands-nombres.py`) et des erreurs prévues des 20 publiés, `question:specs`,
-  simulation · **En attente de David** : rien · **Pièges** : aucun ·
+- **État** : 14 neufs écrits, verts, simulés contre la prod (14 à créer), essayés en local ; fichier des séries essayé
+  en local (28 séries) ; erreurs prévues des 20 publiés confiées à deux agents (`…-erreurs-a.py`, `…-erreurs-b.py`) ·
+  **Prochaine action** : contrôler leurs sorties, simuler le lot `grands-nombres-erreurs-tspe`, PR du lot ·
+  **En attente de David** : rien · **Pièges** : verso de carte en miroir dans `pnpm voir` WebKit (pas en Chromium) ·
   **Worktree / branche** : `../ubumaths-wt-series-tspe-grands-nombres`, `feat/series-tspe-grands-nombres`.
 
 ---
@@ -136,3 +137,22 @@ qui coïncide avec la bonne réponse) ; un avertissement gardé seulement avec s
 | f55ce309 | Concentration : sondage, sex ratio, demi-vie                  | Partie 2 · Pour aller plus loin         | v0 à v2                |
 
 Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`, ou chaque reste est expliqué ici.
+
+## Lot écrit (2026-12-15)
+
+- Générateur [`questions/series-tspe-grands-nombres.py`](questions/series-tspe-grands-nombres.py) → 14 fichiers dans
+  `scripts/questions/tspe-series-grands-nombres/`. `question:specs` : 14 en code 0, specs vertes, tirages réussis, aucun
+  avertissement. Deux messages réécrits par le juge (`1-\alpha` → `1 - \alpha` ; formule de N6 v2 remplacée par des mots).
+- Simulation `create-questions` contre la prod : 14 à créer, 0 déjà en base.
+- Essai local (copie, ids locaux) : 14 créés ; aperçus admin des 14 (`pnpm voir --compte admin`) : 0 erreur de console
+  (sauf le script d'analytique de Vercel, 403). Le verso d'une carte s'affiche en miroir dans la capture WebKit, pas en
+  Chromium ; le composant a déjà `-webkit-backface-visibility`.
+- Fichier des séries : générateur [`questions/series-tspe-grands-nombres-fichier.py`](questions/series-tspe-grands-nombres-fichier.py)
+  (ids des 37 publiés lus en prod) : **28 séries, 165 items** (157 du bloc, cartes comprises, + 8 de Préparation).
+  Essai local sur une copie : vrai modèle `ca3db65f` présent en local, chapitre d'essai `9a0d0e55-…-c1` dans la classe
+  locale de Tle spé, Préparation reliée à celle du modèle ; 28 enregistrées, 28 rattachées, 28 publiées ; relance :
+  0 écriture ; vu côté prof (`--ordi --chrome`) : deux parties, groupes, Pour aller plus loin puis Bilan, Non classé
+  vide, 0 erreur de console.
+- Erreurs prévues des 20 publiés : instantané `scripts/questions/tspe-series-grands-nombres-publies/`, lot
+  `grands-nombres-erreurs-tspe` déclaré dans `update-published-questions.ts` (sortie
+  `scripts/questions/tspe-series-grands-nombres-erreurs/`).
