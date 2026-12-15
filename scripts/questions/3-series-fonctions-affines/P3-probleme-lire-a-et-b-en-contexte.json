@@ -12,7 +12,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Le coût d'une location de voiture, en euros, est une fonction affine $C$ de la distance parcourue $x$, en km : $C(x)=ax+b$. Sa droite $\\mathcal{D}$ est tracée ci-dessous.\n\n```courbe\nx: 0 ; 300\ny: 0 ; 260\ngrille: 50 ; 20\naxes: x = Distance (km) ; y = Coût (€)\nf(x) = ({{b}})+({{k}})/5*x sur [0 ; 300]   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D du coût de location en fonction de la distance, graduée de 50 en 50 km et de 20 en 20 €.\n```\n\nLe coût comprend un forfait, payé même sans rouler. Quel est son montant ?\n\n$b=?$ €\n\nQuel est le prix d'un kilomètre ?\n\n$a=?$ €",
+			"statement": "Le coût d'une location de voiture, en euros, est une fonction affine $C$ de la distance parcourue $x$, en km : $C(x)=ax+b$. Sa droite $\\mathcal{D}$ est tracée ci-dessous.\n\n```courbe\nx: 0 ; 300\ny: 0 ; {{eval:b+60*k}}\ngrille: 50 ; 20\naxes: x = Distance (km) ; y = Coût (€)\nf(x) = ({{b}})+({{k}})/5*x sur [0 ; 300]   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D du coût de location en fonction de la distance, graduée de 50 en 50 km et de 20 en 20 €.\n```\n\nLe coût comprend un forfait, payé même sans rouler. Quel est son montant ?\n\n$b=?$ €\n\nQuel est le prix d'un kilomètre ?\n\n$a=?$ €",
 			"variables": [
 				{
 					"name": "b",
@@ -69,7 +69,7 @@
 			"correction": {
 				"steps": [
 					"La droite coupe l'axe des ordonnées en $A(0\\,;\\,{{b}})$ : pour $0$ km, on paie déjà le forfait, $b=\\textcolor{{{color:primary.0}}}{{{b}}}$ €.",
-					"```courbe\nx: 0 ; 300\ny: 0 ; 260\ngrille: 50 ; 20\naxes: x = Distance (km) ; y = Coût (€)\nf(x) = ({{b}})+({{k}})/5*x sur [0 ; 300]   bleu   nom=\\mathcal{D}\npoints: A(0 ; {{b}}), B(100 ; {{eval:b+20*k}})\ntaille: moyenne\ndescription: Droite D du coût de location en fonction de la distance, graduée de 50 en 50 km et de 20 en 20 €.\n```",
+					"```courbe\nx: 0 ; 300\ny: 0 ; {{eval:b+60*k}}\ngrille: 50 ; 20\naxes: x = Distance (km) ; y = Coût (€)\nf(x) = ({{b}})+({{k}})/5*x sur [0 ; 300]   bleu   nom=\\mathcal{D}\npoints: A(0 ; {{b}}), B(100 ; {{eval:b+20*k}})\ntaille: moyenne\ndescription: Droite D du coût de location en fonction de la distance, graduée de 50 en 50 km et de 20 en 20 €.\n```",
 					"De $A$ à $B(100\\,;\\,{{eval:b+20*k}})$, le coût augmente de ${{eval:b+20*k}}-{{b}}={{eval:20*k}}$ € pour $100$ km.",
 					"Pour un kilomètre : $a={{eval:20*k}}\\div 100=\\textcolor{{{color:primary.0}}}{{{eval:k/5;d}}}$ €."
 				]
@@ -77,7 +77,7 @@
 			"hint": "Le forfait se paie même pour $0$ km. Pour le prix d'un km, regarde de combien le coût augmente sur une distance lue sur la grille."
 		},
 		{
-			"statement": "Un réservoir se vide. Le volume d'eau qu'il contient, en litres, est une fonction affine $V$ du temps $x$, en minutes : $V(x)=ax+b$. Sa droite $\\mathcal{D}$ est tracée ci-dessous.\n\n```courbe\nx: 0 ; 40\ny: 0 ; 90\ngrille: 5 ; 10\naxes: x = Temps (min) ; y = Volume (L)\nf(x) = ({{v}})-({{r}})*x sur [0 ; {{eval:v/r}}]   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D du volume du réservoir en fonction du temps, graduée de 5 en 5 minutes et de 10 en 10 litres.\n```\n\nQuel volume d'eau le réservoir contient-il au départ ?\n\n$?$ L\n\nDe combien de litres le volume diminue-t-il chaque minute ?\n\n$?$ L",
+			"statement": "Un réservoir se vide. Le volume d'eau qu'il contient, en litres, est une fonction affine $V$ du temps $x$, en minutes : $V(x)=ax+b$. Sa droite $\\mathcal{D}$ est tracée ci-dessous.\n\n```courbe\nx: 0 ; 40\ny: 0 ; {{eval:v+10}}\ngrille: 5 ; 10\naxes: x = Temps (min) ; y = Volume (L)\nf(x) = ({{v}})-({{r}})*x sur [0 ; {{eval:v/r}}]   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D du volume du réservoir en fonction du temps, graduée de 5 en 5 minutes et de 10 en 10 litres.\n```\n\nQuel volume d'eau le réservoir contient-il au départ ?\n\n$?$ L\n\nDe combien de litres le volume diminue-t-il chaque minute ?\n\n$?$ L",
 			"variables": [
 				{
 					"name": "v",
@@ -134,7 +134,7 @@
 			"correction": {
 				"steps": [
 					"La droite coupe l'axe des ordonnées en $A(0\\,;\\,{{v}})$ : au départ, le réservoir contient $\\textcolor{{{color:primary.0}}}{{{v}}}$ L.",
-					"```courbe\nx: 0 ; 40\ny: 0 ; 90\ngrille: 5 ; 10\naxes: x = Temps (min) ; y = Volume (L)\nf(x) = ({{v}})-({{r}})*x sur [0 ; {{eval:v/r}}]   bleu   nom=\\mathcal{D}\npoints: A(0 ; {{v}}), B(10 ; {{eval:v-10*r}})\ntaille: moyenne\ndescription: Droite D du volume du réservoir en fonction du temps, graduée de 5 en 5 minutes et de 10 en 10 litres.\n```",
+					"```courbe\nx: 0 ; 40\ny: 0 ; {{eval:v+10}}\ngrille: 5 ; 10\naxes: x = Temps (min) ; y = Volume (L)\nf(x) = ({{v}})-({{r}})*x sur [0 ; {{eval:v/r}}]   bleu   nom=\\mathcal{D}\npoints: A(0 ; {{v}}), B(10 ; {{eval:v-10*r}})\ntaille: moyenne\ndescription: Droite D du volume du réservoir en fonction du temps, graduée de 5 en 5 minutes et de 10 en 10 litres.\n```",
 					"De $A$ à $B(10\\,;\\,{{eval:v-10*r}})$, le volume baisse de ${{v}}-{{eval:v-10*r}}={{eval:10*r}}$ L en $10$ minutes.",
 					"En une minute : ${{eval:10*r}}\\div 10=\\textcolor{{{color:primary.0}}}{{{r}}}$ L. Le coefficient directeur est $a=-{{r}}$ : la droite descend."
 				]

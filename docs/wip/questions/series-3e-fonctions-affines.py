@@ -554,7 +554,7 @@ M_F_AUG = 'C\'est l\'augmentation du coût sur $100$ km : le forfait se lit pour
 M_K_100 = 'C\'est l\'augmentation du coût sur $100$ km : divise-la par $100$ pour un seul kilomètre.'
 M_K_TOT = 'Tu as lu le coût total pour $100$ km : enlève le forfait, puis divise par $100$.'
 M_K_INV = 'Tu as renversé le rapport : c\'est l\'augmentation du coût divisée par la distance.'
-COURBE_P3_0 = ('```courbe\nx: 0 ; 300\ny: 0 ; 260\ngrille: 50 ; 20\naxes: x = Distance (km) ; y = Coût'
+COURBE_P3_0 = ('```courbe\nx: 0 ; 300\ny: 0 ; {{eval:b+60*k}}\ngrille: 50 ; 20\naxes: x = Distance (km) ; y = Coût'
                ' (€)\nf(x) = ({{b}})+({{k}})/5*x sur [0 ; 300]   bleu   nom=\\mathcal{D}\n{pts}'
                'taille: moyenne\ndescription: Droite D du coût de location en fonction de la'
                ' distance, graduée de 50 en 50 km et de 20 en 20 €.\n```')
@@ -587,7 +587,7 @@ M_R_SIGNE = ('La question demande de combien le volume diminue : la réponse est
              ' coefficient directeur, lui, est négatif).')
 M_R_VIDE = 'C\'est la durée pour vider le réservoir : cherche de combien le volume baisse en $1$ minute.'
 M_R_5 = 'C\'est la baisse en $5$ minutes : divise-la par $5$ pour une minute.'
-COURBE_P3_1 = ('```courbe\nx: 0 ; 40\ny: 0 ; 90\ngrille: 5 ; 10\naxes: x = Temps (min) ; y = Volume'
+COURBE_P3_1 = ('```courbe\nx: 0 ; 40\ny: 0 ; {{eval:v+10}}\ngrille: 5 ; 10\naxes: x = Temps (min) ; y = Volume'
                ' (L)\nf(x) = ({{v}})-({{r}})*x sur [0 ; {{eval:v/r}}]   bleu   nom=\\mathcal{D}\n{pts}'
                'taille: moyenne\ndescription: Droite D du volume du réservoir en fonction du temps,'
                ' graduée de 5 en 5 minutes et de 10 en 10 litres.\n```')
