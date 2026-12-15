@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phase 0 du lot validée._
+_Mis à jour le 2026-12-15, lot en cours d'écriture._
 
-- **État** : découpage et composition validés ; phase 0 du lot écrite (17 neufs, erreurs prévues de 12 publiés), titres
-  libres en prod, points sur les nœuds des groupes · **Prochaine action** : ouvrir le
-  worktree, lancer les trois agents (A schémas, B motifs, C erreurs des publiés) · **En attente de David** : rien
-  · **Pièges** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part pour
-  l'instant) ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phase 0 du lot validée ; instantané des 12 publiés exporté (`scripts/questions/6e-series-algebre-publies/`) ;
+  trois agents écrivent le lot (A `series-6e-algebre-a.py`, B `-b.py` → `scripts/questions/6e-series-algebre/`, C
+  `-erreurs.py` → `…-erreurs/`, lot `algebre-erreurs-6`) · **Prochaine action** : relire leurs sorties, `question:specs`
+  sur chaque fichier, simulation `create-questions`, essai local · **En attente de David** : rien · **Pièges** : modèle
+  de chapitre sans chapitre de classe lié ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) · **Worktree / branche** :
+  `ubumaths-wt-series-6e-algebre`, `feat/series-6e-algebre`.
 
 ---
 
