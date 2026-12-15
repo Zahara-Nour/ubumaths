@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot analytique-prof (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot analytique-prof et #4144 (D54) (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,7 +11,8 @@ _Mis à jour le 2026-12-15, après le lot analytique-prof (commit direct sur `ma
   `outils-prof`, `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`,
   `organisation-et-documents`, `export-competences` ; puis les parties de l'élève, puis la
   technique ; puis `pratiques/`. ·
-  **En attente de David** : D54 (remettre une entrée vers « Mes Révisions » de l'élève, ou laisser en sommeil). ·
+  **En attente de David** : rien (D54 tranché et clos par #4144 : bouton « Mes révisions » dans
+  « Mon travail », sans nombre de cartes ; « Aujourd'hui » noté dans `futurs-chantiers.md`). ·
   **Pièges** : classes locales aux noms non fictifs → Seconde Locale, jamais une liste ; une
   `zone=` plus haute que l'écran sort blanche ; regarder chaque image ; compte `eleve` = `eleve01` ;
   données locales hors seed listées dans `pratiques/captures-de-la-doc.md` ; rendu de la page
