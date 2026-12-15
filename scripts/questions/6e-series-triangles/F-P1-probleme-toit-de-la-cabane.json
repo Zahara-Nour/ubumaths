@@ -1,0 +1,104 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-176"
+	},
+	"title": "Problème : le toit de la cabane",
+	"description": "Problème : pignon isocèle, angle au sommet tiré (100 à 130, pair, sauf 120), angle à la base (180 − s) ÷ 2 (erreurs prévues : 180 − s, s ÷ 2, s recopié)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le pignon d'une cabane est un triangle $ABC$ isocèle en $A$ : $A$ est le haut du toit et $[BC]$ le plancher. L'angle au sommet $\\widehat{BAC}$ mesure ${{eval:2*k}}^\\circ$.\n\n```figure\nfenetre: -1 ; 9 ; -1 ; 4.4\ngrille: non\ndescription: Le pignon d'une cabane : un triangle ABC isocèle en A, A en haut du toit, [BC] le plancher ; AB et AC codés égaux. La figure n'est pas en vraie grandeur.\n---\nB = point(0, 0, etiquette=\"bas-gauche\")\nC = point(8, 0, etiquette=\"bas-droite\")\nA = point(4, 2.8, etiquette=\"haut\")\npolygone(A, B, C, couleur=\"noir\", epaisseur=2)\nmarque_segment(A, B)\nmarque_segment(A, C)\nangle(B, A, C, arcRadiusPx=24)\nangle(C, B, A, arcRadiusPx=34)\n```\n\nLe toit fait avec le plancher l'angle $\\widehat{ABC}$, qui mesure $?^\\circ$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "50..65"
+				}
+			],
+			"conditions": ["k!=60"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:90-k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-2*k}}",
+							"message": "Tu as retiré l'angle au sommet de $180^\\circ$ : il reste les **deux** angles à la base ensemble. Partage-les en deux.",
+							"label": "180 − s"
+						},
+						{
+							"answer": "{{k}}",
+							"message": "Tu as pris la moitié de l'angle au sommet. Ce sont les deux angles à la base qui sont égaux : ils se partagent ce qui reste de $180^\\circ$.",
+							"label": "s ÷ 2"
+						},
+						{
+							"answer": "{{eval:2*k}}",
+							"message": "Tu as recopié l'angle au sommet. L'angle avec le plancher est un angle à la base du triangle.",
+							"label": "s recopié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le triangle est isocèle en $A$ : ses angles à la base sont égaux, $\\widehat{ABC}=\\widehat{ACB}$.",
+					"Ensemble, ils font $180^\\circ-{{eval:2*k}}^\\circ={{eval:180-2*k}}^\\circ$.",
+					"Donc $\\widehat{ABC}={{eval:180-2*k}}^\\circ\\div2=\\textcolor{{{color:primary.0}}}{{{eval:90-k}}^\\circ}$."
+				]
+			},
+			"hint": "Quels angles du triangle sont égaux ? Que font-ils ensemble ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 35",
+			"variationIndex": 0,
+			"variables": {
+				"k": "55"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as retiré l'angle au sommet de $180^\\circ$ : il reste les **deux** angles à la base ensemble. Partage-les en deux.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "55"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré l'angle au sommet de $180^\\circ$ : il reste les **deux** angles à la base ensemble. Partage-les en deux."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as pris la moitié de l'angle au sommet. Ce sont les deux angles à la base qui sont égaux : ils se partagent ce qui reste de $180^\\circ$.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "55"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié de l'angle au sommet. Ce sont les deux angles à la base qui sont égaux : ils se partagent ce qui reste de $180^\\circ$."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as recopié l'angle au sommet. L'angle avec le plancher est un angle à la base du triangle.",
+			"variationIndex": 0,
+			"variables": {
+				"k": "55"
+			},
+			"answers": ["110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'angle au sommet. L'angle avec le plancher est un angle à la base du triangle."
+			}
+		}
+	]
+}
