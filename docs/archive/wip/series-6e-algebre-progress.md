@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, relecture validée._
+_Mis à jour le 2026-12-15, chantier clos._
 
-- **État** : 17 brouillons rangés et tagués en prod, 12 publiés à jour · **Prochaine action** : après la
-  publication (`publier-lot --publier`, David), vérifier en prod, puis
-  fichier des séries (`scripts/series/chapitres/6-*.json`, worktree `series-6e-algebre-fichier`) · **En attente de
-  David** : `publier-lot --dir scripts/questions/6e-series-algebre --publier` · **Pièges** : modèle de chapitre
-  sans chapitre de classe lié ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) · **Worktree / branche** : aucun.
+- **État** : chantier clos ; 19 séries en prod, rattachées au modèle de chapitre (0 chapitre de classe lié, donc
+  publiées nulle part pour l'instant) · **Prochaine action** : aucune ; chapitre suivant `/series-chapitre 6`
+  (ch. 12, triangles) · **En attente de David** : rien · **Pièges** : les séries se diffuseront quand une classe
+  sera liée au modèle · **Worktree / branche** : aucun.
 
 ---
 
@@ -43,7 +42,7 @@ inconnu), 557f32a9, 37dd213b, ac5fcd5c, 4baa1364, 6223743f, dcb448fb, 3ffa86cd (
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-15)
 
-Données : [`questions/series-6e-algebre-composition.py`](questions/series-6e-algebre-composition.py) (`python3` le
+Données : [`questions/series-6e-algebre-composition.py`](../../wip/questions/series-6e-algebre-composition.py) (`python3` le
 fichier donne les comptes). Page à cocher par série : https://claude.ai/artifact/54Gc63JKXYcoCZLdVdjPty (capacité `db`).
 
 | Partie           | Groupes · types (rangement)                                                                                                                                                                     | Séries | À écrire |
@@ -131,7 +130,7 @@ Une erreur prévue qui égale la bonne réponse sur un tirage est remplacée par
 
 **C. Erreurs prévues de 12 modèles publiés** (`export-question-templates.ts` puis `update-published-questions.ts`,
 lancé par David ; seuls `expectedErrors` et leurs specs changent, contrôlé par script) : celles de `ERREURS_A_ECRIRE`
-du [fichier de composition](questions/series-6e-algebre-composition.py), trois par case : d79ea0bc v1, v2 ; 2af325bb
+du [fichier de composition](../../wip/questions/series-6e-algebre-composition.py), trois par case : d79ea0bc v1, v2 ; 2af325bb
 v1, v2 ; 399342ff v1, v2 ; e97ca3dd v1, v2 ; 4c967bde v1, v2 ; 39bafe0e v1 à v4 ; a8ec4c14 v3 ; et pour la
 Préparation c4011427 v1, v3 ; b28c7f78 v2 ; d962df2c v2 ; b47f2699 v1 ; 37dd213b v3. Une case où aucune erreur ne
 se prévoit sans coïncider garde l'avertissement, raison au journal.
@@ -192,3 +191,16 @@ préfixes `a-`, `b-`), `…-erreurs/` (12), instantané `…-publies/` (12), lot
 - Question d'accès : David d'accord (personne ne gagne d'accès). PR #4129 mergée ; en prod, seule cette migration est en attente.
 - `db:migrate` (David) : migration appliquée ; vérifié en prod : 10 brouillons sous « nombre inconnu » (6-142), 7 sous « suites de motifs » (6-143), un tag chacun.
 - Relecture (validation 4) : David « je valide » (2026-12-15), aucune correction. Simulation `publier-lot` : 17 brouillons passent le contrôle.
+
+## Fichier des séries (2026-12-15)
+
+- Publication des 17 modèles (`publier-lot --publier`, David) : 17/17 publiés, statut relu.
+- `docs/wip/questions/series-6e-algebre-fichier.py` → `scripts/series/chapitres/6-nombre-cache-schemas-et-motifs.json` :
+  19 séries (dont la Préparation), 100 items (98 questions + 2 cartes, comme la composition).
+- Simulation contre la prod : 19 séries prêtes, 0 refus ; modèle de chapitre : 0 chapitre lié (séries rattachées au
+  modèle, publiées nulle part pour l'instant).
+- Essai local (vrai modèle de chapitre présent en local ; chapitre d'essai dans « 6A West Bay », lien, `source_id` de
+  sa Préparation ; 17 neufs publiés en local) : 19 enregistrées, rattachées, publiées ; relance : rien d'écrit. Page du
+  chapitre côté prof (`--ordi`) : Préparation, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
+- `creer-series-chapitre --publier` (David) : 19 séries enregistrées, 19 rattachées au modèle, 0 publication
+  (0 chapitre lié). Vérifié en prod : 19 rattachements, aucune série typée sans notion ni partie, 1 Préparation.
