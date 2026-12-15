@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : lot mergé (PR #4143)._
+_Mis à jour le 2026-12-15 : brouillons créés et rangés, relecture._
 
-- **État** : lot mergé (PR #4143) ; fichier des séries généré et essayé en local (générateur dans le scratchpad,
-  à commiter avec le fichier) · **Prochaine action** : vérifier les ids écrits par `create-questions`, puis migration
-  de rangement (`migration-rangement.ts --nom 3_series_trigonometrie`) dans le worktree de rangement ·
-  **En attente de David** : créer les 13 brouillons en prod (commande donnée, chemin du worktree de rangement) ·
-  **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-3e-trigonometrie-rangement`,
-  `feat/series-3e-trigonometrie-rangement`.
+- **État** : 13 brouillons créés en prod par David et rangés (PR #4148, `db:migrate` fait, vérifié en prod) ·
+  **Prochaine action** : après la relecture, publication par David, puis `update-published-questions --lot
+trigonometrie-erreurs-3 --publier` (depuis le dépôt principal), puis fichier des séries (générateur dans le
+  scratchpad `trigo/series-3e-trigonometrie-fichier.py`, worktree neuf `series-3e-trigonometrie-fichier`) ·
+  **En attente de David** : relire les 13 brouillons dans `/dev/modeles?noeud=3&statut=draft` · **Pièges en cours** :
+  aucun · **Worktree / branche** : aucun (rangement mergé).
 
 ---
 
@@ -169,3 +169,6 @@ Bilan : C2, C3, M2, M3, P1, C5, M5, P2 (un exemplaire chacun), avec les 8 de l'e
 - 2026-12-15 : fichier des séries essayé en local (chapitre « Trigonométrie (essai) » de la classe JADE, lié au vrai
   modèle ; 13 brouillons publiés en local) : 13 enregistrées, rattachées, publiées ; relance vide ; page du chapitre
   vue côté prof, 0 erreur de console.
+- 2026-12-15 : 13 brouillons créés en prod par David ; migration de rangement (PR #4148), seule en attente au
+  `db push --dry-run`, appliquée par David ; vérifié en prod : 5 sous la notion (3-023 ×4, 3-061 ×1), 3 sous « calcul
+  de longueurs », 5 sous « calcul d'angles » (3-061). Relecture demandée.
