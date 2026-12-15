@@ -4,15 +4,15 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : lot (17 neufs, 31 publiés complétés) essayé en base locale : 17 brouillons créés, relance sans écriture,
-  aperçu sans erreur de console ; PR du lot ouverte (sans revue de code : contenu), CI surveillée par `pr:merger` ·
-  **Prochaine action** : après le merge, worktree de rangement sur `origin/main`, puis commande à David :
-  `create-questions --dir <chemin absolu>/scripts/questions/2-series-reference --publier` (brouillons en prod) ;
-  `update-published-questions.ts` lot `series-2de-reference` (31 publiés) ; migration de rangement · **En attente de
-  David** : rien · **Pièges en cours** : modèle de chapitre en `draft` ; A3 v2 (k = 0) a deux erreurs faibles (ℝ,
-  [0 ; +∞[) à montrer à David à la relecture ; P1 v1 dit « au plus » (inégalité large) ; V294 (message « borne »
-  générique sous l'erreur prévue d'un ensemble) au registre · **Worktree / branche** :
-  `../ubumaths-wt-series-seconde-reference` (`feat/series-seconde-reference`).
+- **État** : PR du lot #4120 mergée (17 neufs dans `scripts/questions/2-series-reference/`, 31 publiés complétés dans
+  `-publies/`, lot `series-2de-reference`) ; rien en prod · **Prochaine action** : worktree de rangement
+  `../ubumaths-wt-series-seconde-reference-rangement` (`feat/series-seconde-reference-rangement`, sur `origin/main`) ;
+  David lance `create-questions --dir <chemin absolu de ce worktree>/scripts/questions/2-series-reference --publier`
+  (brouillons en prod, ids écrits dans les fichiers du worktree) puis `update-published-questions.ts` lot
+  `series-2de-reference --publier` ; ensuite migration de rangement (17 neufs + lien de `5eec6d7d` à 2-329) ·
+  **En attente de David** : ces deux commandes · **Pièges en cours** : modèle de chapitre en `draft` ; A3 v2 (k = 0) a
+  deux erreurs faibles (ℝ, [0 ; +∞[) à montrer à David à la relecture ; P1 v1 dit « au plus » ; V294 au registre
+  (message « borne » générique sous l'erreur prévue d'un ensemble) · **Worktree / branche** : voir prochaine action.
 
 ---
 
@@ -209,3 +209,5 @@ la PR du lot range les 17 neufs (question d'accès : aucune, seul le rangement d
   juste), M1 (x² < 16 : A refusé, B donnée juste). Sous l'erreur prévue, un second message générique (« La valeur de
   la borne est incorrecte. », « Il manque une partie de la réunion ») : V294 au registre. C10 sous WebKit : verso en
   miroir, déjà E108 ; recto correct sous Chrome.
+- 2026-12-15 : PR #4120 mergée (CI : « Garde SECURITY DEFINER » rouge une fois, port 54322 pris sur la machine de la
+  CI, vert à la relance du job).
