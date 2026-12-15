@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : PR #4165 mergée, `db:migrate` à lancer._
+_Mis à jour le 2026-12-15 : rangement et erreurs des publiés en prod, relecture demandée._
 
-- **État** : lot (30 brouillons en prod), migration de rangement, erreurs des 11 publiés et fichier des séries (sans
-  ids) mergés (#4165) · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod ; relecture des 30
-  dans `/dev/modeles?noeud=6&statut=draft` ; `publier-lot` puis fichier des séries dans un worktree neuf
-  `ubumaths-wt-series-6e-probabilites-fichier` · **En attente de David** : `pnpm db:migrate` (part aussi la
-  migration de la racine carrée 3e, mergée, additive) ; `update-published-questions --lot probabilites-erreurs-6
---publier` · **Pièges en cours** : diff de la PR > 20 000 lignes → merge à la main · **Worktree** : aucun.
+- **État** : 30 brouillons rangés en prod (migration appliquée, 30/30 avec nœud et point) ; erreurs prévues des
+  11 publiés écrites en prod · **Prochaine action** : après la relecture, `publier-lot.ts --dir
+scripts/questions/6e-series-probabilites --publier` (David, depuis le dépôt principal), puis fichier des séries
+  dans un worktree neuf `ubumaths-wt-series-6e-probabilites-fichier` (fichier déjà sur `main`, sans ids)
+  · **En attente de David** : relecture des 30 dans `/dev/modeles?noeud=6&statut=draft` · **Pièges en cours** :
+  C1, C2, M1 sont aussi CM2 · **Worktree** : aucun.
 
 ---
 
@@ -288,3 +288,4 @@ cd /Users/david/Coding/js/ubumaths-wt-series-6e-probabilites && pnpm tsx scripts
 - 2026-12-15 : phases 0 validées (oui) ; worktree ouvert ; 30 neufs écrits et vérifiés ; erreurs des publiés confiées à un agent.
 - 2026-12-15 : 30 brouillons en prod (David) ; migration de rangement ; erreurs des 11 publiés ; fichier des séries essayé en local (24 séries) ; PR du lot.
 - 2026-12-15 : PR #4165 mergée (job rouge hors sujet relancé, merge à la main : diff trop gros).
+- 2026-12-15 : `db:migrate` (avec la racine carrée 3e, session prévenue) ; rangement vérifié ; erreurs des 11 publiés en prod.
