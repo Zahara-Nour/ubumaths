@@ -115,6 +115,10 @@ avant la migration de rangement :
 
 Tout le lot part d'un coup, pas un cycle par modèle (mémoire `feedback_gros-lots-de-modeles`).
 
+- **Énoncés au plus court** (règle du 2026-12-15, [enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md)) :
+  la phrase à trou remplace la question, pas de consigne qui la répète, pas de question suivie d'une case
+  seule, un calcul à faire seul sur sa ligne (`Calcule :` puis `$$3+5=?$$`). Vaut aussi pour les variations
+  ajoutées à un modèle publié.
 - **Modèles neufs** : script `docs/wip/questions/<sujet>-<x>.py` → `scripts/questions/<sujet>-<x>/`.
   Chaque modèle et chaque variation ajoutée a ses **`testSpecs`** : des réponses justes sous
   plusieurs écritures (acceptées) **et** les erreurs typiques des élèves (refusées), comme dans
