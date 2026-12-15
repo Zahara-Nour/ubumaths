@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phases 0 proposées._
+_Mis à jour le 2026-12-15, lot écrit, PR #4151 ouverte._
 
-- **État** : composition validée par David (4 × oui) ; phases 0 du lot (21 neufs) et des erreurs prévues (41 cases)
-  proposées, rien d'écrit en base · **Prochaine action** : à la réponse, ouvrir le worktree `series-6e-durees`,
-  écrire les générateurs (`questions/series-6e-durees.py`, `…-erreurs.py`) · **En attente de David** : validation des
-  deux phases 0 · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phases 0 validées ; lot écrit (21 neufs, erreurs prévues de 22 publiés, lot `durees-erreurs-6`), PR #4151
+  ouverte, **pas mergée** (la migration de rangement s'y ajoute) · **Prochaine action** : ids des brouillons sur la
+  branche → `migration-rangement.ts --nom 6_series_durees`, commit, merge · **En attente de David** :
+  `create-questions --publier` (commande au § « Lot écrit ») · **Pièges en cours** : aucun · **Worktree / branche** :
+  `../ubumaths-wt-series-6e-durees`, `feat/series-6e-durees` ; serveur de dev sur 5177 (base locale, 21 brouillons
+  locaux d'essai).
 
 ---
 
@@ -220,10 +222,51 @@ gardées ou remplacées, et le journal dit les écarts.
 
 ### Question posée à David
 
-Les deux phases 0 (21 modèles neufs ; erreurs prévues de 41 cases) : oui ? Recommandation : oui.
+Les deux phases 0 (21 modèles neufs ; erreurs prévues de 41 cases) : oui ? Recommandation : oui. **Réponse : oui.**
+
+## Lot écrit (2026-12-15, PR #4151)
+
+- Modèles neufs : `questions/series-6e-durees.py` → `scripts/questions/6e-series-durees/` (21 fichiers, sans id).
+  Specs vertes sur les 21 (`question:specs --file`, 0 avertissement) ; erreurs vérifiées sur 1 191 209 tirages.
+  `create-questions` simulé contre la prod : 21 à créer, 0 en base ; aucun titre pris. Essai local : 21 brouillons
+  créés, aperçus admin vus (`pnpm voir --chrome`) de A-C1, C-M3, D-C5, D-A1, E-M7, E-M8, F-P2, F-P4 : 0 erreur de
+  console. Pièges : variable `i` (P2, P4) refusée (« Complex numbers »), renommée `u` ; P1, l'erreur « attente
+  oubliée » égalait la réponse ou la retenue : conditions revues.
+- Erreurs prévues des publiés : `questions/series-6e-durees-erreurs.py`, instantané
+  `scripts/questions/6e-series-durees-publies/` → `scripts/questions/6e-series-durees-erreurs/`, lot
+  `durees-erreurs-6`. **81 erreurs, 115 specs** sur 38 cases, vérifiées sur 353 961 tirages (aucune erreur égale à la
+  réponse, une valeur répétée garde son message, aucune valeur négative) ; contrôle par script : seuls
+  `expectedErrors` et les specs ajoutées changent. `question:specs` vert sur les 22 ; simulation du lot : 22 cibles.
+- Écarts à la phase 0 des erreurs (intention, cf. ci-dessus) :
+  - sans erreur, avertissement gardé : heures de **38ba3458**, de **311bf024** v1 et de **ee82f057** v3 (la bonne
+    réponse est recopiée de l'énoncé) ; les autres avertissements de `question:specs` portent sur des variations
+    hors des séries ;
+  - **018c28a6**, **4c1139bc** : « 60a − 60 » remplacé par 3 600a (« multiplié au lieu de divisé ») ;
+  - **ebdc9d34** heures : « n ÷ 100 » égale toujours la réponse ou a − 1, seule a − 1 reste ;
+  - **0bb7a4ca** : « durée sans l'unité juste » remplacée par « heure de fin recopiée » ; base 100 gardée par un
+    `{{if}}` quand d = 40 (elle égalait les minutes à l'envers) ;
+  - **ee82f057** v3 : seule « publicités oubliées » (base 100 et durée lue de l'horaire de fin ne se calculent pas
+    à partir de ce que l'énoncé donne) ; **68134013** : une erreur par case, en chaîne (retenue, non converties,
+    soustrait, durée recopiée) ;
+  - **2fda6db8** v2 : t ÷ 100, n − 1, n + 1 (arrondi) en minutes ; t, t mod 100, y + 60 en secondes.
+
+### Écriture en prod (David)
+
+Brouillons des 21 neufs (écrit leurs ids dans les fichiers de la branche) : taper `!` à la main, puis coller
+
+```
+cd /Users/david/Coding/js/ubumaths-wt-series-6e-durees && pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-6e-durees/scripts/questions/6e-series-durees --publier
+```
+
+Erreurs prévues des 22 publiés (à lancer maintenant ou après le merge, depuis le worktree tant qu'il existe) :
+
+```
+cd /Users/david/Coding/js/ubumaths-wt-series-6e-durees && pnpm tsx scripts/update-published-questions.ts --lot durees-erreurs-6 --publier
+```
 
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé (5 points, 0 série) ; 28 modèles de 6e et 10 de CM exportés et lus ; composition et
   page publiées.
 - 2026-12-15 : composition validée par David (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
+- 2026-12-15 : phases 0 validées (oui) ; lot écrit et vérifié, PR #4151 ouverte ; brouillons à créer par David.
