@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, séries créées en prod, PR du fichier._
+_Mis à jour le 2026-12-15, chantier clos._
 
-- **État** : 4 modèles neufs publiés (David) ; erreurs prévues des 7 publiés en prod ; 36 séries (217 questions)
-  enregistrées et rattachées au modèle de chapitre `4ecf0a50` (vérifié en prod : 36 rattachements, 2 en
-  Préparation) ; fichier `scripts/series/chapitres/T_SPE-integrales.json` avec ses ids, PR à merger ·
-  **Prochaine action** : merger la PR du fichier, puis finir le chantier (journal archivé, versement) ·
-  **En attente de David** : rien · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0
-  publication : les séries arriveront dans une classe quand un chapitre sera créé depuis ce modèle) ·
-  **Worktree / branche** : `../ubumaths-wt-series-tspe-integrales-fichier`, `feat/series-tspe-integrales-fichier`.
+- **État** : **clos**. 4 modèles neufs publiés ; erreurs prévues de 7 publiés en prod (#4112) ; 36 séries
+  (217 questions) rattachées au modèle de chapitre `4ecf0a50`, fichier `scripts/series/chapitres/T_SPE-integrales.json`
+  (#4119) ; journal archivé · **Prochaine action** : aucune (chapitre suivant : `/series-chapitre T_SPE`, ch. 14) ·
+  **En attente de David** : rien · **Pièges** : `496f958d` (1re spé) écarté de la Préparation, inscrit au registre
+  (V293) · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-15)
 
@@ -44,7 +42,7 @@ dans le lot. Préparation : `496f958d` sans erreur et une spec rouge, écarté.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-15)
 
-Données : [`questions/series-tspe-integrales-composition.py`](questions/series-tspe-integrales-composition.py) (le
+Données : [`questions/series-tspe-integrales-composition.py`](../../wip/questions/series-tspe-integrales-composition.py) (le
 total en vient). Page à cocher, une fiche par modèle publié retenu, dans l'ordre des séries :
 https://claude.ai/artifact/N6QEekvE4NoZspBEAAPnyR (capacité `db`).
 
@@ -163,3 +161,4 @@ parcourue sur les tirages, jamais une qui égale la bonne réponse, sinon gardé
 - 2026-12-15 : relecture des 4 brouillons validée par David, aucun verdict « À revoir » ; `publier-lot --publier`
   (David) : 4/4 publiés. Fichier des séries généré avec les ids de prod, simulation : 36 prêtes ;
   `creer-series-chapitre --publier` (David) : 36 enregistrées, 36 rattachées, 0 publication (0 chapitre lié).
+- 2026-12-15 : #4119 mergée ; `496f958d` inscrit au registre (V293) ; journal d'année à jour ; chantier clos.

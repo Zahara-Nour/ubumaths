@@ -286,6 +286,9 @@ Pièges propres à ces modèles :
   modifié ; le fichier bloque aussi le pull des autres sessions (Opérations 6e, 2026-12-13).
 - `pr:merger` lancé juste après le push d'une fusion de `main` peut lire l'ancien commit et dire « en conflit avec
   main » : vérifier `gh pr view <n> --json headRefOid,mergeable`, puis relancer (Division 6e, 2026-12-13).
+- Migration de rangement ajoutée à la PR du lot : le pre-push la refuse (`docs:check-a-jour` réclame
+  `docs/systeme/base-de-donnees.md`) ; un commit porte `Doc-inchangée: migration de données générée, aucun schéma ni
+  code changé.` (ligne ≤ 100 caractères, commitlint) (Calcul intégral de Tle spé, 2026-12-15).
 - Migration de rangement mergée : la lire dans `migration list --linked` **avant** de demander `db:migrate` ; le
   `db:migrate` d'une autre session a pu l'appliquer déjà (Division 6e, 2026-12-13). Vérifier alors le rangement en prod.
 - Commande `update-published-questions --publier` donnée avec le chemin du **worktree de rangement** : `pr:merger` retire
