@@ -45,7 +45,7 @@
  *          densite-erreurs-tcomp, integrales-erreurs-tspe, series-2de-reference,
  *          fonctions-affines-erreurs-3, algebre-erreurs-6, grands-nombres-erreurs-tspe,
  *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
- *          trigonometrie-erreurs-3, durees-erreurs-6
+ *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1151,6 +1151,22 @@ const SERIES_1GEN_LINEAIRE: readonly string[] = [
 	'103cf8d9-a014-44d0-a4a0-08d94749a60e' // 1_SPE « Valeur d'un placement à intérêts simples »
 ];
 
+/** Chantier `series-1gen-ajustement` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre de statistiques à deux variables (1re générale) ; énoncé de `ffabe2ce` corrigé (écart V307 :
+ *  `${Y}$` affichait « Y » au lieu de l'année) ; rien d'autre ne change */
+const SERIES_1GEN_AJUSTEMENT: readonly string[] = [
+	'2405ca31-d856-454d-9e1e-682ec371e088', // 1_TECHNO « Tableau croisé d'après des données brutes »
+	'3fec6b41-b401-430b-b602-017bd51e5f10', // 1_GEN « Déterminer un ajustement affine »
+	'62105594-17b0-4a0e-91e1-f5be360db13f', // 2 « Calculer une fréquence marginale »
+	'89e928a4-e0bf-4ba7-a3b8-46ff8abae375', // 2 « Compléter un tableau croisé par les effectifs »
+	'9852d62c-4109-4155-aa56-afef8c72d923', // 1_SPE « Angle d'un secteur d'un diagramme circulaire »
+	'9bedbaf4-d5d1-4464-947d-19b8946452ab', // 1_GEN « Comparer deux groupes à l'aide de diagrammes »
+	'b6ab5599-6995-4eea-9701-cde577c43541', // 2 « Compléter un tableau croisé avec une fréquence conditionnelle »
+	'eb0dcd85-af63-442c-9bf4-3848b15891ea', // 2 « Lire un tableau croisé d'effectifs »
+	'ed96107e-a0ba-49a2-afad-e5c75d5c4c3e', // 2 « Calculer une fréquence conditionnelle »
+	'ffabe2ce-50b2-4e99-ac9f-f58f66cc004e' // T_COMP « Problème : extrapoler avec un ajustement affine »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1393,6 +1409,10 @@ const LOTS: Record<string, Lot> = {
 	'durees-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-durees-erreurs',
 		cibles: DUREES_ERREURS_6
+	},
+	'series-1gen-ajustement': {
+		dossier: 'scripts/questions/1gen-series-ajustement-publies',
+		cibles: SERIES_1GEN_AJUSTEMENT
 	}
 };
 
