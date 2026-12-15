@@ -17,7 +17,8 @@ _Mis à jour le 2026-12-15, après le lot questions (commit direct sur `main`)._
   `pratiques/captures-de-la-doc.md` ; une question seule s'ouvre par
   `/automaths/test?modeles=<JSON encodé>&mode=typing&graine=N`. ·
   **Worktree / branche** : `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`, rien d'utile
-  dessus ; serveur de dev sur 5176 ; l'ancienne branche `docs/doc-en-clair-cahier` : à supprimer
+  dessus ; il garde des copies de `questions.md` et des 3 images `question-*`, identiques à `main` :
+  les retirer (avec l'accord de David) avant d'y fusionner `origin/main` ; l'ancienne branche `docs/doc-en-clair-cahier` : à supprimer
   avec le worktree en fin de chantier).
 
 ## Demande de David (2026-12-14)
