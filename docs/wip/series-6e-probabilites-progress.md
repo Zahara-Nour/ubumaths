@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, composition proposée._
+_Mis à jour le 2026-12-15, phases 0 proposées._
 
-- **État** : découpage et composition proposés (page à cocher publiée) · **Prochaine action** : après le « oui »,
-  phase 0 du lot (30 neufs) et des erreurs prévues des modèles repris · **En attente de David** : les 4 questions
-  ci-dessous · **Pièges en cours** : 6-182 et 6-183 sans aucun modèle ; modèles de 5e écartés (niveau suivant) ·
-  **Worktree / branche** : aucun (journal sur `main`).
+- **État** : composition validée (4 × oui) ; phases 0 du lot (30 neufs) et des erreurs prévues proposées ·
+  **Prochaine action** : après le « oui », worktree `series-6e-probabilites`, générateur du lot, specs, essai local ·
+  **En attente de David** : les deux phases 0 · **Pièges en cours** : lecture (automatisme) sans point de 6e →
+  C1, C2, M1 en `grades: ['CM2', '6']` sur CM2-108 · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -69,6 +69,174 @@ groupe. 24 séries, 110 questions (script ; cartes pour 0). **30 modèles à éc
 4. Lecture d'un tableau, d'un diagramme, d'une courbe (automatisme sans point de 6e) en groupe 1, avec les modèles
    CM2-6e ? Recommandation : oui.
 
+### Réponse de David (2026-12-15)
+
+« oui » : composition validée ; **2. oui** (Préparation « Le hasard et les chances au CM2 », `niveauxPreparation:
+["CM1", "CM2"]`) ; **3. oui** (erreurs prévues des modèles repris, phase 0 à part) ; **4. oui** (lecture en
+groupe 1, modèles CM2-6e).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-15)
+
+30 modèles neufs, en brouillon. Formes : **Cours** = 6 cartes (`courseCard`, un modèle chacune, non évaluable) et
+6 vrai/faux à 4 var. ; **Méthodes** = choix **simple** de la démarche, sans calcul, ou étapes à ranger ;
+**Application et Problèmes** = cases à saisie, **3 erreurs prévues par case**, de vraies erreurs d'élèves, message
+au tutoiement, vérifiées sur tous les tirages (aucune n'égale la bonne réponse, deux erreurs d'une case jamais
+égales ; sinon `{{if}}` ou tirage restreint). Cases à choix : pas d'erreur prévue, le piège de chaque option va
+dans la correction. Chaque variation a un coup de pouce et une correction (étapes non numérotées à la main).
+Énoncés (`enonces-redaction.md`) : phrases à trou, consigne courte de la liste commune en `exerciseInstruction`.
+Probabilités attendues en fraction (`acceptDecimal` là où le décimal est juste aussi), fréquences en décimal.
+Tableaux de plus de 4 colonnes : verticaux (petit téléphone). Titres vérifiés : aucun en prod. Question d'accès :
+personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**Rangement** (point sur le nœud du modèle ou sur sa notion, `node_id` lus en prod) :
+
+- A (lecture) : « Représenter des données » (`d5f49f81`), point **CM2-108** (« problèmes avec les données d'un
+  tableau, d'un diagramme en barres, d'un diagramme circulaire ou d'une courbe », seul point CM2 sur la notion),
+  donc `grades: ['CM2', '6']`, comme les 5 modèles de lecture repris : la lecture est un automatisme de 6e sans
+  point de 6e ;
+- B (enquête) : « Représenter des données », **6-182** ; C (tableau) : « tableaux », **6-184** (C5 couvre aussi
+  6-183 : un seul point par programme) ; D (filtrer) : « tableaux », **6-185** ;
+- E : « probabilité simple », **6-186** ; F : « équiprobabilité », **6-187** ; G : « fréquences », **6-188** ;
+  tous `grades: ['6']`.
+
+**A. Lire un tableau, un diagramme ou une courbe** (CM2-108)
+
+1. C1 Carte « Cours : lire un tableau, un diagramme, une courbe » : titre, en-têtes ou axes et leurs unités ; pas de
+   la graduation (écart entre deux nombres écrits ÷ nombre d'intervalles) ; barre : hauteur lue sur l'axe vertical ;
+   disque entier = le total, demi-disque = la moitié, quart = 25 % ; courbe : de l'axe horizontal à la courbe, puis
+   lecture sur l'axe vertical.
+2. C2 « Vrai ou faux : lire un tableau, un diagramme, une courbe », 4 var. : disque entier = tous les élèves (vrai) ;
+   0 à 1 000 en 10 intervalles, une graduation vaut 10 (faux) ; quart de disque = 25 % (vrai) ; hauteur d'une barre
+   lue sur l'axe horizontal (faux). ×2
+3. M1 « Méthode : trouver le pas d'une graduation » choix simple, 2 var. (axe d'un diagramme en barres, axe d'une
+   courbe ; deux nombres écrits et n intervalles tirés) : écart ÷ nombre d'intervalles (pièges : ÷ nombre de traits ;
+   1 par intervalle ; le premier nombre écrit). ×2
+
+**B. Mener une enquête** (6-182)
+
+1. C3 Carte « Cours : les étapes d'une enquête » : question précise ; qui interroger (assez de personnes, pas
+   seulement ses amis) ; recueillir réponses ou mesures ; ranger dans un tableau ; représenter ; conclure.
+2. C4 « Vrai ou faux : mener une enquête », 4 var. : interroger ses amis suffit (faux) ; tableau avant le diagramme
+   (vrai) ; « Aimes-tu le sport ? » donne le nombre d'heures de sport (faux) ; la conclusion répond à la question
+   (vrai). ×2
+3. M2 « Méthode : ranger les étapes d'une enquête » : 5 étapes à ranger, sujet tiré (sport préféré, temps d'écran,
+   trajet du matin). ×1
+4. M3 « Méthode : quelle question poser dans une enquête ? » choix simple, 3 var. (heures de sommeil, moyen de
+   transport, livres lus) : la question précise, à réponse comptable (pièges : vague ; qui souffle la réponse ; hors
+   sujet). ×1
+5. M4 « Méthode : qui interroger dans une enquête ? » choix simple, 2 var. (avis des élèves du collège, temps de
+   trajet des 6e) : des élèves de toutes les classes concernées, assez nombreux (pièges : ses trois meilleurs amis ;
+   les professeurs ; une seule classe d'un autre niveau). ×1
+
+**C. Construire un tableau** (6-184)
+
+1. C5 Carte « Cours : présenter des données dans un tableau » : une ligne par catégorie ; effectif ; case Total =
+   nombre de données ; unité dans l'en-tête ; barrer chaque donnée comptée.
+2. C6 « Vrai ou faux : présenter des données dans un tableau », 4 var. : total = nombre de personnes interrogées
+   (vrai) ; unité une seule fois, dans l'en-tête (vrai) ; effectif = nombre de catégories (faux) ; total faux, pas
+   grave (faux). ×2
+3. M5 « Méthode : ranger des réponses dans un tableau » : 4 étapes à ranger (catégories ; compter en barrant ;
+   effectifs ; vérifier le total), sujet tiré. ×1
+4. M6 « Méthode : le total ne tombe pas juste » choix simple, 2 var. (total n − 1, n + 1) : recompter, une réponse
+   oubliée ou comptée deux fois (pièges : changer une case pour tomber juste ; garder le tableau ; enlever une
+   catégorie). ×1
+
+**D. Filtrer les données d'un tableau** (6-185)
+
+1. M7 « Méthode : filtrer selon un critère » choix simple, 2 var. (villes et pluie ; forfaits et prix) : la colonne
+   du critère, garder les lignes qui le vérifient (pièges : la plus grande valeur seulement ; l'autre colonne ; les
+   lignes qui ne le vérifient pas). ×1
+2. M8 « Méthode : filtrer selon deux critères » choix simple : garder les lignes qui vérifient les deux (pièges :
+   une des deux suffit ; le premier seulement ; la moins chère de toutes). ×1
+3. P1 « Problème : choisir une sortie » : 5 activités (prix par personne, durée, âge minimum), tableau vertical par
+   activité ; budget, âge du plus jeune, temps disponible ; combien d'activités conviennent ? (1 case) ; erreurs :
+   prix seul appliqué ; âge minimum lu à l'envers ; « au plus » pris au sens strict.
+4. P2 « Problème : le trajet le moins cher qui arrive à l'heure » : 4 trajets (départ, arrivée, prix) ; arrivée avant
+   une heure donnée ; prix pour n personnes ? (1 case) ; erreurs : le moins cher sans le critère d'heure ; le prix
+   pour une personne ; le premier trajet qui arrive à l'heure (n × son prix).
+
+**E. Une probabilité, de 0 à 1** (6-186)
+
+1. C7 Carte « Cours : une probabilité est un nombre de 0 à 1 » : impossible 0 ; certain 1 ; une chance sur deux 1/2 =
+   0,5 = 50 % ; proche de 1 = plus probable ; fraction, décimal, pourcentage ; jamais plus de 1 ni moins de 0.
+2. C8 « Vrai ou faux : une probabilité, de 0 à 1 », 4 var. : 1,5 (faux) ; impossible → 0 (vrai) ; 3/4 = 0,75 = 75 %
+   (vrai) ; 0,9 moins probable que 0,3 (faux). ×2
+
+**F. Calculer une probabilité** (6-187)
+
+1. C9 Carte « Cours : calculer une probabilité » : issues de même chance (dé équilibré, boules pareilles au toucher,
+   roue aux parts égales) ; a chances sur b → a/b = favorables ÷ total ; exemple du dé ; 1/4 = 0,25 = 25 %.
+2. C10 « Vrai ou faux : calculer une probabilité », 4 var. : 3 chances sur 4 = 3/4 (vrai) ; dé truqué, chaque face
+   1/6 (faux) ; roue aux parts inégales, autant de chances (faux) ; 2/5 = 40 % (vrai). ×2
+3. M9 « Méthode : calculer une probabilité, que divise-t-on ? » choix simple, 2 var. (dé, sac ; évènement tiré) :
+   favorables ÷ total (pièges : total ÷ favorables ; favorables ÷ défavorables ; 1 ÷ favorables). ×2
+4. M10 « Méthode : les issues ont-elles autant de chances ? » choix simple, 3 var. : roue aux parts égales (oui, a/b) ;
+   parts inégales (non) ; somme de deux dés, 11 sommes (non : 7 sort plus souvent que 2). ×1
+5. P3 « Problème : on ajoute des boules » : r rouges, b bleues, k rouges ajoutées ; probabilité de rouge ? (fraction) ;
+   erreurs : k aux rouges mais pas au total ; ancienne probabilité ; k au total seulement.
+6. P4 « Problème : la roue de la kermesse » : n parts égales, g « gagné », s « rejoue », le reste « perdu » ;
+   probabilité de ne pas perdre ? (fraction) ; erreurs : g seulement ; probabilité de perdre ; (g + s) ÷ parts
+   perdues.
+7. P5 « Problème : quel sac choisir ? » : sac A (a rouges sur t), sac B (c rouges sur u), t et u multiples l'un de
+   l'autre ; probabilité de rouge dans le meilleur sac ? (fraction) ; erreurs : le sac qui a le plus de rouges (tirage
+   tel qu'il soit l'autre) ; rouges ÷ bleues du bon sac ; probabilité de l'autre sac.
+
+**G. Fréquence et probabilité** (6-188)
+
+1. C11 Carte « Cours : fréquence et probabilité » : fréquence = nombre de fois ÷ nombre de lancers ; loin de la
+   probabilité sur peu de lancers ; s'en rapproche sur un grand nombre ; le hasard n'a pas de mémoire.
+2. C12 « Vrai ou faux : fréquence et probabilité », 4 var. : 10 lancers, toujours 5 piles (faux) ; 10 000 lancers,
+   fréquence proche de 0,5 (vrai) ; après 5 piles, face plus probable (faux) ; fréquence = fois ÷ lancers (vrai). ×2
+3. M11 « Méthode : le dé est-il truqué ? » choix simple, 3 var. : 20 lancers, fréquence 0,3 (on ne peut pas
+   conclure) ; 6 000 lancers, proche de 1/6 (rien ne le montre) ; 6 000 lancers, 0,3 (sans doute truqué). ×2
+4. A1 « Comparer une fréquence à la probabilité », 2 var. (dé, pièce), 2 cases : fréquence (décimal) ; probabilité
+   (fraction) ; erreurs : fréquence : lancers ÷ fois ; nombre de fois recopié ; fois ÷ nombre de faces ;
+   probabilité : la fréquence recopiée ; 1 ÷ nombre de fois ; 1 ÷ (faces − 1). ×2
+5. P6 « Problème : le dé de la classe » : tableau vertical des effectifs de 600 lancers, une face nettement à part ;
+   fréquence de cette face (décimal) ; erreurs : effectif recopié ; effectif ÷ 6 ; 1/6 en décimal arrondi (0,17).
+
+Bilans : chaque neuf évaluable (cartes exclues) y entre une fois.
+
+## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-15)
+
+Cases **à saisie** sans erreur prévue des variations retenues (variations depuis 1 ; les cases à choix n'en prennent
+pas). Message au tutoiement et spec `incorrect` pour chaque erreur ; une erreur qui égale la réponse ou une autre
+erreur sur un tirage est remplacée par un `{{if}}` (ou doublon inerte). Ensuite : export,
+`update-published-questions.ts` en simulation, lancé par David.
+
+- **c382e240** v1 (habitants d'un pays) : ligne du dessus ; ligne du dessous ; la plus grande valeur du tableau. v4
+  (double entrée) : bonne ville, année voisine ; bonne année, ville voisine ; total des trois années.
+- **9d601156** v1 (pas 100) : barre du mois d'avant ; du mois d'après ; nombre de graduations (u). v2 (pas 500) :
+  u ; 100u (pas pris pour 100) ; barre voisine. v3 (pas 200, barres entre deux graduations) : graduation du dessous ;
+  du dessus ; barre voisine.
+- **d8a1484c** v1 (fraction d'un quart de disque) : fraction d'une autre part ; r/3 (dénominateur = nombre de
+  parts) ; 4/r. v2 (fraction n/10t) : fraction d'une autre part ; 10t/n ; n/(10t − n). v5 (effectif) : effectif d'une
+  autre part ; p (numérateur lu) ; 10t − n.
+- **4e196673** v1 (température à une heure) : heure d'avant ; d'après ; l'heure recopiée. v2 (heure d'une
+  température) : heure voisine ; la température recopiée ; le rang k. v3 (masse) : nombre de graduations (sans ÷ 2) ;
+  mois voisin ; le mois recopié. v4 (distance) : heure d'avant ; d'après ; l'heure recopiée.
+- **6cabd2db** v1, v2 (sport préféré, 4 cases, + total en v2) : effectif − 1 (oubli) ; + 1 (compté deux fois) ;
+  effectif de la catégorie voisine ; total : 4 (nombre de catégories) ; 17 ; 19. v3 (pluie, phrases dans le
+  désordre) : valeur du jour voisin dans le tableau ; valeur de la phrase de même rang ; 0 quand il a plu.
+- **b371908d** v2 (combien de villes d'au moins u °C) : « plus de » au sens strict ; 5 − bon compte ; « au plus ».
+- **78dcb478** v2 (sac tout rouge) : rouge (1) : n ; 1/n ; 0 ; verte (0) : 1 ; 1/n ; n. v7 (numérateur d'une
+  probabilité ni certaine ni impossible) : d (certain) ; 0 (impossible) ; d + 1.
+- **101cd4bd** v1 (un nombre) : a ; b/a (b ≥ 2) ; 1/6 (a ≠ 6). v2 (nombre absent) : 1/a ; 1 ; b/a. v3 (pair) : a/2 ;
+  2/a ; 1/a. v4 (multiple de b) : c (nombre d'issues) ; 1/b ; b/a.
+- **4290259a** v1 : a/c ; c ; c/b. v2 : a/b ; b ; 1/2 (probabilité au lieu de fréquence, b/a ≠ 1/2). v3 : b/a
+  (face au lieu de pile) ; a − b ; a/(a − b).
+- Préparation : **5081e180** v1 (nombre d'issues) : sac : a + b + c ; dé : 5 ; pièce : 1. **07fdaf1b** v1 (dé, 2
+  cases) : 6 − a (les autres issues) ; a + 1 ; « sur » : a ; 5. v2 (sac, 2 cases) : T − a ; nombre de boules d'une
+  autre couleur ; « sur » : 3 (nombre de couleurs) ; T − a.
+
+Chaque liste est une intention : à l'écriture, les erreurs qui égalent la réponse sur des tirages sont gardées ou
+remplacées, et le journal dit les écarts.
+
+### Question posée à David
+
+Les deux phases 0 (30 modèles neufs ; erreurs prévues des modèles repris) : oui ? Recommandation : oui.
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé (7 points, 0 série) ; 33 modèles exportés et lus ; composition et page publiées.
+- 2026-12-15 : composition validée (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
