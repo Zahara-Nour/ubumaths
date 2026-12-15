@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR du lot #4138 mergée._
+_Mis à jour le 2026-12-15, brouillons créés, migration de rangement écrite._
 
-- **État** : lot mergé (23 neufs, erreurs prévues de 3 publiés) · **Prochaine action** : après les deux écritures de
-  David, vérifier les ids et la prod, puis migration de rangement (`migration-rangement.ts --nom 6_series_triangles`)
-  · **En attente de David** : `create-questions --publier` depuis le worktree de rangement, et
-  `update-published-questions --lot triangles-erreurs-6 --publier` · **Pièges en cours** : 0 chapitre de classe lié
-  · **Worktree / branche** : `../ubumaths-wt-series-6e-triangles-rangement`, `feat/series-6e-triangles-rangement`.
+- **État** : 23 brouillons en prod (ids commités) ; migration `20261215140436_…_6_series_triangles_rangement_tags`
+  écrite, test vert ; `security-auditor` lancé · **Prochaine action** : verdict de l'audit, PR de rangement, merge,
+  puis `db:migrate` (David) et relecture `/dev/modeles` · **En attente de David** :
+  `update-published-questions --lot triangles-erreurs-6 --publier` (depuis le dépôt principal, lot sur `main`) ;
+  question d'accès de la migration (personne ne gagne d'accès) · **Pièges en cours** : 0 chapitre de classe lié ·
+  **Worktree / branche** : `../ubumaths-wt-series-6e-triangles-rangement`, `feat/series-6e-triangles-rangement`.
 
 ---
 
@@ -234,9 +235,17 @@ Générateurs `questions/series-6e-triangles.py` (23 neufs, préfixes `A-` à `G
 - PR du lot #4138 mergée (2026-12-15) ; conflit avec `main` dans `update-published-questions.ts` (lot
   `series-2de-droites`), résolu en gardant les deux lots, simulés tous deux.
 
+## Brouillons et rangement (2026-12-15)
+
+- `create-questions --publier` (David) : 23 brouillons créés en prod, ids commités sur la branche de rangement.
+- Migration `20261215140436_questions_6_series_triangles_rangement_tags.sql` : 23 modèles sur « Géométrie › Figures
+  planes › triangles », points 6-173 (construire, trois longueurs), 6-174 (triangles particuliers), 6-175 (somme),
+  6-176 (calculer un angle), 6-177, 6-178, 6-207 (cercle circonscrit) ; test `migrations-rangement-tags` vert.
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé, 7 points, 7 modèles de 6e et 8 de CM exportés et lus ; composition et page publiées.
 - 2026-12-15 : composition validée par David (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-15 : phases 0 validées ; lot écrit (23 neufs, erreurs de 3 publiés), specs vertes, essai local, aperçus vus.
 - 2026-12-15 : PR du lot #4138 mergée ; worktree de rangement ouvert.
+- 2026-12-15 : 23 brouillons créés en prod (David) ; migration de rangement écrite, test vert.
