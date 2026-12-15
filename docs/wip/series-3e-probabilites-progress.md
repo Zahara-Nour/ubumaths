@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : brouillons créés, erreurs des 7 publiés écrites, PR de rangement ouverte._
+_Mis à jour le 2026-12-15 : PR de rangement mergée (#4174), `db:migrate` à lancer._
 
-- **État** : 15 brouillons en prod (ids dans les fichiers) ; 7 publiés complétés (`probabilites-erreurs-3`, écrit
-  par David) ; migration de rangement en PR · **Prochaine action** : merge, puis `db:migrate` par David (après
-  `migration list --linked`), relecture dans `/dev/modeles?noeud=3&statut=draft`, `publier-lot --publier` par David,
-  puis fichier des séries (worktree `series-3e-probabilites-fichier`, générateur prêt) · **En attente de David** :
-  `db:migrate` après le merge · **Pièges en cours** : aucun · **Worktree / branche** : retiré au merge.
+- **État** : 15 brouillons en prod ; 7 publiés complétés ; migration de rangement mergée (#4174), seule en attente
+  en prod (`migration list --linked`) · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod,
+  relecture dans `/dev/modeles?noeud=3&statut=draft`, `publier-lot --publier` par David, puis fichier des séries
+  (worktree `series-3e-probabilites-fichier`, générateur prêt) · **En attente de David** : `pnpm db:migrate` depuis
+  le dépôt principal · **Pièges en cours** : aucun · **Worktree / branche** : aucun (rangement retiré au merge).
 
 ---
 
@@ -219,3 +219,4 @@ Bilans (composition validée) : C2, C3, M1, M2 (partie 1) ; C5, M4, A1, C6, M5 (
 probabilites-erreurs-3 --publier` par David : 7 modifiés, relus conformes. Migration de rangement générée (15
   rangés : 3-033 ×6, 3-034 ×2, 3-035 ×4, 3-051 ×3) ; `migrations-rangement-tags.test.ts` vert avec (808 passés),
   rouge sans (5 échecs) ; `security-auditor` : aucun finding bloquant, personne ne gagne ni ne perd d'accès.
+- 2026-12-15 : PR #4174 (rangement) mergée ; seule `20261215215228` en attente en prod.
