@@ -29,6 +29,111 @@ verifie: 2026-12-08
 > (`supabase/migrations/20260616220000_baseline_schema.sql` et suivantes) et un comptage
 > en lecture seule de la prod (2026-10-10, non revérifié). Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Cette page regroupe des outils qui ne sont ni des exercices ni du suivi d'élèves. Deux servent en
+classe, le **tableau blanc** et le **moteur des diaporamas** ; un sert à l'admin, le **kanban** ;
+trois ne sont plus là, ou plus allumés : **Google Classroom**, l'**ancien tableur** et l'**ancien
+moteur de constructions**.
+
+**Le tableau blanc** (lien « Whiteboard » du menu, prof seulement) est une feuille à projeter pour
+écrire un cours, sur plusieurs pages. À l'ouverture, s'il n'y a rien à reprendre, une fenêtre
+« Choisir un modèle » propose un fond de page : quadrillage, papier ligné ou pointé, repère, grilles
+de géométrie… Le prof peut marquer ses modèles favoris (étoile) et en créer d'autres (« Créer »).
+
+<!-- capture: /whiteboard compte=prof -->
+
+![Le tableau blanc à l'ouverture : la fenêtre « Choisir un modèle », avec les fonds de page proposés](images/outils-prof-tableau-blanc.webp)
+
+La barre d'outils, en bas, propose de quoi écrire et dessiner :
+
+- **stylo, feutre, surligneur, gomme**, trois couleurs à portée de main et une couleur au choix ;
+- **formes** (ligne, rectangle, cercle, flèche, polygones, étoile) : une flèche accrochée à une
+  forme la suit quand on la déplace ;
+- **texte**, où l'on peut écrire des formules ;
+- **instruments** à poser sur la page : règle, rapporteur, équerre ;
+- **pointeur laser**, en point fixe ou avec une traînée qui s'efface ;
+- **sélection** (déplacer, grouper, aligner) et **main** pour déplacer la vue ;
+- **annuler / rétablir**, et le réglage de la **page** (format A4, A4 paysage, A3…, fond, grille).
+
+En haut : le panneau « Fichiers », l'ajout d'une page, le zoom, la page précédente et suivante, les
+miniatures des pages et le plein écran. Le panneau « Fichiers » importe une **image** (ou on la colle)
+et un **PDF**, qui devient le fond des pages : un énoncé à annoter, avec ou sans marge pour écrire
+(« PDF » ou « PDF+ »).
+
+**Où vont les tableaux** : nulle part sur le site. Le tableau en cours est gardé **dans le
+navigateur** de l'ordinateur, une minute après la dernière modification et à la fermeture de la
+page. Au retour, le dernier tableau se rouvre tout seul ; les neuf précédents se retrouvent dans
+« Fichiers ». Pour le garder vraiment, « Local » télécharge un fichier que « Ouvrir »
+recharge ; « Export » en fait une image PNG ou un PDF, de la page en cours, de toutes ou de certaines (une
+image SVG : la page en cours seulement), avec ou sans les instruments et les annotations. Seuls les **modèles de page** sont
+enregistrés sur le site, et donc les mêmes d'un ordinateur à l'autre.
+
+**Le moteur des diaporamas** n'a pas de page à lui : il fait défiler, une à une, les questions d'une
+série projetée « En classe » (voir la doc des évaluations) et les cellules d'un carnet Python en
+mode « Présentation ». On avance aux flèches du clavier, à la barre d'espace ou d'un balayage du
+doigt.
+
+**Le kanban** (« Suivi du site » dans le menu de l'admin) : des tableaux de cartes rangées en
+colonnes, que l'on fait glisser d'une colonne à l'autre, avec des étiquettes, une échéance et des
+personnes assignées. Un tableau est personnel, ou partagé avec une classe (le prof le crée, les
+élèves de la classe le voient). Un minuteur **Pomodoro** (temps de travail, pauses courtes et
+longues) est rangé à côté. Seul l'admin a un lien : un prof ou un élève n'y arrive qu'en tapant
+l'adresse.
+
+**Google Classroom** est éteint : ni le prof ni l'élève n'en voient plus rien (partage de devoirs et
+de documents, envoi d'un tableau blanc vers Classroom, enregistrement sur Google Drive).
+
+### Comment s'en servir
+
+- **Le prof, en classe** : « Whiteboard » dans le menu, choisir un fond, écrire. Le tableau se
+  retrouve tel quel en revenant sur la page **depuis le même ordinateur et le même navigateur**.
+  Pour le garder ou le rouvrir ailleurs : « Fichiers », puis « Local » (un fichier sur l'ordinateur)
+  ou « Export » (PDF, à distribuer aux élèves par exemple).
+- **Le prof, avec un énoncé** : « Fichiers », puis « PDF+ », et il annote l'énoncé page par page.
+- **Le prof, une série au tableau** : la forme « En classe » d'une série (doc des évaluations) ; le
+  diaporama s'y règle tout seul.
+- **L'élève** : le tableau blanc lui est refusé. Du kanban, il ne voit que les tableaux partagés
+  avec sa classe, et seulement s'il en tape l'adresse : aucun lien n'y mène.
+- **L'admin** : « Suivi du site » pour ses tableaux de suivi ; le tableau blanc s'ouvre aussi pour
+  lui, mais seulement par son adresse (`/whiteboard`).
+
+### Les décisions et pourquoi
+
+- **Le tableau blanc est réservé au prof** (2026-10-11) : c'est un outil de projection, pour une
+  personne à la fois. Un tableau partagé en direct avec les élèves serait une autre fonctionnalité,
+  à penser avec un projet de visio.
+- **Google Classroom est éteint, pas supprimé** (2026-08-27) : l'école a quitté Google. Tout ce qu'il
+  faut est gardé, et le rallumer est un seul réglage.
+- **Google Drive suit le même sort, sans faire partie de Classroom** (2026-10-11) : Drive est un
+  outil à part, mais la connexion à Google passait par Classroom ; Classroom éteint, Drive est
+  devenu inatteignable, et son bouton est masqué.
+- **L'ancien tableur est retiré** (2026-10-24) : la grille de la vue Données de l'Atelier le
+  remplace (formules, import et export de tableaux, mise en forme). Ses données ont été supprimées
+  le lendemain : un seul tableur d'élève, de 2025.
+- **L'ancien moteur de constructions est retiré** (2026-11-28) : plus aucune construction n'était
+  écrite avec lui. Ses instruments (règle, rapporteur, équerre) vivent désormais dans le tableau
+  blanc.
+- **L'annotation des diapositives est gardée** (2026-10-11) : dessiner par-dessus une diapositive
+  marche, mais seulement sur les pages de démonstration ; la brancher sur les séries en classe ou
+  les carnets serait un choix à faire.
+
+### Ce qu'on pourrait améliorer
+
+- **Vocabulaire de l'écran** : « Whiteboard » dans le menu alors que la page s'appelle « Tableau
+  blanc » ; accents manquants dans la barre d'outils et dans la fenêtre des modèles (« Selection »,
+  « Deplacer la vue », « Systeme », « Papier ligne »…) ; le même stylo s'appelle « Feutre » dans la
+  barre et « Marqueur » en mode annotation ; « Page 1/0 » tant que la fenêtre des modèles est
+  ouverte ; le nom du fichier se demande dans une boîte du navigateur, pas dans une fenêtre du site
+  (V302).
+- **Un tableau ne suit pas le prof d'un ordinateur à l'autre** : seul le fichier téléchargé le
+  permet. Un enregistrement sur le site, ou le retour de Drive, serait à décider.
+- **Annoter une série projetée « En classe »** : le moteur le sait déjà faire (voir plus haut).
+- **Le kanban n'a de lien que pour l'admin**, et son lien dit « Suivi du site » quand la page dit
+  « Mes tableaux Kanban ».
+
 ## État d'un coup d'œil
 
 | Outil                  | Route                                  | Lien dans l'interface                       | Données en prod (2026-10-10)                 | État                         |

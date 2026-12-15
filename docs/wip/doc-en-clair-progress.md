@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot analytique-prof et #4144 (D54) (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot outils-prof (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
-  `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3). ·
+  `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3), `outils-prof` (1). ·
   **Prochaine action** : la suite de `systeme/` dans l'ordre choisi :
-  `outils-prof`, `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`,
+  `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`,
   `organisation-et-documents`, `export-competences` ; puis les parties de l'élève, puis la
   technique ; puis `pratiques/`. ·
   **En attente de David** : rien (D54 tranché et clos par #4144 : bouton « Mes révisions » dans
@@ -19,7 +19,8 @@ _Mis à jour le 2026-12-15, après le lot analytique-prof et #4144 (D54) (commit
   Documentation : `pnpm voir … --chrome` (en WebKit, les images différées sortent vides) ; une
   capture ne clique pas (pas d'onglet Géométrie ni Données : un lien `?a=` forgé à la main, JSON
   en base64url préfixé de `0`, porte un atelier fictif). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-analytique-prof` (à retirer, comme les autres).
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-outils-prof` (à retirer, comme les autres,
+  avec `ubumaths-wt-doc-en-clair-analytique-prof`).
   `ubumaths-wt-doc-en-clair-srs` et sa branche retirés. Pour la suite,
   en créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord de David en fin de chantier : dossier
   `ubumaths-wt-doc-en-clair-exercices`, ancien `ubumaths-wt-doc-en-clair`
@@ -489,4 +490,21 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Captures (3, regardées, aucun nom réel) : grille points × élèves (24 Ko), régularité (15 Ko), suivi
   de `eleve04` (43 Ko). Zones par `[data-slot=card]:has-text('…')`.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chromium) : texte et images, 0 erreur.
+  Revue : aucune (doc seule).
+
+## Lot outils-prof — `outils-prof.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-outils-prof`. « En clair » écrit sous l'intro d'après un relevé
+  des libellés (agent Sonnet), puis confronté au code par un second agent : 3 imprécisions reprises
+  (export SVG = page en cours seulement ; sauvegarde du navigateur une minute après la dernière
+  modification et à la fermeture, seul le dernier tableau se rouvre, les neuf autres dans
+  « Fichiers » ; l'élève voit les tableaux kanban de sa classe s'il tape l'adresse). Une
+  « fausse » rejetée : l'agent comptait six couleurs dans `WhiteboardToolbar`, qui n'est pas
+  montée ; la barre affichée (`FloatingToolbar`) en a trois.
+- Trouvé hors lot : **V302** (libellés du tableau blanc : « Whiteboard », accents manquants,
+  « Feutre » / « Marqueur », « Page 1/0 », nom de fichier par `prompt()`). Vu, non inscrit (déjà
+  dans la doc technique) : le kanban n'a de garde que la connexion.
+- Capture (1, regardée, aucun nom) : le tableau blanc à l'ouverture, fenêtre « Choisir un modèle »
+  (25 Ko). Une capture ne clique pas : pas d'image du tableau en usage.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chromium) : texte et image, 0 erreur.
   Revue : aucune (doc seule).
