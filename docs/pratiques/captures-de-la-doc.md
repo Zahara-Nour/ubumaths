@@ -107,7 +107,8 @@ et le bandeau « Période de grâce » couvrent l'écran : le déclarer « 15 an
 `b94eac0e-…` de « Second degré · Applications » à la Seconde Locale, séance du 2026-12-08 qui
 cite cette fiche, lien de partage du cahier `DocCaptureSecondeLocale` ; pour les exercices :
 affectation `dc0e0000-…-0e01` de l'exercice `47730c10-…` à `eleve01` ; pour l'analytique :
-`eleve04`, `eleve12` et `eleve20` membres de la Seconde Locale) : sur une base neuve, la
+`eleve04`, `eleve12` et `eleve20` membres de la Seconde Locale ; pour l'export des compétences :
+des niveaux de compétences fictifs pour les élèves de la Seconde Locale) : sur une base neuve, la
 commande les déclare en échec. Les recréer, fictives, dans la Seconde Locale, puis corriger la déclaration.
 
 ## Masquer un élément

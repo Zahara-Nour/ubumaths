@@ -2,30 +2,29 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot organisation (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot export-competences (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
   `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3), `outils-prof` (1),
   `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
-  `organisation-et-documents` (1). ·
-  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi :
-  `export-competences` ; puis les parties de l'élève, puis la
-  technique ; puis `pratiques/`. ·
+  `organisation-et-documents` (1), `export-competences` (1). ·
+  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi : les parties de l'élève,
+  puis la technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
   l'accueil du prof et présente dans le travail d'`eleve01` sur ordinateur) → Seconde Locale
   seulement, sinon une `zone=` qui l'évite ; une `zone=` plus haute que l'écran sort blanche ;
   regarder chaque image ; compte `eleve` = `eleve01` ; données locales hors seed listées dans
-  `pratiques/captures-de-la-doc.md` ; rendu de la page Documentation : `pnpm voir … --chrome` ;
-  une capture ne clique pas (classe retenue par le navigateur : page des avertissements non
-  photographiable). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-organisation`. Pour la suite, en créer
-  un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord de
-  David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-organisation`, `-messagerie`, `-tableaux-de-bord`,
-  `-outils-prof`, `-analytique-prof`, ancien `ubumaths-wt-doc-en-clair`
-  (`docs/doc-en-clair-fiches`), dossier `ubumaths-wt-doc-en-clair-exercices`, branche
-  `docs/doc-en-clair-cahier`.
+  `pratiques/captures-de-la-doc.md` ; rendu de la page Documentation : `pnpm voir
+/dashboard/admin/docs/systeme/<doc> --compte admin --ordi --chrome` ; une capture ne clique pas
+  (classe retenue par le navigateur : page des avertissements non photographiable). ·
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-export-competences`. Pour la suite, en
+  créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-export-competences`,
+  `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
+  `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
+  `ubumaths-wt-doc-en-clair-exercices`, branche `docs/doc-en-clair-cahier`.
 
 ## Demande de David (2026-12-14)
 
@@ -560,4 +559,21 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Capture (1, regardée, aucun nom) : le pomodoro à l'ouverture (19 Ko) ; la légende dit que les
   réglages sont sous l'écran.
 - Rendu vu sur la page Documentation (admin, Chrome) : texte et image, 0 erreur de console.
+  Revue : aucune (doc seule).
+
+## Lot export-competences — `export-competences.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-export-competences`. « En clair » écrit sous l'intro,
+  confronté au code : libellés de la page (« Options d'export », « Bataillon », « Période
+  (étiquette) », « Disposition » Large / Longue, « Format des niveaux », « Colonnes
+  optionnelles », « Télécharger CSV », « Aperçu »), menu « Export des compétences », bouton
+  « Exporter les compétences » de l'analyse, garde prof seul. Raisons : étude et journal archivés
+  (décisions du 2026-06-11), refus de l'admin (2026-10-11). En-tête : `verifie:` en double retiré.
+- Améliorations : limites de la doc et « reste à faire » du journal archivé ; aucune inventée.
+- Trouvé à la capture : **V306** (aperçu non trié alors que le CSV l'est ; « insuffisante » et
+  « pas évalué » ont le même cercle vide), écrit aussi dans les améliorations.
+- Données locales ajoutées (fictives, listées dans `pratiques/captures-de-la-doc.md`) : niveaux de
+  compétences des cinq élèves de la Seconde Locale (aucun avant).
+- Capture (1, regardée, noms fictifs seulement) : la page d'export de la Seconde Locale (50 Ko).
+- Rendu vu sur la page Documentation (admin, Chromium) : texte et image, 0 erreur de console.
   Revue : aucune (doc seule).
