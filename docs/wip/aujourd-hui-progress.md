@@ -1,0 +1,100 @@
+# Chantier `aujourd-hui` — « Aujourd'hui » dans « Mon travail »
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-15, phase 0 écrite._
+
+- **État** : phase 0 écrite (comportements + Q1–Q7), **rien codé**.
+- **Prochaine action** : réponses de David → découpage en PR → tests rouges de la PR 1.
+- **En attente de David** : Q1 à Q7 ci-dessous (une question sans réponse n'est pas tranchée).
+- **Pièges** : D54 (pas de nombre de cartes à réviser) ; une séance future est un brouillon
+  masqué (ADR 0053), donc un contrôle à venir n'est pas connu de la base.
+- **Worktree / branche** : `../ubumaths-wt-aujourd-hui`, `feat/aujourd-hui`.
+
+## Origine
+
+- Futur chantier noté le 2026-12-10 (Q4 du chantier `mon-travail`, réponse A : « chantier suivant,
+  bâti sur ce socle ; "Mon travail" l'accueillera »). ADR
+  [0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md) § Q4.
+  Journal : [mon-travail](../archive/wip/mon-travail-progress.md).
+- Contenu annoncé : quoi faire ce jour, avec **ce qui est dû au prochain cours**, **les cartes de
+  révision**, **l'automatisme**, **préparer le contrôle**.
+- Réflexion voisine, non validée : [outils-organisation-idees.md](outils-organisation-idees.md),
+  pistes 1 « Ma semaine » et 2 « Préparer mon contrôle ».
+
+## Faits vérifiés (2026-12-15)
+
+- « Mon travail » (`/dashboard/student/work`) : sections En retard / Cette semaine / Plus tard /
+  Sans échéance / Fait cette semaine, remplies par `getStudentWorkInbox`
+  (`src/lib/server/student-inbox.ts`) : affectations + travaux du cahier de texte. En tête :
+  boutons « Toutes mes fiches », « Tous mes contrôles », « Mes révisions » (D54, sans nombre).
+- L'accueil élève (`StudentDashboard.svelte`) montre déjà un aperçu de l'inbox (`InboxWidget`,
+  5 éléments) ; son ancien bloc « Révisions Espacées » est en commentaire.
+- Prochain cours : l'emploi du temps (`class_schedules`) et les vacances permettent de le calculer
+  (`src/lib/utils/class-sessions.ts`, `computeSessionDates`).
+- Contrôles à venir : un sujet d'évaluation est rangé sur la séance du jour du contrôle
+  (`class_journal_entries.assessment_worksheet_ids`). Une séance future est un brouillon que
+  l'élève ne voit pas : **rien ne dit à l'élève qu'un contrôle approche**, sauf si le prof l'écrit
+  dans un travail à faire.
+- Automatismes : les points du programme portent `automatisme_grades` (lycée, « ⚡ automatisme »
+  sur la page d'une notion) ; les points vus en classe sont rattachés aux séances
+  (`journal_entry_points`). Aucune « dose du jour » n'existe.
+- **Prod (comptes seulement)** : 8 classes actives, 9 classes avec emploi du temps ;
+  2 travaux à faire dans le cahier, 0 qui parle de contrôle ; 0 séance avec sujet d'évaluation ;
+  cartes de révision : 16 élèves en ont (118, toutes dues), **0 séance de révision en 30 jours**,
+  0 paquet attribué.
+
+## Phase 0 — comportements proposés (à valider)
+
+Un encadré **« Aujourd'hui »** en haut de « Mon travail », au-dessus des sections, court
+(4 lignes au plus), qui dit quoi faire **maintenant**, dans cet ordre :
+
+1. **Nominal** — Léa (4e B, cours lundi et jeudi), mercredi soir :
+   - « À rendre jeudi : exercices 3 et 4 p. 52 » (travaux dus au prochain cours, et ceux en
+     retard en premier, en rouge) ; chaque ligne mène à la même carte que dans les sections.
+   - « Réviser quelques cartes (5 min) » s'il y a des cartes dues, **sans nombre** (D54), lien
+     vers « Mes révisions ».
+   - « Automatismes du jour » (voir Q4).
+   - (Q5) « Contrôle jeudi : prépare-le » si un contrôle est connu.
+2. **Limite** — rien n'est dû au prochain cours et aucune carte n'est due : « Rien d'urgent
+   aujourd'hui. Tu peux t'avancer : » + le travail suivant de « Cette semaine » ou « Plus tard ».
+3. **Limite** — classe sans emploi du temps : « prochain cours » inconnu → voir Q2.
+4. **Limite** — élève dans deux classes (maths + option) : le prochain cours de **chaque** classe.
+5. **Limite** — vacances : le prochain cours est celui de la rentrée ; l'encadré dit « Pendant
+   les vacances » et ne montre que révisions et automatismes.
+6. **Erreur** — une source échoue (emploi du temps, révisions) : sa ligne manque, le reste
+   s'affiche, comme les sections d'aujourd'hui (aucune page blanche).
+7. Une ligne cochée ou faite quitte l'encadré tout de suite, comme dans les sections.
+
+**Question d'accès** (si Q5 ≠ B) : l'élève ne lit **rien de nouveau** ; l'encadré range
+autrement ce que « Mon travail », l'emploi du temps de sa classe et ses propres cartes lui
+montrent déjà. Pas de migration.
+
+## Questions à David
+
+- **Q1. Où ?** A : en haut de « Mon travail » seulement (reco : l'ADR 0053 dit que « Mon
+  travail » l'accueille) · B : sur l'accueil seulement · C : les deux (l'accueil montre le même
+  encadré, à la place de l'aperçu de 5 éléments).
+- **Q2. « Dû au prochain cours » sans emploi du temps** (exemple : classe sans horaires, travail
+  pour vendredi, on est mardi). A : ce qui est dû **aujourd'hui ou demain** (reco) · B : rien de
+  plus, seulement « Cette semaine » en dessous.
+- **Q3. Révisions sans nombre** : A : la ligne « Réviser quelques cartes (5 min) » seulement s'il y
+  a des cartes dues (reco) · B : toujours la ligne · C : une séance courte toute prête (ex. 10
+  cartes au plus, puis « C'est bon pour aujourd'hui »).
+- **Q4. Qu'est-ce que « l'automatisme » ?** Exemple : Léa a vu en classe « calculer avec des
+  fractions » le 2 décembre. A : **5 questions par jour** tirées des points vus en classe
+  (cahier de texte) depuis le début de l'année, tous niveaux (reco) · B : seulement les points
+  ⚡ automatisme du lycée · C : plus tard, une PR à part.
+- **Q5. « Préparer le contrôle »** : aujourd'hui la base ne connaît pas de contrôle à venir (une
+  séance future est un brouillon caché). A : **reporté**, l'encadré n'en parle pas pour l'instant
+  (reco pour la PR 1) · B : le prof **annonce** un contrôle (date + chapitre) dans le cahier de
+  texte, que l'élève voit tout de suite ; « Aujourd'hui » propose alors de le préparer (donnée
+  neuve, migration, question d'accès à part) · C : deviner d'après le texte des travaux (« contrôle
+  jeudi »), fragile.
+- **Q6. Quand rien n'est urgent** : A : « Rien d'urgent, tu peux t'avancer » + le travail suivant
+  (reco) · B : l'encadré disparaît.
+- **Q7. Le Palotin** dit-il la phrase de l'encadré (« Ton DM est pour jeudi ! ») ? A : non, texte
+  simple d'abord (reco ; c'est le futur chantier « rappels du Palotin ») · B : oui dès la PR 1.
+
+**Découpage proposé** (après réponses) : PR 1 encadré + dû au prochain cours + révisions ·
+PR 2 automatismes du jour · PR 3 contrôle annoncé (si Q5 B, avec sa propre phase 0 d'accès).
