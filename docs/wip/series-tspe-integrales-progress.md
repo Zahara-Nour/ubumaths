@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot écrit et essayé en local._
+_Mis à jour le 2026-12-15, brouillons en prod, migration de rangement sur la PR #4112._
 
-- **État** : phase 0 validée (« oui ») ; lot écrit sur la branche `feat/series-tspe-integrales` : N1 à N4
-  (`scripts/questions/tspe-series-integrales/`, specs vertes, simulation prod : 4 à créer, 0 refus) ; erreurs prévues
-  des 7 publiés (`scripts/questions/tspe-series-integrales-erreurs/`, lot `integrales-erreurs-tspe`, 59 erreurs, specs
-  vertes, simulation propre) ; fichier des séries essayé en local (36 séries, 217 questions, page du prof vue) ·
-  **Prochaine action** : pousser, ouvrir la PR du lot, puis demander à David les brouillons en prod (`create-questions
---publier`, chemin absolu du worktree) · **En attente de David** : rien pour l'instant · **Pièges en cours** :
-  modèle de chapitre sans chapitre de classe lié (0 publication) ; `2e-1` dans une erreur prévue = 2 × 10⁻¹, écrire
-  `-1+2e` · **Worktree / branche** : `../ubumaths-wt-series-tspe-integrales`, `feat/series-tspe-integrales`.
+- **État** : PR #4112 ouverte (lot N1 à N4, erreurs prévues des 7 publiés, lot `integrales-erreurs-tspe`) ; 4
+  brouillons créés en prod par David (`f185736c`, `e2a231de`, `1bd91c5b`, `cdfcedb6`), ids commités ; migration
+  `20261215052034_…_rangement_tags.sql` générée, test d'intégration vert ; `security-auditor` lancé ·
+  **Prochaine action** : audit sans finding bloquant → CI verte → `pr:merger 4112` → `db:migrate` (après
+  `migration list --linked`) ; puis David : `update-published-questions --lot integrales-erreurs-tspe --publier`
+  depuis le dépôt principal ; relecture des brouillons dans `/dev/modeles` ; publication ; fichier des séries dans un
+  worktree neuf `series-tspe-integrales-fichier` · **En attente de David** : rien · **Pièges en cours** : modèle de
+  chapitre sans chapitre de classe lié (0 publication) ; `2e-1` dans une erreur prévue = 2 × 10⁻¹, écrire `-1+2e` ·
+  **Worktree / branche** : `../ubumaths-wt-series-tspe-integrales`, `feat/series-tspe-integrales`.
 
 ## Chapitre (prod, lecture seule, 2026-12-15)
 
@@ -152,3 +153,6 @@ parcourue sur les tirages, jamais une qui égale la bonne réponse, sinon gardé
   local, chapitre d'essai `f06f4448` dans la classe locale de Tle spé) : 36 séries enregistrées, rattachées, publiées ;
   relance sans écriture ; page du prof (`--ordi`) : parties, groupes, bilans en fin de partie, Préparation, 0 erreur.
 - Piège relevé : dans une erreur prévue, `2e-1` est lu `2 × 10⁻¹` ; écrire `-1+2e`.
+- 2026-12-15 : PR #4112 ouverte ; `create-questions --publier` (David) : 4 brouillons créés en prod, ids écrits dans
+  les fichiers et commités ; `migration-rangement.ts` : migration `20261215052034` (TSPE-480, 484, 488, 491),
+  `migrations-rangement-tags.test.ts` vert.
