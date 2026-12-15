@@ -2,11 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-15 : PR #4161 mergée, `db:migrate` à lancer._
 
-- **État** : découpage et composition validés (« oui ») ; phase 0 du lot écrite ci-dessous · **Prochaine action** :
-  réponse de David sur la phase 0, puis worktree `ubumaths-wt-series-3e-racine-carree` et lot · **En attente de
-  David** : « oui » ou remarques sur la phase 0 · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : lot et migration de rangement mergés (#4161) ; 13 brouillons en prod, pas encore rangés · **Prochaine
+  action** : après `db:migrate`, vérifier le rangement en prod, demander la relecture (`/dev/modeles`), puis
+  publication (`publier-lot`) et `update-published-questions --lot racine-carree-erreurs-3 --publier` par David ;
+  ensuite le fichier des séries dans `ubumaths-wt-series-3e-racine-carree-fichier` · **En attente de David** :
+  `pnpm db:migrate` depuis le dépôt principal (seule migration en attente au `db push --dry-run`) · **Pièges en
+  cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -88,7 +91,7 @@ compléter** (erreurs prévues) : voir `COMPLETER` dans le script.
 signalée au chantier `corrections-modeles` ; Préparation en une série, `niveauxPreparation` `["4", "5"]`,
 `niveauxAcceptes` vide ; pas de « Pour aller plus loin », balayage de √a en Algorithmes.
 
-## Lot des modèles : phase 0 (proposée le 2026-12-15)
+## Lot des modèles : phase 0 (validée le 2026-12-15)
 
 13 modèles neufs, en brouillon, `grades: ['3']`, un point de 3e par modèle, rangés sur le nœud de leur point (les cinq
 points sont sur leur nœud). Titres vérifiés absents de la prod. **Formes** : Cours = 2 cartes (`courseCard`, chacune un
@@ -180,3 +183,24 @@ Bilans (composition validée) : C2, C3, M1, M3, P1 (partie 1) ; C5, M4, A1 (part
 - 2026-12-15 : chapitre retrouvé (5 points), 14 modèles exportés et lus variation par variation, `question:specs` sur
   chacun ; découpage et composition publiés sur une seule page.
 - 2026-12-15 : découpage, composition et les 5 recommandations validés (« oui ») ; phase 0 du lot proposée.
+- 2026-12-15 : phase 0 validée (« oui ») ; worktree ouvert.
+- 2026-12-15 : lot écrit (`questions/series-3e-racine-carree.py`, `questions/series-3e-racine-carree-publies.py`,
+  `questions/series-3e-racine-carree-fichier.py`) ; `question:specs` vert sur les 24 fichiers ; erreurs prévues de P1,
+  ALG1 et des 11 publiés vérifiées sur tous les tirages ; simulation `create-questions` (13 à créer, 0 refus) et du lot
+  `racine-carree-erreurs-3` (11 à modifier, specs neuves rouges sur le contenu actuel) ; rendu vu (aperçu admin :
+  courbes, Scratch, carte) ; fichier des séries essayé en local (chapitre « Racine carrée et fonction carré (essai) »
+  de la classe JADE, lié au vrai modèle) : 13 enregistrées, rattachées, publiées, relance vide, page du prof vue,
+  0 erreur de console.
+- Écarts à la phase 0 (erreurs prévues des publiés) : `3806ee3d` v2 une seule erreur (x² = 0 n'admet que ∅ comme
+  vraie erreur), v4 deux ; `8cb2cdfd` v0 deux par case (r et −r au lieu de ±a², qui coïncide avec −1 pour r = 1) ;
+  `d9eb247d` v2 √(A ÷ 2π) au lieu de A ÷ 2π (coïncide avec √A arrondi pour A = 39, 40) ; quelques valeurs de
+  remplacement gardées par `{{if}}` là où une erreur tomberait sur la bonne réponse (ex. `be35cd63` a = 0).
+  `8cb2cdfd` v1 (x² = 0) sans erreur prévue : aucune vraie erreur dans une case numérique.
+- Pièges : `$i$` dans un message est lu comme le nombre imaginaire (« la variable i » hors formule) ; `\sqrt{ 20 }`
+  est réécrit `\sqrt{20}` dans les messages.
+- 2026-12-15 : 13 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement générée (13
+  rangés : 3-008 ×5, 3-009 ×2, 3-046 ×2, 3-049 ×2, 3-053 ×2) ; `migrations-rangement-tags.test.ts` vert avec (793
+  passés), rouge sans (5 échecs) ; `security-auditor` : aucun finding bloquant, personne ne gagne ni ne perd d'accès ;
+  un finding faible antérieur (policy `question_template_points_read_authenticated` en `using (true)`) inscrit au
+  registre (L205). `check:incremental` : 0 erreur.
+- 2026-12-15 : PR #4161 mergée (CI verte) ; `db push --dry-run` : seule `20261215180804_…racine_carree…` en attente.

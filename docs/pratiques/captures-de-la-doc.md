@@ -114,7 +114,11 @@ Seconde, avec 120 points de vie et un départ trois jours plus tard, à redater 
 la course `9a000000-0000-4000-8000-000000000001` « Second degré », en salle d'attente dans la
 Seconde Locale, code `KXR7`, trois écuries et quatre cavaliers (`eleve01` et `eleve20` dans A,
 `eleve04` dans B, `eleve12` dans C). ⚠️ Une salle d'attente occupe la classe : une Bataille contre
-le Czar ne s'y lance pas tant qu'elle existe) : sur une base neuve, la
+le Czar ne s'y lance pas tant qu'elle existe ; pour la Bataille contre le Czar : la bataille
+`c2a20000-0000-4000-8000-000000000001` « Second degré », **finie** (défaite, 3 PV sur 20) dans la
+Seconde Locale, avec les mêmes quatre élèves (`eleve01` : 5 coups, 2 erreurs). Une bataille finie
+ne bloque pas la classe, mais la règle d'une partie ouverte refuse de l'insérer tant que la course
+attend : insérée avec `set local session_replication_role = replica`) : sur une base neuve, la
 commande les déclare en échec. Les recréer, fictives, dans la Seconde Locale, puis corriger la déclaration.
 
 ## Masquer un élément

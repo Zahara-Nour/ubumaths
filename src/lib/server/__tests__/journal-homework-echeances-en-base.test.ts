@@ -15,7 +15,8 @@ vi.mock('../class-sessions', async (importOriginal) => ({
 		weekdays: [4],
 		holidays: [],
 		until: '2027-07-15',
-		hasSchedule: true
+		hasSchedule: true,
+		betweenSchoolYears: false
 	})
 }));
 

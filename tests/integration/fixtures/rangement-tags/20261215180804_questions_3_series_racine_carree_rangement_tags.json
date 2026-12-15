@@ -1,0 +1,124 @@
+{
+	"migration": "supabase/migrations/20261215180804_questions_3_series_racine_carree_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "c86cc8ab-5598-4623-88c2-7b29bb7afc58",
+			"title": "Valeurs approchées des solutions de x² = a sur la courbe",
+			"fichier": "A1-valeurs-approchees-solutions-x2-sur-la-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "x² = k, x² < k",
+			"points": ["3-053"]
+		},
+		{
+			"id": "0e696da4-eb55-4a3a-9df2-84a853c59525",
+			"title": "Approcher une racine carrée par balayage",
+			"fichier": "ALG1-approcher-racine-carree-par-balayage.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle non bornée",
+			"points": ["3-049"]
+		},
+		{
+			"id": "ee0bb30c-5d44-4edb-9c64-6244751b0976",
+			"title": "Balayage : la condition d'arrêt de la boucle",
+			"fichier": "ALG2-balayage-condition-d-arret.json",
+			"branche": "Algorithmique",
+			"notion": "Boucles",
+			"sousNotion": "boucle non bornée",
+			"points": ["3-049"]
+		},
+		{
+			"id": "1e08c2d2-5402-460d-b8ed-b94f54c9ec6d",
+			"title": "Carte : l'équation x² = a",
+			"fichier": "C1-cours-carte-equation-x2-egal-a.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["3-008"]
+		},
+		{
+			"id": "88362fd6-d88c-4632-8c2a-d92a26fde302",
+			"title": "Cours : vrai ou faux sur l'équation x² = a",
+			"fichier": "C2-cours-vrai-faux-equation-x2-egal-a.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["3-008"]
+		},
+		{
+			"id": "f60a19d4-298c-4a78-847d-8506c4d9612e",
+			"title": "Cours : combien de solutions pour x² = a ?",
+			"fichier": "C3-cours-combien-de-solutions-x2-egal-a.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["3-008"]
+		},
+		{
+			"id": "53a974d3-4072-4625-866b-c70e5d2a47cb",
+			"title": "Carte : la fonction carré",
+			"fichier": "C4-cours-carte-fonction-carre.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "définition et courbe",
+			"points": ["3-046"]
+		},
+		{
+			"id": "30483b6a-6df4-4c0f-a676-78ff02e71490",
+			"title": "Cours : la fonction carré en 3e, vrai ou faux",
+			"fichier": "C5-cours-vrai-faux-fonction-carre.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "définition et courbe",
+			"points": ["3-046"]
+		},
+		{
+			"id": "f398f591-9919-473e-bf25-01055a6b6138",
+			"title": "Méthode : par quoi commencer pour résoudre une équation avec x² ?",
+			"fichier": "M1-methode-par-quoi-commencer-x2.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["3-008"]
+		},
+		{
+			"id": "3ba04fe9-6ebc-46fa-ba20-96254d15d742",
+			"title": "Méthode : les étapes pour résoudre une équation avec x²",
+			"fichier": "M2-methode-ranger-resoudre-equation-x2.json",
+			"branche": "Algèbre",
+			"notion": "Équations : produit et quotient",
+			"sousNotion": "x² = a",
+			"points": ["3-008"]
+		},
+		{
+			"id": "ec7a6b9d-7d6b-4b98-9e44-e1fb02f82e7e",
+			"title": "Méthode : quel calcul donne la longueur ?",
+			"fichier": "M3-methode-quel-calcul-donne-la-longueur.json",
+			"branche": "Nombres et calculs",
+			"notion": "Racines carrées : calculs",
+			"sousNotion": "techniques de calcul",
+			"points": ["3-009"]
+		},
+		{
+			"id": "ed48ea34-ea47-4292-a4d8-6ab31dd70676",
+			"title": "Méthode : résoudre x² = a avec la courbe",
+			"fichier": "M4-methode-resoudre-x2-avec-la-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Fonction carré",
+			"sousNotion": "x² = k, x² < k",
+			"points": ["3-053"]
+		},
+		{
+			"id": "88052bb9-4f38-475a-9bb6-9096a025d05c",
+			"title": "Problème : la chute d'un objet et le périmètre d'un carré",
+			"fichier": "P1-probleme-chute-et-perimetre-carre.json",
+			"branche": "Nombres et calculs",
+			"notion": "Racines carrées : calculs",
+			"sousNotion": "techniques de calcul",
+			"points": ["3-009"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

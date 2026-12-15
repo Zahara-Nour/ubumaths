@@ -46,7 +46,7 @@
  *          fonctions-affines-erreurs-3, algebre-erreurs-6, grands-nombres-erreurs-tspe,
  *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
  *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement,
- *          probabilites-erreurs-6
+ *          racine-carree-erreurs-3, probabilites-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1094,6 +1094,23 @@ const TRIGONOMETRIE_ERREURS_3: readonly string[] = [
 	'22d947f4-1093-44d1-8d58-96a976520fb7' // 4 « Calculer une longueur avec Pythagore »
 ];
 
+/** Chantier `series-3e-racine-carree` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
+ *  du chapitre « Résoudre x² = a : racine carrée et fonction carré » (3e), phase 0 validée par David le
+ *  2026-12-15 ; docs/wip/questions/series-3e-racine-carree-publies.py) ; rien d'autre ne change */
+const RACINE_CARREE_ERREURS_3: readonly string[] = [
+	'207d451a-7aba-4824-8bf0-8c70a33a8ad0', // 4 « Encadrer une racine carrée »
+	'3806ee3d-efc7-4f7d-ba23-966101aff103', // 3 « Résoudre x² = a »
+	'4ce8eb3c-e00a-4a26-adf7-d4f215b8cc3b', // 3 « Boucle « répéter jusqu'à ce que » »
+	'70449b92-5917-4aa1-97db-2ae9774ce8e7', // 3 « Problèmes avec la racine carrée »
+	'7407f328-e770-49da-8bc8-38cdf6081b6d', // 3 « La courbe de la fonction carré »
+	'8cb2cdfd-d905-4e37-bff4-cceeb774fdc9', // 3 « Résoudre x² = a graphiquement »
+	'99f5a54a-6ff7-4d8a-abc3-5a942147e0f0', // 4 « Trouver une racine carrée »
+	'b14419e7-d24f-4e82-a564-a48723b2dd24', // 3 « Échelle contre un mur »
+	'be35cd63-cbd3-4a8e-9171-77c5b2b8f3c6', // 5 « Connaître les carrés »
+	'ce6c3465-9f48-4a95-a0eb-457e54e9095b', // 4 « Carré d'une racine »
+	'd9eb247d-70e3-49f2-b96a-1f5686cb7e66' // 3 « Agrandir une aire »
+];
+
 const TRIANGLES_ERREURS_6: readonly string[] = [
 	'7a3e2bc9-bdcc-41b0-b54d-86061d0cba1d', // 6 « Calculer un angle d'un triangle »
 	'e4b77481-eacd-43f6-bf5a-6d7e37057a79', // 6 « Les angles des triangles particuliers »
@@ -1430,6 +1447,10 @@ const LOTS: Record<string, Lot> = {
 	'series-1gen-ajustement': {
 		dossier: 'scripts/questions/1gen-series-ajustement-publies',
 		cibles: SERIES_1GEN_AJUSTEMENT
+	},
+	'racine-carree-erreurs-3': {
+		dossier: 'scripts/questions/3-series-racine-carree-publies',
+		cibles: RACINE_CARREE_ERREURS_3
 	},
 	'probabilites-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-probabilites-erreurs',

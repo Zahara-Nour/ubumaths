@@ -14,10 +14,182 @@ couvre:
   - 'src/lib/components/czar/**'
   - 'src/routes/(protected)/czar/**'
   - 'src/routes/(protected)/dashboard/teacher/czar/**'
-verifie: 2026-12-13
+verifie: 2026-12-15
 ---
 
 # La Bataille contre le Czar — toute la classe contre un monstre
+
+> Décision : [ADR 0056](../adr/0056-bataille-contre-le-czar-septieme-forme-de-serie.md) (septième
+> forme de série). Chantier `boss`, clos le 2026-12-13 (journal :
+> [boss-progress.md](../archive/boss-progress.md)). Jeu voisin : [grand-prix.md](grand-prix.md).
+
+Le prof lance la bataille en classe, depuis une série ; ses élèves la rejoignent par un code et
+répondent sur leur appareil ; le Czar Alexis est projeté au tableau. Chaque bonne réponse lui retire
+un point de vie. La bataille est effacée la nuit qui suit ; les traces des réponses restent.
+
+## En clair
+
+### Ce que ça fait
+
+La Bataille contre le Czar est un **jeu où toute la classe gagne ou perd ensemble**, tiré d'une
+série. Le prof la projette au tableau : le **Czar Alexis**, sablier à la main, dans une plaine
+enneigée, avec sa **barre de vie**. Chaque élève répond sur son appareil (téléphone, tablette ou
+ordinateur). **Chaque bonne réponse retire un point de vie (PV) au Czar.** La classe gagne s'il
+tombe à zéro **avant la fin du sablier**. C'est l'inverse du Grand Prix : personne ne court contre
+personne.
+
+Les **points de vie** du Czar sont fixés au départ : **élèves présents × longueur**. La longueur
+vaut 3 (courte), 5 (normale) ou 8 (longue) bonnes réponses par élève en moyenne. Exemple : 26
+élèves, longueur normale, 130 PV. Le **sablier** dure 5, 8 ou 12 minutes.
+
+**Une erreur ne rend aucun point de vie au Czar** : un élève en difficulté ne fait jamais perdre
+sa classe. Il voit la correction (« Pas tout à fait… », « Le Czar n'a rien regagné. ») et attend
+3 secondes avant la question suivante. Tous ont les mêmes questions, dans le même ordre, mais
+**chacun va à son rythme**. La bataille tire d'avance au moins 120 questions (la série répétée,
+avec d'autres nombres à chaque tour), qui reprennent au début si un élève les épuise.
+
+**Au tableau, jamais un nom** : en attendant le départ, chaque élève qui rejoint apparaît comme un
+**bouclier** (« 12 Galopins prêts · Le Czar aura 60 PV »). Pendant la bataille : le sablier qui se
+vide, la barre de vie, un « −1 » ou une étoile à chaque coup juste, et les phrases du Czar en bas
+(« Par Saint Georges ! En garde, Galopinski ! », « Le Czar vacille ! »). Sous un quart de ses
+points de vie, **le Czar est furieux** : ciel d'orage, barre rayée, « Le Czar est furieux ! Tenez
+bon, il faiblit. ». Les erreurs n'apparaissent jamais au tableau.
+
+**À la fin** :
+
+- **Victoire** : « Le Czar est vaincu en 6:42 · 130 coups portés par 26 Galopins ».
+- **Sablier vide** : jamais un écran d'échec, mais ce qui manquait : « Le Czar a tenu bon. Il ne
+  restait que 14 PV sur 130 ! ».
+
+Puis le prof revient avec la classe sur les questions les moins réussies.
+
+**L'élève ne voit ni la barre de vie ni un classement** : il suit la bataille au tableau. À la fin,
+son appareil lui montre son bilan, que lui seul voit : ses coups portés et ses erreurs.
+
+**Chaque réponse compte comme du travail**, comme dans les autres formes de série : elle laisse une
+trace dans le suivi de l'élève et fait avancer ses révisions espacées ; une question rattachée à un
+point du programme entre aussi dans son paquet de révision du programme. Ni gidouille ni
+récompense.
+
+**La bataille est effacée** la nuit qui suit, vers 3 h ou 4 h du matin (une bataille finie moins de
+2 h avant part la nuit d'après). Seules restent
+les réponses de chaque élève, comptées dans son suivi. La revue des questions difficiles part avec
+elle : elle se fait en classe, à la fin de la bataille.
+
+### Comment s'en servir
+
+**Le prof** :
+
+1. Depuis « Mes séries » (bouton « Lancer ») ou le panier (« Commencer »), choisir la carte
+   **« Bataille contre le Czar »**. Le panier part tel quel, sans être enregistré : la bataille
+   s'appelle alors « Ma série ». Les cartes de cours sont retirées (elles ne se corrigent pas) ; un
+   panier qui n'a que des cartes de cours, ou plus de 500 questions, ne peut pas lancer de bataille
+   (la carte le dit) ; une série sans question à corriger est refusée au lancement.
+2. Dans la fenêtre « Bataille contre le Czar » : la **classe**, la **longueur** (« Courte »,
+   « Normale », « Longue ») et le **sablier** (5, 8 ou 12 min). La fenêtre annonce les PV prévus si
+   toute la classe rejoint. Puis **« Ouvrir la bataille »**. Si la classe a déjà une bataille non
+   finie, on y est ramené ; si elle a un Grand Prix en cours, un message le dit, avec un bouton
+   « Aller au Grand Prix ».
+3. Le tableau s'ouvre : l'adresse `chiph.re/czar`, le **code** à 4 signes, un **QR code**, et un
+   bouclier par élève qui arrive. « Plein écran » met le tableau seul à l'écran. **« Lancer la
+   bataille »** dès qu'un élève a rejoint : les PV sont fixés et le sablier part (« 3, 2, 1, En
+   garde ! » s'affiche par-dessus).
+4. Pendant la bataille : **« Arrêter la bataille »** fait comme si le sablier était vide (défaite
+   s'il reste des PV au Czar, puis le retour sur les questions) ; **« Abandonner »** efface la
+   bataille, sans bilan ni retour sur les questions (les réponses déjà données restent dans le suivi
+   des élèves). Les deux se confirment.
+5. À la fin : **« Revenir sur les questions difficiles »** (les moins réussies d'abord, « N justes
+   sur M », sans nom ; une question qui a eu moins de 2 réponses n'est pas classée) ou **« Toutes
+   les questions »** (celles auxquelles un élève a répondu, dans l'ordre de la bataille). On retourne une carte pour montrer sa correction à la classe. « Nouvelle bataille »
+   ramène aux séries.
+
+<!-- capture: /dashboard/teacher/czar/c2a20000-0000-4000-8000-000000000001 compte=prof zone="section[aria-label='Tableau de la bataille']" -->
+
+![Le tableau à la fin d'une bataille perdue : le Czar fier, sablier vide, « Il ne restait que 3 PV sur 20 ! » et les boutons du retour sur les questions](images/czar-fin.webp)
+
+Si des élèves ont signalé des questions, le nombre de signalements s'affiche sous le titre du
+tableau ; le détail arrive dans la page des rapports de bug, au nom du prof.
+
+**L'élève** :
+
+1. Tuile « Bataille contre le Czar » de son tableau de bord, ou QR code du tableau. Il tape le
+   **code donné par son prof**, puis **« Rejoindre »**. La bataille n'est pas sur la page des jeux :
+   elle ne se joue qu'en classe, avec le prof.
+
+<!-- capture: /czar compte=eleve -->
+
+![La page « Rejoindre la bataille » sur téléphone : le code donné par le prof, puis « Rejoindre »](images/czar-rejoindre.webp)
+
+2. « Tu es dans la bataille ! », puis « Attends le signal de ton prof… ».
+3. Au départ, les questions arrivent une à une : « Juste, −1 PV au Czar ! » quand c'est juste ; la
+   correction et 3 secondes d'attente quand c'est faux, puis « Reprendre ».
+4. « Signaler cette question » sous une question qui semble fausse : elle est signalée et
+   **sautée** (ni coup ni erreur), la première fois ; si elle revient au tour suivant, il y répond
+   (« Tu as déjà signalé cette question : cette fois, réponds-y »). Sous une correction, elle est
+   seulement signalée.
+5. À la fin : « Victoire de la classe ! » ou « Le Czar a tenu bon », et son bilan. Si le prof
+   abandonne : « Bataille annulée par ton prof ».
+
+<!-- capture: /czar/c2a20000-0000-4000-8000-000000000001 compte=eleve -->
+
+![Le bilan de l'élève sur téléphone, que lui seul voit : l'issue de la classe, ses coups portés et ses erreurs](images/czar-bilan-eleve.webp)
+
+Un élève qui arrive en retard entre quand même dans une bataille commencée (les PV du Czar ne
+changent pas). Un élève qui recharge sa page retrouve sa question ; pendant une attente, le
+décompte reprend (« Reprends ton souffle… »), sans la correction. Une bataille
+n'accepte que les élèves de la classe choisie, connectés à leur compte ; le prof ne combat pas
+lui-même. Une classe n'a qu'**une partie ouverte à la fois**, Grand Prix compris.
+
+**L'admin** : rien de particulier. L'effacement de la nuit apparaît dans l'historique des tâches
+planifiées, en échec s'il a raté.
+
+### Les décisions et pourquoi
+
+Décidé par David le 2026-12-13 (ADR 0056 et phases 0 du chantier `boss`) :
+
+- **Une forme de série de plus**, lancée comme le Grand Prix : par le prof, en classe, depuis une
+  série ou le panier. Le nom « Bataille contre le Czar » et l'adresse `chiph.re/czar` sont
+  provisoires.
+- **Le Czar Alexis**, que le Compendium présente comme le « Boss des défis majeurs », sablier à la
+  main. Pas un Palotin : dans le Compendium, ce sont les amis du Galopin.
+- **Une erreur ne rend aucun point de vie** : sinon l'élève faible « ferait perdre » la classe. Il
+  apporte sa part sans être exposé.
+- **Les points de vie dépendent des élèves présents au départ** : une petite classe n'est pas
+  désavantagée.
+- **Chacun à son rythme**, plutôt qu'une même question pour tous en même temps.
+- **Une défaite montre ce qui manquait**, jamais un écran d'échec.
+- **« Arrêter la bataille » est une fin normale** (bilan et questions difficiles) ;
+  « Abandonner » efface tout.
+- **Aucun nom au tableau, ni nom de course** : sans écuries, il n'y a rien à nommer, et moins de
+  données sur des mineurs. **Le prof non plus ne voit pas qui a rejoint**, seulement le nombre de
+  boucliers : le tableau est projeté (2026-12-13).
+- **Le prof ne voit pas les coups de chaque élève** : inutile pendant le jeu, et les réponses sont
+  déjà dans le suivi.
+- **Les erreurs ne s'affichent jamais au tableau**, même sans nom ; seuls les coups justes y
+  apparaissent.
+- **Ni barre de vie ni classement sur l'appareil de l'élève**, même en privé : son bilan dit ses
+  coups et ses erreurs. La liste de ses questions manquées n'est gardée nulle part : il voit chaque
+  correction pendant l'attente.
+- **Le Czar n'attaque jamais les élèves.** Aucune gidouille.
+- **Le serveur corrige les réponses**, pas l'appareil de l'élève, et **la bataille est effacée la
+  nuit**, comme le Grand Prix.
+- **La tuile est au tableau de bord de l'élève seulement**, pas sur la page des jeux : la bataille
+  ne se joue qu'avec le prof.
+- **Une seule partie ouverte par classe**, Grand Prix et Bataille confondus.
+- **Des tables à part du Grand Prix** : le Grand Prix est en prod, il ne doit pas changer pour un
+  autre jeu. Le code qui tire et corrige les questions est partagé entre les deux.
+
+### Ce qu'on pourrait améliorer
+
+- **Un seul adversaire** : un adversaire par province de la série a été écarté « pour commencer ».
+- **Le nom du jeu et son adresse** sont provisoires.
+- **Une bataille oubliée en salle d'attente empêche de lancer un Grand Prix** dans sa classe
+  jusqu'à l'effacement de la nuit. En relançant une bataille, le prof y est ramené et peut
+  l'abandonner.
+- **Un élève retiré de la classe pendant une bataille** la joue jusqu'à la fin (accepté à la revue
+  de sécurité du 2026-12-13).
+
+## En bref
 
 Septième forme de série ([ADR 0056](../adr/0056-bataille-contre-le-czar-septieme-forme-de-serie.md)),
 chantier `boss`, clos le 2026-12-13 (journal : [boss-progress.md](../archive/boss-progress.md)). Le prof lance la bataille en classe ;

@@ -1,0 +1,507 @@
+{
+	"id": "70449b92-5917-4aa1-97db-2ae9774ce8e7",
+	"title": "Problèmes avec la racine carrée",
+	"description": "Trouver le côté d'un carré connaissant son aire : 49 cm² → 7 cm ; 21 cm² → √21 cm ; 20 cm² → ≈ 4,5 cm ; carré de même aire qu'un rectangle 18 cm × 2 cm",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:n==2|{{eval:n^4}}|{{eval:n*n/2}}}}",
+							"message": "{{if:n==2|Tu as élevé l'aire au carré : il faut au contraire prendre sa racine carrée.|Tu as divisé l'aire par $2$ : le côté est le nombre qui, multiplié par lui-même, donne l'aire.}}",
+							"label": "Aire ÷ 2 (aire 4 : aire au carré)"
+						},
+						{
+							"answer": "{{if:n==4|{{eval:n^4}}|{{eval:n*n/4}}}}",
+							"message": "{{if:n==4|Tu as élevé l'aire au carré : il faut au contraire prendre sa racine carrée.|Tu as divisé l'aire par $4$, comme pour un périmètre : le côté est le nombre qui, multiplié par lui-même, donne l'aire.}}",
+							"label": "Aire ÷ 4 (aire 16 : aire au carré)"
+						},
+						{
+							"answer": "{{eval:n*n}}",
+							"message": "Tu as donné l'aire : on demande la longueur du côté.",
+							"label": "L'aire au lieu du côté"
+						}
+					]
+				}
+			],
+			"statement": "Un carré a une aire de ${{eval:n*n}}~\\unit{cm^2}$. Quelle est la longueur de son côté ?\n\nCôté : $?$ cm",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..15"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Côté et aire.** L'aire d'un carré de côté $c$ est $c^2$ : le côté est le nombre positif dont le carré vaut l'aire, $c = \\sqrt{\\text{aire}}$.",
+					"$$c = \\sqrt{{{eval:n*n}}} = \\textcolor{{{color:primary.0}}}{{{n}}}~\\unit{cm} \\quad \\text{car } {{n}}^2 = {{eval:n*n}}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{ {{a}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/2}}",
+							"message": "Tu as divisé l'aire par $2$ : le côté est le nombre qui, multiplié par lui-même, donne l'aire.",
+							"label": "Aire ÷ 2"
+						},
+						{
+							"answer": "{{eval:a/4}}",
+							"message": "Tu as divisé l'aire par $4$, comme pour un périmètre : le côté est le nombre qui, multiplié par lui-même, donne l'aire.",
+							"label": "Aire ÷ 4"
+						},
+						{
+							"answer": "{{eval:round(10*sqrt(a))/10;d}}",
+							"message": "On demande la valeur **exacte**, pas une valeur arrondie.",
+							"label": "Valeur arrondie au lieu de la valeur exacte"
+						}
+					]
+				}
+			],
+			"statement": "Un carré a une aire de ${{a}}~\\unit{cm^2}$. Quelle est la longueur de son côté (valeur exacte) ?\n\nCôté : $?$ cm",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..99"
+				}
+			],
+			"conditions": ["mod(a,4) != 0", "mod(a,9) != 0", "mod(a,25) != 0", "mod(a,49) != 0"],
+			"correction": {
+				"steps": [
+					"**Côté et aire.** L'aire d'un carré de côté $c$ est $c^2$ : le côté est le nombre positif dont le carré vaut l'aire, $c = \\sqrt{\\text{aire}}$.",
+					"${{a}}$ n'est pas un carré parfait : la valeur exacte du côté s'écrit avec une racine.",
+					"$$c = \\textcolor{{{color:primary.0}}}{\\sqrt{ {{a}} }}~\\unit{cm}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					},
+					"expectedAnswer": "{{eval:round(10*sqrt(a))/10;a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/2;d}}",
+							"message": "Tu as divisé l'aire par $2$ : le côté est le nombre qui, multiplié par lui-même, donne l'aire.",
+							"label": "Aire ÷ 2"
+						},
+						{
+							"answer": "{{eval:round(10*a/4)/10;d}}",
+							"message": "Tu as divisé l'aire par $4$, comme pour un périmètre : le côté est le nombre qui, multiplié par lui-même, donne l'aire.",
+							"label": "Aire ÷ 4"
+						},
+						{
+							"answer": "{{if:a==15|{{eval:round(sqrt(a))}}|{{eval:(2*floor(10*sqrt(a))+1-round(10*sqrt(a)))/10;d}}}}",
+							"message": "Arrondis au dixième : regarde le chiffre des centièmes.",
+							"label": "Mauvais arrondi (troncature ou excès ; aire 15 : à l'unité)"
+						}
+					]
+				}
+			],
+			"statement": "Un carré a une aire de ${{a}}~\\unit{cm^2}$. Quelle est la longueur de son côté, arrondie au millimètre ?\n\nCôté : $?$ cm",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..99"
+				}
+			],
+			"conditions": ["floor(sqrt(a))^2 != a"],
+			"correction": {
+				"steps": [
+					"**Côté et aire.** L'aire d'un carré de côté $c$ est $c^2$ : le côté est le nombre positif dont le carré vaut l'aire, $c = \\sqrt{\\text{aire}}$.",
+					"$c = \\sqrt{ {{a}} }~\\unit{cm}$. À la calculatrice, $\\sqrt{ {{a}} } \\approx {{eval:floor(1000*sqrt(a))/1000;d}}$.",
+					"Au millimètre, c'est-à-dire au dixième de centimètre : $$c \\approx \\textcolor{{{color:primary.0}}}{{{solution}}}~\\unit{cm}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(m*k)^2/2}}",
+							"message": "Tu as divisé l'aire par $2$ : le côté est le nombre qui, multiplié par lui-même, donne l'aire.",
+							"label": "Aire ÷ 2"
+						},
+						{
+							"answer": "{{if:m*k==4|{{eval:(m*k)^2}}|{{eval:(m*k)^2/4}}}}",
+							"message": "{{if:m*k==4|Tu as donné l'aire : on demande la longueur du côté.|Tu as divisé l'aire par $4$, comme pour un périmètre : le côté est le nombre qui, multiplié par lui-même, donne l'aire.}}",
+							"label": "Aire ÷ 4 (rectangle 8 × 2 : l'aire)"
+						},
+						{
+							"answer": "{{eval:m*(k*k+1)/2}}",
+							"message": "Le côté du carré n'est pas la moyenne des côtés du rectangle : calcule d'abord l'aire.",
+							"label": "Moyenne des côtés du rectangle"
+						}
+					]
+				}
+			],
+			"statement": "Un rectangle mesure ${{eval:m*k*k}}~\\unit{cm}$ sur ${{m}}~\\unit{cm}$. Un carré a la même aire que ce rectangle.\n\nQuelle est la longueur du côté du carré ?\n\nCôté : $?$ cm",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["m*k*k<=50"],
+			"correction": {
+				"steps": [
+					"**Aire du rectangle.** ${{eval:m*k*k}} \\times {{m}} = {{eval:m*k*m*k}}~\\unit{cm^2}$ : c'est aussi l'aire du carré.",
+					"**Côté et aire.** L'aire d'un carré de côté $c$ est $c^2$ : le côté est le nombre positif dont le carré vaut l'aire, $c = \\sqrt{\\text{aire}}$.",
+					"$$c = \\sqrt{{{eval:m*k*m*k}}} = \\textcolor{{{color:primary.0}}}{{{solution}}}~\\unit{cm}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "7"
+			},
+			"description": "Aire 49 : côté 7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["24,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "7"
+			},
+			"description": "Erreur : aire ÷ 2 (24,5)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["12,25"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "7"
+			},
+			"description": "Erreur : aire ÷ 4, comme un périmètre (12,25)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\sqrt{21}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "21"
+			},
+			"description": "Aire 21 : côté √21",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["10,5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "21"
+			},
+			"description": "Erreur : aire ÷ 2 (10,5)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4,6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "21"
+			},
+			"description": "Erreur : valeur approchée 4,6 (valeur exacte demandée)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4,5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "Aire 20 : ≈ 4,5",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["4,4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "20"
+			},
+			"description": "Erreur : 4,4 (troncature)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "3",
+				"m": "2"
+			},
+			"description": "Rectangle 18 × 2 : côté 6",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"m": "2"
+			},
+			"description": "Erreur : demi-périmètre (20)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "3",
+				"m": "2"
+			},
+			"description": "Erreur : l'aire (36)",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : v0, aire ÷ 2",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["24{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par $2$ : le côté est le nombre qui, multiplié par lui-même, donne l'aire."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, aire 4 : aire au carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé l'aire au carré : il faut au contraire prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, aire ÷ 4",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["12{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par $4$, comme pour un périmètre : le côté est le nombre qui, multiplié par lui-même, donne l'aire."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, aire 16 : aire au carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé l'aire au carré : il faut au contraire prendre sa racine carrée."
+			}
+		},
+		{
+			"description": "Erreur prévue : v0, l'aire",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'aire : on demande la longueur du côté."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, aire ÷ 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "21"
+			},
+			"answers": ["10{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par $2$ : le côté est le nombre qui, multiplié par lui-même, donne l'aire."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, aire ÷ 4",
+			"variationIndex": 1,
+			"variables": {
+				"a": "21"
+			},
+			"answers": ["5{,}25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par $4$, comme pour un périmètre : le côté est le nombre qui, multiplié par lui-même, donne l'aire."
+			}
+		},
+		{
+			"description": "Erreur prévue : v1, valeur arrondie",
+			"variationIndex": 1,
+			"variables": {
+				"a": "21"
+			},
+			"answers": ["4{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On demande la valeur **exacte**, pas une valeur arrondie."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, aire ÷ 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par $2$ : le côté est le nombre qui, multiplié par lui-même, donne l'aire."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, aire ÷ 4",
+			"variationIndex": 2,
+			"variables": {
+				"a": "21"
+			},
+			"answers": ["5{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par $4$, comme pour un périmètre : le côté est le nombre qui, multiplié par lui-même, donne l'aire."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, troncature (√20 ≈ 4,47)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20"
+			},
+			"answers": ["4{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Arrondis au dixième : regarde le chiffre des centièmes."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, arrondi par excès (√17 ≈ 4,12)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "17"
+			},
+			"answers": ["4{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Arrondis au dixième : regarde le chiffre des centièmes."
+			}
+		},
+		{
+			"description": "Erreur prévue : v2, aire 15 : arrondi à l'unité",
+			"variationIndex": 2,
+			"variables": {
+				"a": "15"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Arrondis au dixième : regarde le chiffre des centièmes."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, aire ÷ 2",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2",
+				"k": "3"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par $2$ : le côté est le nombre qui, multiplié par lui-même, donne l'aire."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, aire ÷ 4",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2",
+				"k": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé l'aire par $4$, comme pour un périmètre : le côté est le nombre qui, multiplié par lui-même, donne l'aire."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, 8 × 2 : l'aire",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2",
+				"k": "2"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'aire : on demande la longueur du côté."
+			}
+		},
+		{
+			"description": "Erreur prévue : v3, moyenne des côtés",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2",
+				"k": "3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté du carré n'est pas la moyenne des côtés du rectangle : calcule d'abord l'aire."
+			}
+		}
+	]
+}

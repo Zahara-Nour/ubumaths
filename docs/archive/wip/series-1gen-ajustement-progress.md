@@ -2,16 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, brouillons créés en prod, PR de rangement ouverte._
+_Mis à jour le 2026-12-15, chantier clos._
 
-- **État** : PR #4158 (lot) mergée ; 9 brouillons créés en prod par David (ids dans
-  `scripts/questions/1gen-series-ajustement/`) ; migration de rangement générée (test d'intégration vert) ·
-  **Prochaine action** : PR de rangement mergée → `db:migrate` par David → relecture des brouillons dans
-  `/dev/modeles?noeud=1_GEN&statut=draft` → `publier-lot` par David → fichier des séries (worktree
-  `<sujet>-fichier`, générateur `questions/series-1gen-ajustement-fichier.py` déjà essayé en local) ·
-  **En attente de David** : `update-published-questions --lot series-1gen-ajustement --publier` (depuis le dépôt
-  principal), puis `db:migrate` · **Pièges** : dossier `../ubumaths-wt-series-1gen-ajustement` resté (caches de
-  build), non suivi · **Worktree** : `../ubumaths-wt-series-1gen-ajustement-rangement`.
+- **État** : 9 neufs publiés, erreurs prévues de 9 publiés et énoncé de `ffabe2ce` en prod (V307 corrigé), rangement
+  appliqué (`db:migrate` par David), 23 séries enregistrées et rattachées au modèle (0 chapitre de classe lié),
+  fichier `scripts/series/chapitres/1_GEN-ajustement.json` · **Prochaine action** : aucune · **En attente de David** :
+  rien · **Pièges** : versés dans le skill `series-chapitre` · **Worktree** : aucun.
 
 ---
 
@@ -47,7 +43,7 @@ prévoir » dans les contextes du BO.
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-15)
 
-Données : [`questions/series-1gen-ajustement-composition.py`](questions/series-1gen-ajustement-composition.py)
+Données : [`questions/series-1gen-ajustement-composition.py`](../../wip/questions/series-1gen-ajustement-composition.py)
 (séries, modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/DdefkkjqewNE93Wh1zxSMk (capacité `db`).
 
@@ -84,7 +80,7 @@ Statistique à deux variables.
 ## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-15)
 
 9 modèles neufs, `grades: ['1_GEN']`, `level` 1. Rédaction selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou au lieu d'une question, consignes à
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou au lieu d'une question, consignes à
 l'impératif. Contextes du BO (santé, emploi, climat, démographie), données fictives. Les cases à choix, vrai/faux ou à
 ranger n'ont pas d'erreur prévue : le piège de chaque option est dit dans la correction. Chaque case à saisir a trois
 erreurs prévues, vérifiées sur tous les tirages (aucune n'égale la bonne réponse, deux erreurs d'une case jamais
@@ -149,14 +145,17 @@ Corrigé par `export-question-templates` puis `update-published-questions` (Davi
   composition et page publiées.
 - 2026-12-15 : composition validée par David (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-15 : phases 0 validées par David (« oui ») ; worktree ouvert ; 9 neufs écrits
-  ([générateur](questions/series-1gen-ajustement.py)), erreurs vérifiées sur tous les tirages, specs vertes,
+  ([générateur](../../wip/questions/series-1gen-ajustement.py)), erreurs vérifiées sur tous les tirages, specs vertes,
   simulation prod OK. Écarts à la phase 0 : P1, conclusion réaliste selon le contexte (v1 : les vaccinés sont moins
   souvent malades, mais plus nombreux parmi les malades ; v2 : les diplômés ont plus souvent un emploi ; v3 : les deux
   sens), choix mélangés ; P2, tableau vertical (vu sur iPhone SE).
-- 2026-12-15 : erreurs prévues des 9 publiés (agent, [générateur](questions/series-1gen-ajustement-publies.py)) :
+- 2026-12-15 : erreurs prévues des 9 publiés (agent, [générateur](../../wip/questions/series-1gen-ajustement-publies.py)) :
   113 specs ajoutées, aucune erreur retirée, gardes `{{if}}` (2405ca31 : 3 erreurs distinctes sur ~48 % des tirages,
   2 sur ~47 %, effectifs de 12) ; 3fec6b41 v6 : repli de la troncature = valeur non arrondie (erreur hors phase 0) ;
   `ffabe2ce` v1 à v3 : `${{Y}}$`. Simulation `update-published-questions` : 10 cibles. Fichier des séries : générateur
-  prêt ([fichier](questions/series-1gen-ajustement-fichier.py)), essai local OK (23 séries, page prof vue).
+  prêt ([fichier](../../wip/questions/series-1gen-ajustement-fichier.py)), essai local OK (23 séries, page prof vue).
 - 2026-12-15 : PR #4158 mergée ; 9 brouillons créés en prod par David ; migration de rangement
   `20261215180634` générée, test d'intégration vert.
+- 2026-12-15 : 10 publiés mis à jour par David (V307 corrigé) ; PR #4160 (rangement) mergée, `db:migrate` par David,
+  rangement vérifié en prod ; 9 neufs publiés par David ; fichier des séries simulé (prod), `--publier` par David :
+  23 séries, 23 rattachements, 0 chapitre lié (vérifié en prod). Chantier clos.

@@ -1,0 +1,227 @@
+{
+	"id": "ec7a6b9d-7d6b-4b98-9e44-e1fb02f82e7e",
+	"rangement": {
+		"noeud": "Nombres et calculs > Racines carrées : calculs > techniques de calcul",
+		"point": "3-009"
+	},
+	"title": "Méthode : quel calcul donne la longueur ?",
+	"description": "Choisir le calcul d'une longueur : côté d'un carré (√A), rayon d'un disque (√(A ÷ π)), hauteur d'une échelle (√(L² − d²))",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un carré a une aire de ${{a}}~\\unit{cm^2}$. Pour trouver la longueur de son côté, on calcule :\n\n```choix\n- $\\sqrt{ {{a}} }$\n- ${{a}}\\div4$\n- ${{a}}\\div2$\n- ${{a}}^2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..99"
+				}
+			],
+			"conditions": ["floor(sqrt(a))^2 != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un carré de côté $c$ est $c^2$ : $c^2={{a}}$, et $c$ est positif, donc $\\textcolor{{{color:primary.0}}}{c=\\sqrt{ {{a}} } }$.",
+					"Diviser par $4$ donne le côté à partir du **périmètre**, pas de l'aire."
+				]
+			},
+			"hint": "Écris la formule qui relie la grandeur connue à la longueur cherchée, puis « remonte-la »."
+		},
+		{
+			"statement": "Un disque a une aire de ${{a}}~\\unit{cm^2}$. Pour trouver son rayon, on calcule :\n\n```choix\n- $\\sqrt{ {{a}}\\div\\pi}$\n- $\\sqrt{ {{a}} }\\div\\pi$\n- ${{a}}\\div\\pi$\n- ${{a}}\\div(2\\pi)$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..300"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire d'un disque de rayon $r$ est $\\pi r^2$ : $r^2=\\dfrac{ {{a}} }{\\pi}$, donc $\\textcolor{{{color:primary.0}}}{r=\\sqrt{ {{a}}\\div\\pi} }$.",
+					"On divise d'abord par $\\pi$ pour isoler $r^2$, puis on prend la racine carrée ; $2\\pi r$ est le périmètre, pas l'aire."
+				]
+			},
+			"hint": "Écris la formule qui relie la grandeur connue à la longueur cherchée, puis « remonte-la »."
+		},
+		{
+			"statement": "Une échelle de ${{l}}$ m est posée contre un mur vertical ; son pied est à ${{d}}$ m du mur. Pour trouver la hauteur atteinte, on calcule :\n\n```choix\n- $\\sqrt{ {{l}}^2-{{d}}^2}$\n- ${{l}}-{{d}}$\n- $\\sqrt{ {{l}}^2+{{d}}^2}$\n- ${{l}}^2-{{d}}^2$\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "4..8"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le mur, le sol et l'échelle forment un triangle rectangle d'hypoténuse l'échelle : $h^2+{{d}}^2={{l}}^2$ (Pythagore).",
+					"$h^2={{l}}^2-{{d}}^2$, et $h$ est positif : $\\textcolor{{{color:primary.0}}}{h=\\sqrt{ {{l}}^2-{{d}}^2} }$ ; sans la racine, on a $h^2$."
+				]
+			},
+			"hint": "Écris la formule qui relie la grandeur connue à la longueur cherchée, puis « remonte-la »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "√A",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : A ÷ 4",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : A ÷ 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : A²",
+			"variationIndex": 0,
+			"variables": {
+				"a": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "√(A ÷ π)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "100"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : √A ÷ π",
+			"variationIndex": 1,
+			"variables": {
+				"a": "100"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : A ÷ π",
+			"variationIndex": 1,
+			"variables": {
+				"a": "100"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : A ÷ 2π",
+			"variationIndex": 1,
+			"variables": {
+				"a": "100"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "√(L² − d²)",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"d": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : L − d",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"d": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : √(L² + d²)",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"d": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : L² − d²",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"d": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

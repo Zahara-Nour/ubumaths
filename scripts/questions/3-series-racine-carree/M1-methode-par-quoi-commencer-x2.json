@@ -1,0 +1,235 @@
+{
+	"id": "f398f591-9919-473e-bf25-01055a6b6138",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "3-008"
+	},
+	"title": "Méthode : par quoi commencer pour résoudre une équation avec x² ?",
+	"description": "Se ramener à x² = a : diviser par k, ajouter b, isoler x² puis conclure (pièges : racine tout de suite, diviser par 2)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour résoudre l'équation ${{k}}x^2={{eval:k*n*n}}$, on commence par :\n\n```choix\n- diviser les deux membres par ${{k}}$\n- prendre la racine carrée de ${{eval:k*n*n}}$\n- diviser les deux membres par $2$\n- soustraire ${{k}}$ aux deux membres\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}x^2$ est le produit de ${{k}}$ par $x^2$ : on $\\textcolor{{{color:primary.0}}}{\\text{divise par } {{k}} }$ pour isoler $x^2$, d'où $x^2={{eval:n*n}}$.",
+					"Diviser par $2$ « défait » un carré par erreur : le carré n'est pas un double. Prendre la racine tout de suite oublie le facteur ${{k}}$."
+				]
+			},
+			"hint": "Avant de prendre une racine carrée, il faut que $x^2$ soit seul d'un côté."
+		},
+		{
+			"statement": "Pour résoudre l'équation $x^2-{{b}}={{c}}$, on commence par :\n\n```choix\n- ajouter ${{b}}$ aux deux membres\n- prendre la racine carrée de ${{c}}$\n- soustraire ${{b}}$ aux deux membres\n- diviser les deux membres par $2$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..20"
+				},
+				{
+					"name": "c",
+					"expression": "2..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On $\\textcolor{{{color:primary.0}}}{\\text{ajoute } {{b}} }$ pour isoler $x^2$ : $x^2={{eval:b+c}}$.",
+					"Soustraire ${{b}}$ donnerait $x^2-{{eval:2*b}}$ : $x^2$ ne serait toujours pas seul."
+				]
+			},
+			"hint": "Avant de prendre une racine carrée, il faut que $x^2$ soit seul d'un côté."
+		},
+		{
+			"statement": "Pour résoudre l'équation $x^2+{{c}}=0$, on :\n\n```choix\n- isole $x^2$ : $x^2=-{{c}}$, donc l'équation n'a aucune solution\n- prend la racine carrée : $x=\\sqrt{ {{c}} }$ ou $x=-\\sqrt{ {{c}} }$\n- isole $x^2$ : $x^2=-{{c}}$, donc $x=\\sqrt{-{{c}} }$ ou $x=-\\sqrt{-{{c}} }$\n- divise par $2$ : $x=-\\dfrac{ {{c}} }{2}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $x^2$ : $x^2=-{{c}}$.",
+					"Un carré n'est jamais négatif : $\\textcolor{{{color:primary.0}}}{\\text{aucune solution}}$, et $\\sqrt{-{{c}} }$ n'existe pas."
+				]
+			},
+			"hint": "Avant de prendre une racine carrée, il faut que $x^2$ soit seul d'un côté."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "diviser par k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : racine",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 2",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ajouter b",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"c": "11"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : racine de c",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"c": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : soustraire b",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"c": "11"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diviser par 2",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"c": "11"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "aucune solution",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ±√c",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ±√(−c)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −c/2",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

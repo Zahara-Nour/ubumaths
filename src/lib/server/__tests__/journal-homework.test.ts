@@ -17,14 +17,16 @@ const avecEmploiDuTemps: ClassSessionCalendar = {
 	weekdays: [4],
 	holidays: [{ startDate: '2026-10-17', endDate: '2026-11-01' }],
 	until: '2027-07-15',
-	hasSchedule: true
+	hasSchedule: true,
+	betweenSchoolYears: false
 };
 
 const sansEmploiDuTemps: ClassSessionCalendar = {
 	weekdays: [],
 	holidays: [],
 	until: '2027-07-15',
-	hasSchedule: false
+	hasSchedule: false,
+	betweenSchoolYears: false
 };
 
 function resolve_(items: HomeworkItemInput[], calendar = avecEmploiDuTemps) {

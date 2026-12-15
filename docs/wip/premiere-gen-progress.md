@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, répartition appliquée en prod ; prêt pour les séries._
+_Mis à jour le 2026-12-15, ch. 2 fait ; prêt pour le ch. 3._
 
 - **État** : 6 modèles `1_GEN` en prod, 64 points reliés (15/9/11/12/6/11, 0 sans modèle ; `db:migrate` du
-  2026-12-15) · **Prochaine action** : `/series-chapitre 1_GEN` (ch. 2, ajustement affine ; ch. 1 fait le 2026-12-15) · **En attente de
+  2026-12-15) · **Prochaine action** : `/series-chapitre 1_GEN` (ch. 3 ; ch. 1 et 2 faits le 2026-12-15) · **En attente de
   David** : rien · **Pièges en cours** : aucun chapitre de classe lié aux modèles (les séries y arriveront au lien) ·
   **Worktree / branche** : aucun (journal sur `main`).
 
@@ -94,7 +94,7 @@ séries n'arriveront dans la classe `1_GEN` qu'au lien.
 | #   | Chapitre                 | Séries                                        | Chantier                     |
 | --- | ------------------------ | --------------------------------------------- | ---------------------------- |
 | 1   | Variation linéaire       | ✅ 24 séries, `1_GEN-variation-lineaire.json` | `series-1gen-lineaire`       |
-| 2   | Ajustement affine        | à faire                                       | `series-1gen-ajustement`     |
+| 2   | Ajustement affine        | ✅ 23 séries, `1_GEN-ajustement.json`         | `series-1gen-ajustement`     |
 | 3   | Second degré             | à faire                                       | `series-1gen-second-degre`   |
 | 4   | Suites géométriques      | à faire                                       | `series-1gen-geometriques`   |
 | 5   | Indépendance             | à faire                                       | `series-1gen-independance`   |
@@ -130,6 +130,7 @@ Laissés dans leur rubrique malgré un lien : 003, 007, 045 (ajustement affine, 
 
 ## Préparations à revoir
 
-| Chapitre              | Prérequis retenus                                                                                                                                                                | Manquants | À revoir quand… |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------- |
-| 1. Variation linéaire | Fonctions affines et inéquations : image et coefficients d'une fonction affine (3e : 15ddcc75, 9414e0a3), inéquation ax + b > 0 et mise en inéquation (2de : 75439740, ab668c94) | aucun     | —               |
+| Chapitre              | Prérequis retenus                                                                                                                                                                                           | Manquants | À revoir quand… |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------- |
+| 1. Variation linéaire | Fonctions affines et inéquations : image et coefficients d'une fonction affine (3e : 15ddcc75, 9414e0a3), inéquation ax + b > 0 et mise en inéquation (2de : 75439740, ab668c94)                            | aucun     | —               |
+| 2. Ajustement affine  | Proportions et moyennes : proportion d'une partie dans un tout (2de : 45a3c8bd carte, 526af634, 5b3bef9f, c2497d96), moyenne d'un tableau d'effectifs, somme = effectif × moyenne (4e : d751d7b3, 8a679d73) | aucun     | —               |
