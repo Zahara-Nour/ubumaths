@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Géométrie repérée > intersection de deux droites",
+		"point": "2-318"
+	},
+	"title": "Cours : positions relatives de deux droites, vrai ou faux",
+	"description": "Vrai ou faux : même pente donc parallèles, pentes opposées sécantes, même ordonnée à l'origine ≠ confondues, cartésiennes parallèles par le déterminant, intersection par mx + p = m'x + p'",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les droites d'équations $y=3x+1$ et $y=3x-4$ sont parallèles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Même pente, $\\textcolor{{{color:primary.0}}}{3}$, et ordonnées à l'origine différentes : parallèles (non confondues)."
+				]
+			},
+			"hint": "Pour deux équations réduites, compare d'abord les pentes."
+		},
+		{
+			"statement": "Les droites d'équations $y=2x+5$ et $y=-2x+5$ sont parallèles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les pentes $2$ et $-2$ sont $\\textcolor{{{color:primary.0}}}{\\text{différentes}}$ : les droites sont sécantes, ici au point $(0\\,;5)$."
+				]
+			},
+			"hint": "Pour deux équations réduites, compare d'abord les pentes."
+		},
+		{
+			"statement": "Deux droites qui ont la même ordonnée à l'origine sont confondues.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Elles passent par le même point $(0\\,;p)$ ; si leurs pentes sont différentes, elles sont $\\textcolor{{{color:primary.0}}}{\\text{sécantes}}$ en ce point."
+				]
+			},
+			"hint": "Pour deux équations réduites, compare d'abord les pentes."
+		},
+		{
+			"statement": "Les droites d'équations $2x-y+1=0$ et $4x-2y+7=0$ sont parallèles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Vecteurs directeurs $\\begin{pmatrix}1\\\\2\\end{pmatrix}$ et $\\begin{pmatrix}2\\\\4\\end{pmatrix}$ : $1\\times 4-2\\times 2=0$, ils sont $\\textcolor{{{color:primary.0}}}{\\text{colinéaires}}$.",
+					"Les droites sont parallèles, et pas confondues ($2\\times(2x-y+1)=4x-2y+2$, pas $+7$)."
+				]
+			},
+			"hint": "Pour deux équations réduites, compare d'abord les pentes."
+		},
+		{
+			"statement": "Pour trouver le point d'intersection des droites $y=x+1$ et $y=2x$, on résout $x+1=2x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Au point d'intersection, les deux ordonnées sont égales : $\\textcolor{{{color:primary.0}}}{x+1=2x}$, d'où $x=1$, puis $y=2$."
+				]
+			},
+			"hint": "Pour deux équations réduites, compare d'abord les pentes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
