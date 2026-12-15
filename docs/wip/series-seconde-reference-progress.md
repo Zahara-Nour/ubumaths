@@ -4,11 +4,14 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : lot écrit et contrôlé, commité sur la branche (pas de PR) : 17 neufs, 31 publiés complétés · **Prochaine
-  action** : essai en base locale des 17 neufs (copie, brouillons) et aperçu admin sur petit téléphone (`pnpm voir
---petit`) de C10, A2, A3, P1 et d'une Méthode ; puis PR du lot (sans revue de code : contenu) · **En attente de
+- **État** : lot (17 neufs, 31 publiés complétés) essayé en base locale : 17 brouillons créés, relance sans écriture,
+  aperçu sans erreur de console ; PR du lot ouverte (sans revue de code : contenu), CI surveillée par `pr:merger` ·
+  **Prochaine action** : après le merge, worktree de rangement sur `origin/main`, puis commande à David :
+  `create-questions --dir <chemin absolu>/scripts/questions/2-series-reference --publier` (brouillons en prod) ;
+  `update-published-questions.ts` lot `series-2de-reference` (31 publiés) ; migration de rangement · **En attente de
   David** : rien · **Pièges en cours** : modèle de chapitre en `draft` ; A3 v2 (k = 0) a deux erreurs faibles (ℝ,
-  [0 ; +∞[) à montrer à David à la relecture ; P1 v1 dit « au plus » (inégalité large) · **Worktree / branche** :
+  [0 ; +∞[) à montrer à David à la relecture ; P1 v1 dit « au plus » (inégalité large) ; V294 (message « borne »
+  générique sous l'erreur prévue d'un ensemble) au registre · **Worktree / branche** :
   `../ubumaths-wt-series-seconde-reference` (`feat/series-seconde-reference`).
 
 ---
@@ -199,3 +202,10 @@ la PR du lot range les 17 neufs (question d'accès : aucune, seul le rangement d
   `37f39db3` v2, hors des séries (écartée par `variations`). Écarts aux pistes : `b0a94f05` 1/(a − b) remplacé par 0
   (la case est un numérateur) ; `4014a007` troisième erreur = symétrie par rapport à y = −x ; quelques erreurs ajoutées
   (« k pris positif », crochets, signe).
+- 2026-12-15 : essai en base locale sur une copie (scratchpad) : 17 brouillons créés, relance « 0 créés, 17 déjà en
+  base ». Aperçu admin `pnpm voir --petit` de C10, A2, A3, P1, M1 : 0 erreur de console. Joués dans Chrome : A2
+  (1/x = −4/7 : {−4/7} refusé avec son message, {−7/4} juste), A3 (|x| = 2/3 : {2/3} refusé avec son message,
+  {−2/3 ; 2/3} juste), P1 v1 (60 km en 45 min au plus : ]0 ; 80] refusé, message de la fonction inverse ; [80 ; +∞[
+  juste), M1 (x² < 16 : A refusé, B donnée juste). Sous l'erreur prévue, un second message générique (« La valeur de
+  la borne est incorrecte. », « Il manque une partie de la réunion ») : V294 au registre. C10 sous WebKit : verso en
+  miroir, déjà E108 ; recto correct sous Chrome.
