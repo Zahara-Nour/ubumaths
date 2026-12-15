@@ -6,8 +6,10 @@
 	"grade": "3",
 	"niveauxAcceptes": [],
 	"niveauxPreparation": ["5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "9b79d451-7955-415c-a5fa-d382c625188d",
 			"title": "3e · Expression d'une fonction affine · Cours",
 			"series_type": "course",
 			"notion": "expression et droite",
@@ -37,6 +39,7 @@
 			]
 		},
 		{
+			"id": "bf7f63cc-9941-4ce6-a5c4-d07c8e88e126",
 			"title": "3e · Expression d'une fonction affine · Méthodes",
 			"series_type": "methods",
 			"notion": "expression et droite",
@@ -61,6 +64,7 @@
 			]
 		},
 		{
+			"id": "f1b57bb8-221b-4a75-8e28-171bef2cd911",
 			"title": "3e · Expression d'une fonction affine · Applications",
 			"series_type": "applications",
 			"notion": "expression et droite",
@@ -96,6 +100,7 @@
 			]
 		},
 		{
+			"id": "4a8d0a7b-d816-49c1-9a05-e76a7a535f62",
 			"title": "3e · Expression d'une fonction affine · Problèmes",
 			"series_type": "problems",
 			"notion": "expression et droite",
@@ -119,6 +124,7 @@
 			]
 		},
 		{
+			"id": "aa32ff87-2521-484d-9915-7762e034257c",
 			"title": "3e · Droite d'une fonction affine · Cours",
 			"series_type": "course",
 			"notion": "expression et droite",
@@ -136,6 +142,7 @@
 			]
 		},
 		{
+			"id": "e460fcd6-cd94-4fd4-b2f9-37b9e23b7b3f",
 			"title": "3e · Droite d'une fonction affine · Méthodes",
 			"series_type": "methods",
 			"notion": "expression et droite",
@@ -153,6 +160,7 @@
 			]
 		},
 		{
+			"id": "5c873085-3f1a-45ad-a446-5eccdee6e9f5",
 			"title": "3e · Droite d'une fonction affine · Applications",
 			"series_type": "applications",
 			"notion": "expression et droite",
@@ -177,6 +185,7 @@
 			]
 		},
 		{
+			"id": "95589e90-b498-4aff-9245-a623087a27ad",
 			"title": "3e · Coefficients lus sur la droite · Cours",
 			"series_type": "course",
 			"notion": "coefficient directeur et ordonnée à l'origine",
@@ -200,6 +209,7 @@
 			]
 		},
 		{
+			"id": "6e8347eb-91b5-42a4-9f2b-93f78e18f1f3",
 			"title": "3e · Coefficients lus sur la droite · Méthodes",
 			"series_type": "methods",
 			"notion": "coefficient directeur et ordonnée à l'origine",
@@ -217,6 +227,7 @@
 			]
 		},
 		{
+			"id": "f9eab6c0-77f4-4b06-9877-ba2afbc6aeba",
 			"title": "3e · Coefficients lus sur la droite · Applications",
 			"series_type": "applications",
 			"notion": "coefficient directeur et ordonnée à l'origine",
@@ -259,6 +270,7 @@
 			]
 		},
 		{
+			"id": "44601a7c-411d-4fa9-a92b-f311a9d8d98d",
 			"title": "3e · Coefficients lus sur la droite · Problèmes",
 			"series_type": "problems",
 			"notion": "coefficient directeur et ordonnée à l'origine",
@@ -276,6 +288,7 @@
 			]
 		},
 		{
+			"id": "ba414d47-d086-43e9-b9af-e08c3606474f",
 			"title": "3e · Fonctions affines · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions affines",
@@ -378,6 +391,7 @@
 			]
 		},
 		{
+			"id": "a011305e-9401-4d46-b8cd-7eb46a86ab0c",
 			"title": "3e · Préparation · Repère et coordonnées",
 			"section": "Préparation",
 			"items": [
