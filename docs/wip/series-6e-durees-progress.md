@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR #4151 mergée._
+_Mis à jour le 2026-12-15, rangement appliqué en prod._
 
-- **État** : 21 brouillons créés en prod (David) ; erreurs prévues des 22 publiés écrites (David, 22 modifiés, relus
-  conformes) ; PR #4151 (lot + migration de rangement `20261215163225`) mergée · **Prochaine action** : après le
-  `db:migrate`, vérifier le rangement en prod, puis relecture des 21 brouillons dans `/dev/modeles` · **En attente de
-  David** : `pnpm db:migrate` depuis le dépôt principal (seule migration en attente) · **Pièges en cours** : aucun ·
-  **Worktree / branche** : aucun (retiré au merge) ; le fichier des séries se fera dans `series-6e-durees-fichier`.
+- **État** : 21 brouillons en prod, rangés (`db:migrate` par David ; vérifié : 13 sous « calcul de durées », 8 sous
+  « conversions », un point chacun) ; erreurs prévues des 22 publiés écrites · **Prochaine action** : à la réponse de
+  la relecture, corriger si besoin, puis publication (David) et fichier des séries (worktree
+  `series-6e-durees-fichier`) · **En attente de David** : relecture des 21 brouillons,
+  `/dev/modeles?noeud=6&statut=draft` (le 22e brouillon, « Trouver la largeur d'un rectangle. » du 2026-09-27,
+  n'est pas de ce chantier) · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -272,3 +273,4 @@ cd /Users/david/Coding/js/ubumaths-wt-series-6e-durees && pnpm tsx scripts/updat
 - 2026-12-15 : brouillons créés en prod (21 ids sur la branche) ; migration de rangement générée (8 sous
   « conversions », 13 sous « calcul de durées »), test d'intégration vert ; erreurs prévues écrites en prod par David
   (22 modifiés) ; PR #4151 mergée ; `db:migrate` à lancer par David.
+- 2026-12-15 : `db:migrate` (David) : rangement vérifié en prod ; relecture des 21 brouillons demandée.
