@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-14, après le ch. 9 (series-6e-symetrie)._
+_Mis à jour le 2026-12-15, après le ch. 11 (series-6e-algebre)._
 
-- **État** : ch. 1 à 9 faits (séries en prod) ; 15 modèles `6` en prod, 111 points reliés (vérifié en prod : 0 sans modèle) · **Prochaine
-  action** : `/series-chapitre 6` (ch. 10, périmètres et aires) · **En attente de David** : rien · **Pièges en
+- **État** : ch. 1 à 11 faits (séries en prod) ; 15 modèles `6` en prod, 111 points reliés (vérifié en prod : 0 sans modèle) · **Prochaine
+  action** : `/series-chapitre 6` (ch. 12, triangles) · **En attente de David** : rien · **Pièges en
   cours** : modèles en `draft`, sans chapitre de classe lié : leurs séries ne seront publiées nulle part tant
   qu'une classe n'est pas liée · **Worktree / branche** : aucun (journal sur `main`).
 
@@ -157,23 +157,23 @@ Contrôle : 11 + 11 + 5 + 4 + 12 + 6 + 6 + 11 + 5 + 12 + 3 + 7 + 5 + 7 + 6 = 111
 
 `/series-chapitre 6` prend le premier chapitre « à faire », dans l'ordre. Une session propre par chapitre.
 
-| #   | Chapitre                      | Séries                                         | Chantier                     |
-| --- | ----------------------------- | ---------------------------------------------- | ---------------------------- |
-| 1   | Nombres décimaux              | ✅ 18 (`6-nombres-decimaux.json`)              | `series-6e-decimaux`         |
-| 2   | Opérations sur les décimaux   | ✅ 20 (`6-operations-sur-les-decimaux.json`)   | `series-6e-operations`       |
-| 3   | Cercle                        | ✅ 16 (`6-cercle.json`)                        | `series-6e-cercle`           |
-| 4   | Division                      | ✅ 13 (`6-division.json`)                      | `series-6e-division`         |
-| 5   | Fractions                     | ✅ 21 (`6-fractions.json`)                     | `series-6e-fractions`        |
-| 6   | Angles                        | ✅ 16 (`6-angles.json`)                        | `series-6e-angles`           |
-| 7   | Proportionnalité              | ✅ 19 (`6-proportionnalite.json`)              | `series-6e-proportionnalite` |
-| 8   | Fractions et pourcentages     | ✅ 25 (`6-fractions-et-pourcentages.json`)     | `series-6e-pourcentages`     |
-| 9   | Médiatrice et symétrie axiale | ✅ 18 (`6-mediatrice-et-symetrie-axiale.json`) | `series-6e-symetrie`         |
-| 10  | Périmètres et aires           | ✅ 21 (`6-perimetres-et-aires.json`)           | `series-6e-perimetres-aires` |
-| 11  | Schémas en barre et motifs    | à faire                                        | `series-6e-algebre`          |
-| 12  | Triangles                     | à faire                                        | `series-6e-triangles`        |
-| 13  | Horaires et durées            | à faire                                        | `series-6e-durees`           |
-| 14  | Données et probabilités       | à faire                                        | `series-6e-probabilites`     |
-| 15  | Cubes et volumes              | à faire                                        | `series-6e-volumes`          |
+| #   | Chapitre                      | Séries                                          | Chantier                     |
+| --- | ----------------------------- | ----------------------------------------------- | ---------------------------- |
+| 1   | Nombres décimaux              | ✅ 18 (`6-nombres-decimaux.json`)               | `series-6e-decimaux`         |
+| 2   | Opérations sur les décimaux   | ✅ 20 (`6-operations-sur-les-decimaux.json`)    | `series-6e-operations`       |
+| 3   | Cercle                        | ✅ 16 (`6-cercle.json`)                         | `series-6e-cercle`           |
+| 4   | Division                      | ✅ 13 (`6-division.json`)                       | `series-6e-division`         |
+| 5   | Fractions                     | ✅ 21 (`6-fractions.json`)                      | `series-6e-fractions`        |
+| 6   | Angles                        | ✅ 16 (`6-angles.json`)                         | `series-6e-angles`           |
+| 7   | Proportionnalité              | ✅ 19 (`6-proportionnalite.json`)               | `series-6e-proportionnalite` |
+| 8   | Fractions et pourcentages     | ✅ 25 (`6-fractions-et-pourcentages.json`)      | `series-6e-pourcentages`     |
+| 9   | Médiatrice et symétrie axiale | ✅ 18 (`6-mediatrice-et-symetrie-axiale.json`)  | `series-6e-symetrie`         |
+| 10  | Périmètres et aires           | ✅ 21 (`6-perimetres-et-aires.json`)            | `series-6e-perimetres-aires` |
+| 11  | Schémas en barre et motifs    | ✅ 19 (`6-nombre-cache-schemas-et-motifs.json`) | `series-6e-algebre`          |
+| 12  | Triangles                     | à faire                                         | `series-6e-triangles`        |
+| 13  | Horaires et durées            | à faire                                         | `series-6e-durees`           |
+| 14  | Données et probabilités       | à faire                                         | `series-6e-probabilites`     |
+| 15  | Cubes et volumes              | à faire                                         | `series-6e-volumes`          |
 
 ## Préparations à revoir
 
@@ -191,3 +191,4 @@ Une ligne par chapitre fait : prérequis retenus (CM1, CM2), niveaux antérieurs
 | 8. Fractions et pourcentages     | « Calculer avec des fractions au CM1 et au CM2 » (2026-12-14) : fraction d'une quantité (ef1ed0ce v0), fraction d'une quantité (cf85bd1b v0), fraction × entier (c257a672), additionner et soustraire de même dénominateur (13ccf7b1 v0, a14767bc), dénominateurs multiples (1170d061 v0)                                                             | rien de manquant relevé ; les 6 modèles ont reçu leurs erreurs prévues dans le chantier                                                                    |
 | 9. Médiatrice et symétrie axiale | « La symétrie axiale au CM1 et au CM2 » (2026-12-14) : droites perpendiculaires ? (54c0f87f v0), tracer la perpendiculaire par un point (66b4d4ed v0), axe de symétrie d'une figure usuelle (f521ccf8 v2), axes d'une lettre (f521ccf8 v3), compléter une figure symétrique (74e6d19d v0), symétrique d'un point, axe sur une diagonale (0cb5aa4f v0) | rien de manquant relevé ; modèles de CE2 (axes, compléter) écartés au profit de ceux de CM                                                                 |
 | 10. Périmètres et aires          | « Périmètres et aires au CM1 et au CM2 » (2026-12-15) : qu'est-ce que le périmètre ? (a43667e9 v0), périmètre d'un polygone (3a6017c8 v1, v3), conversions de longueurs (da2e705f ×2, v0, v3, v4), aire en carreaux (31d64c00 v0, v1), choisir l'unité d'aire (087df1a4)                                                                              | conversions de longueurs : automatisme de 6e sans point ni modèle de 6e, d'où da2e705f (CM1) ; 3a6017c8, da2e705f, 31d64c00 ont reçu leurs erreurs prévues |
+| 11. Schémas en barre et motifs   | « Nombres inconnus et motifs au CM1 et au CM2 » (2026-12-15) : schéma en barres, nombre choisi et « k fois plus » (c4011427 v0, v2), balance avec une masse (b28c7f78 v1), égalités à symboles (d962df2c v1, CM2), suite où l'on ajoute toujours le même nombre (b47f2699 v0), motif d'allumettes, étapes suivantes (37dd213b v2)                     | rien de manquant relevé ; les 5 modèles ont reçu leurs erreurs prévues dans le chantier (sur les variations retenues)                                      |
