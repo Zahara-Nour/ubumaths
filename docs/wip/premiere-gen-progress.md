@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, relevé fait, découpage proposé._
+_Mis à jour le 2026-12-15, découpage validé, SQL de création donné à David._
 
-- **État** : aucun modèle de chapitre `1_GEN` en prod ; découpage de l'année proposé (6 chapitres) · **Prochaine
-  action** : validation du découpage (ordre, puis titres), puis SQL de création · **En attente de David** :
-  ordre, coupe de la variation exponentielle, titres · **Pièges en cours** : aucun · **Worktree / branche** :
-  aucun (journal sur `main`).
+- **État** : découpage validé (6 chapitres, titres compris) ; aucun modèle `1_GEN` encore en prod · **Prochaine
+  action** : relire la création en prod, noter les ids, puis proposer la répartition des points (exceptions)
+  · **En attente de David** : passer le SQL de création (une transaction) dans l'éditeur Supabase · **Pièges en
+  cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -36,16 +36,24 @@ BO (`src/lib/server/programmes/transcriptions/1_GEN.md`) : trois parties thémat
 phénomènes aléatoires, phénomènes d'évolution) et une transversale (automatismes, « pas de chapitre
 spécifique »). Pas de durée indiquée. Module de 1 h 30 par semaine.
 
-## Découpage proposé (2026-12-15, à valider)
+## Découpage validé (2026-12-15)
 
-| #   | Période      | Titre (propositions)                                                                                                                                                                                 | Contenu du BO                                             | Sem. | État |
-| --- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ---- | ---- |
-| 1   | sept. – oct. | a. Ajouter la même quantité : la variation linéaire · b. Modéliser une croissance constante : suites arithmétiques et fonctions affines · c. Prévoir une évolution régulière : la variation linéaire | Variation linéaire (13) + automatismes droites (063, 064) | 6    | neuf |
-| 2   | nov.         | a. Relier deux caractères : l'ajustement affine · b. Prévoir à partir de données : l'ajustement affine · c. Lire des données croisées : l'information chiffrée                                       | Analyse de l'information chiffrée (9)                     | 4    | neuf |
-| 3   | déc. – janv. | a. Modéliser une trajectoire : les fonctions du second degré · b. Décrire une parabole : la modélisation quadratique · c. Trouver un sommet : les polynômes de degré 2                               | Modélisation quadratique (10) + automatisme signe (062)   | 6    | neuf |
-| 4   | févr. – mars | a. Évoluer au même taux : les suites géométriques · b. Modéliser une croissance en pourcentage : les suites géométriques                                                                             | Variation exponentielle, partie discrète                  | 5    | neuf |
-| 5   | mars         | a. Répéter une expérience : l'indépendance · b. Combiner des hasards indépendants : les épreuves répétées · c. Calculer la chance de plusieurs succès : l'indépendance                               | Phénomènes aléatoires (6)                                 | 4    | neuf |
-| 6   | avr. – mai   | a. Prolonger une croissance par pourcentage : les fonctions exponentielles · b. Mesurer une évolution moyenne : les fonctions exponentielles                                                         | Variation exponentielle, partie continue                  | 6    | neuf |
+Ordre, coupe de la variation exponentielle et titres validés par David le 2026-12-15.
+
+| #   | Période      | Chapitre                                                       | Contenu du BO                                             | Sem. | État |
+| --- | ------------ | -------------------------------------------------------------- | --------------------------------------------------------- | ---- | ---- |
+| 1   | sept. – oct. | Ajouter la même quantité : la variation linéaire               | Variation linéaire (13) + automatismes droites (063, 064) | 6    | neuf |
+| 2   | nov.         | Prévoir à partir de données : l'ajustement affine              | Analyse de l'information chiffrée (9)                     | 4    | neuf |
+| 3   | déc. – janv. | Trouver un sommet : les fonctions du second degré              | Modélisation quadratique (10) + automatisme signe (062)   | 6    | neuf |
+| 4   | févr. – mars | Évoluer au même taux : les suites géométriques                 | Variation exponentielle, partie discrète                  | 5    | neuf |
+| 5   | mars         | Répéter une expérience : l'indépendance                        | Phénomènes aléatoires (6)                                 | 4    | neuf |
+| 6   | avr. – mai   | Évoluer en continu au même taux : les fonctions exponentielles | Variation exponentielle, partie continue                  | 6    | neuf |
+
+Raisons des titres : 1, 4 et 6 forment un fil (ajouter la même quantité → évoluer au même taux → en continu au
+même taux), qui suit le BO (exponentielle = prolongement des suites géométriques). Ch. 2 : l'ajustement sert à
+prévoir (interpoler, extrapoler). Ch. 3 : le sommet est la question du chapitre (discriminant hors programme) ;
+« trajectoire » trop physicien ; « Sortir du modèle linéaire : le second degré » écarté, c'est déjà le titre du
+modèle de 1re spé. Ch. 5 : le geste (répéter une épreuve de Bernoulli) et la notion (indépendance).
 
 Total : 31 semaines (+ 2 de marge ; juin : révisions et épreuves).
 
