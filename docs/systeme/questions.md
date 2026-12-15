@@ -2388,6 +2388,19 @@ carrés, `\enclose{roundedbox}` se décale : décision de David du 2026-12-09, c
 `/dev/cadres`. Dans le bloc aligné (réponse fausse puis solution), un interligne de 6 px
 (`\\[6px]`) garde le cadre loin de la ligne du dessus.
 
+### 6 bis. Résultat attendu (les réponses seules)
+
+`buildExpectedResult` (`expected-result.ts`, chantier `corrections-modeles`, étape 3b, R4) : ce que
+montre le dos d'une carte quand l'élève n'a rien répondu (vocabulaire de `CONTEXT.md`). Une case →
+sa **valeur seule** (`value`, en grand) ; plusieurs cases → les **lignes à case complétées** ; QCM
+seul → le ou les **bons choix** avec la lettre de leur position affichée (`choices`, « B 12 ») ;
+QCM mêlé à d'autres cases → les lignes complétées, le bloc du QCM réduit à ses bons choix
+(`ExpectedChoiceCase.onlyCorrect`, rendu par `ChoiceList` `onlyCorrect`, lettres d'origine) ; figure,
+construction, point à placer, tableau de signes → l'**objet rempli juste** ; figure de travail →
+absente. Construit depuis la correction simple sans réponse, puis réduit ; pur et sans exception.
+Rendu par `ExpectedResultView.svelte` (la valeur seule dans un `div` : `main p` impose sa taille,
+`app.css`). Banc : `/dev/resultat-attendu`. Pas encore branché sur les cartes (étape 3c).
+
 Type d'erreur (chantier `type-erreur`, PR 3) : une case fausse sans remarque du validateur reçoit en
 remarque la phrase de son type d'erreur deviné (`blankErrorGuess` et `errorGuessSentence` de
 `error-kinds.ts`), par exemple « Ta réponse est l'opposé du résultat : vérifie le signe. » ou « Ta

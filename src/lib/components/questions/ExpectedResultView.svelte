@@ -49,7 +49,10 @@
 		{#if item.kind === 'value'}
 			<div class="space-y-1 text-center" data-kind="value">
 				{#if item.possible}<p class="line-label">Une réponse possible :</p>{/if}
-				<p class="value"><InlineMarkdown content={valueMarkdown(item.value, item.context)} /></p>
+				<!-- Un `div`, pas un `p` : `main p` impose la taille du texte (app.css, !important) -->
+				<div class="expected-value">
+					<InlineMarkdown content={valueMarkdown(item.value, item.context)} />
+				</div>
 			</div>
 		{:else if item.kind === 'choices'}
 			<div data-kind="choices">
@@ -106,9 +109,10 @@
 		);
 	}
 
-	.value {
-		font-size: 1.875rem;
-		line-height: 1.2;
+	/* La valeur seule, en grand (R4), au zoom de lecture du site */
+	.expected-value {
+		font-size: calc(1.875rem * var(--font-scale, 1));
+		line-height: 1.3;
 	}
 
 	.line-row {
