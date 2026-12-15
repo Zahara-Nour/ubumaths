@@ -1,0 +1,208 @@
+{
+	"id": "60207cfd-4e73-455e-9be8-a01f8d4bf37e",
+	"title": "Résoudre graphiquement une équation 1/x = k",
+	"description": "Équation 1/x = k lue sur l'hyperbole de la fonction inverse : k ∈ {±½ ; ±1 ; ±2}, une solution",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{r}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-(r)}} \\}",
+							"message": "Vérifie le signe : l'inverse d'un nombre a le même signe que lui.",
+							"label": "Signe changé"
+						},
+						{
+							"answer": "{{if:(r-1)*(r+1)==0|\\{ {{eval:-(r)}} \\}|\\{ {{k}} \\}}}",
+							"message": "Tu as donné l'ordonnée : la solution est l'abscisse du point de la courbe, lue sur l'axe horizontal.",
+							"label": "Ordonnée au lieu de l’abscisse"
+						},
+						{
+							"answer": "\\{ {{eval:-(r)}} ; {{r}} \\}",
+							"message": "La courbe de la fonction inverse ne coupe une droite horizontale qu'en un seul point : une seule solution.",
+							"label": "Deux solutions opposées"
+						}
+					]
+				}
+			],
+			"statement": "On a tracé ci-dessous la courbe $\\mathcal{C}_f$ de la fonction inverse $f : x\\mapsto \\dfrac{1}{x}$.\n\n```courbe\nx: -4 ; 4\ny: -4 ; 4\ngrille: 0.5 ; 0.5\nf(x) = 1/x   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe de la fonction inverse.\n```\n\nRésous graphiquement l'équation $\\dfrac{1}{x}={{k}}$.\n\nL'ensemble des solutions est $S=?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "-2|-1|-0.5|0.5|1|2"
+				},
+				{
+					"name": "k",
+					"expression": "eval:1/(r)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trace la droite horizontale d'équation $y={{k}}$ : les solutions sont les **abscisses** des points où elle coupe $\\mathcal{C}_f$.",
+					"```courbe\nx: -4 ; 4\ny: -4 ; 4\ngrille: 0.5 ; 0.5\nf(x) = 1/x   bleu   nom=C_f\ng(x) = 1/({{r}})   rouge   pointillé\npoints: A({{r}} ; 1/({{r}})), A'({{r}} ; 0)\ntaille: moyenne\ndescription: Courbe de la fonction inverse et droite horizontale en pointillé, qui la coupe en A. Les solutions sont marquées sur l'axe des abscisses.\n```",
+					"La droite coupe la courbe en un seul point, d'abscisse ${{r}}$. $S=\\textcolor{{{color:primary.0}}}{\\{ {{r}} \\}}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\{0{,}5\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"r": "0.5"
+			},
+			"description": "1/x = 2 : S = {0,5}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{\\frac{1}{2}\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"r": "0.5"
+			},
+			"description": "1/x = 2 : S = {1/2}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"r": "0.5"
+			},
+			"description": "Erreur : k recopié ({2})",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{2\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "0.5",
+				"r": "2"
+			},
+			"description": "1/x = 0,5 : S = {2}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-2;2\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "0.5",
+				"r": "2"
+			},
+			"description": "Erreur : solution négative ajoutée ({−2 ; 2})",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "0.5",
+				"r": "2"
+			},
+			"description": "Erreur : sans accolades",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{-1\\}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "-1",
+				"r": "-1"
+			},
+			"description": "1/x = −1 : S = {−1}",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\{1\\}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "-1",
+				"r": "-1"
+			},
+			"description": "Erreur : {1}",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Signe changé",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"k": "0.5"
+			},
+			"answers": ["\\{ -2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : l'inverse d'un nombre a le même signe que lui."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ordonnée au lieu de l’abscisse",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-2",
+				"k": "-0.5"
+			},
+			"answers": ["\\{ -0.5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée : la solution est l'abscisse du point de la courbe, lue sur l'axe horizontal."
+			}
+		},
+		{
+			"description": "Erreur prévue : Ordonnée au lieu de l’abscisse (garde : valeur d’une erreur d’avant)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "1",
+				"k": "1"
+			},
+			"answers": ["\\{ -1 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : l'inverse d'un nombre a le même signe que lui."
+			}
+		},
+		{
+			"description": "Erreur prévue : Deux solutions opposées",
+			"variationIndex": 0,
+			"variables": {
+				"r": "0.5",
+				"k": "2"
+			},
+			"answers": ["\\{ -0.5 ; 0.5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe de la fonction inverse ne coupe une droite horizontale qu'en un seul point : une seule solution."
+			}
+		}
+	]
+}

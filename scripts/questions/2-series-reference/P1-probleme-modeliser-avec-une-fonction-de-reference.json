@@ -1,0 +1,423 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > équations et inéquations f(x) = k",
+		"point": "2-495"
+	},
+	"title": "Problème : modéliser avec une fonction de référence",
+	"description": "Aire d'un carré au plus k (x² ⩽ k, x ⩾ 0), durée d'un trajet au plus T (inverse, sens changé), arête d'un cube de volume donné (x³ = V), chute libre d = 5t² (t ⩾ 0)",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un jardinier veut une parcelle carrée de côté $x$ mètres ($x\\geqslant 0$), d'aire au plus ${{k}}$ m².\n\nQuelles longueurs $x$ peut-il choisir ?\n\nL'ensemble des longueurs possibles est $S=?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..12"
+				},
+				{
+					"name": "k",
+					"expression": "eval:r^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{r}}]",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "[-{{r}};{{r}}]",
+							"message": "Une longueur n'est pas négative : on résout sur $\\left[0\\,;+\\infty\\right[$, comme l'énoncé le précise.",
+							"label": "Condition x ⩾ 0 oubliée"
+						},
+						{
+							"answer": "[0;{{eval:k/2}}]",
+							"message": "$x^2$ n'est pas $2 x$ : pour retrouver $x$ à partir de $x^2$, on prend une racine carrée.",
+							"label": "Divisé par 2"
+						},
+						{
+							"answer": "[0;{{k}}]",
+							"message": "Tu as gardé l'aire comme borne : c'est $x^2$ qui ne dépasse pas ce nombre ; pour revenir à $x$, on prend une racine carrée.",
+							"label": "Racine oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'aire de la parcelle est $x^2$ : on résout $x^2\\leqslant {{k}}$, avec $x\\geqslant 0$.",
+					"Sur $\\left[0\\,;+\\infty\\right[$, la fonction carré est croissante et ${{r}}^2={{k}}$ : $x^2\\leqslant {{r}}^2\\iff x\\leqslant {{r}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left[0\\,;{{r}}\\right]}$ : le côté mesure au plus ${{r}}$ m."
+				]
+			},
+			"hint": "Écris l'aire en fonction de $x$, puis cherche le nombre positif dont le carré vaut l'aire maximale."
+		},
+		{
+			"statement": "Pour parcourir ${{d}}$ km à la vitesse constante $v$ (en km/h, $v>0$), il faut une durée, en heures, de $t=\\dfrac{ {{d}} }{v}$.\n\nOn veut faire ce trajet en ${{m}}$ minutes au plus. À quelles vitesses $v$ faut-il rouler ?\n\nL'ensemble des vitesses possibles est $S=?$.",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "60|80|100|120"
+				},
+				{
+					"name": "m",
+					"expression": "30|45|90"
+				},
+				{
+					"name": "d",
+					"expression": "eval:w*m/60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{w}};+\\infty[",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "]0;{{w}}]",
+							"message": "La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : en passant de $\\dfrac{1}{v}$ à $v$, le sens de l'inégalité change. Plus on roule vite, moins le trajet dure.",
+							"label": "Sens non changé"
+						},
+						{
+							"answer": "[{{eval:d*m/60}};+\\infty[",
+							"message": "Tu as multiplié la distance par la durée : de $\\dfrac{d}{v}\\leqslant T$, on tire $v\\geqslant \\dfrac{d}{T}$.",
+							"label": "d × T"
+						},
+						{
+							"answer": "[{{eval:d/m}};+\\infty[",
+							"message": "La durée $t$ est en heures : convertis les minutes en heures avant de calculer.",
+							"label": "Minutes non converties"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ minutes font ${{eval:m/60;d}}$ h : on résout $\\dfrac{ {{d}} }{v}\\leqslant {{eval:m/60;d}}$, avec $v>0$.",
+					"La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : le sens change. $\\dfrac{ {{d}} }{v}\\leqslant {{eval:m/60;d}}\\iff v\\geqslant \\dfrac{ {{d}} }{ {{eval:m/60;d}} }={{w}}$.",
+					"$S=\\textcolor{{{color:primary.0}}}{\\left[{{w}}\\,;+\\infty\\right[}$ : il faut rouler à ${{w}}$ km/h au moins."
+				]
+			},
+			"hint": "Convertis la durée en heures, puis écris l'inéquation sur $\\dfrac{ {{d}} }{v}$ : plus on roule vite, plus le trajet est court."
+		},
+		{
+			"statement": "Une boîte cubique d'arête $x$ cm doit avoir un volume de ${{V}}$ cm³.\n\nQuelle doit être la longueur de son arête ?\n\n$x=?$ cm",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2|3|4|5|7|8|9|10"
+				},
+				{
+					"name": "V",
+					"expression": "eval:r^3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V/3}}",
+							"message": "$x^3$ n'est pas $3 x$ : pour retrouver $x$ à partir de $x^3$, on cherche le nombre dont le cube vaut le volume.",
+							"label": "Divisé par 3"
+						},
+						{
+							"answer": "\\sqrt{ {{V}} }",
+							"message": "Le volume d'un cube est $x^3$, pas $x^2$ : cherche le nombre dont le cube vaut le volume.",
+							"label": "Racine carrée"
+						},
+						{
+							"answer": "\\sqrt{\\frac{ {{V}} }{6}}",
+							"message": "Tu as utilisé l'aire des six faces, $6 x^2$ : le volume d'un cube d'arête $x$ est $x^3$.",
+							"label": "Aire des six faces"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le volume du cube est $x^3$ : on résout $x^3={{V}}$.",
+					"La fonction cube est strictement croissante sur $\\mathbb{R}$ : l'équation a une seule solution. Or ${{r}}^3={{V}}$.",
+					"L'arête mesure $\\textcolor{{{color:primary.0}}}{{{r}}}$ cm."
+				]
+			},
+			"hint": "Écris le volume en fonction de $x$ ; essaie quelques entiers : $2^3$, $3^3$, $4^3$…"
+		},
+		{
+			"statement": "Un objet lâché sans vitesse tombe de $d=5t^2$ mètres en $t$ secondes ($t\\geqslant 0$).\n\nCombien de temps met-il pour tomber de ${{h}}$ m ?\n\n$t=?$ s",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..7"
+				},
+				{
+					"name": "h",
+					"expression": "eval:5*n^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h/5}}",
+							"message": "Tu as trouvé $t^2$ : pour revenir à $t$, on prend la racine carrée.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "{{eval:h/10}}",
+							"message": "$5 t^2$ n'est pas $10 t$ : on divise par $5$, puis on prend la racine carrée de $t^2$.",
+							"label": "Divisé par 10"
+						},
+						{
+							"answer": "\\sqrt{ {{h}} }",
+							"message": "Divise d'abord par $5$ : c'est $t^2$ qui vaut la hauteur divisée par $5$, pas $5 t^2$.",
+							"label": "Facteur 5 oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout $5t^2={{h}}$ : $t^2=\\dfrac{ {{h}} }{5}={{eval:n^2}}$.",
+					"$t\\geqslant 0$, et sur $\\left[0\\,;+\\infty\\right[$ la fonction carré est croissante : la seule solution positive est $t=\\sqrt{ {{eval:n^2}} }={{n}}$ (l'autre, $-{{n}}$, est négative).",
+					"L'objet met $\\textcolor{{{color:primary.0}}}{{{n}}}$ s pour tomber."
+				]
+			},
+			"hint": "Isole $t^2$, puis cherche le nombre positif dont le carré convient."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Aire au plus 36 : S = [0 ; 6]",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"k": "36"
+			},
+			"answers": ["[0;6]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition x ⩾ 0 oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"k": "36"
+			},
+			"answers": ["[-6;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une longueur n'est pas négative : on résout sur $\\left[0\\,;+\\infty\\right[$, comme l'énoncé le précise."
+			}
+		},
+		{
+			"description": "Divisé par 2",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"k": "36"
+			},
+			"answers": ["[0;18]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ n'est pas $2 x$ : pour retrouver $x$ à partir de $x^2$, on prend une racine carrée."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"k": "36"
+			},
+			"answers": ["[0;36]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé l'aire comme borne : c'est $x^2$ qui ne dépasse pas ce nombre ; pour revenir à $x$, on prend une racine carrée."
+			}
+		},
+		{
+			"description": "60 km en 45 min : S = [80 ; +∞[",
+			"variationIndex": 1,
+			"variables": {
+				"w": "80",
+				"m": "45",
+				"d": "60"
+			},
+			"answers": ["[80;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens non changé",
+			"variationIndex": 1,
+			"variables": {
+				"w": "80",
+				"m": "45",
+				"d": "60"
+			},
+			"answers": ["]0;80]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La fonction inverse est décroissante sur $\\left]0\\,;+\\infty\\right[$ : en passant de $\\dfrac{1}{v}$ à $v$, le sens de l'inégalité change. Plus on roule vite, moins le trajet dure."
+			}
+		},
+		{
+			"description": "d × T",
+			"variationIndex": 1,
+			"variables": {
+				"w": "80",
+				"m": "45",
+				"d": "60"
+			},
+			"answers": ["[45;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié la distance par la durée : de $\\dfrac{d}{v}\\leqslant T$, on tire $v\\geqslant \\dfrac{d}{T}$."
+			}
+		},
+		{
+			"description": "Minutes non converties",
+			"variationIndex": 1,
+			"variables": {
+				"w": "80",
+				"m": "45",
+				"d": "60"
+			},
+			"answers": ["[\\frac{4}{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée $t$ est en heures : convertis les minutes en heures avant de calculer."
+			}
+		},
+		{
+			"description": "Cube de 64 cm³ : arête 4",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"V": "64"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Divisé par 3",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"V": "64"
+			},
+			"answers": ["\\frac{64}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^3$ n'est pas $3 x$ : pour retrouver $x$ à partir de $x^3$, on cherche le nombre dont le cube vaut le volume."
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"V": "64"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le volume d'un cube est $x^3$, pas $x^2$ : cherche le nombre dont le cube vaut le volume."
+			}
+		},
+		{
+			"description": "Aire des six faces",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"V": "64"
+			},
+			"answers": ["\\sqrt{\\frac{64}{6}}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé l'aire des six faces, $6 x^2$ : le volume d'un cube d'arête $x$ est $x^3$."
+			}
+		},
+		{
+			"description": "Chute de 80 m : 4 s",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4",
+				"h": "80"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4",
+				"h": "80"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé $t^2$ : pour revenir à $t$, on prend la racine carrée."
+			}
+		},
+		{
+			"description": "Divisé par 10",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4",
+				"h": "80"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$5 t^2$ n'est pas $10 t$ : on divise par $5$, puis on prend la racine carrée de $t^2$."
+			}
+		},
+		{
+			"description": "Facteur 5 oublié",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4",
+				"h": "80"
+			},
+			"answers": ["\\sqrt{80}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise d'abord par $5$ : c'est $t^2$ qui vaut la hauteur divisée par $5$, pas $5 t^2$."
+			}
+		},
+		{
+			"description": "Solution négative gardée",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4",
+				"h": "80"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
