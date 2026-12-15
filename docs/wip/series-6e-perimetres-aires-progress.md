@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, rangement appliqué en prod._
+_Mis à jour le 2026-12-15, fichier des séries prêt._
 
-- **État** : 30 brouillons créés en prod ; erreurs prévues des 11 publiés en prod (vérifié) ; migration de
-  rangement `20261215045012_questions_6e_perimetres_aires_rangement_tags.sql` (security-auditor : rien de bloquant,
-  T45 déjà au registre), PR #4109 mergée et appliquée en prod (30 nœuds, 30 tags vérifiés) · **Prochaine action** : relecture de David ; relecture des brouillons dans `/dev/modeles?noeud=6&statut=draft` · **En attente de David** :
-  relecture des 30 brouillons dans `/dev/modeles?noeud=6&statut=draft` (3a7a5711 est d'un autre chantier), puis
-  `publier-lot --publier` · **Pièges en cours** : P1–P4 rangés sous
-  « Longueurs » (nœud du point 6-149), pas sous « Périmètres » : notion de la série « Problèmes de longueurs » à
-  trancher au fichier des séries ; 0 chapitre de classe lié · **Worktree / branche** :
-  `../ubumaths-wt-series-6e-perimetres-aires-rangement`, `feat/series-6e-perimetres-aires-rangement`.
+- **État** : 30 brouillons rangés en prod (#4109) et relus par David ; fichier des séries généré
+  (`series-6e-perimetres-aires-fichier.py` → `scripts/series/chapitres/6-perimetres-et-aires.json`, 21 séries,
+  154 items dont 5 cartes) et essayé en local (21 enregistrées, relance vide, page vue, 0 erreur) · **Prochaine
+  action** : après la publication, simulation contre la prod (55 refus « pas publié » seulement avant), puis
+  `creer-series-chapitre --publier` (David), vérifications, PR · **En attente de David** : `publier-lot --dir
+scripts/questions/6e-series-perimetres-aires --publier` · **Pièges en cours** : P1–P4 rangés sous « Longueurs »,
+  série « Problèmes de longueurs » gardée sous « Périmètres » (rangement du groupe validé) ; 0 chapitre de classe
+  lié · **Worktree / branche** : `../ubumaths-wt-series-6e-perimetres-aires-fichier`,
+  `feat/series-6e-perimetres-aires-fichier`.
 
 ---
 
@@ -277,3 +278,13 @@ Trois agents en parallèle : générateurs `questions/series-6e-perimetres-aires
 - PR #4109 : ids + migration ; test `migrations-rangement-tags` vert ; security-auditor sans finding bloquant.
 - Question d'accès : David d'accord (aucun accès nouveau). Migration appliquée en prod ; 30 brouillons rangés sur le
   nœud de leur point, 30 tags (vérifié en lecture).
+
+## Fichier des séries (2026-12-15)
+
+- Générateur `questions/series-6e-perimetres-aires-fichier.py` (bilan : existants + chaque neuf évaluable de la
+  partie ×1). 21 séries, 154 items : les 149 questions de la composition + 5 cartes de cours (comptées 0 par elle).
+- Essai local : vrai modèle de chapitre (même id que la prod) ; chapitre d'essai `6a96e000-…-0000000010c2` dans la
+  classe NOELIE, lien, `source_id` de sa « Préparation » ; 30 neufs publiés en local (SQL). 21 séries enregistrées,
+  rattachées, publiées ; relance : rien. `pnpm voir --ordi` côté prof : Préparation dans sa section, deux parties,
+  bilans en fin de partie, tableau du prof, 0 erreur de console.
+- Simulation contre la prod avant publication : 55 refus, tous « pas publié (draft) ».
