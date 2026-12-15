@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot des 12 neufs écrit._
+_Mis à jour le 2026-12-15, PR #4145 mergée (lot)._
 
-- **État** : phases 0 validées ; 12 neufs dans `scripts/questions/1gen-series-lineaire/` (specs vertes, simulation
-  prod OK, aperçu local vu) ; lot d'erreurs des 20 publiés (`1gen-series-lineaire-publies`, lot
-  `series-1gen-lineaire`) en cours ; générateur du fichier des séries prêt · **Prochaine action** : finir le lot
-  d'erreurs, PR du lot · **En attente de David** : rien · **Pièges** : 7d6cf480 retiré du lot (ses erreurs sont dans
-  le lot `series-2de-droites`) ; nœuds « Suites » et « Fonctions affines » lus en base locale, à confirmer par la
-  simulation prod · **Worktree** : `../ubumaths-wt-series-1gen-lineaire`, `feat/series-1gen-lineaire`.
+- **État** : #4145 mergée (12 neufs, erreurs prévues de 20 publiés, lot `series-1gen-lineaire`) ; écarts V300, V301
+  inscrits · **Prochaine action** : après les écritures de David, migration de rangement
+  (`migration-rangement.ts --nom 1gen_series_lineaire`), relecture `/dev/modeles?noeud=1_GEN&statut=draft`, puis
+  fichier des séries (`series-1gen-lineaire-fichier.py`) · **En attente de David** : `create-questions --publier`
+  (brouillons, dossier du worktree de rangement) et `update-published-questions --lot series-1gen-lineaire
+--publier` (depuis le dépôt principal) · **Pièges** : 7d6cf480 hors lot (lot `series-2de-droites`) ; nœuds
+  « Suites » et « Fonctions affines » lus en local · **Worktree** : `../ubumaths-wt-series-1gen-lineaire-rangement`,
+  `feat/series-1gen-lineaire-rangement`.
 
 ---
 
@@ -155,3 +157,4 @@ message court qui dit l'erreur. Corrigé par `export-question-templates` puis `u
 - 2026-12-15 : composition validée par David (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-15 : phases 0 validées par David (« oui ») ; worktree ouvert pour le lot.
 - 2026-12-15 : 12 modèles neufs écrits (specs vertes, erreurs vérifiées sur tous les tirages, simulation prod OK) ; P3 v2 : prix « en dizaines d'euros » corrigé après l'aperçu.
+- 2026-12-15 : erreurs prévues des 20 publiés (agent), PR #4145 mergée ; défauts de prod hors lot inscrits (V300, V301).
