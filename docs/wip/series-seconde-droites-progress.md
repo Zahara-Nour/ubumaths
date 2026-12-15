@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, rangement vérifié en prod._
+_Mis à jour le 2026-12-15, brouillons validés par David._
 
 - **État** : 14 brouillons en prod, 13 publiés complétés ; migration `20261215125439` jouée en prod (rien en attente),
-  rangement vérifié (14/14 : bon nœud, bon tag, toujours `draft`) · **Prochaine action** : relecture des 14 brouillons
-  par David dans `/dev/modeles?noeud=2&statut=draft`, puis corrections et publication · **En attente de David** :
-  la relecture · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
+  rangement vérifié (14/14 : bon nœud, bon tag, toujours `draft`) · **Prochaine action** : 14 brouillons validés par David
+  (« je valide »), simulation `publier-lot` : 14 passent ; après la publication, fichier des séries (skill
+  `series-chapitre` § 5) · **En attente de David** : `publier-lot --dir scripts/questions/2-series-droites --publier` · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe · **Worktree / branche** :
   aucun.
 
 ---
@@ -162,3 +162,5 @@ series-2de-droites --publier` (13/13 modifiés, relus conformes). Migration
   ni ne perd de lecture ; les brouillons restent invisibles aux élèves.
 - 2026-12-15 : #4141 mergée (migration de rangement). Prod injoignable (maintenance Supabase jusqu'à 15 h GMT) :
   `migration list --linked` et `db:migrate` reportés.
+- 2026-12-15 : migration de rangement jouée en prod (par une autre voie), rangement relu : 14/14 conformes. Relecture
+  dans `/dev/modeles` : David valide les 14 brouillons. Simulation `publier-lot` : 14 passent le contrôle.
