@@ -468,8 +468,8 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   classe** (premier jour de cours après aujourd'hui, à Paris, vacances retirées) ; sans classe ou
   sans emploi du temps, dus aujourd'hui ou demain ; 3 au plus (`TODAY_MAX_ITEMS`), puis « Et N
   autres » ; ligne « Réviser quelques cartes » **sans nombre ni durée** (D54, David le 2026-12-15) ; rien d'urgent → « Tu
-  peux t'avancer » et le premier travail suivant ; toutes les classes en vacances (l'été compris : l'école a une année finie
-  et aucune en cours, `betweenSchoolYears` ; sans école ou sans année saisie, jamais) → « Pendant les
+  peux t'avancer » et le premier travail suivant ; toutes les classes en vacances (l'été compris : l'école a une année finie depuis moins de 100 jours
+  (`SUMMER_MAX_DAYS`) et aucune en cours, `betweenSchoolYears` ; sans école ou sans année saisie, jamais) → « Pendant les
   vacances », révisions seules. Une lecture en échec retire sa seule ligne. Rien d'assigné et rien à
   réviser : l'encadré ne s'affiche pas. _Vérifié le 2026-12-15._
 - `src/lib/server/student-inbox.ts` (`getStudentWorkInbox`) est la **boîte de travail** de

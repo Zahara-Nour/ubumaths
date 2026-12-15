@@ -53,7 +53,8 @@ export interface ClassSessionCalendar {
 	hasSchedule: boolean;
 	/**
 	 * Le jour de référence tombe ENTRE deux années scolaires : l'école de la
-	 * classe a une année finie avant lui, et aucune ne le contient (l'été).
+	 * classe a une année finie avant lui depuis moins de `SUMMER_MAX_DAYS`
+	 * jours, et aucune ne le contient (l'été).
 	 * Faux sans école ou sans aucune année saisie : une école mal configurée ne
 	 * doit pas passer pour en vacances (« Aujourd'hui », David le 2026-12-15).
 	 */
@@ -66,6 +67,12 @@ export interface ClassSessionCalendar {
 
 /** Fallback horizon when the class's school has no school year on record. */
 const FALLBACK_HORIZON_DAYS = 365;
+
+/**
+ * Durée maximale de l'été : au-delà, une année finie sans année suivante saisie
+ * n'est plus des vacances mais un oubli (« Aujourd'hui », David le 2026-12-15).
+ */
+export const SUMMER_MAX_DAYS = 100;
 
 // ============================================================================
 // FUNCTIONS
@@ -174,7 +181,7 @@ async function getSchoolCalendar(
 	};
 }
 
-/** L'école a-t-elle une année scolaire finie avant ce jour ? */
+/** L'école a-t-elle une année scolaire finie avant ce jour, depuis moins de {@link SUMMER_MAX_DAYS} jours ? */
 async function hasEndedSchoolYear(
 	supabase: SupabaseClient<Database>,
 	schoolId: string,
@@ -185,6 +192,7 @@ async function hasEndedSchoolYear(
 		.select('id')
 		.eq('school_id', schoolId)
 		.lt('end_date', referenceDate)
+		.gte('end_date', addDays(referenceDate, -SUMMER_MAX_DAYS))
 		.limit(1);
 	if (error) {
 		logger.error('[class-sessions] Années scolaires passées illisibles :', error);
