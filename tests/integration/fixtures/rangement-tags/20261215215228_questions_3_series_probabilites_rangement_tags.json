@@ -1,0 +1,142 @@
+{
+	"migration": "supabase/migrations/20261215215228_questions_3_series_probabilites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "6f76aeac-4b39-484b-9d2d-56512002dab8",
+			"title": "Se servir d'une probabilité estimée par une fréquence",
+			"fichier": "A1-se-servir-d-une-probabilite-estimee.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["3-035"]
+		},
+		{
+			"id": "9f4ddef8-eac7-4aba-8789-0365acb0c435",
+			"title": "Scratch : que simule ce programme ?",
+			"fichier": "ALG1-scratch-que-simule-ce-programme.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["3-051"]
+		},
+		{
+			"id": "10e7dfde-ad18-4a69-8d1c-c1a7e01573df",
+			"title": "Scratch : la fréquence affichée par une simulation",
+			"fichier": "ALG2-scratch-la-frequence-affichee.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["3-051"]
+		},
+		{
+			"id": "2e131398-4d34-41a0-862c-b189b94c6e1d",
+			"title": "Scratch : compléter une simulation de deux dés",
+			"fichier": "ALG3-scratch-completer-une-simulation-de-deux-des.json",
+			"branche": "Algorithmique",
+			"notion": "Variables et instructions",
+			"sousNotion": null,
+			"points": ["3-051"]
+		},
+		{
+			"id": "72267870-9303-4a64-8368-f9f1582ad63d",
+			"title": "Carte : réunion et intersection d'évènements",
+			"fichier": "C1-cours-carte-reunion-intersection.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "964ccd10-626b-4460-94e8-a83402b4888a",
+			"title": "Cours : vrai ou faux sur la réunion et l'intersection",
+			"fichier": "C2-cours-vrai-faux-reunion-intersection.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "67cefcc5-74aa-4521-bfe0-1b6444b1d00b",
+			"title": "Cours : compléter la relation entre P(A ∪ B) et P(A ∩ B)",
+			"fichier": "C3-cours-completer-la-relation.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "6df4332a-e12f-4b17-a619-d67517f8504e",
+			"title": "Carte : la stabilisation des fréquences",
+			"fichier": "C4-cours-carte-stabilisation-des-frequences.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["3-035"]
+		},
+		{
+			"id": "b13443bb-49d2-48c9-8ea5-00501dfa06f4",
+			"title": "Cours : vrai ou faux sur la stabilisation des fréquences",
+			"fichier": "C5-cours-vrai-faux-stabilisation-des-frequences.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["3-035"]
+		},
+		{
+			"id": "56a8a031-4d22-41fa-a156-1962f2c7e903",
+			"title": "Cours : vrai ou faux sur les épreuves indépendantes (3e)",
+			"fichier": "C6-cours-vrai-faux-epreuves-independantes.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["3-034"]
+		},
+		{
+			"id": "ff9aafea-cb21-4ada-9048-05c0506cf7ee",
+			"title": "Méthode : que calculer avec P(A ∪ B) + P(A ∩ B) = P(A) + P(B) ?",
+			"fichier": "M1-methode-que-calculer-avec-la-relation.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "d6143143-a7c9-444e-85c0-4c5aaf6ab839",
+			"title": "Méthode : compter les issues de « A ou B » dans un tableau",
+			"fichier": "M2-methode-compter-a-ou-b-dans-un-tableau.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "bbbb824e-4827-402f-b142-69705dc934ea",
+			"title": "Méthode : les étapes pour calculer P(A ∪ B)",
+			"fichier": "M3-methode-ranger-calculer-p-a-ou-b.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "événements",
+			"points": ["3-033"]
+		},
+		{
+			"id": "84f79eda-d97f-4b24-975e-c4dd25f62dbc",
+			"title": "Méthode : estimer une probabilité par une fréquence",
+			"fichier": "M4-methode-estimer-une-probabilite.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["3-035"]
+		},
+		{
+			"id": "57d6c759-5886-4ff9-845b-718967a5b3f2",
+			"title": "Méthode : quel tirage au hasard pour simuler l'expérience ?",
+			"fichier": "M5-methode-quel-tirage-pour-simuler.json",
+			"branche": "Probabilités",
+			"notion": "Expériences aléatoires",
+			"sousNotion": "fréquences",
+			"points": ["3-034"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
