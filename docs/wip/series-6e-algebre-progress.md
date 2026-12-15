@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, relecture validée._
+_Mis à jour le 2026-12-15, fichier des séries prêt._
 
-- **État** : 17 brouillons rangés et tagués en prod, 12 publiés à jour · **Prochaine action** : après la
-  publication (`publier-lot --publier`, David), vérifier en prod, puis
-  fichier des séries (`scripts/series/chapitres/6-*.json`, worktree `series-6e-algebre-fichier`) · **En attente de
-  David** : `publier-lot --dir scripts/questions/6e-series-algebre --publier` · **Pièges** : modèle de chapitre
-  sans chapitre de classe lié ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) · **Worktree / branche** : aucun.
+- **État** : 17 modèles publiés ; fichier `scripts/series/chapitres/6-nombre-cache-schemas-et-motifs.json` simulé
+  (19 séries) et essayé en local · **Prochaine action** : après l'écriture de David, vérifier en prod (19 séries, 19
+  rattachements), commiter le fichier avec ses ids, PR, merge, puis finir (§ 6 du skill) · **En attente de David** :
+  `creer-series-chapitre --publier` (chemins absolus du worktree) · **Pièges** : modèle de chapitre sans chapitre de
+  classe lié (0 publication attendue) · **Worktree / branche** : `ubumaths-wt-series-6e-algebre-fichier`,
+  `feat/series-6e-algebre-fichier`.
 
 ---
 
@@ -192,3 +193,14 @@ préfixes `a-`, `b-`), `…-erreurs/` (12), instantané `…-publies/` (12), lot
 - Question d'accès : David d'accord (personne ne gagne d'accès). PR #4129 mergée ; en prod, seule cette migration est en attente.
 - `db:migrate` (David) : migration appliquée ; vérifié en prod : 10 brouillons sous « nombre inconnu » (6-142), 7 sous « suites de motifs » (6-143), un tag chacun.
 - Relecture (validation 4) : David « je valide » (2026-12-15), aucune correction. Simulation `publier-lot` : 17 brouillons passent le contrôle.
+
+## Fichier des séries (2026-12-15)
+
+- Publication des 17 modèles (`publier-lot --publier`, David) : 17/17 publiés, statut relu.
+- `docs/wip/questions/series-6e-algebre-fichier.py` → `scripts/series/chapitres/6-nombre-cache-schemas-et-motifs.json` :
+  19 séries (dont la Préparation), 100 items (98 questions + 2 cartes, comme la composition).
+- Simulation contre la prod : 19 séries prêtes, 0 refus ; modèle de chapitre : 0 chapitre lié (séries rattachées au
+  modèle, publiées nulle part pour l'instant).
+- Essai local (vrai modèle de chapitre présent en local ; chapitre d'essai dans « 6A West Bay », lien, `source_id` de
+  sa Préparation ; 17 neufs publiés en local) : 19 enregistrées, rattachées, publiées ; relance : rien d'écrit. Page du
+  chapitre côté prof (`--ordi`) : Préparation, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
