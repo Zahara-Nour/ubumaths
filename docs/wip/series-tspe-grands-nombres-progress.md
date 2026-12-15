@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR du lot mergée._
+_Mis à jour le 2026-12-15, rangement appliqué en prod._
 
-- **État** : PR #4127 mergée (lot, ids des 14 brouillons, migration de rangement) ; worktree retiré · **Prochaine
-  action** : `db push --include-all` par David, vérifier le rangement en prod, puis relecture des 14 brouillons ·
-  **En attente de David** : la migration en prod · **Pièges** : `db:migrate` refuse (une migration plus récente,
-  `20261215105336`, est déjà en prod) : `db push --include-all`, la simulation ne pousse que la nôtre ·
-  **Worktree / branche** : aucun (le fichier des séries se fera dans `../ubumaths-wt-series-tspe-grands-nombres-fichier`).
+- **État** : 14 brouillons rangés en prod (nœud et point de la phase 0, relus) · **Prochaine action** : sur « je valide »
+  de David, `publier-lot` en simulation puis `--publier` par David, puis `update-published-questions --lot
+grands-nombres-erreurs-tspe --publier` par David (depuis le dépôt principal), puis le fichier des séries ·
+  **En attente de David** : relecture des 14 brouillons dans `/dev/modeles?noeud=T_SPE&statut=draft` · **Pièges** :
+  aucun · **Worktree / branche** : aucun (le fichier des séries se fera dans
+  `../ubumaths-wt-series-tspe-grands-nombres-fichier`).
 
 ---
 
@@ -185,3 +186,6 @@ Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`
 - Prod (lecture) : seule notre migration est en attente ; les 4 des autres chantiers ont été appliquées par leurs
   sessions. `20261215105336` (plus récente) est déjà en prod : `db push --include-all --dry-run` ne pousserait que
   `20261215104555`.
+- `db push --linked --include-all` par David : notre migration **et** `20261215110605` (chantier
+  `bascule-fraction-signe`, mergée entre ma simulation et le push ; son code #3595/#3598 était déjà en production, garde
+  « tout ou rien » passée). Prod (lecture) : nos 14 modèles rangés, un point chacun (celui de la phase 0), brouillons.
