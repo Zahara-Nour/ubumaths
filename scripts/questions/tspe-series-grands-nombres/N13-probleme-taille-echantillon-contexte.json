@@ -1,0 +1,242 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > inégalité de concentration",
+		"point": "TSPE-533"
+	},
+	"title": "Problème : taille d'échantillon en contexte",
+	"description": "Taille d'échantillon par l'inégalité de concentration : contrôle de fabrication (p = 0,2), temps d'attente (σ = 4), précision δ garantie pour n = 625",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une usine produit $20\\,\\%$ de pièces à retoucher. On contrôle $n$ pièces, de façon indépendante, et $M_n$ est la fréquence des pièces à retoucher : c'est la moyenne d'un échantillon de la loi de Bernoulli de paramètre $0{,}2$.\n\nQuelle est la plus petite valeur de $n$ pour laquelle l'inégalité de concentration garantit $P\\big(|M_n-0{,}2|\\geqslant0{,}03\\big)\\leqslant0{,}05$ ?\n\n$n=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3556",
+					"expectedErrors": [
+						{
+							"answer": "3555",
+							"message": "$n$ doit **dépasser** la borne : on arrondit à l'entier supérieur.",
+							"label": "Arrondi par défaut"
+						},
+						{
+							"answer": "107",
+							"message": "Dans l'inégalité de concentration, $\\delta$ est **au carré**.",
+							"label": "δ non au carré"
+						},
+						{
+							"answer": "188",
+							"message": "Le risque $\\alpha$ est la probabilité de l'écart ; $1 - \\alpha$ est celle de la précision.",
+							"label": "α et 1 − α confondus"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La loi de Bernoulli de paramètre $0{,}2$ a pour variance $V=0{,}2\\times0{,}8=0{,}16$.",
+					"On veut $\\dfrac{0{,}16}{n\\times0{,}03^2}\\leqslant0{,}05$, soit $n\\geqslant\\dfrac{0{,}16}{0{,}05\\times0{,}0009}\\approx3\\,555{,}6$.",
+					"Le plus petit entier qui convient est $n=\\textcolor{{{color:primary.0}}}{3\\,556}$."
+				]
+			},
+			"hint": "Inégalité de concentration : $P\\big(|M_n-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V}{n\\delta^2}$. Impose $\\dfrac{V}{n\\delta^2}\\leqslant\\alpha$."
+		},
+		{
+			"statement": "Le temps d'attente à un guichet, en minutes, a un écart type de $4$. On relève $n$ temps d'attente indépendants et on note $M_n$ leur moyenne.\n\nQuelle est la plus petite valeur de $n$ pour laquelle l'inégalité de concentration garantit que $M_n$ s'écarte de l'espérance d'au moins $0{,}6$ minute avec une probabilité d'au plus $0{,}02$ ?\n\n$n=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2223",
+					"expectedErrors": [
+						{
+							"answer": "2222",
+							"message": "$n$ doit **dépasser** la borne : on arrondit à l'entier supérieur.",
+							"label": "Arrondi par défaut"
+						},
+						{
+							"answer": "1334",
+							"message": "Dans l'inégalité de concentration, $\\delta$ est **au carré**.",
+							"label": "δ non au carré"
+						},
+						{
+							"answer": "556",
+							"message": "L'inégalité fait intervenir la **variance**, pas l'écart type.",
+							"label": "σ au lieu de V"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La variance est $V=4^2=16$.",
+					"On veut $\\dfrac{16}{n\\times0{,}6^2}\\leqslant0{,}02$, soit $n\\geqslant\\dfrac{16}{0{,}02\\times0{,}36}\\approx2\\,222{,}2$.",
+					"Le plus petit entier qui convient est $n=\\textcolor{{{color:primary.0}}}{2\\,223}$."
+				]
+			},
+			"hint": "Inégalité de concentration : $P\\big(|M_n-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V}{n\\delta^2}$. Impose $\\dfrac{V}{n\\delta^2}\\leqslant\\alpha$."
+		},
+		{
+			"statement": "On lance $625$ fois une pièce équilibrée ; $M$ est la fréquence de « pile », moyenne d'un échantillon de la loi de Bernoulli de paramètre $0{,}5$ (variance $0{,}25$).\n\nQuel est le plus petit réel $\\delta>0$ pour lequel l'inégalité de concentration garantit $P\\big(|M-0{,}5|\\geqslant\\delta\\big)\\leqslant0{,}04$ ?\n\n$\\delta=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0.1",
+					"expectedErrors": [
+						{
+							"answer": "0.01",
+							"message": "C'est $\\delta^2$ : il reste à prendre la racine carrée.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "0.02",
+							"message": "Le risque $\\alpha$ manque : on résout $\\dfrac{V}{n\\delta^2}=\\alpha$.",
+							"label": "α oublié"
+						},
+						{
+							"answer": "0.004",
+							"message": "$\\alpha$ est au dénominateur : $\\delta^2=\\dfrac{V}{n\\alpha}$.",
+							"label": "α au numérateur"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On veut $\\dfrac{0{,}25}{625\\,\\delta^2}\\leqslant0{,}04$, soit $\\delta^2\\geqslant\\dfrac{0{,}25}{625\\times0{,}04}=0{,}01$.",
+					"Donc $\\delta\\geqslant\\sqrt{0{,}01}$ : le plus petit est $\\delta=\\textcolor{{{color:primary.0}}}{0{,}1}$."
+				]
+			},
+			"hint": "Inégalité de concentration : $P\\big(|M_n-\\mu|\\geqslant\\delta\\big)\\leqslant\\dfrac{V}{n\\delta^2}$. Impose $\\dfrac{V}{n\\delta^2}\\leqslant\\alpha$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3556"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi par défaut (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3555"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$n$ doit **dépasser** la borne : on arrondit à l'entier supérieur."
+			}
+		},
+		{
+			"description": "δ non au carré (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["107"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans l'inégalité de concentration, $\\delta$ est **au carré**."
+			}
+		},
+		{
+			"description": "α et 1 − α confondus (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["188"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le risque $\\alpha$ est la probabilité de l'écart ; $1 - \\alpha$ est celle de la précision."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2223"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi par défaut (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2222"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$n$ doit **dépasser** la borne : on arrondit à l'entier supérieur."
+			}
+		},
+		{
+			"description": "δ non au carré (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1334"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans l'inégalité de concentration, $\\delta$ est **au carré**."
+			}
+		},
+		{
+			"description": "σ au lieu de V (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["556"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité fait intervenir la **variance**, pas l'écart type."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0{,}1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0{,}01"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $\\delta^2$ : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "α oublié (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0{,}02"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le risque $\\alpha$ manque : on résout $\\dfrac{V}{n\\delta^2}=\\alpha$."
+			}
+		},
+		{
+			"description": "α au numérateur (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0{,}004"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\alpha$ est au dénominateur : $\\delta^2=\\dfrac{V}{n\\alpha}$."
+			}
+		}
+	]
+}

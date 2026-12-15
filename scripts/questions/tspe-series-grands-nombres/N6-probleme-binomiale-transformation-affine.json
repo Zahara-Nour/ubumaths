@@ -1,0 +1,393 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > espérance et variance",
+		"point": "TSPE-522"
+	},
+	"title": "Problème : loi binomiale et transformation affine",
+	"description": "Loi binomiale et transformation affine aX + b : note d'un QCM noté +1 / −0,5, coût d'un lot de pièces défectueuses, remboursement des passagers absents ; E(aX + b) et σ(aX + b) = |a|σ(X)",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un QCM a $20$ questions, avec $4$ réponses proposées dont une seule juste. Une bonne réponse rapporte $1$ point, une mauvaise en retire $0{,}5$. Léo répond au hasard à chaque question ; $X$ est son nombre de bonnes réponses et $N=1{,}5X-10$ est sa note.\n\n$E(N)=?$\n\n$\\sigma(N)=?$ (arrondi au centième)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-2.5",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"message": "C'est l'espérance du nombre de succès. La question porte sur la variable transformée.",
+							"label": "Transformation oubliée"
+						},
+						{
+							"answer": "7.5",
+							"message": "La constante de la transformation manque.",
+							"label": "b oublié"
+						},
+						{
+							"answer": "-5",
+							"message": "Le coefficient de la transformation manque : il multiplie l'espérance du nombre de succès.",
+							"label": "a oublié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2.9",
+					"expectedErrors": [
+						{
+							"answer": "1.94",
+							"message": "C'est l'écart type du nombre de succès : il faut le multiplier par la valeur absolue du coefficient.",
+							"label": "a oublié"
+						},
+						{
+							"answer": "8.44",
+							"message": "C'est la variance. L'écart type est sa racine carrée.",
+							"label": "Variance"
+						},
+						{
+							"answer": "5.63",
+							"message": "La racine carrée porte sur la variance du nombre de succès, avant de multiplier par le coefficient.",
+							"label": "Racine oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X\\sim\\mathcal{B}(20\\,;0{,}25)$ : $E(X)=5$ et $V(X)=20\\times0{,}25\\times0{,}75=3{,}75$.",
+					"$N=X-0{,}5(20-X)=1{,}5X-10$, donc $E(N)=1{,}5\\times5-10=\\textcolor{{{color:primary.0}}}{-2{,}5}$.",
+					"$\\sigma(N)=1{,}5\\,\\sigma(X)=1{,}5\\sqrt{3{,}75}\\approx\\textcolor{{{color:primary.0}}}{2{,}90}$."
+				]
+			},
+			"hint": "Écris la variable demandée sous la forme $aX+b$, avec $X$ de loi binomiale : $E(aX+b)=aE(X)+b$ et $\\sigma(aX+b)=|a|\\,\\sigma(X)$."
+		},
+		{
+			"statement": "Une machine produit des pièces, défectueuses avec la probabilité $0{,}04$, indépendamment les unes des autres. Dans un lot de $50$ pièces, $X$ est le nombre de pièces défectueuses. Reprendre une pièce défectueuse coûte $12$ euros, et contrôler le lot coûte $30$ euros : le coût du lot est $C=12X+30$.\n\n$E(C)=?$\n\n$\\sigma(C)=?$ (arrondi au centième)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "54",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"message": "C'est l'espérance du nombre de succès. La question porte sur la variable transformée.",
+							"label": "Transformation oubliée"
+						},
+						{
+							"answer": "24",
+							"message": "La constante de la transformation manque.",
+							"label": "b oublié"
+						},
+						{
+							"answer": "32",
+							"message": "Le coefficient de la transformation manque : il multiplie l'espérance du nombre de succès.",
+							"label": "a oublié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "16.63",
+					"expectedErrors": [
+						{
+							"answer": "1.39",
+							"message": "C'est l'écart type du nombre de succès : il faut le multiplier par la valeur absolue du coefficient.",
+							"label": "a oublié"
+						},
+						{
+							"answer": "276.48",
+							"message": "C'est la variance. L'écart type est sa racine carrée.",
+							"label": "Variance"
+						},
+						{
+							"answer": "23.04",
+							"message": "La racine carrée porte sur la variance du nombre de succès, avant de multiplier par le coefficient.",
+							"label": "Racine oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X\\sim\\mathcal{B}(50\\,;0{,}04)$ : $E(X)=2$ et $V(X)=50\\times0{,}04\\times0{,}96=1{,}92$.",
+					"$E(C)=12\\times2+30=\\textcolor{{{color:primary.0}}}{54}$.",
+					"$\\sigma(C)=12\\sqrt{1{,}92}\\approx\\textcolor{{{color:primary.0}}}{16{,}63}$."
+				]
+			},
+			"hint": "Écris la variable demandée sous la forme $aX+b$, avec $X$ de loi binomiale : $E(aX+b)=aE(X)+b$ et $\\sigma(aX+b)=|a|\\,\\sigma(X)$."
+		},
+		{
+			"statement": "Une compagnie vend $200$ billets pour un vol. Chaque passager se présente avec la probabilité $0{,}9$, indépendamment des autres ; $X$ est le nombre de passagers présents. La compagnie rembourse $50$ euros à chaque passager absent : le montant remboursé est $R=50(200-X)$.\n\n$E(R)=?$\n\n$\\sigma(R)=?$ (arrondi au centième)",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1000",
+					"expectedErrors": [
+						{
+							"answer": "180",
+							"message": "C'est l'espérance du nombre de succès. La question porte sur la variable transformée.",
+							"label": "Transformation oubliée"
+						},
+						{
+							"answer": "9000",
+							"message": "Ce sont les passagers **absents** qui sont remboursés, pas les présents.",
+							"label": "Présents remboursés"
+						},
+						{
+							"answer": "20",
+							"message": "C'est le nombre moyen d'absents : chacun est remboursé $50$ euros.",
+							"label": "Absents sans le montant"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "212.13",
+					"expectedErrors": [
+						{
+							"answer": "4.24",
+							"message": "C'est l'écart type du nombre de succès : il faut le multiplier par la valeur absolue du coefficient.",
+							"label": "a oublié"
+						},
+						{
+							"answer": "900",
+							"message": "La racine carrée porte sur la variance du nombre de succès, avant de multiplier par le coefficient.",
+							"label": "Racine oubliée"
+						},
+						{
+							"answer": "670.82",
+							"message": "Le facteur $1 - p$ manque dans la variance du nombre de passagers présents.",
+							"label": "1 − p oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X\\sim\\mathcal{B}(200\\,;0{,}9)$ : $E(X)=180$ et $V(X)=200\\times0{,}9\\times0{,}1=18$.",
+					"$R=-50X+10\\,000$, donc $E(R)=-50\\times180+10\\,000=\\textcolor{{{color:primary.0}}}{1\\,000}$.",
+					"$\\sigma(R)=|-50|\\,\\sigma(X)=50\\sqrt{18}\\approx\\textcolor{{{color:primary.0}}}{212{,}13}$."
+				]
+			},
+			"hint": "Écris la variable demandée sous la forme $aX+b$, avec $X$ de loi binomiale : $E(aX+b)=aE(X)+b$ et $\\sigma(aX+b)=|a|\\,\\sigma(X)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-2{,}5", "2{,}9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Transformation oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "2{,}9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance du nombre de succès. La question porte sur la variable transformée."
+			}
+		},
+		{
+			"description": "b oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7{,}5", "2{,}9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de la transformation manque."
+			}
+		},
+		{
+			"description": "a oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-5", "2{,}9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de la transformation manque : il multiplie l'espérance du nombre de succès."
+			}
+		},
+		{
+			"description": "a oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-2{,}5", "1{,}94"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type du nombre de succès : il faut le multiplier par la valeur absolue du coefficient."
+			}
+		},
+		{
+			"description": "Variance (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-2{,}5", "8{,}44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance. L'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-2{,}5", "5{,}63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée porte sur la variance du nombre de succès, avant de multiplier par le coefficient."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["54", "16{,}63"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Transformation oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "16{,}63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance du nombre de succès. La question porte sur la variable transformée."
+			}
+		},
+		{
+			"description": "b oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["24", "16{,}63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de la transformation manque."
+			}
+		},
+		{
+			"description": "a oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["32", "16{,}63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de la transformation manque : il multiplie l'espérance du nombre de succès."
+			}
+		},
+		{
+			"description": "a oublié (case 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["54", "1{,}39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type du nombre de succès : il faut le multiplier par la valeur absolue du coefficient."
+			}
+		},
+		{
+			"description": "Variance (case 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["54", "276{,}48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance. L'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["54", "23{,}04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée porte sur la variance du nombre de succès, avant de multiplier par le coefficient."
+			}
+		},
+		{
+			"description": "Réponses justes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1000", "212{,}13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Transformation oubliée (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["180", "212{,}13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance du nombre de succès. La question porte sur la variable transformée."
+			}
+		},
+		{
+			"description": "Présents remboursés (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["9000", "212{,}13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les passagers **absents** qui sont remboursés, pas les présents."
+			}
+		},
+		{
+			"description": "Absents sans le montant (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["20", "212{,}13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'absents : chacun est remboursé $50$ euros."
+			}
+		},
+		{
+			"description": "a oublié (case 2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1000", "4{,}24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type du nombre de succès : il faut le multiplier par la valeur absolue du coefficient."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1000", "900"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée porte sur la variance du nombre de succès, avant de multiplier par le coefficient."
+			}
+		},
+		{
+			"description": "1 − p oublié (case 2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1000", "670{,}82"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $1 - p$ manque dans la variance du nombre de passagers présents."
+			}
+		}
+	]
+}

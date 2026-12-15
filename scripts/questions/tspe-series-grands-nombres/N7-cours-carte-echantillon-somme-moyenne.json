@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > échantillons",
+		"point": "TSPE-622"
+	},
+	"title": "Cours : échantillon de taille n, somme et moyenne (carte)",
+	"description": "Carte de cours : échantillon de taille n (variables indépendantes de même loi), E(Sₙ) = nμ, V(Sₙ) = nV, E(Mₙ) = μ, V(Mₙ) = V/n, σ(Mₙ) = σ/√n",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce qu'un échantillon de taille $n$ d'une loi ? Que valent l'espérance et la variance de sa somme $S_n$ et de sa moyenne $M_n$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **échantillon de taille $n$** d'une loi de probabilité est une liste $(X_1, \\ldots, X_n)$ de variables aléatoires **indépendantes** qui suivent **toutes cette loi** (d'espérance $\\mu$, de variance $V$).",
+					"Somme : $S_n=X_1+\\cdots+X_n$, avec $E(S_n)=n\\mu$ et $V(S_n)=nV$.",
+					"Moyenne : $M_n=\\dfrac{S_n}{n}$, avec $E(M_n)=\\mu$, $V(M_n)=\\dfrac{V}{n}$ et $\\sigma(M_n)=\\dfrac{\\sigma}{\\sqrt{n}}$.",
+					"Plus $n$ est grand, moins la moyenne se disperse autour de $\\mu$."
+				]
+			},
+			"hint": "Des variables indépendantes, de même loi."
+		},
+		{
+			"statement": "Pourquoi la moyenne $M_n$ d'un échantillon se disperse-t-elle moins quand $n$ grandit ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un **échantillon de taille $n$** d'une loi de probabilité est une liste $(X_1, \\ldots, X_n)$ de variables aléatoires **indépendantes** qui suivent **toutes cette loi** (d'espérance $\\mu$, de variance $V$).",
+					"Somme : $S_n=X_1+\\cdots+X_n$, avec $E(S_n)=n\\mu$ et $V(S_n)=nV$.",
+					"Moyenne : $M_n=\\dfrac{S_n}{n}$, avec $E(M_n)=\\mu$, $V(M_n)=\\dfrac{V}{n}$ et $\\sigma(M_n)=\\dfrac{\\sigma}{\\sqrt{n}}$.",
+					"Plus $n$ est grand, moins la moyenne se disperse autour de $\\mu$."
+				]
+			},
+			"hint": "Calcule $V(M_n)$."
+		}
+	],
+	"testSpecs": []
+}
