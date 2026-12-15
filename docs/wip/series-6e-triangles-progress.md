@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, migration de rangement appliquée en prod._
+_Mis à jour le 2026-12-15, fichier des séries prêt, essai local fait._
 
-- **État** : 23 brouillons rangés en prod (« triangles », un tag chacun) ; erreurs prévues des 3 publiés écrites ·
-  **Prochaine action** : après la relecture, simulation `publier-lot`, puis fichier des séries dans un worktree neuf
-  (`../ubumaths-wt-series-6e-triangles-fichier`) · **En attente de David** : relecture (validation 4) des 23
-  brouillons dans `/dev/modeles?noeud=6&statut=draft` · **Pièges en cours** : 0 chapitre de classe lié ; worktree
-  détaché `../ubumaths-wt-series-6e-triangles-migrate` (lien Supabase copié) à retirer · **Worktree / branche** :
-  aucun chantier ouvert.
+- **État** : 23 modèles publiés ; `scripts/series/chapitres/6-triangles.json` (22 séries) simulé contre la prod et
+  essayé en local · **Prochaine action** : après l'écriture par David, vérifier en prod, commiter le fichier avec ses
+  ids, PR, merge, puis finir (journal archivé, journal d'année) · **En attente de David** :
+  `creer-series-chapitre --publier` (chemins absolus du worktree `-fichier`) · **Pièges en cours** : 0 chapitre de
+  classe lié (rien publié) ; worktree détaché `../ubumaths-wt-series-6e-triangles-migrate` à retirer ·
+  **Worktree / branche** : `../ubumaths-wt-series-6e-triangles-fichier`, `feat/series-6e-triangles-fichier`.
 
 ---
 
@@ -250,6 +250,17 @@ Générateurs `questions/series-6e-triangles.py` (23 neufs, préfixes `A-` à `G
   était en retard) : il a poussé aussi `20261215125439_questions_2de_series_droites_rangement_tags` (session des
   droites de 2de, mergée). Vérifié en prod : 23 brouillons sous « triangles », 23 tags.
 
+## Fichier des séries (2026-12-15)
+
+- Relecture (validation 4) : David « je valide » (2026-12-15), aucune correction. Publication des 23 modèles
+  (`publier-lot --publier`, David) : 23/23 publiés, statut relu.
+- `docs/wip/questions/series-6e-triangles-fichier.py` → `scripts/series/chapitres/6-triangles.json` : 22 séries (dont la
+  Préparation), 93 items (89 questions + 4 cartes, comme la composition) ; aucun titre déjà pris dans les fichiers de 6e.
+- Simulation contre la prod : 22 séries prêtes, 0 refus.
+- Essai local (vrai modèle de chapitre en local ; chapitre d'essai dans « 6A West Bay », lien, `source_id` de sa
+  Préparation ; 23 neufs publiés en local) : 22 enregistrées, rattachées, publiées ; relance : rien d'écrit. Page du
+  chapitre côté prof (`--ordi`) : Préparation, trois parties, groupes, bilans en fin de partie, 0 erreur de console.
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé, 7 points, 7 modèles de 6e et 8 de CM exportés et lus ; composition et page publiées.
@@ -258,3 +269,4 @@ Générateurs `questions/series-6e-triangles.py` (23 neufs, préfixes `A-` à `G
 - 2026-12-15 : PR du lot #4138 mergée ; worktree de rangement ouvert.
 - 2026-12-15 : 23 brouillons créés en prod (David) ; migration de rangement écrite, test vert.
 - 2026-12-15 : erreurs des publiés écrites ; PR #4142 mergée ; `db:migrate` fait, rangement vérifié en prod.
+- 2026-12-15 : relecture validée, 23 modèles publiés ; fichier des séries simulé et essayé en local.
