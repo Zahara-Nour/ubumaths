@@ -18,9 +18,8 @@ _Mis à jour le 2026-12-15, après le lot atelier (commit direct sur `main`)._
   Documentation : `pnpm voir … --chrome` (en WebKit, les images différées sortent vides) ; une
   capture ne clique pas (pas d'onglet Géométrie ni Données : un lien `?a=` forgé à la main, JSON
   en base64url préfixé de `0`, porte un atelier fictif). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-atelier` (`docs/doc-en-clair-atelier`,
-  serveur :5177) à retirer ; pour la suite, en créer un neuf (`docs/doc-en-clair-<doc>`) depuis
-  `origin/main`. Restes à retirer avec l'accord de David en fin de chantier : dossier
+  **Worktree / branche** : aucun ; `ubumaths-wt-doc-en-clair-atelier` et sa branche retirés. Pour la suite,
+  en créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord de David en fin de chantier : dossier
   `ubumaths-wt-doc-en-clair-exercices`, ancien `ubumaths-wt-doc-en-clair`
   (`docs/doc-en-clair-fiches` ; son `questions.md` modifié n'est qu'un ancien alignement de
   tableau), branche `docs/doc-en-clair-cahier`.
