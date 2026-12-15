@@ -2,23 +2,23 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot atelier (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot srs (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
-  `exercices` (4), `atelier` (3). ·
-  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi : `srs`, `analytique-prof`,
+  `exercices` (4), `atelier` (3), `srs` (3). ·
+  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi : `analytique-prof`,
   `outils-prof`, `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`,
   `organisation-et-documents`, `export-competences` ; puis les parties de l'élève, puis la
   technique ; puis `pratiques/`. ·
-  **En attente de David** : rien. ·
+  **En attente de David** : D54 (remettre une entrée vers « Mes Révisions » de l'élève, ou laisser en sommeil). ·
   **Pièges** : classes locales aux noms non fictifs → Seconde Locale, jamais une liste ; une
   `zone=` plus haute que l'écran sort blanche ; regarder chaque image ; compte `eleve` = `eleve01` ;
   données locales hors seed listées dans `pratiques/captures-de-la-doc.md` ; rendu de la page
   Documentation : `pnpm voir … --chrome` (en WebKit, les images différées sortent vides) ; une
   capture ne clique pas (pas d'onglet Géométrie ni Données : un lien `?a=` forgé à la main, JSON
   en base64url préfixé de `0`, porte un atelier fictif). ·
-  **Worktree / branche** : aucun ; `ubumaths-wt-doc-en-clair-atelier` et sa branche retirés. Pour la suite,
+  **Worktree / branche** : aucun ; `ubumaths-wt-doc-en-clair-srs` et sa branche retirés. Pour la suite,
   en créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord de David en fin de chantier : dossier
   `ubumaths-wt-doc-en-clair-exercices`, ancien `ubumaths-wt-doc-en-clair`
   (`docs/doc-en-clair-fiches` ; son `questions.md` modifié n'est qu'un ancien alignement de
@@ -440,5 +440,29 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Captures (3, regardées, aucun nom, sans compte) : vue Graphe de `/grapheur?f=x^3-3x` (31 Ko),
   atelier reçu par lien avec la console (33 Ko), téléphone (34 Ko). Liens `?a=` forgés (JSON
   brut, préfixe `0`) : aucune donnée de base nécessaire.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chromium) : texte et images, 0 erreur.
+  Revue : aucune (doc seule).
+
+## Lot srs — `srs.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-srs`. « En clair » écrit sous l'intro d'après un relevé des
+  libellés (agent Sonnet), puis confronté au code par un second agent : 1 fausse (le suivi d'un
+  élève côté prof montre le signal en icône, nom au survol, à côté des réussites corrigées et
+  déclarées, pas du verdict d'acquisition) et 13 imprécisions reprises (Bataille contre le Czar
+  nourrit aussi la mémoire ; « Réveiller » mène au Programme seulement si une carte est due ;
+  récompense : séances de paquet seulement, cap compté sur la journée toutes activités, XP sous
+  plafond, gidouilles même sans XP ; une réaction du Palotin par séance ; questions de cours par
+  leur chapitre si une série publiée les contient ; groupes « En apprentissage » et « Acquise »
+  définis ; motif « sans jamais se tromper » ; copie du prof = mémoire partagée ; page des
+  attributions sans lien ; « Rétention : 90% » encore affiché ; QCM décidé le 2026-11-21).
+- Trouvé hors lot : **V296** (« Mes Révisions » : paquets de chapitre en « URI too long » à 339
+  modèles en local ; prod : 244 au plus), **L200** (paquet du prof attribué jamais vu comme
+  attribué : `is_assigned` lu sur la source), **D54** (« Mes Révisions » de l'élève sans aucun
+  lien d'entrée, en attente de David). Vu à la lecture, non inscrit : l'assignation insère une
+  mémoire « new » par carte, refusée par l'unicité dès qu'un élève connaît un modèle (journalisé,
+  sans effet visible).
+- Captures (3, regardées, aucun nom) : Programme de `eleve01` sur téléphone (40 Ko), séance
+  « À remédier » (25 Ko), « Gestion des decks SRS » du prof (34 Ko, montre L200). Données du seed
+  seulement.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chromium) : texte et images, 0 erreur.
   Revue : aucune (doc seule).
