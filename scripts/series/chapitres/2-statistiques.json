@@ -6,8 +6,10 @@
 	"grade": "2",
 	"niveauxAcceptes": ["3", "4"],
 	"niveauxPreparation": ["4", "3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "07412b4a-e648-447c-8775-7f215aced10c",
 			"title": "2nde · Moyenne · Cours",
 			"series_type": "course",
 			"notion": "moyenne",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "2a3323db-5b44-4fb2-97b9-83cf6bd902f3",
 			"title": "2nde · Moyenne · Méthodes",
 			"series_type": "methods",
 			"notion": "moyenne",
@@ -48,6 +51,7 @@
 			]
 		},
 		{
+			"id": "64ee8ac2-38ca-41c1-afce-76a0d8656a22",
 			"title": "2nde · Moyenne · Applications",
 			"series_type": "applications",
 			"notion": "moyenne",
@@ -78,6 +82,7 @@
 			]
 		},
 		{
+			"id": "42eee6db-0fb8-4448-8df1-be1be3dd64ac",
 			"title": "2nde · Médiane et quartiles · Cours",
 			"series_type": "course",
 			"notion": "Indicateurs",
@@ -129,6 +134,7 @@
 			]
 		},
 		{
+			"id": "0f85d0e4-2fe5-4cbb-8f28-7a6bfdbe0131",
 			"title": "2nde · Médiane et quartiles · Méthodes",
 			"series_type": "methods",
 			"notion": "Indicateurs",
@@ -158,6 +164,7 @@
 			]
 		},
 		{
+			"id": "5f888c8f-56bb-4931-a113-1777b3081372",
 			"title": "2nde · Médiane et quartiles · Applications",
 			"series_type": "applications",
 			"notion": "Indicateurs",
@@ -189,6 +196,7 @@
 			]
 		},
 		{
+			"id": "ca75eed3-38f9-4428-8bd8-d8e552dcbcfd",
 			"title": "2nde · Écart type · Cours",
 			"series_type": "course",
 			"notion": "écart-type",
@@ -212,6 +220,7 @@
 			]
 		},
 		{
+			"id": "21a36468-0d39-4a30-84f6-9c07c4ea55d3",
 			"title": "2nde · Écart type · Applications",
 			"series_type": "applications",
 			"notion": "écart-type",
@@ -229,6 +238,7 @@
 			]
 		},
 		{
+			"id": "6355ce4f-802e-4f8a-a0cc-c0e59fd1f59f",
 			"title": "2nde · Moyenne et écart type en Python · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Indicateurs",
@@ -252,6 +262,7 @@
 			]
 		},
 		{
+			"id": "f34289eb-9f0a-4cf8-8c6c-c5120163488e",
 			"title": "2nde · Comparer deux séries · Cours",
 			"series_type": "course",
 			"notion": "Indicateurs",
@@ -275,6 +286,7 @@
 			]
 		},
 		{
+			"id": "9705d945-2d39-4fc5-b6fc-84417f359970",
 			"title": "2nde · Comparer deux séries · Méthodes",
 			"series_type": "methods",
 			"notion": "Indicateurs",
@@ -292,6 +304,7 @@
 			]
 		},
 		{
+			"id": "7f2cb175-aca8-44cb-a30b-38668287ca57",
 			"title": "2nde · Comparer deux séries · Applications",
 			"series_type": "applications",
 			"notion": "Indicateurs",
@@ -322,6 +335,7 @@
 			]
 		},
 		{
+			"id": "cc47b6cf-1d25-47d8-b769-01512036dee5",
 			"title": "2nde · Comparer deux séries · Problèmes",
 			"series_type": "problems",
 			"notion": "Indicateurs",
@@ -339,6 +353,7 @@
 			]
 		},
 		{
+			"id": "e672b56e-4ed4-4a0b-aee5-16763791bc07",
 			"title": "2nde · Indicateurs de position et de dispersion · Bilan",
 			"series_type": "review",
 			"notion": "Indicateurs",
@@ -461,6 +476,7 @@
 			]
 		},
 		{
+			"id": "3986435b-8a3e-4fc1-ba1f-7a7d1c80c785",
 			"title": "2nde · Histogramme et polygone des fréquences cumulées · Cours",
 			"series_type": "course",
 			"notion": "Représenter des données",
@@ -484,6 +500,7 @@
 			]
 		},
 		{
+			"id": "7b048306-4c44-4ff0-b216-995a42869e44",
 			"title": "2nde · Histogramme et polygone des fréquences cumulées · Applications",
 			"series_type": "applications",
 			"notion": "Représenter des données",
@@ -508,6 +525,7 @@
 			]
 		},
 		{
+			"id": "739d21d4-342c-4492-afc8-154d96065191",
 			"title": "2nde · Moyenne et médiane d'une série en classes · Cours",
 			"series_type": "course",
 			"notion": "Indicateurs",
@@ -531,6 +549,7 @@
 			]
 		},
 		{
+			"id": "00be8dd0-1ccb-4a68-a135-3a99109d46fd",
 			"title": "2nde · Moyenne et médiane d'une série en classes · Méthodes",
 			"series_type": "methods",
 			"notion": "Indicateurs",
@@ -554,6 +573,7 @@
 			]
 		},
 		{
+			"id": "c39cd69d-dbc9-4763-8644-a997596c34fb",
 			"title": "2nde · Moyenne et médiane d'une série en classes · Applications",
 			"series_type": "applications",
 			"notion": "Indicateurs",
@@ -595,6 +615,7 @@
 			]
 		},
 		{
+			"id": "5c4e9c5f-ed65-4375-bc85-e7219f512a2f",
 			"title": "2nde · Moyenne et médiane d'une série en classes · Problèmes",
 			"series_type": "problems",
 			"notion": "Indicateurs",
@@ -612,6 +633,7 @@
 			]
 		},
 		{
+			"id": "761f6e1f-a3de-4dad-b601-027a0adaf178",
 			"title": "2nde · Séries regroupées en classes · Bilan",
 			"series_type": "review",
 			"notion": "Statistiques",
@@ -695,6 +717,7 @@
 			]
 		},
 		{
+			"id": "71fdce08-03f5-48a4-84ad-8be18aefb7ad",
 			"title": "2nde · Préparation · Moyenne, médiane et quartiles (4e, 3e)",
 			"section": "Préparation",
 			"items": [
