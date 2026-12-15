@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phase 0 du lot proposée._
+_Mis à jour le 2026-12-15, phase 0 du lot validée._
 
-- **État** : composition validée ; phase 0 du lot proposée (13 neufs, 8 publiés à compléter) · **Prochaine action** :
-  à la validation, worktree, générateurs, specs, essai local · **En attente de David** : « oui » à la phase 0 ·
-  **Pièges** : bilan 1 rangé sous « tableau de signes » (aucun nœud commun, validé) ·
-  **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
+- **État** : phase 0 validée par David ; lot en cours d'écriture (13 neufs, 8 publiés à compléter) · **Prochaine
+  action** : specs vertes, simulation, essai local, PR du lot · **En attente de David** : rien · **Pièges** : bilan 1
+  rangé sous « tableau de signes » (aucun nœud commun, validé) · **Worktree / branche** :
+  `../ubumaths-wt-series-seconde-signe`, `feat/series-seconde-signe`.
 
 ---
 
@@ -131,3 +131,5 @@ simulation, essai en base locale, brouillons créés en prod par David, migratio
   page.
 - 2026-12-15 : composition validée par David (« oui » aux trois recommandations) ; phase 0 du lot proposée (13 neufs,
   8 publiés à compléter).
+- 2026-12-15 : phase 0 validée par David (« oui ») ; worktree `../ubumaths-wt-series-seconde-signe` (branche
+  `feat/series-seconde-signe`).
