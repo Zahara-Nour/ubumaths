@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > nombre inconnu",
+		"point": "6-142"
+	},
+	"title": "Cours : le schéma en barres",
+	"description": "Carte de cours : une barre par quantité ; même longueur = même quantité ; « n fois plus » = n parts égales ; l’écart au bout de la barre ; accolade = total ; « ? » = ce qu’on cherche ; exemple de Léa et Tom",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment représenter les quantités d'un problème par un schéma en barres ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Une barre par quantité.** Deux barres de **même longueur** représentent la **même quantité**.",
+					"**« n fois plus »** : la barre est faite de **n parts égales** à la barre de l'autre quantité. **« de plus », « de moins »** : l'**écart** se place au bout de la barre.",
+					"L'**accolade** montre le **total** ; le **« ? »** marque ce qu'on cherche.",
+					"**Exemple.** Léa a $3$ fois plus de billes que Tom ; à eux deux, ils en ont $48$.\n\n```schema-barres\nTom : ?\nLéa : ? ; ? ; ?\ntotal : 48 billes\n```\n\nIl y a $4$ parts égales : une part vaut $48 \\div 4 = 12$. Tom a $12$ billes, Léa $3 \\times 12 = 36$ billes.",
+					"**Et avec un écart.** Si Léa a $6$ billes **de plus** que Tom, sa barre est celle de Tom, plus un morceau de $6$ au bout :\n\n```schema-barres\nTom : ? (3)\nLéa : ? (3) ; 6 (1,5)\n```\n\n"
+				]
+			},
+			"hint": "Pense à une barre pour chaque personne : que veut dire « deux barres de même longueur » ?"
+		}
+	],
+	"testSpecs": []
+}

@@ -43,7 +43,7 @@
  *          series-2de-variations, integration-erreurs-tcomp, equa-diff-erreurs-tspe,
  *          vecteurs-erreurs-3, perimetres-aires-erreurs-6, series-2de-statistiques,
  *          densite-erreurs-tcomp, integrales-erreurs-tspe, series-2de-reference,
- *          fonctions-affines-erreurs-3
+ *          fonctions-affines-erreurs-3, algebre-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1023,6 +1023,24 @@ const AJUSTEMENT_ERREURS_TCOMP: readonly string[] = [
 	'f88cc70d-a12d-4481-8943-f0532fabd647' // T_TECHNO « Somme des carrés des écarts à une droite »
 ];
 
+/** Chantier `series-6e-algebre` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Trouver le nombre caché : schémas en barre et motifs » (6e) et dans sa Préparation (CM1, CM2) ;
+ *  rien d'autre ne change */
+const ALGEBRE_ERREURS_6: readonly string[] = [
+	'2af325bb-4e7f-42c2-bb93-c9902bc133d7', // 6 « Schéma en barres : parts égales et un reste »
+	'37dd213b-d85f-4774-8e78-b04bd92f774a', // CM1 « Motif évolutif : les trois étapes suivantes »
+	'399342ff-6732-450e-82a8-7a934cc04ace', // 6 « Schéma en barres : somme et différence »
+	'39bafe0e-3b01-49d8-97d9-a723136a34cf', // 6 « Motif évolutif : trouver la régularité »
+	'4c967bde-dc18-457f-867e-de54f9cc7aae', // 6 « Schéma en barres : deux achats pour deux prix »
+	'a8ec4c14-04c7-4ebe-9a0c-60234ca6784f', // 6 « Répéter à la main une séquence d'instructions »
+	'b28c7f78-5841-4098-955e-16a3df8dca48', // CM1 « Balance : la masse d'un objet »
+	'b47f2699-d908-49bb-aa13-d4ba6ccc350d', // CM1 « Suite de nombres : les trois termes suivants »
+	'c4011427-3b47-4837-9c98-2fe4b0b93cb1', // CM1 « Schéma en barres : le nombre choisi »
+	'd79ea0bc-e25b-4408-9919-50608a10a7ac', // 6 « Schéma en barres : « n fois plus » »
+	'd962df2c-671e-4443-988e-a69b2b8a8bc9', // CM2 « Problèmes algébriques : symboles et schémas »
+	'e97ca3dd-6e83-429b-a81c-3f23d55b9a7c' // 6 « Schéma en barres : trois parts avec des écarts »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1237,6 +1255,10 @@ const LOTS: Record<string, Lot> = {
 	'ajustement-erreurs-tcomp': {
 		dossier: 'scripts/questions/tcomp-series-ajustement-erreurs',
 		cibles: AJUSTEMENT_ERREURS_TCOMP
+	},
+	'algebre-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-algebre-erreurs',
+		cibles: ALGEBRE_ERREURS_6
 	}
 };
 

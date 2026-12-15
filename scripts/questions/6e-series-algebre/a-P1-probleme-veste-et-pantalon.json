@@ -1,0 +1,180 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Premiers pas algébriques > nombre inconnu",
+		"point": "6-142"
+	},
+	"title": "Problème : la veste et le pantalon",
+	"description": "Problème sans schéma donné : un ensemble à T €, la veste coûte d € de plus que le pantalon, trouver les deux prix (valeurs tirées ; erreurs prévues : T ÷ 2, écart ajouté, pas partagé en deux)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une veste et un pantalon coûtent ${{T}}$ € ensemble. La veste coûte ${{d}}$ € de plus que le pantalon.\n\nLe pantalon coûte $?$ €.\n\nLa veste coûte $?$ €.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20..80"
+				},
+				{
+					"name": "h",
+					"expression": "3..15"
+				},
+				{
+					"name": "d",
+					"expression": "eval:2*h"
+				},
+				{
+					"name": "T",
+					"expression": "eval:2*p+d"
+				}
+			],
+			"conditions": ["d<p", "2*p!=3*d"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:T/2}}",
+							"message": "Tu as partagé le total en deux parts égales, mais la veste coûte plus cher que le pantalon : retire d'abord l'écart du total.",
+							"label": "Total ÷ 2"
+						},
+						{
+							"answer": "{{eval:(T+d)/2}}",
+							"message": "Tu as ajouté l'écart au lieu de le retirer : ce calcul donne le prix de la veste, pas celui du pantalon.",
+							"label": "Écart ajouté"
+						},
+						{
+							"answer": "{{eval:T-d}}",
+							"message": "Tu as bien retiré l'écart du total, mais il reste le prix de deux pantalons : partage encore en deux.",
+							"label": "Pas partagé en deux"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:p+d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:T/2+d}}",
+							"message": "Tu as partagé le total en deux avant de t'occuper de l'écart : retire d'abord l'écart, partage en deux, puis ajoute l'écart pour la veste.",
+							"label": "Total ÷ 2 puis + écart"
+						},
+						{
+							"answer": "{{eval:(T-d)/2}}",
+							"message": "Tu as trouvé le prix du pantalon : la veste coûte l'écart de plus.",
+							"label": "Prix du pantalon"
+						},
+						{
+							"answer": "{{eval:T-d}}",
+							"message": "Tu as retiré l'écart du total, mais il reste deux parts égales : partage en deux, puis ajoute l'écart pour la veste.",
+							"label": "Pas partagé en deux"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Le schéma.** Une barre pour le pantalon ; celle de la veste est aussi longue, plus l'écart de ${{d}}$ € au bout.\n\n```schema-barres\nPantalon : ? (3)\nVeste : ? (3) ; {{d}} (1,5)\ntotal : {{T}} €\n```\n\n",
+					"**Deux parts égales.** On enlève l'écart du total : ${{T}} - {{d}} = {{eval:T-d}}$. Il reste deux barres égales.",
+					"**Le pantalon.** ${{eval:T-d}} \\div 2 = \\textcolor{{{color:primary.0}}}{{{p}}}$ €.",
+					"**La veste.** ${{p}} + {{d}} = \\textcolor{{{color:primary.0}}}{{{eval:p+d}}}$ €."
+				]
+			},
+			"hint": "Dessine une barre pour chaque vêtement. Que reste-t-il si tu enlèves du total le morceau qui dépasse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 45 ; 57",
+			"variationIndex": 0,
+			"variables": {
+				"p": "45",
+				"h": "6"
+			},
+			"answers": ["45", "57"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as partagé le total en deux parts égales, mais la veste coûte plus cher que le pantalon : retire d'abord l'écart du total.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "45",
+				"h": "6"
+			},
+			"answers": ["51", "57"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé le total en deux parts égales, mais la veste coûte plus cher que le pantalon : retire d'abord l'écart du total."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as ajouté l'écart au lieu de le retirer : ce calcul donne le prix de la veste, pas celui du pantalon.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "45",
+				"h": "6"
+			},
+			"answers": ["57", "57"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté l'écart au lieu de le retirer : ce calcul donne le prix de la veste, pas celui du pantalon."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as bien retiré l'écart du total, mais il reste le prix de deux pantalons : partage encore en deux.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "45",
+				"h": "6"
+			},
+			"answers": ["90", "57"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as bien retiré l'écart du total, mais il reste le prix de deux pantalons : partage encore en deux."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as partagé le total en deux avant de t'occuper de l'écart : retire d'abord l'écart, partage en deux, puis ajoute l'écart pour la veste.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "45",
+				"h": "6"
+			},
+			"answers": ["45", "63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as partagé le total en deux avant de t'occuper de l'écart : retire d'abord l'écart, partage en deux, puis ajoute l'écart pour la veste."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as trouvé le prix du pantalon : la veste coûte l'écart de plus.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "45",
+				"h": "6"
+			},
+			"answers": ["45", "45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le prix du pantalon : la veste coûte l'écart de plus."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as retiré l'écart du total, mais il reste deux parts égales : partage en deux, puis ajoute l'écart pour la veste.",
+			"variationIndex": 0,
+			"variables": {
+				"p": "45",
+				"h": "6"
+			},
+			"answers": ["45", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré l'écart du total, mais il reste deux parts égales : partage en deux, puis ajoute l'écart pour la veste."
+			}
+		}
+	]
+}
