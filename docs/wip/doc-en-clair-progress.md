@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot descente (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot grand-prix (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
   `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3), `outils-prof` (1),
   `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
-  (0 : pas d'écran à elle), `descente` (1). ·
+  (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3). ·
   **Prochaine action** : parties de l'élève, dans cet ordre (choisi par la session) :
-  `grand-prix`, `bataille-czar`, `buddy-palotins`, `mathoux`, `univers-chiphre`, puis
+  `bataille-czar`, `buddy-palotins`, `mathoux`, `univers-chiphre`, puis
   outils (`calculatrice`, `grapheur`, `dictionnaire`, `simulateur-moyennes`, `blockly`) ; puis la
   technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
@@ -21,10 +21,12 @@ _Mis à jour le 2026-12-15, après le lot descente (commit direct sur `main`)._
   regarder chaque image ; compte `eleve` = `eleve01` ; données locales hors seed listées dans
   `pratiques/captures-de-la-doc.md` ; rendu de la page Documentation : `pnpm voir
 /dashboard/admin/docs/systeme/<doc> --compte admin --ordi --chrome` ; une capture ne clique pas
-  (classe retenue par le navigateur : page des avertissements non photographiable). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-descente`. Pour la suite, en
+  (classe retenue par le navigateur : page des avertissements non photographiable) ; la course
+  `9a000000-…-0001` en salle d'attente occupe la Seconde Locale : une bataille contre le Czar ne
+  s'y lance pas tant qu'elle existe (pour `bataille-czar` : la supprimer, ou insérer la bataille). ·
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-grand-prix`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -643,4 +645,28 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   `be570000-…-0001` d'`eleve01` (aucune Bête en local avant).
 - Capture (1, regardée, aucun nom) : le combat sur téléphone (31 Ko).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot grand-prix — `grand-prix.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-grand-prix`. « En clair » écrit sous l'intro d'après les
+  libellés relevés dans les écrans (fenêtre de lancement, tableau, pages de l'élève) et les ADR
+  0051, 0052, 0056 ; confronté au code par un agent Sonnet : aucune fausse, 3 imprécisions
+  corrigées (au moins 120 questions tirées d'avance, puis reprise au début, pas un tour de plus ;
+  auteur du rapport de signalement tranché le 2026-12-12 ; question sautée au premier signalement
+  seulement). Ajouts : reprise après rechargement, retardataire refusé, traces gardées après un
+  abandon, revue des questions effacée avec la course, place = celle de l'écurie.
+- Écart ADR / écran noté dans les améliorations : l'ADR 0052 dit « le prof voit qui est qui »
+  (droits de la base), aucune page ne le montre. Non inscrit au registre : à David de dire si
+  c'est un manque.
+- Améliorations : charge sur la base (journal `grand-prix-requetes`), salle d'attente oubliée,
+  rapport sans la réponse de l'élève, V309. Aucune inventée.
+- Trouvé à la capture : **V309** (« Tu cours pour l'écurie a · sandomir », `toLowerCase`), au
+  registre et dans les améliorations.
+- Données locales ajoutées (fictives, listées dans `pratiques/captures-de-la-doc.md`) : la course
+  `9a000000-…-0001` en salle d'attente dans la Seconde Locale.
+- Captures (3, regardées, aucun nom) : tableau en attente (26 Ko), « Rejoindre la course » sur
+  téléphone (28 Ko), attente du départ d'`eleve01` (34 Ko). La fenêtre de lancement, la piste et
+  le podium ne se photographient pas (clics, course partie).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
   console. Revue : aucune (doc seule).
