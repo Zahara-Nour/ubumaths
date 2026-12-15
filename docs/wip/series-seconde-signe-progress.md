@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR du lot ouverte._
+_Mis à jour le 2026-12-15, PR du lot #4173 mergée._
 
-- **État** : lot écrit et vérifié (13 neufs, 8 publiés complétés), PR du lot en cours · **Prochaine action** : après
-  le merge, worktree de rangement : David lance `create-questions --publier` puis `update-published-questions --lot
-series-2de-signe --publier` ; migration de rangement · **En attente de David** : ces deux écritures en prod ·
+- **État** : lot mergé (#4173) ; rien encore écrit en prod · **Prochaine action** : vérifier en prod les 13
+  brouillons (ids écrits dans `scripts/questions/2-series-signe/` du worktree de rangement) et les 8 publiés modifiés,
+  puis migration de rangement (`migration-rangement.ts --nom 2de_series_signe`), test d'intégration, `security-auditor`,
+  PR · **En attente de David** : `create-questions --dir …/2-series-signe --publier` et
+  `update-published-questions --lot series-2de-signe --publier`, depuis le worktree de rangement (commandes données) ·
   **Pièges** : bilan 1 rangé sous « tableau de signes » (validé) ; 10 variations de tableaux de signes reçoivent des
-  `blanks` vides (nécessaires aux erreurs prévues) · **Worktree / branche** : `../ubumaths-wt-series-seconde-signe`,
-  `feat/series-seconde-signe`.
+  `blanks` vides · **Worktree / branche** : `../ubumaths-wt-series-seconde-signe-rangement`,
+  `feat/series-seconde-signe-rangement`.
 
 ---
 
@@ -150,3 +152,5 @@ simulation, essai en base locale, brouillons créés en prod par David, migratio
   pour une pente ±1 : 58 %). Contrôle de diff : seuls `expectedErrors`, des `blanks` vides sur les 10 variations à
   tableau (sans eux, « Blank count mismatch ») et des specs ajoutées. Simulation : 8 cibles, aucun refus. Conflit
   avec `main` dans `update-published-questions.ts` résolu en gardant tous les lots, simulation rejouée.
+- 2026-12-15 : #4173 mergée (CI verte). Worktree de rangement `ubumaths-wt-series-seconde-signe-rangement` ; simulation
+  `create-questions` : 13 à créer. Commandes d'écriture en prod données à David.
