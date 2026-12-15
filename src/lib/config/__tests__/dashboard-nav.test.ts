@@ -203,6 +203,16 @@ describe('isNavLinkActive', () => {
 		}
 	});
 
+	it('surligne « Mon travail » sur Mes révisions, qui s’ouvre depuis lui (D54)', () => {
+		for (const pathname of [
+			'/dashboard/revisions',
+			'/dashboard/revisions/decks/programme',
+			'/dashboard/revisions/decks/00000000-0000-4000-8000-0000000000a1/study'
+		]) {
+			expect(isNavLinkActive('/dashboard/student/work', pathname), pathname).toBe(true);
+		}
+	});
+
 	it('surligne « Messages » sur toute la messagerie (V104)', () => {
 		for (const pathname of ['/messages', '/messages/inbox', '/messages/compose']) {
 			expect(isNavLinkActive('/messages', pathname), pathname).toBe(true);
