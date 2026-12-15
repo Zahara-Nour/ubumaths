@@ -2,14 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : rangement et erreurs des publiés en prod, relecture demandée._
+_Clos le 2026-12-15._
 
-- **État** : 30 brouillons rangés en prod (migration appliquée, 30/30 avec nœud et point) ; erreurs prévues des
-  11 publiés écrites en prod · **Prochaine action** : après la relecture, `publier-lot.ts --dir
-scripts/questions/6e-series-probabilites --publier` (David, depuis le dépôt principal), puis fichier des séries
-  dans un worktree neuf `ubumaths-wt-series-6e-probabilites-fichier` (fichier déjà sur `main`, sans ids)
-  · **En attente de David** : relecture des 30 dans `/dev/modeles?noeud=6&statut=draft` · **Pièges en cours** :
-  C1, C2, M1 sont aussi CM2 · **Worktree** : aucun.
+- **État** : chantier fini — 24 séries en prod (23 du bloc + 1 de Préparation), rattachées au modèle de chapitre
+  (0 chapitre de classe lié) ; 30 modèles neufs publiés ; erreurs prévues de 11 publiés · **Prochaine action** :
+  aucune · **En attente de David** : rien · **Worktree** : aucun.
 
 ---
 
@@ -47,7 +44,7 @@ v6, 6cabd2db v4-v5, 9d601156 v5, 04cccd58 v3 en ont) ; liste dans `ERREURS_A_ECR
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-15)
 
-Données : [`questions/series-6e-probabilites-composition.py`](questions/series-6e-probabilites-composition.py)
+Données : [`questions/series-6e-probabilites-composition.py`](../../wip/questions/series-6e-probabilites-composition.py)
 (séries, modèles × quantité, variations, à écrire, notes, écartés ; totaux par le script). Page à cocher par
 série : https://claude.ai/artifact/5xT95NMJ2esXtm7qgVs3Ao (capacité `db`).
 
@@ -289,3 +286,4 @@ cd /Users/david/Coding/js/ubumaths-wt-series-6e-probabilites && pnpm tsx scripts
 - 2026-12-15 : 30 brouillons en prod (David) ; migration de rangement ; erreurs des 11 publiés ; fichier des séries essayé en local (24 séries) ; PR du lot.
 - 2026-12-15 : PR #4165 mergée (job rouge hors sujet relancé, merge à la main : diff trop gros).
 - 2026-12-15 : `db:migrate` (avec la racine carrée 3e, session prévenue) ; rangement vérifié ; erreurs des 11 publiés en prod.
+- 2026-12-15 : relecture validée, 30 modèles publiés (David) ; 24 séries créées en prod (David), vérifiées (24 rattachements, 23 typées avec notion et partie) ; chapitre clos, journal archivé.
