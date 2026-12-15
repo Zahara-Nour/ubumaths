@@ -397,7 +397,7 @@ describe('Palotins et cartes VIP', () => {
 		for (const qui of [ABSENT, HORS_CLASSE]) {
 			const p = plan.palotins.find((l) => l.student_id === qui);
 			expect(p?.xp, qui).toBe(0);
-			expect(p?.chosen_at, qui).toBeUndefined();
+			expect(p?.chosen_at, qui).toBeNull();
 		}
 		for (const p of plan.palotins) {
 			expect(p.level).toBe(niveauPalotin(p.xp as number));

@@ -554,6 +554,8 @@ export function planJeux(c: ContexteJeux) {
 			last_xp_date: jourParis(t0 - entier(1, 3) * JOUR),
 			change_count: r() < 0.2 ? 1 : 0,
 			equipped_skin_id: tenues.length > 0 && r() < 0.6 ? choisir(tenues).id : null,
+			// Vide : Palotin pas encore choisi par l'élève (bandeau « Choisis ton Palotin »)
+			chosen_at: null,
 			created_at: iso(t0 - entier(20, 60) * JOUR)
 		});
 	}
@@ -572,6 +574,7 @@ export function planJeux(c: ContexteJeux) {
 			last_xp_date: null,
 			change_count: 0,
 			equipped_skin_id: null,
+			chosen_at: null,
 			created_at: iso(t0 - entier(20, 60) * JOUR)
 		});
 	}
