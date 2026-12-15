@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, rangement appliqué en prod._
+_Mis à jour le 2026-12-15, chantier clos._
 
-- **État** : 14 brouillons rangés en prod (nœud et point de la phase 0, relus) · **Prochaine action** : sur « je valide »
-  de David, `publier-lot` en simulation puis `--publier` par David, puis `update-published-questions --lot
-grands-nombres-erreurs-tspe --publier` par David (depuis le dépôt principal), puis le fichier des séries ·
-  **En attente de David** : relecture validée (« je valide ») ; `publier-lot --publier` et `update-published-questions --publier` · **Pièges** :
-  aucun · **Worktree / branche** : aucun (le fichier des séries se fera dans
-  `../ubumaths-wt-series-tspe-grands-nombres-fichier`).
+- **État** : **fait**. 14 modèles neufs publiés, erreurs prévues de 20 publiés en prod, 28 séries enregistrées et
+  rattachées au modèle de chapitre (#4127, #4134) · **Prochaine action** : aucune · **En attente de David** : rien ·
+  **Pièges** : modèle de chapitre en `draft`, sans chapitre de classe lié : les séries ne sont publiées nulle part
+  tant qu'une classe n'est pas liée · **Worktree / branche** : aucun.
 
 ---
 
@@ -47,7 +45,7 @@ comp.) et 23 de 1re spé (espérance, variance, pour la Préparation) : 57 expor
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-15)
 
-Données : [`questions/series-tspe-grands-nombres-composition.py`](questions/series-tspe-grands-nombres-composition.py)
+Données : [`questions/series-tspe-grands-nombres-composition.py`](../../wip/questions/series-tspe-grands-nombres-composition.py)
 (27 séries du bloc, 157 questions ; 1 Préparation, 8 questions ; compte du script). Page à cocher, une fiche par modèle
 publié retenu, dans l'ordre des séries : https://claude.ai/artifact/Qc4EGMGWVAEwjijMQmgNR3 (capacité `db`).
 
@@ -141,14 +139,14 @@ Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`
 
 ## Lot écrit (2026-12-15)
 
-- Générateur [`questions/series-tspe-grands-nombres.py`](questions/series-tspe-grands-nombres.py) → 14 fichiers dans
+- Générateur [`questions/series-tspe-grands-nombres.py`](../../wip/questions/series-tspe-grands-nombres.py) → 14 fichiers dans
   `scripts/questions/tspe-series-grands-nombres/`. `question:specs` : 14 en code 0, specs vertes, tirages réussis, aucun
   avertissement. Deux messages réécrits par le juge (`1-\alpha` → `1 - \alpha` ; formule de N6 v2 remplacée par des mots).
 - Simulation `create-questions` contre la prod : 14 à créer, 0 déjà en base.
 - Essai local (copie, ids locaux) : 14 créés ; aperçus admin des 14 (`pnpm voir --compte admin`) : 0 erreur de console
   (sauf le script d'analytique de Vercel, 403). Le verso d'une carte s'affiche en miroir dans la capture WebKit, pas en
   Chromium ; le composant a déjà `-webkit-backface-visibility`.
-- Fichier des séries : générateur [`questions/series-tspe-grands-nombres-fichier.py`](questions/series-tspe-grands-nombres-fichier.py)
+- Fichier des séries : générateur [`questions/series-tspe-grands-nombres-fichier.py`](../../wip/questions/series-tspe-grands-nombres-fichier.py)
   (ids des 37 publiés lus en prod) : **28 séries, 165 items** (157 du bloc, cartes comprises, + 8 de Préparation).
   Essai local sur une copie : vrai modèle `ca3db65f` présent en local, chapitre d'essai `9a0d0e55-…-c1` dans la classe
   locale de Tle spé, Préparation reliée à celle du modèle ; 28 enregistrées, 28 rattachées, 28 publiées ; relance :
@@ -158,8 +156,8 @@ Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`
   `grands-nombres-erreurs-tspe` déclaré dans `update-published-questions.ts` (sortie
   `scripts/questions/tspe-series-grands-nombres-erreurs/`).
 - Erreurs prévues des 20 publiés : deux générateurs, un par partie
-  ([`…-erreurs-a.py`](questions/series-tspe-grands-nombres-erreurs-a.py),
-  [`…-erreurs-b.py`](questions/series-tspe-grands-nombres-erreurs-b.py)), écrits par deux agents `pedagogy-expert`.
+  ([`…-erreurs-a.py`](../../wip/questions/series-tspe-grands-nombres-erreurs-a.py),
+  [`…-erreurs-b.py`](../../wip/questions/series-tspe-grands-nombres-erreurs-b.py)), écrits par deux agents `pedagogy-expert`.
   Chaque erreur est vérifiée en fractions exactes sur tous les tirages (ni la bonne réponse, ni une autre erreur
   active) ; celles qui coïncideraient sur quelques tirages sont gardées par `{{if}}`. Messages en mots, sans formule.
   **148 erreurs** ajoutées, 3 par case (4 sur `f55ce309` v1). Aucune case à écriture laissée sans erreur ; les cases
@@ -191,3 +189,28 @@ Le lot part sans l'avertissement « aucune erreur prévue » de `question:specs`
   « tout ou rien » passée). Prod (lecture) : nos 14 modèles rangés, un point chacun (celui de la phase 0), brouillons.
 - Relecture des 14 brouillons : validée par David (« je valide », 2026-12-15). `publier-lot` en simulation : 14 passent.
   `update-published-questions --lot grands-nombres-erreurs-tspe` resimulé depuis `main` : 20 cibles, specs vertes.
+- Publication des 14 par David (`publier-lot --publier`) : 14/14, statut relu. `update-published-questions --lot
+grands-nombres-erreurs-tspe --publier` par David : 20 cibles, 20 modifiées, relues conformes.
+
+## Fichier des séries (2026-12-15)
+
+- Worktree `../ubumaths-wt-series-tspe-grands-nombres-fichier` (créé depuis `origin/main` : le dépôt principal était au
+  milieu d'un commit d'une autre session). Générateur → `scripts/series/chapitres/T_SPE-grands-nombres.json` : 28
+  séries (27 du bloc, 1 de Préparation), 165 items, `niveauxAcceptes: ["1_SPE", "T_COMP"]`,
+  `niveauxPreparation: ["1_SPE"]`. Simulation contre la prod : 28 prêtes, 0 refus, 0 chapitre lié.
+- `creer-series-chapitre --publier` par David : 28 enregistrées, 28 rattachées au modèle, 0 publication (aucun chapitre
+  de classe lié). Prod (lecture) : 28 séries, 28 rattachements ; les 27 du bloc ont notion et partie.
+- PR #4134 mergée par `pr:merger`.
+
+## Clôture (2026-12-15)
+
+- `ec2ccb2b` (1re spé, publié, dans une série de `1_SPE-quantifier-le-hasard`) : `\textcolor` hors `$`, inscrit au
+  registre (V297).
+- Découpage recompté : 27 séries du bloc + 1 Préparation validées, 28 en prod.
+- Journal d'année : chapitre 14 coché, ligne « Préparations à revoir » remplie. Tle spé est la dernière année : pas de
+  Préparation d'un niveau suivant à relire.
+- Skill `series-chapitre` : 3 pièges ajoutés (migration d'une autre session mergée entre la simulation `--dry-run` et
+  le `db push` ; contrôle de CI rouge par le port 54322 du runner, à relancer quand le run est fini ; verso de carte en
+  miroir dans `pnpm voir` WebKit).
+- Docs produites : ce journal, `docs/wip/questions/series-tspe-grands-nombres*.py` (composition, lot, erreurs a et b,
+  fichier). Rien de neuf dans `docs/systeme/`.
