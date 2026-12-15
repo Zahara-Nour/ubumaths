@@ -1,0 +1,60 @@
+{
+	"id": "3ba04fe9-6ebc-46fa-ba20-96254d15d742",
+	"rangement": {
+		"noeud": "Algèbre > Équations : produit et quotient > x² = a",
+		"point": "3-008"
+	},
+	"title": "Méthode : les étapes pour résoudre une équation avec x²",
+	"description": "Étapes à ranger : isoler 2x², puis x², signe, solutions",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut résoudre l'équation $2x^2-18=0$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- $2x^2=18$ (on ajoute $18$ aux deux membres).\n- $x^2=9$ (on divise les deux membres par $2$).\n- $9>0$ : l'équation a deux solutions.\n- $x=3$ ou $x=-3$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On isole $x^2$ (d'abord le terme $2x^2$, puis $x^2$), puis on regarde le signe : $x^2=9$ et $9>0$.",
+					"Les solutions sont $\\textcolor{{{color:primary.0}}}{3}$ et $\\textcolor{{{color:primary.0}}}{-3}$."
+				]
+			},
+			"hint": "On ne peut prendre la racine carrée que lorsque $x^2$ est seul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

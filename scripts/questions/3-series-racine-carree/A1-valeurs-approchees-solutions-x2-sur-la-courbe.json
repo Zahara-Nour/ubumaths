@@ -1,0 +1,150 @@
+{
+	"id": "c86cc8ab-5598-4623-88c2-7b29bb7afc58",
+	"rangement": {
+		"noeud": "Fonctions > Fonction carré > x² = k, x² < k",
+		"point": "3-053"
+	},
+	"title": "Valeurs approchées des solutions de x² = a sur la courbe",
+	"description": "Lire sur la courbe des valeurs approchées des solutions de x² = a (pièges : solution négative oubliée, ±a, ±a²)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a tracé la courbe de la fonction carré et la droite d'équation $y={{a}}$.\n\n```courbe\nx: -4 ; 4\ny: -2 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{a}}   rouge   pointillé\ntaille: moyenne\ndescription: Courbe de la fonction carré et droite horizontale y = {{a}} en pointillé, qui la coupe en deux points.\n```\n\nLes solutions de l'équation $x^2={{a}}$ sont environ :\n\n```choix\n- ${{eval:-round(10*sqrt(a))/10;d}}$ et ${{eval:round(10*sqrt(a))/10;d}}$\n- ${{eval:round(10*sqrt(a))/10;d}}$ seulement\n- $-{{a}}$ et ${{a}}$\n- $-{{eval:a*a}}$ et ${{eval:a*a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les **abscisses** des points où la droite $y={{a}}$ coupe la courbe.\n\n```courbe\nx: -4 ; 4\ny: -2 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{a}}   rouge   pointillé\npoints: A({{eval:-round(10*sqrt(a))/10;d}} ; {{a}}), B({{eval:round(10*sqrt(a))/10;d}} ; {{a}})\ntaille: moyenne\ndescription: Courbe de la fonction carré et droite y = {{a}}, qui la coupe en A et B.\n```",
+					"On lit environ $\\textcolor{{{color:primary.0}}}{{{eval:-round(10*sqrt(a))/10;d}}}$ et $\\textcolor{{{color:primary.0}}}{{{eval:round(10*sqrt(a))/10;d}}}$ : ce sont $-\\sqrt{ {{a}} }$ et $\\sqrt{ {{a}} }$."
+				]
+			},
+			"hint": "Repère où la droite coupe la courbe, puis descends vers l'axe des abscisses."
+		},
+		{
+			"statement": "On a tracé la courbe de la fonction carré et la droite d'équation $y={{a}}$.\n\n```courbe\nx: -4 ; 4\ny: -2 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{a}}   rouge   pointillé\ntaille: moyenne\ndescription: Courbe de la fonction carré et droite horizontale y = {{a}} en pointillé, qui la coupe en deux points.\n```\n\nLes antécédents de ${{a}}$ par la fonction carré sont environ :\n\n```choix\n- ${{eval:-round(10*sqrt(a))/10;d}}$ et ${{eval:round(10*sqrt(a))/10;d}}$\n- ${{eval:round(10*sqrt(a))/10;d}}$ seulement\n- ${{eval:a*a}}$\n- $-{{a}}$ et ${{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les **abscisses** des points où la droite $y={{a}}$ coupe la courbe.\n\n```courbe\nx: -4 ; 4\ny: -2 ; 10\ngrille: 1 ; 1\nf(x) = x^2   bleu   nom=C_f\ng(x) = {{a}}   rouge   pointillé\npoints: A({{eval:-round(10*sqrt(a))/10;d}} ; {{a}}), B({{eval:round(10*sqrt(a))/10;d}} ; {{a}})\ntaille: moyenne\ndescription: Courbe de la fonction carré et droite y = {{a}}, qui la coupe en A et B.\n```",
+					"On lit environ $\\textcolor{{{color:primary.0}}}{{{eval:-round(10*sqrt(a))/10;d}}}$ et $\\textcolor{{{color:primary.0}}}{{{eval:round(10*sqrt(a))/10;d}}}$ : ce sont $-\\sqrt{ {{a}} }$ et $\\sqrt{ {{a}} }$."
+				]
+			},
+			"hint": "Repère où la droite coupe la courbe, puis descends vers l'axe des abscisses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "±√5 ≈ ±2,2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : √5 seul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ±5",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ±25",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "±√7 ≈ ±2,6",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : √7 seul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 49",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ±7",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

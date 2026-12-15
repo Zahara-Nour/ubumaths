@@ -1,0 +1,191 @@
+{
+	"id": "0e696da4-eb55-4a3a-9df2-84a853c59525",
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle non bornée",
+		"point": "3-049"
+	},
+	"title": "Approcher une racine carrée par balayage",
+	"description": "Balayage en Scratch : partie entière de √a (x − 1), valeur par excès au dixième (n ÷ 10)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Ce programme cherche une valeur approchée de $\\sqrt{ {{a}} }$.\n\n```scratch\nmettre [x v] à (0)\nrépéter jusqu'à ce que <((x) * (x)) > [{{a}}]>\najouter (1) à [x v]\nfin\ndire ((x) - (1))\n```\n\nÀ la fin, le programme dit $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..99"
+				}
+			],
+			"conditions": ["floor(sqrt(a))^2 != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(sqrt(a))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(sqrt(a))+1}}",
+							"message": "À la fin de la boucle, $x\\times x$ dépasse le nombre : le programme dit $x - 1$, la dernière valeur dont le carré ne dépasse pas.",
+							"label": "Le − 1 oublié"
+						},
+						{
+							"answer": "{{eval:floor(sqrt(a))-1}}",
+							"message": "Fais tourner la boucle tour par tour : elle s'arrête au premier $x$ dont le carré dépasse le nombre, pas avant.",
+							"label": "Un tour de moins"
+						},
+						{
+							"answer": "{{eval:a/2;d}}",
+							"message": "Le programme ne divise pas par $2$ : il essaie $0$, $1$, $2$… jusqu'à ce que $x\\times x$ dépasse le nombre.",
+							"label": "Moitié du nombre"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle essaie $x=0$, $1$, $2$… et s'arrête au premier $x$ tel que $x\\times x>{{a}}$ : $x={{eval:floor(sqrt(a))+1}}$, car ${{eval:floor(sqrt(a))}}^2={{eval:floor(sqrt(a))^2}}\\leqslant{{a}}$ et ${{eval:floor(sqrt(a))+1}}^2={{eval:(floor(sqrt(a))+1)^2}}>{{a}}$.",
+					"Le programme dit $x-1=\\textcolor{{{color:primary.0}}}{ {{eval:floor(sqrt(a))}} }$ : la partie entière de $\\sqrt{ {{a}} }$, car ${{eval:floor(sqrt(a))}}\\leqslant\\sqrt{ {{a}} }<{{eval:floor(sqrt(a))+1}}$."
+				]
+			},
+			"hint": "Écris les carrés $0$, $1$, $4$, $9$, $16$… et repère le premier qui dépasse."
+		},
+		{
+			"statement": "Ce programme cherche une valeur approchée de $\\sqrt{ {{a}} }$ au dixième.\n\n```scratch\nmettre [n v] à (0)\nrépéter jusqu'à ce que <((n) * (n)) > [{{eval:100*a}}]>\najouter (1) à [n v]\nfin\ndire ((n) / (10))\n```\n\nÀ la fin, le programme dit $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..30"
+				}
+			],
+			"conditions": ["floor(sqrt(a))^2 != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(floor(sqrt(100*a))+1)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(sqrt(100*a))/10;d}}",
+							"message": "La boucle s'arrête au premier $n$ dont le carré dépasse : c'est la valeur approchée **par excès**, pas celle juste en dessous.",
+							"label": "Valeur par défaut"
+						},
+						{
+							"answer": "{{eval:floor(sqrt(100*a))+1}}",
+							"message": "Le programme dit $n\\div10$, pas $n$ : n'oublie pas la division.",
+							"label": "Division par 10 oubliée"
+						},
+						{
+							"answer": "{{eval:a/2;d}}",
+							"message": "Le programme ne divise pas par $2$ : il essaie $0$, $1$, $2$… jusqu'à ce que $x\\times x$ dépasse le nombre.",
+							"label": "Moitié du nombre"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n\\times n>{{eval:100*a}}$ revient à $\\left(\\dfrac{n}{10}\\right)^2>{{a}}$ : la boucle s'arrête au premier $n$ tel que $\\dfrac{n}{10}$ dépasse $\\sqrt{ {{a}} }$.",
+					"${{eval:floor(sqrt(100*a))}}^2={{eval:floor(sqrt(100*a))^2}}\\leqslant{{eval:100*a}}$ et ${{eval:floor(sqrt(100*a))+1}}^2={{eval:(floor(sqrt(100*a))+1)^2}}>{{eval:100*a}}$ : la boucle s'arrête à $n={{eval:floor(sqrt(100*a))+1}}$.",
+					"Le programme dit $\\textcolor{{{color:primary.0}}}{ {{eval:(floor(sqrt(100*a))+1)/10;d}} }$, valeur approchée de $\\sqrt{ {{a}} }$ par excès au dixième."
+				]
+			},
+			"hint": "Compare $n\\times n$ et $100\\times{{a}}$ : c'est comparer $\\dfrac{n}{10}$ et $\\sqrt{ {{a}} }$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : a = 40",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : − 1 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À la fin de la boucle, $x\\times x$ dépasse le nombre : le programme dit $x - 1$, la dernière valeur dont le carré ne dépasse pas."
+			}
+		},
+		{
+			"description": "Erreur : un tour de moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais tourner la boucle tour par tour : elle s'arrête au premier $x$ dont le carré dépasse le nombre, pas avant."
+			}
+		},
+		{
+			"description": "Erreur : moitié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme ne divise pas par $2$ : il essaie $0$, $1$, $2$… jusqu'à ce que $x\\times x$ dépasse le nombre."
+			}
+		},
+		{
+			"description": "v1 : a = 7",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : par défaut",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boucle s'arrête au premier $n$ dont le carré dépasse : c'est la valeur approchée **par excès**, pas celle juste en dessous."
+			}
+		},
+		{
+			"description": "Erreur : sans ÷ 10",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme dit $n\\div10$, pas $n$ : n'oublie pas la division."
+			}
+		},
+		{
+			"description": "Erreur : moitié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le programme ne divise pas par $2$ : il essaie $0$, $1$, $2$… jusqu'à ce que $x\\times x$ dépasse le nombre."
+			}
+		}
+	]
+}
