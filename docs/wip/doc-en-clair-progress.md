@@ -2,26 +2,27 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot exercices et la PR #4125 (image en grand au clic)._
+_Mis à jour le 2026-12-15, après le lot atelier (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
-  `exercices` (4). ·
-  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi : `atelier`, `srs`,
-  `analytique-prof`, `outils-prof`, `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`,
+  `exercices` (4), `atelier` (3). ·
+  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi : `srs`, `analytique-prof`,
+  `outils-prof`, `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`,
   `organisation-et-documents`, `export-competences` ; puis les parties de l'élève, puis la
   technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs → Seconde Locale, jamais une liste ; une
   `zone=` plus haute que l'écran sort blanche ; regarder chaque image ; compte `eleve` = `eleve01` ;
   données locales hors seed listées dans `pratiques/captures-de-la-doc.md` ; rendu de la page
-  Documentation : `pnpm voir … --chrome` (en WebKit, les images différées sortent vides). ·
-  **Worktree / branche** : aucun pour la suite : en créer un neuf (`docs/doc-en-clair-<doc>`)
-  depuis `origin/main`. `ubumaths-wt-doc-en-clair-exercices` retiré par `pr:merger` (#4125), mais
-  son dossier reste (`.svelte-kit`, `.vite` : à effacer avec l'accord de David) et son lien `:8444`
-  reste listé (serveur arrêté). L'ancien `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`,
-  copies identiques à `main`) et la branche `docs/doc-en-clair-cahier` : à retirer avec l'accord de
-  David en fin de chantier.
+  Documentation : `pnpm voir … --chrome` (en WebKit, les images différées sortent vides) ; une
+  capture ne clique pas (pas d'onglet Géométrie ni Données : un lien `?a=` forgé à la main, JSON
+  en base64url préfixé de `0`, porte un atelier fictif). ·
+  **Worktree / branche** : aucun ; `ubumaths-wt-doc-en-clair-atelier` et sa branche retirés. Pour la suite,
+  en créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord de David en fin de chantier : dossier
+  `ubumaths-wt-doc-en-clair-exercices`, ancien `ubumaths-wt-doc-en-clair`
+  (`docs/doc-en-clair-fiches` ; son `questions.md` modifié n'est qu'un ancien alignement de
+  tableau), branche `docs/doc-en-clair-cahier`.
 
 ## Demande de David (2026-12-14)
 
@@ -425,3 +426,19 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   un bouton « Agrandir l’image : … » ; `DocArticle.svelte` l'ouvre dans une fenêtre (95 % × 85 %
   de l'écran, texte en légende). Vu à l'écran (Playwright Chromium) : clic, clavier, Échap, 0
   erreur. Revue `code-reviewer` (Sonnet) : rien de bloquant. Mergée.
+
+## Lot atelier — `atelier.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-atelier`. « En clair » écrit sous l'intro d'après un relevé
+  des libellés (agent Sonnet), puis confronté au code par un second agent : 5 affirmations
+  reprises (Annuler n'annule pas tout : réglages, zoom, onglet, console, 100 étapes ; message de
+  taille du lien, pas une fenêtre ; « Garder » ajoute à l'atelier personnel, noms changés dits ;
+  « Repartir de zéro » confirmé ; `.convertir` marche alors que le bouton est grisé) et les
+  imprécisions (atelier de passage pour `?a=`, `?f=` et Python, une seule copie mise de côté,
+  confirmations de Charger et du rejeu, seuils téléphone, Calculatrice du menu ≠ `/calc`).
+- Trouvé hors lot : **V295** (libellés « Calcul » restés, « Intersection: », « Convertir » grisé).
+- Captures (3, regardées, aucun nom, sans compte) : vue Graphe de `/grapheur?f=x^3-3x` (31 Ko),
+  atelier reçu par lien avec la console (33 Ko), téléphone (34 Ko). Liens `?a=` forgés (JSON
+  brut, préfixe `0`) : aucune donnée de base nécessaire.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chromium) : texte et images, 0 erreur.
+  Revue : aucune (doc seule).

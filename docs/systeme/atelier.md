@@ -16,6 +16,187 @@ verifie: 2026-12-08
 > [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Revérifiée en entier le 2026-12-08
 > (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+L'**Atelier** est l'outil de **recherche de l'élève**, de la 6ᵉ à la terminale : il y calcule,
+trace, construit une figure, range des données, cherche une conjecture et garde ce qu'il a trouvé.
+Il est **public et sans compte** (entrée « Atelier » du menu, avec l'icône du flacon), et **rien ne
+quitte le navigateur** : pas de données en base, rien à protéger côté élève.
+
+Ce qu'on manipule, ce sont des **objets**, chacun présenté par une **carte** dans le panneau « Mes
+objets » :
+
+- une **valeur** (`a = 3`), avec un curseur qui fait varier tout ce qui la cite (pas de curseur
+  pour une grandeur à unité, `12 km`) ;
+- une **fonction** (`f(x) = x^2 − 3x + 1`), qu'on trace, dérive, tabule, étudie ;
+- une **suite** (`u(n+1) = 0,5u(n) + 3`), tracée en nuage ou en escalier ;
+- une **liste** de nombres ou de mots (`L = 12 ; 15 ; 9`), pour les statistiques ;
+- un **point** et une **courbe** (`A = (1 ; 2)`, `d : y = 3x − 2`), pour la géométrie.
+
+Tout se tient : changer `a` redessine `f`, la dérivée `f′` suit `f`, une mesure suit la figure.
+
+Autour des objets, trois **vues** en onglets et une **console** :
+
+- **Graphe** : les courbes, avec leurs zéros, maximums, minimums, asymptotes et points
+  d'intersection marqués ; la tangente, l'aire sous la courbe, la lecture graphique se cochent
+  sur la carte.
+- **Géométrie** : une figure à construire à la souris (point, segment, droite, cercle, milieu,
+  parallèle, perpendiculaire…) ou au clavier, avec ses mesures ; un point se déplace et tout suit.
+- **Données** : un petit tableur (formules SOMME, MOYENNE, SI, ALEA…), dont les colonnes nommées
+  deviennent des listes, avec leurs diagrammes.
+- **La console** s'ouvre par-dessus la vue : on y tape un calcul, une définition ou une commande
+  qui commence par un point (`.résoudre x^2 − 3x + 1 = 0`, `.variations`, `.stats L`,
+  `.binomiale X 10 0,3`…). Une réponse peut montrer ses étapes (« Comment ? »), passer de la
+  valeur exacte à la valeur approchée, être copiée, ou **gardée** comme objet.
+
+Une règle de fond : **l'Atelier ne valide pas**. Il calcule et trace, il ne dit jamais à l'élève si
+sa conjecture est juste. Et il n'a pas de niveau à choisir : un atelier qui ne contient que des
+nombres n'affiche jamais « Dériver ».
+
+<!-- capture: /grapheur?f=x^3-3x format=ordi -->
+
+![L'Atelier sur la vue Graphe : la carte de f dans « Mes objets », la courbe avec ses zéros, son maximum et son minimum marqués](images/atelier-graphe.webp)
+
+### Comment s'en servir
+
+**L'élève — chercher.**
+
+1. Créer un objet : un des boutons « + Fonction », « + Valeur », « + Suite », « + Liste »,
+   « + Point », « + Courbe » en bas de « Mes objets », ou le taper dans la console
+   (`f(x) = x^2 − 3x`). La console s'ouvre et se ferme par le bouton « Console » de la barre, par
+   la touche sous Échap (² sur un PC AZERTY, hors d'un champ de saisie) ou par Ctrl+Entrée
+   (partout, Ctrl aussi sur Mac) ; Échap la ferme.
+2. Agir sur une carte : son menu (les trois points) propose, pour une fonction, « Tracer »,
+   « Dériver », « Réciproque », « Tabuler » (le tableau de valeurs s'écrit dans la vue Données),
+   « Résoudre f(x) = 0 », « Variations », « Afficher dans Géométrie », « Ouvrir dans Python » ;
+   pour une suite, « Premiers termes » (nuage ou escalier se règlent une fois tracée) ; pour une
+   liste, « Statistiques », les diagrammes et des actions « Avec une autre liste » (nuage,
+   ajustement, comparer…) ; pour toutes, « Propriétés », « Renommer », « Supprimer ». Une action
+   impossible reste visible, grisée, avec sa raison. Supprimer un objet dont d'autres dépendent
+   demande confirmation en les nommant ; après une suppression, « Annuler » reste offert un moment.
+3. Dans la console, `.aide` liste les commandes par rubrique (calculer, étudier une fonction,
+   géométrie, statistiques, probabilités, réglages) avec un exemple pour chacune ; taper un point ouvre la
+   liste des commandes. Les accents sont facultatifs (`.deriver` comme `.dériver`), la virgule est
+   décimale.
+4. « Annuler » et « Rétablir » (Ctrl+Z, Ctrl+Y) défont et refont les gestes sur les objets, la
+   grille et la figure, jusqu'à 100 étapes. Ne s'annulent pas : les réglages, le zoom, l'onglet,
+   l'ouverture de la console ; dans un champ en cours de frappe, Ctrl+Z défait la frappe. La pile
+   se perd au rechargement de la page.
+
+L'**atelier personnel** se retrouve tel quel à la visite suivante, dans le même navigateur (pas en
+navigation privée). Pour l'emporter ailleurs : « Enregistrer l'atelier » télécharge un fichier
+(objets, grille et lignes de la console), que « Charger un atelier » rouvre après confirmation ;
+l'atelier remplacé est mis de côté. « Repartir de zéro » vide l'atelier après confirmation ; la
+console garde ses lignes, et Ctrl+Z le rend.
+
+**L'élève ou le prof — partager.** « Partager » copie un **lien** qui contient les objets et la
+grille (pas la console). Qui l'ouvre voit un **atelier de passage** : ce qu'il y fait ne touche pas
+son atelier personnel (« Tu regardes un atelier partagé. Le tien n'a pas été modifié. »). Il
+choisit ensuite :
+
+- « Garder dans mon atelier » : les objets reçus sont ajoutés à son atelier personnel (un nom déjà
+  pris est changé, et le message le dit) ;
+- « Remplacer mon atelier » : après confirmation, l'atelier reçu devient le sien ; l'ancien est mis
+  de côté (une seule copie, qu'un nouveau remplacement écrase), et « Retrouver mon atelier
+  précédent » échange les deux.
+
+Un atelier trop gros ne tient pas dans un lien (1 800 caractères codés) : un message le dit à la
+place de la copie, et rien n'est copié.
+
+<!-- capture: /atelier?a=0eyJ2ZXJzaW9uIjo0LCJvYmplY3RzIjpbeyJuYW1lIjoiYSIsImtpbmQiOiJ2YWx1ZSIsImRlZmluaXRpb24iOiIyIiwic2xpZGVyU2hvd24iOnRydWV9LHsibmFtZSI6ImYiLCJraW5kIjoiZnVuY3Rpb24iLCJkZWZpbml0aW9uIjoiYSp4XjItM3grMSIsInBsb3R0ZWQiOnRydWV9LHsibmFtZSI6InUiLCJraW5kIjoic2VxdWVuY2UiLCJkZWZpbml0aW9uIjoiMC41dSszIiwibW9kZSI6InJlY3VycmVuY2UiLCJmaXJzdEluZGV4IjowLCJmaXJzdFRlcm0iOiIxIn0seyJuYW1lIjoiTCIsImtpbmQiOiJsaXN0IiwiZGVmaW5pdGlvbiI6IjEyOzE1Ozk7MTQ7MTEiLCJjb2x1bW4iOiJBIn1dfQ format=ordi -->
+
+![Un atelier reçu par lien : une valeur à curseur, une fonction, une suite et une liste dans « Mes objets », la console ouverte, et le choix « Garder dans mon atelier » ou « Remplacer mon atelier »](images/atelier-partage.webp)
+
+**Le prof.** L'Atelier n'a pas d'espace prof : le prof s'en sert comme l'élève. En pratique :
+
+- **préparer un atelier** (une fonction à paramètre, une liste de données) et en donner le **lien**
+  aux élèves, par exemple dans le cahier de texte : chacun l'ouvre et le garde s'il veut ;
+- **projeter un graphe** : l'adresse `/grapheur` ouvre l'Atelier sur la vue Graphe, console
+  fermée, et un lien comme `/grapheur?f=x^3-3x&f=x^2` y trace directement une ou plusieurs
+  fonctions (huit au plus). Comme un lien partagé, il ouvre un atelier de passage : l'atelier
+  personnel de l'ordinateur de la classe n'est ni lu ni modifié. « Plein écran » et « Agrandir le
+  graphe » cachent le reste ;
+- **reprendre une recherche dans une fiche** : le menu de la console propose « Copier l'historique
+  pour une fiche » et « Télécharger l'historique (ubumark) » ; `.exporter` télécharge l'historique
+  pour le rejouer plus tard (« Charger un atelier » le rejoue ligne à ligne, après confirmation,
+  et s'arrête à la première ligne qui ne passe plus).
+
+**Avec Python.** « Ouvrir dans Python », sur une carte de fonction, de suite ou de liste, ouvre
+l'objet dans la page Python, dans un nouvel onglet, sous forme de code (`def f(x): return …`) ;
+grisé, avec sa raison, quand la traduction perdrait quelque chose (fonction par morceaux, liste
+de mots…). En sens inverse, un programme Python qui a laissé des listes propose « Ouvrir dans
+l'atelier » : la liste choisie arrive dans un atelier de passage, que l'élève garde s'il veut.
+
+**Les réglages** (roue dentée, valables pour ce navigateur) : la saisie dans la console (« Texte »,
+avec `x^2` et le point devant les commandes, ou « Écriture mathématique », en essai, avec clavier
+à l'écran), les angles en degrés ou en radians, le déplacement des points (« Aimanté » ou
+« Fluide »), et ce que fait une simplification qui change le domaine (« Garder l'écriture » :
+`x/x` reste tel quel avec une note ; « Simplifier en disant la condition » : « 1, pour x ≠ 0 »).
+
+Sur téléphone et petite tablette, « Mes objets » se replie en haut de l'écran (il reste ouvert
+tant que l'atelier est vide) ; sur téléphone, la console ouverte prend la place de la vue. Sur
+ordinateur, « Mes objets » se replie aussi en bande, par son bouton.
+
+<!-- capture: /grapheur?a=0eyJ2ZXJzaW9uIjo0LCJvYmplY3RzIjpbeyJuYW1lIjoiYSIsImtpbmQiOiJ2YWx1ZSIsImRlZmluaXRpb24iOiIyIiwic2xpZGVyU2hvd24iOnRydWV9LHsibmFtZSI6ImYiLCJraW5kIjoiZnVuY3Rpb24iLCJkZWZpbml0aW9uIjoiYSp4XjItM3grMSIsInBsb3R0ZWQiOnRydWV9LHsibmFtZSI6InUiLCJraW5kIjoic2VxdWVuY2UiLCJkZWZpbml0aW9uIjoiMC41dSszIiwibW9kZSI6InJlY3VycmVuY2UiLCJmaXJzdEluZGV4IjowLCJmaXJzdFRlcm0iOiIxIn0seyJuYW1lIjoiTCIsImtpbmQiOiJsaXN0IiwiZGVmaW5pdGlvbiI6IjEyOzE1Ozk7MTQ7MTEiLCJjb2x1bW4iOiJBIn1dfQ format=telephone -->
+
+![L'Atelier sur un téléphone : « Mes objets » replié, la barre d'icônes, les onglets des vues et le graphe](images/atelier-telephone.webp)
+
+### Les décisions et pourquoi
+
+- **Pour l'élève, sans compte, rien ne quitte le navigateur** (David, 2026-09-15) : l'outil sert à
+  chercher, pas à préparer un cours ; sans compte, il n'y a ni données d'élèves à protéger ni
+  connexion à demander. La mémoire est celle du navigateur ; le partage passe par le lien.
+- **L'Atelier ne valide pas** : il donne des moyens de chercher, pas un verdict. C'est aussi la
+  raison qui sépare l'Atelier de la page Python, qui, elle, corrige.
+- **Pas de niveau à choisir** : la progressivité vient des objets eux-mêmes (on ne propose
+  « Dériver » qu'à une fonction).
+- **Une seule entrée** : l'ancien Grapheur, l'ancienne calculatrice de calcul formel (`/calc`,
+  retirée le 2026-10-25), l'ancienne console (`/cas`, retirée le 2026-10-13) et l'ancien tableur
+  sont devenus l'Atelier ; leurs adresses y mènent (les anciens liens de partage de `/calc` et les
+  tableurs enregistrés n'ont pas suivi). `/grapheur` reste, comme page, pour les favoris et les
+  liens de projection. La « Calculatrice » du menu est un autre outil ([calculatrice](calculatrice.md)).
+- **Pas de Python dans l'Atelier** (David, 2026-10-24, après un « conseil » à cinq avis) : l'Atelier
+  calcule en valeurs exactes, Python en nombres à virgule ; partager les objets donnerait deux
+  réponses pour le même calcul. À la place, deux ponts à sens unique, visibles : « Ouvrir dans
+  Python » et « Ouvrir dans l'atelier ».
+- **Annuler / Rétablir pour tout** (2026-10-19) : d'abord écarté, puis ajouté à la refonte de
+  l'interface ; un geste raté ne doit pas coûter une recherche.
+- **Pas de palette d'unités** (2026-10-11) : les unités se tapent (`12 km + 300 m`) ; une valeur à
+  unité n'a pas de curseur (on ne fait pas glisser une longueur).
+- **Le plein écran n'est pas celui du navigateur** : Échap quitterait aussi celui du navigateur,
+  et Échap sert déjà à fermer la console.
+
+### Ce qu'on pourrait améliorer
+
+Relevé dans le registre des écarts et les limites connues :
+
+- **Des réponses fausses ou mal dites** : pour |x − 2|, le graphe ne marque pas le minimum et
+  trace une fausse asymptote oblique (V195) ; `.asymptotes a/x` répond « Je n'ai pas su lire cette
+  expression » au lieu de dire que le résultat dépend de `a` (V268) ; la carte `f′` ne dit pas la
+  valeur exclue que « Dériver » annonce (D46, laissé pour l'instant) ; redéfinir une liste en
+  fonction la garde en liste (V257) ; `20°C` collé s'affiche `20C°` (V258).
+- **Des boutons qui trompent** : « Convertir » est visible sur une valeur à unité mais toujours
+  grisé (« Cette action arrive dans un prochain lot. »), alors que la commande `.convertir km`
+  marche dans la console (V295) ; au chargement, la barre d'icônes saute (l'image d'attente a un bouton
+  de moins, V266) ; « Relancer » apparaît dans Données
+  pour une formule qui cite seulement le mot « alea » (L166).
+- **Le vocabulaire** : l'ancien nom « Calcul » reste à l'écran (« Saisie dans Calcul », « Ce
+  fichier n'est pas un historique de Calcul. ») alors que tout dit « Console » ; quelques
+  abréviations au survol (« Inter », « Max », « Min ») et « Intersection: » à l'anglaise pour les
+  lecteurs d'écran (V295).
+- **Changer d'appareil** : l'atelier vit dans un navigateur ; sur un autre ordinateur, il faut un
+  fichier ou un lien. Un lien a une taille limite (un gros atelier, de longues listes n'y tiennent
+  pas).
+- **La lenteur sur une figure chargée** : `.relever` (mesures relevées pendant qu'un point se
+  déplace) prend 19 à 23 s sur une figure de plusieurs intersections et mesures (mesuré le
+  2026-10-19).
+- **Sur iPhone et Safari**, l'exposant de `e^(x/2)` est décollé : c'est le rendu de MathLive
+  lui-même (E13, laissé).
+- **Le choix « Résumé » ou « Détaillé »** des étapes existe ligne par ligne ; certaines étapes
+  manquent encore (V48 : une valeur exclue sans étape qui l'annonce).
+
 ## À quoi ça sert
 
 L'outil de **recherche de l'élève** : l'endroit où il calcule, trace, saisit des données,
