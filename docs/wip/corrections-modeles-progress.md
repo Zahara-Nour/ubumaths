@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, décision « une seule carte » (David)._
+_Mis à jour le 2026-12-15, après #4139 (3a mergée)._
 
-- **État** : étapes 1 (#4123) et 2 (R1, #4128, migration jouée en prod) faites ; **décision du 2026-12-15 « une seule carte »** (§ du même nom) : recto énoncé, verso correction simple ou résultat attendu + bouton « Correction » ; étapes 3 et 4 réunies en 3a-3d · **Prochaine action** : 3a (renommage R9, lignes à case, « Ta réponse » = valeurs) dans `ubumaths-wt-corrections-modeles-r3` (`feat/correction-simple-lignes`) · **En attente de David** : rien pour 3a ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 ; deux composants aujourd'hui (`FlashCard` : énoncé au recto ; `CorrectionCard` : énoncé nulle part), toujours parler à David **par situation**, jamais par composant ; la garde n'est PAS dans `checkTemplate` ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, périmé), `ubumaths-wt-corrections-modeles-r3` (3a)
+- **État** : étapes 1 (#4123), 2 (R1, #4128) et **3a (#4139)** faites : `expected-result.ts` → `simple-correction.ts` (`buildSimpleCorrection`), correction simple réduite aux lignes à case (`keepBlankLines`, `contextRemoved`), « Ta réponse » = valeurs seules (`yourAnswerMarkdown`) ; `CorrectionCard` montre l'énoncé au-dessus, provisoirement, jusqu'à 3d ; banc `/dev/correction-simple` · **Prochaine action** : **3b**, le résultat attendu (R4 : une case → la valeur seule en grand ; plusieurs → lignes à case complétées ; QCM → bons choix ; figure → figure juste), construit à part dans un `expected-result.ts` neuf, nouveau worktree depuis `origin/main` · **En attente de David** : rien pour 3b ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 ; parler à David **par situation**, jamais par composant (§ « une seule carte ») ; écarts mineurs de la revue de 3a non traités (tableau sans `|` en tête, liste imbriquée : ligne de suite retirée) ; la garde n'est PAS dans `checkTemplate` ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, périmé)
 
 ## Origine
 
@@ -248,6 +248,7 @@ tantôt devant, tantôt nulle part) : **harmoniser**.
 
 ## Journal
 
+- 2026-12-15 : 3a — #4139 mergée (renommage R9, lignes à case, « Ta réponse » = valeurs ; revues : 2 points corrigés, aucun finding de sécurité bloquant).
 - 2026-12-15 : décision « une seule carte » (David) ; étapes 3 et 4 réunies, découpage 3a-3d.
 - 2026-12-15 : étape 3 (R3), phase 0 écrite ; worktree `ubumaths-wt-corrections-modeles-r3`.
 - 2026-12-15 : étape 2 (R1) — #4128 mergée (7 `feedback` retirés, 2 durées en phrase à trou ; migration générée, test contenu-publie vert, `security-auditor` sans finding bloquant) ; `db:migrate` joué (autorisé par David), vérifié en prod.
