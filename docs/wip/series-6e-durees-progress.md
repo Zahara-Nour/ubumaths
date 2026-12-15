@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, lot écrit, PR #4151 ouverte._
+_Mis à jour le 2026-12-15, PR #4151 mergée._
 
-- **État** : phases 0 validées ; lot écrit (21 neufs, erreurs prévues de 22 publiés, lot `durees-erreurs-6`), PR #4151
-  ouverte, **pas mergée** (la migration de rangement s'y ajoute) · **Prochaine action** : ids des brouillons sur la
-  branche → `migration-rangement.ts --nom 6_series_durees`, commit, merge · **En attente de David** :
-  `create-questions --publier` (commande au § « Lot écrit ») · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-series-6e-durees`, `feat/series-6e-durees` ; serveur de dev sur 5177 (base locale, 21 brouillons
-  locaux d'essai).
+- **État** : 21 brouillons créés en prod (David) ; erreurs prévues des 22 publiés écrites (David, 22 modifiés, relus
+  conformes) ; PR #4151 (lot + migration de rangement `20261215163225`) mergée · **Prochaine action** : après le
+  `db:migrate`, vérifier le rangement en prod, puis relecture des 21 brouillons dans `/dev/modeles` · **En attente de
+  David** : `pnpm db:migrate` depuis le dépôt principal (seule migration en attente) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun (retiré au merge) ; le fichier des séries se fera dans `series-6e-durees-fichier`.
 
 ---
 
@@ -270,3 +269,6 @@ cd /Users/david/Coding/js/ubumaths-wt-series-6e-durees && pnpm tsx scripts/updat
   page publiées.
 - 2026-12-15 : composition validée par David (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
 - 2026-12-15 : phases 0 validées (oui) ; lot écrit et vérifié, PR #4151 ouverte ; brouillons à créer par David.
+- 2026-12-15 : brouillons créés en prod (21 ids sur la branche) ; migration de rangement générée (8 sous
+  « conversions », 13 sous « calcul de durées »), test d'intégration vert ; erreurs prévues écrites en prod par David
+  (22 modifiés) ; PR #4151 mergée ; `db:migrate` à lancer par David.
