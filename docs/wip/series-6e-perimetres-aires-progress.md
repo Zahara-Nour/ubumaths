@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après #4101._
+_Mis à jour le 2026-12-15, PR de rangement #4109 ouverte._
 
-- **État** : lot mergé (#4101) ; worktree de rangement ouvert · **Prochaine action** : après les deux commandes de
-  David, commiter les ids écrits dans `scripts/questions/6e-series-perimetres-aires/` (worktree de rangement), puis
-  `migration-rangement.ts --dir …`, PR, `security-auditor`, `db:migrate` · **En attente de David** :
-  `create-questions --publier` (30 brouillons, chemin absolu du worktree de rangement) et `update-published-questions
---lot perimetres-aires-erreurs-6 --publier` (depuis le dépôt principal) · **Pièges en cours** : 0 chapitre de classe
-  lié ; `update-published-questions.ts` en conflit à chaque merge (2 fois pour #4101 : garder tous les lots) ·
-  **Worktree / branche** : `../ubumaths-wt-series-6e-perimetres-aires-rangement`,
-  `feat/series-6e-perimetres-aires-rangement`.
+- **État** : 30 brouillons créés en prod ; erreurs prévues des 11 publiés en prod (vérifié) ; migration de
+  rangement `20261215045012_questions_6e_perimetres_aires_rangement_tags.sql` (security-auditor : rien de bloquant,
+  T45 déjà au registre), PR #4109 en CI · **Prochaine action** : merge de #4109, `migration list --linked`, puis
+  `db:migrate` (David) ; relecture des brouillons dans `/dev/modeles?noeud=6&statut=draft` · **En attente de David** :
+  question d'accès de la migration (aucun accès nouveau : brouillons) · **Pièges en cours** : P1–P4 rangés sous
+  « Longueurs » (nœud du point 6-149), pas sous « Périmètres » : notion de la série « Problèmes de longueurs » à
+  trancher au fichier des séries ; 0 chapitre de classe lié · **Worktree / branche** :
+  `../ubumaths-wt-series-6e-perimetres-aires-rangement`, `feat/series-6e-perimetres-aires-rangement`.
 
 ---
 
@@ -264,3 +264,14 @@ Trois agents en parallèle : générateurs `questions/series-6e-perimetres-aires
 - **9f33998e v2** (côté d'un carré d'aire A) gardé **sans erreur prévue** : A ÷ 4, A ÷ 2 et A recopiée égalent la
   réponse pour a = 4, 2, 1 ; le modèle sort du lot (11 modèles, 22 cases). Le journal annonçait 25 cases, la liste en
   comptait 23.
+
+## Brouillons et rangement (2026-12-15)
+
+- `create-questions --publier` (David) : 30 brouillons créés, ids commités sur la branche de rangement.
+- `update-published-questions --lot perimetres-aires-erreurs-6 --publier` (David) : 11 modèles modifiés, relus en prod
+  (3 à 18 erreurs prévues chacun, toujours publiés).
+- `migration-rangement.ts` a d'abord refusé 19 brouillons : leur `noeud` était la notion (« Périmètres », « Aires »)
+  alors que le point est sur une sous-notion (carré, rectangle, unités et conversions) ou sur « Longueurs » (6-149).
+  Chaque brouillon est rangé sous le nœud de son point. Les générateurs de `docs/wip/questions/` gardent l'ancien nœud
+  (sans effet : les fichiers du dossier font foi).
+- PR #4109 : ids + migration ; test `migrations-rangement-tags` vert ; security-auditor sans finding bloquant.
