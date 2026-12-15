@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR 4108 mergée, brouillons rangés en prod._
+_Mis à jour le 2026-12-15, chantier clos (#4108, #4111)._
 
-- **État** : 13 brouillons en prod, rangés et tagués (`db:migrate` fait) ; erreurs des 12 publiés écrites ; simulation de
-  `publier-lot` verte (13 passent) · **Prochaine action** : après la relecture, `publier-lot --publier` (David), puis
-  fichier des séries `scripts/series/chapitres/T_COMP-densite.json` dans un worktree neuf `series-tcomp-densite-fichier` ·
-  **En attente de David** : relecture dans `/dev/modeles?noeud=T_COMP&statut=draft` (les 13 seuls brouillons de Tle comp.) ·
-  **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 publication) ; titres « Term Comp · Loi
-  uniforme · … » déjà pris · **Worktree** : retiré au merge.
+- **État** : fini. 13 modèles neufs publiés, erreurs prévues de 12 publiés, rangement en prod ; 20 séries (129
+  questions) écrites en prod et rattachées au modèle de chapitre, `scripts/series/chapitres/T_COMP-densite.json` ·
+  **Prochaine action** : aucune · **En attente de David** : lier un chapitre de classe au modèle pour publier les séries
+  (aucun lié en prod) · **Pièges** : voir le journal · **Worktree** : retiré au merge.
 
 ## Chapitre (prod, lecture seule, 2026-12-15)
 
@@ -49,7 +47,7 @@ simulation d'un dé à partir de random() ni d'une loi exponentielle : à écrir
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-15)
 
-Données : [`questions/series-tcomp-densite-composition.py`](questions/series-tcomp-densite-composition.py).
+Données : [`questions/series-tcomp-densite-composition.py`](../../wip/questions/series-tcomp-densite-composition.py).
 Page à cocher, une fiche par modèle publié retenu, dans l'ordre des séries :
 https://claude.ai/artifact/JVZvJJXmn2W94wpbSij7NU (capacité `db`).
 
@@ -176,3 +174,7 @@ P2 + P3 ; ids disjoints ; seules les `expectedErrors` et leurs specs changent, c
   `security-auditor` sur la migration : aucun finding bloquant (additive, 13 ids, gardes et rollback justes).
 - 2026-12-15 : PR 4108 mergée (conflit sur la liste des lots résolu en gardant tous les lots) ; `db:migrate` par David
   (avec les rangements de 3e vecteurs et 2de statistiques) ; 13 rangés et tagués, vérifié en prod.
+- 2026-12-15 : 13 modèles publiés par David ; fichier des séries généré (`series-tcomp-densite-fichier.py`),
+  simulation verte (20 prêtes), essai local (20 enregistrées, rattachées, publiées ; relance sans écriture ; page du
+  prof sans erreur de console) ; 20 séries écrites en prod par David, vérifiées (20 rattachements, aucune sans notion
+  ni partie, 0 publication : aucun chapitre lié) ; PR #4111. Chantier clos.

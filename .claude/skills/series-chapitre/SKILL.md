@@ -354,6 +354,12 @@ Pièges propres à ces modèles :
   (Intégration de Tle comp., 2026-12-14). Lot d'erreurs généré dans le worktree : après chaque commit, l'index laissé
   par lint-staged montre `MM` sur les JSON → `git restore --staged <dossier>`.
 
+- Phase 0 : le point d'un modèle doit être **sur son nœud ou sur la notion de ce nœud** (`curriculum_points.node_id`),
+  sinon `migration-rangement.ts` refuse tout le lot. Un problème de loi uniforme n'a pas « calculer des probabilités »
+  (point rangé sous « densité et aire ») mais la répartition de sa loi ; une simulation par random() se range sous le
+  nœud de son point (« simulation »), la série gardant la notion de son groupe. Lire `node_id` des points dès la phase 0
+  (Lois à densité de Tle comp., 2026-12-15 : 3 rangements sur 13 refusés après la création des brouillons).
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`
