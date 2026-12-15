@@ -565,6 +565,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : cosinus, sinus et tangente dans le triangle rectangle",
+					"templateId": "1044ba78-db92-45f5-9af9-6bcb36f8708d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur cosinus, sinus et tangente",
+					"templateId": "9a57f548-69b9-44f8-b3bd-73f5a083b461",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
 					"modele": "Écrire cos, sin ou tan d'un angle",
 					"templateId": "dbd5debf-38d2-48f3-ae13-05701f5b09fc",
 					"quantity": 2,
