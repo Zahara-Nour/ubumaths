@@ -191,7 +191,10 @@ export async function parseMarkdown(
 					const target = encodeURI(resolveDocHref(href, docPath, published));
 					return `<a href="${escapeHtml(target)}">${escapeHtml(text)}</a>`;
 				}
-				return `<img src="${escapeHtml(src)}" alt="${escapeHtml(text)}" loading="lazy" />`;
+				// Dans un bouton : la page Documentation l'ouvre en grand (DocArticle.svelte)
+				const label = escapeHtml(text ? `Agrandir l’image : ${text}` : 'Agrandir l’image');
+				const img = `<img src="${escapeHtml(src)}" alt="${escapeHtml(text)}" loading="lazy" />`;
+				return `<button type="button" class="doc-image-zoom" aria-label="${label}">${img}</button>`;
 			},
 			code({ text, lang }: Tokens.Code) {
 				const language = lang?.trim().split(/\s+/)[0];
