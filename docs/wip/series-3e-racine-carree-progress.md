@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : lot écrit, brouillons à créer en prod._
+_Mis à jour le 2026-12-15 : brouillons en prod, PR du lot et de la migration ouverte._
 
-- **État** : phase 0 validée ; lot écrit et vérifié (13 neufs, 11 publiés complétés, lot `racine-carree-erreurs-3`),
-  essai local des séries vert · **Prochaine action** : migration de rangement dès que les brouillons sont en prod,
-  puis PR (lot + migration) · **En attente de David** : `create-questions --publier` depuis le worktree ·
-  **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-3e-racine-carree`,
-  `feat/series-3e-racine-carree` ; serveur de dev sur 5176.
+- **État** : 13 brouillons créés en prod par David ; migration de rangement
+  `20261215180804_questions_3_series_racine_carree_rangement_tags.sql` (vert avec, rouge sans, `security-auditor` sans
+  finding bloquant) dans la PR du lot · **Prochaine action** : merge, puis `db:migrate` (David), relecture dans
+  `/dev/modeles` · **En attente de David** : `db:migrate` après le merge, puis relecture des 13 brouillons ·
+  **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-3e-racine-carree` (retiré au merge) ;
+  le fichier des séries se fera dans `ubumaths-wt-series-3e-racine-carree-fichier`.
 
 ---
 
@@ -197,3 +198,8 @@ Bilans (composition validée) : C2, C3, M1, M3, P1 (partie 1) ; C5, M4, A1 (part
   `8cb2cdfd` v1 (x² = 0) sans erreur prévue : aucune vraie erreur dans une case numérique.
 - Pièges : `$i$` dans un message est lu comme le nombre imaginaire (« la variable i » hors formule) ; `\sqrt{ 20 }`
   est réécrit `\sqrt{20}` dans les messages.
+- 2026-12-15 : 13 brouillons créés en prod par David (ids dans les fichiers) ; migration de rangement générée (13
+  rangés : 3-008 ×5, 3-009 ×2, 3-046 ×2, 3-049 ×2, 3-053 ×2) ; `migrations-rangement-tags.test.ts` vert avec (793
+  passés), rouge sans (5 échecs) ; `security-auditor` : aucun finding bloquant, personne ne gagne ni ne perd d'accès ;
+  un finding faible antérieur (policy `question_template_points_read_authenticated` en `using (true)`) inscrit au
+  registre (L205). `check:incremental` : 0 erreur.
