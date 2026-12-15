@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après #4139 (3a mergée)._
+_Mis à jour le 2026-12-15, après #4146 (3b mergée)._
 
-- **État** : étapes 1 (#4123), 2 (R1, #4128) et **3a (#4139)** faites : `expected-result.ts` → `simple-correction.ts` (`buildSimpleCorrection`), correction simple réduite aux lignes à case (`keepBlankLines`, `contextRemoved`), « Ta réponse » = valeurs seules (`yourAnswerMarkdown`) ; `CorrectionCard` montre l'énoncé au-dessus, provisoirement, jusqu'à 3d ; banc `/dev/correction-simple` · **Prochaine action** : **3b**, le résultat attendu (R4 : une case → la valeur seule en grand ; plusieurs → lignes à case complétées ; QCM → bons choix ; figure → figure juste), construit à part dans un `expected-result.ts` neuf, nouveau worktree depuis `origin/main` · **En attente de David** : rien pour 3b ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 ; parler à David **par situation**, jamais par composant (§ « une seule carte ») ; cas rares de la revue de 3a au registre (L201 tableau sans `|` en tête, L202 liste imbriquée) ; la garde n'est PAS dans `checkTemplate` ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, périmé)
+- **État** : étapes 1 (#4123), 2 (R1, #4128), 3a (#4139) et **3b (#4146)** faites. 3b : `buildExpectedResult` (`expected-result.ts`) = résultat attendu (une case → valeur seule en grand ; plusieurs → lignes à case ; QCM → bons choix avec leur lettre ; QCM mêlé → bloc réduit aux bons choix, `onlyCorrect` ; objets remplis justes ; figure de travail absente), rendu `ExpectedResultView.svelte`, banc `/dev/resultat-attendu`, **pas encore branché** · **Prochaine action** : **3c**, la carte : verso (correction simple si réponse, sinon résultat attendu ; bouton « Correction » / « Réponse »), recto avec la réponse de l'élève ; nouveau worktree depuis `origin/main` ; phase 0 à écrire (par situation) · **En attente de David** : rien pour 3c avant sa phase 0 ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 ; parler à David **par situation**, jamais par composant ; `main p` impose la taille du texte (`app.css`, `!important`) : valeur en grand dans un `div` ; cas rares L201, L202 au registre ; la garde n'est PAS dans `checkTemplate` ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, périmé)
 
 ## Origine
 
@@ -252,6 +252,7 @@ tantôt devant, tantôt nulle part) : **harmoniser**.
 
 ## Journal
 
+- 2026-12-15 : 3b — #4146 mergée (résultat attendu, `ExpectedResultView`, banc `/dev/resultat-attendu` vérifié à l'écran ; revue : aucun problème).
 - 2026-12-15 : 3b, phase 0 validée (QCM avec lettre, objets remplis justes, mélange → bons choix seuls, pas de figure de travail) ; worktree `ubumaths-wt-corrections-modeles-3b`, branche `feat/correction-resultat-attendu`.
 - 2026-12-15 : 3a — #4139 mergée (renommage R9, lignes à case, « Ta réponse » = valeurs ; revues : 2 points corrigés, aucun finding de sécurité bloquant).
 - 2026-12-15 : décision « une seule carte » (David) ; étapes 3 et 4 réunies, découpage 3a-3d.
