@@ -6,8 +6,7 @@ _Mis à jour le 2026-12-15, après #4105._
 
 - **État** : 19 brouillons créés en prod (ids dans `scripts/questions/3-series-vecteurs/`), rangés (#4105 appliquée,
   vérifié en prod : 19 nœuds, 19 tags) · **Prochaine action** : relecture dans `/dev/modeles?noeud=3&statut=draft`, publication par David, fichier des séries
-  (worktree `series-3e-vecteurs-fichier`) · **En attente de David** : relecture des 19 brouillons ;
-  `update-published-questions --lot vecteurs-erreurs-3 --publier` depuis le dépôt principal (pas encore lancée)
+  (worktree `series-3e-vecteurs-fichier`) · **En attente de David** : relecture des 19 brouillons, puis leur publication
   · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retirés au merge).
 
 ---
@@ -199,3 +198,5 @@ dans `/dev/modeles`, publication par David ; puis le fichier des séries.
   vert avec ; `security-auditor` sans finding ; #4105 mergée ; `db:migrate` et mise à jour des publiés demandés.
 - 2026-12-15 : `db:migrate` de David : « up to date », la migration était déjà appliquée (par le `db:migrate` d'une
   autre session) ; rangement vérifié en prod (19 nœuds, 19 tags).
+- 2026-12-15 : David lance `update-published-questions --lot vecteurs-erreurs-3 --publier` : 2 modifiés, relus
+  conformes ; vérifié en prod (e7ef2835 : 3 cases avec erreurs prévues, 95bea43b : 1). Relecture demandée.
