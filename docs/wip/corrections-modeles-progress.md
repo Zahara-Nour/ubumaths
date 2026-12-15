@@ -226,6 +226,10 @@ tantôt devant, tantôt nulle part) : **harmoniser**.
 - **3a** : renommage R9 (`expected-result.ts` → `simple-correction.ts`, `buildSimpleCorrection`) ; correction
   simple réduite aux lignes à case ; « Ta réponse » = valeurs seules.
 - **3b** : résultat attendu (R4), construit à part (`expected-result.ts` rendu à son sens).
+  **Phase 0 de 3b validée (2026-12-15)** : QCM → le ou les bons choix avec leur lettre affichée (« B. 12 ») ;
+  collection à construire, point à placer, tableau de signes → l'objet rempli juste (comme une figure) ;
+  énoncé mêlant QCM et cases → lignes à case complétées, et dans le bloc du QCM seulement le ou les bons choix
+  (lettres d'origine) ; figure de travail → absente du résultat attendu.
 - **3c** : la carte : verso (correction simple ou résultat attendu, bouton « Correction » / « Réponse »),
   recto avec la réponse de l'élève.
 - **3d** : branchement : listes de résultats sur la carte (fin de `CorrectionCard`), faces de départ, grille de
@@ -248,6 +252,7 @@ tantôt devant, tantôt nulle part) : **harmoniser**.
 
 ## Journal
 
+- 2026-12-15 : 3b, phase 0 validée (QCM avec lettre, objets remplis justes, mélange → bons choix seuls, pas de figure de travail) ; worktree `ubumaths-wt-corrections-modeles-3b`, branche `feat/correction-resultat-attendu`.
 - 2026-12-15 : 3a — #4139 mergée (renommage R9, lignes à case, « Ta réponse » = valeurs ; revues : 2 points corrigés, aucun finding de sécurité bloquant).
 - 2026-12-15 : décision « une seule carte » (David) ; étapes 3 et 4 réunies, découpage 3a-3d.
 - 2026-12-15 : étape 3 (R3), phase 0 écrite ; worktree `ubumaths-wt-corrections-modeles-r3`.
