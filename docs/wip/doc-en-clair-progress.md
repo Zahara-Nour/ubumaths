@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot export-competences (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot jeux-et-economie (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
   `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3), `outils-prof` (1),
   `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
-  `organisation-et-documents` (1), `export-competences` (1). ·
-  **Prochaine action** : la suite de `systeme/` dans l'ordre choisi : les parties de l'élève,
-  puis la technique ; puis `pratiques/`. ·
+  `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3). ·
+  **Prochaine action** : parties de l'élève, dans cet ordre (choisi par la session) : `conduite`,
+  `descente`, `grand-prix`, `bataille-czar`, `buddy-palotins`, `mathoux`, `univers-chiphre`, puis
+  outils (`calculatrice`, `grapheur`, `dictionnaire`, `simulateur-moyennes`, `blockly`) ; puis la
+  technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
   l'accueil du prof et présente dans le travail d'`eleve01` sur ordinateur) → Seconde Locale
@@ -19,9 +21,10 @@ _Mis à jour le 2026-12-15, après le lot export-competences (commit direct sur 
   `pratiques/captures-de-la-doc.md` ; rendu de la page Documentation : `pnpm voir
 /dashboard/admin/docs/systeme/<doc> --compte admin --ordi --chrome` ; une capture ne clique pas
   (classe retenue par le navigateur : page des avertissements non photographiable). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-export-competences`. Pour la suite, en
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-jeux`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-export-competences`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-jeux`,
+  `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
   `ubumaths-wt-doc-en-clair-exercices`, branche `docs/doc-en-clair-cahier`.
@@ -577,3 +580,31 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Capture (1, regardée, noms fictifs seulement) : la page d'export de la Seconde Locale (50 Ko).
 - Rendu vu sur la page Documentation (admin, Chromium) : texte et image, 0 erreur de console.
   Revue : aucune (doc seule).
+
+## Lot jeux-et-economie — `jeux-et-economie.md` (2026-12-15)
+
+- Ordre des parties de l'élève choisi par la session (« go » de David sans choix) : voir
+  « Reprendre ici ».
+- Worktree `ubumaths-wt-doc-en-clair-jeux`. « En clair » écrit sous l'intro d'après un relevé des
+  libellés (agent Sonnet), puis confronté au code par un second agent : 3 fausses reprises
+  (consentement : l'élève est en lecture seule, pas seulement privé d'achat et de vente ;
+  classements aussi depuis 2048 et Mathémo ; pas de « coup d'avance » à 2048, vrais pouvoirs
+  nommés) et 6 imprécisions (énigme réussie : 1 gidouille par jour, la valeur difficulté × 3/2/1
+  ne compte que pour le bonus de la semaine, 9 au plus ; bonus « sans avertissement » refusé aussi
+  après un retrait pour avertissement ; onglet « Demandes d'activation VIP » ; « Réessayer » aussi
+  en attente du prof ; nom, description et moyenne des meilleures parties du tournoi ; le parent
+  a accès aux jeux publics). Tirage « Carte VIP (3 gidouilles) » vérifié : pris sur le solde de
+  l'élève.
+- Trouvé en vérifiant l'agent : **L203** (validation à la main d'une énigme : toute la valeur,
+  sans plafond du jour ni ligne au journal ; vu dans la base locale, `validate_riddle_attempt`),
+  au registre et dans les améliorations.
+- Améliorations : registre (V117, E21, E109, L172, L203) et relevé des libellés (Marketplace /
+  Marche / Rewards / sans accents, catalogue sans présentation, classements et tournois hors du
+  menu). Aucune inventée. Libellés déjà couverts par V303 pour l'admin ; ceux du Marché et des
+  tournois non inscrits à part (cités dans la doc).
+- Captures (3, regardées, aucun nom) : catalogue des jeux sans compte (`format=ordi` : sur
+  téléphone les cartes vides ne disaient rien ; 23 Ko), boutique du Marché de `eleve01` sur
+  téléphone (41 Ko), « Mon Inventaire » (31 Ko). Écartée : la page « Récompenses » du prof, qui
+  ouvre sur la première classe (« 1SPE 1 » en local). Données du seed seulement.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
+  console. Revue : aucune (doc seule).

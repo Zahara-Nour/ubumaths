@@ -50,6 +50,179 @@ verifie: 2026-12-08
 > (`vip_card_templates`, modifiés en prod), pas dans le code.
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Chiphre motive les élèves par le jeu sans sortir des mathématiques. Tout tourne autour d'une
+monnaie, la **gidouille** :
+
+- on en **gagne** en jouant (démineur, 2048, Mathémo, énigmes), en travaillant (étapes de la
+  Chatterie, révision du jour terminée, victoires dans la Descente de la Vistule), en gagnant un
+  tournoi de démineur, et quand le prof en donne ;
+- on en **dépense** en **cartes VIP** (des privilèges que le prof accorde en classe : « Help ! »,
+  « Trou de mémoire », « Batman & Robin »…), en pouvoirs de jeu (un indice au démineur ; annuler un
+  coup, une bombe ou voir la tuile suivante à 2048 ; une lettre ou les voyelles à Mathémo), en
+  avatars et en décorations pour ses Mathoux.
+
+Chaque gidouille gagnée ou dépensée laisse une ligne au **journal**, avec sa raison : l'élève le
+relit depuis la tuile « Gidouilles » de son accueil (« Journal des Gidouilles »), le prof depuis la
+fiche de l'élève.
+
+**Les jeux.** Le menu public « Jeux » mène au catalogue : Trio (trouver a × b ± c), Mathémo (un mot
+de maths à deviner), Démineur, 2048, et le Grand Prix (la course lancée par le prof en classe, qui
+ne rapporte pas de gidouilles et a sa propre doc). Les quatre jeux se jouent **sans compte** ; il
+faut être connecté pour gagner des gidouilles, entrer au classement et garder ses statistiques.
+Trio ne rapporte rien. Le démineur a en plus des **tournois** (créés par le prof pour ses classes,
+avec un podium payé en gidouilles), des statistiques et des succès.
+
+<!-- capture: /games format=ordi -->
+
+![Le catalogue des jeux, sans compte](images/jeux-catalogue.webp)
+
+**Combien on gagne.** Jouer ne doit pas rapporter plus que travailler :
+
+- la **première victoire du jour** à chaque jeu (énigmes comprises) rapporte **1 gidouille** ;
+  les suivantes, rien ;
+- chaque partie gagnée a une « valeur » (plus haute pour une partie difficile, rapide, sans aide,
+  un long mot trouvé du premier coup, un gros score ; pour une énigme, sa difficulté × 3 au
+  premier essai, × 2 au deuxième, × 1 ensuite) ; en fin de semaine, l'élève reçoit, pour chaque
+  jeu joué, **la valeur de sa meilleure partie** (jusqu'à 8 gidouilles par jeu, 9 pour les
+  énigmes) ;
+- exception : une réponse d'énigme que le prof valide à la main rapporte tout de suite toute sa
+  valeur, sans le plafond du jour (voir les améliorations) ;
+- en fin de semaine aussi, **1 gidouille** à chaque élève qui n'a eu, dans la semaine, ni
+  avertissement, ni retrait de gidouilles ou de carte pour avertissement ;
+- quelques succès (premier 2048, 50 parties de Mathémo…) rapportent une fois quelques gidouilles.
+
+**Les cartes VIP.** Chaque carte a une rareté (Commune, Rare, Épique, Légendaire), un prix
+d'achat, un prix de revente, et parfois plusieurs charges. L'élève les **achète** dans la boutique
+du Marché, ou les reçoit du prof (une carte choisie, ou une carte au hasard pour 3 gidouilles prises
+sur son solde). Ses cartes sont dans la « Trappe à Trésors ». Pour se servir d'une carte en classe,
+il **demande son activation** ; le prof approuve ou refuse. Certaines cartes s'activent seules.
+
+<!-- capture: /dashboard/student/marketplace compte=eleve -->
+
+![La boutique du Marché sur le téléphone d'un élève](images/jeux-boutique.webp)
+
+<!-- capture: /dashboard/student/inventory compte=eleve -->
+
+![La « Trappe à Trésors » (page « Mon Inventaire ») sur le téléphone d'un élève : la collection des cartes VIP, celles qu'il n'a pas encore sous cadenas](images/jeux-inventaire.webp)
+
+**Le Marché.** Dans les classes où le prof l'active, le « Marché Polonais » a quatre onglets
+(sur téléphone, des icônes seules) :
+« Boutique » (les cartes VIP à vendre), « Avatars » (des images de profil achetées une fois pour
+toutes), « Annonces » (les élèves mettent leurs cartes en vente ou en échange entre eux) et
+« Activité ». Les échanges n'ont lieu qu'entre élèves de **la même école**, et une carte engagée
+dans un échange est bloquée tant qu'il n'est pas fini. Les avatars s'achètent aussi depuis
+« Mon profil », pour les élèves dont la classe n'a pas de Marché.
+
+**Les énigmes.** Chaque jour, une « Énigme du jour » : celle que le prof a programmée, sinon une
+énigme publiée tirée au sort (pas déjà sortie dans les 30 derniers jours, difficultés en
+alternance). L'élève répond autant de fois qu'il veut ; la réponse est jugée tout de suite, ou
+envoyée au prof quand l'énigme est à validation manuelle (« Réponse envoyée au professeur pour
+validation »). Un classement de l'école montre qui en
+a résolu le plus (prénom seulement).
+
+**Les classements.** La page « Classements » (2048, Mathémo, Démineur) compare l'élève à sa
+classe, à son niveau et à son école, jamais au-delà. Elle s'ouvre depuis le bouton
+« Classement(s) » des pages du démineur, de 2048 et de Mathémo.
+
+### Comment s'en servir
+
+**L'élève** :
+
+1. Jouer depuis « Jeux » ; la première victoire du jour à chaque jeu rapporte sa gidouille.
+2. « Énigmes » (tuile de l'accueil) : « Énigme du jour », « Archives », « Classement », « Mon
+   historique » (avec les badges). « Tenter l'énigme », puis « Réessayer » si c'est faux ou en
+   attente du prof.
+3. « Marché Polonais » (si la classe l'a) : « Boutique » → « Acheter » ; « Annonces » →
+   « Nouvelle annonce » pour vendre ou échanger ; « Avatars » pour acheter et porter un avatar.
+4. « Trappe à Trésors » : voir ses cartes, « Demander l'activation » (la carte passe « En attente
+   d'approbation », puis « Activer » une fois approuvée), ou revendre une carte contre des
+   gidouilles.
+5. Page du démineur : « Tournois », « Voir mes statistiques », « Mes succès », « Classements ».
+
+Sans le consentement parental (passée la période de grâce), l'élève est **en lecture seule** : il
+ne lance pas de partie de démineur, ses scores de 2048 et de Mathémo ne comptent pas, il ne répond
+pas aux énigmes, n'achète, ne tire, ne demande ni n'utilise aucune carte, aucun pouvoir, aucun
+avatar, et le Marché lui est fermé (boutons grisés, « Consentement parental requis pour cette
+action »). Il ne reçoit pas non plus les bonus de fin de semaine ; le prof peut toujours lui
+donner des gidouilles à la main.
+
+**Le prof** — entrée « Récompenses » du menu (pastille : demandes d'activation en attente) :
+
+1. « Gidouilles » : un onglet par classe ; par élève, « − » / « + » avec une quantité, « Carte VIP
+   (3 gidouilles) » pour une carte au hasard, « Voir Cartes » pour ses cartes (retirer, approuver,
+   utiliser) ; en mode « Ajouter », offrir une carte choisie ; « − » / « + » pour toute la classe.
+   Aucune raison n'est demandée pour des gidouilles ; seul le bonus (étoile) en demande une.
+2. « Demandes d'activation VIP » : approuver ou rejeter les demandes d'activation, une à une ou en lot.
+3. Onglet du Marché → « Paramètres » : « Activer le marché d'échange » pour la classe, nombre
+   d'annonces par élève, nombre d'échanges par jour ; vues de l'activité, des échanges et des
+   annonces.
+4. Sur l'accueil, les boutons « Help ! », « Trou de mémoire », « Batman & Robin », « Mathémagie »,
+   « Jeu », « Roue de la fortune » : la liste des élèves qui ont cette carte, pour la leur faire
+   utiliser en classe (ou tirer un élève au sort).
+5. « Mes contenus » → « Énigmes » : « Nouvelle énigme » (énoncé, correction, difficulté, mode de
+   réponse), « Énigme du jour » (programmer une date), « Validations » (juger les réponses libres :
+   « Valider (+N gidouilles) » ou « Refuser la réponse », avec un commentaire), « Statistiques ».
+6. Page du démineur → « Gerer les tournois » → « Nouveau tournoi » : nom, description, classes,
+   dates, difficulté, nombre de meilleures parties comptées (le classement se fait sur leur
+   moyenne), places du podium et gidouilles par place.
+
+**L'admin** — « VIP Cards » : crée et règle les modèles de cartes (nom, rareté, image, prix,
+achetable ou non, nombre maximum par élève, charges) et les probabilités de tirage par rareté (60 /
+25 / 12 / 3 % proposés). Les cartes et les prix se changent là, pas dans le code.
+
+**Le parent** : il n'a aucune page de gidouilles, de cartes ou de Marché ; les jeux publics lui
+sont ouverts comme à tous.
+
+### Les décisions et pourquoi
+
+- **Une gidouille par jour et par jeu** : jouer ne doit pas rapporter plus que travailler. Le
+  plafond était d'abord commun à tous les jeux ; il est devenu « par jeu » à l'arrivée de 2048 et
+  de Mathémo.
+- **Le gros des gains vient de la meilleure partie de la semaine** : jouer beaucoup ne sert à
+  rien, jouer bien, si.
+- **Le travail de maths rapporte aussi** (2026-10-24, puis 2026-11-18) : étapes de la Chatterie (20
+  au plus par 24 heures), révision du jour terminée (+2), victoires dans la Descente (4 au plus par
+  24 heures). Les plafonds rendent la triche lente et visible.
+- **Tout gain s'écrit au journal**, avec sa raison, pour que l'élève et le prof sachent d'où vient
+  chaque gidouille.
+- **Les gains et les scores sont décidés par le serveur** (octobre 2026) : un élève pouvait
+  s'attribuer des gidouilles, se déclarer juste à une énigme, voler des cartes dans un échange ou
+  modifier ses cartes en s'adressant directement à la base. Depuis, seul le serveur écrit.
+- **L'école est la frontière** (ADR 0002) : Marché, échanges, classements, tournois, adversaire du
+  démineur à deux, jamais un élève d'une autre école. Les parties et scores de chacun sont privés
+  (2026-10-10) ; les classements ne montrent que le prénom.
+- **Le démineur à deux ne rapporte rien** (2026-10-10) : rien ne vérifie la grille, deux complices
+  pouvaient gagner sans fin. À rouvrir avec un anti-triche.
+- **Les avatars aussi dans « Mon profil »** (2026-11-11) : le Marché n'est ouvert que dans les
+  classes où le prof l'active (37 élèves sur 81 l'avaient alors).
+- **Navadra et Evoland en pause** (2026-10-13) : deux jeux gardés dans le code, hors catalogue, sans
+  travaux.
+- **Les cartes se règlent dans l'appli** : la prod fait foi, pas le code.
+
+### Ce qu'on pourrait améliorer
+
+- Libellés : la page du Marché s'appelle « Marketplace » alors que le menu dit « Marché Polonais »,
+  l'onglet du prof « Marche » et la page « Marché d'échange » ; onglet « Rewards », « Gestion des
+  Recompenses », pages des tournois et des demandes sans accents ; admin en anglais (« VIP
+  Cards »).
+- Le catalogue des jeux n'a aucune présentation sous Trio, Mathémo, Démineur et 2048.
+- Les classements ne s'ouvrent que depuis les pages des jeux, et les tournois que depuis celle
+  du démineur : aucun n'est dans le menu.
+- Une réponse d'énigme validée à la main par le prof rapporte toute sa valeur (jusqu'à 9), sans
+  le plafond du jour, et n'écrit rien au journal de l'élève (L203).
+- Les quatre cartes VIP de Mathémo s'affichent sans image (fichiers absents).
+- En prod, aucune énigme du jour : une seule énigme en base, en brouillon (contenu à publier).
+- Dans la liste des tournois du prof, « N participants » compte les parties, pas les élèves.
+- L'échange direct de cartes ne vérifie pas le consentement côté serveur, alors que la vente et
+  l'usage le font (à vérifier).
+- Le démineur à deux n'a aucun lien dans l'interface, et ne rapportera rien tant qu'il n'a pas
+  d'anti-triche.
+- Navadra crédite encore ses gidouilles sans ligne au journal (à reprendre avec le jeu).
+
 ## À quoi ça sert
 
 Motiver les élèves par le jeu sans sortir des mathématiques : des **jeux** (démineur, 2048,
