@@ -106,6 +106,11 @@
 			description: 'Traduction d’un texte LaTeX en ubumark.'
 		},
 		{
+			href: '/dev/correction-simple',
+			title: 'Correction simple',
+			description: 'Lignes à case et « Ta réponse » : dos de flash-card et liste de résultats.'
+		},
+		{
 			href: '/dev/carte-question',
 			title: 'Carte question',
 			description: 'Le composant FlashCard, ses réglages, son état et ses événements.'

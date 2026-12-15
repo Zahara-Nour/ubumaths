@@ -873,7 +873,7 @@ test.describe('#2626 — Erreurs d’une question', () => {
 		await expect(group.getByTestId('instruction')).toContainText(
 			'Combien font ces deux nombres additionnés'
 		);
-		const line = group.locator('[data-testid="expected-result"] [data-status="incorrect"]');
+		const line = group.locator('[data-testid="simple-correction"] [data-status="incorrect"]');
 		await expect(line).toHaveCount(1);
 		await expect(line.locator('[data-status-label]')).toHaveText('faux');
 		await expect(line.locator('math-span')).toContainText(/\\neq\}\}\s*\\textcolor\{[^}]*\}\{5\}/);
@@ -924,7 +924,7 @@ test.describe('#2626 — Erreurs d’une question', () => {
 			students[0].name
 		);
 		await expect(panel).not.toContainText(students[1].name);
-		await expect(panel.locator('[data-testid="expected-result"]')).toContainText(
+		await expect(panel.locator('[data-testid="simple-correction"]')).toContainText(
 			'Quelle est la valeur de'
 		);
 		// Les trois choix dans leurs libellés rendus : le coché à tort, la bonne réponse, le neutre

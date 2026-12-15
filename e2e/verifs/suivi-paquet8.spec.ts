@@ -1184,7 +1184,7 @@ async function questionLabel(scope: Locator): Promise<string> {
 /** Les phrases (remarques) lues sous les réponses d'un bloc de correction */
 async function remarksOf(scope: Locator): Promise<string[]> {
 	// Le résultat attendu (comparaison, remarques) doit être là avant de lire ses remarques
-	await expect(scope.locator('[data-testid="expected-result"]').first()).toBeVisible();
+	await expect(scope.locator('[data-testid="simple-correction"]').first()).toBeVisible();
 	// Le mot « Remarque : » qui précède chaque phrase est un libellé pour les lecteurs d'écran
 	return (await scope.locator('p[data-kind="remark"]').allTextContents()).map((text) =>
 		flat(text).replace(/^Remarque :\s*/, '')

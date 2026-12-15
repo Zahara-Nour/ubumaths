@@ -15,7 +15,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection } from '../../simple-correction';
 import { toPublicQuestion } from '../../public-question';
 import { parseStatChartContent } from '#lib/ubumark/parser/stat-chart-parser.ts';
 
@@ -160,7 +160,7 @@ describe('boîte à construire : les cases et leurs réponses', () => {
 		const instance = generate(
 			template({ statement: `Construis.\n\n${boite(...NOTES, 'placer: Notes')}` })
 		);
-		const { lines } = buildExpectedResult(instance, { values: ['4', '8', '12', '14', ''] });
+		const { lines } = buildSimpleCorrection(instance, { values: ['4', '8', '12', '14', ''] });
 		const built = lines.filter((l) => l.kind === 'build');
 		expect(built).toHaveLength(1);
 		expect(built[0]).toMatchObject({

@@ -15,7 +15,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult, EMPTY_PROGRAM_TEXT } from '../../expected-result';
+import { buildSimpleCorrection, EMPTY_PROGRAM_TEXT } from '../../simple-correction';
 import { findUnmaskedAnswers, maskGestureAnswers } from '../../masked-statement';
 import { trainingStatus } from '../../correction-card-verdict';
 import { gradeWithinBudget } from '#lib/server/grading-budget.ts';
@@ -196,12 +196,12 @@ describe('programme Python : la case et sa réponse', () => {
 
 	it('copie corrigée : une ligne pour le bloc ; sans programme, « aucun programme »', () => {
 		const instance = generate(template({ statement: ENONCE }));
-		const builds = buildExpectedResult(instance, { values: [juste] }).lines.filter(
+		const builds = buildSimpleCorrection(instance, { values: [juste] }).lines.filter(
 			(l) => l.kind === 'build'
 		);
 		expect(builds).toHaveLength(1);
 		expect(builds[0]).toMatchObject({ kind: 'build', buildKind: 'python', status: 'correct' });
-		expect(JSON.stringify(buildExpectedResult(instance, { values: [''] }).lines)).toContain(
+		expect(JSON.stringify(buildSimpleCorrection(instance, { values: [''] }).lines)).toContain(
 			EMPTY_PROGRAM_TEXT
 		);
 	});

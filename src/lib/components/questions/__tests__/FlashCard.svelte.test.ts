@@ -286,7 +286,7 @@ describe('FlashCard — verso allégé', () => {
 	// le résultat attendu, agrandi sur les cartes moyennes et grandes
 	it('un seul trou : la bonne réponse (résultat attendu), en plus gros, sans l’énoncé', async () => {
 		const { container } = await render(FlashCard, { instance: instance() });
-		const answer = back(container).querySelector<HTMLElement>('[data-testid="expected-result"]');
+		const answer = back(container).querySelector<HTMLElement>('[data-testid="simple-correction"]');
 
 		expect(answer).not.toBeNull();
 		expect(answer?.className).toMatch(/text-(lg|xl|2xl|3xl)/);

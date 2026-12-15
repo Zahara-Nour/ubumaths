@@ -203,12 +203,14 @@ describe('après correction : les choix à leur place, une seule fois', () => {
 
 		const back = container.querySelector('.flip-card-back') as HTMLElement;
 		await expect.poll(() => back.querySelector('[data-kind="choices"]')).toBeTruthy();
-		// Une seule liste, DANS l'énoncé rempli, entre la question et la suite
+		// Une seule liste, DANS les lignes à case ; les lignes sans case (« Est-ce pair ? »,
+		// « Fin. ») sont au recto (décision « une seule carte », 2026-12-15)
 		expect(back.querySelectorAll('[data-kind="choices"]')).toHaveLength(1);
 		const filled = back.querySelector('[data-kind="filled-statement"]') as HTMLElement;
 		expect(filled.querySelector('[data-kind="choices"]')).not.toBeNull();
-		expect(textIndex(filled, 'Est-ce pair')).toBeLessThan(textIndex(filled, 'Oui'));
-		expect(textIndex(filled, 'Non')).toBeLessThan(textIndex(filled, 'Fin.'));
+		expect(textIndex(filled, 'Calcule')).toBeLessThan(textIndex(filled, 'Oui'));
+		expect(filled.textContent).not.toContain('Est-ce pair');
+		expect(filled.textContent).not.toContain('Fin.');
 		const statuses = [...filled.querySelectorAll('[data-kind="choices"] li')].map((li) =>
 			li.getAttribute('data-status')
 		);

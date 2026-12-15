@@ -8,7 +8,7 @@
 	- Recto : statut global (juste / ½ point / faux, barème de l'évaluation même
 	  en entraînement, Q105), énoncé (s'il n'est pas déjà rempli dans le résultat
 	  attendu ; comparaison R1 : sa consigne seule, Q104), puis le résultat attendu
-	  (`ExpectedResultView`) — remplace « Votre réponse » / « Réponse correcte ».
+	  (`SimpleCorrectionView`) — remplace « Votre réponse » / « Réponse correcte ».
 	- Verso : la correction, concise ↔ détaillée (`CorrectionView`) ; étapes
 	  générées (mode B) inchangées.
 
@@ -26,12 +26,19 @@
 <script lang="ts">
 	import type { TestAnswerResult } from '#lib/types/test.ts';
 	import { getQuestionType, isCourseQuestion } from '#lib/questions/types.ts';
-	import { buildExpectedResult, showsInstructionOnly } from '#lib/questions/expected-result.ts';
+	import {
+		buildSimpleCorrection,
+		showsInstructionOnly,
+		withoutBuildCases,
+		withoutChoiceCases,
+		withoutFigureCases,
+		withoutSignTableCases
+	} from '#lib/questions/simple-correction.ts';
 	import {
 		filledMarkdown,
 		expectedOnlyMarkdown,
 		solutionMarkdown
-	} from '#lib/questions/expected-result-markdown.ts';
+	} from '#lib/questions/simple-correction-markdown.ts';
 	import {
 		globalVerdictOf,
 		instructionOf,
@@ -56,7 +63,7 @@
 	import { RotateCw, Check, X, TriangleAlert } from '@lucide/svelte';
 	import { cn } from '#lib/utils.ts';
 	import GeneratedStepsCorrection from './GeneratedStepsCorrection.svelte';
-	import ExpectedResultView from './ExpectedResultView.svelte';
+	import SimpleCorrectionView from './SimpleCorrectionView.svelte';
 	import CorrectionView from './CorrectionView.svelte';
 	import { provideChoiceCaseResults } from '#lib/components/markdown/choice-case-results.ts';
 	import { provideQuestionLexicon } from '#lib/components/markdown/lexicon-context.ts';
@@ -160,8 +167,8 @@
 		isCourseCard || waitsForPositions
 			? null
 			: detailUnavailable || needsPositions
-				? buildExpectedResult(instance)
-				: buildExpectedResult(instance, studentAnswer, detailedVerdict)
+				? buildSimpleCorrection(instance)
+				: buildSimpleCorrection(instance, studentAnswer, detailedVerdict)
 	);
 	// Statut de la question : toujours celui du serveur quand il est fourni
 	const globalStatus = $derived(verdict?.status ?? detailedVerdict?.status);
@@ -174,10 +181,22 @@
 		waitsForPositions || (expected !== null && showsInstructionOnly(expected.lines))
 	);
 	const instruction = $derived(isComparison ? instructionOf(instance.statement) : '');
-	// L'énoncé rempli tient lieu d'énoncé ; sinon (QCM, attendu seul) on le montre
+	// L'énoncé rempli tient lieu d'énoncé quand il est ENTIER ; des lignes sans case
+	// retirées (décision « une seule carte », 2026-12-15), ou QCM, attendu seul : on le montre
+	const contextRemoved = $derived(
+		expected?.lines.some((l) => l.kind === 'filled-statement' && l.contextRemoved) ?? false
+	);
 	const showStatement = $derived(
-		!isComparison &&
-			!expected?.lines.some((l) => l.kind === 'filled-statement' || l.kind === 'your-answer')
+		!isComparison && (contextRemoved || !expected?.lines.some((l) => l.kind === 'filled-statement'))
+	);
+	// Énoncé montré au-dessus des lignes à case : sans les blocs déjà rendus dans la
+	// correction (choix à leur place, figure, construction, tableau de signes)
+	const shownStatement = $derived(
+		contextRemoved
+			? withoutChoiceCases(
+					withoutSignTableCases(withoutBuildCases(withoutFigureCases(instance.statement)))
+				)
+			: instance.statement
 	);
 
 	// Mode A — explicit author-written steps win over Mode B (generated) when both
@@ -201,7 +220,7 @@
 	});
 
 	// Réponse attendue seule (R9) : ce que montre la vue concise si tout est détail (D6)
-	const solutionResult = $derived(isCourseCard ? null : buildExpectedResult(instance));
+	const solutionResult = $derived(isCourseCard ? null : buildSimpleCorrection(instance));
 	// Cases « choix » de la réponse attendue seule : bons choix marqués dans leur bloc
 	// (le résultat attendu de l'élève pose les siens, plus près, `ChoiceCasesScope`)
 	provideChoiceCaseResults(() =>
@@ -340,7 +359,10 @@
 								class="statement-content rounded-lg border bg-muted/30 p-4"
 								data-testid="statement"
 							>
-								<MarkdownRenderer content={instance.statement} inputsDisabled {genericFunctions} />
+								<!-- Carte de correction : aucun mot du dictionnaire (R2 des mots cliquables) -->
+								<LexiconOff>
+									<MarkdownRenderer content={shownStatement} inputsDisabled {genericFunctions} />
+								</LexiconOff>
 							</div>
 						{:else if instruction}
 							<div data-testid="instruction">
@@ -356,7 +378,7 @@
 						{:else if expected}
 							<!-- Résultat attendu : aucun mot du dictionnaire (R2) -->
 							<LexiconOff>
-								<ExpectedResultView result={expected} />
+								<SimpleCorrectionView result={expected} />
 							</LexiconOff>
 						{:else if waitsForPositions}
 							<!-- Calcul des positions en cours de chargement : cadre de la figure -->

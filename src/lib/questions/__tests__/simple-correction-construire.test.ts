@@ -7,7 +7,7 @@
  * une réserve active (vérification locale du 2026-10-26, chantier construire Q8).
  */
 import { describe, it, expect } from 'vitest';
-import { buildExpectedResult, showsInstructionOnly } from '../expected-result';
+import { buildSimpleCorrection, showsInstructionOnly } from '../simple-correction';
 import { instructionOf } from '../correction-card-verdict';
 import { generateInstance } from '../generator/instance-generator';
 import type { QuestionInstance, QuestionTemplate } from '../types';
@@ -35,7 +35,7 @@ function instance(statement: string, blanks?: { expectedAnswer: string }[]): Que
 
 describe('résultat attendu : case à construire', () => {
 	it('sans réponse (R9) : le plan, construction juste seule', () => {
-		const { lines } = buildExpectedResult(instance(MONNAIE));
+		const { lines } = buildSimpleCorrection(instance(MONNAIE));
 		expect(lines).toHaveLength(1);
 		expect(lines[0]).toMatchObject({
 			kind: 'build',
@@ -49,7 +49,7 @@ describe('résultat attendu : case à construire', () => {
 	});
 
 	it('juste : le plan avec la construction de l’élève, aucune ligne en texte', () => {
-		const { status, lines } = buildExpectedResult(instance(MONNAIE), { values: ['35'] });
+		const { status, lines } = buildSimpleCorrection(instance(MONNAIE), { values: ['35'] });
 		expect(status).toBe('correct');
 		expect(lines).toEqual([
 			expect.objectContaining({ kind: 'build', answer: '35', status: 'correct' })
@@ -57,35 +57,35 @@ describe('résultat attendu : case à construire', () => {
 	});
 
 	it('faux : le plan de l’élève (32), jamais « Réponse attendue » en texte', () => {
-		const { lines } = buildExpectedResult(instance(MONNAIE), { values: ['32'] });
+		const { lines } = buildSimpleCorrection(instance(MONNAIE), { values: ['32'] });
 		expect(lines).toEqual([
 			expect.objectContaining({ kind: 'build', answer: '32', status: 'incorrect' })
 		]);
 	});
 
 	it('vide : le plan (construction juste), puis « Tu n’as rien répondu. »', () => {
-		const { lines } = buildExpectedResult(instance(MONNAIE), { values: [''] });
+		const { lines } = buildSimpleCorrection(instance(MONNAIE), { values: [''] });
 		expect(lines.map((l) => l.kind)).toEqual(['build', 'empty']);
 		expect(lines[1]).toMatchObject({ text: "Tu n'as rien posé." });
 		expect(lines[0]).toMatchObject({ answer: null, status: 'solution' });
 	});
 
 	it('collection : la même ligne', () => {
-		const { lines } = buildExpectedResult(instance(COLLECTION), { values: ['32'] });
+		const { lines } = buildSimpleCorrection(instance(COLLECTION), { values: ['32'] });
 		expect(lines).toEqual([
 			expect.objectContaining({ kind: 'build', buildKind: 'collection', answer: '32' })
 		]);
 	});
 
 	it('consigne seule au-dessus (le plan est dans sa ligne), sans le bloc', () => {
-		const { lines } = buildExpectedResult(instance(MONNAIE), { values: ['32'] });
+		const { lines } = buildSimpleCorrection(instance(MONNAIE), { values: ['32'] });
 		expect(showsInstructionOnly(lines)).toBe(true);
 		const text = instructionOf(String(instance(MONNAIE).statement));
 		expect(text).toBe('Paie le ballon à 35 €.');
 	});
 
 	it('avec une autre case dans l’énoncé : l’énoncé rempli, le plan à part', () => {
-		const { lines } = buildExpectedResult(
+		const { lines } = buildSimpleCorrection(
 			instance(`$? + 1 = 3$\n\n${MONNAIE}`, [{ expectedAnswer: '2' }]),
 			{ values: ['2', '35'] }
 		);
@@ -98,7 +98,7 @@ describe('résultat attendu : case à construire', () => {
 	});
 
 	it('mêlé, case à construire vide : « Tu n’as rien posé. », propre à la case', () => {
-		const { lines } = buildExpectedResult(
+		const { lines } = buildSimpleCorrection(
 			instance(`$? + 1 = 3$\n\n${MONNAIE}`, [{ expectedAnswer: '2' }]),
 			{ values: ['2', ''] }
 		);
@@ -124,7 +124,7 @@ describe('résultat attendu : droite à placer', () => {
 	].join('\n');
 
 	it('faux : la droite de l’élève, sans le bloc dans la consigne', () => {
-		const { lines } = buildExpectedResult(instance(LINE), { values: ['9'] });
+		const { lines } = buildSimpleCorrection(instance(LINE), { values: ['9'] });
 		expect(lines).toEqual([
 			expect.objectContaining({
 				kind: 'build',
@@ -137,12 +137,12 @@ describe('résultat attendu : droite à placer', () => {
 	});
 
 	it('juste : correct', () => {
-		const { status } = buildExpectedResult(instance(LINE), { values: ['7'] });
+		const { status } = buildSimpleCorrection(instance(LINE), { values: ['7'] });
 		expect(status).toBe('correct');
 	});
 
 	it('vide : la droite juste, puis « Tu n’as rien placé. »', () => {
-		const { lines } = buildExpectedResult(instance(LINE), { values: [''] });
+		const { lines } = buildSimpleCorrection(instance(LINE), { values: [''] });
 		expect(lines.map((l) => l.kind)).toEqual(['build', 'empty']);
 		expect(lines[1]).toMatchObject({ text: "Tu n'as rien placé." });
 	});
@@ -162,7 +162,7 @@ describe('résultat attendu : droite à plusieurs points', () => {
 	].join('\n');
 
 	it('une seule droite, la réponse et le statut de chaque point', () => {
-		const { status, lines } = buildExpectedResult(instance(LINE), { values: ['3', '9', ''] });
+		const { status, lines } = buildSimpleCorrection(instance(LINE), { values: ['3', '9', ''] });
 		expect(status).not.toBe('correct');
 		expect(lines).toHaveLength(1);
 		expect(lines[0]).toMatchObject({
@@ -178,19 +178,19 @@ describe('résultat attendu : droite à plusieurs points', () => {
 	});
 
 	it('tous justes : correct', () => {
-		const { status, lines } = buildExpectedResult(instance(LINE), { values: ['3', '7', '12'] });
+		const { status, lines } = buildSimpleCorrection(instance(LINE), { values: ['3', '7', '12'] });
 		expect(status).toBe('correct');
 		expect(lines[0]).toMatchObject({ kind: 'build', status: 'correct' });
 	});
 
 	it('aucun point : la droite juste, puis « Tu n’as rien placé. »', () => {
-		const { lines } = buildExpectedResult(instance(LINE), { values: ['', '', ''] });
+		const { lines } = buildSimpleCorrection(instance(LINE), { values: ['', '', ''] });
 		expect(lines.map((l) => l.kind)).toEqual(['build', 'empty']);
 		expect(lines[0]).toMatchObject({ answer: null, status: 'solution' });
 	});
 
 	it('sans réponse (R9) : la droite juste seule', () => {
-		const { lines } = buildExpectedResult(instance(LINE));
+		const { lines } = buildSimpleCorrection(instance(LINE));
 		expect(lines).toEqual([expect.objectContaining({ kind: 'build', answer: null })]);
 	});
 });

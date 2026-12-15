@@ -14,7 +14,7 @@
 	import {
 		alignedComparisonMarkdown,
 		colorLatex
-	} from '#lib/questions/expected-result-markdown.ts';
+	} from '#lib/questions/simple-correction-markdown.ts';
 
 	// Types
 	interface Sample {
@@ -123,7 +123,7 @@
 	];
 
 	/**
-	 * Correction d'une réponse fausse (`ExpectedResultView`) : `lhs ≠ réponse`, puis
+	 * Correction d'une réponse fausse (`SimpleCorrectionView`) : `lhs ≠ réponse`, puis
 	 * `= solution` encadrée, alignées sur la relation (`alignedComparisonMarkdown`)
 	 */
 	const ALIGNED_CASES: Array<{ label: string; lhs: string; answer: string; solution: string }> = [
@@ -263,7 +263,7 @@
 </div>
 
 <style>
-	/* Mêmes couleurs que le résultat attendu (ExpectedResultView) */
+	/* Mêmes couleurs que le résultat attendu (SimpleCorrectionView) */
 	.test-cadres {
 		--expected-correct: light-dark(
 			var(--color-green-700, #15803d),

@@ -190,8 +190,8 @@ describe('figure de travail : carte de correction', () => {
 
 	function kinds(container: HTMLElement): (string | null)[] {
 		const front = container.querySelector('.flip-front') as HTMLElement;
-		return [...front.querySelectorAll('[data-testid="expected-result"] > [data-kind]')].map((el) =>
-			el.getAttribute('data-kind')
+		return [...front.querySelectorAll('[data-testid="simple-correction"] > [data-kind]')].map(
+			(el) => el.getAttribute('data-kind')
 		);
 	}
 

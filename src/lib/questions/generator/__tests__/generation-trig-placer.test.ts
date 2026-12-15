@@ -15,7 +15,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '../../expected-result';
+import { buildSimpleCorrection } from '../../simple-correction';
 import { toPublicQuestion } from '../../public-question';
 import { findUnmaskedAnswers, maskGestureAnswers } from '../../masked-statement';
 import { parseTrigCircleContent } from '#lib/ubumark/parser/trig-circle-parser.ts';
@@ -164,7 +164,7 @@ describe('points à placer sur le cercle : les cases et leurs réponses', () => 
 
 	it('copie corrigée : UNE ligne pour le cercle, la réponse de chaque point', () => {
 		const instance = generate(template({ statement: trig(PLACER_2) }));
-		const { lines } = buildExpectedResult(instance, { values: ['9', '21'] });
+		const { lines } = buildSimpleCorrection(instance, { values: ['9', '21'] });
 		const builds = lines.filter((l) => l.kind === 'build');
 		expect(builds).toHaveLength(1);
 		expect(builds[0]).toMatchObject({

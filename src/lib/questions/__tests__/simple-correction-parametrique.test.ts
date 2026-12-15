@@ -4,7 +4,7 @@
  * ordinaire (audit de sécurité de l'outil 64).
  */
 import { describe, it, expect } from 'vitest';
-import { parametricStudentLatex } from '../expected-result';
+import { parametricStudentLatex } from '../simple-correction';
 import { formatParametricAnswer } from '../parametric/parametric-lines';
 
 describe('parametricStudentLatex', () => {

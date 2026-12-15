@@ -107,7 +107,7 @@
 		EMPTY_BUILD as EMPTY_MONNAIE,
 		solutionBuild as monnaieSolution
 	} from '#lib/ubumark/utils/monnaie-construire.ts';
-	import type { ExpectedStatus } from '#lib/questions/expected-result.ts';
+	import type { ExpectedStatus } from '#lib/questions/simple-correction.ts';
 	import type { BuildKind } from '#lib/questions/types.ts';
 
 	interface Props {

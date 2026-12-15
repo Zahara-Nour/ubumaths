@@ -128,7 +128,7 @@ export const notSameDistanceFeedback = (source: string, name: string) =>
 	`${typographic(name)} doit être à la même distance de l’axe que ${typographic(source)}.`;
 
 /** Une droite attendue (vérification `droite`, lot 3), par deux de ses points */
-export interface ExpectedLine {
+export interface SimpleCorrectionLine {
 	a: Position;
 	b: Position;
 }
@@ -144,7 +144,7 @@ export interface ExpectedPoints {
 	/** Position de chaque point attendu, par son nom (lecture seule) */
 	readonly positions: ReadonlyMap<string, Position>;
 	/** Droites des vérifications `droite m = …`, par leur nom (absent : aucune) */
-	readonly lines?: ReadonlyMap<string, ExpectedLine>;
+	readonly lines?: ReadonlyMap<string, SimpleCorrectionLine>;
 	/** Cercles des vérifications `cercle c = …`, par leur nom (absent : aucun) */
 	readonly circles?: ReadonlyMap<string, ExpectedCircle>;
 	/** Pourquoi une expression ne se calcule pas (erreur d'auteur), par nom */

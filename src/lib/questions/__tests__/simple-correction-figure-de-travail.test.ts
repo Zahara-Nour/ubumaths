@@ -9,7 +9,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import '#lib/questions/construction/positions-setup.ts';
-import { buildExpectedResult, withoutFigureCases } from '../expected-result';
+import { buildSimpleCorrection, withoutFigureCases } from '../simple-correction';
 import { generateInstance } from '../generator/instance-generator';
 import type { QuestionInstance, QuestionTemplate } from '../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
@@ -57,7 +57,7 @@ function instance(
 // Tests
 describe('résultat attendu : figure de travail', () => {
 	it('tracée : la ligne de la figure de travail, en dernier, avec le tracé', () => {
-		const { status, lines } = buildExpectedResult(instance(), { values: [TRACE, '1'] });
+		const { status, lines } = buildSimpleCorrection(instance(), { values: [TRACE, '1'] });
 		expect(status).toBe('correct');
 		expect(lines.at(-1)).toMatchObject({ kind: 'work-figure', index: 0, answer: TRACE });
 		const last = lines.at(-1);
@@ -66,7 +66,7 @@ describe('résultat attendu : figure de travail', () => {
 	});
 
 	it('jamais parmi les réponses : aucune autre ligne ne parle de la case 0', () => {
-		const { lines } = buildExpectedResult(instance(), { values: [TRACE, '0'] });
+		const { lines } = buildSimpleCorrection(instance(), { values: [TRACE, '0'] });
 		const others = lines.slice(0, -1);
 		expect(others.some((l) => l.kind === 'figure' || l.kind === 'expected-only')).toBe(false);
 		expect(others.some((l) => 'index' in l && l.index === 0)).toBe(false);
@@ -75,19 +75,19 @@ describe('résultat attendu : figure de travail', () => {
 	});
 
 	it('vide : la ligne est là, sans tracé (« aucun tracé »)', () => {
-		const { status, lines } = buildExpectedResult(instance(), { values: ['', '1'] });
+		const { status, lines } = buildSimpleCorrection(instance(), { values: ['', '1'] });
 		expect(status).toBe('correct');
 		expect(lines.at(-1)).toMatchObject({ kind: 'work-figure', answer: '' });
 	});
 
 	it('sans réponse (R9) : la figure de départ seule', () => {
-		const { lines } = buildExpectedResult(instance());
+		const { lines } = buildSimpleCorrection(instance());
 		expect(lines.at(-1)).toMatchObject({ kind: 'work-figure', answer: null });
 	});
 
 	it('le bloc sort de l’énoncé rempli (sa ligne le montre)', () => {
 		expect(withoutFigureCases(`Avant\n\n${WORK}\n\nAprès`)).toBe('Avant\n\n\n\nAprès');
-		const { lines } = buildExpectedResult(instance(), { values: [TRACE, '1'] });
+		const { lines } = buildSimpleCorrection(instance(), { values: [TRACE, '1'] });
 		const filled = lines.find((l) => l.kind === 'filled-statement');
 		if (filled?.kind !== 'filled-statement') throw new Error('énoncé rempli attendu');
 		expect(filled.markdown).not.toContain('figure-de-travail');
@@ -98,7 +98,7 @@ describe('résultat attendu : figure de travail', () => {
 			{ expectedAnswer: '' },
 			{ expectedAnswer: '8' }
 		]);
-		const { lines } = buildExpectedResult(calc, { values: ['', '9'] });
+		const { lines } = buildSimpleCorrection(calc, { values: ['', '9'] });
 		expect(lines.map((l) => l.kind)).toEqual(['comparison', 'solution', 'work-figure']);
 	});
 });

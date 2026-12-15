@@ -128,7 +128,7 @@ describe('FlashCard — verso sans réponse (R9)', () => {
 	it('calcul R1 : consigne, puis `3 + 5 = 8` encadré, puis la correction concise', async () => {
 		const { container } = await show({ instance: calc });
 		const verso = back(container);
-		const expected = verso.querySelector<HTMLElement>('[data-testid="expected-result"]');
+		const expected = verso.querySelector<HTMLElement>('[data-testid="simple-correction"]');
 		expect(expected).not.toBeNull();
 		const solution = expected!.querySelector<HTMLElement>('[data-kind="solution"]');
 		expect(solution).not.toBeNull();
@@ -174,7 +174,9 @@ describe('FlashCard — verso sans réponse (R9)', () => {
 		if (!generated.success) throw new Error('génération');
 		const inst = generated.instance;
 		const { container } = await show({ instance: inst });
-		const expected = back(container).querySelector<HTMLElement>('[data-testid="expected-result"]');
+		const expected = back(container).querySelector<HTMLElement>(
+			'[data-testid="simple-correction"]'
+		);
 		expect(expected).not.toBeNull();
 		// `40~\\unit{km.h^{-1}}` affiché en unités lisibles, en vert
 		expect(inst.blanks![0].expectedAnswerLatex).toBe('40~\\unit{km.h^{-1}}');
@@ -200,7 +202,7 @@ describe('FlashCard — verso sans réponse (R9)', () => {
 		const generated = generateInstance(REAL_TEMPLATES.courseCard, 1);
 		if (!generated.success) throw new Error('génération');
 		const { container } = await show({ instance: generated.instance });
-		expect(back(container).querySelector('[data-testid="expected-result"]')).toBeNull();
+		expect(back(container).querySelector('[data-testid="simple-correction"]')).toBeNull();
 		expect(back(container).querySelector('[data-verso-title]')?.textContent?.trim()).toBe('Verso');
 	});
 
@@ -225,7 +227,7 @@ describe('FlashCard — verso sans réponse (R9)', () => {
 		expect(getComputedStyle(scroller).overflowY).toBe('auto');
 		expect(scroller.scrollWidth).toBeLessThanOrEqual(scroller.clientWidth + 1);
 		const card = verso.getBoundingClientRect();
-		const expected = verso.querySelector<HTMLElement>('[data-testid="expected-result"]')!;
+		const expected = verso.querySelector<HTMLElement>('[data-testid="simple-correction"]')!;
 		expect(expected.getBoundingClientRect().right).toBeLessThanOrEqual(card.right + 1);
 	});
 });
@@ -297,7 +299,7 @@ describe('FlashCard — verso : « Réponse », filet, « Correction »', () => 
 		expect(separator).not.toBeNull();
 		expect(heading?.textContent?.trim()).toBe('Correction');
 		// Ordre : résultat attendu, filet, intitulé, correction
-		const expected = verso.querySelector('[data-testid="expected-result"]')!;
+		const expected = verso.querySelector('[data-testid="simple-correction"]')!;
 		const steps = verso.querySelector('.correction-steps')!;
 		const follows = (a: Node, b: Node) =>
 			Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);

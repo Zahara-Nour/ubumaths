@@ -14,7 +14,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { buildExpectedResult, type ExpectedResult } from '../expected-result';
+import { buildSimpleCorrection, type SimpleCorrection } from '../simple-correction';
 import { generateInstance } from '../generator/instance-generator';
 import { runTestSpec } from '../test-spec-runner';
 import { checkTemplate } from '../review/check-template';
@@ -53,7 +53,7 @@ function generate(t: QuestionTemplate, seed = 1): QuestionInstance {
 }
 
 const answer = (values: string[]) => ({ values, latex: values });
-const remarks = (r: ExpectedResult) =>
+const remarks = (r: SimpleCorrection) =>
 	r.lines.flatMap((l) => (l.kind === 'remark' ? [l.text] : []));
 
 const AVEC_MESSAGE = template([{ expectedAnswer: '1+2/5', requiredForm: MIXTE }]);
@@ -102,7 +102,7 @@ describe('message de forme : correcteur', () => {
 		const result = validateAnswer(['\\frac{7}{5}'], instance, ['\\frac{7}{5}']);
 		expect(result.status).toBe('bad_form');
 		expect(result.feedback).toBe(FORME);
-		expect(remarks(buildExpectedResult(instance, answer(['\\frac{7}{5}'])))).toEqual([FORME]);
+		expect(remarks(buildSimpleCorrection(instance, answer(['\\frac{7}{5}'])))).toEqual([FORME]);
 	});
 
 	it('sans message : la phrase générale, comme avant', () => {
@@ -112,7 +112,7 @@ describe('message de forme : correcteur', () => {
 	});
 
 	it('bonne forme : juste, aucun message', () => {
-		const r = buildExpectedResult(generate(AVEC_MESSAGE), answer(['1+\\frac{2}{5}']));
+		const r = buildSimpleCorrection(generate(AVEC_MESSAGE), answer(['1+\\frac{2}{5}']));
 		expect(r.status).toBe('correct');
 		expect(remarks(r)).toEqual([]);
 	});
@@ -170,17 +170,19 @@ describe('message de forme : correcteur', () => {
 
 describe('erreur prévue de même valeur, sur une mauvaise forme (Q3)', () => {
 	it('nominal : l’élève écrit l’erreur prévue → son message, à la place du message de forme', () => {
-		const r = buildExpectedResult(generate(AVEC_ERREUR), answer(['\\frac{7}{5}']));
+		const r = buildSimpleCorrection(generate(AVEC_ERREUR), answer(['\\frac{7}{5}']));
 		expect(r.status).toBe('bad_form');
 		expect(remarks(r)).toEqual([RECOPIE]);
 	});
 
 	it('même écriture tapée autrement (`7/5`) → son message', () => {
-		expect(remarks(buildExpectedResult(generate(AVEC_ERREUR), answer(['7/5'])))).toEqual([RECOPIE]);
+		expect(remarks(buildSimpleCorrection(generate(AVEC_ERREUR), answer(['7/5'])))).toEqual([
+			RECOPIE
+		]);
 	});
 
 	it('limite : même valeur, autre écriture (`14/10`) → message de forme', () => {
-		const r = buildExpectedResult(generate(AVEC_ERREUR), answer(['\\frac{14}{10}']));
+		const r = buildSimpleCorrection(generate(AVEC_ERREUR), answer(['\\frac{14}{10}']));
 		expect(r.status).toBe('bad_form');
 		expect(remarks(r)).toEqual([FORME]);
 	});
@@ -207,7 +209,7 @@ describe('erreur prévue de même valeur, sur une mauvaise forme (Q3)', () => {
 				expectedErrors: [{ answer: '1,4', message: 'On attend une fraction, pas un décimal.' }]
 			}
 		]);
-		const r = buildExpectedResult(generate(t), answer(['1{,}4']));
+		const r = buildSimpleCorrection(generate(t), answer(['1{,}4']));
 		expect(r.status).toBe('bad_form');
 		expect(remarks(r)).toEqual(['On attend une fraction, pas un décimal.']);
 	});

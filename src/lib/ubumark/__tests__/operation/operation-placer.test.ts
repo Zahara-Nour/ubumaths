@@ -28,7 +28,7 @@ import { generateInstance } from '#lib/questions/generator/instance-generator.ts
 import type { QuestionTemplate } from '#lib/questions/types.ts';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { validateAnswer, validateAnswerDetailed } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult } from '#lib/questions/expected-result.ts';
+import { buildSimpleCorrection } from '#lib/questions/simple-correction.ts';
 
 const parse = (...lines: string[]) => parseOperationContent(lines.join('\n'));
 const messages = (...lines: string[]) => parse(...lines).errors.map((e) => e.message);
@@ -294,7 +294,7 @@ describe('au corrigé : la réponse de l’élève, jamais les décalages', () =
 	const studentOf = (value: string) => {
 		const answer = { values: [value] };
 		const verdict = validateAnswerDetailed(instance, answer);
-		return JSON.stringify(buildExpectedResult(instance, answer, verdict));
+		return JSON.stringify(buildSimpleCorrection(instance, answer, verdict));
 	};
 
 	it('mal placé : le résultat et « nombre mal placé », sans @', () => {

@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phase 0 de l'étape 3 (R3)._
+_Mis à jour le 2026-12-15, après #4139 (3a mergée)._
 
-- **État** : étapes 1 (#4123) et 2 (R1, #4128, migration jouée en prod) faites · **Prochaine action** : étape 3 (R3), **phase 0 écrite (§ Étape 3), en attente de David** ; puis code dans `ubumaths-wt-corrections-modeles-r3` (`feat/correction-simple-lignes`) ; reprise de l'existant (étape 6) automatisée au maximum, 528 modèles relevés par la garde · **En attente de David** : S1–S3 de la phase 0 de l'étape 3 ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 (résultat attendu / correction simple) ; sur `CorrectionCard`, l'énoncé rempli **tient lieu d'énoncé** (`showStatement`) : couper les lignes sans case les ferait disparaître de la carte ; la garde n'est PAS dans `checkTemplate` ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, périmé), `ubumaths-wt-corrections-modeles-r3` (étape 3)
+- **État** : étapes 1 (#4123), 2 (R1, #4128) et **3a (#4139)** faites : `expected-result.ts` → `simple-correction.ts` (`buildSimpleCorrection`), correction simple réduite aux lignes à case (`keepBlankLines`, `contextRemoved`), « Ta réponse » = valeurs seules (`yourAnswerMarkdown`) ; `CorrectionCard` montre l'énoncé au-dessus, provisoirement, jusqu'à 3d ; banc `/dev/correction-simple` · **Prochaine action** : **3b**, le résultat attendu (R4 : une case → la valeur seule en grand ; plusieurs → lignes à case complétées ; QCM → bons choix ; figure → figure juste), construit à part dans un `expected-result.ts` neuf, nouveau worktree depuis `origin/main` · **En attente de David** : rien pour 3b ; plus tard Q2, Q4, Q5 · **Pièges en cours** : ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 ; parler à David **par situation**, jamais par composant (§ « une seule carte ») ; écarts mineurs de la revue de 3a non traités (tableau sans `|` en tête, liste imbriquée : ligne de suite retirée) ; la garde n'est PAS dans `checkTemplate` ; le journal vit sur `main` · **Worktrees** : `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, périmé)
 
 ## Origine
 
@@ -191,34 +191,45 @@ Remarques de David (2026-12-14), à traiter :
   à la réponse de l'élève ; **correction** concise ↔ détaillée inchangée. Dans ce journal, « réponses seules »
   (R4, R6) se lit désormais « résultat attendu ».
 
-## Étape 3 (R3) : phase 0 (en attente de David)
+## Décision du 2026-12-15 : une seule carte (remplace R3 lignes 1-2, R5-R6 en partie)
 
-Code lu : `expected-result.ts` (`statementLines`, `buildAnswers`), `ExpectedResultView`, `CorrectionCard`
-(l'énoncé rempli remplace l'énoncé : `showStatement` faux dès qu'il y a `filled-statement`).
+David, après une longue discussion (la correction était affichée par deux cartes différentes, l'énoncé
+tantôt devant, tantôt nulle part) : **harmoniser**.
 
-Comportements proposés (exemple : « Léa achète 3 pizzas à 12 € l'une.⏎Elle paie ? €. ») :
+- **Toute carte se retourne** : **recto = l'énoncé**, **verso = la correction**. La face montrée d'abord
+  dépend de la situation (tableau ci-dessous).
+- **Verso, d'abord** : la **correction simple** si l'élève a donné une réponse (lignes de l'énoncé qui portent
+  une case, complétées ; réponse fausse → « Ta réponse : 30 », valeurs seules, séparées par « ; », chacune
+  colorée selon son statut, case vide « …… ») ; sinon le **résultat attendu** (R4 : une case → la valeur seule
+  en grand ; plusieurs → les lignes à case complétées ; QCM → les bons choix ; figure → la figure juste).
+- **L'énoncé n'est jamais répété au verso** : on le retrouve en retournant la carte. Calcul R1 : la consigne
+  n'est plus au verso non plus (à confirmer à l'écran).
+- **Bouton « Correction »** au verso : remplace la correction simple / le résultat attendu par la correction
+  écrite (concise ↔ détaillée, interrupteur de l'ADR 0017 inchangé), **sans retourner** ; il devient
+  « Réponse » pour revenir. Absent s'il n'y a pas de correction écrite.
+- **Recto après une réponse** : l'énoncé avec la réponse de l'élève dans ses cases, grisées (comme en Saisie
+  après « Valider »).
+- **Carte des listes de résultats** (`CorrectionCard`) : disparaît ; les listes montrent la même carte, côté
+  verso.
 
-- **N1, juste (36)** : au-dessus, les lignes sans case, telles quelles (« Léa achète 3 pizzas à 12 € l'une. »),
-  comme la consigne d'un calcul R1 aujourd'hui ; dessous, la correction simple : « Elle paie **36** €. » en vert.
-- **N2, faux (30)** : les lignes sans case, puis « Elle paie **36** €. » (solution), puis « Ta réponse : 30 » en
-  rouge, sans la phrase recopiée.
-- **N3, plusieurs cases** : « Ta réponse : 4 ; 7 », chaque valeur colorée selon son statut, case vide « …… ».
-- **N4** : calcul R1 (`3 + 5 ≠ 9`, `= 8`) inchangé. **N5** : sans réponse (dos de flash-card, avant
-  l'étape 4), seulement les lignes à cases, remplies (le recto montre l'énoncé).
-- **L1** : « ligne » = ligne du texte ; un bloc qui ne se coupe pas est gardé entier dès qu'il porte une case :
-  formule `$$…$$` sur plusieurs lignes, tableau, bloc ```choix (la question du QCM reste au-dessus).
-- **L2** : énoncé d'une seule ligne : rien au-dessus, comme aujourd'hui. Figures, constructions, tableaux de
-  signes : inchangés (déjà à part).
-- **E1** : instance inattendue → comme aujourd'hui (R10, réponses attendues seules).
+| Situation                                                                                              | Face au départ                                   | Verso d'abord     |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------ | ----------------- |
+| Flash-cards, révisions                                                                                 | recto                                            | résultat attendu  |
+| Saisie, Descente                                                                                       | recto, verso après « Valider »                   | correction simple |
+| En classe : diapositive de correction, grille de fin                                                   | verso (grille de fin : chaque carte retournable) | résultat attendu  |
+| Grand Prix, Czar : élève après une erreur                                                              | verso                                            | correction simple |
+| Grand Prix, Czar : bilan du prof                                                                       | recto                                            | résultat attendu  |
+| Fin de Contrôle blanc, de Course aux nombres ; résultats d'un contrôle ; erreurs d'une question (prof) | verso                                            | correction simple |
 
-Questions :
+Étapes 3 et 4 réunies, découpage proposé (une PR chacune) :
 
-- **S1** : sur la carte de correction, les lignes sans case restent-elles au-dessus (recommandé : la carte se lit
-  seule, résultats d'un contrôle, aperçu du prof), ou disparaissent-elles ?
-- **S2** : plusieurs valeurs dans « Ta réponse » séparées par « ; » (recommandé), ou une valeur par ligne ?
-- **S3** : renommage R9 : `expected-result.ts` → `simple-correction.ts` (`buildSimpleCorrection`,
-  `SimpleCorrectionView`, `simple-correction-markdown.ts`, tests), dans la même PR, commit à part ; le nom
-  « résultat attendu » est libéré pour l'étape 4.
+- **3a** : renommage R9 (`expected-result.ts` → `simple-correction.ts`, `buildSimpleCorrection`) ; correction
+  simple réduite aux lignes à case ; « Ta réponse » = valeurs seules.
+- **3b** : résultat attendu (R4), construit à part (`expected-result.ts` rendu à son sens).
+- **3c** : la carte : verso (correction simple ou résultat attendu, bouton « Correction » / « Réponse »),
+  recto avec la réponse de l'élève.
+- **3d** : branchement : listes de résultats sur la carte (fin de `CorrectionCard`), faces de départ, grille de
+  fin d'En classe retournable ; ADR de la carte unique.
 
 ## Questions de phase 0 (en attente de David)
 
@@ -237,6 +248,8 @@ Questions :
 
 ## Journal
 
+- 2026-12-15 : 3a — #4139 mergée (renommage R9, lignes à case, « Ta réponse » = valeurs ; revues : 2 points corrigés, aucun finding de sécurité bloquant).
+- 2026-12-15 : décision « une seule carte » (David) ; étapes 3 et 4 réunies, découpage 3a-3d.
 - 2026-12-15 : étape 3 (R3), phase 0 écrite ; worktree `ubumaths-wt-corrections-modeles-r3`.
 - 2026-12-15 : étape 2 (R1) — #4128 mergée (7 `feedback` retirés, 2 durées en phrase à trou ; migration générée, test contenu-publie vert, `security-auditor` sans finding bloquant) ; `db:migrate` joué (autorisé par David), vérifié en prod.
 - 2026-12-15 : #4123 mergée (garde `statementStyleIssues` dans `create-questions`, gabarit `lot-c.py` avec `instruction`) ; mesure prod : 528 modèles à reprendre.

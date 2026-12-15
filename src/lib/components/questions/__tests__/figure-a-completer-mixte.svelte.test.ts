@@ -220,7 +220,7 @@ describe('figure + case oui / non : copie corrigée', () => {
 		});
 		const front = container.querySelector('.flip-front') as HTMLElement;
 		const kinds = () =>
-			[...front.querySelectorAll('[data-testid="expected-result"] > [data-kind]')].map((el) =>
+			[...front.querySelectorAll('[data-testid="simple-correction"] > [data-kind]')].map((el) =>
 				el.getAttribute('data-kind')
 			);
 		await expect.poll(kinds).toContain('figure');

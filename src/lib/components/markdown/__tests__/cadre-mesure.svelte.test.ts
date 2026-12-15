@@ -10,7 +10,7 @@
 import { describe, it, expect } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import InlineMarkdown from '../InlineMarkdown.svelte';
-import { colorLatex } from '#lib/questions/expected-result-markdown.ts';
+import { colorLatex } from '#lib/questions/simple-correction-markdown.ts';
 
 // Fonctions
 async function formula(content: string): Promise<{ container: HTMLElement; host: HTMLElement }> {

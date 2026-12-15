@@ -5,7 +5,7 @@
 	- `corrected` : choix du résultat attendu (statuts du QCM : coché juste, coché à
 	  tort, bonne réponse oubliée, bonne réponse), indicateur ○ / ● ou ☐ / ☑ comme à
 	  la saisie, statut en toutes lettres (jamais la couleur seule). Rendu repris de
-	  `ExpectedResultView` (QCM), partagé avec la case choix corrigée à sa place.
+	  `SimpleCorrectionView` (QCM), partagé avec la case choix corrigée à sa place.
 	- sinon : liste A, B, C non cliquable (bloc ```choix hors question : cours,
 	  aperçu).
 
@@ -22,7 +22,7 @@
 	import { parseMarkdown } from '#lib/ubumark/index.ts';
 	import { monnaieChoiceSize } from '#lib/ubumark/utils/monnaie-choix.ts';
 	import { choiceLetter } from '#lib/questions/choices.ts';
-	import type { ExpectedStatus } from '#lib/questions/expected-result.ts';
+	import type { ExpectedStatus } from '#lib/questions/simple-correction.ts';
 
 	interface Item {
 		/** Markdown du choix */
@@ -132,7 +132,7 @@
 {/if}
 
 <style>
-	/* Couleurs du résultat attendu (mêmes valeurs que `ExpectedResultView`) */
+	/* Couleurs du résultat attendu (mêmes valeurs que `SimpleCorrectionView`) */
 	.choice-list {
 		--choice-correct: var(
 			--expected-correct,
