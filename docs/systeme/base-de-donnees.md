@@ -130,6 +130,12 @@ Accès :
   `class_ids`, à ses cartes VIP ni aux champs de consentement
   (triggers `guard_profile_reserved_fields`, `guard_profile_consent_fields`, 42501). Il demande une amitié **dans son
   école seulement** (`same_school`).
+- **Calendrier de l'école** (`school_years`, `school_holidays`, `academic_periods`, `class_schedules`) :
+  l'élève lit l'emploi du temps de ses classes et les années, périodes et **vacances** de **son**
+  école (`profiles.school_id`) ; les vacances depuis `20261215170547` (« Aujourd'hui » de « Mon
+  travail » en a besoin pour situer le prochain cours, Q8 du chantier `aujourd-hui`). Jamais le
+  calendrier d'une autre école. Le professeur et l'admin lisent celui de toutes les écoles
+  (`20260913140000`). _Vérifié le 2026-12-15._
 - **Professeur / admin** : lit et gère classes et adhésions, lit tous les profils d'élèves, les
   amitiés (et peut les supprimer), les consentements parentaux.
 - **Création de profil** : par le serveur seulement (policy passée `TO service_role`, `20261001200000`).
