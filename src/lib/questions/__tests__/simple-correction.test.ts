@@ -146,8 +146,10 @@ describe('R3 — énoncé rempli puis « Ta réponse »', () => {
 		expect(kinds(r)).toEqual(['filled-statement', 'your-answer']);
 		const filled = line(r, 'filled-statement');
 		expect(witness(filled.markdown, filled.fills)).toBe('$[5|solution] + 5 = 10$');
-		const mine = line(r, 'your-answer');
-		expect(witness(mine.markdown, mine.fills)).toBe('$[4|incorrect] + 5 = 10$');
+		// « Ta réponse » : les valeurs seules, sans l'énoncé (décision du 2026-12-15)
+		expect(line(r, 'your-answer').fills).toEqual([
+			{ index: 0, context: 'math', value: '4', status: 'incorrect' }
+		]);
 		expect(noNotEqual(r)).toBe(true);
 	});
 

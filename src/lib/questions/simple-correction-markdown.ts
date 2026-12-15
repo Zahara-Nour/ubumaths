@@ -121,6 +121,16 @@ export function filledMarkdown(markdown: string, fills: readonly ExpectedFill[])
 	return fillMarkdown(markdown, fills, decorateFill);
 }
 
+/**
+ * « Ta réponse » (décision du 2026-12-15) : les valeurs de l'élève seules, dans
+ * l'ordre des cases, séparées par « ; », chacune décorée selon son statut (case
+ * vide : « …… »). Chaque valeur dans sa propre formule (sécurité : jamais de
+ * markdown de l'élève hors formule).
+ */
+export function yourAnswerMarkdown(fills: readonly ExpectedFill[]): string {
+	return fills.map((fill) => decorateFill(fill)).join(' ; ');
+}
+
 /** Formule en ligne : `$…$`, accolades équilibrées */
 export function inlineMath(latex: string): string {
 	return `$${balanceBraces(latex)}$`;

@@ -42,6 +42,7 @@
 		comparisonMarkdown,
 		expectedOnlyMarkdown,
 		filledMarkdown,
+		yourAnswerMarkdown,
 		inlineMath,
 		remarkSegments,
 		solutionMarkdown
@@ -136,8 +137,11 @@
 			</div>
 		{:else if line.kind === 'your-answer'}
 			<div class="your-answer" data-kind="your-answer">
-				<p class="line-label">Ta réponse :</p>
-				<MarkdownRenderer content={filledMarkdown(line.markdown, line.fills)} />
+				<!-- Les valeurs de l'élève seules, sans l'énoncé (décision du 2026-12-15) -->
+				<p>
+					<span class="line-label">Ta réponse :</span>
+					<InlineMarkdown content={yourAnswerMarkdown(line.fills)} />
+				</p>
 				<p class="text-xs text-muted-foreground" data-fill-statuses>{fillStatuses(line.fills)}</p>
 			</div>
 		{:else if line.kind === 'remark'}

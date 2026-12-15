@@ -14,6 +14,7 @@ import {
 	decorateFill,
 	expectedOnlyMarkdown,
 	filledMarkdown,
+	yourAnswerMarkdown,
 	solutionMarkdown
 } from '../simple-correction-markdown';
 import {
@@ -50,8 +51,9 @@ function markdownOf(line: SimpleCorrectionLine, hasComparison = false): string {
 		case 'solution':
 			return solutionMarkdown(line.lhs, line.latex, !hasComparison);
 		case 'filled-statement':
-		case 'your-answer':
 			return filledMarkdown(line.markdown, line.fills);
+		case 'your-answer':
+			return yourAnswerMarkdown(line.fills);
 		case 'expected-only':
 			return expectedOnlyMarkdown(line.value, line.context);
 		default:

@@ -156,12 +156,14 @@ export type SimpleCorrectionLine =
 	| {
 			kind: 'filled-statement';
 			markdown: string;
+			/** Des lignes sans case ont été retirées (`keepBlankLines`) : l'énoncé est à montrer ailleurs */
+			contextRemoved: boolean;
 			fills: ExpectedFill[];
 			possible: boolean;
 			choiceCases?: ExpectedChoiceCase[];
 	  }
-	/** R3 : « Ta réponse : » — l'énoncé rempli par les cases de l'élève */
-	| { kind: 'your-answer'; markdown: string; fills: ExpectedFill[] }
+	/** « Ta réponse : » — les valeurs de l'élève seules, sans l'énoncé (2026-12-15) */
+	| { kind: 'your-answer'; fills: ExpectedFill[] }
 	/** R2 : remarque de forme, rattachée à sa case */
 	| { kind: 'remark'; index: number | null; text: string }
 	/** R8/R10 : réponse attendue seule (case graphique, ou introuvable dans l'énoncé) */
@@ -543,6 +545,72 @@ export function prepareStatement(statement: string, instance: QuestionInstance):
 	});
 }
 
+/** Ouverture ou fermeture d'un bloc de code (```choix, ```python…) */
+const FENCE = /^\s*(`{3,}|~{3,})/;
+
+/**
+ * Morceaux insécables d'un markdown, ligne par ligne : un bloc de code, une
+ * formule `$$…$$` sur plusieurs lignes, un tableau sont un seul morceau ; toute
+ * autre ligne en est un.
+ */
+function markdownUnits(lines: readonly string[]): { from: number; to: number }[] {
+	const units: { from: number; to: number }[] = [];
+	let i = 0;
+	while (i < lines.length) {
+		const from = i;
+		const fence = lines[i].match(FENCE);
+		if (fence) {
+			i++;
+			while (i < lines.length && !lines[i].trim().startsWith(fence[1])) i++;
+		} else if ((lines[i].match(/\$\$/g) ?? []).length % 2 === 1) {
+			i++;
+			while (i < lines.length && (lines[i].match(/\$\$/g) ?? []).length % 2 === 0) i++;
+		} else if (lines[i].trim().startsWith('|')) {
+			while (i + 1 < lines.length && lines[i + 1].trim().startsWith('|')) i++;
+		}
+		const to = Math.min(i, lines.length - 1);
+		units.push({ from, to });
+		i = to + 1;
+	}
+	return units;
+}
+
+/**
+ * Correction simple (décision « une seule carte », 2026-12-15) : seulement les
+ * lignes de l'énoncé qui portent une case — l'énoncé entier est au recto de la
+ * carte. Bloc insécable (`markdownUnits`) gardé entier ; un bloc de code porte une
+ * case s'il a une ligne `case: N` (```choix). Morceaux non voisins séparés par une
+ * ligne vide. Aucune case repérée : le markdown tel quel.
+ */
+export function keepBlankLines(markdown: string): string {
+	return blankLinesOf(markdown).markdown;
+}
+
+/**
+ * Markdown d'une ligne `filled-statement` (`keepBlankLines`), et si une ligne non
+ * vide sans case a été retirée : l'énoncé est alors à montrer ailleurs
+ */
+function blankLinesOf(markdown: string): { markdown: string; contextRemoved: boolean } {
+	const lines = markdown.split('\n');
+	const units = markdownUnits(lines).map((unit) => {
+		const text = lines.slice(unit.from, unit.to + 1);
+		const blank = text.some(
+			(l) =>
+				new RegExp(ANY_BLANK.source).test(l) || (unit.to > unit.from && CASE_LINE.test(l.trim()))
+		);
+		return { text: text.join('\n'), blank };
+	});
+	if (!units.some((u) => u.blank)) return { markdown, contextRemoved: false };
+	let out = '';
+	units.forEach((unit, k) => {
+		if (!unit.blank) return;
+		if (out === '') out = unit.text;
+		else out += (units[k - 1].blank ? '\n' : '\n\n') + unit.text;
+	});
+	const contextRemoved = units.some((u) => !u.blank && u.text.trim() !== '');
+	return { markdown: out, contextRemoved };
+}
+
 /** Indices des cases présentes dans le markdown préparé */
 function markedIndexes(markdown: string): Set<number> {
 	return new Set(
@@ -841,7 +909,7 @@ function statementLines(
 		return [
 			{
 				kind: 'filled-statement',
-				markdown,
+				...blankLinesOf(markdown),
 				fills: views.map(studentFill),
 				possible: false,
 				...withChoiceCases(choiceCases)
@@ -850,7 +918,7 @@ function statementLines(
 	}
 	const filled: SimpleCorrectionLine = {
 		kind: 'filled-statement',
-		markdown,
+		...blankLinesOf(markdown),
 		fills: views.map((v) => solutionFill(v, 'solution')),
 		possible: views.some(isOnlyPossible),
 		...withChoiceCases(choiceCases)
@@ -860,7 +928,7 @@ function statementLines(
 	if (views.length === 0) return [filled, ...remarkLines(choiceViews)];
 	return [
 		filled,
-		{ kind: 'your-answer', markdown: withoutChoiceCases(markdown), fills: views.map(studentFill) },
+		{ kind: 'your-answer', fills: views.map(studentFill) },
 		...remarkLines(views),
 		...remarkLines(choiceViews)
 	];
@@ -1224,7 +1292,7 @@ function buildAnswers(
 			if (!verdict || status === null) {
 				const filled: SimpleCorrectionLine = {
 					kind: 'filled-statement',
-					markdown: piece,
+					...blankLinesOf(piece),
 					fills: pieceViews.map((v) => solutionFill(v, 'solution')),
 					possible: pieceViews.some((v) => v.rulesDecide),
 					...withChoiceCases(pieceChoiceCases)
@@ -1262,7 +1330,7 @@ function buildAnswers(
 		}
 		const filled: SimpleCorrectionLine = {
 			kind: 'filled-statement',
-			markdown,
+			...blankLinesOf(markdown),
 			fills: inStatement.map((v) => solutionFill(v, 'solution')),
 			possible: inStatement.some((v) => v.rulesDecide),
 			...withChoiceCases(choiceCases)

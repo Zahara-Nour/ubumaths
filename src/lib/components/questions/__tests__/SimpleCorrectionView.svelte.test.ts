@@ -147,6 +147,7 @@ describe('R7 — « Une réponse possible »', () => {
 				{
 					kind: 'filled-statement',
 					markdown: 'Un diviseur de 12 : $\\placeholder[0]{}$',
+					contextRemoved: false,
 					fills: [{ index: 0, context: 'math', value: '3', status: 'solution' }],
 					possible: true
 				}

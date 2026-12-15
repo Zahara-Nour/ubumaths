@@ -26,7 +26,11 @@
 <script lang="ts">
 	import type { TestAnswerResult } from '#lib/types/test.ts';
 	import { getQuestionType, isCourseQuestion } from '#lib/questions/types.ts';
-	import { buildSimpleCorrection, showsInstructionOnly } from '#lib/questions/simple-correction.ts';
+	import {
+		buildSimpleCorrection,
+		showsInstructionOnly,
+		withoutChoiceCases
+	} from '#lib/questions/simple-correction.ts';
 	import {
 		filledMarkdown,
 		expectedOnlyMarkdown,
@@ -174,10 +178,18 @@
 		waitsForPositions || (expected !== null && showsInstructionOnly(expected.lines))
 	);
 	const instruction = $derived(isComparison ? instructionOf(instance.statement) : '');
-	// L'énoncé rempli tient lieu d'énoncé ; sinon (QCM, attendu seul) on le montre
+	// L'énoncé rempli tient lieu d'énoncé quand il est ENTIER ; ses lignes sans case
+	// retirées (décision « une seule carte », 2026-12-15), ou QCM, attendu seul : on le montre
 	const showStatement = $derived(
 		!isComparison &&
-			!expected?.lines.some((l) => l.kind === 'filled-statement' || l.kind === 'your-answer')
+			!expected?.lines.some((l) => l.kind === 'filled-statement' && !l.contextRemoved)
+	);
+	// Énoncé montré au-dessus des lignes à case : sans ses blocs « choix », déjà
+	// corrigés à leur place dans les lignes à case (une seule liste de choix)
+	const shownStatement = $derived(
+		expected?.lines.some((l) => l.kind === 'filled-statement' && l.contextRemoved)
+			? withoutChoiceCases(instance.statement)
+			: instance.statement
 	);
 
 	// Mode A — explicit author-written steps win over Mode B (generated) when both
@@ -340,7 +352,10 @@
 								class="statement-content rounded-lg border bg-muted/30 p-4"
 								data-testid="statement"
 							>
-								<MarkdownRenderer content={instance.statement} inputsDisabled {genericFunctions} />
+								<!-- Carte de correction : aucun mot du dictionnaire (R2 des mots cliquables) -->
+								<LexiconOff>
+									<MarkdownRenderer content={shownStatement} inputsDisabled {genericFunctions} />
+								</LexiconOff>
 							</div>
 						{:else if instruction}
 							<div data-testid="instruction">

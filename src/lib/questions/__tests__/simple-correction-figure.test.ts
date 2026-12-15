@@ -104,9 +104,11 @@ describe('case « figure » avec une autre case (revue de #1782)', () => {
 		const kinds = lines.map((l) => l.kind);
 		expect(kinds).toContain('figure');
 		for (const line of lines) {
-			if (line.kind === 'filled-statement' || line.kind === 'your-answer') {
+			if (line.kind === 'filled-statement') {
 				expect(line.markdown).not.toContain('figure-a-completer');
-				expect(line.markdown).toContain('Trace la droite');
+				// Lignes à case seules : la consigne est au recto (décision du 2026-12-15)
+				expect(line.markdown).not.toContain('Trace la droite');
+				expect(line.markdown).toContain('Le point C est-il sur la droite');
 			}
 		}
 		expect(kinds.some((k) => k === 'filled-statement' || k === 'your-answer')).toBe(true);

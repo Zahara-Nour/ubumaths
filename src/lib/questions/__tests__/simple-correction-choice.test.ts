@@ -120,8 +120,9 @@ describe('case choix mêlée à d’autres cases', () => {
 	it('faux : « Ta réponse » sans le bloc (les choix ne sont montrés qu’une fois)', () => {
 		const r = buildSimpleCorrection(MIXED, { values: ['6', '0'] });
 		expect(kinds(r.lines)).toEqual(['filled-statement', 'your-answer']);
+		// « Ta réponse » : les valeurs des cases hors choix seules (le bloc montre les cochés)
 		const answer = r.lines[1];
-		expect(answer.kind === 'your-answer' && answer.markdown).not.toContain('```choix');
+		expect(answer.kind === 'your-answer' && answer.fills.map((f) => f.value)).toEqual(['6']);
 		expect(choiceCasesOf(r.lines)[0].choices.map((c) => c.status)).toEqual([
 			'incorrect',
 			'solution'
