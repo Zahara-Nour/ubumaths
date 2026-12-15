@@ -8,8 +8,8 @@ _Mis à jour le 2026-12-15._
   attendus, toujours `draft`) ; erreurs prévues des 14 publiés écrites en prod.
 - **Prochaine action** : après la relecture de David, `publier-lot --publier` (David) ; puis fichier des séries
   dans un worktree neuf `series-seconde-statistiques-fichier` (générateur, simulation, essai local, `--publier` par David).
-- **En attente de David** : relecture des 17 brouillons dans `/dev/modeles?noeud=2&statut=draft` (aucun autre
-  brouillon de 2de en prod).
+- **En attente de David** : `publier-lot --dir scripts/questions/2-series-statistiques --publier` (relecture
+  validée le 2026-12-15 ; simulation : 17 brouillons passent le contrôle).
 - **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; quatre modèles de séries en classes
   n'ont qu'une variation (`quantity` 1 au plus).
 - **Worktree / branche** : aucun (retirés au merge de #4107).
@@ -173,3 +173,5 @@ rangement de la PR du lot range les 17 neufs (question d'accès : aucune, seul l
   conformes ; en prod, les 14 restent publiés et portent des `expectedErrors`.
 - 2026-12-15 : #4107 (rangement) mergée ; la migration `20261215043623` était déjà appliquée par le `db:migrate`
   d'une autre session. Rangement relu en prod : 17 brouillons, nœud et point de la phase 0.
+- 2026-12-15 : relecture des 17 brouillons validée par David (« je valide »). Simulation de `publier-lot` : 17
+  passent le contrôle.
