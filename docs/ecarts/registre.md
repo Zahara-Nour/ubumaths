@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V288 · L196 · M80 · C68 · D53 · T45 · E109
+Derniers numéros : V289 · L197 · M80 · C68 · D53 · T45 · E109
 
 ## Écarts
 
@@ -646,3 +646,5 @@ Derniers numéros : V288 · L196 · M80 · C68 · D53 · T45 · E109
 - V288 · bug visible · questions · bloc frequences-cumulees sur petit téléphone (375 px) : la dernière graduation de l'axe des abscisses est coupée au bord droit (« 80 » de 7a56029d, « 2500 » d'un modèle neuf du chantier series-seconde-statistiques). Relevé avec pnpm voir --petit, 2026-12-15 · preuve : à la main · à faire
 - E108 · vérification à l'écran · questions · Carte de cours (Flash-card) sous WebKit : pnpm voir --petit et --ordi (Safari) de /dashboard/admin/questions/<id>/preview montrent le VERSO en miroir à travers le recto, dès le chargement, sur une carte publiée (008c9e6d, Al-Kashi) comme sur les cartes neuves des lois à densité ; --chrome montre le recto. Capture WebKit ou vrai défaut Safari (backface-visibility) ? À regarder sur un vrai iPhone. Relevé pendant series-tcomp-densite, 2026-12-15 · preuve : à la main · à faire
 - E109 · vérification à l'écran · démineur · liste des tournois du prof : « N participants » compte les PARTIES du tournoi, pas les élèves (/api/games/minesweeper/tournaments, count de minesweeper_tournament_games sans distinct, malgré le commentaire « Count unique students ») ; trouvé par la nuit du 2026-12-15 (base-locale-paquet9 › #2986 Démineur › tournois, Chrome Firefox Android), reproduit en base locale : « Tournoi de démineur de novembre » affiche 21 participants pour 21 parties de 7 élèves · preuve : à la main · à faire
+- V289 · bug visible · cours et cahier de texte · libellés : tableau « Progression des eleves » d'un chapitre sans accents (« Eleve », « Complete », « Non complete », « Aucun eleve », StudentProgressTable.svelte) sous le titre « Progression des Galopins » ; « Cahier de textes » (menu) / « Cahier de Texte » (titres prof et élève) / « Cahier de texte » (lien public, retour) ; menu « Mes cours » / page « Gestion des cours » ; espace manquant dans « Seconde Locale- 2nde » (semaine du cahier, prof et élève, et page d'une séance). Relevé par le chantier doc-en-clair, 2026-12-15 · preuve : à la main · à faire
+- L197 · bug latent · page Documentation (admin) · une doc dont l'en-tête couvre: liste deux fois le même chemin fait planter sa page (each_key_duplicate, DocArticle.svelte, #each couvre as path (path)) : erreur 500 côté client, doc illisible ; vu sur cours-et-chapitres.md (src/routes/api/teacher/journal/** en double, doublon retiré le 2026-12-15) ; correctif probable : dédoublonner à la lecture ou refuser le doublon dans docs:check. Relevé par le chantier doc-en-clair, 2026-12-15 · preuve : à la main · à faire

@@ -96,6 +96,16 @@ de remplissage. Photographier des pages **d'une classe fictive** (« Seconde Loc
 `44444444-4444-4444-8444-444444444444`, de `supabase/seed/dev_accounts.sql`) plutôt que des listes
 de toutes les classes, et **regarder chaque image** avant le commit.
 
+⚠️ Le compte `eleve` est d'abord `eleve01@local.test` (celui de `pnpm db:neuf`), qui n'est **pas**
+dans la Seconde Locale : une page d'élève de cette classe y sort vide (« Aucune séance publiée »)
+sans erreur. Sur sa base locale, l'ajouter à la classe ; s'il vient d'y entrer, la question d'âge
+et le bandeau « Période de grâce » couvrent l'écran : le déclarer « 15 ans ou plus » en local
+(`profiles.age_declaration`). Vu le 2026-12-15.
+
+⚠️ Certaines captures visent des données de la base locale **absentes du seed** (chapitre d'essai
+`e9e00000-…-e8`, séance `c6fe8e9d-…`, série `e56e750e-…`) : sur une base neuve, la commande les
+déclare en échec. Les recréer, fictives, dans la Seconde Locale, puis corriger la déclaration.
+
 ## Masquer un élément
 
 Un élément qui n'a rien à faire sur une image de doc porte `data-hors-capture` dans son composant :

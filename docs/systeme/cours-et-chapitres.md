@@ -24,7 +24,6 @@ couvre:
   - 'src/routes/(protected)/dashboard/student/{cours,cahier-texte,progression,notions}/**'
   - 'src/routes/(public)/cahier/*/+page.{server.ts,svelte}'
   - 'src/routes/api/student/journal-homework/**'
-  - 'src/routes/api/teacher/journal/**'
   - 'src/routes/(public)/cours/**'
 verifie: 2026-12-08
 ---
@@ -41,6 +40,190 @@ verifie: 2026-12-08
 > [progression élève](../archive/wip/progression-eleve-progress.md)) et du chantier clos
 > [publication progressive](../wip/publication-progressive-progress.md).
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+
+## En clair
+
+### Ce que ça fait
+
+Trois outils du prof qui fait cours à une classe, et ce que l'élève en voit.
+
+**Mon cours** range le cours de chaque classe en **chapitres**. Un chapitre se découpe en
+**sections** (par défaut : Préparation, Le cours, Les exercices, Méthodes, Résumé, Bilan), qui
+reçoivent des objectifs, des exercices, des fiches, des documents (PDF, images, liens Google Drive),
+des séries de questions et des exercices Blocs. Le prof prépare tout à l'avance, puis **publie au
+fur et à mesure** : un chapitre devient visible des élèves, et chaque élément du chapitre se publie
+à part. Publier une fiche la donne à toute la classe ; publier un exercice ou un exercice Blocs
+l'ouvre à la classe.
+
+En bas d'un chapitre, le bloc **« Je vérifie que j'ai compris »** rassemble les séries qui ont un
+type (Cours, Méthodes, Applications, Problèmes, Bilan…), rangées par notion. Chaque série y est une
+tuile avec un rond par modèle de questions : un modèle est réussi quand l'élève l'a eu juste deux
+jours de suite où il y a répondu, où qu'il ait répondu (série, révision, contrôle). La tuile passe
+du gris (rien fait) à l'orange (commencé) puis au vert (tout réussi). Le prof voit le même compte
+pour toute la classe dans un tableau, un élève par ligne.
+
+Un chapitre peut venir d'un **modèle de chapitre** : le prof le prépare une fois (« Mes contenus »,
+onglet « Modèles de chapitres ») et s'en sert dans plusieurs classes. Le chapitre reste **lié** au
+modèle : une correction du modèle arrive dans chaque classe, sans rien publier ni effacer ; chaque
+classe garde son rythme de publication.
+
+**Le cahier de textes** tient une **séance** par classe et par jour de cours : ce qui a été fait,
+écrit en **encadrés** (Cours, Exercices, Évaluation, Automatismes, Correction), et les **travaux à
+faire**, chacun avec sa date « À rendre pour ». Le texte peut citer des ressources (chapitre, fiche,
+exercice, série, contrôle, exercice Blocs ou Python) : chez l'élève, elles deviennent des liens.
+Citer une ressource **n'ouvre rien** : sous chaque travail, la page dit si la ressource est déjà
+ouverte à la classe et propose « L'ouvrir à la classe » (« Le donner à la classe » pour un
+contrôle).
+
+<!-- capture: /dashboard/teacher/cahier-texte?class=44444444-4444-4444-8444-444444444444&week=2026-12-14 compte=prof zone="main [class*=grid-cols-7]" -->
+
+![La semaine du cahier de textes d'une classe : une séance publiée le mardi, les jours de cours prévus](images/cahier-semaine.webp)
+
+Une séance publiée se lit par les élèves. Les travaux à faire d'une séance **non publiée** arrivent
+quand même dans « Mon travail » des élèves, sans le texte de la séance : le prof peut donner du
+travail sans rédiger la séance.
+
+<!-- capture: /dashboard/student/cahier-texte/c6fe8e9d-5dbb-4101-9609-af679924efee compte=eleve -->
+
+![Une séance lue par l'élève : le chapitre cité, les encadrés Cours et Exercices, la série en lien](images/cahier-seance.webp)
+
+Un travail est **fait** quand l'élève coche « Fait ». Un travail qui ne fait que citer des
+ressources se coche tout seul quand l'élève les a finies : la fiche entière, l'exercice Blocs ou
+Python réussi, le contrôle passé, l'exercice marqué « complété », chaque modèle de la série réussi
+depuis la séance. Le prof voit, à côté de chaque travail enregistré, combien d'élèves l'ont fait
+(« 18 / 27 »), jamais lesquels.
+
+Une fiche citée dans un encadré **Évaluation** est un **sujet** : elle reste cachée aux élèves
+(ni lien, ni nom, partout où elle est citée) jusqu'à la fin du cours de la dernière séance qui la
+cite. Ensuite, l'élève la lit avec sa correction. Un sujet n'est jamais distribué, et le site refuse
+de l'ouvrir à une classe avant l'heure.
+
+**Le programme** : le prof y lit les points du programme officiel de chaque niveau (page
+« Programme », en liste, en carte ou en BO). Chaque séance compte les points qu'elle travaille :
+ceux écrits en **pastille** dans le texte, et ceux qu'apportent les ressources citées (les points
+d'un exercice, des modèles d'une série…). La page **« Avancement »** dit, point par point, combien
+de séances de l'année l'ont travaillé, et ce qui n'a pas encore été vu.
+
+### Comment s'en servir
+
+**Le prof — le cahier de textes** (entrée « Cahier de textes ») :
+
+1. Choisir la classe ; la semaine s'affiche, avec les jours où la classe a cours (« Cours prévu »)
+   tirés de son emploi du temps, vacances exclues. Cliquer un jour ouvre sa séance.
+2. Écrire ce qui a été fait. `[[` ouvre le choix des ressources à citer, en proposant d'abord
+   celles des chapitres de la classe et des dernières séances ; `[[point:` cherche un point du
+   programme pour le poser en pastille. Citer le chapitre en tête de séance fait remonter ses
+   ressources en premier.
+3. « Ajouter un travail » : le texte, puis « À rendre pour » ; la date proposée est le prochain
+   cours. Sans emploi du temps, la date est libre et la page le dit (« Renseigner l'emploi du
+   temps »).
+4. Cocher « Publier immédiatement (visible par les élèves) », ou laisser la séance en brouillon ;
+   « Enregistrer ». Le bouton « Publiée » / « Non publiée » en haut d'une séance change ce choix.
+5. Sous la séance, le bilan **« Programme travaillé »** liste les points de la séance, chacun avec
+   ce qui l'apporte ; il se met à jour pendant la frappe, mais rien n'est compté avant
+   « Enregistrer ».
+
+Raccourci : depuis la page d'une fiche, d'un exercice, d'un exercice Blocs ou Python, d'une
+construction ou d'une série, et depuis la carte d'un contrôle, **« Ajouter au cahier de texte »** choisit la classe, propose la séance du jour
+(ou le dernier cours) et l'échéance, et ajoute le travail à la fin de la séance.
+
+**Le prof — Mon cours** (entrée « Mes cours ») :
+
+1. Choisir la classe, puis « Nouveau chapitre », ou « Créer depuis un modèle » pour un chapitre
+   lié à un modèle. Les chapitres se réordonnent en les faisant glisser.
+2. Dans un chapitre, le **plan** : « Ajouter » (Objectif, Corvée — un exercice —, Fiche, Document,
+   Série, Exercice Blocs) dans une section, glisser un élément d'une section à l'autre, renommer, masquer
+   ou supprimer une section.
+3. Publier chaque élément quand la classe en a besoin (« Publier », « Publier et distribuer » pour
+   une fiche, « Publier et ouvrir » pour un exercice), et rendre le chapitre « Visible par les
+   élèves ». Retirer la publication d'une fiche la retire du chapitre, pas de « Mon travail ».
+4. Dans un chapitre lié, un élément du modèle ne se supprime pas : il se **masque**. « Détacher »
+   copie tout le contenu du modèle dans le chapitre, qui ne suit plus le modèle.
+5. « Faire un modèle de ce chapitre » crée un modèle à partir d'un chapitre réussi, pour d'autres
+   classes ; « Voir comme un élève », sur la page du modèle, le montre tel que l'élève le lira.
+
+<!-- capture: /dashboard/teacher/cours/44444444-4444-4444-8444-444444444444/e9e00000-0000-4000-8000-0000000000e8 compte=prof zone="main section [data-slot=card]" -->
+
+![Une section du plan d'un chapitre côté prof : une série venue du modèle, sa forme, « Visible par les élèves », « Retirer », « Masquer »](images/cours-plan-chapitre.webp)
+
+**Le prof — les liens sans compte.** Sur la page du cahier et sur la page Mon cours d'une classe,
+« Créer le lien » donne un **lien de consultation** (et son QR code), pour les élèves sans compte et
+leurs familles : il fait seulement **lire** les séances publiées (cahier) ou le cours publié (cours).
+Ce sont deux liens distincts. Ils expirent à la fin de l'année scolaire ; « Renouveler » en donne un
+nouveau et ferme l'ancien, « Révoquer » le ferme. Le texte des séances et du cours se lit par
+quiconque a le lien : n'y nommer aucun élève.
+
+**Le prof — programme et avancement.** Page « Programme » : choisir le niveau, lire les points ;
+renommer un point ou l'archiver (il ne compte plus, et réapparaît seulement là où il a déjà servi).
+Page « Avancement » : choisir la classe ; « Seulement les points non vus » montre ce qui reste à
+faire.
+
+**L'élève** :
+
+- « Mes cours » : les chapitres visibles de ses classes, leurs éléments publiés, ses objectifs à
+  cocher (« Objectifs du chapitre »), « Réviser ce chapitre » quand des questions du chapitre sont
+  à revoir, et ses tuiles « Je vérifie que j'ai compris ».
+- « Cahier de textes » : les séances publiées de la semaine et les « Prochains travaux à rendre ».
+- « Mon travail » : tous ses travaux, rangés par « En retard », « Cette semaine », « Plus tard »,
+  « Sans échéance », « Fait cette semaine », avec la case « Fait » ou l'avancement (« 2 / 5 modèles
+  faits »).
+- « Ma progression » : « Ce que je sais faire » et « Ma façon de faire des maths ».
+
+<!-- capture: /dashboard/student/cahier-texte?class=44444444-4444-4444-8444-444444444444&week=2026-12-14 compte=eleve -->
+
+![Le cahier de textes vu par l'élève, sur téléphone](images/cahier-eleve.webp)
+
+### Les décisions et pourquoi
+
+- **Publication élément par élément** (ADR 0005) : le prof prépare tout un chapitre et le livre au
+  rythme de la classe ; l'élève reçoit ce qui est publié dans les chapitres visibles de sa classe,
+  et un élève qui quitte la classe garde ce qu'il a reçu, sans rien recevoir de plus.
+- **Un titre de section ne fuit pas** : une section sans rien de publié n'apparaît pas chez
+  l'élève (un titre comme « Contrôle vendredi » en dirait trop).
+- **Le modèle possède son contenu, le chapitre le relie** (ADR 0029, 2026-10-14) : une correction du
+  modèle arrive dans toutes les classes ; rien n'est effacé chez un élève qui l'avait reçu.
+- **Le cours et le cahier se lisent par deux liens distincts** (ADR 0025) : l'un n'ouvre pas
+  l'autre, et aucun n'inscrit dans la classe.
+- **Le cahier de textes donne le travail de la classe** (ADR 0053) : « Mon travail » de l'élève se
+  remplit depuis le cahier ; citer une ressource n'ouvre rien, l'ouvrir est un geste à part.
+- **Le texte de la séance fait foi** pour le programme (2026-12-08) : plus de cases à cocher, les
+  points viennent des pastilles et des ressources citées ; un point traité dans un exercice est
+  vu, on ne l'écarte jamais.
+- **Cinq encadrés, pas un de plus** (2026-12-08) : une activité de découverte s'écrit dans un
+  encadré Cours ou Exercices ; un manuel se cite en texte libre.
+- **Un sujet d'évaluation n'est jamais distribué** (2026-12-08) : plusieurs sujets sont possibles,
+  contre la triche ; il reste caché jusqu'à la fin du cours de l'évaluation.
+- **« Avancement » compte ce qui a été enregistré** (2026-12-09) : une séance dont les ressources
+  reçoivent leurs points plus tard ne s'allume qu'une fois réenregistrée.
+- **Une série citée est faite en une fois** : chaque modèle juste depuis la séance suffit, pour
+  qu'une série donnée pour le lendemain puisse être faite le soir même (le bloc « Je vérifie que
+  j'ai compris » demande, lui, deux jours).
+- **Une échéance est un jour de cours** ; une échéance déjà enregistrée qui ne l'est plus (emploi
+  du temps changé) est gardée et signalée, sans bloquer (2026-12-13).
+- **Aucune vidéo ni image d'un autre site ne se charge au cahier** (2026-11-06 et 2026-11-09) :
+  elles deviennent des liens, pour qu'aucun site tiers ne voie qui lit le cahier.
+
+### Ce qu'on pourrait améliorer
+
+- **Copier une séance vers une autre classe du même niveau** : voulu, pas encore fait.
+- « Avancement » ne se met pas à jour quand une ressource déjà citée reçoit ses points ; il faut
+  réenregistrer la séance.
+- Libellés : le menu dit « Cahier de textes », la page « Cahier de Texte », le lien public
+  « Cahier de texte » ; le menu dit « Mes cours », la page « Gestion des cours » ; le tableau
+  « Progression des eleves » d'un chapitre est écrit sans accents (« Eleve », « Complete ») ; un
+  espace manque dans « Seconde Locale- 2nde » sous la semaine du cahier (V289).
+- « Voir comme un élève » existe pour un modèle, pas pour le chapitre d'une classe.
+- Les exercices Blocs n'apparaissent pas dans le lien du cours ; les exercices Python n'entrent
+  pas dans les chapitres.
+- Un élève qui lirait ses séances par l'API verrait encore le **nom** d'un sujet d'évaluation
+  caché (pas la fiche).
+- Au registre des écarts : formules d'un point en LaTeX brut dans les pastilles (V277), deux
+  pastilles identiques une fois coupées (D52), pastille automatique absente d'une référence en
+  partie en gras (V278), sujet d'évaluation encore distribuable par « Distribuer » ou par un
+  chapitre (L190, L191, D53), Entrée en fin de séance parfois sans effet (E107), deux « Ajouter au
+  cahier de texte » simultanés sur la même séance (L192).
+- Le tableau du bloc « Je vérifie que j'ai compris » n'est pas prévu au-delà de ~150 élèves dans
+  une classe.
 
 ## À quoi ça sert
 

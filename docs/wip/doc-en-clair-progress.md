@@ -2,16 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après #4104._
+_Mis à jour le 2026-12-15, après le lot cahier + cours (commit direct sur `main`)._
 
-- **État** : « En clair » écrits et illustrés : carnet (2 captures), `comptes-classes-ecoles` (1),
-  `evaluations` (2 ; #4104 : `doc:captures` en Chromium complet `fr-FR`, dates en jj/mm/aaaa). ·
-  **Prochaine action** : lot « cahier », puis cours, fiches : « En clair » confronté au code +
-  captures (`docs/pratiques/captures-de-la-doc.md`). · **En attente de David** : rien. ·
-  **Pièges** : classes locales aux noms non fictifs → Seconde Locale (`?classe=44444444-…`),
-  jamais une liste ; une `zone=` plus haute que l'écran est coupée ; regarder chaque image ; la
-  capture « Nouveau contrôle » vise une série locale hors seed (`e56e750e…` ; seed cassé : L196). ·
-  **Worktree / branche** : aucun (en créer un pour les captures).
+- **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
+  `evaluations` (2), `cours-et-chapitres` (4 ; cahier ET cours ET programme : une seule doc). ·
+  **Prochaine action** : lot « fiches » (`fiches-et-pdf.md`), puis le reste de `systeme/`. ·
+  **En attente de David** : rien. ·
+  **Pièges** : classes locales aux noms non fictifs → Seconde Locale (`?class=`/`?classe=`),
+  jamais une liste ; une `zone=` plus haute que l'écran est coupée ; regarder chaque image ;
+  compte `eleve` = `eleve01` (ajouté en local à la Seconde Locale, déclaré 15 ans et plus) ;
+  captures sur données locales hors seed (`e56e750e…`, chapitre `e9e…e8`, séance `c6fe8e9d…`). ·
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-cahier`, rien dessus :
+  à retirer, ou à garder pour les captures du lot suivant).
 
 ## Demande de David (2026-12-14)
 
@@ -309,3 +311,31 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   → L196 au registre (commit sur `main`).
 - Rendu vu sur la page Documentation (admin, ordinateur) : texte, tableau des formes, images ; 0
   erreur de console. Revue : aucune (doc + réglage de lancement < 30 lignes sans logique).
+
+## Lot cahier + cours — `cours-et-chapitres.md` (2026-12-15)
+
+- Une seule doc pour le cahier, Mon cours et le programme : un « En clair » pour les trois (les lots
+  « cahier » et « cours » du découpage sont donc faits ensemble). Confronté au code : menu
+  (« Mes cours », « Cahier de textes », « Programme », « Avancement »), page de la semaine, page de
+  séance (« Contenu de la séance », « Travail à faire », « À rendre pour », « Publier immédiatement
+  (visible par les élèves) », « Programme travaillé »), composants `Cited*` (« L'ouvrir à la
+  classe », « Le donner à la classe »), « Mon travail » de l'élève (5 sections, case « Fait »),
+  plan du chapitre (menu « Ajouter » : Objectif, **Corvée**, Fiche, Document, Série, Exercice
+  Blocs), `PublicationToggle`, liens de consultation, raccourcis « Ajouter au cahier de texte »
+  (fiche, exercice, Blocs, Python, construction, série, carte d'un contrôle).
+- Données locales créées pour les captures (Seconde Locale, base locale seulement) : emploi du
+  temps mardi, jeudi, vendredi (`day_of_week` : dimanche = 0, essai à 1 = lundi corrigé) ; séance
+  publiée du 2026-12-15 (`c6fe8e9d…`, encadrés Cours + Exercices, 2 travaux) ; `eleve01` ajouté à
+  la classe et déclaré « 15 ans ou plus » (sinon question d'âge et « Période de grâce » à l'écran).
+- Captures (4, regardées, aucun nom réel ; « Prof Local » = compte fictif) : semaine du cahier
+  (8 Ko), séance lue par l'élève (38 Ko), une section du plan d'un chapitre (7 Ko), cahier de
+  l'élève (37 Ko). Abandonnées : l'éditeur de séance (références en texte brut, UUID à l'écran) et
+  le plan entier (zone trop haute, coupée).
+- Pièges écrits dans `pratiques/captures-de-la-doc.md` : compte `eleve` hors Seconde Locale ;
+  captures sur données hors seed.
+- Trouvé : la page Documentation de cette doc plantait (`each_key_duplicate`) sur un chemin en
+  double dans `couvre:` → doublon retiré, fragilité de la page au registre (**L197**) ; libellés
+  (accents du tableau des objectifs, « Cahier de texte(s) », « Gestion des cours », « Seconde
+  Locale- 2nde ») → **V289**.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
+  console. Revue : aucune (doc seule).
