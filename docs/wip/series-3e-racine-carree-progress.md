@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : PR #4161 mergée, `db:migrate` à lancer._
+_Mis à jour le 2026-12-15 : migration appliquée, relecture des brouillons demandée._
 
-- **État** : lot et migration de rangement mergés (#4161) ; 13 brouillons en prod, pas encore rangés · **Prochaine
-  action** : après `db:migrate`, vérifier le rangement en prod, demander la relecture (`/dev/modeles`), puis
-  publication (`publier-lot`) et `update-published-questions --lot racine-carree-erreurs-3 --publier` par David ;
-  ensuite le fichier des séries dans `ubumaths-wt-series-3e-racine-carree-fichier` · **En attente de David** :
-  `pnpm db:migrate` depuis le dépôt principal (seule migration en attente au `db push --dry-run`) · **Pièges en
-  cours** : aucun · **Worktree / branche** : aucun.
+- **État** : lot et migration mergés (#4161) ; migration appliquée en prod (partie avec le `db:migrate` de la session
+  « sixieme ») ; 13 brouillons rangés, vérifiés en prod · **Prochaine action** : après la relecture, publication
+  (`publier-lot`) et `update-published-questions --lot racine-carree-erreurs-3 --publier` par David, depuis le dépôt
+  principal ; puis le fichier des séries dans `ubumaths-wt-series-3e-racine-carree-fichier` · **En attente de
+  David** : relecture des 13 brouillons (`/dev/modeles?noeud=3&statut=draft`) · **Pièges en cours** : aucun ·
+  **Worktree / branche** : aucun.
 
 ---
 
@@ -204,3 +204,5 @@ Bilans (composition validée) : C2, C3, M1, M3, P1 (partie 1) ; C5, M4, A1 (part
   un finding faible antérieur (policy `question_template_points_read_authenticated` en `using (true)`) inscrit au
   registre (L205). `check:incremental` : 0 erreur.
 - 2026-12-15 : PR #4161 mergée (CI verte) ; `db push --dry-run` : seule `20261215180804_…racine_carree…` en attente.
+- 2026-12-15 : migration appliquée en prod par le `db:migrate` de la session « sixieme » ; vérifié (MCP) : 13
+  brouillons, chacun sur son nœud avec un seul point (3-008 ×5, 3-009 ×2, 3-046 ×2, 3-049 ×2, 3-053 ×2).
