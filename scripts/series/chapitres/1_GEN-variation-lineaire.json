@@ -6,8 +6,10 @@
 	"grade": "1_GEN",
 	"niveauxAcceptes": ["1_SPE", "1_TECHNO", "2", "3"],
 	"niveauxPreparation": ["3", "2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "f482b8a5-e5df-40c6-b205-aa4ca9fea1b6",
 			"title": "1ère G · Définition et sens de variation · Cours",
 			"series_type": "course",
 			"notion": "Suites arithmétiques",
@@ -37,6 +39,7 @@
 			]
 		},
 		{
+			"id": "eacd0575-6812-4261-8972-ecf8a6460984",
 			"title": "1ère G · Définition et sens de variation · Méthodes",
 			"series_type": "methods",
 			"notion": "Suites arithmétiques",
@@ -60,6 +63,7 @@
 			]
 		},
 		{
+			"id": "bed14efa-de44-42e9-9dd7-6af89c39ff4f",
 			"title": "1ère G · Définition et sens de variation · Applications",
 			"series_type": "applications",
 			"notion": "Suites arithmétiques",
@@ -114,6 +118,7 @@
 			]
 		},
 		{
+			"id": "0de66a26-55a4-4cc1-8fe1-f0fe339e35e4",
 			"title": "1ère G · Terme de rang n · Cours",
 			"series_type": "course",
 			"notion": "terme général",
@@ -144,6 +149,7 @@
 			]
 		},
 		{
+			"id": "a9562a8c-ffd4-4dff-bb03-d64b44b21bb3",
 			"title": "1ère G · Terme de rang n · Méthodes",
 			"series_type": "methods",
 			"notion": "terme général",
@@ -168,6 +174,7 @@
 			]
 		},
 		{
+			"id": "8c87a7b2-ad46-4220-b876-f4b6c7d7557a",
 			"title": "1ère G · Terme de rang n · Applications",
 			"series_type": "applications",
 			"notion": "terme général",
@@ -223,6 +230,7 @@
 			]
 		},
 		{
+			"id": "2958d921-e3e5-4c15-b360-5bcf83bfe971",
 			"title": "1ère G · Représentation graphique des termes · Cours",
 			"series_type": "course",
 			"notion": "représentation graphique",
@@ -240,6 +248,7 @@
 			]
 		},
 		{
+			"id": "52d4d0fa-b9e9-422e-827d-663fe6d41a2f",
 			"title": "1ère G · Représentation graphique des termes · Applications",
 			"series_type": "applications",
 			"notion": "représentation graphique",
@@ -276,6 +285,7 @@
 			]
 		},
 		{
+			"id": "f4395f63-a25c-40c1-aff0-1cf83c93866a",
 			"title": "1ère G · Suites arithmétiques · Bilan",
 			"series_type": "review",
 			"notion": "Suites",
@@ -411,6 +421,7 @@
 			]
 		},
 		{
+			"id": "ffae5ec9-8479-4f97-8e64-e26bb8b2da7f",
 			"title": "1ère G · Droite d'une fonction affine · Cours",
 			"series_type": "course",
 			"notion": "expression et droite",
@@ -440,6 +451,7 @@
 			]
 		},
 		{
+			"id": "c9d1a1cd-30c4-4275-8953-ddc63bb84a07",
 			"title": "1ère G · Droite d'une fonction affine · Méthodes",
 			"series_type": "methods",
 			"notion": "expression et droite",
@@ -463,6 +475,7 @@
 			]
 		},
 		{
+			"id": "0a200db5-dc7e-4cc4-8c6e-5bd1c1bb460e",
 			"title": "1ère G · Droite d'une fonction affine · Applications",
 			"series_type": "applications",
 			"notion": "expression et droite",
@@ -499,6 +512,7 @@
 			]
 		},
 		{
+			"id": "5ac8d914-b0e5-42c6-a725-7ea64f59377c",
 			"title": "1ère G · Coefficient directeur · Cours",
 			"series_type": "course",
 			"notion": "coefficient directeur et ordonnée à l'origine",
@@ -522,6 +536,7 @@
 			]
 		},
 		{
+			"id": "dff3e181-f43e-4c87-8a56-ee23357317c7",
 			"title": "1ère G · Coefficient directeur · Méthodes",
 			"series_type": "methods",
 			"notion": "coefficient directeur et ordonnée à l'origine",
@@ -540,6 +555,7 @@
 			]
 		},
 		{
+			"id": "c81dea64-ad07-43d6-8d9a-d29742cd95f6",
 			"title": "1ère G · Coefficient directeur · Applications",
 			"series_type": "applications",
 			"notion": "coefficient directeur et ordonnée à l'origine",
@@ -569,6 +585,7 @@
 			]
 		},
 		{
+			"id": "b4817db6-c0e7-4104-8804-70fc00434f79",
 			"title": "1ère G · Fonctions affines · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions affines",
@@ -660,6 +677,7 @@
 			]
 		},
 		{
+			"id": "2ed730f7-12a8-4f8d-80c8-5b5015e79e1f",
 			"title": "1ère G · Reconnaître et modéliser · Cours",
 			"series_type": "course",
 			"notion": "Modèles d'évolution",
@@ -690,6 +708,7 @@
 			]
 		},
 		{
+			"id": "8310af3a-702c-497d-b3f7-da25fde274eb",
 			"title": "1ère G · Reconnaître et modéliser · Méthodes",
 			"series_type": "methods",
 			"notion": "Modèles d'évolution",
@@ -720,6 +739,7 @@
 			]
 		},
 		{
+			"id": "cf2f2555-5feb-4f24-ad24-5dfe2c970cf4",
 			"title": "1ère G · Reconnaître et modéliser · Problèmes",
 			"series_type": "problems",
 			"notion": "Modèles d'évolution",
@@ -788,6 +808,7 @@
 			]
 		},
 		{
+			"id": "1bd16b04-0134-4dc8-a457-d14555e4d763",
 			"title": "1ère G · Seuil · Méthodes",
 			"series_type": "methods",
 			"notion": "seuil",
@@ -805,6 +826,7 @@
 			]
 		},
 		{
+			"id": "bd92a9a2-321d-4d5e-be46-b251b359fad2",
 			"title": "1ère G · Seuil · Applications",
 			"series_type": "applications",
 			"notion": "seuil",
@@ -828,6 +850,7 @@
 			]
 		},
 		{
+			"id": "598f0b31-afbc-42fb-b08f-595f05273912",
 			"title": "1ère G · Seuil · Problèmes",
 			"series_type": "problems",
 			"notion": "seuil",
@@ -845,6 +868,7 @@
 			]
 		},
 		{
+			"id": "585cc63d-9da6-41e9-a16a-14f5e31e0f19",
 			"title": "1ère G · Modéliser une croissance linéaire · Bilan",
 			"series_type": "review",
 			"notion": "Modèles d'évolution",
@@ -968,6 +992,7 @@
 			]
 		},
 		{
+			"id": "cb29d871-91f5-4610-b427-6ecf72603291",
 			"title": "1ère G · Préparation · Fonctions affines et inéquations",
 			"section": "Préparation",
 			"items": [
