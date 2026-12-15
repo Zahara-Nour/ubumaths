@@ -122,6 +122,15 @@
 	const digitGrouping = readDigitGrouping();
 
 	/**
+	 * Ligne faite d'une seule formule `$…$` (espaces mis à part) : marquée
+	 * `data-formula-only`, qu'un parent peut centrer (recto de la carte)
+	 */
+	const formulaOnly = $derived.by(() => {
+		const meaningful = children.filter((c) => !(c.type === 'text' && c.content.trim() === ''));
+		return meaningful.length === 1 && meaningful[0].type === 'math-inline';
+	});
+
+	/**
 	 * Check if adjacent node is inline-block (math, blank, hint, or internal-link) for whitespace handling
 	 */
 	function isInlineBlockNode(node: InlineNode | undefined): boolean {
@@ -169,7 +178,11 @@
 	}
 </script>
 
-<svelte:element this={element} class="{element === 'p' ? 'mb-4' : ''} text-foreground {className}">
+<svelte:element
+	this={element}
+	class="{element === 'p' ? 'mb-4' : ''} text-foreground {className}"
+	data-formula-only={formulaOnly || undefined}
+>
 	{#each children as child, index (index)}
 		{#if child.type === 'text'}
 			{@const prevIsInlineBlock = isInlineBlockNode(children[index - 1])}
