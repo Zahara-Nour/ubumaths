@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, composition validée._
+_Mis à jour le 2026-12-15, phase 0 du lot proposée._
 
-- **État** : découpage et composition validés par David (« je valide », les 5 questions à oui) · **Prochaine action** :
-  écrire la phase 0 du lot (17 neufs + erreurs prévues de 12 publiés, `ERREURS_A_ECRIRE` du fichier de composition),
-  greper les titres neufs en prod, lire `node_id` des points, puis attendre la validation 3 · **En attente de David** :
-  rien · **Pièges** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part pour l'instant) ;
-  `niveauxAcceptes: ["CM2"]` (3ffa86cd) · **Worktree / branche** : aucun (journal sur `main`) ; le worktree s'ouvre au
-  premier fichier du lot.
+- **État** : découpage et composition validés ; phase 0 du lot écrite (17 neufs, erreurs prévues de 12 publiés), titres
+  libres en prod, points sur les nœuds des groupes · **Prochaine action** : après le « oui » de David, ouvrir le
+  worktree, lancer les trois agents (A schémas, B motifs, C erreurs des publiés) · **En attente de David** : validation
+  3 (phase 0 du lot) · **Pièges** : modèle de chapitre sans chapitre de classe lié (séries publiées nulle part pour
+  l'instant) ; `niveauxAcceptes: ["CM2"]` (3ffa86cd) · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -73,3 +72,74 @@ BO ; P5 tables accolées). Tous les groupes ont un nom de groupe. Titres libres 
 « je valide » : composition validée ; **2. oui** (deux parties, un bilan chacune) ; **3. oui**
 (`niveauxAcceptes: ["CM2"]`, 3ffa86cd) ; **4. oui** (Préparation « Nombres inconnus et motifs au CM1 et au CM2 »,
 `niveauxPreparation: ["CM1", "CM2"]`) ; **5. oui** (erreurs prévues des 12 modèles publiés dans ce chantier).
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-15)
+
+17 modèles neufs, en brouillon, `grades: ['6']`, un point de 6e par modèle, rangés sous le nœud de leur point (lu en
+prod : 6-142 → « nombre inconnu » `b71cd23f`, 6-143 → « suites de motifs » `c330a893`, les nœuds des groupes ; aucun
+rangement refusé à prévoir). Formes : **Cours** = 2 cartes (`courseCard`, modèle à part, non évaluable) et 2 vrai/faux ;
+**Méthodes** = choix **simple**, sans calcul, le piège de chaque mauvaise option expliqué dans la correction (une case
+à choix ne prend pas d'erreur prévue) ; **Problèmes** = saisie, **trois erreurs prévues par case**, au tutoiement, spec
+`incorrect`, aucune ne coïncide avec la bonne réponse sur les tirages (parcourus par script). Chaque variation a un coup
+de pouce et une correction ; les Problèmes P1 à P3 ne donnent pas le schéma, la correction le dessine. Titres libres en
+prod (vérifié le 2026-12-15). Question d'accès : personne ne lit rien de neuf (brouillons, admin et prof seuls).
+
+**A. Schémas en barre** (6-142, nœud « nombre inconnu »)
+
+1. C1 Carte « Cours : le schéma en barres » : une barre par quantité ; même longueur = même quantité ; « n fois plus » =
+   n parts égales ; « de plus », « de moins » = l'écart au bout de la barre ; accolade = le total ; « ? » = ce qu'on
+   cherche ; exemple dessiné (Léa et Tom).
+2. C2 « Cours : vrai ou faux sur le schéma en barres », 3 var. : même longueur = même quantité (vrai) ; « 5 billes de
+   plus que Tom : la barre de Tom est la plus longue » (faux) ; « 3 fois plus : 3 parts égales à celle de Tom » (vrai). ×2
+3. M1 « Méthode : combien de parts égales dans un schéma en barres ? », 2 var. : n fois plus et le total → n + 1 parts
+   (pièges : n ; n − 1 ; 2) ; n fois plus et l'écart → n − 1 parts (pièges : n ; n + 1 ; 1). ×2
+4. M2 « Méthode : des objets identiques et un objet en plus, par quoi commencer ? » : retirer b du total, puis partager
+   en a (pièges : c ÷ a ; c ÷ (a + 1) ; ajouter b puis diviser).
+5. M3 « Méthode : une somme et un écart, par quoi commencer ? », 2 var. (« de plus », « de moins ») : retirer l'écart
+   du total, puis partager en deux (pièges : total ÷ 2 ; ajouter l'écart puis ÷ 2 ; retirer l'écart seulement).
+6. M4 « Méthode : trois primes et leurs écarts, par quoi commencer ? » (exemple du BO) : T − u + v, puis ÷ 3 (pièges :
+   T ÷ 3 ; T − u − v puis ÷ 3 ; T + u − v puis ÷ 3).
+7. M5 « Méthode : deux nombres inconnus, par quoi commencer ? », 2 var. (deux achats ; billets de 5 € et 10 €,
+   « si tous étaient des billets de 5 € ») : comparer les deux lignes / faire l'hypothèse (pièges : total ÷ nombre
+   d'objets ; ajouter les deux totaux ; chaque total ÷ 2). ×2
+8. P1 « Problème : la veste et le pantalon » : ensemble T €, la veste coûte d € de plus ; 2 cases (pantalon, veste) ;
+   erreurs : T ÷ 2 (et T ÷ 2 + d) ; (T + d) ÷ 2 pour le pantalon ; T − d sans ÷ 2.
+9. P2 « Problème : l'album et le livre » : ensemble T €, l'album coûte n fois plus (n de 3 à 6) ; 2 cases ; erreurs :
+   T ÷ n ; T ÷ 2 ; T ÷ (n − 1).
+10. P3 « Problème : un partage de billes en trois » : N billes ; Léa 2 fois plus que Tom, Zoé k de plus que Tom ;
+    3 cases ; erreurs : N ÷ 3 ; k oublié (N ÷ 4) ; k ajouté au lieu de retiré.
+
+**B. Motifs** (6-143, nœud « suites de motifs »)
+
+11. C3 Carte « Cours : le motif évolutif » : étapes numérotées ; ce qu'on ajoute d'une étape à la suivante ; étape n =
+    étape 1 + (n − 1) × l'ajout ; tableau étape / nombre ; les maisons d'allumettes du BO (6 + 24 × 5 = 126).
+12. C4 « Cours : vrai ou faux sur le motif évolutif », 3 var., toutes fausses avec leur raison : 10 ajouts jusqu'à
+    l'étape 10 ; « étape 20 = 3 × 20 » quand l'étape 1 compte 4 ; doubler l'étape double le nombre. ×2
+13. M6 « Méthode : combien d'ajouts jusqu'à l'étape n ? » : n − 1 fois l'ajout à l'étape 1 (pièges : n fois ; n fois
+    à partir de 0 ; étape 1 × n), n tiré.
+14. M7 « Méthode : à quelle étape le motif compte-t-il N éléments ? » : retirer l'étape 1, diviser par l'ajout, ajouter 1
+    (pièges : N ÷ l'ajout ; N − l'étape 1 seulement ; oublier + 1).
+15. M8 « Méthode : la forme n° R d'un motif répétitif » : le reste de R ÷ b donne la place dans le bloc (pièges : le
+    quotient ; R − b ; R ÷ b arrondi), b et R tirés, reste non nul.
+16. P4 « Problème : les maisons d'allumettes » (BO) : 3 cases (1, 4, n maisons, n de 20 à 40) ; erreurs : 6 × n ;
+    5 × n ; 6 + n × 5.
+17. P5 « Problème : les tables accolées » : table carrée à 4 places, tables en ligne ; 2 cases (places pour n tables,
+    tables pour N personnes) ; erreurs : 4 × n ; 2 × n ; N ÷ 4.
+
+Une erreur prévue qui égale la bonne réponse sur un tirage est remplacée par une autre vraie erreur, ou le tirage
+écarté (dit dans le journal).
+
+**C. Erreurs prévues de 12 modèles publiés** (`export-question-templates.ts` puis `update-published-questions.ts`,
+lancé par David ; seuls `expectedErrors` et leurs specs changent, contrôlé par script) : celles de `ERREURS_A_ECRIRE`
+du [fichier de composition](questions/series-6e-algebre-composition.py), trois par case : d79ea0bc v1, v2 ; 2af325bb
+v1, v2 ; 399342ff v1, v2 ; e97ca3dd v1, v2 ; 4c967bde v1, v2 ; 39bafe0e v1 à v4 ; a8ec4c14 v3 ; et pour la
+Préparation c4011427 v1, v3 ; b28c7f78 v2 ; d962df2c v2 ; b47f2699 v1 ; 37dd213b v3. Une case où aucune erreur ne
+se prévoit sans coïncider garde l'avertissement, raison au journal.
+
+**Ensuite** : lot dans le worktree `ubumaths-wt-series-6e-algebre` (agents `pedagogy-expert` : un pour A, un pour B,
+un pour C), `question:specs` vert, simulation `create-questions` contre la prod, essai local, puis brouillons créés
+par David, migration de rangement, relecture dans `/dev/modeles`.
+
+### Question posée à David
+
+Phase 0 du lot (17 modèles neufs) et des erreurs prévues (12 modèles publiés) : oui ? Recommandation : oui.
