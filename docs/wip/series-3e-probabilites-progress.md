@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : découpage et composition proposés._
+_Mis à jour le 2026-12-15 : composition validée, phase 0 du lot proposée._
 
-- **État** : inventaire fait, découpage et composition publiés sur une seule page · **Prochaine action** : phase 0 du
-  lot (15 modèles neufs, 7 publiés à compléter) après la réponse de David · **En attente de David** : validation de
-  la page et des 4 questions · **Pièges en cours** : le bloc de programme à écrire (`calcul`) n'a pas de nombre
-  aléatoire · **Worktree / branche** : aucun (ouvert au premier fichier hors `docs/`).
+- **État** : découpage, composition et les 4 recommandations validés (« je te suis ») ; phase 0 du lot écrite ci-dessous
+  · **Prochaine action** : après la validation de la phase 0, ouvrir le worktree `series-3e-probabilites` et écrire le
+  lot (`questions/series-3e-probabilites.py`, `…-publies.py`) · **En attente de David** : validation de la phase 0 ·
+  **Pièges en cours** : le bloc `calcul` n'a pas de nombre aléatoire (outil n° 125) · **Worktree / branche** : aucun.
 
 ---
 
@@ -78,7 +78,118 @@ ALG1–ALG3. **7 publiés à compléter** (erreurs prévues) : voir `COMPLETER` 
 4. Préparation en deux séries, `niveauxPreparation` `["4", "6"]`, `niveauxAcceptes` `["4"]` (`abd1eeb7`, `b28ed4fa`
    dans le bloc), erreurs prévues des publiés repris dans le lot ? Recommandation : oui.
 
+### Réponse de David (2026-12-15)
+
+« je te suis », en réponse aux quatre recommandations : trois parties, rangements du tableau, Algorithmes sans bilan ;
+programmes Scratch à lire et à compléter, outil « nombre aléatoire » du bloc `calcul` noté (n° 125 de
+[outils-manquants.md](outils-manquants.md)) ; pas de « Pour aller plus loin » ; Préparation en deux séries,
+`niveauxPreparation` `["4", "6"]`, `niveauxAcceptes` `["4"]`, erreurs prévues des publiés dans le lot.
+
+## Lot des modèles : phase 0 (proposée le 2026-12-15)
+
+15 modèles neufs, en brouillon, `grades: ['3']`, un point de 3e par modèle, rangés sur le nœud de leur point (les quatre
+points sont sur leur nœud : 3-033 → « événements », 3-034 et 3-035 → « fréquences », 3-051 → « Variables et
+instructions »). Titres vérifiés absents de la prod. **Formes** : cartes (`courseCard`, chacune un modèle à part),
+vrai/faux et choix simple en Cours ; Méthodes = choix **simple** sans calcul, ou étapes à ranger ; A1 et ALG2 = une
+case ; ALG1, ALG3 = choix sous un programme Scratch (bloc `scratch`, « nombre aléatoire entre (1) et (6) » reconnu par
+le dictionnaire français). Chaque variation a un coup de pouce. **Énoncés** (enonces-redaction.md) : phrase à trou
+(« P(A ∪ B) = P(A) + P(B) − … ») ; consigne d'un problème dans l'énoncé, à l'impératif, avec un point ; aucune consigne
+commune ne s'applique (pas de formule seule). **Erreurs prévues** : trois par case à écrire (A1, ALG2), vraies erreurs
+d'élèves, avec leur message, vérifiées sur tous les tirages (aucune ne tombe sur la bonne réponse, deux erreurs d'une
+case jamais égales) ; choix, vrai/faux et étapes n'en ont pas (outil n° 124) : le piège de chaque option va dans la
+correction. **Question d'accès** : personne ne lit rien de neuf (brouillons, visibles des seuls admin et prof).
+
+**A. A ou B, A et B · Cours** (3-033, « événements »)
+
+1. C1 « Carte : réunion et intersection d'évènements » : A ∩ B (« A et B ») réalisé quand A et B le sont ; A ∪ B
+   (« A ou B ») quand l'un au moins l'est ; P(A ∪ B) + P(A ∩ B) = P(A) + P(B) ; incompatibles : P(A ∪ B) = P(A) + P(B) ;
+   exemple du dé à six faces (pair, multiple de 3 : 3/6 + 2/6 − 1/6 = 4/6).
+2. C2 « Cours : vrai ou faux sur la réunion et l'intersection » : 4 var. (P(A ∪ B) = P(A) + P(B) toujours : faux ;
+   incompatibles ⇒ P(A ∩ B) = 0 : vrai ; P(A ∪ B) ⩽ P(A) + P(B) : vrai ; A ∩ B réalisé dès que A l'est : faux). ×2
+3. C3 « Cours : compléter la relation entre P(A ∪ B) et P(A ∩ B) » : choix simple, 2 var. (« P(A ∪ B) = P(A) + P(B) − … »
+   → P(A ∩ B) ; « P(A ∩ B) = P(A) + P(B) − … » → P(A ∪ B) ; pièges : P(A) × P(B), 1, la même probabilité). ×1
+
+**B. A ou B, A et B · Méthodes** (3-033)
+
+1. M1 « Méthode : que calculer avec P(A ∪ B) + P(A ∩ B) = P(A) + P(B) ? » : choix simple, 3 var. (on connaît P(A), P(B),
+   P(A ∩ B) → P(A ∪ B) ; on connaît P(A), P(B), P(A ∪ B) → P(A ∩ B) ; incompatibles, P(A) et P(B) → P(A ∪ B) par la
+   somme ; pièges : « on ne peut rien calculer », « il manque P(A ∩ B) » quand A et B sont incompatibles,
+   « P(A) × P(B) »). ×2
+2. M2 « Méthode : compter les issues de « A ou B » dans un tableau » : choix simple, 2 var., tableau à double entrée
+   (volière, classe) : les cases de la ligne A et de la colonne B, la case commune une seule fois (pièges : ligne +
+   colonne, case commune comptée deux fois ; la case commune seule ; tout le tableau). ×1
+3. M3 « Méthode : les étapes pour calculer P(A ∪ B) » : dé à douze faces, 4 étapes à ranger (écrire A et B ; écrire
+   A ∩ B ; calculer P(A), P(B), P(A ∩ B) ; appliquer la relation). ×1
+
+**C. Stabilisation des fréquences · Cours** (3-035, « fréquences »)
+
+1. C4 « Carte : la stabilisation des fréquences » : fréquence = nombre de fois ÷ nombre de répétitions ; fluctue sur peu
+   de répétitions ; se stabilise autour de la probabilité quand le nombre de répétitions augmente ; estimer une
+   probabilité qu'on ne sait pas calculer (punaise) ; tableau 10 / 100 / 1 000 / 10 000 lancers (vertical, petit
+   téléphone).
+2. C5 « Cours : vrai ou faux sur la stabilisation des fréquences » : 4 var. (10 lancers d'une pièce donnent forcément
+   5 Pile : faux ; plus on répète, plus la fréquence est en général proche de la probabilité : vrai ; la fréquence sur
+   10 000 lancers est égale à la probabilité : faux ; on estime la probabilité qu'une punaise tombe pointe en haut en la
+   lançant un grand nombre de fois : vrai). ×2
+
+**D. Stabilisation des fréquences · Méthodes** (3-035)
+
+1. M4 « Méthode : estimer une probabilité par une fréquence » : choix simple, 2 var. (punaise : la lancer un grand
+   nombre de fois et calculer la fréquence ; pièges : deux lancers, « 1/2, il y a deux issues », « impossible » ; deux
+   relevés, 20 et 2 000 lancers : le plus grand ; pièges : la fréquence la plus proche de 0,5, le premier, « les deux se
+   valent »). ×2
+
+**E. Stabilisation des fréquences · Applications** (3-035)
+
+1. A1 « Se servir d'une probabilité estimée par une fréquence » : une case, 2 var. — v0 : sur N = 10 000 lancers, k fois
+   pointe en haut (fréquence f au centième) ; sur n lancers (200 à 800), combien de fois environ ? (n × f, entier).
+   Erreurs : k (l'effectif recopié) ; n ÷ 2 (« une chance sur deux ») ; n × (1 − f) (pointe en bas). v1 : dé truqué, le
+   6 sorti k fois sur 10 000 ; estime P(6) (décimal). Erreurs : 1/6 (le dé équilibré) ; k ; f × 100 (pourcentage sans
+   %). ×2
+
+**F. Simuler des épreuves indépendantes · Cours** (3-034, « fréquences »)
+
+1. C6 « Cours : vrai ou faux sur les épreuves indépendantes (3e) » : 4 var. (deux dés : le premier ne change rien au
+   second : vrai ; deux tirages avec remise sont indépendants : vrai ; deux tirages sans remise sont indépendants :
+   faux ; une simulation de 1 000 lancers donne la probabilité exacte : faux). ×2
+
+**G. Simuler des épreuves indépendantes · Méthodes** (3-034)
+
+1. M5 « Méthode : quel tirage au hasard pour simuler l'expérience ? » : choix simple, 3 var. (pièce → entier entre 1 et
+   2 ; dé à six faces → entre 1 et 6, pièges : entre 0 et 6, entre 1 et 7 ; urne de 3 rouges et 2 vertes → entre 1 et 5,
+   rouge de 1 à 3, pièges : entre 1 et 2, entre 1 et 3). ×2
+
+**H. Simuler avec un programme · Algorithmes** (3-051, « Variables et instructions »)
+
+1. ALG1 « Scratch : que simule ce programme ? » : choix simple sous un programme, 3 var. (« nombre aléatoire entre (1)
+   et (6) » répété → un dé ; « entre (1) et (2) » → une pièce ; somme de deux « entre (1) et (6) » → la somme de deux
+   dés ; pièges croisés et « un dé à douze faces » pour la somme). ×2
+2. ALG2 « Scratch : la fréquence affichée par une simulation » : une case (fraction), 2 var. — v0 : le programme lance un
+   dé 10 000 fois, compte les 6, dit compteur ÷ 10 000 : « de quelle probabilité ce nombre est-il proche ? » (1/6).
+   Erreurs : 6 ; 1/2 (« sort ou ne sort pas ») ; 5/6 (le contraire). v1 : deux dés, compte les sommes égales à 7 (6/36,
+   accepté 1/6). Erreurs : 1/11 (onze sommes possibles) ; 7/36 ; 1/36. ×2
+3. ALG3 « Scratch : compléter une simulation de deux dés » : choix simple, 2 var. (la condition qui compte les sommes
+   égales à 7 : « (a + b) = 7 », pièges : « a = 7 », « (nombre aléatoire entre (2) et (12)) = 7 » qui ne simule pas deux
+   dés ; les doubles : « a = b », pièges : « a = 1 et b = 1 », « (a + b) = 2 »). ×2
+
+**I. Modèles publiés à compléter** (`export-question-templates.ts`, puis `update-published-questions.ts` lancé par David)
+
+Trois erreurs par case quand trois vraies erreurs existent, vérifiées sur tous les tirages :
+
+1. `cd2ffd9b` v0 (P(A ∪ B)) : P(A) + P(B) sans retrancher ; + P(A ∩ B) ; P(A) + P(B) − 2 P(A ∩ B). v1 (P(A ∩ B)) :
+   P(A) + P(B) ; P(A ∪ B) − P(A) ; P(A) × P(B). v2 (dé à douze faces) : (|A| + |B|) ÷ 12 ; |A ∩ B| ÷ 12 ; |A ∪ B| sans
+   diviser. v3 (« ou » exclusif) : P(A ∪ B) ; P(A) + P(B) ; P(A ∩ B).
+2. `abd1eeb7` v1, v2 (ensembles) : la réunion au lieu de l'intersection, et inversement ; A seul ; B seul.
+3. `302655b9` v2 : k ; 1/2 ; k ÷ 1 000.
+4. Préparation et Applications : `b28ed4fa` v0 à v3 (cases favorables sans diviser ; 1/2 ; 1 ÷ nombre de cases
+   favorables) ; `e73b947f` v0 à v3 (favorables ÷ défavorables ; 1 ÷ favorables ; total ÷ favorables) ; `247fddd1`
+   v0 à v3 (P(A) elle-même ; 1 + P(A) ; 100 − P(A) pour un décimal) ; `bb4dc318` v0 (l'effectif ; 1/6 ; effectif ÷ 100).
+
+Bilans (composition validée) : C2, C3, M1, M2 (partie 1) ; C5, M4, A1, C6, M5 (partie 2), un exemplaire chacun.
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé (4 points), 18 modèles exportés et lus, `question:specs` sur chacun ; découpage et
   composition publiés sur une seule page.
+- 2026-12-15 : découpage, composition et les 4 recommandations validés (« je te suis ») ; outil n° 125 noté ; phase 0
+  du lot proposée.
