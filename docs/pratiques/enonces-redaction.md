@@ -61,6 +61,18 @@ consigne nouvelle s'ajoute ici avant d'être utilisée.
 | `Donne le résultat sous la forme d'une fraction irréductible.` | idem                                                                                       |
 | `Résous.`                                                      | « Résous cette équation. », « Résous l'équation $…$ » (l'équation passe seule en dessous)  |
 
+### Équations (décisions du 2026-12-15)
+
+- **Consigne** : `Résous.`, ℝ **implicite** au lycée comme au collège ; on ne précise l'ensemble que s'il
+  n'est pas ℝ (`Résous dans $]0 ; +\infty[$.`, `Résous dans $[0 ; 2\pi[$.`, `Résous dans $\mathbb{N}$.`),
+  et cette consigne-là, qui porte une donnée, reste dans l'énoncé. Jamais « Résous dans $\mathbb{R}$ ».
+- **Case de la réponse, selon le niveau** :
+  - **collège (5e à 3e)** : `x = ?` ; équation produit nul de 3e : `x = ? ou x = ?` (toujours deux
+    solutions) ;
+  - **à partir de la Seconde** : `S = ?`, **une seule case**, `answerKind: 'intervalles'` (juge `{−2 ; 1}`,
+    `∅`, « −2 ou 1 »). Jamais `x = ? ou x = ?`, qui souffle le nombre de solutions et ne sait pas dire
+    « aucune solution ».
+
 Restent dans l'énoncé : une consigne qui porte des données (« Écris un nombre compris entre $3$ et $4$. »,
 « Encadre $\sqrt{7}$… », « Complète le tableau de signes de $f$… »), une consigne à exemple (« Décompose
 comme dans cet exemple : »), et la question d'un problème.

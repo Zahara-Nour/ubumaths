@@ -155,6 +155,14 @@ section « Lot des modèles : phase 0 » du journal modèle. Ensuite, la démarc
 à 5 : gros lot, simulation, essai en base locale, brouillons créés en prod par David (**chemin absolu du
 worktree** dans `--dir`), migration de rangement, relecture dans `/dev/modeles`, publication par David.
 
+**Énoncés et consignes** (David, 2026-12-15) : règles de
+[enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md), à annoncer dans la phase 0 du lot :
+phrase à trou au lieu d'une question ; consigne courte à l'impératif avec un point, prise dans la **liste fermée
+des consignes communes** et mise en `exerciseInstruction` (l'énoncé ne garde que la formule) ; équations :
+`Résous.` (ℝ implicite), case `x = ?` au collège, `S = ?` (une case, `answerKind: 'intervalles'`) dès la Seconde.
+Un modèle publié repris dans une série qui ne les suit pas est corrigé par le lot de reprise du chantier
+`corrections-modeles`, pas dans le lot du chapitre.
+
 **Erreurs prévues, sur chaque modèle de la série** (David, 2026-12-13) :
 
 - **Modèle neuf** : trois erreurs prévues par case (jusqu'à cinq), de vraies erreurs d'élèves, avec leur message

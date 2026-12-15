@@ -277,10 +277,10 @@ Dans un worktree (`git worktree add -b feat/questions-<lot> ../ubumaths-wt-quest
    **ni `theme`, ni `domain`, ni `subdomain`** (ancien quadruplet, ADR 0035 : refusés à la
    lecture) ; le `modele()` des anciens scripts de lot les écrit encore, à retirer en copiant le
    gabarit. Il ne porte pas d'`id` tant que le modèle n'est pas créé.
-   **Énoncés** : règle de [enonces-redaction.md](enonces-redaction.md) (2026-12-15) — la phrase à trou
-   remplace la question, pas de consigne qui la répète, pas de question suivie d'une case seule, un
-   consigne courte à l'impératif avec un point (`Calcule.`), mise en consigne d'exercice
-   (`exerciseInstruction`) quand elle peut être commune, l'énoncé ne gardant que le calcul (`$$3+5=?$$`).
+   **Énoncés** : règles de [enonces-redaction.md](enonces-redaction.md) (2026-12-15) — la phrase à
+   trou remplace la question ; consigne courte à l'impératif avec un point, prise dans la liste fermée des
+   consignes communes et mise en `exerciseInstruction` (l'énoncé ne garde que la formule) ; équations :
+   `Résous.` (ℝ implicite), case `x = ?` au collège, `S = ?` dès la Seconde.
 2. Chaque modèle a des `testSpecs` : un juste par variation, et les **erreurs typiques** de
    l'élève en `incorrect`.
    **Erreurs prévues** (chantier `idees-format`, idée 3 ; décision de David du 2026-11-21) : le
