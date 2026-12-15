@@ -463,7 +463,9 @@ code, Q64).
 Bloc ```choix (case « choix » d'une question, [questions.md](questions.md)) : réglages en tête
 (`plusieurs:`, `melanger:`, `case:` posée par le générateur), un choix par ligne `- …`, suite en
 retrait de 2 espaces ; les choix restent du markdown (formules non extraites, `blockLineRanges`),
-rendus un à un. Hors question : liste A, B, C non cliquable (`ChoiceList.svelte`). Le nœud garde
+rendus un à un. Hors question : liste A, B, C non cliquable (`ChoiceList.svelte`). Corrigé : les
+statuts du QCM, posés par `ChoiceCasesScope` ; résultat attendu (`onlyCorrect`) : les bons choix seuls,
+chacun avec la lettre de sa position affichée ([questions.md](questions.md), § 6 bis). Le nœud garde
 son texte (`source`) : l'éditeur riche le rend en bloc de code `choix`, et l'export pose une clôture
 plus longue que toute clôture intérieure (```` si un choix contient un bloc). Réécriture d'un bloc
 de modèle : `serializeTemplateChoiceBlock` ; `rewritable: false` quand une ligne ou un réglage est

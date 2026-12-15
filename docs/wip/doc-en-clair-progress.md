@@ -2,29 +2,29 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot analytique-prof et #4144 (D54) (commit direct sur `main`)._
+_Mis à jour le 2026-12-15, après le lot messagerie (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
-  `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3). ·
+  `exercices` (4), `atelier` (3), `srs` (3), `analytique-prof` (3), `outils-prof` (1),
+  `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2). ·
   **Prochaine action** : la suite de `systeme/` dans l'ordre choisi :
-  `outils-prof`, `tableaux-de-bord-et-navigation`, `messagerie-et-moderation`,
   `organisation-et-documents`, `export-competences` ; puis les parties de l'élève, puis la
   technique ; puis `pratiques/`. ·
-  **En attente de David** : rien (D54 tranché et clos par #4144 : bouton « Mes révisions » dans
-  « Mon travail », sans nombre de cartes ; « Aujourd'hui » noté dans `futurs-chantiers.md`). ·
-  **Pièges** : classes locales aux noms non fictifs → Seconde Locale, jamais une liste ; une
-  `zone=` plus haute que l'écran sort blanche ; regarder chaque image ; compte `eleve` = `eleve01` ;
-  données locales hors seed listées dans `pratiques/captures-de-la-doc.md` ; rendu de la page
-  Documentation : `pnpm voir … --chrome` (en WebKit, les images différées sortent vides) ; une
-  capture ne clique pas (pas d'onglet Géométrie ni Données : un lien `?a=` forgé à la main, JSON
-  en base64url préfixé de `0`, porte un atelier fictif). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-analytique-prof` (à retirer, comme les autres).
-  `ubumaths-wt-doc-en-clair-srs` et sa branche retirés. Pour la suite,
-  en créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord de David en fin de chantier : dossier
-  `ubumaths-wt-doc-en-clair-exercices`, ancien `ubumaths-wt-doc-en-clair`
-  (`docs/doc-en-clair-fiches` ; son `questions.md` modifié n'est qu'un ancien alignement de
-  tableau), branche `docs/doc-en-clair-cahier`.
+  **En attente de David** : rien. ·
+  **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
+  l'accueil du prof et présente dans le travail d'`eleve01` sur ordinateur) → Seconde Locale
+  seulement, sinon une `zone=` qui l'évite ; une `zone=` plus haute que l'écran sort blanche ;
+  regarder chaque image ; compte `eleve` = `eleve01` ; données locales hors seed listées dans
+  `pratiques/captures-de-la-doc.md` ; rendu de la page Documentation : `pnpm voir … --chrome` ;
+  une capture ne clique pas (classe retenue par le navigateur : page des avertissements non
+  photographiable). ·
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-messagerie`. Pour la suite, en créer
+  un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord de
+  David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-messagerie`, `-tableaux-de-bord`,
+  `-outils-prof`, `-analytique-prof`, ancien `ubumaths-wt-doc-en-clair`
+  (`docs/doc-en-clair-fiches`), dossier `ubumaths-wt-doc-en-clair-exercices`, branche
+  `docs/doc-en-clair-cahier`.
 
 ## Demande de David (2026-12-14)
 
@@ -489,4 +489,57 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Captures (3, regardées, aucun nom réel) : grille points × élèves (24 Ko), régularité (15 Ko), suivi
   de `eleve04` (43 Ko). Zones par `[data-slot=card]:has-text('…')`.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chromium) : texte et images, 0 erreur.
+  Revue : aucune (doc seule).
+
+## Lot outils-prof — `outils-prof.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-outils-prof`. « En clair » écrit sous l'intro d'après un relevé
+  des libellés (agent Sonnet), puis confronté au code par un second agent : 3 imprécisions reprises
+  (export SVG = page en cours seulement ; sauvegarde du navigateur une minute après la dernière
+  modification et à la fermeture, seul le dernier tableau se rouvre, les neuf autres dans
+  « Fichiers » ; l'élève voit les tableaux kanban de sa classe s'il tape l'adresse). Une
+  « fausse » rejetée : l'agent comptait six couleurs dans `WhiteboardToolbar`, qui n'est pas
+  montée ; la barre affichée (`FloatingToolbar`) en a trois.
+- Trouvé hors lot : **V302** (libellés du tableau blanc : « Whiteboard », accents manquants,
+  « Feutre » / « Marqueur », « Page 1/0 », nom de fichier par `prompt()`). Vu, non inscrit (déjà
+  dans la doc technique) : le kanban n'a de garde que la connexion.
+- Capture (1, regardée, aucun nom) : le tableau blanc à l'ouverture, fenêtre « Choisir un modèle »
+  (25 Ko). Une capture ne clique pas : pas d'image du tableau en usage.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chromium) : texte et image, 0 erreur.
+  Revue : aucune (doc seule).
+
+## Lot tableaux-de-bord — `tableaux-de-bord-et-navigation.md` (2026-12-15)
+
+- Worktree `ubumaths-wt-doc-en-clair-tableaux-de-bord`. « En clair » écrit sous l'intro d'après
+  le code (barre latérale, trois accueils, actions rapides, mode test), raisons tirées de
+  `archive/wip/sidebar-reorg-progress.md` et des commits (2026-05-24, 2026-08-26, 2026-09-15,
+  2026-10-12), puis confronté au code par un agent (Sonnet) : 9 imprécisions reprises (mode test
+  sur ordinateur seulement, jamais chez un prof de test ; cloche sur ordinateur seulement ; fourmi
+  quand le signalement est activé ; rappel du Palotin refermable ; récompenses cumulées, seuls
+  les avertissements par période ; actions rapides : classe ET période, bonus avec sa raison,
+  les cartes VIP s'ouvrent, le score applique la sanction graduée ; roue grisée si classe vide ;
+  nom de l'espace masqué sur téléphone). Dates des décisions vérifiées.
+- Trouvé hors lot : **V303** (libellés : barre de l'admin en anglais, « Mon Cabinet » chez le
+  prof et l'admin, « Ma Bataillon », « Étudiants réels », « Decks SRS », « Actions Rapides »,
+  « Auto-refresh » ; liste des classes de l'accueil prof en select natif).
+- Captures (2, regardées, aucun nom réel) : accueil élève sur téléphone (32 Ko, seule « Seconde
+  Locale » visible) ; bandeau du prof (`zone=header`, 7 Ko). Écartées : accueil prof entier et
+  accueil élève sur ordinateur, qui montraient la classe « 1SPE 1 ».
+
+## Lot messagerie — `messagerie-et-moderation.md` (2026-12-15)
+
+- « En clair » écrit sous l'intro, confronté au code : menu (« Messages » et sa pastille,
+  « Conjurés », « Modération »), dossiers de la messagerie, onglets de « Gestion » (Signalements,
+  Messages marqués, Restrictions actives, Historique), motifs de signalement, restrictions
+  (« Muet », « Temporaire », « Ban »), page « Avertissements » (C, M, R, T, note sur 20,
+  « Historique »), carte VIP qui retire 1 à 5 avertissements, page « Mes notifications ».
+- Trouvé en relisant : toute la page « Modération » est refusée à l'admin (`requireRole` prof),
+  pas seulement l'onglet « Messages marqués » : écrit tel quel, et ajouté aux améliorations.
+- Améliorations : registre (V283, T43, T44, E104, L187) et limites de la doc ; aucune inventée.
+- Captures (2, regardées, noms fictifs seulement) : boîte de réception du prof (49 Ko), page
+  « Gestion » avec deux signalements (43 Ko). Abandonnée : la page des avertissements (classe lue
+  dans le navigateur, la capture tombe sur une classe au nom non fictif).
+- Trouvé hors lot : en-tête de la page Modération sans accents, titre en double, « Status » →
+  **V304** au registre.
+- Rendu vu sur la page Documentation (admin, Chrome) : texte et images, 0 erreur de console.
   Revue : aucune (doc seule).

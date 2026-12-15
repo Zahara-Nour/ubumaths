@@ -35,6 +35,148 @@ verifie: 2026-12-08
 > [CONTEXT.md](../../CONTEXT.md).
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Cette page regroupe ce qui relie les personnes entre elles, en dehors du chat lui-même : la
+**messagerie** (un courrier entre l'élève et le prof), la **modération** du chat, les
+**avertissements**, les **notifications** et les **amitiés** entre élèves.
+
+**La messagerie** (« Messages » dans le menu, avec une pastille qui compte les messages non lus)
+ressemble à une boîte aux lettres : boîte de réception, envoyés, brouillons, archivés, et les
+conversations, où un message et ses réponses se lisent à la suite. Elle relie **un élève et le
+prof, et rien d'autre** : deux élèves ne s'écrivent que par le chat. L'admin peut écrire à tout le
+monde. Le prof peut écrire à un élève, à plusieurs, ou à **toute une classe** d'un coup ; un élève
+qui reçoit un message de classe ne voit pas qui d'autre l'a reçu, seulement « et N autres
+destinataires ». Un message peut porter jusqu'à **trois pièces jointes** (photos ou PDF, 10 Mo
+chacune) : un élève envoie par exemple la photo de son cahier.
+
+<!-- capture: /messages/inbox compte=prof -->
+
+![La boîte de réception du prof : les messages des élèves, avec leur sujet et leur date](images/messagerie-boite-prof.webp)
+
+Un message envoyé **ne se modifie plus**. « Supprimer » ne le retire que de **sa propre** boîte :
+l'autre le garde.
+
+**La modération du chat.** Un élève peut **signaler** un message du chat (spam, harcèlement,
+contenu inapproprié, autre). De son côté, Chiphre **marque tout seul** les messages qui contiennent
+un mot d'une liste d'environ 125 gros mots et propos blessants (insultes, propos sexistes,
+racistes, homophobes, moqueries, menaces) ; le message part quand même, mais il porte la mention
+« Ce message a été signalé automatiquement ». Le prof retrouve tout cela dans **« Modération »,
+puis « Gestion »**, en quatre onglets :
+
+- **Signalements** (une pastille rouge compte ceux qui attendent) : le prof ouvre un signalement
+  et voit le message **tel que l'élève l'a lu** (formules et images comprises), les messages qui le
+  précèdent, et ses pièces jointes. Il le classe (vu, sans suite, ou action prise), peut
+  **supprimer** le message et **restreindre** son auteur ;
+- **Messages marqués** : les 100 derniers messages marqués automatiquement, à lire seulement ;
+- **Restrictions actives** : les élèves que le prof empêche d'écrire dans le chat, avec le bouton
+  pour lever la restriction ;
+- **Historique** : ce que la modération a fait (restrictions, suppressions).
+
+<!-- capture: /dashboard/teacher/moderation/gestion compte=prof -->
+
+![La page « Gestion » de la modération : les quatre onglets et la liste des signalements](images/messagerie-moderation-gestion.webp)
+
+Une **restriction** se choisit parmi « Muet », « Temporaire » (jusqu'à une date) et « Ban », pour une
+conversation ou pour toutes : dans les trois cas, l'élève ne peut plus écrire dans le chat, et un
+bandeau le lui dit.
+
+**Les avertissements** (« Modération », puis « Avertissements ») : une note de conduite, classe par
+classe, pour la période en cours (trimestre ou semestre). Quatre sortes : **C** comportement,
+**M** matériel, **R** retard, **T** travail. Chaque élève part de **20/20** et perd un point par
+avertissement ; le prof en ajoute ou en retire, et « Historique » montre les périodes
+passées. L'élève voit sa note dans son tableau de bord. Une **carte VIP** peut effacer des
+avertissements (de 1 à 5), et une semaine sans avertissement rapporte une gidouille.
+
+**Les notifications** (la cloche, et la page « Notifications ») : de courts messages, du prof ou de
+l'admin vers les élèves, ou écrits par Chiphre. Chiphre en écrit tout seul quand le prof donne une
+évaluation, quand il accepte ou refuse le signalement d'erreur d'un élève sur une fiche (avec le
+lien vers l'exercice), et pour le marché. Le prof peut en écrire à ses classes ou à certains
+élèves, hors-classe compris, depuis sa page « Mes notifications » ; l'admin, à tout le monde.
+
+**Les amitiés** (« Conjurés » dans le menu de l'élève) : un élève demande un autre élève **de son
+école** en ami ; une fois la demande acceptée, chacun voit le profil de l'autre et ils peuvent se
+parler à deux dans le chat. Le prof et l'admin voient toutes les amitiés et peuvent en supprimer
+une.
+
+### Comment s'en servir
+
+**Le prof** :
+
+1. **Répondre à un élève** : « Messages », ouvrir le message, « Répondre ». « Nouveau message »
+   pour écrire à un élève ou à une classe.
+2. **Surveiller le chat** : « Modération », puis « Gestion ». Ouvrir chaque signalement de l'onglet
+   « Signalements », le classer, et si besoin supprimer le message ou restreindre l'élève. Jeter un
+   œil à « Messages marqués ».
+3. **Noter la conduite** : « Modération », puis « Avertissements », choisir la sorte d'avertissement
+   dans la ligne de l'élève ; cliquer sur une lettre pour en retirer un.
+4. **Envoyer une notification** : page « Mes notifications » (type, priorité, titre, message,
+   destinataires). Aucun lien n'y mène : il faut taper son adresse (voir plus bas).
+5. **Défaire une amitié** : la page des amitiés de l'espace admin, ouverte au prof, elle aussi sans
+   lien.
+
+**L'élève** :
+
+- « Messages » pour écrire au prof, joindre une photo de son cahier, lire les réponses ;
+- dans le chat, « Signaler » sur un message qui le gêne ;
+- sa note de conduite dans la tuile des récompenses de son tableau de bord ;
+- « Conjurés » pour demander un ami, accepter ou refuser une demande.
+
+**L'admin** : écrire à n'importe qui ; envoyer une notification à tous ou à un rôle (sa page des
+notifications, sans lien elle aussi). Les pages « Modération » sont **au prof seul** : l'admin
+n'y entre pas, même si le site le laisserait supprimer n'importe quel message du chat.
+
+### Les décisions et pourquoi
+
+- **Un élève n'écrit qu'au prof** : entre élèves, seul le chat, où la modération s'exerce. Les
+  amitiés et tout lien entre élèves restent dans **leur école**, frontière fixée pour protéger
+  des mineurs (ADR 0002).
+- **Les pièces jointes** (2026-10-13) : pour qu'un élève envoie son cahier. Elles ne sont jamais
+  publiques : chaque ouverture vérifie le droit de lire et passe par un lien valable une heure.
+- **Un message envoyé ne se réécrit pas** (messagerie le 2026-10-13, chat le 2026-11-25) : sinon un
+  élève remplaçait son insulte par un texte propre avant que le prof la lise, ou antidatait son
+  message pour le faire sortir de la liste.
+- **Supprimer ne retire que chez soi** (2026-12-04) : comme dans une vraie boîte aux lettres ; avant,
+  le message disparaissait aussi chez l'autre.
+- **Un élève ne voit pas les autres destinataires** d'un message de classe (2026-11-26) : ce serait
+  la liste des élèves, donnée qui ne le regarde pas.
+- **Le filtre marque, il ne bloque pas** (liste relue par David le 2026-11-25) : un mot interdit
+  n'empêche pas d'envoyer, il alerte le prof. Le mot est cherché en entier, majuscules et accents
+  ignorés : « con » marque « t'es trop CON », pas « content ».
+- **Le signalement montre le message tel qu'il a été lu** (2026-11-28) et ses pièces jointes, mais
+  pas celles des messages voisins (2026-12-05) : juger sur ce qu'a vu l'élève, sans en ouvrir plus.
+- **Les messages marqués sont pour le prof seul** (2026-11-25) et ne mènent pas à la conversation
+  entière : seul un **signalement** d'élève ouvre les messages qui l'entourent (2026-12-13). Une
+  conversation à deux entre élèves reste privée tant que personne ne se plaint.
+- **Les modèles de messages ont été retirés** (2026-11-25 et 26) : aucun envoi ne s'en servait.
+- **Un élève en lecture seule** (consentement parental pas encore donné) ne peut ni écrire au prof
+  ni écrire dans le chat.
+
+### Ce qu'on pourrait améliorer
+
+- **Trois pages sans lien** : « Mes notifications » du prof, celle de l'admin, et la page des
+  amitiés ne s'ouvrent qu'en tapant leur adresse.
+- **L'en-tête de la page « Modération »** est sans accents (« Moderation », « Gerez les
+  avertissements eleves… »), répète le titre plus bas, et la liste des signalements a une colonne
+  « Status » en anglais (V304).
+- **L'admin n'a aucune page de modération** : il ne voit ni les signalements ni les restrictions.
+- **Le bouton « Supprimer » du chat** s'affiche pour le prof sur tous les messages, même ceux de
+  l'admin, que le site refuse ensuite de supprimer (V283).
+- **Une question à trancher** : un message marqué automatiquement dans une conversation à deux
+  entre élèves vaut-il un signalement ? Aujourd'hui le prof en lit le texte et le nom de l'auteur
+  sans qu'aucun élève ne se soit plaint (T43).
+- **L'export des données d'un élève** oublie ses messages de chat d'une conversation qu'il a
+  quittée (T44).
+- **« Muet », « Temporaire » et « Ban » ont le même effet** : seule la date de fin les distingue.
+- **« Messages marqués »** n'a ni lien vers la conversation ni état « traité » : le prof ne sait pas
+  lesquels il a déjà regardés.
+- **Le filtre de mots** laisse passer une faute voulue (« c0nnard ») ; les messages privés et les
+  notifications n'ont aucun filtre.
+- **Notifications** : deux corrections attendent la mise en prod, le compteur des non lues qui
+  retombait à 0 et l'arrivée en direct des notifications (E104, L187).
+
 ## À quoi ça sert
 
 Les élèves sont **mineurs** (RGPD). Le modèle est mono-professeur ([CONTEXT.md](../../CONTEXT.md),

@@ -6,6 +6,8 @@
 	  tort, bonne réponse oubliée, bonne réponse), indicateur ○ / ● ou ☐ / ☑ comme à
 	  la saisie, statut en toutes lettres (jamais la couleur seule). Rendu repris de
 	  `SimpleCorrectionView` (QCM), partagé avec la case choix corrigée à sa place.
+	- `onlyCorrect` : résultat attendu (R4, 3b) — les bons choix seuls, chacun avec
+	  la lettre de sa position affichée (« B. 12 »), encadrés comme une solution.
 	- sinon : liste A, B, C non cliquable (bloc ```choix hors question : cours,
 	  aperçu).
 
@@ -30,17 +32,30 @@
 		/** Corrigé seulement */
 		status?: ExpectedStatus;
 		checked?: boolean;
+		/** Bon choix (résultat attendu) */
+		isCorrect?: boolean;
+		/** Lettre affichée, si la liste n'a pas toutes ses positions (bons choix seuls) */
+		letter?: string;
 	}
 
 	interface Props {
 		items: readonly Item[];
 		/** Plusieurs réponses : cases ☐ / ☑ ; sinon ronds ○ / ● */
 		multiple?: boolean;
-		/** Résultat attendu (statuts) ; sinon liste non cliquable */
+		/** Correction (statuts) ; sinon liste non cliquable */
 		corrected?: boolean;
+		/** Résultat attendu : les bons choix seuls, lettre de leur position affichée */
+		onlyCorrect?: boolean;
 	}
 
-	let { items, multiple = false, corrected = false }: Props = $props();
+	let { items, multiple = false, corrected = false, onlyCorrect = false }: Props = $props();
+
+	/** Bons choix et leur lettre : celle donnée, sinon celle de leur position dans `items` */
+	const correctItems = $derived(
+		items.flatMap((item, position) =>
+			item.isCorrect === false ? [] : [{ item, letter: item.letter ?? choiceLetter(position) }]
+		)
+	);
 
 	// Une figure dans un choix n'y pose pas de bouton à elle (« Agrandir » du bloc solide)
 	provideFigureInChoice();
@@ -87,7 +102,16 @@
 	{/if}
 {/snippet}
 
-{#if corrected}
+{#if onlyCorrect}
+	<ul class="choice-list space-y-2" data-kind="correct-choices">
+		{#each correctItems as { item, letter } (letter)}
+			<li class="choice tone-solution" class:choice-bloc={isBlockChoice(item.content)}>
+				<span class="font-semibold" data-letter>{letter}</span>
+				{@render content(item)}
+			</li>
+		{/each}
+	</ul>
+{:else if corrected}
 	<ul class="choice-list space-y-2" data-kind="choices">
 		{#each items as item, position (position)}
 			{@const tone = `tone-${item.status ?? 'neutral'}`}
