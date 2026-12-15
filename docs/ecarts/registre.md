@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V309 · L205 · M80 · C69 · D54 · T45 · E111
+Derniers numéros : V309 · L205 · M80 · C69 · D55 · T45 · E111
 
 ## Écarts
 
@@ -680,3 +680,4 @@ Derniers numéros : V309 · L205 · M80 · C69 · D54 · T45 · E111
 - V309 · bug visible · grand-prix · Attente du départ côté élève (src/routes/(protected)/grand-prix/[id]/+page.svelte l. 305 et 308) : teamLabel.toLowerCase() met tout en minuscules, « Tu cours pour l'écurie a, sandomir » (point médian omis ici) au lieu de « l'écurie A, Sandomir » ; en individuelle, le nom de course du couloir passe aussi en minuscules. Vu à la capture du lot grand-prix de doc-en-clair, 2026-12-15 (eleve01, iPhone) · preuve : à la main · à faire
 - L204 · bug latent · base de données · school_holidays : anon et authenticated ont SELECT, INSERT, UPDATE, DELETE en prod (has_table_privilege), la RLS est la seule barrière ; policies admin en {public} (vu par security-auditor, chantier aujourd-hui, 2026-12-15) · preuve : à la main · à faire
 - L205 · bug latent · RLS · question_template_points : la policy question_template_points_read_authenticated (select, using true) laisse tout compte connecté, élèves compris, lire les couples (modèle, point) des brouillons ; à borner aux modèles publiés pour les élèves, comme la policy anon (relevé par security-auditor, chantier series-3e-racine-carree) · preuve : à la main · à faire
+- D55 · décision produit · modèles · 3806ee3d « Résoudre x² = a » (3e, publié) répond S = {…} (forme du lycée) au lieu de la case x = ? du collège (enonces-redaction.md) ; gardé tel quel dans les séries de 3e (David, 2026-12-15) ; à reprendre par le lot de reprise des énoncés (corrections-modeles, R8 étape 6), avec ses erreurs prévues et ses specs · preuve : à la main · à faire
