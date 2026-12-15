@@ -8,8 +8,8 @@ _Mis à jour le 2026-12-15._
   écrite (`20261215043623_…_rangement_tags.sql`), test rouge sans elle (5 échecs), vert avec.
 - **Prochaine action** : `security-auditor`, PR du rangement, `check:migrations --pr`, merge, `migration list
 --linked`, puis `db:migrate` par David ; relecture des brouillons (`/dev/modeles?noeud=2&statut=draft`).
-- **En attente de David** : `update-published-questions --lot series-2de-statistiques --publier` (depuis le dépôt
-  principal : le lot est sur `main`) ; aucun des 14 publiés n'avait changé à 2026-12-15.
+- **En attente de David** : `db:migrate` après le merge du rangement. Les 14 publiés ont leurs erreurs prévues
+  (`update-published-questions --publier` lancé par David, relu en prod : 14 modifiés, toujours publiés).
 - **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune classe ; quatre modèles de séries en classes
   n'ont qu'une variation (`quantity` 1 au plus).
 - **Worktree / branche** : `../ubumaths-wt-series-seconde-statistiques-rangement`,
@@ -170,3 +170,5 @@ rangement de la PR du lot range les 17 neufs (question d'accès : aucune, seul l
 - 2026-12-15 : #4106 mergée. Worktree de rangement ; simulations rejouées (17 à créer, 14 cibles). David crée les 17
   brouillons en prod (relu en prod : `draft`, niveau `2`, sans nœud). Migration de rangement fabriquée par
   `migration-rangement.ts` (17 rangés, aucun refus) ; test rouge sans elle (5 échecs), vert avec (728).
+- 2026-12-15 : David lance `update-published-questions --lot series-2de-statistiques --publier` : 14 modifiés, relus
+  conformes ; en prod, les 14 restent publiés et portent des `expectedErrors`.
