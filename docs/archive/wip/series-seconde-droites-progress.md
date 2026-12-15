@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, séries écrites en prod par David, PR du fichier ouverte._
+_Mis à jour le 2026-12-15, chantier clos et archivé._
 
-- **État** : 22 séries en prod (124 q.), rattachées au modèle de chapitre, Préparation dans sa section, aucune
-  publication (aucun chapitre lié) ; ids commités dans `scripts/series/chapitres/2-droites.json` · **Prochaine
-  action** : merger la PR du fichier, puis finir (§ 6 du skill `series-chapitre` : journal d'année, versement,
-  archivage) · **En attente de David** : rien · **Pièges en cours** : modèle de chapitre en `draft`, lié à aucune
-  classe · **Worktree / branche** : `../ubumaths-wt-series-seconde-droites-fichier`, `feat/series-seconde-droites-fichier`.
+- **État** : clos. 22 séries en prod (124 q.), rattachées au modèle de chapitre, `scripts/series/chapitres/2-droites.json`,
+  #4154 ; 14 modèles neufs publiés, 13 publiés complétés · **Suite** : ch. 12 (`/series-chapitre 2`) · **Worktree /
+  branche** : aucun.
 
 ---
 
@@ -51,7 +49,7 @@ dans l'aperçu.
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-15)
 
-Données : [`questions/series-seconde-droites-composition.py`](questions/series-seconde-droites-composition.py)
+Données : [`questions/series-seconde-droites-composition.py`](../../wip/questions/series-seconde-droites-composition.py)
 (21 séries + 1 de Préparation, 118 + 6 questions comptées par script). Page à cocher, une fiche par série :
 https://claude.ai/artifact/W7TaQa2pMA4ZZjrLYwnswE
 
@@ -84,7 +82,7 @@ situation), P2 (intersection en contexte). Pas de Cours de points alignés : le 
 
 Tous `grades: ['2']`, un point chacun, **sur le nœud du modèle** (`node_id` des points lu en prod). Titres vérifiés
 absents de la prod le 2026-12-15 (voisins : « Cours : vecteur normal ou vecteur directeur ? » de 1re spé, Cours de
-fonctions affines de 3e). Consignes et énoncés selon [enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à
+fonctions affines de 3e). Consignes et énoncés selon [enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à
 trou plutôt que question, consigne courte de la liste fermée en `exerciseInstruction`. Cartes, vrai/faux, choix simples
 et étapes à ranger : pas d'erreur prévue (cases écrites par l'auteur, outil n° 124), le piège de chaque option dans la
 correction. P1 et P2 : trois erreurs prévues par case d'écriture, parcourues sur les tirages. Contenu : celui de la
@@ -175,3 +173,5 @@ series-2de-droites --publier` (13/13 modifiés, relus conformes). Migration
 - 2026-12-15 : David lance `creer-series-chapitre --publier` : 22 séries enregistrées, 22 rattachées, 0 publication.
   Relu en prod : 22 séries, 22 rattachements au modèle, Préparation en section (seule sans notion ni partie, voulu),
   0 publication.
+- 2026-12-15 : #4154 mergée. Journal d'année coché (ch. 11), ligne « Préparations à revoir » écrite ; ligne de 1re spé
+  (ch. 8, Géométrie repérée) signalée à David. Journal archivé.

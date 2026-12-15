@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, rangement appliqué en prod._
+_Mis à jour le 2026-12-15, fichier des séries prêt._
 
-- **État** : 21 brouillons en prod, rangés (`db:migrate` par David ; vérifié : 13 sous « calcul de durées », 8 sous
-  « conversions », un point chacun) ; erreurs prévues des 22 publiés écrites · **Prochaine action** : à la réponse de
-  la relecture, corriger si besoin, puis publication (David) et fichier des séries (worktree
-  `series-6e-durees-fichier`) · **En attente de David** : relecture des 21 brouillons,
-  `/dev/modeles?noeud=6&statut=draft` (le 22e brouillon, « Trouver la largeur d'un rectangle. » du 2026-09-27,
-  n'est pas de ce chantier) · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : relecture validée par David ; fichier des séries écrit (17 séries, 105 items = 101 questions + 4 cartes),
+  simulé contre la prod (seuls refus : les 21 neufs encore en brouillon) et essayé en local (17 enregistrées,
+  rattachées, publiées ; relance : rien ; page prof vue, 0 erreur) · **Prochaine action** : après les deux commandes
+  de David, vérifier en prod, commiter le fichier avec ses ids, PR, merge, clôture · **En attente de David** :
+  (1) `publier-lot --publier`, (2) `creer-series-chapitre --publier` (commandes au § « Fichier des séries ») ·
+  **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-6e-durees-fichier`,
+  `feat/series-6e-durees-fichier` (1 commit, pas poussé).
 
 ---
 
@@ -274,3 +275,24 @@ cd /Users/david/Coding/js/ubumaths-wt-series-6e-durees && pnpm tsx scripts/updat
   « conversions », 13 sous « calcul de durées »), test d'intégration vert ; erreurs prévues écrites en prod par David
   (22 modifiés) ; PR #4151 mergée ; `db:migrate` à lancer par David.
 - 2026-12-15 : `db:migrate` (David) : rangement vérifié en prod ; relecture des 21 brouillons demandée.
+- 2026-12-15 : relecture validée (David) ; fichier des séries écrit, simulé, essayé en local.
+
+## Fichier des séries (2026-12-15)
+
+- Générateur `questions/series-6e-durees-fichier.py` → `scripts/series/chapitres/6-horaires-et-durees.json` : 16
+  séries typées + 1 Préparation, 105 items (101 questions de la composition + 4 cartes) ; aucun titre pris dans les
+  fichiers de 6e ; modèles existants tous publiés, de 6e (Préparation : CM1, CM2).
+- Simulation contre la prod : 38 refus, tous « pas publié (draft) » des 21 neufs (attendu avant la publication).
+- Essai local (vrai modèle de chapitre en local ; chapitre d'essai dans « 6A West Bay », lien, `source_id` de sa
+  Préparation ; 21 neufs publiés en local) : 17 enregistrées, rattachées, publiées ; relance : rien d'écrit. Page du
+  chapitre côté prof (`--ordi`) : Préparation, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
+
+Commandes de David, dans l'ordre (taper `!` à la main, puis coller) :
+
+```
+cd /Users/david/Coding/js/ubumaths && pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/6e-series-durees --publier
+```
+
+```
+pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-6e-durees-fichier/scripts/series/creer-series-chapitre.ts --fichier /Users/david/Coding/js/ubumaths-wt-series-6e-durees-fichier/scripts/series/chapitres/6-horaires-et-durees.json --publier
+```
