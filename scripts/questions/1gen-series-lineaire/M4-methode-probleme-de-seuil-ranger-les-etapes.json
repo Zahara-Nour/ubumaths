@@ -1,0 +1,100 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-021"
+	},
+	"title": "Méthode : problème de seuil d'une croissance linéaire",
+	"description": "Ranger les étapes : modèle u(n) = u(0) + nr, inéquation, résolution, plus petit entier (discret) ; modèle f(t) = mt + p, inéquation, résolution, conclusion (continu)",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un livret contient $500~\\unit{€}$ et reçoit $40~\\unit{€}$ chaque mois. On cherche au bout de combien de mois il dépassera $1\\,000~\\unit{€}$.\n\nRange les étapes de la résolution dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire $u(n)=500+40n$.\n- Poser l'inéquation $500+40n>1\\,000$.\n- Résoudre : $n>12{,}5$.\n- Prendre le plus petit entier qui convient : $13$ mois.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On modélise : $u(n)=500+40n$ (en euros, au bout de $n$ mois).",
+					"On traduit « dépasser » : $500+40n>1\\,000$, soit $40n>500$, donc $n>12{,}5$.",
+					"$n$ est un nombre de mois entier : le plus petit qui convient est $\\textcolor{{{color:primary.0}}}{13}$."
+				]
+			},
+			"hint": "Commence par écrire le modèle, termine par la réponse au problème."
+		},
+		{
+			"statement": "Un réservoir contient $800$ L et en perd $25$ L par heure, à vitesse constante. On cherche à partir de quel instant il contiendra au plus $300$ L.\n\nRange les étapes de la résolution dans l'ordre.\n\n```ranger\nsigne: aucun\n- Écrire $f(t)=800-25t$.\n- Poser l'inéquation $800-25t\\leqslant 300$.\n- Résoudre : $t\\geqslant 20$.\n- Conclure : à partir de $20$ heures.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le volume varie en continu : $f(t)=800-25t$ (en litres, au bout de $t$ heures).",
+					"$800-25t\\leqslant 300$ donne $-25t\\leqslant -500$, donc $t\\geqslant 20$ (on divise par un nombre négatif : le sens change).",
+					"On conclut dans le contexte : $\\textcolor{{{color:primary.0}}}{\\text{à partir de } 20 \\text{ heures}}$."
+				]
+			},
+			"hint": "Commence par écrire le modèle, termine par la réponse au problème."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

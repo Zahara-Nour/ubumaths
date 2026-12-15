@@ -1,0 +1,275 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1GEN-048"
+	},
+	"title": "Problème : offre et demande",
+	"description": "Offre et demande affines : prix d'équilibre par O(p) = D(p), puis quantité échangée ; pièges : différence des coefficients, b mal passé, signe, prix pris pour la quantité",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur un marché, pour un prix de $p$ euros le kilo, les producteurs proposent $O(p)={{a}}p+{{b}}$ tonnes de fraises (l'offre) et les clients en demandent $D(p)={{d}}-{{c}}p$ tonnes (la demande).\n\nComplète : le prix d'équilibre, pour lequel l'offre égale la demande, est $?$ € ; il s'échange alors $?$ tonnes.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..20"
+				},
+				{
+					"name": "q",
+					"expression": "2..12"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b+(a+c)*q"
+				}
+			],
+			"conditions": ["a != c", "(d-b)*(a+c) != (d+b)*(a-c)", "q != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(d-b)/(a-c)}}",
+							"message": "Dans $O(p)=D(p)$, les termes en $p$ passent du même côté : $({{a}}+{{c}})p$.",
+							"label": "Différence des coefficients"
+						},
+						{
+							"answer": "{{eval:(d+b)/(a+c)}}",
+							"message": "En passant ${{b}}$ de l'autre côté, on le soustrait.",
+							"label": "b ajouté"
+						},
+						{
+							"answer": "{{eval:-q}}",
+							"message": "Vérifie le signe : un prix est positif.",
+							"label": "Signe"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*q+b}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"message": "C'est le prix d'équilibre ; la quantité échangée est $O(p)$ (ou $D(p)$) à ce prix.",
+							"label": "Prix"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "C'est la demande pour un prix nul : calcule $D(p)$ au prix d'équilibre.",
+							"label": "d"
+						},
+						{
+							"answer": "{{b}}",
+							"message": "C'est l'offre pour un prix nul : calcule $O(p)$ au prix d'équilibre.",
+							"label": "b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Équilibre : ${{a}}p+{{b}}={{d}}-{{c}}p$, soit ${{eval:a+c}}p={{eval:d-b}}$, donc $\\textcolor{{{color:primary.0}}}{p={{q}}}$ €.",
+					"Quantité : $O({{q}})={{a}}\\times {{q}}+{{b}}=\\textcolor{{{color:primary.0}}}{{{eval:a*q+b}}}$ tonnes (et $D({{q}})$ donne la même chose)."
+				]
+			},
+			"hint": "Résous O(p) = D(p), puis calcule l'offre à ce prix."
+		},
+		{
+			"statement": "Pour un prix de $p$ dizaines d'euros, les fabricants proposent $O(p)={{a}}p-{{b}}$ milliers de trottinettes (l'offre) et les clients en demandent $D(p)={{d}}-{{c}}p$ milliers (la demande).\n\nComplète : le prix d'équilibre, pour lequel l'offre égale la demande, est $p=?$ ; il s'échange alors $?$ milliers de trottinettes.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..20"
+				},
+				{
+					"name": "q",
+					"expression": "4..15"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(a+c)*q-b"
+				}
+			],
+			"conditions": [
+				"a != c",
+				"a*q-b > 0",
+				"d > 0",
+				"(d-b)*(a-c) != (d+b)*(a+c)",
+				"a*q-b != q",
+				"a*q != 2*b",
+				"q != b",
+				"d != b",
+				"d != q"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(d-b)/(a+c)}}",
+							"message": "En passant $-{{b}}$ de l'autre côté, on l'ajoute.",
+							"label": "−b retranché"
+						},
+						{
+							"answer": "{{eval:(d+b)/(a-c)}}",
+							"message": "Dans $O(p)=D(p)$, les termes en $p$ passent du même côté : $({{a}}+{{c}})p$.",
+							"label": "Différence des coefficients"
+						},
+						{
+							"answer": "{{eval:-q}}",
+							"message": "Vérifie le signe : un prix est positif.",
+							"label": "Signe"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*q-b}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"message": "C'est le prix d'équilibre ; la quantité échangée est $O(p)$ (ou $D(p)$) à ce prix.",
+							"label": "Prix"
+						},
+						{
+							"answer": "{{d}}",
+							"message": "C'est la demande pour un prix nul : calcule $D(p)$ au prix d'équilibre.",
+							"label": "d"
+						},
+						{
+							"answer": "{{b}}",
+							"message": "C'est l'offre pour un prix nul : calcule $O(p)$ au prix d'équilibre.",
+							"label": "b"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Équilibre : ${{a}}p-{{b}}={{d}}-{{c}}p$, soit ${{eval:a+c}}p={{eval:d+b}}$, donc $\\textcolor{{{color:primary.0}}}{p={{q}}}$.",
+					"Quantité : $O({{q}})={{a}}\\times {{q}}-{{b}}=\\textcolor{{{color:primary.0}}}{{{eval:a*q-b}}}$ milliers."
+				]
+			},
+			"hint": "Résous O(p) = D(p), puis calcule l'offre à ce prix."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"b": "4",
+				"q": "6",
+				"d": "34"
+			},
+			"answers": ["6", "22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : différence des coefficients",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"b": "4",
+				"q": "6",
+				"d": "34"
+			},
+			"answers": ["30", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $O \\left( p \\right) = D \\left( p \\right)$, les termes en $p$ passent du même côté : $\\left( 3 + 2 \\right) p$."
+			}
+		},
+		{
+			"description": "Erreur : prix pour la quantité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"b": "4",
+				"q": "6",
+				"d": "34"
+			},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix d'équilibre ; la quantité échangée est $O \\left( p \\right)$ (ou $D \\left( p \\right)$) à ce prix."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"b": "6",
+				"q": "8",
+				"d": "58"
+			},
+			"answers": ["8", "34"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : −b retranché",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"b": "6",
+				"q": "8",
+				"d": "58"
+			},
+			"answers": ["6.5", "34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $-6$ de l'autre côté, on l'ajoute."
+			}
+		},
+		{
+			"description": "Erreur : d",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"b": "6",
+				"q": "8",
+				"d": "58"
+			},
+			"answers": ["8", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la demande pour un prix nul : calcule $D \\left( p \\right)$ au prix d'équilibre."
+			}
+		}
+	]
+}

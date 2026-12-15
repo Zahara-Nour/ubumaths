@@ -1,0 +1,110 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1GEN-017"
+	},
+	"title": "Cours : phénomène discret ou continu ?",
+	"description": "Associer quatre situations à « suite arithmétique (discret) » ou « fonction affine (continu) » : versement mensuel, taxi au kilomètre, rangs d'un théâtre, °C → °F ; relevé annuel des océans, bougie, motif d'allumettes, masse d'un récipient",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Associe chaque situation au modèle qui convient : une suite, quand la grandeur change étape par étape, ou une fonction affine, quand elle varie en continu.\n\n```associer\ngeste: étiquettes\n- Chaque mois, Hugo verse ${{m}}~\\unit{€}$ sur son livret. -> suite arithmétique (discret)\n- Le prix d'une course en taxi : ${{k}}~\\unit{€}$ par kilomètre parcouru, plus une prise en charge. -> fonction affine (continu)\n- Dans un théâtre, chaque rang compte ${{d}}$ sièges de plus que le précédent. -> suite arithmétique (discret)\n- La température en degrés Fahrenheit en fonction de la température en degrés Celsius. -> fonction affine (continu)\n- -> ni l'une ni l'autre\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "20..60"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le livret change une fois par mois, le nombre de sièges d'un rang au suivant : ce sont des $\\textcolor{{{color:primary.0}}}{\\text{suites arithmétiques}}$ (raisons ${{m}}$ et ${{d}}$).",
+					"La distance parcourue et la température en degrés Celsius peuvent prendre toutes les valeurs : le prix et la température en degrés Fahrenheit sont des $\\textcolor{{{color:primary.0}}}{\\text{fonctions affines}}$ de ces grandeurs."
+				]
+			},
+			"hint": "La grandeur change-t-elle par sauts (chaque mois, chaque rang…) ou à tout instant ?"
+		},
+		{
+			"statement": "Associe chaque situation au modèle qui convient : une suite, quand la grandeur change étape par étape, ou une fonction affine, quand elle varie en continu.\n\n```associer\ngeste: étiquettes\n- Le niveau moyen des océans relevé le 1er janvier de chaque année. -> suite arithmétique (discret)\n- La hauteur d'une bougie qui se consume régulièrement, en fonction du temps écoulé. -> fonction affine (continu)\n- Le nombre d'allumettes d'un motif qui gagne ${{d}}$ allumettes à chaque étape. -> suite arithmétique (discret)\n- La masse d'un récipient en fonction du volume d'eau qu'on y verse. -> fonction affine (continu)\n- -> ni l'une ni l'autre\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Un relevé une fois par an, un motif étape par étape : la grandeur change par sauts, c'est une $\\textcolor{{{color:primary.0}}}{\\text{suite arithmétique}}$.",
+					"Le temps écoulé et le volume versé varient en continu : hauteur et masse sont des $\\textcolor{{{color:primary.0}}}{\\text{fonctions affines}}$ de ces grandeurs."
+				]
+			},
+			"hint": "La grandeur change-t-elle par sauts (chaque mois, chaque rang…) ou à tout instant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Situations bien reliées",
+			"variationIndex": 0,
+			"variables": {
+				"m": "30",
+				"k": "2",
+				"d": "3"
+			},
+			"answers": ["2", "0", "2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : discret et continu échangés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "30",
+				"k": "2",
+				"d": "3"
+			},
+			"answers": ["0", "2", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Situations bien reliées",
+			"variationIndex": 1,
+			"variables": {
+				"d": "4"
+			},
+			"answers": ["2", "0", "2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : discret et continu échangés",
+			"variationIndex": 1,
+			"variables": {
+				"d": "4"
+			},
+			"answers": ["0", "2", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

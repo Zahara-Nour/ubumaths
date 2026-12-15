@@ -1,0 +1,180 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques > terme général",
+		"point": "1GEN-049"
+	},
+	"title": "Méthode : quel calcul pour un terme de rang donné ?",
+	"description": "Choisir le calcul, sans le faire : u(0) + 50r, u(1) + 49r, d'abord r = (u(7) − u(3))/4 (pièges : un pas de trop ou de moins, départ oublié, écart non divisé)",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$u$ est une suite arithmétique : on connaît $u(0)$ et sa raison $r$. Pour obtenir $u(50)$, on calcule :\n\n```choix\n- $u(0)+50r$\n- $u(0)+49r$\n- $50r$\n- seulement les termes un par un, de $u(1)$ à $u(50)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $u(0)$ à $u(50)$, il y a $50$ pas de $r$ : $\\textcolor{{{color:primary.0}}}{u(50)=u(0)+50r}$.",
+					"$50r$ oublie le point de départ $u(0)$ ; calculer les termes un par un marche, mais la formule donne le résultat directement."
+				]
+			},
+			"hint": "Compte le nombre de pas entre le terme connu et le terme cherché."
+		},
+		{
+			"statement": "$u$ est une suite arithmétique : on connaît $u(1)$ et sa raison $r$. Pour obtenir $u(50)$, on calcule :\n\n```choix\n- $u(1)+49r$\n- $u(1)+50r$\n- $49r$\n- $u(1)\\times 50$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $u(1)$ à $u(50)$, il y a $50-1=49$ pas de $r$ : $\\textcolor{{{color:primary.0}}}{u(50)=u(1)+49r}$.",
+					"$u(1)+50r$ donne $u(51)$ ; $u(1)\\times 50$ multiplie au lieu d'ajouter."
+				]
+			},
+			"hint": "Compte le nombre de pas entre le terme connu et le terme cherché."
+		},
+		{
+			"statement": "$u$ est une suite arithmétique : on connaît seulement $u(3)$ et $u(7)$. Pour obtenir $u(50)$, on calcule :\n\n```choix\n- d'abord $r=\\dfrac{u(7)-u(3)}{4}$, puis $u(50)=u(7)+43r$\n- d'abord $r=u(7)-u(3)$, puis $u(50)=u(7)+43r$\n- d'abord $r=\\dfrac{u(7)-u(3)}{4}$, puis $u(50)=u(7)+50r$\n- $u(50)=u(3)+u(7)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $u(3)$ à $u(7)$, il y a $4$ pas : $\\textcolor{{{color:primary.0}}}{r=\\dfrac{u(7)-u(3)}{4}}$.",
+					"Puis de $u(7)$ à $u(50)$, il y a $43$ pas : $u(50)=u(7)+43r$.",
+					"$u(7)-u(3)$ est l'écart sur quatre pas, pas la raison."
+				]
+			},
+			"hint": "Compte le nombre de pas entre le terme connu et le terme cherché."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "u(0) + 50r",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u(0) + 49r",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 50r",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : un par un",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u(1) + 49r",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u(1) + 50r",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 49r",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "raison puis 43 pas",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : écart non divisé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 50 pas depuis u(7)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
