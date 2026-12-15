@@ -1,0 +1,115 @@
+{
+	"migration": "supabase/migrations/20261215151616_questions_1gen_series_lineaire_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "c7708047-e8d9-4662-8e36-1ac1a14aad2b",
+			"title": "Seuil d'une fonction affine",
+			"fichier": "A1-seuil-d-une-fonction-affine.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1GEN-021"]
+		},
+		{
+			"id": "51606f52-719f-4804-a7da-aafe812ad029",
+			"title": "Cours : sens de variation d'une fonction affine",
+			"fichier": "C1-cours-sens-de-variation-fonction-affine.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["1GEN-051"]
+		},
+		{
+			"id": "73f42371-98a1-4f20-82a3-a814d9c1260f",
+			"title": "Cours : phénomène discret ou continu ?",
+			"fichier": "C2-cours-phenomene-discret-ou-continu.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-017"]
+		},
+		{
+			"id": "ea0131d3-c782-4bba-87d4-1b063de2149b",
+			"title": "Cours : croissance linéaire, vrai ou faux",
+			"fichier": "C3-cours-croissance-lineaire-vrai-ou-faux.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-017"]
+		},
+		{
+			"id": "c494b6f9-fb6c-4397-a20e-1d769cd70af3",
+			"title": "Méthode : quel calcul pour un terme de rang donné ?",
+			"fichier": "M1-methode-calcul-terme-de-rang-donne.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "terme général",
+			"points": ["1GEN-049"]
+		},
+		{
+			"id": "7e52c74a-34ab-4df4-a814-ff1ea4fecc3e",
+			"title": "Méthode : suite arithmétique ou fonction affine ?",
+			"fichier": "M2-methode-suite-arithmetique-ou-fonction-affine.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-048"]
+		},
+		{
+			"id": "f328edd9-5857-43fe-8ab2-8f8fddb4ad22",
+			"title": "Méthode : un relevé est-il linéaire ?",
+			"fichier": "M3-methode-un-releve-est-il-lineaire.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-017"]
+		},
+		{
+			"id": "b81374bd-40c5-47c9-873b-b84a114170e7",
+			"title": "Méthode : problème de seuil d'une croissance linéaire",
+			"fichier": "M4-methode-probleme-de-seuil-ranger-les-etapes.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1GEN-021"]
+		},
+		{
+			"id": "0a331b42-afbc-4137-862b-b5eb58364e50",
+			"title": "Problème : degrés Celsius et Fahrenheit",
+			"fichier": "P1-probleme-degres-celsius-et-fahrenheit.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-048"]
+		},
+		{
+			"id": "fe19c664-a344-408b-80e2-19ff23129f3f",
+			"title": "Problème : niveau moyen des océans",
+			"fichier": "P2-probleme-niveau-moyen-des-oceans.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-048"]
+		},
+		{
+			"id": "c741448b-8201-48ba-b0a1-19f6453d6304",
+			"title": "Problème : offre et demande",
+			"fichier": "P3-probleme-offre-et-demande.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-048"]
+		},
+		{
+			"id": "f745bb2a-f43b-4c6e-8a61-9097cede4600",
+			"title": "Problème : seuil d'une croissance linéaire",
+			"fichier": "P4-probleme-seuil-croissance-lineaire.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1GEN-021"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
