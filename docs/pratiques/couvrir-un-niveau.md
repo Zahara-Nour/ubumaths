@@ -280,7 +280,10 @@ Dans un worktree (`git worktree add -b feat/questions-<lot> ../ubumaths-wt-quest
    **Énoncés** : règles de [enonces-redaction.md](enonces-redaction.md) (2026-12-15) — la phrase à
    trou remplace la question ; consigne courte à l'impératif avec un point, prise dans la liste fermée des
    consignes communes et mise en `exerciseInstruction` (l'énoncé ne garde que la formule) ; équations :
-   `Résous.` (ℝ implicite), case `x = ?` au collège, `S = ?` dès la Seconde.
+   `Résous.` (ℝ implicite), case `x = ?` au collège, `S = ?` dès la Seconde. `create-questions`
+   **refuse** un modèle neuf qui ne les suit pas (une ligne par écart) et avertit pour un modèle déjà en
+   base (`statementStyleIssues`, depuis le 2026-12-15) ; consigne d'exercice : `modele(…, instruction='Calcule.')`
+   du gabarit `lot-c.py`.
 2. Chaque modèle a des `testSpecs` : un juste par variation, et les **erreurs typiques** de
    l'élève en `incorrect`.
    **Erreurs prévues** (chantier `idees-format`, idée 3 ; décision de David du 2026-11-21) : le

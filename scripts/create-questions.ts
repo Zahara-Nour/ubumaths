@@ -9,7 +9,9 @@
  *
  * Chaque fichier `*.json` du dossier est un modèle brut (camelCase), avec ses `testSpecs`.
  * `checkTemplate` doit passer sur tous (structure, TOUTES les specs vertes, tirages sans
- * échec) avant la moindre écriture.
+ * échec) avant la moindre écriture. Rédaction des énoncés (`statementStyleIssues`,
+ * docs/pratiques/enonces-redaction.md) : un écart REFUSE un modèle neuf, il n'est qu'un
+ * avertissement pour un modèle déjà en base.
  *  - Fichier SANS `id` : modèle à créer. Après la création, son `id` est écrit en tête du
  *    fichier (le reste du texte intact) : relancer ne crée pas de doublon. Un modèle de même
  *    titre et même niveau déjà en base BLOQUE tout le lot, avant la moindre écriture : c'est le
@@ -38,6 +40,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { QuestionTemplate } from '#lib/questions/types.ts';
 import { checkTemplate } from '#lib/questions/review/check-template.ts';
+import { statementStyleIssues } from '#lib/questions/review/statement-style.ts';
 import { toTemplateInsertRow } from '#lib/questions/review/template-insert-row.ts';
 import { argValue, createScriptClient, findReviewerId, hasFlag } from './relecture/common';
 import {
@@ -107,6 +110,15 @@ async function main(): Promise<number> {
 			return 1;
 		}
 		const id = typeof brut === 'string' && brut.length > 0 ? brut : null;
+		// Rédaction des énoncés (enonces-redaction.md) : refus pour un modèle neuf, avertissement
+		// pour un modèle déjà en base (repris par le lot de reprise, pas à chaque retouche)
+		const ecarts = statementStyleIssues(modele);
+		if (ecarts.length > 0 && id === null) {
+			console.error(`⛔ ${fichier} refusé (rédaction, docs/pratiques/enonces-redaction.md) :`);
+			for (const ecart of ecarts) console.error(`   - ${ecart}`);
+			return 1;
+		}
+		for (const ecart of ecarts) console.warn(`⚠️ ${fichier} (déjà en base) : ${ecart}`);
 		// L'id d'un modèle créé doit pouvoir s'écrire dans son fichier : vérifié AVANT l'insert
 		if (id === null) {
 			try {
