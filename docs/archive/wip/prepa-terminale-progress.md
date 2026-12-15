@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, écrit en prod et relu ; PR #4117 en cours de merge._
+_Mis à jour le 2026-12-15, chantier clos (#4117 mergée)._
 
-- **État** : 15 Préparations complétées en prod par David (`--publier`, 10 fichiers, 15 « complétée ») ; relu en
-  prod : composition de chaque série identique au fichier, ordre compris ; journaux d'année à jour · **Prochaine
-  action** : après le merge de #4117, archiver ce journal (`docs/archive/wip/`) · **En attente de David** : rien ·
-  **Pièges** : Ajustement (Tle comp.) dans la PR #4114 ; quantités copiées des séries de 1re spé (2 ou 3 pour
-  quelques méthodes) · **Worktree** : `../ubumaths-wt-prepa-terminale` (retiré par `pr:merger`).
+- **État** : clos. 15 Préparations complétées en prod (12 Tle spé, 3 Tle comp.), relues ; journaux d'année à jour ;
+  aucun modèle neuf · **Prochaine action** : aucune · **En attente de David** : rien · **Worktree** : retiré.
 
 ---
 
@@ -76,3 +73,4 @@ clos par un renvoi à ce journal.
 - 2026-12-15 : phase 0 validée par David (« je valide ») ; ajouts écrits par script, simulation : 15 séries « à
   compléter », 0 refus.
 - 2026-12-15 : `--publier` lancé par David, 15 séries complétées ; relecture en prod : 15 compositions conformes.
+- 2026-12-15 : #4117 mergée (conflit avec #4114 dans le journal de Tle comp. résolu), journal archivé.
