@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR de rangement #4109 mergée._
+_Mis à jour le 2026-12-15, rangement appliqué en prod._
 
 - **État** : 30 brouillons créés en prod ; erreurs prévues des 11 publiés en prod (vérifié) ; migration de
   rangement `20261215045012_questions_6e_perimetres_aires_rangement_tags.sql` (security-auditor : rien de bloquant,
-  T45 déjà au registre), PR #4109 mergée, seule migration en attente en prod · **Prochaine action** : `db:migrate` (David),
-  vérifier le rangement en prod ; relecture des brouillons dans `/dev/modeles?noeud=6&statut=draft` · **En attente de David** :
-  question d'accès de la migration (aucun accès nouveau : brouillons) · **Pièges en cours** : P1–P4 rangés sous
+  T45 déjà au registre), PR #4109 mergée et appliquée en prod (30 nœuds, 30 tags vérifiés) · **Prochaine action** : relecture de David ; relecture des brouillons dans `/dev/modeles?noeud=6&statut=draft` · **En attente de David** :
+  relecture des 30 brouillons dans `/dev/modeles?noeud=6&statut=draft` (3a7a5711 est d'un autre chantier), puis
+  `publier-lot --publier` · **Pièges en cours** : P1–P4 rangés sous
   « Longueurs » (nœud du point 6-149), pas sous « Périmètres » : notion de la série « Problèmes de longueurs » à
   trancher au fichier des séries ; 0 chapitre de classe lié · **Worktree / branche** :
   `../ubumaths-wt-series-6e-perimetres-aires-rangement`, `feat/series-6e-perimetres-aires-rangement`.
@@ -275,3 +275,5 @@ Trois agents en parallèle : générateurs `questions/series-6e-perimetres-aires
   Chaque brouillon est rangé sous le nœud de son point. Les générateurs de `docs/wip/questions/` gardent l'ancien nœud
   (sans effet : les fichiers du dossier font foi).
 - PR #4109 : ids + migration ; test `migrations-rangement-tags` vert ; security-auditor sans finding bloquant.
+- Question d'accès : David d'accord (aucun accès nouveau). Migration appliquée en prod ; 30 brouillons rangés sur le
+  nœud de leur point, 30 tags (vérifié en lecture).
