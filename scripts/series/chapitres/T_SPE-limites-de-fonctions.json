@@ -690,6 +690,18 @@
 					"templateId": "4014a007-61cf-41a4-aa5d-963ebf8636c8",
 					"quantity": 1,
 					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une équation x³ = k",
+					"templateId": "98892db9-7034-4883-89a5-1e64c8b1fc9a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre graphiquement une inéquation x³ < k",
+					"templateId": "52e58bd6-9482-4501-84a1-19e6a710c5db",
+					"quantity": 1,
+					"delay": 0
 				}
 			]
 		},

@@ -1134,6 +1134,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : valeurs possibles d'une variable aléatoire",
+					"templateId": "e7ee2fb2-01b4-4cdf-ad31-7eb9c079627c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Cours : qu'est-ce qu'une variable aléatoire ?",
 					"templateId": "76c4ffa9-ccf4-4fde-b695-90be73babce9",
 					"quantity": 1,

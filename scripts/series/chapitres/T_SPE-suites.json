@@ -921,6 +921,12 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : deux façons de définir une suite",
+					"templateId": "57129cb5-7c81-4e2c-b3a5-d55a12ea8b34",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Cours : notations uₙ₊₁, uₙ + 1, (uₙ)",
 					"templateId": "a6932b68-3701-49e3-8e92-838051e48110",
 					"quantity": 1,
@@ -1000,6 +1006,12 @@
 			"title": "Term Spé · Préparation · Suites géométriques",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Cours : démontrer qu'une suite est géométrique (étapes)",
+					"templateId": "6586e882-13d0-45f2-b445-a2fb20a5b701",
+					"quantity": 2,
+					"delay": 0
+				},
 				{
 					"modele": "Cours : définition d'une suite géométrique",
 					"templateId": "20ecab00-054c-4b8a-a68e-55755edafc03",
@@ -1086,6 +1098,12 @@
 			"title": "Term Spé · Préparation · Seuil",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Méthode : trouver un seuil, par le calcul ou par un algorithme ?",
+					"templateId": "8222c89c-aadc-44d4-8d61-3cb179e45638",
+					"quantity": 3,
+					"delay": 0
+				},
 				{
 					"modele": "Seuil d'une suite géométrique avec un tableau de valeurs",
 					"templateId": "0b686e01-725c-448d-9e10-b295cf9b4128",

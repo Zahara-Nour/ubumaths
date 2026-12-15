@@ -1412,6 +1412,30 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : tableau des dérivées usuelles",
+					"templateId": "f22234af-f725-4eb7-82c3-4566c09c40f8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : dérivée d'un produit",
+					"templateId": "821df556-58d5-4fa1-99a0-40d44158188c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe de f′ et sens de variation de f",
+					"templateId": "8556b0dd-d977-46f3-9ca3-69db15b43c46",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes de l'étude des variations",
+					"templateId": "d9b413d1-3bef-466a-9a7c-0d134cc1911a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Calculer une dérivée",
 					"templateId": "74d77343-34b9-4259-94c2-c9e2c473b052",
 					"quantity": 3,

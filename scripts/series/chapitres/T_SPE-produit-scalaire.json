@@ -781,6 +781,30 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Carte : produit scalaire par la projection et par le cosinus",
+					"templateId": "0ebecd18-cb12-4c00-a855-7f834fc1a254",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : produit scalaire en base orthonormée",
+					"templateId": "22a2d052-2950-476b-ae12-eebc4a742170",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : symétrie et bilinéarité du produit scalaire",
+					"templateId": "697cb2b9-7a3a-4497-a47b-1cb5952f414f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : carré d'une somme de vecteurs, produit scalaire et normes",
+					"templateId": "11218e79-7d10-45c9-b2bc-cf75f02791f2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Produit scalaire et projection orthogonale",
 					"templateId": "7bf472bc-fcc9-436c-bc49-931990208941",
 					"quantity": 1,
@@ -817,6 +841,18 @@
 			"title": "Term Spé · Préparation · Orthogonalité et projeté dans le plan",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Carte : orthogonalité et produit scalaire",
+					"templateId": "5e286aae-842c-4922-91e9-d3955eb656fc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : formule d'Al-Kashi et angle de deux vecteurs",
+					"templateId": "008c9e6d-67c0-4188-8d77-c07dd4a484f4",
+					"quantity": 1,
+					"delay": 0
+				},
 				{
 					"modele": "Caractérisation de l'orthogonalité",
 					"templateId": "52a3ad9b-a6af-4e19-a4fe-dcb4806df355",
