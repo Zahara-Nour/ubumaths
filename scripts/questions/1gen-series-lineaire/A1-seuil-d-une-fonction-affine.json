@@ -1,0 +1,222 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-021"
+	},
+	"title": "Seuil d'une fonction affine",
+	"description": "f(x) = mx + p : f(x) ⩾ S si et seulement si x ⩾ ? (m > 0), f(x) ⩽ S si et seulement si x ⩾ ? (m < 0) ; pièges : p ajouté, S seul divisé, multiplié par m, signe",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est la fonction définie sur $\\mathbb{R}$ par $f(x)={{m}}x{{p;+}}$.\n\n$f(x)\\geqslant {{S}}$ si et seulement si $x\\geqslant ?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "-20..20!0"
+				},
+				{
+					"name": "x0",
+					"expression": "-10..10!0"
+				},
+				{
+					"name": "S",
+					"expression": "eval:m*x0+p"
+				}
+			],
+			"conditions": ["2*p != m*(m*m-1)*x0", "p != -m*(m+1)*x0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(S+p)/m}}",
+							"message": "Tu as ajouté ${{eval:abs(p)}}$ au lieu de l'enlever : on isole $mx$ en retranchant $p$.",
+							"label": "p ajouté"
+						},
+						{
+							"answer": "{{eval:S/m-p}}",
+							"message": "Tu as divisé seulement ${{S}}$ par ${{m}}$ : c'est toute la différence qu'on divise.",
+							"label": "S seul divisé"
+						},
+						{
+							"answer": "{{eval:(S-p)*m}}",
+							"message": "Pour isoler $x$, on divise par ${{m}}$, on ne multiplie pas.",
+							"label": "Multiplié par m"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}x{{p;+}}\\geqslant {{S}}$ donne ${{m}}x\\geqslant {{eval:S-p}}$.",
+					"${{m}}$ est positif : on divise sans changer le sens, $\\textcolor{{{color:primary.0}}}{x\\geqslant {{x0}}}$."
+				]
+			},
+			"hint": "Isole $mx$, puis divise par $m$ en regardant son signe."
+		},
+		{
+			"statement": "$f$ est la fonction définie sur $\\mathbb{R}$ par $f(x)={{m}}x{{p;+}}$.\n\n$f(x)\\leqslant {{S}}$ si et seulement si $x\\geqslant ?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "-9..-2"
+				},
+				{
+					"name": "p",
+					"expression": "-20..20!0"
+				},
+				{
+					"name": "x0",
+					"expression": "-10..10!0"
+				},
+				{
+					"name": "S",
+					"expression": "eval:m*x0+p"
+				}
+			],
+			"conditions": ["p != -m*x0", "p*(1-m) != -2*m*x0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{x0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(S+p)/m}}",
+							"message": "Tu as ajouté ${{eval:abs(p)}}$ au lieu de l'enlever : on isole $mx$ en retranchant $p$.",
+							"label": "p ajouté"
+						},
+						{
+							"answer": "{{eval:S/m-p}}",
+							"message": "Tu as divisé seulement ${{S}}$ par ${{m}}$ : c'est toute la différence qu'on divise.",
+							"label": "S seul divisé"
+						},
+						{
+							"answer": "{{eval:-x0}}",
+							"message": "Vérifie le signe : en divisant par ${{m}}$, négatif, le sens de l'inégalité change, pas le signe du résultat.",
+							"label": "Signe"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}x{{p;+}}\\leqslant {{S}}$ donne ${{m}}x\\leqslant {{eval:S-p}}$.",
+					"${{m}}$ est négatif : on divise en changeant le sens, $\\textcolor{{{color:primary.0}}}{x\\geqslant {{x0}}}$."
+				]
+			},
+			"hint": "Isole $mx$, puis divise par $m$ en regardant son signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "-6",
+				"x0": "3",
+				"S": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : p ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "-6",
+				"x0": "3",
+				"S": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $6$ au lieu de l'enlever : on isole $m x$ en retranchant $p$."
+			}
+		},
+		{
+			"description": "Erreur : S seul divisé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "-6",
+				"x0": "3",
+				"S": "6"
+			},
+			"answers": ["15/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé seulement $6$ par $4$ : c'est toute la différence qu'on divise."
+			}
+		},
+		{
+			"description": "Erreur : multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "-6",
+				"x0": "3",
+				"S": "6"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour isoler $x$, on divise par $4$, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"p": "5",
+				"x0": "4",
+				"S": "-3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"p": "5",
+				"x0": "4",
+				"S": "-3"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : en divisant par $-2$, négatif, le sens de l'inégalité change, pas le signe du résultat."
+			}
+		},
+		{
+			"description": "Erreur : p ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"p": "5",
+				"x0": "4",
+				"S": "-3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $5$ au lieu de l'enlever : on isole $m x$ en retranchant $p$."
+			}
+		}
+	]
+}

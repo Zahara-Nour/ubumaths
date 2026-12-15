@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1GEN-017"
+	},
+	"title": "Méthode : un relevé est-il linéaire ?",
+	"description": "Choisir comment reconnaître une croissance linéaire : écarts égaux à pas constant, taux Δy/Δx à pas irrégulier, points alignés (pièges : quotients, premier et dernier relevé, droite par l'origine)",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a relevé une grandeur en $2020$, $2021$, $2022$ et $2023$. Pour savoir si elle suit une croissance linéaire, on :\n\n```choix\n- calcule les écarts entre deux relevés successifs et vérifie qu'ils sont égaux\n- calcule les quotients de deux relevés successifs et vérifie qu'ils sont égaux\n- compare seulement le premier et le dernier relevé\n- vérifie seulement que les relevés augmentent\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le pas est constant (un an) : la croissance est linéaire si les $\\textcolor{{{color:primary.0}}}{\\text{écarts}}$ successifs sont égaux.",
+					"Des quotients égaux disent qu'on multiplie par le même nombre : ce n'est pas linéaire. Une grandeur qui augmente n'augmente pas forcément de la même quantité."
+				]
+			},
+			"hint": "Une croissance linéaire ajoute la même quantité pour un même pas."
+		},
+		{
+			"statement": "On a relevé une grandeur en $2010$, $2013$, $2018$ et $2020$. Pour savoir si elle suit une croissance linéaire, on :\n\n```choix\n- compare les taux $\\dfrac{\\Delta y}{\\Delta x}$ entre deux relevés successifs\n- compare les écarts entre deux relevés successifs\n- compare les quotients de deux relevés successifs\n- compare seulement le premier et le dernier relevé\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les années ne sont pas régulièrement espacées : on divise chaque écart par le nombre d'années, $\\textcolor{{{color:primary.0}}}{\\dfrac{\\Delta y}{\\Delta x}}$, et on vérifie que ces taux sont égaux.",
+					"Comparer les écarts seuls ne tient pas compte des pas différents ($3$ ans, $5$ ans, $2$ ans)."
+				]
+			},
+			"hint": "Une croissance linéaire ajoute la même quantité pour un même pas."
+		},
+		{
+			"statement": "On a placé les points d'un relevé dans un repère. La croissance est linéaire si les points :\n\n```choix\n- sont alignés\n- montent de gauche à droite\n- sont sur une droite qui passe par l'origine\n- ont le premier et le dernier à la même hauteur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Même quantité ajoutée pour un même pas : les points sont $\\textcolor{{{color:primary.0}}}{\\text{alignés}}$.",
+					"Monter ne suffit pas (la montée peut s'accélérer) ; la droite n'a pas à passer par l'origine : la valeur de départ peut ne pas être nulle."
+				]
+			},
+			"hint": "Une croissance linéaire ajoute la même quantité pour un même pas."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "écarts égaux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quotients",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier et dernier",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : augmente",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "taux égaux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : écarts",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotients",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier et dernier",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "alignés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : montent",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : origine",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même hauteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

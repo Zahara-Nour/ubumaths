@@ -44,7 +44,8 @@
  *          vecteurs-erreurs-3, perimetres-aires-erreurs-6, series-2de-statistiques,
  *          densite-erreurs-tcomp, integrales-erreurs-tspe, series-2de-reference,
  *          fonctions-affines-erreurs-3, algebre-erreurs-6, grands-nombres-erreurs-tspe,
- *          series-2de-droites, triangles-erreurs-6, trigonometrie-erreurs-3
+ *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
+ *          trigonometrie-erreurs-3
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1098,6 +1099,31 @@ const TRIANGLES_ERREURS_6: readonly string[] = [
 	'ec11ca90-97a1-43b3-b36f-65a0e2f17fc8' // 6 « Le cercle circonscrit à un triangle »
 ];
 
+/** Chantier `series-1gen-lineaire` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Ajouter la même quantité : la variation linéaire » (1re générale) ; rien d'autre ne change */
+const SERIES_1GEN_LINEAIRE: readonly string[] = [
+	'7703e625-8a3e-48bd-b4d3-245201766457', // 1_SPE « Calculer un terme »
+	'7247dbb0-eeb4-49f0-9c54-4b6ce26f2db8', // 1_SPE « Calculer un terme d'une suite arithmétique »
+	'337d31c3-5d6b-4bd0-b9da-f025ddb26145', // 1_SPE « Calculer un terme d'une suite arithmétique »
+	'8ed02829-51de-40e2-af77-8fa47d01ea98', // 1_SPE « Calculer un terme d'une suite arithmétique »
+	'a8b51d16-261f-4acd-a2c2-933d3ea9bab5', // 1_SPE « Calculer un terme d'une suite arithmétique »
+	'74333045-1969-4a61-85d2-6627e2956f3b', // 1_SPE « Cours : formule du terme général d'une suite arithmétique »
+	'45da9678-f16d-4168-9e19-aefcd4197edb', // 1_SPE « De l'énoncé à l'expression de la suite »
+	'c23840b6-f01c-4d33-ac40-4c5f9c2b6eab', // 1_SPE « Déterminer la raison d'une suite arithmétique »
+	'1315d326-1a4b-4abc-af93-f8ab9aeecc66', // 1_SPE « Déterminer la raison d'une suite arithmétique »
+	'0af4bf32-b97e-493d-bea4-917b6bbdf6f2', // 1_SPE « Deviner le terme général à partir d'une liste des premiers termes »
+	'98c3f740-1fae-440f-a5d1-142a85029a36', // 1_SPE « Évolution à accroissement constant »
+	'8d4e5302-a133-441d-a618-69abb9cb4b63', // 1_SPE « Lire le premier terme et la raison sur un graphique »
+	'e17ce5be-7beb-4773-b267-7910d6c8a86b', // 1_GEN « Lire sur la représentation graphique d'une fonction affine »
+	'89594aa7-17b2-45cb-9991-0483d311796f', // 1_SPE « Motif : nombre d'éléments à une étape »
+	'05edc72b-5253-454c-91d6-b001fa50e12c', // 1_SPE « Motif : relation explicite »
+	'eb9517ed-85ed-4702-b8d0-e155f5a5d474', // 1_SPE « Seuil d'une suite arithmétique par le calcul »
+	'bd27e002-ca19-444e-948b-f8ed4fc8bbb5', // 1_SPE « Suite arithmétique et fonction affine »
+	'65e96f31-31fe-4c2b-b894-e689b998b849', // 1_SPE « Terme général d'une suite arithmétique »
+	'373fc5b4-63af-409d-a1b9-1320ae9b3b75', // 1_SPE « Terme général d'une suite arithmétique »
+	'103cf8d9-a014-44d0-a4a0-08d94749a60e' // 1_SPE « Valeur d'un placement à intérêts simples »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1328,6 +1354,10 @@ const LOTS: Record<string, Lot> = {
 	'triangles-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-triangles-erreurs',
 		cibles: TRIANGLES_ERREURS_6
+	},
+	'series-1gen-lineaire': {
+		dossier: 'scripts/questions/1gen-series-lineaire-publies',
+		cibles: SERIES_1GEN_LINEAIRE
 	},
 	'trigonometrie-erreurs-3': {
 		dossier: 'scripts/questions/3-series-trigonometrie-publies',
