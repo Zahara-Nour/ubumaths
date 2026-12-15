@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-15, après #4111 (séries des lois à densité) : l'année est complète._
 
 - **État** : chapitres 1 à 10 faits (10 : Lois à densité, 20 séries, `T_COMP-densite.json`, 13 modèles neufs) ·
-  **Prochaine action** : aucune ; la session « Préparations de Terminale » attend l'outil n° 123 (ci-dessous) · **En
+  **Prochaine action** : session « Préparations de Terminale » (Tle spé et Tle comp., ci-dessous ; outil n° 123 livré) · **En
   attente de David** : rien · **Pièges en cours** : modèles en `draft`, sans chapitre de classe lié : les séries
   rattachées ne seront publiées nulle part tant qu'une classe n'est pas liée · **Worktree / branche** : aucun
   (journal sur `main`).
@@ -156,7 +156,7 @@ d'après la nouvelle étape de `/series-chapitre` § 6 :
 - Manque toujours là (recherche par titre en prod, aucun modèle publié de 1re spé) : ch. 1, suites
   arithmético-géométriques et uₙ₊₁ = f(uₙ).
 - Gain possible sur toutes les Préparations faites avant : y mettre en tête les Cours et Méthodes de 1re spé écrits
-  depuis (outil n° 123, `completer-serie`, pas encore livré ; jamais à la main dans l'appli).
+  depuis (outil n° 123, `completer-serie`, livré par #4003 le 2026-12-13 ; jamais à la main dans l'appli).
 - Prévu (recommandation validée par David le 2026-12-13) : rien tout de suite ; les chapitres restants puisent dans
   la 1re spé complète ; après l'outil n° 123, une session courte « Préparations de Terminale » (Tle spé et Tle comp.
   ensemble) : Cours de 1re spé en tête des Préparations faites, et petit lot de modèles de 1re spé proposé pour les
