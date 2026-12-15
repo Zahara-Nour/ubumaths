@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, ajouts écrits et simulés, PR ouverte._
+_Mis à jour le 2026-12-15, écrit en prod et relu ; PR #4117 en cours de merge._
 
-- **État** : phase 0 validée par David ; 15 Préparations complétées dans 10 fichiers `T_*.json` (ajouts seulement,
-  items copiés des fichiers de 1re spé, ids des 2 modèles de 2de lus en prod) ; simulation contre la prod : 15 « à
-  compléter », 0 refus ; journaux d'année mis à jour · **Prochaine action** : `--publier` par David sur les 10
-  fichiers, relire en prod, merger · **En attente de David** : la commande `--publier` · **Pièges** : Ajustement
-  (Tle comp.) dans la PR #4114, pas ici ; quantités copiées des séries de 1re spé (2 ou 3 pour certaines
-  méthodes) · **Worktree** : `../ubumaths-wt-prepa-terminale`, branche `feat/series-prepa-terminale`.
+- **État** : 15 Préparations complétées en prod par David (`--publier`, 10 fichiers, 15 « complétée ») ; relu en
+  prod : composition de chaque série identique au fichier, ordre compris ; journaux d'année à jour · **Prochaine
+  action** : après le merge de #4117, archiver ce journal (`docs/archive/wip/`) · **En attente de David** : rien ·
+  **Pièges** : Ajustement (Tle comp.) dans la PR #4114 ; quantités copiées des séries de 1re spé (2 ou 3 pour
+  quelques méthodes) · **Worktree** : `../ubumaths-wt-prepa-terminale` (retiré par `pr:merger`).
 
 ---
 
@@ -76,3 +75,4 @@ clos par un renvoi à ce journal.
 - 2026-12-15 : inventaire, relecture des manques en prod, phase 0 écrite.
 - 2026-12-15 : phase 0 validée par David (« je valide ») ; ajouts écrits par script, simulation : 15 séries « à
   compléter », 0 refus.
+- 2026-12-15 : `--publier` lancé par David, 15 séries complétées ; relecture en prod : 15 compositions conformes.
