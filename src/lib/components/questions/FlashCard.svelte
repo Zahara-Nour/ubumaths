@@ -645,15 +645,12 @@
 			<div class="face relative h-full">
 				<!-- Verso : aucun mot du dictionnaire (R2, chantier mots-cliquables) -->
 				<LexiconOff>
-					<!-- Verso allégé : titre vert centré ; ni badge du type, ni intitulés, ni encadrés -->
+					<!-- Verso allégé : titre centré, couleur du texte (le vert dit « juste », David 2026-12-15) ; ni badge du type, ni intitulés, ni encadrés -->
 					<Card.Root
 						class={cn('face-card h-full', height && 'scrollable', flippable && 'reserve-bouton')}
 					>
 						<Card.Content class="space-y-6">
-							<p
-								class="text-center text-lg font-semibold text-green-600 dark:text-green-500"
-								data-verso-title
-							>
+							<p class="text-center text-lg font-semibold text-foreground" data-verso-title>
 								<!-- Le titre suit la vue (Q3c-3) -->
 								{isCourseCard ? 'Verso' : showCorrection ? 'Correction' : 'Réponse'}
 							</p>
@@ -662,26 +659,6 @@
 								<!-- Carte de cours : le verso EST la correction (source unique partagée) -->
 								<CourseCardBack correction={instance.correction} {genericFunctions} />
 							{:else}
-								{#if globalVerdict}
-									<!-- Statut gardé dans les deux vues (Q3c-2) -->
-									<p class="flex justify-center">
-										<span
-											class="verdict-badge verdict-{globalVerdict.kind}"
-											data-testid="global-verdict"
-											data-kind={globalVerdict.kind}
-										>
-											{#if globalVerdict.kind === 'correct'}
-												<Check class="h-3.5 w-3.5" aria-hidden="true" />
-											{:else if globalVerdict.kind === 'half'}
-												<TriangleAlert class="h-3.5 w-3.5" aria-hidden="true" />
-											{:else}
-												<X class="h-3.5 w-3.5" aria-hidden="true" />
-											{/if}
-											{globalVerdict.label}
-										</span>
-									</p>
-								{/if}
-
 								{#if showCorrection}
 									<div class="correction-steps">
 										{#if correctionMarkdown}
@@ -695,9 +672,12 @@
 									<div class="correct-answer">
 										{#if simpleCorrection && simpleCorrection.lines.length > 0}
 											<!-- Correction simple : la réponse de l'élève face à la bonne (3a) -->
+											<!-- Statut déjà en haut de la carte : pas répété sur la ligne -->
 											<SimpleCorrectionView
 												result={simpleCorrection}
 												class={expectedSizeClasses[size]}
+												showStatus={!globalVerdict}
+												centered
 											/>
 										{:else if expectedResult && expectedResult.items.length > 0}
 											<!-- Résultat attendu : les réponses seules (3b) -->
@@ -729,6 +709,29 @@
 							{/if}
 						</Card.Content>
 					</Card.Root>
+
+					{#if globalVerdict && !isCourseCard}
+						<!-- Statut gardé dans les deux vues (Q3c-2) : pastille dans le coin, façon
+						     TinyMath (David, 2026-12-15) ; la forme de l'icône et le libellé lu
+						     disent le statut, pas la couleur seule -->
+						<span
+							class="verdict-badge verdict-{globalVerdict.kind}"
+							data-testid="global-verdict"
+							data-kind={globalVerdict.kind}
+							role="img"
+							aria-label={globalVerdict.label}
+							title={globalVerdict.label}
+						>
+							{#if globalVerdict.kind === 'correct'}
+								<Check class="h-5 w-5" strokeWidth={3} aria-hidden="true" />
+							{:else if globalVerdict.kind === 'half'}
+								<TriangleAlert class="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+							{:else}
+								<X class="h-5 w-5" strokeWidth={3} aria-hidden="true" />
+							{/if}
+							<span class="sr-only">{globalVerdict.label}</span>
+						</span>
+					{/if}
 
 					{#if flippable}
 						<button
@@ -835,29 +838,33 @@
 		overflow-x: auto;
 	}
 
-	/* Statut global (même barème et mêmes couleurs que CorrectionCard) */
+	/* Statut global : pastille ronde pleine dans le coin haut droit du verso (TinyMath) ;
+	   icône blanche sur les teintes foncées du mode clair, sombre sur celles du mode sombre */
 	.verdict-badge {
+		position: absolute;
+		top: 0.625rem;
+		right: 0.625rem;
+		z-index: 10;
 		display: inline-flex;
 		align-items: center;
-		gap: 0.25rem;
-		border: 1px solid currentColor;
+		justify-content: center;
+		width: 2.25rem;
+		height: 2.25rem;
 		border-radius: 9999px;
-		padding: 0.125rem 0.625rem;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		white-space: nowrap;
+		color: light-dark(#ffffff, #1a1a1a);
+		box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
 	}
 
 	.verdict-correct {
-		color: light-dark(var(--color-green-700, #15803d), var(--color-green-400, #4ade80));
+		background: var(--color-answer-correct);
 	}
 
 	.verdict-half {
-		color: light-dark(var(--color-amber-700, #b45309), var(--color-amber-400, #fbbf24));
+		background: var(--color-answer-unoptimal);
 	}
 
 	.verdict-incorrect {
-		color: light-dark(var(--color-red-700, #b91c1c), var(--color-red-400, #f87171));
+		background: var(--color-answer-incorrect);
 	}
 
 	.statement-section,

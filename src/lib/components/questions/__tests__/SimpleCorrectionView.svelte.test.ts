@@ -35,9 +35,9 @@ const twoBlanks = instance('$\\placeholder[0]{}+5=10$ et $2+\\placeholder[1]{}=3
 ]);
 const answer = (values: string[]) => ({ values, latex: values });
 
-async function show(result: SimpleCorrection) {
+async function show(result: SimpleCorrection, options: { showStatus?: boolean } = {}) {
 	const main = document.body.appendChild(document.createElement('main'));
-	return await render(SimpleCorrectionView, { target: main, props: { result } });
+	return await render(SimpleCorrectionView, { target: main, props: { result, ...options } });
 }
 
 const text = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
@@ -47,16 +47,23 @@ const formulas = (root: HTMLElement) =>
 
 // Tests
 describe('R1 — comparaison', () => {
-	it('juste : `3+5 = 8` encadré vert, libellé « juste »', async () => {
+	it('juste : `3+5 = 8`, seul le 8 vert et encadré, libellé « juste »', async () => {
 		const { container } = await show(buildSimpleCorrection(equals, answer(['8'])));
 		const line = container.querySelector('[data-kind="comparison"]');
 		expect(line?.getAttribute('data-status')).toBe('correct');
 		expect(text(line)).toContain('juste');
 		expect(formulas(container)).toContain(
-			'\\class{cadre-mesure}{\\hspace{6px}3+5 = 8\\hspace{6px}}'
+			'3+5 = \\textcolor{var(--expected-correct)}{\\class{cadre-mesure}{\\hspace{6px}8\\hspace{6px}}}'
 		);
-		expect(formulas(container)).toContain('var(--expected-correct)');
 		expect(container.querySelector('[data-kind="solution"]')).toBeNull();
+	});
+
+	it('statut global déjà affiché (verso de la carte) : pas de libellé sur la ligne', async () => {
+		const { container } = await show(buildSimpleCorrection(equals, answer(['9'])), {
+			showStatus: false
+		});
+		expect(container.querySelector('[data-status-label]')).toBeNull();
+		expect(text(container.querySelector('[data-kind="comparison"]'))).not.toContain('faux');
 	});
 
 	it('faux : `≠` rouge, libellé « faux », puis `= 8` encadré', async () => {

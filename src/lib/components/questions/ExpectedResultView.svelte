@@ -101,12 +101,9 @@
 </div>
 
 <style>
-	/* Couleurs des solutions, à partir des tokens (mêmes valeurs que `SimpleCorrectionView`) */
+	/* Couleurs des solutions : palette de TinyMath (`--color-answer-*`, app.css) */
 	.expected-result {
-		--expected-correct: light-dark(
-			var(--color-green-700, #15803d),
-			var(--color-green-400, #4ade80)
-		);
+		--expected-correct: var(--color-answer-correct);
 	}
 
 	/* La valeur seule, en grand (R4), au zoom de lecture du site */

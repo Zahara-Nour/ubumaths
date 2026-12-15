@@ -260,13 +260,14 @@ describe('FlashCard — verso allégé', () => {
 
 	// Ajustement du lot 3 : l'en-tête intitule le résultat attendu (« Réponse ») ;
 	// « Correction » intitule la correction, plus bas
-	it('titre « Réponse » centré, en vert', async () => {
+	it('titre « Réponse » centré, couleur du texte (jamais le vert de « juste »)', async () => {
 		const { container } = await render(FlashCard, { instance: instance() });
 		const title = back(container).querySelector<HTMLElement>('[data-verso-title]');
 
 		expect(title?.textContent?.trim()).toBe('Réponse');
 		expect(title?.className).toContain('text-center');
-		expect(title?.className).toMatch(/text-green/);
+		expect(title?.className).toContain('text-foreground');
+		expect(title?.className).not.toMatch(/text-green/);
 	});
 
 	it('ni badge du type, ni « Réponse correcte », ni « Explication »', async () => {

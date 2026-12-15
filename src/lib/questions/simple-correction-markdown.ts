@@ -137,7 +137,7 @@ export function inlineMath(latex: string): string {
 }
 
 /**
- * R1 : `lhs = réponse` (juste : encadré vert ; forme : réponse en ambre) ou
+ * R1 : `lhs = réponse` (juste : réponse verte encadrée ; forme : réponse en ambre) ou
  * `lhs ≠ réponse` (≠ et réponse en rouge).
  */
 export function comparisonMarkdown(lhs: string, relation: '=' | '≠', answer: ExpectedFill): string {
@@ -148,8 +148,8 @@ export function comparisonMarkdown(lhs: string, relation: '=' | '≠', answer: E
 		);
 	}
 	if (answer.status === 'correct') {
-		const plain = fillLatex({ ...answer, status: 'neutral' });
-		return inlineMath(colorLatex(`${left} = ${plain}`, 'correct', true));
+		// Seule la réponse est verte et encadrée, comme dans TinyMath (David, 2026-12-15)
+		return inlineMath(`${left} = ${fillLatex(answer, true)}`);
 	}
 	return inlineMath(`${left} = ${fillLatex(answer)}`);
 }

@@ -19,6 +19,8 @@
 		instance: QuestionInstance;
 		interactive?: boolean;
 		answer?: StudentAnswer;
+		/** Carte présentée côté verso (listes de résultats, 3d) ; sinon côté énoncé */
+		startFlipped?: boolean;
 	}
 
 	// Constantes
@@ -79,41 +81,59 @@
 		}
 	});
 
+	// Les cartes 3 à 8 s'ouvrent sur le verso : c'est lui qu'on juge
 	const SITUATIONS: Situation[] = [
-		{ id: 'flash-calcul', title: '1. Flash-card, calcul, sans réponse', instance: calc },
+		{
+			id: 'flash-calcul',
+			title: '1. Flash-card, calcul : retourne la carte',
+			instance: calc
+		},
 		{
 			id: 'saisie-calcul',
-			title: '2. Saisie, calcul : tape 13 puis « Valider »',
+			title: '2. Saisie, calcul : tape 13 (ou 12) puis « Valider »',
 			instance: calc,
 			interactive: true
 		},
 		{
 			id: 'enregistree-calcul',
-			title: '2 et 8. Réponse enregistrée, calcul faux (13)',
+			title: '3. Résultat d’un contrôle, calcul faux (13) — verso',
 			instance: calc,
-			answer: { values: ['13'], latex: ['13'] }
+			answer: { values: ['13'], latex: ['13'] },
+			startFlipped: true
 		},
 		{
 			id: 'enregistree-phrase',
-			title: '2 et 8. Réponse enregistrée, phrase à trou fausse',
+			title: '4. Résultat d’un contrôle, phrase à trou fausse — verso',
 			instance: sentence,
-			answer: { values: ['isocèle'] }
+			answer: { values: ['isocèle'] },
+			startFlipped: true
 		},
 		{
 			id: 'sans-correction',
-			title: '4. Sans correction écrite (deux cases)',
-			instance: { ...twoBlanks, correction: undefined }
+			title: '5. Sans correction écrite, deux cases — verso',
+			instance: { ...twoBlanks, correction: undefined },
+			startFlipped: true
 		},
-		{ id: 'generee', title: '5. Correction générée seule', instance: generated },
-		{ id: 'qcm', title: '6. QCM, sans réponse', instance: choice },
+		{
+			id: 'generee',
+			title: '6. Correction générée seule — verso',
+			instance: generated,
+			startFlipped: true
+		},
+		{ id: 'qcm', title: '7. QCM, sans réponse — verso', instance: choice, startFlipped: true },
 		{
 			id: 'qcm-enregistre',
-			title: '6. QCM, réponse enregistrée fausse',
+			title: '8. Résultat d’un contrôle, QCM faux — verso',
 			instance: choice,
 			// Indice d'ORIGINE des choix cochés : 2 = « 9 » (`choice-case.ts`)
-			answer: { values: ['2'] }
+			answer: { values: ['2'] },
+			startFlipped: true
 		}
 	];
+
+	// Variables
+	// Saisie : retournable seulement après « Valider », comme dans `TypingSeries`
+	let submitted = $state<Record<string, boolean>>({});
 </script>
 
 <section class="space-y-4" data-testid="situations-carte">
@@ -127,7 +147,9 @@
 					interactive={situation.interactive ?? false}
 					answer={situation.answer}
 					flipOnSubmit={situation.interactive ?? false}
-					startFlipped={!situation.interactive}
+					startFlipped={situation.startFlipped ?? false}
+					flippable={!situation.interactive || submitted[situation.id] === true}
+					onAnswerSubmit={() => (submitted[situation.id] = true)}
 					size="sm"
 				/>
 			</div>
