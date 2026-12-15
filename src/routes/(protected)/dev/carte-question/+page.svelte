@@ -10,6 +10,7 @@
 
 <script lang="ts">
 	import FlashCard from '#lib/components/questions/FlashCard.svelte';
+	import SituationsCarte from './SituationsCarte.svelte';
 	import type { QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts';
 	import { getQuestionType } from '#lib/questions/types.ts';
 	import type { AnswerData, QuestionStats } from '#lib/types/question-display.ts';
@@ -470,6 +471,10 @@
 			Le composant <code>FlashCard</code>, ses réglages et son état en direct.
 		</p>
 	</div>
+
+	<Separator />
+
+	<SituationsCarte />
 
 	<Separator />
 

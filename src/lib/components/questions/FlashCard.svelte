@@ -6,12 +6,19 @@
 	Uses FlipCard for the flip mechanics and height measurement.
 	Handles answer validation, statistics, and type-specific inputs.
 
-	Verso (chantier « résultat attendu », lot 3, R14 / Q91) : en haut le résultat
-	attendu (`SimpleCorrectionView`), en bas la correction concise ↔ détaillée
-	(`CorrectionView`). Sans réponse d'élève (flash-cards, révision, En classe,
-	aperçus) : R9 — énoncé rempli en vert, ou solution `3 + 5 = 8` encadrée
-	précédée de la consigne (Q104). Après « Valider » (`interactive`) : R1-R7
-	avec la réponse de l'élève, statut global du barème de l'entraînement (Q105).
+	La carte unique (chantier `corrections-modeles`, 3c) : recto = l'énoncé,
+	verso = la correction, jamais l'énoncé répété.
+	- Verso sans réponse d'élève (flash-cards, révision, En classe, aperçus) : le
+	  résultat attendu seul (`ExpectedResultView`, 3b).
+	- Verso avec réponse (après « Valider », ou `answer` déjà enregistrée) : la
+	  correction simple (`SimpleCorrectionView`, 3a) — calcul en comparaison
+	  alignée `≠` / `=` —, statut global du barème de l'entraînement (Q105).
+	- Bouton « Correction » / « Réponse » : la correction écrite (concise ↔
+	  détaillée, ADR 0017), sinon générée, REMPLACE la réponse sans retourner ;
+	  absent sans correction. Le titre suit la vue ; le statut reste en haut ; la
+	  vue est gardée en revenant du recto, une nouvelle question repart sur la réponse.
+	  Question sans case : la correction directement, sans bouton.
+	- Recto avec réponse : l'énoncé, la réponse dans ses cases, grisées et colorées.
 	Carte de cours : verso inchangé (`CourseCardBack`).
 
 	Aucune trace envoyée d'ici : la forme de série qui l'affiche s'en charge
@@ -42,12 +49,9 @@
 		type DetailedVerdict,
 		type StudentAnswer
 	} from '#lib/utils/answer-validator.ts';
-	import { buildSimpleCorrection, showsInstructionOnly } from '#lib/questions/simple-correction.ts';
-	import {
-		globalVerdictOf,
-		instructionOf,
-		trainingStatus
-	} from '#lib/questions/correction-card-verdict.ts';
+	import { buildSimpleCorrection } from '#lib/questions/simple-correction.ts';
+	import { buildExpectedResult } from '#lib/questions/expected-result.ts';
+	import { globalVerdictOf, trainingStatus } from '#lib/questions/correction-card-verdict.ts';
 	import { computeBlankColors } from './blank-verdicts';
 	import { provideAnswerPreparations } from '#lib/components/question-inputs/answer-preparations.ts';
 	import { MarkdownRenderer } from '#lib/components/markdown/index.ts';
@@ -73,6 +77,8 @@
 	import CourseCardBack from './CourseCardBack.svelte';
 	import CorrectionView from './CorrectionView.svelte';
 	import SimpleCorrectionView from './SimpleCorrectionView.svelte';
+	import ExpectedResultView from './ExpectedResultView.svelte';
+	import GeneratedStepsCorrection from './GeneratedStepsCorrection.svelte';
 	import { provideQuestionLexicon } from '#lib/components/markdown/lexicon-context.ts';
 	import LexiconToggle from './LexiconToggle.svelte';
 	import LexiconOff from '#lib/components/markdown/LexiconOff.svelte';
@@ -113,6 +119,11 @@
 		showCalculator?: boolean;
 		/** Séries : cases de réponse centrées sous l'énoncé (`FillBlanksInput`) ; défaut : non */
 		centerBlanks?: boolean;
+		/**
+		 * Réponse déjà enregistrée (résultats d'un contrôle, 3d) : recto avec la
+		 * réponse dans ses cases, verso avec la correction simple ; rien à valider
+		 */
+		answer?: StudentAnswer;
 	}
 
 	let {
@@ -134,7 +145,8 @@
 		onHintOpen,
 		compactFlip = false,
 		showCalculator = false,
-		centerBlanks = false
+		centerBlanks = false,
+		answer = undefined
 	}: Props = $props();
 
 	// Recto : la calculatrice y cherche le champ réponse (K3)
@@ -184,6 +196,9 @@
 	// Coup de pouce ouvert, rattaché à SON instance (comme `submitted`) : une autre
 	// question repart fermée
 	let hintOpenedFor = $state.raw<QuestionInstance | null>(null);
+	// Verso sur la correction (bouton « Correction »), rattaché à SON instance :
+	// gardé en revenant du recto (Q3c-1), une autre question repart sur la réponse
+	let correctionShownFor = $state.raw<QuestionInstance | null>(null);
 
 	// ============================================================================
 	// DERIVED STATE
@@ -194,6 +209,10 @@
 	const hasReachedMaxAttempts = $derived(maxAttempts > 0 && attempts >= maxAttempts);
 
 	const isInputDisabled = $derived(!interactive || isSubmitted || hasReachedMaxAttempts);
+	// Réponse enregistrée donnée par la page (pas d'interaction)
+	const recordedAnswer = $derived(interactive ? undefined : answer);
+	// Recto : cases remplies et colorées (après « Valider », ou réponse enregistrée)
+	const showsAnswer = $derived(isSubmitted || recordedAnswer !== undefined);
 
 	const statementMarkdown = $derived(instance.statement);
 	// Fonctions déclarées par le modèle (`P(x)`) : notation des formules `~…~`
@@ -219,9 +238,9 @@
 	);
 	const hintOpen = $derived(hintOpenedFor !== null && hintOpenedFor === instance);
 
-	// Résultat attendu du verso (R14) : avec la réponse validée s'il y en a une
+	// Réponse de l'élève du verso : validée ici, sinon enregistrée
 	const studentAnswer = $derived(
-		submitted && submitted.instance === instance ? submitted.answer : undefined
+		submitted && submitted.instance === instance ? submitted.answer : recordedAnswer
 	);
 	const detailedVerdict = $derived.by((): DetailedVerdict | undefined => {
 		if (!studentAnswer || isCourseCard) return undefined;
@@ -231,17 +250,16 @@
 			status: trainingStatus(instance, studentAnswer)
 		};
 	});
-	const expected = $derived(
-		isCourseCard ? null : buildSimpleCorrection(instance, studentAnswer, detailedVerdict)
+	// Avec réponse : la correction simple (3a) ; sans : le résultat attendu (3b)
+	const simpleCorrection = $derived(
+		isCourseCard || !studentAnswer
+			? null
+			: buildSimpleCorrection(instance, studentAnswer, detailedVerdict)
+	);
+	const expectedResult = $derived(
+		isCourseCard || studentAnswer ? null : buildExpectedResult(instance)
 	);
 	const globalVerdict = $derived(detailedVerdict ? globalVerdictOf(detailedVerdict.status) : null);
-	// Calcul R1 et case « figure » : la consigne seule au-dessus (Q104) — le verso
-	// se lit sans le recto (grille des corrections « En classe »)
-	const instruction = $derived(
-		expected && showsInstructionOnly(expected.lines)
-			? instructionOf(typeof instance.statement === 'string' ? instance.statement : '')
-			: ''
-	);
 
 	const correctionMarkdown = $derived.by(() => {
 		if (!instance.correction) return '';
@@ -258,6 +276,24 @@
 		return parts.join('\n\n');
 	});
 
+	// Correction générée (mode B) : seulement sans correction écrite (explicite > implicite)
+	const generatedSteps = $derived(
+		correctionMarkdown ? [] : (instance.correction?._renderedSteps ?? [])
+	);
+	const hasCorrection = $derived(
+		!isCourseCard && (correctionMarkdown !== '' || generatedSteps.length > 0)
+	);
+	// Rien à montrer côté réponse (question sans case) : le verso EST la correction
+	const hasAnswerView = $derived(
+		(simpleCorrection?.lines.length ?? 0) > 0 || (expectedResult?.items.length ?? 0) > 0
+	);
+	const showCorrection = $derived(
+		hasCorrection &&
+			(!hasAnswerView || (correctionShownFor !== null && correctionShownFor === instance))
+	);
+	// Bouton « Correction » / « Réponse » : seulement s'il y a deux vues à échanger
+	const showsToggle = $derived(hasCorrection && hasAnswerView);
+
 	// ============================================================================
 	// INITIALIZATION
 	// ============================================================================
@@ -270,6 +306,18 @@
 
 	$effect(() => {
 		if (getQuestionType(instance) === 'fill_in_blanks' && instance.blanks) {
+			// Réponse enregistrée : ses valeurs dans les cases, colorées comme après « Valider »
+			if (recordedAnswer?.values) {
+				const values = instance.blanks.map((_, i) => recordedAnswer.values?.[i] ?? '');
+				const latex = instance.blanks.map((_, i) => recordedAnswer.latex?.[i] ?? '');
+				fillBlankValues = values;
+				fillBlankValuesLatex = latex;
+				const colors = computeBlankColors(values, instance, latex);
+				blankValidationResults = colors.verdicts;
+				blankUnoptimalResults = colors.unoptimal;
+				blankFeedback = [];
+				return;
+			}
 			fillBlankValues = instance.blanks.map((b) =>
 				b.prefilled
 					? b.type === 'math'
@@ -394,6 +442,10 @@
 		onHintOpen?.();
 	}
 
+	function handleVersoToggle() {
+		correctionShownFor = showCorrection ? null : instance;
+	}
+
 	function handleFlip() {
 		isFlipped = !isFlipped;
 		onFlip?.(isFlipped);
@@ -463,10 +515,10 @@
 										bind:values={fillBlankValues}
 										bind:valuesLatex={fillBlankValuesLatex}
 										disabled={!interactive || isInputDisabled}
-										flashMode={!interactive}
+										flashMode={!interactive && !recordedAnswer}
 										{centerBlanks}
-										validationResults={isSubmitted ? blankValidationResults : []}
-										unoptimalResults={isSubmitted ? blankUnoptimalResults : []}
+										validationResults={showsAnswer ? blankValidationResults : []}
+										unoptimalResults={showsAnswer ? blankUnoptimalResults : []}
 										blankFeedback={isSubmitted && showValidationFeedback ? blankFeedback : []}
 										onSubmit={handleSubmit}
 										mathModeSpace={(instance.options?.constraints?.spaces ?? 'warn') !== 'off'
@@ -600,68 +652,76 @@
 								class="text-center text-lg font-semibold text-green-600 dark:text-green-500"
 								data-verso-title
 							>
-								<!-- En-tête du résultat attendu ; « Correction » intitule la correction plus bas -->
-								{isCourseCard ? 'Verso' : 'Réponse'}
+								<!-- Le titre suit la vue (Q3c-3) -->
+								{isCourseCard ? 'Verso' : showCorrection ? 'Correction' : 'Réponse'}
 							</p>
 
 							{#if isCourseCard}
 								<!-- Carte de cours : le verso EST la correction (source unique partagée) -->
 								<CourseCardBack correction={instance.correction} {genericFunctions} />
 							{:else}
-								<!-- Statut, consigne et résultat attendu : groupés, plus serrés que les sections -->
-								<div class="space-y-3">
-									{#if globalVerdict}
-										<p class="flex justify-center">
-											<span
-												class="verdict-badge verdict-{globalVerdict.kind}"
-												data-testid="global-verdict"
-												data-kind={globalVerdict.kind}
-											>
-												{#if globalVerdict.kind === 'correct'}
-													<Check class="h-3.5 w-3.5" aria-hidden="true" />
-												{:else if globalVerdict.kind === 'half'}
-													<TriangleAlert class="h-3.5 w-3.5" aria-hidden="true" />
-												{:else}
-													<X class="h-3.5 w-3.5" aria-hidden="true" />
-												{/if}
-												{globalVerdict.label}
-											</span>
-										</p>
-									{/if}
-									{#if instruction}
-										<!-- Consigne seule (Q104) : la formule à case est remplacée par la solution -->
-										<div class="text-muted-foreground" data-testid="instruction">
-											<MarkdownRenderer content={instruction} />
-										</div>
-									{/if}
-									<div class="correct-answer">
-										{#if expected && expected.lines.length > 0}
-											<!-- Résultat attendu (R9, ou R1-R7 après « Valider ») -->
-											<SimpleCorrectionView result={expected} class={expectedSizeClasses[size]} />
+								{#if globalVerdict}
+									<!-- Statut gardé dans les deux vues (Q3c-2) -->
+									<p class="flex justify-center">
+										<span
+											class="verdict-badge verdict-{globalVerdict.kind}"
+											data-testid="global-verdict"
+											data-kind={globalVerdict.kind}
+										>
+											{#if globalVerdict.kind === 'correct'}
+												<Check class="h-3.5 w-3.5" aria-hidden="true" />
+											{:else if globalVerdict.kind === 'half'}
+												<TriangleAlert class="h-3.5 w-3.5" aria-hidden="true" />
+											{:else}
+												<X class="h-3.5 w-3.5" aria-hidden="true" />
+											{/if}
+											{globalVerdict.label}
+										</span>
+									</p>
+								{/if}
+
+								{#if showCorrection}
+									<div class="correction-steps">
+										{#if correctionMarkdown}
+											<!-- Concise par défaut, interrupteur « Voir le détail » (ADR 0017) -->
+											<CorrectionView markdown={correctionMarkdown} {genericFunctions} />
 										{:else}
-											<!--
-											Hors carte de cours, une question est classée `fill_in_blanks`.
-											Sans `blanks`, il n'y a aucune réponse structurée à afficher — sans ce
-											repli, la zone de réponse se rendait vide et muette.
-										-->
+											<GeneratedStepsCorrection steps={generatedSteps} />
+										{/if}
+									</div>
+								{:else}
+									<div class="correct-answer">
+										{#if simpleCorrection && simpleCorrection.lines.length > 0}
+											<!-- Correction simple : la réponse de l'élève face à la bonne (3a) -->
+											<SimpleCorrectionView
+												result={simpleCorrection}
+												class={expectedSizeClasses[size]}
+											/>
+										{:else if expectedResult && expectedResult.items.length > 0}
+											<!-- Résultat attendu : les réponses seules (3b) -->
+											<ExpectedResultView
+												result={expectedResult}
+												class={expectedSizeClasses[size]}
+											/>
+										{:else}
+											<!-- Ni case ni correction : le verso ne reste pas muet -->
 											<p class="text-sm text-muted-foreground">
-												{correctionMarkdown
-													? "Cette question n'a pas de réponse structurée : voir l'explication ci-dessous."
-													: 'Aucune réponse enregistrée pour cette question.'}
+												Aucune réponse enregistrée pour cette question.
 											</p>
 										{/if}
 									</div>
-								</div>
+								{/if}
 
-								{#if correctionMarkdown}
-									<!-- Filet et intitulé : la correction ne s'enchaîne pas au résultat attendu -->
-									<div>
-										<hr class="correction-separator" data-testid="correction-separator" />
-										<p class="correction-heading" data-testid="correction-heading">Correction</p>
-										<div class="correction-steps">
-											<!-- Concise par défaut, interrupteur « Voir le détail » (ADR 0017) -->
-											<CorrectionView markdown={correctionMarkdown} {genericFunctions} />
-										</div>
+								{#if showsToggle}
+									<div class="flex justify-center">
+										<Button
+											variant="outline"
+											size="sm"
+											onclick={handleVersoToggle}
+											data-testid="verso-toggle"
+										>
+											{showCorrection ? 'Réponse' : 'Correction'}
+										</Button>
 									</div>
 								{/if}
 							{/if}
@@ -767,20 +827,6 @@
 		font-weight: 600;
 		color: var(--color-muted-foreground);
 	}
-	/* Séparation résultat attendu / correction : un filet discret, pas un encadré */
-	.correction-separator {
-		border: none;
-		border-top: 1px solid var(--color-border);
-		margin: 0 0 0.75rem;
-	}
-
-	.correction-heading {
-		margin-bottom: 0.25rem;
-		font-size: 0.875rem;
-		font-weight: 600;
-		color: var(--color-muted-foreground);
-	}
-
 	/* Une longue formule défile dans sa zone au lieu d'élargir la carte (tuiles) */
 	.correct-answer {
 		min-width: 0;

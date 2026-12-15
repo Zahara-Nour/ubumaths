@@ -358,9 +358,9 @@ describe('ClassroomSeries — fin de série', () => {
 		const corrections = container.querySelector<HTMLElement>(
 			'[data-testid="classroom-corrections-grid"]'
 		);
-		// Verso = résultat attendu (lot 3, R14)
+		// Verso = résultat attendu (carte unique, 3c)
 		const answer = corrections?.querySelector<HTMLElement>(
-			'.flip-card-back [data-testid="simple-correction"]'
+			'.flip-card-back [data-testid="expected-result"]'
 		);
 		expect(answer?.querySelector('math-span')?.textContent).toContain('160');
 		expect(corrections?.textContent).not.toContain('undefined');

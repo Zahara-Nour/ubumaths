@@ -83,6 +83,8 @@ describe('R2 : rien de souligné dans la correction', () => {
 		const front = () => container.querySelector('.flip-card-front');
 		const back = () => container.querySelector('.flip-card-back');
 		await expect.poll(() => words(front())).toEqual(['pourcentage', 'quotient']);
+		// La correction remplace la réponse au verso (3c) : bouton « Correction »
+		back()?.querySelector<HTMLButtonElement>('[data-testid="verso-toggle"]')?.click();
 		await expect.poll(() => back()?.textContent).toContain('Un pourcentage est un quotient.');
 		expect(words(back())).toEqual([]);
 	});
