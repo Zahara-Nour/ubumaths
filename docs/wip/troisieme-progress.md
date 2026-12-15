@@ -2,10 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, chapitre 10 fait._
+_Mis à jour le 2026-12-15, chapitre 11 fait._
 
-- **État** : chapitres 1 à 10 faits (séries en prod, 0 classe liée) ; chapitre 11, Trigonométrie, en cours (chantier
-  `series-3e-trigonometrie`, son journal fait foi) · **Prochaine action** : finir le chapitre 11, puis chapitre 12
+- **État** : chapitres 1 à 11 faits (séries en prod, 0 classe liée) · **Prochaine action** : chapitre 12
   (`/series-chapitre 3`, chantier `series-3e-racine-carree`) · **En attente de David** : rien ici ·
   **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
@@ -155,7 +154,7 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 | 8   | Équations et inéquations        | ✅ 18   | `series-3e-equations`           |
 | 9   | Translations et vecteurs        | ✅ 17   | `series-3e-vecteurs`            |
 | 10  | Fonctions affines               | ✅ 13   | `series-3e-fonctions-affines`   |
-| 11  | Trigonométrie                   | à faire | `series-3e-trigonometrie`       |
+| 11  | Trigonométrie                   | ✅ 13   | `series-3e-trigonometrie`       |
 | 12  | Racine carrée et fonction carré | à faire | `series-3e-racine-carree`       |
 | 13  | Probabilités                    | à faire | `series-3e-probabilites`        |
 | 14  | Sphère et sections              | à faire | `series-3e-espace`              |
@@ -172,6 +171,7 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 | 8 Équations    | « Équations du premier degré » (4e : ax + b = c, ax + b = cx + d, avec parenthèses, mettre en équation)                                                                                                                                                         | aucun Cours de 4e sur les équations : en ajouter un en tête quand il existera                                                 |
 | 9 Vecteurs     | « Parallélogramme » (5e : définition, diagonales qui se coupent en leur milieu, reconnaître aux codages, placer le 4e sommet)                                                                                                                                   | aucune carte de Cours de 5e sur le parallélogramme : en ajouter une en tête quand elle existera                               |
 | 10 Affines     | « Repère et coordonnées » (5e : lire les coordonnées d'un point, 4 q.)                                                                                                                                                                                          | aucun Cours de 5e sur le repère : en ajouter un en tête quand il existera                                                     |
+| 11 Trigo       | « Le triangle rectangle » (4e, 6e : Pythagore, longueur arrondie au dixième, somme des angles) ; « Calculer avec un quotient » (4e, 6e : quatrième proportionnelle, arrondir)                                                                                   | aucun Cours de 4e sur Pythagore : en ajouter un en tête de « Le triangle rectangle » quand il existera                        |
 
 - 2026-12-13 : chapitre 1 (fractions) fait : 14 séries (12 du bloc + 2 de Préparation), `scripts/series/chapitres/3-fractions.json`, #3930 ; journal archivé (`docs/archive/wip/series-3e-fractions-progress.md`).
 - 2026-12-13 : chapitre 2 (puissances) fait : 15 séries (13 du bloc + 2 de Préparation), 18 modèles neufs, `scripts/series/chapitres/3-puissances.json` ; journal archivé (`docs/archive/wip/series-3e-puissances-progress.md`).
@@ -184,3 +184,4 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 - 2026-12-14 : chapitre 8 (équations et inéquations) fait : 18 séries (17 du bloc + 1 de Préparation), 14 modèles neufs, 5 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-equations.json`, #4089 ; journal archivé (`docs/archive/wip/series-3e-equations-progress.md`).
 - 2026-12-15 : chapitre 10 (fonctions affines) fait : 13 séries (12 du bloc + 1 de Préparation), 11 modèles neufs, 3 publiés complétés (erreurs prévues, `b213f446` corrigé et déplacé de 3-039 à 3-044), `scripts/series/chapitres/3-fonctions-affines.json`, #4130 ; journal archivé (`docs/archive/wip/series-3e-fonctions-affines-progress.md`).
 - 2026-12-15 : chapitre 9 (translations et vecteurs) fait : 17 séries (16 du bloc + 1 de Préparation), 19 modèles neufs, 2 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-vecteurs.json`, #4116 ; Préparation de 2de « Vecteurs et translations (3e) » ouverte par 2 Cours de 3e (#4118) ; journal archivé (`docs/archive/wip/series-3e-vecteurs-progress.md`).
+- 2026-12-15 : chapitre 11 (trigonométrie) fait : 13 séries (11 du bloc + 2 de Préparation), 13 modèles neufs, 1 publié complété (erreurs prévues de `22d947f4`), `scripts/series/chapitres/3-trigonometrie.json`, #4150 ; journal archivé (`docs/archive/wip/series-3e-trigonometrie-progress.md`).

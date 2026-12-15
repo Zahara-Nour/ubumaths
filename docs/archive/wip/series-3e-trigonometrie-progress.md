@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : brouillons créés et rangés, relecture._
+_Mis à jour le 2026-12-15 : chantier clos._
 
-- **État** : 13 brouillons créés en prod par David et rangés (PR #4148, `db:migrate` fait, vérifié en prod) ·
-  **Prochaine action** : après la relecture, publication par David, puis `update-published-questions --lot
-trigonometrie-erreurs-3 --publier` (depuis le dépôt principal), puis fichier des séries (générateur dans le
-  scratchpad `trigo/series-3e-trigonometrie-fichier.py`, worktree neuf `series-3e-trigonometrie-fichier`) ·
-  **En attente de David** : relire les 13 brouillons dans `/dev/modeles?noeud=3&statut=draft` · **Pièges en cours** :
-  aucun · **Worktree / branche** : aucun (rangement mergé).
+- **État** : chantier clos : 13 séries en prod (11 du bloc + 2 de Préparation), rattachées au modèle, 0 chapitre lié ;
+  13 modèles neufs publiés, `22d947f4` complété ; `scripts/series/chapitres/3-trigonometrie.json` (#4150) ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
+  branche** : aucun.
 
 ---
 
@@ -41,7 +39,7 @@ erreur prévue, v3 et v4 retenues → à compléter), `4e98c2d6` (somme des angl
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-15)
 
-Données : [`questions/series-3e-trigonometrie-composition.py`](questions/series-3e-trigonometrie-composition.py).
+Données : [`questions/series-3e-trigonometrie-composition.py`](../../wip/questions/series-3e-trigonometrie-composition.py).
 Page unique : https://claude.ai/artifact/TgWM2UeB8tN6mWbaz5z4PK
 
 | Partie        | Groupe                     | Notion                              | Types                                       |
@@ -172,3 +170,7 @@ Bilan : C2, C3, M2, M3, P1, C5, M5, P2 (un exemplaire chacun), avec les 8 de l'e
 - 2026-12-15 : 13 brouillons créés en prod par David ; migration de rangement (PR #4148), seule en attente au
   `db push --dry-run`, appliquée par David ; vérifié en prod : 5 sous la notion (3-023 ×4, 3-061 ×1), 3 sous « calcul
   de longueurs », 5 sous « calcul d'angles » (3-061). Relecture demandée.
+- 2026-12-15 : relecture validée par David (« je valide ») ; 13 modèles publiés (`publier-lot --publier`), `22d947f4`
+  complété (`update-published-questions --lot trigonometrie-erreurs-3 --publier`), par David. Fichier des séries
+  simulé contre la prod (13 prêtes, 0 refus), écrit en prod par David : 13 enregistrées, 13 rattachées, 0 chapitre lié
+  ; vérifié en prod (11 typées avec notion et partie, 2 dans la section Préparation). #4150 mergée. Chantier clos.
