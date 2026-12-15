@@ -1,0 +1,141 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "6-187"
+	},
+	"title": "Problème : quel sac choisir ?",
+	"description": "Comparer deux sacs puis donner la meilleure probabilité (erreurs prévues : rouges sur bleues, l'autre sac, sur les deux sacs)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"reducedFractions": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le sac A contient ${{t}}$ boules, dont ${{a}}$ rouges. Le sac B contient ${{u}}$ boules, dont ${{c}}$ rouges. Toutes les boules sont pareilles au toucher. Tom gagne s'il tire une boule rouge : il choisit le sac où il a le plus de chances.\n\nQuelle est la probabilité de tirer une boule rouge dans ce sac ? $?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "4..8"
+				},
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "2..3"
+				},
+				{
+					"name": "u",
+					"expression": "eval:m*t"
+				},
+				{
+					"name": "c",
+					"expression": "3..20"
+				}
+			],
+			"conditions": ["a<t", "c>a", "c<a*m", "c<u", "2*a!=t"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{{{a}}}{{{t}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{{{a}}}{{{eval:t-a}}}",
+							"message": "Tu as divisé par le nombre de boules bleues : divise par le nombre **total** de boules.",
+							"label": "rouges sur bleues"
+						},
+						{
+							"answer": "\\dfrac{{{c}}}{{{u}}}",
+							"message": "C'est la probabilité dans l'autre sac. Il a plus de boules rouges, mais aussi bien plus de boules en tout : compare les probabilités.",
+							"label": "l'autre sac"
+						},
+						{
+							"answer": "\\dfrac{{{a}}}{{{eval:t+u}}}",
+							"message": "Ne divise que par le nombre de boules du sac choisi, pas des deux sacs réunis.",
+							"label": "sur les deux sacs"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sac A : $\\dfrac{ {{a}} }{ {{t}} }$ ; sac B : $\\dfrac{ {{c}} }{ {{u}} }$.",
+					"Même dénominateur : $\\dfrac{ {{a}} }{ {{t}} } = \\dfrac{ {{eval:a*m}} }{ {{u}} }$, et ${{eval:a*m}} > {{c}}$.",
+					"Tom choisit le sac A, qui a moins de boules rouges mais plus de chances : la probabilité est $\\textcolor{{{color:primary.0}}}{\\dfrac{{{a}}}{{{t}}}}$."
+				]
+			},
+			"hint": "Écris les deux probabilités avec le même dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : \\dfrac{3}{5}",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"a": "3",
+				"m": "2",
+				"u": "10",
+				"c": "5"
+			},
+			"answers": ["\\dfrac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as divisé par le nombre de boules bleues : divise par le nombre **total** de boules.",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"a": "3",
+				"m": "2",
+				"u": "10",
+				"c": "5"
+			},
+			"answers": ["\\dfrac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de boules bleues : divise par le nombre **total** de boules."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : C'est la probabilité dans l'autre sac. Il a plus de boules rouges, mais aussi bien plus de boules en tout : compare les probabilités.",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"a": "3",
+				"m": "2",
+				"u": "10",
+				"c": "5"
+			},
+			"answers": ["\\dfrac{5}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité dans l'autre sac. Il a plus de boules rouges, mais aussi bien plus de boules en tout : compare les probabilités."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Ne divise que par le nombre de boules du sac choisi, pas des deux sacs réunis.",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"a": "3",
+				"m": "2",
+				"u": "10",
+				"c": "5"
+			},
+			"answers": ["\\dfrac{3}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ne divise que par le nombre de boules du sac choisi, pas des deux sacs réunis."
+			}
+		}
+	]
+}

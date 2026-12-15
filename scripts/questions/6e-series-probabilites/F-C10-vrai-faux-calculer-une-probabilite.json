@@ -1,0 +1,153 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > équiprobabilité",
+		"point": "6-187"
+	},
+	"title": "Vrai ou faux : calculer une probabilité",
+	"description": "Vrai ou faux : a chances sur b, dé truqué, roue aux parts inégales, 2/5 = 40 %",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$3$ chances sur $4$, c'est une probabilité de $\\dfrac{3}{4}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}$a$ chances sur $b$ donnent la probabilité $\\dfrac{a}{b}$."]
+			},
+			"hint": "Comment s'écrit « $3$ sur $4$ » ?"
+		},
+		{
+			"statement": "Avec un dé truqué à $6$ faces, chaque face a une probabilité de $\\dfrac{1}{6}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un dé truqué favorise certaines faces : elles n'ont pas toutes autant de chances.",
+					"On ne peut pas dire $\\dfrac{1}{6}$ pour chaque face."
+				]
+			},
+			"hint": "Les faces d'un dé truqué ont-elles autant de chances ?"
+		},
+		{
+			"statement": "Sur une roue partagée en parts de tailles différentes, chaque part a autant de chances d'être montrée par la flèche.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une grande part a plus de chances qu'une petite : les issues n'ont pas autant de chances."
+				]
+			},
+			"hint": "Une grande part et une petite ont-elles la même chance ?"
+		},
+		{
+			"statement": "Une probabilité de $\\dfrac{2}{5}$ est égale à $40~\\%$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}$\\dfrac{2}{5} = \\dfrac{40}{100} = 40~\\%$."]
+			},
+			"hint": "Écris $\\dfrac{2}{5}$ avec le dénominateur $100$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

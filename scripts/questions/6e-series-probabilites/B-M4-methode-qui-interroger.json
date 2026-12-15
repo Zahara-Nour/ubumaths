@@ -1,0 +1,123 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "6-182"
+	},
+	"title": "Méthode : qui interroger dans une enquête ?",
+	"description": "Choix des personnes à interroger : toutes les classes concernées, assez nombreux (pièges : amis, adultes, une seule classe d'un autre niveau)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut connaître le plat préféré des élèves du collège, pour le menu de fête de la cantine. Qui interroger ?\n\n```choix\n- Des élèves de toutes les classes, de la 6e à la 3e, assez nombreux.\n- Ses trois meilleurs amis.\n- Les professeurs du collège.\n- Les élèves d'une seule classe de 3e.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On veut l'avis de **tous les élèves** : on interroge des élèves de toutes les classes, et assez nombreux.",
+					"Trois amis, c'est trop peu ; les professeurs ne sont pas des élèves ; une seule classe ne représente pas tout le collège."
+				]
+			},
+			"hint": "De qui veut-on connaître l'avis ?"
+		},
+		{
+			"statement": "On veut connaître le temps de trajet des élèves de 6e pour venir au collège. Qui interroger ?\n\n```choix\n- Des élèves de toutes les classes de 6e, assez nombreux.\n- Ses trois meilleurs amis.\n- Les parents qui attendent devant le collège.\n- Les élèves d'une seule classe de 4e.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On s'intéresse aux élèves de **6e** : on interroge des élèves de toutes les classes de 6e, assez nombreux.",
+					"Les élèves de 4e ne sont pas concernés ; trois amis, c'est trop peu."
+				]
+			},
+			"hint": "Quels élèves sont concernés par la question ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "toutes les classes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trois amis",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : professeurs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une classe de 3e",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "toutes les classes de 6e",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trois amis",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : parents",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une classe de 4e",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

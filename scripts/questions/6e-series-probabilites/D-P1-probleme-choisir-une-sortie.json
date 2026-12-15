@@ -1,0 +1,163 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > tableaux",
+		"point": "6-185"
+	},
+	"title": "Problème : choisir une sortie",
+	"description": "Filtrer un tableau de six activités selon trois critères (prix, âge, durée) et compter (erreurs prévues : prix seul, âge à l'envers, « au plus » strict)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une famille choisit une sortie pour le week-end. Elle veut dépenser **au plus** $15~\\unit{€}$ par personne ; le plus jeune enfant a $10$ ans ; la sortie doit durer **au plus** $2~\\unit{h}$. Le prix est donné par personne ; « Âge min. » est l'âge minimum, en années.\n\n| Activité | Prix (€) | Durée (h) | Âge min. |\n|---|---|---|---|\n| Accrobranche | $18$ | $3$ | $10$ |\n| Bowling | $9$ | $2$ | $6$ |\n| Escalade | $14$ | $2$ | $12$ |\n| Karting | $22$ | $1$ | $14$ |\n| Mini-golf | $7$ | $1$ | $5$ |\n| Laser game | $12$ | $1$ | $8$ |\n\nCombien d'activités conviennent ? $?$ activités",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"message": "Tu n'as regardé que le prix : chaque activité doit aussi respecter l'âge et la durée.",
+							"label": "prix seul"
+						},
+						{
+							"answer": "1",
+							"message": "Tu as lu l'âge minimum à l'envers : l'activité convient si le plus jeune a **au moins** l'âge minimum.",
+							"label": "âge à l'envers"
+						},
+						{
+							"answer": "2",
+							"message": "« Au plus » veut dire « inférieur ou égal » : une activité qui coûte exactement le budget, ou qui dure exactement le temps, convient.",
+							"label": "« au plus » strict"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde les activités à $15~\\unit{€}$ ou moins, de $2~\\unit{h}$ ou moins, et dont l'âge minimum est $10$ ans ou moins.",
+					"Conviennent : Bowling, Mini-golf, Laser game. Il y en a $\\textcolor{{{color:primary.0}}}{3}$."
+				]
+			},
+			"hint": "Barre une activité dès qu'un des trois critères n'est pas respecté."
+		},
+		{
+			"statement": "Une famille choisit une sortie pour le week-end. Elle veut dépenser **au plus** $20~\\unit{€}$ par personne ; le plus jeune enfant a $8$ ans ; la sortie doit durer **au plus** $3~\\unit{h}$. Le prix est donné par personne ; « Âge min. » est l'âge minimum, en années.\n\n| Activité | Prix (€) | Durée (h) | Âge min. |\n|---|---|---|---|\n| Piscine | $6$ | $2$ | $4$ |\n| Équitation | $25$ | $2$ | $7$ |\n| Paddle | $16$ | $3$ | $8$ |\n| Cinéma | $9$ | $3$ | $6$ |\n| Parc aventure | $20$ | $4$ | $7$ |\n| Escape game | $18$ | $1$ | $10$ |\n\nCombien d'activités conviennent ? $?$ activités",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"message": "Tu n'as regardé que le prix : chaque activité doit aussi respecter l'âge et la durée.",
+							"label": "prix seul"
+						},
+						{
+							"answer": "2",
+							"message": "Tu as lu l'âge minimum à l'envers : l'activité convient si le plus jeune a **au moins** l'âge minimum.",
+							"label": "âge à l'envers"
+						},
+						{
+							"answer": "1",
+							"message": "« Au plus » veut dire « inférieur ou égal » : une activité qui coûte exactement le budget, ou qui dure exactement le temps, convient.",
+							"label": "« au plus » strict"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On garde les activités à $20~\\unit{€}$ ou moins, de $3~\\unit{h}$ ou moins, et dont l'âge minimum est $8$ ans ou moins.",
+					"Conviennent : Piscine, Paddle, Cinéma. Il y en a $\\textcolor{{{color:primary.0}}}{3}$."
+				]
+			},
+			"hint": "Barre une activité dès qu'un des trois critères n'est pas respecté."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu n'as regardé que le prix : chaque activité doit aussi respecter l'âge et la durée.",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as regardé que le prix : chaque activité doit aussi respecter l'âge et la durée."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as lu l'âge minimum à l'envers : l'activité convient si le plus jeune a **au moins** l'âge minimum.",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'âge minimum à l'envers : l'activité convient si le plus jeune a **au moins** l'âge minimum."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : « Au plus » veut dire « inférieur ou égal » : une activité qui coûte exactement le budget, ou qui dure exactement le temps, convient.",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au plus » veut dire « inférieur ou égal » : une activité qui coûte exactement le budget, ou qui dure exactement le temps, convient."
+			}
+		},
+		{
+			"description": "Réponses justes : 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu n'as regardé que le prix : chaque activité doit aussi respecter l'âge et la durée.",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as regardé que le prix : chaque activité doit aussi respecter l'âge et la durée."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as lu l'âge minimum à l'envers : l'activité convient si le plus jeune a **au moins** l'âge minimum.",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'âge minimum à l'envers : l'activité convient si le plus jeune a **au moins** l'âge minimum."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : « Au plus » veut dire « inférieur ou égal » : une activité qui coûte exactement le budget, ou qui dure exactement le temps, convient.",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au plus » veut dire « inférieur ou égal » : une activité qui coûte exactement le budget, ou qui dure exactement le temps, convient."
+			}
+		}
+	]
+}

@@ -1,0 +1,74 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > tableaux",
+		"point": "6-184"
+	},
+	"title": "Méthode : ranger des réponses dans un tableau",
+	"description": "Étapes à ranger : catégories, compter en barrant, effectifs, vérifier le total",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a la liste des réponses de ${{n}}$ élèves à une enquête sur {{if:s==0|le sport préféré des élèves de 6e|{{if:s==1|le temps passé devant un écran chaque soir|le moyen de transport des élèves le matin}}}}. Range les étapes pour construire le tableau.\n\n```ranger\nsigne: aucun\n- Lister les réponses possibles : une ligne par catégorie.\n- Compter chaque catégorie en barrant les réponses comptées.\n- Écrire les effectifs dans le tableau.\n- Vérifier que le total est égal à ${{n}}$.\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "0..2"
+				},
+				{
+					"name": "n",
+					"expression": "20..30"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On prépare d'abord les **lignes** du tableau, puis on **compte** en barrant.",
+					"On écrit les **effectifs**, et on **vérifie** le total : ${{n}}$ réponses."
+				]
+			},
+			"hint": "Que faut-il préparer avant de compter ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"s": "0",
+				"n": "24"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"s": "0",
+				"n": "24"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"s": "0",
+				"n": "24"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

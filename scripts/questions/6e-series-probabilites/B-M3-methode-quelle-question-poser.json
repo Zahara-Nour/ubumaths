@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "6-182"
+	},
+	"title": "Méthode : quelle question poser dans une enquête ?",
+	"description": "Choix de la question d'enquête : précise, à réponse comptable (pièges : vague, qui souffle la réponse, hors sujet)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut savoir combien d'heures dorment les élèves de 6e. Quelle question poser ?\n\n```choix\n- « À quelle heure te couches-tu et à quelle heure te lèves-tu, un jour d'école ? »\n- « Dors-tu bien ? »\n- « Tu dors au moins $10$ heures, n'est-ce pas ? »\n- « Quel est ton animal préféré ? »\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une bonne question est **précise** : sa réponse se compte ou se mesure.",
+					"« Dors-tu bien ? » est trop vague ; la deuxième question souffle la réponse ; la dernière parle d'autre chose."
+				]
+			},
+			"hint": "Avec quelle réponse peut-on calculer un nombre d'heures ?"
+		},
+		{
+			"statement": "On veut savoir comment les élèves viennent au collège. Quelle question poser ?\n\n```choix\n- « Quel moyen de transport utilises-tu le plus souvent pour venir au collège ? »\n- « Aimes-tu venir au collège ? »\n- « Tu viens en voiture, comme tout le monde ? »\n- « À quelle heure commencent les cours ? »\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une bonne question est **précise** : sa réponse se compte ou se mesure.",
+					"La bonne question donne une réponse par élève (à pied, vélo, bus…), qu'on peut compter."
+				]
+			},
+			"hint": "Quelle question donne une réponse qu'on peut ranger dans un tableau ?"
+		},
+		{
+			"statement": "On veut savoir combien de livres les élèves lisent pendant les vacances. Quelle question poser ?\n\n```choix\n- « Combien de livres as-tu lus pendant les dernières vacances ? »\n- « Aimes-tu lire ? »\n- « Tu lis beaucoup, j'espère ? »\n- « Quel est le titre de ton livre préféré ? »\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une bonne question est **précise** : sa réponse se compte ou se mesure.",
+					"La bonne question donne un nombre de livres par élève."
+				]
+			},
+			"hint": "Quelle question donne un nombre de livres ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "question précise",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : vague",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : souffle la réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : hors sujet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "question précise",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : vague",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : souffle la réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : hors sujet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "question précise",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : vague",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : souffle la réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : hors sujet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

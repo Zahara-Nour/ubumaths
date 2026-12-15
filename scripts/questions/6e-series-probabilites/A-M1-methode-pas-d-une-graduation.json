@@ -1,0 +1,175 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "CM2-108"
+	},
+	"title": "Méthode : trouver le pas d'une graduation",
+	"description": "Choix de la démarche : pas d'une graduation = écart ÷ nombre d'intervalles (pièges : traits, 1, premier nombre écrit)",
+	"grades": ["CM2", "6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur l'axe vertical d'un diagramme en barres, les deux premiers nombres écrits sont $0$ et ${{w}}$. Entre eux, il y a ${{k}}$ intervalles égaux. Comment trouver ce que vaut une graduation ?\n\n```choix\n- On divise ${{w}}$ par ${{k}}$, le nombre d'intervalles.\n- On divise ${{w}}$ par ${{eval:k+1}}$, le nombre de traits.\n- Chaque graduation vaut $1$.\n- Chaque graduation vaut ${{w}}$, le premier nombre écrit.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "m",
+					"expression": "1|5|10|50"
+				},
+				{
+					"name": "w",
+					"expression": "eval:k*m*10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre $0$ et ${{w}}$, il y a ${{k}}$ intervalles égaux.",
+					"Une graduation vaut donc ${{w}} \\div {{k}} = \\textcolor{{{color:primary.0}}}{{{eval:w/k}}}$.",
+					"On compte les **intervalles**, pas les traits : il y a un trait de plus que d'intervalles."
+				]
+			},
+			"hint": "Combien d'intervalles faut-il pour aller de $0$ à ${{w}}$ ?"
+		},
+		{
+			"statement": "Sur l'axe vertical d'une courbe des températures, les deux premiers nombres écrits sont $0$ et ${{w}}$. Entre eux, il y a ${{k}}$ intervalles égaux. Comment trouver ce que vaut une graduation ?\n\n```choix\n- On divise ${{w}}$ par ${{k}}$, le nombre d'intervalles.\n- On divise ${{w}}$ par ${{eval:k+1}}$, le nombre de traits.\n- Chaque graduation vaut $1$.\n- Chaque graduation vaut ${{w}}$, le premier nombre écrit.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "w",
+					"expression": "eval:5*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre $0$ et ${{w}}$, il y a ${{k}}$ intervalles égaux.",
+					"Une graduation vaut donc ${{w}} \\div {{k}} = \\textcolor{{{color:primary.0}}}{{{eval:w/k}}}$.",
+					"On compte les **intervalles**, pas les traits : il y a un trait de plus que d'intervalles."
+				]
+			},
+			"hint": "Combien d'intervalles faut-il pour aller de $0$ à ${{w}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "÷ intervalles",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"m": "5",
+				"w": "200"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷ traits",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"m": "5",
+				"w": "200"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"m": "5",
+				"w": "200"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier nombre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"m": "5",
+				"w": "200"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "÷ intervalles",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"w": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ÷ traits",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"w": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"w": "25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : premier nombre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "5",
+				"w": "25"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

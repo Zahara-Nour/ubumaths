@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "6-182"
+	},
+	"title": "Cours : les étapes d'une enquête",
+	"description": "Carte de cours : question précise, qui interroger, recueillir, tableau, représenter, conclure",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les étapes d'une enquête, de la question à la conclusion ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**1.** Poser une **question précise**, dont la réponse se compte ou se mesure.",
+					"**2.** Choisir **qui interroger** : assez de personnes, de tous les groupes concernés, pas seulement ses amis.",
+					"**3.** **Recueillir** les réponses, ou faire les mesures.",
+					"**4.** Les **ranger dans un tableau**, puis les **représenter** (diagramme, courbe).",
+					"**5.** **Conclure** : répondre à la question posée."
+				]
+			},
+			"hint": "Que fait-on avant d'interroger ? Et après ?"
+		}
+	],
+	"testSpecs": []
+}

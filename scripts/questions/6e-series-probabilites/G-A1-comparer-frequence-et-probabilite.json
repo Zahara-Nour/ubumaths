@@ -1,0 +1,340 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > fréquences",
+		"point": "6-188"
+	},
+	"title": "Comparer une fréquence à la probabilité",
+	"description": "Fréquence observée et probabilité, dé et pièce (erreurs prévues : division à l'envers, nombre de fois, faces ; fréquence recopiée, 1 ÷ fois, 1 ÷ 5 ou 1)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à $6$ faces ${{N}}$ fois. Le ${{f}}$ sort ${{c}}$ fois.\n\n- Fréquence du ${{f}}$ : $?$\n- Probabilité d'obtenir le ${{f}}$ : $?$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "20|50|100"
+				},
+				{
+					"name": "f",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..19"
+				}
+			],
+			"conditions": ["c<N", "c!=5", "c!=6", "5*c!=N", "2*c!=N", "c*c!=N"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/N;d}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{{{N}}}{{{c}}}",
+							"message": "Tu as divisé à l'envers : la fréquence, c'est le nombre de fois **divisé par** le nombre de lancers.",
+							"label": "lancers ÷ fois"
+						},
+						{
+							"answer": "{{c}}",
+							"message": "C'est le nombre de fois. La fréquence, c'est ce nombre divisé par le nombre de lancers.",
+							"label": "nombre de fois"
+						},
+						{
+							"answer": "\\dfrac{{{c}}}{6}",
+							"message": "Divise par le nombre de **lancers**, pas par le nombre de faces.",
+							"label": "fois ÷ faces"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "\\dfrac{1}{6}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/N;d}}",
+							"message": "C'est la fréquence observée. La probabilité ne dépend pas des lancers : elle se calcule avec les faces.",
+							"label": "fréquence recopiée"
+						},
+						{
+							"answer": "\\dfrac{1}{{{c}}}",
+							"message": "La probabilité ne dépend pas du nombre de fois où l'issue est sortie.",
+							"label": "1 ÷ nombre de fois"
+						},
+						{
+							"answer": "\\dfrac{1}{5}",
+							"message": "Compte toutes les faces : chacune a autant de chances.",
+							"label": "1 ÷ 5"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Fréquence : $\\dfrac{ {{c}} }{ {{N}} } = \\textcolor{{{color:primary.0}}}{{{eval:c/N;d}}}$.",
+					"Probabilité : le dé est équilibré, $1$ issue sur $6$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{6}}$, environ $0{,}17$.",
+					"Sur ${{N}}$ lancers seulement, la fréquence peut s'écarter de la probabilité."
+				]
+			},
+			"hint": "La fréquence se calcule avec les lancers, la probabilité avec les faces."
+		},
+		{
+			"statement": "On lance une pièce équilibrée ${{N}}$ fois. Elle tombe ${{c}}$ fois sur pile.\n\n- Fréquence de pile : $?$\n- Probabilité d'obtenir pile : $?$",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "10|20|50"
+				},
+				{
+					"name": "c",
+					"expression": "3..40"
+				}
+			],
+			"conditions": ["c<N", "2*c!=N", "c!=2", "c*c!=N", "c*c!=2*N"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/N;d}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{{{N}}}{{{c}}}",
+							"message": "Tu as divisé à l'envers : la fréquence, c'est le nombre de fois **divisé par** le nombre de lancers.",
+							"label": "lancers ÷ fois"
+						},
+						{
+							"answer": "{{c}}",
+							"message": "C'est le nombre de fois. La fréquence, c'est ce nombre divisé par le nombre de lancers.",
+							"label": "nombre de fois"
+						},
+						{
+							"answer": "\\dfrac{{{c}}}{2}",
+							"message": "Divise par le nombre de **lancers**, pas par le nombre de faces.",
+							"label": "fois ÷ faces"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "\\dfrac{1}{2}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/N;d}}",
+							"message": "C'est la fréquence observée. La probabilité ne dépend pas des lancers : elle se calcule avec les faces.",
+							"label": "fréquence recopiée"
+						},
+						{
+							"answer": "\\dfrac{1}{{{c}}}",
+							"message": "La probabilité ne dépend pas du nombre de fois où l'issue est sortie.",
+							"label": "1 ÷ nombre de fois"
+						},
+						{
+							"answer": "1",
+							"message": "Compte toutes les faces : chacune a autant de chances.",
+							"label": "1 ÷ 1"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Fréquence : $\\dfrac{ {{c}} }{ {{N}} } = \\textcolor{{{color:primary.0}}}{{{eval:c/N;d}}}$.",
+					"Probabilité : pile ou face, $1$ issue sur $2$ : $\\textcolor{{{color:primary.0}}}{\\dfrac{1}{2}}$.",
+					"Sur ${{N}}$ lancers seulement, la fréquence peut s'écarter de $0{,}5$."
+				]
+			},
+			"hint": "La fréquence se calcule avec les lancers, la probabilité avec les faces."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 0,35, \\dfrac{1}{6}",
+			"variationIndex": 0,
+			"variables": {
+				"N": "20",
+				"f": "6",
+				"c": "7"
+			},
+			"answers": ["0,35", "\\dfrac{1}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as divisé à l'envers : la fréquence, c'est le nombre de fois **divisé par** le nombre de lancers.",
+			"variationIndex": 0,
+			"variables": {
+				"N": "20",
+				"f": "6",
+				"c": "7"
+			},
+			"answers": ["\\dfrac{20}{7}", "\\dfrac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé à l'envers : la fréquence, c'est le nombre de fois **divisé par** le nombre de lancers."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : C'est le nombre de fois. La fréquence, c'est ce nombre divisé par le nombre de lancers.",
+			"variationIndex": 0,
+			"variables": {
+				"N": "20",
+				"f": "6",
+				"c": "7"
+			},
+			"answers": ["7", "\\dfrac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de fois. La fréquence, c'est ce nombre divisé par le nombre de lancers."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Divise par le nombre de **lancers**, pas par le nombre de faces.",
+			"variationIndex": 0,
+			"variables": {
+				"N": "20",
+				"f": "6",
+				"c": "7"
+			},
+			"answers": ["\\dfrac{7}{6}", "\\dfrac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par le nombre de **lancers**, pas par le nombre de faces."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : C'est la fréquence observée. La probabilité ne dépend pas des lancers : elle se calcule avec les faces.",
+			"variationIndex": 0,
+			"variables": {
+				"N": "20",
+				"f": "6",
+				"c": "7"
+			},
+			"answers": ["0,35", "0,35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence observée. La probabilité ne dépend pas des lancers : elle se calcule avec les faces."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : La probabilité ne dépend pas du nombre de fois où l'issue est sortie.",
+			"variationIndex": 0,
+			"variables": {
+				"N": "20",
+				"f": "6",
+				"c": "7"
+			},
+			"answers": ["0,35", "\\dfrac{1}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité ne dépend pas du nombre de fois où l'issue est sortie."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Compte toutes les faces : chacune a autant de chances.",
+			"variationIndex": 0,
+			"variables": {
+				"N": "20",
+				"f": "6",
+				"c": "7"
+			},
+			"answers": ["0,35", "\\dfrac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte toutes les faces : chacune a autant de chances."
+			}
+		},
+		{
+			"description": "Réponses justes : 0,65, \\dfrac{1}{2}",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"c": "13"
+			},
+			"answers": ["0,65", "\\dfrac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as divisé à l'envers : la fréquence, c'est le nombre de fois **divisé par** le nombre de lancers.",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"c": "13"
+			},
+			"answers": ["\\dfrac{20}{13}", "\\dfrac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé à l'envers : la fréquence, c'est le nombre de fois **divisé par** le nombre de lancers."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : C'est le nombre de fois. La fréquence, c'est ce nombre divisé par le nombre de lancers.",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"c": "13"
+			},
+			"answers": ["13", "\\dfrac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de fois. La fréquence, c'est ce nombre divisé par le nombre de lancers."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Divise par le nombre de **lancers**, pas par le nombre de faces.",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"c": "13"
+			},
+			"answers": ["\\dfrac{13}{2}", "\\dfrac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par le nombre de **lancers**, pas par le nombre de faces."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : C'est la fréquence observée. La probabilité ne dépend pas des lancers : elle se calcule avec les faces.",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"c": "13"
+			},
+			"answers": ["0,65", "0,65"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fréquence observée. La probabilité ne dépend pas des lancers : elle se calcule avec les faces."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : La probabilité ne dépend pas du nombre de fois où l'issue est sortie.",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"c": "13"
+			},
+			"answers": ["0,65", "\\dfrac{1}{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité ne dépend pas du nombre de fois où l'issue est sortie."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Compte toutes les faces : chacune a autant de chances.",
+			"variationIndex": 1,
+			"variables": {
+				"N": "20",
+				"c": "13"
+			},
+			"answers": ["0,65", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte toutes les faces : chacune a autant de chances."
+			}
+		}
+	]
+}

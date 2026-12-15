@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données",
+		"point": "CM2-108"
+	},
+	"title": "Cours : lire un tableau, un diagramme, une courbe",
+	"description": "Carte de cours : titre, axes, unités ; pas de la graduation ; barres, disque, courbe",
+	"grades": ["CM2", "6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment lire une valeur dans un tableau, sur un diagramme en barres, un diagramme circulaire ou une courbe ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On lit d'abord le **titre**, puis les **en-têtes** du tableau ou les **axes** du graphique, avec leurs **unités**.",
+					"Une **graduation** vaut l'écart entre deux nombres écrits, divisé par le nombre d'intervalles entre eux : de $0$ à $200$ en $4$ intervalles, une graduation vaut $50$.",
+					"**Diagramme en barres** : la hauteur d'une barre se lit sur l'axe **vertical**.",
+					"**Diagramme circulaire** : le disque entier représente le **total** ; un demi-disque, la moitié ($50~\\%$) ; un quart de disque, $25~\\%$.",
+					"**Courbe** : on part de la valeur sur l'axe horizontal, on monte jusqu'à la courbe, puis on lit sur l'axe vertical."
+				]
+			},
+			"hint": "Commence toujours par le titre et les axes."
+		}
+	],
+	"testSpecs": []
+}
