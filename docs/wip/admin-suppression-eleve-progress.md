@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-25, PR 1 ouverte._
+_Mis à jour le 2026-12-15 : PR 1 à remettre à jour (conflits de doc, migration à re-horodater), réponses A-D notées (§ Audit)._
 
 - **État** : PR 1 (bouton admin « Supprimer définitivement ») ouverte, revues faites (aucun bloquant), essai de bout en bout fait sur le serveur de dev ; audit RGPD de la suppression fait (§ Audit) · **Prochaine action** : merger la PR 1 quand David le dit (déploiement en cours, rien sur `main`), puis `db:migrate` (colonne `requested_by`, additive) ; ensuite PR 2 = corrections RGPD selon ses réponses · **En attente de David** : fin du déploiement ; réponses aux questions de l'audit (§ Audit, « À trancher ») · **Pièges en cours** : migration de la branche déjà jouée sur la base LOCALE de dev (`db:a-jour`) · **Worktree / branche** : `ubumaths-wt-admin-suppression-eleve` / `feat/admin-suppression-eleve`
 
@@ -76,3 +76,12 @@ compte admin, pas `elevatedBy`).
   suppression terminée ; empreinte de l'adresse salée, ou effacée elle aussi au bout d'un an ?
 - C. `audit_logs` et notifications (3, 4) : effacés par `delete_user_account` ?
 - D. Consentement parental (5) : garder une preuve minimale (date + empreinte) après suppression ?
+
+**Réponses (2026-12-15)** — recommandations de Claude, David : « je te suis ». À reconfirmer en
+phase 0 de la PR 2 (C et D : avis, pas avis juridique) :
+
+- A : oui, « Élève supprimé » et affichage par jointure, plus aucune copie du nom.
+- B : purge à 1 an ; IP et navigateur effacés dès la suppression terminée ; empreinte de l'adresse
+  effacée elle aussi à 1 an.
+- C : notifications effacées ; `audit_logs` gardés mais l'identité de l'élève retirée.
+- D : oui, preuve minimale (date + empreinte), même durée bornée d'un an.
