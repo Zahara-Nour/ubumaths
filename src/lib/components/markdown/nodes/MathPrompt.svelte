@@ -21,6 +21,7 @@
 	import type { CapitalPairs, GenericFunctionConfig } from '#lib/mathAST/parser/types.ts';
 	import type { MathfieldElement } from 'mathlive';
 	import { withoutCapitalPairShortcuts } from '#lib/questions/capital-pairs.ts';
+	import { noStrikeSheet } from '../mathlive-no-strike';
 	import { expressionToLatex, extractPromptIndices } from '../utils/math-utils';
 	import { readContentLocale } from '../content-locale';
 	import { readCapitalPairs } from '../content-capital-pairs';
@@ -150,6 +151,20 @@
 	);
 
 	let mathField: HTMLElement | undefined = $state();
+
+	/**
+	 * Réponse fausse jamais barrée : MathLive trace un trait en travers d'une case
+	 * « incorrect », de la couleur `--incorrect-color` ; posée (couleurs de la
+	 * correction, David 2026-12-15), elle rendrait la réponse illisible. Le trait
+	 * est dans son shadow DOM : retiré par une feuille adoptée (cf. measured-frame.ts).
+	 */
+	$effect(() => {
+		const shadow = mathField?.shadowRoot;
+		if (!shadow || !('adoptedStyleSheets' in shadow)) return;
+		const sheet = noStrikeSheet();
+		if (!sheet || shadow.adoptedStyleSheets.includes(sheet)) return;
+		shadow.adoptedStyleSheets = [...shadow.adoptedStyleSheets, sheet];
+	});
 
 	// Cases justes mais de forme non optimale (R12, ambre)
 	let unoptimalPrompts = $derived(
@@ -373,20 +388,29 @@
 		outline-offset: 1px;
 	}
 
+	/* Cases jugées : couleurs de la correction (`--color-answer-*`), mêmes qu'au verso
+	   (David, 2026-12-15). Variables de MathLive, qui traversent son shadow DOM : valeur
+	   et cadre de la case. Le trait qui barre une réponse fausse est retiré (script). */
+	:global(math-field.math-prompt-block),
+	:global(math-field.math-prompt-inline) {
+		--correct-color: var(--color-answer-correct);
+		--incorrect-color: var(--color-answer-incorrect);
+	}
+
 	/* Correct state */
 	:global(math-field[readonly] .ML__prompt.ML__correct) {
-		background-color: hsl(142.1 76.2% 36.3% / 0.2);
-		border: 1px solid hsl(142.1 76.2% 36.3% / 0.5);
+		background-color: color-mix(in srgb, var(--color-answer-correct) 15%, transparent);
+		border: 1px solid var(--color-answer-correct);
 	}
 
 	/* Forme non optimale (R12) : la couleur « correct » de MathLive passe à l'ambre */
 	:global(math-field.math-prompt-unoptimal) {
-		--correct-color: var(--color-warning);
+		--correct-color: var(--color-answer-unoptimal);
 	}
 
 	/* Incorrect state */
 	:global(math-field[readonly] .ML__prompt.ML__incorrect) {
-		background-color: color-mix(in srgb, var(--color-destructive) 20%, transparent);
-		border: 1px solid color-mix(in srgb, var(--color-destructive) 50%, transparent);
+		background-color: color-mix(in srgb, var(--color-answer-incorrect) 15%, transparent);
+		border: 1px solid var(--color-answer-incorrect);
 	}
 </style>

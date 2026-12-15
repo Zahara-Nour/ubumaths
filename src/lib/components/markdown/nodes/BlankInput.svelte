@@ -48,6 +48,9 @@
 		class: className = ''
 	}: Props = $props();
 
+	// Largeur minimale d'une case vide, en caractères
+	const MIN_FIELD_SIZE = 4;
+
 	// Identifiant du libellé d'état (lu par aria-describedby)
 	const uid = $props.id();
 	const stateId = `${uid}-etat`;
@@ -90,12 +93,19 @@
 	);
 
 	/**
+	 * Largeur à la mesure du mot (David, 2026-12-15) : sans `size`, un champ texte
+	 * fait 20 caractères, et la case encadrée dépasse de loin « isocèle ». `size`
+	 * suit la saisie ; `field-sizing: content` (CSS) ajuste au plus près là où il existe.
+	 */
+	const fieldSize = $derived(Math.max(MIN_FIELD_SIZE, [...value].length + 1));
+
+	/**
 	 * Compute CSS classes based on validation state
 	 */
 	let inputClasses = $derived(
 		cn(
 			// Base styles
-			'inline-block min-w-16 w-auto',
+			'inline-block min-w-16 w-auto [field-sizing:content]',
 			'px-2 py-0.5',
 			'border-2 rounded-md',
 			'font-inherit text-inherit leading-normal',
@@ -108,9 +118,10 @@
 			'disabled:cursor-not-allowed',
 			!validationState && isCorrect !== false && 'disabled:opacity-50',
 			// Validation states
-			validationState === 'correct' && 'border-green-500/80 bg-green-500/10',
-			validationState === 'unoptimal' && 'border-warning/80 bg-warning/10',
-			isCorrect === false && 'border-destructive/80 bg-destructive/10',
+			// Couleurs de la correction (`--color-answer-*`) : mêmes qu'au verso
+			validationState === 'correct' && 'border-answer-correct bg-answer-correct/15',
+			validationState === 'unoptimal' && 'border-answer-unoptimal bg-answer-unoptimal/15',
+			isCorrect === false && 'border-answer-incorrect bg-answer-incorrect/15',
 			isCorrect === null && 'border-border',
 			// Custom classes
 			className
@@ -125,6 +136,7 @@
 	oninput={handleInput}
 	onkeydown={handleKeydown}
 	class={inputClasses}
+	size={fieldSize}
 	aria-label="Réponse {index}"
 	aria-invalid={isCorrect === false ? 'true' : undefined}
 	aria-describedby={validationState ? stateId : undefined}
