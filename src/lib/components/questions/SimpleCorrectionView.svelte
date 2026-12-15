@@ -1,9 +1,9 @@
 <!--
-	ExpectedResultView
+	SimpleCorrectionView
 	==================
 
 	Décor écran du résultat attendu (chantier « résultat attendu », lot 2, R13) :
-	rend la structure de `buildExpectedResult` ligne par ligne.
+	rend la structure de `buildSimpleCorrection` ligne par ligne.
 
 	- comparaison `3 + 5 ≠ 9` (rouge) / `3 + 5 = 8` encadré vert / forme ambre ;
 	- solution `= 8` encadrée, énoncé rempli (solutions en vert), « Ta réponse : »
@@ -17,7 +17,7 @@
 	libellé en toutes lettres (« juste », « forme à améliorer », « faux »).
 
 	SÉCURITÉ (audit PR #643) : toute valeur math est rendue en formule
-	(`expected-result-markdown`) ; la réponse de l'élève en texte et les
+	(`simple-correction-markdown`) ; la réponse de l'élève en texte et les
 	remarques sont des nœuds texte, jamais du markdown.
 
 	Couleurs : variables `--expected-*` posées ici, à partir des tokens.
@@ -32,9 +32,9 @@
 	import ChoiceCasesScope from './ChoiceCasesScope.svelte';
 	import type {
 		ExpectedFill,
-		ExpectedResult,
+		SimpleCorrection,
 		ExpectedStatus
-	} from '#lib/questions/expected-result.ts';
+	} from '#lib/questions/simple-correction.ts';
 	import {
 		EXPECTED_STATUS_LABEL,
 		alignedComparisonMarkdown,
@@ -42,13 +42,14 @@
 		comparisonMarkdown,
 		expectedOnlyMarkdown,
 		filledMarkdown,
+		yourAnswerMarkdown,
 		inlineMath,
 		remarkSegments,
 		solutionMarkdown
-	} from '#lib/questions/expected-result-markdown.ts';
+	} from '#lib/questions/simple-correction-markdown.ts';
 
 	interface Props {
-		result: ExpectedResult;
+		result: SimpleCorrection;
 		class?: string;
 	}
 
@@ -94,7 +95,7 @@
 	{/if}
 {/snippet}
 
-<div class="expected-result space-y-3 {className}" data-testid="expected-result">
+<div class="simple-correction space-y-3 {className}" data-testid="simple-correction">
 	{#each result.lines as line, i (i)}
 		{#if line.kind === 'comparison'}
 			<div class="line-row" data-kind="comparison" data-status={line.answer.status}>
@@ -136,8 +137,11 @@
 			</div>
 		{:else if line.kind === 'your-answer'}
 			<div class="your-answer" data-kind="your-answer">
-				<p class="line-label">Ta réponse :</p>
-				<MarkdownRenderer content={filledMarkdown(line.markdown, line.fills)} />
+				<!-- Les valeurs de l'élève seules, sans l'énoncé (décision du 2026-12-15) -->
+				<p>
+					<span class="line-label">Ta réponse :</span>
+					<InlineMarkdown content={yourAnswerMarkdown(line.fills)} />
+				</p>
 				<p class="text-xs text-muted-foreground" data-fill-statuses>{fillStatuses(line.fills)}</p>
 			</div>
 		{:else if line.kind === 'remark'}
@@ -219,7 +223,7 @@
 <style>
 	/* Couleurs du résultat attendu, à partir des tokens (docs/pratiques/css-color-tokens.md) :
 	   teintes foncées en clair, claires en sombre, pour un contraste suffisant */
-	.expected-result {
+	.simple-correction {
 		--expected-correct: light-dark(
 			var(--color-green-700, #15803d),
 			var(--color-green-400, #4ade80)

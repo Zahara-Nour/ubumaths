@@ -665,7 +665,7 @@ _Vérifié le 2026-12-08._
 - **Corrigé** (copie corrigée, bonne réponse) : `TortueCorrige.svelte` via `BuildAnswer`, sans
   Blockly : quadrillage (tracé de l'élève et attendu en pointillés, ou tracé juste seul) et
   programmes en texte (« Ton programme », « Un programme juste »). La ligne `build` de
-  `expected-result.ts` porte la réponse attendue (`expected`), seul endroit où un énoncé masqué
+  `simple-correction.ts` porte la réponse attendue (`expected`), seul endroit où un énoncé masqué
   garde le programme de référence.
 - **Hors question** (aperçu de l'éditeur riche, aide à l'écriture, `MarkdownRenderer` et
   `StaticBlockNode`) : la même carte, geste libre, rien de jugé.

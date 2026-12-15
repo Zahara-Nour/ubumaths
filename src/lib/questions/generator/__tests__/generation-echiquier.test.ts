@@ -13,7 +13,7 @@ import { validateTemplate } from '../../validators/template-validator';
 import type { QuestionTemplate, QuestionVariation } from '../../types';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 import { isBlankValueCorrect, validateAnswer } from '#lib/utils/answer-validator.ts';
-import { buildExpectedResult, EMPTY_TABLE_TEXT } from '../../expected-result';
+import { buildSimpleCorrection, EMPTY_TABLE_TEXT } from '../../simple-correction';
 import { toPublicQuestion } from '../../public-question';
 import { findUnmaskedAnswers } from '../../masked-statement';
 import { parseEchiquierContent } from '#lib/ubumark/parser/echiquier-parser.ts';
@@ -152,12 +152,12 @@ describe('échiquier : la case et sa réponse', () => {
 
 	it('copie corrigée : une ligne pour le bloc ; sans rien construit, « rien construit »', () => {
 		const instance = generate(template({ statement: ENONCE }));
-		const builds = buildExpectedResult(instance, {
+		const builds = buildSimpleCorrection(instance, {
 			values: [instance.blanks![0].expectedAnswerLatex!]
 		}).lines.filter((l) => l.kind === 'build');
 		expect(builds).toHaveLength(1);
 		expect(builds[0]).toMatchObject({ kind: 'build', buildKind: 'echiquier' });
-		const { lines } = buildExpectedResult(instance, { values: [''] });
+		const { lines } = buildSimpleCorrection(instance, { values: [''] });
 		expect(JSON.stringify(lines)).toContain(EMPTY_TABLE_TEXT);
 	});
 });

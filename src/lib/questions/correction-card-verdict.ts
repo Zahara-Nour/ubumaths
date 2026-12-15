@@ -14,7 +14,7 @@ import type { QuestionInstance, ValidationStatus } from './types';
 import { gradeQuestion } from './grading';
 import type { StudentAnswer } from '#lib/utils/answer-validator.ts';
 import type { AnswerData } from '#lib/types/question-display.ts';
-import { withoutBuildCases, withoutFigureCases, withoutSignTableCases } from './expected-result';
+import { withoutBuildCases, withoutFigureCases, withoutSignTableCases } from './simple-correction';
 
 // Types
 export type GlobalVerdictKind = 'correct' | 'half' | 'incorrect';

@@ -287,7 +287,7 @@ _Vérifié le 2026-12-08._
 - `work-figure-editor.ts` — `readWorkFigureCases` : les figures de travail de l'énoncé (outil, erreurs) pour la carte en lecture seule de l'éditeur.
 - `construction/` — Case « figure » (bloc ```figure-a-completer) : `answer.ts` (`parseConstructionAnswer`, réponse bornée), `judge.ts` (`judgeConstruction`, positions, tout-ou-rien), `polygon.ts` (`judgePolygon`, carré / rectangle sur quadrillage), `pave.ts` (`judgePave`, pavé en perspective cavalière à compléter sur quadrillage, outil n° 102), `ruled-polygon.ts` (`judgeRuledPolygon`, carré / rectangle cotés sur papier uni), `symmetry.ts` (`judgeSymmetry`, symétrique sur quadrillage ou papier uni), `point.ts` (`judgePoints`, points à placer), `line.ts` (`judgeLines`, droites à construire), `circle.ts` (`judgeCircles`, cercles à construire), `triangle.ts` (`judgeTriangle`, triangle de trois longueurs, ou par des angles donnés, ou rectangle), `segment-length.ts` (`judgeSegmentLength`, segment de longueur donnée à la règle graduée), `composite.ts` (`judgeComposite`, figure composée : une étape par `verifier:`, outil n° 45), `ray.ts` (`judgeRay`, `judgePointOn`, demi-droite et point sous condition, outil n° 85), `arc.ts` (`judgeArcs`, arcs de cercle au compas, outil n° 84), `segment-sum.ts` (`judgeSegmentSum`, reports bout à bout au compas, outil n° 83), `codes.ts` (`judgeCodes`, codes et noms des sommets à poser, outil n° 86 : réponse à part `nom(L;x;y)`, `trait(x1;y1;x2;y2;n)`, `droit(x;y)`, `arc(x;y;n)` (outil n° 91), jugée avant toute lecture de tracé), `segment-measure.ts` (`judgeSegmentMeasure`, segment à mesurer à la règle graduée), `instruments.ts` (équerre, compas, report, intersections, aimantation des instruments : `snapInstrument` ; graduations de la règle graduée : `rulerGraduation`, `rulerGraduationNear`), `drawing.ts` (tracé de l'écran, `snapToGrid`, `snapWithInstruments`, `solutionLines`), `correction-steps.ts` (ce que dessine la correction — étapes d'une figure composée, points à placer, noms du fond d'un pavé —, commun à l'écran et au corrigé PDF d'une série, outil 112), registre des positions `positions.ts` (`constructionPositions`, `constructionShapes`) et son inscription `positions-setup.ts` (geometry-core).
 - Sécurité de la réponse — `answer-complexity.ts` (`isAnswerTooComplex`, garde Q58), `student-answer-safety.ts` (réponse rendue chez le prof).
-- Correction — `expected-result.ts` (`buildExpectedResult`, `fillMarkdown`), `expected-result-markdown.ts`, `correction-card-verdict.ts`, `correction-detail.ts` (`splitCorrectionDetail`, `detailedCorrection`, `correctionForPrint` pour les fiches PDF, ADR 0017), `correction-placeholders.ts`, `grade-level-to-school-level.ts` (`gradeLevelToSchoolLevel`).
+- Correction — `simple-correction.ts` (`buildSimpleCorrection`, `fillMarkdown`), `simple-correction-markdown.ts`, `correction-card-verdict.ts`, `correction-detail.ts` (`splitCorrectionDetail`, `detailedCorrection`, `correctionForPrint` pour les fiches PDF, ADR 0017), `correction-placeholders.ts`, `grade-level-to-school-level.ts` (`gradeLevelToSchoolLevel`).
 - Case choix — `choice-case.ts` (réponse « 0;2 », positions affichées → indices d'origine), `choices.ts` (`statusFromChoices`, `choiceLetter`).
 - Cours — `course-card.ts` (`excludeCourseCards`, `seriesFormExcludesCourseCards`), `course-question.ts`.
 - Case programme Python — `python/` (outil 49) : `python-answer.ts` (valeur de la case = code + verdict, `python1:` + JSON ; attendu `python-attendu1:` + JSON), `judge-python-case.ts` (`judgePythonCase`, dans le navigateur), `python-case.ts` (`hasPythonCase`, `excludePythonCases`).
@@ -367,7 +367,7 @@ _Vérifié le 2026-12-08._
   n'en garderait que le texte brut.
 - Affichage et correction : `src/lib/components/questions/` — `QuestionCard.svelte` et
   `FlashCard.svelte` (appellent `validateAnswer`), `CorrectionCard.svelte`, `CorrectionView.svelte`,
-  `ExpectedResultView.svelte`, `GeneratedStepsCorrection.svelte` (étapes générées : titre et
+  `SimpleCorrectionView.svelte`, `GeneratedStepsCorrection.svelte` (étapes générées : titre et
   explication rendus par `InlineMarkdown`, formules entre `$…$` depuis V25 ; listes clées par
   position, jamais par `step.id`, que chaque producteur numérote à sa façon — E10), `CourseCardView.svelte`,
   `SelfAssessButtons.svelte` (« Pas réussi / Réussi », auto-évaluation commune aux cartes de cours,
@@ -778,7 +778,7 @@ N, reste N + 1, seul N écrit ; `operationBlanks` les liste toutes deux). Sa ré
 (case insérée à son rang ; un modèle sans autre case n'a pas besoin de `blanks`), ou lui donner
 une entrée de réglages avec `expectedAnswer` vide — une réponse écrite est refusée. Un bloc en
 erreur fait échouer la génération (message situé). Une ligne `case:` écrite par l'auteur aussi. Dans une carte de cours, le bloc ne porte aucune case. Un bloc `cases: aucune` (résolu) ou `cases: termes` (les nombres seuls, bien ou mal alignés, pour un QCM « Quelle opération est bien posée ? » dont chaque choix est un bloc) ne porte jamais de case, au premier niveau comme dans un choix (`isSolvedOperation` ; validateur : `hasOperationToFill`). La case est `type: 'math'`,
-`operation: true`, jugée comme une case ordinaire ; nombres à placer (`placer: oui`, outil 119) : une valeur qui porte des décalages (`1332@0;-2`) est fausse sans remarque (`placementVerdict`, `answer-validator.ts`), le corrigé montre le résultat suivi de « (nombre mal placé) », jamais les décalages (`operationStudentLatex`, `expected-result.ts`) — détail : [ubumark.md](ubumark.md) § Nombres à placer. Un bloc ``figure-a-completer (au premier niveau,
+`operation: true`, jugée comme une case ordinaire ; nombres à placer (`placer: oui`, outil 119) : une valeur qui porte des décalages (`1332@0;-2`) est fausse sans remarque (`placementVerdict`, `answer-validator.ts`), le corrigé montre le résultat suivi de « (nombre mal placé) », jamais les décalages (`operationStudentLatex`, `simple-correction.ts`) — détail : [ubumark.md](ubumark.md) § Nombres à placer. Un bloc ``figure-a-completer (au premier niveau,
    sinon échec) compte aussi pour **une** case, `case: N` posé en tête du bloc ; son contenu est mis à
    l'abri (un `?` ou un `[_]` du bloc ne crée pas de case). `blanks[]` peut l'omettre ; une réponse
    écrite est refusée ; un bloc en erreur (vérification manquante, fenêtre…) fait échouer la
@@ -1092,12 +1092,12 @@ validée, chaque ligne porte ✓ ou ✗ jusqu'à la première fausse, la suite s
 (`judgeResolutionAnswer` côté navigateur, avec l'équation de la case) ; jamais pendant la saisie, et jamais dans une évaluation notée (la version publique n'a
 pas l'équation). Le corrigé affiche l'attendue (`x = 4`) dans le bloc ; les étapes, par le mode B
 (`generatedSteps: linear-equation`). La réponse de l'élève y est montrée ligne sous ligne
-(`resolutionStudentLatex`, `expected-result.ts`, `\begin{array}{l}{…}\\{…}\end{array}`) : chaque
+(`resolutionStudentLatex`, `simple-correction.ts`, `\begin{array}{l}{…}\\{…}\end{array}`) : chaque
 ligne neutralisée à part (neutralisée entière, la valeur perdait ses `\\` : « 2x = 4 = 2 ») puis
 mise dans un groupe (un `[999em]` en tête de ligne serait sinon l'espacement du tableau), `&`
 rendus inertes, bornes de rendu mesurées sur la réponse ENTIÈRE ; au-delà, ou plus de 20 lignes,
 texte inerte. Hauteurs cumulées admises : ~97em au pire (20 lignes profondes, mesure du
-commentaire de `resolutionStudentLatex`) ; le test (`expected-result-resolution.test.ts`) fige un
+commentaire de `resolutionStudentLatex`) ; le test (`simple-correction-resolution.test.ts`) fige un
 plafond de 120em. Le test du corpus (`student-answer-safety.render.test.ts`) lit de même les réponses des
 specs d'une case « résolution » ligne par ligne. ⚠️ `read-only` n'est posé que sur une case verrouillée :
 `read-only="false"` laisse MathLive en lecture seule. « Aller à la première case vide » vise la
@@ -1115,7 +1115,7 @@ système, `\begin{cases}…\end{cases}\quad(t\in\mathbb{R})`. « Aller à la pre
 vise la ligne `data-parametrique-focus` (la première vide, sinon la dernière). Au verso, la
 réponse de l'élève est rendue en système aussi : chaque ligne neutralisée à part
 (`neutralizeStudentLatex`), l'accolade ajoutée ensuite (`parametricStudentLatex`,
-`expected-result.ts`), `&` rendus inertes ; bornes de rendu (longueur, imbrication) mesurées
+`simple-correction.ts`), `&` rendus inertes ; bornes de rendu (longueur, imbrication) mesurées
 sur la réponse ENTIÈRE, et au-delà, ou avec un autre nombre de lignes que trois, la réponse
 est montrée en texte inerte. `validateTemplate` refuse une case « droite paramétrique » qui
 n'est pas seule dans un bloc `$$?$$` ; le formulaire du modèle la règle par défaut (case à
@@ -1171,7 +1171,7 @@ Natures de réponse :
 - Boîte à moustaches à construire — Déclaration : bloc ```boite-a-moustaches (`placer: Notes`, `axe:`) · Jugée par : case ordinaire : la valeur du trait posé (`boxplot-placer.ts`), aimant à la graduation ; cinq cases par boîte (note partielle), traits dans le désordre faux
 - Éléments à associer — Déclaration : bloc ```associer (`- élément -> étiquette`, `- -> intrus`) · Jugée par : égalité stricte : la position affichée de l'étiquette posée ; une case par élément
 - Texte à trous — Déclaration : bloc ```trous (`[étiquette]`, `intrus:`) · Jugée par : égalité stricte : la position affichée de l'étiquette posée ; une case par trou
-- Expression, ou bien : impossible — Déclaration : case ordinaire + `impossibleLabel` (« pas factorisable »), attendue `impossible` sur les tirages sans réponse (`{{if:delta<0|impossible|…}}`) · Jugée par : `impossibleVerdict` (`answer-validator.ts`), avant toute lecture : bouton enfoncé (valeur de la case = marque réservée `IMPOSSIBLE_ANSWER`, impossible à taper ; le texte du bouton tapé dans la case n'est PAS le bouton) et tirage sans réponse → juste ; l'un sans l'autre → faux, sans message de forme ; ni l'un ni l'autre → chaîne habituelle. Bouton sur TOUS les tirages, sous l'énoncé (`FillBlanksInput`, « Case N : » s'il y en a plusieurs) ; enfoncé, il vide la case et la verrouille (grisée par MathLive), second clic → case libre et vide ; garde défensive : une valeur qui porte déjà la marque (aucun parent ne la remonte aujourd'hui, `QuestionCard` et `FlashCard` repartent de `prefilled`) verrouille la case dès que MathLive est chargé ; la marque est montrée en texte du bouton dans la correction et les résultats du prof (`blankViews`, `expected-result.ts`) ; option dans « Paramètres des trous » des champs partagés du formulaire (`SharedFieldsEditor.svelte`) ; attendue `impossible` sans bouton → tirage en erreur (publication refusée) ; `impossible-answer.ts`
+- Expression, ou bien : impossible — Déclaration : case ordinaire + `impossibleLabel` (« pas factorisable »), attendue `impossible` sur les tirages sans réponse (`{{if:delta<0|impossible|…}}`) · Jugée par : `impossibleVerdict` (`answer-validator.ts`), avant toute lecture : bouton enfoncé (valeur de la case = marque réservée `IMPOSSIBLE_ANSWER`, impossible à taper ; le texte du bouton tapé dans la case n'est PAS le bouton) et tirage sans réponse → juste ; l'un sans l'autre → faux, sans message de forme ; ni l'un ni l'autre → chaîne habituelle. Bouton sur TOUS les tirages, sous l'énoncé (`FillBlanksInput`, « Case N : » s'il y en a plusieurs) ; enfoncé, il vide la case et la verrouille (grisée par MathLive), second clic → case libre et vide ; garde défensive : une valeur qui porte déjà la marque (aucun parent ne la remonte aujourd'hui, `QuestionCard` et `FlashCard` repartent de `prefilled`) verrouille la case dès que MathLive est chargé ; la marque est montrée en texte du bouton dans la correction et les résultats du prof (`blankViews`, `simple-correction.ts`) ; option dans « Paramètres des trous » des champs partagés du formulaire (`SharedFieldsEditor.svelte`) ; attendue `impossible` sans bouton → tirage en erreur (publication refusée) ; `impossible-answer.ts`
 - Étiquettes à ranger — Déclaration : bloc ```ranger (`- …`, `signe: <`) · Jugée par : égalité stricte : la position affichée de l'étiquette posée ; une case par place
 - Tableau de signes à compléter — Déclaration : bloc ```variation (`?-3`, `?+`, `?z`, `?rien`) · Jugée par : valeur de x : case ordinaire, décimal exact accepté ; signe, marque : `isSignCellCorrect` (`sign-table-case.ts`), même jeton (`0` = `z`) ; une case par cellule cachée
 - Tableau de variations à compléter — Déclaration : bloc ```variation, ligne `variation:` (`?4, top`, `?flèche`) · Jugée par : valeur, limite : case ordinaire, décimal exact accepté, infini jugé au jeton signe compris (`infiniteCellVerdict`) ; flèche : `isSignCellCorrect`, jeton `↗` / `↘` lu sur les positions écrites ; une case par cellule cachée
@@ -1239,7 +1239,7 @@ une flèche cachée n'est pas dessinée et les deux valeurs qui l'encadrent sont
 (`variationRowForDisplay`) ; à côté d'une double barre, c'est la limite du côté de la flèche qui
 passe au milieu, l'autre côté garde sa hauteur (outil 59) ; une valeur cachée est une case à sa hauteur.
 
-Corrigé (résultat attendu, `expected-result.ts`) : le tableau sort de l'énoncé rempli et de la consigne
+Corrigé (résultat attendu, `simple-correction.ts`) : le tableau sort de l'énoncé rempli et de la consigne
 (`withoutSignTableCases`, aussi dans `instructionOf`) ; une ligne `sign-table` par tableau, à sa place :
 tableau seul → la consigne à part, puis le tableau ; avec d'autres cases → l'énoncé rempli découpé autour
 de chaque tableau (« Complète… », tableau, « En déduire… », chaque morceau avec ses cases et sa « Ta
@@ -2143,7 +2143,7 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    la figure vide donne « Tu n'as pas tout complété. » et **0 point, jamais ½** : « oui » tapé
    sans vérifier est un pari (décision de David, 2026-10-26 ; `aggregateOrderedBlanks` et
    `gradeBlanks`). Dans la copie corrigée, la figure vient d'abord, comme dans l'énoncé (gardes :
-   `figure-a-completer-mixte.svelte.test.ts`, `expected-result-figure.test.ts`).
+   `figure-a-completer-mixte.svelte.test.ts`, `simple-correction-figure.test.ts`).
    Case « choix » (`blank.choice`), juste après la figure : `statusFromChoices` sur la réponse
    (« 0;2 », indices d'origine) — rien coché → `empty`, un mauvais coché → faux (« Le choix correct
    est: B », lettre **affichée**), tous les bons → juste, bons seulement mais pas tous → `unoptimal_form`
@@ -2214,7 +2214,7 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    nombres premiers. ») ; nombre composé seul refusé (« Écris 84 comme un produit de facteurs
    premiers. ») ; autre écriture (signe, fraction, somme, exposant nul ou littéral) refusée par la
    phrase générale. Le message dépend de la réponse : `judgeRequiredForm` (verdict + message), lu
-   par la case seule, les cases appariées et `expected-result.ts` ; `getRequiredFormFeedback` ne
+   par la case seule, les cases appariées et `simple-correction.ts` ; `getRequiredFormFeedback` ne
    donne que la phrase de repli. Pas de `message` d'auteur. La remarque « produits » est coupée
    pour une telle case (`requiredFormCosmetics`), quel que soit le réglage du modèle.
    **Toute écriture exacte réduite** (outils-manquants n° 62, `exact-reduced-form.ts`,
@@ -2360,19 +2360,26 @@ budget de temps (`gradeWithinBudget`, 5 s par envoi) ; barème `gradeQuestion` /
 
 _Vérifié le 2026-12-08._
 
-### 6. Résultat attendu (premier niveau de correction)
+### 6. Correction simple (premier niveau de correction)
 
-`buildExpectedResult` décrit, en données sans couleur, ce que l'élève voit d'abord : `3 + 5 ≠ 9`
-puis `= 8` encadré, l'énoncé rempli par les solutions, « Ta réponse : » case par case, les choix
-d'une case choix (bon / coché à tort / oublié, à leur place dans l'énoncé), les remarques de forme. Spécification R1–R10 :
+`buildSimpleCorrection` décrit, en données sans couleur, ce que l'élève voit d'abord : `3 + 5 ≠ 9`
+puis `= 8` encadré, les **lignes de l'énoncé qui portent une case** remplies par les solutions
+(`keepBlankLines` : un bloc insécable, formule `$$…$$` sur plusieurs lignes, tableau, bloc ```choix,
+est gardé entier ; `contextRemoved` dit si des lignes sans case ont été retirées), « Ta réponse : »
+réduit aux **valeurs** de l'élève séparées par « ; » (`yourAnswerMarkdown`), les choix d'une case
+choix (bon / coché à tort / oublié, à leur place dans les lignes à case), les remarques de forme.
+L'énoncé entier est au recto de la carte (décision « une seule carte » du 2026-12-15, journal
+[corrections-modeles](../wip/corrections-modeles-progress.md)) ; la carte des listes de résultats
+(`CorrectionCard`) le montre au-dessus, sans ses blocs choix, tant qu'elle n'a pas de recto
+d'énoncé. Banc d'essai : `/dev/correction-simple`. Spécification d'origine R1–R10 :
 [resultat-attendu-progress](../archive/wip/resultat-attendu-progress.md). Pur et sans exception
-(R10). Rendu par `ExpectedResultView.svelte` ; la réponse de l'élève passe par
+(R10). Rendu par `SimpleCorrectionView.svelte` ; la réponse de l'élève passe par
 `student-answer-safety.ts` dès qu'elle s'affiche chez un autre (copie lue par le prof).
 Réponse attendue seule (R8, R10, opération posée) : `studentContext` dit comment écrire la réponse
 de l'élève, `math` (LaTeX neutralisé, rendu en formule : `224{,}41`, `\text{(nombre mal placé)}` de
 l'outil 119) ou `text` (case graphique ou texte, écrite telle quelle) ; écart V280, 2026-12-10.
 
-Cadre de la solution (`colorLatex(…, boxed)` de `expected-result-markdown.ts`) : coins arrondis,
+Cadre de la solution (`colorLatex(…, boxed)` de `simple-correction-markdown.ts`) : coins arrondis,
 couleur du statut. Il n'est pas dans le LaTeX : la solution est marquée `\class{cadre-mesure}`
 (`framedLatex`, `src/lib/utils/measured-frame-latex.ts`) et le cadre est mesuré puis dessiné à
 l'écran par `MathInline` (voir [ubumark.md](ubumark.md), « Cadre mesuré »). MathLive 0.111.4 retire
@@ -2547,11 +2554,11 @@ l'élève en gris, sans verdict ni bonne droite (`FigureAnswer` avec `work`) ; �
 aucun tracé. » sans tracé ; la figure de départ seule sans réponse (R9). Son bloc sort de l'énoncé
 rempli (`withoutFigureCases`). Même ligne à l'entraînement, à la Course et dans la copie (carte
 commune). À l'écran, après « Valider », ses traits restent gris (`FigureACompleterView`, `droite-travail`).
-Garde : `expected-result-figure-de-travail.test.ts`.
+Garde : `simple-correction-figure-de-travail.test.ts`.
 
 Case « choix » : le bloc reste **à sa place** dans l'énoncé rempli ; la ligne `filled-statement`
 porte `choiceCases` (par case : ses choix, leurs statuts, ordre affiché). À l'écran,
-`ExpectedResultView` les pose par `ChoiceCasesScope` (contexte `choice-case-results`) et le bloc
+`SimpleCorrectionView` les pose par `ChoiceCasesScope` (contexte `choice-case-results`) et le bloc
 (`ChoiceBlock` → `ChoiceList`) les affiche. « Ta réponse » est
 écrite sans les blocs choix (`withoutChoiceCases`), et omise s'il ne reste aucune autre case :
 les choix ne sont jamais montrés deux fois. `CorrectionCard` pose aussi les bons choix de la
@@ -2801,7 +2808,7 @@ Règle commune : **TDD collaboratif** (comportements en français validés par D
 (jugement pur) ; une branche dans `judgeSingleBlank` (appelé par `validateSingleBlank`) **après**
 la garde de complexité (avant seulement si le juge mesure lui-même chaque morceau, comme
 `resolution`), et une dans `validateBlankValue` (valeur seule, cases dans le désordre) ; un
-clavier branché dans `FillBlanksInput.svelte` ; le rendu dans `expected-result.ts` ; les champs
+clavier branché dans `FillBlanksInput.svelte` ; le rendu dans `simple-correction.ts` ; les champs
 publics dans `public-question.ts` ; l'éditeur (`QuestionTemplateForm.svelte`,
 `SharedFieldsEditor.svelte`). Modèles : les lots `reponse-*` archivés (intervalles, équation,
 vecteur) et `case-primitive-ed-progress.md`.

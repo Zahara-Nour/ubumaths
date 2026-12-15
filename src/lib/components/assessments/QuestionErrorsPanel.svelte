@@ -19,7 +19,7 @@
 	import CorrectionCard from '#lib/components/questions/CorrectionCard.svelte';
 	import InlineMarkdown from '#lib/components/markdown/InlineMarkdown.svelte';
 	import { blankErrorKindLabel } from '#lib/questions/error-kinds.ts';
-	import { remarkSegments } from '#lib/questions/expected-result-markdown.ts';
+	import { remarkSegments } from '#lib/questions/simple-correction-markdown.ts';
 	import type {
 		EvaluationQuestionErrors,
 		QuestionErrorGroup

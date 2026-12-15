@@ -360,7 +360,7 @@ describe('ClassroomSeries — fin de série', () => {
 		);
 		// Verso = résultat attendu (lot 3, R14)
 		const answer = corrections?.querySelector<HTMLElement>(
-			'.flip-card-back [data-testid="expected-result"]'
+			'.flip-card-back [data-testid="simple-correction"]'
 		);
 		expect(answer?.querySelector('math-span')?.textContent).toContain('160');
 		expect(corrections?.textContent).not.toContain('undefined');
