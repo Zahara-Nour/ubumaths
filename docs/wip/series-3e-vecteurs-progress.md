@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après #4105._
+_Mis à jour le 2026-12-15, fichier des séries prêt._
 
-- **État** : 19 brouillons créés en prod (ids dans `scripts/questions/3-series-vecteurs/`), rangés (#4105 appliquée,
-  vérifié en prod : 19 nœuds, 19 tags) · **Prochaine action** : relecture dans `/dev/modeles?noeud=3&statut=draft`, publication par David, fichier des séries
-  (worktree `series-3e-vecteurs-fichier`) · **En attente de David** : `publier-lot --publier` (relecture validée, simulation : 19 passent)
-  · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retirés au merge).
+- **État** : 19 modèles publiés ; fichier des séries `scripts/series/chapitres/3-vecteurs.json` (générateur
+  `docs/wip/questions/series-3e-vecteurs-fichier.py`), worktree `../ubumaths-wt-series-3e-vecteurs-fichier`, branche
+  `feat/series-3e-vecteurs-fichier` (commit local) ; simulation prod : 17 séries prêtes (95 questions, 0 chapitre lié) ;
+  essai local fait · **Prochaine action** : après `--publier` de David, vérifier en prod, commiter les ids, PR, merge,
+  puis finir (§ 6 du skill) · **En attente de David** : `creer-series-chapitre --publier` (chemins absolus du worktree)
+  · **Pièges en cours** : aucun · **Worktree / branche** : ci-dessus.
 
 ---
 
@@ -202,3 +204,8 @@ dans `/dev/modeles`, publication par David ; puis le fichier des séries.
   conformes ; vérifié en prod (e7ef2835 : 3 cases avec erreurs prévues, 95bea43b : 1). Relecture demandée.
 - 2026-12-15 : « je valide » : relecture des 19 brouillons validée. `publier-lot` simulé : 19 passent le contrôle ;
   `garde-niveaux-tags` : aucun niveau manquant. Publication demandée à David.
+- 2026-12-15 : David publie les 19 modèles (19/19, statut relu). Fichier des séries généré depuis la composition
+  (cartes en tête des séries de Cours) ; simulation prod : 17 prêtes. Essai local (copie aux ids locaux, chapitre
+  d'essai dans une classe de 3e lié au vrai modèle) : 17 enregistrées, rattachées, publiées ; relance sans écriture ;
+  page du prof vue (`--ordi`) : Préparation dans sa section, deux parties, groupes, bilans en fin de partie, tableau
+  du prof, 0 erreur de console. `--publier` demandé à David.

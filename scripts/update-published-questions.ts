@@ -42,7 +42,7 @@
  *          pourcentages-erreurs-6, trigo-erreurs-tspe, equations-erreurs-3, symetrie-erreurs-6,
  *          series-2de-variations, integration-erreurs-tcomp, equa-diff-erreurs-tspe,
  *          vecteurs-erreurs-3, perimetres-aires-erreurs-6, series-2de-statistiques,
- *          densite-erreurs-tcomp
+ *          densite-erreurs-tcomp, integrales-erreurs-tspe
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -779,6 +779,16 @@ const EQUA_DIFF_ERREURS_TSPE: readonly string[] = [
 	'e02fb162-ca4e-417c-ae37-e39a3798f16c' // T_SPE « Solution de y′ = ay + f à partir d'une solution particulière »
 ];
 
+const INTEGRALES_ERREURS_TSPE: readonly string[] = [
+	'fc2ea212-c23b-407a-b4b7-6f3a48b40ef5', // T_SPE « Intégration par parties »
+	'e68152f7-f990-4788-ae8f-0e49ec6e2778', // T_SPE « Linéarité de l'intégrale »
+	'fafe2d94-06f5-43b4-b720-611708835b2b', // T_SPE « Majorer une intégrale par une autre fonction »
+	'6035aa61-12d4-4a6e-82b1-9455d46fae82', // T_SPE « Suite d'intégrales »
+	'c9cd3e4e-acdf-4696-bf88-6f958e786de5', // T_SPE « Méthode des milieux en Python »
+	'22f0fe4b-59dd-4750-ac1b-78417647246b', // T_SPE « Approcher une aire par deux suites adjacentes »
+	'a4fab858-4011-4fda-9dec-5a3550ffa589' // T_SPE « Encadrer Hₙ par des intégrales »
+];
+
 const BINOMIALE_ERREURS_TSPE: readonly string[] = [
 	'13e2d419-770b-4e97-a2f8-972d467cf2fc', // T_SPE,T_COMP « Loi géométrique : P(X = k), P(X ⩽ k), P(X > k) »
 	'570f91d5-75e6-4af8-b22b-67fae6c4bde1', // 1_SPE « Probabilité d'un événement du type X ≥ a, X < a ou a ≤ X ≤ b »
@@ -1142,6 +1152,10 @@ const LOTS: Record<string, Lot> = {
 	'equa-diff-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-equa-diff-erreurs',
 		cibles: EQUA_DIFF_ERREURS_TSPE
+	},
+	'integrales-erreurs-tspe': {
+		dossier: 'scripts/questions/tspe-series-integrales-erreurs',
+		cibles: INTEGRALES_ERREURS_TSPE
 	},
 	'binomiale-erreurs-tspe': {
 		dossier: 'scripts/questions/tspe-series-binomiale-erreurs',
