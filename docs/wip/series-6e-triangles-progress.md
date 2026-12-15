@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, brouillons créés, migration de rangement écrite._
+_Mis à jour le 2026-12-15, migration de rangement appliquée en prod._
 
-- **État** : 23 brouillons en prod (ids commités) ; migration `20261215140436_…_6_series_triangles_rangement_tags`
-  écrite, test vert, audit sans finding bloquant · **Prochaine action** : verdict de l'audit, PR de rangement, merge,
-  puis `db:migrate` (David) et relecture `/dev/modeles` · **En attente de David** :
-  `update-published-questions --lot triangles-erreurs-6 --publier` (depuis le dépôt principal, lot sur `main`) ;
-  question d'accès de la migration (personne ne gagne d'accès) · **Pièges en cours** : 0 chapitre de classe lié ·
-  **Worktree / branche** : `../ubumaths-wt-series-6e-triangles-rangement`, `feat/series-6e-triangles-rangement`.
+- **État** : 23 brouillons rangés en prod (« triangles », un tag chacun) ; erreurs prévues des 3 publiés écrites ·
+  **Prochaine action** : après la relecture, simulation `publier-lot`, puis fichier des séries dans un worktree neuf
+  (`../ubumaths-wt-series-6e-triangles-fichier`) · **En attente de David** : relecture (validation 4) des 23
+  brouillons dans `/dev/modeles?noeud=6&statut=draft` · **Pièges en cours** : 0 chapitre de classe lié ; worktree
+  détaché `../ubumaths-wt-series-6e-triangles-migrate` (lien Supabase copié) à retirer · **Worktree / branche** :
+  aucun chantier ouvert.
 
 ---
 
@@ -243,6 +243,12 @@ Générateurs `questions/series-6e-triangles.py` (23 neufs, préfixes `A-` à `G
   6-176 (calculer un angle), 6-177, 6-178, 6-207 (cercle circonscrit) ; test `migrations-rangement-tags` vert.
 - `security-auditor` : aucun finding bloquant (même gabarit que la migration de l'algèbre, 23 ids seuls touchés,
   gardes vérifiées sur la prod, aucun accès gagné).
+- `update-published-questions --lot triangles-erreurs-6 --publier` (David) : 3 modèles modifiés, relus conformes,
+  toujours publiés.
+- Question d'accès : David d'accord (personne ne gagne d'accès). PR #4142 mergée.
+- `db:migrate` (David), depuis un worktree détaché sur `origin/main` (le dépôt principal, occupé par une autre session,
+  était en retard) : il a poussé aussi `20261215125439_questions_2de_series_droites_rangement_tags` (session des
+  droites de 2de, mergée). Vérifié en prod : 23 brouillons sous « triangles », 23 tags.
 
 ## Journal
 
@@ -251,3 +257,4 @@ Générateurs `questions/series-6e-triangles.py` (23 neufs, préfixes `A-` à `G
 - 2026-12-15 : phases 0 validées ; lot écrit (23 neufs, erreurs de 3 publiés), specs vertes, essai local, aperçus vus.
 - 2026-12-15 : PR du lot #4138 mergée ; worktree de rangement ouvert.
 - 2026-12-15 : 23 brouillons créés en prod (David) ; migration de rangement écrite, test vert.
+- 2026-12-15 : erreurs des publiés écrites ; PR #4142 mergée ; `db:migrate` fait, rangement vérifié en prod.
