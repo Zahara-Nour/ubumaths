@@ -5,8 +5,10 @@
 	},
 	"grade": "2",
 	"niveauxPreparation": ["4", "3"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "1796ce1d-f948-4008-a4c8-ba2e7ccaffbb",
 			"title": "2nde · Fonction carré : courbe, signe, variations · Cours",
 			"series_type": "course",
 			"notion": "Fonction carré",
@@ -51,6 +53,7 @@
 			]
 		},
 		{
+			"id": "3af0e8b4-0bac-46bb-8655-b7e969e5f070",
 			"title": "2nde · Fonction carré : courbe, signe, variations · Démonstrations",
 			"series_type": "proofs",
 			"notion": "Fonction carré",
@@ -74,6 +77,7 @@
 			]
 		},
 		{
+			"id": "8160d803-1fe4-44e9-ac85-89727f5a239f",
 			"title": "2nde · Fonction carré : courbe, signe, variations · Applications",
 			"series_type": "applications",
 			"notion": "Fonction carré",
@@ -112,6 +116,7 @@
 			]
 		},
 		{
+			"id": "98457d36-0204-4da0-8256-995951a18130",
 			"title": "2nde · x² = k et x² < k · Méthodes",
 			"series_type": "methods",
 			"notion": "x² = k, x² < k",
@@ -129,6 +134,7 @@
 			]
 		},
 		{
+			"id": "62769641-e1fe-4c23-87ba-97c12c5eaf77",
 			"title": "2nde · x² = k et x² < k · Applications",
 			"series_type": "applications",
 			"notion": "x² = k, x² < k",
@@ -165,6 +171,7 @@
 			]
 		},
 		{
+			"id": "dab0f172-cb24-45ec-bfc9-4141526bec7e",
 			"title": "2nde · Fonction carré · Bilan",
 			"series_type": "review",
 			"notion": "Fonction carré",
@@ -240,6 +247,7 @@
 			]
 		},
 		{
+			"id": "b11f89dc-f3d8-4c6f-bd72-f809baabc6cc",
 			"title": "2nde · Fonction inverse : courbe, signe, variations · Cours",
 			"series_type": "course",
 			"notion": "Fonction inverse",
@@ -277,6 +285,7 @@
 			]
 		},
 		{
+			"id": "ac35950a-10f6-45e6-9604-2a6c3e104285",
 			"title": "2nde · Fonction inverse : courbe, signe, variations · Démonstrations",
 			"series_type": "proofs",
 			"notion": "Fonction inverse",
@@ -294,6 +303,7 @@
 			]
 		},
 		{
+			"id": "8f4b21ee-3bb7-4fa8-83c6-e4d23a3dace1",
 			"title": "2nde · Fonction inverse : courbe, signe, variations · Applications",
 			"series_type": "applications",
 			"notion": "Fonction inverse",
@@ -319,6 +329,7 @@
 			]
 		},
 		{
+			"id": "5f4b39eb-ce3a-4d36-a0fc-fc0dc6945f1b",
 			"title": "2nde · 1/x = k et 1/x < k · Méthodes",
 			"series_type": "methods",
 			"notion": "1/x = k, 1/x < k",
@@ -336,6 +347,7 @@
 			]
 		},
 		{
+			"id": "a3bf34df-925d-4af5-8a92-62144b99ab49",
 			"title": "2nde · 1/x = k et 1/x < k · Applications",
 			"series_type": "applications",
 			"notion": "1/x = k, 1/x < k",
@@ -371,6 +383,7 @@
 			]
 		},
 		{
+			"id": "c96cc487-ee66-4003-8b96-1e58feb6934a",
 			"title": "2nde · Fonction inverse · Bilan",
 			"series_type": "review",
 			"notion": "Fonction inverse",
@@ -432,6 +445,7 @@
 			]
 		},
 		{
+			"id": "f341cad6-d2fa-4ecf-8bb7-ef188495a6c2",
 			"title": "2nde · Fonction valeur absolue : courbe, signe, variations · Cours",
 			"series_type": "course",
 			"notion": "Fonction valeur absolue",
@@ -470,6 +484,7 @@
 			]
 		},
 		{
+			"id": "e42546e2-48db-4f51-b1bc-78bede08ad53",
 			"title": "2nde · Fonction valeur absolue : courbe, signe, variations · Applications",
 			"series_type": "applications",
 			"notion": "Fonction valeur absolue",
@@ -502,6 +517,7 @@
 			]
 		},
 		{
+			"id": "019d03fb-d7f1-451b-8c1d-85ef387008fa",
 			"title": "2nde · |x| = k et |x| < k · Applications",
 			"series_type": "applications",
 			"notion": "équations et inéquations",
@@ -537,6 +553,7 @@
 			]
 		},
 		{
+			"id": "4c866211-9c74-4189-a98a-c95b56f16a1f",
 			"title": "2nde · Fonction valeur absolue · Bilan",
 			"series_type": "review",
 			"notion": "Fonction valeur absolue",
@@ -593,6 +610,7 @@
 			]
 		},
 		{
+			"id": "e76968aa-fa1f-4386-9718-a5938e29a586",
 			"title": "2nde · Fonction racine carrée · Cours",
 			"series_type": "course",
 			"notion": "Fonction racine carrée",
@@ -616,6 +634,7 @@
 			]
 		},
 		{
+			"id": "aba17e43-cefb-4278-ae34-6038354478de",
 			"title": "2nde · Fonction racine carrée · Applications",
 			"series_type": "applications",
 			"notion": "Fonction racine carrée",
@@ -651,6 +670,7 @@
 			]
 		},
 		{
+			"id": "151435ed-d41f-4893-a500-ef2ce8f22df3",
 			"title": "2nde · Fonction cube · Cours",
 			"series_type": "course",
 			"notion": "Fonction cube",
@@ -674,6 +694,7 @@
 			]
 		},
 		{
+			"id": "17281ef1-dd26-4b8b-a680-7a2078ee615c",
 			"title": "2nde · Fonction cube · Applications",
 			"series_type": "applications",
 			"notion": "Fonction cube",
@@ -709,6 +730,7 @@
 			]
 		},
 		{
+			"id": "66fc81e3-630e-42fd-b110-cabf4ce410a5",
 			"title": "2nde · Fonctions racine carrée et cube · Pour aller plus loin · Applications",
 			"series_type": "applications",
 			"notion": "Fonction racine carrée",
@@ -726,6 +748,7 @@
 			]
 		},
 		{
+			"id": "eb797e4b-5781-4e27-b364-3bf139354569",
 			"title": "2nde · Fonctions racine carrée et cube · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions",
@@ -797,6 +820,7 @@
 			]
 		},
 		{
+			"id": "7e36b5db-1c2f-4e69-97d3-f1b3f1c479c5",
 			"title": "2nde · Signe et comparaison des images · Cours",
 			"series_type": "course",
 			"notion": "Généralités sur les fonctions",
@@ -827,6 +851,7 @@
 			]
 		},
 		{
+			"id": "e095ce33-e128-4297-9f17-1ee3d8cc0f31",
 			"title": "2nde · Signe et comparaison des images · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les fonctions",
@@ -844,6 +869,7 @@
 			]
 		},
 		{
+			"id": "1837bad5-e9a0-4bc8-a966-afd82dcd6f76",
 			"title": "2nde · Signe et comparaison des images · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les fonctions",
@@ -880,6 +906,7 @@
 			]
 		},
 		{
+			"id": "f6664757-34d7-432f-8434-0e2f35959b99",
 			"title": "2nde · Se ramener à une fonction de référence · Applications",
 			"series_type": "applications",
 			"notion": "équations et inéquations f(x) = k",
@@ -903,6 +930,7 @@
 			]
 		},
 		{
+			"id": "4184980a-65cc-4810-b0f9-d7fbafb33671",
 			"title": "2nde · Se ramener à une fonction de référence · Problèmes",
 			"series_type": "problems",
 			"notion": "équations et inéquations f(x) = k",
@@ -920,6 +948,7 @@
 			]
 		},
 		{
+			"id": "ad8f0da7-7b4c-446a-b5f4-0565f1dc425b",
 			"title": "2nde · Comparer et modéliser · Bilan",
 			"series_type": "review",
 			"notion": "Généralités sur les fonctions",
@@ -993,6 +1022,7 @@
 			]
 		},
 		{
+			"id": "7ef99a76-4a62-405c-b863-4b46af757a58",
 			"title": "2nde · Préparation · Carrés, racines carrées et inverses (4e, 3e)",
 			"section": "Préparation",
 			"items": [
