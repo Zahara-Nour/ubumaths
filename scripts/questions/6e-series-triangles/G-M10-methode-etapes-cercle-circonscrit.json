@@ -1,0 +1,56 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-207"
+	},
+	"title": "Méthode : construire le cercle circonscrit",
+	"description": "Étapes à ranger : médiatrice de [AB], médiatrice de [BC], O à l'intersection, cercle de centre O passant par A",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut construire le cercle circonscrit au triangle $ABC$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Tracer la médiatrice du côté $[AB]$\n- Tracer la médiatrice du côté $[BC]$\n- Nommer $O$ le point d'intersection des deux médiatrices\n- Tracer le cercle de centre $O$ qui passe par $A$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le centre du cercle est à la même distance des trois sommets : il est sur les médiatrices. Deux suffisent pour le trouver.",
+					"On trace le cercle de centre $O$ et de rayon $OA$ : il passe aussi par $B$ et $C$."
+				]
+			},
+			"hint": "On ne peut pas tracer le cercle sans connaître son centre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

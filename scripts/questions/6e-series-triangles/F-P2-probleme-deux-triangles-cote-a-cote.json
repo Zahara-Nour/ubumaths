@@ -1,0 +1,244 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-176"
+	},
+	"title": "Problème : deux triangles côte à côte",
+	"description": "Problème : deux triangles côte à côte, A, B, C alignés ; ABD par la somme, DBC par l'angle plat, BDC par la somme (mesures tirées ; 3 erreurs prévues par case)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les points $A$, $B$ et $C$ sont alignés. Dans le triangle $ABD$, $\\widehat{BAD}={{a}}^\\circ$ et $\\widehat{ADB}={{d}}^\\circ$. Dans le triangle $BCD$, $\\widehat{BCD}={{c}}^\\circ$.\n\n```figure\nfenetre: -1 ; 11 ; -1 ; 5\ngrille: non\ndescription: Trois points A, B, C alignés et un point D au-dessus de B : les triangles ABD et BCD côte à côte. Les angles connus sont marqués en A, en D (angle ADB) et en C. La figure n'est pas en vraie grandeur.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas\")\nC = point(10, 0, etiquette=\"bas-droite\")\nD = point(4, 4, etiquette=\"haut\")\nsegment(A, C, couleur=\"noir\", epaisseur=2)\nsegment(A, D, couleur=\"noir\", epaisseur=2)\nsegment(D, B, couleur=\"noir\", epaisseur=2)\nsegment(D, C, couleur=\"noir\", epaisseur=2)\nangle(B, A, D, arcRadiusPx=30)\nangle(A, D, B, arcRadiusPx=26)\nangle(D, C, A, arcRadiusPx=30)\nTA = point(1.4, 0.55, visible=faux)\ntexte(TA, \"{{a}}°\")\nTD = point(3.75, 2.9, visible=faux)\ntexte(TD, \"{{d}}°\")\nTC = point(8.6, 0.4, visible=faux)\ntexte(TC, \"{{c}}°\")\n```\n\n$\\widehat{ABD}$ mesure $?^\\circ$.\n\n$\\widehat{DBC}$ mesure $?^\\circ$.\n\n$\\widehat{BDC}$ mesure $?^\\circ$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "30..60"
+				},
+				{
+					"name": "d",
+					"expression": "40..80"
+				},
+				{
+					"name": "c",
+					"expression": "30..60"
+				}
+			],
+			"conditions": ["a!=d", "a+d!=90", "2*a+d!=180", "a+2*d!=180", "2*(a+d)!=180+c", "a+d+c<170"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:180-a-d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-a}}",
+							"message": "Tu n'as retiré que l'angle en $A$ : dans le triangle $ABD$, retire aussi l'angle en $D$.",
+							"label": "180 − a"
+						},
+						{
+							"answer": "{{eval:180-d}}",
+							"message": "Tu n'as retiré que l'angle en $D$ : dans le triangle $ABD$, retire aussi l'angle en $A$.",
+							"label": "180 − d"
+						},
+						{
+							"answer": "{{eval:a+d}}",
+							"message": "Tu as ajouté les deux angles connus. L'angle cherché est ce qu'il reste de $180^\\circ$ quand on les retire.",
+							"label": "a + d"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a+d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-a-d}}",
+							"message": "Tu as recopié l'angle $\\widehat{ABD}$. Les points $A$, $B$, $C$ sont alignés : $\\widehat{ABD}$ et $\\widehat{DBC}$ forment un angle plat.",
+							"label": "ABD recopié"
+						},
+						{
+							"answer": "{{eval:180+a+d}}",
+							"message": "Tu as retiré $\\widehat{ABD}$ de $360^\\circ$ : les deux angles forment un angle **plat**, de $180^\\circ$.",
+							"label": "360 − ABD"
+						},
+						{
+							"answer": "{{eval:180-a}}",
+							"message": "Tu as retiré l'angle en $A$ de $180^\\circ$. C'est $\\widehat{ABD}$, l'angle voisin en $B$, qui forme un angle plat avec $\\widehat{DBC}$.",
+							"label": "180 − a"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:180-a-d-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:180-c}}",
+							"message": "Tu n'as retiré que l'angle en $C$ : dans le triangle $BCD$, retire aussi l'angle en $B$, $\\widehat{DBC}$.",
+							"label": "180 − c"
+						},
+						{
+							"answer": "{{eval:180-a-d}}",
+							"message": "Tu as oublié l'angle en $C$ : dans le triangle $BCD$, retire les deux angles en $B$ et en $C$.",
+							"label": "180 − DBC"
+						},
+						{
+							"answer": "{{eval:a+d-c}}",
+							"message": "Tu as pris $\\widehat{ABD}$ pour l'angle en $B$ du triangle $BCD$ : cet angle est $\\widehat{DBC}$.",
+							"label": "180 − c − ABD"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Dans le triangle $ABD$** : $\\widehat{ABD}=180^\\circ-{{a}}^\\circ-{{d}}^\\circ=\\textcolor{{{color:primary.0}}}{{{eval:180-a-d}}^\\circ}$.",
+					"**L'angle plat** : $A$, $B$, $C$ sont alignés, donc $\\widehat{ABD}+\\widehat{DBC}=180^\\circ$ et $\\widehat{DBC}=180^\\circ-{{eval:180-a-d}}^\\circ=\\textcolor{{{color:primary.0}}}{{{eval:a+d}}^\\circ}$.",
+					"**Dans le triangle $BCD$** : $\\widehat{BDC}=180^\\circ-{{eval:a+d}}^\\circ-{{c}}^\\circ=\\textcolor{{{color:primary.0}}}{{{eval:180-a-d-c}}^\\circ}$."
+				]
+			},
+			"hint": "Commence par le triangle $ABD$, dont tu connais deux angles. Puis regarde l'angle plat en $B$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 80, 100, 35",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"d": "60",
+				"c": "45"
+			},
+			"answers": ["80", "100", "35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu n'as retiré que l'angle en $A$ : dans le triangle $ABD$, retire aussi l'angle en $D$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"d": "60",
+				"c": "45"
+			},
+			"answers": ["140", "100", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré que l'angle en $A$ : dans le triangle $ABD$, retire aussi l'angle en $D$."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu n'as retiré que l'angle en $D$ : dans le triangle $ABD$, retire aussi l'angle en $A$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"d": "60",
+				"c": "45"
+			},
+			"answers": ["120", "100", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré que l'angle en $D$ : dans le triangle $ABD$, retire aussi l'angle en $A$."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as ajouté les deux angles connus. L'angle cherché est ce qu'il reste de $180^\\circ$ quand on les retire.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"d": "60",
+				"c": "45"
+			},
+			"answers": ["100", "100", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les deux angles connus. L'angle cherché est ce qu'il reste de $180^\\circ$ quand on les retire."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as recopié l'angle $\\widehat{ABD}$. Les points $A$, $B$, $C$ sont alignés : $\\widehat{ABD}$ et $\\widehat{DBC}$ forment un angle plat.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"d": "60",
+				"c": "45"
+			},
+			"answers": ["80", "80", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'angle $\\widehat{ABD}$. Les points $A$, $B$, $C$ sont alignés : $\\widehat{ABD}$ et $\\widehat{DBC}$ forment un angle plat."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as retiré $\\widehat{ABD}$ de $360^\\circ$ : les deux angles forment un angle **plat**, de $180^\\circ$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"d": "60",
+				"c": "45"
+			},
+			"answers": ["80", "280", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré $\\widehat{ABD}$ de $360^\\circ$ : les deux angles forment un angle **plat**, de $180^\\circ$."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as retiré l'angle en $A$ de $180^\\circ$. C'est $\\widehat{ABD}$, l'angle voisin en $B$, qui forme un angle plat avec $\\widehat{DBC}$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"d": "60",
+				"c": "45"
+			},
+			"answers": ["80", "140", "35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré l'angle en $A$ de $180^\\circ$. C'est $\\widehat{ABD}$, l'angle voisin en $B$, qui forme un angle plat avec $\\widehat{DBC}$."
+			}
+		},
+		{
+			"description": "Case 3, erreur prévue : Tu n'as retiré que l'angle en $C$ : dans le triangle $BCD$, retire aussi l'angle en $B$, $\\widehat{DBC}$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"d": "60",
+				"c": "45"
+			},
+			"answers": ["80", "100", "135"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré que l'angle en $C$ : dans le triangle $BCD$, retire aussi l'angle en $B$, $\\widehat{DBC}$."
+			}
+		},
+		{
+			"description": "Case 3, erreur prévue : Tu as oublié l'angle en $C$ : dans le triangle $BCD$, retire les deux angles en $B$ et en $C$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"d": "60",
+				"c": "45"
+			},
+			"answers": ["80", "100", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié l'angle en $C$ : dans le triangle $BCD$, retire les deux angles en $B$ et en $C$."
+			}
+		},
+		{
+			"description": "Case 3, erreur prévue : Tu as pris $\\widehat{ABD}$ pour l'angle en $B$ du triangle $BCD$ : cet angle est $\\widehat{DBC}$.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"d": "60",
+				"c": "45"
+			},
+			"answers": ["80", "100", "55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris $\\widehat{ABD}$ pour l'angle en $B$ du triangle $BCD$ : cet angle est $\\widehat{DBC}$."
+			}
+		}
+	]
+}

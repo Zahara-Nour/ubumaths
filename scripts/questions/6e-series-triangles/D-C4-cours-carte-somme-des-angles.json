@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-175"
+	},
+	"title": "Cours : la somme des angles d'un triangle",
+	"description": "Carte de cours : la somme des angles d'un triangle vaut 180 degrés, exemple, au plus un angle droit ou obtus",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que vaut la somme des mesures des trois angles d'un triangle ?\n\n```figure\nfenetre: -1 ; 7 ; -1 ; 5.2\ngrille: non\ndescription: Un triangle ABC : l'angle en A mesure 50 degrés, l'angle en B 60 degrés, l'angle en C 70 degrés.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(6, 0, etiquette=\"bas-droite\")\nC = point(3.55, 4.24, etiquette=\"haut\")\npolygone(A, B, C, couleur=\"noir\", epaisseur=2)\nangle(B, A, C, arcRadiusPx=30)\nangle(C, B, A, arcRadiusPx=30)\nangle(A, C, B, arcRadiusPx=26)\nTA = point(1.09, 0.51, visible=faux)\ntexte(TA, \"50°\")\nTB = point(4.96, 0.6, visible=faux)\ntexte(TB, \"60°\")\nTC = point(3.45, 3.14, visible=faux)\ntexte(TC, \"70°\")\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Dans **tout** triangle, la somme des mesures des trois angles est $\\textcolor{{{color:primary.0}}}{180^\\circ}$ : $\\widehat{A}+\\widehat{B}+\\widehat{C}=180^\\circ$, quelle que soit la taille du triangle.",
+					"Exemple : $50^\\circ+60^\\circ+70^\\circ=180^\\circ$. Mis bout à bout, les trois angles forment un angle plat.",
+					"Conséquence : un triangle a **au plus un** angle droit ou obtus ; ses deux autres angles sont aigus."
+				]
+			},
+			"hint": "Ajoute les trois mesures de la figure."
+		}
+	],
+	"testSpecs": []
+}

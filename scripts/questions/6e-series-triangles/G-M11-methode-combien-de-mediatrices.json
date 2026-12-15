@@ -1,0 +1,70 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-177"
+	},
+	"title": "Méthode : combien de médiatrices tracer ?",
+	"description": "Choix : deux médiatrices suffisent, la troisième passe par leur point commun (pièges : trois, une, le milieu d'un côté)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour trouver le centre du cercle circonscrit au triangle $ABC$, combien de médiatrices faut-il tracer au moins ?\n\n```choix\n- Deux\n- Trois\n- Une seule\n- Aucune : le centre est le milieu d'un côté\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux médiatrices se coupent en un point $O$. Les trois médiatrices d'un triangle se coupent en un même point : la troisième passe aussi par $O$.",
+					"Il suffit donc de $\\textcolor{{{color:primary.0}}}{\\text{deux}}$ médiatrices. Une seule ne donne pas un point ; le milieu d'un côté n'est pas à la même distance du troisième sommet, sauf cas particulier."
+				]
+			},
+			"hint": "Combien de droites faut-il pour obtenir un point d'intersection ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "deux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : trois",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

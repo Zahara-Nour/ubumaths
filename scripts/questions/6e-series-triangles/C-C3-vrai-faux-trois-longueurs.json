@@ -1,0 +1,150 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-173"
+	},
+	"title": "Vrai ou faux : trois longueurs, un triangle ?",
+	"description": "Vrai ou faux : trois longueurs ne donnent pas toujours un triangle, arcs qui ne se coupent pas (longueurs tirées), le plus long plus court que les deux autres réunis",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Avec trois longueurs, on peut toujours construire un triangle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Avec $3\\,\\text{cm}$, $4\\,\\text{cm}$ et $8\\,\\text{cm}$, on trace le côté de $8\\,\\text{cm}$ : les arcs de rayons $3\\,\\text{cm}$ et $4\\,\\text{cm}$ ne se rejoignent pas.",
+					"Il n'y a pas de point commun, donc **pas de triangle**."
+				]
+			},
+			"hint": "Essaie avec un très long côté et deux petits."
+		},
+		{
+			"statement": "On trace un segment de ${{c}}\\,\\text{cm}$. Les arcs de cercle de rayons ${{a}}\\,\\text{cm}$ et ${{b}}\\,\\text{cm}$, centrés à ses deux bouts, ne se coupent pas.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "3..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a+b+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les deux rayons réunis font ${{a}}+{{b}}={{eval:a+b}}\\,\\text{cm}$, moins que ${{c}}\\,\\text{cm}$ : les arcs ne se rejoignent pas.",
+					"On ne peut pas construire de triangle de côtés ${{a}}\\,\\text{cm}$, ${{b}}\\,\\text{cm}$ et ${{c}}\\,\\text{cm}$."
+				]
+			},
+			"hint": "Compare la longueur du segment aux deux rayons mis bout à bout."
+		},
+		{
+			"statement": "Si le plus long des trois côtés est plus court que les deux autres réunis, les deux arcs de cercle se coupent et le triangle existe.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Les deux autres côtés, mis bout à bout, dépassent le plus long : les arcs se rejoignent au-dessus du côté tracé.",
+					"Leur point commun est le troisième sommet : le triangle existe."
+				]
+			},
+			"hint": "Pense aux deux arcs centrés aux bouts du plus long côté."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"d": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

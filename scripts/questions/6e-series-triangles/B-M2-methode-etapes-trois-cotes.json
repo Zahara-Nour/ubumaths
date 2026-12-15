@@ -1,0 +1,81 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > triangles",
+		"point": "6-173"
+	},
+	"title": "Méthode : construire un triangle de trois côtés donnés",
+	"description": "Étapes à ranger : [AB], arc de centre A, arc de centre B, C au point commun (longueurs tirées)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut construire le triangle $ABC$ tel que $AB={{a}}\\,\\text{cm}$, $AC={{b}}\\,\\text{cm}$ et $BC={{c}}\\,\\text{cm}$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Tracer le segment $[AB]$ de ${{a}}\\,\\text{cm}$\n- Tracer un arc de cercle de centre $A$ et de rayon ${{b}}\\,\\text{cm}$\n- Tracer un arc de cercle de centre $B$ et de rayon ${{c}}\\,\\text{cm}$\n- Placer $C$ au point commun des deux arcs, puis tracer $[AC]$ et $[BC]$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..7"
+				},
+				{
+					"name": "b",
+					"expression": "3..5"
+				},
+				{
+					"name": "c",
+					"expression": "4..6"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On trace d'abord un côté : les arcs ont besoin de leurs centres $A$ et $B$.",
+					"$C$ est à ${{b}}\\,\\text{cm}$ de $A$ : il est sur l'arc de centre $A$. Il est à ${{c}}\\,\\text{cm}$ de $B$ : il est sur l'arc de centre $B$. Donc $C$ est au point commun des deux arcs."
+				]
+			},
+			"hint": "Les arcs de cercle ont pour centres les deux bouts d'un côté déjà tracé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4",
+				"c": "5"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

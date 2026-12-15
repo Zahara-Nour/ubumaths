@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phases 0 proposées._
+_Mis à jour le 2026-12-15, lot écrit._
 
-- **État** : composition validée (4 × oui) ; phases 0 du lot (23 modèles neufs) et des erreurs prévues (8 cases)
-  proposées · **Prochaine action** : à la validation, worktree `../ubumaths-wt-series-6e-triangles`, générateur
-  `docs/wip/questions/series-6e-triangles.py` · **En attente de David** : les deux phases 0 · **Pièges en cours** : 0
-  chapitre de classe lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phases 0 validées ; lot écrit (23 neufs, erreurs prévues de 3 publiés), specs vertes, essai local ·
+  **Prochaine action** : PR du lot (`feat/series-6e-triangles`), merge ; puis brouillons en prod et erreurs des
+  publiés (David), migration de rangement · **En attente de David** : rien avant le merge · **Pièges en cours** : 0
+  chapitre de classe lié · **Worktree / branche** : `../ubumaths-wt-series-6e-triangles`, `feat/series-6e-triangles`.
 
 ---
 
@@ -199,7 +199,39 @@ remplace par une autre vraie erreur. Ensuite : export, `update-published-questio
 
 Les deux phases 0 (23 modèles neufs ; erreurs prévues de 8 cases) : oui ? Recommandation : oui.
 
+### Réponse de David (2026-12-15)
+
+« oui » : les deux phases 0 validées telles quelles (23 modèles neufs ; erreurs prévues de 8 cases).
+
+## Lot écrit (2026-12-15)
+
+Générateurs `questions/series-6e-triangles.py` (23 neufs, préfixes `A-` à `G-` par groupe) et
+`questions/series-6e-triangles-erreurs.py` (publiés). Sorties `scripts/questions/6e-series-triangles/` (23),
+`…-erreurs/` (3), instantané `…-publies/` (3), lot `triangles-erreurs-6`.
+
+- `question:specs` : code 0 sur les 26 fichiers ; aucun avertissement sur les 23 neufs, ni sur les 8 cases des publiés.
+  Message cassé exprès dans ec11ca90 : spec rouge (8/9, code 1).
+- Tirages énumérés : neufs 39 818 (P1, P2, C3, M6, M9) ; publiés 1 301 : aucune erreur n'égale la bonne réponse,
+  deux erreurs d'une case égales seulement en doublon sans effet (même message, `{{if}}`).
+- Ordre affiché des étapes (`ranger-attendus.ts`) : M2, M3, M10 `['3', '0', '1', '2']`.
+- `create-questions` simulé contre la prod : 23 à créer, 0 en base. Essai local (copie dans le scratchpad) : 23 créés ;
+  aperçus admin de C1, C4, C6, C8, P1, P2, P3 (v2), P4 (`pnpm voir --chrome`) : figures lisibles sur iPhone, 0 erreur
+  de console. En WebKit, la carte de cours s'affiche verso en miroir (artefact de capture connu).
+- Simulation `update-published-questions --lot triangles-erreurs-6` : 3 cibles, seuls `variations` et `testSpecs`
+  changent.
+
+Écarts avec la phase 0 :
+
+- **P2** : tirages restreints par conditions (a ≠ d, a + d ≠ 90, 2a + d ≠ 180, a + 2d ≠ 180, 2(a + d) ≠ 180 + c,
+  a + d + c < 170) au lieu de `{{if}}` : aucune coïncidence, aucune réponse négative.
+- **P3 v2** (toit rectangle isocèle), case « angle à la base » : deux erreurs (90, 60), pas de troisième réelle.
+- **M7** v1 : a ≠ 60 et a ≠ 90 (une option fausse y serait juste) ; v2 : b ≠ 60. **M8** : b ≠ 45.
+- **Publiés** : chaque `{{if}}` reprend valeur et message d'une erreur précédente ; e4b77481 v1 : la première erreur
+  passe de 90 − b à 180 − 2b pour b = 45. 5 tirages n'ont plus qu'une valeur d'erreur (b = 60 ou c = 45 : triangle
+  équilatéral ou rectangle isocèle, où les erreurs se confondent).
+
 ## Journal
 
 - 2026-12-15 : chapitre retrouvé, 7 points, 7 modèles de 6e et 8 de CM exportés et lus ; composition et page publiées.
 - 2026-12-15 : composition validée par David (4 × oui) ; phases 0 du lot et des erreurs prévues proposées.
+- 2026-12-15 : phases 0 validées ; lot écrit (23 neufs, erreurs de 3 publiés), specs vertes, essai local, aperçus vus.

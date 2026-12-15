@@ -44,6 +44,7 @@
  *          vecteurs-erreurs-3, perimetres-aires-erreurs-6, series-2de-statistiques,
  *          densite-erreurs-tcomp, integrales-erreurs-tspe, series-2de-reference,
  *          fonctions-affines-erreurs-3, algebre-erreurs-6, grands-nombres-erreurs-tspe
+ *          triangles-erreurs-6
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1064,6 +1065,14 @@ const ALGEBRE_ERREURS_6: readonly string[] = [
 	'e97ca3dd-6e83-429b-a81c-3f23d55b9a7c' // 6 « Schéma en barres : trois parts avec des écarts »
 ];
 
+/** Chantier `series-6e-triangles` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Calculer un angle sans le mesurer : les triangles » (6e) ; rien d'autre ne change */
+const TRIANGLES_ERREURS_6: readonly string[] = [
+	'7a3e2bc9-bdcc-41b0-b54d-86061d0cba1d', // 6 « Calculer un angle d'un triangle »
+	'e4b77481-eacd-43f6-bf5a-6d7e37057a79', // 6 « Les angles des triangles particuliers »
+	'ec11ca90-97a1-43b3-b36f-65a0e2f17fc8' // 6 « Le cercle circonscrit à un triangle »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1286,6 +1295,10 @@ const LOTS: Record<string, Lot> = {
 	'algebre-erreurs-6': {
 		dossier: 'scripts/questions/6e-series-algebre-erreurs',
 		cibles: ALGEBRE_ERREURS_6
+	},
+	'triangles-erreurs-6': {
+		dossier: 'scripts/questions/6e-series-triangles-erreurs',
+		cibles: TRIANGLES_ERREURS_6
 	}
 };
 
