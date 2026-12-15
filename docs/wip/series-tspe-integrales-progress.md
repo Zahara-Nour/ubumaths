@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, découpage et composition proposés._
+_Mis à jour le 2026-12-15, composition validée, phase 0 du lot proposée._
 
-- **État** : découpage et composition proposés sur une page à cocher (validations 1 et 2 réunies) ; rien d'écrit
-  hors `docs/` · **Prochaine action** : réponse de David aux six questions ci-dessous, puis phase 0 du lot (N1 à N4,
-  erreurs prévues de 7 publiés) dans le worktree `../ubumaths-wt-series-tspe-integrales` · **En attente de David** :
-  validations 1 et 2 · **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 publication) ;
-  `496f958d` (1re spé) a une spec rouge, écarté de la Préparation · **Worktree / branche** : aucun.
+- **État** : découpage et composition validés par David (« oui », six recommandations) ; phase 0 du lot proposée
+  (validation 3) ; rien d'écrit hors `docs/` · **Prochaine action** : réponse de David à la phase 0, puis le lot dans
+  le worktree `../ubumaths-wt-series-tspe-integrales` (générateur de N1 à N4, erreurs prévues des 7 publiés par un
+  agent `pedagogy-expert`) · **En attente de David** : validation 3 · **Pièges en cours** : modèle de chapitre sans
+  chapitre de classe lié (0 publication) ; `496f958d` (1re spé) a une spec rouge, écarté de la Préparation ·
+  **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-15)
 
@@ -94,3 +95,34 @@ chapitre de Tle spé (greppé dans `scripts/series/chapitres/T_SPE-*.json`). Tit
 5. Deux Préparations (`niveauxPreparation: ["5", "1_SPE"]`) : les aires de la Tle comp., et « Dériver un produit
    (rappels de 1re) » pour l'IPP. Recommandation : oui.
 6. N1 à N4 et les erreurs prévues de 7 publiés dans un seul lot. Recommandation : oui.
+
+### Réponse de David (2026-12-15)
+
+« oui » : composition et six recommandations validées telles quelles (validations 1 et 2).
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-15)
+
+Titres greppés en prod : aucun n'existe. Tous `grades: ['T_SPE']`, un point chacun. Cartes = `courseCard` (modèle à
+part, non évaluable). Une case à choix n'a pas d'erreur prévue (outil n° 124) : le piège de chaque option va dans la
+correction.
+
+| N   | Titre                                                  | Série                                    | Forme, contenu                                                                                                                                                                                          | Point (nœud)                       | Erreurs prévues |
+| --- | ------------------------------------------------------ | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | --------------- |
+| N1  | Cours : linéarité et positivité de l'intégrale (carte) | P2 Propriétés · Cours                    | carte, 2 var. : énoncé (∫(αf + βg) = α∫f + β∫g ; a ⩽ b, f ⩾ 0 → ∫ ⩾ 0 ; f ⩽ g → ∫f ⩽ ∫g ; réciproque fausse) ; exemple (∫f = 3, ∫g = −1 → ∫(2f − g) = 7 ; 0 ⩽ x² ⩽ x sur [0 ; 1] → 0 ⩽ ∫x² ⩽ ½)         | TSPE-480 (linéarité)               | — (carte)       |
+| N2  | Cours : l'intégration par parties (carte)              | P3 IPP · Cours                           | carte, 2 var. : énoncé (u, v dérivables, u′, v′ continues : ∫ₐᵇ uv′ = [uv]ₐᵇ − ∫ₐᵇ u′v ; vient de (uv)′ = u′v + uv′) ; exemple ∫₀¹ x eˣ dx = 1                                                          | TSPE-484 (intégration par parties) | — (carte)       |
+| N3  | Méthode : intégration par parties, que poser ?         | P3 IPP · Méthodes, Bilan                 | choix simple, 5 var. : x eˣ → u = x, v′ = eˣ ; ln x → u = ln x, v′ = 1 ; x ln x → u = ln x, v′ = x ; x cos x → u = x, v′ = cos x ; 2x e^(x²) → pas d'IPP, forme u′eᵘ                                    | TSPE-488 (intégration par parties) | — (choix)       |
+| N4  | Méthode : étudier une suite d'intégrales               | P3 Suites d'intégrales · Méthodes, Bilan | choix simple, 3 var. : sens de variation → signe de Iₙ₊₁ − Iₙ, écrit comme une intégrale, par la positivité ; limite → encadrer Iₙ puis gendarmes ; relation entre Iₙ₊₁ et Iₙ → intégration par parties | TSPE-491 (suites d'intégrales)     | — (choix)       |
+
+**Erreurs prévues des 7 publiés** (lot `update-published-questions`, un agent `pedagogy-expert` ; chaque erreur
+parcourue sur les tirages, jamais une qui égale la bonne réponse, sinon gardée par un `{{if}}` ; seules les
+`expectedErrors` et leurs specs changent, contrôlé par script). Pistes, trois par case :
+
+| Modèle     | Cases      | Erreurs prévues (pistes)                                                                                                                                 |
+| ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fc2ea212` | v0 à v3    | v0 : a eᵃ (− ∫ oublié), (a + 1)eᵃ − 1 (signe), (a − 1)eᵃ (F(0) oublié) ; v1 : e, 0, 2e − 1 ; v2 : e²/2, e²/4, (3e² − 1)/4 ; v3 : −2/e, 2/e − 1, −1/e     |
+| `e68152f7` | v0 à v2    | v0 : kp + q (m oublié), p + mq (k oublié), k(p + q) ; v1 : t + p, p − t, t ; v2 : kp + c (c × (b − a) oublié), k(p + c), kp + cb                         |
+| `fafe2d94` | v0 à v2    | v0 : e/n, e, 1/(n + 1) ; v1 : b², b, (b + 1)²/2 ; v2 : 1/3 (∫x² seule), 4/3 (signe), 0                                                                   |
+| `6035aa61` | v0, v2, v3 | v0 : 1/k, 1, k ; v2 : signe de la relation, facteur (n + 1) oublié, indice décalé ; v3 : signe (ln 2 − 1), J₀ ajouté au lieu de retranché, indice décalé |
+| `c9cd3e4e` | v0         | somme à gauche, somme à droite, s sans × h                                                                                                               |
+| `22f0fe4b` | v1 à v3    | v1 : a²/n, a/n, a³ ; v2 : 10ᵖ, a² × 10ᵖ, a³ × 10ᵖ⁻¹ ; v3 : a³, a²/3, a³/2                                                                                |
+| `a4fab858` | v1 à v3    | v1 : N, N − 1 ; v2 : 0, 1/N ; v3 : 0, +∞ (deux erreurs seulement : peu d'erreurs d'élèves vraisemblables sur ces cases)                                  |
