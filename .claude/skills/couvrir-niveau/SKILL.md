@@ -61,7 +61,8 @@ couvre (ce niveau et les suivants) et sa place dans l'ordre des lots. David déc
    plages, niveaux numérotés, forme de réponse, **question d'accès** de la migration. Attendre
    la validation ; consigner les décisions dans le journal.
 2. **Écrire** : script `docs/wip/questions/lot-<x>.py` (gabarit `lot-c.py`) → JSON de
-   `scripts/questions/<niveau>-<lot>/` ; `testSpecs` justes ET erreurs typiques ; **erreurs prévues** des cases (réponse +
+   `scripts/questions/<niveau>-<lot>/` ; **énoncés au plus court** ([enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md) :
+   phrase à trou au lieu d'une question, calcul seul sur sa ligne) ; `testSpecs` justes ET erreurs typiques ; **erreurs prévues** des cases (réponse +
    message à l'élève, `couvrir-un-niveau.md` § 5), proposées par le script, que le prof complète,
    trois par case visées (QCM possible) ; un **coup de pouce** par variation (`hint` ou
    `hintFromFirstStep`, jamais la réponse) ; forme et réglages du modèle selon les faits vérifiés du même § ;

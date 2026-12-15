@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, fichier des séries prêt._
+_Mis à jour le 2026-12-15, séries en prod, #4116 mergée._
 
-- **État** : 19 modèles publiés ; fichier des séries `scripts/series/chapitres/3-vecteurs.json` (générateur
-  `docs/wip/questions/series-3e-vecteurs-fichier.py`), worktree `../ubumaths-wt-series-3e-vecteurs-fichier`, branche
-  `feat/series-3e-vecteurs-fichier` (commit local) ; simulation prod : 17 séries prêtes (95 questions, 0 chapitre lié) ;
-  essai local fait · **Prochaine action** : après `--publier` de David, vérifier en prod, commiter les ids, PR, merge,
-  puis finir (§ 6 du skill) · **En attente de David** : `creer-series-chapitre --publier` (chemins absolus du worktree)
-  · **Pièges en cours** : aucun · **Worktree / branche** : ci-dessus.
+- **État** : 17 séries en prod (`scripts/series/chapitres/3-vecteurs.json`, #4116) ; Préparation de 2de « Vecteurs et
+  translations (3e) » à ouvrir par C3 et C5 (validé par David), worktree `../ubumaths-wt-series-2de-vecteurs-preparation`,
+  branche `feat/series-2de-vecteurs-preparation` (commit local, simulation : + 2 modèles) · **Prochaine action** : après
+  `--publier` de David, vérifier en prod, PR, merge ; puis clore (journal de 3e coché, ligne de 2de, archivage)
+  · **En attente de David** : `creer-series-chapitre --publier` sur `2-vecteurs.json` du worktree · **Pièges en cours** :
+  aucun · **Worktree / branche** : ci-dessus.
 
 ---
 
@@ -209,3 +209,6 @@ dans `/dev/modeles`, publication par David ; puis le fichier des séries.
   d'essai dans une classe de 3e lié au vrai modèle) : 17 enregistrées, rattachées, publiées ; relance sans écriture ;
   page du prof vue (`--ordi`) : Préparation dans sa section, deux parties, groupes, bilans en fin de partie, tableau
   du prof, 0 erreur de console. `--publier` demandé à David.
+- 2026-12-15 : écrit en prod par David : 17 séries enregistrées, 17 rattachées (0 chapitre lié) ; vérifié en prod (aucune
+  sans notion ni partie) ; #4116 mergée. Préparation de 2de « Vecteurs et translations (3e) » : ouverte par C3
+  (`435230fc`) et C5 (`5acd7521`), « oui » de David ; simulation : + 2 modèles ; écriture demandée.

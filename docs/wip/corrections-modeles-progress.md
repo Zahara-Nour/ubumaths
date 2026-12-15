@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, décisions R1–R8 validées par David._
+_Mis à jour le 2026-12-15, étape 1 faite._
 
-- **État** : phase 0 close pour les trois sortes de correction (§ Décisions du 2026-12-15, R1–R8) ; aucun code écrit · **Prochaine action** : étape 1 de l'ordre R8 (règle de rédaction des énoncés : doc + skills qui créent des modèles, commit direct si 100 % doc), puis étape 2 (QA : 7 `feedback` supprimés, 2 énoncés de durées réécrits), une PR par étape · **En attente de David** : rien pour l'étape 1 ; plus tard Q2, Q4, Q5 de l'ancienne phase 0 (Q1 et Q3 dépassées) · **Pièges en cours** : ne pas refaire ce que l'ADR 0017 et Q91–Q101 ont tranché ; vocabulaire R9 : **résultat attendu** = réponses seules, **correction simple** = lignes à cases face à la réponse de l'élève ; `expected-result.ts` construit en fait la correction simple (noms de code à renommer à l'étape 3) ; le journal vit sur `main` (l'exemplaire de la branche est périmé) · **Worktree / branche** : `ubumaths-wt-corrections-modeles` · `feat/corrections-demo` (page de démonstration, sans PR, en retard sur `main` depuis le 2026-11-18) ; une étape avec code → nouveau worktree depuis `origin/main`
+- **État** : phase 0 close (R1–R9) ; **étape 1 faite** (règle de rédaction des énoncés : [enonces-redaction.md](../pratiques/enonces-redaction.md), citée par `couvrir-un-niveau.md` § 5, skills `couvrir-niveau` et `idees-rubrique`, agent `pedagogy-expert` ; calcul seul sur sa ligne rendu au PDF de prod, bon) · **Prochaine action** : étape 2 (R1, QA : 7 `feedback` supprimés des modèles, 2 énoncés de durées réécrits en phrase à trou), migration de contenu, nouveau worktree depuis `origin/main` · **En attente de David** : rien pour l'étape 2 ; plus tard Q2, Q4, Q5 de l'ancienne phase 0 (Q1 et Q3 dépassées) · **Pièges en cours** : ne pas refaire ce que l'ADR 0017 et Q91–Q101 ont tranché ; vocabulaire R9 : **résultat attendu** = réponses seules, **correction simple** = lignes à cases face à la réponse de l'élève ; `expected-result.ts` construit en fait la correction simple (noms de code à renommer à l'étape 3) ; le journal vit sur `main` (l'exemplaire de la branche est périmé) · **Worktree / branche** : `ubumaths-wt-corrections-modeles` · `feat/corrections-demo` (page de démonstration, sans PR, en retard sur `main` depuis le 2026-11-18) ; une étape avec code → nouveau worktree depuis `origin/main`
 
 ## Origine
 
@@ -197,6 +197,7 @@ Remarques de David (2026-12-14), à traiter :
 
 ## Journal
 
+- 2026-12-15 : étape 1 (R2) — `docs/pratiques/enonces-redaction.md` écrite et citée ; série imprimée d'essai (`buildSerie` + `pnpm fiche:verifier`) : `$$3+5=?$$` centré, case « …… », réponse en gras au corrigé, 0 débord.
 - 2026-12-15 : R9, vocabulaire changé dans `CONTEXT.md` (résultat attendu / correction simple).
 - 2026-12-15 : David valide R1–R8 (trois sortes de correction, rédaction des énoncés, ordre des étapes).
 - 2026-12-14 : reprise ; trois sortes de correction (David), TinyMath relu, prod relevée ; questions QA–QD une par une.

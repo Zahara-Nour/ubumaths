@@ -46,6 +46,205 @@ verifie: 2026-12-13
 > [`archive/wip/`](../archive/wip/) (cités ici pour le **pourquoi**, jamais pour le code).
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
+## En clair
+
+### Ce que ça fait
+
+**Un modèle de question** est une recette, pas une question figée : « Développe (a + b)² »,
+où a et b sont tirés au hasard dans des bornes que l'auteur fixe. Chaque fois qu'un élève
+l'ouvre, Chiphre en tire **une question** neuve (une **instance**) : d'autres nombres, parfois
+une autre rédaction. Un même tirage se retrouve à l'identique : l'élève, le prof qui relit sa
+copie et la correction voient la même question.
+
+Un modèle a une ou plusieurs **variations** : plusieurs rédactions du même exercice, de
+difficulté équivalente (par exemple (a + b)² dans l'une, (a − b)² dans l'autre). Chaque élève en
+reçoit une au hasard.
+
+**Les réponses** se donnent dans des **cases**, placées dans l'énoncé :
+
+- une case à remplir au clavier (un nombre, une expression, un intervalle, une unité…), avec le
+  clavier de maths adapté à ce qu'on attend ;
+- une **case choix** (le QCM) : cocher une ou plusieurs propositions, à côté d'autres cases s'il
+  le faut (« Les points sont-ils alignés ? » sous une figure) ;
+- des **gestes** : placer un point sur une droite graduée, construire une figure, colorier,
+  ranger des étiquettes, compléter un tableau de variations, écrire un petit programme…
+
+Une **carte de cours** est un modèle à part : un recto (la question, « Énoncer le théorème de
+Pythagore ») et un verso (la réponse), sans case. L'élève se juge lui-même. Une **question de
+cours** est une question qui vérifie une connaissance (définition, propriété, méthode) ; une carte
+de cours en est toujours une.
+
+**Le jugement de la réponse** regarde deux choses : **la valeur** et **l'écriture**. 2x + 6 et
+2(x + 3) ont la même valeur ; si la question demande de développer, seule la première est bien
+écrite. L'élève voit l'un de trois verdicts :
+
+- **« Juste »** ;
+- **« ½ point »** : la réponse est juste mais son écriture, admise, n'est pas la meilleure
+  (« La réponse est juste, mais pas écrite sous la forme demandée. »), ou elle n'est bonne
+  qu'en partie (une case laissée vide, un QCM à plusieurs réponses coché en partie) ;
+- **« Faux »**, avec la bonne réponse. Une réponse de bonne valeur mais qui ne respecte pas la
+  forme demandée est aussi « Faux », avec un message qui dit quoi réécrire (« La réponse doit
+  être écrite sous forme de produit. », « Arrondis comme demandé. », « N'oublie pas le
+  symbole %. »).
+
+Deux réponses de même valeur sont comptées égales même quand elles s'écrivent très différemment
+(tan x et sin x / cos x). Quand l'énoncé dit « Soit x > 0 », le modèle peut le déclarer : la
+réponse n'est alors jugée que pour x > 0. Une **erreur prévue** par l'auteur (oublier le double
+produit) reçoit son propre message.
+
+**La correction** suit le verdict : d'abord ce qu'il fallait trouver, à côté de la réponse de
+l'élève, puis l'explication. Elle s'ouvre **courte** ; un seul bouton, « Voir le détail »,
+déplie les calculs intermédiaires, rappels, méthodes et mises en garde que l'auteur a marqués. Un
+**coup de pouce** (un indice qui ne donne jamais la réponse), quand l'auteur en a écrit un, peut
+s'ouvrir avant de répondre en Saisie, en Flash-cards et en révision ; jamais ailleurs (Contrôle
+blanc, Course aux nombres, En classe, contrôles, combats), ni sur une carte de cours.
+
+**Où servent les modèles** :
+
+- dans les **séries** : une liste de modèles, chacun répété un certain nombre de fois, que l'on
+  passe sous une **forme** au choix : Flash-cards, Saisie, Contrôle blanc, Course aux nombres,
+  En classe (projetée au tableau), et aussi le Grand Prix et la Bataille contre le Czar ;
+- dans **Automaths**, ouvert à tous sans compte : un niveau, une notion, jusqu'à dix questions ;
+- dans les **contrôles** du prof ([évaluations](evaluations.md)), notés pour de vrai ;
+- dans les **révisions** de l'élève : un modèle publié (sauf question de cours) entre dans son
+  paquet de révisions du programme ([srs](srs.md)) ;
+- dans les **fiches d'automatismes**, figées pour toute la classe ([fiches](fiches-et-pdf.md)).
+
+Les exercices des fiches (rédigés, avec énoncé et corrigé) sont une autre chose : voir
+[exercices](exercices.md).
+
+**Rangement.** Chaque modèle est rangé dans l'arbre des notions (branche, notion, sous-notion),
+avec un **niveau de difficulté** qui l'ordonne dans sa notion, des **niveaux scolaires** (6e,
+2de…) et, pour chaque programme, le **point du programme** qu'il permet de valider.
+
+**Brouillon ou publié.** Un modèle en brouillon n'est proposé à aucun élève. Pour
+être publié, il doit passer un contrôle : ses tests réussissent (au moins une réponse juste
+écrite et vérifiée par variation), et 50 tirages de chaque variation se font sans erreur. Un
+modèle publié qui ne passe plus le contrôle ne se modifie qu'après l'avoir repassé en brouillon.
+
+<!-- capture: /automaths/test?modeles=%5B%7B%22templateId%22%3A%2218e2afca-3e36-4dfc-b92b-38c9a6f4bb1a%22%2C%22quantity%22%3A1%2C%22delay%22%3A60%7D%5D&mode=typing&graine=7 compte=eleve -->
+
+![Une question tirée du modèle « Développer (a + b)² et (a − b)² », en Saisie, sur le téléphone de l'élève](images/question-eleve.webp)
+
+### Comment s'en servir
+
+**L'admin (ou le prof, après avoir donné le mot de passe de l'admin) — écrire un modèle** :
+menu « Questions », page « Banque de Questions ».
+
+1. Onglets « Brouillons » et « Publiés », « Filtres et tri » (type, niveau, branche et notion,
+   recherche par titre, difficulté, questions de cours). Sur chaque ligne : « Aperçu »,
+   « Modifier », « Dupliquer », « Supprimer ».
+2. « Nouvelle Question » ouvre l'éditeur, fait de cartes :
+   - « Informations générales » : titre, description, type (« Texte à trous » ou « Carte de
+     cours »), délai ;
+   - « Rangement » : la notion et le niveau de difficulté ; les « Niveaux scolaires » ;
+   - les réglages du modèle : consigne, « Question de cours », « Calculatrice » (un bouton sous
+     l'énoncé, avec les applications permises), « Hypothèses de l'énoncé », « Nettoyer les
+     coefficients (1x → x, +0) » ;
+   - « Variations de la question » : un onglet par variation, avec son « Énoncé », ses
+     « Variables », sa « Réponse », sa « Correction (optionnel) », son « Coup de pouce
+     (optionnel) » et, repliées, ses « Surcharges » (forme demandée, message si la forme n'est
+     pas respectée, règles de jugement). Chaque carte a son aide (« ? »).
+3. « Tests » : écrire des réponses d'élève et ce qu'elles doivent recevoir (juste, juste mais
+   perfectible, forme refusée, faux, vide) ; le contrôle de publication les rejoue. Une carte de
+   cours n'a pas de test.
+4. « Enregistrer brouillon » ou « Publier ». Un refus s'affiche dans l'encadré « Erreurs à
+   corriger : ». Un modèle publié a « Enregistrer » (il reste publié et repasse le contrôle) et
+   « Repasser en brouillon » (« Ce modèle ne sera plus proposé aux élèves »).
+5. Sur la page « Modifier », la carte « Points de programme » : pour chaque programme, le point
+   que la question permet de valider.
+6. Publier ou dépublier en nombre : cocher dans la liste, « Publier la sélection » ou « Repasser
+   en brouillon » ; un modèle qui ne passe pas le contrôle reste en brouillon, avec sa raison.
+
+<!-- capture: /dashboard/admin/questions/18e2afca-3e36-4dfc-b92b-38c9a6f4bb1a/edit compte=admin zone="[data-slot=card]:has(> [data-slot=card-header] [aria-label*=nonc])" -->
+
+![L'énoncé d'une variation dans l'éditeur : le texte avec ses variables à gauche, l'aperçu à droite](images/question-editeur.webp)
+
+**David — relire les modèles** : page « Revue des modèles de questions », dans les pages de dev.
+L'arbre des programmes (programme, branche, notion, sous-notion) liste les modèles, avec des
+totaux « validés », « à revoir », « sans verdict », « modifiés depuis leur verdict ». Les filtres
+gardent un verdict, un statut, les modèles avec alerte, un titre ou un point du programme. Chaque
+modèle a sa fiche (niveaux, rangement, point du programme, plages des nombres tirés, tests,
+aperçu de chaque variation) et un verdict : « ✅ Validé » ou « 🔶 À revoir », avec un commentaire.
+En choisissant une série, la page montre ses modèles dans l'ordre, et « Parcours » la fait passer
+comme un élève (Flash-card, Contrôle blanc, En classe).
+
+<!-- capture: /dev/modeles compte=admin -->
+
+![La page de relecture des modèles : totaux des verdicts et filtres](images/question-relecture.webp)
+
+**Le prof — composer une série** : dans Automaths, le bouton « Catalogue des questions » (recherche, niveau,
+parcours par programme ou par notions). Chaque question a « Ajouter à ma série ». Le bouton « Voir
+ma série » ouvre « Ma série » : « Commencer » (choisir la forme), « Partager » (un lien ou un QR
+code, avec ou sans forme imposée), « Vider ma série » et, pour le prof, « Enregistrer comme
+série ». Les séries enregistrées sont dans le menu « Séries » (page « Mes séries ») : les
+modifier (titre, niveau, nombre de questions par modèle), dupliquer, partager. Un contrôle se fait à partir d'une série
+([évaluations](evaluations.md)).
+
+**L'élève (ou un visiteur sans compte) — Automaths** : « Tu es en quelle classe ? », puis une
+branche du programme, puis une notion ; la forme (« Saisie », « Flash-cards », « Contrôle
+blanc ») et « C'est parti ! ». Pour chaque question : répondre, « Valider », lire le verdict et la
+correction (« Voir le détail »). En Flash-cards, il retourne la carte (« Voir la correction ») et
+se juge : « Pas réussi » ou « Réussi ». Le même jeu de boutons sert pour les cartes de cours.
+
+### Les décisions et pourquoi
+
+- **Corriger dans le navigateur, sauf pour une note** (ADR 0001 du 2026-09-13, ADR 0015 du
+  2026-09-30) : hors contrôle, un élève qui tricherait n'embellirait que ses propres
+  statistiques, et corriger sur le serveur coûterait cher. Un contrôle noté est corrigé par le
+  serveur (le Grand Prix aussi, depuis le 2026-12-10, ADR 0052), et rien de la réponse ne part
+  dans la page de l'élève, pas même dans l'énoncé d'un geste.
+- **Réduire pour comparer, jamais pour écrire** (2026-09-20, ADR 0006) : le juge simplifie les
+  deux réponses pour les comparer, mais l'écriture se juge sur ce que l'élève a tapé.
+  (x² − y²)/(x − y) et x + y sont comptés égaux.
+- **Les hypothèses de l'énoncé** (2026-09-29, ADR 0012) : sans elles, « Soit x > 0, simplifie
+  xᵃ·xᵇ » comptait faux la bonne réponse.
+- **La forme est exigée par défaut** (2026-09-29, ADR 0013) : quand il faut transformer une
+  expression (développer, factoriser), l'écriture est l'objet de l'exercice ; quand il faut
+  trouver une expression, l'auteur assouplit, question par question.
+- **Carte de cours** (2026-09-28, ADR 0009) : reprise des questions « Flash » de l'ancienne
+  application ; jamais notée, donc retirée du Contrôle blanc, de la Course et des contrôles.
+- **Auto-évaluation : le meilleur résultat du jour** (2026-09-30, ADR 0016) : l'élève peut
+  refaire une carte, mais un seul résultat par jour compte pour ses révisions, pour qu'il ne les
+  repousse pas en se déclarant juste en boucle, sans le pénaliser s'il réussit le soir.
+- **Correction courte, détail à la demande** (2026-10-02, ADR 0017) : demandé par David ; le
+  détail est marqué dans le texte de la correction par l'auteur.
+- **Le QCM est une case** (2026-10-26, ADR 0033) : pour répondre oui ou non à côté d'une figure,
+  il fallait taper du texte ; tous les QCM ont été réécrits en cases choix.
+- **Une série est une liste de modèles** (2026-11-04, ADR 0035) : elle enregistrait des
+  catégories, mais une catégorie ne contenait qu'un modèle ; plusieurs modèles cohabitent
+  maintenant dans une notion.
+- **Cinq formes, deux boutons** (2026-11-11, ADR 0037) : Saisie ajoutée, l'ancien Entraînement
+  devient Contrôle blanc (note non enregistrée), et partout la même auto-évaluation « Réussi /
+  Pas réussi ».
+- **Un programme Python n'est jamais corrigé par le serveur** (2026-11-28) : il tourne dans le
+  navigateur de l'élève ; un modèle qui en demande un est donc retiré des contrôles.
+
+### Ce qu'on pourrait améliorer
+
+- Libellés (relevés dans le code) : « Banque de Questions » et « Nouvelle Question »
+  (majuscules) ; « Vérifier que la réponse est un nombre valide » à l'infinitif quand les autres
+  messages tutoient ; les verdicts des tests en anglais (« bad_form »…) ; « Apercu » et
+  « inserer » sans accents dans l'éditeur ; dans la relecture, « Tout retirer » qui retire en
+  fait de nouvelles questions au sort.
+- « Export PDF », dans « Ma série », n'exporte rien : il annonce une fonction à venir.
+- Relecture : une durée laissée à « par défaut » compte pour 0 seconde dans les totaux d'une
+  série.
+- Écrire un modèle : le message « Fonction inconnue » ne cite pas toutes les fonctions qui
+  existent (factorielle, binomial, pgcd, modulo) ; une factorielle d'un nombre tiré négatif fait
+  échouer le tirage au lieu d'en refaire un ; l'autocomplétion promise pour certaines cases
+  n'existe pas.
+- À l'écran : sur téléphone, des droites graduées trop serrées pour viser une graduation, et la
+  dernière graduation de l'axe des fréquences cumulées coupée ; dans les captures sous Safari, le
+  verso d'une carte de cours se voit en miroir à travers le recto (à confirmer sur un vrai
+  iPhone).
+- Messages ciblés : dans deux modèles publiés, des erreurs prévues tombent parfois sur la bonne
+  réponse et leur message manque.
+- Les modèles écrits avant la correction automatique gardent une correction tapée à la main ; ils
+  passent à la nouvelle au fil des relectures.
+- Un élève connecté peut savoir qu'un modèle en brouillon existe et à quels points du programme
+  il se rattache (jamais son contenu).
+
 ## À quoi ça sert
 
 Un professeur (ou l'admin) rédige des **modèles de question** paramétrés ; le moteur en tire des
