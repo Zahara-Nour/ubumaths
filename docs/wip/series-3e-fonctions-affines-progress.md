@@ -4,11 +4,12 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : phase 0 du lot validée par David (2026-12-15) ; lot en écriture dans le worktree · **Prochaine
-  action** : générateur `docs/wip/questions/series-3e-fonctions-affines.py`, `question:specs`, essai local, page à
-  cocher, PR du lot · **En attente de David** : rien · **Pièges en cours** : titres de groupe du ch. 7 déjà pris
-  (« Définition et image », « Représentation graphique ») · **Worktree / branche** :
-  `ubumaths-wt-series-3e-fonctions-affines`, `feat/series-3e-fonctions-affines`.
+- **État** : lot écrit (11 neufs, 3 publiés complétés), specs vertes, essai local fait ; PR du lot ouverte ·
+  **Prochaine action** : PR verte → merge ; worktree de rangement ; demander à David la création des brouillons et la
+  mise à jour des publiés ; migration de rangement · **En attente de David** : rien (bientôt : création des
+  brouillons) · **Pièges en cours** : titres de groupe du ch. 7 déjà pris (« Définition et image », « Représentation
+  graphique ») · **Worktree / branche** : `ubumaths-wt-series-3e-fonctions-affines`,
+  `feat/series-3e-fonctions-affines`.
 
 ---
 
@@ -158,3 +159,27 @@ Rangement : 3-044, 3-066 (point sur la notion « Fonctions affines ») → nœud
 les fonctions » → « expression et droite » ; 3-039 garde 9 modèles publiés), écrite à la main pour `b213f446`
 (`migration-rangement.ts` refuse un modèle déjà rangé). Question d'accès : personne ne gagne ni ne perd de lecture
 (rangement de modèles, lus de même). Test rouge sans la migration, `security-auditor`, `db:migrate` par David.
+
+## Lot écrit (2026-12-15)
+
+- Générateurs (sur la branche du lot) : `questions/series-3e-fonctions-affines.py` → 11 modèles dans
+  `scripts/questions/3-series-fonctions-affines/` ; `questions/series-3e-fonctions-affines-publies.py` → 3 publiés dans
+  `scripts/questions/3-series-fonctions-affines-publies/`, lot `fonctions-affines-erreurs-3` de
+  `update-published-questions.ts`.
+- `question:specs` : 14 fichiers verts, aucun avertissement d'erreur prévue manquante sur les variations retenues
+  (d4f38d30 garde le sien sur v2, v3, hors séries). Chaque erreur est vérifiée sur **tous** les tirages par les
+  générateurs (aucune ne vaut la bonne réponse). Simulation `create-questions` contre la prod : 11 à créer, 0 en base ;
+  `update-published-questions --lot fonctions-affines-erreurs-3` : 3 cibles, seuls `variations` et `testSpecs` changent.
+- Base locale : 11 brouillons (copie), 3 publiés mis à jour ; aperçu admin (`pnpm voir`, iPhone) de P2 et P3 : énoncés,
+  graphique, choix, cases, 0 erreur de console ; correction de `b213f446` v2 rendue avec B(−2 ; 0).
+- **Écarts à la phase 0** :
+  - `b213f446` : le point hors du repère est en **v2** (f(x) = n/2·x + b, B(2 ; −6) pour n = b = −3), pas en v0 (sa
+    condition a ≠ b exclut a = b = ±3). Correction de v2 : B pris en x = −2 quand n·b = 9.
+  - `15ddcc75` : « a + c + b » vaut la réponse pour a = c = 2 ; sur ce tirage, l'erreur bascule sur « a × c − b »
+    (signe de b).
+  - `d4f38d30` : deux erreurs par case (inversion, signe) ; « la même coordonnée deux fois » est l'inversion de la
+    case 2.
+  - P3 location : conditions b ≠ 100a et b + 100a ≠ 100 (erreurs distinctes de la réponse et entre elles), b ∈ {20, 40,
+    60, 80} : 6 tirages. Réservoir : (80 ; 4) écarté (5r = V₀ ÷ r) et (40 ; 5) écarté (point de lecture à 10 min sous
+    l'axe) : 7 tirages.
+  - P1 : séances 4 à 12, prix pour 5 à 15 séances ; taxi a ∈ {1,2 ; … ; 1,8}, prise en charge 3 à 6 €.
