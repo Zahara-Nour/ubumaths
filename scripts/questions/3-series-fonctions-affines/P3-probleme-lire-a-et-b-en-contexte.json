@@ -1,0 +1,327 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-067"
+	},
+	"title": "Problème : lire a et b sur une droite en contexte",
+	"description": "Location de voiture (forfait et prix d'un km) ou réservoir qui se vide (volume au départ et baisse par minute), lus sur la droite (erreurs : lecture à 100 km ou à 1, 5 min, distance ou durée lue, rapport renversé, signe)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le coût d'une location de voiture, en euros, est une fonction affine $C$ de la distance parcourue $x$, en km : $C(x)=ax+b$. Sa droite $\\mathcal{D}$ est tracée ci-dessous.\n\n```courbe\nx: 0 ; 300\ny: 0 ; 260\ngrille: 50 ; 20\naxes: x = Distance (km) ; y = Coût (€)\nf(x) = ({{b}})+({{k}})/5*x sur [0 ; 300]   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D du coût de location en fonction de la distance, graduée de 50 en 50 km et de 20 en 20 €.\n```\n\nLe coût comprend un forfait, payé même sans rouler. Quel est son montant ?\n\n$b=?$ €\n\nQuel est le prix d'un kilomètre ?\n\n$a=?$ €",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "20|40|60|80"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["b != 20*k", "b+20*k != 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+20*k}}",
+							"message": "Tu as lu le coût pour $100$ km : le forfait se lit pour $0$ km, là où la droite coupe l'axe des ordonnées.",
+							"label": "Coût pour 100 km"
+						},
+						{
+							"answer": "100",
+							"message": "Tu as lu une distance : le forfait est un coût, il se lit sur l'axe des ordonnées.",
+							"label": "Distance lue"
+						},
+						{
+							"answer": "{{eval:20*k}}",
+							"message": "C'est l'augmentation du coût sur $100$ km : le forfait se lit pour $0$ km.",
+							"label": "Augmentation sur 100 km"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k/5;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:20*k}}",
+							"message": "C'est l'augmentation du coût sur $100$ km : divise-la par $100$ pour un seul kilomètre.",
+							"label": "Pas divisé par 100"
+						},
+						{
+							"answer": "{{eval:b+20*k}}",
+							"message": "Tu as lu le coût total pour $100$ km : enlève le forfait, puis divise par $100$.",
+							"label": "Coût total lu"
+						},
+						{
+							"answer": "{{eval:5/k}}",
+							"message": "Tu as renversé le rapport : c'est l'augmentation du coût divisée par la distance.",
+							"label": "Rapport renversé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite coupe l'axe des ordonnées en $A(0\\,;\\,{{b}})$ : pour $0$ km, on paie déjà le forfait, $b=\\textcolor{{{color:primary.0}}}{{{b}}}$ €.",
+					"```courbe\nx: 0 ; 300\ny: 0 ; 260\ngrille: 50 ; 20\naxes: x = Distance (km) ; y = Coût (€)\nf(x) = ({{b}})+({{k}})/5*x sur [0 ; 300]   bleu   nom=\\mathcal{D}\npoints: A(0 ; {{b}}), B(100 ; {{eval:b+20*k}})\ntaille: moyenne\ndescription: Droite D du coût de location en fonction de la distance, graduée de 50 en 50 km et de 20 en 20 €.\n```",
+					"De $A$ à $B(100\\,;\\,{{eval:b+20*k}})$, le coût augmente de ${{eval:b+20*k}}-{{b}}={{eval:20*k}}$ € pour $100$ km.",
+					"Pour un kilomètre : $a={{eval:20*k}}\\div 100=\\textcolor{{{color:primary.0}}}{{{eval:k/5;d}}}$ €."
+				]
+			},
+			"hint": "Le forfait se paie même pour $0$ km. Pour le prix d'un km, regarde de combien le coût augmente sur une distance lue sur la grille."
+		},
+		{
+			"statement": "Un réservoir se vide. Le volume d'eau qu'il contient, en litres, est une fonction affine $V$ du temps $x$, en minutes : $V(x)=ax+b$. Sa droite $\\mathcal{D}$ est tracée ci-dessous.\n\n```courbe\nx: 0 ; 40\ny: 0 ; 90\ngrille: 5 ; 10\naxes: x = Temps (min) ; y = Volume (L)\nf(x) = ({{v}})-({{r}})*x sur [0 ; {{eval:v/r}}]   bleu   nom=\\mathcal{D}\ntaille: moyenne\ndescription: Droite D du volume du réservoir en fonction du temps, graduée de 5 en 5 minutes et de 10 en 10 litres.\n```\n\nQuel volume d'eau le réservoir contient-il au départ ?\n\n$?$ L\n\nDe combien de litres le volume diminue-t-il chaque minute ?\n\n$?$ L",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "40|60|80"
+				},
+				{
+					"name": "r",
+					"expression": "2|4|5"
+				}
+			],
+			"conditions": ["v != 5*r*r", "v >= 10*r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v/r}}",
+							"message": "Tu as lu l'instant où le réservoir est vide, sur l'axe des abscisses : le volume au départ se lit à $0$ minute, sur l'axe des ordonnées.",
+							"label": "Instant où il est vide"
+						},
+						{
+							"answer": "{{eval:v-r}}",
+							"message": "Tu as lu le volume après $1$ minute : au départ, c'est à $0$ minute.",
+							"label": "Volume à 1 min"
+						},
+						{
+							"answer": "{{eval:v-5*r}}",
+							"message": "Tu as lu le volume après $5$ minutes : au départ, c'est à $0$ minute.",
+							"label": "Volume à 5 min"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"message": "La question demande de combien le volume diminue : la réponse est positive (le coefficient directeur, lui, est négatif).",
+							"label": "Signe"
+						},
+						{
+							"answer": "{{eval:v/r}}",
+							"message": "C'est la durée pour vider le réservoir : cherche de combien le volume baisse en $1$ minute.",
+							"label": "Durée pour vider"
+						},
+						{
+							"answer": "{{eval:5*r}}",
+							"message": "C'est la baisse en $5$ minutes : divise-la par $5$ pour une minute.",
+							"label": "Baisse en 5 min"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite coupe l'axe des ordonnées en $A(0\\,;\\,{{v}})$ : au départ, le réservoir contient $\\textcolor{{{color:primary.0}}}{{{v}}}$ L.",
+					"```courbe\nx: 0 ; 40\ny: 0 ; 90\ngrille: 5 ; 10\naxes: x = Temps (min) ; y = Volume (L)\nf(x) = ({{v}})-({{r}})*x sur [0 ; {{eval:v/r}}]   bleu   nom=\\mathcal{D}\npoints: A(0 ; {{v}}), B(10 ; {{eval:v-10*r}})\ntaille: moyenne\ndescription: Droite D du volume du réservoir en fonction du temps, graduée de 5 en 5 minutes et de 10 en 10 litres.\n```",
+					"De $A$ à $B(10\\,;\\,{{eval:v-10*r}})$, le volume baisse de ${{v}}-{{eval:v-10*r}}={{eval:10*r}}$ L en $10$ minutes.",
+					"En une minute : ${{eval:10*r}}\\div 10=\\textcolor{{{color:primary.0}}}{{{r}}}$ L. Le coefficient directeur est $a=-{{r}}$ : la droite descend."
+				]
+			},
+			"hint": "Au départ, c'est à $0$ minute. Pour la baisse par minute, regarde de combien le volume diminue sur une durée lue sur la grille."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "v0 : juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"k": "1"
+			},
+			"answers": ["40", "0{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v0 : forfait, coût pour 100 km",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"k": "1"
+			},
+			"answers": ["60", "0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le coût pour $100$ km : le forfait se lit pour $0$ km, là où la droite coupe l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "v0 : forfait, distance lue",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"k": "1"
+			},
+			"answers": ["100", "0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu une distance : le forfait est un coût, il se lit sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "v0 : forfait, augmentation",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"k": "1"
+			},
+			"answers": ["20", "0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'augmentation du coût sur $100$ km : le forfait se lit pour $0$ km."
+			}
+		},
+		{
+			"description": "v0 : km, pas divisé par 100",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"k": "1"
+			},
+			"answers": ["40", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'augmentation du coût sur $100$ km : divise-la par $100$ pour un seul kilomètre."
+			}
+		},
+		{
+			"description": "v0 : km, coût total",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"k": "1"
+			},
+			"answers": ["40", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le coût total pour $100$ km : enlève le forfait, puis divise par $100$."
+			}
+		},
+		{
+			"description": "v0 : km, renversé",
+			"variationIndex": 0,
+			"variables": {
+				"b": "40",
+				"k": "1"
+			},
+			"answers": ["40", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as renversé le rapport : c'est l'augmentation du coût divisée par la distance."
+			}
+		},
+		{
+			"description": "v1 : juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "60",
+				"r": "4"
+			},
+			"answers": ["60", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v1 : volume, instant vide",
+			"variationIndex": 1,
+			"variables": {
+				"v": "60",
+				"r": "4"
+			},
+			"answers": ["15", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'instant où le réservoir est vide, sur l'axe des abscisses : le volume au départ se lit à $0$ minute, sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "v1 : volume à 1 min",
+			"variationIndex": 1,
+			"variables": {
+				"v": "60",
+				"r": "4"
+			},
+			"answers": ["56", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le volume après $1$ minute : au départ, c'est à $0$ minute."
+			}
+		},
+		{
+			"description": "v1 : volume à 5 min",
+			"variationIndex": 1,
+			"variables": {
+				"v": "60",
+				"r": "4"
+			},
+			"answers": ["40", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le volume après $5$ minutes : au départ, c'est à $0$ minute."
+			}
+		},
+		{
+			"description": "v1 : baisse, signe",
+			"variationIndex": 1,
+			"variables": {
+				"v": "60",
+				"r": "4"
+			},
+			"answers": ["60", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La question demande de combien le volume diminue : la réponse est positive (le coefficient directeur, lui, est négatif)."
+			}
+		},
+		{
+			"description": "v1 : baisse, durée pour vider",
+			"variationIndex": 1,
+			"variables": {
+				"v": "60",
+				"r": "4"
+			},
+			"answers": ["60", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la durée pour vider le réservoir : cherche de combien le volume baisse en $1$ minute."
+			}
+		},
+		{
+			"description": "v1 : baisse en 5 min",
+			"variationIndex": 1,
+			"variables": {
+				"v": "60",
+				"r": "4"
+			},
+			"answers": ["60", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la baisse en $5$ minutes : divise-la par $5$ pour une minute."
+			}
+		}
+	]
+}

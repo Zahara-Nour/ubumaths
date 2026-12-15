@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "3-067"
+	},
+	"title": "Méthode : lire a et b sur la droite d'une fonction affine",
+	"description": "Choisir la démarche de lecture : a (avancer de 1 vers la droite), b (axe des ordonnées), a = 2/3 pour « on avance de 3, on monte de 2 » (pièges : a et b confondus, rapport renversé)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour lire le coefficient directeur $a$ sur la droite d'une fonction affine, que faut-il faire ?\n\n```choix\n- Partir d'un point de la droite, avancer de $1$ vers la droite, et compter de combien on monte ou on descend\n- Lire l'ordonnée du point où la droite coupe l'axe des ordonnées\n- Partir d'un point, avancer de $1$ vers le haut, et compter de combien on va vers la droite\n- Lire l'abscisse du point où la droite coupe l'axe des abscisses\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ augmente de $1$, $f(x)$ change de $a$ : on avance de $1$ vers la droite et on compte le déplacement vertical (positif si on monte, négatif si on descend).",
+					"Le point sur l'axe des ordonnées donne $b$, pas $a$ ; avancer vers le haut donnerait $\\dfrac{1}{a}$."
+				]
+			},
+			"hint": "$b=f(0)$ ; $a$ est la variation de $f(x)$ quand $x$ augmente de $1$, ou le déplacement vertical divisé par le déplacement horizontal."
+		},
+		{
+			"statement": "Pour lire l'ordonnée à l'origine $b$ sur la droite d'une fonction affine, que faut-il faire ?\n\n```choix\n- Lire l'ordonnée du point où la droite coupe l'axe des ordonnées\n- Lire l'abscisse du point où la droite coupe l'axe des abscisses\n- Lire l'ordonnée du point d'abscisse $1$\n- Calculer $f(1)-f(0)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=b$ : le point d'abscisse $0$, sur l'axe des ordonnées, a pour ordonnée $b$.",
+					"L'ordonnée du point d'abscisse $1$ est $a+b$, et $f(1)-f(0)$ donne $a$."
+				]
+			},
+			"hint": "$b=f(0)$ ; $a$ est la variation de $f(x)$ quand $x$ augmente de $1$, ou le déplacement vertical divisé par le déplacement horizontal."
+		},
+		{
+			"statement": "Sur la droite d'une fonction affine, on part d'un point, on avance de $3$ vers la droite, et on monte de $2$ pour retrouver la droite. Que vaut le coefficient directeur $a$ ?\n\n```choix\n- $\\dfrac{2}{3}$\n- $\\dfrac{3}{2}$\n- $2$\n- $5$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a=\\dfrac{\\text{déplacement vertical}}{\\text{déplacement horizontal}}=\\dfrac{2}{3}$.",
+					"$\\dfrac{3}{2}$ renverse le rapport ; $2$ oublie de diviser par $3$ ; $5$ additionne les déplacements."
+				]
+			},
+			"hint": "$b=f(0)$ ; $a$ est la variation de $f(x)$ quand $x$ augmente de $1$, ou le déplacement vertical divisé par le déplacement horizontal."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "avancer de 1 vers la droite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : axe des ordonnées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : vers le haut",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : axe des abscisses",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "axe des ordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : axe des abscisses",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : abscisse 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(1) − f(0)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2/3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 3/2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 5",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
