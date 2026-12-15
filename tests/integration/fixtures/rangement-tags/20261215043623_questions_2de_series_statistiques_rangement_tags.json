@@ -1,0 +1,160 @@
+{
+	"migration": "supabase/migrations/20261215043623_questions_2de_series_statistiques_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "d1053c70-a028-4b56-880a-98ac47e03902",
+			"title": "Série en classes lue sur un histogramme",
+			"fichier": "A1-serie-en-classes-lue-sur-un-histogramme.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "moyenne",
+			"points": ["2-481"]
+		},
+		{
+			"id": "aa37aa1c-48ff-4092-85a0-ef4d2738a7da",
+			"title": "Cours : moyenne, linéarité et ajout d'une valeur",
+			"fichier": "C1-cours-carte-moyenne-linearite-et-ajout.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "moyenne",
+			"points": ["2-369"]
+		},
+		{
+			"id": "6a892098-2587-4a81-87a6-b9d11cf1d635",
+			"title": "Cours : série regroupée en classes, vrai ou faux",
+			"fichier": "C10-cours-vrai-faux-serie-en-classes.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["2-381"]
+		},
+		{
+			"id": "d751d7b3-f0b5-443f-9446-d922cc616aae",
+			"title": "Cours : moyenne, vrai ou faux",
+			"fichier": "C2-cours-vrai-faux-moyenne.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "moyenne",
+			"points": ["2-371"]
+		},
+		{
+			"id": "1ddf555c-fd82-4ded-9db6-ee3fb4aedc94",
+			"title": "Cours : écart type d'une série",
+			"fichier": "C3-cours-carte-ecart-type.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "écart-type",
+			"points": ["2-370"]
+		},
+		{
+			"id": "3c23ffa2-fbf8-4df3-bd4d-9eb1df4a47aa",
+			"title": "Cours : écart type, vrai ou faux",
+			"fichier": "C4-cours-vrai-faux-ecart-type.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "écart-type",
+			"points": ["2-370"]
+		},
+		{
+			"id": "2eaa5bf0-5ee4-4345-82a5-9973327947b6",
+			"title": "Cours : comparer deux séries",
+			"fichier": "C5-cours-carte-comparer-deux-series.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["2-382"]
+		},
+		{
+			"id": "03618573-7321-49cf-822d-0b9358720a87",
+			"title": "Cours : comparer deux séries, vrai ou faux",
+			"fichier": "C6-cours-vrai-faux-comparer-deux-series.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["2-483"]
+		},
+		{
+			"id": "1b5f3049-a29f-4378-88fa-2a1130c4035c",
+			"title": "Cours : histogramme et polygone des fréquences cumulées",
+			"fichier": "C7-cours-carte-histogramme-et-polygone.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["2-372"]
+		},
+		{
+			"id": "7b42334c-bf33-42e9-b8a2-81bafe43eb50",
+			"title": "Cours : histogramme et polygone, vrai ou faux",
+			"fichier": "C8-cours-vrai-faux-histogramme-et-polygone.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": null,
+			"points": ["2-480"]
+		},
+		{
+			"id": "59aeea3b-0fed-4089-9e48-75301e663ce3",
+			"title": "Cours : série regroupée en classes, moyenne et médiane",
+			"fichier": "C9-cours-carte-serie-en-classes-moyenne-et-mediane.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "moyenne",
+			"points": ["2-481"]
+		},
+		{
+			"id": "8a679d73-d155-44cd-88b4-9ec9f45c3dff",
+			"title": "Méthode : moyenne, que faire ?",
+			"fichier": "M1-methode-moyenne-que-faire.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "moyenne",
+			"points": ["2-371"]
+		},
+		{
+			"id": "0fee9472-6b2c-41f4-a85e-c12c3c8dd28e",
+			"title": "Méthode : comparer deux séries, quel couple d'indicateurs ?",
+			"fichier": "M2-methode-quel-couple-d-indicateurs.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["2-483"]
+		},
+		{
+			"id": "87b78c87-c86d-4916-b910-ac24c6edd569",
+			"title": "Méthode : série regroupée en classes, que faire ?",
+			"fichier": "M3-methode-serie-en-classes-que-faire.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "moyenne",
+			"points": ["2-380"]
+		},
+		{
+			"id": "1e52357e-bb6c-42f3-a200-cbb7d9e8e9e8",
+			"title": "Méthode : estimer la médiane d'une série en classes, ranger les étapes",
+			"fichier": "M4-methode-estimer-la-mediane-ranger-les-etapes.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": "médiane",
+			"points": ["2-482"]
+		},
+		{
+			"id": "72351dea-4c77-403a-999a-7646a45e66ab",
+			"title": "Problème : choisir en comparant deux séries",
+			"fichier": "P1-probleme-choisir-en-comparant-deux-series.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["2-382"]
+		},
+		{
+			"id": "983abcaf-0337-4331-9dd9-191255914a32",
+			"title": "Problème : comparer deux séries regroupées en classes",
+			"fichier": "P2-probleme-comparer-deux-series-en-classes.json",
+			"branche": "Statistiques",
+			"notion": "Indicateurs",
+			"sousNotion": null,
+			"points": ["2-484"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après #4102._
+_Mis à jour le 2026-12-15, après #4105._
 
-- **État** : lot mergé (#4102) ; worktree de rangement ouvert (`../ubumaths-wt-series-3e-vecteurs-rangement`, branche
-  `feat/series-3e-vecteurs-rangement`), simulations vertes (19 à créer, 2 publiés à mettre à jour) · **Prochaine
-  action** : après les deux écritures de David, commiter les ids écrits dans `scripts/questions/3-series-vecteurs/`,
-  migration de rangement (`migration-rangement.ts`), test d'intégration, `security-auditor`, PR · **En attente de
-  David** : `create-questions --publier` et `update-published-questions --lot vecteurs-erreurs-3 --publier`, lancés
-  depuis le worktree de rangement · **Pièges en cours** : aucun · **Worktree / branche** : ci-dessus.
+- **État** : 19 brouillons créés en prod (ids dans `scripts/questions/3-series-vecteurs/`) ; migration de rangement
+  mergée (#4105), seule migration en attente en prod · **Prochaine action** : après `db:migrate`, vérifier le rangement
+  en prod, puis relecture dans `/dev/modeles?noeud=3&statut=draft`, publication par David, fichier des séries
+  (worktree `series-3e-vecteurs-fichier`) · **En attente de David** : `pnpm db:migrate` (dépôt principal) ;
+  `update-published-questions --lot vecteurs-erreurs-3 --publier` depuis le dépôt principal (pas encore lancée)
+  · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retirés au merge).
 
 ---
 
@@ -196,3 +196,5 @@ dans `/dev/modeles`, publication par David ; puis le fichier des séries.
   tire 500/500 sur 1 000 graines ; pour voir une variation, créer en local une copie d'essai à une seule variation.
 - 2026-12-15 : #4102 mergée (un conflit avec `main` sur la liste des lots, résolu en gardant les deux). Worktree de
   rangement ouvert ; écritures en prod demandées à David.
+- 2026-12-15 : David crée les 19 brouillons en prod. Migration de rangement générée, test rouge sans elle (5 échecs),
+  vert avec ; `security-auditor` sans finding ; #4105 mergée ; `db:migrate` et mise à jour des publiés demandés.

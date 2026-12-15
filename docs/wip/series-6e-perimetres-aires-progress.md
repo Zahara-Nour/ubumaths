@@ -2,14 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR #4101 ouverte._
+_Mis à jour le 2026-12-15, après #4101._
 
-- **État** : lot écrit (30 neufs, erreurs prévues de 11 publiés), vérifié, PR #4101 (CI en cours, `pr:merger`) ·
-  **Prochaine action** : après le merge, worktree de rangement `series-6e-perimetres-aires-rangement` sur `origin/main`,
-  puis commande `create-questions --publier` (chemin absolu de ce worktree) à donner à David ; migration de rangement ·
-  **En attente de David** : rien encore · **Pièges en cours** : 0 chapitre de classe lié ; les générateurs gardent l'id
-  d'un fichier existant (après un essai local, retirer la ligne `"id"`) · **Worktree / branche** :
-  `../ubumaths-wt-series-6e-perimetres-aires`, `feat/series-6e-perimetres-aires`.
+- **État** : lot mergé (#4101) ; worktree de rangement ouvert · **Prochaine action** : après les deux commandes de
+  David, commiter les ids écrits dans `scripts/questions/6e-series-perimetres-aires/` (worktree de rangement), puis
+  `migration-rangement.ts --dir …`, PR, `security-auditor`, `db:migrate` · **En attente de David** :
+  `create-questions --publier` (30 brouillons, chemin absolu du worktree de rangement) et `update-published-questions
+--lot perimetres-aires-erreurs-6 --publier` (depuis le dépôt principal) · **Pièges en cours** : 0 chapitre de classe
+  lié ; `update-published-questions.ts` en conflit à chaque merge (2 fois pour #4101 : garder tous les lots) ·
+  **Worktree / branche** : `../ubumaths-wt-series-6e-perimetres-aires-rangement`,
+  `feat/series-6e-perimetres-aires-rangement`.
 
 ---
 

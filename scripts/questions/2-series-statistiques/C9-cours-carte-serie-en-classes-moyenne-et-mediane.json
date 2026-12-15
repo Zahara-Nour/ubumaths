@@ -1,0 +1,34 @@
+{
+	"id": "59aeea3b-0fed-4089-9e48-75301e663ce3",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-481"
+	},
+	"title": "Cours : série regroupée en classes, moyenne et médiane",
+	"description": "Carte de cours : répartition uniforme, centres pondérés par les effectifs, moyennes des classes pondérées, classe médiane (effectif cumulé), médiane estimée par proportionnalité",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une série est regroupée en classes. Comment estimer sa moyenne ? Qu'est-ce que la classe médiane, et comment estimer la médiane ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si on suppose les valeurs **réparties uniformément** dans chaque classe, on remplace chaque valeur par le $\\textcolor{{{color:primary.0}}}{\\text{centre de sa classe}}$ : la moyenne est la moyenne des centres pondérée par les effectifs.",
+					"Si on connaît la moyenne de chaque classe, la moyenne de la série est la moyenne de ces moyennes, $\\textcolor{{{color:primary.0}}}{\\text{pondérée par les effectifs}}$.",
+					"La **classe médiane** est la classe où l'effectif cumulé croissant atteint ou dépasse la moitié de l'effectif total.",
+					"On estime la médiane en supposant la répartition uniforme dans la classe médiane : si la classe $[a\\,;b[$ contient $n$ valeurs et qu'il en manque $k$ pour atteindre la moitié de l'effectif, la médiane est environ $\\textcolor{{{color:primary.0}}}{a+\\dfrac{k}{n}\\times(b-a)}$."
+				]
+			},
+			"hint": "Pense à ce qu'on suppose sur les valeurs à l'intérieur d'une classe."
+		}
+	],
+	"testSpecs": []
+}

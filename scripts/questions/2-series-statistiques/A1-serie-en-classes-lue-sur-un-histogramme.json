@@ -1,0 +1,509 @@
+{
+	"id": "d1053c70-a028-4b56-880a-98ac47e03902",
+	"rangement": {
+		"noeud": "Statistiques > Indicateurs > moyenne",
+		"point": "2-481"
+	},
+	"title": "Série en classes lue sur un histogramme",
+	"description": "Moyenne estimée par les centres lue sur un histogramme ; effectif cumulé et classe médiane lus sur un histogramme ; médiane estimée depuis un tableau d'effectifs cumulés",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'histogramme ci-dessous donne le temps, en minutes, passé devant un écran un soir de semaine par les $20$ élèves d'un groupe.\n\n```histogramme\naxes: Temps (min) ; Effectif\ndescription: Histogramme de cinq classes de même amplitude.\n[{{eval:x0}} ; {{eval:x0+1*h}}[ = {{n1}}\n[{{eval:x0+1*h}} ; {{eval:x0+2*h}}[ = {{n2}}\n[{{eval:x0+2*h}} ; {{eval:x0+3*h}}[ = {{n3}}\n[{{eval:x0+3*h}} ; {{eval:x0+4*h}}[ = {{n4}}\n[{{eval:x0+4*h}} ; {{eval:x0+5*h}}[ = {{n5}}\n```\n\nOn suppose les temps répartis uniformément dans chaque classe. Estime le temps moyen.\n\nTemps moyen : $?$ min",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|30|60"
+				},
+				{
+					"name": "h",
+					"expression": "10|20"
+				},
+				{
+					"name": "n1",
+					"expression": "1..3"
+				},
+				{
+					"name": "n2",
+					"expression": "3..5"
+				},
+				{
+					"name": "n3",
+					"expression": "5..7"
+				},
+				{
+					"name": "n4",
+					"expression": "2..4"
+				},
+				{
+					"name": "n5",
+					"expression": "eval:20-n1-n2-n3-n4"
+				},
+				{
+					"name": "dk",
+					"expression": "eval:-2*n1-n2+n4+2*n5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n1*(x0+1*h/2)+n2*(x0+3*h/2)+n3*(x0+5*h/2)+n4*(x0+7*h/2)+n5*(x0+9*h/2))/20}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n1*(x0+1*h/2)+n2*(x0+3*h/2)+n3*(x0+5*h/2)+n4*(x0+7*h/2)+n5*(x0+9*h/2))/20-h/2;d}}",
+							"message": "Tu as remplacé chaque classe par sa borne inférieure : prends son centre, au milieu des deux bornes.",
+							"label": "Bornes inférieures"
+						},
+						{
+							"answer": "{{if:dk*(dk-10)==0|{{eval:(n1*(x0+1*h/2)+n2*(x0+3*h/2)+n3*(x0+5*h/2)+n4*(x0+7*h/2)+n5*(x0+9*h/2))/20+h/2;d}}|{{eval:x0+5*h/2;d}}}}",
+							"message": "{{if:dk*(dk-10)==0|Tu as remplacé chaque classe par sa borne supérieure : prends son centre, au milieu des deux bornes.|Tu as fait la moyenne des centres sans tenir compte des effectifs : chaque centre compte autant de fois que l'effectif de sa classe.}}",
+							"label": "Centres sans les effectifs (ou bornes supérieures)"
+						},
+						{
+							"answer": "{{eval:(n1*(x0+1*h/2)+n2*(x0+3*h/2)+n3*(x0+5*h/2)+n4*(x0+7*h/2)+n5*(x0+9*h/2))/5;d}}",
+							"message": "Tu as divisé par le nombre de classes : on divise par l'effectif total.",
+							"label": "Division par le nombre de classes"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Hauteurs lues : ${{n1}}$ ; ${{n2}}$ ; ${{n3}}$ ; ${{n4}}$ ; ${{n5}}$ élèves, $20$ en tout. Centres des classes : ${{eval:(x0+1*h/2)}}$ ; ${{eval:(x0+3*h/2)}}$ ; ${{eval:(x0+5*h/2)}}$ ; ${{eval:(x0+7*h/2)}}$ ; ${{eval:(x0+9*h/2)}}$.",
+					"Temps moyen $\\approx\\dfrac{{{n1}}\\times{{eval:(x0+1*h/2)}}+{{n2}}\\times{{eval:(x0+3*h/2)}}+{{n3}}\\times{{eval:(x0+5*h/2)}}+{{n4}}\\times{{eval:(x0+7*h/2)}}+{{n5}}\\times{{eval:(x0+9*h/2)}}}{20}=\\textcolor{{{color:primary.0}}}{ {{eval:(n1*(x0+1*h/2)+n2*(x0+3*h/2)+n3*(x0+5*h/2)+n4*(x0+7*h/2)+n5*(x0+9*h/2))/20;d}} }$ min."
+				]
+			},
+			"hint": "Remplace chaque classe par son centre, compté autant de fois que la hauteur de son rectangle."
+		},
+		{
+			"statement": "L'histogramme ci-dessous donne la taille, en centimètres, des joueurs d'un club de basket.\n\n```histogramme\naxes: Taille (cm) ; Effectif\ndescription: Histogramme de cinq classes de même amplitude.\n[{{eval:x0}} ; {{eval:x0+1*5}}[ = {{n1}}\n[{{eval:x0+1*5}} ; {{eval:x0+2*5}}[ = {{n2}}\n[{{eval:x0+2*5}} ; {{eval:x0+3*5}}[ = {{n3}}\n[{{eval:x0+3*5}} ; {{eval:x0+4*5}}[ = {{n4}}\n[{{eval:x0+4*5}} ; {{eval:x0+5*5}}[ = {{n5}}\n```\n\nCombien de joueurs mesurent moins de ${{eval:x0+10}}$ cm ?\n\n$?$ joueurs\n\nQuelle est la classe médiane ?\n\n```choix\nmelanger: non\n- $\\left[{{eval:x0}}\\,;{{eval:x0+1*5}}\\right[$\n- $\\left[{{eval:x0+1*5}}\\,;{{eval:x0+2*5}}\\right[$\n- $\\left[{{eval:x0+2*5}}\\,;{{eval:x0+3*5}}\\right[$\n- $\\left[{{eval:x0+3*5}}\\,;{{eval:x0+4*5}}\\right[$\n- $\\left[{{eval:x0+4*5}}\\,;{{eval:x0+5*5}}\\right[$\n```",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "150|155|160"
+				},
+				{
+					"name": "n1",
+					"expression": "2..4"
+				},
+				{
+					"name": "n2",
+					"expression": "3..6"
+				},
+				{
+					"name": "n3",
+					"expression": "4..8"
+				},
+				{
+					"name": "n4",
+					"expression": "3..6"
+				},
+				{
+					"name": "n5",
+					"expression": "1..4"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:n1+n2+n3+n4+n5"
+				},
+				{
+					"name": "mc",
+					"expression": "eval:min(1,max(0,nt-2*(n1)))+min(1,max(0,nt-2*(n1+n2)))+min(1,max(0,nt-2*(n1+n2+n3)))+min(1,max(0,nt-2*(n1+n2+n3+n4)))"
+				}
+			],
+			"conditions": [
+				"nt != 2*(n1)",
+				"nt != 2*(n1+n2)",
+				"nt != 2*(n1+n2+n3)",
+				"nt != 2*(n1+n2+n3+n4)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n1+n2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n2}}",
+							"message": "Tu n'as compté que la classe juste avant cette taille : ajoute les effectifs de toutes les classes situées avant elle.",
+							"label": "Une seule classe"
+						},
+						{
+							"answer": "{{eval:n1+n2+n3}}",
+							"message": "Tu as compté une classe de trop : les joueurs de la classe qui commence à cette taille ne mesurent pas moins qu'elle.",
+							"label": "Une classe de trop"
+						},
+						{
+							"answer": "{{if:n1+n2==n4+n5|{{nt}}|{{eval:nt-n1-n2}}}}",
+							"message": "{{if:n1+n2==n4+n5|Tu as compté tous les joueurs : on demande seulement ceux qui mesurent moins de cette taille.|Tu as compté les joueurs qui mesurent au moins cette taille : on demande ceux qui mesurent moins.}}",
+							"label": "Au moins cette taille (ou tous les joueurs)"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{mc}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les joueurs de moins de ${{eval:x0+10}}$ cm sont dans les deux premières classes : $\\textcolor{{{color:primary.0}}}{{{n1}}+{{n2}}={{eval:n1+n2}}}$ joueurs.",
+					"Effectif total : ${{nt}}$, dont la moitié est ${{eval:nt/2;d}}$. Effectifs cumulés croissants : ${{eval:n1}}$ ; ${{eval:n1+n2}}$ ; ${{eval:n1+n2+n3}}$ ; ${{eval:n1+n2+n3+n4}}$ ; ${{nt}}$.",
+					"La classe médiane est la première où l'effectif cumulé dépasse ${{eval:nt/2;d}}$ : $\\textcolor{{{color:primary.0}}}{\\left[{{eval:x0+5*mc}}\\,;{{eval:x0+5*mc+5}}\\right[}$."
+				]
+			},
+			"hint": "Les effectifs se lisent sur la hauteur des rectangles. Pour la classe médiane, cumule les effectifs jusqu'à la moitié de l'effectif total."
+		},
+		{
+			"statement": "On a relevé la durée, en minutes, de $100$ trajets entre le domicile et le lycée. Voici les effectifs cumulés croissants.\n\n| Durée (min) | Effectif cumulé |\n|---|---|\n| $\\left[{{eval:x0}}\\,;{{eval:x0+1*h}}\\right[$ | ${{eval:c-w}}$ |\n| $\\left[{{eval:x0+1*h}}\\,;{{eval:x0+2*h}}\\right[$ | ${{eval:c}}$ |\n| $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$ | ${{eval:c+nn}}$ |\n| $\\left[{{eval:x0+3*h}}\\,;{{eval:x0+4*h}}\\right[$ | ${{eval:100-v}}$ |\n| $\\left[{{eval:x0+4*h}}\\,;{{eval:x0+5*h}}\\right[$ | ${{eval:100}}$ |\n\nOn suppose les durées réparties uniformément dans chaque classe. Estime la médiane.\n\nMédiane : $?$ min",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "0|10|20"
+				},
+				{
+					"name": "h",
+					"expression": "10|20"
+				},
+				{
+					"name": "nn",
+					"expression": "20|40"
+				},
+				{
+					"name": "u",
+					"expression": "1|3"
+				},
+				{
+					"name": "w",
+					"expression": "10|15"
+				},
+				{
+					"name": "v",
+					"expression": "5|10"
+				},
+				{
+					"name": "c",
+					"expression": "eval:50-u*nn/4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x0+2*h+u*h/4}}",
+					"acceptDecimal": true,
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x0+5*h/2}}",
+							"message": "Tu as pris le centre de la classe médiane : avance dans la classe en proportion des valeurs qui manquent pour atteindre la moitié.",
+							"label": "Centre de la classe médiane"
+						},
+						{
+							"answer": "{{eval:x0+2*h}}",
+							"message": "Tu as donné la borne inférieure de la classe médiane : ajoute la part de la classe qu'il faut parcourir pour atteindre la moitié.",
+							"label": "Borne inférieure"
+						},
+						{
+							"answer": "{{eval:x0+3*h-u*h/4;d}}",
+							"message": "Tu as pris la part de la classe à l'envers : compte les valeurs qui manquent pour atteindre la moitié, depuis la borne inférieure.",
+							"label": "Proportion à l'envers"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La moitié de l'effectif est $50$ : l'effectif cumulé passe de ${{c}}$ à ${{eval:c+nn}}$ dans la classe $\\left[{{eval:x0+2*h}}\\,;{{eval:x0+3*h}}\\right[$, la classe médiane, qui contient ${{nn}}$ trajets.",
+					"Il manque $50-{{c}}={{eval:50-c}}$ trajets pour atteindre $50$ : on parcourt $\\dfrac{ {{eval:50-c}} }{ {{nn}} }$ de la classe.",
+					"Médiane $\\approx {{eval:x0+2*h}}+\\dfrac{ {{eval:50-c}} }{ {{nn}} }\\times {{h}}=\\textcolor{{{color:primary.0}}}{ {{eval:x0+2*h+u*h/4;d}} }$ min."
+				]
+			},
+			"hint": "Repère la classe où l'effectif cumulé dépasse $50$, puis avance dans cette classe en proportion des trajets qui manquent."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "x0 30, h 10 : moyenne 57,5",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "30",
+				"h": "10",
+				"n1": "2",
+				"n2": "4",
+				"n3": "6",
+				"n4": "3"
+			},
+			"answers": ["57,5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne en fraction",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "30",
+				"h": "10",
+				"n1": "2",
+				"n2": "4",
+				"n3": "6",
+				"n4": "3"
+			},
+			"answers": ["\\frac{115}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes inférieures",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "30",
+				"h": "10",
+				"n1": "2",
+				"n2": "4",
+				"n3": "6",
+				"n4": "3"
+			},
+			"answers": ["52,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé chaque classe par sa borne inférieure : prends son centre, au milieu des deux bornes."
+			}
+		},
+		{
+			"description": "Centres sans les effectifs",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "30",
+				"h": "10",
+				"n1": "2",
+				"n2": "4",
+				"n3": "6",
+				"n4": "3"
+			},
+			"answers": ["55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la moyenne des centres sans tenir compte des effectifs : chaque centre compte autant de fois que l'effectif de sa classe."
+			}
+		},
+		{
+			"description": "Division par le nombre de classes",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "30",
+				"h": "10",
+				"n1": "2",
+				"n2": "4",
+				"n3": "6",
+				"n4": "3"
+			},
+			"answers": ["230"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le nombre de classes : on divise par l'effectif total."
+			}
+		},
+		{
+			"description": "Garde : centres sans effectifs = moyenne (dk = 0) → bornes supérieures",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"n1": "3",
+				"n2": "5",
+				"n3": "5",
+				"n4": "3"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé chaque classe par sa borne supérieure : prends son centre, au milieu des deux bornes."
+			}
+		},
+		{
+			"description": "Garde : moyenne 25",
+			"variationIndex": 0,
+			"variables": {
+				"x0": "0",
+				"h": "10",
+				"n1": "3",
+				"n2": "5",
+				"n3": "5",
+				"n4": "3"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x0 155 : 8 joueurs, classe médiane [165 ; 170[",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "155",
+				"n1": "3",
+				"n2": "5",
+				"n3": "6",
+				"n4": "4",
+				"n5": "1"
+			},
+			"answers": ["8", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Classe précédente choisie",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "155",
+				"n1": "3",
+				"n2": "5",
+				"n3": "6",
+				"n4": "4",
+				"n5": "1"
+			},
+			"answers": ["8", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Une seule classe",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "155",
+				"n1": "3",
+				"n2": "5",
+				"n3": "6",
+				"n4": "4",
+				"n5": "1"
+			},
+			"answers": ["5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que la classe juste avant cette taille : ajoute les effectifs de toutes les classes situées avant elle."
+			}
+		},
+		{
+			"description": "Une classe de trop",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "155",
+				"n1": "3",
+				"n2": "5",
+				"n3": "6",
+				"n4": "4",
+				"n5": "1"
+			},
+			"answers": ["14", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une classe de trop : les joueurs de la classe qui commence à cette taille ne mesurent pas moins qu'elle."
+			}
+		},
+		{
+			"description": "Au moins cette taille",
+			"variationIndex": 1,
+			"variables": {
+				"x0": "155",
+				"n1": "3",
+				"n2": "5",
+				"n3": "6",
+				"n4": "4",
+				"n5": "1"
+			},
+			"answers": ["11", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les joueurs qui mesurent au moins cette taille : on demande ceux qui mesurent moins."
+			}
+		},
+		{
+			"description": "x0 10, h 10, c 40 : médiane 32,5",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"nn": "40",
+				"u": "1",
+				"w": "10",
+				"v": "5"
+			},
+			"answers": ["32,5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Médiane en fraction",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"nn": "40",
+				"u": "1",
+				"w": "10",
+				"v": "5"
+			},
+			"answers": ["\\frac{65}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Centre de la classe médiane",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"nn": "40",
+				"u": "1",
+				"w": "10",
+				"v": "5"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le centre de la classe médiane : avance dans la classe en proportion des valeurs qui manquent pour atteindre la moitié."
+			}
+		},
+		{
+			"description": "Borne inférieure",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"nn": "40",
+				"u": "1",
+				"w": "10",
+				"v": "5"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la borne inférieure de la classe médiane : ajoute la part de la classe qu'il faut parcourir pour atteindre la moitié."
+			}
+		},
+		{
+			"description": "Proportion à l'envers",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "10",
+				"h": "10",
+				"nn": "40",
+				"u": "1",
+				"w": "10",
+				"v": "5"
+			},
+			"answers": ["37,5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la part de la classe à l'envers : compte les valeurs qui manquent pour atteindre la moitié, depuis la borne inférieure."
+			}
+		}
+	]
+}
