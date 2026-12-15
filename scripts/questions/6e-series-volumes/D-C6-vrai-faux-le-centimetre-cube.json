@@ -1,0 +1,165 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > conversions",
+		"point": "6-153"
+	},
+	"title": "Vrai ou faux : le centimètre cube",
+	"description": "Vrai ou faux : cube de 2 cm ≠ 2 cm³, définition du cm³, cm² ≠ volume, n cubes → n cm³",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un cube de $2~\\unit{cm}$ d'arête a un volume de $2~\\unit{cm^3}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un cube de $2~\\unit{cm}$ d'arête se remplit de $2 \\times 2 \\times 2 = 8$ cubes de $1~\\unit{cm}$ d'arête.\n\n```cubes\nhauteurs: 2 2 / 2 2\n```",
+					"Son volume est $8~\\unit{cm^3}$, pas $2~\\unit{cm^3}$."
+				]
+			},
+			"hint": "Combien de cubes de $1~\\unit{cm}$ d'arête faut-il pour le remplir ?"
+		},
+		{
+			"statement": "$1~\\unit{cm^3}$ est le volume d'un cube de $1~\\unit{cm}$ d'arête.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}C'est la définition du centimètre cube."]
+			},
+			"hint": "Que veut dire « centimètre cube » ?"
+		},
+		{
+			"statement": "Le $\\unit{cm^2}$ sert à mesurer un volume.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le $\\unit{cm^2}$ mesure une **aire** ; un volume se mesure en $\\unit{cm^3}$."
+				]
+			},
+			"hint": "Une surface ou un solide : que mesure le $\\unit{cm^2}$ ?"
+		},
+		{
+			"statement": "Un pavé formé de ${{n}}$ cubes de $1~\\unit{cm}$ d'arête, sans trou, a un volume de ${{n}}~\\unit{cm^3}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "8|12|18|24|30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Chaque cube a un volume de $1~\\unit{cm^3}$.",
+					"${{n}}$ cubes font ${{n}}~\\unit{cm^3}$."
+				]
+			},
+			"hint": "Quel est le volume d'un seul de ces cubes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

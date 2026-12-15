@@ -1,0 +1,124 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides",
+		"point": "6-209"
+	},
+	"title": "Méthode : compléter un assemblage en grand cube",
+	"description": "Étapes à ranger : cubes du grand cube (27), cubes déjà là, soustraction",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut savoir combien de cubes ajouter à cet assemblage pour obtenir un grand cube de $3$ cubes sur chaque arête. Range les étapes dans l'ordre.\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / {{d}} {{f}} {{g}} / {{m}} {{n}} {{q}}\n```\n\n```ranger\nsigne: aucun\n- Compter les cubes du grand cube : $3 \\times 3 \\times 3 = 27$.\n- Compter les cubes déjà là, pile par pile.\n- Soustraire : $27$ moins les cubes déjà là.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "2..3"
+				},
+				{
+					"name": "c",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..{{a}}"
+				},
+				{
+					"name": "f",
+					"expression": "1..{{b}}"
+				},
+				{
+					"name": "g",
+					"expression": "1..{{c}}"
+				},
+				{
+					"name": "m",
+					"expression": "1..{{d}}"
+				},
+				{
+					"name": "n",
+					"expression": "1..{{f}}"
+				},
+				{
+					"name": "q",
+					"expression": "1..{{g}}"
+				}
+			],
+			"conditions": ["a+b+c+d+f+g+m+n+q<=24"],
+			"correction": {
+				"steps": [
+					"Le grand cube a $3$ étages de $3 \\times 3 = 9$ cubes : $27$ cubes.",
+					"Les cubes déjà là : on additionne les hauteurs des piles.",
+					"Les cubes à ajouter : $27$ moins les cubes déjà là."
+				]
+			},
+			"hint": "Combien de cubes compte le grand cube, une fois fini ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "2",
+				"f": "1",
+				"g": "1",
+				"m": "1",
+				"n": "1",
+				"q": "1"
+			},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "2",
+				"f": "1",
+				"g": "1",
+				"m": "1",
+				"n": "1",
+				"q": "1"
+			},
+			"answers": ["2", "1", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "2",
+				"f": "1",
+				"g": "1",
+				"m": "1",
+				"n": "1",
+				"q": "1"
+			},
+			"answers": ["0", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

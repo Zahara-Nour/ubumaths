@@ -1,0 +1,155 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes",
+		"point": "6-154"
+	},
+	"title": "Méthode : comparer les volumes de deux assemblages",
+	"description": "Choix de la démarche : comparer deux volumes en comptant les cubes (pièges : hauteurs, place au sol, cubes visibles)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les cubes sont tous identiques. Pour savoir lequel de ces deux assemblages a le plus grand volume, que fait-on ?\n\n**Assemblage A**\n\n```cubes\nhauteurs: {{a}} {{b}} {{c}} / {{d}} {{f}} {{g}}\n```\n\n**Assemblage B**\n\n```cubes\nhauteurs: {{H}}\n```\n\n```choix\n- On compte les cubes de chacun, puis on compare.\n- On compare leurs hauteurs.\n- On compare la place qu'ils prennent au sol.\n- On compare les cubes que l'on voit.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..3"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..{{a}}"
+				},
+				{
+					"name": "f",
+					"expression": "1..{{b}}"
+				},
+				{
+					"name": "g",
+					"expression": "1..{{c}}"
+				},
+				{
+					"name": "l",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "2..3"
+				},
+				{
+					"name": "h",
+					"expression": "2..3"
+				},
+				{
+					"name": "R",
+					"expression": "{{if:l==2|{{h}} {{h}}|{{if:l==3|{{h}} {{h}} {{h}}|{{h}} {{h}} {{h}} {{h}}}}}}"
+				},
+				{
+					"name": "H",
+					"expression": "{{if:p==2|{{R}} / {{R}}|{{R}} / {{R}} / {{R}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les cubes sont identiques : le volume d'un assemblage dépend seulement de son nombre de cubes.",
+					"Le plus haut, ou le plus large au sol, n'a pas forcément le plus de cubes ; et des cubes sont cachés."
+				]
+			},
+			"hint": "Qu'est-ce qui fait la place occupée par un assemblage ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "compter les cubes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "1",
+				"f": "2",
+				"g": "1",
+				"l": "3",
+				"p": "2",
+				"h": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : hauteurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "1",
+				"f": "2",
+				"g": "1",
+				"l": "3",
+				"p": "2",
+				"h": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : place au sol",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "1",
+				"f": "2",
+				"g": "1",
+				"l": "3",
+				"p": "2",
+				"h": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : cubes visibles",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "2",
+				"d": "1",
+				"f": "2",
+				"g": "1",
+				"l": "3",
+				"p": "2",
+				"h": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

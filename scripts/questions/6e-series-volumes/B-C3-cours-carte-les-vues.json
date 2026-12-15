@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides",
+		"point": "6-181"
+	},
+	"title": "Cours : les vues d'un assemblage de cubes",
+	"description": "Carte de cours : vues de dessus, de face, de droite d'un assemblage dessiné ; une vue seule ne suffit pas",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que montrent la vue de dessus, la vue de face et la vue de droite de cet assemblage ?\n\n```cubes\nhauteurs: 3 2 1 / 2 1 1 / 1 0 1\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Vue de dessus** : un carré par pile, quelle que soit sa hauteur ; la rangée du fond est en haut du dessin.\n\n```cubes\nhauteurs: 3 2 1 / 2 1 1 / 1 0 1\nvue: dessus\n```",
+					"**Vue de face** : colonne par colonne, de gauche à droite, la pile **la plus haute**.\n\n```cubes\nhauteurs: 3 2 1 / 2 1 1 / 1 0 1\nvue: face\n```",
+					"**Vue de droite** : rangée par rangée, la pile la plus haute ; le devant est à gauche du dessin.\n\n```cubes\nhauteurs: 3 2 1 / 2 1 1 / 1 0 1\nvue: droite\n```",
+					"Une vue seule ne suffit pas : des assemblages différents peuvent avoir la même vue."
+				]
+			},
+			"hint": "Imagine-toi au-dessus de l'assemblage, puis devant, puis à sa droite."
+		}
+	],
+	"testSpecs": []
+}

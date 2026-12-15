@@ -1,0 +1,131 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides",
+		"point": "6-209"
+	},
+	"title": "Problème : l'escalier de cubes",
+	"description": "Problème : escalier de n marches sur w de large (erreurs prévues : une pile par marche, toutes à la plus haute, une seule rangée)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Cet escalier a ${{n}}$ marches et ${{w}}$ cubes de large. Chaque marche a un cube de plus que la précédente.\n\n```cubes\nhauteurs: {{H}}\ntourner: oui\n```\n\nL'escalier compte $?$ cubes.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..6"
+				},
+				{
+					"name": "w",
+					"expression": "2..3"
+				},
+				{
+					"name": "R3",
+					"expression": "{{if:w==2|1 2 3 / 1 2 3|1 2 3 / 1 2 3 / 1 2 3}}"
+				},
+				{
+					"name": "R4",
+					"expression": "{{if:w==2|1 2 3 4 / 1 2 3 4|1 2 3 4 / 1 2 3 4 / 1 2 3 4}}"
+				},
+				{
+					"name": "R5",
+					"expression": "{{if:w==2|1 2 3 4 5 / 1 2 3 4 5|1 2 3 4 5 / 1 2 3 4 5 / 1 2 3 4 5}}"
+				},
+				{
+					"name": "R6",
+					"expression": "{{if:w==2|1 2 3 4 5 6 / 1 2 3 4 5 6|1 2 3 4 5 6 / 1 2 3 4 5 6 / 1 2 3 4 5 6}}"
+				},
+				{
+					"name": "H",
+					"expression": "{{if:n==3|{{R3}}|{{if:n==4|{{R4}}|{{if:n==5|{{R5}}|{{R6}}}}}}}}"
+				}
+			],
+			"conditions": ["2*w!=n+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:w*n*(n+1)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*w}}",
+							"message": "Tu as compté une seule pile par marche. La marche numéro $2$ a $2$ cubes de haut, la marche numéro $3$ en a $3$…",
+							"label": "une pile par marche"
+						},
+						{
+							"answer": "{{eval:n*n*w}}",
+							"message": "Tu as compté comme si toutes les marches avaient la hauteur de la plus haute. Les marches montent une à une.",
+							"label": "toutes à la plus haute"
+						},
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"message": "Tu as compté une seule rangée. L'escalier a ${{w}}$ cubes de large : il y a ${{w}}$ rangées pareilles.",
+							"label": "une seule rangée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une rangée : $1 + 2 + \\cdots + {{n}} = {{eval:n*(n+1)/2}}$ cubes.",
+					"${{w}}$ rangées pareilles : ${{w}} \\times {{eval:n*(n+1)/2}} = \\textcolor{{{color:primary.0}}}{{{eval:w*n*(n+1)/2}}}$ cubes."
+				]
+			},
+			"hint": "Compte d'abord les cubes d'une rangée, marche par marche."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponses justes : 20",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"w": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté une seule pile par marche. La marche numéro $2$ a $2$ cubes de haut, la marche numéro $3$ en a $3$…",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"w": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une seule pile par marche. La marche numéro $2$ a $2$ cubes de haut, la marche numéro $3$ en a $3$…"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté comme si toutes les marches avaient la hauteur de la plus haute. Les marches montent une à une.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"w": "2"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté comme si toutes les marches avaient la hauteur de la plus haute. Les marches montent une à une."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as compté une seule rangée. L'escalier a $2$ cubes de large : il y a $2$ rangées pareilles.",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"w": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté une seule rangée. L'escalier a $2$ cubes de large : il y a $2$ rangées pareilles."
+			}
+		}
+	]
+}
