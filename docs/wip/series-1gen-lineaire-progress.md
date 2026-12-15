@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR #4145 mergée (lot)._
+_Mis à jour le 2026-12-15, PR #4149 mergée (rangement), migration appliquée._
 
-- **État** : #4145 mergée (12 neufs, erreurs prévues de 20 publiés, lot `series-1gen-lineaire`) ; écarts V300, V301
-  inscrits · **Prochaine action** : après les écritures de David, migration de rangement
-  (`migration-rangement.ts --nom 1gen_series_lineaire`), relecture `/dev/modeles?noeud=1_GEN&statut=draft`, puis
-  fichier des séries (`series-1gen-lineaire-fichier.py`) · **En attente de David** : `create-questions --publier`
-  (brouillons, dossier du worktree de rangement) et `update-published-questions --lot series-1gen-lineaire
---publier` (depuis le dépôt principal) · **Pièges** : 7d6cf480 hors lot (lot `series-2de-droites`) ; nœuds
-  « Suites » et « Fonctions affines » lus en local · **Worktree** : `../ubumaths-wt-series-1gen-lineaire-rangement`,
-  `feat/series-1gen-lineaire-rangement`.
+- **État** : 12 brouillons créés en prod, rangés (nœud + point, vérifié en prod) ; 20 publiés complétés (« relu
+  conforme ») · **Prochaine action** : après la publication des 12 par David, worktree `series-1gen-lineaire-fichier`
+  depuis `origin/main`, `python3 docs/wip/questions/series-1gen-lineaire-fichier.py <worktree>`, simulation (confirme
+  les nœuds « Suites » et « Fonctions affines »), essai local, `--publier` par David · **En attente de David** :
+  relecture et publication des 12 brouillons, `/dev/modeles?noeud=1_GEN&statut=draft` (aucun brouillon d'un autre
+  chantier) · **Pièges** : 7d6cf480 hors lot (lot `series-2de-droites`) · **Worktree** : aucun.
 
 ---
 
@@ -158,3 +156,4 @@ message court qui dit l'erreur. Corrigé par `export-question-templates` puis `u
 - 2026-12-15 : phases 0 validées par David (« oui ») ; worktree ouvert pour le lot.
 - 2026-12-15 : 12 modèles neufs écrits (specs vertes, erreurs vérifiées sur tous les tirages, simulation prod OK) ; P3 v2 : prix « en dizaines d'euros » corrigé après l'aperçu.
 - 2026-12-15 : erreurs prévues des 20 publiés (agent), PR #4145 mergée ; défauts de prod hors lot inscrits (V300, V301).
+- 2026-12-15 : brouillons créés et 20 publiés complétés par David ; PR #4149 (rangement) mergée, `db:migrate` par David, rangement vérifié en prod.
