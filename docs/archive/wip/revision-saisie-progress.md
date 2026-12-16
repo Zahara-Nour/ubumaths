@@ -2,21 +2,16 @@
 
 ## Reprendre ici
 
-- **État** : code, tests, doc et relecture `code-reviewer` faits (aucun bloquant ; focus sur
-  « Suivante », temps de réponse, `{#key}` de la page de séance, bilan après erreur corrigés).
-- **Prochaine action** : PR ouverte, CI surveillée par `pnpm pr:merger` ; merger au vert.
-- **En attente de David** : rien.
-- **Pièges** : la note FSRS reste déclarée par le navigateur (même limite qu'en série). La capture
-  WebKit de `pnpm voir` montre la carte retournée en miroir, en flash-cards aussi : artefact du
-  WebKit de Playwright, pas du changement (Chromium montre la bonne face).
-- **Worktree** : `../ubumaths-wt-revision-saisie`, branche `feat/revision-saisie`, serveur 5177.
+- **État** : **chantier clos** — PR #4196 mergée le 2026-12-16 ; durable versé dans
+  `docs/systeme/srs.md` (§ Comment s'en servir, Séances). En prod au prochain `pnpm deploy:prod`.
+- **Suite possible** (non décidée) : la révision en QCM, l'autre moitié de l'ancien futur chantier.
 
 ## Origine
 
 Demande de David (2026-12-16, en cours particulier) : depuis « Réveiller » (Chatterie), la séance de
 révision n'est qu'en flash-cards. Laisser le choix, avec des noms explicites : « Lancer en
 flash-cards » / « Lancer en mode saisie ». Futur chantier du 2026-11-21 (« Révision espacée en
-saisie »), [idees-format § Idée 4](../archive/wip/idees-format/idees-format-progress.md).
+saisie »), [idees-format § Idée 4](idees-format/idees-format-progress.md).
 
 ## Ce que fait le code aujourd'hui
 

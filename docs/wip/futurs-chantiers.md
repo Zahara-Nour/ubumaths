@@ -34,12 +34,6 @@
 - **Refaire la page de choix du Palotin** (2026-12-08) : l'élève neuf reçoit un Palotin au hasard et
   un bandeau l'envoie choisir le sien. Contexte : `docs/systeme/buddy-palotins.md`,
   [palotin-par-defaut](../archive/wip/palotin-par-defaut-progress.md).
-- **Révision espacée en saisie (ou en QCM)** (2026-11-21) : la séance de révision n'est qu'en carte
-  auto-évaluée, par héritage, sans décision écrite. Pour : une réussite corrigée au lieu de déclarée.
-  Contre : plus long, téléphone. Journal : [idees-format](../archive/wip/idees-format/idees-format-progress.md) § Idée 4.
-  Précision de David (2026-12-16, en cours particulier, depuis « Réveiller » de la Chatterie) : laisser
-  l'élève **choisir** au lancement, avec des noms explicites : « Lancer en flash-cards » / « Lancer en
-  mode saisie ».
 - **« Ta dernière réponse » sur la carte de révision** et **type d'erreur** deviné par le moteur
   (2026-11-14). Journal : [erreurs-frequentes](../archive/wip/erreurs-frequentes-progress.md) § Suites.
 - **Progression de l'élève colorée sur la roue du travail libre** (2026-11-30) : quelle mesure,
