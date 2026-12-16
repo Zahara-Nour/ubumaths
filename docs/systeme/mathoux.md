@@ -15,6 +15,145 @@ verifie: 2026-12-08
 > Revérifiée en entier le 2026-12-08 (`verifie:`). Spécification validée par David :
 > [mathoux-conception.md § 9](../wip/mathoux-conception.md).
 
+## En clair
+
+### Ce que ça fait
+
+Les **Mathoux** sont les chats du Docteur Faustroll. Chaque élève a sa **Chatterie**, une collection
+de chats qui **dessine ce qu'il sait faire** : un Mathou par **notion** du programme (« Dérivation »,
+« Fractions : calculs »…), de la **race** de la grande partie du programme dont elle fait partie
+(19 races, de « le Noir de Nombrilie » à « le Tigré de Glitchistan »). Chaque Mathou a un nom propre
+(« Tangentin » pour la dérivation). Ils sont muets : c'est le Palotin qui parle d'eux.
+
+Un Mathou **naît et grandit avec le travail**, jamais au hasard ni par achat :
+
+- **à découvrir** : une silhouette sans couleur, tant que l'élève n'a rien réussi sur la notion
+  (pour lui donner un but) ;
+- **chaton** : dès la première bonne réponse sur la notion ;
+- **matou** : la moitié des points de la notion acquis (arrondie au-dessus : 3 sur 5) ;
+- **grand matou** : tous acquis, avec couronne, fraise et bâton.
+
+Le compte se fait **classe par classe**, et le Mathou prend le meilleur : une notion entièrement
+acquise en 5e donne un grand matou, même si ses points de 4e ne le sont pas encore.
+
+Ne comptent que les points du programme sur lesquels il existe au moins une question publiée :
+sinon le Mathou ne pourrait jamais naître.
+
+**Un Mathou ne rapetisse jamais.** Quand l'élève oublie (une question de la notion revient en
+révision, ou un point acquis est perdu après des erreurs récentes), le Mathou **fait la sieste** :
+yeux fermés, bonnet de nuit, « Zzz ». Une révision le réveille. La Chatterie couvre **tout le
+parcours** de l'élève : à la rentrée, les Mathoux des années passées restent, et peuvent eux aussi
+s'endormir. Chaque classe où une notion a été entièrement acquise lui vaut une **étoile**
+(« ★ 2nde ★ 1ère Spé »).
+
+**Ce qui rapporte des gidouilles** : la naissance (3), le passage à matou (5), à grand matou (10),
+chaque étoile (5), une seule fois chacun, et **20 gidouilles au plus par 24 heures** pour la
+Chatterie. Ce qui dépasse n'est pas perdu : il est versé les jours suivants.
+
+**Ce qui coûte des gidouilles** : les **accessoires**, sur quatre emplacements. Sur la panse
+(cœur, étoile, cocarde, blason…), au cou (ruban à grelot, nœud papillon…), sur les yeux (lunettes
+rondes, monocle…), sur la tête (melon, béret, haut-de-forme…), de 10 à 40 gidouilles. Un accessoire
+s'achète une fois et se porte par un seul Mathou à la fois ; le passer à un autre ou l'enlever est
+gratuit. Pas de pelage à vendre : le pelage, c'est la race.
+
+**Les nouvelles** sont annoncées une seule fois : en fin de série (Contrôle blanc, Course aux
+nombres, Saisie, révisions), une carte sous celle du Palotin, avec l'animation du chat (« Un chaton est né à
+la Chatterie : Pile-Poil ! », « Pile-Poil est devenu un grand matou ! », « Pile-Poil s'est
+réveillé ! », « +8 gidouilles pour tes Mathoux. »). Sinon, c'est le Palotin qui les dit à la page
+suivante, ou qui rappelle « 2 Mathoux font la sieste. », avec le lien « Aller à la Chatterie ».
+
+Les chats sont **dessinés par l'appli** (pas des images) : un chat en forme de poire sur une
+affiche jaune, qui respire, cligne des yeux et remue la queue, chaque race à son rythme. Rien ne
+bouge si l'appareil demande de réduire les animations (les « Zzz » restent, immobiles).
+
+**Le prof** voit la Chatterie de chacun de ses élèves, sans rien pouvoir y changer. **Ni le parent
+ni l'admin** n'ont de page sur les Mathoux.
+
+### Comment s'en servir
+
+**L'élève** — entrée **« La Chatterie »** du menu :
+
+1. En haut, les compteurs (« 7 Mathoux, 2 en sieste, 12 à découvrir »), puis une section par grande
+   partie du programme, avec le nom de sa race en gris. Chaque Mathou montre son dessin, son stade,
+   son nom, sa notion, ses étoiles, et « Fait la sieste » s'il dort.
+
+<!-- capture: /dashboard/student/chatterie compte=eleve zone="li:has([aria-label='Décorer Scalairon'])" -->
+
+![Un Mathou de la Chatterie sur téléphone : Scalairon, chaton du Produit scalaire, avec un cœur sur la panse et un nœud papillon, et le bouton « Décorer »](images/mathou-carte.webp)
+
+2. **« Faire grandir »** lance un Contrôle blanc de 10 questions au plus sur la notion, une par
+   modèle : d'abord les points perdus, puis ceux qui ne sont pas encore acquis, puis les autres.
+3. **« Réveiller »** (Mathou endormi) mène aux révisions du programme si une question y est due,
+   sinon à ce même Contrôle blanc ; dans ce cas « Faire grandir » disparaît, pour ne pas montrer
+   deux boutons qui vont au même endroit.
+4. **« Décorer »** ouvre une fenêtre à quatre rangées (Panse, Cou, Yeux, Tête) : chaque accessoire
+   est dessiné sur ce Mathou, avec son prix et « Acheter », « Poser » ou « Retirer ». S'il manque des
+   gidouilles, la fenêtre le dit (« Il te manque 12 gidouilles »). **Acheter demande le consentement
+   parental**, comme la boutique ; poser et retirer, non.
+5. Au Marché, l'onglet Boutique montre les accessoires sur un matou noir et mène à la Chatterie : on
+   n'y achète pas.
+
+Rien d'autre à faire : les Mathoux naissent et grandissent quand l'élève travaille.
+
+**Le prof** — menu « Récompenses », onglet **« Mathoux »** : une carte par classe active, dépliée à
+la demande ; par élève, « 7 Mathoux, dont 2 grands matous ». Un clic sur un élève ouvre **sa
+Chatterie**, identique à la sienne, accessoires compris, sans les boutons. Les compteurs de la liste
+peuvent avoir une séance de retard et ne montrent pas les siestes ; la Chatterie de l'élève, elle,
+est à jour.
+
+<!-- capture: /dashboard/teacher/students/5eed0000-0000-4000-8000-000000000001/chatterie compte=prof zone="section:has(li:not(.opacity-75))" -->
+
+![La Chatterie d'un élève vue par le prof sur ordinateur : une grande partie du programme, ses Mathoux nés et ses silhouettes à découvrir, sans boutons](images/mathoux-vue-prof.webp)
+
+### Les décisions et pourquoi
+
+- **Une collection qui est la carte de ce que l'élève maîtrise** (David, 2026-10-18) : un Mathou
+  ne s'obtient qu'en travaillant sa notion. **Aucun tirage, aucun achat de Mathou** : un tirage
+  payable en monnaie serait une « loot box », interdite ou encadrée pour les mineurs dans plusieurs
+  pays, et contraire à la règle d'or du Compendium (pas d'avantage mathématique qui s'achète). Le
+  hasard reste aux cartes VIP, l'achat aux accessoires.
+- **Le Palotin parle, les Mathoux se taisent** (2026-10-18) : une seule voix, pas de concurrence
+  entre deux compagnons.
+- **Seuils** chaton / moitié / tous, et **silhouettes visibles** (David, 2026-10-18).
+- **Un Mathou ne rapetisse jamais ; oublier l'endort** (David, 2026-10-18) : perdre son chat serait
+  une punition ; la sieste donne une raison de revenir réviser. Un point jamais tenté n'endort pas :
+  il empêche seulement l'étoile.
+- **Tout le parcours, une étoile par classe** (David, 2026-10-18) : le changement d'année ne vide
+  pas la Chatterie.
+- **La collection se recalcule** à chaque affichage depuis le travail déjà enregistré ; l'appli ne
+  retient que ce que le calcul ne peut pas retrouver (meilleur stade, étoiles, sieste, gidouilles
+  versées, accessoires).
+- **Pas de nom donné par l'élève** : un texte libre écrit par un mineur demanderait de la
+  modération. Les 135 noms propres ont été relus en partie par David le 2026-10-19, le reste accepté
+  par défaut.
+- **Plafond de 20 gidouilles par jour** (David, 2026-10-24) : les réussites sont corrigées dans le
+  navigateur de l'élève, donc un élève habile pourrait en fabriquer.
+- **Une nouvelle n'est annoncée qu'une fois** (2026-10-21), et **jamais après une évaluation** ni
+  après des flash-cards : elle attend la page suivante.
+- **Le prof regarde sans rien écrire** (2026-10-21) : sa visite « consommerait » les nouvelles que
+  l'élève doit découvrir lui-même. Ses compteurs viennent de ce qui est retenu, pour rester rapides.
+- **La gidouille retirée de la panse** (David, 2026-10-24) : la panse est devenue l'emplacement
+  d'une décoration achetée.
+- **Le dessin** : le « chat-poire bonhomme-digne » sur affiche jaune, choisi par David le
+  2026-10-18 ; les accessoires, sur des planches de versions, en octobre.
+
+### Ce qu'on pourrait améliorer
+
+- **Seuls des niveaux du lycée avaient des questions rattachées au programme en octobre 2026** :
+  ailleurs, la Chatterie dit « Aucune notion travaillable pour ta classe pour l'instant ». Elle se
+  remplira avec le rattachement des questions, sans changer le code.
+- **Renommer une notion fait perdre son nom propre au Mathou** (« le Mathou « Dérivation » ») tant
+  que la liste des noms n'est pas mise à jour ; une partie des noms reste à relire.
+- **Une nouvelle peut passer inaperçue** : si la Chatterie ou un autre onglet calcule entre la fin de
+  la séance et sa carte, c'est lui qui la dit ; si la connexion coupe au mauvais moment, elle n'est
+  jamais annoncée (le Mathou est bien sur la page).
+- **Les compteurs du prof** ont une séance de retard et ne montrent pas les siestes.
+- **Un Mathou endormi sans aucune question disponible sur sa notion** n'a pas de bouton
+  « Réveiller » : il dort jusqu'à la prochaine révision due.
+- **Hors programme pour l'instant** : les combats (réécriture de Navadra : chaque attaque serait une
+  question de la notion du Mathou), quelques Mathoux rares gagnés par des efforts non notés
+  (énigmes, Dépêches du Czar), des images dessinées à la place des dessins calculés.
+
 ## À quoi ça sert
 
 Les **Mathoux** sont les chats du Docteur Faustroll : une collection que l'élève fait grandir **en
@@ -69,7 +208,7 @@ Points travaillables par niveau en prod (2026-10-18, modèles publiés / tous le
   encore un Mathou. Le Mathou n'est jamais perdu ; une révision le réveille. `Mathou.dueForRevision`
   dit si une carte due est en cause (sinon, seul un point perdu l'endort).
 - **Faire grandir** (v1.1, spec de David du 2026-10-18) : chaque Mathou **né** porte les lignes d'un
-  **Entraînement** sur sa notion (`Mathou.trainingItems`, `{ templateId, quantity: 1, delay }`) ; la page en fait le lien au rendu
+  **Contrôle blanc** (ex-« Entraînement ») sur sa notion (`Mathou.trainingItems`, `{ templateId, quantity: 1, delay }`) ; la page en fait le lien au rendu
   (`resolve('automaths/test')` + `?` + `trainingQuery`, encodé par `buildSeriesLink`, relu par
   `resolveTestLaunch` ; mode interactif). Il est fait des modèles **publiés**
   qui taguent les points de la notion, sur tout le parcours (`selectTrainingTemplates`) : d'abord

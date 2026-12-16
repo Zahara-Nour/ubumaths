@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le lot buddy-palotins (commit direct sur `main`)._
+_Mis à jour le 2026-12-16, après le lot mathoux (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -10,9 +10,9 @@ _Mis à jour le 2026-12-15, après le lot buddy-palotins (commit direct sur `mai
   `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
-  `buddy-palotins` (1). ·
+  `buddy-palotins` (1), `mathoux` (2). ·
   **Prochaine action** : parties de l'élève, dans cet ordre (choisi par la session) :
-  `mathoux`, `univers-chiphre`, puis
+  `univers-chiphre`, puis
   outils (`calculatrice`, `grapheur`, `dictionnaire`, `simulateur-moyennes`, `blockly`) ; puis la
   technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
@@ -27,9 +27,9 @@ _Mis à jour le 2026-12-15, après le lot buddy-palotins (commit direct sur `mai
   pas ; la course
   `9a000000-…-0001` en salle d'attente occupe la Seconde Locale (la bataille finie
   `c2a20000-…-0001` y a été insérée en `session_replication_role = replica`). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-buddy-palotins`. Pour la suite, en
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-mathoux`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -722,3 +722,26 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   `addStyleTag` échoue), la page du prof (toutes classes repliées, noms non fictifs dans la liste).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, image et bloc replié,
   0 erreur de console. Revue : aucune (doc seule).
+
+## Lot mathoux — `mathoux.md` (2026-12-16)
+
+- Worktree `ubumaths-wt-doc-en-clair-mathoux`. « En clair » écrit sous l'intro d'après la doc
+  technique (revérifiée le 2026-12-08, aucun changement de code depuis), les libellés de la page et
+  les décisions de `mathoux-conception.md` (§ 4, 7, 9 : collection par le travail, pas de loot box,
+  Palotin seule voix, jamais rapetisser, tout le parcours).
+- Confronté au code par un agent Sonnet : « Entraînement » est devenu « Contrôle blanc » (forme
+  renommée le 2026-11-11 ; corrigé dans l'« En clair » et à la première mention technique, les
+  autres mentions techniques gardent l'ancien nom) ; stade calculé classe par classe, le meilleur
+  gardé ; moitié arrondie au-dessus ; « Faire grandir » complète avec les points acquis ; il
+  disparaît quand « Réveiller » mène déjà au Contrôle blanc ; « Zzz » immobiles en animations
+  réduites. Le reste vérifié exact.
+- Améliorations : niveaux sans questions rattachées, nom propre perdu au renommage, nouvelle qui
+  passe inaperçue, compteurs du prof en retard, Mathou endormi sans question, combats et Mathoux
+  rares jamais construits. Registre : seul C65 (commentaires périmés, sans effet à l'écran), non
+  repris. Aucune inventée.
+- Captures (2, regardées, aucun nom) : la carte de Scalairon d'`eleve01` sur téléphone (chaton,
+  cœur et nœud papillon, 8 Ko) ; la Chatterie d'`eleve01` vue par le prof, section « Fonctions »
+  (26 Ko). Écartées : fenêtre « Décorer » et carte de fin de série (un clic, une série), onglet
+  Mathoux du prof (liste de toutes les classes).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
+  console. Revue : aucune (doc seule).
