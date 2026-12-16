@@ -39,19 +39,23 @@ import { createClient } from '@supabase/supabase-js';
 import { config } from 'dotenv';
 import { createExerciseSchema } from '#lib/server/validation/exercises.ts';
 import {
+	answerFrameLinesSchema,
 	validateCreateWorksheet,
 	validateCreateWorksheetExercise
 } from '#lib/server/validation/worksheets.ts';
+import { toJson } from '#lib/types/database-helpers.ts';
 import { createExercise } from '#lib/server/exercises.ts';
 import { latestVersionId } from '#lib/server/exercise-versions.ts';
 import { editedWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
 import { toQuestionTemplate } from '#lib/types/question-template.ts';
 import { buildSerie, type SerieItem } from '#lib/worksheets/serie-automatismes.ts';
+import { estimateAnswerFrames } from '#lib/worksheets/document/answer-frames.ts';
 import { WorksheetGenerator } from '#lib/typst/generators/worksheet-generator.ts';
 import { STUDENT_STYLE_TEMPLATE } from '#lib/typst/templates/default-templates.ts';
 import type { QuestionTemplate } from '#lib/questions/types.ts';
 import type { Database } from '#lib/types/database.ts';
 import type {
+	AnswerFrameLines,
 	InstanceData,
 	WorksheetConfig,
 	WorksheetRow,
@@ -73,7 +77,7 @@ const DUREE_MIN = 60;
 const TITRE = 'Évaluation sur les suites';
 const DIR = join(import.meta.dirname, '..', 'data', 'fiches', 'eval-suites-1spe');
 const DESCRIPTION =
-	'Calculatrice interdite. Répondre dans le cadre sous chaque question, en justifiant quand c’est demandé.';
+	'Calculatrice interdite. Questions à choix : entourer la bonne réponse. Autres questions : répondre dans le cadre.';
 const CONFIG_FICHE = {
 	language: 'fr',
 	show_points: false,
@@ -178,7 +182,8 @@ const GRAINES: Record<'A' | 'B', Record<Cle, number>> = {
 		termeEloigne: 202,
 		motifExplicite: 203,
 		nombreTermes: 204,
-		ariPremiersTermes: 205,
+		// 228 : 8 ; 5 ; 2 ; 1 ; −2 (205 donnait 5 ; 10 ; 20 ; 40 ; 80, trop proche de geoPremiersTermes)
+		ariPremiersTermes: 228,
 		ariRecurrence: 206,
 		ariRaison: 207,
 		ariTerme: 208,
@@ -200,7 +205,8 @@ const GRAINES: Record<'A' | 'B', Record<Cle, number>> = {
 const SUJETS = ['A', 'B'] as const;
 type Sujet = (typeof SUJETS)[number];
 
-type Exo = { title: string; statement: string; solution: string };
+/** `cadres` : lignes du cadre de chaque question (0 = aucun, QCM ; null = estimation) */
+type Exo = { title: string; statement: string; solution: string; cadres: AnswerFrameLines };
 type Fiche = { sujet: Sujet; title: string; exos: Exo[] };
 
 function donneesExercice(e: Exo) {
@@ -214,6 +220,11 @@ function donneesExercice(e: Exo) {
 	};
 }
 
+/** Une question figée à choix porte sa liste « **a)** … **b)** … » (`buildSerie`) */
+function estQcm(statement: string): boolean {
+	return /\*\*a\)\*\*/.test(statement) && /\*\*b\)\*\*/.test(statement);
+}
+
 function construireFiches(modeles: Map<string, QuestionTemplate>): Fiche[] {
 	return SUJETS.map((sujet) => ({
 		sujet,
@@ -225,9 +236,17 @@ function construireFiches(modeles: Map<string, QuestionTemplate>): Fiche[] {
 			}));
 			try {
 				const { statement, solution } = buildSerie(modeles, items);
+				// Question à choix : l'élève entoure la réponse, pas de cadre (décision de David)
+				const qcm = items.map((item) => estQcm(buildSerie(modeles, [item]).statement));
+				// Un cadre par question : la fiche doit compter autant de questions que de modèles,
+				// sinon le réglage repasserait en « auto » (`resolveAnswerFrames`)
+				const comptees = estimateAnswerFrames(statement, solution).questions?.length ?? 0;
+				if (comptees !== items.length)
+					throw new Error(`${comptees} questions comptées pour ${items.length} modèles`);
+				const cadres = { questions: qcm.map((oui) => (oui ? 0 : null)) };
 				// Titre imprimé tel quel (« Exercice 1 : Généralités sur les suites ») : court, le même
 				// dans les deux sujets ; le sujet est dans le titre de la fiche
-				return { title: titre, statement, solution };
+				return { title: titre, statement, solution, cadres };
 			} catch (err) {
 				throw new Error(
 					`sujet ${sujet}, « ${titre} » : ${err instanceof Error ? err.message : String(err)}`
@@ -267,6 +286,7 @@ function rendreTypst(f: Fiche): void {
 			position: i + 1,
 			parameters: {},
 			generic_functions: null,
+			answer_frame_lines: e.cadres,
 			statement: e.statement,
 			solution: e.solution
 		}))
@@ -421,7 +441,10 @@ async function main() {
 				`Fiche ${f.sujet} : Zod refuse — ${vf.error.issues[0].path.join('.')} ${vf.error.issues[0].message}`
 			);
 		console.log(`\n  📄 ${f.title} — ${DUREE_MIN} min, sans calculatrice, sans barème`);
-		for (const e of f.exos) console.log(`     - ${e.title}`);
+		for (const e of f.exos) {
+			const sans = e.cadres.questions?.filter((l) => l === 0).length ?? 0;
+			console.log(`     - ${e.title} (${sans} QCM sans cadre)`);
+		}
 	}
 
 	if (!PUBLIER) {
@@ -485,6 +508,8 @@ async function main() {
 				});
 				if (!v.success)
 					throw new Error(`Exercice de fiche refusé par Zod : ${v.error.issues[0].message}`);
+				const c = answerFrameLinesSchema.safeParse(f.exos[i].cadres);
+				if (!c.success) throw new Error(`Cadres refusés par Zod : ${c.error.issues[0].message}`);
 			});
 			const { data: ajoutees, error: ea } = await supabase
 				.from('worksheet_exercises')
@@ -502,6 +527,7 @@ async function main() {
 							section_id: null,
 							position: i + 1,
 							points: null,
+							answer_frame_lines: toJson(f.exos[i].cadres),
 							variant_mode: 'none',
 							variant_config: {},
 							custom_instructions: null,
