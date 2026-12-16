@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR du lot #4173 mergée._
+_Mis à jour le 2026-12-16, brouillons créés en prod, migration de rangement écrite._
 
-- **État** : lot mergé (#4173) ; rien encore écrit en prod · **Prochaine action** : vérifier en prod les 13
-  brouillons (ids écrits dans `scripts/questions/2-series-signe/` du worktree de rangement) et les 8 publiés modifiés,
-  puis migration de rangement (`migration-rangement.ts --nom 2de_series_signe`), test d'intégration, `security-auditor`,
-  PR · **En attente de David** : `create-questions --dir …/2-series-signe --publier` et
-  `update-published-questions --lot series-2de-signe --publier`, depuis le worktree de rangement (commandes données) ·
-  **Pièges** : bilan 1 rangé sous « tableau de signes » (validé) ; 10 variations de tableaux de signes reçoivent des
-  `blanks` vides · **Worktree / branche** : `../ubumaths-wt-series-seconde-signe-rangement`,
+- **État** : 13 brouillons en prod (ids commités), 8 publiés complétés (erreurs prévues vérifiées en prod) ; migration
+  `20261216064626_questions_2de_series_signe_rangement_tags.sql` (13/13 rangés), test vert avec, 5 échecs sans ·
+  **Prochaine action** : `security-auditor`, PR, merge, puis `db:migrate` par David (depuis le dépôt principal),
+  rangement vérifié en prod, relecture dans `/dev/modeles?noeud=2&statut=draft` · **En attente de David** : rien
+  avant le merge · **Pièges** : bilan 1 rangé sous « tableau de signes » (validé) ; 10 variations de tableaux de signes
+  reçoivent des `blanks` vides · **Worktree / branche** : `../ubumaths-wt-series-seconde-signe-rangement`,
   `feat/series-seconde-signe-rangement`.
 
 ---
@@ -154,3 +153,6 @@ simulation, essai en base locale, brouillons créés en prod par David, migratio
   avec `main` dans `update-published-questions.ts` résolu en gardant tous les lots, simulation rejouée.
 - 2026-12-15 : #4173 mergée (CI verte). Worktree de rangement `ubumaths-wt-series-seconde-signe-rangement` ; simulation
   `create-questions` : 13 à créer. Commandes d'écriture en prod données à David.
+- 2026-12-16 : David a lancé les deux écritures : 13 brouillons créés (draft, grades 2, ids écrits et commités) ; 8
+  publiés modifiés (variations, testSpecs ; erreurs prévues relues en prod). Migration de rangement générée (13/13) :
+  test d'intégration vert avec, 5 échecs sans.
