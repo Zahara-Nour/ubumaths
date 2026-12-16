@@ -177,3 +177,37 @@ classes). Migration additive (une policy de lecture), tests d'intégration rouge
   « en vacances » sans fin (borne possible : année finie depuis moins de N jours).
 - **Borne de l'été → 100 jours (2026-12-15, « oui »)** : `SUMMER_MAX_DAYS` ; au-delà, une année
   suivante non saisie ne laisse plus l'encadré « en vacances ». Test rouge puis vert.
+
+## PR 2 — automatismes de 1re : phase 0 (2026-12-16, à valider)
+
+**Faits** : un entraînement se lance par `/automaths/test?modeles=…&mode=typing` (Saisie,
+corrigée, gain du Palotin) ; chaque réponse laisse une trace (`skill_attempts`, `template_id`,
+`created_at`) que l'élève relit déjà (`skill_attempts_select_own`). Les modèles publiés sont
+déjà publics (catalogue). **Question d'accès** : l'élève ne lit rien de nouveau, pas de migration.
+
+**Comportements proposés** :
+
+1. **Nominal** — Léa, 1re spé, mardi : sous la ligne des révisions, « Automatismes du jour »,
+   lien qui lance la série du jour en Saisie. Questions tirées des modèles publiés des points ⚡
+   automatisme de **son** niveau (1re gén., spé ou techno), vus en classe ou non (Q4b).
+2. **Mêmes questions toute la journée** : graine du jour (élève + date de Paris) ; recharger la
+   page ou revenir le soir redonne la même série ; demain, une autre.
+3. **Faite** : quand toutes les questions du jour ont une trace aujourd'hui, la ligne quitte
+   l'encadré (comportement 7).
+4. **Limite** — élève hors 1re (2de, Tle, collège), ou sans classe : pas de ligne.
+5. **Limite** — élève dans deux classes de 1re (spé + techno, cas rare) : le niveau de la
+   première classe de 1re, une seule ligne.
+6. **Limite** — vacances (comportement 5) : la ligne reste, avec les révisions.
+7. **Limite** — niveau sans modèle publié d'automatisme : pas de ligne.
+8. **Erreur** — lecture des modèles ou des traces en échec : la ligne manque, le reste s'affiche.
+
+**Questions** :
+
+- **Q9. Combien de questions ?** A : **5** (≈ 5 min, une dose quotidienne ; reco) · B : 12
+  (un exercice entier de l'épreuve) · C : 5 en semaine, 12 le week-end et en vacances.
+- **Q10. Lesquelles ?** A : au hasard, **une par point**, 5 points différents (reco) · B : d'abord
+  les points jamais travaillés ou ratés (d'après les traces) · C : A maintenant, B plus tard.
+- **Q11. Quelle forme ?** A : **Saisie** (corrigée, comptée, gain du Palotin ; reco) · B : Flash-cards
+  (auto-évaluées, rien de compté) · C : Contrôle blanc (chronométré).
+- **Q12. Une fois faite**, A : la ligne disparaît (comportement 7 ; reco) · B : elle devient
+  « Automatismes du jour faits ✓ — encore une série ? ».
