@@ -4,7 +4,7 @@
 
 - **État** : phase 0 validée par David (2026-12-16). PR 1 codée et commitée sur la branche
   (`template-intent.ts`, `IntentSelect`, badges, fiche, Zod, filtre admin) ; relecture
-  `code-reviewer` en cours, PR pas encore ouverte.
+  `code-reviewer` faite (seed riche corrigé), PR ouverte.
 - **Prochaine action** : findings de la relecture → PR 1 → CI → merge. Puis migration de
   remplissage (conflits montrés à David d'abord).
 - **En attente de David** : rien.

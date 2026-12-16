@@ -11,7 +11,10 @@
 /**
  * Filtre PostgREST (`.or(...)`) des questions de cours : carte de cours, ancien
  * marqueur, ou intention Cours / Méthode. Vérifié contre la vraie base
- * (question-de-cours-filtre.test.ts).
+ * (question-de-cours-filtre.test.ts). Seul écart avec `isCourseQuestion` : un
+ * modèle qui porterait à la fois l'ancien marqueur et une autre intention
+ * (`proof`) passe le filtre ; l'éditeur retire l'ancien marqueur, et la
+ * migration de remplissage ne laisse pas ce cas.
  */
 export const COURSE_QUESTION_FILTER =
 	'type.eq.course_card,options->>courseQuestion.eq.true,options->>intent.eq.course,options->>intent.eq.method';
