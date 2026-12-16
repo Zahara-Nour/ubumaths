@@ -104,7 +104,7 @@ avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image
 Premier script qui **range** fiches et exercices dans l'arbre (§ 2.5). La continuité sur un
 intervalle est admise (hors programme) ; dichotomie et prolongement en « Pour aller plus loin ».
 **« Fonction, dérivée, dérivée seconde : qui dit quoi ? »** (2026-12-16, thème `Convexité`, notion
-Convexité) — **une seule fiche** `1ee7fc4e` (8 sections, 13 ex., brouillon), **titre libre**
+Convexité) — **une seule fiche** `1ee7fc4e` (8 sections, 14 ex., brouillon ; E14 « Un zéro ne suffit pas » ajouté par `ajout-e14-f-fprime-fseconde-tspe.ts`), **titre libre**
 (`custom_title` vrai, catégorie `technical_practice`) pour laisser libre « Convexité · Entraînement
 technique » — `create-f-fprime-fseconde-tspe.ts`, sources dans `data/fiches/f-fprime-fseconde-tspe/`
 (`CONVENTIONS.md`, `PLAN-EXERCICES.md`). Lire f / f′ / f″ sur leurs courbes et tableaux ; chaque

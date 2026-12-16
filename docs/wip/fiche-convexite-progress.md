@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-- **État** : fiche **publiée en brouillon** par David le 2026-12-16 : `1ee7fc4e-f55f-4f98-af98-94a8bb4f7e38`
-  (8 sections, 13 exercices rangés, notion Convexité, titre libre). Vérifiée en base (MCP lecture) et
-  PDF régénérés depuis la base : FR/EN, 6 + 8 p., 0 débord. Doc § 1 à jour. PR du script + sources.
-- **Prochaine action** : merger la PR (CI verte) ; puis chantier clos → archiver ce journal.
-- **En attente de David** : passer la fiche de brouillon à publiée (éditeur) quand il l'aura relue.
-- **Pièges** : voir § 1 de `docs/pratiques/fiches-exercices.md` (primes dans les titres, `nom=`,
-  tableaux `variation`) ; corrigé compilé avec `compile-prod.mjs --polices-corrige`.
+- **État** : fiche `1ee7fc4e-f55f-4f98-af98-94a8bb4f7e38` en base (brouillon, 13 ex., vérifiée). E14
+  « Un zéro ne suffit pas » (demande de David) rédigé, vérifié (132 assertions, 0 débord) ; script
+  `scripts/ajout-e14-f-fprime-fseconde-tspe.ts` : **simulation OK** (section 5, position 3).
+- **Prochaine action** : après `--publier` par David, vérifier en base (14 lignes) et régénérer les
+  PDF depuis la base ; puis merger la PR #4177 (CI verte) ; chantier clos → archiver ce journal.
+- **En attente de David** : `! cd ../ubumaths-wt-fiche-convexite && pnpm tsx scripts/ajout-e14-f-fprime-fseconde-tspe.ts --publier` ;
+  passer la fiche en publiée après relecture.
+- **Pièges** : § 1 de `docs/pratiques/fiches-exercices.md` ; trait vertical sans 0 dans une ligne du
+  bloc `variation` quand une autre ligne s'annule (gardé en E14, décision de David).
 - **Worktree** : `../ubumaths-wt-fiche-convexite`, branche `feat/fiche-f-fprime-fseconde-tspe`.
 
 ## Décisions
@@ -30,3 +32,11 @@ simple avec les valeurs du plan), f(x) = x²(6 − x)/8 ; E13 q3 b) ajoutée (ta
 N′(10) = 125) ; erreur du plan corrigée (N′ = 500e^(…)/(1+e^(…))²) ; E04/E10 petits repères séparés,
 `associer` hors liste. Retouches de la session : titres sans primes, noms de courbes retirés (E06,
 E07, corrigé E13), tableaux de E09 séparés.
+
+## E14 (2026-12-16)
+
+Demande de David : un tableau de signes de f′ et f″, l'élève dit où sont extremums et inflexions
+(changement de signe). f′ = x³(x − 5)², f″ = 5x²(x − 3)(x − 5) sur [−1 ; 6] : en 0 extremum sans
+inflexion (f″ + 0 +), en 3 inflexion, en 5 inflexion sans extremum (f′ + 0 +). Décisions de David :
+garder le trait sans 0 en x = 3 sur la ligne de f′ ; pas de question 5 sur l'allure près de 0.
+Écarts de l'agent : tableau de la question 1 transposé (débords), question 2 sur ]−1 ; 6[ (bornes).
