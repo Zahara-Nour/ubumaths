@@ -6,8 +6,10 @@
 	"grade": "3",
 	"niveauxAcceptes": [],
 	"niveauxPreparation": ["4", "5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "6e7fa8ad-3a8a-4bb9-ba3f-e4d96b1dc5d3",
 			"title": "3e · Sphère et boule · Cours",
 			"series_type": "course",
 			"notion": "propriétés",
@@ -38,6 +40,7 @@
 			]
 		},
 		{
+			"id": "5b7d276b-78b0-444c-869d-0b49446f6b1f",
 			"title": "3e · Sphère et boule · Applications",
 			"series_type": "applications",
 			"notion": "propriétés",
@@ -69,6 +72,7 @@
 			]
 		},
 		{
+			"id": "2b85ccb7-60af-4933-bd98-1f7a4d8d20d2",
 			"title": "3e · Sections du pavé et du cylindre · Cours",
 			"series_type": "course",
 			"notion": "sections planes",
@@ -92,6 +96,7 @@
 			]
 		},
 		{
+			"id": "0be57752-3825-47c8-a3fc-6e90ecf889c9",
 			"title": "3e · Sections du pavé et du cylindre · Méthodes",
 			"series_type": "methods",
 			"notion": "sections planes",
@@ -109,6 +114,7 @@
 			]
 		},
 		{
+			"id": "a8a71209-56f1-49f9-ba08-3ca8d2d7aec5",
 			"title": "3e · Sections du pavé et du cylindre · Applications",
 			"series_type": "applications",
 			"notion": "sections planes",
@@ -139,6 +145,7 @@
 			]
 		},
 		{
+			"id": "787aba42-b3b2-415a-8e31-c98cdd13ab7f",
 			"title": "3e · Section d'une boule · Cours",
 			"series_type": "course",
 			"notion": "sections planes",
@@ -162,6 +169,7 @@
 			]
 		},
 		{
+			"id": "3db0ca8f-95f0-4fa8-869d-77e54166688b",
 			"title": "3e · Section d'une boule · Méthodes",
 			"series_type": "methods",
 			"notion": "sections planes",
@@ -185,6 +193,7 @@
 			]
 		},
 		{
+			"id": "262d0a8e-7c6a-4d04-bfc0-9e5d465067de",
 			"title": "3e · Section d'une boule · Applications",
 			"series_type": "applications",
 			"notion": "sections planes",
@@ -209,6 +218,7 @@
 			]
 		},
 		{
+			"id": "ece1bf3d-c9a4-46f1-882b-a2a24e60eb67",
 			"title": "3e · Section d'une boule · Problèmes",
 			"series_type": "problems",
 			"notion": "sections planes",
@@ -232,6 +242,7 @@
 			]
 		},
 		{
+			"id": "045767f5-d361-4366-bef4-b2d928189200",
 			"title": "3e · Sphère, boule et sections · Bilan",
 			"series_type": "review",
 			"notion": "Solides",
@@ -318,6 +329,7 @@
 			]
 		},
 		{
+			"id": "3c1b151a-0877-4a8d-b1e8-a27d08a93bef",
 			"title": "3e · Volume d'une boule · Cours",
 			"series_type": "course",
 			"notion": "boule",
@@ -341,6 +353,7 @@
 			]
 		},
 		{
+			"id": "8cc535a0-c5ad-4b4c-86bd-acd3b75f5cd0",
 			"title": "3e · Volume d'une boule · Méthodes",
 			"series_type": "methods",
 			"notion": "boule",
@@ -358,6 +371,7 @@
 			]
 		},
 		{
+			"id": "7e1b88f9-5e92-4a74-98a6-e7018294e858",
 			"title": "3e · Volume d'une boule · Applications",
 			"series_type": "applications",
 			"notion": "boule",
@@ -382,6 +396,7 @@
 			]
 		},
 		{
+			"id": "4bd117df-d278-44c1-975b-e5164ff7fa8b",
 			"title": "3e · Volume d'une boule · Problèmes",
 			"series_type": "problems",
 			"notion": "boule",
@@ -412,6 +427,7 @@
 			]
 		},
 		{
+			"id": "cafa1482-a9a8-4246-b1a9-7ba91e254dd9",
 			"title": "3e · Volume d'une boule · Bilan",
 			"series_type": "review",
 			"notion": "boule",
@@ -454,6 +470,7 @@
 			]
 		},
 		{
+			"id": "7609b464-1159-4fc9-9cfe-28f89e2c5499",
 			"title": "3e · Préparation · Volumes du collège",
 			"section": "Préparation",
 			"items": [
@@ -488,6 +505,7 @@
 			]
 		},
 		{
+			"id": "89fe7f71-f079-48d3-926f-6cc6a4589a86",
 			"title": "3e · Préparation · Pythagore pour une longueur",
 			"section": "Préparation",
 			"items": [
