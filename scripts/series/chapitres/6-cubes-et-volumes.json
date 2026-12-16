@@ -5,8 +5,10 @@
 	},
 	"grade": "6",
 	"niveauxPreparation": ["CM1", "CM2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "53dc4db8-6894-4dce-97f4-29a858203ee5",
 			"title": "6e · Compter les cubes · Cours",
 			"series_type": "course",
 			"notion": "Solides",
@@ -30,6 +32,7 @@
 			]
 		},
 		{
+			"id": "a584f832-2ca3-4996-ac0b-5a7dc1aa6a0b",
 			"title": "6e · Compter les cubes · Méthodes",
 			"series_type": "methods",
 			"notion": "Solides",
@@ -53,6 +56,7 @@
 			]
 		},
 		{
+			"id": "f88877d9-9469-4c62-ba9b-21ede3e391c5",
 			"title": "6e · Compter les cubes · Applications",
 			"series_type": "applications",
 			"notion": "Solides",
@@ -71,6 +75,7 @@
 			]
 		},
 		{
+			"id": "58e8a6b8-d2c5-45c0-96c2-9e50509fee0a",
 			"title": "6e · Les vues d'un assemblage · Cours",
 			"series_type": "course",
 			"notion": "Solides",
@@ -94,6 +99,7 @@
 			]
 		},
 		{
+			"id": "44d10728-dfdb-461f-8765-c5378c85b7a4",
 			"title": "6e · Les vues d'un assemblage · Méthodes",
 			"series_type": "methods",
 			"notion": "Solides",
@@ -117,6 +123,7 @@
 			]
 		},
 		{
+			"id": "3902f5d3-b409-4a7c-bb3e-9904bc137b1e",
 			"title": "6e · Les vues d'un assemblage · Applications",
 			"series_type": "applications",
 			"notion": "Solides",
@@ -140,6 +147,7 @@
 			]
 		},
 		{
+			"id": "6de95897-76f6-4270-b1e8-49f3b44d1f30",
 			"title": "6e · Problèmes d'assemblages · Problèmes",
 			"series_type": "problems",
 			"notion": "Solides",
@@ -182,6 +190,7 @@
 			]
 		},
 		{
+			"id": "99b7dbc9-f8d5-4837-a529-3db852375343",
 			"title": "6e · Voir dans l'espace · Bilan",
 			"series_type": "review",
 			"notion": "Solides",
@@ -273,6 +282,7 @@
 			]
 		},
 		{
+			"id": "1f4a4bef-2f7d-47d8-86e7-e664c5314442",
 			"title": "6e · Le centimètre cube · Cours",
 			"series_type": "course",
 			"notion": "conversions",
@@ -303,6 +313,7 @@
 			]
 		},
 		{
+			"id": "2c218af6-44cf-43b8-98f5-bf2f449e1e67",
 			"title": "6e · Déterminer un volume · Méthodes",
 			"series_type": "methods",
 			"notion": "Volumes",
@@ -320,6 +331,7 @@
 			]
 		},
 		{
+			"id": "fecdb569-9bdb-42e2-928f-8c51c61a023b",
 			"title": "6e · Déterminer un volume · Applications",
 			"series_type": "applications",
 			"notion": "Volumes",
@@ -344,6 +356,7 @@
 			]
 		},
 		{
+			"id": "658419dc-e8ba-4ba8-bb7d-75a54371d4a3",
 			"title": "6e · Déterminer un volume · Problèmes",
 			"series_type": "problems",
 			"notion": "Volumes",
@@ -367,6 +380,7 @@
 			]
 		},
 		{
+			"id": "01206594-656d-4a37-b353-1c26bdcaab8f",
 			"title": "6e · Comparer des volumes · Cours",
 			"series_type": "course",
 			"notion": "Volumes",
@@ -384,6 +398,7 @@
 			]
 		},
 		{
+			"id": "29673868-f91d-48af-b6db-5e43d3ca59bb",
 			"title": "6e · Comparer des volumes · Méthodes",
 			"series_type": "methods",
 			"notion": "Volumes",
@@ -401,6 +416,7 @@
 			]
 		},
 		{
+			"id": "f561dd14-b133-4b09-8117-a7871a87c6a7",
 			"title": "6e · Comparer des volumes · Applications",
 			"series_type": "applications",
 			"notion": "Volumes",
@@ -418,6 +434,7 @@
 			]
 		},
 		{
+			"id": "f6998e1a-a37b-41b5-8ce2-3a10fbe34062",
 			"title": "6e · Mesurer des volumes · Bilan",
 			"series_type": "review",
 			"notion": "Volumes",
@@ -484,6 +501,7 @@
 			]
 		},
 		{
+			"id": "fafdb109-73c3-48ad-942a-bbff2e8d2873",
 			"title": "6e · Préparation · Les solides et les assemblages de cubes au CM1 et au CM2",
 			"section": "Préparation",
 			"items": [
