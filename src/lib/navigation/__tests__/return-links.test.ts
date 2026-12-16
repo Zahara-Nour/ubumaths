@@ -232,6 +232,13 @@ describe('« Quitter » un test d’automatismes', () => {
 		});
 	});
 
+	it('automatismes du jour lancés depuis « Mon travail » : retour à « Mon travail »', () => {
+		expect(practiceReturn(params('mode=typing&depuis=mon-travail'))).toEqual({
+			href: '/dashboard/student/work',
+			label: 'Retour à Mon travail'
+		});
+	});
+
 	it('sans origine, ou origine inconnue : le panier, « Retour à ma série »', () => {
 		const cart = { href: '/automaths/panier', label: 'Retour à ma série' };
 		expect(practiceReturn(params('mode=typing'))).toEqual(cart);

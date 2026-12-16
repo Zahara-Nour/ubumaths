@@ -238,15 +238,24 @@ const SERIES_RETURN: ReturnLink = {
 	label: 'Retour à mes séries'
 };
 
+/** Origine des « Automatismes du jour » de « Mon travail » (`?depuis=mon-travail`, chantier `aujourd-hui`) */
+export const FROM_STUDENT_WORK = 'mon-travail';
+const STUDENT_WORK_RETURN: ReturnLink = {
+	href: '/dashboard/student/work',
+	label: 'Retour à Mon travail'
+};
+
 /**
  * Retour d'un entraînement : la page de travail libre s'il en vient (chantier
  * `travail-libre`), « Mes séries » si le prof l'y a lancée (chantier
- * `series-tuiles`), le panier sinon (série composée dans le catalogue).
+ * `series-tuiles`), « Mon travail » pour les automatismes du jour (chantier
+ * `aujourd-hui`), le panier sinon (série composée dans le catalogue).
  */
 export function practiceReturn(searchParams: ReadonlyURLSearchParams): ReturnLink {
 	const from = searchParams.get(FROM_PARAM);
 	if (from === FROM_FREE_PRACTICE) return FREE_PRACTICE_RETURN;
 	if (from === FROM_SERIES) return SERIES_RETURN;
+	if (from === FROM_STUDENT_WORK) return STUDENT_WORK_RETURN;
 	return CART_RETURN;
 }
 

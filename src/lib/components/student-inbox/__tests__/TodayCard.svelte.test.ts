@@ -55,6 +55,7 @@ function view(overrides: Partial<TodayView> = {}): TodayView {
 		hiddenCount: 0,
 		showReview: false,
 		nextUp: null,
+		automatismesHref: null,
 		...overrides
 	};
 }
@@ -105,5 +106,20 @@ describe('TodayCard', () => {
 	it('rien du tout : le dit simplement', async () => {
 		await render(TodayCard, { today: view() });
 		await expect.element(page.getByText("Rien à faire pour l'instant.")).toBeVisible();
+	});
+
+	it('mène aux automatismes du jour', async () => {
+		const href = '/automaths/test?modeles=x&mode=typing&depuis=mon-travail';
+		await render(TodayCard, { today: view({ automatismesHref: href }) });
+		const lien = page.getByRole('link', { name: 'Automatismes du jour', exact: true });
+		await expect.element(lien).toHaveAttribute('href', href);
+		await expect.element(page.getByText("Rien à faire pour l'instant.")).not.toBeInTheDocument();
+	});
+
+	it('pas de lien des automatismes sans série du jour', async () => {
+		await render(TodayCard, { today: view({ showReview: true }) });
+		await expect
+			.element(page.getByRole('link', { name: 'Automatismes du jour' }))
+			.not.toBeInTheDocument();
 	});
 });

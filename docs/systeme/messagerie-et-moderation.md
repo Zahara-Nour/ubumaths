@@ -9,6 +9,7 @@ couvre:
   - 'src/lib/stores/{privateMessages,notifications,hashtags}.svelte.ts'
   - 'src/lib/server/{notifications,auto-notifications,warnings,student-inbox,student-today}.ts'
   - src/lib/utils/student-today.ts
+  - src/lib/utils/daily-automatismes.ts
   - 'src/lib/server/validation/{messages,moderation,notifications,warnings}.ts'
   - src/lib/server/message-attachments.ts
   - src/lib/server/moderation-attachments.ts
@@ -470,8 +471,16 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   autres » ; ligne « Réviser quelques cartes » **sans nombre ni durée** (D54, David le 2026-12-15) ; rien d'urgent → « Tu
   peux t'avancer » et le premier travail suivant ; toutes les classes en vacances (l'été compris : l'école a une année finie depuis moins de 100 jours
   (`SUMMER_MAX_DAYS`) et aucune en cours, `betweenSchoolYears` ; sans école ou sans année saisie, jamais) → « Pendant les
-  vacances », révisions seules. Une lecture en échec retire sa seule ligne. Rien d'assigné et rien à
-  réviser : l'encadré ne s'affiche pas. _Vérifié le 2026-12-15._
+  vacances », révisions et automatismes seuls. Une lecture en échec retire sa seule ligne. Rien d'assigné et rien à
+  réviser : l'encadré ne s'affiche pas. **Automatismes du jour** (PR 2, David les 2026-12-15 et
+  2026-12-16) : élève d'une classe de 1re (`1_GEN`, `1_SPE`, `1_TECHNO`, `AUTOMATISMES_GRADES` de
+  `src/lib/utils/daily-automatismes.ts`) → ligne « Automatismes du jour », sans nombre : 5 modèles
+  publiés (cartes de cours exclues) de 5 points ⚡ différents du niveau (`curriculum_point_automatismes`),
+  vus en classe ou non, tirés avec une graine du jour (FNV-1a de « élève:jour de Paris »), donc les
+  mêmes toute la journée ; lien en Saisie (`/automaths/test?…&mode=typing&graine=…&depuis=mon-travail`,
+  « Quitter » ramène à « Mon travail »). La ligne disparaît quand chacun des 5 modèles a une trace
+  (`skill_attempts`) du jour de Paris. Lot de liens au plafond PostgREST (1000) → ligne retirée plutôt
+  que série tronquée. _Vérifié le 2026-12-16._
 - `src/lib/server/student-inbox.ts` (`getStudentWorkInbox`) est la **boîte de travail** de
   l'élève : évaluations, exercices, fiches, Python et exercices Blocs à faire, rangés en cinq sections
   (`late`, `thisWeek`, `later`, `noDeadline`, `doneRecently`). Une affectation d'exercice

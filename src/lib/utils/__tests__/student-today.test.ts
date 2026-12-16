@@ -371,3 +371,40 @@ describe('buildToday — vacances (comportement 5)', () => {
 		expect(view.mode).toBe('school');
 	});
 });
+
+describe('buildToday — automatismes du jour (PR 2)', () => {
+	const HREF = '/automaths/test?modeles=x&mode=typing&depuis=mon-travail';
+
+	it('lien des automatismes du jour transmis à la ligne', () => {
+		const view = buildToday({
+			inbox: inbox(),
+			today: TODAY,
+			calendars: calendars(),
+			hasCardsToReview: false,
+			automatismesHref: HREF
+		});
+		expect(view.automatismesHref).toBe(HREF);
+	});
+
+	it('sans automatismes (hors 1re, série faite, panne) : pas de ligne', () => {
+		const view = buildToday({
+			inbox: inbox(),
+			today: TODAY,
+			calendars: calendars(),
+			hasCardsToReview: false
+		});
+		expect(view.automatismesHref).toBeNull();
+	});
+
+	it('pendant les vacances : la ligne reste, avec les révisions (comportement 5)', () => {
+		const view = buildToday({
+			inbox: inbox(),
+			today: '2026-12-22',
+			calendars: calendars([[CLASS_B, { nextSession: '2027-01-04', onHoliday: true }]]),
+			hasCardsToReview: true,
+			automatismesHref: HREF
+		});
+		expect(view.mode).toBe('holidays');
+		expect(view.automatismesHref).toBe(HREF);
+	});
+});

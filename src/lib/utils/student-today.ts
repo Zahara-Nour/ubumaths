@@ -13,7 +13,10 @@
  *   classe ; sans classe ou sans emploi du temps : dû aujourd'hui ou demain (Q2) ;
  * - ligne des révisions seulement s'il y a des cartes à revoir, sans nombre (Q3, D54) ;
  * - rien d'urgent : le travail suivant (Q6) ;
- * - toutes les classes en vacances : seulement les révisions (comportement 5).
+ * - toutes les classes en vacances : seulement les révisions et les
+ *   automatismes (comportement 5) ;
+ * - PR 2 : ligne « Automatismes du jour » (élèves de 1re), règle dans
+ *   `#lib/utils/daily-automatismes.ts`.
  */
 
 import type { StudentWorkInbox, WorkItem } from '#lib/types/student-inbox.ts';
@@ -47,6 +50,11 @@ export interface TodayInput {
 	calendars: ReadonlyMap<string, ClassCalendarToday>;
 	/** Au moins une carte à revoir ; `null` : révisions illisibles (panne). */
 	hasCardsToReview: boolean | null;
+	/**
+	 * Lien de la série « Automatismes du jour » ; absent ou `null` : pas de ligne
+	 * (hors 1re, aucun modèle, série du jour faite, panne).
+	 */
+	automatismesHref?: string | null;
 }
 
 export interface TodayLine {
@@ -65,6 +73,8 @@ export interface TodayView {
 	showReview: boolean;
 	/** Rien d'urgent : le travail suivant à proposer, s'il y en a un. */
 	nextUp: WorkItem | null;
+	/** Lien de la ligne « Automatismes du jour », `null` : pas de ligne. */
+	automatismesHref: string | null;
 }
 
 // ============================================================================
@@ -132,9 +142,17 @@ function allClassesOnHoliday(calendars: ReadonlyMap<string, ClassCalendarToday>)
 /** Ce que montre l'encadré « Aujourd'hui ». */
 export function buildToday(input: TodayInput): TodayView {
 	const showReview = input.hasCardsToReview === true;
+	const automatismesHref = input.automatismesHref ?? null;
 
 	if (allClassesOnHoliday(input.calendars)) {
-		return { mode: 'holidays', items: [], hiddenCount: 0, showReview, nextUp: null };
+		return {
+			mode: 'holidays',
+			items: [],
+			hiddenCount: 0,
+			showReview,
+			nextUp: null,
+			automatismesHref
+		};
 	}
 
 	const { inbox } = input;
@@ -164,6 +182,7 @@ export function buildToday(input: TodayInput): TodayView {
 		items: urgent.slice(0, TODAY_MAX_ITEMS),
 		hiddenCount: Math.max(0, urgent.length - TODAY_MAX_ITEMS),
 		showReview,
-		nextUp
+		nextUp,
+		automatismesHref
 	};
 }

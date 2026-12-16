@@ -8,9 +8,14 @@
  * cartes à revoir. `readTodayContext` ne dépend pas de la boîte de travail :
  * la page le lance en même temps qu'elle.
  *
+ * PR 2 : les « Automatismes du jour » (élèves de 1re) — niveau de la classe,
+ * modèles publiés des points ⚡ du niveau, réponses de l'élève aujourd'hui ;
+ * règle dans `#lib/utils/daily-automatismes.ts`.
+ *
  * Chaque lecture qui échoue retire sa seule ligne de l'encadré (comportement 6) :
  * calendrier illisible → la classe sort de la table (travail urgent demain au
- * plus, ne compte pas pour les vacances) ; révisions illisibles → pas de ligne.
+ * plus, ne compte pas pour les vacances) ; révisions ou automatismes
+ * illisibles → pas de ligne.
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -19,7 +24,15 @@ import type { StudentWorkInbox } from '#lib/types/student-inbox.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { getClassSessionCalendar } from '#lib/server/class-sessions.ts';
 import { summarizeChapterDecks } from '#lib/server/srs/chapter-deck.ts';
+import { fetchInChunks } from '#lib/server/utils/chunked-in.ts';
 import { computeSessionDates, isWithinHoliday, parseIsoDate } from '#lib/utils/class-sessions.ts';
+import {
+	automatismesGradeOf,
+	dailyAutomatismesLine,
+	dailySeed,
+	pickDailyTemplates,
+	type AutomatismeCandidate
+} from '#lib/utils/daily-automatismes.ts';
 import {
 	buildToday,
 	parisDate,
@@ -38,6 +51,7 @@ export interface TodayContext {
 	today: string;
 	calendars: Map<string, ClassCalendarToday>;
 	hasCardsToReview: boolean | null;
+	automatismesHref: string | null;
 }
 
 // ============================================================================
@@ -45,6 +59,11 @@ export interface TodayContext {
 // ============================================================================
 
 const logger = createServerLogger('server/student-today');
+
+const MS_PER_DAY = 86_400_000;
+
+/** Plafond de lignes d'une réponse PostgREST (`max_rows`, `supabase/config.toml`). */
+const POSTGREST_MAX_ROWS = 1000;
 
 // ============================================================================
 // FUNCTIONS
@@ -134,7 +153,105 @@ async function readHasCardsToReview(
 	}
 }
 
-/** Calendriers et révisions de l'élève connecté, vus d'aujourd'hui. */
+/** Niveaux des classes de l'élève (`null` : classe sans niveau). */
+async function readClassGrades(supabase: SB, classIds: string[]): Promise<(string | null)[]> {
+	if (classIds.length === 0) return [];
+	const { data, error } = await supabase.from('classes').select('grade').in('id', classIds);
+	if (error) throw new Error(`Niveaux des classes illisibles : ${error.message}`);
+	return (data ?? []).map((row) => row.grade);
+}
+
+/**
+ * Modèles publiés (cartes de cours exclues) des points ⚡ automatisme d'un niveau.
+ * Exporté pour le test d'intégration des filtres.
+ */
+export async function readAutomatismeCandidates(
+	supabase: SB,
+	grade: string
+): Promise<AutomatismeCandidate[]> {
+	const { data: points, error } = await supabase
+		.from('curriculum_point_automatismes')
+		.select('point_id')
+		.eq('grade', grade);
+	if (error) throw new Error(`Automatismes illisibles : ${error.message}`);
+	const pointIds = [...new Set((points ?? []).map((row) => row.point_id))];
+
+	// `!inner` : seuls les liens dont le modèle est publié et lisible restent
+	// (c'est voulu ici : un brouillon ne doit pas être tiré). Des options, seul
+	// le drapeau de carte de cours (`isCourseCard`) : une carte n'est pas une question.
+	// Un lot qui atteint le plafond serait tronqué sans erreur, et la série du jour
+	// changerait au fil de la journée : on retire plutôt la ligne.
+	const { data: links, error: linksError } = await fetchInChunks(pointIds, async (batch) => {
+		const result = await supabase
+			.from('question_template_points')
+			.select(
+				'point_id, template_id, question_templates!inner(status, course_card:options->courseCard)'
+			)
+			.eq('question_templates.status', 'published')
+			.in('point_id', batch);
+		if ((result.data?.length ?? 0) >= POSTGREST_MAX_ROWS) {
+			throw new Error(`Modèles des automatismes tronqués (${POSTGREST_MAX_ROWS} lignes)`);
+		}
+		return result;
+	});
+	if (linksError) throw new Error(`Modèles des automatismes illisibles : ${linksError.message}`);
+	return links
+		.filter((link) => link.question_templates.course_card !== true)
+		.map((link) => ({ pointId: link.point_id, templateId: link.template_id }));
+}
+
+/** Modèles auxquels l'élève a répondu aujourd'hui (jour de Paris). */
+async function readAnsweredToday(
+	supabase: SB,
+	userId: string,
+	today: string,
+	templateIds: string[]
+): Promise<Set<string>> {
+	if (templateIds.length === 0) return new Set();
+	// Depuis la veille en UTC (minuit à Paris tombe la veille à 22 h ou 23 h UTC),
+	// puis tri au jour de Paris.
+	const since = new Date(Date.parse(`${today}T00:00:00Z`) - MS_PER_DAY).toISOString();
+	const { data, error } = await supabase
+		.from('skill_attempts')
+		.select('template_id, created_at')
+		.eq('student_id', userId)
+		.gte('created_at', since)
+		.in('template_id', templateIds);
+	if (error) throw new Error(`Réponses du jour illisibles : ${error.message}`);
+	const answered = new Set<string>();
+	for (const row of data ?? []) {
+		if (row.template_id !== null && parisDate(new Date(row.created_at)) === today) {
+			answered.add(row.template_id);
+		}
+	}
+	return answered;
+}
+
+/**
+ * Lien des « Automatismes du jour » de l'élève, `null` : pas de ligne (hors
+ * 1re, aucun modèle, série du jour faite, panne).
+ */
+async function readAutomatismesHref(
+	supabase: SB,
+	userId: string,
+	classIds: string[],
+	today: string
+): Promise<string | null> {
+	try {
+		const grade = automatismesGradeOf(await readClassGrades(supabase, classIds));
+		if (grade === null) return null;
+		const candidates = await readAutomatismeCandidates(supabase, grade);
+		// Réponses du jour lues pour les seuls modèles tirés (5 au plus)
+		const picked = pickDailyTemplates(candidates, dailySeed(userId, today));
+		const answeredToday = await readAnsweredToday(supabase, userId, today, picked);
+		return dailyAutomatismesLine({ studentId: userId, today, candidates, answeredToday });
+	} catch (err) {
+		logger.error('Automatismes du jour illisibles :', err);
+		return null;
+	}
+}
+
+/** Calendriers, révisions et automatismes de l'élève connecté, vus d'aujourd'hui. */
 export async function readTodayContext(
 	supabase: SB,
 	userId: string,
@@ -145,16 +262,19 @@ export async function readTodayContext(
 		readActiveClassIds(supabase, userId),
 		readHasCardsToReview(supabase, userId, now)
 	]);
-	const read = await Promise.all(
-		classIds.map(
-			async (classId) => [classId, await readClassCalendar(supabase, classId, today)] as const
-		)
-	);
+	const [read, automatismesHref] = await Promise.all([
+		Promise.all(
+			classIds.map(
+				async (classId) => [classId, await readClassCalendar(supabase, classId, today)] as const
+			)
+		),
+		readAutomatismesHref(supabase, userId, classIds, today)
+	]);
 	const calendars = new Map<string, ClassCalendarToday>();
 	for (const [classId, calendar] of read) {
 		if (calendar !== null) calendars.set(classId, calendar);
 	}
-	return { today, calendars, hasCardsToReview };
+	return { today, calendars, hasCardsToReview, automatismesHref };
 }
 
 /** L'encadré « Aujourd'hui » à partir d'une boîte de travail déjà lue. */
