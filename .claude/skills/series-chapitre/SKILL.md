@@ -425,6 +425,8 @@ Pièges propres à ces modèles :
 - Brouillons à créer **après** le merge de la PR du lot : ouvrir d'abord le worktree de rangement
   (`<sujet>-rangement`, depuis `origin/main`) et donner `create-questions --dir <ce worktree>/… --publier` : les ids
   s'écrivent sur sa branche, pas dans le dépôt principal (Ajustement affine de 1re G, 2026-12-15).
+- Capture `pnpm voir` d'un essai local : elle vit dans `.captures/voir/` du worktree, effacé par `pr:merger` ; la
+  regarder avant le merge, sinon la refaire depuis le worktree suivant (Sphère et sections de 3e, 2026-12-16).
 - Arrêter son `pnpm dev` du worktree **avant** `pr:merger` : sinon ses caches (`.svelte-kit`, `.vite`) laissent le
   dossier du worktree sur le disque (« Directory not empty »), et son effacement demande David.
 - Bloc ```scratch : le chapeau s'écrit `quand @greenFlag est cliqué` (« quand le drapeau vert est cliqué » est

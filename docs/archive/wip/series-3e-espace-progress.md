@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16 : 17 séries écrites en prod, PR du fichier ouverte._
+_Mis à jour le 2026-12-16 : chantier fini, journal archivé._
 
-- **État** : 21 modèles publiés ; 17 séries enregistrées et rattachées au modèle de chapitre par David
-  (`creer-series-chapitre --publier`), relance vide ; ids commités dans `scripts/series/chapitres/3-espace.json` ·
-  **Prochaine action** : après le merge de la PR du fichier, § 6 du skill (finir : journal d'année, Préparations
-  des autres années, versement du journal) · **En attente de David** : rien ·
-  **Worktree / branche** : `../ubumaths-wt-series-3e-espace-fichier`, `feat/series-3e-espace-fichier`.
+- **État** : 17 séries en prod (`scripts/series/chapitres/3-espace.json`, #4189), 21 modèles neufs publiés, 7 publiés
+  complétés · **Prochaine action** : aucune · **En attente de David** : rien · **Worktree / branche** : aucun.
 
 ---
 
@@ -50,7 +47,7 @@ hors de portée.
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-16)
 
-Données : [`questions/series-3e-espace-composition.py`](questions/series-3e-espace-composition.py).
+Données : [`questions/series-3e-espace-composition.py`](../../wip/questions/series-3e-espace-composition.py).
 Page unique : https://claude.ai/artifact/9oLxLah26NcM3bo377qMV3
 
 | Partie                    | Groupe                          | Notion          | Types                                       |
@@ -173,8 +170,8 @@ Trois erreurs par case, vérifiées sur tous les tirages, gardées par `{{if}}` 
   seule page.
 - 2026-12-16 : découpage, composition et les cinq recommandations validés (« oui ») ; phase 0 du lot proposée.
 - 2026-12-16 : phase 0 validée (« je valide ») ; worktree ouvert. Lot écrit
-  ([`questions/series-3e-espace.py`](questions/series-3e-espace.py),
-  [`questions/series-3e-espace-publies.py`](questions/series-3e-espace-publies.py)) : `question:specs` vert sur les 28
+  ([`questions/series-3e-espace.py`](../../wip/questions/series-3e-espace.py),
+  [`questions/series-3e-espace-publies.py`](../../wip/questions/series-3e-espace-publies.py)) : `question:specs` vert sur les 28
   fichiers, sans avertissement sur les variations retenues ; erreurs prévues vérifiées sur tous les tirages ; contrôle
   par script : seuls `expectedErrors` et les specs ajoutées changent dans les publiés ; simulation `create-questions`
   (21 à créer, 0 refus) et du lot `espace-erreurs-3` (7 à modifier, specs neuves rouges sur le contenu actuel) ; rendu
