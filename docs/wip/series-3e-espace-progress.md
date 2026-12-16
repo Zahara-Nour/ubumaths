@@ -8,8 +8,8 @@ _Mis à jour le 2026-12-16 : brouillons créés, migration de rangement prête._
   `20261216152208_questions_3_series_espace_rangement_tags.sql` commitée, test vert avec (823), rouge sans (5) ;
   `security-auditor` : aucun finding bloquant (2 faibles, hérités du générateur) · **Prochaine action** : PR de la
   branche, `pr:merger`, lire `migration list --linked`, puis `db:migrate` par David ; relecture des brouillons
-  (`/dev/modeles?noeud=3&statut=draft`) · **En attente de David** : `update-published-questions --lot
-espace-erreurs-3 --publier` (depuis le dépôt principal), pas encore confirmé · **Pièges en cours** : générateur du
+  (`/dev/modeles?noeud=3&statut=draft`) · **En attente de David** : rien avant le merge de la PR de
+  rangement (lot `espace-erreurs-3` passé : 7 modifiés) · **Pièges en cours** : générateur du
   fichier des séries `questions/series-3e-espace-fichier.py`, essayé en local (ids locaux) ; page du chapitre d'essai
   local (classe JADE, chapitre `a340b372`) capturée, pas encore regardée · **Worktree / branche** :
   `../ubumaths-wt-series-3e-espace-rangement`, `feat/series-3e-espace-rangement` (poussée, sans PR).
