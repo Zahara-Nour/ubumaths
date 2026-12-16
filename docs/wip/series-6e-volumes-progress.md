@@ -5,10 +5,10 @@
 _Mis à jour le 2026-12-15._
 
 - **État** : PR #4171 mergée (19 brouillons rangés par migration, erreurs prévues des 5 publiés écrites en prod)
-  · **Prochaine action** : après `db:migrate`, relecture des 19 brouillons par David dans `/dev/modeles?noeud=6&statut=draft`,
+  · **Prochaine action** : relecture des 19 brouillons par David dans `/dev/modeles?noeud=6&statut=draft`,
   puis `publier-lot.ts --dir scripts/questions/6e-series-volumes --publier` (David), puis fichier des séries dans un
-  worktree neuf `series-6e-volumes-fichier` · **En attente de David** : `pnpm db:migrate` (pousse aussi la migration
-  de rangement de `series-3e-probabilites`, mergée) · **Pièges en cours** : aucun · **Worktree / branche** : aucun
+  worktree neuf `series-6e-volumes-fichier` · **En attente de David** : relecture des 19 brouillons (`db:migrate` fait,
+  rangement vérifié en prod) · **Pièges en cours** : aucun · **Worktree / branche** : aucun
   (worktree du lot retiré).
 
 ---
@@ -230,3 +230,5 @@ cd /Users/david/Coding/js/ubumaths-wt-series-6e-volumes && pnpm tsx scripts/upda
   (19 rangés, 0 refus), test d'intégration vert.
 - 2026-12-15 : erreurs prévues des 5 publiés écrites par David ; audit de la migration sans bloquant ; deux
   fusions de `main` (liste des lots) ; faux rouge `pr-merger.test.ts` relancé ; PR #4171 mergée.
+- 2026-12-16 : `db:migrate` par David (avec la migration de `series-3e-probabilites`) ; 19 modèles rangés et tagués
+  en prod (Solides 12, Volumes 5, conversions 2). Relecture demandée.
