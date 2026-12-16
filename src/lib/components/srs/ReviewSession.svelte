@@ -31,7 +31,7 @@
 -->
 
 <script lang="ts">
-	import { onDestroy, onMount } from 'svelte';
+	import { onDestroy, onMount, tick } from 'svelte';
 	import FlashCard from '#lib/components/questions/FlashCard.svelte';
 	import CustomFlashCard from './CustomFlashCard.svelte';
 	import SelfAssessButtons from '#lib/components/questions/SelfAssessButtons.svelte';
@@ -118,6 +118,7 @@
 	let helped = $state(false);
 	// Mode saisie : réponse validée de la carte affichée (null : pas encore validée)
 	let typedAnswer = $state<AnswerData | null>(null);
+	let reviewRoot = $state<HTMLElement>();
 
 	// Derived state
 	const currentCard = $derived(cards[currentIndex]);
@@ -202,35 +203,32 @@
 	}
 
 	/** Mode saisie : « Valider » corrige ; la note part à « Suivante » */
-	function handleAnswerSubmit(answer: AnswerData) {
+	async function handleAnswerSubmit(answer: AnswerData) {
 		if (typedAnswer) return;
 		typedAnswer = answer;
+		// Clavier : le focus passe sur « Suivante » (comme dans `TypingSeries`)
+		await tick();
+		reviewRoot?.querySelector<HTMLElement>('[data-review-next]')?.focus();
 	}
 
 	/** Mode saisie : « Suivante » note la carte d'après la correction */
 	function handleTypedNext() {
 		if (!typedAnswer) return;
-		void handleAssess(typedAnswer.isCorrect);
+		// `timeSpent` de `FlashCard` : secondes, de l'affichage à « Valider »
+		void handleAssess(typedAnswer.isCorrect, typedAnswer.timeSpent);
 	}
 
 	/**
 	 * Auto-évaluation : deux boutons (N7), FSRS reçoit Good (3) ou Again (1)
 	 */
-	async function handleAssess(succeeded: boolean) {
+	async function handleAssess(succeeded: boolean, answerTime?: number) {
 		if (!currentCard || isSubmitting) return;
 
 		isSubmitting = true;
 		const grade = succeeded ? 3 : 1;
 
-		// Calculate time spent on this card (in seconds)
-		const timeSpent = Math.round((Date.now() - cardStartTime) / 1000);
-
-		// Track correct/wrong
-		if (succeeded) {
-			correctCount++;
-		} else {
-			wrongCount++;
-		}
+		// Temps passé sur la carte (s) ; en saisie, celui de la réponse, sans la lecture de la correction
+		const timeSpent = answerTime ?? Math.round((Date.now() - cardStartTime) / 1000);
 
 		try {
 			const request = submitRequest(source, currentCard, grade, timeSpent, helped);
@@ -242,6 +240,13 @@
 
 			if (!response.ok) {
 				throw new Error('Impossible d’enregistrer la révision');
+			}
+
+			// Compté une fois enregistré : un envoi en échec puis réessayé ne compte pas double
+			if (succeeded) {
+				correctCount++;
+			} else {
+				wrongCount++;
 			}
 
 			// Fin de séance : le serveur peut joindre le gain du Palotin (`buddy_xp`)
@@ -511,7 +516,7 @@
 
 	<!-- Active Review -->
 {:else if currentCard}
-	<div class="review-session mx-auto w-full max-w-4xl">
+	<div class="review-session mx-auto w-full max-w-4xl" bind:this={reviewRoot}>
 		<!-- Progress Header -->
 		<div class="mb-6 space-y-3">
 			<div class="flex items-center justify-between text-sm text-muted-foreground">
@@ -562,14 +567,14 @@
 		{#if typesAnswer}
 			{#if typedAnswer}
 				<div class="flex justify-center">
-					<Button size="lg" onclick={handleTypedNext} disabled={isSubmitting}>
+					<Button size="lg" onclick={handleTypedNext} disabled={isSubmitting} data-review-next>
 						{currentIndex + 1 < totalCards ? 'Suivante' : 'Terminer'}
 						<ArrowRight class="ml-2 h-4 w-4" aria-hidden="true" />
 					</Button>
 				</div>
 			{/if}
-			<!-- Auto-évaluation (après retournement) -->
 		{:else if showGradeButtons}
+			<!-- Auto-évaluation (après retournement) -->
 			<div class="grade-section animate-fadeIn">
 				<SelfAssessButtons onAssess={handleAssess} disabled={isSubmitting} keyboard size="lg" />
 			</div>

@@ -3,8 +3,8 @@
  * ===========================================================
  *
  * N1 : paquet non vide avec des questions à revoir → le nombre, puis deux liens
- * vers la séance (flash-cards ou saisie). L3 : rien de dû ni de nouveau → « Rien à revoir aujourd'hui », pas
- * de séance vide. L4 : paquet vide (ou illisible) → rien du tout.
+ * vers la séance (flash-cards ou saisie). L3 : rien de dû ni de nouveau →
+ * « Rien à revoir aujourd'hui », pas de séance vide. L4 : paquet vide (ou illisible) → rien du tout.
  */
 
 import { describe, it, expect } from 'vitest';

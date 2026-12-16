@@ -57,12 +57,15 @@
 
 	<!-- Review Session -->
 	{#if deckId}
-		<ReviewSession
-			source={{ kind: 'deck', deckId, states }}
-			{answerMode}
-			onComplete={handleComplete}
-			onBack={goBack}
-		/>
+		<!-- Mode changé dans l'adresse (précédent / suivant) : séance neuve -->
+		{#key answerMode}
+			<ReviewSession
+				source={{ kind: 'deck', deckId, states }}
+				{answerMode}
+				onComplete={handleComplete}
+				onBack={goBack}
+			/>
+		{/key}
 	{:else}
 		<p class="text-center text-muted-foreground">ID de deck invalide</p>
 	{/if}
