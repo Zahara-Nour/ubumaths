@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { MATHOU_RACES } from '../../src/lib/components/mathoux/mathou-races';
+import { MATHOU_RACES, normalizeRaceIndex } from '../../src/lib/components/mathoux/mathou-races';
 import { assertLocalServerEnv, login, sql, TEACHER } from './helpers/carnet';
 import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock } from './helpers/verrou';
 
@@ -325,6 +325,35 @@ async function wear(
 }
 
 /** La carte d'un Mathou sur la Chatterie, par le nom de sa notion. */
+/**
+ * Fait naître chez l'élève un Mathou de la race `name` : la race d'une notion est l'index de
+ * sa branche (non archivée, par position puis nom, comme `buildMathouCollection`). Renvoie
+ * `false` si aucune branche ne porte cette race ou si elle n'a aucune notion.
+ */
+async function giveMathouOfRace(student: { id: string }, name: string): Promise<boolean> {
+	const raceIndex = MATHOU_RACES.findIndex((race) => race.name === name);
+	const branches = await sql<{ id: string; name: string; position: number }>(
+		`select id::text, name, position from classification_nodes
+		  where kind = 'branch' and archived_at is null`
+	);
+	branches.sort((a, b) => a.position - b.position || a.name.localeCompare(b.name, 'fr'));
+	const branch = branches.find((_, index) => normalizeRaceIndex(index) === raceIndex);
+	if (!branch) return false;
+	const notions = await sql<{ id: string }>(
+		`select id::text from classification_nodes
+		  where kind = 'notion' and parent_id = $1 and archived_at is null
+		  order by position, name limit 1`,
+		[branch.id]
+	);
+	if (notions.length === 0) return false;
+	await sql(
+		`insert into student_mathoux (student_id, notion_id, best_stage)
+		 values ($1, $2, 'chaton') on conflict do nothing`,
+		[student.id, notions[0].id]
+	);
+	return true;
+}
+
 function card(page: Page, born: Born): Locator {
 	return page.locator('li', { has: page.getByText(born.notionName, { exact: true }) }).filter({
 		has: page.locator('svg[role="img"]')
@@ -528,35 +557,23 @@ test.describe('#1681 aucune spirale sur la panse', () => {
 			await chatterie(page);
 			for (const name of wanted) {
 				if (seen.has(name)) continue;
-				const section = page.locator('section[aria-labelledby^="race-"]', {
-					has: page.locator('header p', { hasText: name })
-				});
-				if ((await section.count()) === 0) continue;
-				// Un Mathou né de cette race (pas seulement des silhouettes)
-				let born = section.locator('svg[role="img"][data-stage]:not([data-silhouette])');
-				if ((await born.count()) === 0) {
-					// Race seulement en silhouettes chez cet élève : on fait naître le premier Mathou à découvrir
-					// (mémoire écrite en base, remise en l'état par l'`afterAll`), puis on recharge
-					if (student !== E13) continue;
-					const silhouette = section.locator('li').filter({
-						has: page.locator('svg[role="img"][data-silhouette="true"]')
+				const sectionOf = () =>
+					page.locator('section[aria-labelledby^="race-"]', {
+						has: page.locator('header p', { hasText: name })
 					});
-					if ((await silhouette.count()) === 0) continue;
-					const notion = (await silhouette.first().locator('p.font-medium').innerText()).trim();
-					const found = await sql<{ id: string }>(
-						`select id from classification_nodes where name = $1 and kind = 'notion' limit 1`,
-						[notion]
-					);
-					if (found.length === 0) continue;
-					await sql(
-						`insert into student_mathoux (student_id, notion_id, best_stage)
-						 values ($1, $2, 'chaton') on conflict do nothing`,
-						[student.id, found[0].id]
-					);
+				let born = sectionOf().locator('svg[role="img"][data-stage]:not([data-silhouette])');
+				if ((await born.count()) === 0) {
+					// Race absente, ou seulement en silhouettes : chez eleve13, on fait naître un Mathou
+					// d'une notion de sa branche (mémoire écrite en base, remise en l'état par
+					// l'`afterAll`), puis on recharge. Le décor du db:neuf change d'un remplissage à
+					// l'autre : jamais compter sur une silhouette déjà là (nuit du 2026-12-16)
+					if (student !== E13) continue;
+					if (!(await giveMathouOfRace(student, name))) continue;
 					await chatterie(page);
-					born = section.locator('svg[role="img"][data-stage]:not([data-silhouette])');
+					born = sectionOf().locator('svg[role="img"][data-stage]:not([data-silhouette])');
 					if ((await born.count()) === 0) continue;
 				}
+				const section = sectionOf();
 				seen.set(name, { student: student.email });
 				const avatar = born.first();
 				const race = byName(name);

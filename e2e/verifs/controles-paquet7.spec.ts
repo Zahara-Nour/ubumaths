@@ -924,9 +924,9 @@ test.describe('#2626 — Erreurs d’une question', () => {
 			students[0].name
 		);
 		await expect(panel).not.toContainText(students[1].name);
-		await expect(panel.locator('[data-testid="simple-correction"]')).toContainText(
-			'Quelle est la valeur de'
-		);
+		// L'énoncé au-dessus des choix, hors de la correction simple, réduite aux lignes à case
+		// depuis dfc37bb222 (chantier corrections-modeles)
+		await expect(panel).toContainText('Quelle est la valeur de');
 		// Les trois choix dans leurs libellés rendus : le coché à tort, la bonne réponse, le neutre
 		const choices = panel.locator('ul.choice-list > li');
 		await expect(choices).toHaveCount(3);

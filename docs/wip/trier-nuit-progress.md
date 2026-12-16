@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, tri de la nuit du 2026-12-15 (PR #4110 mergée)._
+_Mis à jour le 2026-12-16, tri de la nuit du 2026-12-16 (PR à merger par David)._
 
-- **État** : nuit du 2026-12-15 triée : 123 rouges nouveaux, presque tous du décor du `db:neuf` du 14 ; 12 fichiers de tests recalés sur la base, E109 inscrit (participants d'un tournoi = parties), PR #4110 mergée le 2026-12-15.
-- **Prochaine action** : lire la nuit du 2026-12-16 : `mathoux-decorations` (#1681 et la suite de la série, jamais jouée la nuit), WebKit des tests recalés de jour sans WebKit ; E107 (`cahier-encadres` Android) toujours ouvert.
-- **En attente de David** : rien. Le remplissage qui donne un Palotin à chaque élève (décision du 2026-12-15) ne vaudra qu'au prochain `db:neuf`.
-- **Pièges en cours** : le décor de `db:neuf` dépend du contenu de la prod et des identifiants de ses classes : l'élève « étoile » (première classe à égalité de remplissage, départagée par l'id) change d'un remplissage à l'autre, comme les noms affichés (`helpers/carnet.ts` renomme les trois premiers élèves de la première classe) ; lire en base, jamais écrire un élève ou un nombre en dur. WebKit interdit de jour.
-- **Worktree / branche** : aucun (retirés par `pr:merger`) ; la nuit suivante en crée un.
+- **État** : nuit du 2026-12-16 triée : 78 rouges nouveaux, 22 tests ; presque tous périmés par le chantier `corrections-modeles` du 15 (carte unique, palette TinyMath, feedback retiré) ou par le décor du `db:neuf` du 14. 11 fichiers de tests recalés, PR `test/verifs-nuit-2026-12-16`.
+- **Prochaine action** : merge de la PR (`pnpm pr:merger <n>`), puis lire la nuit du 2026-12-17 : WebKit des tests recalés de jour (`figures` #1341 et `seances-paquet6` #2550 recalés pour WebKit seul, jamais rejoués) ; `gamification` #1587 (décor vieilli, se saute seul après 3 jours).
+- **En attente de David** : #1748 (`operations`) : une opération à trous laissée incomplète dit maintenant « Ta réponse : …… » au lieu de « Tu n'as rien répondu. » (l'élève a pourtant tapé « 15 ») ; voulu, ou défaut ? Test laissé rouge.
+- **Pièges en cours** : changer `profiles.grade` efface la déclaration d'âge (trigger du consentement) : une 2nde sans déclaration voit « As-tu 15 ans ou plus ? » par-dessus la page. Le décor du `db:neuf` (classes, Palotins, races de Mathoux) se lit en base, jamais en dur. WebKit interdit de jour.
+- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-16`, `test/verifs-nuit-2026-12-16` (retirés par `pr:merger`).
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
@@ -28,6 +28,70 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-16
+
+_Main joué : 44b2bb0391. 78 rouges nouveaux (22 tests, dont 30 rouges sous WebKit), 0 preuve
+cassée. La nuit n'a pas ouvert le tri (« trier-nuit-2026-12-15 encore ouvert ») : tri lancé à la
+main. Rejoués sur e9c25dc19c (Chrome, Firefox, Android ; WebKit jamais de jour), PR
+`test/verifs-nuit-2026-12-16`._
+
+- **modeles-lots #1564** (7 modèles) **et #1569** (les cinq navigateurs) : **défaut du test,
+  changement voulu** 1c8ff8af49 (carte unique : le verso montre la Réponse, la correction derrière
+  le bouton « Correction »). Le test clique « Correction » avant de lire le corrigé ; le tableau de
+  l'énoncé (#1569) est une formule seule sur sa ligne, lue dans `math-div` aussi (avant, il se
+  relisait dans l'énoncé rempli du verso, qui n'existe plus).
+- **controles-paquet7 #2626 QCM** (cinq navigateurs) : **défaut du test, changement voulu**
+  dfc37bb222 : la correction simple n'a plus que les lignes à case ; l'énoncé se lit dans le
+  panneau, au-dessus des choix (capture : il y est).
+- **modeles-corrections #1691** (cinq navigateurs) : **défaut du test, changement voulu**
+  ff23901399 (R1 : les 7 feedback retirés du contenu publié, migration de contenu) : le modèle
+  copié n'a plus de feedback. Le test le pose sur sa copie, et vérifie toujours que le formulaire
+  le garde.
+- **questions-paquet5-suite #2276** (cinq navigateurs) : **défaut du test, changement voulu**
+  aabee66f48 : la réponse attendue est en `\textcolor{var(--expected-correct)}{…}` ; lue sans sa
+  couleur, attendu inchangé (h et min).
+- **questions-paquet5 #2287 au doigt** (cinq navigateurs) : **défaut du test, changement voulu**
+  a0153c4fed / c8fc9e3ba3 : les cases du tableau de signes corrigé prennent la palette commune
+  (`--color-answer-correct`, `--color-answer-incorrect`), plus `--color-success` /
+  `--color-destructive`.
+- **programme #1589** (cinq navigateurs) : **décor** : eleve20 (« 6e ») est en 2nde depuis le
+  `db:neuf`, sous la question « As-tu 15 ans ou plus ? ». Mis en 6e le temps des deux tests de
+  « Ma progression » seulement (son niveau d'origine nourrit le deck « Programme », #1577 / #1589
+  deck) ; déclaration d'âge posée à qui n'en a pas (retirée par l'`afterAll`) et reposée après
+  le changement de niveau, qui l'efface (trigger du consentement). Fichier entier vert sur Chrome.
+- **gamification #1471 #1484** (Chrome) : **décor** : le premier modèle de « Faire grandir » est
+  une carte de cours (« que des cartes de cours »), et le Palotin d'eleve12 est Cotice, plus
+  Giron. Le test prend le premier modèle à question, lit le Palotin en base. Vert.
+- **mathoux-decorations #1681 races à motif** (Chrome, jamais joué la nuit avant) : **décor** : ni
+  le Lunaire de Patatovie ni le Chaussé Combinatoire chez eleve14/13/11, même en silhouette. Le
+  test fait naître chez eleve13 un Mathou d'une notion de la branche de la race (race = index de
+  la branche, comme `buildMathouCollection`). Vert.
+- **pages-prof-admin #1680 /dev/diaporama** (Firefox ; flaky depuis le 2026-12-11) : **défaut du
+  test** : la vidéo YouTube de la démo charge sans fin (trace : `googlevideo.com/videoplayback`
+  jusqu'au bout), `networkidle` jamais atteint. Attente sur le bouton, clic recliqué jusqu'à
+  l'hydratation ; vert 2 × 2 (Chrome, Firefox).
+- **operations #1748** (cinq navigateurs) : **question**. `0,05 × 0,3` saisi « _ _ , _ 1 5 » :
+  le verso disait « Tu n'as rien répondu. », il dit maintenant « Ta réponse : …… » (rien, alors
+  que l'élève a tapé 1 et 5), depuis dfc37bb222 / aabee66f48. Reproduit seul. Ni l'un ni l'autre
+  ne montre ce que l'élève a tapé : voulu ? Test laissé rouge.
+- **figures #1341** (Safari) : **défaut du test, course WebKit** : la page resynchronise ses
+  filtres par une navigation qui interrompt le `goto` suivant (« interrupted by another
+  navigation »). Chaque adresse laissée au repos (`networkidle`) avant la suivante ; la nuit dira.
+  (Android a rougi une fois de jour, « Creer le tag » jamais activé, joué avec un autre fichier
+  en parallèle ; vert 3/3 seul : charge.)
+- **seances-paquet6 #2550 Flash-cards et Course** (iPhone) : **défaut du test** : le champ de
+  `#question-2`, posé en haut par le défilement de Playwright, passe sous l'en-tête collant de la
+  Course aux nombres (« sticky top-0 … intercepts pointer events »). Champ centré avant le clic ;
+  la nuit dira (vert Chrome et Android).
+- **cahier-pastilles `[[point:`** (Android ; flaky le 2026-12-14) et **fiches #1352** (Chrome) :
+  **charge** : verts rejoués seuls (4/4 et 3/3).
+- **modeles-paquet6 #2536** (Firefox) : connu (« Page crashed », Firefox de Playwright 1.65).
+- WebKit (Safari, iPhone) des tests ci-dessus : mêmes causes, mêmes correctifs ; la nuit dira.
+- **Vu en passant, pas un rouge de la nuit** : **gamification #1587 #1575 #1582** (sauté la nuit,
+  la série d'avant ayant rougi) rougit seul : eleve12 n'a plus deux Mathoux éveillés (décor
+  vieilli, dernière activité le 2026-12-12). La garde `decorHolds` le sautera d'elle-même quand
+  le remplissage aura 3 jours (comptes créés le 2026-12-14). Rien changé.
 
 ## Nuit du 2026-12-15
 
