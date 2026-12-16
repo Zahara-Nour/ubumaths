@@ -4,28 +4,159 @@
   "grade": "T_SPE",
   "topic": "Convexité",
   "sections": [
-    { "id": "S1", "title": "Le bon étage", "position": 1, "en": "The right level" },
-    { "id": "S2", "title": "Qui est qui ?", "position": 2, "en": "Which is which?" },
-    { "id": "S3", "title": "On ne voit que la courbe de f′", "position": 3, "en": "Only the graph of f′ is given" },
-    { "id": "S4", "title": "On ne voit que la courbe de f″", "position": 4, "en": "Only the graph of f″ is given" },
-    { "id": "S5", "title": "Des tableaux à l'allure de la courbe", "position": 5, "en": "From tables to a sketch of the curve" },
-    { "id": "S6", "title": "Associer une fonction et sa dérivée", "position": 6, "en": "Matching a function with its derivative" },
-    { "id": "S7", "title": "Corriger un raisonnement", "position": 7, "en": "Correcting a line of reasoning" },
-    { "id": "S8", "title": "En contexte", "position": 8, "en": "In context" }
+    {
+      "id": "S1",
+      "title": "Le bon étage",
+      "position": 1,
+      "en": "The right level"
+    },
+    {
+      "id": "S2",
+      "title": "Qui est qui ?",
+      "position": 2,
+      "en": "Which is which?"
+    },
+    {
+      "id": "S3",
+      "title": "On ne voit que la courbe de la dérivée",
+      "position": 3,
+      "en": "Only the graph of the derivative is given"
+    },
+    {
+      "id": "S4",
+      "title": "On ne voit que la courbe de la dérivée seconde",
+      "position": 4,
+      "en": "Only the graph of the second derivative is given"
+    },
+    {
+      "id": "S5",
+      "title": "Des tableaux à l'allure de la courbe",
+      "position": 5,
+      "en": "From tables to a sketch of the curve"
+    },
+    {
+      "id": "S6",
+      "title": "Associer une fonction et sa dérivée",
+      "position": 6,
+      "en": "Matching a function with its derivative"
+    },
+    {
+      "id": "S7",
+      "title": "Corriger un raisonnement",
+      "position": 7,
+      "en": "Correcting a line of reasoning"
+    },
+    {
+      "id": "S8",
+      "title": "En contexte",
+      "position": 8,
+      "en": "In context"
+    }
   ],
   "exercises": [
-    { "key": "E01", "section": "S1", "title": "Qui renseigne sur quoi ?", "en_title": "What tells you what?", "category": "automatisme", "subnotion": "derivee-seconde" },
-    { "key": "E02", "section": "S1", "title": "Vrai ou faux", "en_title": "True or false", "category": "automatisme", "subnotion": "derivee-seconde" },
-    { "key": "E03", "section": "S2", "title": "Trois courbes, trois rôles", "en_title": "Three curves, three roles", "category": "automatisme", "subnotion": "derivee-seconde" },
-    { "key": "E04", "section": "S2", "title": "Choisir la courbe de la dérivée", "en_title": "Choosing the graph of the derivative", "category": "automatisme", "subnotion": "derivee-seconde" },
-    { "key": "E05", "section": "S3", "title": "Lire f sur la courbe de f′", "en_title": "Reading f from the graph of f′", "category": "automatisme", "subnotion": "inflexion" },
-    { "key": "E06", "section": "S3", "title": "Tangente horizontale sans extremum", "en_title": "Horizontal tangent with no extremum", "category": "automatisme", "subnotion": "inflexion" },
-    { "key": "E07", "section": "S4", "title": "Ce que f″ dit, et ce qu'elle ne dit pas", "en_title": "What f″ tells you, and what it does not", "category": "automatisme", "subnotion": "inflexion" },
-    { "key": "E08", "section": "S5", "title": "Esquisser f à partir des variations de f′", "en_title": "Sketching f from the variations of f′", "category": "automatisme", "subnotion": "inflexion" },
-    { "key": "E09", "section": "S5", "title": "Esquisser f à partir du signe de f″", "en_title": "Sketching f from the sign of f″", "category": "automatisme", "subnotion": "inflexion" },
-    { "key": "E10", "section": "S6", "title": "Quatre fonctions, quatre dérivées", "en_title": "Four functions, four derivatives", "category": "automatisme", "subnotion": "derivee-seconde" },
-    { "key": "E11", "section": "S7", "title": "Quatre conclusions trop rapides", "en_title": "Four hasty conclusions", "category": "automatisme", "subnotion": "derivee-seconde" },
-    { "key": "E12", "section": "S8", "title": "Position, vitesse, accélération", "en_title": "Position, velocity, acceleration", "category": "application", "subnotion": null },
-    { "key": "E13", "section": "S8", "title": "Le pic d'une épidémie", "en_title": "The peak of an epidemic", "category": "application", "subnotion": null }
+    {
+      "key": "E01",
+      "section": "S1",
+      "title": "Qui renseigne sur quoi ?",
+      "en_title": "What tells you what?",
+      "category": "automatisme",
+      "subnotion": "derivee-seconde"
+    },
+    {
+      "key": "E02",
+      "section": "S1",
+      "title": "Vrai ou faux",
+      "en_title": "True or false",
+      "category": "automatisme",
+      "subnotion": "derivee-seconde"
+    },
+    {
+      "key": "E03",
+      "section": "S2",
+      "title": "Trois courbes, trois rôles",
+      "en_title": "Three curves, three roles",
+      "category": "automatisme",
+      "subnotion": "derivee-seconde"
+    },
+    {
+      "key": "E04",
+      "section": "S2",
+      "title": "Choisir la courbe de la dérivée",
+      "en_title": "Choosing the graph of the derivative",
+      "category": "automatisme",
+      "subnotion": "derivee-seconde"
+    },
+    {
+      "key": "E05",
+      "section": "S3",
+      "title": "Lire f sur la courbe de sa dérivée",
+      "en_title": "Reading f from the graph of its derivative",
+      "category": "automatisme",
+      "subnotion": "inflexion"
+    },
+    {
+      "key": "E06",
+      "section": "S3",
+      "title": "Tangente horizontale sans extremum",
+      "en_title": "Horizontal tangent with no extremum",
+      "category": "automatisme",
+      "subnotion": "inflexion"
+    },
+    {
+      "key": "E07",
+      "section": "S4",
+      "title": "Ce que dit la dérivée seconde, et ce qu'elle ne dit pas",
+      "en_title": "What the second derivative tells you, and what it does not",
+      "category": "automatisme",
+      "subnotion": "inflexion"
+    },
+    {
+      "key": "E08",
+      "section": "S5",
+      "title": "Esquisser une courbe à partir des variations de la dérivée",
+      "en_title": "Sketching a curve from the variations of the derivative",
+      "category": "automatisme",
+      "subnotion": "inflexion"
+    },
+    {
+      "key": "E09",
+      "section": "S5",
+      "title": "Esquisser une courbe à partir du signe de la dérivée seconde",
+      "en_title": "Sketching a curve from the sign of the second derivative",
+      "category": "automatisme",
+      "subnotion": "inflexion"
+    },
+    {
+      "key": "E10",
+      "section": "S6",
+      "title": "Quatre fonctions, quatre dérivées",
+      "en_title": "Four functions, four derivatives",
+      "category": "automatisme",
+      "subnotion": "derivee-seconde"
+    },
+    {
+      "key": "E11",
+      "section": "S7",
+      "title": "Quatre conclusions trop rapides",
+      "en_title": "Four hasty conclusions",
+      "category": "automatisme",
+      "subnotion": "derivee-seconde"
+    },
+    {
+      "key": "E12",
+      "section": "S8",
+      "title": "Position, vitesse, accélération",
+      "en_title": "Position, velocity, acceleration",
+      "category": "application",
+      "subnotion": null
+    },
+    {
+      "key": "E13",
+      "section": "S8",
+      "title": "Le pic d'une épidémie",
+      "en_title": "The peak of an epidemic",
+      "category": "application",
+      "subnotion": null
+    }
   ]
 }
