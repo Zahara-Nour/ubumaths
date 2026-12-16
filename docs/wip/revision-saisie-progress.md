@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée (A, A, A, A), code et tests faits, doc à jour ; relecture
-  `code-reviewer` en cours ; PR pas encore ouverte.
-- **Prochaine action** : corriger les retours de la relecture, ouvrir la PR, `pnpm pr:merger`.
+- **État** : code, tests, doc et relecture `code-reviewer` faits (aucun bloquant ; focus sur
+  « Suivante », temps de réponse, `{#key}` de la page de séance, bilan après erreur corrigés).
+- **Prochaine action** : PR ouverte, CI surveillée par `pnpm pr:merger` ; merger au vert.
 - **En attente de David** : rien.
 - **Pièges** : la note FSRS reste déclarée par le navigateur (même limite qu'en série). La capture
   WebKit de `pnpm voir` montre la carte retournée en miroir, en flash-cards aussi : artefact du
@@ -65,6 +65,10 @@ retenu ; réponse fausse = « Pas réussi », sans rattrapage de faute de frappe
 - À l'écran (`pnpm voir`, compte élève) : Programme avec les deux boutons ; séance en saisie
   (question QCM avec « Valider ») ; 0 erreur de console.
 - Doc : `systeme/srs.md`, `systeme/cours-et-chapitres.md`, `pratiques/composants-ui.md`.
+- Relecture `code-reviewer` (Sonnet) : aucun bloquant ; corrigés : focus sur « Suivante » après
+  « Valider », temps envoyé = temps de réponse (sans la lecture de la correction), séance
+  neuve si le mode change dans l'adresse, bilan compté après l'envoi réussi (plus de double
+  compte après une erreur). 3 tests de plus (47 verts).
 
 ## Questions à David (posées)
 
