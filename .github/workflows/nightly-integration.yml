@@ -95,6 +95,9 @@ on:
       - 'src/lib/exercises/markdown-frontmatter.ts'
       - 'src/lib/exercises/slug-generator.ts'
       - 'src/lib/config/personalities.ts'
+      # « Aujourd'hui » (aujourd-hui.test.ts) : lien de retour des automatismes du jour
+      - 'src/lib/config/lore.ts'
+      - 'src/lib/navigation/return-links.ts'
       - 'src/lib/srs/**'
       - 'src/lib/statistics/**'
       - 'src/lib/theme/**'
