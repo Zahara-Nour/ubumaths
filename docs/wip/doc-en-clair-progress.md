@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, après le lot simulateur-moyennes (commit direct sur `main`)._
+_Mis à jour le 2026-12-16, après le lot blockly (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -10,10 +10,11 @@ _Mis à jour le 2026-12-16, après le lot simulateur-moyennes (commit direct sur
   `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
-  `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1). ·
-  **Prochaine action** : parties de l'élève, dans cet ordre (choisi par la session) :
-  outils (`blockly`) ; puis la
-  technique ; puis `pratiques/`. ·
+  `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1). ·
+  **Prochaine action** : outils de l'élève finis. Restent 22 docs de `systeme/` sans « En clair »
+  (`grep -L '^## En clair' docs/systeme/*.md`) : d'abord celles qui ont un écran (`tuteur-ia`,
+  `guides-calculatrices`, `qr-codes`, `statistiques`, `carte-des-fonctionnalites`), puis la
+  technique, puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
   l'accueil du prof et présente dans le travail d'`eleve01` sur ordinateur) → Seconde Locale
@@ -23,13 +24,13 @@ _Mis à jour le 2026-12-16, après le lot simulateur-moyennes (commit direct sur
 /dashboard/admin/docs/systeme/<doc> --compte admin --ordi --chrome` ; une capture ne clique pas
   (classe retenue par le navigateur : page des avertissements non photographiable) ; Palotins et
   Mathoux flottants masqués sur toute capture (`data-hors-capture`), un SVG nu ne se photographie
-  pas ; base locale sans aucun modèle de question (calculatrice dans une question non
+  pas ; exercice Blocs fictif `b10c0000-…-0001` créé en base locale (déclaré dans `captures-de-la-doc.md`) ; base locale sans aucun modèle de question (calculatrice dans une question non
   photographiable) ; la course
   `9a000000-…-0001` en salle d'attente occupe la Seconde Locale (la bataille finie
   `c2a20000-…-0001` y a été insérée en `session_replication_role = replica`). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-simulateur`. Pour la suite, en
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-blockly`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -855,5 +856,30 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Capture (1, regardée) : les trois cartes sur ordinateur, zone `section[aria-labelledby='trois-facons']`
   (22 Ko). Écartée : la même sur téléphone (section plus haute que l'écran, coupée et sous
   l'en-tête).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot blockly — `blockly.md` (2026-12-16)
+
+- Worktree `ubumaths-wt-doc-en-clair-blockly`. « En clair » écrit sous l'intro d'après la doc
+  technique (vérifiée le 2026-12-13, aucun changement de code de la zone depuis), l'ADR 0039 et les
+  journaux archivés `blockly-playground` et `blockly-suites` : quatre pages (Blocs, La Tortue,
+  Programmes de calcul, Exercices Blocs), l'exercice côté prof (départ figé, cas, exigences,
+  donner, résultats), la tortue et le calcul dans une question.
+- Vu à l'écran avant d'écrire : `/blocs`, `/tortue`, `/programmes-de-calcul` (ordinateur),
+  `/blocs/exercices` (prof, téléphone). Base locale sans exercice Blocs : créé l'exercice public
+  fictif `b10c0000-0000-4000-8000-000000000001` « Somme de 1 à n » (prof `teacher@local.test`,
+  départ figé, 2 cas dont 1 caché, exigence boucle ; solution vérifiée par `problemesDeLaSolution`,
+  départ seul refusé faute de boucle), déclaré dans `pratiques/captures-de-la-doc.md`.
+- Confronté au code par un agent Sonnet : 4 fausses ou imprécises (cas caché « Pas encore », pas
+  « raté » ; « Mon travail » n'est qu'une carte, essais et « Mes essais » sur la page de
+  l'exercice, et seulement pour un exercice donné à son nom ; « Créer l'exercice » à la création ;
+  dessin et pointillés pour la tortue seule, cadre et tableau pour le calcul), corrigées. Le reste
+  (~55) vérifié exact.
+- Améliorations : cas cachés devinables (limite assumée), blocs imposés et limite de blocs du
+  calcul (futurs chantiers, 2026-11-16), E64. M77 et C45, sans effet à l'écran, non repris. Aucune
+  inventée.
+- Capture (1, regardée) : la page élève de l'exercice fictif sur ordinateur, écran d'ouverture
+  (44 Ko). Écartées : les bacs à sable, vides à l'ouverture (une capture ne clique pas).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
   console. Revue : aucune (doc seule).
