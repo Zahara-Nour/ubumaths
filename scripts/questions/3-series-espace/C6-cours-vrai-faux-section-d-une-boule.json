@@ -1,0 +1,159 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Cours : vrai ou faux sur la section d'une boule",
+	"description": "Vrai ou faux : la section d'une sphère n'est pas toujours un cercle, taille selon la distance, hypoténuse du triangle OHM, plan trop loin",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La section d'une sphère par un plan est toujours un cercle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un plan à la distance $R$ du centre touche la sphère en un seul point ; plus loin, il ne la coupe pas.",
+					"La section n'est un cercle que si la distance est inférieure au rayon."
+				]
+			},
+			"hint": "Compare la distance du plan au centre avec le rayon de la boule."
+		},
+		{
+			"statement": "Plus le plan de coupe est proche du centre de la boule, plus la section est grande.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$r^2 = R^2 - d^2$ : quand $d$ diminue, $r$ augmente.",
+					"La plus grande section passe par le centre : un grand cercle."
+				]
+			},
+			"hint": "Compare la distance du plan au centre avec le rayon de la boule."
+		},
+		{
+			"statement": "$O$ est le centre de la boule, $H$ celui de la section, $M$ un point du bord de la section. Dans le triangle $OHM$, l'hypoténuse est le rayon de la boule.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le triangle $OHM$ est rectangle en $H$ ; l'hypoténuse est $[OM]$.",
+					"$M$ est sur la sphère : $OM$ est le rayon de la boule."
+				]
+			},
+			"hint": "Compare la distance du plan au centre avec le rayon de la boule."
+		},
+		{
+			"statement": "Un plan situé à $7~\\unit{cm}$ du centre d'une boule de rayon $5~\\unit{cm}$ la coupe suivant un petit disque.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$7 > 5$ : le plan passe à l'extérieur de la boule, il ne la coupe pas."
+				]
+			},
+			"hint": "Compare la distance du plan au centre avec le rayon de la boule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

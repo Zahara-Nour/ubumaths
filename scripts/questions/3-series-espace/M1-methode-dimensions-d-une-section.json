@@ -1,0 +1,127 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Méthode : dimensions d'une section de pavé ou de cylindre",
+	"description": "Choisir d'où viennent les dimensions d'une section : la face parallèle au plan (pavé), Pythagore (cylindre coupé parallèlement à l'axe)",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le pavé droit $ABCDEFGH$ est coupé par un plan parallèle à la face $ABFE$.\n\n```solide\nforme: pave 5 3 3\nsommets: A B C D E F G H\nsection: parallele ABFE 1\n```\n\nPour connaître les dimensions de la section, on regarde :\n\n```choix\n- les dimensions de la face $ABFE$\n- les dimensions de la face $EFGH$\n- la longueur de l'arête $[AD]$\n- la distance entre le plan et la face $ABFE$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La section d'un pavé par un plan parallèle à une face est superposable à $\\textcolor{{{color:primary.0}}}{\\text{cette face}}$ : ici $ABFE$, de dimensions $AB$ et $AE$.",
+					"La distance du plan à la face ne change pas les dimensions de la section."
+				]
+			},
+			"hint": "Le plan de coupe est parallèle à quoi ? C'est là que se lisent les dimensions."
+		},
+		{
+			"statement": "Un cylindre de rayon $r$ est coupé par un plan parallèle à son axe, à la distance $d$ de l'axe.\n\n```solide\nforme: cylindre 3 4\nsommets: O O'\nsection: parallele 2\n```\n\nPour trouver la largeur du rectangle obtenu, on :\n\n```choix\n- utilise le théorème de Pythagore dans un triangle rectangle de la base\n- prend le diamètre de la base\n- calcule $r - d$\n- ne peut pas la trouver\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la base, le centre, le milieu du côté du rectangle et une de ses extrémités forment un triangle rectangle d'hypoténuse $r$.",
+					"On trouve la demi-largeur par $\\textcolor{{{color:primary.0}}}{\\text{le théorème de Pythagore}}$, puis on la double.",
+					"Le diamètre n'est la largeur que si le plan passe par l'axe ($d = 0$)."
+				]
+			},
+			"hint": "Le plan de coupe est parallèle à quoi ? C'est là que se lisent les dimensions."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "la face ABFE",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : EFGH",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : AD",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : distance",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : diamètre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : r − d",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

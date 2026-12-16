@@ -1,0 +1,112 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Problème : l'eau monte dans le verre",
+	"description": "Hausse du niveau de l'eau dans un verre cylindrique quand on y plonge une bille (volume ÷ aire de la base)",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un verre cylindrique de rayon ${{R}}~\\unit{cm}$ contient de l'eau. On y plonge une bille de rayon ${{r}}~\\unit{cm}$, qui coule au fond et est entièrement recouverte.\n\nLe niveau de l'eau monte de $?~\\unit{cm}$ (arrondi au dixième).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "4..6"
+				},
+				{
+					"name": "r",
+					"expression": "2..3"
+				}
+			],
+			"conditions": ["r<R"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(40*r^3/(3*R^2))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(40*\\pi*r^3/3)/10;d}}",
+							"message": "C'est le volume de la bille : on demande de combien le niveau monte, une hauteur (volume ÷ aire de la base du verre).",
+							"label": "Volume de la bille"
+						},
+						{
+							"answer": "{{eval:round(40*r^3/(3*R))/10;d}}",
+							"message": "Divise par l'aire de la base du verre, $\\pi R^2$ : le rayon du verre est au carré.",
+							"label": "Rayon sans carré"
+						},
+						{
+							"answer": "{{eval:round(40*\\pi*r^3/(3*R^2))/10;d}}",
+							"message": "Tu as divisé le volume par $R^2$ au lieu de $\\pi R^2$ : l'aire de la base du verre contient $\\pi$, qui se simplifie avec celui du volume.",
+							"label": "Pi gardé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'eau monte du volume de la bille : $\\dfrac{4}{3} \\pi \\times {{r}}^3 = \\dfrac{ {{eval:4*r^3}} }{3}\\pi~\\unit{cm^3}$.",
+					"Ce volume forme un cylindre de base $\\pi \\times {{R}}^2 = {{eval:R^2}}\\pi~\\unit{cm^2}$.",
+					"Hausse : $\\dfrac{ {{eval:4*r^3}} }{3}\\pi \\div {{eval:R^2}}\\pi \\approx\\textcolor{{{color:primary.0}}}{ {{eval:round(40*r^3/(3*R^2))/10;d}}~\\unit{cm} }$."
+				]
+			},
+			"hint": "Le volume de la bille devient un cylindre d'eau de même base que le verre : quelle est sa hauteur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"R": "4",
+				"r": "2"
+			},
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : volume",
+			"variationIndex": 0,
+			"variables": {
+				"R": "4",
+				"r": "2"
+			},
+			"answers": ["33{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume de la bille : on demande de combien le niveau monte, une hauteur (volume ÷ aire de la base du verre)."
+			}
+		},
+		{
+			"description": "Erreur : rayon",
+			"variationIndex": 0,
+			"variables": {
+				"R": "4",
+				"r": "2"
+			},
+			"answers": ["2{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par l'aire de la base du verre, $\\pi R^2$ : le rayon du verre est au carré."
+			}
+		},
+		{
+			"description": "Erreur : pi gardé",
+			"variationIndex": 0,
+			"variables": {
+				"R": "4",
+				"r": "2"
+			},
+			"answers": ["2{,}1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé le volume par $R^2$ au lieu de $\\pi R^2$ : l'aire de la base du verre contient $\\pi$, qui se simplifie avec celui du volume."
+			}
+		}
+	]
+}

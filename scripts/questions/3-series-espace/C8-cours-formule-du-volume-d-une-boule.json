@@ -1,0 +1,178 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Cours : la formule du volume d'une boule",
+	"description": "La formule du volume d'une boule ; vrai ou faux : rayon doublé (× 8), le diamètre n'est pas le rayon, Archimède",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le volume d'une boule de rayon $r$ est :\n\n```choix\n- $V = \\dfrac{4}{3} \\pi r^3$\n- $V = 4 \\pi r^2$\n- $V = \\pi r^3$\n- $V = \\dfrac{4}{3} \\pi r^2$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\textcolor{{{color:primary.0}}}{V = \\dfrac{4}{3} \\pi r^3}$ : un volume se calcule avec une longueur **au cube**.",
+					"$4 \\pi r^2$ est l'aire de la sphère, pas le volume de la boule."
+				]
+			},
+			"hint": "Le volume se calcule avec le rayon au cube : $V = \\dfrac{4}{3} \\pi r^3$."
+		},
+		{
+			"statement": "Si on double le rayon d'une boule, son volume est multiplié par $8$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le rayon est au cube : $(2r)^3 = 8r^3$.",
+					"Le volume est donc multiplié par $2^3 = 8$."
+				]
+			},
+			"hint": "Le volume se calcule avec le rayon au cube : $V = \\dfrac{4}{3} \\pi r^3$."
+		},
+		{
+			"statement": "Le volume d'une boule de diamètre $d$ est $\\dfrac{4}{3} \\pi d^3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La formule utilise le **rayon** : $V = \\dfrac{4}{3} \\pi r^3$ avec $r = \\dfrac{d}{2}$.",
+					"Avec le diamètre au cube, on trouve un volume $8$ fois trop grand."
+				]
+			},
+			"hint": "Le volume se calcule avec le rayon au cube : $V = \\dfrac{4}{3} \\pi r^3$."
+		},
+		{
+			"statement": "Une boule occupe les $\\dfrac{2}{3}$ du cylindre qui la contient juste (même rayon, hauteur égale au diamètre).\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Cylindre : $\\pi r^2 \\times 2r = 2\\pi r^3$. Boule : $\\dfrac{4}{3}\\pi r^3$.",
+					"$\\dfrac{4}{3}\\pi r^3 \\div 2\\pi r^3 = \\dfrac{2}{3}$ : c'est le résultat d'Archimède."
+				]
+			},
+			"hint": "Le volume se calcule avec le rayon au cube : $V = \\dfrac{4}{3} \\pi r^3$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "4/3 π r³",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 4 π r²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : π r³",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 4/3 π r²",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
