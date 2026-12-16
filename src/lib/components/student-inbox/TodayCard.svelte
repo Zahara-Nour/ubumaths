@@ -5,12 +5,13 @@
 	David le 2026-12-15) : travaux en retard puis dus au prochain cours (cartes
 	identiques à celles des sections), ligne des révisions sans nombre (D54),
 	travail suivant quand rien ne presse, révisions seules pendant les vacances.
+	PR 2 : ligne « Automatismes du jour » (1re), aussi pendant les vacances.
 	La règle vit dans `#lib/utils/student-today.ts`.
 -->
 
 <script lang="ts">
 	import * as Card from '#lib/components/ui/card/index.ts';
-	import { Layers, Sun, ChevronRight, AlertTriangle } from '@lucide/svelte';
+	import { Layers, Sun, ChevronRight, AlertTriangle, Zap } from '@lucide/svelte';
 	import WorkItemCard from './WorkItemCard.svelte';
 	import type { TodayView } from '#lib/utils/student-today.ts';
 
@@ -22,7 +23,9 @@
 
 	const isHolidays = $derived(today.mode === 'holidays');
 	const hasUrgent = $derived(today.items.length > 0);
-	const isEmpty = $derived(!hasUrgent && !today.showReview && today.nextUp === null);
+	const isEmpty = $derived(
+		!hasUrgent && !today.showReview && today.nextUp === null && today.automatismesHref === null
+	);
 </script>
 
 <Card.Root class="mb-8 border-primary/40" data-testid="today-card">
@@ -66,6 +69,17 @@
 			>
 				<Layers class="h-4 w-4 text-primary" />
 				<span class="font-medium">Réviser quelques cartes</span>
+				<ChevronRight class="ml-auto h-4 w-4 text-muted-foreground" />
+			</a>
+		{/if}
+
+		{#if today.automatismesHref}
+			<a
+				href={today.automatismesHref}
+				class="flex items-center gap-2 rounded-md border p-3 transition-colors hover:bg-accent/50"
+			>
+				<Zap class="h-4 w-4 text-primary" />
+				<span class="font-medium">Automatismes du jour</span>
 				<ChevronRight class="ml-auto h-4 w-4 text-muted-foreground" />
 			</a>
 		{/if}

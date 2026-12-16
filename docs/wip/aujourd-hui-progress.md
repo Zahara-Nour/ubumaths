@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après #4164._
+_Mis à jour le 2026-12-16, PR 2 en cours._
 
 - **État** : PR 1 (#4159, migration en prod), « été + libellé » (#4163) et borne de l'été à
   100 jours (#4164) **mergées**. Code pas encore en prod : prochain `deploy:prod` (David).
-- **Prochaine action** : PR 2, automatismes de 1re (Q4a/Q4b → A : 1re seulement, tous les
-  automatismes du niveau) : courte phase 0 (combien de questions, quelle forme, où) avant de coder.
+- **Prochaine action** : PR 2 (automatismes de 1re, Q9–Q12 → A) codée dans
+  `../ubumaths-wt-aujourd-hui-automatismes` : revues, rendu à l'écran, PR, merge.
 - **En attente de David** : rien.
 - **Pièges** : D54 ; la ligne révisions compte les cartes nouvelles des chapitres ; une séance
   future est un brouillon masqué. Dossier restant `../ubumaths-wt-aujourd-hui` (`.svelte-kit`
@@ -178,7 +178,7 @@ classes). Migration additive (une policy de lecture), tests d'intégration rouge
 - **Borne de l'été → 100 jours (2026-12-15, « oui »)** : `SUMMER_MAX_DAYS` ; au-delà, une année
   suivante non saisie ne laisse plus l'encadré « en vacances ». Test rouge puis vert.
 
-## PR 2 — automatismes de 1re : phase 0 (2026-12-16, à valider)
+## PR 2 — automatismes de 1re : phase 0 (2026-12-16, validée)
 
 **Faits** : un entraînement se lance par `/automaths/test?modeles=…&mode=typing` (Saisie,
 corrigée, gain du Palotin) ; chaque réponse laisse une trace (`skill_attempts`, `template_id`,
@@ -211,3 +211,22 @@ déjà publics (catalogue). **Question d'accès** : l'élève ne lit rien de nou
   (auto-évaluées, rien de compté) · C : Contrôle blanc (chronométré).
 - **Q12. Une fois faite**, A : la ligne disparaît (comportement 7 ; reco) · B : elle devient
   « Automatismes du jour faits ✓ — encore une série ? ».
+
+- **Q9, Q10, Q11, Q12 → A (2026-12-16, « oui »)** : 5 questions, une par point au hasard, en
+  Saisie, la ligne disparaît une fois la série faite.
+
+### PR 2 — en cours (2026-12-16)
+
+Worktree `../ubumaths-wt-aujourd-hui-automatismes`, branche `feat/aujourd-hui-automatismes`.
+
+- `src/lib/utils/daily-automatismes.ts` (niveau, graine du jour FNV-1a élève:jour, tirage, lien) +
+  tests ; `buildToday` porte `automatismesHref` (aussi en vacances) ; `TodayCard` : ligne
+  « Automatismes du jour » (icône ⚡, sans nombre, comme les révisions) ; retour
+  `?depuis=mon-travail` → « Retour à Mon travail » (`practiceReturn`).
+- Lecture (`readAutomatismesHref`) : niveaux des classes actives → points ⚡ du niveau → liens
+  `question_template_points` + modèle publié (`!inner`, cartes de cours exclues par
+  `options->courseCard`, lots de 100) → tirage → traces du jour des 5 modèles seulement.
+- Intégration (`aujourd-hui.test.ts`) : 5 nouveaux cas, rouges avant la lecture ; le filtre des
+  cartes de cours retiré à la main fait échouer le test 3 fois sur 3.
+- « Faite » = chaque modèle tiré a une trace aujourd'hui (jour de Paris) ; un modèle qui ne se
+  génère pas laisserait la ligne toute la journée (limite connue).
