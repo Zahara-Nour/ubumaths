@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-16, brouillons créés, PR de rangement #4188 ouverte._
 - **État** : 12 brouillons créés en prod par David (ids commités) ; migration
   `20261216162225_questions_1gen_series_second_degre_rangement_tags.sql` (test vert) dans la PR #4188, CI en cours ·
   **Prochaine action** : merge de #4188, puis `db:migrate` par David (lire d'abord `migration list --linked`) et
-  rangement vérifié en prod ; relecture des brouillons dans `/dev/modeles?noeud=1_GEN&statut=draft` · **En attente de David** : rien (erreurs des 12 publiés écrites en prod le 2026-12-16, relues conformes) · **Pièges** : deux nœuds « signe »
+  rangement vérifié en prod ; publication des 12 par David (`publier-lot.ts --dir scripts/questions/1gen-series-second-degre --publier`, depuis le dépôt principal), puis fichier des séries · **En attente de David** : rien (erreurs des 12 publiés écrites en prod le 2026-12-16, relues conformes) · **Pièges** : deux nœuds « signe »
   (c0113c26, 72117e2f) · **Worktree** : `/Users/david/Coding/js/ubumaths-wt-series-1gen-second-degre-rangement` (retiré au merge de #4188).
 
 ---
@@ -154,3 +154,4 @@ deux erreurs d'élève réelles (signe, ordre) ; l'avertissement restant est dit
 - 2026-12-16 : PR #4186 mergée ; worktree de rangement ouvert, simulations refaites (12 à créer, 12 cibles).
 - 2026-12-16 : 12 brouillons créés en prod par David ; migration de rangement générée (12 rangés), test d'intégration vert ; PR #4188.
 - 2026-12-16 : `update-published-questions --lot series-1gen-second-degre --publier` par David : 12 modifiés, relus conformes.
+- 2026-12-16 : relecture des 12 brouillons validée par David (« je valide »).
