@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, après le lot mathoux (commit direct sur `main`)._
+_Mis à jour le 2026-12-16, après le lot univers-chiphre (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -10,9 +10,8 @@ _Mis à jour le 2026-12-16, après le lot mathoux (commit direct sur `main`)._
   `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
-  `buddy-palotins` (1), `mathoux` (2). ·
+  `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4). ·
   **Prochaine action** : parties de l'élève, dans cet ordre (choisi par la session) :
-  `univers-chiphre`, puis
   outils (`calculatrice`, `grapheur`, `dictionnaire`, `simulateur-moyennes`, `blockly`) ; puis la
   technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
@@ -27,9 +26,9 @@ _Mis à jour le 2026-12-16, après le lot mathoux (commit direct sur `main`)._
   pas ; la course
   `9a000000-…-0001` en salle d'attente occupe la Seconde Locale (la bataille finie
   `c2a20000-…-0001` y a été insérée en `session_replication_role = replica`). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-mathoux`. Pour la suite, en
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-univers`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -743,5 +742,28 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   cœur et nœud papillon, 8 Ko) ; la Chatterie d'`eleve01` vue par le prof, section « Fonctions »
   (26 Ko). Écartées : fenêtre « Décorer » et carte de fin de série (un clic, une série), onglet
   Mathoux du prof (liste de toutes les classes).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot univers-chiphre — `univers-chiphre.md` (2026-12-16)
+
+- Worktree `ubumaths-wt-doc-en-clair-univers`. « En clair » écrit sous l'intro d'après la doc
+  technique (revérifiée le 2026-12-08, aucun changement de code de la zone depuis le 2026-11-21),
+  les libellés des pages et les décisions de `chiffrement-progress.md` (2026-10-06, 07),
+  `shtam-progress.md` (2026-10-05) et `almanach-progress.md`. Comptes du Shtam refaits au
+  2026-12-16 : 24 parus, 30 programmés (jusqu'au 2027-03-29) ; date du jour calculée (12 Glaglavose,
+  An 131 E.R.).
+- Confronté au code par un agent Sonnet : outils de Décrypter complétés (affine, Hill ; aucun pour
+  Atbash, scytale, Polybe) ; un article sans vrai du faux fait échouer la lecture des articles (pas
+  « ne s'affiche pas ») ; plan du site en panne : glossaire aussi retiré ; date de l'Almanach dans
+  l'en-tête de l'espace connecté. Le reste vérifié exact.
+- Améliorations : récits des dépêches non relus (C13 en attente de David), progression des dépêches
+  liée au navigateur, ancres « suite page N » qui glissent, décors de fête remis à plus tard, pans
+  du Compendium en suspens. Aucune inventée.
+- Captures (4, pages publiques, regardées) : la Dépêche n° 1 (ordinateur, 26 Ko), le haut de
+  l'Almanach (téléphone, 31 Ko), la une du Shtam (ordinateur, 77 Ko), César ouvert sur Décrypter
+  par `?decrypter=` (ordinateur, 67 Ko ; une capture ne clique pas, le lien ouvre l'onglet).
+  Sur téléphone, l'article de la dépêche et l'onglet Décrypter sont plus hauts que l'écran (image
+  coupée ou blanche) : passés en ordinateur.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
   console. Revue : aucune (doc seule).
