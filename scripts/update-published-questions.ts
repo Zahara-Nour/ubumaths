@@ -48,6 +48,7 @@
  *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement,
  *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
  *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre
+ *          series-2de-tableaux-croises
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1101,6 +1102,14 @@ const SERIES_2DE_SIGNE: readonly string[] = [
 	'9ed8c72e-60b7-4960-bbbc-fa766f11fd66' // 2 « Résoudre une équation quotient »
 ];
 
+/** Chantier `series-seconde-tableaux-croises` : erreurs prévues ajoutées à la case du résultat (variation 0)
+ *  des 2 modèles publiés en Python repris dans les séries du chapitre des tableaux croisés (2de)
+ *  (docs/wip/questions/series-seconde-tableaux-croises-publies.py) ; rien d'autre ne change */
+const SERIES_2DE_TABLEAUX_CROISES: readonly string[] = [
+	'82101744-ff4a-432e-bd5d-fb55cb16287b', // 2 « Filtrer des individus avec ET, OU, NON, en Python »
+	'e5da67bb-79db-47c0-986e-02f99c195ecb' // 2 « Fréquence conditionnelle à partir de deux listes, en Python »
+];
+
 /** Chantier `series-6e-triangles` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Calculer un angle sans le mesurer : les triangles » (6e) ; rien d'autre ne change */
 /** Erreurs prévues de 22d947f4 v3 et v4, repris dans la Préparation de « Trigonométrie » (3e,
@@ -1541,6 +1550,10 @@ const LOTS: Record<string, Lot> = {
 	'espace-erreurs-3': {
 		dossier: 'scripts/questions/3-series-espace-publies',
 		cibles: ESPACE_ERREURS_3
+	},
+	'series-2de-tableaux-croises': {
+		dossier: 'scripts/questions/2-series-tableaux-croises-publies',
+		cibles: SERIES_2DE_TABLEAUX_CROISES
 	}
 };
 

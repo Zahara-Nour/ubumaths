@@ -1,0 +1,1167 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "2-487"
+	},
+	"title": "Problème : un tableau croisé à partir d'un texte",
+	"description": "Un texte à pourcentages (lycée, sondage de deux magasins, dépistage) mis en tableau croisé : effectif d'une case, total d'une colonne, part d'une ligne parmi la colonne (au dixième) ; pièges : pourcentage pris sur l'effectif total, pourcentages additionnés, fréquence lue à l'envers",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un lycée compte ${{nt}}$ élèves, dont ${{p}}\\,\\%$ de filles. ${{q}}\\,\\%$ des filles et ${{r}}\\,\\%$ des garçons sont internes.\n\nLe nombre de filles internes est $?$.\n\nLe nombre d'internes est $?$.\n\nParmi les internes, la part des filles est $?\\,\\%$ (arrondie au dixième).",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "t",
+					"expression": "3..7"
+				},
+				{
+					"name": "c",
+					"expression": "2..8"
+				},
+				{
+					"name": "d",
+					"expression": "2..8"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:200*m"
+				},
+				{
+					"name": "p",
+					"expression": "eval:10*t"
+				},
+				{
+					"name": "q",
+					"expression": "eval:5*c"
+				},
+				{
+					"name": "r",
+					"expression": "eval:5*d"
+				},
+				{
+					"name": "nf",
+					"expression": "eval:20*t*m"
+				},
+				{
+					"name": "ng",
+					"expression": "eval:20*m*(10-t)"
+				},
+				{
+					"name": "fi",
+					"expression": "eval:c*t*m"
+				},
+				{
+					"name": "gi",
+					"expression": "eval:d*m*(10-t)"
+				},
+				{
+					"name": "ni",
+					"expression": "eval:fi+gi"
+				},
+				{
+					"name": "pf",
+					"expression": "eval:round(1000*fi/ni)/10"
+				}
+			],
+			"conditions": ["t != 5", "c != 2*t", "pf != q", "pf != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:fi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q*nt/100}}",
+							"message": "Tu as appliqué le pourcentage des filles internes à tous les élèves : il porte sur les filles seulement. Calcule d'abord le nombre de filles.",
+							"label": "Pourcentage pris sur l'effectif total"
+						},
+						{
+							"answer": "{{eval:q}}",
+							"message": "Tu as recopié le pourcentage : on cherche un nombre d'élèves.",
+							"label": "Pourcentage recopié"
+						},
+						{
+							"answer": "{{eval:nf}}",
+							"message": "Tu as donné le nombre de filles : prends-en le pourcentage des internes.",
+							"label": "Effectif de la ligne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:ni}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(q+r)*nt/100}}",
+							"message": "Tu as additionné les deux pourcentages : ils portent sur deux groupes différents. Calcule les filles internes et les garçons internes, puis ajoute-les.",
+							"label": "Pourcentages additionnés"
+						},
+						{
+							"answer": "{{eval:fi+r*nt/100}}",
+							"message": "Tu as pris le pourcentage des garçons internes sur tous les élèves : il porte sur les garçons.",
+							"label": "Second pourcentage pris sur l'effectif total"
+						},
+						{
+							"answer": "{{eval:fi+r*nf/100}}",
+							"message": "Tu as pris le pourcentage des garçons internes sur les filles : il porte sur les garçons.",
+							"label": "Second pourcentage pris sur la mauvaise ligne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:pf}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q}}",
+							"message": "Tu as donné la part des internes parmi les filles : on cherche l'inverse, la part des filles parmi les internes.",
+							"label": "Fréquence lue à l'envers"
+						},
+						{
+							"answer": "{{eval:round(1000*fi/nt)/10}}",
+							"message": "Tu as divisé par l'effectif total : on cherche la part parmi les internes seulement.",
+							"label": "Divisé par l'effectif total"
+						},
+						{
+							"answer": "{{eval:p}}",
+							"message": "Tu as donné la part des filles dans tout le lycée : on cherche leur part parmi les internes.",
+							"label": "Fréquence marginale de la ligne"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Effectifs des lignes : ${{p}}\\,\\%$ de ${{nt}}$, soit $\\dfrac{ {{p}}\\times {{nt}} }{100}={{nf}}$ filles, et ${{nt}}-{{nf}}={{ng}}$ garçons.",
+					"Chaque pourcentage porte sur $\\textcolor{{{color:primary.0}}}{\\text{sa ligne}}$ : filles internes, $\\dfrac{ {{q}}\\times {{nf}} }{100}=\\textcolor{{{color:primary.0}}}{ {{fi}} }$ ; garçons internes, $\\dfrac{ {{r}}\\times {{ng}} }{100}={{gi}}$.",
+					"Internes : ${{fi}}+{{gi}}=\\textcolor{{{color:primary.0}}}{ {{ni}} }$ ; la part cherchée est $\\dfrac{ {{fi}} }{ {{ni}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:pf;d}}\\,\\% }$.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Interne ; Non interne\nFilles = {{fi}} ; {{eval:nf-fi}}\nGarçons = {{gi}} ; {{eval:ng-gi}}\n```"
+				]
+			},
+			"hint": "Dresse le tableau croisé : commence par l'effectif de chaque ligne, puis applique chaque pourcentage à sa ligne."
+		},
+		{
+			"statement": "Une enseigne a interrogé ${{nt}}$ clients de ses deux magasins, dont ${{p}}\\,\\%$ au magasin A. ${{q}}\\,\\%$ des clients du magasin A et ${{r}}\\,\\%$ des clients du magasin B se disent satisfaits.\n\nLe nombre de clients du magasin A satisfaits est $?$.\n\nLe nombre de clients satisfaits est $?$.\n\nParmi les clients satisfaits, la part de ceux du magasin A est $?\\,\\%$ (arrondie au dixième).",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "t",
+					"expression": "3..7"
+				},
+				{
+					"name": "c",
+					"expression": "12..18"
+				},
+				{
+					"name": "d",
+					"expression": "12..18"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:200*m"
+				},
+				{
+					"name": "p",
+					"expression": "eval:10*t"
+				},
+				{
+					"name": "q",
+					"expression": "eval:5*c"
+				},
+				{
+					"name": "r",
+					"expression": "eval:5*d"
+				},
+				{
+					"name": "nf",
+					"expression": "eval:20*t*m"
+				},
+				{
+					"name": "ng",
+					"expression": "eval:20*m*(10-t)"
+				},
+				{
+					"name": "fi",
+					"expression": "eval:c*t*m"
+				},
+				{
+					"name": "gi",
+					"expression": "eval:d*m*(10-t)"
+				},
+				{
+					"name": "ni",
+					"expression": "eval:fi+gi"
+				},
+				{
+					"name": "pf",
+					"expression": "eval:round(1000*fi/ni)/10"
+				}
+			],
+			"conditions": ["t != 5", "c != 2*t", "pf != q", "pf != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:fi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q*nt/100}}",
+							"message": "Tu as appliqué le pourcentage du magasin A à tous les clients : il porte sur les clients du magasin A seulement. Calcule d'abord leur nombre.",
+							"label": "Pourcentage pris sur l'effectif total"
+						},
+						{
+							"answer": "{{eval:q}}",
+							"message": "Tu as recopié le pourcentage : on cherche un nombre de clients.",
+							"label": "Pourcentage recopié"
+						},
+						{
+							"answer": "{{eval:nf}}",
+							"message": "Tu as donné le nombre de clients du magasin A : prends-en le pourcentage des satisfaits.",
+							"label": "Effectif de la ligne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:ni}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(q+r)*nt/100}}",
+							"message": "Tu as additionné les deux pourcentages : ils portent sur deux magasins différents. Calcule les satisfaits de chaque magasin, puis ajoute-les.",
+							"label": "Pourcentages additionnés"
+						},
+						{
+							"answer": "{{eval:fi+r*nt/100}}",
+							"message": "Tu as pris le pourcentage du magasin B sur tous les clients : il porte sur le magasin B.",
+							"label": "Second pourcentage pris sur l'effectif total"
+						},
+						{
+							"answer": "{{eval:fi+r*nf/100}}",
+							"message": "Tu as pris le pourcentage du magasin B sur les clients du magasin A : il porte sur le magasin B.",
+							"label": "Second pourcentage pris sur la mauvaise ligne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:pf}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q}}",
+							"message": "Tu as donné la part des satisfaits parmi les clients du magasin A : on cherche l'inverse, la part du magasin A parmi les satisfaits.",
+							"label": "Fréquence lue à l'envers"
+						},
+						{
+							"answer": "{{eval:round(1000*fi/nt)/10}}",
+							"message": "Tu as divisé par l'effectif total : on cherche la part parmi les clients satisfaits seulement.",
+							"label": "Divisé par l'effectif total"
+						},
+						{
+							"answer": "{{eval:p}}",
+							"message": "Tu as donné la part du magasin A parmi tous les clients : on cherche sa part parmi les satisfaits.",
+							"label": "Fréquence marginale de la ligne"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Effectifs des lignes : ${{p}}\\,\\%$ de ${{nt}}$, soit $\\dfrac{ {{p}}\\times {{nt}} }{100}={{nf}}$ clients au magasin A, et ${{nt}}-{{nf}}={{ng}}$ au magasin B.",
+					"Chaque pourcentage porte sur $\\textcolor{{{color:primary.0}}}{\\text{sa ligne}}$ : satisfaits du magasin A, $\\dfrac{ {{q}}\\times {{nf}} }{100}=\\textcolor{{{color:primary.0}}}{ {{fi}} }$ ; satisfaits du magasin B, $\\dfrac{ {{r}}\\times {{ng}} }{100}={{gi}}$.",
+					"Satisfaits : ${{fi}}+{{gi}}=\\textcolor{{{color:primary.0}}}{ {{ni}} }$ ; la part cherchée est $\\dfrac{ {{fi}} }{ {{ni}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:pf;d}}\\,\\% }$.",
+					"```tableau-croise\nlignes: Magasin A ; Magasin B\ncolonnes: Satisfait ; Non satisfait\nMagasin A = {{fi}} ; {{eval:nf-fi}}\nMagasin B = {{gi}} ; {{eval:ng-gi}}\n```"
+				]
+			},
+			"hint": "Dresse le tableau croisé : commence par l'effectif de chaque ligne, puis applique chaque pourcentage à sa ligne."
+		},
+		{
+			"statement": "Un test de dépistage est fait sur ${{nt}}$ personnes, dont ${{p}}\\,\\%$ sont malades. Le test est positif pour ${{q}}\\,\\%$ des malades et pour ${{r}}\\,\\%$ des personnes non malades.\n\nLe nombre de malades testés positifs est $?$.\n\nLe nombre de tests positifs est $?$.\n\nParmi les personnes testées positives, la part des malades est $?\\,\\%$ (arrondie au dixième).",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "t",
+					"expression": "1..2"
+				},
+				{
+					"name": "c",
+					"expression": "17..19"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "nt",
+					"expression": "eval:200*m"
+				},
+				{
+					"name": "p",
+					"expression": "eval:10*t"
+				},
+				{
+					"name": "q",
+					"expression": "eval:5*c"
+				},
+				{
+					"name": "r",
+					"expression": "eval:5*d"
+				},
+				{
+					"name": "nf",
+					"expression": "eval:20*t*m"
+				},
+				{
+					"name": "ng",
+					"expression": "eval:20*m*(10-t)"
+				},
+				{
+					"name": "fi",
+					"expression": "eval:c*t*m"
+				},
+				{
+					"name": "gi",
+					"expression": "eval:d*m*(10-t)"
+				},
+				{
+					"name": "ni",
+					"expression": "eval:fi+gi"
+				},
+				{
+					"name": "pf",
+					"expression": "eval:round(1000*fi/ni)/10"
+				}
+			],
+			"conditions": ["t != 5", "c != 2*t", "pf != q", "pf != p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:fi}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q*nt/100}}",
+							"message": "Tu as appliqué le pourcentage des malades testés positifs à toutes les personnes : il porte sur les malades seulement. Calcule d'abord leur nombre.",
+							"label": "Pourcentage pris sur l'effectif total"
+						},
+						{
+							"answer": "{{eval:q}}",
+							"message": "Tu as recopié le pourcentage : on cherche un nombre de personnes.",
+							"label": "Pourcentage recopié"
+						},
+						{
+							"answer": "{{eval:nf}}",
+							"message": "Tu as donné le nombre de malades : prends-en le pourcentage des tests positifs.",
+							"label": "Effectif de la ligne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:ni}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(q+r)*nt/100}}",
+							"message": "Tu as additionné les deux pourcentages : ils portent sur deux groupes différents. Calcule les tests positifs des malades et des non malades, puis ajoute-les.",
+							"label": "Pourcentages additionnés"
+						},
+						{
+							"answer": "{{eval:fi+r*nt/100}}",
+							"message": "Tu as pris le pourcentage des non malades sur toutes les personnes : il porte sur les non malades.",
+							"label": "Second pourcentage pris sur l'effectif total"
+						},
+						{
+							"answer": "{{eval:fi+r*nf/100}}",
+							"message": "Tu as pris le pourcentage des non malades sur les malades : il porte sur les non malades.",
+							"label": "Second pourcentage pris sur la mauvaise ligne"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:pf}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q}}",
+							"message": "Tu as donné la part des tests positifs parmi les malades : on cherche l'inverse, la part des malades parmi les tests positifs.",
+							"label": "Fréquence lue à l'envers"
+						},
+						{
+							"answer": "{{eval:round(1000*fi/nt)/10}}",
+							"message": "Tu as divisé par l'effectif total : on cherche la part parmi les tests positifs seulement.",
+							"label": "Divisé par l'effectif total"
+						},
+						{
+							"answer": "{{eval:p}}",
+							"message": "Tu as donné la part des malades parmi toutes les personnes : on cherche leur part parmi les tests positifs.",
+							"label": "Fréquence marginale de la ligne"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Effectifs des lignes : ${{p}}\\,\\%$ de ${{nt}}$, soit $\\dfrac{ {{p}}\\times {{nt}} }{100}={{nf}}$ malades, et ${{nt}}-{{nf}}={{ng}}$ non malades.",
+					"Chaque pourcentage porte sur $\\textcolor{{{color:primary.0}}}{\\text{sa ligne}}$ : malades positifs, $\\dfrac{ {{q}}\\times {{nf}} }{100}=\\textcolor{{{color:primary.0}}}{ {{fi}} }$ ; non malades positifs, $\\dfrac{ {{r}}\\times {{ng}} }{100}={{gi}}$.",
+					"Tests positifs : ${{fi}}+{{gi}}=\\textcolor{{{color:primary.0}}}{ {{ni}} }$ ; la part cherchée est $\\dfrac{ {{fi}} }{ {{ni}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:pf;d}}\\,\\% }$.",
+					"```tableau-croise\nlignes: Malades ; Non malades\ncolonnes: Positif ; Négatif\nMalades = {{fi}} ; {{eval:nf-fi}}\nNon malades = {{gi}} ; {{eval:ng-gi}}\n```"
+				]
+			},
+			"hint": "Dresse le tableau croisé : commence par l'effectif de chaque ligne, puis applique chaque pourcentage à sa ligne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse : 60, 114, 52.6",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"c": "5",
+				"d": "3",
+				"nt": "600",
+				"p": "40",
+				"q": "25",
+				"r": "15",
+				"nf": "240",
+				"ng": "360",
+				"fi": "60",
+				"gi": "54",
+				"ni": "114",
+				"pf": "52.6"
+			},
+			"answers": ["60", "114", "52.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : pourcentage pris sur l'effectif total (150)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"c": "5",
+				"d": "3",
+				"nt": "600",
+				"p": "40",
+				"q": "25",
+				"r": "15",
+				"nf": "240",
+				"ng": "360",
+				"fi": "60",
+				"gi": "54",
+				"ni": "114",
+				"pf": "52.6"
+			},
+			"answers": ["150", "114", "52.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage des filles internes à tous les élèves : il porte sur les filles seulement. Calcule d'abord le nombre de filles."
+			}
+		},
+		{
+			"description": "Erreur : pourcentage recopié (25)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"c": "5",
+				"d": "3",
+				"nt": "600",
+				"p": "40",
+				"q": "25",
+				"r": "15",
+				"nf": "240",
+				"ng": "360",
+				"fi": "60",
+				"gi": "54",
+				"ni": "114",
+				"pf": "52.6"
+			},
+			"answers": ["25", "114", "52.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on cherche un nombre d'élèves."
+			}
+		},
+		{
+			"description": "Erreur : effectif de la ligne (240)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"c": "5",
+				"d": "3",
+				"nt": "600",
+				"p": "40",
+				"q": "25",
+				"r": "15",
+				"nf": "240",
+				"ng": "360",
+				"fi": "60",
+				"gi": "54",
+				"ni": "114",
+				"pf": "52.6"
+			},
+			"answers": ["240", "114", "52.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de filles : prends-en le pourcentage des internes."
+			}
+		},
+		{
+			"description": "Erreur : pourcentages additionnés (240)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"c": "5",
+				"d": "3",
+				"nt": "600",
+				"p": "40",
+				"q": "25",
+				"r": "15",
+				"nf": "240",
+				"ng": "360",
+				"fi": "60",
+				"gi": "54",
+				"ni": "114",
+				"pf": "52.6"
+			},
+			"answers": ["60", "240", "52.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : ils portent sur deux groupes différents. Calcule les filles internes et les garçons internes, puis ajoute-les."
+			}
+		},
+		{
+			"description": "Erreur : second pourcentage sur l'effectif total (150)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"c": "5",
+				"d": "3",
+				"nt": "600",
+				"p": "40",
+				"q": "25",
+				"r": "15",
+				"nf": "240",
+				"ng": "360",
+				"fi": "60",
+				"gi": "54",
+				"ni": "114",
+				"pf": "52.6"
+			},
+			"answers": ["60", "150", "52.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage des garçons internes sur tous les élèves : il porte sur les garçons."
+			}
+		},
+		{
+			"description": "Erreur : second pourcentage sur la mauvaise ligne (96)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"c": "5",
+				"d": "3",
+				"nt": "600",
+				"p": "40",
+				"q": "25",
+				"r": "15",
+				"nf": "240",
+				"ng": "360",
+				"fi": "60",
+				"gi": "54",
+				"ni": "114",
+				"pf": "52.6"
+			},
+			"answers": ["60", "96", "52.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage des garçons internes sur les filles : il porte sur les garçons."
+			}
+		},
+		{
+			"description": "Erreur : fréquence lue à l'envers (25)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"c": "5",
+				"d": "3",
+				"nt": "600",
+				"p": "40",
+				"q": "25",
+				"r": "15",
+				"nf": "240",
+				"ng": "360",
+				"fi": "60",
+				"gi": "54",
+				"ni": "114",
+				"pf": "52.6"
+			},
+			"answers": ["60", "114", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des internes parmi les filles : on cherche l'inverse, la part des filles parmi les internes."
+			}
+		},
+		{
+			"description": "Erreur : divisé par l'effectif total (10)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"c": "5",
+				"d": "3",
+				"nt": "600",
+				"p": "40",
+				"q": "25",
+				"r": "15",
+				"nf": "240",
+				"ng": "360",
+				"fi": "60",
+				"gi": "54",
+				"ni": "114",
+				"pf": "52.6"
+			},
+			"answers": ["60", "114", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on cherche la part parmi les internes seulement."
+			}
+		},
+		{
+			"description": "Erreur : fréquence marginale de la ligne (40)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"t": "4",
+				"c": "5",
+				"d": "3",
+				"nt": "600",
+				"p": "40",
+				"q": "25",
+				"r": "15",
+				"nf": "240",
+				"ng": "360",
+				"fi": "60",
+				"gi": "54",
+				"ni": "114",
+				"pf": "52.6"
+			},
+			"answers": ["60", "114", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des filles dans tout le lycée : on cherche leur part parmi les internes."
+			}
+		},
+		{
+			"description": "Bonne réponse : 360, 568, 63.4",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"c": "15",
+				"d": "13",
+				"nt": "800",
+				"p": "60",
+				"q": "75",
+				"r": "65",
+				"nf": "480",
+				"ng": "320",
+				"fi": "360",
+				"gi": "208",
+				"ni": "568",
+				"pf": "63.4"
+			},
+			"answers": ["360", "568", "63.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : pourcentage pris sur l'effectif total (600)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"c": "15",
+				"d": "13",
+				"nt": "800",
+				"p": "60",
+				"q": "75",
+				"r": "65",
+				"nf": "480",
+				"ng": "320",
+				"fi": "360",
+				"gi": "208",
+				"ni": "568",
+				"pf": "63.4"
+			},
+			"answers": ["600", "568", "63.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage du magasin A à tous les clients : il porte sur les clients du magasin A seulement. Calcule d'abord leur nombre."
+			}
+		},
+		{
+			"description": "Erreur : pourcentage recopié (75)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"c": "15",
+				"d": "13",
+				"nt": "800",
+				"p": "60",
+				"q": "75",
+				"r": "65",
+				"nf": "480",
+				"ng": "320",
+				"fi": "360",
+				"gi": "208",
+				"ni": "568",
+				"pf": "63.4"
+			},
+			"answers": ["75", "568", "63.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on cherche un nombre de clients."
+			}
+		},
+		{
+			"description": "Erreur : effectif de la ligne (480)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"c": "15",
+				"d": "13",
+				"nt": "800",
+				"p": "60",
+				"q": "75",
+				"r": "65",
+				"nf": "480",
+				"ng": "320",
+				"fi": "360",
+				"gi": "208",
+				"ni": "568",
+				"pf": "63.4"
+			},
+			"answers": ["480", "568", "63.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de clients du magasin A : prends-en le pourcentage des satisfaits."
+			}
+		},
+		{
+			"description": "Erreur : pourcentages additionnés (1120)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"c": "15",
+				"d": "13",
+				"nt": "800",
+				"p": "60",
+				"q": "75",
+				"r": "65",
+				"nf": "480",
+				"ng": "320",
+				"fi": "360",
+				"gi": "208",
+				"ni": "568",
+				"pf": "63.4"
+			},
+			"answers": ["360", "1120", "63.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : ils portent sur deux magasins différents. Calcule les satisfaits de chaque magasin, puis ajoute-les."
+			}
+		},
+		{
+			"description": "Erreur : second pourcentage sur l'effectif total (880)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"c": "15",
+				"d": "13",
+				"nt": "800",
+				"p": "60",
+				"q": "75",
+				"r": "65",
+				"nf": "480",
+				"ng": "320",
+				"fi": "360",
+				"gi": "208",
+				"ni": "568",
+				"pf": "63.4"
+			},
+			"answers": ["360", "880", "63.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage du magasin B sur tous les clients : il porte sur le magasin B."
+			}
+		},
+		{
+			"description": "Erreur : second pourcentage sur la mauvaise ligne (672)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"c": "15",
+				"d": "13",
+				"nt": "800",
+				"p": "60",
+				"q": "75",
+				"r": "65",
+				"nf": "480",
+				"ng": "320",
+				"fi": "360",
+				"gi": "208",
+				"ni": "568",
+				"pf": "63.4"
+			},
+			"answers": ["360", "672", "63.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage du magasin B sur les clients du magasin A : il porte sur le magasin B."
+			}
+		},
+		{
+			"description": "Erreur : fréquence lue à l'envers (75)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"c": "15",
+				"d": "13",
+				"nt": "800",
+				"p": "60",
+				"q": "75",
+				"r": "65",
+				"nf": "480",
+				"ng": "320",
+				"fi": "360",
+				"gi": "208",
+				"ni": "568",
+				"pf": "63.4"
+			},
+			"answers": ["360", "568", "75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des satisfaits parmi les clients du magasin A : on cherche l'inverse, la part du magasin A parmi les satisfaits."
+			}
+		},
+		{
+			"description": "Erreur : divisé par l'effectif total (45)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"c": "15",
+				"d": "13",
+				"nt": "800",
+				"p": "60",
+				"q": "75",
+				"r": "65",
+				"nf": "480",
+				"ng": "320",
+				"fi": "360",
+				"gi": "208",
+				"ni": "568",
+				"pf": "63.4"
+			},
+			"answers": ["360", "568", "45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on cherche la part parmi les clients satisfaits seulement."
+			}
+		},
+		{
+			"description": "Erreur : fréquence marginale de la ligne (60)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"t": "6",
+				"c": "15",
+				"d": "13",
+				"nt": "800",
+				"p": "60",
+				"q": "75",
+				"r": "65",
+				"nf": "480",
+				"ng": "320",
+				"fi": "360",
+				"gi": "208",
+				"ni": "568",
+				"pf": "63.4"
+			},
+			"answers": ["360", "568", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part du magasin A parmi tous les clients : on cherche sa part parmi les satisfaits."
+			}
+		},
+		{
+			"description": "Bonne réponse : 54, 108, 50",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "1",
+				"c": "18",
+				"d": "2",
+				"nt": "600",
+				"p": "10",
+				"q": "90",
+				"r": "10",
+				"nf": "60",
+				"ng": "540",
+				"fi": "54",
+				"gi": "54",
+				"ni": "108",
+				"pf": "50"
+			},
+			"answers": ["54", "108", "50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : pourcentage pris sur l'effectif total (540)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "1",
+				"c": "18",
+				"d": "2",
+				"nt": "600",
+				"p": "10",
+				"q": "90",
+				"r": "10",
+				"nf": "60",
+				"ng": "540",
+				"fi": "54",
+				"gi": "54",
+				"ni": "108",
+				"pf": "50"
+			},
+			"answers": ["540", "108", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage des malades testés positifs à toutes les personnes : il porte sur les malades seulement. Calcule d'abord leur nombre."
+			}
+		},
+		{
+			"description": "Erreur : pourcentage recopié (90)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "1",
+				"c": "18",
+				"d": "2",
+				"nt": "600",
+				"p": "10",
+				"q": "90",
+				"r": "10",
+				"nf": "60",
+				"ng": "540",
+				"fi": "54",
+				"gi": "54",
+				"ni": "108",
+				"pf": "50"
+			},
+			"answers": ["90", "108", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le pourcentage : on cherche un nombre de personnes."
+			}
+		},
+		{
+			"description": "Erreur : effectif de la ligne (60)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "1",
+				"c": "18",
+				"d": "2",
+				"nt": "600",
+				"p": "10",
+				"q": "90",
+				"r": "10",
+				"nf": "60",
+				"ng": "540",
+				"fi": "54",
+				"gi": "54",
+				"ni": "108",
+				"pf": "50"
+			},
+			"answers": ["60", "108", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de malades : prends-en le pourcentage des tests positifs."
+			}
+		},
+		{
+			"description": "Erreur : pourcentages additionnés (600)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "1",
+				"c": "18",
+				"d": "2",
+				"nt": "600",
+				"p": "10",
+				"q": "90",
+				"r": "10",
+				"nf": "60",
+				"ng": "540",
+				"fi": "54",
+				"gi": "54",
+				"ni": "108",
+				"pf": "50"
+			},
+			"answers": ["54", "600", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux pourcentages : ils portent sur deux groupes différents. Calcule les tests positifs des malades et des non malades, puis ajoute-les."
+			}
+		},
+		{
+			"description": "Erreur : second pourcentage sur l'effectif total (114)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "1",
+				"c": "18",
+				"d": "2",
+				"nt": "600",
+				"p": "10",
+				"q": "90",
+				"r": "10",
+				"nf": "60",
+				"ng": "540",
+				"fi": "54",
+				"gi": "54",
+				"ni": "108",
+				"pf": "50"
+			},
+			"answers": ["54", "114", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage des non malades sur toutes les personnes : il porte sur les non malades."
+			}
+		},
+		{
+			"description": "Erreur : second pourcentage sur la mauvaise ligne (60)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "1",
+				"c": "18",
+				"d": "2",
+				"nt": "600",
+				"p": "10",
+				"q": "90",
+				"r": "10",
+				"nf": "60",
+				"ng": "540",
+				"fi": "54",
+				"gi": "54",
+				"ni": "108",
+				"pf": "50"
+			},
+			"answers": ["54", "60", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage des non malades sur les malades : il porte sur les non malades."
+			}
+		},
+		{
+			"description": "Erreur : fréquence lue à l'envers (90)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "1",
+				"c": "18",
+				"d": "2",
+				"nt": "600",
+				"p": "10",
+				"q": "90",
+				"r": "10",
+				"nf": "60",
+				"ng": "540",
+				"fi": "54",
+				"gi": "54",
+				"ni": "108",
+				"pf": "50"
+			},
+			"answers": ["54", "108", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des tests positifs parmi les malades : on cherche l'inverse, la part des malades parmi les tests positifs."
+			}
+		},
+		{
+			"description": "Erreur : divisé par l'effectif total (9)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "1",
+				"c": "18",
+				"d": "2",
+				"nt": "600",
+				"p": "10",
+				"q": "90",
+				"r": "10",
+				"nf": "60",
+				"ng": "540",
+				"fi": "54",
+				"gi": "54",
+				"ni": "108",
+				"pf": "50"
+			},
+			"answers": ["54", "108", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : on cherche la part parmi les tests positifs seulement."
+			}
+		},
+		{
+			"description": "Erreur : fréquence marginale de la ligne (10)",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"t": "1",
+				"c": "18",
+				"d": "2",
+				"nt": "600",
+				"p": "10",
+				"q": "90",
+				"r": "10",
+				"nf": "60",
+				"ng": "540",
+				"fi": "54",
+				"gi": "54",
+				"ni": "108",
+				"pf": "50"
+			},
+			"answers": ["54", "108", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des malades parmi toutes les personnes : on cherche leur part parmi les tests positifs."
+			}
+		}
+	]
+}
