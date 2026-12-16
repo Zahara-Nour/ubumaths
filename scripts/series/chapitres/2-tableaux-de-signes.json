@@ -5,8 +5,10 @@
 	},
 	"grade": "2",
 	"niveauxPreparation": ["4"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "c198df85-ffd1-4aa7-964e-7e4a67d919f1",
 			"title": "2nde · Signe de mx + p · Cours",
 			"series_type": "course",
 			"notion": "variations et signe",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "8b8c25f9-8ff0-417c-a624-436e194ffd73",
 			"title": "2nde · Signe de mx + p · Applications",
 			"series_type": "applications",
 			"notion": "variations et signe",
@@ -55,6 +58,7 @@
 			]
 		},
 		{
+			"id": "cb58331b-b0b3-410e-ab04-399d470e5a38",
 			"title": "2nde · Signe d'un produit · Cours",
 			"series_type": "course",
 			"notion": "tableau de signes",
@@ -78,6 +82,7 @@
 			]
 		},
 		{
+			"id": "69dfc636-8d96-4c00-85ad-aa5405777345",
 			"title": "2nde · Signe d'un produit · Méthodes",
 			"series_type": "methods",
 			"notion": "tableau de signes",
@@ -101,6 +106,7 @@
 			]
 		},
 		{
+			"id": "ff6083ca-8173-4297-adf9-ddd7ffbdc38a",
 			"title": "2nde · Signe d'un produit · Applications",
 			"series_type": "applications",
 			"notion": "tableau de signes",
@@ -124,6 +130,7 @@
 			]
 		},
 		{
+			"id": "21dd5c7d-7c8d-415e-bae2-54a39c3c6fec",
 			"title": "2nde · Signe d'un quotient · Cours",
 			"series_type": "course",
 			"notion": "tableau de signes",
@@ -147,6 +154,7 @@
 			]
 		},
 		{
+			"id": "1a7dda32-726f-4c39-9a1c-e1191ccfe506",
 			"title": "2nde · Signe d'un quotient · Méthodes",
 			"series_type": "methods",
 			"notion": "tableau de signes",
@@ -164,6 +172,7 @@
 			]
 		},
 		{
+			"id": "200e1500-1e3a-412a-a89b-644e89359a7b",
 			"title": "2nde · Signe d'un quotient · Applications",
 			"series_type": "applications",
 			"notion": "tableau de signes",
@@ -187,6 +196,7 @@
 			]
 		},
 		{
+			"id": "577e2eed-013d-4bc7-8749-3fe977747767",
 			"title": "2nde · Étudier un signe · Bilan",
 			"series_type": "review",
 			"notion": "tableau de signes",
@@ -272,6 +282,7 @@
 			]
 		},
 		{
+			"id": "513819e1-d190-4410-ac11-e665b49fbbfc",
 			"title": "2nde · Équations et inéquations produit · Méthodes",
 			"series_type": "methods",
 			"notion": "tableau de signes",
@@ -289,6 +300,7 @@
 			]
 		},
 		{
+			"id": "48977039-3dda-46f5-94fa-287654d60b41",
 			"title": "2nde · Équations et inéquations produit · Applications",
 			"series_type": "applications",
 			"notion": "tableau de signes",
@@ -312,6 +324,7 @@
 			]
 		},
 		{
+			"id": "bcc12439-d5b3-4e60-9387-6ec5fb550f9f",
 			"title": "2nde · Équations et inéquations produit · Problèmes",
 			"series_type": "problems",
 			"notion": "tableau de signes",
@@ -329,6 +342,7 @@
 			]
 		},
 		{
+			"id": "02c3b342-60e6-47bb-9e95-7d87d06e4a8a",
 			"title": "2nde · Inéquations quotient · Méthodes",
 			"series_type": "methods",
 			"notion": "tableau de signes",
@@ -346,6 +360,7 @@
 			]
 		},
 		{
+			"id": "0fb96228-862e-483b-8c1a-7c1af782e6a7",
 			"title": "2nde · Inéquations quotient · Applications",
 			"series_type": "applications",
 			"notion": "tableau de signes",
@@ -369,6 +384,7 @@
 			]
 		},
 		{
+			"id": "69f9740a-397a-4753-bd84-d4145cbaf7ed",
 			"title": "2nde · Inéquations quotient · Problèmes",
 			"series_type": "problems",
 			"notion": "tableau de signes",
@@ -386,6 +402,7 @@
 			]
 		},
 		{
+			"id": "f712057b-4fc8-4b7f-be56-0948e1d2e085",
 			"title": "2nde · Équation quotient · Cours",
 			"series_type": "course",
 			"notion": "équation quotient",
@@ -403,6 +420,7 @@
 			]
 		},
 		{
+			"id": "6d28fe99-0635-42e8-afe6-a9fb07cefd9c",
 			"title": "2nde · Équation quotient · Méthodes",
 			"series_type": "methods",
 			"notion": "équation quotient",
@@ -420,6 +438,7 @@
 			]
 		},
 		{
+			"id": "b014026f-3ae6-4b98-bdc9-0ac47deafaa2",
 			"title": "2nde · Équation quotient · Applications",
 			"series_type": "applications",
 			"notion": "équation quotient",
@@ -437,6 +456,7 @@
 			]
 		},
 		{
+			"id": "bfab77e8-8101-40bc-961b-24ef2621eb70",
 			"title": "2nde · Résoudre en étudiant le signe · Bilan",
 			"series_type": "review",
 			"notion": "Algèbre",
@@ -514,6 +534,7 @@
 			]
 		},
 		{
+			"id": "0a0e74ad-aa53-4ffe-85d4-c2455ff339ef",
 			"title": "2nde · Préparation · Règle des signes (4e)",
 			"section": "Préparation",
 			"items": [
