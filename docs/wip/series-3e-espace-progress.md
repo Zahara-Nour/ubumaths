@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16 : lot écrit, PR ouverte._
+_Mis à jour le 2026-12-16 : lot mergé, brouillons à créer._
 
-- **État** : lot écrit (21 neufs, 7 publiés complétés), PR du lot ouverte · **Prochaine action** : merge, puis
-  worktree `series-3e-espace-rangement` et création des brouillons en prod par David · **En attente de David** : rien
-  avant le merge · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-3e-espace`,
-  `feat/series-3e-espace`.
+- **État** : lot mergé (#4184) ; brouillons pas encore créés en prod · **Prochaine action** : après les deux
+  commandes de David, migration de rangement (`migration-rangement.ts --nom 3_series_espace`), test, PR · **En attente
+  de David** : `create-questions --publier` (21 brouillons) et `update-published-questions --lot espace-erreurs-3
+--publier` · **Pièges en cours** : composition réduite à 67 questions (deux quantités > nombre de variations) ;
+  générateur du fichier des séries prêt dans le scratchpad, essayé en local · **Worktree / branche** :
+  `../ubumaths-wt-series-3e-espace-rangement`, `feat/series-3e-espace-rangement`.
 
 ---
 
@@ -189,3 +191,7 @@ Trois erreurs par case, vérifiées sur tous les tirages, gardées par `{{if}}` 
   « × 3 » ; `0761124d` garde `{{if}}` quand L × l = L + l + h.
 - Pièges : une liste de valeurs de variable s'écrit `20|24|30` (pas `[20;24;30]`, le tirage échoue en silence) ;
   `frac()` n'existe pas dans les conditions (écrire `x-floor(x)`).
+- 2026-12-16 : PR #4184 (lot) mergée ; worktree de rangement ouvert. Composition : `6bcb3535` ×1 (une variation
+  retenue) et `7bb95104` ×2 sur v3, v4 (deux) au lieu de ×2 et ×3 : 67 questions au lieu de 69 (`--total`). Générateur
+  du fichier des séries essayé en local (copie, ids locaux) : chapitre « Sphère et sections (essai) » de la classe JADE
+  lié au vrai modèle ; 17 séries enregistrées, rattachées, publiées ; relance vide.
