@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, lot écrit, PR du lot ouverte._
+_Mis à jour le 2026-12-16, migration de rangement écrite._
 
-- **État** : phase 0 validée ; 8 neufs et erreurs de 2 publiés écrits, verts, simulés ; essai local fait · **Prochaine
-  action** : PR du lot mergée → worktree de rangement, `create-questions --publier` et
-  `update-published-questions --lot series-2de-tableaux-croises --publier` par David · **En attente de David** : rien
-  avant le merge · **Pièges** : 82101744 porte 9 erreurs gardées (3 par filtre), les inactives valent la réponse et
-  sont ignorées par le juge (questions.md § Erreurs prévues) · **Worktree** : `../ubumaths-wt-series-seconde-tableaux-croises`.
+- **État** : 8 brouillons créés en prod (ids commités) ; migration `20261216175211_…_tableaux_croises_rangement_tags`
+  commitée, test vert avec (833) et rouge sans (5) · **Prochaine action** : `security-auditor`, PR, merge,
+  `db push --dry-run`, `db:migrate` par David · **En attente de David** : `update-published-questions --lot
+series-2de-tableaux-croises --publier` (2 publiés), depuis le dépôt principal · **Pièges** : 82101744 porte 9
+  erreurs gardées · **Worktree** : `../ubumaths-wt-series-seconde-tableaux-croises-rangement`.
 
 ---
 
@@ -141,3 +141,13 @@ David, migration de rangement, relecture dans `/dev/modeles`, publication par Da
   inactive (ignorée par le juge et le QCM) ; 196 608 tirages en Python et 300 000 par le juge de l'appli : 0 erreur
   active égale à la réponse ni à une autre. Contrôle de diff : seuls `expectedErrors` et des specs ajoutées. Specs 23/23
   et 17/17 ; simulation : 2 cibles, aucun refus.
+- 2026-12-16 : #4190 mergée (CI verte). Worktree de rangement `ubumaths-wt-series-seconde-tableaux-croises-rangement` ;
+  simulations : 8 à créer, 2 cibles. Commandes d'écriture en prod données à David.
+- 2026-12-16 : David a lancé `create-questions --publier` : 8 brouillons (6fc7ef68 A1, cb6d8de5 C1, 9d7a9ec8 C2,
+  9aef163b C3, 6543f7c7 M1, 493cd55b M2, d4e19afb P1, 89c00d7b P2), vus en prod (draft, grades 2, sans nœud).
+  Migration de rangement générée (un appel, 8 rangés) ; `migrations-rangement-tags.test.ts` vert avec (833 passés),
+  rouge sans (5 échecs). Question d'accès : personne ne lit rien de neuf (nœud et tag de brouillons).
+- 2026-12-16 : David a lancé `update-published-questions --lot series-2de-tableaux-croises --publier` : 82101744 et
+  e5da67bb modifiés (relus conformes, toujours publiés, erreurs prévues vues en prod). `security-auditor` : aucun
+  finding bloquant ; corps identique à la migration sœur `…_2_series_calcul_…` (sauf le compte 8) ; deux remarques
+  faibles déjà connues (rollback sans revérifier les tags manuels, `disable trigger` sous `lock_timeout`).

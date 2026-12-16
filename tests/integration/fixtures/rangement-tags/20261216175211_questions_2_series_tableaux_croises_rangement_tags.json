@@ -1,0 +1,79 @@
+{
+	"migration": "supabase/migrations/20261216175211_questions_2_series_tableaux_croises_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "6fc7ef68-55aa-4bbe-a277-bbb2b3a22f5b",
+			"title": "Tableau croisé : compter avec ET, OU, NON",
+			"fichier": "A1-application-tableau-croise-compter-avec-et-ou-non.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["2-383"]
+		},
+		{
+			"id": "cb6d8de5-10c3-4477-bea7-cd5ed9883fad",
+			"title": "Cours : le tableau croisé d'effectifs",
+			"fichier": "C1-cours-carte-le-tableau-croise-d-effectifs.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["2-383"]
+		},
+		{
+			"id": "9d7a9ec8-4f41-40e2-ab1b-0147ba9915e1",
+			"title": "Cours : fréquence marginale, fréquence conditionnelle",
+			"fichier": "C2-cours-carte-frequence-marginale-frequence-conditionnelle.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "fréquences marginales et conditionnelles",
+			"points": ["2-384"]
+		},
+		{
+			"id": "9aef163b-c15b-43f9-8b03-ed89f7008f50",
+			"title": "Cours : fréquences conditionnelles, vrai ou faux",
+			"fichier": "C3-cours-frequences-conditionnelles-vrai-ou-faux.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "fréquences marginales et conditionnelles",
+			"points": ["2-384"]
+		},
+		{
+			"id": "6543f7c7-c513-472a-9a92-4425488371fd",
+			"title": "Méthode : compléter un tableau croisé, quel calcul ?",
+			"fichier": "M1-methode-completer-un-tableau-croise-quel-calcul.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["2-386"]
+		},
+		{
+			"id": "493cd55b-ab0b-4237-be6e-ac8aba6d0ce2",
+			"title": "Méthode : une phrase des médias, on divise par qui ?",
+			"fichier": "M2-methode-une-phrase-des-medias-on-divise-par-qui.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "fréquences marginales et conditionnelles",
+			"points": ["2-385"]
+		},
+		{
+			"id": "d4e19afb-35ca-4304-a75e-d3c51a8183ce",
+			"title": "Problème : un tableau croisé à partir d'un texte",
+			"fichier": "P1-probleme-un-tableau-croise-a-partir-d-un-texte.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "tableau croisé d'effectifs",
+			"points": ["2-487"]
+		},
+		{
+			"id": "89c00d7b-2e93-4c16-9fae-29b46dd97263",
+			"title": "Problème : lire une statistique dans les deux sens",
+			"fichier": "P2-probleme-lire-une-statistique-dans-les-deux-sens.json",
+			"branche": "Statistiques",
+			"notion": "Tableaux croisés",
+			"sousNotion": "fréquences marginales et conditionnelles",
+			"points": ["2-385"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
