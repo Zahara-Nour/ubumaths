@@ -424,6 +424,11 @@ Pièges propres à ces modèles :
   s'écrivent sur sa branche, pas dans le dépôt principal (Ajustement affine de 1re G, 2026-12-15).
 - Arrêter son `pnpm dev` du worktree **avant** `pr:merger` : sinon ses caches (`.svelte-kit`, `.vite`) laissent le
   dossier du worktree sur le disque (« Directory not empty »), et son effacement demande David.
+- Bloc ```scratch : le chapeau s'écrit `quand @greenFlag est cliqué` (« quand le drapeau vert est cliqué » est
+  refusé) ; une condition vide s'écrit `si <> alors`, jamais `<…>` (le programme n'est pas dessiné ; écart C70). Une
+  réponse `{{eval:m/100}}` attendue en décimal (0,27) demande `acceptDecimal: true` (Probabilités de 3e, 2026-12-16).
+- `db:migrate` qui répond « up to date » : le `db:migrate` d'une autre session a pu pousser la migration ; la lire dans
+  `schema_migrations` et vérifier le rangement en prod (Probabilités de 3e, 2026-12-16).
 - Message d'erreur prévu : `$i$` (un indice, un compteur) est lu comme le nombre imaginaire et la spec reste rouge ;
   nommer la variable autrement (`$k$`). `\sqrt{ 20 }` est réécrit `\sqrt{20}` : recopier le message « obtenu »
   (Racine carrée de 3e, 2026-12-15).

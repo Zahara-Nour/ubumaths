@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15 : PR de rangement mergée (#4174), `db:migrate` à lancer._
+_Mis à jour le 2026-12-16 : chantier clos._
 
-- **État** : 15 brouillons en prod ; 7 publiés complétés ; migration de rangement mergée (#4174), seule en attente
-  en prod (`migration list --linked`) · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod,
-  relecture dans `/dev/modeles?noeud=3&statut=draft`, `publier-lot --publier` par David, puis fichier des séries
-  (worktree `series-3e-probabilites-fichier`, générateur prêt) · **En attente de David** : relecture des 15 brouillons (migration appliquée)
-  · **Pièges en cours** : aucun · **Worktree / branche** : aucun (rangement retiré au merge).
+- **État** : fait — 15 séries (13 du bloc + 2 de Préparation) en prod, 15 modèles neufs publiés, 7 publiés complétés,
+  `scripts/series/chapitres/3-probabilites.json` (#4180) · **Prochaine action** : aucune · **En attente de David** :
+  rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
 
@@ -54,7 +52,7 @@ Aucun Cours ni Méthode de 3e. Aucun modèle de ces notions rangé sous un autre
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-15)
 
-Données : [`questions/series-3e-probabilites-composition.py`](questions/series-3e-probabilites-composition.py).
+Données : [`questions/series-3e-probabilites-composition.py`](../../wip/questions/series-3e-probabilites-composition.py).
 Page unique : https://claude.ai/artifact/CnPm33ESjadEDRE7UA3nc8
 
 | Partie                    | Groupe                             | Notion                    | Types                                       |
@@ -195,8 +193,8 @@ Bilans (composition validée) : C2, C3, M1, M2 (partie 1) ; C5, M4, A1, C6, M5 (
 - 2026-12-15 : découpage, composition et les 4 recommandations validés (« je te suis ») ; outil n° 125 noté ; phase 0
   du lot proposée.
 - 2026-12-15 : phase 0 validée (« oui ») ; worktree ouvert. Lot écrit
-  ([`questions/series-3e-probabilites.py`](questions/series-3e-probabilites.py),
-  [`questions/series-3e-probabilites-publies.py`](questions/series-3e-probabilites-publies.py)) : `question:specs` vert
+  ([`questions/series-3e-probabilites.py`](../../wip/questions/series-3e-probabilites.py),
+  [`questions/series-3e-probabilites-publies.py`](../../wip/questions/series-3e-probabilites-publies.py)) : `question:specs` vert
   sur les 22 fichiers ; erreurs prévues de A1 et des 7 publiés vérifiées sur tous les tirages ; contrôle par script :
   seuls `expectedErrors` et les specs ajoutées changent dans les publiés ; simulation `create-questions` (15 à créer,
   0 refus) et du lot `probabilites-erreurs-3` (7 à modifier, 122 specs neuves rouges sur le contenu actuel) ; rendu vu
@@ -210,7 +208,7 @@ Bilans (composition validée) : C2, C3, M1, M2 (partie 1) ; C5, M4, A1, C6, M5 (
   « si <…> alors » (écrire « si <> alors », case vide) ; le même « <…> » est dans `ee0bb30c`, publié au chapitre 12 :
   écart C70. Le juge réécrit `P(A)` en `P \left( A \right)` dans un message, sauf dans une formule qui contient ∩ ou ∪.
 - 2026-12-15 : PR #4172 (lot) mergée ; worktree de rangement ouvert. Fichier des séries : générateur
-  [`questions/series-3e-probabilites-fichier.py`](questions/series-3e-probabilites-fichier.py) (15 séries, 75 items : les
+  [`questions/series-3e-probabilites-fichier.py`](../../wip/questions/series-3e-probabilites-fichier.py) (15 séries, 75 items : les
   73 de la composition et les 2 cartes neuves). Essai local (copie, ids locaux, sans les deux cartes de 6e absentes de
   la base locale) : chapitre « Probabilités (essai) » de la classe JADE lié au vrai modèle ; 15 séries enregistrées,
   rattachées, publiées ; relance vide ; page du prof vue (Préparation dans sa section, bloc par partie et groupe),
@@ -226,3 +224,4 @@ probabilites-erreurs-3 --publier` par David : 7 modifiés, relus conformes. Migr
   `scripts/series/chapitres/3-probabilites.json` : simulation prod propre, écrit par David (15 séries enregistrées et
   rattachées au modèle ; 0 chapitre de classe lié, donc 0 publication) ; vérifié en prod (15 rattachements, 2 en
   section « Préparation », aucune série typée sans notion ni partie).
+- 2026-12-16 : PR #4180 mergée ; chantier clos, journal archivé.
