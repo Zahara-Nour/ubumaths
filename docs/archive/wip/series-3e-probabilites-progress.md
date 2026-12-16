@@ -81,7 +81,7 @@ ALG1–ALG3. **7 publiés à compléter** (erreurs prévues) : voir `COMPLETER` 
 
 « je te suis », en réponse aux quatre recommandations : trois parties, rangements du tableau, Algorithmes sans bilan ;
 programmes Scratch à lire et à compléter, outil « nombre aléatoire » du bloc `calcul` noté (n° 125 de
-[outils-manquants.md](outils-manquants.md)) ; pas de « Pour aller plus loin » ; Préparation en deux séries,
+[outils-manquants.md](../../wip/outils-manquants.md)) ; pas de « Pour aller plus loin » ; Préparation en deux séries,
 `niveauxPreparation` `["4", "6"]`, `niveauxAcceptes` `["4"]`, erreurs prévues des publiés dans le lot.
 
 ## Lot des modèles : phase 0 (validée le 2026-12-15)
