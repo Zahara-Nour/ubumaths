@@ -13,6 +13,11 @@
  *   (dans la liste déjà filtrée par niveau) → celles du nœud du point,
  *   sous-notions comprises si le point est posé sur une notion.
  *
+ * Filtre « Intention » (journal `intention-modele`, § 6, validé le
+ * 2026-12-16) : le repli sur le nœud ne vaut que pour un point sans aucune
+ * question rattachée, intention ignorée (F6) ; un point sans question de
+ * l'intention est masqué, son chapitre reste (F9).
+ *
  * Ne lit rien : range des données reçues avec la liste des modèles
  * (`questionTemplatesCache`).
  */
@@ -107,13 +112,16 @@ function nodeTemplates(
  *
  * @param templates - modèles déjà filtrés par niveau (seul ou avec les inférieurs)
  * @param templatePoints - ids des points de chaque modèle
+ * @param keep - filtre « Intention » : questions gardées ; avec lui, un point
+ *   sans question gardée est masqué
  */
 export function buildProgramme(
 	points: readonly CatalogueProgrammePoint[],
 	grade: string | null,
 	templates: readonly QuestionTemplate[],
 	templatePoints: Readonly<Record<string, string[]>>,
-	nodes: readonly CatalogueNode[]
+	nodes: readonly CatalogueNode[],
+	keep?: (template: QuestionTemplate) => boolean
 ): ProgrammePart[] {
 	if (!grade) return [];
 	const gradePoints = points.filter((p) => p.grade === grade).sort(byBoOrder);
@@ -144,13 +152,18 @@ export function buildProgramme(
 		const sections = part.chapters.get(chapterName) ?? [];
 		part.chapters.set(chapterName, sections);
 
+		// Repli décidé avant le filtre « Intention » : un point qui a des questions
+		// rattachées, toutes d'une autre intention, n'emprunte pas celles de son nœud
 		const linked = templatesByPoint.get(p.id);
 		const fallback = linked ? [] : nodeTemplates(p.node_id, templatesByNode, childrenByNode);
+		const shown = linked ? [...linked].sort(compareTemplates) : fallback;
+		const kept = keep ? shown.filter(keep) : shown;
+		if (keep && kept.length === 0) continue;
 		sections.push({
 			id: p.id,
 			name: p.name,
-			templates: linked ? [...linked].sort(compareTemplates) : fallback,
-			fallbackNodeName: fallback.length > 0 ? (nodesById.get(p.node_id)?.name ?? null) : null
+			templates: kept,
+			fallbackNodeName: !linked && kept.length > 0 ? (nodesById.get(p.node_id)?.name ?? null) : null
 		});
 	}
 
