@@ -34,6 +34,9 @@
 - **Refaire la page de choix du Palotin** (2026-12-08) : l'élève neuf reçoit un Palotin au hasard et
   un bandeau l'envoie choisir le sien. Contexte : `docs/systeme/buddy-palotins.md`,
   [palotin-par-defaut](../archive/wip/palotin-par-defaut-progress.md).
+- **Révision espacée en QCM** (2026-11-21) : la saisie est faite (#4196, 2026-12-16, choix
+  « Lancer en flash-cards » / « Lancer en mode saisie ») ; le QCM reste à décider. Journal :
+  [revision-saisie](../archive/wip/revision-saisie-progress.md).
 - **« Ta dernière réponse » sur la carte de révision** et **type d'erreur** deviné par le moteur
   (2026-11-14). Journal : [erreurs-frequentes](../archive/wip/erreurs-frequentes-progress.md) § Suites.
 - **Progression de l'élève colorée sur la roue du travail libre** (2026-11-30) : quelle mesure,
