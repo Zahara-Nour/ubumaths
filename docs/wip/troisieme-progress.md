@@ -2,11 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, chapitre 14 fait : année de 3e complète._
+_Mis à jour le 2026-12-16 : les 14 chapitres ont leurs séries, niveau clos pour les séries._
 
-- **État** : chapitres 1 à 14 faits (séries en prod, 0 classe liée) · **Prochaine action** : aucune pour la 3e ;
-  versement du journal d'année quand David le dira · **En attente de David** : rien ·
-  **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : 14 modèles `3` en prod (`draft`, aucune classe liée) ; ch. 1 à 14 faits (213 séries, fichiers
+  `scripts/series/chapitres/3-*.json`, journaux archivés) · **Prochaine action** : aucune pour les séries ; reste
+  « Préparations à revoir » (quand la 4e, la 5e ou la 6e auront les Cours attendus) · **En attente de David** : rien ;
+  journal laissé ouvert pour les Préparations (David, 2026-12-16) · **Pièges en cours** : modèles de chapitre en
+  `draft`, liés à aucune classe (David les publiera et les liera en préparant ses classes) · **Worktree / branche** :
+  aucun (journal sur `main`).
 
 ---
 
@@ -192,3 +195,4 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 - 2026-12-16 : chapitre 13 (probabilités) fait : 15 séries (13 du bloc + 2 de Préparation), 15 modèles neufs, 7 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-probabilites.json`, #4172, #4174, #4180 ; journal archivé (`docs/archive/wip/series-3e-probabilites-progress.md`).
 - 2026-12-16 : chapitre 14 (sphère et sections) fait : 17 séries (15 du bloc + 2 de Préparation), 21 modèles neufs, 7 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-espace.json`, #4184, #4187, #4189 ; journal archivé (`docs/archive/wip/series-3e-espace-progress.md`). **Année de 3e complète.**
 - 2026-12-16 : Préparations de 2de relues (année de 3e complète). Seule ligne qu'un Cours de 3e peut combler : « 4 · Calcul algébrique », dont les deux Préparations (`2-calcul-algebrique.json`) n'ont aucun Cours. Candidats publiés : `a2aefb40` « Cours : puissance d'exposant négatif », `3ec2075b` « Cours : les règles de calcul sur les puissances » (« Puissances (3e) ») ; `2c1401ae` « Cours : développer une expression », `0bac8c02` « Cours : factoriser une expression » (« Développer et réduire (3e) »). Les autres lignes attendent des Cours que la 3e n'a pas (multiples, résolution d'équation, moyenne, inverse, règle des signes). Ajout validé par David : les deux Préparations complétées en prod (`--publier`, 2 complétées, relance vide).
+- 2026-12-16 : niveau clos pour les séries (14/14 chapitres, 213 séries, recomptées contre les fichiers) ; journal laissé ouvert pour les Préparations à revoir (David).
