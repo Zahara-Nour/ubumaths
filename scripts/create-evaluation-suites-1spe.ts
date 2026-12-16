@@ -65,7 +65,6 @@ config({ path: ESSAI_LOCAL ? '.env.local' : '.env' });
 const PROJET_PROD = 'cnevnzsvixxpnurautls';
 const PUBLIER = process.argv.includes('--publier') || ESSAI_LOCAL;
 const DAVID = '97c1d5e4-5fa0-44ce-be83-ed5467f3a424';
-const ECOLE = '05668b78-e4d2-4d85-85b6-183e75d24204';
 const MODELE_FICHE_ELEVE = '00000000-0000-4000-8000-000000000012';
 const TOPIC = 'Suites';
 const GRADES = ['1_SPE'];
@@ -226,7 +225,9 @@ function construireFiches(modeles: Map<string, QuestionTemplate>): Fiche[] {
 			}));
 			try {
 				const { statement, solution } = buildSerie(modeles, items);
-				return { title: `${TITRE} (sujet ${sujet}) — ${titre}`, statement, solution };
+				// Titre imprimé tel quel (« Exercice 1 : Généralités sur les suites ») : court, le même
+				// dans les deux sujets ; le sujet est dans le titre de la fiche
+				return { title: titre, statement, solution };
 			} catch (err) {
 				throw new Error(
 					`sujet ${sujet}, « ${titre} » : ${err instanceof Error ? err.message : String(err)}`
@@ -262,7 +263,7 @@ function rendreTypst(f: Fiche): void {
 	const instance = {
 		exercises: f.exos.map((e, i) => ({
 			exercise_id: `e${i}`,
-			title: e.title.split(' — ').pop(),
+			title: e.title,
 			position: i + 1,
 			parameters: {},
 			generic_functions: null,
@@ -272,7 +273,7 @@ function rendreTypst(f: Fiche): void {
 	} as unknown as InstanceData;
 	const worksheet = {
 		id: 'w',
-		title: TITRE,
+		title: f.title,
 		type: 'assessment',
 		config,
 		estimated_duration_minutes: DUREE_MIN,
@@ -299,16 +300,39 @@ function rendreTypst(f: Fiche): void {
 	}
 }
 
-/** Base locale : un prof (ou l'admin), auteur des brouillons de l'essai */
-async function profLocal(supabase: ReturnType<typeof createClient<Database>>): Promise<string> {
-	const { data, error } = await supabase
+type Auteur = { id: string; ecole: string };
+
+/**
+ * L'auteur des fiches et son école, lue dans son profil comme le fait l'API (l'école est la
+ * frontière de safeguarding) : David en prod, un prof (ou l'admin) en base locale.
+ */
+async function lireAuteur(supabase: ReturnType<typeof createClient<Database>>): Promise<Auteur> {
+	if (!ESSAI_LOCAL) {
+		const { data, error } = await supabase
+			.from('profiles')
+			.select('school_id')
+			.eq('id', DAVID)
+			.maybeSingle();
+		if (error || !data?.school_id)
+			throw new Error(`Profil de David illisible ou sans école : ${error?.message ?? ''}`);
+		return { id: DAVID, ecole: data.school_id };
+	}
+	// Base locale : ses profs n'ont pas toujours d'école ; à défaut, la première école
+	const { data: prof, error: ep } = await supabase
 		.from('profiles')
-		.select('id')
+		.select('id, school_id')
 		.in('role', ['teacher', 'admin'])
 		.limit(1)
 		.maybeSingle();
-	if (error || !data) throw new Error(`Aucun prof dans la base locale : ${error?.message ?? ''}`);
-	return data.id;
+	if (ep || !prof) throw new Error(`Aucun prof dans la base locale : ${ep?.message ?? ''}`);
+	if (prof.school_id) return { id: prof.id, ecole: prof.school_id };
+	const { data: ecole, error: ee } = await supabase
+		.from('schools')
+		.select('id')
+		.limit(1)
+		.maybeSingle();
+	if (ee || !ecole) throw new Error(`Aucune école dans la base locale : ${ee?.message ?? ''}`);
+	return { id: prof.id, ecole: ecole.id };
 }
 
 /** Essai local : relire ce qui a été écrit (4 lignes par fiche, dans sa version 1) */
@@ -334,10 +358,11 @@ async function main() {
 	const cle = process.env.SUPABASE_SERVICE_ROLE_KEY;
 	if (!url || !cle)
 		throw new Error('PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY manquants dans .env');
-	if (ESSAI_LOCAL ? !url.includes('127.0.0.1') : !url.includes(PROJET_PROD))
+	const hote = new URL(url).hostname;
+	if (ESSAI_LOCAL ? hote !== '127.0.0.1' : hote !== `${PROJET_PROD}.supabase.co`)
 		throw new Error(`Base inattendue : ${url}`);
 	const supabase = createClient<Database>(url, cle);
-	const auteur = ESSAI_LOCAL ? await profLocal(supabase) : DAVID;
+	const { id: auteur, ecole } = await lireAuteur(supabase);
 	const mode = ESSAI_LOCAL ? '🧪 ESSAI LOCAL' : PUBLIER ? '✍️  ÉCRITURE' : '🔍 SIMULATION';
 	console.log(`${mode} — ${url}\n`);
 
@@ -368,17 +393,8 @@ async function main() {
 				`« ${e.title} » : Zod refuse — ${v.error.issues[0].path.join('.')} ${v.error.issues[0].message}`
 			);
 	}
-	const titres = exos.map((e) => e.title);
-	if (new Set(titres).size !== titres.length)
-		throw new Error('Deux exercices portent le même titre');
-	const { data: dejaLa, error: e1 } = await supabase
-		.from('exercises')
-		.select('title')
-		.eq('topic', TOPIC)
-		.in('title', titres);
-	if (e1) throw new Error(`Lecture impossible : ${e1.message}`);
-	if (dejaLa && dejaLa.length > 0)
-		throw new Error(`Déjà présents : ${dejaLa.map((e) => e.title).join(', ')}`);
+	// Pas de garde sur les titres d'exercice (courts, partagés par A et B) : une seconde
+	// exécution est arrêtée par la garde sur le titre des fiches, avant toute écriture.
 	const { data: fichesExistantes, error: e2 } = await supabase
 		.from('worksheets')
 		.select('title')
@@ -448,7 +464,7 @@ async function main() {
 					total_points: null,
 					grades: GRADES,
 					created_by: auteur,
-					school_id: ECOLE
+					school_id: ecole
 				})
 				.select('id')
 				.single();

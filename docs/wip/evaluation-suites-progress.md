@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-16, avant la PR._
 
 - **État** : script `scripts/create-evaluation-suites-1spe.ts` écrit, simulation verte (20 modèles retrouvés, 8 séries validées), PDF des 2 sujets compilés et relus (5 p. par sujet, corrigé 4 p.), écriture essayée en base locale (`--essai-local`, tout effacé ensuite).
-- **Prochaine action** : PR, puis David lance `--publier` (écriture en prod = David).
+- **Prochaine action** : merger la PR, puis David lance `--publier` (écriture en prod = David).
 - **En attente de David** : (1) les 20 modèles retenus (question posée deux fois, pas encore de réponse) ; (2) taille des cadres des QCM (petits cadres fixés par le script, ou réglage dans la fiche).
 - **Pièges** : une ligne de fiche exige `worksheet_version_id` et `line_id` (ADR 0050) — les anciens scripts de fiches ne le font pas (écart L208) ; `data/` est ignoré par git (les PDF se refont par la simulation) ; un exercice figé ne suit plus son modèle.
 - **Worktree / branche** : `../ubumaths-wt-evaluation-suites`, `feat/evaluation-suites-1spe`.
@@ -41,3 +41,12 @@ chaque question**, titre « Évaluation sur les suites », **1 h**, **sans calcu
   autres scripts → écart L208.
 - `--essai-local` : même écriture sur la base locale (auteur = un prof local), relecture des lignes,
   puis tout effacé par le retour arrière. Vert le 2026-12-16.
+
+## Relecture (code-reviewer, Sonnet)
+
+- Corrigé : titres d'exercice courts en base (« Généralités sur les suites »…, imprimés tels quels
+  dans « Exercice 1 : … ») et simulation qui imprime les vrais titres (fiche « … — sujet A ») ;
+  école lue dans le profil de l'auteur (plus codée en dur) ; garde de base sur le nom d'hôte exact.
+- Non corrigé (mineur, comme le script de 2nde) : Ctrl-C pendant l'écriture ne défait rien (la
+  relance est arrêtée par la garde sur le titre des fiches) ; orphelin si `createExercise` échoue
+  puis rate son propre retrait.
