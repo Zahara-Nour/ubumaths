@@ -2,15 +2,12 @@
 
 ## Reprendre ici
 
-- **État** : fiche `1ee7fc4e-f55f-4f98-af98-94a8bb4f7e38` en base (brouillon, 13 ex., vérifiée). E14
-  « Un zéro ne suffit pas » (demande de David) rédigé, vérifié (132 assertions, 0 débord) ; script
-  `scripts/ajout-e14-f-fprime-fseconde-tspe.ts` : **simulation OK** (section 5, position 3).
-- **Prochaine action** : après `--publier` par David, vérifier en base (14 lignes) et régénérer les
-  PDF depuis la base ; puis merger la PR #4177 (CI verte) ; chantier clos → archiver ce journal.
-- **En attente de David** : `! cd ../ubumaths-wt-fiche-convexite && pnpm tsx scripts/ajout-e14-f-fprime-fseconde-tspe.ts --publier` ;
-  passer la fiche en publiée après relecture.
-- **Pièges** : § 1 de `docs/pratiques/fiches-exercices.md` ; trait vertical sans 0 dans une ligne du
-  bloc `variation` quand une autre ligne s'annule (gardé en E14, décision de David).
+- **État** : fiche `1ee7fc4e-f55f-4f98-af98-94a8bb4f7e38` en base, brouillon, **14 exercices** (E14
+  `52715079` ajouté par David le 2026-12-16), vérifiée en base et PDF régénérés depuis la base
+  (0 débord). PR #4177 (scripts + sources + doc) en cours de merge.
+- **Prochaine action** : PR mergée → chantier clos : verser ce journal dans `docs/archive/`.
+- **En attente de David** : passer la fiche en publiée (éditeur) après relecture.
+- **Pièges** : § 1 de `docs/pratiques/fiches-exercices.md`.
 - **Worktree** : `../ubumaths-wt-fiche-convexite`, branche `feat/fiche-f-fprime-fseconde-tspe`.
 
 ## Décisions
