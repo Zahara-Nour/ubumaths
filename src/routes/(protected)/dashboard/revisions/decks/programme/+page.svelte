@@ -11,9 +11,10 @@
 	import { notionHref, studySessionHref } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
+	import ReviewLaunchButtons from '#lib/components/srs/ReviewLaunchButtons.svelte';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
-	import { AlertCircle, RefreshCw, Clock, CheckCircle, PlayCircle, Target } from '@lucide/svelte';
+	import { AlertCircle, RefreshCw, Clock, CheckCircle, Target } from '@lucide/svelte';
 	import type { PageData } from './$types';
 	import type { ProgrammeBadge } from './+page.server';
 
@@ -100,11 +101,12 @@
 				{@const Icon = sectionIconMap[section.badge]}
 				{@const iconClass = sectionColorMap[section.badge]}
 				{@const stateFilter = sectionStateFilter[section.badge]}
-				{@const sessionHref = data.deckId
-					? studySessionHref(data.deckId, { states: stateFilter, from: 'programme' })
-					: '#'}
+				{@const sessionHref = (mode: 'flash' | 'typing') =>
+					data.deckId
+						? studySessionHref(data.deckId, { states: stateFilter, from: 'programme', mode })
+						: '#'}
 				<section>
-					<div class="mb-3 flex items-center justify-between">
+					<div class="mb-3 flex flex-wrap items-center justify-between gap-2">
 						<div class="flex items-center gap-2">
 							<Icon class="h-5 w-5 {iconClass}" />
 							<h2 class="text-lg font-semibold">{section.title}</h2>
@@ -113,10 +115,11 @@
 							</Badge>
 						</div>
 						{#if isActionableSection(section.badge) && section.cards.length > 0}
-							<Button size="sm" href={sessionHref} class="gap-1">
-								<PlayCircle class="h-4 w-4" />
-								Lancer une session
-							</Button>
+							<ReviewLaunchButtons
+								size="sm"
+								flashHref={sessionHref('flash')}
+								typingHref={sessionHref('typing')}
+							/>
 						{/if}
 					</div>
 
