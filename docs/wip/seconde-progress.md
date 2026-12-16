@@ -167,7 +167,7 @@ ne seront publiées nulle part tant qu'une classe n'est pas liée.
 | 10  | Fonctions de référence       | ✅ 29 (28 + 1 de Préparation), `scripts/series/chapitres/2-fonctions-de-reference.json`, #4132 | `series-seconde-reference`        |
 | 11  | Équations de droites         | ✅ 22 (21 + 1 de Préparation), `scripts/series/chapitres/2-droites.json`, #4154                | `series-seconde-droites`          |
 | 12  | Tableaux de signes           | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-tableaux-de-signes.json`, #4181     | `series-seconde-signe`            |
-| 13  | Tableaux croisés             | ✅ 15 (14 + 1 de Préparation), `scripts/series/chapitres/2-tableaux-croises.json`, #PR         | `series-seconde-tableaux-croises` |
+| 13  | Tableaux croisés             | ✅ 15 (14 + 1 de Préparation), `scripts/series/chapitres/2-tableaux-croises.json`, #4193       | `series-seconde-tableaux-croises` |
 | 14  | Probabilités conditionnelles | à faire                                                                                        | `series-seconde-probabilites`     |
 
 ## Préparations à revoir
