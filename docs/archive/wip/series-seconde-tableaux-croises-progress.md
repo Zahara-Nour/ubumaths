@@ -76,7 +76,7 @@ Tous `grades: ['2']`, un point chacun, **sur le nœud du modèle** (`node_id` de
 2-487 sur « tableau croisé d'effectifs » ; 2-384, 2-385 sur « fréquences marginales et conditionnelles »). Titres
 vérifiés absents de la prod le 2026-12-16 (voisin : « Cours : fréquence marginale ou conditionnelle ? », 1re G).
 Intention : `course` (C1 à C3), `method` (M1, M2), rien pour A1, P1, P2. Énoncés selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou plutôt que question ; aucun énoncé n'est une
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou plutôt que question ; aucun énoncé n'est une
 formule seule, donc pas d'`exerciseInstruction`. Pourcentages attendus entiers ou au dixième (dit dans la phrase),
 effectifs sous 10 000. Cartes, vrai/faux, choix simples : pas d'erreur prévue (cases écrites par l'auteur, outil
 n° 124), le piège de chaque option dans la correction. A1, P1, P2 : trois erreurs prévues par case d'écriture,
