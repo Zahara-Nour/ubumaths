@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (#4183) et migration de remplissage (#4194) mergées le 2026-12-16. Ni l'une ni
-  l'autre en prod (ni `deploy:prod`, ni `db:migrate`).
-- **Prochaine action** : PR 2 (filtre du catalogue, § 6-7) codée, revue puis PR à ouvrir et merger.
-  Puis PR 3 (retrait de `courseQuestion`, après la migration en prod).
-- **En attente de David** : `deploy:prod` (livre la PR 1), **puis seulement** `db:migrate` depuis
+- **État** : PR 1 (#4183), migration de remplissage (#4194) et PR 2, filtre « Intention » du
+  catalogue (#4199), mergées le 2026-12-16. Rien en prod (ni `deploy:prod`, ni `db:migrate`).
+- **Prochaine action** : PR 3, retrait de `courseQuestion` (lecture de repli, Zod, filtre admin
+  `COURSE_QUESTION_FILTER`), **seulement après** `db:migrate` en prod ; phase 0 à écrire.
+- **En attente de David** : `deploy:prod` (livre PR 1 et PR 2), **puis seulement** `db:migrate` depuis
   `main` (l'éditeur JSON du code en prod refuse une clé `intent`).
 - **Pièges** : faux PostgREST des tests admin = `eq` seulement. Test K7-N3 de la calculatrice rouge au
-  hasard en CI (L206).
-- **Worktree** : `ubumaths-wt-intention-modele-filtre`, branche `feat/intention-modele-filtre`.
+  hasard en CI (L206). Les 9 fichiers de tests du catalogue lancés ensemble : vitest plante sur
+  Playwright (« route.fulfill… collected »), chacun vert seul.
+- **Worktree** : aucun (celui du filtre retiré).
 
 ## 1. Décisions (David, 2026-12-16)
 
