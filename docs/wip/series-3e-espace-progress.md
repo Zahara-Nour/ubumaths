@@ -11,7 +11,7 @@ _Mis à jour le 2026-12-16 : brouillons créés, migration de rangement prête._
   (`/dev/modeles?noeud=3&statut=draft`) · **En attente de David** : `update-published-questions --lot
 espace-erreurs-3 --publier` (depuis le dépôt principal), pas encore confirmé · **Pièges en cours** : générateur du
   fichier des séries `questions/series-3e-espace-fichier.py`, essayé en local (ids locaux) ; page du chapitre d'essai
-  (`/dashboard/teacher/cours/604e7474-…/a340b372-8b7e-4865-b3d1-9a602a99de1b`) pas encore vue · **Worktree / branche** :
+  local (classe JADE, chapitre `a340b372`) capturée, pas encore regardée · **Worktree / branche** :
   `../ubumaths-wt-series-3e-espace-rangement`, `feat/series-3e-espace-rangement` (poussée, sans PR).
 
 ---
@@ -198,6 +198,9 @@ Trois erreurs par case, vérifiées sur tous les tirages, gardées par `{{if}}` 
   retenue) et `7bb95104` ×2 sur v3, v4 (deux) au lieu de ×2 et ×3 : 67 questions au lieu de 69 (`--total`). Générateur
   du fichier des séries essayé en local (copie, ids locaux) : chapitre « Sphère et sections (essai) » de la classe JADE
   lié au vrai modèle ; 17 séries enregistrées, rattachées, publiées ; relance vide.
+- 2026-12-16 : 21 brouillons créés en prod par David (ids dans les fichiers). Migration de rangement générée (21 rangés :
+  3-018 ×1, 3-019 ×2, 3-020 ×12, 3-021 ×6) ; `migrations-rangement-tags.test.ts` vert avec (823 passés), rouge sans
+  (5 échecs). Session relancée avant le retour de `security-auditor`.
 - 2026-12-16 : 21 brouillons créés en prod par David (ids dans les fichiers). Migration de rangement générée (21 rangés :
   3-018 ×1, 3-019 ×2, 3-020 ×12, 3-021 ×6) ; `migrations-rangement-tags.test.ts` vert avec (823 passés), rouge sans
   (5 échecs). Session relancée avant le retour de `security-auditor`.
