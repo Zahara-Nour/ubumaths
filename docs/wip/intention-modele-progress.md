@@ -101,7 +101,11 @@ sont écrits par identifiant dans la migration.
   `updated_at` préservé ; rejouable.
 - Essai à blanc sur la prod (MCP, lecture) : course 685, method 427, algorithm 196, proof 61,
   application 3 043 (publiés + brouillons) ; les 7 conflits tombent comme arbitré.
+- Effet élèves vu par la revue : 5 modèles marqués cours deviennent Démonstration/Algorithme (3
+  arbitrés + 2 « Démontrer la somme ») et **entrent** dans le paquet Programme (conséquence de
+  `isCourseQuestion` = Cours ou Méthode).
 - Rollback : retire `intent` des modèles créés avant la PR 1 (14:39 UTC) ; la lecture retombe sur
-  `courseQuestion`.
+  `courseQuestion`. Limite écrite dans l'en-tête (intention choisie dans l'éditeur après le
+  déploiement sur un ancien modèle). Revues : `code-reviewer` + `security-auditor`, aucun bloquant.
 - Ordre : `deploy:prod` (PR 1) **avant** `db:migrate` — `questionTemplateSchema` strict de la prod
   (éditeur JSON) ne connaît pas `intent`. 14 modèles créés depuis la PR 1 le portent déjà en prod.
