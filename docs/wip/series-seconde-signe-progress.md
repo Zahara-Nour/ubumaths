@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, brouillons créés en prod, migration de rangement écrite._
+_Mis à jour le 2026-12-16, PR de la migration #4179 mergée._
 
-- **État** : 13 brouillons en prod (ids commités), 8 publiés complétés (erreurs prévues vérifiées en prod) ; migration
-  `20261216064626_questions_2de_series_signe_rangement_tags.sql` (13/13 rangés), test vert avec, 5 échecs sans ·
-  **Prochaine action** : `security-auditor`, PR, merge, puis `db:migrate` par David (depuis le dépôt principal),
-  rangement vérifié en prod, relecture dans `/dev/modeles?noeud=2&statut=draft` · **En attente de David** : rien
-  avant le merge · **Pièges** : bilan 1 rangé sous « tableau de signes » (validé) ; 10 variations de tableaux de signes
-  reçoivent des `blanks` vides · **Worktree / branche** : `../ubumaths-wt-series-seconde-signe-rangement`,
-  `feat/series-seconde-signe-rangement`.
+- **État** : 13 brouillons en prod, 8 publiés complétés ; migration de rangement mergée (#4179), seule en attente
+  (`db push --dry-run`) · **Prochaine action** : après le `db:migrate`, vérifier en prod le nœud et le point des 13
+  brouillons, puis relecture par David dans `/dev/modeles?noeud=2&statut=draft`, puis `publier-lot --publier` par
+  David, puis le fichier des séries dans un worktree neuf (`series-seconde-signe-fichier`) · **En attente de David** :
+  `pnpm db:migrate` depuis le dépôt principal · **Pièges** : bilan 1 rangé sous « tableau de signes » (validé) ;
+  10 variations de tableaux de signes reçoivent des `blanks` vides · **Worktree** : aucun (rangement retiré au merge).
 
 ---
 
@@ -156,3 +155,5 @@ simulation, essai en base locale, brouillons créés en prod par David, migratio
 - 2026-12-16 : David a lancé les deux écritures : 13 brouillons créés (draft, grades 2, ids écrits et commités) ; 8
   publiés modifiés (variations, testSpecs ; erreurs prévues relues en prod). Migration de rangement générée (13/13) :
   test d'intégration vert avec, 5 échecs sans.
+- 2026-12-16 : `security-auditor` sans finding bloquant (identique à la migration des droites, aux données près).
+  #4179 mergée (CI verte) ; `db push --dry-run` : seule cette migration part.
