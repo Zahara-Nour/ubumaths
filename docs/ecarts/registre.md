@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V311 · L206 · M80 · C70 · D55 · T45 · E111
+Derniers numéros : V312 · L206 · M80 · C70 · D55 · T45 · E111
 
 ## Écarts
 
@@ -685,3 +685,4 @@ Derniers numéros : V311 · L206 · M80 · C70 · D55 · T45 · E111
 - V311 · bug visible · palotins · Changer de Palotin (src/lib/components/buddy/ChangePalotinModal.svelte:71) : tout échec du serveur (400, 404, 409, 500) donne le seul toast « Erreur lors du changement de Palotin » ; les messages du serveur (« Palotin modifié entre-temps, réessaie »…) n'arrivent jamais à l'élève. Relevé par le lot buddy-palotins de doc-en-clair, 2026-12-15 · preuve : à la main · à faire
 - C70 · commentaire périmé · contenu · Modèle publié ee0bb30c (« Balayage : la condition d'arrêt de la boucle », 3e) : son bloc scratch contient « répéter jusqu'à ce que <…> », non reconnu ; l'élève voit « Bloc scratch : programme non dessiné ». Écrire « <> » (case vide, reconnue). Relevé par series-3e-probabilites. · preuve : à la main · à faire
 - L206 · bug latent · calculatrice · test K7-N3 de calculatrice.svelte.test.ts (f(x) = … sur f demande « Remplacer f ») rouge au hasard en CI (PR #4183, shard 1/2), vert en local · preuve : à la main · à faire
+- V312 · bug visible · questions · Modèle publié aab8e41c (1re spé, « Polynôme s'annulant en deux réels donnés »), variation 4 : deux erreurs prévues déjà en prod valent la bonne réponse sur certains tirages (« a non cherché » quand a = 1, « signes » quand r = −s) ; le juge les ignore (une réponse juste n'est jamais une erreur), mais l'élève perd le message. Relevé par le chantier series-1gen-second-degre, 2026-12-16 · preuve : à la main · à faire
