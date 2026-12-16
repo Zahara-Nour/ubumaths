@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16 : migration de rangement appliquée en prod._
+_Mis à jour le 2026-12-16 : brouillons relus et validés par David, publication à lancer._
 
-- **État** : 21 brouillons créés en prod (ids commités) ; PR #4187 (migration de rangement
-  `20261216152208_questions_3_series_espace_rangement_tags.sql`) mergée, appliquée en prod par David (`db:migrate`) · **Prochaine action** : relecture des
-  brouillons (`/dev/modeles?noeud=3&statut=draft`) · **En attente de David** : rien · **Pièges en cours** : générateur du
+- **État** : 21 brouillons créés, rangés (PR #4187, `db:migrate` fait), relus et validés (« je valide ») ;
+  simulation `publier-lot` : 21 passent le contrôle · **Prochaine action** : après la publication, fichier des
+  séries (§ 5 du skill : générateur, simulation contre la prod, `--publier` par David) dans un worktree neuf ·
+  **En attente de David** : `! pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/3-series-espace --publier`
+  depuis le dépôt principal · **Pièges en cours** : générateur du
   fichier des séries `questions/series-3e-espace-fichier.py`, essayé en local (ids locaux) ; page du chapitre d'essai
   local (classe JADE, chapitre `a340b372`) capturée, pas encore regardée · **Worktree / branche** :
   aucun (worktree de rangement retiré par `pr:merger`).
@@ -206,3 +208,5 @@ Trois erreurs par case, vérifiées sur tous les tirages, gardées par `{{if}}` 
   rollback identique à celui des probabilités ; deux remarques faibles du générateur (`set local lock_timeout` hors
   transaction, rollback sans filtre `archived_at`), rien à faire pour ce lot.
 - 2026-12-16 : `update-published-questions --lot espace-erreurs-3 --publier` par David : 7 modifiés, relus conformes.
+- 2026-12-16 : PR #4187 mergée, `db:migrate` par David ; relecture des 21 brouillons validée (« je valide ») ;
+  simulation `publier-lot` : 21 passent le contrôle.
