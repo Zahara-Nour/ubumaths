@@ -1046,6 +1046,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : puissance d'exposant négatif",
+					"templateId": "a2aefb40-7f2b-4fbf-bb12-65a26aa2a264",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : les règles de calcul sur les puissances",
+					"templateId": "3ec2075b-23e4-4120-a4dd-deaea83d90a2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
 					"modele": "Définition d'une puissance à exposant négatif",
 					"templateId": "15368b02-73cc-4f0d-b978-fa0d0848eb03",
 					"quantity": 2,
@@ -1072,6 +1084,18 @@
 			"title": "2nde · Préparation · Développer et réduire (3e)",
 			"section": "Préparation",
 			"items": [
+				{
+					"modele": "Cours : développer une expression",
+					"templateId": "2c1401ae-7418-4a63-9264-bba3e775083d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : factoriser une expression",
+					"templateId": "0bac8c02-eb7f-446a-a6a0-004512eccb26",
+					"quantity": 1,
+					"delay": 0
+				},
 				{
 					"modele": "Enlever les parenthèses",
 					"templateId": "c32ebff9-7e10-400e-bc06-c376f6991ea8",
