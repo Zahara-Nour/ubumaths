@@ -2,14 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, rangement appliqué en prod._
+_Mis à jour le 2026-12-16, chantier clos._
 
-- **État** : #4191 mergée, `db:migrate` lancé par David (avec la migration sœur du chantier `series-1gen-second-degre`) ;
-  8 brouillons rangés et tagués, vus en prod · **Prochaine action** : après la relecture, lire le statut des
-  brouillons, donner `publier-lot.ts --dir scripts/questions/2-series-tableaux-croises --publier` (dépôt principal),
-  puis fichier des séries dans un worktree `series-seconde-tableaux-croises-fichier` · **En attente de David** :
-  relecture des 8 brouillons dans `/dev/modeles?noeud=2&statut=draft` · **Pièges** : 82101744 porte 9 erreurs gardées
-  · **Worktree** : aucun (celui du rangement retiré au merge).
+- **État** : clos. 8 modèles neufs publiés, 2 publiés complétés, 15 séries (14 + 1 de Préparation) enregistrées et
+  rattachées au modèle de chapitre (0 chapitre de classe lié : rien de publié dans une classe) · **Prochaine action** :
+  aucune · **En attente de David** : rien · **Worktree** : aucun (retiré au merge de la PR du fichier).
 
 ---
 
@@ -42,7 +39,7 @@ entrée », tous niveaux ; 20 exportés et lus variation par variation (scratchp
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-16)
 
-Données : [`questions/series-seconde-tableaux-croises-composition.py`](questions/series-seconde-tableaux-croises-composition.py)
+Données : [`questions/series-seconde-tableaux-croises-composition.py`](../../wip/questions/series-seconde-tableaux-croises-composition.py)
 (14 séries + 1 de Préparation, 77 + 6 items comptés par script, cartes comprises). Page à cocher :
 https://claude.ai/artifact/8D4amoX4mu2ci3n1PjTEeh
 
@@ -79,7 +76,7 @@ Tous `grades: ['2']`, un point chacun, **sur le nœud du modèle** (`node_id` de
 2-487 sur « tableau croisé d'effectifs » ; 2-384, 2-385 sur « fréquences marginales et conditionnelles »). Titres
 vérifiés absents de la prod le 2026-12-16 (voisin : « Cours : fréquence marginale ou conditionnelle ? », 1re G).
 Intention : `course` (C1 à C3), `method` (M1, M2), rien pour A1, P1, P2. Énoncés selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou plutôt que question ; aucun énoncé n'est une
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou plutôt que question ; aucun énoncé n'est une
 formule seule, donc pas d'`exerciseInstruction`. Pourcentages attendus entiers ou au dixième (dit dans la phrase),
 effectifs sous 10 000. Cartes, vrai/faux, choix simples : pas d'erreur prévue (cases écrites par l'auteur, outil
 n° 124), le piège de chaque option dans la correction. A1, P1, P2 : trois erreurs prévues par case d'écriture,
@@ -157,3 +154,13 @@ David, migration de rangement, relecture dans `/dev/modeles`, publication par Da
   David a lancé `db:migrate` : les deux appliquées. Prod : 4 modèles sous « tableau croisé d'effectifs » (2-383 ×2,
   2-386, 2-487), 4 sous « fréquences marginales et conditionnelles » (2-384 ×2, 2-385 ×2), tous brouillons. Seuls
   brouillons de 2de en prod : les 8 du lot.
+- 2026-12-16 : relecture validée par David ; simulation de `publier-lot` : 8 brouillons passent. Worktree du fichier ;
+  générateur `questions/series-seconde-tableaux-croises-fichier.py` → 15 séries, 83 items (77 + 6, comme la
+  composition). Essai local (chapitre d'essai dans « Seconde Locale » lié au vrai modèle, Préparation `source_id`
+  posée, 8 neufs publiés en local, 6 modèles pris par leur titre) : 15 enregistrées, rattachées, publiées ; relance :
+  rien d'écrit ; `pnpm voir --compte prof --ordi` : parties, groupes, bilans en fin de partie, Préparation dans sa
+  section, tableau du prof, 0 erreur de console.
+- 2026-12-16 : David a lancé `publier-lot --publier` (8/8 publiés) puis `creer-series-chapitre --publier` : 15 séries
+  enregistrées, 15 rattachées, 0 publication (aucun chapitre de classe lié). Vu en prod : 14 séries typées, toutes
+  avec notion et partie, 1 série dans la section « Préparation ». Préparations des années suivantes (1re G, 1re spé) :
+  aucune ligne n'attendait ce chapitre. Journal d'année coché, ligne « Préparations à revoir » écrite ; journal archivé.

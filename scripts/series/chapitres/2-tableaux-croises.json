@@ -1,0 +1,472 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Croiser deux caractères : les tableaux croisés",
+		"id": "2bd7ed41-9e2d-4a0f-af85-c648ecf52208"
+	},
+	"grade": "2",
+	"niveauxAcceptes": ["1_GEN", "1_TECHNO"],
+	"niveauxPreparation": ["6", "5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "a30320c3-02a5-48dc-9101-4a11ec929d91",
+			"title": "2nde · Tableau croisé d'effectifs · Cours",
+			"series_type": "course",
+			"notion": "tableau croisé d'effectifs",
+			"notion_node_id": "20901f3c-0801-4b82-9701-2bc81b72d608",
+			"group_name": "Tableau croisé d'effectifs",
+			"part_name": "Tableau croisé d'effectifs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le tableau croisé d'effectifs",
+					"templateId": "cb6d8de5-10c3-4477-bea7-cd5ed9883fad",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : tableau croisé, vrai ou faux",
+					"templateId": "82ffb442-389c-4789-9062-8000853aafef",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b5995ace-d713-4c36-af87-4b0427d70f41",
+			"title": "2nde · Tableau croisé d'effectifs · Méthodes",
+			"series_type": "methods",
+			"notion": "tableau croisé d'effectifs",
+			"notion_node_id": "20901f3c-0801-4b82-9701-2bc81b72d608",
+			"group_name": "Tableau croisé d'effectifs",
+			"part_name": "Tableau croisé d'effectifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : compléter un tableau croisé, quel calcul ?",
+					"templateId": "6543f7c7-c513-472a-9a92-4425488371fd",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "69b85e24-e6b3-4522-b691-c3d5fb64f721",
+			"title": "2nde · Tableau croisé d'effectifs · Applications",
+			"series_type": "applications",
+			"notion": "tableau croisé d'effectifs",
+			"notion_node_id": "20901f3c-0801-4b82-9701-2bc81b72d608",
+			"group_name": "Tableau croisé d'effectifs",
+			"part_name": "Tableau croisé d'effectifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tableau croisé : compter avec ET, OU, NON",
+					"templateId": "6fc7ef68-55aa-4bbe-a277-bbb2b3a22f5b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un tableau croisé d'effectifs",
+					"templateId": "eb0dcd85-af63-442c-9bf4-3848b15891ea",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter un tableau croisé par les effectifs",
+					"templateId": "89e928a4-e0bf-4ba7-a3b8-46ff8abae375",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "3769af68-58e1-4b01-87b1-45639471eb1e",
+			"title": "2nde · Fichier des individus · Applications",
+			"series_type": "applications",
+			"notion": "tableau croisé d'effectifs",
+			"notion_node_id": "20901f3c-0801-4b82-9701-2bc81b72d608",
+			"group_name": "Fichier des individus",
+			"part_name": "Tableau croisé d'effectifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tableau croisé d'après des données brutes",
+					"templateId": "2405ca31-d856-454d-9e1e-682ec371e088",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "abba9657-a14e-4fad-ad5e-9c56fe63bf35",
+			"title": "2nde · Fichier des individus · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "tableau croisé d'effectifs",
+			"notion_node_id": "20901f3c-0801-4b82-9701-2bc81b72d608",
+			"group_name": "Fichier des individus",
+			"part_name": "Tableau croisé d'effectifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Filtrer des individus avec ET, OU, NON, en Python",
+					"templateId": "82101744-ff4a-432e-bd5d-fb55cb16287b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Fréquence conditionnelle à partir de deux listes, en Python",
+					"templateId": "e5da67bb-79db-47c0-986e-02f99c195ecb",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d809285e-c0c3-4ba8-84db-13418ec31ba6",
+			"title": "2nde · Tableau croisé d'effectifs · Bilan",
+			"series_type": "review",
+			"notion": "tableau croisé d'effectifs",
+			"notion_node_id": "20901f3c-0801-4b82-9701-2bc81b72d608",
+			"group_name": null,
+			"part_name": "Tableau croisé d'effectifs",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Méthode : compléter un tableau croisé, quel calcul ?",
+					"templateId": "6543f7c7-c513-472a-9a92-4425488371fd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau croisé : compter avec ET, OU, NON",
+					"templateId": "6fc7ef68-55aa-4bbe-a277-bbb2b3a22f5b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : tableau croisé, vrai ou faux",
+					"templateId": "82ffb442-389c-4789-9062-8000853aafef",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un tableau croisé d'effectifs",
+					"templateId": "eb0dcd85-af63-442c-9bf4-3848b15891ea",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter un tableau croisé par les effectifs",
+					"templateId": "89e928a4-e0bf-4ba7-a3b8-46ff8abae375",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau croisé d'après des données brutes",
+					"templateId": "2405ca31-d856-454d-9e1e-682ec371e088",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "c24aaa4b-d08f-4972-97d8-f0f9c7126738",
+			"title": "2nde · Fréquences marginales et conditionnelles · Cours",
+			"series_type": "course",
+			"notion": "fréquences marginales et conditionnelles",
+			"notion_node_id": "794d04f6-7bf8-4694-9f1e-95e462adfe1c",
+			"group_name": "Fréquences marginales et conditionnelles",
+			"part_name": "Fréquences conditionnelles et marginales",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : fréquence marginale, fréquence conditionnelle",
+					"templateId": "9d7a9ec8-4f41-40e2-ab1b-0147ba9915e1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : fréquences conditionnelles, vrai ou faux",
+					"templateId": "9aef163b-c15b-43f9-8b03-ed89f7008f50",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : fréquence marginale ou conditionnelle ?",
+					"templateId": "0757d69d-2f87-4f25-aa62-ad1785fc35d8",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e77f4462-15e4-48eb-b810-351c208a3ed1",
+			"title": "2nde · Fréquences marginales et conditionnelles · Méthodes",
+			"series_type": "methods",
+			"notion": "fréquences marginales et conditionnelles",
+			"notion_node_id": "794d04f6-7bf8-4694-9f1e-95e462adfe1c",
+			"group_name": "Fréquences marginales et conditionnelles",
+			"part_name": "Fréquences conditionnelles et marginales",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : une phrase des médias, on divise par qui ?",
+					"templateId": "493cd55b-ab0b-4237-be6e-ac8aba6d0ce2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une fréquence conditionnelle",
+					"templateId": "ba16b4f4-65d2-4850-8a9c-2b543f8cb379",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une fréquence marginale",
+					"templateId": "d64946e4-9383-484b-a9e8-41c9d8e208c3",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4e945ab6-cf8f-4722-b389-bb1c37f6f4b3",
+			"title": "2nde · Fréquences marginales et conditionnelles · Applications",
+			"series_type": "applications",
+			"notion": "fréquences marginales et conditionnelles",
+			"notion_node_id": "794d04f6-7bf8-4694-9f1e-95e462adfe1c",
+			"group_name": "Fréquences marginales et conditionnelles",
+			"part_name": "Fréquences conditionnelles et marginales",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer une fréquence marginale",
+					"templateId": "62105594-17b0-4a0e-91e1-f5be360db13f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une fréquence conditionnelle",
+					"templateId": "ed96107e-a0ba-49a2-afad-e5c75d5c4c3e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter un tableau croisé avec une fréquence conditionnelle",
+					"templateId": "b6ab5599-6995-4eea-9701-cde577c43541",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "debbd0e5-12d9-416c-82d8-a522235baffb",
+			"title": "2nde · Fréquences marginales et conditionnelles · Problèmes",
+			"series_type": "problems",
+			"notion": "fréquences marginales et conditionnelles",
+			"notion_node_id": "794d04f6-7bf8-4694-9f1e-95e462adfe1c",
+			"group_name": "Fréquences marginales et conditionnelles",
+			"part_name": "Fréquences conditionnelles et marginales",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : un tableau croisé à partir d'un texte",
+					"templateId": "d4e19afb-35ca-4304-a75e-d3c51a8183ce",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "84fb36ef-cfb9-4e6d-a6ed-ba9d04fb8e67",
+			"title": "2nde · Comparer deux groupes · Cours",
+			"series_type": "course",
+			"notion": "Tableaux croisés",
+			"notion_node_id": "6924738e-9806-4033-98a9-44a4b9ff2a78",
+			"group_name": "Comparer deux groupes",
+			"part_name": "Fréquences conditionnelles et marginales",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : comparer deux groupes, vrai ou faux",
+					"templateId": "bb9b2cc5-306c-4196-bd77-c89b3b898bb6",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "aa8c126d-73c5-4a5a-a83b-52ffdbdb49c8",
+			"title": "2nde · Comparer deux groupes · Méthodes",
+			"series_type": "methods",
+			"notion": "Tableaux croisés",
+			"notion_node_id": "6924738e-9806-4033-98a9-44a4b9ff2a78",
+			"group_name": "Comparer deux groupes",
+			"part_name": "Fréquences conditionnelles et marginales",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quelle fréquence pour comparer deux groupes ?",
+					"templateId": "f60a9ce4-7051-4c43-b94b-17e51c40017f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "885e5e83-ef10-4d71-b36e-e4094a3f77b4",
+			"title": "2nde · Comparer deux groupes · Problèmes",
+			"series_type": "problems",
+			"notion": "Tableaux croisés",
+			"notion_node_id": "6924738e-9806-4033-98a9-44a4b9ff2a78",
+			"group_name": "Comparer deux groupes",
+			"part_name": "Fréquences conditionnelles et marginales",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : lire une statistique dans les deux sens",
+					"templateId": "89c00d7b-2e93-4c16-9fae-29b46dd97263",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : comparer deux groupes avec un tableau croisé",
+					"templateId": "b08b60c8-a486-45c5-8899-515cfa613c6b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux groupes à l'aide de diagrammes",
+					"templateId": "9bedbaf4-d5d1-4464-947d-19b8946452ab",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				}
+			]
+		},
+		{
+			"id": "91e14134-876d-4950-b413-3e9dd3d56d43",
+			"title": "2nde · Fréquences conditionnelles et marginales · Bilan",
+			"series_type": "review",
+			"notion": "Tableaux croisés",
+			"notion_node_id": "6924738e-9806-4033-98a9-44a4b9ff2a78",
+			"group_name": null,
+			"part_name": "Fréquences conditionnelles et marginales",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : fréquences conditionnelles, vrai ou faux",
+					"templateId": "9aef163b-c15b-43f9-8b03-ed89f7008f50",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : une phrase des médias, on divise par qui ?",
+					"templateId": "493cd55b-ab0b-4237-be6e-ac8aba6d0ce2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un tableau croisé à partir d'un texte",
+					"templateId": "d4e19afb-35ca-4304-a75e-d3c51a8183ce",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : lire une statistique dans les deux sens",
+					"templateId": "89c00d7b-2e93-4c16-9fae-29b46dd97263",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : fréquence marginale ou conditionnelle ?",
+					"templateId": "0757d69d-2f87-4f25-aa62-ad1785fc35d8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une fréquence conditionnelle",
+					"templateId": "ba16b4f4-65d2-4850-8a9c-2b543f8cb379",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une fréquence marginale",
+					"templateId": "d64946e4-9383-484b-a9e8-41c9d8e208c3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une fréquence marginale",
+					"templateId": "62105594-17b0-4a0e-91e1-f5be360db13f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une fréquence conditionnelle",
+					"templateId": "ed96107e-a0ba-49a2-afad-e5c75d5c4c3e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter un tableau croisé avec une fréquence conditionnelle",
+					"templateId": "b6ab5599-6995-4eea-9701-cde577c43541",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : comparer deux groupes, vrai ou faux",
+					"templateId": "bb9b2cc5-306c-4196-bd77-c89b3b898bb6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle fréquence pour comparer deux groupes ?",
+					"templateId": "f60a9ce4-7051-4c43-b94b-17e51c40017f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : comparer deux groupes avec un tableau croisé",
+					"templateId": "b08b60c8-a486-45c5-8899-515cfa613c6b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cb07e100-d632-4bec-9f53-ada6e30e899d",
+			"title": "2nde · Préparation · Fréquences et pourcentages (6e, 5e)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : exprimer une proportion en pourcentage",
+					"templateId": "278487f5-2652-4876-befd-d6441c8eb6cf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Exprimer une proportion en pourcentage",
+					"templateId": "ade95ae4-5374-4bb3-b31b-02b61e3c1ccc",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une fréquence",
+					"templateId": "21ebfb57-d44b-4be7-878e-d159fefda924",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Lis un tableau (grands nombres, décimaux, double entrée)",
+					"templateId": "c382e240-277c-44eb-a79d-e6a763daa8bf",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				}
+			]
+		}
+	]
+}
