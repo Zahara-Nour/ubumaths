@@ -2,18 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, PR 2 (#4200) ouverte._
+_Mis à jour le 2026-12-16, après #4200._
 
-- **État** : PR 1 (#4159, migration en prod), « été + libellé » (#4163) et borne de l'été à
-  100 jours (#4164) **mergées**. Code pas encore en prod : prochain `deploy:prod` (David).
-- **Prochaine action** : PR 2 (#4200, automatismes de 1re) relue, vue à l'écran, en attente de
-  merge (`pnpm pr:merger 4200`) ; ensuite, clore le chantier (versement, « Préparer le contrôle »
-  dans `futurs-chantiers.md`). E112 (Saisie en miroir sous WebKit) inscrit au registre.
+- **État** : tout le découpage validé est mergé : PR 1 (#4159, migration en prod), été + libellé
+  (#4163), borne de l'été (#4164), PR 2 automatismes de 1re (#4200). Code pas encore en prod :
+  prochain `deploy:prod` (David).
+- **Prochaine action** : clore le chantier : versement du durable (déjà dans
+  `docs/systeme/messagerie-et-moderation.md`), « Préparer le contrôle » (Q5, reporté) dans
+  `futurs-chantiers.md`, journal archivé.
 - **En attente de David** : rien.
-- **Pièges** : D54 ; la ligne révisions compte les cartes nouvelles des chapitres ; une séance
-  future est un brouillon masqué. Dossier restant `../ubumaths-wt-aujourd-hui` (`.svelte-kit`
-  seul) à supprimer à la main.
-- **Worktree / branche** : prochaine PR dans un worktree neuf depuis `origin/main`.
+- **Pièges** : D54 ; la ligne révisions compte les cartes nouvelles des chapitres ; une série
+  d'automatismes dont un modèle ne se génère pas reste affichée la journée ; E112 (Saisie en
+  miroir sous WebKit) au registre. Dossier `../ubumaths-wt-aujourd-hui` (`.svelte-kit` seul) à
+  supprimer à la main.
+- **Worktree / branche** : aucun (clôture = doc, direct sur `main`).
 
 ## Origine
 
