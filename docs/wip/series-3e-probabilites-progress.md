@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-15 : PR de rangement mergée (#4174), `db:migrate` à la
 - **État** : 15 brouillons en prod ; 7 publiés complétés ; migration de rangement mergée (#4174), seule en attente
   en prod (`migration list --linked`) · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod,
   relecture dans `/dev/modeles?noeud=3&statut=draft`, `publier-lot --publier` par David, puis fichier des séries
-  (worktree `series-3e-probabilites-fichier`, générateur prêt) · **En attente de David** : `pnpm db:migrate` depuis
+  (worktree `series-3e-probabilites-fichier`, générateur prêt) · **En attente de David** : relecture des 15 brouillons (migration appliquée) ; puis
   le dépôt principal · **Pièges en cours** : aucun · **Worktree / branche** : aucun (rangement retiré au merge).
 
 ---
@@ -220,3 +220,5 @@ probabilites-erreurs-3 --publier` par David : 7 modifiés, relus conformes. Migr
   rangés : 3-033 ×6, 3-034 ×2, 3-035 ×4, 3-051 ×3) ; `migrations-rangement-tags.test.ts` vert avec (808 passés),
   rouge sans (5 échecs) ; `security-auditor` : aucun finding bloquant, personne ne gagne ni ne perd d'accès.
 - 2026-12-15 : PR #4174 (rangement) mergée ; seule `20261215215228` en attente en prod.
+- 2026-12-16 : migration appliquée par le `db:migrate` d’une autre session (celui de David : « up to date ») ; 15 rangés
+  et tagués en prod. Relecture demandée à David.
