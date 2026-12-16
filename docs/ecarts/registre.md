@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V313 · L206 · M80 · C70 · D55 · T45 · E111
+Derniers numéros : V314 · L206 · M80 · C70 · D55 · T45 · E111
 
 ## Écarts
 
@@ -687,3 +687,4 @@ Derniers numéros : V313 · L206 · M80 · C70 · D55 · T45 · E111
 - L206 · bug latent · calculatrice · test K7-N3 de calculatrice.svelte.test.ts (f(x) = … sur f demande « Remplacer f ») rouge au hasard en CI (PR #4183, shard 1/2), vert en local · preuve : à la main · à faire
 - V312 · bug visible · questions · Modèle publié aab8e41c (1re spé, « Polynôme s'annulant en deux réels donnés »), variation 4 : deux erreurs prévues déjà en prod valent la bonne réponse sur certains tirages (« a non cherché » quand a = 1, « signes » quand r = −s) ; le juge les ignore (une réponse juste n'est jamais une erreur), mais l'élève perd le message. Relevé par le chantier series-1gen-second-degre, 2026-12-16 · preuve : à la main · à faire
 - V313 · bug visible · grapheur (analyse) · une fonction par morceaux (« x^2-1 pour x < 2, 5-x sinon ») n'a aucun zéro ni extremum marqué dans la vue Graphe (zéros −1, 1, 5 et minimum en (0 ; −1) absents) ; probablement la question .solve / .variations au registre, qui ne lit pas l'écriture { … si … } (vu au lot grapheur de doc-en-clair, 2026-12-16) · preuve : à la main · à faire
+- V314 · bug visible · dictionnaire · sur /glossaire, certains thèmes s'affichent sous leur nom technique, sans accent ni espace (« operations », « racines-carrees », « calcul-littéral »), à côté de thèmes bien écrits (« géométrie », « équations ») ; et l'étiquette « Niveau : » se coupe sur deux lignes sur ordinateur · preuve : à la main · à faire
