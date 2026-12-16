@@ -6,8 +6,10 @@
 	"grade": "1_GEN",
 	"niveauxAcceptes": ["1_SPE", "1_TECHNO", "2"],
 	"niveauxPreparation": ["2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "74cd4576-ffc0-4681-a375-e94e05506ca9",
 			"title": "1ère G · Allure de la parabole · Cours",
 			"series_type": "course",
 			"notion": "parabole",
@@ -45,6 +47,7 @@
 			]
 		},
 		{
+			"id": "95d0f706-64ba-4a20-a754-98ad43659cf3",
 			"title": "1ère G · Allure de la parabole · Applications",
 			"series_type": "applications",
 			"notion": "parabole",
@@ -82,6 +85,7 @@
 			]
 		},
 		{
+			"id": "10a07d22-9398-4197-8bd3-9244c45df8cf",
 			"title": "1ère G · Axe de symétrie et sommet · Cours",
 			"series_type": "course",
 			"notion": "parabole",
@@ -99,6 +103,7 @@
 			]
 		},
 		{
+			"id": "cd110676-caa9-44af-aab3-8ea53c51ba64",
 			"title": "1ère G · Axe de symétrie et sommet · Méthodes",
 			"series_type": "methods",
 			"notion": "parabole",
@@ -122,6 +127,7 @@
 			]
 		},
 		{
+			"id": "27c4472d-1b43-47f6-93ab-7f234e6ba1da",
 			"title": "1ère G · Axe de symétrie et sommet · Applications",
 			"series_type": "applications",
 			"notion": "parabole",
@@ -158,6 +164,7 @@
 			]
 		},
 		{
+			"id": "711dfb86-27be-41d5-9dbe-ba7208af8cd2",
 			"title": "1ère G · Tableau de variation · Applications",
 			"series_type": "applications",
 			"notion": "parabole",
@@ -195,6 +202,7 @@
 			]
 		},
 		{
+			"id": "82e52b87-313c-4b65-927a-cd6faac6ec00",
 			"title": "1ère G · Modéliser par une parabole · Problèmes",
 			"series_type": "problems",
 			"notion": "parabole",
@@ -224,6 +232,7 @@
 			]
 		},
 		{
+			"id": "eab98147-fe13-4cf8-a3f7-decb55e8d05d",
 			"title": "1ère G · La parabole · Bilan",
 			"series_type": "review",
 			"notion": "parabole",
@@ -361,6 +370,7 @@
 			]
 		},
 		{
+			"id": "aaeb7f45-21e3-4e5e-adf4-8fb6480c915d",
 			"title": "1ère G · Racines · Cours",
 			"series_type": "course",
 			"notion": "racines",
@@ -399,6 +409,7 @@
 			]
 		},
 		{
+			"id": "730477a9-06c5-4629-809b-6e8e9c0e62f9",
 			"title": "1ère G · Racines · Applications",
 			"series_type": "applications",
 			"notion": "racines",
@@ -442,6 +453,7 @@
 			]
 		},
 		{
+			"id": "37cc441a-0d95-46a9-8c9a-4292efa8734b",
 			"title": "1ère G · Signe · Cours",
 			"series_type": "course",
 			"notion": "signe",
@@ -472,6 +484,7 @@
 			]
 		},
 		{
+			"id": "4bc36d4a-49da-4766-b555-68fb4a69e0d5",
 			"title": "1ère G · Signe · Méthodes",
 			"series_type": "methods",
 			"notion": "signe",
@@ -495,6 +508,7 @@
 			]
 		},
 		{
+			"id": "0716af89-d99e-4d23-8043-ac0fb9838284",
 			"title": "1ère G · Signe · Applications",
 			"series_type": "applications",
 			"notion": "signe",
@@ -525,6 +539,7 @@
 			]
 		},
 		{
+			"id": "d5caf097-c76f-4062-9ef2-b61878fa60e4",
 			"title": "1ère G · Signe lu sur une courbe · Applications",
 			"series_type": "applications",
 			"notion": "signe",
@@ -548,6 +563,7 @@
 			]
 		},
 		{
+			"id": "2fa02bda-562e-49d3-86d2-8804a8778f0a",
 			"title": "1ère G · Signe en situation · Problèmes",
 			"series_type": "problems",
 			"notion": "signe",
@@ -565,6 +581,7 @@
 			]
 		},
 		{
+			"id": "59af6454-663f-4e49-bcb9-66ef38932b23",
 			"title": "1ère G · Racines et signe · Bilan",
 			"series_type": "review",
 			"notion": "Fonctions",
@@ -675,6 +692,7 @@
 			]
 		},
 		{
+			"id": "0eb3bc49-f709-40f0-b174-30170ba837cf",
 			"title": "1ère G · Préparation · Fonction carré",
 			"section": "Préparation",
 			"items": [
@@ -715,6 +733,7 @@
 			]
 		},
 		{
+			"id": "7fdb95e0-52f6-41c3-a5ae-74854bebf3d6",
 			"title": "1ère G · Préparation · Produit nul et signe d'un produit",
 			"section": "Préparation",
 			"items": [
