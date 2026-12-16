@@ -2,14 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, fichier des séries prêt, essai local fait._
+_Mis à jour le 2026-12-16, chantier clos._
 
-- **État** : 8 neufs rangés et relus (« je valide » de David) ; fichier `scripts/series/chapitres/2-tableaux-croises.json`
-  généré (15 séries, 83 items), essai local réussi, commité sur la branche du fichier · **Prochaine action** : quand
-  les 8 sont publiés, simulation contre la prod, puis `creer-series-chapitre --publier` par David (chemins absolus du
-  worktree), vérification en prod, PR, merge, fin de chantier (§ 6 du skill) · **En attente de David** :
-  `publier-lot.ts --dir scripts/questions/2-series-tableaux-croises --publier` (dépôt principal) · **Pièges** : 82101744
-  porte 9 erreurs gardées · **Worktree** : `../ubumaths-wt-series-seconde-tableaux-croises-fichier`.
+- **État** : clos. 8 modèles neufs publiés, 2 publiés complétés, 15 séries (14 + 1 de Préparation) enregistrées et
+  rattachées au modèle de chapitre (0 chapitre de classe lié : rien de publié dans une classe) · **Prochaine action** :
+  aucune · **En attente de David** : rien · **Worktree** : aucun (retiré au merge de la PR du fichier).
 
 ---
 
@@ -42,7 +39,7 @@ entrée », tous niveaux ; 20 exportés et lus variation par variation (scratchp
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-16)
 
-Données : [`questions/series-seconde-tableaux-croises-composition.py`](questions/series-seconde-tableaux-croises-composition.py)
+Données : [`questions/series-seconde-tableaux-croises-composition.py`](../../wip/questions/series-seconde-tableaux-croises-composition.py)
 (14 séries + 1 de Préparation, 77 + 6 items comptés par script, cartes comprises). Page à cocher :
 https://claude.ai/artifact/8D4amoX4mu2ci3n1PjTEeh
 
@@ -163,3 +160,7 @@ David, migration de rangement, relecture dans `/dev/modeles`, publication par Da
   posée, 8 neufs publiés en local, 6 modèles pris par leur titre) : 15 enregistrées, rattachées, publiées ; relance :
   rien d'écrit ; `pnpm voir --compte prof --ordi` : parties, groupes, bilans en fin de partie, Préparation dans sa
   section, tableau du prof, 0 erreur de console.
+- 2026-12-16 : David a lancé `publier-lot --publier` (8/8 publiés) puis `creer-series-chapitre --publier` : 15 séries
+  enregistrées, 15 rattachées, 0 publication (aucun chapitre de classe lié). Vu en prod : 14 séries typées, toutes
+  avec notion et partie, 1 série dans la section « Préparation ». Préparations des années suivantes (1re G, 1re spé) :
+  aucune ligne n'attendait ce chapitre. Journal d'année coché, ligne « Préparations à revoir » écrite ; journal archivé.

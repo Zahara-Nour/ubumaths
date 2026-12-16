@@ -6,8 +6,10 @@
 	"grade": "2",
 	"niveauxAcceptes": ["1_GEN", "1_TECHNO"],
 	"niveauxPreparation": ["6", "5"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "a30320c3-02a5-48dc-9101-4a11ec929d91",
 			"title": "2nde · Tableau croisé d'effectifs · Cours",
 			"series_type": "course",
 			"notion": "tableau croisé d'effectifs",
@@ -31,6 +33,7 @@
 			]
 		},
 		{
+			"id": "b5995ace-d713-4c36-af87-4b0427d70f41",
 			"title": "2nde · Tableau croisé d'effectifs · Méthodes",
 			"series_type": "methods",
 			"notion": "tableau croisé d'effectifs",
@@ -48,6 +51,7 @@
 			]
 		},
 		{
+			"id": "69b85e24-e6b3-4522-b691-c3d5fb64f721",
 			"title": "2nde · Tableau croisé d'effectifs · Applications",
 			"series_type": "applications",
 			"notion": "tableau croisé d'effectifs",
@@ -77,6 +81,7 @@
 			]
 		},
 		{
+			"id": "3769af68-58e1-4b01-87b1-45639471eb1e",
 			"title": "2nde · Fichier des individus · Applications",
 			"series_type": "applications",
 			"notion": "tableau croisé d'effectifs",
@@ -94,6 +99,7 @@
 			]
 		},
 		{
+			"id": "abba9657-a14e-4fad-ad5e-9c56fe63bf35",
 			"title": "2nde · Fichier des individus · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "tableau croisé d'effectifs",
@@ -117,6 +123,7 @@
 			]
 		},
 		{
+			"id": "d809285e-c0c3-4ba8-84db-13418ec31ba6",
 			"title": "2nde · Tableau croisé d'effectifs · Bilan",
 			"series_type": "review",
 			"notion": "tableau croisé d'effectifs",
@@ -164,6 +171,7 @@
 			]
 		},
 		{
+			"id": "c24aaa4b-d08f-4972-97d8-f0f9c7126738",
 			"title": "2nde · Fréquences marginales et conditionnelles · Cours",
 			"series_type": "course",
 			"notion": "fréquences marginales et conditionnelles",
@@ -193,6 +201,7 @@
 			]
 		},
 		{
+			"id": "e77f4462-15e4-48eb-b810-351c208a3ed1",
 			"title": "2nde · Fréquences marginales et conditionnelles · Méthodes",
 			"series_type": "methods",
 			"notion": "fréquences marginales et conditionnelles",
@@ -222,6 +231,7 @@
 			]
 		},
 		{
+			"id": "4e945ab6-cf8f-4722-b389-bb1c37f6f4b3",
 			"title": "2nde · Fréquences marginales et conditionnelles · Applications",
 			"series_type": "applications",
 			"notion": "fréquences marginales et conditionnelles",
@@ -251,6 +261,7 @@
 			]
 		},
 		{
+			"id": "debbd0e5-12d9-416c-82d8-a522235baffb",
 			"title": "2nde · Fréquences marginales et conditionnelles · Problèmes",
 			"series_type": "problems",
 			"notion": "fréquences marginales et conditionnelles",
@@ -268,6 +279,7 @@
 			]
 		},
 		{
+			"id": "84fb36ef-cfb9-4e6d-a6ed-ba9d04fb8e67",
 			"title": "2nde · Comparer deux groupes · Cours",
 			"series_type": "course",
 			"notion": "Tableaux croisés",
@@ -285,6 +297,7 @@
 			]
 		},
 		{
+			"id": "aa8c126d-73c5-4a5a-a83b-52ffdbdb49c8",
 			"title": "2nde · Comparer deux groupes · Méthodes",
 			"series_type": "methods",
 			"notion": "Tableaux croisés",
@@ -302,6 +315,7 @@
 			]
 		},
 		{
+			"id": "885e5e83-ef10-4d71-b36e-e4094a3f77b4",
 			"title": "2nde · Comparer deux groupes · Problèmes",
 			"series_type": "problems",
 			"notion": "Tableaux croisés",
@@ -332,6 +346,7 @@
 			]
 		},
 		{
+			"id": "91e14134-876d-4950-b413-3e9dd3d56d43",
 			"title": "2nde · Fréquences conditionnelles et marginales · Bilan",
 			"series_type": "review",
 			"notion": "Tableaux croisés",
@@ -421,6 +436,7 @@
 			]
 		},
 		{
+			"id": "cb07e100-d632-4bec-9f53-ada6e30e899d",
 			"title": "2nde · Préparation · Fréquences et pourcentages (6e, 5e)",
 			"section": "Préparation",
 			"items": [
