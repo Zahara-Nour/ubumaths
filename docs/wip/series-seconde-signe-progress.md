@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, PR du lot ouverte._
+_Mis à jour le 2026-12-16, brouillons créés en prod, migration de rangement écrite._
 
-- **État** : lot écrit et vérifié (13 neufs, 8 publiés complétés), PR du lot en cours · **Prochaine action** : après
-  le merge, worktree de rangement : David lance `create-questions --publier` puis `update-published-questions --lot
-series-2de-signe --publier` ; migration de rangement · **En attente de David** : ces deux écritures en prod ·
-  **Pièges** : bilan 1 rangé sous « tableau de signes » (validé) ; 10 variations de tableaux de signes reçoivent des
-  `blanks` vides (nécessaires aux erreurs prévues) · **Worktree / branche** : `../ubumaths-wt-series-seconde-signe`,
-  `feat/series-seconde-signe`.
+- **État** : 13 brouillons en prod (ids commités), 8 publiés complétés (erreurs prévues vérifiées en prod) ; migration
+  `20261216064626_questions_2de_series_signe_rangement_tags.sql` (13/13 rangés), test vert avec, 5 échecs sans ·
+  **Prochaine action** : `security-auditor`, PR, merge, puis `db:migrate` par David (depuis le dépôt principal),
+  rangement vérifié en prod, relecture dans `/dev/modeles?noeud=2&statut=draft` · **En attente de David** : rien
+  avant le merge · **Pièges** : bilan 1 rangé sous « tableau de signes » (validé) ; 10 variations de tableaux de signes
+  reçoivent des `blanks` vides · **Worktree / branche** : `../ubumaths-wt-series-seconde-signe-rangement`,
+  `feat/series-seconde-signe-rangement`.
 
 ---
 
@@ -150,3 +151,8 @@ simulation, essai en base locale, brouillons créés en prod par David, migratio
   pour une pente ±1 : 58 %). Contrôle de diff : seuls `expectedErrors`, des `blanks` vides sur les 10 variations à
   tableau (sans eux, « Blank count mismatch ») et des specs ajoutées. Simulation : 8 cibles, aucun refus. Conflit
   avec `main` dans `update-published-questions.ts` résolu en gardant tous les lots, simulation rejouée.
+- 2026-12-15 : #4173 mergée (CI verte). Worktree de rangement `ubumaths-wt-series-seconde-signe-rangement` ; simulation
+  `create-questions` : 13 à créer. Commandes d'écriture en prod données à David.
+- 2026-12-16 : David a lancé les deux écritures : 13 brouillons créés (draft, grades 2, ids écrits et commités) ; 8
+  publiés modifiés (variations, testSpecs ; erreurs prévues relues en prod). Migration de rangement générée (13/13) :
+  test d'intégration vert avec, 5 échecs sans.
