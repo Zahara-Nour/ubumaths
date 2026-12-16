@@ -1344,10 +1344,12 @@ function listeDeChoix(
 	const enBloc = (contenu: string) => contenu.trimStart().startsWith('```');
 	const avec = (marque: string, c: string) => `${marque}${enBloc(c) ? '\n\n' : ' '}${c}`;
 	if (forme === 'cases') {
-		// Une case par choix ; au corrigé la bonne cochée, son texte en gras (un bloc reste tel quel)
+		// Une case par choix ; au corrigé la bonne cochée, son texte en gras — sauf un bloc, ou un
+		// texte qui a déjà un `*` (« **x** et y » donnerait « ****x** et y** ») : la case cochée suffit
+		const enGras = (c: string) => (enBloc(c) || c.includes('*') ? c : `**${c}**`);
 		const liste = contenus.map((c) => avec('☐', c)).join('\n\n');
 		const corrige = contenus
-			.map((c, i) => (bons.has(i) ? avec('☑', enBloc(c) ? c : `**${c}**`) : avec('☐', c)))
+			.map((c, i) => (bons.has(i) ? avec('☑', enGras(c)) : avec('☐', c)))
 			.join('\n\n');
 		return { liste, corrige };
 	}

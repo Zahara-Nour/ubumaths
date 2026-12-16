@@ -51,7 +51,18 @@ const melange = {
 	]
 } as unknown as QuestionTemplate;
 
-const modeles = new Map([alignes, mixte, melange].map((t) => [t.id, t]));
+const gras = {
+	...base,
+	id: 'gras',
+	variations: [
+		{
+			statement: 'Choisis.\n\n```choix\nmelanger: non\n- **un** et deux\n- trois\n```',
+			blanks: [{ expectedAnswer: '0' }]
+		}
+	]
+} as unknown as QuestionTemplate;
+
+const modeles = new Map([alignes, mixte, melange, gras].map((t) => [t.id, t]));
 
 describe('buildSerie — case choix', () => {
 	it('énoncé : la liste a) b) à la place du bloc ; corrigé : la bonne réponse', () => {
@@ -112,6 +123,13 @@ describe('buildSerie — case choix en cases à cocher (option `choix: cases`)',
 		const corriges = [...serie.solution.matchAll(/(☐|☑) \**([A-D])/g)].map((m) => m[2]);
 		expect(corriges).toEqual(affiches);
 		expect(serie.solution).toContain('☑ **D**');
+	});
+
+	it('choix déjà en gras : cochée, sans gras ajouté (pas de « **** »)', () => {
+		const serie = buildSerie(modeles, [{ templateId: 'gras', seed: 1 }], cases);
+		expect(serie.solution).toContain('☑ **un** et deux');
+		expect(serie.solution).not.toContain('****');
+		expect(serie.solution).toContain('☐ trois');
 	});
 
 	it('sans option : les lettres, comme avant', () => {
