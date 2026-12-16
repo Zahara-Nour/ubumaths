@@ -5,7 +5,8 @@
 - **État** : PR 1 (#4183), migration de remplissage (#4194) et PR 2, filtre « Intention » du
   catalogue (#4199), mergées le 2026-12-16. Rien en prod (ni `deploy:prod`, ni `db:migrate`).
 - **Prochaine action** : PR 3, retrait de `courseQuestion` (lecture de repli, Zod, filtre admin
-  `COURSE_QUESTION_FILTER`), **seulement après** `db:migrate` en prod ; phase 0 à écrire.
+  `COURSE_QUESTION_FILTER`, 840 JSON), **seulement après** `db:migrate` en prod ; phase 0 écrite
+  (§ 8), questions Q1–Q3 posées à David.
 - **En attente de David** : `deploy:prod` (livre PR 1 et PR 2), **puis seulement** `db:migrate` depuis
   `main` (l'éditeur JSON du code en prod refuse une clé `intent`).
 - **Pièges** : faux PostgREST des tests admin = `eq` seulement. Test K7-N3 de la calculatrice rouge au
@@ -175,3 +176,50 @@ F8, F9) dans `__tests__/catalogue-filtre-intention.svelte.test.ts`.
   (iPhone : chapitre vide dit), 0 erreur de console. Remarque : avec une intention, la vue Programme
   peut s'ouvrir sur un premier chapitre vide.
 - Doc : `systeme/questions.md`.
+
+## 8. Phase 0 — PR 3 : retrait de `courseQuestion` (à valider)
+
+Préalable : `deploy:prod` (PR 1 + PR 2) puis `db:migrate` du remplissage. Avant, rien de cette PR
+n'est mergé : un modèle sans `intent` qui porte encore `courseQuestion` deviendrait Application.
+
+Constat (2026-12-16) : `courseQuestion` est lu par `readIntent` (repli), accepté par les deux Zod
+d'options, cherché par `COURSE_QUESTION_FILTER` (filtre admin `?courseQuestion=1`), et porté par
+**840 fichiers JSON** de `scripts/questions/` (tous avec un `id`). `update-published-questions.ts`
+réécrit `options` depuis le fichier : relancer un ancien lot **effacerait l'intention** du modèle.
+
+Nominal
+
+- **R1** `readIntent` ne lit plus que `options.intent` et la carte de cours (carte sans intention →
+  Cours). `courseQuestion: true` seul → Application.
+- **R2** `COURSE_QUESTION_FILTER` = carte de cours OU intention `course`/`method` (plus de
+  `courseQuestion`). Filtre admin « Questions de cours » inchangé à l'écran.
+- **R3** Fichiers JSON : chaque fichier qui porte `courseQuestion` reçoit l'`intent` **lu en prod**
+  pour son `id` (après `db:migrate`), et perd `courseQuestion`. Fichier dont l'`id` n'est pas en
+  base : `intent` déduit comme la migration (titre « Méthode : » → method, sinon course), listé.
+- **R4** Doc : `systeme/questions.md`, `systeme/dictionnaire.md` (plus d'« ancien marqueur »), ADR
+  0057 (statut : transition finie).
+
+Limite
+
+- **R5** Modèle en base qui garde la clé `courseQuestion` à côté de `intent` : voir Q1.
+- **R6** Ancien lien admin `?courseQuestion=1` : voir Q2.
+
+Erreur
+
+- **R7** Après la PR, un JSON ou un enregistrement qui porte `courseQuestion` : voir Q1 (refusé 400
+  par le schéma strict, ou ignoré).
+
+Questions à David
+
+- **Q1** La clé `courseQuestion` reste dans `options` de ~800 modèles en base. (a) Une migration la
+  retire (perte d'une donnée devenue inutile, rollback : la remettre où `intent` = course) ; Zod la
+  refuse ensuite. (b) On la laisse dormir en base ; Zod l'accepte encore mais le code l'ignore et
+  l'éditeur l'efface à l'enregistrement. Reco : (a), dans une PR à part après le `deploy:prod` de
+  la PR 3 (destructive → après le déploiement du code qui ne la lit plus).
+- **Q2** Paramètre `?courseQuestion=1` du filtre admin : (a) le garder tel quel ; (b) le renommer
+  `?cours=1`. Reco : (a), rien à gagner.
+- **Q3** R3 (réécrire les 840 JSON depuis la prod) : d'accord ? Alternative : ne pas y toucher et
+  faire refuser `courseQuestion` par `update-published-questions.ts`. Reco : R3.
+
+Agents : moi pour le code (~8 fichiers + script de réécriture des JSON) ; revue `code-reviewer`
+(Sonnet). Diff de 840 JSON : vérifier `pr:merger` (> 20 000 lignes ?).
