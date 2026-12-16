@@ -14,11 +14,10 @@
 	import FlashCard from '#lib/components/questions/FlashCard.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { page } from '$app/state';
-	import type { QuestionInstance } from '#lib/questions/types.ts';
 	import type { StudentAnswer } from '#lib/utils/answer-validator.ts';
 	import {
 		REAL_CASES,
-		instanceOf,
+		drawOf,
 		recordedAnswer,
 		recordedStates,
 		templateOf,
@@ -59,10 +58,21 @@
 
 	// Variables
 	const params = page.url.searchParams;
-	let group = $state(params.get('famille') ?? 'Choix');
-	let kind = $state(params.get('sorte') ?? ALL);
-	let mode = $state(params.get('mode') ?? ALL);
-	// Saisie : retournable seulement après « Valider », comme dans `TypingSeries`
+	const askedGroup = params.get('famille');
+	const askedKind = params.get('sorte');
+	const askedMode = params.get('mode');
+	// Une sorte demandée seule : toutes les familles, pour qu'elle soit trouvée
+	let group = $state(
+		askedGroup && GROUP_ITEMS.some((i) => i.value === askedGroup)
+			? askedGroup
+			: askedKind
+				? ALL
+				: 'Choix'
+	);
+	let kind = $state(askedKind && REAL_CASES.some((c) => c.id === askedKind) ? askedKind : ALL);
+	let mode = $state(askedMode && MODE_ITEMS.some((i) => i.value === askedMode) ? askedMode : ALL);
+	// Saisie : retournable seulement après « Valider », comme dans `TypingSeries` ; une carte
+	// retirée par un filtre repart vierge à son retour, son « validé » aussi (`keepShown`)
 	let submitted = $state<Record<string, boolean>>({});
 
 	const kindItems = $derived([
@@ -76,9 +86,6 @@
 		REAL_CASES.filter(
 			(c) => (group === ALL || c.group === group) && (kind === ALL || c.id === kind)
 		)
-	);
-	const instances = $derived(
-		new Map<string, QuestionInstance>(shown.map((c) => [c.id, instanceOf(c)]))
 	);
 
 	// Functions
@@ -96,8 +103,15 @@
 		return all.filter((s) => mode === ALL || s.mode === mode);
 	}
 
+	/** Après un filtre : « validé » gardé seulement pour les cartes encore montées */
+	function keepShown() {
+		const keys = new Set(shown.flatMap((item) => situationsOf(item).map((s) => s.key)));
+		submitted = Object.fromEntries(Object.entries(submitted).filter(([key]) => keys.has(key)));
+	}
+
 	function changeGroup() {
 		kind = ALL;
+		keepShown();
 	}
 </script>
 
@@ -124,6 +138,7 @@
 			type="single"
 			items={kindItems}
 			bind:value={kind}
+			onValueChange={keepShown}
 			fitContent
 		/>
 		<MySelect
@@ -131,12 +146,13 @@
 			type="single"
 			items={MODE_ITEMS}
 			bind:value={mode}
+			onValueChange={keepShown}
 			fitContent
 		/>
 	</div>
 
 	{#each shown as item (item.id)}
-		{@const instance = instances.get(item.id)}
+		{@const draw = drawOf(item)}
 		<article class="space-y-3 border-t pt-4" data-cas={item.id}>
 			<header>
 				<h3 class="text-lg font-semibold">{item.group} · {item.kind}</h3>
@@ -144,7 +160,10 @@
 					Modèle « {templateOf(item.id).title} » ({item.id}) · réponse fausse jouée : {item.wrongNote}
 				</p>
 			</header>
-			{#if instance}
+			{#if 'error' in draw}
+				<p class="text-sm text-destructive">Tirage impossible : {draw.error}</p>
+			{:else}
+				{@const instance = draw.instance}
 				<div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
 					{#each situationsOf(item) as situation (situation.key)}
 						<div class="space-y-2" data-situation={situation.key}>
@@ -164,5 +183,7 @@
 				</div>
 			{/if}
 		</article>
+	{:else}
+		<p class="text-sm text-muted-foreground">Aucune carte pour ces filtres.</p>
 	{/each}
 </section>

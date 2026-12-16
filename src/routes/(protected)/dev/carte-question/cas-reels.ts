@@ -413,6 +413,23 @@ export function instanceOf(item: RealCase): QuestionInstance {
 	return result.instance;
 }
 
+/** Tirage gardé par cas : la carte reçoit toujours le MÊME objet (son état y est attaché) */
+const drawn = new Map<string, { instance: QuestionInstance } | { error: string }>();
+
+/** La question d'un cas pour le banc ; un tirage raté devient un message, sans casser la page */
+export function drawOf(item: RealCase): { instance: QuestionInstance } | { error: string } {
+	let result = drawn.get(item.id);
+	if (!result) {
+		try {
+			result = { instance: instanceOf(item) };
+		} catch (error) {
+			result = { error: error instanceof Error ? error.message : String(error) };
+		}
+		drawn.set(item.id, result);
+	}
+	return result;
+}
+
 /** Les états enregistrés d'un cas : « en partie juste » seulement s'il y en a un */
 export function recordedStates(item: RealCase): RecordedState[] {
 	return item.partial ? ['juste', 'fausse', 'partielle', 'vide'] : ['juste', 'fausse', 'vide'];
