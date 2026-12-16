@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, banc étendu de la carte en PR (#4197)._
+_Mis à jour le 2026-12-16, banc étendu de la carte mergé (#4197)._
 
-- **État** : étapes 1, 2, 3a, 3b, 3c et retouches de la carte (#4166, #4169, #4175) mergées. **Banc étendu** (#4197, demandé par David) : `/dev/carte-question` montre `FlashCard` sur **36 vrais modèles publiés** (instantanés `modeles-reels/`, graine fixe, `cas-reels.ts`), un par sorte de case (Choix, Cases, Calcul, Gestes), chacun en Flash-card, Saisie et résultat d'un contrôle (juste, fausse typique, en partie juste, sans réponse) ; filtres famille / sorte / mode, aussi par l'adresse (`?famille=Gestes&sorte=d0f7d7a8&mode=controle`) ; verdicts prouvés par `cas-reels.test.ts`
-- **Prochaine action** : si #4197 n'est pas encore mergée, merger à la main (`gh pr merge 4197 --merge`) dès la CI verte, **sans `pnpm pr:merger`** (il retirerait le worktree du serveur de test) ; puis **David parcourt le banc, famille par famille**, et retouches au fil de ses remarques ; PUIS **3d** (phase 0 par situation)
+- **État** : étapes 1, 2, 3a, 3b, 3c et retouches de la carte (#4166, #4169, #4175) mergées. **Banc étendu** (#4197 mergée, demandé par David) : `/dev/carte-question` montre `FlashCard` sur **36 vrais modèles publiés** (instantanés `modeles-reels/`, graine fixe, `cas-reels.ts`), un par sorte de case (Choix, Cases, Calcul, Gestes), chacun en Flash-card, Saisie et résultat d'un contrôle (juste, fausse typique, en partie juste, sans réponse) ; filtres famille / sorte / mode, aussi par l'adresse (`?famille=Gestes&sorte=d0f7d7a8&mode=controle`) ; verdicts prouvés par `cas-reels.test.ts`
+- **Prochaine action** : **David parcourt le banc** (`/dev/carte-question`, lien :8445), famille par famille, et retouches au fil de ses remarques ; PUIS **3d** (phase 0 par situation)
 - **Défauts déjà vus sur le banc (pour 3d)** : (1) **figure à compléter, contrôle juste affiché ✗** : la carte ouverte au verso juge avant que la vue de la figure (chargée à la demande, `FigureBlock.svelte`) ait chargé `construction/positions-setup.ts` → le juge ne connaît pas les points ; à charger par la carte (ou le juge) elle-même ; (2) verso d'une opération posée très haut et vide en dessous (hauteur = celle du recto) ; (3) « Ta réponse : …… » sans réponse
 - **En attente de David** : son tour du banc ; Q2, Q4, Q5 plus tard
 - **Pièges en cours** : `answer` arrivée APRÈS le montage non testée (revue 3c, point 3) ; ne pas refaire l'ADR 0017 ni Q91–Q101 ; vocabulaire R9 ; parler à David **par situation** ; tests du juge des figures : importer `positions-setup.ts` ; le journal vit sur `main`
-- **Worktrees** : `ubumaths-wt-corrections-modeles-3d` (branche `feat/corrections-3d-suite-2`, PR #4197) porte le **serveur de test de David, port 5178** (`pnpm lien` :8445) ; s'il ne répond plus : `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5178 --strictPort --host 0.0.0.0` ; `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, périmé) ; dossier résiduel `ubumaths-wt-corrections-modeles-3c` à effacer par David
+- **Worktrees** : `ubumaths-wt-corrections-modeles-3d` (branche `feat/corrections-3d-suite-2`, #4197 mergée : la reprendre neuve depuis `origin/main` pour la suite) porte le **serveur de test de David, port 5178** (`pnpm lien` :8445) ; s'il ne répond plus : `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5178 --strictPort --host 0.0.0.0` ; `ubumaths-wt-corrections-modeles` (`feat/corrections-demo`, périmé) ; dossier résiduel `ubumaths-wt-corrections-modeles-3c` à effacer par David
 
 ## Origine
 
@@ -294,6 +294,7 @@ Questions (recommandation en premier) :
 
 ## Journal
 
+- 2026-12-16 : #4197 mergée (banc), après #4198 (vite 8.3.8, faille critique GHSA-p4f5-76q4-ffq7 qui rougissait Security Audit) ; node_modules du worktree 3d déjà en vite 8.3.8, serveur 5178 à redémarrer quand David le permet.
 - 2026-12-16 : phase 0 du banc étendu validée par David (vrais modèles recopiés de la prod, réponses fausses typiques, en partie juste ; recommandations Q1 (a), Q2 + tableau et énoncé long, Q3) ; 36 modèles exportés, banc et test (PR #4197) ; défaut vu : verdict d’une figure au verso sans `positions-setup`.
 - 2026-12-15 : David suit mes recos : formule seule sur sa ligne centrée **sur la carte seulement** (pas dans tout le site) → #4175 ; choix 3c **validés** : question sans case → correction directe sans bouton ; consigne de la case « figure » absente du verso.
 - 2026-12-15 : #4169 mergée (recto : bandeau et tentatives retirés, plus estompé, couleurs du verso, case texte ajustée ; verso du résultat attendu centré ; revue `code-reviewer` : aperçu du prof retourné, message d'arrondi au verso testé).
