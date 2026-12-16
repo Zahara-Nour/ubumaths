@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, PR 2 en cours._
+_Mis à jour le 2026-12-16, PR 2 (#4200) ouverte._
 
 - **État** : PR 1 (#4159, migration en prod), « été + libellé » (#4163) et borne de l'été à
   100 jours (#4164) **mergées**. Code pas encore en prod : prochain `deploy:prod` (David).
-- **Prochaine action** : PR 2 (automatismes de 1re, Q9–Q12 → A) codée dans
-  `../ubumaths-wt-aujourd-hui-automatismes` : revues, rendu à l'écran, PR, merge.
+- **Prochaine action** : PR 2 (#4200, automatismes de 1re) relue, vue à l'écran, en attente de
+  merge (`pnpm pr:merger 4200`) ; ensuite, clore le chantier (versement, « Préparer le contrôle »
+  dans `futurs-chantiers.md`). E112 (Saisie en miroir sous WebKit) inscrit au registre.
 - **En attente de David** : rien.
 - **Pièges** : D54 ; la ligne révisions compte les cartes nouvelles des chapitres ; une séance
   future est un brouillon masqué. Dossier restant `../ubumaths-wt-aujourd-hui` (`.svelte-kit`
