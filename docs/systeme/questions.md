@@ -292,7 +292,7 @@ _Vérifié le 2026-12-08._
 - Cours — `course-card.ts` (`excludeCourseCards`, `seriesFormExcludesCourseCards`), `course-question.ts`.
 - Case programme Python — `python/` (outil 49) : `python-answer.ts` (valeur de la case = code + verdict, `python1:` + JSON ; attendu `python-attendu1:` + JSON), `judge-python-case.ts` (`judgePythonCase`, dans le navigateur), `python-case.ts` (`hasPythonCase`, `excludePythonCases`).
 - Séries et évaluations — `series-items.ts` (`drawSeriesQuestions`, `buildSeriesItems`), `series-draw.ts` (variations réparties, doublons refusés, `variationOfSeed`, `distinctQuestionCount`, `distinctLimit`), `series-views.ts` (multivue d’En classe : `drawOtherViews`), `grading.ts` (`gradeQuestion`, `gradeOutOf20`), `public-question.ts` (`toPublicQuestion`, `toDisplayInstance`), `submission.ts` (copie d'un contrôle : réponses, durée et fin de chaque question, même vide), `series-trace.ts` (`buildSeriesTrace`, `createTraceRecorder` : une trace par question d'une série libre, ADR 0038 — voir [evaluations.md](evaluations.md)).
-- Catalogue, éditeur, publication — `catalogue.ts`, `catalogue-search.ts` (recherche du catalogue Automaths), `series-summary.ts` (nombre et durée de « Ma série »), `classification-tree.ts` (chemin d'un nœud, cascade du sélecteur, filtre de liste), `cart-preview.ts`, `form-options.ts`, `template-put-body.ts`, `bulk-status.ts`, `test-spec-runner.ts` (`runAllTestSpecs`), `constants.ts` (bucket des images), `template-fact-sheet.ts` (fiche du modèle : types, réglages en mots, chemin dans l'arbre).
+- Catalogue, éditeur, publication — `catalogue.ts`, `catalogue-search.ts` (recherche du catalogue Automaths), `catalogue-intent.ts` (filtre « Intention » du catalogue), `series-summary.ts` (nombre et durée de « Ma série »), `classification-tree.ts` (chemin d'un nœud, cascade du sélecteur, filtre de liste), `cart-preview.ts`, `form-options.ts`, `template-put-body.ts`, `bulk-status.ts`, `test-spec-runner.ts` (`runAllTestSpecs`), `constants.ts` (bucket des images), `template-fact-sheet.ts` (fiche du modèle : types, réglages en mots, chemin dans l'arbre).
 
 _Vérifié le 2026-12-08._
 
@@ -499,7 +499,17 @@ _Vérifié le 2026-12-08._
   distinctes. Chapitre : une section par point (intitulé), ses questions dessous (lecture A) : celles
   rattachées au point dans la liste filtrée par niveau ; aucune → celles du nœud du point, sous-notions
   comprises (« Questions de « Fractions » ») ; rien → « Pas encore de question ». « Et niveaux
-  inférieurs » ne change que les questions. Adresse `?vue=programme&chapitre=<slug du chapitre>` (ou
+  inférieurs » ne change que les questions. **Filtre « Intention »** (ADR 0057, chantier
+  `intention-modele`, phase 0 du 2026-12-16 ; `src/lib/questions/catalogue-intent.ts`) : menu
+  « Intention » (Toutes · Cours · Méthode · Démonstration · Algorithme · Application ; « Cours » =
+  `course` seul, « Application » = sans intention), lu par `readIntent` (repli sur l'ancien marqueur de
+  cours), appliqué après le niveau et avant le rangement (notions, recherche, compteurs), gardé dans
+  l'adresse (`?intention=cours|methode|demonstration|algorithme|application` ; inconnue → toutes) ;
+  rien trouvé → « Aucune question « Méthode » » et un bouton « Toutes les intentions ». Vue Programme :
+  le repli d'un point sur son nœud se décide sur toutes ses questions (un point dont les questions
+  rattachées sont d'une autre intention n'emprunte pas celles de sa notion), puis un point sans
+  question de l'intention est masqué ; chapitre sans point → « Aucune question « Méthode » dans ce
+  chapitre. » Pas de filtre sur la page de l'élève (`/automaths`). Adresse `?vue=programme&chapitre=<slug du chapitre>` (ou
   `?vue=notions&notion=<id>`) ; un lien qui ne porte qu'une notion garde la vue Notions ; chapitre
   inconnu → premier chapitre. Les points (`points` : non archivés, avec niveau, tous niveaux) et les
   ids des points de chaque modèle publié (`templatePoints`) arrivent avec la liste des modèles (+~6 %
