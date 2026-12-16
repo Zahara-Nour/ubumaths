@@ -103,15 +103,15 @@ choix et étapes : pas d'erreur prévue (cases écrites par l'auteur, outil n° 
 correction. P1 : trois erreurs prévues par case, parcourues sur tous les tirages (aucune ne vaut la réponse, deux
 erreurs d'une case jamais égales) ; pourcentage au dixième (`acceptDecimal`), effectifs sous 10 000.
 
-| N   | Série                                     | Titre                                                            | Forme                | Point | Nœud                         |
-| --- | ----------------------------------------- | ---------------------------------------------------------------- | -------------------- | ----- | ---------------------------- |
-| C1  | Calculer une probabilité · Cours          | Cours : le modèle probabiliste, vrai ou faux                     | vrai/faux, 5 var.    | 2-497 | probabilité simple           |
-| C2  | Loi des grands nombres · Cours            | Cours : la loi des grands nombres, vrai ou faux                  | vrai/faux, 5 var.    | 2-389 | fluctuation                  |
-| C3  | Calculer sur un arbre · Cours             | Cours : l'arbre pondéré                                          | carte                | 2-398 | arbres pondérés              |
-| C4  | Faux positifs · Cours                     | Cours : le vocabulaire d'un test de dépistage                    | carte                | 2-400 | inversion du conditionnement |
-| C5  | Faux positifs · Cours                     | Cours : sensibilité, spécificité, faux positifs                  | choix simple, 5 var. | 2-400 | inversion du conditionnement |
-| M1  | Faux positifs · Méthodes                  | Méthode : d'un test de dépistage à P_T(M), par 10 000 personnes  | étapes, 2 var.       | 2-400 | inversion du conditionnement |
-| P1  | Faux positifs · Problèmes                 | Problème : un test de dépistage sur 10 000 personnes             | saisie, 3 var.       | 2-400 | inversion du conditionnement |
+| N   | Série                            | Titre                                                           | Forme                | Point | Nœud                         |
+| --- | -------------------------------- | --------------------------------------------------------------- | -------------------- | ----- | ---------------------------- |
+| C1  | Calculer une probabilité · Cours | Cours : le modèle probabiliste, vrai ou faux                    | vrai/faux, 5 var.    | 2-497 | probabilité simple           |
+| C2  | Loi des grands nombres · Cours   | Cours : la loi des grands nombres, vrai ou faux                 | vrai/faux, 5 var.    | 2-389 | fluctuation                  |
+| C3  | Calculer sur un arbre · Cours    | Cours : l'arbre pondéré                                         | carte                | 2-398 | arbres pondérés              |
+| C4  | Faux positifs · Cours            | Cours : le vocabulaire d'un test de dépistage                   | carte                | 2-400 | inversion du conditionnement |
+| C5  | Faux positifs · Cours            | Cours : sensibilité, spécificité, faux positifs                 | choix simple, 5 var. | 2-400 | inversion du conditionnement |
+| M1  | Faux positifs · Méthodes         | Méthode : d'un test de dépistage à P_T(M), par 10 000 personnes | étapes, 2 var.       | 2-400 | inversion du conditionnement |
+| P1  | Faux positifs · Problèmes        | Problème : un test de dépistage sur 10 000 personnes            | saisie, 3 var.       | 2-400 | inversion du conditionnement |
 
 Contenu : celui de la composition validée. Erreurs prévues de P1 (maladie rare, alcootest, détecteur de fraude ;
 p % de malades ou d'infractions, sensibilité s %, spécificité t %) :
