@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, rangement appliqué en prod._
+_Mis à jour le 2026-12-16, fichier des séries prêt, essai local fait._
 
-- **État** : #4191 mergée, `db:migrate` lancé par David (avec la migration sœur du chantier `series-1gen-second-degre`) ;
-  8 brouillons rangés et tagués, vus en prod · **Prochaine action** : après la relecture, lire le statut des
-  brouillons, donner `publier-lot.ts --dir scripts/questions/2-series-tableaux-croises --publier` (dépôt principal),
-  puis fichier des séries dans un worktree `series-seconde-tableaux-croises-fichier` · **En attente de David** :
-  relecture des 8 brouillons dans `/dev/modeles?noeud=2&statut=draft` · **Pièges** : 82101744 porte 9 erreurs gardées
-  · **Worktree** : aucun (celui du rangement retiré au merge).
+- **État** : 8 neufs rangés et relus (« je valide » de David) ; fichier `scripts/series/chapitres/2-tableaux-croises.json`
+  généré (15 séries, 83 items), essai local réussi, commité sur la branche du fichier · **Prochaine action** : quand
+  les 8 sont publiés, simulation contre la prod, puis `creer-series-chapitre --publier` par David (chemins absolus du
+  worktree), vérification en prod, PR, merge, fin de chantier (§ 6 du skill) · **En attente de David** :
+  `publier-lot.ts --dir scripts/questions/2-series-tableaux-croises --publier` (dépôt principal) · **Pièges** : 82101744
+  porte 9 erreurs gardées · **Worktree** : `../ubumaths-wt-series-seconde-tableaux-croises-fichier`.
 
 ---
 
@@ -157,3 +157,9 @@ David, migration de rangement, relecture dans `/dev/modeles`, publication par Da
   David a lancé `db:migrate` : les deux appliquées. Prod : 4 modèles sous « tableau croisé d'effectifs » (2-383 ×2,
   2-386, 2-487), 4 sous « fréquences marginales et conditionnelles » (2-384 ×2, 2-385 ×2), tous brouillons. Seuls
   brouillons de 2de en prod : les 8 du lot.
+- 2026-12-16 : relecture validée par David ; simulation de `publier-lot` : 8 brouillons passent. Worktree du fichier ;
+  générateur `questions/series-seconde-tableaux-croises-fichier.py` → 15 séries, 83 items (77 + 6, comme la
+  composition). Essai local (chapitre d'essai dans « Seconde Locale » lié au vrai modèle, Préparation `source_id`
+  posée, 8 neufs publiés en local, 6 modèles pris par leur titre) : 15 enregistrées, rattachées, publiées ; relance :
+  rien d'écrit ; `pnpm voir --compte prof --ordi` : parties, groupes, bilans en fin de partie, Préparation dans sa
+  section, tableau du prof, 0 erreur de console.
