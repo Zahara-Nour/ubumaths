@@ -30,7 +30,8 @@ const PATTERNS = [
 ];
 const WRITTEN_LIST = 'data/intention-modele/fichiers-ecrits.txt';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const CHUNK = 200;
+/** 100 UUID par `.in(…)` : l'adresse reste loin des limites des passerelles */
+const CHUNK = 100;
 
 // Fonctions
 
@@ -67,10 +68,19 @@ async function main(): Promise<void> {
 		}
 	}
 	console.log(`${files.length} fichiers, ${ids.length} identifiants, ${intents.size} en base`);
+	const withIntent = [...intents.values()].filter((intent) => intent).length;
+	console.log(`${withIntent} modèles lus avec une intention`);
+	// Garde : base où le remplissage n'est pas passé → tout serait « application »
+	if (write && withIntent === 0) {
+		throw new Error(
+			'aucun modèle lu n’a d’intention : migration de remplissage pas passée sur cette base, rien écrit'
+		);
+	}
 
 	const counts = new Map<string, number>();
 	const written: string[] = [];
 	const absent: string[] = [];
+	const lostCourse: string[] = [];
 	const errors: string[] = [];
 	for (const f of files) {
 		const text = texts.get(f) ?? '';
@@ -83,6 +93,7 @@ async function main(): Promise<void> {
 		}
 		if (result.kind === 'unchanged') continue;
 		if (base === undefined) absent.push(`${f} → ${result.to ?? 'application'}`);
+		if (result.to === null && /"courseQuestion": true/.test(text)) lostCourse.push(f);
 		const key = `${result.from ?? 'application'} → ${result.to ?? 'application'}`;
 		counts.set(key, (counts.get(key) ?? 0) + 1);
 		written.push(f);
@@ -94,6 +105,12 @@ async function main(): Promise<void> {
 	if (absent.length) {
 		console.log(`\nModèle absent de la base (intention déduite du fichier) : ${absent.length}`);
 		for (const line of absent) console.log(`  ${line}`);
+	}
+	if (lostCourse.length) {
+		console.log(
+			`\nAncien marqueur de cours, application en base (à vérifier) : ${lostCourse.length}`
+		);
+		for (const line of lostCourse) console.log(`  ${line}`);
 	}
 	if (errors.length) {
 		console.log(`\nErreurs (fichiers non touchés) : ${errors.length}`);

@@ -99,6 +99,18 @@ describe('syncIntentFile', () => {
 		expect(result.kind === 'changed' && optionsOf(result.text)).toEqual({ intent: 'course' });
 	});
 
+	it('bloc options en dernière clé, retiré : virgule de la ligne d’avant retirée', () => {
+		const text = '{\n\t"id": "x",\n\t"options": {\n\t\t"courseQuestion": true\n\t}\n}\n';
+		const result = syncIntentFile(text, null);
+		expect(result.kind === 'changed' && JSON.parse(result.text)).toEqual({ id: 'x' });
+	});
+
+	it('bloc options en première clé, retiré : virgule qui suit retirée', () => {
+		const text = '{\n\t"options": {\n\t\t"courseQuestion": true\n\t},\n\t"id": "x"\n}\n';
+		const result = syncIntentFile(text, null);
+		expect(result.kind === 'changed' && JSON.parse(result.text)).toEqual({ id: 'x' });
+	});
+
 	it('JSON illisible ou options non objet : erreur, jamais une écriture', () => {
 		expect(syncIntentFile('{ pas du json', 'course').kind).toBe('error');
 		expect(syncIntentFile('{"options": 3}', 'course').kind).toBe('error');

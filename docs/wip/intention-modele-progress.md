@@ -237,3 +237,9 @@ diffère de la base (une méthode posée par la migration sans ancien marqueur c
   (simulation par défaut, `--ecrire`). Essai sur la base locale : 6 076 fichiers, 3 909 ids,
   1 433 à recaler, 0 erreur (5 fichiers à `"options": null` traités comme vides).
 - Doc : `systeme/questions.md`, `systeme/dictionnaire.md`, ADR 0057.
+- Revue `code-reviewer` (Sonnet) : aucun bloquant ; corrigé : garde (refus d'écrire si aucun modèle
+  lu n'a d'intention = base non migrée), compte des anciens « cours » tombés en application,
+  paquets de 100 ids, 2 tests (bloc options en première / dernière clé), seed riche sans
+  `courseQuestion`. Écran : filtre admin `?courseQuestion=1` (base locale), méthodes comprises,
+  0 erreur de console.
+- PR ouverte en **brouillon** : pas de merge avant `db:migrate` + JSON recalés dans la PR.
