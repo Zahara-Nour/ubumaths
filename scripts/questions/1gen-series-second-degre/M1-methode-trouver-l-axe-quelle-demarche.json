@@ -1,0 +1,258 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-052"
+	},
+	"title": "Méthode : trouver l'axe de symétrie, quelle démarche ?",
+	"description": "Choix simple, une variation par forme : ax² + c → x = 0 (paire) ; a(x − x1)(x − x2) → milieu des racines ; ax² + bx + c → résoudre f(x) = c puis milieu ; pièges : x = c, x = a, x = b, signes des racines",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f(x)={{a}}x^2+{{c}}$. Complète : pour trouver l'axe de symétrie de sa parabole, ?\n\n```choix\n- c'est l'axe des ordonnées, $x=0$ : $f(-x)=f(x)$\n- il passe au milieu des deux racines\n- c'est la droite $x={{c}}$\n- c'est la droite $x={{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-x)={{a}}(-x)^2+{{c}}=f(x)$ : la courbe est symétrique par rapport à $\\textcolor{{{color:primary.0}}}{\\text{l'axe des ordonnées}}$, $x=0$.",
+					"Ici $f(x)>0$ pour tout $x$ : il n'y a pas de racine, le milieu des racines ne sert à rien. Et $c$ est l'ordonnée du sommet, pas son abscisse."
+				]
+			},
+			"hint": "Regarde d'abord la forme de l'expression : ax² + c, forme factorisée ou forme développée."
+		},
+		{
+			"statement": "$f(x)={{a}}(x-{{u}})(x+{{w}})$. Complète : pour trouver l'axe de symétrie de sa parabole, ?\n\n```choix\n- il passe au milieu des deux racines\n- c'est l'axe des ordonnées, $x=0$ : $f(-x)=f(x)$\n- on lit $x={{u}}$ dans l'expression\n- on prend le milieu de ${{u}}$ et ${{w}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..6"
+				},
+				{
+					"name": "w",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["u != w"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La forme factorisée donne les racines, ${{u}}$ et $-{{w}}$ : l'axe passe $\\textcolor{{{color:primary.0}}}{\\text{au milieu}}$, $x=\\dfrac{ {{u}}+(-{{w}}) }{2}$.",
+					"Attention aux signes : $x+{{w}}$ s'annule en $-{{w}}$, pas en ${{w}}$. Et ${{u}}$ est une racine, pas l'abscisse du sommet."
+				]
+			},
+			"hint": "Regarde d'abord la forme de l'expression : ax² + c, forme factorisée ou forme développée."
+		},
+		{
+			"statement": "$f(x)={{a}}x^2{{b;+}}x+{{c}}$. Complète : pour trouver l'axe de symétrie de sa parabole, ?\n\n```choix\n- on résout $f(x)=c$, puis on prend le milieu des deux solutions\n- c'est l'axe des ordonnées, $x=0$ : $f(-x)=f(x)$\n- c'est la droite $x={{c}}$\n- c'est la droite $x={{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "-9..-5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["c != -b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)={{c}}$. Résoudre $f(x)={{c}}$ donne ${{a}}x^2{{b;+}}x=0$, soit $x({{a}}x{{b;+}})=0$ : deux solutions, $0$ et une autre. L'axe passe $\\textcolor{{{color:primary.0}}}{\\text{au milieu}}$ de ces deux points de même ordonnée.",
+					"Avec un terme en $x$, la fonction n'est pas paire : l'axe n'est pas $x=0$. Ni $b$ ni $c$ ne se lisent comme l'abscisse du sommet."
+				]
+			},
+			"hint": "Regarde d'abord la forme de l'expression : ax² + c, forme factorisée ou forme développée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Paire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : milieu des racines",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x = c",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x = a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Milieu des racines",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"w": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : paire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"w": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x = u",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"w": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : milieu de u et w (signes)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"w": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "f(x) = c",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-8",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : paire",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-8",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x = c",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-8",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : x = b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-8",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

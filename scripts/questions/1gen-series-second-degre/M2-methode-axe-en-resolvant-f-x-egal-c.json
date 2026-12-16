@@ -1,0 +1,142 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-025"
+	},
+	"title": "Méthode : l'axe de symétrie en résolvant f(x) = c",
+	"description": "Étapes à ranger pour 2x² − 8x + 5 (f(x) = 5, factoriser, solutions 0 et 4, axe x = 2, sommet) ; choix de l'équation à résoudre pour ax² + bx + c (f(x) = c ; pièges : f(x) = 0, a, b)",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche l'axe de symétrie et le sommet de la parabole de $f(x)=2x^2-8x+5$, sans formule. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On résout $f(x)=5$ : $2x^2-8x+5=5$\n- Donc $2x^2-8x=0$, soit $2x(x-4)=0$\n- Les solutions sont $0$ et $4$\n- L'axe de symétrie est la droite $x=2$, au milieu de $0$ et $4$\n- Le sommet a pour ordonnée $f(2)=-3$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$f(0)=5$ : on cherche les autres points d'ordonnée $5$, en résolvant $\\textcolor{{{color:primary.0}}}{f(x)=5}$.",
+					"$2x^2-8x=0 \\iff 2x(x-4)=0 \\iff x=0$ ou $x=4$.",
+					"Les points d'abscisses $0$ et $4$ ont la même ordonnée : l'axe passe au milieu, $\\textcolor{{{color:primary.0}}}{x=2}$, et le sommet est $(2\\,;f(2))=(2\\,;-3)$."
+				]
+			},
+			"hint": "f(0) = c : résoudre f(x) = c donne deux points de même ordonnée que (0 ; c)."
+		},
+		{
+			"statement": "On cherche l'axe de symétrie de la parabole de $f(x)={{a}}x^2{{b;+}}x+{{c}}$. Complète : on résout l'équation ?\n\n```choix\n- $f(x)={{c}}$\n- $f(x)=0$\n- $f(x)={{a}}$\n- $f(x)={{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "-9..-5"
+				},
+				{
+					"name": "c",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)={{c}}$. L'équation $\\textcolor{{{color:primary.0}}}{f(x)={{c}}}$ s'écrit ${{a}}x^2{{b;+}}x=0$ : on factorise par $x$, et on trouve deux solutions dont l'axe est le milieu.",
+					"$f(x)=0$ demanderait de résoudre une équation du second degré complète, et elle peut n'avoir aucune solution."
+				]
+			},
+			"hint": "f(0) = c : résoudre f(x) = c donne deux points de même ordonnée que (0 ; c)."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "f(x) = c",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-8",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(x) = 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-8",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(x) = a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-8",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(x) = b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-8",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
