@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : fiche `1ee7fc4e-f55f-4f98-af98-94a8bb4f7e38` en base, brouillon, **14 exercices** (E14
-  `52715079` ajouté par David le 2026-12-16), vérifiée en base et PDF régénérés depuis la base
-  (0 débord). PR #4177 (scripts + sources + doc) en cours de merge.
-- **Prochaine action** : PR mergée → chantier clos : verser ce journal dans `docs/archive/`.
+- **État** : **chantier clos** (2026-12-16). Fiche `1ee7fc4e-f55f-4f98-af98-94a8bb4f7e38` en base,
+  brouillon, 14 exercices, vérifiée ; PR #4177 mergée (scripts, sources `data/fiches/f-fprime-fseconde-tspe/`,
+  doc § 1 de `docs/pratiques/fiches-exercices.md`).
 - **En attente de David** : passer la fiche en publiée (éditeur) après relecture.
-- **Pièges** : § 1 de `docs/pratiques/fiches-exercices.md`.
-- **Worktree** : `../ubumaths-wt-fiche-convexite`, branche `feat/fiche-f-fprime-fseconde-tspe`.
 
 ## Décisions
 
