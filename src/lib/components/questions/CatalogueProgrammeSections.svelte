@@ -33,11 +33,9 @@
 	{chapter.name}
 </h2>
 
-{#if chapter.points.length === 0}
+{#if intentLabel && chapter.points.length === 0}
 	<p class="text-sm text-muted-foreground">
-		{intentLabel
-			? `Aucune question « ${intentLabel} » dans ce chapitre.`
-			: 'Aucune question dans ce chapitre.'}
+		Aucune question « {intentLabel} » dans ce chapitre.
 	</p>
 {/if}
 

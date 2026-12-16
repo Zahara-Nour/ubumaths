@@ -4,9 +4,8 @@
 
 - **État** : PR 1 (#4183) et migration de remplissage (#4194) mergées le 2026-12-16. Ni l'une ni
   l'autre en prod (ni `deploy:prod`, ni `db:migrate`).
-- **Prochaine action** : PR 2, filtre « Intention » de `/automaths/catalogue` : phase 0 écrite
-  (§ 6), **attend la validation de David** (question F9). Puis PR 3 (retrait de `courseQuestion`,
-  après la migration en prod).
+- **Prochaine action** : PR 2 (filtre du catalogue, § 6-7) codée, revue puis PR à ouvrir et merger.
+  Puis PR 3 (retrait de `courseQuestion`, après la migration en prod).
 - **En attente de David** : `deploy:prod` (livre la PR 1), **puis seulement** `db:migrate` depuis
   `main` (l'éditeur JSON du code en prod refuse une clé `intent`).
 - **Pièges** : faux PostgREST des tests admin = `eq` seulement. Test K7-N3 de la calculatrice rouge au
@@ -143,7 +142,11 @@ Erreur
 
 - **F8** `?intention=` inconnue (`exercice`) : ignorée, « Toutes », comme un niveau inconnu.
 
-Question à David
+**Validé par David le 2026-12-16 (« je te suis ») : F1–F8 tels quels, F9 (a).** F5 précisé au
+codage : en vue Notions, une notion sans question de l'intention disparaît (comme pour le niveau) ; en
+vue Programme, le chapitre reste dans la colonne à 0.
+
+Question à David (tranchée : a)
 
 - **F9** Vue Programme avec une intention choisie : un point sans question de cette intention
   affiche aujourd'hui « Pas encore de question », ce qui est faux (il en a, d'une autre intention).
@@ -154,3 +157,20 @@ Question à David
 Agents : moi (2 fichiers de code, la page et `catalogue-programme.ts`, + un helper de filtre) ;
 revue `code-reviewer` (Sonnet). Tests : helper de filtre (unitaire), page (filtre, adresse, F5,
 F8, F9) dans `__tests__/catalogue-filtre-intention.svelte.test.ts`.
+
+## 7. PR 2 — fait (2026-12-16)
+
+- `src/lib/questions/catalogue-intent.ts` : valeurs de l'adresse (`cours`…`application`),
+  `filterTemplatesByIntent`, `matchesIntentFilter` (par `readIntent`), `intentFilterLabel`.
+- `buildProgramme(…, keep?)` : repli sur le nœud décidé avant le filtre (F6), point sans question
+  gardée masqué, chapitre gardé (F9). `CatalogueProgrammeSections` : message du chapitre vide.
+- Page : menu « Intention » (`MySelect`), `?intention=`, boutons « Toutes les intentions » (liste
+  vide, recherche vide).
+- Tests : `catalogue-intent.test.ts`, 4 cas dans `catalogue-programme.test.ts`,
+  `catalogue-filtre-intention.svelte.test.ts` (9, rouges avant le code). Les 9 fichiers de tests du
+  catalogue verts un par un ; lancés ensemble, vitest plante sur Playwright (« route.fulfill… collected »),
+  sans test rouge.
+- Écran (`pnpm voir`, base locale) : T_SPE + Méthode (ordi, Chrome), T_SPE + Démonstration
+  (iPhone : chapitre vide dit), 0 erreur de console. Remarque : avec une intention, la vue Programme
+  peut s'ouvrir sur un premier chapitre vide.
+- Doc : `systeme/questions.md`.
