@@ -47,7 +47,7 @@
  *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
  *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement,
  *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
- *          series-2de-signe, volumes-erreurs-6
+ *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1196,6 +1196,18 @@ const PROBABILITES_ERREURS_3: readonly string[] = [
 	'e73b947f-b2c7-4003-97b3-32ec00ffdaf4' // 4 « Probabilité d'un évènement »
 ];
 
+/** Chantier `series-3e-espace` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Couper un solide : la sphère et les sections » (3e) ; rien d'autre ne change */
+const ESPACE_ERREURS_3: readonly string[] = [
+	'0761124d-6ca7-47bd-bd16-eaa31d47025f', // 5 « Volume d'un cube ou d'un pavé droit »,
+	'35002b15-46dc-4813-aa6e-d241762d1b69', // 4 « Volume d'un cône »,
+	'47971d3d-cc14-4880-8b1b-09f80f703d2a', // 5 « Volume d'un cylindre : valeur exacte »,
+	'6a770d04-b763-4887-95a9-336709a92fba', // 4 « Volume d'une pyramide »,
+	'7bb95104-9256-4bdb-a481-bdd2aae66a67', // 3 « Sections de solides »,
+	'87f79961-03c8-44af-98b5-438165d2f689', // 3 « Volume d'une boule »,
+	'cd756e21-af71-4922-8106-8387658a45e1' // 3 « Grands cercles et diamètre d'une sphère »
+];
+
 /** Chantier `series-1gen-lineaire` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Ajouter la même quantité : la variation linéaire » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_LINEAIRE: readonly string[] = [
@@ -1503,6 +1515,10 @@ const LOTS: Record<string, Lot> = {
 	'probabilites-erreurs-3': {
 		dossier: 'scripts/questions/3-series-probabilites-publies',
 		cibles: PROBABILITES_ERREURS_3
+	},
+	'espace-erreurs-3': {
+		dossier: 'scripts/questions/3-series-espace-publies',
+		cibles: ESPACE_ERREURS_3
 	}
 };
 
