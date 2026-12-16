@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, lot écrit, PR du lot ouverte._
+_Mis à jour le 2026-12-16, PR du lot mergée._
 
-- **État** : phase 0 validée ; 8 neufs et erreurs de 2 publiés écrits, verts, simulés ; essai local fait · **Prochaine
-  action** : PR du lot mergée → worktree de rangement, `create-questions --publier` et
-  `update-published-questions --lot series-2de-tableaux-croises --publier` par David · **En attente de David** : rien
-  avant le merge · **Pièges** : 82101744 porte 9 erreurs gardées (3 par filtre), les inactives valent la réponse et
-  sont ignorées par le juge (questions.md § Erreurs prévues) · **Worktree** : `../ubumaths-wt-series-seconde-tableaux-croises`.
+- **État** : #4190 mergée (lot neuf + erreurs de 2 publiés) · **Prochaine action** : après les deux écritures de David,
+  vérifier les ids et la prod, puis migration de rangement (`migration-rangement.ts --nom 2_series_tableaux_croises`)
+  · **En attente de David** : `create-questions --publier` (8 brouillons) et `update-published-questions --lot
+series-2de-tableaux-croises --publier` (2 publiés), depuis le worktree de rangement · **Pièges** : 82101744 porte 9
+  erreurs gardées · **Worktree** : `../ubumaths-wt-series-seconde-tableaux-croises-rangement`.
 
 ---
 
@@ -141,3 +141,5 @@ David, migration de rangement, relecture dans `/dev/modeles`, publication par Da
   inactive (ignorée par le juge et le QCM) ; 196 608 tirages en Python et 300 000 par le juge de l'appli : 0 erreur
   active égale à la réponse ni à une autre. Contrôle de diff : seuls `expectedErrors` et des specs ajoutées. Specs 23/23
   et 17/17 ; simulation : 2 cibles, aucun refus.
+- 2026-12-16 : #4190 mergée (CI verte). Worktree de rangement `ubumaths-wt-series-seconde-tableaux-croises-rangement` ;
+  simulations : 8 à créer, 2 cibles. Commandes d'écriture en prod données à David.
