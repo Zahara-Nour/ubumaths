@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, PR #4186 ouverte (deux lots)._
+_Mis à jour le 2026-12-16, PR #4186 mergée, worktree de rangement ouvert._
 
-- **État** : lots `1gen-series-second-degre` (12 neufs) et `1gen-series-second-degre-erreurs` (12 publiés, lot
-  `series-1gen-second-degre` d'`update-published-questions.ts`) dans la PR #4186, CI en cours · **Prochaine action** :
-  après le merge, worktree `series-1gen-second-degre-rangement` depuis `origin/main`, puis David : `create-questions
---dir <ce worktree>/scripts/questions/1gen-series-second-degre --publier` et `update-published-questions.ts --lot
-series-1gen-second-degre --publier` · **En attente de David** : rien encore · **Pièges** : deux nœuds « signe »
-  (c0113c26, 72117e2f) : l'id, jamais le nom ; chaîne brute Python : `\n` simple reste littéral · **Worktree** :
-  `../ubumaths-wt-series-1gen-second-degre` (retiré au merge).
+- **État** : PR #4186 mergée (12 neufs + erreurs de 12 publiés) ; simulations refaites depuis le worktree de rangement
+  (12 à créer, 12 cibles) · **Prochaine action** : après les deux commandes de David, vérifier les ids dans les
+  fichiers du worktree, puis `migration-rangement.ts --dir scripts/questions/1gen-series-second-degre --nom
+1gen_series_second_degre`, PR, `db:migrate` · **En attente de David** : `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1gen-second-degre-rangement/scripts/create-questions.ts
+--dir /Users/david/Coding/js/ubumaths-wt-series-1gen-second-degre-rangement/scripts/questions/1gen-series-second-degre --publier` puis `cd /Users/david/Coding/js/ubumaths-wt-series-1gen-second-degre-rangement && pnpm tsx
+scripts/update-published-questions.ts --lot series-1gen-second-degre --publier` · **Pièges** : deux nœuds « signe »
+  (c0113c26, 72117e2f) · **Worktree** : `/Users/david/Coding/js/ubumaths-wt-series-1gen-second-degre-rangement` (branche `feat/series-1gen-second-degre-rangement`).
 
 ---
 
@@ -153,3 +153,4 @@ deux erreurs d'élève réelles (signe, ordre) ; l'avertissement restant est dit
   −b/2 (vaut la réponse ou b/2a) ; afe51ac4 v3 complémentaire à crochets fermés, 33dffa7a v2 tout ouvert (reprennent
   des specs publiées) ; 5397c20f : opposé d'une racine nulle = réponse sur quelques tirages, ignoré par le juge
   (assumé). Défaut ancien hors lot : aab8e41c v4 → V312. PR #4186 ouverte.
+- 2026-12-16 : PR #4186 mergée ; worktree de rangement ouvert, simulations refaites (12 à créer, 12 cibles).
