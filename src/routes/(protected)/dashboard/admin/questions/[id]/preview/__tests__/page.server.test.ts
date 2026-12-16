@@ -166,7 +166,7 @@ describe('aperçu d’un modèle — fiche du modèle', () => {
 		);
 		expect(sheet.statusLabel).toBe('Brouillon');
 		expect(sheet.typeLabel).toBe('À trous');
-		expect(sheet.courseQuestion).toBe(true);
+		expect(sheet.intentLabel).toBe('Cours');
 		expect(sheet.settings).toEqual([]);
 	});
 

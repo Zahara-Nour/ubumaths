@@ -39,6 +39,9 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
     calculer ? »), en choix ou en étapes à ranger.
   - **Applications** : application directe. **Problèmes** : modéliser une situation en contexte.
   - **Démonstrations** : seulement celles que le BO du chapitre liste.
+- **Intention** de chaque modèle neuf ([ADR 0057](../../../docs/adr/0057-intention-d-un-modele.md)) : dans ses
+  `options`, `"intent"` = `"course"` (Cours), `"method"` (Méthodes), `"proof"` (Démonstrations), `"algorithm"`
+  (Algorithmes) ; rien pour Applications et Problèmes. Plus jamais `"courseQuestion": true`.
 - **Forme** imposée par le type (`FORME_PAR_TYPE`, le script la vérifie) : Cours → Flash-cards (`flash`) ;
   Bilan → Contrôle blanc (`interactive`) ; les autres → Saisie (`typing`).
 - **Un seul chapitre** avec des **parties**, au besoin. Les séries se rattachent au **modèle de chapitre**,

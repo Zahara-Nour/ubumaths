@@ -233,7 +233,7 @@ Quatre sortes de paquets :
 | `../skill-attempts/record-attempt.ts` | `recordStudentAttempt` : cœur de `api/skill-attempts` et des réponses en combat de la Descente — modèle lu au client service, FSRS **puis** trace, puis Programme ; `insertClient` = client qui écrit la trace (service pour le lieu `descente`).        |
 | `record-series-reviews.ts`            | `recordSeriesReviews` : FSRS + traces + Programme pour l'envoi d'une évaluation (`evaluation-attempts.ts`) et chaque réponse d'un Grand Prix (`grand-prix/race.ts`) ; une série libre passe par `api/skill-attempts`, question par question.             |
 | `programme-deck.ts`                   | `ensureProgrammeDeck`, `ensureProgrammeDeckCard` : crée le paquet Programme et y ajoute une carte, au client service, idempotent : la carte passe par la fonction en base `srs_ensure_programme_card` (serveur seul), qui ne la pose que si elle manque. |
-| `programme-deck-rule.ts`              | `entersProgrammeDeck` : la règle unique d'entrée au Programme (modèle publié, jamais une question de cours — décision Q113).                                                                                                                             |
+| `programme-deck-rule.ts`              | `entersProgrammeDeck` : la règle unique d'entrée au Programme (modèle publié, jamais une question de cours — intention Cours ou Méthode, ADR 0057 ; décision Q113).                                                                                      |
 | `chapter-deck.ts`                     | Paquet calculé d'un chapitre : `loadChapterDeck`, `loadChapterDecks`, `selectChapterSession`, `summarizeChapterDecks`, `CHAPTER_SESSION_NEW_LIMIT` (10).                                                                                                 |
 | `deck-copy.ts`                        | Copie d'un paquet assigné : `planDeckCopies`, `planSectionCopies`, `resolveCardSection`, `findAssignedDeckCopy` (par `source_deck_id`, jamais par le nom).                                                                                               |
 | `curriculum-point-badge.ts`           | Badge de mémoire d'un point du programme : `templateToBadge`, `worstBadge`, `aggregateBadge` (purs), `computePointBadges` (lit la base).                                                                                                                 |
@@ -404,7 +404,8 @@ touche jamais `srs_card_stats` : **FSRS n'existe qu'en TypeScript**.
 
 Créé à la première réponse sur un modèle tagué à un point du programme ; nom « Programme » ;
 un par élève (index unique `uq_srs_decks_one_programme_per_owner`). Une carte y entre si le modèle
-est tagué **et** `entersProgrammeDeck` (publié, pas une question de cours). Trois portes
+est tagué **et** `entersProgrammeDeck` (publié, pas une question de cours : ni carte de cours, ni
+intention Cours ou Méthode, [ADR 0057](../adr/0057-intention-d-un-modele.md)). Trois portes
 d'entrée, une seule règle : `recordStudentAttempt` (`api/skill-attempts` et combats de la Descente),
 `api/srs/review/submit`, `recordSeriesReviews`.
 Le paquet d'un chapitre n'ajoute **rien** au Programme.

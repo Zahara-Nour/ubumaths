@@ -20,6 +20,7 @@
 // SHARED PARAMETERIZATION TYPES
 // ============================================================================
 
+import { COURSE_INTENTS, readIntent, type TemplateIntent } from './template-intent';
 import type {
 	Variable as SharedVariable,
 	ResolvedVariable as SharedResolvedVariable,
@@ -103,22 +104,16 @@ export function isCourseCard(q: { options?: unknown }): boolean {
 }
 
 /**
- * Question de cours ? Marqueur d'intention `options.courseQuestion === true`
- * (Q110 b) : la question vérifie une connaissance ou la compréhension du cours
- * (définition, propriété, méthode). Une carte de cours est TOUJOURS une
- * question de cours.
+ * Question de cours ? Intention Cours ou Méthode (ADR 0057, `readIntent`) : la
+ * question vérifie une connaissance ou la compréhension du cours (définition,
+ * propriété, méthode). Une carte de cours est TOUJOURS une question de cours ;
+ * l'ancien marqueur `options.courseQuestion` vaut encore « Cours ».
  *
  * Fonctionne sur un modèle comme sur une instance (qui recopie `options`).
  */
 export function isCourseQuestion(q: { options?: unknown }): boolean {
-	if (isCourseCard(q)) return true;
-	const options = q.options;
-	return (
-		typeof options === 'object' &&
-		options !== null &&
-		'courseQuestion' in options &&
-		(options as { courseQuestion?: unknown }).courseQuestion === true
-	);
+	const intent = readIntent(q);
+	return intent !== null && COURSE_INTENTS.includes(intent);
 }
 
 /**
@@ -696,6 +691,11 @@ export interface QuestionTemplate {
 		 *  du cours. Marqueur d'intention, indépendant du type ; lu par
 		 *  `isCourseQuestion()` (une carte de cours l'est toujours). */
 		courseQuestion?: boolean;
+
+		/** Intention du modèle (ADR 0057) : Cours, Méthode, Démonstration,
+		 *  Algorithme ; absente = application. Lue par `readIntent()`, remplace
+		 *  `courseQuestion` (lu en repli jusqu'à la migration). */
+		intent?: TemplateIntent;
 
 		/** Hypothèses de l'énoncé (ADR 0012) sur les variables libres de la
 		 *  réponse : `{ x: 'positive', n: 'natural' }`. Transmises à

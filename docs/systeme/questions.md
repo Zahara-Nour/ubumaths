@@ -28,7 +28,7 @@ couvre:
   - 'src/lib/components/question-inputs/**'
   - src/lib/components/markdown/nodes/BlankInput.svelte
   - 'src/lib/components/{QuestionTemplateForm,SharedFieldsEditor,ChoiceCaseEditor,JsonEditor}.svelte'
-  - 'src/lib/components/{QuestionTemplateCard,QuestionPreview*,QuestionCategoryFields,QuestionTemplateHelpDialogs,CategorySelector,CartQuestionCard,DisplayOptionsEditor,ValidationOptionsEditor,PrecisionEditor,VariableEditor,AnswerEditor,ExpectedErrorsEditor,CourseQuestionToggle}.svelte'
+  - 'src/lib/components/{QuestionTemplateCard,QuestionPreview*,QuestionCategoryFields,QuestionTemplateHelpDialogs,CategorySelector,CartQuestionCard,DisplayOptionsEditor,ValidationOptionsEditor,PrecisionEditor,VariableEditor,AnswerEditor,ExpectedErrorsEditor,IntentSelect}.svelte'
   - 'src/lib/stores/{questionCart,questionTemplates}.svelte.ts'
   - 'src/lib/components/series/{MySeriesPreview,MySeriesDock}.svelte'
   - src/lib/components/exercises/VariationEditor.svelte
@@ -383,8 +383,9 @@ _Vérifié le 2026-12-08._
   un refus de rangement de la base devient un 400 en français par
   `server/classification-node-error.ts`), `VariableEditor`, `AnswerEditor` (cases ; une case choix a sa carte `ChoiceCaseEditor`, voir « Case choix dans l'éditeur »), `PrecisionEditor` (`none`, `decimal`, `significant`, `magnitude`, `tolerance`) — ces
   trois-là servent aussi à `SharedFieldsEditor` —, `DisplayOptionsEditor`,
-  `ValidationOptionsEditor`, `CourseQuestionToggle` (`options.courseQuestion`, cochée et
-  désactivée pour une carte de cours), `CalculatorOptionEditor` (`options.calculator`), `QuestionPreview` (instance générée, régénérée à chaque changement du modèle, bonne réponse
+  `ValidationOptionsEditor`, `IntentSelect` (menu « Intention », `options.intent` : Application,
+  Cours, Méthode, Démonstration, Algorithme ; Cours ou Méthode seulement pour une carte de cours,
+  [ADR 0057](../adr/0057-intention-d-un-modele.md)), `CalculatorOptionEditor` (`options.calculator`), `QuestionPreview` (instance générée, régénérée à chaque changement du modèle, bonne réponse
   d'une case comprise, car `buildTemplate` copie les cases en profondeur ; graine affichée, autre
   graine, choix de la variation, taille d'affichage) et `QuestionTemplateHelpDialogs` (sept fenêtres d'aide statiques).
 - Liste admin (`dashboard/admin/questions/`) : une `QuestionTemplateCard` par modèle (badge de
@@ -687,7 +688,10 @@ _Vérifié le 2026-12-08._
 Un `QuestionTemplate` est **rangé dans l'arbre des notions** (`classification_node_id`, une notion ou une sous-notion, facultatif ; [ADR 0035](../adr/0035-une-serie-enregistre-des-modeles.md)) et porte un `level` ≥ 1 qui l'ordonne dans sa rubrique. L'ancien quadruplet (`theme`, `domain`, `subdomain`) n'est plus lu ni écrit par le code : types, schémas Zod, API et OpenAPI ne le portent plus (les colonnes ont été supprimées au lot 4b, migration `20261104224856_automaths_fin_ancienne_forme` ; un vieil onglet qui l'envoie le voit retiré par le schéma, sans erreur). Les fichiers de lot (`scripts/questions/**`, `create-questions.ts`, `toTemplateInsertRow`) ne les portent plus non plus : ils sont refusés à la lecture, et un fichier retrouve son modèle par l'`id` écrit en tête après la création ([couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md)). Un nœud refusé par le trigger de la base (branche, archivé) ou la clé étrangère répond 400 en français.
 Il porte aussi
 des `grades`, un `status` (`draft` | `published`), des `options` (contraintes,
-`orderIndependent`, `courseCard`, `courseQuestion`, `answerAssumptions`, `calculator` — la
+`orderIndependent`, `courseCard`, `intent` (l'**intention** : Cours, Méthode, Démonstration,
+Algorithme, absente = application, lue par `readIntent` ; elle remplace `courseQuestion`, encore lu en
+repli comme « Cours » jusqu'à la migration de remplissage, [ADR 0057](../adr/0057-intention-d-un-modele.md) ; une question de
+cours = intention Cours ou Méthode, `isCourseQuestion`), `answerAssumptions`, `calculator` — la
 calculatrice réglée par le prof, voir [calculatrice.md](calculatrice.md) § « Dans une question »),
 des `testSpecs`, un
 `shared` (valeurs par défaut) et au moins une **variation**.

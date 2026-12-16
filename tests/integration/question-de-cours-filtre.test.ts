@@ -32,7 +32,9 @@ const IDS = {
 	carte: crypto.randomUUID(),
 	marque: crypto.randomUUID(),
 	ordinaire: crypto.randomUUID(),
-	brouillon: crypto.randomUUID()
+	brouillon: crypto.randomUUID(),
+	methode: crypto.randomUUID(),
+	demonstration: crypto.randomUUID()
 };
 let pointId = '';
 let brancheId = '';
@@ -72,7 +74,9 @@ describe('questions de cours : filtre et lecture élève', () => {
 				template(IDS.carte, 'course_card', { courseCard: true }, 1),
 				template(IDS.marque, 'fill_in_blanks', { courseQuestion: true }, 2),
 				template(IDS.ordinaire, 'fill_in_blanks', {}, 3),
-				template(IDS.brouillon, 'fill_in_blanks', {}, 4)
+				template(IDS.brouillon, 'fill_in_blanks', {}, 4),
+				template(IDS.methode, 'fill_in_blanks', { intent: 'method' }, 5),
+				template(IDS.demonstration, 'fill_in_blanks', { intent: 'proof' }, 6)
 			] as never);
 		expect(error, 'décor non posé').toBeNull();
 
@@ -139,14 +143,16 @@ describe('questions de cours : filtre et lecture élève', () => {
 		await cleanupAllTestData();
 	});
 
-	it('le filtre du catalogue retrouve la carte et le modèle marqué, pas le modèle ordinaire', async () => {
+	it('le filtre du catalogue retrouve la carte, le modèle marqué et la méthode ; ni le modèle ordinaire, ni la démonstration (ADR 0057)', async () => {
 		const { data, error } = await service
 			.from('question_templates')
 			.select('id')
 			.like('title', `${THEME}%`)
 			.or(COURSE_QUESTION_FILTER);
 		expect(error).toBeNull();
-		expect((data ?? []).map((r) => r.id).sort()).toEqual([IDS.carte, IDS.marque].sort());
+		expect((data ?? []).map((r) => r.id).sort()).toEqual(
+			[IDS.carte, IDS.marque, IDS.methode].sort()
+		);
 	});
 
 	it("un élève lit les options d'un modèle publié (jointure du paquet Programme)", async () => {

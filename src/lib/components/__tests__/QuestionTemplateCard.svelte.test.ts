@@ -39,6 +39,15 @@ describe('QuestionTemplateCard — badge « Cours »', () => {
 		const screen = await renderCard(undefined);
 		expect(screen.getByText('Cours', { exact: true }).elements()).toHaveLength(0);
 	});
+
+	it('intentions (ADR 0057) : badge Méthode, Démonstration, Algorithme', async () => {
+		const methode = await renderCard({ intent: 'method' });
+		await expect.element(methode.getByText('Méthode', { exact: true })).toBeInTheDocument();
+		const demo = await renderCard({ intent: 'proof' });
+		await expect.element(demo.getByText('Démonstration', { exact: true })).toBeInTheDocument();
+		const algo = await renderCard({ intent: 'algorithm' });
+		await expect.element(algo.getByText('Algorithme', { exact: true })).toBeInTheDocument();
+	});
 });
 
 describe('QuestionTemplateCard — chemin dans l’arbre', () => {

@@ -24,7 +24,8 @@
 
 <script lang="ts">
 	import type { QuestionTemplate } from '#lib/questions/types.ts';
-	import { getQuestionType, isCourseQuestion, QUESTION_TYPE_LABELS } from '#lib/questions/types.ts';
+	import { getQuestionType, QUESTION_TYPE_LABELS } from '#lib/questions/types.ts';
+	import { readIntent, TEMPLATE_INTENT_LABELS } from '#lib/questions/template-intent.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
@@ -40,6 +41,9 @@
 	}
 
 	let { template, path = null, onPreview, onEdit, onDuplicate, onDelete }: Props = $props();
+
+	// Intention (ADR 0057) : `null` pour une application
+	let intent = $derived(readIntent(template));
 
 	/**
 	 * Get badge color for question type
@@ -110,9 +114,9 @@
 				<Badge class={getTypeBadgeClass(getQuestionType(template))}>
 					{getTypeLabel(getQuestionType(template))}
 				</Badge>
-				<!-- Question de cours (Q110 b) : carte de cours comprise -->
-				{#if isCourseQuestion(template)}
-					<Badge variant="outline" title="Question de cours">Cours</Badge>
+				<!-- Intention (ADR 0057) : rien pour une application -->
+				{#if intent}
+					<Badge variant="outline" title="Intention">{TEMPLATE_INTENT_LABELS[intent]}</Badge>
 				{/if}
 			</div>
 			<span class="text-xs text-muted-foreground">

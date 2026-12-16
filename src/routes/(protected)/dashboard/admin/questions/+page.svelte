@@ -31,7 +31,8 @@
 	 */
 
 	import type { PageData } from './$types';
-	import { getQuestionType, isCourseQuestion } from '#lib/questions/types.ts';
+	import { getQuestionType } from '#lib/questions/types.ts';
+	import { intentLabel, readIntent } from '#lib/questions/template-intent.ts';
 	import { goto, refreshAll } from '$app/navigation';
 	import { browser } from '$app/env';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -910,8 +911,10 @@
 														<Badge class={getTypeBadgeClass(getQuestionType(template))}>
 															{getTypeLabel(getQuestionType(template))}
 														</Badge>
-														{#if isCourseQuestion(template)}
-															<Badge variant="outline" title="Question de cours">Cours</Badge>
+														{#if readIntent(template)}
+															<Badge variant="outline" title="Intention"
+																>{intentLabel(readIntent(template))}</Badge
+															>
 														{/if}
 														<Badge class="bg-warning/10 text-warning">Brouillon</Badge>
 														{#if pathOf(template)}
@@ -1119,8 +1122,10 @@
 														<Badge class={getTypeBadgeClass(getQuestionType(template))}>
 															{getTypeLabel(getQuestionType(template))}
 														</Badge>
-														{#if isCourseQuestion(template)}
-															<Badge variant="outline" title="Question de cours">Cours</Badge>
+														{#if readIntent(template)}
+															<Badge variant="outline" title="Intention"
+																>{intentLabel(readIntent(template))}</Badge
+															>
 														{/if}
 														{#if pathOf(template)}
 															<Badge variant="outline" class="text-xs">{pathOf(template)}</Badge>

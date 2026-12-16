@@ -11,7 +11,6 @@
 
 import { describe, it, expect } from 'vitest';
 import { isCourseQuestion, type QuestionTemplate } from '../types';
-import { applyCourseQuestionOption, readCourseQuestionOption } from '../course-question';
 import { optionsSchema, questionTemplateSchema } from '../template-schema';
 import { generateInstance } from '../generator/instance-generator';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
@@ -108,36 +107,4 @@ describe('schémas : options.courseQuestion', () => {
 	});
 });
 
-// ============================================================================
-// ÉDITEUR : lecture / écriture du marqueur
-// ============================================================================
-
-describe("éditeur : lecture et écriture d'options.courseQuestion", () => {
-	it('lecture : marqueur présent → case cochée', () => {
-		expect(readCourseQuestionOption({ courseQuestion: true })).toBe(true);
-	});
-
-	it('lecture : marqueur absent → case décochée', () => {
-		expect(readCourseQuestionOption(undefined)).toBe(false);
-		expect(readCourseQuestionOption({})).toBe(false);
-	});
-
-	it('écriture : case cochée → options.courseQuestion = true', () => {
-		const options: NonNullable<QuestionTemplate['options']> = {};
-		applyCourseQuestionOption(options, { checked: true, questionType: 'fill_in_blanks' });
-		expect(options).toEqual({ courseQuestion: true });
-	});
-
-	it("écriture : case décochée → aucune clé (l'option disparaît)", () => {
-		const options: NonNullable<QuestionTemplate['options']> = {};
-		applyCourseQuestionOption(options, { checked: false, questionType: 'fill_in_blanks' });
-		expect(options).toEqual({});
-	});
-
-	it('écriture : carte de cours → question de cours forcée, même case décochée', () => {
-		const options: NonNullable<QuestionTemplate['options']> = { courseCard: true };
-		applyCourseQuestionOption(options, { checked: false, questionType: 'course_card' });
-		expect(options).toEqual({ courseCard: true, courseQuestion: true });
-		expect(isCourseQuestion({ options })).toBe(true);
-	});
-});
+// Éditeur : lecture et écriture de l'intention → template-intent.test.ts (ADR 0057)

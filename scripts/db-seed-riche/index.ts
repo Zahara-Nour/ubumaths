@@ -422,6 +422,7 @@ async function genererSuivi(
 			   join public.curriculum_points cp on cp.id = p.point_id
 			  where t.status = 'published' and t.type <> 'course_card'
 			    and coalesce(t.options->>'courseQuestion', '') <> 'true'
+			    and coalesce(t.options->>'intent', '') not in ('course', 'method')
 			    and cp.grade = $1 and cp.archived_at is null`;
 		const niveau = [niveaux.get(k.id) ?? null];
 		const parPaires = await ids(
