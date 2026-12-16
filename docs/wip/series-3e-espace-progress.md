@@ -6,8 +6,8 @@ _Mis à jour le 2026-12-16 : brouillons créés, migration de rangement prête._
 
 - **État** : 21 brouillons créés en prod par David (ids commités) ; migration de rangement
   `20261216152208_questions_3_series_espace_rangement_tags.sql` commitée, test vert avec (823), rouge sans (5) ;
-  `security-auditor` lancé, résultat non lu · **Prochaine action** : relancer `security-auditor` sur la migration,
-  PR de la branche, `pr:merger`, puis `db:migrate` par David ; relecture des brouillons
+  `security-auditor` : aucun finding bloquant (2 faibles, hérités du générateur) · **Prochaine action** : PR de la
+  branche, `pr:merger`, lire `migration list --linked`, puis `db:migrate` par David ; relecture des brouillons
   (`/dev/modeles?noeud=3&statut=draft`) · **En attente de David** : `update-published-questions --lot
 espace-erreurs-3 --publier` (depuis le dépôt principal), pas encore confirmé · **Pièges en cours** : générateur du
   fichier des séries `questions/series-3e-espace-fichier.py`, essayé en local (ids locaux) ; page du chapitre d'essai
@@ -200,7 +200,11 @@ Trois erreurs par case, vérifiées sur tous les tirages, gardées par `{{if}}` 
   lié au vrai modèle ; 17 séries enregistrées, rattachées, publiées ; relance vide.
 - 2026-12-16 : 21 brouillons créés en prod par David (ids dans les fichiers). Migration de rangement générée (21 rangés :
   3-018 ×1, 3-019 ×2, 3-020 ×12, 3-021 ×6) ; `migrations-rangement-tags.test.ts` vert avec (823 passés), rouge sans
-  (5 échecs). Session relancée avant le retour de `security-auditor`.
+  (5 échecs). `security-auditor` : aucun finding bloquant, aucun accès gagné ni perdu, 21 ids seuls, additive,
+  rollback identique à celui des probabilités ; deux remarques faibles du générateur (`set local lock_timeout` hors
+  transaction, rollback sans filtre `archived_at`), rien à faire pour ce lot.
 - 2026-12-16 : 21 brouillons créés en prod par David (ids dans les fichiers). Migration de rangement générée (21 rangés :
   3-018 ×1, 3-019 ×2, 3-020 ×12, 3-021 ×6) ; `migrations-rangement-tags.test.ts` vert avec (823 passés), rouge sans
-  (5 échecs). Session relancée avant le retour de `security-auditor`.
+  (5 échecs). `security-auditor` : aucun finding bloquant, aucun accès gagné ni perdu, 21 ids seuls, additive,
+  rollback identique à celui des probabilités ; deux remarques faibles du générateur (`set local lock_timeout` hors
+  transaction, rollback sans filtre `archived_at`), rien à faire pour ce lot.
