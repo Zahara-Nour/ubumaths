@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, lot des 12 neufs écrit._
+_Mis à jour le 2026-12-16, PR #4186 ouverte (deux lots)._
 
-- **État** : lot `scripts/questions/1gen-series-second-degre` écrit et commité sur `feat/series-1gen-second-degre`
-  (specs vertes, simulation prod OK, essai local et aperçus vus) ; lot `-erreurs` (12 publiés) en cours ·
-  **Prochaine action** : finir et vérifier le lot `-erreurs`, PR des deux lots, merge ; puis worktree
-  `series-1gen-second-degre-rangement`, brouillons créés par David · **En attente de David** : rien · **Pièges** :
-  deux nœuds « signe » (Second degré, c0113c26 ; Généralités, 72117e2f) : l'id, jamais le nom ; chaîne brute
-  Python : `\n` simple reste littéral (bloc ```variation de C5) · **Worktree** : `../ubumaths-wt-series-1gen-second-degre`.
+- **État** : lots `1gen-series-second-degre` (12 neufs) et `1gen-series-second-degre-erreurs` (12 publiés, lot
+  `series-1gen-second-degre` d'`update-published-questions.ts`) dans la PR #4186, CI en cours · **Prochaine action** :
+  après le merge, worktree `series-1gen-second-degre-rangement` depuis `origin/main`, puis David : `create-questions
+--dir <ce worktree>/scripts/questions/1gen-series-second-degre --publier` et `update-published-questions.ts --lot
+series-1gen-second-degre --publier` · **En attente de David** : rien encore · **Pièges** : deux nœuds « signe »
+  (c0113c26, 72117e2f) : l'id, jamais le nom ; chaîne brute Python : `\n` simple reste littéral · **Worktree** :
+  `../ubumaths-wt-series-1gen-second-degre` (retiré au merge).
 
 ---
 
@@ -147,3 +148,8 @@ deux erreurs d'élève réelles (signe, ordre) ; l'avertissement restant est dit
   simulation prod 12 à créer ; essai local, aperçus de C5, P2, P3 vus (tableau de signes de C5 corrigé : bloc
   littéral, étiquette `f(x)` pour tenir sur iPhone). Écarts à la phase 0 : vrai/faux « tirés » = 6 variations à
   vérité fixe (3 affirmations × vrai, faux) ; intention `course` / `method` (ADR 0057) au lieu de `courseQuestion`.
+- 2026-12-16 : lot `-erreurs` (agent) : 12 publiés, 105 erreurs prévues, specs vertes (12 × code 0), contrôle « seuls
+  `expectedErrors` et `testSpecs` changent » OK, simulation prod 12 cibles. Écarts à la phase 0 : 0113c53d v3, v4 sans
+  −b/2 (vaut la réponse ou b/2a) ; afe51ac4 v3 complémentaire à crochets fermés, 33dffa7a v2 tout ouvert (reprennent
+  des specs publiées) ; 5397c20f : opposé d'une racine nulle = réponse sur quelques tirages, ignoré par le juge
+  (assumé). Défaut ancien hors lot : aab8e41c v4 → V312. PR #4186 ouverte.
