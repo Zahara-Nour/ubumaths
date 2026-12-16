@@ -1110,6 +1110,21 @@ const SERIES_2DE_TABLEAUX_CROISES: readonly string[] = [
 	'e5da67bb-79db-47c0-986e-02f99c195ecb' // 2 « Fréquence conditionnelle à partir de deux listes, en Python »
 ];
 
+/** Chantier `series-seconde-probabilites` : erreurs prévues ajoutées aux cases d'écriture des 9 modèles
+ *  publiés repris dans les séries du chapitre des probabilités conditionnelles (2de)
+ *  (docs/wip/questions/series-seconde-probabilites-publies.py) ; rien d'autre ne change */
+const SERIES_2DE_PROBABILITES: readonly string[] = [
+	'0a1ff14f-ac73-4b9e-ab4c-a4d465c78e76', // 2 « Cardinal d'une réunion »
+	'23ceafb0-61ea-4ce8-9e38-7a3e1f1a0dd1', // 2 « Construire un tableau croisé d'effectifs »
+	'38fe4cd5-90ad-446d-a2cc-936faa2dde13', // 2 « Arbre de deux épreuves indépendantes »
+	'5676627b-3989-438c-9c54-5002c0cd7e21', // 2 « Complémentaire d'un ensemble fini »
+	'776c4918-08a1-4208-a898-8af3f4cccf79', // 2 « A privé de B »
+	'994437aa-6626-4a78-8b6b-f195bb985e9b', // 2 « Notations Ā et E \ A »
+	'b28f4a68-de95-4437-9e5a-c423fce38ead', // 2 « Construire un arbre pondéré »
+	'cf548ea1-2333-42f8-8d6c-e5af54f2b492', // 2 « Tableau croisé : intersection et probabilité d'un événement »
+	'd7507e78-4041-441a-82fc-40de926f92cc' // 2 « Probabilité conditionnelle sur un arbre »
+];
+
 /** Chantier `series-6e-triangles` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Calculer un angle sans le mesurer : les triangles » (6e) ; rien d'autre ne change */
 /** Erreurs prévues de 22d947f4 v3 et v4, repris dans la Préparation de « Trigonométrie » (3e,
@@ -1554,6 +1569,10 @@ const LOTS: Record<string, Lot> = {
 	'series-2de-tableaux-croises': {
 		dossier: 'scripts/questions/2-series-tableaux-croises-publies',
 		cibles: SERIES_2DE_TABLEAUX_CROISES
+	},
+	'series-2de-probabilites': {
+		dossier: 'scripts/questions/2-series-probabilites-publies',
+		cibles: SERIES_2DE_PROBABILITES
 	}
 };
 

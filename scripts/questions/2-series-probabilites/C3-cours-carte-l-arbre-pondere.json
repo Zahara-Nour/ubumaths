@@ -1,0 +1,36 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+		"point": "2-398"
+	},
+	"title": "Cours : l'arbre pondéré",
+	"description": "Carte de cours : premier niveau P(A), P(Ā) ; second niveau P_A(B) ; règle du nœud ; probabilité d'un chemin = produit = P(A ∩ B) ; arbre dessiné en exemple",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Arbre pondéré : que porte une branche du premier niveau, du second niveau ? Comment calcule-t-on la probabilité d'un chemin ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une branche du **premier niveau** porte la probabilité d'un évènement : $P(A)$, $P(\\overline{A})$.",
+					"Une branche du **second niveau** porte une $\\textcolor{{{color:primary.0}}}{\\text{probabilité conditionnelle}}$ : de $A$ vers $B$, $P_A(B)$, la probabilité de $B$ sachant $A$.",
+					"**Règle du nœud** : les branches qui partent d'un même nœud ont pour somme $1$ : $P_A(B)+P_A(\\overline{B})=1$.",
+					"La probabilité d'un chemin est le $\\textcolor{{{color:primary.0}}}{\\text{produit}}$ des probabilités de ses branches : $P(A\\cap B)=P(A)\\times P_A(B)$.",
+					"Exemple : $P(A)=0{,}3$, $P_A(B)=0{,}8$, $P_{\\overline{A}}(B)=0{,}4$.",
+					"```probtree\nA:0.3\n  B:0.8\n  \\overline{B}:0.2\n\\overline{A}:0.7\n  B:0.4\n  \\overline{B}:0.6\n```",
+					"$P(A\\cap B)=0{,}3\\times 0{,}8=0{,}24$ ; au nœud $\\overline{A}$ : $0{,}4+0{,}6=1$."
+				]
+			},
+			"hint": "Pense à ce qu'on sait déjà quand on arrive au second niveau de l'arbre."
+		}
+	],
+	"testSpecs": []
+}

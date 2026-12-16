@@ -1,0 +1,876 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Problème : un test de dépistage sur 10 000 personnes",
+	"description": "Sur 10 000 individus (maladie rare, alcootest, détecteur de fraude) : vrais positifs, total des positifs, P_T(M) en % au dixième ; pièges : pourcentage pris sur l'effectif total, faux positifs oubliés, spécificité prise pour les faux positifs, conditionnement inversé",
+	"grades": ["2"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une maladie touche ${{p}}\\,\\%$ de la population. Un test de dépistage est positif pour ${{s}}\\,\\%$ des malades (sa sensibilité) et négatif pour ${{t}}\\,\\%$ des personnes non malades (sa spécificité). On imagine $10\\,000$ personnes testées.\n\nLe nombre de malades dont le test est positif est $?$.\n\nLe nombre de tests positifs est $?$.\n\nParmi les personnes testées positives, la part des malades est $?\\,\\%$ (arrondie au dixième).",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "s",
+					"expression": "85..99"
+				},
+				{
+					"name": "t",
+					"expression": "90..98"
+				},
+				{
+					"name": "vp",
+					"expression": "eval:p*s"
+				},
+				{
+					"name": "fp",
+					"expression": "eval:(100-t)*(100-p)"
+				},
+				{
+					"name": "np",
+					"expression": "eval:vp+fp"
+				},
+				{
+					"name": "pt",
+					"expression": "eval:round(1000*vp/np)/10"
+				}
+			],
+			"conditions": ["s != t", "pt != s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:vp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*s}}",
+							"message": "Tu as appliqué le pourcentage des tests positifs à toutes les personnes : il porte sur les malades seulement. Calcule d'abord le nombre de malades.",
+							"label": "Pourcentage pris sur l'effectif total"
+						},
+						{
+							"answer": "{{eval:100*p}}",
+							"message": "Tu as donné le nombre de malades : prends-en le pourcentage des tests positifs.",
+							"label": "Effectif du groupe"
+						},
+						{
+							"answer": "{{eval:p*(100-s)}}",
+							"message": "Tu as compté les malades dont le test est négatif, les faux négatifs : on cherche ceux dont le test est positif.",
+							"label": "Faux négatifs"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:np}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:vp}}",
+							"message": "Tu as oublié les faux positifs : des personnes non malades ont aussi un test positif.",
+							"label": "Faux positifs oubliés"
+						},
+						{
+							"answer": "{{eval:vp+t*(100-p)}}",
+							"message": "Tu as ajouté les non malades dont le test est négatif : les faux positifs sont les autres non malades, ceux que la spécificité ne compte pas.",
+							"label": "Spécificité prise pour les faux positifs"
+						},
+						{
+							"answer": "{{eval:100*s}}",
+							"message": "Tu as appliqué la sensibilité à toutes les personnes : compte les tests positifs des malades, puis ceux des non malades.",
+							"label": "Sensibilité prise sur l'effectif total"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:pt}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s}}",
+							"message": "Tu as donné la part des tests positifs parmi les malades, la sensibilité : on cherche l'inverse, la part des malades parmi les tests positifs.",
+							"label": "Conditionnement inversé"
+						},
+						{
+							"answer": "{{eval:round(vp/10)/10}}",
+							"message": "Tu as divisé par les 10 000 personnes : on cherche la part parmi les tests positifs seulement.",
+							"label": "Divisé par l'effectif total"
+						},
+						{
+							"answer": "{{eval:round(1000*vp/fp)/10}}",
+							"message": "Tu as divisé par les faux positifs : on divise par tous les tests positifs, vrais et faux.",
+							"label": "Divisé par les faux positifs"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $10\\,000$ : ${{p}}\\,\\%$ de malades, soit ${{eval:100*p}}$, et ${{eval:10000-100*p}}$ non malades.",
+					"Chaque pourcentage porte sur $\\textcolor{{{color:primary.0}}}{\\text{son groupe}}$ : ${{s}}\\,\\%$ des ${{eval:100*p}}$, soit $\\textcolor{{{color:primary.0}}}{ {{vp}} }$ ; et $100-{{t}}={{eval:100-t}}\\,\\%$ des ${{eval:10000-100*p}}$ non malades, soit ${{fp}}$ faux positifs.",
+					"Tests positifs : ${{vp}}+{{fp}}=\\textcolor{{{color:primary.0}}}{ {{np}} }$.",
+					"La part cherchée est $\\dfrac{ {{vp}} }{ {{np}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:pt;d}}\\,\\% }$ : bien moins que ${{s}}\\,\\%$, car le groupe cherché est petit.",
+					"```tableau-croise\nlignes: Malades ; Non malades\ncolonnes: Positif ; Négatif\nMalades = {{vp}} ; {{eval:100*p-vp}}\nNon malades = {{fp}} ; {{eval:10000-100*p-fp}}\n```"
+				]
+			},
+			"hint": "Compte d'abord les malades, puis les tests positifs dans chaque groupe."
+		},
+		{
+			"statement": "Lors d'un contrôle routier, ${{p}}\\,\\%$ des conducteurs ont trop bu. L'alcootest est positif pour ${{s}}\\,\\%$ de ceux qui ont trop bu et négatif pour ${{t}}\\,\\%$ de ceux qui n'ont pas trop bu. On imagine $10\\,000$ conducteurs contrôlés.\n\nLe nombre de conducteurs qui ont trop bu et dont l'alcootest est positif est $?$.\n\nLe nombre d'alcootests positifs est $?$.\n\nParmi les conducteurs à l'alcootest positif, la part de ceux qui ont trop bu est $?\\,\\%$ (arrondie au dixième).",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..8"
+				},
+				{
+					"name": "s",
+					"expression": "80..95"
+				},
+				{
+					"name": "t",
+					"expression": "92..99"
+				},
+				{
+					"name": "vp",
+					"expression": "eval:p*s"
+				},
+				{
+					"name": "fp",
+					"expression": "eval:(100-t)*(100-p)"
+				},
+				{
+					"name": "np",
+					"expression": "eval:vp+fp"
+				},
+				{
+					"name": "pt",
+					"expression": "eval:round(1000*vp/np)/10"
+				}
+			],
+			"conditions": ["s != t", "pt != s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:vp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*s}}",
+							"message": "Tu as appliqué le pourcentage des alcootests positifs à tous les conducteurs : il porte sur ceux qui ont trop bu seulement. Calcule d'abord leur nombre.",
+							"label": "Pourcentage pris sur l'effectif total"
+						},
+						{
+							"answer": "{{eval:100*p}}",
+							"message": "Tu as donné le nombre de conducteurs qui ont trop bu : prends-en le pourcentage d'alcootests positifs.",
+							"label": "Effectif du groupe"
+						},
+						{
+							"answer": "{{eval:p*(100-s)}}",
+							"message": "Tu as compté les conducteurs qui ont trop bu et dont l'alcootest est négatif : on cherche ceux dont l'alcootest est positif.",
+							"label": "Faux négatifs"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:np}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:vp}}",
+							"message": "Tu as oublié les faux positifs : des conducteurs qui n'ont pas trop bu ont aussi un alcootest positif.",
+							"label": "Faux positifs oubliés"
+						},
+						{
+							"answer": "{{eval:vp+t*(100-p)}}",
+							"message": "Tu as ajouté les conducteurs sobres dont l'alcootest est négatif : les faux positifs sont les autres conducteurs sobres.",
+							"label": "Spécificité prise pour les faux positifs"
+						},
+						{
+							"answer": "{{eval:100*s}}",
+							"message": "Tu as appliqué le premier pourcentage à tous les conducteurs : compte les alcootests positifs de ceux qui ont trop bu, puis ceux des autres.",
+							"label": "Sensibilité prise sur l'effectif total"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:pt}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s}}",
+							"message": "Tu as donné la part des alcootests positifs parmi ceux qui ont trop bu : on cherche l'inverse, la part de ceux qui ont trop bu parmi les alcootests positifs.",
+							"label": "Conditionnement inversé"
+						},
+						{
+							"answer": "{{eval:round(vp/10)/10}}",
+							"message": "Tu as divisé par les 10 000 conducteurs : on cherche la part parmi les alcootests positifs seulement.",
+							"label": "Divisé par l'effectif total"
+						},
+						{
+							"answer": "{{eval:round(1000*vp/fp)/10}}",
+							"message": "Tu as divisé par les faux positifs : on divise par tous les alcootests positifs, vrais et faux.",
+							"label": "Divisé par les faux positifs"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $10\\,000$ : ${{p}}\\,\\%$ de conducteurs qui ont trop bu, soit ${{eval:100*p}}$, et ${{eval:10000-100*p}}$ conducteurs qui n'ont pas trop bu.",
+					"Chaque pourcentage porte sur $\\textcolor{{{color:primary.0}}}{\\text{son groupe}}$ : ${{s}}\\,\\%$ des ${{eval:100*p}}$, soit $\\textcolor{{{color:primary.0}}}{ {{vp}} }$ ; et $100-{{t}}={{eval:100-t}}\\,\\%$ des ${{eval:10000-100*p}}$ conducteurs qui n'ont pas trop bu, soit ${{fp}}$ faux positifs.",
+					"Alcootests positifs : ${{vp}}+{{fp}}=\\textcolor{{{color:primary.0}}}{ {{np}} }$.",
+					"La part cherchée est $\\dfrac{ {{vp}} }{ {{np}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:pt;d}}\\,\\% }$ : bien moins que ${{s}}\\,\\%$, car le groupe cherché est petit.",
+					"```tableau-croise\nlignes: Trop bu ; Pas trop bu\ncolonnes: Positif ; Négatif\nTrop bu = {{vp}} ; {{eval:100*p-vp}}\nPas trop bu = {{fp}} ; {{eval:10000-100*p-fp}}\n```"
+				]
+			},
+			"hint": "Compte d'abord les conducteurs qui ont trop bu, puis les alcootests positifs dans chaque groupe."
+		},
+		{
+			"statement": "Une banque estime que ${{p}}\\,\\%$ des paiements sont frauduleux. Son logiciel donne l'alerte pour ${{s}}\\,\\%$ des paiements frauduleux et ne la donne pas pour ${{t}}\\,\\%$ des paiements honnêtes. On imagine $10\\,000$ paiements.\n\nLe nombre de paiements frauduleux qui donnent l'alerte est $?$.\n\nLe nombre d'alertes est $?$.\n\nParmi les paiements qui donnent l'alerte, la part des paiements frauduleux est $?\\,\\%$ (arrondie au dixième).",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "85..98"
+				},
+				{
+					"name": "t",
+					"expression": "95..99"
+				},
+				{
+					"name": "vp",
+					"expression": "eval:p*s"
+				},
+				{
+					"name": "fp",
+					"expression": "eval:(100-t)*(100-p)"
+				},
+				{
+					"name": "np",
+					"expression": "eval:vp+fp"
+				},
+				{
+					"name": "pt",
+					"expression": "eval:round(1000*vp/np)/10"
+				}
+			],
+			"conditions": ["s != t", "pt != s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:vp}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*s}}",
+							"message": "Tu as appliqué le pourcentage des alertes à tous les paiements : il porte sur les paiements frauduleux seulement. Calcule d'abord leur nombre.",
+							"label": "Pourcentage pris sur l'effectif total"
+						},
+						{
+							"answer": "{{eval:100*p}}",
+							"message": "Tu as donné le nombre de paiements frauduleux : prends-en le pourcentage des alertes.",
+							"label": "Effectif du groupe"
+						},
+						{
+							"answer": "{{eval:p*(100-s)}}",
+							"message": "Tu as compté les paiements frauduleux qui ne donnent pas l'alerte : on cherche ceux qui la donnent.",
+							"label": "Faux négatifs"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:np}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:vp}}",
+							"message": "Tu as oublié les fausses alertes : des paiements honnêtes donnent aussi l'alerte.",
+							"label": "Faux positifs oubliés"
+						},
+						{
+							"answer": "{{eval:vp+t*(100-p)}}",
+							"message": "Tu as ajouté les paiements honnêtes sans alerte : les fausses alertes sont les autres paiements honnêtes.",
+							"label": "Spécificité prise pour les faux positifs"
+						},
+						{
+							"answer": "{{eval:100*s}}",
+							"message": "Tu as appliqué le premier pourcentage à tous les paiements : compte les alertes des paiements frauduleux, puis celles des paiements honnêtes.",
+							"label": "Sensibilité prise sur l'effectif total"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:pt}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s}}",
+							"message": "Tu as donné la part des alertes parmi les paiements frauduleux : on cherche l'inverse, la part des paiements frauduleux parmi les alertes.",
+							"label": "Conditionnement inversé"
+						},
+						{
+							"answer": "{{eval:round(vp/10)/10}}",
+							"message": "Tu as divisé par les 10 000 paiements : on cherche la part parmi les alertes seulement.",
+							"label": "Divisé par l'effectif total"
+						},
+						{
+							"answer": "{{eval:round(1000*vp/fp)/10}}",
+							"message": "Tu as divisé par les fausses alertes : on divise par toutes les alertes, justes et fausses.",
+							"label": "Divisé par les faux positifs"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $10\\,000$ : ${{p}}\\,\\%$ de paiements frauduleux, soit ${{eval:100*p}}$, et ${{eval:10000-100*p}}$ paiements honnêtes.",
+					"Chaque pourcentage porte sur $\\textcolor{{{color:primary.0}}}{\\text{son groupe}}$ : ${{s}}\\,\\%$ des ${{eval:100*p}}$, soit $\\textcolor{{{color:primary.0}}}{ {{vp}} }$ ; et $100-{{t}}={{eval:100-t}}\\,\\%$ des ${{eval:10000-100*p}}$ paiements honnêtes, soit ${{fp}}$ faux positifs.",
+					"Alertes : ${{vp}}+{{fp}}=\\textcolor{{{color:primary.0}}}{ {{np}} }$.",
+					"La part cherchée est $\\dfrac{ {{vp}} }{ {{np}} }\\approx\\textcolor{{{color:primary.0}}}{ {{eval:pt;d}}\\,\\% }$ : bien moins que ${{s}}\\,\\%$, car le groupe cherché est petit.",
+					"```tableau-croise\nlignes: Frauduleux ; Honnêtes\ncolonnes: Alerte ; Pas d'alerte\nFrauduleux = {{vp}} ; {{eval:100*p-vp}}\nHonnêtes = {{fp}} ; {{eval:10000-100*p-fp}}\n```"
+				]
+			},
+			"hint": "Compte d'abord les paiements frauduleux, puis les alertes dans chaque groupe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse : 180, 670, 26.9",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "90",
+				"t": "95",
+				"vp": "180",
+				"fp": "490",
+				"np": "670",
+				"pt": "26.9"
+			},
+			"answers": ["180", "670", "26.9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Pourcentage pris sur l'effectif total (9000)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "90",
+				"t": "95",
+				"vp": "180",
+				"fp": "490",
+				"np": "670",
+				"pt": "26.9"
+			},
+			"answers": ["9000", "670", "26.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage des tests positifs à toutes les personnes : il porte sur les malades seulement. Calcule d'abord le nombre de malades."
+			}
+		},
+		{
+			"description": "Erreur : Effectif du groupe (200)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "90",
+				"t": "95",
+				"vp": "180",
+				"fp": "490",
+				"np": "670",
+				"pt": "26.9"
+			},
+			"answers": ["200", "670", "26.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de malades : prends-en le pourcentage des tests positifs."
+			}
+		},
+		{
+			"description": "Erreur : Faux négatifs (20)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "90",
+				"t": "95",
+				"vp": "180",
+				"fp": "490",
+				"np": "670",
+				"pt": "26.9"
+			},
+			"answers": ["20", "670", "26.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les malades dont le test est négatif, les faux négatifs : on cherche ceux dont le test est positif."
+			}
+		},
+		{
+			"description": "Erreur : Faux positifs oubliés (180)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "90",
+				"t": "95",
+				"vp": "180",
+				"fp": "490",
+				"np": "670",
+				"pt": "26.9"
+			},
+			"answers": ["180", "180", "26.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les faux positifs : des personnes non malades ont aussi un test positif."
+			}
+		},
+		{
+			"description": "Erreur : Spécificité prise pour les faux positifs (9490)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "90",
+				"t": "95",
+				"vp": "180",
+				"fp": "490",
+				"np": "670",
+				"pt": "26.9"
+			},
+			"answers": ["180", "9490", "26.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les non malades dont le test est négatif : les faux positifs sont les autres non malades, ceux que la spécificité ne compte pas."
+			}
+		},
+		{
+			"description": "Erreur : Sensibilité prise sur l'effectif total (9000)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "90",
+				"t": "95",
+				"vp": "180",
+				"fp": "490",
+				"np": "670",
+				"pt": "26.9"
+			},
+			"answers": ["180", "9000", "26.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué la sensibilité à toutes les personnes : compte les tests positifs des malades, puis ceux des non malades."
+			}
+		},
+		{
+			"description": "Erreur : Conditionnement inversé (90)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "90",
+				"t": "95",
+				"vp": "180",
+				"fp": "490",
+				"np": "670",
+				"pt": "26.9"
+			},
+			"answers": ["180", "670", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des tests positifs parmi les malades, la sensibilité : on cherche l'inverse, la part des malades parmi les tests positifs."
+			}
+		},
+		{
+			"description": "Erreur : Divisé par l'effectif total (1.8)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "90",
+				"t": "95",
+				"vp": "180",
+				"fp": "490",
+				"np": "670",
+				"pt": "26.9"
+			},
+			"answers": ["180", "670", "1.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par les 10 000 personnes : on cherche la part parmi les tests positifs seulement."
+			}
+		},
+		{
+			"description": "Erreur : Divisé par les faux positifs (36.7)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"s": "90",
+				"t": "95",
+				"vp": "180",
+				"fp": "490",
+				"np": "670",
+				"pt": "26.9"
+			},
+			"answers": ["180", "670", "36.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par les faux positifs : on divise par tous les tests positifs, vrais et faux."
+			}
+		},
+		{
+			"description": "Bonne réponse : 450, 830, 54.2",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"s": "90",
+				"t": "96",
+				"vp": "450",
+				"fp": "380",
+				"np": "830",
+				"pt": "54.2"
+			},
+			"answers": ["450", "830", "54.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Pourcentage pris sur l'effectif total (9000)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"s": "90",
+				"t": "96",
+				"vp": "450",
+				"fp": "380",
+				"np": "830",
+				"pt": "54.2"
+			},
+			"answers": ["9000", "830", "54.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage des alcootests positifs à tous les conducteurs : il porte sur ceux qui ont trop bu seulement. Calcule d'abord leur nombre."
+			}
+		},
+		{
+			"description": "Erreur : Effectif du groupe (500)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"s": "90",
+				"t": "96",
+				"vp": "450",
+				"fp": "380",
+				"np": "830",
+				"pt": "54.2"
+			},
+			"answers": ["500", "830", "54.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de conducteurs qui ont trop bu : prends-en le pourcentage d'alcootests positifs."
+			}
+		},
+		{
+			"description": "Erreur : Faux négatifs (50)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"s": "90",
+				"t": "96",
+				"vp": "450",
+				"fp": "380",
+				"np": "830",
+				"pt": "54.2"
+			},
+			"answers": ["50", "830", "54.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les conducteurs qui ont trop bu et dont l'alcootest est négatif : on cherche ceux dont l'alcootest est positif."
+			}
+		},
+		{
+			"description": "Erreur : Faux positifs oubliés (450)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"s": "90",
+				"t": "96",
+				"vp": "450",
+				"fp": "380",
+				"np": "830",
+				"pt": "54.2"
+			},
+			"answers": ["450", "450", "54.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les faux positifs : des conducteurs qui n'ont pas trop bu ont aussi un alcootest positif."
+			}
+		},
+		{
+			"description": "Erreur : Spécificité prise pour les faux positifs (9570)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"s": "90",
+				"t": "96",
+				"vp": "450",
+				"fp": "380",
+				"np": "830",
+				"pt": "54.2"
+			},
+			"answers": ["450", "9570", "54.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les conducteurs sobres dont l'alcootest est négatif : les faux positifs sont les autres conducteurs sobres."
+			}
+		},
+		{
+			"description": "Erreur : Sensibilité prise sur l'effectif total (9000)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"s": "90",
+				"t": "96",
+				"vp": "450",
+				"fp": "380",
+				"np": "830",
+				"pt": "54.2"
+			},
+			"answers": ["450", "9000", "54.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le premier pourcentage à tous les conducteurs : compte les alcootests positifs de ceux qui ont trop bu, puis ceux des autres."
+			}
+		},
+		{
+			"description": "Erreur : Conditionnement inversé (90)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"s": "90",
+				"t": "96",
+				"vp": "450",
+				"fp": "380",
+				"np": "830",
+				"pt": "54.2"
+			},
+			"answers": ["450", "830", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des alcootests positifs parmi ceux qui ont trop bu : on cherche l'inverse, la part de ceux qui ont trop bu parmi les alcootests positifs."
+			}
+		},
+		{
+			"description": "Erreur : Divisé par l'effectif total (4.5)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"s": "90",
+				"t": "96",
+				"vp": "450",
+				"fp": "380",
+				"np": "830",
+				"pt": "54.2"
+			},
+			"answers": ["450", "830", "4.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par les 10 000 conducteurs : on cherche la part parmi les alcootests positifs seulement."
+			}
+		},
+		{
+			"description": "Erreur : Divisé par les faux positifs (118.4)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"s": "90",
+				"t": "96",
+				"vp": "450",
+				"fp": "380",
+				"np": "830",
+				"pt": "54.2"
+			},
+			"answers": ["450", "830", "118.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par les faux positifs : on divise par tous les alcootests positifs, vrais et faux."
+			}
+		},
+		{
+			"description": "Bonne réponse : 190, 386, 49.2",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "98",
+				"vp": "190",
+				"fp": "196",
+				"np": "386",
+				"pt": "49.2"
+			},
+			"answers": ["190", "386", "49.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Pourcentage pris sur l'effectif total (9500)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "98",
+				"vp": "190",
+				"fp": "196",
+				"np": "386",
+				"pt": "49.2"
+			},
+			"answers": ["9500", "386", "49.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le pourcentage des alertes à tous les paiements : il porte sur les paiements frauduleux seulement. Calcule d'abord leur nombre."
+			}
+		},
+		{
+			"description": "Erreur : Effectif du groupe (200)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "98",
+				"vp": "190",
+				"fp": "196",
+				"np": "386",
+				"pt": "49.2"
+			},
+			"answers": ["200", "386", "49.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le nombre de paiements frauduleux : prends-en le pourcentage des alertes."
+			}
+		},
+		{
+			"description": "Erreur : Faux négatifs (10)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "98",
+				"vp": "190",
+				"fp": "196",
+				"np": "386",
+				"pt": "49.2"
+			},
+			"answers": ["10", "386", "49.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les paiements frauduleux qui ne donnent pas l'alerte : on cherche ceux qui la donnent."
+			}
+		},
+		{
+			"description": "Erreur : Faux positifs oubliés (190)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "98",
+				"vp": "190",
+				"fp": "196",
+				"np": "386",
+				"pt": "49.2"
+			},
+			"answers": ["190", "190", "49.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les fausses alertes : des paiements honnêtes donnent aussi l'alerte."
+			}
+		},
+		{
+			"description": "Erreur : Spécificité prise pour les faux positifs (9794)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "98",
+				"vp": "190",
+				"fp": "196",
+				"np": "386",
+				"pt": "49.2"
+			},
+			"answers": ["190", "9794", "49.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté les paiements honnêtes sans alerte : les fausses alertes sont les autres paiements honnêtes."
+			}
+		},
+		{
+			"description": "Erreur : Sensibilité prise sur l'effectif total (9500)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "98",
+				"vp": "190",
+				"fp": "196",
+				"np": "386",
+				"pt": "49.2"
+			},
+			"answers": ["190", "9500", "49.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué le premier pourcentage à tous les paiements : compte les alertes des paiements frauduleux, puis celles des paiements honnêtes."
+			}
+		},
+		{
+			"description": "Erreur : Conditionnement inversé (95)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "98",
+				"vp": "190",
+				"fp": "196",
+				"np": "386",
+				"pt": "49.2"
+			},
+			"answers": ["190", "386", "95"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la part des alertes parmi les paiements frauduleux : on cherche l'inverse, la part des paiements frauduleux parmi les alertes."
+			}
+		},
+		{
+			"description": "Erreur : Divisé par l'effectif total (1.9)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "98",
+				"vp": "190",
+				"fp": "196",
+				"np": "386",
+				"pt": "49.2"
+			},
+			"answers": ["190", "386", "1.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par les 10 000 paiements : on cherche la part parmi les alertes seulement."
+			}
+		},
+		{
+			"description": "Erreur : Divisé par les faux positifs (96.9)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"s": "95",
+				"t": "98",
+				"vp": "190",
+				"fp": "196",
+				"np": "386",
+				"pt": "49.2"
+			},
+			"answers": ["190", "386", "96.9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par les fausses alertes : on divise par toutes les alertes, justes et fausses."
+			}
+		}
+	]
+}

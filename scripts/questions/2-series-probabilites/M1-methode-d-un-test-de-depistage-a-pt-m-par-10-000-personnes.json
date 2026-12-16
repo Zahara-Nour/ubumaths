@@ -1,0 +1,98 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Méthode : d'un test de dépistage à P_T(M), par 10 000 personnes",
+	"description": "Ranger : 10 000 personnes ; malades ; vrais et faux positifs ; total des positifs ; P_T(M) = vrais positifs ÷ positifs ; puis une alarme de contrôle qualité",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$2\\,\\%$ d'une population est malade. Un test est positif pour $95\\,\\%$ des malades et négatif pour $90\\,\\%$ des personnes non malades. On cherche la probabilité qu'une personne testée positive soit malade. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On imagine $10\\,000$ personnes.\n- Malades : $2\\,\\%$ de $10\\,000$, soit $200$ ; non malades : $9\\,800$.\n- Vrais positifs : $95\\,\\%$ des $200$ malades, soit $190$ ; faux positifs : $10\\,\\%$ des $9\\,800$ non malades, soit $980$.\n- Tests positifs : $190+980=1\\,170$.\n- $P_T(M)=\\dfrac{190}{1\\,170}\\approx 0{,}16$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On prend un $\\textcolor{{{color:primary.0}}}{\\text{grand nombre de personnes}}$ pour travailler sur des effectifs, puis on applique chaque pourcentage à son groupe : les malades, puis les non malades.",
+					"On divise les vrais positifs par $\\textcolor{{{color:primary.0}}}{\\text{tous les tests positifs}}$, vrais et faux : le test se trompe souvent quand la maladie est rare."
+				]
+			},
+			"hint": "Commence par un nombre de personnes, puis compte avant de diviser."
+		},
+		{
+			"statement": "Dans une usine, $4\\,\\%$ des pièces sont défectueuses. Une alarme se déclenche pour $90\\,\\%$ des pièces défectueuses et pour $5\\,\\%$ des pièces sans défaut. On cherche la probabilité qu'une pièce qui déclenche l'alarme soit défectueuse. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On imagine $10\\,000$ pièces.\n- Pièces défectueuses : $4\\,\\%$ de $10\\,000$, soit $400$ ; sans défaut : $9\\,600$.\n- Alarme pour $90\\,\\%$ des $400$ pièces défectueuses, soit $360$, et pour $5\\,\\%$ des $9\\,600$ pièces sans défaut, soit $480$.\n- Alarmes : $360+480=840$.\n- La probabilité cherchée est $\\dfrac{360}{840}\\approx 0{,}43$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On prend $\\textcolor{{{color:primary.0}}}{\\text{10 000 pièces}}$, on compte les défectueuses, puis les alarmes dans chaque groupe.",
+					"On divise les alarmes justes par $\\textcolor{{{color:primary.0}}}{\\text{toutes les alarmes}}$ : plus d'une alarme sur deux est fausse."
+				]
+			},
+			"hint": "Commence par un nombre de personnes, puis compte avant de diviser."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

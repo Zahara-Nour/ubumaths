@@ -1,0 +1,195 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Expériences aléatoires > probabilité simple",
+		"point": "2-497"
+	},
+	"title": "Cours : le modèle probabiliste, vrai ou faux",
+	"description": "Vrai ou faux : une probabilité vaut 1,2 ; somme des probabilités des issues égale à 1 ; P(Ā) = 1 − P(A) ; « le dé est équilibré » se démontre par des lancers (non : hypothèse du modèle) ; équiprobabilité, issues de A ÷ nombre total d'issues",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une probabilité peut valoir $1{,}2$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une probabilité est toujours $\\textcolor{{{color:primary.0}}}{\\text{comprise entre 0 et 1}}$ : $1{,}2$ n'en est pas une.",
+					"La plus grande valeur possible est $1$, celle d'un évènement certain."
+				]
+			},
+			"hint": "Rappelle-toi les règles d'un modèle probabiliste : chaque probabilité entre 0 et 1, et la somme des probabilités des issues égale à 1."
+		},
+		{
+			"statement": "Dans un modèle probabiliste, la somme des probabilités de toutes les issues vaut $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une loi de probabilité donne à chaque issue un nombre entre $0$ et $1$, et la $\\textcolor{{{color:primary.0}}}{\\text{somme}}$ de ces nombres vaut $1$.",
+					"Exemple : un dé équilibré, six issues de probabilité $\\dfrac{1}{6}$ ; $6\\times\\dfrac{1}{6}=1$."
+				]
+			},
+			"hint": "Rappelle-toi les règles d'un modèle probabiliste : chaque probabilité entre 0 et 1, et la somme des probabilités des issues égale à 1."
+		},
+		{
+			"statement": "Pour tout évènement $A$, $P(\\overline{A})=1-P(A)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$A$ et son contraire $\\overline{A}$ se partagent toutes les issues : $P(A)+P(\\overline{A})=1$, donc $\\textcolor{{{color:primary.0}}}{P(\\overline{A})=1-P(A)}$.",
+					"Exemple : si $P(A)=0{,}3$, alors $P(\\overline{A})=0{,}7$."
+				]
+			},
+			"hint": "Rappelle-toi les règles d'un modèle probabiliste : chaque probabilité entre 0 et 1, et la somme des probabilités des issues égale à 1."
+		},
+		{
+			"statement": "On peut démontrer qu'un dé est équilibré en le lançant un grand nombre de fois.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}« Le dé est équilibré » est une $\\textcolor{{{color:primary.0}}}{\\text{hypothèse du modèle}}$ : on la choisit.",
+					"Des lancers donnent des fréquences, proches des probabilités mais pas égales : ils peuvent rendre l'hypothèse plausible ou la mettre en doute, jamais la démontrer."
+				]
+			},
+			"hint": "Rappelle-toi les règles d'un modèle probabiliste : chaque probabilité entre 0 et 1, et la somme des probabilités des issues égale à 1."
+		},
+		{
+			"statement": "Dans une situation d'équiprobabilité, $P(A)=\\dfrac{\\text{nombre d'issues de } A}{\\text{nombre total d'issues}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Quand toutes les issues ont la même probabilité, chacune vaut $\\dfrac{1}{\\text{nombre total d'issues}}$ : on $\\textcolor{{{color:primary.0}}}{\\text{compte}}$ les issues de $A$.",
+					"Exemple : un dé équilibré, $A$ « obtenir un nombre pair », $P(A)=\\dfrac{3}{6}=\\dfrac{1}{2}$."
+				]
+			},
+			"hint": "Rappelle-toi les règles d'un modèle probabiliste : chaque probabilité entre 0 et 1, et la somme des probabilités des issues égale à 1."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

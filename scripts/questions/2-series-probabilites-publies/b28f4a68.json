@@ -1,0 +1,477 @@
+{
+	"id": "b28f4a68-de95-4437-9e5a-c423fce38ead",
+	"title": "Construire un arbre pondéré",
+	"description": "Énoncé « x % des…, parmi eux y % » traduit en arbre : six pondérations",
+	"grades": ["2"],
+	"level": 7,
+	"delay": 180,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*a}}",
+							"message": "Tu as écrit le pourcentage : sur une branche, on écrit une probabilité, entre $0$ et $1$ ($30\\,\\%$ s'écrit $0{,}3$).",
+							"label": "Pourcentage non converti"
+						},
+						{
+							"answer": "{{if:(ga-a)!=0|{{eval:ga/10}}|{{eval:(a)/10}}}}",
+							"message": "Tu as écrit la part des garçons : la branche $F$ porte la probabilité de choisir une fille.",
+							"label": "Filles et garçons échangés"
+						},
+						{
+							"answer": "{{eval:a/100}}",
+							"message": "Tu as divisé deux fois par $10$ : $30\\,\\%$ s'écrit $0{,}3$, pas $0{,}03$.",
+							"label": "Trop divisé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(ga)/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*ga}}",
+							"message": "Tu as écrit le pourcentage : sur une branche, on écrit une probabilité, entre $0$ et $1$ ($30\\,\\%$ s'écrit $0{,}3$).",
+							"label": "Pourcentage non converti"
+						},
+						{
+							"answer": "{{if:(a-ga)!=0|{{eval:a/10}}|{{eval:(ga)/10}}}}",
+							"message": "Tu as recopié l'autre branche du même nœud : les branches d'un nœud ont pour somme $1$, celle-ci vaut $1$ moins l'autre.",
+							"label": "Complément oublié"
+						},
+						{
+							"answer": "{{eval:ga/100}}",
+							"message": "Tu as divisé deux fois par $10$ : $30\\,\\%$ s'écrit $0{,}3$, pas $0{,}03$.",
+							"label": "Trop divisé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(b)/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*b}}",
+							"message": "Tu as écrit le pourcentage : sur une branche, on écrit une probabilité, entre $0$ et $1$ ($30\\,\\%$ s'écrit $0{,}3$).",
+							"label": "Pourcentage non converti"
+						},
+						{
+							"answer": "{{eval:a*b/100}}",
+							"message": "Tu as calculé la probabilité du chemin : sur la branche du second niveau, on écrit la probabilité conditionnelle, sans multiplier.",
+							"label": "Probabilité du chemin"
+						},
+						{
+							"answer": "{{if:(10*c-a*b)!=0|{{eval:c/10}}|{{eval:(b)/10}}}}",
+							"message": "Tu as pris le pourcentage des garçons : la branche part de $F$, on lit celui des filles.",
+							"label": "Branche des garçons"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(nb)/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*nb}}",
+							"message": "Tu as écrit le pourcentage : sur une branche, on écrit une probabilité, entre $0$ et $1$ ($30\\,\\%$ s'écrit $0{,}3$).",
+							"label": "Pourcentage non converti"
+						},
+						{
+							"answer": "{{eval:a*nb/100}}",
+							"message": "Tu as calculé la probabilité du chemin : sur la branche du second niveau, on écrit la probabilité conditionnelle, sans multiplier.",
+							"label": "Probabilité du chemin"
+						},
+						{
+							"answer": "{{if:(b-nb)!=0|{{eval:b/10}}|{{eval:(nb)/10}}}}",
+							"message": "Tu as recopié l'autre branche du même nœud : les branches d'un nœud ont pour somme $1$, celle-ci vaut $1$ moins l'autre.",
+							"label": "Complément oublié"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(c)/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*c}}",
+							"message": "Tu as écrit le pourcentage : sur une branche, on écrit une probabilité, entre $0$ et $1$ ($30\\,\\%$ s'écrit $0{,}3$).",
+							"label": "Pourcentage non converti"
+						},
+						{
+							"answer": "{{eval:ga*c/100}}",
+							"message": "Tu as calculé la probabilité du chemin : sur la branche du second niveau, on écrit la probabilité conditionnelle, sans multiplier.",
+							"label": "Probabilité du chemin"
+						},
+						{
+							"answer": "{{if:(10*b-ga*c)!=0|{{eval:b/10}}|{{eval:(c)/10}}}}",
+							"message": "Tu as pris le pourcentage des filles : la branche part de $G$, on lit celui des garçons.",
+							"label": "Branche des filles"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(nc)/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*nc}}",
+							"message": "Tu as écrit le pourcentage : sur une branche, on écrit une probabilité, entre $0$ et $1$ ($30\\,\\%$ s'écrit $0{,}3$).",
+							"label": "Pourcentage non converti"
+						},
+						{
+							"answer": "{{eval:ga*nc/100}}",
+							"message": "Tu as calculé la probabilité du chemin : sur la branche du second niveau, on écrit la probabilité conditionnelle, sans multiplier.",
+							"label": "Probabilité du chemin"
+						},
+						{
+							"answer": "{{if:(c-nc)!=0|{{eval:c/10}}|{{eval:(nc)/10}}}}",
+							"message": "Tu as recopié l'autre branche du même nœud : les branches d'un nœud ont pour somme $1$, celle-ci vaut $1$ moins l'autre.",
+							"label": "Complément oublié"
+						}
+					]
+				}
+			],
+			"statement": "Dans un club, ${{a}}0\\,\\%$ des adhérents sont des filles, les autres des garçons. Parmi les filles, ${{b}}0\\,\\%$ font de la compétition ; parmi les garçons, ${{c}}0\\,\\%$. On choisit un adhérent au hasard ; on note $F$ « c'est une fille », $G$ « c'est un garçon » et $C$ « il fait de la compétition ».\n\n```probtree\nF:?\n  C:?\n  \\overline{C}:?\nG:?\n  C:?\n  \\overline{C}:?\n```\n\nComplète l'arbre pondéré.\n\n$P(F)=?$\n\n$P(G)=?$\n\n$P_{F}(C)=?$\n\n$P_{F}(\\overline{C})=?$\n\n$P_{G}(C)=?$\n\n$P_{G}(\\overline{C})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "ga",
+					"expression": "eval:10-(a)"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:10-(b)"
+				},
+				{
+					"name": "nc",
+					"expression": "eval:10-(c)"
+				}
+			],
+			"conditions": ["b != c"],
+			"correction": {
+				"steps": [
+					"Premier niveau : le sexe ; $P(G)=1-P(F)$.",
+					"Second niveau : « parmi les filles » donne une probabilité **sachant $F$**, portée par les branches qui partent de $F$ ; la somme des branches issues d'un même nœud vaut $1$.",
+					"```probtree\nF:0.{{a}}\n  C:0.{{b}}\n  \\overline{C}:0.{{nb}}\nG:0.{{ga}}\n  C:0.{{c}}\n  \\overline{C}:0.{{nc}}\n```"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0.6", "0.4", "0.3", "0.7", "0.5", "0.5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "5",
+				"ga": "4",
+				"nb": "7",
+				"nc": "5"
+			},
+			"description": "0,6 ; 0,4 ; 0,3 ; 0,7 ; 0,5 ; 0,5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.6", "0.4", "0.3", "0.4", "0.5", "0.5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "5",
+				"ga": "4",
+				"nb": "7",
+				"nc": "5"
+			},
+			"description": "Erreur : P_F(C̄) = 1 − P(F)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.6", "0.4", "0.18", "0.82", "0.2", "0.8"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "5",
+				"ga": "4",
+				"nb": "7",
+				"nc": "5"
+			},
+			"description": "Erreur : P_F(C) = P(F) × 0,3 (0,18)",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : Pourcentage non converti (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["20", "0.8", "0.1", "0.9", "0.2", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le pourcentage : sur une branche, on écrit une probabilité, entre $0$ et $1$ ($30\\,\\%$ s'écrit $0{,}3$)."
+			}
+		},
+		{
+			"description": "Erreur prévue : Filles et garçons échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.8", "0.8", "0.1", "0.9", "0.2", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit la part des garçons : la branche $F$ porte la probabilité de choisir une fille."
+			}
+		},
+		{
+			"description": "Erreur prévue : Trop divisé (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.02", "0.8", "0.1", "0.9", "0.2", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé deux fois par $10$ : $30\\,\\%$ s'écrit $0{,}3$, pas $0{,}03$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Pourcentage non converti (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "80", "0.1", "0.9", "0.2", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le pourcentage : sur une branche, on écrit une probabilité, entre $0$ et $1$ ($30\\,\\%$ s'écrit $0{,}3$)."
+			}
+		},
+		{
+			"description": "Erreur prévue : Complément oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.2", "0.1", "0.9", "0.2", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'autre branche du même nœud : les branches d'un nœud ont pour somme $1$, celle-ci vaut $1$ moins l'autre."
+			}
+		},
+		{
+			"description": "Erreur prévue : Trop divisé (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.08", "0.1", "0.9", "0.2", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé deux fois par $10$ : $30\\,\\%$ s'écrit $0{,}3$, pas $0{,}03$."
+			}
+		},
+		{
+			"description": "Erreur prévue : Pourcentage non converti (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.8", "10", "0.9", "0.2", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le pourcentage : sur une branche, on écrit une probabilité, entre $0$ et $1$ ($30\\,\\%$ s'écrit $0{,}3$)."
+			}
+		},
+		{
+			"description": "Erreur prévue : Probabilité du chemin (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.8", "0.02", "0.9", "0.2", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité du chemin : sur la branche du second niveau, on écrit la probabilité conditionnelle, sans multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : Branche des garçons (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.8", "0.2", "0.9", "0.2", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage des garçons : la branche part de $F$, on lit celui des filles."
+			}
+		},
+		{
+			"description": "Erreur prévue : Pourcentage non converti (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.8", "0.1", "90", "0.2", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le pourcentage : sur une branche, on écrit une probabilité, entre $0$ et $1$ ($30\\,\\%$ s'écrit $0{,}3$)."
+			}
+		},
+		{
+			"description": "Erreur prévue : Probabilité du chemin (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.8", "0.1", "0.18", "0.2", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité du chemin : sur la branche du second niveau, on écrit la probabilité conditionnelle, sans multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : Complément oublié (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.8", "0.1", "0.1", "0.2", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'autre branche du même nœud : les branches d'un nœud ont pour somme $1$, celle-ci vaut $1$ moins l'autre."
+			}
+		},
+		{
+			"description": "Erreur prévue : Pourcentage non converti (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.8", "0.1", "0.9", "20", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le pourcentage : sur une branche, on écrit une probabilité, entre $0$ et $1$ ($30\\,\\%$ s'écrit $0{,}3$)."
+			}
+		},
+		{
+			"description": "Erreur prévue : Probabilité du chemin (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.8", "0.1", "0.9", "0.16", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité du chemin : sur la branche du second niveau, on écrit la probabilité conditionnelle, sans multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : Branche des filles (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.8", "0.1", "0.9", "0.1", "0.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le pourcentage des filles : la branche part de $G$, on lit celui des garçons."
+			}
+		},
+		{
+			"description": "Erreur prévue : Pourcentage non converti (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.8", "0.1", "0.9", "0.2", "80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit le pourcentage : sur une branche, on écrit une probabilité, entre $0$ et $1$ ($30\\,\\%$ s'écrit $0{,}3$)."
+			}
+		},
+		{
+			"description": "Erreur prévue : Probabilité du chemin (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.8", "0.1", "0.9", "0.2", "0.64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité du chemin : sur la branche du second niveau, on écrit la probabilité conditionnelle, sans multiplier."
+			}
+		},
+		{
+			"description": "Erreur prévue : Complément oublié (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "2"
+			},
+			"answers": ["0.2", "0.8", "0.1", "0.9", "0.2", "0.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'autre branche du même nœud : les branches d'un nœud ont pour somme $1$, celle-ci vaut $1$ moins l'autre."
+			}
+		}
+	]
+}

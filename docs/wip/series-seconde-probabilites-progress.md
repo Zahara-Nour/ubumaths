@@ -2,10 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, phase 0 du lot validée._
+_Mis à jour le 2026-12-16, lot écrit, avant la création des brouillons._
 
-- **État** : phase 0 du lot validée (7 neufs, 9 publiés à compléter) · **Prochaine action** : générateurs du lot et
-  des erreurs des publiés, specs, simulation, essai local, PR du lot · **En attente de David** : rien · **Pièges** : 209861fb passe par les probabilités totales (écarté) ·
+- **État** : lot écrit sur la branche `feat/series-seconde-probabilites` : 7 neufs
+  (`scripts/questions/2-series-probabilites/`, 76 specs vertes, aucun avertissement) et erreurs prévues de 9 publiés
+  (`scripts/questions/2-series-probabilites-publies/`, lot `series-2de-probabilites`, 87 specs ajoutées) ;
+  simulations `create-questions` et `update-published-questions` propres ; essai local fait · **Prochaine action** :
+  après la création des brouillons par David, migration de rangement dans la même PR · **En attente de David** :
+  `create-questions --publier` depuis le worktree · **Pièges** : `$P(A)$` seul dans un message est réécrit
+  (`P \left( A \right)`) : l'écrire en mots ·
   **Worktree** : `ubumaths-wt-series-seconde-probabilites` (branche `feat/series-seconde-probabilites`).
 
 ---
@@ -153,3 +158,12 @@ migration de rangement, relecture dans `/dev/modeles`, publication par David.
   publiés sur une seule page.
 - 2026-12-16 : composition validée par David (« oui », cinq recommandations) ; phase 0 du lot proposée.
 - 2026-12-16 : phase 0 du lot validée par David (« oui ») ; worktree du lot ouvert.
+- 2026-12-16 : lot écrit. Générateurs `questions/series-seconde-probabilites.py` (7 neufs) et
+  `questions/series-seconde-probabilites-publies.py` (9 publiés). P1 : coïncidences écartées par deux conditions
+  (`s != t` : « sensibilité sur l'effectif total » = « spécificité prise pour les faux positifs » ; `pt != s`).
+  Publiés : chaque erreur gardée par un `{{if}}` (éteinte = la bonne réponse) là où elle coïncide, tous les tirages
+  parcourus (cf548ea1 : 2,3 millions par variation) ; seuls `expectedErrors` et les specs changent (contrôlé contre
+  l'export). Écart à la phase 0 : 0a1ff14f case 1, troisième erreur « les deux au lieu d'au moins une » (c) au
+  lieu de n − (a + b), qui n'est pas une erreur de cette case ; 23ceafb0 : erreurs réparties sur ses 4 cases (dont
+  « moyenne des pourcentages ») ; b28f4a68 : trois erreurs sur chacune des 6 cases. Aperçus admin locaux de P1, M1,
+  C3, C4, C5 : 0 erreur de console.
