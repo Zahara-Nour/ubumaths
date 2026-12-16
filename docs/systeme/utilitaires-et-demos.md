@@ -12,6 +12,7 @@ couvre:
   - 'src/routes/(protected)/dev/carte-question/+page.svelte'
   - 'src/routes/(protected)/dev/carte-question/BancCarte.svelte'
   - 'src/routes/(protected)/dev/carte-question/cas-reels.ts'
+  - 'src/routes/(protected)/dev/carte-question/modeles-reels/**'
   - 'src/routes/(protected)/dev/correction-simple/+page.svelte'
   - 'src/routes/(protected)/dev/resultat-attendu/+page.svelte'
   - 'src/routes/(protected)/dev/bancs-essai/+page.svelte'
