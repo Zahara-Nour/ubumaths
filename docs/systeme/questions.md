@@ -28,7 +28,7 @@ couvre:
   - 'src/lib/components/question-inputs/**'
   - src/lib/components/markdown/nodes/BlankInput.svelte
   - 'src/lib/components/{QuestionTemplateForm,SharedFieldsEditor,ChoiceCaseEditor,JsonEditor}.svelte'
-  - 'src/lib/components/{QuestionTemplateCard,QuestionPreview*,QuestionCategoryFields,QuestionTemplateHelpDialogs,CategorySelector,CartQuestionCard,DisplayOptionsEditor,ValidationOptionsEditor,PrecisionEditor,VariableEditor,AnswerEditor,ExpectedErrorsEditor,CourseQuestionToggle}.svelte'
+  - 'src/lib/components/{QuestionTemplateCard,QuestionPreview*,QuestionCategoryFields,QuestionTemplateHelpDialogs,CategorySelector,CartQuestionCard,DisplayOptionsEditor,ValidationOptionsEditor,PrecisionEditor,VariableEditor,AnswerEditor,ExpectedErrorsEditor,IntentSelect}.svelte'
   - 'src/lib/stores/{questionCart,questionTemplates}.svelte.ts'
   - 'src/lib/components/series/{MySeriesPreview,MySeriesDock}.svelte'
   - src/lib/components/exercises/VariationEditor.svelte
