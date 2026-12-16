@@ -234,4 +234,47 @@ ok(float(d(Np, 1, t).subs(t, 14)) < 0, "E13 4 N' décroît au jour 14")
 ok(0 < float(N.subs(t, 0)) < 10 and 990 < float(N.subs(t, 20)) < 1000, "E13 courbe dans la fenêtre")
 ok(max(float(Np.subs(t, sp.Rational(k, 10))) for k in range(0, 201)) <= 140, "E13 5 N' dans la fenêtre [0;140]")
 
+# ============================================================================
+# E14 — f=x^6/6-2x^5+25x^4/4, f'=x^3(x-5)^2, f''=5x^2(x-3)(x-5) sur [-1 ; 6]
+# ============================================================================
+f14 = x ** 6 / 6 - 2 * x ** 5 + sp.Rational(25, 4) * x ** 4
+fp14 = d(f14)
+fs14 = d(f14, 2)
+ok(sp.expand(fp14 - x ** 3 * (x - 5) ** 2) == 0, "E14 f'=x^3(x-5)^2")
+ok(sp.expand(fs14 - 5 * x ** 2 * (x - 3) * (x - 5)) == 0, "E14 f''=5x^2(x-3)(x-5)")
+# zéros et multiplicités
+ok(zeros(fp14, -1, 6) == [0, 5] and sp.roots(sp.Poly(fp14, x)) == {0: 3, 5: 2}, "E14 zéros de f' : 0 (triple), 5 (double)")
+ok(zeros(fs14, -1, 6) == [0, 3, 5] and sp.roots(sp.Poly(fs14, x)) == {0: 2, 3: 1, 5: 1}, "E14 zéros de f'' : 0 (double), 3, 5")
+ok(fp14.subs(x, 3) != 0, "E14 f'(3) non nul")
+# ligne de f' : - | 0 | + | (3) + | 0 | +
+ok(sign_on(fp14, -1, 0, -1) and sign_on(fp14, 0, 3, 1) and sign_on(fp14, 3, 5, 1) and sign_on(fp14, 5, 6, 1)
+   and fp14.subs(x, 6) > 0, "E14 tableau de signes de f'")
+# ligne de f'' : + | 0 | + | 0 | - | 0 | +
+ok(sign_on(fs14, -1, 0, 1) and sign_on(fs14, 0, 3, 1) and sign_on(fs14, 3, 5, -1) and sign_on(fs14, 5, 6, 1)
+   and fs14.subs(x, 6) > 0 and fp14.subs(x, -1) < 0 and fs14.subs(x, -1) > 0, "E14 tableau de signes de f''")
+
+
+def change_signe(g, a, h=sp.Rational(1, 100)):
+    return float(g.subs(x, a - h)) * float(g.subs(x, a + h)) < 0
+
+
+# question 1 : le tableau (s'annule, change de signe) pour f' et f''
+tab14 = {0: (True, True, True, False), 3: (False, False, True, True), 5: (True, False, True, True)}
+for a0, (z1, c1, z2, c2) in tab14.items():
+    ok((fp14.subs(x, a0) == 0) == z1 and change_signe(fp14, a0) == c1, f"E14 1 ligne f' en {a0}")
+    ok((fs14.subs(x, a0) == 0) == z2 and change_signe(fs14, a0) == c2, f"E14 1 ligne f'' en {a0}")
+# question 2 : un seul extremum local sur ]-1;6[, minimum en 0 ; inflexions en 3 et 5
+ok([a0 for a0 in zeros(fp14, -1, 6) if -1 < a0 < 6 and change_signe(fp14, a0)] == [0], "E14 2 seul extremum en 0")
+ok(float(fp14.subs(x, -sp.Rational(1, 100))) < 0 < float(fp14.subs(x, sp.Rational(1, 100))), "E14 2 minimum en 0")
+ok([a0 for a0 in zeros(fs14, -1, 6) if change_signe(fs14, a0)] == [3, 5], "E14 2 inflexions en 3 et 5")
+# question 2 : f'(0)=f''(0)=0 et pourtant minimum
+ok(fp14.subs(x, 0) == 0 and fs14.subs(x, 0) == 0, "E14 f'(0)=f''(0)=0")
+# question 3 : f croissante sur [3;6], convexe sur [-1;3]
+ok(sign_on(fp14, 3, 5, 1) and sign_on(fp14, 5, 6, 1) and fp14.subs(x, 5) == 0, "E14 3a f croissante sur [3;6] malgré f'(5)=0")
+ok(sign_on(fs14, -1, 0, 1) and sign_on(fs14, 0, 3, 1) and fs14.subs(x, 0) == 0, "E14 3b f convexe sur [-1;3] malgré f''(0)=0")
+# question 4 : tangente horizontale en 5, la courbe la traverse
+y5 = f14.subs(x, 5)
+ok(fp14.subs(x, 5) == 0 and change_signe(fs14, 5), "E14 4 tangente horizontale, inflexion")
+ok(float(f14.subs(x, sp.Rational(49, 10)) - y5) < 0 < float(f14.subs(x, sp.Rational(51, 10)) - y5), "E14 4 la courbe traverse sa tangente")
+
 print(f"{nb} assertions OK")
