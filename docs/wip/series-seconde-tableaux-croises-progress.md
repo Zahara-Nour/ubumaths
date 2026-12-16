@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, migration de rangement écrite._
+_Mis à jour le 2026-12-16, rangement appliqué en prod._
 
-- **État** : 8 brouillons créés en prod (ids commités) ; migration `20261216175211_…_tableaux_croises_rangement_tags`
-  commitée, test vert avec (833) et rouge sans (5) · **Prochaine action** : `security-auditor`, PR, merge,
-  `db push --dry-run`, `db:migrate` par David · **En attente de David** : `update-published-questions --lot
-series-2de-tableaux-croises --publier` (2 publiés), depuis le dépôt principal · **Pièges** : 82101744 porte 9
-  erreurs gardées · **Worktree** : `../ubumaths-wt-series-seconde-tableaux-croises-rangement`.
+- **État** : #4191 mergée, `db:migrate` lancé par David (avec la migration sœur du chantier `series-1gen-second-degre`) ;
+  8 brouillons rangés et tagués, vus en prod · **Prochaine action** : après la relecture, lire le statut des
+  brouillons, donner `publier-lot.ts --dir scripts/questions/2-series-tableaux-croises --publier` (dépôt principal),
+  puis fichier des séries dans un worktree `series-seconde-tableaux-croises-fichier` · **En attente de David** :
+  relecture des 8 brouillons dans `/dev/modeles?noeud=2&statut=draft` · **Pièges** : 82101744 porte 9 erreurs gardées
+  · **Worktree** : aucun (celui du rangement retiré au merge).
 
 ---
 
@@ -151,3 +152,8 @@ David, migration de rangement, relecture dans `/dev/modeles`, publication par Da
   e5da67bb modifiés (relus conformes, toujours publiés, erreurs prévues vues en prod). `security-auditor` : aucun
   finding bloquant ; corps identique à la migration sœur `…_2_series_calcul_…` (sauf le compte 8) ; deux remarques
   faibles déjà connues (rollback sans revérifier les tags manuels, `disable trigger` sous `lock_timeout`).
+- 2026-12-16 : #4191 mergée (CI verte). `db push --dry-run` : 2 migrations, la nôtre et
+  `20261216162225_questions_1gen_series_second_degre_rangement_tags` (mergée par #4188, attendue par son journal).
+  David a lancé `db:migrate` : les deux appliquées. Prod : 4 modèles sous « tableau croisé d'effectifs » (2-383 ×2,
+  2-386, 2-487), 4 sous « fréquences marginales et conditionnelles » (2-384 ×2, 2-385 ×2), tous brouillons. Seuls
+  brouillons de 2de en prod : les 8 du lot.
