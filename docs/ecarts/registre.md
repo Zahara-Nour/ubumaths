@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V314 · L207 · M80 · C70 · D55 · T45 · E112
+Derniers numéros : V314 · L208 · M80 · C70 · D55 · T45 · E112
 
 ## Écarts
 
@@ -690,3 +690,4 @@ Derniers numéros : V314 · L207 · M80 · C70 · D55 · T45 · E112
 - V314 · bug visible · dictionnaire · sur /glossaire, certains thèmes s'affichent sous leur nom technique, sans accent ni espace (« operations », « racines-carrees », « calcul-littéral »), à côté de thèmes bien écrits (« géométrie », « équations ») ; et l'étiquette « Niveau : » se coupe sur deux lignes sur ordinateur · preuve : à la main · à faire
 - E112 · vérification à l'écran · automaths · Saisie (/automaths/test?mode=typing) vue par pnpm voir en WebKit : la carte de la question 1 s'affiche en miroir, côté « Réponse » (étapes et choix à l'envers), au lieu de l'énoncé ; la même page en --chrome est juste. Vrai Safari d'iPhone non vérifié (peut-être Playwright WebKit et backface-visibility). Exemple : modèle d9a627e4 (Raisonner par l'absurde), base locale, compte eleve, 2026-12-16. · preuve : à la main · à faire
 - L207 · bug latent · tests · Les 9 fichiers de tests du catalogue Automaths (src/routes/(public)/automaths/catalogue/**tests**/) lancés ensemble par pnpm test:client : vitest plante (Unhandled Rejection Playwright « route.fulfill: The object has been collected to prevent unbounded heap growth »), aucun test rouge ; chaque fichier vert seul, les 8 anciens verts ensemble, catalogue-filtre-intention + un autre verts. Apparu avec catalogue-filtre-intention.svelte.test.ts (#4199) ; CI verte. · preuve : à la main · à faire
+- L208 · bug latent · fiches · Les scripts de création de fiches (scripts/create-_.ts, add-_, maj-_, refonte-_ : 34 fichiers) insèrent dans worksheet_exercises sans worksheet_version_id ni line_id, devenus obligatoires (ADR 0050) : relancés aujourd'hui, ils échouent à l'ajout des lignes (retour arrière). Modèle corrigé : scripts/create-evaluation-suites-1spe.ts (editedWorksheetVersionId après l'insert de la fiche). · preuve : à la main · à faire
