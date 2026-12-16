@@ -79,7 +79,7 @@ avec la carte a29a6928 et eacf071e v1, v4. Pas de `niveauxAcceptes` : 0f673c27 a
 Tous `grades: ['2']`, un point chacun, **sur le nœud du modèle** (`node_id` des points lu en prod : 2-268, 426, 330,
 446, 450, 451 sur « tableau de signes » ; 2-269 sur « équation quotient »). Titres vérifiés absents de la prod le
 2026-12-15 (voisin : « Résoudre une équation quotient », publié). Consignes et énoncés selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou plutôt que question, consigne courte de la
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou plutôt que question, consigne courte de la
 liste fermée en `exerciseInstruction` ; ensembles de solutions en une case `S = ?` (`answerKind: 'intervalles'`).
 Cartes, vrai/faux, choix simples et étapes à ranger : pas d'erreur prévue (cases écrites par l'auteur, outil n° 124),
 le piège de chaque option dans la correction. P1 et P2 : trois erreurs prévues par case d'écriture, parcourues sur
