@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 écrite, **en attente des réponses de David** (Q1 à Q4). Rien codé.
-- **Prochaine action** : reporter les réponses ci-dessous, puis tests rouges.
-- **En attente de David** : Q1 à Q4.
-- **Pièges** : la note FSRS reste déclarée par le navigateur (même limite qu'en série) ; les cartes
-  personnelles (recto/verso libres) n'ont pas de réponse à taper.
-- **Worktree** : `../ubumaths-wt-revision-saisie`, branche `feat/revision-saisie`.
+- **État** : phase 0 validée (A, A, A, A), code et tests faits, doc à jour ; relecture
+  `code-reviewer` en cours ; PR pas encore ouverte.
+- **Prochaine action** : corriger les retours de la relecture, ouvrir la PR, `pnpm pr:merger`.
+- **En attente de David** : rien.
+- **Pièges** : la note FSRS reste déclarée par le navigateur (même limite qu'en série). La capture
+  WebKit de `pnpm voir` montre la carte retournée en miroir, en flash-cards aussi : artefact du
+  WebKit de Playwright, pas du changement (Chromium montre la bonne face).
+- **Worktree** : `../ubumaths-wt-revision-saisie`, branche `feat/revision-saisie`, serveur 5177.
 
 ## Origine
 
@@ -46,7 +48,25 @@ Erreur :
 
 - Envoi de la réponse en échec : message d'erreur, la carte reste affichée, comme aujourd'hui.
 
-## Questions à David
+## Réponses de David (2026-12-16) : « je te suis » → A, A, A, A
+
+Choix partout (Programme, page d'un paquet, chapitre) ; deux boutons côte à côte ; aucun choix
+retenu ; réponse fausse = « Pas réussi », sans rattrapage de faute de frappe.
+
+## Fait
+
+- `ReviewLaunchButtons.svelte` (deux liens), `reviewModeOf` / `studySessionHref({ mode })` /
+  `chapterRevisionHref` dans `return-links.ts` (`?mode=saisie`).
+- `ReviewSession.svelte` : `answerMode` ; en saisie, `FlashCard` interactive, « Suivante » /
+  « Terminer » envoie la note d'après la correction.
+- Branché : Programme (deux sections), page d'un paquet, bouton du chapitre, deux pages de séance.
+- Tests : 8 neufs (séance en saisie, boutons, adresses), bouton du chapitre réécrit ; 44 tests
+  client et 59 serveur verts ; `check:incremental` 0 erreur ; cliquet tenu.
+- À l'écran (`pnpm voir`, compte élève) : Programme avec les deux boutons ; séance en saisie
+  (question QCM avec « Valider ») ; 0 erreur de console.
+- Doc : `systeme/srs.md`, `systeme/cours-et-chapitres.md`, `pratiques/composants-ui.md`.
+
+## Questions à David (posées)
 
 - **Q1. Où donner le choix ?** (A) partout où on lance une révision : Programme, page d'un paquet,
   paquets de chapitre ; (B) seulement sur la page Programme (là où mène « Réveiller »).
