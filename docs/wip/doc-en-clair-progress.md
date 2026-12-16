@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, après le lot calculatrice (commit direct sur `main`)._
+_Mis à jour le 2026-12-16, après le lot grapheur (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -10,9 +10,9 @@ _Mis à jour le 2026-12-16, après le lot calculatrice (commit direct sur `main`
   `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
-  `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1). ·
+  `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1). ·
   **Prochaine action** : parties de l'élève, dans cet ordre (choisi par la session) :
-  outils (`grapheur`, `dictionnaire`, `simulateur-moyennes`, `blockly`) ; puis la
+  outils ( `dictionnaire`, `simulateur-moyennes`, `blockly`) ; puis la
   technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -27,9 +27,9 @@ _Mis à jour le 2026-12-16, après le lot calculatrice (commit direct sur `main`
   photographiable) ; la course
   `9a000000-…-0001` en salle d'attente occupe la Seconde Locale (la bataille finie
   `c2a20000-…-0001` y a été insérée en `session_replication_role = replica`). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-calculatrice`. Pour la suite, en
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-grapheur`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -790,5 +790,29 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
 - Capture (1, regardée) : « Quelle calculatrice ? » de la page publique sur téléphone, recadrée
   (8 Ko). Écartées : la calculatrice ouverte (un clic sur Collège ou Lycée) ; dans une question
   (base locale sans modèle de question, et un clic).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot grapheur — `grapheur.md` (2026-12-16)
+
+- Worktree `ubumaths-wt-doc-en-clair-grapheur`. « En clair » écrit sous l'intro d'après la doc
+  technique (revérifiée le 2026-12-08, aucun changement de code de la zone depuis) et ses
+  décisions (couleurs, asymptotes unilatérales, plafonds V178, décision 26 de la calculatrice,
+  ADR 0049). Le grapheur y est décrit comme la vue Graphe de l'Atelier, sans redire l'« En clair »
+  de l'Atelier.
+- Vu à l'écran avant d'écrire (`pnpm voir /grapheur?f=…`) : **V195 clos** (minimum de |x − 2|
+  marqué, plus de fausse asymptote, ni sur |x − 2| ni sur « x^2-1 pour x < 2, 5-x sinon » ;
+  corrigé par #3643 et #3653, ligne restée ouverte ; retiré de `ecarts-lots.md` et des
+  améliorations de l'« En clair » de l'Atelier) ; **V313 inscrit** (fonction par morceaux : ni
+  zéro ni extremum marqué).
+- Confronté au code par un agent Sonnet : 4 fausses (f′ créée par « Dériver » en tirets, f″ en
+  pointillés, pas une case ; cercle osculateur et longueur dans le panneau de réglages ouvert par
+  tangente ou aire, pas dans le menu ; pas de bouton plein écran mais « Agrandir le graphe » ; les
+  abscisses se règlent dans ce panneau) et des imprécisions (8 fonctions au plus par lien, libellés
+  de l'export, message d'« Ajuster »). Le reste (22) vérifié exact.
+- Améliorations : V313, équations d'asymptotes invisibles au doigt au-delà de 3, V267, D6,
+  escalier non cadré, ordre 2 et sommes. Aucune inventée.
+- Capture (1, regardée) : (x+1)/(x−1) et x²/4 − 2 sur ordinateur, zone `.graph-frame`, asymptotes
+  `x = 1` et `y = 1` avec leurs étiquettes, zéros et intersections marqués (21 Ko).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
   console. Revue : aucune (doc seule).
