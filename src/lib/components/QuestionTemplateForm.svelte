@@ -73,9 +73,10 @@
 		messageOf
 	} from '#lib/questions/form-options.ts';
 	import {
-		applyCourseQuestionOption,
-		readCourseQuestionOption
-	} from '#lib/questions/course-question.ts';
+		applyIntentOption,
+		readIntent,
+		type TemplateIntent
+	} from '#lib/questions/template-intent.ts';
 	import { GRADE_CODES, GRADES } from '#lib/types/grades.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
@@ -88,7 +89,7 @@
 	import AnswerEditor from './AnswerEditor.svelte';
 	import MySelect from './MySelect.svelte';
 	import MyCheckbox from './MyCheckbox.svelte';
-	import CourseQuestionToggle from './CourseQuestionToggle.svelte';
+	import IntentSelect from './IntentSelect.svelte';
 	import CalculatorOptionEditor from './calculator/CalculatorOptionEditor.svelte';
 	import {
 		applyCalculatorOption,
@@ -264,8 +265,8 @@
 
 	// Template options state
 	let optOrderIndependent = $state(initialTemplate?.options?.orderIndependent ?? false);
-	// Question de cours (Q110 b) : marqueur d'intention, forcé pour une carte de cours
-	let optCourseQuestion = $state(readCourseQuestionOption(initialTemplate?.options));
+	// Intention (ADR 0057) : `null` pour une application ; Cours ou Méthode pour une carte de cours
+	let optIntent = $state<TemplateIntent | null>(readIntent({ options: initialTemplate?.options }));
 	// Calculatrice (chantier calculatrice, K3) : préréglage et applications, `null` sans elle
 	let optCalculator = $state<CalculatorOption | null>(
 		readCalculatorOption(initialTemplate?.options)
@@ -867,8 +868,8 @@
 		if (Object.keys(constraints).length > 0) options.constraints = constraints;
 		// Carte de cours : marqueur explicite, lu par getQuestionType()
 		if (questionType === 'course_card') options.courseCard = true;
-		// Question de cours : case cochée, ou carte de cours (forcée)
-		applyCourseQuestionOption(options, { checked: optCourseQuestion, questionType });
+		// Intention : celle du menu (carte de cours : Cours ou Méthode) ; plus d'ancien marqueur
+		applyIntentOption(options, { intent: optIntent, isCourseCard: questionType === 'course_card' });
 		// Calculatrice : case cochée seulement
 		applyCalculatorOption(options, optCalculator);
 		// Hypothèses de l'énoncé : lignes telles quelles, le schéma refuse les invalides
@@ -925,7 +926,7 @@
 
 		// Validation options
 		optOrderIndependent = t.options?.orderIndependent ?? false;
-		optCourseQuestion = readCourseQuestionOption(t.options);
+		optIntent = readIntent({ options: t.options });
 		optCalculator = readCalculatorOption(t.options);
 		optAllowBracketsInFirstNegativeTerm =
 			t.options?.constraints?.allowBracketsInFirstNegativeTerm ?? false;
@@ -1513,10 +1514,7 @@
 			</div>
 		</div>
 
-		<CourseQuestionToggle
-			bind:checked={optCourseQuestion}
-			isCourseCard={questionType === 'course_card'}
-		/>
+		<IntentSelect bind:intent={optIntent} isCourseCard={questionType === 'course_card'} />
 
 		<CalculatorOptionEditor bind:option={optCalculator} {grades} />
 

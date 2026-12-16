@@ -172,7 +172,7 @@ l'historique. Le trigger `dictionary_entries_slug` (adresse), lui, tourne avec l
     (`gradeMetBy`, filières comprises) à l'année scolaire du lecteur ou à celle d'avant
     (`schoolYear`). Un nom trop ancien reste dans le motif : il occupe son texte, et l'occurrence
     suivante ne prend pas le relais. `{.def}` force toujours un mot ancien.
-  - **Question de cours** (R4, `isCourseQuestion` : carte de cours ou `options.courseQuestion`) :
+  - **Question de cours** (R4, `isCourseQuestion` : carte de cours, intention Cours ou Méthode, ou ancien `options.courseQuestion`) :
     aucun mot repéré d'office (`auto: false`, il donnerait la réponse) ; `{.def}` reste possible.
   - **Correction** (R2) : aucun mot. `LexiconOff` entoure le verso de `FlashCard` (résultat
     attendu, énoncé rempli, correction), le résultat attendu et le verso de `CorrectionCard` ;

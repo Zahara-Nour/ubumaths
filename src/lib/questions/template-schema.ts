@@ -13,6 +13,7 @@
  * - Server-side API validation (imports building blocks)
  */
 
+import { TEMPLATE_INTENTS } from './template-intent';
 import { z } from 'zod';
 import { SUPERFLU_RULE_IDS, bySuperfluRule } from '#lib/mathAST/superflu/rules.ts';
 import { findRulesSufficeBlanksWithoutRules } from './rules-suffice';
@@ -464,6 +465,8 @@ export const optionsSchema = z.object({
 	courseCard: z.boolean().optional(),
 	// Question de cours (Q110 b) : marqueur d'intention, cf. `isCourseQuestion`
 	courseQuestion: z.boolean().optional(),
+	// Intention du modèle (ADR 0057), cf. `readIntent`
+	intent: z.enum(TEMPLATE_INTENTS, { error: 'Intention inconnue' }).optional(),
 	// Hypothèses de l'énoncé (ADR 0012) : validées, jamais transmises sans contrôle
 	answerAssumptions: answerAssumptionsSchema.optional(),
 	// Calculatrice (chantier calculatrice, K3) : préréglage et applications du prof
@@ -728,6 +731,7 @@ const optionsStrictZ = z
 		constraints: constraintsStrictZ.optional(),
 		courseCard: z.boolean().optional(),
 		courseQuestion: z.boolean().optional(),
+		intent: z.enum(TEMPLATE_INTENTS).optional(),
 		answerAssumptions: answerAssumptionsSchema.optional(),
 		calculator: calculatorOptionSchema.optional()
 	})
