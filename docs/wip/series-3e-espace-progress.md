@@ -2,16 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16 : brouillons relus et validés par David, publication à lancer._
+_Mis à jour le 2026-12-16 : 17 séries écrites en prod, PR du fichier ouverte._
 
-- **État** : 21 brouillons créés, rangés (PR #4187, `db:migrate` fait), relus et validés (« je valide ») ;
-  simulation `publier-lot` : 21 passent le contrôle · **Prochaine action** : après la publication, fichier des
-  séries (§ 5 du skill : générateur, simulation contre la prod, `--publier` par David) dans un worktree neuf ·
-  **En attente de David** : `! pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/3-series-espace --publier`
-  depuis le dépôt principal · **Pièges en cours** : générateur du
-  fichier des séries `questions/series-3e-espace-fichier.py`, essayé en local (ids locaux) ; page du chapitre d'essai
-  local (classe JADE, chapitre `a340b372`) capturée, pas encore regardée · **Worktree / branche** :
-  aucun (worktree de rangement retiré par `pr:merger`).
+- **État** : 21 modèles publiés ; 17 séries enregistrées et rattachées au modèle de chapitre par David
+  (`creer-series-chapitre --publier`), relance vide ; ids commités dans `scripts/series/chapitres/3-espace.json` ·
+  **Prochaine action** : après le merge de la PR du fichier, § 6 du skill (finir : journal d'année, Préparations
+  des autres années, versement du journal) · **En attente de David** : rien ·
+  **Worktree / branche** : `../ubumaths-wt-series-3e-espace-fichier`, `feat/series-3e-espace-fichier`.
 
 ---
 
@@ -210,3 +207,8 @@ Trois erreurs par case, vérifiées sur tous les tirages, gardées par `{{if}}` 
 - 2026-12-16 : `update-published-questions --lot espace-erreurs-3 --publier` par David : 7 modifiés, relus conformes.
 - 2026-12-16 : PR #4187 mergée, `db:migrate` par David ; relecture des 21 brouillons validée (« je valide ») ;
   simulation `publier-lot` : 21 passent le contrôle.
+- 2026-12-16 : `publier-lot --publier` par David : 21/21 publiés. Worktree du fichier ouvert ; fichier généré
+  (17 séries, 71 items), simulation prod : 17 prêtes, 0 refus ; page du chapitre d'essai local (prof) revue :
+  Préparation (2), deux parties, bilans en fin de partie, tableau « Je vérifie », 0 erreur de console.
+- 2026-12-16 : `creer-series-chapitre --publier` par David : 17 enregistrées, 17 rattachées, 0 chapitre lié (aucune
+  classe de 3e n'a encore ce chapitre) ; relance en simulation : toutes « enregistrée, rattachée ».
