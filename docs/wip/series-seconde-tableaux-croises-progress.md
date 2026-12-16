@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, découpage et composition proposés._
+_Mis à jour le 2026-12-16, phase 0 du lot proposée._
 
-- **État** : découpage et composition publiés sur une seule page (validations 1 et 2) · **Prochaine action** : à la
-  réponse de David, écrire la phase 0 du lot (8 neufs, 2 publiés à compléter) · **En attente de David** : « oui » à la
-  page et aux 4 questions ci-dessous · **Pièges** : modèles empruntés à une année **suivante** (1re G, 1re techno),
-  à faire valider · **Worktree** : aucun (ouvert au premier fichier hors `docs/`).
+- **État** : découpage et composition validés par David ; phase 0 du lot proposée (validation 3) · **Prochaine
+  action** : à son « oui », worktree `../ubumaths-wt-series-seconde-tableaux-croises`, générateur des 8 neufs et lot
+  d'erreurs des 2 publiés · **En attente de David** : « oui » à la phase 0 · **Pièges** : `niveauxAcceptes`
+  `["1_GEN", "1_TECHNO"]` validé (année suivante) · **Worktree** : aucun.
 
 ---
 
@@ -67,7 +67,60 @@ v0 à v2, c382e240 v3 (6 items).
 3. Deux parties, chacune son bilan (8 et 13), ou une seule (bilan de 21) ? Recommandation : deux.
 4. A1 relié à 2-383 (tableau croisé d'effectifs) plutôt qu'à 2-387 (exemple d'algorithme) ? Recommandation : 2-383.
 
+**Réponse de David (2026-12-16)** : « je valide » : la composition et les quatre recommandations (emprunts de 1re G et
+1re techno, `niveauxAcceptes: ["1_GEN", "1_TECHNO"]` ; Préparation « Fréquences et pourcentages (6e, 5e) »,
+`niveauxPreparation: ["6", "5"]` ; deux parties ; A1 relié à 2-383).
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-16)
+
+Tous `grades: ['2']`, un point chacun, **sur le nœud du modèle** (`node_id` des points lu en prod : 2-383, 2-386,
+2-487 sur « tableau croisé d'effectifs » ; 2-384, 2-385 sur « fréquences marginales et conditionnelles »). Titres
+vérifiés absents de la prod le 2026-12-16 (voisin : « Cours : fréquence marginale ou conditionnelle ? », 1re G).
+Intention : `course` (C1 à C3), `method` (M1, M2), rien pour A1, P1, P2. Énoncés selon
+[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou plutôt que question ; aucun énoncé n'est une
+formule seule, donc pas d'`exerciseInstruction`. Pourcentages attendus entiers ou au dixième (dit dans la phrase),
+effectifs sous 10 000. Cartes, vrai/faux, choix simples : pas d'erreur prévue (cases écrites par l'auteur, outil
+n° 124), le piège de chaque option dans la correction. A1, P1, P2 : trois erreurs prévues par case d'écriture,
+parcourues sur tous les tirages (aucune ne vaut la réponse, deux erreurs d'une case jamais égales).
+
+| N   | Série                                                | Titre                                                 | Forme                | Point | Nœud                       |
+| --- | ---------------------------------------------------- | ----------------------------------------------------- | -------------------- | ----- | -------------------------- |
+| C1  | Tableau croisé d'effectifs · Cours                   | Cours : le tableau croisé d'effectifs                 | carte                | 2-383 | tableau croisé d'effectifs |
+| M1  | Tableau croisé d'effectifs · Méthodes                | Méthode : compléter un tableau croisé, quel calcul ?  | choix simple, 5 var. | 2-386 | tableau croisé d'effectifs |
+| A1  | Tableau croisé d'effectifs · Applications            | Tableau croisé : compter avec ET, OU, NON             | saisie, 3 var.       | 2-383 | tableau croisé d'effectifs |
+| C2  | Fréquences marginales et conditionnelles · Cours     | Cours : fréquence marginale, fréquence conditionnelle | carte                | 2-384 | fréquences marg. et cond.  |
+| C3  | Fréquences marginales et conditionnelles · Cours     | Cours : fréquences conditionnelles, vrai ou faux      | vrai/faux, 5 var.    | 2-384 | fréquences marg. et cond.  |
+| M2  | Fréquences marginales et conditionnelles · Méthodes  | Méthode : une phrase des médias, on divise par qui ?  | choix simple, 5 var. | 2-385 | fréquences marg. et cond.  |
+| P1  | Fréquences marginales et conditionnelles · Problèmes | Problème : un tableau croisé à partir d'un texte      | saisie, 3 var.       | 2-487 | tableau croisé d'effectifs |
+| P2  | Comparer deux groupes · Problèmes                    | Problème : lire une statistique dans les deux sens    | saisie + choix, 3 v. | 2-385 | fréquences marg. et cond.  |
+
+Contenu : celui de la composition validée. Erreurs prévues (case par case) :
+
+- **A1** (tableau sexe × régime, 2 × 3) — v0 « filles OU internes » : total filles + total internes (case commune
+  comptée deux fois) ; filles internes (ET au lieu de OU) ; effectif total moins la réponse (le contraire). v1 « élèves
+  NON externes » : externes ; une seule des deux autres colonnes ; effectif total moins les filles externes. v2 « filles
+  NON internes » : filles internes ; élèves non internes (sans « filles ») ; une seule des deux autres cases.
+- **P1** (lycée, sondage de clients, dépistage sans probabilité) — case 1, effectif de la case : q % de l'effectif
+  total ; q (le pourcentage recopié) ; p % de l'effectif total. Case 2, total de la colonne : (q + r) % de l'effectif
+  total ; case 1 + r % de l'effectif total ; case 1 + r % des filles. Case 3, part parmi la colonne (en %) : q (lue à
+  l'envers : part de la colonne parmi la ligne) ; case 1 ÷ effectif total ; p (part de la ligne dans tout le lycée).
+- **P2** (ceinture, vaccin, alarme) — cases 1 et 2, part dans chaque groupe (en %) : effectif ÷ total de la colonne
+  (lu dans l'autre sens) ; effectif ÷ effectif total ; l'effectif lui-même. Case 3 (conclusion) : choix, pas d'erreur.
+
+**Erreurs prévues de 2 modèles publiés** (`export-question-templates.ts`, puis `update-published-questions.ts
+--publier` lancé par David) : 82101744 v0 (nombre d'élèves qui vérifient le filtre : ET pris pour OU, OU pris pour ET,
+NON oublié) ; e5da67bb v0 (fréquence parmi les élèves en bus : divisé par l'effectif total, lu dans l'autre sens
+(parmi ceux en club), effectif au lieu de fréquence). Parcourues sur les tirages ; un avertissement gardé seulement
+avec sa raison écrite ici.
+
+Lot neuf dans `scripts/questions/2-series-tableaux-croises/`, erreurs des publiés dans
+`scripts/questions/2-series-tableaux-croises-publies/` (générateurs Python sous `docs/wip/questions/`), dans le worktree
+`ubumaths-wt-series-seconde-tableaux-croises`. Puis : simulation, essai en base locale, brouillons créés en prod par
+David, migration de rangement, relecture dans `/dev/modeles`, publication par David.
+
 ## Journal
 
 - 2026-12-16 : chapitre retrouvé, 9 points relevés, 20 modèles lus ; découpage et composition publiés sur une seule
   page.
+- 2026-12-16 : composition validée par David (« je valide », quatre recommandations) ; phase 0 du lot proposée (8
+  neufs, 2 publiés à compléter).
