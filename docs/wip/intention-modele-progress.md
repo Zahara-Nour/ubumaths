@@ -2,15 +2,19 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée par David (2026-12-16). PR 1 codée et commitée sur la branche
-  (`template-intent.ts`, `IntentSelect`, badges, fiche, Zod, filtre admin) ; relecture
-  `code-reviewer` faite (seed riche corrigé), PR ouverte.
-- **Prochaine action** : findings de la relecture → PR 1 → CI → merge. Puis migration de
-  remplissage (conflits montrés à David d'abord).
-- **En attente de David** : rien.
-- **Pièges** : le faux PostgREST des tests admin ne lit que des `eq` séparés par des virgules (pas
-  de `in.(…)`) ; `isCourseQuestion()` pilote aussi le paquet Programme et le dictionnaire.
-- **Worktree** : `../ubumaths-wt-intention-modele`, branche `feat/intention-modele`.
+- **État** : PR 1 (#4183) mergée le 2026-12-16 : `options.intent` lu (repli sur `courseQuestion`),
+  menu « Intention » dans l'éditeur, badges. Pas en prod (pas de `deploy:prod`).
+- **Prochaine action** : migration de remplissage (données seules, `options.intent` sur les modèles
+  existants, règle § 1 + arbitrage des 7 conflits § 4), dans un worktree neuf
+  `feat/intention-modele-remplissage`. Puis PR 2 (filtre du catalogue), PR 3 (retrait de
+  `courseQuestion`, après la migration en prod).
+- **En attente de David** : arbitrage des 7 conflits (§ 4, ma reco : 3 Scratch/Balayage →
+  Algorithme, « Cours : croissances comparées » → Cours).
+- **Pièges** : faux PostgREST des tests admin = `eq` seulement ; la migration doit passer APRÈS le
+  `deploy:prod` de la PR 1 ? Non : le code en prod lit `courseQuestion`, que la migration garde
+  (elle n'ajoute que `intent`) → additive, sans ordre imposé. Test K7-N3 de la calculatrice rouge au
+  hasard en CI (L206).
+- **Worktree** : aucun (celui de la PR 1 retiré).
 
 ## 1. Décisions (David, 2026-12-16)
 
@@ -74,3 +78,20 @@ Agents : moi pour le code (Svelte + TS, ~10 fichiers) ; revue `code-reviewer` (S
 - Écran : éditeur vu par `pnpm voir` (menu sous son libellé, aide), 0 erreur de console.
 - Doc : `systeme/questions.md`, `systeme/dictionnaire.md`, skill `series-chapitre` (écrire
   `"intent"`, plus `"courseQuestion"`).
+
+## 4. Conflits de la migration (relevé prod 2026-12-16, publiés + brouillons)
+
+Seuls 7 modèles ont des signes contradictoires (les 16 « Cours : » sans marqueur sont des cartes de
+cours → Cours ; les 156 « Méthode : » marqués cours → Méthode, règle validée).
+
+| Modèle                                                         | Signes                      | Règle         | Reco          |
+| -------------------------------------------------------------- | --------------------------- | ------------- | ------------- |
+| Balayage : la condition d'arrêt de la boucle                   | cours + point algorithme    | Cours         | Algorithme    |
+| Scratch : compléter une simulation de deux dés                 | cours + point algorithme    | Cours         | Algorithme    |
+| Scratch : que simule ce programme ?                            | cours + point algorithme    | Cours         | Algorithme    |
+| Cours : croissances comparées de l'exponentielle…              | cours + point démonstration | Démonstration | Cours         |
+| Démontrer la somme 1 + 2 + ⋯ + n                               | cours + point démonstration | Démonstration | Démonstration |
+| Démontrer la somme 1 + q + ⋯ + qⁿ                              | cours + point démonstration | Démonstration | Démonstration |
+| Méthode : trouver un seuil, par le calcul ou par un algorithme | méthode + point algorithme  | Méthode       | Méthode       |
+
+Question posée à David le 2026-12-16, sans réponse à ce jour.
