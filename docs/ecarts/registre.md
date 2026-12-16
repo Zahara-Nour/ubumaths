@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V314 · L206 · M80 · C70 · D55 · T45 · E112
+Derniers numéros : V314 · L207 · M80 · C70 · D55 · T45 · E112
 
 ## Écarts
 
@@ -689,3 +689,4 @@ Derniers numéros : V314 · L206 · M80 · C70 · D55 · T45 · E112
 - V313 · bug visible · grapheur (analyse) · une fonction par morceaux (« x^2-1 pour x < 2, 5-x sinon ») n'a aucun zéro ni extremum marqué dans la vue Graphe (zéros −1, 1, 5 et minimum en (0 ; −1) absents) ; probablement la question .solve / .variations au registre, qui ne lit pas l'écriture { … si … } (vu au lot grapheur de doc-en-clair, 2026-12-16) · preuve : à la main · à faire
 - V314 · bug visible · dictionnaire · sur /glossaire, certains thèmes s'affichent sous leur nom technique, sans accent ni espace (« operations », « racines-carrees », « calcul-littéral »), à côté de thèmes bien écrits (« géométrie », « équations ») ; et l'étiquette « Niveau : » se coupe sur deux lignes sur ordinateur · preuve : à la main · à faire
 - E112 · vérification à l'écran · automaths · Saisie (/automaths/test?mode=typing) vue par pnpm voir en WebKit : la carte de la question 1 s'affiche en miroir, côté « Réponse » (étapes et choix à l'envers), au lieu de l'énoncé ; la même page en --chrome est juste. Vrai Safari d'iPhone non vérifié (peut-être Playwright WebKit et backface-visibility). Exemple : modèle d9a627e4 (Raisonner par l'absurde), base locale, compte eleve, 2026-12-16. · preuve : à la main · à faire
+- L207 · bug latent · tests · Les 9 fichiers de tests du catalogue Automaths (src/routes/(public)/automaths/catalogue/**tests**/) lancés ensemble par pnpm test:client : vitest plante (Unhandled Rejection Playwright « route.fulfill: The object has been collected to prevent unbounded heap growth »), aucun test rouge ; chaque fichier vert seul, les 8 anciens verts ensemble, catalogue-filtre-intention + un autre verts. Apparu avec catalogue-filtre-intention.svelte.test.ts (#4199) ; CI verte. · preuve : à la main · à faire
