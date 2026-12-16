@@ -16,8 +16,7 @@
  */
 
 import { createRandomSource, randomIndex, shuffled } from '#lib/utils/random.ts';
-import { MAX_QUESTION_SEED } from '#lib/questions/series-draw.ts';
-import { DEFAULT_QUESTION_DELAY_SECONDS } from '#lib/questions/series-items.ts';
+import { DEFAULT_QUESTION_DELAY_SECONDS, MAX_QUESTION_SEED } from '#lib/questions/series-items.ts';
 import { buildSeriesLink, type SeriesItem } from '#lib/validation/series.ts';
 import { FROM_PARAM, FROM_STUDENT_WORK } from '#lib/navigation/return-links.ts';
 

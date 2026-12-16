@@ -62,6 +62,9 @@ const logger = createServerLogger('server/student-today');
 
 const MS_PER_DAY = 86_400_000;
 
+/** Plafond de lignes d'une réponse PostgREST (`max_rows`, `supabase/config.toml`). */
+const POSTGREST_MAX_ROWS = 1000;
+
 // ============================================================================
 // FUNCTIONS
 // ============================================================================
@@ -158,8 +161,11 @@ async function readClassGrades(supabase: SB, classIds: string[]): Promise<(strin
 	return (data ?? []).map((row) => row.grade);
 }
 
-/** Modèles publiés (cartes de cours exclues) des points ⚡ automatisme d'un niveau. */
-async function readAutomatismeCandidates(
+/**
+ * Modèles publiés (cartes de cours exclues) des points ⚡ automatisme d'un niveau.
+ * Exporté pour le test d'intégration des filtres.
+ */
+export async function readAutomatismeCandidates(
 	supabase: SB,
 	grade: string
 ): Promise<AutomatismeCandidate[]> {
@@ -173,15 +179,21 @@ async function readAutomatismeCandidates(
 	// `!inner` : seuls les liens dont le modèle est publié et lisible restent
 	// (c'est voulu ici : un brouillon ne doit pas être tiré). Des options, seul
 	// le drapeau de carte de cours (`isCourseCard`) : une carte n'est pas une question.
-	const { data: links, error: linksError } = await fetchInChunks(pointIds, (batch) =>
-		supabase
+	// Un lot qui atteint le plafond serait tronqué sans erreur, et la série du jour
+	// changerait au fil de la journée : on retire plutôt la ligne.
+	const { data: links, error: linksError } = await fetchInChunks(pointIds, async (batch) => {
+		const result = await supabase
 			.from('question_template_points')
 			.select(
 				'point_id, template_id, question_templates!inner(status, course_card:options->courseCard)'
 			)
 			.eq('question_templates.status', 'published')
-			.in('point_id', batch)
-	);
+			.in('point_id', batch);
+		if ((result.data?.length ?? 0) >= POSTGREST_MAX_ROWS) {
+			throw new Error(`Modèles des automatismes tronqués (${POSTGREST_MAX_ROWS} lignes)`);
+		}
+		return result;
+	});
 	if (linksError) throw new Error(`Modèles des automatismes illisibles : ${linksError.message}`);
 	return links
 		.filter((link) => link.question_templates.course_card !== true)

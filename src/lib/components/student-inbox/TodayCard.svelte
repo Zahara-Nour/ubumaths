@@ -76,6 +76,7 @@
 		{#if today.automatismesHref}
 			<a
 				href={today.automatismesHref}
+				data-testid="today-automatismes"
 				class="flex items-center gap-2 rounded-md border p-3 transition-colors hover:bg-accent/50"
 			>
 				<Zap class="h-4 w-4 text-primary" />

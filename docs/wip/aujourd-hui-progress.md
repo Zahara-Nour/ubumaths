@@ -230,3 +230,13 @@ Worktree `../ubumaths-wt-aujourd-hui-automatismes`, branche `feat/aujourd-hui-au
   cartes de cours retiré à la main fait échouer le test 3 fois sur 3.
 - « Faite » = chaque modèle tiré a une trace aujourd'hui (jour de Paris) ; un modèle qui ne se
   génère pas laisserait la ligne toute la journée (limite connue).
+- **Revues (2026-12-16)** : `security-auditor` : aucun bloquant (rien de nouveau lisible ; la
+  graine, 31 bits d'un FNV-1a, ne rend pas l'id de l'élève). `code-reviewer` : corrigés : filtres
+  testés directement (`readAutomatismeCandidates` : ni brouillon, ni carte de cours, ni point d'un
+  autre niveau — les points ⚡ de 2de sont tous aussi de 1re spé, le test prend la 3e), frontière
+  de minuit à Paris testée (0 h 30 compte, 23 h 30 la veille non), lot au plafond PostgREST →
+  ligne retirée, `data-testid`. Preuves rouges : chaque test casse quand on retire le filtre ou
+  raccourcit la fenêtre.
+- Vu à l'écran (`pnpm voir`, `eleve01`, 1re spé) : ligne « Automatismes du jour » sous les
+  travaux, 0 erreur ; le lien ouvre « Question 1 / 5 » en Saisie (Chrome). En WebKit, la carte de
+  Saisie s'affiche en miroir côté « Réponse », même hors de cette ligne → **E112** au registre.

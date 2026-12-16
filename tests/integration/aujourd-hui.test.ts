@@ -20,7 +20,7 @@ import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
-import { getStudentToday } from '#lib/server/student-today.ts';
+import { getStudentToday, readAutomatismeCandidates } from '#lib/server/student-today.ts';
 import type { Database } from '#lib/types/database.ts';
 import type { StudentWorkInbox, WorkItem } from '#lib/types/student-inbox.ts';
 
@@ -296,7 +296,40 @@ describe('« Automatismes du jour » lus par l’élève (PR 2)', () => {
 				[id, point_id]
 			);
 		}
+		// Un modèle publié d'un point ⚡ de 3e seulement (ceux de 2de le sont tous aussi
+		// en 1re spé) : jamais candidat en 1re spé
+		const troisieme = await un<{ point_id: string; node_id: string }>(
+			`select a.point_id, p.node_id from public.curriculum_point_automatismes a
+			 join public.curriculum_points p on p.id = a.point_id
+			 where a.grade = '3' and p.archived_at is null
+			   and not exists (select 1 from public.curriculum_point_automatismes b
+			                   where b.point_id = a.point_id and b.grade = '1_SPE')
+			 order by a.point_id limit 1`
+		);
+		const idTroisieme = (
+			await un<{ id: string }>(
+				`insert into public.question_templates
+				   (type, title, level, grades, status, variations, classification_node_id)
+				 values ('numerical_exact', 'Automatisme ZZ 3e', 1, '{3}', 'published', '[{}]'::jsonb, $1)
+				 returning id`,
+				[troisieme.node_id]
+			)
+		).id;
+		modeles.push(idTroisieme);
+		await pg.query(
+			'insert into public.question_template_points (template_id, point_id) values ($1, $2)',
+			[idTroisieme, troisieme.point_id]
+		);
 		await pg.query(`update public.classes set grade = '1_SPE' where id = $1`, [classeId]);
+	});
+
+	it('candidats : les modèles publiés du niveau, ni brouillon, ni carte de cours, ni autre niveau', async () => {
+		const candidats = await readAutomatismeCandidates(eleve, '1_SPE');
+		const miens = candidats
+			.map((candidat) => candidat.templateId)
+			.filter((id) => modeles.includes(id))
+			.sort();
+		expect(miens).toEqual(modeles.slice(0, 6).sort());
 	});
 
 	function modelesDuLien(href: string | null): string[] {
@@ -335,6 +368,44 @@ describe('« Automatismes du jour » lus par l’élève (PR 2)', () => {
 		}
 		try {
 			const apres = await getStudentToday(eleve, eleveId, boite([]), new Date());
+			expect(apres.automatismesHref).toBeNull();
+		} finally {
+			await pg.query('delete from public.skill_attempts where student_id = $1', [eleveId]);
+		}
+	});
+
+	it('minuit à Paris : une réponse à 0 h 30 compte, une à 23 h 30 la veille non', async () => {
+		const jourParis = (
+			await un<{ d: string }>(
+				`select to_char((now() at time zone 'Europe/Paris')::date, 'YYYY-MM-DD') as d`
+			)
+		).d;
+		const view = await getStudentToday(eleve, eleveId, boite([]), midi(jourParis));
+		const ids = modelesDuLien(view.automatismesHref);
+		const repondre = async (heureParis: string) => {
+			for (const id of ids) {
+				await pg.query(
+					`insert into public.skill_attempts (student_id, source, template_id, success, created_at)
+					 values ($1, 'auto', $2, true, ($3::date + $4::time) at time zone 'Europe/Paris')`,
+					[eleveId, id, jourParis, heureParis]
+				);
+			}
+		};
+		try {
+			// 23 h 30 la veille, heure de Paris : pas aujourd'hui
+			await pg.query('delete from public.skill_attempts where student_id = $1', [eleveId]);
+			for (const id of ids) {
+				await pg.query(
+					`insert into public.skill_attempts (student_id, source, template_id, success, created_at)
+					 values ($1, 'auto', $2, true, ($3::date - 1 + time '23:30') at time zone 'Europe/Paris')`,
+					[eleveId, id, jourParis]
+				);
+			}
+			const veille = await getStudentToday(eleve, eleveId, boite([]), midi(jourParis));
+			expect(veille.automatismesHref).not.toBeNull();
+
+			await repondre('00:30');
+			const apres = await getStudentToday(eleve, eleveId, boite([]), midi(jourParis));
 			expect(apres.automatismesHref).toBeNull();
 		} finally {
 			await pg.query('delete from public.skill_attempts where student_id = $1', [eleveId]);
