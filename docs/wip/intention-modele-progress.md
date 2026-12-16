@@ -2,17 +2,15 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (#4183) mergée le 2026-12-16 : `options.intent` lu (repli sur `courseQuestion`),
-  menu « Intention » dans l'éditeur, badges. Pas en prod (pas de `deploy:prod`).
-- **Prochaine action** : migration de remplissage (données seules, `options.intent` sur les modèles
-  existants, règle § 1 + arbitrage des 7 conflits § 4), dans un worktree neuf
-  `feat/intention-modele-remplissage`. Puis PR 2 (filtre du catalogue), PR 3 (retrait de
-  `courseQuestion`, après la migration en prod).
-- **En attente de David** : rien (arbitrage des 7 conflits tranché le 2026-12-16, § 4).
-- **Pièges** : faux PostgREST des tests admin = `eq` seulement. La migration n'ajoute que `intent`
-  et garde `courseQuestion`, que lit le code encore en prod : additive, sans ordre imposé avec le
-  `deploy:prod`. Test K7-N3 de la calculatrice rouge au hasard en CI (L206).
-- **Worktree** : aucun (celui de la PR 1 retiré).
+- **État** : PR 1 (#4183) mergée, pas en prod. Migration de remplissage écrite
+  (`20261216182641_intention_modele_remplissage.sql`, § 5), test d'intégration vert (rouge sans elle).
+- **Prochaine action** : PR de la migration → merge. Puis PR 2 (filtre du catalogue), PR 3 (retrait
+  de `courseQuestion`, après la migration en prod).
+- **En attente de David** : `deploy:prod` (livre la PR 1), **puis seulement** `db:migrate` : l'éditeur
+  JSON du code en prod refuse une clé `intent` (schéma strict).
+- **Pièges** : faux PostgREST des tests admin = `eq` seulement. Test K7-N3 de la calculatrice rouge au
+  hasard en CI (L206).
+- **Worktree** : `../ubumaths-wt-intention-modele-remplissage`, branche `feat/intention-modele-remplissage`.
 
 ## 1. Décisions (David, 2026-12-16)
 
@@ -94,3 +92,20 @@ cours → Cours ; les 156 « Méthode : » marqués cours → Méthode, règle v
 
 **Tranché par David le 2026-12-16 (« je te suis ») : colonne « Reco ».** Les 4 écarts à la règle
 sont écrits par identifiant dans la migration.
+
+## 5. Migration de remplissage (2026-12-16)
+
+- Règle de l'ADR, plus : une carte de cours n'a que Cours ou Méthode (étape 3, comme `readIntent`),
+  ce qui range « Cours : croissances comparées » en Cours sans cas particulier ; les 3 Scratch/Balayage
+  arbitrés par identifiant. Un modèle qui a déjà `intent` n'est pas touché ; `courseQuestion` gardé ;
+  `updated_at` préservé ; rejouable.
+- Essai à blanc sur la prod (MCP, lecture) : course 685, method 427, algorithm 196, proof 61,
+  application 3 043 (publiés + brouillons) ; les 7 conflits tombent comme arbitré.
+- Effet élèves vu par la revue : 5 modèles marqués cours deviennent Démonstration/Algorithme (3
+  arbitrés + 2 « Démontrer la somme ») et **entrent** dans le paquet Programme (conséquence de
+  `isCourseQuestion` = Cours ou Méthode).
+- Rollback : retire `intent` des modèles créés avant la PR 1 (14:39 UTC) ; la lecture retombe sur
+  `courseQuestion`. Limite écrite dans l'en-tête (intention choisie dans l'éditeur après le
+  déploiement sur un ancien modèle). Revues : `code-reviewer` + `security-auditor`, aucun bloquant.
+- Ordre : `deploy:prod` (PR 1) **avant** `db:migrate` — `questionTemplateSchema` strict de la prod
+  (éditeur JSON) ne connaît pas `intent`. 14 modèles créés depuis la PR 1 le portent déjà en prod.
