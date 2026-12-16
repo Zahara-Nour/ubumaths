@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, phase 0 du lot proposée._
+_Mis à jour le 2026-12-16, phase 0 du lot validée._
 
-- **État** : composition validée ; phase 0 du lot proposée (7 neufs, 9 publiés à compléter) · **Prochaine action** :
-  après le « oui » de David, worktree `ubumaths-wt-series-seconde-probabilites`, générateurs, specs · **En attente de
-  David** : la phase 0 · **Pièges** : 209861fb passe par les probabilités totales (écarté) ·
-  **Worktree** : aucun (journal commité depuis un worktree détaché : le dépôt principal portait le travail d'une autre
-  session).
+- **État** : phase 0 du lot validée (7 neufs, 9 publiés à compléter) · **Prochaine action** : générateurs du lot et
+  des erreurs des publiés, specs, simulation, essai local, PR du lot · **En attente de David** : rien · **Pièges** : 209861fb passe par les probabilités totales (écarté) ·
+  **Worktree** : `ubumaths-wt-series-seconde-probabilites` (branche `feat/series-seconde-probabilites`).
 
 ---
 
@@ -92,7 +90,7 @@ composition.
 Préparation « Évènements et probabilités (4e, 3e) », `niveauxPreparation: ["3", "4"]` ; 209861fb écarté, remplacé par
 M1 ; ordre des parties ; « Évènements et ensembles » rangé « événements »).
 
-## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-16)
+## Lot des modèles : phase 0 (validation 3, validée le 2026-12-16)
 
 Tous `grades: ['2']`, un point chacun, **sur le nœud du modèle** (`node_id` lus en prod : 2-497 sur « probabilité
 simple », 2-389 sur « fluctuation », 2-398 sur « arbres pondérés », 2-400 sur « inversion du conditionnement »).
@@ -154,3 +152,4 @@ migration de rangement, relecture dans `/dev/modeles`, publication par David.
 - 2026-12-16 : chapitre retrouvé, 23 points relevés, 61 modèles lus, specs des 45 retenus ; découpage et composition
   publiés sur une seule page.
 - 2026-12-16 : composition validée par David (« oui », cinq recommandations) ; phase 0 du lot proposée.
+- 2026-12-16 : phase 0 du lot validée par David (« oui ») ; worktree du lot ouvert.
