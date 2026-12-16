@@ -2,15 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, relecture validée par David._
+_Mis à jour le 2026-12-16, chantier clos._
 
-- **État** : 13 brouillons rangés en prod, relecture validée (M2 et P2 gardés tels quels) ; simulation `publier-lot` :
-  13 passent · **Prochaine action** : vérifier en prod les 13 publiés, puis fichier des séries dans un worktree neuf
-  (`series-seconde-signe-fichier`) : générateur depuis `docs/wip/questions/series-seconde-signe-composition.py`,
-  simulation, essai local, `creer-series-chapitre --publier` par David · **En attente de David** :
-  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/2-series-signe --publier` (dépôt principal) ·
-  **Pièges** : bilan 1 rangé sous « tableau de signes » (validé) ; modèle de chapitre `c68283e0` sans classe liée
-  (essai local sur un chapitre d'essai) · **Worktree** : aucun.
+- **État** : clos. 13 modèles neufs publiés, 8 publiés complétés, 20 séries enregistrées et rattachées au modèle de
+  chapitre (0 chapitre de classe lié : rien publié dans une classe) · **Prochaine action** : aucune ; ch. 13 par
+  `/series-chapitre 2` · **En attente de David** : décider s'il ouvre la Préparation « Signe d'un produit » du Second
+  degré de 1re spé par C1 et C2 · **Pièges** : aucun · **Worktree** : aucun.
 
 ---
 
@@ -45,7 +42,7 @@ v9), `9ed8c72e` (v0 à v5) : **8 à compléter**.
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-15)
 
-Données : [`questions/series-seconde-signe-composition.py`](questions/series-seconde-signe-composition.py)
+Données : [`questions/series-seconde-signe-composition.py`](../../wip/questions/series-seconde-signe-composition.py)
 (19 séries + 1 de Préparation, 88 + 4 items comptés par script, cartes comprises). Page à cocher :
 https://claude.ai/artifact/VwAx9JkxeqRkUiVa452L34
 
@@ -82,7 +79,7 @@ avec la carte a29a6928 et eacf071e v1, v4. Pas de `niveauxAcceptes` : 0f673c27 a
 Tous `grades: ['2']`, un point chacun, **sur le nœud du modèle** (`node_id` des points lu en prod : 2-268, 426, 330,
 446, 450, 451 sur « tableau de signes » ; 2-269 sur « équation quotient »). Titres vérifiés absents de la prod le
 2026-12-15 (voisin : « Résoudre une équation quotient », publié). Consignes et énoncés selon
-[enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou plutôt que question, consigne courte de la
+[enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à trou plutôt que question, consigne courte de la
 liste fermée en `exerciseInstruction` ; ensembles de solutions en une case `S = ?` (`answerKind: 'intervalles'`).
 Cartes, vrai/faux, choix simples et étapes à ranger : pas d'erreur prévue (cases écrites par l'auteur, outil n° 124),
 le piège de chaque option dans la correction. P1 et P2 : trois erreurs prévues par case d'écriture, parcourues sur
@@ -161,3 +158,16 @@ simulation, essai en base locale, brouillons créés en prod par David, migratio
 - 2026-12-16 : `db:migrate` lancé par David (seule cette migration) ; rangement vérifié en prod (13/13, bons points).
   Relecture demandée.
 - 2026-12-16 : relecture validée par David (« je valide ») ; simulation `publier-lot` : 13 brouillons passent.
+- 2026-12-16 : David publie les 13 neufs (`publier-lot --publier`, 13/13). Worktree
+  `ubumaths-wt-series-seconde-signe-fichier`. Fichier des séries généré (`series-seconde-signe-fichier.py`) : 20 séries
+  dont la Préparation, 92 items, comme la composition ; ids des 17 modèles existants (publiés) et des 4 nœuds lus en
+  prod (« Algèbre » vérifié ancêtre commun du bilan 2). Simulation prod : 20 prêtes, 0 refus. Essai local sur une
+  copie (a29a6928 et eacf071e absents en local, ôtés : 19 séries) : 13 neufs locaux publiés en SQL, chapitre
+  « Tableaux de signes (essai) » dans « Seconde Locale », lié au vrai modèle, Préparation reliée par `source_id` ;
+  19 enregistrées, rattachées, publiées ; relance : 0 écriture ; `pnpm voir` prof (ordi) : Préparation en section,
+  deux parties, groupes, bilans en fin de partie, tableau du prof, 0 erreur de console.
+- 2026-12-16 : David lance `creer-series-chapitre --publier` : 20 enregistrées, 20 rattachées, 0 publication (aucun
+  chapitre lié). Relu en prod : 20 séries rattachées au modèle ; 19 typées avec notion et partie, la Préparation seule
+  sans (voulu). Journal d'année : ch. 12 coché, ligne « Préparations à revoir » écrite. Ligne de 1re spé (ch. 1,
+  Second degré, Préparation « Signe d'un produit », qui attend ses Cours de 2de) : C1 `cbee0276` et C2 `5c0ae49c` la
+  comblent, signalée à David. Journal archivé.

@@ -1,0 +1,568 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Résoudre en étudiant le signe : les tableaux de signes",
+		"id": "c68283e0-744f-4f6a-8db3-6f38ce7b080f"
+	},
+	"grade": "2",
+	"niveauxPreparation": ["4"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "c198df85-ffd1-4aa7-964e-7e4a67d919f1",
+			"title": "2nde · Signe de mx + p · Cours",
+			"series_type": "course",
+			"notion": "variations et signe",
+			"notion_node_id": "8e239f0a-1c56-4f29-a3cd-870cb2787f0c",
+			"group_name": "Signe de mx + p",
+			"part_name": "Étudier un signe",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : variations et signe d'une fonction affine",
+					"templateId": "a29a6928-3a0a-4bcc-b6cf-c27b49bf6750",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : variations et signe d'une fonction affine, vrai ou faux",
+					"templateId": "eacf071e-24d8-4e47-b122-fe7add7a09d0",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 4]
+				}
+			]
+		},
+		{
+			"id": "8b8c25f9-8ff0-417c-a624-436e194ffd73",
+			"title": "2nde · Signe de mx + p · Applications",
+			"series_type": "applications",
+			"notion": "variations et signe",
+			"notion_node_id": "8e239f0a-1c56-4f29-a3cd-870cb2787f0c",
+			"group_name": "Signe de mx + p",
+			"part_name": "Étudier un signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tableau de signes d'une expression du premier degré",
+					"templateId": "0f673c27-9814-445f-9643-97c5fab9ce5b",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Reconnaître le tableau de signe d'une fonction affine",
+					"templateId": "bba95c2d-033b-4648-944d-102a3c2c386d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cb58331b-b0b3-410e-ab04-399d470e5a38",
+			"title": "2nde · Signe d'un produit · Cours",
+			"series_type": "course",
+			"notion": "tableau de signes",
+			"notion_node_id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d",
+			"group_name": "Signe d'un produit",
+			"part_name": "Étudier un signe",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : tableau de signes d'un produit",
+					"templateId": "cbee0276-193c-456b-8876-a9a7d5931dec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe d'un produit, vrai ou faux",
+					"templateId": "5c0ae49c-b5d5-48c2-811e-335785dafdc0",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "69dfc636-8d96-4c00-85ad-aa5405777345",
+			"title": "2nde · Signe d'un produit · Méthodes",
+			"series_type": "methods",
+			"notion": "tableau de signes",
+			"notion_node_id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d",
+			"group_name": "Signe d'un produit",
+			"part_name": "Étudier un signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : étudier le signe d'une expression, par quoi commencer ?",
+					"templateId": "549b656e-fcfd-4343-9315-84b4b10751e6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : tableau de signes d'un produit, les étapes",
+					"templateId": "922db2c5-be69-46d8-83b3-0bba1bc09271",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ff6083ca-8173-4297-adf9-ddd7ffbdc38a",
+			"title": "2nde · Signe d'un produit · Applications",
+			"series_type": "applications",
+			"notion": "tableau de signes",
+			"notion_node_id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d",
+			"group_name": "Signe d'un produit",
+			"part_name": "Étudier un signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Signe d'un produit, sans tableau",
+					"templateId": "6bb5ff09-34ba-401b-a7d5-8edb76d9dee0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau de signes d'un produit",
+					"templateId": "f0163416-0610-49cc-bf2d-83db744dbf43",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "21dd5c7d-7c8d-415e-bae2-54a39c3c6fec",
+			"title": "2nde · Signe d'un quotient · Cours",
+			"series_type": "course",
+			"notion": "tableau de signes",
+			"notion_node_id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d",
+			"group_name": "Signe d'un quotient",
+			"part_name": "Étudier un signe",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : tableau de signes d'un quotient",
+					"templateId": "f47fcdbc-39bb-49ac-8058-b35164f3c121",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe d'un quotient, vrai ou faux",
+					"templateId": "617a7e50-f245-497c-afd3-0e26d9c6c0ab",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1a7dda32-726f-4c39-9a1c-e1191ccfe506",
+			"title": "2nde · Signe d'un quotient · Méthodes",
+			"series_type": "methods",
+			"notion": "tableau de signes",
+			"notion_node_id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d",
+			"group_name": "Signe d'un quotient",
+			"part_name": "Étudier un signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : tableau de signes d'un quotient, 0 ou double barre ?",
+					"templateId": "81f94f54-a80c-4aec-b8ec-c4875726cac7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "200e1500-1e3a-412a-a89b-644e89359a7b",
+			"title": "2nde · Signe d'un quotient · Applications",
+			"series_type": "applications",
+			"notion": "tableau de signes",
+			"notion_node_id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d",
+			"group_name": "Signe d'un quotient",
+			"part_name": "Étudier un signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Signe d'un quotient, sans tableau",
+					"templateId": "80826238-a393-4840-b6be-b115dbfae8d7",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau de signes d'un quotient",
+					"templateId": "9c7ab1c7-d3f3-4c78-96f4-c14e5a657574",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "577e2eed-013d-4bc7-8749-3fe977747767",
+			"title": "2nde · Étudier un signe · Bilan",
+			"series_type": "review",
+			"notion": "tableau de signes",
+			"notion_node_id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d",
+			"group_name": null,
+			"part_name": "Étudier un signe",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : signe d'un produit, vrai ou faux",
+					"templateId": "5c0ae49c-b5d5-48c2-811e-335785dafdc0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : étudier le signe d'une expression, par quoi commencer ?",
+					"templateId": "549b656e-fcfd-4343-9315-84b4b10751e6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : tableau de signes d'un produit, les étapes",
+					"templateId": "922db2c5-be69-46d8-83b3-0bba1bc09271",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe d'un quotient, vrai ou faux",
+					"templateId": "617a7e50-f245-497c-afd3-0e26d9c6c0ab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : tableau de signes d'un quotient, 0 ou double barre ?",
+					"templateId": "81f94f54-a80c-4aec-b8ec-c4875726cac7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : variations et signe d'une fonction affine, vrai ou faux",
+					"templateId": "eacf071e-24d8-4e47-b122-fe7add7a09d0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 4]
+				},
+				{
+					"modele": "Tableau de signes d'une expression du premier degré",
+					"templateId": "0f673c27-9814-445f-9643-97c5fab9ce5b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Reconnaître le tableau de signe d'une fonction affine",
+					"templateId": "bba95c2d-033b-4648-944d-102a3c2c386d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'un produit, sans tableau",
+					"templateId": "6bb5ff09-34ba-401b-a7d5-8edb76d9dee0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau de signes d'un produit",
+					"templateId": "f0163416-0610-49cc-bf2d-83db744dbf43",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'un quotient, sans tableau",
+					"templateId": "80826238-a393-4840-b6be-b115dbfae8d7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau de signes d'un quotient",
+					"templateId": "9c7ab1c7-d3f3-4c78-96f4-c14e5a657574",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "513819e1-d190-4410-ac11-e665b49fbbfc",
+			"title": "2nde · Équations et inéquations produit · Méthodes",
+			"series_type": "methods",
+			"notion": "tableau de signes",
+			"notion_node_id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d",
+			"group_name": "Équations et inéquations produit",
+			"part_name": "Résoudre en étudiant le signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : lire les solutions dans un tableau de signes",
+					"templateId": "2a7201af-2af9-4672-bc9e-aefbc2aeece1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "48977039-3dda-46f5-94fa-287654d60b41",
+			"title": "2nde · Équations et inéquations produit · Applications",
+			"series_type": "applications",
+			"notion": "tableau de signes",
+			"notion_node_id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d",
+			"group_name": "Équations et inéquations produit",
+			"part_name": "Résoudre en étudiant le signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre A(x) = 0 avec un tableau de signes",
+					"templateId": "d80a7d42-d377-415e-b5b1-5fc0a0b01b5a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre A(x) > 0 avec un tableau de signes",
+					"templateId": "71174c9c-2ab7-4829-9f0f-d8e81e2eb7a8",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bcc12439-d5b3-4e60-9387-6ec5fb550f9f",
+			"title": "2nde · Équations et inéquations produit · Problèmes",
+			"series_type": "problems",
+			"notion": "tableau de signes",
+			"notion_node_id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d",
+			"group_name": "Équations et inéquations produit",
+			"part_name": "Résoudre en étudiant le signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : quand un produit est-il positif ?",
+					"templateId": "cc5b27a9-53f2-4856-86c3-4f90f1e57b8d",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "02c3b342-60e6-47bb-9e95-7d87d06e4a8a",
+			"title": "2nde · Inéquations quotient · Méthodes",
+			"series_type": "methods",
+			"notion": "tableau de signes",
+			"notion_node_id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d",
+			"group_name": "Inéquations quotient",
+			"part_name": "Résoudre en étudiant le signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : inéquation quotient, les étapes",
+					"templateId": "3e94dee8-bf84-4645-8b9a-83b7ac50190e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0fb96228-862e-483b-8c1a-7c1af782e6a7",
+			"title": "2nde · Inéquations quotient · Applications",
+			"series_type": "applications",
+			"notion": "tableau de signes",
+			"notion_node_id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d",
+			"group_name": "Inéquations quotient",
+			"part_name": "Résoudre en étudiant le signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre B(x) = 0 avec un tableau de signes (quotient)",
+					"templateId": "284bc012-619b-4692-b0b0-6a26097ca326",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre B(x) > 0 avec un tableau de signes (quotient)",
+					"templateId": "118c4696-2486-4ab8-9012-e27ab1986e50",
+					"quantity": 5,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "69f9740a-397a-4753-bd84-d4145cbaf7ed",
+			"title": "2nde · Inéquations quotient · Problèmes",
+			"series_type": "problems",
+			"notion": "tableau de signes",
+			"notion_node_id": "38aa84a9-03fc-4cbe-8ea6-d9035e251b4d",
+			"group_name": "Inéquations quotient",
+			"part_name": "Résoudre en étudiant le signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : un quotient en situation",
+					"templateId": "d982e7d4-5c5b-4711-ac61-56ad0dec7e58",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f712057b-4fc8-4b7f-be56-0948e1d2e085",
+			"title": "2nde · Équation quotient · Cours",
+			"series_type": "course",
+			"notion": "équation quotient",
+			"notion_node_id": "401e157f-9477-41ab-b86d-4e8b3b45eb40",
+			"group_name": "Équation quotient",
+			"part_name": "Résoudre en étudiant le signe",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : équation quotient, vrai ou faux",
+					"templateId": "e4aeded2-6502-4a6d-a5e7-085f55d7b152",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6d28fe99-0635-42e8-afe6-a9fb07cefd9c",
+			"title": "2nde · Équation quotient · Méthodes",
+			"series_type": "methods",
+			"notion": "équation quotient",
+			"notion_node_id": "401e157f-9477-41ab-b86d-4e8b3b45eb40",
+			"group_name": "Équation quotient",
+			"part_name": "Résoudre en étudiant le signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : équation quotient, quelle démarche ?",
+					"templateId": "717ad142-d36a-4ad8-afeb-1f89e34b770c",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b014026f-3ae6-4b98-bdc9-0ac47deafaa2",
+			"title": "2nde · Équation quotient · Applications",
+			"series_type": "applications",
+			"notion": "équation quotient",
+			"notion_node_id": "401e157f-9477-41ab-b86d-4e8b3b45eb40",
+			"group_name": "Équation quotient",
+			"part_name": "Résoudre en étudiant le signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Résoudre une équation quotient",
+					"templateId": "9ed8c72e-60b7-4960-bbbc-fa766f11fd66",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "bfab77e8-8101-40bc-961b-24ef2621eb70",
+			"title": "2nde · Résoudre en étudiant le signe · Bilan",
+			"series_type": "review",
+			"notion": "Algèbre",
+			"notion_node_id": "600d983b-da8d-4d22-8c9a-e5e8eda869fa",
+			"group_name": null,
+			"part_name": "Résoudre en étudiant le signe",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Méthode : lire les solutions dans un tableau de signes",
+					"templateId": "2a7201af-2af9-4672-bc9e-aefbc2aeece1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : quand un produit est-il positif ?",
+					"templateId": "cc5b27a9-53f2-4856-86c3-4f90f1e57b8d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : inéquation quotient, les étapes",
+					"templateId": "3e94dee8-bf84-4645-8b9a-83b7ac50190e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un quotient en situation",
+					"templateId": "d982e7d4-5c5b-4711-ac61-56ad0dec7e58",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : équation quotient, vrai ou faux",
+					"templateId": "e4aeded2-6502-4a6d-a5e7-085f55d7b152",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : équation quotient, quelle démarche ?",
+					"templateId": "717ad142-d36a-4ad8-afeb-1f89e34b770c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre A(x) = 0 avec un tableau de signes",
+					"templateId": "d80a7d42-d377-415e-b5b1-5fc0a0b01b5a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre A(x) > 0 avec un tableau de signes",
+					"templateId": "71174c9c-2ab7-4829-9f0f-d8e81e2eb7a8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre B(x) = 0 avec un tableau de signes (quotient)",
+					"templateId": "284bc012-619b-4692-b0b0-6a26097ca326",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre B(x) > 0 avec un tableau de signes (quotient)",
+					"templateId": "118c4696-2486-4ab8-9012-e27ab1986e50",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Résoudre une équation quotient",
+					"templateId": "9ed8c72e-60b7-4960-bbbc-fa766f11fd66",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0a0e74ad-aa53-4ffe-85d4-c2455ff339ef",
+			"title": "2nde · Préparation · Règle des signes (4e)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Déterminer le signe d'un produit",
+					"templateId": "4bee24f9-60bc-47f3-aab9-e8904c8772bf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer le signe d'un produit",
+					"templateId": "74a31e06-3cb6-4360-823b-299e7cb55e03",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer le signe d'un quotient",
+					"templateId": "4d13f5d6-8350-4c34-96de-a5e31fb9759b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer le signe d'un facteur",
+					"templateId": "ace89247-0194-4049-b365-76c3a644069b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}

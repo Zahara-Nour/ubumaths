@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, après le ch. 11 (équations de droites)._
+_Mis à jour le 2026-12-16, après le ch. 12 (tableaux de signes)._
 
-- **État** : 14 modèles `2` en prod ; ch. 1 à 11 faits (séries enregistrées et rattachées, tableau « Chapitres de
-  l'année ») · **Prochaine action** : `/series-chapitre 2` (ch. 12, tableaux de signes) · **En attente de David** :
+- **État** : 14 modèles `2` en prod ; ch. 1 à 12 faits (séries enregistrées et rattachées, tableau « Chapitres de
+  l'année ») · **Prochaine action** : `/series-chapitre 2` (ch. 13, tableaux croisés) · **En attente de David** :
   rien · **Pièges en cours** : modèles en `draft`, liés à aucune classe (David les publiera et les liera d'un coup en
   préparant ses classes) · **Worktree / branche** : aucun.
 
@@ -166,7 +166,7 @@ ne seront publiées nulle part tant qu'une classe n'est pas liée.
 | 9   | Statistiques                 | ✅ 22 (21 + 1 de Préparation), `scripts/series/chapitres/2-statistiques.json`, #4113           | `series-seconde-statistiques`     |
 | 10  | Fonctions de référence       | ✅ 29 (28 + 1 de Préparation), `scripts/series/chapitres/2-fonctions-de-reference.json`, #4132 | `series-seconde-reference`        |
 | 11  | Équations de droites         | ✅ 22 (21 + 1 de Préparation), `scripts/series/chapitres/2-droites.json`, #4154                | `series-seconde-droites`          |
-| 12  | Tableaux de signes           | à faire                                                                                        | `series-seconde-signe`            |
+| 12  | Tableaux de signes           | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-tableaux-de-signes.json`, #4181     | `series-seconde-signe`            |
 | 13  | Tableaux croisés             | à faire                                                                                        | `series-seconde-tableaux-croises` |
 | 14  | Probabilités conditionnelles | à faire                                                                                        | `series-seconde-probabilites`     |
 
@@ -187,3 +187,4 @@ Une ligne par chapitre fait : prérequis retenus, niveaux antérieurs encore inc
 | 9 · Statistiques (2026-12-15)             | 4e et 3e, 1 série : carte de la boîte à moustaches (3e) en tête ; moyenne pondérée (4e) ; médiane d'une série à effectifs, effectifs cumulés, quartiles, lire une boîte à moustaches (3e). Les séries de 2de empruntent aussi 10 modèles du collège (cartes et vrai/faux de la médiane et des quartiles, rangs, interpréter la médiane) | quand le collège aura un Cours de moyenne (pondérée) : l'ajouter en tête de la Préparation                                                                                 |
 | 10 · Fonctions de référence (2026-12-15)  | 4e et 3e, 1 série : carré et racine carrée d'un nombre, inverse d'un nombre (4e) ; courbe de la fonction carré, résoudre x² = a graphiquement (3e). Seulement des Applications, aucun modèle de Cours du collège sur ces fonctions                                                                                                      | ✅ fonction carré (2026-12-15) : ouverte par 2 Cours de 3e (`53a974d3`, `30483b6a`, chantier `series-3e-racine-carree`, #4170) ; reste : un Cours de l'inverse d'un nombre |
 | 11 · Équations de droites (2026-12-15)    | 3e, 1 série « Lire une droite (3e) » : carte et vrai/faux « lire a et b sur une droite » en tête, méthode de lecture, expression d'une fonction affine lue sur sa droite. Aucun manque relevé au collège                                                                                                                                | rien de manquant                                                                                                                                                           |
+| 12 · Tableaux de signes (2026-12-16)      | 4e, 1 série « Règle des signes (4e) » : signe d'un produit de deux, de trois facteurs, d'un quotient, facteur manquant. Seulement des Applications, aucun modèle de Cours de la règle des signes au collège                                                                                                                             | quand le collège aura un Cours de la règle des signes : l'ajouter en tête de la Préparation                                                                                |
