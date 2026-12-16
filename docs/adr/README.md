@@ -65,6 +65,7 @@ contourner en silence.
 | 0054 | [Groupes d'élèves d'une classe ; une distribution vise une classe et se règle par groupe](0054-groupes-d-eleves-et-distribution-par-groupe.md)            | 2026-12-11 |
 | 0055 | [Un modèle de chapitre est balisé par ses points du programme](0055-points-du-programme-d-un-modele-de-chapitre.md)                                       | 2026-12-12 |
 | 0056 | [La Bataille contre le Czar, septième forme de série](0056-bataille-contre-le-czar-septieme-forme-de-serie.md)                                            | 2026-12-13 |
+| 0057 | [L'intention d'un modèle : un seul champ, à valeurs fermées](0057-intention-d-un-modele.md)                                                               | 2026-12-16 |
 
 ## Écrire un ADR
 
