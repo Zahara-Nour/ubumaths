@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-15, phases 0 proposées._
+_Mis à jour le 2026-12-16, phases 0 validées._
 
-- **État** : découpage et composition validés (« oui » aux 4 questions) ; phases 0 du lot (12 neufs) et des erreurs
-  prévues (12 publiés) écrites ci-dessous · **Prochaine action** : après le « oui » de David, worktree
-  `series-1gen-second-degre`, générateur `docs/wip/questions/series-1gen-second-degre.py`, lot
-  `scripts/questions/1gen-series-second-degre` (+ `-erreurs`), simulation, essai local, PR · **En attente de David** :
-  validation 3 (section « Phase 0 ») · **Pièges** : deux nœuds « signe » (Second degré, c0113c26 ; Généralités,
-  72117e2f) : prendre l'id, jamais le nom ; erreurs candidates qui égalent la réponse sur un tirage → script sur les
-  tirages · **Worktree** : aucun (journal sur `main`).
+- **État** : validations 1, 2 et 3 faites (« oui » de David aux phases 0 du lot et des erreurs prévues, 2026-12-16) ·
+  **Prochaine action** : worktree `series-1gen-second-degre`, générateur `docs/wip/questions/series-1gen-second-degre.py`,
+  lot `scripts/questions/1gen-series-second-degre` (+ `-erreurs`), simulation, essai local, PR · **En attente de
+  David** : rien · **Pièges** : deux nœuds « signe » (Second degré, c0113c26 ; Généralités, 72117e2f) : prendre l'id,
+  jamais le nom ; erreurs candidates qui égalent la réponse sur un tirage → script sur les tirages · **Worktree** :
+  `../ubumaths-wt-series-1gen-second-degre`.
 
 ---
 
@@ -142,3 +141,4 @@ deux erreurs d'élève réelles (signe, ordre) ; l'avertissement restant est dit
 - 2026-12-15 : chapitre retrouvé, 11 points, 66 modèles exportés et lus ; composition et page publiées.
 - 2026-12-15 : « oui » de David aux 4 questions (découpage, composition, niveaux, erreurs prévues, série 062) ; phases
   0 du lot et des erreurs prévues proposées.
+- 2026-12-16 : « oui » de David aux phases 0 (12 modèles neufs, erreurs prévues des 12 publiés).
