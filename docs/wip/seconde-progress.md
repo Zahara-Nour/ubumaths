@@ -153,22 +153,22 @@ modèles absents) ; `security-auditor` sans finding bloquant. Mergée (#3913, un
 `/series-chapitre 2` prend le premier non coché. Les modèles sont en `draft` et liés à aucune classe : leurs séries
 ne seront publiées nulle part tant qu'une classe n'est pas liée.
 
-| #   | Chapitre                     | Séries                                                                                          | Chantier                          |
-| --- | ---------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------- |
-| 1   | Nombres réels                | ✅ 26 (23 + 3 de Préparation), `scripts/series/chapitres/2-nombres-reels.json`, #3928           | `series-seconde-reels`            |
-| 2   | Notion de fonction           | ✅ 17 (15 + 2 de Préparation), `scripts/series/chapitres/2-notion-de-fonction.json`, #3948      | `series-seconde-fonctions`        |
-| 3   | Multiples et diviseurs       | ✅ 21 (20 + 1 de Préparation), `scripts/series/chapitres/2-multiples-et-diviseurs.json`, #3994  | `series-seconde-arithmetique`     |
-| 4   | Calcul algébrique            | ✅ 27 (25 + 2 de Préparation), `scripts/series/chapitres/2-calcul-algebrique.json`, #4014       | `series-seconde-calcul`           |
-| 5   | Information chiffrée         | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-information-chiffree.json`, #4033    | `series-seconde-information`      |
-| 6   | Vecteurs                     | ✅ 24 (23 + 1 de Préparation), `scripts/series/chapitres/2-vecteurs.json`, #4048                | `series-seconde-vecteurs`         |
-| 7   | Équations et inéquations     | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-equations-inequations.json`, #4078   | `series-seconde-equations`        |
-| 8   | Variations et extrémums      | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-variations-extremums.json`, #4098    | `series-seconde-variations`       |
-| 9   | Statistiques                 | ✅ 22 (21 + 1 de Préparation), `scripts/series/chapitres/2-statistiques.json`, #4113            | `series-seconde-statistiques`     |
-| 10  | Fonctions de référence       | ✅ 29 (28 + 1 de Préparation), `scripts/series/chapitres/2-fonctions-de-reference.json`, #4132  | `series-seconde-reference`        |
-| 11  | Équations de droites         | ✅ 22 (21 + 1 de Préparation), `scripts/series/chapitres/2-droites.json`, #4154                 | `series-seconde-droites`          |
-| 12  | Tableaux de signes           | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-tableaux-de-signes.json`, PR à venir | `series-seconde-signe`            |
-| 13  | Tableaux croisés             | à faire                                                                                         | `series-seconde-tableaux-croises` |
-| 14  | Probabilités conditionnelles | à faire                                                                                         | `series-seconde-probabilites`     |
+| #   | Chapitre                     | Séries                                                                                         | Chantier                          |
+| --- | ---------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------- |
+| 1   | Nombres réels                | ✅ 26 (23 + 3 de Préparation), `scripts/series/chapitres/2-nombres-reels.json`, #3928          | `series-seconde-reels`            |
+| 2   | Notion de fonction           | ✅ 17 (15 + 2 de Préparation), `scripts/series/chapitres/2-notion-de-fonction.json`, #3948     | `series-seconde-fonctions`        |
+| 3   | Multiples et diviseurs       | ✅ 21 (20 + 1 de Préparation), `scripts/series/chapitres/2-multiples-et-diviseurs.json`, #3994 | `series-seconde-arithmetique`     |
+| 4   | Calcul algébrique            | ✅ 27 (25 + 2 de Préparation), `scripts/series/chapitres/2-calcul-algebrique.json`, #4014      | `series-seconde-calcul`           |
+| 5   | Information chiffrée         | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-information-chiffree.json`, #4033   | `series-seconde-information`      |
+| 6   | Vecteurs                     | ✅ 24 (23 + 1 de Préparation), `scripts/series/chapitres/2-vecteurs.json`, #4048               | `series-seconde-vecteurs`         |
+| 7   | Équations et inéquations     | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-equations-inequations.json`, #4078  | `series-seconde-equations`        |
+| 8   | Variations et extrémums      | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-variations-extremums.json`, #4098   | `series-seconde-variations`       |
+| 9   | Statistiques                 | ✅ 22 (21 + 1 de Préparation), `scripts/series/chapitres/2-statistiques.json`, #4113           | `series-seconde-statistiques`     |
+| 10  | Fonctions de référence       | ✅ 29 (28 + 1 de Préparation), `scripts/series/chapitres/2-fonctions-de-reference.json`, #4132 | `series-seconde-reference`        |
+| 11  | Équations de droites         | ✅ 22 (21 + 1 de Préparation), `scripts/series/chapitres/2-droites.json`, #4154                | `series-seconde-droites`          |
+| 12  | Tableaux de signes           | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-tableaux-de-signes.json`, #4181     | `series-seconde-signe`            |
+| 13  | Tableaux croisés             | à faire                                                                                        | `series-seconde-tableaux-croises` |
+| 14  | Probabilités conditionnelles | à faire                                                                                        | `series-seconde-probabilites`     |
 
 ## Préparations à revoir
 
