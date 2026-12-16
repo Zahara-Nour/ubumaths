@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, phases 0 validées._
+_Mis à jour le 2026-12-16, lot des 12 neufs écrit._
 
-- **État** : validations 1, 2 et 3 faites (« oui » de David aux phases 0 du lot et des erreurs prévues, 2026-12-16) ·
-  **Prochaine action** : worktree `series-1gen-second-degre`, générateur `docs/wip/questions/series-1gen-second-degre.py`,
-  lot `scripts/questions/1gen-series-second-degre` (+ `-erreurs`), simulation, essai local, PR · **En attente de
-  David** : rien · **Pièges** : deux nœuds « signe » (Second degré, c0113c26 ; Généralités, 72117e2f) : prendre l'id,
-  jamais le nom ; erreurs candidates qui égalent la réponse sur un tirage → script sur les tirages · **Worktree** :
-  `../ubumaths-wt-series-1gen-second-degre`.
+- **État** : lot `scripts/questions/1gen-series-second-degre` écrit et commité sur `feat/series-1gen-second-degre`
+  (specs vertes, simulation prod OK, essai local et aperçus vus) ; lot `-erreurs` (12 publiés) en cours ·
+  **Prochaine action** : finir et vérifier le lot `-erreurs`, PR des deux lots, merge ; puis worktree
+  `series-1gen-second-degre-rangement`, brouillons créés par David · **En attente de David** : rien · **Pièges** :
+  deux nœuds « signe » (Second degré, c0113c26 ; Généralités, 72117e2f) : l'id, jamais le nom ; chaîne brute
+  Python : `\n` simple reste littéral (bloc ```variation de C5) · **Worktree** : `../ubumaths-wt-series-1gen-second-degre`.
 
 ---
 
@@ -142,3 +142,8 @@ deux erreurs d'élève réelles (signe, ordre) ; l'avertissement restant est dit
 - 2026-12-15 : « oui » de David aux 4 questions (découpage, composition, niveaux, erreurs prévues, série 062) ; phases
   0 du lot et des erreurs prévues proposées.
 - 2026-12-16 : « oui » de David aux phases 0 (12 modèles neufs, erreurs prévues des 12 publiés).
+- 2026-12-16 : 12 neufs écrits (`series-1gen-second-degre.py`) : 76 specs vertes, 1 800 tirages, 0 avertissement ;
+  erreurs des Problèmes vérifiées sur tous les tirages (2 collisions corrigées : P1 v3 → a·k², P2 v2 → j ≥ 2) ;
+  simulation prod 12 à créer ; essai local, aperçus de C5, P2, P3 vus (tableau de signes de C5 corrigé : bloc
+  littéral, étiquette `f(x)` pour tenir sur iPhone). Écarts à la phase 0 : vrai/faux « tirés » = 6 variations à
+  vérité fixe (3 affirmations × vrai, faux) ; intention `course` / `method` (ADR 0057) au lieu de `courseQuestion`.
