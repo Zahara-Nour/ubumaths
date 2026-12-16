@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, après #4203._
+_Mis à jour le 2026-12-17, PR des QCM sans cadre._
 
-- **État** : script `scripts/create-evaluation-suites-1spe.ts` mergé (#4203) ; simulation, `--essai-local`, PDF relus ; rien encore en prod.
-- **Prochaine action** : selon les réponses de David, retoucher graines / cadres (nouvelle PR), puis David lance depuis le dépôt principal `pnpm tsx scripts/create-evaluation-suites-1spe.ts --publier`.
-- **En attente de David** : (1) les 20 modèles retenus ; (2) petits cadres pour les QCM par le script, ou réglage dans la fiche ; (3) changer une graine du sujet B (ex. 2 q. 1 et ex. 3 q. 1 trop proches).
-- **Pièges** : `data/` ignoré par git (PDF refaits par la simulation dans `data/fiches/eval-suites-1spe/`) ; un exercice figé ne suit plus son modèle ; anciens scripts de fiches sans version de fiche (L208).
-- **Worktree / branche** : aucun (retirés au merge) ; en rouvrir un pour toute retouche.
+- **État** : #4203 mergée ; 2e PR : QCM sans cadre (`answer_frame_lines` à 0), graine 228 au sujet B (ex. 2 q. 1), consigne « entourer la bonne réponse » ; 3 pages par sujet ; simulation, `--essai-local`, tsgo verts.
+- **Prochaine action** : merger, puis David lance depuis le dépôt principal `pnpm tsx scripts/create-evaluation-suites-1spe.ts --publier`.
+- **En attente de David** : le `--publier` (écriture en prod = David).
+- **Pièges** : `data/` ignoré par git (PDF refaits par la simulation) ; un exercice figé ne suit plus son modèle ; anciens scripts de fiches sans version de fiche (L208).
+- **Worktree / branche** : `../ubumaths-wt-evaluation-suites-qcm`, `feat/evaluation-suites-qcm`.
 
 ## Demande (2026-12-16)
 
@@ -50,3 +50,11 @@ chaque question**, titre « Évaluation sur les suites », **1 h**, **sans calcu
 - Non corrigé (mineur, comme le script de 2nde) : Ctrl-C pendant l'écriture ne défait rien (la
   relance est arrêtée par la garde sur le titre des fiches) ; orphelin si `createExercise` échoue
   puis rate son propre retrait.
+
+## Réponses de David (2026-12-17)
+
+- Les 20 modèles : oui.
+- Cadres des QCM : « pourquoi des cadres ? il suffit que l'élève entoure la bonne réponse » → aucun
+  cadre pour une question à choix (12 par sujet), cadre estimé pour les 8 autres.
+- Doublon du sujet B : « je suis ta reco » → graine 228 pour ex. 2 q. 1 (8 ; 5 ; 2 ; 1 ; −2, pas
+  arithmétique), au lieu de 5 ; 10 ; 20 ; 40 ; 80.
