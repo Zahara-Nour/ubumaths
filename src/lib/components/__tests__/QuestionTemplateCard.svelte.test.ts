@@ -2,7 +2,7 @@
  * QuestionTemplateCard — badge « Cours » (Q110 b)
  *
  * La carte d'un modèle dans le catalogue admin porte un badge « Cours » quand
- * le modèle est une question de cours (`options.courseQuestion`, ou carte de
+ * le modèle est une question de cours (intention Cours ou Méthode, ou carte de
  * cours : une carte de cours est toujours une question de cours).
  */
 import { describe, it, expect, vi } from 'vitest';
@@ -26,7 +26,7 @@ async function renderCard(options: QuestionTemplate['options']) {
 
 describe('QuestionTemplateCard — badge « Cours »', () => {
 	it('question de cours : badge « Cours » affiché', async () => {
-		const screen = await renderCard({ courseQuestion: true });
+		const screen = await renderCard({ intent: 'course' });
 		await expect.element(screen.getByText('Cours', { exact: true })).toBeInTheDocument();
 	});
 

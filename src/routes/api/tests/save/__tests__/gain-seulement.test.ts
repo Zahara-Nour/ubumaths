@@ -46,7 +46,7 @@ const MODELE_B = '33333333-3333-4333-8333-333333333333';
 let attemptsInseres: Record<string, unknown>[];
 /** Modèles marqués « carte de cours » en base (`options.courseCard`). */
 let cartesDeCours: string[];
-/** Modèles marqués « question de cours » en base (`options.courseQuestion`, Q110). */
+/** Modèles marqués « question de cours » en base (intention Cours, `options.intent`). */
 let questionsDeCours: string[];
 /** Tables où la route a écrit (aucune n'est attendue : traces envoyées question par question). */
 let tablesEcrites: string[];
@@ -82,7 +82,7 @@ function lireModeles(voitBrouillons: boolean) {
 /** `options` (jsonb) d'un modèle, selon les marqueurs du cas. */
 function optionsDe(id: string): Record<string, boolean> | null {
 	if (cartesDeCours.includes(id)) return { courseCard: true };
-	if (questionsDeCours.includes(id)) return { courseQuestion: true };
+	if (questionsDeCours.includes(id)) return { intent: 'course' };
 	return null;
 }
 

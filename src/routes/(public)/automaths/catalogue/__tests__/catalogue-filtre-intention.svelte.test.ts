@@ -50,7 +50,7 @@ function modele(id: string, nodeId: string, options?: Record<string, unknown>) {
 const TEMPLATES = [
 	modele('add', 'n-add'),
 	modele('frac-methode', 'n-frac', { intent: 'method' }),
-	modele('frac-cours', 'n-frac', { courseQuestion: true }),
+	modele('frac-cours', 'n-frac', { intent: 'course' }),
 	modele('rel', 'n-rel')
 ];
 
@@ -116,7 +116,7 @@ describe('Catalogue Automaths — filtre « Intention »', () => {
 		expect(lastUrl().searchParams.get('intention')).toBe('methode');
 	});
 
-	it('Cours : l’ancien marqueur compte, la méthode non (F1, F2)', async () => {
+	it('Cours : l’intention Cours compte, la méthode non (F1)', async () => {
 		await render(Page);
 
 		await chooseIntent('Cours');
