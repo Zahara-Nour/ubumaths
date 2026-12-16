@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, PR de la migration #4179 mergée._
+_Mis à jour le 2026-12-16, migration de rangement appliquée en prod._
 
-- **État** : 13 brouillons en prod, 8 publiés complétés ; migration de rangement mergée (#4179), seule en attente
-  (`db push --dry-run`) · **Prochaine action** : après le `db:migrate`, vérifier en prod le nœud et le point des 13
-  brouillons, puis relecture par David dans `/dev/modeles?noeud=2&statut=draft`, puis `publier-lot --publier` par
-  David, puis le fichier des séries dans un worktree neuf (`series-seconde-signe-fichier`) · **En attente de David** :
-  `pnpm db:migrate` depuis le dépôt principal · **Pièges** : bilan 1 rangé sous « tableau de signes » (validé) ;
-  10 variations de tableaux de signes reçoivent des `blanks` vides · **Worktree** : aucun (rangement retiré au merge).
+- **État** : 13 brouillons en prod, rangés (11 sous « tableau de signes », 2 sous « équation quotient », points
+  vérifiés) ; 8 publiés complétés · **Prochaine action** : après la relecture, lire le statut des brouillons, donner
+  `publier-lot --dir scripts/questions/2-series-signe --publier` (dépôt principal), puis fichier des séries dans un
+  worktree neuf (`series-seconde-signe-fichier`) · **En attente de David** : relecture des 13 brouillons dans
+  `/dev/modeles?noeud=2&statut=draft` (seuls brouillons de 2de) · **Pièges** : bilan 1 rangé sous « tableau de
+  signes » (validé) ; 10 variations de tableaux de signes reçoivent des `blanks` vides ; M2 (0 avant les signes jugé
+  faux) et P2 v1 (`u*b > 1`) à regarder en relecture · **Worktree** : aucun.
 
 ---
 
@@ -157,3 +158,5 @@ simulation, essai en base locale, brouillons créés en prod par David, migratio
   test d'intégration vert avec, 5 échecs sans.
 - 2026-12-16 : `security-auditor` sans finding bloquant (identique à la migration des droites, aux données près).
   #4179 mergée (CI verte) ; `db push --dry-run` : seule cette migration part.
+- 2026-12-16 : `db:migrate` lancé par David (seule cette migration) ; rangement vérifié en prod (13/13, bons points).
+  Relecture demandée.
