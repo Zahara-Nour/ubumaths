@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, PR du lot mergée._
+_Mis à jour le 2026-12-16, migration de rangement écrite._
 
-- **État** : #4190 mergée (lot neuf + erreurs de 2 publiés) · **Prochaine action** : après les deux écritures de David,
-  vérifier les ids et la prod, puis migration de rangement (`migration-rangement.ts --nom 2_series_tableaux_croises`)
-  · **En attente de David** : `create-questions --publier` (8 brouillons) et `update-published-questions --lot
-series-2de-tableaux-croises --publier` (2 publiés), depuis le worktree de rangement · **Pièges** : 82101744 porte 9
+- **État** : 8 brouillons créés en prod (ids commités) ; migration `20261216175211_…_tableaux_croises_rangement_tags`
+  commitée, test vert avec (833) et rouge sans (5) · **Prochaine action** : `security-auditor`, PR, merge,
+  `db push --dry-run`, `db:migrate` par David · **En attente de David** : `update-published-questions --lot
+series-2de-tableaux-croises --publier` (2 publiés), depuis le dépôt principal · **Pièges** : 82101744 porte 9
   erreurs gardées · **Worktree** : `../ubumaths-wt-series-seconde-tableaux-croises-rangement`.
 
 ---
@@ -143,3 +143,7 @@ David, migration de rangement, relecture dans `/dev/modeles`, publication par Da
   et 17/17 ; simulation : 2 cibles, aucun refus.
 - 2026-12-16 : #4190 mergée (CI verte). Worktree de rangement `ubumaths-wt-series-seconde-tableaux-croises-rangement` ;
   simulations : 8 à créer, 2 cibles. Commandes d'écriture en prod données à David.
+- 2026-12-16 : David a lancé `create-questions --publier` : 8 brouillons (6fc7ef68 A1, cb6d8de5 C1, 9d7a9ec8 C2,
+  9aef163b C3, 6543f7c7 M1, 493cd55b M2, d4e19afb P1, 89c00d7b P2), vus en prod (draft, grades 2, sans nœud).
+  Migration de rangement générée (un appel, 8 rangés) ; `migrations-rangement-tags.test.ts` vert avec (833 passés),
+  rouge sans (5 échecs). Question d'accès : personne ne lit rien de neuf (nœud et tag de brouillons).
