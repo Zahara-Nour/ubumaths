@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, migration de rangement appliquée en prod._
+_Mis à jour le 2026-12-16, relecture validée par David._
 
-- **État** : 13 brouillons en prod, rangés (11 sous « tableau de signes », 2 sous « équation quotient », points
-  vérifiés) ; 8 publiés complétés · **Prochaine action** : après la relecture, lire le statut des brouillons, donner
-  `publier-lot --dir scripts/questions/2-series-signe --publier` (dépôt principal), puis fichier des séries dans un
-  worktree neuf (`series-seconde-signe-fichier`) · **En attente de David** : relecture des 13 brouillons dans
-  `/dev/modeles?noeud=2&statut=draft` (seuls brouillons de 2de) · **Pièges** : bilan 1 rangé sous « tableau de
-  signes » (validé) ; 10 variations de tableaux de signes reçoivent des `blanks` vides ; M2 (0 avant les signes jugé
-  faux) et P2 v1 (`u*b > 1`) à regarder en relecture · **Worktree** : aucun.
+- **État** : 13 brouillons rangés en prod, relecture validée (M2 et P2 gardés tels quels) ; simulation `publier-lot` :
+  13 passent · **Prochaine action** : vérifier en prod les 13 publiés, puis fichier des séries dans un worktree neuf
+  (`series-seconde-signe-fichier`) : générateur depuis `docs/wip/questions/series-seconde-signe-composition.py`,
+  simulation, essai local, `creer-series-chapitre --publier` par David · **En attente de David** :
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/2-series-signe --publier` (dépôt principal) ·
+  **Pièges** : bilan 1 rangé sous « tableau de signes » (validé) ; modèle de chapitre `c68283e0` sans classe liée
+  (essai local sur un chapitre d'essai) · **Worktree** : aucun.
 
 ---
 
@@ -160,3 +160,4 @@ simulation, essai en base locale, brouillons créés en prod par David, migratio
   #4179 mergée (CI verte) ; `db push --dry-run` : seule cette migration part.
 - 2026-12-16 : `db:migrate` lancé par David (seule cette migration) ; rangement vérifié en prod (13/13, bons points).
   Relecture demandée.
+- 2026-12-16 : relecture validée par David (« je valide ») ; simulation `publier-lot` : 13 brouillons passent.
