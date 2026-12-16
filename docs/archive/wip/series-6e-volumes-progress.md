@@ -4,12 +4,9 @@
 
 _Mis à jour le 2026-12-15._
 
-- **État** : PR #4171 mergée (19 brouillons rangés par migration, erreurs prévues des 5 publiés écrites en prod)
-  · **Prochaine action** : relecture des 19 brouillons par David dans `/dev/modeles?noeud=6&statut=draft`,
-  puis `publier-lot.ts --dir scripts/questions/6e-series-volumes --publier` (David), puis fichier des séries dans un
-  worktree neuf `series-6e-volumes-fichier` · **En attente de David** : relecture des 19 brouillons (`db:migrate` fait,
-  rangement vérifié en prod) · **Pièges en cours** : aucun · **Worktree / branche** : aucun
-  (worktree du lot retiré).
+- **État** : ✅ chantier clos (2026-12-16) : 19 modèles publiés, erreurs prévues de 5 publiés, 17 séries écrites
+  en prod et rattachées au modèle de chapitre (`scripts/series/chapitres/6-cubes-et-volumes.json`, PR #4178) ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Worktree / branche** : aucun.
 
 ---
 
@@ -50,7 +47,7 @@ v1 à v3, ce3c4e11 v1 à v3, 08337d34 v2 en Préparation). 763d1183 et 37c6852c 
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-15)
 
-Données : [`questions/series-6e-volumes-composition.py`](questions/series-6e-volumes-composition.py) (séries,
+Données : [`questions/series-6e-volumes-composition.py`](../../wip/questions/series-6e-volumes-composition.py) (séries,
 modèles × quantité, variations retenues, à écrire, notes, écartés ; totaux par le script). Page à cocher par série :
 https://claude.ai/artifact/FLn524biREr7nxsKy2ZpGw (capacité `db`).
 
@@ -232,3 +229,6 @@ cd /Users/david/Coding/js/ubumaths-wt-series-6e-volumes && pnpm tsx scripts/upda
   fusions de `main` (liste des lots) ; faux rouge `pr-merger.test.ts` relancé ; PR #4171 mergée.
 - 2026-12-16 : `db:migrate` par David (avec la migration de `series-3e-probabilites`) ; 19 modèles rangés et tagués
   en prod (Solides 12, Volumes 5, conversions 2). Relecture demandée.
+- 2026-12-16 : 19 modèles publiés (David) ; fichier des séries généré, essai local (17 séries, page vue),
+  écrit en prod par David (17 séries, 17 rattachements, 0 chapitre lié) ; PR #4178 mergée ; journal d'année coché ;
+  aucune Préparation d'une année suivante n'attendait ces modèles. Chantier clos.
