@@ -7,8 +7,8 @@ _Mis à jour le 2026-12-15 : PR de rangement mergée (#4174), `db:migrate` à la
 - **État** : 15 brouillons en prod ; 7 publiés complétés ; migration de rangement mergée (#4174), seule en attente
   en prod (`migration list --linked`) · **Prochaine action** : après `db:migrate`, vérifier le rangement en prod,
   relecture dans `/dev/modeles?noeud=3&statut=draft`, `publier-lot --publier` par David, puis fichier des séries
-  (worktree `series-3e-probabilites-fichier`, générateur prêt) · **En attente de David** : relecture des 15 brouillons (migration appliquée) ; puis
-  le dépôt principal · **Pièges en cours** : aucun · **Worktree / branche** : aucun (rangement retiré au merge).
+  (worktree `series-3e-probabilites-fichier`, générateur prêt) · **En attente de David** : relecture des 15 brouillons (migration appliquée)
+  · **Pièges en cours** : aucun · **Worktree / branche** : aucun (rangement retiré au merge).
 
 ---
 
