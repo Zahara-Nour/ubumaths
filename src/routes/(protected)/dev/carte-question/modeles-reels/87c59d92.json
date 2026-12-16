@@ -1,0 +1,101 @@
+{
+	"id": "87c59d92-30cb-4ba8-ae5b-938aec3bc516",
+	"title": "Problème : le trajet le moins cher qui arrive à l'heure",
+	"description": "Filtrer des trajets selon l'heure d'arrivée, choisir le moins cher, calculer pour n personnes (erreurs prévues : sans le critère, une personne, premier trajet à l'heure)",
+	"grades": ["6"],
+	"level": 1,
+	"delay": 90,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"hint": "Barre d'abord les trajets qui arrivent trop tard.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:24*n}}",
+					"expectedErrors": [
+						{
+							"label": "moins cher sans le critère",
+							"answer": "{{eval:18*n}}",
+							"message": "Le trajet le moins cher arrive après $9~\\unit{h}~30$ : il ne convient pas."
+						},
+						{
+							"label": "prix pour une personne",
+							"answer": "24",
+							"message": "C'est le prix pour une personne : multiplie par le nombre de personnes."
+						},
+						{
+							"label": "premier trajet à l'heure",
+							"answer": "{{eval:32*n}}",
+							"message": "Ce trajet arrive à l'heure, mais ce n'est pas le moins cher de ceux qui arrivent à l'heure."
+						}
+					]
+				}
+			],
+			"statement": "${{n}}$ amis doivent arriver à la gare de Pontaval **au plus tard** à $9~\\unit{h}~30$. Voici les trajets possibles.\n\nLe prix est donné par personne.\n\n| Trajet | Départ | Arrivée | Prix (€) |\n|---|---|---|---|\n| A | $7~\\unit{h}~10$ | $9~\\unit{h}~05$ | $32$ |\n| B | $7~\\unit{h}~45$ | $9~\\unit{h}~40$ | $18$ |\n| C | $8~\\unit{h}~05$ | $9~\\unit{h}~25$ | $27$ |\n| D | $6~\\unit{h}~50$ | $9~\\unit{h}~15$ | $24$ |\n\nIls prennent le trajet le moins cher qui arrive à l'heure. Combien payent-ils en tout ? $?~\\unit{€}$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Arrivent à l'heure (au plus tard $9~\\unit{h}~30$) : A, C et D. Le trajet B arrive à $9~\\unit{h}~40$, trop tard.",
+					"Le moins cher des trois est D, à $24~\\unit{€}$ par personne.",
+					"Pour ${{n}}$ personnes : ${{n}} \\times 24 = \\textcolor{{{color:primary.0}}}{{{eval:24*n}}}~\\unit{€}$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["96"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "4"
+			},
+			"description": "Réponses justes : 96",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trajet le moins cher arrive après $9~\\unit{h}~30$ : il ne convient pas."
+			},
+			"variables": {
+				"n": "4"
+			},
+			"description": "Case 1, erreur prévue : Le trajet le moins cher arrive après $9~\\unit{h}~30$ : il ne convient pas.",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix pour une personne : multiplie par le nombre de personnes."
+			},
+			"variables": {
+				"n": "4"
+			},
+			"description": "Case 1, erreur prévue : C'est le prix pour une personne : multiplie par le nombre de personnes.",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["128"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce trajet arrive à l'heure, mais ce n'est pas le moins cher de ceux qui arrivent à l'heure."
+			},
+			"variables": {
+				"n": "4"
+			},
+			"description": "Case 1, erreur prévue : Ce trajet arrive à l'heure, mais ce n'est pas le moins cher de ceux qui arrivent à l'heure.",
+			"variationIndex": 0
+		}
+	]
+}

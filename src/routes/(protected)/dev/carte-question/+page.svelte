@@ -10,7 +10,7 @@
 
 <script lang="ts">
 	import FlashCard from '#lib/components/questions/FlashCard.svelte';
-	import SituationsCarte from './SituationsCarte.svelte';
+	import BancCarte from './BancCarte.svelte';
 	import type { QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts';
 	import { getQuestionType } from '#lib/questions/types.ts';
 	import type { AnswerData, QuestionStats } from '#lib/types/question-display.ts';
@@ -474,7 +474,7 @@
 
 	<Separator />
 
-	<SituationsCarte />
+	<BancCarte />
 
 	<Separator />
 
