@@ -147,3 +147,7 @@ David, migration de rangement, relecture dans `/dev/modeles`, publication par Da
   9aef163b C3, 6543f7c7 M1, 493cd55b M2, d4e19afb P1, 89c00d7b P2), vus en prod (draft, grades 2, sans nœud).
   Migration de rangement générée (un appel, 8 rangés) ; `migrations-rangement-tags.test.ts` vert avec (833 passés),
   rouge sans (5 échecs). Question d'accès : personne ne lit rien de neuf (nœud et tag de brouillons).
+- 2026-12-16 : David a lancé `update-published-questions --lot series-2de-tableaux-croises --publier` : 82101744 et
+  e5da67bb modifiés (relus conformes, toujours publiés, erreurs prévues vues en prod). `security-auditor` : aucun
+  finding bloquant ; corps identique à la migration sœur `…_2_series_calcul_…` (sauf le compte 8) ; deux remarques
+  faibles déjà connues (rollback sans revérifier les tags manuels, `disable trigger` sous `lock_timeout`).
