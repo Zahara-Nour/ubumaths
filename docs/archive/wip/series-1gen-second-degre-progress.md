@@ -2,16 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, les 12 modèles publiés, fichier des séries prêt._
+_Mis à jour le 2026-12-16, chantier clos._
 
-- **État** : #4188 mergée, `db:migrate` fait (rangement vérifié en prod) ; les 12 modèles neufs **publiés** (12/12 relu en
-  prod). Fichier `scripts/series/chapitres/1_GEN-second-degre.json` (18 séries, 132 items = 128 questions + 4 cartes)
-  commité sur la branche `feat/series-1gen-second-degre-fichier` ; simulation prod 18 prêtes, essai local OK (18
-  enregistrées, relance sans écriture, page prof vue, 0 erreur de console) · **Prochaine action** : `--publier` par
-  David (chemins absolus du worktree), vérif prod, commit des ids, PR, merge ; puis cocher le ch. 3 dans
-  `premiere-gen-progress.md` et archiver ce journal · **En attente de David** : `creer-series-chapitre --publier` ·
-  **Pièges** : modèle de chapitre en brouillon et lié à 0 chapitre de classe : les séries n'atteignent aucune classe
-  tant qu'il n'est pas publié et instancié · **Worktree** : `/Users/david/Coding/js/ubumaths-wt-series-1gen-second-degre-fichier`.
+- **État** : fini. 12 modèles neufs publiés, erreurs prévues de 12 modèles publiés écrites, rangement en prod
+  (`20261216162225`), 18 séries en prod rattachées au modèle de chapitre `3c92b11e` (#4195 mergée) ; ch. 3 coché dans
+  `premiere-gen-progress.md` · **Prochaine action** : aucune ici ; chapitre suivant : `/series-chapitre 1_GEN` (ch. 4) ·
+  **En attente de David** : rien · **Pièges** : modèle de chapitre en brouillon, lié à 0 chapitre de classe : les
+  séries n'atteignent aucune classe avant sa publication et son instanciation · **Worktree** : aucun (retiré au merge).
 
 ---
 
@@ -44,7 +41,7 @@ discriminant, des problèmes dans les contextes du BO (les problèmes de 1re sp�
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-15)
 
-Données : [`questions/series-1gen-second-degre-composition.py`](questions/series-1gen-second-degre-composition.py)
+Données : [`questions/series-1gen-second-degre-composition.py`](../../wip/questions/series-1gen-second-degre-composition.py)
 (séries, modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/KmuLdwYnYBjqxzhkEApk3k (capacité `db`).
 

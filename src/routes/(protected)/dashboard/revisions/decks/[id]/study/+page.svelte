@@ -15,10 +15,12 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import ReviewSession from '#lib/components/srs/ReviewSession.svelte';
-	import { studySessionReturnHref } from '#lib/navigation/return-links.ts';
+	import { reviewModeOf, studySessionReturnHref } from '#lib/navigation/return-links.ts';
 
 	const deckId = $derived(page.params.id);
 	const states = $derived(page.url.searchParams.get('states') ?? undefined);
+	// Flash-cards ou saisie (`?mode=saisie`, chantier `revision-saisie`)
+	const answerMode = $derived(reviewModeOf(page.url.searchParams));
 	// « Quitter » ramène là où la session a commencé : la page du deck, ou le Programme
 	const quitHref = $derived(
 		deckId ? studySessionReturnHref(deckId, page.url.searchParams) : '/dashboard/revisions'
@@ -55,11 +57,15 @@
 
 	<!-- Review Session -->
 	{#if deckId}
-		<ReviewSession
-			source={{ kind: 'deck', deckId, states }}
-			onComplete={handleComplete}
-			onBack={goBack}
-		/>
+		<!-- Mode changé dans l'adresse (précédent / suivant) : séance neuve -->
+		{#key answerMode}
+			<ReviewSession
+				source={{ kind: 'deck', deckId, states }}
+				{answerMode}
+				onComplete={handleComplete}
+				onBack={goBack}
+			/>
+		{/key}
 	{:else}
 		<p class="text-center text-muted-foreground">ID de deck invalide</p>
 	{/if}

@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, après le lot grapheur (commit direct sur `main`)._
+_Mis à jour le 2026-12-16, après le lot dictionnaire (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -10,9 +10,9 @@ _Mis à jour le 2026-12-16, après le lot grapheur (commit direct sur `main`)._
   `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
-  `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1). ·
+  `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1). ·
   **Prochaine action** : parties de l'élève, dans cet ordre (choisi par la session) :
-  outils ( `dictionnaire`, `simulateur-moyennes`, `blockly`) ; puis la
+  outils (`simulateur-moyennes`, `blockly`) ; puis la
   technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -27,9 +27,9 @@ _Mis à jour le 2026-12-16, après le lot grapheur (commit direct sur `main`)._
   photographiable) ; la course
   `9a000000-…-0001` en salle d'attente occupe la Seconde Locale (la bataille finie
   `c2a20000-…-0001` y a été insérée en `session_replication_role = replica`). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-grapheur`. Pour la suite, en
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-dictionnaire`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -816,3 +816,25 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   `x = 1` et `y = 1` avec leurs étiquettes, zéros et intersections marqués (21 Ko).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
   console. Revue : aucune (doc seule).
+
+## Lot dictionnaire — `dictionnaire.md` (2026-12-16)
+
+- Worktree `ubumaths-wt-doc-en-clair-dictionnaire`. « En clair » écrit sous l'intro d'après la doc
+  technique (revérifiée le 2026-12-08, aucun changement de code de la zone depuis) : dictionnaire
+  par niveaux, glossaire, mots cliquables (masqués par défaut, mots récents, où jamais), éditeur du
+  prof, décisions (ADR 0022, D43, adresse fixe, R1 à R6 du 2026-11-17, verbes de consigne, aucune
+  trace).
+- Vu à l'écran avant d'écrire : `/glossaire` (ordinateur), `/glossaire/carre-geometrie` et
+  `/glossaire/mediane-statistique` (téléphone), onglet « Dictionnaire » du prof, `/dev/mots-cliquables`
+  dans Chrome par `pnpm lien` (fiche de « carré » ouverte au niveau 6e). **V314 inscrit** : thèmes
+  du glossaire sous leur nom technique (« operations », « racines-carrees »), « Niveau : » coupé.
+  Piège : `pnpm voir` a photographié la page de test avant le rendu de `$5$` et `$25$` (vides à
+  l'image, présents dans Chrome) ; Chrome n'atteint pas `localhost` du Mac mini, passer par
+  `pnpm lien`.
+- Confronté au code par un agent Sonnet : 1 fausse (« résous » n'est pas un verbe de consigne
+  jamais souligné : c'est une notion ; remplacé par « trace », « justifie ») et 1 imprécise
+  (question de cours : rien **d'office**, `{.def}` reste souligné). Le reste (~22) vérifié exact ;
+  « 675 entrées » lu à l'écran.
+- Améliorations : V314, E88, mot masqué non cliquable au doigt. Aucune inventée.
+- Capture (1, regardée) : page « carré (géométrie) » du glossaire sur téléphone, ses définitions
+  CP et CE2 (27 Ko).
