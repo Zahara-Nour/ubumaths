@@ -1,0 +1,480 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Simuler pour prévoir : les probabilités",
+		"id": "6ea00eac-5232-417d-8c4e-86231fa6843c"
+	},
+	"grade": "3",
+	"niveauxAcceptes": ["4"],
+	"niveauxPreparation": ["4", "6"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "a51cad7e-7c8a-453b-8a2f-b99654a3bbc8",
+			"title": "3e · A ou B, A et B · Cours",
+			"series_type": "course",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": "A ou B, A et B",
+			"part_name": "Réunion et intersection",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : réunion et intersection d'évènements",
+					"templateId": "72267870-9303-4a64-8368-f9f1582ad63d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la réunion et l'intersection",
+					"templateId": "964ccd10-626b-4460-94e8-a83402b4888a",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : compléter la relation entre P(A ∪ B) et P(A ∩ B)",
+					"templateId": "67cefcc5-74aa-4521-bfe0-1b6444b1d00b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Contraire, réunion, intersection",
+					"templateId": "abd1eeb7-24dd-4f51-bb29-0c85223cd553",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				}
+			]
+		},
+		{
+			"id": "1da2f209-6f9f-45b6-a1d1-792d392d3325",
+			"title": "3e · A ou B, A et B · Méthodes",
+			"series_type": "methods",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": "A ou B, A et B",
+			"part_name": "Réunion et intersection",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : que calculer avec P(A ∪ B) + P(A ∩ B) = P(A) + P(B) ?",
+					"templateId": "ff9aafea-cb21-4ada-9048-05c0506cf7ee",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : compter les issues de « A ou B » dans un tableau",
+					"templateId": "d6143143-a7c9-444e-85c0-4c5aaf6ab839",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour calculer P(A ∪ B)",
+					"templateId": "bbbb824e-4827-402f-b142-69705dc934ea",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "1aa73e42-df8a-4d25-baf3-37786884552f",
+			"title": "3e · A ou B, A et B · Applications",
+			"series_type": "applications",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": "A ou B, A et B",
+			"part_name": "Réunion et intersection",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Contraire, réunion, intersection",
+					"templateId": "abd1eeb7-24dd-4f51-bb29-0c85223cd553",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Probabilité de A ou B, de A et B",
+					"templateId": "cd2ffd9b-287b-4409-9384-9060b5ad3fe0",
+					"quantity": 6,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4, 5, 6]
+				}
+			]
+		},
+		{
+			"id": "15fb2015-1fdc-4f03-a51c-f85568f88a47",
+			"title": "3e · A ou B, A et B · Problèmes",
+			"series_type": "problems",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": "A ou B, A et B",
+			"part_name": "Réunion et intersection",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Probabilités dans un tableau d'effectifs",
+					"templateId": "2c0bc696-a8ad-4fd0-be34-b61637a6b620",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Jeux à deux épreuves : évènements « et », « ou »",
+					"templateId": "bfb21166-6482-4f30-b2e5-b5f86f5de0e0",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				}
+			]
+		},
+		{
+			"id": "e3610ef7-4f57-4e37-8075-7c1ee34c01a7",
+			"title": "3e · Réunion et intersection · Bilan",
+			"series_type": "review",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": null,
+			"part_name": "Réunion et intersection",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Contraire, réunion, intersection",
+					"templateId": "abd1eeb7-24dd-4f51-bb29-0c85223cd553",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Probabilité de A ou B, de A et B",
+					"templateId": "cd2ffd9b-287b-4409-9384-9060b5ad3fe0",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 4, 5, 6]
+				},
+				{
+					"modele": "Probabilités dans un tableau d'effectifs",
+					"templateId": "2c0bc696-a8ad-4fd0-be34-b61637a6b620",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Jeux à deux épreuves : évènements « et », « ou »",
+					"templateId": "bfb21166-6482-4f30-b2e5-b5f86f5de0e0",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la réunion et l'intersection",
+					"templateId": "964ccd10-626b-4460-94e8-a83402b4888a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : compléter la relation entre P(A ∪ B) et P(A ∩ B)",
+					"templateId": "67cefcc5-74aa-4521-bfe0-1b6444b1d00b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : que calculer avec P(A ∪ B) + P(A ∩ B) = P(A) + P(B) ?",
+					"templateId": "ff9aafea-cb21-4ada-9048-05c0506cf7ee",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : compter les issues de « A ou B » dans un tableau",
+					"templateId": "d6143143-a7c9-444e-85c0-4c5aaf6ab839",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "49952e4f-379c-43b6-92e9-6001b9453ea9",
+			"title": "3e · Stabilisation des fréquences · Cours",
+			"series_type": "course",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Stabilisation des fréquences",
+			"part_name": "Fréquences et simulation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Carte : la stabilisation des fréquences",
+					"templateId": "6df4332a-e12f-4b17-a619-d67517f8504e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la stabilisation des fréquences",
+					"templateId": "b13443bb-49d2-48c9-8ea5-00501dfa06f4",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "be6ede20-91e1-49ac-87bf-2373492b6f36",
+			"title": "3e · Stabilisation des fréquences · Méthodes",
+			"series_type": "methods",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Stabilisation des fréquences",
+			"part_name": "Fréquences et simulation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : estimer une probabilité par une fréquence",
+					"templateId": "84f79eda-d97f-4b24-975e-c4dd25f62dbc",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "6a750170-82ba-4229-9972-b64134a84bec",
+			"title": "3e · Stabilisation des fréquences · Applications",
+			"series_type": "applications",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Stabilisation des fréquences",
+			"part_name": "Fréquences et simulation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Stabilisation des fréquences",
+					"templateId": "302655b9-3be3-485c-9d68-0a5fcf49dad4",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Se servir d'une probabilité estimée par une fréquence",
+					"templateId": "6f76aeac-4b39-484b-9d2d-56512002dab8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fbd96f07-16e7-40b0-99aa-c34a848d6d00",
+			"title": "3e · Simuler des épreuves indépendantes · Cours",
+			"series_type": "course",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Simuler des épreuves indépendantes",
+			"part_name": "Fréquences et simulation",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur les épreuves indépendantes (3e)",
+					"templateId": "56a8a031-4d22-41fa-a156-1962f2c7e903",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "140d1281-ebf1-41a1-abe2-8ed58683b1a5",
+			"title": "3e · Simuler des épreuves indépendantes · Méthodes",
+			"series_type": "methods",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Simuler des épreuves indépendantes",
+			"part_name": "Fréquences et simulation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel tirage au hasard pour simuler l'expérience ?",
+					"templateId": "57d6c759-5886-4ff9-845b-718967a5b3f2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Simuler deux épreuves indépendantes",
+					"templateId": "c7928fc7-836c-4422-9972-ec3d0b567af1",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "de64fe55-95cc-4961-b71a-2b5d0687528b",
+			"title": "3e · Simuler des épreuves indépendantes · Applications",
+			"series_type": "applications",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": "Simuler des épreuves indépendantes",
+			"part_name": "Fréquences et simulation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Simuler deux épreuves indépendantes",
+					"templateId": "c7928fc7-836c-4422-9972-ec3d0b567af1",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Deux épreuves",
+					"templateId": "b28ed4fa-8a9c-4aaa-986f-00da7fde2215",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 6]
+				}
+			]
+		},
+		{
+			"id": "3962466e-bc00-42d7-9f3f-ae977e332ddc",
+			"title": "3e · Fréquences et simulation · Bilan",
+			"series_type": "review",
+			"notion": "fréquences",
+			"notion_node_id": "fee494e2-ff92-4406-bde4-f7debea7ddea",
+			"group_name": null,
+			"part_name": "Fréquences et simulation",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Stabilisation des fréquences",
+					"templateId": "302655b9-3be3-485c-9d68-0a5fcf49dad4",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Simuler deux épreuves indépendantes",
+					"templateId": "c7928fc7-836c-4422-9972-ec3d0b567af1",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la stabilisation des fréquences",
+					"templateId": "b13443bb-49d2-48c9-8ea5-00501dfa06f4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : estimer une probabilité par une fréquence",
+					"templateId": "84f79eda-d97f-4b24-975e-c4dd25f62dbc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Se servir d'une probabilité estimée par une fréquence",
+					"templateId": "6f76aeac-4b39-484b-9d2d-56512002dab8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les épreuves indépendantes (3e)",
+					"templateId": "56a8a031-4d22-41fa-a156-1962f2c7e903",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel tirage au hasard pour simuler l'expérience ?",
+					"templateId": "57d6c759-5886-4ff9-845b-718967a5b3f2",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "93a0fa43-39af-4ee4-b5c0-a28bc876418c",
+			"title": "3e · Simuler avec un programme · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Variables et instructions",
+			"notion_node_id": "506c3771-9751-41eb-9608-6a318fc7c280",
+			"group_name": "Simuler avec un programme",
+			"part_name": "Programmer une simulation",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Scratch : que simule ce programme ?",
+					"templateId": "9f4ddef8-eac7-4aba-8789-0365acb0c435",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Scratch : la fréquence affichée par une simulation",
+					"templateId": "10e7dfde-ad18-4a69-8d1c-c1a7e01573df",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Scratch : compléter une simulation de deux dés",
+					"templateId": "2e131398-4d34-41a0-862c-b189b94c6e1d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "5d6597dc-6cba-444a-9a92-4ebb0e8ceadb",
+			"title": "3e · Préparation · Calculer une probabilité",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : calculer une probabilité",
+					"templateId": "9507c1eb-1aaf-4570-9bb4-604e722707e8",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Probabilité d'un évènement",
+					"templateId": "e73b947f-b2c7-4003-97b3-32ec00ffdaf4",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Évènement contraire",
+					"templateId": "247fddd1-1467-46db-888a-0871b02617c5",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3]
+				},
+				{
+					"modele": "Deux épreuves",
+					"templateId": "b28ed4fa-8a9c-4aaa-986f-00da7fde2215",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				}
+			]
+		},
+		{
+			"id": "c3c4fba4-d252-4392-a8f4-fa9767e7b1e0",
+			"title": "3e · Préparation · Fréquence et probabilité",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : fréquence et probabilité",
+					"templateId": "ee4f1c09-e79f-453b-8fe7-8b888d810a2b",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Fréquences et probabilités",
+					"templateId": "bb4dc318-4dbc-4411-92f2-5c27a67763e0",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Fluctuation des fréquences",
+					"templateId": "17a469bb-bfb8-4c3d-b11b-8e9e87929f5f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				}
+			]
+		}
+	]
+}
