@@ -5,8 +5,7 @@
 _Mis à jour le 2026-12-16, chapitre 14 fait : année de 3e complète._
 
 - **État** : chapitres 1 à 14 faits (séries en prod, 0 classe liée) · **Prochaine action** : aucune pour la 3e ;
-  versement du journal d'année quand David le dira · **En attente de David** : ajouter des Cours de 3e en tête des
-  Préparations de 2de « Calcul algébrique » (voir le journal du 2026-12-16) ? ·
+  versement du journal d'année quand David le dira · **En attente de David** : rien ·
   **Pièges en cours** : aucun · **Worktree / branche** : aucun.
 
 ---
@@ -192,4 +191,4 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 - 2026-12-15 : chapitre 12 (racine carrée et fonction carré) fait : 13 séries (12 du bloc + 1 de Préparation), 13 modèles neufs, 11 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-racine-carree.json`, #4161 et #4168 ; journal archivé (`docs/archive/wip/series-3e-racine-carree-progress.md`).
 - 2026-12-16 : chapitre 13 (probabilités) fait : 15 séries (13 du bloc + 2 de Préparation), 15 modèles neufs, 7 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-probabilites.json`, #4172, #4174, #4180 ; journal archivé (`docs/archive/wip/series-3e-probabilites-progress.md`).
 - 2026-12-16 : chapitre 14 (sphère et sections) fait : 17 séries (15 du bloc + 2 de Préparation), 21 modèles neufs, 7 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-espace.json`, #4184, #4187, #4189 ; journal archivé (`docs/archive/wip/series-3e-espace-progress.md`). **Année de 3e complète.**
-- 2026-12-16 : Préparations de 2de relues (année de 3e complète). Seule ligne qu'un Cours de 3e peut combler : « 4 · Calcul algébrique », dont les deux Préparations (`2-calcul-algebrique.json`) n'ont aucun Cours. Candidats publiés : `a2aefb40` « Cours : puissance d'exposant négatif », `3ec2075b` « Cours : les règles de calcul sur les puissances » (« Puissances (3e) ») ; `2c1401ae` « Cours : développer une expression », `0bac8c02` « Cours : factoriser une expression » (« Développer et réduire (3e) »). Les autres lignes attendent des Cours que la 3e n'a pas (multiples, résolution d'équation, moyenne, inverse, règle des signes). Question posée à David.
+- 2026-12-16 : Préparations de 2de relues (année de 3e complète). Seule ligne qu'un Cours de 3e peut combler : « 4 · Calcul algébrique », dont les deux Préparations (`2-calcul-algebrique.json`) n'ont aucun Cours. Candidats publiés : `a2aefb40` « Cours : puissance d'exposant négatif », `3ec2075b` « Cours : les règles de calcul sur les puissances » (« Puissances (3e) ») ; `2c1401ae` « Cours : développer une expression », `0bac8c02` « Cours : factoriser une expression » (« Développer et réduire (3e) »). Les autres lignes attendent des Cours que la 3e n'a pas (multiples, résolution d'équation, moyenne, inverse, règle des signes). Ajout validé par David : les deux Préparations complétées en prod (`--publier`, 2 complétées, relance vide).
