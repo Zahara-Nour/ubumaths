@@ -1,0 +1,158 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > propriétés",
+		"point": "3-019"
+	},
+	"title": "Cours : vrai ou faux sur la sphère et la boule",
+	"description": "Vrai ou faux : la sphère n'est pas la boule, rayon d'un grand cercle, un parallèle n'est pas un grand cercle, le diamètre",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La sphère de centre $O$ et de rayon $5~\\unit{cm}$ contient le point $M$ tel que $OM = 2~\\unit{cm}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La sphère ne contient que les points situés à $5~\\unit{cm}$ de $O$.",
+					"$M$, à $2~\\unit{cm}$ de $O$, est dans la **boule**, pas sur la sphère."
+				]
+			},
+			"hint": "La sphère est une surface ; un grand cercle a pour centre le centre de la sphère."
+		},
+		{
+			"statement": "Un grand cercle d'une sphère a le même rayon que la sphère.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un grand cercle a pour centre le centre de la sphère, et ses points sont sur la sphère : son rayon est celui de la sphère."
+				]
+			},
+			"hint": "La sphère est une surface ; un grand cercle a pour centre le centre de la sphère."
+		},
+		{
+			"statement": "Tout cercle tracé sur une sphère est un grand cercle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Sur la Terre, le parallèle de latitude $45^{\\circ}$ Nord est un cercle tracé sur la sphère, mais son centre n'est pas le centre de la Terre.",
+					"Il est plus petit que l'équateur : ce n'est pas un grand cercle."
+				]
+			},
+			"hint": "La sphère est une surface ; un grand cercle a pour centre le centre de la sphère."
+		},
+		{
+			"statement": "Un diamètre d'une sphère mesure le double de son rayon.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un diamètre passe par le centre $O$ : il est fait de deux rayons bout à bout."
+				]
+			},
+			"hint": "La sphère est une surface ; un grand cercle a pour centre le centre de la sphère."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

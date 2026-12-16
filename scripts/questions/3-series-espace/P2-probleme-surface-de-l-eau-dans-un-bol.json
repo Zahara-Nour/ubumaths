@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Problème : la surface de l'eau dans un bol",
+	"description": "Rayon ou diamètre de la surface de l'eau dans un bol en demi-boule : la section est à R − h du centre",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un bol a la forme d'une demi-boule de rayon ${{R}}~\\unit{cm}$. On y verse de l'eau sur une hauteur de ${{h}}~\\unit{cm}$ (au plus profond).\n\nLa surface de l'eau est un disque de rayon $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..4"
+				},
+				{
+					"name": "R",
+					"expression": "{{if:t==0|5|}}{{if:t==1|5|}}{{if:t==2|10|}}{{if:t==3|10|}}{{if:t==4|13|}}"
+				},
+				{
+					"name": "h",
+					"expression": "{{if:t==0|1|}}{{if:t==1|2|}}{{if:t==2|2|}}{{if:t==3|4|}}{{if:t==4|8|}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:t==0|3|}}{{if:t==1|4|}}{{if:t==2|6|}}{{if:t==3|8|}}{{if:t==4|12|}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*sqrt(R^2-h^2))/10;d}}",
+							"message": "La hauteur d'eau n'est pas la distance au centre : le centre de la boule est au niveau du bord du bol, la distance est $R - h$.",
+							"label": "Hauteur prise pour la distance"
+						},
+						{
+							"answer": "{{eval:R-h}}",
+							"message": "C'est la distance du centre à la surface de l'eau : le rayon de la surface vient de Pythagore.",
+							"label": "Distance au centre"
+						},
+						{
+							"answer": "{{R}}",
+							"message": "C'est le rayon du bol : la surface de l'eau est plus petite, sauf si le bol est plein.",
+							"label": "Rayon du bol"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre $O$ de la boule est au milieu du bord du bol ; la surface de l'eau est une section de la boule, de centre $H$, à la distance $OH = {{R}} - {{h}} = {{eval:R-h}}~\\unit{cm}$ de $O$.",
+					"Pour $M$ sur le bord de la surface, $OHM$ est rectangle en $H$ et $OM = {{R}}$ : $HM^2 = {{R}}^2 - {{eval:R-h}}^2 = {{eval:R^2-(R-h)^2}}$, donc $HM = {{s}}$.",
+					"Le rayon de la surface de l'eau est $\\textcolor{{{color:primary.0}}}{ {{s}}~\\unit{cm} }$."
+				]
+			},
+			"hint": "Où est le centre de la boule ? À quelle distance de ce centre est la surface de l'eau ?"
+		},
+		{
+			"statement": "Un saladier a la forme d'une demi-boule de rayon ${{R}}~\\unit{cm}$. On y verse de l'eau sur une hauteur de ${{h}}~\\unit{cm}$ (au plus profond).\n\nLa surface de l'eau est un disque de diamètre $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..4"
+				},
+				{
+					"name": "R",
+					"expression": "{{if:t==0|5|}}{{if:t==1|5|}}{{if:t==2|10|}}{{if:t==3|10|}}{{if:t==4|13|}}"
+				},
+				{
+					"name": "h",
+					"expression": "{{if:t==0|1|}}{{if:t==1|2|}}{{if:t==2|2|}}{{if:t==3|4|}}{{if:t==4|8|}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:t==0|3|}}{{if:t==1|4|}}{{if:t==2|6|}}{{if:t==3|8|}}{{if:t==4|12|}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(20*sqrt(R^2-h^2))/10;d}}",
+							"message": "La hauteur d'eau n'est pas la distance au centre : le centre de la boule est au niveau du bord du bol, la distance est $R - h$.",
+							"label": "Hauteur prise pour la distance"
+						},
+						{
+							"answer": "{{eval:2*(R-h)}}",
+							"message": "C'est la distance du centre à la surface de l'eau : le rayon de la surface vient de Pythagore.",
+							"label": "Distance au centre"
+						},
+						{
+							"answer": "{{eval:2*R}}",
+							"message": "C'est le rayon du bol : la surface de l'eau est plus petite, sauf si le bol est plein.",
+							"label": "Diamètre du saladier"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le centre $O$ de la boule est au milieu du bord du bol ; la surface de l'eau est une section de la boule, de centre $H$, à la distance $OH = {{R}} - {{h}} = {{eval:R-h}}~\\unit{cm}$ de $O$.",
+					"Pour $M$ sur le bord de la surface, $OHM$ est rectangle en $H$ et $OM = {{R}}$ : $HM^2 = {{R}}^2 - {{eval:R-h}}^2 = {{eval:R^2-(R-h)^2}}$, donc $HM = {{s}}$.",
+					"Le diamètre de la surface est le double : $2 \\times {{s}} = \\textcolor{{{color:primary.0}}}{ {{eval:2*s}}~\\unit{cm} }$."
+				]
+			},
+			"hint": "Où est le centre de la boule ? À quelle distance de ce centre est la surface de l'eau ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : hauteur",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["9{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur d'eau n'est pas la distance au centre : le centre de la boule est au niveau du bord du bol, la distance est $R - h$."
+			}
+		},
+		{
+			"description": "Erreur : distance",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance du centre à la surface de l'eau : le rayon de la surface vient de Pythagore."
+			}
+		},
+		{
+			"description": "Erreur : rayon du bol",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rayon du bol : la surface de l'eau est plus petite, sauf si le bol est plein."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : hauteur",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0"
+			},
+			"answers": ["9{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur d'eau n'est pas la distance au centre : le centre de la boule est au niveau du bord du bol, la distance est $R - h$."
+			}
+		},
+		{
+			"description": "Erreur : distance",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance du centre à la surface de l'eau : le rayon de la surface vient de Pythagore."
+			}
+		},
+		{
+			"description": "Erreur : diamètre",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rayon du bol : la surface de l'eau est plus petite, sauf si le bol est plein."
+			}
+		}
+	]
+}

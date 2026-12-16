@@ -1,0 +1,177 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Méthode : avant et après la formule du volume d'une boule",
+	"description": "Choisir ce qu'on fait avant ou après la formule : diamètre → rayon, demi-boule, conversion en litres",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît le **diamètre** d'une boule et on veut son volume. Avant d'appliquer la formule, on :\n\n```choix\n- divise le diamètre par $2$ pour avoir le rayon\n- met le diamètre au cube\n- multiplie le diamètre par $2$\n- ne fait rien : la formule marche avec le diamètre\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La formule $V = \\dfrac{4}{3} \\pi r^3$ utilise le **rayon** : $\\textcolor{{{color:primary.0}}}{r = d \\div 2}$."
+				]
+			},
+			"hint": "La formule demande le rayon, et donne un volume dans l'unité de longueur au cube."
+		},
+		{
+			"statement": "Pour calculer le volume d'une **demi-boule** de rayon $r$, on :\n\n```choix\n- calcule le volume de la boule, puis on le divise par $2$\n- divise le rayon par $2$, puis on applique la formule\n- applique la formule sans rien changer\n- calcule le volume de la boule, puis on le divise par $4$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une demi-boule est la moitié de la boule : $\\textcolor{{{color:primary.0}}}{V = \\dfrac{4}{3} \\pi r^3 \\div 2}$.",
+					"Diviser le rayon par $2$ donnerait une boule $8$ fois plus petite."
+				]
+			},
+			"hint": "La formule demande le rayon, et donne un volume dans l'unité de longueur au cube."
+		},
+		{
+			"statement": "Le rayon d'une boule est donné en centimètres et on demande son volume en litres. On :\n\n```choix\n- calcule le volume en $\\unit{cm^3}$, puis on divise par $1\\,000$\n- calcule le volume en $\\unit{cm^3}$, puis on multiplie par $1\\,000$\n- calcule le volume en $\\unit{cm^3}$, puis on divise par $100$\n- n'a rien à convertir\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1~\\unit{L} = 1~\\unit{dm^3} = 1\\,000~\\unit{cm^3}$ : $\\textcolor{{{color:primary.0}}}{\\text{on divise par } 1\\,000}$."
+				]
+			},
+			"hint": "La formule demande le rayon, et donne un volume dans l'unité de longueur au cube."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "diviser par 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : au cube",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : fois 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "volume ÷ 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : rayon ÷ 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 4",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "÷ 1 000",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : × 1 000",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ÷ 100",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

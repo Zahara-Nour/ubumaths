@@ -1,0 +1,237 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Problème : combien de boules de glace ?",
+	"description": "Nombre de boules de glace de rayon donné dans un bac en pavé ou un pot cylindrique (partie entière du quotient des volumes)",
+	"grades": ["3"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un bac de glace a la forme d'un pavé droit de ${{L}}~\\unit{cm}$ sur ${{l}}~\\unit{cm}$ sur ${{h}}~\\unit{cm}$. Le glacier sert des boules de rayon ${{r}}~\\unit{cm}$.\n\nAvec ce bac, il peut servir au plus $?$ boules entières.",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "20|24|30"
+				},
+				{
+					"name": "l",
+					"expression": "12|15"
+				},
+				{
+					"name": "h",
+					"expression": "8|10"
+				},
+				{
+					"name": "r",
+					"expression": "3|4"
+				}
+			],
+			"conditions": [
+				"3*L*l*h/(4*\\pi*r^3)-floor(3*L*l*h/(4*\\pi*r^3))>0.05",
+				"3*L*l*h/(4*\\pi*r^3)-floor(3*L*l*h/(4*\\pi*r^3))<0.95"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(3*L*l*h/(4*\\pi*r^3))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(3*L*l*h/(4*\\pi*r^3))+1}}",
+							"message": "On ne peut pas servir une boule incomplète : on garde la partie entière du quotient, sans arrondir au-dessus.",
+							"label": "Arrondi au-dessus"
+						},
+						{
+							"answer": "{{eval:floor(L*l*h/(\\pi*r^3))}}",
+							"message": "Tu as oublié le $\\dfrac{4}{3}$ de la formule : le volume d'une boule est $\\dfrac{4}{3} \\pi r^3$.",
+							"label": "Sans 4/3"
+						},
+						{
+							"answer": "{{eval:floor(3*L*l*h/(32*\\pi*r^3))}}",
+							"message": "Tu as mis le diamètre au cube : le volume d'une boule se calcule avec le rayon, $\\dfrac{4}{3} \\pi r^3$.",
+							"label": "Diamètre au cube"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Bac : ${{L}} \\times {{l}} \\times {{h}} = {{eval:L*l*h}}~\\unit{cm^3}$.",
+					"Une boule : $\\dfrac{4}{3} \\times \\pi \\times {{r}}^3 \\approx {{eval:round(40*\\pi*r^3/3)/10;d}}~\\unit{cm^3}$.",
+					"${{eval:L*l*h}} \\div {{eval:round(40*\\pi*r^3/3)/10;d}} \\approx {{eval:round(30*L*l*h/(4*\\pi*r^3))/10;d}}$ : $\\textcolor{{{color:primary.0}}}{ {{eval:floor(3*L*l*h/(4*\\pi*r^3))}} }$ boules entières."
+				]
+			},
+			"hint": "Combien de fois le volume d'une boule tient-il dans le volume du bac ?"
+		},
+		{
+			"statement": "Un pot de glace est un cylindre de rayon ${{R}}~\\unit{cm}$ et de hauteur ${{H}}~\\unit{cm}$. On sert des boules de rayon ${{r}}~\\unit{cm}$.\n\nAvec ce pot, on peut servir au plus $?$ boules entières.",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "6|7|8"
+				},
+				{
+					"name": "H",
+					"expression": "10|12|15"
+				},
+				{
+					"name": "r",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [
+				"3*R^2*H/(4*r^3)-floor(3*R^2*H/(4*r^3))>0.05",
+				"3*R^2*H/(4*r^3)-floor(3*R^2*H/(4*r^3))<0.95"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(3*R^2*H/(4*r^3))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(3*R^2*H/(4*r^3))+1}}",
+							"message": "On ne peut pas servir une boule incomplète : on garde la partie entière du quotient, sans arrondir au-dessus.",
+							"label": "Arrondi au-dessus"
+						},
+						{
+							"answer": "{{eval:floor(R^2*H/r^3)}}",
+							"message": "Tu as oublié le $\\dfrac{4}{3}$ de la formule : le volume d'une boule est $\\dfrac{4}{3} \\pi r^3$.",
+							"label": "Sans 4/3"
+						},
+						{
+							"answer": "{{eval:floor(3*R^2*H/(32*r^3))}}",
+							"message": "Tu as mis le diamètre au cube : le volume d'une boule se calcule avec le rayon, $\\dfrac{4}{3} \\pi r^3$.",
+							"label": "Diamètre au cube"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pot : $\\pi \\times {{R}}^2 \\times {{H}} = {{eval:R^2*H}}\\pi~\\unit{cm^3}$.",
+					"Une boule : $\\dfrac{4}{3} \\times \\pi \\times {{r}}^3 = \\dfrac{ {{eval:4*r^3}} }{3}\\pi~\\unit{cm^3}$.",
+					"${{eval:R^2*H}}\\pi \\div \\dfrac{ {{eval:4*r^3}} }{3}\\pi \\approx {{eval:round(30*R^2*H/(4*r^3))/10;d}}$ : $\\textcolor{{{color:primary.0}}}{ {{eval:floor(3*R^2*H/(4*r^3))}} }$ boules entières."
+				]
+			},
+			"hint": "Combien de fois le volume d'une boule tient-il dans le volume du pot ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"L": "30",
+				"l": "15",
+				"h": "10",
+				"r": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : au-dessus",
+			"variationIndex": 0,
+			"variables": {
+				"L": "30",
+				"l": "15",
+				"h": "10",
+				"r": "4"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut pas servir une boule incomplète : on garde la partie entière du quotient, sans arrondir au-dessus."
+			}
+		},
+		{
+			"description": "Erreur : sans 4/3",
+			"variationIndex": 0,
+			"variables": {
+				"L": "30",
+				"l": "15",
+				"h": "10",
+				"r": "4"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le $\\dfrac{4}{3}$ de la formule : le volume d'une boule est $\\dfrac{4}{3} \\pi r^3$."
+			}
+		},
+		{
+			"description": "Erreur : diamètre",
+			"variationIndex": 0,
+			"variables": {
+				"L": "30",
+				"l": "15",
+				"h": "10",
+				"r": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au cube : le volume d'une boule se calcule avec le rayon, $\\dfrac{4}{3} \\pi r^3$."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"R": "7",
+				"H": "12",
+				"r": "3"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : au-dessus",
+			"variationIndex": 1,
+			"variables": {
+				"R": "7",
+				"H": "12",
+				"r": "3"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut pas servir une boule incomplète : on garde la partie entière du quotient, sans arrondir au-dessus."
+			}
+		},
+		{
+			"description": "Erreur : sans 4/3",
+			"variationIndex": 1,
+			"variables": {
+				"R": "7",
+				"H": "12",
+				"r": "3"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le $\\dfrac{4}{3}$ de la formule : le volume d'une boule est $\\dfrac{4}{3} \\pi r^3$."
+			}
+		},
+		{
+			"description": "Erreur : diamètre",
+			"variationIndex": 1,
+			"variables": {
+				"R": "7",
+				"H": "12",
+				"r": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le diamètre au cube : le volume d'une boule se calcule avec le rayon, $\\dfrac{4}{3} \\pi r^3$."
+			}
+		}
+	]
+}

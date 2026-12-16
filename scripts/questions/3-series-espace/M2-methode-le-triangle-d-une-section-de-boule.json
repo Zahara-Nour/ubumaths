@@ -1,0 +1,126 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Méthode : le triangle rectangle d'une section de boule",
+	"description": "Repérer l'hypoténuse du triangle d'une section de boule et choisir l'égalité qui donne le rayon de la section",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une boule de centre $O$ est coupée par un plan ; $H$ est le centre de la section, $M$ un point de son bord. Le triangle $OHM$ est rectangle en $H$.\n\n```solide\nforme: boule 3\nsommets: O\nsection: 2\n```\n\nL'hypoténuse de ce triangle est :\n\n```choix\n- $[OM]$, un rayon de la boule\n- $[HM]$, un rayon de la section\n- $[OH]$, la distance du plan au centre\n- un diamètre de la boule\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'hypoténuse est opposée à l'angle droit en $H$ : c'est $\\textcolor{{{color:primary.0}}}{[OM]}$.",
+					"$M$ est sur la sphère, donc $OM$ est le rayon de la boule."
+				]
+			},
+			"hint": "Le triangle $OHM$ est rectangle en $H$ : l'hypoténuse est le côté opposé à l'angle droit."
+		},
+		{
+			"statement": "Une boule de rayon $R$ est coupée par un plan à la distance $d$ de son centre. On cherche le rayon $r$ de la section. On calcule :\n\n```choix\n- $r^2 = R^2 - d^2$\n- $r^2 = R^2 + d^2$\n- $r = R - d$\n- $r = R$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pythagore dans $OHM$, d'hypoténuse $R$ : $R^2 = d^2 + r^2$, donc $\\textcolor{{{color:primary.0}}}{r^2 = R^2 - d^2}$.",
+					"On ne soustrait pas les longueurs : ce sont les carrés qui s'ajoutent."
+				]
+			},
+			"hint": "Le triangle $OHM$ est rectangle en $H$ : l'hypoténuse est le côté opposé à l'angle droit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "[OM]",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : [HM]",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : [OH]",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : diamètre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "R² − d²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : R² + d²",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : R − d",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : R",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

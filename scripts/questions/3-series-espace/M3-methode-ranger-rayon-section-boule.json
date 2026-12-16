@@ -1,0 +1,59 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Méthode : les étapes pour le rayon d'une section de boule",
+	"description": "Ranger les étapes du calcul du rayon de la section d'une boule : triangle rectangle, Pythagore, remplacer, calculer",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une boule de centre $O$ et de rayon $13~\\unit{cm}$ est coupée par un plan à $5~\\unit{cm}$ de son centre. Range les étapes du calcul du rayon de la section.\n\n```ranger\nsigne: aucun\n- On note $H$ le centre de la section et $M$ un point de son bord : le triangle $OHM$ est rectangle en $H$.\n- Pythagore : $OM^2 = OH^2 + HM^2$.\n- On remplace : $13^2 = 5^2 + HM^2$.\n- $HM^2 = 169 - 25 = 144$, donc $HM = 12~\\unit{cm}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On place d'abord le triangle rectangle, puis on écrit l'égalité de Pythagore, on remplace par les longueurs et on calcule.",
+					"Le rayon de la section est $\\textcolor{{{color:primary.0}}}{12~\\unit{cm}}$."
+				]
+			},
+			"hint": "Avant d'écrire une égalité de Pythagore, il faut un triangle rectangle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

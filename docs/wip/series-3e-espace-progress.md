@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16 : composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-16 : lot écrit, PR ouverte._
 
-- **État** : découpage et composition validés (« oui », 2026-12-16) ; phase 0 du lot proposée · **Prochaine action** :
-  après la validation, worktree `series-3e-espace`, écrire le lot (21 neufs, 7 publiés complétés) · **En attente de
-  David** : la phase 0 · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : lot écrit (21 neufs, 7 publiés complétés), PR du lot ouverte · **Prochaine action** : merge, puis
+  worktree `series-3e-espace-rangement` et création des brouillons en prod par David · **En attente de David** : rien
+  avant le merge · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-series-3e-espace`,
+  `feat/series-3e-espace`.
 
 ---
 
@@ -81,7 +82,7 @@ boule », pas de Problèmes pour les sections du pavé et du cylindre ; P1 (cosi
 loin » ; Préparation en deux séries, `niveauxPreparation` `["4", "5"]`, `niveauxAcceptes` vide, erreurs prévues des
 publiés dans le lot.
 
-## Lot des modèles : phase 0 (proposée le 2026-12-16)
+## Lot des modèles : phase 0 (validée le 2026-12-16)
 
 21 modèles neufs, en brouillon, `grades: ['3']`, un point de 3e par modèle, rangés sur le nœud de leur point (les
 quatre points sont sur leur nœud : 3-018, 3-019 → « propriétés » ; 3-020 → « sections planes » ; 3-021 → « boule »).
@@ -170,3 +171,21 @@ Trois erreurs par case, vérifiées sur tous les tirages, gardées par `{{if}}` 
 - 2026-12-16 : chapitre retrouvé (4 points), 10 modèles exportés et lus ; découpage et composition publiés sur une
   seule page.
 - 2026-12-16 : découpage, composition et les cinq recommandations validés (« oui ») ; phase 0 du lot proposée.
+- 2026-12-16 : phase 0 validée (« je valide ») ; worktree ouvert. Lot écrit
+  ([`questions/series-3e-espace.py`](questions/series-3e-espace.py),
+  [`questions/series-3e-espace-publies.py`](questions/series-3e-espace-publies.py)) : `question:specs` vert sur les 28
+  fichiers, sans avertissement sur les variations retenues ; erreurs prévues vérifiées sur tous les tirages ; contrôle
+  par script : seuls `expectedErrors` et les specs ajoutées changent dans les publiés ; simulation `create-questions`
+  (21 à créer, 0 refus) et du lot `espace-erreurs-3` (7 à modifier, specs neuves rouges sur le contenu actuel) ; rendu
+  vu en local (aperçu admin : boule coupée, pavé, cylindre), 0 erreur de console.
+- Écarts à la phase 0 (les tirages faisaient tomber une erreur sur la réponse ou sur une autre erreur) : A1 v0 sans
+  r = 4 (r² = 4r) ; A2 sans les pavés où l'aire d'une autre face égale le périmètre ; A3 dessiné par le bloc `solide`
+  (cylindre coupé), P2 sans figure ; A5 « ÷ 100 » au lieu de « × 1 000 » (un nombre de 7 chiffres) ; P2 sans (13, 1) ;
+  P3 : « diamètre au cube » au lieu de « ÷ 4 π r² » (égal à π r³ pour r = 4), rayons 3 et 4 cm ; P4 : « π gardé » au
+  lieu de « sans le 3 » (égal à « rayon sans carré » pour R = 3), R de 4 à 6, r de 2 à 3. Publiés : `87f79961`
+  v0, v1, v3 « sans 4/3 », « sans ÷ 3 », « sans π » (4πr² vaut 4/3 π r³ pour r = 3), v2 de même arrondi, v4 « boule
+  entière », « quart », « sans ÷ 3 » ; `cd756e21` v1 « longueur du cercle » au lieu de r² ; `47971d3d` v0 « sans
+  π » et « diamètre », garde `{{if}}` pour r = 1 ; `6a770d04` « × 3 » au lieu de « sans carré » ; `35002b15` v1
+  « × 3 » ; `0761124d` garde `{{if}}` quand L × l = L + l + h.
+- Pièges : une liste de valeurs de variable s'écrit `20|24|30` (pas `[20;24;30]`, le tirage échoue en silence) ;
+  `frac()` n'existe pas dans les conditions (écrire `x-floor(x)`).

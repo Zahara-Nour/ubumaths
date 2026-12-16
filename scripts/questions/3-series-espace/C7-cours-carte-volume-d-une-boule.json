@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Carte : volume d'une boule",
+	"description": "Carte de cours : volume d'une boule, valeur exacte ou approchée, litres, Archimède",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quel est le volume d'une boule de rayon $r$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$\\textcolor{{{color:primary.0}}}{V = \\dfrac{4}{3} \\times \\pi \\times r^3}$, avec $r$ le **rayon** (pas le diamètre).",
+					"Valeur exacte : on garde $\\pi$ ($r = 3~\\unit{cm}$ : $V = 36\\pi~\\unit{cm^3}$) ; valeur approchée : à la calculatrice ($V \\approx 113~\\unit{cm^3}$).",
+					"Unités : $\\unit{cm^3}$, $\\unit{m^3}$… et $1~\\unit{L} = 1~\\unit{dm^3} = 1\\,000~\\unit{cm^3}$.",
+					"Archimède : la boule occupe les $\\dfrac{2}{3}$ du cylindre qui la contient juste."
+				]
+			},
+			"hint": "Rayon au cube, fois $\\pi$, fois $\\dfrac{4}{3}$."
+		}
+	],
+	"testSpecs": []
+}
