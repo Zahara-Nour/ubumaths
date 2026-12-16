@@ -103,6 +103,15 @@ avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image
 `create-continuite-tspe.ts`, sources dans `data/fiches/continuite-tspe/` (`CONVENTIONS.md` compris).
 Premier script qui **range** fiches et exercices dans l'arbre (§ 2.5). La continuité sur un
 intervalle est admise (hors programme) ; dichotomie et prolongement en « Pour aller plus loin ».
+**« Fonction, dérivée, dérivée seconde : qui dit quoi ? »** (2026-12-16, thème `Convexité`, notion
+Convexité) — **une seule fiche** `1ee7fc4e` (8 sections, 13 ex., brouillon), **titre libre**
+(`custom_title` vrai, catégorie `technical_practice`) pour laisser libre « Convexité · Entraînement
+technique » — `create-f-fprime-fseconde-tspe.ts`, sources dans `data/fiches/f-fprime-fseconde-tspe/`
+(`CONVENTIONS.md`, `PLAN-EXERCICES.md`). Lire f / f′ / f″ sur leurs courbes et tableaux ; chaque
+corrigé nomme « l'étage » lu. Pièges relevés : prime Unicode dans un titre de section (petites
+capitales → « F´ ») ; `nom=` d'une courbe posé sur le tracé (retirer le nom) ; deux lignes d'un même
+bloc `variation` partagent le domaine (une valeur de l'une = trait vertical sans 0 dans l'autre :
+faire deux tableaux).
 
 **Sources d'une fiche : sous `data/fiches/<sujet>/`, jamais dans le scratchpad ni sous `docs/`.** Le
 scratchpad disparaît avec la session (les dossiers des fiches de 1re spé et de Seconde sont perdus) ;

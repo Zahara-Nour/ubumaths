@@ -2,18 +2,13 @@
 
 ## Reprendre ici
 
-- **État** : 13 exercices rédigés (FR/EN, énoncés + corrigés), 111 assertions sympy OK,
-  `check:ubumark` 0 problème, `fiche:verifier` 0 débord, pages relues par la session. Script
-  `scripts/create-f-fprime-fseconde-tspe.ts` : **simulation OK** (1 fiche, 8 sections, 13 ex.).
-- **Prochaine action** : `pnpm tsx scripts/create-f-fprime-fseconde-tspe.ts --publier` (accord de
-  David), puis § 2.6 (`regen-depuis-base.ts`, compilation, débords), puis PR (script + sources) et
-  § 1 de `docs/pratiques/fiches-exercices.md`.
-- **En attente de David** : accord pour `--publier`.
-- **Pièges** : titre LIBRE (`custom_title` vrai) ; primes Unicode interdits dans les titres de
-  section (petites capitales → « F´ ») ; `nom=` d'une courbe peut tomber sur le tracé ; tableau de
-  signes : un intervalle par case du domaine commun (sinon trait vertical trompeur) → tableaux
-  séparés ; commit de `data/` : lint-staged affiche FAILED (prettier sur fichiers ignorés) mais le
-  commit passe, contenu inchangé.
+- **État** : fiche **publiée en brouillon** par David le 2026-12-16 : `1ee7fc4e-f55f-4f98-af98-94a8bb4f7e38`
+  (8 sections, 13 exercices rangés, notion Convexité, titre libre). Vérifiée en base (MCP lecture) et
+  PDF régénérés depuis la base : FR/EN, 6 + 8 p., 0 débord. Doc § 1 à jour. PR du script + sources.
+- **Prochaine action** : merger la PR (CI verte) ; puis chantier clos → archiver ce journal.
+- **En attente de David** : passer la fiche de brouillon à publiée (éditeur) quand il l'aura relue.
+- **Pièges** : voir § 1 de `docs/pratiques/fiches-exercices.md` (primes dans les titres, `nom=`,
+  tableaux `variation`) ; corrigé compilé avec `compile-prod.mjs --polices-corrige`.
 - **Worktree** : `../ubumaths-wt-fiche-convexite`, branche `feat/fiche-f-fprime-fseconde-tspe`.
 
 ## Décisions
