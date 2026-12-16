@@ -32,9 +32,13 @@
 -- Ordre de mise en prod : APRÈS le `deploy:prod` qui livre la PR 1 (#4183). L'éditeur JSON du code
 -- d'avant refuse une clé `intent` inconnue (schéma strict).
 --
--- Données d'élèves : aucune. Effet pour les élèves (ADR 0057, conséquences) : une méthode qui
--- n'était pas marquée cours sort du paquet de révision Programme ; elle reste dans le paquet de son
--- chapitre (relevé : les 267 sont toutes dans une série de chapitre).
+-- Données d'élèves : aucune. Effet pour les élèves (`isCourseQuestion` = Cours ou Méthode, ADR 0057) :
+--   - une méthode qui n'était pas marquée cours sort du paquet de révision Programme ; elle reste dans
+--     le paquet de son chapitre (relevé : les 267 sont toutes dans une série de chapitre) ;
+--   - 5 modèles marqués cours qui deviennent Démonstration ou Algorithme (les 3 arbitrés, les 2
+--     « Démontrer la somme… ») cessent d'être des questions de cours et ENTRENT dans ce paquet.
+-- Relevé de la prod du 2026-12-16 : aucun titre « Méthode : » ou « Cours : » à espace insécable,
+-- aucun `courseQuestion` en chaîne, aucune carte dont `type` et `courseCard` divergent.
 --
 -- Accès : personne ne gagne ni ne perd d'accès (ADR 0057, « Question d'accès ») : l'intention vit
 -- dans `options`, déjà lisible avec le modèle. Aucune règle (policy) ne change.
@@ -47,6 +51,9 @@
 -- que la PR 1 n'était pas en prod. Les modèles créés depuis gardent le leur. Sans `intent`, la
 -- lecture retombe sur `courseQuestion` (gardé) : un cours reste un cours, une méthode non marquée,
 -- une démonstration ou un algorithme redeviennent des applications. Valable jusqu'à la PR 3.
+-- Limite : il efface aussi une intention choisie dans l'éditeur, après le `deploy:prod`, sur un
+-- modèle créé avant la PR 1 ; l'éditeur ayant retiré son `courseQuestion`, ce modèle redevient une
+-- application. Relever ces modèles avant de le jouer (`updated_at` postérieur au `db:migrate`).
 -- À jouer dans UNE transaction (`psql -1 -v ON_ERROR_STOP=1 -f`, ou l'éditeur SQL en un seul envoi) :
 -- ROLLBACK:BEGIN
 -- alter table public.question_templates disable trigger update_question_templates_updated_at;
