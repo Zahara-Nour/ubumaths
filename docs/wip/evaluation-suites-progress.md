@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, avant la PR._
+_Mis à jour le 2026-12-16, après #4203._
 
-- **État** : script `scripts/create-evaluation-suites-1spe.ts` écrit, simulation verte (20 modèles retrouvés, 8 séries validées), PDF des 2 sujets compilés et relus (5 p. par sujet, corrigé 4 p.), écriture essayée en base locale (`--essai-local`, tout effacé ensuite).
-- **Prochaine action** : merger la PR, puis David lance `--publier` (écriture en prod = David).
-- **En attente de David** : (1) les 20 modèles retenus (question posée deux fois, pas encore de réponse) ; (2) taille des cadres des QCM (petits cadres fixés par le script, ou réglage dans la fiche).
-- **Pièges** : une ligne de fiche exige `worksheet_version_id` et `line_id` (ADR 0050) — les anciens scripts de fiches ne le font pas (écart L208) ; `data/` est ignoré par git (les PDF se refont par la simulation) ; un exercice figé ne suit plus son modèle.
-- **Worktree / branche** : `../ubumaths-wt-evaluation-suites`, `feat/evaluation-suites-1spe`.
+- **État** : script `scripts/create-evaluation-suites-1spe.ts` mergé (#4203) ; simulation, `--essai-local`, PDF relus ; rien encore en prod.
+- **Prochaine action** : selon les réponses de David, retoucher graines / cadres (nouvelle PR), puis David lance depuis le dépôt principal `pnpm tsx scripts/create-evaluation-suites-1spe.ts --publier`.
+- **En attente de David** : (1) les 20 modèles retenus ; (2) petits cadres pour les QCM par le script, ou réglage dans la fiche ; (3) changer une graine du sujet B (ex. 2 q. 1 et ex. 3 q. 1 trop proches).
+- **Pièges** : `data/` ignoré par git (PDF refaits par la simulation dans `data/fiches/eval-suites-1spe/`) ; un exercice figé ne suit plus son modèle ; anciens scripts de fiches sans version de fiche (L208).
+- **Worktree / branche** : aucun (retirés au merge) ; en rouvrir un pour toute retouche.
 
 ## Demande (2026-12-16)
 
