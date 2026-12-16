@@ -32,10 +32,13 @@ S = [
   note="Reconnaître une suite géométrique sur des relevés : les quotients (1re spé, v2) ; montrer qu'une suite n'est "
        "pas géométrique par deux quotients différents (1re spé, v1, v2 ; v3 parle de termes nuls). 6 questions."),
  dict(p=P1, g='Définition et sens de variation', r='Suites géométriques', t='Applications',
-  m=[('0b5c3db6', 3), ('cea65372', 2), ('fcf1057e', 1), ('569e0140', 3), ('b6753dff', 1, [0, 1])], ecrire=[],
-  note="Raison par deux termes ou un pourcentage (1re G) ; reconnaître par la récurrence, par les premiers termes "
-       "(1re spé) ; sens de variation (1re G) ; taux constant lu dans un tableau (1re spé, v1, v2 ; v3, v4 sont des "
-       "évolutions successives, revues en Préparation). 10 questions."),
+  m=[('0b5c3db6', 3), ('569e0140', 3), ('b6753dff', 1, [0, 1])], ecrire=[
+  "A2 · « Reconnaître une suite géométrique à termes positifs » (choix oui/non, 6 var., premier terme et raison "
+  "strictement positifs : récurrence u(n + 1) = q × u(n), u(n + 1) = u(n) / k, hausse de p % → oui ; "
+  "u(n + 1) = u(n) + r, u(n + 1) = q × u(n) + b → non ; liste de termes positifs → oui ou non) ×3 — 1GEN-028"],
+  note="Raison par deux termes ou un pourcentage (1re G) ; sens de variation (1re G) ; taux constant lu dans un "
+       "tableau (1re spé, v1, v2 ; v3, v4 sont des évolutions successives, revues en Préparation) ; reconnaître une "
+       "suite géométrique (A2, neuf : cea65372 et fcf1057e, de 1re spé, tirent des termes négatifs). 10 questions."),
  dict(p=P1, g='Terme de rang n', r='terme général', t='Cours',
   m=[('f39405e8', 1), ('5394f049', 2, [0, 1]), ('bce85a8f', 2)], ecrire=[],
   note="Carte du terme général ; compléter u(n) = u(0) × ? et u(1) × ? (1re spé, v1, v2 ; v3, u_p, gardée dans "
@@ -47,12 +50,10 @@ S = [
   "explicite, pas calculer vingt termes ; pièges : u(0) × 20q, u(0) + 20q, u(1) × q^20, u(0) × q^19) ×3 — 1GEN-029"],
   note="Le pendant géométrique de « Méthode : quel calcul pour un terme de rang donné ? » (ch. 1). 3 questions."),
  dict(p=P1, g='Terme de rang n', r='terme général', t='Applications',
-  m=[('c4887e49', 3), ('f15045ec', 2), ('e0f3ac2f', 2), ('727fb88a', 1), ('cf51cb93', 1), ('e67b1cbd', 1, [2]),
-     ('fc921674', 1, [0])], ecrire=[],
+  m=[('c4887e49', 3), ('f15045ec', 2), ('e0f3ac2f', 2)], ecrire=[],
   note="Terme général à partir de u(0), de u(1), d'un placement (1re G, 029) ; terme de rang donné par la forme "
-       "explicite (1re G, 039) et par la récurrence (1re G, 057) ; terme de rang donné, arrondi (1re spé) ; à partir "
-       "d'un terme quelconque (1re spé) ; récurrence → forme explicite (1re spé, v3) ; conjecturer la formule (1re "
-       "spé, v1). 11 questions."),
+       "explicite (1re G, 039) et par la récurrence (1re G, 057). 727fb88a, cf51cb93, e67b1cbd v3 et fc921674 v1 "
+       "(1re spé) écartés après la validation : ils tirent des raisons ou des premiers termes négatifs. 7 questions."),
  dict(p=P1, g='Représentation graphique des termes', r='représentation graphique', t='Cours',
   m=[], ecrire=[
   "C1 · « Cours : représentation graphique d'une suite géométrique » (choix, 3 var. : les points (n ; u(n)) d'une "
@@ -66,10 +67,10 @@ S = [
        "arithmétique, géométrique ou ni l'un ni l'autre sur un nuage (1re G, 031) ; associer une formule à un nuage "
        "(1re spé, v2, v3 ; v1 est arithmétique). 8 questions."),
  dict(p=P1, g=None, r='Suites', t='Bilan',
-  m=[('28d1c03e', 1), ('cd8ec0e7', 1), ('0b5c3db6', 1), ('cea65372', 1), ('569e0140', 1), ('b6753dff', 1, [0, 1]),
-     ('5394f049', 1, [0, 1]), ('bce85a8f', 1), ('c4887e49', 1), ('f15045ec', 1), ('e0f3ac2f', 1), ('cf51cb93', 1),
+  m=[('28d1c03e', 1), ('cd8ec0e7', 1), ('0b5c3db6', 1), ('569e0140', 1), ('b6753dff', 1, [0, 1]),
+     ('5394f049', 1, [0, 1]), ('bce85a8f', 1), ('c4887e49', 1), ('f15045ec', 1), ('e0f3ac2f', 1),
      ('13388e8f', 1), ('e8f08a19', 1), ('d2067413', 1)], ecrire=[],
-  note="Une question par notion, plus M1, M2 et C1 (neufs). Ni carte ni démonstration. Notion : Suites (nœud commun "
+  note="Une question par notion, plus M1, M2, C1 et A2 (neufs). Ni carte ni démonstration. Notion : Suites (nœud commun "
        "de Suites géométriques et de Généralités sur les suites, lu en base)."),
  # ── Partie 2 : Modéliser une croissance exponentielle ────────────────────────────────────────────────
  dict(p=P2, g='Reconnaître et modéliser', r="Modèles d'évolution", t='Cours',
@@ -142,13 +143,15 @@ ECARTES = {
  'démonstrations (6586e882, acaeb02a, b554a47f) et algorithmes (44196bc2, 19961e67, 92120570 v1, v3)':
   "le BO de 1re G n'en liste pas",
  'raison négative (2938b16b, 97088e3d, 84114cb2 v8, 93f113af v1, v4)': "termes strictement positifs (BO)",
+ 'termes négatifs tirés (cea65372, fcf1057e, 727fb88a, cf51cb93, e67b1cbd v3, fc921674 v1), écartés le 2026-12-16 '
+ 'après la validation': "termes strictement positifs (BO) ; remplacés par A2 (neuf)",
  'a9e704c1, f1963ef2, 4f1e938f': "seuil par le logarithme : Terminale",
  '5042401b, 85afd455, 349e1be5, 279cf28f, ab4d55f7, eca755e6, 95c38330, a43de156':
   "doublons des modèles 1re G retenus, ou u_p quelconque (1re spé)",
 }
 
-NEUFS = {'M1': 3, 'M2': 3, 'C1': 3, 'C2': 3, 'M3': 3, 'P1': 3, 'M4': 2, 'A1': 2}
-BILAN_NEUFS = {P1: ['M1', 'M2', 'C1'], P2: ['C2', 'M3', 'P1', 'M4', 'A1']}
+NEUFS = {'M1': 3, 'M2': 3, 'C1': 3, 'A2': 3, 'C2': 3, 'M3': 3, 'P1': 3, 'M4': 2, 'A1': 2}
+BILAN_NEUFS = {P1: ['M1', 'M2', 'C1', 'A2'], P2: ['C2', 'M3', 'P1', 'M4', 'A1']}
 CARTES = {'20ecab00', 'f39405e8', '01c36f90', 'c42c5055'}
 
 
