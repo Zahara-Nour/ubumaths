@@ -640,8 +640,8 @@ async function main() {
 				if (!retirees.has(chemin)) restes.push(`image ${chemin}`);
 		}
 		// Un échec DANS createExercise (version 1 refusée) peut laisser une ligne `exercises` que
-		// creesExercices ne connaît pas : le thème était vide avant le script, tout exercice qui
-		// porte encore un de nos titres dans ce thème est un orphelin à nommer.
+		// creesExercices ne connaît pas : aucun de nos titres n'existait dans le thème avant le script
+		// (vérifié en phase 0), tout exercice qui en porte encore un est un orphelin à nommer.
 		const nosTitres = contenus.flatMap((c) => c.exos.map((e) => e.title));
 		const { data: orphelins, error: errOrphelins } = await supabase
 			.from('exercises')
