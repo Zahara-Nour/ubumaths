@@ -2,13 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, brouillons créés, PR de rangement #4188 ouverte._
+_Mis à jour le 2026-12-16, les 12 modèles publiés, fichier des séries prêt._
 
-- **État** : 12 brouillons créés en prod par David (ids commités) ; migration
-  `20261216162225_questions_1gen_series_second_degre_rangement_tags.sql` (test vert) dans la PR #4188, CI en cours ·
-  **Prochaine action** : merge de #4188, puis `db:migrate` par David (lire d'abord `migration list --linked`) et
-  rangement vérifié en prod ; publication des 12 par David (`publier-lot.ts --dir scripts/questions/1gen-series-second-degre --publier`, depuis le dépôt principal), puis fichier des séries · **En attente de David** : rien (erreurs des 12 publiés écrites en prod le 2026-12-16, relues conformes) · **Pièges** : deux nœuds « signe »
-  (c0113c26, 72117e2f) · **Worktree** : `/Users/david/Coding/js/ubumaths-wt-series-1gen-second-degre-rangement` (retiré au merge de #4188).
+- **État** : #4188 mergée, `db:migrate` fait (rangement vérifié en prod) ; les 12 modèles neufs **publiés** (12/12 relu en
+  prod). Fichier `scripts/series/chapitres/1_GEN-second-degre.json` (18 séries, 132 items = 128 questions + 4 cartes)
+  commité sur la branche `feat/series-1gen-second-degre-fichier` ; simulation prod 18 prêtes, essai local OK (18
+  enregistrées, relance sans écriture, page prof vue, 0 erreur de console) · **Prochaine action** : `--publier` par
+  David (chemins absolus du worktree), vérif prod, commit des ids, PR, merge ; puis cocher le ch. 3 dans
+  `premiere-gen-progress.md` et archiver ce journal · **En attente de David** : `creer-series-chapitre --publier` ·
+  **Pièges** : modèle de chapitre en brouillon et lié à 0 chapitre de classe : les séries n'atteignent aucune classe
+  tant qu'il n'est pas publié et instancié · **Worktree** : `/Users/david/Coding/js/ubumaths-wt-series-1gen-second-degre-fichier`.
 
 ---
 
