@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-- **État** : ADR 0057 poussé sur `main` (2026-12-16). Phase 0 de la PR 1 écrite (§ 2), **en attente
-  de validation de David**. Rien codé.
-- **Prochaine action** : phase 0 validée → tests rouges de la PR 1, puis code.
-- **En attente de David** : validation de la phase 0 (§ 2).
-- **Pièges** : `isCourseQuestion()` pilote aussi le paquet Programme (une question de cours n'y entre
-  pas) et le lien automatique du dictionnaire ; `COURSE_QUESTION_FILTER` (PostgREST, filtre admin)
-  a son test d'intégration (`question-de-cours-filtre.test.ts`).
+- **État** : phase 0 validée par David (2026-12-16). PR 1 codée et commitée sur la branche
+  (`template-intent.ts`, `IntentSelect`, badges, fiche, Zod, filtre admin) ; relecture
+  `code-reviewer` en cours, PR pas encore ouverte.
+- **Prochaine action** : findings de la relecture → PR 1 → CI → merge. Puis migration de
+  remplissage (conflits montrés à David d'abord).
+- **En attente de David** : rien.
+- **Pièges** : le faux PostgREST des tests admin ne lit que des `eq` séparés par des virgules (pas
+  de `in.(…)`) ; `isCourseQuestion()` pilote aussi le paquet Programme et le dictionnaire.
 - **Worktree** : `../ubumaths-wt-intention-modele`, branche `feat/intention-modele`.
 
 ## 1. Décisions (David, 2026-12-16)
@@ -59,3 +60,17 @@ Erreur
   ignorée (C1 retombe sur l'ancien marqueur ou `null`), jamais d'erreur à l'écran.
 
 Agents : moi pour le code (Svelte + TS, ~10 fichiers) ; revue `code-reviewer` (Sonnet) avant la PR.
+
+## 3. PR 1 — fait (2026-12-16)
+
+- `src/lib/questions/template-intent.ts` : constantes, `readIntent` (repli sur `courseQuestion` et
+  la carte de cours), `applyIntentOption` (n'écrit plus `courseQuestion`), `intentLabel`.
+- `isCourseQuestion` = intention `course` ou `method`. Zod : `intent` dans les deux schémas
+  d'options. `COURSE_QUESTION_FILTER` : + `intent.eq.course`, `intent.eq.method`.
+- Éditeur : `IntentSelect` (MySelect) remplace `CourseQuestionToggle`. Badges de la carte de
+  modèle et de la liste admin, fiche du modèle : nom de l'intention.
+- Tests : `template-intent.test.ts` (C1–C9), `IntentSelect.svelte.test.ts`, badge, fiche ;
+  intégration `question-de-cours-filtre.test.ts` (méthode retrouvée, démonstration non) verte.
+- Écran : éditeur vu par `pnpm voir` (menu sous son libellé, aide), 0 erreur de console.
+- Doc : `systeme/questions.md`, `systeme/dictionnaire.md`, skill `series-chapitre` (écrire
+  `"intent"`, plus `"courseQuestion"`).
