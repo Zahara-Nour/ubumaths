@@ -208,3 +208,4 @@ Trois erreurs par case, vérifiées sur tous les tirages, gardées par `{{if}}` 
   (5 échecs). `security-auditor` : aucun finding bloquant, aucun accès gagné ni perdu, 21 ids seuls, additive,
   rollback identique à celui des probabilités ; deux remarques faibles du générateur (`set local lock_timeout` hors
   transaction, rollback sans filtre `archived_at`), rien à faire pour ce lot.
+- 2026-12-16 : `update-published-questions --lot espace-erreurs-3 --publier` par David : 7 modifiés, relus conformes.
