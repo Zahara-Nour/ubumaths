@@ -1,0 +1,770 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Trouver un sommet : les fonctions du second degré",
+		"id": "3c92b11e-8268-4bf6-9442-74ea904980f0"
+	},
+	"grade": "1_GEN",
+	"niveauxAcceptes": ["1_SPE", "1_TECHNO", "2"],
+	"niveauxPreparation": ["2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "74cd4576-ffc0-4681-a375-e94e05506ca9",
+			"title": "1ère G · Allure de la parabole · Cours",
+			"series_type": "course",
+			"notion": "parabole",
+			"notion_node_id": "0bd9281a-de1a-4990-8386-f01fad5e42c3",
+			"group_name": "Allure de la parabole",
+			"part_name": "La parabole",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Vrai ou faux : orientation de la parabole et extremum",
+					"templateId": "a0592dec-cbe4-4dac-823e-377fc24cd1a9",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Vrai ou Faux sur les polynômes du second degré",
+					"templateId": "f8ccc8b6-b5ec-4fce-9c74-8dd1520bb709",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 6, 9]
+				},
+				{
+					"modele": "Carte : la parabole d'une fonction du second degré (1re G)",
+					"templateId": "e1216b74-02eb-4d65-8b93-d5430bcaa545",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Expression et parabole : vrai ou faux",
+					"templateId": "e98d0550-03e6-4e95-9d00-a8e7f5423f76",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "95d0f706-64ba-4a20-a754-98ad43659cf3",
+			"title": "1ère G · Allure de la parabole · Applications",
+			"series_type": "applications",
+			"notion": "parabole",
+			"notion_node_id": "0bd9281a-de1a-4990-8386-f01fad5e42c3",
+			"group_name": "Allure de la parabole",
+			"part_name": "La parabole",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Allure de la parabole selon le coefficient de x²",
+					"templateId": "129067e4-e97c-458c-9bd7-540383a5dac6",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Associer une parabole à son expression",
+					"templateId": "7efa9e79-e985-407d-bdec-73dce30ef283",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la nature de l'extremum",
+					"templateId": "1acb6d47-5d88-4ccf-830f-98dc57d0022c",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 3, 4]
+				},
+				{
+					"modele": "Extremums lus sur une courbe",
+					"templateId": "39154ac5-b4b2-4995-a953-ab980156bce1",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "10a07d22-9398-4197-8bd3-9244c45df8cf",
+			"title": "1ère G · Axe de symétrie et sommet · Cours",
+			"series_type": "course",
+			"notion": "parabole",
+			"notion_node_id": "0bd9281a-de1a-4990-8386-f01fad5e42c3",
+			"group_name": "Axe de symétrie et sommet",
+			"part_name": "La parabole",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Axe de symétrie et sommet : vrai ou faux",
+					"templateId": "177d6bb0-9001-4335-b305-87c609d043ae",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cd110676-caa9-44af-aab3-8ea53c51ba64",
+			"title": "1ère G · Axe de symétrie et sommet · Méthodes",
+			"series_type": "methods",
+			"notion": "parabole",
+			"notion_node_id": "0bd9281a-de1a-4990-8386-f01fad5e42c3",
+			"group_name": "Axe de symétrie et sommet",
+			"part_name": "La parabole",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : trouver l'axe de symétrie, quelle démarche ?",
+					"templateId": "8f3ef970-4b7b-49f4-9700-ff22412f21e2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : l'axe de symétrie en résolvant f(x) = c",
+					"templateId": "266baf84-cf62-4545-a799-52f670c7d7f0",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "27c4472d-1b43-47f6-93ab-7f234e6ba1da",
+			"title": "1ère G · Axe de symétrie et sommet · Applications",
+			"series_type": "applications",
+			"notion": "parabole",
+			"notion_node_id": "0bd9281a-de1a-4990-8386-f01fad5e42c3",
+			"group_name": "Axe de symétrie et sommet",
+			"part_name": "La parabole",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Axe de symétrie d'une parabole, sans formule",
+					"templateId": "f81b8735-9b8f-41aa-ada0-08b7415a6076",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Coordonnées du sommet d'une parabole, par la symétrie",
+					"templateId": "493adeb4-7eb9-4156-bd1b-79996f54c5e4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Éléments caractéristiques de ax² + bx + c en résolvant f(x) = c",
+					"templateId": "f95f05a0-4c66-409f-9ea3-0f9fcdd98759",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer les coordonnées du sommet",
+					"templateId": "56b1803f-f707-49a9-a0b7-3e6b8220f2d7",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [2, 3]
+				}
+			]
+		},
+		{
+			"id": "711dfb86-27be-41d5-9dbe-ba7208af8cd2",
+			"title": "1ère G · Tableau de variation · Applications",
+			"series_type": "applications",
+			"notion": "parabole",
+			"notion_node_id": "0bd9281a-de1a-4990-8386-f01fad5e42c3",
+			"group_name": "Tableau de variation",
+			"part_name": "La parabole",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tableau de variation d'une fonction du second degré",
+					"templateId": "e539088a-1eee-4259-8e61-b0f6fa514eaf",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Variations et extremum d'une fonction du second degré",
+					"templateId": "0113c53d-ee4a-4da9-9327-537461ffdc85",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Allure de la parabole selon le signe de a",
+					"templateId": "8a7e39b7-83c0-4c28-8d90-d1f42dc62c0e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Extremum d'une fonction du second degré sur un intervalle",
+					"templateId": "f900ea05-189f-4f48-b891-c815d5447b58",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"id": "82e52b87-313c-4b65-927a-cd6faac6ec00",
+			"title": "1ère G · Modéliser par une parabole · Problèmes",
+			"series_type": "problems",
+			"notion": "parabole",
+			"notion_node_id": "0bd9281a-de1a-4990-8386-f01fad5e42c3",
+			"group_name": "Modéliser par une parabole",
+			"part_name": "La parabole",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : aire maximale d'un enclos",
+					"templateId": "fc2ea534-fc93-4564-b957-141019b4cb4b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Atteindre un maximum : modèle du second degré",
+					"templateId": "22b6f1c9-88f8-4489-b8f8-d74943e3ed61",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "La parabole d'une arche",
+					"templateId": "a4c277a8-b553-4e9b-9785-c8bb5a79f8ef",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "eab98147-fe13-4cf8-a3f7-decb55e8d05d",
+			"title": "1ère G · La parabole · Bilan",
+			"series_type": "review",
+			"notion": "parabole",
+			"notion_node_id": "0bd9281a-de1a-4990-8386-f01fad5e42c3",
+			"group_name": null,
+			"part_name": "La parabole",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Vrai ou faux : orientation de la parabole et extremum",
+					"templateId": "a0592dec-cbe4-4dac-823e-377fc24cd1a9",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Vrai ou Faux sur les polynômes du second degré",
+					"templateId": "f8ccc8b6-b5ec-4fce-9c74-8dd1520bb709",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 6, 9]
+				},
+				{
+					"modele": "Allure de la parabole selon le coefficient de x²",
+					"templateId": "129067e4-e97c-458c-9bd7-540383a5dac6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Associer une parabole à son expression",
+					"templateId": "7efa9e79-e985-407d-bdec-73dce30ef283",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la nature de l'extremum",
+					"templateId": "1acb6d47-5d88-4ccf-830f-98dc57d0022c",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 3, 4]
+				},
+				{
+					"modele": "Extremums lus sur une courbe",
+					"templateId": "39154ac5-b4b2-4995-a953-ab980156bce1",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Axe de symétrie d'une parabole, sans formule",
+					"templateId": "f81b8735-9b8f-41aa-ada0-08b7415a6076",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Coordonnées du sommet d'une parabole, par la symétrie",
+					"templateId": "493adeb4-7eb9-4156-bd1b-79996f54c5e4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Éléments caractéristiques de ax² + bx + c en résolvant f(x) = c",
+					"templateId": "f95f05a0-4c66-409f-9ea3-0f9fcdd98759",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer les coordonnées du sommet",
+					"templateId": "56b1803f-f707-49a9-a0b7-3e6b8220f2d7",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2, 3]
+				},
+				{
+					"modele": "Tableau de variation d'une fonction du second degré",
+					"templateId": "e539088a-1eee-4259-8e61-b0f6fa514eaf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Variations et extremum d'une fonction du second degré",
+					"templateId": "0113c53d-ee4a-4da9-9327-537461ffdc85",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Extremum d'une fonction du second degré sur un intervalle",
+					"templateId": "f900ea05-189f-4f48-b891-c815d5447b58",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Problème : aire maximale d'un enclos",
+					"templateId": "fc2ea534-fc93-4564-b957-141019b4cb4b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Expression et parabole : vrai ou faux",
+					"templateId": "e98d0550-03e6-4e95-9d00-a8e7f5423f76",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Axe de symétrie et sommet : vrai ou faux",
+					"templateId": "177d6bb0-9001-4335-b305-87c609d043ae",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver l'axe de symétrie, quelle démarche ?",
+					"templateId": "8f3ef970-4b7b-49f4-9700-ff22412f21e2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : l'axe de symétrie en résolvant f(x) = c",
+					"templateId": "266baf84-cf62-4545-a799-52f670c7d7f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Atteindre un maximum : modèle du second degré",
+					"templateId": "22b6f1c9-88f8-4489-b8f8-d74943e3ed61",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "La parabole d'une arche",
+					"templateId": "a4c277a8-b553-4e9b-9785-c8bb5a79f8ef",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "aaeb7f45-21e3-4e5e-adf4-8fb6480c915d",
+			"title": "1ère G · Racines · Cours",
+			"series_type": "course",
+			"notion": "racines",
+			"notion_node_id": "b428ad5b-fde6-4ff5-a8c0-93844c22c1e9",
+			"group_name": "Racines",
+			"part_name": "Racines et signe",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : racines et forme factorisée",
+					"templateId": "52633514-0387-4a39-8545-d3e3cda25d00",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Vrai ou Faux sur les polynômes du second degré",
+					"templateId": "f8ccc8b6-b5ec-4fce-9c74-8dd1520bb709",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2, 3, 4, 7]
+				},
+				{
+					"modele": "Polynôme s'annulant en deux réels donnés",
+					"templateId": "aab8e41c-4539-4c90-9c1d-6ee41dc7a1cb",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Carte : racines d'une forme factorisée (1re G)",
+					"templateId": "a2dd8408-e1d5-4df2-85b8-743a187de7d8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "730477a9-06c5-4629-809b-6e8e9c0e62f9",
+			"title": "1ère G · Racines · Applications",
+			"series_type": "applications",
+			"notion": "racines",
+			"notion_node_id": "b428ad5b-fde6-4ff5-a8c0-93844c22c1e9",
+			"group_name": "Racines",
+			"part_name": "Racines et signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Déterminer les racines d'un polynôme du second degré",
+					"templateId": "18e26873-dca0-4c73-bc23-f181e0164a66",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer les racines d'un polynôme du second degré",
+					"templateId": "1b1a6d7b-d776-491b-b2bc-b2bc9fe629fe",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Vérifier si un nombre est racine d'un polynôme",
+					"templateId": "a0089728-f07a-46ba-8109-7550d2ac800d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Polynôme s'annulant en deux réels donnés",
+					"templateId": "aab8e41c-4539-4c90-9c1d-6ee41dc7a1cb",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Factoriser un polynôme du second degré connaissant ses racines",
+					"templateId": "9adefa88-5d73-4fea-b64e-538323a3f45f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"id": "37cc441a-0d95-46a9-8c9a-4292efa8734b",
+			"title": "1ère G · Signe · Cours",
+			"series_type": "course",
+			"notion": "signe",
+			"notion_node_id": "c0113c26-326a-42de-b261-1025cde739e1",
+			"group_name": "Signe",
+			"part_name": "Racines et signe",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Signe d'un polynôme du second degré sous forme factorisée",
+					"templateId": "82e40d16-6069-4bea-b7e6-df3344d26bd3",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Carte : signe d'une forme factorisée (1re G)",
+					"templateId": "6a4a3e74-027f-4da1-9028-593cc3f7d918",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'une forme factorisée : vrai ou faux",
+					"templateId": "2eb29d88-4999-4906-9ac7-f5c49d92894d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "4bc36d4a-49da-4766-b555-68fb4a69e0d5",
+			"title": "1ère G · Signe · Méthodes",
+			"series_type": "methods",
+			"notion": "signe",
+			"notion_node_id": "c0113c26-326a-42de-b261-1025cde739e1",
+			"group_name": "Signe",
+			"part_name": "Racines et signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : solutions entre les racines ou à l'extérieur ?",
+					"templateId": "389d8354-4dba-4046-8cf4-4e3c2ace7949",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : signe de a(x − x1)(x − x2), les étapes",
+					"templateId": "e34f863d-35bf-474c-9c7d-20248dc7bfe1",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0716af89-d99e-4d23-8043-ac0fb9838284",
+			"title": "1ère G · Signe · Applications",
+			"series_type": "applications",
+			"notion": "signe",
+			"notion_node_id": "c0113c26-326a-42de-b261-1025cde739e1",
+			"group_name": "Signe",
+			"part_name": "Racines et signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Signe d'un polynôme du second degré sous forme factorisée",
+					"templateId": "82e40d16-6069-4bea-b7e6-df3344d26bd3",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [1, 2]
+				},
+				{
+					"modele": "Signe d'un trinôme sous forme factorisée",
+					"templateId": "afe51ac4-8552-454e-b45e-46f0edbd9416",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'un trinôme sur un intervalle",
+					"templateId": "568c7bee-093c-4765-839c-7b94e95d4a67",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "d5caf097-c76f-4062-9ef2-b61878fa60e4",
+			"title": "1ère G · Signe lu sur une courbe · Applications",
+			"series_type": "applications",
+			"notion": "signe",
+			"notion_node_id": "72117e2f-c29a-4ee9-b629-f10338844a9e",
+			"group_name": "Signe lu sur une courbe",
+			"part_name": "Racines et signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Signe d'une fonction lu sur sa courbe",
+					"templateId": "33dffa7a-8523-440e-99fe-304df3ced8b3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Dresser le tableau de signes d'une fonction lu sur sa courbe",
+					"templateId": "5397c20f-7b3a-4d56-b441-644607e0138a",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2fa02bda-562e-49d3-86d2-8804a8778f0a",
+			"title": "1ère G · Signe en situation · Problèmes",
+			"series_type": "problems",
+			"notion": "signe",
+			"notion_node_id": "c0113c26-326a-42de-b261-1025cde739e1",
+			"group_name": "Signe en situation",
+			"part_name": "Racines et signe",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Quand la grandeur est-elle positive ?",
+					"templateId": "cf42e634-9fb9-48d9-9ab5-27b1aa5cb5c4",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "59af6454-663f-4e49-bcb9-66ef38932b23",
+			"title": "1ère G · Racines et signe · Bilan",
+			"series_type": "review",
+			"notion": "Fonctions",
+			"notion_node_id": "b138aafc-ad8a-4c13-8865-46fa2684e888",
+			"group_name": null,
+			"part_name": "Racines et signe",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : racines et forme factorisée",
+					"templateId": "52633514-0387-4a39-8545-d3e3cda25d00",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Vrai ou Faux sur les polynômes du second degré",
+					"templateId": "f8ccc8b6-b5ec-4fce-9c74-8dd1520bb709",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2, 3, 4, 7]
+				},
+				{
+					"modele": "Polynôme s'annulant en deux réels donnés",
+					"templateId": "aab8e41c-4539-4c90-9c1d-6ee41dc7a1cb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer les racines d'un polynôme du second degré",
+					"templateId": "18e26873-dca0-4c73-bc23-f181e0164a66",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer les racines d'un polynôme du second degré",
+					"templateId": "1b1a6d7b-d776-491b-b2bc-b2bc9fe629fe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Vérifier si un nombre est racine d'un polynôme",
+					"templateId": "a0089728-f07a-46ba-8109-7550d2ac800d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser un polynôme du second degré connaissant ses racines",
+					"templateId": "9adefa88-5d73-4fea-b64e-538323a3f45f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Signe d'un polynôme du second degré sous forme factorisée",
+					"templateId": "82e40d16-6069-4bea-b7e6-df3344d26bd3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : solutions entre les racines ou à l'extérieur ?",
+					"templateId": "389d8354-4dba-4046-8cf4-4e3c2ace7949",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'un trinôme sous forme factorisée",
+					"templateId": "afe51ac4-8552-454e-b45e-46f0edbd9416",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'un trinôme sur un intervalle",
+					"templateId": "568c7bee-093c-4765-839c-7b94e95d4a67",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'une fonction lu sur sa courbe",
+					"templateId": "33dffa7a-8523-440e-99fe-304df3ced8b3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Dresser le tableau de signes d'une fonction lu sur sa courbe",
+					"templateId": "5397c20f-7b3a-4d56-b441-644607e0138a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Signe d'une forme factorisée : vrai ou faux",
+					"templateId": "2eb29d88-4999-4906-9ac7-f5c49d92894d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : signe de a(x − x1)(x − x2), les étapes",
+					"templateId": "e34f863d-35bf-474c-9c7d-20248dc7bfe1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Quand la grandeur est-elle positive ?",
+					"templateId": "cf42e634-9fb9-48d9-9ab5-27b1aa5cb5c4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0eb3bc49-f709-40f0-b174-30170ba837cf",
+			"title": "1ère G · Préparation · Fonction carré",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : la fonction carré",
+					"templateId": "88e0b0b9-e816-496e-82bd-ec82ffef749a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la fonction carré, vrai ou faux",
+					"templateId": "f4fd3a1a-deab-432d-bb08-cc106d8a0416",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2, 4]
+				},
+				{
+					"modele": "La fonction carré",
+					"templateId": "602bd8d7-589e-4bf5-9b8c-40f113b5e219",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Variations de la fonction carré",
+					"templateId": "a1cd5403-c607-42d2-a49d-a73d076e1f16",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 3]
+				},
+				{
+					"modele": "Signe de la fonction carré",
+					"templateId": "71c7933f-edca-45b8-9847-b180a8c05196",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1, 2]
+				}
+			]
+		},
+		{
+			"id": "7fdb95e0-52f6-41c3-a5ae-74854bebf3d6",
+			"title": "1ère G · Préparation · Produit nul et signe d'un produit",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : équation produit nul et équation x² = a, vrai ou faux",
+					"templateId": "3cf9da89-4b41-4d82-8f7c-e3f94ea7c249",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 3]
+				},
+				{
+					"modele": "Résoudre une équation produit nul",
+					"templateId": "bb3b8e76-e6de-4987-94c4-207e4f5acec0",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Tableau de signes d'un produit",
+					"templateId": "f0163416-0610-49cc-bf2d-83db744dbf43",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Signe d'un produit, sans tableau",
+					"templateId": "6bb5ff09-34ba-401b-a7d5-8edb76d9dee0",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
