@@ -10,10 +10,9 @@
   `courseQuestion`, après la migration en prod).
 - **En attente de David** : arbitrage des 7 conflits (§ 4, ma reco : 3 Scratch/Balayage →
   Algorithme, « Cours : croissances comparées » → Cours).
-- **Pièges** : faux PostgREST des tests admin = `eq` seulement ; la migration doit passer APRÈS le
-  `deploy:prod` de la PR 1 ? Non : le code en prod lit `courseQuestion`, que la migration garde
-  (elle n'ajoute que `intent`) → additive, sans ordre imposé. Test K7-N3 de la calculatrice rouge au
-  hasard en CI (L206).
+- **Pièges** : faux PostgREST des tests admin = `eq` seulement. La migration n'ajoute que `intent`
+  et garde `courseQuestion`, que lit le code encore en prod : additive, sans ordre imposé avec le
+  `deploy:prod`. Test K7-N3 de la calculatrice rouge au hasard en CI (L206).
 - **Worktree** : aucun (celui de la PR 1 retiré).
 
 ## 1. Décisions (David, 2026-12-16)
