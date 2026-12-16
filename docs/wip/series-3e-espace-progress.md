@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16 : PR de rangement #4187 mergée, `db:migrate` à faire par David._
+_Mis à jour le 2026-12-16 : migration de rangement appliquée en prod._
 
 - **État** : 21 brouillons créés en prod (ids commités) ; PR #4187 (migration de rangement
-  `20261216152208_questions_3_series_espace_rangement_tags.sql`) mergée ; `migration list --linked` :
-  elle est la seule en attente · **Prochaine action** : après le `db:migrate` de David, relecture des
-  brouillons (`/dev/modeles?noeud=3&statut=draft`) · **En attente de David** : `! pnpm db:migrate`
-  depuis le dépôt principal (`main` à jour, 1 migration) · **Pièges en cours** : générateur du
+  `20261216152208_questions_3_series_espace_rangement_tags.sql`) mergée, appliquée en prod par David (`db:migrate`) · **Prochaine action** : relecture des
+  brouillons (`/dev/modeles?noeud=3&statut=draft`) · **En attente de David** : rien · **Pièges en cours** : générateur du
   fichier des séries `questions/series-3e-espace-fichier.py`, essayé en local (ids locaux) ; page du chapitre d'essai
   local (classe JADE, chapitre `a340b372`) capturée, pas encore regardée · **Worktree / branche** :
   aucun (worktree de rangement retiré par `pr:merger`).
