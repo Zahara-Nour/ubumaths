@@ -222,3 +222,7 @@ probabilites-erreurs-3 --publier` par David : 7 modifiés, relus conformes. Migr
 - 2026-12-15 : PR #4174 (rangement) mergée ; seule `20261215215228` en attente en prod.
 - 2026-12-16 : migration appliquée par le `db:migrate` d’une autre session (celui de David : « up to date ») ; 15 rangés
   et tagués en prod. Relecture demandée à David.
+- 2026-12-16 : relecture validée par David ; 15 modèles publiés (`publier-lot --publier`, David). Fichier des séries
+  `scripts/series/chapitres/3-probabilites.json` : simulation prod propre, écrit par David (15 séries enregistrées et
+  rattachées au modèle ; 0 chapitre de classe lié, donc 0 publication) ; vérifié en prod (15 rattachements, 2 en
+  section « Préparation », aucune série typée sans notion ni partie).
