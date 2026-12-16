@@ -19,21 +19,26 @@
 	- Réactions du Palotin (chantier `palotins`, partie C) : 5 réussites
 	  d'affilée (note ≥ 3) ou 3 erreurs sur une notion → il passe une fois au
 	  plus, et la carte suivante attend son départ
+	- Mode saisie (`answerMode: 'typing'`, chantier `revision-saisie`) : l'élève
+	  tape, « Valider » corrige et retourne la carte, « Suivante » envoie la note
+	  (juste → Réussi, fausse ou vide → Pas réussi) ; il ne se note plus. Carte
+	  de cours et carte personnelle : rien à taper, elles restent en flash-card.
 
 	Props:
 	- source: deck (deckId, states, all) ou chapitre (chapterId)
+	- answerMode: `flash` (défaut) ou `typing`
 	- onComplete: Callback when session ends
 -->
 
 <script lang="ts">
-	import { onDestroy, onMount } from 'svelte';
+	import { onDestroy, onMount, tick } from 'svelte';
 	import FlashCard from '#lib/components/questions/FlashCard.svelte';
 	import CustomFlashCard from './CustomFlashCard.svelte';
 	import SelfAssessButtons from '#lib/components/questions/SelfAssessButtons.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Progress } from '#lib/components/ui/progress/index.ts';
-	import { CheckCircle2, Trophy, ArrowLeft, RotateCcw } from '@lucide/svelte';
+	import { CheckCircle2, Trophy, ArrowLeft, ArrowRight, RotateCcw } from '@lucide/svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import {
 		dueUrl,
@@ -49,6 +54,8 @@
 	import { receiveBuddyGain, type BuddyGainView } from '#lib/components/buddy/buddy-gain.ts';
 	import { createSeanceReactions } from '#lib/components/buddy/seance-reactions.ts';
 	import { isCourseCard } from '#lib/questions/types.ts';
+	import type { AnswerData } from '#lib/types/question-display.ts';
+	import type { ReviewAnswerMode } from '#lib/navigation/return-links.ts';
 
 	interface Props {
 		/**
@@ -58,6 +65,8 @@
 		 * paquet calculé du chapitre.
 		 */
 		source: ReviewSource;
+		/** Flash-cards (l'élève se note) ou saisie (« Valider » corrige) */
+		answerMode?: ReviewAnswerMode;
 		/** Titre affiché quand rien n'est à revoir */
 		emptyTitle?: string;
 		/** Libellé du bouton de retour */
@@ -75,6 +84,7 @@
 
 	let {
 		source,
+		answerMode = 'flash',
 		emptyTitle = 'Aucune carte à réviser',
 		backLabel = 'Retour aux decks',
 		onComplete,
@@ -106,6 +116,9 @@
 	let cardStartTime = $state<number>(0);
 	// Coup de pouce ouvert sur la carte affichée (idée 5)
 	let helped = $state(false);
+	// Mode saisie : réponse validée de la carte affichée (null : pas encore validée)
+	let typedAnswer = $state<AnswerData | null>(null);
+	let reviewRoot = $state<HTMLElement>();
 
 	// Derived state
 	const currentCard = $derived(cards[currentIndex]);
@@ -116,7 +129,13 @@
 	const totalCards = $derived(cards.length);
 	const progressPercent = $derived(totalCards > 0 ? (currentIndex / totalCards) * 100 : 0);
 	const remainingCards = $derived(totalCards - currentIndex);
-	const showGradeButtons = $derived(isFlipped && !isSubmitting);
+	// Mode saisie : la carte affichée se tape-t-elle ? (carte de cours ou personnelle : non)
+	const typesAnswer = $derived(
+		answerMode === 'typing' &&
+			currentCard?.kind === 'template' &&
+			!isCourseCard(currentCard.instance)
+	);
+	const showGradeButtons = $derived(isFlipped && !isSubmitting && !typesAnswer);
 
 	// ============================================================================
 	// INITIALIZATION
@@ -183,24 +202,33 @@
 		isFlipped = flipped;
 	}
 
+	/** Mode saisie : « Valider » corrige ; la note part à « Suivante » */
+	async function handleAnswerSubmit(answer: AnswerData) {
+		if (typedAnswer) return;
+		typedAnswer = answer;
+		// Clavier : le focus passe sur « Suivante » (comme dans `TypingSeries`)
+		await tick();
+		reviewRoot?.querySelector<HTMLElement>('[data-review-next]')?.focus();
+	}
+
+	/** Mode saisie : « Suivante » note la carte d'après la correction */
+	function handleTypedNext() {
+		if (!typedAnswer) return;
+		// `timeSpent` de `FlashCard` : secondes, de l'affichage à « Valider »
+		void handleAssess(typedAnswer.isCorrect, typedAnswer.timeSpent);
+	}
+
 	/**
 	 * Auto-évaluation : deux boutons (N7), FSRS reçoit Good (3) ou Again (1)
 	 */
-	async function handleAssess(succeeded: boolean) {
+	async function handleAssess(succeeded: boolean, answerTime?: number) {
 		if (!currentCard || isSubmitting) return;
 
 		isSubmitting = true;
 		const grade = succeeded ? 3 : 1;
 
-		// Calculate time spent on this card (in seconds)
-		const timeSpent = Math.round((Date.now() - cardStartTime) / 1000);
-
-		// Track correct/wrong
-		if (succeeded) {
-			correctCount++;
-		} else {
-			wrongCount++;
-		}
+		// Temps passé sur la carte (s) ; en saisie, celui de la réponse, sans la lecture de la correction
+		const timeSpent = answerTime ?? Math.round((Date.now() - cardStartTime) / 1000);
 
 		try {
 			const request = submitRequest(source, currentCard, grade, timeSpent, helped);
@@ -212,6 +240,13 @@
 
 			if (!response.ok) {
 				throw new Error('Impossible d’enregistrer la révision');
+			}
+
+			// Compté une fois enregistré : un envoi en échec puis réessayé ne compte pas double
+			if (succeeded) {
+				correctCount++;
+			} else {
+				wrongCount++;
 			}
 
 			// Fin de séance : le serveur peut joindre le gain du Palotin (`buddy_xp`)
@@ -285,6 +320,7 @@
 			currentIndex++;
 			isFlipped = false;
 			helped = false;
+			typedAnswer = null;
 			isSubmitting = false;
 			cardStartTime = Date.now();
 		}
@@ -480,7 +516,7 @@
 
 	<!-- Active Review -->
 {:else if currentCard}
-	<div class="review-session mx-auto w-full max-w-4xl">
+	<div class="review-session mx-auto w-full max-w-4xl" bind:this={reviewRoot}>
 		<!-- Progress Header -->
 		<div class="mb-6 space-y-3">
 			<div class="flex items-center justify-between text-sm text-muted-foreground">
@@ -493,7 +529,20 @@
 		<!-- FlashCard Display -->
 		<div class="mb-6">
 			{#key currentCard.key}
-				{#if currentCard.kind === 'template'}
+				{#if typesAnswer && currentCard.kind === 'template'}
+					<FlashCard
+						instance={currentCard.instance}
+						interactive
+						flipOnSubmit
+						flippable={typedAnswer !== null}
+						size="lg"
+						showHint
+						showCalculator
+						centerBlanks
+						onHintOpen={() => (helped = true)}
+						onAnswerSubmit={handleAnswerSubmit}
+					/>
+				{:else if currentCard.kind === 'template'}
 					<FlashCard
 						interactive={false}
 						instance={currentCard.instance}
@@ -514,8 +563,18 @@
 			{/key}
 		</div>
 
-		<!-- Auto-évaluation (après retournement) -->
-		{#if showGradeButtons}
+		<!-- Mode saisie : la correction décide, « Suivante » envoie la note -->
+		{#if typesAnswer}
+			{#if typedAnswer}
+				<div class="flex justify-center">
+					<Button size="lg" onclick={handleTypedNext} disabled={isSubmitting} data-review-next>
+						{currentIndex + 1 < totalCards ? 'Suivante' : 'Terminer'}
+						<ArrowRight class="ml-2 h-4 w-4" aria-hidden="true" />
+					</Button>
+				</div>
+			{/if}
+		{:else if showGradeButtons}
+			<!-- Auto-évaluation (après retournement) -->
 			<div class="grade-section animate-fadeIn">
 				<SelfAssessButtons onAssess={handleAssess} disabled={isSubmitting} keyboard size="lg" />
 			</div>
