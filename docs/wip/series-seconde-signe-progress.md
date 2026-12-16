@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, relecture validée par David._
+_Mis à jour le 2026-12-16, fichier des séries prêt (simulation et essai local)._
 
-- **État** : 13 brouillons rangés en prod, relecture validée (M2 et P2 gardés tels quels) ; simulation `publier-lot` :
-  13 passent · **Prochaine action** : vérifier en prod les 13 publiés, puis fichier des séries dans un worktree neuf
-  (`series-seconde-signe-fichier`) : générateur depuis `docs/wip/questions/series-seconde-signe-composition.py`,
-  simulation, essai local, `creer-series-chapitre --publier` par David · **En attente de David** :
-  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/2-series-signe --publier` (dépôt principal) ·
-  **Pièges** : bilan 1 rangé sous « tableau de signes » (validé) ; modèle de chapitre `c68283e0` sans classe liée
-  (essai local sur un chapitre d'essai) · **Worktree** : aucun.
+- **État** : 13 neufs publiés ; `scripts/series/chapitres/2-tableaux-de-signes.json` généré (20 séries, 92 items),
+  simulation prod : 20 prêtes, 0 refus ; essai local vu à l'écran · **Prochaine action** : après l'écriture par David,
+  vérifier en prod (20 séries, 20 rattachements, 0 publication : aucun chapitre lié), commiter les ids, PR, merge ;
+  puis finir (journal archivé, ch. 12 coché dans `seconde-progress.md`, « Préparations à revoir ») · **En attente de
+  David** : `creer-series-chapitre --publier` sur le fichier du worktree (commande donnée) · **Pièges** : modèle de
+  chapitre sans classe liée · **Worktree / branche** : `../ubumaths-wt-series-seconde-signe-fichier`,
+  `feat/series-seconde-signe-fichier`.
 
 ---
 
@@ -161,3 +161,11 @@ simulation, essai en base locale, brouillons créés en prod par David, migratio
 - 2026-12-16 : `db:migrate` lancé par David (seule cette migration) ; rangement vérifié en prod (13/13, bons points).
   Relecture demandée.
 - 2026-12-16 : relecture validée par David (« je valide ») ; simulation `publier-lot` : 13 brouillons passent.
+- 2026-12-16 : David publie les 13 neufs (`publier-lot --publier`, 13/13). Worktree
+  `ubumaths-wt-series-seconde-signe-fichier`. Fichier des séries généré (`series-seconde-signe-fichier.py`) : 20 séries
+  dont la Préparation, 92 items, comme la composition ; ids des 17 modèles existants (publiés) et des 4 nœuds lus en
+  prod (« Algèbre » vérifié ancêtre commun du bilan 2). Simulation prod : 20 prêtes, 0 refus. Essai local sur une
+  copie (a29a6928 et eacf071e absents en local, ôtés : 19 séries) : 13 neufs locaux publiés en SQL, chapitre
+  « Tableaux de signes (essai) » dans « Seconde Locale », lié au vrai modèle, Préparation reliée par `source_id` ;
+  19 enregistrées, rattachées, publiées ; relance : 0 écriture ; `pnpm voir` prof (ordi) : Préparation en section,
+  deux parties, groupes, bilans en fin de partie, tableau du prof, 0 erreur de console.
