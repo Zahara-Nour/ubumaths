@@ -91,18 +91,47 @@ export function studentExerciseReturnHref(searchParams: ReadonlyURLSearchParams)
 }
 
 // ============================================================================
-// SESSION DE RÉVISION — lancée depuis la page du deck ou depuis le Programme
+// SESSION DE RÉVISION — lancée depuis la page du deck, le Programme ou un chapitre,
+// en flash-cards ou en saisie
 // ============================================================================
+
+/**
+ * Façon de répondre en séance de révision (chantier `revision-saisie`) :
+ * flash-cards (l'élève se note) ou saisie (« Valider » corrige).
+ */
+export type ReviewAnswerMode = 'flash' | 'typing';
+
+const REVIEW_MODE_PARAM = 'mode';
+/** Seule valeur reconnue dans l'adresse ; toute autre donne les flash-cards */
+const TYPING_MODE_VALUE = 'saisie';
+
+/** Mode de la séance lu dans l'adresse */
+export function reviewModeOf(searchParams: ReadonlyURLSearchParams): ReviewAnswerMode {
+	return searchParams.get(REVIEW_MODE_PARAM) === TYPING_MODE_VALUE ? 'typing' : 'flash';
+}
+
+function setReviewMode(query: URLSearchParams, mode: ReviewAnswerMode | undefined) {
+	if (mode === 'typing') query.set(REVIEW_MODE_PARAM, TYPING_MODE_VALUE);
+}
 
 export function studySessionHref(
 	deckId: string,
-	options: { states?: string; from?: 'programme' } = {}
+	options: { states?: string; from?: 'programme'; mode?: ReviewAnswerMode } = {}
 ): string {
 	const query = new URLSearchParams();
 	if (options.states) query.set('states', options.states);
 	if (options.from) query.set(FROM_PARAM, options.from);
+	setReviewMode(query, options.mode);
 	const search = query.toString();
 	return `/dashboard/revisions/decks/${deckId}/study${search ? `?${search}` : ''}`;
+}
+
+/** Séance de révision du paquet calculé d'un chapitre */
+export function chapterRevisionHref(chapterId: string, mode: ReviewAnswerMode): string {
+	const query = new URLSearchParams();
+	setReviewMode(query, mode);
+	const search = query.toString();
+	return `/dashboard/revisions/chapitres/${chapterId}${search ? `?${search}` : ''}`;
 }
 
 export function studySessionReturnHref(
