@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (#4183) mergée, pas en prod. Migration de remplissage écrite
-  (`20261216182641_intention_modele_remplissage.sql`, § 5), test d'intégration vert (rouge sans elle).
-- **Prochaine action** : PR de la migration → merge. Puis PR 2 (filtre du catalogue), PR 3 (retrait
-  de `courseQuestion`, après la migration en prod).
-- **En attente de David** : `deploy:prod` (livre la PR 1), **puis seulement** `db:migrate` : l'éditeur
-  JSON du code en prod refuse une clé `intent` (schéma strict).
+- **État** : PR 1 (#4183) et migration de remplissage (#4194) mergées le 2026-12-16. Ni l'une ni
+  l'autre en prod (ni `deploy:prod`, ni `db:migrate`).
+- **Prochaine action** : PR 2, filtre « Intention » de `/automaths/catalogue` (phase 0 à écrire et
+  faire valider), worktree neuf `feat/intention-modele-filtre`. Puis PR 3 (retrait de
+  `courseQuestion`, après la migration en prod).
+- **En attente de David** : `deploy:prod` (livre la PR 1), **puis seulement** `db:migrate` depuis
+  `main` (l'éditeur JSON du code en prod refuse une clé `intent`).
 - **Pièges** : faux PostgREST des tests admin = `eq` seulement. Test K7-N3 de la calculatrice rouge au
   hasard en CI (L206).
-- **Worktree** : `../ubumaths-wt-intention-modele-remplissage`, branche `feat/intention-modele-remplissage`.
+- **Worktree** : aucun (celui de la migration retiré).
 
 ## 1. Décisions (David, 2026-12-16)
 
