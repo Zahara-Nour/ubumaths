@@ -81,3 +81,42 @@ describe('buildSerie — case choix', () => {
 		expect(serie.solution).toContain(`Réponse : **${lettreDeD})** D`);
 	});
 });
+
+describe('buildSerie — case choix en cases à cocher (option `choix: cases`)', () => {
+	const cases = { choix: 'cases' } as const;
+
+	it('énoncé : une case ☐ par choix, ni lettre ni bloc ; corrigé : la bonne cochée, en gras', () => {
+		const serie = buildSerie(modeles, [{ templateId: 'alignes', seed: 1 }], cases);
+		expect(serie.statement).toContain('☐ Oui');
+		expect(serie.statement).toContain('☐ Non');
+		expect(serie.statement).not.toMatch(/\*\*[a-z]\)\*\*/);
+		expect(serie.statement).not.toContain('☑');
+		expect(serie.statement).not.toContain('```choix');
+		expect(serie.solution).toContain('☐ Oui');
+		expect(serie.solution).toContain('☑ **Non**');
+		expect(serie.solution).not.toContain('Réponse :');
+	});
+
+	it('plusieurs bonnes réponses : chacune cochée, à la place du bloc', () => {
+		const serie = buildSerie(modeles, [{ templateId: 'mixte', seed: 1 }], cases);
+		expect(serie.solution).toContain('☑ **pair**');
+		expect(serie.solution).toContain('☐ impair');
+		expect(serie.solution).toContain('☑ **multiple de $4$**');
+		expect(serie.solution.indexOf('☑')).toBeLessThan(serie.solution.indexOf('Fin.'));
+	});
+
+	it('mélange : les cases suivent l’ordre affiché, la bonne est D', () => {
+		const serie = buildSerie(modeles, [{ templateId: 'melange', seed: 5 }], cases);
+		const affiches = [...serie.statement.matchAll(/☐ ([A-D])/g)].map((m) => m[1]);
+		expect([...affiches].sort()).toEqual(['A', 'B', 'C', 'D']);
+		const corriges = [...serie.solution.matchAll(/(☐|☑) \**([A-D])/g)].map((m) => m[2]);
+		expect(corriges).toEqual(affiches);
+		expect(serie.solution).toContain('☑ **D**');
+	});
+
+	it('sans option : les lettres, comme avant', () => {
+		const serie = buildSerie(modeles, [{ templateId: 'alignes', seed: 1 }]);
+		expect(serie.statement).toContain('**a)** Oui');
+		expect(serie.statement).not.toContain('☐');
+	});
+});

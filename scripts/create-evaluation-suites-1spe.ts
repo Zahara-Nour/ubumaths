@@ -74,10 +74,16 @@ const TOPIC = 'Suites';
 const GRADES = ['1_SPE'];
 const CATEGORIE = 'automatisme';
 const DUREE_MIN = 60;
+/**
+ * Cadre d'une question à rédiger, en lignes de 0,8 cm : 5 (4 cm) pour toutes — des calculs
+ * courts ; l'estimation donnait 5 ou 8 selon la longueur du corrigé, sans cohérence (raison
+ * arithmétique 5, géométrique 8) et faisait passer un sujet sur 4 pages
+ */
+const LIGNES_REPONSE = 5;
 const TITRE = 'Évaluation sur les suites';
 const DIR = join(import.meta.dirname, '..', 'data', 'fiches', 'eval-suites-1spe');
 const DESCRIPTION =
-	'Calculatrice interdite. Questions à choix : entourer la bonne réponse. Autres questions : répondre dans le cadre.';
+	'Calculatrice interdite. Questions à choix : cocher la bonne case. Autres questions : répondre dans le cadre.';
 const CONFIG_FICHE = {
 	language: 'fr',
 	show_points: false,
@@ -205,7 +211,7 @@ const GRAINES: Record<'A' | 'B', Record<Cle, number>> = {
 const SUJETS = ['A', 'B'] as const;
 type Sujet = (typeof SUJETS)[number];
 
-/** `cadres` : lignes du cadre de chaque question (0 = aucun, QCM ; null = estimation) */
+/** `cadres` : lignes du cadre de chaque question (0 = aucun pour un QCM, `LIGNES_REPONSE` sinon) */
 type Exo = { title: string; statement: string; solution: string; cadres: AnswerFrameLines };
 type Fiche = { sujet: Sujet; title: string; exos: Exo[] };
 
@@ -220,9 +226,9 @@ function donneesExercice(e: Exo) {
 	};
 }
 
-/** Une question figée à choix porte sa liste « **a)** … **b)** … » (`buildSerie`) */
+/** Une question figée à choix porte ses cases à cocher « ☐ … » (`buildSerie`, choix en cases) */
 function estQcm(statement: string): boolean {
-	return /\*\*a\)\*\*/.test(statement) && /\*\*b\)\*\*/.test(statement);
+	return (statement.match(/☐/g) ?? []).length >= 2;
 }
 
 function construireFiches(modeles: Map<string, QuestionTemplate>): Fiche[] {
@@ -235,15 +241,17 @@ function construireFiches(modeles: Map<string, QuestionTemplate>): Fiche[] {
 				seed: GRAINES[sujet][cle]
 			}));
 			try {
-				const { statement, solution } = buildSerie(modeles, items);
-				// Question à choix : l'élève entoure la réponse, pas de cadre (décision de David)
-				const qcm = items.map((item) => estQcm(buildSerie(modeles, [item]).statement));
+				const { statement, solution } = buildSerie(modeles, items, { choix: 'cases' });
+				// Question à choix : l'élève coche une case, pas de cadre (décision de David)
+				const qcm = items.map((item) =>
+					estQcm(buildSerie(modeles, [item], { choix: 'cases' }).statement)
+				);
 				// Un cadre par question : la fiche doit compter autant de questions que de modèles,
 				// sinon le réglage repasserait en « auto » (`resolveAnswerFrames`)
 				const comptees = estimateAnswerFrames(statement, solution).questions?.length ?? 0;
 				if (comptees !== items.length)
 					throw new Error(`${comptees} questions comptées pour ${items.length} modèles`);
-				const cadres = { questions: qcm.map((oui) => (oui ? 0 : null)) };
+				const cadres = { questions: qcm.map((oui) => (oui ? 0 : LIGNES_REPONSE)) };
 				// Titre imprimé tel quel (« Exercice 1 : Généralités sur les suites ») : court, le même
 				// dans les deux sujets ; le sujet est dans le titre de la fiche
 				return { title: titre, statement, solution, cadres };
