@@ -16,6 +16,8 @@ import {
 	studentJournalReturn,
 	studySessionHref,
 	studySessionReturnHref,
+	chapterRevisionHref,
+	reviewModeOf,
 	templatePreviewHref,
 	templatePreviewReturn,
 	fromTemplatePreview
@@ -161,6 +163,30 @@ describe('session de révision', () => {
 		expect(studySessionReturnHref('d1', params('depuis=ailleurs'))).toBe(
 			'/dashboard/revisions/decks/d1'
 		);
+	});
+
+	it('lancée en mode saisie : l’adresse le dit ; en flash-cards, rien de plus', () => {
+		expect(studySessionHref('d1', { mode: 'typing' })).toBe(
+			'/dashboard/revisions/decks/d1/study?mode=saisie'
+		);
+		expect(studySessionHref('d1', { mode: 'flash' })).toBe('/dashboard/revisions/decks/d1/study');
+		expect(
+			studySessionHref('d1', { states: 'relearning', from: 'programme', mode: 'typing' })
+		).toBe('/dashboard/revisions/decks/d1/study?states=relearning&depuis=programme&mode=saisie');
+	});
+
+	it('révision d’un chapitre : même paramètre', () => {
+		expect(chapterRevisionHref('c1', 'flash')).toBe('/dashboard/revisions/chapitres/c1');
+		expect(chapterRevisionHref('c1', 'typing')).toBe(
+			'/dashboard/revisions/chapitres/c1?mode=saisie'
+		);
+	});
+
+	it('mode lu dans l’adresse : « saisie » seul donne la saisie, tout le reste les flash-cards', () => {
+		expect(reviewModeOf(params('mode=saisie'))).toBe('typing');
+		expect(reviewModeOf(params(''))).toBe('flash');
+		expect(reviewModeOf(params('mode=autre'))).toBe('flash');
+		expect(reviewModeOf(params('mode=SAISIE'))).toBe('flash');
 	});
 });
 
