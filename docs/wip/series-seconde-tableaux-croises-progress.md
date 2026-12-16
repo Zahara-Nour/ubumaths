@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, phase 0 du lot proposée._
+_Mis à jour le 2026-12-16, lot écrit, PR du lot ouverte._
 
-- **État** : découpage et composition validés par David ; phase 0 du lot proposée (validation 3) · **Prochaine
-  action** : à son « oui », worktree `../ubumaths-wt-series-seconde-tableaux-croises`, générateur des 8 neufs et lot
-  d'erreurs des 2 publiés · **En attente de David** : « oui » à la phase 0 · **Pièges** : `niveauxAcceptes`
-  `["1_GEN", "1_TECHNO"]` validé (année suivante) · **Worktree** : aucun.
+- **État** : phase 0 validée ; 8 neufs et erreurs de 2 publiés écrits, verts, simulés ; essai local fait · **Prochaine
+  action** : PR du lot mergée → worktree de rangement, `create-questions --publier` et
+  `update-published-questions --lot series-2de-tableaux-croises --publier` par David · **En attente de David** : rien
+  avant le merge · **Pièges** : 82101744 porte 9 erreurs gardées (3 par filtre), les inactives valent la réponse et
+  sont ignorées par le juge (questions.md § Erreurs prévues) · **Worktree** : `../ubumaths-wt-series-seconde-tableaux-croises`.
 
 ---
 
@@ -124,3 +125,19 @@ David, migration de rangement, relecture dans `/dev/modeles`, publication par Da
   page.
 - 2026-12-16 : composition validée par David (« je valide », quatre recommandations) ; phase 0 du lot proposée (8
   neufs, 2 publiés à compléter).
+- 2026-12-16 : phase 0 validée par David (« oui ») ; worktree `../ubumaths-wt-series-seconde-tableaux-croises` (branche
+  `feat/series-seconde-tableaux-croises`).
+- 2026-12-16 : **8 neufs** (agent `pedagogy-expert`, `docs/wip/questions/series-seconde-tableaux-croises.py` →
+  `scripts/questions/2-series-tableaux-croises/`) : 8 `question:specs` en code 0, aucun avertissement ; erreurs de A1
+  (1 000 000 tirages par variation), P1 et P2 (tous les tirages) : 0 coïncidence avec la réponse ni entre erreurs ;
+  simulation prod : 8 à créer, 0 refus. Écarts : coïncidences écartées par des `conditions` plutôt que des `{{if}}` ;
+  pourcentages de P1, P2 au dixième (`acceptDecimal`) ; conclusion de P2 toujours « protège » (4 options mélangées).
+  Essai local (copie) : 8 brouillons ; aperçus admin de P2, A1 et C1 (`--chrome`) sur petit téléphone, 0 erreur de
+  console.
+- 2026-12-16 : **2 publiés** (agent `pedagogy-expert`, `series-seconde-tableaux-croises-publies.py` →
+  `scripts/questions/2-series-tableaux-croises-publies/`, lot `series-2de-tableaux-croises`) : e5da67bb v0, 3 erreurs
+  (6 jeux parcourus, 0 coïncidence) ; 82101744 v0, filtre tiré (`and`, `or`, `and not`) et effectifs trop longs pour
+  3 erreurs à branches sous 500 caractères : 9 erreurs (3 par filtre), chacune gardée, valant la réponse quand elle est
+  inactive (ignorée par le juge et le QCM) ; 196 608 tirages en Python et 300 000 par le juge de l'appli : 0 erreur
+  active égale à la réponse ni à une autre. Contrôle de diff : seuls `expectedErrors` et des specs ajoutées. Specs 23/23
+  et 17/17 ; simulation : 2 cibles, aucun refus.
