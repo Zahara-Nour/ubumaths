@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, après le lot univers-chiphre (commit direct sur `main`)._
+_Mis à jour le 2026-12-16, après le lot calculatrice (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -10,9 +10,9 @@ _Mis à jour le 2026-12-16, après le lot univers-chiphre (commit direct sur `ma
   `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
-  `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4). ·
+  `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1). ·
   **Prochaine action** : parties de l'élève, dans cet ordre (choisi par la session) :
-  outils (`calculatrice`, `grapheur`, `dictionnaire`, `simulateur-moyennes`, `blockly`) ; puis la
+  outils (`grapheur`, `dictionnaire`, `simulateur-moyennes`, `blockly`) ; puis la
   technique ; puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -23,12 +23,13 @@ _Mis à jour le 2026-12-16, après le lot univers-chiphre (commit direct sur `ma
 /dashboard/admin/docs/systeme/<doc> --compte admin --ordi --chrome` ; une capture ne clique pas
   (classe retenue par le navigateur : page des avertissements non photographiable) ; Palotins et
   Mathoux flottants masqués sur toute capture (`data-hors-capture`), un SVG nu ne se photographie
-  pas ; la course
+  pas ; base locale sans aucun modèle de question (calculatrice dans une question non
+  photographiable) ; la course
   `9a000000-…-0001` en salle d'attente occupe la Seconde Locale (la bataille finie
   `c2a20000-…-0001` y a été insérée en `session_replication_role = replica`). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-univers`. Pour la suite, en
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-calculatrice`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -766,4 +767,28 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   Sur téléphone, l'article de la dépêche et l'onglet Décrypter sont plus hauts que l'écran (image
   coupée ou blanche) : passés en ordinateur.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot calculatrice — `calculatrice.md` (2026-12-16)
+
+- Worktree `ubumaths-wt-doc-en-clair-calculatrice`. « En clair » écrit sous l'intro d'après la doc
+  technique (revérifiée le 2026-12-08, aucun changement de code de la zone depuis) et les
+  décisions 1 à 32 du journal archivé `calculatrice-progress.md` (dont Q10 : lettres et fonctions
+  au collège, 2026-12-02).
+- Confronté au code par un agent Sonnet : 2 fausses, corrigées aussi dans la partie technique (la
+  case « Calculatrice » de l'éditeur est sous le menu « Intention », pas sous « Question de
+  cours » ; Collège et Lycée toujours proposés, Lycée seulement coché d'office si tous les niveaux
+  sont au lycée) et 8 imprécisions (simulation de 1 à 100 000, 3 touches en Statistiques, coupure
+  à 1024 px et non ordinateur / téléphone, « 3 km = 3000 m », « Sur la courbe de f »,
+  « (interpolation) » / « (extrapolation) », unité des angles non gardée, copie de la fraction
+  d'une loi seulement courte). Le reste (~40 affirmations) vérifié exact.
+- Améliorations : loi tapée dans Calculs non gardée au rechargement, aperçu du prof qui perd la
+  calculatrice (non revérifié), ce qui est laissé pour un cas réel (classes de valeurs, circulaire,
+  histogramme, z = ln y, escalier, ordre 2, Résoudre au collège), « Ouvrir dans l'Atelier », même
+  pavé dans les réponses. Registre : seuls C62 et L206, sans effet à l'écran, non repris. Aucune
+  inventée.
+- Capture (1, regardée) : « Quelle calculatrice ? » de la page publique sur téléphone, recadrée
+  (8 Ko). Écartées : la calculatrice ouverte (un clic sur Collège ou Lycée) ; dans une question
+  (base locale sans modèle de question, et un clic).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
   console. Revue : aucune (doc seule).

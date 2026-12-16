@@ -15,6 +15,186 @@ verifie: 2026-12-08
 > retirée : la calculatrice a pris son adresse à l'ouverture (Q9).
 > Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Chiphre a **sa propre calculatrice**, pensée pour l'élève : ce qu'on utilise en cours, rien
+d'inutile, et une saisie où les maths s'écrivent comme dans un cahier (fractions, racines,
+puissances), la même que dans l'Atelier. Elle vit à deux endroits :
+
+- la page publique **« Calculatrice »** (lien dans la barre de gauche), ouverte à tous, sans compte,
+  pour les devoirs à la maison ;
+- **dans une question**, quand le prof l'a activée dans le modèle : un bouton « Calculatrice » sous
+  l'énoncé.
+
+Il y a **deux modèles, Collège et Lycée**, avec le même moteur. Ils ne diffèrent que par leurs
+applications, leurs commandes et l'unité des angles. Les applications s'ouvrent depuis un accueil
+à tuiles :
+
+- **Collège** : Calculs, Fonctions, Statistiques, Hasard ;
+- **Lycée** : Calculs, Fonctions, Suites, Statistiques, Probabilités, Résoudre.
+
+**Calculs** : on tape une ligne, la calculatrice répond avec la **valeur exacte et la valeur
+approchée** ensemble (`√34 ≈ 5,830952`, 7 chiffres), une seule valeur quand le résultat tombe
+juste (`2 + 3 = 5`). `Ans` reprend la dernière réponse. Elle comprend aussi des **commandes en
+mots** : factoriser, développer, simplifier dans les deux modèles ; `diviser 17 par 5`
+(→ 17 = 5 × 3 + 2) et `décomposer 360` (→ 2³ × 3² × 5) au collège ; dériver, limite, domaine,
+réciproque au lycée. « aide » les liste. Elle **retient des noms** : une valeur (`a = 5`), une
+fonction (`f(x) = 2x + 3`), et au lycée une suite ; ils s'affichent dans une bande « Mémoire » au-dessus
+de l'historique, et un toucher les insère dans la saisie. Elle convertit les unités
+(`3 km en m` → 3 km = 3000 m). Les angles sont **en degrés au collège** ; au lycée elle **démarre en
+radians** et l'élève bascule lui-même (RAD / DEG). Ce qu'elle n'a pas est refusé par une phrase
+qui explique (« La médiane se calcule dans l'application Statistiques. », « Les points ne sont pas
+dans cette calculatrice. »).
+
+**Fonctions** : les courbes des fonctions définies, tracées avec le grapheur de l'Atelier.
+Toucher la courbe y pose un point qui lit l'image (`f(−6) = 33`) ; « Ajuster » cadre la fenêtre ;
+un onglet « Tableau » donne le tableau de valeurs. Au lycée, un menu **« Sur la courbe de f »** trouve
+les zéros, le minimum ou le maximum, les antécédents de k, l'intersection de deux courbes, le
+nombre dérivé avec la tangente, et l'intégrale avec l'aire coloriée ; chaque résultat est marqué
+sur le dessin.
+
+**Statistiques** : une grille « Valeur | Effectif » (la colonne Effectif vide = une simple liste de
+valeurs). Le **Résumé** donne au collège l'effectif total, la moyenne, la médiane, le minimum, le
+maximum et l'étendue ; au lycée, en plus, Q1, Q3, l'écart interquartile et l'écart type. Puis un
+tableau des fréquences et des effectifs cumulés, un diagramme en bâtons, et au lycée une boîte à
+moustaches. Au lycée encore, **« Deux variables »** : un nuage de points, la droite d'ajustement,
+le point moyen, le coefficient r, et la **prévision** de y pour un x donné (ou l'inverse), marquée
+« (interpolation) » ou « (extrapolation) ».
+
+**Hasard** (collège) : tirer un entier entre deux bornes, lancer un dé ou une pièce ; **simuler**
+jusqu'à 100 000 lancers (10, 100, 1 000, 10 000 tout faits, ou un nombre tapé) d'un dé, d'une pièce, de la somme de deux dés ou de tirages dans une urne
+(avec remise). Le résultat est un tableau des effectifs et des fréquences, et la courbe de la
+fréquence d'une issue au fil des lancers. **Jamais la probabilité théorique** : la trouver, c'est
+l'exercice.
+
+**Probabilités** (lycée) : une loi **binomiale** ou **géométrique**, puis une question
+(`P(X ⩽ 4)`, `P(X = 5)`, `P(X ⩾ 3)`, `P(2 ⩽ X ⩽ 5)`) ou un **seuil** (le plus petit k tel que
+P(X ⩽ k) ⩾ 0,95), avec l'espérance, la variance, l'écart type, le tableau de la loi et ses bâtons.
+Une loi donnée **par un tableau** (valeurs et probabilités) donne aussi E, V et σ. Les touches n!
+et « k parmi n » donnent des résultats exacts.
+
+**Résoudre** (lycée) : une équation ou une inéquation, avec un intervalle si on veut
+(`cos(x) = 1/2` sur [0 ; 2π]), ou un **système de deux équations à deux inconnues**. La réponse est
+écrite comme au lycée (`S = {−1 ; 5/2}`). Sans solution exacte, la calculatrice cherche des valeurs
+approchées entre −10 et 10 et le dit.
+
+**Suites** (lycée) : jusqu'à trois suites u, v, w, définies par une formule ou par récurrence (avec
+leur premier terme, u₀ ou u₁), puis le **tableau des termes**, le **nuage** des points, le **seuil**
+(le premier n tel que u(n) < 0,01, par exemple) et la **somme** de termes. Ni limite ni sens de
+variation donnés d'office : l'élève les conjecture avec le tableau.
+
+**Le clavier** est celui de la calculatrice, jamais celui du téléphone : un pavé fixe (chiffres,
+opérations, fraction, ×10ⁿ, `Ans`, ↵), le même partout, et au-dessus **jusqu'à 12 touches propres
+à l'application** ouverte (3 en Statistiques), plus « Outils » qui range le reste par familles. Sur ordinateur, ces
+12 touches restent sous la saisie avec en petit leur raccourci au clavier (`sqrt`, `^2`, `abs`) ;
+« Pavé » ouvre le clavier entier.
+
+**Rien ne part au serveur.** Sur la page publique, le navigateur de l'élève se souvient de tout
+(application ouverte, 100 dernières lignes, noms, grilles, cases), un état pour Collège et un pour
+Lycée ; seule l'unité des angles n'est pas gardée. Dans une question, chaque question a sa calculatrice neuve, oubliée ensuite. Le prof ne
+voit jamais ce que l'élève a tapé.
+
+<!-- capture: /calculatrice zone="section[aria-label=Calculatrice] > div.text-center" -->
+
+![La calculatrice publique sur téléphone, à la première visite : « Quelle calculatrice ? », Collège ou Lycée](images/calculatrice-choix.webp)
+
+### Comment s'en servir
+
+**Le prof** — dans l'éditeur d'un modèle de question, sous le menu « Intention » : cocher
+**« Calculatrice »**, choisir le **préréglage** (Lycée d'office si tous les niveaux du modèle sont
+au lycée, sinon Collège ; le prof peut changer) et décocher les **applications** inutiles (toutes cochées au départ). Rien
+d'autre à régler. Le bouton apparaît dans les aperçus du modèle (onglets Flash-card et Contrôle
+blanc). La calculatrice ne vient que dans les modèles où elle sert : les questions travaillent
+d'abord le calcul mental.
+
+**L'élève, sur la page publique** :
+
+1. La première fois, « Quelle calculatrice ? » : Collège ou Lycée (« Tu pourras changer
+   ensuite. »).
+2. Puis l'accueil à tuiles ; toucher une application l'ouvre. La calculatrice rouvre là où il l'a
+   laissée.
+
+**L'élève, dans une question** (Flash-cards, Saisie, révisions, évaluations) :
+
+1. Le bouton **« Calculatrice »** sous l'énoncé, ou Ctrl + K. Avec une seule application cochée par
+   le prof, elle s'ouvre directement dedans.
+2. **Sur grand écran** (ordinateur, tablette à l'horizontale), un panneau à droite ; la question se décale, rien n'est caché. Chaque ligne
+   de l'historique se **copie dans la réponse**.
+3. **Sur téléphone** (ou tablette à la verticale), la calculatrice prend tout l'écran ; « ▾ Question » (ou glisser vers le bas)
+   la replie en une barre en bas de la question, qui montre la dernière saisie et la dernière
+   valeur. Toucher la valeur la copie dans le champ réponse, en choisissant valeur exacte ou
+   approchée ; toucher la saisie rouvre la calculatrice.
+4. Pas de bouton au verso d'une carte, ni « En classe », ni dans les combats.
+
+**Ni le parent ni l'admin** n'ont de réglage.
+
+### Les décisions et pourquoi
+
+Décidées avec David du 2026-12-01 au 2026-12-06 (chantier calculatrice) :
+
+- **Une calculatrice à nous**, un « mini Atelier » inspiré de la NumWorks, limité à ce que les
+  élèves utilisent en cours ; elle a remplacé l'ancienne page du simulateur NumWorks.
+- **Elle ne calcule rien elle-même** : chaque ligne est répondue par le moteur de l'Atelier, qui
+  donne donc la même réponse à la même ligne (2026-12-05). Elle refuse avant ce qu'elle n'a pas, et
+  met en forme après.
+- **Pas d'étapes** (pas de « Comment ? ») : dans une question, des étapes feraient l'exercice à la
+  place de l'élève ; une calculatrice donne un résultat. Les étapes restent à l'Atelier.
+- **Ce qui ferait l'exercice est écarté** : tableau de variations, limite ou sens de variation d'une
+  suite donnés d'office, probabilité théorique à côté d'une simulation, discriminant. À ajouter
+  seulement si un modèle réel le demande.
+- **Le prof ne règle que le préréglage et les applications** : la calculatrice ne sert que dans les
+  modèles plus complexes, et choisir des applications sert à **alléger l'écran**, pas à interdire.
+  Pas de réglage touche par touche.
+- **Lettres et fonctions aussi au collège** (David, 2026-12-02) : les fonctions sont au programme
+  de 3e et le calcul littéral commence en 5e. Mais **pas de Résoudre au collège** (résoudre, c'est
+  ce qu'on y apprend) et **pas de Hasard au lycée** (la simulation s'y fait en Python).
+- **Un accueil à tuiles, pas d'onglets** (David : les onglets alourdissent l'écran).
+- **Exacte et approchée ensemble**, sans bouton de bascule ; 7 chiffres, sans réglage. Exception :
+  les probabilités d'une loi s'affichent en approchée, leur fraction exacte étant souvent
+  illisible ; elle n'est proposée à la copie que lorsqu'elle est courte.
+- **Copier un résultat dans la réponse est toujours permis** : la calculatrice a déjà fait le
+  calcul, et recopier ajoute des erreurs. **Arrondir reste à l'élève** : `5,830952` collé quand on
+  demande « au mm près » est faux.
+- **Une seule touche « − »**, jamais de touche « opposé » (David : un non-sens mathématique, source
+  d'erreurs sur d'autres calculatrices). **Ni touche « 2nde » ni appui long** : rien de caché,
+  aucune touche qui change de sens. **↵ calcule** ; « = » est une touche ordinaire, pour écrire une
+  équation.
+- **Pas d'`Ans` implicite** : `+3` en début de ligne vaut 3, pas `Ans + 3`, sinon « + » et « − »
+  se comporteraient différemment selon leur place.
+- **Les angles** : toujours en degrés au collège ; au lycée, départ en radians et l'élève bascule
+  lui-même. Le prof ne choisit pas l'unité (David, 2026-12-02).
+- **`f(x) = …` quand f existe déjà : la calculatrice demande** (« Remplacer f » ou « Annuler », et
+  « Résoudre » si l'application est là) au lieu de remplacer en silence : `f(x) = 0` peut être une
+  équation, et l'élève perdrait sa fonction.
+- **Téléphone : plein écran et barre repliée**, sans coque de calculatrice dessinée (David : quel
+  intérêt d'une coque qui prend de la place ?). **Ordinateur : un panneau fixe à droite**, jamais
+  une fenêtre par-dessus la question.
+- **Les quartiles du programme de 2de**, comme partout dans Chiphre, pas ceux des calculatrices du
+  commerce.
+- **Aucune trace** sur le serveur : élèves mineurs (RGPD), droit de tâtonner sans être observé, et
+  aucun besoin réel.
+- **Le clavier du champ réponse ne change pas** (il reste celui des autres questions) : la copie
+  évite déjà de retaper.
+- **Le tracé est celui de l'Atelier, amélioré** pour les deux (zoom à deux doigts, « Ajuster ») :
+  pas de second moteur de courbes.
+
+### Ce qu'on pourrait améliorer
+
+- La loi tapée dans Calculs (`binomiale X 10 0,3`, puis `P(X ⩽ 4)`) **n'est pas gardée** quand la
+  page se recharge, alors que les noms le sont.
+- Dans l'**aperçu du prof**, la page refait la carte au chargement : une calculatrice ouverte trop
+  tôt est perdue (constaté le 2026-12-02, non revérifié).
+- Laissés pour plus tard, à faire sur un cas réel : des classes de valeurs (`[10 ; 12[`), le
+  diagramme circulaire et l'histogramme ; le changement de variable (z = ln y) en deux variables ;
+  l'escalier d'une suite récurrente ; des suites d'ordre 2 ; Résoudre et les commandes du lycée au
+  collège.
+- Une piste : un bouton « Ouvrir dans l'Atelier » sur la page publique (jamais dans une question),
+  pour voir les étapes.
+- Si l'écart entre le clavier de la calculatrice et celui du champ réponse gêne des élèves, un
+  chantier à part pour un même pavé partout.
+
 ## À quoi ça sert
 
 Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans un modèle de
@@ -229,8 +409,8 @@ _Vérifié le 2026-12-08._
 
 - **Réglage du prof** : `options.calculator = { preset, apps }` du modèle (colonne jsonb
   `options`, recopiée par l'instance). Le prof règle le préréglage et les applications, rien
-  d'autre (`CalculatorOptionEditor.svelte`, sous « Question de cours » dans l'éditeur ; Lycée
-  proposé si tous les niveaux du modèle sont au lycée, toutes les applications cochées au départ ;
+  d'autre (`CalculatorOptionEditor.svelte`, sous le menu « Intention » dans l'éditeur ; Lycée
+  proposé d'office si tous les niveaux du modèle sont au lycée (Collège sinon, le prof change), toutes les applications cochées au départ ;
   celles pas encore construites se cochent, marquées « (bientôt) »).
 - **Validation** (`question.ts`) : `calculatorOptionSchema`, strict, branché dans `optionsSchema`
   (API) et la version stricte des modèles : préréglage parmi deux, applications du préréglage,
