@@ -8,8 +8,7 @@
   existants, règle § 1 + arbitrage des 7 conflits § 4), dans un worktree neuf
   `feat/intention-modele-remplissage`. Puis PR 2 (filtre du catalogue), PR 3 (retrait de
   `courseQuestion`, après la migration en prod).
-- **En attente de David** : arbitrage des 7 conflits (§ 4, ma reco : 3 Scratch/Balayage →
-  Algorithme, « Cours : croissances comparées » → Cours).
+- **En attente de David** : rien (arbitrage des 7 conflits tranché le 2026-12-16, § 4).
 - **Pièges** : faux PostgREST des tests admin = `eq` seulement. La migration n'ajoute que `intent`
   et garde `courseQuestion`, que lit le code encore en prod : additive, sans ordre imposé avec le
   `deploy:prod`. Test K7-N3 de la calculatrice rouge au hasard en CI (L206).
@@ -93,4 +92,5 @@ cours → Cours ; les 156 « Méthode : » marqués cours → Méthode, règle v
 | Démontrer la somme 1 + q + ⋯ + qⁿ                              | cours + point démonstration | Démonstration | Démonstration |
 | Méthode : trouver un seuil, par le calcul ou par un algorithme | méthode + point algorithme  | Méthode       | Méthode       |
 
-Question posée à David le 2026-12-16, sans réponse à ce jour.
+**Tranché par David le 2026-12-16 (« je te suis ») : colonne « Reco ».** Les 4 écarts à la règle
+sont écrits par identifiant dans la migration.
