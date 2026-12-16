@@ -1,0 +1,195 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > fréquences marginales et conditionnelles",
+		"point": "2-384"
+	},
+	"title": "Cours : fréquences conditionnelles, vrai ou faux",
+	"description": "Vrai ou faux : B parmi A ≠ A parmi B, somme des fréquences d'une ligne parmi les filles, fréquence marginale, pourcentages de deux groupes additionnés, conditionnelle plus grande que la marginale",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fréquence des internes parmi les filles est égale à celle des filles parmi les internes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Elles ont la même case au numérateur, mais $\\textcolor{{{color:primary.0}}}{\\text{pas le même dénominateur}}$ : le nombre de filles pour l'une, le nombre d'internes pour l'autre.",
+					"Avec 20 filles internes, 80 filles et 60 internes : $\\dfrac{20}{80}=25\\,\\%$, mais $\\dfrac{20}{60}\\approx 33{,}3\\,\\%$."
+				]
+			},
+			"hint": "Cherche le dénominateur de chaque fréquence : tout le monde, ou un seul groupe ?"
+		},
+		{
+			"statement": "Parmi les filles, les fréquences des externes, des demi-pensionnaires et des internes ont pour somme $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Chaque fille est dans une seule colonne : les trois fréquences, de même dénominateur (le nombre de filles), ont pour somme $\\textcolor{{{color:primary.0}}}{\\text{100 %}}$.",
+					"Avec 24, 36 et 20 filles sur 80 : $\\dfrac{24+36+20}{80}=1$."
+				]
+			},
+			"hint": "Cherche le dénominateur de chaque fréquence : tout le monde, ou un seul groupe ?"
+		},
+		{
+			"statement": "Une fréquence marginale se calcule en divisant le total d'une ligne, ou d'une colonne, par l'effectif total.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est la définition : la fréquence marginale porte sur $\\textcolor{{{color:primary.0}}}{\\text{toute la population}}$, une seule modalité à la fois.",
+					"Les internes : $\\dfrac{60}{200}=30\\,\\%$ des élèves."
+				]
+			},
+			"hint": "Cherche le dénominateur de chaque fréquence : tout le monde, ou un seul groupe ?"
+		},
+		{
+			"statement": "Dans un lycée, $30\\,\\%$ des filles et $40\\,\\%$ des garçons sont internes. Donc $70\\,\\%$ des élèves sont internes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Ces pourcentages portent sur $\\textcolor{{{color:primary.0}}}{\\text{deux groupes différents}}$ : on ne peut pas les additionner.",
+					"La part des internes est entre $30\\,\\%$ et $40\\,\\%$ : avec 100 filles et 100 garçons, il y a $30+40=70$ internes sur 200 élèves, soit $35\\,\\%$."
+				]
+			},
+			"hint": "Cherche le dénominateur de chaque fréquence : tout le monde, ou un seul groupe ?"
+		},
+		{
+			"statement": "Une fréquence conditionnelle est toujours plus petite que la fréquence marginale de la même modalité.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Elle peut être $\\textcolor{{{color:primary.0}}}{\\text{plus grande}}$ : c'est même ce qui montre qu'un groupe se distingue.",
+					"Avec 40 garçons internes sur 120 et 60 internes sur 200 : parmi les garçons, $\\dfrac{40}{120}\\approx 33{,}3\\,\\%$ sont internes, plus que $\\dfrac{60}{200}=30\\,\\%$ de tous les élèves."
+				]
+			},
+			"hint": "Cherche le dénominateur de chaque fréquence : tout le monde, ou un seul groupe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

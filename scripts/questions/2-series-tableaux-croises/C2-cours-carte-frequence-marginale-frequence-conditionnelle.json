@@ -1,0 +1,35 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > fréquences marginales et conditionnelles",
+		"point": "2-384"
+	},
+	"title": "Cours : fréquence marginale, fréquence conditionnelle",
+	"description": "Carte de cours : fréquence marginale (total ÷ effectif total), fréquence conditionnelle de B parmi A (case ÷ effectif de A), « parmi les A », sens de lecture ; exemple chiffré sur le tableau de la carte du tableau croisé",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un tableau croisé, qu'est-ce qu'une fréquence marginale ? une fréquence conditionnelle ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La $\\textcolor{{{color:primary.0}}}{\\text{fréquence marginale}}$ d'une modalité est son total (de ligne ou de colonne) divisé par l'**effectif total**.",
+					"La $\\textcolor{{{color:primary.0}}}{\\text{fréquence conditionnelle}}$ de $B$ parmi $A$ est l'effectif de la case « $A$ et $B$ » divisé par l'**effectif de $A$**.",
+					"« Parmi les $A$ », « des $A$ » : on divise par l'effectif de $A$.",
+					"La fréquence de $B$ parmi $A$ n'est pas celle de $A$ parmi $B$ : on ne divise pas par le même effectif.",
+					"```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = 24 ; 36 ; 20\nGarçons = 26 ; 54 ; 40\ncoin: Sexe \\ Régime\n```",
+					"Fréquence marginale des internes : $\\dfrac{60}{200}=30\\,\\%$. Parmi les filles, les internes : $\\dfrac{20}{80}=25\\,\\%$. Parmi les internes, les filles : $\\dfrac{20}{60}\\approx 33{,}3\\,\\%$."
+				]
+			},
+			"hint": "Pense au dénominateur : tout le monde, ou seulement un groupe ?"
+		}
+	],
+	"testSpecs": []
+}
