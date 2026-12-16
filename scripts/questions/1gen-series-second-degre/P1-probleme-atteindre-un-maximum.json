@@ -1,0 +1,333 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-053"
+	},
+	"title": "Atteindre un maximum : modèle du second degré",
+	"description": "Recette R(p) = k·p(m − p), hauteur h(t) = −5t(t − T), population −a(t + u)(t − w) : où le maximum est atteint (milieu des racines), puis sa valeur ; pièges : racine non nulle, opposé, coefficient oublié",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une salle de concert fixe le prix $p$ d'une place, en euros. Sa recette, en euros, est modélisée par $R(p)={{k}}p({{eval:2*h}}-p)$, pour $p\\in\\left[0\\,;{{eval:2*h}}\\right]$.\n\nLa recette est maximale pour un prix de $?$ euros, et elle vaut alors $?$ euros.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..6"
+				},
+				{
+					"name": "h",
+					"expression": "5..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*h}}",
+							"message": "C'est la deuxième valeur qui annule l'expression : à cet endroit la grandeur est nulle. Le maximum est atteint au milieu des deux racines.",
+							"label": "Racine non nulle"
+						},
+						{
+							"answer": "{{eval:-h}}",
+							"message": "Attention au signe : les deux racines sont positives, le milieu aussi.",
+							"label": "Opposé du milieu"
+						},
+						{
+							"answer": "{{eval:k*h^2}}",
+							"message": "C'est la valeur du maximum. On demande d'abord où il est atteint : au milieu des racines.",
+							"label": "Maximum à la place du prix"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k*h^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h^2}}",
+							"message": "Tu as oublié le coefficient devant les parenthèses : multiplie aussi par lui.",
+							"label": "Sans le coefficient"
+						},
+						{
+							"answer": "{{eval:2*k*h^2}}",
+							"message": "Calcule chaque facteur en remplaçant la variable par la valeur trouvée : la parenthèse ne vaut pas la seconde racine.",
+							"label": "Parenthèse mal calculée"
+						},
+						{
+							"answer": "{{eval:k^2*h^2}}",
+							"message": "Le coefficient multiplie le produit, il n'est pas élevé au carré.",
+							"label": "Coefficient au carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$R(p)=0$ pour $p=0$ ou $p={{eval:2*h}}$. La parabole est tournée vers le bas (coefficient $-{{k}}$ devant $p^2$) : le maximum est atteint au milieu des racines, $p=\\dfrac{0+{{eval:2*h}}}{2}=\\textcolor{{{color:primary.0}}}{ {{h}} }$ euros.",
+					"$R({{h}})={{k}}\\times{{h}}\\times({{eval:2*h}}-{{h}})={{k}}\\times{{h}}\\times{{h}}=\\textcolor{{{color:primary.0}}}{ {{eval:k*h^2}} }$ euros."
+				]
+			},
+			"hint": "Cherche les deux prix pour lesquels la recette est nulle ; le maximum est au milieu."
+		},
+		{
+			"statement": "Un ballon est frappé depuis le sol. Sa hauteur, en mètres, au bout de $t$ secondes est $h(t)=-5t(t-{{eval:2*s}})$, pour $t\\in\\left[0\\,;{{eval:2*s}}\\right]$.\n\nLe ballon est au plus haut au bout de $?$ s, à une hauteur de $?$ m.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*s}}",
+							"message": "C'est la deuxième valeur qui annule l'expression : à cet endroit la grandeur est nulle. Le maximum est atteint au milieu des deux racines.",
+							"label": "Racine non nulle"
+						},
+						{
+							"answer": "{{eval:-s}}",
+							"message": "Attention au signe : les deux racines sont positives, le milieu aussi.",
+							"label": "Opposé du milieu"
+						},
+						{
+							"answer": "{{eval:5*s^2}}",
+							"message": "C'est la valeur du maximum. On demande d'abord où il est atteint : au milieu des racines.",
+							"label": "Maximum à la place de la durée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:5*s^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s^2}}",
+							"message": "Tu as oublié le coefficient devant les parenthèses : multiplie aussi par lui.",
+							"label": "Sans le coefficient"
+						},
+						{
+							"answer": "{{eval:10*s^2}}",
+							"message": "Calcule chaque facteur en remplaçant la variable par la valeur trouvée : la parenthèse ne vaut pas la seconde racine.",
+							"label": "Parenthèse mal calculée"
+						},
+						{
+							"answer": "{{eval:25*s^2}}",
+							"message": "Le coefficient multiplie le produit, il n'est pas élevé au carré.",
+							"label": "Coefficient au carré"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$h(t)=0$ pour $t=0$ (le départ) ou $t={{eval:2*s}}$ (le retour au sol). La parabole est tournée vers le bas : le ballon est au plus haut au milieu, $t=\\textcolor{{{color:primary.0}}}{ {{s}} }$ s.",
+					"$h({{s}})=-5\\times{{s}}\\times({{s}}-{{eval:2*s}})=-5\\times{{s}}\\times(-{{s}})=\\textcolor{{{color:primary.0}}}{ {{eval:5*s^2}} }$ m."
+				]
+			},
+			"hint": "Le ballon part du sol et y revient : le sommet est à mi-temps."
+		},
+		{
+			"statement": "Une population d'oiseaux, en centaines, est modélisée par $P(t)=-{{a}}(t+{{u}})(t-{{eval:u+2*k}})$, où $t$ est le nombre d'années écoulées, pour $t\\in\\left[0\\,;{{eval:u+2*k}}\\right]$.\n\nLa population est maximale au bout de $?$ ans, et compte alors $?$ centaines d'oiseaux.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+2*k}}",
+							"message": "C'est la deuxième valeur qui annule l'expression : à cet endroit la grandeur est nulle. Le maximum est atteint au milieu des deux racines.",
+							"label": "Racine non nulle"
+						},
+						{
+							"answer": "{{eval:2*k}}",
+							"message": "Les racines sont $-{{u}}$ et ${{eval:u+2*k}}$ : leur milieu est la moitié de leur somme.",
+							"label": "Somme des racines"
+						},
+						{
+							"answer": "{{eval:-k}}",
+							"message": "Attention au signe : les deux racines sont positives, le milieu aussi.",
+							"label": "Opposé du milieu"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*(u+k)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(u+k)^2}}",
+							"message": "Tu as oublié le coefficient devant les parenthèses : multiplie aussi par lui.",
+							"label": "Sans le coefficient"
+						},
+						{
+							"answer": "{{eval:a*u*(u+2*k)}}",
+							"message": "C'est la valeur au départ, à l'instant 0. Le maximum est atteint au milieu des racines.",
+							"label": "Valeur en 0"
+						},
+						{
+							"answer": "{{eval:a*k^2}}",
+							"message": "Remplace t par sa valeur dans chaque facteur : t + u et t − w ne valent pas t.",
+							"label": "Facteurs mal calculés"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(t)=0$ pour $t=-{{u}}$ ou $t={{eval:u+2*k}}$. La parabole est tournée vers le bas : le maximum est au milieu, $t=\\dfrac{-{{u}}+{{eval:u+2*k}}}{2}=\\textcolor{{{color:primary.0}}}{ {{k}} }$ ans.",
+					"$P({{k}})=-{{a}}\\times({{k}}+{{u}})\\times({{k}}-{{eval:u+2*k}})={{a}}\\times{{eval:u+k}}\\times{{eval:u+k}}=\\textcolor{{{color:primary.0}}}{ {{eval:a*(u+k)^2}} }$ centaines d'oiseaux."
+				]
+			},
+			"hint": "Cherche les deux valeurs de t qui annulent P(t) ; le maximum est au milieu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"h": "10"
+			},
+			"answers": ["10", "400"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : racine non nulle",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"h": "10"
+			},
+			"answers": ["20", "400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la deuxième valeur qui annule l'expression : à cet endroit la grandeur est nulle. Le maximum est atteint au milieu des deux racines."
+			}
+		},
+		{
+			"description": "Erreur prévue : sans le coefficient",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"h": "10"
+			},
+			"answers": ["10", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le coefficient devant les parenthèses : multiplie aussi par lui."
+			}
+		},
+		{
+			"description": "Erreur prévue : coefficient au carré",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"h": "10"
+			},
+			"answers": ["10", "1600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient multiplie le produit, il n'est pas élevé au carré."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"s": "3"
+			},
+			"answers": ["3", "45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : maximum à la place de la durée",
+			"variationIndex": 1,
+			"variables": {
+				"s": "3"
+			},
+			"answers": ["45", "45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur du maximum. On demande d'abord où il est atteint : au milieu des racines."
+			}
+		},
+		{
+			"description": "Erreur prévue : parenthèse mal calculée",
+			"variationIndex": 1,
+			"variables": {
+				"s": "3"
+			},
+			"answers": ["3", "90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule chaque facteur en remplaçant la variable par la valeur trouvée : la parenthèse ne vaut pas la seconde racine."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"u": "2",
+				"k": "3"
+			},
+			"answers": ["3", "50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : opposé du milieu",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"u": "2",
+				"k": "3"
+			},
+			"answers": ["-3", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : les deux racines sont positives, le milieu aussi."
+			}
+		},
+		{
+			"description": "Erreur prévue : valeur en 0",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"u": "2",
+				"k": "3"
+			},
+			"answers": ["3", "32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur au départ, à l'instant 0. Le maximum est atteint au milieu des racines."
+			}
+		}
+	]
+}

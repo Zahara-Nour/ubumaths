@@ -47,7 +47,7 @@
  *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
  *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement,
  *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
- *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3
+ *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1249,6 +1249,24 @@ const SERIES_1GEN_AJUSTEMENT: readonly string[] = [
 	'ffabe2ce-50b2-4e99-ac9f-f58f66cc004e' // T_COMP « Problème : extrapoler avec un ajustement affine »
 ];
 
+/** Chantier `series-1gen-second-degre` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
+ *  du chapitre « Trouver un sommet : les fonctions du second degré » (1re générale) ; rien d'autre ne change
+ *  (cases des tableaux à compléter déclarées dans `blanks`, réponse lue dans le tableau) */
+const SERIES_1GEN_SECOND_DEGRE: readonly string[] = [
+	'0113c53d-ee4a-4da9-9327-537461ffdc85', // 1_SPE « Variations et extremum d'une fonction du second degré »
+	'33dffa7a-8523-440e-99fe-304df3ced8b3', // 1_SPE « Signe d'une fonction lu sur sa courbe »
+	'493adeb4-7eb9-4156-bd1b-79996f54c5e4', // 1_GEN « Coordonnées du sommet d'une parabole, par la symétrie »
+	'5397c20f-7b3a-4d56-b441-644607e0138a', // 1_SPE « Dresser le tableau de signes d'une fonction lu sur sa courbe »
+	'56b1803f-f707-49a9-a0b7-3e6b8220f2d7', // 1_SPE « Déterminer les coordonnées du sommet »
+	'82e40d16-6069-4bea-b7e6-df3344d26bd3', // 1_GEN « Signe d'un polynôme du second degré sous forme factorisée »
+	'9adefa88-5d73-4fea-b64e-538323a3f45f', // 1_TECHNO « Factoriser un polynôme du second degré connaissant ses racines »
+	'aab8e41c-4539-4c90-9c1d-6ee41dc7a1cb', // 1_SPE « Polynôme s'annulant en deux réels donnés »
+	'afe51ac4-8552-454e-b45e-46f0edbd9416', // 1_SPE « Signe d'un trinôme sous forme factorisée »
+	'e539088a-1eee-4259-8e61-b0f6fa514eaf', // 1_GEN « Tableau de variation d'une fonction du second degré »
+	'f81b8735-9b8f-41aa-ada0-08b7415a6076', // 1_GEN « Axe de symétrie d'une parabole, sans formule »
+	'f95f05a0-4c66-409f-9ea3-0f9fcdd98759' // 1_GEN « Éléments caractéristiques de ax² + bx + c en résolvant f(x) = c »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1499,6 +1517,10 @@ const LOTS: Record<string, Lot> = {
 	'series-1gen-ajustement': {
 		dossier: 'scripts/questions/1gen-series-ajustement-publies',
 		cibles: SERIES_1GEN_AJUSTEMENT
+	},
+	'series-1gen-second-degre': {
+		dossier: 'scripts/questions/1gen-series-second-degre-erreurs',
+		cibles: SERIES_1GEN_SECOND_DEGRE
 	},
 	'racine-carree-erreurs-3': {
 		dossier: 'scripts/questions/3-series-racine-carree-publies',

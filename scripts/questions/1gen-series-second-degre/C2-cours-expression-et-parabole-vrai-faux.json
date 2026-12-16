@@ -1,0 +1,326 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-024"
+	},
+	"title": "Expression et parabole : vrai ou faux",
+	"description": "Vrai ou faux : orientation selon le signe de a ; ax² + c coupe l'axe des ordonnées en c ; a(x − x1)(x − x2) coupe l'axe des abscisses en x1 et x2 (piège : −x1 et −x2)",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La courbe de $f(x)={{a}}x^2+{{c}}$ est une parabole tournée vers le bas.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..-2"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$a={{a}}<0$ : la parabole est tournée $\\textcolor{{{color:primary.0}}}{\\text{vers le bas}}$."
+				]
+			},
+			"hint": "Regarde le signe de a, la valeur en 0, ou les valeurs qui annulent les facteurs."
+		},
+		{
+			"statement": "La courbe de $f(x)={{a}}x^2+{{c}}$ est une parabole tournée vers le bas.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$a={{a}}>0$ : la parabole est tournée $\\textcolor{{{color:primary.0}}}{\\text{vers le haut}}$. Le signe de $c$ ne change pas son orientation."
+				]
+			},
+			"hint": "Regarde le signe de a, la valeur en 0, ou les valeurs qui annulent les facteurs."
+		},
+		{
+			"statement": "La courbe de $f(x)={{a}}x^2+{{c}}$ coupe l'axe des ordonnées au point $(0\\,;{{c}})$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$f(0)={{a}}\\times0^2+{{c}}=\\textcolor{{{color:primary.0}}}{ {{c}} }$ : la courbe passe par $(0\\,;{{c}})$."
+				]
+			},
+			"hint": "Regarde le signe de a, la valeur en 0, ou les valeurs qui annulent les facteurs."
+		},
+		{
+			"statement": "La courbe de $f(x)={{a}}x^2+{{c}}$ coupe l'axe des ordonnées au point $(0\\,;{{a}})$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$f(0)={{a}}\\times0^2+{{c}}={{c}}$ : la courbe coupe l'axe des ordonnées en $\\textcolor{{{color:primary.0}}}{(0\\,;{{c}})}$, pas en $(0\\,;{{a}})$."
+				]
+			},
+			"hint": "Regarde le signe de a, la valeur en 0, ou les valeurs qui annulent les facteurs."
+		},
+		{
+			"statement": "La courbe de $f(x)={{a}}(x-{{u}})(x+{{w}})$ coupe l'axe des abscisses aux points d'abscisses ${{u}}$ et $-{{w}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..6"
+				},
+				{
+					"name": "w",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$x-{{u}}=0$ pour $x={{u}}$ et $x+{{w}}=0$ pour $x=-{{w}}$ : la courbe coupe l'axe des abscisses en $\\textcolor{{{color:primary.0}}}{{{u}}}$ et $\\textcolor{{{color:primary.0}}}{-{{w}}}$."
+				]
+			},
+			"hint": "Regarde le signe de a, la valeur en 0, ou les valeurs qui annulent les facteurs."
+		},
+		{
+			"statement": "La courbe de $f(x)={{a}}(x-{{u}})(x+{{w}})$ coupe l'axe des abscisses aux points d'abscisses $-{{u}}$ et ${{w}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..6"
+				},
+				{
+					"name": "w",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Piège des signes : $x-{{u}}$ s'annule en $\\textcolor{{{color:primary.0}}}{{{u}}}$, et $x+{{w}}$ en $\\textcolor{{{color:primary.0}}}{-{{w}}}$."
+				]
+			},
+			"hint": "Regarde le signe de a, la valeur en 0, ou les valeurs qui annulent les facteurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"w": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"w": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"w": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"w": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

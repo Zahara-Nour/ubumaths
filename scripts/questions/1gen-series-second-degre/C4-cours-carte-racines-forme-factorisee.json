@@ -1,0 +1,46 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > racines",
+		"point": "1GEN-023"
+	},
+	"title": "Carte : racines d'une forme factorisée (1re G)",
+	"description": "Carte de cours : racines de a(x − x1)(x − x2) par le produit nul, pièges des signes ((x + 3), (4 − x)), lien avec l'axe des abscisses, sans discriminant",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelles sont les racines de $a(x-x_1)(x-x_2)$ ? Pourquoi ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un produit est nul si et seulement si **l'un de ses facteurs** est nul.",
+					"Les **racines** de $a(x-x_1)(x-x_2)$ (avec $a\\neq0$) sont donc $\\textcolor{{{color:primary.0}}}{x_1}$ et $\\textcolor{{{color:primary.0}}}{x_2}$ : $x-x_1=0$ ou $x-x_2=0$.",
+					"Attention aux signes : $(x+3)$ s'annule en $-3$ ; $(4-x)$ s'annule en $4$.",
+					"Ce sont les abscisses des points où la parabole coupe l'axe des abscisses. Aucune formule n'est nécessaire."
+				]
+			},
+			"hint": "Un produit est nul si l'un de ses facteurs l'est."
+		},
+		{
+			"statement": "Où la courbe de $f(x)=a(x-x_1)(x-x_2)$ coupe-t-elle l'axe des abscisses ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un produit est nul si et seulement si **l'un de ses facteurs** est nul.",
+					"Les **racines** de $a(x-x_1)(x-x_2)$ (avec $a\\neq0$) sont donc $\\textcolor{{{color:primary.0}}}{x_1}$ et $\\textcolor{{{color:primary.0}}}{x_2}$ : $x-x_1=0$ ou $x-x_2=0$.",
+					"Attention aux signes : $(x+3)$ s'annule en $-3$ ; $(4-x)$ s'annule en $4$.",
+					"Ce sont les abscisses des points où la parabole coupe l'axe des abscisses. Aucune formule n'est nécessaire."
+				]
+			},
+			"hint": "Résous f(x) = 0 facteur par facteur."
+		}
+	],
+	"testSpecs": []
+}

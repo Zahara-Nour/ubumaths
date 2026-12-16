@@ -1,0 +1,142 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > signe",
+		"point": "1GEN-027"
+	},
+	"title": "Méthode : signe de a(x − x1)(x − x2), les étapes",
+	"description": "Étapes à ranger pour le signe de −2(x − 1)(x − 4) (racines, ordre, règle du signe de a, conclusion) ; choix de ce qu'on regarde d'abord (racines et signe de a ; pièges : développer, discriminant, a seul)",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On cherche le signe de $f(x)=-2(x-1)(x-4)$. Range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Les racines sont $1$ et $4$\n- On les place dans l'ordre dans le tableau de signes\n- $a=-2<0$ : $f(x)$ est négatif à l'extérieur des racines, positif entre elles\n- Conclusion : $f(x)>0$ pour $x\\in\\left]1\\,;4\\right[$\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"$x-1=0$ pour $x=1$ et $x-4=0$ pour $x=4$ : les $\\textcolor{{{color:primary.0}}}{\\text{racines}}$ d'abord.",
+					"On les range dans l'ordre, puis on applique la règle : signe de $a$ à l'extérieur, signe contraire entre.",
+					"$a=-2<0$ : $f(x)>0$ sur $\\left]1\\,;4\\right[$, $f(x)<0$ sur $\\left]-\\infty\\,;1\\right[\\cup\\left]4\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Les racines d'abord, puis le signe de a."
+		},
+		{
+			"statement": "On cherche le signe de $f(x)={{a}}(x+{{u}})(x-{{w}})$. Complète : on regarde d'abord ?\n\n```choix\n- ses racines, $-{{u}}$ et ${{w}}$, et le signe de $a={{a}}$\n- sa forme développée\n- son discriminant $\\Delta$\n- le signe de ${{a}}$ seulement\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..-2"
+				},
+				{
+					"name": "u",
+					"expression": "1..5"
+				},
+				{
+					"name": "w",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La forme factorisée donne tout : les $\\textcolor{{{color:primary.0}}}{\\text{racines}}$ $-{{u}}$ et ${{w}}$, et le $\\textcolor{{{color:primary.0}}}{\\text{signe de a}}$, ici négatif.",
+					"Développer fait perdre les racines ; le discriminant n'est pas utile ; le signe de $a$ seul ne dit pas où l'expression change de signe."
+				]
+			},
+			"hint": "Les racines d'abord, puis le signe de a."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Racines et signe de a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"u": "1",
+				"w": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : développer",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"u": "1",
+				"w": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : discriminant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"u": "1",
+				"w": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a seul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"u": "1",
+				"w": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
