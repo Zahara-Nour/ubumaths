@@ -80,7 +80,7 @@ function lireModeles(voitBrouillons: boolean) {
 }
 
 /** `options` (jsonb) d'un modèle, selon les marqueurs du cas. */
-function optionsDe(id: string): Record<string, boolean> | null {
+function optionsDe(id: string): Record<string, boolean | string> | null {
 	if (cartesDeCours.includes(id)) return { courseCard: true };
 	if (questionsDeCours.includes(id)) return { intent: 'course' };
 	return null;
