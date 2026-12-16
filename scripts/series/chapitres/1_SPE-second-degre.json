@@ -76,6 +76,18 @@
 			"section": "Préparation",
 			"items": [
 				{
+					"modele": "Cours : tableau de signes d'un produit",
+					"templateId": "cbee0276-193c-456b-8876-a9a7d5931dec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : signe d'un produit, vrai ou faux",
+					"templateId": "5c0ae49c-b5d5-48c2-811e-335785dafdc0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
 					"modele": "Tableau de signes d'un produit",
 					"templateId": "f0163416-0610-49cc-bf2d-83db744dbf43",
 					"quantity": 2,
