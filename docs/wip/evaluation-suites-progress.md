@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, PR des QCM sans cadre._
+_Mis à jour le 2026-12-17, après #4204._
 
-- **État** : #4203 mergée ; 2e PR : QCM sans cadre (`answer_frame_lines` à 0), graine 228 au sujet B (ex. 2 q. 1), consigne « entourer la bonne réponse » ; 3 pages par sujet ; simulation, `--essai-local`, tsgo verts.
-- **Prochaine action** : merger, puis David lance depuis le dépôt principal `pnpm tsx scripts/create-evaluation-suites-1spe.ts --publier`.
-- **En attente de David** : le `--publier` (écriture en prod = David).
+- **État** : script complet sur `main` (#4203, #4204) : 2 sujets, QCM sans cadre, graine 228 au sujet B ; PDF des sujets et corrigés mis à la disposition de David (page privée claude.ai). Rien encore en prod.
+- **Prochaine action** : David relit les PDF puis lance depuis le dépôt principal `pnpm tsx scripts/create-evaluation-suites-1spe.ts --publier` (2 fiches brouillons).
+- **En attente de David** : sa relecture et le `--publier` (écriture en prod = David).
 - **Pièges** : `data/` ignoré par git (PDF refaits par la simulation) ; un exercice figé ne suit plus son modèle ; anciens scripts de fiches sans version de fiche (L208).
-- **Worktree / branche** : `../ubumaths-wt-evaluation-suites-qcm`, `feat/evaluation-suites-qcm`.
+- **Worktree / branche** : aucun ; en rouvrir un pour toute retouche.
 
 ## Demande (2026-12-16)
 
