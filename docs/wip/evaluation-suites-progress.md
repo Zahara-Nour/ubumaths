@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, PR de l'option `--retirer`._
+_Mis à jour le 2026-12-17, après #4207._
 
-- **État** : #4203, #4204 mergées ; #4205 (cases à cocher) en CI. David a lancé `--publier` AVANT le merge de #4205 : fiches prod `268452e4` (A) et `073dd918` (B) en lettres « à entourer », brouillons, 0 distribution. 4e PR : option `--retirer [--confirmer]` (+ `--local`), testée en local, liste prod vérifiée (2 fiches, 8 exercices).
-- **Prochaine action** : merger #4205 puis cette PR ; David lance depuis le dépôt principal `--retirer --confirmer` puis `--publier`.
-- **En attente de David** : cases à cocher par défaut pour toutes les séries figées ? (réponse « oui pour les cases à cocher dans les questions QCM » : lue pour cette évaluation ; à reposer pour le défaut) ; les deux commandes en prod.
-- **Pièges** : lancer `--publier` seulement APRÈS le merge (le dépôt principal suit `main`) ; `data/` ignoré par git ; L208.
-- **Worktree / branche** : `../ubumaths-wt-evaluation-suites-retirer`, `feat/evaluation-suites-retirer` (sur la branche de #4205, à rebaser sur `main`).
+- **État** : tout sur `main` (#4203, #4204, #4205 cases à cocher, #4207 `--retirer`). En prod : les fiches `268452e4` (A) et `073dd918` (B), version « lettres à entourer », brouillons, 0 distribution, à remplacer.
+- **Prochaine action** : David lance depuis le dépôt principal `pnpm tsx scripts/create-evaluation-suites-1spe.ts --retirer --confirmer` puis `--publier` ; vérifier ensuite en lecture (cases ☐ dans les énoncés, `answer_frame_lines` 0/5).
+- **En attente de David** : les deux commandes ; cases à cocher par défaut pour toutes les séries figées ? (non tranché : option, lettres par défaut).
+- **Pièges** : lancer seulement depuis `main` à jour ; `data/` ignoré par git ; L208.
+- **Worktree / branche** : aucun.
 
 ## Demande (2026-12-16)
 
