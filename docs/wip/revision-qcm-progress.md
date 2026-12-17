@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-- **État** : relevé fait (2026-12-17), **phase 0 posée à David**, rien codé.
-- **Prochaine action** : attendre ses réponses aux questions Q1 à Q5 (§ Phase 0), puis écrire
-  les tests (rouges) et coder.
-- **En attente de David** : Q1 à Q5 de la phase 0.
-- **Pièges** : le QCM des séries existe (`asChoiceInstance`) : le reprendre. **Une** erreur prévue
-  suffit pour un QCM (2 choix), pas deux. La révision tire une variation au hasard à chaque carte.
+- **État** : phase 0 **validée** par David (2026-12-17, recommandations Q1 à Q5). Code en cours,
+  PR unique.
+- **Prochaine action** : tests rouges (tirage QCM côté serveur, `answeredAsChoice` au submit),
+  puis code (§ Plan), revue `code-reviewer` + `security-auditor`, vérification à l'écran.
+- **En attente de David** : rien.
+- **Pièges** : le QCM des séries existe (`asChoiceInstance`, `seedForVariation`) : le reprendre.
+  **Une** erreur prévue suffit (2 choix). La révision tire une variation au hasard par carte.
 - **Worktree** : `../ubumaths-wt-revision-qcm`, branche `feat/revision-qcm`.
 
 ## Origine
@@ -78,7 +79,9 @@ pourraient pas** se poser en QCM. Ce qu'elles deviennent est la vraie question (
 - **Q5 — Mauvais choix coché.** Le message de l'erreur prévue s'affiche sous la carte retournée,
   comme en série. Recommandation : oui.
 
-### Comportements (à valider avec Q1 à Q5)
+**Décision de David (2026-12-17)** : les cinq recommandations, (a) partout et oui à Q4, Q5.
+
+### Comportements (validés)
 
 - **Nominal** : « Lancer en QCM » → chaque carte qui le peut montre 2 à 4 choix ; un clic,
   « Valider » corrige et retourne la carte, « Suivante » envoie la note (Q4).
@@ -86,3 +89,14 @@ pourraient pas** se poser en QCM. Ce qu'elles deviennent est la vraie question (
   QCM possible → Q2 ; tirage où toutes les erreurs prévues valent la bonne réponse → Q2.
 - **Erreur** : envoi de la note en échec → message, la carte reste (comme aujourd'hui) ; le
   serveur refuse un « répondu en QCM » qui n'est pas un booléen (400).
+
+## Plan (une PR, sans migration)
+
+1. `generateSRSInstance(template, { asChoice })` (`src/lib/srs/generator.ts`) : en QCM, tire une
+   variation où `mayBeChoice` (graine par `seedForVariation`), puis `asChoiceInstance` ; aucune ou
+   tirage impossible → la question en saisie.
+2. `/api/srs/review/due` et `/api/srs/chapters/[id]/due` : `?mode=qcm` (Zod).
+3. Les deux `submit` : `answeredAsChoice` (booléen, optionnel) → réussite ramenée à « Difficile »,
+   trace `answered_as_choice` (`recordSrsReviewAttempt`).
+4. `ReviewAnswerMode` `'choice'` (`?mode=qcm`), `ReviewLaunchButtons` « Lancer en QCM » aux trois
+   endroits, `ReviewSession` : en QCM, la carte se répond comme en saisie.
