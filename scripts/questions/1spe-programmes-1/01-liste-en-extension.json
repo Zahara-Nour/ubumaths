@@ -42,5 +42,8 @@
 			},
 			"hint": "Que vaut $x^0$ ? Et attention : en Python, $x^2$ s'écrit `x**2`, pas `x * 2`."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -252,5 +252,8 @@
 				"expectedErrorMessage": "Un doublement de trop : la boucle s'arrête dès que c atteint le seuil."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

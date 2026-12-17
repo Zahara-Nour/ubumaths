@@ -260,5 +260,8 @@
 				"expectedErrorMessage": "Tu as divisé aussi le coefficient de $k$ : seul le nombre qui multiplie $y$ disparaît."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

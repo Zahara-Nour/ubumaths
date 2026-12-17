@@ -44,5 +44,8 @@
 			},
 			"hint": "Une permutation utilise chaque position une fois et une seule : quelles conditions sur `a`, `b` et `c` ?"
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

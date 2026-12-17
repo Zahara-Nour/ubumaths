@@ -175,5 +175,8 @@
 			"description": "Erreur : ln 3",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

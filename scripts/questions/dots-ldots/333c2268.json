@@ -47,5 +47,8 @@
 				]
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -290,5 +290,8 @@
 				"expectedErrorMessage": "Compare les décimaux chiffre à chiffre : 0,42 est plus petit que 0,5, même si 42 est plus grand que 5."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -218,5 +218,8 @@
 			"description": "Erreur : croissante",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

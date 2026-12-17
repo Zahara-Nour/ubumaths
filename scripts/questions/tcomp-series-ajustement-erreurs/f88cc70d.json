@@ -282,5 +282,8 @@
 				"expectedErrorMessage": "On demande la somme des carrés des écarts : ne divise pas par le nombre de points."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

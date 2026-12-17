@@ -267,5 +267,8 @@
 				"expectedErrorMessage": "Le pion avance plus souvent qu'il ne recule : sa position moyenne n'est pas nulle."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

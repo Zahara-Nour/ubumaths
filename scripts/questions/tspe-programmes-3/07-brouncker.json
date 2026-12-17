@@ -44,5 +44,8 @@
 			},
 			"hint": "On met à jour `s` avant de la ranger dans la liste."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

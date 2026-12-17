@@ -53,5 +53,8 @@
 			},
 			"hint": "La boucle continue tant que le dé ne donne pas `k` : en Python, « différent de » s'écrit `!=`."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

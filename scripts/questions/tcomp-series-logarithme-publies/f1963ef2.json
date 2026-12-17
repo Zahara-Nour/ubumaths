@@ -471,5 +471,8 @@
 			"description": "F7 : premier terme oublié",
 			"variationIndex": 3
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

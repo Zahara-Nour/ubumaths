@@ -43,5 +43,8 @@
 			},
 			"hint": "La mise est payée une fois par partie, pas une fois par valeur possible."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

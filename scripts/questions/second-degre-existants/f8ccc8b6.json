@@ -164,7 +164,7 @@
 		}
 	],
 	"options": {
-		"courseQuestion": true
+		"intent": "course"
 	},
 	"testSpecs": [
 		{

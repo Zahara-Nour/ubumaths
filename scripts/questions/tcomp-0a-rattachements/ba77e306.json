@@ -8,8 +8,8 @@
 	"status": "published",
 	"shared": {},
 	"options": {
-		"courseCard": true,
-		"courseQuestion": true
+		"intent": "course",
+		"courseCard": true
 	},
 	"variations": [
 		{

@@ -49,5 +49,8 @@
 			},
 			"hint": "Le `while` porte sur le contraire de la condition d'arrêt « écart < `eps` »."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

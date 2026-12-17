@@ -242,5 +242,8 @@
 			"description": "Erreur : inchangé",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

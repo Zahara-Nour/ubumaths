@@ -292,5 +292,8 @@
 				"expectedErrorMessage": "Tu as oublié la racine carrée : chaque segment mesure la racine de la somme des carrés de ses écarts horizontal et vertical."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

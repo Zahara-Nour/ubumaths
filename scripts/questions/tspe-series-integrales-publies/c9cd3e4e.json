@@ -218,5 +218,8 @@
 			"description": "Erreur : 1/4",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

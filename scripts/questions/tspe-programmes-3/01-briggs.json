@@ -59,5 +59,8 @@
 			},
 			"hint": "Le facteur $2^k$ change à chaque tour : il dépend de `k`, pas de `n`."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -66,5 +66,8 @@
 				]
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

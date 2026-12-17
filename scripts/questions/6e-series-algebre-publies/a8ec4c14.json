@@ -435,5 +435,8 @@
 			"description": "Carré : seulement le programme ↻",
 			"variationIndex": 5
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

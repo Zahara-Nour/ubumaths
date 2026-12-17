@@ -197,5 +197,8 @@
 				"expectedErrorMessage": "Tu as donné $1 - P\\left( X > 3 \\right)$ : la propriété d'absence de mémoire donne $P\\left( X > 3 \\right)$ lui-même."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "course"
+	}
 }

@@ -65,5 +65,8 @@
 			},
 			"hint": "Le `k`-ième impair (en comptant à partir de $k = 0$) est $2k + 1$."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -8,7 +8,7 @@
 	"status": "published",
 	"shared": {},
 	"options": {
-		"courseQuestion": true
+		"intent": "method"
 	},
 	"variations": [
 		{

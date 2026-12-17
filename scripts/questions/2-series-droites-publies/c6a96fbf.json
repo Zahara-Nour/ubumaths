@@ -487,5 +487,8 @@
 				"expectedErrorMessage": "Tu as changé le signe des deux nombres : développe chaque produit avec son signe, le signe $-$ devant le second compris."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

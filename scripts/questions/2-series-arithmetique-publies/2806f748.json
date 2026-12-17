@@ -228,5 +228,8 @@
 				"expectedErrorMessage": "Tu as compté les tours de boucle : la fonction renvoie $m$, pas le nombre de tours."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

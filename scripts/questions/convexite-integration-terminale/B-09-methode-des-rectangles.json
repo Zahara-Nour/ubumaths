@@ -277,6 +277,7 @@
 		}
 	],
 	"options": {
+		"intent": "algorithm",
 		"constraints": {
 			"spaces": "off"
 		}

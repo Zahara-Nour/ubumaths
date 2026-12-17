@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.155.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.154.0...v0.155.0) (2026-12-17)
+
+### ✨ Features
+
+- **questions:** retrait de courseQuestion, l'intention seule compte (ADR 0057, PR 3) ([1aa87d4](https://github.com/Zahara-Nour/ubumaths/commit/1aa87d4e5862d112abb64222a1b5bf9310216a07))
+
+### 🐛 Bug Fixes
+
+- **scripts:** garde de base non migree, paquets de 100 ids (revue PR 3) ([b584127](https://github.com/Zahara-Nour/ubumaths/commit/b5841275778f7793e405f59968852491e6f2a66c))
+
+### 📚 Documentation
+
+- **systeme:** en clair du tuteur IA, une capture ([c77dc32](https://github.com/Zahara-Nour/ubumaths/commit/c77dc32f646b92227efcdd33b135096c5f3aa970))
+- **wip:** clôture du chantier aujourd-hui, journal archivé ([95b0e41](https://github.com/Zahara-Nour/ubumaths/commit/95b0e414499673c6e231e7565af8328f47fedd2c))
+- **wip:** intention-modele, CI de [#4206](https://github.com/Zahara-Nour/ubumaths/issues/4206) verte ([d97e71d](https://github.com/Zahara-Nour/ubumaths/commit/d97e71dae7e0529c36ed83ae28e3851816f31dff))
+- **wip:** intention-modele, PR 3 ouverte en brouillon ([#4206](https://github.com/Zahara-Nour/ubumaths/issues/4206)) ([b3a41b7](https://github.com/Zahara-Nour/ubumaths/commit/b3a41b73ba07befdf072e379256640cf05022a05))
+- **wip:** intention-modele, reprendre ici apres [#4206](https://github.com/Zahara-Nour/ubumaths/issues/4206) ([1715dab](https://github.com/Zahara-Nour/ubumaths/commit/1715dab74e899994035d5a55c9d039e7c2f30ecf))
+
 ## [0.154.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.153.0...v0.154.0) (2026-12-17)
 
 ### ✨ Features

@@ -125,7 +125,7 @@ describe('R4 : question de cours', () => {
 		const cours = await render(QuestionCard, {
 			interactive: true,
 			instance: instanceOf('Définition d’un pourcentage.', ['6'], {
-				options: { courseQuestion: true }
+				options: { intent: 'course' }
 			})
 		});
 		await expect.poll(() => cours.container.textContent).toContain('pourcentage');
@@ -136,7 +136,7 @@ describe('R4 : question de cours', () => {
 		const { container } = await render(QuestionCard, {
 			interactive: true,
 			instance: instanceOf('Définition d’un pourcentage.', ['6'], {
-				options: { courseQuestion: true }
+				options: { intent: 'course' }
 			})
 		});
 		await expect.poll(() => container.textContent).toContain('pourcentage');
@@ -147,7 +147,7 @@ describe('R4 : question de cours', () => {
 		const { container } = await render(QuestionCard, {
 			interactive: true,
 			instance: instanceOf('Le [quotient]{.def} d’un pourcentage.', ['6'], {
-				options: { courseQuestion: true }
+				options: { intent: 'course' }
 			})
 		});
 		await expect.poll(() => words(container)).toEqual(['quotient']);

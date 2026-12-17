@@ -203,5 +203,8 @@
 			"description": "Sortie : dire",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

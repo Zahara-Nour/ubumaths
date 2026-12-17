@@ -437,5 +437,8 @@
 				"avance de 1, pivote à gauche, avance de 3, pivote à droite, avance de 2, pivote à gauche, avance de 3, pivote à droite, avance de 1"
 			]
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

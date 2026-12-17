@@ -247,5 +247,8 @@
 			"description": "Erreur : écart type",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

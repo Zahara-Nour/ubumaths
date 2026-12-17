@@ -505,5 +505,8 @@
 				"expectedErrorMessage": "Le programme soustrait les deux produits : ne les additionne pas."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

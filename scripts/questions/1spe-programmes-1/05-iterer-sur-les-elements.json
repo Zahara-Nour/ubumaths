@@ -43,5 +43,8 @@
 			},
 			"hint": "Par quelle valeur faut-il commencer un produit ? Pas par $0$."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }
