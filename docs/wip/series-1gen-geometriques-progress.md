@@ -2,16 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, lot écrit, PR ouverte._
+_Mis à jour le 2026-12-17, PR #4210 (lot) mergée, PR de rangement ouverte._
 
-- **État** : phases 0 validées par David (« oui », 2026-12-17) ; 9 neufs écrits (`series-1gen-geometriques.py`,
-  specs vertes, essai local) ; lot `-erreurs` (12 publiés, 78 erreurs prévues, specs vertes) ; PR du lot ouverte ·
-  **Prochaine action** : PR mergée → worktree `<sujet>-rangement` depuis `origin/main`, brouillons créés en prod par
-  David (`create-questions --dir <worktree de rangement>/scripts/questions/1gen-series-geometriques --publier`),
-  migration de rangement, `update-published-questions --lot series-1gen-geometriques --publier` (David), relecture
-  dans `/dev/modeles` · **En attente de David** : rien avant le merge · **Pièges** : modèle de chapitre en brouillon,
-  lié à 0 chapitre de classe ; titres des groupes déjà pris au ch. 1 → partie courte dans les titres ·
-  **Worktree** : `../ubumaths-wt-series-1gen-geometriques` (branche `feat/series-1gen-geometriques`).
+- **État** : lot sur `main` (PR #4210) ; 9 brouillons créés en prod par David (ids écrits sur la branche de
+  rangement) ; migration de rangement `20261217094841_…_geometriques_rangement_tags` générée, test d'intégration
+  vert ; PR de rangement ouverte · **Prochaine action** : merge → `migration list --linked`, puis `db:migrate`
+  (David) ; relecture des 9 brouillons dans `/dev/modeles?noeud=1_GEN&statut=draft` ; `publier-lot.ts --dir
+scripts/questions/1gen-series-geometriques --publier` (David) ; puis fichier des séries (worktree `<sujet>-fichier`)
+  · **En attente de David** : `update-published-questions --lot series-1gen-geometriques --publier` depuis le dépôt
+  principal (12 publiés) · **Pièges** : modèle de chapitre en brouillon, lié à 0 chapitre de classe ; titres des
+  groupes déjà pris au ch. 1 → partie courte dans les titres · **Worktree** :
+  `../ubumaths-wt-series-1gen-geometriques-rangement` (branche `feat/series-1gen-geometriques-rangement`).
 
 ---
 
@@ -172,3 +173,5 @@ les erreurs de décalage se prévoient).
   par variation sans collision (gardes `{{if}}` : 0b5c3db6 v1, v2, e8f08a19 v1, 7314d829, e0f3ac2f v1, f15045ec v1),
   contrôle « seuls `expectedErrors` et `testSpecs` changent » OK, simulation prod 12 cibles. Écarts : ordre des
   erreurs changé là où la première sert de repli aux gardes ; b6753dff, écart entre 2023 et 2024.
+- 2026-12-17 : PR #4210 mergée ; 9 brouillons créés en prod par David ; migration de rangement générée (9 rangés),
+  test d'intégration vert.
