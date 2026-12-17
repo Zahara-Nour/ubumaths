@@ -2545,7 +2545,9 @@ Repère : la case choix porte `fromExpectedErrors: true` ; `isAnsweredAsChoice(i
 relue en base comprise ; un QCM écrit par l'auteur : non). La trace d'une série libre le transmet
 (`buildSeriesTrace` → `answered_as_choice`, formes où l'on tape, réponse donnée ou non) ; en contrôle, le
 serveur le lit sur la copie figée. Réussite en QCM = demi-réussite pour la révision espacée
-([srs.md](srs.md)) ; le suivi des points du programme la compte comme une réussite (Q1, 2026-11-22).
+([srs.md](srs.md)) ; la révision « Lancer en QCM » (chantier `revision-qcm`) pose de même ses questions
+en QCM (`generateSRSInstance(template, { asChoice: true })`, variation où `mayBeChoice` tirée de
+préférence) ; le suivi des points du programme la compte comme une réussite (Q1, 2026-11-22).
 Réglage proposé au prof (panier, éditeur de série) seulement pour une variation qui peut se poser en
 QCM : `mayBeChoice(variation)` lit le modèle seul (une case, erreurs prévues, pas de veto), puis
 `canBeChoice(instance)` tranche sur l'exemple tiré de la variation (mêmes conditions que le tirage).

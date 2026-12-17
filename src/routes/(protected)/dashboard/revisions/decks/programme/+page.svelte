@@ -8,7 +8,11 @@
 	 * Cf. docs/systeme/srs.md §5.2
 	 */
 
-	import { notionHref, studySessionHref } from '#lib/navigation/return-links.ts';
+	import {
+		notionHref,
+		studySessionHref,
+		type ReviewAnswerMode
+	} from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import ReviewLaunchButtons from '#lib/components/srs/ReviewLaunchButtons.svelte';
@@ -101,7 +105,7 @@
 				{@const Icon = sectionIconMap[section.badge]}
 				{@const iconClass = sectionColorMap[section.badge]}
 				{@const stateFilter = sectionStateFilter[section.badge]}
-				{@const sessionHref = (mode: 'flash' | 'typing') =>
+				{@const sessionHref = (mode: ReviewAnswerMode) =>
 					data.deckId
 						? studySessionHref(data.deckId, { states: stateFilter, from: 'programme', mode })
 						: '#'}
@@ -119,6 +123,7 @@
 								size="sm"
 								flashHref={sessionHref('flash')}
 								typingHref={sessionHref('typing')}
+								choiceHref={sessionHref('choice')}
 							/>
 						{/if}
 					</div>

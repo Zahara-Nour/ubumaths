@@ -1,6 +1,6 @@
 /**
- * Deux façons de lancer une révision (chantier `revision-saisie`) : des noms
- * explicites, chacun vers sa séance.
+ * Trois façons de lancer une révision (chantiers `revision-saisie`,
+ * `revision-qcm`) : des noms explicites, chacun vers sa séance.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -9,10 +9,11 @@ import { page } from 'vitest/browser';
 import ReviewLaunchButtons from '../ReviewLaunchButtons.svelte';
 
 describe('ReviewLaunchButtons', () => {
-	it('« Lancer en flash-cards » et « Lancer en mode saisie », chacun vers son adresse', async () => {
+	it('flash-cards, mode saisie et QCM, chacun vers son adresse', async () => {
 		await render(ReviewLaunchButtons, {
 			flashHref: '/dashboard/revisions/decks/d1/study',
-			typingHref: '/dashboard/revisions/decks/d1/study?mode=saisie'
+			typingHref: '/dashboard/revisions/decks/d1/study?mode=saisie',
+			choiceHref: '/dashboard/revisions/decks/d1/study?mode=qcm'
 		});
 		await expect
 			.element(page.getByRole('link', { name: 'Lancer en flash-cards' }))
@@ -20,5 +21,8 @@ describe('ReviewLaunchButtons', () => {
 		await expect
 			.element(page.getByRole('link', { name: 'Lancer en mode saisie' }))
 			.toHaveAttribute('href', '/dashboard/revisions/decks/d1/study?mode=saisie');
+		await expect
+			.element(page.getByRole('link', { name: 'Lancer en QCM' }))
+			.toHaveAttribute('href', '/dashboard/revisions/decks/d1/study?mode=qcm');
 	});
 });

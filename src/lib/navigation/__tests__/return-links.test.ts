@@ -188,6 +188,15 @@ describe('session de révision', () => {
 		expect(reviewModeOf(params('mode=autre'))).toBe('flash');
 		expect(reviewModeOf(params('mode=SAISIE'))).toBe('flash');
 	});
+
+	it('séance en QCM (chantier `revision-qcm`) : `mode=qcm`, aller et retour', () => {
+		expect(studySessionHref('d1', { mode: 'choice' })).toBe(
+			'/dashboard/revisions/decks/d1/study?mode=qcm'
+		);
+		expect(chapterRevisionHref('c1', 'choice')).toBe('/dashboard/revisions/chapitres/c1?mode=qcm');
+		expect(reviewModeOf(params('mode=qcm'))).toBe('choice');
+		expect(reviewModeOf(params('mode=QCM'))).toBe('flash');
+	});
 });
 
 describe('« Quitter » un test d’automatismes', () => {

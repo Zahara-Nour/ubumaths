@@ -19,6 +19,8 @@
  *   L6 : une question de cours n'y entre jamais).
  * - Coup de pouce ouvert (`withHelp`, idée 5 du chantier `idees-format`) :
  *   « Réussi » devient « Difficile » (`helpedGrade`), trace « avec indice ».
+ * - Répondu en QCM (`answeredAsChoice`, chantier `revision-qcm`) : de même,
+ *   « Difficile », trace « répondu en QCM ».
  */
 
 import { error } from '@sveltejs/kit';
@@ -56,9 +58,9 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 	}
 
 	const { chapterId } = paramsValidation.data;
-	const { templateId, timeSpent, withHelp } = bodyValidation.data;
-	// Coup de pouce ouvert : demi-réussite (« Difficile »), jamais une note plus haute
-	const grade = helpedGrade(bodyValidation.data.grade, withHelp);
+	const { templateId, timeSpent, withHelp, answeredAsChoice } = bodyValidation.data;
+	// Coup de pouce ouvert ou QCM : demi-réussite (« Difficile »), jamais une note plus haute
+	const grade = helpedGrade(bodyValidation.data.grade, withHelp || answeredAsChoice);
 	const supabase = locals.supabase;
 	const now = new Date();
 
@@ -99,7 +101,8 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		user.id,
 		templateId,
 		grade,
-		withHelp
+		withHelp,
+		answeredAsChoice
 	);
 
 	return Response.json({

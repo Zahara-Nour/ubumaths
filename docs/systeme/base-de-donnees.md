@@ -280,7 +280,8 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   **Répondu en QCM** (`20261121234509`, idée 4 du chantier `idees-format`) : `answered_as_choice`,
   faux par défaut, vrai quand l'élève a répondu en QCM à une case que le prof a mise « en QCM » ;
   CHECK : seulement en `source = 'auto'` et en `typing` / `mock_test` / `number_race` /
-  `evaluation`.
+  `evaluation`, ou en révision (`source = 'student_self'`, lieu `review` : « Lancer en QCM »,
+  `20261217094730`, chantier `revision-qcm`).
   **Purge de fin d'année** (L6, `20261111224115`) : chaque dimanche (tâche pg_cron
   `rgpd-retention-cleanup`, hors migrations : non vérifié le 2026-12-08), `purge_trace_answers()`
   (appelée par `run_cleanup_expired_data`, exécutable par `service_role` seul) remet `answer_parts` et `part_verdicts` à
