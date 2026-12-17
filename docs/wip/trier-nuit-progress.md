@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, tri de la nuit du 2026-12-17 (PR `test/verifs-nuit-2026-12-17`)._
+_Mis à jour le 2026-12-17, tri de la nuit du 2026-12-17 mergé (#4214)._
 
 - **État** : nuit du 2026-12-17 triée : 5 rouges nouveaux, un seul test (`suivi-paquet8` #2705 #2708), périmé par #4196 (boutons « Lancer en flash-cards / saisie / QCM »). Recalé, vert sur Chrome, Firefox, Android. Les ~100 autres rouges sont ceux de la nuit du 16, la nuit a joué 4e2e2de809, d'avant #4185.
-- **Prochaine action** : merger la PR du 17, puis lire la nuit du 2026-12-18 : les rouges recalés par #4185 doivent être verts, WebKit compris (`figures` #1341, `seances-paquet6` #2550 recalés pour WebKit seul) ; `gamification` #1587 (décor vieilli).
+- **Prochaine action** : lire la nuit du 2026-12-18 : les rouges recalés par #4185 doivent être verts, WebKit compris (`figures` #1341, `seances-paquet6` #2550 recalés pour WebKit seul) ; `gamification` #1587 (décor vieilli).
 - **En attente de David** : la fenêtre tmux `main:13 trier-nuit-2026-12-15` est toujours ouverte : tant qu'elle vit, la nuit n'ouvre plus le tri (« trier-nuit-2026-12-15 encore ouvert », nuits du 16 et du 17). La fermer si elle ne sert plus. #1748 (`operations`) reste rouge : vrai défaut E113, à ne pas retrier.
 - **Pièges en cours** : changer `profiles.grade` efface la déclaration d'âge (trigger du consentement). Le décor du `db:neuf` se lit en base, jamais en dur. WebKit interdit de jour. Un second essai ne rejoue que le test rouge d'un bloc série : son rouge peut venir du test d'avant, non rejoué.
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-17`, `test/verifs-nuit-2026-12-17` (retirés par `pr:merger`).
+- **Worktree / branche** : aucun (celui du 2026-12-17 retiré par `pr:merger`) ; la nuit suivante crée `../ubumaths-wt-trier-nuit-<date>`.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
