@@ -16,9 +16,13 @@ verifie: 2026-12-08
 > rejouable**. Décision de David du 2026-11-24 (journal :
 > [ecarts-a-trier-progress.md](../archive/wip/ecarts-a-trier-progress.md)).
 
-Ce qui n'y va pas : les vérifications à faire à l'écran
-([verifications-manuelles.md](../wip/verifications-manuelles.md)) sont des choses à regarder, pas
-des défauts. Une vérification qui échoue produit un écart, qui entre ici.
+Ce qui n'y va pas : les vérifications que **seul David** peut faire (vrai téléphone, imprimante,
+prod connectée, service extérieur, relecture de contenu) vivent dans
+[verifications-manuelles.md](../wip/verifications-manuelles.md) : ce sont des choses à regarder, pas
+des défauts. Une vérification qui échoue produit un écart, qui entre ici. Une vérification qu'une
+**session** peut faire elle-même (en local, `pnpm voir`, Chrome, `pdftoppm`) et qu'elle ne fait pas
+tout de suite n'y va pas non plus : elle entre ici comme écart **E**, preuve « à la main », pour
+qu'un lot la prenne (David, 2026-12-17 ; E114 à E119).
 
 ## Vue d'ensemble
 
