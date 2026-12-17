@@ -150,7 +150,6 @@ Un chantier qui finit sans corriger un de ses écarts le remet dans un lot.
 | T15      | Ranger les 6 DPA dans son Drive, relire `conformite/violation-de-donnees.md`.                                                                                          |
 | D42      | Relire trois passages des programmes.                                                                                                                                  |
 | C13      | Relire les récits du chiffrement, puis archivage du journal.                                                                                                           |
-| L148     | `deploy:prod` (#3677, #3682) ; ensuite une session vérifie l'en-tête en prod (`curl -sI`) et barre la ligne.                                                           |
 | D53      | Trancher (suite de L188) : désigner comme sujet d'un encadré Évaluation une fiche déjà distribuée à une autre classe — refuser l'enregistrement ou seulement avertir ? |
 | M4       | Migration destructive (table `worksheet_instances`) : explication à David, `db:migrate` lancé par lui.                                                                 |
 
