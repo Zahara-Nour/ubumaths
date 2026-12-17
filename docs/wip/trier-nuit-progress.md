@@ -6,11 +6,11 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, tri de la nuit du 2026-12-16 (PR à merger par David)._
+_Mis à jour le 2026-12-17, tri de la nuit du 2026-12-16 (PR à merger par David) ; #1748 tranché : E113._
 
 - **État** : nuit du 2026-12-16 triée : 78 rouges nouveaux, 22 tests ; presque tous périmés par le chantier `corrections-modeles` du 15 (carte unique, palette TinyMath, feedback retiré) ou par le décor du `db:neuf` du 14. 11 fichiers de tests recalés, PR `test/verifs-nuit-2026-12-16`.
 - **Prochaine action** : merge de la PR (`pnpm pr:merger <n>`), puis lire la nuit du 2026-12-17 : WebKit des tests recalés de jour (`figures` #1341 et `seances-paquet6` #2550 recalés pour WebKit seul, jamais rejoués) ; `gamification` #1587 (décor vieilli, se saute seul après 3 jours).
-- **En attente de David** : #1748 (`operations`) : une opération à trous laissée incomplète dit maintenant « Ta réponse : …… » au lieu de « Tu n'as rien répondu. » (l'élève a pourtant tapé « 15 ») ; voulu, ou défaut ? Test laissé rouge.
+- **En attente de David** : le merge de la PR #4185. #1748 (`operations`) reste rouge : vrai défaut E113 (tranché par David le 2026-12-17), à ne pas retrier.
 - **Pièges en cours** : changer `profiles.grade` efface la déclaration d'âge (trigger du consentement) : une 2nde sans déclaration voit « As-tu 15 ans ou plus ? » par-dessus la page. Le décor du `db:neuf` (classes, Palotins, races de Mathoux) se lit en base, jamais en dur. WebKit interdit de jour.
 - **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-16`, `test/verifs-nuit-2026-12-16` (retirés par `pr:merger`).
 
@@ -71,10 +71,12 @@ main. Rejoués sur e9c25dc19c (Chrome, Firefox, Android ; WebKit jamais de jour)
   test** : la vidéo YouTube de la démo charge sans fin (trace : `googlevideo.com/videoplayback`
   jusqu'au bout), `networkidle` jamais atteint. Attente sur le bouton, clic recliqué jusqu'à
   l'hydratation ; vert 2 × 2 (Chrome, Firefox).
-- **operations #1748** (cinq navigateurs) : **question**. `0,05 × 0,3` saisi « _ _ , _ 1 5 » :
-  le verso disait « Tu n'as rien répondu. », il dit maintenant « Ta réponse : …… » (rien, alors
-  que l'élève a tapé 1 et 5), depuis dfc37bb222 / aabee66f48. Reproduit seul. Ni l'un ni l'autre
-  ne montre ce que l'élève a tapé : voulu ? Test laissé rouge.
+- **operations #1748** (cinq navigateurs) : **vrai défaut, E113** (question tranchée par David
+  le 2026-12-17). `0,05 × 0,3` saisi « _ _ , _ 1 5 » : le verso disait « Tu n'as rien répondu. »,
+  il dit maintenant « Ta réponse : …… » (rien, alors que l'élève a tapé 1 et 5), depuis
+  dfc37bb222 / aabee66f48. Reproduit seul (Chrome, capture du verso le 2026-12-17).
+  `operationStudentLatex` prévoit le résultat posé ou « (rien calculé) » mais n'est pas atteinte.
+  Test laissé rouge jusqu'au correctif.
 - **figures #1341** (Safari) : **défaut du test, course WebKit** : la page resynchronise ses
   filtres par une navigation qui interrompt le `goto` suivant (« interrupted by another
   navigation »). Chaque adresse laissée au repos (`networkidle`) avant la suivante ; la nuit dira.
