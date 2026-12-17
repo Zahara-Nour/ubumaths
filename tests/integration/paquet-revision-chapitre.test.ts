@@ -128,7 +128,9 @@ async function call(
 }
 
 function due(person: Person | null, chapterId: string) {
-	return call(() => dueRoute({ locals: buildLocals(person), params: { chapterId } } as never));
+	// `url` : la route lit `?mode=qcm` (chantier `revision-qcm`) ; séance ordinaire ici
+	const url = new URL(`http://localhost/api/srs/chapters/${chapterId}/due`);
+	return call(() => dueRoute({ locals: buildLocals(person), params: { chapterId }, url } as never));
 }
 
 function submit(person: Person | null, chapterId: string, body: unknown) {
