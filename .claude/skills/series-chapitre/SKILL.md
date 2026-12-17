@@ -437,6 +437,14 @@ Pièges propres à ces modèles :
 - Message d'erreur prévu : `$i$` (un indice, un compteur) est lu comme le nombre imaginaire et la spec reste rouge ;
   nommer la variable autrement (`$k$`). `\sqrt{ 20 }` est réécrit `\sqrt{20}` : recopier le message « obtenu »
   (Racine carrée de 3e, 2026-12-15).
+- **Modèles empruntés à un niveau plus large** (1re spé → 1re G) : lire leurs **tirages**, pas seulement leurs titres,
+  avant de faire valider la composition. Le BO de 1re G ne veut que des suites géométriques à termes strictement
+  positifs ; six modèles de 1re spé retenus tiraient des raisons ou des premiers termes négatifs, écartés après la
+  validation et remplacés par un modèle neuf, ce qui a demandé un second « oui » (Suites géométriques de 1re G,
+  2026-12-17). Lire aussi leurs variables avant la phase 0 des erreurs prévues.
+- CI d'une PR rouge au Lint (`prettier --check .`) sur un fichier d'une autre session (journal) : lire si `main` l'a
+  déjà corrigé, puis `git merge -m "chore: fusion de origin/main" origin/main`, push, `pr:merger` (Suites géométriques
+  de 1re G, 2026-12-17).
 
 ## 5. Le fichier des séries
 

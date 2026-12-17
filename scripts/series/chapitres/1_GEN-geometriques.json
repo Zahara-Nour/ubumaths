@@ -6,8 +6,10 @@
 	"grade": "1_GEN",
 	"niveauxAcceptes": ["1_SPE", "1_TECHNO", "T_TECHNO", "2"],
 	"niveauxPreparation": ["2"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "8eff8c43-a4c0-4999-b8c9-c1d5e24bad00",
 			"title": "1ère G · Géométriques · Définition et sens de variation · Cours",
 			"series_type": "course",
 			"notion": "Suites géométriques",
@@ -44,6 +46,7 @@
 			]
 		},
 		{
+			"id": "9529fbce-8f92-4bac-a04a-bc292bcacca9",
 			"title": "1ère G · Géométriques · Définition et sens de variation · Méthodes",
 			"series_type": "methods",
 			"notion": "Suites géométriques",
@@ -75,6 +78,7 @@
 			]
 		},
 		{
+			"id": "c2c73292-210a-4b82-b290-1b35ed5d54d9",
 			"title": "1ère G · Géométriques · Définition et sens de variation · Applications",
 			"series_type": "applications",
 			"notion": "Suites géométriques",
@@ -111,6 +115,7 @@
 			]
 		},
 		{
+			"id": "95d0fd17-4721-41b6-abfc-9600e61a27f5",
 			"title": "1ère G · Géométriques · Terme de rang n · Cours",
 			"series_type": "course",
 			"notion": "terme général",
@@ -141,6 +146,7 @@
 			]
 		},
 		{
+			"id": "47af1eb2-dc3f-4d13-9138-58ce15860638",
 			"title": "1ère G · Géométriques · Terme de rang n · Méthodes",
 			"series_type": "methods",
 			"notion": "terme général",
@@ -158,6 +164,7 @@
 			]
 		},
 		{
+			"id": "1bd6b40d-0bcc-4b00-b0d3-4ca446865698",
 			"title": "1ère G · Géométriques · Terme de rang n · Applications",
 			"series_type": "applications",
 			"notion": "terme général",
@@ -187,6 +194,7 @@
 			]
 		},
 		{
+			"id": "a5683833-f1d9-4495-ae4a-303543b76be9",
 			"title": "1ère G · Géométriques · Représentation graphique des termes · Cours",
 			"series_type": "course",
 			"notion": "représentation graphique",
@@ -204,6 +212,7 @@
 			]
 		},
 		{
+			"id": "de2e5d1a-9d46-41f0-b7a3-50b680fdb073",
 			"title": "1ère G · Géométriques · Représentation graphique des termes · Applications",
 			"series_type": "applications",
 			"notion": "représentation graphique",
@@ -240,6 +249,7 @@
 			]
 		},
 		{
+			"id": "81f04df7-1c51-42a0-8863-26e2da8a1ddd",
 			"title": "1ère G · Suites géométriques · Bilan",
 			"series_type": "review",
 			"notion": "Suites",
@@ -355,6 +365,7 @@
 			]
 		},
 		{
+			"id": "bd651e79-c164-4cfa-957e-d22b4b572aec",
 			"title": "1ère G · Croissance exponentielle · Reconnaître et modéliser · Cours",
 			"series_type": "course",
 			"notion": "Modèles d'évolution",
@@ -391,6 +402,7 @@
 			]
 		},
 		{
+			"id": "84425c6c-503c-4cb7-b69f-d7f9498c3405",
 			"title": "1ère G · Croissance exponentielle · Reconnaître et modéliser · Méthodes",
 			"series_type": "methods",
 			"notion": "Modèles d'évolution",
@@ -429,6 +441,7 @@
 			]
 		},
 		{
+			"id": "fd39ad02-3fc3-4314-995e-89821a1b32f2",
 			"title": "1ère G · Croissance exponentielle · Reconnaître et modéliser · Problèmes",
 			"series_type": "problems",
 			"notion": "Modèles d'évolution",
@@ -479,6 +492,7 @@
 			]
 		},
 		{
+			"id": "dbaf2b0e-d1fd-4883-b6e7-d36cce9d556a",
 			"title": "1ère G · Croissance exponentielle · Seuil · Méthodes",
 			"series_type": "methods",
 			"notion": "seuil",
@@ -503,6 +517,7 @@
 			]
 		},
 		{
+			"id": "8bf40aa4-e59e-4172-8bc7-321c80e77d27",
 			"title": "1ère G · Croissance exponentielle · Seuil · Applications",
 			"series_type": "applications",
 			"notion": "seuil",
@@ -533,6 +548,7 @@
 			]
 		},
 		{
+			"id": "012d5cca-25a7-4046-a133-396445e2d4a2",
 			"title": "1ère G · Croissance exponentielle · Seuil · Problèmes",
 			"series_type": "problems",
 			"notion": "seuil",
@@ -557,6 +573,7 @@
 			]
 		},
 		{
+			"id": "7b270ef4-8683-4eba-9f3d-165ea75e3b27",
 			"title": "1ère G · Modéliser une croissance exponentielle · Bilan",
 			"series_type": "review",
 			"notion": "Modèles d'évolution",
@@ -671,6 +688,7 @@
 			]
 		},
 		{
+			"id": "e6481fb1-ffe5-4c12-b4f4-53b05e8d0c9b",
 			"title": "1ère G · Préparation · Évolutions en pourcentage",
 			"section": "Préparation",
 			"items": [
