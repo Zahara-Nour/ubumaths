@@ -47,8 +47,8 @@
  *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
  *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement,
  *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
- *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre
- *          series-2de-tableaux-croises
+ *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre,
+ *          series-2de-tableaux-croises, series-1gen-geometriques
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1276,6 +1276,23 @@ const SERIES_1GEN_SECOND_DEGRE: readonly string[] = [
 	'f95f05a0-4c66-409f-9ea3-0f9fcdd98759' // 1_GEN « Éléments caractéristiques de ax² + bx + c en résolvant f(x) = c »
 ];
 
+/** Chantier `series-1gen-geometriques` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
+ *  du chapitre « Évoluer au même taux : les suites géométriques » (1re générale) ; rien d'autre ne change */
+const SERIES_1GEN_GEOMETRIQUES: readonly string[] = [
+	'0b5c3db6-cb37-40fc-8247-12e3ace03a46', // 1_GEN « Déterminer la raison d'une suite géométrique à termes positifs »
+	'1a82af47-4609-4627-b1fb-295afa41d32b', // 1_GEN « Problème de seuil d'une évolution exponentielle, sur un graphique »
+	'27d77564-e109-4681-8a64-13a3ee1729cd', // 1_SPE « Valeur d'un placement à intérêts composés »
+	'5394f049-d2f5-4b46-a7e9-6e0c964c77f6', // 1_SPE « Cours : formule du terme général d'une suite géométrique »
+	'7314d829-b61a-4bf8-8a6a-0df9770bb60c', // 1_GEN « Problème de seuil d'une évolution exponentielle, par le calcul »
+	'92120570-1a05-4caa-a0da-5e4d3e20e897', // 1_TECHNO « Rang à partir duquel une suite dépasse une autre »
+	'aeb1389d-0805-4421-9b25-1fcb4e4f4670', // 1_SPE « Évolution en pourcentage et suite géométrique »
+	'b6753dff-47c1-40c6-8001-aebdf1e436d0', // 1_SPE « Évolution à taux constant »
+	'c4887e49-2337-4ac7-a2c9-369434868b65', // 1_GEN « Terme général d'une suite géométrique à termes positifs »
+	'e0f3ac2f-3f35-44e6-ac10-4058e12b1481', // 1_GEN « Calculer un terme d'une suite géométrique (récurrence) »
+	'e8f08a19-b417-4183-9cd3-fab7f3810211', // 1_GEN « Lire sur le nuage de points d'une suite géométrique »
+	'f15045ec-2ecd-41b5-8196-077bf3d7b3a1' // 1_GEN « Calculer un terme d'une suite géométrique (forme explicite) »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1530,6 +1547,10 @@ const LOTS: Record<string, Lot> = {
 	'series-1gen-second-degre': {
 		dossier: 'scripts/questions/1gen-series-second-degre-erreurs',
 		cibles: SERIES_1GEN_SECOND_DEGRE
+	},
+	'series-1gen-geometriques': {
+		dossier: 'scripts/questions/1gen-series-geometriques-erreurs',
+		cibles: SERIES_1GEN_GEOMETRIQUES
 	},
 	'racine-carree-erreurs-3': {
 		dossier: 'scripts/questions/3-series-racine-carree-publies',
