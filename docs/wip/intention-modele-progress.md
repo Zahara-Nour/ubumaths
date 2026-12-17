@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 à 3 en prod (v0.155.0). PR 4 (retrait de la clé `courseQuestion` en base,
-  migration `20261217094931`, destructive, + Zod strict qui la refuse) : branche
-  `feat/intention-modele-retrait-cle`, voir § 10.
-- **Prochaine action** : go de David sur la perte (§ 10) → merge → `db:migrate` AUSSITÔT (avant
-  tout `deploy:prod`). Ensuite : versement du chantier (doc durable, journal archivé).
-- **En attente de David** : go sur la migration destructive (§ 10).
-- **Pièges** : faux PostgREST des tests admin = `eq` seulement. K7-N3 rouge au hasard en CI (L206).
-  Tests du catalogue : un fichier à la fois. Un JSON de lot neuf peut encore porter
-  `courseQuestion` (5394f049, #4210) : `checkTemplate` le refuse désormais.
-- **Worktree** : `ubumaths-wt-intention-modele`.
+- **État** : PR 1 à 3 en prod (v0.155.0). PR 4 (#4213, retrait de la clé `courseQuestion`) mergée,
+  migration `20261217094931` jouée en prod le 2026-12-17 (go de David) : 0 clé restante,
+  intentions inchangées. Le code de #4213 (Zod strict refuse la clé) attend un `deploy:prod`.
+- **Prochaine action** : versement du chantier (doc durable dans `docs/systeme/`, journal archivé).
+- **En attente de David** : `deploy:prod` quand il le voudra (sans urgence : la base est propre).
+- **Pièges** : un JSON de lot qui porte encore `courseQuestion` est refusé par `checkTemplate`.
+  Le rollback de 20261217094931 ne se joue qu'avec le code d'avant #4213 en prod.
+- **Worktree** : aucun.
 
 ## 1. Décisions (David, 2026-12-16)
 
@@ -259,3 +257,5 @@ séances, évaluations, réponses, paquets : zéro). Aucun modèle n'aurait des 
   routes → ôtée sans erreur. Type `courseQuestion` retiré ; `applyIntentOption` ne l'efface plus.
 - JSON `1gen-series-geometriques-erreurs/5394f049.json` (#4210) : clé retirée.
 - Ordre : merge → `db:migrate` aussitôt → `deploy:prod` plus tard (le code en prod ne lit pas la clé).
+- Mergée (#4213) ; `db:migrate` le 2026-12-17 (seule migration en attente) ; vérifié en prod :
+  0 clé, 701 course, 437 method, 196 algorithm, 61 proof, aucun `updated_at` modifié.
