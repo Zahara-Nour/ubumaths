@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-- **État** : chantier ouvert le 2026-12-17, **rien fait** : ni relevé, ni phase 0, ni code.
-- **Prochaine action** : relevé (ce qui existe déjà, combien de modèles publiés ont des erreurs
-  prévues en prod, MCP Supabase en lecture), puis **phase 0** : comportements et questions à David,
-  en mots simples avec un exemple. Ne rien coder avant ses réponses.
-- **En attente de David** : rien encore.
-- **Pièges** : le QCM des séries existe déjà (idée 4 d'`idees-format`) : le reprendre, ne pas le
-  refaire. La saisie en révision vient d'être livrée (#4196) : bâtir dessus.
+- **État** : relevé fait (2026-12-17), **phase 0 posée à David**, rien codé.
+- **Prochaine action** : attendre ses réponses aux questions Q1 à Q5 (§ Phase 0), puis écrire
+  les tests (rouges) et coder.
+- **En attente de David** : Q1 à Q5 de la phase 0.
+- **Pièges** : le QCM des séries existe (`asChoiceInstance`) : le reprendre. **Une** erreur prévue
+  suffit pour un QCM (2 choix), pas deux. La révision tire une variation au hasard à chaque carte.
 - **Worktree** : `../ubumaths-wt-revision-qcm`, branche `feat/revision-qcm`.
 
 ## Origine
@@ -24,8 +23,9 @@ Journal : [idees-format § Idée 4](../archive/wip/idees-format/idees-format-pro
 
 - Une case à **erreurs prévues** peut se répondre en QCM : la bonne réponse et jusqu'à 3 erreurs
   prévues, mélangées, sans doublon de valeur ; cliquer une erreur prévue affiche son message.
-- QCM seulement pour une question à **une seule case** ; **2 erreurs prévues au moins**, sinon la
-  question reste en saisie ; l'auteur peut interdire (« Jamais en QCM », `neverChoice`).
+- QCM seulement pour une question à **une seule case** `math` ; **une** erreur prévue utilisable
+  sur le tirage suffit (2 choix), aucune → la question reste en saisie ; l'auteur peut interdire
+  (« Jamais en QCM », `neverChoice`). (Le journal disait « 2 au moins » : faux, cf. `asChoiceInstance`.)
 - Réussite en QCM = **demi-réussite** pour la mémoire de révision (`answered_as_choice`).
 - Code et doc : `mayBeChoice(variation)`, `docs/systeme/questions.md` (vers les lignes 2498-2560),
   `docs/systeme/srs.md` (« Une réponse en QCM… est une demi-réussite », note ⁴).
@@ -37,11 +37,52 @@ Journal : [idees-format § Idée 4](../archive/wip/idees-format/idees-format-pro
 - La note part de `/api/srs/review/submit` (ou du chapitre), avec `withHelp` pour la
   demi-réussite ; rien encore pour « répondu en QCM ».
 
-## Questions probables de la phase 0 (à confirmer par le relevé)
+## Relevé (2026-12-17)
 
-- Troisième bouton « Lancer en QCM », ou QCM proposé dans le mode saisie quand la question s'y
-  prête ?
-- Question sans erreurs prévues assez nombreuses dans une séance en QCM : en saisie, ou en
-  flash-card ?
-- Demi-réussite : comment le `submit` de la révision la reçoit-il (comme `withHelp`, ou un champ à
-  part) ?
+**Code.** Tout l'outil existe : `asChoiceInstance(instance, seed)` change une question tirée en QCM
+(ou rend `null` : elle reste en saisie) ; `answerGrade(success, halfSuccess)` donne « Difficile » à
+une réussite en QCM. En révision, `/api/srs/review/due` tire **une variation au hasard** à chaque
+carte (`generateSRSInstance`) ; le `submit` (révision et chapitre) ne connaît que `withHelp` ; la
+trace `skill_attempts` a déjà la colonne `answered_as_choice` (séries), jamais écrite en révision.
+
+**Prod (MCP lecture, 2026-12-17).**
+
+|                                                                  | Nombre                                    |
+| ---------------------------------------------------------------- | ----------------------------------------- |
+| Modèles publiés                                                  | 4 334 (13 193 variations)                 |
+| Variations à une case avec erreur prévue, sans veto              | 2 749 (≈ 21 %)                            |
+| Modèles publiés dont au moins une variation peut se poser en QCM | ≈ 1 020                                   |
+| Modèles présents dans des paquets de révision                    | 63 (126 cartes, aucune carte personnelle) |
+| … dont aucune variation en QCM possible                          | 40                                        |
+| … dont certaines variations seulement                            | 12                                        |
+| … dont toutes les variations                                     | 11                                        |
+
+Conséquence : dans une séance « en QCM » aujourd'hui, **environ deux cartes sur trois ne
+pourraient pas** se poser en QCM. Ce qu'elles deviennent est la vraie question (Q2).
+
+## Phase 0 — questions à David (2026-12-17)
+
+- **Q1 — Comment l'élève lance un QCM.** (a) un troisième bouton « Lancer en QCM » à côté de
+  « flash-cards » et « saisie » ; (b) pas de bouton : en mode saisie, une question qui s'y prête
+  arrive d'office en QCM. Exemple : « Calcule 3 × (−4) » avec l'erreur prévue « 12 ».
+  Recommandation : (a).
+- **Q2 — Carte qui ne peut pas être en QCM dans une séance en QCM** (2 sur 3 aujourd'hui).
+  (a) en saisie ; (b) en flash-card. Exemple : « Développe (x+2)² » sans erreur prévue.
+  Recommandation : (a), comme les séries.
+- **Q3 — Modèle dont certaines variations seulement peuvent être en QCM.** (a) en séance QCM, on tire
+  de préférence une de ces variations ; (b) tirage au hasard, comme aujourd'hui, QCM seulement si
+  la variation tirée le permet. Recommandation : (a).
+- **Q4 — La note.** Juste en QCM → « Difficile » (demi-réussite, revient plus tôt), faux → « Pas
+  réussi », comme en série ; la trace dit « répondu en QCM ». Coup de pouce gardé (même règle).
+  Recommandation : oui.
+- **Q5 — Mauvais choix coché.** Le message de l'erreur prévue s'affiche sous la carte retournée,
+  comme en série. Recommandation : oui.
+
+### Comportements (à valider avec Q1 à Q5)
+
+- **Nominal** : « Lancer en QCM » → chaque carte qui le peut montre 2 à 4 choix ; un clic,
+  « Valider » corrige et retourne la carte, « Suivante » envoie la note (Q4).
+- **Limite** : carte de cours ou carte personnelle → flash-card, comme en saisie ; carte sans
+  QCM possible → Q2 ; tirage où toutes les erreurs prévues valent la bonne réponse → Q2.
+- **Erreur** : envoi de la note en échec → message, la carte reste (comme aujourd'hui) ; le
+  serveur refuse un « répondu en QCM » qui n'est pas un booléen (400).
