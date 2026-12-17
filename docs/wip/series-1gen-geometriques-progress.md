@@ -2,15 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, PR #4211 (rangement) mergée, migration en prod._
+_Mis à jour le 2026-12-17, relecture validée, fichier des séries prêt._
 
-- **État** : 9 brouillons en prod, rangés (migration `20261217094841` appliquée, vérifiée : nœud et point de chacun) ;
-  erreurs prévues des 12 publiés écrites en prod par David (vérifié) · **Prochaine action** : relecture validée →
-  `publier-lot.ts --dir scripts/questions/1gen-series-geometriques --publier` (David, dépôt principal) ; puis fichier
-  des séries (worktree `series-1gen-geometriques-fichier`, générateur depuis la composition) · **En attente de
-  David** : relecture des 9 brouillons dans `/dev/modeles?noeud=1_GEN&statut=draft` · **Pièges** : modèle de chapitre
-  en brouillon, lié à 0 chapitre de classe ; titres des groupes déjà pris au ch. 1 → partie courte dans les titres ·
-  **Worktree** : aucun (rangement mergé).
+- **État** : 9 brouillons rangés, relus et validés par David (« je valide ») ; fichier des séries
+  `scripts/series/chapitres/1_GEN-geometriques.json` généré (`series-1gen-geometriques-fichier.py` : 17 séries,
+  129 items = 125 questions + 4 cartes) ; simulation prod : seuls refus, les 9 brouillons ; essai local OK (17
+  enregistrées, rattachées, publiées ; relance sans écriture ; page du chapitre vue, 0 erreur de console) ·
+  **Prochaine action** : publication vérifiée → simulation prod → `creer-series-chapitre --publier` (David, chemins
+  absolus du worktree) → vérifier en prod, commiter les ids, PR, merge ; puis finir (journal archivé, journal
+  d'année, Préparations) · **En attente de David** : `publier-lot.ts --dir scripts/questions/1gen-series-geometriques
+--publier` (dépôt principal) · **Pièges** : modèle de chapitre en brouillon, lié à 0 chapitre de classe (0
+  publication attendue) · **Worktree** : `../ubumaths-wt-series-1gen-geometriques-fichier` (branche
+  `feat/series-1gen-geometriques-fichier`).
 
 ---
 
@@ -176,3 +179,5 @@ les erreurs de décalage se prévoient).
 - 2026-12-17 : erreurs prévues des 12 publiés écrites par David ; PR #4211 mergée (CI d'abord rouge sur un journal
   d'une autre session, corrigé sur `main`) ; migration appliquée par le `db:migrate` d'une autre session, rangement
   vérifié en prod.
+- 2026-12-17 : relecture validée par David ; fichier des séries généré (17 séries, 129 items) ; simulation prod
+  (refus : les 9 brouillons seuls) ; essai local (modèle « Suites géométriques (essai) » 9e090000…) OK.
