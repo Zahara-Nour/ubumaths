@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, après #4207._
+_Mis à jour le 2026-12-17, PR des cases à cocher par défaut._
 
-- **État** : tout sur `main` (#4203, #4204, #4205 cases à cocher, #4207 `--retirer`). En prod : les fiches `268452e4` (A) et `073dd918` (B), version « lettres à entourer », brouillons, 0 distribution, à remplacer.
-- **Prochaine action** : David lance depuis le dépôt principal `pnpm tsx scripts/create-evaluation-suites-1spe.ts --retirer --confirmer` puis `--publier` ; vérifier ensuite en lecture (cases ☐ dans les énoncés, `answer_frame_lines` 0/5).
-- **En attente de David** : les deux commandes ; cases à cocher par défaut pour toutes les séries figées ? (non tranché : option, lettres par défaut).
+- **État** : #4203, #4204, #4205, #4207 mergées ; 5e PR : cases à cocher forme par défaut des QCM (séries figées et bloc ` ```choix ` au PDF).
+- **Prochaine action** : merger ; David lance depuis le dépôt principal `--retirer --confirmer` puis `--publier` (s'il ne l'a pas déjà fait) ; vérifier ensuite en lecture (☐ dans les énoncés, `answer_frame_lines` 0/5).
+- **En attente de David** : les deux commandes en prod.
 - **Pièges** : lancer seulement depuis `main` à jour ; `data/` ignoré par git ; L208.
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : `../ubumaths-wt-serie-cases-defaut`, `feat/serie-cases-par-defaut`.
 
 ## Demande (2026-12-16)
 
@@ -75,3 +75,10 @@ David a lancé `--publier` depuis le dépôt principal pendant la CI de #4205 : 
 « lettres à entourer » (vérifié en lecture : `answer_frame_lines` [null,0,…], énoncés `**a)**`, 0
 distribution). Pour refaire avec les cases : option `--retirer` (liste, `--confirmer` supprime ; refuse
 si une fiche n'est pas un brouillon de David, est distribuée, ou si un exercice sert ailleurs).
+
+## Cases à cocher par défaut (2026-12-17)
+
+David : « oui » (cases à cocher, forme par défaut des QCM). `buildSerie` : `choix` par défaut `cases`
+(`lettres` reste en option) ; bloc ` ```choix ` hors série figée au PDF : une case par choix au lieu de
+« A) … ». Les fiches déjà en base ne changent pas (énoncés figés). Leçon : sa réponse « oui pour les
+cases à cocher dans les questions QCM » valait déjà pour le défaut ; je l'ai reposée à tort.

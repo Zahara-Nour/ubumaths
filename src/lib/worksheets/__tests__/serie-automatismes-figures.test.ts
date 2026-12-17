@@ -135,7 +135,7 @@ describe('buildSerie — figure de travail', () => {
 			expect(texte).toContain('```figure-de-travail');
 			expect(texte).not.toMatch(/case:|solution:/);
 		}
-		expect(serie.solution).toMatch(/Réponse : \*\*b\)\*\* Non/);
+		expect(serie.solution).toContain('☑ **Non**');
 		expect(generateTypst(parseMarkdown(serie.statement))).toContain('cetz.canvas');
 	});
 });
