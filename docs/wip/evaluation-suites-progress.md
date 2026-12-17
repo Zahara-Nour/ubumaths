@@ -82,3 +82,6 @@ David : « oui » (cases à cocher, forme par défaut des QCM). `buildSerie` : `
 (`lettres` reste en option) ; bloc ` ```choix ` hors série figée au PDF : une case par choix au lieu de
 « A) … ». Les fiches déjà en base ne changent pas (énoncés figés). Leçon : sa réponse « oui pour les
 cases à cocher dans les questions QCM » valait déjà pour le défaut ; je l'ai reposée à tort.
+Relecture : les scripts `create-automatismes-*` rejoués produiront désormais des cases (voulu : décision
+de David) ; les séries déjà en base restent en lettres. Un choix qui est un bloc (horloge) : case
+au-dessus du dessin, comme « A) » avant (PDF vu).

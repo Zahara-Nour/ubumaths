@@ -180,4 +180,12 @@ describe('PDF (typst) d’un bloc choix hors série figée', () => {
 		expect(typst).not.toMatch(/\*[AB]\)\*/);
 		expect(typst).not.toContain('choix');
 	});
+
+	it('un choix qui est un bloc (horloge) : la case, puis le bloc dessiné', () => {
+		const md = ['````choix', '- ```horloge', '  heure: 10 h 30', '  ```', '- b', '````'].join('\n');
+		const typst = generateTypst(parseMarkdown(md));
+		expect(typst.split(CASE_VIDE_TYPST)).toHaveLength(3);
+		expect(typst).not.toContain('Horloge indisponible');
+		expect(typst).not.toContain('heure:');
+	});
 });
