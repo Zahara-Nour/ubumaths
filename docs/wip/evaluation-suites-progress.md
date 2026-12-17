@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, après #4204._
+_Mis à jour le 2026-12-17, PR des cases à cocher._
 
-- **État** : script complet sur `main` (#4203, #4204) : 2 sujets, QCM sans cadre, graine 228 au sujet B ; PDF des sujets et corrigés mis à la disposition de David (page privée claude.ai). Rien encore en prod.
-- **Prochaine action** : David relit les PDF puis lance depuis le dépôt principal `pnpm tsx scripts/create-evaluation-suites-1spe.ts --publier` (2 fiches brouillons).
-- **En attente de David** : sa relecture et le `--publier` (écriture en prod = David).
-- **Pièges** : `data/` ignoré par git (PDF refaits par la simulation) ; un exercice figé ne suit plus son modèle ; anciens scripts de fiches sans version de fiche (L208).
-- **Worktree / branche** : aucun ; en rouvrir un pour toute retouche.
+- **État** : #4203, #4204 mergées ; 3e PR : QCM en cases à cocher (`buildSerie` option `choix: 'cases'`, case dessinée au PDF par `escapeTypst`), cadres des questions à rédiger fixés à 5 lignes ; 3 pages par sujet ; tests, check, cliquet, essai local verts.
+- **Prochaine action** : merger, puis David lance depuis le dépôt principal `pnpm tsx scripts/create-evaluation-suites-1spe.ts --publier`.
+- **En attente de David** : faire des cases le défaut de toutes les séries figées ? (aujourd'hui : option, lettres par défaut) ; le `--publier`.
+- **Pièges** : pas de crochets dans la case Typst (le corrigé ré-échappe `[ ]`) ; `data/` ignoré par git ; anciens scripts de fiches sans version de fiche (L208).
+- **Worktree / branche** : `../ubumaths-wt-serie-choix-cases`, `feat/serie-choix-cases`.
 
 ## Demande (2026-12-16)
 
@@ -58,3 +58,13 @@ chaque question**, titre « Évaluation sur les suites », **1 h**, **sans calcu
   cadre pour une question à choix (12 par sujet), cadre estimé pour les 8 autres.
 - Doublon du sujet B : « je suis ta reco » → graine 228 pour ex. 2 q. 1 (8 ; 5 ; 2 ; 1 ; −2, pas
   arithmétique), au lieu de 5 ; 10 ; 20 ; 40 ; 80.
+
+## Cases à cocher (2026-12-17)
+
+David : « je préférerais avoir des cases à cocher plutôt que des numéros ou des lettres ». Option
+`choix: 'cases'` de `buildSerie` (défaut inchangé : lettres, aucune fiche existante touchée) :
+`☐ …` à l'énoncé, `☑ **…**` au corrigé sans « Réponse : ». Le caractère ☐ de la police est trop petit
+(hauteur d'une minuscule) : `escapeTypst` le remplace par `#box(0,85 em, trait 0,6 pt)`, ☑ par la même
+boîte avec ✓. Premier essai avec `[]` : le corrigé ré-échappe les crochets → « missing argument: body » ;
+d'où une case sans crochets. Les cases grandissent un peu les lignes : sujet B sur 4 pages pour une
+ligne → cadres des questions à rédiger fixés à 5 lignes (l'estimation donnait 5 ou 8 sans cohérence).

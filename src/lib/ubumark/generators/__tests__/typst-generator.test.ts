@@ -25,6 +25,23 @@ import type {
 const corps = (typst: string) => typst.split('// ubumark: fin de l’en-tête')[1] ?? typst;
 
 describe('escapeTypst', () => {
+	it('case à cocher ☐ : une vraie case dessinée, pas le caractère (trop petit sur papier)', () => {
+		const typst = escapeTypst('☐ Oui');
+		expect(typst).not.toContain('☐');
+		expect(typst).toMatch(/^#box\(width: 0\.85em, height: 0\.85em, stroke: 0\.6pt[^)]*\) Oui$/);
+		// Sans crochets : le corrigé repasse par un échappement des crochets
+		expect(typst).not.toMatch(/[[\]]/);
+	});
+
+	it('case cochée ☑ : la même case, avec une coche', () => {
+		const typst = escapeTypst('☑ Non');
+		expect(typst).not.toContain('☑');
+		expect(typst).toContain('#box(width: 0.85em, height: 0.85em, stroke: 0.6pt');
+		expect(typst).toContain('✓');
+		expect(typst.endsWith(')) Non')).toBe(true);
+		expect(typst).not.toMatch(/[[\]]/);
+	});
+
 	it('should escape hash character', () => {
 		expect(escapeTypst('#')).toBe('\\#');
 	});
