@@ -2,6 +2,45 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.156.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.155.0...v0.156.0) (2026-12-17)
+
+### ✨ Features
+
+- **questions:** 9 modeles neufs des series des suites geometriques (1re G) ([208db94](https://github.com/Zahara-Nour/ubumaths/commit/208db94f9233677a9bde2862432f66317e547a2c))
+- **questions:** erreurs prevues de 12 modeles publies des suites geometriques (1re G) ([bf6310a](https://github.com/Zahara-Nour/ubumaths/commit/bf6310a9133653afa6135a08e344359f1df93712))
+- **questions:** ids de prod des 7 brouillons de probabilités de 2de ([006ac74](https://github.com/Zahara-Nour/ubumaths/commit/006ac74d11991270f0cedaa25d4175359a460839))
+- **questions:** rangement des 7 brouillons de probabilités de 2de ([b54aeb1](https://github.com/Zahara-Nour/ubumaths/commit/b54aeb1774a937b69d622005e5964e06eb03cbca))
+- **questions:** rangement des 9 modèles des suites géométriques (1re G) ([15c5879](https://github.com/Zahara-Nour/ubumaths/commit/15c5879cd8d6d72189933f07ce04d65a2deab187))
+- **questions:** retrait de la cle courseQuestion en base, Zod la refuse (ADR 0057) ([e50a738](https://github.com/Zahara-Nour/ubumaths/commit/e50a738bc698de62fe236c3d546fa23792b2ed32))
+- **questions:** series-seconde-probabilites, 7 modeles neufs et erreurs prevues de 9 publies ([2cb2781](https://github.com/Zahara-Nour/ubumaths/commit/2cb278197627acce5622654eb32a946495b969dd))
+- **srs:** révision en QCM, tirage, mode=qcm, répondu en QCM (en cours) ([e020f98](https://github.com/Zahara-Nour/ubumaths/commit/e020f98145a20d8620764869510252ffb9219399))
+- **srs:** trace répondu en QCM permise en révision, doc ([be957f2](https://github.com/Zahara-Nour/ubumaths/commit/be957f227174e39700ce0c76f4f54ecce828996b))
+
+### 🐛 Bug Fixes
+
+- **srs:** tirage QCM en échec, tirage ordinaire ; journal ([90a89bf](https://github.com/Zahara-Nour/ubumaths/commit/90a89bf7598ef4e5670dd9a156859031901efcb2))
+
+### 📚 Documentation
+
+- **archive:** liens du journal revision-qcm ([bfd79d5](https://github.com/Zahara-Nour/ubumaths/commit/bfd79d554b8b735c5c4050268d07e71f452eb3d4))
+- **archive:** revision-qcm clos, migration en prod ([89f1ee9](https://github.com/Zahara-Nour/ubumaths/commit/89f1ee9a50dcd8fd4a7764d8c82472bc556f81dd))
+- **ecarts:** ajout de E113 (verso d'une opération posée incomplète) ([1d7012e](https://github.com/Zahara-Nour/ubumaths/commit/1d7012ef260c7173a4bcafeddf3eb67486fdfc35))
+- **ecarts:** ajoute V315, paragraphe entre deux sous-listes rejeté après la seconde ([5dba30b](https://github.com/Zahara-Nour/ubumaths/commit/5dba30b143e8677941bf44d661dc5fade37ba3ba))
+- **wip:** espace en trop dans le journal series-seconde-probabilites (prettier) ([69779e6](https://github.com/Zahara-Nour/ubumaths/commit/69779e63305b9e2e001e3696c85c1725c6e4e313))
+- **wip:** générateur du fichier des séries de probabilités de 2de ([025de6e](https://github.com/Zahara-Nour/ubumaths/commit/025de6e825c46c98311dc31a32c18444acbe7bc9))
+- **wip:** intention-modele, PR [#4213](https://github.com/Zahara-Nour/ubumaths/issues/4213) mergée, migration jouée ([3ee75cd](https://github.com/Zahara-Nour/ubumaths/commit/3ee75cd9628efe58a0d36fde510fd856035cde02))
+- **wip:** intention-modele, PR 3 en prod (v0.155.0) ([d8bc46a](https://github.com/Zahara-Nour/ubumaths/commit/d8bc46a8b653806da6def8d6e24f35be9ec90d3e))
+- **wip:** revision-qcm, chantier ouvert ([6fa3534](https://github.com/Zahara-Nour/ubumaths/commit/6fa3534b636de3103a6f97dd70f5d15e3157493e))
+- **wip:** revision-qcm, phase 0 validée, plan ([461e027](https://github.com/Zahara-Nour/ubumaths/commit/461e027329c8f122789c378fceb8665d8bec3af9))
+- **wip:** revision-qcm, PR [#4212](https://github.com/Zahara-Nour/ubumaths/issues/4212) mergée, migration en attente ([c7a3856](https://github.com/Zahara-Nour/ubumaths/commit/c7a38565b2d94d56810531a585629e587d6c95cf))
+- **wip:** revision-qcm, relevé et phase 0 ([87c3b37](https://github.com/Zahara-Nour/ubumaths/commit/87c3b37044dfc2ef304699d479e53b916f085ab3))
+- **wip:** series-1gen-geometriques, lot ecrit ([21af0e0](https://github.com/Zahara-Nour/ubumaths/commit/21af0e026a5316dc310e496d647fb8b98f7a341f))
+- **wip:** series-seconde-probabilites, brouillons créés et rangement ([cb23266](https://github.com/Zahara-Nour/ubumaths/commit/cb232666e493aaaa222b1f7b31e67a4f779b19a0))
+- **wip:** series-seconde-probabilites, PR [#4202](https://github.com/Zahara-Nour/ubumaths/issues/4202) mergée ([e3be247](https://github.com/Zahara-Nour/ubumaths/commit/e3be2473b85b876d9903183dab9cd1ab86a96203))
+- **wip:** tri de la nuit du 2026-12-16, [#1748](https://github.com/Zahara-Nour/ubumaths/issues/1748) inscrit en E113 ([452f840](https://github.com/Zahara-Nour/ubumaths/commit/452f840f048aeab558cebbba76bb1da31ed2e414))
+- **wip:** trier-nuit, reprendre ici apres le merge de [#4185](https://github.com/Zahara-Nour/ubumaths/issues/4185) ([e7b109d](https://github.com/Zahara-Nour/ubumaths/commit/e7b109d90eb72acaf6ae375b911f82047ed14b40))
+- **wip:** trier-nuit, reprendre ici apres le merge de [#4214](https://github.com/Zahara-Nour/ubumaths/issues/4214) ([49b3534](https://github.com/Zahara-Nour/ubumaths/commit/49b3534f885242d393cfd03eff20333fc9484518))
+
 ## [0.155.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.154.0...v0.155.0) (2026-12-17)
 
 ### ✨ Features
