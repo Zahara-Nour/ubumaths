@@ -342,7 +342,7 @@ async function buildDecor(): Promise<void> {
 	await makeTemplate('carte suites', {
 		type: 'course_card',
 		variations: suites.variations,
-		options: { courseCard: true, courseQuestion: true }
+		options: { courseCard: true, intent: 'course' }
 	});
 	// Modèles de révision : rangés dans un point du programme (le Programme de l'élève ne reçoit que les modèles tagués)
 	const points = await put<{ id: string; code: string }>(

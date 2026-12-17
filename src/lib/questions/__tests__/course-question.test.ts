@@ -93,24 +93,20 @@ describe('isCourseQuestion', () => {
 // SCHÉMAS ZOD
 // ============================================================================
 
-describe('schémas : options.courseQuestion', () => {
-	it('le schéma strict du modèle accepte courseQuestion: true', () => {
-		const { id: _id, ...rest } = question({ options: { courseQuestion: true } });
+describe('schémas : ancien marqueur options.courseQuestion (retiré, ADR 0057)', () => {
+	it('le schéma strict du modèle (fichiers JSON, checkTemplate) le refuse', () => {
+		const { id: _id, ...rest } = question({
+			options: { intent: 'course', courseQuestion: true } as never
+		});
 		const parsed = questionTemplateSchema.safeParse(rest);
-		expect(parsed.success, JSON.stringify(parsed.error?.issues)).toBe(true);
+		expect(parsed.success).toBe(false);
 	});
 
-	it('le schéma des options (routes de modèles) accepte et garde courseQuestion', () => {
+	it('le schéma des options (routes de modèles) le retire sans le garder', () => {
 		const parsed = optionsSchema.safeParse({ courseQuestion: true });
 		expect(parsed.success).toBe(true);
 		if (!parsed.success) return;
-		expect(parsed.data.courseQuestion).toBe(true);
-	});
-
-	it('une valeur non booléenne est refusée', () => {
-		expect(optionsSchema.safeParse({ courseQuestion: 'oui' }).success).toBe(false);
-		const { id: _id, ...rest } = question({ options: { courseQuestion: 'oui' as never } });
-		expect(questionTemplateSchema.safeParse(rest).success).toBe(false);
+		expect(parsed.data).toEqual({});
 	});
 });
 

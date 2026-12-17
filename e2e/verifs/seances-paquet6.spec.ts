@@ -227,7 +227,7 @@ async function makeTemplate(
 			JSON.stringify(variations),
 			`${PREFIXE} ${title}`,
 			TEACHER.email,
-			JSON.stringify(course ? { courseCard: true, courseQuestion: true } : {}),
+			JSON.stringify(course ? { courseCard: true, intent: 'course' } : {}),
 			notionId,
 			grade
 		]

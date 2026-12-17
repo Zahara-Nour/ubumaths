@@ -463,9 +463,6 @@ export const optionsSchema = z.object({
 	shuffleChoices: retiredQcmFieldSchema,
 	// Carte de cours (#617) : recto = énoncé, verso = correction
 	courseCard: z.boolean().optional(),
-	// Ancien marqueur « question de cours », remplacé par `intent` (ADR 0057) : plus
-	// lu, accepté tant qu'il reste en base
-	courseQuestion: z.boolean().optional(),
 	// Intention du modèle (ADR 0057), cf. `readIntent`
 	intent: z.enum(TEMPLATE_INTENTS, { error: 'Intention inconnue' }).optional(),
 	// Hypothèses de l'énoncé (ADR 0012) : validées, jamais transmises sans contrôle
@@ -731,7 +728,6 @@ const optionsStrictZ = z
 		orderIndependent: z.boolean().optional(),
 		constraints: constraintsStrictZ.optional(),
 		courseCard: z.boolean().optional(),
-		courseQuestion: z.boolean().optional(),
 		intent: z.enum(TEMPLATE_INTENTS).optional(),
 		answerAssumptions: answerAssumptionsSchema.optional(),
 		calculator: calculatorOptionSchema.optional()

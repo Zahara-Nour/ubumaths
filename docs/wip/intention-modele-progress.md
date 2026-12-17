@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (#4183), remplissage (#4194), PR 2 (#4199) en prod (v0.154.0, 2026-12-17),
-  remplissage joué en prod (`db:migrate`). PR 3 (#4206, retrait de `courseQuestion`) mergée et en
-  prod (v0.155.0) le 2026-12-17 : 1573 JSON recalés sur l'intention de la prod.
-- **Prochaine action** : PR à part : migration qui retire
-  la clé `courseQuestion` des `options` en base (Q1 a, destructive : expliquer la perte, go de David),
-  puis Zod la refuse. Ensuite : versement du chantier (doc durable, journal archivé).
-- **En attente de David** : rien (prod = dépôt vérifié).
+- **État** : PR 1 à 3 en prod (v0.155.0). PR 4 (retrait de la clé `courseQuestion` en base,
+  migration `20261217094931`, destructive, + Zod strict qui la refuse) : branche
+  `feat/intention-modele-retrait-cle`, voir § 10.
+- **Prochaine action** : go de David sur la perte (§ 10) → merge → `db:migrate` AUSSITÔT (avant
+  tout `deploy:prod`). Ensuite : versement du chantier (doc durable, journal archivé).
+- **En attente de David** : go sur la migration destructive (§ 10).
 - **Pièges** : faux PostgREST des tests admin = `eq` seulement. K7-N3 rouge au hasard en CI (L206).
-  Tests du catalogue : un fichier à la fois. PR > 300 fichiers : `pr:merger` échoue (HTTP 406),
-  merger à la main après `gh pr checks`.
-- **Worktree** : aucun.
+  Tests du catalogue : un fichier à la fois. Un JSON de lot neuf peut encore porter
+  `courseQuestion` (5394f049, #4210) : `checkTemplate` le refuse désormais.
+- **Worktree** : `ubumaths-wt-intention-modele`.
 
 ## 1. Décisions (David, 2026-12-16)
 
@@ -243,3 +242,20 @@ diffère de la base (une méthode posée par la migration sans ancien marqueur c
   `courseQuestion`. Écran : filtre admin `?courseQuestion=1` (base locale), méthodes comprises,
   0 erreur de console.
 - PR ouverte en **brouillon** : pas de merge avant `db:migrate` + JSON recalés dans la PR.
+
+## 10. PR 4 — retrait de la clé en base (2026-12-17)
+
+Relevé de la prod (lecture seule, 2026-12-17) : `courseQuestion` dans `options` de **834**
+modèles, toujours `true`, toujours à côté d'une `intent` (669 course dont 308 cartes, 160 method,
+3 algorithm, 2 proof). Aucune autre colonne ni table ne la porte (variations, shared, séries,
+séances, évaluations, réponses, paquets : zéro). Aucun modèle n'aurait des `options` vides après.
+
+- Migration `20261217094931_intention_modele_retrait_course_question.sql` : `options -
+'courseQuestion'`, `updated_at` préservé, rejouable. Rollback approché (Q1) : clé remise sur
+  toutes les intentions `course` ; sans effet, aucun code depuis la PR 1 ne la lit.
+- Test d'intégration `intention-modele-retrait-cle.test.ts` : rouge sans le corps (6 échecs), vert
+  avec (16) ; voisins (remplissage, filtre, rangement 1spe) verts.
+- Zod : clé ôtée des deux schémas. Strict (fichiers de lot, `checkTemplate`, publication) → refus ;
+  routes → ôtée sans erreur. Type `courseQuestion` retiré ; `applyIntentOption` ne l'efface plus.
+- JSON `1gen-series-geometriques-erreurs/5394f049.json` (#4210) : clé retirée.
+- Ordre : merge → `db:migrate` aussitôt → `deploy:prod` plus tard (le code en prod ne lit pas la clé).
