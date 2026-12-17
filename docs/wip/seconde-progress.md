@@ -169,7 +169,7 @@ ne seront publiées nulle part tant qu'une classe n'est pas liée.
 | 11  | Équations de droites         | ✅ 22 (21 + 1 de Préparation), `scripts/series/chapitres/2-droites.json`, #4154                | `series-seconde-droites`          |
 | 12  | Tableaux de signes           | ✅ 20 (19 + 1 de Préparation), `scripts/series/chapitres/2-tableaux-de-signes.json`, #4181     | `series-seconde-signe`            |
 | 13  | Tableaux croisés             | ✅ 15 (14 + 1 de Préparation), `scripts/series/chapitres/2-tableaux-croises.json`, #4193       | `series-seconde-tableaux-croises` |
-| 14  | Probabilités conditionnelles | ✅ 31 (30 + 1 de Préparation), `scripts/series/chapitres/2-probabilites.json`, #FICHIER        | `series-seconde-probabilites`     |
+| 14  | Probabilités conditionnelles | ✅ 31 (30 + 1 de Préparation), `scripts/series/chapitres/2-probabilites.json`, #4218           | `series-seconde-probabilites`     |
 
 ## Préparations à revoir
 
