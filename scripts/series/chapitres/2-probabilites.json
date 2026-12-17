@@ -1,0 +1,1033 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Ne pas se laisser piéger par un test : les probabilités conditionnelles",
+		"id": "bdd185ce-4efd-42dd-8d02-ee05c68b4548"
+	},
+	"grade": "2",
+	"niveauxAcceptes": ["3"],
+	"niveauxPreparation": ["3", "4"],
+	"series": [
+		{
+			"title": "2nde · Calculer une probabilité · Cours",
+			"series_type": "course",
+			"notion": "Expériences aléatoires",
+			"notion_node_id": "ef42f135-69a9-41ce-a7d5-9b2c5df5d0cb",
+			"group_name": "Calculer une probabilité",
+			"part_name": "Le modèle probabiliste",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le modèle probabiliste, vrai ou faux",
+					"templateId": "f30fa7bf-5554-4945-92b5-894506aae50e",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Calculer une probabilité · Applications",
+			"series_type": "applications",
+			"notion": "Expériences aléatoires",
+			"notion_node_id": "ef42f135-69a9-41ce-a7d5-9b2c5df5d0cb",
+			"group_name": "Calculer une probabilité",
+			"part_name": "Le modèle probabiliste",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Une probabilité est comprise entre 0 et 1",
+					"templateId": "78dcb478-bcde-4234-99bf-4f396d1511e6",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 4, 5, 6]
+				},
+				{
+					"modele": "Évènement contraire",
+					"templateId": "247fddd1-1467-46db-888a-0871b02617c5",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Loi d'un dé truqué",
+					"templateId": "1b8ae7a8-c66c-4856-b099-f945290b520c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Urne numérotée : dénombrer, retrouver un effectif",
+					"templateId": "52796a6c-7be5-49f7-a01b-489c646db95e",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Évènements et ensembles · Applications",
+			"series_type": "applications",
+			"notion": "événements",
+			"notion_node_id": "bf76cfc3-c293-417c-a623-2a7cb502072a",
+			"group_name": "Évènements et ensembles",
+			"part_name": "Le modèle probabiliste",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Notations Ā et E \\ A",
+					"templateId": "994437aa-6626-4a78-8b6b-f195bb985e9b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Complémentaire d'un ensemble fini",
+					"templateId": "5676627b-3989-438c-9c54-5002c0cd7e21",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "A privé de B",
+					"templateId": "776c4918-08a1-4208-a898-8af3f4cccf79",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cardinal d'une réunion",
+					"templateId": "0a1ff14f-ac73-4b9e-ab4c-a4d465c78e76",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Le modèle probabiliste · Bilan",
+			"series_type": "review",
+			"notion": "Expériences aléatoires",
+			"notion_node_id": "ef42f135-69a9-41ce-a7d5-9b2c5df5d0cb",
+			"group_name": null,
+			"part_name": "Le modèle probabiliste",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : le modèle probabiliste, vrai ou faux",
+					"templateId": "f30fa7bf-5554-4945-92b5-894506aae50e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Une probabilité est comprise entre 0 et 1",
+					"templateId": "78dcb478-bcde-4234-99bf-4f396d1511e6",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 4, 5, 6]
+				},
+				{
+					"modele": "Évènement contraire",
+					"templateId": "247fddd1-1467-46db-888a-0871b02617c5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi d'un dé truqué",
+					"templateId": "1b8ae7a8-c66c-4856-b099-f945290b520c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Urne numérotée : dénombrer, retrouver un effectif",
+					"templateId": "52796a6c-7be5-49f7-a01b-489c646db95e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Notations Ā et E \\ A",
+					"templateId": "994437aa-6626-4a78-8b6b-f195bb985e9b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Complémentaire d'un ensemble fini",
+					"templateId": "5676627b-3989-438c-9c54-5002c0cd7e21",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cardinal d'une réunion",
+					"templateId": "0a1ff14f-ac73-4b9e-ab4c-a4d465c78e76",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Loi des grands nombres · Cours",
+			"series_type": "course",
+			"notion": "fluctuation",
+			"notion_node_id": "791e7312-fbcd-4fa7-a0c0-54e82300f638",
+			"group_name": "Loi des grands nombres",
+			"part_name": "Loi des grands nombres",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la loi des grands nombres, vrai ou faux",
+					"templateId": "478b0a73-a902-448f-b976-35054adcd6d8",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Carte : la stabilisation des fréquences",
+					"templateId": "6df4332a-e12f-4b17-a619-d67517f8504e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la stabilisation des fréquences",
+					"templateId": "b13443bb-49d2-48c9-8ea5-00501dfa06f4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Loi des grands nombres · Méthodes",
+			"series_type": "methods",
+			"notion": "fluctuation",
+			"notion_node_id": "791e7312-fbcd-4fa7-a0c0-54e82300f638",
+			"group_name": "Loi des grands nombres",
+			"part_name": "Loi des grands nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : estimer une probabilité par une fréquence",
+					"templateId": "84f79eda-d97f-4b24-975e-c4dd25f62dbc",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Loi des grands nombres · Applications",
+			"series_type": "applications",
+			"notion": "fluctuation",
+			"notion_node_id": "791e7312-fbcd-4fa7-a0c0-54e82300f638",
+			"group_name": "Loi des grands nombres",
+			"part_name": "Loi des grands nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Loi des grands nombres",
+					"templateId": "7953dcfc-bedc-465e-9abe-b8db19647d7e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Stabilisation des fréquences",
+					"templateId": "302655b9-3be3-485c-9d68-0a5fcf49dad4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Se servir d'une probabilité estimée par une fréquence",
+					"templateId": "6f76aeac-4b39-484b-9d2d-56512002dab8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Simuler en Python · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "simulation",
+			"notion_node_id": "cf1c1205-9b37-4732-b98e-bec326c137a3",
+			"group_name": "Simuler en Python",
+			"part_name": "Loi des grands nombres",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Répéter en Python une fonction qui renvoie un nombre aléatoire",
+					"templateId": "82607a3c-e94d-4b1f-9dd5-14657299ae8a",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Programmer en Python une expérience aléatoire",
+					"templateId": "92efdd46-a36b-4f98-bf7b-67f3820c5e1f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Observer la loi des grands nombres en Python",
+					"templateId": "1ade63d6-83b2-4e9d-9a55-337e3e758134",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Loi des grands nombres · Bilan",
+			"series_type": "review",
+			"notion": "Échantillonnage",
+			"notion_node_id": "392180f1-d2ad-492b-bec2-6a70380a9818",
+			"group_name": null,
+			"part_name": "Loi des grands nombres",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : la loi des grands nombres, vrai ou faux",
+					"templateId": "478b0a73-a902-448f-b976-35054adcd6d8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la stabilisation des fréquences",
+					"templateId": "b13443bb-49d2-48c9-8ea5-00501dfa06f4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : estimer une probabilité par une fréquence",
+					"templateId": "84f79eda-d97f-4b24-975e-c4dd25f62dbc",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Loi des grands nombres",
+					"templateId": "7953dcfc-bedc-465e-9abe-b8db19647d7e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Stabilisation des fréquences",
+					"templateId": "302655b9-3be3-485c-9d68-0a5fcf49dad4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Se servir d'une probabilité estimée par une fréquence",
+					"templateId": "6f76aeac-4b39-484b-9d2d-56512002dab8",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Probabilité conditionnelle · Cours",
+			"series_type": "course",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Probabilité conditionnelle",
+			"part_name": "Probabilité conditionnelle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : énoncer la définition de la probabilité conditionnelle",
+					"templateId": "2d926c62-980a-4f7b-b176-14da96433a43",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : définition de la probabilité conditionnelle",
+					"templateId": "526ea067-42c0-4eae-82a6-678a503374ca",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la probabilité conditionnelle",
+					"templateId": "85f4e5b0-8be9-4e1a-a10e-4f8dd49e27c0",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule du produit",
+					"templateId": "ad1e88e2-3ccb-4f7b-9845-46a7009e0f14",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : probabilité du contraire sachant A",
+					"templateId": "f1a41dfa-7d8e-42df-817f-fa401c1f0594",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				}
+			]
+		},
+		{
+			"title": "2nde · Probabilité conditionnelle · Méthodes",
+			"series_type": "methods",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Probabilité conditionnelle",
+			"part_name": "Probabilité conditionnelle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : que calculer avec P(A) et P_A(B) ?",
+					"templateId": "8513366b-a697-4d90-a072-e5f5ce496e9e",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : que calculer avec P(A) et P(A ∩ B) ?",
+					"templateId": "462d5ee0-b8f9-40b3-9087-3194b3b20bb7",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Probabilité conditionnelle · Applications",
+			"series_type": "applications",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Probabilité conditionnelle",
+			"part_name": "Probabilité conditionnelle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Probabilité conditionnelle et intersection : P(A ∩ B) = P(A) × P_A(B)",
+					"templateId": "289a085b-f715-4efe-8765-13ee57d30ce8",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 5]
+				},
+				{
+					"modele": "Cours : probabilité du contraire sachant A",
+					"templateId": "f1a41dfa-7d8e-42df-817f-fa401c1f0594",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				}
+			]
+		},
+		{
+			"title": "2nde · Langue naturelle et notations · Cours",
+			"series_type": "course",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Langue naturelle et notations",
+			"part_name": "Probabilité conditionnelle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : « et », « parmi », « sachant »",
+					"templateId": "73bbca44-243c-42d8-bc56-a8b1a530ff21",
+					"quantity": 3,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				}
+			]
+		},
+		{
+			"title": "2nde · Langue naturelle et notations · Méthodes",
+			"series_type": "methods",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Langue naturelle et notations",
+			"part_name": "Probabilité conditionnelle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : un pourcentage, quelle probabilité ?",
+					"templateId": "406224a9-22e5-4f95-b70d-65be50c5885f",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Langue naturelle et notations · Applications",
+			"series_type": "applications",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": "Langue naturelle et notations",
+			"part_name": "Probabilité conditionnelle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Traduire un énoncé en notations de probabilités",
+					"templateId": "31096bae-515c-40e9-8305-000c28258afb",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Probabilités dans un tableau croisé · Cours",
+			"series_type": "course",
+			"notion": "tableaux croisés",
+			"notion_node_id": "621ae782-ed58-4869-83b7-39fec3edb215",
+			"group_name": "Probabilités dans un tableau croisé",
+			"part_name": "Probabilité conditionnelle",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : probabilité conditionnelle dans un tableau croisé",
+					"templateId": "e4f23d67-02c1-417d-b595-c8a9940e1563",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Probabilités dans un tableau croisé · Méthodes",
+			"series_type": "methods",
+			"notion": "tableaux croisés",
+			"notion_node_id": "621ae782-ed58-4869-83b7-39fec3edb215",
+			"group_name": "Probabilités dans un tableau croisé",
+			"part_name": "Probabilité conditionnelle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : dans un tableau croisé, quelle division ?",
+					"templateId": "2745226e-c500-47f1-9f17-281aeace0a50",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Probabilités dans un tableau croisé · Applications",
+			"series_type": "applications",
+			"notion": "tableaux croisés",
+			"notion_node_id": "621ae782-ed58-4869-83b7-39fec3edb215",
+			"group_name": "Probabilités dans un tableau croisé",
+			"part_name": "Probabilité conditionnelle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Tableau croisé : intersection et probabilité d'un événement",
+					"templateId": "cf548ea1-2333-42f8-8d6c-e5af54f2b492",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau croisé : probabilités conditionnelles sachant A",
+					"templateId": "4016b05c-f6cf-4fe1-a1e8-19067a57a931",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau croisé : probabilité de A sachant B",
+					"templateId": "f3e68e4b-9855-4e91-bc0d-7363b7650b86",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Probabilités dans un tableau croisé · Problèmes",
+			"series_type": "problems",
+			"notion": "tableaux croisés",
+			"notion_node_id": "621ae782-ed58-4869-83b7-39fec3edb215",
+			"group_name": "Probabilités dans un tableau croisé",
+			"part_name": "Probabilité conditionnelle",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Construire un tableau croisé d'effectifs",
+					"templateId": "23ceafb0-61ea-4ce8-9e38-7a3e1f1a0dd1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Parmi les… : modéliser un tableau croisé ou un sondage",
+					"templateId": "77d6fedc-1643-4451-a685-2451dc1616cb",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Probabilité conditionnelle · Bilan",
+			"series_type": "review",
+			"notion": "Probabilités conditionnelles",
+			"notion_node_id": "87b911ae-e40a-4459-b9cc-a6fd1115c8b2",
+			"group_name": null,
+			"part_name": "Probabilité conditionnelle",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : définition de la probabilité conditionnelle",
+					"templateId": "526ea067-42c0-4eae-82a6-678a503374ca",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la probabilité conditionnelle",
+					"templateId": "85f4e5b0-8be9-4e1a-a10e-4f8dd49e27c0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule du produit",
+					"templateId": "ad1e88e2-3ccb-4f7b-9845-46a7009e0f14",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : que calculer avec P(A) et P_A(B) ?",
+					"templateId": "8513366b-a697-4d90-a072-e5f5ce496e9e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : que calculer avec P(A) et P(A ∩ B) ?",
+					"templateId": "462d5ee0-b8f9-40b3-9087-3194b3b20bb7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité conditionnelle et intersection : P(A ∩ B) = P(A) × P_A(B)",
+					"templateId": "289a085b-f715-4efe-8765-13ee57d30ce8",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 5]
+				},
+				{
+					"modele": "Cours : « et », « parmi », « sachant »",
+					"templateId": "73bbca44-243c-42d8-bc56-a8b1a530ff21",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0, 1, 2]
+				},
+				{
+					"modele": "Méthode : un pourcentage, quelle probabilité ?",
+					"templateId": "406224a9-22e5-4f95-b70d-65be50c5885f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Traduire un énoncé en notations de probabilités",
+					"templateId": "31096bae-515c-40e9-8305-000c28258afb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : probabilité conditionnelle dans un tableau croisé",
+					"templateId": "e4f23d67-02c1-417d-b595-c8a9940e1563",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : dans un tableau croisé, quelle division ?",
+					"templateId": "2745226e-c500-47f1-9f17-281aeace0a50",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau croisé : intersection et probabilité d'un événement",
+					"templateId": "cf548ea1-2333-42f8-8d6c-e5af54f2b492",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau croisé : probabilités conditionnelles sachant A",
+					"templateId": "4016b05c-f6cf-4fe1-a1e8-19067a57a931",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Tableau croisé : probabilité de A sachant B",
+					"templateId": "f3e68e4b-9855-4e91-bc0d-7363b7650b86",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Parmi les… : modéliser un tableau croisé ou un sondage",
+					"templateId": "77d6fedc-1643-4451-a685-2451dc1616cb",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Construire un arbre · Méthodes",
+			"series_type": "methods",
+			"notion": "arbres pondérés",
+			"notion_node_id": "fa23577f-a1a8-45da-bff7-c073fed2e3f3",
+			"group_name": "Construire un arbre",
+			"part_name": "Arbres pondérés",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?",
+					"templateId": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Construire un arbre · Problèmes",
+			"series_type": "problems",
+			"notion": "arbres pondérés",
+			"notion_node_id": "fa23577f-a1a8-45da-bff7-c073fed2e3f3",
+			"group_name": "Construire un arbre",
+			"part_name": "Arbres pondérés",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Construire un arbre pondéré",
+					"templateId": "b28f4a68-de95-4437-9e5a-c423fce38ead",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Arbre de deux épreuves indépendantes",
+					"templateId": "38fe4cd5-90ad-446d-a2cc-936faa2dde13",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Deux tirages sans remise",
+					"templateId": "6ddd7dfc-891d-4173-b33e-b52049325622",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité conditionnelle et intersection : P(A ∩ B) = P(A) × P_A(B)",
+					"templateId": "289a085b-f715-4efe-8765-13ee57d30ce8",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				}
+			]
+		},
+		{
+			"title": "2nde · Calculer sur un arbre · Cours",
+			"series_type": "course",
+			"notion": "arbres pondérés",
+			"notion_node_id": "fa23577f-a1a8-45da-bff7-c073fed2e3f3",
+			"group_name": "Calculer sur un arbre",
+			"part_name": "Arbres pondérés",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : l'arbre pondéré",
+					"templateId": "ab4176f4-7728-42e9-aef3-0e201b65f7e1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : ce que porte une branche d'un arbre pondéré",
+					"templateId": "832ca79c-006d-41bf-b2e0-e435abf1b0f6",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la règle du nœud dans un arbre pondéré",
+					"templateId": "f11b9fd9-defb-41a2-99ec-c9efe185716f",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Cours : probabilité d'un chemin dans un arbre pondéré",
+					"templateId": "253004ec-e083-4bfb-b5bd-f10a170db144",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"title": "2nde · Calculer sur un arbre · Applications",
+			"series_type": "applications",
+			"notion": "arbres pondérés",
+			"notion_node_id": "fa23577f-a1a8-45da-bff7-c073fed2e3f3",
+			"group_name": "Calculer sur un arbre",
+			"part_name": "Arbres pondérés",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Compléter une branche d'un arbre pondéré",
+					"templateId": "9d7c4d98-c7fe-4c2e-8993-d162294e1dde",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité d'un chemin dans un arbre pondéré",
+					"templateId": "1cfc575d-e122-406d-9b4e-60556d3260a5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité conditionnelle sur un arbre",
+					"templateId": "d7507e78-4041-441a-82fc-40de926f92cc",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la règle du nœud dans un arbre pondéré",
+					"templateId": "f11b9fd9-defb-41a2-99ec-c9efe185716f",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Cours : probabilité d'un chemin dans un arbre pondéré",
+					"templateId": "253004ec-e083-4bfb-b5bd-f10a170db144",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				}
+			]
+		},
+		{
+			"title": "2nde · Arbres pondérés · Bilan",
+			"series_type": "review",
+			"notion": "arbres pondérés",
+			"notion_node_id": "fa23577f-a1a8-45da-bff7-c073fed2e3f3",
+			"group_name": null,
+			"part_name": "Arbres pondérés",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?",
+					"templateId": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Construire un arbre pondéré",
+					"templateId": "b28f4a68-de95-4437-9e5a-c423fce38ead",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Arbre de deux épreuves indépendantes",
+					"templateId": "38fe4cd5-90ad-446d-a2cc-936faa2dde13",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Deux tirages sans remise",
+					"templateId": "6ddd7dfc-891d-4173-b33e-b52049325622",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : ce que porte une branche d'un arbre pondéré",
+					"templateId": "832ca79c-006d-41bf-b2e0-e435abf1b0f6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : la règle du nœud dans un arbre pondéré",
+					"templateId": "f11b9fd9-defb-41a2-99ec-c9efe185716f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : probabilité d'un chemin dans un arbre pondéré",
+					"templateId": "253004ec-e083-4bfb-b5bd-f10a170db144",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Compléter une branche d'un arbre pondéré",
+					"templateId": "9d7c4d98-c7fe-4c2e-8993-d162294e1dde",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité d'un chemin dans un arbre pondéré",
+					"templateId": "1cfc575d-e122-406d-9b4e-60556d3260a5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Probabilité conditionnelle sur un arbre",
+					"templateId": "d7507e78-4041-441a-82fc-40de926f92cc",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Faux positifs · Cours",
+			"series_type": "course",
+			"notion": "inversion du conditionnement",
+			"notion_node_id": "b99215bd-1094-4ae1-94b0-e163661fd8bb",
+			"group_name": "Faux positifs",
+			"part_name": "Inverser le conditionnement",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le vocabulaire d'un test de dépistage",
+					"templateId": "da536dc1-7358-4964-aea5-b85597894a8f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : sensibilité, spécificité, faux positifs",
+					"templateId": "f571d3a5-7b32-45fc-b08b-d8c4a40f3267",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : « et », « parmi », « sachant »",
+					"templateId": "73bbca44-243c-42d8-bc56-a8b1a530ff21",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Cours : inverser le conditionnement",
+					"templateId": "b90cefd3-8921-4f56-b763-a6235f367c29",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		},
+		{
+			"title": "2nde · Faux positifs · Méthodes",
+			"series_type": "methods",
+			"notion": "inversion du conditionnement",
+			"notion_node_id": "b99215bd-1094-4ae1-94b0-e163661fd8bb",
+			"group_name": "Faux positifs",
+			"part_name": "Inverser le conditionnement",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : d'un test de dépistage à P_T(M), par 10 000 personnes",
+					"templateId": "9e85acd7-52e3-4074-936e-11d0a7b8bc81",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle probabilité est demandée ?",
+					"templateId": "23b6bb77-a9b6-4276-afe3-199aee6b2548",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Faux positifs · Applications",
+			"series_type": "applications",
+			"notion": "inversion du conditionnement",
+			"notion_node_id": "b99215bd-1094-4ae1-94b0-e163661fd8bb",
+			"group_name": "Faux positifs",
+			"part_name": "Inverser le conditionnement",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Cours : inverser le conditionnement",
+					"templateId": "b90cefd3-8921-4f56-b763-a6235f367c29",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [2]
+				},
+				{
+					"modele": "Faux positifs : P_M(T) ou P_T(M)",
+					"templateId": "94b22887-26db-491d-aa5e-ca3f828eafb7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Faux positifs · Problèmes",
+			"series_type": "problems",
+			"notion": "inversion du conditionnement",
+			"notion_node_id": "b99215bd-1094-4ae1-94b0-e163661fd8bb",
+			"group_name": "Faux positifs",
+			"part_name": "Inverser le conditionnement",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : un test de dépistage sur 10 000 personnes",
+					"templateId": "6e1f606a-7f79-4200-86d5-caa895d95589",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Inverser le conditionnement · Bilan",
+			"series_type": "review",
+			"notion": "inversion du conditionnement",
+			"notion_node_id": "b99215bd-1094-4ae1-94b0-e163661fd8bb",
+			"group_name": null,
+			"part_name": "Inverser le conditionnement",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : sensibilité, spécificité, faux positifs",
+					"templateId": "f571d3a5-7b32-45fc-b08b-d8c4a40f3267",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : d'un test de dépistage à P_T(M), par 10 000 personnes",
+					"templateId": "9e85acd7-52e3-4074-936e-11d0a7b8bc81",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : un test de dépistage sur 10 000 personnes",
+					"templateId": "6e1f606a-7f79-4200-86d5-caa895d95589",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : « et », « parmi », « sachant »",
+					"templateId": "73bbca44-243c-42d8-bc56-a8b1a530ff21",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [3]
+				},
+				{
+					"modele": "Cours : inverser le conditionnement",
+					"templateId": "b90cefd3-8921-4f56-b763-a6235f367c29",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle probabilité est demandée ?",
+					"templateId": "23b6bb77-a9b6-4276-afe3-199aee6b2548",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Faux positifs : P_M(T) ou P_T(M)",
+					"templateId": "94b22887-26db-491d-aa5e-ca3f828eafb7",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "2nde · Préparation · Évènements et probabilités (4e, 3e)",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Carte : réunion et intersection d'évènements",
+					"templateId": "72267870-9303-4a64-8368-f9f1582ad63d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Contraire, réunion, intersection",
+					"templateId": "abd1eeb7-24dd-4f51-bb29-0c85223cd553",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [4]
+				},
+				{
+					"modele": "Probabilité de A ou B, de A et B",
+					"templateId": "cd2ffd9b-287b-4409-9384-9060b5ad3fe0",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				},
+				{
+					"modele": "Probabilités dans un tableau d'effectifs",
+					"templateId": "2c0bc696-a8ad-4fd0-be34-b61637a6b620",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1]
+				}
+			]
+		}
+	]
+}
