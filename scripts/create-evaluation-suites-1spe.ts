@@ -448,6 +448,26 @@ async function retirer(
 	if (ailleurs > 0)
 		throw new Error(`Exercices utilisés dans ${ailleurs} autre(s) ligne(s) : rien retiré`);
 
+	// Liens que la suppression effacerait en cascade sans le dire (chapitre, cahier de texte,
+	// travail d'élève) : il ne doit y en avoir aucun
+	const liens = [
+		['chapter_worksheets', 'worksheet_id', ficheIds],
+		['journal_homework_worksheets', 'worksheet_id', ficheIds],
+		['chapter_exercises', 'exercise_id', exoIds],
+		['exercise_assignments', 'exercise_id', exoIds],
+		['exercise_completions', 'exercise_id', exoIds],
+		['student_exercise_mastery', 'exercise_id', exoIds]
+	] as const;
+	for (const [table, colonne, valeurs] of liens) {
+		if (valeurs.length === 0) continue;
+		const { count, error } = await supabase
+			.from(table)
+			.select(colonne, { count: 'exact', head: true })
+			.in(colonne, valeurs);
+		if (error || count === null) throw new Error(`${table} illisible : ${error?.message ?? ''}`);
+		if (count > 0) throw new Error(`${count} ligne(s) dans ${table} : rien retiré`);
+	}
+
 	console.log(`${CONFIRMER ? '🗑️  RETRAIT' : '🔍 À RETIRER (relancer avec --confirmer)'}`);
 	for (const f of fiches) console.log(`  Fiche « ${f.title} » : ${f.id}`);
 	for (const e of exos) console.log(`  Exercice « ${e.title} » : ${e.id}`);
