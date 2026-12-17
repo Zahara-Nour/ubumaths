@@ -3,7 +3,7 @@
 ## Reprendre ici
 
 - **État** : PR 1 (#4183), remplissage (#4194), PR 2 (#4199) mergées le 2026-12-16 ; rien en prod.
-  PR 3 (retrait de `courseQuestion`) codée sur `feat/intention-modele-retrait`, phase 0 validée
+  PR 3 (retrait de `courseQuestion`) = #4206 en BROUILLON, codée et revue, phase 0 validée
   (§ 8 : Q1 a, Q2 a, Q3 R3) ; **ne pas merger avant `db:migrate` en prod**.
 - **Prochaine action** : après `db:migrate`, lancer `scripts/intention-des-fichiers.ts` contre la
   prod (lecture seule), `--ecrire`, `pnpm format` des fichiers listés, commiter dans la PR 3, merger.
