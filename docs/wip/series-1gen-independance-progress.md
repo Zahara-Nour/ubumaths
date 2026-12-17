@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, découpage et composition proposés._
+_Mis à jour le 2026-12-17, phase 0 du lot proposée._
 
-- **État** : découpage et composition proposés (validations 1 et 2 réunies), page à cocher publiée ·
-  **Prochaine action** : après le « oui » de David, phase 0 du lot (7 neufs) et des erreurs prévues (6 publiés) ·
-  **En attente de David** : les quatre questions plus bas · **Pièges** : les modèles de chapitre de 1re G sont en
-  brouillon, liés à aucun chapitre de classe · **Worktree** : aucun (journal sur `main`).
+- **État** : découpage et composition validés (« je valide », 2026-12-17), écart D56 inscrit ; phase 0 du lot (7
+  neufs) et des erreurs prévues (6 publiés) proposées · **Prochaine action** : après le « oui » de David, worktree
+  `series-1gen-independance`, générateur, lot, simulation, essai local, PR · **En attente de David** : validation 3
+  (les deux phases 0 plus bas) · **Pièges** : modèles de chapitre de 1re G en brouillon, liés à aucun chapitre de
+  classe ; 5 des 6 publiés à compléter sont `1_SPE` seuls · **Worktree** : aucun (journal sur `main`).
 
 ---
 
@@ -69,7 +70,67 @@ Terminale ; simulations Python ; tirages sans remise, Bayes ; doublons (liste da
 3. `niveauxAcceptes` : `1_SPE`, `2`, `3` ; Préparation `niveauxPreparation: ["2", "3"]` ? Recommandation : oui.
 4. Erreurs prévues des 6 publiés repris : dans ce chantier, avec une phase 0 à part ? Recommandation : oui.
 
+### Réponse de David (2026-12-17)
+
+« Je valide » (les quatre) : découpage et composition ; séries de probabilité conditionnelle gardées, point manquant
+inscrit au registre (**D56**) ; `niveauxAcceptes` `1_SPE`, `2`, `3` et `niveauxPreparation: ["2", "3"]` ; erreurs
+prévues des 6 publiés dans ce chantier, avec une phase 0 à part.
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-17)
+
+Lot `scripts/questions/1gen-series-independance/`, générateur `docs/wip/questions/series-1gen-independance.py`.
+Tous `grades: ['1_GEN']`, **un point** chacun, sur son nœud (lu en base : 009, 012, 047 sur « indépendance » ; 010,
+011, 046 sur « épreuves indépendantes successives »). Titres grepés en prod : aucun pris (les voisins publiés sont
+« Indépendance de deux événements », « Tester l'indépendance… », « Répéter une épreuve de Bernoulli »). Règles
+d'énoncés ([enonces-redaction.md](../pratiques/enonces-redaction.md)) : phrase à trou, consigne de la liste fermée en
+`exerciseInstruction`, « évènement » (graphie du BO de 1re G), ni loi ni schéma de Bernoulli, ni variable aléatoire,
+n ⩽ 4. Cases choix et vrai/faux : pas d'erreur prévue (outil n° 124), le piège de chaque option va dans la
+correction. Cases à saisir : trois erreurs prévues par case, **passées par script sur tous les tirages** (aucune
+n'égale la bonne réponse ni une autre erreur de la case ; sinon garde `{{if}}`).
+
+| Modèle                                                           | Série                   | Forme · intention               | Ce qu'il demande                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Point · nœud                             |
+| ---------------------------------------------------------------- | ----------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
+| C1 « Cours : l'indépendance de deux évènements »                 | Indépendance · Cours    | carte (`courseCard`) · `course` | recto : « A et B sont indépendants lorsque… » ; verso : P(A ∩ B) = P(A) × P(B) ; si P(A) ≠ 0, cela revient à P_A(B) = P(B) (savoir que A est réalisé ne change pas la probabilité de B)                                                                                                                                                                                                                                                                                                                                                                            | 009 · indépendance                       |
+| M1 « Méthode : justifier que deux évènements sont indépendants » | Indépendance · Méthodes | choix simple · `method`         | 4 var., sans calcul : on connaît P(A), P(B), P(A ∩ B) → comparer P(A ∩ B) et P(A) × P(B) (pièges : P(A) + P(B), vérifier A ∩ B = ∅, comparer P(A) et P(B)) ; on connaît P(A), P_A(B), P(B) → comparer P_A(B) et P(B) (P_A(B) et P(A), P_B(A) et P_A(B)) ; tableau croisé d'effectifs → comparer la part de B dans A et dans toute la population ; A et B incompatibles, de probabilités non nulles → pas indépendants (« on ne peut pas savoir », « indépendants »)                                                                                                | 047 · indépendance                       |
+| M2 « Méthode : utiliser l'indépendance de deux évènements »      | Indépendance · Méthodes | choix simple · `method`         | 3 var., A et B indépendants, quel calcul : P(A ∩ B) → P(A) × P(B) (pièges : P(A) + P(B), 0, P(A) + P(B) − 1) ; P_A(B) → P(B) (P(A ∩ B), P(A), P(A) × P(B)) ; P(A ∪ B) → P(A) + P(B) − P(A) × P(B) (P(A) + P(B), P(A) × P(B), 1 − P(A) × P(B))                                                                                                                                                                                                                                                                                                                      | 012 · indépendance                       |
+| C2 « Cours : répéter une épreuve à deux issues »                 | Répétition · Cours      | carte (`courseCard`) · `course` | recto : « On répète n fois, de façon indépendante, une même épreuve à deux issues (succès de probabilité p). Comment calculer la probabilité d'une suite d'issues ? » ; verso : arbre à n niveaux, mêmes probabilités à chaque niveau ; probabilité d'un chemin = produit des probabilités de ses branches, ex. P(S S̄ S) = p(1 − p)p                                                                                                                                                                                                                               | 010 · épreuves indépendantes successives |
+| C3 « Cours : vrai ou faux sur l'arbre d'une répétition »         | Répétition · Cours      | flash, vrai/faux · `course`     | 6 var. à vérité fixe : 3 répétitions → 8 chemins (V) ; 4 répétitions → 16 chemins (V) ; P(3 succès en 3 épreuves) = 3p (F, c'est p³) ; les chemins à un seul succès sur 3 épreuves ont la même probabilité (V) ; P(aucun succès en 4 épreuves) = 1 − p⁴ (F, c'est (1 − p)⁴) ; à chaque niveau, la branche succès porte p (V)                                                                                                                                                                                                                                       | 011 · épreuves indépendantes successives |
+| M3 « Méthode : répétition d'une épreuve, quel calcul ? »         | Répétition · Méthodes   | choix simple · `method`         | 5 var., n de 2 à 4 tiré, sans calcul : que des succès → p^n (pièges : n × p, 1 − p^n, (1 − p)^n) ; aucun succès → (1 − p)^n (1 − p^n, n(1 − p), p^n) ; au moins un succès → 1 − (1 − p)^n (n × p, 1 − p^n, (1 − p)^n) ; exactement un succès en 3 → 3p(1 − p)² (p(1 − p)², 3p, p²(1 − p)) ; exactement deux succès en 3 → 3p²(1 − p) (p²(1 − p), 3p², 2p(1 − p))                                                                                                                                                                                                   | 046 · épreuves indépendantes successives |
+| P1 « Problème : jeux de hasard et répétitions »                  | Répétition · Problèmes  | saisie                          | 4 var. : **chevalier de Méré**, au moins un six en 4 lancers d'un dé, 1 − (5/6)⁴ = 671/1296 (erreurs : 4/6, le raisonnement de Méré ; (5/6)⁴ ; 1 − (1/6)⁴) ; **d'Alembert**, au moins un pile en 2 lancers, 3/4 (2/3, l'erreur de d'Alembert ; 1/2 ; 1/4) ; **QCM répondu au hasard**, n = 3 ou 4 questions à m = 3 à 5 réponses, toutes justes (1/m)^n ou au moins une juste 1 − ((m − 1)/m)^n (n/m ; 1/m ; ((m − 1)/m)^n) ; **contrôle de pièces**, défaut p ∈ {0,02 ; 0,05 ; 0,1}, exactement une défectueuse sur 3, 3p(1 − p)² (p(1 − p)² ; 3p ; 1 − (1 − p)³) | 046 · épreuves indépendantes successives |
+
+Quantités : C1, C2 ×1 ; M1, M2, M3, P1 ×3 ; C3 ×4 ; au bilan, un exemplaire de M1, M2 (bilan 1) et de C3, M3, P1
+(bilan 2).
+
+## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-17)
+
+Lot `scripts/questions/1gen-series-independance-erreurs/` (`export-question-templates.ts`, puis
+`update-published-questions.ts --publier` lancé par David). Seuls `expectedErrors` et leurs specs changent (contrôle
+par script). Variations retenues seulement, numérotées depuis 1 comme dans l'appli. Chaque erreur passée sur les
+tirages par script ; une erreur qui égale la bonne réponse ou une autre erreur sur un tirage est gardée par un `{{if}}`
+ou retirée. Cinq des six sont des modèles `1_SPE` seuls, empruntés (`niveauxAcceptes`).
+
+| Modèle                                     | Variations · case           | Erreurs prévues                                                                                                                                                             |
+| ------------------------------------------ | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 22332630 probabilité lue sur le tableau    | v1 (somme de deux dés)      | nombre de cases ÷ 4 (une ligne au lieu de 16 issues) ; 1/7 (les sommes possibles prises équiprobables) ; 1/16 (une seule case comptée, gardée quand c'est la bonne réponse) |
+| 2f4f4ae0 probabilité lue sur l'arbre       | v1 (R puis B)               | somme des deux branches ; branche R seule ; r × b ÷ (r + v + b + k) (toutes les boules mêlées)                                                                              |
+|                                            | v2 (un seul tir réussi)     | un seul des deux chemins ; deux tirs réussis P(F) × P(L) ; P(F) + P(L)                                                                                                      |
+| 36010981 réunion d'évènements indépendants | v1, v2 · case 1 (P(A ∩ B))  | P(A) + P(B) ; 0 (indépendants confondus avec incompatibles) ; la plus petite des deux probabilités                                                                          |
+|                                            | v1, v2 · case 2 (P(A ∪ B))  | P(A) + P(B) (l'intersection pas retirée) ; P(A) × P(B) ; (1 − P(A))(1 − P(B)) (ni A ni B)                                                                                   |
+| 4bd92a32 marche aléatoire                  | v1 (abscisse 3 en 3 étapes) | 3p ; p (une seule étape) ; 1/8 (les huit chemins pris équiprobables)                                                                                                        |
+|                                            | v2 (abscisse 1 en 3 étapes) | p²(1 − p) (un seul chemin) ; 3/8 ; 3p(1 − p)² (deux reculs au lieu de deux avancées)                                                                                        |
+|                                            | v3 (retour en O en 2)       | p(1 − p) (un seul chemin) ; 1/2 ; p² + (1 − p)² (deux pas dans le même sens)                                                                                                |
+| 82e6baff tableau de deux épreuves          | v2 · quatre cases           | pour chaque case : somme des deux totaux de sa ligne et de sa colonne ; le total de sa ligne ; la moitié du total de sa ligne (gardée quand l'autre total vaut 0,5)         |
+| fe6f5606 arbre de deux épreuves            | v1 · branche V              | v (l'effectif) ; v ÷ (r + v + b + k) ; 1/2                                                                                                                                  |
+|                                            | v1 · branches B, N          | b (ou k), l'effectif ; b ÷ (r + v + b + k) ; b ÷ k (ou k ÷ b)                                                                                                               |
+|                                            | v2 · branche F̄              | P(F) recopiée ; 1/2 ; 1 − P(L)                                                                                                                                              |
+|                                            | v2 · branches L, L̄          | branche L : 1 − P(L) ; P(F) × P(L) ; P(F) · branche L̄ : P(L) ; 1 − P(F) ; (1 − P(F))(1 − P(L))                                                                              |
+
+Exécution prévue : moi, dans le worktree `../ubumaths-wt-series-1gen-independance` (une PR : lot neuf, lot d'erreurs,
+générateur), après le « oui ».
+
 ## Journal
 
 - 2026-12-17 : chapitre retrouvé (6 points, 0 série, 0 chapitre lié) ; 94 modèles exportés et lus, 58 retenus, specs
   vertes ; composition et page à cocher publiées.
+- 2026-12-17 : « je valide » de David (les quatre) ; écart D56 inscrit ; phase 0 du lot (7 neufs) et des erreurs
+  prévues (6 publiés) proposées.
