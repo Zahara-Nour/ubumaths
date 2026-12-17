@@ -2,15 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, rangement et erreurs prévues des publiés écrits en prod._
+_Mis à jour le 2026-12-17, chantier clos et archivé._
 
-- **État** : 7 brouillons en prod, rangés (migration appliquée par le `db:migrate` d'une autre session, vérifié en
-  prod) ; erreurs prévues des 9 publiés écrites (9 modifiés, relus conformes) ; générateur du fichier des séries
-  `docs/wip/questions/series-seconde-probabilites-fichier.py` prêt (31 séries, 190 items) · **Prochaine action** :
-  après la relecture, `publier-lot.ts --dir scripts/questions/2-series-probabilites --publier` (David), puis worktree
-  `ubumaths-wt-series-seconde-probabilites-fichier`, essai local, `creer-series-chapitre --publier` (David) ·
-  **En attente de David** : relecture des 7 brouillons dans `/dev/modeles?noeud=2&statut=draft` ·
-  **Pièges** : `$P(A)$` seul dans un message est réécrit : l'écrire en mots · **Worktree** : aucun.
+- **État** : fini. 7 modèles neufs publiés (#4202), erreurs prévues de 9 publiés écrites, 31 séries enregistrées et
+  rattachées au modèle de chapitre (`scripts/series/chapitres/2-probabilites.json`) ; essai local et simulation
+  propres ; vérifié en prod (31 séries, 31 rattachements, aucune sans notion ni partie ; aucun chapitre lié) ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Worktree** : aucun.
 
 ---
 
@@ -51,7 +48,7 @@ Modèles des nœuds du chapitre, tous niveaux, et voisins de 3e, 4e, 6e ; 61 exp
 
 ## Découpage et composition (validations 1 et 2, proposées le 2026-12-16)
 
-Données : [`questions/series-seconde-probabilites-composition.py`](questions/series-seconde-probabilites-composition.py)
+Données : [`questions/series-seconde-probabilites-composition.py`](../../wip/questions/series-seconde-probabilites-composition.py)
 (30 séries + 1 de Préparation, 184 + 6 items comptés par script, cartes comprises). Page à cocher :
 https://claude.ai/artifact/XXkmKqh8f9H4DmeyVmYtrD
 
@@ -99,7 +96,7 @@ M1 ; ordre des parties ; « Évènements et ensembles » rangé « événements 
 Tous `grades: ['2']`, un point chacun, **sur le nœud du modèle** (`node_id` lus en prod : 2-497 sur « probabilité
 simple », 2-389 sur « fluctuation », 2-398 sur « arbres pondérés », 2-400 sur « inversion du conditionnement »).
 Titres vérifiés absents de la prod le 2026-12-16 (voisin : « Test de dépistage », 1re spé). Intention : `course` (C1 à
-C5), `method` (M1), rien pour P1. Énoncés selon [enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à
+C5), `method` (M1), rien pour P1. Énoncés selon [enonces-redaction.md](../../pratiques/enonces-redaction.md) : phrase à
 trou plutôt que question ; aucun énoncé n'est une formule seule, donc pas d'`exerciseInstruction`. Cartes, vrai/faux,
 choix et étapes : pas d'erreur prévue (cases écrites par l'auteur, outil n° 124), le piège de chaque option dans la
 correction. P1 : trois erreurs prévues par case, parcourues sur tous les tirages (aucune ne vaut la réponse, deux

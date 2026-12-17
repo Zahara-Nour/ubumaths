@@ -1,7 +1,7 @@
 """Ajoute les erreurs prévues (et leurs specs) aux 9 modèles publiés repris dans les séries du chantier
 series-seconde-probabilites, exportés dans scripts/questions/2-series-probabilites-publies/.
 
-Phase 0 : docs/wip/series-seconde-probabilites-progress.md, « Erreurs prévues de 9 modèles publiés ».
+Phase 0 : docs/archive/wip/series-seconde-probabilites-progress.md, « Erreurs prévues de 9 modèles publiés ».
 Seules les cases d'écriture en reçoivent (994437aa v1 est un choix : inchangée). Rien d'autre ne
 change : ni variables, ni conditions, ni énoncés (les tirages déjà vus restent les mêmes).
 
