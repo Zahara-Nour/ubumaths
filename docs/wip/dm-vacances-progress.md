@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : sources vérifiées (assert_all OK, check:ubumark 0, débords 0) ; pages PDF (fiche 2 p., corrigé 3 p.) relues par la session : justes ; script `scripts/create-dm-vacances-eam-1spe.ts` : `--essai-local` réussi, puis `--local` écrit (fiche locale `f5e51ddd`, vue avec `pnpm voir` : devoir maison, 3 exercices, 0 erreur de console) ; migration jouée en LOCAL, **acceptée par David** ; écart V315 au registre.
-- **Prochaine action** : revue `code-reviewer` (Sonnet) du script, puis `gh pr create`, `pnpm pr:merger <n>` en fond, merge au vert.
-- **En attente de David** (après merge) : `pnpm db:migrate` depuis `main` puis `pnpm tsx scripts/create-dm-vacances-eam-1spe.ts --publier` (écriture en prod = David) ; ensuite § 1 de `docs/pratiques/fiches-exercices.md` à compléter avec les id de prod.
-- **Pièges** : jamais le nom du site d'origine du LaTeX ; `data/` ignoré par git → `git add -f` ; `pnpm fiche:verifier` exige sections + en/ (lancé sur une copie au scratchpad) ; détail cosmétique : noms A et B un peu collés aux courbes sur le schéma du corrigé E3.
-- **Worktree** : `../ubumaths-wt-dm-vacances`, branche `feat/dm-vacances-eam-1spe` (poussée).
+- **État** : PR #4216 **mergée** (2026-12-17 14:43, CI verte) : sources, script `scripts/create-dm-vacances-eam-1spe.ts` (revue `code-reviewer` sans bloquant ; cast `as never` retiré), migration `20261217130349_type_source_epreuve_anticipee.sql` (additive, jouée en LOCAL seulement). Fiche locale `f5e51ddd` vue à l'écran. Écart V315 au registre.
+- **Prochaine action** : aucune côté session tant que David n'a pas publié ; ensuite compléter le § 1 de `docs/pratiques/fiches-exercices.md` avec les id de prod, puis verser le journal (archive).
+- **En attente de David** : depuis `main`, `pnpm db:migrate` (pousse TOUTES les migrations en attente) puis `pnpm tsx scripts/create-dm-vacances-eam-1spe.ts --publier` (écriture en prod = David). La simulation en prod s'arrête tant que la migration n'est pas appliquée (voulu).
+- **Pièges** : jamais le nom du site d'origine du LaTeX ; `data/` ignoré par git → `git add -f` ; `scripts/` hors du typecheck (`check:incremental`) : vérifier un script avec `tsgo -p` sur un tsconfig temporaire ; détail cosmétique : noms A et B un peu collés aux courbes sur le schéma du corrigé E3.
+- **Worktree** : aucun (retiré au merge) ; le journal vit sur `main`.
 
 ## Décisions de David (2026-12-17)
 
