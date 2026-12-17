@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, tri de la nuit du 2026-12-16 (PR à merger par David) ; #1748 tranché : E113._
+_Mis à jour le 2026-12-17, tri de la nuit du 2026-12-16 mergé (#4185) ; #1748 tranché : E113._
 
-- **État** : nuit du 2026-12-16 triée : 78 rouges nouveaux, 22 tests ; presque tous périmés par le chantier `corrections-modeles` du 15 (carte unique, palette TinyMath, feedback retiré) ou par le décor du `db:neuf` du 14. 11 fichiers de tests recalés, PR `test/verifs-nuit-2026-12-16`.
-- **Prochaine action** : merge de la PR (`pnpm pr:merger <n>`), puis lire la nuit du 2026-12-17 : WebKit des tests recalés de jour (`figures` #1341 et `seances-paquet6` #2550 recalés pour WebKit seul, jamais rejoués) ; `gamification` #1587 (décor vieilli, se saute seul après 3 jours).
-- **En attente de David** : le merge de la PR #4185. #1748 (`operations`) reste rouge : vrai défaut E113 (tranché par David le 2026-12-17), à ne pas retrier.
+- **État** : nuit du 2026-12-16 triée : 78 rouges nouveaux, 22 tests ; presque tous périmés par le chantier `corrections-modeles` du 15 (carte unique, palette TinyMath, feedback retiré) ou par le décor du `db:neuf` du 14. 11 fichiers de tests recalés, PR #4185 mergée le 2026-12-17.
+- **Prochaine action** : lire la nuit du 2026-12-17 : WebKit des tests recalés de jour (`figures` #1341 et `seances-paquet6` #2550 recalés pour WebKit seul, jamais rejoués) ; `gamification` #1587 (décor vieilli, se saute seul après 3 jours).
+- **En attente de David** : rien. #1748 (`operations`) reste rouge : vrai défaut E113 (tranché par David le 2026-12-17), à ne pas retrier.
 - **Pièges en cours** : changer `profiles.grade` efface la déclaration d'âge (trigger du consentement) : une 2nde sans déclaration voit « As-tu 15 ans ou plus ? » par-dessus la page. Le décor du `db:neuf` (classes, Palotins, races de Mathoux) se lit en base, jamais en dur. WebKit interdit de jour.
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-16`, `test/verifs-nuit-2026-12-16` (retirés par `pr:merger`).
+- **Worktree / branche** : aucun (celui du 2026-12-16 retiré par `pr:merger`) ; la nuit suivante crée `../ubumaths-wt-trier-nuit-<date>`.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
