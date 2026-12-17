@@ -23,7 +23,9 @@
 -- Rollback (aucune donnée d'élève), APPROCHÉ, comme validé par David (Q1) : la clé est remise
 -- sur toutes les intentions `course`. Il ne la remet pas sur les 165 méthodes, algorithmes et
 -- démonstrations qui la portaient, et l'ajoute aux cours créés sans elle. Sans conséquence :
--- aucune version du code depuis la PR 1 ne la lit (l'intention passe avant).
+-- aucune version du code depuis la PR 1 ne la lit (l'intention passe avant). MAIS le schéma strict
+-- de cette PR la refuse (publication, `checkTemplate`) : ne jouer ce rollback qu'avec le code
+-- d'avant cette PR en prod.
 -- À jouer dans UNE transaction (`psql -1 -v ON_ERROR_STOP=1 -f`, ou l'éditeur SQL en un seul envoi) :
 -- ROLLBACK:BEGIN
 -- alter table public.question_templates disable trigger update_question_templates_updated_at;

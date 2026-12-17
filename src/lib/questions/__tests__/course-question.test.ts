@@ -100,6 +100,10 @@ describe('schémas : ancien marqueur options.courseQuestion (retiré, ADR 0057)'
 		});
 		const parsed = questionTemplateSchema.safeParse(rest);
 		expect(parsed.success).toBe(false);
+		expect(JSON.stringify(parsed.error?.issues)).toContain('courseQuestion');
+		// Témoin : le même modèle sans la clé passe
+		const sans = questionTemplateSchema.safeParse({ ...rest, options: { intent: 'course' } });
+		expect(sans.success, JSON.stringify(sans.error?.issues)).toBe(true);
 	});
 
 	it('le schéma des options (routes de modèles) le retire sans le garder', () => {
