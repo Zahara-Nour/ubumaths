@@ -48,7 +48,7 @@
  *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement,
  *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
  *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre,
- *          series-2de-tableaux-croises, series-1gen-geometriques
+ *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1308,6 +1308,17 @@ const SERIES_1GEN_GEOMETRIQUES: readonly string[] = [
 	'f15045ec-2ecd-41b5-8196-077bf3d7b3a1' // 1_GEN « Calculer un terme d'une suite géométrique (forme explicite) »
 ];
 
+/** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
+ *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
+const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
+	'22332630-20c6-4f63-9929-5c455c62a62d', // 1_SPE « Probabilité lue sur le tableau »
+	'2f4f4ae0-9bfc-43ae-84d3-e2f2c941af46', // 1_SPE « Probabilité lue sur l'arbre »
+	'36010981-8f6b-4b95-bc86-4fcbf87be4ac', // 1_SPE « Probabilité d'une réunion d'événements indépendants »
+	'4bd92a32-9a02-4420-a5e0-3975562135dc', // 1_SPE « Marche aléatoire sur une droite graduée »
+	'82e6baff-f309-47a6-be10-c43acb9a92e0', // 1_SPE « Compléter le tableau de deux épreuves »
+	'fe6f5606-df06-43c5-882f-afbe0430be0a' // 1_SPE « Compléter l'arbre de deux épreuves »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1566,6 +1577,10 @@ const LOTS: Record<string, Lot> = {
 	'series-1gen-geometriques': {
 		dossier: 'scripts/questions/1gen-series-geometriques-erreurs',
 		cibles: SERIES_1GEN_GEOMETRIQUES
+	},
+	'series-1gen-independance': {
+		dossier: 'scripts/questions/1gen-series-independance-erreurs',
+		cibles: SERIES_1GEN_INDEPENDANCE
 	},
 	'racine-carree-erreurs-3': {
 		dossier: 'scripts/questions/3-series-racine-carree-publies',
