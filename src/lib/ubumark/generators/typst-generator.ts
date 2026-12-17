@@ -563,13 +563,14 @@ function generateBlock(node: BlockNode, options: ResolvedTypstTranspilerOptions)
 		case 'schema-barres':
 			return generateSchemaBarresTypst(node);
 		case 'choice':
-			// Bloc ```choix (case « choix ») : « A) … » par choix, chaque choix rendu en markdown
+			// Bloc ```choix (case « choix ») : une case à cocher par choix (forme par défaut des QCM,
+			// décision de David 2026-12-17 ; avant : « A) … »), chaque choix rendu en markdown
 			return node.choices
-				.map((content, index) => {
+				.map((content) => {
 					const body = parseMarkdown(content)
 						.children.map((block) => generateBlock(block, options))
 						.join('\n\n');
-					return `*${String.fromCharCode(65 + index)})* ${body}`;
+					return `${CASE_VIDE_TYPST} ${body}`;
 				})
 				.join('\n\n');
 

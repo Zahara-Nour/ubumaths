@@ -143,9 +143,9 @@ export type Serie = {
 };
 
 /**
- * Forme des choix d'une case choix : `lettres` (défaut) « **a)** … » et « Réponse : **b)** … »
- * au corrigé ; `cases` (demande de David, évaluation sur les suites, 2026-12-17) une case à
- * cocher « ☐ … » par choix, la bonne cochée « ☑ » et en gras au corrigé, sans ligne « Réponse ».
+ * Forme des choix d'une case choix : `cases` (défaut depuis le 2026-12-17, décision de David)
+ * une case à cocher « ☐ … » par choix, la bonne cochée « ☑ » et en gras au corrigé, sans ligne
+ * « Réponse » ; `lettres` (l'ancienne forme) « **a)** … » et « Réponse : **b)** … » au corrigé.
  */
 export type FormeChoix = 'lettres' | 'cases';
 export type SerieOptions = { choix?: FormeChoix };
@@ -1339,7 +1339,7 @@ function choixImprime(contenu: string): string {
 function listeDeChoix(
 	contenus: readonly string[],
 	bons: ReadonlySet<number>,
-	forme: FormeChoix = 'lettres'
+	forme: FormeChoix = 'cases'
 ): { liste: string; corrige: string } {
 	const enBloc = (contenu: string) => contenu.trimStart().startsWith('```');
 	const avec = (marque: string, c: string) => `${marque}${enBloc(c) ? '\n\n' : ' '}${c}`;
@@ -1371,7 +1371,7 @@ type QuestionFigee = Serie & { consigne?: string };
 function figer(
 	template: QuestionTemplate,
 	instance: QuestionInstance,
-	formeChoix: FormeChoix = 'lettres'
+	formeChoix: FormeChoix = 'cases'
 ): QuestionFigee {
 	// Formules maison lues avec les fonctions DE CE MODÈLE (cf. en-tête)
 	const fonctions = templateGenericFunctions(template.shared?.genericFunctions);
@@ -1601,7 +1601,7 @@ function enListe(figees: readonly QuestionFigee[], texteDe: (q: QuestionFigee) =
  *
  * @param modeles - Modèles de questions disponibles, par identifiant
  * @param items - (modèle, graine) dans l'ordre de la série
- * @param options - `choix` : forme des cases choix (`lettres` par défaut, ou `cases`)
+ * @param options - `choix` : forme des cases choix (`cases` par défaut, ou `lettres`)
  */
 export function buildSerie(
 	modeles: Map<string, QuestionTemplate>,

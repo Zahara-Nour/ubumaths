@@ -177,11 +177,12 @@ describe('buildSerie — cas nominaux', () => {
 		expect(c.statement).not.toBe(a.statement);
 	});
 
-	it('case choix : choix a) b) à l’énoncé, bonne réponse au corrigé', () => {
+	it('case choix : une case ☐ par choix à l’énoncé, la bonne cochée au corrigé', () => {
 		const serie = buildSerie(modeles, [{ templateId: 'parite', seed: 3 }]);
-		expect(serie.statement).toContain('**a)** pair');
-		expect(serie.statement).toContain('**b)** impair');
-		expect(serie.solution).toContain('Réponse : **a)** pair');
+		expect(serie.statement).toContain('☐ pair');
+		expect(serie.statement).toContain('☐ impair');
+		expect(serie.solution).toContain('☑ **pair**');
+		expect(serie.solution).not.toContain('Réponse :');
 	});
 
 	it('case choix : les choix ne sont PAS une sous-liste (renumérotée « 1) 2) » dans le PDF)', () => {
@@ -213,8 +214,9 @@ describe('buildSerie — cas nominaux', () => {
 		expect(enonce.map((n) => n.spec?.sizeCm).sort()).toEqual([3, 5]);
 		expect(enonce.map((n) => n.spec?.times)).toContainEqual([{ hours: 3, minutes: 0 }]);
 		// La réponse du corrigé : la lettre seule, sans redessiner le bloc sur la ligne
-		expect(serie.solution).toMatch(/Réponse : \*\*[ab]\)\*\*\s*$/m);
-		expect(serie.solution).not.toMatch(/\*\*[ab]\)\*\* ```/);
+		// La bonne case cochée seule sur sa ligne, le bloc dessous (collé, sa fence ne serait plus lue)
+		expect(serie.solution).toMatch(/^\s*☑\s*$/m);
+		expect(serie.solution).not.toMatch(/[☐☑] ```/);
 	});
 
 	it('case choix de collections : chaque choix reste un bloc, 3 cm sauf taille donnée', () => {
@@ -229,7 +231,7 @@ describe('buildSerie — cas nominaux', () => {
 		};
 		visit(parseMarkdown(serie.statement));
 		expect(found.map((n) => n.spec?.sizeCm).sort()).toEqual([3, 5]);
-		expect(serie.solution).toMatch(/Réponse : \*\*[ab]\)\*\*\s*$/m);
+		expect(serie.solution).toMatch(/^\s*☑\s*$/m);
 	});
 
 	it('case choix de porte-monnaie : chaque choix reste un bloc, 10 cm sauf taille donnée', () => {

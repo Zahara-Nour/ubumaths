@@ -2,8 +2,9 @@
  * Série d'automatismes : case « choix » (chantier figure-et-choix § 2.1)
  * =====================================================================
  *
- * Comme un QCM : `**a)** … **b)** …` à la place du bloc dans l'énoncé (ordre
- * AFFICHÉ), `Réponse : **b)** …` au corrigé ; le bloc compte pour une case.
+ * Comme un QCM : par défaut une case `☐ …` par choix à la place du bloc (ordre AFFICHÉ),
+ * la bonne `☑ **…**` au corrigé ; option `lettres` : `**a)** …` et `Réponse : **b)** …`.
+ * Le bloc compte pour une case.
  */
 import { describe, it, expect } from 'vitest';
 import type { QuestionTemplate } from '#lib/questions/types.ts';
@@ -64,9 +65,11 @@ const gras = {
 
 const modeles = new Map([alignes, mixte, melange, gras].map((t) => [t.id, t]));
 
-describe('buildSerie — case choix', () => {
+describe('buildSerie — case choix en lettres (option `choix: lettres`)', () => {
+	const enLettres = { choix: 'lettres' } as const;
+
 	it('énoncé : la liste a) b) à la place du bloc ; corrigé : la bonne réponse', () => {
-		const serie = buildSerie(modeles, [{ templateId: 'alignes', seed: 1 }]);
+		const serie = buildSerie(modeles, [{ templateId: 'alignes', seed: 1 }], enLettres);
 		expect(serie.statement).toContain('**a)** Oui');
 		expect(serie.statement).toContain('**b)** Non');
 		expect(serie.statement).not.toContain('```choix');
@@ -75,7 +78,7 @@ describe('buildSerie — case choix', () => {
 	});
 
 	it('question mixte : chaque case à sa place, plusieurs bonnes réponses', () => {
-		const serie = buildSerie(modeles, [{ templateId: 'mixte', seed: 1 }]);
+		const serie = buildSerie(modeles, [{ templateId: 'mixte', seed: 1 }], enLettres);
 		expect(serie.statement).toContain(`\\text{${BLANK_TEXT}}`);
 		expect(serie.statement).toContain('**c)** multiple de $4$');
 		expect(serie.solution).toContain('\\mathbf{6}');
@@ -85,7 +88,7 @@ describe('buildSerie — case choix', () => {
 	});
 
 	it('mélange : lettres dans l’ordre affiché, réponse en lettre affichée', () => {
-		const serie = buildSerie(modeles, [{ templateId: 'melange', seed: 5 }]);
+		const serie = buildSerie(modeles, [{ templateId: 'melange', seed: 5 }], enLettres);
 		const lettres = [...serie.statement.matchAll(/\*\*([a-d])\)\*\* ([A-D])/g)].map((m) => m[2]);
 		expect([...lettres].sort()).toEqual(['A', 'B', 'C', 'D']);
 		const lettreDeD = String.fromCharCode(97 + lettres.indexOf('D'));
@@ -93,7 +96,7 @@ describe('buildSerie — case choix', () => {
 	});
 });
 
-describe('buildSerie — case choix en cases à cocher (option `choix: cases`)', () => {
+describe('buildSerie — case choix en cases à cocher (défaut)', () => {
 	const cases = { choix: 'cases' } as const;
 
 	it('énoncé : une case ☐ par choix, ni lettre ni bloc ; corrigé : la bonne cochée, en gras', () => {
@@ -132,9 +135,9 @@ describe('buildSerie — case choix en cases à cocher (option `choix: cases`)',
 		expect(serie.solution).toContain('☐ trois');
 	});
 
-	it('sans option : les lettres, comme avant', () => {
+	it('sans option : les cases à cocher (défaut depuis le 2026-12-17)', () => {
 		const serie = buildSerie(modeles, [{ templateId: 'alignes', seed: 1 }]);
-		expect(serie.statement).toContain('**a)** Oui');
-		expect(serie.statement).not.toContain('☐');
+		expect(serie.statement).toContain('☐ Oui');
+		expect(serie.statement).not.toMatch(/\*\*[a-z]\)\*\*/);
 	});
 });

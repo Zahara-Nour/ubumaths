@@ -1240,7 +1240,7 @@ choix vide compte comme une case vide (`QuestionCard` : Valider grisé). Plus de
 (`FillBlanksInput`, partout ; le clic droit ouvre toujours le menu) ; dans les séries (Contrôle blanc,
 Course aux nombres, Saisie), `centerBlanks` centre chaque paragraphe qui porte une case sous l'énoncé
 (chantier `panier-test-ux`, décision 5 ; _vérifié le 2026-12-09_). Hors question
-(`MarkdownRenderer`, cours, aperçu) : liste A, B, C non cliquable ; PDF (typst) : « A) … ».
+(`MarkdownRenderer`, cours, aperçu) : liste A, B, C non cliquable ; PDF (typst) : une case à cocher par choix (« A) … » avant le 2026-12-17).
 
 Tableau de signes à compléter (chantier [tableau-signes](../archive/wip/tableau-signes-progress.md)) :
 saisie dans `FillBlanksInput` — le tableau rendu par `VariationTable` (snippet `cell`), valeur =
