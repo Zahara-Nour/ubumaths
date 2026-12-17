@@ -134,5 +134,8 @@
 			"description": "Erreur : range(1, n)",
 			"variationIndex": 1
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -476,5 +476,8 @@
 				"expectedErrorMessage": "Tu as fait la soustraction dans l'autre ordre : le programme calcule yA − m × xA."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

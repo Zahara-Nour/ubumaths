@@ -77,5 +77,8 @@
 			},
 			"hint": "En Python, le carré de `u` s'écrit `u**2`, pas `u * 2`."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -210,5 +210,8 @@
 	"rangement": {
 		"niveauxAjoutes": ["T_COMP"],
 		"pointsAjoutes": ["TCOMP-257"]
+	},
+	"options": {
+		"intent": "proof"
 	}
 }

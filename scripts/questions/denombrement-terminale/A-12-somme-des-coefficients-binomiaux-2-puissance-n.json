@@ -182,6 +182,7 @@
 		}
 	],
 	"options": {
+		"intent": "proof",
 		"constraints": {
 			"spaces": "off"
 		}

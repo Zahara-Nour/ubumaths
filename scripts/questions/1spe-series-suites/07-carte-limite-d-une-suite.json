@@ -37,7 +37,7 @@
 	],
 	"testSpecs": [],
 	"options": {
-		"courseQuestion": true,
+		"intent": "course",
 		"courseCard": true
 	}
 }

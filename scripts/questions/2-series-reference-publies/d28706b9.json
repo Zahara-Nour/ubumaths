@@ -249,5 +249,8 @@
 				"expectedErrorMessage": "Il manque un terme : $x\\times x=x^2$, et $-x=x\\times(-1)$."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

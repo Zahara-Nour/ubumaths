@@ -261,5 +261,8 @@
 			"description": "Erreur : affiche deux nombres",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

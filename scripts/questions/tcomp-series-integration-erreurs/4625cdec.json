@@ -274,5 +274,8 @@
 				"expectedErrorMessage": "Tu as donné la valeur exacte de l'intégrale : la fonction renvoie une valeur approchée, à calculer pas à pas."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

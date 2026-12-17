@@ -65,5 +65,8 @@
 			},
 			"hint": "Tant que la somme ne dépasse pas `M`, ajoute l'entier suivant. Dans quel ordre mettre à jour `n` et `s` ?"
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

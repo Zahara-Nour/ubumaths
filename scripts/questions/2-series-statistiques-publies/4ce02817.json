@@ -378,5 +378,8 @@
 				"expectedErrorMessage": "Tu as divisé par le nombre de notes : la fonction divise par la somme des coefficients, `c1 + c2`."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

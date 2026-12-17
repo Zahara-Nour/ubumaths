@@ -211,5 +211,8 @@
 			"description": "Erreur : variance / 2",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

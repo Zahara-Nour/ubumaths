@@ -51,5 +51,8 @@
 			},
 			"hint": "La liste a `n + 1` termes, de $u_0$ à $u_n$."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

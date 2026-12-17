@@ -350,5 +350,8 @@
 				"expectedErrorMessage": "Un rang est un entier positif : en divisant par un nombre négatif, change le sens de l'inégalité."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

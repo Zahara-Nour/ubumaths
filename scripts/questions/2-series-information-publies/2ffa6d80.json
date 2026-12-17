@@ -296,5 +296,8 @@
 				"expectedErrorMessage": "À chaque tour, x est multiplié par q : au bout de n tours, x = a × qⁿ, pas a × q × n."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

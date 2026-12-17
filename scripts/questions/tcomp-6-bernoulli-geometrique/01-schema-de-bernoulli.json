@@ -230,5 +230,8 @@
 				"expectedErrorMessage": "Chaque lancer est une épreuve : on ne compte pas les issues (pile, face), on compte les lancers."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "course"
+	}
 }

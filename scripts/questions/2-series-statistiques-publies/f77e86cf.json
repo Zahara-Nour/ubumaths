@@ -210,5 +210,8 @@
 				"expectedErrorMessage": "Tu as donné l'écart entre la plus grande et la plus petite valeur : chaque valeur est à $3$ de la moyenne, l'écart type vaut $3$."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

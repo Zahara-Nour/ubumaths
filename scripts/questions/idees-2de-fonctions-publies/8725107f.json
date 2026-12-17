@@ -813,5 +813,8 @@
 			},
 			"answers": ["\\frac{3}{4}x-4"]
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

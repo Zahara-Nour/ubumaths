@@ -312,5 +312,8 @@
 			},
 			"answers": ["40", "180"]
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

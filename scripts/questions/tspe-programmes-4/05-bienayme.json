@@ -44,5 +44,8 @@
 			},
 			"hint": "L'inégalité de Bienaymé-Tchebychev assure que cet écart est positif ou nul."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

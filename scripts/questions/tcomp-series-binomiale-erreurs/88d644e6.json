@@ -281,5 +281,8 @@
 				"expectedErrorMessage": "La fonction renvoie la valeur de k, pas une probabilité."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -320,5 +320,8 @@
 				"expectedErrorMessage": "Au second tour, la pente se recalcule avec la nouvelle valeur de y."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

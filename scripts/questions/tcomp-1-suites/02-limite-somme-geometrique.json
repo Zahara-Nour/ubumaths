@@ -300,5 +300,8 @@
 				"expectedErrorMessage": "Chaque terme est $u_0$ fois une puissance de $q$ : multiplie aussi la limite par $u_0$."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "course"
+	}
 }

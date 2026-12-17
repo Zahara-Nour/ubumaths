@@ -280,5 +280,8 @@
 				"expectedErrorMessage": "Tu as oublié la dernière ligne : la fonction renvoie s multiplié par h, pas s."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

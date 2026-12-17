@@ -300,5 +300,8 @@
 				"expectedErrorMessage": "Ce n'est pas $x$ qui vaut $1$ : $\\dfrac{1}{x}$ tend vers $0$."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "course"
+	}
 }

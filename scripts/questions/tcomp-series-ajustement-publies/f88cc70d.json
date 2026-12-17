@@ -217,5 +217,8 @@
 			"description": "Erreur : signe de b",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

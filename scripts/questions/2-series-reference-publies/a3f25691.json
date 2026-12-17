@@ -249,5 +249,8 @@
 				"expectedErrorMessage": "Les facteurs ne contiennent pas de carré : vérifie en développant le produit."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

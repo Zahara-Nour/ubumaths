@@ -805,5 +805,8 @@
 				"expectedErrorMessage": "Le programme ne s'arrête pas sur le seuil : $x$ double à chaque tour."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

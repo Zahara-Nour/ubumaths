@@ -240,5 +240,8 @@
 				"expectedErrorMessage": "L'aire du rectangle où l'on tire les points est largeur fois hauteur : relis la dernière ligne."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }
