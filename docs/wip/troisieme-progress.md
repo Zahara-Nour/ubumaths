@@ -2,11 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, chapitre 13 fait._
+_Mis à jour le 2026-12-16 : les 14 chapitres ont leurs séries, niveau clos pour les séries._
 
-- **État** : chapitres 1 à 13 faits (séries en prod, 0 classe liée) · **Prochaine action** : chapitre 14
-  (`/series-chapitre 3`, chantier `series-3e-espace`) · **En attente de David** : rien ici ·
-  **Pièges en cours** : aucun · **Worktree / branche** : aucun.
+- **État** : 14 modèles `3` en prod (`draft`, aucune classe liée) ; ch. 1 à 14 faits (213 séries, fichiers
+  `scripts/series/chapitres/3-*.json`, journaux archivés) · **Prochaine action** : aucune pour les séries ; reste
+  « Préparations à revoir » (quand la 4e, la 5e ou la 6e auront les Cours attendus) · **En attente de David** : rien ;
+  journal laissé ouvert pour les Préparations (David, 2026-12-16) · **Pièges en cours** : modèles de chapitre en
+  `draft`, liés à aucune classe (David les publiera et les liera en préparant ses classes) · **Worktree / branche** :
+  aucun (journal sur `main`).
 
 ---
 
@@ -142,22 +145,22 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 
 ## Chapitres de l'année
 
-| #   | Chapitre                        | Séries   | Chantier                        |
-| --- | ------------------------------- | -------- | ------------------------------- |
-| 1   | Fractions                       | ✅ 14    | `series-3e-fractions`           |
-| 2   | Puissances                      | ✅ 15    | `series-3e-puissances`          |
-| 3   | Théorème de Thalès              | ✅ 12    | `series-3e-thales`              |
-| 4   | Développer et factoriser        | ✅ 21    | `series-3e-calcul-litteral`     |
-| 5   | Notion de fonction              | ✅ 13    | `series-3e-fonctions`           |
-| 6   | Médiane et quartiles            | ✅ 14    | `series-3e-statistiques`        |
-| 7   | Fonctions linéaires             | ✅ 18    | `series-3e-fonctions-lineaires` |
-| 8   | Équations et inéquations        | ✅ 18    | `series-3e-equations`           |
-| 9   | Translations et vecteurs        | ✅ 17    | `series-3e-vecteurs`            |
-| 10  | Fonctions affines               | ✅ 13    | `series-3e-fonctions-affines`   |
-| 11  | Trigonométrie                   | ✅ 13    | `series-3e-trigonometrie`       |
-| 12  | Racine carrée et fonction carré | ✅ 13    | `series-3e-racine-carree`       |
-| 13  | Probabilités                    | ✅ 15    | `series-3e-probabilites`        |
-| 14  | Sphère et sections              | en cours | `series-3e-espace`              |
+| #   | Chapitre                        | Séries | Chantier                        |
+| --- | ------------------------------- | ------ | ------------------------------- |
+| 1   | Fractions                       | ✅ 14  | `series-3e-fractions`           |
+| 2   | Puissances                      | ✅ 15  | `series-3e-puissances`          |
+| 3   | Théorème de Thalès              | ✅ 12  | `series-3e-thales`              |
+| 4   | Développer et factoriser        | ✅ 21  | `series-3e-calcul-litteral`     |
+| 5   | Notion de fonction              | ✅ 13  | `series-3e-fonctions`           |
+| 6   | Médiane et quartiles            | ✅ 14  | `series-3e-statistiques`        |
+| 7   | Fonctions linéaires             | ✅ 18  | `series-3e-fonctions-lineaires` |
+| 8   | Équations et inéquations        | ✅ 18  | `series-3e-equations`           |
+| 9   | Translations et vecteurs        | ✅ 17  | `series-3e-vecteurs`            |
+| 10  | Fonctions affines               | ✅ 13  | `series-3e-fonctions-affines`   |
+| 11  | Trigonométrie                   | ✅ 13  | `series-3e-trigonometrie`       |
+| 12  | Racine carrée et fonction carré | ✅ 13  | `series-3e-racine-carree`       |
+| 13  | Probabilités                    | ✅ 15  | `series-3e-probabilites`        |
+| 14  | Sphère et sections              | ✅ 17  | `series-3e-espace`              |
 
 ## Préparations à revoir
 
@@ -174,6 +177,7 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 | 11 Trigo         | « Le triangle rectangle » (4e, 6e : Pythagore, longueur arrondie au dixième, somme des angles) ; « Calculer avec un quotient » (4e, 6e : quatrième proportionnelle, arrondir)                                                                                   | aucun Cours de 4e sur Pythagore : en ajouter un en tête de « Le triangle rectangle » quand il existera                        |
 | 12 Racine carrée | « Carrés et racines carrées » (4e, 5e : carrés de 0 à 12, racine d'un carré parfait, (√a)², existence d'une racine, encadrer √n)                                                                                                                                | aucun Cours de 4e sur la racine carrée : en ajouter un en tête quand il existera                                              |
 | 13 Probabilités  | « Calculer une probabilité » (4e, 6e : carte de Cours de 6e en tête, probabilité d'un évènement, évènement contraire, deux épreuves) ; « Fréquence et probabilité » (4e, 6e : carte de Cours de 6e en tête, fréquences et probabilités, fluctuation)            | rien ne manque pour le chapitre ; modèles de 4e pris aussi dans les séries mêmes (`niveauxAcceptes` 4)                        |
+| 14 Espace        | « Volumes du collège » (5e, 4e : pavé droit, cylindre, pyramide, cône, valeurs exactes) ; « Pythagore pour une longueur » (4e : hypoténuse puis côté de l'angle droit)                                                                                          | aucun Cours du collège sur les volumes ni sur Pythagore : en ajouter un en tête de chaque Préparation quand il existera       |
 
 - 2026-12-13 : chapitre 1 (fractions) fait : 14 séries (12 du bloc + 2 de Préparation), `scripts/series/chapitres/3-fractions.json`, #3930 ; journal archivé (`docs/archive/wip/series-3e-fractions-progress.md`).
 - 2026-12-13 : chapitre 2 (puissances) fait : 15 séries (13 du bloc + 2 de Préparation), 18 modèles neufs, `scripts/series/chapitres/3-puissances.json` ; journal archivé (`docs/archive/wip/series-3e-puissances-progress.md`).
@@ -189,3 +193,6 @@ Contrôle, informatique comprise : 3 + 5 + 4 + 7 + 3 + 6 + 10 + 5 + 4 + 4 + 2 + 
 - 2026-12-15 : chapitre 11 (trigonométrie) fait : 13 séries (11 du bloc + 2 de Préparation), 13 modèles neufs, 1 publié complété (erreurs prévues de `22d947f4`), `scripts/series/chapitres/3-trigonometrie.json`, #4150 ; journal archivé (`docs/archive/wip/series-3e-trigonometrie-progress.md`).
 - 2026-12-15 : chapitre 12 (racine carrée et fonction carré) fait : 13 séries (12 du bloc + 1 de Préparation), 13 modèles neufs, 11 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-racine-carree.json`, #4161 et #4168 ; journal archivé (`docs/archive/wip/series-3e-racine-carree-progress.md`).
 - 2026-12-16 : chapitre 13 (probabilités) fait : 15 séries (13 du bloc + 2 de Préparation), 15 modèles neufs, 7 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-probabilites.json`, #4172, #4174, #4180 ; journal archivé (`docs/archive/wip/series-3e-probabilites-progress.md`).
+- 2026-12-16 : chapitre 14 (sphère et sections) fait : 17 séries (15 du bloc + 2 de Préparation), 21 modèles neufs, 7 publiés complétés (erreurs prévues), `scripts/series/chapitres/3-espace.json`, #4184, #4187, #4189 ; journal archivé (`docs/archive/wip/series-3e-espace-progress.md`). **Année de 3e complète.**
+- 2026-12-16 : Préparations de 2de relues (année de 3e complète). Seule ligne qu'un Cours de 3e peut combler : « 4 · Calcul algébrique », dont les deux Préparations (`2-calcul-algebrique.json`) n'ont aucun Cours. Candidats publiés : `a2aefb40` « Cours : puissance d'exposant négatif », `3ec2075b` « Cours : les règles de calcul sur les puissances » (« Puissances (3e) ») ; `2c1401ae` « Cours : développer une expression », `0bac8c02` « Cours : factoriser une expression » (« Développer et réduire (3e) »). Les autres lignes attendent des Cours que la 3e n'a pas (multiples, résolution d'équation, moyenne, inverse, règle des signes). Ajout validé par David : les deux Préparations complétées en prod (`--publier`, 2 complétées, relance vide).
+- 2026-12-16 : niveau clos pour les séries (14/14 chapitres, 213 séries, recomptées contre les fichiers) ; journal laissé ouvert pour les Préparations à revoir (David).

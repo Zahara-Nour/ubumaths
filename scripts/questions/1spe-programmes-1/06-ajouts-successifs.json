@@ -56,5 +56,8 @@
 			},
 			"hint": "`append` ajoute un élément à la fin d'une liste ; un `if` dans la boucle choisit les éléments à garder."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

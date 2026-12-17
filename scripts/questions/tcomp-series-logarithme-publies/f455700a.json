@@ -203,5 +203,8 @@
 			"description": "Erreur : ln(x²)",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

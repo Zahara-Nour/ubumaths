@@ -113,7 +113,10 @@ Bête `be570000-0000-4000-8000-000000000001` d'`eleve01`, ordinaire, de Nombrili
 Seconde, avec 120 points de vie et un départ trois jours plus tard, à redater ; pour le Grand Prix :
 la course `9a000000-0000-4000-8000-000000000001` « Second degré », en salle d'attente dans la
 Seconde Locale, code `KXR7`, trois écuries et quatre cavaliers (`eleve01` et `eleve20` dans A,
-`eleve04` dans B, `eleve12` dans C). ⚠️ Une salle d'attente occupe la classe : une Bataille contre
+`eleve04` dans B, `eleve12` dans C) ; pour Blockly : l'exercice Blocs public
+`b10c0000-0000-4000-8000-000000000001` « Somme de 1 à n » (collège, du prof `teacher@local.test`),
+départ « mettre somme à 0 » et « afficher somme » figés, cas n = 4 → 10 visible et n = 10 → 55
+caché, exigence boucle. ⚠️ Une salle d'attente occupe la classe : une Bataille contre
 le Czar ne s'y lance pas tant qu'elle existe ; pour la Bataille contre le Czar : la bataille
 `c2a20000-0000-4000-8000-000000000001` « Second degré », **finie** (défaite, 3 PV sur 20) dans la
 Seconde Locale, avec les mêmes quatre élèves (`eleve01` : 5 coups, 2 erreurs). Une bataille finie

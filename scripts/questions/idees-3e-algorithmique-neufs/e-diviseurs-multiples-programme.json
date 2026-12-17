@@ -433,5 +433,8 @@
 			},
 			"answers": ["2"]
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

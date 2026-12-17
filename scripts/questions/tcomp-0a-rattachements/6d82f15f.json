@@ -54,5 +54,8 @@
 	"rangement": {
 		"niveauxAjoutes": ["T_COMP"],
 		"pointsAjoutes": ["TCOMP-356"]
+	},
+	"options": {
+		"intent": "algorithm"
 	}
 }

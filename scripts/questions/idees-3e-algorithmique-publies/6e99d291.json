@@ -286,5 +286,8 @@
 				"mettre d à 1 ; mettre diviseurs à 0 ; répéter jusqu’à d = nombre [ si reste de nombre par d = 0 alors [ ajouter 1 à diviseurs ] ; ajouter 1 à d ] ; afficher diviseurs"
 			]
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

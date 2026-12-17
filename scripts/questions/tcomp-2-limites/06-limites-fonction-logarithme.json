@@ -270,5 +270,8 @@
 				"expectedErrorMessage": "Le coefficient $-2$ est négatif : il change le signe de la limite."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "course"
+	}
 }

@@ -335,5 +335,8 @@
 				"expectedErrorMessage": "Tu as donné le nombre de tours de boucle : on demande la valeur de $m$."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

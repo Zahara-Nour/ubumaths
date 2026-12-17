@@ -1,0 +1,190 @@
+{
+	"id": "936f5f36-fbf9-440e-be47-c38895b8ea88",
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Volumes > boule",
+		"point": "3-021"
+	},
+	"title": "Volume d'une boule en litres ou en cm³",
+	"description": "Volume d'une boule avec conversion : en litres depuis un rayon en cm, en cm³ depuis un rayon en mm",
+	"grades": ["3"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une boule de bowling a pour rayon ${{r}}~\\unit{cm}$.\n\nSon volume, arrondi au dixième de litre, est $?~\\unit{L}$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "8..13"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(4*\\pi*r^3/300)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(4*\\pi*r^3/3);d}}",
+							"message": "C'est le volume en $\\unit{cm^3}$ : convertis-le en litres, $1~\\unit{L} = 1\\,000~\\unit{cm^3}$.",
+							"label": "Non converti"
+						},
+						{
+							"answer": "{{eval:round(4*\\pi*r^3/30)/10;d}}",
+							"message": "Un litre vaut $1\\,000~\\unit{cm^3}$, pas $100$ : divise par $1\\,000$.",
+							"label": "Divisé par 100"
+						},
+						{
+							"answer": "{{eval:round(4*\\pi*r^2/100)/10;d}}",
+							"message": "Tu as calculé avec $4 \\pi r^2$, l'aire de la sphère : le volume est $\\dfrac{4}{3} \\pi r^3$.",
+							"label": "Aire de la sphère"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V = \\dfrac{4}{3} \\times \\pi \\times {{r}}^3 \\approx {{eval:round(4*\\pi*r^3/3);d}}~\\unit{cm^3}$.",
+					"$1~\\unit{L} = 1\\,000~\\unit{cm^3}$ : $V \\approx \\textcolor{{{color:primary.0}}}{ {{eval:round(4*\\pi*r^3/300)/10;d}}~\\unit{L} }$."
+				]
+			},
+			"hint": "Calcule d'abord le volume en $\\unit{cm^3}$. Combien de $\\unit{cm^3}$ dans un litre ?"
+		},
+		{
+			"statement": "Une bille a pour rayon ${{r}}~\\unit{mm}$.\n\nSon volume, arrondi au centième, est $?~\\unit{cm^3}$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "6..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(4*\\pi*r^3/30)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(4*\\pi*r^3/3);d}}",
+							"message": "C'est le volume en $\\unit{mm^3}$ : convertis-le en $\\unit{cm^3}$, $1~\\unit{cm^3} = 1\\,000~\\unit{mm^3}$.",
+							"label": "Non converti"
+						},
+						{
+							"answer": "{{eval:round(4*\\pi*r^3/3)/100;d}}",
+							"message": "Un $\\unit{cm^3}$ vaut $1\\,000~\\unit{mm^3}$, pas $100$ : divise par $1\\,000$.",
+							"label": "Divisé par 100"
+						},
+						{
+							"answer": "{{eval:round(4*\\pi*r^2/10)/100;d}}",
+							"message": "Tu as calculé avec $4 \\pi r^2$, l'aire de la sphère : le volume est $\\dfrac{4}{3} \\pi r^3$.",
+							"label": "Aire de la sphère"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V = \\dfrac{4}{3} \\times \\pi \\times {{r}}^3 \\approx {{eval:round(4*\\pi*r^3/3);d}}~\\unit{mm^3}$.",
+					"$1~\\unit{cm^3} = 1\\,000~\\unit{mm^3}$ : $V \\approx \\textcolor{{{color:primary.0}}}{ {{eval:round(4*\\pi*r^3/30)/100;d}}~\\unit{cm^3} }$."
+				]
+			},
+			"hint": "Calcule d'abord le volume en $\\unit{mm^3}$. Combien de $\\unit{mm^3}$ dans un $\\unit{cm^3}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"r": "11"
+			},
+			"answers": ["5{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : non converti",
+			"variationIndex": 0,
+			"variables": {
+				"r": "11"
+			},
+			"answers": ["5575"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume en $\\unit{cm^3}$ : convertis-le en litres, $1~\\unit{L} = 1\\,000~\\unit{cm^3}$."
+			}
+		},
+		{
+			"description": "Erreur : ÷ 100",
+			"variationIndex": 0,
+			"variables": {
+				"r": "11"
+			},
+			"answers": ["55{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un litre vaut $1\\,000~\\unit{cm^3}$, pas $100$ : divise par $1\\,000$."
+			}
+		},
+		{
+			"description": "Erreur : aire",
+			"variationIndex": 0,
+			"variables": {
+				"r": "11"
+			},
+			"answers": ["1{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé avec $4 \\pi r^2$, l'aire de la sphère : le volume est $\\dfrac{4}{3} \\pi r^3$."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8"
+			},
+			"answers": ["2{,}14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : non converti",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8"
+			},
+			"answers": ["2145"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le volume en $\\unit{mm^3}$ : convertis-le en $\\unit{cm^3}$, $1~\\unit{cm^3} = 1\\,000~\\unit{mm^3}$."
+			}
+		},
+		{
+			"description": "Erreur : ÷ 100",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8"
+			},
+			"answers": ["21{,}45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un $\\unit{cm^3}$ vaut $1\\,000~\\unit{mm^3}$, pas $100$ : divise par $1\\,000$."
+			}
+		},
+		{
+			"description": "Erreur : aire",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8"
+			},
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé avec $4 \\pi r^2$, l'aire de la sphère : le volume est $\\dfrac{4}{3} \\pi r^3$."
+			}
+		}
+	]
+}

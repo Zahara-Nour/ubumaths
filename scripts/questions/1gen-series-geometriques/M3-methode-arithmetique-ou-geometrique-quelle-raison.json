@@ -1,0 +1,271 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-056"
+	},
+	"title": "Méthode : suite arithmétique ou suite géométrique, quelle raison ?",
+	"description": "Une situation → le modèle et sa raison : + t % (géométrique 1 + t/100), − t % (géométrique 1 − t/100), + r € par mois (arithmétique r), double (géométrique 2)",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le loyer d'un appartement augmente de ${{t}}\\,\\%$ par an. On modélise le loyer de l'année $n$ par une suite :\n\n```choix\n- géométrique de raison ${{eval:1+t/100;d}}$\n- arithmétique de raison ${{t}}$\n- géométrique de raison ${{t}}$\n- géométrique de raison ${{eval:t/100;d}}$\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter de ${{t}}\\,\\%$, c'est multiplier par $1+\\dfrac{ {{t}} }{100}$ : suite $\\textcolor{{{color:primary.0}}}{\\text{géométrique}}$ de raison $\\textcolor{{{color:primary.0}}}{{{eval:1+t/100;d}}}$.",
+					"${{eval:t/100;d}}$ est le taux, pas le coefficient multiplicateur."
+				]
+			},
+			"hint": "Ajoute-t-on la même quantité, ou multiplie-t-on par le même nombre ?"
+		},
+		{
+			"statement": "La valeur d'une moto baisse de ${{t}}\\,\\%$ par an. On modélise sa valeur l'année $n$ par une suite :\n\n```choix\n- géométrique de raison ${{eval:1-t/100;d}}$\n- géométrique de raison ${{eval:t/100;d}}$\n- arithmétique de raison $-{{t}}$\n- géométrique de raison ${{eval:1+t/100;d}}$\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "10|15|20|25|30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Baisser de ${{t}}\\,\\%$, c'est multiplier par $1-\\dfrac{ {{t}} }{100}$ : suite $\\textcolor{{{color:primary.0}}}{\\text{géométrique}}$ de raison $\\textcolor{{{color:primary.0}}}{{{eval:1-t/100;d}}}$.",
+					"Une raison supérieure à $1$ ferait augmenter la valeur."
+				]
+			},
+			"hint": "Ajoute-t-on la même quantité, ou multiplie-t-on par le même nombre ?"
+		},
+		{
+			"statement": "Chaque mois, Léa verse ${{r}}$ € de plus sur son livret, sans intérêts. On modélise la somme du mois $n$ par une suite :\n\n```choix\n- arithmétique de raison ${{r}}$\n- géométrique de raison ${{r}}$\n- géométrique de raison ${{eval:1+r/100;d}}$\n- arithmétique de raison ${{eval:r/100;d}}$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "20|30|50|80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On $\\textcolor{{{color:primary.0}}}{\\text{ajoute}}$ ${{r}}$ € chaque mois : suite arithmétique de raison $\\textcolor{{{color:primary.0}}}{{{r}}}$.",
+					"Ce n'est pas un pourcentage : rien n'est multiplié."
+				]
+			},
+			"hint": "Ajoute-t-on la même quantité, ou multiplie-t-on par le même nombre ?"
+		},
+		{
+			"statement": "Le nombre de bactéries d'une culture double toutes les heures. On modélise le nombre de bactéries au bout de $n$ heures par une suite :\n\n```choix\n- géométrique de raison $2$\n- arithmétique de raison $2$\n- géométrique de raison $0{,}5$\n- géométrique de raison $1{,}02$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Doubler, c'est $\\textcolor{{{color:primary.0}}}{\\text{multiplier par 2}}$ : suite géométrique de raison $\\textcolor{{{color:primary.0}}}{2}$.",
+					"Ajouter $2$ ne double pas ; $1{,}02$ correspond à une hausse de $2\\,\\%$."
+				]
+			},
+			"hint": "Ajoute-t-on la même quantité, ou multiplie-t-on par le même nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Géométrique, 1 + t/100",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : arithmétique t",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : géométrique t",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : géométrique t/100",
+			"variationIndex": 0,
+			"variables": {
+				"t": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Géométrique, 1 − t/100",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : géométrique t/100",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arithmétique −t",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : géométrique 1 + t/100",
+			"variationIndex": 1,
+			"variables": {
+				"t": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Arithmétique, r",
+			"variationIndex": 2,
+			"variables": {
+				"r": "50"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : géométrique r",
+			"variationIndex": 2,
+			"variables": {
+				"r": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : géométrique 1 + r/100",
+			"variationIndex": 2,
+			"variables": {
+				"r": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : arithmétique r/100",
+			"variationIndex": 2,
+			"variables": {
+				"r": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Géométrique, 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : arithmétique 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : géométrique 0,5",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : géométrique 1,02",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -96,5 +96,8 @@
 				"status": "incorrect"
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "method"
+	}
 }

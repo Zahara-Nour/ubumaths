@@ -210,5 +210,8 @@
 			"description": "2,4 → 24 + 7 = 31 → 15,5",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

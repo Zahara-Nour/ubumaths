@@ -47,7 +47,8 @@
  *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
  *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement,
  *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
- *          series-2de-signe, volumes-erreurs-6
+ *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre,
+ *          series-2de-tableaux-croises, series-1gen-geometriques
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1101,6 +1102,29 @@ const SERIES_2DE_SIGNE: readonly string[] = [
 	'9ed8c72e-60b7-4960-bbbc-fa766f11fd66' // 2 « Résoudre une équation quotient »
 ];
 
+/** Chantier `series-seconde-tableaux-croises` : erreurs prévues ajoutées à la case du résultat (variation 0)
+ *  des 2 modèles publiés en Python repris dans les séries du chapitre des tableaux croisés (2de)
+ *  (docs/wip/questions/series-seconde-tableaux-croises-publies.py) ; rien d'autre ne change */
+const SERIES_2DE_TABLEAUX_CROISES: readonly string[] = [
+	'82101744-ff4a-432e-bd5d-fb55cb16287b', // 2 « Filtrer des individus avec ET, OU, NON, en Python »
+	'e5da67bb-79db-47c0-986e-02f99c195ecb' // 2 « Fréquence conditionnelle à partir de deux listes, en Python »
+];
+
+/** Chantier `series-seconde-probabilites` : erreurs prévues ajoutées aux cases d'écriture des 9 modèles
+ *  publiés repris dans les séries du chapitre des probabilités conditionnelles (2de)
+ *  (docs/wip/questions/series-seconde-probabilites-publies.py) ; rien d'autre ne change */
+const SERIES_2DE_PROBABILITES: readonly string[] = [
+	'0a1ff14f-ac73-4b9e-ab4c-a4d465c78e76', // 2 « Cardinal d'une réunion »
+	'23ceafb0-61ea-4ce8-9e38-7a3e1f1a0dd1', // 2 « Construire un tableau croisé d'effectifs »
+	'38fe4cd5-90ad-446d-a2cc-936faa2dde13', // 2 « Arbre de deux épreuves indépendantes »
+	'5676627b-3989-438c-9c54-5002c0cd7e21', // 2 « Complémentaire d'un ensemble fini »
+	'776c4918-08a1-4208-a898-8af3f4cccf79', // 2 « A privé de B »
+	'994437aa-6626-4a78-8b6b-f195bb985e9b', // 2 « Notations Ā et E \ A »
+	'b28f4a68-de95-4437-9e5a-c423fce38ead', // 2 « Construire un arbre pondéré »
+	'cf548ea1-2333-42f8-8d6c-e5af54f2b492', // 2 « Tableau croisé : intersection et probabilité d'un événement »
+	'd7507e78-4041-441a-82fc-40de926f92cc' // 2 « Probabilité conditionnelle sur un arbre »
+];
+
 /** Chantier `series-6e-triangles` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Calculer un angle sans le mesurer : les triangles » (6e) ; rien d'autre ne change */
 /** Erreurs prévues de 22d947f4 v3 et v4, repris dans la Préparation de « Trigonométrie » (3e,
@@ -1196,6 +1220,18 @@ const PROBABILITES_ERREURS_3: readonly string[] = [
 	'e73b947f-b2c7-4003-97b3-32ec00ffdaf4' // 4 « Probabilité d'un évènement »
 ];
 
+/** Chantier `series-3e-espace` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Couper un solide : la sphère et les sections » (3e) ; rien d'autre ne change */
+const ESPACE_ERREURS_3: readonly string[] = [
+	'0761124d-6ca7-47bd-bd16-eaa31d47025f', // 5 « Volume d'un cube ou d'un pavé droit »,
+	'35002b15-46dc-4813-aa6e-d241762d1b69', // 4 « Volume d'un cône »,
+	'47971d3d-cc14-4880-8b1b-09f80f703d2a', // 5 « Volume d'un cylindre : valeur exacte »,
+	'6a770d04-b763-4887-95a9-336709a92fba', // 4 « Volume d'une pyramide »,
+	'7bb95104-9256-4bdb-a481-bdd2aae66a67', // 3 « Sections de solides »,
+	'87f79961-03c8-44af-98b5-438165d2f689', // 3 « Volume d'une boule »,
+	'cd756e21-af71-4922-8106-8387658a45e1' // 3 « Grands cercles et diamètre d'une sphère »
+];
+
 /** Chantier `series-1gen-lineaire` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Ajouter la même quantité : la variation linéaire » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_LINEAIRE: readonly string[] = [
@@ -1235,6 +1271,41 @@ const SERIES_1GEN_AJUSTEMENT: readonly string[] = [
 	'eb0dcd85-af63-442c-9bf4-3848b15891ea', // 2 « Lire un tableau croisé d'effectifs »
 	'ed96107e-a0ba-49a2-afad-e5c75d5c4c3e', // 2 « Calculer une fréquence conditionnelle »
 	'ffabe2ce-50b2-4e99-ac9f-f58f66cc004e' // T_COMP « Problème : extrapoler avec un ajustement affine »
+];
+
+/** Chantier `series-1gen-second-degre` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
+ *  du chapitre « Trouver un sommet : les fonctions du second degré » (1re générale) ; rien d'autre ne change
+ *  (cases des tableaux à compléter déclarées dans `blanks`, réponse lue dans le tableau) */
+const SERIES_1GEN_SECOND_DEGRE: readonly string[] = [
+	'0113c53d-ee4a-4da9-9327-537461ffdc85', // 1_SPE « Variations et extremum d'une fonction du second degré »
+	'33dffa7a-8523-440e-99fe-304df3ced8b3', // 1_SPE « Signe d'une fonction lu sur sa courbe »
+	'493adeb4-7eb9-4156-bd1b-79996f54c5e4', // 1_GEN « Coordonnées du sommet d'une parabole, par la symétrie »
+	'5397c20f-7b3a-4d56-b441-644607e0138a', // 1_SPE « Dresser le tableau de signes d'une fonction lu sur sa courbe »
+	'56b1803f-f707-49a9-a0b7-3e6b8220f2d7', // 1_SPE « Déterminer les coordonnées du sommet »
+	'82e40d16-6069-4bea-b7e6-df3344d26bd3', // 1_GEN « Signe d'un polynôme du second degré sous forme factorisée »
+	'9adefa88-5d73-4fea-b64e-538323a3f45f', // 1_TECHNO « Factoriser un polynôme du second degré connaissant ses racines »
+	'aab8e41c-4539-4c90-9c1d-6ee41dc7a1cb', // 1_SPE « Polynôme s'annulant en deux réels donnés »
+	'afe51ac4-8552-454e-b45e-46f0edbd9416', // 1_SPE « Signe d'un trinôme sous forme factorisée »
+	'e539088a-1eee-4259-8e61-b0f6fa514eaf', // 1_GEN « Tableau de variation d'une fonction du second degré »
+	'f81b8735-9b8f-41aa-ada0-08b7415a6076', // 1_GEN « Axe de symétrie d'une parabole, sans formule »
+	'f95f05a0-4c66-409f-9ea3-0f9fcdd98759' // 1_GEN « Éléments caractéristiques de ax² + bx + c en résolvant f(x) = c »
+];
+
+/** Chantier `series-1gen-geometriques` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
+ *  du chapitre « Évoluer au même taux : les suites géométriques » (1re générale) ; rien d'autre ne change */
+const SERIES_1GEN_GEOMETRIQUES: readonly string[] = [
+	'0b5c3db6-cb37-40fc-8247-12e3ace03a46', // 1_GEN « Déterminer la raison d'une suite géométrique à termes positifs »
+	'1a82af47-4609-4627-b1fb-295afa41d32b', // 1_GEN « Problème de seuil d'une évolution exponentielle, sur un graphique »
+	'27d77564-e109-4681-8a64-13a3ee1729cd', // 1_SPE « Valeur d'un placement à intérêts composés »
+	'5394f049-d2f5-4b46-a7e9-6e0c964c77f6', // 1_SPE « Cours : formule du terme général d'une suite géométrique »
+	'7314d829-b61a-4bf8-8a6a-0df9770bb60c', // 1_GEN « Problème de seuil d'une évolution exponentielle, par le calcul »
+	'92120570-1a05-4caa-a0da-5e4d3e20e897', // 1_TECHNO « Rang à partir duquel une suite dépasse une autre »
+	'aeb1389d-0805-4421-9b25-1fcb4e4f4670', // 1_SPE « Évolution en pourcentage et suite géométrique »
+	'b6753dff-47c1-40c6-8001-aebdf1e436d0', // 1_SPE « Évolution à taux constant »
+	'c4887e49-2337-4ac7-a2c9-369434868b65', // 1_GEN « Terme général d'une suite géométrique à termes positifs »
+	'e0f3ac2f-3f35-44e6-ac10-4058e12b1481', // 1_GEN « Calculer un terme d'une suite géométrique (récurrence) »
+	'e8f08a19-b417-4183-9cd3-fab7f3810211', // 1_GEN « Lire sur le nuage de points d'une suite géométrique »
+	'f15045ec-2ecd-41b5-8196-077bf3d7b3a1' // 1_GEN « Calculer un terme d'une suite géométrique (forme explicite) »
 ];
 
 const LOTS: Record<string, Lot> = {
@@ -1488,6 +1559,14 @@ const LOTS: Record<string, Lot> = {
 		dossier: 'scripts/questions/1gen-series-ajustement-publies',
 		cibles: SERIES_1GEN_AJUSTEMENT
 	},
+	'series-1gen-second-degre': {
+		dossier: 'scripts/questions/1gen-series-second-degre-erreurs',
+		cibles: SERIES_1GEN_SECOND_DEGRE
+	},
+	'series-1gen-geometriques': {
+		dossier: 'scripts/questions/1gen-series-geometriques-erreurs',
+		cibles: SERIES_1GEN_GEOMETRIQUES
+	},
 	'racine-carree-erreurs-3': {
 		dossier: 'scripts/questions/3-series-racine-carree-publies',
 		cibles: RACINE_CARREE_ERREURS_3
@@ -1503,6 +1582,18 @@ const LOTS: Record<string, Lot> = {
 	'probabilites-erreurs-3': {
 		dossier: 'scripts/questions/3-series-probabilites-publies',
 		cibles: PROBABILITES_ERREURS_3
+	},
+	'espace-erreurs-3': {
+		dossier: 'scripts/questions/3-series-espace-publies',
+		cibles: ESPACE_ERREURS_3
+	},
+	'series-2de-tableaux-croises': {
+		dossier: 'scripts/questions/2-series-tableaux-croises-publies',
+		cibles: SERIES_2DE_TABLEAUX_CROISES
+	},
+	'series-2de-probabilites': {
+		dossier: 'scripts/questions/2-series-probabilites-publies',
+		cibles: SERIES_2DE_PROBABILITES
 	}
 };
 

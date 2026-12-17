@@ -216,5 +216,8 @@
 				"expectedErrorMessage": "Tu as gardé une racine : le carré de $\\sqrt{a}$ vaut a."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

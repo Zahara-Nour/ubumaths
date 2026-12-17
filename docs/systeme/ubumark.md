@@ -302,7 +302,7 @@ précédent, quoi que devienne la chaîne, donc la mise en page converge. `place
 hauteur nulle : premier bloc d'une colonne, celui-ci empêchait Typst d'y supprimer l'espace
 au-dessus du titre. Les autres collages (titre d'exercice, cadre de réponse, `keepWithNext`)
 restent collés partout. Tests de mise en page réelle (page et colonne lues par `query` après
-compilation) : `generators/__tests__/coupures-colonnes.test.ts`. Le texte d'auteur échappe ses crochets (`escapeTypstBrackets`) : posé dans un
+compilation) : `generators/__tests__/coupures-colonnes.test.ts`. Cases à cocher : dans le texte, `☐` et `☑` deviennent au PDF une case dessinée de 0,85 em, vide ou cochée (`escapeTypst`, `CASE_VIDE_TYPST`, `CASE_COCHEE_TYPST`, sans crochets) — le caractère seul est trop petit pour un stylo ; l'écran garde le caractère. Le texte d'auteur échappe ses crochets (`escapeTypstBrackets`) : posé dans un
 contenu `[…]`, un intervalle écrit en texte (`]2 ; 3[`) le fermait trop tôt et le PDF ne compilait
 plus (déjà vrai avant, selon la place du crochet). `escapeTypst` échappe aussi la barre qui ouvre un `//` ou un `/*` :
 Typst y lisait un commentaire et la fin de la ligne disparaissait du PDF (L85). Titre de section,
@@ -455,7 +455,7 @@ code, Q64).
 - `partage` — Nœud (`type`) : `partage` · Parseur (`src/lib/ubumark/parser/`) : `partage-parser.ts` · Rendu écran : `Partage.svelte` · Générateur PDF : `partage-typst.ts`
 - `schema-barres` — Nœud (`type`) : `schema-barres` · Parseur (`src/lib/ubumark/parser/`) : `schema-barres-parser.ts` · Rendu écran : `SchemaBarres.svelte` · Générateur PDF : `schema-barres-typst.ts`
 - `cubes`, `solide`, `patron` (nœud `espace`, un genre par clôture) — Nœud (`type`) : `espace` · Parseur (`src/lib/ubumark/parser/`) : `espace-parser.ts` (+ `solide-parser.ts`, `patron-parser.ts`) · Rendu écran : `Espace.svelte` + `Cubes.svelte` / `CubesGeste.svelte` / `Solide.svelte` / `SolideGeste.svelte` / `Patron.svelte` / `PatronGeste.svelte` · Générateur PDF : `espace-typst.ts`
-- `choix` (clôture ```` si un choix contient un bloc) — Nœud (`type`) : `choice` · Parseur (`src/lib/ubumark/parser/`) : `choix-parser.ts` · Rendu écran : `ChoiceBlock.svelte` · Générateur PDF : `typst-generator.ts` (« A) … »)
+- `choix` (clôture ```` si un choix contient un bloc) — Nœud (`type`) : `choice` · Parseur (`src/lib/ubumark/parser/`) : `choix-parser.ts` · Rendu écran : `ChoiceBlock.svelte` · Générateur PDF : `typst-generator.ts` (une case à cocher par choix, `CASE_VIDE_TYPST` ; « A) … » avant le 2026-12-17)
 - `ranger` — Nœud (`type`) : `ranger` · Parseur (`src/lib/ubumark/parser/`) : `ranger-parser.ts` · Rendu écran : `RangerPlacer.svelte` · Générateur PDF : `typst-generator.ts` (`generateRangerTypst`)
 - `associer` — Nœud (`type`) : `associer` · Parseur (`src/lib/ubumark/parser/`) : `associer-parser.ts` · Rendu écran : `AssocierPlacer.svelte` · Générateur PDF : `typst-generator.ts` (`generateAssocierTypst`)
 - `trous` — Nœud (`type`) : `trous` · Parseur (`src/lib/ubumark/parser/`) : `trous-parser.ts` · Rendu écran : `TrousEtiquettes.svelte` · Générateur PDF : `typst-generator.ts` (`generateTrousTypst`)

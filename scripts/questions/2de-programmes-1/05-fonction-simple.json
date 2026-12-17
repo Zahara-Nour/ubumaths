@@ -63,5 +63,8 @@
 			},
 			"hint": "Une personne de $18$ ans tout juste paie-t-elle le tarif réduit ? Choisis bien entre `<` et `<=`."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -286,5 +286,8 @@
 				"expectedErrorMessage": "Le programme avance de $1$ en $1$ à partir de $0$ : il renvoie un nombre entier, pas l'abscisse exacte du maximum."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

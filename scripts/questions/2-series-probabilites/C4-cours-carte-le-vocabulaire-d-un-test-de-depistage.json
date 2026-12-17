@@ -1,0 +1,37 @@
+{
+	"id": "da536dc1-7358-4964-aea5-b85597894a8f",
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Cours : le vocabulaire d'un test de dépistage",
+	"description": "Carte de cours : M, T ; faux positif T ∩ M̄, faux négatif T̄ ∩ M ; sensibilité P_M(T), spécificité P_M̄(T̄) ; P_T(M) ≠ P_M(T) ; tableau de 10 000 personnes en exemple",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Test de dépistage : que sont un faux positif, un faux négatif, la sensibilité, la spécificité ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On note $M$ « la personne est malade » et $T$ « le test est positif ».",
+					"Un $\\textcolor{{{color:primary.0}}}{\\text{faux positif}}$ n'est pas malade mais a un test positif : $T\\cap\\overline{M}$. Un **faux négatif** est malade mais a un test négatif : $\\overline{T}\\cap M$.",
+					"La $\\textcolor{{{color:primary.0}}}{\\text{sensibilité}}$ est $P_M(T)$ : la probabilité d'un test positif pour un malade. La **spécificité** est $P_{\\overline{M}}(\\overline{T})$ : la probabilité d'un test négatif pour une personne non malade.",
+					"La personne testée positive veut connaître $P_T(M)$, qui n'est pas $P_M(T)$ : on $\\textcolor{{{color:primary.0}}}{\\text{inverse le conditionnement}}$.",
+					"Exemple : $10\\,000$ personnes, $1\\,\\%$ de malades, sensibilité $99\\,\\%$, spécificité $95\\,\\%$.",
+					"```tableau-croise\nlignes: Malades ; Non malades\ncolonnes: Test positif ; Test négatif\nMalades = 99 ; 1\nNon malades = 495 ; 9405\ncoin: État \\ Test\n```",
+					"$P_T(M)=\\dfrac{99}{594}\\approx 0{,}17$ : un test positif sur six environ correspond à un malade, alors que $P_M(T)=0{,}99$."
+				]
+			},
+			"hint": "Pense à qui est la condition : les malades pour la sensibilité, les non malades pour la spécificité."
+		}
+	],
+	"testSpecs": []
+}

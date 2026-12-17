@@ -14,7 +14,7 @@ import {
 	serializeChoiceBlock
 } from '#lib/ubumark/parser/choix-parser.ts';
 import { parseMarkdown } from '#lib/ubumark/index.ts';
-import { generateTypst } from '#lib/ubumark/generators/typst-generator.ts';
+import { CASE_VIDE_TYPST, generateTypst } from '#lib/ubumark/generators/typst-generator.ts';
 
 const lines = (text: string) => text.split('\n');
 
@@ -173,10 +173,19 @@ describe('parseMarkdown : nœud « choice » à l’endroit du bloc', () => {
 });
 
 describe('PDF (typst) d’un bloc choix hors série figée', () => {
-	it('« A) … B) … », formules converties, jamais le code du bloc', () => {
+	it('une case à cocher par choix, formules converties, jamais le code du bloc', () => {
 		const typst = generateTypst(parseMarkdown('```choix\n- Oui\n- $x^2$\n```'));
-		expect(typst).toContain('*A)* Oui');
-		expect(typst).toMatch(/\*B\)\* \$/);
+		expect(typst).toContain(`${CASE_VIDE_TYPST} Oui`);
+		expect(typst).toContain(`${CASE_VIDE_TYPST} $`);
+		expect(typst).not.toMatch(/\*[AB]\)\*/);
 		expect(typst).not.toContain('choix');
+	});
+
+	it('un choix qui est un bloc (horloge) : la case, puis le bloc dessiné', () => {
+		const md = ['````choix', '- ```horloge', '  heure: 10 h 30', '  ```', '- b', '````'].join('\n');
+		const typst = generateTypst(parseMarkdown(md));
+		expect(typst.split(CASE_VIDE_TYPST)).toHaveLength(3);
+		expect(typst).not.toContain('Horloge indisponible');
+		expect(typst).not.toContain('heure:');
 	});
 });

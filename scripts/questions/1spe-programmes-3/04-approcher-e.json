@@ -43,5 +43,8 @@
 			},
 			"hint": "Les rangs $1, 10, 100, \\ldots$ sont les puissances $10^k$ pour $k = 0, 1, \\ldots, p$."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

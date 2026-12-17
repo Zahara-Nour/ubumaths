@@ -2,7 +2,7 @@
  * QuestionTemplateCard — badge « Cours » (Q110 b)
  *
  * La carte d'un modèle dans le catalogue admin porte un badge « Cours » quand
- * le modèle est une question de cours (`options.courseQuestion`, ou carte de
+ * le modèle est une question de cours (intention Cours ou Méthode, ou carte de
  * cours : une carte de cours est toujours une question de cours).
  */
 import { describe, it, expect, vi } from 'vitest';
@@ -26,7 +26,7 @@ async function renderCard(options: QuestionTemplate['options']) {
 
 describe('QuestionTemplateCard — badge « Cours »', () => {
 	it('question de cours : badge « Cours » affiché', async () => {
-		const screen = await renderCard({ courseQuestion: true });
+		const screen = await renderCard({ intent: 'course' });
 		await expect.element(screen.getByText('Cours', { exact: true })).toBeInTheDocument();
 	});
 
@@ -38,6 +38,15 @@ describe('QuestionTemplateCard — badge « Cours »', () => {
 	it('question ordinaire : pas de badge « Cours »', async () => {
 		const screen = await renderCard(undefined);
 		expect(screen.getByText('Cours', { exact: true }).elements()).toHaveLength(0);
+	});
+
+	it('intentions (ADR 0057) : badge Méthode, Démonstration, Algorithme', async () => {
+		const methode = await renderCard({ intent: 'method' });
+		await expect.element(methode.getByText('Méthode', { exact: true })).toBeInTheDocument();
+		const demo = await renderCard({ intent: 'proof' });
+		await expect.element(demo.getByText('Démonstration', { exact: true })).toBeInTheDocument();
+		const algo = await renderCard({ intent: 'algorithm' });
+		await expect.element(algo.getByText('Algorithme', { exact: true })).toBeInTheDocument();
 	});
 });
 

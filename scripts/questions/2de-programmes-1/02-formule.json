@@ -59,5 +59,8 @@
 			},
 			"hint": "Une moyenne pondérée : somme des notes multipliées par leur coefficient, divisée par la somme des coefficients."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

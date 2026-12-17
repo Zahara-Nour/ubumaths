@@ -23,6 +23,124 @@ verifie: 2026-12-08
 > `dissoudre-doublons-grapheur-progress.md` et des chantiers couleurs. Revérifiée en entier le
 > 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+Le grapheur est **le dessin des courbes** de Chiphre. Ce n'est plus une page à lui : c'est la vue
+**Graphe** de l'Atelier (l'adresse `/grapheur` ouvre l'Atelier sur cette vue, voir
+[atelier.md](atelier.md)), et le même dessin sert la calculatrice (applications Fonctions et
+Suites). Les blocs « courbe » des exercices et les courbes des figures de géométrie partagent sa
+façon de tracer.
+
+Il dessine trois sortes d'objets sur un repère :
+
+- des **fonctions** `y = f(x)`, avec un **curseur** pour chaque lettre libre (`a x² + 1`) ;
+- des **suites**, en nuage de points (n ; uₙ) ou, pour une suite récurrente, en **escalier** ;
+- des **nuages de points** tirés de deux listes.
+
+Sans qu'on demande rien, il **marque** sur chaque fonction ses zéros, son minimum et son maximum,
+ses asymptotes (en pointillés, avec leur équation : `x = 1`, `y = e`, `x = π/2`) et les points où
+deux courbes se coupent. Ces valeurs sont **exactes quand c'est possible** (au survol : `x = √3`),
+sinon approchées, jamais une approchée présentée comme exacte. Elles viennent du même moteur de
+calcul que la console de l'Atelier, qui donne donc la même réponse que le dessin.
+
+Le menu de la carte d'une fonction coche en plus la **« Tangente »** en un point, l'**« Aire sous
+la courbe »** entre deux bornes et la **« Lecture graphique »** (un point qui glisse sur la courbe
+avec son étiquette, et ses pointillés vers les axes). Tangente ou aire cochée, un panneau de
+réglages s'ouvre sous la carte : l'abscisse du point de tangence, les bornes de l'aire, et deux
+cases de plus, « cercle osculateur » et « longueur » de la courbe. L'action « Dériver » crée une
+carte f′ qui suit f, tracée de la couleur de f.
+
+Le tracé est soigné : il ne relie jamais les deux branches d'une courbe de part et d'autre d'une
+valeur interdite (1/x), il affine là où la courbe tourne vite, et une fonction définie sur un
+intervalle ou par morceaux montre ses bornes par un rond plein (valeur prise) ou creux (non
+prise).
+
+**Couleurs** : quatre couleurs et deux styles de trait, soit huit courbes distinctes ; au-delà de
+quatre couleurs, un élève daltonien ne les distinguerait plus. Les couleurs suivent le mode clair ou
+sombre de l'écran. La tangente et f′ sont en tirets, f″ en pointillés, de la couleur de f.
+
+**Gestes** : glisser déplace la vue ; glisser le long d'un axe étire cet axe seul ; à deux doigts,
+on zoome et on déplace ; la molette zoome. Les boutons, en haut à droite : « Zoom avant », « Zoom
+arrière », la maison (« Réinitialiser la vue »), **« Ajuster »** (cadre la hauteur sur les courbes
+visibles, sans se laisser écraser par une valeur interdite comme celle de 1/x en 0), la grille
+(touche G), l'export, « Agrandir le graphe » (Échap pour en sortir) et la flèche qui replie ces
+outils. « Ajuster » prévient s'il n'y a aucune courbe à cadrer.
+
+**Export** (« Exporter le graphique ») : « SVG (vectoriel) », un dessin à agrandir sans perte,
+« PNG » ou « PNG HD (2x) », toujours aux couleurs
+du mode clair, pour une fiche ou un diaporama.
+
+Le grapheur **ne garde rien** : c'est l'Atelier (ou la calculatrice) qui garde les objets, et le
+dessin les montre. Déplacer la vue ou toucher une courbe ne modifie aucun objet.
+
+<!-- capture: /grapheur?f=(x%2B1)/(x-1)&f=x^2/4-2 format=ordi zone=".graph-frame" -->
+
+![La vue Graphe sur ordinateur : une fonction rationnelle avec ses deux asymptotes en pointillés et leurs équations, une parabole, leurs zéros et leurs points d'intersection marqués](images/grapheur-asymptotes.webp)
+
+### Comment s'en servir
+
+**Le prof et l'élève** — dans l'Atelier, vue Graphe :
+
+1. Créer une fonction (« + Fonction », ou `f(x) = x^2 − 3x` dans la console) : elle est tracée,
+   avec ses points marqués. L'œil de la carte la cache ou la montre.
+2. Survoler un point marqué donne ses coordonnées ; cliquer sur un terme de suite épingle son
+   étiquette (décimale, puis exacte, puis cachée).
+3. Le menu de la carte coche la tangente, l'aire, la lecture graphique ; leurs abscisses et
+   bornes se règlent dans le panneau qui s'ouvre sous la carte.
+4. « Ajuster » quand la courbe sort du cadre ; la maison pour revenir à la vue de départ.
+5. « Exporter le graphique » pour en faire une image.
+
+**En classe**, un lien `/grapheur?f=x^3-3x&f=x^2` trace directement jusqu'à huit fonctions à
+projeter, sans toucher l'atelier de l'ordinateur.
+
+Dans la **calculatrice**, le même dessin n'a pas de marques d'office : elles ne viennent que des
+outils que l'élève demande (« Sur la courbe de f »), et le point de lecture n'apparaît qu'au
+toucher de la courbe ([calculatrice.md](calculatrice.md)).
+
+### Les décisions et pourquoi
+
+- **Un seul grapheur, dans l'Atelier** (2026-09, puis 2026-10-25 avec le retrait de l'ancienne
+  calculatrice `/calc`) : l'ancien Grapheur autonome et son panneau de saisie sont devenus la vue
+  Graphe. `/grapheur` reste comme adresse, pour les favoris et la projection.
+- **L'Atelier tient les objets, le dessin les reflète** (2026-09-16) : rien ne remonte du dessin,
+  pour qu'il n'y ait qu'un seul endroit où une fonction est définie.
+- **Les marques sont des réponses du moteur de calcul** (ADR 0049, décembre 2026) : zéros,
+  extremums, intersections, tangente, aire et asymptotes sont demandés au même moteur que la
+  console ; avant, le dessin les cherchait par un balayage à lui, qui ratait une tangence entre deux
+  courbes ou inventait une asymptote.
+- **Exact d'abord, approché en repli, sans le dire** quand l'exact manque ; jamais l'inverse.
+- **Quatre couleurs × deux traits** (chantier couleurs) : au-delà, des couleurs ne restent pas
+  distinctes pour un daltonien avec un contraste suffisant. Une courbe retient une couleur « de la
+  palette », pas un code de couleur, pour suivre le mode sombre.
+- **L'export toujours en clair** : une image exportée en sombre serait illisible imprimée.
+- **Une asymptote d'un seul côté n'est tracée que de ce côté** (David, 2026-09-15).
+- **Nuage ou escalier, pas les deux** pour une suite : leurs abscisses ne mesurent pas la même
+  chose (le rang, ou la valeur du terme).
+- **Le tracé amélioré pour l'Atelier et la calculatrice ensemble** (chantier calculatrice,
+  décision 26) : zoom à deux doigts, zoom sur un axe, « Ajuster », et un banc de courbes difficiles
+  (sin(1/x), ln près de 0, tan x…) comparées à la NumWorks ; un défaut vu sur le banc va au registre
+  des écarts. Pas de second moteur de tracé.
+- **Trop de marques, plus de marques** (David, 2026-12-02) : au-delà de 3 étiquettes d'asymptotes
+  dans la fenêtre, seule celle qu'on survole montre son équation (tan x en posait six) ; au-delà
+  de 12 zéros et extremums sur une courbe (x sin x), aucune marque au repos, mais le survol les
+  trouve.
+- **Pendant un geste**, le dessin se simplifie et les marques disparaissent, puis reviennent au
+  relâchement : sinon chaque cran de molette recalculait tout.
+
+### Ce qu'on pourrait améliorer
+
+- Une **fonction par morceaux** n'a ni zéro ni extremum marqué (V313).
+- Au **doigt**, pas de survol : au-delà de 3 asymptotes dans la fenêtre, leurs équations ne se
+  voient pas.
+- Pour un lecteur d'écran, la description du dessin est **sans accents** (« Graphique
+  mathematique », V267).
+- Sur un nuage de points, les **huit places** (couleur et trait) n'ont pas chacune leur forme de
+  point (D6, reporté le 2026-11-03).
+- Laissés de côté : l'escalier n'est pas cadré par « Ajuster » ; les suites d'ordre 2 et les sommes
+  ne se tracent pas.
+
 ## À quoi ça sert
 
 Le **moteur de tracé** de fonctions sur un repère : courbes `y = f(x)`, suites (rangs ou

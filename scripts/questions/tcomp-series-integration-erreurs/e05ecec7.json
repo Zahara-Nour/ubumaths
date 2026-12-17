@@ -245,5 +245,8 @@
 				"expectedErrorMessage": "On divise par 10 000 : vérifie la place de la virgule."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

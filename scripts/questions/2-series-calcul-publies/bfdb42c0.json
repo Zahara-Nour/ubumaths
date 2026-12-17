@@ -323,5 +323,8 @@
 				"expectedErrorMessage": "La variable c a gardé l'ancienne valeur de a : la ligne b = c la donne à b."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

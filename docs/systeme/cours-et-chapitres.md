@@ -162,7 +162,7 @@ faire.
 
 - « Mes cours » : les chapitres visibles de ses classes, leurs éléments publiés, ses objectifs à
   cocher (« Objectifs du chapitre »), « Réviser ce chapitre » quand des questions du chapitre sont
-  à revoir, et ses tuiles « Je vérifie que j'ai compris ».
+  à revoir (en flash-cards ou en mode saisie, au choix), et ses tuiles « Je vérifie que j'ai compris ».
 - « Cahier de textes » : les séances publiées de la semaine et les « Prochains travaux à rendre ».
 - « Mon travail » : tous ses travaux, rangés par « En retard », « Cette semaine », « Plus tard »,
   « Sans échéance », « Fait cette semaine », avec la case « Fait » ou l'avancement (« 2 / 5 modèles

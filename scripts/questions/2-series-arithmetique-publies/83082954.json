@@ -282,5 +282,8 @@
 				"expectedErrorMessage": "Tu n'as divisé que le premier terme par $3$ : il faut diviser les deux."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

@@ -293,5 +293,8 @@
 			"description": "Erreur : MOYENNE",
 			"variationIndex": 3
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -295,5 +295,8 @@
 				"expectedErrorMessage": "Tu as raisonné avec la probabilité de l'échec : regarde le bâton le plus haut."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

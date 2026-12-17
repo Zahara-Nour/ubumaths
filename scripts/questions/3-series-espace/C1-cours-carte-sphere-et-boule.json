@@ -1,0 +1,34 @@
+{
+	"id": "d9609e00-ebb7-4be1-b5ee-caa505c97774",
+	"rangement": {
+		"noeud": "Géométrie > Solides > propriétés",
+		"point": "3-018"
+	},
+	"title": "Carte : sphère et boule",
+	"description": "Carte de cours : sphère (OM = r), boule (OM ⩽ r), diamètre, grand cercle",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Qu'est-ce que la sphère de centre $O$ et de rayon $r$ ? la boule ? un diamètre ? un grand cercle ?\n\n```solide\nforme: boule 3\nsommets: O\nsection: 0\n```",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La **sphère** de centre $O$ et de rayon $r$ est formée des points $M$ de l'espace tels que $\\textcolor{{{color:primary.0}}}{OM = r}$ : c'est la « peau » du ballon.",
+					"La **boule** de centre $O$ et de rayon $r$ est formée des points tels que $\\textcolor{{{color:primary.0}}}{OM \\leqslant r}$ : la sphère et tout son intérieur.",
+					"Un **diamètre** est un segment qui joint deux points de la sphère en passant par $O$ : il mesure $2r$.",
+					"Un **grand cercle** est un cercle de la sphère de centre $O$ : il a le même rayon $r$ que la sphère (sur la Terre : l'équateur, un méridien et son opposé)."
+				]
+			},
+			"hint": "La sphère, c'est la surface ; la boule, c'est le solide plein."
+		}
+	],
+	"testSpecs": []
+}

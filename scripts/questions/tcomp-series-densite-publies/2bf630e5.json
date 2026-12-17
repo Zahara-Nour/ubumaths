@@ -183,5 +183,8 @@
 			"description": "Erreur : toujours 30",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -91,12 +91,24 @@ souvent qu'il ne réussit les mêmes questions ailleurs. Elle est **éteinte en 
 ### Comment s'en servir
 
 **L'élève — le Programme.** Rien à préparer : il se remplit tout seul à mesure que l'élève
-s'entraîne. Sur la page « Programme », « Lancer une session » à côté de « À remédier » ou de
-« À renforcer » révise ce groupe seulement. « Quitter » ramène au Programme.
+s'entraîne. Sur la page « Programme », à côté de « À remédier » ou de « À renforcer », deux
+boutons révisent ce groupe seulement : « Lancer en flash-cards » ou « Lancer en mode saisie ».
+« Quitter » ramène au Programme.
 
-**L'élève — un chapitre.** Sur la page d'un chapitre de son cours, « Réviser ce chapitre (N à
-revoir) » lance une séance : toutes les questions du chapitre arrivées à échéance, plus au plus
-10 qu'il n'a jamais vues. « Rien à revoir aujourd'hui » quand tout est à jour.
+**L'élève — un chapitre.** Sur la page d'un chapitre de son cours, « Réviser ce chapitre : N à
+revoir », puis les mêmes deux boutons, lancent une séance : toutes les questions du chapitre
+arrivées à échéance, plus au plus 10 qu'il n'a jamais vues. « Rien à revoir aujourd'hui » quand
+tout est à jour. La page d'un paquet a aussi les deux boutons.
+
+**Flash-cards ou saisie** (chantier `revision-saisie`, décisions de David du 2026-12-16 : le choix
+partout où une révision se lance, deux boutons, aucun choix retenu d'une fois sur l'autre). En
+flash-cards, l'élève retourne la carte puis se note (« Pas réussi / Réussi »). En saisie, il tape
+sa réponse, « Valider » la corrige et retourne la carte, « Suivante » (« Terminer » à la
+dernière) envoie la note : juste → Réussi, fausse ou vide → Pas réussi, sans « faute de frappe »
+à rattraper ; coup de pouce ouvert → demi-réussite, comme en flash-cards. Une carte de cours ou
+une carte personnelle n'a rien à taper : elle reste en flash-card au milieu d'une séance en
+saisie. La note part toujours de `/api/srs/review/submit` (ou du chapitre), déclarée par le
+navigateur comme avant.
 
 **L'élève — ses paquets.** La page « Mes Révisions », ouverte par le bouton « Mes révisions » de
 « Mon travail » (un simple lien, sans nombre de cartes : un nombre peut faire peur à l'élève ;
@@ -233,7 +245,7 @@ Quatre sortes de paquets :
 | `../skill-attempts/record-attempt.ts` | `recordStudentAttempt` : cœur de `api/skill-attempts` et des réponses en combat de la Descente — modèle lu au client service, FSRS **puis** trace, puis Programme ; `insertClient` = client qui écrit la trace (service pour le lieu `descente`).        |
 | `record-series-reviews.ts`            | `recordSeriesReviews` : FSRS + traces + Programme pour l'envoi d'une évaluation (`evaluation-attempts.ts`) et chaque réponse d'un Grand Prix (`grand-prix/race.ts`) ; une série libre passe par `api/skill-attempts`, question par question.             |
 | `programme-deck.ts`                   | `ensureProgrammeDeck`, `ensureProgrammeDeckCard` : crée le paquet Programme et y ajoute une carte, au client service, idempotent : la carte passe par la fonction en base `srs_ensure_programme_card` (serveur seul), qui ne la pose que si elle manque. |
-| `programme-deck-rule.ts`              | `entersProgrammeDeck` : la règle unique d'entrée au Programme (modèle publié, jamais une question de cours — décision Q113).                                                                                                                             |
+| `programme-deck-rule.ts`              | `entersProgrammeDeck` : la règle unique d'entrée au Programme (modèle publié, jamais une question de cours — intention Cours ou Méthode, ADR 0057 ; décision Q113).                                                                                      |
 | `chapter-deck.ts`                     | Paquet calculé d'un chapitre : `loadChapterDeck`, `loadChapterDecks`, `selectChapterSession`, `summarizeChapterDecks`, `CHAPTER_SESSION_NEW_LIMIT` (10).                                                                                                 |
 | `deck-copy.ts`                        | Copie d'un paquet assigné : `planDeckCopies`, `planSectionCopies`, `resolveCardSection`, `findAssignedDeckCopy` (par `source_deck_id`, jamais par le nom).                                                                                               |
 | `curriculum-point-badge.ts`           | Badge de mémoire d'un point du programme : `templateToBadge`, `worstBadge`, `aggregateBadge` (purs), `computePointBadges` (lit la base).                                                                                                                 |
@@ -251,8 +263,9 @@ Validation Zod : `src/lib/server/validation/srs.ts` (paquets, cartes, sections, 
 
 ### Composants — `src/lib/components/srs/`
 
-`ReviewSession.svelte` (la séance, pour toute `ReviewSource` ; boutons « Pas réussi / Réussi » de
-`src/lib/components/questions/SelfAssessButtons.svelte`) ·
+`ReviewSession.svelte` (la séance, pour toute `ReviewSource` ; `answerMode` `flash` ou `typing` ;
+boutons « Pas réussi / Réussi » de `src/lib/components/questions/SelfAssessButtons.svelte`) ·
+`ReviewLaunchButtons.svelte` (« Lancer en flash-cards » / « Lancer en mode saisie ») ·
 `CustomFlashCard.svelte` / `CustomCardEditor.svelte` (cartes libres recto/verso) ·
 `TemplateSelector.svelte` (ajouter un modèle à un paquet) · `DeckCard.svelte` (liste des paquets) ·
 `CurriculumPointFsrsBadge.svelte` (badge de mémoire, utilisé par `NotionsPanel.svelte` et
@@ -404,7 +417,8 @@ touche jamais `srs_card_stats` : **FSRS n'existe qu'en TypeScript**.
 
 Créé à la première réponse sur un modèle tagué à un point du programme ; nom « Programme » ;
 un par élève (index unique `uq_srs_decks_one_programme_per_owner`). Une carte y entre si le modèle
-est tagué **et** `entersProgrammeDeck` (publié, pas une question de cours). Trois portes
+est tagué **et** `entersProgrammeDeck` (publié, pas une question de cours : ni carte de cours, ni
+intention Cours ou Méthode, [ADR 0057](../adr/0057-intention-d-un-modele.md)). Trois portes
 d'entrée, une seule règle : `recordStudentAttempt` (`api/skill-attempts` et combats de la Descente),
 `api/srs/review/submit`, `recordSeriesReviews`.
 Le paquet d'un chapitre n'ajoute **rien** au Programme.
@@ -455,7 +469,9 @@ dans la requête.
 ### Séances
 
 `ReviewSession.svelte` lit `dueUrl(source)`, présente chaque carte (instance neuve pour un
-modèle), envoie la note par `submitRequest`. Côté paquet, `srs_review_sessions` cumule par jour
+modèle), envoie la note par `submitRequest`. Le mode se lit dans l'adresse de la séance :
+`?mode=saisie` donne la saisie, toute autre valeur les flash-cards (`reviewModeOf`,
+`studySessionHref`, `chapterRevisionHref` dans `src/lib/navigation/return-links.ts`). Côté paquet, `srs_review_sessions` cumule par jour
 cartes revues, bonnes réponses (note ≥ 3) et temps ; une panne de ces statistiques n'annule pas
 la révision. Écriture au client service (`recordReviewSessionCard`,
 `src/lib/server/srs/review-session-stats.ts`), `userId` de la session, après vérification du paquet

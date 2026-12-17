@@ -172,8 +172,8 @@ ordinateur, « Mes objets » se replie aussi en bande, par son bouton.
 
 Relevé dans le registre des écarts et les limites connues :
 
-- **Des réponses fausses ou mal dites** : pour |x − 2|, le graphe ne marque pas le minimum et
-  trace une fausse asymptote oblique (V195) ; `.asymptotes a/x` répond « Je n'ai pas su lire cette
+- **Des réponses fausses ou mal dites** : une fonction par morceaux n'a ni zéro ni extremum
+  marqué sur le graphe (V313) ; `.asymptotes a/x` répond « Je n'ai pas su lire cette
   expression » au lieu de dire que le résultat dépend de `a` (V268) ; la carte `f′` ne dit pas la
   valeur exclue que « Dériver » annonce (D46, laissé pour l'instant) ; redéfinir une liste en
   fonction la garde en liste (V257) ; `20°C` collé s'affiche `20C°` (V258).

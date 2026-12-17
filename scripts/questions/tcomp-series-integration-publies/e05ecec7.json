@@ -192,5 +192,8 @@
 			"description": "Erreur : carré",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

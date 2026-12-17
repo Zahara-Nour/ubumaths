@@ -28,7 +28,7 @@ couvre:
   - 'src/lib/components/question-inputs/**'
   - src/lib/components/markdown/nodes/BlankInput.svelte
   - 'src/lib/components/{QuestionTemplateForm,SharedFieldsEditor,ChoiceCaseEditor,JsonEditor}.svelte'
-  - 'src/lib/components/{QuestionTemplateCard,QuestionPreview*,QuestionCategoryFields,QuestionTemplateHelpDialogs,CategorySelector,CartQuestionCard,DisplayOptionsEditor,ValidationOptionsEditor,PrecisionEditor,VariableEditor,AnswerEditor,ExpectedErrorsEditor,CourseQuestionToggle}.svelte'
+  - 'src/lib/components/{QuestionTemplateCard,QuestionPreview*,QuestionCategoryFields,QuestionTemplateHelpDialogs,CategorySelector,CartQuestionCard,DisplayOptionsEditor,ValidationOptionsEditor,PrecisionEditor,VariableEditor,AnswerEditor,ExpectedErrorsEditor,IntentSelect}.svelte'
   - 'src/lib/stores/{questionCart,questionTemplates}.svelte.ts'
   - 'src/lib/components/series/{MySeriesPreview,MySeriesDock}.svelte'
   - src/lib/components/exercises/VariationEditor.svelte
@@ -292,7 +292,7 @@ _Vérifié le 2026-12-08._
 - Cours — `course-card.ts` (`excludeCourseCards`, `seriesFormExcludesCourseCards`), `course-question.ts`.
 - Case programme Python — `python/` (outil 49) : `python-answer.ts` (valeur de la case = code + verdict, `python1:` + JSON ; attendu `python-attendu1:` + JSON), `judge-python-case.ts` (`judgePythonCase`, dans le navigateur), `python-case.ts` (`hasPythonCase`, `excludePythonCases`).
 - Séries et évaluations — `series-items.ts` (`drawSeriesQuestions`, `buildSeriesItems`), `series-draw.ts` (variations réparties, doublons refusés, `variationOfSeed`, `distinctQuestionCount`, `distinctLimit`), `series-views.ts` (multivue d’En classe : `drawOtherViews`), `grading.ts` (`gradeQuestion`, `gradeOutOf20`), `public-question.ts` (`toPublicQuestion`, `toDisplayInstance`), `submission.ts` (copie d'un contrôle : réponses, durée et fin de chaque question, même vide), `series-trace.ts` (`buildSeriesTrace`, `createTraceRecorder` : une trace par question d'une série libre, ADR 0038 — voir [evaluations.md](evaluations.md)).
-- Catalogue, éditeur, publication — `catalogue.ts`, `catalogue-search.ts` (recherche du catalogue Automaths), `series-summary.ts` (nombre et durée de « Ma série »), `classification-tree.ts` (chemin d'un nœud, cascade du sélecteur, filtre de liste), `cart-preview.ts`, `form-options.ts`, `template-put-body.ts`, `bulk-status.ts`, `test-spec-runner.ts` (`runAllTestSpecs`), `constants.ts` (bucket des images), `template-fact-sheet.ts` (fiche du modèle : types, réglages en mots, chemin dans l'arbre).
+- Catalogue, éditeur, publication — `catalogue.ts`, `catalogue-search.ts` (recherche du catalogue Automaths), `catalogue-intent.ts` (filtre « Intention » du catalogue), `series-summary.ts` (nombre et durée de « Ma série »), `classification-tree.ts` (chemin d'un nœud, cascade du sélecteur, filtre de liste), `cart-preview.ts`, `form-options.ts`, `template-put-body.ts`, `bulk-status.ts`, `test-spec-runner.ts` (`runAllTestSpecs`), `constants.ts` (bucket des images), `template-fact-sheet.ts` (fiche du modèle : types, réglages en mots, chemin dans l'arbre).
 
 _Vérifié le 2026-12-08._
 
@@ -383,8 +383,9 @@ _Vérifié le 2026-12-08._
   un refus de rangement de la base devient un 400 en français par
   `server/classification-node-error.ts`), `VariableEditor`, `AnswerEditor` (cases ; une case choix a sa carte `ChoiceCaseEditor`, voir « Case choix dans l'éditeur »), `PrecisionEditor` (`none`, `decimal`, `significant`, `magnitude`, `tolerance`) — ces
   trois-là servent aussi à `SharedFieldsEditor` —, `DisplayOptionsEditor`,
-  `ValidationOptionsEditor`, `CourseQuestionToggle` (`options.courseQuestion`, cochée et
-  désactivée pour une carte de cours), `CalculatorOptionEditor` (`options.calculator`), `QuestionPreview` (instance générée, régénérée à chaque changement du modèle, bonne réponse
+  `ValidationOptionsEditor`, `IntentSelect` (menu « Intention », `options.intent` : Application,
+  Cours, Méthode, Démonstration, Algorithme ; Cours ou Méthode seulement pour une carte de cours,
+  [ADR 0057](../adr/0057-intention-d-un-modele.md)), `CalculatorOptionEditor` (`options.calculator`), `QuestionPreview` (instance générée, régénérée à chaque changement du modèle, bonne réponse
   d'une case comprise, car `buildTemplate` copie les cases en profondeur ; graine affichée, autre
   graine, choix de la variation, taille d'affichage) et `QuestionTemplateHelpDialogs` (sept fenêtres d'aide statiques).
 - Liste admin (`dashboard/admin/questions/`) : une `QuestionTemplateCard` par modèle (badge de
@@ -498,7 +499,17 @@ _Vérifié le 2026-12-08._
   distinctes. Chapitre : une section par point (intitulé), ses questions dessous (lecture A) : celles
   rattachées au point dans la liste filtrée par niveau ; aucune → celles du nœud du point, sous-notions
   comprises (« Questions de « Fractions » ») ; rien → « Pas encore de question ». « Et niveaux
-  inférieurs » ne change que les questions. Adresse `?vue=programme&chapitre=<slug du chapitre>` (ou
+  inférieurs » ne change que les questions. **Filtre « Intention »** (ADR 0057, chantier
+  `intention-modele`, phase 0 du 2026-12-16 ; `src/lib/questions/catalogue-intent.ts`) : menu
+  « Intention » (Toutes · Cours · Méthode · Démonstration · Algorithme · Application ; « Cours » =
+  `course` seul, « Application » = sans intention), lu par `readIntent` (une carte de cours
+  sans intention vaut Cours), appliqué après le niveau et avant le rangement (notions, recherche, compteurs), gardé dans
+  l'adresse (`?intention=cours|methode|demonstration|algorithme|application` ; inconnue → toutes) ;
+  rien trouvé → « Aucune question « Méthode » » et un bouton « Toutes les intentions ». Vue Programme :
+  le repli d'un point sur son nœud se décide sur toutes ses questions (un point dont les questions
+  rattachées sont d'une autre intention n'emprunte pas celles de sa notion), puis un point sans
+  question de l'intention est masqué ; chapitre sans point → « Aucune question « Méthode » dans ce
+  chapitre. » Pas de filtre sur la page de l'élève (`/automaths`). Adresse `?vue=programme&chapitre=<slug du chapitre>` (ou
   `?vue=notions&notion=<id>`) ; un lien qui ne porte qu'une notion garde la vue Notions ; chapitre
   inconnu → premier chapitre. Les points (`points` : non archivés, avec niveau, tous niveaux) et les
   ids des points de chaque modèle publié (`templatePoints`) arrivent avec la liste des modèles (+~6 %
@@ -687,7 +698,11 @@ _Vérifié le 2026-12-08._
 Un `QuestionTemplate` est **rangé dans l'arbre des notions** (`classification_node_id`, une notion ou une sous-notion, facultatif ; [ADR 0035](../adr/0035-une-serie-enregistre-des-modeles.md)) et porte un `level` ≥ 1 qui l'ordonne dans sa rubrique. L'ancien quadruplet (`theme`, `domain`, `subdomain`) n'est plus lu ni écrit par le code : types, schémas Zod, API et OpenAPI ne le portent plus (les colonnes ont été supprimées au lot 4b, migration `20261104224856_automaths_fin_ancienne_forme` ; un vieil onglet qui l'envoie le voit retiré par le schéma, sans erreur). Les fichiers de lot (`scripts/questions/**`, `create-questions.ts`, `toTemplateInsertRow`) ne les portent plus non plus : ils sont refusés à la lecture, et un fichier retrouve son modèle par l'`id` écrit en tête après la création ([couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md)). Un nœud refusé par le trigger de la base (branche, archivé) ou la clé étrangère répond 400 en français.
 Il porte aussi
 des `grades`, un `status` (`draft` | `published`), des `options` (contraintes,
-`orderIndependent`, `courseCard`, `courseQuestion`, `answerAssumptions`, `calculator` — la
+`orderIndependent`, `courseCard`, `intent` (l'**intention** : Cours, Méthode, Démonstration,
+Algorithme, absente = application, lue par `readIntent` ; elle remplace l'ancien marqueur
+`courseQuestion`, qui n'est plus lu (accepté par le schéma tant qu'il reste en base, effacé par
+l'éditeur ; `scripts/intention-des-fichiers.ts` recale les fichiers de lot sur la base), [ADR 0057](../adr/0057-intention-d-un-modele.md) ; une question de
+cours = intention Cours ou Méthode, `isCourseQuestion`), `answerAssumptions`, `calculator` — la
 calculatrice réglée par le prof, voir [calculatrice.md](calculatrice.md) § « Dans une question »),
 des `testSpecs`, un
 `shared` (valeurs par défaut) et au moins une **variation**.
@@ -1226,7 +1241,7 @@ choix vide compte comme une case vide (`QuestionCard` : Valider grisé). Plus de
 (`FillBlanksInput`, partout ; le clic droit ouvre toujours le menu) ; dans les séries (Contrôle blanc,
 Course aux nombres, Saisie), `centerBlanks` centre chaque paragraphe qui porte une case sous l'énoncé
 (chantier `panier-test-ux`, décision 5 ; _vérifié le 2026-12-09_). Hors question
-(`MarkdownRenderer`, cours, aperçu) : liste A, B, C non cliquable ; PDF (typst) : « A) … ».
+(`MarkdownRenderer`, cours, aperçu) : liste A, B, C non cliquable ; PDF (typst) : une case à cocher par choix (« A) … » avant le 2026-12-17).
 
 Tableau de signes à compléter (chantier [tableau-signes](../archive/wip/tableau-signes-progress.md)) :
 saisie dans `FillBlanksInput` — le tableau rendu par `VariationTable` (snippet `cell`), valeur =

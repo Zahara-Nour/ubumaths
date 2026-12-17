@@ -305,5 +305,8 @@
 				"expectedErrorMessage": "La fonction renvoie n, l'exposant, et non la puissance."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

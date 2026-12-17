@@ -43,5 +43,8 @@
 			},
 			"hint": "Combien y a-t-il d'écarts dans une liste de `len(L)` éléments ? Le dernier indice `i` doit laisser `L[i + 1]` dans la liste."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

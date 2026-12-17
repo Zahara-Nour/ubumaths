@@ -43,5 +43,8 @@
 			},
 			"hint": "Garde la dernière factorielle dans `f` : chaque nouvelle s'obtient en multipliant la précédente."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

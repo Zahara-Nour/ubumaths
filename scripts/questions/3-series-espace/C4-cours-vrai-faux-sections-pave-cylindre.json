@@ -1,0 +1,159 @@
+{
+	"id": "c727b4b7-e96e-48b1-b5f9-20e9fb1e9f7b",
+	"rangement": {
+		"noeud": "Géométrie > Solides > sections planes",
+		"point": "3-020"
+	},
+	"title": "Cours : vrai ou faux sur les sections du pavé et du cylindre",
+	"description": "Vrai ou faux : section d'un pavé parallèle à une face, d'un cylindre perpendiculaire (disque, pas ellipse) et parallèle à l'axe (largeur)",
+	"grades": ["3"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La section d'un pavé droit par un plan parallèle à une face est un rectangle superposable à cette face.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le plan coupe les quatre arêtes perpendiculaires à la face : la section a les mêmes dimensions que la face."
+				]
+			},
+			"hint": "Imagine la coupe d'un coup de couteau : une tranche de cake, une rondelle de saucisson."
+		},
+		{
+			"statement": "La section d'un cylindre par un plan perpendiculaire à son axe est une ellipse.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est un **disque** de même rayon que la base.",
+					"En perspective, on le dessine en ellipse, mais en vraie grandeur c'est un disque."
+				]
+			},
+			"hint": "Imagine la coupe d'un coup de couteau : une tranche de cake, une rondelle de saucisson."
+		},
+		{
+			"statement": "La section d'un cylindre par un plan parallèle à son axe est un rectangle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Deux côtés de la section sont des segments de la surface parallèles à l'axe, de la longueur de la hauteur ; les deux autres sont sur les bases."
+				]
+			},
+			"hint": "Imagine la coupe d'un coup de couteau : une tranche de cake, une rondelle de saucisson."
+		},
+		{
+			"statement": "La section d'un cylindre par un plan parallèle à son axe a toujours pour largeur le diamètre de la base.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}C'est vrai seulement si le plan passe par l'axe.",
+					"Plus le plan s'éloigne de l'axe, plus le rectangle est étroit."
+				]
+			},
+			"hint": "Imagine la coupe d'un coup de couteau : une tranche de cake, une rondelle de saucisson."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

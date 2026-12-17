@@ -250,5 +250,8 @@
 				"expectedErrorMessage": "Le bloc `else` ne s'exécute que si aucune condition n'est vraie : teste d'abord `age < 12`, puis `age < 18`."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -70,5 +70,8 @@
 			},
 			"hint": "Que faut-il vérifier avant chaque rebond pour savoir si la boucle doit continuer ?"
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

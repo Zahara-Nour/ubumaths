@@ -217,5 +217,8 @@
 				"expectedErrorMessage": "La constante $1$ ne change pas une limite infinie : regarde le terme qui grandit."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "course"
+	}
 }

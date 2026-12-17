@@ -563,13 +563,14 @@ function generateBlock(node: BlockNode, options: ResolvedTypstTranspilerOptions)
 		case 'schema-barres':
 			return generateSchemaBarresTypst(node);
 		case 'choice':
-			// Bloc ```choix (case « choix ») : « A) … » par choix, chaque choix rendu en markdown
+			// Bloc ```choix (case « choix ») : une case à cocher par choix (forme par défaut des QCM,
+			// décision de David 2026-12-17 ; avant : « A) … »), chaque choix rendu en markdown
 			return node.choices
-				.map((content, index) => {
+				.map((content) => {
 					const body = parseMarkdown(content)
 						.children.map((block) => generateBlock(block, options))
 						.join('\n\n');
-					return `*${String.fromCharCode(65 + index)})* ${body}`;
+					return `${CASE_VIDE_TYPST} ${body}`;
 				})
 				.join('\n\n');
 
@@ -3752,6 +3753,16 @@ export function convertLatexToTypstMath(latex: string): string {
 // ============================================================================
 
 /**
+ * Case à cocher d'un QCM sur papier (choix en cases des séries figées, `buildSerie`) :
+ * le caractère ☐ est trop petit pour être coché au stylo, une boîte de 0,85 em le remplace ;
+ * ☑ (corrigé) : la même boîte avec une coche. Sans crochets : le texte du corrigé repasse
+ * par un échappement des crochets, qui casserait un `[…]`.
+ */
+const CASE_REGLAGES = 'width: 0.85em, height: 0.85em, stroke: 0.6pt, baseline: 0.1em';
+export const CASE_VIDE_TYPST = `#box(${CASE_REGLAGES})`;
+export const CASE_COCHEE_TYPST = `#box(${CASE_REGLAGES}, align(center + horizon, text(size: 0.8em, "✓")))`;
+
+/**
  * Escape special Typst characters
  *
  * Characters to escape: # $ @ * _ ` [ ] < > \
@@ -3779,6 +3790,8 @@ export function escapeTypst(text: string): string {
 			// `//` et `/*` ouvrent un commentaire Typst : la fin de la ligne disparaissait (L85).
 			// Sauf après `:` : `https://…` est un lien pour Typst, pas un commentaire
 			.replace(/(?<!:)\/(?=[/*\\])/g, '\\/')
+			.replace(/☐/g, CASE_VIDE_TYPST)
+			.replace(/☑/g, CASE_COCHEE_TYPST)
 	);
 }
 

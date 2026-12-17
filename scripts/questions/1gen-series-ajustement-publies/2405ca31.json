@@ -2099,5 +2099,8 @@
 				"expectedErrorMessage": "Tu as calculé le total de l'autre ligne."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

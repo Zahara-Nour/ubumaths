@@ -267,5 +267,8 @@
 				"expectedErrorMessage": "La variance d'une loi binomiale est n fois p fois 1 moins p : tu as oublié le facteur 1 moins p."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

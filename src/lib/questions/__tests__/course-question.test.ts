@@ -2,16 +2,17 @@
  * Questions de cours (Q110 b)
  * ===========================
  *
- * Marqueur d'intention `options.courseQuestion` : la question vérifie une
- * connaissance ou la compréhension du cours (définition, propriété, méthode).
+ * Intention Cours ou Méthode (`options.intent`, ADR 0057) : la question vérifie
+ * une connaissance ou la compréhension du cours (définition, propriété, méthode).
  * Une carte de cours (`options.courseCard`) est TOUJOURS une question de cours.
+ * L'ancien marqueur `options.courseQuestion` n'est plus lu (PR 3), mais le
+ * schéma l'accepte encore tant qu'il reste en base.
  *
- * Le marqueur est porté par le modèle et recopié sur l'instance générée.
+ * L'intention est portée par le modèle et recopiée sur l'instance générée.
  */
 
 import { describe, it, expect } from 'vitest';
 import { isCourseQuestion, type QuestionTemplate } from '../types';
-import { applyCourseQuestionOption, readCourseQuestionOption } from '../course-question';
 import { optionsSchema, questionTemplateSchema } from '../template-schema';
 import { generateInstance } from '../generator/instance-generator';
 import { templateMarkdown } from '#lib/ubumark/index.ts';
@@ -44,8 +45,13 @@ function question(overrides: Partial<QuestionTemplate> = {}): QuestionTemplate {
 // ============================================================================
 
 describe('isCourseQuestion', () => {
-	it('options.courseQuestion === true → question de cours', () => {
-		expect(isCourseQuestion({ options: { courseQuestion: true } })).toBe(true);
+	it('intention Cours ou Méthode → question de cours', () => {
+		expect(isCourseQuestion({ options: { intent: 'course' } })).toBe(true);
+		expect(isCourseQuestion({ options: { intent: 'method' } })).toBe(true);
+	});
+
+	it('ancien marqueur courseQuestion seul → plus une question de cours (R1)', () => {
+		expect(isCourseQuestion({ options: { courseQuestion: true } })).toBe(false);
 	});
 
 	it('une carte de cours est toujours une question de cours', () => {
@@ -68,8 +74,8 @@ describe('isCourseQuestion', () => {
 		expect(isCourseQuestion({ options: { courseQuestion: 1 } })).toBe(false);
 	});
 
-	it("le marqueur est recopié sur l'instance générée", () => {
-		const result = generateInstance(question({ options: { courseQuestion: true } }), 3);
+	it("l'intention est recopiée sur l'instance générée", () => {
+		const result = generateInstance(question({ options: { intent: 'course' } }), 3);
 		expect(result.success).toBe(true);
 		if (!result.success) return;
 		expect(isCourseQuestion(result.instance)).toBe(true);
@@ -108,36 +114,4 @@ describe('schémas : options.courseQuestion', () => {
 	});
 });
 
-// ============================================================================
-// ÉDITEUR : lecture / écriture du marqueur
-// ============================================================================
-
-describe("éditeur : lecture et écriture d'options.courseQuestion", () => {
-	it('lecture : marqueur présent → case cochée', () => {
-		expect(readCourseQuestionOption({ courseQuestion: true })).toBe(true);
-	});
-
-	it('lecture : marqueur absent → case décochée', () => {
-		expect(readCourseQuestionOption(undefined)).toBe(false);
-		expect(readCourseQuestionOption({})).toBe(false);
-	});
-
-	it('écriture : case cochée → options.courseQuestion = true', () => {
-		const options: NonNullable<QuestionTemplate['options']> = {};
-		applyCourseQuestionOption(options, { checked: true, questionType: 'fill_in_blanks' });
-		expect(options).toEqual({ courseQuestion: true });
-	});
-
-	it("écriture : case décochée → aucune clé (l'option disparaît)", () => {
-		const options: NonNullable<QuestionTemplate['options']> = {};
-		applyCourseQuestionOption(options, { checked: false, questionType: 'fill_in_blanks' });
-		expect(options).toEqual({});
-	});
-
-	it('écriture : carte de cours → question de cours forcée, même case décochée', () => {
-		const options: NonNullable<QuestionTemplate['options']> = { courseCard: true };
-		applyCourseQuestionOption(options, { checked: false, questionType: 'course_card' });
-		expect(options).toEqual({ courseCard: true, courseQuestion: true });
-		expect(isCourseQuestion({ options })).toBe(true);
-	});
-});
+// Éditeur : lecture et écriture de l'intention → template-intent.test.ts (ADR 0057)

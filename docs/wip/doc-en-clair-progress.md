@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, après le lot mathoux (commit direct sur `main`)._
+_Mis à jour le 2026-12-17, après le lot tuteur-ia (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -10,11 +10,11 @@ _Mis à jour le 2026-12-16, après le lot mathoux (commit direct sur `main`)._
   `tableaux-de-bord-et-navigation` (2), `messagerie-et-moderation` (2),
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
-  `buddy-palotins` (1), `mathoux` (2). ·
-  **Prochaine action** : parties de l'élève, dans cet ordre (choisi par la session) :
-  `univers-chiphre`, puis
-  outils (`calculatrice`, `grapheur`, `dictionnaire`, `simulateur-moyennes`, `blockly`) ; puis la
-  technique ; puis `pratiques/`. ·
+  `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1). ·
+  **Prochaine action** : outils de l'élève finis. Restent 21 docs de `systeme/` sans « En clair »
+  (`grep -L '^## En clair' docs/systeme/*.md`) : d'abord celles qui ont un écran
+  (`guides-calculatrices`, `qr-codes`, `statistiques`, `carte-des-fonctionnalites`), puis la
+  technique, puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
   l'accueil du prof et présente dans le travail d'`eleve01` sur ordinateur) → Seconde Locale
@@ -24,12 +24,13 @@ _Mis à jour le 2026-12-16, après le lot mathoux (commit direct sur `main`)._
 /dashboard/admin/docs/systeme/<doc> --compte admin --ordi --chrome` ; une capture ne clique pas
   (classe retenue par le navigateur : page des avertissements non photographiable) ; Palotins et
   Mathoux flottants masqués sur toute capture (`data-hors-capture`), un SVG nu ne se photographie
-  pas ; la course
+  pas ; exercice Blocs fictif `b10c0000-…-0001` créé en base locale (déclaré dans `captures-de-la-doc.md`) ; base locale sans aucun modèle de question (calculatrice dans une question non
+  photographiable) ; la course
   `9a000000-…-0001` en salle d'attente occupe la Seconde Locale (la bataille finie
   `c2a20000-…-0001` y a été insérée en `session_replication_role = replica`). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-mathoux`. Pour la suite, en
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-tuteur-ia`. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -744,4 +745,163 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   (26 Ko). Écartées : fenêtre « Décorer » et carte de fin de série (un clic, une série), onglet
   Mathoux du prof (liste de toutes les classes).
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot univers-chiphre — `univers-chiphre.md` (2026-12-16)
+
+- Worktree `ubumaths-wt-doc-en-clair-univers`. « En clair » écrit sous l'intro d'après la doc
+  technique (revérifiée le 2026-12-08, aucun changement de code de la zone depuis le 2026-11-21),
+  les libellés des pages et les décisions de `chiffrement-progress.md` (2026-10-06, 07),
+  `shtam-progress.md` (2026-10-05) et `almanach-progress.md`. Comptes du Shtam refaits au
+  2026-12-16 : 24 parus, 30 programmés (jusqu'au 2027-03-29) ; date du jour calculée (12 Glaglavose,
+  An 131 E.R.).
+- Confronté au code par un agent Sonnet : outils de Décrypter complétés (affine, Hill ; aucun pour
+  Atbash, scytale, Polybe) ; un article sans vrai du faux fait échouer la lecture des articles (pas
+  « ne s'affiche pas ») ; plan du site en panne : glossaire aussi retiré ; date de l'Almanach dans
+  l'en-tête de l'espace connecté. Le reste vérifié exact.
+- Améliorations : récits des dépêches non relus (C13 en attente de David), progression des dépêches
+  liée au navigateur, ancres « suite page N » qui glissent, décors de fête remis à plus tard, pans
+  du Compendium en suspens. Aucune inventée.
+- Captures (4, pages publiques, regardées) : la Dépêche n° 1 (ordinateur, 26 Ko), le haut de
+  l'Almanach (téléphone, 31 Ko), la une du Shtam (ordinateur, 77 Ko), César ouvert sur Décrypter
+  par `?decrypter=` (ordinateur, 67 Ko ; une capture ne clique pas, le lien ouvre l'onglet).
+  Sur téléphone, l'article de la dépêche et l'onglet Décrypter sont plus hauts que l'écran (image
+  coupée ou blanche) : passés en ordinateur.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot calculatrice — `calculatrice.md` (2026-12-16)
+
+- Worktree `ubumaths-wt-doc-en-clair-calculatrice`. « En clair » écrit sous l'intro d'après la doc
+  technique (revérifiée le 2026-12-08, aucun changement de code de la zone depuis) et les
+  décisions 1 à 32 du journal archivé `calculatrice-progress.md` (dont Q10 : lettres et fonctions
+  au collège, 2026-12-02).
+- Confronté au code par un agent Sonnet : 2 fausses, corrigées aussi dans la partie technique (la
+  case « Calculatrice » de l'éditeur est sous le menu « Intention », pas sous « Question de
+  cours » ; Collège et Lycée toujours proposés, Lycée seulement coché d'office si tous les niveaux
+  sont au lycée) et 8 imprécisions (simulation de 1 à 100 000, 3 touches en Statistiques, coupure
+  à 1024 px et non ordinateur / téléphone, « 3 km = 3000 m », « Sur la courbe de f »,
+  « (interpolation) » / « (extrapolation) », unité des angles non gardée, copie de la fraction
+  d'une loi seulement courte). Le reste (~40 affirmations) vérifié exact.
+- Améliorations : loi tapée dans Calculs non gardée au rechargement, aperçu du prof qui perd la
+  calculatrice (non revérifié), ce qui est laissé pour un cas réel (classes de valeurs, circulaire,
+  histogramme, z = ln y, escalier, ordre 2, Résoudre au collège), « Ouvrir dans l'Atelier », même
+  pavé dans les réponses. Registre : seuls C62 et L206, sans effet à l'écran, non repris. Aucune
+  inventée.
+- Capture (1, regardée) : « Quelle calculatrice ? » de la page publique sur téléphone, recadrée
+  (8 Ko). Écartées : la calculatrice ouverte (un clic sur Collège ou Lycée) ; dans une question
+  (base locale sans modèle de question, et un clic).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot grapheur — `grapheur.md` (2026-12-16)
+
+- Worktree `ubumaths-wt-doc-en-clair-grapheur`. « En clair » écrit sous l'intro d'après la doc
+  technique (revérifiée le 2026-12-08, aucun changement de code de la zone depuis) et ses
+  décisions (couleurs, asymptotes unilatérales, plafonds V178, décision 26 de la calculatrice,
+  ADR 0049). Le grapheur y est décrit comme la vue Graphe de l'Atelier, sans redire l'« En clair »
+  de l'Atelier.
+- Vu à l'écran avant d'écrire (`pnpm voir /grapheur?f=…`) : **V195 clos** (minimum de |x − 2|
+  marqué, plus de fausse asymptote, ni sur |x − 2| ni sur « x^2-1 pour x < 2, 5-x sinon » ;
+  corrigé par #3643 et #3653, ligne restée ouverte ; retiré de `ecarts-lots.md` et des
+  améliorations de l'« En clair » de l'Atelier) ; **V313 inscrit** (fonction par morceaux : ni
+  zéro ni extremum marqué).
+- Confronté au code par un agent Sonnet : 4 fausses (f′ créée par « Dériver » en tirets, f″ en
+  pointillés, pas une case ; cercle osculateur et longueur dans le panneau de réglages ouvert par
+  tangente ou aire, pas dans le menu ; pas de bouton plein écran mais « Agrandir le graphe » ; les
+  abscisses se règlent dans ce panneau) et des imprécisions (8 fonctions au plus par lien, libellés
+  de l'export, message d'« Ajuster »). Le reste (22) vérifié exact.
+- Améliorations : V313, équations d'asymptotes invisibles au doigt au-delà de 3, V267, D6,
+  escalier non cadré, ordre 2 et sommes. Aucune inventée.
+- Capture (1, regardée) : (x+1)/(x−1) et x²/4 − 2 sur ordinateur, zone `.graph-frame`, asymptotes
+  `x = 1` et `y = 1` avec leurs étiquettes, zéros et intersections marqués (21 Ko).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot dictionnaire — `dictionnaire.md` (2026-12-16)
+
+- Worktree `ubumaths-wt-doc-en-clair-dictionnaire`. « En clair » écrit sous l'intro d'après la doc
+  technique (revérifiée le 2026-12-08, aucun changement de code de la zone depuis) : dictionnaire
+  par niveaux, glossaire, mots cliquables (masqués par défaut, mots récents, où jamais), éditeur du
+  prof, décisions (ADR 0022, D43, adresse fixe, R1 à R6 du 2026-11-17, verbes de consigne, aucune
+  trace).
+- Vu à l'écran avant d'écrire : `/glossaire` (ordinateur), `/glossaire/carre-geometrie` et
+  `/glossaire/mediane-statistique` (téléphone), onglet « Dictionnaire » du prof, `/dev/mots-cliquables`
+  dans Chrome par `pnpm lien` (fiche de « carré » ouverte au niveau 6e). **V314 inscrit** : thèmes
+  du glossaire sous leur nom technique (« operations », « racines-carrees »), « Niveau : » coupé.
+  Piège : `pnpm voir` a photographié la page de test avant le rendu de `$5$` et `$25$` (vides à
+  l'image, présents dans Chrome) ; Chrome n'atteint pas `localhost` du Mac mini, passer par
+  `pnpm lien`.
+- Confronté au code par un agent Sonnet : 1 fausse (« résous » n'est pas un verbe de consigne
+  jamais souligné : c'est une notion ; remplacé par « trace », « justifie ») et 1 imprécise
+  (question de cours : rien **d'office**, `{.def}` reste souligné). Le reste (~22) vérifié exact ;
+  « 675 entrées » lu à l'écran.
+- Améliorations : V314, E88, mot masqué non cliquable au doigt. Aucune inventée.
+- Capture (1, regardée) : page « carré (géométrie) » du glossaire sur téléphone, ses définitions
+  CP et CE2 (27 Ko).
+
+## Lot simulateur-moyennes — `simulateur-moyennes.md` (2026-12-16)
+
+- Worktree `ubumaths-wt-doc-en-clair-simulateur`. « En clair » écrit sous l'intro d'après la doc
+  technique (vérifiée le 2026-12-11, aucun changement de code de la zone depuis) et le journal
+  archivé `simulateur-moyennes-progress.md` (phase 0 et ses 4 choix, 2026-12-11).
+- Vu à l'écran avant d'écrire (`pnpm voir /moyennes`, téléphone) : exemple 4/10 et 30/40, 11,5 et
+  13,6, 0 erreur. Partie technique corrigée : le bloc de `/eleves` s'appelle « Sans compte, tout de
+  suite », et rien d'autre dans l'appli ne mène à la page (ni barre de gauche ni tableau de bord).
+- Confronté au code par un agent Sonnet : 1 fausse (les scénarios sont sous « Mes notes », pas sous
+  les trois cartes) et 4 imprécisions (mention des coefficients dès un coefficient autre que 1,
+  écart « inchangée » en gris, exemple seulement à la première ouverture, liste des lignes
+  fausses). Le reste (~30) vérifié exact.
+- Améliorations : aucune limite connue, registre muet sur la page ; dit tel quel, rien d'inventé.
+- Capture (1, regardée) : les trois cartes sur ordinateur, zone `section[aria-labelledby='trois-facons']`
+  (22 Ko). Écartée : la même sur téléphone (section plus haute que l'écran, coupée et sous
+  l'en-tête).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot blockly — `blockly.md` (2026-12-16)
+
+- Worktree `ubumaths-wt-doc-en-clair-blockly`. « En clair » écrit sous l'intro d'après la doc
+  technique (vérifiée le 2026-12-13, aucun changement de code de la zone depuis), l'ADR 0039 et les
+  journaux archivés `blockly-playground` et `blockly-suites` : quatre pages (Blocs, La Tortue,
+  Programmes de calcul, Exercices Blocs), l'exercice côté prof (départ figé, cas, exigences,
+  donner, résultats), la tortue et le calcul dans une question.
+- Vu à l'écran avant d'écrire : `/blocs`, `/tortue`, `/programmes-de-calcul` (ordinateur),
+  `/blocs/exercices` (prof, téléphone). Base locale sans exercice Blocs : créé l'exercice public
+  fictif `b10c0000-0000-4000-8000-000000000001` « Somme de 1 à n » (prof `teacher@local.test`,
+  départ figé, 2 cas dont 1 caché, exigence boucle ; solution vérifiée par `problemesDeLaSolution`,
+  départ seul refusé faute de boucle), déclaré dans `pratiques/captures-de-la-doc.md`.
+- Confronté au code par un agent Sonnet : 4 fausses ou imprécises (cas caché « Pas encore », pas
+  « raté » ; « Mon travail » n'est qu'une carte, essais et « Mes essais » sur la page de
+  l'exercice, et seulement pour un exercice donné à son nom ; « Créer l'exercice » à la création ;
+  dessin et pointillés pour la tortue seule, cadre et tableau pour le calcul), corrigées. Le reste
+  (~55) vérifié exact.
+- Améliorations : cas cachés devinables (limite assumée), blocs imposés et limite de blocs du
+  calcul (futurs chantiers, 2026-11-16), E64. M77 et C45, sans effet à l'écran, non repris. Aucune
+  inventée.
+- Capture (1, regardée) : la page élève de l'exercice fictif sur ordinateur, écran d'ouverture
+  (44 Ko). Écartées : les bacs à sable, vides à l'ouverture (une capture ne clique pas).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
+  console. Revue : aucune (doc seule).
+
+## Lot tuteur-ia — `tuteur-ia.md` (2026-12-17)
+
+- Worktree `ubumaths-wt-doc-en-clair-tuteur-ia`. « En clair » écrit sous l'intro d'après la doc
+  technique (revérifiée le 2026-12-08, aucun changement de code de la zone depuis), le registre
+  (D21 : tuteur en pause depuis le 2026-11-03, sans interrupteur dans le code ; défauts suspendus
+  avec lui) et les décisions T16, T18, H11.
+- Vu à l'écran avant d'écrire : `/pere-ubu` et `/tuteur` (élève, téléphone), statistiques du
+  tuteur (prof, ordinateur ; non vides en local grâce à une conversation du seed rattachée à une
+  classe, toujours vides en prod, V31). La fenêtre d'exercice d'une feuille (tuteur à droite) ne
+  s'ouvre que d'un clic : pas de capture.
+- Confronté au code par un agent Sonnet : 4 imprécisions corrigées (message de quota propre à
+  chaque limite ; bouton rond « ? » du téléphone, infobulle sans accent ; « Père Ubu » connue de
+  Google par le plan du site ; Markdown accepté). Sa « fausse » écartée après lecture : le repli
+  sans embeddings cherche directement sur `search_vector` (`search.ts:202`), il marche ; seule la
+  RPC est en panne (L32, L154). Le reste (~40) vérifié exact.
+- Améliorations : V31, L100, L94, L95, L33, L96, V113, L102, V114, T24, V112, coût non mesuré.
+  Aucune inventée.
+- Capture (1, regardée) : `/tuteur` élève sur ordinateur (31 Ko). Écartée : la même sur
+  téléphone (compteurs coupés en bas).
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et image, 0 erreur de
   console. Revue : aucune (doc seule).

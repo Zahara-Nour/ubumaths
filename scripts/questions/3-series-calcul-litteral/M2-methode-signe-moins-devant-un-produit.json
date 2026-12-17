@@ -11,7 +11,7 @@
 	"delay": 45,
 	"status": "draft",
 	"options": {
-		"courseQuestion": true
+		"intent": "method"
 	},
 	"shared": {},
 	"variations": [

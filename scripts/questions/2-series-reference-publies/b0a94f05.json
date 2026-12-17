@@ -249,5 +249,8 @@
 				"expectedErrorMessage": "Avant de soustraire, on réduit au même dénominateur $a b$ : $\\dfrac{1}{b}=\\dfrac{a}{ab}$."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

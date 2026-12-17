@@ -331,5 +331,8 @@
 				"status": "correct"
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

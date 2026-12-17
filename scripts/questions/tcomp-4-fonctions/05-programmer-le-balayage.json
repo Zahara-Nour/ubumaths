@@ -213,5 +213,8 @@
 				"expectedErrorMessage": "Le pas vaut $0{,}1$, pas $1$ : `x` avance de dixième en dixième."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

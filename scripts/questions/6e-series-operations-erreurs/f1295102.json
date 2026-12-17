@@ -332,5 +332,8 @@
 				"expectedErrorMessage": "Tu as oublié la deuxième étape : il faut d'abord multiplier le nombre par 10."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

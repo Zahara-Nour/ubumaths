@@ -8,12 +8,16 @@
 	(« Questions de « Fractions » »).
 	Point sans question : ligne grise « Pas encore de question ». La page
 	remonte ce composant à chaque changement de chapitre (`{#key}`).
+	Filtre « Intention » : les points sans question de l'intention sont déjà
+	retirés ; chapitre sans aucun point → « Aucune question « Méthode » dans ce
+	chapitre. »
 -->
 <script lang="ts">
 	import LazyCatalogueGallery from '#lib/components/questions/LazyCatalogueGallery.svelte';
 	import type { ProgrammeChapter } from '#lib/questions/catalogue-programme.ts';
 
-	let { chapter }: { chapter: ProgrammeChapter } = $props();
+	let { chapter, intentLabel = null }: { chapter: ProgrammeChapter; intentLabel?: string | null } =
+		$props();
 
 	function questionCount(n: number): string {
 		return n === 1 ? '1 question' : `${n} questions`;
@@ -28,6 +32,12 @@
 >
 	{chapter.name}
 </h2>
+
+{#if intentLabel && chapter.points.length === 0}
+	<p class="text-sm text-muted-foreground">
+		Aucune question « {intentLabel} » dans ce chapitre.
+	</p>
+{/if}
 
 <div class="space-y-10">
 	{#each chapter.points as point (point.id)}

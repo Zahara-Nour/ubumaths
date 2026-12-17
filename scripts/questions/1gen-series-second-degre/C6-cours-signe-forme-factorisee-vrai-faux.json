@@ -1,0 +1,375 @@
+{
+	"id": "2eb29d88-4999-4906-9ac7-f5c49d92894d",
+	"rangement": {
+		"noeud": "Fonctions > Second degré > signe",
+		"point": "1GEN-027"
+	},
+	"title": "Signe d'une forme factorisée : vrai ou faux",
+	"description": "Vrai ou faux sur le signe de a(x − x1)(x − x2) : entre les racines (a > 0, a < 0), en un point extérieur, sur ]−∞ ; x1[ ; piège : positif pour tout x > x1",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tout $x$ de $\\left]{{u}}\\,;{{w}}\\right[$, ${{a}}(x-{{u}})(x-{{w}})$ est négatif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "eval:u+k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$a={{a}}>0$ : l'expression est du signe contraire de $a$ $\\textcolor{{{color:primary.0}}}{\\text{entre les racines}}$ ${{u}}$ et ${{w}}$, donc négative."
+				]
+			},
+			"hint": "Du signe de a à l'extérieur des racines, du signe contraire entre elles."
+		},
+		{
+			"statement": "Pour tout $x$ de $\\left]{{u}}\\,;{{w}}\\right[$, $-{{a}}(x-{{u}})(x-{{w}})$ est négatif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "eval:u+k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$a=-{{a}}<0$ : entre les racines, l'expression est du signe $\\textcolor{{{color:primary.0}}}{\\text{contraire de a}}$, donc positive."
+				]
+			},
+			"hint": "Du signe de a à l'extérieur des racines, du signe contraire entre elles."
+		},
+		{
+			"statement": "Pour $x={{eval:w+1}}$, $-{{a}}(x+{{u}})(x-{{w}})$ est négatif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{eval:w+1}}$ est à droite des racines $-{{u}}$ et ${{w}}$ : l'expression a $\\textcolor{{{color:primary.0}}}{\\text{le signe de a}}$, $-{{a}}<0$."
+				]
+			},
+			"hint": "Du signe de a à l'extérieur des racines, du signe contraire entre elles."
+		},
+		{
+			"statement": "Pour $x={{eval:w+1}}$, $-{{a}}(x+{{u}})(x-{{w}})$ est positif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{eval:w+1}}$ est à l'extérieur des racines $-{{u}}$ et ${{w}}$ : l'expression a $\\textcolor{{{color:primary.0}}}{\\text{le signe de a}}$, $-{{a}}<0$ ; elle est négative."
+				]
+			},
+			"hint": "Du signe de a à l'extérieur des racines, du signe contraire entre elles."
+		},
+		{
+			"statement": "Pour tout $x$ de $\\left]-\\infty\\,;{{u}}\\right[$, ${{a}}(x-{{u}})(x-{{w}})$ est positif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "eval:u+k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}À gauche des deux racines, l'expression a $\\textcolor{{{color:primary.0}}}{\\text{le signe de a}}$, ${{a}}>0$."
+				]
+			},
+			"hint": "Du signe de a à l'extérieur des racines, du signe contraire entre elles."
+		},
+		{
+			"statement": "Pour tout $x>{{u}}$, ${{a}}(x-{{u}})(x-{{w}})$ est positif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "eval:u+k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Entre ${{u}}$ et ${{w}}$, l'expression est $\\textcolor{{{color:primary.0}}}{\\text{négative}}$ (signe contraire de $a$) ; elle n'est positive que pour $x>{{w}}$."
+				]
+			},
+			"hint": "Du signe de a à l'extérieur des racines, du signe contraire entre elles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"u": "2",
+				"w": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"u": "2",
+				"w": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"u": "2",
+				"w": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"u": "2",
+				"w": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"u": "1",
+				"k": "2",
+				"w": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

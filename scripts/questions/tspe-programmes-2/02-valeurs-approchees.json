@@ -44,5 +44,8 @@
 			},
 			"hint": "Le terme d'indice $k$ est positif quand $k$ est impair, négatif quand $k$ est pair."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

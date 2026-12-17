@@ -44,5 +44,8 @@
 			},
 			"hint": "Les seuils se cumulent : le deuxième intervalle commence à $0{,}2$ et a pour longueur $0{,}5$."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

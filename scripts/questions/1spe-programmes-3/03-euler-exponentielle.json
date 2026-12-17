@@ -43,5 +43,8 @@
 			},
 			"hint": "Combien mesure chacun des $n$ pas pour aller de $0$ à $x$ ?"
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

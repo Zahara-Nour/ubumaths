@@ -1,0 +1,83 @@
+{
+	"id": "ae988cc8-040a-4cff-9080-b99a05d7acfa",
+	"title": "Additionner des fractions",
+	"description": "Même dénominateur, nombres positifs, sans simplification",
+	"grades": ["5"],
+	"level": 3,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{{{eval:a+b}}}{{{c}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..13"
+				},
+				{
+					"name": "b",
+					"expression": "2..13"
+				},
+				{
+					"name": "c",
+					"expression": "2..25!cd(a),cd(b),cd({{eval:b+a}})"
+				},
+				{
+					"name": "expression1",
+					"expression": "a/c+b/c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \\dfrac{{{a}}}{\\textcolor{{{color:primary.0}}}{{{c}}}}+\\dfrac{{{b}}}{\\textcolor{{{color:primary.0}}}{{{c}}}} &= \\dfrac{{{a}}+{{b}}}{\\textcolor{{{color:primary.0}}}{{{c}}}} \\\\ &= {{solution}}  \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{9}{7}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "7"
+			},
+			"description": "addition",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{26}{25}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "13",
+				"b": "13",
+				"c": "25"
+			},
+			"description": "addition bornes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{9}{14}"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "7"
+			},
+			"description": "addition des dénominateurs",
+			"variationIndex": 0
+		}
+	]
+}

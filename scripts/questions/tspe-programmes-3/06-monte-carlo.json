@@ -57,5 +57,8 @@
 			},
 			"hint": "La proportion de points dans le quart de disque approche $\\dfrac{\\pi}{4}$."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

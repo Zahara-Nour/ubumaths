@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > définition",
+		"point": "1GEN-028"
+	},
+	"title": "Méthode : trouver la raison d'une suite géométrique, quel calcul ?",
+	"description": "Choisir le calcul de la raison, sans le faire : quotient de deux termes consécutifs ; 1 + t/100 pour une hausse, 1 − t/100 pour une baisse ; k dans u(n + 1) = k × u(n) (pièges : différence, quotient inversé, taux seul)",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$u$ est une suite géométrique à termes strictement positifs. On connaît deux termes consécutifs $u(n)$ et $u(n+1)$. Pour obtenir sa raison $q$, on calcule :\n\n```choix\n- $\\dfrac{u(n+1)}{u(n)}$\n- $u(n+1)-u(n)$\n- $\\dfrac{u(n)}{u(n+1)}$\n- $u(n)\\times u(n+1)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(n+1)=q\\times u(n)$ : la raison est le quotient d'un terme par le précédent, $\\textcolor{{{color:primary.0}}}{q=\\dfrac{u(n+1)}{u(n)}}$.",
+					"La différence $u(n+1)-u(n)$ donne la raison d'une suite arithmétique, pas géométrique ; le quotient inversé donne $\\dfrac{1}{q}$."
+				]
+			},
+			"hint": "D'un terme au suivant, on multiplie toujours par la raison."
+		},
+		{
+			"statement": "Une grandeur augmente de $t\\,\\%$ chaque année ; ses valeurs annuelles forment une suite géométrique. Sa raison est :\n\n```choix\n- $1+\\dfrac{t}{100}$\n- $\\dfrac{t}{100}$\n- $1+t$\n- $t$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter de $t\\,\\%$, c'est ajouter $\\dfrac{t}{100}$ de la valeur, donc multiplier par $\\textcolor{{{color:primary.0}}}{1+\\dfrac{t}{100}}$ : c'est la raison.",
+					"$\\dfrac{t}{100}$ est le taux d'évolution, pas le nombre par lequel on multiplie."
+				]
+			},
+			"hint": "D'un terme au suivant, on multiplie toujours par la raison."
+		},
+		{
+			"statement": "Une grandeur baisse de $t\\,\\%$ chaque année ; ses valeurs annuelles forment une suite géométrique. Sa raison est :\n\n```choix\n- $1-\\dfrac{t}{100}$\n- $\\dfrac{t}{100}$\n- $1-t$\n- $-\\dfrac{t}{100}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Baisser de $t\\,\\%$, c'est enlever $\\dfrac{t}{100}$ de la valeur, donc multiplier par $\\textcolor{{{color:primary.0}}}{1-\\dfrac{t}{100}}$ : c'est la raison, comprise entre $0$ et $1$.",
+					"Une raison négative donnerait des termes de signes alternés : ce n'est pas une baisse."
+				]
+			},
+			"hint": "D'un terme au suivant, on multiplie toujours par la raison."
+		},
+		{
+			"statement": "La suite $u$ est définie par son premier terme $u(0)>0$ et, pour tout entier naturel $n$, par $u(n+1)=k\\times u(n)$, avec $k>0$. Sa raison est :\n\n```choix\n- $k$\n- $u(0)$\n- $k\\times u(0)$\n- $u(1)-u(0)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque terme s'obtient en multipliant le précédent par $k$ : la raison est $\\textcolor{{{color:primary.0}}}{k}$.",
+					"$u(0)$ est le premier terme ; $k\\times u(0)$ est $u(1)$ ; $u(1)-u(0)$ est un écart, pas un coefficient multiplicateur."
+				]
+			},
+			"hint": "D'un terme au suivant, on multiplie toujours par la raison."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Quotient",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient inversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1 + t/100",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : t/100",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 + t",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : t",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1 − t/100",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : t/100",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : 1 − t",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : −t/100",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "k",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : u(0)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k × u(0)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : écart",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

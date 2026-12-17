@@ -280,5 +280,8 @@
 				"status": "incorrect"
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "course"
+	}
 }

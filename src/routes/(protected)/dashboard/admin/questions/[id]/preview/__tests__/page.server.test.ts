@@ -160,13 +160,13 @@ describe('aperçu d’un modèle — fiche du modèle', () => {
 					...TEMPLATE,
 					status: 'draft',
 					variations: [{ statement: '```choix\n- a\n- b\n```', blanks: [{ expectedAnswer: '0' }] }],
-					options: { courseQuestion: true }
+					options: { intent: 'course' }
 				}
 			})
 		);
 		expect(sheet.statusLabel).toBe('Brouillon');
 		expect(sheet.typeLabel).toBe('À trous');
-		expect(sheet.courseQuestion).toBe(true);
+		expect(sheet.intentLabel).toBe('Cours');
 		expect(sheet.settings).toEqual([]);
 	});
 

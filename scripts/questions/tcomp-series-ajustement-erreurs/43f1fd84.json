@@ -411,5 +411,8 @@
 				"expectedErrorMessage": "L'écart compare l'ordonnée du point (sa valeur de y) à l'ordonnée sur la droite, pas son abscisse."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

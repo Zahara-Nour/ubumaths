@@ -1,0 +1,115 @@
+{
+	"migration": "supabase/migrations/20261216162225_questions_1gen_series_second_degre_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "e1216b74-02eb-4d65-8b93-d5430bcaa545",
+			"title": "Carte : la parabole d'une fonction du second degré (1re G)",
+			"fichier": "C1-cours-carte-la-parabole.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-022"]
+		},
+		{
+			"id": "e98d0550-03e6-4e95-9d00-a8e7f5423f76",
+			"title": "Expression et parabole : vrai ou faux",
+			"fichier": "C2-cours-expression-et-parabole-vrai-faux.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-024"]
+		},
+		{
+			"id": "177d6bb0-9001-4335-b305-87c609d043ae",
+			"title": "Axe de symétrie et sommet : vrai ou faux",
+			"fichier": "C3-cours-axe-et-sommet-vrai-faux.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-052"]
+		},
+		{
+			"id": "a2dd8408-e1d5-4df2-85b8-743a187de7d8",
+			"title": "Carte : racines d'une forme factorisée (1re G)",
+			"fichier": "C4-cours-carte-racines-forme-factorisee.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "racines",
+			"points": ["1GEN-023"]
+		},
+		{
+			"id": "6a4a3e74-027f-4da1-9028-593cc3f7d918",
+			"title": "Carte : signe d'une forme factorisée (1re G)",
+			"fichier": "C5-cours-carte-signe-forme-factorisee.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "signe",
+			"points": ["1GEN-055"]
+		},
+		{
+			"id": "2eb29d88-4999-4906-9ac7-f5c49d92894d",
+			"title": "Signe d'une forme factorisée : vrai ou faux",
+			"fichier": "C6-cours-signe-forme-factorisee-vrai-faux.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "signe",
+			"points": ["1GEN-027"]
+		},
+		{
+			"id": "8f3ef970-4b7b-49f4-9700-ff22412f21e2",
+			"title": "Méthode : trouver l'axe de symétrie, quelle démarche ?",
+			"fichier": "M1-methode-trouver-l-axe-quelle-demarche.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-052"]
+		},
+		{
+			"id": "266baf84-cf62-4545-a799-52f670c7d7f0",
+			"title": "Méthode : l'axe de symétrie en résolvant f(x) = c",
+			"fichier": "M2-methode-axe-en-resolvant-f-x-egal-c.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-025"]
+		},
+		{
+			"id": "e34f863d-35bf-474c-9c7d-20248dc7bfe1",
+			"title": "Méthode : signe de a(x − x1)(x − x2), les étapes",
+			"fichier": "M3-methode-signe-forme-factorisee-les-etapes.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "signe",
+			"points": ["1GEN-027"]
+		},
+		{
+			"id": "22b6f1c9-88f8-4489-b8f8-d74943e3ed61",
+			"title": "Atteindre un maximum : modèle du second degré",
+			"fichier": "P1-probleme-atteindre-un-maximum.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-053"]
+		},
+		{
+			"id": "a4c277a8-b553-4e9b-9785-c8bb5a79f8ef",
+			"title": "La parabole d'une arche",
+			"fichier": "P2-probleme-la-parabole-d-une-arche.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-024"]
+		},
+		{
+			"id": "cf42e634-9fb9-48d9-9ab5-27b1aa5cb5c4",
+			"title": "Quand la grandeur est-elle positive ?",
+			"fichier": "P3-probleme-quand-la-grandeur-est-elle-positive.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "signe",
+			"points": ["1GEN-027"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -23,6 +23,114 @@ verifie: 2026-12-08
 > [lexique/](../wip/lexique/) et [dictionnaire-en-base-progress.md](../wip/dictionnaire-en-base-progress.md)
 > — cette doc ne les recopie pas.
 
+## En clair
+
+### Ce que ça fait
+
+Le **dictionnaire** rassemble les mots des maths, du CP à la Terminale (675 entrées dans la base
+locale). Chaque mot a **une ou plusieurs définitions, chacune rangée à un niveau**. Par exemple,
+« carré » a deux définitions :
+
+- au CP, « figure qui a 4 côtés de même longueur et 4 coins comme ceux d'une feuille » ;
+- au CE2, « quadrilatère qui a quatre angles droits et quatre côtés de même longueur ».
+
+Un mot qui a deux sens a deux entrées : « carré (géométrie) » et « carré (puissance) ». Une entrée
+peut aussi porter des exemples, une note historique, des synonymes et des thèmes (géométrie,
+fonctions…).
+
+On le lit à trois endroits :
+
+- le **Glossaire** (lien dans la barre de gauche, ouvert à tous, sans compte) : la liste des mots,
+  avec une recherche, un choix de niveau, des thèmes à cocher et les lettres de A à Z. Chaque mot
+  mène à **sa page** (`/glossaire/carre-geometrie`), qui montre toutes ses définitions avec leur
+  niveau. Un verbe comme « additionner » renvoie à « addition » ;
+- les **mots cliquables** des énoncés : un mot du dictionnaire est souligné en pointillés, et un
+  clic ouvre sa **fiche**. Elle ne montre que les définitions que l'élève peut comprendre à son
+  niveau, et propose un lien « Voir dans le glossaire » ;
+- le jeu **Mathémo**, qui y pioche ses mots à deviner.
+
+<!-- capture: /glossaire/carre-geometrie -->
+
+![La page du mot « carré (géométrie) » dans le glossaire, sur téléphone : ses deux définitions, du CP et du CE2](images/dictionnaire-glossaire-carre.webp)
+
+**Dans une question**, les mots ne sont **pas soulignés d'office**, pour ne pas charger l'énoncé.
+Le bouton « Mots du dictionnaire » (un livre ouvert, en haut à droite de la carte) les fait
+apparaître ; le choix vaut pour toutes les cartes et reste retenu sur l'appareil. Masqués, les mots
+restent cliquables à la souris (ils se soulignent au survol), mais pas au doigt.
+
+Seuls les mots **récents** pour l'élève sont soulignés, ceux de son année ou de l'année d'avant :
+« nombre » n'est pas souligné en 3e. Un mot n'est souligné qu'à sa première apparition.
+
+Les mots ne sont **jamais** soulignés :
+
+- dans une **évaluation notée** ;
+- dans une **correction** ou un résultat attendu ;
+- d'office dans une **question de cours**, où la fiche donnerait la réponse : seuls les mots
+  que l'auteur a marqués à la main y sont soulignés ;
+- dans les choix d'un QCM, le chat et les fiches PDF.
+
+Pour le **prof**, les mots soulignés et les définitions viennent de deux niveaux différents. Sur une
+question prévue pour la 4e et la 3e, les mots soulignés sont ceux de la 3e, mais la fiche donne les
+définitions de la 4e, les plus simples.
+
+**Le prof tient le dictionnaire**, dans « Mes contenus », onglet « Dictionnaire ». Il cherche un
+mot, puis peut modifier :
+
+- ses définitions, niveau par niveau, avec un aperçu ;
+- ses synonymes et ses formes conjuguées (« résous » pour « résoudre ») ;
+- son sens ;
+- les filières qui le partagent ;
+- le mot vers lequel il renvoie ;
+- la case « Jamais souligné dans les énoncés ».
+
+Il peut aussi ajouter une entrée, masquer un mot, et relire ses « Versions précédentes ».
+
+Avant chaque enregistrement, Chiphre vérifie que le dictionnaire reste cohérent : par exemple, aucun
+renvoi vers un mot qui n'existe pas. Si ce n'est pas le cas, rien n'est enregistré, et un message
+dit pourquoi. Une modification se voit partout en moins de 5 minutes.
+
+### Comment s'en servir
+
+1. **Élève** : toucher le livre en haut d'une question pour voir les mots du dictionnaire, puis
+   toucher un mot souligné pour lire sa fiche.
+2. **Tout le monde** : ouvrir le Glossaire dans la barre de gauche. Choisir son niveau pour ne
+   garder que les mots déjà rencontrés.
+3. **Prof** : « Mes contenus » → « Dictionnaire » → chercher le mot → modifier → enregistrer.
+4. **Prof qui écrit un énoncé** : une marque dans le texte peut forcer le soulignement d'un mot,
+   préciser le sens d'un mot qui en a deux, ou empêcher le soulignement (voir § Mots cliquables).
+
+### Les décisions et pourquoi
+
+- **Le dictionnaire vit dans la base, et le prof le modifie** (ADR 0022, octobre 2026). C'est du
+  contenu pédagogique : il vient du prof, sans attendre une mise en ligne du site. L'admin le
+  tenait jusqu'au 2026-12-05 (écart D43).
+- **Un mot ne se supprime pas, il se masque** : un renvoi ou un énoncé peut le viser.
+- **Chaque mot a une adresse fixe** (`/glossaire/<mot>`, 2026-10-29). Renommer le mot ne la change
+  pas : un lien trouvé sur Google ne casse jamais. Chaque mot a une page plutôt qu'une fenêtre,
+  pour que Google les trouve.
+- **Une définition par niveau, montrée selon le lecteur** : un élève de CE1 ne lit pas la
+  définition de Seconde.
+- **Mots masqués par défaut sur une carte** (2026-11-17) : soulignés, ils chargeaient l'énoncé.
+- **Seulement les mots récents** : souligner « nombre » en 3e n'aide personne.
+- **Rien dans une évaluation notée ni une correction, rien d'office dans une question de cours** :
+  la fiche donnerait la réponse.
+- **Un mot à deux sens montre ses deux sens** : Chiphre ne devine pas le bon d'après la phrase
+  (David, 2026-11-17).
+- **Dix verbes de consigne ne sont jamais soulignés** (« calcule », « trace », « justifie »…, 2026-11-16) : ils
+  sont partout, et leur fiche n'apprend rien.
+- **Aucune trace des mots consultés** (2026-10-08) : Chiphre ne garde pas qui a ouvert quelle fiche.
+- **L'image d'une fiche vient de Chiphre, jamais d'un autre site** : une image extérieure
+  permettrait de suivre l'élève.
+
+### Ce qu'on pourrait améliorer
+
+- Dans le glossaire, certains thèmes s'affichent sous leur **nom technique** (« operations »,
+  « racines-carrees »). L'étiquette « Niveau : » se coupe aussi sur deux lignes sur ordinateur
+  (V314).
+- Un lecteur d'écran lit les **vecteurs** écrits avec une flèche (\overrightarrow{AB}) sans leurs
+  lettres : il ne dit que la flèche (E88, vu sur la page « représentant (vecteur) » du glossaire).
+- Au **doigt**, un mot masqué n'est pas cliquable : l'élève doit d'abord faire apparaître les mots.
+
 ## À quoi ça sert
 
 Le **dictionnaire** des mots mathématiques, avec leurs définitions par niveau scolaire, sert à trois
@@ -172,7 +280,7 @@ l'historique. Le trigger `dictionary_entries_slug` (adresse), lui, tourne avec l
     (`gradeMetBy`, filières comprises) à l'année scolaire du lecteur ou à celle d'avant
     (`schoolYear`). Un nom trop ancien reste dans le motif : il occupe son texte, et l'occurrence
     suivante ne prend pas le relais. `{.def}` force toujours un mot ancien.
-  - **Question de cours** (R4, `isCourseQuestion` : carte de cours ou `options.courseQuestion`) :
+  - **Question de cours** (R4, `isCourseQuestion` : carte de cours, ou intention Cours ou Méthode) :
     aucun mot repéré d'office (`auto: false`, il donnerait la réponse) ; `{.def}` reste possible.
   - **Correction** (R2) : aucun mot. `LexiconOff` entoure le verso de `FlashCard` (résultat
     attendu, énoncé rempli, correction), le résultat attendu et le verso de `CorrectionCard` ;

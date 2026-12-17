@@ -18,6 +18,137 @@ verifie: 2026-12-13
 > Écrite à partir du code (chantiers `blockly`, `tortue-variables`, `tortue-nombres`,
 > `blockly-playground`, `blockly-suites`, journaux archivés dans `docs/archive/wip/`). Revérifiée en entier le 2026-12-08 (`verifie:`).
 
+## En clair
+
+### Ce que ça fait
+
+L'élève **programme en assemblant des blocs**, comme dans Scratch : il pioche des blocs dans une
+colonne à gauche (« Afficher », « Calcul », « Boucles »…) et les emboîte. C'est l'algorithmique par
+blocs du programme du collège, et un relais vers Python au lycée : chaque programme peut se lire
+en Python (« Voir en Python »), mais seulement pour le regarder.
+
+On programme à quatre endroits, tous ouverts sans compte :
+
+- **Blocs** (dans la barre de gauche) : la page pour programmer librement. Tous les blocs y sont :
+  afficher, calculs, variables, conditions, boucles, texte, listes, fonctions, tortue, et
+  « demander un nombre ». Ce que le programme affiche s'écrit dans une **console**. Si le programme
+  fait dessiner la tortue, un quadrillage apparaît. Une erreur s'affiche en français, et le bloc
+  fautif est surligné. Le dernier programme reste sur l'appareil ; « Effacer tout » l'oublie ;
+- **La Tortue** : une tortue qui dessine sur un quadrillage, en avançant et en tournant, avec une
+  animation (« Tout de suite » saute à la fin). Trois choix de blocs : « base », « 4e » (avec
+  des variables et des calculs) et « 3e » (avec des conditions) ;
+- **Programmes de calcul** : « choisir un nombre, ajouter 2, multiplier par 4… ». On essaie le
+  programme sur un nombre (« Essayer avec »), avec les blocs de 5e, de 4e ou de 3e ;
+- **Exercices Blocs** (dans la barre de gauche) : des exercices écrits par le prof. L'élève lit
+  la consigne, part d'un programme de départ, et clique sur « Vérifier » : Chiphre essaie son
+  programme sur plusieurs cas, dont certains cachés, et dit lesquels sont réussis.
+
+Les deux pages La Tortue et Programmes de calcul ne sont plus dans la barre de gauche depuis le
+2026-12-09 : on y arrive depuis Blocs.
+
+<!-- capture: /blocs/exercices/b10c0000-0000-4000-8000-000000000001 format=ordi -->
+
+![Un exercice Blocs, « Somme de 1 à n », sur ordinateur : la consigne, l'exigence « Utilise une boucle », « Vérifier » sur 2 cas dont 1 caché, et deux blocs de départ figés, en pointillés](images/blockly-exercice.webp)
+
+**Un exercice Blocs**, pour le prof, se compose ainsi :
+
+- une consigne et un niveau (école, collège, lycée) ;
+- un **programme de départ**. Le prof peut **figer** des blocs : l'élève ne peut ni les bouger ni
+  les effacer, et ils s'affichent en pointillés ;
+- des **cas** : par exemple, « n vaut 4 ». Un cas est visible ou caché. Pour un cas caché, l'élève
+  ne voit que « Réussi » ou « Pas encore », parfois avec un court message d'erreur, jamais les
+  nombres ni les lignes attendues ;
+- ce qui est attendu : soit les lignes que la console doit afficher pour chaque cas, soit la
+  solution du prof, lancée sur les mêmes cas, dont on compare ce qu'elle affiche ou dessine ;
+- des **exigences** : utiliser une boucle, une condition ou une fonction, au plus N blocs, des
+  blocs interdits.
+
+Avant d'enregistrer, Chiphre vérifie que la solution du prof réussit tous les cas et tient les
+exigences.
+
+Le prof **donne** ensuite l'exercice, le sien ou un exercice public, de deux façons :
+
+- « **Ouvrir à une classe** » : sans date limite, car l'échéance se donne dans le cahier de texte ;
+- « **Donner à des élèves choisis** » : avec une date limite si on veut. L'exercice arrive dans
+  « Mon travail » de l'élève, une carte qui mène à l'exercice. Ouvert à une classe, il n'y arrive
+  pas : on y mène par le cahier de texte.
+
+Dans les deux cas, le prof peut fixer un nombre d'essais. Sur un exercice donné, **chaque
+« Vérifier » de l'élève est un essai enregistré** ; « Lancer » reste libre. La page
+« Résultats » montre, par élève, « Réussi », « Pas encore » ou « Pas commencé », le nombre
+d'essais et la date du dernier. Le prof peut ouvrir chaque essai : le programme de l'élève, en
+lecture seule, et ce que Chiphre lui a répondu. Un exercice se cite aussi dans le cahier de texte
+(« Ajouter au cahier de texte »).
+
+**Dans une question**, la tortue et les programmes de calcul servent aussi de réponse :
+
+- **tortue** : l'élève assemble son programme dans la carte. Il est jugé sur son **dessin** :
+  au même endroit, ou à la même forme près (déplacée, tournée d'un quart de tour, retournée…),
+  selon le modèle. Le modèle peut limiter le nombre de blocs (« Au plus 3 blocs ») ;
+- **programme de calcul** : jugé sur ce qu'il affiche pour plusieurs nombres de départ.
+
+Après la validation, la tortue montre le dessin de l'élève en vert ou en rouge, avec le dessin
+attendu en pointillés (jamais dans une évaluation notée). Le programme de calcul passe dans un
+cadre vert ou rouge. Le corrigé montre « Ton programme » et « Un programme juste », plus, pour le
+calcul, un tableau de ce que chaque programme affiche. Sur une fiche PDF, la question devient un
+cadre « À faire sur Chiphre » (sous la figure à reproduire, pour la tortue).
+
+### Comment s'en servir
+
+1. **Élève, pour programmer librement** : « Blocs » dans la barre de gauche → assembler les blocs
+   → « Lancer ». Sur téléphone, deux onglets : « Blocs » et « Résultat ».
+2. **Élève, pour un exercice** : « Exercices Blocs » → choisir un exercice → compléter le programme
+   → « Lancer » pour essayer, puis « Vérifier ». « Recommencer » remet le programme de départ. Sur
+   un exercice donné par le prof, la page de l'exercice montre aussi les essais faits et « Mes
+   essais » (« Reprendre ce programme »).
+3. **Prof, pour créer** : « Exercices Blocs » → « Nouvel exercice ». Écrire la consigne, le départ
+   (clic droit sur un bloc → « Figer ce bloc », ou « Tout figer »), la solution, les cas et les
+   exigences, puis « Essayer » pour voir la page de l'élève, et « Créer l'exercice » (« Enregistrer »
+   quand on le modifie). « Mes exercices »
+   liste ses exercices, avec « Donner », « Résultats », et les copies et archives.
+4. **Prof, pour donner** : sur la page de l'exercice, « Donner » → « Ouvrir à une classe » ou
+   « Donner à des élèves choisis ». Suivre ensuite les « Résultats ».
+5. **Prof, dans une question** : un modèle de question peut porter un bloc tortue ou programme de
+   calcul (voir la doc des questions et d'ubumark).
+
+### Les décisions et pourquoi
+
+- **Chiphre lit les blocs lui-même et ne lance jamais de JavaScript** (ADR 0039, 2026-11-14).
+  Blockly sait transformer les blocs en JavaScript, et le premier prototype lançait ce code. Une
+  revue de sécurité a montré qu'un programme pouvait s'en échapper et agir avec la session de
+  l'élève. Chiphre suit donc les blocs un par un et refuse tout bloc qu'il ne connaît pas. Le
+  prototype a été retiré le 2026-11-16. Le Python n'est qu'un aperçu.
+- **Le serveur rejoue le programme pour le juger** : un résultat envoyé par le navigateur se
+  falsifie.
+- **La page Blocs a son propre moteur** (2026-12-09) : agrandir celui des questions aurait mis en
+  risque les corrections déjà en ligne.
+- **Les pages libres n'enregistrent rien sur le serveur** : le programme reste sur l'appareil.
+- **Une classe n'a pas de date limite** : l'échéance se donne dans le cahier de texte. « Mon
+  travail » ne montre que les exercices donnés à l'élève à son nom.
+- **L'essai compte d'office** (David, 2026-12-09) : un élève à qui l'exercice est donné fait un
+  essai à chaque « Vérifier », sur l'exercice donné à son nom d'abord, sinon sur celui de sa
+  classe. Sans nombre fixé, les essais s'arrêtent à 200.
+- **Un exercice public reste vérifiable sans compte, sans limite** (David, 2026-12-09). La page
+  « Donner » le dit au prof. Pour une vraie limite, il donne un exercice non public.
+- **On archive plutôt qu'on supprime** (2026-12-10) : un exercice archivé sort des listes et ne se
+  donne plus, mais ce qui a été donné continue. Un exercice donné ou qui a des essais ne se
+  supprime pas.
+- **« renvoyer » plutôt que « retourner »** dans les blocs de fonction (David, 2026-12-10).
+- **Dans une question, la réponse est le programme écrit en texte** (« répéter 4 [ avancer 3 ;
+  tourner à droite 90 ] ») : il tient dans la place d'une réponse, et se relit en blocs.
+- **Aucune image ni aucun son venu d'un autre site** : les images de Blockly sont servies par
+  Chiphre.
+
+### Ce qu'on pourrait améliorer
+
+- **Les cas cachés se devinent** par essais successifs : chaque « Vérifier » dit si chaque cas
+  caché est réussi. C'est inhérent aux cas cachés ; sur un exercice donné, le nombre d'essais le
+  freine.
+- **Imposer des blocs** à l'élève, et **limiter le nombre de blocs d'un programme de calcul** dans
+  une question (idées notées le 2026-11-16, à faire si un modèle le demande).
+- Placé **dans un item de liste** d'un texte, un bloc tortue ou programme de calcul ne s'affiche
+  pas à l'écran (E64, relevé sur les fiches ; laissé tant qu'aucun contenu n'en a besoin).
+
 ## À quoi ça sert
 
 L'élève assemble des **blocs** (Blockly) ; Chiphre les **interprète** lui-même, sans jamais

@@ -97,6 +97,16 @@ sujet B `768f765c` (3 exercices chacun : question de cours, étude d'une fonctio
 vide — bloc `courbe` sans fonction —, expression à partir de deux images) — `create-evaluation-fonctions-affines-2nde.ts`,
 sources dans `data/fiches/eval-fonctions-affines-2nde/`. ⚠️ `sur [a ; b]` met des points aux bouts d'une droite : ne pas l'utiliser.
 
+**Évaluation « suites », 1re spé** (2026-12-16) — une évaluation **tirée de modèles de questions** (séries
+figées, § 2 bis) : deux sujets `assessment` d'1 h, sans calculatrice, « réponses sur le sujet » (un cadre
+sous chaque question, hauteur estimée d'après le corrigé). 20 modèles de la série de révision des élèves,
+en 4 exercices (généralités, arithmétiques, géométriques, sens de variation) ; sujets A et B = mêmes
+modèles, autres graines — `create-evaluation-suites-1spe.ts` (la simulation écrit aussi le Typst des
+deux sujets dans `data/fiches/eval-suites-1spe/`). Question à choix : **cases à cocher**
+(`buildSerie` avec `choix: 'cases'`) et **aucun cadre** (décision de David) ; question à rédiger : cadre de
+5 lignes ; `answer_frame_lines` posé par le script ; 3 pages par sujet. `--retirer [--confirmer]` supprime les deux fiches et leurs
+exercices pour les refaire (brouillons de David jamais distribués seulement) ; `--local` vise la base locale.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —

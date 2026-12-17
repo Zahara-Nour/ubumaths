@@ -23,20 +23,21 @@
 
 ## Élèves : travail et révision
 
-- **« Aujourd'hui » dans « Mon travail »** (décidé le 2026-12-10, Q4 du chantier `mon-travail`) :
-  quoi faire ce jour, avec ce qui est dû au prochain cours, les cartes de révision, l'automatisme,
-  préparer le contrôle. Bâti sur « Mon travail », qui l'accueillera. D'ici là, « Mon travail » a un
-  simple encart vers « Mes révisions », sans nombre de cartes (D54, David le 2026-12-15 : un nombre
-  peut faire peur à l'élève). Détail : [ADR 0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md)
-  (Q4), [mon-travail](../archive/wip/mon-travail-progress.md).
+- **« Préparer le contrôle » dans « Aujourd'hui »** (reporté le 2026-12-15, Q5 du chantier
+  `aujourd-hui`) : la base ne connaît pas de contrôle à venir (une séance future est un brouillon
+  caché). Piste retenue si on y revient : le prof **annonce** un contrôle (date + chapitre) dans le
+  cahier de texte, l'élève le voit tout de suite et « Aujourd'hui » propose de le préparer (donnée
+  neuve, migration, question d'accès à part). Le reste d'« Aujourd'hui » est fait (#4159, #4163,
+  #4164, #4200) : `docs/systeme/messagerie-et-moderation.md` § Hors sujet malgré le nom. Journal :
+  [aujourd-hui](../archive/wip/aujourd-hui-progress.md).
 - **Indices et rappels du Palotin** (2026-11-11) : indices pendant une question, rappels (devoirs à
   rendre, révisions dues). Ouvrable. Journal : [palotins](../archive/palotins-progress.md).
 - **Refaire la page de choix du Palotin** (2026-12-08) : l'élève neuf reçoit un Palotin au hasard et
   un bandeau l'envoie choisir le sien. Contexte : `docs/systeme/buddy-palotins.md`,
   [palotin-par-defaut](../archive/wip/palotin-par-defaut-progress.md).
-- **Révision espacée en saisie (ou en QCM)** (2026-11-21) : la séance de révision n'est qu'en carte
-  auto-évaluée, par héritage, sans décision écrite. Pour : une réussite corrigée au lieu de déclarée.
-  Contre : plus long, téléphone. Journal : [idees-format](../archive/wip/idees-format/idees-format-progress.md) § Idée 4.
+- **Révision espacée en QCM** (2026-11-21) : la saisie est faite (#4196, 2026-12-16, choix
+  « Lancer en flash-cards » / « Lancer en mode saisie ») ; le QCM reste à décider. Journal :
+  [revision-saisie](../archive/wip/revision-saisie-progress.md).
 - **« Ta dernière réponse » sur la carte de révision** et **type d'erreur** deviné par le moteur
   (2026-11-14). Journal : [erreurs-frequentes](../archive/wip/erreurs-frequentes-progress.md) § Suites.
 - **Progression de l'élève colorée sur la roue du travail libre** (2026-11-30) : quelle mesure,

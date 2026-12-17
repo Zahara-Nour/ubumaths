@@ -4,7 +4,8 @@
  *
  * Module : src/lib/server/student-today.ts ; migration
  * 20261215170547_eleve_lit_vacances_de_son_ecole.sql (Q8, David le 2026-12-15).
- * Règles : docs/wip/aujourd-hui-progress.md, PR 1.
+ * Règles : docs/wip/aujourd-hui-progress.md, PR 1 ; PR 2 : automatismes du jour
+ * (niveau de la classe, points ⚡, modèles publiés et traces lus par l'élève).
  *
  * Lu par le client CONNECTÉ de l'élève : un refus RLS sur les vacances rendrait
  * zéro ligne sans erreur, et le prochain cours tomberait en pleines vacances.
@@ -19,7 +20,7 @@ import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
-import { getStudentToday } from '#lib/server/student-today.ts';
+import { getStudentToday, readAutomatismeCandidates } from '#lib/server/student-today.ts';
 import type { Database } from '#lib/types/database.ts';
 import type { StudentWorkInbox, WorkItem } from '#lib/types/student-inbox.ts';
 
@@ -45,6 +46,8 @@ let ecoleId: string;
 let classeId: string;
 /** Jour de référence ; les vacances vont de J-1 à J+3. */
 let today: string;
+/** Modèles posés par le décor des automatismes (retirés à la fin). */
+const modeles: string[] = [];
 
 // ============================================================================
 // FUNCTIONS
@@ -144,6 +147,13 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+	await pg.query('delete from public.skill_attempts where student_id = $1', [eleveId]);
+	if (modeles.length > 0) {
+		await pg.query('delete from public.question_template_points where template_id = any($1)', [
+			modeles
+		]);
+		await pg.query('delete from public.question_templates where id = any($1)', [modeles]);
+	}
 	await pg.query('delete from public.class_schedules where class_id = $1', [classeId]);
 	await pg.query('delete from public.schools where id = $1', [ecoleId]);
 	await cleanupAllTestData();
@@ -253,5 +263,180 @@ describe("« Aujourd'hui » lu par l'élève", () => {
 		);
 		expect(view.mode).toBe('school');
 		expect(view.items.map((line) => line.item.itemId)).toEqual(['demain']);
+	});
+});
+
+describe('« Automatismes du jour » lus par l’élève (PR 2)', () => {
+	/**
+	 * 6 modèles publiés de 6 points ⚡ automatisme de 1re spé, plus un brouillon et
+	 * une carte de cours (publiée) sur deux autres points : jamais tirés.
+	 */
+	beforeAll(async () => {
+		const { rows: points } = await pg.query<{ point_id: string; node_id: string }>(
+			`select a.point_id, p.node_id from public.curriculum_point_automatismes a
+			 join public.curriculum_points p on p.id = a.point_id
+			 where a.grade = '1_SPE' and p.archived_at is null order by a.point_id limit 8`
+		);
+		expect(points).toHaveLength(8);
+		for (const [index, { point_id, node_id }] of points.entries()) {
+			const status = index === 6 ? 'draft' : 'published';
+			const options = index === 7 ? { courseCard: true } : {};
+			// Un lien vers un point exige le modèle rangé sur le nœud du point
+			const id = (
+				await un<{ id: string }>(
+					`insert into public.question_templates
+					   (type, title, level, grades, status, variations, classification_node_id, options)
+					 values ('numerical_exact', $1, 1, '{1_SPE}', $2, '[{}]'::jsonb, $3, $4) returning id`,
+					[`Automatisme ZZ ${index}`, status, node_id, options]
+				)
+			).id;
+			modeles.push(id);
+			await pg.query(
+				'insert into public.question_template_points (template_id, point_id) values ($1, $2)',
+				[id, point_id]
+			);
+		}
+		// Un modèle publié d'un point ⚡ de 3e seulement (ceux de 2de le sont tous aussi
+		// en 1re spé) : jamais candidat en 1re spé
+		const troisieme = await un<{ point_id: string; node_id: string }>(
+			`select a.point_id, p.node_id from public.curriculum_point_automatismes a
+			 join public.curriculum_points p on p.id = a.point_id
+			 where a.grade = '3' and p.archived_at is null
+			   and not exists (select 1 from public.curriculum_point_automatismes b
+			                   where b.point_id = a.point_id and b.grade = '1_SPE')
+			 order by a.point_id limit 1`
+		);
+		const idTroisieme = (
+			await un<{ id: string }>(
+				`insert into public.question_templates
+				   (type, title, level, grades, status, variations, classification_node_id)
+				 values ('numerical_exact', 'Automatisme ZZ 3e', 1, '{3}', 'published', '[{}]'::jsonb, $1)
+				 returning id`,
+				[troisieme.node_id]
+			)
+		).id;
+		modeles.push(idTroisieme);
+		await pg.query(
+			'insert into public.question_template_points (template_id, point_id) values ($1, $2)',
+			[idTroisieme, troisieme.point_id]
+		);
+		await pg.query(`update public.classes set grade = '1_SPE' where id = $1`, [classeId]);
+	});
+
+	it('candidats : les modèles publiés du niveau, ni brouillon, ni carte de cours, ni autre niveau', async () => {
+		const candidats = await readAutomatismeCandidates(eleve, '1_SPE');
+		const miens = candidats
+			.map((candidat) => candidat.templateId)
+			.filter((id) => modeles.includes(id))
+			.sort();
+		expect(miens).toEqual(modeles.slice(0, 6).sort());
+	});
+
+	function modelesDuLien(href: string | null): string[] {
+		expect(href).not.toBeNull();
+		const params = new URL(href ?? '', 'https://exemple.test').searchParams;
+		const lignes = JSON.parse(decodeURIComponent(params.get('modeles') ?? '[]')) as {
+			templateId: string;
+		}[];
+		return lignes.map((ligne) => ligne.templateId);
+	}
+
+	it('élève de 1re spé : 5 modèles publiés des automatismes de son niveau', async () => {
+		const view = await getStudentToday(eleve, eleveId, boite([]), new Date());
+		const ids = modelesDuLien(view.automatismesHref);
+		expect(ids).toHaveLength(5);
+		expect(new Set(ids).size).toBe(5);
+		// Ni le brouillon (7e modèle) ni la carte de cours (8e)
+		for (const id of ids) expect(modeles.slice(0, 6)).toContain(id);
+	});
+
+	it('recharger la page redonne la même série', async () => {
+		const a = await getStudentToday(eleve, eleveId, boite([]), new Date());
+		const b = await getStudentToday(eleve, eleveId, boite([]), new Date());
+		expect(b.automatismesHref).toBe(a.automatismesHref);
+	});
+
+	it('série du jour faite : la ligne disparaît', async () => {
+		const view = await getStudentToday(eleve, eleveId, boite([]), new Date());
+		const ids = modelesDuLien(view.automatismesHref);
+		for (const id of ids) {
+			await pg.query(
+				`insert into public.skill_attempts (student_id, source, template_id, success, created_at)
+				 values ($1, 'auto', $2, true, now())`,
+				[eleveId, id]
+			);
+		}
+		try {
+			const apres = await getStudentToday(eleve, eleveId, boite([]), new Date());
+			expect(apres.automatismesHref).toBeNull();
+		} finally {
+			await pg.query('delete from public.skill_attempts where student_id = $1', [eleveId]);
+		}
+	});
+
+	it('minuit à Paris : une réponse à 0 h 30 compte, une à 23 h 30 la veille non', async () => {
+		const jourParis = (
+			await un<{ d: string }>(
+				`select to_char((now() at time zone 'Europe/Paris')::date, 'YYYY-MM-DD') as d`
+			)
+		).d;
+		const view = await getStudentToday(eleve, eleveId, boite([]), midi(jourParis));
+		const ids = modelesDuLien(view.automatismesHref);
+		const repondre = async (heureParis: string) => {
+			for (const id of ids) {
+				await pg.query(
+					`insert into public.skill_attempts (student_id, source, template_id, success, created_at)
+					 values ($1, 'auto', $2, true, ($3::date + $4::time) at time zone 'Europe/Paris')`,
+					[eleveId, id, jourParis, heureParis]
+				);
+			}
+		};
+		try {
+			// 23 h 30 la veille, heure de Paris : pas aujourd'hui
+			await pg.query('delete from public.skill_attempts where student_id = $1', [eleveId]);
+			for (const id of ids) {
+				await pg.query(
+					`insert into public.skill_attempts (student_id, source, template_id, success, created_at)
+					 values ($1, 'auto', $2, true, ($3::date - 1 + time '23:30') at time zone 'Europe/Paris')`,
+					[eleveId, id, jourParis]
+				);
+			}
+			const veille = await getStudentToday(eleve, eleveId, boite([]), midi(jourParis));
+			expect(veille.automatismesHref).not.toBeNull();
+
+			await repondre('00:30');
+			const apres = await getStudentToday(eleve, eleveId, boite([]), midi(jourParis));
+			expect(apres.automatismesHref).toBeNull();
+		} finally {
+			await pg.query('delete from public.skill_attempts where student_id = $1', [eleveId]);
+		}
+	});
+
+	it('réponses d’hier : la série d’aujourd’hui reste à faire', async () => {
+		const view = await getStudentToday(eleve, eleveId, boite([]), new Date());
+		const ids = modelesDuLien(view.automatismesHref);
+		for (const id of ids) {
+			await pg.query(
+				`insert into public.skill_attempts (student_id, source, template_id, success, created_at)
+				 values ($1, 'auto', $2, true, now() - interval '2 days')`,
+				[eleveId, id]
+			);
+		}
+		try {
+			const apres = await getStudentToday(eleve, eleveId, boite([]), new Date());
+			expect(apres.automatismesHref).not.toBeNull();
+		} finally {
+			await pg.query('delete from public.skill_attempts where student_id = $1', [eleveId]);
+		}
+	});
+
+	it('élève de 2de : pas de ligne', async () => {
+		await pg.query(`update public.classes set grade = '2' where id = $1`, [classeId]);
+		try {
+			const view = await getStudentToday(eleve, eleveId, boite([]), new Date());
+			expect(view.automatismesHref).toBeNull();
+		} finally {
+			await pg.query(`update public.classes set grade = '1_SPE' where id = $1`, [classeId]);
+		}
 	});
 });

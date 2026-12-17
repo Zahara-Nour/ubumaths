@@ -162,5 +162,8 @@
 				"expectedErrorMessage": "Le lutin dit la valeur calculée par le bloc, pas le nombre qu'on lui a donné."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

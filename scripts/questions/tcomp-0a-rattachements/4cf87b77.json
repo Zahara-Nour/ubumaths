@@ -191,5 +191,8 @@
 	"rangement": {
 		"niveauxAjoutes": ["T_COMP"],
 		"pointsAjoutes": ["TCOMP-284"]
+	},
+	"options": {
+		"intent": "algorithm"
 	}
 }

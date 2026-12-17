@@ -44,5 +44,8 @@
 			},
 			"hint": "Avec $n = s$ billets, la surréservation est impossible : c'est le point de départ."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

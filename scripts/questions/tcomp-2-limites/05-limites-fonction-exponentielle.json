@@ -308,5 +308,8 @@
 				"expectedErrorMessage": "Quand $x$ tend vers $+\\infty$, $-2 x$ tend vers $-\\infty$ : $\\mathrm{e}^{-2x}$ se rapproche de $0$."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "course"
+	}
 }

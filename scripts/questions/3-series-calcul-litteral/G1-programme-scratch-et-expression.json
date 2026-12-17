@@ -200,5 +200,8 @@
 				"expectedErrorMessage": "$y$ vaut $x - 2$ et $z$ vaut $x + 2$ : on multiplie deux nombres différents, ce n'est pas un carré."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }
