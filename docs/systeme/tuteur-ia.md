@@ -21,6 +21,107 @@ verifie: 2026-12-08
 > [base-de-donnees.md](base-de-donnees.md) (modèle d'accès), [conformite/](conformite/README.md)
 > (registre des sous-traitants, rétention, consentement parental).
 
+## En clair
+
+### Ce que ça fait
+
+Le **tuteur IA** fait parler le **Père Ubu** à l'élève : un service d'intelligence artificielle
+externe (Groq, aux États-Unis) écrit les réponses dans la voix du personnage, pompeux et théâtral
+mais jamais vulgaire. Il faut un compte, et le consentement parental quand l'élève en a besoin.
+
+⚠️ **Le tuteur est en pause depuis le 2026-11-03** (décision de David : on ne le met plus en
+avant). Ce n'est pas un interrupteur : rien dans l'appli ne le coupe. Il répond toujours là où il
+est installé, tant que la clé du service est posée en prod (non vérifié).
+
+Il existe sous deux formes :
+
+- **le tuteur**, à côté d'un exercice : il **guide sans donner la réponse**. Il connaît l'énoncé et
+  la correction de l'exercice, avec l'ordre de ne jamais la révéler. À chaque message, son aide
+  devient un peu plus directe : d'abord des questions, puis des analogies, un découpage en étapes,
+  un rappel de formule, un exemple semblable résolu… Au 8e message, il ne fait plus que conseiller
+  d'aller voir le professeur. Une demande trop franche (« donne-moi la réponse ») reçoit un refus
+  poli en voix d'Ubu, sans appel au service ;
+- **le chat libre** de la page « Père Ubu » : une conversation ordinaire avec le personnage, où
+  l'élève peut joindre jusqu'à 5 images.
+
+Le tuteur est **limité** : 15 messages par exercice, 30 par heure, 100 par jour. Les restes
+s'affichent en haut de la conversation ; quota atteint, Ubu le dit à sa façon (« Fais une petite
+pause… » pour l'heure, « Le Père Ubu sera de retour demain ! » pour la journée).
+Le chat libre, lui, accepte 5 messages par quart d'heure.
+
+<!-- capture: /tuteur compte=eleve format=ordi -->
+
+![La page du tuteur sur ordinateur : « Père Ubu - Tuteur Pédagogique », « Comment ça marche ? », puis la conversation vide, avec 30/30 messages pour l'heure et 100/100 pour la journée](images/tuteur-ia-page-tuteur.webp)
+
+Le tuteur peut aussi citer des **documents déposés par le professeur** (cours, fiches en PDF ou en
+texte, Markdown) : il y cherche les passages proches de la question de l'élève et les ajoute à
+ses consignes. En prod, aucun document n'a jamais été déposé. La recherche par le sens des mots
+n'y est pas branchée, et elle est en panne : c'est toujours la recherche par mots qui sert.
+
+Sous chaque zone de saisie, l'élève lit : « Ne donne ni ton nom, ni ton adresse, ni aucune
+information personnelle : tes messages sont envoyés à un service d'intelligence artificielle ».
+
+### Comment s'en servir
+
+**L'élève** :
+
+1. Dans un exercice d'une feuille donnée par le prof : le tuteur est à droite sur ordinateur ; sur
+   téléphone, un bouton rond « ? » (« Demander de l'aide au Pere Ubu ») ouvre un tiroir. La conversation est
+   gardée et retrouvée à la réouverture ; l'icône corbeille l'efface.
+2. Sur un exercice partagé par un lien, connecté : le même tuteur, mais rien n'est gardé.
+3. Pages « Père Ubu » (chat libre) et « Tuteur » (tuteur sans exercice) : on n'y arrive que par
+   leur adresse, aucun lien de l'appli n'y mène (la page « Père Ubu » est seulement connue de
+   Google).
+
+**Le prof** : deux pages, elles aussi seulement par leur adresse. Les **statistiques du tuteur**
+(conversations, messages, élèves actifs, niveau d'aide atteint, par classe et par période)
+restent vides pour lui (voir plus bas). La page **Documents** sert à déposer les documents que le
+tuteur peut citer (PDF, texte, Markdown ; 10 Mo au plus).
+
+**L'admin** : les mêmes statistiques, avec toutes les conversations.
+
+### Les décisions et pourquoi
+
+- **Guider, jamais donner la réponse** : un tuteur qui donne la réponse fait le travail à la place
+  de l'élève. D'où la correction cachée dans ses consignes, l'aide qui monte par paliers et le
+  refus des demandes directes.
+- **Le serveur écrit seul les consignes** du Père Ubu, y compris pour le chat libre : un élève ne
+  peut ni les changer ni lui en donner d'autres (correctif de sécurité H11).
+- **La correction vient du navigateur, et c'est accepté** (2026-10-13) : elle y est déjà, puisque
+  les réponses sont corrigées dans le navigateur (2026-09-13). Un élève qui la trafique ne fausse
+  que l'aide qu'il reçoit. Ne pas re-proposer de la relire en base.
+- **Rien ne part au service de recherche par le sens** (HuggingFace) **tant que l'élève n'a aucun
+  document à lire** (2026-10-13) ; et son contrat de sous-traitance est à signer avant de
+  l'activer.
+- **Données des élèves** : le service reçoit les derniers messages tels que tapés, l'énoncé et la
+  correction, jamais le nom ni le courriel. Les conversations gardées (exercices des feuilles
+  seulement) sont effacées **un an** après leur dernier message, et figurent dans l'export du
+  compte. Le chat libre garde son historique dans le navigateur, effacé à la déconnexion.
+- **En pause** (2026-11-03) : mesuré en prod le 2026-10-12, 652 conversations de 34 élèves, la
+  dernière en mai 2026, aucun document déposé. Ses défauts attendent la décision de le remettre en
+  service ou non.
+
+### Ce qu'on pourrait améliorer
+
+Tous ces défauts sont suspendus avec le tuteur :
+
+- Les **statistiques du prof restent vides** : la classe n'est jamais rattachée à la conversation.
+  Les remplir ouvrirait au prof la lecture des échanges de ses élèves avec le tuteur : une
+  question d'accès à trancher d'abord.
+- Les colonnes « Score d'effort » et « Sujets les plus discutés » de ces statistiques ne sont
+  jamais remplies.
+- Dans un exercice, le tuteur parle à **tout élève comme à un élève de 6e**.
+- Il renvoie vers le professeur **dès le 8e message**, alors qu'il en reste 7 au compteur ; et ce
+  palier repart à zéro au rechargement de la page.
+- Après 30 messages dans la journée, l'élève n'a plus qu'**un message par heure** jusqu'au
+  ménage de la nuit.
+- « Effacer la conversation » peut annoncer un succès sans rien avoir effacé.
+- Page Documents : un document désactivé disparaît de la liste (plus moyen de le réactiver) et
+  reste quand même proposé au tuteur ; un bouton « Modifier » grisé « bientôt disponible » ; un
+  élève retiré de sa classe peut encore lire les documents du prof.
+- La page « Père Ubu » garde un bouton « Retour à l'accueil » au lieu du lien de retour commun.
+- Le coût n'est mesuré nulle part.
+
 ## À quoi ça sert
 
 Un élève connecté pose ses questions de mathématiques à un modèle de langage qui joue le Père Ubu.
