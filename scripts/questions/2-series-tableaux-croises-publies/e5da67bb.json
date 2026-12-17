@@ -554,5 +554,8 @@
 				"expectedErrorMessage": "C'est l'effectif `bus_sport`, le nombre d'élèves en bus qui pratiquent un sport en club : la fonction renvoie la fréquence `bus_sport / bus`."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -636,5 +636,8 @@
 			},
 			"answers": ["\\sqrt{313}"]
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

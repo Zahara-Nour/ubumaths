@@ -187,5 +187,8 @@
 				"expectedErrorMessage": "Le programme ne divise pas par $2$ : il essaie $0$, $1$, $2$… jusqu'à ce que $x\\times x$ dépasse le nombre."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

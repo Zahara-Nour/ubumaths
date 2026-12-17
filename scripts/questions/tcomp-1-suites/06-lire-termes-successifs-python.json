@@ -293,5 +293,8 @@
 				"expectedErrorMessage": "Un tour de trop : `u(3)` part de $u_0$ et applique la relation $3$ fois, pas $4$."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

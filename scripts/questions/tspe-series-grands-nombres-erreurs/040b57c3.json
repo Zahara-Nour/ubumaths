@@ -328,5 +328,8 @@
 				"expectedErrorMessage": "C'est la variance de X : son espérance est le produit de n par p."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

@@ -270,5 +270,8 @@
 				"expectedErrorMessage": "$f$ n'est pas proportionnelle à $x$ : sa dérivée est nulle, elle garde la même valeur partout."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "course"
+	}
 }

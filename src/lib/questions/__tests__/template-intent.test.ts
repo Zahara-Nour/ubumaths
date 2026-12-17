@@ -23,12 +23,13 @@ describe('readIntent (C1, C9)', () => {
 		expect(readIntent({ options: { intent: 'course' } })).toBe('course');
 	});
 
-	it("ancien marqueur courseQuestion → Cours (repli d'avant la migration)", () => {
-		expect(readIntent({ options: { courseQuestion: true } })).toBe('course');
+	it('ancien marqueur courseQuestion seul → application : plus lu (PR 3, R1)', () => {
+		expect(readIntent({ options: { courseQuestion: true } })).toBeNull();
 	});
 
-	it("l'intention l'emporte sur l'ancien marqueur", () => {
+	it("l'intention seule compte, l'ancien marqueur à côté est ignoré (R1)", () => {
 		expect(readIntent({ options: { courseQuestion: true, intent: 'method' } })).toBe('method');
+		expect(readIntent({ options: { courseQuestion: true, intent: 'proof' } })).toBe('proof');
 	});
 
 	it('carte de cours sans intention → Cours ; avec Méthode → Méthode', () => {
@@ -49,7 +50,7 @@ describe('readIntent (C1, C9)', () => {
 
 	it('intention inconnue lue en base : ignorée, jamais une erreur (C9)', () => {
 		expect(readIntent({ options: { intent: 'exercice' } })).toBeNull();
-		expect(readIntent({ options: { intent: 'exercice', courseQuestion: true } })).toBe('course');
+		expect(readIntent({ options: { intent: 'exercice', courseQuestion: true } })).toBeNull();
 		expect(readIntent({ options: { intent: 3 } })).toBeNull();
 	});
 
@@ -125,9 +126,9 @@ describe('Zod (C8, C9)', () => {
 });
 
 describe('filtre admin des questions de cours (C6)', () => {
-	it('porte la carte, l’ancien marqueur et les intentions Cours et Méthode', () => {
+	it('porte la carte et les intentions Cours et Méthode, sans l’ancien marqueur (R2)', () => {
 		expect(COURSE_QUESTION_FILTER).toBe(
-			'type.eq.course_card,options->>courseQuestion.eq.true,options->>intent.eq.course,options->>intent.eq.method'
+			'type.eq.course_card,options->>intent.eq.course,options->>intent.eq.method'
 		);
 	});
 });

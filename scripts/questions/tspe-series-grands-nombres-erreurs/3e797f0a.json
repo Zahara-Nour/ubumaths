@@ -316,5 +316,8 @@
 				"expectedErrorMessage": "X est une somme de n variables indépendantes, pas n fois une même variable : la variance est multipliée par n, pas par n au carré."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

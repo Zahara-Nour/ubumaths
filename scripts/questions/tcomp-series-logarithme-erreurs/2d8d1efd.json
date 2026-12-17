@@ -295,5 +295,8 @@
 				"expectedErrorMessage": "ln'(x) fois x vaut 1 : isole ln'(x) en divisant par x."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

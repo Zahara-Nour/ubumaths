@@ -287,5 +287,8 @@
 				"expectedErrorMessage": "c est l'écart entre G et F, pas la valeur de F en a : F(a) est l'intégrale de f entre a et a."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

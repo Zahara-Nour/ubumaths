@@ -44,5 +44,8 @@
 			},
 			"hint": "Le carré s'écrit `**2`, et il porte sur l'écart $k - np$ seulement."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

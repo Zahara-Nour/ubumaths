@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 (#4183), migration de remplissage (#4194) et PR 2, filtre « Intention » du
-  catalogue (#4199), mergées le 2026-12-16. Rien en prod (ni `deploy:prod`, ni `db:migrate`).
-- **Prochaine action** : PR 3, retrait de `courseQuestion` (lecture de repli, Zod, filtre admin
-  `COURSE_QUESTION_FILTER`, 840 JSON), **seulement après** `db:migrate` en prod ; phase 0 écrite
-  (§ 8), questions Q1–Q3 posées à David.
-- **En attente de David** : `deploy:prod` (livre PR 1 et PR 2), **puis seulement** `db:migrate` depuis
-  `main` (l'éditeur JSON du code en prod refuse une clé `intent`).
-- **Pièges** : faux PostgREST des tests admin = `eq` seulement. Test K7-N3 de la calculatrice rouge au
-  hasard en CI (L206). Les 9 fichiers de tests du catalogue lancés ensemble : vitest plante sur
-  Playwright (« route.fulfill… collected »), chacun vert seul.
-- **Worktree** : aucun (celui du filtre retiré).
+- **État** : PR 1 (#4183), remplissage (#4194), PR 2 (#4199) mergées le 2026-12-16 ; rien en prod.
+  PR 3 (retrait de `courseQuestion`) = #4206 en BROUILLON, codée, revue, CI verte, phase 0 validée
+  (§ 8 : Q1 a, Q2 a, Q3 R3) ; **ne pas merger avant `db:migrate` en prod**.
+- **Prochaine action** : après `db:migrate`, lancer `scripts/intention-des-fichiers.ts` contre la
+  prod (lecture seule), `--ecrire`, `pnpm format` des fichiers listés, commiter dans la PR 3, merger.
+- **En attente de David** : `deploy:prod` (PR 1 + PR 2), **puis seulement** `db:migrate` depuis `main`.
+- **Ensuite** : PR à part, migration qui retire la clé `courseQuestion` en base (Q1 a, destructive :
+  après le `deploy:prod` de la PR 3, go de David).
+- **Pièges** : faux PostgREST des tests admin = `eq` seulement. K7-N3 rouge au hasard en CI (L206).
+  Tests du catalogue : un fichier à la fois (vitest plante sur Playwright ensemble).
+- **Worktree** : `../ubumaths-wt-intention-modele-retrait`.
 
 ## 1. Décisions (David, 2026-12-16)
 
@@ -223,3 +223,23 @@ Questions à David
 
 Agents : moi pour le code (~8 fichiers + script de réécriture des JSON) ; revue `code-reviewer`
 (Sonnet). Diff de 840 JSON : vérifier `pr:merger` (> 20 000 lignes ?).
+
+Validé par David le 2026-12-17 (« oui ») : Q1 (a) migration à part après le `deploy:prod` de la
+PR 3 ; Q2 (a) `?courseQuestion=1` gardé ; Q3 R3, étendu à **tout** fichier dont l'intention
+diffère de la base (une méthode posée par la migration sans ancien marqueur court le même risque).
+
+## 9. PR 3 — en cours (2026-12-17)
+
+- `readIntent` : plus de repli sur `courseQuestion` ; `COURSE_QUESTION_FILTER` sans lui. Zod
+  l'accepte encore (Q1). Tests rouges d'abord (8 unitaires ; intégration du filtre rouge avec
+  l'ancien filtre, verte avec le nouveau), décors passés à `intent: 'course'`.
+- `scripts/lib/intention-fichier.ts` (pur, 11 tests) + `scripts/intention-des-fichiers.ts`
+  (simulation par défaut, `--ecrire`). Essai sur la base locale : 6 076 fichiers, 3 909 ids,
+  1 433 à recaler, 0 erreur (5 fichiers à `"options": null` traités comme vides).
+- Doc : `systeme/questions.md`, `systeme/dictionnaire.md`, ADR 0057.
+- Revue `code-reviewer` (Sonnet) : aucun bloquant ; corrigé : garde (refus d'écrire si aucun modèle
+  lu n'a d'intention = base non migrée), compte des anciens « cours » tombés en application,
+  paquets de 100 ids, 2 tests (bloc options en première / dernière clé), seed riche sans
+  `courseQuestion`. Écran : filtre admin `?courseQuestion=1` (base locale), méthodes comprises,
+  0 erreur de console.
+- PR ouverte en **brouillon** : pas de merge avant `db:migrate` + JSON recalés dans la PR.

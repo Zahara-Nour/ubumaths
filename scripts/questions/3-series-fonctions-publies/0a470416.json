@@ -523,5 +523,8 @@
 				"expectedErrorMessage": "Les quatre côtés d'un losange ont la même longueur."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -59,5 +59,8 @@
 			},
 			"hint": "La boucle `while` continue tant que la condition d'arrêt est fausse : le contraire de $|f(x)| <$ `eps`."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

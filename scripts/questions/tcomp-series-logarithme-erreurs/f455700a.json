@@ -245,5 +245,8 @@
 				"expectedErrorMessage": "La boucle prend n racines carrées : compte les tours."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

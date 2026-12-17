@@ -51,5 +51,8 @@
 			},
 			"hint": "Mets à jour `x` et `y` en même temps : `x, y = …, …`."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -54,5 +54,8 @@
 			},
 			"hint": "L'ordre compte : la première pente se calcule avec $h = 1$."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

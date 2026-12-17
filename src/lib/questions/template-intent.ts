@@ -6,8 +6,9 @@
  * Sans intention, c'est une application (automatisme). Une seule par modèle,
  * dans `options.intent` ; mêmes mots que les types de série.
  *
- * Elle remplace l'ancien marqueur `options.courseQuestion`, encore lu en repli
- * le temps de la migration de remplissage : un ancien marqueur vaut « Cours ».
+ * Elle remplace l'ancien marqueur `options.courseQuestion`, qui n'est plus lu
+ * (migration de remplissage passée, PR 3) ; le schéma l'accepte encore tant
+ * qu'il reste en base, et l'éditeur l'efface à l'enregistrement.
  * Une carte de cours (`options.courseCard`) a toujours une intention de cours :
  * Cours (par défaut) ou Méthode.
  *
@@ -49,8 +50,8 @@ function asRecord(options: unknown): Record<string, unknown> | null {
 
 /**
  * Intention d'un modèle ou d'une instance (qui recopie `options`) : le champ
- * `intent` s'il est connu ; sinon « Cours » pour l'ancien marqueur ou une carte
- * de cours ; sinon `null` (application). Une valeur inconnue est ignorée.
+ * `intent` s'il est connu ; sinon « Cours » pour une carte de cours ; sinon
+ * `null` (application, ancien marqueur `courseQuestion` seul compris). Une valeur inconnue est ignorée.
  * Une carte de cours garde une intention de cours (Cours ou Méthode).
  */
 export function readIntent(q: { options?: unknown }): TemplateIntent | null {
@@ -59,7 +60,7 @@ export function readIntent(q: { options?: unknown }): TemplateIntent | null {
 	const isCard = options.courseCard === true;
 	const intent = options.intent;
 	if (isTemplateIntent(intent) && (!isCard || COURSE_INTENTS.includes(intent))) return intent;
-	if (isCard || options.courseQuestion === true) return 'course';
+	if (isCard) return 'course';
 	return null;
 }
 
@@ -70,7 +71,7 @@ export function intentLabel(intent: TemplateIntent | null): string {
 
 /**
  * Écriture (éditeur) : pose `intent` sur les options en construction, rien
- * pour une application. L'ancien marqueur n'est plus écrit. Une carte de cours
+ * pour une application. L'ancien marqueur est effacé. Une carte de cours
  * sans intention de cours reçoit « Cours ».
  */
 export function applyIntentOption(

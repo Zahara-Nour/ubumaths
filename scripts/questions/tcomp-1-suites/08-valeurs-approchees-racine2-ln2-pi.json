@@ -48,5 +48,8 @@
 			},
 			"hint": "Écris d'abord la somme entre parenthèses, puis multiplie-la par $4$."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

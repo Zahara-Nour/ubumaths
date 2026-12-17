@@ -259,5 +259,8 @@
 				"expectedErrorMessage": "La dérivée de l'exposant kx est k, sans x."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

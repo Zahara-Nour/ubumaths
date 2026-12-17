@@ -590,5 +590,8 @@
 			},
 			"answers": ["10"]
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

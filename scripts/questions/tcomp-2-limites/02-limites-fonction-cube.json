@@ -235,5 +235,8 @@
 				"status": "correct"
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "course"
+	}
 }

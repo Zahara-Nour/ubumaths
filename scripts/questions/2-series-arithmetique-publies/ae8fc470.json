@@ -253,5 +253,8 @@
 				"expectedErrorMessage": "Tu as divisé par $4$ : on met $2$ en facteur, pas $4$."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

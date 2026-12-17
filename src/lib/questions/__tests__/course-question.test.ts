@@ -2,11 +2,13 @@
  * Questions de cours (Q110 b)
  * ===========================
  *
- * Marqueur d'intention `options.courseQuestion` : la question vérifie une
- * connaissance ou la compréhension du cours (définition, propriété, méthode).
+ * Intention Cours ou Méthode (`options.intent`, ADR 0057) : la question vérifie
+ * une connaissance ou la compréhension du cours (définition, propriété, méthode).
  * Une carte de cours (`options.courseCard`) est TOUJOURS une question de cours.
+ * L'ancien marqueur `options.courseQuestion` n'est plus lu (PR 3), mais le
+ * schéma l'accepte encore tant qu'il reste en base.
  *
- * Le marqueur est porté par le modèle et recopié sur l'instance générée.
+ * L'intention est portée par le modèle et recopiée sur l'instance générée.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -43,8 +45,13 @@ function question(overrides: Partial<QuestionTemplate> = {}): QuestionTemplate {
 // ============================================================================
 
 describe('isCourseQuestion', () => {
-	it('options.courseQuestion === true → question de cours', () => {
-		expect(isCourseQuestion({ options: { courseQuestion: true } })).toBe(true);
+	it('intention Cours ou Méthode → question de cours', () => {
+		expect(isCourseQuestion({ options: { intent: 'course' } })).toBe(true);
+		expect(isCourseQuestion({ options: { intent: 'method' } })).toBe(true);
+	});
+
+	it('ancien marqueur courseQuestion seul → plus une question de cours (R1)', () => {
+		expect(isCourseQuestion({ options: { courseQuestion: true } })).toBe(false);
 	});
 
 	it('une carte de cours est toujours une question de cours', () => {
@@ -67,8 +74,8 @@ describe('isCourseQuestion', () => {
 		expect(isCourseQuestion({ options: { courseQuestion: 1 } })).toBe(false);
 	});
 
-	it("le marqueur est recopié sur l'instance générée", () => {
-		const result = generateInstance(question({ options: { courseQuestion: true } }), 3);
+	it("l'intention est recopiée sur l'instance générée", () => {
+		const result = generateInstance(question({ options: { intent: 'course' } }), 3);
 		expect(result.success).toBe(true);
 		if (!result.success) return;
 		expect(isCourseQuestion(result.instance)).toBe(true);

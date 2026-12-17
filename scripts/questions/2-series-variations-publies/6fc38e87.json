@@ -318,5 +318,8 @@
 				"expectedErrorMessage": "Les deux nombres $2$ s'éliminent dans la différence : il ne reste que les termes en $a$ et en $b$."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "proof"
+	}
 }

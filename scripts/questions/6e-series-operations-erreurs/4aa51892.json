@@ -256,5 +256,8 @@
 				"expectedErrorMessage": "Tu as compté les lignes écrites : celle qui est dans la boucle est exécutée à chaque tour."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -141,5 +141,8 @@
 		"blankDefaults": {
 			"acceptDecimal": true
 		}
+	},
+	"options": {
+		"intent": "algorithm"
 	}
 }

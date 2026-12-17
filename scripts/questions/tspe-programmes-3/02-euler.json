@@ -63,5 +63,8 @@
 			},
 			"hint": "On calcule d'abord la nouvelle valeur, puis on l'ajoute à la liste."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

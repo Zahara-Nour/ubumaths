@@ -120,6 +120,6 @@
 		}
 	],
 	"options": {
-		"courseQuestion": true
+		"intent": "course"
 	}
 }

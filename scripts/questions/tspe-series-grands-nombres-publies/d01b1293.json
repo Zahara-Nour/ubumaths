@@ -208,5 +208,8 @@
 			"description": "Erreur : ne s'applique pas",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }
