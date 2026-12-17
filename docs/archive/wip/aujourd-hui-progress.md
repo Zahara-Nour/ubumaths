@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, après #4200._
+_Mis à jour le 2026-12-17 : chantier clos, journal archivé._
 
 - **État** : tout le découpage validé est mergé : PR 1 (#4159, migration en prod), été + libellé
-  (#4163), borne de l'été (#4164), PR 2 automatismes de 1re (#4200). Code pas encore en prod :
-  prochain `deploy:prod` (David).
-- **Prochaine action** : clore le chantier : versement du durable (déjà dans
-  `docs/systeme/messagerie-et-moderation.md`), « Préparer le contrôle » (Q5, reporté) dans
-  `futurs-chantiers.md`, journal archivé.
+  (#4163), borne de l'été (#4164), PR 2 automatismes de 1re (#4200). Tout est en prod
+  (0.154.0, 2026-12-17).
+- **Clos le 2026-12-17** : durable dans `docs/systeme/messagerie-et-moderation.md` § Hors sujet
+  malgré le nom ; « Préparer le contrôle » (Q5) dans `docs/wip/futurs-chantiers.md`.
 - **En attente de David** : rien.
 - **Pièges** : D54 ; la ligne révisions compte les cartes nouvelles des chapitres ; une série
   d'automatismes dont un modèle ne se génère pas reste affichée la journée ; E112 (Saisie en
@@ -21,11 +20,11 @@ _Mis à jour le 2026-12-16, après #4200._
 
 - Futur chantier noté le 2026-12-10 (Q4 du chantier `mon-travail`, réponse A : « chantier suivant,
   bâti sur ce socle ; "Mon travail" l'accueillera »). ADR
-  [0053](../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md) § Q4.
-  Journal : [mon-travail](../archive/wip/mon-travail-progress.md).
+  [0053](../../adr/0053-mon-travail-le-cahier-de-texte-donne-le-travail-de-la-classe.md) § Q4.
+  Journal : [mon-travail](mon-travail-progress.md).
 - Contenu annoncé : quoi faire ce jour, avec **ce qui est dû au prochain cours**, **les cartes de
   révision**, **l'automatisme**, **préparer le contrôle**.
-- Réflexion voisine, non validée : [outils-organisation-idees.md](outils-organisation-idees.md),
+- Réflexion voisine, non validée : [outils-organisation-idees.md](../../wip/outils-organisation-idees.md),
   pistes 1 « Ma semaine » et 2 « Préparer mon contrôle ».
 
 ## Faits vérifiés (2026-12-15)
