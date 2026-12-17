@@ -2,17 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, PR #4210 (lot) mergée, PR de rangement ouverte._
+_Mis à jour le 2026-12-17, PR #4211 (rangement) mergée, migration en prod._
 
-- **État** : lot sur `main` (PR #4210) ; 9 brouillons créés en prod par David (ids écrits sur la branche de
-  rangement) ; migration de rangement `20261217094841_…_geometriques_rangement_tags` générée, test d'intégration
-  vert ; PR de rangement ouverte · **Prochaine action** : merge → `migration list --linked`, puis `db:migrate`
-  (David) ; relecture des 9 brouillons dans `/dev/modeles?noeud=1_GEN&statut=draft` ; `publier-lot.ts --dir
-scripts/questions/1gen-series-geometriques --publier` (David) ; puis fichier des séries (worktree `<sujet>-fichier`)
-  · **En attente de David** : `update-published-questions --lot series-1gen-geometriques --publier` depuis le dépôt
-  principal (12 publiés) · **Pièges** : modèle de chapitre en brouillon, lié à 0 chapitre de classe ; titres des
-  groupes déjà pris au ch. 1 → partie courte dans les titres · **Worktree** :
-  `../ubumaths-wt-series-1gen-geometriques-rangement` (branche `feat/series-1gen-geometriques-rangement`).
+- **État** : 9 brouillons en prod, rangés (migration `20261217094841` appliquée, vérifiée : nœud et point de chacun) ;
+  erreurs prévues des 12 publiés écrites en prod par David (vérifié) · **Prochaine action** : relecture validée →
+  `publier-lot.ts --dir scripts/questions/1gen-series-geometriques --publier` (David, dépôt principal) ; puis fichier
+  des séries (worktree `series-1gen-geometriques-fichier`, générateur depuis la composition) · **En attente de
+  David** : relecture des 9 brouillons dans `/dev/modeles?noeud=1_GEN&statut=draft` · **Pièges** : modèle de chapitre
+  en brouillon, lié à 0 chapitre de classe ; titres des groupes déjà pris au ch. 1 → partie courte dans les titres ·
+  **Worktree** : aucun (rangement mergé).
 
 ---
 
@@ -175,3 +173,6 @@ les erreurs de décalage se prévoient).
   erreurs changé là où la première sert de repli aux gardes ; b6753dff, écart entre 2023 et 2024.
 - 2026-12-17 : PR #4210 mergée ; 9 brouillons créés en prod par David ; migration de rangement générée (9 rangés),
   test d'intégration vert.
+- 2026-12-17 : erreurs prévues des 12 publiés écrites par David ; PR #4211 mergée (CI d'abord rouge sur un journal
+  d'une autre session, corrigé sur `main`) ; migration appliquée par le `db:migrate` d'une autre session, rangement
+  vérifié en prod.
