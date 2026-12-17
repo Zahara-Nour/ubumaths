@@ -6,8 +6,10 @@
 	"grade": "2",
 	"niveauxAcceptes": ["3"],
 	"niveauxPreparation": ["3", "4"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "4bd01b07-2773-4f85-ab53-9980226e646a",
 			"title": "2nde · Calculer une probabilité · Cours",
 			"series_type": "course",
 			"notion": "Expériences aléatoires",
@@ -25,6 +27,7 @@
 			]
 		},
 		{
+			"id": "5ffbb6d0-12be-44c0-aee3-9d069b60ca6e",
 			"title": "2nde · Calculer une probabilité · Applications",
 			"series_type": "applications",
 			"notion": "Expériences aléatoires",
@@ -61,6 +64,7 @@
 			]
 		},
 		{
+			"id": "e2f627b3-c418-4175-852b-c437af7db3b3",
 			"title": "2nde · Évènements et ensembles · Applications",
 			"series_type": "applications",
 			"notion": "événements",
@@ -96,6 +100,7 @@
 			]
 		},
 		{
+			"id": "8660d5a7-317f-496b-8483-678067f64036",
 			"title": "2nde · Le modèle probabiliste · Bilan",
 			"series_type": "review",
 			"notion": "Expériences aléatoires",
@@ -156,6 +161,7 @@
 			]
 		},
 		{
+			"id": "43798713-0dfd-4ab8-b3fd-2cb4172fce06",
 			"title": "2nde · Loi des grands nombres · Cours",
 			"series_type": "course",
 			"notion": "fluctuation",
@@ -185,6 +191,7 @@
 			]
 		},
 		{
+			"id": "69fdd15e-9339-4f08-ad44-042a3450f32a",
 			"title": "2nde · Loi des grands nombres · Méthodes",
 			"series_type": "methods",
 			"notion": "fluctuation",
@@ -202,6 +209,7 @@
 			]
 		},
 		{
+			"id": "eb14f754-42fd-434e-b246-c2368388e88c",
 			"title": "2nde · Loi des grands nombres · Applications",
 			"series_type": "applications",
 			"notion": "fluctuation",
@@ -231,6 +239,7 @@
 			]
 		},
 		{
+			"id": "bf3601db-8e7e-4f72-91c8-ec7f6f31824d",
 			"title": "2nde · Simuler en Python · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "simulation",
@@ -260,6 +269,7 @@
 			]
 		},
 		{
+			"id": "2fa9a05f-8634-417f-b0c7-f10d20145576",
 			"title": "2nde · Loi des grands nombres · Bilan",
 			"series_type": "review",
 			"notion": "Échantillonnage",
@@ -307,6 +317,7 @@
 			]
 		},
 		{
+			"id": "99898eda-5a0b-4b4b-8b1b-d2978bd5bb20",
 			"title": "2nde · Probabilité conditionnelle · Cours",
 			"series_type": "course",
 			"notion": "Probabilités conditionnelles",
@@ -349,6 +360,7 @@
 			]
 		},
 		{
+			"id": "945f4932-03b4-47af-bb9b-0ad8e55ca896",
 			"title": "2nde · Probabilité conditionnelle · Méthodes",
 			"series_type": "methods",
 			"notion": "Probabilités conditionnelles",
@@ -372,6 +384,7 @@
 			]
 		},
 		{
+			"id": "00dff081-92a8-4c8d-a800-4b878368d8dd",
 			"title": "2nde · Probabilité conditionnelle · Applications",
 			"series_type": "applications",
 			"notion": "Probabilités conditionnelles",
@@ -397,6 +410,7 @@
 			]
 		},
 		{
+			"id": "8add8fc0-c273-47eb-b9f0-2bb2efc38d00",
 			"title": "2nde · Langue naturelle et notations · Cours",
 			"series_type": "course",
 			"notion": "Probabilités conditionnelles",
@@ -415,6 +429,7 @@
 			]
 		},
 		{
+			"id": "86f403bd-f894-467b-9578-475fb07d401d",
 			"title": "2nde · Langue naturelle et notations · Méthodes",
 			"series_type": "methods",
 			"notion": "Probabilités conditionnelles",
@@ -432,6 +447,7 @@
 			]
 		},
 		{
+			"id": "5cd007ed-c3a1-4ab2-9de0-a9efab2c7cba",
 			"title": "2nde · Langue naturelle et notations · Applications",
 			"series_type": "applications",
 			"notion": "Probabilités conditionnelles",
@@ -449,6 +465,7 @@
 			]
 		},
 		{
+			"id": "576b03ee-3786-457e-8115-397d2446db12",
 			"title": "2nde · Probabilités dans un tableau croisé · Cours",
 			"series_type": "course",
 			"notion": "tableaux croisés",
@@ -466,6 +483,7 @@
 			]
 		},
 		{
+			"id": "93c31df6-26be-4e56-87d7-3b8f1d2f5afc",
 			"title": "2nde · Probabilités dans un tableau croisé · Méthodes",
 			"series_type": "methods",
 			"notion": "tableaux croisés",
@@ -483,6 +501,7 @@
 			]
 		},
 		{
+			"id": "6e249205-ef17-4631-bc52-e1531800af7c",
 			"title": "2nde · Probabilités dans un tableau croisé · Applications",
 			"series_type": "applications",
 			"notion": "tableaux croisés",
@@ -512,6 +531,7 @@
 			]
 		},
 		{
+			"id": "41458eaf-9351-4343-8647-e96bb5335fe3",
 			"title": "2nde · Probabilités dans un tableau croisé · Problèmes",
 			"series_type": "problems",
 			"notion": "tableaux croisés",
@@ -535,6 +555,7 @@
 			]
 		},
 		{
+			"id": "b8b55486-b091-43a1-ba4d-0ae709621a3a",
 			"title": "2nde · Probabilité conditionnelle · Bilan",
 			"series_type": "review",
 			"notion": "Probabilités conditionnelles",
@@ -638,6 +659,7 @@
 			]
 		},
 		{
+			"id": "aae54491-377f-4655-a2ce-dfa0ac170ccc",
 			"title": "2nde · Construire un arbre · Méthodes",
 			"series_type": "methods",
 			"notion": "arbres pondérés",
@@ -655,6 +677,7 @@
 			]
 		},
 		{
+			"id": "4bef24c3-3ff4-4e91-96e4-71efe6b5a312",
 			"title": "2nde · Construire un arbre · Problèmes",
 			"series_type": "problems",
 			"notion": "arbres pondérés",
@@ -691,6 +714,7 @@
 			]
 		},
 		{
+			"id": "483a7f32-e9f0-4070-8d5a-b448106a7bb6",
 			"title": "2nde · Calculer sur un arbre · Cours",
 			"series_type": "course",
 			"notion": "arbres pondérés",
@@ -728,6 +752,7 @@
 			]
 		},
 		{
+			"id": "49738049-9ce8-4b53-9e81-73e2c40faf0d",
 			"title": "2nde · Calculer sur un arbre · Applications",
 			"series_type": "applications",
 			"notion": "arbres pondérés",
@@ -771,6 +796,7 @@
 			]
 		},
 		{
+			"id": "2d614ac4-c88b-47b6-b0d5-d4a6a57474cf",
 			"title": "2nde · Arbres pondérés · Bilan",
 			"series_type": "review",
 			"notion": "arbres pondérés",
@@ -842,6 +868,7 @@
 			]
 		},
 		{
+			"id": "e4a6241f-5c30-4cfa-aa00-b3052627fa43",
 			"title": "2nde · Faux positifs · Cours",
 			"series_type": "course",
 			"notion": "inversion du conditionnement",
@@ -879,6 +906,7 @@
 			]
 		},
 		{
+			"id": "405acfd6-b4fd-49a7-a202-de2c7432820c",
 			"title": "2nde · Faux positifs · Méthodes",
 			"series_type": "methods",
 			"notion": "inversion du conditionnement",
@@ -902,6 +930,7 @@
 			]
 		},
 		{
+			"id": "1b622789-0a02-4239-9f3d-21859f7350f8",
 			"title": "2nde · Faux positifs · Applications",
 			"series_type": "applications",
 			"notion": "inversion du conditionnement",
@@ -926,6 +955,7 @@
 			]
 		},
 		{
+			"id": "6fe46dff-c0be-4243-b8f5-97797e3feceb",
 			"title": "2nde · Faux positifs · Problèmes",
 			"series_type": "problems",
 			"notion": "inversion du conditionnement",
@@ -943,6 +973,7 @@
 			]
 		},
 		{
+			"id": "b73eae80-ab17-4cde-9246-6a7caa54ab50",
 			"title": "2nde · Inverser le conditionnement · Bilan",
 			"series_type": "review",
 			"notion": "inversion du conditionnement",
@@ -997,6 +1028,7 @@
 			]
 		},
 		{
+			"id": "1cac31b2-6c3e-4d97-9fab-e0bd80b377dc",
 			"title": "2nde · Préparation · Évènements et probabilités (4e, 3e)",
 			"section": "Préparation",
 			"items": [

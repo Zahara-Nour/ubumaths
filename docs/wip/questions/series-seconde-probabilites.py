@@ -1,7 +1,7 @@
 """Écrit les 7 modèles neufs du chantier series-seconde-probabilites (2de, « Ne pas se laisser piéger
 par un test : les probabilités conditionnelles ») dans scripts/questions/2-series-probabilites/.
 
-Phase 0 : docs/wip/series-seconde-probabilites-progress.md, section « Lot des modèles : phase 0 »
+Phase 0 : docs/archive/wip/series-seconde-probabilites-progress.md, section « Lot des modèles : phase 0 »
 (C1, C2, C3, C4, C5, M1, P1) ; contenu : la composition validée,
 docs/wip/questions/series-seconde-probabilites-composition.py (champ `ecrire` de chaque série).
 
