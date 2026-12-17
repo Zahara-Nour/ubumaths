@@ -2,16 +2,12 @@
 
 ## Reprendre ici
 
-- **État** : PR #4212 **mergée** (2026-12-17) ; worktree et branche retirés. Migration
-  `20261217094730_trace_qcm_en_revision.sql` **pas encore en prod**.
-- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal, une fois les migrations des
-  autres sessions passées (vérifier : `pnpm exec supabase db push --dry-run`, seule la nôtre doit
-  rester) ; puis verser le journal (srs.md à jour) et l'archiver.
-- **En attente de David** : migrer aussi `…071947_questions_2_series_probabilites_rangement_tags`
-  et `…094841_questions_1gen_series_geometriques_rangement_tags` (autres sessions, non
-  destructives) avec la nôtre, ou attendre leurs sessions ?
-- **Pièges** : la migration doit être en prod AVANT un `deploy:prod` de ce code (sinon trace de
-  révision en QCM refusée, 23514).
+- **État** : **chantier clos** (2026-12-17). PR #4212 mergée ; migration
+  `20261217094730_trace_qcm_en_revision.sql` en prod (poussée avec
+  `…071947_questions_2_series_probabilites_rangement_tags` et
+  `…094841_questions_1gen_series_geometriques_rangement_tags`, sur décision de David). Durable versé
+  dans `docs/systeme/srs.md` ; journal archivé.
+- **Prochaine action** : aucune. Le code part en prod au prochain `deploy:prod` (demandé par David).
 - **Worktree** : aucun.
 
 ## Origine
