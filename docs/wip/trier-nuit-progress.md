@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, tri de la nuit du 2026-12-16 mergé (#4185) ; #1748 tranché : E113._
+_Mis à jour le 2026-12-17, tri de la nuit du 2026-12-17 (PR `test/verifs-nuit-2026-12-17`)._
 
-- **État** : nuit du 2026-12-16 triée : 78 rouges nouveaux, 22 tests ; presque tous périmés par le chantier `corrections-modeles` du 15 (carte unique, palette TinyMath, feedback retiré) ou par le décor du `db:neuf` du 14. 11 fichiers de tests recalés, PR #4185 mergée le 2026-12-17.
-- **Prochaine action** : lire la nuit du 2026-12-17 : WebKit des tests recalés de jour (`figures` #1341 et `seances-paquet6` #2550 recalés pour WebKit seul, jamais rejoués) ; `gamification` #1587 (décor vieilli, se saute seul après 3 jours).
-- **En attente de David** : rien. #1748 (`operations`) reste rouge : vrai défaut E113 (tranché par David le 2026-12-17), à ne pas retrier.
-- **Pièges en cours** : changer `profiles.grade` efface la déclaration d'âge (trigger du consentement) : une 2nde sans déclaration voit « As-tu 15 ans ou plus ? » par-dessus la page. Le décor du `db:neuf` (classes, Palotins, races de Mathoux) se lit en base, jamais en dur. WebKit interdit de jour.
-- **Worktree / branche** : aucun (celui du 2026-12-16 retiré par `pr:merger`) ; la nuit suivante crée `../ubumaths-wt-trier-nuit-<date>`.
+- **État** : nuit du 2026-12-17 triée : 5 rouges nouveaux, un seul test (`suivi-paquet8` #2705 #2708), périmé par #4196 (boutons « Lancer en flash-cards / saisie / QCM »). Recalé, vert sur Chrome, Firefox, Android. Les ~100 autres rouges sont ceux de la nuit du 16, la nuit a joué 4e2e2de809, d'avant #4185.
+- **Prochaine action** : merger la PR du 17, puis lire la nuit du 2026-12-18 : les rouges recalés par #4185 doivent être verts, WebKit compris (`figures` #1341, `seances-paquet6` #2550 recalés pour WebKit seul) ; `gamification` #1587 (décor vieilli).
+- **En attente de David** : la fenêtre tmux `main:13 trier-nuit-2026-12-15` est toujours ouverte : tant qu'elle vit, la nuit n'ouvre plus le tri (« trier-nuit-2026-12-15 encore ouvert », nuits du 16 et du 17). La fermer si elle ne sert plus. #1748 (`operations`) reste rouge : vrai défaut E113, à ne pas retrier.
+- **Pièges en cours** : changer `profiles.grade` efface la déclaration d'âge (trigger du consentement). Le décor du `db:neuf` se lit en base, jamais en dur. WebKit interdit de jour. Un second essai ne rejoue que le test rouge d'un bloc série : son rouge peut venir du test d'avant, non rejoué.
+- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-17`, `test/verifs-nuit-2026-12-17` (retirés par `pr:merger`).
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
@@ -28,6 +28,25 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-17
+
+_Main joué : 4e2e2de809 (01:38, avant le merge de #4185 à 14:03 : les ~100 rouges connus de la
+veille y sont encore, recalés depuis). 5 rouges nouveaux (un test, cinq navigateurs), 0 preuve
+cassée. La nuit n'a pas ouvert le tri (« trier-nuit-2026-12-15 encore ouvert » : fenêtre tmux
+`main:13` toujours là) : tri lancé à la main. Rejoué sur e7b109d90e (Chrome, Firefox, Android ;
+WebKit jamais de jour), PR `test/verifs-nuit-2026-12-17`._
+
+- **suivi-paquet8 #2705 #2708 page Programme** (cinq navigateurs) : **défaut du test, changement
+  voulu** c128c35e25 (#4196, révision en flash-cards ou en mode saisie ; « en QCM » ajouté depuis par
+  e020f98145) : le bouton « Lancer une session » des sections du Programme est devenu « Lancer en
+  flash-cards » / « Lancer en mode saisie » / « Lancer en QCM ». Le test lance la séance en
+  flash-cards (l'ancienne séance), attendu inchangé (états servis, ratée seule dans « À remédier »).
+  Le rouge du second essai (« fsrs juste » absente de « À renforcer ») n'est pas un second défaut :
+  le second essai ne rejoue que #2705, sans #2703 qui pose ses fiches de mémoire. Bloc entier vert
+  sur Chrome (deux fois de suite), Firefox, Android.
+- Vu en passant : « Paquets de chapitre illisibles : URI too long » dans le journal du serveur sur
+  `/dashboard/revisions` : déjà au registre (V296), rien ajouté.
 
 ## Nuit du 2026-12-16
 

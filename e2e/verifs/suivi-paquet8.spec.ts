@@ -1054,7 +1054,7 @@ test.describe.serial('#2703 #2705 #2708 #2709 — révisions FSRS-6', () => {
 		)) as string[];
 	}
 
-	/** Lance la séance d'une section du Programme : les modèles que le serveur sert (réponse de `review/due`) */
+	/** Lance la séance d'une section du Programme en flash-cards (#4196 : flash-cards, saisie ou QCM) : les modèles que le serveur sert (réponse de `review/due`) */
 	async function sessionTemplates(page: Page, section: string, states: string): Promise<string[]> {
 		const due = page.waitForResponse(
 			(r) => r.url().includes('/api/srs/review/due') && r.request().method() === 'GET',
@@ -1063,7 +1063,7 @@ test.describe.serial('#2703 #2705 #2708 #2709 — révisions FSRS-6', () => {
 		const link = page
 			.locator('section')
 			.filter({ has: page.getByRole('heading', { name: section, exact: true }) })
-			.getByRole('link', { name: /Lancer une session/ });
+			.getByRole('link', { name: /Lancer en flash-cards/ });
 		await expect(link, `lien de la séance « ${section} »`).toBeVisible();
 		await link.click();
 		const response = await due;
