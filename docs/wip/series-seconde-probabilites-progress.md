@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, lot écrit, avant la création des brouillons._
+_Mis à jour le 2026-12-17, brouillons créés en prod, migration de rangement dans la PR #4202._
 
-- **État** : lot écrit sur la branche `feat/series-seconde-probabilites` : 7 neufs
-  (`scripts/questions/2-series-probabilites/`, 76 specs vertes, aucun avertissement) et erreurs prévues de 9 publiés
-  (`scripts/questions/2-series-probabilites-publies/`, lot `series-2de-probabilites`, 87 specs ajoutées) ;
-  simulations `create-questions` et `update-published-questions` propres ; essai local fait · **Prochaine action** :
-  après la création des brouillons par David, migration de rangement dans la même PR · **En attente de David** :
-  `create-questions --publier` depuis le worktree · **Pièges** : `$P(A)$` seul dans un message est réécrit
-  (`P \left( A \right)`) : l'écrire en mots ·
-  **Worktree** : `ubumaths-wt-series-seconde-probabilites` (branche `feat/series-seconde-probabilites`).
+- **État** : 7 brouillons créés en prod par David (ids dans `scripts/questions/2-series-probabilites/`) ; migration
+  `20261217071947_questions_2_series_probabilites_rangement_tags.sql` (test d'intégration vert) ; erreurs prévues de
+  9 publiés prêtes (lot `series-2de-probabilites`) · **Prochaine action** : merge de #4202, puis David lance
+  `db:migrate` et `update-published-questions --lot series-2de-probabilites --publier` depuis le dépôt principal ;
+  relecture dans `/dev/modeles?noeud=2&statut=draft` · **En attente de David** : ces deux écritures, puis la relecture ·
+  **Pièges** : `$P(A)$` seul dans un message est réécrit (`P \left( A \right)`) : l'écrire en mots ·
+  **Worktree** : `ubumaths-wt-series-seconde-probabilites` (retiré au merge) ; fichier des séries dans
+  `ubumaths-wt-series-seconde-probabilites-fichier`.
 
 ---
 
