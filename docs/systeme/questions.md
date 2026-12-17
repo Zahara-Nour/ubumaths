@@ -700,8 +700,9 @@ Il porte aussi
 des `grades`, un `status` (`draft` | `published`), des `options` (contraintes,
 `orderIndependent`, `courseCard`, `intent` (l'**intention** : Cours, Méthode, Démonstration,
 Algorithme, absente = application, lue par `readIntent` ; elle remplace l'ancien marqueur
-`courseQuestion`, qui n'est plus lu (accepté par le schéma tant qu'il reste en base, effacé par
-l'éditeur ; `scripts/intention-des-fichiers.ts` recale les fichiers de lot sur la base), [ADR 0057](../adr/0057-intention-d-un-modele.md) ; une question de
+`courseQuestion`, retiré de la base (migration `20261217094931`), refusé par le schéma strict
+(fichiers de lot, `checkTemplate`) et ôté sans erreur par le schéma des routes ;
+`scripts/intention-des-fichiers.ts` recale un ancien fichier de lot sur la base), [ADR 0057](../adr/0057-intention-d-un-modele.md) ; une question de
 cours = intention Cours ou Méthode, `isCourseQuestion`), `answerAssumptions`, `calculator` — la
 calculatrice réglée par le prof, voir [calculatrice.md](calculatrice.md) § « Dans une question »),
 des `testSpecs`, un

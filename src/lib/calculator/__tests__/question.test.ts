@@ -87,7 +87,7 @@ describe('validation à l’enregistrement (K3-E1)', () => {
 describe('lecture côté élève (K3-L2, K3-L3, K3-E1)', () => {
 	it('sans réglage : pas de calculatrice', () => {
 		expect(readCalculatorOption(undefined)).toBeNull();
-		expect(readCalculatorOption({ courseQuestion: true })).toBeNull();
+		expect(readCalculatorOption({ intent: 'course' })).toBeNull();
 		expect(questionApps(null)).toEqual([]);
 	});
 

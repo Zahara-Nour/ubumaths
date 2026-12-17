@@ -25,7 +25,8 @@ autres non ; 16 modèles « Cours : » n'ont pas le marqueur ; 4 sont à la fois
    aucune contradiction possible.
 2. **Il remplace `options.courseQuestion`.** `isCourseQuestion()` lit l'intention. Le temps de la
    migration, il lit encore l'ancien marqueur en repli ; une PR finale le retire (PR 3 : le
-   repli n'est plus lu ; la clé, restée en base, sera retirée par une migration à part).
+   repli n'est plus lu ; la clé est ensuite retirée de la base par une migration à part, et refusée
+   par le schéma strict).
 3. **Une méthode est une question de cours** (définition du glossaire : « définition, fait,
    propriété, méthode ») : `isCourseQuestion()` est vrai pour `course` **et** `method`. Ce qui
    dépend des questions de cours (regroupement dans le chapitre, paquet de révision) les inclut.
@@ -64,4 +65,5 @@ Aucune policy ne change.
 - Une méthode qui n'était pas marquée « cours » (261 modèles) entre dans le paquet de révision et
   le regroupement des questions de cours du chapitre.
 - Quatre temps : lecture du champ avec repli (PR 1) ; migration de remplissage ; filtre du
-  catalogue (PR 2) ; retrait de `courseQuestion` (PR 3, après la migration en prod).
+  catalogue (PR 2) ; retrait de `courseQuestion` (PR 3, après la migration en prod), puis de la clé en base
+  (migration `20261217094931`).

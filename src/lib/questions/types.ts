@@ -686,14 +686,8 @@ export interface QuestionTemplate {
 		 *  Marqueur explicite, lu par `getQuestionType()` → `'course_card'`. */
 		courseCard?: boolean;
 
-		/** Ancien marqueur « question de cours » (Q110 b), remplacé par `intent`
-		 *  (ADR 0057). Plus lu ; accepté tant qu'il reste en base, effacé par
-		 *  l'éditeur à l'enregistrement. */
-		courseQuestion?: boolean;
-
 		/** Intention du modèle (ADR 0057) : Cours, Méthode, Démonstration,
-		 *  Algorithme ; absente = application. Lue par `readIntent()`, remplace
-		 *  `courseQuestion`. */
+		 *  Algorithme ; absente = application. Lue par `readIntent()`. */
 		intent?: TemplateIntent;
 
 		/** Hypothèses de l'énoncé (ADR 0012) sur les variables libres de la

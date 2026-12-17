@@ -84,14 +84,14 @@ describe('isCourseQuestion lit l’intention (C2)', () => {
 });
 
 describe('applyIntentOption (C4, C7)', () => {
-	it("écrit l'intention et retire l'ancien marqueur", () => {
-		const options: { intent?: TemplateIntent; courseQuestion?: boolean } = { courseQuestion: true };
+	it("écrit l'intention", () => {
+		const options: { intent?: TemplateIntent } = {};
 		applyIntentOption(options, { intent: 'method', isCourseCard: false });
 		expect(options).toEqual({ intent: 'method' });
 	});
 
 	it('application : aucune clé', () => {
-		const options: { intent?: TemplateIntent; courseQuestion?: boolean } = { intent: 'proof' };
+		const options: { intent?: TemplateIntent } = { intent: 'proof' };
 		applyIntentOption(options, { intent: null, isCourseCard: false });
 		expect(options).toEqual({});
 	});
@@ -120,8 +120,11 @@ describe('Zod (C8, C9)', () => {
 		expect(optionsSchema.safeParse({ intent: 'exercice' }).success).toBe(false);
 	});
 
-	it("accepte encore l'ancien marqueur (fichiers JSON des scripts)", () => {
-		expect(optionsSchema.safeParse({ courseQuestion: true }).success).toBe(true);
+	it("l'ancien marqueur, retiré de la base, n'est plus gardé par le schéma des routes", () => {
+		const parsed = optionsSchema.safeParse({ courseQuestion: true, intent: 'course' });
+		expect(parsed.success).toBe(true);
+		if (!parsed.success) return;
+		expect(parsed.data).toEqual({ intent: 'course' });
 	});
 });
 
