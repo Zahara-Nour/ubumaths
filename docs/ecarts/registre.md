@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V314 · L208 · M80 · C70 · D55 · T45 · E113
+Derniers numéros : V315 · L208 · M80 · C70 · D55 · T45 · E113
 
 ## Écarts
 
@@ -692,3 +692,4 @@ Derniers numéros : V314 · L208 · M80 · C70 · D55 · T45 · E113
 - L207 · bug latent · tests · Les 9 fichiers de tests du catalogue Automaths (src/routes/(public)/automaths/catalogue/**tests**/) lancés ensemble par pnpm test:client : vitest plante (Unhandled Rejection Playwright « route.fulfill: The object has been collected to prevent unbounded heap growth »), aucun test rouge ; chaque fichier vert seul, les 8 anciens verts ensemble, catalogue-filtre-intention + un autre verts. Apparu avec catalogue-filtre-intention.svelte.test.ts (#4199) ; CI verte. · preuve : à la main · à faire
 - L208 · bug latent · fiches · Les scripts de création de fiches (34 scripts de scripts/ : create-…, add-…, maj-…, refonte-…) insèrent dans worksheet_exercises sans worksheet_version_id ni line_id, devenus obligatoires (ADR 0050) : relancés aujourd'hui, ils échouent à l'ajout des lignes (retour arrière). Modèle corrigé : scripts/create-evaluation-suites-1spe.ts (editedWorksheetVersionId après l'insert de la fiche). · preuve : à la main · à faire
 - E113 · vérification à l'écran · carte de question (verso) · Opération posée laissée incomplète : 0,05 × 0,3 saisi « _ _ , _ 1 5 » (virgule placée, chiffre des dixièmes manquant) ; après Valider, le verso affiche « Ta réponse : …… » (texte de case vide) alors que l'élève a tapé 1 et 5 ; avant le 2026-12-15 il affichait « Tu n'as rien répondu. », faux aussi. operationStudentLatex (simple-correction.ts) prévoit le résultat posé ou « (rien calculé) » mais n'est pas atteinte ; probable effet de bord de dfc37bb222 / aabee66f48. Attendu : la saisie de l'élève (« _ _ , _ 1 5 ») ou « réponse incomplète » (à trancher par le lot) ; trouvé par la nuit du 2026-12-16 (e2e/verifs/operations.spec.ts:438 #1748, cinq navigateurs), reproduit seul sur ordi-chrome le 2026-12-17 · preuve : à la main · à faire
+- V315 · bug visible · ubumark · Dans une question de liste, un paragraphe placé entre deux sous-listes s'affiche après la seconde (ex. « On note X… » rejeté après a) et b)) : list-parser.ts range le texte qui suit une sous-liste dans lateContinations, posé après tous les enfants · preuve : à la main · à faire
