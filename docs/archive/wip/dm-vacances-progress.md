@@ -2,11 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : PR #4216 **mergée** (2026-12-17 14:43, CI verte) : sources, script `scripts/create-dm-vacances-eam-1spe.ts` (revue `code-reviewer` sans bloquant ; cast `as never` retiré), migration `20261217130349_type_source_epreuve_anticipee.sql` (additive, jouée en LOCAL seulement). Fiche locale `f5e51ddd` vue à l'écran. Écart V315 au registre.
-- **Prochaine action** : aucune côté session tant que David n'a pas publié ; ensuite compléter le § 1 de `docs/pratiques/fiches-exercices.md` avec les id de prod, puis verser le journal (archive).
-- **En attente de David** : depuis `main`, `pnpm db:migrate` (pousse TOUTES les migrations en attente) puis `pnpm tsx scripts/create-dm-vacances-eam-1spe.ts --publier` (écriture en prod = David). La simulation en prod s'arrête tant que la migration n'est pas appliquée (voulu).
-- **Pièges** : jamais le nom du site d'origine du LaTeX ; `data/` ignoré par git → `git add -f` ; `scripts/` hors du typecheck (`check:incremental`) : vérifier un script avec `tsgo -p` sur un tsconfig temporaire ; détail cosmétique : noms A et B un peu collés aux courbes sur le schéma du corrigé E3.
-- **Worktree** : aucun (retiré au merge) ; le journal vit sur `main`.
+- **État** : **clos** (2026-12-17). PR #4216 mergée ; migration du type de source jouée en prod par David ; fiche publiée en prod par David (brouillon) : `878a43da`, exercices `ae50175d`, `a1851367`, `b9659276`. Durable versé dans `docs/pratiques/fiches-exercices.md` § 1.
+- **Prochaine action** : aucune.
+- **Reste ouvert** : écart V315 au registre ; détail cosmétique (noms A et B collés aux courbes, schéma du corrigé E3).
 
 ## Décisions de David (2026-12-17)
 

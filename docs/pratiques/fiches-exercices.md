@@ -107,6 +107,15 @@ deux sujets dans `data/fiches/eval-suites-1spe/`). Question à choix : **cases �
 5 lignes ; `answer_frame_lines` posé par le script ; 3 pages par sujet. `--retirer [--confirmer]` supprime les deux fiches et leurs
 exercices pour les refaire (brouillons de David jamais distribués seulement) ; `--local` vise la base locale.
 
+**DM de vacances, 1re spé** (2026-12-17) — « DM de vacances — annales de l'épreuve anticipée » `878a43da`,
+première fiche **devoir maison** (`homework`) en base, titre libre, brouillon : trois exercices d'annales
+de l'épreuve anticipée, un thème chacun (Probabilités `ae50175d`, Suites `a1851367`, Second degré
+`b9659276`), catégorie `synthese`, variante `guided` seule. Énoncés mot pour mot, corrigés plus détaillés
+que l'original (élèves seuls). Type de source **« Épreuve anticipée »** ajouté par migration ; titres
+« EAM … Ex n » — `create-dm-vacances-eam-1spe.ts` (`--essai-local` crée puis défait tout), sources dans
+`data/fiches/dm-vacances-eam-1spe/`. ⚠️ `scripts/` n'est pas couvert par `check:incremental` : vérifier
+le typage d'un script avec `tsgo --noEmit -p` sur un tsconfig temporaire qui l'inclut.
+
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
 technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
 avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
