@@ -73,7 +73,8 @@ function randomSeed(random: RandomSource): number {
 /**
  * Question en QCM si possible : variation tirée parmi celles qui le peuvent ;
  * tirage qui ne donne pas de QCM (erreurs prévues égales à la bonne réponse sur
- * ces nombres…) → on retire, puis on garde la première question tirée, en saisie.
+ * ces nombres…) → on retire, puis on garde la première question tirée, en saisie ;
+ * aucune génération réussie → tirage ordinaire, toutes variations confondues.
  */
 function generateChoiceInstance(
 	template: QuestionTemplate,
@@ -97,7 +98,8 @@ function generateChoiceInstance(
 		if (choice) return { ...result, instance: choice };
 		if (!typed?.success) typed = result;
 	}
-	return typed ?? generateInstance(template, randomSeed(random));
+	// Aucun tirage réussi : un tirage ordinaire, sur toutes les variations
+	return typed?.success ? typed : generateInstance(template, randomSeed(random));
 }
 
 /**

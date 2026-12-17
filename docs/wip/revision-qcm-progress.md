@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 validée (2026-12-17). Code écrit et commité sur la branche (tirage QCM serveur,
-  `?mode=qcm`, `answeredAsChoice`, bouton « Lancer en QCM »), tests verts, check 0 erreur. Pas de PR.
-- **Bloquant** : le CHECK `chk_trace_answered_as_choice_place` (migration 20261121234509) refuse
-  `answered_as_choice = true` hors `source = 'auto'` + lieux typing/mock_test/number_race/evaluation :
-  une trace de révision (`student_self`, `review`) en QCM serait REFUSÉE (trace perdue, carte non
-  ajoutée au Programme). Les tests unitaires (faux Supabase) ne le voient pas.
-- **En attente de David** : Q6 (§ Phase 0) : élargir le CHECK à la révision (migration), ou ne pas
-  écrire « répondu en QCM » dans la trace de révision.
-- **Prochaine action** : selon Q6 ; puis doc (`srs.md`, `questions.md`), revue `code-reviewer` +
-  `security-auditor`, vérification à l'écran, PR.
+- **État** : Q1 à Q6 tranchées (2026-12-17, recommandations). Code + migration
+  `20261217094730_trace_qcm_en_revision.sql` + doc sur la branche ; tests verts (intégration : rouge
+  23514 sans la migration, vert avec) ; revues `code-reviewer` et `security-auditor` sans finding
+  bloquant ; vu à l'écran (eleve01, port 5177). PR ouverte.
+- **Prochaine action** : PR mergée → `pnpm db:migrate` depuis `main` (additive, conditions réunies),
+  puis versement du journal (chantier fini).
+- **En attente de David** : rien. La prod n'a l'écran qu'après un `deploy:prod` (sur sa demande).
+- **Pièges** : la migration doit être en prod AVANT le déploiement du code (sinon trace refusée, 23514).
 - **Worktree** : `../ubumaths-wt-revision-qcm`, branche `feat/revision-qcm`.
 
 ## Origine
@@ -108,3 +106,16 @@ pourraient pas** se poser en QCM. Ce qu'elles deviennent est la vraie question (
    trace `answered_as_choice` (`recordSrsReviewAttempt`).
 4. `ReviewAnswerMode` `'choice'` (`?mode=qcm`), `ReviewLaunchButtons` « Lancer en QCM » aux trois
    endroits, `ReviewSession` : en QCM, la carte se répond comme en saisie.
+
+## Fait (2026-12-17)
+
+- Q6 : CHECK élargi à `student_self` + `review` (test d'intégration `trace-repondu-en-qcm`, rouge
+  23514 sans la migration, vert avec).
+- Revues : `security-auditor` (Opus) 0 bloquant, 2 mineurs sans correction (déclaration client qui ne
+  peut que baisser la note ; trace écrite à la main par PostgREST, déjà possible sans le drapeau) ;
+  `code-reviewer` (Sonnet) 0 bloquant, mineur 1 corrigé (tous les tirages QCM en échec → tirage
+  ordinaire), mineur 2 accepté (le submit passe par un faux Supabase ; CHECK couvert à part).
+- Écran (eleve01, Programme, `?mode=qcm`) : 3 cartes sur 15 en QCM des erreurs prévues ; erreur
+  cochée → « coché à tort » + message ; juste → « coché, juste » ; corps `answeredAsChoice: true`,
+  traces locales `review / student_self`, notes 1 et 2. Trois boutons sur la page du paquet.
+- Les tests à l'écran de la séance QCM ont été écrits après le code (pas de preuve rouge vue).
