@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, après le ch. 14 (probabilités conditionnelles) : année faite._
+_Mis à jour le 2026-12-17 : chantier clos par David, journal archivé._
 
-- **État** : 14 modèles `2` en prod ; **ch. 1 à 14 faits** (séries enregistrées et rattachées, tableau « Chapitres de
-  l'année ») ; lignes « Préparations à revoir » relues à la fin de l'année · **Prochaine action** : aucune pour la 2de ;
-  revenir aux lignes « À revoir quand » quand le collège aura les Cours qui manquent · **En attente de David** : rien ·
-  **Pièges en cours** : modèles en `draft`, liés à aucune classe (David les publiera et les liera d'un coup en préparant
-  ses classes) · **Worktree / branche** : aucun.
+- **État** : clos. 14 modèles `2` en prod (`draft`, aucune classe liée) ; ch. 1 à 14 faits (vérifié en prod : 14
+  modèles, chacun avec ses séries, 314 en tout) · **Reste** : le tableau « Préparations à revoir » (lignes qui attendent
+  des Cours du collège, surtout de 4e et 5e) ; pointeur dans `docs/wip/futurs-chantiers.md` · **En attente de David** :
+  publier et lier les modèles de chapitre en préparant ses classes · **Worktree / branche** : aucun.
 
 ---
 
