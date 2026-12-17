@@ -10,7 +10,7 @@ _Mis à jour le 2026-12-17, PR #4202 mergée (lot, ids des brouillons, migration
   écritures de David, relecture des brouillons ; publication (`publier-lot`) ; puis worktree
   `ubumaths-wt-series-seconde-probabilites-fichier`, générateur `docs/wip/questions/series-seconde-probabilites-fichier.py`
   · **En attente de David** : `pnpm db:migrate` puis `pnpm tsx scripts/update-published-questions.ts --lot
-  series-2de-probabilites --publier`, depuis le dépôt principal ; relecture dans `/dev/modeles?noeud=2&statut=draft` ·
+series-2de-probabilites --publier`, depuis le dépôt principal ; relecture dans `/dev/modeles?noeud=2&statut=draft` ·
   **Pièges** : `$P(A)$` seul dans un message est réécrit : l'écrire en mots · **Worktree** : aucun (lot mergé).
 
 ---
