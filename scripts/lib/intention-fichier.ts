@@ -2,7 +2,7 @@
  * Intention d'un fichier de modèle (`scripts/questions/**`) recalée sur la base
  * =============================================================================
  *
- * Chantier `intention-modele`, PR 3 (R3, docs/wip/intention-modele-progress.md § 8) :
+ * Chantier `intention-modele`, PR 3 (R3, docs/archive/wip/intention-modele-progress.md § 8) :
  * l'ancien marqueur `options.courseQuestion` n'est plus lu. Un fichier qui le porte encore,
  * ou dont l'intention diffère de la base, effacerait l'intention du modèle si un lot était
  * relancé (`update-published-questions.ts` réécrit `options` depuis le fichier).

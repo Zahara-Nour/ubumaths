@@ -1,6 +1,6 @@
 /**
  * Intention d'un modèle (ADR 0057) — phase 0 de la PR 1, C1 à C9
- * (docs/wip/intention-modele-progress.md § 2)
+ * (docs/archive/wip/intention-modele-progress.md § 2)
  */
 
 import { describe, it, expect } from 'vitest';
