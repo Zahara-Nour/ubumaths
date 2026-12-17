@@ -15,11 +15,11 @@
 Demande de David (2026-12-17) après le chantier `revision-saisie` (#4196, mergé le 2026-12-16), qui
 a ajouté « Lancer en flash-cards » / « Lancer en mode saisie » aux révisions. L'ancien futur
 chantier s'intitulait « Révision espacée en saisie (ou en QCM) » : reste le QCM.
-Journal du chantier précédent : [revision-saisie](../archive/wip/revision-saisie-progress.md).
+Journal du chantier précédent : [revision-saisie](revision-saisie-progress.md).
 
 ## Ce qui est déjà décidé (pour les séries, idée 4 d'`idees-format`)
 
-Journal : [idees-format § Idée 4](../archive/wip/idees-format/idees-format-progress.md).
+Journal : [idees-format § Idée 4](idees-format/idees-format-progress.md).
 
 - Une case à **erreurs prévues** peut se répondre en QCM : la bonne réponse et jusqu'à 3 erreurs
   prévues, mélangées, sans doublon de valeur ; cliquer une erreur prévue affiche son message.
