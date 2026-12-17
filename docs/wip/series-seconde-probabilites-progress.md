@@ -2,11 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, phase 0 du lot validée._
+_Mis à jour le 2026-12-17, PR #4202 mergée (lot, ids des brouillons, migration de rangement)._
 
-- **État** : phase 0 du lot validée (7 neufs, 9 publiés à compléter) · **Prochaine action** : générateurs du lot et
-  des erreurs des publiés, specs, simulation, essai local, PR du lot · **En attente de David** : rien · **Pièges** : 209861fb passe par les probabilités totales (écarté) ·
-  **Worktree** : `ubumaths-wt-series-seconde-probabilites` (branche `feat/series-seconde-probabilites`).
+- **État** : 7 brouillons en prod ; migration `20261217071947_…_rangement_tags.sql` sur `main`, seule en attente en
+  prod ; erreurs prévues des 9 publiés prêtes (lot `series-2de-probabilites`) ; générateur du fichier des séries prêt
+  (31 séries, 190 items ; simulation : seuls refus, les 7 brouillons) · **Prochaine action** : après les deux
+  écritures de David, relecture des brouillons ; publication (`publier-lot`) ; puis worktree
+  `ubumaths-wt-series-seconde-probabilites-fichier`, générateur `docs/wip/questions/series-seconde-probabilites-fichier.py`
+  · **En attente de David** : `pnpm db:migrate` puis `pnpm tsx scripts/update-published-questions.ts --lot
+series-2de-probabilites --publier`, depuis le dépôt principal ; relecture dans `/dev/modeles?noeud=2&statut=draft` ·
+  **Pièges** : `$P(A)$` seul dans un message est réécrit : l'écrire en mots · **Worktree** : aucun (lot mergé).
 
 ---
 
@@ -153,3 +158,12 @@ migration de rangement, relecture dans `/dev/modeles`, publication par David.
   publiés sur une seule page.
 - 2026-12-16 : composition validée par David (« oui », cinq recommandations) ; phase 0 du lot proposée.
 - 2026-12-16 : phase 0 du lot validée par David (« oui ») ; worktree du lot ouvert.
+- 2026-12-16 : lot écrit. Générateurs `questions/series-seconde-probabilites.py` (7 neufs) et
+  `questions/series-seconde-probabilites-publies.py` (9 publiés). P1 : coïncidences écartées par deux conditions
+  (`s != t` : « sensibilité sur l'effectif total » = « spécificité prise pour les faux positifs » ; `pt != s`).
+  Publiés : chaque erreur gardée par un `{{if}}` (éteinte = la bonne réponse) là où elle coïncide, tous les tirages
+  parcourus (cf548ea1 : 2,3 millions par variation) ; seuls `expectedErrors` et les specs changent (contrôlé contre
+  l'export). Écart à la phase 0 : 0a1ff14f case 1, troisième erreur « les deux au lieu d'au moins une » (c) au
+  lieu de n − (a + b), qui n'est pas une erreur de cette case ; 23ceafb0 : erreurs réparties sur ses 4 cases (dont
+  « moyenne des pourcentages ») ; b28f4a68 : trois erreurs sur chacune des 6 cases. Aperçus admin locaux de P1, M1,
+  C3, C4, C5 : 0 erreur de console.

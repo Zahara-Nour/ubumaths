@@ -102,6 +102,6 @@
 		}
 	],
 	"options": {
-		"courseQuestion": true
+		"intent": "method"
 	}
 }

@@ -47,8 +47,8 @@
  *          series-2de-droites, triangles-erreurs-6, series-1gen-lineaire,
  *          trigonometrie-erreurs-3, durees-erreurs-6, series-1gen-ajustement,
  *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
- *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre
- *          series-2de-tableaux-croises
+ *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre,
+ *          series-2de-tableaux-croises, series-1gen-geometriques
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1110,6 +1110,21 @@ const SERIES_2DE_TABLEAUX_CROISES: readonly string[] = [
 	'e5da67bb-79db-47c0-986e-02f99c195ecb' // 2 « Fréquence conditionnelle à partir de deux listes, en Python »
 ];
 
+/** Chantier `series-seconde-probabilites` : erreurs prévues ajoutées aux cases d'écriture des 9 modèles
+ *  publiés repris dans les séries du chapitre des probabilités conditionnelles (2de)
+ *  (docs/wip/questions/series-seconde-probabilites-publies.py) ; rien d'autre ne change */
+const SERIES_2DE_PROBABILITES: readonly string[] = [
+	'0a1ff14f-ac73-4b9e-ab4c-a4d465c78e76', // 2 « Cardinal d'une réunion »
+	'23ceafb0-61ea-4ce8-9e38-7a3e1f1a0dd1', // 2 « Construire un tableau croisé d'effectifs »
+	'38fe4cd5-90ad-446d-a2cc-936faa2dde13', // 2 « Arbre de deux épreuves indépendantes »
+	'5676627b-3989-438c-9c54-5002c0cd7e21', // 2 « Complémentaire d'un ensemble fini »
+	'776c4918-08a1-4208-a898-8af3f4cccf79', // 2 « A privé de B »
+	'994437aa-6626-4a78-8b6b-f195bb985e9b', // 2 « Notations Ā et E \ A »
+	'b28f4a68-de95-4437-9e5a-c423fce38ead', // 2 « Construire un arbre pondéré »
+	'cf548ea1-2333-42f8-8d6c-e5af54f2b492', // 2 « Tableau croisé : intersection et probabilité d'un événement »
+	'd7507e78-4041-441a-82fc-40de926f92cc' // 2 « Probabilité conditionnelle sur un arbre »
+];
+
 /** Chantier `series-6e-triangles` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
  *  chapitre « Calculer un angle sans le mesurer : les triangles » (6e) ; rien d'autre ne change */
 /** Erreurs prévues de 22d947f4 v3 et v4, repris dans la Préparation de « Trigonométrie » (3e,
@@ -1274,6 +1289,23 @@ const SERIES_1GEN_SECOND_DEGRE: readonly string[] = [
 	'e539088a-1eee-4259-8e61-b0f6fa514eaf', // 1_GEN « Tableau de variation d'une fonction du second degré »
 	'f81b8735-9b8f-41aa-ada0-08b7415a6076', // 1_GEN « Axe de symétrie d'une parabole, sans formule »
 	'f95f05a0-4c66-409f-9ea3-0f9fcdd98759' // 1_GEN « Éléments caractéristiques de ax² + bx + c en résolvant f(x) = c »
+];
+
+/** Chantier `series-1gen-geometriques` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
+ *  du chapitre « Évoluer au même taux : les suites géométriques » (1re générale) ; rien d'autre ne change */
+const SERIES_1GEN_GEOMETRIQUES: readonly string[] = [
+	'0b5c3db6-cb37-40fc-8247-12e3ace03a46', // 1_GEN « Déterminer la raison d'une suite géométrique à termes positifs »
+	'1a82af47-4609-4627-b1fb-295afa41d32b', // 1_GEN « Problème de seuil d'une évolution exponentielle, sur un graphique »
+	'27d77564-e109-4681-8a64-13a3ee1729cd', // 1_SPE « Valeur d'un placement à intérêts composés »
+	'5394f049-d2f5-4b46-a7e9-6e0c964c77f6', // 1_SPE « Cours : formule du terme général d'une suite géométrique »
+	'7314d829-b61a-4bf8-8a6a-0df9770bb60c', // 1_GEN « Problème de seuil d'une évolution exponentielle, par le calcul »
+	'92120570-1a05-4caa-a0da-5e4d3e20e897', // 1_TECHNO « Rang à partir duquel une suite dépasse une autre »
+	'aeb1389d-0805-4421-9b25-1fcb4e4f4670', // 1_SPE « Évolution en pourcentage et suite géométrique »
+	'b6753dff-47c1-40c6-8001-aebdf1e436d0', // 1_SPE « Évolution à taux constant »
+	'c4887e49-2337-4ac7-a2c9-369434868b65', // 1_GEN « Terme général d'une suite géométrique à termes positifs »
+	'e0f3ac2f-3f35-44e6-ac10-4058e12b1481', // 1_GEN « Calculer un terme d'une suite géométrique (récurrence) »
+	'e8f08a19-b417-4183-9cd3-fab7f3810211', // 1_GEN « Lire sur le nuage de points d'une suite géométrique »
+	'f15045ec-2ecd-41b5-8196-077bf3d7b3a1' // 1_GEN « Calculer un terme d'une suite géométrique (forme explicite) »
 ];
 
 const LOTS: Record<string, Lot> = {
@@ -1531,6 +1563,10 @@ const LOTS: Record<string, Lot> = {
 		dossier: 'scripts/questions/1gen-series-second-degre-erreurs',
 		cibles: SERIES_1GEN_SECOND_DEGRE
 	},
+	'series-1gen-geometriques': {
+		dossier: 'scripts/questions/1gen-series-geometriques-erreurs',
+		cibles: SERIES_1GEN_GEOMETRIQUES
+	},
 	'racine-carree-erreurs-3': {
 		dossier: 'scripts/questions/3-series-racine-carree-publies',
 		cibles: RACINE_CARREE_ERREURS_3
@@ -1554,6 +1590,10 @@ const LOTS: Record<string, Lot> = {
 	'series-2de-tableaux-croises': {
 		dossier: 'scripts/questions/2-series-tableaux-croises-publies',
 		cibles: SERIES_2DE_TABLEAUX_CROISES
+	},
+	'series-2de-probabilites': {
+		dossier: 'scripts/questions/2-series-probabilites-publies',
+		cibles: SERIES_2DE_PROBABILITES
 	}
 };
 

@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-16, phases 0 du lot et des erreurs prévues proposées._
+_Mis à jour le 2026-12-17, lot écrit, PR ouverte._
 
-- **État** : découpage et composition validés par David (« je valide », les 4 questions) ; en écrivant la phase 0,
-  6 modèles empruntés tirant des termes négatifs ont été écartés (A2 neuf à la place) : 17 séries, 125 questions,
-  **9 modèles à écrire** ; phases 0 du lot et des erreurs prévues (12 publiés) écrites ci-dessous ·
-  **Prochaine action** : après le « oui » (validation 3), worktree `../ubumaths-wt-series-1gen-geometriques`, lot
-  `scripts/questions/1gen-series-geometriques/` et lot `-erreurs` · **En attente de David** : la correction de la
-  composition et les deux phases 0 · **Pièges** : modèle de chapitre en brouillon, lié à 0 chapitre de classe ;
-  titres de groupes déjà pris au ch. 1 → partie courte dans les titres · **Worktree** : aucun (journal sur `main`).
+- **État** : phases 0 validées par David (« oui », 2026-12-17) ; 9 neufs écrits (`series-1gen-geometriques.py`,
+  specs vertes, essai local) ; lot `-erreurs` (12 publiés, 78 erreurs prévues, specs vertes) ; PR du lot ouverte ·
+  **Prochaine action** : PR mergée → worktree `<sujet>-rangement` depuis `origin/main`, brouillons créés en prod par
+  David (`create-questions --dir <worktree de rangement>/scripts/questions/1gen-series-geometriques --publier`),
+  migration de rangement, `update-published-questions --lot series-1gen-geometriques --publier` (David), relecture
+  dans `/dev/modeles` · **En attente de David** : rien avant le merge · **Pièges** : modèle de chapitre en brouillon,
+  lié à 0 chapitre de classe ; titres des groupes déjà pris au ch. 1 → partie courte dans les titres ·
+  **Worktree** : `../ubumaths-wt-series-1gen-geometriques` (branche `feat/series-1gen-geometriques`).
 
 ---
 
@@ -161,3 +162,13 @@ les erreurs de décalage se prévoient).
   vertes ; composition et page à cocher publiées.
 - 2026-12-16 : « je valide » de David ; en préparant la phase 0 des erreurs, 6 modèles empruntés à termes négatifs
   écartés (A2 neuf) ; phases 0 du lot (9 neufs) et des erreurs prévues (12 publiés) proposées.
+- 2026-12-17 : « oui » de David à la correction de la composition et aux deux phases 0.
+- 2026-12-17 : 9 neufs écrits (`series-1gen-geometriques.py`) : specs vertes (9 × code 0), 1 850 tirages ; erreurs de
+  P1 et A1 vérifiées sur tous les tirages (4 collisions corrigées : P1 v1 n ≥ 4, v2 n ≥ 2, v3 et v4 condition
+  k^(n − 2) ≠ n ; A1 v2, v3 rang « linéaire » tenu à 2 rangs de N) ; simulation prod 9 à créer ; essai local, aperçu
+  de P1 vu (iPhone, 0 erreur de console), texte rendu des 9 relu. Écart à la phase 0 : A2 a 7 variations (4 oui,
+  3 non).
+- 2026-12-17 : lot `-erreurs` (agent) : 12 publiés, 78 erreurs prévues, specs vertes (12 × code 0), 5 000 tirages
+  par variation sans collision (gardes `{{if}}` : 0b5c3db6 v1, v2, e8f08a19 v1, 7314d829, e0f3ac2f v1, f15045ec v1),
+  contrôle « seuls `expectedErrors` et `testSpecs` changent » OK, simulation prod 12 cibles. Écarts : ordre des
+  erreurs changé là où la première sert de repli aux gardes ; b6753dff, écart entre 2023 et 2024.

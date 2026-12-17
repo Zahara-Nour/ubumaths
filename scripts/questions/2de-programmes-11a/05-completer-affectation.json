@@ -152,5 +152,8 @@
 				"status": "correct"
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

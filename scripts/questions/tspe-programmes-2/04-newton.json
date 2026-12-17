@@ -60,5 +60,8 @@
 			},
 			"hint": "Que vaut `n` quand $|x_1 - x_0| <$ `eps` dès le départ ?"
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

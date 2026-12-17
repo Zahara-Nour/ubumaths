@@ -229,5 +229,8 @@
 			"description": "14 coef 2, 9 coef 3 : 11",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

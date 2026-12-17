@@ -208,5 +208,8 @@
 			"description": "Erreur : marche symétrique, 0 (p = 0,7, n = 10)",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

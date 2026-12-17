@@ -32,12 +32,8 @@ describe('filterTemplatesByIntent', () => {
 		expect(filterTemplatesByIntent(TEMPLATES, null)).toBe(TEMPLATES);
 	});
 
-	it('Cours : intention cours, ancien marqueur, carte de cours — pas la méthode (F1, F2)', () => {
-		expect(ids(filterTemplatesByIntent(TEMPLATES, 'cours'))).toEqual([
-			'cours',
-			'ancien-cours',
-			'carte'
-		]);
+	it('Cours : intention cours, carte de cours — ni la méthode, ni l’ancien marqueur (F1, R1)', () => {
+		expect(ids(filterTemplatesByIntent(TEMPLATES, 'cours'))).toEqual(['cours', 'carte']);
 	});
 
 	it('Méthode, Démonstration, Algorithme : leur seule intention', () => {
@@ -46,8 +42,12 @@ describe('filterTemplatesByIntent', () => {
 		expect(ids(filterTemplatesByIntent(TEMPLATES, 'algorithme'))).toEqual(['algo']);
 	});
 
-	it('Application : sans intention, intention inconnue comprise', () => {
-		expect(ids(filterTemplatesByIntent(TEMPLATES, 'application'))).toEqual(['app', 'inconnue']);
+	it('Application : sans intention, intention inconnue et ancien marqueur seul compris', () => {
+		expect(ids(filterTemplatesByIntent(TEMPLATES, 'application'))).toEqual([
+			'app',
+			'ancien-cours',
+			'inconnue'
+		]);
 	});
 });
 

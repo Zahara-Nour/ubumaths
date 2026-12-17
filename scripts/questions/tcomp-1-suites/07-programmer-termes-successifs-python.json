@@ -67,5 +67,8 @@
 			},
 			"hint": "Comment écrire $\\dfrac{6}{u_n+1}$ en Python ? Pense aux parenthèses."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

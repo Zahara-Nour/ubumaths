@@ -312,5 +312,8 @@
 				"expectedErrorMessage": "Tu as pris une valeur de trop de chaque côté : la fonction ne garde que les k dont l'écart à l'espérance dépasse strictement la racine carrée de n."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

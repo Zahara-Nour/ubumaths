@@ -674,5 +674,8 @@
 			},
 			"answers": ["40", "20"]
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

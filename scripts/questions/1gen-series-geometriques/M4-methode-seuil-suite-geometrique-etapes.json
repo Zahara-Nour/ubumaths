@@ -1,0 +1,98 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-044"
+	},
+	"title": "Méthode : seuil d'une suite géométrique (étapes)",
+	"description": "Étapes à ranger, croissance (capital) et décroissance (médicament) : modéliser par u(n) = u(0) × q^n, calculer les termes successifs, repérer le premier qui franchit le seuil, conclure",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On place $1000$ € à $4\\,\\%$ par an, à intérêts composés. On cherche au bout de combien d'années le capital dépasse $1500$ €.\n\nRange les étapes de la démarche dans l'ordre.\n\n```ranger\nsigne: aucun\n- Modéliser : $u(n)=1000\\times1{,}04^n$.\n- Calculer les termes successifs $u(1)$, $u(2)$, … à la calculatrice ou au tableur.\n- Repérer le premier rang $n$ pour lequel $u(n)>1500$.\n- Conclure : le capital dépasse $1500$ € au bout de $n$ années.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Le capital est multiplié par $1{,}04$ chaque année : $u(n)=1000\\times1{,}04^n$.",
+					"On calcule les termes un à un jusqu'au $\\textcolor{{{color:primary.0}}}{\\text{premier}}$ qui dépasse $1500$, puis on conclut dans le contexte."
+				]
+			},
+			"hint": "On calcule les termes un à un jusqu'à franchir le seuil."
+		},
+		{
+			"statement": "On injecte $200$ mg d'un médicament ; la quantité dans le sang baisse de $20\\,\\%$ par heure. On cherche au bout de combien d'heures elle passe sous $50$ mg.\n\nRange les étapes de la démarche dans l'ordre.\n\n```ranger\nsigne: aucun\n- Modéliser : $u(n)=200\\times0{,}8^n$.\n- Calculer les termes successifs $u(1)$, $u(2)$, … à la calculatrice ou au tableur.\n- Repérer le premier rang $n$ pour lequel $u(n)<50$.\n- Conclure : la quantité passe sous $50$ mg au bout de $n$ heures.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La quantité est multipliée par $0{,}8$ chaque heure : $u(n)=200\\times0{,}8^n$.",
+					"On calcule les termes un à un jusqu'au $\\textcolor{{{color:primary.0}}}{\\text{premier}}$ qui passe sous $50$, puis on conclut dans le contexte."
+				]
+			},
+			"hint": "On calcule les termes un à un jusqu'à franchir le seuil."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

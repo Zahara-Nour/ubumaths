@@ -54,5 +54,8 @@
 			},
 			"hint": "L'image de droite d'un trapèze est l'image de gauche du suivant."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

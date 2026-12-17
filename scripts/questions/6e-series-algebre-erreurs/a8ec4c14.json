@@ -491,5 +491,8 @@
 				"expectedErrorMessage": "Tu as recopié le nombre de pas d'un passage : on demande combien de fois il faut le répéter."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

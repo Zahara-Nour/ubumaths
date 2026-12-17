@@ -229,5 +229,8 @@
 			"description": "Créneaux : sans répéter (24 blocs, au plus 9) : faux",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

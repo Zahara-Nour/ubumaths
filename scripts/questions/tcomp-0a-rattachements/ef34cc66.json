@@ -12,7 +12,7 @@
 		}
 	},
 	"options": {
-		"courseQuestion": true
+		"intent": "course"
 	},
 	"variations": [
 		{

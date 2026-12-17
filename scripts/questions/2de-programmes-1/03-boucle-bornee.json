@@ -51,5 +51,8 @@
 			},
 			"hint": "Par quel nombre faut-il commencer pour qu'une suite de multiplications ne soit pas faussée ?"
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

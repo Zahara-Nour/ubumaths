@@ -49,5 +49,8 @@
 			},
 			"hint": "Le rectangle numéro $k$ a pour base $[a + kh\\,;\\,a + (k + 1)h]$."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

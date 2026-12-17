@@ -612,5 +612,8 @@
 				"expectedErrorMessage": "On divise ln du seuil par ln q, dans cet ordre."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

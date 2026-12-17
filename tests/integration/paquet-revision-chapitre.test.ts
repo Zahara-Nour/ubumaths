@@ -232,7 +232,7 @@ describe('paquet de révision calculé du chapitre', () => {
 		const { error: templatesError } = await service
 			.from('question_templates')
 			.insert([
-				templateRow(T.course, 1, 'published', { courseQuestion: true }),
+				templateRow(T.course, 1, 'published', { intent: 'course' }),
 				templateRow(T.regular, 2, 'published'),
 				templateRow(T.draft, 1, 'draft'),
 				templateRow(T.other, 2, 'published'),

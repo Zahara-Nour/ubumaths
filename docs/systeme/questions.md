@@ -502,8 +502,8 @@ _Vérifié le 2026-12-08._
   inférieurs » ne change que les questions. **Filtre « Intention »** (ADR 0057, chantier
   `intention-modele`, phase 0 du 2026-12-16 ; `src/lib/questions/catalogue-intent.ts`) : menu
   « Intention » (Toutes · Cours · Méthode · Démonstration · Algorithme · Application ; « Cours » =
-  `course` seul, « Application » = sans intention), lu par `readIntent` (repli sur l'ancien marqueur de
-  cours), appliqué après le niveau et avant le rangement (notions, recherche, compteurs), gardé dans
+  `course` seul, « Application » = sans intention), lu par `readIntent` (une carte de cours
+  sans intention vaut Cours), appliqué après le niveau et avant le rangement (notions, recherche, compteurs), gardé dans
   l'adresse (`?intention=cours|methode|demonstration|algorithme|application` ; inconnue → toutes) ;
   rien trouvé → « Aucune question « Méthode » » et un bouton « Toutes les intentions ». Vue Programme :
   le repli d'un point sur son nœud se décide sur toutes ses questions (un point dont les questions
@@ -699,8 +699,9 @@ Un `QuestionTemplate` est **rangé dans l'arbre des notions** (`classification_n
 Il porte aussi
 des `grades`, un `status` (`draft` | `published`), des `options` (contraintes,
 `orderIndependent`, `courseCard`, `intent` (l'**intention** : Cours, Méthode, Démonstration,
-Algorithme, absente = application, lue par `readIntent` ; elle remplace `courseQuestion`, encore lu en
-repli comme « Cours » jusqu'à la migration de remplissage, [ADR 0057](../adr/0057-intention-d-un-modele.md) ; une question de
+Algorithme, absente = application, lue par `readIntent` ; elle remplace l'ancien marqueur
+`courseQuestion`, qui n'est plus lu (accepté par le schéma tant qu'il reste en base, effacé par
+l'éditeur ; `scripts/intention-des-fichiers.ts` recale les fichiers de lot sur la base), [ADR 0057](../adr/0057-intention-d-un-modele.md) ; une question de
 cours = intention Cours ou Méthode, `isCourseQuestion`), `answerAssumptions`, `calculator` — la
 calculatrice réglée par le prof, voir [calculatrice.md](calculatrice.md) § « Dans une question »),
 des `testSpecs`, un

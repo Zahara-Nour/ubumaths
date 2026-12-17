@@ -44,5 +44,8 @@
 			},
 			"hint": "Une proportion est un effectif divisé par l'effectif total."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

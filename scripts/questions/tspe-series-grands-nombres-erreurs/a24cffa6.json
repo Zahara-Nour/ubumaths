@@ -301,5 +301,8 @@
 				"expectedErrorMessage": "Tu as donné la variance de la moyenne : son écart type en est la racine carrée."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

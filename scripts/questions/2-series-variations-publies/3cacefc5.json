@@ -376,5 +376,8 @@
 				"expectedErrorMessage": "Tu as donné $n$ : on demande la valeur de $s$, la somme $1+2+\\cdots+n$."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

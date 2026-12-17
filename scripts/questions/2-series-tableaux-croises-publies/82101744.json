@@ -831,5 +831,8 @@
 				"expectedErrorMessage": "Tu n'as regardé que le moyen de transport : l'élève ne doit pas non plus pratiquer de sport en club pour être compté."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

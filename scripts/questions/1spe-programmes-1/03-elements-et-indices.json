@@ -61,5 +61,8 @@
 			},
 			"hint": "L'élément d'indice $0$ est le premier : l'indice ${{c}}$ désigne le ${{m}}$e."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

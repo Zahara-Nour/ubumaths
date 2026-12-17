@@ -320,5 +320,8 @@
 				"expectedErrorMessage": "Tu n'as compté que les rebonds à droite : chaque rangée compte, à droite comme à gauche."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

@@ -558,5 +558,8 @@
 			},
 			"answers": ["0"]
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

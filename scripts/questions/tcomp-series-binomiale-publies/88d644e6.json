@@ -219,5 +219,8 @@
 			"description": "Erreur : 95 % exactement 76",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

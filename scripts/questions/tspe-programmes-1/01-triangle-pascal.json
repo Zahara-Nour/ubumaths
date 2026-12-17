@@ -44,5 +44,8 @@
 			},
 			"hint": "Chaque tour de boucle ajoute UNE ligne au triangle, calculée à partir de la dernière."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

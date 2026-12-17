@@ -162,5 +162,8 @@
 				"expectedErrorMessage": "La pente se prend au point de départ du pas, $x_n$, pas au point d'arrivée $x_n + h$."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

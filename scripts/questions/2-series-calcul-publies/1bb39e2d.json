@@ -265,5 +265,8 @@
 				"expectedErrorMessage": "La dernière ligne utilise la nouvelle valeur de a, celle de la troisième ligne."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

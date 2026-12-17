@@ -771,5 +771,8 @@
 				"expectedErrorMessage": "Le total est le prix multiplié par la quantité : on ne les ajoute pas."
 			}
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

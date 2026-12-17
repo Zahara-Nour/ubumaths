@@ -414,5 +414,8 @@
 			"description": "a = 0,5, x1 = 2 : D(2,5 ; 0,18)",
 			"variationIndex": 4
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

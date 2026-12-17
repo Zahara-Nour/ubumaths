@@ -44,5 +44,8 @@
 			},
 			"hint": "Pour $E(X^2)$, on remplace chaque valeur par son carré ; les probabilités ne changent pas."
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }

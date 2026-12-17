@@ -331,5 +331,8 @@
 			"description": "calcul non effectué : 5+30",
 			"variationIndex": 2
 		}
-	]
+	],
+	"options": {
+		"intent": "algorithm"
+	}
 }
