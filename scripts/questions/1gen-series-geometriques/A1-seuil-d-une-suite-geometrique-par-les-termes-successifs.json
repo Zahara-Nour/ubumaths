@@ -1,0 +1,292 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-044"
+	},
+	"title": "Seuil d'une suite géométrique par les termes successifs",
+	"description": "Plus petit n tel que u(n) > S (raison entière, puis décimale à la calculatrice) ou u(n) < S (raison entre 0 et 1) ; erreurs : rang d'avant, rang de trop, valeur du terme ou rang trouvé en raisonnant linéairement",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$u$ est la suite géométrique de premier terme $u(0)={{a}}$ et de raison ${{q}}$.\n\nLe plus petit entier $n$ tel que $u(n)>{{s}}$ est $n=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "2|3"
+				},
+				{
+					"name": "N",
+					"expression": "3..6"
+				},
+				{
+					"name": "s",
+					"expression": "eval:a*q^(N-1)*(q+1)/2"
+				}
+			],
+			"conditions": ["a*q^N <= 2000"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"message": "C'est le dernier rang où le seuil n'est pas encore franchi : continue d'un terme.",
+							"label": "Dernier rang avant le seuil"
+						},
+						{
+							"answer": "{{eval:N+1}}",
+							"message": "Le seuil est déjà franchi au rang précédent : regarde le terme d'avant.",
+							"label": "Un rang de trop"
+						},
+						{
+							"answer": "{{eval:a*q^N}}",
+							"message": "C'est la valeur du terme : on demande le rang n, un nombre entier d'étapes.",
+							"label": "Valeur du terme"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par ${{q}}$ d'un terme au suivant : $u({{eval:N-1}})={{eval:a*q^(N-1)}}\\leqslant{{s}}$ et $u({{N}})={{eval:a*q^N}}>{{s}}$.",
+					"La suite est croissante : le plus petit rang est $n=\\textcolor{{{color:primary.0}}}{ {{N}} }$."
+				]
+			},
+			"hint": "Calcule u(1), u(2), … en multipliant chaque fois par la raison."
+		},
+		{
+			"statement": "$u$ est la suite géométrique de premier terme $u(0)={{a}}$ et de raison ${{eval:q;d}}$.\n\nÀ la calculatrice, le plus petit entier $n$ tel que $u(n)>{{s}}$ est $n=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "100|200|500"
+				},
+				{
+					"name": "q",
+					"expression": "1.2|1.5"
+				},
+				{
+					"name": "N",
+					"expression": "3..8"
+				},
+				{
+					"name": "s",
+					"expression": "eval:round(a*q^(N-1)*(1+q)/2)"
+				}
+			],
+			"conditions": ["abs(-floor(-((s/a-1)/(q-1))) - N) >= 2", "a*q^(N-1) < s", "s < a*q^N"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"message": "C'est le dernier rang où le seuil n'est pas encore franchi : continue d'un terme.",
+							"label": "Dernier rang avant le seuil"
+						},
+						{
+							"answer": "{{eval:N+1}}",
+							"message": "Le seuil est déjà franchi au rang précédent : regarde le terme d'avant.",
+							"label": "Un rang de trop"
+						},
+						{
+							"answer": "{{eval:-floor(-((s/a-1)/(q-1)))}}",
+							"message": "Tu as raisonné comme si l'on ajoutait toujours la même quantité ; ici on multiplie par la raison : calcule les termes successifs.",
+							"label": "Raisonnement linéaire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(n)={{a}}\\times{{eval:q;d}}^n$ : $u({{eval:N-1}})\\approx{{eval:round(100*a*q^(N-1))/100;d}}\\leqslant{{s}}$ et $u({{N}})\\approx{{eval:round(100*a*q^N)/100;d}}>{{s}}$.",
+					"La suite est croissante : le plus petit rang est $n=\\textcolor{{{color:primary.0}}}{ {{N}} }$."
+				]
+			},
+			"hint": "Utilise la touche puissance, ou le tableau de valeurs de la calculatrice."
+		},
+		{
+			"statement": "$u$ est la suite géométrique de premier terme $u(0)={{a}}$ et de raison ${{eval:q;d}}$.\n\nÀ la calculatrice, le plus petit entier $n$ tel que $u(n)<{{s}}$ est $n=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "100|200|500|1000"
+				},
+				{
+					"name": "q",
+					"expression": "0.5|0.8"
+				},
+				{
+					"name": "N",
+					"expression": "2..8"
+				},
+				{
+					"name": "s",
+					"expression": "eval:round(a*q^(N-1)*(1+q)/2)"
+				}
+			],
+			"conditions": [
+				"a*q^N >= 5",
+				"abs(-floor(-((1-s/a)/(1-q))) - N) >= 2",
+				"a*q^N < s",
+				"s < a*q^(N-1)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"message": "C'est le dernier rang où le seuil n'est pas encore franchi : continue d'un terme.",
+							"label": "Dernier rang avant le seuil"
+						},
+						{
+							"answer": "{{eval:N+1}}",
+							"message": "Le seuil est déjà franchi au rang précédent : regarde le terme d'avant.",
+							"label": "Un rang de trop"
+						},
+						{
+							"answer": "{{eval:-floor(-((1-s/a)/(1-q)))}}",
+							"message": "Tu as raisonné comme si l'on ajoutait toujours la même quantité ; ici on multiplie par la raison : calcule les termes successifs.",
+							"label": "Raisonnement linéaire"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(n)={{a}}\\times{{eval:q;d}}^n$ : $u({{eval:N-1}})\\approx{{eval:round(100*a*q^(N-1))/100;d}}\\geqslant{{s}}$ et $u({{N}})\\approx{{eval:round(100*a*q^N)/100;d}}<{{s}}$.",
+					"La suite est décroissante : le plus petit rang est $n=\\textcolor{{{color:primary.0}}}{ {{N}} }$."
+				]
+			},
+			"hint": "Utilise la touche puissance, ou le tableau de valeurs de la calculatrice."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"q": "2",
+				"N": "4",
+				"s": "36"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : rang d'avant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"q": "2",
+				"N": "4",
+				"s": "36"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dernier rang où le seuil n'est pas encore franchi : continue d'un terme."
+			}
+		},
+		{
+			"description": "Erreur prévue : rang de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"q": "2",
+				"N": "4",
+				"s": "36"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le seuil est déjà franchi au rang précédent : regarde le terme d'avant."
+			}
+		},
+		{
+			"description": "Erreur prévue : valeur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"q": "2",
+				"N": "4",
+				"s": "36"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur du terme : on demande le rang n, un nombre entier d'étapes."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "100",
+				"q": "1.5",
+				"N": "6",
+				"s": "949"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : linéaire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "100",
+				"q": "1.5",
+				"N": "6",
+				"s": "949"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as raisonné comme si l'on ajoutait toujours la même quantité ; ici on multiplie par la raison : calcule les termes successifs."
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1000",
+				"q": "0.5",
+				"N": "5",
+				"s": "47"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : rang d'avant",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1000",
+				"q": "0.5",
+				"N": "5",
+				"s": "47"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dernier rang où le seuil n'est pas encore franchi : continue d'un terme."
+			}
+		}
+	]
+}
