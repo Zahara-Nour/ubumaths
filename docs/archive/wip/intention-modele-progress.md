@@ -2,18 +2,14 @@
 
 ## Reprendre ici
 
-- **État** : PR 1 à 3 en prod (v0.155.0). PR 4 (#4213, retrait de la clé `courseQuestion`) mergée,
-  migration `20261217094931` jouée en prod le 2026-12-17 (go de David) : 0 clé restante,
-  intentions inchangées. Le code de #4213 (Zod strict refuse la clé) attend un `deploy:prod`.
-- **Prochaine action** : versement du chantier (doc durable dans `docs/systeme/`, journal archivé).
-- **En attente de David** : `deploy:prod` quand il le voudra (sans urgence : la base est propre).
-- **Pièges** : un JSON de lot qui porte encore `courseQuestion` est refusé par `checkTemplate`.
-  Le rollback de 20261217094931 ne se joue qu'avec le code d'avant #4213 en prod.
-- **Worktree** : aucun.
+- **État** : chantier **clos** le 2026-12-17, journal archivé. PR #4183, #4194, #4199, #4206, #4213
+  mergées ; migrations jouées en prod. Doc durable : `systeme/questions.md`,
+  `systeme/dictionnaire.md`, ADR 0057.
+- **Reste** : le code de #4213 part en prod au prochain `deploy:prod` (sans urgence).
 
 ## 1. Décisions (David, 2026-12-16)
 
-→ [ADR 0057](../adr/0057-intention-d-un-modele.md). Un champ `options.intent` (`course`, `method`,
+→ [ADR 0057](../../adr/0057-intention-d-un-modele.md). Un champ `options.intent` (`course`, `method`,
 `proof`, `algorithm` ; absent = application) remplace `options.courseQuestion`. Une méthode est une
 question de cours. Filtre « Intention » sur `/automaths/catalogue` seulement. Règle d'arbitrage des
 conflits validée telle que proposée.

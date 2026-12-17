@@ -1,7 +1,8 @@
 # 0057 — L'intention d'un modèle : un seul champ, à valeurs fermées
 
-- **Statut** : acceptée — remplace le marqueur `options.courseQuestion` ; chantier `intention-modele`
-  (journal : `docs/wip/intention-modele-progress.md`)
+- **Statut** : acceptée, transition finie le 2026-12-17 (`courseQuestion` ni lu, ni en base) —
+  remplace le marqueur `options.courseQuestion` ; chantier `intention-modele` clos
+  (journal : `docs/archive/wip/intention-modele-progress.md`)
 - **Date** : 2026-12-16 · **Décidée par** : David
 
 ## Contexte
