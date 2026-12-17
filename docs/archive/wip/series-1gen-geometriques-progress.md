@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, PR #4211 (rangement) mergée, migration en prod._
+_Mis à jour le 2026-12-17, chantier fini, journal archivé._
 
-- **État** : 9 brouillons en prod, rangés (migration `20261217094841` appliquée, vérifiée : nœud et point de chacun) ;
-  erreurs prévues des 12 publiés écrites en prod par David (vérifié) · **Prochaine action** : relecture validée →
-  `publier-lot.ts --dir scripts/questions/1gen-series-geometriques --publier` (David, dépôt principal) ; puis fichier
-  des séries (worktree `series-1gen-geometriques-fichier`, générateur depuis la composition) · **En attente de
-  David** : relecture des 9 brouillons dans `/dev/modeles?noeud=1_GEN&statut=draft` · **Pièges** : modèle de chapitre
-  en brouillon, lié à 0 chapitre de classe ; titres des groupes déjà pris au ch. 1 → partie courte dans les titres ·
-  **Worktree** : aucun (rangement mergé).
+- **État** : fini. 9 modèles neufs publiés, rangés ; erreurs prévues de 12 publiés écrites ; 17 séries en prod
+  (16 typées + 1 de Préparation), rattachées au modèle de chapitre `c26b9e6b` (0 chapitre lié, donc 0 publication) ;
+  fichier `scripts/series/chapitres/1_GEN-geometriques.json` avec ses ids · **Prochaine action** : aucune
+  (ch. 5 : `/series-chapitre 1_GEN`) · **En attente de David** : rien · **Pièges** : versés dans le skill
+  `series-chapitre` · **Worktree** : aucun.
 
 ---
 
@@ -45,7 +43,7 @@ problème sur les situations du BO (Sierpinski, rumeur, R0).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-16)
 
-Données : [`questions/series-1gen-geometriques-composition.py`](questions/series-1gen-geometriques-composition.py)
+Données : [`questions/series-1gen-geometriques-composition.py`](../../wip/questions/series-1gen-geometriques-composition.py)
 (séries, modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/75oDeLFni2TKtkU2b4ArNe (capacité `db`).
 
@@ -99,7 +97,7 @@ bilan 1). Terme de rang n · Applications passe de 11 à 7 questions, le bilan 1
 
 Lot `scripts/questions/1gen-series-geometriques/`, générateur `docs/wip/questions/series-1gen-geometriques.py`.
 Tous `grades: ['1_GEN']`, **un point** chacun (son nœud, lu en base : le point est sur ce nœud). Titres grepés en
-prod : aucun pris. Règles d'énoncés ([enonces-redaction.md](../pratiques/enonces-redaction.md)) : phrase à trou,
+prod : aucun pris. Règles d'énoncés ([enonces-redaction.md](../../pratiques/enonces-redaction.md)) : phrase à trou,
 consigne de la liste fermée en `exerciseInstruction`, termes positifs seulement, notation u(n) puis u_n. Cases
 choix et vrai/faux : pas d'erreur prévue (outil n° 124), le piège de chaque option va dans la correction. Cases à
 saisir : trois erreurs prévues par case, **passées par script sur tous les tirages** (aucune n'égale la bonne
@@ -176,3 +174,8 @@ les erreurs de décalage se prévoient).
 - 2026-12-17 : erreurs prévues des 12 publiés écrites par David ; PR #4211 mergée (CI d'abord rouge sur un journal
   d'une autre session, corrigé sur `main`) ; migration appliquée par le `db:migrate` d'une autre session, rangement
   vérifié en prod.
+- 2026-12-17 : relecture validée par David ; fichier des séries généré (17 séries, 129 items) ; simulation prod
+  (refus : les 9 brouillons seuls) ; essai local (modèle « Suites géométriques (essai) » 9e090000…) OK.
+- 2026-12-17 : 9 modèles publiés par David ; 17 séries créées en prod par David, vérifiées (17 rattachées, 16 typées
+  avec notion et partie, 1 de Préparation) ; journal d'année coché (ch. 4, Préparation sans manque) ; aucune
+  Préparation d'un niveau suivant n'attendait la 1re G ; deux pièges versés dans le skill ; journal archivé.
