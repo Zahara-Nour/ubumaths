@@ -3,12 +3,12 @@
 ## Reprendre ici
 
 - **État** : PR 1 (#4183), remplissage (#4194), PR 2 (#4199) en prod (v0.154.0, 2026-12-17),
-  remplissage joué en prod (`db:migrate`). PR 3 (#4206, retrait de `courseQuestion`) mergée le
-  2026-12-17 : 1573 JSON recalés sur l'intention de la prod ; PAS encore en prod.
-- **Prochaine action** : après le `deploy:prod` qui livre la PR 3, PR à part : migration qui retire
+  remplissage joué en prod (`db:migrate`). PR 3 (#4206, retrait de `courseQuestion`) mergée et en
+  prod (v0.155.0) le 2026-12-17 : 1573 JSON recalés sur l'intention de la prod.
+- **Prochaine action** : PR à part : migration qui retire
   la clé `courseQuestion` des `options` en base (Q1 a, destructive : expliquer la perte, go de David),
   puis Zod la refuse. Ensuite : versement du chantier (doc durable, journal archivé).
-- **En attente de David** : `deploy:prod` de la PR 3 ; `pnpm db:types:prod` après le `db:migrate`.
+- **En attente de David** : rien (prod = dépôt vérifié).
 - **Pièges** : faux PostgREST des tests admin = `eq` seulement. K7-N3 rouge au hasard en CI (L206).
   Tests du catalogue : un fichier à la fois. PR > 300 fichiers : `pr:merger` échoue (HTTP 406),
   merger à la main après `gh pr checks`.
