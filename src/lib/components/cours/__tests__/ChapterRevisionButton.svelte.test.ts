@@ -15,7 +15,7 @@ const CHAPTER = '0b0b0b0b-0000-4000-8000-000000000001';
 const texte = (container: HTMLElement) => container.textContent!.replace(/\s+/g, ' ').trim();
 
 describe('ChapterRevisionButton', () => {
-	it('N1 : le nombre à revoir, puis deux liens, flash-cards ou saisie (revision-saisie)', async () => {
+	it('N1 : le nombre à revoir, puis trois liens, flash-cards, saisie ou QCM (revision-saisie, revision-qcm)', async () => {
 		const { container } = await render(ChapterRevisionButton, {
 			chapterId: CHAPTER,
 			deck: { deckSize: 12, toReview: 7 }
@@ -29,7 +29,8 @@ describe('ChapterRevisionButton', () => {
 			{
 				href: `/dashboard/revisions/chapitres/${CHAPTER}?mode=saisie`,
 				text: 'Lancer en mode saisie'
-			}
+			},
+			{ href: `/dashboard/revisions/chapitres/${CHAPTER}?mode=qcm`, text: 'Lancer en QCM' }
 		]);
 		expect(texte(container)).toContain('Réviser ce chapitre : 7 à revoir');
 	});

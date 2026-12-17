@@ -23,10 +23,13 @@
 	  tape, « Valider » corrige et retourne la carte, « Suivante » envoie la note
 	  (juste → Réussi, fausse ou vide → Pas réussi) ; il ne se note plus. Carte
 	  de cours et carte personnelle : rien à taper, elles restent en flash-card.
+	- Mode QCM (`answerMode: 'choice'`, chantier `revision-qcm`) : le serveur tire
+	  la question en QCM quand elle le peut (sinon en saisie) ; elle se répond
+	  comme en saisie. Juste en QCM → demi-réussite (`answeredAsChoice`).
 
 	Props:
 	- source: deck (deckId, states, all) ou chapitre (chapterId)
-	- answerMode: `flash` (défaut) ou `typing`
+	- answerMode: `flash` (défaut), `typing` ou `choice`
 	- onComplete: Callback when session ends
 -->
 
@@ -65,7 +68,7 @@
 		 * paquet calculé du chapitre.
 		 */
 		source: ReviewSource;
-		/** Flash-cards (l'élève se note) ou saisie (« Valider » corrige) */
+		/** Flash-cards (l'élève se note), saisie (« Valider » corrige) ou QCM */
 		answerMode?: ReviewAnswerMode;
 		/** Titre affiché quand rien n'est à revoir */
 		emptyTitle?: string;
@@ -129,9 +132,9 @@
 	const totalCards = $derived(cards.length);
 	const progressPercent = $derived(totalCards > 0 ? (currentIndex / totalCards) * 100 : 0);
 	const remainingCards = $derived(totalCards - currentIndex);
-	// Mode saisie : la carte affichée se tape-t-elle ? (carte de cours ou personnelle : non)
+	// Saisie ou QCM : la carte affichée se répond-elle ? (carte de cours ou personnelle : non)
 	const typesAnswer = $derived(
-		answerMode === 'typing' &&
+		answerMode !== 'flash' &&
 			currentCard?.kind === 'template' &&
 			!isCourseCard(currentCard.instance)
 	);
@@ -158,7 +161,7 @@
 		loadError = false;
 
 		try {
-			const response = await fetch(dueUrl(source));
+			const response = await fetch(dueUrl(source, answerMode === 'choice'));
 
 			if (!response.ok) {
 				throw new Error('Impossible de charger les cartes à réviser');

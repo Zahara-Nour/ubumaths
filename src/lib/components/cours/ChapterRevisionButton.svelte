@@ -32,6 +32,7 @@
 			<ReviewLaunchButtons
 				flashHref={chapterRevisionHref(chapterId, 'flash')}
 				typingHref={chapterRevisionHref(chapterId, 'typing')}
+				choiceHref={chapterRevisionHref(chapterId, 'choice')}
 			/>
 		</div>
 	{:else}

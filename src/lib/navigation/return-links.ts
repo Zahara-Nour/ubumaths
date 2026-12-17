@@ -96,22 +96,29 @@ export function studentExerciseReturnHref(searchParams: ReadonlyURLSearchParams)
 // ============================================================================
 
 /**
- * Façon de répondre en séance de révision (chantier `revision-saisie`) :
- * flash-cards (l'élève se note) ou saisie (« Valider » corrige).
+ * Façon de répondre en séance de révision (chantiers `revision-saisie`,
+ * `revision-qcm`) : flash-cards (l'élève se note), saisie (« Valider »
+ * corrige) ou QCM (la question en QCM quand elle le peut, sinon en saisie).
  */
-export type ReviewAnswerMode = 'flash' | 'typing';
+export type ReviewAnswerMode = 'flash' | 'typing' | 'choice';
 
 const REVIEW_MODE_PARAM = 'mode';
-/** Seule valeur reconnue dans l'adresse ; toute autre donne les flash-cards */
-const TYPING_MODE_VALUE = 'saisie';
+/** Valeurs reconnues dans l'adresse ; toute autre donne les flash-cards */
+const REVIEW_MODE_VALUES: Record<Exclude<ReviewAnswerMode, 'flash'>, string> = {
+	typing: 'saisie',
+	choice: 'qcm'
+};
 
 /** Mode de la séance lu dans l'adresse */
 export function reviewModeOf(searchParams: ReadonlyURLSearchParams): ReviewAnswerMode {
-	return searchParams.get(REVIEW_MODE_PARAM) === TYPING_MODE_VALUE ? 'typing' : 'flash';
+	const value = searchParams.get(REVIEW_MODE_PARAM);
+	if (value === REVIEW_MODE_VALUES.typing) return 'typing';
+	if (value === REVIEW_MODE_VALUES.choice) return 'choice';
+	return 'flash';
 }
 
 function setReviewMode(query: URLSearchParams, mode: ReviewAnswerMode | undefined) {
-	if (mode === 'typing') query.set(REVIEW_MODE_PARAM, TYPING_MODE_VALUE);
+	if (mode && mode !== 'flash') query.set(REVIEW_MODE_PARAM, REVIEW_MODE_VALUES[mode]);
 }
 
 export function studySessionHref(

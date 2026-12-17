@@ -2,13 +2,16 @@
 
 ## Reprendre ici
 
-- **État** : phase 0 **validée** par David (2026-12-17, recommandations Q1 à Q5). Code en cours,
-  PR unique.
-- **Prochaine action** : tests rouges (tirage QCM côté serveur, `answeredAsChoice` au submit),
-  puis code (§ Plan), revue `code-reviewer` + `security-auditor`, vérification à l'écran.
-- **En attente de David** : rien.
-- **Pièges** : le QCM des séries existe (`asChoiceInstance`, `seedForVariation`) : le reprendre.
-  **Une** erreur prévue suffit (2 choix). La révision tire une variation au hasard par carte.
+- **État** : phase 0 validée (2026-12-17). Code écrit et commité sur la branche (tirage QCM serveur,
+  `?mode=qcm`, `answeredAsChoice`, bouton « Lancer en QCM »), tests verts, check 0 erreur. Pas de PR.
+- **Bloquant** : le CHECK `chk_trace_answered_as_choice_place` (migration 20261121234509) refuse
+  `answered_as_choice = true` hors `source = 'auto'` + lieux typing/mock_test/number_race/evaluation :
+  une trace de révision (`student_self`, `review`) en QCM serait REFUSÉE (trace perdue, carte non
+  ajoutée au Programme). Les tests unitaires (faux Supabase) ne le voient pas.
+- **En attente de David** : Q6 (§ Phase 0) : élargir le CHECK à la révision (migration), ou ne pas
+  écrire « répondu en QCM » dans la trace de révision.
+- **Prochaine action** : selon Q6 ; puis doc (`srs.md`, `questions.md`), revue `code-reviewer` +
+  `security-auditor`, vérification à l'écran, PR.
 - **Worktree** : `../ubumaths-wt-revision-qcm`, branche `feat/revision-qcm`.
 
 ## Origine
@@ -81,6 +84,11 @@ pourraient pas** se poser en QCM. Ce qu'elles deviennent est la vraie question (
 
 **Décision de David (2026-12-17)** : les cinq recommandations, (a) partout et oui à Q4, Q5.
 
+- **Q6 (posée le 2026-12-17, après le code)** : le CHECK de la trace interdit « répondu en QCM » en
+  révision (la migration de l'idée 4 l'avait exclue : « révision auto-évaluée »). (a) migration qui
+  l'autorise aussi pour `student_self` + `review` (aucune policy touchée) ; (b) la note devient
+  « Difficile » mais la trace ne dit pas « QCM ». Recommandation : (a).
+
 ### Comportements (validés)
 
 - **Nominal** : « Lancer en QCM » → chaque carte qui le peut montre 2 à 4 choix ; un clic,
@@ -90,7 +98,7 @@ pourraient pas** se poser en QCM. Ce qu'elles deviennent est la vraie question (
 - **Erreur** : envoi de la note en échec → message, la carte reste (comme aujourd'hui) ; le
   serveur refuse un « répondu en QCM » qui n'est pas un booléen (400).
 
-## Plan (une PR, sans migration)
+## Plan (une PR ; « sans migration » remis en cause par Q6)
 
 1. `generateSRSInstance(template, { asChoice })` (`src/lib/srs/generator.ts`) : en QCM, tire une
    variation où `mayBeChoice` (graine par `seedForVariation`), puis `asChoiceInstance` ; aucune ou

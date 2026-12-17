@@ -177,6 +177,7 @@
 			<ReviewLaunchButtons
 				flashHref={studySessionHref(data.deck.id)}
 				typingHref={studySessionHref(data.deck.id, { mode: 'typing' })}
+				choiceHref={studySessionHref(data.deck.id, { mode: 'choice' })}
 			/>
 			{#if !isReadOnly}
 				<Button variant="outline" onclick={openCreate} disabled={busy}>
