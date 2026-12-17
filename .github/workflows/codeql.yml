@@ -39,7 +39,11 @@ jobs:
     # 2026-11-23). Le cron du lundi n'a pas de `head_commit` : il tourne toujours.
     if: "${{ !startsWith(github.event.head_commit.message, 'chore(release): ') }}"
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # 35 min : l'analyse dure 15 à 20 min (décembre 2026) et dépassait le plafond
+    # de 20 min sur près d'un run sur trois (annulé « exceeded the maximum execution
+    # time »). La marge couvre la croissance du code sans laisser un job bloqué
+    # tourner jusqu'aux 6 h par défaut.
+    timeout-minutes: 35
     permissions:
       actions: read
       contents: read
