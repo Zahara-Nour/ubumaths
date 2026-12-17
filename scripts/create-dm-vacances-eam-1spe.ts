@@ -145,7 +145,7 @@ function chargerExercices(plan: Plan): Exo[] {
 }
 
 /** Contenu et identité d'un exercice, comme `createExercise` les attend (brouillon, ADR 0044) */
-function donneesExercice(e: Exo, sourceTypeId: string) {
+function donneesExercice(e: Exo, sourceTypeId: string): Parameters<typeof createExercise>[1] {
 	return {
 		title: e.title,
 		topic: e.topic,
@@ -502,7 +502,7 @@ async function main() {
 		for (const e of exos) {
 			const { data, error } = await createExercise(
 				supabase,
-				donneesExercice(e, sourceTypeId) as never,
+				donneesExercice(e, sourceTypeId),
 				auteur
 			);
 			if (error || !data)
