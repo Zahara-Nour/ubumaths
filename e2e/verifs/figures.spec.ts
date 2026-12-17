@@ -107,9 +107,13 @@ test('#1341 figures : erreur de script, aperçu, enregistrement, filtre, page pu
 	await expect(row.getByText('6ème')).toBeVisible();
 
 	// Filtre par niveau et par tag (adresse : ?grade=…&tag=…)
+	// Chaque adresse laissée au repos avant la suivante : sous WebKit, la page resynchronise ses
+	// filtres par une navigation qui interrompait le `goto` suivant (nuit du 2026-12-16)
 	await page.goto(`/dashboard/teacher/figures?tag=${TAG}`);
+	await page.waitForLoadState('networkidle');
 	await expect(page.locator('li', { hasText: TITLE })).toBeVisible();
 	await page.goto('/dashboard/teacher/figures?tag=verifs-tag-absent');
+	await page.waitForLoadState('networkidle');
 	await expect(page.getByText('Aucune figure ne correspond à ces filtres.')).toBeVisible();
 	await page.goto('/dashboard/teacher/figures');
 	await page.waitForLoadState('networkidle');

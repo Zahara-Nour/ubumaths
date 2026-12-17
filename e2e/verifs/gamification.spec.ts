@@ -38,7 +38,7 @@ test.describe.configure({ mode: 'serial' });
 const PASSWORD = 'local-eleve';
 const E10 = { email: 'eleve10@local.test', id: '5eed0000-0000-4000-8000-000000000010' }; // 6e, Pile
 const E11 = { email: 'eleve11@local.test', id: '5eed0000-0000-4000-8000-000000000011' }; // 1re spé, Pile
-const E12 = { email: 'eleve12@local.test', id: '5eed0000-0000-4000-8000-000000000012' }; // 1re spé, Giron
+const E12 = { email: 'eleve12@local.test', id: '5eed0000-0000-4000-8000-000000000012' }; // Palotin lu en base
 const E13 = { email: 'eleve13@local.test', id: '5eed0000-0000-4000-8000-000000000013' }; // 1re spé, Pile
 const E14 = { email: 'eleve14@local.test', id: '5eed0000-0000-4000-8000-000000000014' }; // 2de, Cotice
 const E15 = { email: 'eleve15@local.test', id: '5eed0000-0000-4000-8000-000000000015' }; // 6e, Pile
@@ -243,7 +243,16 @@ async function playOneQuestionSeries(
 		quantity: number;
 		delay: number;
 	}[];
-	const one = [{ ...items[0], quantity: 1, delay: 10 }];
+	// Une carte de cours ne se joue pas en série notée (« que des cartes de cours ») : le premier
+	// modèle qui pose une question. Le décor du db:neuf change l'ordre (nuit du 2026-12-16)
+	const answerable = await sql<{ id: string }>(
+		`select id::text from question_templates where id = any($1::uuid[])
+		    and type <> 'course_card' and (options->>'courseCard') is distinct from 'true'`,
+		[items.map((item) => item.templateId)]
+	);
+	const first = items.find((item) => answerable.some((row) => row.id === item.templateId));
+	expect(first, 'un modèle à question dans « Faire grandir »').toBeDefined();
+	const one = [{ ...(first as (typeof items)[number]), quantity: 1, delay: 10 }];
 	const query = encodeURIComponent(encodeURIComponent(JSON.stringify(one)));
 	// Après la Chatterie : sa page calcule la collection et consommerait les nouveautés
 	await beforeStart();
@@ -555,7 +564,15 @@ test.describe('pansées et Constance Royale', () => {
 			await sql<{ xp: number }>('select xp from student_buddies where student_id = $1', [E12.id])
 		)[0].xp;
 		await playOneQuestionSeries(page);
-		await expect(page.getByText(/Giron a gagné \d+ pansées?/)).toBeVisible();
+		// Le Palotin d'eleve12 est lu en base : le db:neuf le change (Giron avant celui du
+		// 2026-12-14, Cotice depuis)
+		const [buddy] = await sql<{ palotin_type: string }>(
+			'select palotin_type from student_buddies where student_id = $1',
+			[E12.id]
+		);
+		await expect(
+			page.getByText(new RegExp(`${buddy.palotin_type} a gagné \\d+ pansées?`, 'i'))
+		).toBeVisible();
 		await page.screenshot({ path: `${SHOTS}/gain-pansees.png`, fullPage: true });
 		const xpAfter = (
 			await sql<{ xp: number; d: number }>(

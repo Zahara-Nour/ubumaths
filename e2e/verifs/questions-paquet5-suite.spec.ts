@@ -695,7 +695,14 @@ test('#2276 — « Soustraire des durées (2) » : « 1 h 6 min », « 66 min »
 	const corrected = await card.locator('math-span').allTextContents();
 	const expected = `${Math.floor(total / 60)}~\\unit{h}~${total % 60}~\\unit{min}`;
 	expect(
-		corrected.some((f) => f.replace(/\\mathrm\{(h|min)\}/g, '\\unit{$1}') === expected),
+		// La réponse attendue du verso est colorée (`\textcolor{var(--expected-correct)}{…}`,
+		// aabee66f48, chantier corrections-modeles) : on lit la formule sans sa couleur
+		corrected.some(
+			(f) =>
+				f
+					.replace(/^\\textcolor\{[^}]*\}\{(.*)\}$/, '$1')
+					.replace(/\\mathrm\{(h|min)\}/g, '\\unit{$1}') === expected
+		),
 		`le corrigé écrit ${expected} parmi ${JSON.stringify(corrected)}`
 	).toBe(true);
 	await shot(page, '2276-soustraire-corrige');

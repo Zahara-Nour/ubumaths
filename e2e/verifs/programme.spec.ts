@@ -40,7 +40,10 @@ const STUDENTS = {
 	noLevel: 'eleve18@local.test',
 	/** 1re générale le temps des vérifications (#1589) */
 	general: 'eleve19@local.test',
-	/** 6e (son niveau d'origine) */
+	/**
+	 * Niveau de sa classe du décor (decks), mis en 6e le temps de « Ma progression » (#1589) :
+	 * sa classe change à chaque db:neuf (en 2nde depuis celui du 2026-12-14)
+	 */
 	sixth: 'eleve20@local.test'
 } as const;
 const CLASS_NAME = 'Verifs2 5e';
@@ -85,6 +88,8 @@ let equationPoint: PointRow;
 const originalGrades = new Map<string, string | null>();
 let originalTags: { template_id: string; point_id: string }[] = [];
 const archivedByUs: string[] = [];
+/** Élèves dont ce passage a posé la déclaration d'âge (retirée par l'`afterAll`) */
+let agesDeclaredByUs: string[] = [];
 
 /** Un point actif de 5e : sous la sous-notion (`sub`) ou seul dans sa notion (`lone`) */
 async function pickPoints(): Promise<void> {
@@ -148,6 +153,16 @@ test.beforeAll(async () => {
 			throw new Error(`Profil local ${email} absent : base remplie par db:seed-riche ?`);
 		originalGrades.set(email, rows[0].grade);
 	}
+	// La question « As-tu 15 ans ou plus ? » (lycée soumis au consentement, sans déclaration)
+	// couvre la page : eleve20 est en 2nde depuis le db:neuf du 2026-12-14. On pose une
+	// déclaration à qui n'en a pas, retirée par l'`afterAll`
+	agesDeclaredByUs = (
+		await sql<{ email: string }>(
+			`update profiles set age_declaration = '15_plus', age_declared_at = now()
+			  where email = any($1) and age_declaration is null returning email`,
+			[Object.values(STUDENTS)]
+		)
+	).map((row) => row.email);
 	originalTags = await sql<{ template_id: string; point_id: string }>(
 		`select template_id, point_id from question_template_points where template_id = $1`,
 		[ADDITION_5E]
@@ -179,6 +194,10 @@ test.beforeAll(async () => {
 });
 
 test.afterAll(async () => {
+	await sql(
+		`update profiles set age_declaration = null, age_declared_at = null where email = any($1)`,
+		[agesDeclaredByUs]
+	);
 	for (const [email, grade] of originalGrades) {
 		await sql(`update profiles set grade = $2 where email = $1`, [email, grade]);
 	}
@@ -655,6 +674,35 @@ test('#1589 — élève de 6e : « Ce que je sais faire » par branche > notion,
 	baseURL
 }) => {
 	test.setTimeout(120_000);
+	await asSixth(() => progressionOfSixth(browser, baseURL));
+});
+
+/**
+ * L'élève « 6e » en 6e le temps de `run` seulement : son niveau d'origine (sa classe du décor)
+ * nourrit le deck « Programme » (#1577, #1589)
+ */
+async function asSixth(run: () => Promise<void>): Promise<void> {
+	await sql(`update profiles set grade = '6' where email = $1`, [STUDENTS.sixth]);
+	try {
+		await run();
+	} finally {
+		await sql(`update profiles set grade = $2 where email = $1`, [
+			STUDENTS.sixth,
+			originalGrades.get(STUDENTS.sixth) ?? null
+		]);
+		// Changer de niveau efface la déclaration d'âge (trigger du consentement) : reposée
+		const declared = await sql<{ email: string }>(
+			`update profiles set age_declaration = '15_plus', age_declared_at = now()
+			  where email = $1 and age_declaration is null returning email`,
+			[STUDENTS.sixth]
+		);
+		if (declared.length > 0 && !agesDeclaredByUs.includes(STUDENTS.sixth)) {
+			agesDeclaredByUs.push(STUDENTS.sixth);
+		}
+	}
+}
+
+async function progressionOfSixth(browser: Browser, baseURL: string | undefined): Promise<void> {
 	const student = await studentPage(browser, baseURL, STUDENTS.sixth);
 	await open(student, '/dashboard/student/progression');
 	await expect(student.getByRole('tab', { name: 'Ce que je sais faire' })).toBeVisible();
@@ -701,7 +749,7 @@ test('#1589 — élève de 6e : « Ce que je sais faire » par branche > notion,
 	await student.goto('/dashboard/student/objectifs/00000000-0000-4000-8000-000000000000');
 	await student.waitForURL(/\/dashboard\/student\/progression\?onglet=objectifs/);
 	await student.context().close();
-});
+}
 
 test('#1589 — notion : un point sans modèle tagué dit « Pas encore d’entraînement ici », une sous-notion est nommée', async ({
 	browser,
@@ -717,11 +765,13 @@ test('#1589 — notion : un point sans modèle tagué dit « Pas encore d’entr
 		  order by cp.code limit 1`
 	);
 	expect(untrainable, 'un point de 6e sans modèle publié, sous une sous-notion').toHaveLength(1);
-	const student = await studentPage(browser, baseURL, STUDENTS.sixth);
-	await open(student, `/dashboard/student/notions/${untrainable[0].notion_id}`);
-	await expect(student.getByText("Pas encore d'entraînement ici").first()).toBeVisible();
-	await expect(student.getByText(untrainable[0].sub).first()).toBeVisible();
-	await student.context().close();
+	await asSixth(async () => {
+		const student = await studentPage(browser, baseURL, STUDENTS.sixth);
+		await open(student, `/dashboard/student/notions/${untrainable[0].notion_id}`);
+		await expect(student.getByText("Pas encore d'entraînement ici").first()).toBeVisible();
+		await expect(student.getByText(untrainable[0].sub).first()).toBeVisible();
+		await student.context().close();
+	});
 });
 
 test('#1589 — élève de 1re générale : le programme de son niveau ; élève sans niveau : « Ton niveau n’est pas renseigné »', async ({
