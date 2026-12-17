@@ -27,6 +27,13 @@
  *   pnpm tsx scripts/create-evaluation-suites-1spe.ts               # simulation + rendu Typst
  *   pnpm tsx scripts/create-evaluation-suites-1spe.ts --essai-local # écrit en base LOCALE, puis efface
  *   pnpm tsx scripts/create-evaluation-suites-1spe.ts --publier     # écrit en prod
+ *   pnpm tsx scripts/create-evaluation-suites-1spe.ts --retirer     # liste ce que --confirmer supprimerait
+ *   pnpm tsx scripts/create-evaluation-suites-1spe.ts --retirer --confirmer  # supprime les 2 fiches et leurs exercices
+ *   (`--local` : la base LOCALE au lieu de la prod, pour --publier comme pour --retirer)
+ *
+ * `--retirer` : refaire l'évaluation (créée le 2026-12-17 avant les cases à cocher). Ne retire
+ * que les fiches de ce titre, brouillons de David, jamais distribuées, et leurs exercices s'ils
+ * ne servent dans aucune autre fiche ; sinon refuse sans rien toucher.
  *
  * La simulation écrit, pour chaque sujet, `fiche.typ` et `corrige.typ` dans
  * `data/fiches/eval-suites-1spe/sujet-<X>/` (vrai générateur, cadres compris) ; compiler
@@ -64,7 +71,11 @@ import type {
 
 /** Essai de l'écriture sur la base LOCALE (prof local comme auteur), tout effacé à la fin */
 const ESSAI_LOCAL = process.argv.includes('--essai-local');
-config({ path: ESSAI_LOCAL ? '.env.local' : '.env' });
+/** Base LOCALE (essai, ou `--local`) : `.env.local`, hôte 127.0.0.1 exigé */
+const BASE_LOCALE = ESSAI_LOCAL || process.argv.includes('--local');
+config({ path: BASE_LOCALE ? '.env.local' : '.env' });
+const RETIRER = process.argv.includes('--retirer');
+const CONFIRMER = process.argv.includes('--confirmer');
 
 const PROJET_PROD = 'cnevnzsvixxpnurautls';
 const PUBLIER = process.argv.includes('--publier') || ESSAI_LOCAL;
@@ -335,7 +346,7 @@ type Auteur = { id: string; ecole: string };
  * frontière de safeguarding) : David en prod, un prof (ou l'admin) en base locale.
  */
 async function lireAuteur(supabase: ReturnType<typeof createClient<Database>>): Promise<Auteur> {
-	if (!ESSAI_LOCAL) {
+	if (!BASE_LOCALE) {
 		const { data, error } = await supabase
 			.from('profiles')
 			.select('school_id')
@@ -381,16 +392,124 @@ async function verifierEssai(
 	}
 }
 
+/**
+ * Retirer l'évaluation pour la refaire : les fiches de ses deux titres, puis leurs exercices.
+ * Tout est vérifié AVANT la première suppression ; chaque suppression est recomptée.
+ */
+async function retirer(
+	supabase: ReturnType<typeof createClient<Database>>,
+	auteur: string
+): Promise<void> {
+	const titres = SUJETS.map((s) => `${TITRE} — sujet ${s}`);
+	const { data: fiches, error: e0 } = await supabase
+		.from('worksheets')
+		.select('id, title, status, created_by')
+		.in('title', titres);
+	if (e0) throw new Error(`Lecture des fiches impossible : ${e0.message}`);
+	if (!fiches?.length) {
+		console.log('Aucune fiche à retirer.');
+		return;
+	}
+	for (const f of fiches) {
+		if (f.status !== 'draft' || f.created_by !== auteur)
+			throw new Error(`« ${f.title} » n'est pas un brouillon de l'auteur : rien retiré`);
+	}
+	const ficheIds = fiches.map((f) => f.id);
+	const { count: affectations, error: e1 } = await supabase
+		.from('worksheet_assignments')
+		.select('id', { count: 'exact', head: true })
+		.in('worksheet_id', ficheIds);
+	if (e1 || affectations === null)
+		throw new Error(`Affectations illisibles : ${e1?.message ?? ''}`);
+	if (affectations > 0) throw new Error(`${affectations} distribution(s) : rien retiré`);
+	const { data: lignes, error: e2 } = await supabase
+		.from('worksheet_exercises')
+		.select('exercise_id')
+		.in('worksheet_id', ficheIds);
+	if (e2 || !lignes) throw new Error(`Lignes des fiches illisibles : ${e2?.message ?? ''}`);
+	const exoIds = [...new Set(lignes.map((l) => l.exercise_id))];
+	const { data: exos, error: e3 } = await supabase
+		.from('exercises')
+		.select('id, title, topic, created_by')
+		.in('id', exoIds);
+	if (e3 || exos?.length !== exoIds.length)
+		throw new Error(`Exercices illisibles : ${e3?.message ?? `${exos?.length}/${exoIds.length}`}`);
+	const titresExos = new Set(EXERCICES.map((e) => e.titre));
+	for (const e of exos) {
+		if (e.created_by !== auteur || e.topic !== TOPIC || !titresExos.has(e.title ?? ''))
+			throw new Error(`Exercice ${e.id} « ${e.title} » inattendu : rien retiré`);
+	}
+	const { count: ailleurs, error: e4 } = await supabase
+		.from('worksheet_exercises')
+		.select('id', { count: 'exact', head: true })
+		.in('exercise_id', exoIds)
+		.not('worksheet_id', 'in', `(${ficheIds.join(',')})`);
+	if (e4 || ailleurs === null) throw new Error(`Usages illisibles : ${e4?.message ?? ''}`);
+	if (ailleurs > 0)
+		throw new Error(`Exercices utilisés dans ${ailleurs} autre(s) ligne(s) : rien retiré`);
+
+	// Liens que la suppression effacerait en cascade sans le dire (chapitre, cahier de texte,
+	// travail d'élève) : il ne doit y en avoir aucun
+	const liens = [
+		['chapter_worksheets', 'worksheet_id', ficheIds],
+		['journal_homework_worksheets', 'worksheet_id', ficheIds],
+		['chapter_exercises', 'exercise_id', exoIds],
+		['exercise_assignments', 'exercise_id', exoIds],
+		['exercise_completions', 'exercise_id', exoIds],
+		['student_exercise_mastery', 'exercise_id', exoIds]
+	] as const;
+	for (const [table, colonne, valeurs] of liens) {
+		if (valeurs.length === 0) continue;
+		const { count, error } = await supabase
+			.from(table)
+			.select(colonne, { count: 'exact', head: true })
+			.in(colonne, valeurs);
+		if (error || count === null) throw new Error(`${table} illisible : ${error?.message ?? ''}`);
+		if (count > 0) throw new Error(`${count} ligne(s) dans ${table} : rien retiré`);
+	}
+
+	console.log(`${CONFIRMER ? '🗑️  RETRAIT' : '🔍 À RETIRER (relancer avec --confirmer)'}`);
+	for (const f of fiches) console.log(`  Fiche « ${f.title} » : ${f.id}`);
+	for (const e of exos) console.log(`  Exercice « ${e.title} » : ${e.id}`);
+	if (!CONFIRMER) return;
+
+	// Fiches d'abord (lignes et versions en cascade), puis les exercices (versions en cascade)
+	const { data: sf, error: ef } = await supabase
+		.from('worksheets')
+		.delete()
+		.in('id', ficheIds)
+		.select('id');
+	if (ef || sf?.length !== ficheIds.length)
+		throw new Error(
+			`Fiches : ${sf?.length ?? 0}/${ficheIds.length} supprimées — ${ef?.message ?? ''}`
+		);
+	const { data: se, error: ee } = await supabase
+		.from('exercises')
+		.delete()
+		.in('id', exoIds)
+		.select('id');
+	if (ee || se?.length !== exoIds.length)
+		throw new Error(
+			`Fiches supprimées, exercices : ${se?.length ?? 0}/${exoIds.length} — ${ee?.message ?? ''}`
+		);
+	console.log(`\n✅ ${sf.length} fiches et ${se.length} exercices retirés.`);
+}
+
 async function main() {
 	const url = process.env.PUBLIC_SUPABASE_URL;
 	const cle = process.env.SUPABASE_SERVICE_ROLE_KEY;
 	if (!url || !cle)
 		throw new Error('PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY manquants dans .env');
 	const hote = new URL(url).hostname;
-	if (ESSAI_LOCAL ? hote !== '127.0.0.1' : hote !== `${PROJET_PROD}.supabase.co`)
+	if (BASE_LOCALE ? hote !== '127.0.0.1' : hote !== `${PROJET_PROD}.supabase.co`)
 		throw new Error(`Base inattendue : ${url}`);
 	const supabase = createClient<Database>(url, cle);
 	const { id: auteur, ecole } = await lireAuteur(supabase);
+	if (RETIRER) {
+		if (PUBLIER) throw new Error('--retirer et --publier : une chose à la fois');
+		await retirer(supabase, auteur);
+		return;
+	}
 	const mode = ESSAI_LOCAL ? '🧪 ESSAI LOCAL' : PUBLIER ? '✍️  ÉCRITURE' : '🔍 SIMULATION';
 	console.log(`${mode} — ${url}\n`);
 

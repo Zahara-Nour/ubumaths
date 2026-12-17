@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, PR des cases à cocher._
+_Mis à jour le 2026-12-17, PR de l'option `--retirer`._
 
-- **État** : #4203, #4204 mergées ; 3e PR : QCM en cases à cocher (`buildSerie` option `choix: 'cases'`, case dessinée au PDF par `escapeTypst`), cadres des questions à rédiger fixés à 5 lignes ; 3 pages par sujet ; tests, check, cliquet, essai local verts.
-- **Prochaine action** : merger, puis David lance depuis le dépôt principal `pnpm tsx scripts/create-evaluation-suites-1spe.ts --publier`.
-- **En attente de David** : faire des cases le défaut de toutes les séries figées ? (aujourd'hui : option, lettres par défaut) ; le `--publier`.
-- **Pièges** : pas de crochets dans la case Typst (le corrigé ré-échappe `[ ]`) ; `data/` ignoré par git ; anciens scripts de fiches sans version de fiche (L208).
-- **Worktree / branche** : `../ubumaths-wt-serie-choix-cases`, `feat/serie-choix-cases`.
+- **État** : #4203, #4204 mergées ; #4205 (cases à cocher) en CI. David a lancé `--publier` AVANT le merge de #4205 : fiches prod `268452e4` (A) et `073dd918` (B) en lettres « à entourer », brouillons, 0 distribution. 4e PR : option `--retirer [--confirmer]` (+ `--local`), testée en local, liste prod vérifiée (2 fiches, 8 exercices).
+- **Prochaine action** : merger #4205 puis cette PR ; David lance depuis le dépôt principal `--retirer --confirmer` puis `--publier`.
+- **En attente de David** : cases à cocher par défaut pour toutes les séries figées ? (réponse « oui pour les cases à cocher dans les questions QCM » : lue pour cette évaluation ; à reposer pour le défaut) ; les deux commandes en prod.
+- **Pièges** : lancer `--publier` seulement APRÈS le merge (le dépôt principal suit `main`) ; `data/` ignoré par git ; L208.
+- **Worktree / branche** : `../ubumaths-wt-evaluation-suites-retirer`, `feat/evaluation-suites-retirer` (sur la branche de #4205, à rebaser sur `main`).
 
 ## Demande (2026-12-16)
 
@@ -68,3 +68,10 @@ David : « je préférerais avoir des cases à cocher plutôt que des numéros o
 boîte avec ✓. Premier essai avec `[]` : le corrigé ré-échappe les crochets → « missing argument: body » ;
 d'où une case sans crochets. Les cases grandissent un peu les lignes : sujet B sur 4 pages pour une
 ligne → cadres des questions à rédiger fixés à 5 lignes (l'estimation donnait 5 ou 8 sans cohérence).
+
+## Création en prod trop tôt (2026-12-17)
+
+David a lancé `--publier` depuis le dépôt principal pendant la CI de #4205 : `main` avait la version
+« lettres à entourer » (vérifié en lecture : `answer_frame_lines` [null,0,…], énoncés `**a)**`, 0
+distribution). Pour refaire avec les cases : option `--retirer` (liste, `--confirmer` supprime ; refuse
+si une fiche n'est pas un brouillon de David, est distribuée, ou si un exercice sert ailleurs).
