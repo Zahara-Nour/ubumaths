@@ -91,14 +91,15 @@ souvent qu'il ne réussit les mêmes questions ailleurs. Elle est **éteinte en 
 ### Comment s'en servir
 
 **L'élève — le Programme.** Rien à préparer : il se remplit tout seul à mesure que l'élève
-s'entraîne. Sur la page « Programme », à côté de « À remédier » ou de « À renforcer », deux
-boutons révisent ce groupe seulement : « Lancer en flash-cards » ou « Lancer en mode saisie ».
+s'entraîne. Sur la page « Programme », à côté de « À remédier » ou de « À renforcer », trois
+boutons révisent ce groupe seulement : « Lancer en flash-cards », « Lancer en mode saisie » ou
+« Lancer en QCM ».
 « Quitter » ramène au Programme.
 
 **L'élève — un chapitre.** Sur la page d'un chapitre de son cours, « Réviser ce chapitre : N à
-revoir », puis les mêmes deux boutons, lancent une séance : toutes les questions du chapitre
+revoir », puis les mêmes trois boutons, lancent une séance : toutes les questions du chapitre
 arrivées à échéance, plus au plus 10 qu'il n'a jamais vues. « Rien à revoir aujourd'hui » quand
-tout est à jour. La page d'un paquet a aussi les deux boutons.
+tout est à jour. La page d'un paquet a aussi les trois boutons.
 
 **Flash-cards ou saisie** (chantier `revision-saisie`, décisions de David du 2026-12-16 : le choix
 partout où une révision se lance, deux boutons, aucun choix retenu d'une fois sur l'autre). En
@@ -109,6 +110,15 @@ dernière) envoie la note : juste → Réussi, fausse ou vide → Pas réussi, s
 une carte personnelle n'a rien à taper : elle reste en flash-card au milieu d'une séance en
 saisie. La note part toujours de `/api/srs/review/submit` (ou du chapitre), déclarée par le
 navigateur comme avant.
+
+**En QCM** (chantier `revision-qcm`, décisions de David du 2026-12-17). Troisième bouton, « Lancer
+en QCM ». Chaque question qui le peut arrive en QCM : la bonne réponse et jusqu'à trois erreurs
+prévues, mélangées, comme une série « en QCM » ([questions.md](questions.md)). Le serveur tire de
+préférence une variation qui peut se poser en QCM ; aucune, ou aucun tirage utilisable → la
+question en saisie. Elle se répond comme en saisie (cocher, « Valider », « Suivante ») ; une erreur
+prévue cochée affiche son message. Juste en QCM → demi-réussite (« Difficile », la carte revient
+plus tôt), faux → Pas réussi ; la trace dit « répondu en QCM » (⁴). Carte de cours ou personnelle :
+flash-card, comme en saisie.
 
 **L'élève — ses paquets.** La page « Mes Révisions », ouverte par le bouton « Mes révisions » de
 « Mon travail » (un simple lien, sans nombre de cartes : un nombre peut faire peur à l'élève ;
@@ -263,9 +273,9 @@ Validation Zod : `src/lib/server/validation/srs.ts` (paquets, cartes, sections, 
 
 ### Composants — `src/lib/components/srs/`
 
-`ReviewSession.svelte` (la séance, pour toute `ReviewSource` ; `answerMode` `flash` ou `typing` ;
+`ReviewSession.svelte` (la séance, pour toute `ReviewSource` ; `answerMode` `flash`, `typing` ou `choice` ;
 boutons « Pas réussi / Réussi » de `src/lib/components/questions/SelfAssessButtons.svelte`) ·
-`ReviewLaunchButtons.svelte` (« Lancer en flash-cards » / « Lancer en mode saisie ») ·
+`ReviewLaunchButtons.svelte` (« Lancer en flash-cards » / « Lancer en mode saisie » / « Lancer en QCM ») ·
 `CustomFlashCard.svelte` / `CustomCardEditor.svelte` (cartes libres recto/verso) ·
 `TemplateSelector.svelte` (ajouter un modèle à un paquet) · `DeckCard.svelte` (liste des paquets) ·
 `CurriculumPointFsrsBadge.svelte` (badge de mémoire, utilisé par `NotionsPanel.svelte` et
@@ -383,7 +393,9 @@ ni réponse (aucune durée allouée, CHECK de `skill_attempts`).
 [questions.md](questions.md)) : juste → **Hard (2)**, demi-réussite, la question revient plus tôt ;
 faux → Again (1). `answerGrade` (`src/lib/server/srs/answer-grade.ts`), commun aux deux chemins ; la
 trace porte `answered_as_choice` (CHECK : source `auto`, lieux `typing`, `mock_test`, `number_race`,
-`evaluation`). En série libre, le navigateur le déclare (même limite que « Réussi » en Flash-cards) ;
+`evaluation`, et depuis le 2026-12-17 la révision : source `student_self`, lieu `review`, migration
+`20261217094730_trace_qcm_en_revision.sql`). En révision (« Lancer en QCM »), la note est
+ramenée par `helpedGrade` et la trace écrite par `recordSrsReviewAttempt`. En série libre, le navigateur le déclare (même limite que « Réussi » en Flash-cards) ;
 en contrôle, le serveur le lit sur la copie figée. `success` reste vrai : le suivi des points du
 programme compte la réussite (décision Q1 du 2026-11-22).
 
@@ -468,10 +480,16 @@ dans la requête.
 
 ### Séances
 
-`ReviewSession.svelte` lit `dueUrl(source)`, présente chaque carte (instance neuve pour un
-modèle), envoie la note par `submitRequest`. Le mode se lit dans l'adresse de la séance :
-`?mode=saisie` donne la saisie, toute autre valeur les flash-cards (`reviewModeOf`,
-`studySessionHref`, `chapterRevisionHref` dans `src/lib/navigation/return-links.ts`). Côté paquet, `srs_review_sessions` cumule par jour
+`ReviewSession.svelte` lit `dueUrl(source, asChoice)`, présente chaque carte (instance neuve pour un
+modèle), envoie la note par `submitRequest` (`answeredAsChoice` quand la carte a été posée en QCM,
+`isAnsweredAsChoice`). Le mode se lit dans l'adresse de la séance :
+`?mode=saisie` donne la saisie, `?mode=qcm` le QCM, toute autre valeur les flash-cards (`reviewModeOf`,
+`studySessionHref`, `chapterRevisionHref` dans `src/lib/navigation/return-links.ts`). En QCM, les
+deux adresses des cartes dues reçoivent `mode=qcm` (Zod : `qcm` seul, sinon 400) et tirent par
+`generateSRSInstance(template, { asChoice: true })` (`src/lib/srs/generator.ts` : variation où
+`mayBeChoice`, graine par `seedForVariation`, puis `asChoiceInstance`, cinq tirages au plus avant de
+garder la question en saisie). Les deux `submit` lisent `answeredAsChoice` (booléen, défaut faux ;
+ignoré pour une carte personnelle) : `helpedGrade(grade, withHelp || answeredAsChoice)`. Côté paquet, `srs_review_sessions` cumule par jour
 cartes revues, bonnes réponses (note ≥ 3) et temps ; une panne de ces statistiques n'annule pas
 la révision. Écriture au client service (`recordReviewSessionCard`,
 `src/lib/server/srs/review-session-stats.ts`), `userId` de la session, après vérification du paquet
