@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-- **État** : Q1 à Q6 tranchées (2026-12-17, recommandations). Code + migration
-  `20261217094730_trace_qcm_en_revision.sql` + doc sur la branche ; tests verts (intégration : rouge
-  23514 sans la migration, vert avec) ; revues `code-reviewer` et `security-auditor` sans finding
-  bloquant ; vu à l'écran (eleve01, port 5177). PR ouverte.
-- **Prochaine action** : PR mergée → `pnpm db:migrate` depuis `main` (additive, conditions réunies),
-  puis versement du journal (chantier fini).
-- **En attente de David** : rien. La prod n'a l'écran qu'après un `deploy:prod` (sur sa demande).
-- **Pièges** : la migration doit être en prod AVANT le déploiement du code (sinon trace refusée, 23514).
-- **Worktree** : `../ubumaths-wt-revision-qcm`, branche `feat/revision-qcm`.
+- **État** : PR #4212 **mergée** (2026-12-17) ; worktree et branche retirés. Migration
+  `20261217094730_trace_qcm_en_revision.sql` **pas encore en prod**.
+- **Prochaine action** : `pnpm db:migrate` depuis le dépôt principal, une fois les migrations des
+  autres sessions passées (vérifier : `pnpm exec supabase db push --dry-run`, seule la nôtre doit
+  rester) ; puis verser le journal (srs.md à jour) et l'archiver.
+- **En attente de David** : migrer aussi `…071947_questions_2_series_probabilites_rangement_tags`
+  et `…094841_questions_1gen_series_geometriques_rangement_tags` (autres sessions, non
+  destructives) avec la nôtre, ou attendre leurs sessions ?
+- **Pièges** : la migration doit être en prod AVANT un `deploy:prod` de ce code (sinon trace de
+  révision en QCM refusée, 23514).
+- **Worktree** : aucun.
 
 ## Origine
 
