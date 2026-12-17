@@ -2,16 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, brouillons créés en prod, migration de rangement dans la PR #4202._
+_Mis à jour le 2026-12-17, PR #4202 mergée (lot, ids des brouillons, migration de rangement)._
 
-- **État** : 7 brouillons créés en prod par David (ids dans `scripts/questions/2-series-probabilites/`) ; migration
-  `20261217071947_questions_2_series_probabilites_rangement_tags.sql` (test d'intégration vert) ; erreurs prévues de
-  9 publiés prêtes (lot `series-2de-probabilites`) · **Prochaine action** : merge de #4202, puis David lance
-  `db:migrate` et `update-published-questions --lot series-2de-probabilites --publier` depuis le dépôt principal ;
-  relecture dans `/dev/modeles?noeud=2&statut=draft` · **En attente de David** : ces deux écritures, puis la relecture ·
-  **Pièges** : `$P(A)$` seul dans un message est réécrit (`P \left( A \right)`) : l'écrire en mots ·
-  **Worktree** : `ubumaths-wt-series-seconde-probabilites` (retiré au merge) ; fichier des séries dans
-  `ubumaths-wt-series-seconde-probabilites-fichier`.
+- **État** : 7 brouillons en prod ; migration `20261217071947_…_rangement_tags.sql` sur `main`, seule en attente en
+  prod ; erreurs prévues des 9 publiés prêtes (lot `series-2de-probabilites`) ; générateur du fichier des séries prêt
+  (31 séries, 190 items ; simulation : seuls refus, les 7 brouillons) · **Prochaine action** : après les deux
+  écritures de David, relecture des brouillons ; publication (`publier-lot`) ; puis worktree
+  `ubumaths-wt-series-seconde-probabilites-fichier`, générateur `docs/wip/questions/series-seconde-probabilites-fichier.py`
+  · **En attente de David** : `pnpm db:migrate` puis `pnpm tsx scripts/update-published-questions.ts --lot
+  series-2de-probabilites --publier`, depuis le dépôt principal ; relecture dans `/dev/modeles?noeud=2&statut=draft` ·
+  **Pièges** : `$P(A)$` seul dans un message est réécrit : l'écrire en mots · **Worktree** : aucun (lot mergé).
 
 ---
 
