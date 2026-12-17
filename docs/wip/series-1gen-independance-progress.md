@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, phase 0 du lot proposée._
+_Mis à jour le 2026-12-17, lot écrit, PR ouverte._
 
-- **État** : découpage et composition validés (« je valide », 2026-12-17), écart D56 inscrit ; phase 0 du lot (7
-  neufs) et des erreurs prévues (6 publiés) proposées · **Prochaine action** : après le « oui » de David, worktree
-  `series-1gen-independance`, générateur, lot, simulation, essai local, PR · **En attente de David** : validation 3
-  (les deux phases 0 plus bas) · **Pièges** : modèles de chapitre de 1re G en brouillon, liés à aucun chapitre de
-  classe ; 5 des 6 publiés à compléter sont `1_SPE` seuls · **Worktree** : aucun (journal sur `main`).
+- **État** : phase 0 validée (« oui », 2026-12-17) ; lot de 7 neufs et lot d'erreurs prévues de 6 publiés écrits,
+  specs vertes, simulations prod propres, essai local fait · **Prochaine action** : merger la PR du lot, puis
+  worktree `series-1gen-independance-rangement`, brouillons créés en prod par David, migration de rangement, relecture
+  · **En attente de David** : rien avant le merge · **Pièges** : P1 restreint aux décimaux courts (voir Journal) ;
+  5 des 6 publiés sont `1_SPE` seuls · **Worktree** : `../ubumaths-wt-series-1gen-independance`, branche
+  `feat/series-1gen-independance`.
 
 ---
 
@@ -76,7 +77,7 @@ Terminale ; simulations Python ; tirages sans remise, Bayes ; doublons (liste da
 inscrit au registre (**D56**) ; `niveauxAcceptes` `1_SPE`, `2`, `3` et `niveauxPreparation: ["2", "3"]` ; erreurs
 prévues des 6 publiés dans ce chantier, avec une phase 0 à part.
 
-## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-17)
+## Lot des modèles : phase 0 (validation 3, validée le 2026-12-17)
 
 Lot `scripts/questions/1gen-series-independance/`, générateur `docs/wip/questions/series-1gen-independance.py`.
 Tous `grades: ['1_GEN']`, **un point** chacun, sur son nœud (lu en base : 009, 012, 047 sur « indépendance » ; 010,
@@ -101,7 +102,7 @@ n'égale la bonne réponse ni une autre erreur de la case ; sinon garde `{{if}}`
 Quantités : C1, C2 ×1 ; M1, M2, M3, P1 ×3 ; C3 ×4 ; au bilan, un exemplaire de M1, M2 (bilan 1) et de C3, M3, P1
 (bilan 2).
 
-## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-17)
+## Erreurs prévues des modèles publiés : phase 0 (validée le 2026-12-17)
 
 Lot `scripts/questions/1gen-series-independance-erreurs/` (`export-question-templates.ts`, puis
 `update-published-questions.ts --publier` lancé par David). Seuls `expectedErrors` et leurs specs changent (contrôle
@@ -134,3 +135,17 @@ générateur), après le « oui ».
   vertes ; composition et page à cocher publiées.
 - 2026-12-17 : « je valide » de David (les quatre) ; écart D56 inscrit ; phase 0 du lot (7 neufs) et des erreurs
   prévues (6 publiés) proposées.
+- 2026-12-17 : « oui » de David à la phase 0. Lot `scripts/questions/1gen-series-independance/` (générateur
+  [`questions/series-1gen-independance.py`](questions/series-1gen-independance.py)) : 7 modèles, specs vertes
+  (79), `create-questions` simulé contre la prod (7 à créer, aucun refus d'énoncé), essai en base locale et aperçu
+  admin (`pnpm voir`, 0 erreur de console). Écarts à la phase 0 : P1 a 5 variations (le QCM en deux : toutes justes,
+  au moins une juste) ; QCM à 3 ou 5 réponses et contrôle à 10 ou 20 % de pièces défectueuses, car un décimal exact
+  de 6 chiffres (1/64 = 0,015625 ; 0,135375) est jugé « forme non optimale » ; titres des deux cartes suivis de
+  « (carte) ».
+- 2026-12-17 : lot d'erreurs `scripts/questions/1gen-series-independance-erreurs/` (générateur
+  [`questions/series-1gen-independance-erreurs.py`](questions/series-1gen-independance-erreurs.py), lot
+  `series-1gen-independance` d'`update-published-questions.ts`) : 60 erreurs prévues, chacune passée sur tous les
+  tirages ; gardes `{{if}}` en entiers (2f4f4ae0 v1 et v2, 36010981 « ni A ni B », 4bd92a32 k = 5, 82e6baff c = 5,
+  fe6f5606). Contrôle : seuls `expectedErrors` et les specs changent. Simulation : 6 cibles, specs vertes sur le
+  fichier, rouges sur la prod (preuve). Restent sans erreur prévue deux variations **non retenues** : 22332630 v2,
+  82e6baff v1.
