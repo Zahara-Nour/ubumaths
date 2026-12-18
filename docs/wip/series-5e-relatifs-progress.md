@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, après #4244 (lot mergé)._
+_Mis à jour le 2026-12-18, erreurs prévues des 8 publiés en prod._
 
-- **État** : #4244 mergée (17 brouillons, lot `relatifs-erreurs-5`, migration `20261218122802`) ; migration **pas
-  encore appliquée** · **Prochaine action** : David : `supabase db push --include-all --dry-run` puis sans
-  `--dry-run` (la migration des relatifs de 4e, `20261218123319`, plus récente, est déjà en prod) ; puis
-  `update-published-questions --lot relatifs-erreurs-5 --publier`, relecture des 17 brouillons, publication,
-  fichier des séries (`series-5e-relatifs-fichier.py`, worktree `series-5e-relatifs-fichier`) · **En attente de
-  David** : le `db push` · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
+- **État** : #4244 mergée ; migration `20261218122802` en prod (17 brouillons rangés + taggés, `draft`) ;
+  `update-published --lot relatifs-erreurs-5 --publier` fait par David : 8/8 modifiés, simulation relancée =
+  « identique », 169/169 specs vertes sur le contenu prod (les 44 erreurs prévues comprises) ·
+  **Prochaine action** : relecture des 17 brouillons (`/dev/modeles?noeud=5&statut=draft`), publication, puis
+  fichier des séries (`series-5e-relatifs-fichier.py`, worktree `series-5e-relatifs-fichier`) ·
+  **En attente de David** : la relecture des 17 brouillons · **Pièges en cours** : 0 chapitre de classe lié ·
+  **Worktree / branche** : aucun.
 
 ---
 
