@@ -2,12 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18._
+_Mis à jour le 2026-12-18 : chantier clos._
 
-- **État** : PR #4222 mergée (contenu, vérifications, script paramétré). Rien n'est encore en base.
-- **Prochaine action** : publication par David (écriture en prod = David), depuis le dépôt principal :
-  `pnpm tsx scripts/create-evaluation-fonctions-affines-2nde.ts --dossier eval2-fonctions-affines-2nde --publier`, puis vérifier en base (lecture seule) et clore.
-- **En attente de David** : la publication, puis le barème dans l'appli.
+- **État** : publié par David et vérifié en base (lecture seule) : sujet A `6a5b9436`, sujet B `91ed496b`, `assessment`, brouillons, 55 min, calculatrice interdite, 3 exercices chacun dans l'ordre, lignes sur la dernière version.
+- **Prochaine action** : aucune (barème fixé par David dans l'appli).
 - **Pièges** : `fiche:verifier` attend un plan d'applications + `en/` : dossier par sujet construit dans le scratchpad (EN = copie FR). Un tableau dans un élément de liste s'affiche en texte brut : le sortir de la liste.
 - **Worktree** : `../ubumaths-wt-eval2-fonctions-affines`, branche `feat/eval2-fonctions-affines-2nde`.
 
@@ -28,5 +26,6 @@ _Mis à jour le 2026-12-18._
 
 ## Journal
 
+- 2026-12-18 : publié par David, vérifié en base ; chantier clos, journal archivé.
 - 2026-12-18 : #4222 mergée ; publication en attente de David.
 - 2026-12-18 : phase 0 validée ; rédaction, `verif/assert_all.py`, `check:ubumark`, `fiche:verifier` (2 sujets), script paramétré + simulation.
