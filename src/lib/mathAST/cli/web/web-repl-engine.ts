@@ -2971,7 +2971,8 @@ function countQuantity(
  * la ligne de l'écart type devient « Écart type σ ≈ … (division par n) », suivie
  * de l'écart type d'échantillon s (division par n − 1), celui de Student. Rien
  * ailleurs : la vue Données et les blocs gardent σ seul (`formatSummary`).
- * Un effectif total de 1 : pas de s.
+ * Un effectif total de 1 : pas de s. Tiré de la variance (σ² · n/(n − 1)), pas de
+ * `sampleSummary` (`statistics/sample.ts`) : la série peut porter des effectifs.
  */
 function withSampleDeviation(lines: string[], summary: Summary): string[] {
 	const head = lines.slice(0, -1);

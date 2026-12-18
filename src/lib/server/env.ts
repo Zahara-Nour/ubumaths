@@ -72,7 +72,6 @@ const envSchema = z
 			.string()
 			.url('Invalid Groq API URL')
 			.default('https://api.groq.com/openai/v1/chat/completions'),
-		GROQ_MODEL: z.string().default('llama-3.3-70b-versatile'),
 
 		// Legacy OpenAI support (optional, if migrating)
 		OPENAI_API_KEY: z.string().min(1, 'OpenAI API key required').optional(),
@@ -285,7 +284,6 @@ export function initEnv(): Env {
 	logger.info(`   - AI Chatbot: ${env.ENABLE_AI_CHATBOT ? 'enabled' : 'disabled'}`);
 	if (env.ENABLE_AI_CHATBOT) {
 		logger.info(`     - API Key: ${env.GROQ_API_KEY ? 'configured' : 'MISSING'}`);
-		logger.info(`     - Model: ${env.GROQ_MODEL}`);
 	}
 	logger.info(`   - WebSocket: ${env.ENABLE_WEBSOCKET ? 'enabled' : 'disabled'}`);
 	logger.info(`   - Error Logging: ${env.ENABLE_ERROR_LOGGING ? 'enabled' : 'disabled'}`);

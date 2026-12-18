@@ -188,8 +188,10 @@ et `USAGE_EXAMPLES.md` du dossier `components/tutor/` sont des notes d'origine, 
 - Paramètres : `temperature 0.8`, `max_tokens 1000`, pas de streaming. Tuteur : seuls les 10
   derniers messages partent (`:167`) ; chat libre : toute la conversation reçue (50 messages au
   plus, `chatRequestSchema`).
-- La variable `GROQ_MODEL` existe dans le schéma d'environnement mais n'est lue que par le journal
-  de démarrage d'`env.ts` : elle ne choisit aucun modèle.
+- Les modèles sont écrits dans `api/chat/+server.ts` : `llama-3.3-70b-versatile` pour le texte,
+  `meta-llama/llama-4-scout-17b-16e-instruct` quand un message porte une image. Aucune variable
+  d'environnement ne les choisit (`GROQ_MODEL`, qui ne servait qu'au journal de démarrage, est
+  retirée).
 
 ### Le prompt du tuteur
 

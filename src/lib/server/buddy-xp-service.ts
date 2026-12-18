@@ -173,7 +173,6 @@ export async function addBuddyXpFromExercise(
 		isCorrect: params.isCorrect,
 		isFirstOfDay,
 		isNewTheme,
-		isCorrectedRetry: false,
 		xpEarnedToday
 	});
 
@@ -236,7 +235,6 @@ function planTestXp(
 			isCorrect: answer.isCorrect,
 			isFirstOfDay: i === 0 && isFirstOfDay,
 			isNewTheme,
-			isCorrectedRetry: false,
 			xpEarnedToday: xpEarnedToday + totalBaseXp
 		});
 		totalBaseXp += xp;

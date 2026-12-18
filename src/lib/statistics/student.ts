@@ -3,7 +3,7 @@
  * phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 1 à 3)
  *
  * ν réel > 0 (Q-L1-2 : le test de Student à deux échantillons du lot 2 donne des
- * degrés de liberté non entiers), jusqu'à `STUDENT_MAX_DF`. Pour t > 0,
+ * degrés de liberté non entiers), jusqu'à 10⁶ (la borne du parseur, `POST_BAC_MAX_PARAMETER`). Pour t > 0,
  * P(T > t) = ½ I_x(ν/2, ½) avec x = ν/(ν + t²) (bêta incomplète), 1 − x écrit
  * t²/(ν + t²) pour ne rien perdre quand ν est grand.
  *
@@ -25,9 +25,6 @@ import {
 // =============================================================================
 // Constantes
 // =============================================================================
-
-/** ν au plus (phase 0, § 1) */
-export const STUDENT_MAX_DF = 1_000_000;
 
 /** Sous ce x = ν/(ν + t²), la queue se calcule par son premier terme (`farTail`) */
 const FAR_TAIL_X = 1e-280;
