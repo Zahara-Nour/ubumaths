@@ -103,6 +103,17 @@ describe('PATCH — activer le brouillon d’un sujet pas encore passé (L190)',
 		expect(updateSpy).not.toHaveBeenCalled();
 	});
 
+	it.each(['completed', 'cancelled'])(
+		'refuse aussi le retour à actif d’une distribution %s',
+		async (status) => {
+			mocks.unreleased.mockResolvedValue(true);
+			const { client, updateSpy } = mockSupabase(status);
+
+			await expect(modifier(client, { status: 'active' })).rejects.toMatchObject({ status: 400 });
+			expect(updateSpy).not.toHaveBeenCalled();
+		}
+	);
+
 	it('témoin : une fiche qui n’est pas un sujet à venir s’active', async () => {
 		const { client, updateSpy } = mockSupabase('draft');
 
