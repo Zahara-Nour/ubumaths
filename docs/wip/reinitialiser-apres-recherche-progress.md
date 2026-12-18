@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : correctif, tests, revues (`code-reviewer`, `security-auditor` : rien de bloquant) et vérification à l'écran faits ; PR ouverte.
-- **Prochaine action** : CI verte → merge ; puis barrer V320 au registre (le bouton se voit en prod après `deploy:prod`).
-- **En attente de David** : rien (V319, modèle du courriel Reset Password, fait par David le 2026-12-18).
-- **Pièges** : `search_users_unaccent` ne rend pas `status` ; le statut est lu à part dans l'API plutôt que par une migration.
-- **Worktree** : `../ubumaths-wt-reinitialiser-apres-recherche`, branche `fix/reinitialiser-apres-recherche`.
+- **État** : PR #4252 mergée le 2026-12-18 (V320) ; pas encore en prod.
+- **Prochaine action** : après le prochain `deploy:prod`, voir le bouton sur chiph.re puis barrer V320 au registre et archiver ce journal.
+- **En attente de David** : essai du nouveau lien « Mot de passe oublié » (V319, modèle Supabase changé le 2026-12-18) ; `deploy:prod`.
+- **Pièges** : `search_users_unaccent` ne rend pas `status` ; lu à part dans l'API. L212 (route du mot de passe sans contrôle du statut) reste au registre.
+- **Worktree** : retiré.
 
 ## Contexte (2026-12-18)
 
