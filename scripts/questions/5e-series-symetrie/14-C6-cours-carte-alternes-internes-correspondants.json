@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Figures planes > perpendiculaires et parallèles",
+		"point": "5-057"
+	},
+	"title": "Cours : angles alternes-internes et correspondants",
+	"description": "Carte de cours : position des angles alternes-internes et correspondants, propriété et réciproque",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que sont des angles alternes-internes ? des angles correspondants ? Que disent-ils des droites parallèles ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Deux droites $(d)$ et $(d')$ sont coupées par une **sécante**.",
+					"Angles **alternes-internes** (1 et 3) : de part et d'autre de la sécante, tous deux **entre** les deux droites.",
+					"Angles **correspondants** (2 et 3) : du **même côté** de la sécante, l'un au-dessus de $(d)$, l'autre au-dessus de $(d')$.",
+					"**Propriété.** Si $(d)$ et $(d')$ sont parallèles, alors ces angles ont la même mesure.",
+					"**Réciproque.** Si deux angles alternes-internes (ou correspondants) ont la même mesure, alors $(d)$ et $(d')$ sont parallèles.\n\n```figure\nfenetre: -6 ; 6 ; -3.8 ; 4.4\ndescription: Deux droites (d) et (d') coupées par une sécante ; l'angle 1 (bleu) et l'angle 3 (rouge) sont alternes-internes, l'angle 2 (vert) et l'angle 3 sont correspondants.\n---\nE = point(0, 1.5, visible=faux)\nF = point(-3*cos(55)/sin(55), -1.5, visible=faux)\nD1 = point(-6, 1.5, visible=faux)\nD2 = point(6, 1.5, visible=faux)\nT1 = point(4*cos(55), 1.5 + 4*sin(55), visible=faux)\nG1 = point(-3*cos(55)/sin(55) - 6, -1.5, visible=faux)\nG2 = point(-3*cos(55)/sin(55) + 6, -1.5, visible=faux)\ndroite(D1, D2)\ndroite(G1, G2)\ndroite(E, F)\ntexte(-5.4, 1.85, \"(d)\")\ntexte(-5.4, -1.15, \"(d')\")\nangle(D1, E, F, couleur=\"bleu\")\nangle(D2, E, T1, couleur=\"vert\")\nangle(G2, F, E, couleur=\"rouge\")\ntexte(-1.1, 0.95, \"1\", couleur=\"bleu\")\ntexte(1.1, 2.05, \"2\", couleur=\"vert\")\ntexte(-1.0, -0.95, \"3\", couleur=\"rouge\")\n```"
+				]
+			},
+			"hint": "Regarde où sont les angles par rapport à la sécante et aux deux droites."
+		}
+	],
+	"testSpecs": []
+}

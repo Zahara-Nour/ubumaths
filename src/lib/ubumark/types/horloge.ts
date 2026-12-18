@@ -58,7 +58,7 @@ export type HorlogeTicks = (typeof HORLOGE_TICKS)[number];
 /**
  * Une heure affichée : heures de 0 à 23, minutes de 0 à 59 ; secondes de 0 à 59
  * quand elles sont écrites (`9 h 25 min 40 s`) — elles seules font dessiner la
- * trotteuse (chantier `docs/wip/cercle-trotteuse-progress.md` § 3, 6)
+ * trotteuse (chantier `docs/archive/wip/cercle-trotteuse-progress.md` § 3, 6)
  */
 export interface HorlogeTime {
 	hours: number;
@@ -78,7 +78,7 @@ export interface HorlogeSpec {
 	/**
 	 * Horloge à placer (`placer:`, une question) : l'heure où l'élève met les
 	 * aiguilles ; le cadran est dessiné SANS aiguilles (chantier
-	 * `docs/wip/reponses-a-placer-progress.md` § 13, 14)
+	 * `docs/archive/wip/reponses-a-placer-progress.md` § 13, 14)
 	 */
 	placer?: HorlogeTime;
 	/**

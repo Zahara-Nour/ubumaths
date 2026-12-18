@@ -1,6 +1,6 @@
 /**
  * Question à horloge à placer (` ```horloge ` + `placer:`, chantier
- * `docs/wip/reponses-a-placer-progress.md` § 13, 14)
+ * `docs/archive/wip/reponses-a-placer-progress.md` § 13, 14)
  *
  * Même patron que la droite à placer : le bloc compte pour une case ; sa réponse
  * attendue est l'heure de `placer:` sur le cadran de 12, jamais écrite dans le

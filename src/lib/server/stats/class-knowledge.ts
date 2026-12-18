@@ -1,7 +1,7 @@
 /**
  * Agrégations par point du programme (knowledge / FSRS) au niveau classe.
  *
- * 3 fonctions exposées :
+ * Fonctions des widgets :
  *   - getClassCurriculumPointGrid          → Widget A (grille élève × point du programme)
  *   - getClassTopCurriculumPointsToRemediate → Widget E (top à remédier)
  *   - getStudentRetentionCurve      → Widget B (8 semaines, stability moyenne par branche)
@@ -10,8 +10,10 @@
  * (Widget D, histogramme des notes 1-4, retiré : deux boutons « Pas réussi /
  * Réussi » depuis le chantier `formes-de-serie`.)
  *
+ * Aides exportées aussi : `isLivePoint`, `placeInTree` (colonnes de la grille).
+ *
  * Performance : approche batchée (1-3 queries par fonction, pas N×queries).
- * Cf. `docs/systeme/analytique-prof.md` §3.
+ * Cf. `docs/systeme/analytique-prof.md` § Les widgets.
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';

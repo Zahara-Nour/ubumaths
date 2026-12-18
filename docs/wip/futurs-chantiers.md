@@ -32,6 +32,11 @@
   [aujourd-hui](../archive/wip/aujourd-hui-progress.md).
 - **Indices et rappels du Palotin** (2026-11-11) : indices pendant une question, rappels (devoirs à
   rendre, révisions dues). Ouvrable. Journal : [palotins](../archive/palotins-progress.md).
+- **Répliques écrites des Palotins, jamais jouées** (2026-12-19, lot d'écarts `morts-2`, M78) : les
+  10 anecdotes par Palotin (`buddyAnecdotes`, `src/lib/config/buddy-messages.ts`), par exemple une au
+  passage d'un Tour de panse ; les répliques de présentation au-delà de la première (`onboarding`,
+  `PalotinResult` ne lit que `[0]`). Gardées par décision de David. Contexte :
+  `docs/systeme/buddy-palotins.md`.
 - **Refaire la page de choix du Palotin** (2026-12-08) : l'élève neuf reçoit un Palotin au hasard et
   un bandeau l'envoie choisir le sien. Contexte : `docs/systeme/buddy-palotins.md`,
   [palotin-par-defaut](../archive/wip/palotin-par-defaut-progress.md).

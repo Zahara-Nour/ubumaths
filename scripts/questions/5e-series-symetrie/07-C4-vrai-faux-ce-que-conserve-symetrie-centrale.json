@@ -1,0 +1,163 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Symétrie centrale",
+		"point": "5-055"
+	},
+	"title": "Cours : vrai ou faux sur ce que conserve la symétrie centrale",
+	"description": "Vrai ou faux : longueur conservée, droite image perpendiculaire, rayon doublé, angles conservés",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un segment et son symétrique par rapport à un point ont la même longueur.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}}La symétrie centrale conserve les longueurs."]
+			},
+			"hint": "Un demi-tour change-t-il la longueur d'un segment ?"
+		},
+		{
+			"statement": "Le symétrique d'une droite par rapport à un point $O$ qui n'est pas sur elle lui est perpendiculaire.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Le symétrique d'une droite par rapport à un point est une droite **parallèle**."
+				]
+			},
+			"hint": "Après un demi-tour, la droite a-t-elle tourné d'un quart de tour ?"
+		},
+		{
+			"statement": "Le symétrique d'un cercle de rayon ${{r}}$ cm par rapport à un point est un cercle de rayon ${{eval:2*r}}$ cm.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}La symétrie centrale conserve les longueurs : le cercle image a le même rayon, ${{r}}$ cm."
+				]
+			},
+			"hint": "Le demi-tour agrandit-il la figure ?"
+		},
+		{
+			"statement": "La symétrie centrale conserve les angles.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un angle et son symétrique par rapport à un point ont la même mesure."
+				]
+			},
+			"hint": "Un demi-tour ouvre-t-il ou ferme-t-il un angle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Symétrie centrale",
+		"point": "5-055"
+	},
+	"title": "Cours : ce que conserve la symétrie centrale",
+	"description": "Carte de cours : longueurs, angles, alignement, aires conservés ; segment et droite images parallèles ; cercle image de même rayon",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Le triangle $A'B'C'$ est le symétrique du triangle $ABC$ par rapport au point $O$. Qu'est-ce qui ne change pas ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"La symétrie centrale **conserve** les longueurs, les angles, l'alignement et les aires.",
+					"Le symétrique d'un segment est un segment **parallèle** de même longueur.",
+					"Le symétrique d'une droite est une droite **parallèle**.",
+					"Le symétrique d'un cercle est un cercle de **même rayon**, dont le centre est le symétrique du centre.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 7\ndescription: Le triangle ABC et son symétrique A'B'C' par rapport au point O.\n---\nA = point(1, 1, etiquette=\"bas-gauche\")\nB = point(4, 1.5, etiquette=\"bas-droite\")\nC = point(2, 4, etiquette=\"haut-gauche\")\npolygone(A, B, C)\nAp = point(9, 6, etiquette=\"aucune\")\nBp = point(6, 5.5, etiquette=\"aucune\")\nCp = point(8, 3, etiquette=\"aucune\")\npolygone(Ap, Bp, Cp, couleur=\"bleu\")\ntexte(9.376, 6.329, \"A'\")\ntexte(5.536, 5.686, \"B'\")\ntexte(8.089, 2.508, \"C'\")\nO = point(5, 3.5, etiquette=\"haut\")\nsegment(A, Ap, trait=\"pointilles\", couleur=\"gris\")\nsegment(B, Bp, trait=\"pointilles\", couleur=\"gris\")\nsegment(C, Cp, trait=\"pointilles\", couleur=\"gris\")\n```"
+				]
+			},
+			"hint": "Un demi-tour déforme-t-il la figure ?"
+		}
+	],
+	"testSpecs": []
+}

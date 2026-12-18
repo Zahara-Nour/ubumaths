@@ -1,6 +1,6 @@
 /**
  * Question à point(s) à placer sur le cercle trigonométrique (` ```trig ` +
- * `placer:`, chantier `docs/wip/cercle-trotteuse-progress.md` § 4 et § 6)
+ * `placer:`, chantier `docs/archive/wip/cercle-trotteuse-progress.md` § 4 et § 6)
  *
  * Même patron que le repère à placer : une case par point, réponse attendue =
  * la mesure principale du point (`\frac{2\pi}{3}`), jamais écrite dans le

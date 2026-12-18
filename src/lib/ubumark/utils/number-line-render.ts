@@ -41,7 +41,7 @@ export const NL_LAYOUT = {
 } as const;
 
 /*
- * Largeur réelle (téléphone, `docs/wip/reponses-a-placer-progress.md` § 8) :
+ * Largeur réelle (téléphone, `docs/archive/wip/reponses-a-placer-progress.md` § 8) :
  * l'écran dessine la droite à la largeur de son conteneur, en px, sans viewBox
  * réduite. Marges, chiffres, points et traits gardent leur taille ; seul
  * l'écart entre graduations se resserre. Sans largeur : `SVG_WIDTH` (PDF, tests).

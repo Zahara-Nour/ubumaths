@@ -2,7 +2,7 @@
  * Diagramme en barres à construire — calcul pur
  * ==============================================
  *
- * ` ```barres ` + `placer:` (chantier `docs/wip/reponses-a-placer-progress.md`
+ * ` ```barres ` + `placer:` (chantier `docs/archive/wip/reponses-a-placer-progress.md`
  * § 17, 18) : l'élève monte chaque barre à construire ; la réponse de sa case
  * est la hauteur posée (`12`), `''` tant que la barre n'est pas construite.
  * Aimant à l'unité, même sur un axe gradué de 2 en 2 (lire l'échelle).

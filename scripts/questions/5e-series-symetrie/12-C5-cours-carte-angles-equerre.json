@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Angles",
+		"point": "5-056"
+	},
+	"title": "Cours : les angles de l'équerre",
+	"description": "Carte de cours : angle droit, 30° et 60° ou 45° et 45°, angles obtenus en accolant deux angles d'équerre",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quels angles mesurent les deux équerres ? Quels angles peut-on tracer avec elles ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Une équerre a toujours un **angle droit** ($90^\\circ$).",
+					"Ses deux autres angles mesurent $30^\\circ$ et $60^\\circ$, ou $45^\\circ$ et $45^\\circ$ : les trois angles font $180^\\circ$.",
+					"En accolant deux angles d'équerre, on trace d'autres angles : $45^\\circ + 30^\\circ = 75^\\circ$, $90^\\circ + 30^\\circ = 120^\\circ$… ; en plaçant l'un dans l'autre : $45^\\circ - 30^\\circ = 15^\\circ$.\n\n```figure\nfenetre: -0.5 ; 10.5 ; -0.8 ; 3.6\ndescription: Deux équerres : l'une a un angle droit et des angles de 30 et 60 degrés, l'autre un angle droit et deux angles de 45 degrés.\n---\nP = point(0, 0, visible=faux)\nQ = point(5, 0, visible=faux)\nR = point(0, 2.887, visible=faux)\npolygone(P, Q, R, remplissage=\"bleu\")\nangle(Q, P, R)\ntexte(3.7, 0.35, \"30°\")\ntexte(0.3, 2.0, \"60°\")\nS = point(6.5, 0, visible=faux)\nT = point(9.5, 0, visible=faux)\nU = point(6.5, 3, visible=faux)\npolygone(S, T, U, remplissage=\"orange\")\nangle(T, S, U)\ntexte(8.6, 0.35, \"45°\")\ntexte(6.8, 2.1, \"45°\")\n```"
+				]
+			},
+			"hint": "Une équerre a toujours un angle droit."
+		}
+	],
+	"testSpecs": []
+}

@@ -3,7 +3,7 @@
 	=======================================================================
 
 	L'élève monte les barres nommées par `placer:` (CP-072, CE1-088, CE2-082 ;
-	chantier `docs/wip/reponses-a-placer-progress.md` § 17, 18).
+	chantier `docs/archive/wip/reponses-a-placer-progress.md` § 17, 18).
 
 	- Axe vertical écrit par le prof (`axe:`), barres dessinées comme `StatChart`.
 	- Barre à construire pas encore montée : un trait en pointillés au pied de sa

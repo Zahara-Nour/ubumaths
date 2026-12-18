@@ -1,6 +1,6 @@
 /**
  * Point à placer sur le cercle trigonométrique — crans, réponse, juge, phrases
- * (chantier `docs/wip/cercle-trotteuse-progress.md` § 4 et § 6)
+ * (chantier `docs/archive/wip/cercle-trotteuse-progress.md` § 4 et § 6)
  *
  * 24 crans de π/12 ; la réponse de l'élève est le cran (`'8'`), la réponse
  * attendue la mesure principale écrite en LaTeX (`\frac{2\pi}{3}`), jugée

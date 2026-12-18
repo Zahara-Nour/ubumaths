@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-19, PR du lot #4263 mergée._
 
-- **État** : découpage et composition validés (David, 2026-12-19) ; phase 0 du lot proposée (19 neufs + erreurs
-  prévues de a69eb7f7, b05fcd29, ddf4a07c) · **Prochaine action** : validation de la phase 0, puis worktree
-  `series-5e-symetrie`, générateur `docs/wip/questions/series-5e-symetrie.py` · **En attente de David** : la phase 0 ·
-  **Pièges** : 0 chapitre de classe lié ; bilan de la partie 2 sous « perpendiculaires et parallèles » (pas de nœud
-  commun avec « Angles ») · **Worktree** : aucun (journal sur `main`).
+- **État** : lot mergé (#4263) : 19 modèles neufs et lot `symetrie-erreurs-5` sur `main` · **Prochaine action** :
+  après les deux écritures de David, migration de rangement (`migration-rangement.ts --nom 5_series_symetrie`) dans
+  le worktree de rangement, PR, `db:migrate` · **En attente de David** : `create-questions --publier` (chemin absolu
+  du worktree de rangement) et `update-published-questions --lot symetrie-erreurs-5 --publier` (dépôt principal) ·
+  **Pièges** : 0 chapitre de classe lié ; bilan de la partie 2 sous « perpendiculaires et parallèles » ·
+  **Worktree** : `ubumaths-wt-series-5e-symetrie-rangement` (`feat/series-5e-symetrie-rangement`).
 
 ---
 
@@ -184,3 +185,30 @@ David) :
 - b05fcd29 v1 (angle image = g) : 180 − g (« le demi-tour fait 180° » ; garde : g = 90 → g + 90), g + 180, 2g.
 - ddf4a07c v0 (45) : 90 (l'angle droit), 60, 30 (l'autre équerre).
 - ddf4a07c v1 (90 − a, a = 30 ou 60) : a (même angle), 180 − a (oubli de l'angle droit), 90.
+
+### Réponse de David (2026-12-19)
+
+« je valide » : phase 0 validée telle quelle.
+
+## Lot écrit (2026-12-19)
+
+- **19 modèles neufs** : `scripts/questions/5e-series-symetrie/`, générés par
+  [`questions/series-5e-symetrie.py`](questions/series-5e-symetrie.py). `question:specs --file` : 19/19 code 0, toutes
+  les specs vertes, aucun avertissement. Erreurs prévues des cases à saisie (A1 à A4) vérifiées par le générateur
+  sur **472 tirages** (aucune n'égale la bonne réponse ; deux erreurs de même valeur ont le même message).
+  Simulation de `create-questions` contre la prod : 19 à créer, 0 déjà en base.
+- **Écarts à la phase 0**, tous dans les erreurs prévues, faute de quoi deux erreurs tombaient sur la même valeur :
+  - A3 v1 (angle droit accolé) : 90 − y, 90 et y (gardée : y = 45 → 90) ; « angle plat » (180 − 90 − y) valait la
+    différence.
+  - A3 v2 (un angle dans l'autre) : « 180 − (x − y) » remplacée par « le grand angle seul » (elle valait x + y dès
+    x = 90).
+  - A1 : deux erreurs par case, comme annoncé.
+- **Erreurs prévues des publiés** (lot `symetrie-erreurs-5` de `scripts/update-published-questions.ts`, dossier
+  `scripts/questions/5e-series-symetrie-erreurs/`, instantané `5e-series-symetrie-publies/` du 2026-12-19) :
+  15 erreurs, 304 tirages vérifiés, `question:specs` vert sur les 3 ; simulation : specs d'erreur rouges sur le
+  contenu de prod, vertes sur les fichiers. Écart : a69eb7f7 v0 a 180 − a, 360 − a et 90 − a (gardée : a < 90 et
+  a ≠ 45) au lieu de « a + 90 », qui n'était pas une vraie erreur d'élève. Gardes : b05fcd29 v0 2a (w = a), v1
+  180 − g (g = 90) et 2g (g = 60).
+- **Essai local** : 19 brouillons créés en base locale (ids retirés des fichiers ensuite) ; figures vues dans Chrome
+  sur la page à cocher du lot (milieu codé, triangle et image, équerres, angles 1-2-3 de la carte, A4 v0 et v1 :
+  102° → 78°, 65° → 115°).

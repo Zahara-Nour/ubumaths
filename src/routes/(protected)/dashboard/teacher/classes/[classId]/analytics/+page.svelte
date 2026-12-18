@@ -2,12 +2,12 @@
 	Page conteneur — Analytics prof.
 
 	Onglets :
-	  📘 Connaissances : Widgets A + B + C + D + E
+	  📘 Connaissances : Widgets A + E, taux de réussite, C (régularité),
+	                     puis « Détail par élève » (Widget B : un élève × une branche)
 	  🎯 Compétences  : Widgets F + G
+	  Surveillance    : signalements anti-fraude
 
-	Widgets B et D sont des drill-downs : sélectionnent un élève dans la grille
-	courante. Pour l'instant on les rend visibles par défaut sur le 1er élève
-	disponible — l'interaction "click sur cellule pour focus" sera V2.1.
+	Widget D (histogramme des notes) retiré. Description : docs/systeme/analytique-prof.md.
 -->
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';

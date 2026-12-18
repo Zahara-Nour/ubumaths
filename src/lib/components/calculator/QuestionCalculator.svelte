@@ -4,8 +4,7 @@
 
 	Le modèle décide (décision 5, Q3) : `options.calculator` réglé par le prof,
 	sinon rien (K3-L3). Une valeur fausse ou des applications retirées ne
-	cassent pas la question (K3-L2, K3-E1). Masqué en production jusqu'à
-	l'essai de David (Q2).
+	cassent pas la question (K3-L2, K3-E1).
 
 	Léger : le panneau (registre, champ, clavier) ne se charge qu'à la première
 	ouverture. Ctrl + K ouvre et ferme (décision 8) ; une seule calculatrice

@@ -14,12 +14,12 @@
  *
  * Horloge à placer (une question) : `placer: 9 h 25` à la place de `heure:` —
  * un cadran sans aiguilles, l'élève les pose ; `case: N` est posée par le
- * générateur (chantier `docs/wip/reponses-a-placer-progress.md` § 13, 14).
+ * générateur (chantier `docs/archive/wip/reponses-a-placer-progress.md` § 13, 14).
  *
  * - `heure:` (obligatoire) : 1 à 4 heures séparées par `;`, écrites `9 h`,
  *   `9 h 30`, `9h5`, `9 h 30 min 15 s` ; heures de 0 à 23, minutes et secondes
  *   de 0 à 59. Des secondes écrites font dessiner la trotteuse (chantier
- *   `docs/wip/cercle-trotteuse-progress.md`).
+ *   `docs/archive/wip/cercle-trotteuse-progress.md`).
  * - Le reste est facultatif ; une clé inconnue ou une valeur hors liste est
  *   une erreur située, jamais un réglage ignoré.
  *

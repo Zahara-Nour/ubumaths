@@ -2,7 +2,7 @@
 	TrigPlacer — point(s) à placer sur le cercle trigonométrique (```trig + `placer:`)
 	==================================================================================
 
-	L'élève pose SES points sur le cercle (chantier `docs/wip/cercle-trotteuse-progress.md`
+	L'élève pose SES points sur le cercle (chantier `docs/archive/wip/cercle-trotteuse-progress.md`
 	§ 4 et § 6). Calqué sur le repère à placer (`CourbePlacer`).
 
 	- Le cercle montre ses repères (axes, 0, π/2, π, 3π/2) et 24 graduations sans

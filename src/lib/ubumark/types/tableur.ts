@@ -3,7 +3,7 @@
  * =======================
  *
  * Formule de tableur jugée en la recalculant (outil n° 105, chantier `outil-formule-tableur`,
- * journal `docs/wip/outil-formule-tableur-progress.md`). La grille s'affiche comme une feuille
+ * journal `docs/archive/wip/outil-formule-tableur-progress.md`). La grille s'affiche comme une feuille
  * de calcul ; chaque cellule `?` est une case où l'élève tape une formule.
  *
  * ```tableur

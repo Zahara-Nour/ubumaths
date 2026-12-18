@@ -2,7 +2,7 @@
  * Bloc ```courbe — escalier à construire (`construire N` sur la ligne d'une suite
  * récurrente) : analyse, réponse, juge, phrases, corrigé
  *
- * Spécification validée par David le 2026-11-28 (`docs/wip/outil-escalier-suite-progress.md`,
+ * Spécification validée par David le 2026-11-28 (`docs/archive/wip/outil-escalier-suite-progress.md`,
  * outil 48) : l'élève touche l'axe des abscisses pour u₁…u_N ; chaque terme est une case,
  * jugé depuis le terme précédent DE L'ÉLÈVE (u₀ pour le premier), marge = 3 % de la largeur.
  */
