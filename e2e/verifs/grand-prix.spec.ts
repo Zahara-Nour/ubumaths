@@ -17,6 +17,10 @@ import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock } from './helpers/verrou';
  * trébuchement (signalée seulement), puis sous la question en course individuelle
  * (signalée et sautée) ; compteur du prof.
  *
+ * Ambiance sonore (chantier grand-prix-son) : un espion posé sur Web Audio relève
+ * ce que joue le tableau (bips, trompette, fond, sabots, hourra, clameur,
+ * fanfare), reconnu à la durée de son fichier ; puis le bouton « Son ».
+ *
  * Décor, base LOCALE seulement : une classe « Grand Prix verifs » (eleve28,
  * eleve29), un modèle publié (copie figée de `tests/fixtures`), une série du prof.
  * Captures : `.captures/verifs/grand-prix/`.
@@ -35,7 +39,46 @@ const SHOTS = resolve('.captures/verifs/grand-prix');
 test.describe.configure({ mode: 'serial' });
 test.skip(process.env.VERIFS_URL !== undefined, 'serveur de dev et base locale seulement');
 
+/** Durée (s) de chaque fichier de static/sounds/grand-prix : l'espion reconnaît le son par elle */
+const SOUND_DURATIONS = { start: 5.3, fanfare: 8.4, cheer: 3.1, roar: 9.9, crowd: 24, hooves: 6.4 };
+
+// Types
+interface PlayedSound {
+	kind: 'osc' | 'buffer';
+	duration: number;
+	loop: boolean;
+}
+
 // Functions
+/** Relève chaque son joué par la page (oscillateur ou fichier), dans `window.__playedSounds` */
+function spyOnSounds(): void {
+	const played: PlayedSound[] = [];
+	(window as unknown as { __playedSounds: PlayedSound[] }).__playedSounds = played;
+	const bufferStart = AudioBufferSourceNode.prototype.start;
+	AudioBufferSourceNode.prototype.start = function (...args: Parameters<typeof bufferStart>) {
+		played.push({ kind: 'buffer', duration: this.buffer?.duration ?? 0, loop: this.loop });
+		return bufferStart.apply(this, args);
+	};
+	const oscillatorStart = OscillatorNode.prototype.start;
+	OscillatorNode.prototype.start = function (...args: Parameters<typeof oscillatorStart>) {
+		played.push({ kind: 'osc', duration: 0, loop: false });
+		return oscillatorStart.apply(this, args);
+	};
+}
+
+async function playedSounds(page: Page): Promise<string[]> {
+	const played = await page.evaluate(
+		() => (window as unknown as { __playedSounds?: PlayedSound[] }).__playedSounds ?? []
+	);
+	return played.map((p) => {
+		if (p.kind === 'osc') return 'beep';
+		const name = Object.entries(SOUND_DURATIONS).find(
+			([, seconds]) => Math.abs(seconds - p.duration) < 0.15
+		)?.[0];
+		return `${name ?? `?${p.duration.toFixed(2)}`}${p.loop ? ' (boucle)' : ''}`;
+	});
+}
+
 async function shoot(page: Page, name: string): Promise<void> {
 	mkdirSync(SHOTS, { recursive: true });
 	await page.screenshot({ path: join(SHOTS, `${name}.png`) });
@@ -151,6 +194,7 @@ test('une course entière : lancement, écuries, départ, trébuchement, arrivé
 
 		// 1. Le prof lance la course depuis « Mes séries »
 		const profContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+		await profContext.addInitScript(spyOnSounds);
 		const prof = await profContext.newPage();
 		await login(prof, TEACHER.email, TEACHER.password);
 		await prof.goto('/dashboard/teacher/series');
@@ -196,9 +240,14 @@ test('une course entière : lancement, écuries, départ, trébuchement, arrivé
 			(await prof.locator('section[aria-label="Tableau de la course"]').innerText()) ?? '';
 		expect(lobbyText).not.toMatch(/eleve2[89]/);
 
-		// 3. Départ
+		// 3. Départ : trois bips, la trompette sur « Partez ! », le fond de foule
+		await expect(prof.getByRole('button', { name: 'Son', exact: true })).toBeVisible();
 		await prof.getByRole('button', { name: 'Donner le départ' }).click();
 		await expect(prof.getByText('Arrivée')).toBeVisible();
+		await expect
+			.poll(() => playedSounds(prof), { timeout: 8_000 })
+			.toEqual(expect.arrayContaining(['beep', 'start', 'crowd (boucle)']));
+		expect((await playedSounds(prof)).filter((s) => s === 'beep')).toHaveLength(3);
 		await expect(a.getByRole('button', { name: 'Valider' })).toBeVisible();
 		await shoot(a, '06-eleve-question');
 
@@ -244,11 +293,19 @@ test('une course entière : lancement, écuries, départ, trébuchement, arrivé
 		await answerRight(b, raceId, studentIds[1], 2);
 		await prof.waitForTimeout(800);
 		await shoot(prof, '08-tableau-course');
+		// Des sabots à chaque foulée (filtrées), un hourra quand B prend la tête
+		expect(await playedSounds(prof)).toEqual(expect.arrayContaining(['hooves', 'cheer']));
 		await answerRight(b, raceId, studentIds[1], 1);
 
 		// 6. Arrivée : photo-finish, podium, questions difficiles
 		await expect(prof.getByText('Photo-finish')).toBeVisible();
 		await shoot(prof, '09-photo-finish');
+		const atFinish = await playedSounds(prof);
+		expect(atFinish).toEqual(expect.arrayContaining(['roar', 'fanfare']));
+		expect(
+			atFinish.filter((s) => s === 'roar'),
+			'une seule clameur'
+		).toHaveLength(1);
 		await prof.getByRole('button', { name: 'Voir le podium' }).click();
 		await expect(prof.getByText(/remporte le Grand Prix/)).toBeVisible();
 		await shoot(prof, '10-podium');
@@ -265,6 +322,15 @@ test('une course entière : lancement, écuries, départ, trébuchement, arrivé
 		await expect(a.getByText('foulées apportées')).toBeVisible();
 		await shoot(a, '12-eleve-bilan');
 		await expect(b.getByText('1re')).toBeVisible();
+
+		// 8. Son coupé : retenu après rechargement
+		await prof.getByRole('button', { name: 'Son', exact: true }).click();
+		await expect(prof.getByRole('button', { name: 'Son coupé' })).toBeVisible();
+		await prof.reload();
+		await expect(prof.getByRole('button', { name: 'Son coupé' })).toBeVisible();
+		await shoot(prof, '13-son-coupe');
+		await prof.getByRole('button', { name: 'Son coupé' }).click();
+		await expect(prof.getByRole('button', { name: 'Son', exact: true })).toBeVisible();
 
 		await profContext.close();
 	} finally {
