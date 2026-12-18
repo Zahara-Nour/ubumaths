@@ -370,6 +370,7 @@ tout site visité. Aucun contrat n'est conclu avec eux. Inscrits le 2026-12-18 (
 | **YouTube** (`www.youtube-nocookie.com`) | le lecteur d'une vidéo intégrée, sans cookie publicitaire | élève ou prof qui ouvre une page avec une vidéo                                                                   | `src/lib/extensions/video-extension.ts`                                                           |
 | **unpkg** (`unpkg.com`)                  | Swagger UI                                                | admin seul : la page `/dev/api` est réservée à l'administration en prod (`src/lib/server/reservedAreasHandle.ts`) | `src/routes/(protected)/dev/api/+page.svelte`                                                     |
 
+- La politique de confidentialité publique (§ 6.2) le dit en une phrase depuis le 2026-12-18.
 - **Google Fonts** n'en fait plus partie : la police du jeu Evoland est servie par Chiphre depuis le
   2026-12-18 (`@fontsource/press-start-2p`), et la CSP n'autorise plus `fonts.googleapis.com` ni
   `fonts.gstatic.com`.
