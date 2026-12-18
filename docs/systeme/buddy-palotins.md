@@ -422,7 +422,8 @@ le visiteur ni le prof ne telechargent son code). La zone se lit dans l'adresse
 - **Maison** : `BuddyWidget` (recree en passant de l'accueil a la Chatterie) : replique du retour
   ou de la semaine qui devient active (au montage, ou plus tard si la presence relue l'apporte ; une
   seule fete par widget), annonce de la
-  Chatterie ou salutation, repliques `idle` / `idle_lore` toutes les 45 a 90 s, etat
+  Chatterie (resume garde 10 minutes par l'onglet, voir
+  [mathoux.md](mathoux.md#le-palotin-gardien-de-la-chatterie)) ou salutation, repliques `idle` / `idle_lore` toutes les 45 a 90 s, etat
   au clic. La replique du retour dite, `onWelcomeBackSaid` l'efface : elle ne sera pas redite.
 - **Ecusson** (`PalotinBadge.svelte`) : blason immobile a la piece heraldique du Palotin (giron,
   pile, cotice), bouton « Appeler <nom> » de 44 px. Un clic fait entrer le Palotin avec son etat

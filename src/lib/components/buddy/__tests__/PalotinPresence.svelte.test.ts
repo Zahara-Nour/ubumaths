@@ -15,6 +15,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import PalotinPresence from '../PalotinPresence.svelte';
+import { forgetChatterieAnnouncement } from '../chatterie-announcement';
 import { LAST_PASSAGE_KEY, notifyBuddyActivity } from '../palotin-presence';
 import { playSeanceReaction, SEANCE_PASSAGE_DURATION } from '../seance-reactions';
 import { afterNavigate } from '$app/navigation';
@@ -138,6 +139,8 @@ async function settle(ms = 300) {
 }
 
 beforeEach(() => {
+	// Annonce gardée 10 min dans l'onglet : chaque test repart sans elle
+	forgetChatterieAnnouncement();
 	vi.mocked(afterNavigate).mockClear();
 	at('/dashboard/student/devoirs');
 	studentCache.hydrateBuddy(null);

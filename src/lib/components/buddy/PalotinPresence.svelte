@@ -232,7 +232,7 @@
 		}
 
 		if (!announcementPromise) {
-			announcementPromise = fetchChatterieAnnouncement().then((result) => {
+			announcementPromise = fetchChatterieAnnouncement(buddy?.student_id).then((result) => {
 				announcement = result;
 				return result;
 			});

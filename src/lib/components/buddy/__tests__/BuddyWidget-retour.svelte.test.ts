@@ -13,6 +13,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import BuddyWidget from '../BuddyWidget.svelte';
+import { forgetChatterieAnnouncement } from '../chatterie-announcement';
 import { BUBBLE_DURATION, GREETING_DELAY } from '../buddy-timing';
 import { studentCache } from '#lib/stores/studentDashboardCache.svelte.ts';
 import { buddyMessages } from '#lib/config/buddy-messages.ts';
@@ -69,6 +70,8 @@ function avatarSrc(): string {
 }
 
 beforeEach(() => {
+	// Annonce gardée 10 min dans l'onglet : chaque test repart sans elle
+	forgetChatterieAnnouncement();
 	pageState.url = new URL('http://localhost:5175/dashboard');
 	studentCache.hydrateBuddy(buddy);
 });
