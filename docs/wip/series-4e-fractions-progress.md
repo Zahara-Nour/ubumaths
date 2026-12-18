@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18._
+_Mis à jour le 2026-12-19._
 
-- **État** : lot mergé (#4257) ; simulations rejouées (12 à créer, 12 publiés à compléter) · **Prochaine action** :
-  après les deux écritures de David, migration de rangement dans le worktree de rangement, puis relecture · **En
-  attente de David** : `create-questions --publier` (worktree de rangement) et `update-published-questions --lot
-fractions-erreurs-4 --publier` (dépôt principal) · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
-  branche** : `ubumaths-wt-series-4e-fractions-rangement`, `feat/series-4e-fractions-rangement`.
+- **État** : 12 brouillons créés en prod (ids dans les fichiers de la branche de rangement) ; migration de
+  rangement commitée (test vert avec, 4 échecs sans), audit en cours · **Prochaine action** : PR de rangement,
+  `db:migrate` par David, relecture dans `/dev/modeles?noeud=4&statut=draft` · **En attente de David** :
+  `update-published-questions --lot fractions-erreurs-4 --publier` (dépôt principal) · **Pièges en cours** : 0
+  chapitre de classe lié · **Worktree / branche** : `ubumaths-wt-series-4e-fractions-rangement`,
+  `feat/series-4e-fractions-rangement`.
 
 ---
 
@@ -178,3 +179,5 @@ Bilans : chaque neuf évaluable y entre une fois au moins : partie 1 → C2, M1,
 - 2026-12-18 : #4257 mergée (un job de tests serveur relancé : `student-answer-safety.render.test.ts` arrêté à 300 s en
   CI, 43 s en local). Worktree de rangement ouvert ; simulations rejouées : 12 à créer, 12 cibles. Écritures demandées
   à David.
+- 2026-12-19 : 12 brouillons créés par David (C1 `5084cdd6` … M3 `077c297a`) ; migration
+  `20261218231551_questions_4_series_fractions_rangement_tags.sql` : test vert avec (873), 4 échecs sans.
