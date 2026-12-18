@@ -489,3 +489,61 @@ describe('item à marqueur large (« 10. ») : retrait de 4 espaces', () => {
 		expect(JSON.stringify(paragraphs[1])).toContain('"Suite du texte."');
 	});
 });
+
+// Écart V315 (2026-12-18) : un paragraphe écrit ENTRE deux sous-listes s'affichait après
+// la seconde (il était rangé avec ceux qui suivent toutes les sous-listes)
+describe('paragraphe entre deux sous-listes', () => {
+	/** Les enfants du premier item, en abrégé : `p:<texte>` ou `liste:<items>` */
+	function childrenOf(lines: string[]): string[] {
+		const item = parseList(lines)[0].items[0];
+		return item.children.map((child) =>
+			child.type === 'list'
+				? `liste:${flattenList(child).join(',')}`
+				: child.type === 'paragraph' && child.children[0].type === 'text'
+					? `p:${child.children[0].content}`
+					: child.type
+		);
+	}
+
+	it('reste entre elles', () => {
+		expect(
+			childrenOf(['1. Énoncé', '   - p', '   - q', '', '   On note X.', '', '   a) x', '   b) y'])
+		).toEqual(['p:Énoncé', 'liste:p,q', 'p:On note X.', 'liste:x,y']);
+	});
+
+	it('deux paragraphes, trois sous-listes, puis un paragraphe final', () => {
+		expect(
+			childrenOf([
+				'- Énoncé',
+				'  - p',
+				'',
+				'  Premier.',
+				'',
+				'  - q',
+				'',
+				'  Second.',
+				'',
+				'  - r',
+				'',
+				'  Fin.'
+			])
+		).toEqual(['p:Énoncé', 'liste:p', 'p:Premier.', 'liste:q', 'p:Second.', 'liste:r', 'p:Fin.']);
+	});
+
+	it('après une sous-sous-liste, le paragraphe du parent reste à sa place', () => {
+		expect(childrenOf(['- Énoncé', '  - p', '    - p1', '', '  Milieu.', '', '  - q'])).toEqual([
+			'p:Énoncé',
+			'liste:p,p1',
+			'p:Milieu.',
+			'liste:q'
+		]);
+	});
+
+	it('suivi d’un sous-item plus profond : à la fin, comme avant (rien de perdu)', () => {
+		expect(childrenOf(['- Énoncé', '  - p', '', '  Milieu.', '', '    - p1'])).toEqual([
+			'p:Énoncé',
+			'liste:p,p1',
+			'p:Milieu.'
+		]);
+	});
+});

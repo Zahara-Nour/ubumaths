@@ -7,9 +7,10 @@
  * schéma strict, specs vertes, une spec « correct » par variation, 50 tirages
  * par variation). Un modèle qui échoue reste en brouillon.
  * Aucun contrôle de catégorie : les modèles sont rangés dans l'arbre des notions
- * (`classification_node_id`), où plusieurs modèles cohabitent. Seul l'index unique
- * des anciens quadruplets (thème, domaine, sous-domaine, niveau) subsiste en base :
- * s'il refuse un lot, le paquet est signalé comme refus, pas comme plantage.
+ * (`classification_node_id`), où plusieurs modèles cohabitent ; l'index unique des
+ * anciens quadruplets (thème, domaine, sous-domaine, niveau) a été supprimé
+ * (migration `20261104224856_automaths_fin_ancienne_forme`). Une erreur de la base
+ * à l'écriture rend une 500.
  *
  * Repasser en brouillon : aucun contrôle.
  *
@@ -188,7 +189,7 @@ export async function publishTemplates(
 
 	const candidates = checked;
 
-	// 3. Écriture, vérifiée ligne à ligne
+	// 2. Écriture, vérifiée ligne à ligne
 	if (candidates.length === 0) return { published: [], refused };
 	if (simulation) {
 		return { published: candidates.map((row) => ({ id: row.id, title: row.title })), refused };

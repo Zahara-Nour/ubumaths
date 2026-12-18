@@ -249,10 +249,14 @@ export const PUT: RequestHandler = async ({ params, request, locals }) => {
 			throw err;
 		}
 
-		return Response.json({
-			success: false,
-			errors: ['Internal server error']
-		});
+		// 500 : une panne n'est pas un refus du modèle (le corps reste lu par l'éditeur)
+		return Response.json(
+			{
+				success: false,
+				errors: ['Internal server error']
+			},
+			{ status: 500 }
+		);
 	}
 };
 

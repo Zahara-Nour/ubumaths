@@ -522,6 +522,14 @@ describe('generateInstance avec cleanCoefficients — nom devant la formule', ()
 		expect(statementOf(formula, { cleanCoefficients: true })).toContain(`$${shown}$`);
 	});
 
+	// Écart V272 (2026-12-18) : une EXPRESSION après le nom gardait son 1 (« P : 1 x »)
+	it.each([
+		['P : {{c}}x+{{d}}', 'P : x'],
+		['(P) : {{a}}x^2+({{c}})x', '(P) : -x^2 + x']
+	])('expression après le nom : %s → %s', (formula, shown) => {
+		expect(statementOf(formula, { cleanCoefficients: true })).toContain(`$${shown}$`);
+	});
+
 	it('rien à nettoyer : le nom et la formule restent', () => {
 		const statement = statementOf('\\mathcal{P} : 2x+3y-z+4=0', { cleanCoefficients: true });
 		expect(statement).toContain('$\\mathcal{P} : 2x+3y-z+4=0$');
