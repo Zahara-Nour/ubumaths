@@ -114,7 +114,9 @@ performances et erreurs, contenus et activité des dernières 24 heures, tâches
   de son espace a une entrée : dans la barre, sur l'accueil (énigmes, Grand Prix, Czar), ou sur
   « Mon travail » (toutes les fiches, tous les contrôles, « Mes révisions »).
 - **Le prof, en début de cours** : « Auto-détecter » (ou la liste) pour la bonne classe, puis la
-  roue, les cartes VIP et les actions rapides au fil de l'heure. La classe choisie est retenue
+  roue, les cartes VIP et les actions rapides au fil de l'heure. Pour un jeu de classe, les
+  boutons **« Grand Prix »** et **« Czar »** de la même carte : choisir une série, et la course ou
+  la bataille se lance pour cette classe ; si une partie est déjà ouverte, le bouton y mène. La classe choisie est retenue
   **dans le navigateur** : sur un autre ordinateur, il faut la rechoisir.
 - **Le prof qui veut voir ses élèves de test** : « Mode Test » dans le bandeau ; la page se
   recharge.
@@ -279,6 +281,9 @@ s'ouvre par sa carte de « Mon travail » ou par un chapitre de cours.
   d'emploi du temps donnent un message.
 - **Boutons de classe** : la roue de la fortune (tirage d'un élève, `Wheel`) et cinq cartes VIP
   (`VipCardUseDialog` : Batman & Robin, Mathémagie, Jeu, Help !, Trou de mémoire).
+- **Jeux de classe** : boutons « Grand Prix » et « Czar » (grisés sans élève), qui montent
+  `ClassGameLauncher` pour la classe choisie : partie ouverte, sinon choix de la série puis
+  lancement ([grand-prix.md](grand-prix.md) § Les écrans). _Vérifié le 2026-12-18._
 - **Actions rapides** (`StudentQuickActionsTable`, une fois classe et période choisies) : le journal d'un élève s'ouvre avec
   `?depuis=accueil` et y revient.
 - Lien vers les decks SRS.

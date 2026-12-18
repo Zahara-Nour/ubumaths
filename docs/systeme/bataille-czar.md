@@ -84,7 +84,11 @@ elle : elle se fait en classe, à la fin de la bataille.
    **« Bataille contre le Czar »**. Le panier part tel quel, sans être enregistré : la bataille
    s'appelle alors « Ma série ». Les cartes de cours sont retirées (elles ne se corrigent pas) ; un
    panier qui n'a que des cartes de cours, ou plus de 500 questions, ne peut pas lancer de bataille
-   (la carte le dit) ; une série sans question à corriger est refusée au lancement.
+   (la carte le dit) ; une série sans question à corriger est refusée au lancement. Ou, depuis le
+   **tableau de bord** : bouton **« Czar »** de la carte « Ma classe ». Il demande quelle série
+   (les plus récentes en premier), puis ouvre la fenêtre de lancement, classe déjà choisie ; une
+   bataille déjà ouverte dans la classe s'ouvre tout droit, un Grand Prix en cours est signalé avec
+   un lien vers lui.
 2. Dans la fenêtre « Bataille contre le Czar » : la **classe**, la **longueur** (« Courte »,
    « Normale », « Longue ») et le **sablier** (5, 8 ou 12 min). La fenêtre annonce les PV prévus si
    toute la classe rejoint. Puis **« Ouvrir la bataille »**. Si la classe a déjà une bataille non
@@ -259,6 +263,10 @@ lien vers l'autre jeu ouvert) ; canal : `src/lib/czar/czar-channel.ts` (payloads
   Prix ouvert dans la classe (409 `openGame`) : message et lien « Aller au Grand Prix » ; le Grand
   Prix fait de même (« Aller à la bataille »). Panier de cartes de cours seulement ou de plus de
   500 questions : les deux cartes des jeux de classe sont indisponibles (`classGameDisabledReason`).
+- **Lancer du tableau de bord prof** : bouton « Czar » de la carte « Ma classe » →
+  `ClassGameLauncher` → `CzarLaunchDialog` (`initialClassId`) ; même chemin que le Grand Prix,
+  décrit dans [grand-prix.md](grand-prix.md) § Les écrans. Une bataille au sablier vide y mène
+  encore (le bouton Czar ne l'ignore pas, seul le Grand Prix passe outre). _Vérifié le 2026-12-18._
 - **Tableau projeté** `/dashboard/teacher/czar/[id]` (prof de la bataille) : attente (`CzarLobby` :
   `chiph.re/czar`, code, QR vers `/czar?code=…`, un bouclier par inscrit, PV prévus, « Lancer la
   bataille » dès un inscrit), bataille (`CzarBattlefield` : 3-2-1 « En garde ! » pour le décor —

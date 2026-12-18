@@ -48,6 +48,7 @@ verifie: 2026-12-11
 > [jeux-et-economie.md](jeux-et-economie.md) ; `api/admin/anti-fraud`,
 > `api/teacher/classes/[classId]/anti-fraud` → [srs.md](srs.md) ;
 > `api/teacher/classes/[classId]/analytics` et la page `analytics` → [analytique-prof.md](analytique-prof.md) ;
+> `api/teacher/classes/[classId]/class-game` → [grand-prix.md](grand-prix.md) ;
 > la page `classes/[classId]/carnet` et le bouton « Carnet de liaison » de la liste des classes →
 > [carnet-de-liaison.md](carnet-de-liaison.md) ;
 > `api/admin/elevate`, `api/admin/users/[id]/status`, `api/admin/users/[id]/password` → [auth.md](auth.md) ;
