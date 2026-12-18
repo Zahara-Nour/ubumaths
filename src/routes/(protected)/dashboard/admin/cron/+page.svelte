@@ -23,6 +23,7 @@
 		Activity
 	} from '@lucide/svelte';
 	import type { CronJobRun } from '#lib/server/validation/cron.ts';
+	import { getCronJobPath as getJobPath } from '#lib/config/cron-jobs.ts';
 
 	let { data } = $props();
 
@@ -154,24 +155,6 @@
 			default:
 				return { variant: 'outline' as const, class: '', icon: Clock, text: status };
 		}
-	}
-
-	function getJobPath(jobName: string): string {
-		const pathMap: Record<string, string> = {
-			auto_select_daily_riddle: '/api/cron/riddle-of-the-day',
-			deleted_account_files: '/api/cron/deleted-account-files',
-			carnet_de_liaison: '/api/cron/carnet-de-liaison',
-			private_lesson_invitations_purge: '/api/cron/invitations-cours-particulier',
-			// pg_cron jobs (triggered via RPC, not HTTP)
-			cleanup_all: 'rpc:run_cleanup_all',
-			cleanup_stale_trades: 'rpc:cleanup_stale_trades',
-			recalculate_minesweeper_ref_times: 'rpc:run_recalculate_minesweeper_ref_times',
-			cleanup_stuck_job_runs: 'rpc:cleanup_stuck_job_runs',
-			weekly_best_bonuses: 'rpc:run_weekly_best_bonuses',
-			weekly_rewards: 'rpc:run_weekly_rewards',
-			daily_summaries: 'rpc:run_daily_summaries'
-		};
-		return pathMap[jobName] ?? '';
 	}
 
 	// Actions
