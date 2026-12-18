@@ -483,6 +483,22 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 			TEST_TIMEOUT_MS
 		);
 
+		it('V261 : la vérification charge elle-même un paquet importé (numpy), sans exécution préalable', async () => {
+			const config: ExerciseValidationConfig = {
+				behavior: {
+					kind: 'unit_test',
+					function_name: 'square',
+					test_cases: [{ args: [3], expected: 9 }]
+				}
+			};
+			const result = await executor.validateExercise(
+				'import numpy as np\ndef square(n):\n    return int(np.square(n))\n',
+				config
+			);
+			expect(result.test_results[0].error).toBeUndefined();
+			expect(result.valid).toBe(true);
+		}, 120_000);
+
 		it(
 			"L173 : l'erreur d'un test caché ne laisse pas fuiter la valeur attendue",
 			async () => {

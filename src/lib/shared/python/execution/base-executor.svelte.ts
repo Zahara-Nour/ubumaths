@@ -64,7 +64,9 @@ interface PendingCompletion {
 interface PendingExerciseValidation {
 	resolve: (result: ExerciseValidationResult) => void;
 	reject: (error: Error) => void;
-	timeout: ReturnType<typeof setTimeout>;
+	timeout: ReturnType<typeof setTimeout> | undefined;
+	/** Délai de la validation elle-même, réarmé après un chargement de paquets */
+	timeoutMs: number;
 }
 
 // =============================================================================
@@ -76,6 +78,12 @@ const TIMEOUT_BUFFER_MS = 5000;
 
 /** Default exercise validation timeout when config.timeout_ms is omitted (ms) */
 const DEFAULT_EXERCISE_TIMEOUT_MS = 5000;
+
+/**
+ * Délai d'un chargement de paquets pendant une validation (V261) : le
+ * téléchargement de numpy ou sympy ne compte pas dans le délai de l'exercice.
+ */
+const PACKAGE_LOAD_TIMEOUT_MS = 60_000;
 
 /** Timeout for autocomplete requests (ms) */
 const AUTOCOMPLETE_TIMEOUT_MS = 500;
@@ -424,18 +432,26 @@ export abstract class BasePythonExecutor {
 				break;
 
 			case 'packages-loading':
+				if (this.pendingExerciseValidations.has(message.id)) {
+					this.armValidationTimeout(message.id, PACKAGE_LOAD_TIMEOUT_MS);
+				}
 				if (message.id === this.currentExecutionId) {
 					this.packagesLoading = message.packages;
 					this.loadingStage = `Chargement de ${message.packages.join(', ')}...`;
 				}
 				break;
 
-			case 'packages-loaded':
+			case 'packages-loaded': {
+				const pendingValidation = this.pendingExerciseValidations.get(message.id);
+				if (pendingValidation) {
+					this.armValidationTimeout(message.id, pendingValidation.timeoutMs);
+				}
 				if (message.id === this.currentExecutionId) {
 					this.packagesLoading = [];
 					this.loadedPackages = [...new Set([...this.loadedPackages, ...message.packages])];
 				}
 				break;
+			}
 
 			case 'plotly':
 				if (message.id === this.currentExecutionId) {
@@ -667,14 +683,8 @@ export abstract class BasePythonExecutor {
 			const id = `validate-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 			const timeoutMs = (config.timeout_ms ?? DEFAULT_EXERCISE_TIMEOUT_MS) + TIMEOUT_BUFFER_MS;
 
-			const timeout = setTimeout(() => {
-				if (this.pendingExerciseValidations.has(id)) {
-					this.pendingExerciseValidations.delete(id);
-					reject(new Error("Délai d'exécution dépassé"));
-				}
-			}, timeoutMs);
-
-			this.pendingExerciseValidations.set(id, { resolve, reject, timeout });
+			this.pendingExerciseValidations.set(id, { resolve, reject, timeout: undefined, timeoutMs });
+			this.armValidationTimeout(id, timeoutMs);
 
 			this.postToWorker({
 				type: 'validate-exercise',
@@ -684,6 +694,23 @@ export abstract class BasePythonExecutor {
 				...(contextId !== undefined ? { contextId } : {})
 			});
 		});
+	}
+
+	/**
+	 * (Ré)arme le délai d'une validation en attente : à l'envoi, pendant un
+	 * chargement de paquets (PACKAGE_LOAD_TIMEOUT_MS), puis après (délai de
+	 * l'exercice, compté de nouveau en entier).
+	 */
+	private armValidationTimeout(id: string, ms: number): void {
+		const pending = this.pendingExerciseValidations.get(id);
+		if (!pending) return;
+		clearTimeout(pending.timeout);
+		pending.timeout = setTimeout(() => {
+			if (this.pendingExerciseValidations.has(id)) {
+				this.pendingExerciseValidations.delete(id);
+				pending.reject(new Error("Délai d'exécution dépassé"));
+			}
+		}, ms);
 	}
 
 	/**

@@ -161,7 +161,7 @@ Aucun package tiers n'est préchargé. Avant chaque `execute`, le worker :
    - `matplotlib` → `setupMatplotlib()` (backend AGG, helpers `_chiphre_get_plot_base64`, suppression warning)
    - `plotly` → `setupPlotly()` (helpers `_chiphre_get_plotly_json`, `_chiphre_check_plotly_result`)
 
-`loadedPackages` est cumulatif sur la durée de vie du worker : un 2e `execute` qui importe NumPy ne recharge rien. Ce chargement a lieu avant `execute` et `debug-start` ; `validate-exercise` n'y passe pas.
+`loadedPackages` est cumulatif sur la durée de vie du worker : un 2e `execute` qui importe NumPy ne recharge rien. Ce chargement a lieu avant `execute`, `debug-start` et `validate-exercise` (code de l'élève, puis `reference_code` d'un `reference_solution` ; V261). Pendant une validation, le main thread suspend le délai de l'exercice le temps du chargement (`packages-loading` → délai de 60 s, `PACKAGE_LOAD_TIMEOUT_MS`), puis le réarme en entier à `packages-loaded` (`armValidationTimeout`, `base-executor.svelte.ts`).
 
 _Vérifié le 2026-12-08._
 
