@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, après #4238 (V265) et sa migration en prod._
+_Mis à jour le 2026-12-18, après #4238 (V265) et sa migration en prod._ Lot clos, journal archivé.
 
 - **État** : lot `python` terminé. #4231 (dix écarts) et #4238 (V265) mergées ; migration `20261218113209_carnet_copie_eleve.sql` appliquée en prod par `db:migrate` ; V265 barré au registre. Aucun worktree.
 - **Prochaine action** : rien dans ce lot. Le code de V265 part en prod au prochain `pnpm deploy:prod` (décision de David) ; à vérifier alors sur un vrai carnet assigné non verrouillé. Lot clos : verser le durable (fait dans `docs/systeme/python/README.md`) et archiver ce journal.
