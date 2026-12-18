@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-18, ch. 6 fait : les 6 chapitres de l'année ont leurs séries._
 
 - **État** : 6 modèles `1_GEN` en prod, 64 points reliés ; séries des 6 chapitres en prod (24, 23, 18, 17, 19, 21) ·
-  **Prochaine action** : aucune série à faire ; décider avec David du versement de ce journal (archive) ·
-  **En attente de David** : versement du journal d'année ? · **Pièges en cours** : les 6 modèles de chapitre sont en
+  **Prochaine action** : aucune série à faire ; archiver ce journal une fois les 6 modèles publiés et liés à une classe (David, 2026-12-18) ·
+  **En attente de David** : rien · **Pièges en cours** : les 6 modèles de chapitre sont en
   brouillon et liés à aucun chapitre de classe : les séries n'atteindront les élèves qu'une fois les modèles publiés
   et instanciés dans une classe · **Worktree / branche** : aucun (journal sur `main`).
 
