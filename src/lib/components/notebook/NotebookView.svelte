@@ -34,7 +34,8 @@
 		isReadonly = false,
 		isTeacher = false,
 		previewMode = false,
-		foreignStudentNotebook = false
+		foreignStudentNotebook = false,
+		checkpointNotebookId = null
 	}: {
 		notebookId?: string | null;
 		isReadonly?: boolean;
@@ -59,6 +60,11 @@
 		 * par `isForeignStudentNotebook`.
 		 */
 		foreignStudentNotebook?: boolean;
+		/**
+		 * Carnet sous lequel enregistrer les vérifications : le carnet d'origine
+		 * quand celui-ci est la copie d'un élève (V265). `null` : ce carnet.
+		 */
+		checkpointNotebookId?: string | null;
 	} = $props();
 
 	// Tout markdown rendu sous cette vue (cellules, checkpoints) est restreint
@@ -98,6 +104,8 @@
 
 		// Verrou AVANT le chargement : le store ne crée alors aucun worker
 		if (foreignStudentNotebook) notebook.lockExecution();
+		// Avant le chargement : `loadNotebook` lit déjà les vérifications.
+		notebook.checkpointNotebookId = checkpointNotebookId;
 
 		const loaded = await notebook.loadNotebook(notebookId);
 		if (loaded) {

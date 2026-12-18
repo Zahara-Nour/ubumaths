@@ -3,10 +3,11 @@
  * Load single Python notebook with full content
  */
 
-import { error } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { uuidSchema } from '#lib/server/validation/common.ts';
 import { isForeignStudentNotebook } from '#lib/utils/notebook-foreign-content.ts';
+import { findOrCreateStudentCopy } from '#lib/server/python/notebook-student-copy.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('(protected)/python-notebook/[id]/+page.server');
@@ -37,6 +38,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 			content,
 			author_id,
 			is_public,
+			source_notebook_id,
 			created_at,
 			updated_at,
 			profiles!python_notebooks_author_id_fkey (
@@ -95,6 +97,24 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		throw error(403, 'Accès interdit à ce notebook');
 	}
 
+	// V265 (décisions de David, 2026-12-18) : assignation non verrouillée →
+	// l'élève travaille dans SA copie, créée la première fois, retrouvée
+	// ensuite. À 50 carnets, le carnet du prof reste en lecture seule.
+	let copyLimitReached = false;
+	if (profile.role === 'student' && isAssigned && !isReadonly && !isOwner) {
+		let copy;
+		try {
+			copy = await findOrCreateStudentCopy(locals.supabase, user.id, notebook);
+		} catch (copyError) {
+			logger.error('Copie de l’élève impossible :', copyError);
+			throw error(500, 'Impossible d’ouvrir ta copie de ce carnet');
+		}
+		if (copy.kind === 'copy') {
+			throw redirect(303, `/python-notebook/${copy.id}`);
+		}
+		copyLimitReached = true;
+	}
+
 	// Carnet d'élève lu par un autre : rendu restreint, exécution interdite
 	// (décision de David, 2026-10-04 ; cf. `notebook-foreign-content.ts`)
 	const foreignStudentNotebook = isForeignStudentNotebook({
@@ -107,12 +127,21 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	const canEdit = isOwner;
 	const readonly = !canEdit || isReadonly;
 
+	// Copie d'élève ouverte par son élève : ses vérifications s'enregistrent
+	// sous le carnet d'origine (suivi du prof). Jamais pour un autre lecteur :
+	// il verrait les vérifications de tous les élèves sur le carnet d'origine.
+	const isStudentCopy = isOwner && notebook.source_notebook_id !== null;
+	const checkpointNotebookId = isStudentCopy ? notebook.source_notebook_id : null;
+
 	return {
 		notebook,
 		canEdit,
 		readonly,
 		isOwner,
 		foreignStudentNotebook,
-		userRole: profile.role
+		userRole: profile.role,
+		isStudentCopy,
+		checkpointNotebookId,
+		copyLimitReached
 	};
 };

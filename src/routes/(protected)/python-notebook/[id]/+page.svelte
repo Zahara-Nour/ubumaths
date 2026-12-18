@@ -5,7 +5,8 @@
 	import ShareNotebookDialog from '#lib/components/notebook/ShareNotebookDialog.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
-	import { Share2, BarChart3, Eye, Pencil } from '@lucide/svelte';
+	import { Alert } from '#lib/components/ui/alert/index.ts';
+	import { Share2, BarChart3, Eye, Pencil, Info } from '@lucide/svelte';
 
 	let { data } = $props();
 
@@ -36,6 +37,12 @@
 				<h1 class="text-2xl font-bold">{data.notebook.title}</h1>
 				{#if data.notebook.description}
 					<p class="mt-1 text-sm text-muted-foreground">{data.notebook.description}</p>
+				{/if}
+				{#if data.isStudentCopy}
+					<p class="mt-1 text-sm text-muted-foreground">
+						Ta copie de ce carnet : tes changements sont enregistrés pour toi, tes vérifications
+						sont transmises à ton {lore.entities.teacher}.
+					</p>
 				{/if}
 			</div>
 		</div>
@@ -68,6 +75,19 @@
 		{/if}
 	</div>
 
+	{#if data.copyLimitReached}
+		<Alert class="mb-4 border-primary/50 bg-primary/10">
+			<Info class="size-4 text-primary" />
+			<div class="ml-2">
+				<p class="text-sm font-medium text-foreground">Tu as déjà 50 carnets</p>
+				<p class="text-xs text-muted-foreground">
+					Supprimes-en un pour pouvoir travailler dans ce carnet. En attendant, il s’affiche en
+					lecture seule.
+				</p>
+			</div>
+		</Alert>
+	{/if}
+
 	<!-- Notebook — `{#key}`: SvelteKit reuses this page between two notebooks;
 	     one NotebookView (one store, one execution lock) per notebook. -->
 	{#key data.notebook.id}
@@ -77,6 +97,7 @@
 			isTeacher={isOwnerTeacher}
 			{previewMode}
 			foreignStudentNotebook={data.foreignStudentNotebook}
+			checkpointNotebookId={data.checkpointNotebookId}
 		/>
 	{/key}
 </div>
