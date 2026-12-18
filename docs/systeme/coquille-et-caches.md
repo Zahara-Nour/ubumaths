@@ -51,8 +51,9 @@ _Vérifié le 2026-12-08._
 
 - au premier Tab, un lien « Aller au contenu », caché hors focus, qui mène au `<main>` ;
 - un en-tête (`Header`) : gidouille et « Chiphre » (lien vers `/`), avatar (lien vers
-  `/dashboard`) ou bouton « Connexion », et sur ordinateur taille du texte, « Lecture facilitée »,
-  thème, plein écran ;
+  `/dashboard`) ou bouton « Connexion » (contour dans la couleur d'accent, pas de rouge : le rouge
+  est pour les erreurs et les suppressions), et sur ordinateur taille du texte, « Lecture
+  facilitée », thème, plein écran. Un trait fin le sépare de la page, sans ombre ;
 - sur ordinateur (`md` et plus), une barre d'icônes à gauche (`Sidebar`), en groupes séparés par
   un trait (`section` de chaque lien, `groupNavItems`) : Accueil | Automaths, Jeux | Python (élève,
   prof), Blocs, Exercices Blocs | Calculatrice, Atelier, Chiffrement, Constructions, Glossaire, Whiteboard (prof) |
