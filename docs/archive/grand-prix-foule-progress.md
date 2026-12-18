@@ -2,14 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : revue `code-reviewer` (Sonnet) faite et corrigée ; PR ouverte, CI surveillée par
-  `pnpm pr:merger`.
-- **Prochaine action** : merger à la CI verte, archiver ce journal (durable déjà dans
-  `docs/systeme/grand-prix.md` § Foule des tribunes).
-- **En attente de David** : rien.
-- **Pièges** : à l'arrivée, le tableau passait aussitôt à la photo-finish ; la piste reste
-  désormais ~4 s quand il y a un gagnant (sinon la fête de la foule ne se voit pas).
-- **Worktree** : `../ubumaths-wt-grand-prix-foule`, branche `feat/grand-prix-foule`.
+- **État** : chantier **clos**. PR #4259 mergée le 2026-12-19. Journal archivé ; le durable est
+  dans `docs/systeme/grand-prix.md` § Foule des tribunes.
+- **En attente de David** : `pnpm deploy:prod`, à sa demande, pour que les classes la voient.
+- **Pièges** : la piste reste 4 s à l'arrivée (`CELEBRATION_MS`) ; un test à l'écran qui attend la
+  photo-finish doit patienter plus de 5 s.
 
 ## Maquettes
 
