@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-18, phase 0 validée._
 
 - **État** : phase 0 **validée par David** (section « Décisions de David »), **rien codé**.
-- **Prochaine action** : mesure locale de départ (appels par retour à l'accueil), puis Q1
-  (Palotin gardé 10 min, petite PR), puis Q2.
+- **Prochaine action** : Q1 (Palotin gardé 10 min, petite PR), puis Q2. Mesure de départ
+  faite (section « Mesure de départ »).
 - **En attente de David** : rien.
 - **Pièges** : journaux de Supabase = données réelles d'élèves, chiffres agrégés seulement ici.
   La règle des badges vit dans `templateToBadge` (`curriculum-point-badge.ts`) : une copie en SQL
@@ -103,6 +103,34 @@ David suit les recommandations (« je te suis ») :
 - **Q3** : **seulement si la mesure après Q1 + Q2 le justifie**.
 - **Q4** : ordre validé (mesure → Q1 → Q2 → mesure → Q3 si utile) ; Chatterie entière en base
   hors chantier.
+
+## Mesure de départ (2026-12-18)
+
+**Décor** : base locale, serveur de dev du worktree (`b8d70f60b0`), élève fictif
+`student@local.test` (2de, aucune carte de révision), 3 retours à `/dashboard` joués par
+Playwright, serveur déjà chaud. Appels sortants vers la pile locale journalisés et rattachés à
+leur requête entrante (`globalThis.fetch` et `http.Server.prototype.emit` enveloppés par un
+module `NODE_OPTIONS=--import`, `AsyncLocalStorage`, hors dépôt). Durées = HTTP vu du serveur,
+base au repos : ordre de grandeur seulement. Identique aux 3 retours.
+
+| Requête du navigateur, par retour à l'accueil                | Appels à la base | Temps base cumulé |
+| ------------------------------------------------------------ | ---------------- | ----------------- |
+| `GET /dashboard` (page, tuile comprise)                      | 33               | ~0,7 s            |
+| `GET /api/student/mathoux` (**Palotin**)                     | **81**           | **~3,1 s**        |
+| 6 petits appels (cloche, messages, récompenses, présence, …) | 23               | —                 |
+| **Total**                                                    | **~137**         |                   |
+
+Détail du Palotin : 27 `question_template_points`, 22 `srs_card_stats`, 13
+`student_point_state`, 10 `curriculum_points`, 4 `classification_nodes`, 2 `auth/v1/user`, 3
+autres. Le Palotin pèse **à lui seul ~60 % des appels et ~80 % du temps base** d'un retour :
+Q1 est le plus gros levier. Dans `/dashboard`, la tuile ne compte que ~8 appels (5
+`srs_card_stats`, 3 `question_template_points`) ; le reste est la page elle-même (devoirs,
+profil, classe…). Un élève qui a des cartes ne change pas le nombre de paquets (découpés par
+ids de points), seulement leur poids.
+
+À noter, hors lot : chaque `POST /api/errors/log` (signalements Web Vitals « lent ») coûte 5
+appels à la base ; pendant un ralentissement, chaque élève en envoie plusieurs : la charge
+s'auto-entretient.
 
 Hors chantier, rappel : la machine Nano reste en manque de mémoire en permanence (forfait Pro +
 Micro : décision de David).
