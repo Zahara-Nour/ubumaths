@@ -1,0 +1,291 @@
+{
+	"rangement": {
+		"noeud": "Grandeurs et mesures > Angles",
+		"point": "5-056"
+	},
+	"title": "Accoler deux angles d'équerre",
+	"description": "Saisie : angle obtenu en accolant deux angles d'équerre, avec l'angle droit, ou en plaçant l'un dans l'autre ; erreurs : différence ou somme, angle plat, un seul angle",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On accole un angle de ${{x}}^\\circ$ d'une équerre et un angle de ${{y}}^\\circ$ d'une autre équerre, côte à côte, sans qu'ils se chevauchent.\n\nL'angle obtenu mesure $?^\\circ$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "30|45|60"
+				},
+				{
+					"name": "y",
+					"expression": "30|45|60"
+				}
+			],
+			"conditions": ["x!=y", "x+y!=90", "y!=2*x"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x+y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs(x-y)}}",
+							"message": "Les angles sont accolés, sans se chevaucher : on additionne leurs mesures.",
+							"label": "différence"
+						},
+						{
+							"answer": "{{eval:180-x-y}}",
+							"message": "Tu as calculé ce qui manque pour faire un angle plat : on cherche l'angle formé par les deux angles.",
+							"label": "angle plat"
+						},
+						{
+							"answer": "{{x}}",
+							"message": "Tu n'as gardé qu'un des deux angles.",
+							"label": "un seul angle"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les angles sont côte à côte : on additionne leurs mesures.",
+					"${{x}}^\\circ + {{y}}^\\circ = \\textcolor{{{color:primary.0}}}{{{eval:x+y}}^\\circ}$."
+				]
+			},
+			"hint": "Les deux angles se chevauchent-ils, ou sont-ils côte à côte ?"
+		},
+		{
+			"statement": "On accole l'angle droit d'une équerre et un angle de ${{y}}^\\circ$ d'une autre équerre, côte à côte, sans qu'ils se chevauchent.\n\nL'angle obtenu mesure $?^\\circ$.",
+			"variables": [
+				{
+					"name": "y",
+					"expression": "30|45|60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:90+y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:90-y}}",
+							"message": "Les angles sont accolés, sans se chevaucher : on additionne leurs mesures.",
+							"label": "différence"
+						},
+						{
+							"answer": "90",
+							"message": "Tu n'as gardé qu'un des deux angles.",
+							"label": "angle droit seul"
+						},
+						{
+							"answer": "{{if:y!=45|{{y}}|90}}",
+							"message": "{{if:y!=45|Tu n'as gardé qu'un des deux angles.|Tu n'as gardé qu'un des deux angles.}}",
+							"label": "autre angle seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les angles sont côte à côte : on additionne leurs mesures.",
+					"$90^\\circ + {{y}}^\\circ = \\textcolor{{{color:primary.0}}}{{{eval:90+y}}^\\circ}$."
+				]
+			},
+			"hint": "Les deux angles se chevauchent-ils, ou sont-ils côte à côte ?"
+		},
+		{
+			"statement": "On place un angle de ${{y}}^\\circ$ d'une équerre à l'intérieur d'un angle de ${{x}}^\\circ$ d'une autre équerre, avec un côté commun.\n\nL'angle obtenu mesure $?^\\circ$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "45|60|90"
+				},
+				{
+					"name": "y",
+					"expression": "30|45|60"
+				}
+			],
+			"conditions": ["y<x", "x!=2*y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x-y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x+y}}",
+							"message": "Un angle est placé dans l'autre : on retire le petit angle du grand.",
+							"label": "somme"
+						},
+						{
+							"answer": "{{x}}",
+							"message": "Tu n'as gardé qu'un des deux angles.",
+							"label": "grand angle seul"
+						},
+						{
+							"answer": "{{y}}",
+							"message": "Tu n'as gardé qu'un des deux angles.",
+							"label": "petit angle seul"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le petit angle est dans le grand : l'angle qui reste est leur différence.",
+					"${{x}}^\\circ - {{y}}^\\circ = \\textcolor{{{color:primary.0}}}{{{eval:x-y}}^\\circ}$."
+				]
+			},
+			"hint": "Les deux angles se chevauchent-ils, ou sont-ils côte à côte ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 105",
+			"variationIndex": 0,
+			"variables": {
+				"x": "45",
+				"y": "60"
+			},
+			"answers": ["105"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (différence) : 15",
+			"variationIndex": 0,
+			"variables": {
+				"x": "30",
+				"y": "45"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les angles sont accolés, sans se chevaucher : on additionne leurs mesures."
+			}
+		},
+		{
+			"description": "Erreur prévue (angle plat) : 105",
+			"variationIndex": 0,
+			"variables": {
+				"x": "30",
+				"y": "45"
+			},
+			"answers": ["105"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé ce qui manque pour faire un angle plat : on cherche l'angle formé par les deux angles."
+			}
+		},
+		{
+			"description": "Erreur prévue (un seul angle) : 30",
+			"variationIndex": 0,
+			"variables": {
+				"x": "30",
+				"y": "45"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé qu'un des deux angles."
+			}
+		},
+		{
+			"description": "Réponse juste : 135",
+			"variationIndex": 1,
+			"variables": {
+				"y": "45"
+			},
+			"answers": ["135"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (différence) : 60",
+			"variationIndex": 1,
+			"variables": {
+				"y": "30"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les angles sont accolés, sans se chevaucher : on additionne leurs mesures."
+			}
+		},
+		{
+			"description": "Erreur prévue (angle droit seul) : 90",
+			"variationIndex": 1,
+			"variables": {
+				"y": "30"
+			},
+			"answers": ["90"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé qu'un des deux angles."
+			}
+		},
+		{
+			"description": "Erreur prévue (autre angle seul) : 30",
+			"variationIndex": 1,
+			"variables": {
+				"y": "30"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé qu'un des deux angles."
+			}
+		},
+		{
+			"description": "Réponse juste : 60",
+			"variationIndex": 2,
+			"variables": {
+				"x": "90",
+				"y": "30"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue (somme) : 75",
+			"variationIndex": 2,
+			"variables": {
+				"x": "45",
+				"y": "30"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un angle est placé dans l'autre : on retire le petit angle du grand."
+			}
+		},
+		{
+			"description": "Erreur prévue (grand angle seul) : 45",
+			"variationIndex": 2,
+			"variables": {
+				"x": "45",
+				"y": "30"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé qu'un des deux angles."
+			}
+		},
+		{
+			"description": "Erreur prévue (petit angle seul) : 30",
+			"variationIndex": 2,
+			"variables": {
+				"x": "45",
+				"y": "30"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé qu'un des deux angles."
+			}
+		}
+	]
+}

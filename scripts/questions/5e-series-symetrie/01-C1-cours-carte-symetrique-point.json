@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Symétrie centrale",
+		"point": "5-054"
+	},
+	"title": "Cours : le symétrique d'un point par rapport à un point",
+	"description": "Carte de cours : O milieu de [AA'], demi-tour, alignés et même distance, symétrique de O",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Que veut dire « $A'$ est le symétrique de $A$ par rapport au point $O$ » ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"$A'$ est le **symétrique** de $A$ par rapport au point $O$ quand $O$ est le **milieu** du segment $[AA']$.",
+					"On passe de $A$ à $A'$ par un **demi-tour** autour de $O$ : c'est la **symétrie centrale** de centre $O$.",
+					"Les points $A$, $O$ et $A'$ sont **alignés**, et $OA = OA'$ : il faut les **deux**.",
+					"Le symétrique de $O$ est $O$ lui-même.\n\n```figure\nfenetre: 0 ; 10 ; 0 ; 6\ndescription: Les points A, O et A' sont alignés, et O est le milieu du segment [AA'].\n---\nA = point(1, 1.5, etiquette=\"bas\")\nO = point(5, 3, etiquette=\"bas\")\nAp = point(9, 4.5, etiquette=\"aucune\")\ntexte(9.25, 4.9, \"A'\")\nsegment(A, Ap)\nmarque_segment(A, O)\nmarque_segment(O, Ap)\n```"
+				]
+			},
+			"hint": "Pense à un demi-tour autour de $O$."
+		}
+	],
+	"testSpecs": []
+}
