@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, tri de la nuit du 2026-12-18 (PR `test/verifs-nuit-2026-12-18`, à merger)._
+_Mis à jour le 2026-12-18, tri de la nuit du 2026-12-18 mergé (#4221)._
 
 - **État** : nuit du 2026-12-18 triée : 2 rouges nouveaux (Chrome). `mathoux-decorations` sieste : décor du `db:neuf` (aucun Lunaire chez eleve14), test recalé, fichier vert. `cahier-pastilles-auto` : E107, laissé rouge.
 - **Prochaine action** : lire la nuit du 2026-12-19 : `mathoux-decorations` vert ; les rouges recalés par #4185 (`figures` #1341, `seances-paquet6` #2550 sous WebKit) toujours à surveiller (`seances-paquet6` #2550 rouge sur iPhone cette nuit, connu).
-- **En attente de David** : merger la PR du tri. #1748 (`operations`, E113) et E107 (`Entrée` sans ligne du cahier) restent rouges : à ne pas retrier.
+- **En attente de David** : rien. #1748 (`operations`, E113) et E107 (`Entrée` sans ligne du cahier) restent rouges : à ne pas retrier.
 - **Pièges en cours** : changer `profiles.grade` efface la déclaration d'âge (trigger du consentement). Le décor du `db:neuf` se lit en base, jamais en dur (races des Mathoux comprises). WebKit interdit de jour. Un second essai ne rejoue que le test rouge d'un bloc série : son rouge peut venir du test d'avant, non rejoué.
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-18` (`test/verifs-nuit-2026-12-18`), retiré par `pr:merger`.
+- **Worktree / branche** : aucun (celui du 2026-12-18 retiré par `pr:merger`) ; la nuit suivante crée `../ubumaths-wt-trier-nuit-<date>`.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
