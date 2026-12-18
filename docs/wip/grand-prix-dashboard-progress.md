@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : code, tests et doc faits sur `feat/grand-prix-dashboard` ; vérifié à l'écran (`e2e/verifs/grand-prix-dashboard.spec.ts`, captures `.captures/verifs/grand-prix-dashboard/`).
-- **Prochaine action** : PR ouverte, CI → merge (`pnpm pr:merger`).
-- **En attente de David** : rien.
+- **État** : PR #4249 mergée le 2026-12-18 (`1930f0e17d`) ; worktree et branche retirés. Pas encore en prod.
+- **Prochaine action** : `pnpm deploy:prod` (demandé par David le 2026-12-18), bloqué par 2 migrations d'autres sessions pas jouées en prod (`20261218122802` 5e relatifs, `20261218130756` 1re G exponentielles). Après la prod : clore le chantier (versement, archivage du journal).
+- **En attente de David** : qui joue `db:migrate` pour ces deux migrations.
 - **Pièges** : une seule partie ouverte par classe (Grand Prix OU Czar, ADR 0056) ; une bataille au sablier vide ne bloque pas un Grand Prix (règle de `launchRace`).
-- **Worktree** : `../ubumaths-wt-grand-prix-dashboard`, branche `feat/grand-prix-dashboard`.
+- **Worktree** : aucun (retiré au merge).
 
 ## Phase 0 (validée le 2026-12-18)
 
@@ -35,3 +35,4 @@ Porte choisie : **A**, des boutons **Grand Prix** et **Czar** dans la carte « M
 - 2026-12-18 — phase 0 validée (A, Czar aussi, récentes en premier).
 - 2026-12-18 — route `GET /api/teacher/classes/[classId]/class-game` (sous RLS, sans client service, aucune migration), `ClassGameLauncher`, boutons du dashboard, `initialClassId` sur les deux fenêtres de lancement. Tests : 32 unitaires/route verts, test à l'écran vert sur ordi-chrome (4 captures regardées). Docs : grand-prix, bataille-czar, tableaux-de-bord-et-navigation, comptes-classes-ecoles.
 - 2026-12-18 — revue : `security-auditor` sans finding (personne ne gagne ni ne perd d'accès ; 404 de classe = classe inconnue seulement, en mono-professeur) ; `code-reviewer` : 2 défauts corrigés dans `ClassGameLauncher` (navigation après « Annuler » pendant la lecture ; échec de `goto` invisible qui bloquait le bouton). Lecture des parties par le prof déjà couverte en intégration (`grand-prix-base.test.ts`, `czar-base.test.ts`).
+- 2026-12-18 — #4249 mergée. `deploy:prod --essai` arrêté par deux migrations d'autres chantiers non jouées en prod.
