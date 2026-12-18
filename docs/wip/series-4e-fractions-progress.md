@@ -4,10 +4,11 @@
 
 _Mis à jour le 2026-12-18._
 
-- **État** : découpage et composition validés (« oui », 2026-12-18) ; phase 0 du lot proposée · **Prochaine
-  action** : après le « oui », écrire le lot (worktree `series-4e-fractions`) · **En attente de David** : validation
-  de la phase 0 · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun (journal sur
-  `main`).
+- **État** : phase 0 validée (« je valide ») ; lot écrit, PR #4257 (CI en cours, `pr:merger` lancé) ·
+  **Prochaine action** : après le merge, worktree de rangement (`series-4e-fractions-rangement`), création des 12
+  brouillons et erreurs prévues des 12 publiés par David, migration de rangement · **En attente de David** : rien
+  avant le merge · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
+  `ubumaths-wt-series-4e-fractions`, `feat/series-4e-fractions`.
 
 ---
 
@@ -165,3 +166,12 @@ Bilans : chaque neuf évaluable y entre une fois au moins : partie 1 → C2, M1,
 - 2026-12-18 : chapitre retrouvé (6 points, 0 classe liée), inventaire, découpage et composition proposés (page à
   cocher).
 - 2026-12-18 : découpage et composition validés (« oui », réponses 1 à 4 : oui) ; phase 0 du lot proposée.
+- 2026-12-18 : phase 0 validée (« je valide »). Lot écrit
+  (`questions/series-4e-fractions.py`, dossier
+  `scripts/questions/4e-series-fractions/`) : 12 modèles, specs vertes ; simulation contre la prod : 12 à créer, 0
+  homonyme ; essai local (copie) : 12 brouillons, aperçu admin de C8, M2, M3 vu à 390 px, 0 erreur de console.
+  Erreurs prévues des 12 publiés (`questions/series-4e-fractions-erreurs.py`,
+  lot `fractions-erreurs-4`) : 66 509 tirages, gardes `{{if}}` (doublon inerte), 61 specs ajoutées, vertes ; seuls
+  `expectedErrors` et les specs ajoutées changent ; simulation d'`update-published-questions` : 12 cibles. Écarts à la
+  phase 0 : `23b29a15`, « division à l'envers » jamais entière, remplacée par « numérateur (dénominateur) du résultat
+  recopié » ; `f705befd` : signe faux, produit en croix, dénominateurs additionnés. `b2af6f39` : deux erreurs. PR #4257.
