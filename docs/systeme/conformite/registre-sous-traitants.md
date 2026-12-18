@@ -21,8 +21,8 @@ verifie: 2026-12-08
 > autres).
 
 > **Article RGPD** : Art. 28 - Sous-traitant
-> **Derniere mise a jour** : 2026-12-08
-> **Version** : 1.4
+> **Derniere mise a jour** : 2026-12-18
+> **Version** : 1.5
 
 ---
 
@@ -63,6 +63,7 @@ _Vérifié le 2026-12-08._
 | **Sentry**                             | Monitoring erreurs — **non utilise**             | Aucune (non branche)                                                          | USA + UE                        | Optionnel                   |
 | **Vercel** (Analytics, Speed Insights) | Mesure d'audience et de performance, sans cookie | Pages vues, métriques de chargement, agrégées                                 | USA + UE                        | DPA Vercel                  |
 | **HuggingFace**                        | Embeddings RAG (tuteur IA) — **non activé**      | Extraits de cours, **et le message de l'eleve** des qu'un extrait est lisible | USA                             | À conclure avant activation |
+| **jsDelivr, Plotly, YouTube, unpkg**   | Fichiers chargés par le navigateur (§ 3.7)       | Adresse IP et navigateur de l'élève ou du prof, rien d'autre                  | CDN mondiaux                    | Aucun (§ 3.7)               |
 
 Localisations et DPA : déclarations des fournisseurs (non vérifié le 2026-12-08), sauf la région des
 fonctions Vercel (`regions: ['cdg1']` dans `vite.config.ts`).
@@ -356,6 +357,25 @@ https://console.groq.com/docs/legal/customer-data-processing-addendum (en vigueu
 - **Avant de définir `HF_API_KEY`** : conclure le DPA, vérifier l'absence de conservation des
   données, mettre à jour ce registre et la page de confidentialité.
 
+### 3.7 Services chargés directement par le navigateur
+
+Ces services ne reçoivent aucune donnée envoyée par Chiphre : c'est le navigateur de l'élève ou du
+prof qui leur demande un fichier, et ils voient donc son **adresse IP** et son navigateur, comme
+tout site visité. Aucun contrat n'est conclu avec eux. Inscrits le 2026-12-18 (écart D49).
+
+| Service                                  | Ce qui est chargé                                         | Qui, quand                                                                                                        | Code                                                                                              |
+| ---------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| **jsDelivr** (`cdn.jsdelivr.net`)        | Pyodide (Python) et ses paquets ; compilateur Typst (PDF) | élève ou prof qui lance du Python ou fabrique un PDF                                                              | `src/lib/types/python-worker.ts`, `src/lib/typst/compiler/typst-compiler.ts`                      |
+| **Plotly** (`cdn.plot.ly`)               | la bibliothèque Plotly                                    | élève ou prof dont le code Python affiche un graphique Plotly                                                     | `src/lib/components/python/PythonOutput.svelte`, `src/lib/components/notebook/CellOutputs.svelte` |
+| **YouTube** (`www.youtube-nocookie.com`) | le lecteur d'une vidéo intégrée, sans cookie publicitaire | élève ou prof qui ouvre une page avec une vidéo                                                                   | `src/lib/extensions/video-extension.ts`                                                           |
+| **unpkg** (`unpkg.com`)                  | Swagger UI                                                | admin seul : la page `/dev/api` est réservée à l'administration en prod (`src/lib/server/reservedAreasHandle.ts`) | `src/routes/(protected)/dev/api/+page.svelte`                                                     |
+
+- **Google Fonts** n'en fait plus partie : la police du jeu Evoland est servie par Chiphre depuis le
+  2026-12-18 (`@fontsource/press-start-2p`), et la CSP n'autorise plus `fonts.googleapis.com` ni
+  `fonts.gstatic.com`.
+- Pyodide n'est pas servi par Chiphre : avec ses paquets (numpy, matplotlib…), il pèse des centaines
+  de Mo. Le compilateur Typst pèse 22 Mo (`typst_ts_web_compiler_bg.wasm`).
+
 ### 3.6 Sentry (Functional Software Inc.)
 
 | Attribut           | Valeur                                                     |
@@ -437,13 +457,14 @@ _Vérifié le 2026-12-08._
 
 ### Historique des modifications
 
-| Date       | Version | Modification                                                                                   |
-| ---------- | ------- | ---------------------------------------------------------------------------------------------- |
-| 2026-12-08 | 1.4     | Revérifié contre le code : Brevo pour tous les courriels, scopes, HuggingFace, cookies, `cdg1` |
-| 2026-11-03 | 1.3     | HuggingFace (non activé), Vercel Analytics, Supabase eu-west-3                                 |
-| 2026-01-16 | 1.2     | Strategie hybride: Brevo (parents) + Gmail (eleves)                                            |
-| 2026-01-16 | 1.1     | Ajout Brevo pour emails consentement parental                                                  |
-| 2026-01-16 | 1.0     | Creation initiale du registre                                                                  |
+| Date       | Version | Modification                                                                                     |
+| ---------- | ------- | ------------------------------------------------------------------------------------------------ |
+| 2026-12-18 | 1.5     | § 3.7 services chargés par le navigateur (D49) ; Google Fonts retiré ; `gmail.send` retiré (M73) |
+| 2026-12-08 | 1.4     | Revérifié contre le code : Brevo pour tous les courriels, scopes, HuggingFace, cookies, `cdg1`   |
+| 2026-11-03 | 1.3     | HuggingFace (non activé), Vercel Analytics, Supabase eu-west-3                                   |
+| 2026-01-16 | 1.2     | Strategie hybride: Brevo (parents) + Gmail (eleves)                                              |
+| 2026-01-16 | 1.1     | Ajout Brevo pour emails consentement parental                                                    |
+| 2026-01-16 | 1.0     | Creation initiale du registre                                                                    |
 
 _Vérifié le 2026-12-08._
 
