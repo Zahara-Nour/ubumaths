@@ -291,6 +291,9 @@ Pièges propres à ces modèles :
 - Réponse attendue de 5 chiffres ou plus (15 000√3) : jugée « forme non optimale » (espace des milliers) ; choisir des
   données qui la gardent sous 10 000. Commit du fichier des séries : le type `data` est refusé par commitlint
   (`feat(series): …`).
+- Fraction attendue dont le décimal exact a 6 chiffres après la virgule (1/64 = 0,015625 ; 0,135375) : la bonne
+  réponse rendue par `frac()` est jugée « forme non optimale » ; restreindre les tirages aux décimaux courts
+  (QCM à 3 ou 5 réponses, taux de 10 ou 20 %) et le sonder dans `question:specs` (Indépendance de 1re G, 2026-12-17).
 
 - Journal du chantier dans le dépôt principal : `git pull --rebase` **avant** de l'éditer. Édité sur un `main` en
   retard, il se bloque lui-même : le pre-commit refuse le commit (`main` en retard) et le pull refuse le fichier

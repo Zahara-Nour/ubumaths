@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, rangement appliqué en prod (#4223 mergée, `db:migrate` par David)._
+_Mis à jour le 2026-12-18, séries en prod, PR du fichier #4232 en CI._
 
-- **État** : 7 brouillons créés et rangés en prod (nœuds et points vérifiés) · **Prochaine action** : relecture
-  par David dans `/dev/modeles?noeud=1_GEN&statut=draft` (les 7 seuls brouillons du niveau), puis `publier-lot`
-  et `update-published-questions --lot series-1gen-independance` par David (dépôt principal), puis le fichier
-  des séries (worktree `series-1gen-independance-fichier`) · **En attente de David** : la relecture
-  · **Pièges** : P1 restreint aux décimaux courts ; 5 des 6 publiés sont `1_SPE` seuls · **Worktree** : aucun.
+- **État** : 19 séries en prod (18 du bloc « Je vérifie que j'ai compris » + 1 de Préparation), rattachées au modèle
+  de chapitre ; 7 modèles neufs publiés ; erreurs prévues de 6 publiés en prod · **Prochaine action** : merger
+  #4232 (`pnpm pr:merger 4232`), puis archiver ce journal (liens `questions/…` → `../../wip/questions/…`) · **En attente de David** : rien · **Pièges** : le modèle de chapitre n'a aucun
+  chapitre de classe lié (0 publication) · **Worktree** : `../ubumaths-wt-series-1gen-independance-fichier`
+  (retiré au merge).
 
 ---
 
@@ -148,3 +148,13 @@ générateur), après le « oui ».
   fe6f5606). Contrôle : seuls `expectedErrors` et les specs changent. Simulation : 6 cibles, specs vertes sur le
   fichier, rouges sur la prod (preuve). Restent sans erreur prévue deux variations **non retenues** : 22332630 v2,
   82e6baff v1.
+- 2026-12-18 : PR du lot #4219 mergée ; 7 brouillons créés en prod par David (worktree de rangement) ; migration
+  `20261218055024_questions_1_series_independance_rangement_tags` (#4223), `db:migrate` par David, rangement vérifié
+  (nœuds et points) ; relecture validée (« je valide ») ; `publier-lot` (7/7) et `update-published-questions`
+  (6/6, relus conformes) par David.
+- 2026-12-18 : fichier `scripts/series/chapitres/1_GEN-independance.json` (générateur
+  `questions/series-1gen-independance-fichier.py`) : 19 séries,
+  164 items (160 questions + 4 cartes). Simulation prod sans refus ; essai local (18 séries, la série « Deux épreuves
+  indépendantes · Cours » ôtée de la copie : 56a8a031 absent en local), relance sans écriture, page prof 0 erreur de
+  console. `--publier` par David : 19 enregistrées, 19 rattachées ; vérifié en prod (18 typées avec notion et
+  partie, 1 en Préparation). PR #4232. Aucune Préparation d'un autre niveau à compléter (la 1re G n'en précède aucun).
