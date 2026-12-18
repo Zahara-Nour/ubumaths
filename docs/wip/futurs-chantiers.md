@@ -109,8 +109,8 @@
 - **Outillage** (2026-11-22, issu d'`environnement-workflow`) : `pnpm pret` (avis : ne pas la faire),
   tsgo en CI, pistes à distance jamais retenues. Journal :
   [environnement-workflow](../archive/environnement-workflow-progress.md).
-- **Étude `etude-rust-wasm` : un moteur de calcul Rust/WASM pour l'Atelier ?** (2026-12-06, **en
-  attente de la clôture de `lois-post-bac`**). Conclusion provisoire : non. Reste à refaire les
+- **Étude `etude-rust-wasm` : un moteur de calcul Rust/WASM pour l'Atelier ?** (2026-12-06, **prête à
+  reprendre** : `lois-post-bac` est clos depuis le 2026-12-09). Conclusion provisoire : non. Reste à refaire les
   mesures machine au repos, par la tâche de nuit (relevé nocturne du corpus à poser d'abord, petite
   PR), puis à mesurer sur iPhone et à appliquer le critère chiffré du rapport (§ 7). Reprendre :
   `/reprendre etude-rust-wasm`. Journal : [etude-rust-wasm](etude-rust-wasm-progress.md) ; rapport :
