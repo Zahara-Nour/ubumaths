@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import {
 	createCrowdDirector,
+	OLA_BUSY_MS,
 	OLA_GAP_MS,
+	OLA_UP_BUSY_MS,
 	STAND_HOP_GAP_MS,
 	type CrowdScene,
 	type StandMood
@@ -77,6 +79,18 @@ describe('Grand Prix : la foule des tribunes (écuries)', () => {
 		// Après l'intervalle, une nouvelle ola
 		const later = crowd.lead(0, T0 + OLA_GAP_MS + 5);
 		expect(moods(later)).toEqual(['olaUp', 'ola', 'ola']);
+	});
+
+	it('une foulée ne coupe pas l’ola en cours, ni le rebond du meneur', () => {
+		const crowd = createCrowdDirector('teams', [0, 1, 2]);
+		crowd.lead(2, T0);
+		// Pendant la vague : ni l'autre tribune ni le meneur ne sautillent
+		expect(moods(crowd.stride(0, T0 + 700))).toEqual(['ola', 'ola', 'olaUp']);
+		expect(moods(crowd.stride(2, T0 + 700))).toEqual(['ola', 'ola', 'olaUp']);
+		// La vague passée, la tribune 0 sautille ; le meneur rebondit encore
+		expect(moods(crowd.stride(0, T0 + OLA_BUSY_MS))).toEqual(['hop', 'ola', 'olaUp']);
+		expect(moods(crowd.stride(2, T0 + OLA_BUSY_MS))).toEqual(['hop', 'ola', 'olaUp']);
+		expect(moods(crowd.stride(2, T0 + OLA_UP_BUSY_MS))).toEqual(['hop', 'ola', 'hop']);
 	});
 
 	it('dernière ligne droite : la tribune concernée debout, l’ola tourne en boucle ailleurs', () => {

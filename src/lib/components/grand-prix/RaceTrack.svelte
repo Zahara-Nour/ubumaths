@@ -7,7 +7,7 @@ noms d'écuries ou de course.
 -->
 <script lang="ts">
 	import { laneLetter, laneName, progressOf, leaderOf } from '#lib/grand-prix/display.ts';
-	import type { CrowdScene } from '#lib/grand-prix/race-crowd.ts';
+	import { crowdNoise as noise, type CrowdScene } from '#lib/grand-prix/race-crowd.ts';
 	import type { RaceFormat, RaceStanding } from '#lib/grand-prix/rules.ts';
 	import Horse from './Horse.svelte';
 	import RaceCrowd from './RaceCrowd.svelte';
@@ -57,12 +57,6 @@ noms d'écuries ou de course.
 			delay: `${(noise(i + 400) * 2.4).toFixed(2)}s`
 		}));
 	});
-
-	// Functions
-	function noise(i: number): number {
-		const x = Math.sin(i * 12.9898) * 43758.5453;
-		return x - Math.floor(x);
-	}
 </script>
 
 <div class="relative flex h-full flex-col">

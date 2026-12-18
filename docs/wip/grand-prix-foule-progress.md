@@ -2,11 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : code, tests (20 unitaires + écran `grand-prix.spec.ts`), doc système faits ; revue
-  `code-reviewer` en cours, puis PR.
-- **Prochaine action** : lire la revue `code-reviewer` (Sonnet) ; si la session a été vidée avant
-  son retour, la relancer sur `git diff origin/main...HEAD` ; corriger, ouvrir la PR,
+- **État** : revue `code-reviewer` (Sonnet) faite et corrigée ; PR ouverte, CI surveillée par
   `pnpm pr:merger`.
+- **Prochaine action** : merger à la CI verte, archiver ce journal (durable déjà dans
+  `docs/systeme/grand-prix.md` § Foule des tribunes).
 - **En attente de David** : rien.
 - **Pièges** : à l'arrivée, le tableau passait aussitôt à la photo-finish ; la piste reste
   désormais ~4 s quand il y a un gagnant (sinon la fête de la foule ne se voit pas).
@@ -48,3 +47,7 @@ Tableau projeté seulement (comme le son) ; aucun prénom ; la foule ne dépend 
   `RaceTrack` ; piste gardée 4 s à l'arrivée ; `grand-prix.spec.ts` étendu (tribunes, bulle, fête
   avant la photo-finish, foule mêlée en solo) : 3 verts sur `ordi-chrome`. Fanion descendu et
   liseré blanc après lecture des captures (lettre illisible sur une foule de même couleur).
+- 2026-12-19 : revue : une foulée coupait l'ola (→ `OLA_BUSY_MS` / `OLA_UP_BUSY_MS`, test) ;
+  foule figée entre deux évènements (→ ondulation après chaque réaction) ; bras levés à vie en
+  mouvement réduit (retiré) ; applaudir en `scale` (Safari) ; `crowdNoise` partagé. Course arrêtée
+  avec un meneur : fêtée comme une arrivée (réponse de David). `grand-prix.spec.ts` : 3 verts.

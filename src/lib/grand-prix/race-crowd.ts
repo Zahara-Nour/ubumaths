@@ -73,10 +73,20 @@ export interface CrowdDirector {
 export const STAND_HOP_GAP_MS = 600;
 /** Au plus une ola par intervalle (elle dure près de 2 s) */
 export const OLA_GAP_MS = 2500;
+/** Durée d'une ola sur tout le stade : une foulée ne la coupe pas */
+export const OLA_BUSY_MS = 2500;
+/** Ola puis rebonds de la tribune du meneur */
+export const OLA_UP_BUSY_MS = 4500;
 /** Humeurs qui durent : une foulée ne les interrompt pas */
 const SUSTAINED: ReadonlySet<StandMood> = new Set(['olaLoop', 'stand']);
 
 // Functions
+/** Pseudo-hasard stable (position des spectateurs, confettis) : rien ne bouge d'une image à l'autre */
+export function crowdNoise(i: number): number {
+	const x = Math.sin(i * 12.9898) * 43758.5453;
+	return x - Math.floor(x);
+}
+
 export function layoutOf(format: RaceFormat): CrowdLayout {
 	return format === 'teams' ? 'stands' : 'mixed';
 }
@@ -93,6 +103,8 @@ export function createCrowdDirector(
 					.map((teamIndex) => ({ teamIndex, mood: 'calm' as StandMood, beat: 0 }))
 			: [{ teamIndex: null, mood: 'calm', beat: 0 }];
 	const lastHop = new Map<number | null, number>();
+	/** Tribune occupée par une ola jusqu'à cet instant */
+	const busyUntil = new Map<number | null, number>();
 	let lastOla = Number.NEGATIVE_INFINITY;
 	let finalStretch = false;
 	let finished = false;
@@ -145,6 +157,7 @@ export function createCrowdDirector(
 			const stand = standFor(teamIndex);
 			if (finished || !known(teamIndex) || !stand || SUSTAINED.has(stand.mood)) return current;
 			const key = stand.teamIndex;
+			if (nowMs < (busyUntil.get(key) ?? Number.NEGATIVE_INFINITY)) return current;
 			if (nowMs - (lastHop.get(key) ?? Number.NEGATIVE_INFINITY) < STAND_HOP_GAP_MS) {
 				return current;
 			}
@@ -162,9 +175,14 @@ export function createCrowdDirector(
 				if (layout === 'stands' && stand.mood !== 'stand') set(stand, 'stand');
 			} else if (nowMs - lastOla >= OLA_GAP_MS) {
 				lastOla = nowMs;
-				for (const s of stands) set(s, layout === 'stands' && s === stand ? 'olaUp' : 'ola');
+				for (const s of stands) {
+					const up = layout === 'stands' && s === stand;
+					set(s, up ? 'olaUp' : 'ola');
+					busyUntil.set(s.teamIndex, nowMs + (up ? OLA_UP_BUSY_MS : OLA_BUSY_MS));
+				}
 			} else if (layout === 'stands') {
 				set(stand, 'olaUp');
+				busyUntil.set(stand.teamIndex, nowMs + OLA_UP_BUSY_MS);
 			}
 			current = snapshot(bubble(text, teamIndex), false, null, false);
 			return current;

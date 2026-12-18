@@ -8,7 +8,7 @@ l'appareil demande moins de mouvement.
 -->
 <script lang="ts">
 	import { laneLetter, silkOf } from '#lib/grand-prix/display.ts';
-	import type { CrowdScene, Stand } from '#lib/grand-prix/race-crowd.ts';
+	import { crowdNoise as noise, type CrowdScene, type Stand } from '#lib/grand-prix/race-crowd.ts';
 
 	interface Props {
 		scene: CrowdScene;
@@ -49,12 +49,6 @@ l'appareil demande moins de mouvement.
 	const columns = $derived(Math.max(4, Math.round(STADIUM_COLUMNS / scene.stands.length)));
 
 	// Functions
-	/** Pseudo-hasard stable : la foule ne change pas d'une image à l'autre */
-	function noise(i: number): number {
-		const x = Math.sin(i * 12.9898) * 43758.5453;
-		return x - Math.floor(x);
-	}
-
 	function fansOf(stand: Stand, position: number): Fan[] {
 		const fans: Fan[] = [];
 		for (let row = 0; row < ROWS; row++) {
@@ -215,17 +209,24 @@ l'appareil demande moins de mouvement.
 		animation: gp-sway 3.2s ease-in-out infinite;
 		animation-delay: var(--d);
 	}
+	/* Chaque réaction finie, la foule se remet à onduler */
 	.lean {
-		animation: gp-lean 1s ease-out both;
-		animation-delay: calc(var(--d) * 0.15);
+		animation:
+			gp-lean 1s ease-out both,
+			gp-sway 3.2s ease-in-out infinite;
+		animation-delay: calc(var(--d) * 0.15), calc(var(--d) * 0.15 + 1s);
 	}
 	.hop {
-		animation: gp-hop 0.45s ease-out both;
-		animation-delay: calc(var(--d) * 0.3);
+		animation:
+			gp-hop 0.45s ease-out both,
+			gp-sway 3.2s ease-in-out infinite;
+		animation-delay: calc(var(--d) * 0.3), calc(var(--d) * 0.3 + 0.45s);
 	}
 	.ola {
-		animation: gp-ola 1s ease-in-out both;
-		animation-delay: var(--w);
+		animation:
+			gp-ola 1s ease-in-out both,
+			gp-sway 3.2s ease-in-out infinite;
+		animation-delay: var(--w), calc(var(--w) + 1s);
 	}
 	.ola .gp-arm {
 		animation: gp-arms 1s ease-in-out both;
@@ -234,8 +235,9 @@ l'appareil demande moins de mouvement.
 	.olaUp {
 		animation:
 			gp-ola 1s ease-in-out both,
-			gp-jump 0.9s ease-out 2 both;
-		animation-delay: var(--w), calc(var(--w) + 1s);
+			gp-jump 0.9s ease-out 2 both,
+			gp-sway 3.2s ease-in-out infinite;
+		animation-delay: var(--w), calc(var(--w) + 1s), calc(var(--w) + 2.8s);
 	}
 	.olaUp .gp-arm {
 		animation: gp-arms-up 0.3s ease-out both;
@@ -263,13 +265,16 @@ l'appareil demande moins de mouvement.
 		animation-delay: var(--d);
 	}
 	.clap {
-		animation: gp-hop 0.35s ease-in-out 3 both;
-		animation-delay: calc(var(--d) * 0.2);
+		animation:
+			gp-hop 0.35s ease-in-out 3 both,
+			gp-sway 3.2s ease-in-out infinite;
+		animation-delay: calc(var(--d) * 0.2), calc(var(--d) * 0.2 + 1.05s);
 	}
+	/* Applaudir : bras courts, devant la poitrine */
 	.clap .gp-arm {
 		opacity: 1;
-		height: 11px;
-		y: 13px;
+		scale: 1 0.55;
+		translate: 0 7px;
 	}
 	.gp-flash {
 		opacity: 0;
@@ -387,11 +392,6 @@ l'appareil demande moins de mouvement.
 		}
 		.gp-bubble {
 			animation: none;
-			opacity: 1;
-		}
-		.olaUp .gp-arm,
-		.olaLoop .gp-arm,
-		.ola .gp-arm {
 			opacity: 1;
 		}
 	}

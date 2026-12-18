@@ -394,8 +394,15 @@ la hauteur, à la place de l'ancien ciel ; chrono et « Grand Prix » sur le toi
 - **Bulles** (« Vas-y C ! », « Allez C, allez ! », « On a gagné ! ») : une à la fois, aux temps
   forts seulement, s'effacent après 3 s.
 - **Arrivée vue en direct avec un gagnant** : la piste reste `CELEBRATION_MS` (4 s) avant la
-  photo-finish. Page rechargée après l'arrivée : photo-finish directement.
-- **Moins de mouvement** demandé : foule immobile, sans flashs ni confettis ; bulles fixes.
+  photo-finish. Page rechargée après l'arrivée : photo-finish directement. Une course **arrêtée
+  par le prof** a un gagnant dès qu'un cheval a avancé (celui qui a parcouru la plus grande part de
+  sa piste) : elle se fête comme une arrivée, comme le podium et le son le font déjà (décision de
+  David, 2026-12-18).
+- **Une ola n'est pas coupée** par une foulée : sa tribune ne sautille qu'après `OLA_BUSY_MS`
+  (2,5 s), `OLA_UP_BUSY_MS` (4,5 s) pour celle du meneur, qui rebondit après la vague. Chaque
+  réaction finie, la foule se remet à onduler.
+- **Moins de mouvement** demandé : foule immobile, sans flashs ni confettis ; une bulle reste
+  affichée jusqu'à la suivante.
 
 ## Annonces
 
