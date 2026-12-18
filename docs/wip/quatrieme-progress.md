@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18 : découpage validé, script de création remis à David._
+_Mis à jour le 2026-12-18 : modèles créés en prod, répartition des points proposée._
 
-- **État** : découpage en 15 chapitres validé (ordre, structure, titres recommandés) ; aucun modèle `4` en prod
-  encore · **Prochaine action** : après le passage du script, relire en lecture seule (15 modèles, ordre, six
-  sections chacun), noter les ids (§ Création en prod), puis proposer la répartition des points (validation 2) ·
-  **En attente de David** : passer le script de création dans l'éditeur SQL de Supabase · **Pièges en cours** :
-  aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 15 modèles `4` créés en prod et relus (§ Création en prod) ; répartition des points proposée
+  (§ Répartition des points) · **Prochaine action** : après la validation 2 et la réponse à la question d'accès,
+  migration de répartition (worktree `ubumaths-wt-chapitres-4e`, modèle : `..._chapter_template_points_3e.sql`) ·
+  **En attente de David** : validation 2 + question d'accès · **Pièges en cours** : modèles en `draft`, liés à
+  aucune classe · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -98,7 +98,58 @@ Raisons de l'ordre :
 - Pensée informatique : pas de chapitre, points répartis (validation 2). Automatisme 4-082 (somme des opposés)
   → ch. 1.
 
-## Création en prod
+## Création en prod (2026-12-18)
 
-Script (une transaction) remis à David le 2026-12-18 : 15 modèles `draft`, `grades = {4}`, ordre porté par
-`created_at` (2026-12-18 21:00:01 → 21:00:15 UTC), six sections chacun. En attente de passage.
+Script passé par David (une transaction) ; relu en lecture seule : 15 modèles `draft`, `grades = {4}`, ordre
+porté par `created_at` (2026-12-18 21:00:01 → 21:00:15 UTC), six sections chacun (Préparation · Le cours · Les
+exercices · Méthodes · Résumé · Bilan).
+
+| #   | id                                     | Titre                                                                       |
+| --- | -------------------------------------- | --------------------------------------------------------------------------- |
+| 1   | `d309350c-7716-4447-9b15-158a947ef82e` | Prévoir le signe : multiplier et diviser les relatifs                       |
+| 2   | `9a4fc290-6429-467e-ac4d-1baae392ac15` | Prendre une part d'une part : multiplier des fractions                      |
+| 3   | `4d905b7d-ceaa-4317-a5b4-90860f5b98c9` | Faire glisser une figure : la translation                                   |
+| 4   | `b2e6aae7-5556-4825-bfb4-0649622e9d8b` | Diviser par une fraction : l'inverse                                        |
+| 5   | `d1d3ccc6-a4dd-4e31-81aa-7bdb47cef369` | Abréger un produit répété : les puissances                                  |
+| 6   | `b95ee0da-4949-457f-9464-247fb935ad2e` | Suivre et remonter un calcul : les programmes de calcul                     |
+| 7   | `a0cd90ae-b8a5-4e48-a7d7-28f68abcf815` | Calculer une longueur dans un triangle rectangle : le théorème de Pythagore |
+| 8   | `80ac6ea5-c3cd-4dc5-8b40-c43dee7be090` | Transformer une expression : développer et factoriser                       |
+| 9   | `8aac489a-92a8-40c4-a6b0-0e21cc0d9b6f` | Comparer des séries : moyenne, médiane, étendue                             |
+| 10  | `3e0374bf-1041-440b-a4ff-581188f879b6` | Trouver l'inconnue : les équations du premier degré                         |
+| 11  | `202454c5-e192-44c3-a71f-9e31fd5d17d6` | Démontrer avec les milieux : droite des milieux et cercle circonscrit       |
+| 12  | `526e6420-98d8-400d-9f8b-01b0e0ccb960` | Comparer par un rapport : ratios et grandeurs quotients                     |
+| 13  | `15d159d6-b864-4c51-a3ca-3b0a578f899d` | Faire évoluer une quantité : les pourcentages                               |
+| 14  | `6cd052a2-227c-4c42-8364-21a46925bd2b` | Calculer ses chances : les probabilités                                     |
+| 15  | `c29f19a2-13fb-497d-b161-4f466c49135f` | Construire en pointe : pyramides et cônes                                   |
+
+Modèles en `draft`, sans chapitre de classe lié : leurs séries ne seront publiées nulle part tant qu'une classe
+n'est pas liée.
+
+## Répartition des points (proposée, en attente de validation)
+
+Rubriques entières → chapitre : Opérations sur les relatifs et son automatisme → 1 · Parallélogrammes et
+translations → 3 · Puissances → 5 · Fonctions → 6 · Racine carrée → 7 · Statistiques → 9 · Probabilités → 14 ·
+Représentation de l'espace → 15.
+
+Rubriques coupées (point par point) :
+
+- Nombres rationnels : 4-005, 4-006, 4-007, 4-008, 4-009, 4-074 → 2 ; 4-010, 4-011, 4-012, 4-013, 4-014 → 4.
+- Triangles : 4-034, 4-072, 4-035 → 7 ; 4-033, 4-036, 4-037, 4-038 → 11.
+- Calcul littéral : 4-021, 4-075, 4-022, 4-070, 4-023 → 8 ; 4-024, 4-025, 4-071, 4-026 → 10.
+- Proportionnalité : 4-052, 4-053, 4-054, 4-055, 4-059 → 12 ; 4-056, 4-057, 4-080, 4-058 → 13.
+
+Pensée informatique (transversale) :
+
+| Point | Contenu                                 | Ch. | Raison                                                               |
+| ----- | --------------------------------------- | --- | -------------------------------------------------------------------- |
+| 4-065 | Représenter des conditions simples      | 1   | « x < 0 ? » : la condition qui décide du signe                       |
+| 4-069 | Modifier un programme donné             | 3   | translater un tracé : ajouter la même valeur à x et à y du programme |
+| 4-067 | Manipuler une variable                  | 6   | la variable reçoit le résultat de chaque étape du programme          |
+| 4-066 | Écrire des instructions conditionnelles | 7   | « si AB² + AC² = BC² alors rectangle, sinon non » (réciproque)       |
+| 4-068 | Écrire un programme pour un problème    | 14  | simuler une expérience aléatoire répétée (4-050)                     |
+
+Laissés dans leur rubrique malgré un lien : 4-004, 4-073 (vocabulaire des enchaînements, lu dans un programme
+de calcul, ch. 6) ; 4-061 (remonter un programme, ch. 10) ; 4-021, 4-075 (formules, ch. 6 et 7) ; 4-035
+(réciproque et contraposée, ch. 11) ; 4-026 (conjecturer au tableur, informatique).
+
+Contrôle : 7 + 6 + 4 + 5 + 4 + 7 + 6 + 5 + 9 + 4 + 4 + 5 + 4 + 8 + 4 = 82 points.
