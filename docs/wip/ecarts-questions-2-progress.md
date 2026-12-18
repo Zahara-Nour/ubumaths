@@ -73610,3 +73610,9 @@ _Mis à jour le 2026-12-18, après les revues._
 
 - `security-auditor` (Opus) : rien de bloquant ni à corriger ; corps des 500 de L167 constant, gardes et Zod avant tout traitement. Défaut ancien hors lot → registre **L211** (`/api/questions/generate/[id]` : 200 + `err.message` brut sur exception).
 - `code-reviewer` (Sonnet) : prêt pour PR, deux mineurs laissés : (1) `hasZeroDenominator` ne lit pas l'expression d'une variable à `{{if:…}}`/`{{eval:…}}` : un `1/0` voulu dans une branche relancerait le tirage jusqu'à l'erreur « dénominateur nul » (aucun cas réel, erreur explicite) ; (2) `drawBreaksEval` essaie le marqueur brut, sans `normalizeAnswerExpression` (aucun cas concret).
+
+## CI de #4235 (2026-12-18)
+
+- Rouge 1 : garde `imports-lib-avec-extension` (import `#lib/…/tokenizer` sans `.ts` dans le test V272) → corrigé.
+- Rouge 2 : `put-publication-check.test.ts` (3 tests) attendait le refus de publier un modèle dont CERTAINS tirages cassent (`sqrt(a-8)`) ; avec L182 ces tirages sont refaits. **Décision de David (2026-12-18, option A)** : garder L182 ; la publication refuse seulement le modèle dont les nouveaux essais s'épuisent. Tests réécrits (`a` tiré dans 1..9, `sqrt(a-40)` : tout casse), plus un test « certaines valeurs → publié ».
+- Leçon : lancer `pnpm test:server` ENTIER avant le push (`src/routes` et `scripts` n'étaient pas couverts). Suite entière locale : 81 946 verts ; `ci-lint-fichiers` rouge sous charge seulement, vert seul ; `aucun-javascript-execute` rouge local seulement (dossier ignoré `__screenshots__/liste-paragraphe-entre-sous-listes.svelte.test.ts/`, capture de la preuve rouge de V315, nommé en `.ts`).
