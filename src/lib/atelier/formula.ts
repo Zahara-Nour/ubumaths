@@ -332,6 +332,16 @@ function readFormula(text: string, functionNames: readonly string[]): ReadFormul
 }
 
 /**
+ * La formule tire-t-elle au hasard (ALEA, même emboîté) ? Lue comme la grille la
+ * calcule : « alea » écrit entre guillemets ne compte pas (L166).
+ */
+export function drawsAtRandom(text: string, functionNames: readonly string[]): boolean {
+	if (!isFormula(text)) return false;
+	const read = readFormula(text, functionNames);
+	return read.ok && read.random;
+}
+
+/**
  * Le rang du prochain appel ALEA dans la formule en cours de lecture (lot 5) :
  * remis à zéro pour chaque formule ; la lecture, synchrone, suit toujours le
  * même ordre, donc un appel garde son rang — et son tirage.

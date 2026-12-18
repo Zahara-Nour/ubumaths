@@ -19,7 +19,8 @@ import { userEvent } from 'vitest/browser';
 import type { MathfieldElement } from 'mathlive';
 import WithAtelier from './harness/WithAtelier.svelte';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
-import { figureNatureOf, figureSummaryOf } from '#lib/atelier/card-state.ts';
+import { figureNatureOf } from '#lib/atelier/card-state.ts';
+import { constructionSummaryOf } from '#lib/atelier/construction.ts';
 import { isCurve, isPoint } from '#lib/atelier/types.ts';
 import { cardOf, openCardMenu } from './harness/function-card';
 import { onDesktopScreen } from './harness/desktop-screen';
@@ -60,7 +61,7 @@ function signOf(card: HTMLElement): string {
  * il ira dans les Propriétés de l'objet ; on lit le calcul en attendant.
  */
 function valueText(atelier: Atelier, name: string): string {
-	return figureSummaryOf(atelier.memory, name)?.text ?? '';
+	return constructionSummaryOf(atelier.memory, name)?.text ?? '';
 }
 /** La nature d'un objet de la figure (plus montrée sur la carte, cf. `valueText`). */
 function natureOf(atelier: Atelier, name: string): string {
@@ -102,7 +103,7 @@ describe('la carte d’un point', () => {
 		expect(fieldOf(card).getAttribute('aria-label')).toBe('Définition de A');
 		expect(natureOf(atelier, 'A')).toBe('point');
 		// Un point par coordonnées : pas de valeur, il la montre déjà
-		expect(figureSummaryOf(atelier.memory, 'A')).toBeNull();
+		expect(constructionSummaryOf(atelier.memory, 'A')).toBeNull();
 		// Ni nature ni mesure sous la ligne (2026-10-23)
 		expect(card.querySelector('.dessous')).toBeNull();
 		// G0 : un point ne va pas dans Graphe
@@ -147,7 +148,7 @@ describe('la carte d’un point', () => {
 		const { container } = await render(WithAtelier, { atelier });
 
 		const card = cardOf(container, 'I');
-		expect(figureSummaryOf(atelier.memory, 'I')).toBeNull();
+		expect(constructionSummaryOf(atelier.memory, 'I')).toBeNull();
 		expect(card.querySelector('.etat')?.textContent?.trim()).toBe('en attente');
 		expect(card.querySelector('.message')?.textContent ?? '').not.toBe('');
 	});
@@ -202,7 +203,7 @@ describe('la carte d’une courbe', () => {
 		expect(signOf(card)).toBe(':');
 		expect(fieldOf(card).getAttribute('aria-label')).toBe('Définition de d');
 		expect(natureOf(atelier, 'd')).toBe('droite');
-		expect(figureSummaryOf(atelier.memory, 'd')).toBeNull();
+		expect(constructionSummaryOf(atelier.memory, 'd')).toBeNull();
 	});
 
 	it('d = [(AB)] : « = » d’une construction, nature et équation réduite en gris', async () => {
