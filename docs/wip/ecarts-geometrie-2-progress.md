@@ -1,19 +1,19 @@
 ---
 title: Lot d'écarts geometrie-2
 date: 2026-12-18
-status: phase 0 posée, en attente de David
+status: corrigé, revue à faire
 ---
 
 # Lot d'écarts `geometrie-2`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, à l'ouverture._
+_Mis à jour le 2026-12-18, avant la revue._
 
-- **État** : 9 écarts vérifiés dans le code, tous encore vrais (V259, V260, L164, L165, L184, L185, L186, M70, C49). Rien codé.
-- **Prochaine action** : coder ce qui ne demande pas de décision (L164, L165, L185, M70, C49) ; puis V259, V260, L184, L186 selon les réponses de phase 0.
-- **En attente de David** : phase 0 de V259, V260, L184, L186 (questions ci-dessous).
-- **Pièges en cours** : MCP Supabase prod non connecté (jeton absent) : usages de `triangle_rectangle` en base non vérifiés.
+- **État** : les 9 écarts sont corrigés sur la branche, avec leurs tests (verts). `check:incremental` = 0 erreur, cliquet tenu. Rendu de V259 vu à l'écran (test client `GeometryCanvas.implicit-label`).
+- **Prochaine action** : revue (`code-reviewer` opus et `security-auditor`, car l'API des constructions change), puis PR, puis clôture du lot (registre, `ecarts-lots.md`, archivage).
+- **En attente de David** : L186, la pause de lecture doit-elle aussi raccourcir avec `@vitesse` ? Pour l'instant, défaut de Claude, non tranché : elle reste telle quelle.
+- **Pièges en cours** : `parallele(P, d)` a sans doute le même défaut que L185 quand P porte d. Cas voisin non relevé chez un élève : ni corrigé, ni inscrit au registre.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-geometrie-2` · `fix/ecarts-geometrie-2`.
 
 ## Phase 0 (2026-12-18)
@@ -24,5 +24,7 @@ _Mis à jour le 2026-12-18, à l'ouverture._
 - **L186** : `@vitesse(5)` raccourcit à peine les arcs : planchers fixes (déplacement 600 ms, tracé 1 s, pause 0,5 à 4 s). Proposé : diviser aussi ces planchers par la vitesse.
 
 ## Journal
+
+- 2026-12-18 : David suit les recommandations de la phase 0 (« je suis tes recos »). La pause de lecture de L186 reste ouverte. L184 a été fait par `geometry-expert` (voie « P sur la droite », 8 sous-étapes), L185 dans `builtins.ts` (`createHiddenPerpendicularPoint`).
 
 - 2026-12-18 : lot ouvert par `pnpm ecarts lancer`, écarts vérifiés.

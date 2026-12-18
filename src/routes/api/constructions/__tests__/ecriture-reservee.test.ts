@@ -176,6 +176,31 @@ describe('API constructions : seul le prof écrit', () => {
 		expect(inserted[0]).not.toHaveProperty('author_id');
 	});
 
+	// L165 : un script vide (ou fait d'espaces) n'est pas une construction.
+	it('POST par le prof avec un script vide → 400, rien inséré', async () => {
+		const { locals, inserted } = fakeLocals('teacher');
+		const status = await statusOf(() =>
+			POST({
+				locals,
+				request: jsonRequest({ ...NEW_CONSTRUCTION, dsl_script: '  \n ' })
+			} as never)
+		);
+		expect(status).toBe(400);
+		expect(inserted).toHaveLength(0);
+	});
+
+	it('PUT par le prof avec un script vide → 400', async () => {
+		const { locals } = fakeLocals('teacher');
+		const status = await statusOf(() =>
+			PUT({
+				locals,
+				params: { id: CONSTRUCTION_ID },
+				request: jsonRequest({ dsl_script: '' })
+			} as never)
+		);
+		expect(status).toBe(400);
+	});
+
 	it('PUT par le prof sur une construction sans auteur → 200', async () => {
 		const { locals } = fakeLocals('teacher');
 		const status = await statusOf(() =>

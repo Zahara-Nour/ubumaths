@@ -261,8 +261,9 @@ function assertPlainPaper(
 		}
 		return;
 	}
-	// Outil n° 45 (figure composée) : le croisement de deux traits joignant des points
-	// (les diagonales du carré) ; l'élève trace les traits, puis marque le point
+	// Outil n° 45 : le croisement de deux traits joignant des points (les diagonales du
+	// carré) ; l'élève trace les traits, puis marque le point. Venu des figures composées,
+	// il est admis aussi pour un point seul
 	const crossing = CROSSING_REGEX.exec(check.expression.trim());
 	if (crossing) {
 		const names = [crossing[2], crossing[3], crossing[5], crossing[6]];
@@ -493,8 +494,9 @@ function rotationFeedback(
  * Les points sont-ils faisables ? Erreur d'AUTEUR sinon : expression qui ne
  * se calcule pas ou ne donne pas un point, nom déjà pris, point déjà dans la
  * figure (rien à placer), hors de la fenêtre, hors des nœuds du quadrillage ou,
- * sans quadrillage, autre chose qu'un symétrique (l'élève ne pourrait pas
- * l'atteindre), deux points au même endroit.
+ * sans quadrillage, un point que l'élève ne peut pas construire avec ses instruments
+ * (`assertPlainPaper` : symétrique, milieu, centre du cercle circonscrit, 4e sommet,
+ * rotation, homothétie, translation, croisement de traits…), deux points au même endroit.
  *
  * `stepLines` (figure composée, outil n° 99) : le point coupe deux droites d'étapes d'avant,
  * gardées à leur étape ; seul ce cas accepte `intersection(<droite>, <droite>)`.

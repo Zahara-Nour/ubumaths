@@ -2097,7 +2097,7 @@ export function implicitCurveToSVG(
 	figure: Figure,
 	transformer: CoordinateTransformer,
 	dims: { width: number; height: number }
-): { paths: string[] } | null {
+): { paths: string[]; labelPos: { x: number; y: number } } | null {
 	const el = figure.getElementById(id);
 	if (!el || el.type !== 'implicitCurve') return null;
 
@@ -2112,12 +2112,18 @@ export function implicitCurveToSVG(
 
 	const curves = marchingSquares(el.compiledFn, viewport);
 	const paths: string[] = [];
+	// Le nom se pose sur la courbe : au point du milieu du plus long morceau tracé.
+	let longest: SampledCurve | null = null;
 	for (const curve of curves) {
 		const path = curveToSVGPath(curve, (p) => transformer.mathToSvg(p.x, p.y));
-		if (path) paths.push(path);
+		if (!path) continue;
+		paths.push(path);
+		if (!longest || curve.points.length > longest.points.length) longest = curve;
 	}
+	if (!longest || paths.length === 0) return null;
 
-	return paths.length > 0 ? { paths } : null;
+	const mid = longest.points[Math.floor(longest.points.length / 2)];
+	return { paths, labelPos: transformer.mathToSvg(mid.x, mid.y) };
 }
 
 /**
