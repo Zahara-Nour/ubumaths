@@ -1,20 +1,18 @@
 ---
 title: Lot d'écarts geometrie-2
 date: 2026-12-18
-status: corrigé, revue à faire
+status: fini (#4242)
 ---
 
 # Lot d'écarts `geometrie-2`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, après la revue._
+_Mis à jour le 2026-12-18, après #4242._
 
-- **État** : les 9 écarts sont corrigés sur la branche, avec leurs tests (verts). `check:incremental` = 0 erreur, cliquet tenu. Rendu de V259 vu à l'écran (test client `GeometryCanvas.implicit-label`).
-- **Prochaine action** : PR, CI, merge, puis clôture du lot (registre, `ecarts-lots.md`, archivage). Revue faite : audit de sécurité sans finding ; points de la revue de code corrigés (planchers de `@vitesse` < 1, `pointillés`, conseil en radians, `angle=90` gardé compatible).
+- **État** : lot fini. Les 9 écarts sont corrigés par #4242 (mergée), barrés au registre, et le journal est archivé.
 - **En attente de David** : L186, la pause de lecture doit-elle aussi raccourcir avec `@vitesse` ? Pour l'instant, défaut de Claude, non tranché : elle reste telle quelle.
-- **Pièges en cours** : prod non lue (MCP Supabase refusé) : usages de `triangle_rectangle` inconnus, d'où `angle=90` gardé compatible. `parallele(P, d)` a sans doute le même défaut que L185 quand P porte d. Cas voisin non relevé chez un élève : ni corrigé, ni inscrit au registre.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-geometrie-2` · `fix/ecarts-geometrie-2`.
+- **À savoir** : prod non lue (MCP Supabase refusé) ; `triangle_rectangle(…, angle=90)` donne le même triangle qu'avant. `parallele(P, d)` quand P porte d : cas voisin non relevé, laissé.
 
 ## Phase 0 (2026-12-18)
 
