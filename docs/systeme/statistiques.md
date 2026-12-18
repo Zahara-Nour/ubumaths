@@ -297,9 +297,8 @@ Toutes rendent leurs moments sous la forme `RandomVariableLaw` : `expectation` e
   [lois-post-bac](../archive/wip/lois-post-bac/lois-post-bac-progress.md), PR L1a, 2026-12-06) : flottants, mêmes
   quatre fonctions pour chaque loi — masse ou densité, queues (`…Tails` : P(X ⩽ x) et
   P(X > x)), encadrement (`…Probability`, `null` : pas de borne), quantile (`…Quantile`,
-  `Tail` = `lower` | `upper`). Plafonds `POISSON_MAX_LAMBDA`, `STUDENT_MAX_DF`,
-  `CHI_SQUARED_MAX_DF`, `BINOMIAL_FLOAT_MAX_N` (10⁶) ; les trois premiers ne sont lus par aucun
-  code : le parseur du bloc borne λ et ν par sa propre constante `POST_BAC_MAX_PARAMETER` (10⁶).
+  `Tail` = `lower` | `upper`). Plafonds : `BINOMIAL_FLOAT_MAX_N` (10⁶) ; λ et ν
+  sont bornés à 10⁶ par le seul parseur du bloc (`POST_BAC_MAX_PARAMETER`).
   Lois discrètes : une borne non entière
   est ramenée aux entiers qu'elle encadre (P(X ⩽ 2,5) = P(X ⩽ 2), P(X ⩾ 2,5) = P(X ⩾ 3)). Au bloc
   ```loi et dans l'Atelier depuis la PR L1b (2026-12-06) : `X ~ P(λ)`, `T ~ T(ν)`,

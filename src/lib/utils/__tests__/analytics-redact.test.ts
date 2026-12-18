@@ -34,6 +34,20 @@ describe('redactSecretUrl', () => {
 		);
 	});
 
+	it('masque le jeton du consentement parental (L175)', () => {
+		const uuid = '3f2b8c1e-9a4d-4e6f-8b7a-1c2d3e4f5a6b';
+		expect(redactSecretUrl(`https://chiph.re/consent/${uuid}?/approve`)).toBe(
+			'https://chiph.re/consent/[token]?/approve'
+		);
+		expect(redactSecretUrl(`/consent/${uuid.toUpperCase()}`)).toBe('/consent/[token]');
+		expect(redactSecretUrl('https://chiph.re/consent/success')).toBe(
+			'https://chiph.re/consent/success'
+		);
+		expect(redactSecretUrl('https://chiph.re/dashboard/teacher/consent')).toBe(
+			'https://chiph.re/dashboard/teacher/consent'
+		);
+	});
+
 	it('laisse les autres adresses intactes', () => {
 		expect(redactSecretUrl('https://chiph.re/parents')).toBe('https://chiph.re/parents');
 		expect(redactSecretUrl('https://chiph.re/dashboard/student/carnet')).toBe(

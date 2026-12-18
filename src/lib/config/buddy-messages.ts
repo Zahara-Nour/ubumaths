@@ -11,10 +11,6 @@ export type BuddyMessageContext =
 	| 'incorrect'
 	| 'idle'
 	| 'idle_lore'
-	| 'streak_3'
-	| 'streak_7'
-	| 'streak_14'
-	| 'streak_30'
 	/**
 	 * Retour après une pause (21 jours ou plus sans passage), fêté après la 1re
 	 * activité : joyeux, jamais la durée ni l'absence (R2, chantier `regularite`)
@@ -35,18 +31,6 @@ export type BuddyMessageContext =
 	 */
 	| 'long_struggle_won'
 	| 'level_up'
-	| 'theme_fractions'
-	| 'theme_geometry'
-	| 'theme_algebra'
-	| 'theme_calcul_mental'
-	| 'theme_proportions'
-	| 'theme_statistiques'
-	| 'theme_nombres'
-	| 'theme_equations'
-	| 'vip_card_common'
-	| 'vip_card_rare'
-	| 'vip_card_epic'
-	| 'vip_card_legendary'
 	| 'onboarding'
 	/** Fin de séance : le Palotin a gagné des pansées */
 	| 'session_gain'
@@ -134,26 +118,6 @@ const giron: BuddyMessages = {
 		'En Lituanie, on a suivi une carte ! Elle menait à un arbre ! Juste un arbre !',
 		'Cornegidouille, les gidouilles font du bruit dans ma tête ! Ça m’empêche de dormir !'
 	],
-	streak_3: [
-		'Trois d’affilée ! Tu chauffes !',
-		'Série lancée ! Continue !',
-		'Trois coups parfaits ! Ça démarre fort !'
-	],
-	streak_7: [
-		'Sept d’affilée ! Tu deviens dangereux !',
-		'La série est monstrueuse !',
-		'Sept victoires ! Le combat est à toi !'
-	],
-	streak_14: [
-		'Quatorze ! Là c’est du lourd !',
-		'Tu ne rates plus rien !',
-		'Par ma chandelle verte, quelle série !'
-	],
-	streak_30: [
-		'Trente ! C’est une légende !',
-		'Le jeu s’incline devant toi !',
-		'Cornegidouille, t’es intouchable !'
-	],
 	return_after_pause: [
 		'Te revoilà dans la course ! On fonce !',
 		'Ça repart, et ça repart fort ! Bienvenue !',
@@ -206,33 +170,6 @@ const giron: BuddyMessages = {
 		`${LEVEL} 19 ! Presque au sommet !`,
 		`${LEVEL} 20 ! Légende vivante !`
 	],
-	theme_fractions: [
-		'Les fractions ? On découpe et on domine !',
-		'Ça part en morceaux, mais on contrôle tout !'
-	],
-	theme_geometry: [
-		'Les figures ? On les plie comme on veut !',
-		'Angles et formes, ça va chauffer !'
-	],
-	theme_algebra: ['Les lettres ? On les dresse !', 'Bienvenue dans la jungle des x !'],
-	theme_calcul_mental: ['Calcul mental ! Vitesse max !', 'Pas de brouillon, que du réflexe !'],
-	theme_proportions: [
-		'Les proportions ? Tout est question d’équilibre !',
-		'On ajuste et ça tombe juste !'
-	],
-	theme_statistiques: [
-		'Les stats ? On lit entre les chiffres !',
-		'Moyennes et données, on analyse !'
-	],
-	theme_nombres: ['Les nombres ? C’est notre terrain !', 'On dompte les chiffres un par un !'],
-	theme_equations: ['Les équations ? On traque l’inconnue !', 'On isole et on gagne !'],
-	vip_card_common: ['Carte commune ! Ça commence !', 'Un petit bonus, on prend !'],
-	vip_card_rare: [
-		'Carte rare ! Là ça devient intéressant !',
-		'Joli tirage ! On monte en puissance !'
-	],
-	vip_card_epic: ['Carte épique ! Ça rigole plus !', 'Boom ! Gros bonus en vue !'],
-	vip_card_legendary: ['Carte légendaire ! Respect !', 'Cornegidouille, jackpot total !'],
 	onboarding: [
 		'Hé ! Moi c’est Giron ! On va cogner des maths !',
 		'Je suis Giron, j’adore les défis ! On fonce !',
@@ -325,26 +262,6 @@ const pile: BuddyMessages = {
 		'La chandelle verte éclaire peu, mais elle donne l’impression de comprendre.',
 		'Cornegidouille, même les maths ici semblent un peu étranges.'
 	],
-	streak_3: [
-		'Trois réussites d’affilée, ça trace un joli chemin.',
-		'Tu avances avec régularité, comme une vague douce.',
-		'Trois réponses justes, ça commence à raconter quelque chose.'
-	],
-	streak_7: [
-		'Sept d’affilée, c’est presque une petite constellation.',
-		'Tu enchaînes avec calme, et ça devient fascinant.',
-		'Sept réponses justes, le rythme est là, tranquille et solide.'
-	],
-	streak_14: [
-		'Quatorze, c’est comme une longue ligne sans rupture.',
-		'Tu progresses avec une sérénité impressionnante.',
-		'Par ma chandelle verte, cette série a quelque chose d’hypnotisant.'
-	],
-	streak_30: [
-		'Trente, on dirait une œuvre complète.',
-		'Tu avances comme un fleuve qui ne s’arrête pas.',
-		'Cornegidouille, même le temps semble suivre ton rythme.'
-	],
 	return_after_pause: [
 		'Te revoilà au travail… le fil se renoue, tranquillement.',
 		'Quel plaisir de te retrouver ici. On continue, à ton rythme.',
@@ -396,54 +313,6 @@ const pile: BuddyMessages = {
 		`${LEVEL} 18, tu comprends sans forcer.`,
 		`${LEVEL} 19, presque au sommet du calme.`,
 		`${LEVEL} 20, c’est une maîtrise paisible.`
-	],
-	theme_fractions: [
-		'Les fractions sont comme des morceaux de lune, à assembler doucement.',
-		'On découpe, mais tout reste lié, c’est ça le mystère.'
-	],
-	theme_geometry: [
-		'Les formes racontent des histoires silencieuses.',
-		'Les angles se répondent comme des échos.'
-	],
-	theme_algebra: [
-		'Les lettres cachent des nombres, comme des masques.',
-		'C’est un jeu d’identités secrètes, et tu t’en approches.'
-	],
-	theme_calcul_mental: [
-		'Les idées vont vite ici, comme des éclairs discrets.',
-		'On pense sans écrire, et ça devient presque instinctif.'
-	],
-	theme_proportions: [
-		'Tout s’équilibre, comme une balance invisible.',
-		'Les proportions cherchent l’harmonie.'
-	],
-	theme_statistiques: [
-		'Les nombres racontent des foules silencieuses.',
-		'On observe, et les tendances apparaissent doucement.'
-	],
-	theme_nombres: [
-		'Les nombres sont partout, comme des pierres anciennes.',
-		'On les suit, et ils nous guident.'
-	],
-	theme_equations: [
-		'Une équation est une énigme qui attend d’être calmement résolue.',
-		'On cherche l’inconnu, et il finit toujours par se montrer.'
-	],
-	vip_card_common: [
-		'Une carte simple, mais chaque détail compte.',
-		'Même les petites trouvailles ont leur place.'
-	],
-	vip_card_rare: [
-		'Celle-ci est plus rare, comme un moment particulier.',
-		'On dirait une petite exception dans la routine.'
-	],
-	vip_card_epic: [
-		'Voilà quelque chose de puissant, presque inattendu.',
-		'Une carte qui change un peu la perspective.'
-	],
-	vip_card_legendary: [
-		'C’est rare, presque mythique, comme un rêve étrange.',
-		'Cornegidouille, même le Père Ubu en parlerait longtemps.'
 	],
 	onboarding: [
 		'Je suis Pile, je regarde les maths comme on regarde les étoiles, tranquillement.',
@@ -537,26 +406,6 @@ const cotice: BuddyMessages = {
 		'Le Père Ubu parle à sa chandelle ! Moi je parle à mon assiette !',
 		'Cornegidouille, même les chiffres ici ont l’air de comploter !'
 	],
-	streak_3: [
-		'Trois d’affilée ! Comme un bon début de série !',
-		'Nice ! T’es lancé comme en début de match !',
-		'Trois réussites, ça démarre fort !'
-	],
-	streak_7: [
-		'Sept ! Là c’est du sérieux !',
-		'Tu fais une belle série, comme un joueur en feu !',
-		'Sept d’affilée, t’es chaud bouillant !'
-	],
-	streak_14: [
-		'Quatorze ! C’est énorme !',
-		'T’es en mode champion là !',
-		'Par ma chandelle verte, quelle série !'
-	],
-	streak_30: [
-		'Trente ! Là c’est légendaire !',
-		'T’es une machine, impossible de t’arrêter !',
-		'Cornegidouille, c’est du jamais vu !'
-	],
 	return_after_pause: [
 		'Te revoilà ! Trop bien de bosser de nouveau ensemble !',
 		'Ouais, ça repart ! Bienvenue de retour dans l’équipe !',
@@ -609,42 +458,6 @@ const cotice: BuddyMessages = {
 		`${LEVEL} 19 ! Presque au sommet !`,
 		`${LEVEL} 20 ! Légende totale !`
 	],
-	theme_fractions: [
-		'Les fractions, c’est comme partager une pizza !',
-		'On découpe bien et tout le monde est content !'
-	],
-	theme_geometry: [
-		'Les formes, c’est comme construire en Lego !',
-		'Angles et figures, ça s’assemble comme un jeu !'
-	],
-	theme_algebra: [
-		'Les lettres, c’est comme des pseudos en jeu !',
-		'On trouve qui se cache derrière le x !'
-	],
-	theme_calcul_mental: [
-		'Calcul mental, c’est comme un mini défi rapide !',
-		'On joue à la vitesse ici !'
-	],
-	theme_proportions: [
-		'Les proportions, c’est comme doser une recette !',
-		'On ajuste et ça devient parfait !'
-	],
-	theme_statistiques: [
-		'Les stats, c’est comme lire les scores d’un match !',
-		'On comprend l’histoire des chiffres !'
-	],
-	theme_nombres: [
-		'Les nombres, c’est comme les points dans un jeu !',
-		'On les accumule et on gagne !'
-	],
-	theme_equations: [
-		'Les équations, c’est comme résoudre une énigme !',
-		'On cherche et on trouve le bon résultat !'
-	],
-	vip_card_common: ['Carte commune ! Petit bonus sympa !', 'On prend, ça aide toujours !'],
-	vip_card_rare: ['Carte rare ! Là ça devient cool !', 'Joli tirage, ça boost !'],
-	vip_card_epic: ['Carte épique ! Gros avantage !', 'Ça c’est du lourd !'],
-	vip_card_legendary: ['Carte légendaire ! Respect total !', 'Cornegidouille, jackpot !'],
 	onboarding: [
 		'Hey ! Moi c’est Cotice ! On va s’amuser avec les maths !',
 		'Cotice ici ! Je suis là pour t’accompagner et te motiver !',

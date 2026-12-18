@@ -148,9 +148,10 @@ avec sa barre, Constance en semaines, dernière activité. Le prof ne peut rien 
 - La page du prof affiche **« Niv. moy. »** (le mot « niveau », banni ailleurs), n'a **pas de titre
   français** dans ses onglets (« Gamification », « Rewards », « Marche ») et s'ouvre toutes classes
   repliées (V310 pour « Niv. moy. »).
-- **Écrit mais jamais joué** (M78) : des phrases sur les thèmes, les cartes VIP et les anciennes
-  séries de jours, 10 anecdotes par Palotin, et le bonus « exercice corrigé après une erreur » ;
-  seule la première réplique de présentation de chaque Palotin sert.
+- **Écrit mais jamais joué** (M78) : 10 anecdotes par Palotin ; seule la première réplique de
+  présentation de chaque Palotin sert. Gardés pour plus tard (`docs/wip/futurs-chantiers.md`) ; les
+  phrases sur les thèmes, les cartes VIP et les séries de bonnes réponses, jamais jouées, sont
+  retirées (2026-12-19).
 - **Prévu à l'origine, jamais construit** : des tenues (skins) et accessoires, dont la table existe
   sans servir (M63) ; des cartes VIP pour le Palotin (pansées doublées, Constance protégée) ; des
   déblocages par tour de panse (au-delà des répliques de lore dès le tour 5) ; des indices.
@@ -246,18 +247,17 @@ L'XP buddy est le **reflet de l'investissement de l'eleve dans la duree**. Pas d
 
 ### Sources d'XP
 
-| Action                                           | XP  | Pourquoi                                                                                                                                                                  |
-| ------------------------------------------------ | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Exercice complete (bonne reponse)                | 10  | Recompense de base                                                                                                                                                        |
-| Exercice complete (mauvaise reponse)             | 3   | L'effort compte, pas que le resultat                                                                                                                                      |
-| Exercice corrige apres erreur                    | 7   | **Prevu, pas construit** : `XP_SOURCES.corrected_retry` et `calculateXpGain` le prevoient, mais aucun appelant ne le declenche (`isCorrectedRetry` vaut toujours `false`) |
-| Premier exercice du jour                         | 5   | Juste se connecter et commencer                                                                                                                                           |
-| Semaine tenue (3e jour travaille de la semaine)  | 30  | Regularite (dans le cap)                                                                                                                                                  |
-| Palier Constance 4 semaines                      | 50  | A la place des 30 (hors cap)                                                                                                                                              |
-| Palier Constance 8 semaines                      | 100 | A la place des 30 (hors cap)                                                                                                                                              |
-| Palier Constance 16 semaines                     | 300 | A la place des 30 (hors cap)                                                                                                                                              |
-| Nouvelle thematique exploree                     | 25  | Curiosite                                                                                                                                                                 |
-| Revision espacee du jour (1/jour, voir plus bas) | 20  | L'effort (cartes auto-evaluees)                                                                                                                                           |
+| Action                                           | XP  | Pourquoi                             |
+| ------------------------------------------------ | --- | ------------------------------------ |
+| Exercice complete (bonne reponse)                | 10  | Recompense de base                   |
+| Exercice complete (mauvaise reponse)             | 3   | L'effort compte, pas que le resultat |
+| Premier exercice du jour                         | 5   | Juste se connecter et commencer      |
+| Semaine tenue (3e jour travaille de la semaine)  | 30  | Regularite (dans le cap)             |
+| Palier Constance 4 semaines                      | 50  | A la place des 30 (hors cap)         |
+| Palier Constance 8 semaines                      | 100 | A la place des 30 (hors cap)         |
+| Palier Constance 16 semaines                     | 300 | A la place des 30 (hors cap)         |
+| Nouvelle thematique exploree                     | 25  | Curiosite                            |
+| Revision espacee du jour (1/jour, voir plus bas) | 20  | L'effort (cartes auto-evaluees)      |
 
 Le bonus quotidien de serie (+15) et les paliers 7 / 14 / 30 jours ont disparu le 2026-10-18
 (Constance Royale hebdomadaire, voir [Systeme de streak](#systeme-de-streak)). Le « premier exercice
@@ -700,25 +700,21 @@ identiques pour les trois Palotins :
 | Mauvaise reponse (`incorrect`)                                | 15                | 45         |
 | Idle (`idle`)                                                 | 15                | 45         |
 | Idle lore (`idle_lore`)                                       | 15                | 45         |
-| Streak (`streak_3` a `streak_30`, 4 paliers)                  | 3 par palier (12) | 36         |
 | Level up (une par niveau, de 1 a 20)                          | 20                | 60         |
-| Commentaire par theme (8 themes, `theme_*`)                   | 2 par theme (16)  | 48         |
-| Reaction carte VIP (4 raretes, `vip_card_*`)                  | 2 par rarete (8)  | 24         |
 | Onboarding (`onboarding`)                                     | 3                 | 9          |
 | Retour apres une pause                                        | 3                 | 9          |
 | Semaine active (`week_first_activity`, `active_weeks_3/5/10`) | 3 par moment (12) | 36         |
 | Question longtemps ratee (`long_struggle_won`)                | 3                 | 9          |
 | Gain de fin de seance (`session_gain`)                        | 4                 | 12         |
 | Plafond du jour (`daily_cap`)                                 | 3                 | 9          |
-| **Total**                                                     | **149**           | **447**    |
+| **Total**                                                     | **113**           | **339**    |
 
 Contextes joues par le code : `correct`, `incorrect`, `idle`, `idle_lore`, `level_up`,
 `return_after_pause`, `week_first_activity`, `active_weeks_3/5/10`, `long_struggle_won`,
 `session_gain`, `daily_cap` (voir les sections ci-dessus), et `onboarding`, dont **seule la premiere
 replique** de chaque Palotin est lue, directement dans `buddyMessages` par `PalotinResult` (carte du
-choix, pas par le moteur). Les banques `theme_*`, `vip_card_*` et `streak_3/7/14/30` existent dans
-`src/lib/config/buddy-messages.ts` mais **aucun code ne les joue** aujourd'hui (prevues, pas
-branchees). Les 10 anecdotes par Palotin (`buddyAnecdotes`) ne sont lues nulle part.
+choix, pas par le moteur). Les banques `theme_*`, `vip_card_*` et `streak_3/7/14/30`, jamais
+jouees, ont ete retirees (M78, 2026-12-19). Les 10 anecdotes par Palotin (`buddyAnecdotes`) ne sont lues nulle part.
 
 _Vérifié le 2026-12-08._
 

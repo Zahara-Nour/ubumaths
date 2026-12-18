@@ -2,7 +2,7 @@
  * Statistiques — loi du khi-deux χ²(ν) (chantier lois-post-bac, PR L1a ;
  * phase 0 : `docs/archive/wip/lois-post-bac/lois-post-bac-phase0-lot1.md` § 1 à 3)
  *
- * ν réel > 0, jusqu'à `CHI_SQUARED_MAX_DF`. P(K ⩽ x) = P(ν/2, x/2) (gamma
+ * ν réel > 0, jusqu'à 10⁶ (la borne du parseur, `POST_BAC_MAX_PARAMETER`). P(K ⩽ x) = P(ν/2, x/2) (gamma
  * incomplète régularisée) ; densité x^(ν/2 − 1) e^(−x/2) / (2^(ν/2) Γ(ν/2)),
  * écrite e^(−x/2) (x/2)^(ν/2) / Γ(ν/2 + 1) · ν/(2x) pour garder la précision.
  *
@@ -20,13 +20,6 @@ import {
 	type Tail,
 	type TailPair
 } from './tails';
-
-// =============================================================================
-// Constantes
-// =============================================================================
-
-/** ν au plus (phase 0, § 1) */
-export const CHI_SQUARED_MAX_DF = 1_000_000;
 
 // =============================================================================
 // Fonctions

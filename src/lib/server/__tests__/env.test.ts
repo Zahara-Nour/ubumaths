@@ -184,36 +184,6 @@ describe('Environment validation', () => {
 		});
 	});
 
-	describe('Security configuration validation', () => {
-		it('should enforce minimum secret length', () => {
-			const schema = z.object({
-				SESSION_SECRET: z.string().min(32, 'Session secret must be at least 32 characters')
-			});
-
-			const tooShort = schema.safeParse({ SESSION_SECRET: 'short-secret' });
-			expect(tooShort.success).toBe(false);
-
-			const validLength = schema.safeParse({
-				SESSION_SECRET: 'a'.repeat(32)
-			});
-			expect(validLength.success).toBe(true);
-		});
-
-		it('should validate CSRF secret length', () => {
-			const schema = z.object({
-				CSRF_SECRET: z.string().min(32, 'CSRF secret must be at least 32 characters').optional()
-			});
-
-			const valid = schema.safeParse({
-				CSRF_SECRET: 'b'.repeat(32)
-			});
-			expect(valid.success).toBe(true);
-
-			const tooShort = schema.safeParse({ CSRF_SECRET: 'short' });
-			expect(tooShort.success).toBe(false);
-		});
-	});
-
 	describe('Jeton du relevé des mesures de performance', () => {
 		it('garde un jeton de 32 caractères ou plus', () => {
 			expect(releveTokenEnvSchema.parse('a'.repeat(32))).toBe('a'.repeat(32));
@@ -344,13 +314,13 @@ describe('Environment validation', () => {
 			const schema = z.object({
 				PUBLIC_SUPABASE_URL: z.string().url(),
 				PUBLIC_SUPABASE_ANON_KEY: z.string().min(1),
-				SESSION_SECRET: z.string().min(32)
+				CRON_SECRET: z.string().min(16)
 			});
 
 			const result = schema.safeParse({
 				PUBLIC_SUPABASE_URL: 'invalid-url',
 				// Missing PUBLIC_SUPABASE_ANON_KEY
-				SESSION_SECRET: 'short'
+				CRON_SECRET: 'short'
 			});
 
 			expect(result.success).toBe(false);
