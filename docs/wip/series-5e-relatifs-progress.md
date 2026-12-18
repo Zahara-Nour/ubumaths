@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, composition validée, phases 0 proposées._
+_Mis à jour le 2026-12-18, lot écrit et vérifié, brouillons à créer en prod._
 
-- **État** : composition validée (David, « je valide ») ; phases 0 du lot (17 neufs) et des erreurs prévues (8 publiés)
-  proposées · **Prochaine action** : sur le « oui », worktree `../ubumaths-wt-series-5e-relatifs`, générateurs,
-  `question:specs`, simulation · **En attente de David** : les deux phases 0 · **Pièges en cours** : 0 chapitre de
-  classe lié · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : phases 0 validées ; lot de 17 neufs et lot d'erreurs (8 publiés) écrits, vérifiés, commités sur
+  `feat/series-5e-relatifs` · **Prochaine action** : après la création des brouillons, `migration-rangement.ts
+--nom 5_series_relatifs`, test rouge sans, `security-auditor`, PR · **En attente de David** :
+  `create-questions --publier` sur le worktree · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
+  branche** : `../ubumaths-wt-series-5e-relatifs`, `feat/series-5e-relatifs`, `pnpm dev` sur 5176.
 
 ---
 
@@ -186,3 +187,32 @@ pour chaque modèle).
 ### Question posée à David
 
 Les deux phases 0 (17 modèles neufs ; erreurs prévues des 8 modèles repris) : oui ? Recommandation : oui.
+
+### Réponse de David (2026-12-18)
+
+« oui » : les deux phases 0 validées telles quelles.
+
+## Lot des modèles : écriture (2026-12-18)
+
+- Worktree `../ubumaths-wt-series-5e-relatifs`, branche `feat/series-5e-relatifs`. Générateur
+  `docs/wip/questions/series-5e-relatifs.py` → `scripts/questions/5e-series-relatifs/` : **17** modèles, `grades:
+['5']`, brouillons, `intent` course/method (rien pour A1, P1, P2), rangement = nœud du point.
+- Vérifié : `question:specs` 17/17 code 0, specs vertes, sans avertissement ; A1 : tous les tirages parcourus (180
+  cases), aucune erreur égale à la réponse ni deux erreurs égales ; simulation contre la prod : 17 à créer, 0 déjà en
+  base ; créés en base locale (copie) ; aperçu admin de C3, M1, A1, P2, C7 : 0 erreur de console, droite graduée et
+  repère justes (carte en miroir sous WebKit : capture, pas défaut).
+- Ordres affichés (`ranger-attendus.ts`) : M3 `['2', '0', '1']` (v0, v1) ; M6 `['3', '0', '1', '2']` ; P2 v2
+  `['4', '0', '1', '2', '3']`.
+- Écarts à la phase 0 : A1 v1 (−0,b) n'a qu'une erreur à gauche (0 : bornes inversées et opposé se confondent) ; A1
+  n'a pas de consigne commune (« Encadre ce nombre par deux nombres entiers qui se suivent. » porte la demande, hors
+  de la liste fermée) ; P2 nomme Brest, Oslo, Moscou et des prénoms fictifs (Alix, Noé, Sami).
+
+## Erreurs prévues des modèles publiés : écriture (2026-12-18)
+
+- Générateur `docs/wip/questions/series-5e-relatifs-erreurs.py`, instantané `scripts/questions/5e-series-relatifs-publies/`
+  → `scripts/questions/5e-series-relatifs-erreurs/` : 8 modèles, **38** erreurs prévues, une spec `incorrect` par
+  erreur ; lot `relatifs-erreurs-5`.
+- Vérifié : tous les tirages parcourus (2 155) ; gardes `{{if}}` : 0f182533 (inverse pour a = 1 → nombre recopié),
+  a5418354 v1 (k = 5 → signe) ; `question:specs` 8/8 code 0, plus aucun « aucune erreur prévue » ; contrôle : seuls
+  `expectedErrors` et les specs ajoutées changent ; simulation `update-published-questions` : 8 cibles, specs vertes
+  sur le nouveau contenu, rouges sur l'actuel.

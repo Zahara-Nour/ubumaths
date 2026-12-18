@@ -1,0 +1,60 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Repérage et déplacements > coordonnées dans le plan",
+		"point": "5-047"
+	},
+	"title": "Méthode : les étapes pour lire des coordonnées",
+	"description": "Étapes à ranger pour lire les coordonnées d'un point : graduations, abscisse, ordonnée, écriture",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour lire les coordonnées d'un point $A$ dans un repère, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Repérer l'origine et ce que vaut une graduation sur chaque axe.\n- Depuis $A$, aller verticalement jusqu'à l'axe des abscisses et lire l'abscisse.\n- Depuis $A$, aller horizontalement jusqu'à l'axe des ordonnées et lire l'ordonnée.\n- Écrire $A(\\text{abscisse}\\,;\\,\\text{ordonnée})$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les deux axes ne sont pas toujours gradués de la même façon : on les regarde d'abord.",
+					"On lit l'abscisse sur l'axe horizontal, puis l'ordonnée sur l'axe vertical.",
+					"On écrit toujours l'abscisse en premier."
+				]
+			},
+			"hint": "Que faut-il savoir des axes avant de lire quoi que ce soit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

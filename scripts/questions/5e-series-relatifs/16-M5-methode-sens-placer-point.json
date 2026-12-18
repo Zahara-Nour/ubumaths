@@ -1,0 +1,168 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Repérage et déplacements > coordonnées dans le plan",
+		"point": "5-128"
+	},
+	"title": "Méthode : dans quel sens partir pour placer un point",
+	"description": "Choix : sens de déplacement pour placer A(−a ; b) et A(a ; −b) ; pièges : axes échangés, coordonnées échangées, signe oublié",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour placer le point $A(-{{a}}\\,;\\,{{b}})$, que fais-tu ?\n\n```choix\n- Depuis l'origine, je vais de ${{a}}$ unités vers la gauche, puis de ${{b}}$ vers le haut.\n- Depuis l'origine, je vais de ${{a}}$ unités vers le bas, puis de ${{b}}$ vers la droite.\n- Depuis l'origine, je vais de ${{b}}$ unités vers la gauche, puis de ${{a}}$ vers le haut.\n- Depuis l'origine, je vais de ${{a}}$ unités vers la droite, puis de ${{b}}$ vers le haut.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'abscisse $-{{a}}$ se lit sur l'axe horizontal : négative, elle envoie vers la gauche.",
+					"L'ordonnée ${{b}}$ se lit sur l'axe vertical : positive, elle envoie vers le haut."
+				]
+			},
+			"hint": "Quelle coordonnée se lit sur l'axe horizontal ? Que dit son signe ?"
+		},
+		{
+			"statement": "Pour placer le point $A({{a}}\\,;\\,-{{b}})$, que fais-tu ?\n\n```choix\n- Depuis l'origine, je vais de ${{a}}$ unités vers la droite, puis de ${{b}}$ vers le bas.\n- Depuis l'origine, je vais de ${{a}}$ unités vers la gauche, puis de ${{b}}$ vers le bas.\n- Depuis l'origine, je vais de ${{b}}$ unités vers la droite, puis de ${{a}}$ vers le bas.\n- Depuis l'origine, je vais de ${{a}}$ unités vers le bas, puis de ${{b}}$ vers la droite.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				}
+			],
+			"conditions": ["a!=b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'abscisse ${{a}}$ se lit sur l'axe horizontal : positive, elle envoie vers la droite.",
+					"L'ordonnée $-{{b}}$ se lit sur l'axe vertical : négative, elle envoie vers le bas."
+				]
+			},
+			"hint": "Quelle coordonnée se lit sur l'axe horizontal ? Que dit son signe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "gauche puis haut",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : bas puis droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : droite puis haut",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "droite puis bas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : gauche puis bas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : coordonnées échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : bas puis droite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,234 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : sens et écritures > ordre",
+		"point": "5-017"
+	},
+	"title": "Encadrer un relatif entre deux entiers consécutifs",
+	"description": "Encadrer −a,b et −0,b par deux entiers consécutifs ; erreurs prévues : bornes inversées, encadrement de l'opposé",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Encadre ce nombre par deux nombres entiers qui se suivent.\n\n$$? < {{x}} < ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "x",
+					"expression": "eval:-(10*a+b)/10;d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Tu as inversé les bornes : à gauche du signe <, il faut le plus petit des deux entiers, celui qui est le plus loin de zéro.",
+							"label": "bornes inversées"
+						},
+						{
+							"answer": "{{a}}",
+							"message": "Tu as encadré l'opposé du nombre : il est négatif, les deux entiers qui l'encadrent aussi.",
+							"label": "encadrement de l'opposé"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a-1}}",
+							"message": "Tu as inversé les bornes : à droite du signe <, il faut le plus grand des deux entiers, celui qui est le plus près de zéro.",
+							"label": "bornes inversées"
+						},
+						{
+							"answer": "{{eval:a+1}}",
+							"message": "Tu as encadré l'opposé du nombre : il est négatif, les deux entiers qui l'encadrent aussi.",
+							"label": "encadrement de l'opposé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{x}}$ est négatif, à ${{a}}{,}{{b}}$ unités de zéro : il est entre $-{{eval:a+1}}$ et $-{{a}}$.",
+					"Le plus petit des deux est $-{{eval:a+1}}$, le plus loin de zéro.",
+					"$$\\textcolor{{{color:primary.0}}}{-{{eval:a+1}} < {{x}} < -{{a}}}$$"
+				]
+			},
+			"hint": "Place le nombre sur une droite graduée : quels entiers sont juste à sa gauche et juste à sa droite ?"
+		},
+		{
+			"statement": "Encadre ce nombre par deux nombres entiers qui se suivent.\n\n$$? < {{x}} < ?$$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "x",
+					"expression": "eval:-b/10;d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "Tu as inversé les bornes : à gauche du signe <, il faut le plus petit des deux entiers, celui qui est le plus loin de zéro.",
+							"label": "bornes inversées"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"message": "Tu as inversé les bornes : à droite du signe <, il faut le plus grand des deux entiers, celui qui est le plus près de zéro.",
+							"label": "bornes inversées"
+						},
+						{
+							"answer": "1",
+							"message": "Tu as encadré l'opposé du nombre : il est négatif, il est donc plus petit que zéro.",
+							"label": "encadrement de l'opposé"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{x}}$ est négatif, à moins d'une unité de zéro : il est entre $-1$ et $0$.",
+					"$$\\textcolor{{{color:primary.0}}}{-1 < {{x}} < 0}$$"
+				]
+			},
+			"hint": "Place le nombre sur une droite graduée : quels entiers sont juste à sa gauche et juste à sa droite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : -5, -4",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["-5", "-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as inversé les bornes : à gauche du signe <, il faut le plus petit des deux entiers, celui qui est le plus loin de zéro.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["-4", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les bornes : à gauche du signe <, il faut le plus petit des deux entiers, celui qui est le plus loin de zéro."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as encadré l'opposé du nombre : il est négatif, les deux entiers qui l'encadrent aussi.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["4", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as encadré l'opposé du nombre : il est négatif, les deux entiers qui l'encadrent aussi."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as inversé les bornes : à droite du signe <, il faut le plus grand des deux entiers, celui qui est le plus près de zéro.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["-5", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les bornes : à droite du signe <, il faut le plus grand des deux entiers, celui qui est le plus près de zéro."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as encadré l'opposé du nombre : il est négatif, les deux entiers qui l'encadrent aussi.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["-5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as encadré l'opposé du nombre : il est négatif, les deux entiers qui l'encadrent aussi."
+			}
+		},
+		{
+			"description": "Réponse juste : -1, 0",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6"
+			},
+			"answers": ["-1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as inversé les bornes : à gauche du signe <, il faut le plus petit des deux entiers, celui qui est le plus loin de zéro.",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les bornes : à gauche du signe <, il faut le plus petit des deux entiers, celui qui est le plus loin de zéro."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as inversé les bornes : à droite du signe <, il faut le plus grand des deux entiers, celui qui est le plus près de zéro.",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6"
+			},
+			"answers": ["-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé les bornes : à droite du signe <, il faut le plus grand des deux entiers, celui qui est le plus près de zéro."
+			}
+		},
+		{
+			"description": "Case 2, erreur prévue : Tu as encadré l'opposé du nombre : il est négatif, il est donc plus petit que zéro.",
+			"variationIndex": 1,
+			"variables": {
+				"b": "6"
+			},
+			"answers": ["-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as encadré l'opposé du nombre : il est négatif, il est donc plus petit que zéro."
+			}
+		}
+	]
+}

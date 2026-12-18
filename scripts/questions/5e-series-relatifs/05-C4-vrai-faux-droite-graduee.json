@@ -1,0 +1,193 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : sens et écritures > droite graduée",
+		"point": "5-016"
+	},
+	"title": "Cours : vrai ou faux sur la droite graduée et les relatifs",
+	"description": "Vrai ou faux : −a à droite de −b (a < b), −a,5 entre −a et −(a+1), −1,5 plus près de 0 que −1, A(−a) et B(a) à même distance de l'origine",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur une droite graduée, $-{{a}}$ est à droite de $-{{b}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..8"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+1}}..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$-{{b}}$ est plus loin de $0$, vers la gauche, que $-{{a}}$.",
+					"$-{{a}}$ est donc à droite de $-{{b}}$."
+				]
+			},
+			"hint": "Lequel des deux est le plus loin de $0$ ?"
+		},
+		{
+			"statement": "Le point d'abscisse $-{{a}}{,}5$ est entre $-{{a}}$ et $-{{eval:a+1}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$-{{a}}{,}5$ est à ${{a}}{,}5$ unités de $0$, vers la gauche.",
+					"On dépasse $-{{a}}$ d'une demi-unité : on est entre $-{{a}}$ et $-{{eval:a+1}}$."
+				]
+			},
+			"hint": "Pars de $0$ et va vers la gauche : quel entier dépasses-tu ?"
+		},
+		{
+			"statement": "Sur une droite graduée, $-1{,}5$ est plus près de $0$ que $-1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$-1{,}5$ est à $1{,}5$ unité de $0$, $-1$ à $1$ unité.",
+					"C'est donc $-1$ qui est le plus près de $0$."
+				]
+			},
+			"hint": "Compare leurs distances à zéro."
+		},
+		{
+			"statement": "Les points $A(-{{a}})$ et $B({{a}})$ sont à la même distance de l'origine.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}$-{{a}}$ et ${{a}}$ sont opposés : ils ont la même distance à zéro, ${{a}}$.",
+					"$A$ et $B$ sont de part et d'autre de l'origine, à ${{a}}$ unités chacun."
+				]
+			},
+			"hint": "Quelle est la distance à zéro de chacun ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

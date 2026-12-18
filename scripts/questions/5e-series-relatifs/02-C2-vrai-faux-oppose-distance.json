@@ -1,0 +1,187 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : sens et écritures > définition",
+		"point": "5-013"
+	},
+	"title": "Cours : vrai ou faux sur l'opposé et la distance à zéro",
+	"description": "Vrai ou faux : opposé de −a, 0 strictement positif, distance à zéro de −a, même distance à zéro pour un nombre et son opposé",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "L'opposé de $-{{a}}$ est ${{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Un nombre et son opposé ont la même distance à zéro et des signes contraires.",
+					"L'opposé de $-{{a}}$ est donc ${{a}}$."
+				]
+			},
+			"hint": "L'opposé change-t-il la distance à zéro, ou le signe ?"
+		},
+		{
+			"statement": "$0$ est un nombre strictement positif.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}« Strictement positif » veut dire « positif et différent de $0$ ».",
+					"$0$ est positif et négatif, mais il n'est ni strictement positif, ni strictement négatif."
+				]
+			},
+			"hint": "Que veut dire le mot « strictement » ?"
+		},
+		{
+			"statement": "La distance à zéro de $-{{a}}$ est $-{{a}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Une distance n'est jamais négative.",
+					"$-{{a}}$ est à ${{a}}$ unités de zéro : sa distance à zéro est ${{a}}$."
+				]
+			},
+			"hint": "Une distance peut-elle être négative ?"
+		},
+		{
+			"statement": "Un nombre et son opposé ont la même distance à zéro.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}L'opposé ne change que le signe.",
+					"Par exemple, ${{a}}$ et $-{{a}}$ sont tous les deux à ${{a}}$ unités de zéro."
+				]
+			},
+			"hint": "Sur la droite graduée, où sont ${{a}}$ et $-{{a}}$ par rapport à $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

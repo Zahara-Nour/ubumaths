@@ -49,7 +49,7 @@
  *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
  *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre,
  *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance,
- *          priorites-erreurs-5
+ *          priorites-erreurs-5, relatifs-erreurs-5
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1342,6 +1342,17 @@ const PRIORITES_ERREURS_5: readonly string[] = [
 	'e5cf940b-0b97-41ba-8667-839c44c3e029' // 5 « Calculer une expression sans parenthèses »
 ];
 
+const RELATIFS_ERREURS_5: readonly string[] = [
+	'0f182533-6669-43f5-b5d8-3ce9955e9dee', // 5 « Trouver l'opposé d'un nombre »
+	'2f1302fe-9caf-42b8-823d-a33dcd9c7681', // 5 « Lire l'abscisse d'un point sur une droite graduée »
+	'3b9d3ec2-502e-4443-b03d-6a098a97dd41', // 5 « Donner la valeur absolue d'un nombre »
+	'756bdbb7-edaa-4263-bd19-493620183371', // 5 « Nombre négatif défini par une soustraction »
+	'a5418354-54b4-4063-95f5-a63cc91ea21c', // 5 « Lire une abscisse décimale relative »
+	'c52836ad-e754-4523-9a3e-04cb5822aefd', // 5 « Traduire une situation par un nombre relatif »
+	'd4f38d30-3575-472f-827c-cc2d8ad6c651', // 5 « Lire les coordonnées d'un point »
+	'f7f22023-19cd-4745-aa96-8a3c930cde0f' // 5 « Une soustraction enfin possible »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -1620,6 +1631,10 @@ const LOTS: Record<string, Lot> = {
 	'priorites-erreurs-5': {
 		dossier: 'scripts/questions/5e-series-priorites-erreurs',
 		cibles: PRIORITES_ERREURS_5
+	},
+	'relatifs-erreurs-5': {
+		dossier: 'scripts/questions/5e-series-relatifs-erreurs',
+		cibles: RELATIFS_ERREURS_5
 	},
 	'probabilites-erreurs-3': {
 		dossier: 'scripts/questions/3-series-probabilites-publies',

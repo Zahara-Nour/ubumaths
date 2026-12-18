@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : sens et écritures > ordre",
+		"point": "5-017"
+	},
+	"title": "Cours : comparer deux nombres relatifs",
+	"description": "Carte de cours : négatif < positif ; de deux négatifs, le plus petit a la plus grande distance à zéro ; −7 < −3 ; −2,5 < −2,15",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment compare-t-on deux nombres relatifs ? Lequel est le plus petit : $-7$ ou $-3$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un nombre **négatif** est plus petit qu'un nombre **positif** : $-8 < 2$.",
+					"De deux nombres négatifs, le plus petit est celui qui a la **plus grande distance à zéro** : il est le plus à gauche sur la droite graduée.",
+					"$-7 < -3$ car $7 > 3$ ; $-2{,}5 < -2{,}15$ car $2{,}5 > 2{,}15$."
+				]
+			},
+			"hint": "Lequel est le plus à gauche sur la droite graduée ?"
+		}
+	],
+	"testSpecs": []
+}

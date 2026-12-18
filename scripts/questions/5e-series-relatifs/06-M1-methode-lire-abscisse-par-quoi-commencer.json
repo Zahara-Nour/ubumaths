@@ -1,0 +1,152 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Relatifs : sens et écritures > droite graduée",
+		"point": "5-016"
+	},
+	"title": "Méthode : lire une abscisse, par quoi commencer",
+	"description": "Choix : pour lire une abscisse, chercher d'abord ce que vaut une graduation (droite en demis, en quarts) ; pièges : compter depuis le bord, lire le nombre le plus proche, compter vers la droite",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour lire l'abscisse du point $A$, que fais-tu d'abord ?\n\n```line\nstart: -4\nend: 4\nstep: 0.5\nmajor: 2\nlabels: 0, 1\npoints: A={{eval:-k/2;d}}\n```\n\n```choix\n- Je cherche ce que vaut une graduation, entre $0$ et $1$.\n- Je compte les traits depuis le bord gauche de la droite.\n- Je lis le nombre écrit le plus proche de $A$.\n- Je compte les traits vers la droite à partir de $0$.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..7"
+				}
+			],
+			"conditions": ["mod(k,2)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les graduations ne valent pas toujours $1$ : on regarde d'abord en combien de parts l'unité, de $0$ à $1$, est partagée.",
+					"Ensuite seulement, on compte les graduations de $0$ jusqu'à $A$, dans le bon sens."
+				]
+			},
+			"hint": "Une graduation vaut-elle forcément $1$ ?"
+		},
+		{
+			"statement": "Pour lire l'abscisse du point $A$, que fais-tu d'abord ?\n\n```line\nstart: -3\nend: 3\nstep: 0.25\nmajor: 4\nlabels: 0, 1\npoints: A={{eval:-k/4;d}}\n```\n\n```choix\n- Je cherche ce que vaut une graduation, entre $0$ et $1$.\n- Je compte les traits depuis le bord gauche de la droite.\n- Je lis le nombre écrit le plus proche de $A$.\n- Je compte les traits vers la droite à partir de $0$.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..11"
+				}
+			],
+			"conditions": ["mod(k,2)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les graduations ne valent pas toujours $1$ : on regarde d'abord en combien de parts l'unité, de $0$ à $1$, est partagée.",
+					"Ensuite seulement, on compte les graduations de $0$ jusqu'à $A$, dans le bon sens."
+				]
+			},
+			"hint": "Une graduation vaut-elle forcément $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "ce que vaut une graduation",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : bord gauche",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre le plus proche",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : vers la droite",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ce que vaut une graduation",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : bord gauche",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre le plus proche",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : vers la droite",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
