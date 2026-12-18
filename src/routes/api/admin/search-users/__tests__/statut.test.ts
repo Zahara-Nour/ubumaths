@@ -50,9 +50,10 @@ describe('GET /api/admin/search-users : statut', () => {
 			{
 				profiles: {
 					awaited: {
+						// Ordre inverse de la recherche : l'appariement se fait par identifiant
 						data: [
-							{ id: ELEVE_A, status: 'approved' },
-							{ id: ELEVE_B, status: 'pending' }
+							{ id: ELEVE_B, status: 'pending' },
+							{ id: ELEVE_A, status: 'approved' }
 						],
 						error: null
 					}
@@ -67,6 +68,32 @@ describe('GET /api/admin/search-users : statut', () => {
 			[ELEVE_A, 'approved'],
 			[ELEVE_B, 'pending']
 		]);
+
+		const chain = (client.from as ReturnType<typeof vi.fn>).mock.results[0].value as {
+			select: ReturnType<typeof vi.fn>;
+			in: ReturnType<typeof vi.fn>;
+		};
+		expect(client.from).toHaveBeenCalledWith('profiles');
+		expect(chain.select).toHaveBeenCalledWith('id, status');
+		expect(chain.in).toHaveBeenCalledWith('id', [ELEVE_A, ELEVE_B]);
+	});
+
+	it('profil absent de la lecture des statuts → status null (pas de bouton)', async () => {
+		const { client } = createWriteVerdictSupabase(
+			{ profiles: { awaited: { data: [], error: null } } },
+			{ data: [trouve(ELEVE_A)], error: null }
+		);
+		const { GET } = await import('../+server');
+		const response = await GET(event(client) as never);
+		const { users } = (await response.json()) as { users: { status?: string | null }[] };
+		expect(users[0].status).toBeNull();
+	});
+
+	it('aucun résultat → aucune lecture des statuts', async () => {
+		const { client } = createWriteVerdictSupabase({}, { data: [], error: null });
+		const { GET } = await import('../+server');
+		await GET(event(client) as never);
+		expect(client.from).not.toHaveBeenCalled();
 	});
 
 	it('panne de la lecture des statuts → 500, pas une fiche sans bouton', async () => {
