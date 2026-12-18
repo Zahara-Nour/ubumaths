@@ -372,7 +372,7 @@ async function teacherRace(actors: RaceActors, raceId: string): Promise<RaceRow>
 /**
  * Questions de la course : tours successifs de la série (graines neuves à
  * chaque tour), jusqu'à MIN_RACE_QUESTIONS, au plus MAX_RACE_QUESTIONS.
- * Mêmes questions pour tous, dans le même ordre.
+ * Chaque tour est mélangé. Mêmes questions pour tous, dans le même ordre.
  */
 export function drawRaceQuestions(
 	items: readonly SeriesItem[],

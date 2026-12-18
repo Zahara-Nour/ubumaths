@@ -46,7 +46,7 @@ vaut 3 (courte), 5 (normale) ou 8 (longue) bonnes réponses par élève en moyen
 sa classe. Il voit la correction (« Pas tout à fait… », « Le Czar n'a rien regagné. ») et attend
 3 secondes avant la question suivante. Tous ont les mêmes questions, dans le même ordre, mais
 **chacun va à son rythme**. La bataille tire d'avance au moins 120 questions (la série répétée,
-avec d'autres nombres à chaque tour), qui reprennent au début si un élève les épuise.
+avec d'autres nombres et un ordre mélangé à chaque tour), qui reprennent au début si un élève les épuise.
 
 **Au tableau, jamais un nom** : en attendant le départ, chaque élève qui rejoint apparaît comme un
 **bouclier** (« 12 Galopins prêts · Le Czar aura 60 PV »). Pendant la bataille : le sablier qui se
