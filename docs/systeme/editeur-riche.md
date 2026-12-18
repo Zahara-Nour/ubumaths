@@ -85,8 +85,12 @@ markdown `[[point:<uuid>|<repère>]]` ([ubumark.md](ubumark.md)). Registré dans
 éditeurs : un markdown qui en contient doit s'importer partout. La page de la séance passe le
 catalogue des points (prop `pointCatalog` de `RichTextEditor`, écrit dans
 `storage.curriculumPoint.catalog` et `storage.resourceLink.points`) : la pastille montre alors
-l'intitulé **actuel** du point (`describePastille`) coupé à 40 caractères, complet au survol,
-« · archivé » ou barrée si le point est archivé ou introuvable ; les vues se redessinent quand le
+l'intitulé **actuel** du point (`describePastille`), complet au survol. Au-delà de 40 caractères
+visibles, la pastille garde le début, « … » et la fin à partir d'un mot entier (`pointLabelParts`
+de `src/lib/curriculum/point-catalog.ts`, D52 : deux points au même début restent distincts) ; une
+formule `$…$` compte pour ce qu'elle montre, n'est jamais coupée, et s'affiche rendue par MathLive
+(`src/lib/extensions/point-label-dom.ts`, après la liste blanche `isSafeLatex`, sinon en texte ;
+V277). Un point archivé porte « · archivé », un point introuvable est barré ; les vues se redessinent quand le
 catalogue change (`storage.curriculumPoint.refresh`). Sans catalogue, le repère écrit. `[[` propose
 « Point du programme » seulement avec un catalogue, et `[[point:` cherche dans celui-ci, sans
 réseau ([cours-et-chapitres.md](cours-et-chapitres.md#couverture-du-programme)). Styles :
@@ -99,14 +103,15 @@ Tests : `src/lib/extensions/__tests__/curriculum-point-extension.svelte.test.ts`
 ### Pastilles automatiques (`src/lib/extensions/reference-points-extension.ts`)
 
 Extension `ReferencePoints`, sans nœud : un plugin ProseMirror pose, après chaque référence
-`[[type:uuid|…]]` du texte (`referencePositions`), une **décoration** avec les points qu'elle
+`[[type:uuid|…]]` du texte (`referencePositions`, lue sur le texte de chaque paragraphe entier :
+un libellé en partie en gras coupe la référence en plusieurs nœuds texte, V278), une **décoration** avec les points qu'elle
 apporte (`describeAutoPoints`) : rien n'est écrit dans le document, le markdown est inchangé. Les
 points viennent de `storage.referencePoints.pointsByReference` (prop `referencePoints` de
 `RichTextEditor`, dernier calcul du serveur) et leurs intitulés de `storage.referencePoints.catalog`
 (le `pointCatalog`) ; `refreshReferencePoints(editor)` redessine après un changement. Sans calcul
 ou sans catalogue (tout éditeur hors du cahier) : rien. Deux pastilles au plus
 (`AUTO_POINTS_SHOWN`), puis « +N » (survol, ou un appui au toucher, déplie) ; liste vide :
-« aucun point ». Styles : `.reference-points`, `.curriculum-point--auto` dans `src/app.css`.
+« aucun point ». Intitulés coupés et formules comme les pastilles manuelles. Styles : `.reference-points`, `.curriculum-point--auto` dans `src/app.css`.
 
 Tests : `src/lib/extensions/__tests__/reference-points-extension.svelte.test.ts` ; à l'écran,
 `e2e/verifs/cahier-pastilles-auto.spec.ts`.

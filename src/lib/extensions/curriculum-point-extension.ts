@@ -10,8 +10,8 @@
  * l'édite pas lettre à lettre. Markdown : `markdown-import` / `markdown-export`.
  *
  * Affichage, d'après le catalogue de la page (stockage `curriculumPoint.catalog`) :
- * - intitulé ACTUEL du point (l'identifiant fait foi, E2), coupé à 40 caractères,
- *   complet au survol ;
+ * - intitulé ACTUEL du point (l'identifiant fait foi, E2), coupé à 40 caractères
+ *   (début et fin, D52), formules rendues (V277), complet au survol ;
  * - point archivé : marqué « archivé », il ne compte plus (L2) ;
  * - point introuvable : barré, il ne compte pas (E1).
  * Sans catalogue (autre éditeur), le repère écrit dans le markdown.
@@ -21,7 +21,13 @@
  */
 
 import { Node, mergeAttributes } from '@tiptap/core';
-import { shortPointLabel, type PointCatalog } from '#lib/curriculum/point-catalog.ts';
+import {
+	pointLabelParts,
+	shortPointLabel,
+	type PointCatalog,
+	type PointLabelPart
+} from '#lib/curriculum/point-catalog.ts';
+import { fillPointLabel } from './point-label-dom.ts';
 
 // ============================================================================
 // TYPES
@@ -44,6 +50,18 @@ declare module '@tiptap/core' {
 
 type PointState = 'programme' | 'archive' | 'introuvable' | 'inconnu';
 
+/** Ce que montre la pastille. */
+export interface PastilleView {
+	/** Intitulé coupé, formules entre dollars (lecture, tests). */
+	text: string;
+	/** Le même, en morceaux de texte et de formules, pour l'écran. */
+	parts: PointLabelPart[];
+	/** Ajouté après l'intitulé (« · archivé »). */
+	suffix: string;
+	title: string;
+	state: PointState;
+}
+
 // ============================================================================
 // FONCTIONS
 // ============================================================================
@@ -53,24 +71,26 @@ export function describePastille(
 	catalog: PointCatalog | null,
 	id: string,
 	label: string
-): { text: string; title: string; state: PointState } {
-	if (!catalog) return { text: shortPointLabel(label), title: label, state: 'inconnu' };
+): PastilleView {
+	const view = (name: string, title: string, state: PointState, suffix = ''): PastilleView => ({
+		text: `${shortPointLabel(name)}${suffix}`,
+		parts: pointLabelParts(name),
+		suffix,
+		title,
+		state
+	});
+	if (!catalog) return view(label, label, 'inconnu');
 	const point = catalog.points.find((p) => p.id === id);
-	if (!point) {
-		return {
-			text: shortPointLabel(label),
-			title: `Point introuvable : il ne compte pas (${label})`,
-			state: 'introuvable'
-		};
-	}
+	if (!point) return view(label, `Point introuvable : il ne compte pas (${label})`, 'introuvable');
 	if (point.archived) {
-		return {
-			text: `${shortPointLabel(point.name)} · archivé`,
-			title: `${point.name} — point archivé : il ne compte plus`,
-			state: 'archive'
-		};
+		return view(
+			point.name,
+			`${point.name} — point archivé : il ne compte plus`,
+			'archive',
+			' · archivé'
+		);
 	}
-	return { text: shortPointLabel(point.name), title: point.name, state: 'programme' };
+	return view(point.name, point.name, 'programme');
 }
 
 const STATE_CLASSES: Record<PointState, string> = {
@@ -144,7 +164,7 @@ export const CurriculumPoint = Node.create<Record<string, never>, CurriculumPoin
 					String(node.attrs.label)
 				);
 				dom.className = `curriculum-point ${STATE_CLASSES[view.state]}`.trim();
-				dom.textContent = view.text;
+				fillPointLabel(dom, view.parts, view.suffix);
 				dom.title = view.title;
 				dom.setAttribute('aria-label', `Point du programme : ${view.title}`);
 			};

@@ -32,7 +32,13 @@ import {
 	referenceKey,
 	REFERENCE_REGEX
 } from '#lib/resources/references.ts';
-import { shortPointLabel, type PointCatalog } from '#lib/curriculum/point-catalog.ts';
+import {
+	pointLabelParts,
+	shortPointLabel,
+	type PointCatalog,
+	type PointLabelPart
+} from '#lib/curriculum/point-catalog.ts';
+import { fillPointLabel } from './point-label-dom.ts';
 
 // ============================================================================
 // TYPES
@@ -54,12 +60,19 @@ declare module '@tiptap/core' {
 	}
 }
 
+/** Une pastille automatique : intitulé coupé (`text`), en morceaux pour l'écran (`parts`, V277). */
+export interface AutoPill {
+	text: string;
+	parts: PointLabelPart[];
+	title: string;
+}
+
 /** Ce que montre l'éditeur derrière une référence. */
 export interface AutoPointsView {
 	/** Pastilles visibles d'emblée (deux au plus). */
-	shown: { text: string; title: string }[];
+	shown: AutoPill[];
 	/** Pastilles dépliées au survol / toucher. */
-	hidden: { text: string; title: string }[];
+	hidden: AutoPill[];
 	/** Aucun point : texte de la pastille « aucun point » et son explication. */
 	empty: { text: string; title: string } | null;
 }
@@ -98,7 +111,11 @@ export function describeAutoPoints(
 	const seen = new Set<string>();
 	const pills = points
 		.filter((p) => (seen.has(p.id) ? false : (seen.add(p.id), true)))
-		.map((p) => ({ text: shortPointLabel(p.name), title: `${p.name} — apporté par la ressource` }));
+		.map((p) => ({
+			text: shortPointLabel(p.name),
+			parts: pointLabelParts(p.name),
+			title: `${p.name} — apporté par la ressource`
+		}));
 
 	if (pills.length === 0) {
 		const ficheSansExercices = key.startsWith('worksheet:') && !key.includes('#');
@@ -120,24 +137,39 @@ export function describeAutoPoints(
 	};
 }
 
-/** Positions (fin de la référence) et clés des références d'un document. */
+/**
+ * Positions (fin de la référence) et clés des références d'un document.
+ *
+ * Lues sur le texte de chaque PARAGRAPHE entier, pas morceau de texte par morceau : un libellé en
+ * partie mis en forme (`[[exercise:…|**Ex** 3]]`) coupe la référence en plusieurs nœuds texte
+ * (V278). Un nœud en ligne sans texte (pastille, saut de ligne) y compte pour un caractère, comme
+ * dans les positions de ProseMirror.
+ */
 export function referencePositions(doc: PmNode): { pos: number; key: string }[] {
 	const out: { pos: number; key: string }[] = [];
 	doc.descendants((node, pos) => {
-		if (!node.isText || !node.text) return;
-		for (const match of node.text.matchAll(REFERENCE_REGEX)) {
+		if (!node.isTextblock) return true;
+		const text = node.textBetween(0, node.content.size, undefined, '\ufffc');
+		for (const match of text.matchAll(REFERENCE_REGEX)) {
 			const [reference] = extractResourceReferences(match[0]);
 			if (!reference) continue; // type inconnu, ou pastille `[[point:`
-			out.push({ pos: pos + (match.index ?? 0) + match[0].length, key: referenceKey(reference) });
+			const end = (match.index ?? 0) + match[0].length;
+			out.push({ pos: pos + 1 + end, key: referenceKey(reference) });
 		}
+		return false;
 	});
 	return out;
 }
 
-function pill(text: string, title: string, extraClass = ''): HTMLElement {
+function pill(
+	content: string | readonly PointLabelPart[],
+	title: string,
+	extraClass = ''
+): HTMLElement {
 	const span = document.createElement('span');
 	span.className = `curriculum-point curriculum-point--auto ${extraClass}`.trim();
-	span.textContent = text;
+	if (typeof content === 'string') span.textContent = content;
+	else fillPointLabel(span, content);
 	span.title = title;
 	return span;
 }
@@ -159,11 +191,11 @@ function renderAutoPoints(view: AutoPointsView): HTMLElement {
 
 	const all = [...view.shown, ...view.hidden];
 	dom.setAttribute('aria-label', `Points apportés : ${all.map((p) => p.title).join(' ; ')}`);
-	for (const p of view.shown) dom.append(pill(p.text, p.title));
+	for (const p of view.shown) dom.append(pill(p.parts, p.title));
 	if (view.hidden.length > 0) {
 		const extra = document.createElement('span');
 		extra.className = 'reference-points__extra';
-		for (const p of view.hidden) extra.append(pill(p.text, p.title));
+		for (const p of view.hidden) extra.append(pill(p.parts, p.title));
 		const more = pill(
 			`+${view.hidden.length}`,
 			all.map((p) => p.title).join('\n'),
