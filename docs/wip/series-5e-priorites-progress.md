@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, phases 0 validées, lots en écriture._
+_Mis à jour le 2026-12-18, lots écrits, PR #4234 ouverte (non mergée)._
 
-- **État** : phases 0 validées (« je valide ») ; lot des 17 neufs et lot des erreurs prévues des 17 repris en
-  écriture dans le worktree · **Prochaine action** : vérifier les deux lots (`question:specs`, simulations), essai
-  local, PR · **En attente de David** : rien · **Pièges** : 0 chapitre de classe lié · **Worktree** :
-  `../ubumaths-wt-series-5e-priorites`, branche `feat/series-5e-priorites` ; générateurs
-  `docs/wip/questions/series-5e-priorites.py` et `series-5e-priorites-erreurs.py`.
+- **État** : 17 neufs et erreurs prévues de 17 repris écrits et vérifiés, PR #4234 ouverte, pas encore mergée
+  (la migration de rangement s'y ajoutera) · **Prochaine action** : après la création des brouillons en prod par
+  David, vérifier les ids dans les fichiers, `migration-rangement.ts --nom 5_series_priorites`, test, auditeur ·
+  **En attente de David** : `create-questions … --publier` sur le worktree · **Pièges** : 0 chapitre de classe lié ;
+  `pnpm dev` du worktree sur 5176 (l'arrêter avant `pr:merger`) · **Worktree** : `../ubumaths-wt-series-5e-priorites`,
+  branche `feat/series-5e-priorites`.
 
 ---
 
@@ -199,3 +200,28 @@ Les deux phases 0 (17 modèles neufs ; erreurs prévues des 17 modèles repris) 
 ### Réponse de David (2026-12-18)
 
 « je valide » : les deux phases 0 validées telles quelles (17 modèles neufs ; erreurs prévues des 17 repris).
+
+## Lot des modèles : écriture (2026-12-18)
+
+- Worktree `../ubumaths-wt-series-5e-priorites`, branche `feat/series-5e-priorites`, PR #4234. Générateur
+  `docs/wip/questions/series-5e-priorites.py` → `scripts/questions/5e-series-priorites/` : **17** modèles, `grades:
+['5']`, brouillons, `intent` course/method, rangement = nœud du point.
+- Vérifié : `question:specs` 17/17 code 0, specs vertes, sans avertissement ; tirages de A1, A2, A3 parcourus (14 942) :
+  aucune erreur égale à la réponse ni deux erreurs égales dans une case ; simulation contre la prod : 17 à créer,
+  0 déjà en base ; créés en base locale (copie) ; aperçu admin de M2, A3, C1, M7 : 0 erreur de console.
+- Corrigé après l'aperçu : formule centrée au milieu d'une phrase (« Pour calculer $$…$$, range… ») → formule dans
+  la ligne, 10 énoncés (M2, M4, M5, M6, M7).
+- Écarts à la phase 0 : M1 n'a que 3 options (deux calculs voisins + « on ne peut pas savoir ») ; A3 garde `Calcule.`
+  en consigne de modèle, sa v2 (bouteilles) est une phrase à trou ; A3 : « quotient 10 fois trop petit » écarté (il
+  égale « diviseur seul rendu entier »).
+- Ordre affiché des étapes de M2 (`ranger-attendus.ts`, variables des specs) : `['2', '0', '1']`.
+
+## Erreurs prévues des modèles publiés : écriture (2026-12-18)
+
+- Générateur `docs/wip/questions/series-5e-priorites-erreurs.py`, instantané `scripts/questions/5e-series-priorites-publies/`
+  → `scripts/questions/5e-series-priorites-erreurs/` : 17 modèles, **186** erreurs prévues (trois par case, toutes
+  les variations), une spec `incorrect` par erreur ; lot `priorites-erreurs-5`.
+- Vérifié : `question:specs` 17/17 code 0, plus aucun « aucune erreur prévue » ; contrôle : seuls `expectedErrors` et
+  les specs ajoutées changent ; tous les tirages parcourus (gardes `{{if}}` exactes) ; simulation : 17 cibles, seuls
+  `variations` et `testSpecs` changent. Quand aucune candidate ne convient sur un tirage, la place reprend la première
+  erreur (doublon inerte, même message).
