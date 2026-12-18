@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V316 · L211 · M80 · C70 · D58 · T45 · E119
+Derniers numéros : V316 · L211 · M80 · C70 · D58 · T46 · E119
 
 ## Écarts
 
@@ -706,3 +706,4 @@ Derniers numéros : V316 · L211 · M80 · C70 · D58 · T45 · E119
 - D57 · décision produit · programmes · Le modèle publié cf4468c3 « Puissance d'une puissance » (3e, nœud puissance de puissance) n'est relié à aucun point du programme : la page à cocher le signale « sans point ». Relevé par series-1gen-exponentielles, 2026-12-18 · preuve : à la main · à faire
 - V316 · bug visible · python · Un carnet Python qu'on vient d'ouvrir affiche « Non enregistré » dans sa barre d'état sans aucun changement (NotebookStatusBar.svelte:121, isModified vrai dès le chargement), et le garde après « Enregistrer » puis réouverture ; vu sur un carnet d'élève ordinaire en base locale. Relevé par ecarts-python (V265), 2026-12-18 · preuve : à la main · à faire
 - D58 · décision produit · conformite · Colonne pending_students.parent_email jamais lue par le code (sortie de M73) : la retirer efface les adresses de parents enregistrées à l'import ; migration destructive, geste de David. Relevé par le lot conformite-textes, 2026-12-18 · preuve : à la main · en attente de David (décider le retrait de la colonne)
+- T46 · RGPD · conformite · Les jetons Google déjà accordés (table google_integrations) portent encore le scope gmail.send retiré par M73 : retirer le scope de la demande ne révoque pas l'accord. Compter les lignes en prod ; s'il y en a, le prof déconnecte puis reconnecte Google. Relevé par l'audit du lot conformite-textes, 2026-12-18 · preuve : à la main · en attente de David (compter les lignes de google_integrations en prod)
