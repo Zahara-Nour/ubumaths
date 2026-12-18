@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, erreurs prévues des 8 publiés en prod._
+_Mis à jour le 2026-12-18, 16 séries écrites en prod, PR du fichier en cours._
 
-- **État** : #4244 mergée ; migration `20261218122802` en prod (17 brouillons rangés + taggés, `draft`) ;
-  `update-published --lot relatifs-erreurs-5 --publier` fait par David : 8/8 modifiés, simulation relancée =
-  « identique », 169/169 specs vertes sur le contenu prod (les 44 erreurs prévues comprises) ·
-  **Prochaine action** : relecture des 17 brouillons (`/dev/modeles?noeud=5&statut=draft`), publication, puis
-  fichier des séries (`series-5e-relatifs-fichier.py`, worktree `series-5e-relatifs-fichier`) ·
-  **En attente de David** : la relecture des 17 brouillons · **Pièges en cours** : 0 chapitre de classe lié ·
-  **Worktree / branche** : aucun.
+- **État** : 8 publiés repris (44 erreurs prévues), 17 modèles neufs publiés ; `creer-series-chapitre --publier`
+  (David) : 16 séries enregistrées, 16 rattachées au modèle, 0 publication (0 chapitre lié) ; vérifié en prod (15
+  avec notion et partie, la Préparation en section) · **Prochaine action** : merger la PR du fichier, puis finir le
+  chantier (skill `series-chapitre` § 6 : archivage du journal, journal d'année, Préparations des autres années) ·
+  **En attente de David** : rien · **Pièges en cours** : 0 chapitre de classe lié (les classes auront les séries en
+  liant un chapitre au modèle) · **Worktree / branche** : `../ubumaths-wt-series-5e-relatifs-fichier`,
+  `feat/series-5e-relatifs-fichier`.
 
 ---
 
@@ -239,3 +239,18 @@ Les deux phases 0 (17 modèles neufs ; erreurs prévues des 8 modèles repris) :
 - Deux conflits avec `main` dans le commentaire d'usage de `update-published-questions.ts` (lots d'autres sessions) :
   tous les lots gardés, simulation du lot refaite (8 cibles). Mergée le 2026-12-18 à 13:03 UTC.
 - Prod : `20261218123319` (relatifs de 4e) déjà appliquée, la nôtre (`20261218122802`) non : `db push --include-all`.
+
+## Publication et fichier des séries (2026-12-18)
+
+- `update-published --lot relatifs-erreurs-5 --publier` (David) : 8/8 ; simulation relancée : « identique », 169/169
+  specs vertes sur le contenu prod.
+- Relecture des 17 brouillons par David (aucun avis « À revoir » en base) ; `publier-lot --publier` (David) : 17/17,
+  vérifié en prod.
+- Fichier des séries généré dans le worktree `series-5e-relatifs-fichier` ; simulation prod : 16 séries prêtes, 0 refus,
+  0 chapitre lié. Essai local : modèle « Nombres relatifs 5e (essai) » (`5e5e0000-…-0011`, prof local) lié à un
+  chapitre de 6B West Bay (`…-0012`), section Préparation du modèle (`…-0013`) ; 17 brouillons locaux publiés en SQL ;
+  16 enregistrées, 16 rattachées, 16 publications ; relance : 0 écrit ; capture prof : 0 erreur de console (une
+  seconde « Préparation » vide, celle semée par trigger, sans importance).
+- `creer-series-chapitre --publier` (David) : 16 enregistrées, 16 rattachées, 0 publication (0 chapitre lié) ; ids et
+  `base` écrits dans le fichier. Vérifié en prod : 16 `chapter_series` du modèle, 16 séries distinctes, parties « Les
+  nombres relatifs » et « Se repérer dans le plan », seule la Préparation sans notion ni partie (en section).
