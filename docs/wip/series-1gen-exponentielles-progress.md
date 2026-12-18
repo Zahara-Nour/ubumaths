@@ -2,15 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, 11 brouillons en prod, migration de rangement mergée (#4247)._
+_Mis à jour le 2026-12-18, relecture validée, publications à lancer par David._
 
-- **État** : 11 brouillons créés en prod par David (ids sur `main`) ; migration
-  `20261218130756_questions_1gen_series_exponentielles_rangement_tags` mergée (#4247), pas encore en prod ·
-  **Prochaine action** : après `db:migrate`, vérifier le rangement en prod, puis relecture dans `/dev/modeles` (11
-  neufs + erreurs prévues des 8 publiés) · **En attente de David** : `pnpm db:migrate` depuis le dépôt principal ;
-  il pousse aussi `20261218122802_questions_5_series_relatifs_rangement_tags` (chantier des relatifs de 5e) ·
-  **Pièges** : `update-published-questions.ts --lot series-1gen-exponentielles --publier` seulement après la
-  relecture (écarts à la phase 0 de 1a82af47, fc27769e, 3a8ef5f7 à confirmer) · **Worktree** : aucun.
+- **État** : 11 brouillons en prod, rangés (nœud + point vérifiés) ; relecture validée (« je valide », écarts à la
+  phase 0 compris) ; simulations : `publier-lot` 11/11 passent, `update-published-questions` 8 cibles vertes ·
+  **Prochaine action** : après les deux publications, vérifier en prod (11 publiés, erreurs des 8), puis fichier des
+  séries du chapitre (`scripts/series/`, `/series-chapitre`) · **En attente de David**, depuis le dépôt principal :
+  `pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/1gen-series-exponentielles --publier`, puis
+  `pnpm tsx scripts/update-published-questions.ts --lot series-1gen-exponentielles --publier` · **Pièges** : brouillons
+  suivants à créer depuis un worktree de rangement, jamais le dépôt principal · **Worktree** : aucun.
 
 ---
 
@@ -176,3 +176,6 @@ prévoient.
 - 2026-12-18 : `create-questions --publier` par David : C1 à C5 créés, arrêt sur C5 (id non écrit, cause inconnue ;
   contenu de 0f0ecaf9 identique, id remis à la main) ; relance : 6 créés. Migration de rangement générée contre la
   prod (11 modèles), test d'intégration vert (5/5), PR #4247 mergée.
+- 2026-12-18 : rangement en prod (les 2 migrations en attente passées, 11 nœuds et points vérifiés). Relecture dans
+  `/dev/modeles?noeud=1_GEN&statut=draft` : « je valide » de David, y compris les écarts à la phase 0 (1a82af47,
+  fc27769e, 3a8ef5f7). Simulations des deux publications vertes.
