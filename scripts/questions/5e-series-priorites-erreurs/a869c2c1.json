@@ -1,0 +1,398 @@
+{
+	"id": "a869c2c1-cd5a-432a-927c-565495c3c872",
+	"title": "Utiliser la distributivité",
+	"description": "Factorisation pour obtenir un facteur égal à $10$ (2)",
+	"grades": ["5"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..8"
+			},
+			{
+				"name": "b",
+				"expression": "digits:1.1"
+			}
+		],
+		"conditions": ["mod(10*b, 10) != 0"]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a;d}}",
+							"message": "Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.",
+							"label": "Zéro de moins"
+						},
+						{
+							"answer": "{{if:((100*a)-(10*a))*((100*a)-(a))!=0|{{eval:100*a;d}}|{{eval:a;d}}}}",
+							"message": "{{if:((100*a)-(10*a))*((100*a)-(a))!=0|Ton résultat est trop grand : il y a un zéro de trop.|Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.}}",
+							"label": "Zéro de trop"
+						},
+						{
+							"answer": "{{if:((b*a)-(10*a))*((b*a)-(a))*((b*a)-(100*a))!=0|{{eval:b*a;d}}|{{eval:a;d}}}}",
+							"message": "{{if:((b*a)-(10*a))*((b*a)-(a))*((b*a)-(100*a))!=0|Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.|Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.}}",
+							"label": "Un seul produit"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "{{b}}*{{a}}+{{eval:10-b;d}}*{{a}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t  {{b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a}}} + {{eval:10-b;d}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a}}} \t\t\t\t\t\t\t\t  &=  \\left( {{b}} + {{eval:10-b;d}} \\right) \\times \\textcolor{{{color:primary.0}}}{{{eval:a}}}\\\\  \t\t\t\t\t\t\t\t  &=  10 \\times \\textcolor{{{color:primary.0}}}{{{eval:a}}}\\\\  \t\t\t\t\t\t\t\t  &= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a;d}}",
+							"message": "Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.",
+							"label": "Zéro de moins"
+						},
+						{
+							"answer": "{{if:((100*a)-(10*a))*((100*a)-(a))!=0|{{eval:100*a;d}}|{{eval:a;d}}}}",
+							"message": "{{if:((100*a)-(10*a))*((100*a)-(a))!=0|Ton résultat est trop grand : il y a un zéro de trop.|Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.}}",
+							"label": "Zéro de trop"
+						},
+						{
+							"answer": "{{if:((b*a)-(10*a))*((b*a)-(a))*((b*a)-(100*a))!=0|{{eval:b*a;d}}|{{eval:a;d}}}}",
+							"message": "{{if:((b*a)-(10*a))*((b*a)-(a))*((b*a)-(100*a))!=0|Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.|Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.}}",
+							"label": "Un seul produit"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "{{a}}*{{b}}+{{eval:10-b;d}}*{{a}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{eval:a}}} \\times {{b}} + {{eval:10-b;d}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a}}} \t\t\t\t\t\t\t\t\t&=  \\left( {{b}} + {{eval:10-b;d}} \\right) \\times \\textcolor{{{color:primary.0}}}{{{eval:a}}}\\\\ \t\t\t\t\t\t\t\t\t&=  10 \\times \\textcolor{{{color:primary.0}}}{{{eval:a}}}\\\\ \t\t\t\t\t\t\t\t\t&= {{solution}}\t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression3}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a;d}}",
+							"message": "Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.",
+							"label": "Zéro de moins"
+						},
+						{
+							"answer": "{{if:((100*a)-(10*a))*((100*a)-(a))!=0|{{eval:100*a;d}}|{{eval:a;d}}}}",
+							"message": "{{if:((100*a)-(10*a))*((100*a)-(a))!=0|Ton résultat est trop grand : il y a un zéro de trop.|Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.}}",
+							"label": "Zéro de trop"
+						},
+						{
+							"answer": "{{if:((b*a)-(10*a))*((b*a)-(a))*((b*a)-(100*a))!=0|{{eval:b*a;d}}|{{eval:a;d}}}}",
+							"message": "{{if:((b*a)-(10*a))*((b*a)-(a))*((b*a)-(100*a))!=0|Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.|Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.}}",
+							"label": "Un seul produit"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "{{b}}*{{a}}+{{a}}*{{eval:10-b;d}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t\t{{b}} \\times \\textcolor{{{color:primary.0}}}{{{eval:a}}} + \\textcolor{{{color:primary.0}}}{{{eval:a}}} \\times {{eval:10-b;d}} \t\t\t\t\t\t\t\t\t&=  \\left( {{b}} + {{eval:10-b;d}} \\right) \\times \\textcolor{{{color:primary.0}}}{{{eval:a}}}\\\\ \t\t\t\t\t\t\t\t\t&=  10 \\times \\textcolor{{{color:primary.0}}}{{{eval:a}}}\\\\ \t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression4}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a;d}}",
+							"message": "Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.",
+							"label": "Zéro de moins"
+						},
+						{
+							"answer": "{{if:((100*a)-(10*a))*((100*a)-(a))!=0|{{eval:100*a;d}}|{{eval:a;d}}}}",
+							"message": "{{if:((100*a)-(10*a))*((100*a)-(a))!=0|Ton résultat est trop grand : il y a un zéro de trop.|Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.}}",
+							"label": "Zéro de trop"
+						},
+						{
+							"answer": "{{if:((b*a)-(10*a))*((b*a)-(a))*((b*a)-(100*a))!=0|{{eval:b*a;d}}|{{eval:a;d}}}}",
+							"message": "{{if:((b*a)-(10*a))*((b*a)-(a))*((b*a)-(100*a))!=0|Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux.|Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond.}}",
+							"label": "Un seul produit"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "{{a}}*{{b}}+{{a}}*{{eval:10-b;d}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{eval:a}}} \\times {{b}}+ \\textcolor{{{color:primary.0}}}{{{eval:a}}} \\times {{eval:10-b;d}} \t\t\t\t\t\t\t\t\t&= \\textcolor{{{color:primary.0}}}{{{eval:a}}} \\times \\left( {{b}} + {{eval:10-b;d}} \\right) \\\\ \t\t\t\t\t\t\t\t\t&= \\textcolor{{{color:primary.0}}}{{{eval:a}}} \\times 10\\\\ \t\t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "8.3"
+			},
+			"description": "v0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"b": "0.1"
+			},
+			"description": "v1 borne 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["80"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "8",
+				"b": "9.9"
+			},
+			"description": "v2 borne 8",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "4.5"
+			},
+			"description": "v3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "6",
+				"b": "8.3"
+			},
+			"description": "oubli du 10",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["500"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "4.5"
+			},
+			"description": "×100",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue (Zéro de moins) : 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1.1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de trop) : 200",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1.1"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est trop grand : il y a un zéro de trop."
+			}
+		},
+		{
+			"description": "Erreur prévue (Un seul produit) : 2{,}2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1.1"
+			},
+			"answers": ["2{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de moins) : 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1.1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de trop) : 200",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1.1"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est trop grand : il y a un zéro de trop."
+			}
+		},
+		{
+			"description": "Erreur prévue (Un seul produit) : 2{,}2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1.1"
+			},
+			"answers": ["2{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de moins) : 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1.1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de trop) : 200",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1.1"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est trop grand : il y a un zéro de trop."
+			}
+		},
+		{
+			"description": "Erreur prévue (Un seul produit) : 2{,}2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1.1"
+			},
+			"answers": ["2{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de moins) : 2",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1.1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est dix fois trop petit : il manque la multiplication par le nombre rond."
+			}
+		},
+		{
+			"description": "Erreur prévue (Zéro de trop) : 200",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1.1"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est trop grand : il y a un zéro de trop."
+			}
+		},
+		{
+			"description": "Erreur prévue (Un seul produit) : 2{,}2",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "1.1"
+			},
+			"answers": ["2{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as calculé qu'un seul des deux produits : le calcul demande les deux."
+			}
+		}
+	]
+}

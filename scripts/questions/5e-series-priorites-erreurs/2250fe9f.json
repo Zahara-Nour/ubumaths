@@ -1,0 +1,695 @@
+{
+	"id": "2250fe9f-4b62-4492-9cf2-1e16e66a710d",
+	"title": "Calculer une expression sans parenthèses",
+	"description": "Priorité de la multiplication et de la division sur l'addition et la soustraction",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)*c}}",
+							"message": "Tu as calculé de gauche à droite. La multiplication se fait avant l'addition.",
+							"label": "Calcul de gauche à droite"
+						},
+						{
+							"answer": "{{if:((b*c)-(a+b*c))*((b*c)-((a+b)*c))!=0|{{eval:b*c}}|{{eval:(a+b)*c}}}}",
+							"message": "{{if:((b*c)-(a+b*c))*((b*c)-((a+b)*c))!=0|Tu t'es arrêté au produit : il reste à l'ajouter au premier nombre.|Tu as calculé de gauche à droite. La multiplication se fait avant l'addition.}}",
+							"label": "Premier terme oublié"
+						},
+						{
+							"answer": "{{if:((a+b+c)-(a+b*c))*((a+b+c)-((a+b)*c))*((a+b+c)-(b*c))!=0|{{eval:a+b+c}}|{{if:((a*b*c)-(a+b*c))*((a*b*c)-((a+b)*c))*((a*b*c)-(b*c))!=0|{{eval:a*b*c}}|{{eval:(a+b)*c}}}}}}",
+							"message": "{{if:((a+b+c)-(a+b*c))*((a+b+c)-((a+b)*c))*((a+b+c)-(b*c))!=0|Tu as lu la multiplication comme une addition : elle se fait avant l'addition.|{{if:((a*b*c)-(a+b*c))*((a*b*c)-((a+b)*c))*((a*b*c)-(b*c))!=0|Tu as tout multiplié. Seuls les nombres reliés par un signe de multiplication se multiplient.|Tu as calculé de gauche à droite. La multiplication se fait avant l'addition.}}}}",
+							"label": "Multiplication lue comme une addition"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "expression1",
+					"expression": "a+b*c"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}\t\t\t\t\t\t\t\t  {{a}} +  \\textcolor{{{color:primary.0}}}{{{b}} \\times {{c}}} \t\t\t\t\t\t\t\t  &=  {{a}} +  \\textcolor{{{color:primary.0}}}{{{eval:b*c}}} \\\\ \t\t\t\t\t\t\t\t  &= {{solution}} \t\t\t\t\t\t\t\t  \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*(c+a)}}",
+							"message": "Tu as calculé de gauche à droite. La multiplication se fait avant l'addition.",
+							"label": "Calcul de droite à gauche"
+						},
+						{
+							"answer": "{{if:((b*c)-(b*c+a))*((b*c)-(b*(c+a)))!=0|{{eval:b*c}}|{{eval:b*(c+a)}}}}",
+							"message": "{{if:((b*c)-(b*c+a))*((b*c)-(b*(c+a)))!=0|Tu t'es arrêté au produit : il reste à l'ajouter au premier nombre.|Tu as calculé de gauche à droite. La multiplication se fait avant l'addition.}}",
+							"label": "Terme oublié"
+						},
+						{
+							"answer": "{{if:((a+b+c)-(b*c+a))*((a+b+c)-(b*(c+a)))*((a+b+c)-(b*c))!=0|{{eval:a+b+c}}|{{if:((a*b*c)-(b*c+a))*((a*b*c)-(b*(c+a)))*((a*b*c)-(b*c))!=0|{{eval:a*b*c}}|{{eval:b*(c+a)}}}}}}",
+							"message": "{{if:((a+b+c)-(b*c+a))*((a+b+c)-(b*(c+a)))*((a+b+c)-(b*c))!=0|Tu as lu la multiplication comme une addition : elle se fait avant l'addition.|{{if:((a*b*c)-(b*c+a))*((a*b*c)-(b*(c+a)))*((a*b*c)-(b*c))!=0|Tu as tout multiplié. Seuls les nombres reliés par un signe de multiplication se multiplient.|Tu as calculé de gauche à droite. La multiplication se fait avant l'addition.}}}}",
+							"label": "Multiplication lue comme une addition"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "expression2",
+					"expression": "b*c+a"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}  \t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{b}} \\times {{c}}} + {{a}} \t\t\t\t\t\t\t\t&=   \\textcolor{{{color:primary.0}}}{{{eval:b*c}}} + {{a}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression3}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*b+c-a)*b}}",
+							"message": "Tu as calculé de gauche à droite. La multiplication se fait avant la soustraction.",
+							"label": "Calcul de gauche à droite"
+						},
+						{
+							"answer": "{{if:((a*b+c-a)-(c))*((a*b+c-a)-((a*b+c-a)*b))!=0|{{eval:a*b+c-a}}|{{eval:(a*b+c-a)*b}}}}",
+							"message": "{{if:((a*b+c-a)-(c))*((a*b+c-a)-((a*b+c-a)*b))!=0|Le produit se retire du premier nombre : il ne multiplie pas ce qui précède.|Tu as calculé de gauche à droite. La multiplication se fait avant la soustraction.}}",
+							"label": "Soustraction sans le produit"
+						},
+						{
+							"answer": "{{if:((a*b+c)-(c))*((a*b+c)-((a*b+c-a)*b))*((a*b+c)-(a*b+c-a))!=0|{{eval:a*b+c}}|{{eval:(a*b+c-a)*b}}}}",
+							"message": "{{if:((a*b+c)-(c))*((a*b+c)-((a*b+c-a)*b))*((a*b+c)-(a*b+c-a))!=0|Tu n'as rien retiré : il reste le produit à soustraire.|Tu as calculé de gauche à droite. La multiplication se fait avant la soustraction.}}",
+							"label": "Rien retiré"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "expression3",
+					"expression": "{{eval:a*b+c}}-{{a}}*{{b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}  \t\t\t\t\t\t\t\t{{eval:a*b+c}} - \\textcolor{{{color:primary.0}}}{{{a}} \\times {{b}}} \t\t\t\t\t\t\t\t&=  {{eval:a*b+c}} - \\textcolor{{{color:primary.0}}}{{{eval:a*b}}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression4}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b+d-b*c}}",
+							"message": "Tu as oublié la division : elle se calcule avant l'addition ou la soustraction.",
+							"label": "Division oubliée"
+						},
+						{
+							"answer": "{{if:((b-(b+d))-(d))*((b-(b+d))-(b+d-b*c))!=0|{{eval:b-(b+d)}}|{{eval:b+d-b*c}}}}",
+							"message": "{{if:((b-(b+d))-(d))*((b-(b+d))-(b+d-b*c))!=0|Tu as soustrait dans le mauvais sens : on retire le deuxième nombre du premier.|Tu as oublié la division : elle se calcule avant l'addition ou la soustraction.}}",
+							"label": "Soustraction à l'envers"
+						},
+						{
+							"answer": "{{if:((b+d-c)-(d))*((b+d-c)-(b+d-b*c))*((b+d-c)-(b-(b+d)))!=0|{{eval:b+d-c}}|{{if:((b+d)-(d))*((b+d)-(b+d-b*c))*((b+d)-(b-(b+d)))!=0|{{eval:b+d}}|{{eval:b+d-b*c}}}}}}",
+							"message": "{{if:((b+d-c)-(d))*((b+d-c)-(b+d-b*c))*((b+d-c)-(b-(b+d)))!=0|Tu as pris le diviseur pour le résultat de la division : calcule le quotient.|{{if:((b+d)-(d))*((b+d)-(b+d-b*c))*((b+d)-(b-(b+d)))!=0|Tu n'as rien retiré : il reste le produit à soustraire.|Tu as oublié la division : elle se calcule avant l'addition ou la soustraction.}}}}",
+							"label": "Diviseur pris pour le quotient"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "expression4",
+					"expression": "{{eval:b+d}}-{{eval:b*c}}:{{c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t{{eval:b+d}} - \\textcolor{{{color:primary.0}}}{{{eval:b*c}} \\div {{c}}} \t\t\t\t\t\t\t\t&=  {{eval:b+d}} - \\textcolor{{{color:primary.0}}}{{{b}}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression5}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b*c}}",
+							"message": "Tu as oublié la division : elle se calcule avant l'addition ou la soustraction.",
+							"label": "Division oubliée"
+						},
+						{
+							"answer": "{{if:((a+c)-(a+b))*((a+c)-(a+b*c))!=0|{{eval:a+c}}|{{eval:a+b*c}}}}",
+							"message": "{{if:((a+c)-(a+b))*((a+c)-(a+b*c))!=0|Tu as pris le diviseur pour le résultat de la division : calcule le quotient.|Tu as oublié la division : elle se calcule avant l'addition ou la soustraction.}}",
+							"label": "Diviseur pris pour le quotient"
+						},
+						{
+							"answer": "{{if:((b)-(a+b))*((b)-(a+b*c))*((b)-(a+c))!=0|{{eval:b}}|{{eval:a+b*c}}}}",
+							"message": "{{if:((b)-(a+b))*((b)-(a+b*c))*((b)-(a+c))!=0|Tu t'es arrêté au produit : il reste à l'ajouter au premier nombre.|Tu as oublié la division : elle se calcule avant l'addition ou la soustraction.}}",
+							"label": "Premier terme oublié"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression5}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "expression5",
+					"expression": "{{a}}+{{eval:b*c}}:{{c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t{{a}}+ \\textcolor{{{color:primary.0}}}{{{eval:b*c}} \\div {{c}}} \t\t\t\t\t\t\t\t&=  {{a}} + \\textcolor{{{color:primary.0}}}{{{b}}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression6}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*c+a}}",
+							"message": "Tu as oublié la division : elle se calcule avant l'addition ou la soustraction.",
+							"label": "Division oubliée"
+						},
+						{
+							"answer": "{{if:((c+a)-(b+a))*((c+a)-(b*c+a))!=0|{{eval:c+a}}|{{eval:b*c+a}}}}",
+							"message": "{{if:((c+a)-(b+a))*((c+a)-(b*c+a))!=0|Tu as pris le diviseur pour le résultat de la division : calcule le quotient.|Tu as oublié la division : elle se calcule avant l'addition ou la soustraction.}}",
+							"label": "Diviseur pris pour le quotient"
+						},
+						{
+							"answer": "{{if:((b)-(b+a))*((b)-(b*c+a))*((b)-(c+a))!=0|{{eval:b}}|{{eval:b*c+a}}}}",
+							"message": "{{if:((b)-(b+a))*((b)-(b*c+a))*((b)-(c+a))!=0|Tu as oublié la dernière opération.|Tu as oublié la division : elle se calcule avant l'addition ou la soustraction.}}",
+							"label": "Dernier terme oublié"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression6}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "expression6",
+					"expression": "{{eval:b*c}}:{{c}}+{{a}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align}   \t\t\t\t\t\t\t\t\\textcolor{{{color:primary.0}}}{{{eval:b*c}} \\div {{c}}} + {{a}} \t\t\t\t\t\t\t\t&=  \\textcolor{{{color:primary.0}}}{{{b}}} + {{a}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}} \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["88"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "7+9×9 = 88",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["144"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "Erreur de priorité : (7+9)×9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["88"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "9×9+7 = 88",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "72−7×9 = 9",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9",
+				"d": "7"
+			},
+			"description": "16−81:9 = 7",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "7+81:9 = 16",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "9"
+			},
+			"description": "81:9+7 = 16",
+			"variationIndex": 5
+		},
+		{
+			"description": "Erreur prévue (Calcul de gauche à droite) : 12",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé de gauche à droite. La multiplication se fait avant l'addition."
+			}
+		},
+		{
+			"description": "Erreur prévue (Premier terme oublié) : 6",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté au produit : il reste à l'ajouter au premier nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue (Multiplication lue comme une addition) : 7",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la multiplication comme une addition : elle se fait avant l'addition."
+			}
+		},
+		{
+			"description": "Erreur prévue (Addition lue comme une multiplication) : 16",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout multiplié. Seuls les nombres reliés par un signe de multiplication se multiplient."
+			}
+		},
+		{
+			"description": "Erreur prévue (Calcul de droite à gauche) : 10",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé de gauche à droite. La multiplication se fait avant l'addition."
+			}
+		},
+		{
+			"description": "Erreur prévue (Terme oublié) : 6",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté au produit : il reste à l'ajouter au premier nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue (Multiplication lue comme une addition) : 7",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la multiplication comme une addition : elle se fait avant l'addition."
+			}
+		},
+		{
+			"description": "Erreur prévue (Addition lue comme une multiplication) : 16",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as tout multiplié. Seuls les nombres reliés par un signe de multiplication se multiplient."
+			}
+		},
+		{
+			"description": "Erreur prévue (Calcul de gauche à droite) : 8",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé de gauche à droite. La multiplication se fait avant la soustraction."
+			}
+		},
+		{
+			"description": "Erreur prévue (Soustraction sans le produit) : 4",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit se retire du premier nombre : il ne multiplie pas ce qui précède."
+			}
+		},
+		{
+			"description": "Erreur prévue (Rien retiré) : 6",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as rien retiré : il reste le produit à soustraire."
+			}
+		},
+		{
+			"description": "Erreur prévue (Division oubliée) : 0",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "2",
+				"d": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la division : elle se calcule avant l'addition ou la soustraction."
+			}
+		},
+		{
+			"description": "Erreur prévue (Soustraction à l'envers) : -2",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "2",
+				"d": "2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait dans le mauvais sens : on retire le deuxième nombre du premier."
+			}
+		},
+		{
+			"description": "Erreur prévue (Diviseur pris pour le quotient) : 2",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3",
+				"d": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diviseur pour le résultat de la division : calcule le quotient."
+			}
+		},
+		{
+			"description": "Erreur prévue (Rien retiré) : 4",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "2",
+				"d": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as rien retiré : il reste le produit à soustraire."
+			}
+		},
+		{
+			"description": "Erreur prévue (Division oubliée) : 8",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la division : elle se calcule avant l'addition ou la soustraction."
+			}
+		},
+		{
+			"description": "Erreur prévue (Diviseur pris pour le quotient) : 5",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diviseur pour le résultat de la division : calcule le quotient."
+			}
+		},
+		{
+			"description": "Erreur prévue (Premier terme oublié) : 2",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté au produit : il reste à l'ajouter au premier nombre."
+			}
+		},
+		{
+			"description": "Erreur prévue (Division oubliée) : 8",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la division : elle se calcule avant l'addition ou la soustraction."
+			}
+		},
+		{
+			"description": "Erreur prévue (Diviseur pris pour le quotient) : 5",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le diviseur pour le résultat de la division : calcule le quotient."
+			}
+		},
+		{
+			"description": "Erreur prévue (Dernier terme oublié) : 2",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la dernière opération."
+			}
+		}
+	]
+}
