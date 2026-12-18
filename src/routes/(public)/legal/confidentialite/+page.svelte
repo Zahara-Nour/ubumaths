@@ -500,7 +500,8 @@
 					<strong>Protection CSRF</strong> : Protection contre les attaques Cross-Site Request Forgery
 				</li>
 				<li>
-					<strong>Cookies sécurisés</strong> : Attributs httpOnly, secure et sameSite
+					<strong>Cookies sécurisés</strong> : les cookies de session portent les attributs secure et
+					sameSite
 				</li>
 			</ul>
 		</section>

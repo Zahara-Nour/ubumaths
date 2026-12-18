@@ -138,7 +138,7 @@ _Vérifié le 2026-12-08._
   235, lu en prod le 2026-12-08) ; séparation des rôles ; clé de service (`SUPABASE_SERVICE_ROLE_KEY`)
   côté serveur uniquement.
 - **Authentification** : mots de passe hachés (Supabase Auth), OAuth, cookies de session `sb-*`
-  `sameSite=lax`, durée plafonnée à 30 jours (`src/lib/utils/session-cookies.ts`) — **pas `httpOnly`** :
+  `secure` et `sameSite=lax`, durée plafonnée à 30 jours (`src/lib/utils/session-cookies.ts`) — **pas `httpOnly`** :
   `@supabase/ssr` les écrit avec `httpOnly: false` et le client navigateur les lit et les réécrit
   par `document.cookie` ; protection CSRF par validation d'origine (`csrfHandle`).
 - **Validation des entrées** : schémas Zod côté serveur (règle du projet ; non vérifié route par route

@@ -72,7 +72,7 @@ Scores attribués par l'audit de janvier 2026 (appréciation, pas une mesure du 
 - Chiffrement AES-256-GCM des tokens Google (`src/lib/server/google/encryption.ts`)
 - Row-Level Security (RLS) activée sur toutes les tables de `public` (la RLS dit seulement que les
   policies s'appliquent, pas qu'elles sont justes)
-- Cookies de session Supabase `sb-*` : `sameSite=lax`, durée plafonnée à 30 jours
+- Cookies de session Supabase `sb-*` : `secure` (en HTTPS) et `sameSite=lax`, durée plafonnée à 30 jours
   (`src/lib/utils/session-cookies.ts`) — **pas `httpOnly`** : `@supabase/ssr` les écrit avec
   `httpOnly: false` et le client du navigateur les lit et les réécrit (`document.cookie`). Seuls les
   cookies du flux OAuth Google (`google_oauth_state`, `google_code_verifier`) sont `httpOnly`.
@@ -315,7 +315,7 @@ Colonne « Evaluation » : appréciation de janvier 2026.
 | Mecanisme          | Implementation                                                                                                   | Evaluation    |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------- | ------------- |
 | Chiffrement tokens | AES-256-GCM                                                                                                      | Excellent     |
-| Cookies            | Session `sb-*` : `sameSite=lax`, 30 j max, **pas `httpOnly`** ; OAuth Google : `httpOnly`, `secure`              | ~~Excellent~~ |
+| Cookies            | Session `sb-*` : `secure`, `sameSite=lax`, 30 j max, **pas `httpOnly`** ; OAuth Google : `httpOnly`, `secure`    | ~~Excellent~~ |
 | Authentication     | Google OAuth PKCE + `state` (Classroom, désactivé)                                                               | Excellent     |
 | JWT                | Signe, expiry 1h (`jwt_expiry = 3600` de `supabase/config.toml` ; prod non vérifiée le 2026-12-08), refresh auto | Bon           |
 | Validation inputs  | Zod (« sur tous endpoints » non vérifié le 2026-12-08)                                                           | Bon           |

@@ -233,7 +233,9 @@ ou sous `/constructions/essais` (`/construction-demo`), sous-pages et query stri
   pour le client navigateur de `+layout.ts`. La bibliothèque ignore un `cookieOptions.maxAge`
   (elle le remet à 400 jours) : le plafond ne peut vivre que dans nos `setAll`. Sans celui du
   navigateur, un rafraîchissement de session fait par le navigateur réécrivait le cookie pour
-  400 jours (finding A1).
+  400 jours (finding A1). Ils portent aussi l'attribut **`Secure`** en HTTPS : le serveur par le
+  défaut de SvelteKit, le navigateur par `browserCookieMethods` (la bibliothèque ne le met pas ;
+  écart V264, 2026-12-18).
 - `safeGetSession()` appelle **`auth.getUser()`** (vérification auprès du serveur d'auth,
   délai max 15 s, **25 s quand le jeton est en cours de renouvellement** : appel
   `/auth/v1/token?grant_type=refresh_token` parti, vu par le `global.fetch` du client, et son

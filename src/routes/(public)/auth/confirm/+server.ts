@@ -52,8 +52,8 @@
  * - This runs server-side only (no client access to sensitive data)
  * - The token is single-use and expires
  * - Les cookies de session (sb-*) ne sont PAS HttpOnly : @supabase/ssr les lit côté navigateur.
- *   Posés ici par le serveur : secure (défaut de SvelteKit) et sameSite=lax ; réécrits par le
- *   navigateur quand il rafraîchit la session : sameSite=lax, sans secure (cf. session-cookies.ts).
+ *   Posés ici par le serveur : secure (défaut de SvelteKit) et sameSite=lax ; le navigateur,
+ *   quand il rafraîchit la session, les réécrit de même en HTTPS (cf. session-cookies.ts).
  */
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
