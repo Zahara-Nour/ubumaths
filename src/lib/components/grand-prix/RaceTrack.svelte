@@ -2,12 +2,15 @@
 @component
 La piste du Grand Prix, projetée au tableau : un couloir par écurie (ou par
 cavalier), cheval aux couleurs de sa casaque, foulées sur la ligne, poteau
-d'arrivée, commentaire du speaker. Aucun prénom : noms d'écuries ou de course.
+d'arrivée, commentaire du speaker, foule des tribunes (`crowd`). Aucun prénom :
+noms d'écuries ou de course.
 -->
 <script lang="ts">
 	import { laneLetter, laneName, progressOf, leaderOf } from '#lib/grand-prix/display.ts';
+	import type { CrowdScene } from '#lib/grand-prix/race-crowd.ts';
 	import type { RaceFormat, RaceStanding } from '#lib/grand-prix/rules.ts';
 	import Horse from './Horse.svelte';
+	import RaceCrowd from './RaceCrowd.svelte';
 	import SilkBadge from './SilkBadge.svelte';
 
 	interface Props {
@@ -20,19 +23,61 @@ d'arrivée, commentaire du speaker. Aucun prénom : noms d'écuries ou de course
 		chrono: string;
 		/** Compte à rebours du départ (3, 2, 1, « Partez ! ») ; null : aucun */
 		countdown: string | null;
+		/** Foule des tribunes ; null : tribunes vides */
+		crowd: CrowdScene | null;
 	}
 
-	let { format, teams, riders, galloping, commentary, chrono, countdown }: Props = $props();
+	let { format, teams, riders, galloping, commentary, chrono, countdown, crowd }: Props = $props();
+
+	// Constantes
+	const CONFETTI_COLORS = [
+		'#e4472f',
+		'#2f6fe4',
+		'#f2c230',
+		'#8a4fd6',
+		'#13a39a',
+		'#e85a9b',
+		'#f08a24',
+		'#ffffff'
+	];
 
 	const leader = $derived(leaderOf(teams));
+	/** Confettis au-dessus de la tribune gagnante (écuries) ou de tout le stade */
+	const confetti = $derived.by(() => {
+		if (!crowd?.confetti) return [];
+		const count = crowd.stands.length;
+		const position = crowd.stands.findIndex((s) => s.teamIndex === crowd.confettiTeam);
+		const [from, width] =
+			crowd.confettiTeam === null || position < 0
+				? [0, 100]
+				: [(position / count) * 100, 100 / count];
+		return Array.from({ length: 36 }, (_, i) => ({
+			left: `${(from + noise(i + 300) * width).toFixed(1)}%`,
+			color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+			delay: `${(noise(i + 400) * 2.4).toFixed(2)}s`
+		}));
+	});
+
+	// Functions
+	function noise(i: number): number {
+		const x = Math.sin(i * 12.9898) * 43758.5453;
+		return x - Math.floor(x);
+	}
 </script>
 
 <div class="relative flex h-full flex-col">
-	<div class="gp-sky relative flex flex-[0_0_18%] items-start justify-between p-3">
-		<span class="rounded-full bg-white/90 px-3 py-1 font-black text-slate-900 tabular-nums">
-			{chrono}
-		</span>
-		<span class="gp-display rounded-full bg-white/90 px-3 py-1 text-slate-900">Grand Prix</span>
+	<div class="relative flex flex-[0_0_26%] flex-col">
+		<div class="gp-roof relative z-30 flex items-start justify-between px-3 pt-1.5 pb-3">
+			<span class="rounded-full bg-white/90 px-3 py-0.5 font-black text-slate-900 tabular-nums">
+				{chrono}
+			</span>
+			<span class="gp-display rounded-full bg-white/90 px-3 py-0.5 text-slate-900">Grand Prix</span>
+		</div>
+		<div class="relative min-h-0 flex-1">
+			{#if crowd}
+				<RaceCrowd scene={crowd} />
+			{/if}
+		</div>
 	</div>
 
 	<div class="gp-track relative flex flex-1 flex-col">
@@ -74,6 +119,19 @@ d'arrivée, commentaire du speaker. Aucun prénom : noms d'écuries ou de course
 		{commentary}
 	</p>
 
+	{#if confetti.length > 0}
+		<div class="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true">
+			{#each confetti as piece, i (i)}
+				<i
+					class="gp-confetti"
+					style:left={piece.left}
+					style:background={piece.color}
+					style:animation-delay={piece.delay}
+				></i>
+			{/each}
+		</div>
+	{/if}
+
 	<div class="sr-only" aria-live="assertive">{countdown ?? ''}</div>
 	{#if countdown}
 		<div
@@ -90,8 +148,24 @@ d'arrivée, commentaire du speaker. Aucun prénom : noms d'écuries ou de course
 </div>
 
 <style>
-	.gp-sky {
-		background: linear-gradient(transparent 70%, #7fb47c 70%), linear-gradient(#8fd0f0, #e3f4fb);
+	.gp-roof {
+		background:
+			radial-gradient(circle at 10px 0, #fff 8px, transparent 9px) 0 100% / 20px 10px repeat-x,
+			#0d3a2b;
+	}
+	.gp-confetti {
+		position: absolute;
+		top: -12px;
+		width: 0.6%;
+		min-width: 6px;
+		aspect-ratio: 2 / 3;
+		border-radius: 2px;
+		animation: gp-fall 2.4s linear infinite;
+	}
+	@keyframes gp-fall {
+		to {
+			transform: translateY(110vh) rotate(540deg);
+		}
 	}
 	.gp-track {
 		--gp-horse-w: clamp(56px, 10.5%, 120px);
@@ -159,6 +233,9 @@ d'arrivée, commentaire du speaker. Aucun prénom : noms d'écuries ou de course
 		}
 		.gp-countdown {
 			animation: none;
+		}
+		.gp-confetti {
+			display: none;
 		}
 	}
 </style>
