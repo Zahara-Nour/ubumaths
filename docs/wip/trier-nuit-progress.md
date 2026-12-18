@@ -6,13 +6,13 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17, tri de la nuit du 2026-12-17 mergé (#4214)._
+_Mis à jour le 2026-12-18, tri de la nuit du 2026-12-18 (PR `test/verifs-nuit-2026-12-18`, à merger)._
 
-- **État** : nuit du 2026-12-17 triée : 5 rouges nouveaux, un seul test (`suivi-paquet8` #2705 #2708), périmé par #4196 (boutons « Lancer en flash-cards / saisie / QCM »). Recalé, vert sur Chrome, Firefox, Android. Les ~100 autres rouges sont ceux de la nuit du 16, la nuit a joué 4e2e2de809, d'avant #4185.
-- **Prochaine action** : lire la nuit du 2026-12-18 : les rouges recalés par #4185 doivent être verts, WebKit compris (`figures` #1341, `seances-paquet6` #2550 recalés pour WebKit seul) ; `gamification` #1587 (décor vieilli).
-- **En attente de David** : la fenêtre tmux `main:13 trier-nuit-2026-12-15` est toujours ouverte : tant qu'elle vit, la nuit n'ouvre plus le tri (« trier-nuit-2026-12-15 encore ouvert », nuits du 16 et du 17). La fermer si elle ne sert plus. #1748 (`operations`) reste rouge : vrai défaut E113, à ne pas retrier.
-- **Pièges en cours** : changer `profiles.grade` efface la déclaration d'âge (trigger du consentement). Le décor du `db:neuf` se lit en base, jamais en dur. WebKit interdit de jour. Un second essai ne rejoue que le test rouge d'un bloc série : son rouge peut venir du test d'avant, non rejoué.
-- **Worktree / branche** : aucun (celui du 2026-12-17 retiré par `pr:merger`) ; la nuit suivante crée `../ubumaths-wt-trier-nuit-<date>`.
+- **État** : nuit du 2026-12-18 triée : 2 rouges nouveaux (Chrome). `mathoux-decorations` sieste : décor du `db:neuf` (aucun Lunaire chez eleve14), test recalé, fichier vert. `cahier-pastilles-auto` : E107, laissé rouge.
+- **Prochaine action** : lire la nuit du 2026-12-19 : `mathoux-decorations` vert ; les rouges recalés par #4185 (`figures` #1341, `seances-paquet6` #2550 sous WebKit) toujours à surveiller (`seances-paquet6` #2550 rouge sur iPhone cette nuit, connu).
+- **En attente de David** : merger la PR du tri. #1748 (`operations`, E113) et E107 (`Entrée` sans ligne du cahier) restent rouges : à ne pas retrier.
+- **Pièges en cours** : changer `profiles.grade` efface la déclaration d'âge (trigger du consentement). Le décor du `db:neuf` se lit en base, jamais en dur (races des Mathoux comprises). WebKit interdit de jour. Un second essai ne rejoue que le test rouge d'un bloc série : son rouge peut venir du test d'avant, non rejoué.
+- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-18` (`test/verifs-nuit-2026-12-18`), retiré par `pr:merger`.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
 que la tâche de nuit ouvre quand il y a des rouges nouveaux (skill `/trier-nuit`, décision de
@@ -28,6 +28,24 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-18
+
+_Main joué : 0e80bb71f3. 2 rouges nouveaux (deux tests, Chrome seul), 0 preuve cassée. La nuit a
+ouvert le tri. Rejoué sur 0e80bb71f3 (Chrome ; WebKit jamais de jour), PR
+`test/verifs-nuit-2026-12-18`._
+
+- **mathoux-decorations › #1704 un Mathou en sieste garde sa décoration** (Chrome ; vert du 11 au
+  14, sauté du 15 au 17) : **défaut du test, décor**. Le test veut décorer un Lunaire de Patatovie
+  d'eleve14 ; depuis le `db:neuf` du 14, eleve14 n'en a plus (races nées : Marbré, Tigré, Al Jabr,
+  Noir). Comme #1681 (nuit du 16), une race voulue absente fait naître chez eleve14 un Mathou d'une
+  notion de sa branche (`giveMathouOfRace`, remis par l'`afterAll`) ; attendu inchangé. Le rouge du
+  second essai (`cast` indéfini) vient du second essai seul, qui ne rejoue pas le test qui distribue
+  les Mathoux. Fichier entier vert sur Chrome (21 tests).
+- **cahier-pastilles-auto › une série citée** (Chrome, deux essais ; instable sur Chrome les 15 et 16) : **vrai défaut connu, E107** (`Entrée` en fin de texte sans ligne dix secondes durant :
+  éditeur modifiable, focus dedans, curseur à la fin, une ligne). Cinquième nuit du motif, la
+  première sur Chrome aux deux essais. Vert seul 6 fois, comme E107 le dit (reproduit en suite
+  seulement). Rien ajouté au registre ; test laissé rouge.
 
 ## Nuit du 2026-12-17
 
