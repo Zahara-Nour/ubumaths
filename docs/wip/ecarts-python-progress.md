@@ -2,14 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, V265 revu et corrigé sur `fix/ecarts-python-v265`, PR pas encore ouverte._
+_Mis à jour le 2026-12-18, après #4238 (V265) et sa migration en prod._
 
-- **État** : V265 codé, revues faites (code-reviewer : création au survol et présentation, corrigés ; security-auditor : rien de bloquant), vu à l'écran. Migration additive `20261218113209_carnet_copie_eleve.sql`.
-- **Prochaine action** : #4238 ouverte ; CI verte → `pnpm pr:merger 4238`, puis `db:migrate` depuis la branche mergée.
-- **En attente de David** : rien. Nuance d'accès tranchée le 2026-12-18 (voir journal).
-- **Décisions de David (2026-12-18)** : copie à l'élève à l'ouverture d'un carnet assigné non verrouillé ; RLS inchangée ; colonne, unique élève + origine ; compte dans les 50 ; vérifications sous le carnet d'origine.
-- **Pièges** : le `load` tourne au survol d'un lien (préchargement) : jamais d'écriture dedans, la copie se crée par POST. La route PUT exige `metadata.created_at/updated_at`. « Non enregistré » dès l'ouverture : V316, hors lot.
-- **Worktree** : `../ubumaths-wt-ecarts-python`, branche `fix/ecarts-python-v265`.
+- **État** : lot `python` terminé. #4231 (dix écarts) et #4238 (V265) mergées ; migration `20261218113209_carnet_copie_eleve.sql` appliquée en prod par `db:migrate` ; V265 barré au registre. Aucun worktree.
+- **Prochaine action** : rien dans ce lot. Le code de V265 part en prod au prochain `pnpm deploy:prod` (décision de David) ; à vérifier alors sur un vrai carnet assigné non verrouillé. Lot clos : verser le durable (fait dans `docs/systeme/python/README.md`) et archiver ce journal.
+- **En attente de David** : rien.
+- **Pièges** : un `load` de page tourne au survol d'un lien (préchargement « hover ») : jamais d'écriture dedans. Hors lot inscrits : L209 (tests cachés vraiment secrets), L210, V316 (« Non enregistré » dès l'ouverture).
 
 ## Journal
 
@@ -30,3 +28,4 @@ _Mis à jour le 2026-12-18, V265 revu et corrigé sur `fix/ecarts-python-v265`, 
 - V265 (PR 2) : tests d'intégration rouges sans la migration (7/8, colonne absente), verts avec (8/8) ; tests de la page (serveur) et du store rouges puis verts. Vu à l'écran (base locale, port 5177) : redirection vers la copie, enregistrement, vérification « Réussi » gardée à la réouverture, « 01 Élève : 3 essais » dans les résultats du prof, message des 50 carnets. Corrigé en route : dates du carnet dans la copie (la route PUT les exige), message des 50 carnets mis en forme comme les autres bandeaux. V316 inscrit (« Non enregistré » dès l'ouverture, hors lot).
 - Revues V265. code-reviewer : (1) la copie était créée dans le `load`, qui tourne au survol d'un lien (préchargement « hover » de `app.html`) → création déplacée dans `POST /api/python-notebooks/[id]/student-copy`, appelé par la page ; vu à l'écran : survol = 0 copie, clic = 1 copie, réouverture = la même ; (2) `/present` du carnet d'origine → renvoi vers celui de la copie (la présentation n'enregistre ni ne lit les vérifications, `previewMode`) ; (5) plusieurs assignations : lecture seule dès qu'une l'est ; (8) limite atteinte entre comptage et insertion → `limit`. Limites voulues (copie figée, modifiable après perte d'accès, consigne réécrivable) écrites dans la doc. security-auditor : rien de bloquant ; suppression par le prof testée sous sa session ; nuance d'accès posée à David (copie gardée après perte d'accès) ; policy restrictive sur `source_notebook_id` non retenue (aucun gain, l'élève ne vise que ses propres vérifications).
 - **David valide (2026-12-18) mes trois recommandations** : (1) l'élève garde sa copie quand il perd l'accès au carnet (assignation retirée, classe quittée, carnet supprimé) : c'est son travail, le contenu du prof il l'a déjà vu ; (2) assignation passée en lecture seule après coup : la copie reste modifiable (figer des copies = chantier « rendu » à part) ; (3) plusieurs assignations du même carnet : lecture seule dès qu'une l'est.
+- #4238 mergée (CI verte). `db:migrate` lancé depuis `main` (seule migration en attente : celle de V265), inscrite en prod (`supabase migration list`) ; MCP Supabase lecture non autorisé (jeton absent), pas de lecture du schéma en prod. V265 barré.
