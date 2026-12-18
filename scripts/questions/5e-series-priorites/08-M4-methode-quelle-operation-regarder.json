@@ -15,7 +15,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Pour dire si $${{a}} \\times ({{b}} - {{c}})$$ est une somme, une différence, un produit ou un quotient, quelle opération regarde-t-on ?\n\n```choix\n- La dernière opération effectuée.\n- La première opération écrite.\n- L'opération entre parenthèses.\n- L'opération la plus prioritaire.\n```",
+			"statement": "Pour dire si ${{a}} \\times ({{b}} - {{c}})$ est une somme, une différence, un produit ou un quotient, quelle opération regarde-t-on ?\n\n```choix\n- La dernière opération effectuée.\n- La première opération écrite.\n- L'opération entre parenthèses.\n- L'opération la plus prioritaire.\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -45,7 +45,7 @@
 			"hint": "Dans quel ordre calcule-t-on ? Quelle opération vient en dernier ?"
 		},
 		{
-			"statement": "Pour dire si $${{a}} + {{b}} \\div {{c}}$$ est une somme, une différence, un produit ou un quotient, quelle opération regarde-t-on ?\n\n```choix\n- La dernière opération effectuée.\n- La dernière opération écrite.\n- La première opération écrite.\n- L'opération la plus prioritaire.\n```",
+			"statement": "Pour dire si ${{a}} + {{b}} \\div {{c}}$ est une somme, une différence, un produit ou un quotient, quelle opération regarde-t-on ?\n\n```choix\n- La dernière opération effectuée.\n- La dernière opération écrite.\n- La première opération écrite.\n- L'opération la plus prioritaire.\n```",
 			"variables": [
 				{
 					"name": "c",

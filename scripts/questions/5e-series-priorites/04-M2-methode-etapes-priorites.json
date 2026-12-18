@@ -15,7 +15,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Pour calculer $${{a}} - {{b}} \\times ({{c}} + {{d}})$$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- ${{c}} + {{d}} = {{eval:c+d}}$\n- ${{b}} \\times {{eval:c+d}} = {{eval:b*(c+d)}}$\n- ${{a}} - {{eval:b*(c+d)}} = {{eval:a-b*(c+d)}}$\n```",
+			"statement": "Pour calculer ${{a}} - {{b}} \\times ({{c}} + {{d}})$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- ${{c}} + {{d}} = {{eval:c+d}}$\n- ${{b}} \\times {{eval:c+d}} = {{eval:b*(c+d)}}$\n- ${{a}} - {{eval:b*(c+d)}} = {{eval:a-b*(c+d)}}$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -45,7 +45,7 @@
 			"hint": "Quel calcul passe avant tous les autres ?"
 		},
 		{
-			"statement": "Pour calculer $${{a}} - {{b}} \\times {{c}} + {{d}}$$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- ${{b}} \\times {{c}} = {{eval:b*c}}$\n- ${{a}} - {{eval:b*c}} = {{eval:a-b*c}}$\n- ${{eval:a-b*c}} + {{d}} = {{eval:a-b*c+d}}$\n```",
+			"statement": "Pour calculer ${{a}} - {{b}} \\times {{c}} + {{d}}$, range les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- ${{b}} \\times {{c}} = {{eval:b*c}}$\n- ${{a}} - {{eval:b*c}} = {{eval:a-b*c}}$\n- ${{eval:a-b*c}} + {{d}} = {{eval:a-b*c+d}}$\n```",
 			"variables": [
 				{
 					"name": "a",

@@ -289,7 +289,7 @@ ORDRE_M2 = {0: ['2', '0', '1'], 1: ['2', '0', '1']}  # relevé par ranger-attend
 VAR_M2 = {0: {'a': 30, 'b': 4, 'c': 2, 'd': 3}, 1: {'a': 30, 'b': 4, 'c': 2, 'd': 3}}
 _m2 = modele(
     'Méthode : les étapes d\'un calcul avec priorités', '5-004', N_PRIO,
-    [ranger(r'Pour calculer $${{a}} - {{b}} \times ({{c}} + {{d}})$$, range les étapes dans l\'ordre.',
+    [ranger(r'Pour calculer ${{a}} - {{b}} \times ({{c}} + {{d}})$, range les étapes dans l\'ordre.',
             [r'${{c}} + {{d}} = {{eval:c+d}}$',
              r'${{b}} \times {{eval:c+d}} = {{eval:b*(c+d)}}$',
              r'${{a}} - {{eval:b*(c+d)}} = {{eval:a-b*(c+d)}}$'],
@@ -298,7 +298,7 @@ _m2 = modele(
              r'Enfin la soustraction : ${{a}} - {{eval:b*(c+d)}} = {{eval:a-b*(c+d)}}$.'],
             r'Quel calcul passe avant tous les autres ?',
             [('a', '30..50'), ('b', '2..5'), ('c', '2..5'), ('d', '2..5')], ['a>b*(c+d)']),
-     ranger(r'Pour calculer $${{a}} - {{b}} \times {{c}} + {{d}}$$, range les étapes dans l\'ordre.',
+     ranger(r'Pour calculer ${{a}} - {{b}} \times {{c}} + {{d}}$, range les étapes dans l\'ordre.',
             [r'${{b}} \times {{c}} = {{eval:b*c}}$',
              r'${{a}} - {{eval:b*c}} = {{eval:a-b*c}}$',
              r'${{eval:a-b*c}} + {{d}} = {{eval:a-b*c+d}}$'],
@@ -459,7 +459,7 @@ ajouter('07-M3-methode-faut-il-des-parentheses', modele(
 
 ajouter('08-M4-methode-quelle-operation-regarder', modele(
     'Méthode : quelle opération regarder pour nommer un calcul', '5-006', N_ECRI,
-    [choix(r'Pour dire si $${{a}} \times ({{b}} - {{c}})$$ est une somme, une différence, un produit'
+    [choix(r'Pour dire si ${{a}} \times ({{b}} - {{c}})$ est une somme, une différence, un produit'
            r' ou un quotient, quelle opération regarde-t-on ?',
            'La dernière opération effectuée.',
            ['La première opération écrite.', 'L\'opération entre parenthèses.',
@@ -469,7 +469,7 @@ ajouter('08-M4-methode-quelle-operation-regarder', modele(
             r' un produit.'],
            r'Dans quel ordre calcule-t-on ? Quelle opération vient en dernier ?',
            [('a', '2..9'), ('b', '6..9'), ('c', '2..5')]),
-     choix(r'Pour dire si $${{a}} + {{b}} \div {{c}}$$ est une somme, une différence, un produit ou un'
+     choix(r'Pour dire si ${{a}} + {{b}} \div {{c}}$ est une somme, une différence, un produit ou un'
            r' quotient, quelle opération regarde-t-on ?',
            'La dernière opération effectuée.',
            ['La dernière opération écrite.', 'La première opération écrite.',
@@ -536,7 +536,7 @@ ajouter('10-C5-vrai-faux-distributivite', modele(
 
 ajouter('11-M5-methode-factoriser-calcul-astucieux', modele(
     'Méthode : factoriser pour calculer astucieusement', '5-008', N_DIST,
-    [choix(r'Pour calculer astucieusement $${{a}} \times {{b}} + {{a}} \times {{eval:10-b}}$$, par'
+    [choix(r'Pour calculer astucieusement ${{a}} \times {{b}} + {{a}} \times {{eval:10-b}}$, par'
            r' quelle écriture commence-t-on ?',
            r'${{a}} \times ({{b}} + {{eval:10-b}})$',
            [r'${{a}} \times {{b}} \times {{eval:10-b}}$',
@@ -546,7 +546,7 @@ ajouter('11-M5-methode-factoriser-calcul-astucieux', modele(
             r'${{a}} \times ({{b}} + {{eval:10-b}}) = {{a}} \times 10$.'],
            r'Quel nombre se retrouve dans les deux produits ?',
            [('a', '12..48'), ('b', '2..8')], ['b!=5']),
-     choix(r'Pour calculer astucieusement $${{a}} \times {{eval:b+10}} - {{a}} \times {{b}}$$, par'
+     choix(r'Pour calculer astucieusement ${{a}} \times {{eval:b+10}} - {{a}} \times {{b}}$, par'
            r' quelle écriture commence-t-on ?',
            r'${{a}} \times ({{eval:b+10}} - {{b}})$',
            [r'${{a}} \times {{eval:b+10}} \times {{b}}$',
@@ -564,7 +564,7 @@ ajouter('11-M5-methode-factoriser-calcul-astucieux', modele(
 
 ajouter('12-M6-methode-developper-calcul-de-tete', modele(
     'Méthode : développer pour calculer de tête', '5-008', N_DIST,
-    [choix(r'Pour calculer de tête $${{k}} \times {{eval:100+d}}$$, par quelle écriture commence-t-on ?',
+    [choix(r'Pour calculer de tête ${{k}} \times {{eval:100+d}}$, par quelle écriture commence-t-on ?',
            r'${{k}} \times 100 + {{k}} \times {{d}}$',
            [r'${{k}} \times 100 + {{d}}$', r'${{k}} \times 10 \times {{d}}$',
             r'${{k}} \times 100 \times {{d}}$'],
@@ -572,7 +572,7 @@ ajouter('12-M6-methode-developper-calcul-de-tete', modele(
             r'${{k}} \times {{eval:100+d}} = {{k}} \times 100 + {{k}} \times {{d}}$.'],
            r'Écris $' + '{{eval:100+d}}' + r'$ comme une somme avec $100$.',
            [('k', '12..29'), ('d', '2..3')]),
-     choix(r'Pour calculer de tête $${{k}} \times 99$$, par quelle écriture commence-t-on ?',
+     choix(r'Pour calculer de tête ${{k}} \times 99$, par quelle écriture commence-t-on ?',
            r'${{k}} \times 100 - {{k}}$',
            [r'${{k}} \times 100 - 1$', r'${{k}} \times 100 + {{k}}$', r'${{k}} \times 10 \times 9$'],
            [r'$99 = 100 - 1$, donc on multiplie ${{k}}$ par $100$ et par $1$ avant de soustraire.',
@@ -694,7 +694,7 @@ ajouter('15-C7-vrai-faux-division-par-un-decimal', modele(
 
 ajouter('16-M7-methode-rendre-le-diviseur-entier', modele(
     'Méthode : rendre le diviseur entier', '5-003', N_DIV,
-    [choix(r'Pour calculer $${{x}} \div {{y}}$$, que fait-on d\'abord ?',
+    [choix(r'Pour calculer ${{x}} \div {{y}}$, que fait-on d\'abord ?',
            r'On multiplie le dividende **et** le diviseur par $100$.',
            [r'On multiplie le dividende **et** le diviseur par $10$.',
             r'On multiplie le dividende **et** le diviseur par $1\,000$.',
@@ -705,7 +705,7 @@ ajouter('16-M7-methode-rendre-le-diviseur-entier', modele(
            r'Par quelle puissance de $10$ multiplier ${{y}}$ pour obtenir un entier ?',
            [('d', '2..9'), ('t', '2..9'), ('x', '{{eval:d*t/10;d}}'), ('y', '{{eval:d/100;d}}')],
            ['mod(d*t,10)!=0']),
-     choix(r'Pour calculer $${{x}} \div {{y}}$$, que fait-on d\'abord ?',
+     choix(r'Pour calculer ${{x}} \div {{y}}$, que fait-on d\'abord ?',
            r'On multiplie le dividende **et** le diviseur par $10$.',
            [r'On multiplie le dividende **et** le diviseur par $100$.',
             r'On multiplie le dividende **et** le diviseur par $1\,000$.',

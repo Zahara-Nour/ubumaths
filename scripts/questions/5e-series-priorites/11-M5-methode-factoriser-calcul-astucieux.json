@@ -15,7 +15,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Pour calculer astucieusement $${{a}} \\times {{b}} + {{a}} \\times {{eval:10-b}}$$, par quelle écriture commence-t-on ?\n\n```choix\n- ${{a}} \\times ({{b}} + {{eval:10-b}})$\n- ${{a}} \\times {{b}} \\times {{eval:10-b}}$\n- $({{a}} + {{a}}) \\times ({{b}} + {{eval:10-b}})$\n- ${{a}} \\times {{b}} + {{eval:10-b}}$\n```",
+			"statement": "Pour calculer astucieusement ${{a}} \\times {{b}} + {{a}} \\times {{eval:10-b}}$, par quelle écriture commence-t-on ?\n\n```choix\n- ${{a}} \\times ({{b}} + {{eval:10-b}})$\n- ${{a}} \\times {{b}} \\times {{eval:10-b}}$\n- $({{a}} + {{a}}) \\times ({{b}} + {{eval:10-b}})$\n- ${{a}} \\times {{b}} + {{eval:10-b}}$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -41,7 +41,7 @@
 			"hint": "Quel nombre se retrouve dans les deux produits ?"
 		},
 		{
-			"statement": "Pour calculer astucieusement $${{a}} \\times {{eval:b+10}} - {{a}} \\times {{b}}$$, par quelle écriture commence-t-on ?\n\n```choix\n- ${{a}} \\times ({{eval:b+10}} - {{b}})$\n- ${{a}} \\times {{eval:b+10}} \\times {{b}}$\n- $({{a}} - {{a}}) \\times ({{eval:b+10}} - {{b}})$\n- ${{a}} \\times {{eval:b+10}} - {{b}}$\n```",
+			"statement": "Pour calculer astucieusement ${{a}} \\times {{eval:b+10}} - {{a}} \\times {{b}}$, par quelle écriture commence-t-on ?\n\n```choix\n- ${{a}} \\times ({{eval:b+10}} - {{b}})$\n- ${{a}} \\times {{eval:b+10}} \\times {{b}}$\n- $({{a}} - {{a}}) \\times ({{eval:b+10}} - {{b}})$\n- ${{a}} \\times {{eval:b+10}} - {{b}}$\n```",
 			"variables": [
 				{
 					"name": "a",

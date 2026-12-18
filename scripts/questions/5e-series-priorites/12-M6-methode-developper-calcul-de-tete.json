@@ -15,7 +15,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Pour calculer de tête $${{k}} \\times {{eval:100+d}}$$, par quelle écriture commence-t-on ?\n\n```choix\n- ${{k}} \\times 100 + {{k}} \\times {{d}}$\n- ${{k}} \\times 100 + {{d}}$\n- ${{k}} \\times 10 \\times {{d}}$\n- ${{k}} \\times 100 \\times {{d}}$\n```",
+			"statement": "Pour calculer de tête ${{k}} \\times {{eval:100+d}}$, par quelle écriture commence-t-on ?\n\n```choix\n- ${{k}} \\times 100 + {{k}} \\times {{d}}$\n- ${{k}} \\times 100 + {{d}}$\n- ${{k}} \\times 10 \\times {{d}}$\n- ${{k}} \\times 100 \\times {{d}}$\n```",
 			"variables": [
 				{
 					"name": "k",
@@ -41,7 +41,7 @@
 			"hint": "Écris ${{eval:100+d}}$ comme une somme avec $100$."
 		},
 		{
-			"statement": "Pour calculer de tête $${{k}} \\times 99$$, par quelle écriture commence-t-on ?\n\n```choix\n- ${{k}} \\times 100 - {{k}}$\n- ${{k}} \\times 100 - 1$\n- ${{k}} \\times 100 + {{k}}$\n- ${{k}} \\times 10 \\times 9$\n```",
+			"statement": "Pour calculer de tête ${{k}} \\times 99$, par quelle écriture commence-t-on ?\n\n```choix\n- ${{k}} \\times 100 - {{k}}$\n- ${{k}} \\times 100 - 1$\n- ${{k}} \\times 100 + {{k}}$\n- ${{k}} \\times 10 \\times 9$\n```",
 			"variables": [
 				{
 					"name": "k",

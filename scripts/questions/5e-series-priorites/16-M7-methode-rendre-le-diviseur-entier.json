@@ -15,7 +15,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Pour calculer $${{x}} \\div {{y}}$$, que fait-on d'abord ?\n\n```choix\n- On multiplie le dividende **et** le diviseur par $100$.\n- On multiplie le dividende **et** le diviseur par $10$.\n- On multiplie le dividende **et** le diviseur par $1\\,000$.\n- On multiplie seulement le diviseur par $100$.\n```",
+			"statement": "Pour calculer ${{x}} \\div {{y}}$, que fait-on d'abord ?\n\n```choix\n- On multiplie le dividende **et** le diviseur par $100$.\n- On multiplie le dividende **et** le diviseur par $10$.\n- On multiplie le dividende **et** le diviseur par $1\\,000$.\n- On multiplie seulement le diviseur par $100$.\n```",
 			"variables": [
 				{
 					"name": "d",
@@ -49,7 +49,7 @@
 			"hint": "Par quelle puissance de $10$ multiplier ${{y}}$ pour obtenir un entier ?"
 		},
 		{
-			"statement": "Pour calculer $${{x}} \\div {{y}}$$, que fait-on d'abord ?\n\n```choix\n- On multiplie le dividende **et** le diviseur par $10$.\n- On multiplie le dividende **et** le diviseur par $100$.\n- On multiplie le dividende **et** le diviseur par $1\\,000$.\n- On multiplie seulement le diviseur par $10$.\n```",
+			"statement": "Pour calculer ${{x}} \\div {{y}}$, que fait-on d'abord ?\n\n```choix\n- On multiplie le dividende **et** le diviseur par $10$.\n- On multiplie le dividende **et** le diviseur par $100$.\n- On multiplie le dividende **et** le diviseur par $1\\,000$.\n- On multiplie seulement le diviseur par $10$.\n```",
 			"variables": [
 				{
 					"name": "d",
