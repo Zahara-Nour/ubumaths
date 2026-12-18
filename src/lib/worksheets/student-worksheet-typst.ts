@@ -11,10 +11,13 @@
  * ```typescript
  * import { generateStudentWorksheetTypst } from '#lib/worksheets/student-worksheet-typst.ts';
  *
- * const typstContent = generateStudentWorksheetTypst(worksheet, 'correction');
- * // Compile with TypstService
- * const service = getTypstService();
- * const result = await service.compile(typstContent, { format: 'pdf' });
+ * import { generateAndDownloadPdf } from '#lib/typst/pdf-generator.ts';
+ *
+ * // Compilé dans le navigateur, puis téléchargé
+ * const result = await generateAndDownloadPdf(
+ *   () => generateStudentWorksheetTypst(worksheet, 'correction'),
+ *   'ma_correction.pdf'
+ * );
  * ```
  */
 

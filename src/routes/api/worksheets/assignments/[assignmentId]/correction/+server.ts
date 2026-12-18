@@ -83,7 +83,8 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
 
 	// Validate query parameters
 	const queryParams = querySchema.safeParse({
-		format: url.searchParams.get('format') || 'pdf',
+		// Absent : le défaut du schéma (`typst`) ; `'pdf'` ici rendait un 400 (L160)
+		format: url.searchParams.get('format') || undefined,
 		studentId: url.searchParams.get('studentId') || undefined,
 		group: url.searchParams.get('group') || undefined
 	});

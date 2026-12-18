@@ -179,6 +179,23 @@ async function correction(mock: TableMock, format: 'json' | 'typst' = 'json', st
 // TESTS
 // ============================================================================
 
+describe('Corrigé du prof : format absent (L160)', () => {
+	it('sans `format`, le corrigé Typst (le défaut du schéma), pas un 400', async () => {
+		const { GET } = await import('../+server');
+		const response = await GET({
+			params: { assignmentId: ASSIGNMENT_ID },
+			url: new URL('http://localhost/x'),
+			locals: {
+				supabase: supabase('autonomous', false).client,
+				safeGetSession: async () => ({ user: { id: TEACHER }, session: {} })
+			} as unknown as App.Locals
+		} as never);
+		expect(response.status).toBe(200);
+		// La réponse du format Typst : la source à compiler côté client
+		expect(typeof ((await response.json()) as { typst?: unknown }).typst).toBe('string');
+	});
+});
+
 describe('Corrigé du prof : la copie de la classe', () => {
 	it('version du niveau de l’affectation, variables substituées, sans worksheet_instances', async () => {
 		const mock = supabase('autonomous', false);
