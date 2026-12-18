@@ -8,15 +8,15 @@ status: phase 0 posée, en attente de David
 
 ## Reprendre ici
 
-- **État** : lot réservé (2026-12-19), les deux écarts vérifiés dans le code, toujours là. Phase 0
-  posée à David (V296, L200). Rien codé.
-- **Prochaine action** : à la réponse de David, tests rouges puis correctif (V296 : lecture par lots
-  `fetchInChunks` dans `loadChapterDecks` et `loadDeckStats` ; L200 : « attribué » = au moins une
-  ligne de `srs_deck_assignments`).
-- **En attente de David** : réponse à la phase 0 (ci-dessous).
-- **Pièges** : `loadDeckStats` a le même `.in()` sur tous les modèles (même défaut que V296, même
-  fichier). Garder le plafond `MAX_DECK_TEMPLATES` après le découpage.
-- **Worktree** : `../ubumaths-wt-ecarts-revisions-paquets`, branche `fix/ecarts-revisions-paquets`.
+- **État** : V296 corrigé et commité (`b3a5020dcc`, lecture par lots des séries, modèles et fiches),
+  vu à l'écran (eleve01 : ses chapitres s'affichent). L200 : phase 0 rouverte (voir plus bas).
+- **Prochaine action** : réponse de David sur L200, puis code L200, `check:incremental`, revue,
+  PR unique.
+- **En attente de David** : L200, (a) au sens strict ou suivre le dessin de la page (cadenas).
+- **Pièges** : la page cache déjà « Modifier » / « Supprimer » quand `isAssigned` ; corriger
+  `isAssigned` seul les fait donc disparaître.
+- **Worktree** : `../ubumaths-wt-ecarts-revisions-paquets`, branche `fix/ecarts-revisions-paquets`,
+  serveur 5179.
 
 ## Vérification des écarts (2026-12-19)
 
@@ -29,4 +29,12 @@ status: phase 0 posée, en attente de David
 
 ## Phase 0 (posée le 2026-12-19)
 
-Voir le message à David ; réponse à recopier ici.
+- **V296** (validé par David, « je te suis ») : lecture par lots, écran inchangé ; les fiches de
+  mémoire aussi ; le plafond reste une erreur explicite. Fait en plus : les séries aussi par lots
+  (même lecture, même fonction ; eleve01 en a 100).
+- **L200** (validé : (a) + phrase dans la confirmation de suppression) : « attribué » = au moins une
+  ligne de `srs_deck_assignments` ; « Modifier » / « Supprimer » gardés ; confirmation : « Les élèves
+  gardent leur copie ; seule la liste des attributions sera effacée. »
+- **L200 rouverte** : la page cache « Modifier » / « Supprimer » quand le paquet est attribué, avec
+  un badge cadenas (`+page.svelte:210`, `:250`). Son dessin voulait donc un paquet attribué
+  verrouillé ; l'API ne le verrouille pas (le verrou vise les copies). Question posée à David.
