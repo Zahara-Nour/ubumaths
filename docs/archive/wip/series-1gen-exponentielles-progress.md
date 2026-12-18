@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, 21 séries écrites en prod._
+_Mis à jour le 2026-12-18, chantier clos (PR #4255 mergée)._
 
-- **État** : 21 séries écrites en prod par David (`creer-series-chapitre --publier`), 21 rattachées au modèle
-  3962d3c0, 0 publication (modèle en brouillon, aucun chapitre lié : la diffusion se fera au lien d'une classe) ;
-  vérifié (20 typées, 0 sans notion ni partie, Préparation dans sa section) ; ids commités · **Prochaine action** :
-  merger la PR du fichier, puis finir (§ 6 de `/series-chapitre` : journal d'année, Préparations à revoir, versement)
-  · **En attente de David** : rien · **Worktree** : `ubumaths-wt-series-1gen-exponentielles-fichier`.
+- **État** : clos. 11 modèles neufs publiés, erreurs prévues de 8 publiés en prod, 21 séries en prod rattachées au
+  modèle 3962d3c0 (0 chapitre lié) ; fichier `scripts/series/chapitres/1_GEN-exponentielles.json` sur `main` ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Worktree** : aucun.
 
 ---
 
@@ -48,7 +46,7 @@ Préparation par `a1ae1558` (2de).
 
 ## Découpage et composition (validations 1 et 2, proposés le 2026-12-18)
 
-Données : [`questions/series-1gen-exponentielles-composition.py`](questions/series-1gen-exponentielles-composition.py)
+Données : [`questions/series-1gen-exponentielles-composition.py`](../../wip/questions/series-1gen-exponentielles-composition.py)
 (séries, modèles × quantité, variations retenues, à écrire, notes, écartés). Page à cocher par série :
 https://claude.ai/artifact/CtTSK654krFE5DYMJ336o8 (capacité `db`).
 
@@ -93,7 +91,7 @@ Lot `scripts/questions/1gen-series-exponentielles/`, générateur `docs/wip/ques
 Tous `grades: ['1_GEN']`, **un point** chacun, sur son nœud (lu en base : 032 à 036 et 059 sur fonctions x ↦ aˣ ;
 037, 040 sur taux d'évolution moyen ; 038, 056 sur croissance et décroissance exponentielles ; 060 sur seuil). Titres
 grepés en prod : aucun pris (`73f42371` « Cours : phénomène discret ou continu ? » est le linéaire du ch. 1, pas un
-doublon de C5). Règles d'énoncés ([enonces-redaction.md](../pratiques/enonces-redaction.md)) : phrase à trou,
+doublon de C5). Règles d'énoncés ([enonces-redaction.md](../../pratiques/enonces-redaction.md)) : phrase à trou,
 consigne de la liste fermée en `exerciseInstruction` ; x ⩾ 0 et a > 0 partout, ni e ni exposant négatif. **Aucune case
 à saisir** dans ces 11 modèles (choix, vrai/faux, étapes, carte) : pas d'erreur prévue (outil n° 124), le piège de
 chaque option va dans la correction.
@@ -185,3 +183,4 @@ prévoient.
   0 erreur de console).
 - 2026-12-18 : `creer-series-chapitre --publier` par David : 21 séries enregistrées et rattachées, 0 publication
   (0 chapitre lié) ; vérifié en prod (lecture seule) ; ids commités.
+- 2026-12-18 : PR #4255 (fichier des séries) mergée ; journal d'année coché ; chantier clos, journal archivé.

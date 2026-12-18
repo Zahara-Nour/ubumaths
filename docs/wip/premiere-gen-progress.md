@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, ch. 5 fait ; prêt pour le ch. 6._
+_Mis à jour le 2026-12-18, ch. 6 fait : les 6 chapitres de l'année ont leurs séries._
 
-- **État** : 6 modèles `1_GEN` en prod, 64 points reliés ; séries des ch. 1 à 5 en prod (24, 23, 18, 17, 19) ·
-  **Prochaine action** : `/series-chapitre 1_GEN` (ch. 6, fonctions exponentielles) · **En attente de David** : rien ·
-  **Pièges en cours** : les 6 modèles de chapitre sont en brouillon et liés à aucun chapitre de classe : les séries
-  n'atteindront les élèves qu'une fois les modèles publiés et instanciés dans une classe ·
-  **Worktree / branche** : aucun (journal sur `main`).
+- **État** : 6 modèles `1_GEN` en prod, 64 points reliés ; séries des 6 chapitres en prod (24, 23, 18, 17, 19, 21) ·
+  **Prochaine action** : aucune série à faire ; décider avec David du versement de ce journal (archive) ·
+  **En attente de David** : versement du journal d'année ? · **Pièges en cours** : les 6 modèles de chapitre sont en
+  brouillon et liés à aucun chapitre de classe : les séries n'atteindront les élèves qu'une fois les modèles publiés
+  et instanciés dans une classe · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -99,7 +99,7 @@ séries n'arriveront dans la classe `1_GEN` qu'au lien.
 | 3   | Second degré             | ✅ 18 séries, `1_GEN-second-degre.json`       | `series-1gen-second-degre`   |
 | 4   | Suites géométriques      | ✅ 17 séries, `1_GEN-geometriques.json`       | `series-1gen-geometriques`   |
 | 5   | Indépendance             | ✅ 19 séries, `1_GEN-independance.json`       | `series-1gen-independance`   |
-| 6   | Fonctions exponentielles | à faire                                       | `series-1gen-exponentielles` |
+| 6   | Fonctions exponentielles | ✅ 21 séries, `1_GEN-exponentielles.json`     | `series-1gen-exponentielles` |
 
 ## Répartition des points (validée le 2026-12-15)
 
@@ -131,10 +131,11 @@ Laissés dans leur rubrique malgré un lien : 003, 007, 045 (ajustement affine, 
 
 ## Préparations à revoir
 
-| Chapitre               | Prérequis retenus                                                                                                                                                                                                                                                                                                  | Manquants | À revoir quand… |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | --------------- |
-| 1. Variation linéaire  | Fonctions affines et inéquations : image et coefficients d'une fonction affine (3e : 15ddcc75, 9414e0a3), inéquation ax + b > 0 et mise en inéquation (2de : 75439740, ab668c94)                                                                                                                                   | aucun     | —               |
-| 2. Ajustement affine   | Proportions et moyennes : proportion d'une partie dans un tout (2de : 45a3c8bd carte, 526af634, 5b3bef9f, c2497d96), moyenne d'un tableau d'effectifs, somme = effectif × moyenne (4e : d751d7b3, 8a679d73)                                                                                                        | aucun     | —               |
-| 3. Second degré        | Fonction carré : carte, vrai/faux, courbe, variations, signe (2de : 88e0b0b9 carte, f4fd3a1a, 602bd8d7, a1cd5403, 71c7933f) ; produit nul et signe d'un produit (2de : 3cf9da89, bb3b8e76, f0163416, 6bb5ff09)                                                                                                     | aucun     | —               |
-| 4. Suites géométriques | Évolutions en pourcentage : carte variation absolue, coefficient, taux ; coefficient multiplicateur et taux, vrai/faux ; appliquer une évolution ; coefficient d'une évolution répétée ; évolutions successives, vrai/faux et composition (2de : c42c5055 carte, ab45b11e, c4372fd8, 8b59ca4b, 8f3f3640, 36abc642) | aucun     | —               |
-| 5. Indépendance        | Évènements et probabilités : carte réunion et intersection, évènement contraire (dont « au moins une fois »), vrai/faux réunion et intersection, P(A ∪ B) et P(A ∩ B), probabilité « et » dans un tableau d'effectifs (3e, 2de : 72267870 carte, 247fddd1, 964ccd10, cd2ffd9b, 2c0bc696)                           | aucun     | —               |
+| Chapitre                    | Prérequis retenus                                                                                                                                                                                                                                                                                                  | Manquants | À revoir quand… |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | --------------- |
+| 1. Variation linéaire       | Fonctions affines et inéquations : image et coefficients d'une fonction affine (3e : 15ddcc75, 9414e0a3), inéquation ax + b > 0 et mise en inéquation (2de : 75439740, ab668c94)                                                                                                                                   | aucun     | —               |
+| 2. Ajustement affine        | Proportions et moyennes : proportion d'une partie dans un tout (2de : 45a3c8bd carte, 526af634, 5b3bef9f, c2497d96), moyenne d'un tableau d'effectifs, somme = effectif × moyenne (4e : d751d7b3, 8a679d73)                                                                                                        | aucun     | —               |
+| 3. Second degré             | Fonction carré : carte, vrai/faux, courbe, variations, signe (2de : 88e0b0b9 carte, f4fd3a1a, 602bd8d7, a1cd5403, 71c7933f) ; produit nul et signe d'un produit (2de : 3cf9da89, bb3b8e76, f0163416, 6bb5ff09)                                                                                                     | aucun     | —               |
+| 4. Suites géométriques      | Évolutions en pourcentage : carte variation absolue, coefficient, taux ; coefficient multiplicateur et taux, vrai/faux ; appliquer une évolution ; coefficient d'une évolution répétée ; évolutions successives, vrai/faux et composition (2de : c42c5055 carte, ab45b11e, c4372fd8, 8b59ca4b, 8f3f3640, 36abc642) | aucun     | —               |
+| 5. Indépendance             | Évènements et probabilités : carte réunion et intersection, évènement contraire (dont « au moins une fois »), vrai/faux réunion et intersection, P(A ∪ B) et P(A ∩ B), probabilité « et » dans un tableau d'effectifs (3e, 2de : 72267870 carte, 247fddd1, 964ccd10, cd2ffd9b, 2c0bc696)                           | aucun     | —               |
+| 6. Fonctions exponentielles | Puissances et évolutions répétées : carte des règles de calcul, produit et quotient de puissances, vrai/faux, quelle règle (3e : 3ec2075b carte, 50c3bc2f, 31f959ed, 78029184), puissance d'une puissance (2de : a1ae1558), coefficient d'une évolution répétée (2de : 8b59ca4b)                                   | aucun     | —               |

@@ -460,6 +460,10 @@ Pièges propres à ces modèles :
   derrière, et `pr:merger` ne met pas `main` à jour (`--ff-only` refusé). Ne rien toucher, prévenir la session
   (`ListAgents`, `SendMessage`) ; elle retire son commit, puis `git pull --rebase` et `git push` (Priorités de 5e).
 
+- `pnpm voir --compte prof` juste après le lancement de `pnpm dev` : « Connexion refusée pour le compte prof… (pnpm
+  db:neuf) ? » alors que les comptes existent ; le serveur compilait encore. Relancer `pnpm voir` une fois avant de
+  toucher à la base (Fonctions exponentielles de 1re G, 2026-12-18).
+
 ## 5. Le fichier des séries
 
 `scripts/series/chapitres/<GRADE>-<chapitre-court>.json`. La forme est donnée par `chapitreFichierSchema`
