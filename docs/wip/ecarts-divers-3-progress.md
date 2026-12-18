@@ -8,15 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : 7 écarts vérifiés, tous encore vrais (2026-12-19). L177, L180, L189 se codent sans
-  question ; V269, V270, L178, L203 attendent leur phase 0.
-- **Prochaine action** : coder L177 (JSON invalide → 400, schémas morts), L180 (erreur du repli
-  des énigmes), L189 (carte « échue aujourd'hui » à midi de Paris, pas à `Date.now() − 60 s`).
-- **En attente de David** : phase 0 de V269 (panse pleine après révision), V270 (`MySelect` en
-  français), L178 (prof en mode administration sur les routes de signalement), L203 (gidouilles de
-  l'énigme validée à la main).
-- **Pièges** : L203 touche une fonction SQL → migration, tests d'intégration, revue sécurité ;
-  L178 touche l'auth → `security-auditor`.
+- **État** : L177, L180, L189, V269, V270, L178 corrigés et commités sur la branche (pas encore
+  poussée, aucune PR). Typecheck à 0 erreur après L178.
+- **Prochaine action** : L203, migration de `validate_riddle_attempt` (après la réponse de David),
+  puis revue `code-reviewer` + `security-auditor` (Opus) sur toute la branche, puis PR.
+- **En attente de David** : question d'accès de L203 et texte du bouton « Valider (+N gidouilles) ».
+- **Pièges** : `record_game_reward` refuse tout appelant autre que le client service ou l'élève
+  (garde `auth.uid()`), et EXECUTE est retiré à `authenticated` : depuis `validate_riddle_attempt`
+  (identité du prof), elle lèverait « Unauthorized ». Piste : sortir son corps dans une fonction
+  interne (aucun rôle d'API ne peut l'exécuter) appelée par les deux.
 - **Worktree** : `../ubumaths-wt-ecarts-divers-3`, branche `fix/ecarts-divers-3`.
 
 ## Écarts
@@ -43,3 +43,7 @@ status: en cours
     signalement (`requireAdmin`) ; revue de sécurité obligatoire.
   - L203 : énigme validée à la main → même règle qu'en automatique (`record_game_reward` : 1 par
     jour et par jeu, ligne au journal), le bouton annonce le vrai gain.
+- 2026-12-19 : V270, V269 (test qui assertait le défaut réécrit), L178 corrigés. L178 : nouvelle
+  garde `adminContext` (sans erreur) pour GET et PATCH, `requireAdmin` pour DELETE, export et lot ;
+  toutes les lectures et écritures passent alors par le client admin (la RLS de `bug_reports` réserve
+  tout à `is_admin()`), résolveur = compte admin.
