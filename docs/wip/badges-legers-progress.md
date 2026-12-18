@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, Q2 mergée (#4256)._
+_Mis à jour le 2026-12-19, Q2 mergée (#4256), migration en prod._
 
 - **État** : Q1 (#4253) et Q2 (#4256) mergées. Q2 : fonction `my_point_badges` (migration
-  `20261218162629`, additive, seule en attente en prod), `computePointBadges` en une demande,
+  `20261218162629`, **appliquée en prod le 2026-12-19** par David), `computePointBadges` en une demande,
   vue du prof sur l'ancien calcul (`computeStudentPointBadges`). Mesure : page 33 → 26, Palotin
   81 → 48 (« Mesure après Q2 »). Worktree retiré.
-- **Prochaine action** : `pnpm db:migrate` depuis `main`, par **David** (écriture en prod : `!`) ;
-  puis, selon sa réponse, Q3 ou clôture du chantier (versement).
-- **En attente de David** : (1) `! pnpm db:migrate` ; (2) Q3 (accueil sans attendre la tuile) :
+- **Prochaine action** : selon la réponse de David, Q3 ou clôture du chantier (versement).
+- **En attente de David** : Q3 (accueil sans attendre la tuile) :
   à faire ou non ? La tuile ne coûte plus qu'un appel ; Q3 ne baisserait pas la charge. Gain aux
-  élèves au prochain `deploy:prod` seulement, APRÈS la migration (le code appelle la fonction).
+  élèves au prochain `deploy:prod` (la migration est déjà en prod).
 - **Pièges** : journaux de Supabase = données réelles d'élèves, chiffres agrégés seulement ici.
   La règle des badges vit en DEUX endroits : `templateToBadge` (TS) et `my_point_badges` (SQL),
   liées par `tests/integration/badges-en-une-demande.test.ts`. `computePointBadges` lit l'élève
