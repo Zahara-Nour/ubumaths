@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V320 · L212 · M80 · C70 · D59 · T46 · E119
+Derniers numéros : V320 · L213 · M80 · C70 · D59 · T46 · E119
 
 ## Écarts
 
@@ -713,3 +713,4 @@ Derniers numéros : V320 · L212 · M80 · C70 · D59 · T46 · E119
 - V319 · bug visible · auth · Le lien « Mot de passe oublié » ramène l'élève en arrière sans formulaire : le courriel Reset Password de la prod pointe vers /verify de Supabase, qui renvoie /auth/update-password?code=… ; la page ne lit pas ce code (aucune session) ; journaux auth du 2026-12-18 14:09-14:15 UTC · preuve : à la main · en attente de David (modèle du courriel Reset Password vers /auth/confirm?token_hash, voir verifications-manuelles.md)
 - V320 · bug visible · admin · /dashboard/admin/users : le bouton « Réinitialiser le mot de passe » n'apparaît pas pour un élève trouvé par la recherche : search_users_unaccent ne renvoie pas status, la condition status === 'approved' est fausse · preuve : à la main · à faire
 - L212 · bug latent · auth · POST /api/admin/users/[id]/password ne lit pas le statut : un mot de passe provisoire peut être posé par appel direct à un élève pending ou rejected (le bouton, lui, n'apparaît que pour un approuvé) ; vu par l'audit de V320 · preuve : à la main · à faire
+- L213 · bug latent · performance · Chaque POST /api/errors/log coûte ~5 appels à la base (session, getUserContext, insertion) ; le navigateur y signale aussi les Web Vitals au-delà du seuil (FCP, LCP, TTFB lents). Pendant un ralentissement de la base, chaque élève d'une classe en envoie plusieurs : la charge s'auto-entretient (mesure locale du 2026-12-18, chantier badges-legers). Piste : ne pas journaliser en base les Web Vitals, ou les échantillonner / regrouper. · preuve : à la main · à faire
