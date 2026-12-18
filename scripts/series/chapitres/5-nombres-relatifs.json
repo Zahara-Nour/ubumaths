@@ -1,0 +1,576 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Aller sous zéro : les nombres relatifs",
+		"id": "da401496-75f6-4e56-b337-05c589fa5bba"
+	},
+	"grade": "5",
+	"niveauxPreparation": ["6", "CM2", "CM1"],
+	"series": [
+		{
+			"title": "5e · Signe, opposé, distance à zéro · Cours",
+			"series_type": "course",
+			"notion": "définition",
+			"notion_node_id": "1d272a38-b800-463d-b14a-0967dc35bfa0",
+			"group_name": "Signe, opposé, distance à zéro",
+			"part_name": "Les nombres relatifs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Positif, négatif, strictement ?",
+					"templateId": "fc8fb430-1510-4984-9cfd-56448de8793a",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : les nombres relatifs",
+					"templateId": "fb28e868-3327-4c67-b3dc-20792bd4da6d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'opposé et la distance à zéro",
+					"templateId": "7f60d060-161c-48a1-8a20-4ee4b3b2e7b3",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Signe, opposé, distance à zéro · Applications",
+			"series_type": "applications",
+			"notion": "définition",
+			"notion_node_id": "1d272a38-b800-463d-b14a-0967dc35bfa0",
+			"group_name": "Signe, opposé, distance à zéro",
+			"part_name": "Les nombres relatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Trouver l'opposé d'un nombre",
+					"templateId": "0f182533-6669-43f5-b5d8-3ce9955e9dee",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Donner la valeur absolue d'un nombre",
+					"templateId": "3b9d3ec2-502e-4443-b03d-6a098a97dd41",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Une soustraction enfin possible",
+					"templateId": "f7f22023-19cd-4745-aa96-8a3c930cde0f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nombre négatif défini par une soustraction",
+					"templateId": "756bdbb7-edaa-4263-bd19-493620183371",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Des nombres sous zéro · Problèmes",
+			"series_type": "problems",
+			"notion": "Relatifs : sens et écritures",
+			"notion_node_id": "a365eb71-f060-4094-a0cb-19ef20f48a0d",
+			"group_name": "Des nombres sous zéro",
+			"part_name": "Les nombres relatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Traduire une situation par un nombre relatif",
+					"templateId": "c52836ad-e754-4523-9a3e-04cb5822aefd",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : que veut dire ce nombre relatif ?",
+					"templateId": "dd471e35-cd08-4bfb-b1ba-3f13cb82220d",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Droite graduée · Cours",
+			"series_type": "course",
+			"notion": "droite graduée",
+			"notion_node_id": "d73e6ca0-25cb-400b-95d9-9f1fc1e97520",
+			"group_name": "Droite graduée",
+			"part_name": "Les nombres relatifs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la droite graduée et les nombres relatifs",
+					"templateId": "cce7d1c9-81b2-4660-ab9d-fb11643e8f5c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la droite graduée et les relatifs",
+					"templateId": "c875db4e-1a5c-4d46-8d60-ca8aa471416f",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Droite graduée · Méthodes",
+			"series_type": "methods",
+			"notion": "droite graduée",
+			"notion_node_id": "d73e6ca0-25cb-400b-95d9-9f1fc1e97520",
+			"group_name": "Droite graduée",
+			"part_name": "Les nombres relatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : lire une abscisse, par quoi commencer",
+					"templateId": "3b2ec8f2-f7bb-4d8a-87d8-65f937c2fbf1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : entre quels entiers placer un relatif",
+					"templateId": "203863f3-b751-479d-9b43-3522a8b7f8f1",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour placer un relatif",
+					"templateId": "48a0e77d-6073-448b-9e87-01950f34ee0e",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Droite graduée · Applications",
+			"series_type": "applications",
+			"notion": "droite graduée",
+			"notion_node_id": "d73e6ca0-25cb-400b-95d9-9f1fc1e97520",
+			"group_name": "Droite graduée",
+			"part_name": "Les nombres relatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire l'abscisse d'un point sur une droite graduée",
+					"templateId": "2f1302fe-9caf-42b8-823d-a33dcd9c7681",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Placer un point d'abscisse relative",
+					"templateId": "64a067cf-beb1-4479-9b08-85645937b8e6",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Lire une abscisse décimale relative",
+					"templateId": "a5418354-54b4-4063-95f5-a63cc91ea21c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Placer un point d'abscisse décimale relative",
+					"templateId": "e4d1ea01-fcac-4719-a55c-1596b9bafc75",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Comparer et ranger · Cours",
+			"series_type": "course",
+			"notion": "ordre",
+			"notion_node_id": "90a9e724-48cc-41b4-b229-5c773574d2f3",
+			"group_name": "Comparer et ranger",
+			"part_name": "Les nombres relatifs",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : comparer deux nombres relatifs",
+					"templateId": "9fa2af06-fc63-481c-94ed-e97ec715393c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la comparaison des relatifs",
+					"templateId": "2ef85a28-8332-441b-b131-c5a618e57543",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Comparer et ranger · Méthodes",
+			"series_type": "methods",
+			"notion": "ordre",
+			"notion_node_id": "90a9e724-48cc-41b4-b229-5c773574d2f3",
+			"group_name": "Comparer et ranger",
+			"part_name": "Les nombres relatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : comparer deux nombres négatifs",
+					"templateId": "90b16cf1-6b23-4d10-ac62-7870c79a5f82",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Comparer et ranger · Applications",
+			"series_type": "applications",
+			"notion": "ordre",
+			"notion_node_id": "90a9e724-48cc-41b4-b229-5c773574d2f3",
+			"group_name": "Comparer et ranger",
+			"part_name": "Les nombres relatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Comparer deux nombres relatifs.",
+					"templateId": "e0b6d00a-cc63-43bb-b2a0-c13d0e0fa00e",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux nombres relatifs.",
+					"templateId": "12e27dba-8939-4f84-94e9-87c88458b7c3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Ranger des nombres relatifs",
+					"templateId": "8683328e-34af-47f6-8a1e-9d53b8f4f9eb",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer un relatif entre deux entiers consécutifs",
+					"templateId": "a23fa1f5-2897-4c8d-a16d-a83ce85e55b6",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Comparer et ranger · Problèmes",
+			"series_type": "problems",
+			"notion": "ordre",
+			"notion_node_id": "90a9e724-48cc-41b4-b229-5c773574d2f3",
+			"group_name": "Comparer et ranger",
+			"part_name": "Les nombres relatifs",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problème : comparer des relatifs en contexte",
+					"templateId": "05a2bf41-4953-4c77-a73b-0467ad79df57",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Les nombres relatifs · Bilan",
+			"series_type": "review",
+			"notion": "Relatifs : sens et écritures",
+			"notion_node_id": "a365eb71-f060-4094-a0cb-19ef20f48a0d",
+			"group_name": null,
+			"part_name": "Les nombres relatifs",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Positif, négatif, strictement ?",
+					"templateId": "fc8fb430-1510-4984-9cfd-56448de8793a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver l'opposé d'un nombre",
+					"templateId": "0f182533-6669-43f5-b5d8-3ce9955e9dee",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Donner la valeur absolue d'un nombre",
+					"templateId": "3b9d3ec2-502e-4443-b03d-6a098a97dd41",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Une soustraction enfin possible",
+					"templateId": "f7f22023-19cd-4745-aa96-8a3c930cde0f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Traduire une situation par un nombre relatif",
+					"templateId": "c52836ad-e754-4523-9a3e-04cb5822aefd",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire l'abscisse d'un point sur une droite graduée",
+					"templateId": "2f1302fe-9caf-42b8-823d-a33dcd9c7681",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Placer un point d'abscisse relative",
+					"templateId": "64a067cf-beb1-4479-9b08-85645937b8e6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire une abscisse décimale relative",
+					"templateId": "a5418354-54b4-4063-95f5-a63cc91ea21c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Placer un point d'abscisse décimale relative",
+					"templateId": "e4d1ea01-fcac-4719-a55c-1596b9bafc75",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux nombres relatifs.",
+					"templateId": "e0b6d00a-cc63-43bb-b2a0-c13d0e0fa00e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux nombres relatifs.",
+					"templateId": "12e27dba-8939-4f84-94e9-87c88458b7c3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Ranger des nombres relatifs",
+					"templateId": "8683328e-34af-47f6-8a1e-9d53b8f4f9eb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur l'opposé et la distance à zéro",
+					"templateId": "7f60d060-161c-48a1-8a20-4ee4b3b2e7b3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : que veut dire ce nombre relatif ?",
+					"templateId": "dd471e35-cd08-4bfb-b1ba-3f13cb82220d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la droite graduée et les relatifs",
+					"templateId": "c875db4e-1a5c-4d46-8d60-ca8aa471416f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : entre quels entiers placer un relatif",
+					"templateId": "203863f3-b751-479d-9b43-3522a8b7f8f1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour placer un relatif",
+					"templateId": "48a0e77d-6073-448b-9e87-01950f34ee0e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la comparaison des relatifs",
+					"templateId": "2ef85a28-8332-441b-b131-c5a618e57543",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : comparer deux nombres négatifs",
+					"templateId": "90b16cf1-6b23-4d10-ac62-7870c79a5f82",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Encadrer un relatif entre deux entiers consécutifs",
+					"templateId": "a23fa1f5-2897-4c8d-a16d-a83ce85e55b6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème : comparer des relatifs en contexte",
+					"templateId": "05a2bf41-4953-4c77-a73b-0467ad79df57",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Coordonnées d’un point · Cours",
+			"series_type": "course",
+			"notion": "coordonnées dans le plan",
+			"notion_node_id": "d53dce13-7a03-4878-9db2-bea96f7e197d",
+			"group_name": "Coordonnées d’un point",
+			"part_name": "Se repérer dans le plan",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : le repère du plan",
+					"templateId": "25e4403a-0904-4b37-a830-fcd2c13070ec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le repère du plan",
+					"templateId": "cc52eca7-442a-4379-befd-914703f2c783",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Coordonnées d’un point · Méthodes",
+			"series_type": "methods",
+			"notion": "coordonnées dans le plan",
+			"notion_node_id": "d53dce13-7a03-4878-9db2-bea96f7e197d",
+			"group_name": "Coordonnées d’un point",
+			"part_name": "Se repérer dans le plan",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : dans quel sens partir pour placer un point",
+					"templateId": "5df62587-3cac-4623-b1f6-e3fde3b27277",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour lire des coordonnées",
+					"templateId": "dff93d17-7696-42ca-bdde-5a7081ba96e3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Coordonnées d’un point · Applications",
+			"series_type": "applications",
+			"notion": "coordonnées dans le plan",
+			"notion_node_id": "d53dce13-7a03-4878-9db2-bea96f7e197d",
+			"group_name": "Coordonnées d’un point",
+			"part_name": "Se repérer dans le plan",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Lire les coordonnées d'un point",
+					"templateId": "d4f38d30-3575-472f-827c-cc2d8ad6c651",
+					"quantity": 4,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Placer un point de coordonnées données",
+					"templateId": "d4d56c1b-d411-49fc-a314-dc2bf14bf05e",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Se repérer dans le plan · Bilan",
+			"series_type": "review",
+			"notion": "coordonnées dans le plan",
+			"notion_node_id": "d53dce13-7a03-4878-9db2-bea96f7e197d",
+			"group_name": null,
+			"part_name": "Se repérer dans le plan",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Lire les coordonnées d'un point",
+					"templateId": "d4f38d30-3575-472f-827c-cc2d8ad6c651",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 1, 2, 3, 4]
+				},
+				{
+					"modele": "Placer un point de coordonnées données",
+					"templateId": "d4d56c1b-d411-49fc-a314-dc2bf14bf05e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le repère du plan",
+					"templateId": "cc52eca7-442a-4379-befd-914703f2c783",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : dans quel sens partir pour placer un point",
+					"templateId": "5df62587-3cac-4623-b1f6-e3fde3b27277",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes pour lire des coordonnées",
+					"templateId": "dff93d17-7696-42ca-bdde-5a7081ba96e3",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Préparation · Repérer et comparer des décimaux en 6e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur la comparaison des décimaux",
+					"templateId": "85bd1a70-98ea-49cc-991f-d17a3f5fb9a6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : choisir le bon raisonnement pour comparer deux décimaux",
+					"templateId": "ef73bd99-89f8-453d-bd5b-0dc51afff127",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer deux nombres décimaux",
+					"templateId": "a1b46489-4566-449e-a4e9-e1e144a0b11d",
+					"quantity": 2,
+					"delay": 0,
+					"variations": [0, 2]
+				},
+				{
+					"modele": "Ranger des nombres décimaux",
+					"templateId": "92db5823-66b8-4778-9c40-42f6b5eed9fe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire une abscisse grâce à des zooms",
+					"templateId": "6dba93c8-b8e6-4888-843b-ac9f821c4a7e",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [1]
+				},
+				{
+					"modele": "Placer un nombre décimal sur une demi-droite graduée",
+					"templateId": "03c5df14-02d1-4069-81bc-f5e3ac4eba96",
+					"quantity": 1,
+					"delay": 0,
+					"variations": [0]
+				},
+				{
+					"modele": "Place les points d'un relevé dans un repère",
+					"templateId": "a434bd68-a6e8-43b4-9c36-77114bce678b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
