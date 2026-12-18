@@ -485,6 +485,34 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 			},
 			TEST_TIMEOUT_MS
 		);
+
+		it(
+			"L173 : l'erreur d'un test caché ne laisse pas fuiter la valeur attendue",
+			async () => {
+				const config: ExerciseValidationConfig = {
+					behavior: {
+						kind: 'unit_test',
+						function_name: 'square',
+						test_cases: [
+							{ args: [3], expected: 9 },
+							{ args: [42], expected: 1764, hidden: true }
+						]
+					}
+				};
+				// Code d'élève qui lit la réponse attendue dans l'espace global
+				// et la renvoie par le message d'erreur.
+				const result = await executor.validateExercise(
+					'def square(n):\n    raise Exception(repr(_chiphre_test_expected))\n',
+					config
+				);
+				const hidden = result.test_results[1];
+				expect(hidden.passed).toBe(false);
+				expect(hidden.hidden).toBe(true);
+				expect(hidden.error).toBe('Erreur pendant un test caché.');
+				expect(JSON.stringify(result)).not.toContain('1764');
+			},
+			TEST_TIMEOUT_MS
+		);
 	});
 
 	// ===========================================================================
