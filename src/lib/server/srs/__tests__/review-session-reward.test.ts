@@ -239,12 +239,44 @@ describe('rewardFinishedReviewSession', () => {
 		expect(updates()).toEqual([]);
 	});
 
-	it('plafond du jour déjà atteint : pas d’XP, mais la séance rapporte ses gidouilles', async () => {
-		getStudentBuddy.mockResolvedValue(buddy({ xp_earned_today: DAILY_XP_CAP }));
+	it('plafond du jour déjà atteint : pas d’XP, la panse pleine est dite, la séance rapporte ses gidouilles (V269)', async () => {
+		getStudentBuddy.mockResolvedValue(buddy({ xp_earned_today: DAILY_XP_CAP, current_streak: 4 }));
 		reviewedToday(REVIEW_REWARD_CARDS_ANY_DECK);
-		expect(await reward()).toEqual({ buddyXp: null, gidouilles: 2 });
+		expect(await reward()).toEqual({
+			buddyXp: {
+				xpResult: {
+					xp_gained: 0,
+					new_xp: 40,
+					new_level: 2,
+					leveled_up: false,
+					daily_cap_reached: true
+				},
+				streakUpdated: false,
+				newStreak: 4,
+				streakBonusXp: 0,
+				isNewTheme: false
+			},
+			gidouilles: 2
+		});
 		expect(updates()).toHaveLength(1);
 		expect(addBuddyXpFromReviewSession).not.toHaveBeenCalled();
+	});
+
+	it('plafond atteint ET gidouilles en échec : rien de donné, la réclamation est relâchée', async () => {
+		getStudentBuddy.mockResolvedValue(buddy({ xp_earned_today: DAILY_XP_CAP }));
+		creditStudentGidouilles.mockResolvedValue({ message: 'refusé' });
+		expect(await reward()).toBeNull();
+		const [, release] = updates();
+		expect(release.chain[0]).toEqual(['update', [{ completed_at: null }]]);
+	});
+
+	it('plafond atteint pendant le crédit (XP nulle, panse pleine) : la panse pleine est dite', async () => {
+		const plein = {
+			...REWARD,
+			xpResult: { ...REWARD.xpResult, xp_gained: 0, daily_cap_reached: true }
+		};
+		addBuddyXpFromReviewSession.mockResolvedValue(plein);
+		expect(await reward()).toEqual({ buddyXp: plein, gidouilles: 2 });
 	});
 
 	it('plafond atteint HIER : la journée repart, forfait dû', async () => {

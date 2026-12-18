@@ -34,3 +34,12 @@ status: en cours
 ## Journal
 
 - 2026-12-19 : lot ouvert par `pnpm ecarts lancer` ; écarts vérifiés.
+- 2026-12-19 : L177, L180, L189 corrigés (tests rouges puis verts ; carnet : 38 verts en intégration).
+- 2026-12-19 : **décisions de David (phase 0)** :
+  - V269 : fin de révision au plafond → la carte « Sa panse est pleine… » comme après un test ;
+    « eleves » → « élèves ».
+  - V270 : `MySelect` → « Choisir… » et « N choisis ».
+  - L178 : le prof en mode administration a les droits de l'admin sur toutes les routes de
+    signalement (`requireAdmin`) ; revue de sécurité obligatoire.
+  - L203 : énigme validée à la main → même règle qu'en automatique (`record_game_reward` : 1 par
+    jour et par jeu, ligne au journal), le bouton annonce le vrai gain.

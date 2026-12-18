@@ -58,7 +58,7 @@
 							<div>
 								<Card.Title class="text-base">{cls.className}</Card.Title>
 								<Card.Description>
-									{cls.stats.withBuddy}/{cls.stats.total} eleves avec un Palotin
+									{cls.stats.withBuddy}/{cls.stats.total} élèves avec un Palotin
 								</Card.Description>
 							</div>
 							{#if expandedClass === cls.classId}
