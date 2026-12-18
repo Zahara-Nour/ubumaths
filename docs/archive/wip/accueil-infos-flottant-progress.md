@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, PR des trois retouches ouverte._
+_Mis à jour le 2026-12-18, après #4233. Chantier clos, journal archivé._
 
-- **État** : #3800 et #3806 mergées ; PR `fix/accueil-topbar-connexion` ouverte (ombre de la barre du haut retirée, bouton Connexion à contour orange, lien Upsilon sous la Calculatrice) · **Prochaine action** : merger quand la CI est verte, puis le chantier est clos (versement du journal) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-accueil-infos-flottant` / `fix/accueil-topbar-connexion`
+- **État** : clos ; #3800, #3806 et #4233 mergées, pas encore en prod · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : aucun
 
 ## Historique
 
