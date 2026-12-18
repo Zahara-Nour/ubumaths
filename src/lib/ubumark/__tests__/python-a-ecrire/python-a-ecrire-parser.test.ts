@@ -139,6 +139,24 @@ describe('parseur du bloc python-a-ecrire', () => {
 		);
 	});
 
+	it('L169 : un essai à argument nommé est refusé (le tuple des arguments serait du Python invalide)', () => {
+		expect(errorsOf(SOURCE.replace('seuil(100)', 'seuil(A=100)')).join(' ')).toMatch(
+			/essai « seuil\(A=100\) » nomme un argument : écrire seulement les valeurs, dans l’ordre/
+		);
+		// Comparaisons et chaînes ne sont pas des arguments nommés
+		expect(errorsOf(SOURCE.replace('seuil(100)', 'seuil(2 == 2)'))).toEqual([]);
+		expect(errorsOf(SOURCE.replace('seuil(100)', 'seuil(1 <= 2)'))).toEqual([]);
+		expect(errorsOf(SOURCE.replace('seuil(100)', 'seuil("A=1")'))).toEqual([]);
+		// Un argument nommé passé à un appel imbriqué reste du Python valide
+		expect(
+			errorsOf(SOURCE.replace('seuil(100)', 'seuil(sorted([3, 1], reverse=True)[0])'))
+		).toEqual([]);
+		expect(errorsOf(SOURCE.replace('seuil(100)', 'seuil(round(2.5, ndigits=1))'))).toEqual([]);
+		expect(errorsOf(SOURCE.replace('seuil(100)', 'seuil(1, b = 2)')).join(' ')).toMatch(
+			/nomme un argument/
+		);
+	});
+
 	it('exigence inconnue, clé inconnue, clé répétée : refusées', () => {
 		expect(errorsOf(SOURCE.replace('exiger: boucle', 'exiger: récursif')).join(' ')).toMatch(
 			/exigence « récursif » inconnue \(exigences possibles : boucle, sans print\)/

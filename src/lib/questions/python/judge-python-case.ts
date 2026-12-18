@@ -36,14 +36,6 @@ export interface PythonCaseExecutor {
 	): Promise<ExerciseValidationResult>;
 }
 
-export interface JudgeOptions {
-	/**
-	 * Programme qui ne s'arrête pas : le worker reste bloqué dans la boucle (le délai du fil
-	 * principal ne l'interrompt pas). L'appelant le remplace.
-	 */
-	onStuck?: () => void;
-}
-
 // ============================================================================
 // CONSTANTES
 // ============================================================================
@@ -204,8 +196,7 @@ function configFor(
 export async function judgePythonCase(
 	code: string,
 	expected: PythonExpected,
-	executor: PythonCaseExecutor,
-	options: JudgeOptions = {}
+	executor: PythonCaseExecutor
 ): Promise<PythonVerdict> {
 	if (code.trim() === '') return { juste: false, message: PYTHON_EMPTY };
 	for (const [index, essai] of expected.essais.entries()) {
@@ -214,10 +205,8 @@ export async function judgePythonCase(
 			result = await executor.validateExercise(code, configFor(expected, essai, index === 0));
 		} catch (error) {
 			const message = error instanceof Error ? error.message : String(error);
-			if (message === TIMEOUT_ERROR) {
-				options.onStuck?.();
-				return { juste: false, message: PYTHON_NEVER_STOPS };
-			}
+			// Programme qui ne s'arrête pas : l'exécuteur relance lui-même son worker (V262)
+			if (message === TIMEOUT_ERROR) return { juste: false, message: PYTHON_NEVER_STOPS };
 			if (message === NOT_READY_ERROR) return { juste: false, message: PYTHON_NOT_STARTED };
 			return { juste: false, message: PYTHON_NOT_STARTED };
 		}

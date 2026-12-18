@@ -30,9 +30,6 @@ class TestExecutor extends BasePythonExecutor {
 	getContextId(): string | undefined {
 		return undefined;
 	}
-	isPersistentContext(): boolean {
-		return false;
-	}
 	protected onExecutionComplete(_duration: number): void {
 		// no-op
 	}
@@ -482,6 +479,50 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 				expect(hidden.input).toBeUndefined();
 				expect(hidden.expected).toBeUndefined();
 				expect(hidden.actual).toBeUndefined();
+			},
+			TEST_TIMEOUT_MS
+		);
+
+		it('V261 : la vérification charge elle-même un paquet importé (numpy), sans exécution préalable', async () => {
+			const config: ExerciseValidationConfig = {
+				behavior: {
+					kind: 'unit_test',
+					function_name: 'square',
+					test_cases: [{ args: [3], expected: 9 }]
+				}
+			};
+			const result = await executor.validateExercise(
+				'import numpy as np\ndef square(n):\n    return int(np.square(n))\n',
+				config
+			);
+			expect(result.test_results[0].error).toBeUndefined();
+			expect(result.valid).toBe(true);
+		}, 120_000);
+
+		it(
+			"L173 : l'erreur d'un test caché ne laisse pas fuiter la valeur attendue",
+			async () => {
+				const config: ExerciseValidationConfig = {
+					behavior: {
+						kind: 'unit_test',
+						function_name: 'square',
+						test_cases: [
+							{ args: [3], expected: 9 },
+							{ args: [42], expected: 1764, hidden: true }
+						]
+					}
+				};
+				// Code d'élève qui lit la réponse attendue dans l'espace global
+				// et la renvoie par le message d'erreur.
+				const result = await executor.validateExercise(
+					'def square(n):\n    raise Exception(repr(_chiphre_test_expected))\n',
+					config
+				);
+				const hidden = result.test_results[1];
+				expect(hidden.passed).toBe(false);
+				expect(hidden.hidden).toBe(true);
+				expect(hidden.error).toBe('Erreur pendant un test caché.');
+				expect(JSON.stringify(result)).not.toContain('1764');
 			},
 			TEST_TIMEOUT_MS
 		);
@@ -1464,6 +1505,36 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 				);
 			},
 			TEST_TIMEOUT_MS
+		);
+
+		it(
+			'V262 : après une boucle infinie, Python est relancé et la validation suivante répond',
+			async () => {
+				// Une boucle sans fin, arrêtée au délai : sans relance, le worker resterait bloqué
+				await waitForReady(executor);
+				const boucle: ExerciseValidationConfig = {
+					behavior: {
+						kind: 'output',
+						comparison: { kind: 'exact' },
+						test_cases: [{ input: '', expected_output: 'jamais\n' }]
+					},
+					timeout_ms: 200
+				};
+				await expect(executor.validateExercise('while True:\n    pass\n', boucle)).rejects.toThrow(
+					/délai/i
+				);
+				await waitForReady(executor);
+				const config: ExerciseValidationConfig = {
+					behavior: {
+						kind: 'output',
+						comparison: { kind: 'exact' },
+						test_cases: [{ input: '', expected_output: 'ok\n' }]
+					}
+				};
+				const result = await executor.validateExercise('print("ok")\n', config);
+				expect(result.valid).toBe(true);
+			},
+			PYODIDE_LOAD_TIMEOUT_MS
 		);
 	});
 });

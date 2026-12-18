@@ -1860,6 +1860,23 @@ async function validateExercise(
 		borrowedNamespace = borrowed;
 	}
 
+	// V261 : charger les paquets importés (numpy, sympy…) avant de valider, comme
+	// le fait `execute` ; sinon la validation échoue tant que l'élève n'a pas
+	// exécuté son code une première fois. La solution de référence aussi.
+	// Un échec de chargement n'arrête rien : l'import échouera alors dans la
+	// validation, avec le message de Python.
+	try {
+		await loadRequiredPackages(code, id);
+		if (config.behavior?.kind === 'reference_solution') {
+			await loadRequiredPackages(config.behavior.reference_code, id);
+		}
+	} catch (e) {
+		console.warn('[Pyodide Worker] Chargement des paquets impossible :', e);
+		// Rend au main thread le délai normal de la validation (sinon il reste
+		// sur celui du chargement, 60 s)
+		postMessage({ type: 'packages-loaded', packages: [], id });
+	}
+
 	const result = await runExerciseValidation(pyodide, code, config, {
 		namespace: borrowedNamespace,
 		skipCodeExec: Boolean(contextId)

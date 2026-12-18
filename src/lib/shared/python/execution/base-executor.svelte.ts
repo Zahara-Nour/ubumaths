@@ -10,7 +10,6 @@
  * // Create a concrete implementation
  * class PlaygroundExecutor extends BasePythonExecutor {
  *   getContextId() { return undefined; }
- *   isPersistentContext() { return false; }
  *   protected onExecutionComplete(duration: number) { }
  *   protected onExecutionError(message: string, line?: number) { }
  * }
@@ -65,7 +64,9 @@ interface PendingCompletion {
 interface PendingExerciseValidation {
 	resolve: (result: ExerciseValidationResult) => void;
 	reject: (error: Error) => void;
-	timeout: ReturnType<typeof setTimeout>;
+	timeout: ReturnType<typeof setTimeout> | undefined;
+	/** Délai de la validation elle-même, réarmé après un chargement de paquets */
+	timeoutMs: number;
 }
 
 // =============================================================================
@@ -77,6 +78,21 @@ const TIMEOUT_BUFFER_MS = 5000;
 
 /** Default exercise validation timeout when config.timeout_ms is omitted (ms) */
 const DEFAULT_EXERCISE_TIMEOUT_MS = 5000;
+
+/**
+ * Délai d'un chargement de paquets pendant une validation (V261) : le
+ * téléchargement de numpy ou sympy ne compte pas dans le délai de l'exercice.
+ */
+const PACKAGE_LOAD_TIMEOUT_MS = 60_000;
+
+/** Message montré quand un programme est arrêté au bout du délai (V262) */
+const STOPPED_MESSAGE = `Ton programme tourne depuis plus de ${
+	PYODIDE_CONFIG.TIMEOUT_MS / 1000
+} secondes : il a été arrêté (boucle infinie ?). Python a redémarré : les variables précédentes sont effacées.`;
+
+/** Message d'une exécution coupée par la relance due à une vérification bloquée (V262) */
+const RESTARTED_MESSAGE =
+	'Python a redémarré (une vérification ne répondait plus) : relance ton programme.';
 
 /** Timeout for autocomplete requests (ms) */
 const AUTOCOMPLETE_TIMEOUT_MS = 500;
@@ -219,13 +235,6 @@ export abstract class BasePythonExecutor {
 	 * Return a string for persistent execution (notebook mode).
 	 */
 	abstract getContextId(): string | undefined;
-
-	/**
-	 * Whether this executor uses persistent context.
-	 * Playground: false (state reset between runs)
-	 * Notebook: true (state preserved across cells)
-	 */
-	abstract isPersistentContext(): boolean;
 
 	/**
 	 * Hook called when execution completes successfully.
@@ -400,7 +409,7 @@ export abstract class BasePythonExecutor {
 			case 'pyodide-ready':
 				this.state = 'ready';
 				this.loadingProgress = 100;
-				this.loadingStage = 'Pret !';
+				this.loadingStage = 'Prêt !';
 				// Hook for subclasses (e.g. NotebookExecutor sends `create-context`
 				// here so its persistent namespace exists before the first cell runs).
 				this.onPyodideReady();
@@ -432,18 +441,26 @@ export abstract class BasePythonExecutor {
 				break;
 
 			case 'packages-loading':
+				if (this.pendingExerciseValidations.has(message.id)) {
+					this.armValidationTimeout(message.id, PACKAGE_LOAD_TIMEOUT_MS);
+				}
 				if (message.id === this.currentExecutionId) {
 					this.packagesLoading = message.packages;
 					this.loadingStage = `Chargement de ${message.packages.join(', ')}...`;
 				}
 				break;
 
-			case 'packages-loaded':
+			case 'packages-loaded': {
+				const pendingValidation = this.pendingExerciseValidations.get(message.id);
+				if (pendingValidation) {
+					this.armValidationTimeout(message.id, pendingValidation.timeoutMs);
+				}
 				if (message.id === this.currentExecutionId) {
 					this.packagesLoading = [];
 					this.loadedPackages = [...new Set([...this.loadedPackages, ...message.packages])];
 				}
 				break;
+			}
 
 			case 'plotly':
 				if (message.id === this.currentExecutionId) {
@@ -490,12 +507,7 @@ export abstract class BasePythonExecutor {
 
 			case 'timeout':
 				if (message.id === this.currentExecutionId) {
-					this.stderr = "Delai d'execution depasse (30 secondes)";
-					this.state = 'ready';
-					this.clearExecutionTimeout();
-					this.currentExecutionId = null;
-					// Notify subclass of error
-					this.onExecutionError("Delai d'execution depasse (30 secondes)");
+					this.stopRunawayExecution();
 				}
 				break;
 
@@ -542,6 +554,64 @@ export abstract class BasePythonExecutor {
 	/**
 	 * Clear the execution timeout
 	 */
+	/**
+	 * Un programme qui dépasse le délai est arrêté (V262) : message à l'élève,
+	 * hook d'erreur de la sous-classe, puis worker relancé.
+	 */
+	private stopRunawayExecution(): void {
+		this.clearExecutionTimeout();
+		this.currentExecutionId = null;
+		this.stderr = STOPPED_MESSAGE;
+		this.onExecutionError(STOPPED_MESSAGE);
+		this.restartWorker();
+	}
+
+	/**
+	 * Arrête le worker et en lance un neuf (V262). Pendant `runPythonAsync`, un
+	 * programme qui ne rend pas la main (boucle infinie) bloque le worker : ni son
+	 * propre setTimeout ni le message `cancel` ne passent. Seul `terminate()`
+	 * l'arrête. Prix : les variables (contextes des carnets) sont perdues et
+	 * Python se recharge ; `onPyodideReady` recrée le contexte d'un carnet.
+	 * `stderr` est gardé, pour que l'élève lise pourquoi.
+	 */
+	private restartWorker(): void {
+		if (!this.worker) return;
+		// Plus aucun message de l'ancien worker ne doit être traité
+		this.worker.onmessage = null;
+		this.worker.onerror = null;
+		this.worker.terminate();
+		this.worker = null;
+		this.clearExecutionTimeout();
+
+		// Une exécution ordinaire coupée par la relance (relance due à une
+		// vérification bloquée) : l'élève doit le savoir.
+		if (this.currentExecutionId !== null) {
+			this.currentExecutionId = null;
+			this.stderr = RESTARTED_MESSAGE;
+			this.onExecutionError(RESTARTED_MESSAGE);
+		}
+
+		for (const [, pending] of this.pendingCompletions) {
+			clearTimeout(pending.timeout);
+			pending.reject(new Error('Python relancé'));
+		}
+		this.pendingCompletions.clear();
+
+		for (const [, pending] of this.pendingExerciseValidations) {
+			clearTimeout(pending.timeout);
+			pending.reject(new Error('Python relancé'));
+		}
+		this.pendingExerciseValidations.clear();
+
+		this.debugExecutionId = null;
+		this.debugStartTime = 0;
+		this.packagesLoading = [];
+		this.loadedPackages = [];
+
+		this.state = 'initial';
+		this.initPyodide();
+	}
+
 	private clearExecutionTimeout(): void {
 		if (this.executionTimeout) {
 			clearTimeout(this.executionTimeout);
@@ -583,13 +653,7 @@ export abstract class BasePythonExecutor {
 		// Set up main thread timeout as backup
 		this.executionTimeout = setTimeout(() => {
 			if (this.currentExecutionId === executionId && this.state === 'executing') {
-				this.stderr = "Delai d'execution depasse (30 secondes)";
-				this.state = 'ready';
-				this.currentExecutionId = null;
-				// Send cancel to worker
-				this.postToWorker({ type: 'cancel', id: executionId });
-				// Notify subclass
-				this.onExecutionError("Delai d'execution depasse (30 secondes)");
+				this.stopRunawayExecution();
 			}
 		}, PYODIDE_CONFIG.TIMEOUT_MS + TIMEOUT_BUFFER_MS);
 
@@ -675,14 +739,8 @@ export abstract class BasePythonExecutor {
 			const id = `validate-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 			const timeoutMs = (config.timeout_ms ?? DEFAULT_EXERCISE_TIMEOUT_MS) + TIMEOUT_BUFFER_MS;
 
-			const timeout = setTimeout(() => {
-				if (this.pendingExerciseValidations.has(id)) {
-					this.pendingExerciseValidations.delete(id);
-					reject(new Error("Délai d'exécution dépassé"));
-				}
-			}, timeoutMs);
-
-			this.pendingExerciseValidations.set(id, { resolve, reject, timeout });
+			this.pendingExerciseValidations.set(id, { resolve, reject, timeout: undefined, timeoutMs });
+			this.armValidationTimeout(id, timeoutMs);
 
 			this.postToWorker({
 				type: 'validate-exercise',
@@ -692,6 +750,25 @@ export abstract class BasePythonExecutor {
 				...(contextId !== undefined ? { contextId } : {})
 			});
 		});
+	}
+
+	/**
+	 * (Ré)arme le délai d'une validation en attente : à l'envoi, pendant un
+	 * chargement de paquets (PACKAGE_LOAD_TIMEOUT_MS), puis après (délai de
+	 * l'exercice, compté de nouveau en entier).
+	 */
+	private armValidationTimeout(id: string, ms: number): void {
+		const pending = this.pendingExerciseValidations.get(id);
+		if (!pending) return;
+		clearTimeout(pending.timeout);
+		pending.timeout = setTimeout(() => {
+			if (this.pendingExerciseValidations.has(id)) {
+				this.pendingExerciseValidations.delete(id);
+				pending.reject(new Error("Délai d'exécution dépassé"));
+				// Le code validé tourne peut-être encore (boucle infinie) : V262
+				this.restartWorker();
+			}
+		}, ms);
 	}
 
 	/**

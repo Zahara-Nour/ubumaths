@@ -73,9 +73,6 @@ class TestExecutor extends BasePythonExecutor {
 	getContextId(): string | undefined {
 		return undefined;
 	}
-	isPersistentContext(): boolean {
-		return false;
-	}
 	protected onExecutionComplete(duration: number): void {
 		this.completedDurations.push(duration);
 	}
@@ -385,6 +382,127 @@ describe('BasePythonExecutor.validateExercise', () => {
 
 			// Advance past what would have been the safety net timeout
 			await vi.advanceTimersByTimeAsync(10_000);
+		});
+
+		it('V261 : le chargement des paquets suspend le délai, qui repart en entier après', async () => {
+			vi.useFakeTimers();
+			readyUp(executor);
+
+			const promise = executor.validateExercise('import numpy', makeOutputConfig(5000));
+			let settled = false;
+			promise.then(
+				() => (settled = true),
+				() => (settled = true)
+			);
+			const msg = findMessage<{ id: string }>('validate-exercise')!;
+
+			await vi.advanceTimersByTimeAsync(2_000);
+			MockWorker.instance?.simulateMessage({
+				type: 'packages-loading',
+				packages: ['numpy'],
+				id: msg.id
+			});
+			// Téléchargement long : bien au-delà des 10 s de l'exercice
+			await vi.advanceTimersByTimeAsync(30_000);
+			expect(settled).toBe(false);
+
+			MockWorker.instance?.simulateMessage({
+				type: 'packages-loaded',
+				packages: ['numpy'],
+				id: msg.id
+			});
+			// Le délai de l'exercice (5 s + 5 s) repart de zéro
+			await vi.advanceTimersByTimeAsync(9_000);
+			expect(settled).toBe(false);
+
+			const assertion = expect(promise).rejects.toThrow(/Délai d'exécution dépassé/);
+			await vi.advanceTimersByTimeAsync(2_000);
+			await assertion;
+		});
+
+		it('V261 : un chargement de paquets qui ne finit jamais est arrêté après 60 s', async () => {
+			vi.useFakeTimers();
+			readyUp(executor);
+
+			const promise = executor.validateExercise('import numpy', makeOutputConfig(5000));
+			const assertion = expect(promise).rejects.toThrow(/Délai d'exécution dépassé/);
+			const msg = findMessage<{ id: string }>('validate-exercise')!;
+
+			MockWorker.instance?.simulateMessage({
+				type: 'packages-loading',
+				packages: ['numpy'],
+				id: msg.id
+			});
+			await vi.advanceTimersByTimeAsync(61_000);
+			await assertion;
+		});
+	});
+
+	// ===========================================================================
+	// 4 bis. Boucle infinie : Python arrêté puis relancé (V262)
+	// ===========================================================================
+
+	describe('boucle infinie (V262)', () => {
+		const ARRET =
+			/tourne depuis plus de 30 secondes : il a été arrêté \(boucle infinie \?\)\. Python a redémarré : les variables précédentes sont effacées\./;
+
+		it("execute sans réponse : le worker est arrêté, un neuf est lancé, l'élève lit pourquoi", async () => {
+			vi.useFakeTimers();
+			readyUp(executor);
+			const ancien = MockWorker.instance;
+
+			executor.execute('while True:\n    pass');
+			await vi.advanceTimersByTimeAsync(36_000);
+
+			expect(ancien).not.toBe(MockWorker.instance);
+			expect((ancien as unknown as { terminated: boolean }).terminated).toBe(true);
+			expect(MockWorker.messages).toContainEqual({ type: 'init' });
+			expect(executor.stderr).toMatch(ARRET);
+
+			// Le worker neuf se charge, puis tout est de nouveau prêt
+			MockWorker.instance?.simulateMessage({ type: 'pyodide-ready' });
+			expect(executor.state).toBe('ready');
+			expect(executor.stderr).toMatch(ARRET);
+		});
+
+		it('message timeout du worker : même arrêt et relance', () => {
+			readyUp(executor);
+			const ancien = MockWorker.instance;
+
+			executor.execute('while True:\n    pass');
+			const msg = findMessage<{ id: string }>('execute')!;
+			ancien?.simulateMessage({ type: 'timeout', id: msg.id });
+
+			expect(ancien).not.toBe(MockWorker.instance);
+			expect(executor.stderr).toMatch(ARRET);
+		});
+
+		it('validation sans réponse : rejet, puis Python relancé', async () => {
+			vi.useFakeTimers();
+			readyUp(executor);
+			const ancien = MockWorker.instance;
+
+			const promise = executor.validateExercise('while True: pass', makeOutputConfig(5000));
+			const assertion = expect(promise).rejects.toThrow(/Délai d'exécution dépassé/);
+			await vi.advanceTimersByTimeAsync(11_000);
+			await assertion;
+
+			expect(ancien).not.toBe(MockWorker.instance);
+			expect(MockWorker.messages).toContainEqual({ type: 'init' });
+		});
+
+		it("une exécution coupée par la relance d'une validation bloquée le dit à l'élève", async () => {
+			vi.useFakeTimers();
+			readyUp(executor);
+
+			executor.execute('print(1)');
+			const promise = executor.validateExercise('while True: pass', makeOutputConfig(5000));
+			const assertion = expect(promise).rejects.toThrow(/Délai d'exécution dépassé/);
+			await vi.advanceTimersByTimeAsync(11_000);
+			await assertion;
+
+			expect(executor.stderr).toMatch(/Python a redémarré .*relance ton programme/);
+			expect(executor.getCurrentExecutionId()).toBeNull();
 		});
 	});
 

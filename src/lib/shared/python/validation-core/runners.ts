@@ -240,18 +240,22 @@ _chiphre_json.dumps(_chiphre_payload)
 	}
 }
 
+/** Message montré à l'élève quand un test caché plante (L173). */
+const HIDDEN_TEST_ERROR = 'Erreur pendant un test caché.';
+
 /**
- * Strip sensitive fields (input/expected/actual/diff) from a TestCaseResult
- * when the source test case is hidden. The student-visible result then only
- * contains `passed`, `hidden: true`, and `error` if there was a runtime crash.
+ * Retire d'un TestCaseResult les champs sensibles (input/expected/actual/diff)
+ * quand le test est caché. Il ne reste que `passed`, `hidden: true` et, en cas
+ * de plantage, un message d'erreur neutre : le message d'origine peut contenir
+ * ce que le code de l'élève y a mis, par exemple la valeur attendue lue dans
+ * l'espace global (`raise Exception(repr(_chiphre_test_expected))`, L173).
  *
- * Done off the main thread (not on the client) so the redacted fields never
- * cross the postMessage boundary — even DevTools won't see them.
+ * Fait dans le worker, pour que les champs retirés ne passent pas le postMessage.
  */
 function redactIfHidden(result: TestCaseResult, hidden: boolean): TestCaseResult {
 	if (!hidden) return result;
 	const redacted: TestCaseResult = { passed: result.passed, hidden: true };
-	if (result.error !== undefined) redacted.error = result.error;
+	if (result.error !== undefined) redacted.error = HIDDEN_TEST_ERROR;
 	return redacted;
 }
 

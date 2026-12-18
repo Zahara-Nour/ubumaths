@@ -2,8 +2,8 @@
  * GET /api/python-exercises/[id]/my-submissions — Tests
  * ======================================================
  *
- * The endpoint relies on RLS for visibility filtering. The handler itself
- * only enforces auth and pagination. These tests pin those behaviours down.
+ * The handler enforces auth, keeps only the caller's own submissions (V286)
+ * and paginates. These tests pin those behaviours down.
  */
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -87,20 +87,11 @@ describe('GET /api/python-exercises/[id]/my-submissions', () => {
 		expect(data.submissions[0].id).toBe('sub-1');
 	});
 
-	it('B9: a teacher receives whatever RLS allows (mock returns all rows)', async () => {
+	it('B9 (V286) : la requête ne garde que les essais de la personne connectée, prof compris', async () => {
 		const { GET } = await import('../+server');
 
 		const supabase = createMockSupabase();
-		// Teacher view — RLS returns submissions across multiple students.
-		const teacherRows = [
-			...studentRows,
-			{
-				...studentRows[0],
-				id: 'sub-2',
-				student_id: '550e8400-e29b-41d4-a716-446655440099'
-			}
-		];
-		mockSuccess(supabase, teacherRows, 'then');
+		mockSuccess(supabase, [], 'then');
 		const locals = createMockLocals(TEACHER_ID, supabase);
 
 		const response = await GET({
@@ -110,8 +101,10 @@ describe('GET /api/python-exercises/[id]/my-submissions', () => {
 		} as any);
 
 		expect(response.status).toBe(200);
-		const data = (await response.json()) as { submissions: typeof teacherRows };
-		expect(data.submissions).toHaveLength(3);
+		// La RLS du prof rend aussi les essais de ses élèves : le filtre doit
+		// porter sur l'auteur de l'essai, pas seulement sur l'exercice.
+		const eqCalls = (supabase._mockChain.eq as any).mock.calls as [string, unknown][];
+		expect(eqCalls).toContainEqual(['student_id', TEACHER_ID]);
 	});
 
 	it('B10: anonymous caller receives 401', async () => {
