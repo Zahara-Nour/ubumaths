@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > fraction d'une quantité",
+		"point": "4-009"
+	},
+	"title": "Carte : fraction d'une fraction",
+	"description": "Carte de cours : fraction d'une fraction = produit ; schéma en grille ; fraction d'une quantité",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment calcule-t-on $\\dfrac{2}{3}$ de $\\dfrac{3}{5}$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Prendre une fraction d'un nombre, c'est **multiplier** par cette fraction : « de » se traduit par « $\\times$ ».",
+					"$$\\dfrac{2}{3} \\text{ de } \\dfrac{3}{5} = \\dfrac{2}{3} \\times \\dfrac{3}{5} = \\dfrac{6}{15} = \\dfrac{2}{5}$$",
+					"Sur un rectangle : on prend $3$ colonnes sur $5$, puis $2$ lignes sur $3$ dans ces colonnes, soit $6$ cases sur $15$.\n\n```partage\nforme: grille 3x5\ngris: 1, 2, 3, 6, 7, 8\n```\n\n",
+					"Avec une quantité : $\\dfrac{3}{4}$ de $20~\\unit{€}$, c'est $\\dfrac{3}{4} \\times 20 = 15~\\unit{€}$."
+				]
+			},
+			"hint": "Que veut dire « de » dans « la moitié de » ?"
+		}
+	],
+	"testSpecs": []
+}

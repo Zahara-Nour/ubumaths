@@ -49,7 +49,8 @@
  *          racine-carree-erreurs-3, probabilites-erreurs-6, probabilites-erreurs-3,
  *          series-2de-signe, volumes-erreurs-6, espace-erreurs-3, series-1gen-second-degre,
  *          series-2de-tableaux-croises, series-1gen-geometriques, series-1gen-independance,
- *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4, relatifs-erreurs-5
+ *          series-1gen-exponentielles, priorites-erreurs-5, relatifs-erreurs-4, relatifs-erreurs-5,
+ *          fractions-erreurs-4
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1322,6 +1323,23 @@ const RELATIFS_ERREURS_4: readonly string[] = [
 	'b92b4b51-5ad2-45d9-bd32-a83547f7cc6c' // 5 « Additionner plusieurs nombres relatifs »
 ];
 
+/** Chantier `series-4e-fractions` : erreurs prévues ajoutées aux modèles publiés repris dans les séries du
+ *  chapitre « Multiplier des fractions » (4e) ; rien d'autre ne change */
+const FRACTIONS_ERREURS_4: readonly string[] = [
+	'23b29a15-e08d-4c9c-bccf-97e589587578', // 4 « Compléter une multiplication à trou »
+	'25b78a6f-7a6e-4067-a729-761351333b27', // 4 « Calculer un produit »
+	'4bbe387a-6577-437f-8ae5-58619f22c115', // 4 « Calculer un produit »
+	'4f4a5c94-b162-4250-bc7c-255f9951c365', // 4 « Simplifier une fraction »
+	'63a06b04-a830-47e2-a588-ade704b930af', // 4 « Représenter une fraction d'une fraction »
+	'70c52ae9-4bdf-45be-b1e5-6fbde1ede513', // 4 « Nombre rationnel »
+	'90dca27a-fc58-4821-9648-9cdc406b263f', // 3 « Simplifier une fraction »
+	'a635df43-313d-47f7-a445-2020867ed2e4', // 4 « Fraction d'une fraction »
+	'b2af6f39-9f24-4491-95ba-7d25d53813fe', // 4 « Simplifier une fraction »
+	'd14fe0cf-cbbf-4349-a32d-4fd30de05c7f', // 4 « Simplifier une fraction »
+	'f4e3c18f-54ec-489a-8712-182c5ed53637', // 4 « Calculer un produit »
+	'f705befd-9b37-45a9-8ee5-1f431e99b884' // 4 « Calculer un produit »
+];
+
 /** Chantier `series-1gen-independance` : erreurs prévues ajoutées aux modèles publiés repris dans les séries
  *  du chapitre « Répéter une expérience : l'indépendance » (1re générale) ; rien d'autre ne change */
 const SERIES_1GEN_INDEPENDANCE: readonly string[] = [
@@ -1649,6 +1667,10 @@ const LOTS: Record<string, Lot> = {
 	'relatifs-erreurs-4': {
 		dossier: 'scripts/questions/4e-series-relatifs-erreurs',
 		cibles: RELATIFS_ERREURS_4
+	},
+	'fractions-erreurs-4': {
+		dossier: 'scripts/questions/4e-series-fractions-erreurs',
+		cibles: FRACTIONS_ERREURS_4
 	},
 	'racine-carree-erreurs-3': {
 		dossier: 'scripts/questions/3-series-racine-carree-publies',

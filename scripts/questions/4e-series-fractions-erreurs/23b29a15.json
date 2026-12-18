@@ -1,0 +1,482 @@
+{
+	"id": "23b29a15-e08d-4c9c-bccf-97e589587578",
+	"title": "Compléter une multiplication à trou",
+	"description": "Quotients avec nombres relatifs",
+	"grades": ["4"],
+	"level": 2,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "2..9;±"
+			},
+			{
+				"name": "b",
+				"expression": "2..9;±"
+			},
+			{
+				"name": "c",
+				"expression": "2..9;±!cd(a),cd(b)"
+			},
+			{
+				"name": "d",
+				"expression": "2..9;±!cd(a),cd(b)"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b*b*c*d/abs(c*d)}}",
+							"message": "Tu as multiplié au lieu de diviser.",
+							"label": "Produit au lieu du quotient"
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"message": "Tu t'es trompé de signe : revois la règle des signes du produit.",
+							"label": "Signe faux"
+						},
+						{
+							"answer": "{{eval:a*b*c*d/abs(c*d)}}",
+							"message": "Tu as recopié le numérateur du résultat : il faut encore le diviser.",
+							"label": "Numérateur du résultat recopié"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "(?/{{{c}}})*({{{b}}}/{{{d}}})={{eval:a*b*c*d/abs(c*d)}}/{{eval:abs(c*d)}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Produit de fractions.** On multiplie les numérateurs entre eux et les dénominateurs entre eux : $\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{a \\times c}{b \\times d}$.",
+					"{{if:c*d>0|Le produit des dénominateurs ${{if:(c)<0|\\left( {{eval:c}} \\right)|{{eval:c}}}} \\times {{if:(d)<0|\\left( {{eval:d}} \\right)|{{eval:d}}}} = {{eval:abs(c*d)}}$ est positif : le numérateur ${{eval:a*b*c*d/abs(c*d)}}$ du résultat est le produit des numérateurs.|Le produit des dénominateurs ${{if:(c)<0|\\left( {{eval:c}} \\right)|{{eval:c}}}} \\times {{if:(d)<0|\\left( {{eval:d}} \\right)|{{eval:d}}}} = {{if:(c*d)<0|\\left( {{eval:c*d}} \\right)|{{eval:c*d}}}}$ est négatif : le résultat $\\dfrac{{{eval:a*b*c*d/abs(c*d)}}}{{{eval:abs(c*d)}}}$ a été écrit avec des signes changés (dénominateur rendu positif), donc le produit des numérateurs vaut ${{if:(a*b)<0|\\left( {{eval:a*b}} \\right)|{{eval:a*b}}}}$.}}",
+					"Les numérateurs : $? \\times \\textcolor{{{color:primary.0}}}{{{if:(b)<0|\\left( {{eval:b}} \\right)|{{eval:b}}}}} = \\textcolor{{{color:primary.1}}}{{{if:(a*b)<0|\\left( {{eval:a*b}} \\right)|{{eval:a*b}}}}}$.",
+					"$$\\begin{align} ? &= \\textcolor{{{color:primary.1}}}{{{if:(a*b)<0|\\left( {{eval:a*b}} \\right)|{{eval:a*b}}}}} : \\textcolor{{{color:primary.0}}}{{{if:(b)<0|\\left( {{eval:b}} \\right)|{{eval:b}}}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs(c*d)*d}}",
+							"message": "Tu as multiplié au lieu de diviser.",
+							"label": "Produit au lieu du quotient"
+						},
+						{
+							"answer": "{{eval:-c}}",
+							"message": "Tu t'es trompé de signe : revois la règle des signes du produit.",
+							"label": "Signe faux"
+						},
+						{
+							"answer": "{{eval:abs(c*d)}}",
+							"message": "Tu as recopié le dénominateur du résultat : il faut encore le diviser.",
+							"label": "Dénominateur du résultat recopié"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "({{{a}}}/?)*({{{b}}}/{{{d}}})={{eval:a*b*c*d/abs(c*d)}}/{{eval:abs(c*d)}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Produit de fractions.** On multiplie les numérateurs entre eux et les dénominateurs entre eux : $\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{a \\times c}{b \\times d}$.",
+					"{{if:c*d>0|Le produit des numérateurs ${{if:(a)<0|\\left( {{eval:a}} \\right)|{{eval:a}}}} \\times {{if:(b)<0|\\left( {{eval:b}} \\right)|{{eval:b}}}} = {{if:(a*b)<0|\\left( {{eval:a*b}} \\right)|{{eval:a*b}}}}$ est bien le numérateur du résultat : le produit des dénominateurs vaut ${{eval:abs(c*d)}}$.|Le produit des numérateurs ${{if:(a)<0|\\left( {{eval:a}} \\right)|{{eval:a}}}} \\times {{if:(b)<0|\\left( {{eval:b}} \\right)|{{eval:b}}}} = {{if:(a*b)<0|\\left( {{eval:a*b}} \\right)|{{eval:a*b}}}}$ est l’opposé du numérateur du résultat : le résultat $\\dfrac{{{eval:a*b*c*d/abs(c*d)}}}{{{eval:abs(c*d)}}}$ a été écrit avec des signes changés (dénominateur rendu positif), donc le produit des dénominateurs vaut ${{if:(c*d)<0|\\left( {{eval:c*d}} \\right)|{{eval:c*d}}}}$.}}",
+					"Les dénominateurs : $? \\times \\textcolor{{{color:primary.0}}}{{{if:(d)<0|\\left( {{eval:d}} \\right)|{{eval:d}}}}} = \\textcolor{{{color:primary.1}}}{{{if:(c*d)<0|\\left( {{eval:c*d}} \\right)|{{eval:c*d}}}}}$.",
+					"$$\\begin{align} ? &= \\textcolor{{{color:primary.1}}}{{{if:(c*d)<0|\\left( {{eval:c*d}} \\right)|{{eval:c*d}}}}} : \\textcolor{{{color:primary.0}}}{{{if:(d)<0|\\left( {{eval:d}} \\right)|{{eval:d}}}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*a*b*c*d/abs(c*d)}}",
+							"message": "Tu as multiplié au lieu de diviser.",
+							"label": "Produit au lieu du quotient"
+						},
+						{
+							"answer": "{{eval:-b}}",
+							"message": "Tu t'es trompé de signe : revois la règle des signes du produit.",
+							"label": "Signe faux"
+						},
+						{
+							"answer": "{{eval:a*b*c*d/abs(c*d)}}",
+							"message": "Tu as recopié le numérateur du résultat : il faut encore le diviser.",
+							"label": "Numérateur du résultat recopié"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "({{{a}}}/{{{c}}})*(?/{{{d}}})={{eval:a*b*c*d/abs(c*d)}}/{{eval:abs(c*d)}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Produit de fractions.** On multiplie les numérateurs entre eux et les dénominateurs entre eux : $\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{a \\times c}{b \\times d}$.",
+					"{{if:c*d>0|Le produit des dénominateurs ${{if:(c)<0|\\left( {{eval:c}} \\right)|{{eval:c}}}} \\times {{if:(d)<0|\\left( {{eval:d}} \\right)|{{eval:d}}}} = {{eval:abs(c*d)}}$ est positif : le numérateur ${{eval:a*b*c*d/abs(c*d)}}$ du résultat est le produit des numérateurs.|Le produit des dénominateurs ${{if:(c)<0|\\left( {{eval:c}} \\right)|{{eval:c}}}} \\times {{if:(d)<0|\\left( {{eval:d}} \\right)|{{eval:d}}}} = {{if:(c*d)<0|\\left( {{eval:c*d}} \\right)|{{eval:c*d}}}}$ est négatif : le résultat $\\dfrac{{{eval:a*b*c*d/abs(c*d)}}}{{{eval:abs(c*d)}}}$ a été écrit avec des signes changés (dénominateur rendu positif), donc le produit des numérateurs vaut ${{if:(a*b)<0|\\left( {{eval:a*b}} \\right)|{{eval:a*b}}}}$.}}",
+					"Les numérateurs : $? \\times \\textcolor{{{color:primary.0}}}{{{if:(a)<0|\\left( {{eval:a}} \\right)|{{eval:a}}}}} = \\textcolor{{{color:primary.1}}}{{{if:(a*b)<0|\\left( {{eval:a*b}} \\right)|{{eval:a*b}}}}}$.",
+					"$$\\begin{align} ? &= \\textcolor{{{color:primary.1}}}{{{if:(a*b)<0|\\left( {{eval:a*b}} \\right)|{{eval:a*b}}}}} : \\textcolor{{{color:primary.0}}}{{{if:(a)<0|\\left( {{eval:a}} \\right)|{{eval:a}}}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:abs(c*d)*c}}",
+							"message": "Tu as multiplié au lieu de diviser.",
+							"label": "Produit au lieu du quotient"
+						},
+						{
+							"answer": "{{eval:-d}}",
+							"message": "Tu t'es trompé de signe : revois la règle des signes du produit.",
+							"label": "Signe faux"
+						},
+						{
+							"answer": "{{eval:abs(c*d)}}",
+							"message": "Tu as recopié le dénominateur du résultat : il faut encore le diviser.",
+							"label": "Dénominateur du résultat recopié"
+						}
+					]
+				}
+			],
+			"statement": "Complète.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "({{{a}}}/{{{c}}})*({{{b}}}/?)={{eval:a*b*c*d/abs(c*d)}}/{{eval:abs(c*d)}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Produit de fractions.** On multiplie les numérateurs entre eux et les dénominateurs entre eux : $\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{a \\times c}{b \\times d}$.",
+					"{{if:c*d>0|Le produit des numérateurs ${{if:(a)<0|\\left( {{eval:a}} \\right)|{{eval:a}}}} \\times {{if:(b)<0|\\left( {{eval:b}} \\right)|{{eval:b}}}} = {{if:(a*b)<0|\\left( {{eval:a*b}} \\right)|{{eval:a*b}}}}$ est bien le numérateur du résultat : le produit des dénominateurs vaut ${{eval:abs(c*d)}}$.|Le produit des numérateurs ${{if:(a)<0|\\left( {{eval:a}} \\right)|{{eval:a}}}} \\times {{if:(b)<0|\\left( {{eval:b}} \\right)|{{eval:b}}}} = {{if:(a*b)<0|\\left( {{eval:a*b}} \\right)|{{eval:a*b}}}}$ est l’opposé du numérateur du résultat : le résultat $\\dfrac{{{eval:a*b*c*d/abs(c*d)}}}{{{eval:abs(c*d)}}}$ a été écrit avec des signes changés (dénominateur rendu positif), donc le produit des dénominateurs vaut ${{if:(c*d)<0|\\left( {{eval:c*d}} \\right)|{{eval:c*d}}}}$.}}",
+					"Les dénominateurs : $? \\times \\textcolor{{{color:primary.0}}}{{{if:(c)<0|\\left( {{eval:c}} \\right)|{{eval:c}}}}} = \\textcolor{{{color:primary.1}}}{{{if:(c*d)<0|\\left( {{eval:c*d}} \\right)|{{eval:c*d}}}}}$.",
+					"$$\\begin{align} ? &= \\textcolor{{{color:primary.1}}}{{{if:(c*d)<0|\\left( {{eval:c*d}} \\right)|{{eval:c*d}}}}} : \\textcolor{{{color:primary.0}}}{{{if:(c)<0|\\left( {{eval:c}} \\right)|{{eval:c}}}}} \\\\ &= {{solution}} \\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-5"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"description": "(?/8)×(7/(-4))=35/32 → -5",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"description": "oubli du signe",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["(-5)"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["brackets"]
+			},
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"description": "parenthèses : perfectible",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "9",
+				"c": "2",
+				"d": "4"
+			},
+			"description": "(5/?)×(9/4)=45/8 → 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "9",
+				"b": "-7",
+				"c": "2",
+				"d": "2"
+			},
+			"description": "(9/2)×(?/2)=-63/4 → -7",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "-7",
+				"c": "8",
+				"d": "3"
+			},
+			"description": "(7/8)×((-7)/?)=-49/24 → 3",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "-7",
+				"c": "8",
+				"d": "3"
+			},
+			"description": "(7/8)×((-7)/?) : signe faux",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-8",
+				"b": "2",
+				"c": "-3",
+				"d": "3"
+			},
+			"description": "dénominateur négatif : (-8)/(-3)×(2/?)=16/9 → 3",
+			"variationIndex": 3
+		},
+		{
+			"description": "Erreur prévue : produit au lieu du quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"answers": ["245"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié au lieu de diviser."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : revois la règle des signes du produit."
+			}
+		},
+		{
+			"description": "Erreur prévue : numérateur du résultat recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le numérateur du résultat : il faut encore le diviser."
+			}
+		},
+		{
+			"description": "Erreur prévue : produit au lieu du quotient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"answers": ["-128"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié au lieu de diviser."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : revois la règle des signes du produit."
+			}
+		},
+		{
+			"description": "Erreur prévue : dénominateur du résultat recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le dénominateur du résultat : il faut encore le diviser."
+			}
+		},
+		{
+			"description": "Erreur prévue : produit au lieu du quotient",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"answers": ["-175"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié au lieu de diviser."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : revois la règle des signes du produit."
+			}
+		},
+		{
+			"description": "Erreur prévue : numérateur du résultat recopié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le numérateur du résultat : il faut encore le diviser."
+			}
+		},
+		{
+			"description": "Erreur prévue : produit au lieu du quotient",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié au lieu de diviser."
+			}
+		},
+		{
+			"description": "Erreur prévue : signe faux",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es trompé de signe : revois la règle des signes du produit."
+			}
+		},
+		{
+			"description": "Erreur prévue : dénominateur du résultat recopié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "7",
+				"c": "8",
+				"d": "-4"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le dénominateur du résultat : il faut encore le diviser."
+			}
+		}
+	]
+}
