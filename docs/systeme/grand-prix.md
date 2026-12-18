@@ -288,7 +288,8 @@ canal : `src/lib/grand-prix/race-channel.ts`. Composants : `src/lib/components/g
   (prof seulement, Zod sur la classe et le jeu ; `readClassGameLaunch`,
   `src/lib/server/class-game/launch-context.ts`) : la partie ouverte de la classe et les séries du
   prof (`id`, `title`, `updated_at` décroissant, 1 000 au plus), tout sous la RLS du prof
-  (`*_select_teacher`, sans client service ; classe d'un autre : 404). Une bataille au sablier vide
+  (`*_select_teacher` : ses parties seulement, sans client service ; classe inconnue : 404 — en
+  mono-professeur le prof voit toutes les classes, la garde est le `teacher_id` des parties). Une bataille au sablier vide
   depuis plus de 2 s ne bloque pas un Grand Prix, comme dans `launchRace`. Suite au clic
   (`launcherOutcome`, `src/lib/class-game/launcher.ts`) : partie du même jeu → sa page ; de
   l'autre jeu → message et lien ; sinon « Quelle série ? » (`filterSeries` : casse et accents

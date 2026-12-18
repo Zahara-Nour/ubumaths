@@ -52,6 +52,8 @@ Props :
 	let outcome = $state<LauncherOutcome | null>(null);
 	let query = $state('');
 	let source = $state<LaunchSource | null>(null);
+	/** Fenêtre refermée ou composant démonté : une lecture en retard ne fait plus rien */
+	let closed = false;
 
 	const shown = $derived(outcome?.kind === 'choose' ? filterSeries(outcome.series, query) : []);
 
@@ -60,6 +62,8 @@ Props :
 		try {
 			const response = await fetch(`/api/teacher/classes/${klass.id}/class-game?game=${game}`);
 			const body: unknown = await response.json().catch(() => null);
+			// Fenêtre refermée pendant la lecture : on ne va nulle part
+			if (closed) return;
 			const context = response.ok ? parseLaunchContext(body) : null;
 			if (!context) {
 				failure = FAILURE;
@@ -67,14 +71,14 @@ Props :
 			}
 			const next = launcherOutcome(context, game);
 			if (next.kind === 'goto') {
-				pickerOpen = false;
+				// « Chargement… » reste affiché jusqu'à l'arrivée ; en échec, le message s'affiche
 				await goto(next.href);
-				onclose();
+				if (!closed) onclose();
 				return;
 			}
 			outcome = next;
 		} catch {
-			failure = FAILURE;
+			if (!closed) failure = FAILURE;
 		} finally {
 			loading = false;
 		}
@@ -82,7 +86,10 @@ Props :
 
 	function setPickerOpen(value: boolean) {
 		pickerOpen = value;
-		if (!value && !launchOpen) onclose();
+		if (!value && !launchOpen) {
+			closed = true;
+			onclose();
+		}
 	}
 
 	function setLaunchOpen(value: boolean) {
@@ -98,6 +105,9 @@ Props :
 
 	onMount(() => {
 		void load();
+		return () => {
+			closed = true;
+		};
 	});
 </script>
 
