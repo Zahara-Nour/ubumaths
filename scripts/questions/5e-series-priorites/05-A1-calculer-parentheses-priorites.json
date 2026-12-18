@@ -1,0 +1,371 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : priorités opératoires",
+		"point": "5-007"
+	},
+	"title": "Calculer avec des parenthèses et des priorités",
+	"description": "Calculer avec des parenthèses et des priorités : a + b × (c − d), (a + b) × c − d, a × b − (c + d) ÷ f ; erreurs prévues : gauche à droite, parenthèses oubliées, × lu comme +",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"exerciseInstruction": "Calcule.",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$${{a}} + {{b}} \\times ({{c}} - {{d}}) = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "6..15"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["c-d>=3", "a*(c-d-1)!=(b-1)*d"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b*(c-d)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)*(c-d)}}",
+							"message": "Tu as calculé de gauche à droite sans respecter les priorités : la multiplication se fait avant l'addition et la soustraction.",
+							"label": "de gauche à droite"
+						},
+						{
+							"answer": "{{eval:a+b*c-d}}",
+							"message": "Tu as oublié les parenthèses : ce qui est entre parenthèses se calcule en premier, avant la multiplication.",
+							"label": "parenthèses oubliées"
+						},
+						{
+							"answer": "{{eval:a+b+(c-d)}}",
+							"message": "Tu as lu le signe de multiplication comme une addition : il faut multiplier, pas additionner.",
+							"label": "× lu comme +"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord la parenthèse, puis la multiplication, puis l'addition.",
+					"$$\\begin{align} {{a}} + {{b}} \\times ({{c}} - {{d}}) &= {{a}} + {{b}} \\times {{eval:c-d}} \\\\ &= {{a}} + {{eval:b*(c-d)}} \\\\ &= {{eval:a+b*(c-d)}} \\end{align}$$"
+				]
+			},
+			"hint": "Commence par ce qui est entre parenthèses."
+		},
+		{
+			"statement": "$$({{a}} + {{b}}) \\times {{c}} - {{d}} = ?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..12"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["c>d", "a*(c-d-1)!=d*(b-1)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b)*c-d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)*(c-d)}}",
+							"message": "Tu as fait la soustraction avant la multiplication : multiplie d'abord, puis soustrais.",
+							"label": "soustraction avant la multiplication"
+						},
+						{
+							"answer": "{{eval:a+b*c-d}}",
+							"message": "Tu as oublié les parenthèses : ce qui est entre parenthèses se calcule en premier, avant la multiplication.",
+							"label": "parenthèses oubliées"
+						},
+						{
+							"answer": "{{eval:a+b+c-d}}",
+							"message": "Tu as lu le signe de multiplication comme une addition : il faut multiplier, pas additionner.",
+							"label": "× lu comme +"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord la parenthèse, puis la multiplication, puis la soustraction.",
+					"$$\\begin{align} ({{a}} + {{b}}) \\times {{c}} - {{d}} &= {{eval:a+b}} \\times {{c}} - {{d}} \\\\ &= {{eval:(a+b)*c}} - {{d}} \\\\ &= {{eval:(a+b)*c-d}} \\end{align}$$"
+				]
+			},
+			"hint": "Commence par ce qui est entre parenthèses."
+		},
+		{
+			"statement": "$${{a}} \\times {{b}} - ({{c}} + {{d}}) \\div {{f}} = ?$$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "f",
+					"expression": "2..5"
+				},
+				{
+					"name": "s",
+					"expression": "{{eval:f*q}}"
+				},
+				{
+					"name": "c",
+					"expression": "2..{{s}}"
+				},
+				{
+					"name": "d",
+					"expression": "{{eval:s-c}}"
+				},
+				{
+					"name": "a",
+					"expression": "6..9"
+				},
+				{
+					"name": "b",
+					"expression": "6..9"
+				}
+			],
+			"conditions": ["c<s", "a*b>s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b-q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*b-s)/f}}",
+							"message": "Tu as divisé tout le début du calcul : la division ne porte que sur la parenthèse, et on multiplie avant de soustraire.",
+							"label": "de gauche à droite"
+						},
+						{
+							"answer": "{{eval:a*b-(c+d/f)}}",
+							"message": "Tu as fait la division avant d'additionner : la parenthèse se calcule en premier, puis on divise sa valeur.",
+							"label": "quotient avant la parenthèse"
+						},
+						{
+							"answer": "{{eval:a*b-s}}",
+							"message": "Tu as oublié de diviser le résultat de la parenthèse.",
+							"label": "division oubliée"
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord la parenthèse, puis le produit et le quotient, puis la soustraction.",
+					"$$\\begin{align} {{a}} \\times {{b}} - ({{c}} + {{d}}) \\div {{f}} &= {{a}} \\times {{b}} - {{s}} \\div {{f}} \\\\ &= {{eval:a*b}} - {{q}} \\\\ &= {{eval:a*b-q}} \\end{align}$$"
+				]
+			},
+			"hint": "Commence par ce qui est entre parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse juste : 20",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "9",
+				"d": "4"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as calculé de gauche à droite sans respecter les priorités : la multiplication se fait avant l'addition et la soustraction.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "9",
+				"d": "4"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé de gauche à droite sans respecter les priorités : la multiplication se fait avant l'addition et la soustraction."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as oublié les parenthèses : ce qui est entre parenthèses se calcule en premier, avant la multiplication.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "9",
+				"d": "4"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les parenthèses : ce qui est entre parenthèses se calcule en premier, avant la multiplication."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as lu le signe de multiplication comme une addition : il faut multiplier, pas additionner.",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"c": "9",
+				"d": "4"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le signe de multiplication comme une addition : il faut multiplier, pas additionner."
+			}
+		},
+		{
+			"description": "Réponse juste : 29",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5",
+				"d": "6"
+			},
+			"answers": ["29"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as fait la soustraction avant la multiplication : multiplie d'abord, puis soustrais.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5",
+				"d": "6"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la soustraction avant la multiplication : multiplie d'abord, puis soustrais."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as oublié les parenthèses : ce qui est entre parenthèses se calcule en premier, avant la multiplication.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5",
+				"d": "6"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les parenthèses : ce qui est entre parenthèses se calcule en premier, avant la multiplication."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as lu le signe de multiplication comme une addition : il faut multiplier, pas additionner.",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "5",
+				"d": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le signe de multiplication comme une addition : il faut multiplier, pas additionner."
+			}
+		},
+		{
+			"description": "Réponse juste : 39",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"f": "2",
+				"c": "2",
+				"d": "4",
+				"a": "7",
+				"b": "6"
+			},
+			"answers": ["39"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as divisé tout le début du calcul : la division ne porte que sur la parenthèse, et on multiplie avant de soustraire.",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"f": "2",
+				"c": "2",
+				"d": "4",
+				"a": "7",
+				"b": "6"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé tout le début du calcul : la division ne porte que sur la parenthèse, et on multiplie avant de soustraire."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as fait la division avant d'additionner : la parenthèse se calcule en premier, puis on divise sa valeur.",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"f": "2",
+				"c": "2",
+				"d": "4",
+				"a": "7",
+				"b": "6"
+			},
+			"answers": ["38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait la division avant d'additionner : la parenthèse se calcule en premier, puis on divise sa valeur."
+			}
+		},
+		{
+			"description": "Case 1, erreur prévue : Tu as oublié de diviser le résultat de la parenthèse.",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"f": "2",
+				"c": "2",
+				"d": "4",
+				"a": "7",
+				"b": "6"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser le résultat de la parenthèse."
+			}
+		}
+	]
+}

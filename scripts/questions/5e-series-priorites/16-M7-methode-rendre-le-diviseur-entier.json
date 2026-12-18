@@ -1,0 +1,184 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : calculs > division",
+		"point": "5-003"
+	},
+	"title": "Méthode : rendre le diviseur entier",
+	"description": "Choix : multiplier le dividende et le diviseur par la même puissance de 10 pour un diviseur entier (5,6 ÷ 0,07 : 100 ; 4,8 ÷ 0,6 : 10) ; pièges : l'autre puissance, 1 000, seulement le diviseur",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour calculer $${{x}} \\div {{y}}$$, que fait-on d'abord ?\n\n```choix\n- On multiplie le dividende **et** le diviseur par $100$.\n- On multiplie le dividende **et** le diviseur par $10$.\n- On multiplie le dividende **et** le diviseur par $1\\,000$.\n- On multiplie seulement le diviseur par $100$.\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "2..9"
+				},
+				{
+					"name": "x",
+					"expression": "{{eval:d*t/10;d}}"
+				},
+				{
+					"name": "y",
+					"expression": "{{eval:d/100;d}}"
+				}
+			],
+			"conditions": ["mod(d*t,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut un diviseur entier : ${{y}} \\times 100 = {{d}}$.",
+					"Pour que le quotient ne change pas, on multiplie aussi le dividende par $100$ : ${{x}} \\times 100 = {{eval:d*t*10}}$."
+				]
+			},
+			"hint": "Par quelle puissance de $10$ multiplier ${{y}}$ pour obtenir un entier ?"
+		},
+		{
+			"statement": "Pour calculer $${{x}} \\div {{y}}$$, que fait-on d'abord ?\n\n```choix\n- On multiplie le dividende **et** le diviseur par $10$.\n- On multiplie le dividende **et** le diviseur par $100$.\n- On multiplie le dividende **et** le diviseur par $1\\,000$.\n- On multiplie seulement le diviseur par $10$.\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "x",
+					"expression": "{{eval:d*q/10;d}}"
+				},
+				{
+					"name": "y",
+					"expression": "{{eval:d/10;d}}"
+				}
+			],
+			"conditions": ["mod(d*q,10)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut un diviseur entier : ${{y}} \\times 10 = {{d}}$.",
+					"Pour que le quotient ne change pas, on multiplie aussi le dividende par $10$ : ${{x}} \\times 10 = {{eval:d*q}}$."
+				]
+			},
+			"hint": "Par quelle puissance de $10$ multiplier ${{y}}$ pour obtenir un entier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "×100 les deux",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"t": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ×10 les deux",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"t": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ×1000 les deux",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"t": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : seulement le diviseur",
+			"variationIndex": 0,
+			"variables": {
+				"d": "7",
+				"t": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "×10 les deux",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"q": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ×100 les deux",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"q": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ×1000 les deux",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"q": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : seulement le diviseur",
+			"variationIndex": 1,
+			"variables": {
+				"d": "6",
+				"q": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

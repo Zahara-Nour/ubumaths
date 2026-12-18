@@ -1,0 +1,270 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : priorités opératoires > écriture d'une expression",
+		"point": "5-116"
+	},
+	"title": "Méthode : faut-il des parenthèses ?",
+	"description": "Choix : des parenthèses sont-elles nécessaires ? (ajoute puis multiplie : oui ; multiplie puis ajoute : non ; soustrais puis divise : oui), chaque réponse avec sa raison",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour écrire en une ligne « ajoute ${{a}}$ à ${{b}}$, puis multiplie le résultat par ${{c}}$ », faut-il des parenthèses ?\n\n```choix\n- Oui : sans parenthèses, la multiplication passerait avant l'addition.\n- Non : on écrit les calculs dans l'ordre où on les lit.\n- Non : l'addition passe toujours avant la multiplication.\n- Oui : une addition s'écrit toujours entre parenthèses.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On veut faire l'addition d'abord, mais la multiplication a priorité.",
+					"Il faut donc des parenthèses : $({{b}} + {{a}}) \\times {{c}}$."
+				]
+			},
+			"hint": "Écris le calcul sans parenthèses : dans quel ordre le calculerait-on ?"
+		},
+		{
+			"statement": "Pour écrire en une ligne « multiplie ${{a}}$ par ${{b}}$, puis ajoute ${{c}}$ », faut-il des parenthèses ?\n\n```choix\n- Non : la multiplication est déjà faite en premier.\n- Oui : sans parenthèses, l'addition passerait avant la multiplication.\n- Oui : il faut des parenthèses dès qu'il y a deux opérations.\n- Non : on calcule toujours de gauche à droite.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On veut faire la multiplication d'abord, et elle a déjà priorité.",
+					"On écrit simplement ${{a}} \\times {{b}} + {{c}}$."
+				]
+			},
+			"hint": "Écris le calcul sans parenthèses : dans quel ordre le calculerait-on ?"
+		},
+		{
+			"statement": "Pour écrire en une ligne « soustrais ${{b}}$ de ${{a}}$, puis divise le résultat par ${{c}}$ », faut-il des parenthèses ?\n\n```choix\n- Oui : sans parenthèses, la division passerait avant la soustraction.\n- Non : on écrit les calculs dans l'ordre où on les lit.\n- Non : la soustraction passe toujours avant la division.\n- Oui : une soustraction s'écrit toujours entre parenthèses.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "{{eval:b+c*k}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On veut faire la soustraction d'abord, mais la division a priorité.",
+					"Il faut donc des parenthèses : $({{a}} - {{b}}) \\div {{c}}$."
+				]
+			},
+			"hint": "Écris le calcul sans parenthèses : dans quel ordre le calculerait-on ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "oui : multiplication avant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : non : ordre de lecture",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non : + avant ×",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : oui : addition toujours entre parenthèses",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "non : × déjà en premier",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : oui : + avant ×",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : oui : toujours deux opérations",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non : toujours de gauche à droite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "oui : division avant",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2",
+				"k": "3",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : non : ordre de lecture",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2",
+				"k": "3",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non : − avant ÷",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2",
+				"k": "3",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : oui : soustraction toujours entre parenthèses",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2",
+				"k": "3",
+				"b": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

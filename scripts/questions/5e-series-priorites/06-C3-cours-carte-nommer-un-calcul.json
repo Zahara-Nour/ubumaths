@@ -1,0 +1,33 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Entiers : priorités opératoires > écriture d'une expression",
+		"point": "5-006"
+	},
+	"title": "Cours : nommer un calcul",
+	"description": "Carte de cours : un calcul porte le nom de sa dernière opération ; termes, facteurs ; 3 + 4 × 5 est une somme, (3 + 4) × 5 un produit",
+	"grades": ["5"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment nomme-t-on $3 + 4 \\times 5$ et $(3 + 4) \\times 5$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Un calcul porte le nom de sa **dernière** opération : une **somme**, une **différence**, un **produit** ou un **quotient**.",
+					"Dans une somme, les nombres que l'on additionne sont les **termes** ; dans un produit, les nombres que l'on multiplie sont les **facteurs**.",
+					"$3 + 4 \\times 5$ est une **somme** : ses termes sont $3$ et $4 \\times 5$.",
+					"$(3 + 4) \\times 5$ est un **produit** : ses facteurs sont $3 + 4$ et $5$."
+				]
+			},
+			"hint": "Quelle est la dernière opération que l'on effectue ?"
+		}
+	],
+	"testSpecs": []
+}
