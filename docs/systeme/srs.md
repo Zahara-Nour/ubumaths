@@ -134,11 +134,14 @@ création, l'appli ouvre « Attribuer un deck » : cocher des élèves (onglet �
 classes entières (onglet « Bataillons »), puis « Attribuer le deck ». Chaque élève reçoit **sa
 copie** ; ce qu'il savait déjà d'une question y est repris, puisque la mémoire est partagée. Une
 page des attributions dit qui l'a reçu (« Reçu » / « Non reçu », avec « Renvoyer »), combien de
-cartes et combien à réviser ; aujourd'hui, aucun lien n'y mène (voir plus bas).
+cartes et combien à réviser ; « Voir les attributions », dans le menu du paquet, y mène. Un paquet
+attribué porte le badge « Attribué » (au moins une ligne de `srs_deck_assignments`, L200 ; jamais
+`is_assigned`, qui marque les copies). Il reste modifiable et supprimable : les élèves gardent leur
+copie, ce que disent la page de modification et la confirmation de suppression.
 
 <!-- capture: /dashboard/teacher/srs/decks compte=prof -->
 
-![« Gestion des decks SRS » côté prof : deux paquets ; « Automatismes de la semaine » a été attribué, mais la page compte 0 (L200)](images/srs-paquets-prof.webp)
+![« Gestion des decks SRS » côté prof : deux paquets attribués, chacun avec son badge « Attribué »](images/srs-paquets-prof.webp)
 
 **Le prof — suivre la mémoire de ses élèves.** Dans le suivi d'un élève, chaque point travaillé
 porte une petite icône du signal (son nom au survol : « À remédier », « À renforcer », « En
@@ -185,12 +188,6 @@ aujourd'hui, puisque la détection est éteinte.
 
 ### Ce qu'on pourrait améliorer
 
-- **Un paquet attribué par le prof n'apparaît jamais comme attribué** sur sa page : compteur « Decks
-  Attribués » à 0, pas de « Voir les attributions », « Modifier » et « Supprimer » encore offerts
-  (L200). Aucun prof n'a encore de paquet en prod.
-- **Les paquets de chapitre disparaissent** de « Mes Révisions » quand les chapitres de la classe
-  portent plusieurs centaines de questions (« Les chapitres n'ont pas pu être chargés ») ; la plus
-  grosse classe en prod en est à 244 (V296).
 - La **surveillance** ne marcherait pas rallumée telle quelle (L126). Et un de ses motifs, « Trop de
   Easy », ne peut plus se déclencher depuis qu'il n'y a plus que deux boutons.
 - Après une révision, « Sa panse est pleine » ne s'affiche jamais quand le Palotin a atteint son
@@ -256,7 +253,8 @@ Quatre sortes de paquets :
 | `record-series-reviews.ts`            | `recordSeriesReviews` : FSRS + traces + Programme pour l'envoi d'une évaluation (`evaluation-attempts.ts`) et chaque réponse d'un Grand Prix (`grand-prix/race.ts`) ; une série libre passe par `api/skill-attempts`, question par question.                          |
 | `programme-deck.ts`                   | `ensureProgrammeDeck`, `ensureProgrammeDeckCard` : crée le paquet Programme et y ajoute une carte, au client service, idempotent : la carte passe par la fonction en base `srs_ensure_programme_card` (serveur seul), qui ne la pose que si elle manque.              |
 | `programme-deck-rule.ts`              | `entersProgrammeDeck` : la règle unique d'entrée au Programme (modèle publié, jamais une question de cours — intention Cours ou Méthode, ADR 0057 ; décision Q113).                                                                                                   |
-| `chapter-deck.ts`                     | Paquet calculé d'un chapitre : `loadChapterDeck`, `loadChapterDecks`, `selectChapterSession`, `summarizeChapterDecks`, `CHAPTER_SESSION_NEW_LIMIT` (10).                                                                                                              |
+| `chapter-deck.ts`                     | Paquet calculé d'un chapitre : `loadChapterDeck`, `loadChapterDecks`, `selectChapterSession`, `summarizeChapterDecks`, `CHAPTER_SESSION_NEW_LIMIT` (10). Séries, modèles et fiches lus par lots (`fetchInChunks`, V296).                                              |
+| `deck-assignments.ts`                 | Paquets du prof attribués : `countDeckAssignments` lit `srs_deck_assignments` (L200).                                                                                                                                                                                 |
 | `deck-copy.ts`                        | Copie d'un paquet assigné : `planDeckCopies`, `planSectionCopies`, `resolveCardSection`, `findAssignedDeckCopy` (par `source_deck_id`, jamais par le nom).                                                                                                            |
 | `curriculum-point-badge.ts`           | Badge de mémoire d'un point du programme : `templateToBadge`, `worstBadge`, `aggregateBadge` (purs), `computePointBadges` (l'élève connecté : une demande, `my_point_badges`), `computeStudentPointBadges` (un autre élève, vue du prof : tags puis cartes, en lots). |
 
