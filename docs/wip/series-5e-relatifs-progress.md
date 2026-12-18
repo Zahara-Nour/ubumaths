@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, après #4244 (lot mergé)._
+_Mis à jour le 2026-12-18, migration de rangement en prod._
 
-- **État** : #4244 mergée (17 brouillons, lot `relatifs-erreurs-5`, migration `20261218122802`) ; migration **pas
-  encore appliquée** · **Prochaine action** : David : `supabase db push --include-all --dry-run` puis sans
-  `--dry-run` (la migration des relatifs de 4e, `20261218123319`, plus récente, est déjà en prod) ; puis
-  `update-published-questions --lot relatifs-erreurs-5 --publier`, relecture des 17 brouillons, publication,
-  fichier des séries (`series-5e-relatifs-fichier.py`, worktree `series-5e-relatifs-fichier`) · **En attente de
-  David** : le `db push` · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** : aucun.
+- **État** : #4244 mergée ; migration `20261218122802` appliquée en prod (par le `db push` d'une autre session ;
+  vérifié : 17 brouillons rangés, 17 tags, toujours `draft`) · **Prochaine action** : David, depuis le dépôt
+  principal : `pnpm tsx scripts/update-published-questions.ts --lot relatifs-erreurs-5 --publier` (8 cibles), puis
+  vérifier en prod les 44 erreurs prévues ; relecture des 17 brouillons (`/dev/modeles?noeud=5&statut=draft`),
+  publication, fichier des séries (`series-5e-relatifs-fichier.py`, worktree `series-5e-relatifs-fichier`) ·
+  **En attente de David** : le `update-published --publier` · **Pièges en cours** : 0 chapitre de classe lié ·
+  **Worktree / branche** : aucun.
 
 ---
 
