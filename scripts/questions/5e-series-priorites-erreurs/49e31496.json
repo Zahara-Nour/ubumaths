@@ -1,0 +1,156 @@
+{
+	"id": "49e31496-47be-4f0c-b462-3b65a8f26f42",
+	"title": "Calculer un quotient",
+	"description": "Deux nombres décimaux",
+	"grades": ["5"],
+	"level": 7,
+	"delay": 20,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}};d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*c;d}}",
+							"message": "Tu as divisé comme si le diviseur était entier : rends-le entier en multipliant les deux nombres par la même puissance de dix.",
+							"label": "Diviseur traité comme un entier"
+						},
+						{
+							"answer": "{{if:((b*10)-(b))*((b*10)-(b*c))!=0|{{eval:b*10;d}}|{{eval:b*c;d}}}}",
+							"message": "{{if:((b*10)-(b))*((b*10)-(b*c))!=0|Ton quotient est dix fois trop grand : revois le décalage de la virgule.|Tu as divisé comme si le diviseur était entier : rends-le entier en multipliant les deux nombres par la même puissance de dix.}}",
+							"label": "Quotient dix fois trop grand"
+						},
+						{
+							"answer": "{{if:c-0.1!=0|{{eval:b/10;d}}|{{if:((b/100)-(b))*((b/100)-(b*c))*((b/100)-(b*10))!=0|{{eval:b/100;d}}|{{eval:b*c;d}}}}}}",
+							"message": "{{if:c-0.1!=0|Ton quotient est dix fois trop petit : revois le décalage de la virgule.|{{if:((b/100)-(b))*((b/100)-(b*c))*((b/100)-(b*10))!=0|Ton quotient est beaucoup trop petit : revois le décalage de la virgule.|Tu as divisé comme si le diviseur était entier : rends-le entier en multipliant les deux nombres par la même puissance de dix.}}}}",
+							"label": "Quotient dix fois trop petit"
+						}
+					]
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "0.1|0.01"
+				},
+				{
+					"name": "expression1",
+					"expression": "{{eval:a*b*c;d}}:{{eval:a*c;d}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\\begin{align} \t\t\t\t\t\t\t\t{{eval:a*b*c;d}} \\div {{eval:a*c;d}} \t\t\t\t\t\t\t\t&= {{eval:a*b;d}} \\div {{eval:a;d}} \\\\ \t\t\t\t\t\t\t\t&= {{solution}}  \t\t\t\t\t\t\t\t\\end{align}$$"
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "0.01"
+			},
+			"description": "0,63 : 0,07 = 9",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}9"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "0.01"
+			},
+			"description": "0,9 : décalage",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "0.1"
+			},
+			"description": "2,4 : 0,4 = 6",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue (Diviseur traité comme un entier) : 0{,}2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "0.1"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé comme si le diviseur était entier : rends-le entier en multipliant les deux nombres par la même puissance de dix."
+			}
+		},
+		{
+			"description": "Erreur prévue (Quotient dix fois trop grand) : 20",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "0.1"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est dix fois trop grand : revois le décalage de la virgule."
+			}
+		},
+		{
+			"description": "Erreur prévue (Quotient dix fois trop petit) : 0{,}2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "0.01"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est dix fois trop petit : revois le décalage de la virgule."
+			}
+		},
+		{
+			"description": "Erreur prévue (Quotient cent fois trop petit) : 0{,}02",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"c": "0.1"
+			},
+			"answers": ["0{,}02"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est beaucoup trop petit : revois le décalage de la virgule."
+			}
+		}
+	]
+}
