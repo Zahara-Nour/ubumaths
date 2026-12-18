@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-18, PR du lot ouverte._
 
 - **État** : 17 brouillons créés en prod (David) ; migration de rangement écrite, test rouge sans, `security-auditor`
-  sans finding ; PR du lot ouverte · **Prochaine action** : au merge, `db:migrate` (David), puis
+  sans finding ; PR #4244 ouverte, `pnpm pr:merger 4244` à (re)lancer depuis le dépôt principal · **Prochaine action** : au merge, `db:migrate` (David), puis
   `update-published-questions --lot relatifs-erreurs-5 --publier` (David), relecture des 17 brouillons dans
   `/dev/modeles`, publication, fichier des séries (générateur prêt : `series-5e-relatifs-fichier.py`) · **En attente
   de David** : rien avant le merge · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
