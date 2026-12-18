@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, PR 2 #4229 verte, go de David pour merge + `db:migrate`._
+_Mis à jour le 2026-12-18. Lot clos, journal archivé._
 
-- **État** : PR 1 #4226 mergée (L157, L158, L160, C46, C48). PR 2 #4229 (V255, V273, M68) : CI verte, revues sans bloquant. V256 → « Suspendus » (tuteur, D21). L208 faux, clos sans code.
-- **Prochaine action** : `pnpm pr:merger 4229` ; puis, depuis `main` à jour, vérifier qu'aucune autre migration n'attend, `pnpm db:migrate` (M68, go de David le 2026-12-18) ; puis clôture du lot (registre barré, `ecarts-lots.md` : `fait`, V256 dans « Suspendus », journal archivé).
-- **En attente de David** : rien.
-- **Pièges** : `main` du dépôt principal porte un commit local d'une autre session (quatrième), pull refusé : ne pas y toucher, prévenir. `db:migrate` pousse TOUTES les migrations en attente : autre qu'elle → stop.
-- **Worktree** : `../ubumaths-wt-ecarts-fiches-3-suite`, branche `fix/ecarts-fiches-3-suite`.
+- **État** : lot `fiches-3` fini. PR 1 #4226 (L157, L158, L160, C46, C48) et PR 2 #4229 (V255, V273, M68) mergées ; migration `20261218061845` en prod (passée par le `db:migrate` de la session `quatrieme`, avec la sienne ; `migration list --linked` : rien en attente). L208 clos (faux), V256 dans « Suspendus » (tuteur). Écarts barrés au registre.
+- **Prochaine action** : aucune. **En attente de David** : rien (code en prod au prochain `deploy:prod`).
+- **Worktrees / branches** : retirés par `pnpm pr:merger`.
 
 ## Journal
 
