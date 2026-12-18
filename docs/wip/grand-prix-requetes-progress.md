@@ -261,5 +261,23 @@ tous les points du niveau de l'élève) → **V317**. La liste publique de tous 
 22 lectures / 131 s, **8 coupées** (« canceling statement due to statement timeout », 500), non
 gardées en cache, donc relues à chaque essai → **V318**.
 
-Épisode plus court pendant le Czar (15 h 45) : 95 % à 3,7 s. Hypothèse (non prouvée sans la
-capture mémoire) : ces pics de lecture font passer la Nano par le swap, comme le 11.
+Épisode plus court pendant le Czar (15 h 45) : 95 % à 3,7 s.
+
+**Graphiques de Supabase (captures de David, 15 h 30 – 16 h 21)** :
+
+- **Mémoire** : RAM totale ~400 Mo ; utilisée ~250 Mo, cache ~130 Mo ; **swap 430 à 520 Mo en
+  continu** (plus que la RAM ; 150 à 250 Mo le 11), pics ~590 Mo vers 15 h 46 (Czar) et
+  **~650 Mo vers 16 h 09**. Mémoire engagée 1,89 Go (pic 2,1 Go à 16 h 09) pour une limite
+  ~1,4 Go : Supabase l'affiche « SEVERE ».
+- **Processeur** : IOwait **73 % vers 16 h 10** (Idle ~10 %) ; 35 % vers 15 h 46 (Czar) ;
+  pendant la course (15 h 39 – 15 h 42), IOwait sous 20 %.
+- **Disque** : ~7 IOPS sur 3 000 et débit ~135 Ko/s sur 125 Mo/s, plats : l'attente vient du
+  swap, pas des lectures de la base. Espace : 453 Mo sur 1,9 Go.
+- **Connexions** : 21 à 29 sur 60 (pic vers 15 h 46), pas un goulot.
+- **Réseau sortant** : 1,3 Mo/s vers 15 h 46 (Czar), 800 Ko/s vers 16 h 10.
+
+**Conclusion** : le Grand Prix allégé ne fait plus de pic. La machine est en manque de mémoire
+**en permanence** (swap plus grand que la RAM) : n'importe quelle page qui lit beaucoup d'un coup
+(Chatterie / Descente V317, liste des modèles V318, Czar) la fait basculer. Les correctifs de
+lecture repoussent le problème ; la taille de la machine (Pro + Micro, 1 Go) reste la décision de
+David.
