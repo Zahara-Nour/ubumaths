@@ -338,16 +338,16 @@ test('#1461 — côté prof, « Taille du texte » Grande : fiche et corrigé en
 	expect(isLandscape(normal), 'Normale : fiche en portrait').toBe(false);
 
 	await teacherTextSize(page, 'Grande');
-	const sheet = await savePdf(page, 'Telecharger', 'p-grande-fiche.pdf');
+	const sheet = await savePdf(page, 'Télécharger', 'p-grande-fiche.pdf');
 	expect(isLandscape(sheet), 'Grande : fiche en paysage').toBe(true);
 	expect(hasCenterRule(sheet), 'Grande : fiche à deux colonnes').toBe(true);
 
 	await chooseOption(page, 'PDF à générer', 'Corrigé');
-	const key = await savePdf(page, 'Telecharger', 'p-grande-corrige.pdf');
+	const key = await savePdf(page, 'Télécharger', 'p-grande-corrige.pdf');
 	expect(isLandscape(key), 'Grande : corrigé en paysage').toBe(true);
 
 	await chooseOption(page, 'PDF à générer', 'Réponses');
-	const answers = await savePdf(page, 'Telecharger', 'p-grande-reponses.pdf');
+	const answers = await savePdf(page, 'Télécharger', 'p-grande-reponses.pdf');
 	expect(isLandscape(answers), 'Grande : Réponses en portrait').toBe(false);
 });
 
