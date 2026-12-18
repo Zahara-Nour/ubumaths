@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, lot des 11 neufs écrit, erreurs prévues en cours._
+_Mis à jour le 2026-12-18, PR du lot ouverte (11 neufs + erreurs prévues de 8 publiés)._
 
-- **État** : phases 0 validées (« je valide ») ; 11 neufs écrits, specs vertes, simulation prod 11 à créer, essai
-  local fait ; erreurs prévues des 8 publiés en cours (agent) · **Prochaine action** : PR du lot (neufs + erreurs),
-  puis brouillons créés en prod par David · **En attente de David** : rien · **Pièges** : le lot `-erreurs` (agent) n'est pas commité ; après un
-  `/clear`, vérifier qu'il est complet (8 fichiers, `question:specs` code 0 chacun, contrôle « seuls
-  `expectedErrors` et `testSpecs` changent », lot ajouté à `update-published-questions.ts`) ·
-  **Worktree** : `../ubumaths-wt-series-1gen-exponentielles`, branche `feat/series-1gen-exponentielles`.
+- **État** : 11 neufs écrits (specs vertes, essai local) ; erreurs prévues des 8 publiés contrôlées (seuls
+  `expectedErrors` et specs changent ; specs code 0 ; simulation : vertes sur le fichier, rouges sur la prod) ; lot
+  `series-1gen-exponentielles` dans `update-published-questions.ts` ; PR du lot ouverte · **Prochaine action** :
+  merger la PR (CI verte), puis brouillons créés en prod par David (`create-questions`), migration de rangement,
+  relecture dans `/dev/modeles` · **En attente de David** : rien avant le merge · **Pièges** : `--publier` des
+  erreurs prévues seulement après la relecture · **Worktree** : `../ubumaths-wt-series-1gen-exponentielles`, branche
+  `feat/series-1gen-exponentielles`.
 
 ---
 
@@ -159,3 +160,7 @@ prévoient.
 - 2026-12-18 : « je valide » de David aux deux phases 0. 11 neufs écrits (`series-1gen-exponentielles.py`) : specs
   vertes (11 × code 0, sans avertissement), simulation prod 11 à créer ; essai local (copie du lot), aperçus de C2 et
   M1 vus (iPhone, 0 erreur de console). Lot des erreurs prévues confié à un agent.
+- 2026-12-18 : lot des erreurs prévues contrôlé après `/clear` : 8 fichiers ; réexport de la prod → seuls
+  `expectedErrors` et `testSpecs` changent, anciennes specs gardées ; `question:specs` code 0 × 8 ; lot ajouté à
+  `update-published-questions.ts`, simulation 8 cibles (specs vertes sur le fichier, nouvelles rouges sur la prod :
+  preuve). PR du lot ouverte.
