@@ -2,16 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-19, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-19, après #4262._
 
-- **État** : les 12 écarts du lot corrigés sur la branche (C45, C47, C51, C52, C58, C62, C63,
-  C64, C65, C67, C68, V267) ; PR à ouvrir puis merger.
-- **Prochaine action** : PR verte → `pnpm pr:merger`, puis barrer les 12 lignes au registre,
-  `fait (#PR, date)` dans `ecarts-lots.md`, journal archivé.
-- **En attente de David** : rien.
-- **Pièges** : C52, fichier du tuteur suspendu : commentaires seulement, le transtypage
-  `supabase.rpc as CallableFunction` reste (noté en commentaire).
-- **Worktree** : `../ubumaths-wt-ecarts-commentaires-2`, branche `fix/ecarts-commentaires-2`.
+- **État** : lot clos, 12 écarts barrés au registre. Rien à reprendre.
 
 ## Ce qui a été fait
 
