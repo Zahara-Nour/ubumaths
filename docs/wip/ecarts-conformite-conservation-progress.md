@@ -8,15 +8,17 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : lot pris (D48, D50, D51, L175, C61). L175 et C61 confirmés dans le code, sans
-  décision à prendre ; D48, D50, D51 : phase 0 posée à David.
-- **Prochaine action** : corriger L175 (masquer `/consent/<jeton>`) et C61 (commentaire de
-  `rateLimiter.ts`, variables `SESSION_SECRET`/`CSRF_SECRET` sans lecteur), une PR.
-- **En attente de David** : réponses de phase 0 sur D48 (durée de conservation des signalements),
-  D50 (instantanés du profil dans `audit_logs` après effacement), D51 (purges et preuves de
-  conformité).
-- **Pièges** : migrations de purge = `security-auditor` ; toute purge qui efface = destructive au
-  sens de `CLAUDE.md` (s'arrêter et expliquer ce qui sera perdu).
+- **État** : L175 et C61 corrigés sur la branche, PR ouverte (revues faites, rien de bloquant).
+  D48, D50, D51 : phase 0 posée à David le 2026-12-19, sans réponse.
+- **Prochaine action** : PR mergée → barrer L175 et C61 au registre ; puis, avec les réponses de
+  David, D48, D50, D51 (migrations : tests d'intégration + `security-auditor`).
+- **En attente de David** : D48 (durée de conservation des signalements ; lien de 7 jours de
+  l'export), D50 (instantanés du profil dans `audit_logs` après effacement : effacer, vider nom
+  et courriel, ou garder 60 j), D51 (purge « partielle », comptes rendus 1 an, purge à 1 an
+  d'`account_deletion_audit`, destructive).
+- **Pièges** : purge qui efface = destructive au sens de `CLAUDE.md` (s'arrêter, dire ce qui
+  sera perdu) ; `cleanup_old_audit_logs` est morte mais la purge à 60 j se fait déjà dans
+  `run_cleanup_expired_data`.
 - **Worktree** : `../ubumaths-wt-ecarts-conformite-conservation`, branche
   `fix/ecarts-conformite-conservation`.
 
@@ -30,3 +32,10 @@ status: en cours
   `src/routes/(public)/consent/[token]/+page.server.ts:17`).
 - C61 vrai : `src/lib/server/rateLimiter.ts:65` dit « No user data or PII » ;
   `SESSION_SECRET`, `CSRF_SECRET` (`src/lib/server/env.ts:134-135`) n'ont de lecteur que leurs tests.
+- L175 corrigé : `CONSENT_PATH` (UUID) dans `redactSecretUrl`, test rouge puis vert.
+- C61 corrigé : commentaire de `rateLimiter.ts` ; `SESSION_SECRET`, `CSRF_SECRET` retirées
+  (`env.ts`, `.env.example`, `.github/ci.env`, tests). Encore posées chez Vercel peut-être :
+  ignorées par le schéma, retrait possible par David (hygiène, sans urgence).
+- Revues : `code-reviewer` rien ; `security-auditor` rien de bloquant, deux défauts hors lot
+  inscrits au registre (jetons dans `stack_trace`/`file_path` d'error_logs ; `/cours/<jeton>` et
+  `/cahier/<jeton>` non masqués).
