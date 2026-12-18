@@ -375,7 +375,7 @@ Le moteur **d'avant le DSL** (src/lib/constructions (sans « -v2 »), scripts en
 au format JSON. Le système actuel est `constructions-v2` + `geometry-core`
 ([geometrie/README.md](geometrie/README.md)) ; son convertisseur XML InstrumenPoche → DSL
 (`/constructions/conversion`) est retiré depuis le 2026-12-10. `src/routes/api/constructions/` (liste, création, `[id]`) est l'API de ce système actuel, pas de
-l'ancien. Deux morceaux gardés, déplacés :
+l'ancien ; création et modification y refusent un script DSL vide ou fait d'espaces (400, L165). Deux morceaux gardés, déplacés :
 
 | Morceau                                        | Nouvelle place                               | Utilisé par                                            |
 | ---------------------------------------------- | -------------------------------------------- | ------------------------------------------------------ |
@@ -419,7 +419,6 @@ caractères).
 | `src/lib/server/google/classroom-api.ts`                    | `GoogleClassroomClient`                                                                                                                                                                                                            |
 | `src/lib/server/google/drive-api.ts`                        | `GoogleDriveClient` (aussi utilisé par le Drive du tableau blanc)                                                                                                                                                                  |
 | `src/lib/server/google/schemas.ts`, `errors.ts`, `utils.ts` | Zod des réponses Google, erreurs typées, dates, backoff                                                                                                                                                                            |
-| `src/lib/server/google/gmail.ts`                            | `sendWelcomeEmail`, `sendConsentEmail` — **plus appelés** : l'envoi passe par Brevo (`src/lib/server/email/brevo.ts`)                                                                                                              |
 | `src/routes/api/google/`                                    | `auth/` (connect, callback, status, disconnect), `courses`, `topics`, `sync`, partage de devoirs et de supports                                                                                                                    |
 | `src/routes/api/teacher/categories/[classId]/`              | `GET` : `coursework_categories` d'une classe (rubriques de partage), lu par les dialogues de partage de `components/google/` ; prof seul, `classId` validé (UUID), **hors** `assertGoogleClassroomEnabled` (vérifié le 2026-10-13) |
 

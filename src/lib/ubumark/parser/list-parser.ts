@@ -13,7 +13,7 @@
  * @module ubumark/parser/list-parser
  */
 
-import type { ListNode, ListItemNode } from '../types';
+import type { ListNode, ListItemNode, ParagraphNode } from '../types';
 
 // ============================================================================
 // TYPES
@@ -31,6 +31,9 @@ interface RawListItem {
 	continuations: string[]; // Additional paragraphs for this item (loose list support)
 	hasBlankBeforeNested: boolean; // true if there's a blank line before nested content
 	lateContinations: string[]; // Continuations that come AFTER nested items
+	// Pour chaque entrée de `lateContinations` : le dernier item écrit avant elle ; le
+	// paragraphe se place juste après lui, entre deux sous-listes (écart V315)
+	lateAfter: (RawListItem | undefined)[];
 	columnsBefore?: number; // `:colonnes N` placé juste avant cet item (ouvre une sous-liste)
 }
 
@@ -157,7 +160,8 @@ function parseListItemLine(line: string): RawListItem | null {
 			marker: `${marker}.`,
 			continuations: [],
 			hasBlankBeforeNested: false,
-			lateContinations: []
+			lateContinations: [],
+			lateAfter: []
 		};
 	}
 
@@ -176,7 +180,8 @@ function parseListItemLine(line: string): RawListItem | null {
 			marker,
 			continuations: [],
 			hasBlankBeforeNested: false,
-			lateContinations: []
+			lateContinations: [],
+			lateAfter: []
 		};
 	}
 
@@ -186,6 +191,12 @@ function parseListItemLine(line: string): RawListItem | null {
 // ============================================================================
 // LIST PARSING
 // ============================================================================
+
+/** Paragraphe écrit après des sous-items : retient le dernier item écrit avant lui */
+function pushLate(item: RawListItem, content: string, rawItems: readonly RawListItem[]): void {
+	item.lateContinations.push(content);
+	item.lateAfter.push(rawItems[rawItems.length - 1]);
+}
 
 /**
  * Parse consecutive list items into a list structure
@@ -273,7 +284,7 @@ export function parseList(lines: string[]): ListNode[] {
 			// First, save any pending continuation to the previous item
 			if (currentItem && pendingContinuation.length > 0) {
 				if (inLateContination) {
-					currentItem.lateContinations.push(pendingContinuation.join('\n').trim());
+					pushLate(currentItem, pendingContinuation.join('\n').trim(), rawItems);
 				} else {
 					currentItem.continuations.push(pendingContinuation.join('\n').trim());
 				}
@@ -355,7 +366,7 @@ export function parseList(lines: string[]): ListNode[] {
 					if (currentItem.lateContinations.length > 0) {
 						currentItem.lateContinations[currentItem.lateContinations.length - 1] += '\n' + trimmed;
 					} else {
-						currentItem.lateContinations.push(trimmed);
+						pushLate(currentItem, trimmed, rawItems);
 					}
 				} else if (pendingContinuation.length > 0) {
 					pendingContinuation[pendingContinuation.length - 1] += '\n' + trimmed;
@@ -369,7 +380,7 @@ export function parseList(lines: string[]): ListNode[] {
 					if (inCodeFence && currentItem.lateContinations.length > 0) {
 						currentItem.lateContinations[currentItem.lateContinations.length - 1] += '\n' + trimmed;
 					} else {
-						currentItem.lateContinations.push(trimmed);
+						pushLate(currentItem, trimmed, rawItems);
 					}
 				} else {
 					pendingContinuation.push(trimmed);
@@ -417,7 +428,7 @@ export function parseList(lines: string[]): ListNode[] {
 	// Don't forget to save the last pending continuation
 	if (currentItem && pendingContinuation.length > 0) {
 		if (inLateContination) {
-			currentItem.lateContinations.push(pendingContinuation.join('\n').trim());
+			pushLate(currentItem, pendingContinuation.join('\n').trim(), rawItems);
 		} else {
 			currentItem.continuations.push(pendingContinuation.join('\n').trim());
 		}
@@ -522,29 +533,40 @@ function buildListHierarchy(items: RawListItem[], baseIndent: number = 0): ListN
 			j++;
 		}
 
-		// Recursively parse nested items
-		if (nestedItems.length > 0) {
-			const nestedLists = buildListHierarchy(nestedItems, item.indent + 1);
-			listItem.children.push(...nestedLists);
-			i = j; // Skip the nested items we just processed
-		} else {
-			i++;
-		}
-
-		// Add late continuation paragraphs (content that comes AFTER nested items)
-		for (const lateCont of item.lateContinations) {
-			if (lateCont) {
-				listItem.children.push({
-					type: 'paragraph',
-					children: [
-						{
-							type: 'text',
-							content: lateCont
-						}
-					]
-				});
+		// Sous-listes et paragraphes écrits après elles, dans l'ordre du texte : un
+		// paragraphe entre deux sous-listes reste entre elles (écart V315)
+		let start = 0;
+		const paragraph = (content: string): ParagraphNode => ({
+			type: 'paragraph',
+			children: [{ type: 'text', content }]
+		});
+		// Paragraphes qu'on ne sait pas placer entre deux sous-listes : à la fin, comme avant
+		const atEnd: string[] = [];
+		item.lateContinations.forEach((lateCont, index) => {
+			if (!lateCont) return;
+			const after = item.lateAfter[index];
+			const cut = after === undefined ? -1 : nestedItems.indexOf(after) + 1;
+			const next = nestedItems[cut];
+			// Coupe seulement devant un enfant direct (sinon ses sous-items seraient perdus)
+			const placeable =
+				cut > 0 && cut >= start && (next === undefined || next.indent === item.indent + 1);
+			if (!placeable || atEnd.length > 0) {
+				atEnd.push(lateCont);
+				return;
 			}
+			if (cut > start) {
+				listItem.children.push(
+					...buildListHierarchy(nestedItems.slice(start, cut), item.indent + 1)
+				);
+				start = cut;
+			}
+			listItem.children.push(paragraph(lateCont));
+		});
+		if (start < nestedItems.length) {
+			listItem.children.push(...buildListHierarchy(nestedItems.slice(start), item.indent + 1));
 		}
+		listItem.children.push(...atEnd.map(paragraph));
+		i = nestedItems.length > 0 ? j : i + 1;
 
 		currentList.items.push(listItem);
 	}

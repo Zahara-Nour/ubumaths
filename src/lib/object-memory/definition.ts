@@ -12,8 +12,8 @@
  * Sans écran : l'habillage (cartes, tracé d'office, notes) reste à l'outil.
  *
  * Genres rangés ici : valeur, fonction, suite explicite ou récurrente (PR C5,
- * premier terme compris), liste de nombres. « sur », les points et les courbes
- * gardent leur lecture dans l'Atelier jusqu'à leurs PR (C6, C7).
+ * premier terme compris), liste de nombres. « sur » se lit dans `atelier/interval.ts`,
+ * les points et les courbes dans `figure-line.ts` (ce dossier).
  */
 
 import { astOf, individualEntries, variablesOf, type Provenance } from '#lib/atelier/parse.ts';
@@ -99,10 +99,11 @@ export interface Stored {
 // =============================================================================
 
 /** Ce qu'on dit d'un objet existant, pour refuser d'en changer le genre. */
-const KIND_WORDS: Readonly<Record<Exclude<ObjectKind, 'list'>, string>> = {
+const KIND_WORDS: Readonly<Record<ObjectKind, string>> = {
 	value: 'un nombre : supprime-le',
 	function: 'une fonction : supprime-la',
 	sequence: 'une suite : supprime-la',
+	list: 'une liste : supprime-la',
 	point: 'un point : supprime-le',
 	curve: 'une courbe : supprime-la'
 };
@@ -268,9 +269,11 @@ export function planDefinition(
 	// `a(x) = x^2` laissait une VALEUR de définition x², et `f(x) = a x`
 	// échappait au refus de V58 (dérivée fausse). Sans parenthèses, `f = t + 1`
 	// redéfinit la fonction dans SA lettre (#905) : seul l'écrit explicite compte.
+	// V257 : une liste ne devient pas une fonction ni une suite (`w(x) = x`
+	// gardait la liste w, de définition x) ; `w = 5` sur une liste reste à trancher
 	if (
 		existing !== undefined &&
-		existing.kind !== 'list' &&
+		(existing.kind !== 'list' || parameter !== undefined) &&
 		wanted !== existing.kind &&
 		wanted !== 'list' &&
 		!(parameter === undefined && (existing.kind === 'function' || existing.kind === 'sequence'))

@@ -172,13 +172,6 @@ export function resolveDecorators(
 		}
 	}
 
-	// Reject anything that wasn't recognized as constraint / visibility /
-	// method-for-known-builtin. We need to do this for "unknown decorators"
-	// where the builtin has no choreography at all.
-	if (methode !== null && !CHOREOGRAPHED_BUILTINS.has(builtinName)) {
-		// Already handled above ; just for clarity.
-	}
-
 	return {
 		contrainte: finalContrainte,
 		methode,

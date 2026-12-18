@@ -19,9 +19,9 @@
 	}
 
 	const TABS = ['Graphe', 'Géométrie', 'Données'];
-	/** Annuler, Rétablir, Repartir de zéro, Charger, Enregistrer · Console, Partager, Réglages */
+	/** Annuler, Rétablir, Repartir de zéro, Charger, Enregistrer · Console, Partager, Réglages, Plein écran */
 	const TOOLS_LEFT = 5;
-	const TOOLS_RIGHT = 3;
+	const TOOLS_RIGHT = 4;
 	/** Les boutons « + Fonction », « + Valeur »… du bas de « Mes objets ». */
 	const CREATE_WIDTHS = ['4.875rem', '4.0625rem', '3.625rem', '3.5rem', '3.625rem', '4.5rem'];
 

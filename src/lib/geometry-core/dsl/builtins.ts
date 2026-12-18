@@ -271,7 +271,10 @@ const TRAIT_MAP: Record<string, 'dashed' | 'dotted' | undefined> = {
 	continu: undefined,
 	tirets: 'dashed',
 	pointilles: 'dotted',
-	pointille: 'dotted'
+	pointille: 'dotted',
+	// Graphies accentuées : refusées depuis que `trait=` est contrôlé (revue de L164)
+	pointillés: 'dotted',
+	pointillé: 'dotted'
 };
 
 /** Directions du DSL (`etiquette=`, `ancre=`) → direction interne */
@@ -368,8 +371,14 @@ function applyInlineStyle(
 		style.pointShape = FORME_MAP[formeName];
 	}
 	if (named.has('trait')) {
-		const tv = named.get('trait')!;
-		const traitName = tv.type === 'string' ? tv.value : 'continu';
+		// Valeur contrôlée, comme `style=` : un `trait=` inconnu était ignoré en silence.
+		const traitName = requireNamedChoice(
+			named.get('trait')!,
+			'trait',
+			Object.keys(TRAIT_MAP),
+			line,
+			'segment(A, B, trait="pointilles")'
+		);
 		const dash = TRAIT_MAP[traitName];
 		if (dash) style.dash = dash;
 	} else if (named.has('style')) {
@@ -1651,7 +1660,10 @@ function handleTranslation(ctx: BuiltinCtx): BuiltinResult {
 			requireElement(tuple[1], 'vecteur.2', line)
 		);
 	}
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('translation', handleTranslation);
 
@@ -2279,10 +2291,13 @@ function handleCercle(ctx: BuiltinCtx): BuiltinResult {
 				line
 			);
 		}
-		if (named.size > 0) {
+		// Les arguments de style (couleur=, trait=…) restent admis : seul un
+		// second rayon (`rayon=`, `passant_par=`…) est de trop.
+		const extraArg = [...named.keys()].find((k) => !STYLE_ARGS.has(k));
+		if (extraArg !== undefined) {
 			throw new DslRuntimeError(
 				{
-					summary: `\`cercle(O, r)\` : le rayon est déjà donné, l'argument nommé \`${[...named.keys()][0]}=\` est de trop.`,
+					summary: `\`cercle(O, r)\` : le rayon est déjà donné, l'argument nommé \`${extraArg}=\` est de trop.`,
 					forms: CERCLE_FORMS
 				},
 				line
@@ -2424,7 +2439,10 @@ function handleSymetrie(ctx: BuiltinCtx): BuiltinResult {
 			return { figureId: id, symbolType: 'point' };
 		}
 		const tId = figure.createReflection(centerId);
-		return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+		return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+			label,
+			line
+		});
 	}
 	if (named.has('axe')) {
 		const { p1, p2 } = resolveAxeArg(named.get('axe')!, figure, line);
@@ -2433,7 +2451,10 @@ function handleSymetrie(ctx: BuiltinCtx): BuiltinResult {
 			return { figureId: id, symbolType: 'point' };
 		}
 		const tId = figure.createReflectionOverLine(p1, p2);
-		return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+		return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+			label,
+			line
+		});
 	}
 	throw new DslRuntimeError(
 		{
@@ -2523,7 +2544,10 @@ function handleRotation(ctx: BuiltinCtx): BuiltinResult {
 		return { figureId: id, symbolType: 'point' };
 	}
 	const tId = figure.createRotation(centerId, angleRad);
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('rotation', handleRotation);
 
@@ -2550,7 +2574,10 @@ function handleHomothetie(ctx: BuiltinCtx): BuiltinResult {
 		return { figureId: id, symbolType: 'point' };
 	}
 	const tId = figure.createHomothety(centerId, factor);
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('homothetie', handleHomothetie);
 
@@ -2586,7 +2613,10 @@ function handleProjection(ctx: BuiltinCtx): BuiltinResult {
 		return { figureId: id, symbolType: 'point' };
 	}
 	const tId = figure.createProjection(p1, p2);
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('projection', handleProjection);
 
@@ -2609,7 +2639,10 @@ function handleInversion(ctx: BuiltinCtx): BuiltinResult {
 		return { figureId: id, symbolType: 'point' };
 	}
 	const tId = figure.createInversion(centerId, radius);
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('inversion', handleInversion);
 
@@ -2646,7 +2679,10 @@ function handleAffinite(ctx: BuiltinCtx): BuiltinResult {
 		return { figureId: id, symbolType: 'point' };
 	}
 	const tId = figure.createAffinity(p1, p2, factor);
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('affinite', handleAffinite);
 
@@ -2687,7 +2723,10 @@ function handleSimilitude(ctx: BuiltinCtx): BuiltinResult {
 	const sourceId = requireElement(pos[0], 'source', line);
 	const sourceEl = pos[0] as { type: 'element'; elementType: SymbolType };
 	const tId = figure.createSimilitude(centerId, simAngleRad, simFactor);
-	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, { label });
+	return applyTransformationToElement(figure, tId, sourceId, sourceEl.elementType, {
+		label,
+		line
+	});
 }
 HANDLERS.set('similitude', handleSimilitude);
 
@@ -2730,7 +2769,7 @@ function handleTransforme(ctx: BuiltinCtx): BuiltinResult {
 		transformArg.figureId!,
 		sourceArg.figureId!,
 		sourceArg.elementType!,
-		{ label }
+		{ label, line }
 	);
 	figure.recordTransformeOrigin(result.figureId, transformArg.figureId!, sourceArg.figureId!);
 	return result;
@@ -2898,8 +2937,8 @@ function handleMesure(ctx: BuiltinCtx): BuiltinResult {
 			throw new DslRuntimeError(
 				{
 					summary: '`mesure()` n’est pas défini pour un segment.',
-					hint: 'Utilise `longueur(s)`.',
-					forms: [{ syntax: 'longueur(s)', description: 'longueur du segment `s`' }]
+					hint: 'Utilise `distance(A, B)` avec les extrémités du segment.',
+					forms: [{ syntax: 'distance(A, B)', description: 'longueur du segment `[AB]`' }]
 				},
 				line
 			);
@@ -5886,13 +5925,30 @@ function lineArgument(
 
 // ─── 2. perpendiculaire(P, A, B) → droite ───────────────────────────
 
+/**
+ * Point R tel que (PR) ⊥ (AB). En général : Q = P + (B − A), puis R = rotation de Q
+ * autour de P d'un quart de tour. Quand P est l'un des deux points de la droite (L185 :
+ * perpendiculaire à une demi-droite en son origine), la translation lèverait « must all
+ * be distinct » : R est alors l'autre point tourné autour de P.
+ */
+function createHiddenPerpendicularPoint(
+	figure: Figure,
+	pId: string,
+	aId: string,
+	bId: string
+): string {
+	if (pId === aId) return createHiddenRotatedPoint(figure, bId, aId, PI_OVER_2);
+	if (pId === bId) return createHiddenRotatedPoint(figure, aId, bId, PI_OVER_2);
+	const Q = createHiddenTranslatedPoint(figure, pId, aId, bId);
+	return createHiddenRotatedPoint(figure, Q, pId, PI_OVER_2);
+}
+
 function handlePerpendiculaire(ctx: BuiltinCtx): BuiltinResult {
 	const { figure, line, label } = ctx;
 	// `perpendiculaire(P, d)` (atelier, lot 2) : par P, perpendiculaire à la droite d
 	const toLine = lineArgument(ctx, 'perpendiculaire');
 	if (toLine !== null) {
-		const Q = createHiddenTranslatedPoint(figure, toLine.through, toLine.p1, toLine.p2);
-		const R = createHiddenRotatedPoint(figure, Q, toLine.through, PI_OVER_2);
+		const R = createHiddenPerpendicularPoint(figure, toLine.through, toLine.p1, toLine.p2);
 		const id = figure.createLine(toLine.through, R, { label });
 		return { figureId: id, symbolType: 'droite' };
 	}
@@ -5909,9 +5965,7 @@ function handlePerpendiculaire(ctx: BuiltinCtx): BuiltinResult {
 			{ summary: '`perpendiculaire(P, A, B)` : `A` et `B` sont confondus, direction indéfinie.' },
 			line
 		);
-	// Q = P + (B - A) → (PQ) // (AB). Then R = rotation of Q around P by π/2 → (PR) ⊥ (AB).
-	const Q = createHiddenTranslatedPoint(figure, Pid, Aid, Bid);
-	const R = createHiddenRotatedPoint(figure, Q, Pid, PI_OVER_2);
+	const R = createHiddenPerpendicularPoint(figure, Pid, Aid, Bid);
 	const id = figure.createLine(Pid, R, { label });
 	return { figureId: id, symbolType: 'droite' };
 }
@@ -6152,7 +6206,7 @@ function handleTriangleRectangle(ctx: BuiltinCtx): BuiltinResult {
 	const { ids, coords } = requireNPoints(ctx, 2, ['A', 'B'], 'triangle_rectangle', {
 		syntax: 'triangle_rectangle(A, B, angle=45)',
 		description:
-			'triangle rectangle en `A` ; `angle` détermine l’angle BAC (3ᵉ sommet par rotation)'
+			'triangle rectangle en `A` ; `angle` est l’angle en `B` (45 par défaut : rectangle isocèle)'
 	});
 	const angleDeg = named.has('angle') ? requireNumber(named.get('angle')!, 'angle', line) : 45;
 	const [A, B] = coords;
@@ -6161,8 +6215,31 @@ function handleTriangleRectangle(ctx: BuiltinCtx): BuiltinResult {
 			{ summary: '`triangle_rectangle(A, B, …)` : `A` et `B` sont confondus, côté nul.' },
 			line
 		);
-	const rad = toRadians(angleDeg, angleMode);
-	const C = createHiddenRotatedPoint(figure, ids[1], ids[0], numeric(rad));
+	// Compatibilité (revue de V260) : avant, `angle` était l'angle en A et `angle=90`
+	// le seul moyen d'avoir un vrai triangle rectangle, celui du défaut d'aujourd'hui.
+	// Un script ancien qui l'écrit garde donc sa figure.
+	const requested = toRadians(angleDeg, angleMode);
+	const rad = Math.abs(requested - Math.PI / 2) < 1e-12 ? Math.PI / 4 : requested;
+	if (!(rad > 0 && rad < Math.PI / 2))
+		throw new DslRuntimeError(
+			{
+				summary: '`triangle_rectangle(A, B, angle=…)` : l’angle en `B` doit être strictement aigu.',
+				hint:
+					angleMode === 'rad'
+						? 'Donne un angle entre 0 et π/2, bornes exclues.'
+						: 'Donne un angle entre 0 et 90 degrés, bornes exclues.'
+			},
+			line
+		);
+	// C sur la perpendiculaire à (AB) en A (rotation de B de 90° autour de A),
+	// à la distance AB·tan(angle) : l'angle droit est en A et l'angle en B vaut `angle`.
+	// À 45°, tan = 1 : on garde le point tourné, sans homothétie (coordonnées exactes).
+	const Q = createHiddenRotatedPoint(figure, ids[1], ids[0], PI_OVER_2);
+	const ratio = Math.tan(rad);
+	const C =
+		Math.abs(ratio - 1) < 1e-12
+			? Q
+			: figure.createDilatedPoint(Q, ids[0], numeric(ratio), { visible: false });
 	const polyId = figure.createPolygon([ids[0], ids[1], C], { label });
 	figure.createAngle(ids[1], ids[0], C, { marque: 'carre' });
 	return { figureId: polyId, symbolType: 'polygone' };

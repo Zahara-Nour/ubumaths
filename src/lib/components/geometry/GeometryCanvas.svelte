@@ -2118,8 +2118,8 @@
 						{/if}
 						{#if el.label}
 							<text
-								x={dims.width / 2 + (el.labelOffset?.dx ?? 10)}
-								y={dims.height / 2 + (el.labelOffset?.dy ?? -10)}
+								x={svg.labelPos.x + (el.labelOffset?.dx ?? 10)}
+								y={svg.labelPos.y + (el.labelOffset?.dy ?? -10)}
 								class="label"
 								style:fill={labelFill(sty.color)}
 								stroke-width="3"

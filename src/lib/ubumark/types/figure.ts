@@ -156,9 +156,9 @@ export interface FigureNode extends BaseNode {
 	/** Ligne du bloc où commence le script (ligne 1 du script) */
 	scriptStartLine: number;
 	/**
-	 * Réglages interactifs (`deplacable:`, `rendu:`) : présents seulement quand le
-	 * parseur les accepte (`interactive: true`, figures stockées) ; absents d'un
-	 * bloc d'exercice.
+	 * Réglages interactifs (`deplacable:`, `rendu:`) : présents pour une figure
+	 * stockée (option `interactive: true` du parseur), et dans tout bloc dont
+	 * l'en-tête écrit `deplacable:` ou `rendu:` ; absents sinon.
 	 */
 	interactive?: FigureInteractiveSettings;
 	/** Erreurs de l'en-tête ou de structure (le script n'est alors pas interprété) */

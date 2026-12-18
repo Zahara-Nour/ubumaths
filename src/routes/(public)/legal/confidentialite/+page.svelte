@@ -232,8 +232,8 @@
 
 			<h3>5.1 Âge des utilisateurs</h3>
 			<p>
-				Chiphre est destiné principalement aux élèves âgés de <strong>11 à 18 ans</strong>.
-				Conformément à l'article 8 du RGPD et aux recommandations de la CNIL :
+				Chiphre est destiné aux élèves <strong>du CP à la Terminale</strong>. Conformément à
+				l'article 8 du RGPD et aux recommandations de la CNIL :
 			</p>
 			<ul>
 				<li>
@@ -500,7 +500,8 @@
 					<strong>Protection CSRF</strong> : Protection contre les attaques Cross-Site Request Forgery
 				</li>
 				<li>
-					<strong>Cookies sécurisés</strong> : Attributs httpOnly, secure et sameSite
+					<strong>Cookies sécurisés</strong> : les cookies de session portent les attributs secure et
+					sameSite
 				</li>
 			</ul>
 		</section>

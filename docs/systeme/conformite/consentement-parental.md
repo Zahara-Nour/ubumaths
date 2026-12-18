@@ -317,8 +317,7 @@ _Vérifié le 2026-12-08._
    - Sends email via **Brevo** (`sendConsentEmail` de `src/lib/server/email/brevo.ts`)
    - Respects 5 email limit per student (somme des `email_count` de toutes ses demandes)
 
-7. `src/lib/server/google/gmail.ts` : son `sendConsentEmail()` n'a plus d'appelant (envoi par
-   Brevo)
+7. L'ancien envoi par Gmail (module `gmail.ts` de `google/`) a été retiré le 2026-12-18 (M73)
 
 8. `src/lib/types/database.ts`
    - Added `get_consent_info` function type
@@ -462,7 +461,6 @@ _Vérifié le 2026-12-08._
 | `src/routes/(protected)/+layout.server.ts`                   | Modified |
 | `src/routes/api/.../+server.ts` (15+ files)                  | Modified |
 | `src/lib/email-templates/parental-consent.ts`                | Created  |
-| `src/lib/server/google/gmail.ts` (sans appelant aujourd'hui) | Modified |
 | `src/routes/(public)/consent/[token]/*`                      | Created  |
 | `src/routes/(public)/consent/success/*`                      | Created  |
 | `src/routes/api/consent/send-email/*`                        | Created  |

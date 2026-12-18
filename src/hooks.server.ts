@@ -208,7 +208,6 @@ const errorMonitoringHandle: Handle = async ({ event, resolve }) => {
  *
  * External resources allowed:
  * - Supabase: *.supabase.co (backend, auth, realtime) ; images : NOTRE projet seulement
- * - Google Fonts: fonts.googleapis.com, fonts.gstatic.com
  * - CDNs: cdn.jsdelivr.net (Pyodide, Typst), cdn.plot.ly (Plotly), unpkg.com (Swagger)
  * - Google APIs: googleapis.com (OAuth, Classroom API)
  */
@@ -231,11 +230,11 @@ const securityHeadersHandle: Handle = async ({ event, resolve }) => {
 			'https://va.vercel-scripts.com'
 		].join(' '),
 
-		// Styles: self + inline (Tailwind) + Google Fonts
-		"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+		// Styles: self + inline (Tailwind)
+		"style-src 'self' 'unsafe-inline'",
 
-		// Fonts: self + Google Fonts
-		"font-src 'self' https://fonts.gstatic.com",
+		// Fonts: self seulement (polices servies par Chiphre, plus de Google Fonts : écart D49)
+		"font-src 'self'",
 
 		// Images: self + data URIs (base64 matplotlib plots) + blob + Supabase storage + Google profile pics + Blockly media + Picsum (test) + YouTube thumbnails + Unsplash (demo) + Giphy (demo)
 		`img-src 'self' data: blob: ${supabaseCspSource(PUBLIC_SUPABASE_URL)} https://*.googleusercontent.com https://unpkg.com https://picsum.photos https://fastly.picsum.photos https://i.ytimg.com https://images.unsplash.com https://i.giphy.com`,

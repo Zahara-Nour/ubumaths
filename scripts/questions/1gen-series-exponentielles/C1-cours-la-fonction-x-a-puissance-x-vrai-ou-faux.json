@@ -1,0 +1,261 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-033"
+	},
+	"title": "Cours : la fonction x ↦ aˣ, vrai ou faux",
+	"description": "Vrai/faux à vérité fixe : a⁰ = 1 ; aˣ prolonge la suite aⁿ ; aˣ > 0 ; aˣ × aʸ = aˣ⁺ʸ (vrais) ; aˣ + aʸ = aˣ⁺ʸ ; (aˣ)ʸ = aˣ⁺ʸ ; 2^1,5 = 3 (faux)",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tout réel $a>0$, $a^0=1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Comme pour les puissances entières, $\\textcolor{{{color:primary.0}}}{a^0=1}$ : la courbe de $x\\mapsto a^x$ passe par le point $(0\\,;1)$."
+				]
+			},
+			"hint": "Les règles des puissances entières restent vraies pour des exposants réels positifs."
+		},
+		{
+			"statement": "Pour $a>0$, la fonction $x\\mapsto a^x$, définie pour $x\\geqslant0$, prend les mêmes valeurs que la suite géométrique $u(n)=a^n$ aux entiers $n$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Elle **prolonge** la suite : pour tout entier $n$, $\\textcolor{{{color:primary.0}}}{a^n=u(n)}$, et elle est aussi définie entre deux entiers."
+				]
+			},
+			"hint": "Les règles des puissances entières restent vraies pour des exposants réels positifs."
+		},
+		{
+			"statement": "Pour tout réel $a>0$ et tout réel $x\\geqslant0$, $a^x>0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Une puissance d'un nombre strictement positif est $\\textcolor{{{color:primary.0}}}{\\text{strictement positive}}$ : la courbe reste au-dessus de l'axe des abscisses."
+				]
+			},
+			"hint": "Les règles des puissances entières restent vraies pour des exposants réels positifs."
+		},
+		{
+			"statement": "Pour tout réel $a>0$ et tous réels $x\\geqslant0$ et $y\\geqslant0$, $a^x\\times a^y=a^{x+y}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} C'est la règle du produit : on $\\textcolor{{{color:primary.0}}}{\\text{ajoute}}$ les exposants, comme pour $2^3\\times2^4=2^7$."
+				]
+			},
+			"hint": "Les règles des puissances entières restent vraies pour des exposants réels positifs."
+		},
+		{
+			"statement": "Pour tout réel $a>0$ et tous réels $x\\geqslant0$ et $y\\geqslant0$, $a^x+a^y=a^{x+y}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Aucune règle pour une $\\textcolor{{{color:primary.0}}}{\\text{somme}}$ : par exemple $2^1+2^2=6$, alors que $2^{1+2}=8$.",
+					"La règle $a^{x+y}=a^x\\times a^y$ concerne un **produit**."
+				]
+			},
+			"hint": "Les règles des puissances entières restent vraies pour des exposants réels positifs."
+		},
+		{
+			"statement": "Pour tout réel $a>0$ et tous réels $x\\geqslant0$ et $y\\geqslant0$, $\\left(a^x\\right)^y=a^{x+y}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} Pour une puissance de puissance, on $\\textcolor{{{color:primary.0}}}{\\text{multiplie}}$ les exposants : $\\left(a^x\\right)^y=a^{xy}$.",
+					"Exemple : $\\left(2^1\\right)^3=8=2^3$, et non $2^{1+3}=16$."
+				]
+			},
+			"hint": "Les règles des puissances entières restent vraies pour des exposants réels positifs."
+		},
+		{
+			"statement": "$2^{1{,}5}=3$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} $2^{1{,}5}$ n'est pas $2\\times1{,}5$ : à la calculatrice, $\\textcolor{{{color:primary.0}}}{2^{1{,}5}\\approx2{,}83}$.",
+					"$2^{1{,}5}$ est compris entre $2^1=2$ et $2^2=4$, mais n'est pas leur milieu."
+				]
+			},
+			"hint": "Les règles des puissances entières restent vraies pour des exposants réels positifs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

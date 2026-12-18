@@ -2060,12 +2060,10 @@ function runEngineCommand(
 	// sien, avant les étapes — les valeurs posées sont celles du même moteur
 	// De même pour une intégrale bornée qui dépend du paramètre sans le dire
 	// (`1/x de 1 à a` → ln|a|, faux si a ⩽ 0 ; `1/(x-a) de 0 à 1` ; `x^a de 0 à 1`),
-	// refusée par le registre depuis la PR `.intégrer` (`integral-parameters.ts`)
-	if (
-		(name === 'solve' || name === 'integrate') &&
-		!result.success &&
-		result.error?.code === PARAMETER_DEPENDS
-	) {
+	// refusée par le registre depuis la PR `.intégrer` (`integral-parameters.ts`).
+	// Toute commande dit ce refus (V253, V268) : `.asymptotes a/x`, `.tangente a x^2
+	// en 1` répondaient « Je n'ai pas su lire » (David, 2026-12-18)
+	if (!result.success && result.error?.code === PARAMETER_DEPENDS) {
 		return { kind: 'refus', message: result.error.message, ...notesOf(letterNote) };
 	}
 	// `fromCommand` : pour une commande, `result.ast` porte l'ENTRÉE. Le rendre
@@ -2896,8 +2894,9 @@ function withHypotheses(
 		...rest,
 		latex: facts.answer,
 		// Le texte de la ligne (historique, export) suit la réponse affichée :
-		// `.développer x(1/x−1) avec x ≠ 0` gardait `-x+x/x` sous `−x + 1`
-		...(rest.kind === 'commande' && { output: toCustom(facts.ast) }),
+		// `.développer x(1/x−1) avec x ≠ 0` gardait `-x+x/x` sous `−x + 1`, et une
+		// ligne de calcul aussi : `x/x avec x ≠ 0` écrivait `x/x` sous `1` (L179)
+		output: toCustom(facts.ast),
 		...(alternative.steps !== undefined && { steps: alternative.steps }),
 		...(alternative.summary !== undefined && { summary: alternative.summary }),
 		...(rest.kind === 'calcul' && { ast: facts.ast })
@@ -3601,7 +3600,7 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 	const guarded = literalKeepingDomain(expanded, result, rendered.ast);
 	const shownLatex = guarded === null ? rendered.latex : toLatex(guarded.shown);
 	const latex = shownLatex ? approximatedLatex(result, shownLatex) : undefined;
-	const steps = typedCalculationSteps(input, input, result, latex);
+	const steps = typedCalculationSteps(input, result, latex);
 	const kept = guarded?.shown ?? result.quantityAst ?? rendered.ast ?? result.ast;
 	// V159 : un terme de récurrence sans valeur exacte (`√`, trop long) — le registre
 	// le dit « ≈ », sans « valeur approchée » à côté : elle en est déjà une
@@ -3668,11 +3667,10 @@ function fullDecimalOf(result: ReplExecutionResult): {
  */
 function typedCalculationSteps(
 	input: string,
-	computed: string,
 	result: ReplExecutionResult,
 	latex: string | undefined
 ): readonly RenderedStep[] | null {
-	if (computed !== input || !result.success || latex === undefined) return null;
+	if (!result.success || latex === undefined) return null;
 	if (result.quantityAst !== undefined || result.exactTooLong !== undefined) return null;
 	if (result.ast === undefined) return null;
 	return calculationSteps(decimalCommaInput(input), result.ast, latex);

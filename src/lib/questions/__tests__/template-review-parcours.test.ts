@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
 	DEFAULT_FILTERS,
-	formatSeriesDuration,
 	neighbourTemplates,
 	notionOf,
 	parseReviewView,
@@ -167,7 +166,7 @@ describe('pointsWithoutTemplate', () => {
 	});
 });
 
-describe('seriesTotals et formatSeriesDuration', () => {
+describe('seriesTotals', () => {
 	it('additionne les questions et leurs durées', () => {
 		expect(
 			seriesTotals([
@@ -178,12 +177,13 @@ describe('seriesTotals et formatSeriesDuration', () => {
 		expect(seriesTotals([])).toEqual({ questions: 0, seconds: 0 });
 	});
 
-	it('écrit une durée en minutes et secondes', () => {
-		expect(formatSeriesDuration(45)).toBe('45 s');
-		expect(formatSeriesDuration(60)).toBe('1 min');
-		expect(formatSeriesDuration(90)).toBe('1 min 30');
-		expect(formatSeriesDuration(1020)).toBe('17 min');
-		expect(formatSeriesDuration(65)).toBe('1 min 05');
+	it('V254 : une durée 0 compte la durée par défaut (20 s), comme au lancement', () => {
+		expect(
+			seriesTotals([
+				{ quantity: 3, delay: 0 },
+				{ quantity: 1, delay: 30 }
+			])
+		).toEqual({ questions: 4, seconds: 90 });
 	});
 });
 

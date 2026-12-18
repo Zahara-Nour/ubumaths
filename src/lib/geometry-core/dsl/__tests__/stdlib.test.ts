@@ -209,6 +209,46 @@ describe('stdlib — triangle_rectangle', () => {
 		const marks = figure.getAllElements().filter((e) => e.type === 'angle');
 		expect(marks).toHaveLength(1);
 	});
+
+	// V260 : l'angle droit marqué en A doit être vrai ; `angle` est l'angle en B.
+	function thirdVertex(script: string) {
+		const { figure, symbols } = runDsl(script);
+		const el = figure.getElementById(idOf(symbols, 't')) as { dependsOn: readonly string[] };
+		const c = figure.getPosition(el.dependsOn[2])!;
+		return { x: geoToNumber(c.x), y: geoToNumber(c.y) };
+	}
+
+	it('par défaut : rectangle isocèle en A (C = (0, 4))', () => {
+		const C = thirdVertex(
+			['A = point(0, 0)', 'B = point(4, 0)', 't = triangle_rectangle(A, B)'].join('\n')
+		);
+		expect(C.x).toBeCloseTo(0);
+		expect(C.y).toBeCloseTo(4);
+	});
+
+	it('angle=30 : angle droit en A, angle de 30° en B', () => {
+		const C = thirdVertex(
+			['A = point(0, 0)', 'B = point(4, 0)', 't = triangle_rectangle(A, B, angle=30)'].join('\n')
+		);
+		expect(C.x).toBeCloseTo(0);
+		expect(C.y).toBeCloseTo(4 * Math.tan(Math.PI / 6));
+	});
+
+	it('angle=90 (scripts d’avant V260) : même triangle qu’avant, C = (0, 4)', () => {
+		const C = thirdVertex(
+			['A = point(0, 0)', 'B = point(4, 0)', 't = triangle_rectangle(A, B, angle=90)'].join('\n')
+		);
+		expect(C.x).toBeCloseTo(0);
+		expect(C.y).toBeCloseTo(4);
+	});
+
+	it('angle=120 : refusé avec un message clair', () => {
+		expect(() =>
+			runDsl(
+				['A = point(0, 0)', 'B = point(4, 0)', 't = triangle_rectangle(A, B, angle=120)'].join('\n')
+			)
+		).toThrow(/strictement aigu/);
+	});
 });
 
 describe('stdlib — parallelogramme', () => {
@@ -884,5 +924,45 @@ describe('stdlib — edge cases: very flat triangle', () => {
 		const h = pos(figure, symbols, 'H');
 		// Orthocenter goes far from the triangle when it's very flat
 		expect(Math.abs(h.y)).toBeGreaterThan(10);
+	});
+});
+
+// L164 : arguments nommés de cercle, valeur de trait=, conseil de mesure(segment).
+describe('L164 — cercle, trait, mesure', () => {
+	it('cercle(O, r) accepte les arguments de style', () => {
+		const { figure } = runDsl(
+			['O = point(0, 0)', 'c = cercle(O, 2, couleur="rouge", trait="tirets")'].join('\n')
+		);
+		const circles = figure.getAllElements().filter((e) => e.type === 'circleByRadius');
+		expect(circles).toHaveLength(1);
+		expect(circles[0].style?.color).toBeDefined();
+	});
+
+	it('cercle(O, r) refuse toujours un second rayon', () => {
+		expect(() => runDsl(['O = point(0, 0)', 'c = cercle(O, 2, rayon=3)'].join('\n'))).toThrow(
+			/rayon=` est de trop/
+		);
+	});
+
+	it('trait="pointillés" (accentué) accepté', () => {
+		expect(() =>
+			runDsl(
+				['A = point(0, 0)', 'B = point(1, 0)', 's = segment(A, B, trait="pointillés")'].join('\n')
+			)
+		).not.toThrow();
+	});
+
+	it('trait= inconnu : erreur, plus ignoré en silence', () => {
+		expect(() =>
+			runDsl(['A = point(0, 0)', 'B = point(1, 0)', 's = segment(A, B, trait="vague")'].join('\n'))
+		).toThrow(/trait/);
+	});
+
+	it('mesure(segment) conseille distance(A, B)', () => {
+		expect(() =>
+			runDsl(
+				['A = point(0, 0)', 'B = point(1, 0)', 's = segment(A, B)', 'm = mesure(s)'].join('\n')
+			)
+		).toThrow(/distance\(A, B\)/);
 	});
 });
