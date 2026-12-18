@@ -68,3 +68,9 @@ _Mis à jour le 2026-12-18, après L182._
 - (1) `TEMPLATE_ONLY_FUNCTIONS` (`tokenizer.ts`) ; `unknownFunctionMessage(name, shown)` ; `generateInstance` réécrit le message « Fonction inconnue » de ses erreurs (`templateErrorMessage`, à la sortie : énoncé, variable, tous chemins). `SHOWN_FUNCTIONS`, message élève et Atelier inchangés. Test `fonction-inconnue-modele.test.ts`, rouge sans le correctif.
 - (2) `cleanNamedFormula` (`content-resolver.ts`) accepte une expression après le nom, plus seulement une relation : `P : 1x+0` → `P : x`, `(P) : -1x^2+(1)x` → `(P) : -x^2 + x` (perdait aussi ses parenthèses). `\colon` laissé (décision). Test `clean-coefficients.test.ts › expression après le nom`, rouge sans le correctif.
 - Avant/après sur `data/relecture/` : 0 différence (9 480 tirages). questions + ubumark + parser + atelier + conduite : 30 634 verts.
+
+## V315 (2026-12-18)
+
+- `list-parser.ts` : chaque paragraphe tardif retient le dernier item écrit avant lui (`lateAfter`) ; `buildListHierarchy` coupe la sous-liste à cet endroit et pose le paragraphe entre les deux morceaux. Coupe seulement devant un enfant direct ; sinon (sous-item plus profond juste après), le paragraphe reste à la fin, comme avant, rien de perdu. Vaut pour tout ubumark (questions, fiches, Shtam).
+- Tests `list-parser.test.ts › paragraphe entre deux sous-listes` (3 rouges sans le correctif + cas « plus profond »). `list-columns.test.ts` : un cas comptait 2 listes, il en compte 3 (la sous-liste coupée par « texte parent ») ; `:colonnes 2` toujours visible et non appliqué.
+- ubumark + questions + exercises + server : 22 130 verts ; `data/relecture/` : 0 différence.
