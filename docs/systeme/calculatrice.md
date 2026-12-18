@@ -206,6 +206,8 @@ _Vérifié le 2026-12-08._
 ## Ce qui est là
 
 - **Page** `/calculatrice`, publique, dans le plan du site (`sitemap-pages.ts`). Lien « Calculatrice » dans la barre de gauche et le tiroir mobile (`public-nav-items.ts`).
+  Sous la calculatrice, une ligne mène au simulateur Upsilon (`/upsilon`), sorti de la barre de
+  gauche ; elle est masquée sur écran bas (téléphone couché), où la calculatrice prend tout l'écran.
 - **Coquille** (`Calculator.svelte`) : choix Collège / Lycée la première fois, accueil à tuiles ;
   une application pas encore construite serait marquée « Bientôt » (`READY_APPS`) : depuis Suites
   (K10a), toutes le sont.
