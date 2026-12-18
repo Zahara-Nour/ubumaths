@@ -113,3 +113,14 @@ describe('chargement de la page admin des tâches planifiées', () => {
 		expect(outcome.status).toBe(400);
 	});
 });
+
+describe('table des tâches de la page', () => {
+	it('chaque chemin de déclenchement est accepté par la route de lancement', async () => {
+		const { CRON_JOB_TRIGGER_PATHS } = await import('#lib/config/cron-jobs.ts');
+		const { ALLOWED_JOB_PATHS } = await import('#lib/server/validation/cron.ts');
+		const allowed: readonly string[] = ALLOWED_JOB_PATHS;
+		for (const path of Object.values(CRON_JOB_TRIGGER_PATHS)) {
+			expect(allowed).toContain(path);
+		}
+	});
+});

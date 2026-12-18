@@ -27,14 +27,11 @@
 
 	let { data } = $props();
 
-	// Snapshot for $state inits below.
-	// svelte-ignore state_referenced_locally
-	const initialData = data;
-
-	// Filter state
-	let jobNameFilter = $state(initialData.filters.job_name ?? 'all');
-	let statusFilter = $state(initialData.filters.status);
-	let periodFilter = $state(initialData.filters.period);
+	// Filtres : suivent l'adresse (data.filters, relue à chaque navigation, précédent et
+	// suivant compris) ; un choix dans un menu les modifie jusqu'au prochain « Appliquer ».
+	let jobNameFilter = $derived(data.filters.job_name ?? 'all');
+	let statusFilter = $derived(data.filters.status);
+	let periodFilter = $derived(data.filters.period);
 
 	// UI state
 	let loading = $state(false);
@@ -72,21 +69,8 @@
 		{ value: '30d', label: '30 jours' }
 	];
 
-	// Filtered jobs (client-side filtering for job name and status)
-	// Note: Period filtering happens server-side via applyFilters()
-	let filteredJobs = $derived.by(() => {
-		let jobs = data.jobs;
-
-		if (jobNameFilter !== 'all') {
-			jobs = jobs.filter((j) => j.job_name === jobNameFilter);
-		}
-
-		if (statusFilter !== 'all') {
-			jobs = jobs.filter((j) => j.status === statusFilter);
-		}
-
-		return jobs;
-	});
+	// Passages déjà filtrés en base (tâche, statut, période) par le chargement
+	let filteredJobs = $derived(data.jobs);
 
 	// Stats derived from filtered jobs
 	let displayStats = $derived({
@@ -293,7 +277,7 @@
 					<Label>Job</Label>
 					<MySelect
 						type="single"
-						bind:value={jobNameFilter}
+						bind:value={() => jobNameFilter, (value) => (jobNameFilter = value)}
 						items={jobNameItems}
 						placeholder="Tous les jobs"
 						triggerClass="h-9 w-full rounded-md border border-input bg-background px-3 text-sm inline-flex items-center justify-between"
@@ -305,7 +289,7 @@
 					<Label>Statut</Label>
 					<MySelect
 						type="single"
-						bind:value={statusFilter}
+						bind:value={() => statusFilter, (value) => (statusFilter = value)}
 						items={statusItems}
 						placeholder="Tous statuts"
 						triggerClass="h-9 w-full rounded-md border border-input bg-background px-3 text-sm inline-flex items-center justify-between"
@@ -317,7 +301,7 @@
 					<Label>Periode</Label>
 					<MySelect
 						type="single"
-						bind:value={periodFilter}
+						bind:value={() => periodFilter, (value) => (periodFilter = value)}
 						items={periodItems}
 						placeholder="7 jours"
 						triggerClass="h-9 w-full rounded-md border border-input bg-background px-3 text-sm inline-flex items-center justify-between"

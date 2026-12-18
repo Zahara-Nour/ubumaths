@@ -40,7 +40,9 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 
 	// Filtres de l'adresse (« Appliquer ») : appliqués en base, pour qu'une tâche
 	// rare ne soit pas repoussée hors des 50 lignes par une tâche fréquente.
-	const parsed = cronJobsQuerySchema.safeParse(Object.fromEntries(url.searchParams.entries()));
+	const parsed = cronJobsQuerySchema
+		.pick({ job_name: true, status: true, period: true })
+		.safeParse(Object.fromEntries(url.searchParams.entries()));
 	if (!parsed.success) {
 		throw error(400, parsed.error.issues[0].message);
 	}
@@ -106,9 +108,9 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		stats,
 		jobNames,
 		filters: {
-			job_name: (job_name ?? null) as string | null,
-			status: status as string,
-			period: period as string
+			job_name: job_name ?? null,
+			status,
+			period
 		}
 	};
 };
