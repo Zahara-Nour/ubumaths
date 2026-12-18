@@ -8,6 +8,7 @@ couvre:
   - 'src/lib/utils/{form-action,logger}.ts'
   - scripts/cliquet-console-serveur.ts
   - src/lib/zod-locale.ts
+  - src/lib/config/cron-jobs.ts
   - 'src/routes/(protected)/dashboard/admin/cron/**'
   - 'src/routes/api/admin/cron/**'
 verifie: 2026-12-09
