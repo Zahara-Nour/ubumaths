@@ -5,7 +5,8 @@
  * Ce que partagent les jeux lancés par le prof en classe (ADR 0052, ADR 0056) :
  * - LANCER : composition (série enregistrée relue sous RLS par le prof, ou
  *   panier déjà borné par Zod), modèles publiés relus sous RLS, questions
- *   tirées une fois pour toute la partie, par tours successifs de la série ;
+ *   tirées une fois pour toute la partie, par tours successifs de la série,
+ *   chaque tour mélangé ;
  * - RÉPONDRE : correction par le SERVEUR (`gradeQuestion`), tout verdict du
  *   navigateur est ignoré ; trace au lieu du jeu et révision (FSRS) ;
  * - code d'accès tiré au hasard (crypto).
@@ -139,10 +140,22 @@ export async function loadPublishedTemplates(
 	return ((data ?? []) as QuestionTemplateRow[]).map(toQuestionTemplate);
 }
 
+/** Copie mélangée (Fisher-Yates) */
+function shuffled<T>(values: readonly T[], randomInt: (max: number) => number): T[] {
+	const result = [...values];
+	for (let i = result.length - 1; i > 0; i--) {
+		const j = randomInt(i);
+		[result[i], result[j]] = [result[j], result[i]];
+	}
+	return result;
+}
+
 /**
  * Questions de la partie : tours successifs de la série (graines neuves à
- * chaque tour), jusqu'à `min`, au plus `max`. Mêmes questions pour tous, dans
- * le même ordre. Cartes de cours, cases Python (jugées dans le navigateur
+ * chaque tour), jusqu'à `min`, au plus `max`. Chaque tour est mélangé : il
+ * contient toutes les questions de la série, dans un ordre tiré au hasard, pour
+ * qu'une partie relancée ne reprenne pas le même enchaînement. Mêmes questions
+ * pour tous, dans le même ordre. Cartes de cours, cases Python (jugées dans le navigateur
  * seulement) et gestes qui livreraient la réponse sont écartés. Au plus
  * `maxRounds` tours (série d'une seule question : `maxRounds` questions).
  */
@@ -164,7 +177,8 @@ export function drawGameQuestions(
 		});
 		const usable = draws.filter((draw) => gestureAnswerLeaks(draw.instance).length === 0);
 		if (usable.length === 0) break;
-		for (const draw of usable) {
+		// Tour mélangé : chaque ligne y figure, mais pas dans l'ordre de la série
+		for (const draw of shuffled(usable, randomInt)) {
 			if (questions.length >= bounds.max) break;
 			questions.push({ templateId: draw.template.id, seed: draw.seed, instance: draw.instance });
 		}

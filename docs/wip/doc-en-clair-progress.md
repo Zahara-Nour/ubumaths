@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, après le lot page-erreur (#4239 mergée)._
+_Mis à jour le 2026-12-18, après le lot contexte-de-calcul (commit direct sur `main`)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,8 +11,8 @@ _Mis à jour le 2026-12-18, après le lot page-erreur (#4239 mergée)._
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239). ·
-  **Prochaine action** : restent 16 docs de `systeme/` sans « En clair », toutes techniques
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, #4239), `contexte-de-calcul` (0 : pas d'écran). ·
+  **Prochaine action** : restent 15 docs de `systeme/` sans « En clair », toutes techniques
   (`grep -L '^## En clair' docs/systeme/*.md`), puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -28,9 +28,9 @@ _Mis à jour le 2026-12-18, après le lot page-erreur (#4239 mergée)._
   `9a000000-…-0001` en salle d'attente occupe la Seconde Locale (la bataille finie
   `c2a20000-…-0001` y a été insérée en `session_replication_role = replica`). ·
   une page d'erreur se photographie avec `statut=404` (option ajoutée au lot page-erreur) ;
-  **Worktree / branche** : aucun en cours (`-page-erreur` retiré au merge). Pour la suite, en
+  **Worktree / branche** : aucun en cours. Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
-  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
+  de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-contexte-de-calcul`, `-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
   `-organisation`, `-messagerie`, `-tableaux-de-bord`, `-outils-prof`, `-analytique-prof`, ancien
   `ubumaths-wt-doc-en-clair` (`docs/doc-en-clair-fiches`), dossier
@@ -1007,3 +1007,17 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   perdue », poids non remesuré. Registre muet sur la zone. Aucune inventée.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, 3 images, « Détails
   techniques » replié, 0 erreur de console. Revue : `code-reviewer` (Sonnet) sur `statut=`.
+
+## Lot contexte-de-calcul — `contexte-de-calcul.md` (2026-12-18)
+
+- Worktree `ubumaths-wt-doc-en-clair-contexte-de-calcul`. « En clair » écrit sous l'intro d'après
+  la doc technique et les ADR 0048 et 0049 : le registre ne retient rien, la mémoire de l'outil
+  fabrique le contexte, contexte vide, refus de `:=` et `<-`, retrait du sac.
+- Capture : aucune (pas d'écran) ; la doc renvoie à l'Atelier, la calculatrice et la conduite.
+- Confronté au code par un agent Sonnet : 4 précisions reprises (`pnpm math` passe par la conduite ;
+  `.vars` et `.fns` retirées du registre mais alias de `.valeurs` / `.fonctions` dans `pnpm math` ;
+  phrases de `pnpm math` pour `.def` et `.clear`). Le reste exact.
+- **Écarts périmés** (sonde de l'agent dans une session `pnpm math`) : V165 (`f(3)` répond 6 après
+  `a = 2`, `a := 2` refusé d'une phrase) et V203 (loi sur un nom déjà pris refusée). Clos le 2026-12-18 sur l'accord de David (registre et `ecarts-lots.md`), « En clair » remis d'accord.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, « Détails techniques »
+  replié, 0 erreur de console. Revue : aucune (doc seule).

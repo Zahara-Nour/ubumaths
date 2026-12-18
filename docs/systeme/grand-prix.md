@@ -56,7 +56,9 @@ Deux formes de course :
 **Une mauvaise réponse fait trébucher le cavalier** : pendant 3 secondes il ne peut plus répondre,
 et la bonne réponse s'affiche sur une carte retournée ; puis « Repartir » et la question suivante.
 Au lancement, la course tire d'avance au moins 120 questions : la série répétée, avec d'autres
-nombres à chaque tour. Si un cavalier les épuise, elles reprennent au début.
+nombres à chaque tour, et **chaque tour mélangé** (toutes les lignes de la série y sont, dans un
+ordre tiré au hasard) : une course relancée sur la même série ne reprend pas le même enchaînement.
+Si un cavalier les épuise, elles reprennent au début.
 
 **Au tableau, jamais un prénom** : chaque élève reçoit un **nom de course** tiré au hasard
 (« Comète Pifométrique », « Gidouille Volante »…). Le tableau montre l'attente, puis la piste
@@ -219,7 +221,7 @@ de la session, erreurs) :
 Ce qui ne tient pas au Grand Prix vit dans `src/lib/server/class-game/questions.ts`, partagé avec
 la Bataille contre le Czar ([ADR 0056](../adr/0056-bataille-contre-le-czar-septieme-forme-de-serie.md)) :
 code d'accès (`src/lib/class-game/rules.ts`), composition (série ou panier) et modèles relus sous
-RLS, tirage par tours, correction par le serveur, trace et révision, correction montrée après une
+RLS, tirage par tours mélangés, correction par le serveur, trace et révision, correction montrée après une
 erreur. Chaque jeu y passe ses erreurs (`GameErrors`) : le Grand Prix lève toujours
 `GrandPrixError`.
 
