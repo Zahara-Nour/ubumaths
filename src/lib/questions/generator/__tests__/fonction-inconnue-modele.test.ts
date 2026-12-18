@@ -9,7 +9,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { generateInstance } from '../instance-generator';
-import { SHOWN_FUNCTIONS, unknownFunctionMessage } from '#lib/mathAST/parser/custom/tokenizer';
+import { SHOWN_FUNCTIONS, unknownFunctionMessage } from '#lib/mathAST/parser/custom/tokenizer.ts';
 import type { QuestionTemplate } from '../../types';
 
 // Fixtures
