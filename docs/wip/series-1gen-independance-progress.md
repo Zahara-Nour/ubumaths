@@ -2,16 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, PR du lot #4219 mergée, brouillons créés, PR de rangement #4223 ouverte._
+_Mis à jour le 2026-12-18, rangement appliqué en prod (#4223 mergée, `db:migrate` par David)._
 
-- **État** : 7 brouillons créés en prod par David (ids dans les fichiers de la branche de rangement) ; migration
-  `20261218055024_questions_1_series_independance_rangement_tags` générée, test d'intégration vert, PR #4223
-  · **Prochaine action** : merger #4223, `db:migrate` par David, vérifier le rangement en prod, relecture dans
-  `/dev/modeles`, puis `publier-lot` et `update-published-questions --lot series-1gen-independance` par David,
-  puis le fichier des séries (worktree `series-1gen-independance-fichier`)
-  · **En attente de David** : `db:migrate` après le merge · **Pièges** : P1 restreint aux décimaux courts ;
-  5 des 6 publiés sont `1_SPE` seuls · **Worktree** : `../ubumaths-wt-series-1gen-independance-rangement`,
-  branche `feat/series-1gen-independance-rangement` (retiré au merge).
+- **État** : 7 brouillons créés et rangés en prod (nœuds et points vérifiés) · **Prochaine action** : relecture
+  par David dans `/dev/modeles?noeud=1_GEN&statut=draft` (les 7 seuls brouillons du niveau), puis `publier-lot`
+  et `update-published-questions --lot series-1gen-independance` par David (dépôt principal), puis le fichier
+  des séries (worktree `series-1gen-independance-fichier`) · **En attente de David** : la relecture
+  · **Pièges** : P1 restreint aux décimaux courts ; 5 des 6 publiés sont `1_SPE` seuls · **Worktree** : aucun.
 
 ---
 
