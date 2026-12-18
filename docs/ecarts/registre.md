@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V320 · L211 · M80 · C70 · D59 · T46 · E119
+Derniers numéros : V320 · L212 · M80 · C70 · D59 · T46 · E119
 
 ## Écarts
 
@@ -712,3 +712,4 @@ Derniers numéros : V320 · L211 · M80 · C70 · D59 · T46 · E119
 - V318 · bug visible · catalogue · La liste publique de tous les modèles (/api/questions/templates/all, 4 388 modèles avec variations, 5 pages de 1 000 lues par le compte anonyme limité à 3 s) dépasse le délai quand la base est chargée : 8 pages coupées (500) le 2026-12-18 à 16 h 09-16 h 11, prof très lent à créer une course ; un échec n'est pas gardé en cache, chaque essai relit tout. Pistes : pages plus petites, resservir l'ancienne copie en cas d'échec. Relevé par l'analyse de la course du 2026-12-18 (journal grand-prix-requetes) · preuve : à la main · à faire
 - V319 · bug visible · auth · Le lien « Mot de passe oublié » ramène l'élève en arrière sans formulaire : le courriel Reset Password de la prod pointe vers /verify de Supabase, qui renvoie /auth/update-password?code=… ; la page ne lit pas ce code (aucune session) ; journaux auth du 2026-12-18 14:09-14:15 UTC · preuve : à la main · en attente de David (modèle du courriel Reset Password vers /auth/confirm?token_hash, voir verifications-manuelles.md)
 - V320 · bug visible · admin · /dashboard/admin/users : le bouton « Réinitialiser le mot de passe » n'apparaît pas pour un élève trouvé par la recherche : search_users_unaccent ne renvoie pas status, la condition status === 'approved' est fausse · preuve : à la main · à faire
+- L212 · bug latent · auth · POST /api/admin/users/[id]/password ne lit pas le statut : un mot de passe provisoire peut être posé par appel direct à un élève pending ou rejected (le bouton, lui, n'apparaît que pour un approuvé) ; vu par l'audit de V320 · preuve : à la main · à faire
