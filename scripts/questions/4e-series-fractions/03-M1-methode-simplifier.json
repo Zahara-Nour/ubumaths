@@ -1,0 +1,244 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "4-005"
+	},
+	"title": "Méthode : simplifier une fraction, que faire ?",
+	"description": "Choix de la démarche : diviser par un diviseur commun ; critère de divisibilité par 3 ; simplifier jusqu'à la fraction irréductible",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour simplifier $\\dfrac{{{eval:7*a}}}{{{eval:7*b}}}$, on divise le numérateur et le dénominateur par…\n\n```choix\n- $7$, qui divise ${{eval:7*a}}$ et ${{eval:7*b}}$.\n- $2$, car ${{eval:7*a}}$ est pair.\n- ${{eval:7*b-7*a}}$, la différence des deux nombres.\n- $10$, pour obtenir des nombres ronds.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|4|8"
+				},
+				{
+					"name": "b",
+					"expression": "3|5|9|11"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "b-a>1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut un nombre qui divise **à la fois** le numérateur et le dénominateur.",
+					"${{eval:7*a}} = 7 \\times {{a}}$ et ${{eval:7*b}} = 7 \\times {{b}}$ : on divise par $7$.",
+					"$2$ ne divise pas ${{eval:7*b}}$, qui est impair ; la différence et $10$ ne divisent pas les deux nombres."
+				]
+			},
+			"hint": "Cherche dans la table de $7$."
+		},
+		{
+			"statement": "Comment voir que $3$ divise ${{eval:3*x}}$ et ${{eval:3*y}}$ ?\n\n```choix\n- La somme des chiffres de chacun est un multiple de $3$.\n- Les deux nombres sont impairs.\n- Leur dernier chiffre est $3$, $6$ ou $9$.\n- Leur somme est un nombre pair.\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "11..33"
+				},
+				{
+					"name": "y",
+					"expression": "11..33"
+				}
+			],
+			"conditions": ["mod(3*x,2)==1", "mod(3*y,2)==1", "x<y", "mod(x,3)!=0", "mod(y,3)!=0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un nombre est divisible par $3$ quand la **somme de ses chiffres** est un multiple de $3$.",
+					"Être impair ne dit rien sur $3$ ($25$ est impair) ; le dernier chiffre ne suffit pas ($13$ se termine par $3$) ; la parité de la somme n'y change rien."
+				]
+			},
+			"hint": "Quel est le critère de divisibilité par $3$ ?"
+		},
+		{
+			"statement": "On a écrit $\\dfrac{{{eval:4*a}}}{{{eval:4*b}}} = \\dfrac{{{eval:2*a}}}{{{eval:2*b}}}$. Que faire ensuite ?\n\n```choix\n- Continuer : ${{eval:2*a}}$ et ${{eval:2*b}}$ sont encore divisibles par $2$.\n- S'arrêter : on a déjà simplifié une fois.\n- S'arrêter : on ne simplifie jamais deux fois une fraction.\n- Diviser seulement le numérateur par $2$.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On simplifie **tant que** le numérateur et le dénominateur ont un diviseur commun.",
+					"$\\dfrac{{{eval:2*a}}}{{{eval:2*b}}} = \\dfrac{{{a}}}{{{b}}}$, qui est irréductible.",
+					"On divise toujours **les deux** par le même nombre."
+				]
+			},
+			"hint": "${{eval:2*a}}$ et ${{eval:2*b}}$ ont-ils encore un diviseur commun ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "par 7",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : par 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : par la différence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : par 10",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "somme des chiffres",
+			"variationIndex": 1,
+			"variables": {
+				"x": "17",
+				"y": "19"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : impairs",
+			"variationIndex": 1,
+			"variables": {
+				"x": "17",
+				"y": "19"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dernier chiffre",
+			"variationIndex": 1,
+			"variables": {
+				"x": "17",
+				"y": "19"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : somme paire",
+			"variationIndex": 1,
+			"variables": {
+				"x": "17",
+				"y": "19"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "continuer",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : déjà simplifié",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : jamais deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : numérateur seul",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

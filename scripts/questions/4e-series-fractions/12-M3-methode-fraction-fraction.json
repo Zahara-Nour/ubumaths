@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > fraction d'une quantité",
+		"point": "4-074"
+	},
+	"title": "Méthode : fraction d'une fraction, quel calcul ?",
+	"description": "Choix de la démarche : fraction d'une fraction en contexte = produit ; représenter a/b de c/d sur un rectangle",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "method"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Les $\\dfrac{{{a}}}{{{b}}}$ des élèves d'un collège sont demi-pensionnaires, et les $\\dfrac{{{c}}}{{{d}}}$ des demi-pensionnaires mangent du pain. Pour trouver la fraction des élèves qui mangent du pain, on calcule…\n\n```choix\n- $\\dfrac{{{c}}}{{{d}}} \\times \\dfrac{{{a}}}{{{b}}}$\n- $\\dfrac{{{c}}}{{{d}}} + \\dfrac{{{a}}}{{{b}}}$\n- $\\dfrac{{{a}}}{{{b}}} - \\dfrac{{{c}}}{{{d}}}$\n- $\\dfrac{{{a}}}{{{b}}} \\div \\dfrac{{{c}}}{{{d}}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1", "gcd(c,d)==1", "b!=d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend les $\\dfrac{{{c}}}{{{d}}}$ **des** $\\dfrac{{{a}}}{{{b}}}$ des élèves : c'est une fraction d'une fraction, donc un produit.",
+					"Une somme ou un quotient donnerait plus d'élèves que les demi-pensionnaires."
+				]
+			},
+			"hint": "Que veut dire « les $\\dfrac{{{c}}}{{{d}}}$ des demi-pensionnaires » ?"
+		},
+		{
+			"statement": "Pour colorier les $\\dfrac{{{a}}}{{{b}}}$ des $\\dfrac{{{c}}}{{{d}}}$ d'un rectangle, on…\n\n```choix\n- partage le rectangle en ${{d}}$ colonnes et en prend ${{c}}$, puis partage en ${{b}}$ lignes et colorie ${{a}}$ lignes dans ces colonnes.\n- colorie les $\\dfrac{{{a}}}{{{b}}}$ du rectangle, puis les $\\dfrac{{{c}}}{{{d}}}$ du rectangle.\n- colorie ${{eval:a+c}}$ cases sur ${{eval:b*d}}$.\n- partage le rectangle en ${{eval:b+d}}$ parts et en colorie ${{eval:a+c}}$.\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..{{eval:d-1}}"
+				}
+			],
+			"conditions": ["b!=d", "a*c>1", "a+c!=a*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend d'abord les $\\dfrac{{{c}}}{{{d}}}$ du rectangle : ${{c}}$ colonnes sur ${{d}}$.",
+					"Puis les $\\dfrac{{{a}}}{{{b}}}$ **de cette partie** : ${{a}}$ lignes sur ${{b}}$ dans ces colonnes, soit ${{eval:a*c}}$ cases sur ${{eval:b*d}}$."
+				]
+			},
+			"hint": "Quelle partie prend-on en premier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "4",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "4",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : différence",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "4",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "4",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "colonnes puis lignes",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "5",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : du rectangle entier",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "5",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : a + c cases",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "5",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : b + d parts",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"a": "2",
+				"d": "5",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

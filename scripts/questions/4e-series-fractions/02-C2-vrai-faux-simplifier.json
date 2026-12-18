@@ -1,0 +1,181 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : sens et écritures > simplification",
+		"point": "4-005"
+	},
+	"title": "Cours : simplifier une fraction, vrai ou faux",
+	"description": "Vrai ou faux : ka/kb = a/b ; simplifier en soustrayant (faux) ; 3a/3b irréductible (faux)",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$$\\dfrac{{{eval:k*a}}}{{{eval:k*b}}} = \\dfrac{{{a}}}{{{b}}}$$\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}On divise le numérateur et le dénominateur par ${{k}}$ : $\\dfrac{{{eval:k*a}} \\div {{k}}}{{{eval:k*b}} \\div {{k}}} = \\dfrac{{{a}}}{{{b}}}$."
+				]
+			},
+			"hint": "Cherche un nombre qui divise à la fois le numérateur et le dénominateur."
+		},
+		{
+			"statement": "Pour simplifier $\\dfrac{{{eval:a+k}}}{{{eval:b+k}}}$, on soustrait ${{k}}$ au numérateur et au dénominateur : $\\dfrac{{{eval:a+k}}}{{{eval:b+k}}} = \\dfrac{{{a}}}{{{b}}}$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}Simplifier, c'est **diviser** le numérateur et le dénominateur par un même nombre, jamais soustraire : soustraire change la valeur de la fraction.",
+					"Par exemple, $\\dfrac{3}{4} = 0,75$ mais $\\dfrac{3 - 2}{4 - 2} = \\dfrac{1}{2} = 0,5$."
+				]
+			},
+			"hint": "Simplifier ne doit pas changer la valeur de la fraction. Est-ce le cas ici ?"
+		},
+		{
+			"statement": "La fraction $\\dfrac{{{eval:3*a}}}{{{eval:3*b}}}$ est irréductible.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..{{eval:b-1}}"
+				}
+			],
+			"conditions": ["gcd(a,b)==1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}}${{eval:3*a}}$ et ${{eval:3*b}}$ sont tous les deux divisibles par $3$ (la somme de leurs chiffres est un multiple de $3$).",
+					"$\\dfrac{{{eval:3*a}}}{{{eval:3*b}}} = \\dfrac{{{a}}}{{{b}}}$ : on pouvait encore simplifier."
+				]
+			},
+			"hint": "Additionne les chiffres du numérateur, puis ceux du dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"b": "5",
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"b": "5",
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "7",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "7",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {
+				"b": "7",
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"b": "7",
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,34 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Fractions : calculs > multiplication",
+		"point": "4-008"
+	},
+	"title": "Carte : multiplier des fractions",
+	"description": "Carte de cours : produit de deux fractions, signe, simplifier avant de multiplier, produit par un entier",
+	"grades": ["4"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"options": {
+		"intent": "course",
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Comment multiplie-t-on deux fractions ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"On multiplie les numérateurs entre eux et les dénominateurs entre eux : $$\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{a \\times c}{b \\times d}$$",
+					"Pas de dénominateur commun à chercher : $\\dfrac{2}{3} \\times \\dfrac{5}{7} = \\dfrac{10}{21}$.",
+					"Le signe suit la règle des signes : $\\left(-\\dfrac{3}{4}\\right) \\times \\dfrac{2}{5} = -\\dfrac{6}{20} = -\\dfrac{3}{10}$.",
+					"On simplifie **avant** de multiplier : $\\dfrac{6}{35} \\times \\dfrac{14}{9} = \\dfrac{2 \\times 3 \\times 2 \\times 7}{5 \\times 7 \\times 3 \\times 3} = \\dfrac{4}{15}$.",
+					"Un entier $n$ s'écrit $\\dfrac{n}{1}$ : $\\dfrac{2}{3} \\times 5 = \\dfrac{10}{3}$."
+				]
+			},
+			"hint": "Pense à $\\dfrac{2}{3} \\times \\dfrac{5}{7}$."
+		}
+	],
+	"testSpecs": []
+}
