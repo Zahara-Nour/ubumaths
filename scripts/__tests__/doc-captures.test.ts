@@ -14,7 +14,8 @@ import {
 	duplicateImages,
 	parseArgs,
 	parseDocCaptures,
-	selectDocs
+	selectDocs,
+	statusProblem
 } from '../doc-captures/logique';
 
 // Constantes
@@ -45,6 +46,7 @@ describe('doc:captures — déclarations dans une doc', () => {
 				account: 'prof',
 				format: 'ordi',
 				zone: null,
+				status: null,
 				image: 'systeme/images/carnet-prof.webp',
 				alt: 'Le carnet, côté prof'
 			}
@@ -130,6 +132,54 @@ describe('doc:captures — déclarations dans une doc', () => {
 			)
 		);
 		expect(captures.map((c) => c.page)).toEqual(['/apres-le-code']);
+	});
+
+	it('statut= : code d’erreur attendu (page d’erreur) ; absent : null', () => {
+		const { captures, errors } = parseDocCaptures(
+			DOC,
+			doc(
+				'<!-- capture: /une-page-absente statut=404 -->',
+				'![a](images/a.webp)',
+				'<!-- capture: /cours -->',
+				'![b](images/b.webp)'
+			)
+		);
+		expect(errors).toEqual([]);
+		expect(captures.map((c) => c.status)).toEqual([404, null]);
+	});
+
+	it('statut= : un code d’erreur de 400 à 599 seulement', () => {
+		const { captures, errors } = parseDocCaptures(
+			DOC,
+			doc(
+				'<!-- capture: /a statut=200 -->',
+				'![a](images/a.webp)',
+				'<!-- capture: /b statut=4o4 -->',
+				'![b](images/b.webp)',
+				'<!-- capture: /c statut=600 -->',
+				'![c](images/c.webp)',
+				'<!-- capture: /d statut= -->',
+				'![d](images/d.webp)'
+			)
+		);
+		expect(captures).toEqual([]);
+		expect(errors).toEqual([
+			`${DOC}:7 : statut= attend un code d’erreur de 400 à 599 (reçu : « 200 »)`,
+			`${DOC}:9 : statut= attend un code d’erreur de 400 à 599 (reçu : « 4o4 »)`,
+			`${DOC}:11 : statut= attend un code d’erreur de 400 à 599 (reçu : « 600 »)`,
+			`${DOC}:13 : statut= attend un code d’erreur de 400 à 599 (reçu : «  »)`
+		]);
+	});
+
+	it('la page répond-elle comme prévu ? sans statut= : moins de 400 ; avec : ce code exactement', () => {
+		expect(statusProblem(200, null)).toBeNull();
+		expect(statusProblem(302, null)).toBeNull();
+		expect(statusProblem(404, null)).toBe('la page répond 404');
+		expect(statusProblem(404, 404)).toBeNull();
+		expect(statusProblem(500, 404)).toBe('la page répond 500 au lieu de 404');
+		expect(statusProblem(200, 404)).toBe('la page répond 200 au lieu de 404');
+		expect(statusProblem(null, null)).toBeNull();
+		expect(statusProblem(null, 404)).toBe('la page ne répond pas (404 attendu)');
 	});
 
 	it('option répétée : refusée', () => {
