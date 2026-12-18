@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V315 · L211 · M80 · C70 · D57 · T45 · E119
+Derniers numéros : V316 · L211 · M80 · C70 · D57 · T45 · E119
 
 ## Écarts
 
@@ -704,3 +704,4 @@ Derniers numéros : V315 · L211 · M80 · C70 · D57 · T45 · E119
 - L210 · bug latent · python · POST /api/python-notebooks/from-template/[templateId] ne vérifie pas le rôle de l'auteur du modèle : un prof peut encore cloner, par l'API directe, un carnet qu'un élève a passé en is_template + is_public, alors que la galerie (page et GET /api/python-notebook-templates) l'écarte (filterGalleryTemplates). Corriger dans la route de clonage, ou par la migration qui retire aux élèves l'écriture de is_template / is_public. Relevé par la revue de sécurité du lot python, 2026-12-18. · preuve : à la main · à faire
 - L211 · bug latent · questions · src/routes/api/questions/generate/[id]/+server.ts:85-88 : sur exception imprévue, la route rend 200 { success: false } avec 'Internal server error: ' + err.message (message brut, Postgres possible). Même défaut que L167 plus la fuite du message ; route prof/admin seulement. Correction : corps fixe et status 500, comme L167. Relevé par l'audit du lot questions-2, 2026-12-18 · preuve : à la main · à faire
 - D57 · décision produit · programmes · Le modèle publié cf4468c3 « Puissance d'une puissance » (3e, nœud puissance de puissance) n'est relié à aucun point du programme : la page à cocher le signale « sans point ». Relevé par series-1gen-exponentielles, 2026-12-18 · preuve : à la main · à faire
+- V316 · bug visible · python · Un carnet Python qu'on vient d'ouvrir affiche « Non enregistré » dans sa barre d'état sans aucun changement (NotebookStatusBar.svelte:121, isModified vrai dès le chargement), et le garde après « Enregistrer » puis réouverture ; vu sur un carnet d'élève ordinaire en base locale. Relevé par ecarts-python (V265), 2026-12-18 · preuve : à la main · à faire
