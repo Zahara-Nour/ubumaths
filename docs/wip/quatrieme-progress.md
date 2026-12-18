@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-17 : relevé fait, découpage proposé._
+_Mis à jour le 2026-12-18 : découpage validé, script de création remis à David._
 
-- **État** : aucun modèle de chapitre `4` en prod ; découpage en 15 chapitres proposé (§ Découpage proposé) ·
-  **Prochaine action** : après la validation, écrire le script SQL de création (§ 3 du skill `chapitres-niveau`) ·
-  **En attente de David** : validation 1, à donner séparément pour l'ordre, la structure (coupes, réunions) et les
-  titres · **Pièges en cours** : aucun · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage en 15 chapitres validé (ordre, structure, titres recommandés) ; aucun modèle `4` en prod
+  encore · **Prochaine action** : après le passage du script, relire en lecture seule (15 modèles, ordre, six
+  sections chacun), noter les ids (§ Création en prod), puis proposer la répartition des points (validation 2) ·
+  **En attente de David** : passer le script de création dans l'éditeur SQL de Supabase · **Pièges en cours** :
+  aucun · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -43,7 +44,9 @@ Varignon (parallélogramme) ; l'enchaînement d'opérations est lu « dans un pr
 Le journal de 3e (`troisieme-progress.md`, « Préparations à revoir ») attend des Cours de 4e : programmes de
 calcul, moyenne et médiane, équations, Pythagore, racine carrée, volumes. Les séries de 4e les fourniront.
 
-## Découpage proposé (en attente de validation)
+## Découpage validé (2026-12-18)
+
+Ordre, structure et titres recommandés (le premier de chaque ligne) validés par David (« je valide »).
 
 | #   | Période       | Titres proposés (1er = recommandé)                                                                                                   | Contenu du BO                                                        | Sem. |
 | --- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- | ---- |
@@ -82,7 +85,7 @@ Raisons de l'ordre :
   calculée par Pythagore ;
 - géométrie et données intercalées entre les chapitres de nombres (ch. 3, 7, 9, 11, 14, 15).
 
-## Choix de structure proposés
+## Choix de structure (validés)
 
 - Nombres rationnels (11 points) coupé en deux : multiplier (ch. 2), diviser par l'inverse (ch. 4), comme le
   produit puis la division dans le BO.
@@ -90,7 +93,12 @@ Raisons de l'ordre :
 - Triangles (7 points) coupé en deux : Pythagore (ch. 7), droite des milieux et cercle circonscrit (ch. 11).
 - Proportionnalité (9 points) coupé en deux : rapports et partages (ch. 12), pourcentages (ch. 13).
 - Réunion : Racine carrée + Pythagore (ch. 7) : en 4e, la racine carrée sert d'abord à calculer une longueur par
-  Pythagore (« le côté d'un carré d'aire 20 », c² = 20). Autre choix possible : la racine carrée au ch. 5, avec
+  Pythagore (« le côté d'un carré d'aire 20 », c² = 20). Autre choix écarté : la racine carrée au ch. 5, avec
   les carrés des puissances.
 - Pensée informatique : pas de chapitre, points répartis (validation 2). Automatisme 4-082 (somme des opposés)
   → ch. 1.
+
+## Création en prod
+
+Script (une transaction) remis à David le 2026-12-18 : 15 modèles `draft`, `grades = {4}`, ordre porté par
+`created_at` (2026-12-18 21:00:01 → 21:00:15 UTC), six sections chacun. En attente de passage.
