@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, après le lot carte-des-fonctionnalites (commit direct sur `main`)._
+_Mis à jour le 2026-12-18, lot page-erreur (PR : code de `doc:captures` + doc)._
 
 - **État** : « En clair » écrits et illustrés : carnet (2), `comptes-classes-ecoles` (1),
   `evaluations` (2), `cours-et-chapitres` (4), `fiches-et-pdf` (3), `questions` (3),
@@ -11,8 +11,8 @@ _Mis à jour le 2026-12-18, après le lot carte-des-fonctionnalites (commit dire
   `organisation-et-documents` (1), `export-competences` (1), `jeux-et-economie` (3), `conduite`
   (0 : pas d'écran à elle), `descente` (1), `grand-prix` (3), `bataille-czar` (3),
   `buddy-palotins` (1), `mathoux` (2), `univers-chiphre` (4), `calculatrice` (1), `grapheur` (1), `dictionnaire` (1), `simulateur-moyennes` (1), `blockly` (1), `tuteur-ia` (1),
-  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3). ·
-  **Prochaine action** : restent 17 docs de `systeme/` sans « En clair », toutes techniques
+  `guides-calculatrices` (1), `qr-codes` (1), `statistiques` (2), `carte-des-fonctionnalites` (3), `page-erreur` (3, PR ouverte). ·
+  **Prochaine action** : après merge de la PR page-erreur, restent 16 docs de `systeme/` sans « En clair », toutes techniques
   (`grep -L '^## En clair' docs/systeme/*.md`), puis `pratiques/`. ·
   **En attente de David** : rien. ·
   **Pièges** : classes locales aux noms non fictifs (dont « 1SPE 1 », retenue d'office par
@@ -27,7 +27,9 @@ _Mis à jour le 2026-12-18, après le lot carte-des-fonctionnalites (commit dire
   photographiable) ; la course
   `9a000000-…-0001` en salle d'attente occupe la Seconde Locale (la bataille finie
   `c2a20000-…-0001` y a été insérée en `session_replication_role = replica`). ·
-  **Worktree / branche** : `ubumaths-wt-doc-en-clair-carte`. Pour la suite, en
+  une page d'erreur se photographie avec `statut=404` (option ajoutée au lot page-erreur) ;
+  **Worktree / branche** : `ubumaths-wt-doc-en-clair-page-erreur`
+  (`docs/doc-en-clair-page-erreur`, retiré par `pnpm pr:merger`). Pour la suite, en
   créer un neuf (`docs/doc-en-clair-<doc>`) depuis `origin/main`. Restes à retirer avec l'accord
   de David en fin de chantier : worktrees `ubumaths-wt-doc-en-clair-carte`, `-statistiques`, `-qr-codes`, `-guides-calculatrices`, `-tuteur-ia`, `-blockly`, `-simulateur`, `-dictionnaire`, `-grapheur`, `-calculatrice`, `-univers`, `-mathoux`, `-buddy-palotins`, `-bataille-czar`, `-grand-prix`, `-descente`, `-conduite`, `-jeux`,
   `-export-competences`,
@@ -986,3 +988,23 @@ Décidé le 2026-11-16 (ADR 0040), complété ensuite :
   muet sur la zone. Aucune inventée.
 - Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte et images, 0 erreur de
   console. Revue : aucune (doc seule).
+
+## Lot page-erreur — `page-erreur.md` (2026-12-18)
+
+- Worktree `ubumaths-wt-doc-en-clair-page-erreur`. **PR, pas commit direct** : `pnpm doc:captures`
+  refusait toute page en erreur (≥ 400) ; option `statut=` ajoutée (code attendu exactement, 400 à
+  599), tests d'abord (rouges, puis 18 verts), `captures-de-la-doc.md` mise à jour.
+- Vu à l'écran avant d'écrire : 404 sur téléphone et sur ordinateur (`/glosaire`, `/legal`), 500 de
+  la démo, page « Page d'erreur : tous les cas » (admin).
+- Captures (3, regardées) : 404 de `/legal` avec trois pages proposées (ordinateur, 79 Ko), 404 sur
+  téléphone (116 Ko, bouton coupé en bas : le texte d'image le dit), 500 de la démo (75 Ko). La
+  spirale de chiffres se compresse mal : images plus lourdes que d'habitude.
+- Confronté au code par un agent Sonnet : tout exact ; ajouts tirés de son rapport (accès secret de
+  l'opérateur pendant la maintenance, personne d'autre ne passe, admin compris ;
+  `pnpm maintenance:status` ; heure de retour réglée à part). Journalisation : côté navigateur
+  seulement.
+- Améliorations : codes hors spirale non colorés, heure de retour absente de la 503 de
+  l'application, lien cliqué pendant une coupure, échanges faits à la main hors « Connexion
+  perdue », poids non remesuré. Registre muet sur la zone. Aucune inventée.
+- Rendu vu sur la page Documentation (admin, ordinateur, Chrome) : texte, 3 images, « Détails
+  techniques » replié, 0 erreur de console. Revue : `code-reviewer` (Sonnet) sur `statut=`.

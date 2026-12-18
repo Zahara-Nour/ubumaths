@@ -112,7 +112,7 @@ async function shoot(
 	page.on('pageerror', (error) => exceptions.push(error.message));
 	try {
 		const response = await page.goto(url, { waitUntil: 'load' });
-		const problem = response ? statusProblem(response.status(), capture.status) : null;
+		const problem = statusProblem(response?.status() ?? null, capture.status);
 		if (problem) throw new CapturesError(problem);
 		await waitUntilLoaded(page);
 		if (isLoginRedirect(url, page.url()))

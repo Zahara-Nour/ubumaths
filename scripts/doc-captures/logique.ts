@@ -194,7 +194,10 @@ export function parseDocCaptures(
  * Motif du refus si la page ne répond pas comme prévu, sinon `null` : sans
  * `statut=`, une erreur (400 et plus) est refusée ; avec, ce code exactement.
  */
-export function statusProblem(actual: number, expected: number | null): string | null {
+export function statusProblem(actual: number | null, expected: number | null): string | null {
+	// Aucune réponse (ancre, about:blank) : rien à contrôler, sauf si un code est attendu
+	if (actual === null)
+		return expected === null ? null : `la page ne répond pas (${expected} attendu)`;
 	if (expected === null) return actual >= 400 ? `la page répond ${actual}` : null;
 	return actual === expected ? null : `la page répond ${actual} au lieu de ${expected}`;
 }

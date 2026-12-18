@@ -157,14 +157,17 @@ describe('doc:captures — déclarations dans une doc', () => {
 				'<!-- capture: /b statut=4o4 -->',
 				'![b](images/b.webp)',
 				'<!-- capture: /c statut=600 -->',
-				'![c](images/c.webp)'
+				'![c](images/c.webp)',
+				'<!-- capture: /d statut= -->',
+				'![d](images/d.webp)'
 			)
 		);
 		expect(captures).toEqual([]);
 		expect(errors).toEqual([
 			`${DOC}:7 : statut= attend un code d’erreur de 400 à 599 (reçu : « 200 »)`,
 			`${DOC}:9 : statut= attend un code d’erreur de 400 à 599 (reçu : « 4o4 »)`,
-			`${DOC}:11 : statut= attend un code d’erreur de 400 à 599 (reçu : « 600 »)`
+			`${DOC}:11 : statut= attend un code d’erreur de 400 à 599 (reçu : « 600 »)`,
+			`${DOC}:13 : statut= attend un code d’erreur de 400 à 599 (reçu : «  »)`
 		]);
 	});
 
@@ -175,6 +178,8 @@ describe('doc:captures — déclarations dans une doc', () => {
 		expect(statusProblem(404, 404)).toBeNull();
 		expect(statusProblem(500, 404)).toBe('la page répond 500 au lieu de 404');
 		expect(statusProblem(200, 404)).toBe('la page répond 200 au lieu de 404');
+		expect(statusProblem(null, null)).toBeNull();
+		expect(statusProblem(null, 404)).toBe('la page ne répond pas (404 attendu)');
 	});
 
 	it('option répétée : refusée', () => {
