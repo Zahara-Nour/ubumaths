@@ -194,3 +194,7 @@ le second terme (v1 : x + a au lieu de x + x × a) ; v2 : soustraction et additi
 ### Question posée à David
 
 Les deux phases 0 (17 modèles neufs ; erreurs prévues des 17 modèles repris) : oui ? Recommandation : oui.
+
+### Réponse de David (2026-12-18)
+
+« je valide » : les deux phases 0 validées telles quelles (17 modèles neufs ; erreurs prévues des 17 repris).
