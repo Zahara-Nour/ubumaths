@@ -1,0 +1,736 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Calculer dans le bon ordre : les priorités opératoires",
+		"id": "408d79e6-9957-4925-9077-c3815ef8d912"
+	},
+	"grade": "5",
+	"niveauxAcceptes": ["4"],
+	"niveauxPreparation": ["6"],
+	"series": [
+		{
+			"title": "5e · Calculer avec les priorités · Cours",
+			"series_type": "course",
+			"notion": "Entiers : priorités opératoires",
+			"notion_node_id": "f140657a-524a-4506-8df5-302a9fc2d540",
+			"group_name": "Calculer avec les priorités",
+			"part_name": "Priorités opératoires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : les priorités opératoires",
+					"templateId": "6342c1a4-5182-4fff-a002-8a199960a27c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les priorités opératoires",
+					"templateId": "a2fa5453-4248-40c5-a2cf-64c562157795",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Calculer avec les priorités · Méthodes",
+			"series_type": "methods",
+			"notion": "Entiers : priorités opératoires",
+			"notion_node_id": "f140657a-524a-4506-8df5-302a9fc2d540",
+			"group_name": "Calculer avec les priorités",
+			"part_name": "Priorités opératoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : quel calcul faire en premier",
+					"templateId": "318abccb-8d63-4a1e-949e-be5f060ee093",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes d'un calcul avec priorités",
+					"templateId": "09d0dc4b-e6d0-4f01-935f-f089549a9b2d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Calculer avec les priorités · Applications",
+			"series_type": "applications",
+			"notion": "Entiers : priorités opératoires",
+			"notion_node_id": "f140657a-524a-4506-8df5-302a9fc2d540",
+			"group_name": "Calculer avec les priorités",
+			"part_name": "Priorités opératoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Enchaîner des opérations",
+					"templateId": "8e571049-5485-4812-bdbd-3ae0b2b0942b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Enchaîner des opérations",
+					"templateId": "5007877e-3abe-4cbf-ba69-0d48e78b31b3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une expression sans parenthèses",
+					"templateId": "2250fe9f-4b62-4492-9cf2-1e16e66a710d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une expression sans parenthèses",
+					"templateId": "7d004582-6216-4a5b-845a-ebb96c424fc9",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une expression sans parenthèses",
+					"templateId": "e5cf940b-0b97-41ba-8667-839c44c3e029",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer avec des parenthèses et des priorités",
+					"templateId": "20357a15-ffa7-4640-8962-4e65a0587380",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Écrire un calcul en une ligne · Cours",
+			"series_type": "course",
+			"notion": "écriture d'une expression",
+			"notion_node_id": "e1e716d6-61d1-4a9e-b9c4-607469463883",
+			"group_name": "Écrire un calcul en une ligne",
+			"part_name": "Priorités opératoires",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Nommer un calcul",
+					"templateId": "2f1657b0-0ccd-4f68-93b5-0c6256a0e6e6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Termes et facteurs",
+					"templateId": "8df8ba2b-a492-47be-a5a4-e1da13f4eba7",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Nommer un enchaînement d'opérations",
+					"templateId": "25c02016-377f-434a-9b05-c6539c902c96",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : nommer un calcul",
+					"templateId": "15290fa0-2d19-4368-83f8-4948540ec9c4",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Écrire un calcul en une ligne · Méthodes",
+			"series_type": "methods",
+			"notion": "écriture d'une expression",
+			"notion_node_id": "e1e716d6-61d1-4a9e-b9c4-607469463883",
+			"group_name": "Écrire un calcul en une ligne",
+			"part_name": "Priorités opératoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : faut-il des parenthèses ?",
+					"templateId": "a12ec568-4c5a-48f7-b302-ea0d0ac47a34",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle opération regarder pour nommer un calcul",
+					"templateId": "ff6d7168-e147-41d0-95ce-48af7c4857ee",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Écrire un calcul en une ligne · Applications",
+			"series_type": "applications",
+			"notion": "écriture d'une expression",
+			"notion_node_id": "e1e716d6-61d1-4a9e-b9c4-607469463883",
+			"group_name": "Écrire un calcul en une ligne",
+			"part_name": "Priorités opératoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Traduire une succession d'opérations",
+					"templateId": "c7fc49c4-1778-415a-b036-42180236ff48",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Traduire un programme de calcul",
+					"templateId": "091c2784-a53e-4535-9a26-f5fdb9703ab9",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Traduire une phrase en expression mathématique",
+					"templateId": "78feafed-650f-44e0-a2c3-1e677809722b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Écrire un calcul en une ligne · Problèmes",
+			"series_type": "problems",
+			"notion": "écriture d'une expression",
+			"notion_node_id": "e1e716d6-61d1-4a9e-b9c4-607469463883",
+			"group_name": "Écrire un calcul en une ligne",
+			"part_name": "Priorités opératoires",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Traduire un problème en une seule expression",
+					"templateId": "d9811133-1a11-4fc8-86f7-cc391654a463",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Priorités opératoires · Bilan",
+			"series_type": "review",
+			"notion": "Entiers : priorités opératoires",
+			"notion_node_id": "f140657a-524a-4506-8df5-302a9fc2d540",
+			"group_name": null,
+			"part_name": "Priorités opératoires",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Enchaîner des opérations",
+					"templateId": "8e571049-5485-4812-bdbd-3ae0b2b0942b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Enchaîner des opérations",
+					"templateId": "5007877e-3abe-4cbf-ba69-0d48e78b31b3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une expression sans parenthèses",
+					"templateId": "2250fe9f-4b62-4492-9cf2-1e16e66a710d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une expression sans parenthèses",
+					"templateId": "7d004582-6216-4a5b-845a-ebb96c424fc9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une expression sans parenthèses",
+					"templateId": "e5cf940b-0b97-41ba-8667-839c44c3e029",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Nommer un calcul",
+					"templateId": "2f1657b0-0ccd-4f68-93b5-0c6256a0e6e6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Termes et facteurs",
+					"templateId": "8df8ba2b-a492-47be-a5a4-e1da13f4eba7",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Traduire une succession d'opérations",
+					"templateId": "c7fc49c4-1778-415a-b036-42180236ff48",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Traduire un programme de calcul",
+					"templateId": "091c2784-a53e-4535-9a26-f5fdb9703ab9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Traduire une phrase en expression mathématique",
+					"templateId": "78feafed-650f-44e0-a2c3-1e677809722b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Traduire un problème en une seule expression",
+					"templateId": "d9811133-1a11-4fc8-86f7-cc391654a463",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer avec des parenthèses et des priorités",
+					"templateId": "20357a15-ffa7-4640-8962-4e65a0587380",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les priorités opératoires",
+					"templateId": "a2fa5453-4248-40c5-a2cf-64c562157795",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quel calcul faire en premier",
+					"templateId": "318abccb-8d63-4a1e-949e-be5f060ee093",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : les étapes d'un calcul avec priorités",
+					"templateId": "09d0dc4b-e6d0-4f01-935f-f089549a9b2d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : faut-il des parenthèses ?",
+					"templateId": "a12ec568-4c5a-48f7-b302-ea0d0ac47a34",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : quelle opération regarder pour nommer un calcul",
+					"templateId": "ff6d7168-e147-41d0-95ce-48af7c4857ee",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Distributivité · Cours",
+			"series_type": "course",
+			"notion": "distributivité",
+			"notion_node_id": "f0fdc54e-1f65-4d99-8068-e02e1c316b1d",
+			"group_name": "Distributivité",
+			"part_name": "Distributivité",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : la distributivité",
+					"templateId": "16d853eb-7a2e-49a0-b924-ad612535a93f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la distributivité",
+					"templateId": "03a4793c-1a2c-4ee1-8876-cba3d01bde87",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Distributivité · Méthodes",
+			"series_type": "methods",
+			"notion": "distributivité",
+			"notion_node_id": "f0fdc54e-1f65-4d99-8068-e02e1c316b1d",
+			"group_name": "Distributivité",
+			"part_name": "Distributivité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : factoriser pour calculer astucieusement",
+					"templateId": "ad68d760-2c5d-44c6-a534-f85245172351",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : développer pour calculer de tête",
+					"templateId": "d3564a29-d3d5-427f-a04e-bba7459c5282",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Distributivité · Applications",
+			"series_type": "applications",
+			"notion": "distributivité",
+			"notion_node_id": "f0fdc54e-1f65-4d99-8068-e02e1c316b1d",
+			"group_name": "Distributivité",
+			"part_name": "Distributivité",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Utiliser la distributivité",
+					"templateId": "053391dc-f050-4e0a-afe0-9e5f8071035e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser la distributivité",
+					"templateId": "98c41bde-bb56-4569-88ec-76f09f21e783",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser la distributivité",
+					"templateId": "a869c2c1-cd5a-432a-927c-565495c3c872",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser",
+					"templateId": "2de1b93d-925e-40f7-a074-f8d7de584d04",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver un facteur commun",
+					"templateId": "294c4316-d2c9-4894-9c3c-c2b24fdffc99",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer astucieusement en développant",
+					"templateId": "768815e4-2692-44f3-ae9f-0a5169bef849",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Distributivité · Bilan",
+			"series_type": "review",
+			"notion": "distributivité",
+			"notion_node_id": "f0fdc54e-1f65-4d99-8068-e02e1c316b1d",
+			"group_name": null,
+			"part_name": "Distributivité",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Utiliser la distributivité",
+					"templateId": "053391dc-f050-4e0a-afe0-9e5f8071035e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser la distributivité",
+					"templateId": "98c41bde-bb56-4569-88ec-76f09f21e783",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser la distributivité",
+					"templateId": "a869c2c1-cd5a-432a-927c-565495c3c872",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Factoriser",
+					"templateId": "2de1b93d-925e-40f7-a074-f8d7de584d04",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Trouver un facteur commun",
+					"templateId": "294c4316-d2c9-4894-9c3c-c2b24fdffc99",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer astucieusement en développant",
+					"templateId": "768815e4-2692-44f3-ae9f-0a5169bef849",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la distributivité",
+					"templateId": "03a4793c-1a2c-4ee1-8876-cba3d01bde87",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : factoriser pour calculer astucieusement",
+					"templateId": "ad68d760-2c5d-44c6-a534-f85245172351",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : développer pour calculer de tête",
+					"templateId": "d3564a29-d3d5-427f-a04e-bba7459c5282",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Diviser par un décimal · Cours",
+			"series_type": "course",
+			"notion": "division",
+			"notion_node_id": "c1a01819-c975-42ac-b756-2d427c826be9",
+			"group_name": "Diviser par un décimal",
+			"part_name": "Problèmes avec des décimaux",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : diviser par un nombre décimal",
+					"templateId": "adfe55ba-8dfc-4a0d-9564-3962c94aa652",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la division par un décimal",
+					"templateId": "6582a056-9acb-4678-bb61-089a0135be51",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Diviser par un décimal · Méthodes",
+			"series_type": "methods",
+			"notion": "division",
+			"notion_node_id": "c1a01819-c975-42ac-b756-2d427c826be9",
+			"group_name": "Diviser par un décimal",
+			"part_name": "Problèmes avec des décimaux",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : rendre le diviseur entier",
+					"templateId": "fc2d9d65-cf50-4359-8ae4-d4eeccc01c68",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Diviser par un décimal · Applications",
+			"series_type": "applications",
+			"notion": "division",
+			"notion_node_id": "c1a01819-c975-42ac-b756-2d427c826be9",
+			"group_name": "Diviser par un décimal",
+			"part_name": "Problèmes avec des décimaux",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "49e31496-47be-4f0c-b462-3b65a8f26f42",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "9c7978da-6bf9-4ff6-b117-f26733bda9f0",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Diviser par un nombre décimal",
+					"templateId": "7e284438-8aad-4fd7-ac61-0388aa0ab62e",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Choisir et contrôler · Méthodes",
+			"series_type": "methods",
+			"notion": "Décimaux : calculs",
+			"notion_node_id": "83a0aeef-1abe-444e-b386-846a49017d1e",
+			"group_name": "Choisir et contrôler",
+			"part_name": "Problèmes avec des décimaux",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Choisir l'opération",
+					"templateId": "ab4cf356-c5f9-47fb-a0d6-9f11b41ec81e",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Contrôler la vraisemblance d'un résultat",
+					"templateId": "eb5ecee6-0008-40c6-826a-c5948ebce59f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Quelles informations servent ?",
+					"templateId": "60ad8893-00b7-4f6e-aee9-fc255709c509",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Choisir et contrôler · Problèmes",
+			"series_type": "problems",
+			"notion": "Décimaux : calculs",
+			"notion_node_id": "83a0aeef-1abe-444e-b386-846a49017d1e",
+			"group_name": "Choisir et contrôler",
+			"part_name": "Problèmes avec des décimaux",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Problèmes à deux opérations",
+					"templateId": "c241cf63-6aac-48dd-8ff7-73fb82212d6b",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes avec des données inutiles",
+					"templateId": "2aae946c-e511-40e9-8a15-59967181590b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Problèmes avec des décimaux · Bilan",
+			"series_type": "review",
+			"notion": "Décimaux : calculs",
+			"notion_node_id": "83a0aeef-1abe-444e-b386-846a49017d1e",
+			"group_name": null,
+			"part_name": "Problèmes avec des décimaux",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "49e31496-47be-4f0c-b462-3b65a8f26f42",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un quotient",
+					"templateId": "9c7978da-6bf9-4ff6-b117-f26733bda9f0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Choisir l'opération",
+					"templateId": "ab4cf356-c5f9-47fb-a0d6-9f11b41ec81e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Contrôler la vraisemblance d'un résultat",
+					"templateId": "eb5ecee6-0008-40c6-826a-c5948ebce59f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Quelles informations servent ?",
+					"templateId": "60ad8893-00b7-4f6e-aee9-fc255709c509",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes à deux opérations",
+					"templateId": "c241cf63-6aac-48dd-8ff7-73fb82212d6b",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problèmes avec des données inutiles",
+					"templateId": "2aae946c-e511-40e9-8a15-59967181590b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Diviser par un nombre décimal",
+					"templateId": "7e284438-8aad-4fd7-ac61-0388aa0ab62e",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la division par un décimal",
+					"templateId": "6582a056-9acb-4678-bb61-089a0135be51",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : rendre le diviseur entier",
+					"templateId": "fc2d9d65-cf50-4359-8ae4-d4eeccc01c68",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Programmes · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Variables et instructions",
+			"notion_node_id": "506c3771-9751-41eb-9608-6a318fc7c280",
+			"group_name": "Programmes",
+			"part_name": "Programmes",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Prévoir la valeur d'une expression",
+					"templateId": "55615796-d445-4f2d-8cdf-aec271a303f1",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Séquencer des instructions (tortue)",
+					"templateId": "5768bed7-0b51-4b6c-84e6-23a7d0042cc9",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"title": "5e · Préparation · Calculer avec des parenthèses en 6e",
+			"section": "Préparation",
+			"items": [
+				{
+					"modele": "Calculer une expression avec parenthèses",
+					"templateId": "e0f6b04e-2969-4aaa-aa5c-8f8d2b2b637f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une expression avec parenthèses",
+					"templateId": "6ca011c9-7384-4561-9aa1-d991575c569c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser la distributivité",
+					"templateId": "26d4c7c5-2025-417a-9cbb-c98b7217158a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Utiliser la distributivité",
+					"templateId": "bf774c82-c2cb-496f-9305-d5da7b3ffe10",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un produit",
+					"templateId": "571ca739-e3be-47de-b431-e888a9e46f18",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Diviser un décimal par un entier",
+					"templateId": "26aceb03-fb1c-4088-9bf3-f4754fc2d1aa",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
