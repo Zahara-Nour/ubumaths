@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, découpage et composition proposés._
+_Mis à jour le 2026-12-18, composition validée, phases 0 proposées._
 
-- **État** : découpage + composition proposés en une page (validations 1 et 2 réunies) · **Prochaine action** :
-  sur le « oui » de David, phase 0 du lot (17 modèles neufs) et phase 0 des erreurs prévues (8 modèles publiés) ·
-  **En attente de David** : les trois questions ci-dessous · **Pièges en cours** : 0 chapitre de classe lié (aucune
-  publication tant qu'une classe n'est pas liée) · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : composition validée (David, « je valide ») ; phases 0 du lot (17 neufs) et des erreurs prévues (8 publiés)
+  proposées · **Prochaine action** : sur le « oui », worktree `../ubumaths-wt-series-5e-relatifs`, générateurs,
+  `question:specs`, simulation · **En attente de David** : les deux phases 0 · **Pièges en cours** : 0 chapitre de
+  classe lié · **Worktree / branche** : aucun (journal sur `main`).
 
 ---
 
@@ -72,3 +72,117 @@ contexte). Écartés : d4f38d30 v5 (fractions irréductibles), 6dba93c8 hors v1.
    Recommandation : oui.
 3. Erreurs prévues des 8 modèles publiés repris qui n'en ont pas : dans ce chantier, phase 0 à part ?
    Recommandation : oui.
+
+### Réponse de David (2026-12-18)
+
+« je valide », en réponse au message qui reprenait la composition et les trois recommandations : composition
+validée ; **2. oui** (`niveauxPreparation: ["6", "CM2", "CM1"]`) ; **3. oui** (erreurs prévues des 8 modèles repris
+dans ce chantier, phase 0 à part).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-18)
+
+17 modèles neufs, en brouillon, `grades: ['5']`, un point de 5e par modèle, rangement = nœud du point (vérifié :
+chaque point est sur ce nœud ; 5-015 est sur la notion « Relatifs : sens et écritures »). Formes : **Cours** = 4
+cartes (`courseCard`, chacune un modèle à part, non évaluable) et 4 vrai/faux ; **Méthodes** = choix **simple**,
+sans calcul, ou étapes à ranger ; A1 à saisie ; P1 en choix, P2 en choix et rangement. Chaque variation a un coup de
+pouce. Énoncés selon [enonces-redaction.md](../pratiques/enonces-redaction.md) : phrase à trou, consigne commune en
+`exerciseInstruction`, formules dans la ligne (`$$…$$` seulement seule ou en fin de phrase). Titres grepés en prod le
+2026-12-18 : aucun pris. Seule case à saisie : A1 (erreurs prévues ci-dessous) ; les choix n'en reçoivent pas, le
+piège de chaque option va dans la correction. Question d'accès : personne ne lit rien de neuf (brouillons, visibles
+des seuls admin et prof).
+
+**A. Signe, opposé, distance à zéro** (« définition »)
+
+1. C1 « Cours : les nombres relatifs », carte : un nombre relatif a un signe et une distance à zéro ; positifs,
+   négatifs, 0 est les deux ; « strictement » exclut 0 ; l'opposé de 3,5 est −3,5 ; la distance à zéro de −7 est 7.
+   (5-012)
+2. C2 « Cours : vrai ou faux sur l'opposé et la distance à zéro », 4 var. : « l'opposé de −a est a » (vrai) ; « 0 est
+   strictement positif » (faux) ; « la distance à zéro de −a est −a » (faux) ; « un nombre et son opposé ont la même
+   distance à zéro » (vrai), nombres tirés. (5-013)
+
+**B. Des nombres sous zéro** (« Relatifs : sens et écritures »)
+
+3. P1 « Problème : que veut dire ce nombre relatif ? », choix simple, 3 var. : plongeur à −a m (a m sous la surface ;
+   pièges : a m au-dessus, à a m du fond, à a m de la plage) ; ascenseur à l'étage −a (a-ième sous-sol ; pièges :
+   a-ième étage, a étages sous le dernier, rez-de-chaussée) ; thermomètre à −a °C (a degrés sous zéro ; pièges : a
+   degrés au-dessus, il fait a degrés de moins qu'hier, il gèle à a degrés). (5-015)
+
+**C. Droite graduée** (« droite graduée »)
+
+4. C3 « Cours : la droite graduée et les nombres relatifs », carte : origine, unité, sens ; négatifs à gauche de 0 ;
+   abscisse d'un point ; les points d'abscisses 3 et −3 sont à la même distance de l'origine ; −2,5 est entre −3 et
+   −2. (5-016)
+5. C4 « Cours : vrai ou faux sur la droite graduée et les relatifs », 4 var. : « −a est à droite de −b » (a < b,
+   vrai) ; « le point d'abscisse −a,5 est entre −a et −(a+1) » (vrai) ; « −1,5 est plus près de 0 que −1 » (faux) ;
+   « A(−a) et B(a) sont à la même distance de l'origine » (vrai), nombres tirés. (5-016)
+6. M1 « Méthode : lire une abscisse, par quoi commencer », choix simple, 2 var. (droite en demis ; en quarts) :
+   chercher ce que vaut une graduation entre 0 et 1 (pièges : compter les traits depuis le bord gauche ; lire le
+   nombre écrit le plus proche ; compter vers la droite depuis 0). (5-016)
+7. M2 « Méthode : entre quels entiers placer un relatif », choix simple, 3 var. (−a,b ; −0,b ; −a,5) : entre −(a+1) et
+   −a (pièges : entre a et a+1 ; entre −a et −(a−1) ; entre −a et 0), nombres tirés. (5-121)
+8. M3 « Méthode : les étapes pour placer un relatif », 3 étapes à ranger (repérer 0 ; aller jusqu'à −a vers la
+   gauche ; avancer encore de b dixièmes vers la gauche), 2 var. (−a,b ; −0,b), nombres tirés. (5-121)
+
+**D. Comparer et ranger** (« ordre »)
+
+9. C5 « Cours : comparer deux nombres relatifs », carte : un négatif est plus petit qu'un positif ; de deux négatifs,
+   le plus petit a la plus grande distance à zéro (le plus à gauche) ; −7 < −3 ; −2,5 < −2,15. (5-017)
+10. C6 « Cours : vrai ou faux sur la comparaison des relatifs », 4 var. : « −a < −b » avec a > b (vrai) ; « −a,b >
+    −a,c » avec b < c en chiffres trompeurs (faux) ; « −a < 0 < b » (vrai) ; « de deux négatifs, le plus grand a la
+    plus grande distance à zéro » (faux), nombres tirés. (5-017)
+11. M4 « Méthode : comparer deux nombres négatifs », choix simple, 2 var. (entiers ; −3,7 et −3,25) : comparer les
+    distances à zéro, la plus grande donne le plus petit (pièges : le plus grand chiffre gagne ; le plus de chiffres
+    gagne ; on ne peut pas comparer deux négatifs). (5-017)
+12. A1 « Encadrer un relatif entre deux entiers consécutifs », consigne `Complète.`, deux cases ($? < -4{,}3 < ?$),
+    2 var. : −a,b (a de 1 à 9) ; −0,b. Erreurs prévues : case de gauche → −a (bornes inversées), a (encadrement de
+    l'opposé : 4 < 4,3 < 5) ; case de droite → −(a+1) (bornes inversées), a+1 (opposé). Pour −0,b : gauche → 0, 1 ;
+    droite → −1, 1. Deux erreurs par case : une troisième ne serait pas une vraie erreur d'élève. (5-017)
+13. P2 « Problème : comparer des relatifs en contexte », 3 var. : la ville la plus froide (choix, trois villes, une
+    positive, deux négatives) ; le plongeur le plus profond (choix, altitudes négatives) ; ranger les températures de
+    la semaine (rangement, du plus froid au plus chaud), nombres tirés distincts. (5-122)
+
+**E. Coordonnées d'un point** (« coordonnées dans le plan »)
+
+14. C7 « Cours : le repère du plan », carte : origine, axe des abscisses (horizontal), axe des ordonnées (vertical) ;
+    A(3 ; −2) : l'abscisse d'abord ; un point de l'axe des abscisses a une ordonnée nulle, de l'axe des ordonnées une
+    abscisse nulle. (5-047)
+15. C8 « Cours : vrai ou faux sur le repère du plan », 4 var. : « A(a ; −b) est sous l'axe des abscisses » (vrai) ;
+    « le point (0 ; b) est sur l'axe des abscisses » (faux) ; « dans A(a ; b), a se lit sur l'axe vertical » (faux) ;
+    « (−a ; b) est à gauche de l'axe des ordonnées » (vrai), nombres tirés. (5-047)
+16. M5 « Méthode : dans quel sens partir pour placer un point », choix simple, 2 var. (A(−a ; b), A(a ; −b)) : a unités
+    vers la gauche le long de l'axe des abscisses, puis b vers le haut (pièges : a vers le bas ; b vers la gauche puis
+    a vers le haut ; a vers la droite). (5-128)
+17. M6 « Méthode : les étapes pour lire des coordonnées », 3 étapes à ranger (de A, aller verticalement jusqu'à l'axe
+    des abscisses et lire l'abscisse ; de A, aller horizontalement jusqu'à l'axe des ordonnées et lire l'ordonnée ;
+    écrire A(abscisse ; ordonnée)), 1 var. (5-047)
+
+## Erreurs prévues des modèles publiés : phase 0 (proposée le 2026-12-18)
+
+8 modèles repris, toutes les cases sans erreur prévue (d4f38d30 : v1 et v2 seulement, les autres en ont). Message au
+tutoiement et spec `incorrect` par erreur ; parcourues par script sur tous les tirages : aucune ne tombe sur la bonne
+réponse ni sur une autre erreur de la case (sinon garde `{{if}}`). Ensuite : export, `update-published-questions.ts`
+en simulation, lancé par David. Moins de trois erreurs quand une troisième ne serait pas une vraie erreur d'élève (dit
+pour chaque modèle).
+
+- **0f182533** opposé (v0 : de a ; v1 : de −a) : signe gardé (a ; −a) ; 0 ; l'inverse confondu avec l'opposé (1/a ;
+  −1/a, gardé pour a = 1). 3 par case.
+- **2f1302fe** lire une abscisse : v0 (entiers) : signe oublié (−k) ; un trait de trop ou de moins (le zéro compté) ;
+  v1 (demis) et v2 (quarts) : signe ; graduations comptées comme des unités (k) ; graduation prise pour 0,1 (k/10) ;
+  v3 (tiers) : signe ; graduations comptées comme des unités (±a) ; fraction renversée (±3/a). 3 par case.
+- **3b9d3ec2** distance à zéro (v0 : −a ; v1 : a ; v2 : −x décimal) : signe gardé ou ajouté (−a ; −x) ; 0. 2 par case
+  (l'opposé est ici la bonne réponse ou le même nombre).
+- **756bdbb7** écrire −a comme une soustraction : soustraction renversée (a − 0). 1 seule : 0 + a, 0 − (−a) ont la même
+  valeur et ne se distingueraient pas.
+- **a5418354** lire une abscisse en dixièmes : v0 : signe ; graduations comptées comme des unités (k) ; centièmes
+  (k/100) ; v1 (entre −n−1 et −n) : dixièmes comptés vers la droite depuis −n (−n + k/10) ; dixièmes comptés depuis
+  −(n+1) vers la droite (−n − 1 + k/10, gardé pour k = 5) ; signe oublié. 3 par case.
+- **c52836ad** traduire une situation : signe oublié (a, ou −altitude pour v1) dans les quatre variations ; v3
+  (sous-sol) : rez-de-chaussée compté comme premier niveau (−(a+1)). 1 ou 2 par case : le contexte ne laisse que
+  l'erreur de signe.
+- **d4f38d30** v1 (A(x ; 0)) : case 1 → 0 (coordonnées inversées), −x (signe) ; case 2 → x (inversées). v2 (A(0 ; y)) :
+  case 1 → y (inversées) ; case 2 → 0 (inversées), −y (signe). 1 ou 2 par case.
+- **f7f22023** 0 − a : a (« on enlève le plus petit du plus grand ») ; 0 (« on ne peut pas enlever plus que rien »). 2.
+
+### Question posée à David
+
+Les deux phases 0 (17 modèles neufs ; erreurs prévues des 8 modèles repris) : oui ? Recommandation : oui.
