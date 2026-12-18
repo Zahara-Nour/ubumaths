@@ -168,25 +168,6 @@ export const adminBugReportsFiltersSchema = z.object({
 });
 
 // =============================================================================
-// Screenshot Upload Schema
-// =============================================================================
-
-export const screenshotUploadSchema = z.object({
-	reportId: z.string().uuid('ID de rapport invalide')
-});
-
-// =============================================================================
-// Export Request Schema
-// =============================================================================
-
-export const exportBugReportSchema = z.object({
-	reportId: z.string().uuid('ID de rapport invalide'),
-	format: z.enum(['markdown', 'json']).default('markdown')
-});
-
-export type ExportBugReportInput = z.infer<typeof exportBugReportSchema>;
-
-// =============================================================================
 // Bug Reports Config Schema
 // =============================================================================
 

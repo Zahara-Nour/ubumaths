@@ -97,7 +97,11 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
 		throw error(400, idValidation.error.issues[0].message);
 	}
 
-	const body = await request.json();
+	// Corps illisible → 400 avant toute lecture de la base (une SyntaxError rendait 500)
+	const body: unknown = await request.json().catch(() => null);
+	if (body === null) {
+		throw error(400, 'Corps de requête invalide');
+	}
 
 	try {
 		// First, fetch the current report to check ownership and status

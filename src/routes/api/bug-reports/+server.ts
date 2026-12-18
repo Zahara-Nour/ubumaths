@@ -116,8 +116,8 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// et empêchent un élève d'inonder leurs notifications.
 	await rateLimit(`bug-report:${user.id}`, 10, 60 * 60 * 1000);
 
-	// Validate request body
-	const body = await request.json();
+	// Corps illisible → null, que Zod refuse (400), au lieu d'une SyntaxError (500)
+	const body: unknown = await request.json().catch(() => null);
 	const validation = createBugReportSchema.safeParse(body);
 	if (!validation.success) {
 		throw error(400, validation.error.issues[0].message);

@@ -19,7 +19,8 @@ export const POST: RequestHandler = async ({ request, locals, getClientAddress }
 		await rateLimit(`error-log:${clientIp}`, 20, 60000); // 20 errors per minute per IP
 
 		// ✅ SECURITY: Validate input with Zod
-		const bodyRaw = await request.json();
+		// Corps illisible → null, que Zod refuse (400), au lieu d'une SyntaxError (500)
+		const bodyRaw: unknown = await request.json().catch(() => null);
 		const validation = logErrorSchema.safeParse(bodyRaw);
 
 		if (!validation.success) {
