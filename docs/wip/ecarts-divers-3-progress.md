@@ -8,15 +8,16 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : L177, L180, L189, V269, V270, L178 corrigés et commités sur la branche (pas encore
-  poussée, aucune PR). Typecheck à 0 erreur après L178.
-- **Prochaine action** : L203, migration de `validate_riddle_attempt` (après la réponse de David),
-  puis revue `code-reviewer` + `security-auditor` (Opus) sur toute la branche, puis PR.
-- **En attente de David** : question d'accès de L203 et texte du bouton « Valider (+N gidouilles) ».
-- **Pièges** : `record_game_reward` refuse tout appelant autre que le client service ou l'élève
-  (garde `auth.uid()`), et EXECUTE est retiré à `authenticated` : depuis `validate_riddle_attempt`
-  (identité du prof), elle lèverait « Unauthorized ». Piste : sortir son corps dans une fonction
-  interne (aucun rôle d'API ne peut l'exécuter) appelée par les deux.
+- **État** : les 7 écarts corrigés sur la branche ; revues `code-reviewer` (Opus) et
+  `security-auditor` faites, findings traités ; tests, typecheck, cliquet, lint, doc verts ; rendu vu
+  (`pnpm voir`). PR à ouvrir puis `pnpm pr:merger`.
+- **Prochaine action** : après le merge, `pnpm db:migrate` depuis le dépôt principal (migration
+  `20261218233308`, additive ; conditions remplies : accès tranché par David, intégration rouge
+  sans la migration, audit sans bloquant). Puis clore le lot (registre, « Pris par », archive).
+- **En attente de David** : rien.
+- **Pièges** : `db:migrate` pousse TOUTES les migrations en attente (vérifier la liste avant) ;
+  le prof élevé n'a de `locals.adminSupabase` que sur les chemins listés dans
+  `ADMIN_WRITE_API_PREFIXES` (`src/lib/server/adminElevation.ts`).
 - **Worktree** : `../ubumaths-wt-ecarts-divers-3`, branche `fix/ecarts-divers-3`.
 
 ## Écarts
@@ -47,3 +48,12 @@ status: en cours
   garde `adminContext` (sans erreur) pour GET et PATCH, `requireAdmin` pour DELETE, export et lot ;
   toutes les lectures et écritures passent alors par le client admin (la RLS de `bug_reports` réserve
   tout à `is_admin()`), résolveur = compte admin.
+- 2026-12-19 : L203 codé (migration `20261218233308`, fonction interne `credit_daily_game_reward`).
+- 2026-12-19 : revues. Audit : `/api/bug-reports` absent de `ADMIN_WRITE_API_PREFIXES`, donc L178
+  sans effet réel (les tests posaient l'élévation à la main) → corrigé, test du handle. Revue de
+  code : jour compté = jour de la validation → **David : jour de la réponse** (`p_played_at`) ;
+  le record de la semaine est NOUVEAU pour la validation à la main (ma question disait « toujours »,
+  faux, corrigé auprès de David, qui garde la règle) ; compte non élève ne bloque plus la
+  validation ; unité du badge. Concurrence du plafond du jour (ancien défaut) → L216 au registre.
+- 2026-12-19 : vu à l'écran, la liste des validations disait encore « N gidouilles si validé » →
+  « vaut N gidouilles pour le record de la semaine ».
