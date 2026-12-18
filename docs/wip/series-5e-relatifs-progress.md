@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, lot écrit et vérifié, brouillons à créer en prod._
+_Mis à jour le 2026-12-18, PR du lot ouverte._
 
-- **État** : phases 0 validées ; lot de 17 neufs et lot d'erreurs (8 publiés) écrits, vérifiés, commités sur
-  `feat/series-5e-relatifs` · **Prochaine action** : après la création des brouillons, `migration-rangement.ts
---nom 5_series_relatifs`, test rouge sans, `security-auditor`, PR · **En attente de David** :
-  `create-questions --publier` sur le worktree · **Pièges en cours** : 0 chapitre de classe lié · **Worktree /
-  branche** : `../ubumaths-wt-series-5e-relatifs`, `feat/series-5e-relatifs`, `pnpm dev` sur 5176.
+- **État** : 17 brouillons créés en prod (David) ; migration de rangement écrite, test rouge sans, `security-auditor`
+  sans finding ; PR du lot ouverte · **Prochaine action** : au merge, `db:migrate` (David), puis
+  `update-published-questions --lot relatifs-erreurs-5 --publier` (David), relecture des 17 brouillons dans
+  `/dev/modeles`, publication, fichier des séries (générateur prêt : `series-5e-relatifs-fichier.py`) · **En attente
+  de David** : rien avant le merge · **Pièges en cours** : 0 chapitre de classe lié · **Worktree / branche** :
+  `../ubumaths-wt-series-5e-relatifs`, `feat/series-5e-relatifs` (retiré au merge).
 
 ---
 
@@ -216,3 +217,18 @@ Les deux phases 0 (17 modèles neufs ; erreurs prévues des 8 modèles repris) :
   a5418354 v1 (k = 5 → signe) ; `question:specs` 8/8 code 0, plus aucun « aucune erreur prévue » ; contrôle : seuls
   `expectedErrors` et les specs ajoutées changent ; simulation `update-published-questions` : 8 cibles, specs vertes
   sur le nouveau contenu, rouges sur l'actuel.
+
+## Rangement en prod (2026-12-18)
+
+- `create-questions --publier` lancé par David sur le worktree : 17 brouillons créés, ids écrits dans les fichiers
+  (vérifié en prod : 17 `draft`, sans nœud).
+- `migration-rangement.ts --nom 5_series_relatifs` → `20261218122802_questions_5_series_relatifs_rangement_tags.sql`
+  - fixture ; test `migrations-rangement-tags` vert avec, **rouge sans** (5 échecs ; fichier écarté puis remis, à
+    l'identique).
+- `security-auditor` : aucun finding bloquant (17 ids seulement, corps identique au gabarit des priorités, statut et
+  `updated_at` inchangés, rollback gardé). Question d'accès : personne ne lit rien de neuf, personne ne perd d'accès.
+- Migrations en attente en prod (lu le 2026-12-18) : seule `20261218122802`.
+- Fusion de `origin/main` : conflit dans le commentaire d'usage de `update-published-questions.ts`, tous les lots
+  gardés (`relatifs-erreurs-4` d'une autre session, `relatifs-erreurs-5`) ; simulation du lot refaite : 8 cibles.
+- Fichier des séries : simulation contre la prod sur une copie, 16 séries, 110 items (97 questions, 4 cartes, 9 de
+  Préparation) ; seuls refus : les 17 brouillons pas encore publiés.
