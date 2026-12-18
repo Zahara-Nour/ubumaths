@@ -1,6 +1,6 @@
 /**
  * Question à diagramme en barres à construire (` ```barres ` + `placer:`,
- * chantier `docs/wip/reponses-a-placer-progress.md` § 17, 18)
+ * chantier `docs/archive/wip/reponses-a-placer-progress.md` § 17, 18)
  *
  * Même patron que la droite à plusieurs points : une case par barre à construire
  * (note partielle), dans l'ordre des données ; réponse attendue = l'effectif de

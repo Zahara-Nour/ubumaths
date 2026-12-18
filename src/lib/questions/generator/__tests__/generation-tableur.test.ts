@@ -1,6 +1,6 @@
 /**
  * Question « formule de tableur » (bloc ```tableur ; chantier `outil-formule-tableur`, journal
- * `docs/wip/outil-formule-tableur-progress.md`)
+ * `docs/archive/wip/outil-formule-tableur-progress.md`)
  *
  * Une case par cellule `?` ; réponse attendue = la cellule, la grille et les formules de
  * l'auteur, jamais écrite dans le modèle ; la formule de l'élève est jugée en la recalculant.

@@ -1,6 +1,6 @@
 /**
  * Vecteur à tracer d'extrémité imposée (`tracer: vecteur u = (3 ; -2) vers B`,
- * outil 93, chantier `docs/wip/outil-courbe-gestes-progress.md`) : lecture du
+ * outil 93, chantier `docs/archive/wip/outil-courbe-gestes-progress.md`) : lecture du
  * bloc, refus, réponse attendue, juge, phrases, flèche de la correction.
  */
 import { describe, it, expect } from 'vitest';

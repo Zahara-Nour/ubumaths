@@ -1,5 +1,5 @@
 /**
- * Bloc ```trig — `placer:` (point à placer, chantier `docs/wip/cercle-trotteuse-progress.md`
+ * Bloc ```trig — `placer:` (point à placer, chantier `docs/archive/wip/cercle-trotteuse-progress.md`
  * § 4 et § 6) et `case:` (posée par le générateur)
  *
  * `placer: M = 2*pi/3 ; N = -pi/4` : des points nommés que l'élève pose sur le

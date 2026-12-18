@@ -1,6 +1,6 @@
 /**
  * Question « motif à continuer » (bloc ```motif ; chantier `outil-motif-suivant`, journal
- * `docs/wip/outil-motif-suivant-progress.md`)
+ * `docs/archive/wip/outil-motif-suivant-progress.md`)
  *
  * Une case par bloc ; réponse attendue = l'étape attendue (la dernière du bloc), jamais écrite
  * dans le modèle ; jugée à une translation près, avec ses messages.

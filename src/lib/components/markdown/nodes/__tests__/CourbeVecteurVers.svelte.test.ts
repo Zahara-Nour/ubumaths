@@ -1,6 +1,6 @@
 /**
  * Vecteur à tracer d'extrémité imposée à l'écran (`tracer: vecteur u = (3 ; -2) vers B`,
- * outil 93, chantier `docs/wip/outil-courbe-gestes-progress.md`)
+ * outil 93, chantier `docs/archive/wip/outil-courbe-gestes-progress.md`)
  *
  * Rendu dans <main> : décor réel de l'application (`app.css` y impose des règles).
  */

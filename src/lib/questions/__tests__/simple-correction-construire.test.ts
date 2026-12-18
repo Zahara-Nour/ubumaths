@@ -110,7 +110,7 @@ describe('résultat attendu : case à construire', () => {
 });
 
 // Droite à placer (```line, `placer:`) : même ligne `build`, genre `line`
-// (chantier `docs/wip/reponses-a-placer-progress.md`)
+// (chantier `docs/archive/wip/reponses-a-placer-progress.md`)
 describe('résultat attendu : droite à placer', () => {
 	const LINE = [
 		'Place 7.',

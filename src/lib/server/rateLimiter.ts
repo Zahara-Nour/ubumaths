@@ -55,8 +55,8 @@ const logger = createServerLogger('rateLimiter');
  * - Critical fix for timeout issues (was creating client per request)
  *
  * **Why Service Role?**
- * - The `rate_limits` table has RLS enabled with policies that allow all operations
- * - However, the table grants are restricted to `service_role` only
+ * - The `rate_limits` table has RLS enabled; its policies are `TO service_role` only
+ *   and anon/authenticated have no grant (20260902095000_security_rate_limits_table.sql)
  * - Using the anon client (from `locals.supabase`) causes permission errors
  * - Service role bypasses RLS and has full table access
  *

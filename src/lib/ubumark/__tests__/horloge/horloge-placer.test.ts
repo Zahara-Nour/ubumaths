@@ -1,6 +1,6 @@
 /**
  * Horloge à placer (` ```horloge ` + `placer:`, chantier
- * `docs/wip/reponses-a-placer-progress.md` § 13, 14) : parseur, lecture des
+ * `docs/archive/wip/reponses-a-placer-progress.md` § 13, 14) : parseur, lecture des
  * aiguilles de l'élève, jugement, phrases de la correction, PDF.
  */
 

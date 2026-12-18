@@ -8,7 +8,7 @@
  *   - `curriculum_points` de ces niveaux (non archivés, rattachés à un nœud),
  *   - `question_template_points` (un point est travaillable s'il est tagué par
  *     au moins un modèle PUBLIÉ : un brouillon ne fait jamais naître un Mathou) ;
- *     la même lecture rapporte la catégorie de chaque modèle publié, d'où le lien
+ *     la même lecture rapporte les modèles publiés de chaque point, d'où le lien
  *     « Faire grandir » (Entraînement sur la notion) sans requête de plus,
  *   - `classification_nodes` (branches et notions non archivées, sous-notions
  *     référencées),
@@ -32,7 +32,8 @@
  * Tout est lu avec le client de L'ÉLÈVE (RLS) : `grade_predecessors` (via la
  * fonction, SECURITY INVOKER) et les trois tables suivantes sont lisibles par
  * tout utilisateur connecté, `student_point_state` et
- * `srs_card_stats` par l'élève lui-même. ⚠️ Un refus RLS rendrait zéro ligne,
+ * `srs_card_stats` par l'élève lui-même (et par son prof, pour la vue du
+ * professeur, depuis 20261021173000). ⚠️ Un refus RLS rendrait zéro ligne,
  * donc une Chatterie vide, sans erreur : le cas suspect (des points, aucun nœud)
  * est tracé. Prouvé en intégration : `tests/integration/mathoux-collection.test.ts`.
  *

@@ -13,7 +13,7 @@
  * La petite aiguille avance avec les minutes (9 h 30 : à mi-chemin entre le 9
  * et le 10), comme une vraie horloge — c'est ce que l'élève apprend à lire.
  * La grande aiguille, elle, reste pile sur sa minute même avec des secondes
- * (lecture nette ; chantier `docs/wip/cercle-trotteuse-progress.md`, décision 2) ;
+ * (lecture nette ; chantier `docs/archive/wip/cercle-trotteuse-progress.md`, décision 2) ;
  * la trotteuse n'est dessinée que si des secondes sont écrites.
  *
  * @module ubumark/utils/horloge-scene

@@ -1,6 +1,6 @@
 /**
  * Question « échiquier à construire » (bloc ```echiquier, `construire: oui` ; chantier
- * `outil-echiquier`, journal `docs/wip/outil-echiquier-progress.md`, outil n° 67)
+ * `outil-echiquier`, journal `docs/archive/wip/outil-echiquier-progress.md`, outil n° 67)
  *
  * Une case par bloc ; réponse attendue = le tableau de l'auteur, jamais écrite dans le
  * modèle ; l'ordre des lignes et des colonnes de l'élève ne compte pas.

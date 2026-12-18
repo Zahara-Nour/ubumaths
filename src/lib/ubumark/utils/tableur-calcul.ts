@@ -3,7 +3,7 @@
  * =============================================
  *
  * Un petit tableur PROPRE AU BLOC (décision C de David, 2026-11-30, journal
- * `docs/wip/outil-formule-tableur-progress.md` § Décision) : le tableur de l'Atelier pesait
+ * `docs/archive/wip/outil-formule-tableur-progress.md` § Décision) : le tableur de l'Atelier pesait
  * 120 Ko (gzip) dans le code de correction chargé par toutes les pages de questions. Aucun
  * import de `src/lib/atelier/`.
  *

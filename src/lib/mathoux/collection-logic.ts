@@ -299,7 +299,7 @@ export function memoryCovers(have: MathouMemory, want: MathouMemory): boolean {
 
 /**
  * Un point est-il PERDU : déjà réussi au seuil de son régime d'acquisition, mais
- * plus acquis (échecs récents) ? Seuils de `recalc_point_state`
+ * plus acquis (échecs récents) ? Seuils de `update_student_point_state`
  * (migration 20260928160000) : régime `diversite` → au moins 2 modèles distincts
  * réussis ; sinon (`fluence`, répétition) → au moins 5 réussites. Un point jamais
  * acquis sous le seuil (neuf, en apprentissage) n'est pas perdu.
@@ -611,7 +611,7 @@ const TEST_PATH_PREFIX = '/automaths/test?';
  * Paramètres (`modeles=…&mode=interactive`) du lien de l'Entraînement, à
  * placer après `resolve('/automaths/test')` + `?`. Encodés par
  * `buildSeriesLink` lui-même (relus par `resolveTestLaunch`) : on n'en garde
- * que la partie après `?`. Pas de catégories → `null`.
+ * que la partie après `?`. Aucun modèle → `null`.
  */
 export function trainingQuery(items: SeriesItem[] | null): string | null {
 	if (!items || items.length === 0) return null;

@@ -1,6 +1,6 @@
 /**
  * Point à placer sur le cercle trigonométrique, à l'écran (chantier
- * `docs/wip/cercle-trotteuse-progress.md` § 4 et § 6)
+ * `docs/archive/wip/cercle-trotteuse-progress.md` § 4 et § 6)
  *
  * Rendu dans <main> : décor réel de l'application (`app.css` y impose des règles).
  */

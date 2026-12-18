@@ -1,6 +1,6 @@
 /**
  * Question à courbe à tracer point par point (` ```courbe ` + `tracer: courbe …`,
- * outil 60, `docs/wip/outil-courbe-gestes-progress.md`)
+ * outil 60, `docs/archive/wip/outil-courbe-gestes-progress.md`)
  *
  * Une case pour la courbe ; réponse attendue = `courbe x^2 - 1 sur -3;3 points 7` ;
  * la réponse de l'élève (`x1;y1/x2;y2/…`) est juste si elle a assez de points, tous
