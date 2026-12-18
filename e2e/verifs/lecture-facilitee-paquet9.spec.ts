@@ -613,7 +613,7 @@ test('#2937 — corrigé PDF d’une fiche : texte coloré sans code brut, « la
 		.getByRole('option', { name: /^Corrigé/ })
 		.first()
 		.click();
-	const button = page.getByRole('button', { name: 'Telecharger' });
+	const button = page.getByRole('button', { name: 'Télécharger', exact: true });
 	await expect(button).toBeEnabled({ timeout: 90_000 });
 	const download = page.waitForEvent('download', { timeout: 120_000 });
 	await button.click();

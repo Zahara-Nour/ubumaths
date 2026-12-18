@@ -152,7 +152,7 @@ describe('PdfPreview — copie hors affectation', () => {
 		await page.getByRole('tab', { name: 'Lot' }).click();
 		await page.getByRole('combobox', { name: 'Niveau à imprimer' }).click();
 		await page.getByRole('option', { name: 'Autonome' }).click();
-		await page.getByRole('tab', { name: 'Apercu' }).click();
+		await page.getByRole('tab', { name: 'Aperçu' }).click();
 
 		await expect.poll(preview).toMatch(/^Autonome/);
 	});

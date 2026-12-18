@@ -491,7 +491,8 @@ export class WorksheetGenerator extends BaseTypstGenerator<WorksheetGeneratorInp
 			duration,
 			calculator: escapeTypst(calculator),
 			// Les consignes de l'affectation (vue de l'élève) ; la copie du prof n'en a pas
-			instructions: escapeTypst(this.document(input).assignment?.instructions ?? ''),
+			// Posées dans un bloc `[...]` des gabarits : crochets échappés aussi (V255)
+			instructions: escapeTypstBrackets(this.document(input).assignment?.instructions ?? ''),
 			school_name: '', // Could be added to config later
 			teacher_name: '', // Could be added to config later
 			exercises: exercisesTypst,

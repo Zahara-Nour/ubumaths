@@ -698,12 +698,12 @@ async function englishPdf(page: Page): Promise<string> {
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('tab', { name: 'PDF' }).click();
 	await chooseOption(page, "Langue d'impression", 'English');
-	return savePdf(page, 'Telecharger', 'paquet6-rattrapage-en.pdf');
+	return savePdf(page, 'Télécharger', 'paquet6-rattrapage-en.pdf');
 }
 
 /** Le PDF `kind` (« Fiche », « Corrigé ») de la fiche ouverte, par l'onglet PDF */
 async function savePdfOf(page: Page, kind: string, saveAs: string): Promise<string> {
 	await page.getByRole('tab', { name: 'PDF' }).click();
 	await chooseOption(page, 'PDF à générer', kind);
-	return savePdf(page, 'Telecharger', saveAs);
+	return savePdf(page, 'Télécharger', saveAs);
 }
