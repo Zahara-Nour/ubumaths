@@ -246,18 +246,17 @@ L'XP buddy est le **reflet de l'investissement de l'eleve dans la duree**. Pas d
 
 ### Sources d'XP
 
-| Action                                           | XP  | Pourquoi                                                                                                                                                                  |
-| ------------------------------------------------ | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Exercice complete (bonne reponse)                | 10  | Recompense de base                                                                                                                                                        |
-| Exercice complete (mauvaise reponse)             | 3   | L'effort compte, pas que le resultat                                                                                                                                      |
-| Exercice corrige apres erreur                    | 7   | **Prevu, pas construit** : `XP_SOURCES.corrected_retry` et `calculateXpGain` le prevoient, mais aucun appelant ne le declenche (`isCorrectedRetry` vaut toujours `false`) |
-| Premier exercice du jour                         | 5   | Juste se connecter et commencer                                                                                                                                           |
-| Semaine tenue (3e jour travaille de la semaine)  | 30  | Regularite (dans le cap)                                                                                                                                                  |
-| Palier Constance 4 semaines                      | 50  | A la place des 30 (hors cap)                                                                                                                                              |
-| Palier Constance 8 semaines                      | 100 | A la place des 30 (hors cap)                                                                                                                                              |
-| Palier Constance 16 semaines                     | 300 | A la place des 30 (hors cap)                                                                                                                                              |
-| Nouvelle thematique exploree                     | 25  | Curiosite                                                                                                                                                                 |
-| Revision espacee du jour (1/jour, voir plus bas) | 20  | L'effort (cartes auto-evaluees)                                                                                                                                           |
+| Action                                           | XP  | Pourquoi                             |
+| ------------------------------------------------ | --- | ------------------------------------ |
+| Exercice complete (bonne reponse)                | 10  | Recompense de base                   |
+| Exercice complete (mauvaise reponse)             | 3   | L'effort compte, pas que le resultat |
+| Premier exercice du jour                         | 5   | Juste se connecter et commencer      |
+| Semaine tenue (3e jour travaille de la semaine)  | 30  | Regularite (dans le cap)             |
+| Palier Constance 4 semaines                      | 50  | A la place des 30 (hors cap)         |
+| Palier Constance 8 semaines                      | 100 | A la place des 30 (hors cap)         |
+| Palier Constance 16 semaines                     | 300 | A la place des 30 (hors cap)         |
+| Nouvelle thematique exploree                     | 25  | Curiosite                            |
+| Revision espacee du jour (1/jour, voir plus bas) | 20  | L'effort (cartes auto-evaluees)      |
 
 Le bonus quotidien de serie (+15) et les paliers 7 / 14 / 30 jours ont disparu le 2026-10-18
 (Constance Royale hebdomadaire, voir [Systeme de streak](#systeme-de-streak)). Le « premier exercice
