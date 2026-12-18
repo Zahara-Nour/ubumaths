@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-18, migration de rangement en prod._
+_Mis à jour le 2026-12-18, erreurs prévues des 8 publiés en prod._
 
-- **État** : #4244 mergée ; migration `20261218122802` appliquée en prod (par le `db push` d'une autre session ;
-  vérifié : 17 brouillons rangés, 17 tags, toujours `draft`) · **Prochaine action** : David, depuis le dépôt
-  principal : `pnpm tsx scripts/update-published-questions.ts --lot relatifs-erreurs-5 --publier` (8 cibles), puis
-  vérifier en prod les 44 erreurs prévues ; relecture des 17 brouillons (`/dev/modeles?noeud=5&statut=draft`),
-  publication, fichier des séries (`series-5e-relatifs-fichier.py`, worktree `series-5e-relatifs-fichier`) ·
-  **En attente de David** : le `update-published --publier` · **Pièges en cours** : 0 chapitre de classe lié ·
+- **État** : #4244 mergée ; migration `20261218122802` en prod (17 brouillons rangés + taggés, `draft`) ;
+  `update-published --lot relatifs-erreurs-5 --publier` fait par David : 8/8 modifiés, simulation relancée =
+  « identique », 169/169 specs vertes sur le contenu prod (les 44 erreurs prévues comprises) ·
+  **Prochaine action** : relecture des 17 brouillons (`/dev/modeles?noeud=5&statut=draft`), publication, puis
+  fichier des séries (`series-5e-relatifs-fichier.py`, worktree `series-5e-relatifs-fichier`) ·
+  **En attente de David** : la relecture des 17 brouillons · **Pièges en cours** : 0 chapitre de classe lié ·
   **Worktree / branche** : aucun.
 
 ---
