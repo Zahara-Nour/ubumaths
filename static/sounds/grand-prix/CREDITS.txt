@@ -1,0 +1,25 @@
+Grand Prix de Phynances : ambiance sonore du tableau projeté
+=============================================================
+
+Tous les enregistrements sont sous licence CC0 1.0 (domaine public,
+https://creativecommons.org/publicdomain/zero/1.0/), vérifiée sur la page de
+chaque son le 2026-12-18. Aucune attribution n'est exigée ; on cite quand même
+leurs auteurs, par courtoisie.
+
+Fichiers tirés des aperçus de Freesound, puis découpés, adoucis (fondus),
+normalisés, mis en mono et réencodés en AAC 64 kbit/s.
+
+  depart.m4a   « Real Trumpet Fanfare 1 », qubodup
+               https://freesound.org/s/855457/
+  fanfare.m4a  « Real Trumpet Fanfare 2 », qubodup
+               https://freesound.org/s/855458/
+  hourra.m4a   « Crowd Cheer 1 », BerlinGameScene.com
+               https://freesound.org/s/267249/
+  clameur.m4a  « Heavy Cheering from Students in a School Auditorium », ElevatorFan2020
+               https://freesound.org/s/852097/
+  fond.m4a     « AF Crowd Cheer Natural Ending », mglennsound (bouclé en fondu enchaîné)
+               https://freesound.org/s/678541/
+  sabots.m4a   « Horse Galopp Race Pferderennen 02 », taddeo67
+               https://freesound.org/s/392237/
+
+Les bips du compte à rebours sont synthétisés par le navigateur (Web Audio).

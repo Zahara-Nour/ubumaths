@@ -17,7 +17,8 @@ couvre:
   - e2e/verifs/grand-prix.spec.ts
   - e2e/verifs/grand-prix-b3.spec.ts
   - e2e/verifs/grand-prix-dashboard.spec.ts
-verifie: 2026-12-15
+  - 'static/sounds/grand-prix/**'
+verifie: 2026-12-18
 ---
 
 # Le Grand Prix de Phynances — course de chevaux en classe
@@ -60,7 +61,10 @@ nombres à chaque tour. Si un cavalier les épuise, elles reprennent au début.
 **Au tableau, jamais un prénom** : chaque élève reçoit un **nom de course** tiré au hasard
 (« Comète Pifométrique », « Gidouille Volante »…). Le tableau montre l'attente, puis la piste
 avec un commentaire (« Et ils sont partis ! », « … prend la tête ! », « Dernière ligne droite pour
-… ! »), puis un **photo-finish** et un **podium**. La première écurie (ou le premier cavalier) à
+… ! »), puis un **photo-finish** et un **podium**. Le tableau **fait du bruit** : bips du compte
+à rebours, trompette au départ, fond de foule, sabots quand un cheval avance, hourra quand un
+cheval prend la tête ou entre dans la dernière ligne droite, clameur et fanfare à l'arrivée. Les
+appareils des élèves restent muets. La première écurie (ou le premier cavalier) à
 sa ligne gagne ; les autres se classent selon la part de piste parcourue.
 
 **L'élève ne voit ni la piste ni son rang pendant la course** : il suit son cheval au tableau. À
@@ -95,7 +99,8 @@ avec elle : elle se fait en classe, à l'arrivée.
    par écuries. Puis « Ouvrir les écuries » ou « Ouvrir la piste ».
 3. Le tableau s'ouvre : le **code** à 4 signes, un **QR code**, l'adresse à taper, les cavaliers
    qui arrivent. « Plein écran » met le tableau seul à l'écran. **« Donner le départ »** dès
-   2 cavaliers : 3, 2, 1, partez. Personne ne peut plus entrer.
+   2 cavaliers : 3, 2, 1, partez. Personne ne peut plus entrer. Le bouton **« Son »** coupe ou
+   rend l'ambiance sonore ; le choix est retenu sur cet ordinateur.
 
 <!-- capture: /dashboard/teacher/grand-prix/9a000000-0000-4000-8000-000000000001 compte=prof zone="section[aria-label='Tableau de la course']" -->
 
@@ -177,6 +182,10 @@ Décidé par David le 2026-12-10 (ADR 0051 et 0052), complété ensuite :
   (2026-12-13).
 - **Un signalement vient de l'élève, mais le rapport part au nom du prof** (2026-12-12) :
   l'élève relirait sinon, dans « Mes rapports », la réponse attendue de la question.
+- **Une ambiance sonore au tableau seulement** (2026-12-18) : de vrais enregistrements libres de
+  droits (CC0) plutôt que des sons fabriqués, qui sonnent faux pour une foule ; **son actif par
+  défaut** ; un **fond de foule** pendant toute la course. Pas un hourra par foulée : à 30 élèves,
+  ce serait une bouillie sonore.
 
 ### Ce qu'on pourrait améliorer
 
@@ -330,6 +339,31 @@ reconnecte-toi » (élève) ou « Session expirée » (prof), une seule fois mê
 relectures ; sinon « indisponible ». Avant le 2026-12-11, un 401 disait « indisponible » et le
 prof réessayait en vain d'arrêter une course.
 
+## Ambiance sonore
+
+Phase 0 validée par David le 2026-12-18 (chantier `grand-prix-son`). Sur le **tableau projeté
+seulement**. Ce qui sonne et quand : `src/lib/grand-prix/race-sounds.ts` (pur, testé) ; le
+lecteur Web Audio : `race-audio.ts`.
+
+| Moment                                  | Son                                                                                          |
+| --------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Départ                                  | 3 bips synthétisés au rythme du 3-2-1 (`COUNTDOWN_STEP_MS`), trompette sur « Partez ! »      |
+| Course                                  | fond de foule en boucle (fondu à l'entrée et à la sortie), tant que la piste est affichée    |
+| Foulée                                  | extrait de 0,9 s des sabots, pris au hasard ; au plus un toutes les `HOOVES_GAP_MS` (350 ms) |
+| Prise de tête, dernière ligne droite    | hourra, au plus un toutes les `CHEER_GAP_MS` (2,5 s)                                         |
+| Arrivée avec un gagnant                 | clameur et fanfare, une seule fois même si l'arrivée est annoncée deux fois                  |
+| Course arrêtée sans gagnant, abandonnée | silence                                                                                      |
+
+- **Fichiers** : `static/sounds/grand-prix/*.m4a` (AAC mono 64 kbit/s, 480 Ko en tout), chargés à
+  l'ouverture du tableau ; sources, auteurs et licence CC0 dans `CREDITS.txt` du même dossier.
+- **Déblocage** : un navigateur ne joue rien avant un geste. Le clic sur « Donner le départ », le
+  bouton « Son » ou n'importe quel clic ou touche de la page débloque le son (utile après un
+  rechargement en pleine course).
+- **Onglet caché** : silence, et rien ne s'accumule pour être joué au retour.
+- **Réglage** : clé `grand-prix-son` du `localStorage` (`on`/`off`), actif sans réglage ; stockage
+  refusé : actif, et rien ne casse.
+- Sans Web Audio, ou un fichier qui ne se décode pas : ce son manque, la course continue.
+
 ## Annonces
 
 `announce.ts` diffuse sur le canal privé `grand-prix:<id>` (REST Realtime, `private: true`, par
@@ -379,7 +413,9 @@ suite.
 effacement), `grand-prix-effacement.test.ts` (effacement nocturne, seuils, traces gardées, droits, échec visible) ;
 unitaires sous `src/lib/grand-prix/__tests__/` et `src/lib/server/grand-prix/__tests__/`. À
 l'écran : `e2e/verifs/grand-prix.spec.ts` (base locale, eleve28 et eleve29 ; une course par
-écuries entière et une course individuelle, captures `.captures/verifs/grand-prix/`) ; `e2e/verifs/grand-prix-b3.spec.ts` : un tableau de signes rempli
+écuries entière et une course individuelle, captures `.captures/verifs/grand-prix/` ; un espion
+posé sur Web Audio y relève les sons joués, reconnus à la durée de leur fichier, et le bouton
+« Son » retenu après rechargement) ; `e2e/verifs/grand-prix-b3.spec.ts` : un tableau de signes rempli
 survit à une relecture de l'état, puis part juste (vrai modèle publié de la base locale) ;
 `e2e/verifs/grand-prix-dashboard.spec.ts` : boutons du tableau de bord prof (séries récentes en
 premier, recherche, classe déjà choisie, course ouverte rejointe, Czar bloqué par la course).

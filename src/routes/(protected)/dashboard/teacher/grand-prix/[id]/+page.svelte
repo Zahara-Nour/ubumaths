@@ -4,11 +4,13 @@
 	Avant le départ : code, QR, cavaliers par écurie. En course : la piste, mise à
 	jour par les annonces du serveur (canal privé). À l'arrivée : photo-finish,
 	podium, questions difficiles. Jamais un prénom. Phase 0 de la PR 3 validée
-	par David le 2026-12-10 (docs/wip/course-chevaux-progress.md).
+	par David le 2026-12-10 (docs/wip/course-chevaux-progress.md). Ambiance sonore
+	(bips, sabots, hourras, fond de foule, clameur) : race-sounds.ts, race-audio.ts.
 -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
+	import { Volume2, VolumeX } from '@lucide/svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
@@ -28,6 +30,13 @@
 		withStrides
 	} from '#lib/grand-prix/display.ts';
 	import { openRaceChannel } from '#lib/grand-prix/race-channel.ts';
+	import { createRaceAudio, type RaceAudio } from '#lib/grand-prix/race-audio.ts';
+	import {
+		COUNTDOWN_STEP_MS,
+		createSoundDirector,
+		readSoundEnabled,
+		writeSoundEnabled
+	} from '#lib/grand-prix/race-sounds.ts';
 	import type { RaceEvents, RaceStanding } from '#lib/grand-prix/rules.ts';
 	import type { RaceBoard } from '#lib/server/grand-prix/race.ts';
 	import type { PageData } from './$types';
@@ -36,6 +45,7 @@
 	const SERIES_HREF = '/dashboard/teacher/series';
 	const GALLOP_MS = 650;
 	const COUNTDOWN = ['3', '2', '1', 'Partez !'];
+	const soundDirector = createSoundDirector();
 	/** Relecture de l'état pendant l'attente et la course : une annonce perdue se rattrape */
 	const REFRESH_MS = 12_000;
 	const STATUS_RANK = { lobby: 0, running: 1, finished: 2 } as const;
@@ -60,6 +70,9 @@
 	/** Annonces déjà faites (dernière ligne droite) */
 	const announced = new SvelteSet<number>();
 	let leader: number | null = untrack(() => leaderOf(data.board.teams));
+	/** Son du tableau : actif par défaut, réglage retenu (localStorage) */
+	let soundEnabled = $state(true);
+	let audio: RaceAudio | null = null;
 	/** Minuteurs d'animation, annulés au démontage */
 	const timers = new Set<ReturnType<typeof setTimeout>>();
 
@@ -94,9 +107,10 @@
 		COUNTDOWN.forEach((step, i) =>
 			later(() => {
 				if (board.status === 'running') countdown = step;
-			}, i * 900)
+			}, i * COUNTDOWN_STEP_MS)
 		);
-		later(() => (countdown = null), COUNTDOWN.length * 900);
+		later(() => (countdown = null), COUNTDOWN.length * COUNTDOWN_STEP_MS);
+		audio?.play(soundDirector.start());
 	}
 
 	function onJoined(payload: RaceEvents['rider_joined']) {
@@ -126,20 +140,30 @@
 		board.teams = withStrides(board.teams, payload.teamIndex, payload.strides);
 		if (payload.strides <= before) return;
 		gallop(payload.teamIndex);
+		const now = Date.now();
+		audio?.play(soundDirector.stride(now));
 
 		const team = board.teams.find((t) => t.teamIndex === payload.teamIndex);
 		const newLeader = leaderOf(board.teams);
+		let highlight = false;
 		if (newLeader !== null && newLeader !== leader) {
-			if (leader !== null) commentary = `${nameOf(newLeader)} prend la tête !`;
+			if (leader !== null) {
+				commentary = `${nameOf(newLeader)} prend la tête !`;
+				highlight = true;
+			}
 			leader = newLeader;
 		}
 		if (team && progressOf(team) >= LAST_STRAIGHT && !announced.has(team.teamIndex)) {
 			announced.add(team.teamIndex);
 			commentary = `Dernière ligne droite pour ${nameOf(team.teamIndex)} !`;
+			highlight = true;
 		}
+		if (highlight) audio?.play(soundDirector.highlight(now));
 	}
 
 	function applyFinish(winnerTeam: number | null, standings: RaceStanding[]) {
+		// Annonce en double (arrêt du prof puis canal) : une seule clameur
+		if (board.status !== 'finished') audio?.play(soundDirector.finish(winnerTeam));
 		board.status = 'finished';
 		board.winnerTeam = winnerTeam;
 		board.teams = [...standings].sort((a, b) => a.teamIndex - b.teamIndex);
@@ -198,7 +222,15 @@
 		}
 	}
 
+	function toggleSound() {
+		soundEnabled = !soundEnabled;
+		writeSoundEnabled(localStorage, soundEnabled);
+		audio?.unlock();
+		audio?.setEnabled(soundEnabled);
+	}
+
 	async function start() {
+		audio?.unlock();
 		const body = await post('/start');
 		if (body && typeof body === 'object' && 'teams' in body && Array.isArray(body.teams)) {
 			applyStart(body.teams as Array<{ teamIndex: number; finishLine: number }>);
@@ -232,7 +264,22 @@
 		}
 	}
 
+	// Fond de foule : seulement pendant la course, sur la piste
+	const crowdWanted = $derived(board.status === 'running' && !abandoned && view === 'race');
+	$effect(() => {
+		const on = crowdWanted;
+		audio?.setCrowd(on);
+	});
+
 	onMount(() => {
+		soundEnabled = readSoundEnabled(localStorage);
+		audio = createRaceAudio();
+		audio.setEnabled(soundEnabled);
+		audio.setCrowd(crowdWanted);
+		// Page rechargée en pleine course : le premier clic, quel qu'il soit, rend le son
+		const unlockAudio = () => audio?.unlock();
+		window.addEventListener('pointerdown', unlockAudio);
+		window.addEventListener('keydown', unlockAudio);
 		const user = page.data.supabase;
 		let leave: (() => void) | null = null;
 		let closed = false;
@@ -274,6 +321,10 @@
 			timers.clear();
 			document.removeEventListener('visibilitychange', onVisible);
 			window.removeEventListener('online', onOnline);
+			window.removeEventListener('pointerdown', unlockAudio);
+			window.removeEventListener('keydown', unlockAudio);
+			audio?.dispose();
+			audio = null;
 		};
 	});
 </script>
@@ -294,6 +345,18 @@
 				{/if}
 			</span>
 		</h1>
+		<Button
+			variant="outline"
+			aria-pressed={soundEnabled}
+			title={soundEnabled ? 'Couper le son' : 'Activer le son'}
+			onclick={toggleSound}
+		>
+			{#if soundEnabled}
+				<Volume2 class="size-4" aria-hidden="true" /> Son
+			{:else}
+				<VolumeX class="size-4" aria-hidden="true" /> Son coupé
+			{/if}
+		</Button>
 		<Button variant="outline" onclick={toggleFullscreen}>Plein écran</Button>
 		{#if board.status === 'running'}
 			{#if confirming === 'stop'}
