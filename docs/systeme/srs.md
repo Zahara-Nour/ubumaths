@@ -247,18 +247,18 @@ Quatre sortes de paquets :
 
 ### Serveur — `src/lib/server/srs/`
 
-| Fichier                               | Rôle                                                                                                                                                                                                                                                     |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fsrs-actions.ts`                     | **Seul écrivain de la mémoire** : `applyFsrsReview` (lit → `reviewCard` → écrit), `loadOrInitCardStats`, `upsertCardStats` (client service).                                                                                                             |
-| `best-of-day.ts`                      | `reviewBestOfDay` : auto-évaluation, un seul résultat par jour et par question, le meilleur ([ADR 0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md)).                                                                                      |
-| `srs-attempt.ts`                      | `recordSrsReviewAttempt` : la trace `skill_attempts` (`student_self`, lieu `review`) d'une révision de modèle.                                                                                                                                           |
-| `../skill-attempts/record-attempt.ts` | `recordStudentAttempt` : cœur de `api/skill-attempts` et des réponses en combat de la Descente — modèle lu au client service, FSRS **puis** trace, puis Programme ; `insertClient` = client qui écrit la trace (service pour le lieu `descente`).        |
-| `record-series-reviews.ts`            | `recordSeriesReviews` : FSRS + traces + Programme pour l'envoi d'une évaluation (`evaluation-attempts.ts`) et chaque réponse d'un Grand Prix (`grand-prix/race.ts`) ; une série libre passe par `api/skill-attempts`, question par question.             |
-| `programme-deck.ts`                   | `ensureProgrammeDeck`, `ensureProgrammeDeckCard` : crée le paquet Programme et y ajoute une carte, au client service, idempotent : la carte passe par la fonction en base `srs_ensure_programme_card` (serveur seul), qui ne la pose que si elle manque. |
-| `programme-deck-rule.ts`              | `entersProgrammeDeck` : la règle unique d'entrée au Programme (modèle publié, jamais une question de cours — intention Cours ou Méthode, ADR 0057 ; décision Q113).                                                                                      |
-| `chapter-deck.ts`                     | Paquet calculé d'un chapitre : `loadChapterDeck`, `loadChapterDecks`, `selectChapterSession`, `summarizeChapterDecks`, `CHAPTER_SESSION_NEW_LIMIT` (10).                                                                                                 |
-| `deck-copy.ts`                        | Copie d'un paquet assigné : `planDeckCopies`, `planSectionCopies`, `resolveCardSection`, `findAssignedDeckCopy` (par `source_deck_id`, jamais par le nom).                                                                                               |
-| `curriculum-point-badge.ts`           | Badge de mémoire d'un point du programme : `templateToBadge`, `worstBadge`, `aggregateBadge` (purs), `computePointBadges` (lit la base).                                                                                                                 |
+| Fichier                               | Rôle                                                                                                                                                                                                                                                                  |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fsrs-actions.ts`                     | **Seul écrivain de la mémoire** : `applyFsrsReview` (lit → `reviewCard` → écrit), `loadOrInitCardStats`, `upsertCardStats` (client service).                                                                                                                          |
+| `best-of-day.ts`                      | `reviewBestOfDay` : auto-évaluation, un seul résultat par jour et par question, le meilleur ([ADR 0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md)).                                                                                                   |
+| `srs-attempt.ts`                      | `recordSrsReviewAttempt` : la trace `skill_attempts` (`student_self`, lieu `review`) d'une révision de modèle.                                                                                                                                                        |
+| `../skill-attempts/record-attempt.ts` | `recordStudentAttempt` : cœur de `api/skill-attempts` et des réponses en combat de la Descente — modèle lu au client service, FSRS **puis** trace, puis Programme ; `insertClient` = client qui écrit la trace (service pour le lieu `descente`).                     |
+| `record-series-reviews.ts`            | `recordSeriesReviews` : FSRS + traces + Programme pour l'envoi d'une évaluation (`evaluation-attempts.ts`) et chaque réponse d'un Grand Prix (`grand-prix/race.ts`) ; une série libre passe par `api/skill-attempts`, question par question.                          |
+| `programme-deck.ts`                   | `ensureProgrammeDeck`, `ensureProgrammeDeckCard` : crée le paquet Programme et y ajoute une carte, au client service, idempotent : la carte passe par la fonction en base `srs_ensure_programme_card` (serveur seul), qui ne la pose que si elle manque.              |
+| `programme-deck-rule.ts`              | `entersProgrammeDeck` : la règle unique d'entrée au Programme (modèle publié, jamais une question de cours — intention Cours ou Méthode, ADR 0057 ; décision Q113).                                                                                                   |
+| `chapter-deck.ts`                     | Paquet calculé d'un chapitre : `loadChapterDeck`, `loadChapterDecks`, `selectChapterSession`, `summarizeChapterDecks`, `CHAPTER_SESSION_NEW_LIMIT` (10).                                                                                                              |
+| `deck-copy.ts`                        | Copie d'un paquet assigné : `planDeckCopies`, `planSectionCopies`, `resolveCardSection`, `findAssignedDeckCopy` (par `source_deck_id`, jamais par le nom).                                                                                                            |
+| `curriculum-point-badge.ts`           | Badge de mémoire d'un point du programme : `templateToBadge`, `worstBadge`, `aggregateBadge` (purs), `computePointBadges` (l'élève connecté : une demande, `my_point_badges`), `computeStudentPointBadges` (un autre élève, vue du prof : tags puis cartes, en lots). |
 
 Hors du dossier, `src/lib/server/course-card-attempts.ts` dit si une tentative porte sur une carte
 de cours, en lisant la base (`question_templates.options`), jamais l'instance envoyée par le
@@ -449,7 +449,14 @@ plusieurs) ; « À remédier » et « À renforcer » lancent une séance filtr�
 | `acquise_en_memoire` | état `review` non échue                          |
 
 Sur un point du programme (`computePointBadges`), le badge est le **pire** de ses modèles
-(`worstBadge`, ordre ci-dessus), `non_commencee` s'il n'en a aucune mémoire. Il s'affiche **à
+(`worstBadge`, ordre ci-dessus), `non_commencee` s'il n'en a aucune mémoire. Pour l'élève
+connecté (tuile « Ma progression », page d'une notion, Chatterie, Descente), le calcul se fait en
+base en **une demande** : `my_point_badges(p_point_ids)`, `security invoker`, ne lit que les cartes
+de `auth.uid()` (chantier `badges-legers`, 2026-12-18 : les paquets de 100 faisaient tomber la base
+quand une classe revenait à l'accueil). Cette copie SQL de la règle est prouvée identique à
+`templateToBadge` + `worstBadge` par `tests/integration/badges-en-une-demande.test.ts` : changer
+la règle, c'est changer les deux. La vue du prof lit les badges d'un élève par
+`computeStudentPointBadges` (ancien calcul, sous la RLS du prof). Il s'affiche **à
 côté** du verdict d'acquisition du référentiel (`student_point_state`) : les deux peuvent
 diverger sans se contredire (acquis, mais en train d'être oublié). Lecture en échec : par défaut
 `non_commencee` partout (la page reste affichée) ; `onError: 'throw'` lève à la place (la Chatterie,

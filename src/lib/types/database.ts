@@ -18164,6 +18164,13 @@ export type Database = {
 				Args: { p_folder_id: string; p_message_id: string; p_user_id: string };
 				Returns: undefined;
 			};
+			my_point_badges: {
+				Args: { p_point_ids: string[] };
+				Returns: {
+					badge: string;
+					point_id: string;
+				}[];
+			};
 			my_school: { Args: Record<PropertyKey, never>; Returns: string };
 			next_curriculum_point_code: { Args: { p_grade: string }; Returns: string };
 			normalize_grade_array: { Args: { input_grades: string[] }; Returns: string[] };

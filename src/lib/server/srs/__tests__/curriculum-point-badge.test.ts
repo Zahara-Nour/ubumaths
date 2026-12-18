@@ -9,7 +9,7 @@
  *     pour 5 sorties possibles + cas spéciaux (state='new', nextReview=null).
  *   - worstBadge (pure) : agrégation par priorité descendante.
  *   - aggregateBadge (pure) : composition templateToBadge + worstBadge.
- *   - computePointBadges (avec mock Supabase) : 2 round-trips DB + agrégation.
+ *   - computePointBadges (avec mock Supabase) : une demande `my_point_badges`.
  *
  * Source : src/lib/server/srs/curriculum-point-badge.ts (refonte chantier 2026-06-10)
  * Spec    : docs/archive/wip/srs-fsrs-spec-tdd.md §5 + docs/systeme/srs.md §5
@@ -21,6 +21,8 @@ import {
 	worstBadge,
 	aggregateBadge,
 	computePointBadges,
+	computeStudentPointBadges,
+	RPC_MAX_POINTS,
 	BADGE_LABEL,
 	BADGE_VISUAL,
 	BADGE_PRIORITY,
@@ -243,10 +245,108 @@ describe('aggregateBadge', () => {
 });
 
 // ============================================================================
-// computePointBadges — query DB + agrégation (mock Supabase)
+// computePointBadges — une seule demande, `my_point_badges` (mock Supabase)
 // ============================================================================
 
+/**
+ * La règle elle-même (copie SQL de `templateToBadge` + `worstBadge`) est prouvée
+ * identique, avec de vrais comptes, par
+ * `tests/integration/badges-en-une-demande.test.ts`. Ici : l'appel, le
+ * complément « non commencée » et la lecture en échec.
+ */
 describe('computePointBadges', () => {
+	type Row = { point_id: string; badge: string };
+
+	function rpcMock(result: { data: Row[] | null; error: { message: string } | null }) {
+		const rpc = vi.fn().mockResolvedValue(result);
+		const from = vi.fn();
+		const client = { rpc, from } as unknown as Parameters<typeof computePointBadges>[0];
+		return { client, rpc, from };
+	}
+
+	it('liste vide : aucune demande, Map vide', async () => {
+		const { client, rpc } = rpcMock({ data: [], error: null });
+		const result = await computePointBadges(client, []);
+		expect(result.size).toBe(0);
+		expect(rpc).not.toHaveBeenCalled();
+	});
+
+	it('UNE seule demande pour toute la liste, et aucune lecture de table', async () => {
+		const ids = Array.from({ length: IN_CHUNK_SIZE * 3 + 7 }, (_, i) => `p${i}`);
+		const { client, rpc, from } = rpcMock({ data: [], error: null });
+		await computePointBadges(client, ids);
+		expect(rpc).toHaveBeenCalledTimes(1);
+		expect(rpc).toHaveBeenCalledWith('my_point_badges', { p_point_ids: ids });
+		expect(from).not.toHaveBeenCalled();
+	});
+
+	it('au-delà de RPC_MAX_POINTS points, des paquets sous le plafond de PostgREST', async () => {
+		const ids = Array.from({ length: RPC_MAX_POINTS * 2 + 1 }, (_, i) => `p${i}`);
+		const { client, rpc } = rpcMock({ data: [], error: null });
+		await computePointBadges(client, ids);
+		expect(rpc.mock.calls.map(([, args]) => args.p_point_ids.length)).toEqual([
+			RPC_MAX_POINTS,
+			RPC_MAX_POINTS,
+			1
+		]);
+	});
+
+	it('reprend le badge rendu, « non commencée » pour un point sans ligne', async () => {
+		const { client } = rpcMock({
+			data: [
+				{ point_id: 'p1', badge: 'a_remedier' },
+				{ point_id: 'p3', badge: 'acquise_en_memoire' }
+			],
+			error: null
+		});
+		const result = await computePointBadges(client, ['p1', 'p2', 'p3']);
+		expect(Object.fromEntries(result)).toEqual({
+			p1: 'a_remedier',
+			p2: 'non_commencee',
+			p3: 'acquise_en_memoire'
+		});
+	});
+
+	it('ignore un badge inconnu (reste « non commencée »)', async () => {
+		const { client } = rpcMock({ data: [{ point_id: 'p1', badge: 'bizarre' }], error: null });
+		const result = await computePointBadges(client, ['p1']);
+		expect(result.get('p1')).toBe('non_commencee');
+	});
+});
+
+// ============================================================================
+// computePointBadges — lecture en échec
+// ============================================================================
+
+/**
+ * Par défaut, une lecture en échec rend `non_commencee` partout (le tableau de
+ * bord reste affiché). La Chatterie demande `onError: 'throw'` : une panne y
+ * effacerait toutes les siestes en silence (revue de la vue prof, 2026-10-21).
+ */
+describe('computePointBadges — lecture en échec', () => {
+	function failingClient() {
+		return {
+			rpc: vi.fn().mockResolvedValue({ data: null, error: { message: 'boom' } })
+		} as unknown as Parameters<typeof computePointBadges>[0];
+	}
+
+	it('non_commencee par défaut', async () => {
+		const result = await computePointBadges(failingClient(), ['p1', 'p2']);
+		expect(Object.fromEntries(result)).toEqual({ p1: 'non_commencee', p2: 'non_commencee' });
+	});
+
+	it("lève avec onError 'throw'", async () => {
+		await expect(computePointBadges(failingClient(), ['p1'], { onError: 'throw' })).rejects.toThrow(
+			/boom/
+		);
+	});
+});
+
+// ============================================================================
+// computeStudentPointBadges (vue du prof) — ancien calcul en paquets (mock Supabase)
+// ============================================================================
+
+describe('computeStudentPointBadges', () => {
 	/**
 	 * Helper : crée un mock Supabase qui retourne les données fournies.
 	 * Le mock chaîne `.from().select().in()` puis renvoie `{ data, error }`.
@@ -254,7 +354,7 @@ describe('computePointBadges', () => {
 	function buildMockSupabase(
 		tagMappings: Array<{ point_id: string; template_id: string }>,
 		fsrsRows: Array<{ card_reference_id: string; state: string; next_review: string }>
-	): Parameters<typeof computePointBadges>[0] {
+	): Parameters<typeof computeStudentPointBadges>[0] {
 		const fromMock = vi.fn().mockImplementation((table: string) => {
 			if (table === 'question_template_points') {
 				return {
@@ -271,18 +371,21 @@ describe('computePointBadges', () => {
 			}
 			throw new Error(`Unexpected table in mock: ${table}`);
 		});
-		return { from: fromMock } as unknown as Parameters<typeof computePointBadges>[0];
+		return { from: fromMock } as unknown as Parameters<typeof computeStudentPointBadges>[0];
 	}
 
 	it('returns empty Map when pointIds is empty', async () => {
 		const supabase = buildMockSupabase([], []);
-		const result = await computePointBadges(supabase, 'student-uuid', []);
+		const result = await computeStudentPointBadges(supabase, 'student-uuid', []);
 		expect(result.size).toBe(0);
 	});
 
 	it('returns non_commencee for skills with no template tagged', async () => {
 		const supabase = buildMockSupabase([], []); // pas de mappings → pas de templates
-		const result = await computePointBadges(supabase, 'student-uuid', ['skill-1', 'skill-2']);
+		const result = await computeStudentPointBadges(supabase, 'student-uuid', [
+			'skill-1',
+			'skill-2'
+		]);
 		expect(result.get('skill-1')).toBe('non_commencee');
 		expect(result.get('skill-2')).toBe('non_commencee');
 	});
@@ -292,7 +395,7 @@ describe('computePointBadges', () => {
 			[{ point_id: 'skill-1', template_id: 'tpl-1' }], // skill tagué
 			[] // mais aucun FSRS row
 		);
-		const result = await computePointBadges(supabase, 'student-uuid', ['skill-1']);
+		const result = await computeStudentPointBadges(supabase, 'student-uuid', ['skill-1']);
 		expect(result.get('skill-1')).toBe('non_commencee');
 	});
 
@@ -310,7 +413,7 @@ describe('computePointBadges', () => {
 				{ card_reference_id: 'tpl-2', state: 'relearning', next_review: past } // a_remedier
 			]
 		);
-		const result = await computePointBadges(supabase, 'student-uuid', ['skill-A']);
+		const result = await computeStudentPointBadges(supabase, 'student-uuid', ['skill-A']);
 		// Priorité descendante : a_remedier l emporte
 		expect(result.get('skill-A')).toBe('a_remedier');
 	});
@@ -327,7 +430,10 @@ describe('computePointBadges', () => {
 				{ card_reference_id: 'tpl-2', state: 'learning', next_review: future } // skill-B : apprentissage
 			]
 		);
-		const result = await computePointBadges(supabase, 'student-uuid', ['skill-A', 'skill-B']);
+		const result = await computeStudentPointBadges(supabase, 'student-uuid', [
+			'skill-A',
+			'skill-B'
+		]);
 		expect(result.get('skill-A')).toBe('acquise_en_memoire');
 		expect(result.get('skill-B')).toBe('en_apprentissage');
 	});
@@ -338,8 +444,11 @@ describe('computePointBadges', () => {
 				select: vi.fn().mockReturnThis(),
 				in: vi.fn().mockResolvedValue({ data: null, error: { message: 'DB connection lost' } })
 			})
-		} as unknown as Parameters<typeof computePointBadges>[0];
-		const result = await computePointBadges(supabase, 'student-uuid', ['skill-1', 'skill-2']);
+		} as unknown as Parameters<typeof computeStudentPointBadges>[0];
+		const result = await computeStudentPointBadges(supabase, 'student-uuid', [
+			'skill-1',
+			'skill-2'
+		]);
 		expect(result.get('skill-1')).toBe('non_commencee');
 		expect(result.get('skill-2')).toBe('non_commencee');
 	});
@@ -364,8 +473,10 @@ describe('computePointBadges', () => {
 			}
 			throw new Error(`Unexpected table: ${table}`);
 		});
-		const supabase = { from: fromMock } as unknown as Parameters<typeof computePointBadges>[0];
-		const result = await computePointBadges(supabase, 'student-uuid', ['skill-1']);
+		const supabase = { from: fromMock } as unknown as Parameters<
+			typeof computeStudentPointBadges
+		>[0];
+		const result = await computeStudentPointBadges(supabase, 'student-uuid', ['skill-1']);
 		expect(result.get('skill-1')).toBe('non_commencee');
 	});
 
@@ -401,8 +512,13 @@ describe('computePointBadges', () => {
 			}
 			throw new Error(`Unexpected table: ${table}`);
 		});
-		const supabase = { from: fromMock } as unknown as Parameters<typeof computePointBadges>[0];
-		const result = await computePointBadges(supabase, 'student-uuid', ['skill-A', 'skill-B']);
+		const supabase = { from: fromMock } as unknown as Parameters<
+			typeof computeStudentPointBadges
+		>[0];
+		const result = await computeStudentPointBadges(supabase, 'student-uuid', [
+			'skill-A',
+			'skill-B'
+		]);
 
 		// 1 seul template id passé au SELECT FSRS (déduplication)
 		expect(fsrsLookupTemplateIds).toHaveLength(1);
@@ -507,7 +623,7 @@ describe('BADGE_PRIORITY (exporté)', () => {
 });
 
 // ============================================================================
-// computePointBadges — découpage des listes `.in()`
+// computeStudentPointBadges — découpage des listes `.in()`
 // ============================================================================
 
 /**
@@ -522,7 +638,7 @@ describe('BADGE_PRIORITY (exporté)', () => {
  * Depuis la fusion « Ma progression », cette fonction tourne sur le tableau de
  * bord — la première page après connexion, pour les 81 élèves.
  */
-describe('computePointBadges — listes découpées en lots', () => {
+describe('computeStudentPointBadges — listes découpées en lots', () => {
 	/** Mock qui ENREGISTRE la taille de chaque `.in()`, pour pouvoir l'asserter. */
 	function buildRecordingMock(
 		tagMappings: Array<{ point_id: string; template_id: string }>,
@@ -560,7 +676,7 @@ describe('computePointBadges — listes découpées en lots', () => {
 		});
 
 		return {
-			supabase: { from } as unknown as Parameters<typeof computePointBadges>[0],
+			supabase: { from } as unknown as Parameters<typeof computeStudentPointBadges>[0],
 			pointBatches,
 			templateBatches
 		};
@@ -570,7 +686,7 @@ describe('computePointBadges — listes découpées en lots', () => {
 		const pointIds = Array.from({ length: 250 }, (_, i) => `point-${i}`);
 		const { supabase, pointBatches } = buildRecordingMock([], []);
 
-		await computePointBadges(supabase, 'student-uuid', pointIds);
+		await computeStudentPointBadges(supabase, 'student-uuid', pointIds);
 
 		expect(pointBatches.length).toBeGreaterThan(1);
 		for (const batch of pointBatches) {
@@ -589,7 +705,7 @@ describe('computePointBadges — listes découpées en lots', () => {
 			[{ card_reference_id: 'tpl-z', state: 'relearning', next_review: past }]
 		);
 
-		const result = await computePointBadges(supabase, 'student-uuid', pointIds);
+		const result = await computeStudentPointBadges(supabase, 'student-uuid', pointIds);
 
 		expect(result.size).toBe(250);
 		expect(result.get('point-249')).toBe('a_remedier');
@@ -606,7 +722,7 @@ describe('computePointBadges — listes découpées en lots', () => {
 		}));
 		const { supabase, templateBatches } = buildRecordingMock(tagMappings, []);
 
-		await computePointBadges(supabase, 'student-uuid', pointIds);
+		await computeStudentPointBadges(supabase, 'student-uuid', pointIds);
 
 		expect(templateBatches.length).toBeGreaterThan(1);
 		for (const batch of templateBatches) {
@@ -616,13 +732,13 @@ describe('computePointBadges — listes découpées en lots', () => {
 
 	it('IN4 — une seule requête tant que la liste tient dans un lot', async () => {
 		const { supabase, pointBatches } = buildRecordingMock([], []);
-		await computePointBadges(supabase, 'student-uuid', ['a', 'b', 'c']);
+		await computeStudentPointBadges(supabase, 'student-uuid', ['a', 'b', 'c']);
 		expect(pointBatches).toHaveLength(1);
 	});
 });
 
 // ============================================================================
-// computePointBadges — lecture en échec
+// computeStudentPointBadges — lecture en échec
 // ============================================================================
 
 /**
@@ -630,7 +746,7 @@ describe('computePointBadges — listes découpées en lots', () => {
  * bord reste affiché). La Chatterie demande `onError: 'throw'` : une panne y
  * effacerait toutes les siestes en silence (revue de la vue prof, 2026-10-21).
  */
-describe('computePointBadges — lecture en échec', () => {
+describe('computeStudentPointBadges — lecture en échec', () => {
 	function failingMock(failing: 'question_template_points' | 'srs_card_stats') {
 		const from = vi.fn().mockImplementation((table: string) => {
 			const error = table === failing ? { message: 'boom' } : null;
@@ -644,18 +760,18 @@ describe('computePointBadges — lecture en échec', () => {
 				in: vi.fn().mockResolvedValue({ data, error })
 			};
 		});
-		return { from } as unknown as Parameters<typeof computePointBadges>[0];
+		return { from } as unknown as Parameters<typeof computeStudentPointBadges>[0];
 	}
 
 	for (const table of ['question_template_points', 'srs_card_stats'] as const) {
 		it(`${table} en échec : non_commencee par défaut`, async () => {
-			const result = await computePointBadges(failingMock(table), 'eleve', ['p1']);
+			const result = await computeStudentPointBadges(failingMock(table), 'eleve', ['p1']);
 			expect(result.get('p1')).toBe('non_commencee');
 		});
 
 		it(`${table} en échec : lève avec onError 'throw'`, async () => {
 			await expect(
-				computePointBadges(failingMock(table), 'eleve', ['p1'], { onError: 'throw' })
+				computeStudentPointBadges(failingMock(table), 'eleve', ['p1'], { onError: 'throw' })
 			).rejects.toThrow(/boom/);
 		});
 	}

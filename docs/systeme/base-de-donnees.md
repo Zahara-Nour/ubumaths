@@ -872,6 +872,10 @@ Répétition espacée FSRS greffée sur les modèles de questions. Détail : [sr
 - Statistiques d'un paquet : RPC `get_deck_stats` (SECURITY DEFINER, son compte ou prof / admin, paquet
   lisible par l'appelant) ; « En cours » = `learning` + `relearning` depuis `20261115221544` (avant :
   `learning` seul).
+- Badges des points du programme pour l'élève connecté : RPC `my_point_badges(p_point_ids)`
+  (`security invoker`, ne lit que les cartes de `auth.uid()`, 5 000 points au plus, refusée à
+  `anon` ; migration `20261218162629`). Copie SQL de la règle `templateToBadge` + `worstBadge`
+  ([srs.md](srs.md)), prouvée identique par `tests/integration/badges-en-une-demande.test.ts`.
 
 Accès : l'élève gère ses paquets **non assignés et non automatiques** ; il ne crée ni ne transforme un
 paquet assigné, automatique ou copié (policies RESTRICTIVE `srs_decks_paquets_serveur_*`) — ces
